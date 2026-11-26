@@ -1,0 +1,82 @@
+# Review: reports/Source review GEBCO ICE6GC GLAC1D.md
+id: glac-1d-pmip4
+name: GLAC-1D, PMIP4 distribution
+version: >-
+  TOPicemsk.GLACD26kN9894GE90227A6005GGrBgic.nc (Ferret history 2016-03-18)
+  and GLAC1DHiceF26.nc (2017-08-10)
+reviewed_on: 2026-11-26
+url: https://sharebox.lsce.ipsl.fr/index.php/s/yfuUw91ruuJXroC
+doi:
+  unknown: No DOI exists for the data. Pin by file name and the md5 sums on the PMIP4 page.
+citation: >-
+  PMIP4 asks users to cite all of: Tarasov, L. and Peltier, W. R. (2002).
+  Greenland glacial history and local geodynamic consequences. Geophysical
+  Journal International 150, 198-229. doi:10.1046/j.1365-246X.2002.01702.x.
+  Tarasov, L., Dyke, A. S., Neal, R. M. and Peltier, W. R. (2012). A
+  data-calibrated distribution of deglacial chronologies for the North
+  American ice complex from glaciological modeling. Earth and Planetary
+  Science Letters 315-316, 30-40. doi:10.1016/j.epsl.2011.09.010. Briggs, R.
+  D., Pollard, D. and Tarasov, L. (2014). A data-constrained large ensemble
+  analysis of Antarctic evolution since the Eemian. Quaternary Science Reviews
+  103, 91-115. doi:10.1016/j.quascirev.2014.09.003. Tarasov, L., Hughes, A.,
+  Gyllencreutz, R., Lohne, O. S., Mangerud, J. and Svendsen, J.-I. (2014). The
+  global GLAC-1c deglaciation chronology, melwater pulse 1-a, and a question
+  of missing ice. IGS Symposium on Contribution of Glaciers and Ice Sheets to
+  Sea-Level Change. Abe-Ouchi, A. et al. (2013). Insolation-driven
+  100,000-year glacial cycles and hysteresis of ice-sheet volume. Nature 500,
+  190-193. doi:10.1038/nature12374.
+licence:
+  unknown: >-
+    No licence on the PMIP4 pages, Lev Tarasov's data page or the netCDF
+    attributes. Tarasov's page calls the files "Data Sets for public download"
+    and asks users to cite references, without stating terms.
+licence_url:
+  unknown: None published.
+redistribution:
+  unknown: No document addresses it.
+derived_products:
+  unknown: No document addresses it.
+exports:
+  unknown: No document addresses it.
+spatial_coverage: Global.
+temporal_coverage: 26 ka to 0 ka.
+time_slices: >-
+  261 slices every 0.1 ka, in one file. The time variable T122KP11 runs from
+  -26.0 to 0.0 and has no units or calendar attribute. Ages are calendar years
+  before present (Tarasov et al. 2012).
+bp_epoch:
+  assumed: 1950
+  reason: >-
+    No document defines the zero year. 1950 matches the INTCAL04 calibration
+    of the North American component. The Greenland component uses GICC05,
+    which counts from 2000, so Greenland ages may be 50 years off. Owner
+    decision, 2026-11-26.
+grid_spacing: >-
+  Topography 1 degree longitude by 0.5 degree latitude, 360 by 360. Ice
+  thickness 0.5 by 0.25 degree, 720 by 720, with longitudes from 180.25 to
+  539.75.
+cell_registration:
+  unknown: >-
+    Coordinates sit at cell centres (longitude 0.5 to 359.5, latitude ±89.75),
+    but no document states the registration and the files have no bounds
+    variables.
+horizontal_crs:
+  unknown: >-
+    The files carry no CRS or datum. The model assumes a spherically symmetric
+    Earth rheology.
+vertical_reference: >-
+  Metres above contemporaneous sea level ("GLAC contemp. elevation(masl)").
+  A deep Pacific cell is about 105 m shallower at 26 ka than at 0 ka. The
+  documentation does not say whether this is local or eustatic sea level.
+method: >-
+  Four Glacial Systems Model components merged under glacial isostatic
+  adjustment post-processing. North America and Eurasia are Bayesian
+  calibrations against relative sea level, margin chronologies, lake levels
+  and present-day uplift. Antarctica is a scored ensemble of 3,344 runs, and
+  Greenland is a hand-tuned run. The file is one representative member, not an
+  ensemble mean.
+uncertainty:
+  unknown: >-
+    No per-cell uncertainty or ensemble spread is distributed. Tarasov et al.
+    2012 gives North American 20 ka ice volume as 70.1 ± 2.0 m eustatic. At the
+    LGM the product runs 10 to 22 m short of far-field sea level proxies.

@@ -2,7 +2,8 @@
 
 Each source version has one YAML file at sources/<id>.yaml. Every review field
 holds either a value or `{unknown: <reason>}`, so a gap in the documentation is
-recorded rather than left blank. The steps around this file are in
+recorded rather than left blank. Downloaded files are recorded separately in
+sources/<id>.lock.json (see fetch.py). The steps around these files are in
 .claude/skills/source-import/SKILL.md.
 """
 
@@ -15,7 +16,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-SOURCES_DIR = Path(__file__).resolve().parents[3] / "sources"
+from atlas.paths import SOURCES_DIR
 
 Slug = Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")
 Text = Field(min_length=1)
@@ -31,16 +32,14 @@ class Unknown(_Strict):
     unknown: str = Text
 
 
+class Assumed(_Strict):
+    """A value the documentation does not state, adopted by the atlas owner."""
+
+    assumed: int
+    reason: str = Text
+
+
 Permission = Literal["permitted", "forbidden"]
-
-
-class SourceFile(_Strict):
-    """An original file, stored unchanged in object storage under its checksum."""
-
-    name: str = Text
-    url: str = Text
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    retrieved_on: dt.date
 
 
 class SourceRecord(_Strict):
@@ -59,19 +58,31 @@ class SourceRecord(_Strict):
     spatial_coverage: str | Unknown
     temporal_coverage: str | Unknown
     time_slices: str | Unknown
+    # The CE year the source calls "present" for BP ages, such as 1950.
+    bp_epoch: int | Assumed | Unknown | Literal["not_applicable"]
     grid_spacing: str | Unknown
     cell_registration: Literal["centre", "corner", "not_gridded"] | Unknown
     horizontal_crs: str | Unknown
     vertical_reference: str | Unknown
     method: str | Unknown
     uncertainty: str | Unknown
-    files: tuple[SourceFile, ...] = ()
+
+    def conversion_epoch(self) -> int | None:
+        """The epoch to pass to chronology.bp_to_astronomical.
+
+        None makes that function raise MissingEpochError, so ages from a
+        source with an unknown epoch stay unconverted.
+        """
+        if isinstance(self.bp_epoch, Assumed):
+            return self.bp_epoch.assumed
+        return self.bp_epoch if isinstance(self.bp_epoch, int) else None
 
 
-def import_blockers(record: SourceRecord) -> list[str]:
-    """Reasons the source cannot be imported until the user decides.
+def publication_blockers(record: SourceRecord) -> list[str]:
+    """Reasons nothing from this source may be published yet.
 
-    An empty list means the licence allows import.
+    The source can still be imported and used internally. An empty list means
+    the licence allows publication.
     """
     blockers = []
     if isinstance(record.licence, Unknown):
@@ -92,3 +103,7 @@ def load_source(path: Path) -> SourceRecord:
 
 def load_sources(directory: Path = SOURCES_DIR) -> list[SourceRecord]:
     return [load_source(path) for path in sorted(directory.glob("*.yaml"))]
+
+
+def get_source(source_id: str, directory: Path = SOURCES_DIR) -> SourceRecord:
+    return load_source(directory / f"{source_id}.yaml")

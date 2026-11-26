@@ -35,12 +35,14 @@ export function parseYear(text: string): number {
   return fromEra(Number(match[1]!.replaceAll(',', '')), era);
 }
 
-/** Format an astronomical year for display, such as "20,000 BCE". */
+/** Format an astronomical year for display, such as "20,000 BCE" or "1950 CE". */
 export function formatYear(
   astronomicalYear: number,
   locale = 'en',
   eraLabels: Record<Era, string> = { BCE: 'BCE', CE: 'CE' },
 ): string {
   const { year, era } = toEra(astronomicalYear);
-  return `${new Intl.NumberFormat(locale).format(year)} ${eraLabels[era]}`;
+  // Group digits from five digits up: 2026 CE but 20,000 BCE.
+  const digits = new Intl.NumberFormat(locale, { useGrouping: year >= 10_000 }).format(year);
+  return `${digits} ${eraLabels[era]}`;
 }

@@ -1,0 +1,54 @@
+import datetime as dt
+import hashlib
+
+import pytest
+
+from atlas.fetch import ChecksumMismatch, Download, fetch, load_lock, raw_path
+
+TODAY = dt.date(2026, 11, 26)
+
+
+@pytest.fixture
+def remote(tmp_path):
+    folder = tmp_path / "remote"
+    folder.mkdir()
+    (folder / "a.nc").write_bytes(b"alpha")
+    (folder / "b.nc").write_bytes(b"beta")
+    return folder
+
+
+def download(remote, name, md5="auto"):
+    content = (remote / name).read_bytes()
+    checksum = hashlib.md5(content).hexdigest() if md5 == "auto" else md5
+    return Download(name=name, url=(remote / name).as_uri(), md5=checksum)
+
+
+def run(tmp_path, downloads):
+    return fetch("test-source", downloads, data_dir=tmp_path / "data",
+                 sources_dir=tmp_path, workers=2, today=TODAY)
+
+
+def test_fetch_stores_by_sha256_and_writes_lock(tmp_path, remote):
+    lock = run(tmp_path, [download(remote, "a.nc"), download(remote, "b.nc", md5=None)])
+    a = lock.get("a.nc")
+    assert a.sha256 == hashlib.sha256(b"alpha").hexdigest()
+    assert a.md5_verified and not lock.get("b.nc").md5_verified
+    stored = raw_path(tmp_path / "data", a.sha256)
+    assert stored.read_bytes() == b"alpha"
+    assert not stored.stat().st_mode & 0o222
+    assert load_lock(tmp_path, "test-source") == lock
+
+
+def test_rerun_skips_stored_files(tmp_path, remote):
+    run(tmp_path, [download(remote, "a.nc")])
+    (remote / "a.nc").write_bytes(b"changed upstream")
+    lock = run(tmp_path, [download(remote, "a.nc", md5=None)])
+    assert lock.get("a.nc").sha256 == hashlib.sha256(b"alpha").hexdigest()
+
+
+def test_md5_mismatch_raises_and_keeps_good_files(tmp_path, remote):
+    with pytest.raises(ChecksumMismatch):
+        run(tmp_path, [download(remote, "a.nc"), download(remote, "b.nc", md5="0" * 32)])
+    lock = load_lock(tmp_path, "test-source")
+    assert [f.name for f in lock.files] == ["a.nc"]
+    assert not list((tmp_path / "data" / "raw" / "tmp").iterdir())

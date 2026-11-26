@@ -1,0 +1,147 @@
+"""Download source files, verify them, and store them by SHA-256.
+
+Originals are immutable and live at <data>/raw/sha256/<aa>/<hash>.
+sources/<id>.lock.json records what was downloaded and when, so a rerun skips
+files it already has.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import os
+import tempfile
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict, Field
+
+CHUNK = 1 << 20
+USER_AGENT = "atlas-pipeline"
+
+
+@dataclass(frozen=True)
+class Download:
+    name: str
+    url: str
+    # The provider's checksum. None when the provider publishes none.
+    md5: str | None
+
+
+class LockedFile(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    name: str
+    url: str
+    md5: str | None
+    md5_verified: bool
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    size: int
+    retrieved_on: dt.date
+
+
+class SourceLock(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    source_id: str
+    files: tuple[LockedFile, ...]
+
+    def get(self, name: str) -> LockedFile:
+        for file in self.files:
+            if file.name == name:
+                return file
+        raise KeyError(f"{self.source_id} has no fetched file {name!r}")
+
+
+class ChecksumMismatch(RuntimeError):
+    pass
+
+
+def raw_path(data_dir: Path, sha256: str) -> Path:
+    return data_dir / "raw" / "sha256" / sha256[:2] / sha256
+
+
+def lock_path(sources_dir: Path, source_id: str) -> Path:
+    return sources_dir / f"{source_id}.lock.json"
+
+
+def load_lock(sources_dir: Path, source_id: str) -> SourceLock | None:
+    path = lock_path(sources_dir, source_id)
+    return SourceLock.model_validate_json(path.read_text()) if path.exists() else None
+
+
+def fetch(
+    source_id: str,
+    downloads: list[Download],
+    *,
+    data_dir: Path,
+    sources_dir: Path,
+    workers: int = 4,
+    today: dt.date | None = None,
+) -> SourceLock:
+    """Download every file not already stored, then rewrite the lock file.
+
+    Files that downloaded before a failure stay recorded, so a rerun resumes.
+    """
+    today = today or dt.date.today()
+    existing = load_lock(sources_dir, source_id)
+    have = {f.name: f for f in existing.files} if existing else {}
+    todo = [
+        d for d in downloads
+        if not (d.name in have and have[d.name].url == d.url
+                and raw_path(data_dir, have[d.name].sha256).exists())
+    ]
+
+    results: dict[str, LockedFile] = dict(have)
+    errors: list[BaseException] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(_download, d, data_dir, today): d for d in todo}
+        for future, download in futures.items():
+            try:
+                results[download.name] = future.result()
+                print(f"fetched {download.name}")
+            except Exception as error:  # noqa: BLE001 - reported after the lock is saved
+                errors.append(error)
+
+    lock = SourceLock(source_id=source_id, files=tuple(sorted(results.values(), key=lambda f: f.name)))
+    lock_path(sources_dir, source_id).write_text(lock.model_dump_json(indent=2) + "\n")
+    if errors:
+        raise errors[0]
+    return lock
+
+
+def _download(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
+    tmp_dir = data_dir / "raw" / "tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    md5, sha256, size = hashlib.md5(), hashlib.sha256(), 0
+    request = urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT})
+    with tempfile.NamedTemporaryFile(dir=tmp_dir, delete=False) as tmp:
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                while chunk := response.read(CHUNK):
+                    tmp.write(chunk)
+                    md5.update(chunk)
+                    sha256.update(chunk)
+                    size += len(chunk)
+            if download.md5 is not None and md5.hexdigest() != download.md5:
+                raise ChecksumMismatch(
+                    f"{download.name}: md5 {md5.hexdigest()} does not match the provider's {download.md5}"
+                )
+        except BaseException:
+            os.unlink(tmp.name)
+            raise
+    target = raw_path(data_dir, sha256.hexdigest())
+    target.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(tmp.name, target)
+    target.chmod(0o444)
+    return LockedFile(
+        name=download.name,
+        url=download.url,
+        md5=md5.hexdigest(),
+        md5_verified=download.md5 is not None,
+        sha256=sha256.hexdigest(),
+        size=size,
+        retrieved_on=today,
+    )

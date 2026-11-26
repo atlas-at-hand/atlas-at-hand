@@ -1,10 +1,12 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
 import { parseCoordinates } from './coordinates';
+import { type ActiveLayer, activeLayers, dataUrl, useCatalogue } from './data/catalogue';
+import { shownDate, sourceDate } from './data/describe';
 import { eraLabels, locale, t } from './i18n';
 import { LAYERS, MAX_YEAR, MIN_YEAR, VIEW_MODES } from './state/mapState';
 import { store, useMapState } from './state/store';
-import { CesiumView } from './views/CesiumView';
+import { CesiumView, type Overlay } from './views/CesiumView';
 import { TextView } from './views/TextView';
 
 // Height for the camera after a coordinate search, in metres.
@@ -12,6 +14,22 @@ const SEARCH_HEIGHT = 1_500_000;
 
 export function App() {
   const state = useMapState();
+  const { catalogue, status } = useCatalogue(state.release);
+  const active = useMemo(
+    () => activeLayers(catalogue, state.layers, state.year),
+    [catalogue, state.layers, state.year],
+  );
+  const overlays = useMemo<Overlay[]>(
+    () =>
+      active.map(({ product, snapshot }) => ({
+        group: product.id,
+        key: snapshot.image,
+        url: dataUrl(state.release, snapshot.image),
+        rectangle: product.rectangle,
+        credit: product.attribution,
+      })),
+    [active, state.release],
+  );
   return (
     <div className="app">
       <aside className="panel">
@@ -20,15 +38,20 @@ export function App() {
         <DateControl year={state.year} />
         <fieldset>
           <legend>{t('layers')}</legend>
+          {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
+          {status === 'error' && <p className="error">{t('catalogueError')}</p>}
           {LAYERS.map((layer) => (
-            <label key={layer} className="check">
-              <input
-                type="checkbox"
-                checked={state.layers.includes(layer)}
-                onChange={() => store.toggleLayer(layer)}
-              />
-              {t(`layer.${layer}`)}
-            </label>
+            <div key={layer} className="layer">
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={state.layers.includes(layer)}
+                  onChange={() => store.toggleLayer(layer)}
+                />
+                {t(`layer.${layer}`)}
+              </label>
+              <LayerStatus entry={active.find((a) => a.layer === layer)} />
+            </div>
           ))}
         </fieldset>
         <fieldset className="modes">
@@ -47,11 +70,39 @@ export function App() {
       </aside>
       <main className="view">
         {state.mode === 'text' ? (
-          <TextView state={state} />
+          <TextView state={state} active={active} />
         ) : (
-          <CesiumView mode={state.mode} camera={state.camera} onCameraChange={store.setCamera} />
+          <CesiumView
+            mode={state.mode}
+            camera={state.camera}
+            overlays={overlays}
+            onCameraChange={store.setCamera}
+          />
         )}
       </main>
+    </div>
+  );
+}
+
+/** The date a layer actually shows, its source date, and its legend. */
+function LayerStatus({ entry }: { entry: ActiveLayer | undefined }) {
+  if (!entry) return null;
+  return (
+    <div className="layer-status" data-testid={`layer-status-${entry.layer}`}>
+      <p>
+        {t('shown')}: {shownDate(entry)}
+        <br />
+        {sourceDate(entry)}
+      </p>
+      <ul className="legend">
+        {entry.product.legend.map(({ label, colour }) => (
+          <li key={label}>
+            <span className="swatch" style={{ background: colour }} />
+            {label}
+          </li>
+        ))}
+      </ul>
+      {!entry.product.publishable && <p className="notice">{t('internalOnly')}</p>}
     </div>
   );
 }

@@ -16,10 +16,11 @@ describe('chronology', () => {
     expect(() => parseYear(text)).toThrow(RangeError);
   });
 
-  it('formats with locale digit grouping', () => {
+  it('groups digits from five digits up', () => {
     expect(formatYear(-19999)).toBe('20,000 BCE');
     expect(formatYear(0)).toBe('1 BCE');
-    expect(formatYear(2026)).toBe('2,026 CE');
+    expect(formatYear(2026)).toBe('2026 CE');
+    expect(formatYear(-9699)).toBe('9700 BCE');
     expect(formatYear(-19999, 'de', { BCE: 'v. Chr.', CE: 'n. Chr.' })).toBe('20.000 v. Chr.');
   });
 });

@@ -8,8 +8,10 @@ The project skills in `.claude/skills/` hold the rules from the spec that are ea
 
 - `pipeline/` is the Python data pipeline (uv). Run `uv run pytest` there. The schema tests need `docker compose up -d db` at the repo root and `ATLAS_TEST_DATABASE_URL=postgresql://atlas:atlas@localhost:54330/atlas`. Without that variable they skip locally and fail in CI.
 - `db/migrations/` holds the PostGIS schema as numbered SQL files. `uv run atlas migrate` applies them to `ATLAS_DATABASE_URL`.
-- `sources/` holds one reviewed source record per upstream source version.
-- `web/` is the React and Cesium app (pnpm). Run `pnpm dev`, `pnpm test` for unit tests, and `pnpm e2e` for Playwright.
+- `sources/` holds one reviewed source record per upstream source version, plus a `.lock.json` per fetched source.
+- `uv run atlas fetch <source-id>` downloads a source into `data/raw/`. `uv run atlas derive <source-id>` builds its products into `data/derived/` (Cloud Optimized GeoTIFF) and `data/web/<release>/` (catalogue and display images).
+- `data/` holds model data whose licences do not yet allow publishing. It is gitignored, and the Vite dev and preview servers serve `data/web` at `/data/` without copying it into `dist/`. Keep it out of anything published.
+- `web/` is the React and Cesium app (pnpm). Run `pnpm dev`, `pnpm test` for unit tests, and `pnpm e2e` for Playwright. The e2e tests serve a fixture catalogue, and they reuse a preview server already on port 4173, so stop any running preview first.
 - `shared/chronology-cases.json` holds test cases that both the Python and TypeScript chronology code must pass.
 
 ## Installed skills to use

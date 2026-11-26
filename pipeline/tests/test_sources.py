@@ -2,7 +2,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from atlas.sources import SourceRecord, Unknown, import_blockers, load_source, load_sources
+from atlas.sources import SourceRecord, Unknown, publication_blockers, load_source, load_sources
 
 COMPLETE = {
     "id": "example-dem-2024",
@@ -20,6 +20,7 @@ COMPLETE = {
     "spatial_coverage": "global",
     "temporal_coverage": "modern",
     "time_slices": "single snapshot",
+    "bp_epoch": "not_applicable",
     "grid_spacing": "15 arc-seconds",
     "cell_registration": "centre",
     "horizontal_crs": "EPSG:4326",
@@ -32,7 +33,7 @@ COMPLETE = {
 def test_complete_record_validates():
     record = SourceRecord.model_validate(COMPLETE)
     assert isinstance(record.doi, Unknown)
-    assert import_blockers(record) == []
+    assert publication_blockers(record) == []
 
 
 def test_every_review_field_is_required():
@@ -59,8 +60,22 @@ def test_unexpected_fields_rejected():
         ({"redistribution": {"unknown": "terms silent"}}, ["redistribution unknown: terms silent"]),
     ],
 )
-def test_import_blockers(overrides, expected):
-    assert import_blockers(SourceRecord.model_validate(COMPLETE | overrides)) == expected
+def test_publication_blockers(overrides, expected):
+    assert publication_blockers(SourceRecord.model_validate(COMPLETE | overrides)) == expected
+
+
+@pytest.mark.parametrize(
+    ("bp_epoch", "expected"),
+    [
+        (1950, 1950),
+        ({"assumed": 1950, "reason": "radiocarbon convention"}, 1950),
+        ({"unknown": "not stated"}, None),
+        ("not_applicable", None),
+    ],
+)
+def test_conversion_epoch(bp_epoch, expected):
+    record = SourceRecord.model_validate(COMPLETE | {"bp_epoch": bp_epoch})
+    assert record.conversion_epoch() == expected
 
 
 def test_file_name_must_match_id(tmp_path):

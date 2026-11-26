@@ -6,15 +6,28 @@ import {
   GridImageryProvider,
   ImageryLayer,
   Math as CesiumMath,
+  Rectangle,
   SceneMode,
+  SingleTileImageryProvider,
 } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import { useEffect, useRef } from 'react';
 import type { Camera } from '../state/mapState';
 
+/** One image draped on the globe. `group` stays the same while `key` changes with the date. */
+export interface Overlay {
+  group: string;
+  key: string;
+  url: string;
+  /** West, south, east, north in degrees. */
+  rectangle: [number, number, number, number];
+  credit: string;
+}
+
 interface Props {
   mode: 'globe' | 'flat';
   camera: Camera;
+  overlays: Overlay[];
   onCameraChange: (camera: Camera) => void;
 }
 
@@ -60,9 +73,16 @@ function differs(a: Camera, b: Camera): boolean {
   );
 }
 
-export function CesiumView({ mode, camera, onCameraChange }: Props) {
+function createOverlayLayer({ url, rectangle, credit }: Overlay): ImageryLayer {
+  return ImageryLayer.fromProviderAsync(
+    SingleTileImageryProvider.fromUrl(url, { rectangle: Rectangle.fromDegrees(...rectangle), credit }),
+  );
+}
+
+export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<CesiumWidget | null>(null);
+  const shown = useRef(new Map<string, { key: string; layer: ImageryLayer }>());
   // Read the latest values inside Cesium callbacks without recreating the widget.
   const latest = useRef({ camera, onCameraChange });
   latest.current = { camera, onCameraChange };
@@ -70,6 +90,7 @@ export function CesiumView({ mode, camera, onCameraChange }: Props) {
   useEffect(() => {
     const widget = createWidget(containerRef.current!, mode);
     widgetRef.current = widget;
+    shown.current.clear();
     setView(widget, latest.current.camera);
     const removeMoveEnd = widget.camera.moveEnd.addEventListener(() => {
       latest.current.onCameraChange(readCamera(widget));
@@ -84,7 +105,7 @@ export function CesiumView({ mode, camera, onCameraChange }: Props) {
       widget.destroy();
       widgetRef.current = null;
     };
-    // The widget is created once. Mode and camera changes are applied below.
+    // The widget is created once. Mode, camera and overlay changes are applied below.
   }, []);
 
   useEffect(() => {
@@ -100,6 +121,38 @@ export function CesiumView({ mode, camera, onCameraChange }: Props) {
     const widget = widgetRef.current;
     if (widget && differs(readCamera(widget), camera)) setView(widget, camera);
   }, [camera]);
+
+  useEffect(() => {
+    const widget = widgetRef.current;
+    if (!widget) return;
+    const layers = widget.imageryLayers;
+    const remove = (layer: ImageryLayer) => {
+      if (!widget.isDestroyed() && layers.contains(layer)) layers.remove(layer, true);
+    };
+    const wanted = new Set(overlays.map((o) => o.group));
+    for (const [group, entry] of shown.current) {
+      if (!wanted.has(group)) {
+        remove(entry.layer);
+        shown.current.delete(group);
+      }
+    }
+    for (const overlay of overlays) {
+      const previous = shown.current.get(overlay.group);
+      if (previous?.key === overlay.key) continue;
+      const layer = createOverlayLayer(overlay);
+      layers.add(layer);
+      shown.current.set(overlay.group, { key: overlay.key, layer });
+      // Keep the previous date's image until the new one has loaded, so scrubbing does not flicker.
+      if (previous) {
+        layer.readyEvent.addEventListener(() => remove(previous.layer));
+        layer.errorEvent.addEventListener(() => remove(previous.layer));
+      }
+    }
+    for (const overlay of overlays) {
+      const layer = shown.current.get(overlay.group)?.layer;
+      if (layer) layers.raiseToTop(layer);
+    }
+  }, [overlays]);
 
   return <div ref={containerRef} className="cesium-view" data-testid="cesium-view" />;
 }
