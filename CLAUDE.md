@@ -4,6 +4,14 @@ A public atlas of Earth's physical geography from 20,000 BCE to today. The full 
 
 The project skills in `.claude/skills/` hold the rules from the spec that are easy to get wrong. Once code implements a rule, the code becomes the source of truth, and the skill should point to it instead of restating it.
 
+## Layout and commands
+
+- `pipeline/` is the Python data pipeline (uv). Run `uv run pytest` there. The schema tests need `docker compose up -d db` at the repo root and `ATLAS_TEST_DATABASE_URL=postgresql://atlas:atlas@localhost:54330/atlas`. Without that variable they skip locally and fail in CI.
+- `db/migrations/` holds the PostGIS schema as numbered SQL files. `uv run atlas migrate` applies them to `ATLAS_DATABASE_URL`.
+- `sources/` holds one reviewed source record per upstream source version.
+- `web/` is the React and Cesium app (pnpm). Run `pnpm dev`, `pnpm test` for unit tests, and `pnpm e2e` for Playwright.
+- `shared/chronology-cases.json` holds test cases that both the Python and TypeScript chronology code must pass.
+
 ## Installed skills to use
 
 - `anthropic-skills:deep-research` when reviewing a data source's coverage, methods and licence before import.
@@ -12,4 +20,3 @@ The project skills in `.claude/skills/` hold the rules from the spec that are ea
 - `dataviz` for coverage maps, uncertainty legends and evidence-class legends.
 - `artifact-diagramming` for pipeline and release diagrams meant for contributors.
 - `code-review` and `security-review` before merging. Security review matters most for the feature API and export endpoints.
-- `init` to expand this file once the repo has code.

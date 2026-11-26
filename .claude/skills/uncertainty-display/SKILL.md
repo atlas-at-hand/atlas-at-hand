@@ -17,7 +17,7 @@ Every record belongs to exactly one class, and each class has its own legend and
 
 ## Uncertainty states
 
-Store uncertainty as a state plus an optional value:
+Store uncertainty as a state plus an optional value. The `uncertainty_*` columns of `atlas.feature_version` implement this, and the `uncertainty_matches_state` constraint enforces it.
 
 | State | Meaning |
 | --- | --- |

@@ -1,0 +1,177 @@
+:root {
+  --bg: #f6f7f8;
+  --panel: #ffffff;
+  --text: #1b2430;
+  --muted: #5b6878;
+  --border: #d5dbe2;
+  --accent: #1f6feb;
+  --error: #b42318;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f151c;
+    --panel: #161e27;
+    --text: #e4e9ef;
+    --muted: #9aa7b6;
+    --border: #2b3643;
+    --accent: #58a6ff;
+    --error: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100%;
+}
+
+.panel {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.panel label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.panel input:not([type]),
+.panel input[type='range'] {
+  width: 100%;
+}
+
+.panel input:not([type]) {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.panel input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.85rem;
+  margin: 4px 0 0;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.panel label.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 400;
+  margin: 2px 0;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modes legend {
+  width: 100%;
+}
+
+.modes button {
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.modes button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.view {
+  position: relative;
+  min-width: 0;
+}
+
+.cesium-view {
+  position: absolute;
+  inset: 0;
+}
+
+.text-view {
+  padding: 24px;
+  max-width: 60ch;
+}
+
+.text-view dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+.text-view dt {
+  color: var(--muted);
+}
+
+.text-view dd {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(60vh, 1fr);
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

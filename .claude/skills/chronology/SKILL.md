@@ -5,7 +5,7 @@ description: Astronomical-year chronology rules. Use when parsing, storing, conv
 
 # Chronology
 
-Source rules: `docs/spec.md` sections 3 and 5 (Data model, Chronology).
+Source rules: `docs/spec.md` sections 3 and 5 (Data model, Chronology). Code: `pipeline/src/atlas/chronology.py` and `web/src/chronology.ts`. Add new test cases to `shared/chronology-cases.json` so that both implementations run them.
 
 ## Astronomical years
 
@@ -28,7 +28,7 @@ Store astronomical years as plain integers in Python, TypeScript and PostGIS. Ca
 - PostgreSQL `date` and `timestamp` stop at 4713 BC and number BC years without a year zero.
 - JavaScript `Date` is proleptic Gregorian with a year zero, which mismatches any library that assumes historical numbering.
 
-For intervals in PostgreSQL, use two `int4` columns or `int4range`. `int4range` normalizes to an exclusive upper bound `[a,b)`, so an interval ending in year b is stored as `[a, b+1)`. Pick one convention per table and write it in the column comment.
+In PostgreSQL, `feature_version` stores inclusive `valid_from` and `valid_to` integers. A generated `valid_years int4range` column mirrors them for indexed queries. `int4range` normalizes to an exclusive upper bound, so `valid_years` for 100 to 200 reads back as `[100,201)`. Write new interval columns the same way, and query with `valid_years @> year`.
 
 ## Two kinds of date
 

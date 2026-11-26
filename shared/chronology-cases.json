@@ -1,0 +1,29 @@
+{
+  "_comment": "Test cases shared by pipeline/tests/test_chronology.py and web/src/chronology.test.ts. Both implementations must pass all of them.",
+  "era": [
+    { "astronomical": 2026, "year": 2026, "era": "CE" },
+    { "astronomical": 1950, "year": 1950, "era": "CE" },
+    { "astronomical": 1, "year": 1, "era": "CE" },
+    { "astronomical": 0, "year": 1, "era": "BCE" },
+    { "astronomical": -1, "year": 2, "era": "BCE" },
+    { "astronomical": -19050, "year": 19051, "era": "BCE" },
+    { "astronomical": -19999, "year": 20000, "era": "BCE" }
+  ],
+  "parse": [
+    { "text": "20000 BCE", "astronomical": -19999 },
+    { "text": "20,000 BCE", "astronomical": -19999 },
+    { "text": "20000 BC", "astronomical": -19999 },
+    { "text": "  1 bce ", "astronomical": 0 },
+    { "text": "1 CE", "astronomical": 1 },
+    { "text": "1950 AD", "astronomical": 1950 },
+    { "text": "2026ce", "astronomical": 2026 }
+  ],
+  "parse_invalid": ["", "BCE", "1950", "-19999", "0 BCE", "0 CE", "12.5 BCE", "1,95 CE", "20000 BP", "1 BCE CE"],
+  "bp": [
+    { "age": 21000, "unit": "a", "epoch": 1950, "astronomical": -19050 },
+    { "age": 21, "unit": "ka", "epoch": 1950, "astronomical": -19050 },
+    { "age": 11.7, "unit": "ka", "epoch": 2000, "astronomical": -9700 },
+    { "age": 0, "unit": "a", "epoch": 1950, "astronomical": 1950 },
+    { "age": 1950, "unit": "a", "epoch": 1950, "astronomical": 0 }
+  ]
+}
