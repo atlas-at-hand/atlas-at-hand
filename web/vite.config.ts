@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 import type { Connect, Plugin } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { defineConfig } from 'vitest/config';
+import { parseRange } from './src/data/httpRange.ts';
 
 // Cesium loads workers and assets at runtime from CESIUM_BASE_URL, which
 // index.html sets to /cesium/.
@@ -14,7 +15,9 @@ const CONTENT_TYPES: Record<string, string> = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.tif': 'image/tiff',
 };
+
 
 /**
  * Serve pipeline output from <data>/web at /data/ on the local dev and preview
@@ -35,6 +38,24 @@ function atlasData(): Plugin {
     }
     res.setHeader('Content-Type', CONTENT_TYPES[path.extname(file)] ?? 'application/octet-stream');
     res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Accept-Ranges', 'bytes');
+    // GeoTIFF readers fetch single blocks of a Cloud Optimized GeoTIFF with range requests.
+    const size = statSync(file).size;
+    const range = parseRange(req.headers.range, size);
+    if (range === 'invalid') {
+      res.statusCode = 416;
+      res.setHeader('Content-Range', `bytes */${size}`);
+      res.end();
+      return;
+    }
+    if (range) {
+      res.statusCode = 206;
+      res.setHeader('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
+      res.setHeader('Content-Length', String(range.end - range.start + 1));
+      createReadStream(file, range).pipe(res);
+      return;
+    }
+    res.setHeader('Content-Length', String(size));
     createReadStream(file).pipe(res);
   };
   return {

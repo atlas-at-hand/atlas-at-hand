@@ -8,6 +8,10 @@ import {
   type LayerId,
   type MapState,
   normalizeCamera,
+  normalizePoint,
+  type Variant,
+  type VariantLayer,
+  VARIANTS,
   VIEW_MODES,
   type ViewMode,
 } from './mapState';
@@ -16,7 +20,7 @@ const RELEASE = /^[a-z0-9][a-z0-9._-]*$/;
 
 export function encodeState(state: MapState): string {
   const { lat, lon, height } = state.camera;
-  return new URLSearchParams({
+  const params = new URLSearchParams({
     lat: String(lat),
     lon: String(lon),
     h: String(height),
@@ -24,7 +28,31 @@ export function encodeState(state: MapState): string {
     layers: state.layers.join(','),
     mode: state.mode,
     r: state.release,
-  }).toString();
+  });
+  // Optional parameters appear only when set, so ordinary links stay short.
+  if (state.compareYear !== null) params.set('t2', String(state.compareYear));
+  if (state.reconstruction !== null) params.set('rec', state.reconstruction);
+  const variants = Object.entries(state.variants).map(([layer, variant]) => `${layer}:${variant}`);
+  if (variants.length) params.set('var', variants.join(','));
+  if (state.inspect) params.set('p', `${state.inspect.lat},${state.inspect.lon}`);
+  return params.toString();
+}
+
+function decodeVariants(raw: string | null): MapState['variants'] {
+  const variants: MapState['variants'] = {};
+  for (const pair of raw?.split(',') ?? []) {
+    const [layer, variant] = pair.split(':');
+    const allowed: readonly string[] | undefined = VARIANTS[layer as VariantLayer];
+    if (allowed?.includes(variant ?? '')) variants[layer as VariantLayer] = variant as Variant;
+  }
+  return variants;
+}
+
+function decodePoint(raw: string | null): MapState['inspect'] {
+  const [lat, lon] = (raw ?? '').split(',').map((part) => (part.trim() === '' ? NaN : Number(part)));
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat!) <= 90
+    ? normalizePoint({ lat: lat!, lon: lon! })
+    : null;
 }
 
 export function decodeState(search: string, defaults: MapState = DEFAULT_STATE): MapState {
@@ -54,5 +82,9 @@ export function decodeState(search: string, defaults: MapState = DEFAULT_STATE):
     layers: layers as LayerId[],
     mode: VIEW_MODES.includes(mode as ViewMode) ? (mode as ViewMode) : defaults.mode,
     release: release !== null && RELEASE.test(release) ? release : defaults.release,
+    reconstruction: params.get('rec') !== null && RELEASE.test(params.get('rec')!) ? params.get('rec') : defaults.reconstruction,
+    variants: params.has('var') ? decodeVariants(params.get('var')) : defaults.variants,
+    inspect: params.has('p') ? decodePoint(params.get('p')) : defaults.inspect,
+    compareYear: params.has('t2') && Number.isFinite(number('t2', NaN)) ? clampYear(number('t2', 0)) : defaults.compareYear,
   };
 }

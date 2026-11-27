@@ -2,7 +2,8 @@
 // language means adding a catalogue, not editing components.
 
 import type { EvidenceClass } from './data/catalogue';
-import type { LayerId, ViewMode } from './state/mapState';
+import type { Agreement, ObservationType } from './data/observations';
+import type { LayerId, Variant, ViewMode } from './state/mapState';
 
 const en = {
   appTitle: 'Geographic History Atlas',
@@ -33,6 +34,44 @@ const en = {
   internalOnly: 'Internal only. The licence does not yet allow publishing this layer.',
   eraBCE: 'BCE',
   eraCE: 'CE',
+  reconstruction: 'Reconstruction',
+  compare: 'Compare with another date',
+  compareDate: 'Second date',
+  inspectHint: 'Click the map to inspect a point.',
+  inspectTitle: 'Inspected point',
+  inspectClose: 'Close',
+  inspectNothing: 'Turn on a layer with data to inspect it.',
+  inspectLoading: 'Reading values.',
+  inspectAlternative: '{reconstruction}, {date}',
+  readingElevation: '{value} relative to the sea level of the shown date',
+  readingBedrock: 'Bedrock at {value} relative to the sea level of the shown date',
+  readingAnomaly: 'Modern GEBCO value {base}, change since present {change}',
+  readingLand: 'Land',
+  readingSea: 'Sea',
+  readingThickness: '{value} of ice',
+  readingNoIce: 'No ice',
+  readingNone: 'No value here',
+  readingFailed: 'The value could not be read.',
+  notAvailable: 'not available',
+  obsTitle: 'Sea-level observations',
+  obsShown: '{count} within {years} years of the selected date',
+  obsSummaryIndex: 'Against {reconstruction}, the median misfit at {count} index points is {median}, and {within} fall inside the observed range.',
+  obsSummaryLimiting: 'The model agrees with {share} of {count} limiting points.',
+  obsSummaryNearIce: '{count} records lie next to model ice and are not compared.',
+  obsLine: '{type}, {age} ± {uncertainty} years BP: observed {observed} ({low} to {high}), model {model}',
+  obsNearby: 'Sea-level observations within {km} km',
+  'agreement.within': 'Model inside the observed range',
+  'agreement.too_high': 'Model sea level too high',
+  'agreement.too_low': 'Model sea level too low',
+  'agreement.near_ice': 'Next to model ice, not compared',
+  'agreement.no_model': 'No model value',
+  'obsType.index': 'Index point',
+  'obsType.marine_limiting': 'Marine limiting point',
+  'obsType.terrestrial_limiting': 'Terrestrial limiting point',
+  'variant.surface': 'Top surface',
+  'variant.bedrock': 'Bedrock beneath the ice',
+  'variant.extent': 'Extent',
+  'variant.thickness': 'Thickness',
   'mode.globe': 'Globe',
   'mode.flat': 'Flat map',
   'mode.text': 'Text',
@@ -46,7 +85,15 @@ const en = {
   'evidence.reconstruction': 'Published reconstruction',
   'evidence.derived_estimate': 'Atlas-derived estimate',
 } satisfies Record<string, string> &
-  Record<`layer.${LayerId}` | `mode.${ViewMode}` | `evidence.${EvidenceClass}`, string>;
+  Record<
+    | `layer.${LayerId}`
+    | `mode.${ViewMode}`
+    | `evidence.${EvidenceClass}`
+    | `variant.${Variant}`
+    | `agreement.${Agreement}`
+    | `obsType.${ObservationType}`,
+    string
+  >;
 
 export type MessageKey = keyof typeof en;
 

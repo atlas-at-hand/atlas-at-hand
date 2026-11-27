@@ -58,4 +58,22 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - All 261 slices are in one 812 MB file of doubles. Read one slice at a time.
 - No variable has a units attribute, and the time axis needs units set by hand.
 - `HDC` is the ice-shelf top and `HDCB` the shelf base. There is no seafloor under shelves and no bedrock variable.
-- `ICEM` is a fraction, so the importer needs a threshold. Ice thickness `HGLOBH` is in a separate file on a 0.5 by 0.25 degree grid with longitudes from 180.25 to 539.75.
+- `ICEM` is a fraction. `atlas.importers.glac1d.ICE_THRESHOLD` holds the atlas's majority rule. Ice thickness `HGLOBH` is in a separate netCDF-4 file on a 0.5 by 0.25 degree grid with longitudes from 180.25 to 539.75.
+- Read `HGLOBH` with GDAL's `netcdf:<path>:HGLOBH` prefix. GDAL flips the rows north-up and places the grid from -180, and band n is time step n, in the same order as the topography file.
+- The topography longitudes are cell centres (0.5 to 359.5), unlike ICE-6G_C's 10-minute west edges. Subtract half a cell before `atlas.surface.to_north_up`.
+
+### gapslip-2.1
+
+Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_calibrated` reads the zip as delivered.
+
+- The Zenodo zip is a snapshot of the GitHub repository. The records are split across 293 folders under `sea_level_data/<Region>/<Location>/`, and some locations nest a subregion folder. Each folder has a `data.ods` and a `calibrated.txt`.
+- `calibrated.txt` is tab-separated with no header. `CALIBRATED_COLUMNS` in the importer gives its 10 column names.
+- The folder `Proxy_Based_Sea_Level` holds 1,943 global deep-sea proxy estimates, not local observations. Exclude it from residuals and from the points layer.
+- `indicator_type` is 0 for an index point, -1 for marine-limiting and 1 for terrestrial-limiting, written as both `0` and `0.0`. A limiting point bounds sea level from one side only, so it gives a one-sided residual, not a distance.
+- `median_age` is the midpoint of the 2-sigma calibrated range, not a median. `age_uncertainty` is half the width of that range. Radiocarbon ages count from 1950. For non-radiocarbon ages (U-Th, OSL, varves and others) the provider copied the published age unchanged and doubled its error, and the epoch is undocumented. Read `Dating_Method` in `data.ods` to tell the two apart. It has about 25 inconsistent spellings.
+- `data.ods` keeps the uncalibrated 14C age with its 1-sigma error and a `Curve` code. Despite its name, `Reservoir_age` holds Marine20 delta-R. In the `data.ods` header, `Region` holds the location name.
+- `rsl_upper` and `rsl_lower` are positive offsets from `rsl`, and in some rows the two differ. Records carry no sample elevation, indicative range or reference water level, so RSL cannot be recomputed from GAPSLIP alone.
+- Duplicates: Kikaijima appears six times, once per uplift-rate correction, and Bonaparte Gulf and the Sahul Shelf have alternative interpretations. `sample_code` repeats 362 times and is sometimes a made-up ID with trailing spaces, so it is not a key.
+- Ages reach 439,400 BP. 1,088 geological rows are older than 21,950 BP, the atlas start.
+- `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
+- The GitHub `v2.2` branch has newer data and no DOI, and it stops publishing `data.ods`. Treat it as a new source record if it is ever released.

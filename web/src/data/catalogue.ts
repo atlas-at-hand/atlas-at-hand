@@ -2,7 +2,7 @@
 // Keep these types in step with the Python models.
 
 import { useEffect, useState } from 'react';
-import { LAYERS, type LayerId } from '../state/mapState';
+import { LAYERS, type LayerId, type MapState, variantOf } from '../state/mapState';
 
 export type EvidenceClass = 'observation' | 'reconstruction' | 'derived_estimate';
 
@@ -15,12 +15,24 @@ export interface Snapshot {
   image?: string | null;
   /** Tiles in Cesium's geographic tiling scheme, with {z}, {x} and {y} in the path. */
   tiles?: string | null;
+  /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
+  values?: string | null;
+}
+
+export interface Values {
+  quantity: 'elevation' | 'surface_class' | 'thickness';
+  units?: string | null;
+  classes: { value: number; label: string }[];
+  /** Raster of the modern base the anomaly method started from. */
+  base?: string | null;
 }
 
 export interface Product {
   id: string;
   layer: LayerId;
+  variant: string;
   reconstruction: string;
+  reconstruction_id: string;
   source_id: string;
   evidence_class: EvidenceClass;
   method: string;
@@ -36,13 +48,46 @@ export interface Product {
   legend: { label: string; colour: string }[];
   /** Deepest tile level, for tiled snapshots. */
   max_level?: number | null;
+  values?: Values | null;
   snapshots: Snapshot[];
+}
+
+export interface ResidualSummary {
+  reconstruction: string;
+  reconstruction_id: string;
+  index_points: number;
+  rms_m: number | null;
+  median_abs_m: number | null;
+  within_band: number | null;
+  limiting_points: number;
+  limiting_consistent: number | null;
+  /** Records next to the model's ice, left out of the figures above. */
+  near_ice: number;
+}
+
+/** Dated point observations in a GeoJSON file, with residuals per reconstruction. */
+export interface ObservationSet {
+  id: string;
+  layer: LayerId;
+  title: string;
+  source_id: string;
+  evidence_class: 'observation';
+  method: string;
+  epoch: number;
+  epoch_assumed: boolean;
+  attribution: string;
+  citation: string;
+  publishable: boolean;
+  path: string;
+  count: number;
+  summaries: ResidualSummary[];
 }
 
 export interface Catalogue {
   release: string;
   generated_at: string;
   products: Product[];
+  observations?: ObservationSet[];
 }
 
 export function dataUrl(release: string, relativePath: string): string {
@@ -101,17 +146,48 @@ export function nearestSnapshot(snapshots: readonly Snapshot[], year: number): S
   return best;
 }
 
+export type Selection = Pick<MapState, 'layers' | 'reconstruction' | 'variants'> & { year: number };
+
+/** The products for a layer and variant, in catalogue order. */
+export function productsFor(catalogue: Catalogue, layer: LayerId, variant: string): Product[] {
+  return catalogue.products.filter((p) => p.layer === layer && p.variant === variant);
+}
+
 /**
- * The first product for each selected layer, in drawing order (LAYERS order).
- * Choosing between alternative reconstructions comes later.
+ * One product per selected layer, in drawing order (LAYERS order): the chosen
+ * variant from the preferred reconstruction, or from the first reconstruction
+ * that has it.
  */
-export function activeLayers(catalogue: Catalogue | null, layers: readonly LayerId[], year: number): ActiveLayer[] {
+export function activeLayers(catalogue: Catalogue | null, selection: Selection): ActiveLayer[] {
   if (!catalogue) return [];
-  return LAYERS.filter((layer) => layers.includes(layer)).flatMap((layer) => {
-    const product = catalogue.products.find((p) => p.layer === layer);
-    const snapshot = product && nearestSnapshot(product.snapshots, year);
+  return LAYERS.filter((layer) => selection.layers.includes(layer)).flatMap((layer) => {
+    const candidates = productsFor(catalogue, layer, variantOf(layer, selection.variants));
+    const product = candidates.find((p) => p.reconstruction_id === selection.reconstruction) ?? candidates[0];
+    const snapshot = product && nearestSnapshot(product.snapshots, selection.year);
     return product && snapshot ? [{ layer, product, snapshot }] : [];
   });
+}
+
+/** The same layer and variant from every other reconstruction, so their disagreement can be shown. */
+export function alternatives(catalogue: Catalogue, entry: ActiveLayer, year: number): ActiveLayer[] {
+  return productsFor(catalogue, entry.layer, entry.product.variant)
+    .filter((p) => p.reconstruction_id !== entry.product.reconstruction_id)
+    .flatMap((product) => {
+      const snapshot = nearestSnapshot(product.snapshots, year);
+      return snapshot ? [{ layer: entry.layer, product, snapshot }] : [];
+    });
+}
+
+/** Reconstructions in the catalogue, in order of first appearance. */
+export function reconstructions(catalogue: Catalogue | null): { id: string; name: string }[] {
+  const seen = new Map<string, string>();
+  for (const p of catalogue?.products ?? []) if (!seen.has(p.reconstruction_id)) seen.set(p.reconstruction_id, p.reconstruction);
+  return [...seen].map(([id, name]) => ({ id, name }));
+}
+
+/** Variants of a layer that the catalogue has data for. */
+export function availableVariants(catalogue: Catalogue | null, layer: LayerId): string[] {
+  return [...new Set((catalogue?.products ?? []).filter((p) => p.layer === layer).map((p) => p.variant))];
 }
 
 /** Where a snapshot's pixels live: one image for the product rectangle, or a tile pyramid. */

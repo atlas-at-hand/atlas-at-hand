@@ -23,8 +23,9 @@ export function parseCoordinates(text: string): LatLon | null {
   return { lat, lon };
 }
 
-export function formatCoordinates({ lat, lon }: LatLon): string {
+/** Four decimals by default (about 10 m). Pass fewer to match a coarser grid. */
+export function formatCoordinates({ lat, lon }: LatLon, digits = 4): string {
   const ns = lat < 0 ? 'S' : 'N';
   const ew = lon < 0 ? 'W' : 'E';
-  return `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lon).toFixed(4)}° ${ew}`;
+  return `${Math.abs(lat).toFixed(digits)}° ${ns}, ${Math.abs(lon).toFixed(digits)}° ${ew}`;
 }

@@ -67,3 +67,20 @@ def bilinear_periodic(
     col, col_weight = _axis_weights(lon_wrapped, np.mod(target_lon, 360))
     out = rows[:, col] * (1 - col_weight) + rows[:, col + 1] * col_weight
     return out.astype(np.float32)
+
+
+def bilinear_points(grid: np.ndarray, lat: np.ndarray, lon: np.ndarray,
+                    point_lat: np.ndarray, point_lon: np.ndarray) -> np.ndarray:
+    """Bilinear values at scattered points from a global grid of cell centres.
+
+    Same conventions as bilinear_periodic, but one value per (lat, lon) pair
+    rather than a grid of all combinations. `grid` may carry leading axes, such
+    as time, and the result keeps them: (..., points).
+    """
+    lon_wrapped = np.concatenate(([lon[-1] - 360], lon, [lon[0] + 360]))
+    grid_wrapped = np.concatenate((grid[..., -1:], grid, grid[..., :1]), axis=-1)
+    row, row_weight = _axis_weights(lat, np.asarray(point_lat, dtype=float))
+    col, col_weight = _axis_weights(lon_wrapped, np.mod(np.asarray(point_lon, dtype=float), 360))
+    top = grid_wrapped[..., row, col] * (1 - col_weight) + grid_wrapped[..., row, col + 1] * col_weight
+    bottom = grid_wrapped[..., row + 1, col] * (1 - col_weight) + grid_wrapped[..., row + 1, col + 1] * col_weight
+    return top * (1 - row_weight) + bottom * row_weight

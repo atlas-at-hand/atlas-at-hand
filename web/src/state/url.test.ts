@@ -8,6 +8,10 @@ const STATE: MapState = {
   layers: ['ice', 'coastline'],
   mode: 'flat',
   release: '2027.1',
+  reconstruction: 'glac-1d',
+  variants: { terrain: 'bedrock', ice: 'thickness' },
+  inspect: { lat: 59.3293, lon: 18.0686 },
+  compareYear: 1950,
 };
 
 describe('share link', () => {
@@ -24,6 +28,23 @@ describe('share link', () => {
       ...DEFAULT_STATE,
       camera: normalizeCamera(DEFAULT_STATE.camera),
     });
+  });
+
+  it('leaves optional parameters out until they are set', () => {
+    const query = new URLSearchParams(encodeState(DEFAULT_STATE));
+    expect(['t2', 'rec', 'var', 'p'].filter((key) => query.has(key))).toEqual([]);
+  });
+
+  it('drops invalid variants, points and compare dates', () => {
+    const state = decodeState('var=terrain:lava,ice:thickness,biome:x&p=95,10&t2=abc&rec=../x');
+    expect(state.variants).toEqual({ ice: 'thickness' });
+    expect(state.inspect).toBeNull();
+    expect(state.compareYear).toBeNull();
+    expect(state.reconstruction).toBeNull();
+  });
+
+  it('wraps an inspected point like the camera', () => {
+    expect(decodeState('p=10,190').inspect).toEqual({ lat: 10, lon: -170 });
   });
 
   it('distinguishes no layers from the default layers', () => {

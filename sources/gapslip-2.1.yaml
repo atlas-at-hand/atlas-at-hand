@@ -1,0 +1,102 @@
+# Review: reports/GAPSLIP source review.md
+id: gapslip-2.1
+name: GAPSLIP, Global Archive of Paleo Sea Level Indicators and Proxies
+version: >-
+  V2.1, Zenodo release of 2023-11-14 (GitHub tag V2.1, commit 1c72e2f, equal
+  to master). An unreleased v2.2 branch on GitHub has commits up to
+  2026-11-26 and no DOI.
+reviewed_on: 2026-11-27
+url: https://zenodo.org/records/10121689
+doi: 10.5281/zenodo.10121689
+citation: >-
+  The repository readme asks users to cite: Gowan, E. J. (2023). Greenland
+  sea-level data in the Global Archive of Paleo Sea Level Indicators and
+  Proxies (GAPSLIP). GEUS Bulletin 53, 8355. doi:10.34194/geusb.v53.8355.
+  Gowan, E. J. et al. (2022). Nature Communications.
+  doi:10.1038/s41467-022-33954-x. Gowan, E. J. et al. (2021). A new global ice
+  sheet reconstruction for the past 80 000 years. Nature Communications 12,
+  1199. doi:10.1038/s41467-021-21469-w. Also cite the data release,
+  doi:10.5281/zenodo.10121689.
+licence:
+  unknown: >-
+    The two provider documents disagree. LICENSE.txt in the V2.1 zip and on
+    GitHub is CC BY-SA 4.0. The Zenodo record metadata says CC BY 4.0. No
+    document explains the difference. Both permit redistribution, derived
+    products and format conversion with attribution. CC BY-SA would require
+    any published copy, subset or derived points layer to carry CC BY-SA 4.0.
+    The zip also bundles GSHHG coastlines under LGPL-3.0 in GIS/coastlines/.
+licence_url:
+  unknown: >-
+    CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) per
+    LICENSE.txt, or CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    per Zenodo, until the author settles which applies.
+redistribution:
+  unknown: >-
+    Permitted under both candidate licences, but the conditions differ
+    (share-alike or not). Recorded as unknown until the licence conflict is
+    resolved.
+derived_products:
+  unknown: >-
+    Permitted under both candidate licences. Under CC BY-SA, residual tables
+    and point layers built from the records would themselves be CC BY-SA 4.0.
+exports:
+  unknown: >-
+    Format conversion (GeoJSON, GeoParquet) is permitted under both candidate
+    licences. Under CC BY-SA the exported files must carry CC BY-SA 4.0 and a
+    note that they were modified.
+spatial_coverage: >-
+  Point observations in 12 regions, dense in formerly glaciated North
+  America, Greenland, the Baltic and North Sea, the Russian Arctic and
+  Australia. V2.1 has no records for Africa, South America, the
+  Mediterranean, the North American Pacific coast or the British Isles. In
+  the far field only Barbados, the Ganges delta, the Sunda Shelf, the Great
+  Barrier Reef, Bonaparte Gulf and a few Pacific islands are covered. Some
+  positions were estimated in Google Earth and may be tens of kilometres off.
+temporal_coverage: >-
+  0 to 439,400 years BP, mostly Holocene. Of 9,981 geological rows in
+  calibrated.txt (excluding the proxy folder), 2,199 are older than 12 ka,
+  1,233 older than 20 ka and 1,088 older than 21,950 BP, the atlas start.
+  The old rows come almost entirely from far-field sites and include
+  duplicate interpretations (Kikaijima six times). Formerly glaciated
+  regions have almost no records older than 12 to 14 ka.
+time_slices: >-
+  Not applicable, each record has its own age. calibrated.txt gives the
+  midpoint of the 2-sigma calibrated range as median_age (despite the name it
+  is not a median) and the half-width as age_uncertainty, in calendar years
+  BP. data.ods keeps the conventional 14C age with its 1-sigma lab error, the
+  calibration curve code and the Marine20 delta-R (in the column
+  Reservoir_age). Radiocarbon ages were recalibrated with OxCal 4.4.4 against
+  IntCal20, SHCal20 or Marine20. Non-radiocarbon ages (U-Th, OSL,
+  cosmogenic, varves, archaeology, pre-calibrated 14C) are copied unchanged
+  with the error doubled, and their epoch is not documented.
+bp_epoch: 1950
+grid_spacing: Not gridded. One latitude and longitude per record.
+cell_registration: not_gridded
+horizontal_crs:
+  unknown: >-
+    Signed decimal degrees with 1 to 5 decimal places. No document names a
+    datum, and records have no position precision field.
+vertical_reference: >-
+  Relative sea level in metres, positive up, relative to present sea level.
+  Gowan 2023 says the reference is "usually mean sea level" and that most
+  source studies do not report their datum, so the datum is not harmonized.
+  Records store only the final RSL and its 2-sigma bounds, not sample
+  elevation, indicative range or reference water level.
+method: >-
+  Single-author compilation (E. J. Gowan). Most regions are imported from
+  HOLSEA-style regional databases (Engelhart and Horton 2012, Vink 2007,
+  Vacchi 2018, Baranskaya 2018, Mann 2019, Rosentau 2021, plus Australian and
+  Antarctic sets) with fewer fields kept. Greenland was compiled by the author
+  and is called an interim product, "not done with the same level of rigour
+  as a HOLSEA-style database". Each record is a sea-level index point
+  (type 0), marine-limiting point (-1) or terrestrial-limiting point (1).
+  Beach indicative ranges come from IMCalc. No global screening rules or
+  rejection lists are documented. A separate Proxy_Based_Sea_Level folder
+  holds global deep-sea proxy estimates, not local indicators.
+uncertainty: >-
+  Ages and RSL bounds are 2-sigma. RSL_2sigma_upper and RSL_2sigma_lower are
+  positive offsets from RSL and differ in some rows. The error terms are not
+  itemized. Where a source gives no vertical uncertainty, the database uses
+  plus or minus 1 m below 5 m elevation and 20 percent above, capped at 10 m.
+  No tectonic correction for Greenland. Sediment compaction and tidal range
+  change are not discussed.

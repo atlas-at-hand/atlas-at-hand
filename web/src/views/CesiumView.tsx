@@ -1,5 +1,6 @@
 import {
   Cartesian3,
+  Cartographic,
   CesiumWidget,
   Color,
   GeographicProjection,
@@ -7,8 +8,11 @@ import {
   GridImageryProvider,
   ImageryLayer,
   Math as CesiumMath,
+  PointPrimitiveCollection,
   Rectangle,
   SceneMode,
+  ScreenSpaceEventHandler,
+  ScreenSpaceEventType,
   SingleTileImageryProvider,
   UrlTemplateImageryProvider,
 } from 'cesium';
@@ -27,11 +31,21 @@ export interface Overlay {
   credit: string;
 }
 
+type Point = { lat: number; lon: number };
+
 interface Props {
   mode: 'globe' | 'flat';
   camera: Camera;
   overlays: Overlay[];
   onCameraChange: (camera: Camera) => void;
+  /** The inspected point, drawn as a marker. */
+  marker: Point | null;
+  onPick: (point: Point) => void;
+  /** Point observations, drawn as small dots. */
+  points?: { lat: number; lon: number; colour: string }[];
+  /** Shown in a corner, such as the date in a compare view. */
+  label?: string;
+  testId?: string;
 }
 
 // The base layer is a plain graticule. Modern imagery would show today's
@@ -103,13 +117,17 @@ function whenTilesLoaded(widget: CesiumWidget, callback: () => void) {
   });
 }
 
-export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
+const MARKER_COLOUR = '#ff5a36';
+
+export function CesiumView({ mode, camera, overlays, onCameraChange, marker, onPick, points, label, testId }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<CesiumWidget | null>(null);
+  const markersRef = useRef<PointPrimitiveCollection | null>(null);
+  const pointsRef = useRef<PointPrimitiveCollection | null>(null);
   const shown = useRef(new Map<string, { key: string; layer: ImageryLayer }>());
   // Read the latest values inside Cesium callbacks without recreating the widget.
-  const latest = useRef({ camera, onCameraChange });
-  latest.current = { camera, onCameraChange };
+  const latest = useRef({ camera, onCameraChange, onPick });
+  latest.current = { camera, onCameraChange, onPick };
 
   useEffect(() => {
     const widget = createWidget(containerRef.current!, mode);
@@ -123,11 +141,24 @@ export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
     const removeMorph = widget.scene.morphComplete.addEventListener(() => {
       setView(widget, latest.current.camera);
     });
+    // A click without dragging inspects the point under the cursor.
+    const clicks = new ScreenSpaceEventHandler(widget.scene.canvas);
+    clicks.setInputAction(({ position }: ScreenSpaceEventHandler.PositionedEvent) => {
+      const hit = widget.camera.pickEllipsoid(position, widget.scene.globe.ellipsoid);
+      if (!hit) return;
+      const { latitude, longitude } = Cartographic.fromCartesian(hit);
+      latest.current.onPick({ lat: CesiumMath.toDegrees(latitude), lon: CesiumMath.toDegrees(longitude) });
+    }, ScreenSpaceEventType.LEFT_CLICK);
+    pointsRef.current = widget.scene.primitives.add(new PointPrimitiveCollection());
+    markersRef.current = widget.scene.primitives.add(new PointPrimitiveCollection());
     return () => {
+      clicks.destroy();
       removeMoveEnd();
       removeMorph();
       widget.destroy();
       widgetRef.current = null;
+      markersRef.current = null;
+      pointsRef.current = null;
     };
     // The widget is created once. Mode, camera and overlay changes are applied below.
   }, []);
@@ -180,5 +211,43 @@ export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
     }
   }, [overlays]);
 
-  return <div ref={containerRef} className="cesium-view" data-testid="cesium-view" />;
+  useEffect(() => {
+    const markers = markersRef.current;
+    if (!markers) return;
+    markers.removeAll();
+    if (marker) {
+      markers.add({
+        position: Cartesian3.fromDegrees(marker.lon, marker.lat),
+        pixelSize: 10,
+        color: Color.fromCssColorString(MARKER_COLOUR),
+        outlineColor: Color.WHITE,
+        outlineWidth: 2,
+        // Keep the marker visible on the far side of terrain relief.
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      });
+    }
+  }, [marker]);
+
+  useEffect(() => {
+    const collection = pointsRef.current;
+    if (!collection) return;
+    collection.removeAll();
+    for (const { lat, lon, colour } of points ?? []) {
+      collection.add({
+        position: Cartesian3.fromDegrees(lon, lat),
+        pixelSize: 7,
+        color: Color.fromCssColorString(colour),
+        outlineColor: Color.fromCssColorString('#1e2a33'),
+        outlineWidth: 1,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      });
+    }
+  }, [points]);
+
+  return (
+    <div className="cesium-frame">
+      <div ref={containerRef} className="cesium-view" data-testid={testId ?? 'cesium-view'} />
+      {label && <div className="view-label">{label}</div>}
+    </div>
+  );
 }

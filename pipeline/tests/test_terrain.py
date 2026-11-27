@@ -11,7 +11,7 @@ from atlas.catalogue import Snapshot
 from atlas.importers.ice6g_c_1deg import DOWNLOADS as DOWNLOADS_1DEG
 from atlas.importers.ice6g_c_1deg import slice_age as slice_age_1deg
 from atlas.regrid import bilinear_periodic, block_mean, cell_centres
-from atlas.terrain import delta_on_grid, paleo_elevation, upsample_nearest, write_float_cog
+from atlas.terrain import interpolate_to_grid, paleo_elevation, upsample_nearest, west_edges_to_centres, write_float_cog
 
 
 def test_block_mean_skips_nodata():
@@ -49,7 +49,7 @@ def test_delta_uses_model_cell_centres():
     lat = np.array([-45.0, 45.0])
     lon_west = np.array([0.0, 180.0])
     topo = np.array([[10.0, 30.0], [10.0, 30.0]])
-    delta = delta_on_grid(topo, np.zeros_like(topo), lat, lon_west, (2, 4))
+    delta = interpolate_to_grid(topo, lat, west_edges_to_centres(lon_west), (2, 4))
     # Target centres -135, -45, 45 and 135 sit a quarter of the way between the
     # model centres at 90 (10 m) and 270 (30 m), counting across the seam.
     assert delta[0].tolist() == [25.0, 25.0, 15.0, 15.0]

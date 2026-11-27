@@ -1,12 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { activeLayers, type Catalogue, nearestSnapshot, type Product, type Snapshot, snapshotAsset } from './catalogue';
+import {
+  activeLayers,
+  alternatives,
+  type Catalogue,
+  nearestSnapshot,
+  type Product,
+  reconstructions,
+  type Snapshot,
+  snapshotAsset,
+} from './catalogue';
 
 const snap = (year: number): Snapshot => ({ year, original_date: '', original_unit: 'ka BP', image: `${year}.png` });
 
-const product = (id: string, layer: Product['layer'], years: number[]): Product => ({
+const DEFAULT_VARIANT: Partial<Record<Product['layer'], string>> = { terrain: 'surface', ice: 'extent' };
+
+const product = (id: string, layer: Product['layer'], years: number[], reconstruction = 'test'): Product => ({
   id,
   layer,
-  reconstruction: 'Test',
+  variant: DEFAULT_VARIANT[layer] ?? 'default',
+  reconstruction: reconstruction.toUpperCase(),
+  reconstruction_id: reconstruction,
   source_id: 'test',
   evidence_class: 'reconstruction',
   method: 'test',
@@ -44,19 +57,43 @@ describe('activeLayers', () => {
   const catalogue: Catalogue = {
     release: 'dev',
     generated_at: '2026-11-26T00:00:00Z',
-    products: [product('ice', 'ice', [-19050]), product('land', 'coastline', [-19050, 1950])],
+    products: [
+      product('ice', 'ice', [-19050]),
+      { ...product('thick', 'ice', [-19050]), variant: 'thickness' },
+      product('land', 'coastline', [-19050, 1950]),
+      product('land-b', 'coastline', [-18000], 'other'),
+    ],
   };
+  const select = (layers: Product['layer'][], year: number, extra = {}) =>
+    activeLayers(catalogue, { layers, year, reconstruction: null, variants: {}, ...extra });
 
   it('returns selected layers in drawing order with their snapshot', () => {
-    const active = activeLayers(catalogue, ['ice', 'coastline', 'biome'], 1900);
-    expect(active.map((a) => [a.layer, a.snapshot.year])).toEqual([
+    expect(select(['ice', 'coastline', 'biome'], 1900).map((a) => [a.layer, a.snapshot.year])).toEqual([
       ['coastline', 1950],
       ['ice', -19050],
     ]);
   });
 
+  it('picks the chosen variant and the preferred reconstruction', () => {
+    const active = select(['ice', 'coastline'], 0, { variants: { ice: 'thickness' }, reconstruction: 'other' });
+    expect(active.map((a) => a.product.id)).toEqual(['land-b', 'thick']);
+  });
+
+  it('falls back to the first reconstruction that has the layer', () => {
+    expect(select(['ice'], 0, { reconstruction: 'other' })[0]?.product.id).toBe('ice');
+  });
+
+  it('lists the other reconstructions as alternatives', () => {
+    const [coast] = select(['coastline'], -19000);
+    expect(alternatives(catalogue, coast!, -19000).map((a) => [a.product.id, a.snapshot.year])).toEqual([['land-b', -18000]]);
+    expect(reconstructions(catalogue)).toEqual([
+      { id: 'test', name: 'TEST' },
+      { id: 'other', name: 'OTHER' },
+    ]);
+  });
+
   it('is empty without a catalogue', () => {
-    expect(activeLayers(null, ['ice'], 0)).toEqual([]);
+    expect(activeLayers(null, { layers: ['ice'], year: 0, reconstruction: null, variants: {} })).toEqual([]);
   });
 });
 

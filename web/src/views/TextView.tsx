@@ -5,7 +5,14 @@ import { formatResolution, shownDate, sourceDate } from '../data/describe';
 import { eraLabels, locale, t } from '../i18n';
 import type { MapState } from '../state/mapState';
 
-export function TextView({ state, active }: { state: MapState; active: ActiveLayer[] }) {
+interface Props {
+  state: MapState;
+  active: ActiveLayer[];
+  /** Layers at the compare date, when comparing. */
+  compare: ActiveLayer[] | null;
+}
+
+export function TextView({ state, active, compare }: Props) {
   return (
     <article className="text-view" data-testid="text-view">
       <h2>{formatYear(state.year, locale, eraLabels)}</h2>
@@ -14,6 +21,12 @@ export function TextView({ state, active }: { state: MapState; active: ActiveLay
         <dd>{formatCoordinates(state.camera)}</dd>
         <dt>{t('release')}</dt>
         <dd>{state.release}</dd>
+        {state.compareYear !== null && (
+          <>
+            <dt>{t('compareDate')}</dt>
+            <dd>{formatYear(state.compareYear, locale, eraLabels)}</dd>
+          </>
+        )}
       </dl>
       {state.layers.length === 0 && <p>{t('noLayers')}</p>}
       {state.layers.map((layer) => {
@@ -21,7 +34,7 @@ export function TextView({ state, active }: { state: MapState; active: ActiveLay
         return (
           <section key={layer}>
             <h3>{t(`layer.${layer}`)}</h3>
-            {entry ? <LayerDetails entry={entry} /> : <p>{t('noData')}</p>}
+            {entry ? <LayerDetails entry={entry} compared={compare?.find((c) => c.layer === layer)} /> : <p>{t('noData')}</p>}
           </section>
         );
       })}
@@ -29,7 +42,7 @@ export function TextView({ state, active }: { state: MapState; active: ActiveLay
   );
 }
 
-function LayerDetails({ entry }: { entry: ActiveLayer }) {
+function LayerDetails({ entry, compared }: { entry: ActiveLayer; compared: ActiveLayer | undefined }) {
   const { product } = entry;
   return (
     <>
@@ -39,6 +52,14 @@ function LayerDetails({ entry }: { entry: ActiveLayer }) {
         <dd>{shownDate(entry)}</dd>
         <dt>{t('originalDate')}</dt>
         <dd>{sourceDate(entry)}</dd>
+        {compared && (
+          <>
+            <dt>{t('compareDate')}</dt>
+            <dd>
+              {shownDate(compared)}, {sourceDate(compared)}
+            </dd>
+          </>
+        )}
         <dt>{t('evidence')}</dt>
         <dd>
           {t(`evidence.${product.evidence_class}`)}: {product.reconstruction}

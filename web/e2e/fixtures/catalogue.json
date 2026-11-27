@@ -35,15 +35,24 @@
           "year": -19050,
           "original_date": "21",
           "original_unit": "ka BP",
-          "image": "fixture/21ka/land.png"
+          "image": "fixture/21ka/land.png",
+          "values": "fixture/terrain.tif"
         },
         {
           "year": 1950,
           "original_date": "0",
           "original_unit": "ka BP",
-          "image": "fixture/0ka/land.png"
+          "image": "fixture/0ka/land.png",
+          "values": "fixture/terrain.tif"
         }
-      ]
+      ],
+      "reconstruction_id": "fixture",
+      "variant": "default",
+      "values": {
+        "quantity": "elevation",
+        "units": "m",
+        "classes": []
+      }
     },
     {
       "id": "fixture.terrain",
@@ -78,16 +87,239 @@
           "year": -19050,
           "original_date": "21",
           "original_unit": "ka BP",
-          "tiles": "fixture/21ka/terrain/{z}/{x}/{y}.png"
+          "tiles": "fixture/21ka/terrain/{z}/{x}/{y}.png",
+          "values": "fixture/terrain.tif"
         },
         {
           "year": 1950,
           "original_date": "0",
           "original_unit": "ka BP",
-          "tiles": "fixture/0ka/terrain/{z}/{x}/{y}.png"
+          "tiles": "fixture/0ka/terrain/{z}/{x}/{y}.png",
+          "values": "fixture/terrain.tif"
         }
       ],
-      "max_level": 1
+      "max_level": 1,
+      "reconstruction_id": "fixture",
+      "variant": "surface",
+      "values": {
+        "quantity": "elevation",
+        "units": "m",
+        "classes": [],
+        "base": "fixture/base.tif"
+      }
+    },
+    {
+      "id": "fixture.bedrock",
+      "layer": "terrain",
+      "reconstruction": "Fixture reconstruction",
+      "source_id": "fixture",
+      "evidence_class": "reconstruction",
+      "method": "Fixture bedrock method.",
+      "spatial_resolution_m": 3706,
+      "uncertainty": {
+        "state": "unknown"
+      },
+      "epoch": 1950,
+      "epoch_assumed": true,
+      "attribution": "Fixture attribution",
+      "citation": "Fixture citation.",
+      "publishable": false,
+      "rectangle": [
+        -180,
+        -90,
+        180,
+        90
+      ],
+      "legend": [
+        {
+          "label": "1,000 m",
+          "colour": "#d2c48a"
+        }
+      ],
+      "snapshots": [
+        {
+          "year": -19050,
+          "original_date": "21",
+          "original_unit": "ka BP",
+          "tiles": "fixture/21ka/bedrock/{z}/{x}/{y}.png",
+          "values": "fixture/terrain.tif"
+        },
+        {
+          "year": 1950,
+          "original_date": "0",
+          "original_unit": "ka BP",
+          "tiles": "fixture/0ka/bedrock/{z}/{x}/{y}.png",
+          "values": "fixture/terrain.tif"
+        }
+      ],
+      "max_level": 1,
+      "reconstruction_id": "fixture",
+      "variant": "bedrock",
+      "values": {
+        "quantity": "elevation",
+        "units": "m",
+        "classes": [],
+        "base": "fixture/base.tif"
+      }
+    },
+    {
+      "id": "fixture.ice",
+      "layer": "ice",
+      "reconstruction": "Fixture reconstruction",
+      "source_id": "fixture",
+      "evidence_class": "reconstruction",
+      "method": "Fixture method.",
+      "spatial_resolution_m": 18533,
+      "uncertainty": {
+        "state": "unknown"
+      },
+      "epoch": 1950,
+      "epoch_assumed": true,
+      "attribution": "Fixture attribution",
+      "citation": "Fixture citation.",
+      "publishable": false,
+      "rectangle": [
+        -180,
+        -90,
+        180,
+        90
+      ],
+      "legend": [
+        {
+          "label": "Grounded ice",
+          "colour": "#f4f8fb"
+        }
+      ],
+      "snapshots": [
+        {
+          "year": -19050,
+          "original_date": "21",
+          "original_unit": "ka BP",
+          "image": "fixture/21ka/ice.png",
+          "values": "fixture/classes.tif"
+        },
+        {
+          "year": 1950,
+          "original_date": "0",
+          "original_unit": "ka BP",
+          "image": "fixture/0ka/ice.png",
+          "values": "fixture/classes.tif"
+        }
+      ],
+      "reconstruction_id": "fixture",
+      "variant": "extent",
+      "values": {
+        "quantity": "surface_class",
+        "classes": [
+          {
+            "value": 0,
+            "label": "Ocean"
+          },
+          {
+            "value": 1,
+            "label": "Ice-free land"
+          },
+          {
+            "value": 2,
+            "label": "Grounded ice"
+          },
+          {
+            "value": 3,
+            "label": "Floating ice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alt.ice",
+      "layer": "ice",
+      "reconstruction": "Alternative reconstruction",
+      "source_id": "alt",
+      "evidence_class": "reconstruction",
+      "method": "Fixture method.",
+      "spatial_resolution_m": 18533,
+      "uncertainty": {
+        "state": "unknown"
+      },
+      "epoch": 1950,
+      "epoch_assumed": true,
+      "attribution": "Fixture attribution",
+      "citation": "Fixture citation.",
+      "publishable": false,
+      "rectangle": [
+        -180,
+        -90,
+        180,
+        90
+      ],
+      "legend": [
+        {
+          "label": "Grounded ice",
+          "colour": "#f4f8fb"
+        }
+      ],
+      "snapshots": [
+        {
+          "year": -18950,
+          "original_date": "20.9",
+          "original_unit": "ka BP",
+          "image": "fixture/alt/ice.png",
+          "values": "fixture/classes-alt.tif"
+        }
+      ],
+      "reconstruction_id": "alt",
+      "variant": "extent",
+      "values": {
+        "quantity": "surface_class",
+        "classes": [
+          {
+            "value": 0,
+            "label": "Ocean"
+          },
+          {
+            "value": 1,
+            "label": "Ice-free land"
+          },
+          {
+            "value": 2,
+            "label": "Grounded ice"
+          },
+          {
+            "value": 3,
+            "label": "Floating ice"
+          }
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "fixture.rsl",
+      "layer": "coastline",
+      "title": "Relative sea-level observations",
+      "source_id": "fixture",
+      "evidence_class": "observation",
+      "method": "Fixture.",
+      "epoch": 1950,
+      "epoch_assumed": false,
+      "attribution": "Fixture",
+      "citation": "Fixture",
+      "publishable": false,
+      "path": "fixture/observations.geojson",
+      "count": 2,
+      "summaries": [
+        {
+          "reconstruction": "Fixture",
+          "reconstruction_id": "fixture",
+          "index_points": 1,
+          "rms_m": 2.0,
+          "median_abs_m": 2.0,
+          "within_band": 1.0,
+          "limiting_points": 0,
+          "limiting_consistent": null,
+          "near_ice": 0
+        }
+      ]
     }
   ]
 }

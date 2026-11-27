@@ -13,9 +13,28 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/data/dev/catalogue.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: CATALOGUE }),
   );
-  await page.route('**/data/dev/fixture/**', (route) =>
-    route.fulfill({ contentType: 'image/png', body: PNG }),
-  );
+  await page.route('**/data/dev/fixture/**', (route) => {
+    const name = new URL(route.request().url()).pathname.split('/').pop()!;
+    if (name.endsWith('.geojson')) {
+      return route.fulfill({
+        contentType: 'application/geo+json',
+        body: readFileSync(new URL(`./fixtures/${name}`, import.meta.url)),
+      });
+    }
+    if (!name.endsWith('.tif')) return route.fulfill({ contentType: 'image/png', body: PNG });
+    // GeoTIFF readers use range requests, so answer them as the data server does.
+    const file = readFileSync(new URL(`./fixtures/${name}`, import.meta.url));
+    const match = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+    if (!match) return route.fulfill({ contentType: 'image/tiff', body: file });
+    const start = Number(match[1]);
+    const end = Math.min(match[2] ? Number(match[2]) : file.length - 1, file.length - 1);
+    return route.fulfill({
+      status: 206,
+      contentType: 'image/tiff',
+      headers: { 'Content-Range': `bytes ${start}-${end}/${file.length}`, 'Accept-Ranges': 'bytes' },
+      body: file.subarray(start, end + 1),
+    });
+  });
 });
 
 /** Collect console errors, uncaught exceptions and failed requests on the page. */
@@ -117,5 +136,82 @@ test('tiled terrain requests tiles for the nearest snapshot', async ({ page }) =
     expect(match, tile).not.toBeNull();
     expect(Number(match![1])).toBeLessThanOrEqual(1);
   }
+  expect(errors).toEqual([]);
+});
+
+test('inspecting a point shows values, the anomaly split and the alternative', async ({ page }) => {
+  const errors = watchForErrors(page);
+  // The north-west fixture cell: terrain 1500 m on a 300 m base, grounded ice, and land in the alternative.
+  await page.goto('/?t=-19999&layers=terrain,ice&mode=globe&p=45,-135');
+
+  const terrain = page.getByTestId('reading-terrain');
+  await expect(terrain).toContainText('1,500 m relative to the sea level of the shown date');
+  await expect(terrain).toContainText('Modern GEBCO value 300 m, change since present +1,200 m');
+  const ice = page.getByTestId('reading-ice');
+  await expect(ice).toContainText('Grounded ice');
+  await expect(ice).toContainText('Alternative reconstruction, 20.9 ka BP');
+  await expect(ice).toContainText('Ice-free land');
+
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByTestId('inspector')).toHaveCount(0);
+  expect(params(page).has('p')).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('clicking the map inspects that point', async ({ page }) => {
+  await page.goto('/?t=-19999&layers=terrain&mode=flat');
+  const view = page.getByTestId('cesium-view');
+  await expect(view.locator('canvas')).toBeVisible();
+  await page.waitForTimeout(1500);
+  const box = (await view.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect.poll(() => params(page).get('p')).toMatch(/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/);
+  await expect(page.getByTestId('inspector')).toBeVisible();
+});
+
+test('variants and reconstructions switch the product and stay in the link', async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto('/?t=-19999&layers=terrain,ice&mode=globe');
+
+  await page.getByRole('radio', { name: 'Bedrock beneath the ice' }).check();
+  await expect.poll(() => params(page).get('var')).toBe('terrain:bedrock');
+  await page.getByRole('radio', { name: 'Top surface' }).check();
+  await expect.poll(() => params(page).has('var')).toBe(false);
+
+  await page.getByLabel('Reconstruction').selectOption('alt');
+  await expect.poll(() => params(page).get('rec')).toBe('alt');
+  await expect(page.getByTestId('layer-status-ice')).toContainText('20.9 ka BP');
+  // Terrain has no alternative product, so it keeps the first reconstruction.
+  await expect(page.getByTestId('layer-status-terrain')).toContainText('21 ka BP');
+  expect(errors).toEqual([]);
+});
+
+test('compare shows two synchronized views with their own dates', async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto('/?t=-19999&layers=coastline&mode=globe');
+  await page.getByLabel('Compare with another date').check();
+
+  await expect(page.getByTestId('cesium-view-compare')).toBeVisible();
+  await expect.poll(() => params(page).get('t2')).toBe(String(new Date().getFullYear()));
+  await expect(page.getByTestId('layer-compare-coastline')).toContainText('1950 CE');
+  await expect(page.locator('.view-label')).toHaveText(['20,000 BCE', `${new Date().getFullYear()} CE`]);
+
+  await page.getByLabel('Compare with another date').uncheck();
+  await expect(page.getByTestId('cesium-view-compare')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('sea-level observations show with the coastline layer and in the inspector', async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto('/?t=-19999&layers=coastline&mode=flat&p=0,0');
+
+  const status = page.getByTestId('observation-status');
+  await expect(status).toContainText('1 within 500 years of the selected date');
+  await expect(status).toContainText('the median misfit at 1 index points is 2 m, and 100% fall inside');
+  await expect(page.getByTestId('reading-observations')).toContainText('observed -120.0 m (-123.0 m to -117.0 m), model -118 m');
+
+  await page.getByLabel('Coastlines and sea level').uncheck();
+  await expect(page.getByTestId('observation-status')).toHaveCount(0);
+  await expect(page.getByTestId('reading-observations')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

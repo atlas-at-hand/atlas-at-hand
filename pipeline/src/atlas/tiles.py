@@ -124,3 +124,17 @@ def outline(mask: np.ndarray, level: int, colour: str, width_px: int = 1) -> np.
     image = np.zeros((height, width, 4), dtype=np.uint8)
     image[edge] = [int(colour[i:i + 2], 16) for i in (1, 3, 5)] + [255]
     return image
+
+
+# Ice thickness (m) to colour, light to dark. Cells without ice stay transparent.
+THICKNESS_STOPS = [(0, "#eaf3f9"), (500, "#b9d6ea"), (1500, "#6fa3d0"), (2500, "#3b6fb0"), (3500, "#26457f"), (4500, "#1a2552")]
+THICKNESS_ALPHA = 225
+
+
+def thickness_rgba(thickness: np.ndarray) -> np.ndarray:
+    """RGBA uint8. NaN means no ice and becomes transparent."""
+    ice = np.isfinite(thickness)
+    rgba = np.zeros((*thickness.shape, 4), dtype=np.uint8)
+    rgba[..., :3] = np.clip(_ramp(np.nan_to_num(thickness), THICKNESS_STOPS), 0, 255).astype(np.uint8)
+    rgba[..., 3] = np.where(ice, THICKNESS_ALPHA, 0)
+    return rgba

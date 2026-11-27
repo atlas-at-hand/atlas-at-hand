@@ -73,20 +73,19 @@ def gebco_bases(lock: SourceLock, data_dir: Path) -> dict[str, tuple[np.ndarray,
     return out
 
 
-def delta_on_grid(
-    topo: np.ndarray, topo_present: np.ndarray, lat: np.ndarray, lon_west: np.ndarray, shape: tuple[int, int],
+def interpolate_to_grid(
+    field: np.ndarray, lat_centres: np.ndarray, lon_centres: np.ndarray, shape: tuple[int, int],
 ) -> np.ndarray:
-    """Topo(t) - Topo(0) on the model grid, interpolated bilinearly to a north-up global grid.
-
-    Model longitudes are cell west edges (see surface.to_north_up), so the
-    interpolation uses their cell centres.
-    """
+    """Interpolate a model field bilinearly from its cell centres to a north-up global grid."""
     height, width = shape
-    delta = (topo - topo_present).astype(np.float32)
-    lon_centres = lon_west + 180 / len(lon_west)
     target_lat = cell_centres(height, 90, -180 / height)
     target_lon = cell_centres(width, -180, 360 / width)
-    return bilinear_periodic(delta, lat, lon_centres, target_lat, target_lon)
+    return bilinear_periodic(field.astype(np.float32), lat_centres, lon_centres, target_lat, target_lon)
+
+
+def west_edges_to_centres(lon_west: np.ndarray) -> np.ndarray:
+    """ICE-6G_C 10-minute longitudes are cell west edges (see surface.to_north_up)."""
+    return lon_west + 180 / len(lon_west)
 
 
 def upsample_nearest(grid: np.ndarray, shape: tuple[int, int]) -> np.ndarray:

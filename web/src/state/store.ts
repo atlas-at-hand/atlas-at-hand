@@ -1,5 +1,16 @@
 import { useSyncExternalStore } from 'react';
-import { type Camera, clampYear, type LayerId, LAYERS, type MapState, normalizeCamera } from './mapState';
+import {
+  type Camera,
+  clampYear,
+  type LayerId,
+  LAYERS,
+  type MapState,
+  normalizeCamera,
+  normalizePoint,
+  type Variant,
+  type VariantLayer,
+  VARIANTS,
+} from './mapState';
 import { decodeState, encodeState } from './url';
 
 type Listener = () => void;
@@ -11,6 +22,10 @@ export interface MapStore {
   setYear(year: number): void;
   toggleLayer(layer: LayerId): void;
   setMode(mode: MapState['mode']): void;
+  setReconstruction(id: string | null): void;
+  setVariant(layer: VariantLayer, variant: Variant): void;
+  setInspect(point: { lat: number; lon: number } | null): void;
+  setCompareYear(year: number | null): void;
 }
 
 export function createMapStore(initial: MapState): MapStore {
@@ -36,6 +51,16 @@ export function createMapStore(initial: MapState): MapStore {
       update({ ...state, layers: LAYERS.filter((id) => on.has(id)) });
     },
     setMode: (mode) => update({ ...state, mode }),
+    setReconstruction: (reconstruction) => update({ ...state, reconstruction }),
+    setVariant(layer, variant) {
+      const variants = { ...state.variants };
+      // The default variant is left out, so links stay short.
+      if (variant === VARIANTS[layer][0]) delete variants[layer];
+      else variants[layer] = variant;
+      update({ ...state, variants });
+    },
+    setInspect: (point) => update({ ...state, inspect: point && normalizePoint(point) }),
+    setCompareYear: (year) => update({ ...state, compareYear: year === null ? null : clampYear(year) }),
   };
 }
 
