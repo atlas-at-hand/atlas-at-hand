@@ -11,7 +11,7 @@ import datetime as dt
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class _Strict(BaseModel):
@@ -26,8 +26,19 @@ class Snapshot(_Strict):
     year: int
     original_date: str
     original_unit: str
-    # Path relative to the release directory.
-    image: str
+    # Paths relative to the release directory. A snapshot is either one image
+    # for the whole rectangle, or tiles in Cesium's geographic tiling scheme,
+    # with {z}, {x} and {y} in the path and rows counted from the north.
+    image: str | None = None
+    tiles: str | None = None
+
+    @model_validator(mode="after")
+    def _one_kind(self) -> Snapshot:
+        if (self.image is None) == (self.tiles is None):
+            raise ValueError("a snapshot has either an image or tiles")
+        if self.tiles is not None and not all(k in self.tiles for k in ("{z}", "{x}", "{y}")):
+            raise ValueError("a tile path needs {z}, {x} and {y}")
+        return self
 
 
 class LegendEntry(_Strict):
@@ -59,6 +70,8 @@ class Product(_Strict):
     # West, south, east, north in degrees.
     rectangle: tuple[float, float, float, float]
     legend: tuple[LegendEntry, ...]
+    # Deepest tile level, for tiled snapshots.
+    max_level: int | None = None
     snapshots: tuple[Snapshot, ...]
 
 

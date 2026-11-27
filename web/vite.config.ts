@@ -13,6 +13,7 @@ const cesiumBuild = 'node_modules/cesium/Build/Cesium';
 const CONTENT_TYPES: Record<string, string> = {
   '.json': 'application/json',
   '.png': 'image/png',
+  '.webp': 'image/webp',
 };
 
 /**

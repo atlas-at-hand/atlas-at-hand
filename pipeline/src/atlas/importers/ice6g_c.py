@@ -64,6 +64,9 @@ def slice_age(name: str) -> float:
 class Slice:
     lat: np.ndarray
     lon: np.ndarray
+    # Metres above the slice's sea level: the ice surface on grounded ice, the
+    # sea floor under floating ice and ocean.
+    topo: np.ndarray
     # Land fraction, 0 or 100. Excludes floating ice.
     sftlf: np.ndarray
     # Ice fraction, 0 or 100. Includes floating ice.
@@ -75,6 +78,7 @@ def read_slice(path: Path) -> Slice:
         return Slice(
             lat=ds["lat"].values.astype("float64"),
             lon=ds["lon"].values.astype("float64"),
+            topo=ds["Topo"].values.astype("float32"),
             sftlf=ds["sftlf"].values,
             sftgif=ds["sftgif"].values,
         )

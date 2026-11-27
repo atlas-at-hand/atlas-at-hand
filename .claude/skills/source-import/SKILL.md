@@ -50,7 +50,8 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - `Topo` is the seafloor under ice shelves. `Topo_Diff` is not `Topo(t) - Topo(0)` under ice, so compute the delta from `Topo` directly.
 - In the 10-minute files `sftlf` equals `Topo > 0` in every cell, so the provider land mask is the contemporaneous shoreline.
 - Coordinates are float32. Take grid steps from the grid size (360/n, 180/n), not from coordinate differences. `atlas.surface.to_north_up` places longitude values as cell west edges and latitude values as cell centres.
-- The Peltier site's TLS chain fails verification.
+- The Peltier site's TLS chain fails verification and publishes no checksums. `atlas.importers.ice6g_c_1deg` downloads Wayback Machine captures of the provider URLs, pinned by capture timestamp. The Wayback Machine refuses bursts of parallel requests, so rerun `atlas fetch` until every file is in the lock. Each run resumes.
+- GEBCO's netCDF files open in GDAL with the `netcdf:<path>:elevation` driver prefix, which gives a north-up grid. Opened without the prefix, GDAL picks the HDF5 driver and returns no georeferencing. The file's origin is 89.99999999999999, not 90.
 
 ### glac-1d-pmip4
 

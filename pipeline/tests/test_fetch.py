@@ -46,6 +46,26 @@ def test_rerun_skips_stored_files(tmp_path, remote):
     assert lock.get("a.nc").sha256 == hashlib.sha256(b"alpha").hexdigest()
 
 
+def test_retries_transient_errors(tmp_path, remote, monkeypatch):
+    import urllib.error
+
+    import atlas.fetch as fetch_module
+
+    real = fetch_module._download_once
+    calls = []
+
+    def flaky(download, data_dir, today):
+        calls.append(download.name)
+        if len(calls) < 3:
+            raise urllib.error.URLError("connection refused")
+        return real(download, data_dir, today)
+
+    monkeypatch.setattr(fetch_module, "_download_once", flaky)
+    monkeypatch.setattr(fetch_module, "BACKOFF_SECONDS", 0)
+    lock = run(tmp_path, [download(remote, "a.nc")])
+    assert calls == ["a.nc"] * 3 and lock.get("a.nc").size == 5
+
+
 def test_md5_mismatch_raises_and_keeps_good_files(tmp_path, remote):
     with pytest.raises(ChecksumMismatch):
         run(tmp_path, [download(remote, "a.nc"), download(remote, "b.nc", md5="0" * 32)])

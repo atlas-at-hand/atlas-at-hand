@@ -17,6 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     derive = commands.add_parser("derive", help="build atlas products from a fetched source")
     derive.add_argument("source_id")
     derive.add_argument("--release", default="dev")
+    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
     args = parser.parse_args(argv)
 
     if args.command == "migrate":
@@ -25,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         return _sources()
     if args.command == "fetch":
         return _fetch(args.source_id)
-    return _derive(args.source_id, args.release)
+    return _derive(args.source_id, args.release, args.step)
 
 
 def _migrate() -> int:
@@ -73,7 +74,7 @@ def _fetch(source_id: str) -> int:
     return 0
 
 
-def _derive(source_id: str, release: str) -> int:
+def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
     from atlas.derive import DERIVATIONS
     from atlas.fetch import load_lock
     from atlas.paths import SOURCES_DIR, data_dir
@@ -86,8 +87,17 @@ def _derive(source_id: str, release: str) -> int:
     if lock is None:
         print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
         return 2
-    products = DERIVATIONS[source_id](get_source(source_id), lock, data_dir(), release)
-    print(f"wrote {', '.join(p.id for p in products)} to the {release} catalogue")
+    available = DERIVATIONS[source_id]
+    unknown = sorted(set(steps or ()) - set(available))
+    if unknown:
+        print(f"unknown step {', '.join(unknown)}; {source_id} has {', '.join(available)}", file=sys.stderr)
+        return 2
+    record = get_source(source_id)
+    for name, step in available.items():
+        if steps and name not in steps:
+            continue
+        products = step(record, lock, data_dir(), release)
+        print(f"{name}: wrote {', '.join(p.id for p in products)} to the {release} catalogue")
     return 0
 
 

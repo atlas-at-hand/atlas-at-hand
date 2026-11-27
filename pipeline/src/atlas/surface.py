@@ -28,7 +28,6 @@ class SurfaceClass(IntEnum):
 CLASS_TAG = "0=ocean,1=ice-free land,2=grounded ice,3=floating ice"
 
 # Display colours. The web legend reads them from the catalogue.
-LAND_COLOUR = "#c9b48a"
 GROUNDED_ICE_COLOUR = "#f4f8fb"
 FLOATING_ICE_COLOUR = "#8fcbe3"
 
@@ -81,14 +80,12 @@ def write_cog(path: Path, classes: np.ndarray, transform: Affine, tags: dict[str
             rio_copy(dataset, path, driver="COG", compress="deflate")
 
 
-def write_display_images(classes: np.ndarray, land_path: Path, ice_path: Path) -> None:
-    """Write the coastline layer (land, including ice-covered land) and the ice layer."""
-    land = np.isin(classes, (SurfaceClass.LAND, SurfaceClass.GROUNDED_ICE)).astype(np.uint8)
+def write_ice_image(classes: np.ndarray, path: Path) -> None:
+    """Write the ice layer: grounded and floating ice over a transparent background."""
     ice = np.zeros_like(classes)
     ice[classes == SurfaceClass.GROUNDED_ICE] = 1
     ice[classes == SurfaceClass.FLOATING_ICE] = 2
-    _palette_png(land, [None, (LAND_COLOUR, 255)], land_path)
-    _palette_png(ice, [None, (GROUNDED_ICE_COLOUR, 235), (FLOATING_ICE_COLOUR, 220)], ice_path)
+    _palette_png(ice, [None, (GROUNDED_ICE_COLOUR, 235), (FLOATING_ICE_COLOUR, 220)], path)
 
 
 def _palette_png(indices: np.ndarray, entries: list[tuple[str, int] | None], path: Path) -> None:

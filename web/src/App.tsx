@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
 import { parseCoordinates } from './coordinates';
-import { type ActiveLayer, activeLayers, dataUrl, useCatalogue } from './data/catalogue';
+import { type ActiveLayer, activeLayers, snapshotAsset, useCatalogue } from './data/catalogue';
 import { shownDate, sourceDate } from './data/describe';
 import { eraLabels, locale, t } from './i18n';
 import { LAYERS, MAX_YEAR, MIN_YEAR, VIEW_MODES } from './state/mapState';
@@ -21,13 +21,12 @@ export function App() {
   );
   const overlays = useMemo<Overlay[]>(
     () =>
-      active.map(({ product, snapshot }) => ({
-        group: product.id,
-        key: snapshot.image,
-        url: dataUrl(state.release, snapshot.image),
-        rectangle: product.rectangle,
-        credit: product.attribution,
-      })),
+      active.flatMap(({ product, snapshot }) => {
+        const asset = snapshotAsset(state.release, product, snapshot);
+        return asset
+          ? [{ group: product.id, key: asset.url, asset, rectangle: product.rectangle, credit: product.attribution }]
+          : [];
+      }),
     [active, state.release],
   );
   return (

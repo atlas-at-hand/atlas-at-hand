@@ -41,7 +41,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['coastline', 'ice'],
+  layers: ['terrain', 'coastline', 'ice'],
   mode: 'globe',
   release: 'dev',
 };

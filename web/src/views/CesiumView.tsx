@@ -3,22 +3,25 @@ import {
   CesiumWidget,
   Color,
   GeographicProjection,
+  GeographicTilingScheme,
   GridImageryProvider,
   ImageryLayer,
   Math as CesiumMath,
   Rectangle,
   SceneMode,
   SingleTileImageryProvider,
+  UrlTemplateImageryProvider,
 } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import { useEffect, useRef } from 'react';
+import type { SnapshotAsset } from '../data/catalogue';
 import type { Camera } from '../state/mapState';
 
 /** One image draped on the globe. `group` stays the same while `key` changes with the date. */
 export interface Overlay {
   group: string;
   key: string;
-  url: string;
+  asset: SnapshotAsset;
   /** West, south, east, north in degrees. */
   rectangle: [number, number, number, number];
   credit: string;
@@ -73,10 +76,31 @@ function differs(a: Camera, b: Camera): boolean {
   );
 }
 
-function createOverlayLayer({ url, rectangle, credit }: Overlay): ImageryLayer {
-  return ImageryLayer.fromProviderAsync(
-    SingleTileImageryProvider.fromUrl(url, { rectangle: Rectangle.fromDegrees(...rectangle), credit }),
-  );
+function createOverlayLayer({ asset, rectangle, credit }: Overlay): ImageryLayer {
+  const bounds = Rectangle.fromDegrees(...rectangle);
+  if (asset.kind === 'image') {
+    return ImageryLayer.fromProviderAsync(SingleTileImageryProvider.fromUrl(asset.url, { rectangle: bounds, credit }));
+  }
+  // The pipeline writes tiles in the geographic scheme (2 x 1 tiles at level 0),
+  // which keeps both poles. Beyond maximumLevel Cesium enlarges the deepest tiles.
+  const provider = new UrlTemplateImageryProvider({
+    url: asset.url,
+    tilingScheme: new GeographicTilingScheme(),
+    maximumLevel: asset.maxLevel,
+    rectangle: bounds,
+    credit,
+  });
+  // fromProviderAsync, so readyEvent fires as it does for single images.
+  return ImageryLayer.fromProviderAsync(Promise.resolve(provider));
+}
+
+/** Call once the globe has no tiles left to load, which includes the tiles of a newly added layer. */
+function whenTilesLoaded(widget: CesiumWidget, callback: () => void) {
+  const remove = widget.scene.globe.tileLoadProgressEvent.addEventListener((queued: number) => {
+    if (queued > 0) return;
+    remove();
+    callback();
+  });
 }
 
 export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
@@ -144,7 +168,9 @@ export function CesiumView({ mode, camera, overlays, onCameraChange }: Props) {
       shown.current.set(overlay.group, { key: overlay.key, layer });
       // Keep the previous date's image until the new one has loaded, so scrubbing does not flicker.
       if (previous) {
-        layer.readyEvent.addEventListener(() => remove(previous.layer));
+        layer.readyEvent.addEventListener(() =>
+          overlay.asset.kind === 'tiles' ? whenTilesLoaded(widget, () => remove(previous.layer)) : remove(previous.layer),
+        );
         layer.errorEvent.addEventListener(() => remove(previous.layer));
       }
     }

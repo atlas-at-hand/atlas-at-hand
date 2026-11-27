@@ -11,6 +11,8 @@ import datetime as dt
 import hashlib
 import os
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -20,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 CHUNK = 1 << 20
 USER_AGENT = "atlas-pipeline"
+RETRIES = 5
+BACKOFF_SECONDS = 2.0
 
 
 @dataclass(frozen=True)
@@ -113,6 +117,19 @@ def fetch(
 
 
 def _download(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
+    """Download with retries. Refused connections and server errors back off and retry."""
+    for attempt in range(RETRIES):
+        try:
+            return _download_once(download, data_dir, today)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
+            permanent = isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code != 429
+            if permanent or attempt == RETRIES - 1:
+                raise
+            time.sleep(BACKOFF_SECONDS * 2**attempt)
+    raise AssertionError("unreachable")
+
+
+def _download_once(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
     tmp_dir = data_dir / "raw" / "tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     md5, sha256, size = hashlib.md5(), hashlib.sha256(), 0

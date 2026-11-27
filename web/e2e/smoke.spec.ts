@@ -102,3 +102,20 @@ test('layers show the nearest snapshot with its own date', async ({ page }) => {
   await expect(text).toContainText('Unknown. The source reports none.');
   expect(errors).toEqual([]);
 });
+
+test('tiled terrain requests tiles for the nearest snapshot', async ({ page }) => {
+  const errors = watchForErrors(page);
+  const tiles: string[] = [];
+  page.on('request', (req) => req.url().includes('/terrain/') && tiles.push(new URL(req.url()).pathname));
+  await page.goto('/?t=-19999&layers=terrain&mode=flat');
+
+  await expect(page.getByTestId('layer-status-terrain')).toContainText('21 ka BP');
+  await expect.poll(() => tiles.length).toBeGreaterThan(0);
+  // Every request follows the {z}/{x}/{y} template of the 21 ka snapshot and stays within max_level.
+  for (const tile of tiles) {
+    const match = tile.match(/^\/data\/dev\/fixture\/21ka\/terrain\/(\d+)\/(\d+)\/(\d+)\.png$/);
+    expect(match, tile).not.toBeNull();
+    expect(Number(match![1])).toBeLessThanOrEqual(1);
+  }
+  expect(errors).toEqual([]);
+});

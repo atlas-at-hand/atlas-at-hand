@@ -38,6 +38,8 @@ When the reconstruction supports it, build paleo-terrain with the **anomaly meth
 
 This keeps modern detail and applies the model's change. Record where the method does not apply, for example where an ice sheet or a large sediment change makes modern detail meaningless.
 
+The base and the model field must describe the same surface. `atlas/terrain.py` holds the ICE-6G_C implementation and its reasoning: `Topo` is the sea floor under floating ice, so the base switches to GEBCO's sub-ice grid under the model's present-day floating ice. Its output is the top surface (grounded ice or solid ground). Bedrock under ice needs a second delta from the 1-degree ice thickness and is a separate product, not yet built.
+
 ## Shorelines and ice masks
 
 Relative sea level varies by location because of glacial isostatic adjustment, so a single global sea-level offset gives wrong shorelines. Derive the land and ocean mask from paleo-topography relative to the local paleo sea surface of the same reconstruction.
