@@ -1,0 +1,69 @@
+# Review: reports/Source review GEBCO ICE6GC GLAC1D.md
+id: ice-6g_c-vm5a-pmip4-10min
+name: ICE-6G_C (VM5a), PMIP4 10-arc-minute distribution
+version: I6_C.VM5a_10min files dated 2015-07-13
+reviewed_on: 2026-11-26
+url: https://sharebox.lsce.ipsl.fr/index.php/s/1RSwVf7afj38cmG
+doi:
+  unknown: No DOI exists for the data. Pin by file name and the md5 sums on the PMIP4 page.
+citation: >-
+  Argus, D. F., Peltier, W. R., Drummond, R. and Moore, A. W. (2014). The
+  Antarctica component of postglacial rebound model ICE-6G_C (VM5a) based upon
+  GPS positioning, exposure age dating of ice thicknesses, and relative sea
+  level histories. Geophysical Journal International 198, 537-563.
+  doi:10.1093/gji/ggu140. Peltier, W. R., Argus, D. F. and Drummond, R. (2015).
+  Space geodesy constrains ice-age terminal deglaciation: The global ICE-6G_C
+  (VM5a) model. Journal of Geophysical Research: Solid Earth 120, 450-487.
+  doi:10.1002/2014JB011176.
+licence:
+  unknown: >-
+    No licence on the Peltier data page, the PMIP4 pages (the wiki footer has an
+    empty licence element) or the netCDF attributes. The only stated condition
+    is the request to cite both papers.
+licence_url:
+  unknown: None published.
+redistribution:
+  unknown: No document addresses it.
+derived_products:
+  unknown: No document addresses it.
+exports:
+  unknown: No document addresses it.
+spatial_coverage: Global.
+temporal_coverage: 26 ka to 0 ka.
+time_slices: >-
+  48 slices, every 0.5 ka from 0 to 21 ka and every 1 ka from 21 to 26 ka. One
+  slice per file with no time axis. The age is in the file name and in a string
+  attribute such as Topo:time = " 21.00 KBP". Ages are calendar years before
+  present.
+bp_epoch:
+  assumed: 1950
+  reason: >-
+    No document defines the zero year. 1950 matches the radiocarbon
+    calibration (Reimer et al. 2009) behind the model's sidereal timescale.
+    Owner decision, 2026-11-26.
+grid_spacing: 10 arc-minutes, 1080 rows by 2160 columns.
+cell_registration:
+  unknown: >-
+    Latitudes sit at half-cell offsets (±89.9167) but longitudes start at 0.0,
+    and every variable is labelled "Point-value". No document states the
+    registration.
+horizontal_crs:
+  unknown: >-
+    The files carry no CRS or datum. The model assumes a spherically symmetric
+    Earth.
+vertical_reference: >-
+  Contemporaneous sea level of each slice, positive up. Peltier et al. 2015
+  describes Topo as paleotopography with respect to sea level, and deep-ocean
+  Topo at 21 ka is about 118 m above its 0 ka value. The file documentation
+  does not say whether this is local or eustatic sea level.
+method: >-
+  Geophysical inversion. The glaciation history is fitted to GPS vertical
+  motion, radiocarbon-dated relative sea level histories, ice margin
+  chronologies and the Barbados coral sea level record, through the Sea Level
+  Equation with the VM5a viscosity profile held fixed. GRACE gravity trends
+  serve as an independent check.
+uncertainty:
+  unknown: >-
+    No per-cell or quantified uncertainty is published. Ivanovic et al. 2016
+    calls the uncertainties "as yet unquantified". The Barbados coral
+    constraint for 21 to 26 ka has a 20 m error bar.

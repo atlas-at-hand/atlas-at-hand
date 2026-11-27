@@ -17,7 +17,8 @@ Source rules: `docs/spec.md` section 5 (Release pipeline). A release is an immut
    - Dates. Every record has a valid time in astronomical years, intervals have start <= end, and the original chronology fields are present (see the `chronology` skill).
    - Geometry. Every vector geometry is valid, and every repaired geometry carries its flag.
    - Coverage. Coverage tables exist for every layer, region and period (see the `uncertainty-display` skill).
-   - Citations. Every record resolves to a source with a licence and citation text. Exports leave out sources whose licence forbids redistribution.
+   - Citations. Every record resolves to a source with a licence and citation text.
+   - Publication. The release contains nothing from a source with publication blockers (`atlas sources`). Every catalogue product in it has `publishable: true`. Exports also leave out sources whose licence forbids them.
    - Evidence. Every record has an evidence class and an uncertainty state.
 
    Done when every gate passes on the full release. A sample is not enough.

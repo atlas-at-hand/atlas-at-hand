@@ -1,0 +1,105 @@
+"""Command line entry point. Run `atlas --help` for the commands."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="atlas")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("migrate", help="apply database migrations to ATLAS_DATABASE_URL")
+    commands.add_parser("sources", help="validate sources/*.yaml and list publication blockers")
+    fetch = commands.add_parser("fetch", help="download and verify a source's files")
+    fetch.add_argument("source_id")
+    derive = commands.add_parser("derive", help="build atlas products from a fetched source")
+    derive.add_argument("source_id")
+    derive.add_argument("--release", default="dev")
+    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
+    args = parser.parse_args(argv)
+
+    if args.command == "migrate":
+        return _migrate()
+    if args.command == "sources":
+        return _sources()
+    if args.command == "fetch":
+        return _fetch(args.source_id)
+    return _derive(args.source_id, args.release, args.step)
+
+
+def _migrate() -> int:
+    import psycopg
+
+    from atlas.db import migrate
+
+    url = os.environ.get("ATLAS_DATABASE_URL")
+    if not url:
+        print("set ATLAS_DATABASE_URL", file=sys.stderr)
+        return 2
+    with psycopg.connect(url) as conn:
+        ran = migrate(conn)
+    print("\n".join(ran) if ran else "database is up to date")
+    return 0
+
+
+def _sources() -> int:
+    from atlas.sources import load_sources, publication_blockers
+
+    # An invalid record raises and exits non-zero. Blockers are decisions
+    # waiting on the owner, so they are reported without failing.
+    records = load_sources()
+    for record in records:
+        blockers = publication_blockers(record)
+        status = "publication blocked: " + "; ".join(blockers) if blockers else "publishable"
+        print(f"{record.id}: {status}")
+    if not records:
+        print("no source records in sources/")
+    return 0
+
+
+def _fetch(source_id: str) -> int:
+    from atlas.fetch import fetch
+    from atlas.importers import DOWNLOADS
+    from atlas.paths import SOURCES_DIR, data_dir
+    from atlas.sources import get_source
+
+    get_source(source_id)  # The source must have a valid review record.
+    if source_id not in DOWNLOADS:
+        print(f"no importer defines downloads for {source_id}", file=sys.stderr)
+        return 2
+    lock = fetch(source_id, DOWNLOADS[source_id], data_dir=data_dir(), sources_dir=SOURCES_DIR)
+    print(f"{len(lock.files)} files recorded in sources/{source_id}.lock.json")
+    return 0
+
+
+def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
+    from atlas.derive import DERIVATIONS
+    from atlas.fetch import load_lock
+    from atlas.paths import SOURCES_DIR, data_dir
+    from atlas.sources import get_source
+
+    if source_id not in DERIVATIONS:
+        print(f"no derivation defined for {source_id}", file=sys.stderr)
+        return 2
+    lock = load_lock(SOURCES_DIR, source_id)
+    if lock is None:
+        print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
+        return 2
+    available = DERIVATIONS[source_id]
+    unknown = sorted(set(steps or ()) - set(available))
+    if unknown:
+        print(f"unknown step {', '.join(unknown)}; {source_id} has {', '.join(available)}", file=sys.stderr)
+        return 2
+    record = get_source(source_id)
+    for name, step in available.items():
+        if steps and name not in steps:
+            continue
+        products = step(record, lock, data_dir(), release)
+        print(f"{name}: wrote {', '.join(p.id for p in products)} to the {release} catalogue")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,208 @@
+"""The raster catalogue the web app reads: products, their provenance and snapshots.
+
+Each derivation writes one JSON file per product into <web>/<release>/products/,
+and build_catalogue joins them into <web>/<release>/catalogue.json. web/src/data/
+catalogue.ts mirrors these types.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+Layer = Literal["terrain", "coastline", "ice", "inland_water", "biome", "landscape_change"]
+
+# Variants per layer, default first. web/src/state/mapState.ts mirrors this.
+VARIANTS: dict[str, tuple[str, ...]] = {
+    "terrain": ("surface", "bedrock"),
+    "ice": ("extent", "thickness"),
+}
+
+
+class Snapshot(_Strict):
+    # Astronomical year.
+    year: int
+    original_date: str
+    original_unit: str
+    # Paths relative to the release directory. A snapshot is either one image
+    # for the whole rectangle, or tiles in Cesium's geographic tiling scheme,
+    # with {z}, {x} and {y} in the path and rows counted from the north.
+    image: str | None = None
+    tiles: str | None = None
+    # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
+    values: str | None = None
+
+    @model_validator(mode="after")
+    def _one_kind(self) -> Snapshot:
+        if (self.image is None) == (self.tiles is None):
+            raise ValueError("a snapshot has either an image or tiles")
+        if self.tiles is not None and not all(k in self.tiles for k in ("{z}", "{x}", "{y}")):
+            raise ValueError("a tile path needs {z}, {x} and {y}")
+        return self
+
+
+class LegendEntry(_Strict):
+    label: str
+    colour: str = Field(pattern=r"^#[0-9a-f]{6}$")
+
+
+class ValueClass(_Strict):
+    value: int
+    label: str
+
+
+class Values(_Strict):
+    """What a product's value rasters hold."""
+
+    quantity: Literal["elevation", "surface_class", "thickness"]
+    units: str | None = None
+    # Labels for categorical rasters.
+    classes: tuple[ValueClass, ...] = ()
+    # A raster of the modern base the anomaly method started from, so the
+    # inspector can split a value into base plus the reconstruction's change.
+    base: str | None = None
+
+
+class Uncertainty(_Strict):
+    state: Literal["quantified", "qualitative", "unknown"]
+    text: str | None = None
+
+
+class Product(_Strict):
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")
+    layer: Layer
+    # A layer can have several variants, for example terrain as the top surface
+    # or as bedrock beneath the ice. The first variant listed for a layer in
+    # VARIANTS is the default.
+    variant: str = "default"
+    reconstruction: str
+    reconstruction_id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")
+    source_id: str
+    evidence_class: Literal["observation", "reconstruction", "derived_estimate"]
+    method: str
+    spatial_resolution_m: float | None
+    uncertainty: Uncertainty
+    # The CE year the source's BP ages count from, and whether the atlas assumed it.
+    epoch: int
+    epoch_assumed: bool
+    attribution: str
+    citation: str
+    # False while the source has publication blockers. A release must leave it out.
+    publishable: bool
+    # West, south, east, north in degrees.
+    rectangle: tuple[float, float, float, float]
+    legend: tuple[LegendEntry, ...]
+    # Deepest tile level, for tiled snapshots.
+    max_level: int | None = None
+    values: Values | None = None
+    snapshots: tuple[Snapshot, ...]
+
+    @model_validator(mode="after")
+    def _valid_variant(self) -> "Product":
+        _check_variant(self)
+        return self
+
+
+class ResidualSummary(_Strict):
+    """How well one reconstruction matches an observation set."""
+
+    reconstruction: str
+    reconstruction_id: str
+    # Counts and figures leave out records next to the model's ice.
+    index_points: int
+    # Root mean square of model minus observed sea level at index points, in metres.
+    rms_m: float | None
+    # Median absolute residual at index points, in metres. Outliers move it less.
+    median_abs_m: float | None
+    # Share of index points whose model value falls inside the observed band.
+    within_band: float | None
+    limiting_points: int
+    # Share of limiting points the model does not contradict.
+    limiting_consistent: float | None
+    # Records next to the model's ice, flagged and left out of the figures above.
+    near_ice: int
+
+
+class ObservationSet(_Strict):
+    """Dated point observations, stored as GeoJSON, with residuals per reconstruction."""
+
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")
+    layer: Layer
+    title: str
+    source_id: str
+    evidence_class: Literal["observation"] = "observation"
+    method: str
+    epoch: int
+    # True when any record's epoch is assumed. Each record carries its own flag.
+    epoch_assumed: bool
+    attribution: str
+    citation: str
+    publishable: bool
+    # GeoJSON FeatureCollection, relative to the release directory.
+    path: str
+    count: int
+    summaries: tuple[ResidualSummary, ...]
+
+
+def _check_variant(product: "Product") -> None:
+    allowed = VARIANTS.get(product.layer, ("default",))
+    if product.variant not in allowed:
+        raise ValueError(f"{product.layer} variant must be one of {', '.join(allowed)}")
+
+
+class Catalogue(_Strict):
+    release: str
+    generated_at: dt.datetime
+    products: tuple[Product, ...]
+    observations: tuple[ObservationSet, ...] = ()
+
+
+def write_product(release_dir: Path, product: Product) -> None:
+    path = release_dir / "products" / f"{product.id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    snapshots = tuple(sorted(product.snapshots, key=lambda s: s.year))
+    path.write_text(product.model_copy(update={"snapshots": snapshots}).model_dump_json(indent=2) + "\n")
+
+
+# Reconstructions in order of preference. The web app shows the first one that
+# has a layer unless the user picks another. ICE-6G_C is the baseline because
+# it has the most products; unlisted reconstructions come after, by id.
+RECONSTRUCTION_ORDER = ("ice-6g_c", "glac-1d")
+
+
+def _product_order(product: "Product") -> tuple[int, str]:
+    rank = RECONSTRUCTION_ORDER.index(product.reconstruction_id) if product.reconstruction_id in RECONSTRUCTION_ORDER else len(RECONSTRUCTION_ORDER)
+    return rank, product.id
+
+
+def write_observations(release_dir: Path, observations: ObservationSet) -> None:
+    path = release_dir / "observations" / f"{observations.id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(observations.model_dump_json(indent=2) + "\n")
+
+
+def build_catalogue(release_dir: Path) -> Catalogue:
+    products = tuple(sorted(
+        (Product.model_validate_json(path.read_text()) for path in (release_dir / "products").glob("*.json")),
+        key=_product_order,
+    ))
+    observations = tuple(
+        ObservationSet.model_validate_json(path.read_text())
+        for path in sorted((release_dir / "observations").glob("*.json"))
+    )
+    catalogue = Catalogue(
+        release=release_dir.name,
+        generated_at=dt.datetime.now(dt.UTC).replace(microsecond=0),
+        products=products,
+        observations=observations,
+    )
+    (release_dir / "catalogue.json").write_text(catalogue.model_dump_json(indent=2) + "\n")
+    return catalogue

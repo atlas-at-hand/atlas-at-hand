@@ -1,0 +1,50 @@
+# Review: reports/Source review GEBCO ICE6GC GLAC1D.md
+id: gebco-2026
+name: GEBCO_2026 Grid
+version: "2026"
+reviewed_on: 2026-11-26
+url: https://dap.ceda.ac.uk/bodc/gebco/global/gebco_2026/
+doi: 10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+citation: >-
+  GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a
+  continuous terrain model for oceans and land at 15 arc-second intervals.
+  NERC EDS British Oceanographic Data Centre NOC.
+  doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+licence: >-
+  GEBCO terms of use. The grid is placed in the public domain. Users must
+  acknowledge the source, must not suggest endorsement by GEBCO, the IHO or the
+  IOC, and must not misrepresent the grid. Not for navigation. The terms also
+  cover GEBCO-derived information products. CEDA's catalogue record lists the
+  UK Open Government Licence v3 instead, and no GEBCO or BODC document explains
+  the difference. Both permit attributed reuse.
+licence_url: https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: Global, 90°S to 90°N and 180°W to 180°E, land and ocean.
+temporal_coverage: >-
+  Modern, single snapshot released April 2026. No reference date is stated.
+  CEDA lists an unexplained range of 2025-06-01 to 2026-04-01.
+time_slices: Single snapshot.
+bp_epoch: not_applicable
+grid_spacing: 15 arc-seconds, 43,200 rows by 86,400 columns.
+cell_registration: centre
+horizontal_crs: >-
+  WGS 84 geographic, EPSG:4326 in the file. The documentation says only that
+  the grid "can be assumed to be relative to WGS84". The realisation is not
+  stated.
+vertical_reference: >-
+  Mean sea level with no named datum. Some shallow-water sources use other
+  datums. Ignore the file attribute geospatial_bounds_vertical_crs =
+  EPSG:5831, a positive-down depth system that contradicts the documentation.
+method: >-
+  SRTM15+ v2.8 base built from a SWOT-derived gravity field and machine
+  learning, with sparse Seabed 2030 regional multibeam grids added by
+  remove-restore. IBCAO v5.2 north of about 64°N and IBCSO south of 50°S
+  (version not stated) are feather-blended in. Greenland and Antarctica come
+  from BedMachine Greenland v6 and BedMachine Antarctica v3, which supply both
+  the ice-surface and the sub-ice variants.
+uncertainty: >-
+  No quantitative uncertainty or accuracy figure is published. The TID grid
+  (gebco_2026_tid.nc) gives each cell's source type, such as direct
+  measurement, gravity prediction or interpolation.

@@ -11,13 +11,13 @@ Source rules: `docs/spec.md` sections 3 and 4.
 
 Every record belongs to exactly one class, and each class has its own legend and symbol:
 
-- **Observation** is mapped or dated evidence, such as a core, a dated shoreline or a surveyed channel.
+- **Observation** is mapped or dated evidence, such as a core, a dated shoreline or a surveyed channel. Point observations live in `ObservationSet` in `pipeline/src/atlas/catalogue.py`, not `Product`. Their residuals against a model are derived estimates and stay in each record's `models` field, labelled as the model's value.
 - **Reconstruction** is a published model or map, such as ICE-6G_C or GLAC-1D.
-- **Derived estimate** is anything the atlas computes, such as an anomaly-method terrain, a modelled drainage network or a time interpolation. It always names its method.
+- **Derived estimate** is anything the atlas computes, such as an anomaly-method terrain, a modelled drainage network or a time interpolation. It always names its method. `atlas.derivations.common.product_common` defaults to this class, and a derivation must opt in to `reconstruction`.
 
 ## Uncertainty states
 
-Store uncertainty as a state plus an optional value:
+Store uncertainty as a state plus an optional value. The `uncertainty_*` columns of `atlas.feature_version` implement this, and the `uncertainty_matches_state` constraint enforces it.
 
 | State | Meaning |
 | --- | --- |
@@ -44,6 +44,7 @@ Show only the digits the evidence supports:
 - With a quantified uncertainty, round the value to the leading digit of the uncertainty (for example `-118 ± 12 m` becomes `-120 ± 10 m`).
 - With unknown uncertainty, round to the source's native resolution, both horizontal and vertical.
 - Coordinates in the inspector use decimals that match the grid spacing (0.1 degree is about 11 km, 0.01 degree is about 1.1 km).
+- `web/src/data/describe.ts` formats inspector values: elevations and thickness to 10 m, since the uncertainty is unknown and the finest grid is 3.7 km.
 - Uncalibrated radiocarbon ages display as `14C yr BP`, labelled uncalibrated. Never display them as BCE.
 
 ## Dates between snapshots
@@ -57,4 +58,6 @@ Interpolation is allowed only for continuous fields whose method document permit
 
 ## Alternatives
 
-Where reconstructions disagree, the inspector lists each one with its source. The atlas does not average them unless a documented method produces a derived estimate, which then shows up as its own record.
+Where reconstructions disagree, the inspector lists each one with its source (`web/src/views/Inspector.tsx`, using `alternatives` in `web/src/data/catalogue.ts`). The atlas does not average them unless a documented method produces a derived estimate, which then shows up as its own record.
+
+Observation points are coloured by how the reconstruction shown in the coastline layer compares with them (`web/src/data/observations.ts`), and the map shows only records within `OBSERVATION_WINDOW_YEARS` of the selected date.

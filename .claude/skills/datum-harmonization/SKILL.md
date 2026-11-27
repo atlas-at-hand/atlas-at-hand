@@ -38,13 +38,18 @@ When the reconstruction supports it, build paleo-terrain with the **anomaly meth
 
 This keeps modern detail and applies the model's change. Record where the method does not apply, for example where an ice sheet or a large sediment change makes modern detail meaningless.
 
+The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice6g.py` and `atlas/derivations/glac1d.py` hold each choice in their method text:
+
+- ICE-6G_C `Topo` is the sea floor under floating ice, so its terrain base switches to GEBCO's sub-ice grid under the model's present-day floating ice. Bedrock is a second delta, from `Topo` minus `stgit` under grounded ice, added to GEBCO's sub-ice grid.
+- GLAC-1D `HDC` is the ice-shelf top, so its terrain base is GEBCO's ice-surface grid everywhere. GLAC-1D has no sea floor under shelves, so it has no bedrock product.
+
 ## Shorelines and ice masks
 
 Relative sea level varies by location because of glacial isostatic adjustment, so a single global sea-level offset gives wrong shorelines. Derive the land and ocean mask from paleo-topography relative to the local paleo sea surface of the same reconstruction.
 
 Classify each cell into one of four classes: ocean, ice-free land, grounded ice, or floating ice. Ice is grounded where `thickness * rho_ice > (sea_level - bed) * rho_seawater`, and floating otherwise. Use the densities the reconstruction itself uses. The coastline and the grounding line are separate features.
 
-Compare derived shorelines with dated coastal observations (for example GAPSLIP points) and store the residuals.
+Compare derived shorelines with dated coastal observations (for example GAPSLIP points) and store the residuals. `pipeline/src/atlas/derivations/gapslip.py` does this. A model's relative sea level at a site comes from the change in its solid-surface height (ground or sea floor), never the ice surface, which puts kilometres of ice into sites near former margins. Records whose surrounding model cells hold ice are flagged and left out of the summary figures, because the models' ice margins are coarser than the distance from a coastal site to the ice.
 
 ## Regional data
 
