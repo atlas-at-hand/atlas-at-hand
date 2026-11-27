@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { formatCoordinates } from '../coordinates';
 import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogue';
-import { describeAnomaly, describeReading, formatSeaLevel, shownDate, sourceDate } from '../data/describe';
+import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
-import { locale, t } from '../i18n';
+import { t } from '../i18n';
 import { store } from '../state/store';
 
 interface Props {
@@ -97,8 +97,7 @@ function observationLine(o: Observation, reconstructionId: string | null): strin
   const model = reconstructionId ? o.models[reconstructionId]?.rsl : null;
   return t('obsLine', {
     type: t(`obsType.${o.type}`),
-    age: new Intl.NumberFormat(locale).format(o.age_bp),
-    uncertainty: new Intl.NumberFormat(locale).format(o.age_uncertainty),
+    age: observationAge(o),
     observed: formatSeaLevel(o.rsl),
     low: formatSeaLevel(o.rsl - o.rsl_lower),
     high: formatSeaLevel(o.rsl + o.rsl_upper),

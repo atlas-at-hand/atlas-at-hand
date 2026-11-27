@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import io
 import zipfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
@@ -50,6 +51,16 @@ TERRESTRIAL_LIMITING = 1
 # Global deep-sea proxy estimates, not local sea-level indicators.
 PROXY_REGION = "Proxy_Based_Sea_Level"
 
+# The only Dating_Method value the provider calibrates. Those ages count from
+# 1950. Every other method's age is copied from its publication unchanged, with
+# an undocumented epoch.
+RADIOCARBON = "radiocarbon"
+
+_TABLE = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+_TEXT = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+# Trailing empty cells repeat thousands of times. No real column repeats more.
+_MAX_REPEAT = 64
+
 
 @dataclass(frozen=True)
 class CalibratedRow:
@@ -78,3 +89,50 @@ def read_calibrated(zip_path: Path) -> list[CalibratedRow]:
                     raise ValueError(f"{member}: expected {len(CALIBRATED_COLUMNS)} columns, got {len(fields)}")
                 rows.append(CalibratedRow(region, location, member, dict(zip(CALIBRATED_COLUMNS, fields))))
     return rows
+
+
+def read_ods_rows(data: bytes) -> list[list[str]]:
+    """The text of each non-empty row in the first sheet of an ODS file."""
+    with zipfile.ZipFile(io.BytesIO(data)) as ods:
+        root = ET.fromstring(ods.read("content.xml"))
+    table = next(root.iter(f"{{{_TABLE}}}table"))
+    rows = []
+    for row in table.iter(f"{{{_TABLE}}}table-row"):
+        cells: list[str] = []
+        for cell in row:
+            if cell.tag not in (f"{{{_TABLE}}}table-cell", f"{{{_TABLE}}}covered-table-cell"):
+                continue
+            repeat = min(int(cell.get(f"{{{_TABLE}}}number-columns-repeated", "1")), _MAX_REPEAT)
+            text = "\n".join("".join(p.itertext()) for p in cell.iter(f"{{{_TEXT}}}p"))
+            cells.extend([text] * repeat)
+        while cells and not cells[-1].strip():
+            cells.pop()
+        if cells:
+            rows.append(cells)
+    return rows
+
+
+def read_dating_methods(zip_path: Path) -> dict[tuple[str, str], str]:
+    """Dating_Method by (calibrated.txt member, LAB_ID), read from each data.ods.
+
+    LAB_ID matches calibrated.txt's sample_code. A LAB_ID that repeats within a
+    folder with different methods is left out, so callers treat it as unknown.
+    """
+    found: dict[tuple[str, str], set[str]] = {}
+    with zipfile.ZipFile(zip_path) as archive:
+        for member in sorted(archive.namelist()):
+            path = PurePosixPath(member)
+            if path.name != "data.ods" or "sea_level_data" not in path.parts:
+                continue
+            rows = read_ods_rows(archive.read(member))
+            if not rows:
+                continue
+            header = [h.strip() for h in rows[0]]
+            if "LAB_ID" not in header or "Dating_Method" not in header:
+                raise ValueError(f"{member}: no LAB_ID or Dating_Method column")
+            lab, method = header.index("LAB_ID"), header.index("Dating_Method")
+            calibrated = str(path.parent / "calibrated.txt")
+            for row in rows[1:]:
+                row = row + [""] * (len(header) - len(row))
+                found.setdefault((calibrated, row[lab].strip()), set()).add(row[method].strip())
+    return {key: next(iter(methods)) for key, methods in found.items() if len(methods) == 1}

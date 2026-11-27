@@ -58,6 +58,9 @@ def test_unexpected_fields_rejected():
         ({"licence": {"unknown": "no licence page"}}, ["licence unknown: no licence page"]),
         ({"redistribution": "forbidden"}, ["licence forbids redistribution"]),
         ({"redistribution": {"unknown": "terms silent"}}, ["redistribution unknown: terms silent"]),
+        ({"derived_products": "forbidden"}, ["licence forbids derived products"]),
+        ({"derived_products": {"unknown": "email allows copies only"}},
+         ["derived products unknown: email allows copies only"]),
     ],
 )
 def test_publication_blockers(overrides, expected):

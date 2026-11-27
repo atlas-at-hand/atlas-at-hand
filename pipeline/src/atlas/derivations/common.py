@@ -19,7 +19,36 @@ from atlas.sources import Assumed, SourceRecord, Unknown, publication_blockers
 
 EARTH_MEAN_RADIUS_M = 6_371_008.8
 COASTLINE_COLOUR = "#1e2a33"
-WORKERS = min(32, os.cpu_count() or 1)
+# Peak memory of one worker on the largest jobs: a 2 arc-minute terrain slice
+# with its level-4 shaded relief holds several 5400x10800 float64 arrays.
+WORKER_PEAK_BYTES = 3 * 1024**3
+MAX_WORKERS = 32
+
+
+def available_memory_bytes(meminfo: Path = Path("/proc/meminfo")) -> int | None:
+    """MemAvailable from /proc/meminfo, or None where the file does not exist."""
+    try:
+        for line in meminfo.read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except OSError:
+        return None
+    return None
+
+
+def worker_count(environ: dict[str, str] = os.environ, available: int | None = None) -> int:
+    """ATLAS_WORKERS if set, otherwise as many workers as CPUs and free memory allow."""
+    if environ.get("ATLAS_WORKERS"):
+        count = int(environ["ATLAS_WORKERS"])
+        if count < 1:
+            raise ValueError("ATLAS_WORKERS must be at least 1")
+        return count
+    count = min(MAX_WORKERS, os.cpu_count() or 1)
+    if available is None:
+        available = available_memory_bytes()
+    if available is not None:
+        count = min(count, available // WORKER_PEAK_BYTES)
+    return max(1, count)
 
 # Filled in before worker processes fork, so every worker shares large grids
 # without pickling them.
@@ -57,7 +86,7 @@ def run_parallel(function: Callable, shared: dict, jobs: list[tuple], describe: 
     SHARED.clear()
     SHARED.update(shared)
     try:
-        with ProcessPoolExecutor(WORKERS, mp_context=multiprocessing.get_context("fork")) as pool:
+        with ProcessPoolExecutor(worker_count(), mp_context=multiprocessing.get_context("fork")) as pool:
             futures = [(job, pool.submit(function, *job)) for job in jobs]
             for job, future in futures:
                 future.result()

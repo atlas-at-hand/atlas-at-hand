@@ -29,7 +29,15 @@ function atlasData(): Plugin {
   const root = path.resolve(dataDir, 'web');
   const serve: Connect.NextHandleFunction = (req, res, next) => {
     if (!req.url?.startsWith('/data/')) return next();
-    const relative = decodeURIComponent(req.url.slice('/data/'.length).split('?')[0]!);
+    let relative: string;
+    try {
+      relative = decodeURIComponent(req.url.slice('/data/'.length).split('?')[0]!);
+    } catch {
+      // A malformed percent escape names no file.
+      res.statusCode = 404;
+      res.end();
+      return;
+    }
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
       res.statusCode = 404;

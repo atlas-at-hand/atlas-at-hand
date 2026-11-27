@@ -23,6 +23,12 @@ export interface Observation {
   location: string;
   age_bp: number;
   age_uncertainty: number;
+  /** The provider's Dating_Method, or null when the record could not be matched to one. */
+  dating_method: string | null;
+  /** The CE year age_bp counts from, from the observation set. */
+  epoch: number;
+  /** True when the provider does not document the epoch for this record's dating method. */
+  epoch_assumed: boolean;
   /** Astronomical year. */
   year: number;
   type: ObservationType;
@@ -80,12 +86,13 @@ export function nearby(observations: readonly Observation[], point: { lat: numbe
 
 interface Feature {
   geometry: { coordinates: [number, number] };
-  properties: Omit<Observation, 'lat' | 'lon'>;
+  properties: Omit<Observation, 'lat' | 'lon' | 'epoch'>;
 }
 
-export function parseObservations(geojson: { features: Feature[] }): Observation[] {
+export function parseObservations(geojson: { features: Feature[] }, epoch: number): Observation[] {
   return geojson.features.map(({ geometry, properties }) => ({
     ...properties,
+    epoch,
     lon: geometry.coordinates[0],
     lat: geometry.coordinates[1],
   }));
@@ -95,17 +102,18 @@ export function parseObservations(geojson: { features: Feature[] }): Observation
 export function useObservations(release: string, set: ObservationSet | undefined): Observation[] {
   const [observations, setObservations] = useState<Observation[]>([]);
   const path = set?.path;
+  const epoch = set?.epoch;
   useEffect(() => {
     setObservations([]);
-    if (!path) return;
+    if (!path || epoch === undefined) return;
     let live = true;
     fetch(dataUrl(release, path))
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((geojson) => live && setObservations(parseObservations(geojson)))
+      .then((geojson) => live && setObservations(parseObservations(geojson, epoch)))
       .catch(() => live && setObservations([]));
     return () => {
       live = false;
     };
-  }, [release, path]);
+  }, [release, path, epoch]);
   return observations;
 }

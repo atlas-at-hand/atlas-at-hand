@@ -43,6 +43,10 @@ describe('share link', () => {
     expect(state.reconstruction).toBeNull();
   });
 
+  it('ignores variant layers named after Object.prototype keys', () => {
+    expect(decodeState('var=constructor:x,toString:y,__proto__:z,ice:thickness').variants).toEqual({ ice: 'thickness' });
+  });
+
   it('wraps an inspected point like the camera', () => {
     expect(decodeState('p=10,190').inspect).toEqual({ lat: 10, lon: -170 });
   });

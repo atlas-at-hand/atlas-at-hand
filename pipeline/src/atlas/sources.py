@@ -82,15 +82,19 @@ def publication_blockers(record: SourceRecord) -> list[str]:
     """Reasons nothing from this source may be published yet.
 
     The source can still be imported and used internally. An empty list means
-    the licence allows publication.
+    the licence allows publication. Every atlas product is derived from its
+    sources (regridded, combined or compared), so derived products must be
+    permitted as well as redistribution.
     """
     blockers = []
     if isinstance(record.licence, Unknown):
         blockers.append(f"licence unknown: {record.licence.unknown}")
-    if isinstance(record.redistribution, Unknown):
-        blockers.append(f"redistribution unknown: {record.redistribution.unknown}")
-    elif record.redistribution == "forbidden":
-        blockers.append("licence forbids redistribution")
+    for field, label in (("redistribution", "redistribution"), ("derived_products", "derived products")):
+        value = getattr(record, field)
+        if isinstance(value, Unknown):
+            blockers.append(f"{label} unknown: {value.unknown}")
+        elif value == "forbidden":
+            blockers.append(f"licence forbids {label}")
     return blockers
 
 

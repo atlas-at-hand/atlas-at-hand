@@ -42,8 +42,10 @@ function decodeVariants(raw: string | null): MapState['variants'] {
   const variants: MapState['variants'] = {};
   for (const pair of raw?.split(',') ?? []) {
     const [layer, variant] = pair.split(':');
-    const allowed: readonly string[] | undefined = VARIANTS[layer as VariantLayer];
-    if (allowed?.includes(variant ?? '')) variants[layer as VariantLayer] = variant as Variant;
+    // Only own keys: `constructor` or `__proto__` would otherwise reach Object.prototype.
+    if (layer === undefined || !Object.hasOwn(VARIANTS, layer)) continue;
+    const allowed: readonly string[] = VARIANTS[layer as VariantLayer];
+    if (allowed.includes(variant ?? '')) variants[layer as VariantLayer] = variant as Variant;
   }
   return variants;
 }

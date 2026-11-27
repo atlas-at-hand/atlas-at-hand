@@ -119,12 +119,19 @@ function whenTilesLoaded(widget: CesiumWidget, callback: () => void) {
 
 const MARKER_COLOUR = '#ff5a36';
 
+interface ShownOverlay {
+  key: string;
+  layer: ImageryLayer;
+  /** Older, loaded layers of the same group, kept visible until `layer` has loaded. */
+  stale: ImageryLayer[];
+}
+
 export function CesiumView({ mode, camera, overlays, onCameraChange, marker, onPick, points, label, testId }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<CesiumWidget | null>(null);
   const markersRef = useRef<PointPrimitiveCollection | null>(null);
   const pointsRef = useRef<PointPrimitiveCollection | null>(null);
-  const shown = useRef(new Map<string, { key: string; layer: ImageryLayer }>());
+  const shown = useRef(new Map<string, ShownOverlay>());
   // Read the latest values inside Cesium callbacks without recreating the widget.
   const latest = useRef({ camera, onCameraChange, onPick });
   latest.current = { camera, onCameraChange, onPick };
@@ -187,6 +194,7 @@ export function CesiumView({ mode, camera, overlays, onCameraChange, marker, onP
     const wanted = new Set(overlays.map((o) => o.group));
     for (const [group, entry] of shown.current) {
       if (!wanted.has(group)) {
+        entry.stale.forEach(remove);
         remove(entry.layer);
         shown.current.delete(group);
       }
@@ -194,16 +202,25 @@ export function CesiumView({ mode, camera, overlays, onCameraChange, marker, onP
     for (const overlay of overlays) {
       const previous = shown.current.get(overlay.group);
       if (previous?.key === overlay.key) continue;
+      // Keep older dates' images until the new one has loaded, so scrubbing does not flicker.
+      // A replaced layer that never loaded has nothing on screen, so it goes at once. Removing
+      // it destroys it, and a destroyed layer never fires its ready or error event, which is
+      // why the stale layers live on the entry instead of in that layer's listeners.
+      const stale = previous ? [...previous.stale] : [];
+      if (previous?.layer.ready) stale.push(previous.layer);
+      else if (previous) remove(previous.layer);
       const layer = createOverlayLayer(overlay);
       layers.add(layer);
-      shown.current.set(overlay.group, { key: overlay.key, layer });
-      // Keep the previous date's image until the new one has loaded, so scrubbing does not flicker.
-      if (previous) {
-        layer.readyEvent.addEventListener(() =>
-          overlay.asset.kind === 'tiles' ? whenTilesLoaded(widget, () => remove(previous.layer)) : remove(previous.layer),
-        );
-        layer.errorEvent.addEventListener(() => remove(previous.layer));
-      }
+      const entry: ShownOverlay = { key: overlay.key, layer, stale };
+      shown.current.set(overlay.group, entry);
+      const clearStale = () => {
+        entry.stale.forEach(remove);
+        entry.stale = [];
+      };
+      layer.readyEvent.addEventListener(() =>
+        overlay.asset.kind === 'tiles' ? whenTilesLoaded(widget, clearStale) : clearStale(),
+      );
+      layer.errorEvent.addEventListener(clearStale);
     }
     for (const overlay of overlays) {
       const layer = shown.current.get(overlay.group)?.layer;

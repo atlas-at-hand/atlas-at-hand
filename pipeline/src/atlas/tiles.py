@@ -69,8 +69,10 @@ def hillshade(elevation: np.ndarray, level: int, azimuth: float = 315, altitude:
     # Exaggerate relief more at coarse levels, where slopes average out.
     exaggeration = 2.0 ** max(0, 6 - level)
     slope = np.arctan(exaggeration * np.hypot(gx, gy))
-    # gy is positive towards the south (rows grow southward).
-    aspect = np.arctan2(-gy, gx)
+    # The direction the surface faces, downslope, as an angle anticlockwise from east.
+    # gx points east and gy points south (rows grow southward), so downslope is (-gx, gy)
+    # in east-north terms.
+    aspect = np.arctan2(gy, -gx)
     zenith, az = math.radians(90 - altitude), math.radians(450 - azimuth)
     shade = np.cos(zenith) * np.cos(slope) + np.sin(zenith) * np.sin(slope) * np.cos(az - aspect)
     return np.clip(shade, 0, 1)

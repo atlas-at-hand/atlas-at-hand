@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ActiveLayer } from './catalogue';
-import { describeAnomaly, describeReading, formatMetres, formatResolution, shownDate, sourceDate } from './describe';
+import { describeAnomaly, describeReading, formatMetres, formatResolution, observationAge, shownDate, sourceDate } from './describe';
+import type { Observation } from './observations';
 import type { Reading } from './inspect';
 
 const active = (epochAssumed: boolean): ActiveLayer =>
@@ -15,6 +16,16 @@ describe('describe', () => {
     expect(shownDate(active(true))).toBe('19,051 BCE');
     expect(sourceDate(active(true))).toBe('21 ka BP, counting present as 1950 (assumed)');
     expect(sourceDate(active(false))).toBe('21 ka BP, counting present as 1950');
+  });
+
+  it('names the assumed epoch for ages not dated by radiocarbon', () => {
+    const o = (dating_method: string | null, epoch_assumed: boolean) =>
+      ({ age_bp: 13366, age_uncertainty: 222, dating_method, epoch: 1950, epoch_assumed }) as Observation;
+    expect(observationAge(o('radiocarbon', false))).toBe('13,366 ± 222 years BP');
+    expect(observationAge(o('U-Th', true))).toBe('13,366 ± 222 years BP (U-Th, counting present as 1950, assumed)');
+    expect(observationAge(o(null, true))).toBe(
+      '13,366 ± 222 years BP (dating method unknown, counting present as 1950, assumed)',
+    );
   });
 
   it('rounds resolution to two significant figures', () => {

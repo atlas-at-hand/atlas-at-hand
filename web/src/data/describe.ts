@@ -4,6 +4,7 @@ import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { ActiveLayer } from './catalogue';
 import type { Reading } from './inspect';
+import type { Observation } from './observations';
 
 export function shownDate({ snapshot }: ActiveLayer): string {
   return formatYear(snapshot.year, locale, eraLabels);
@@ -15,6 +16,14 @@ export function sourceDate({ product, snapshot }: ActiveLayer): string {
     unit: snapshot.original_unit,
     epoch: product.epoch,
   });
+}
+
+/** An observation's age, naming the epoch when the provider does not document it. */
+export function observationAge(o: Observation): string {
+  const number = new Intl.NumberFormat(locale);
+  const values = { age: number.format(o.age_bp), uncertainty: number.format(o.age_uncertainty) };
+  if (!o.epoch_assumed) return t('obsAge', values);
+  return t('obsAgeAssumed', { ...values, method: o.dating_method ?? t('obsMethodUnknown'), epoch: o.epoch });
 }
 
 /** Two significant figures: the source grids are not more precise than that. */

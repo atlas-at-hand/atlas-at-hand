@@ -31,6 +31,8 @@ from atlas.sources import SourceRecord, publication_blockers
 from atlas.surface import SurfaceClass, classify
 from atlas.terrain import west_edges_to_centres
 
+# The year GAPSLIP's radiocarbon ages count from. Records dated another way assume it.
+EPOCH = 1950
 # The models start at 26 ka. Older observations get no residual.
 TYPES = {gapslip.INDEX_POINT: "index", gapslip.MARINE_LIMITING: "marine_limiting",
          gapslip.TERRESTRIAL_LIMITING: "terrestrial_limiting"}
@@ -38,8 +40,8 @@ METHOD = (
     "GAPSLIP V2.1 geological records (the global proxy estimates are left out), as calibrated by the "
     "provider: ages are the midpoint and half-width of the 2-sigma calibrated range, in years before "
     "1950, and sea level is metres relative to present, with 2-sigma bounds. The provider states 1950 "
-    "for radiocarbon ages; for other dating methods the epoch is undocumented and the atlas assumes "
-    "1950. Each record's model sea level comes from the reconstruction's change in the height of the "
+    "for radiocarbon ages; for other dating methods the epoch is undocumented, so the atlas assumes "
+    "1950 and marks each such record as assumed. Each record's model sea level comes from the reconstruction's change in the height of the "
     "solid surface since present at the site: ICE-6G_C Topo minus its 1-degree ice thickness under "
     "grounded ice, and GLAC-1D HDC minus HGLOBH under grounded ice. GLAC-1D gives no sea floor under "
     "ice shelves, so records there get no GLAC-1D value. Values are interpolated bilinearly in space "
@@ -152,7 +154,10 @@ def judge(kind: str, rsl: float, upper: float, lower: float, model: float, near_
 def summarise(series: ModelSeries, features: list[dict]) -> ResidualSummary:
     index = [f["properties"]["models"][series.reconstruction_id] for f in features
              if f["properties"]["type"] == "index"]
-    near_ice = sum(1 for f in features if f["properties"]["models"][series.reconstruction_id]["near_ice"])
+    # Only records the model covers count. A record with no model value was never in the figures.
+    near_ice = sum(1 for f in features
+                   if f["properties"]["models"][series.reconstruction_id]["near_ice"]
+                   and f["properties"]["models"][series.reconstruction_id]["rsl"] is not None)
     index = [m for m in index if m["residual"] is not None and not m["near_ice"]]
     limiting = [f["properties"]["models"][series.reconstruction_id] for f in features
                 if f["properties"]["type"] != "index"]
@@ -172,8 +177,9 @@ def summarise(series: ModelSeries, features: list[dict]) -> ResidualSummary:
 
 
 def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[ObservationSet]:
-    rows = [r for r in gapslip.read_calibrated(raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256))
-            if r.region != gapslip.PROXY_REGION]
+    zip_path = raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256)
+    rows = [r for r in gapslip.read_calibrated(zip_path) if r.region != gapslip.PROXY_REGION]
+    methods = gapslip.read_dating_methods(zip_path)
     series = [ice6g_series(data_dir), glac1d_series(data_dir)]
     max_age = max(float(s.ages_ka[-1]) for s in series) * 1000
 
@@ -195,6 +201,7 @@ def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, rel
         v = row.values
         kind = TYPES[int(float(v["indicator_type"]))]
         rsl, upper, lower = float(v["rsl"]), float(v["rsl_upper"]), float(v["rsl_lower"])
+        method = methods.get((row.member, v["sample_code"].strip()))
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [round(lon[i], 4), round(lat[i], 4)]},
@@ -206,7 +213,11 @@ def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, rel
                 "location": row.location,
                 "age_bp": round(age),
                 "age_uncertainty": round(float(v["age_uncertainty"])),
-                "year": bp_to_astronomical(round(age), epoch=1950),
+                "dating_method": method,
+                # Only calibrated radiocarbon ages document 1950. Other methods keep their
+                # publication's unstated epoch, so 1950 is an assumption for them.
+                "epoch_assumed": method != gapslip.RADIOCARBON,
+                "year": bp_to_astronomical(round(age), epoch=EPOCH),
                 "type": kind,
                 "rsl": rsl,
                 "rsl_upper": upper,
@@ -229,8 +240,8 @@ def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, rel
         title="Relative sea-level observations",
         source_id=record.id,
         method=METHOD,
-        epoch=1950,
-        epoch_assumed=False,
+        epoch=EPOCH,
+        epoch_assumed=any(f["properties"]["epoch_assumed"] for f in features),
         attribution="GAPSLIP V2.1, Gowan (2023)",
         citation=record.citation if isinstance(record.citation, str) else "GAPSLIP V2.1",
         publishable=not publication_blockers(record),

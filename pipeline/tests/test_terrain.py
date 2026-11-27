@@ -102,6 +102,28 @@ def test_relief_colours_split_at_sea_level():
     assert sea[2] > sea[1] and land[1] > land[2]
 
 
+@pytest.mark.parametrize(
+    ("east", "south", "lit"),
+    [
+        (1, 1, True),  # rises to the south-east, so it faces the north-west light
+        (-1, -1, False),  # faces south-east, away from the light
+        (1, 0, True),  # faces west
+        (-1, 0, False),  # faces east
+        (0, 1, True),  # faces north
+        (0, -1, False),  # faces south
+    ],
+)
+def test_hillshade_lights_slopes_facing_north_west(east, south, lit):
+    height, width = tiles.level_shape(1)
+    rows, cols = np.mgrid[0:height, 0:width].astype(float)
+    # 100 m per 39 km pixel: a gentle slope, even after the level's exaggeration.
+    plane = 100.0 * (east * cols + south * rows)
+    # Away from the wrapped east-west edge and the clamped poles.
+    sample = tiles.hillshade(plane, 1)[height // 2 - 20 : height // 2 + 20, width // 4 : width // 2].mean()
+    flat = tiles.hillshade(np.zeros((height, width)), 1)[0, 0]
+    assert bool(sample > flat) == lit
+
+
 def test_outline_marks_the_mask_boundary_and_wraps():
     mask = np.zeros((256, 512), dtype=bool)
     mask[100:110, :] = True  # a band right round the globe, so no east or west edge

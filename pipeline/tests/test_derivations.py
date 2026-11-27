@@ -152,3 +152,43 @@ def test_catalogue_lists_the_baseline_reconstruction_first(tmp_path):
     for pid, rid in (("a.ice", "glac-1d"), ("b.ice", "ice-6g_c"), ("c.ice", "other")):
         (tmp_path / "products" / f"{pid}.json").write_text(json.dumps({**base, "id": pid, "reconstruction_id": rid}))
     assert [p.reconstruction_id for p in build_catalogue(tmp_path).products] == ["ice-6g_c", "glac-1d", "other"]
+
+
+def test_worker_count_respects_memory_and_override(monkeypatch):
+    from atlas.derivations import common
+
+    monkeypatch.setattr(common.os, "cpu_count", lambda: 16)
+    gib = 1024**3
+    assert common.worker_count({}, available=32 * gib) == 10
+    assert common.worker_count({}, available=128 * gib) == 16
+    assert common.worker_count({}, available=1 * gib) == 1
+    assert common.worker_count({"ATLAS_WORKERS": "3"}, available=1 * gib) == 3
+    with pytest.raises(ValueError):
+        common.worker_count({"ATLAS_WORKERS": "0"})
+
+
+def test_available_memory_reads_meminfo(tmp_path):
+    from atlas.derivations.common import available_memory_bytes
+
+    meminfo = tmp_path / "meminfo"
+    meminfo.write_text("MemTotal:       65536000 kB\nMemAvailable:   2048 kB\n")
+    assert available_memory_bytes(meminfo) == 2048 * 1024
+    assert available_memory_bytes(tmp_path / "missing") is None
+
+
+def test_near_ice_counts_only_records_with_a_model_value():
+    from atlas.derivations.gapslip import ModelSeries, judge, summarise
+
+    series = ModelSeries("M", "m", np.array([0.0]), np.zeros((1, 2, 2)), np.array([0.0, 1.0]), np.array([0.0, 1.0]))
+
+    def feature(model):
+        return {"properties": {"type": "index", "models": {"m": model}}}
+
+    features = [
+        feature(judge("index", -50, 2, 3, -51, near_ice=True)),
+        feature(judge("index", -50, 2, 3, float("nan"), near_ice=True)),
+        feature(judge("index", -50, 2, 3, -51)),
+    ]
+    summary = summarise(series, features)
+    assert summary.near_ice == 1
+    assert summary.index_points == 1

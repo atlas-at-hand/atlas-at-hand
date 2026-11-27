@@ -141,6 +141,7 @@ class ObservationSet(_Strict):
     evidence_class: Literal["observation"] = "observation"
     method: str
     epoch: int
+    # True when any record's epoch is assumed. Each record carries its own flag.
     epoch_assumed: bool
     attribution: str
     citation: str
