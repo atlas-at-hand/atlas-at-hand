@@ -43,7 +43,7 @@ summarise and cite them instead.
 - The **Check** workflow builds the site with `--strict` (any warning fails),
   runs the tests, and rebuilds the atom geometry from Natural Earth to see it matches the
   committed files. A pull request can only be merged once Check passes.
-- It is labelled by the parts it changes (wars, borders, site, tools…).
+- The maintainer labels it by the parts it changes (wars, borders, site, tools…).
 - The maintainer reviews it: the sources first, then the wording against
   CONTENT_GUIDE.md. Expect questions about sources; that is the review, not
   a judgement of you.

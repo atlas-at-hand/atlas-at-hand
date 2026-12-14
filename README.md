@@ -192,7 +192,6 @@ is live.
 | --- | --- | --- |
 | `check.yml` | pull requests, pushes to `main` | strict build, tests, atom geometry rebuilt from Natural Earth and compared; required before a pull request is merged |
 | `pages.yml` | pushes to `main` | build, tests, deploy |
-| `labeler.yml` | pull requests | labels by area (`.github/labeler.yml`) |
 | CodeQL (default setup) | pull requests, pushes to `main`, weekly | code scanning of the JavaScript |
 | Dependabot | monthly | one grouped pull request each for Actions and npm |
 
