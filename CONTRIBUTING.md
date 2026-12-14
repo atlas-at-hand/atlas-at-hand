@@ -68,6 +68,13 @@ and contributing guide; the code they share is in
 [waw-battle-template](https://github.com/matsakelarsson/waw-battle-template).
 Here you only change which war step opens a battle (`content/battles.yaml`).
 
+Every battle, sea battle and siege on the map can get a site. To build one,
+[claim it](https://github.com/matsakelarsson/world-at-war/issues/new?template=claim-battle.yml):
+once the claim is accepted, the battle gets its repository and you get write
+access to it. With Claude Code, the
+[World at War plugin](https://github.com/matsakelarsson/waw-claude-plugin)
+helps you find a battle, claim it and build it.
+
 ## Conduct
 
 Argue with sources, not nationality. The [code of conduct](CODE_OF_CONDUCT.md)

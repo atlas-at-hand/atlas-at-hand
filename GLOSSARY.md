@@ -116,6 +116,9 @@ _Avoid_: journey step, travel (in code)
 One battle told at its own scale, minute by minute, on a site of its own (a repository `waw-battle-<id>` made from `waw-battle-template`), opened from its war's **Step** in a full-screen overlay. Listed in `content/battles.yaml`.
 _Avoid_: battle step, mini-site
 
+**Battle list**:
+Every **Marker** of kind battle, naval or siege, or named a battle, siege or sack, each with the id its **Battle** site would have, and whether it is open, building (claimed) or live. Published as `data/battle-list.json`.
+
 **Unit**:
 On a **Battle** site, one body of troops, one ship or one formation of aircraft, drawn to scale where it stood at each moment of **Battle time**.
 _Avoid_: counter, token, piece

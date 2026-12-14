@@ -182,6 +182,7 @@ first.
 | `node tools/land-changes.mjs scanian-war` | The land that changed hands between a war's sides, as its outcome shows it |
 | `node tools/audit-anachronisms.mjs --atoms '^(DE\|PL)-'` | Borders that may be anachronistic, for checking |
 | `node tools/box.mjs 21 52 1500` | A `?box=` value for opening the map on an area |
+| `node tools/new-battle.mjs 123` | Accept battle claim #123: create its repository, invite the claimant, list it as building (CONTENT_GUIDE "Battles") |
 | `node tools/migrate/sweden.mjs` | One-off import from Sweden at War (already run; refuses to overwrite without `--force`) |
 | `tools/migrate/*.mjs` (others) | One-off corrections, already applied; kept as a record |
 

@@ -321,9 +321,30 @@ address plus `/battle` (`#/war/thirty-years-war/10/battle`).
   war: thirty-years-war      # the war's id
   step: 10                   # the step it opens from, counted from 1
   url: https://matsakelarsson.github.io/waw-battle-lutzen-1632/   # optional; this is the default
+  status: building           # claimed, not done yet: no button on the map; left out when live
 ```
 
-The build checks the war and its step exist and that no step has two battles.
+The build checks the war and its step exist and that no step has two live
+battles.
+
+**The battle list.** Every marker of kind `battle`, `naval` or `siege`, and
+any other marker named a battle, siege or sack ("Siege of Malmö", kind
+`held`), can become a battle site. The build gives each the id its site would have and
+publishes the list as `data/battle-list.json` (tools/battle-list.mjs): its
+name, date, war and step, and whether it is `open`, `building` or `live`.
+An id is the marker's name without "Battle of", and the year the fight
+began: `lutzen-1632`, `marathon-490bce`, and for a siege `siege-of-malmo-1677`.
+The same fight marked in several wars is one entry. An unclaimed id follows
+its marker, so renaming a marker or changing its date changes the id; once
+claimed, `battles.yaml` keeps it.
+
+**Claiming a battle.** Anyone can claim an open battle with the "Claim a
+battle" issue form. The owner accepts it with
+`node tools/new-battle.mjs <issue> [id]`: it creates `waw-battle-<id>` from
+the template, applies the battle settings, invites the claimant with write
+access, starts the battle's `battle.yaml`, adds it here as `building` and
+answers the issue. When the battle is done, take out its `status` line and
+close the issue.
 The battle sites load their dial, colours and tokens from this site's
 `shared/v1/` (tools/build.mjs, `emitShared`): keep those files' interface, or
 put a changed copy in `shared/v2/`.

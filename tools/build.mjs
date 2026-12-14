@@ -34,6 +34,7 @@ import { openContent } from './content-store.mjs';
 import { resolveBorders } from './border-resolution.mjs';
 import { addYears, dateKey, endOfKey, isApproximate, keyOfYear, keyYearPart, yearOfKey, BEFORE_ALL } from '../site/dates.js';
 import { BorderTimeline } from '../site/border-timeline.js';
+import { battleList, isFight } from './battle-list.mjs';
 import { loadLocales, outdatedMessages, prepareLocaleOutput, warStrings, mapStrings, compileTranslations, localeFiles } from './locales.mjs';
 import { bucketOf, bucketStarts } from '../site/buckets.js';
 import { splitTopology } from '../site/topology.js';
@@ -790,11 +791,12 @@ async function readBattles() {
     if (ids.has(b.id)) err(`${where}: duplicate id`);
     ids.add(b.id);
     if (!b.name || !b.war || !Number.isInteger(b.step) || b.step < 1) { err(`${where}: needs name, war and a step number`); continue; }
+    if (b.status !== undefined && b.status !== 'building') err(`${where}: status can only be building (left out when the battle is live)`);
     const url = b.url ?? `https://matsakelarsson.github.io/waw-battle-${b.id}/`;
     if (!/^https:\/\/[^\s"'<>]+\/$/.test(url)) err(`${where}: url must be https and end in /`);
-    for (const k of Object.keys(b)) if (!['id', 'name', 'war', 'step', 'url'].includes(k)) err(`${where}: unknown key ${k}`);
+    for (const k of Object.keys(b)) if (!['id', 'name', 'war', 'step', 'url', 'status'].includes(k)) err(`${where}: unknown key ${k}`);
     if (!byWar.has(b.war)) byWar.set(b.war, []);
-    byWar.get(b.war).push({ id: b.id, name: b.name, war: b.war, step: b.step, url });
+    byWar.get(b.war).push({ id: b.id, name: b.name, war: b.war, step: b.step, url, status: b.status });
   }
   return byWar;
 }
@@ -865,6 +867,7 @@ export async function build({ check = false, dev = false, quiet = false } = {}) 
   const battleSteps = new Set();
   if (!CHECK) await prepareLocaleOutput(locales, OUT);
   const wars = [];
+  const fights = [];   // each war's battle, naval and siege markers, for the battle list
   const catalogue = [];
   const warSources = new Map(); // what each war has to translate (tools/locales.mjs)
   const seen = new Set();
@@ -880,10 +883,12 @@ export async function build({ check = false, dev = false, quiet = false } = {}) 
       for (const b of battles.get(war.id) || []) {
         const step = war.steps[b.step - 1];
         if (!step) { err(`battles.yaml: ${b.id}: ${war.id} has no step ${b.step}`); continue; }
+        battleSteps.add(b.id);
+        if (b.status === 'building') continue;   // claimed, not live yet: no button
         if (step.battle) err(`battles.yaml: ${b.id}: step ${b.step} of ${war.id} already has a battle`);
         step.battle = { id: b.id, name: b.name, url: b.url };
-        battleSteps.add(b.id);
       }
+      fights.push({ id: w.id, steps: (w.steps || []).map((s) => ({ when: s.when, date: s.date, markers: (s.markers || []).filter(isFight) })) });
       wars.push(core);
       catalogue.push({ id: core.id, sk: core.sk || BEFORE_ALL, detail });
       if (!warSources.has(war.id)) warSources.set(war.id, { ...warStrings(war), entry: { name: core.name, detail } });
@@ -972,6 +977,7 @@ export async function build({ check = false, dev = false, quiet = false } = {}) 
   await emit('data/borders.json', JSON.stringify(bordersOut));
   for (const [bucket, chunk] of borderChunks) await emit(`data/borders/${bucket}.json`, JSON.stringify(chunk));
   await emit('data/wars.json', JSON.stringify(wars));
+  await emit('data/battle-list.json', JSON.stringify(battleList(fights, [...battles.values()].flat())));
   for (const [bucket, entries] of catalogueFiles) await emit(`data/catalogue/${bucket}.json`, JSON.stringify(Object.fromEntries(entries)));
   await emit('data/labels.json', JSON.stringify(labels));
   // Heat marks load after the first render, like the far atoms.
