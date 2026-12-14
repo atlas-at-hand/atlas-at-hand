@@ -8,9 +8,6 @@ wars.
 
 Live site: https://matsakelarsson.github.io/world-at-war/
 
-It grew out of [Sweden at War](https://matsakelarsson.github.io/sweden-at-war/),
-whose 67 steps are included here as the Sweden view (`#/country/se`).
-
 ## How it works
 
 - **Static site.** Vanilla JavaScript, canvas and SVG, no framework. The only
