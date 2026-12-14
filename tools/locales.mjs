@@ -10,9 +10,10 @@
 // its stale translations (whose English text is gone) and the strings still
 // missing a translation, so the build, locale-todo and locale-prune all get
 // them from the same place.
+import { execFileSync } from 'node:child_process';
 import { mkdir, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CONTENT, exists, listFiles, readYAML } from './lib.mjs';
+import { CONTENT, ROOT, exists, listFiles, readYAML } from './lib.mjs';
 import { defaultLocale, locales, matchLocale } from '../site/locales/index.js';
 import { isDate } from '../site/dates.js';
 import { localizeCatalogue, localizeCommander, localizeMap, localizeWar, translateText } from '../site/localized-content.js';
@@ -66,6 +67,32 @@ function dictionary(value, isSource, where, err, stale) {
     else entries.push([key, text]);
   }
   return Object.fromEntries(entries);
+}
+
+/**
+ * Outdated translations among the interface messages (site/locales/): those
+ * whose English line changed after the locale's line did, by git blame. A
+ * translation from an older English, or an English copy not updated, may
+ * say something else now.
+ * Returns [{ code, key }]; none where git cannot tell (no repository, or a
+ * shallow clone, where every line has the same commit).
+ */
+export function outdatedMessages() {
+  const lastChanged = (code) => {
+    const out = execFileSync('git', ['blame', '--line-porcelain', '--', `site/locales/${code}.js`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const at = new Map();
+    let time = 0;
+    for (const line of out.split('\n')) {
+      if (line.startsWith('committer-time ')) time = Number(line.slice(15));
+      else if (line.startsWith('\t')) { const key = line.match(/^\t {2}(\w+):/)?.[1]; if (key) at.set(key, time); }
+    }
+    return at;
+  };
+  try {
+    const english = lastChanged(defaultLocale);
+    return Object.keys(locales).filter((code) => code !== defaultLocale).flatMap((code) =>
+      [...lastChanged(code)].filter(([key, time]) => english.get(key) > time).map(([key]) => ({ code, key })));
+  } catch { return []; }
 }
 
 export async function loadLocales(err) {

@@ -137,6 +137,9 @@ _Avoid_: section, stage (a **Migration** has those)
 **Stale translation**:
 A translation whose English source text no longer exists, because the English was rewritten or removed. The build refuses it.
 
+**Outdated translation**:
+A translation made from English that has changed since. The build warns about interface messages so, telling by git blame which line changed last.
+
 **Missing translation**:
 English text the reader sees that has no translation in their language yet; the site shows the English.
 

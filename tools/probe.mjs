@@ -33,6 +33,8 @@ import { fileURLToPath } from 'node:url';
 import { ROOT } from './lib.mjs';
 import { serve } from './serve.mjs';
 
+// ── Shared with ~/projects/waw-battle-template/tools/probe.mjs, from here to
+// the end of openPage: change both alike (tests/probe.mjs compares them). ──
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const BROWSERS = [process.env.BROWSER, '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
 const PHONE = { width: 390, height: 844, mobile: true }, DESKTOP = { width: 1300, height: 850, mobile: false };
@@ -43,7 +45,7 @@ const KEYS = { Enter: 13, Escape: 27, Tab: 9, Backspace: 8, Delete: 46, Space: 3
 
 // Every browser still open, killed however this process ends: 'exit' alone
 // misses a signal, so a signal ends the process through it, unless the
-// program has its own handler (compare.mjs cleans up first, then exits). A
+// program has its own handler (which cleans up first, then exits). A
 // browser runs in its own process group, killed whole: its helper processes
 // outlive the main one otherwise.
 const running = new Map();   // child → its profile folder
@@ -56,9 +58,6 @@ for (const [signal, n] of [['SIGINT', 2], ['SIGTERM', 15], ['SIGHUP', 1]]) {
   process.on(signal, () => { if (process.listenerCount(signal) === 1) process.exit(128 + n); });
 }
 
-/** An expression true once the map has drawn: the site then removes its loading note. */
-export const READY = `!document.getElementById('loading')`;
-
 /** Opens a headless browser on a blank page; the page's close() ends it. */
 export async function openPage({ phone = false } = {}) {
   if (typeof WebSocket !== 'function') throw new Error('probe.mjs needs Node 22 or newer (a built-in WebSocket)');
@@ -66,8 +65,10 @@ export async function openPage({ phone = false } = {}) {
   const exe = BROWSERS.find((b) => b && existsSync(b));
   if (!exe) throw new Error('no browser found: set $BROWSER to a Chromium-based browser');
   const profile = await mkdtemp(join(tmpdir(), 'waw-probe-'));
+  // CI's Linux runners forbid Chrome's sandbox; their machines are thrown away after each run.
   const child = spawn(exe, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--window-size=${width},${height}`, '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`, '--no-first-run', '--disable-component-update', 'about:blank'], { stdio: 'ignore', detached: true, env: { ...process.env, TMPDIR: profile } });
+    `--user-data-dir=${profile}`, '--no-first-run', '--disable-component-update', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'],
+  { stdio: 'ignore', detached: true, env: { ...process.env, TMPDIR: profile } });
   running.set(child, profile);
   let ws;
   const close = async () => {
@@ -98,7 +99,7 @@ export async function openPage({ phone = false } = {}) {
         msg.error ? j(new Error(`${method}: ${msg.error.message}`)) : r(msg.result);
       }
       else if (msg.method === 'Runtime.exceptionThrown') errors.push(p.exceptionDetails.exception?.description?.split('\n')[0] || p.exceptionDetails.text);
-      else if (msg.method === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push(p.args.map((x) => x.value ?? x.description).join(' '));
+      else if (msg.method === 'Runtime.consoleAPICalled' && (p.type === 'error' || p.type === 'warning')) errors.push(p.args.map((x) => x.value ?? x.description).join(' '));
       else if (msg.method === 'Log.entryAdded' && p.entry.level === 'error') errors.push(`${p.entry.text} ${p.entry.url || ''}`.trim());
       else if (msg.method === 'Network.requestWillBeSent') loading.add(p.requestId);
       else if (msg.method === 'Network.loadingFinished' || msg.method === 'Network.loadingFailed') loading.delete(p.requestId);
@@ -121,8 +122,10 @@ export async function openPage({ phone = false } = {}) {
     // Coordinates are CSS pixels; a NaN would come back as CDP's bare "Invalid parameters".
     const at = (x, y) => { if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error(`not a point on the page: (${x}, ${y})`); };
     const page = {
-      /** The page's errors since it was opened; empty it with errors.length = 0. */
+      /** The page's errors and warnings since it was opened; empty it with errors.length = 0. */
       errors, send, sleep, close,
+      /** The browser's process id and profile folder, both gone once it is closed. */
+      pid: child.pid, profile,
       /** How many requests are still loading. */
       loading: () => loading.size,
       /** Loads a URL and waits for `until` (an expression) to be true, or `settle` ms without one. */
@@ -131,7 +134,7 @@ export async function openPage({ phone = false } = {}) {
         if (until) await page.waitFor(until);
         else await sleep(settle);
       },
-      /** Waits until nothing has loaded for `quiet` ms (fetches the page starts later, such as the rest of the world). */
+      /** Waits until nothing has loaded for `quiet` ms, so that fetches a page starts after its first are done too. */
       async settle(quiet = 800, ms = 30e3) {
         for (let since = Date.now(), end = since + ms; Date.now() < end; await sleep(100)) {
           if (loading.size) since = Date.now();
@@ -178,6 +181,13 @@ export async function openPage({ phone = false } = {}) {
        * the fingers that lift.
        */
       async touch(type, points) { for (const [x, y] of points) at(x, y); await send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y, id]) => ({ x, y, id })) }); },
+      /** Two fingers round (x, y), from `from` px apart to `to` apart, side by side; `lift` false keeps both down. */
+      async pinch(x, y, from, to, { steps = 10, ms = 16, lift = true } = {}) {
+        const pair = (d) => [[x - d / 2, y, 0], [x + d / 2, y, 1]];
+        await page.touch('touchStart', pair(from));
+        for (let i = 1; i <= steps; i++) { await page.touch('touchMove', pair(from + ((to - from) * i) / steps)); await sleep(ms); }
+        if (lift) await page.touch('touchEnd', pair(to));
+      },
       /** A wheel or two-finger trackpad turn; deltaY < 0 zooms in on the map. */
       async wheel(x, y, deltaX, deltaY, modifiers = 0) { at(x, y); await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX, deltaY, modifiers }); },
       /** Types into the focused element, one character at a time, as a reader would. */
@@ -196,6 +206,10 @@ export async function openPage({ phone = false } = {}) {
     return page;
   } catch (e) { await close(); throw e; }
 }
+// ── End of the shared part. ──
+
+/** An expression true once the map has drawn: the site then removes its loading note. */
+export const READY = `!document.getElementById('loading')`;
 
 /**
  * Serves site/ with the data in dist/data/, opens a page and runs

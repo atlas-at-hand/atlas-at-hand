@@ -34,7 +34,7 @@ import { openContent } from './content-store.mjs';
 import { resolveBorders } from './border-resolution.mjs';
 import { addYears, dateKey, endOfKey, isApproximate, keyOfYear, keyYearPart, yearOfKey, BEFORE_ALL } from '../site/dates.js';
 import { BorderTimeline } from '../site/border-timeline.js';
-import { loadLocales, prepareLocaleOutput, warStrings, mapStrings, compileTranslations, localeFiles } from './locales.mjs';
+import { loadLocales, outdatedMessages, prepareLocaleOutput, warStrings, mapStrings, compileTranslations, localeFiles } from './locales.mjs';
 import { bucketOf, bucketStarts } from '../site/buckets.js';
 import { splitTopology } from '../site/topology.js';
 import { waterTier, WATER_TIERS } from '../site/globe.js';
@@ -858,6 +858,7 @@ export async function build({ check = false, dev = false, quiet = false } = {}) 
   for (const c of labels.capitals) c.owner = shipIndex(c.owner);
 
   const locales = await loadLocales(err);
+  for (const { code, key } of outdatedMessages()) warn(`Locale ${code}: message ${key} is an outdated translation: its English changed after it did (git log -p site/locales/en.js)`);
   const commanders = await buildCommanders();
   const commanderIds = new Set(commanders.map((c) => c.id));
   const battles = await readBattles();
