@@ -14,7 +14,7 @@ _Avoid_: child, piece
 
 **Polity**:
 Anything that can own land: a kingdom, empire, republic, colony or other governed territory, possibly with earlier names over time.
-_Avoid_: state, country, owner (as a synonym)
+_Avoid_: state, country (a **Country** is today's), owner (as a synonym)
 
 **Owner**:
 The **Polity** holding an **Atom** on a given date.
@@ -95,6 +95,10 @@ _Avoid_: box, viewport (in the content)
 
 **First visit**:
 What a reader loads before the map can be drawn the first time: the page, its scripts and style, and the data it fetches at once. Everything else is loaded when needed.
+
+**Country**:
+A present-day country by its ISO 3166 code, which a war is tagged with (`countries`) for the country filter and a country's **Lens**. It never owns land: that is a **Polity**.
+_Avoid_: nation, state
 
 **Lens**:
 Steps gathered from many wars into one reading order, by their sort dates: every step of a country's wars (tagged with the country, or with none), or every step tagged with a **Commander**, with their **Trips**.

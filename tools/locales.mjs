@@ -37,7 +37,9 @@ function validateMessages(err) {
       const value = messages[key];
       const validText = (text, original) => typeof text === 'string' &&
         (key === 'contentFallback' || text.trim()) && placeholders(original) === placeholders(text);
-      if (typeof reference === 'string') {
+      // Until a message is translated, the locale carries the English, marked as such.
+      if (value === undefined) err(`Locale ${code}: missing message ${key}: copy the English, marked // not translated yet (CONTENT_GUIDE.md, Translations)`);
+      else if (typeof reference === 'string') {
         if (!validText(value, reference)) err(`Locale ${code}: invalid message ${key}`);
       } else if (!isMapping(value) || categories.some(form => !validText(value[form], reference[form] ?? reference.other)) ||
                  Object.entries(value).some(([form, text]) => !categories.includes(form) || !validText(text, reference[form] ?? reference.other))) {

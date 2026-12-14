@@ -2009,7 +2009,9 @@ label at the nearest vertex of the named river.
 English is the source language for historical data. The interface catalogs live
 in `site/locales/`. To add a language, register its BCP 47 tag, native display
 name, text direction and catalog in `site/locales/index.js`. Copy the English
-message keys and keep placeholders such as `{year}` intact. For plural messages,
+message keys and keep placeholders such as `{year}` intact. Every catalog has
+every key: a new message goes into each catalog at once, in English with
+`// not translated yet` after it where no translation exists yet. For plural messages,
 provide every category returned by `Intl.PluralRules` for that locale and use
 `{count}` for the formatted number. Templates with named links accept those
 placeholders in any order. Catalog messages are plain text.

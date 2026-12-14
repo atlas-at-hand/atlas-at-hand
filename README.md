@@ -130,6 +130,8 @@ npm run dev        # reuse validated data and preview site/ at http://127.0.0.1:
 npm run build      # validate content and build dist/ (what CI runs)
 npm test           # unit tests (tests/unit/, no build needed), then checks of dist/
 node tools/compare.mjs [ref] [routes…]   # what a change changed: dist/ files, and pages (DOM and map) against a git ref
+node tools/probe.mjs '#/year/1700' out.png   # a screenshot in a headless browser; as a library, drives the site with real clicks and keys
+tools/ci-watch.sh                        # after a push: wait for the commit's GitHub Actions runs and report each
 ```
 
 The build checks every reference (atoms, polities, sides), dates and
