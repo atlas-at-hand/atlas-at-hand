@@ -1,9 +1,14 @@
 # Build the site and run the tests on every pull request, so a broken
-# change (or a Dependabot update) shows up before it reaches main.
+# change (or a Dependabot update) shows up before it reaches main. The ruleset
+# on main requires this job ("check") to pass before a pull request is merged.
+# It also runs on pushes to main, which the admin may make directly: the deploy
+# builds and tests too, but only this job checks warnings and the geometry.
 name: Check
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +28,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # --strict: a warning fails too, so a pull request adds none.
+      - run: npm run build -- --strict
       - run: npm test
 
       # Rebuild the base map geometry from Natural Earth and fail if it differs

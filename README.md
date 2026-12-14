@@ -114,7 +114,10 @@ because it changes the map everywhere.
 Found a wrong border, date or fact? Open a
 [correction](https://github.com/matsakelarsson/world-at-war/issues/new/choose)
 with a source. To change the content yourself, see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md): changes come as pull requests, which the
+Check workflow builds and tests before they can be merged. Everyone taking
+part follows the [code of conduct](CODE_OF_CONDUCT.md); security problems are
+reported privately ([SECURITY.md](SECURITY.md)).
 
 ## Working on it
 
@@ -182,7 +185,20 @@ first.
 ## Deploying
 
 Every push to `main` runs `.github/workflows/pages.yml`, which builds the site
-and deploys `dist/` to GitHub Pages.
+and deploys `dist/` to GitHub Pages. There are no releases: what is on `main`
+is live.
+
+| Workflow | Runs on | Does |
+| --- | --- | --- |
+| `check.yml` | pull requests, pushes to `main` | strict build, tests, atom geometry rebuilt from Natural Earth and compared; required before a pull request is merged |
+| `pages.yml` | pushes to `main` | build, tests, deploy |
+| `labeler.yml` | pull requests | labels by area (`.github/labeler.yml`) |
+| CodeQL (default setup) | pull requests, pushes to `main`, weekly | code scanning of the JavaScript |
+| Dependabot | monthly | one grouped pull request each for Actions and npm |
+
+`main` is protected by a ruleset: no force-push or deletion, linear history,
+and changes come by pull request with Check passing. The maintainer's admin
+role may push directly; the pre-push hook then builds and tests first.
 
 The deployed site also serves `shared/v1/` (the dial, colours, chevrons and
 colour tokens) to the battle sites, `waw-battle-<id>`, which load them from

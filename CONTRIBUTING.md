@@ -25,31 +25,48 @@ Wars are YAML files in `content/wars/`, and border changes are in
 `content/borders/`. [CONTENT_GUIDE.md](CONTENT_GUIDE.md) describes the formats,
 the tone and the sourcing rules, and has a checklist for each war.
 
-1. Install Node 22 or newer, then run `npm install`. It also sets up a git
+1. Fork the repository and make a branch for your change.
+2. Install Node 22 or newer, then run `npm install`. It also sets up a git
    hook (`.githooks/pre-push`) that builds and runs the tests before each
    push. It tests the files you have checked out, so it asks you to commit
    or stash changes first, and to push the branch you have checked out.
-2. Make your change, then run `npm run build`. It must finish without errors,
-   and should not add new warnings. `npm run dev` shows the result at
-   http://127.0.0.1:8080/.
-3. Keep a pull request to one war, one region's borders or one fix, and say
-   which sources you used.
+3. Make your change, then run `npm run build`. It must finish without errors
+   or warnings. `npm run dev` shows the result at http://127.0.0.1:8080/.
+4. Open a pull request. Keep it to one war, one region's borders or one fix,
+   and say which sources you used; the template asks for both.
 
 Write in your own words. Don't copy text from books, websites or Wikipedia;
 summarise and cite them instead.
 
+## What happens to a pull request
+
+- The **Check** workflow builds the site with `--strict` (any warning fails),
+  runs the tests, and rebuilds the atom geometry from Natural Earth to see it matches the
+  committed files. A pull request can only be merged once Check passes.
+- It is labelled by the parts it changes (wars, borders, site, tools…).
+- The maintainer reviews it: the sources first, then the wording against
+  CONTENT_GUIDE.md. Expect questions about sources; that is the review, not
+  a judgement of you.
+- It is merged as a single commit, titled with the pull request's title, and
+  goes live on the site within a few minutes.
+
+## Battle sites
+
+Each battle site is its own repository, `waw-battle-<id>`, with its own issues
+and contributing guide; the code they share is in
+[waw-battle-template](https://github.com/matsakelarsson/waw-battle-template).
+Here you only change which war step opens a battle (`content/battles.yaml`).
+
 ## Conduct
 
-Argue with sources, not nationality. Comments that attack people, use slurs,
-or campaign for a side in a current conflict are hidden, and accounts that keep
-doing it are blocked from the repository. Threads that turn into a shouting
-match are locked.
+Argue with sources, not nationality. The [code of conduct](CODE_OF_CONDUCT.md)
+says what is not accepted, what happens, and how to report it.
 
 ## Security
 
 If you find a way to make the site run code or show content it shouldn't,
 please [report it privately](https://github.com/matsakelarsson/world-at-war/security/advisories/new)
-instead of opening an issue.
+instead of opening an issue. [SECURITY.md](SECURITY.md) says what to report.
 
 ## Licence
 

@@ -1,0 +1,37 @@
+# Labels a pull request by the files it changes (.github/workflows/labeler.yml).
+wars:
+  - changed-files:
+      - any-glob-to-any-file: content/wars/**
+borders:
+  - changed-files:
+      - any-glob-to-any-file:
+          - content/borders/**
+          - content/polities/**
+          - content/polities*.yaml
+          - content/peoples/**
+          - content/capitals.yaml
+          - content/treaty-lines/**
+battles:
+  - changed-files:
+      - any-glob-to-any-file: content/battles.yaml
+commanders:
+  - changed-files:
+      - any-glob-to-any-file: content/commanders/**
+translations:
+  - changed-files:
+      - any-glob-to-any-file: content/locales/**
+site:
+  - changed-files:
+      - any-glob-to-any-file: site/**
+tools:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tools/**
+          - tests/**
+          - package.json
+          - package-lock.json
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - .githooks/**

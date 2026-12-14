@@ -21,7 +21,8 @@
 // and then turned back into [lon, lat]: arrows as dense polylines, step views
 // as [lon, lat, width km, height km].
 //
-// Exit code 1 on validation errors; warnings are printed but do not fail.
+// Exit code 1 on validation errors; warnings are printed but do not fail,
+// except with --strict (the Check workflow), where any warning fails too.
 // Tools run the same checks with build({ check: true, quiet: true }), which
 // returns the errors, the warnings and the compiled translations.
 import { mkdir, writeFile, cp, rm, readFile, stat, rename } from 'node:fs/promises';
@@ -1025,6 +1026,10 @@ async function main() {
   for (const e of errs) console.error('ERROR:', e);
   if (errs.length) {
     console.error(`${errs.length} error(s)${check ? '' : '; dist/ left unchanged'}`);
+    process.exit(1);
+  }
+  if (warns.length && process.argv.includes('--strict')) {
+    console.error(`${warns.length} warning(s), and --strict fails on any`);
     process.exit(1);
   }
 }
