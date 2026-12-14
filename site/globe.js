@@ -37,6 +37,10 @@ const PEOPLE_EDGE_KM = 60, PEOPLE_ALPHA = { light: 0.5, dark: 0.6 };
 // to size; once it stops (settled, or drawn twice more at the same view) they
 // are drawn at their settled detail (draw: sharp).
 const MOVING_PIXELS = 60000;
+// While the view changes, both canvases have at most this many pixels per CSS
+// pixel: filling them is most of a moving frame's cost on a phone's sharp
+// screen. They are drawn at the screen's own density once it stops.
+const MOVING_DPR = 1;
 // Rivers and lakes come in tiers by their Natural Earth rank (0 the largest):
 // a tier shows from the map zoom given here (the labels' min_zoom scale), so
 // the finer water comes in as the reader zooms in.
@@ -343,7 +347,7 @@ export class Globe {
     this.waterOn = null;
     this.marshes = [];
     this.marshTiles = new Map();
-    this.pj = null; this.dpr = 1;
+    this.pj = null; this.dpr = 1; this.screenDpr = 1; this.size = [1, 1];
     this.drawnView = null; this.raf = 0; this.lastDraw = 0;
     this.readTheme();
   }
@@ -489,12 +493,19 @@ export class Globe {
   rgb(code) { return code < 0 ? this.landRGB : this.palette[code] || this.landRGB; }
 
   resize(w, h, dpr) {
-    this.dpr = dpr;
-    for (const c of [this.base, this.lines]) {
-      c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
-      c.style.width = w + 'px'; c.style.height = h + 'px';
-    }
+    this.screenDpr = dpr; this.size = [w, h];
+    for (const c of [this.base, this.lines]) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
+    this.setDpr(dpr);
     this.drawnView = null;
+  }
+  /** Size both canvases for dpr pixels per CSS pixel (draw: fewer while the view moves). */
+  setDpr(dpr) {
+    this.dpr = dpr;
+    const [w, h] = this.size;
+    for (const c of [this.base, this.lines]) {
+      const cw = Math.max(1, Math.round(w * dpr)), ch = Math.max(1, Math.round(h * dpr));
+      if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+    }
   }
 
   /**
@@ -729,6 +740,8 @@ export class Globe {
     this.sharp = settled || this.repeats >= 2;
     this.thr = (settled ? AREA_SETTLED : AREA_MOVING) / (pj.k * pj.k);
     if (!settled) this.settleLater();
+    const density = this.sharp ? this.screenDpr : Math.min(this.screenDpr, MOVING_DPR);
+    if (density !== this.dpr) this.setDpr(density);
     this.drawnView = { ...pj.view, w: pj.w, h: pj.h };
     this.project();
     const C = this.colors, { k, cx, cy, w, h } = pj, dpr = this.dpr;
