@@ -3,6 +3,9 @@ import { isApproximate, isDate, yearNumber } from './dates.js';
 
 const url = new URL(location.href);
 const preferenceKey = 'europe-at-war.language';
+// The credit NOTICE.md requires every copy to show, and where corrections go.
+const author = 'Mats Larsson';
+export const correctionForm = 'https://github.com/matsakelarsson/world-at-war/issues/new?template=correction.yml';
 let preferred;
 try { preferred = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
 export const locale = matchLocale(url.searchParams.get('lang')) || matchLocale(preferred) ||
@@ -107,5 +110,9 @@ export function applyLocale() {
     sweden: link('https://matsakelarsson.github.io/sweden-at-war/', t('footerSweden')),
     source: link('https://github.com/matsakelarsson/world-at-war', t('footerSource')),
   });
+  // The correction form opens in a new tab; app.js fills in the place on the map.
+  const correction = `<a class="correction" href="${correctionForm}" target="_blank" rel="noopener">${esc(t('suggestCorrection'))}</a>`;
+  document.getElementById('footerCredit').innerHTML = rich('footerCredit', { author: esc(author), correction });
+  document.getElementById('storyCorrection').innerHTML = rich('storyCorrection', { correction });
   document.getElementById('contentFallback').hidden = !t('contentFallback');
 }

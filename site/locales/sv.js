@@ -117,4 +117,7 @@ export default {
   footerProject: 'Ingår i samma projekt som {sweden}. {source} (GPL-3.0).',
   footerSweden: 'Sverige i krig, ca 1150–1814',
   footerSource: 'Källkod och data',
+  footerCredit: 'World at War by {author}. Found a wrong border, date or name? {correction} (a short form on GitHub, which asks for a free account the first time).',   // not translated yet
+  storyCorrection: 'Found a mistake in this step? {correction}',   // not translated yet
+  suggestCorrection: 'Suggest a correction',   // not translated yet
 };

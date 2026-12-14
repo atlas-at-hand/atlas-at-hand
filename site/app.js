@@ -6,7 +6,7 @@
 // step areas in an SVG between them (#mapareas), and an SVG on top (#map) for
 // labels, capitals, arrows and markers. Everything on the SVGs is placed in
 // screen pixels from longitude and latitude, again on every view change.
-import { applyLocale, count, esc, formatDate, formatYear, formatYears, locale, rich, t } from './i18n.js';
+import { applyLocale, correctionForm, count, esc, formatDate, formatYear, formatYears, locale, rich, t } from './i18n.js';
 import { defaultLocale } from './locales/index.js';
 import { localizeMap, localizeWar, translateText } from './localized-content.js';
 import { bucketOf } from './buckets.js';
@@ -1674,6 +1674,26 @@ document.addEventListener('click', e => {
   openStory(match[1], decodeURIComponent(match[2]), Number(match[3] || 1) - 1, location.hash !== link.hash);
 });
 window.addEventListener('hashchange', route);
+// "Suggest a correction" opens the correction form with the place on the map
+// (the hash may lag behind the year dial) and a title filled in, worked out
+// when the link is used, copied or focused.
+function correctionHref() {
+  const where = new URL(story ? `#/${story.kind}/${encodeURIComponent(story.id)}/${cur + 1}` : `#/year/${year}`, location.href);
+  where.searchParams.delete('theme');
+  const it = story?.items[cur];
+  const war = it && it.trip === undefined ? warById.get(it.w) : null;
+  const step = it ? navStep(it) : null;
+  const url = new URL(correctionForm);
+  url.searchParams.set('where', where.href);
+  url.searchParams.set('title', `Correction: ${step ? `${war ? `${war.name}, ` : ''}${step.t}` : formatYear(year)}`);
+  return url.href;
+}
+for (const type of ['click', 'auxclick', 'contextmenu', 'focusin', 'pointerover']) {
+  document.addEventListener(type, (e) => {
+    const link = e.target.closest?.('a.correction');
+    if (link) link.href = correctionHref();
+  });
+}
 cw = svg.clientWidth || 1; ch = svg.clientHeight || 1;
 view = fit(HOME);
 resize();

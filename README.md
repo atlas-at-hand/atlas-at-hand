@@ -209,9 +209,20 @@ site goes into `shared/v2/`, and `v1` stays.
 
 ## Licence and data
 
-Code and content are licensed under the GNU GPL v3.0 or later (see `LICENSE`),
-because the border drafts are derived from historical-basemaps (GPL-3.0).
-Contributions are accepted under the same licence.
+World at War is copyright (C) 2026 Mats Larsson and contributors. Code and
+content are licensed under the GNU GPL v3.0 or later (see `LICENSE`), because
+the border drafts are derived from historical-basemaps (GPL-3.0), with two
+additional terms the GPL allows (section 7), set out in `NOTICE.md`:
+
+- **Credit.** Every copy, and every work built on it or on part of it, such
+  as a website, an app, or a map made from its data, must show readers
+  "Based on World at War by Mats Larsson" with a link to this repository.
+- **Changed versions** must say they are changed, and must not present
+  themselves as the original.
+
+To cite World at War in a publication, use GitHub's "Cite this repository"
+button, which reads `CITATION.cff`. Contributions are accepted under the same
+licence and terms.
 
 - Borders: [historical-basemaps](https://github.com/aourednik/historical-basemaps)
   by André Ourednik and contributors, GPL-3.0, corrected by hand.

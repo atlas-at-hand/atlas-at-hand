@@ -5,6 +5,17 @@ main rule is simple: **bring a source.**
 
 ## Reporting an error
 
+**New to GitHub?** You don't need to know it to send a correction:
+
+1. On the map, go to the war step or the year that is wrong.
+2. Click **Suggest a correction**, under the step's text or at the foot of
+   the page. A form opens in a new tab, with the place on the map filled in.
+3. The first time, GitHub asks you to sign in or create a free account: an
+   email address, a password and a user name are enough.
+4. Fill in what is wrong, what it should be and your source, then click
+   **Create**. You get an email when someone replies, and when the map has
+   been corrected.
+
 - **Wrong border, date, name or fact:** open a
   [correction](https://github.com/matsakelarsson/world-at-war/issues/new?template=correction.yml).
   Include a link to the spot on the map (the address bar holds the year or the
@@ -70,5 +81,6 @@ instead of opening an issue. [SECURITY.md](SECURITY.md) says what to report.
 
 ## Licence
 
-World at War is licensed under the GNU GPL v3.0 or later. By submitting a
-contribution you agree that it is licensed under the same terms.
+World at War is licensed under the GNU GPL v3.0 or later, with the
+attribution terms in [NOTICE.md](NOTICE.md). By submitting a contribution you
+agree that it is licensed under the same terms.
