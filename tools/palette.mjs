@@ -6,7 +6,8 @@
 // A file means every polity defined in it (content/polities/<file>.yaml);
 // --auto means every automatic polity (content/polities.auto.yaml). Colours
 // come from the established range (CIELAB lightness 85–90, chroma 9–19) and
-// keep a distance of at least 11 (CIEDE2000) from the sea. Neighbours are
+// keep a distance of at least 11 (CIEDE2000) from the sea; pinks stay soft
+// (OKLCH chroma at most 0.04, tools/lib.mjs). Neighbours are
 // weighted by how many border states they share, so long neighbours count
 // most. Colours are written back into the YAML files in place.
 //
@@ -17,7 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
-import { CONTENT, listFiles } from './lib.mjs';
+import { CONTENT, isPinkHue, listFiles, PINK_MAX_CHROMA } from './lib.mjs';
 import { openContent } from './content-store.mjs';
 import { contentTimeline } from './border-resolution.mjs';
 import { oklchToHex } from '../site/colors.js';
@@ -119,10 +120,12 @@ for (const [key, n] of co) {
   nb[p].push([q, n / 20, false]); nb[q].push([p, n / 20, false]);
 }
 
-// ---- Candidates: OKLCH grid, kept to the established CIELAB range.
+// ---- Candidates: OKLCH grid, kept to the established CIELAB range. Pinks
+// stay soft (tools/lib.mjs).
 const seaLab = lab(SEA);
 const cand = [];
 for (let L = 0.86; L <= 0.935; L += 0.0125) for (const C of [0.035, 0.045, 0.055, 0.065]) for (let H = 0; H < 360; H += 6) {
+  if (C > PINK_MAX_CHROMA && isPinkHue(H)) continue;
   const hex = oklchToHex(L, C, H), l = lab(hex), chroma = Math.hypot(l[1], l[2]);
   if (l[0] < 85 || l[0] > 90 || chroma < 9 || chroma > 19 || de2000(l, seaLab) < 11) continue;
   cand.push({ hex, lab: l });

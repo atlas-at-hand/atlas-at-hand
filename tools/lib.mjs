@@ -23,12 +23,16 @@ export function slug(s) {
     .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
 }
 
+/** Pink and magenta-pink OKLCH hues: polity fills there keep to PINK_MAX_CHROMA, since strong pinks crowd the map. */
+export const isPinkHue = (H) => H >= 330 || H < 15;
+export const PINK_MAX_CHROMA = 0.04;
+
 /** A soft pastel derived from a string, for auto polities. */
 export function hashColor(s) {
   let h = 2166136261;
   for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const hue = (h >>> 0) % 360;
-  return oklchToHex(0.89, 0.045, hue);
+  return oklchToHex(0.89, isPinkHue(hue) ? PINK_MAX_CHROMA : 0.045, hue);
 }
 
 export async function writeText(p, s) { await writeFile(p, s); }
