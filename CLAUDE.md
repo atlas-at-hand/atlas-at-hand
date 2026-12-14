@@ -4,3 +4,4 @@
 - **Formats** of content (wars, borders, translations): `CONTENT_GUIDE.md`. **Tools**: the table in `README.md`.
 - **Altered content**: point the build and tools at a copy with `WAW_CONTENT=<dir>`.
 - **Behaviour unchanged?** `node tools/compare.mjs [ref] [routes…]` diffs `dist/`, and each route's DOM and map canvases once settled, against a git ref; both are exact, where screenshots are noisy.
+- **Battle sites** (`~/projects/waw-battle-*`): `~/projects/waw-battle-template/BATTLES.md` (sync, hooks, probe, research).

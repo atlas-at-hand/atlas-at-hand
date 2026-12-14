@@ -52,7 +52,8 @@ whose 67 steps are included here as the Sweden view (`#/country/se`).
   "480 BCE".
 - **Wars.** One YAML file per war in `content/wars/`, with steps, markers,
   arrows and shaded areas, all in longitude and latitude. The country filter
-  groups countries by world region (UN M49). Commanders, one file each in
+  groups countries by world region (UN M49), and the reader can type to
+  narrow it by country or region name (`site/combobox.js`). Commanders, one file each in
   `content/commanders/`, gather the steps tagged with them from every war,
   and their trips (`site/lenses.js`), whose journeys are smoothed and checked
   against the land by `tools/journey.mjs`. The inks, marker kinds and area

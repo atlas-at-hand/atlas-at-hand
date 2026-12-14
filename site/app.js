@@ -11,6 +11,7 @@ import { defaultLocale } from './locales/index.js';
 import { localizeMap, localizeWar, translateText } from './localized-content.js';
 import { bucketOf } from './buckets.js';
 import { addYears, keyOfYear, yearOfKey, yearsBetween } from './dates.js';
+import { combobox } from './combobox.js';
 import { commanderSteps, countrySteps } from './lenses.js';
 import { moveMarks } from './move-marks.js';
 import { yearScale, sliderTicks } from './year-scale.js';
@@ -1090,6 +1091,8 @@ const regionKey = (r) => 'region' + r[0].toUpperCase() + r.slice(1);
       .forEach(([c, n]) => { const o = document.createElement('option'); o.value = c; o.textContent = n; parent.appendChild(o); });
   }
 })();
+// The country list is long: the reader can type to filter it (site/combobox.js).
+const countryBox = combobox(countryEl, { noMatches: t('noCountries'), locale });
 // Commanders, in order of birth: the list shows each one's years.
 const commanderEl = $('commander');
 const COMMANDERS = B.commanders || [];
@@ -1256,7 +1259,7 @@ countryEl.addEventListener('change', () => {
 });
 commanderEl.addEventListener('change', () => {
   const id = commanderEl.value;
-  if (id) countryEl.value = '';
+  if (id) { countryEl.value = ''; countryBox.sync(); }
   // A year outside the commander's life moves to the start of their first war.
   const c = commanderById.get(id);
   if (c && (year < yearOf(c.b) || year > yearOf(c.d))) {

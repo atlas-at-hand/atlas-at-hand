@@ -33,6 +33,7 @@ export default {
   searchPlaceholder: 'Search wars, battles, treaties',
   country: 'Country',
   allCountries: 'All countries',
+  noCountries: 'No countries match.',
   commander: 'Commander',
   allCommanders: 'All commanders',
   commanderOption: '{commander} ({years})',

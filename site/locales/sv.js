@@ -33,6 +33,7 @@ export default {
   searchPlaceholder: 'Sök efter krig, slag och fredsavtal',
   country: 'Land',
   allCountries: 'Alla länder',
+  noCountries: 'No countries match.',   // not translated yet
   commander: 'Fältherre',
   allCommanders: 'Alla fältherrar',
   commanderOption: '{commander} ({years})',

@@ -33,6 +33,7 @@ export default {
   searchPlaceholder: 'Guerres, batailles, traités',
   country: 'Pays',
   allCountries: 'Tous les pays',
+  noCountries: 'No countries match.',   // not translated yet
   commander: 'Chef de guerre',
   allCommanders: 'Tous les chefs de guerre',
   commanderOption: '{commander} ({years})',
