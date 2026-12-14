@@ -41,6 +41,14 @@ const MOVING_PIXELS = 60000;
 // pixel: filling them is most of a moving frame's cost on a phone's sharp
 // screen. They are drawn at the screen's own density once it stops.
 const MOVING_DPR = 1;
+// While the view moves and a CSS pixel covers at least HEAT_FROM_KM, the heat
+// marks are not filled and blurred again for each drawing: they are sampled
+// from a longitude/latitude raster of HEAT_DEG degrees a pixel, blurred once
+// for the list of peoples (heatRaster), onto a canvas of at most
+// MOVING_PIXELS / 4 pixels (drawMoving). The blur matches the settled marks'
+// spread: three box passes of half the edge width give a standard deviation
+// of about sqrt(2/3) of it.
+const HEAT_FROM_KM = 3, HEAT_DEG = 0.5, HEAT_SIGMA_KM = PEOPLE_EDGE_KM * Math.sqrt(2 / 3);
 // Rivers and lakes come in tiers by their Natural Earth rank (0 the largest):
 // a tier shows from the map zoom given here (the labels' min_zoom scale), so
 // the finer water comes in as the reader zooms in.
@@ -283,18 +291,18 @@ const rgbText = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
 
 /**
  * Blur RGBA pixels in place: premultiply, box passes each way (three are
- * close to a Gaussian), unpremultiply.
+ * close to a Gaussian), unpremultiply. `rowR`, when given, is the radius of
+ * the passes along each row (r is then the radius down the columns).
  */
-function boxBlur(px, w, h, r, passes = 3) {
-  const n = w * h, f = new Float32Array(n * 4), t = new Float32Array(n * 4);
+function boxBlur(px, w, h, r, passes = 3, rowR = null) {
+  const rr = r, n = w * h, f = new Float32Array(n * 4), t = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) {
     const a = px[4 * i + 3] / 255;
     f[4 * i] = px[4 * i] * a; f[4 * i + 1] = px[4 * i + 1] * a; f[4 * i + 2] = px[4 * i + 2] * a; f[4 * i + 3] = px[4 * i + 3];
   }
-  const pass = (src, dst, len, lines, step, lineStep) => {
-    const d = 2 * r + 1;
+  const pass = (src, dst, len, lines, step, lineStep, radius) => {
     for (let l = 0; l < lines; l++) {
-      const o = l * lineStep;
+      const o = l * lineStep, r = radius ? radius[l] : rr, d = 2 * r + 1;
       for (let c = 0; c < 4; c++) {
         let sum = 0;
         for (let i = -r; i <= r; i++) sum += src[o + Math.min(len - 1, Math.max(0, i)) * step + c];
@@ -305,11 +313,27 @@ function boxBlur(px, w, h, r, passes = 3) {
       }
     }
   };
-  for (let k = 0; k < passes; k++) { pass(f, t, w, h, 4, 4 * w); pass(t, f, h, w, 4 * w, 4); }
+  for (let k = 0; k < passes; k++) { pass(f, t, w, h, 4, 4 * w, rowR); pass(t, f, h, w, 4 * w, 4, null); }
   for (let i = 0; i < n; i++) {
     const a = f[4 * i + 3], m = a > 0 ? 255 / a : 0;
     px[4 * i] = f[4 * i] * m; px[4 * i + 1] = f[4 * i + 1] * m; px[4 * i + 2] = f[4 * i + 2] * m; px[4 * i + 3] = a;
   }
+}
+
+/**
+ * Each owner's land, merged across its atoms (Globe.ownerShapes): owners
+ * gives the owner of each atom of topo, merge is topojson-client's.
+ */
+export function mergeOwnerShapes(topo, owners, merge) {
+  const geoms = topo.objects.atoms.geometries;
+  const groups = new Map();
+  for (let i = 0; i < geoms.length; i++) { const o = owners[i]; if (o < 0) continue; (groups.get(o) || groups.set(o, []).get(o)).push(geoms[i]); }
+  const out = [];
+  for (const [o, gs] of groups) {
+    const polys = merge(topo, gs).coordinates.map((rings) => { const v = vecRings(rings); return { rings: v, cap: capOf(v) }; });
+    out.push({ o, polys });
+  }
+  return out;
 }
 
 export class Globe {
@@ -494,7 +518,8 @@ export class Globe {
 
   resize(w, h, dpr) {
     this.screenDpr = dpr; this.size = [w, h];
-    for (const c of [this.base, this.lines]) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
+    // An OffscreenCanvas (site/globe-worker.js) has no style: the page sizes its own.
+    for (const c of [this.base, this.lines]) if (c.style) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
     this.setDpr(dpr);
     this.drawnView = null;
   }
@@ -531,17 +556,8 @@ export class Globe {
   ownerShapes() {
     const owners = this.owners;
     if (!owners) return [];
-    if (this.shapeCache.has(owners)) return this.shapeCache.get(owners);
-    const geoms = this.topo.objects.atoms.geometries;
-    const groups = new Map();
-    for (let i = 0; i < this.NA; i++) { const o = owners[i]; if (o < 0) continue; (groups.get(o) || groups.set(o, []).get(o)).push(geoms[i]); }
-    const out = [];
-    for (const [o, gs] of groups) {
-      const polys = this.merge(this.topo, gs).coordinates.map((rings) => { const v = vecRings(rings); return { rings: v, cap: capOf(v) }; });
-      out.push({ o, polys });
-    }
-    this.shapeCache.set(owners, out);
-    return out;
+    if (!this.shapeCache.has(owners)) this.shapeCache.set(owners, mergeOwnerShapes(this.topo, owners, this.merge));
+    return this.shapeCache.get(owners);
   }
 
   /** New colour codes per atom; changed atoms fade over 600 ms when `animate`. */
@@ -601,7 +617,8 @@ export class Globe {
    * samples a raster about as coarse as its pixels.
    */
   setRelief(img, bounds) {
-    let w = img.naturalWidth, h = img.naturalHeight;
+    // An image on the page, or an ImageBitmap in the worker.
+    let w = img.naturalWidth ?? img.width, h = img.naturalHeight ?? img.height;
     const c = this.createCanvas();
     c.width = w; c.height = h;
     const g = c.getContext('2d', { willReadFrequently: true });
@@ -796,8 +813,11 @@ export class Globe {
       for (const [key, list] of groups) fillGroup(list, typeof key === 'string' ? key : rgbText(this.rgb(key)));
     }
 
-    if (this.peoples.length) this.drawPeoples(ctx);
-    if (this.relief && this.reliefAlpha > 0) this.drawRelief(ctx);
+    if (!this.sharp && R / k >= HEAT_FROM_KM) this.drawMoving(ctx);
+    else {
+      if (this.peoples.length) this.drawPeoples(ctx);
+      if (this.relief && this.reliefAlpha > 0) this.drawRelief(ctx);
+    }
     if (this.marshes.length && this.waterZoom >= MARSH_ZOOM) this.drawMarshes(ctx);
 
     const vis = this.arcVisibility();
@@ -1025,6 +1045,115 @@ export class Globe {
       boxBlur(img.data, ow, oh, Math.max(1, Math.round((Math.sqrt(1 + 4 * rr) - 1) / 2)), 1);
     }
     g.putImageData(img, 0, 0);
+  }
+
+  /**
+   * The heat marks of the current list on a longitude/latitude raster,
+   * blurred: {data (RGBA), w, h, lon0, lat1, world}. Only
+   * the box round the peoples is kept, unless one crosses the antimeridian:
+   * then all longitudes are (world), and x wraps.
+   */
+  heatRaster() {
+    const list = this.peoples, dark = this.dark;
+    if (this.heat?.list === list && this.heat.dark === dark) return this.heat;
+    const D = HEAT_DEG;
+    // Each ring in longitude and latitude, the longitudes unwrapped so that
+    // a ring across the antimeridian stays in one piece.
+    let latMin = 90, latMax = -90, lonMin = Infinity, lonMax = -Infinity;
+    const shapes = list.map((p) => p.rings.map((r) => {
+      const n = r.length / 3, lon = new Float64Array(n), lat = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const [a, b] = lonLat(r[3 * i], r[3 * i + 1], r[3 * i + 2]);
+        lon[i] = i ? lon[i - 1] + ((((a - lon[i - 1]) % 360) + 540) % 360) - 180 : a;
+        lat[i] = b;
+        if (b < latMin) latMin = b; if (b > latMax) latMax = b;
+        if (lon[i] < lonMin) lonMin = lon[i]; if (lon[i] > lonMax) lonMax = lon[i];
+      }
+      return { lon, lat };
+    }));
+    // Room for the blur: about three standard deviations.
+    const pad = (3 * HEAT_SIGMA_KM) / (R * RAD);
+    const lat1 = Math.min(90, latMax + pad), lat0 = Math.max(-90, latMin - pad);
+    const cosMax = Math.max(0.2, Math.cos(Math.max(Math.abs(lat0), Math.abs(lat1)) * RAD));
+    const world = lonMin - pad / cosMax < -180 || lonMax + pad / cosMax > 180;
+    const lon0 = world ? -180 : lonMin - pad / cosMax, lon1 = world ? 180 : lonMax + pad / cosMax;
+    const w = Math.max(1, Math.ceil((lon1 - lon0) / D)), h = Math.max(1, Math.ceil((lat1 - lat0) / D));
+    const c = this.createCanvas();
+    c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.setTransform(1 / D, 0, 0, -1 / D, -lon0 / D, lat1 / D);
+    list.forEach((p, j) => {
+      g.beginPath();
+      for (const { lon, lat } of shapes[j]) {
+        let lo = Infinity, hi = -Infinity;
+        for (const x of lon) { if (x < lo) lo = x; if (x > hi) hi = x; }
+        // A ring past the antimeridian is drawn again a turn round.
+        const shifts = [0];
+        if (world && lo < -180) shifts.push(360);
+        if (world && hi > 180) shifts.push(-360);
+        for (const sh of shifts) {
+          g.moveTo(lon[0] + sh, lat[0]);
+          for (let i = 1; i < lon.length; i++) g.lineTo(lon[i] + sh, lat[i]);
+          g.closePath();
+        }
+      }
+      g.fillStyle = rgbText(dark ? p.dark : p.light);
+      g.fill('evenodd');
+    });
+    const img = g.getImageData(0, 0, w, h);
+    c.width = c.height = 0;
+    // Box radii for the spread: two passes of radius r give 2r(r + 1)/3 square pixels.
+    const radius = (km) => Math.min(24, Math.max(1, Math.round((Math.sqrt(1 + 6 * (HEAT_SIGMA_KM / km) ** 2) - 1) / 2)));
+    const kmY = D * RAD * R, rowR = new Int32Array(h);
+    for (let j = 0; j < h; j++) rowR[j] = radius(kmY * Math.max(0.05, Math.cos((lat1 - (j + 0.5) * D) * RAD)));
+    boxBlur(img.data, w, h, radius(kmY), 2, rowR);
+    this.heat = { list, dark, data: img.data, w, h, lon0, lat1, world };
+    return this.heat;
+  }
+  /**
+   * While the view moves, zoomed out: the heat marks sampled from their
+   * raster onto a small canvas and smoothed up to size, then the relief as
+   * usual. The settled drawing goes back to drawPeoples.
+   */
+  drawMoving(ctx) {
+    const { k, cx, cy, w, h } = this.pj, key = this.viewKey;
+    if (this.peoples.length) {
+      const H = this.heatRaster();
+      const mv = (this.movingHeat ||= { key: null, canvas: this.createCanvas() });
+      const q = Math.min(0.25, Math.sqrt(MOVING_PIXELS / 4 / (w * h)));
+      const ow = Math.max(2, Math.ceil(w * q)), oh = Math.max(2, Math.ceil(h * q));
+      if (mv.key !== key || mv.raster !== H) {
+        mv.key = key; mv.raster = H;
+        if (mv.canvas.width !== ow || mv.canvas.height !== oh) { mv.canvas.width = ow; mv.canvas.height = oh; mv.ctx = mv.canvas.getContext('2d'); mv.img = mv.ctx.createImageData(ow, oh); }
+        const out = mv.img.data, hd = H.data, hw = H.w, hh = H.h, hs = 1 / (HEAT_DEG * RAD), hx0 = H.lon0 * RAD, hy1 = H.lat1 * RAD;
+        out.fill(0);
+        const pj = this.pj, [fx, fy, fz] = pj.f, [ex, ey] = pj.e, [nx, ny, nz] = pj.n, sxk = w / ow / k;
+        for (let j = 0; j < oh; j++) {
+          const Y = -((j + 0.5) * h / oh - cy) / k;
+          for (let i = 0; i < ow; i++) {
+            const X = (i + 0.5) * sxk - cx / k, r2 = X * X + Y * Y;
+            if (r2 >= 1) continue;
+            const Z = Math.sqrt(1 - r2), z = Y * nz + Z * fz;
+            const y = ((hy1 - Math.asin(z > 1 ? 1 : z)) * hs) | 0;
+            if (y < 0 || y >= hh) continue;
+            let x = Math.floor((Math.atan2(X * ey + Y * ny + Z * fy, X * ex + Y * nx + Z * fx) - hx0) * hs);
+            if (H.world) x = ((x % hw) + hw) % hw; else if (x < 0 || x >= hw) continue;
+            const p = 4 * (y * hw + x);
+            if (!hd[p + 3]) continue;
+            const o = 4 * (j * ow + i);
+            out[o] = hd[p]; out[o + 1] = hd[p + 1]; out[o + 2] = hd[p + 2]; out[o + 3] = hd[p + 3];
+          }
+        }
+        mv.ctx.putImageData(mv.img, 0, 0);
+      }
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.globalAlpha = PEOPLE_ALPHA[this.dark ? 'dark' : 'light'];
+      ctx.drawImage(mv.canvas, 0, 0, w, h);
+      ctx.restore();
+    }
+    if (this.relief && this.reliefAlpha > 0) this.drawRelief(ctx);
   }
 
   /** The shaded relief, kept while its view stays (draw). */

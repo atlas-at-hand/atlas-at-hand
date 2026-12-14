@@ -16,6 +16,9 @@ Live site: https://matsakelarsson.github.io/world-at-war/
   The site tells it who owns each atom and which polities are in focus; the
   globe works out the fills, the borders between owners and each owner's
   shape itself. It can run under Node, so its tests need no browser.
+  Where the browser can, it draws in a worker (`site/globe-worker.js`,
+  `site/globe-client.js`), and between its drawings the page moves the last
+  one with the finger; `?globe=main` draws on the page instead.
   Borders cover the whole world: hand-curated for Europe, the Near East, Iran,
   Arabia, Central Asia, South Asia, China, Mongolia, the Kazakh steppe,
   Siberia, Korea, Japan, Southeast Asia, Africa, North America and the

@@ -21,7 +21,8 @@ import { mapAt, mapChanges, polityName } from './map-at-date.js';
 import { AREA_STYLES, FIRST_DATA, JOURNEY_BY, labelPlacement, labelSymbol, markerShape } from './lists.js';
 import { joinTopology } from './topology.js';
 import { peopleCSS, peopleColors, polityCSS } from './colors.js';
-import { Globe, R, arcLine, capOf, capVisible, fitBox, laeaInvert, linesPath, lonLat, projector, ringsPath, screenLines, screenRings, unit, vecRings } from './globe.js';
+import { createGlobe } from './globe-client.js';
+import { R, arcLine, capOf, capVisible, fitBox, laeaInvert, linesPath, lonLat, projector, ringsPath, screenLines, screenRings, unit, vecRings } from './globe.js';
 
 applyLocale();
 const topojson = window.topojson;
@@ -109,20 +110,24 @@ function polylabel(poly, precision) {
 
 // ---------- Load data ----------
 const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); });
+const fetchText = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${r.status} ${u}`); return r.text(); });
 const localeData = `data/locales/${locale}`;
 const optionalTranslation = (file) => fetchJSON(`${localeData}/${file}`).catch(() => null);
 /** A bucket file in the reader's language (a translated copy), or in English. */
 const bucketFile = (file) => (translations
   ? fetchJSON(`${localeData}/${file}`).catch(() => fetchJSON(`data/${file}`))
   : fetchJSON(`data/${file}`));
-let topo, B, WARS, LBL, translations;
+let topo, topoText, B, WARS, LBL, translations;
 try {
   // What a first visit fetches at once (site/lists.js; index.html preloads it).
   const { topo: topoFile, borders: bordersFile, wars: warsFile, labels: labelsFile } = FIRST_DATA;
-  [topo, B, WARS, LBL, translations] = await Promise.all([
-    ...[topoFile, bordersFile, warsFile, labelsFile].map(fetchJSON),
+  // The topology's text too: the globe's worker parses a copy of its own (site/globe-client.js).
+  [topoText, B, WARS, LBL, translations] = await Promise.all([
+    fetchText(topoFile),
+    ...[bordersFile, warsFile, labelsFile].map(fetchJSON),
     locale === defaultLocale ? null : optionalTranslation('index.json'),
   ]);
+  topo = JSON.parse(topoText);
 } catch (e) {
   $('loading').textContent = t('mapError');
   throw e;
@@ -240,10 +245,11 @@ function readTheme() {
     },
   };
 }
-const globe = new Globe(topo, {
+const globe = createGlobe(topo, topoText, {
   base: $('mapbase'), lines: $('maplines'), colors: POL.map((p) => p.color), theme: readTheme,
   createCanvas: () => document.createElement('canvas'), merge: topojson.merge, mergeArcs: topojson.mergeArcs,
 });
+topoText = null; // The worker has its copy.
 new MutationObserver(() => { globe.readTheme(); globe.draw(true); }).observe(themeRoot, { attributes: true, attributeFilter: ['data-theme'] });
 // The first file has the atoms of the curated core; the rest of the world
 // comes right after the first render (site/topology.js). Until then those
@@ -251,9 +257,9 @@ new MutationObserver(() => { globe.readTheme(); globe.draw(true); }).observe(the
 // of states are complete; the year view fills them in when they arrive.
 let farGeometry = null;
 function loadFarGeometry() {
-  farGeometry ||= fetchJSON('data/atoms-far.json').then((far) => {
-    joinTopology(topo, far);
-    globe.setTopo(topo);
+  farGeometry ||= fetchText('data/atoms-far.json').then((farText) => {
+    joinTopology(topo, JSON.parse(farText));
+    globe.setTopo(topo, farText);
     globe.invalidate();
     if (mode === 'explore') {
       exploreListKey = null;
