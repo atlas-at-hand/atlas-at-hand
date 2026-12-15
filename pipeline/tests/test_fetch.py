@@ -66,6 +66,24 @@ def test_retries_transient_errors(tmp_path, remote, monkeypatch):
     assert calls == ["a.nc"] * 3 and lock.get("a.nc").size == 5
 
 
+def test_a_rate_limit_sets_the_pause():
+    import email.message
+    import urllib.error
+
+    from atlas.fetch import _pause
+
+    def limited(**headers):
+        message = email.message.Message()
+        for name, value in headers.items():
+            message[name.replace("_", "-")] = value
+        return urllib.error.HTTPError("https://example.org", 429, "slow down", message, None)
+
+    assert _pause(limited(Retry_After="7"), 0) == 7
+    assert _pause(limited(Retry_After="99999"), 0) == 600
+    assert _pause(limited(), 1) == 120
+    assert _pause(ConnectionError(), 1) == 4
+
+
 def test_md5_mismatch_raises_and_keeps_good_files(tmp_path, remote):
     with pytest.raises(ChecksumMismatch):
         run(tmp_path, [download(remote, "a.nc"), download(remote, "b.nc", md5="0" * 32)])

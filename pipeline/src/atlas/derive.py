@@ -15,3 +15,10 @@ DERIVATIONS = {
     glac1d_importer.SOURCE_ID: glac1d.STEPS,
     gapslip_importer.SOURCE_ID: gapslip.STEPS,
 }
+
+# Steps that run only when named with --step, because they replace the products of
+# the steps above. `grids` writes the products the WebGL renderer draws.
+OPTIONAL = {
+    ice6g_c.SOURCE_ID: ice6g.OPTIONAL_STEPS,
+    glac1d_importer.SOURCE_ID: glac1d.OPTIONAL_STEPS,
+}

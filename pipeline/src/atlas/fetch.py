@@ -24,6 +24,8 @@ CHUNK = 1 << 20
 USER_AGENT = "atlas-pipeline"
 RETRIES = 5
 BACKOFF_SECONDS = 2.0
+RATE_LIMIT_SECONDS = 60.0
+MAX_PAUSE_SECONDS = 600.0
 
 
 @dataclass(frozen=True)
@@ -125,8 +127,16 @@ def _download(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
             permanent = isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code != 429
             if permanent or attempt == RETRIES - 1:
                 raise
-            time.sleep(BACKOFF_SECONDS * 2**attempt)
+            time.sleep(_pause(error, attempt))
     raise AssertionError("unreachable")
+
+
+def _pause(error: Exception, attempt: int) -> float:
+    """Seconds before the next try. A server that limits the rate says how long, or gets a minute per try."""
+    if isinstance(error, urllib.error.HTTPError) and error.code == 429:
+        stated = error.headers.get("Retry-After", "")
+        return min(float(stated), MAX_PAUSE_SECONDS) if stated.isdigit() else RATE_LIMIT_SECONDS * (attempt + 1)
+    return BACKOFF_SECONDS * 2**attempt
 
 
 def _download_once(download: Download, data_dir: Path, today: dt.date) -> LockedFile:

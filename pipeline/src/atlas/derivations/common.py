@@ -13,7 +13,7 @@ import numpy as np
 from affine import Affine
 from rasterio.warp import Resampling
 
-from atlas import tiles
+from atlas import grids, terrain, tiles
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, build_catalogue, write_product
 from atlas.sources import Assumed, SourceRecord, Unknown, publication_blockers
 
@@ -119,6 +119,30 @@ def write_thickness_tiles(thickness: np.ndarray, transform: Affine, out_dir: Pat
         shown = tiles.resample(thickness, transform, level, Resampling.bilinear)
         shown = np.where(ice, np.nan_to_num(shown, nan=0.0), np.nan)
         tiles.write_level(tiles.thickness_rgba(shown), level, out_dir, "png")
+
+
+def write_grid(path: Path, values: np.ndarray, classes: np.ndarray) -> None:
+    """The renderer's grid for one snapshot: whole metres, and the surface class per cell."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(grids.encode(values, classes, method=6, quality=100))
+
+
+def write_change(path: Path, delta: np.ndarray, transform: Affine, tags: dict[str, str]) -> None:
+    """The inspector's raster of the change in height, on the model's own grid, in whole metres."""
+    terrain.write_float_cog(path, delta, transform,
+                            tags | {"units": "m of change since present, relative to sea level"}, "int16")
+
+
+def drawn(method: str) -> str:
+    """The method text for terrain that the renderer adds up while drawing."""
+    return (
+        f"{method.replace('averaged to 2 arc-minutes', 'averaged to 30 arc-seconds (2 arc-minutes in the inspector)')} "
+        "The map adds the two while drawing, with heights rounded to 1 m within 200 m of present sea "
+        "level and more coarsely beyond (5 m at 1000 m)."
+    )
+
+
+RELIEF_RAMP = (*tiles.SEA_STOPS, *tiles.LAND_STOPS)
 
 
 def relief_legend() -> tuple[LegendEntry, ...]:

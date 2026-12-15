@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     derive = commands.add_parser("derive", help="build atlas products from a fetched source")
     derive.add_argument("source_id")
     derive.add_argument("--release", default="dev")
-    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
+    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all but the grid steps")
     args = parser.parse_args(argv)
 
     if args.command == "migrate":
@@ -61,7 +61,7 @@ def _sources() -> int:
 
 def _fetch(source_id: str) -> int:
     from atlas.fetch import fetch
-    from atlas.importers import DOWNLOADS
+    from atlas.importers import DOWNLOADS, WORKERS
     from atlas.paths import SOURCES_DIR, data_dir
     from atlas.sources import get_source
 
@@ -69,13 +69,14 @@ def _fetch(source_id: str) -> int:
     if source_id not in DOWNLOADS:
         print(f"no importer defines downloads for {source_id}", file=sys.stderr)
         return 2
-    lock = fetch(source_id, DOWNLOADS[source_id], data_dir=data_dir(), sources_dir=SOURCES_DIR)
+    lock = fetch(source_id, DOWNLOADS[source_id], data_dir=data_dir(), sources_dir=SOURCES_DIR,
+                 workers=WORKERS.get(source_id, 4))
     print(f"{len(lock.files)} files recorded in sources/{source_id}.lock.json")
     return 0
 
 
 def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
-    from atlas.derive import DERIVATIONS
+    from atlas.derive import DERIVATIONS, OPTIONAL
     from atlas.fetch import load_lock
     from atlas.paths import SOURCES_DIR, data_dir
     from atlas.sources import get_source
@@ -87,7 +88,7 @@ def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
     if lock is None:
         print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
         return 2
-    available = DERIVATIONS[source_id]
+    available = DERIVATIONS[source_id] | (OPTIONAL.get(source_id, {}) if steps else {})
     unknown = sorted(set(steps or ()) - set(available))
     if unknown:
         print(f"unknown step {', '.join(unknown)}; {source_id} has {', '.join(available)}", file=sys.stderr)
