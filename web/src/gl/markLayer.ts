@@ -93,7 +93,7 @@ export class MarkLayer {
   }
 
   /** Lay the marks over the target. */
-  draw(place: (program: Program) => void, terrain: ((program: Program) => void) | null): void {
+  draw(place: (program: Program) => void, terrain: ((program: Program) => void) | null, strength = 1): void {
     const part = ease(this.fading);
     if (this.marks.length === 0 && part >= 1) return;
     const { gl } = this.device;
@@ -103,7 +103,7 @@ export class MarkLayer {
     this.device.bind('marks', this.now.texture);
     this.device.bind('marksBefore', this.before.texture);
     gl.uniform1f(this.program.at('fade'), part);
-    gl.uniform1f(this.program.at('opacity'), MARK_OPACITY);
+    gl.uniform1f(this.program.at('opacity'), MARK_OPACITY * strength);
     this.device.fill();
   }
 

@@ -101,7 +101,7 @@ test('each layer, variant, date and projection changes the picture, and errors s
   page.on('pageerror', (error) => problems.push(error.message));
   const queries = [
     '&layers=', '&layers=terrain', '&layers=terrain&var=terrain:bedrock', '&layers=coastline', '&layers=ice',
-    '&layers=ice&var=ice:thickness', '&layers=terrain,ice', '&layers=sea_ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
+    '&layers=ice&var=ice:thickness', '&layers=terrain,ice', '&layers=sea_ice', '&layers=biome', '&layers=biome,ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
   ];
   const seen = new Set<string>();
   for (const query of queries) {
@@ -233,22 +233,51 @@ for (const mode of ['globe', 'flat'] as const) {
   });
 }
 
+/** The middle of the first 3 x 3 cells of the pipeline's mask at 21 ka that are all land (1) or sea (0), of some classes. */
+function area(land: '0' | '1', classes: string, rows: [number, number], columns: [number, number] = [41, 79]): [number, number] {
+  const cell = 180 / EXPECTED.land.length;
+  for (let row = rows[0] + 1; row < rows[1] - 1; row++) {
+    for (let column = columns[0] + 1; column < columns[1] - 1; column++) {
+      const near = (lines: string[]) => lines.slice(row - 1, row + 2).map((line) => line.slice(column - 1, column + 2)).join('');
+      if (near(EXPECTED.land) === land.repeat(9) && [...near(EXPECTED.classes)].every((c) => classes.includes(c))) {
+        return [90 - (row + 0.5) * cell, (column + 0.5) * cell - 180];
+      }
+    }
+  }
+  throw new Error(`no area of ${land} with classes ${classes}`);
+}
+
+test('the landscape shows ground, sea and ice of the date', async ({ page }) => {
+  test.slow();
+  const at = async ([lat, lon]: [number, number], layers: string) => {
+    await open(page, `&t=-19999&lat=${lat}&lon=${lon}&h=4000000&mode=flat&layers=${layers}`);
+    const spot = project(await page.evaluate(() => [...window.atlasMaps][0]!.view), { lat, lon })!;
+    const [red, green, blue] = await colourAt(page, Math.round(spot.x), Math.round(spot.y));
+    return { red: red!, green: green!, blue: blue! };
+  };
+  // The picture is green here, and the date adds red (write_case in test_terrain_tiles.py).
+  const west = await at(area('1', '1', [0, 28], [0, 39]), 'biome,ice');
+  expect(west.red).toBeGreaterThan(west.green);
+  expect(west.green).toBeGreaterThan(west.blue);
+  const sea = await at(area('0', '0', [0, 28], [41, 59]), 'biome,ice');
+  expect(sea.blue).toBeGreaterThan(sea.red + 30);
+  // As low as the sea, but dry in the picture.
+  const hollow = await at(area('0', '0', [0, 28], [61, 79]), 'biome,ice');
+  expect(hollow.red).toBeGreaterThan(hollow.blue + 30);
+  const glacier = area('1', '2', [0, 28], [0, 59]);
+  const ice = await at(glacier, 'biome,ice');
+  expect(Math.min(ice.red, ice.green, ice.blue)).toBeGreaterThan(150);
+  expect(ice.blue).toBeGreaterThanOrEqual(ice.red);
+  // Without the ice layer, what would be there without ice.
+  const bare = await at(glacier, 'biome');
+  expect(Math.min(bare.red, bare.green, bare.blue)).toBeLessThan(100);
+});
+
 test('sea ice covers the sea of the date and stops at its coast', async ({ page }) => {
   const ICE = [0xdf, 0xea, 0xf2];
   const under = (colour: number[]) => ICE.map((v, i) => v * 0.88 + colour[i]! * 0.12);
-  // The middle of the first large area of sea or land in some rows of the pipeline's mask, away from ice shelves.
-  const cell = 180 / EXPECTED.land.length;
-  const find = (kind: string, from: number, to: number) => {
-    for (let row = from + 1; row < to - 1; row++) {
-      for (let column = 42; column < 78; column++) {
-        const near = (lines: string[]) => lines.slice(row - 1, row + 2).map((line) => line.slice(column - 1, column + 2)).join('');
-        // Class 3 is an ice shelf: sea to the mask, with its top above the water.
-        if (near(EXPECTED.land) === kind.repeat(9) && !near(EXPECTED.classes).includes('3')) return [90 - (row + 0.5) * cell, (column + 0.5) * cell - 180] as const;
-      }
-    }
-    throw new Error(`no area of ${kind}`);
-  };
-  const places = [find('0', 6, 19), find('1', 4, 19), find('0', 21, 36)] as const;
+  // Class 3 is an ice shelf: sea to the mask, with its top above the water.
+  const places = [area('0', '012', [6, 19]), area('1', '012', [4, 19]), area('0', '012', [21, 36])] as const;
   for (const [i, [lat, lon]] of places.entries()) {
     const at = `&t=-19999&lat=${lat}&lon=${lon}&h=5000000&mode=flat`;
     await open(page, `${at}&layers=terrain`);

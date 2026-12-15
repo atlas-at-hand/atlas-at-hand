@@ -1,10 +1,11 @@
-// Modern terrain, loaded by what is on screen (pipeline/src/atlas/terrain_tiles.py).
+// Modern terrain, and the satellite picture that lies on it, loaded by what is on screen
+// (pipeline/src/atlas/terrain_tiles.py and derivations/landscape.py).
 //
 // Tiles of every level live in one array texture. A small page texture says, for
 // each tile position of the finest level, which layer to read there. So the
 // shader draws whatever has loaded, coarser until the finer tile arrives.
 
-import { type Device, type Heights, loadImage } from './device';
+import { type Device, type Heights, loadImage, type Sampler } from './device';
 import { EARTH_RADIUS_M, metresPerPixel, unproject, type View } from './view';
 
 export interface TerrainIndex {
@@ -28,8 +29,20 @@ export interface TilePosition {
   column: number;
 }
 
-/** Layers of the tile array. Each takes about half a megabyte of GPU memory. */
-const LAYERS = 96;
+/** What tiles hold: the samplers to read them by, and the layers of the tile array. */
+interface TileKind {
+  colours: boolean;
+  overview: Sampler;
+  tiles: Sampler;
+  pages: Sampler;
+  layers: number;
+}
+/** Each layer takes about half a megabyte of GPU memory. */
+export const HEIGHTS: TileKind = { colours: false, overview: 'overview', tiles: 'tiles', pages: 'pages', layers: 96 };
+/** Each layer takes about a megabyte. The picture is coarser than the terrain, so a view needs fewer tiles. */
+export const PICTURE: TileKind = { colours: true, overview: 'pictureOverview', tiles: 'pictureTiles', pages: 'picturePages', layers: 48 };
+/** The most tiles a view asks for. */
+const LAYERS = HEIGHTS.layers;
 /** The border of a tile allows this many mipmap levels. */
 const MIPMAPS = 3;
 const REQUESTS = 6;
@@ -78,7 +91,7 @@ export function tilesInView(index: TerrainIndex, level: number, view: View): Til
 /** Loaded tiles by URL. Terrain sets share most tiles, so they share one store. */
 export class TileStore {
   private readonly layers = new Map<string, number>();
-  private readonly free: number[] = Array.from({ length: LAYERS }, (_, i) => LAYERS - 1 - i);
+  private readonly free: number[];
   private readonly requests = new Set<string>();
   private readonly arrived = new Map<string, ImageBitmap>();
   private readonly failed = new Set<string>();
@@ -92,13 +105,15 @@ export class TileStore {
     readonly tile: number,
     readonly border: number,
     private readonly onArrival: () => void,
+    readonly kind: TileKind = HEIGHTS,
   ) {
-    this.array = device.tileArray(tile + 2 * border, LAYERS, MIPMAPS);
+    this.free = Array.from({ length: kind.layers }, (_, i) => kind.layers - 1 - i);
+    this.array = device.tileArray(tile + 2 * border, kind.layers, MIPMAPS, kind.colours);
   }
 
   /** The tiles on screen, most important first. Tiles no longer wanted stay until their layer is needed. */
   want(urls: string[]): void {
-    this.wanted = urls.slice(0, LAYERS);
+    this.wanted = urls.slice(0, this.kind.layers);
     // Map order is the order of use, so the first layers to go are those unseen for longest.
     for (const url of [...this.wanted].reverse()) {
       const layer = this.layers.get(url);
@@ -130,7 +145,8 @@ export class TileStore {
       this.arrived.delete(url);
       const layer = this.wanted.includes(url) ? this.claim() : undefined;
       if (layer !== undefined) {
-        this.device.tile(image, this.array, layer, MIPMAPS);
+        if (this.kind.colours) this.device.pictureTile(image, this.array, layer, MIPMAPS);
+        else this.device.tile(image, this.array, layer, MIPMAPS);
         this.layers.set(url, layer);
         this.version++;
         left--;
@@ -141,7 +157,7 @@ export class TileStore {
   }
 
   bind(): void {
-    this.device.bind('tiles', this.array, this.device.gl.TEXTURE_2D_ARRAY);
+    this.device.bind(this.kind.tiles, this.array, this.device.gl.TEXTURE_2D_ARRAY);
   }
 
   private claim(): number | undefined {
@@ -176,7 +192,7 @@ export class TileStore {
   }
 }
 
-/** One terrain set: its overview and the page texture that points into the tile store. */
+/** One terrain set, or the satellite picture: its overview and the page texture that points into the tile store. */
 export class Terrain {
   private overview: Heights | null = null;
   private readonly pages: WebGLTexture;
@@ -205,7 +221,7 @@ export class Terrain {
     }
     const { gl } = device;
     this.pages = gl.createTexture();
-    device.bind('pages', this.pages);
+    device.bind(store.kind.pages, this.pages);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RG8UI, this.columns, this.finestRows);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -215,7 +231,7 @@ export class Terrain {
   async loadOverview(onChange: () => void): Promise<void> {
     const load = async ({ path }: TerrainIndex['overviews'][number]) => {
       const image = await loadImage(this.url(path));
-      const next = await this.device.heights(image, true);
+      const next = this.store.kind.colours ? this.device.picture(image) : await this.device.heights(image, true);
       image.close();
       if (this.overview) this.device.gl.deleteTexture(this.overview.texture);
       this.overview = next;
@@ -251,10 +267,10 @@ export class Terrain {
    * they would need more mipmap levels than they have.
    */
   bind(level: number): void {
-    this.device.bind('overview', this.overview!.texture);
+    this.device.bind(this.store.kind.overview, this.overview!.texture);
     this.store.bind();
     const key = `${level}:${this.store.version}`;
-    this.device.bind('pages', this.pages);
+    this.device.bind(this.store.kind.pages, this.pages);
     if (key === this.drawn) return;
     this.drawn = key;
     const { gl } = this.device;

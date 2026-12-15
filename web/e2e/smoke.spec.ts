@@ -61,6 +61,9 @@ test('globe renders and state survives a reload', async ({ page }) => {
   await expect(page.getByLabel('Ice and glaciers')).toBeChecked();
   await expect(page.getByLabel('Coastlines and sea level')).not.toBeChecked();
 
+  // Heights and coastlines are folded away until one of them is on.
+  await expect(page.getByLabel('Coastlines and sea level')).toBeHidden();
+  await page.getByText('Heights and coastlines').click();
   await page.getByLabel('Coastlines and sea level').check();
   await expect.poll(() => params(page).get('layers')).toBe('coastline,ice');
   await expect(page.getByTestId('layer-status-coastline')).toBeVisible();

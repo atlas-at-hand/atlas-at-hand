@@ -7,6 +7,7 @@ import {
   availableVariants,
   type Catalogue,
   gridLayers,
+  groundOf,
   reconstructions,
   useCatalogue,
 } from './data/catalogue';
@@ -24,6 +25,7 @@ import {
   LAYERS,
   type MapState,
   MAX_YEAR,
+  MEASURING,
   MIN_YEAR,
   type Variant,
   VARIANTS,
@@ -48,6 +50,15 @@ function useActive(catalogue: Catalogue | null, state: MapState, year: number | 
   );
 }
 
+/** What the landscape lies on. */
+function useGround(catalogue: Catalogue | null, state: MapState, year: number | null): ActiveLayer | null {
+  const { layers, reconstruction, variants } = state;
+  return useMemo(
+    () => (year === null ? null : groundOf(catalogue, { layers, year, reconstruction, variants })),
+    [catalogue, layers, reconstruction, variants, year],
+  );
+}
+
 /** The reconstruction observations are compared against: the one the coastline layer shows. */
 function comparedReconstruction(catalogue: Catalogue | null, state: MapState, active: ActiveLayer[]): string | null {
   return (
@@ -63,8 +74,10 @@ export function App() {
   const { catalogue, status } = useCatalogue(state.release);
   const active = useActive(catalogue, state, state.year)!;
   const compareActive = useActive(catalogue, state, state.compareYear);
-  const layers = useMemo(() => gridLayers(state.release, active), [state.release, active]);
-  const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? []), [state.release, compareActive]);
+  const ground = useGround(catalogue, state, state.year);
+  const compareGround = useGround(catalogue, state, state.compareYear);
+  const layers = useMemo(() => gridLayers(state.release, active, ground), [state.release, active, ground]);
+  const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? [], compareGround), [state.release, compareActive, compareGround]);
   const [link] = useState(() => new CameraLink());
   // The inspector lists those near its point, so they load when there is one.
   const observationSet = state.inspect && state.layers.includes('coastline')
@@ -79,8 +92,9 @@ export function App() {
   const timeline = useTimeline(state.release, vectors, [state.year, state.compareYear], failed);
   const peoples = usePeoples(state.release, vectors, timeline, failed);
   const names = useNames(state.release, vectors, timeline, failed);
-  // The coastline layer draws the coast of the date itself.
-  const coasts = !state.layers.includes('coastline');
+  // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
+  const natural = layers.some((layer) => layer.kind === 'landscape');
+  const coasts = !state.layers.includes('coastline') && !natural;
   const warring = state.layers.includes('wars') && vectors.some((set) => set.layer === 'wars') ? state.war : null;
   const wars = useWarList(state.release, state.layers.includes('wars') ? timeline : null, failed);
   const war = useWar(state.release, timeline, warring?.id ?? null, failed);
@@ -89,8 +103,8 @@ export function App() {
   const step = war?.steps[at] ?? null;
   const moment = useMoment(state.year, war, step);
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
-  const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, failed);
-  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, failed);
+  const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, failed);
+  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, natural, failed);
   const mapNames = useNameScene(timeline, names, regions.scene, regions.moment);
   const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
   const [marker, setMarker] = useState<number | null>(null);
@@ -116,9 +130,11 @@ export function App() {
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
     const year = second ? state.compareYear! : state.year;
-    const shown = [...(second ? compareActive! : active).map((a) => a.product), ...vectors.filter((v) => year >= v.first_year)];
+    const under = second ? compareGround : ground;
+    const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
+    const mapped = [...shown, ...vectors.filter((v) => year >= v.first_year)];
     const { scene, loading } = second ? compareRegions : regions;
-    const credits = new Set(shown.flatMap((a) => a.attribution.split('; ')));
+    const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
     return (
       <GlView
         release={state.release}
@@ -139,6 +155,28 @@ export function App() {
       />
     );
   };
+  const layerRow = (layer: LayerId) => (
+    <div key={layer} className="layer">
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={state.layers.includes(layer)}
+          onChange={() => store.toggleLayer(layer)}
+        />
+        {t(`layer.${layer}`)}
+      </label>
+      {state.layers.includes(layer) && (
+        <VariantPicker catalogue={catalogue} layer={layer} chosen={variantOf(layer, state.variants)} />
+      )}
+      <LayerStatus
+        entry={active.find((a) => a.layer === layer)}
+        compared={compareActive?.find((a) => a.layer === layer)}
+      />
+      {vectors.filter((set) => set.layer === layer).map((set) => (
+        <VectorStatus key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} />
+      ))}
+    </div>
+  );
   return (
     <div className="app">
       <aside className="panel">
@@ -166,28 +204,11 @@ export function App() {
           {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
           {status === 'error' && <p className="error">{t('catalogueError')}</p>}
           <ReconstructionPicker catalogue={catalogue} chosen={state.reconstruction} />
-          {LAYERS.map((layer) => (
-            <div key={layer} className="layer">
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={state.layers.includes(layer)}
-                  onChange={() => store.toggleLayer(layer)}
-                />
-                {t(`layer.${layer}`)}
-              </label>
-              {state.layers.includes(layer) && (
-                <VariantPicker catalogue={catalogue} layer={layer} chosen={variantOf(layer, state.variants)} />
-              )}
-              <LayerStatus
-                entry={active.find((a) => a.layer === layer)}
-                compared={compareActive?.find((a) => a.layer === layer)}
-              />
-              {vectors.filter((set) => set.layer === layer).map((set) => (
-                <VectorStatus key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} />
-              ))}
-            </div>
-          ))}
+          {LAYERS.filter((layer) => !MEASURING.includes(layer)).map(layerRow)}
+          <details open={MEASURING.some((layer) => state.layers.includes(layer)) || undefined}>
+            <summary>{t('measuring')}</summary>
+            {MEASURING.map(layerRow)}
+          </details>
         </fieldset>
         {vectorError && <p className="error">{t('mapError', { reason: vectorError })}</p>}
         <fieldset className="modes">

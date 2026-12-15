@@ -115,9 +115,13 @@ export function useNameScene(timeline: Timeline | null, names: Names | null, sce
       peoples: scene.peoples?.marks ?? null,
       labels: names.labelsAt(moment.date),
       capitals: names.capitalsAt(date),
+      natural: scene.natural,
     };
   }, [timeline, names, scene, moment]);
 }
+
+/** Lakes over the landscape, close to the colour of its shallow sea. */
+const NATURAL_LAKE = '#2f5f7d';
 
 /**
  * What the map shows for a moment, or null for nothing. While one loads, the one
@@ -130,6 +134,7 @@ export function useRegionScene(
   peoples: Peoples | null,
   moment: Moment | null,
   coasts: boolean,
+  natural: boolean,
   onError: (error: unknown) => void,
 ): { scene: RegionScene | null; moment: Moment | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
@@ -173,16 +178,17 @@ export function useRegionScene(
         ? {
             entries: timeline.index.water.map((periods) => shows(shown.moment.date, periods)),
             river: ink(water, 'River'),
-            lake: ink(water, 'Lake'),
+            lake: natural ? NATURAL_LAKE : ink(water, 'Lake'),
             marsh: ink(water, 'Marsh or delta'),
           }
         : null,
       treatyLines,
       peoples: living,
       coasts,
+      natural,
       ground,
     };
-  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, ground]);
+  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, natural, ground]);
   return { scene, moment: shown?.moment ?? null, loading: mapped && (!timeline || shown?.moment !== moment || (peopled && !peoples)) };
 }
 

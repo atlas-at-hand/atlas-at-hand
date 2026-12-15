@@ -9,7 +9,7 @@ import type { Regions } from '../regions/regions';
 import { type Polity, polityName } from '../regions/timeline';
 import type { Rooms } from '../regions/worker';
 import { besides, type Box, boxAt, capitalBudget, Space } from './arrange';
-import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, linesOf, type Look, type NameImage, nameImage, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
+import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, linesOf, type Look, type NameImage, nameImage, onLandscape, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
 import { type Capital, type Label, zoomOf } from './names';
 
 export interface NameScene {
@@ -25,6 +25,8 @@ export interface NameScene {
   peoples: Mark[] | null;
   labels: Label[];
   capitals: Capital[];
+  /** Over the landscape, whose ground is dark. */
+  natural: boolean;
 }
 
 interface Shown {
@@ -237,7 +239,8 @@ export class NameLayer {
     return out;
   }
 
-  private image(lines: string[], look: Look, symbol?: Label['symbol']): NameImage {
+  private image(lines: string[], plain: Look, symbol?: Label['symbol']): NameImage {
+    const look = this.scene?.natural ? onLandscape(plain) : plain;
     const ratio = window.devicePixelRatio;
     const key = [ratio, look.font, look.ink, symbol, ...lines].join('|');
     let image = this.images.get(key);

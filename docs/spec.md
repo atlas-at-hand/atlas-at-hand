@@ -21,7 +21,7 @@ Users can choose a place and date, see the best available reconstruction, and in
 | Ice and glaciers | Grounded ice sheets, floating ice shelves, mountain glaciers, and their retreat or advance. Show ice extent and thickness where supported, with distinct symbols for grounded and floating ice. |
 | Sea ice | Ice on the sea that lasts through the summer, where a source maps it, with the date of each source. |
 | Rivers and inland water | Rivers, drainage basins, lakes, wetlands, and deltas. Derive candidate drainage from terrain and check it against mapped former channels, lake levels, and regional evidence. Preserve documented closed basins and ice-dammed lakes. |
-| Biomes and land cover | Reconstructed vegetation regions and documented land-cover changes. Show the underlying observations and the uncertainty of boundaries where available. |
+| Landscape (biomes and land cover) | What the land looked like from above, estimated from reconstructed climate and vegetation, with the biome of each place and documented land-cover changes. Show the underlying observations and the uncertainty of boundaries where available. |
 | Landscape change | Documented uplift or subsidence, erosion, sediment deposition, eruptions, landslides, and other landform changes. Include mapped human changes such as reservoirs, canals, and reclaimed coastlines when evidence supports their extent and dates. |
 
 ### Its inhabitants

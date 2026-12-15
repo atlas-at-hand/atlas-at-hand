@@ -268,6 +268,16 @@ With it came two changes the owner asked for:
 - **Sea ice**, as a layer of its own, on by default. It shows ice that lasts through the summer, so the Baltic stays open. There are two snapshots, and each date shows the nearer one with its own date: the Last Glacial Maximum (GLOMAP) and the median of 1981 to 2010 (NSIDC Sea Ice Index). Nothing is reconstructed between them, which the layer's text says. Both sources allow publishing.
 - **The sea-level dots are gone** from the map. The records are still in the inspector for a clicked place.
 
+Then the owner asked for a map that shows what the land looked like, as closely as possible, in place of the height colours:
+
+- **The app has a Landscape layer**, on by default: NASA's satellite picture of 2004 without the sea, plus the change in colour since each date. The change comes from the climate and vegetation of Beyer et al. 2020, every 1,000 years: a place takes the mean colour of the 40 places today that are most like it. Coast, sea and ice come from the chosen reconstruction. Both sources allow publishing.
+- **Heights and coastlines** are off by default and folded away in the panel. Heights take the landscape's place when switched on.
+- **Over the landscape**, states are a light veil with pale borders, peoples' marks are softer and names are light. Ice edges are rounded, since the corners of the models' one-degree cells are no evidence.
+- **It is an estimate**, and the layer says so. Three gaps are known. The climate model keeps the Sahara a desert 11,000 to 5,000 years ago, when the evidence shows grassland. Today's fields, towns and reservoirs are in the picture at every date, because farmland over time (HYDE 3.3) could not be fetched by a program. Land that the sea covers today has smooth, estimated colours.
+- **Checks:** the land and ice masks equal the pipeline's, as before. The shared renderer case has a small landscape.
+- **Speed**, at a phone's size with the CPU slowed four times: turning, zooming, panning and dragging the date have no late frames. Following six steps of the Second World War has 8 of 699. The first load is 7.7 MB.
+- **Size:** 19 MB for all dates.
+
 ### Step 6. Switch over
 
 Point the World at War site at the atlas, or redirect it, and keep its URLs and storage keys working. Update the battle sites (`waw-battle-*`), which share World at War's probe and compare tools and link to it. Keep World at War's attribution, as its `NOTICE.md` requires.

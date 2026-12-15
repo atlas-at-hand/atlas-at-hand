@@ -191,6 +191,114 @@ void main() {
   colour = vec4(ground * shade(p), p.cover);
 }`;
 
+/** The satellite picture of today's land, where its finest tile has loaded. Half opaque marks dry land below sea level. */
+export const SATELLITE = `
+uniform sampler2D pictureOverview;
+uniform sampler2DArray pictureTiles;
+uniform usampler2D picturePages;
+uniform float pictureCells;
+uniform float pictureBorder;
+uniform float pictureRows;
+
+vec4 satellite(vec2 uv, vec2 dx, vec2 dy) {
+  uv = vec2(fract(uv.x), clamp(uv.y, 0.0, 0.9999999));
+  ivec2 size = textureSize(picturePages, 0);
+  uvec2 found = texelFetch(picturePages, min(ivec2(uv * vec2(size)), size - 1), 0).rg;
+  if (found.x == 0u) return textureGrad(pictureOverview, uv, dx, dy);
+  vec2 count = vec2(2.0, 1.0) * pictureRows * float(1u << found.y);
+  float stored = pictureCells + 2.0 * pictureBorder;
+  vec2 inside = (fract(uv * count) * pictureCells + pictureBorder) / stored;
+  vec2 scale = count * pictureCells / stored;
+  return textureGrad(pictureTiles, vec3(inside, float(found.x - 1u)), dx * scale, dy * scale);
+}
+float dryAt(vec4 seen) { return smoothstep(0.35, 0.65, (1.0 - seen.a) * 2.0); }
+`;
+
+/**
+ * Around each cell, the share of ice (red) and the mean change in height of the ground that has
+ * none (green). An ice edge drawn at a share of one half is round: the models' ice comes in
+ * cells of one degree, whose corners are no evidence. Two passes: along the rows of a grid,
+ * then down the columns of the first pass's result.
+ */
+export const ICE_SHARE_FRAGMENT = `${HEADER}
+uniform sampler2D stored;
+uniform bool down;
+uniform float spread;
+// Cells of the grid per cell of the result, in the first pass.
+uniform int reduce;
+out vec4 sums;
+void main() {
+  ivec2 size = textureSize(stored, 0);
+  ivec2 at = ivec2(gl_FragCoord.xy);
+  int reach = int(ceil(spread * 2.5));
+  vec4 sum = vec4(0.0);
+  for (int i = -reach; i <= reach; i++) {
+    float weight = exp(-0.5 * float(i * i) / (spread * spread));
+    if (down) {
+      sum += texelFetch(stored, ivec2(at.x, clamp(at.y + i, 0, size.y - 1)), 0) * weight;
+    } else {
+      vec2 cell = texelFetch(stored, ivec2(((at.x + i) * reduce + size.x) % size.x, at.y * reduce), 0).rg;
+      float ice = step(1.5, cell.g);
+      sum += vec4(ice, cell.r * (1.0 - ice), 1.0 - ice, 1.0) * weight;
+    }
+  }
+  sums = down ? vec4(sum.r / sum.a, sum.g / max(sum.b, 1e-4), 0.0, 1.0) : sum / sum.a;
+}`;
+
+/** The ground beside the ice. Where rounding takes ice away, its surface must not stay behind as land. */
+export const GROUND = `
+uniform sampler2D shares;
+uniform bool rounded;
+float groundHeight(Place p) {
+  float z = elevation(p.uv, p.dx, p.dy);
+  if (!rounded) return z;
+  vec2 around = textureGrad(shares, p.uv, p.dx, p.dy).rg;
+  return mix(z, modern(p.uv, p.dx, p.dy) + around.g, smoothstep(0.02, 0.2, around.r));
+}
+float landAt(float z) { return clamp(z / max(length(vec2(dFdx(z), dFdy(z))), 1e-3) + 0.5, 0.0, 1.0); }
+`;
+
+/**
+ * What the land looked like: the satellite picture plus the change in colour since
+ * the date (atlas.derivations.landscape), the sea by its depth, and the ice of the date.
+ */
+export const LANDSCAPE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}${SATELLITE}
+uniform sampler2D change;
+// The same shares for today in the same reconstruction.
+uniform sampler2D present;
+uniform bool iced;
+out vec4 colour;
+
+const vec3 SHALLOW = vec3(0.16, 0.36, 0.46);
+const vec3 DEEP = vec3(0.035, 0.09, 0.2);
+const vec3 ICE = vec3(0.93, 0.955, 0.975);
+
+float edge(float value, float middle) { return clamp((value - middle) / max(fwidth(value), 1e-3) + 0.5, 0.0, 1.0); }
+
+void main() {
+  Place p = place();
+  float z = groundHeight(p);
+  float land = landAt(z);
+  float now = iced ? edge(textureGrad(shares, p.uv, p.dx, p.dy).r, 0.5) : 0.0;
+  float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) : 0.0;
+  if (p.cover == 0.0) discard;
+  float light = shade(p);
+  vec4 picture = satellite(p.uv, p.dx, p.dy);
+  vec3 seen = picture.rgb;
+  land = max(land, dryAt(picture));
+  vec3 since = textureGrad(change, p.uv, p.dx, p.dy).rgb - 128.0 / 255.0;
+  // Where the ice of the date still lies today, the picture shows it as it is. Lakes have no vegetation to change.
+  float water = smoothstep(0.03, 0.12, seen.b - seen.r);
+  vec3 ground = clamp(seen + since * (1.0 - now * still) * (1.0 - water), 0.0, 1.0);
+  // The picture is dark, as the Earth is from space.
+  ground = pow(ground, vec3(0.8)) * light;
+  vec3 sea = mix(SHALLOW, DEEP, sqrt(clamp(-z / 6000.0, 0.0, 1.0))) * mix(1.0, light, 0.3);
+  // Ice shelves count as sea in some terrain, but the picture shows them white.
+  float white = smoothstep(0.45, 0.65, min(seen.r, min(seen.g, seen.b)));
+  vec3 surface = mix(sea, ground, max(land, now * still * white));
+  colour = vec4(mix(surface, ICE * mix(1.0, light, 0.7), now * (1.0 - still)), p.cover);
+}`;
+
 /** A line where the height crosses sea level. */
 export const COAST_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${CLASSES}
 uniform bool floatingIsSea;
@@ -241,7 +349,7 @@ void main() {
  * Sea ice where the share of it is above the one that counts (atlas.derivations.sea_ice),
  * on what lies below the sea at the date. Without terrain the source's own sea decides.
  */
-export const SEA_ICE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${CLASSES}
+export const SEA_ICE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${GROUND}${CLASSES}
 uniform sampler2D ice;
 uniform bool onTerrain;
 uniform vec3 ink;
@@ -251,9 +359,11 @@ float above(float value) { return clamp(value / max(length(vec2(dFdx(value), dFd
 void main() {
   Place p = place();
   float share = above(textureGrad(ice, p.uv, p.dx, p.dy).r);
-  float depth = onTerrain ? -elevation(p.uv, p.dx, p.dy) : 0.0;
+  float depth = onTerrain ? -groundHeight(p) : 0.0;
   float sea = onTerrain ? above(depth) : cellOf(ice, p.uv).g;
-  float cover = p.cover * share * sea;
+  // Ice shelves float too, but they are no sea ice.
+  float shelf = rounded ? above(textureGrad(shares, p.uv, p.dx, p.dy).r - 0.5) : 0.0;
+  float cover = p.cover * share * sea * (1.0 - shelf);
   if (cover == 0.0) discard;
   colour = vec4(ink, 0.88 * cover);
 }`;

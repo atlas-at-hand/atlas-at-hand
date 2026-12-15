@@ -1,6 +1,6 @@
 // WebGL2 helpers: the context, shader programs, and textures that hold numbers.
 
-import { DECODE_FRAGMENT, FULL_VERTEX } from './shaders';
+import { DECODE_FRAGMENT, FULL_VERTEX, ICE_SHARE_FRAGMENT } from './shaders';
 
 /** Pixels copied to the GPU in one go. Larger images go up over several frames, so none takes 50 ms. */
 const UPLOAD_PIXELS = 1_200_000;
@@ -8,7 +8,7 @@ const UPLOAD_PIXELS = 1_200_000;
 /** Samplers of different types may not share a unit, so each has its own, in every program. */
 export const UNITS = {
   overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6, colours: 7, holders: 8, drawn: 9, marks: 10,
-  marksBefore: 11,
+  marksBefore: 11, pictureOverview: 12, pictureTiles: 13, picturePages: 14, change: 15, present: 16, shares: 17,
 } as const;
 export type Sampler = keyof typeof UNITS;
 
@@ -17,12 +17,19 @@ export interface Heights {
   texture: WebGLTexture;
   width: number;
   height: number;
+  /** What Device.ice makes of it, once something has asked. */
+  ice?: WebGLTexture;
 }
 
 export interface Program {
   program: WebGLProgram;
   at(name: string): WebGLUniformLocation | null;
 }
+
+/** How far the share of ice around a cell reaches, as a standard deviation in degrees. */
+const ICE_SPREAD = 0.6;
+/** Finer grids are halved for it, as their ice is no finer. */
+const ICE_ROWS = 600;
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -35,10 +42,10 @@ export class Device {
     if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) {
       throw new Error('This device cannot draw into half-float textures.');
     }
-    return new Device(gl, await compile(gl, FULL_VERTEX, DECODE_FRAGMENT));
+    return new Device(gl, ...(await Promise.all([compile(gl, FULL_VERTEX, DECODE_FRAGMENT), compile(gl, FULL_VERTEX, ICE_SHARE_FRAGMENT)])));
   }
 
-  private constructor(readonly gl: WebGL2RenderingContext, private readonly decoder: Program) {
+  private constructor(readonly gl: WebGL2RenderingContext, private readonly decoder: Program, private readonly sharer: Program) {
     const filter = gl.getExtension('EXT_texture_filter_anisotropic');
     this.anisotropy = filter && {
       name: filter.TEXTURE_MAX_ANISOTROPY_EXT,
@@ -89,12 +96,60 @@ export class Device {
     return { texture, width, height };
   }
 
-  /** An empty array of square terrain tiles, with `levels` mipmap levels each. */
-  tileArray(size: number, layers: number, levels: number): WebGLTexture {
+  /** The share of ice and the height of the ground around each cell of a grid (ICE_SHARE_FRAGMENT), made once. */
+  ice(grid: Heights): WebGLTexture {
+    if (grid.ice) return grid.ice;
+    const { gl } = this;
+    const reduce = grid.height > ICE_ROWS ? 2 : 1;
+    const [width, height] = [Math.floor(grid.width / reduce), Math.floor(grid.height / reduce)];
+    const make = (format: number, levels: number) => {
+      const texture = gl.createTexture();
+      this.bind('stored', texture);
+      gl.texStorage2D(gl.TEXTURE_2D, levels, format, width, height);
+      this.filter(gl.TEXTURE_2D, gl.REPEAT);
+      return texture;
+    };
+    const [rows, share] = [make(gl.RGBA16F, 1), make(gl.RG16F, Math.floor(Math.log2(width)) + 1)];
+    const target = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.viewport(0, 0, width, height);
+    gl.disable(gl.BLEND);
+    gl.useProgram(this.sharer.program);
+    gl.uniform1f(this.sharer.at('spread'), (ICE_SPREAD * height) / 180);
+    gl.uniform1i(this.sharer.at('reduce'), reduce);
+    for (const [from, to, down] of [[grid.texture, rows, 0], [rows, share, 1]] as const) {
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, to, 0);
+      this.bind('stored', from);
+      gl.uniform1i(this.sharer.at('down'), down);
+      this.fill();
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(target);
+    gl.deleteTexture(rows);
+    this.bind('stored', share);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return (grid.ice = share);
+  }
+
+  /** A global picture as a filterable texture, its bytes as they are. */
+  picture(image: ImageBitmap): Heights {
+    const { gl } = this;
+    const { width, height } = image;
+    const texture = gl.createTexture();
+    this.bind('stored', texture);
+    gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(width, height))) + 1, gl.RGBA8, width, height);
+    this.filter(gl.TEXTURE_2D, gl.REPEAT);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return { texture, width, height };
+  }
+
+  /** An empty array of square tiles of heights or colours, with `levels` mipmap levels each. */
+  tileArray(size: number, layers: number, levels: number, colours: boolean): WebGLTexture {
     const { gl } = this;
     const texture = gl.createTexture();
     this.bind('tiles', texture, gl.TEXTURE_2D_ARRAY);
-    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, gl.R16F, size, size, layers);
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, colours ? gl.RGBA8 : gl.R16F, size, size, layers);
     this.filter(gl.TEXTURE_2D_ARRAY, gl.CLAMP_TO_EDGE);
     return texture;
   }
@@ -110,6 +165,26 @@ export class Device {
         gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, array, level, layer));
     }
     gl.deleteTexture(stored);
+  }
+
+  /** Copy a tile of colours into a layer, and average it into that layer's mipmap levels. */
+  pictureTile(image: ImageBitmap, array: WebGLTexture, layer: number, levels: number): void {
+    const { gl } = this;
+    const { width, height } = image;
+    this.bind('tiles', array, gl.TEXTURE_2D_ARRAY);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, width, height, 1, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    const [from, to] = [gl.createFramebuffer(), gl.createFramebuffer()];
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, from);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to);
+    for (let level = 1; level < levels; level++) {
+      gl.framebufferTextureLayer(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, array, level - 1, layer);
+      gl.framebufferTextureLayer(gl.DRAW_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, array, level, layer);
+      const size = (at: number) => [width >> at, height >> at] as const;
+      gl.blitFramebuffer(0, 0, ...size(level - 1), 0, 0, ...size(level), gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(from);
+    gl.deleteFramebuffer(to);
   }
 
   /** A one-row colour texture. */

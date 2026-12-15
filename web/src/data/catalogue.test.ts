@@ -4,6 +4,7 @@ import {
   alternatives,
   type Catalogue,
   gridLayers,
+  groundOf,
   nearestSnapshot,
   type Product,
   reconstructions,
@@ -118,6 +119,33 @@ describe('gridLayers', () => {
   it('gives the renderer the sea ice with its colour', () => {
     const seaIce = grid(product('s', 'sea_ice', [0]), { legend: [{ label: 'Sea ice all year', colour: '#ddeeff' }] });
     expect(gridLayers('dev', active(seaIce))).toEqual([{ kind: 'seaIce', grid: '/data/dev/s.webp', colour: '#ddeeff' }]);
+  });
+
+  describe('the landscape', () => {
+    const picture = grid(product('b', 'biome', [0]), { picture: 'landscape/picture.json' });
+    const dated = { ...terrain, snapshots: [{ ...snap(-19050), grid: 'old.webp' }, { ...snap(1950), grid: 'now.webp' }] };
+    const catalogue: Catalogue = { release: 'dev', generated_at: '', products: [dated, picture, ice] };
+    const ground = (layers: Product['layer'][]) => groundOf(catalogue, { layers, year: -19000, reconstruction: null, variants: {} });
+
+    it('lies on the terrain of the date, though that layer is off', () => {
+      expect(ground(['biome'])?.snapshot.grid).toBe('old.webp');
+      expect(ground(['terrain'])).toBeNull();
+    });
+
+    it('draws the ice itself, and knows where it lies today', () => {
+      expect(gridLayers('dev', active(picture, ice), ground(['biome', 'ice']))).toEqual([{
+        kind: 'landscape', grid: '/data/dev/old.webp', terrain: '/data/dev/terrain/a.json', picture: '/data/dev/landscape/picture.json',
+        change: '/data/dev/b.webp', present: '/data/dev/now.webp', iced: true,
+      }]);
+    });
+
+    it('gives way to the heights, with the ice as its own layer again', () => {
+      expect(gridLayers('dev', active(picture, terrain, ice), ground(['biome', 'terrain', 'ice'])).map((l) => l.kind)).toEqual(['relief', 'extent']);
+    });
+
+    it('is not drawn without terrain to lie on', () => {
+      expect(gridLayers('dev', active(picture), null)).toEqual([]);
+    });
   });
 
   it('describes each layer for the renderer, with full URLs', () => {

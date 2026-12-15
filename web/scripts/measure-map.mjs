@@ -30,7 +30,7 @@ await page.addInitScript(() => {
   }).observe({ type: 'longtask', buffered: true });
 });
 const idle = () => page.waitForFunction(() => [...(window.atlasMaps ?? [])][0]?.canvas.dataset.idle === 'true');
-const layers = 'terrain,coastline,ice,sea_ice,inland_water,states,peoples,names';
+const layers = 'biome,ice,sea_ice,inland_water,states,peoples,names';
 await page.goto(`${base}/?r=${release}&t=${year}&layers=${layers}`);
 await idle();
 await page.waitForTimeout(300);

@@ -35,6 +35,7 @@ class Snapshot(_Strict):
     # Paths relative to the release directory.
     # Numbers for the renderer as a lossless WebP (atlas.grids): the change in
     # height since present, the ice thickness or the share of sea ice, and the surface class in blue.
+    # For the landscape it is the change in red, green and blue, with 128 for none.
     grid: str
     # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
     values: str | None = None
@@ -103,6 +104,8 @@ class Product(_Strict):
     # the colour ramp as metres and colour (two stops at 0 split sea from land), and
     # whether floating ice counts as sea, for models that give the top of the ice shelf.
     terrain: str | None = None
+    # Index of the satellite picture to add the grid to (atlas.derivations.landscape).
+    picture: str | None = None
     ramp: tuple[tuple[float, str], ...] = ()
     floating_is_sea: bool = False
     snapshots: tuple[Snapshot, ...]

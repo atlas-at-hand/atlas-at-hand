@@ -30,6 +30,8 @@ export interface RegionScene extends RegionView {
   peoples: { marks: Mark[]; moves: Move[] } | null;
   /** Outline owned land at the sea, for when no other layer draws a coast. */
   coasts: boolean;
+  /** Over the landscape, which then shows through the colours of the states. */
+  natural: boolean;
   /** What the step of a war marks, above the rest. */
   ground: StepGround | null;
 }
@@ -53,6 +55,8 @@ type Name = keyof typeof PROGRAMS;
 /** Widths in CSS pixels, in the order of LINE_GROUPS. Rivers widen up to 1.7 times as the map zooms in. */
 const WIDTHS: Record<LineGroup, number> = { majorRivers: 1.1, water: 0.8, borders: 1.1, coasts: 1.1 };
 const OPACITY: Record<LineGroup, number> = { majorRivers: 0.95, water: 0.8, borders: 0.75, coasts: 0.75 };
+/** States over the landscape: how strong their colours are, and borders that show on dark ground. */
+const VEIL = { strength: 0.22, marks: 0.6, border: '#fff3d1' };
 const DASH = { width: 1.9, length: 6, gap: 3 };
 /** Chevrons of migrations: the strip they fit in, and about how far apart they are. */
 const MOVE = { width: 14, gap: 15 };
@@ -161,10 +165,11 @@ export class RegionLayer {
     const draw = (program: Program, [start, count]: Run) =>
       turns(gl, view, program, () => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, start * 4));
     use(area);
+    gl.uniform1f(area.at('strength'), this.scene!.natural ? VEIL.strength : 1);
     draw(area, mesh.mesh.fill.atoms);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (this.scene!.peoples) this.marks.draw(place, terrain);
+    if (this.scene!.peoples) this.marks.draw(place, terrain, this.scene!.natural ? VEIL.marks : 1);
     if (this.scene!.water) {
       use(marsh);
       gl.uniform1f(marsh.at('pixelRatio'), ratio);
@@ -176,6 +181,7 @@ export class RegionLayer {
       }
       gl.disable(gl.BLEND);
       use(area);
+      gl.uniform1f(area.at('strength'), 1);
       draw(area, mesh.mesh.fill.lakes);
     }
     gl.disable(gl.CULL_FACE);
@@ -184,6 +190,7 @@ export class RegionLayer {
     this.overlay(areaOverlay, areas, place, () => {
       terrain?.(areaOverlay);
       gl.uniform1i(areaOverlay.at('shaded'), terrain ? 1 : 0);
+      gl.uniform1i(areaOverlay.at('natural'), terrain && this.scene!.natural ? 1 : 0);
     });
     if (this.fading < 1 || this.marks.busy || this.ground.busy) this.changed();
   }
@@ -219,7 +226,7 @@ export class RegionLayer {
     gl.blendEquation(gl.FUNC_ADD);
 
     this.overlay(lineOverlay, lines, place, () => {
-      const [river, border] = [scene.water?.river ?? '#000000', scene.states?.borders ?? '#000000'];
+      const [river, border] = [scene.water?.river ?? '#000000', scene.natural ? VEIL.border : (scene.states?.borders ?? '#000000')];
       const inks = LINE_GROUPS.flatMap((name) => [...rgb(name === 'borders' || name === 'coasts' ? border : river), OPACITY[name]]);
       gl.uniform4fv(lineOverlay.at('inks'), inks);
     });

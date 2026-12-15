@@ -16,6 +16,13 @@ export interface Look {
   opacity?: number;
 }
 
+/** The same look on the dark ground of the landscape: light letters with a dark edge. */
+export function onLandscape(look: Look): Look {
+  if (look.ink === SEA_INK) return look;
+  const ink = look.ink === DARK ? '#fdf8ea' : `color-mix(in srgb, ${look.ink} 15%, white)`;
+  return { ...look, ink, halo: 'rgb(12 20 22 / 72%)', opacity: 1 };
+}
+
 export interface NameImage {
   picture: OffscreenCanvas;
   /** Of the name itself, in CSS pixels. The picture has a margin around it. */
@@ -24,6 +31,7 @@ export interface NameImage {
 }
 
 const DARK = '#1c232b';
+const SEA_INK = '#e6f1fa';
 const LIGHT_HALO = 'rgb(255 255 255 / 88%)';
 const BODY = 'system-ui, sans-serif';
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -46,7 +54,7 @@ export function labelLook({ kind, small }: Pick<Label, 'kind' | 'small'>): Look 
   // The atlas's sea is dark, so its names are light.
   if (kind === 'sea') {
     const size = small ? 11.5 : 13;
-    return { font: `italic ${size}px ${SERIF}`, size, spacing: 0.3, ink: '#e6f1fa', halo: 'rgb(16 44 74 / 62%)', haloWidth: 2.5 };
+    return { font: `italic ${size}px ${SERIF}`, size, spacing: 0.3, ink: SEA_INK, halo: 'rgb(16 44 74 / 62%)', haloWidth: 2.5 };
   }
   const size = small ? 11.5 : 11;
   return kind === 'minor'
