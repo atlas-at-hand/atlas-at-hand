@@ -272,6 +272,7 @@ export function App() {
           compare={compareActive}
           compareYear={state.compareYear}
           observations={observations}
+          observationSource={observationSet?.attribution ?? null}
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}
           peoples={peoples}
