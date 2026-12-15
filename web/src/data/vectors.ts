@@ -11,6 +11,7 @@ import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline
 import type { LayerId } from '../state/mapState';
 import { groundOf, type Step, type War } from '../wars/wars';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
+import { json, useFile } from './files';
 
 /** What the map shows: a year as it stood at its end, or a step of a war as it stood after a border change. */
 export interface Moment {
@@ -20,12 +21,6 @@ export interface Moment {
   /** The polities that matter. The others are paler. */
   focus?: ReadonlySet<number>;
   step?: { war: War; step: Step };
-}
-
-export async function json<T>(url: string): Promise<T> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
-  return (await response.json()) as T;
 }
 
 /** The vector sets of the layers that are on. */
@@ -64,19 +59,9 @@ export function usePeoples(
   timeline: Timeline | null,
   onError: (error: unknown) => void,
 ): Peoples | null {
-  const path = timeline && sets.some((set) => set.layer === 'peoples') ? dataUrl(release, timeline.index.peoples) : null;
-  const [loaded, setLoaded] = useState<{ path: string; peoples: Peoples } | null>(null);
-  // Kept while the layer is off, so turning it on again is instant.
-  const there = loaded?.path === path;
-  useEffect(() => {
-    if (!path || there) return;
-    let current = true;
-    json<People[]>(path).then((peoples) => current && setLoaded({ path, peoples: new Peoples(peoples) }), (error) => current && onError(error));
-    return () => {
-      current = false;
-    };
-  }, [path, there, onError]);
-  return there ? loaded!.peoples : null;
+  const wanted = timeline && sets.some((set) => set.layer === 'peoples');
+  const file = useFile<People[]>(wanted ? dataUrl(release, timeline.index.peoples) : null, onError);
+  return useMemo(() => file && new Peoples(file), [file]);
 }
 
 /** The release's names, loaded when that layer is on. */
@@ -86,18 +71,9 @@ export function useNames(
   timeline: Timeline | null,
   onError: (error: unknown) => void,
 ): Names | null {
-  const path = timeline && sets.some((set) => set.layer === 'names') ? dataUrl(release, timeline.index.names) : null;
-  const [loaded, setLoaded] = useState<{ path: string; names: Names } | null>(null);
-  const there = loaded?.path === path;
-  useEffect(() => {
-    if (!path || there) return;
-    let current = true;
-    json<NameFile>(path).then((file) => current && setLoaded({ path, names: new Names(file) }), (error) => current && onError(error));
-    return () => {
-      current = false;
-    };
-  }, [path, there, onError]);
-  return there ? loaded!.names : null;
+  const wanted = timeline && sets.some((set) => set.layer === 'names');
+  const file = useFile<NameFile>(wanted ? dataUrl(release, timeline.index.names) : null, onError);
+  return useMemo(() => file && new Names(file), [file]);
 }
 
 /** The date that decides what states are called and which capitals they have: a step's own. */

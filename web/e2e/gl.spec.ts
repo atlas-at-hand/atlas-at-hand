@@ -616,3 +616,24 @@ test('a phone shows the credits behind a button', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 600 });
   await expect(credits).toBeVisible();
 });
+
+test('the search goes to a town with a pin, and to a sea by its name', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  await open(page, '&t=1600&layers=states&mode=flat');
+  const search = page.getByRole('combobox', { name: 'Search' });
+  await search.fill('crim');
+  await expect(page.getByRole('option')).toHaveText([/^Crimson.*Capital of Red and 1 more$/]);
+  await search.press('Enter');
+  await expect.poll(() => params(page).get('lon')).toBe('-5');
+  expect([params(page).get('lat'), params(page).get('p'), params(page).get('t')]).toEqual(['30', '30,-5', '1600']);
+  await expect(page.getByTestId('inspector')).toContainText('Held by Red');
+
+  await search.fill('middle');
+  await expect(page.getByRole('option')).toHaveText([/^Middle Sea.*Water$/]);
+  await search.press('Enter');
+  await expect.poll(() => params(page).get('lat')).toBe('-10');
+  // Its name needs the layer of names, which was off.
+  await expect.poll(() => params(page).get('layers')).toBe('states,names');
+  // The pin belonged to the town.
+  expect(params(page).has('p')).toBe(false);
+});

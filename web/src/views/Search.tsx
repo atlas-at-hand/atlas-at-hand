@@ -1,10 +1,12 @@
-// The search: coordinates, and the countries, commanders, wars and steps of search/search.ts.
+// The search: coordinates, and the names of search/search.ts.
 
 import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { formatSpan } from '../chronology';
+import { formatSpan, formatYear } from '../chronology';
 import { formatCoordinates, type LatLon, parseCoordinates } from '../coordinates';
 import { countryName, eraLabels, locale, t } from '../i18n';
 import { entriesOf, type Entry, find, type Index } from '../search/search';
+import type { FoundPlace } from '../search/places';
+import { type Polity, yearOf } from '../regions/timeline';
 import type { Story } from '../state/mapState';
 import { warYears, written } from './words';
 
@@ -17,10 +19,23 @@ interface Props {
   onWanted: () => void;
   onOpen: (story: Story) => void;
   onPlace: (place: LatLon) => void;
+  onFound: (place: FoundPlace) => void;
+  polities: readonly Polity[];
 }
 
-function about({ group, war, written: date, commander }: Entry): string | null {
+/** What a place is, and when. */
+function aboutPlace({ kind, period: [from, until], polities: states, role }: FoundPlace, polities: readonly Polity[]): string {
+  const what = kind !== 'capital' ? t(`place.${kind}`)
+    : t(states.length > 1 ? 'placeOfMore' : 'placeOf', { role: role ?? t('capital'), state: polities[states[0]!]!.name, count: states.length - 1 });
+  const year = (date: number) => formatYear(yearOf(date), locale, eraLabels);
+  if (from === null) return until === null ? what : `${what}, ${t('placeUntil', { date: year(until) })}`;
+  if (until === null) return `${what}, ${t('placeFrom', { date: year(from) })}`;
+  return `${what}, ${formatSpan(yearOf(from), yearOf(until), { locale, eraLabels, today: '', circa: String })}`;
+}
+
+function about({ group, to, war, written: date, commander }: Entry, polities: readonly Polity[]): string | null {
   switch (group) {
+    case 'places': return aboutPlace(to as FoundPlace, polities);
     case 'countries': return null;
     case 'commanders': return formatSpan(commander!.born, commander!.died, { locale, eraLabels, today: '', circa: String });
     case 'wars': return warYears(war!);
@@ -28,7 +43,7 @@ function about({ group, war, written: date, commander }: Entry): string | null {
   }
 }
 
-export function Search({ index, names, onWanted, onOpen, onPlace }: Props) {
+export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFound }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -46,7 +61,8 @@ export function Search({ index, names, onWanted, onOpen, onPlace }: Props) {
   }, [active]);
 
   const choose = (entry: Entry) => {
-    onOpen(entry.story);
+    if ('at' in entry.to) onFound(entry.to);
+    else onOpen(entry.to);
     setQuery('');
     setOpen(false);
     setInvalid(false);
@@ -112,7 +128,7 @@ export function Search({ index, names, onWanted, onOpen, onPlace }: Props) {
               <h3 id={`search-${group}`}>{t(`found.${group}`)}</h3>
               {listed.map((entry) => {
                 const i = number++;
-                const note = about(entry);
+                const note = about(entry, polities);
                 return (
                   <div key={i} id={`search-${i}`} role="option" aria-selected={i === active} onClick={() => choose(entry)}>
                     {entry.name}

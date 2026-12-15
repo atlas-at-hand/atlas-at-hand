@@ -1,42 +1,14 @@
 // The release's wars and the stories through them: the lists, loaded when something
 // needs them, and the files of single wars and commanders, loaded when a reader opens them.
 
-import { useEffect, useMemo, useReducer } from 'react';
+import { useMemo } from 'react';
 import type { Story } from '../state/mapState';
 import { endOf, type RegionIndex } from '../regions/timeline';
 import { type Chapter, chaptersOf, commanderStops, countryStops, type StepLine, type Stop, tripsOf } from '../wars/stories';
 import type { Commander, Step, War, WarEntry } from '../wars/wars';
 import { dataUrl } from './catalogue';
-import { json, type Moment } from './vectors';
-
-/** Files are kept once they have loaded. `value` is there from then on. */
-const files = new Map<string, { loading: Promise<unknown>; value?: unknown }>();
-
-export function loadFile<T>(url: string): Promise<T> {
-  let file = files.get(url);
-  if (!file) {
-    const loading = json<T>(url);
-    const entry: { loading: Promise<unknown>; value?: unknown } = (file = { loading });
-    // Forget a failure, so that another try can succeed.
-    loading.then((value) => (entry.value = value), () => files.delete(url));
-    files.set(url, file);
-  }
-  return file.loading as Promise<T>;
-}
-
-/** A file's content, at once if it has loaded before. Null while it loads, and without a URL. */
-export function useFile<T>(url: string | null, onError: (error: unknown) => void): T | null {
-  const [, redraw] = useReducer((count: number) => count + 1, 0);
-  useEffect(() => {
-    if (url === null || files.get(url)?.value !== undefined) return;
-    let current = true;
-    loadFile<T>(url).then(() => current && redraw(), (error) => current && onError(error));
-    return () => {
-      current = false;
-    };
-  }, [url, onError]);
-  return url === null ? null : ((files.get(url)?.value as T | undefined) ?? null);
-}
+import { loadFile, useFile } from './files';
+import type { Moment } from './vectors';
 
 const warPath = (index: RegionIndex, id: string) => index.wars.replace(/\.json$/, `/${id}.json`);
 const commanderPath = (index: RegionIndex, id: string) => index.wars.replace(/wars\.json$/, `commanders/${id}.json`);
