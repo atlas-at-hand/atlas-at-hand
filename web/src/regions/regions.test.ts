@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { dashSegments } from '../gl/regionLayer';
+import { dashSegments, moveSegments } from '../gl/regionLayer';
 import { EARTH_RADIUS_M } from '../gl/view';
 import { buildMesh, detailFor, LEVELS, type Mesh, shapeNumbers, VERTEX_FLOATS } from './mesh';
+import { overGlobe, type People, Peoples, peoplesAround, unwrap } from './peoples';
 import { tables, waterTier } from './tables';
 import { type ChangeFile, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import { atomAt, COAST, decode, type RegionFile, unit, weights } from './topology';
@@ -93,7 +94,7 @@ describe('topology', () => {
 
   it('marks cuts in the data, which are no coast', () => {
     const file: RegionFile = {
-      scale: [1, 1], translate: [-180, -90], atoms: [], world: [], lakes: [], rivers: [],
+      scale: [1, 1], translate: [-180, -90], atoms: [], world: [], lakes: [], rivers: [], marshes: [],
       arcs: [[[0, 100], [0, 20]], [[1, 100], [0, 20]], [[0, 0], [90, 0]]],
     };
     expect([...decode(file).seam]).toEqual([1, 0, 1]);
@@ -125,6 +126,7 @@ describe('mesh', () => {
     expect(found.get(EAST)).toBeCloseTo(40 * 35, 2);
     expect(found.get(ISLAND)).toBeCloseTo(20 * 19 - 4 * 4, 2);
     expect(found.get(numbers.lakes)).toBeCloseTo(8 * 6, 2);
+    expect(found.get(numbers.marshes)).toBeCloseTo(10 * 8, 2);
 
     const { vertices, shapes, indices } = mesh.fill;
     const point = (i: number) => vertices.subarray(i * VERTEX_FLOATS, i * VERTEX_FLOATS + 3);
@@ -136,6 +138,18 @@ describe('mesh', () => {
     // Both axes may reach the limit.
     expect(longest / RAD).toBeLessThan(edge * 1.5);
     expect(shapes).toHaveLength(vertices.length / VERTEX_FLOATS);
+  });
+
+  it('keeps areas, each marsh and lakes in runs of their own, in the order they are drawn', () => {
+    const { atoms, marshes, lakes, indices, shapes } = buildMesh(WORLD, 0).fill;
+    const within = ([start, count]: readonly [number, number]) => [...new Set(indices.slice(start, start + count).map((i) => shapes[i]!))];
+    expect(marshes).toHaveLength(1);
+    expect(marshes[0]).toMatchObject({ kind: 'marsh', anchor: [35, 10] });
+    expect(Math.max(...within(atoms))).toBeLessThan(numbers.lakes);
+    expect(within(marshes[0]!.run)).toEqual([numbers.marshes]);
+    expect(within(lakes).every((shape) => shape >= numbers.lakes && shape < numbers.rivers)).toBe(true);
+    expect([atoms[0], atoms[0] + atoms[1], marshes[0]!.run[0] + marshes[0]!.run[1], lakes[0] + lakes[1]])
+      .toEqual([0, marshes[0]!.run[0], lakes[0], indices.length]);
   });
 
   it('draws borders between areas, coasts at the sea, and rivers by length', () => {
@@ -163,7 +177,7 @@ describe('mesh', () => {
     expect([0, 7_999, 8_000, 50_000].map(detailFor)).toEqual([0, 0, 1, 1]);
     // A border with a bump 1 km high and 22 km long, in hundredths of a degree.
     const file: RegionFile = {
-      scale: [0.01, 0.01], translate: [0, 0], world: [], lakes: [], rivers: [],
+      scale: [0.01, 0.01], translate: [0, 0], world: [], lakes: [], rivers: [], marshes: [],
       arcs: [[[500, 500], [0, 90], [1, 10], [-1, 10], [0, 90]], [[500, 700], [-200, 0], [0, -200], [200, 0]], [[500, 700], [200, 0], [0, -200], [-200, 0]]],
       atoms: [{ arcs: [[[0, 1]]] }, { arcs: [[[0, 2]]] }],
     };
@@ -180,9 +194,9 @@ describe('mesh', () => {
 describe('tables', () => {
   const numbers = shapeNumbers(WORLD);
   const water = (shapes: { r?: number; w?: number }[]) => shapes.map(({ r, w }) => ({ rank: r ?? 0, entry: w ?? null }));
-  const info: RegionInfo = { numbers, lakes: water(WORLD.lakes), rivers: water(WORLD.rivers) };
+  const info: RegionInfo = { numbers, lakes: water(WORLD.lakes), rivers: water(WORLD.rivers), marshes: WORLD.marshes.map(({ w }) => w) };
   const states = { owners: Int16Array.from([RED, BLUE, -1]), colours: ['#ff0000', '#0000ff'], borders: '#000000' };
-  const wet = { entries: [true, false], river: '#4f86b3', lake: '#9fc3dc' };
+  const wet = { entries: [true, false, true], river: '#4f86b3', lake: '#9fc3dc', marsh: '#5f8db1' };
   const pixel = (colours: Uint8Array, shape: number) => [...colours.slice(shape * 4, shape * 4 + 4)];
 
   it('paints areas in premultiplied colours of their owners, and gives lines their two sides', () => {
@@ -197,13 +211,22 @@ describe('tables', () => {
   it('shows dated water in its time, and small lakes only near', () => {
     const shown = (entries: boolean[], tier: number) => {
       const { holders } = tables(info, { states: null, water: { ...wet, entries } }, tier);
-      return [...holders.slice(numbers.lakes, numbers.nothing)].map((holder) => holder === 0);
+      return [...holders.slice(numbers.lakes, numbers.marshes)].map((holder) => holder === 0);
     };
     // The dated lake, the small lake, the long river, the dated river.
     expect(shown([true, false], 1)).toEqual([true, false, true, false]);
     expect(shown([false, true], 1)).toEqual([false, false, true, true]);
-    expect(shown([true, true], 4)).toEqual([true, true, true, true]);
-    expect([10_000, 3_000, 1_500, 1_000].map(waterTier)).toEqual([1, 2, 3, 4]);
+    expect(shown([true, true], 5)).toEqual([true, true, true, true]);
+    expect([10_000, 5_000, 3_000, 1_500, 1_000].map(waterTier)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('shows marshes in their time, from the second step of zoom on', () => {
+    const entry = WORLD.marshes[0]!.w;
+    const alpha = (there: boolean, tier: number) => {
+      const entries = INDEX.water.map((_, i) => i === entry && there);
+      return pixel(tables(info, { states: null, water: { ...wet, entries } }, tier).colours, numbers.marshes)[3];
+    };
+    expect([alpha(true, 1), alpha(true, 2), alpha(false, 2)]).toEqual([0, 102, 0]);
   });
 });
 
@@ -217,5 +240,60 @@ describe('dashed treaty lines', () => {
     expect((segment(14)[11]! * EARTH_RADIUS_M) / 1000).toBeCloseTo(1668, 0);
     expect(segment(0).slice(-6)).toEqual([1, 0, 0, 0, 0, 1]);
     unit(10, 5).forEach((v, i) => expect(segment(14)[5 + i]).toBeCloseTo(v, 6));
+  });
+});
+
+describe('peoples', () => {
+  const PEOPLES = read<People[]>('made-up-world/peoples.json');
+  const peoples = new Peoples(PEOPLES);
+  const names = (people: People[]) => people.map(({ name }) => name);
+
+  it('lists a year\'s peoples with the widest first, and its migrations', () => {
+    const at = (year: number) => names(peoples.at(year).marks.map(({ people }) => people));
+    expect([-480, -479, 499, 500, 1499, 1500].map(at)).toEqual([
+      [], ['Large people'], ['Large people'], ['Large people', 'Small people'], ['Large people', 'Small people'], [],
+    ]);
+    expect([999, 1000, 1099, 1100].map((year) => peoples.at(year).moving)).toEqual([[], ['Large people'], ['Large people'], []]);
+    expect(peoples.at(1000)).toBe(peoples.at(1099));
+  });
+
+  it('finds the peoples around a place, the smallest first, and none in a hole', () => {
+    const marks = peoples.at(1000).marks;
+    expect(names(peoplesAround(marks, -40, -60))).toEqual(['Small people', 'Large people']);
+    expect(names(peoplesAround(marks, -30, -40))).toEqual(['Large people']);
+    expect(peoplesAround(marks, -48, -78)).toEqual([]);
+    expect(peoplesAround(marks, 0, 0)).toEqual([]);
+  });
+
+  it('finds places on both sides of 180 degrees in an outline across it', () => {
+    const ring: [number, number][] = [[170, -10], [-170, -10], [-170, 10], [170, 10]];
+    const people = { ...PEOPLES[0]!, ranges: [{ period: [null, null] as [null, null], size: 1, rings: [ring] }] };
+    const found = (lon: number) => peoplesAround(new Peoples([people]).at(0).marks, 0, lon).length;
+    expect([175, -175, 165, -165, 0].map(found)).toEqual([1, 1, 0, 0, 0]);
+  });
+
+  it('leads a migration the shortest way over the globe, also across 180 degrees', () => {
+    const path = overGlobe([[170, 0], [-170, 0]]);
+    expect(path).toHaveLength(21);
+    path.forEach(([lon, lat], i) => {
+      expect(lon).toBeCloseTo(170 + i, 6);
+      expect(lat).toBeCloseTo(0, 6);
+    });
+    // The way between two places on the same parallel runs nearer the pole.
+    expect(Math.max(...overGlobe([[-60, 50], [0, 50]]).map(([, lat]) => lat))).toBeGreaterThan(53);
+    expect(unwrap([[-175, 0], [178, 1], [-179, 2]])).toEqual([[-175, 0], [-182, 1], [-179, 2]]);
+
+    const numbers = moveSegments([{ people: PEOPLES[0]!, path: [[170, 0], [-170, 0]] }]);
+    const size = 2 * VERTEX_FLOATS + 8;
+    for (let i = 0; i < numbers.length; i += size) {
+      const [from, to] = [numbers[i + 3]! / RAD, numbers[i + VERTEX_FLOATS + 3]! / RAD];
+      expect(from).toBeGreaterThanOrEqual(-180.001);
+      expect(from).toBeLessThanOrEqual(180.001);
+      expect(to - from).toBeCloseTo(1, 3);
+    }
+  });
+
+  it('has the migrations with their ink', () => {
+    expect(peoples.at(1050).moves).toMatchObject([{ people: { name: 'Large people' }, path: [[-150, 0], [-110, 0]] }]);
   });
 });

@@ -158,18 +158,22 @@ layout(location = 6) in vec3 secondInk;
 uniform float lineWidth;
 flat out vec3 one;
 flat out vec3 two;
+// Pixels per radian here, which shrink towards the edge of the globe.
+flat out float perRadian;
 out float along;
 out float across;
 void main() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   one = firstInk;
   two = secondInk;
+  perRadian = 1.0;
   vec2 from, to, parts;
   if (!segment(a, aLonLat, b, bLonLat, from, to, parts)) return;
   bool first = (gl_VertexID & 1) == 0;
   float side = (gl_VertexID & 2) == 0 ? -1.0 : 1.0;
   vec2 direction = to - from;
   if (dot(direction, direction) < 1e-8) return;
+  perRadian = length(direction) / max((distances.y - distances.x) * (parts.y - parts.x), 1e-8);
   direction = normalize(direction);
   across = side * (lineWidth * 0.5 + 1.0);
   along = mix(distances.x, distances.y, first ? parts.x : parts.y);
@@ -195,4 +199,115 @@ void main() {
   float share = dash * clamp(lineWidth * 0.5 + 0.5 - abs(across), 0.0, 1.0);
   if (share == 0.0) discard;
   colour = vec4(second ? two : one, 1.0) * share;
+}`;
+
+/**
+ * One way of a Gaussian blur on a picture of the world. Cells narrow towards the
+ * poles, so the blur across widens there to stay the same on the ground.
+ */
+export const BLUR_FRAGMENT = `${HEADER}
+uniform sampler2D marks;
+// Cells of the picture drawn, and the standard deviation in those cells at the equator.
+uniform vec2 size;
+uniform float spread;
+uniform bool across;
+out vec4 colour;
+void main() {
+  vec2 uv = gl_FragCoord.xy / size;
+  float cells = across ? min(spread / max(sin(uv.y * PI), 0.02), size.x / 12.0) : spread;
+  // Wide blurs take longer steps, three to a standard deviation.
+  float stride = max(1.0, cells / 3.0);
+  vec2 along = (across ? vec2(stride, 0.0) : vec2(0.0, stride)) / size;
+  int reach = int(ceil(3.0 * cells / stride));
+  vec4 sum = vec4(0.0);
+  float total = 0.0;
+  for (int i = -reach; i <= reach; i++) {
+    float at = float(i) * stride / cells;
+    float weight = exp(-0.5 * at * at);
+    sum += weight * textureLod(marks, uv + float(i) * along, 0.0);
+    total += weight;
+  }
+  colour = sum / total;
+}`;
+
+/**
+ * Look the blurred marks up. With terrain on they stay on the date's land, since the
+ * source's outlines run across bays and lakes. The overlay of the areas cuts them at
+ * the edge of the Earth.
+ */
+export const MARK_FRAGMENT = `${HEADER}${PLACE}${SURFACE}
+uniform sampler2D marks;
+uniform sampler2D marksBefore;
+uniform float fade;
+uniform float opacity;
+uniform bool landOnly;
+out vec4 colour;
+void main() {
+  Place p = place();
+  vec2 uv = p.uv;
+  colour = mix(textureLod(marksBefore, uv, 0.0), textureLod(marks, uv, 0.0), fade) * opacity;
+  if (landOnly) {
+    float z = elevation(uv, p.dx, p.dy);
+    colour *= clamp(z / max(fwidth(z), 1e-3) + 0.5, 0.0, 1.0);
+  }
+  if (colour.a == 0.0) discard;
+}`;
+
+/** Marshes and deltas are areas with a pattern in screen pixels, which hangs on a spot on the ground. */
+export const MARSH_VERTEX = AREA_VERTEX
+  .replace('uniform float fade;', 'uniform float fade;\nuniform vec3 anchorAt;\nuniform vec2 anchorLonLat;\nflat out vec2 origin;')
+  .replace('near = nearSide(at);', 'near = nearSide(at);\n  vec3 anchor = seen(anchorAt, anchorLonLat);\n  origin = floor(anchor.xy * focal / anchor.z + viewport * 0.5);');
+
+/** Tufts of reeds for a marsh, fine dots for a delta, as in World at War's marshTile. */
+export const MARSH_FRAGMENT = `${HEADER}
+flat in vec4 tint;
+flat in vec2 origin;
+in float near;
+uniform float pixelRatio;
+uniform bool delta;
+out vec4 colour;
+
+float toLine(vec2 at, vec2 a, vec2 b) {
+  return length(at - a - (b - a) * clamp(dot(at - a, b - a) / dot(b - a, b - a), 0.0, 1.0));
+}
+
+/** A foot and three blades, around the middle of the foot. */
+float tuft(vec2 at) {
+  return min(min(toLine(at, vec2(-4.0, 0.0), vec2(4.0, 0.0)), toLine(at, vec2(-2.4, 0.5), vec2(-3.0, 3.0))),
+    min(toLine(at, vec2(0.0, 0.5), vec2(0.0, 4.0)), toLine(at, vec2(2.4, 0.5), vec2(3.0, 3.0))));
+}
+
+void main() {
+  if (near < 0.0) discard;
+  vec2 size = delta ? vec2(8.0) : vec2(22.0, 16.0);
+  // From the middle of one mark, with the other half a tile away both ways.
+  vec2 at = mod((gl_FragCoord.xy - origin) / pixelRatio, size) - size * 0.5;
+  vec2 other = mod(at, size) - size * 0.5;
+  float away = delta ? min(length(at), length(other)) - 0.8 : min(tuft(at), tuft(other)) - 0.5;
+  colour = tint * clamp(0.5 - away * pixelRatio, 0.0, 1.0);
+  if (colour.a == 0.0) discard;
+}`;
+
+/** Chevrons to the right of a migration's way, so that a move back along the same way runs beside it. */
+export const MOVE_FRAGMENT = `${HEADER}
+// Steps between chevrons per radian, which follow the zoom in powers of two, and pixels per radian.
+uniform float steps;
+uniform float pixelRatio;
+flat in float perRadian;
+flat in vec3 one;
+in float along;
+in float across;
+out vec4 colour;
+void main() {
+  float ahead = (fract(along * steps) - 0.5) / steps * perRadian / pixelRatio;
+  // The tip lies at 1.8 ahead, the ends of the arms 1.2 behind and 3 to each side.
+  vec2 at = vec2(ahead, abs(across / pixelRatio + 3.5));
+  vec2 arm = vec2(-3.0, 3.0);
+  at.x -= 1.8;
+  float away = length(at - arm * clamp(dot(at, arm) / dot(arm, arm), 0.0, 1.0)) - 0.9;
+  float share = 0.85 * clamp(0.5 - away * pixelRatio, 0.0, 1.0);
+  // A light edge, so that dark inks show on deep sea.
+  float edge = 0.6 * clamp(0.5 - (away - 0.9) * pixelRatio, 0.0, 1.0);
+  if (edge == 0.0) discard;
+  colour = vec4(one, 1.0) * share + vec4(edge) * (1.0 - share);
 }`;

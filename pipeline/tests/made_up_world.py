@@ -2,7 +2,8 @@
 
 Red holds the west (40 W to 10 E) and Blue the east (10 E to 50 E) of a block of land
 from 5 N to 40 N, with land that is no area beyond it, to 70 E. An island with a hole
-lies at 100 E to 120 E. It is part of shared/gl-case/ (see test_terrain_tiles.py), so
+lies at 100 E to 120 E. Two peoples
+live in the south-west, one inside the other. It is part of shared/gl-case/ (see test_terrain_tiles.py), so
 the web tests draw the same files.
 """
 
@@ -86,8 +87,20 @@ CHUNKS = {
         {"d": "1 January 1900", "s": "Blue takes the west.", "c": [0, 1]},
     ]},
 }
-LABELS = {"water": [{"periods": [["1850-00-00", None]]}, {"periods": [[None, "1850-00-00"]]}]}
-PEOPLES = {"lines": [{
+LABELS = {
+    "water": [{"periods": [["1850-00-00", None]]}, {"periods": [[None, "1850-00-00"]]}],
+    "marshes": [{"kind": "marsh", "from": None, "until": "1800-00-00", "rings": [[[35, 10], [45, 10], [45, 18], [35, 18], [35, 10]]]}],
+}
+PEOPLES = {"peoples": [
+    # Listed first, but drawn on top, since it is smaller.
+    {"id": "small", "name": "Small people", "color": "#cfe0f0", "note": "They live among the large people.",
+     "sources": [{"title": "A book"}], "ranges": [{"k": "0500-00-00", "e": "1500-00-00", "rings": [[[-64, -44], [-56, -44], [-56, -36], [-64, -36]]]}]},
+    {"id": "large", "name": "Large people", "color": "#f3cbd3", "note": "", "sources": [],
+     # The second ring is a hole.
+     "ranges": [{"k": "-9520-00-00", "e": "1500-00-00", "rings": [
+         [[-90, -60], [-30, -60], [-30, -20], [-90, -20]], [[-85, -55], [-70, -55], [-70, -40], [-85, -40]]]}],
+     "moves": [{"k": "1000-00-00", "e": "1100-00-00", "path": [[-150, 0], [-110, 0]]}]},
+], "lines": [{
     "id": "t", "name": "Treaty", "colors": ["#f3cbd3", "#e5e3c8"], "periods": [["1884-11-15", "1910-05-14"]],
     "lines": [[[-30, -20], [0, -20]]],
 }]}

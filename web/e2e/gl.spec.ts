@@ -243,8 +243,78 @@ test('the inspector and the text view say who holds a place', async ({ page }) =
   await expect(page.getByTestId('text-view')).toContainText('Red');
 });
 
+const PEOPLES = JSON.parse(readFileSync(file('made-up-world/peoples.json')).toString()) as { name: string; colour: string; ink: string }[];
+const channels = (colour: string) => [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+const people = (name: string) => PEOPLES.find((p) => p.name === name)!;
+
+for (const mode of ['globe', 'flat'] as const) {
+  test(`peoples show as soft marks on the ${mode}, a small one on top of a large one`, async ({ page }) => {
+    const mark = (name: string) => channels(people(name).colour).map((v, i) => v * 0.5 + SEA[i]! * 0.5);
+    await open(page, `&t=800&lat=-40&lon=-55&h=12000000&layers=peoples&mode=${mode}`);
+    await expectColour(page, -40, -62, mark('Small people'));
+    await expectColour(page, -28, -50, mark('Large people'));
+    // The hole, and outside.
+    await expectColour(page, -48, -78, SEA);
+    await expectColour(page, -35, -25, SEA);
+    const date = page.getByLabel('Date', { exact: true }).first();
+    await date.fill('400 CE');
+    await date.press('Enter');
+    await expectColour(page, -40, -62, mark('Large people'));
+    await date.fill('1500 CE');
+    await date.press('Enter');
+    await expectColour(page, -40, -62, SEA);
+  });
+
+  test(`a migration shows as chevrons to the right of its way on the ${mode}`, async ({ page }) => {
+    await open(page, `&t=1050&lat=0&lon=-130&h=5000000&layers=peoples&mode=${mode}`);
+    const ink = channels(people('Large people').ink);
+    /** The rows of the pixels in the ink of the migration. The map's own lines are bluer. */
+    const inkRows = async () => {
+      const shot = (await picture(page)).toString('base64');
+      return page.evaluate(async ([data, ink]) => {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+        const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+        context.drawImage(image, 0, 0);
+        const { data: pixels } = context.getImageData(0, 0, image.width, image.height);
+        const rows: number[] = [];
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (ink.every((v, k) => Math.abs(pixels[i + k]! - v) < 25)) rows.push(Math.floor(i / 4 / image.width));
+        }
+        return rows;
+      }, [shot, ink] as const);
+    };
+    const view = await page.evaluate(() => [...window.atlasMaps][0]!.view);
+    const equator = project(view, { lat: 0, lon: -130 })!.y;
+    const rows = await inkRows();
+    expect(rows.length).toBeGreaterThan(40);
+    const middle = rows.reduce((a, b) => a + b, 0) / rows.length;
+    expect(middle - equator).toBeGreaterThan(1.5);
+    expect(middle - equator).toBeLessThan(6);
+  });
+}
+
+test('marshes show in their time', async ({ page }) => {
+  const at = (year: number) => open(page, `&t=${year}&lat=14&lon=40&h=700000&layers=inland_water&mode=flat`);
+  await at(1799);
+  const wet = await picture(page);
+  await at(1800);
+  expect((await picture(page)).equals(wet)).toBe(false);
+});
+
+test('the inspector and the text view name the peoples, and say when the source has none', async ({ page }) => {
+  await open(page, '&t=1050&lat=-40&lon=-60&layers=peoples&p=-40,-60');
+  const reading = page.getByTestId('reading-peoples');
+  await expect(reading).toContainText('Small people, Large people');
+  await expect(reading).toContainText('They live among the large people. Sources: A book');
+  await expect(page.getByTestId('layer-status-peoples')).toContainText('migrations under way: Large people');
+  await page.getByRole('button', { name: 'Text' }).click();
+  await expect(page.getByTestId('text-view')).toContainText('Large people; Small people');
+  await open(page, '&t=1050&lat=0&lon=0&layers=peoples&p=5,5');
+  await expect(reading).toContainText('That does not mean nobody lived here');
+});
+
 test('states return after the browser drops the graphics context', async ({ page }) => {
-  await open(page, '&t=1700&lat=5&lon=40&h=15000000&layers=states,inland_water&mode=flat');
+  await open(page, '&t=1700&lat=5&lon=40&h=15000000&layers=states,inland_water,peoples&mode=flat');
   const before = await picture(page);
   await loseContext(page);
   await settled(page);

@@ -86,4 +86,5 @@ Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_c
 - `atoms.topo.json` and `atoms-far.json` are one topology cut in two. The second file's arc numbers continue the first one's, and its areas fill in placeholders with `type: null`.
 - Years before 1 are written as 10000 minus the year, with a minus sign, so `-9520-00-00` is 480 BCE. Month and day `00` mean unknown.
 - The outlines are simplified and follow modern regions and today's shores. Land without an owner has no polity in the source, which does not mean it was empty.
+- Outlines in `peoples.json` are open rings to fill even-odd: some rings are holes, and others partly overlap. They run across bays and lakes. A few migrations jump from 180 W to 180 E.
 - Its parts have different terms: borders drafted from historical-basemaps are GPL-3.0, and shapes from Natural Earth are public domain. Both have their own source record.

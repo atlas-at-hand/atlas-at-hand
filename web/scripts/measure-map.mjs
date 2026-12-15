@@ -3,7 +3,7 @@
 //
 //   node scripts/measure-map.mjs [release] [CPU slowdown] [pixel ratio] [year]
 //
-// From 3000 BCE on (astronomical year -2999) it shows states, borders and inland water
+// From 3000 BCE on (astronomical year -2999) it shows states, peoples, borders and inland water
 // too, and measures frames while the date slider runs through four centuries.
 
 import { chromium } from '@playwright/test';
@@ -29,7 +29,7 @@ await page.addInitScript(() => {
   }).observe({ type: 'longtask', buffered: true });
 });
 const idle = () => page.waitForFunction(() => [...(window.atlasMaps ?? [])][0]?.canvas.dataset.idle === 'true');
-const layers = 'terrain,coastline,ice,inland_water,states';
+const layers = 'terrain,coastline,ice,inland_water,states,peoples';
 await page.goto(`${base}/?r=${release}&t=${year}&layers=${layers}`);
 await idle();
 await page.waitForTimeout(300);

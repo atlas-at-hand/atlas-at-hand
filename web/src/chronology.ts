@@ -2,6 +2,8 @@
 // pipeline/src/atlas/chronology.py implements the same rules, and
 // shared/chronology-cases.json tests both.
 
+import { numberFormat } from './numberFormat';
+
 export type Era = 'BCE' | 'CE';
 
 export interface EraYear {
@@ -43,6 +45,6 @@ export function formatYear(
 ): string {
   const { year, era } = toEra(astronomicalYear);
   // Group digits from five digits up: 2026 CE but 20,000 BCE.
-  const digits = new Intl.NumberFormat(locale, { useGrouping: year >= 10_000 }).format(year);
+  const digits = numberFormat(locale, { useGrouping: year >= 10_000 }).format(year);
   return `${digits} ${eraLabels[era]}`;
 }
