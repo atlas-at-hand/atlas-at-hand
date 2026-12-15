@@ -14,6 +14,7 @@ from atlas.importers import (
     glomap,
     ice6g_c,
     ice6g_c_1deg,
+    sahara_edge,
     sahara_hydrology,
     sea_ice_index,
     world_at_war,
@@ -30,6 +31,7 @@ DOWNLOADS = {
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
+    sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
 }
