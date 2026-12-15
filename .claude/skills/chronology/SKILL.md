@@ -49,4 +49,4 @@ Keep the original value and unit next to the converted year in every case. Recor
 
 ## Querying
 
-The API takes astronomical years. It also accepts BCE/CE strings, which it converts with the same function the display uses. A query for a date between snapshots returns the effective date of each layer. The `uncertainty-display` skill covers what to show for those in-between dates.
+Published data files key dates by astronomical year, and their documentation says so. There is no query service. The site converts BCE/CE input with the same function the display uses. A lookup for a date between snapshots returns the effective date of each layer. The `uncertainty-display` skill covers what to show for those in-between dates.

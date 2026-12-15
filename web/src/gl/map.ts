@@ -1,0 +1,510 @@
+// The globe and flat map: what to draw, the camera, input, and recovery when the
+// browser drops the graphics context. React stays outside; views/GlView.tsx wraps this.
+
+import type { Camera } from '../state/mapState';
+import { compile, Device, type Heights, loadImage, type Program } from './device';
+import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
+import {
+  BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
+  RELIEF_FRAGMENT, THICKNESS_FRAGMENT,
+} from './shaders';
+import { levelFor, Terrain, type TerrainIndex, TileStore } from './terrain';
+import {
+  basis, EARTH_RADIUS_M, focal, limitCamera, metresPerPixel, pan, type Place, type Projection, unproject, type View, zoom,
+} from './view';
+
+/** A layer at one date. URLs are complete. */
+export type GridLayer = { grid: string } & (
+  | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
+  | { kind: 'coast'; terrain: string; colour: string; floatingIsSea: boolean }
+  | { kind: 'extent'; grounded: string; floating: string }
+  | { kind: 'thickness'; ramp: ColourStop[] }
+);
+
+export interface Dot extends Place {
+  colour: string;
+  /** Diameter in CSS pixels. */
+  size: number;
+  edge: string;
+}
+
+export interface MapEvents {
+  onCamera: (camera: Camera) => void;
+  onPick: (place: Place) => void;
+  onError: (error: unknown) => void;
+}
+
+const FRAGMENTS = {
+  base: BASE_FRAGMENT,
+  relief: RELIEF_FRAGMENT,
+  coast: COAST_FRAGMENT,
+  extent: EXTENT_FRAGMENT,
+  thickness: THICKNESS_FRAGMENT,
+  mask: MASK_FRAGMENT,
+};
+type Pass = keyof typeof FRAGMENTS;
+
+/** Grids kept on the GPU, about 12 MB each for ICE-6G_C, so going back to a date is instant. */
+const GRIDS = 8;
+/** Pixel ratios above 2 cost time and show little. */
+const MAX_PIXEL_RATIO = 2;
+/** A press that moves less than this, in CSS pixels, is a click. */
+const CLICK_DISTANCE = 5;
+const COAST_WIDTH = 1.3;
+const KEYS: Record<string, [number, number]> = {
+  ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60],
+};
+const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
+
+/** Everything that lives on the GPU. It is built again after a lost context. */
+interface Gpu {
+  device: Device;
+  passes: Record<Pass, Program>;
+  points: Program;
+  dots: { array: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number };
+  store: TileStore | null;
+  terrains: Map<string, Promise<Terrain>>;
+  ready: Map<string, Terrain>;
+  grids: Map<string, Heights>;
+  gridRequests: Map<string, Promise<Heights>>;
+  ramps: Map<string, WebGLTexture>;
+}
+
+export class GlobeMap {
+  private readonly gl: WebGL2RenderingContext;
+  private gpu: Gpu | null = null;
+  private wanted: GridLayer[] = [];
+  /** The layers on screen. They lag the wanted ones until those have loaded. */
+  private shown: GridLayer[] = [];
+  private dots: Dot[] = [];
+  private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
+  private projection: Projection = 'globe';
+  private frame = 0;
+  /** Counts loads that are running, so tests can wait for the last one. */
+  private loading = 0;
+  private destroyed = false;
+  /** The tile readMask works on, which frames drawn meanwhile must keep. */
+  private pinned: string | null = null;
+  private readonly release = new AbortController();
+  private readonly resized: ResizeObserver;
+
+  constructor(
+    readonly canvas: HTMLCanvasElement,
+    /** Turns a path in a terrain index into a URL. */
+    private readonly url: (path: string) => string,
+    private readonly events: MapEvents,
+  ) {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+    if (!gl) throw new Error('This browser has no WebGL2.');
+    this.gl = gl;
+    this.resized = new ResizeObserver(() => this.redraw());
+    this.resized.observe(canvas);
+    this.listen();
+    void this.start();
+  }
+
+  destroy(): void {
+    this.destroyed = true;
+    this.release.abort();
+    this.resized.disconnect();
+    cancelAnimationFrame(this.frame);
+    // Browsers keep only a few contexts, and free a canvas's one late.
+    this.gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+
+  get view(): View {
+    return {
+      camera: this.camera,
+      projection: this.projection,
+      viewport: { width: this.canvas.clientWidth, height: this.canvas.clientHeight },
+    };
+  }
+
+  setCamera(camera: Camera): void {
+    this.camera = limitCamera(camera);
+    this.redraw();
+  }
+
+  setProjection(projection: Projection): void {
+    this.projection = projection;
+    this.redraw();
+  }
+
+  setDots(dots: Dot[]): void {
+    this.dots = dots;
+    if (this.gpu) this.fillDots(this.gpu);
+    this.redraw();
+  }
+
+  /** Show these layers, bottom first, once all that they need has loaded. Until then the old ones stay. */
+  setLayers(layers: GridLayer[]): void {
+    this.wanted = layers;
+    void this.load();
+  }
+
+  /**
+   * Land and surface class at the cell centres of one terrain tile, as two bytes
+   * per cell from the north-west, computed by the same shader code as the map.
+   */
+  async readMask(layer: GridLayer & { kind: 'coast' }, level: number, row: number, column: number): Promise<Uint8Array> {
+    const gpu = this.gpu!;
+    const { gl } = this;
+    const [terrain, grid] = [await this.terrain(gpu, layer.terrain), await this.grid(gpu, layer.grid)];
+    await terrain.finer;
+    const tile = terrain.tileUrl({ level, row, column });
+    this.pinned = tile;
+    gpu.store!.want([tile]);
+    while (!gpu.store!.has(tile)) {
+      if (!gpu.store!.busy) throw new Error(`${tile} did not load`);
+      gpu.store!.upload();
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    const size = terrain.index.tile;
+    const target = gl.createFramebuffer();
+    const buffer = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, buffer);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, size, size);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, buffer);
+    gl.viewport(0, 0, size, size);
+    gl.disable(gl.BLEND);
+    const mask = gpu.passes.mask;
+    gl.useProgram(mask.program);
+    this.bindTerrain(gpu, mask, terrain, grid, level);
+    const rows = terrain.index.rows * 2 ** level;
+    gl.uniform1i(mask.at('floatingIsSea'), layer.floatingIsSea ? 1 : 0);
+    gl.uniform2f(mask.at('origin'), column / (2 * rows), row / rows);
+    gl.uniform2f(mask.at('perCell'), 1 / (2 * rows * size), 1 / (rows * size));
+    gpu.device.fill();
+    const pixels = new Uint8Array(size * size * 4);
+    gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(target);
+    gl.deleteRenderbuffer(buffer);
+    const out = new Uint8Array(size * size * 2);
+    for (let i = 0; i < size * size; i++) out.set([pixels[i * 4]!, pixels[i * 4 + 1]!], i * 2);
+    this.pinned = null;
+    return out;
+  }
+
+  private async start(): Promise<void> {
+    const { gl } = this;
+    this.gpu = null;
+    this.shown = [];
+    try {
+      const device = await Device.create(gl);
+      const names = Object.keys(FRAGMENTS) as Pass[];
+      const [points, ...built] = await Promise.all([
+        compile(gl, POINT_VERTEX, POINT_FRAGMENT),
+        ...names.map((name) => compile(gl, FULL_VERTEX, FRAGMENTS[name])),
+      ]);
+      if (this.destroyed || gl.isContextLost()) return;
+      this.gpu = {
+        device,
+        passes: Object.fromEntries(names.map((name, i) => [name, built[i]!])) as Record<Pass, Program>,
+        points: points!,
+        dots: this.dotArray(),
+        store: null,
+        terrains: new Map(),
+        ready: new Map(),
+        grids: new Map(),
+        gridRequests: new Map(),
+        ramps: new Map(),
+      };
+      this.fillDots(this.gpu);
+      this.redraw();
+      await this.load();
+    } catch (error) {
+      if (!this.destroyed && !gl.isContextLost()) this.events.onError(error);
+    }
+  }
+
+  private async load(): Promise<void> {
+    const { gpu, wanted } = this;
+    if (!gpu) return;
+    this.loading++;
+    const results = await Promise.allSettled(
+      wanted.flatMap((layer) => [
+        this.grid(gpu, layer.grid),
+        ...('terrain' in layer ? [this.terrain(gpu, layer.terrain)] : []),
+      ]),
+    );
+    this.loading--;
+    // The date may have moved on, or the context may have gone, while this loaded.
+    if (this.wanted !== wanted || this.gpu !== gpu || this.destroyed) return;
+    const failure = results.find((r) => r.status === 'rejected');
+    if (failure) this.events.onError(failure.reason);
+    this.shown = wanted.filter((l) => gpu.grids.has(l.grid) && (!('terrain' in l) || gpu.ready.get(l.terrain)?.ready));
+    this.redraw();
+  }
+
+  private grid(gpu: Gpu, url: string): Promise<Heights> {
+    const known = gpu.grids.get(url);
+    if (known) {
+      // Map order is the order of use.
+      gpu.grids.delete(url);
+      gpu.grids.set(url, known);
+      return Promise.resolve(known);
+    }
+    let request = gpu.gridRequests.get(url);
+    if (!request) {
+      request = this.fetchGrid(gpu, url).finally(() => gpu.gridRequests.delete(url));
+      gpu.gridRequests.set(url, request);
+    }
+    return request;
+  }
+
+  private async fetchGrid(gpu: Gpu, url: string): Promise<Heights> {
+    const image = await loadImage(url);
+    const heights = await gpu.device.heights(image, false);
+    image.close();
+    gpu.grids.set(url, heights);
+    const used = new Set([...this.wanted, ...this.shown].map((l) => l.grid));
+    for (const [old, { texture }] of gpu.grids) {
+      if (gpu.grids.size <= GRIDS) break;
+      if (used.has(old) || old === url) continue;
+      this.gl.deleteTexture(texture);
+      gpu.grids.delete(old);
+    }
+    return heights;
+  }
+
+  private terrain(gpu: Gpu, url: string): Promise<Terrain> {
+    let known = gpu.terrains.get(url);
+    if (!known) {
+      known = this.fetchTerrain(gpu, url);
+      // Forget a failure, so a later date can try again.
+      known.catch(() => gpu.terrains.delete(url));
+      gpu.terrains.set(url, known);
+    }
+    return known;
+  }
+
+  private async fetchTerrain(gpu: Gpu, url: string): Promise<Terrain> {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
+    const index = (await response.json()) as TerrainIndex;
+    gpu.store ??= new TileStore(gpu.device, index.tile, index.border, () => this.redraw());
+    if (gpu.store.tile !== index.tile || gpu.store.border !== index.border) {
+      throw new Error('terrain sets must use tiles of one size');
+    }
+    const terrain = new Terrain(gpu.device, index, gpu.store, this.url);
+    await terrain.loadOverview(() => this.redraw());
+    this.loading++;
+    void terrain.finer.then(() => {
+      this.loading--;
+      this.redraw();
+    });
+    gpu.ready.set(url, terrain);
+    return terrain;
+  }
+
+  redraw(): void {
+    if (this.destroyed) return;
+    this.frame ||= requestAnimationFrame(() => {
+      this.frame = 0;
+      this.draw();
+    });
+  }
+
+  private draw(): void {
+    const { gl, gpu, canvas, shown } = this;
+    if (!gpu || gl.isContextLost()) return;
+    const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio);
+    const [width, height] = [Math.round(canvas.clientWidth * ratio), Math.round(canvas.clientHeight * ratio)];
+    if (width === 0 || height === 0) return;
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    const { view } = this;
+    const sets = [...new Set(shown.flatMap((l) => ('terrain' in l ? [gpu.ready.get(l.terrain)!] : [])))];
+    if (gpu.store) {
+      gpu.store.want([...new Set([...(this.pinned ? [this.pinned] : []), ...sets.flatMap((set) => set.needs(view))])]);
+      if (gpu.store.upload()) this.redraw();
+    }
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, width, height);
+    gl.clearColor(...BACKGROUND, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    this.usePlace(gpu.passes.base, ratio);
+    gpu.device.fill();
+    for (const layer of shown) this.drawLayer(gpu, layer, ratio);
+    if (gpu.dots.count > 0) {
+      this.usePlace(gpu.points, ratio);
+      gl.uniform1f(gpu.points.at('pixelRatio'), ratio);
+      gl.bindVertexArray(gpu.dots.array);
+      gl.drawArrays(gl.POINTS, 0, gpu.dots.count);
+    }
+
+    const idle = this.loading === 0 && !gpu.store?.busy && this.wanted.length === shown.length;
+    canvas.dataset.idle = String(idle);
+  }
+
+  private drawLayer(gpu: Gpu, layer: GridLayer, ratio: number): void {
+    const { gl } = this;
+    const { device } = gpu;
+    const pass = gpu.passes[layer.kind];
+    const grid = gpu.grids.get(layer.grid);
+    if (!grid) return;
+    this.usePlace(pass, ratio);
+    if ('terrain' in layer) this.bindTerrain(gpu, pass, gpu.ready.get(layer.terrain)!, grid);
+    switch (layer.kind) {
+      case 'relief':
+        device.bind('ramp', this.ramp(gpu, layer.ramp, reliefPixels));
+        break;
+      case 'coast':
+        gl.uniform3fv(pass.at('ink'), rgb(layer.colour));
+        gl.uniform1i(pass.at('floatingIsSea'), layer.floatingIsSea ? 1 : 0);
+        gl.uniform1f(pass.at('lineWidth'), COAST_WIDTH * ratio);
+        break;
+      case 'extent': {
+        device.bind('ice', grid.texture);
+        // Ice lies on the terrain shown beneath it, so it takes that terrain's shading.
+        const relief = this.shown.find((l) => l.kind === 'relief');
+        const below = relief && gpu.grids.get(relief.grid);
+        if (below) this.bindTerrain(gpu, pass, gpu.ready.get(relief.terrain)!, below);
+        gl.uniform1i(pass.at('shaded'), below ? 1 : 0);
+        gl.uniform3fv(pass.at('groundedIce'), rgb(layer.grounded));
+        gl.uniform3fv(pass.at('floatingIce'), rgb(layer.floating));
+        break;
+      }
+      case 'thickness':
+        device.bind('ice', grid.texture);
+        device.bind('ramp', this.ramp(gpu, layer.ramp, linearPixels));
+        gl.uniform1f(pass.at('rampEnd'), layer.ramp.at(-1)![0]);
+        break;
+    }
+    device.fill();
+  }
+
+  private bindTerrain(gpu: Gpu, pass: Program, terrain: Terrain, grid: Heights, finest?: number): void {
+    const { gl } = this;
+    terrain.bind(finest ?? levelFor(terrain.index, metresPerPixel(this.view)));
+    gpu.device.bind('grid', grid.texture);
+    gl.uniform1f(pass.at('tileCells'), terrain.index.tile);
+    gl.uniform1f(pass.at('tileBorder'), terrain.index.border);
+    gl.uniform1f(pass.at('tileRows'), terrain.index.rows);
+  }
+
+  /** Start a program and tell it which place each pixel shows. */
+  private usePlace(pass: Program, ratio: number): void {
+    const { gl, canvas, view } = this;
+    const { lon, lat, height } = view.camera;
+    gl.useProgram(pass.program);
+    gl.uniform1i(pass.at('flatMap'), view.projection === 'flat' ? 1 : 0);
+    gl.uniform2f(pass.at('viewport'), canvas.width, canvas.height);
+    gl.uniform1f(pass.at('focal'), focal(view.viewport) * ratio);
+    gl.uniform1f(pass.at('height'), height / EARTH_RADIUS_M);
+    gl.uniform2f(pass.at('centre'), (lon * Math.PI) / 180, (lat * Math.PI) / 180);
+    gl.uniformMatrix3fv(pass.at('axes'), false, basis(view.camera).flat());
+  }
+
+  private ramp(gpu: Gpu, stops: ColourStop[], pixels: (stops: ColourStop[]) => Uint8Array): WebGLTexture {
+    const key = JSON.stringify(stops);
+    let texture = gpu.ramps.get(key);
+    if (!texture) {
+      texture = gpu.device.ramp(pixels(stops));
+      gpu.ramps.set(key, texture);
+    }
+    return texture;
+  }
+
+  private dotArray(): Gpu['dots'] {
+    const { gl } = this;
+    const [array, buffer] = [gl.createVertexArray(), gl.createBuffer()];
+    gl.bindVertexArray(array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    let offset = 0;
+    for (const [index, size] of [2, 3, 1, 3].entries()) {
+      gl.enableVertexAttribArray(index);
+      gl.vertexAttribPointer(index, size, gl.FLOAT, false, 36, offset);
+      offset += size * 4;
+    }
+    gl.bindVertexArray(null);
+    return { array, buffer, count: 0 };
+  }
+
+  private fillDots(gpu: Gpu): void {
+    const { gl, dots } = this;
+    const numbers = dots.flatMap(({ lat, lon, colour, size, edge }) => [
+      (lon * Math.PI) / 180, (lat * Math.PI) / 180, ...rgb(colour), size, ...rgb(edge),
+    ]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.dots.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(numbers), gl.DYNAMIC_DRAW);
+    gpu.dots.count = dots.length;
+  }
+
+  private move(camera: Camera): void {
+    this.setCamera(camera);
+    this.events.onCamera(this.camera);
+  }
+
+  private listen(): void {
+    const { canvas } = this;
+    const { signal } = this.release;
+    const pointers = new Map<number, { x: number; y: number }>();
+    let travelled = 0;
+    const spot = (event: PointerEvent | WheelEvent) => {
+      const box = canvas.getBoundingClientRect();
+      return { x: event.clientX - box.left, y: event.clientY - box.top };
+    };
+    const pinch = () => {
+      const [a, b] = [...pointers.values()];
+      return a && b ? { spread: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null;
+    };
+    canvas.addEventListener('pointerdown', (event) => {
+      canvas.setPointerCapture(event.pointerId);
+      if (pointers.size === 0) travelled = 0;
+      // A second finger makes it a pinch, never a click.
+      else travelled = Infinity;
+      pointers.set(event.pointerId, spot(event));
+    }, { signal });
+    canvas.addEventListener('pointermove', (event) => {
+      const last = pointers.get(event.pointerId);
+      if (!last) return;
+      const [before, now] = [pinch(), spot(event)];
+      pointers.set(event.pointerId, now);
+      const after = pinch();
+      if (before && after) {
+        if (before.spread > 0 && after.spread > 0) this.move(zoom(this.view, before.spread / after.spread, after));
+        this.move(pan(this.view, after.x - before.x, after.y - before.y));
+        return;
+      }
+      travelled += Math.hypot(now.x - last.x, now.y - last.y);
+      if (travelled > CLICK_DISTANCE) this.move(pan(this.view, now.x - last.x, now.y - last.y));
+    }, { signal });
+    canvas.addEventListener('pointerup', (event) => {
+      if (!pointers.delete(event.pointerId) || pointers.size > 0 || travelled > CLICK_DISTANCE) return;
+      const { x, y } = spot(event);
+      const place = unproject(this.view, x, y);
+      if (place) this.events.onPick(place);
+    }, { signal });
+    canvas.addEventListener('pointercancel', (event) => pointers.delete(event.pointerId), { signal });
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      // Firefox counts lines, other browsers pixels.
+      const delta = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 20 : 1);
+      this.move(zoom(this.view, Math.exp(Math.min(200, Math.max(-200, delta)) * 0.0015), spot(event)));
+    }, { passive: false, signal });
+    canvas.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const step = KEYS[event.key];
+      if (step) this.move(pan(this.view, ...step));
+      else if (event.key === '+' || event.key === '=') this.move(zoom(this.view, 0.7));
+      else if (event.key === '-') this.move(zoom(this.view, 1 / 0.7));
+      else return;
+      event.preventDefault();
+    }, { signal });
+    canvas.addEventListener('webglcontextlost', (event) => {
+      // Without this the browser never restores the context.
+      event.preventDefault();
+      this.gpu = null;
+      canvas.dataset.idle = 'false';
+    }, { signal });
+    canvas.addEventListener('webglcontextrestored', () => void this.start(), { signal });
+  }
+}

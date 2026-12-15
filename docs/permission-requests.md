@@ -12,7 +12,7 @@ Subject: Permission to show ICE-6G_C (VM5a) in a free public atlas
 
 Dear Professor Peltier,
 
-I am building Atlas at hand, a free, public, open-source atlas of how Earth's physical geography changed from 20,000 BCE to today. The code is MIT-licensed, the atlas needs no account, and it carries no advertising. [Link to the project, once public.]
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. The code is licensed under GPL-3.0, the atlas needs no account, and it carries no advertising. [Link to the project, once public.]
 
 I would like to use ICE-6G_C (VM5a) as one of its global reconstructions. I use the PMIP4 10-arc-minute files and your 1-degree files (copies of your `I6_C.VM5a_1deg.*.nc.gz` files from the Internet Archive, because your site's TLS certificate fails verification). From them the atlas derives, for each time slice:
 
@@ -25,8 +25,8 @@ Every view credits ICE-6G_C and cites Argus et al. (2014) and Peltier, Argus and
 
 I could not find a licence for the data, so I would like to ask for written permission to:
 
-1. Show these derived products publicly on the atlas website, as map tiles and as values at clicked points.
-2. Let users download the derived rasters (Cloud Optimized GeoTIFF) and derived vector features (GeoJSON and GeoParquet), with attribution. If you agree, I would publish the derived products under CC BY 4.0. Please say if you prefer other terms.
+1. Show these derived products publicly on the atlas website, as maps and as values at clicked points. The browser draws the map itself, so the site would send it small data files for each time slice: the change in height since present on your grid, and the land and ice masks. A visitor could save those files.
+2. Let users download the derived rasters (Cloud Optimized GeoTIFF) and derived vector features (GeoJSON and GeoParquet), with attribution. If you agree, I would publish the derived products under CC BY-SA 4.0. Please say if you prefer other terms.
 3. Optionally, mirror your original files in the atlas's archive so the derivations can be reproduced. I will not do this unless you agree.
 
 Three technical questions, if you have time:
@@ -49,14 +49,14 @@ Subject: Permission to show GLAC-1D in a free public atlas
 
 Dear Dr Tarasov,
 
-I am building Atlas at hand, a free, public, open-source atlas of how Earth's physical geography changed from 20,000 BCE to today. The code is MIT-licensed, the atlas needs no account, and it carries no advertising. [Link to the project, once public.]
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. The code is licensed under GPL-3.0, the atlas needs no account, and it carries no advertising. [Link to the project, once public.]
 
 I would like to show GLAC-1D next to ICE-6G_C as an alternative global reconstruction, so that users can see where the two disagree. I use the PMIP4 distribution of GLAC-1D from the LSCE ShareBox. From it the atlas derives, for each time slice, coastlines and land-sea extent, grounded and floating ice extent, ice thickness, and terrain as GEBCO_2026 plus the model's change since present. Every view credits GLAC-1D and cites the papers PMIP4 lists for it, and labels the layers as a published reconstruction with unquantified uncertainty.
 
 I could not find a licence for the data, so I would like to ask for written permission to:
 
-1. Show these derived products publicly on the atlas website, as map tiles and as values at clicked points.
-2. Let users download the derived rasters (Cloud Optimized GeoTIFF) and derived vector features (GeoJSON and GeoParquet), with attribution. If you agree, I would publish the derived products under CC BY 4.0. Please say if you prefer other terms.
+1. Show these derived products publicly on the atlas website, as maps and as values at clicked points. The browser draws the map itself, so the site would send it small data files for each time slice: the change in height since present on your grid, and the land and ice masks. A visitor could save those files.
+2. Let users download the derived rasters (Cloud Optimized GeoTIFF) and derived vector features (GeoJSON and GeoParquet), with attribution. If you agree, I would publish the derived products under CC BY-SA 4.0. Please say if you prefer other terms.
 3. Optionally, mirror the original PMIP4 files in the atlas's archive so the derivations can be reproduced. I will not do this unless you agree.
 
 Some technical questions, if you have time:
@@ -80,7 +80,7 @@ Subject: Which licence applies to GAPSLIP V2.1?
 
 Dear Dr Gowan,
 
-I am building Atlas at hand, a free, public, open-source atlas of how Earth's physical geography changed from 20,000 BCE to today. [Link to the project, once public.] I would like to show GAPSLIP V2.1 records as dated sea-level observations and compare global ice-sheet reconstructions with them.
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. [Link to the project, once public.] I would like to show GAPSLIP V2.1 records as dated sea-level observations and compare global ice-sheet reconstructions with them.
 
 The licence statements disagree. `LICENSE.txt` in the V2.1 release (and on GitHub) is CC BY-SA 4.0, while the Zenodo record (10.5281/zenodo.10121689) lists CC BY 4.0. Which one applies to the data? If it is CC BY-SA, I would publish the points and anything derived from them under CC BY-SA 4.0, kept separate from the other layers.
 

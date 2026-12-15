@@ -1,6 +1,6 @@
 # Plan: own WebGL renderer, and World at War inside the atlas
 
-Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Which host to use waits on the step 1 measurements. Step 1 comes first.
+Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 and 2 are done, and D2 was confirmed on 2026-12-15. Step 3 is under way: the new renderer draws the app for releases that hold grids, and Cesium still draws the others.
 
 ## Goal
 
@@ -44,6 +44,8 @@ Answer (2026-12-14): widen the scope to all four of: states, wars and borders; p
 - **Recommendation:** own WebGL2, but only if step 1 passes. Decide after step 1, from its measurements.
 
 Answer (2026-12-14): own WebGL2 renderer, after the step 1 test. Cesium is replaced only if step 1 passes.
+
+Confirmed (2026-12-15): the owner ran the step 1 page on a phone, found that it works great and asked to go on. No frame times from the phone were recorded.
 
 ### D3. One web stack
 
@@ -106,9 +108,37 @@ It passes when:
 
 Also measure what the site would weigh in total: GEBCO terrain at 15 and 30 arc-seconds, and all ICE-6G_C and GLAC-1D slices in the shader's format. Record the measurements in this file under step 1. Then confirm decision D2 and choose the hosting.
 
+#### Results (2026-12-14)
+
+Step 3 has since replaced the test page and its textures. Each texture is a lossless WebP whose pixels hold numbers: the browser decodes it off the main thread, and the GPU turns it into half-float heights once. ICE-6G_C's Topo is relative to each slice's own sea level, so the change grid already includes sea level and needs no separate value.
+
+| Criterion | Result |
+| --- | --- |
+| 60 frames a second on a mid-range phone, no task over 50 ms | **Works great on the owner's phone** (2026-12-15, by eye, without recorded figures). On an Apple M1 at a phone's canvas size (824 × 1830), 60 fps with no late frame while turning and while textures loaded, also with the CPU slowed 6 times. No task over 50 ms at normal speed. At 6 times slower there was one, of 96 ms, at startup before the globe appears. The M1 still held a median of 60 fps at 16 times as many pixels. |
+| Date change within one frame | **Pass on the M1.** Always the next frame (median 17 ms) once the slice is on the GPU. |
+| Mask matches the pipeline | **Pass**, for 21, 12, 5 and 0 ka. No ice class differs. On the same 5 arc-minute grid, 0.005 to 0.022% of the globe differs, and every such cell is within the textures' rounding of sea level (at most 2.8 m). Against the pipeline's 2 arc-minute raster, 0.18 to 0.27% differs, along coasts finer than 5 arc-minutes. At most 43 cells a slice (of 58 million) lie out of reach of a coast. Those above 1 m lie mostly at steep ice margins, where the model's change varies within one cell. |
+| First load under 1.5 MB | **Fail as written, pass when loaded in levels.** 5 arc-minute terrain is 5.5 MB (7.0 MB as gzip), so with one slice (at most 0.33 MB) it is 5.8 MB. The page therefore draws the globe from 20 arc-minute terrain first, 0.42 MB, which makes 0.76 MB with a slice and the code, and then loads 10 arc-minutes (1.5 MB) and 5 arc-minutes. |
+
+What the site would weigh, in the same format:
+
+| Data | Size |
+| --- | --- |
+| GEBCO terrain at 30 arc-seconds, finest level only | 272 MB measured, about 390 MB with the coarser levels (estimated) |
+| GEBCO terrain at 15 arc-seconds, finest level only | 850 MB measured, about 1.2 GB with the coarser levels (estimated) |
+| ICE-6G_C, 48 slices | 11.4 MB |
+| GLAC-1D, 261 slices | 8.9 MB |
+| World at War | about 120 MB |
+
+These sizes store heights to 1 m within 200 m of sea level and more coarsely beyond (5 m at 1000 m, 20 m at 4000 m). Whole metres everywhere would take about twice as much.
+
+- **Hosting:** with 30 arc-second terrain the display data is about 0.53 GB, under the 1 GB limit of GitHub Pages. With 15 arc-seconds it is about 1.4 GB and needs Cloudflare R2, whose free allowance is 10 GB a month with no charge for downloads (both checked 2026-12-14).
+- **Inspector:** one 2 arc-minute terrain raster of exact values is 85 MB, so one per date, as today, would be about 26 GB for both reconstructions. Step 3 must publish the base once and a raster of the change per date (0.7 MB for 21 ka), and add them when a point is inspected.
+
 ### Step 2. Rewrite the spec
 
 Write the answers to D1, D3, D4 and D5 into `docs/spec.md` (sections 1, 2, 4 and 5), and D2 into section 5 "Frontend and delivery". Replace the live feature API, the k6 load testing and production PostGIS in section 5 with static files made at release. Add `LICENSE` (GPL-3.0) and a `NOTICE.md` with World at War's section 7 attribution terms, state CC BY-SA 4.0 for the owner's content, and change MIT to GPL-3.0 in `docs/permission-requests.md`. Update the project skills that restate spec rules, and `CLAUDE.md` if commands change.
+
+Done 2026-12-14. The spec also gained section 6 for licences.
 
 ### Step 3. Renderer core (only if D2 chose the own renderer)
 
@@ -123,6 +153,39 @@ Grow the step 1 page into the renderer the app uses, behind a URL switch, with C
 - Playwright tests that drive the renderer with real input. Compare the data sent to the GPU exactly, and compare rendered pixels only with a tolerance, because GPUs differ.
 
 Then remove Cesium, and stop the pipeline steps that pre-draw display tiles, keeping those the inspector or exports still need.
+
+#### Progress (2026-12-15)
+
+A release that holds grids is drawn by the new renderer, and any other by Cesium, so the switch is the release in the link (`?r=gl`). Every item in the list above is built.
+
+- **Projection:** each pixel works out which place it shows, so there is no mesh. The poles need no special case, and the flat map differs in that one step (`web/src/gl/shaders.ts`, and `view.ts` for the same on the CPU).
+- **Terrain:** four levels of tiles from 4 arc-minutes to 30 arc-seconds, shared by every date and both reconstructions. The bases for bedrock and for ICE-6G_C store only the tiles that differ (`pipeline/src/atlas/terrain_tiles.py`).
+- **Inspector:** reads the 2 arc-minute base once and adds the date's change from a raster on the model's own grid, instead of one terrain raster per date.
+
+Measured on the M1, with the real data:
+
+| Check | Result |
+| --- | --- |
+| Land and ice classes against the pipeline on its 2 arc-minute grid, both reconstructions at 21, 12, 5 and 0 ka (`atlas.gl_check`) | No ice class differs. 0.006 to 0.024% of the globe differs on land, and every such cell lies within rounding of sea level. |
+| Turning, zooming in while tiles load, and panning at 824 × 1830 pixels (`web/scripts/measure-map.mjs`) | 60 fps with no late frame and no task over 50 ms, also with the CPU slowed 6 times. Only while loading, at 6 times slower, were there four tasks of 59 to 118 ms. |
+| Date change | The next frame. |
+| First load | 2.4 MB in all. The globe appears after the first 0.42 MB of terrain. |
+
+| Data in the release | Size |
+| --- | --- |
+| Terrain tiles: ice surface, sub-ice and ICE-6G_C base | 398, 85 and 25 MB |
+| Terrain bases for the inspector | 94 MB |
+| ICE-6G_C, without bedrock and thickness | 37 MB |
+| GLAC-1D | 77 MB |
+| Total | 721 MB |
+
+With World at War's 120 MB that is about 0.85 GB, under the 1 GB limit of GitHub Pages but without much room.
+
+Still to do:
+
+1. Fetch the ICE-6G_C 1-degree files. The Internet Archive refused this network on 2026-12-15 (HTTP 429). Then run `--step bedrock-grids`, and `atlas derive gapslip-2.1 --release gl`, which needs the same files. The renderer's bedrock layer is tested only with made-up data until then.
+2. The owner tries `?r=gl` in the real app, on a phone too.
+3. Remove Cesium and the steps that draw tiles.
 
 ### Step 4. World at War's map in the renderer
 

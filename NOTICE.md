@@ -1,0 +1,57 @@
+# Notice
+
+Atlas at hand
+Copyright (C) 2026 Mats Larsson and contributors
+
+This repository holds three kinds of material, each under its own terms.
+
+## Code: GPL-3.0 or later, with additional terms
+
+The code is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version, with the additional terms below. It is distributed in the hope that
+it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See `LICENSE` for the
+GNU General Public License.
+
+### Additional terms (GPL version 3, section 7)
+
+These terms apply to the code Mats Larsson and the project's contributors
+added to this work. They do not apply to the material of others it includes,
+which keeps its own licences.
+
+1. **Attribution (section 7(b)).** Anyone who conveys this work, or a work
+   based on it or on any part of it, including by publishing it as a website
+   or an app, must keep this author attribution:
+
+   > Based on Atlas at hand by Mats Larsson,
+   > https://github.com/matsakelarsson/atlas-at-hand
+
+   It must be shown where the work's users see it without opening its source,
+   such as a footer, a credits screen or an About page, as part of the
+   Appropriate Legal Notices the work displays (section 0), and it must keep
+   the link. A printed or exported map, image or video made from the work
+   carries it in its caption or credits.
+
+2. **Changed versions (section 7(c)).** A changed version must say, next to
+   the attribution, that it has been changed, and must not present itself as
+   the original Atlas at hand or as made or endorsed by Mats Larsson.
+
+Under section 7, these terms go with every copy and every work based on this
+one; they may not be removed.
+
+## Content written for the atlas: CC BY-SA 4.0
+
+Text, labels, notes, hand-made records and the derived data products made for
+the atlas are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence, https://creativecommons.org/licenses/by-sa/4.0/, where
+the sources they are made from allow it. Credit them as "Atlas at hand by Mats
+Larsson", with a link to the repository, and say if you changed them.
+
+## Other people's data
+
+Data from other providers keeps its provider's terms, and a product derived
+from it follows them. `sources/` holds one record per source with its licence,
+its required citation and what may be redistributed. A source whose record
+shows no permission is not published, and neither is anything derived from it.

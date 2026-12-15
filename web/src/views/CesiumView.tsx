@@ -262,7 +262,7 @@ export function CesiumView({ mode, camera, overlays, onCameraChange, marker, onP
   }, [points]);
 
   return (
-    <div className="cesium-frame">
+    <div className="map-frame">
       <div ref={containerRef} className="cesium-view" data-testid={testId ?? 'cesium-view'} />
       {label && <div className="view-label">{label}</div>}
     </div>

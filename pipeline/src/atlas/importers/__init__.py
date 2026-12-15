@@ -12,3 +12,7 @@ DOWNLOADS = {
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
 }
+
+# Files fetched at the same time, where not the default. The Wayback Machine answers
+# several connections at once with 429.
+WORKERS = {ice6g_c_1deg.SOURCE_ID: 1}

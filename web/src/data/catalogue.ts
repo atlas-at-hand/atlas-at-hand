@@ -2,6 +2,7 @@
 // Keep these types in step with the Python models.
 
 import { useEffect, useState } from 'react';
+import type { GridLayer } from '../gl/map';
 import { LAYERS, type LayerId, type MapState, variantOf } from '../state/mapState';
 
 export type EvidenceClass = 'observation' | 'reconstruction' | 'derived_estimate';
@@ -11,20 +12,26 @@ export interface Snapshot {
   year: number;
   original_date: string;
   original_unit: string;
-  /** Paths relative to the release directory. A snapshot has one or the other. */
+  /** Paths relative to the release directory. A snapshot has one of image, tiles or grid. */
   image?: string | null;
   /** Tiles in Cesium's geographic tiling scheme, with {z}, {x} and {y} in the path. */
   tiles?: string | null;
+  /** Numbers for the WebGL renderer: height change or ice thickness, and surface classes. */
+  grid?: string | null;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
+  /** A raster of surface classes, for products that need it besides `values`. */
+  classes?: string | null;
 }
 
 export interface Values {
   quantity: 'elevation' | 'surface_class' | 'thickness';
   units?: string | null;
   classes: { value: number; label: string }[];
-  /** Raster of the modern base the anomaly method started from. */
-  base?: string | null;
+  /** Rasters of the modern base the anomaly method started from. The first with a value at a point holds. */
+  base?: string[];
+  /** True when the snapshots hold only the change since present, to be added to the base. */
+  change?: boolean;
 }
 
 export interface Product {
@@ -49,6 +56,12 @@ export interface Product {
   /** Deepest tile level, for tiled snapshots. */
   max_level?: number | null;
   values?: Values | null;
+  /** For snapshots with a grid: index of the modern terrain to add it to. */
+  terrain?: string | null;
+  /** Metres and colour. Two stops at 0 split sea from land. */
+  ramp?: [number, string][];
+  /** The model gives the top of ice shelves, so they count as sea whatever their height. */
+  floating_is_sea?: boolean;
   snapshots: Snapshot[];
 }
 
@@ -201,4 +214,35 @@ export function snapshotAsset(release: string, product: Product, snapshot: Snaps
   }
   if (snapshot.image) return { kind: 'image', url: dataUrl(release, snapshot.image) };
   return null;
+}
+
+/** True when the release holds grids for the WebGL renderer instead of drawn tiles. */
+export function hasGrids(catalogue: Catalogue | null): boolean {
+  return catalogue?.products.some((p) => p.snapshots.some((s) => s.grid)) ?? false;
+}
+
+/** Surface classes, as in pipeline/src/atlas/surface.py. */
+export const GROUNDED_ICE = 2;
+export const FLOATING_ICE = 3;
+
+/** What the WebGL renderer draws for the active layers, bottom first. */
+export function gridLayers(release: string, active: readonly ActiveLayer[]): GridLayer[] {
+  return active.flatMap(({ layer, product, snapshot }): GridLayer[] => {
+    if (!snapshot.grid) return [];
+    const grid = dataUrl(release, snapshot.grid);
+    const terrain = product.terrain ? dataUrl(release, product.terrain) : null;
+    if (layer === 'terrain' && terrain) return [{ kind: 'relief', grid, terrain, ramp: product.ramp ?? [] }];
+    if (layer === 'coastline' && terrain) {
+      const colour = product.legend[0]?.colour ?? '#000000';
+      return [{ kind: 'coast', grid, terrain, colour, floatingIsSea: product.floating_is_sea ?? false }];
+    }
+    if (layer !== 'ice') return [];
+    if (product.values?.quantity === 'thickness') return [{ kind: 'thickness', grid, ramp: product.ramp ?? [] }];
+    // The legend names the classes, so its colours are found by the classes' labels.
+    const colourOf = (value: number) => {
+      const label = product.values?.classes.find((c) => c.value === value)?.label;
+      return product.legend.find((entry) => entry.label === label)?.colour ?? '#ffffff';
+    };
+    return [{ kind: 'extent', grid, grounded: colourOf(GROUNDED_ICE), floating: colourOf(FLOATING_ICE) }];
+  });
 }

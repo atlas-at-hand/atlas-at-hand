@@ -33,16 +33,51 @@ export function pixelAt(
   return [((x % width) + width) % width, Math.min(height - 1, Math.max(0, y))];
 }
 
+/**
+ * The four cells whose centres surround a point, and their weights for bilinear
+ * interpolation. This matches regrid.bilinear_periodic in the pipeline: longitude
+ * wraps, and beyond the outermost row centres the outermost row holds.
+ */
+export function bilinearCells(
+  bbox: readonly [number, number, number, number],
+  width: number,
+  height: number,
+  lat: number,
+  lon: number,
+): { x: number; y: number; weight: number }[] {
+  const [west, south, east, north] = bbox;
+  const across = ((lon - west) / (east - west)) * width - 0.5;
+  const down = Math.min(height - 1, Math.max(0, ((north - lat) / (north - south)) * height - 0.5));
+  const [left, top] = [Math.floor(across), Math.min(height - 2, Math.floor(down))];
+  const [fx, fy] = [across - left, down - top];
+  const column = (x: number) => ((x % width) + width) % width;
+  return [
+    { x: column(left), y: top, weight: (1 - fx) * (1 - fy) },
+    { x: column(left + 1), y: top, weight: fx * (1 - fy) },
+    { x: column(left), y: top + 1, weight: (1 - fx) * fy },
+    { x: column(left + 1), y: top + 1, weight: fx * fy },
+  ];
+}
+
+const bounds = (image: GeoTIFFImage) => image.getBoundingBox() as [number, number, number, number];
+
 /** The value at a point, or null where the raster has no data. */
 export async function sampleAt(url: string, lat: number, lon: number): Promise<number | null> {
   const image = await openImage(url);
-  const [x, y] = pixelAt(
-    image.getBoundingBox() as [number, number, number, number],
-    image.getWidth(),
-    image.getHeight(),
-    lat,
-    lon,
+  return readCell(image, ...pixelAt(bounds(image), image.getWidth(), image.getHeight(), lat, lon));
+}
+
+/** The value interpolated between cell centres, or null where a cell that counts has no data. */
+export async function interpolateAt(url: string, lat: number, lon: number): Promise<number | null> {
+  const image = await openImage(url);
+  const cells = bilinearCells(bounds(image), image.getWidth(), image.getHeight(), lat, lon).filter((c) => c.weight > 0);
+  const values = await Promise.all(cells.map(({ x, y }) => readCell(image, x, y)));
+  return values.reduce<number | null>(
+    (sum, value, i) => (sum === null || value === null ? null : sum + value * cells[i]!.weight), 0,
   );
+}
+
+async function readCell(image: GeoTIFFImage, x: number, y: number): Promise<number | null> {
   const rasters = await image.readRasters({ window: [x, y, x + 1, y + 1], samples: [0] });
   const value = Number((rasters[0] as ArrayLike<number>)[0]);
   const nodata = image.getGDALNoData();

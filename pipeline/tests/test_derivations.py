@@ -19,7 +19,7 @@ def product(**overrides):
         source_id="x", evidence_class="reconstruction", method="m", spatial_resolution_m=1,
         uncertainty=Uncertainty(state="unknown"), epoch=1950, epoch_assumed=True, attribution="a",
         citation="c", publishable=False, rectangle=(-180, -90, 180, 90), legend=(),
-        values=Values(quantity="elevation", units="m", base="x/base.tif"),
+        values=Values(quantity="elevation", units="m", base=("x/base.tif",)),
         snapshots=(Snapshot(year=0, original_date="0", original_unit="ka BP", tiles="a/{z}/{x}/{y}.webp",
                             values="a.tif"),),
     )
@@ -192,3 +192,42 @@ def test_near_ice_counts_only_records_with_a_model_value():
     summary = summarise(series, features)
     assert summary.near_ice == 1
     assert summary.index_points == 1
+
+
+def test_bedrock_grids_hold_the_change_and_the_thickness_under_the_ice_mask(tmp_path, monkeypatch):
+    """Made-up 1-degree slices, since the real files come from a slow archive."""
+    import rasterio
+
+    from atlas.derivations import ice6g
+    from atlas.derivations.common import SHARED
+    from atlas.importers import ice6g_c
+
+    lat, lon = np.arange(180) - 89.5, np.arange(360) + 0.5
+    zeros = np.zeros((180, 360))
+    # A block of grounded ice, 1500 m thick, from 20 to 60°E and 50 to 70°N, on ground 300 m lower than at present.
+    block = np.zeros((180, 360), bool)
+    block[140:160, 20:60] = True
+    one = ice6g_c_1deg.Slice(lat, lon, np.where(block, 1300.0, 100.0), np.where(block, 1500.0, 0.0),
+                             zeros + 100, np.where(block, 100.0, 0.0))
+    fine_lat, fine_lon = -90 + (np.arange(1080) + 0.5) / 6, np.arange(2160) / 6
+    fine = np.repeat(np.repeat(block, 6, axis=0), 6, axis=1)
+    ten = ice6g_c.Slice(**{f: None for f in ice6g_c.Slice.__dataclass_fields__}
+                        | {"lat": fine_lat, "lon": fine_lon, "topo": fine * 1.0,
+                           "sftlf": np.full(fine.shape, 100), "sftgif": fine * 100})
+    monkeypatch.setattr(ice6g_c_1deg, "read_slice", lambda path: one)
+    monkeypatch.setattr(ice6g_c, "read_slice", lambda path: ten)
+    monkeypatch.setitem(SHARED, "data_dir", tmp_path)
+    monkeypatch.setitem(SHARED, "present_bedrock", zeros + 100)
+    ice6g._bedrock_grids("a" * 64, "b" * 64, "21", tmp_path, {"source_id": "x"})
+
+    def at(name, lat, lon):
+        with rasterio.open(tmp_path / "21ka" / name) as dataset:
+            value = next(dataset.sample([(lon, lat)]))[0]
+            return None if value == dataset.nodata else int(value)
+
+    assert at("bedrock-change.tif", 60.5, 40.5) == -300
+    assert at("bedrock-change.tif", 60.5, -40.5) == 0
+    assert at("ice-thickness.tif", 60.5, 40.5) == 1500
+    assert at("ice-thickness.tif", 60.5, -40.5) is None
+    for name, shape in (("bedrock.webp", (360, 180)), ("ice-thickness.webp", (2160, 1080))):
+        assert Image.open(tmp_path / "21ka" / name).size == shape

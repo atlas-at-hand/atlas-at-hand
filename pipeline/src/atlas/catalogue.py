@@ -37,13 +37,18 @@ class Snapshot(_Strict):
     # with {z}, {x} and {y} in the path and rows counted from the north.
     image: str | None = None
     tiles: str | None = None
+    # Numbers for the WebGL renderer as a lossless WebP (atlas.grids): the change in
+    # height since present or the ice thickness, and the surface class in blue.
+    grid: str | None = None
     # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
     values: str | None = None
+    # A raster of surface classes, for products that need it besides `values`.
+    classes: str | None = None
 
     @model_validator(mode="after")
     def _one_kind(self) -> Snapshot:
-        if (self.image is None) == (self.tiles is None):
-            raise ValueError("a snapshot has either an image or tiles")
+        if sum(asset is not None for asset in (self.image, self.tiles, self.grid)) != 1:
+            raise ValueError("a snapshot has either an image, tiles or a grid")
         if self.tiles is not None and not all(k in self.tiles for k in ("{z}", "{x}", "{y}")):
             raise ValueError("a tile path needs {z}, {x} and {y}")
         return self
@@ -66,9 +71,14 @@ class Values(_Strict):
     units: str | None = None
     # Labels for categorical rasters.
     classes: tuple[ValueClass, ...] = ()
-    # A raster of the modern base the anomaly method started from, so the
-    # inspector can split a value into base plus the reconstruction's change.
-    base: str | None = None
+    # Rasters of the modern base the anomaly method started from, so the inspector
+    # can split a value into base plus the reconstruction's change. The first one
+    # with a value at a point holds.
+    base: tuple[str, ...] = ()
+    # True when the snapshots hold only the change, on the model's own grid. The value
+    # is then the base plus the change, interpolated bilinearly between cell centres.
+    # For surface classes it is 1 (land) where that sum is above 0, and 0 (sea) elsewhere.
+    change: bool = False
 
 
 class Uncertainty(_Strict):
@@ -103,6 +113,12 @@ class Product(_Strict):
     # Deepest tile level, for tiled snapshots.
     max_level: int | None = None
     values: Values | None = None
+    # For snapshots with a grid: the modern terrain to add it to (atlas.terrain_tiles),
+    # the colour ramp as metres and colour (two stops at 0 split sea from land), and
+    # whether floating ice counts as sea, for models that give the top of the ice shelf.
+    terrain: str | None = None
+    ramp: tuple[tuple[float, str], ...] = ()
+    floating_is_sea: bool = False
     snapshots: tuple[Snapshot, ...]
 
     @model_validator(mode="after")

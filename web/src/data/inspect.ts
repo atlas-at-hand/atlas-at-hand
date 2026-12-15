@@ -1,8 +1,8 @@
 // Values at an inspected point for the layers on screen.
 
 import { useEffect, useState } from 'react';
-import { type ActiveLayer, dataUrl } from './catalogue';
-import { sampleAt } from './sample';
+import { type ActiveLayer, dataUrl, FLOATING_ICE } from './catalogue';
+import { interpolateAt, sampleAt } from './sample';
 
 export interface Reading {
   entry: ActiveLayer;
@@ -17,14 +17,33 @@ export async function readLayer(release: string, entry: ActiveLayer, lat: number
   const { product, snapshot } = entry;
   if (!snapshot.values) return null;
   try {
-    const [value, base] = await Promise.all([
-      sampleAt(dataUrl(release, snapshot.values), lat, lon),
-      product.values?.base ? sampleAt(dataUrl(release, product.values.base), lat, lon) : Promise.resolve(null),
+    const url = dataUrl(release, snapshot.values);
+    const bases = (product.values?.base ?? []).map((path) => dataUrl(release, path));
+    if (!product.values?.change) {
+      const [value, base] = await Promise.all([sampleAt(url, lat, lon), firstValue(bases, lat, lon)]);
+      return { entry, value, base, failed: false };
+    }
+    const [change, base, surface] = await Promise.all([
+      interpolateAt(url, lat, lon),
+      firstValue(bases, lat, lon),
+      snapshot.classes ? sampleAt(dataUrl(release, snapshot.classes), lat, lon) : null,
     ]);
-    return { entry, value, base, failed: false };
+    const height = change === null || base === null ? null : base + change;
+    if (product.values.quantity !== 'surface_class') return { entry, value: height, base, failed: false };
+    // Land or sea, with the rule the map draws the coastline by.
+    const floating = product.floating_is_sea && surface === FLOATING_ICE;
+    return { entry, value: height === null ? null : Number(height > 0 && !floating), base: null, failed: false };
   } catch {
     return { entry, value: null, base: null, failed: true };
   }
+}
+
+async function firstValue(urls: string[], lat: number, lon: number): Promise<number | null> {
+  for (const url of urls) {
+    const value = await sampleAt(url, lat, lon);
+    if (value !== null) return value;
+  }
+  return null;
 }
 
 /** Read every entry at the point. Readings arrive together once all have loaded. */

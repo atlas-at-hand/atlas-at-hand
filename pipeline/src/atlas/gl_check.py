@@ -1,0 +1,123 @@
+"""Compare the land mask and surface classes that the map's shader draws with the pipeline's.
+
+Run web/scripts/read-gl-masks.mjs first. `python -m atlas.gl_check` then computes
+each saved mask again on the same 2 arc-minute grid, from the source files in
+double precision. Only rounding in the textures may differ, so every differing
+cell must lie within the rounding error of sea level.
+"""
+
+from __future__ import annotations
+
+import gzip
+from collections.abc import Callable
+from pathlib import Path
+
+import numpy as np
+from scipy import ndimage
+
+from atlas import terrain
+from atlas.derivations import glac1d as glac1d_derivation
+from atlas.derivations import ice6g as ice6g_derivation
+from atlas.fetch import load_lock, raw_path
+from atlas.importers import glac1d, ice6g_c
+from atlas.paths import SOURCES_DIR, data_dir
+from atlas.regrid import cell_centres
+from atlas.surface import SurfaceClass, classify, to_north_up
+from atlas.terrain import upsample_nearest
+from atlas.terrain_tiles import ice6g_present_floating
+
+# Change since present on the 2 arc-minute grid, and north-up surface classes on the model's grid.
+Read = Callable[[float], tuple[np.ndarray, np.ndarray]]
+
+
+def rounding_bound(base: np.ndarray, delta: np.ndarray, model_cell: tuple[int, int]) -> np.ndarray:
+    """The most that rounding on the way to the screen can move a height, in metres.
+
+    The base is rounded to whole metres at 30 arc-seconds, to whole metres again
+    as a 2 arc-minute mean, and then to a companding step. The change is rounded
+    to a metre, and both are stored as half floats. GPUs interpolate the change
+    with weights of 8 bits, which matters only where it varies by hundreds of
+    metres within one model cell, as at steep ice margins. `model_cell` is that
+    cell's height and width in cells of this grid.
+    """
+    def half_float(z: np.ndarray) -> np.ndarray:
+        return np.exp2(np.floor(np.log2(np.maximum(np.abs(z), 1))) - 11)
+
+    step = 1 + np.maximum(np.abs(base) - 200, 0) / 200
+    reach, mode = tuple(2 * n + 1 for n in model_cell), ("nearest", "wrap")
+    spread = ndimage.maximum_filter(delta, reach, mode=mode) - ndimage.minimum_filter(delta, reach, mode=mode)
+    return 0.55 * step + 0.5 + 0.5 + 0.5 + half_float(base) + half_float(delta) + spread / 256
+
+
+def compare(base: np.ndarray, delta: np.ndarray, classes: np.ndarray, floating_is_sea: bool,
+            packed: np.ndarray) -> tuple[int, float, float, int, int]:
+    """Differing land cells, their share of the globe, their greatest height, how many rounding
+    does not explain, and differing classes."""
+    shown_land, shown_classes = packed >= 128, packed & 127
+    fine = upsample_nearest(classes, base.shape)
+    z = base + delta
+    land = z > 0
+    if floating_is_sea:
+        land &= fine != SurfaceClass.FLOATING_ICE
+    differs = land != shown_land
+    height = base.shape[0]
+    area = np.cos(np.radians(cell_centres(height, 90, -180 / height)))[:, None]
+    share = float((differs * area).sum() / (area.sum() * base.shape[1]))
+    worst = float(np.abs(z[differs]).max()) if differs.any() else 0.0
+    model_cell = (base.shape[0] // classes.shape[0], base.shape[1] // classes.shape[1])
+    unexplained = int((differs & (np.abs(z) > rounding_bound(base, delta, model_cell))).sum())
+    return int(differs.sum()), share, worst, unexplained, int((fine != shown_classes).sum())
+
+
+def ice6g_reader(root: Path, shape: tuple[int, int]) -> Read:
+    files = {ice6g_c.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice6g_c.SOURCE_ID).files}
+    present = ice6g_c.read_slice(raw_path(root, files[0].sha256))
+
+    def read(age: float) -> tuple[np.ndarray, np.ndarray]:
+        data = ice6g_c.read_slice(raw_path(root, files[age].sha256))
+        delta = terrain.interpolate_to_grid(
+            data.topo - present.topo, data.lat, terrain.west_edges_to_centres(data.lon), shape)
+        return delta, to_north_up(classify(data.sftlf, data.sftgif), data.lat, data.lon)[0]
+
+    return read
+
+
+def glac1d_reader(root: Path, shape: tuple[int, int]) -> Read:
+    path = raw_path(root, load_lock(SOURCES_DIR, glac1d.SOURCE_ID).get(glac1d.TOPO_FILE).sha256)
+    index = {age: i for i, age in enumerate(glac1d.ages(path))}
+    present = glac1d.read_slice(path, index[0])
+
+    def read(age: float) -> tuple[np.ndarray, np.ndarray]:
+        data = glac1d.read_slice(path, index[age])
+        delta = terrain.interpolate_to_grid(data.hdc - present.hdc, data.lat, data.lon, shape)
+        return delta, glac1d_derivation.north_up(glac1d_derivation.classify(data), data)[0]
+
+    return read
+
+
+def main() -> None:
+    root = data_dir()
+    bases = terrain.gebco_bases(load_lock(SOURCES_DIR, terrain.GEBCO_SOURCE_ID), root)
+    surface, sub_ice = bases["surface"][0], bases["sub_ice"][0]
+    passed = True
+    masks = sorted((root / "derived" / "gl-masks").glob("*/*ka.gz"))
+    if not masks:
+        raise SystemExit("no masks: run web/scripts/read-gl-masks.mjs first")
+    for model in sorted({path.parent.name for path in masks}):
+        if model == ice6g_derivation.RECONSTRUCTION_ID:
+            floating = upsample_nearest(ice6g_present_floating(root), surface.shape)
+            base, read, floating_is_sea = np.where(floating, sub_ice, surface), ice6g_reader(root, surface.shape), False
+        else:
+            base, read, floating_is_sea = surface, glac1d_reader(root, surface.shape), True
+        for path in (p for p in masks if p.parent.name == model):
+            packed = np.frombuffer(gzip.decompress(path.read_bytes()), np.uint8).reshape(surface.shape)
+            delta, classes = read(float(path.name.removesuffix("ka.gz")))
+            cells, share, worst, unexplained, wrong = compare(base, delta, classes, floating_is_sea, packed)
+            print(f"{model} {path.name.removesuffix('.gz')}: {cells:,} land cells differ ({share:.4%} of the globe), "
+                  f"at most {worst:.1f} m from sea level, {unexplained} beyond rounding; {wrong} classes differ")
+            passed &= unexplained == 0 and wrong == 0
+    raise SystemExit(0 if passed else 1)
+
+
+if __name__ == "__main__":
+    main()

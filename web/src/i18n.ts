@@ -6,7 +6,7 @@ import type { Agreement, ObservationType } from './data/observations';
 import type { LayerId, Variant, ViewMode } from './state/mapState';
 
 const en = {
-  appTitle: 'Geographic History Atlas',
+  appTitle: 'Atlas at hand',
   search: 'Search',
   searchPlaceholder: 'Coordinates, such as 59.33N 18.07E',
   searchInvalid: 'Enter latitude and longitude. Feature name search is not available yet.',
@@ -14,6 +14,8 @@ const en = {
   dateInvalid: 'Enter a year with BCE or CE, such as 12000 BCE.',
   layers: 'Layers',
   view: 'View',
+  mapLabel: 'Map. Drag or use the arrow keys to move, and plus and minus to zoom. Click to inspect a point.',
+  mapError: 'Part of the map could not be drawn: {reason}',
   noData: 'No data loaded for this layer yet.',
   noLayers: 'No layers selected.',
   catalogueMissing: 'No data has been built for release {release}.',
