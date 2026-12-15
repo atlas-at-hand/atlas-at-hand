@@ -51,3 +51,32 @@ jobs:
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
+
+  # World at War's own checks and tests, and the atlas's map of every year against its code.
+  world-at-war:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci --ignore-scripts
+        working-directory: world-at-war
+      - run: npm run build -- --strict
+        working-directory: world-at-war
+      - run: npm test
+        working-directory: world-at-war
+      - run: uv sync --locked
+        working-directory: pipeline
+      - run: uv run atlas derive world-at-war
+        working-directory: pipeline
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: pnpm test worldAtWar
+        working-directory: web
+        env:
+          ATLAS_RELEASE_DIR: ../data/web/dev

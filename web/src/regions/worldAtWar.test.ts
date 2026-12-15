@@ -1,0 +1,97 @@
+// The atlas's map of states and peoples against World at War's own code, in every year.
+//
+// It needs World at War's build and a release derived from it:
+//   uv run atlas derive world-at-war        (in pipeline/)
+//   ATLAS_RELEASE_DIR=../data/web/dev pnpm test worldAtWar
+
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { type People, Peoples } from './peoples';
+import { type ChangeFile, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
+import type { RegionFile } from './topology';
+
+const SOURCE = resolve(import.meta.dirname, '../../../world-at-war');
+const read = <T>(...path: string[]) => JSON.parse(readFileSync(resolve(...path), 'utf8')) as T;
+/* eslint-disable @typescript-eslint/no-explicit-any -- World at War's modules have no types. */
+const module = (name: string): Promise<any> => import(/* @vite-ignore */ `${SOURCE}/site/${name}`);
+
+const [FIRST, LAST] = [-2999, 2026];
+const YEARS = Array.from({ length: LAST - FIRST + 1 }, (_, i) => FIRST + i);
+
+it('counts years before 1 as World at War does', async () => {
+  const { yearNumber, yearAt } = await module('dates.js');
+  const { era } = read<{ era: { astronomical: number; year: number; era: string }[] }>(SOURCE, '../shared/chronology-cases.json');
+  for (const { astronomical, year, era: name } of era) {
+    const written = name === 'BCE' ? -year : year;
+    expect([yearNumber(written), yearAt(astronomical)]).toEqual([astronomical, written]);
+  }
+});
+
+const release = process.env.ATLAS_RELEASE_DIR;
+
+describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
+  if (!release) return;
+  const built = <T>(name: string) => read<T>(SOURCE, 'dist/data', name);
+  const index = read<RegionIndex>(release, 'world-at-war/index.json');
+  const regions = read<RegionFile>(release, index.regions);
+  const peoples = new Peoples(read<People[]>(release, index.peoples));
+  const timeline = new Timeline(index, async (path) => read<ChangeFile>(release, path));
+
+  const [{ mapAt, polityName: nameAt }, { BorderTimeline }, { capOf, vecRings }, { endOfKey, keyOfYear, yearAt }] =
+    await Promise.all(['map-at-date.js', 'border-timeline.js', 'globe.js', 'dates.js'].map(module));
+  const [B, labels, P] = [built<any>('borders.json'), built<any>('labels.json'), built<any>('peoples.json')];
+  const borders = BorderTimeline.fromBuckets({
+    polities: B.polities, atoms: regions.atoms.length, keys: B.keys, buckets: B.buckets.borders,
+    load: async (bucket: string) => built(`borders/${bucket}.json`),
+  });
+  const data = {
+    borders, polities: B.polities, capitalTimeline: [], labels: [], lines: P.lines, water: labels.water, marshes: labels.marshes,
+    peoples: P.peoples.map((p: any) => ({ ...p, ranges: p.ranges.map((r: any) => ({ ...r, cap: capOf(vecRings(r.rings)) })) })),
+  };
+  /** World at War's map at the end of a year. */
+  const theirs = async (year: number) => {
+    const key = endOfKey(keyOfYear(yearAt(year)));
+    await borders.ready(key);
+    return { key, map: mapAt(data, { key }) };
+  };
+  /** The years in which the two differ. */
+  const differing = async (same: (year: number, key: string, map: any) => boolean | Promise<boolean>) => {
+    const years: number[] = [];
+    for (const year of YEARS) {
+      const { key, map } = await theirs(year);
+      if (!(await same(year, key, map))) years.push(year);
+    }
+    return years;
+  };
+  const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+  it('gives every area the same owner, with the same name', { timeout: 120_000 }, async () => {
+    expect(await differing(async (year, key, map) => {
+      const owners = (await timeline.owners(year))!;
+      return owners.length === map.owners.length && owners.every((owner, atom) => owner === map.owners[atom])
+        && [...new Set(owners)].every((n) => n < 0 || polityName(index.polities[n]!, year) === nameAt(B.polities[n], key));
+    })).toEqual([]);
+  });
+
+  it('shows the same dated water, marshes and treaty lines', { timeout: 120_000 }, async () => {
+    const dated = labels.water.length;
+    expect(await differing((year, _key, map) =>
+      equal(index.water.slice(0, dated).map((periods) => shows(year, periods)), map.water)
+      && equal(regions.marshes.filter(({ w }) => shows(year, index.water[w]!)).map(({ kind, rings }) => [kind, rings]),
+        map.marshes.map((m: any) => [m.kind, m.rings]))
+      && equal(index.treaty_lines.filter(({ periods }) => periods.some((p) => inPeriod(year, p))).map(({ name }) => name),
+        map.lines.map((line: any) => line.name)))).toEqual([]);
+  });
+
+  it('shows the same peoples and migrations', { timeout: 120_000 }, async () => {
+    // Two peoples of almost the same size may come in either order.
+    const names = (list: { name: string; shape: unknown }[]) => list.map(({ name, shape }) => name + JSON.stringify(shape)).sort();
+    expect(await differing((year, _key, map) => {
+      const { marks, moves } = peoples.at(year);
+      return equal(names(marks.map(({ people, range }) => ({ name: people.name, shape: range.rings }))),
+        names(map.peoples.map(({ p, r }: any) => ({ name: p.name, shape: r.rings }))))
+        && equal(moves.map(({ people, path }) => [people.name, path]), map.moves.map(({ p, m }: any) => [p.name, m.path]));
+    })).toEqual([]);
+  });
+});

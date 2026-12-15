@@ -14,7 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("sources", help="validate sources/*.yaml and list publication blockers")
     fetch = commands.add_parser("fetch", help="download and verify a source's files")
     fetch.add_argument("source_id")
-    derive = commands.add_parser("derive", help="build atlas products from a fetched source")
+    derive = commands.add_parser("derive", help="build atlas products from a source")
     derive.add_argument("source_id")
     derive.add_argument("--release", default="dev")
     derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
@@ -78,15 +78,12 @@ def _fetch(source_id: str) -> int:
 def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
     from atlas.derive import DERIVATIONS
     from atlas.fetch import load_lock
+    from atlas.importers import IN_REPOSITORY
     from atlas.paths import SOURCES_DIR, data_dir
     from atlas.sources import get_source
 
     if source_id not in DERIVATIONS:
         print(f"no derivation defined for {source_id}", file=sys.stderr)
-        return 2
-    lock = load_lock(SOURCES_DIR, source_id)
-    if lock is None:
-        print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
         return 2
     available = DERIVATIONS[source_id]
     unknown = sorted(set(steps or ()) - set(available))
@@ -94,10 +91,14 @@ def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
         print(f"unknown step {', '.join(unknown)}; {source_id} has {', '.join(available)}", file=sys.stderr)
         return 2
     record = get_source(source_id)
+    files = IN_REPOSITORY[source_id]() if source_id in IN_REPOSITORY else load_lock(SOURCES_DIR, source_id)
+    if files is None:
+        print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
+        return 2
     for name, step in available.items():
         if steps and name not in steps:
             continue
-        products = step(record, lock, data_dir(), release)
+        products = step(record, files, data_dir(), release)
         print(f"{name}: wrote {', '.join(p.id for p in products)} to the {release} catalogue")
     return 0
 

@@ -49,6 +49,17 @@ International licence, https://creativecommons.org/licenses/by-sa/4.0/, where
 the sources they are made from allow it. Credit them as "Atlas at hand by Mats
 Larsson", with a link to the repository, and say if you changed them.
 
+## World at War: `world-at-war/`
+
+That folder is the project World at War by Mats Larsson and contributors, with
+its own `LICENSE` and `NOTICE.md`: GPL-3.0 or later, with the attribution "Based
+on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war".
+Those terms go with the folder and with everything built from it.
+
+The content Mats Larsson wrote there is also available under CC BY-SA 4.0, where
+its sources allow it. Its borders (`world-at-war/content/borders/`) are drafted
+from historical-basemaps and stay under GPL-3.0.
+
 ## Other people's data
 
 Data from other providers keeps its provider's terms, and a product derived

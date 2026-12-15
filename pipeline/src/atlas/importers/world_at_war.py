@@ -1,29 +1,24 @@
-"""World at War's built map data: who held which land on any date since 3000 BCE.
+"""World at War's map data, built from world-at-war/ in this repository.
 
-The files are the ones its site loads. atoms.topo.json and atoms-far.json are one
-TopoJSON topology cut in two: the second file's arcs follow the first one's, and
-its shapes fill in the placeholders. Border changes come in files by date.
-The atlas takes over World at War's content and build in step 5 of
-docs/plan-webgl-and-world-at-war.md, and this module goes then.
+Its build checks content/ and writes the files its own site loads, which are read here.
+atoms.topo.json and atoms-far.json are one TopoJSON topology cut in two: the second
+file's arcs follow the first one's, and its shapes fill in the placeholders. Border
+changes come in files by date, which borders.json lists.
 """
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
+from pathlib import Path
 
 from atlas.chronology import Era, from_era
-from atlas.fetch import Download
+from atlas.paths import REPO
 
-SOURCE_ID = "world-at-war-2026-12-14"
-SITE = "https://matsakelarsson.github.io/world-at-war/data/"
+SOURCE_ID = "world-at-war"
+FOLDER = REPO / "world-at-war"
 
-# The start of each border file, as B.buckets.borders in borders.json lists them.
-BUCKETS = (
-    *(f"-{start}" for start in (7000, 7100, 7300, 7500, *range(7600, 10000, 100))),
-    "0000", "0100", "0200", "0300", "0400", "0500", "0600", "0641", "0698", "0700", "0800", "0900",
-    "1000", "1100", "1200", "1243", "1300", "1400", "1500", "1540", "1600", "1649", "1700", "1756",
-    "1800", "1822", "1855", "1885", "1900", "1918", "1939", "1949", "1994", "2000",
-)
 NEAR, FAR = "atoms.topo.json", "atoms-far.json"
 BORDERS, LABELS, PEOPLES = "borders.json", "labels.json", "peoples.json"
 
@@ -32,10 +27,15 @@ def bucket_file(bucket: str) -> str:
     return f"borders/{bucket}.json"
 
 
-DOWNLOADS = [
-    Download(name, SITE + name, None)
-    for name in (NEAR, FAR, BORDERS, LABELS, PEOPLES, *(bucket_file(bucket) for bucket in BUCKETS))
-]
+def build() -> Path:
+    """Run World at War's checks and build, and return the folder with its data files."""
+    if not (FOLDER / "node_modules").exists():
+        raise FileNotFoundError("run `npm ci --ignore-scripts` in world-at-war/ first")
+    # Content that fails a check stops here. $WAW_CONTENT would point the build at other content.
+    env = {name: value for name, value in os.environ.items() if name != "WAW_CONTENT"}
+    subprocess.run(["node", "tools/build.mjs"], cwd=FOLDER, env=env, check=True)
+    return FOLDER / "dist" / "data"
+
 
 _KEY = re.compile(r"^(-?)(\d{4})-(\d{2})-(\d{2})$")
 
