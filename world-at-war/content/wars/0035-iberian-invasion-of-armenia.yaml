@@ -1,0 +1,106 @@
+id: iberian-invasion-of-armenia
+name: Iberian invasion of Armenia
+start: "35"
+end: "36"
+tier: B
+summary: "The war in which Pharasmanes I of Caucasian Iberia, at the urging of the emperor Tiberius, conquered Armenia from the Parthians and made his brother Mithridates its king. In 35 CE Tiberius set out to weaken the Parthian king Artabanus II, who had placed his son Arsaces on the Armenian throne. Pharasmanes had Arsaces poisoned by his servants, took the capital, Artaxata, and with Albanian and Sarmatian allies defeated the army that Artabanus sent under his son Orodes; in the battle, Tacitus says, Pharasmanes wounded Orodes, and the rumour of his death broke the Parthians. When Artabanus came himself, the governor of Syria, Lucius Vitellius, threatened to invade Mesopotamia, and he withdrew. In 36 Rome’s candidate Tiridates III was crowned at Ctesiphon, but Artabanus soon drove him out. Mithridates kept Armenia as a Roman client for a few years."
+countries: [ge, am, az, iq, tr]
+sides:
+  - id: ibe
+    name: Iberia and Albania
+    polities: [georgia, caucasian-albania]
+    ink: purple
+    moves: Iberian moves
+    success: Iberian success
+  - id: rom
+    name: Roman Empire
+    polities: [roman-empire]
+    ink: red
+    moves: Roman moves
+    success: Roman success
+  - id: par
+    name: Parthian Empire
+    polities: [parthian-empire]
+    ink: green
+    moves: Parthian moves
+    success: Parthian success
+notes:
+  - The war is known almost only from Tacitus (Annals 6.31–37 and 6.41–44) and a few lines in Cassius Dio and Josephus. The site of the battle between Pharasmanes and Orodes is not known. Tacitus’s Artabanus is counted as Artabanus II in recent works and Artabanus III in older ones.
+sources:
+  - title: Iberian invasion of Armenia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Iberian_invasion_of_Armenia
+  - title: Pharasmanes I (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Pharasmanes_I
+  - title: Mithridates of Armenia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mithridates_of_Armenia
+  - title: "Tacitus, Annals, book 6, chapters 31–37"
+  - title: "Donald Rayfield, Edge of Empires: A History of Georgia (Reaktion, 2012)"
+  - title: Tacitus, Annals, book 6, chapters 28–51 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/6B*.html
+  - title: Flavius Josephus, Antiquities of the Jews, book 18, tr. William Whiston (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/2848
+  - title: Suetonius, Life of Caligula (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Caligula*.html
+  - title: Suetonius, Life of Vitellius (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Vitellius*.html
+steps:
+  - title: Artaxata and the defeat of Orodes
+    date: 35–36 CE
+    when: "35"
+    borders: "35"
+    countries: [ge, am, iq]
+    body:
+      - In 35 CE a group of Parthian nobles asked Tiberius for a king of the old Arsacid line to replace Artabanus II, who had put his son Arsaces on the throne of Armenia. Tiberius sent them a prince, Tiridates, and persuaded Pharasmanes of Iberia to win Armenia for his brother Mithridates. Arsaces was poisoned by his servants, bribed by Pharasmanes, and the Iberians took Artaxata.
+      - Artabanus sent another son, Orodes, with an army. Pharasmanes held the passes of the Caucasus, so that the Sarmatian horsemen hired by both sides could come only to him, and called in the Albanians. In a hard-fought battle he struck Orodes on the helmet, the Parthians thought their prince dead and fled. When Artabanus came with his whole force, Vitellius, governor of Syria, gathered his legions on the Euphrates as if to invade, and Artabanus withdrew. Mithridates was crowned king of Armenia, and in 36 Tiridates was crowned at Ctesiphon, though Artabanus came back from the east and drove him out within months.
+    facts:
+      - [Artaxata taken, "35 CE"]
+      - [Parthian commander, "Orodes, son of Artabanus II"]
+      - [New king of Armenia, "Mithridates, brother of Pharasmanes I"]
+    markers:
+      - kind: capital
+        side: ibe
+        name: Mtskheta
+        date: 35 CE
+        text: The royal city of Iberia.
+        lonlat: [44.72, 41.84]
+      - kind: taken
+        side: ibe
+        name: Artaxata
+        date: 35 CE
+        text: The Armenian capital, taken by the Iberians after Arsaces was poisoned.
+        lonlat: [44.55, 39.88]
+      - kind: event
+        side: ibe
+        name: Darial pass
+        date: 35 CE
+        text: Pharasmanes held the passes of the Caucasus, through which his Sarmatian allies came.
+        lonlat: [44.63, 42.74]
+      - kind: event
+        side: rom
+        name: Zeugma
+        date: 35–36 CE
+        text: Vitellius gathered the legions of Syria on the Euphrates and threatened to invade Mesopotamia.
+        lonlat: [37.88, 37.06]
+      - kind: event
+        side: rom
+        name: Ctesiphon
+        date: 36 CE
+        text: Tiridates III, Rome’s candidate, was crowned here, but Artabanus soon drove him out.
+        lonlat: [44.58, 33.09]
+    arrows:
+      - side: ibe
+        label: Pharasmanes
+        via: [[44.72, 41.8], [44.6, 41.1], [44.55, 40.4], [44.55, 39.95]]
+outcome:
+  title: Armenia taken from the Parthians
+  date: 35–37 CE
+  body:
+    - "Armenia stayed with the victors, but Rome’s larger aim, a king of its choosing in Parthia, failed when Artabanus won back his throne. He then came to terms. He and Vitellius met with their guards on the middle of a bridge laid over the Euphrates and agreed on peace, and Artabanus sent his son Darius as a hostage, with many presents (Josephus); Suetonius says he crossed the river and did homage to the Roman eagles and standards and to the statues of the Caesars. Josephus sets the meeting under Tiberius, Suetonius under Caligula."
+    - "Iberia gained most: the brother of Pharasmanes held Armenia as its king, a client of Rome, and Iberian influence in the Caucasus grew, for a time. The Parthians lost Armenia and the son Artabanus had made its king; Josephus, unlike Tacitus, says that Orodes too fell, “together with many ten thousands of his army”. Rome won a client king without fighting, at the cost of the money Vitellius paid, Josephus says, to the kings of Iberia and Albania."
+    - "Mithridates did not keep Armenia long. Caligula had him arrested about 37, Claudius restored him in 42, and in 51 Rhadamistus, the son of Pharasmanes, killed him and took the throne."
+  facts:
+    - [Result, "Iberian victory, with Roman backing; Armenia taken from the Parthians"]
+    - [Parthian Empire lost, "Armenia, to Mithridates of Iberia, a client of Rome"]
+    - [Killed, "Not counted; Josephus says the Parthians lost “many ten thousands”"]
+    - [Hostage, "Darius, son of Artabanus, given to Rome (Josephus)"]
+    - [Peace, "Artabanus and Vitellius, on a bridge over the Euphrates, under Tiberius (Josephus) or Caligula (Suetonius)"]

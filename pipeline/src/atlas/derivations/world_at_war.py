@@ -22,7 +22,6 @@ from pathlib import Path
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.colour import line_ink, mark_colour
-from atlas.fetch import SourceLock, raw_path
 from atlas.importers import world_at_war as source
 from atlas.sources import SourceRecord, get_source, publication_blockers
 
@@ -122,15 +121,15 @@ def topology(near: dict, far: dict) -> dict:
     }
 
 
-def states(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[VectorSet]:
+def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> list[VectorSet]:
+    """`built` is the folder World at War's build wrote its data files to."""
+
     def read(name: str):
-        return json.loads(raw_path(data_dir, lock.get(name).sha256).read_text())
+        return json.loads((built / name).read_text())
 
     release_root = data_dir / "web" / release
     folder = release_root / record.id
     borders, labels = read(source.BORDERS), read(source.LABELS)
-    if tuple(borders["buckets"]["borders"]) != source.BUCKETS:
-        raise ValueError("borders.json lists other border files than atlas.importers.world_at_war.BUCKETS")
     peoples = read(source.PEOPLES)
     regions = topology(read(source.NEAR), read(source.FAR))
     # Marshes have periods like the dated lakes, and come after them.
@@ -143,7 +142,7 @@ def states(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
         raise ValueError("border changes are not in date order")
 
     changes = {}
-    for bucket in source.BUCKETS:
+    for bucket in borders["buckets"]["borders"]:
         chunk = read(source.bucket_file(bucket))
         if len(chunk["base"]) != len(regions["atoms"]):
             raise ValueError(f"{bucket}: {len(chunk['base'])} owners for {len(regions['atoms'])} areas")

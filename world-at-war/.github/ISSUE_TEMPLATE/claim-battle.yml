@@ -1,0 +1,44 @@
+name: Claim a battle
+description: Build a battle's own site, minute by minute, like the Battle of Lützen
+title: "Claim: "
+labels: [battle-claim]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every battle, sea battle and siege on the map can have a site of its own, told minute by minute, such as [the Battle of Lützen](https://matsakelarsson.github.io/waw-battle-lutzen-1632/). Claim one here. Once the claim is accepted, the battle gets a repository on World at War's account, `waw-battle-<id>`, and you get write access to it. You then build the battle there through pull requests, which are checked and reviewed before they go live. With Claude Code, the [World at War plugin](https://github.com/matsakelarsson/waw-claude-plugin) helps you find a battle, claim it and build it.
+  - type: input
+    id: battle
+    attributes:
+      label: Battle id
+      description: From the [battle list](https://matsakelarsson.github.io/world-at-war/data/battle-list.json). It is the place and the year, such as `lutzen-1632`, `marathon-490bce` or `siege-of-malmo-1677`. Leave it empty if you are not sure; the link below is enough.
+  - type: input
+    id: where
+    attributes:
+      label: Link to the map
+      description: The war step where the battle is marked. Copy the address bar, for example https://matsakelarsson.github.io/world-at-war/#/war/scanian-war/3
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: What you know about it
+      description: What the sources tell about the ground, the armies, and where they were and when. A few lines are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Main sources
+      description: Books with page numbers, studies, maps, archaeology. Positions and times on a battle site must come from sources a reader can check.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I will write in my own words and cite a source for each position and time ([CONTENT_GUIDE.md](https://github.com/matsakelarsson/world-at-war/blob/main/CONTENT_GUIDE.md)).
+          required: true
+        - label: My work on the battle is licensed under the GNU GPL v3.0 or later with the attribution terms in [NOTICE.md](https://github.com/matsakelarsson/world-at-war/blob/main/NOTICE.md).
+          required: true

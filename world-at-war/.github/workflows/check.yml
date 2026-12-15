@@ -1,0 +1,45 @@
+# Build the site and run the tests on every pull request, so a broken
+# change (or a Dependabot update) shows up before it reaches main. The ruleset
+# on main requires this job ("check") to pass before a pull request is merged.
+# It also runs on pushes to main, which the admin may make directly: the deploy
+# builds and tests too, but only this job checks warnings and the geometry.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # --strict: a warning fails too, so a pull request adds none.
+      - run: npm run build -- --strict
+      - run: npm test
+
+      # Rebuild the base map geometry from Natural Earth and fail if it differs
+      # from the committed site-data/ and content/borders/atoms.json. This covers
+      # the tools only build-geo uses (mapshaper, polygon-clipping).
+      - uses: actions/cache@v6
+        with:
+          path: .cache/ne
+          key: natural-earth-${{ hashFiles('tools/fetch-data.mjs') }}
+      - run: node tools/fetch-data.mjs ne
+      - run: npm run geo
+      - name: Geometry matches the committed files
+        run: git diff --exit-code --stat

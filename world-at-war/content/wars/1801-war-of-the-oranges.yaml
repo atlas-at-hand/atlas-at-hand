@@ -1,0 +1,152 @@
+id: war-of-the-oranges
+name: War of the Oranges
+start: "1801-05-20"
+end: "1801-06-06"
+tier: B
+summary: A brief war in 1801 in which Spain, urged on by Napoleon, invaded Portugal to force it to break with Britain. Olivenza and Juromenha surrendered at once and Campo Maior after a siege, but Elvas held out, and by the Treaty of Badajoz Portugal closed its ports to British ships, paid an indemnity and ceded Olivenza to Spain.
+countries: [pt, es, fr, br]
+sides:
+  - id: es
+    name: Spain and France
+    polities: [spain, france, rio-de-la-plata]
+    ink: gold
+    moves: Spanish moves
+    success: Spanish success
+  - id: pt
+    name: Portugal
+    polities: [portugal, brazil]
+    ink: green
+    moves: Portuguese moves
+    success: Portuguese success
+notes:
+  - The fighting lasted less than three weeks. The name comes from the oranges Godoy picked under the walls of Elvas and sent to Queen Maria Luisa.
+  - Portugal later declared the Treaty of Badajoz void, and has never formally recognised Spanish sovereignty over Olivenza (Olivença in Portuguese).
+sources:
+  - title: War of the Oranges (Wikipedia)
+    url: https://en.wikipedia.org/wiki/War_of_the_Oranges
+  - title: Treaty of Badajoz (1801) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1801)
+  - title: Olivenza (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Olivenza
+  - title: The 1801 campaign (Portuguese Military Historical Archive)
+    url: https://ahm-exercito.defesa.gov.pt/details?id=103145
+  - title: Misiones Orientales (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Misiones_Orientales
+  - title: Jesuit Missions of the Guaranis (UNESCO World Heritage Centre)
+    url: https://whc.unesco.org/en/list/275/
+  - title: Treaty of Madrid (1801) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Treaty_of_Madrid_(1801)
+steps:
+  - title: Olivenza and the oranges of Elvas
+    date: May – June 1801
+    when: "1801-05-20"
+    borders: "1801-06-06"
+    countries: [pt, es, fr]
+    body:
+      - In 1800 and 1801 Napoleon, then First Consul, and Manuel Godoy, the chief minister of Charles IV of Spain, demanded that Portugal, Britain’s last ally on the Continent, break its alliance and close its ports to British ships. Portugal refused. At dawn on 20 May 1801 Godoy’s Spanish army of Extremadura crossed the border on the Guadiana. Olivenza and nearby Juromenha, their walls unfinished and held by a few hundred men, mostly militia, surrendered at once. The garrison of Campo Maior held two Spanish divisions for 17 days, and at Elvas the Portuguese threw back Godoy’s assault.
+      - The war then stalled, with the Spanish tied down in sieges and a French corps waiting in Spain. Godoy picked oranges outside Elvas and sent them to Queen Maria Luisa, with word that he would go on to Lisbon. Portugal, with no help from Britain, gave way. By the Treaty of Badajoz of 6 June it agreed to close its ports to the British, give trade concessions to France and pay an indemnity, and it ceded Olivenza and its district east of the Guadiana; Spain returned the other towns it had taken. Napoleon, who wanted more, imposed a harsher Treaty of Madrid on 29 September. Meanwhile in South America the Portuguese seized the Spanish missions east of the Uruguay River, and kept them.
+    facts:
+      - [Invasion, "20 May 1801"]
+      - [Treaty of Badajoz, "6 June 1801"]
+      - [Ceded to Spain, Olivenza and its district]
+    markers:
+      - kind: taken
+        side: es
+        name: Olivenza
+        date: 20 May 1801
+        text: The town surrendered on the first day. Ceded to Spain at Badajoz, it has been Spanish ever since, though Portugal still claims it.
+        lonlat: [-7.101, 38.686]
+        lp: l
+      - kind: taken
+        side: es
+        name: Juromenha
+        date: 20 May 1801
+        text: The small fortress on the Guadiana gave up without a fight and was returned at the peace.
+        lonlat: [-7.239, 38.742]
+        lp: b
+      - kind: held
+        side: pt
+        name: Elvas
+        date: May – June 1801
+        text: General Francisco de Noronha’s garrison beat off Godoy’s attack, and the Spanish did not try again.
+        lonlat: [-7.163, 38.881]
+      - kind: siege
+        side: es
+        name: Campo Maior
+        date: 20 May – 6 June 1801
+        text: Lieutenant-Colonel Dias Azevedo held out for 17 days before surrendering.
+        lonlat: [-7.07, 39.017]
+      - kind: treaty
+        name: Treaty of Badajoz
+        date: 6 June 1801
+        text: Signed across the border from Elvas. On the same day Portugal signed a separate treaty with France, which Napoleon refused to ratify.
+        lonlat: [-6.97, 38.879]
+    arrows:
+      - side: es
+        label: Godoy
+        phase: 1
+        via: [[-6.95, 38.86], [-7.06, 38.88], [-7.14, 38.88]]
+      - side: es
+        phase: 1
+        via: [[-6.98, 38.85], [-7.05, 38.76], [-7.09, 38.7]]
+      - side: es
+        phase: 1
+        via: [[-6.92, 38.93], [-6.99, 39.0], [-7.05, 39.01]]
+    areas:
+      - style: gained
+        side: es
+        label: Ceded to Spain at Badajoz
+        atoms: [ES-BA~olivenza]
+  - title: The conquest of the Seven Missions
+    date: August – December 1801
+    when: "1801-08-09"
+    borders: "1801-12-31"
+    countries: [br, uy, ar, es, pt]
+    body:
+      - "News of the war reached Rio Grande in the southern winter of 1801, after the fighting in Europe was over. Portuguese frontiersmen took the offensive on their own account: the Spanish posts on the frontier of the Banda Oriental were attacked, and at the start of August José Borges do Canto, a deserter from the Portuguese dragoons pardoned for the occasion, and the rancher Manuel dos Santos Pedroso rode into the seven Spanish Guarani missions east of the Uruguay River with a few dozen men each. The missions, in decline since the expulsion of the Jesuits in 1768, had small Spanish garrisons, and many Guarani, offered better terms, went over to the Portuguese."
+      - "Borges do Canto reached São Miguel, the chief town, on 9 August with some 300 Guarani, and the Spanish commander gave up the missions after brief negotiations; the other towns followed. A Spanish force sent from the Uruguay was too late. The Treaty of Badajoz said nothing about America, and when peace became known Portugal refused to return the land, arguing that the conquest was a lawful act of war. The seven missions, some 30,000 km² of grassland and the towns of São Miguel, São Borja, São Luiz Gonzaga, São Nicolau, São Lourenço, São João and Santo Ângelo, remained Portuguese and became part of Rio Grande do Sul."
+    facts:
+      - [Borges do Canto reaches São Miguel, "9 August 1801"]
+      - [Raiders, "a few dozen Portuguese irregulars with Guarani allies"]
+      - [Result, "the seven missions annexed to Brazil"]
+    markers:
+      - kind: taken
+        side: pt
+        name: São Miguel
+        date: 9 August 1801
+        text: Borges do Canto arrived with some 300 Guarani, and the Spanish commander gave up the missions.
+        lonlat: [-54.555, -28.553]
+      - kind: taken
+        side: pt
+        name: São Borja
+        date: August 1801
+        text: The westernmost of the seven missions, on the Uruguay River.
+        lonlat: [-56.004, -28.660]
+      - kind: event
+        side: pt
+        name: Rio Pardo
+        date: "1801"
+        text: The Portuguese frontier base from which the raiders set out.
+        lonlat: [-52.378, -29.990]
+    arrows:
+      - side: pt
+        label: Borges do Canto
+        via: [[-52.40, -29.95], [-53.30, -29.60], [-54.10, -28.95], [-54.52, -28.58]]
+    areas:
+      - style: gained
+        side: pt
+        label: Taken by Portugal, 1801
+        atoms: [BR-RS~missoes]
+outcome:
+  title: Olivenza lost, the Seven Missions won
+  borders: "1801-09-29"  # the Treaty of Madrid with France; the Seven Missions were taken in August
+  body:
+    - "Spain and France won in Europe, though the war was short and largely a stalemate: Portugal, with no help from Britain, gave way after less than three weeks. Napoleon refused to ratify the separate treaty Portugal had signed with France at Badajoz, claiming that Lucien Bonaparte and Talleyrand had been bribed by the Portuguese, and Portugal had to accept a harsher Treaty of Madrid on 29 September 1801. It moved the border of French Guiana south to the Carapanatuba River, a tributary of the Amazon, which gave France rights of navigation in the Amazon estuary. Portugal again closed its ports to British ships, let in French woollen goods, until then its main import from Britain, and by a secret clause paid an indemnity of 20 million francs."
+    - "Spain gained Olivenza and its district, the only land it kept in Europe. Portugal lost more on paper than in fact: Britain occupied Madeira from July 1801 with 3,500 men under Colonel William Henry Clinton, with Portugal’s tacit consent, and used it to gather convoys, and the Peace of Amiens of March 1802 reopened Portuguese ports to the British and moved the Guiana border back to the Araguari. In America Portugal came out ahead, with the Seven Missions east of the Uruguay."
+    - "When Spain and France divided Portugal between them at Fontainebleau in 1807, Portugal declared the Treaty of Badajoz void. The Treaty of Vienna, signed by Spain in 1817, called for Olivenza to be returned, but neither Spain nor Portugal gave back what it had taken in 1801."
+  facts:
+    - [Result, "Spanish and French victory; Portugal broke with Britain for a time"]
+    - [Portugal lost, "Olivenza and its district east of the Guadiana, to Spain; land in northern Brazil to French Guiana (Madrid, undone at Amiens in 1802)"]
+    - [Spain lost, "The Seven Missions east of the Uruguay, taken by Portugal"]
+    - [Money, "An indemnity of 20 million francs to France"]
+    - [Treaties, "Badajoz, 6 June 1801; Madrid, 29 September 1801"]

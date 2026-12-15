@@ -45,7 +45,7 @@ Users can choose a place and date, see the best available reconstruction, and in
 
 Use PMIP4 ICE-6G_C and GLAC-1D as candidate global reconstructions, GEBCO for modern terrain and bathymetry, GAPSLIP for relative sea-level observations, and NOAA paleoclimate archives for lake-level and environmental records. Add published regional geological surveys and dated observations for independent checks and finer detail. Review each source's geographic and temporal coverage, methods, and licence before import.
 
-For states, wars, borders, peoples and commanders, use World at War (github.com/matsakelarsson/world-at-war): its hand-written content, its borders, drafted from historical-basemaps and corrected by hand, and its regions, coasts, lakes and rivers from Natural Earth. Both outside sources need a source record before import. Sources for settlements, archaeological sites, animals and plants are not chosen yet. Each needs the same review first.
+For states, wars, borders, peoples and commanders, use World at War (the folder `world-at-war/`): its hand-written content, its borders, drafted from historical-basemaps and corrected by hand, and its regions, coasts, lakes and rivers from Natural Earth. Both outside sources have a source record. Sources for settlements, archaeological sites, animals and plants are not chosen yet. Each needs the same review first.
 
 Preserve native time slices, grid spacing, horizontal coordinate systems, and elevation reference surfaces. Harmonize datums before combining layers. Derive shoreline, terrain, and ice overlays from consistent inputs for each reconstruction. When regional data are used, document where the regional method applies, how it meets the global baseline, and how disagreements are handled.
 

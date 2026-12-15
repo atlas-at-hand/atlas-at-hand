@@ -45,9 +45,9 @@ def test_a_line_ink_is_dark_and_keeps_the_hue():
         assert abs((hue - hex_to_oklch(pastel)[2] + 180) % 360 - 180) < 3
 
 
-def test_the_files_hold_years_owners_and_periods(tmp_path, monkeypatch):
+def test_the_files_hold_years_owners_and_periods(tmp_path):
     out = tmp_path / "out"
-    write_world(out, tmp_path / "work", monkeypatch)
+    write_world(out, tmp_path / "work")
     index = json.loads((out / NAME / "index.json").read_text())
     assert index["years"] == [-479, 14, 1648, 1900]
     assert index["changes"] == [{"start": 0, "path": f"{NAME}/changes/0.json"}, {"start": 2, "path": f"{NAME}/changes/2.json"}]
@@ -88,4 +88,4 @@ def test_size_is_the_reach_from_the_middle():
 def test_a_border_file_that_misses_changes_is_refused(tmp_path, monkeypatch):
     monkeypatch.setitem(CHUNKS["1600"], "entries", CHUNKS["1600"]["entries"][:1])
     with pytest.raises(ValueError, match="does not reach"):
-        write_world(tmp_path / "out", tmp_path / "work", monkeypatch)
+        write_world(tmp_path / "out", tmp_path / "work")

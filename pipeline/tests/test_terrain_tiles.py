@@ -95,7 +95,7 @@ def write_case(out: Path) -> None:
 
 def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypatch):
     def write(out: Path) -> None:
-        write_world(out, tmp_path / "work", monkeypatch)
+        write_world(out, tmp_path / "work")
         write_case(out)
 
     if os.environ.get("ATLAS_WRITE_GL_CASE"):

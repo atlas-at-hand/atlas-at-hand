@@ -7,17 +7,14 @@ live in the south-west, one inside the other. It is part of shared/gl-case/ (see
 the web tests draw the same files.
 """
 
-import hashlib
 import json
 import shutil
 from pathlib import Path
 
 from atlas.derivations.world_at_war import states
-from atlas.fetch import LockedFile, SourceLock, raw_path
 from atlas.importers import world_at_war as source
 from atlas.sources import get_source
 
-BUCKETS = ("-9520", "1600")
 NAME = "made-up-world"
 
 
@@ -75,7 +72,7 @@ BORDERS = {
         {"id": "blue", "name": "Blue", "color": "#6080e0", "ink": "blue", "names": [["1700-00-00", "Old Blue"]]},
     ],
     "keys": ["-9520-00-00", "0014-08-19", "1648-10-24", "1900-01-01"],
-    "buckets": {"borders": list(BUCKETS)},
+    "buckets": {"borders": ["-9520", "1600"]},
 }
 CHUNKS = {
     "-9520": {"start": 0, "base": [-1, -1, -1], "entries": [
@@ -106,22 +103,17 @@ PEOPLES = {"peoples": [
 }]}
 
 
-def write_world(release_dir: Path, work: Path, monkeypatch) -> None:
+def write_world(release_dir: Path, work: Path) -> None:
     """Derive the made-up world in `work`, and add it to a release. The catalogue is left to the caller."""
-    monkeypatch.setattr(source, "BUCKETS", BUCKETS)
     files = {source.NEAR: NEAR, source.FAR: FAR, source.BORDERS: BORDERS, source.LABELS: LABELS, source.PEOPLES: PEOPLES,
              **{source.bucket_file(name): chunk for name, chunk in CHUNKS.items()}}
-    locked = []
+    built = work / "built"
     for name, value in files.items():
-        data = json.dumps(value).encode()
-        digest = hashlib.sha256(data).hexdigest()
-        path = raw_path(work, digest)
+        path = built / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-        locked.append(LockedFile(name=name, url="https://example.org/" + name, md5=None, md5_verified=False,
-                                 sha256=digest, size=len(data), retrieved_on="2026-12-15"))
+        path.write_text(json.dumps(value))
     record = get_source(source.SOURCE_ID).model_copy(update={"id": NAME})
-    states(record, SourceLock(source_id=NAME, files=tuple(locked)), work, "case")
+    states(record, built, work, "case")
     made = work / "web" / "case"
     for folder in (NAME, "vectors"):
         shutil.copytree(made / folder, release_dir / folder, dirs_exist_ok=True)

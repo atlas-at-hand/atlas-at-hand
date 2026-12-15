@@ -1,6 +1,6 @@
 # Plan: own WebGL renderer, and World at War inside the atlas
 
-Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 3 are done, and D2 was confirmed on 2026-12-15.
+Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 4 are done, and step 5 has begun. D2 was confirmed on 2026-12-15.
 
 ## Goal
 
@@ -195,7 +195,7 @@ Port World at War's globe layer by layer:
 
 Keep labels, capitals and markers in the DOM, placed from longitude and latitude, because they carry text and accessibility roles.
 
-#### Results so far (2026-12-15)
+#### Results (2026-12-15)
 
 Items 1 to 3 are built, and item 4 moved to step 5. The app has two new layers, States and borders and Peoples and migrations, and Rivers and inland water now has data. All three are on by default and show from 3000 BCE.
 
@@ -222,6 +222,24 @@ Seen in the data, not changed: areas follow today's land, so the Netherlands of 
 ### Step 5. World at War's content and tools
 
 Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
+
+It comes in five parts, each its own pull request:
+
+1. **The project moves in.** The folder `world-at-war/` holds all of it, with its history, and the atlas builds its map data from there.
+2. **Wars on the map:** a list of wars, and one war followed step by step, with its text, markers, areas, fronts and arrows, and the outcome. Every ink, marker kind and area style must have its look.
+3. **Names on the map:** labels, capitals and polity names.
+4. **Ways in:** countries, commanders with their journeys, search, and links.
+5. **Languages and limits:** French and Swedish, and World at War's checks of the first load and of preloading, for the atlas's page.
+
+#### Results of part 1 (2026-12-15)
+
+- **The folder** came in as a merge, so its 305 commits are part of this repository's history, and later commits can still be taken in with one command (`CLAUDE.md`). It is byte for byte World at War's `main` at 3942088d, except that `package.json` no longer sets git hooks, which would have changed the atlas's. The history adds about 49 MB to a full clone.
+- **World at War stays the place to edit** until step 6, because its live site is built there. The atlas copy only takes changes in.
+- **`atlas derive world-at-war`** runs World at War's checks and build, then writes the same files as before. The download of its site is gone.
+- **Checks:** World at War's own build and tests run in CI. A new test compares the atlas's owners, names, dated water, marshes, treaty lines, peoples and migrations with World at War's code in all 5,026 years, and fails on a planted error in owners, water or peoples.
+- **Licence:** as decided in D5, the owner's content in the folder is also offered under CC BY-SA 4.0, and the borders stay GPL-3.0 (`NOTICE.md`).
+
+Left for step 6: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
 
 ### Step 6. Switch over
 
