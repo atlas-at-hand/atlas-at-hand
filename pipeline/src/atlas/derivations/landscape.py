@@ -24,7 +24,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
-from atlas.derivations import green_sahara
+from atlas.derivations import green_sahara, ice_age_desert
 from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
@@ -67,7 +67,10 @@ DIKED = (
 # How much each number of beyer.CLIMATE counts when looking for similar places, and how many are averaged.
 WEIGHTS = np.array([1.2, 0.6, 1.5, 1.0, 1.0, 0.6], np.float32)
 NEIGHBOURS = 40
-ATTRIBUTION = "Satellite picture: NASA Earth Observatory; Vegetation: Beyer et al. 2020 (CC BY 4.0), changed"
+ATTRIBUTION = (
+    "Satellite picture: NASA Earth Observatory; Vegetation: Beyer et al. 2020 (CC BY 4.0), changed; "
+    "Ice-age edge of the Sahara: Collins et al. 2013 (CC BY 3.0), changed"
+)
 if GREEN_SAHARA:
     ATTRIBUTION += "; Green Sahara: Hoelzmann et al. 1998, Lézine et al. 2011 and BIOME 6000 (CC BY 4.0), changed"
 METHOD = (
@@ -78,11 +81,15 @@ METHOD = (
     "covers today, by the atlas's terrain, has no picture, so its colour is the estimate, blended with the nearest land. Dry "
     "land below sea level is taken from the picture too. Every date shows "
     "the nearest slice, 1,000 years apart. Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
-    "today, the satellite picture shows it."
+    "today, the satellite picture shows it. "
+    "The climate model keeps the southern edge of the Sahara where it is today, so from 22,000 to 15,000 years ago its rain and plants "
+    "are moved south between the Atlantic and the Nile, by as much as the dust in sediment cores off West Africa shows (Collins et al. "
+    "2013): about 4 degrees at the height of the ice age, and up to 6 degrees 16,000 years ago."
 )
 UNCERTAINTY = (
     "This is what the land may have looked like, not a record of it. The vegetation is a model's, and it is "
     "natural: past farming is not shown, while the picture still holds today's fields, towns and reservoirs. "
+    "The ice-age edge of the Sahara is known to about 3 degrees of latitude, from West Africa only. Old dunes support it as far east as the Nile. "
 )
 if GREEN_SAHARA:
     METHOD += (
@@ -370,14 +377,20 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     del picture
     sahara = green_sahara.load(data_dir, now, beyer.read_slice(source, green_sahara.MAP_KA), colours, good, heights) if GREEN_SAHARA else None
 
+    southward = ice_age_desert.load(data_dir)
+
     names = beyer.biome_names(source) | (green_sahara.CLASSES if sahara else {})
     epoch = record.conversion_epoch()
     snapshots = []
     for age in beyer.AGES_KA:
         slice_ = beyer.read_slice(source, age)
+        if age in southward:
+            slice_ = ice_age_desert.moved(slice_, southward[age])
         out = root / PRODUCT_ID / f"{age}ka"
         out.mkdir(parents=True, exist_ok=True)
         change, level, classes = estimate(palette, slice_) - present, None, slice_.biome
+        if age in southward:
+            change = ice_age_desert.evened(change, present, seen)
         if sahara:
             change, level, classes = sahara.change(age, change, present, seen), sahara.lake(age), sahara.classes(age, classes)
         (out / "change.webp").write_bytes(change_image(change, level))
@@ -385,7 +398,7 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
             "source_id": record.id, "classes": ", ".join(f"{value} {name}" for value, name in sorted(names.items()))})
         snapshots.append(Snapshot(year=bp_to_astronomical(age, epoch=epoch, unit="ka"), original_date=str(age), original_unit="ka BP",
                                   grid=f"{PRODUCT_ID}/{age}ka/change.webp", values=f"{PRODUCT_ID}/{age}ka/biome.tif"))
-    common = product_common([record, marble, *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
+    common = product_common([record, marble, ice_age_desert.record(), *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
     return publish(root, [Product(
         id=PRODUCT_ID, layer="biome", method=METHOD, legend=(), picture=index,
         values=Values(quantity="surface_class", classes=tuple(ValueClass(value=v, label=n) for v, n in sorted(names.items()))),

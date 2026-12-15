@@ -104,7 +104,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
-- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. Do not correct the model by hand anywhere else.
+- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`. Do not correct the model by hand anywhere else.
 - HYDE 3.3 (farmland over time) is not imported: its server answers programs with a bot check. Do not work around that. A person can download it in a browser.
 
 ### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
@@ -114,6 +114,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The lake database is a text table followed by its references. Read it with `split("\n")`: some sample names hold a byte that `splitlines` takes for the end of a line. It has 1,436 samples, not the 1,688 its description gives. Swamps can live on old groundwater, so only lakes (`L`) count for the timing.
 - The BIOME 6000 file ends its lines with a lone carriage return.
 - Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account.
+
+### sahara-sahel-boundary-2013
+
+- One latitude every 250 years, each a running mean over 1,000 years, with no value after 1.75 ka. Compare with 19 N, the paper's edge of today, and not with the youngest rows, which lie at 17.5 to 18.5 N.
+- It describes the edge by dust, so stronger winds count as a larger desert. Between 14 and 12 ka it has the edge 1 to 2 degrees south of today's while dated lakes already show more water in the Sahara. The landscape follows the lakes then.
+- Checked against the fixed dunes of GSDS30 (doi:10.5281/zenodo.10441041, CC BY 4.0, 1 GB), which lie 3 to 4 degrees south of today's moving sand from the Atlantic to the Nile.
+- Checked and not used: the ice-age vegetation map of Ray and Adams (2001, doi:10.11141/ia.11.2). It puts extreme desert down to 10 N around Chad and Sudan, 2 to 3 degrees beyond the old dunes.
 
 ### glomap-2021
 
