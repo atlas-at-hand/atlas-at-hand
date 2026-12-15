@@ -5,9 +5,11 @@ import type { Period } from '../regions/timeline';
 
 /** Well-known names of places that the map calls something else. */
 export const OTHER_PLACE_NAMES: Record<string, string> = {
-  Ankara: 'Angora', Astana: 'Nur-Sultan', Beijing: 'Peking', Bishkek: 'Frunze', Bratislava: 'Pressburg Pozsony', Calcutta: 'Kolkata',
-  Constantinople: 'Istanbul Byzantium', Cusco: 'Cuzco', Dhaka: 'Dacca', Dubrovnik: 'Ragusa', Dushanbe: 'Stalinabad', Edirne: 'Adrianople',
-  Isfahan: 'Esfahan', Kyiv: 'Kiev', Ljubljana: 'Laibach', Nanjing: 'Nanking', Nicaea: 'Iznik', Podgorica: 'Titograd', Rangoon: 'Yangon',
+  Ankara: 'Angora', Astana: 'Nur-Sultan', Beijing: 'Peking', Bishkek: 'Frunze', Bratislava: 'Pressburg Pozsony',
+  Calcutta: 'Kolkata', 'Chang’an': 'Xi’an', Cirta: 'Constantine', Constantinople: 'Istanbul Byzantium', Cusco: 'Cuzco',
+  Dhaka: 'Dacca', Dubrovnik: 'Ragusa', Dushanbe: 'Stalinabad', Ecbatana: 'Hamadan', Edessa: 'Urfa', Edirne: 'Adrianople',
+  Halab: 'Aleppo', Isfahan: 'Esfahan', Kyiv: 'Kiev', Ljubljana: 'Laibach', Nanjing: 'Nanking', Nicaea: 'Iznik',
+  Nimrud: 'Kalhu Calah', Pataliputra: 'Patna', Podgorica: 'Titograd', Rajgir: 'Rajagriha', Rangoon: 'Yangon',
   'Saint Petersburg': 'St Leningrad', Tallinn: 'Reval', Tokyo: 'Edo',
 };
 

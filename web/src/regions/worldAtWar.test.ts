@@ -150,13 +150,13 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
         steps++;
         const { borders: key, when } = original.steps[i];
         await borders.ready(key);
-        const map = mapAt(data, { key, nameKey: when });
+        const map = mapAt(data, { key });
         const where = `${id} ${i + 1} ${key}`;
         const owners = (await timeline.owners(step.border_date, step.change))!;
         if (!owners.every((owner, atom) => owner === map.owners[atom])) differing.owners.push(where);
         if (!ours.sides.flatMap((side) => side.polities).every((n) => polityName(index.polities[n]!, step.name_date) === nameAt(B.polities[n], when))) differing.names.push(where);
         if (!equal(index.water.slice(0, labels.water.length).map((periods) => shows(step.border_date, periods)), map.water)) differing.water.push(where);
-        if (!equal(capitalNames(step.name_date), theirCapitals(map)) || !equal(labelNames(step.border_date), theirLabels(map))) differing.capitals.push(where);
+        if (!equal(capitalNames(step.border_date), theirCapitals(map)) || !equal(labelNames(step.border_date), theirLabels(map))) differing.capitals.push(where);
         const { marks, moves } = peoples.at(step.border_date);
         const names = (list: string[]) => list.sort().join();
         if (names(marks.map((m) => m.people.name)) !== names(map.peoples.map(({ p }: any) => p.name))

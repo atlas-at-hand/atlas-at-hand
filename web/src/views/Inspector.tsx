@@ -4,7 +4,7 @@ import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogu
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
-import { type Holding, type Moment, nameDate, peoplesHere, useHoldings } from '../data/vectors';
+import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
 import { capitalsAround, type Names } from '../names/names';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
@@ -72,7 +72,7 @@ export function Inspector(props: Props) {
 
   const living = peoples && peoplesFrom !== null && point ? peoplesHere(peoples, point, both.map((m) => m.date).filter((date) => date >= peoplesFrom)) : [];
 
-  const seats = names && point ? both.map((m) => ({ date: nameDate(m), here: capitalsAround(names.capitalsAt(nameDate(m)), point) })) : [];
+  const seats = names && point ? both.map((m) => ({ date: m.date, here: capitalsAround(names.capitalsAt(m.date), point) })) : [];
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);

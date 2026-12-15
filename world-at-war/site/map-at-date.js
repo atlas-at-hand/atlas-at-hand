@@ -1,10 +1,10 @@
 // The map at a date (GLOSSARY.md): everything the map shows for a border
-// date, a name date and a focus, worked out from the data alone. It keeps
+// date and a focus, worked out from the data alone. It keeps
 // nothing between calls, so the same date always gives the same map however
 // the reader got there. mapChanges compares two of them, so the site redraws
 // only what changed.
 //
-//   const map = mapAt(data, { key, nameKey, focus });
+//   const map = mapAt(data, { key, focus });
 //   const changes = mapChanges(shownBefore, map);
 //
 // data: {
@@ -35,14 +35,14 @@ function capitalPeriod(timeline, key) {
 }
 
 /**
- * The map at a date. `key` is the border date, `nameKey` the date for polity
- * names and capitals (a war step's own date), and `focus` the owner numbers of
- * the polities in focus (the others are faded), or null for none.
+ * The map at a date. `key` is the border date, which the polity names and
+ * capitals follow too, and `focus` the owner numbers of the polities in focus
+ * (the others are faded), or null for none.
  */
-export function mapAt(data, { key, nameKey = key, focus = null }) {
+export function mapAt(data, { key, focus = null }) {
   const entry = data.borders.index(key);
   const owners = data.borders.owners(entry);
-  const period = capitalPeriod(data.capitalTimeline, nameKey);
+  const period = capitalPeriod(data.capitalTimeline, key);
   // The seats in force, in the order the timeline brings them in.
   const seats = new Set();
   for (let j = 0; j <= period; j++) {
@@ -60,7 +60,7 @@ export function mapAt(data, { key, nameKey = key, focus = null }) {
   const moves = [];
   for (const p of data.peoples) for (const m of p.moves || []) if (inPeriod(key, m.k, m.e)) moves.push({ p, m });
   return {
-    key, nameKey, focus,
+    key, focus,
     focusKey: focus ? [...focus].sort((a, b) => a - b).join(',') : '',
     entry, owners,
     capitalPeriod: period, seats: [...seats],
@@ -100,7 +100,7 @@ export function mapChanges(before, after, polities) {
     fills: borders || before.focusKey !== after.focusKey,
     seats: before.capitalPeriod !== after.capitalPeriod,
     labels: !sameList(before.labels, after.labels),
-    names: before.nameKey !== after.nameKey && polities.some((p) => p.names?.length && polityName(p, before.nameKey) !== polityName(p, after.nameKey)),
+    names: before.key !== after.key && polities.some((p) => p.names?.length && polityName(p, before.key) !== polityName(p, after.key)),
     peoples: !sameList(before.peoples, after.peoples, (x, y) => x.r === y.r),
     moves: !sameList(before.moves, after.moves, (x, y) => x.m === y.m),
     lines: !sameList(before.lines, after.lines),
