@@ -2,7 +2,7 @@
 
 The four classes are the ones the datum-harmonization skill defines. This module
 builds them from provider masks, places them on a north-up global grid, and
-writes them as a Cloud Optimized GeoTIFF plus display images.
+writes them as a Cloud Optimized GeoTIFF.
 """
 
 from __future__ import annotations
@@ -13,7 +13,6 @@ from pathlib import Path
 import numpy as np
 import rasterio
 from affine import Affine
-from PIL import Image
 from rasterio.io import MemoryFile
 from rasterio.shutil import copy as rio_copy
 
@@ -78,26 +77,6 @@ def write_cog(path: Path, classes: np.ndarray, transform: Affine, tags: dict[str
             dataset.update_tags(classes=CLASS_TAG, **tags)
         with memory.open() as dataset:
             rio_copy(dataset, path, driver="COG", compress="deflate")
-
-
-def write_ice_image(classes: np.ndarray, path: Path) -> None:
-    """Write the ice layer: grounded and floating ice over a transparent background."""
-    ice = np.zeros_like(classes)
-    ice[classes == SurfaceClass.GROUNDED_ICE] = 1
-    ice[classes == SurfaceClass.FLOATING_ICE] = 2
-    _palette_png(ice, [None, (GROUNDED_ICE_COLOUR, 235), (FLOATING_ICE_COLOUR, 220)], path)
-
-
-def _palette_png(indices: np.ndarray, entries: list[tuple[str, int] | None], path: Path) -> None:
-    palette, alpha = [], []
-    for entry in entries:
-        colour, opacity = entry if entry else ("#000000", 0)
-        palette += [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
-        alpha.append(opacity)
-    image = Image.fromarray(indices, mode="P")
-    image.putpalette(palette)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, optimize=True, transparency=bytes(alpha))
 
 
 def read_classes(path: Path) -> tuple[np.ndarray, Affine]:

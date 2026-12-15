@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     derive = commands.add_parser("derive", help="build atlas products from a fetched source")
     derive.add_argument("source_id")
     derive.add_argument("--release", default="dev")
-    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all but the grid steps")
+    derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
     args = parser.parse_args(argv)
 
     if args.command == "migrate":
@@ -76,7 +76,7 @@ def _fetch(source_id: str) -> int:
 
 
 def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
-    from atlas.derive import DERIVATIONS, OPTIONAL
+    from atlas.derive import DERIVATIONS
     from atlas.fetch import load_lock
     from atlas.paths import SOURCES_DIR, data_dir
     from atlas.sources import get_source
@@ -88,7 +88,7 @@ def _derive(source_id: str, release: str, steps: list[str] | None) -> int:
     if lock is None:
         print(f"run `atlas fetch {source_id}` first", file=sys.stderr)
         return 2
-    available = DERIVATIONS[source_id] | (OPTIONAL.get(source_id, {}) if steps else {})
+    available = DERIVATIONS[source_id]
     unknown = sorted(set(steps or ()) - set(available))
     if unknown:
         print(f"unknown step {', '.join(unknown)}; {source_id} has {', '.join(available)}", file=sys.stderr)

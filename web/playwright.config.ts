@@ -9,7 +9,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     ...devices['Desktop Chrome'],
-    // Headless Chromium has no GPU. SwiftShader gives Cesium a software WebGL context.
+    // Headless Chromium has no GPU. SwiftShader gives the map a software WebGL context.
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
   webServer: {

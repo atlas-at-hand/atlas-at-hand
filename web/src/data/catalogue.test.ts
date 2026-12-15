@@ -4,15 +4,13 @@ import {
   alternatives,
   type Catalogue,
   gridLayers,
-  hasGrids,
   nearestSnapshot,
   type Product,
   reconstructions,
   type Snapshot,
-  snapshotAsset,
 } from './catalogue';
 
-const snap = (year: number): Snapshot => ({ year, original_date: '', original_unit: 'ka BP', image: `${year}.png` });
+const snap = (year: number): Snapshot => ({ year, original_date: '', original_unit: 'ka BP', grid: `${year}.webp` });
 
 const DEFAULT_VARIANT: Partial<Record<Product['layer'], string>> = { terrain: 'surface', ice: 'extent' };
 
@@ -99,29 +97,11 @@ describe('activeLayers', () => {
   });
 });
 
-describe('snapshotAsset', () => {
-  it('resolves a single image under the release', () => {
-    const p = product('p', 'ice', [1950]);
-    expect(snapshotAsset('dev', p, p.snapshots[0]!)).toEqual({ kind: 'image', url: '/data/dev/1950.png' });
-  });
-
-  it('resolves a tile template with the product max level', () => {
-    const p = { ...product('t', 'terrain', []), max_level: 4 };
-    const tiled: Snapshot = { year: 1950, original_date: '0', original_unit: 'ka BP', tiles: 't/0ka/{z}/{x}/{y}.webp' };
-    expect(snapshotAsset('dev', p, tiled)).toEqual({ kind: 'tiles', url: '/data/dev/t/0ka/{z}/{x}/{y}.webp', maxLevel: 4 });
-  });
-
-  it('returns null for a snapshot with no pixels', () => {
-    const p = product('p', 'ice', []);
-    expect(snapshotAsset('dev', p, { year: 0, original_date: '', original_unit: '' })).toBeNull();
-  });
-});
-
 describe('gridLayers', () => {
   const grid = (p: Product, extra: Partial<Product>): Product => ({
     ...p,
     ...extra,
-    snapshots: p.snapshots.map(({ image: _, ...s }) => ({ ...s, grid: `${p.id}.webp` })),
+    snapshots: p.snapshots.map((s) => ({ ...s, grid: `${p.id}.webp` })),
   });
   const terrain = grid(product('t', 'terrain', [0]), { terrain: 'terrain/a.json', ramp: [[0, '#000000'], [0, '#ffffff']] });
   const coast = grid(product('c', 'coastline', [0]), {
@@ -136,18 +116,10 @@ describe('gridLayers', () => {
   const active = (...products: Product[]) => products.map((p) => ({ layer: p.layer, product: p, snapshot: p.snapshots[0]! }));
 
   it('describes each layer for the renderer, with full URLs', () => {
-    expect(gridLayers('gl', active(terrain, coast, ice))).toEqual([
-      { kind: 'relief', grid: '/data/gl/t.webp', terrain: '/data/gl/terrain/a.json', ramp: terrain.ramp },
-      { kind: 'coast', grid: '/data/gl/c.webp', terrain: '/data/gl/terrain/a.json', colour: '#123456', floatingIsSea: true },
-      { kind: 'extent', grid: '/data/gl/i.webp', grounded: '#eeeeee', floating: '#0000ff' },
+    expect(gridLayers('dev', active(terrain, coast, ice))).toEqual([
+      { kind: 'relief', grid: '/data/dev/t.webp', terrain: '/data/dev/terrain/a.json', ramp: terrain.ramp },
+      { kind: 'coast', grid: '/data/dev/c.webp', terrain: '/data/dev/terrain/a.json', colour: '#123456', floatingIsSea: true },
+      { kind: 'extent', grid: '/data/dev/i.webp', grounded: '#eeeeee', floating: '#0000ff' },
     ]);
-  });
-
-  it('leaves out layers drawn as images', () => {
-    const drawn = product('t', 'terrain', [0]);
-    expect(gridLayers('dev', active(drawn))).toEqual([]);
-    expect(hasGrids({ release: 'dev', generated_at: '', products: [drawn] })).toBe(false);
-    expect(hasGrids({ release: 'gl', generated_at: '', products: [terrain] })).toBe(true);
-    expect(hasGrids(null)).toBe(false);
   });
 });

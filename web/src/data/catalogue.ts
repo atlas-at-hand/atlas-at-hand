@@ -12,12 +12,9 @@ export interface Snapshot {
   year: number;
   original_date: string;
   original_unit: string;
-  /** Paths relative to the release directory. A snapshot has one of image, tiles or grid. */
-  image?: string | null;
-  /** Tiles in Cesium's geographic tiling scheme, with {z}, {x} and {y} in the path. */
-  tiles?: string | null;
-  /** Numbers for the WebGL renderer: height change or ice thickness, and surface classes. */
-  grid?: string | null;
+  // Paths are relative to the release directory.
+  /** Numbers for the renderer: height change or ice thickness, and surface classes. */
+  grid: string;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
   /** A raster of surface classes, for products that need it besides `values`. */
@@ -53,10 +50,8 @@ export interface Product {
   /** West, south, east, north in degrees. */
   rectangle: [number, number, number, number];
   legend: { label: string; colour: string }[];
-  /** Deepest tile level, for tiled snapshots. */
-  max_level?: number | null;
   values?: Values | null;
-  /** For snapshots with a grid: index of the modern terrain to add it to. */
+  /** Index of the modern terrain to add the grid to. */
   terrain?: string | null;
   /** Metres and colour. Two stops at 0 split sea from land. */
   ramp?: [number, string][];
@@ -203,32 +198,13 @@ export function availableVariants(catalogue: Catalogue | null, layer: LayerId): 
   return [...new Set((catalogue?.products ?? []).filter((p) => p.layer === layer).map((p) => p.variant))];
 }
 
-/** Where a snapshot's pixels live: one image for the product rectangle, or a tile pyramid. */
-export type SnapshotAsset =
-  | { kind: 'image'; url: string }
-  | { kind: 'tiles'; url: string; maxLevel: number };
-
-export function snapshotAsset(release: string, product: Product, snapshot: Snapshot): SnapshotAsset | null {
-  if (snapshot.tiles) {
-    return { kind: 'tiles', url: dataUrl(release, snapshot.tiles), maxLevel: product.max_level ?? 0 };
-  }
-  if (snapshot.image) return { kind: 'image', url: dataUrl(release, snapshot.image) };
-  return null;
-}
-
-/** True when the release holds grids for the WebGL renderer instead of drawn tiles. */
-export function hasGrids(catalogue: Catalogue | null): boolean {
-  return catalogue?.products.some((p) => p.snapshots.some((s) => s.grid)) ?? false;
-}
-
 /** Surface classes, as in pipeline/src/atlas/surface.py. */
 export const GROUNDED_ICE = 2;
 export const FLOATING_ICE = 3;
 
-/** What the WebGL renderer draws for the active layers, bottom first. */
+/** What the renderer draws for the active layers, bottom first. */
 export function gridLayers(release: string, active: readonly ActiveLayer[]): GridLayer[] {
   return active.flatMap(({ layer, product, snapshot }): GridLayer[] => {
-    if (!snapshot.grid) return [];
     const grid = dataUrl(release, snapshot.grid);
     const terrain = product.terrain ? dataUrl(release, product.terrain) : null;
     if (layer === 'terrain' && terrain) return [{ kind: 'relief', grid, terrain, ramp: product.ramp ?? [] }];

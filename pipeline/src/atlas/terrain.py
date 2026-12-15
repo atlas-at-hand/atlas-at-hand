@@ -94,10 +94,3 @@ def upsample_nearest(grid: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
     if (grid.shape[0] * rows, grid.shape[1] * cols) != shape:
         raise ValueError(f"{grid.shape} does not divide {shape}")
     return np.repeat(np.repeat(grid, rows, axis=0), cols, axis=1)
-
-
-def paleo_elevation(
-    surface: np.ndarray, sub_ice: np.ndarray, floating_present: np.ndarray, delta: np.ndarray,
-) -> np.ndarray:
-    base = np.where(floating_present, sub_ice, surface)
-    return (base + delta).astype(np.float32)

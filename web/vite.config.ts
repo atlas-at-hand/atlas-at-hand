@@ -3,13 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import type { Connect, Plugin } from 'vite';
-import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { defineConfig } from 'vitest/config';
 import { parseRange } from './src/data/httpRange.ts';
-
-// Cesium loads workers and assets at runtime from CESIUM_BASE_URL, which
-// index.html sets to /cesium/.
-const cesiumBuild = 'node_modules/cesium/Build/Cesium';
 
 const CONTENT_TYPES: Record<string, string> = {
   '.json': 'application/json',
@@ -17,7 +12,6 @@ const CONTENT_TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.tif': 'image/tiff',
 };
-
 
 /**
  * Serve pipeline output from <data>/web at /data/ on the local dev and preview
@@ -74,18 +68,7 @@ function atlasData(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [
-    react(),
-    atlasData(),
-    viteStaticCopy({
-      targets: ['Assets', 'ThirdParty', 'Widgets', 'Workers'].map((dir) => ({
-        src: `${cesiumBuild}/${dir}`,
-        dest: 'cesium',
-        // Drop the node_modules/cesium/Build/Cesium prefix.
-        rename: { stripBase: 4 },
-      })),
-    }),
-  ],
+  plugins: [react(), atlasData()],
   test: {
     include: ['src/**/*.test.ts'],
   },

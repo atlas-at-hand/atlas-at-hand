@@ -12,7 +12,7 @@ const { readLayer } = await import('./inspect');
 const entry = (product: Partial<Product>): ActiveLayer => ({
   layer: 'terrain',
   product: product as Product,
-  snapshot: { year: 0, original_date: '0', original_unit: 'ka BP', values: 'change.tif', classes: 'classes.tif' },
+  snapshot: { year: 0, original_date: '0', original_unit: 'ka BP', grid: '', values: 'change.tif', classes: 'classes.tif' },
 });
 const elevation = { values: { quantity: 'elevation' as const, classes: [], base: ['own.tif', 'shared.tif'], change: true } };
 const land = { values: { ...elevation.values, quantity: 'surface_class' as const }, floating_is_sea: true };

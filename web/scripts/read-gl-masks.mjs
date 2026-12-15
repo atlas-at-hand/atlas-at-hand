@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-const [release = 'gl', ...years] = process.argv.slice(2);
+const [release = 'dev', ...years] = process.argv.slice(2);
 const base = process.env.ATLAS_URL ?? 'http://localhost:4173';
 const dataDir = process.env.ATLAS_DATA_DIR ?? fileURLToPath(new URL('../../data', import.meta.url));
 // Tile level 1 has the pipeline's 2 arc-minute grid.

@@ -15,7 +15,7 @@ Terrain, shoreline and ice for one date all come from the same reconstruction ru
 
 - Record the CRS of every input. Some GIA models use a spherical Earth rather than the WGS84 ellipsoid, so check each one before assuming WGS84.
 - Transform with PROJ and store the pipeline string with the output.
-- Polar coverage is required. Tile in geographic coordinates (as Cesium does) or a polar projection, since Web Mercator drops everything poleward of about 85 degrees.
+- Polar coverage is required. Tile in geographic coordinates (as `pipeline/src/atlas/terrain_tiles.py` does) or a polar projection, since Web Mercator drops everything poleward of about 85 degrees.
 - Resample continuous fields (elevation, thickness) with bilinear or cubic interpolation. Resample categorical fields (masks, biome classes) with nearest neighbour or mode.
 
 ## Vertical

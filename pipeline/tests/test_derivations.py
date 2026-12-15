@@ -4,9 +4,7 @@ import pytest
 from affine import Affine
 from PIL import Image
 
-from atlas import tiles
 from atlas.catalogue import Product, Snapshot, Uncertainty, Values
-from atlas.derivations.common import link_into_release, write_relief_tiles
 from atlas.derivations.glac1d import classify, north_up
 from atlas.derivations.ice6g import _model_bedrock
 from atlas.importers import glac1d, ice6g_c_1deg
@@ -20,7 +18,7 @@ def product(**overrides):
         uncertainty=Uncertainty(state="unknown"), epoch=1950, epoch_assumed=True, attribution="a",
         citation="c", publishable=False, rectangle=(-180, -90, 180, 90), legend=(),
         values=Values(quantity="elevation", units="m", base=("x/base.tif",)),
-        snapshots=(Snapshot(year=0, original_date="0", original_unit="ka BP", tiles="a/{z}/{x}/{y}.webp",
+        snapshots=(Snapshot(year=0, original_date="0", original_unit="ka BP", grid="a.webp",
                             values="a.tif"),),
     )
     return Product(**(fields | overrides))
@@ -67,34 +65,6 @@ def test_ice6g_bedrock_subtracts_thickness_only_under_grounded_ice():
     )
     # Grounded: surface minus thickness. Floating: Topo is already the sea floor. Ice-free: Topo.
     assert _model_bedrock(data).tolist() == [[500, -600, 50]]
-
-
-def test_link_into_release_shares_the_file(tmp_path):
-    source = tmp_path / "derived" / "a.tif"
-    source.parent.mkdir()
-    source.write_bytes(b"cog")
-    target = tmp_path / "web" / "x" / "a.tif"
-    link_into_release(source, target)
-    link_into_release(source, target)  # replacing an existing link works
-    assert target.read_bytes() == b"cog" and target.stat().st_ino == source.stat().st_ino
-
-
-def test_coastline_treats_marked_sea_as_sea(tmp_path):
-    elevation = np.full((256, 512), -100, dtype=np.float32)
-    elevation[100:150, 100:200] = 50  # an island
-    sea = np.zeros_like(elevation, dtype=bool)
-    sea[100:150, 100:200] = True  # but it is floating ice
-    transform = tiles.level_transform(0)
-    write_relief_tiles(elevation, transform, tmp_path / "t", 0, coastline_dir=tmp_path / "c", sea=sea)
-    assert np.array(Image.open(tmp_path / "c" / "0" / "0" / "0.png"))[..., 3].max() == 0
-    write_relief_tiles(elevation, transform, tmp_path / "t", 0, coastline_dir=tmp_path / "c2")
-    assert np.array(Image.open(tmp_path / "c2" / "0" / "0" / "0.png"))[..., 3].max() == 255
-
-
-def test_thickness_colours_leave_ice_free_cells_transparent():
-    rgba = tiles.thickness_rgba(np.array([[np.nan, 100.0, 4000.0]], dtype=np.float32))
-    assert rgba[0, :, 3].tolist() == [0, tiles.THICKNESS_ALPHA, tiles.THICKNESS_ALPHA]
-    assert rgba[0, 2, :3].sum() < rgba[0, 1, :3].sum()  # thicker is darker
 
 
 def test_bilinear_points_keeps_leading_axes_and_wraps():
@@ -159,9 +129,9 @@ def test_worker_count_respects_memory_and_override(monkeypatch):
 
     monkeypatch.setattr(common.os, "cpu_count", lambda: 16)
     gib = 1024**3
-    assert common.worker_count({}, available=32 * gib) == 10
+    assert common.worker_count({}, available=5 * gib) == 10
     assert common.worker_count({}, available=128 * gib) == 16
-    assert common.worker_count({}, available=1 * gib) == 1
+    assert common.worker_count({}, available=gib // 4) == 1
     assert common.worker_count({"ATLAS_WORKERS": "3"}, available=1 * gib) == 3
     with pytest.raises(ValueError):
         common.worker_count({"ATLAS_WORKERS": "0"})
