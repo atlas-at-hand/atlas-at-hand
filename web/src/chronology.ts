@@ -48,3 +48,44 @@ export function formatYear(
   const digits = numberFormat(locale, { useGrouping: year >= 10_000 }).format(year);
   return `${digits} ${eraLabels[era]}`;
 }
+
+export interface SpanWords {
+  locale?: string;
+  eraLabels?: Record<Era, string>;
+  /** What stands for the end of something that goes on. */
+  today: string;
+  circa: (date: string) => string;
+  /** Whether the start and the end are approximate. */
+  approximate?: [boolean, boolean];
+}
+
+/** Format a start and an end, such as "1674–1679 CE" or "3 BCE–14 CE". The era stands once if both share it. */
+export function formatSpan(start: number, end: number | null, words: SpanWords): string {
+  const { locale, eraLabels, today, circa, approximate: [about, until] = [false, false] } = words;
+  const year = (value: number, approximate: boolean, era: boolean) => {
+    const full = formatYear(value, locale, eraLabels);
+    const text = era ? full : full.slice(0, full.lastIndexOf(' '));
+    return approximate ? circa(text) : text;
+  };
+  if (end === start) return year(start, about || until, true);
+  const shared = end !== null && toEra(start).era === toEra(end).era;
+  return `${year(start, about, !shared)}–${end === null ? today : year(end, until, true)}`;
+}
+
+/**
+ * Format a date as World at War's content writes it: "1945-09-02", "1679-09", "-480" or
+ * "c. -2334". Anything else, such as "Spring 1676", is words already and stays as it is.
+ */
+export function formatWritten(date: string, { locale, eraLabels, circa }: Pick<SpanWords, 'locale' | 'eraLabels' | 'circa'>): string {
+  const about = /^c\. (-?\d.*)$/.exec(date);
+  if (about) return circa(formatWritten(about[1]!, { locale, eraLabels, circa }));
+  const match = /^(-?)(\d{1,4})(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?)?$/.exec(date);
+  if (!match || Number(match[2]) === 0) return date;
+  const [, before, digits, month, day] = match;
+  const year = before ? formatYear(fromEra(Number(digits), 'BCE'), locale, eraLabels) : String(Number(digits));
+  if (!month) return year;
+  // The year 2000 has every day a month can have.
+  const named = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, { month: 'long', day: day ? 'numeric' : undefined, timeZone: 'UTC' })
+    .format(Date.UTC(2000, Number(month) - 1, Number(day ?? 1)));
+  return `${named} ${year}`;
+}

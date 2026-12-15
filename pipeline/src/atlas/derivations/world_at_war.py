@@ -1,4 +1,4 @@
-"""States, borders, inland water and peoples from World at War, as files for the map.
+"""States, borders, inland water, peoples and wars from World at War, as files for the map.
 
 Writes to <release>/<source>/:
 
@@ -9,19 +9,26 @@ Writes to <release>/<source>/:
   starts, treaty lines, and the periods of dated lakes, drowned rivers and marshes.
 - peoples.json: where peoples without a state lived, and migrations, with their periods.
 - changes/<n>.json: border changes from entry n, with the owners before it.
+- wars.json: every war's name, years and number of steps.
+- wars/<id>.json: one war with its sides and steps. Border changes come closer than a
+  year apart in a war, so a step names the last change before its date, by its number.
 
-Dates become astronomical years. The map shows a year as it stood at its end, as
-World at War does, so a change in 1648 shows from 1648 on.
+Dates become astronomical years, with month and day behind the point where the source
+gives them (key_date). The map shows a year as it stood at its end, as World at War does,
+so a change in 1648 shows from 1648 on. A step of a war shows its own day.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
+import shutil
+from bisect import bisect_right
 from pathlib import Path
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
-from atlas.colour import line_ink, mark_colour
+from atlas.colour import line_ink, mark_colour, muted_fill
 from atlas.importers import world_at_war as source
 from atlas.sources import SourceRecord, get_source, publication_blockers
 
@@ -61,17 +68,25 @@ PEOPLES_METHOD = (
     "the map as that state. A place without a mark is not shown to have been empty."
 )
 
+WARS_METHOD = (
+    "World at War's own accounts of wars, written from the sources listed with each war. A war's steps show "
+    "the borders of their date. Arrows give the general way an army or fleet went, and fronts and occupied "
+    "areas are approximate. An area made of modern regions follows their edges. On the last step, the land "
+    "that changed hands is worked out from the borders before and after the war. Wars the source has not "
+    "written up in steps have only a summary, and a war that is missing is not shown to be one that never was."
+)
 
-def periods(raw: list[list[str | None]]) -> list[list[int | None]]:
-    """World at War's [from, until) periods in years. None leaves that side open."""
-    return [[None if key is None else source.key_year(key) for key in period] for period in raw]
+
+def periods(raw: list[list[str | None]]) -> list[list[float | None]]:
+    """World at War's [from, until) periods. None leaves that side open."""
+    return [[None if key is None else source.key_date(key) for key in period] for period in raw]
 
 
 def polity(raw: dict) -> dict:
-    out = {"id": raw["id"], "name": raw["name"], "colour": raw["color"]}
+    out = {"id": raw["id"], "name": raw["name"], "colour": raw["color"], "muted": muted_fill(raw["color"])}
     if raw.get("names"):
-        # Earlier names, each held until the year given.
-        out["names"] = [[source.key_year(until), name] for until, name in raw["names"]]
+        # Earlier names, each held until the date given.
+        out["names"] = [[source.key_date(until), name] for until, name in raw["names"]]
     return out
 
 
@@ -96,7 +111,7 @@ def size(rings: list[list[list[float]]]) -> float:
 
 
 def people(raw: dict) -> dict:
-    def period(item: dict) -> list[int | None]:
+    def period(item: dict) -> list[float | None]:
         return periods([[item["k"], item["e"]]])[0]
 
     return {
@@ -109,6 +124,75 @@ def people(raw: dict) -> dict:
         "ranges": [{"period": period(r), "size": round(size(r["rings"]), 5), "rings": r["rings"]} for r in raw["ranges"]],
         "moves": [{"period": period(m), "path": m["path"]} for m in raw.get("moves", [])],
     }
+
+
+def link(raw: dict | None) -> dict | None:
+    """A step's link: to another war of the atlas, or to a page on the web."""
+    if raw is None:
+        return None
+    inside = re.fullmatch(r"#/war/([a-z0-9-]+)(?:/(\d+))?", raw["href"])
+    if inside:
+        return {"text": raw["text"], "war": inside[1], "step": int(inside[2] or 1) - 1}
+    return {"text": raw["text"], "url": web_address(raw["href"])}
+
+
+def web_address(url: str) -> str:
+    # These become links on the page, so nothing that could run as a script.
+    if not re.match(r"https?://", url):
+        raise ValueError(f"not a web address: {url!r}")
+    return url
+
+
+def step(raw: dict, keys: list[str]) -> dict:
+    """One step of a war. `keys` are the date keys of every border change, in order."""
+    out = {
+        "title": raw["title"],
+        "date": raw["date"],
+        # The step's own date, for the terrain and the names, and the date its borders show.
+        "name_date": source.key_date(raw["when"]),
+        "border_date": source.key_date(raw["borders"]),
+        "change": bisect_right(keys, raw["borders"]) - 1,
+        **{key: raw[key] for key in ("body", "view")},
+        # A bare year in the content is a number.
+        "facts": [[str(part) for part in fact] for fact in raw["facts"]],
+        "markers": [{**marker, "date": str(marker["date"])} for marker in raw["markers"]],
+        "link": link(raw["link"]),
+        "arrows": [{key: a[key] for key in ("side", "phase", "line", "label", "lab") if a.get(key) is not None} for a in raw["arrows"]],
+        "areas": [{key: value for key, value in area.items() if value is not None} for area in raw["areas"]],
+        "side_names": raw["sideNames"] or {},
+        "move_names": raw["moveNames"] or {},
+    }
+    if raw.get("battle"):
+        out["battle"] = {"name": raw["battle"]["name"], "url": web_address(raw["battle"]["url"])}
+    if raw.get("outcome"):
+        # The land's old owners go by their names from the end of the year before the war.
+        out["outcome"] = {"before": source.key_date(raw["before"]), "changes": raw["changes"]}
+    return out
+
+
+def war(raw: dict, entry: dict, keys: list[str]) -> dict:
+    """`entry` is the war's line in the list of wars."""
+    for s in raw["sources"]:
+        if s.get("url"):
+            web_address(s["url"])
+    return {
+        **war_entry(entry),
+        **{key: raw[key] for key in ("summary", "sides", "notes", "sources")},
+        "steps": [step(s, keys) for s in raw["steps"]],
+    }
+
+
+def war_entry(raw: dict) -> dict:
+    out = {
+        "id": raw["id"],
+        "name": raw["name"],
+        "start": source.key_year(raw["sk"]),
+        "end": None if raw.get("end") == "ongoing" else source.key_year(raw["ek"]),
+        "steps": raw["n"],
+    }
+    if raw.get("ca"):
+        out["circa"] = raw["ca"]
+    return out
 
 
 def topology(near: dict, far: dict) -> dict:
@@ -165,6 +249,7 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
             *(periods([[marsh["from"], marsh["until"]]]) for marsh in labels["marshes"]),
         ],
         "peoples": f"{record.id}/peoples.json",
+        "wars": f"{record.id}/wars.json",
         "treaty_lines": [
             {"name": line["name"], "inks": [line_ink(c) for c in line["colors"]],
              "periods": periods(line["periods"]), "lines": line["lines"]}
@@ -176,6 +261,13 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     _write(folder / "peoples.json", [people(p) for p in peoples["peoples"]])
     for start in starts:
         _write(folder / "changes" / f"{start}.json", changes[start])
+
+    # The files of wars that are no longer there would stay.
+    shutil.rmtree(folder / "wars", ignore_errors=True)
+    entries = read(source.WARS)
+    _write(folder / "wars.json", [war_entry(entry) for entry in entries])
+    for entry in entries:
+        _write(folder / "wars" / f"{entry['id']}.json", war(read(source.war_file(entry["id"])), entry, borders["keys"]))
 
     records = [record, *(get_source(source_id) for source_id in INPUTS)]
     common = {
@@ -204,6 +296,10 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         VectorSet(
             id=f"{record.id}-peoples", layer="peoples", title="World at War", method=PEOPLES_METHOD,
             uncertainty=Uncertainty(state="qualitative", text="Approximate extents and directions. The source gives no distance."),
+            attribution=ATTRIBUTION.split("; ")[0], citation=str(record.citation), legend=(), **common),
+        VectorSet(
+            id=f"{record.id}-wars", layer="wars", title="World at War", method=WARS_METHOD,
+            uncertainty=Uncertainty(state="qualitative", text="Routes, fronts and areas are approximate. The text says where sources differ."),
             attribution=ATTRIBUTION.split("; ")[0], citation=str(record.citation), legend=(), **common),
     ]
     for product in products:

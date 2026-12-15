@@ -9,9 +9,10 @@ import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
   RELIEF_FRAGMENT, THICKNESS_FRAGMENT,
 } from './shaders';
+import { ease } from './fade';
 import { levelFor, Terrain, type TerrainIndex, TileStore } from './terrain';
 import {
-  basis, EARTH_RADIUS_M, focal, limitCamera, metresPerPixel, pan, type Place, type Projection, unproject, type View, zoom,
+  basis, between, EARTH_RADIUS_M, focal, limitCamera, metresPerPixel, pan, type Place, type Projection, unproject, type View, zoom,
 } from './view';
 
 /** A layer at one date. URLs are complete. */
@@ -52,6 +53,8 @@ const MAX_PIXEL_RATIO = 2;
 /** A press that moves less than this, in CSS pixels, is a click. */
 const CLICK_DISTANCE = 5;
 const COAST_WIDTH = 1.3;
+/** Flying to another place takes this long, in milliseconds. */
+const FLIGHT = 700;
 const KEYS: Record<string, [number, number]> = {
   ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60],
 };
@@ -84,6 +87,8 @@ export class GlobeMap {
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
   private frame = 0;
+  private flight: { from: Camera; to: Camera; start: number } | null = null;
+  private readonly followers = new Set<(view: View) => void>();
   /** Counts loads that are running, so tests can wait for the last one. */
   private loading = 0;
   /** True from the start, as the map draws before the page first says what to show. */
@@ -129,6 +134,20 @@ export class GlobeMap {
   setCamera(camera: Camera): void {
     this.camera = limitCamera(camera);
     this.redraw();
+  }
+
+  /** Move the camera there smoothly, or at once for a reader who wants less motion. Touching the map stops it. */
+  fly(to: Camera): void {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.flight = { from: this.camera, to, start: still ? -Infinity : performance.now() };
+    this.redraw();
+  }
+
+  /** Call back with every frame drawn, to keep the page's own elements in place over the map. Returns how to stop. */
+  follow(drawn: (view: View) => void): () => void {
+    this.followers.add(drawn);
+    this.redraw();
+    return () => this.followers.delete(drawn);
   }
 
   setProjection(projection: Projection): void {
@@ -362,6 +381,7 @@ export class GlobeMap {
       canvas.width = width;
       canvas.height = height;
     }
+    this.glide();
     const { view } = this;
     const sets = [...new Set(shown.flatMap((l) => ('terrain' in l ? [gpu.ready.get(l.terrain)!] : [])))];
     if (gpu.store) {
@@ -393,7 +413,9 @@ export class GlobeMap {
       gl.drawArrays(gl.POINTS, 0, gpu.dots.count);
     }
 
-    const idle = !this.waiting && this.loading === 0 && !gpu.store?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
+    for (const drawn of this.followers) drawn(view);
+
+    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 
@@ -491,7 +513,18 @@ export class GlobeMap {
     gpu.dots.count = dots.length;
   }
 
+  /** Take the flight one frame further. */
+  private glide(): void {
+    if (!this.flight) return;
+    const { from, to, start } = this.flight;
+    const part = Math.min(1, (performance.now() - start) / FLIGHT);
+    if (part >= 1) this.flight = null;
+    this.setCamera(part < 1 ? between(from, to, ease(part)) : to);
+    this.events.onCamera(this.camera);
+  }
+
   private move(camera: Camera): void {
+    this.flight = null;
     this.setCamera(camera);
     this.events.onCamera(this.camera);
   }
@@ -511,6 +544,7 @@ export class GlobeMap {
     };
     canvas.addEventListener('pointerdown', (event) => {
       canvas.setPointerCapture(event.pointerId);
+      this.flight = null;
       if (pointers.size === 0) travelled = 0;
       // A second finger makes it a pinch, never a click.
       else travelled = Infinity;

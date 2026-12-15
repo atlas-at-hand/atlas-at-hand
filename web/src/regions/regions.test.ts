@@ -195,7 +195,7 @@ describe('tables', () => {
   const numbers = shapeNumbers(WORLD);
   const water = (shapes: { r?: number; w?: number }[]) => shapes.map(({ r, w }) => ({ rank: r ?? 0, entry: w ?? null }));
   const info: RegionInfo = { numbers, lakes: water(WORLD.lakes), rivers: water(WORLD.rivers), marshes: WORLD.marshes.map(({ w }) => w) };
-  const states = { owners: Int16Array.from([RED, BLUE, -1]), colours: ['#ff0000', '#0000ff'], borders: '#000000' };
+  const states = { owners: Int16Array.from([RED, BLUE, -1]), colours: ['#ff0000', '#0000ff'], muted: ['#880000', '#000088'], focus: null, borders: '#000000' };
   const wet = { entries: [true, false, true], river: '#4f86b3', lake: '#9fc3dc', marsh: '#5f8db1' };
   const pixel = (colours: Uint8Array, shape: number) => [...colours.slice(shape * 4, shape * 4 + 4)];
 

@@ -1,12 +1,13 @@
 import json
+import math
 
 import pytest
-from made_up_world import CHUNKS, FAR, NAME, NEAR, write_world
+from made_up_world import CHUNKS, FAR, NAME, NEAR, WAR_FILES, write_world
 
 from atlas.catalogue import build_catalogue
-from atlas.colour import hex_to_oklch, line_ink, mark_colour, oklch_to_hex
+from atlas.colour import hex_to_oklch, line_ink, mark_colour, muted_fill, oklch_to_hex
 from atlas.derivations.world_at_war import size
-from atlas.importers.world_at_war import join_topology, key_year
+from atlas.importers.world_at_war import join_topology, key_date, key_year
 
 
 @pytest.mark.parametrize("key, year", [
@@ -20,6 +21,18 @@ def test_date_keys_become_astronomical_years(key, year):
 def test_other_keys_are_refused(key):
     with pytest.raises(ValueError):
         key_year(key)
+
+
+@pytest.mark.parametrize("key, year", [("1647-99-99", 1647), ("1679-09-99", 1679), ("-7650-99-99", -2349), ("-9999-03-15", 0), ("0099-99-99", 99)])
+def test_the_end_of_a_period_lies_in_its_year(key, year):
+    assert math.floor(key_date(key)) == year
+
+
+def test_dates_as_numbers_sort_as_the_keys_do():
+    keys = ["-9520-00-00", "-9520-08-00", "-9520-10-24", "-9520-99-99", "-9521-00-00", "0001-01-01", "1648-10-24", "1648-10-99", "1648-99-99", "1649-00-00"]
+    dates = [key_date(key) for key in keys]
+    assert dates == sorted(dates) and len(set(dates)) == len(keys)
+    assert dates[0] == -479 and dates[6:9] == [1648.1024, 1648.1099, 1648.9999]
 
 
 def test_the_far_file_fills_the_gaps_of_the_near_one():
@@ -51,9 +64,9 @@ def test_the_files_hold_years_owners_and_periods(tmp_path):
     index = json.loads((out / NAME / "index.json").read_text())
     assert index["years"] == [-479, 14, 1648, 1900]
     assert index["changes"] == [{"start": 0, "path": f"{NAME}/changes/0.json"}, {"start": 2, "path": f"{NAME}/changes/2.json"}]
-    assert index["polities"][1] == {"id": "blue", "name": "Blue", "colour": "#6080e0", "names": [[1700, "Old Blue"]]}
+    assert index["polities"][1] == {"id": "blue", "name": "Blue", "colour": "#6080e0", "muted": muted_fill("#6080e0"), "names": [[1700, "Old Blue"]]}
     assert index["water"] == [[[1850, None]], [[None, 1850]], [[None, 1800]]]
-    assert index["treaty_lines"][0]["periods"] == [[1884, 1910]]
+    assert index["treaty_lines"][0]["periods"] == [[1884.1115, 1910.0514]]
     assert json.loads((out / NAME / "changes/2.json").read_text()) == {
         "base": [0, 1, -1],
         "entries": [{"date": "24 October 1648", "note": "Blue settles the island.", "owners": [2, 1]},
@@ -76,8 +89,35 @@ def test_the_files_hold_years_owners_and_periods(tmp_path):
     assert large["colour"] == mark_colour("#f3cbd3")
 
     sets = build_catalogue(out).vectors
-    assert {s.layer for s in sets} == {"states", "inland_water", "peoples"}
+    assert {s.layer for s in sets} == {"states", "inland_water", "peoples", "wars"}
     assert all(s.first_year == -479 and s.publishable for s in sets)
+
+
+def test_the_wars_have_years_and_the_border_change_of_each_step(tmp_path):
+    out = tmp_path / "out"
+    write_world(out, tmp_path / "work")
+    index = json.loads((out / NAME / "index.json").read_text())
+    assert json.loads((out / index["wars"]).read_text()) == [
+        {"id": "island-war", "name": "Island War", "start": 1648, "end": 1648, "steps": 3},
+        {"id": "old-feud", "name": "Old feud", "start": -479, "end": None, "steps": 0, "circa": "s"},
+    ]
+    war = json.loads((out / NAME / "wars/island-war.json").read_text())
+    march, june, outcome = war["steps"]
+    # Two changes came before March 1648, and the third on 24 October.
+    assert [s["change"] for s in war["steps"]] == [1, 1, 2]
+    assert (march["name_date"], march["border_date"]) == (1648, 1648.03)
+    assert march["link"] == {"text": "The old feud", "war": "old-feud", "step": 0}
+    assert march["arrows"][1] == {"side": "b", "phase": 2, "line": [[40, 30], [25, 30]]}
+    assert march["areas"][0] == {"style": "occupied", "side": "r", "atoms": [1]}
+    assert june["battle"] == {"name": "The landing", "url": "https://example.org/landing"}
+    assert outcome["outcome"]["before"] == 1647.9999 and "outcome" not in june
+
+
+@pytest.mark.parametrize("address", ["javascript:alert(1)", "#/war/Other War", "//example.org"])
+def test_a_link_that_is_no_web_address_is_refused(address, tmp_path, monkeypatch):
+    monkeypatch.setitem(WAR_FILES["island-war"]["steps"][0], "link", {"href": address, "text": "Read more"})
+    with pytest.raises(ValueError, match="not a web address"):
+        write_world(tmp_path / "out", tmp_path / "work")
 
 
 def test_size_is_the_reach_from_the_middle():

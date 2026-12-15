@@ -12,6 +12,7 @@ const STATE: MapState = {
   variants: { terrain: 'bedrock', ice: 'thickness' },
   inspect: { lat: 59.3293, lon: 18.0686 },
   compareYear: 1950,
+  war: { id: 'scanian-war', step: 2 },
 };
 
 describe('share link', () => {
@@ -32,7 +33,7 @@ describe('share link', () => {
 
   it('leaves optional parameters out until they are set', () => {
     const query = new URLSearchParams(encodeState(DEFAULT_STATE));
-    expect(['t2', 'rec', 'var', 'p'].filter((key) => query.has(key))).toEqual([]);
+    expect(['t2', 'rec', 'var', 'p', 'war', 'step'].filter((key) => query.has(key))).toEqual([]);
   });
 
   it('drops invalid variants, points and compare dates', () => {
@@ -45,6 +46,13 @@ describe('share link', () => {
 
   it('ignores variant layers named after Object.prototype keys', () => {
     expect(decodeState('var=constructor:x,toString:y,__proto__:z,ice:thickness').variants).toEqual({ ice: 'thickness' });
+  });
+
+  it('counts steps from 1 in the link, and drops a war that could leave its folder', () => {
+    expect(encodeState(STATE)).toContain('war=scanian-war&step=3');
+    expect(decodeState('war=scanian-war').war).toEqual({ id: 'scanian-war', step: 0 });
+    expect(decodeState('war=scanian-war&step=0').war).toEqual({ id: 'scanian-war', step: 0 });
+    expect(decodeState('war=../x&step=2').war).toBeNull();
   });
 
   it('wraps an inspected point like the camera', () => {

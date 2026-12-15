@@ -10,6 +10,7 @@ export const LAYERS = [
   'landscape_change',
   'states',
   'peoples',
+  'wars',
 ] as const;
 export type LayerId = (typeof LAYERS)[number];
 
@@ -57,6 +58,8 @@ export interface MapState {
   inspect: { lat: number; lon: number } | null;
   /** Second date shown side by side, as an astronomical year. */
   compareYear: number | null;
+  /** The war being followed, and its step counted from 0. The date is the step's. */
+  war: { id: string; step: number } | null;
 }
 
 /** 20,000 BCE. */
@@ -69,13 +72,14 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['terrain', 'coastline', 'ice', 'inland_water', 'states', 'peoples'],
+  layers: ['terrain', 'coastline', 'ice', 'inland_water', 'states', 'peoples', 'wars'],
   mode: 'globe',
   release: 'dev',
   reconstruction: null,
   variants: {},
   inspect: null,
   compareYear: null,
+  war: null,
 };
 
 /** Round to about 10 m and wrap longitude, as for the camera. */

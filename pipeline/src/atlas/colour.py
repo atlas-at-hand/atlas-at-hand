@@ -39,6 +39,12 @@ def oklch_to_hex(lightness: float, chroma: float, hue: float) -> str:
     return "#" + "".join(f"{math.floor(min(1, max(0, _encoded(c))) * 255 + 0.5):02x}" for c in channels)
 
 
+def muted_fill(fill: str) -> str:
+    """The paler twin of a state's colour, for states outside the war in view (mutedFill in colors.js)."""
+    lightness, chroma, hue = hex_to_oklch(fill)
+    return oklch_to_hex(min(0.95, lightness + 0.035), chroma * 0.45, hue)
+
+
 def _strong(pastel: str) -> tuple[float, float]:
     """Chroma and hue for a people's colours."""
     _, chroma, hue = hex_to_oklch(pastel)

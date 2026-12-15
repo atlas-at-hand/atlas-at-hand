@@ -83,17 +83,43 @@ export function unproject({ camera, projection, viewport }: View, x: number, y: 
 }
 
 /** The screen point of a place, or null on the far side of the globe. */
-export function project({ camera, projection, viewport }: View, { lat, lon }: Place): { x: number; y: number } | null {
+export function project(view: View, place: Place): { x: number; y: number } | null {
+  return projector(view)(place);
+}
+
+/** `project` for many places in one view. */
+export function projector({ camera, projection, viewport }: View): (place: Place) => { x: number; y: number } | null {
   const f = focal(viewport);
   const h = camera.height / EARTH_RADIUS_M;
-  let [px, py] = [(wrapLongitude(lon - camera.lon) * RAD) / h, ((lat - camera.lat) * RAD) / h];
-  if (projection === 'globe') {
-    const out = basis({ lon, lat })[2];
-    const [x, y, z] = basis(camera).map((axis) => axis[0] * out[0] + axis[1] * out[1] + axis[2] * out[2]) as Vector;
-    if (z * (1 + h) < 1) return null;
-    [px, py] = [x / (1 + h - z), y / (1 + h - z)];
-  }
-  return { x: viewport.width / 2 + px * f, y: viewport.height / 2 - py * f };
+  const axes = basis(camera);
+  return ({ lat, lon }) => {
+    let [px, py] = [(wrapLongitude(lon - camera.lon) * RAD) / h, ((lat - camera.lat) * RAD) / h];
+    if (projection === 'globe') {
+      const out = basis({ lon, lat })[2];
+      const [x, y, z] = axes.map((axis) => axis[0] * out[0] + axis[1] * out[1] + axis[2] * out[2]) as Vector;
+      if (z * (1 + h) < 1) return null;
+      [px, py] = [x / (1 + h - z), y / (1 + h - z)];
+    }
+    return { x: viewport.width / 2 + px * f, y: viewport.height / 2 - py * f };
+  };
+}
+
+/** The camera that shows a box around a place, given in kilometres on the ground, above the lowest `covered` pixels. */
+export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }: Place, width: number, height: number, covered = 0): Camera {
+  // The flat map widens everything away from the equator.
+  const across = projection === 'flat' ? width / Math.max(0.1, Math.cos(lat * RAD)) : width;
+  const perPixel = Math.max(across / viewport.width, height / Math.max(1, viewport.height - covered)) * 1000;
+  const south = ((covered / 2) * perPixel) / EARTH_RADIUS_M / RAD;
+  return limitCamera({ lon, lat: lat - south, height: perPixel * focal(viewport) });
+}
+
+/** A camera part of the way from one to another, turning the shorter way. Heights change by a factor, as zooming does. */
+export function between(from: Camera, to: Camera, part: number): Camera {
+  return limitCamera({
+    lon: from.lon + wrapLongitude(to.lon - from.lon) * part,
+    lat: from.lat + (to.lat - from.lat) * part,
+    height: from.height * (to.height / from.height) ** part,
+  });
 }
 
 /** Keep the camera over the Earth and within the heights the renderer can draw. */

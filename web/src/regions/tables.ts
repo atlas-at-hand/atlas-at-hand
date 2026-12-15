@@ -6,7 +6,7 @@ import type { RegionInfo, Water } from './worker';
 /** The date's content. A null layer is off. */
 export interface RegionView {
   /** Every area's owner, or -1, and each owner's colour. */
-  states: { owners: Int16Array; colours: string[]; borders: string } | null;
+  states: { owners: Int16Array; colours: string[]; borders: string; /** Paler colours for every owner not in focus. */ muted: string[]; focus: ReadonlySet<number> | null } | null;
   /** Whether each dated entry shows. */
   water: { entries: boolean[]; river: string; lake: string; marsh: string } | null;
 }
@@ -54,10 +54,10 @@ export function tables({ numbers, lakes, rivers, marshes }: RegionInfo, { states
   const paint = (shape: number, pixel: ArrayLike<number>) => colours.set(pixel, shape * 4);
 
   if (states) {
-    const inks = stateInks(states.colours);
+    const [inks, muted] = [stateInks(states.colours), stateInks(states.muted)];
     states.owners.forEach((owner, atom) => {
       holders[numbers.atoms + atom] = owner;
-      if (owner >= 0) paint(numbers.atoms + atom, inks[owner]!);
+      if (owner >= 0) paint(numbers.atoms + atom, (states.focus && !states.focus.has(owner) ? muted : inks)[owner]!);
     });
   }
   if (water) {

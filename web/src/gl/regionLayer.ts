@@ -1,4 +1,4 @@
-// Draws areas, borders, coasts, rivers and lakes from the meshes of
+// Draws areas, borders, coasts, rivers, lakes and the ground of a war's step from the meshes of
 // src/regions. The meshes stay on the GPU: a new date uploads only the tables
 // that say who holds each area.
 
@@ -11,13 +11,16 @@ import { unit } from '../regions/topology';
 import type { RegionInfo } from '../regions/worker';
 import { compile, type Device, type Program } from './device';
 import { ease, FADE } from './fade';
+import { GroundLayer, type StepGround } from './groundLayer';
 import { MarkLayer } from './markLayer';
 import { rgb } from './ramp';
 import {
-  AREA_FRAGMENT, AREA_OVERLAY_FRAGMENT, AREA_VERTEX, BLUR_FRAGMENT, DASH_FRAGMENT, DASH_VERTEX, LINE_FRAGMENT,
-  LINE_OVERLAY_FRAGMENT, LINE_VERTEX, MARK_FRAGMENT, MARSH_FRAGMENT, MARSH_VERTEX, MOVE_FRAGMENT,
+  AREA_FRAGMENT, AREA_OVERLAY_FRAGMENT, AREA_VERTEX, BLUR_FRAGMENT, DASH_FRAGMENT, DASH_VERTEX, GROUND_FRAGMENT,
+  GROUND_VERTEX, LINE_FRAGMENT, LINE_OVERLAY_FRAGMENT, LINE_VERTEX, MARK_FRAGMENT, MARSH_FRAGMENT, MARSH_VERTEX,
+  MOVE_FRAGMENT, PATTERN_FRAGMENT, STROKE_FRAGMENT, STROKE_VERTEX,
 } from './regionShaders';
 import { FULL_VERTEX } from './shaders';
+import { cutStraight, pointVertex, segments, Strips, turns } from './strips';
 import { focal, metresPerPixel, EARTH_RADIUS_M, type View } from './view';
 
 export interface RegionScene extends RegionView {
@@ -27,6 +30,8 @@ export interface RegionScene extends RegionView {
   peoples: { marks: Mark[]; moves: Move[] } | null;
   /** Outline owned land at the sea, for when no other layer draws a coast. */
   coasts: boolean;
+  /** What the step of a war marks, above the rest. */
+  ground: StepGround | null;
 }
 
 const PROGRAMS = {
@@ -39,6 +44,9 @@ const PROGRAMS = {
   blur: [FULL_VERTEX, BLUR_FRAGMENT],
   mark: [FULL_VERTEX, MARK_FRAGMENT],
   move: [DASH_VERTEX, MOVE_FRAGMENT],
+  ground: [GROUND_VERTEX, GROUND_FRAGMENT],
+  pattern: [FULL_VERTEX, PATTERN_FRAGMENT],
+  stroke: [STROKE_VERTEX, STROKE_FRAGMENT],
 } as const;
 type Name = keyof typeof PROGRAMS;
 
@@ -50,22 +58,15 @@ const DASH = { width: 1.9, length: 6, gap: 3 };
 const MOVE = { width: 14, gap: 15 };
 const SAMPLES = 4;
 const FLOAT = 4;
-const DASH_FLOATS = 2 * VERTEX_FLOATS + 8;
 
 interface GpuMesh {
   areas: WebGLVertexArrayObject;
-  fill: Pick<Mesh['fill'], 'atoms' | 'marshes' | 'lakes'>;
+  areaVertices: WebGLBuffer;
   lines: WebGLVertexArrayObject;
   vertices: WebGLBuffer;
   sides: WebGLBuffer;
-  groups: Mesh['lines']['groups'];
-}
-
-/** Segments to draw as strips, one per instance. */
-interface Strips {
-  array: WebGLVertexArrayObject;
-  buffer: WebGLBuffer;
-  count: number;
+  /** The numbers it was made from, which the release's regions keep anyway. */
+  mesh: Mesh;
 }
 
 interface Target {
@@ -91,6 +92,7 @@ export class RegionLayer {
   private readonly dashes: Strips;
   private readonly moves: Strips;
   private readonly marks: MarkLayer;
+  private readonly ground: GroundLayer;
   private readonly still = matchMedia('(prefers-reduced-motion: reduce)');
 
   static async create(device: Device, changed: () => void, failed: (error: unknown) => void): Promise<RegionLayer> {
@@ -105,13 +107,14 @@ export class RegionLayer {
     private readonly changed: () => void,
     private readonly failed: (error: unknown) => void,
   ) {
-    [this.dashes, this.moves] = [this.strips(), this.strips()];
+    [this.dashes, this.moves] = [new Strips(device.gl), new Strips(device.gl)];
     this.marks = new MarkLayer(device, programs.blur, programs.mark);
+    this.ground = new GroundLayer(device, programs);
   }
 
   /** True while something is loading, or a date still fades in. */
   get busy(): boolean {
-    return this.loading > 0 || (this.scene !== null && (this.info === null || this.meshes.size === 0 || this.fading < 1 || this.marks.busy));
+    return this.loading > 0 || (this.scene !== null && (this.info === null || this.meshes.size === 0 || this.fading < 1 || this.marks.busy || this.ground.busy));
   }
 
   show(scene: RegionScene | null): void {
@@ -119,9 +122,10 @@ export class RegionLayer {
     this.scene = scene;
     if (!scene) return;
     if (before && before.regions !== scene.regions) throw new Error('a map keeps the regions it started with');
-    if (before?.treatyLines !== scene.treatyLines) this.fillStrips(this.dashes, dashSegments(scene.treatyLines));
+    if (before?.treatyLines !== scene.treatyLines) this.dashes.fill(dashSegments(scene.treatyLines));
+    this.ground.show(scene.ground);
     if (before?.peoples !== scene.peoples) {
-      this.fillStrips(this.moves, moveSegments(scene.peoples?.moves ?? []));
+      this.moves.fill(moveSegments(scene.peoples?.moves ?? []));
       this.marks.show(scene.peoples?.marks ?? [], Boolean(before?.peoples && scene.peoples) && !this.still.matches);
     }
     if (!this.info) {
@@ -144,9 +148,7 @@ export class RegionLayer {
     const { area, areaOverlay, marsh } = this.programs;
     const { areas } = this.targets!;
     this.marks.paintDue();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, areas.sampled);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    this.clearAreas();
     gl.disable(gl.BLEND);
     // Triangles on the far side of the globe turn the other way.
     gl.enable(gl.CULL_FACE);
@@ -157,16 +159,16 @@ export class RegionLayer {
       gl.bindVertexArray(mesh.areas);
     };
     const draw = (program: Program, [start, count]: Run) =>
-      this.turns(view, program, () => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, start * 4));
+      turns(gl, view, program, () => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, start * 4));
     use(area);
-    draw(area, mesh.fill.atoms);
+    draw(area, mesh.mesh.fill.atoms);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (this.scene!.peoples) this.marks.draw(place, terrain);
     if (this.scene!.water) {
       use(marsh);
       gl.uniform1f(marsh.at('pixelRatio'), ratio);
-      for (const { kind, anchor: [lon, lat], run } of mesh.fill.marshes) {
+      for (const { kind, anchor: [lon, lat], run } of mesh.mesh.fill.marshes) {
         gl.uniform1i(marsh.at('delta'), kind === 'delta' ? 1 : 0);
         gl.uniform3fv(marsh.at('anchorAt'), unit(lon, lat));
         gl.uniform2f(marsh.at('anchorLonLat'), (lon * Math.PI) / 180, (lat * Math.PI) / 180);
@@ -174,18 +176,16 @@ export class RegionLayer {
       }
       gl.disable(gl.BLEND);
       use(area);
-      draw(area, mesh.fill.lakes);
+      draw(area, mesh.mesh.fill.lakes);
     }
     gl.disable(gl.CULL_FACE);
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, areas.sampled);
-    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, areas.framebuffer);
-    gl.blitFramebuffer(0, 0, areas.width, areas.height, 0, 0, areas.width, areas.height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    this.resolveAreas();
 
     this.overlay(areaOverlay, areas, place, () => {
       terrain?.(areaOverlay);
       gl.uniform1i(areaOverlay.at('shaded'), terrain ? 1 : 0);
     });
-    if (this.fading < 1 || this.marks.busy) this.changed();
+    if (this.fading < 1 || this.marks.busy || this.ground.busy) this.changed();
   }
 
   /** Rivers, borders and treaty lines, for drawing above the other layers. */
@@ -206,14 +206,14 @@ export class RegionLayer {
     this.device.bind('holders', this.table!.holders);
     gl.bindVertexArray(mesh.lines);
     LINE_GROUPS.forEach((name, channel) => {
-      const [start, count] = mesh.groups[name];
+      const [start, count] = mesh.mesh.lines.groups[name];
       const on = name === 'coasts' ? scene.coasts && scene.states : name === 'borders' ? scene.states : scene.water;
       if (!on || count < 2) return;
       const river = name === 'majorRivers' || name === 'water';
       gl.colorMask(channel === 0, channel === 1, channel === 2, channel === 3);
       gl.uniform1f(line.at('lineWidth'), WIDTHS[name] * (river ? widen : 1) * ratio);
       this.pointLines(mesh, start);
-      this.turns(view, line, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count - 1));
+      turns(gl, view, line, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count - 1));
     });
     gl.colorMask(true, true, true, true);
     gl.blendEquation(gl.FUNC_ADD);
@@ -226,6 +226,16 @@ export class RegionLayer {
     // Patterns along lines grow in whole steps of two, so they stay put on the ground while the map zooms.
     const perRadian = (focal(view.viewport) * EARTH_RADIUS_M) / view.camera.height;
     const steps = 2 ** Math.round(Math.log2(perRadian));
+    const target = this.targets!.areas;
+    this.ground.draw(view, ratio, steps, place, { mesh: mesh.mesh, vertices: mesh.areaVertices }, {
+      channels: () => this.clearAreas(),
+      resolve: () => {
+        this.resolveAreas();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        this.device.bind('drawn', target.texture);
+      },
+    });
+    gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     this.drawStrips(view, this.dashes, dash, place, () => {
       gl.uniform1f(dash.at('lineWidth'), DASH.width * ratio);
@@ -266,12 +276,27 @@ export class RegionLayer {
   }
 
   private drawStrips(view: View, strips: Strips, program: Program, place: (program: Program) => void, set: () => void): void {
-    if (strips.count === 0) return;
-    const { gl } = this.device;
+    if (strips.empty) return;
     place(program);
     set();
-    gl.bindVertexArray(strips.array);
-    this.turns(view, program, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, strips.count));
+    strips.draw(view, program);
+  }
+
+  /** Start drawing areas with smooth edges. */
+  private clearAreas(): void {
+    const { gl } = this.device;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.targets!.areas.sampled);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+
+  /** Average the samples into the texture. */
+  private resolveAreas(): void {
+    const { gl } = this.device;
+    const { sampled, framebuffer, width, height } = this.targets!.areas;
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, sampled);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, framebuffer);
+    gl.blitFramebuffer(0, 0, width, height, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
   }
 
   private async wait<Answer>(answer: Promise<Answer>, use: (answer: Answer) => void): Promise<boolean> {
@@ -328,17 +353,6 @@ export class RegionLayer {
     return mixed;
   }
 
-  /** Draw once, and on a flat map again a turn away, for the part of the world past 180 degrees. */
-  private turns(view: View, program: Program, draw: () => void): void {
-    const { gl } = this.device;
-    const { lon } = view.camera;
-    const turns = view.projection === 'flat' && lon !== 0 ? [0, Math.sign(lon)] : [0];
-    for (const turn of turns) {
-      gl.uniform1f(program.at('turn'), turn * 2 * Math.PI);
-      draw();
-    }
-  }
-
   /** Lay a finished picture over the map. */
   private overlay(program: Program, target: Target, place: (program: Program) => void, set: () => void): void {
     const { gl } = this.device;
@@ -362,8 +376,8 @@ export class RegionLayer {
     };
     const areas = gl.createVertexArray();
     gl.bindVertexArray(areas);
-    buffer(gl.ARRAY_BUFFER, mesh.fill.vertices);
-    this.pointVertex(0, 0, VERTEX_FLOATS * FLOAT);
+    const areaVertices = buffer(gl.ARRAY_BUFFER, mesh.fill.vertices);
+    pointVertex(gl, 0, 0, VERTEX_FLOATS * FLOAT);
     buffer(gl.ARRAY_BUFFER, mesh.fill.shapes);
     gl.enableVertexAttribArray(2);
     gl.vertexAttribIPointer(2, 1, gl.UNSIGNED_SHORT, 0, 0);
@@ -377,17 +391,7 @@ export class RegionLayer {
     const vertices = buffer(gl.ARRAY_BUFFER, mesh.lines.vertices);
     const sides = buffer(gl.ARRAY_BUFFER, mesh.lines.sides);
     gl.bindVertexArray(null);
-    const { atoms, marshes, lakes } = mesh.fill;
-    return { areas, fill: { atoms, marshes, lakes }, lines, vertices, sides, groups: mesh.lines.groups };
-  }
-
-  /** A vertex's point and its longitude and latitude, at two locations in turn. */
-  private pointVertex(location: number, offset: number, stride: number): void {
-    const { gl } = this.device;
-    gl.enableVertexAttribArray(location);
-    gl.vertexAttribPointer(location, 3, gl.FLOAT, false, stride, offset);
-    gl.enableVertexAttribArray(location + 1);
-    gl.vertexAttribPointer(location + 1, 2, gl.FLOAT, false, stride, offset + 3 * FLOAT);
+    return { areas, areaVertices, lines, vertices, sides, mesh };
   }
 
   /** Segments run from each vertex to the next, so both ends read the same buffer, one vertex apart. */
@@ -395,36 +399,10 @@ export class RegionLayer {
     const { gl } = this.device;
     const stride = VERTEX_FLOATS * FLOAT;
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vertices);
-    this.pointVertex(0, start * stride, stride);
-    this.pointVertex(2, (start + 1) * stride, stride);
+    pointVertex(gl, 0, start * stride, stride);
+    pointVertex(gl, 2, (start + 1) * stride, stride);
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.sides);
     gl.vertexAttribIPointer(4, 2, gl.UNSIGNED_SHORT, 0, start * 4);
-  }
-
-  private strips(): Strips {
-    const { gl } = this.device;
-    const [array, buffer] = [gl.createVertexArray(), gl.createBuffer()];
-    gl.bindVertexArray(array);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    const stride = DASH_FLOATS * FLOAT;
-    this.pointVertex(0, 0, stride);
-    this.pointVertex(2, VERTEX_FLOATS * FLOAT, stride);
-    let offset = 2 * VERTEX_FLOATS * FLOAT;
-    for (const [location, size] of [[4, 2], [5, 3], [6, 3]] as const) {
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride, offset);
-      offset += size * FLOAT;
-    }
-    for (let location = 0; location <= 6; location++) gl.vertexAttribDivisor(location, 1);
-    gl.bindVertexArray(null);
-    return { array, buffer, count: 0 };
-  }
-
-  private fillStrips(strips: Strips, numbers: Float32Array): void {
-    const { gl } = this.device;
-    gl.bindBuffer(gl.ARRAY_BUFFER, strips.buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, numbers, gl.DYNAMIC_DRAW);
-    strips.count = numbers.length / DASH_FLOATS;
   }
 
   private target(width: number, height: number, sampled: boolean): Target {
@@ -454,39 +432,13 @@ export class RegionLayer {
   }
 }
 
-const RAD = Math.PI / 180;
-
-/** Lines as segments: both ends, their distance along the line in radians, and two inks. */
-function segments(line: readonly [number, number][], inks: number[]): number[] {
-  const numbers: number[] = [];
-  let distance = 0;
-  for (let i = 1; i < line.length; i++) {
-    const [a, b] = [line[i - 1]!, line[i]!];
-    const [u, v] = [unit(...a), unit(...b)];
-    const next = distance + Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
-    // The flat map shows longitudes from -180 to 180, and a turn more on one side.
-    const turn = Math.floor((a[0] + 180) / 360) * 360;
-    numbers.push(...u, (a[0] - turn) * RAD, a[1] * RAD, ...v, (b[0] - turn) * RAD, b[1] * RAD, distance, next, ...inks);
-    distance = next;
-  }
-  return numbers;
-}
-
-/** Treaty lines, straight in longitude and latitude, cut to at most a degree. */
-export function dashSegments(treatyLines: RegionScene['treatyLines']): Float32Array {
-  return new Float32Array(treatyLines.flatMap(({ inks, lines }) =>
-    lines.flatMap((line) => {
-      const cut = line.slice(0, 1);
-      for (let i = 1; i < line.length; i++) {
-        const [a, b] = [line[i - 1]!, line[i]!];
-        const parts = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))));
-        for (let k = 1; k <= parts; k++) cut.push([a[0] + ((b[0] - a[0]) * k) / parts, a[1] + ((b[1] - a[1]) * k) / parts]);
-      }
-      return segments(cut, inks.flatMap((ink) => rgb(ink)));
-    })));
+/** Treaty lines, straight in longitude and latitude. */
+export function dashSegments(treatyLines: RegionScene['treatyLines']): number[] {
+  return treatyLines.flatMap(({ inks, lines }) =>
+    lines.flatMap((line) => segments(cutStraight(line), inks.flatMap((ink) => rgb(ink)))));
 }
 
 /** Migrations, along the shortest way over the globe. */
-export function moveSegments(moves: readonly Move[]): Float32Array {
-  return new Float32Array(moves.flatMap(({ people, path }) => segments(overGlobe(path), [...rgb(people.ink), ...rgb(people.ink)])));
+export function moveSegments(moves: readonly Move[]): number[] {
+  return moves.flatMap(({ people, path }) => segments(overGlobe(path), [...rgb(people.ink), ...rgb(people.ink)]));
 }

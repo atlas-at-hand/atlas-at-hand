@@ -5,11 +5,22 @@ import { useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
 import { type People, Peoples, peoplesAround } from '../regions/peoples';
 import { regionsAt } from '../regions/regions';
-import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline } from '../regions/timeline';
+import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline, yearOf } from '../regions/timeline';
 import type { LayerId } from '../state/mapState';
+import { groundOf, type Step, type War } from '../wars/wars';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 
-async function json<T>(url: string): Promise<T> {
+/** What the map shows: a year as it stood at its end, or a step of a war as it stood after a border change. */
+export interface Moment {
+  /** For a year, its end (regions/timeline.ts). */
+  date: number;
+  change?: number;
+  /** The polities that matter. The others are paler. */
+  focus?: ReadonlySet<number>;
+  step?: { war: War; step: Step };
+}
+
+export async function json<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
   return (await response.json()) as T;
@@ -67,7 +78,7 @@ export function usePeoples(
 }
 
 /**
- * What the map shows for a year, or null for nothing. While a year loads, the one
+ * What the map shows for a moment, or null for nothing. While one loads, the one
  * before it stays, as the terrain layers do, and `loading` is true.
  */
 export function useRegionScene(
@@ -75,41 +86,50 @@ export function useRegionScene(
   sets: readonly VectorSet[],
   timeline: Timeline | null,
   peoples: Peoples | null,
-  year: number | null,
+  moment: Moment | null,
   coasts: boolean,
   onError: (error: unknown) => void,
 ): { scene: RegionScene | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
   const water = sets.find((set) => set.layer === 'inland_water');
   const peopled = sets.some((set) => set.layer === 'peoples');
-  const mapped = sets.some((set) => year !== null && year >= set.first_year);
-  const [owners, setOwners] = useState<{ timeline: Timeline; year: number; list: Int16Array | null } | null>(null);
-  const wanted = timeline && mapped ? year : null;
+  const mapped = sets.some((set) => moment !== null && (set.layer !== 'wars' || moment.step) && moment.date >= set.first_year);
+  const [owners, setOwners] = useState<{ timeline: Timeline; moment: Moment; list: Int16Array | null } | null>(null);
+  const wanted = timeline && mapped ? moment : null;
   useEffect(() => {
     if (!timeline || wanted === null) return;
     let current = true;
-    timeline.owners(wanted).then((list) => current && setOwners({ timeline, year: wanted, list }), (error) => current && onError(error));
+    timeline.owners(wanted.date, wanted.change).then((list) => current && setOwners({ timeline, moment: wanted, list }), (error) => current && onError(error));
     return () => {
       current = false;
     };
   }, [timeline, wanted, onError]);
 
   const colours = useMemo(() => timeline?.index.polities.map((p) => p.colour) ?? [], [timeline]);
+  const muted = useMemo(() => timeline?.index.polities.map((p) => p.muted) ?? [], [timeline]);
   const shown = owners?.timeline === timeline ? owners : null;
-  const treaties = shown && states ? shown.timeline.index.treaty_lines.filter((line) => shows(shown.year, line.periods)) : [];
+  const treaties = shown && states ? shown.timeline.index.treaty_lines.filter((line) => shows(shown.moment.date, line.periods)) : [];
   // The same lines give the same list, so the map keeps what it has.
   const treatyKey = treaties.map((line) => line.name).join('|');
   const treatyLines = useMemo(() => treaties, [timeline, treatyKey]);
-  const living = (peopled && shown && peoples?.at(shown.year)) || null;
+  const living = (peopled && shown && peoples?.at(shown.moment.date)) || null;
+  const told = shown?.moment.step;
+  const ground = useMemo(() => {
+    if (!told) return null;
+    const [lon, lat] = told.step.view;
+    return { grounds: groundOf(told.war, told.step), anchor: { lat, lon } };
+  }, [told]);
   const scene = useMemo(() => {
     if (!mapped || !timeline || !shown) return null;
     const ink = (set: VectorSet, label: string) => set.legend.find((entry) => entry.label === label)?.colour ?? '#000000';
     return {
       regions: regionsAt(dataUrl(release, timeline.index.regions)),
-      states: states && shown.list ? { owners: shown.list, colours, borders: ink(states, 'Border') } : null,
+      states: states && shown.list
+        ? { owners: shown.list, colours, muted, focus: shown.moment.focus ?? null, borders: ink(states, 'Border') }
+        : null,
       water: water
         ? {
-            entries: timeline.index.water.map((periods) => shows(shown.year, periods)),
+            entries: timeline.index.water.map((periods) => shows(shown.moment.date, periods)),
             river: ink(water, 'River'),
             lake: ink(water, 'Lake'),
             marsh: ink(water, 'Marsh or delta'),
@@ -118,14 +138,15 @@ export function useRegionScene(
       treatyLines,
       peoples: living,
       coasts,
+      ground,
     };
-  }, [release, mapped, timeline, shown, states, water, colours, treatyLines, living, coasts]);
-  return { scene, loading: mapped && (!timeline || shown?.year !== year || (peopled && !peoples)) };
+  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, ground]);
+  return { scene, loading: mapped && (!timeline || shown?.moment !== moment || (peopled && !peoples)) };
 }
 
-/** The peoples the source shows around a place in each year, the smallest first. */
-export function peoplesHere(peoples: Peoples, { lat, lon }: { lat: number; lon: number }, years: readonly number[]) {
-  return years.map((year) => ({ year, here: peoplesAround(peoples.at(year).marks, lat, lon) }));
+/** The peoples the source shows around a place at each date, the smallest first. */
+export function peoplesHere(peoples: Peoples, { lat, lon }: { lat: number; lon: number }, dates: readonly number[]) {
+  return dates.map((date) => ({ year: yearOf(date), here: peoplesAround(peoples.at(date).marks, lat, lon) }));
 }
 
 /** Who holds a place in a year. */
@@ -138,33 +159,36 @@ export interface Holding {
   since: { year: number; change: Change } | null;
 }
 
-export async function holdingAt(release: string, timeline: Timeline, lat: number, lon: number, year: number): Promise<Holding> {
+export async function holdingAt(release: string, timeline: Timeline, lat: number, lon: number, date: number, change?: number): Promise<Holding> {
   const atom = await regionsAt(dataUrl(release, timeline.index.regions)).atomAt(lat, lon);
-  const owners = atom < 0 ? null : await timeline.owners(year);
-  if (!owners) return { year, area: atom >= 0, polity: null, since: null };
+  const owners = atom < 0 ? null : await timeline.owners(date, change);
+  if (!owners) return { year: yearOf(date), area: atom >= 0, polity: null, since: null };
   const polity = timeline.index.polities[owners[atom]!];
   return {
-    year,
+    year: yearOf(date),
     area: true,
-    polity: polity ? { polity, name: polityName(polity, year) } : null,
-    since: await timeline.lastChange(atom, year),
+    polity: polity ? { polity, name: polityName(polity, date) } : null,
+    since: await timeline.lastChange(atom, date, change),
   };
 }
 
-/** The holders of a place in each year the source covers. Null while they load or with nothing to look up. */
+/** The holders of a place in each moment the source covers. Null while they load or with nothing to look up. */
 export function useHoldings(
   release: string,
   timeline: Timeline | null,
   point: { lat: number; lon: number } | null,
-  years: readonly number[],
+  moments: readonly Moment[],
 ): Holding[] | 'failed' | null {
   const [holdings, setHoldings] = useState<Holding[] | 'failed' | null>(null);
-  const key = years.join(',');
+  const key = moments.map(({ date, change }) => `${date}:${change ?? ''}`).join(',');
   useEffect(() => {
     setHoldings(null);
     if (!timeline || !point || key === '') return;
     let current = true;
-    Promise.all(key.split(',').map((year) => holdingAt(release, timeline, point.lat, point.lon, Number(year)))).then(
+    Promise.all(key.split(',').map((moment) => {
+      const [date, change] = moment.split(':') as [string, string];
+      return holdingAt(release, timeline, point.lat, point.lon, Number(date), change === '' ? undefined : Number(change));
+    })).then(
       (found) => current && setHoldings(found),
       () => current && setHoldings('failed'),
     );
@@ -175,17 +199,17 @@ export function useHoldings(
   return holdings;
 }
 
-/** The polities that hold land in a year, by name. */
-export function useHolders(timeline: Timeline | null, year: number): string[] {
+/** The polities that hold land, by name. */
+export function useHolders(timeline: Timeline | null, { date, change }: Moment): string[] {
   const [names, setNames] = useState<string[]>([]);
   useEffect(() => {
     let current = true;
     if (!timeline) setNames([]);
     else {
-      timeline.owners(year).then(
+      timeline.owners(date, change).then(
         (owners) => {
           const held = [...new Set(owners ?? [])].flatMap((owner) => timeline.index.polities[owner] ?? []);
-          if (current) setNames(held.map((polity) => polityName(polity, year)).sort((a, b) => a.localeCompare(b)));
+          if (current) setNames(held.map((polity) => polityName(polity, date)).sort((a, b) => a.localeCompare(b)));
         },
         () => current && setNames([]),
       );
@@ -193,6 +217,6 @@ export function useHolders(timeline: Timeline | null, year: number): string[] {
     return () => {
       current = false;
     };
-  }, [timeline, year]);
+  }, [timeline, date, change]);
   return names;
 }

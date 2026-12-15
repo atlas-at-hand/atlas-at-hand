@@ -25,7 +25,7 @@ export interface People {
   moves: { period: Period; path: Point[] }[];
 }
 
-/** A people's extent in a year. */
+/** A people's extent at a date. */
 export interface Mark {
   people: People;
   range: Range;
@@ -47,31 +47,31 @@ export interface Living {
 }
 
 export class Peoples {
-  /** Years in which something changes, and what each stretch of years between them shows. */
+  /** Dates on which something changes, and what each stretch of time between them shows. */
   private readonly changes: number[];
   private readonly stretches = new Map<number, Living>();
 
   constructor(private readonly list: readonly People[]) {
-    const years = list.flatMap(({ ranges, moves }) => [...ranges, ...moves].flatMap(({ period }) => period));
-    this.changes = [...new Set(years.filter((year) => year !== null))].sort((a, b) => a - b);
+    const dates = list.flatMap(({ ranges, moves }) => [...ranges, ...moves].flatMap(({ period }) => period));
+    this.changes = [...new Set(dates.filter((date) => date !== null))].sort((a, b) => a - b);
   }
 
-  /** The same object for every year of a stretch without changes. */
-  at(year: number): Living {
+  /** The same object for every date of a stretch without changes. */
+  at(date: number): Living {
     // Known by the change that ends it, or -1 for the last.
-    const stretch = this.changes.findIndex((change) => change > year);
+    const stretch = this.changes.findIndex((change) => change > date);
     let living = this.stretches.get(stretch);
-    if (!living) this.stretches.set(stretch, (living = this.find(year)));
+    if (!living) this.stretches.set(stretch, (living = this.find(date)));
     return living;
   }
 
-  private find(year: number): Living {
+  private find(date: number): Living {
     const marks = this.list.flatMap((people) => {
-      const range = people.ranges.find(({ period }) => inPeriod(year, period));
+      const range = people.ranges.find(({ period }) => inPeriod(date, period));
       return range ? [{ people, range }] : [];
     });
     const moves = this.list.flatMap((people) =>
-      people.moves.filter(({ period }) => inPeriod(year, period)).map(({ path }) => ({ people, path })),
+      people.moves.filter(({ period }) => inPeriod(date, period)).map(({ path }) => ({ people, path })),
     );
     return {
       marks: marks.sort((a, b) => b.range.size - a.range.size),

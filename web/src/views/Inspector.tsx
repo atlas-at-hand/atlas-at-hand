@@ -4,11 +4,11 @@ import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogu
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
-import { type Holding, peoplesHere, useHoldings } from '../data/vectors';
+import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
-import type { Timeline } from '../regions/timeline';
+import { endOf, type Timeline } from '../regions/timeline';
 import { store } from '../state/store';
 
 interface Props {
@@ -16,6 +16,8 @@ interface Props {
   catalogue: Catalogue | null;
   point: { lat: number; lon: number } | null;
   year: number;
+  /** What the map shows of states and peoples: the year, or a step of a war. */
+  moment: Moment;
   compareYear: number | null;
   active: ActiveLayer[];
   /** Layers at the compare date, when comparing. */
@@ -37,7 +39,7 @@ const MAX_NEARBY = 5;
  * was made, the other reconstructions' values, and the compare date's value.
  */
 export function Inspector(props: Props) {
-  const { release, catalogue, point, year, active, compare, observations, reconstructionId, timeline, peoples, peoplesFrom } = props;
+  const { release, catalogue, point, year, moment, active, compare, observations, reconstructionId, timeline, peoples, peoplesFrom } = props;
   const rows = useMemo(
     () =>
       active.map((entry) => ({
@@ -54,13 +56,13 @@ export function Inspector(props: Props) {
   const readings = useReadings(release, entries, point);
 
   // The year compared with has its own row, like the other layers.
-  const both = [year, ...(props.compareYear === null ? [] : [props.compareYear])];
-  const years = both.filter((y) => (timeline?.changeAt(y) ?? -1) >= 0);
-  const holdings = useHoldings(release, timeline, point, years);
+  const both: Moment[] = [moment, ...(props.compareYear === null ? [] : [{ date: endOf(props.compareYear) }])];
+  const held = both.filter((m) => (m.change ?? timeline?.changeAt(m.date) ?? -1) >= 0);
+  const holdings = useHoldings(release, timeline, point, timeline ? held : []);
 
   const close = useMemo(() => (point ? nearby(observations, point, year).slice(0, MAX_NEARBY) : []), [observations, point, year]);
 
-  const living = peoples && peoplesFrom !== null && point ? peoplesHere(peoples, point, both.filter((y) => y >= peoplesFrom)) : [];
+  const living = peoples && peoplesFrom !== null && point ? peoplesHere(peoples, point, both.map((m) => m.date).filter((date) => date >= peoplesFrom)) : [];
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);
@@ -74,7 +76,7 @@ export function Inspector(props: Props) {
       </header>
       {/* Two decimals, about 1 km: the finest grid shown is 2 arc-minutes (3.7 km). */}
       <p>{formatCoordinates(point, 2)}</p>
-      {readable.length === 0 && years.length === 0 && living.length === 0 && <p>{t('inspectNothing')}</p>}
+      {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && <p>{t('inspectNothing')}</p>}
       {readable.length > 0 && !readings && <p>{t('inspectLoading')}</p>}
       {readings &&
         readable.map(({ entry, others, compared }) => (
@@ -97,12 +99,12 @@ export function Inspector(props: Props) {
             )}
           </div>
         ))}
-      {years.length > 0 && (
+      {timeline && held.length > 0 && (
         <div className="reading" data-testid="reading-states">
           <h3>{t('layer.states')}</h3>
           {holdings === null && <p>{t('inspectLoading')}</p>}
           {holdings === 'failed' && <p>{t('readingFailed')}</p>}
-          {Array.isArray(holdings) && holdings.map((holding) => <HoldingLines key={holding.year} holding={holding} />)}
+          {Array.isArray(holdings) && holdings.map((holding, i) => <HoldingLines key={i} holding={holding} />)}
         </div>
       )}
       {living.length > 0 && (

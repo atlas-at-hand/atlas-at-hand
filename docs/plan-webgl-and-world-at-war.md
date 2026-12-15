@@ -241,6 +241,18 @@ It comes in five parts, each its own pull request:
 
 Left for step 6: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
 
+#### Results of part 2 (2026-12-15)
+
+- **The app has a Wars layer**, on by default. It lists the wars of the selected year (2,307 in all). A war opens with its first step. Each step moves the map to its view and shows its text, facts, markers, arrows, areas and fronts, and a legend in the war's own words. The outcome shows the land that changed hands. The 949 wars without steps show their summary and sources.
+- **A step shows the borders of its own day**, not the end of its year. World at War's dates are therefore stored with month and day: 1648.1024 is 24 October 1648. A test compares borders, water, peoples and the sides' names in all 6,482 steps with World at War's own code, and finds no difference.
+- **Looks:** a test checks that every ink, marker kind and area style in World at War's lists has a look in the atlas.
+- **Differences from World at War:** a marker's name moves to another side, or waits until its marker is pointed at, when names would overlap. Arrows have a light edge, since the atlas's deep sea is dark. Sea-level dots are hidden while a war is open.
+- **Speed:** following six steps of the Second World War at a phone's size stays at 60 frames a second on the Mac, also with its CPU slowed four times.
+- **Size:** 32 MB of war files, one per war. The list is 54 KB compressed.
+- **Links:** `war=` and `step=` name the open step. Changing the date closes the war.
+
+Left for part 4: a link with `war=` but no camera should go to the step's view, and the browser's back button should leave a war.
+
 ### Step 6. Switch over
 
 Point the World at War site at the atlas, or redirect it, and keep its URLs and storage keys working. Update the battle sites (`waw-battle-*`), which share World at War's probe and compare tools and link to it. Keep World at War's attribution, as its `NOTICE.md` requires.
