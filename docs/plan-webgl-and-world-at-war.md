@@ -271,7 +271,7 @@ With it came two changes the owner asked for:
 Then the owner asked for a map that shows what the land looked like, as closely as possible, in place of the height colours:
 
 - **The app has a Landscape layer**, on by default: NASA's satellite picture of 2004 without the sea, plus the change in colour since each date. The change comes from the climate and vegetation of Beyer et al. 2020, every 1,000 years: a place takes the mean colour of the 40 places today that are most like it. Coast, sea and ice come from the chosen reconstruction. Both sources allow publishing.
-- **Heights and coastlines** are off by default and folded away in the panel. Heights take the landscape's place when switched on.
+- **The list of layers** is folded away behind one line at the bottom of the panel, since the defaults suit most visitors. Heights and coastlines are last in it and off by default. Heights take the landscape's place when switched on.
 - **Over the landscape**, states are a light veil with pale borders, peoples' marks are softer and names are light. Ice edges are rounded, since the corners of the models' one-degree cells are no evidence.
 - **It is an estimate**, and the layer says so. Three gaps are known. The climate model keeps the Sahara a desert 11,000 to 5,000 years ago, when the evidence shows grassland. Today's fields, towns and reservoirs are in the picture at every date, because farmland over time (HYDE 3.3) could not be fetched by a program. Land that the sea covers today has smooth, estimated colours.
 - **Checks:** the land and ice masks equal the pipeline's, as before. The shared renderer case has a small landscape.

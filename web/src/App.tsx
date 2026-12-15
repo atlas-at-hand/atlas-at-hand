@@ -199,17 +199,8 @@ export function App() {
         {!warring && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
           <WarList wars={wars} year={state.year} onOpen={openWar} />
         )}
-        <fieldset>
-          <legend>{t('layers')}</legend>
-          {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
-          {status === 'error' && <p className="error">{t('catalogueError')}</p>}
-          <ReconstructionPicker catalogue={catalogue} chosen={state.reconstruction} />
-          {LAYERS.filter((layer) => !MEASURING.includes(layer)).map(layerRow)}
-          <details open={MEASURING.some((layer) => state.layers.includes(layer)) || undefined}>
-            <summary>{t('measuring')}</summary>
-            {MEASURING.map(layerRow)}
-          </details>
-        </fieldset>
+        {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
+        {status === 'error' && <p className="error">{t('catalogueError')}</p>}
         {vectorError && <p className="error">{t('mapError', { reason: vectorError })}</p>}
         <fieldset className="modes">
           <legend>{t('view')}</legend>
@@ -241,6 +232,13 @@ export function App() {
           polities={timeline?.index.polities ?? []}
           peoplesFrom={vectors.find((set) => set.layer === 'peoples')?.first_year ?? null}
         />
+        <details className="layers">
+          <summary>{t('layers')}</summary>
+          <ReconstructionPicker catalogue={catalogue} chosen={state.reconstruction} />
+          {LAYERS.filter((layer) => !MEASURING.includes(layer)).map(layerRow)}
+          <h2>{t('measuring')}</h2>
+          {MEASURING.map(layerRow)}
+        </details>
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (

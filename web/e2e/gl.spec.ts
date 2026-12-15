@@ -189,6 +189,7 @@ test('a missing slice says so and keeps the rest of the map', async ({ page }) =
   await page.route('**/data/gl-case/model/21ka/ice-thickness.webp', (route) => route.fulfill({ status: 404 }));
   await page.goto('/?r=gl-case&t=-19999&layers=terrain,ice&var=ice:thickness');
   await expect(page.getByRole('alert')).toContainText('ice-thickness.webp failed with 404');
+  await page.locator('summary', { hasText: 'Layers' }).click();
   await page.getByRole('checkbox', { name: 'Ice and glaciers' }).uncheck();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await settled(page);
@@ -323,6 +324,7 @@ test('a click on a capital says whose it is, and the layer goes off', async ({ p
   await expect(reading).toContainText('Crimson · Capital of Red');
   await expect(reading).toContainText('Crimson · Summer seat of Old Blue');
   expect(params(page).get('p')).toBe('30,-5');
+  await page.locator('summary', { hasText: 'Layers' }).click();
   await page.getByLabel('Names and capitals').uncheck();
   await expectNames(page, []);
   await page.getByLabel('Names and capitals').check();

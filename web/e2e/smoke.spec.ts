@@ -50,6 +50,8 @@ function watchForErrors(page: Page): string[] {
   return errors;
 }
 
+/** The list of layers is folded away. */
+const openLayers = (page: Page) => page.locator('summary', { hasText: 'Layers' }).click();
 const params = (page: Page) => new URL(page.url()).searchParams;
 
 test('globe renders and state survives a reload', async ({ page }) => {
@@ -61,9 +63,8 @@ test('globe renders and state survives a reload', async ({ page }) => {
   await expect(page.getByLabel('Ice and glaciers')).toBeChecked();
   await expect(page.getByLabel('Coastlines and sea level')).not.toBeChecked();
 
-  // Heights and coastlines are folded away until one of them is on.
   await expect(page.getByLabel('Coastlines and sea level')).toBeHidden();
-  await page.getByText('Heights and coastlines').click();
+  await openLayers(page);
   await page.getByLabel('Coastlines and sea level').check();
   await expect.poll(() => params(page).get('layers')).toBe('coastline,ice');
   await expect(page.getByTestId('layer-status-coastline')).toBeVisible();
@@ -172,6 +173,7 @@ test('variants and reconstructions switch the product and stay in the link', asy
   const errors = watchForErrors(page);
   await page.goto('/?t=-19999&layers=terrain,ice&mode=globe');
 
+  await openLayers(page);
   await page.getByRole('radio', { name: 'Bedrock beneath the ice' }).check();
   await expect.poll(() => params(page).get('var')).toBe('terrain:bedrock');
   await page.getByRole('radio', { name: 'Top surface' }).check();
@@ -205,6 +207,7 @@ test('the inspector lists sea-level observations near its point, with the coastl
   await page.goto('/?t=-19999&layers=coastline&mode=flat&p=0,0');
   await expect(page.getByTestId('reading-observations')).toContainText('observed -120.0 m (-123.0 m to -117.0 m), model -118 m');
 
+  await openLayers(page);
   await page.getByLabel('Coastlines and sea level').uncheck();
   await expect(page.getByTestId('reading-observations')).toHaveCount(0);
   expect(errors).toEqual([]);
