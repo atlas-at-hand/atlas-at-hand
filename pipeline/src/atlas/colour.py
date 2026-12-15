@@ -39,7 +39,17 @@ def oklch_to_hex(lightness: float, chroma: float, hue: float) -> str:
     return "#" + "".join(f"{math.floor(min(1, max(0, _encoded(c))) * 255 + 0.5):02x}" for c in channels)
 
 
+def _strong(pastel: str) -> tuple[float, float]:
+    """Chroma and hue for a people's colours."""
+    _, chroma, hue = hex_to_oklch(pastel)
+    return min(0.12, max(0.07, chroma * 1.6)), hue
+
+
+def mark_colour(pastel: str) -> str:
+    """A fuller colour in the hue of a pastel, for a people's soft mark on a light map (peopleColors in colors.js)."""
+    return oklch_to_hex(0.74, *_strong(pastel))
+
+
 def line_ink(pastel: str) -> str:
     """A strong ink in the hue of a pastel fill, for lines on a light map (peopleColors in colors.js)."""
-    _, chroma, hue = hex_to_oklch(pastel)
-    return oklch_to_hex(0.42, min(0.13, max(0.07, min(0.12, chroma * 1.6))), hue)
+    return oklch_to_hex(0.42, *_strong(pastel))

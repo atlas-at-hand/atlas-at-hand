@@ -1,9 +1,11 @@
+import { Fragment } from 'react';
 import { formatYear } from '../chronology';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
 import { formatResolution, shownDate, sourceDate } from '../data/describe';
 import { useHolders } from '../data/vectors';
 import { eraLabels, locale, t } from '../i18n';
+import { type Peoples } from '../regions/peoples';
 import type { Timeline } from '../regions/timeline';
 import type { MapState } from '../state/mapState';
 
@@ -14,9 +16,10 @@ interface Props {
   compare: ActiveLayer[] | null;
   vectors: VectorSet[];
   timeline: Timeline | null;
+  peoples: Peoples | null;
 }
 
-export function TextView({ state, active, compare, vectors, timeline }: Props) {
+export function TextView({ state, active, compare, vectors, timeline, peoples }: Props) {
   return (
     <article className="text-view" data-testid="text-view">
       <h2>{formatYear(state.year, locale, eraLabels)}</h2>
@@ -42,7 +45,7 @@ export function TextView({ state, active, compare, vectors, timeline }: Props) {
             {entry ? (
               <LayerDetails entry={entry} compared={compare?.find((c) => c.layer === layer)} />
             ) : set ? (
-              <VectorDetails set={set} year={state.year} timeline={timeline} />
+              <VectorDetails set={set} year={state.year} timeline={timeline} peoples={peoples} />
             ) : (
               <p>{t('noData')}</p>
             )}
@@ -53,8 +56,14 @@ export function TextView({ state, active, compare, vectors, timeline }: Props) {
   );
 }
 
-function VectorDetails({ set, year, timeline }: { set: VectorSet; year: number; timeline: Timeline | null }) {
+function VectorDetails({ set, year, timeline, peoples }: { set: VectorSet; year: number } & Pick<Props, 'timeline' | 'peoples'>) {
   const names = useHolders(set.layer === 'states' ? timeline : null, year);
+  const here = set.layer === 'peoples' ? peoples?.at(year) : undefined;
+  const lists = [
+    ['holdersTitle', names],
+    ['peoplesTitle', (here?.marks ?? []).map(({ people }) => people.name).sort((a, b) => a.localeCompare(b))],
+    ['migrationsTitle', here?.moving ?? []],
+  ] as const;
   if (year < set.first_year) {
     return <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>;
   }
@@ -62,12 +71,12 @@ function VectorDetails({ set, year, timeline }: { set: VectorSet; year: number; 
     <>
       {!set.publishable && <p className="notice">{t('internalOnly')}</p>}
       <dl>
-        {names.length > 0 && (
-          <>
-            <dt>{t('holdersTitle')}</dt>
-            <dd>{names.join('; ')}</dd>
-          </>
-        )}
+        {lists.map(([title, items]) => items.length > 0 && (
+          <Fragment key={title}>
+            <dt>{t(title)}</dt>
+            <dd>{items.join('; ')}</dd>
+          </Fragment>
+        ))}
         <dt>{t('evidence')}</dt>
         <dd>
           {t(`evidence.${set.evidence_class}`)}: {set.title}

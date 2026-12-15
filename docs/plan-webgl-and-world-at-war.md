@@ -191,31 +191,37 @@ Port World at War's globe layer by layer:
 1. atom fills, with owner colours from a small texture and fades between dates in the shader;
 2. lines built from quads with round joins: borders between different owners, coasts, rivers, dashed colonial and treaty lines, the graticule;
 3. relief, heat marks drawn into a longitude and latitude framebuffer and blurred once per list of peoples, marshes;
-4. step areas and arrows.
+4. step areas and arrows (moved to step 5 on 2026-12-15).
 
 Keep labels, capitals and markers in the DOM, placed from longitude and latitude, because they carry text and accessibility roles.
 
 #### Results so far (2026-12-15)
 
-Items 1 and 2 are built; 3 and 4 are not. The app has a new layer, States and borders, and Rivers and inland water now has data. Both are on by default and show from 3000 BCE.
+Items 1 to 3 are built, and item 4 moved to step 5. The app has two new layers, States and borders and Peoples and migrations, and Rivers and inland water now has data. All three are on by default and show from 3000 BCE.
 
-- **Data:** `atlas fetch` takes the 67 built files from World at War's site, and `atlas derive world-at-war-2026-12-14` turns them into one file of areas, an index, and 38 files of border changes (6 MB, of which 1.1 MB compressed loads for the first date after 3000 BCE, and nothing before). Dates become astronomical years, and a year shows as it stood at its end. World at War's own repository is unchanged.
+- **Data:** `atlas fetch` takes the 67 built files from World at War's site, and `atlas derive world-at-war-2026-12-14` turns them into one file of areas, an index, a file of peoples, and 62 files of border changes (7 MB, of which 1.4 MB compressed loads for the first date after 3000 BCE, and nothing before). Dates become astronomical years, and a year shows as it stood at its end. World at War's own repository is unchanged.
 - **Areas and lines:** a worker in the browser makes triangles and lines at two levels of detail. They stay on the GPU, and a new date replaces only a small table of owners and colours, so a border shows where its two sides have different owners.
+- **Peoples without a state:** each year's outlines are painted on a small picture of the world and blurred once on the GPU. With terrain on, the marks stay on the date's land, because the outlines run across bays and lakes. While the date slides, they are painted at most every 150 ms.
+- **Migrations:** chevrons along the shortest way over the globe, with a light edge so that dark inks show on deep sea. World at War has no such edge.
+- **Marshes and deltas:** World at War's patterns, from about 5.7 km per pixel and closer.
 - **Replaced by the atlas's own:** World at War's relief picture (the terrain shades the areas) and its 10-degree graticule (the atlas draws lines every 30 degrees). With the coastline layer on, its coast for the date is drawn instead of the modern outlines of the areas.
-- **Inspector and text view:** the holder of a place, the latest change there with World at War's note, and the list of polities holding land.
+- **Inspector and text view:** the holder of a place, the latest change there with World at War's note, the peoples around it with their notes and sources, and the lists of polities, peoples and migrations.
 
 | Check | Result |
 | --- | --- |
 | Owners, polity names, dated water and treaty lines against World at War's own code, every year from 3000 BCE to 2026 | No difference in 5,026 years. |
+| Peoples, migrations and marshes against World at War's own code, same years | No difference. In 404 years two peoples of almost equal size, far apart, are drawn in the other order, which changes nothing on the map. |
 | Colour on the map against an independent lookup of the area and its owner, 32,194 places in six views on the globe and the flat map | No difference. |
-| Turning, zooming and panning in 1900 with every layer, at 824 × 1830 pixels on the M1 | 60 fps with no late frame. With the CPU slowed 6 times, one late frame of 240 while zooming. |
-| Dragging the date through four centuries in 4 seconds | No late frame. With the CPU slowed 6 times, 5 late frames of 236. |
+| Turning, zooming and panning in 1900 with every layer, at 824 × 1830 pixels on the M1 | 60 fps, with at most 2 late frames of 240 while zooming. With the CPU slowed 6 times, at most 4. |
+| Dragging the date through four centuries in 4 seconds | No late frame. With the CPU slowed 6 times, 11 late frames of 230 around 400 CE and 21 of 220 around 1900 (6 and 10 without peoples). |
 
 Seen in the data, not changed: areas follow today's land, so the Netherlands of 1648 includes Flevoland, and some rivers (Mackenzie, Nile) have narrow areas of their own along them.
 
+**Item 4, moved to step 5:** step areas and arrows belong to the steps of a war (6,482 steps in 1,358 wars), and the app has no wars until step 5 brings the content. Until then nothing would show them.
+
 ### Step 5. World at War's content and tools
 
-Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline.
+Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
 
 ### Step 6. Switch over
 

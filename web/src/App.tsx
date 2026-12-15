@@ -21,7 +21,8 @@ import {
   useObservations,
 } from './data/observations';
 import type { ObservationSet, VectorSet } from './data/catalogue';
-import { activeVectors, useRegionScene, useTimeline } from './data/vectors';
+import { activeVectors, usePeoples, useRegionScene, useTimeline } from './data/vectors';
+import { type Peoples } from './regions/peoples';
 import { shows, type Timeline } from './regions/timeline';
 import { eraLabels, type MessageKey, locale, t } from './i18n';
 import {
@@ -96,10 +97,11 @@ export function App() {
   const failed = useCallback((error: unknown) => setVectorError(error instanceof Error ? error.message : String(error)), []);
   useEffect(() => setVectorError(null), [vectors, state.year, state.compareYear]);
   const timeline = useTimeline(state.release, vectors, [state.year, state.compareYear], failed);
+  const peoples = usePeoples(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself.
   const coasts = !state.layers.includes('coastline');
-  const regions = useRegionScene(state.release, vectors, timeline, state.year, coasts, failed);
-  const compareRegions = useRegionScene(state.release, vectors, timeline, state.compareYear, coasts, failed);
+  const regions = useRegionScene(state.release, vectors, timeline, peoples, state.year, coasts, failed);
+  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, state.compareYear, coasts, failed);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
     const year = second ? state.compareYear! : state.year;
@@ -155,7 +157,7 @@ export function App() {
                 compared={compareActive?.find((a) => a.layer === layer)}
               />
               {vectors.filter((set) => set.layer === layer).map((set) => (
-                <VectorStatus key={set.id} set={set} year={state.year} timeline={timeline} />
+                <VectorStatus key={set.id} set={set} year={state.year} timeline={timeline} peoples={peoples} />
               ))}
               {layer === 'coastline' && observationSet && (
                 <ObservationStatus
@@ -192,11 +194,13 @@ export function App() {
           observations={observations}
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}
+          peoples={peoples}
+          peoplesFrom={vectors.find((set) => set.layer === 'peoples')?.first_year ?? null}
         />
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} active={active} compare={compareActive} vectors={vectors} timeline={timeline} />
+          <TextView state={state} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}
@@ -211,10 +215,16 @@ export function App() {
 }
 
 /** What a vector layer shows for the date, or where its source starts. */
-function VectorStatus({ set, year, timeline }: { set: VectorSet; year: number; timeline: Timeline | null }) {
+function VectorStatus({ set, year, timeline, peoples }: {
+  set: VectorSet;
+  year: number;
+  timeline: Timeline | null;
+  peoples: Peoples | null;
+}) {
   const mapped = year >= set.first_year;
   const change = mapped && set.layer === 'states' ? (timeline?.changeAt(year) ?? -1) : -1;
   const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(year, line.periods));
+  const moving = set.layer === 'peoples' && mapped ? (peoples?.at(year).moving ?? []) : [];
   return (
     <div className="layer-status" data-testid={`layer-status-${set.layer}`}>
       {!mapped && <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>}
@@ -229,6 +239,8 @@ function VectorStatus({ set, year, timeline }: { set: VectorSet; year: number; t
               </>
             )}
           </p>
+          {set.layer === 'peoples' && <p>{t('peoplesLegend')}</p>}
+          {moving.length > 0 && <p>{t('movesLegend', { names: moving.join(', ') })}</p>}
           <ul className="legend">
             {set.legend.map(({ label, colour }) => (
               <li key={label}>

@@ -31,9 +31,11 @@ export interface RegionIndex {
   years: number[];
   /** Files of changes, and the number of the first change in each. */
   changes: { start: number; path: string }[];
-  /** When each dated lake, canal or drowned river shows. */
+  /** When each dated lake, canal, drowned river or marsh shows. */
   water: Period[][];
   treaty_lines: TreatyLine[];
+  /** The file of peoples.ts. */
+  peoples: string;
 }
 
 export interface Change {

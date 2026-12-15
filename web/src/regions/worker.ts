@@ -13,6 +13,8 @@ export interface RegionInfo {
   numbers: ShapeNumbers;
   lakes: Water[];
   rivers: Water[];
+  /** Each marsh's dated entry. */
+  marshes: number[];
 }
 
 export type Question = { kind: 'info' } | { kind: 'mesh'; level: number } | { kind: 'atom'; lat: number; lon: number };
@@ -32,7 +34,7 @@ const water = (shapes: { r?: number; w?: number }[]): Water[] => shapes.map(({ r
 function answer(known: Topology, question: Question): RegionInfo | Mesh | number {
   switch (question.kind) {
     case 'info':
-      return { numbers: shapeNumbers(known), lakes: water(known.lakes), rivers: water(known.rivers) };
+      return { numbers: shapeNumbers(known), lakes: water(known.lakes), rivers: water(known.rivers), marshes: known.marshes.map(({ w }) => w) };
     case 'mesh':
       return buildMesh(known, question.level);
     case 'atom':
@@ -47,7 +49,7 @@ addEventListener('message', async ({ data }: MessageEvent<Request>) => {
     topology ??= load(data.url);
     const result = answer(await topology, data);
     const parts = typeof result === 'object' && 'fill' in result
-      ? [...Object.values(result.fill), result.lines.vertices, result.lines.sides].map((array) => array.buffer as ArrayBuffer)
+      ? [result.fill.vertices, result.fill.shapes, result.fill.indices, result.lines.vertices, result.lines.sides].map((array) => array.buffer as ArrayBuffer)
       : [];
     post({ id: data.id, answer: result }, parts);
   } catch (error) {

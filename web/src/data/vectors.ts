@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
+import { type People, Peoples, peoplesAround } from '../regions/peoples';
 import { regionsAt } from '../regions/regions';
 import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline } from '../regions/timeline';
 import type { LayerId } from '../state/mapState';
@@ -43,6 +44,28 @@ export function useTimeline(
   return loaded?.path === path ? loaded.timeline : null;
 }
 
+/** The release's peoples, loaded when that layer is on and a date needs them. */
+export function usePeoples(
+  release: string,
+  sets: readonly VectorSet[],
+  timeline: Timeline | null,
+  onError: (error: unknown) => void,
+): Peoples | null {
+  const path = timeline && sets.some((set) => set.layer === 'peoples') ? dataUrl(release, timeline.index.peoples) : null;
+  const [loaded, setLoaded] = useState<{ path: string; peoples: Peoples } | null>(null);
+  // Kept while the layer is off, so turning it on again is instant.
+  const there = loaded?.path === path;
+  useEffect(() => {
+    if (!path || there) return;
+    let current = true;
+    json<People[]>(path).then((peoples) => current && setLoaded({ path, peoples: new Peoples(peoples) }), (error) => current && onError(error));
+    return () => {
+      current = false;
+    };
+  }, [path, there, onError]);
+  return there ? loaded!.peoples : null;
+}
+
 /**
  * What the map shows for a year, or null for nothing. While a year loads, the one
  * before it stays, as the terrain layers do, and `loading` is true.
@@ -51,13 +74,15 @@ export function useRegionScene(
   release: string,
   sets: readonly VectorSet[],
   timeline: Timeline | null,
+  peoples: Peoples | null,
   year: number | null,
   coasts: boolean,
   onError: (error: unknown) => void,
 ): { scene: RegionScene | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
   const water = sets.find((set) => set.layer === 'inland_water');
-  const mapped = [states, water].some((set) => set && year !== null && year >= set.first_year);
+  const peopled = sets.some((set) => set.layer === 'peoples');
+  const mapped = sets.some((set) => year !== null && year >= set.first_year);
   const [owners, setOwners] = useState<{ timeline: Timeline; year: number; list: Int16Array | null } | null>(null);
   const wanted = timeline && mapped ? year : null;
   useEffect(() => {
@@ -75,6 +100,7 @@ export function useRegionScene(
   // The same lines give the same list, so the map keeps what it has.
   const treatyKey = treaties.map((line) => line.name).join('|');
   const treatyLines = useMemo(() => treaties, [timeline, treatyKey]);
+  const living = (peopled && shown && peoples?.at(shown.year)) || null;
   const scene = useMemo(() => {
     if (!mapped || !timeline || !shown) return null;
     const ink = (set: VectorSet, label: string) => set.legend.find((entry) => entry.label === label)?.colour ?? '#000000';
@@ -86,13 +112,20 @@ export function useRegionScene(
             entries: timeline.index.water.map((periods) => shows(shown.year, periods)),
             river: ink(water, 'River'),
             lake: ink(water, 'Lake'),
+            marsh: ink(water, 'Marsh or delta'),
           }
         : null,
       treatyLines,
+      peoples: living,
       coasts,
     };
-  }, [release, mapped, timeline, shown, states, water, colours, treatyLines, coasts]);
-  return { scene, loading: mapped && (!timeline || shown?.year !== year) };
+  }, [release, mapped, timeline, shown, states, water, colours, treatyLines, living, coasts]);
+  return { scene, loading: mapped && (!timeline || shown?.year !== year || (peopled && !peoples)) };
+}
+
+/** The peoples the source shows around a place in each year, the smallest first. */
+export function peoplesHere(peoples: Peoples, { lat, lon }: { lat: number; lon: number }, years: readonly number[]) {
+  return years.map((year) => ({ year, here: peoplesAround(peoples.at(year).marks, lat, lon) }));
 }
 
 /** Who holds a place in a year. */

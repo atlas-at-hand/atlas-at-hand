@@ -4,7 +4,8 @@ import pytest
 from made_up_world import CHUNKS, FAR, NAME, NEAR, write_world
 
 from atlas.catalogue import build_catalogue
-from atlas.colour import hex_to_oklch, line_ink, oklch_to_hex
+from atlas.colour import hex_to_oklch, line_ink, mark_colour, oklch_to_hex
+from atlas.derivations.world_at_war import size
 from atlas.importers.world_at_war import join_topology, key_year
 
 
@@ -51,7 +52,7 @@ def test_the_files_hold_years_owners_and_periods(tmp_path, monkeypatch):
     assert index["years"] == [-479, 14, 1648, 1900]
     assert index["changes"] == [{"start": 0, "path": f"{NAME}/changes/0.json"}, {"start": 2, "path": f"{NAME}/changes/2.json"}]
     assert index["polities"][1] == {"id": "blue", "name": "Blue", "colour": "#6080e0", "names": [[1700, "Old Blue"]]}
-    assert index["water"] == [[[1850, None]], [[None, 1850]]]
+    assert index["water"] == [[[1850, None]], [[None, 1850]], [[None, 1800]]]
     assert index["treaty_lines"][0]["periods"] == [[1884, 1910]]
     assert json.loads((out / NAME / "changes/2.json").read_text()) == {
         "base": [0, 1, -1],
@@ -64,10 +65,24 @@ def test_the_files_hold_years_owners_and_periods(tmp_path, monkeypatch):
     assert regions["rivers"] == [{"arcs": [[7]], "n": "Long", "r": 0}, {"arcs": [[11]], "n": "Short", "r": 0, "w": 1}]
     assert regions["lakes"][0] == {"arcs": [[[6]]], "r": 0, "w": 0}
 
-    states, water = build_catalogue(out).vectors
-    assert (states.layer, water.layer) == ("states", "inland_water")
-    assert states.first_year == water.first_year == -479
-    assert states.publishable and water.publishable
+    # A marsh finds its period after those of the dated water.
+    assert (regions["marshes"][0]["kind"], regions["marshes"][0]["w"]) == ("marsh", 2)
+
+    small, large = json.loads((out / index["peoples"]).read_text())
+    assert (small["name"], small["sources"], small["moves"]) == ("Small people", ["A book"], [])
+    assert small["ranges"][0]["period"] == [500, 1500] and large["ranges"][0]["period"] == [-479, 1500]
+    assert small["ranges"][0]["size"] < large["ranges"][0]["size"]
+    assert large["moves"] == [{"period": [1000, 1100], "path": [[-150, 0], [-110, 0]]}]
+    assert large["colour"] == mark_colour("#f3cbd3")
+
+    sets = build_catalogue(out).vectors
+    assert {s.layer for s in sets} == {"states", "inland_water", "peoples"}
+    assert all(s.first_year == -479 and s.publishable for s in sets)
+
+
+def test_size_is_the_reach_from_the_middle():
+    # The middle of this square lies on the equator, and its corners about 14.1 degrees away.
+    assert size([[[170, -10], [190, -10], [190, 10], [170, 10]]]) == pytest.approx(0.2462, abs=1e-3)
 
 
 def test_a_border_file_that_misses_changes_is_refused(tmp_path, monkeypatch):

@@ -8,11 +8,14 @@ export interface RegionView {
   /** Every area's owner, or -1, and each owner's colour. */
   states: { owners: Int16Array; colours: string[]; borders: string } | null;
   /** Whether each dated entry shows. */
-  water: { entries: boolean[]; river: string; lake: string } | null;
+  water: { entries: boolean[]; river: string; lake: string; marsh: string } | null;
 }
 
 /** Finer lakes and rivers show as the map zooms in: the highest rank, and the most metres per CSS pixel it shows at. */
-const WATER_TIERS = [[5, Infinity], [7, 3_170], [9, 1_790], [Infinity, 1_100]] as const;
+const WATER_TIERS = [[5, Infinity], [5.5, 5_700], [7, 3_170], [9, 1_790], [Infinity, 1_100]] as const;
+
+/** Marshes have no rank in the source. This one brings them in between the large lakes and the finer ones. */
+const MARSH_RANK = 5.5;
 
 /** Changes when other ranks come into view. */
 export function waterTier(metresPerPixel: number): number {
@@ -22,6 +25,8 @@ export function waterTier(metresPerPixel: number): number {
 const WIDTH = 256;
 export const STATE_OPACITY = 0.8;
 const LAKE_OPACITY = 0.95;
+/** Faint: a hint of wet ground. */
+const MARSH_OPACITY = 0.4;
 
 export interface Tables {
   width: number;
@@ -42,7 +47,7 @@ function stateInks(colours: string[]): Uint8Array[] {
   return inks;
 }
 
-export function tables({ numbers, lakes, rivers }: RegionInfo, { states, water }: RegionView, tier: number): Tables {
+export function tables({ numbers, lakes, rivers, marshes }: RegionInfo, { states, water }: RegionView, tier: number): Tables {
   const height = Math.ceil((numbers.nothing + 1) / WIDTH);
   const colours = new Uint8Array(WIDTH * height * 4);
   const holders = new Int16Array(WIDTH * height).fill(-1);
@@ -66,6 +71,10 @@ export function tables({ numbers, lakes, rivers }: RegionInfo, { states, water }
     });
     rivers.forEach((river, i) => {
       if (shown(river)) holders[numbers.rivers + i] = 0;
+    });
+    const marshInk = premultiplied(water.marsh, MARSH_OPACITY);
+    marshes.forEach((entry, i) => {
+      if (shown({ rank: MARSH_RANK, entry })) paint(numbers.marshes + i, marshInk);
     });
   }
   return { width: WIDTH, height, colours, holders };

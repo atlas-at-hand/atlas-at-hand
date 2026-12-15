@@ -13,6 +13,14 @@ export interface Shape<Arcs> {
 }
 export type Polygons = number[][][];
 
+/** A marsh or delta, in longitude and latitude. Each ring is a piece of its own, closed. */
+export interface Marsh {
+  kind: 'marsh' | 'delta';
+  rings: [number, number][][];
+  /** Its entry in the index's dated water. */
+  w: number;
+}
+
 export interface RegionFile {
   scale: [number, number];
   translate: [number, number];
@@ -22,6 +30,7 @@ export interface RegionFile {
   world: Shape<Polygons>[];
   lakes: Shape<Polygons>[];
   rivers: Shape<number[][]>[];
+  marshes: Marsh[];
 }
 
 export interface Topology {
@@ -36,6 +45,7 @@ export interface Topology {
   atoms: Shape<Polygons>[];
   lakes: Shape<Polygons>[];
   rivers: Shape<number[][]>[];
+  marshes: Marsh[];
   /** The atoms on both sides of each arc: -1 for none, and for land that is no atom. */
   sides: Int32Array;
 }
@@ -84,7 +94,8 @@ export function decode(file: RegionFile): Topology {
   // An arc only one shape uses is a coast. Mark the rest with the far side known.
   for (let a = 0; a < count; a++) if (uses[a] === 1 && sides[a * 2]! >= 0) sides[a * 2 + 1] = COAST;
 
-  return { points, start, weight: weights(points, start), seam, atoms: file.atoms, lakes: file.lakes, rivers: file.rivers, sides };
+  const { atoms, lakes, rivers, marshes } = file;
+  return { points, start, weight: weights(points, start), seam, atoms, lakes, rivers, marshes, sides };
 }
 
 /** Stands for the sea as the far side of an arc. */

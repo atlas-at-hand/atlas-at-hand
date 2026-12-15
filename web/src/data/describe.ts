@@ -5,6 +5,7 @@ import { eraLabels, locale, t } from '../i18n';
 import type { ActiveLayer } from './catalogue';
 import type { Reading } from './inspect';
 import type { Observation } from './observations';
+import { numberFormat } from '../numberFormat';
 
 export function shownDate({ snapshot }: ActiveLayer): string {
   return formatYear(snapshot.year, locale, eraLabels);
@@ -20,7 +21,7 @@ export function sourceDate({ product, snapshot }: ActiveLayer): string {
 
 /** An observation's age, naming the epoch when the provider does not document it. */
 export function observationAge(o: Observation): string {
-  const number = new Intl.NumberFormat(locale);
+  const number = numberFormat(locale);
   const values = { age: number.format(o.age_bp), uncertainty: number.format(o.age_uncertainty) };
   if (!o.epoch_assumed) return t('obsAge', values);
   return t('obsAgeAssumed', { ...values, method: o.dating_method ?? t('obsMethodUnknown'), epoch: o.epoch });
@@ -29,7 +30,7 @@ export function observationAge(o: Observation): string {
 /** Two significant figures: the source grids are not more precise than that. */
 export function formatResolution(metres: number | null): string {
   if (metres === null) return t('resolutionUnknown');
-  const format = new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 });
+  const format = numberFormat(locale, { maximumSignificantDigits: 2 });
   return metres >= 1000 ? `${format.format(metres / 1000)} km` : `${format.format(metres)} m`;
 }
 
@@ -39,7 +40,7 @@ export function formatResolution(metres: number | null): string {
  */
 export function formatMetres(metres: number, signed = false, step = 10): string {
   const rounded = Math.round(metres / step) * step + 0;
-  const format = new Intl.NumberFormat(locale, {
+  const format = numberFormat(locale, {
     signDisplay: signed ? 'exceptZero' : 'auto',
     maximumFractionDigits: step < 1 ? 1 : 0,
   });
@@ -69,10 +70,10 @@ export function describeAnomaly({ value, base }: Reading): string | null {
 
 /** Observed sea level keeps a decimal; the provider gives tenths of a metre. */
 export function formatSeaLevel(metres: number, digits = 1): string {
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+  const format = numberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
   return `${format.format(metres + 0)} m`;
 }
 
 export function formatShare(share: number | null): string {
-  return share === null ? t('notAvailable') : new Intl.NumberFormat(locale, { style: 'percent' }).format(share);
+  return share === null ? t('notAvailable') : numberFormat(locale, { style: 'percent' }).format(share);
 }

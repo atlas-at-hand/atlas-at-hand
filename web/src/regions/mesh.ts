@@ -2,7 +2,7 @@
 
 import earcut from 'earcut';
 import { EARTH_RADIUS_M } from '../gl/view';
-import { COAST, type Polygons, type Shape, type Topology, unit } from './topology';
+import { COAST, type Marsh, type Polygons, type Shape, type Topology, unit } from './topology';
 
 /**
  * Detail by how much ground a screen pixel covers. A level leaves out points that
@@ -27,31 +27,46 @@ export const VERTEX_FLOATS = 5;
 
 /**
  * What a vertex belongs to is a number into the tables the map keeps for the date:
- * the atoms, then the lakes, then the rivers, and last one entry for nothing.
+ * the atoms, the lakes, the rivers, the marshes, and last one entry for nothing.
  */
 export interface ShapeNumbers {
   atoms: number;
   lakes: number;
   rivers: number;
+  marshes: number;
   nothing: number;
 }
 
-export function shapeNumbers({ atoms, lakes, rivers }: Pick<Topology, 'atoms' | 'lakes' | 'rivers'>): ShapeNumbers {
-  return { atoms: 0, lakes: atoms.length, rivers: atoms.length + lakes.length, nothing: atoms.length + lakes.length + rivers.length };
+export function shapeNumbers(topology: Pick<Topology, 'atoms' | 'lakes' | 'rivers' | 'marshes'>): ShapeNumbers {
+  const lakes = topology.atoms.length;
+  const rivers = lakes + topology.lakes.length;
+  const marshes = rivers + topology.rivers.length;
+  return { atoms: 0, lakes, rivers, marshes, nothing: marshes + topology.marshes.length };
 }
 
 /** Groups of lines in drawing order. Each is a run of the line vertices. */
 export const LINE_GROUPS = ['majorRivers', 'water', 'borders', 'coasts'] as const;
 export type LineGroup = (typeof LINE_GROUPS)[number];
 
+/** A run of indices: where it starts, and how many there are. */
+export type Run = [start: number, count: number];
+
 export interface Mesh {
-  fill: { vertices: Float32Array; shapes: Uint16Array; indices: Uint32Array };
+  fill: {
+    vertices: Float32Array;
+    shapes: Uint16Array;
+    indices: Uint32Array;
+    atoms: Run;
+    /** Each marsh has its own run, since its pattern hangs on its own spot on the ground: degrees. */
+    marshes: { kind: Marsh['kind']; run: Run; anchor: [lon: number, lat: number] }[];
+    lakes: Run;
+  };
   /**
    * Each vertex but the last of a line starts a segment to the next one. `sides`
    * holds two shape numbers per vertex: the segment shows when the date's table
    * gives them different values. At the end of a line they are equal.
    */
-  lines: { vertices: Float32Array; sides: Uint16Array; groups: Record<LineGroup, [start: number, count: number]> };
+  lines: { vertices: Float32Array; sides: Uint16Array; groups: Record<LineGroup, Run> };
 }
 
 const RAD = Math.PI / 180;
@@ -104,7 +119,7 @@ const toVertices = (degrees: number[]): Float32Array => {
   return out;
 };
 
-function buildFill({ atoms, lakes }: Topology, numbers: ShapeNumbers, arc: ArcSource, edge: number): Mesh['fill'] {
+function buildFill({ atoms, lakes, marshes }: Topology, numbers: ShapeNumbers, arc: ArcSource, edge: number): Mesh['fill'] {
   const degrees: number[] = [];
   const shapes: number[] = [];
   const indices: number[] = [];
@@ -119,57 +134,72 @@ function buildFill({ atoms, lakes }: Topology, numbers: ShapeNumbers, arc: ArcSo
         if (i > 0) holes.push(flat.length / 2);
         for (const value of points) flat.push(value);
       });
-      if (flat.length < 6) continue;
-      const base = degrees.length / 2;
-      for (const value of flat) degrees.push(value);
-      for (let i = 0; i < flat.length / 2; i++) shapes.push(number);
-      const triangles = earcut(flat, holes);
-      const middles = new Map<string, number>();
-      const lon = (i: number) => degrees[i * 2]!;
-      const lat = (i: number) => degrees[i * 2 + 1]!;
-      const isLong = (a: number, b: number) => reach(lon(a), lat(a), lon(b), lat(b)) > edge * 1.001;
-      const middle = (a: number, b: number) => {
-        const key = a < b ? `${a},${b}` : `${b},${a}`;
-        let point = middles.get(key);
-        if (point === undefined) {
-          point = degrees.length / 2;
-          degrees.push((lon(a) + lon(b)) / 2, (lat(a) + lat(b)) / 2);
-          shapes.push(number);
-          middles.set(key, point);
-        }
-        return point;
-      };
-      // Halve long edges. Triangles on both sides of an edge halve it at the same point.
-      const cut = (a: number, b: number, c: number): void => {
-        const long = [isLong(a, b), isLong(b, c), isLong(c, a)];
-        const count = long.filter(Boolean).length;
-        if (count === 0) return void indices.push(a, b, c);
-        if (count === 3) {
-          const [ab, bc, ca] = [middle(a, b), middle(b, c), middle(c, a)];
-          cut(a, ab, ca);
-          cut(ab, b, bc);
-          cut(ca, bc, c);
-          cut(ab, bc, ca);
-        } else if (long[0]) {
-          const ab = middle(a, b);
-          cut(a, ab, c);
-          cut(ab, b, c);
-        } else if (long[1]) cut(b, c, a);
-        else cut(c, a, b);
-      };
-      for (let i = 0; i < triangles.length; i += 3) {
-        const [a, b, c] = [base + triangles[i]!, base + triangles[i + 1]!, base + triangles[i + 2]!];
-        // Seen from outside, every triangle turns the same way, so the GPU can drop the far side.
-        const turn = (lon(b) - lon(a)) * (lat(c) - lat(a)) - (lon(c) - lon(a)) * (lat(b) - lat(a));
-        if (turn > 0) cut(a, b, c);
-        else if (turn < 0) cut(a, c, b);
-      }
+      if (flat.length >= 6) addPolygon(flat, holes, number);
     }
   };
-  atoms.forEach((shape, i) => add(shape, numbers.atoms + i));
-  // Lakes come last, so they lie on top.
-  lakes.forEach((shape, i) => add(shape, numbers.lakes + i));
-  return { vertices: toVertices(degrees), shapes: Uint16Array.from(shapes), indices: Uint32Array.from(indices) };
+  const addPolygon = (flat: number[], holes: number[], number: number) => {
+    const base = degrees.length / 2;
+    for (const value of flat) degrees.push(value);
+    for (let i = 0; i < flat.length / 2; i++) shapes.push(number);
+    const triangles = earcut(flat, holes);
+    const middles = new Map<string, number>();
+    const lon = (i: number) => degrees[i * 2]!;
+    const lat = (i: number) => degrees[i * 2 + 1]!;
+    const isLong = (a: number, b: number) => reach(lon(a), lat(a), lon(b), lat(b)) > edge * 1.001;
+    const middle = (a: number, b: number) => {
+      const key = a < b ? `${a},${b}` : `${b},${a}`;
+      let point = middles.get(key);
+      if (point === undefined) {
+        point = degrees.length / 2;
+        degrees.push((lon(a) + lon(b)) / 2, (lat(a) + lat(b)) / 2);
+        shapes.push(number);
+        middles.set(key, point);
+      }
+      return point;
+    };
+    // Halve long edges. Triangles on both sides of an edge halve it at the same point.
+    const cut = (a: number, b: number, c: number): void => {
+      const long = [isLong(a, b), isLong(b, c), isLong(c, a)];
+      const count = long.filter(Boolean).length;
+      if (count === 0) return void indices.push(a, b, c);
+      if (count === 3) {
+        const [ab, bc, ca] = [middle(a, b), middle(b, c), middle(c, a)];
+        cut(a, ab, ca);
+        cut(ab, b, bc);
+        cut(ca, bc, c);
+        cut(ab, bc, ca);
+      } else if (long[0]) {
+        const ab = middle(a, b);
+        cut(a, ab, c);
+        cut(ab, b, c);
+      } else if (long[1]) cut(b, c, a);
+      else cut(c, a, b);
+    };
+    for (let i = 0; i < triangles.length; i += 3) {
+      const [a, b, c] = [base + triangles[i]!, base + triangles[i + 1]!, base + triangles[i + 2]!];
+      // Seen from outside, every triangle turns the same way, so the GPU can drop the far side.
+      const turn = (lon(b) - lon(a)) * (lat(c) - lat(a)) - (lon(c) - lon(a)) * (lat(b) - lat(a));
+      if (turn > 0) cut(a, b, c);
+      else if (turn < 0) cut(a, c, b);
+    }
+  };
+  const run = (draw: () => void): Run => {
+    const start = indices.length;
+    draw();
+    return [start, indices.length - start];
+  };
+  const runs = {
+    atoms: run(() => atoms.forEach((shape, i) => add(shape, numbers.atoms + i))),
+    marshes: marshes.map(({ kind, rings }, i) => ({
+      kind,
+      anchor: rings[0]![0]!,
+      run: run(() => {
+        for (const ring of rings) addPolygon(ring.slice(1).flat(), [], numbers.marshes + i);
+      }),
+    })),
+    lakes: run(() => lakes.forEach((shape, i) => add(shape, numbers.lakes + i))),
+  };
+  return { vertices: toVertices(degrees), shapes: Uint16Array.from(shapes), indices: Uint32Array.from(indices), ...runs };
 }
 
 /** A ring without its closing point. */
