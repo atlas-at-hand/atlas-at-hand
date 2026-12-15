@@ -39,12 +39,11 @@ test('owners on the border date, and the focus', () => {
   assert.equal(focused.owners, map.owners, 'the same owners array for the same border state');
 });
 
-test('names and capitals follow the name date, borders the border date', () => {
-  const map = mapAt(data, { key: '1750-00-00', nameKey: '1550-00-00' });
-  assert.equal(polityName(polities[0], map.nameKey), 'Old Alpha');
-  assert.equal(polityName(polities[0], map.key), 'Alpha');
+test('names and capitals follow the border date', () => {
+  const map = mapAt(data, { key: '1550-00-00' });
+  assert.equal(polityName(polities[0], map.key), 'Old Alpha');
   assert.deepEqual(map.seats, [0, 1]);
-  assert.deepEqual([...map.owners], [0, 1]);
+  assert.equal(polityName(polities[0], mapAt(data, { key: '1750-00-00' }).key), 'Alpha');
 });
 
 test('the seats come in timeline order, whatever date was shown before', () => {
@@ -80,7 +79,6 @@ test('mapChanges lists only what differs', () => {
   assert.deepEqual(mapChanges(mapAt(data, { key: '1510-00-00' }), mapAt(data, { key: '1520-00-00' }), polities), { ...none, water: true });
   assert.deepEqual(mapChanges(mapAt(data, { key: '1500-00-00' }), mapAt(data, { key: '1510-00-00' }), polities), { ...none, marshes: true });
   assert.deepEqual(mapChanges(mapAt(data, { key: '1605-00-00' }), mapAt(data, { key: '1615-00-00' }), polities), { ...none, moves: true });
-  assert.deepEqual(mapChanges(a, mapAt(data, { key: '1520-00-00', nameKey: '1620-00-00' }), polities), { ...none, names: true });
   assert.deepEqual(mapChanges(mapAt(data, { key: '1690-00-00' }), mapAt(data, { key: '1700-00-00' }), polities), { ...none, borders: true, fills: true });
   assert.deepEqual(mapChanges(mapAt(data, { key: '1599-00-00' }), mapAt(data, { key: '1600-00-00' }), polities), { ...none, labels: true, lines: true, names: true });
 });

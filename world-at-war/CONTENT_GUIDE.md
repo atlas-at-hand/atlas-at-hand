@@ -107,7 +107,8 @@ steps:
   - title: Lund, the bloodiest battle
     date: 1676–1677          # shown as written
     when: "1676"             # sort date for country and commander lenses, and the date for polity
-                             # names and capitals; default: first year in `date`
+                             # names in the legend (the map's labels and capitals follow
+                             # `borders`); default: first year in `date`
                              # ("490–479 BCE" counts as -490; for a day range
                              # before year 1, add when:)
     borders: "1676-12-04"    # border state to show; default: `date`
@@ -271,7 +272,7 @@ sources:
 trips:                       # voyages, exiles and meetings that matter to their story, told as steps of their own
   - title: The return from Egypt
     date: 24 August – 16 October 1799
-    when: "1799-08-24"         # sort date in their lens, and the date for polity names and capitals, as on war steps
+    when: "1799-08-24"         # sort date in their lens, and the date for polity names in the legend, as on war steps
     borders: "1799-10-16"
     journey:                   # the way they went, leg by leg
       - by: sea                # land, sea or river

@@ -2,7 +2,7 @@ id: frankish-annexation-of-bavaria
 name: Frankish annexation of Bavaria
 start: "787"
 end: "788"
-tier: C
+tier: B
 summary: The campaign and trial by which Charlemagne ended the rule of the Agilolfing dukes in Bavaria. Duke Tassilo III, Charlemagne’s cousin, had ruled almost as an independent king, allied by marriage with the Lombard royal house. In 787, after Tassilo refused to appear before him, Charlemagne sent three armies against Bavaria, from the west, from Italy and from the north; Tassilo, abandoned by many of his nobles, submitted on the Lechfeld and received his duchy back as a vassal. In 788 he was accused of plotting with the Avars, condemned to death at an assembly at Ingelheim, partly for deserting Pepin’s army in 763, and pardoned to life in a monastery. Avar attacks on Bavaria and Friuli the same year were driven back, and Bavaria was ruled by Frankish governors.
 countries: [de, at]
 commanders: [charlemagne]
@@ -15,7 +15,7 @@ sides:
     success: Frankish success
   - id: bav
     name: Bavaria and the Avars
-    polities: [bavaria, avars]
+    polities: [bavaria, carantania, avars]
     ink: navy
     moves: Bavarian and Avar moves
     success: Bavarian and Avar success
@@ -25,3 +25,88 @@ sources:
   - title: Tassilo III of Bavaria (Wikipedia)
     url: https://en.wikipedia.org/wiki/Tassilo_III_of_Bavaria
   - title: "Rosamond McKitterick, Charlemagne: The Formation of a European Identity (Cambridge University Press, 2008)"
+  - title: Annales regni Francorum (Latin text, Wikisource)
+    url: https://la.wikisource.org/wiki/Annales_regni_Francorum
+steps:
+  - title: Three armies against Tassilo
+    date: "787"
+    when: "787"
+    borders: "787-10-03"
+    countries: [de, at, it]
+    commanders: [charlemagne]
+    body:
+      - "Duke Tassilo III of Bavaria, Charlemagne’s cousin, had sworn oaths to the Frankish kings and renewed them at Worms in 781, but he ruled almost as an independent king and was married to Liutberga, a daughter of the Lombard king Desiderius, whom Charlemagne had deposed. Early in 787, while Charlemagne was in Rome, envoys of Tassilo asked Pope Hadrian to make peace between their duke and the king, but they said they had no power to promise anything, and the pope threatened Tassilo with anathema if he broke his oaths."
+      - "Back at Worms Charlemagne summoned Tassilo, who refused to come. He sent three armies against Bavaria: his son Pippin from Italy to the Trentino, the eastern Franks, Thuringians and Saxons to Pförring on the Danube, and himself to the Lech outside Augsburg. Surrounded, and abandoned by many of his nobles, Tassilo came to him on 3 October 787, gave himself into his hands as his vassal and handed back his duchy, receiving it again as a fief, and gave twelve hostages and his son Theodo."
+    facts:
+      - [Tassilo refused to come, "787, to Worms"]
+      - [Submission of Tassilo, "3 October 787, on the Lechfeld"]
+      - [Hostages, "12, and Tassilo’s son Theodo"]
+    markers:
+      - kind: treaty
+        side: fra
+        name: Lechfeld
+        date: 3 October 787
+        text: Tassilo gave himself into Charlemagne’s hands as his vassal.
+        lonlat: [10.88, 48.3]
+        lp: l
+      - kind: event
+        side: fra
+        name: Pförring
+        date: "787"
+        text: The eastern Franks, Thuringians and Saxons reached the Danube.
+        lonlat: [11.68, 48.81]
+    arrows:
+      - side: fra
+        label: Charlemagne
+        via: [[8.36, 49.63], [8.61, 49.47], [8.69, 49.41], [9.16, 49.23], [9.21, 48.8], [9.65, 48.7], [9.83, 48.62], [9.99, 48.4], [10.27, 48.45], [10.9, 48.37], [10.87, 48.27]]
+      - side: fra
+        label: Eastern Franks, Thuringians and Saxons
+        via: [[11.03, 50.98], [11.2, 50.2], [11.4, 49.4], [11.68, 48.85]]
+      - side: fra
+        label: Pippin
+        via: [[10.99, 45.44], [11.12, 46.07], [11.3, 46.45]]
+  - title: The fall of Tassilo
+    date: "788"
+    when: "788"
+    borders: "788"
+    countries: [de, at]
+    commanders: [charlemagne]
+    body:
+      - "Charlemagne wintered at Ingelheim, and at the assembly there in 788 Tassilo was accused by his own Bavarians. They said that since giving his son as a hostage he had, at the urging of his wife Liutberga, stirred up the Avars against the Franks, plotted against the king’s vassals and told his men to swear oaths falsely. Tassilo admitted it, and, remembering how he had once deserted King Pepin’s army, the assembly sentenced him to death. Charlemagne spared him; Tassilo asked to become a monk, and he and his son Theodo were tonsured and sent to monasteries."
+      - "That year the Avars, as they had promised Tassilo, attacked Friuli and Bavaria. They were beaten in Italy, then by the Bavarians with Charlemagne’s envoys Grahamann and Audaccrus on the Ybbs field, and again by the Danube, where many drowned as they fled. Charlemagne went to Regensburg himself to set the borders and marches of Bavaria against them."
+    facts:
+      - [Tassilo condemned, "788, at Ingelheim; pardoned to a monastery"]
+      - [Avars beaten, "788, in Italy, on the Ybbs field and by the Danube"]
+    markers:
+      - kind: event
+        side: fra
+        name: Ingelheim
+        date: "788"
+        text: The assembly condemned Tassilo to death; Charlemagne sent him to a monastery.
+        lonlat: [8.06, 49.98]
+        lp: l
+      - kind: battle
+        side: fra
+        name: Ybbs field
+        date: "788"
+        text: The Bavarians and Charlemagne’s envoys beat the Avars.
+        lonlat: [15.07, 48.17]
+      - kind: event
+        side: fra
+        name: Regensburg
+        date: "788"
+        text: Charlemagne set the borders and marches of Bavaria against the Avars.
+        lonlat: [12.1, 49.02]
+    arrows:
+      - side: fra
+        label: Charlemagne
+        via: [[8.06, 49.98], [8.27, 50], [8.68, 50.11], [8.97, 50.04], [9.15, 49.97], [9.6, 49.85], [9.93, 49.79], [10.16, 49.74], [10.59, 49.58], [10.99, 49.48], [11.46, 49.28], [11.67, 49.23], [12.1, 49.02]]
+outcome:
+  title: Bavaria under Frankish rule
+  body:
+    - "Bavaria was not won in battle: its duke gave in when three armies surrounded it, and a year later his own nobles accused him and Charlemagne’s assembly condemned him. With Tassilo the rule of the Agilolfing dukes in Bavaria ended, and Charlemagne ruled the duchy and its Carantanian dependency directly, through Frankish governors, the first of them Gerold."
+    - "The Franks now bordered the Avars along the Enns, and the Avar attacks of 788, which Tassilo was said to have stirred up, led to Charlemagne’s Avar wars from 791. Tassilo himself was brought out of his monastery in 794 to give up his rights to Bavaria at the synod of Frankfurt."
+  facts:
+    - [Result, "Frankish victory without a battle; Duke Tassilo III deposed"]
+    - [Bavaria lost, "Its own dukes; the duchy and Carantania ruled directly by Charlemagne"]
+    - [Treaty, "None; Tassilo’s submission on the Lechfeld (787) and his condemnation at Ingelheim (788)"]
