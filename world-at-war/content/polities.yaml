@@ -1,0 +1,836 @@
+# Curated polities. Each polity has:
+#   id        stable slug, used in border data and war files
+#   name      display name
+#   color     light-mode fill (pastel). Dark mode is derived automatically.
+#   ink       strong colour token used when the polity leads a side in a war:
+#             blue red purple orange green teal brown magenta gold slate navy olive
+#   countries modern-country lens tags (ISO 3166 alpha-2, lower case)
+#   aliases   historical-basemaps NAME values and/or Natural Earth adm0_a3 codes
+#             that mean this polity
+#   names     optional earlier names: [[until-date, name], ...], oldest first
+#   label     optional preferred label position(s), [lon, lat], used when that
+#             point is inside the polity and in view
+# Polities not listed here are generated into polities.auto.yaml by
+# `npm run draft`. Move an entry here to curate it.
+
+# ---------- Scandinavia ----------
+- id: sweden
+  name: Sweden
+  names: [["c. 1000", Kingdom of the Svear]]   # until the Götar share its king (events/sweden.yaml)
+  color: "#a5bfdd"
+  ink: blue
+  countries: [se]
+  label: [15.6, 61.2]
+  aliases: [Sweden, Swedes and Goths, SWE]
+- id: sweden-norway
+  name: Sweden–Norway
+  color: "#c5c9ec"
+  ink: blue
+  countries: [se, "no"]
+  aliases: [Sweden–Norway]
+- id: denmark
+  name: Denmark
+  color: "#e6aca6"
+  ink: red
+  countries: [dk]
+  aliases: [Denmark, Danes, DNK, FRO, GRL, Greenland]
+- id: denmark-norway
+  name: Denmark–Norway
+  color: "#e6aca6"
+  ink: red
+  countries: [dk, "no"]
+  label: [9.2, 61.6]
+  aliases: [Denmark-Norway]
+- id: danish-duchies
+  name: Danish king’s German lands
+  color: "#f2d6d2"
+  ink: red
+  countries: [dk, de]
+  aliases: [Holstein, Schleswig]
+- id: norway-union
+  name: Norway, in union with Sweden
+  color: "#c5c9ec"
+  ink: blue
+  countries: ["no"]
+- id: kalmar-union
+  name: Kalmar Union
+  color: "#dcc0dc"
+  ink: red
+  countries: [dk, se, "no"]
+  aliases: [Kalmar Union]
+- id: norway
+  name: Norway
+  color: "#f0c8b4"
+  ink: red
+  countries: ["no"]
+  aliases: [Norway, Kingdom of Norway, Northmen, NOR]
+- id: iceland
+  name: Iceland
+  names: [["1262", Icelandic Commonwealth], ["1944-06-17", Kingdom of Iceland]]
+  color: "#dfe5cf"
+  ink: slate
+  countries: [is]
+  aliases: [Icelandic Commonwealth, Iceland, ISL]
+- id: finland
+  name: Finland
+  color: "#b5dbd6"
+  ink: teal
+  countries: [fi]
+  aliases: [Finland, FIN, ALD]
+- id: grand-duchy-finland
+  name: Grand Duchy of Finland
+  color: "#cde3e8"
+  ink: green
+  countries: [fi]
+  aliases: [Grand Duchy of Finland]
+
+# ---------- Baltic and Poland–Lithuania ----------
+- id: teutonic-order
+  name: Teutonic and Livonian Orders
+  color: "#e4cfe0"
+  ink: slate
+  countries: [pl, ee, lv]
+  aliases: [Teutonic Knights]
+- id: lithuania
+  name: Lithuania
+  names: [["1795-10-24", Grand Duchy of Lithuania]]
+  color: "#f2e6d8"
+  ink: brown
+  countries: [lt]
+  aliases: [Lithuania, LTU]
+- id: poland
+  name: Poland
+  names: [["1025-04-18", Duchy of Poland], ["1079", Kingdom of Poland], ["1138-10-28", Duchy of Poland], ["1320-01-20", Polish duchies], ["1795-10-24", Kingdom of Poland], ["1952-07-22", Poland], ["1989-12-29", Polish People’s Republic]]
+  color: "#ecd2b8"
+  ink: magenta
+  countries: [pl]
+  aliases: [Poland, POL]
+- id: poland-lithuania
+  name: Poland–Lithuania
+  color: "#ecd2b8"
+  ink: magenta
+  countries: [pl, lt]
+  aliases: [Poland-Lithuania, Polish–Lithuanian Commonwealth]
+- id: duchy-of-warsaw
+  name: Duchy of Warsaw
+  color: "#efc6b6"
+  ink: magenta
+  countries: [pl]
+- id: krakow
+  name: Free City of Kraków
+  color: "#f3dfcb"
+  ink: magenta
+  countries: [pl]
+  aliases: [Republic of Kraków]
+- id: danzig
+  name: Free City of Danzig
+  color: "#efe4cf"
+  ink: slate
+  countries: [pl]
+  aliases: [Danzig]
+- id: estonia
+  name: Estonia
+  color: "#b8cbe6"
+  ink: navy
+  countries: [ee]
+  aliases: [Estonia, EST]
+- id: latvia
+  name: Latvia
+  color: "#e7c9cf"
+  ink: red
+  countries: [lv]
+  aliases: [Latvia, LVA]
+- id: prussia
+  name: Prussia
+  names: [["1618", Brandenburg], ["1701", Brandenburg-Prussia]]
+  color: "#b5d6d0"
+  ink: slate
+  countries: [de, pl]
+  aliases: [Prussia, Brandenburg, East Prussia]
+
+# ---------- Rus, Russia and the steppe ----------
+- id: kievan-rus
+  name: Principality of Kiev
+  names: [["882", Rus’], ["1132", Kievan Rus’]]
+  color: "#e3d9c0"
+  ink: brown
+  countries: [ua, ru, by]
+  aliases: [Kyivan Rus, Kievan Rus, Rus' Khaganate]
+- id: novgorod
+  name: Novgorod
+  names: [["1136", Principality of Novgorod]]
+  color: "#cfe3dc"
+  ink: teal
+  countries: [ru]
+  aliases: [Novgorod, Principality of Novgorod]
+- id: russia
+  name: Russia
+  names: [["1157", Rostov-Suzdal], ["1263", Vladimir-Suzdal], ["1547", Grand Duchy of Moscow], ["1721", Tsardom of Russia], ["1917", Russian Empire]]
+  color: "#d3dccd"
+  ink: green
+  countries: [ru]
+  aliases: [Grand Duchy of Moscow, Tsardom of Muscovy, Principality of Vladimir-Suzdal, Russian Empire, Russia, RUS]
+- id: ussr
+  name: Soviet Union
+  names: [["1922-12-30", Soviet Russia]]
+  color: "#e8c7c2"
+  ink: red
+  countries: [ru, ua, by]
+  aliases: [USSR]
+- id: ukraine
+  name: Ukraine
+  names: [["1921-03-18", Ukrainian People’s Republic]]
+  color: "#dcd3f2"
+  ink: purple
+  countries: [ua]
+  aliases: [Ukraine, UKR]
+- id: belarus
+  name: Belarus
+  color: "#e3d6c3"
+  ink: brown
+  countries: [by]
+  aliases: [Byelarus, White Russia, BLR]
+- id: golden-horde
+  name: Golden Horde
+  color: "#e9d9a8"
+  ink: olive
+  countries: [ru, ua]
+  aliases: [Khanate of the Golden Horde, Golden Horde, Blue Horde, White Horde]
+- id: cossack-hetmanate
+  name: Zaporozhian Host
+  names: [["1649-08-18", Zaporozhian Host], ["1764", Cossack Hetmanate]]   # after 1764 only the Sich lands remain (until 1775)
+  color: "#ebe0b0"
+  ink: olive
+  countries: [ua]
+- id: crimean-khanate
+  name: Crimean Khanate
+  color: "#f1d9c6"
+  ink: orange
+  countries: [ua]
+  aliases: [Crimean Khanate]
+
+# ---------- Central Europe ----------
+- id: carolingian
+  name: Carolingian Empire
+  names: [["486", Kingdom of the Salian Franks], ["800-12-25", Frankish Kingdom]]
+  color: "#e7e0c9"
+  ink: gold
+  countries: [fr, de, it, nl, be, lu, ch, at, es, ad]
+  aliases: [Carolingian Empire, Frankish Kingdom, Neustria]
+  # The Franks from Clovis (481): one realm, the Frankish Kingdom, until
+  # Charlemagne's imperial coronation in Rome (25 December 800), then the
+  # Carolingian Empire. The Merovingian sub-kingdoms are not drawn.
+  sources:
+    - title: Francia (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Francia
+    - title: Merovingian dynasty (Britannica)
+      url: https://www.britannica.com/topic/Merovingian-dynasty
+    - title: Carolingian Empire (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Carolingian_Empire
+    - title: "Ian Wood, The Merovingian Kingdoms 450–751 (Longman, 1994)"
+- id: east-francia
+  name: East Francia
+  color: "#e7e0c9"
+  ink: gold
+  countries: [de]
+  aliases: [East Francia]
+- id: hre
+  name: Holy Roman Empire
+  color: "#e7e0c9"
+  ink: gold
+  countries: [de, at, cz, it, nl, be, ch]
+  aliases: [Holy Roman Empire, Duchy of Swabia, Swabia]
+- id: habsburg
+  name: Austrian Empire
+  names: [["1526-10-24", Habsburg lands], ["1804-08-11", Habsburg Monarchy]]
+  color: "#d8cde9"
+  ink: purple
+  countries: [at, cz, hu, sk, hr, si]
+  aliases: [Austrian Empire, Imperial Hungary]
+- id: austria-hungary
+  name: Austria-Hungary
+  color: "#d8cde9"
+  ink: purple
+  countries: [at, hu, cz, sk, hr, si, ba]
+  aliases: [Austria Hungary, Austro-Hungarian Empire]
+- id: austria
+  name: Austria
+  color: "#d8cde9"
+  ink: purple
+  countries: [at]
+  aliases: [Austria, AUT]
+- id: hungary
+  name: Hungary
+  names: [["895","Magyars"],["1000-12-25","Principality of Hungary"],["1918-11-16","Kingdom of Hungary"],["1920-03-01","Hungarian Republic"],["1946-02-01","Kingdom of Hungary"],["1949-08-20","Republic of Hungary"],["1989-10-23","Hungarian People’s Republic"]]
+  color: "#d2e3bd"
+  ink: olive
+  countries: [hu]
+  aliases: [Hungary, Kingdom of Hungary, Magyars, HUN]
+- id: bavaria
+  name: Bavaria
+  color: "#c5dbbf"
+  ink: navy
+  countries: [de]
+  aliases: [Bavaria]
+- id: saxony
+  name: Kingdom of Saxony
+  names: [["1547-05-19", Duchy of Saxony], ["1806-12-11", Electorate of Saxony]]
+  color: "#f1d3a9"
+  ink: brown
+  countries: [de]
+  aliases: [Saxony]
+- id: hanover
+  name: Kingdom of Hanover
+  names: [["1692-12-19", Brunswick-Lüneburg], ["1814-10-12", Electorate of Hanover]]
+  color: "#d4c4a0"
+  ink: brown
+  countries: [de]
+  aliases: [Hanover]
+- id: mecklenburg
+  name: Mecklenburg
+  color: "#d6dfb1"
+  ink: olive
+  countries: [de]
+  aliases: [Mecklenburg-Schwerin, Mecklenburg-Strelitz]
+- id: hesse
+  name: Grand Duchy of Hesse
+  names: [["1567-03-31", Landgraviate of Hesse], ["1806-08-13", Hesse-Darmstadt]]
+  color: "#f2e5b5"
+  ink: gold
+  countries: [de]
+  aliases: [Grand Duchy of Hesse]
+- id: wurttemberg
+  name: Württemberg
+  color: "#cfdff0"
+  ink: brown
+  countries: [de]
+  aliases: [Württemberg]
+- id: baden
+  name: Grand Duchy of Baden
+  names: [["1803-02-25", Margraviate of Baden], ["1806-07-12", Electorate of Baden]]
+  color: "#ecd5e3"
+  ink: brown
+  countries: [de]
+  aliases: [Baden]
+- id: rhine-westphalia
+  name: Rhineland and Westphalia
+  color: "#dfe5cf"
+  ink: olive
+  countries: [de]
+- id: wurttemberg-baden
+  name: Württemberg and Baden
+  color: "#efd9cb"
+  ink: brown
+  countries: [de]
+- id: german-states
+  name: Smaller German states
+  color: "#e6e2d6"
+  ink: slate
+  countries: [de]
+- id: germany
+  name: Germany
+  names: [["1918-11-09", German Empire]]
+  color: "#dcd3bf"
+  ink: slate
+  countries: [de]
+  aliases: [German Empire, Germany, DEU]
+- id: west-germany
+  name: West Germany
+  color: "#dcd3bf"
+  ink: slate
+  countries: [de]
+  aliases: [West Germany]
+- id: east-germany
+  name: East Germany
+  color: "#e6cfc6"
+  ink: red
+  countries: [de]
+  aliases: [East Germany]
+- id: czechoslovakia
+  name: Czechoslovakia
+  color: "#cfd9ea"
+  ink: navy
+  countries: [cz, sk]
+  aliases: [Czechoslovakia]
+- id: czechia
+  name: Czech Republic
+  color: "#cfd9ea"
+  ink: navy
+  countries: [cz]
+  aliases: [Czech Republic, CZE]
+- id: slovakia
+  name: Slovakia
+  color: "#a8dede"
+  ink: teal
+  countries: [sk]
+  aliases: [Slovakia, SVK]
+- id: switzerland
+  name: Swiss Confederation
+  names: [["1798-04-12", Old Swiss Confederacy], ["1803-02-19", Helvetic Republic]]
+  color: "#e9e9e4"
+  ink: red
+  countries: [ch]
+  aliases: [Swiss Confederation, Switzerland, Helvetic Republic, CHE]
+- id: liechtenstein
+  name: Liechtenstein
+  color: "#e4dccb"
+  ink: navy
+  countries: [li]
+  aliases: [Liechtenstein, LIE]
+
+# ---------- Low Countries ----------
+- id: dutch-republic
+  name: Dutch Republic
+  color: "#f6d5b0"
+  ink: orange
+  countries: [nl]
+  aliases: [Dutch Republic, Batavian Republic]
+- id: netherlands
+  name: Netherlands
+  names: [["1806-06-05", Batavian Republic], ["1810-07-09", Kingdom of Holland], ["1830-10-04", United Kingdom of the Netherlands]]
+  color: "#f6d5b0"
+  ink: orange
+  countries: [nl]
+  aliases: [Netherlands, NLD, ABW, CUW, SXM]
+- id: habsburg-netherlands
+  name: Spanish Netherlands
+  names: [["1556-01-16", Habsburg Netherlands]]
+  color: "#e9dcc6"
+  ink: gold
+  countries: [be, lu, nl]
+  aliases: [Habsburg Netherlands]
+- id: austrian-netherlands
+  name: Austrian Netherlands
+  color: "#ddd2e6"
+  ink: purple
+  countries: [be, lu]
+  aliases: [Austrian Netherlands]
+- id: belgium
+  name: Belgium
+  color: "#efe1b8"
+  ink: gold
+  countries: [be]
+  aliases: [Belgium, BEL]
+- id: luxembourg
+  name: Luxembourg
+  color: "#eccfd8"
+  ink: red
+  countries: [lu]
+  aliases: [Luxembourg, LUX]
+
+# ---------- France, Britain and Ireland ----------
+- id: west-francia
+  name: West Francia
+  color: "#d7dde9"
+  ink: navy
+  countries: [fr]
+  aliases: [West Francia]
+- id: france
+  name: France
+  color: "#d7dde9"
+  ink: navy
+  countries: [fr]
+  aliases: [France, Kingdom of France, FRA, MCO, ATF, BLM, CLP, MAF, NCL, PYF, SPM, WLF]
+- id: angevin-empire
+  name: Angevin Empire
+  color: "#f3cbd3"
+  ink: red
+  countries: [gb, fr]
+  aliases: [Angevin Empire]
+- id: england
+  name: Kingdom of England
+  names: [["0927-07-12", Wessex], ["1154-12-19", Kingdom of England], ["1204-06-24", Angevin Empire], ["1649-01-30", Kingdom of England], ["1660-05-29", Commonwealth of England]]
+  color: "#f3cbd3"
+  ink: red
+  countries: [gb]
+  aliases: [England, England and Ireland, English territory, Wessex]
+- id: scotland
+  name: Kingdom of Scotland
+  names: [["0843-01-01", Dál Riata], ["1097-01-01", Kingdom of Alba]]
+  color: "#cfdcee"
+  ink: navy
+  countries: [gb]
+  aliases: [Scotland, Scots]
+- id: ireland
+  name: Ireland
+  names: [["1542-06-18", Lordship of Ireland], ["1801-01-01", Kingdom of Ireland], ["1937-12-29", Irish Free State]]
+  color: "#cfe5c6"
+  ink: green
+  countries: [ie]
+  aliases: [Irlanda, Kingdom of Ireland, Ireland, IRL]
+- id: united-kingdom
+  name: United Kingdom
+  names: [["1801-01-01", Kingdom of Great Britain]]
+  color: "#f3cbd3"
+  ink: red
+  countries: [gb]
+  aliases: [United Kingdom, United Kingdom of Great Britain and Ireland, GBR, IMN, JEY, GGY, GIB, ESB, WSB, AIA, BMU, CYM, FLK, IOT, MSR, PCN, SGS, SHN, TCA, VGB]
+
+# ---------- Iberia ----------
+- id: cordoba
+  name: Taifa of Córdoba
+  names: [["0929-01-16", Emirate of Córdoba], ["1031-11-30", Caliphate of Córdoba]]
+  color: "#e0e8c4"
+  ink: green
+  countries: [es, pt]
+  aliases: [Emirate of Córdoba, Caliphate of Córdoba]
+- id: castile
+  name: Crown of Castile
+  names: [["1035-10-18", County of Castile], ["1037-09-04", Kingdom of Castile], ["1065-12-27", Kingdom of Castile and León], ["1072-10-07", Kingdom of Castile], ["1157-08-21", Kingdom of Castile and León], ["1230-09-24", Kingdom of Castile]]
+  color: "#f3e1a7"
+  ink: gold
+  countries: [es]
+  aliases: [Castilla, Castile, Castille]
+- id: aragon
+  name: Crown of Aragon
+  names: [["1035-01-01", County of Aragon], ["1137-08-11", Kingdom of Aragon]]
+  color: "#f2cfa7"
+  ink: orange
+  countries: [es]
+  aliases: [Aragón]
+- id: spain
+  name: Spain
+  color: "#f3e1a7"
+  ink: gold
+  countries: [es]
+  aliases: [Spain, ESP]
+- id: portugal
+  name: Portugal
+  names: [["1139-07-25", County of Portugal], ["1910-10-05", Kingdom of Portugal]]
+  color: "#cfe3c9"
+  ink: green
+  countries: [pt]
+  aliases: [Portugal, PRT]
+- id: andorra
+  name: Andorra
+  color: "#e8dcc8"
+  ink: navy
+  countries: [ad]
+  aliases: [Andorra, AND]
+
+# ---------- Italy ----------
+- id: papal-states
+  name: Papal States
+  color: "#f2ecc4"
+  ink: gold
+  countries: [it, va]
+  aliases: [Papal States, VAT]
+- id: venice
+  name: Republic of Venice
+  color: "#efd0c4"
+  ink: red
+  countries: [it, hr, gr]
+  aliases: [Venice, Venetia]
+- id: ragusa
+  name: Republic of Ragusa
+  color: "#f9d7e3"
+  ink: magenta
+  countries: [hr]
+  aliases: [Ragusa, Republic of Ragusa]
+- id: illyrian-provinces
+  name: Illyrian Provinces
+  color: "#cfd9f0"
+  ink: blue
+  countries: [si, hr, at, it]
+  aliases: [Illyrian Provinces]
+- id: genoa
+  name: Republic of Genoa
+  names: [["1797-06-14", Republic of Genoa], ["1805-06-04", Ligurian Republic]]
+  color: "#cbe3c4"
+  ink: green
+  countries: [it]
+  aliases: [Genoa]
+- id: milan
+  name: Duchy of Milan
+  names: [["1277-01-21", Commune of Milan], ["1395-09-05", Lordship of Milan]]
+  color: "#e0d0ea"
+  ink: purple
+  countries: [it]
+  aliases: [Milan]
+- id: tuscany
+  name: Grand Duchy of Tuscany
+  names: [["1532-04-27", Republic of Florence], ["1569-08-27", Duchy of Florence], ["1801-03-21", Grand Duchy of Tuscany], ["1807-12-10", Kingdom of Etruria]]
+  color: "#e9cfc0"
+  ink: red
+  countries: [it]
+  aliases: [Florence, Tuscany]
+- id: naples
+  name: Kingdom of Naples
+  color: "#e3d5ea"
+  ink: purple
+  countries: [it]
+  aliases: [Naples]
+- id: sicily
+  name: Kingdom of Sicily
+  names: [["1130-12-25", County of Sicily]]
+  color: "#f1dca0"
+  ink: gold
+  countries: [it]
+  aliases: [Sicily]
+- id: two-sicilies
+  name: Kingdom of the Two Sicilies
+  color: "#e3d5ea"
+  ink: purple
+  countries: [it]
+  aliases: [Kingdom of the Two Sicilies]
+- id: savoy
+  name: Kingdom of Sardinia
+  names: [["1416-02-19", County of Savoy], ["1720-08-08", Duchy of Savoy]]
+  color: "#c2d3ef"
+  ink: navy
+  countries: [it, fr]
+  aliases: [Savoy, Sardinia-Piedmont, Kingdom of Sardinia]
+- id: italy
+  name: Italy
+  names: [["1946-06-10", Kingdom of Italy]]
+  color: "#e5d3ea"
+  ink: green
+  countries: [it]
+  aliases: [Italy, Kingdom of Italy, ITA]
+- id: malta
+  name: Malta
+  names: [["1523-01-01", Knights Hospitaller], ["1798-06-12", Order of Saint John]]
+  color: "#ead6d6"
+  ink: red
+  countries: [mt]
+  aliases: [Malta, MLT]
+
+# ---------- Byzantium, Ottomans and the Balkans ----------
+- id: byzantium
+  name: Byzantine Empire
+  names: [["1204-04-13","Byzantine Empire"],["1261-07-25","Empire of Nicaea"],["1453-05-29","Byzantine Empire"],["1460-12-31","Despotate of the Morea"]]
+  color: "#e2cde6"
+  ink: purple
+  countries: [gr, tr]
+  aliases: [Byzantine Empire]
+- id: ottoman
+  name: Ottoman Empire
+  names: [["1362-01-01","Ottoman beylik"]]
+  color: "#b9e2cf"
+  ink: teal
+  countries: [tr]
+  aliases: [Ottoman Empire, Ottoman Sultanate]
+- id: turkey
+  name: Turkey
+  names: [["1923-10-29","Government of the Grand National Assembly"]]
+  color: "#b9e2cf"
+  ink: teal
+  countries: [tr]
+  aliases: [Republic of Turkey, Turkey, TUR]
+- id: bulgaria
+  name: Bulgaria
+  names: [["1018-01-01","First Bulgarian Empire"],["1396-12-31","Second Bulgarian Empire"],["1908-10-05","Principality of Bulgaria"],["1946-09-15","Kingdom of Bulgaria"],["1990-11-15","People’s Republic of Bulgaria"]]
+  color: "#a8dee1"
+  ink: blue
+  countries: [bg]
+  aliases: [Bulgars, Bulgaria, Bulgar Khanate, BGR]
+- id: serbia
+  name: Serbia
+  names: [["1217-01-01","Grand Principality of Serbia"],["1346-04-16","Kingdom of Serbia"],["1371-12-04","Serbian Empire"],["1402-07-28","Moravian Serbia"],["1459-06-20","Serbian Despotate"],["1882-03-06","Principality of Serbia"],["1918-12-01","Kingdom of Serbia"],["1944-10-20","German-occupied Serbia"]]
+  color: "#e9c9c6"
+  ink: red
+  countries: [rs]
+  aliases: [Serbia, Raška, SRB]
+- id: croatia
+  name: Croatia
+  names: [["0925-01-01","Duchy of Croatia"],["1527-01-01","Kingdom of Croatia"]]
+  color: "#c3d0f7"
+  ink: red
+  countries: [hr]
+  aliases: [Croatian kingdom, Croatia, HRV]
+- id: bosnia
+  name: Bosnia and Herzegovina
+  names: [["1377-10-26","Banate of Bosnia"],["1463-06-05","Kingdom of Bosnia"]]
+  color: "#e3dbfd"
+  ink: purple
+  countries: [ba]
+  aliases: [Bosnia, Bosnia-Herzegovina, Bosnia and Herzegovina, BIH]
+- id: montenegro
+  name: Montenegro
+  names: [["1852-03-21","Prince-Bishopric of Montenegro"],["1910-08-28","Principality of Montenegro"],["1918-11-26","Kingdom of Montenegro"],["1943-09-10","Italian-occupied Montenegro"],["1944-12-19","German-occupied Montenegro"]]
+  color: "#d7d6b4"
+  ink: olive
+  countries: [me]
+  aliases: [Montenegro, MNE]
+- id: albania
+  name: Albania
+  names: [["1925-01-31","Principality of Albania"],["1928-09-01","Albanian Republic"],["1939-04-12","Albanian Kingdom"],["1943-09-08","Albanian Kingdom (Italian protectorate)"],["1944-11-29","Albanian Kingdom (German-occupied)"],["1946-01-11","Democratic Government of Albania"],["1976-12-28","People’s Republic of Albania"],["1991-04-29","People’s Socialist Republic of Albania"]]
+  color: "#bfe8cf"
+  ink: teal
+  countries: [al]
+  aliases: [Albania, ALB]
+- id: north-macedonia
+  name: North Macedonia
+  names: [["2019-02-12","Republic of Macedonia"]]
+  color: "#e5d2b3"
+  ink: gold
+  countries: [mk]
+  aliases: [Macedonia, MKD]
+- id: kosovo
+  name: Kosovo
+  color: "#efd8f7"
+  ink: purple
+  countries: [xk]
+  aliases: [KOS]
+- id: slovenia
+  name: Slovenia
+  color: "#f4dcbe"
+  ink: orange
+  countries: [si]
+  aliases: [Slovenia, SVN]
+- id: yugoslavia
+  name: Yugoslavia
+  names: [["1929-10-03","Kingdom of Serbs, Croats and Slovenes"],["1945-03-07","Kingdom of Yugoslavia"],["1945-11-29","Democratic Federal Yugoslavia"],["1963-04-07","Federal People’s Republic of Yugoslavia"],["1992-04-27","Socialist Federal Republic of Yugoslavia"],["2003-02-04","Federal Republic of Yugoslavia"],["2006-06-03","Serbia and Montenegro"]]
+  color: "#fecfcd"
+  ink: red
+  countries: [rs, hr, si, ba, me, mk]
+  aliases: [Yugoslavia]
+- id: greece
+  name: Greece
+  names: [["1832-05-07","First Hellenic Republic"],["1924-03-25","Kingdom of Greece"],["1935-11-03","Second Hellenic Republic"],["1973-06-01","Kingdom of Greece"]]
+  color: "#b8cdf3"
+  ink: navy
+  countries: [gr]
+  aliases: [Greece, GRC, Dodecanese Islands]
+- id: romania
+  name: Romania
+  names: [["1862-02-05","United Principalities"],["1881-03-26","Principality of Romania"],["1947-12-30","Kingdom of Romania"],["1965-08-21","Romanian People’s Republic"],["1989-12-22","Socialist Republic of Romania"]]
+  color: "#efe0b0"
+  ink: navy
+  countries: [ro]
+  aliases: [Romania, ROU]
+- id: wallachia
+  name: Wallachia
+  color: "#efe0b0"
+  ink: navy
+  countries: [ro]
+  aliases: [Principality of Wallachia]
+- id: moldavia
+  name: Moldova
+  names: [["1859-01-24", Moldavia]]
+  color: "#f3c9dc"
+  ink: magenta
+  countries: [md, ro]
+  aliases: [Moldova, MDA]
+- id: cyprus
+  name: Cyprus
+  names: [["0965-08-01","Cyprus (Byzantine–Arab condominium)"],["1191-06-01","Cyprus under Isaac Komnenos"],["1489-02-26","Kingdom of Cyprus"]]
+  color: "#efdcc0"
+  ink: orange
+  countries: [cy]
+  aliases: [Cyprus, CYP]
+
+# ---------- Caucasus, Middle East, North Africa ----------
+- id: georgia
+  name: Georgia
+  names: [["580", Kingdom of Iberia], ["888", Principality of Iberia], ["1008", Kingdom of the Iberians], ["1490", Kingdom of Georgia], ["1762", Kingdom of Kartli], ["1801-09-12", Kartli-Kakheti]]
+  color: "#ead1d1"
+  ink: red
+  countries: [ge]
+  aliases: [Georgia, Kingdom of Georgia, GEO]
+- id: armenia
+  name: Armenia
+  names: [["1045-01-01","Kingdom of Armenia"],["1065","Kingdom of Kars"],["1920-12-02","First Republic of Armenia"]]
+  color: "#efd8c0"
+  ink: orange
+  countries: [am]
+  aliases: [Armenia, ARM]
+- id: azerbaijan
+  name: Azerbaijan
+  color: "#cfe2e6"
+  ink: teal
+  countries: [az]
+  aliases: [Azerbaijan, AZE]
+- id: khazars
+  name: Khazar Khaganate
+  color: "#e9e0bf"
+  ink: olive
+  countries: [ru, ua]
+  aliases: [Khazars]
+- id: abbasid
+  name: Abbasid Caliphate
+  color: "#dfe5c6"
+  ink: green
+  aliases: [Abbasid Caliphate]
+- id: fatimid
+  name: Fatimid Caliphate
+  color: "#e3e8c6"
+  ink: green
+  aliases: [Fatimid Caliphate]
+- id: seljuk
+  name: Seljuk Empire
+  color: "#e5dcc2"
+  ink: olive
+  countries: [tr]
+  aliases: [Seljuk Empire, Seljuk Caliphate]
+- id: mamluk
+  name: Mamluk Sultanate
+  color: "#ecdcb9"
+  ink: brown
+  countries: [eg]
+  aliases: [Mamluke Sultanate]
+- id: persia
+  name: Iran
+  names: [["1736-03-08", Safavid Iran], ["1750", Afsharid Iran], ["1794-10-24", Zand Iran], ["1925-12-15", Qajar Iran], ["1979-02-11", Pahlavi Iran]]
+  color: "#d7e3cc"
+  ink: green
+  countries: [ir]
+  aliases: [Safavid Empire, Persia, Iran, IRN]
+- id: egypt
+  name: Egypt
+  names: [["1867-06-08","Egypt Eyalet"],["1914-12-19","Khedivate of Egypt"],["1922-02-28","Sultanate of Egypt"],["1953-06-18","Kingdom of Egypt"],["1958-02-22","Republic of Egypt"],["1971-09-02","United Arab Republic"]]
+  color: "#dbdefc"
+  ink: purple
+  countries: [eg]
+  aliases: [Egypt, EGY]
+- id: morocco
+  name: Morocco
+  names: [["1659-01-01", "Saadian Sultanate"], ["1957-08-14", "Sultanate of Morocco"]]
+  color: "#ecd5c2"
+  ink: red
+  countries: [ma]
+  aliases: [Morocco, MAR]
+- id: algeria
+  name: Algeria
+  color: "#d9e5cd"
+  ink: green
+  countries: [dz]
+  aliases: [Algiers, Algeria, DZA]
+- id: tunisia
+  name: Tunisia
+  names: [["1956-03-20", "Regency of Tunis"], ["1957-07-25", "Kingdom of Tunisia"]]
+  color: "#ecd2cd"
+  ink: red
+  countries: [tn]
+  aliases: [Tunis, Tunisia, TUN]
+- id: libya
+  name: Libya
+  names: [["1835-05-26", "Regency of Tripoli"], ["1951-12-24", "Emirate of Cyrenaica"], ["1963-04-26", "United Kingdom of Libya"], ["1969-09-01", "Kingdom of Libya"], ["1977-03-02", "Libyan Arab Republic"], ["2011-08-23", "Libyan Arab Jamahiriya"]]
+  color: "#e5dfc4"
+  ink: olive
+  countries: [ly]
+  aliases: [Tripolitania, Libya, LBY]
+- id: syria
+  name: Syria
+  color: "#fecfca"
+  ink: red
+  aliases: [Syria, SYR]
+- id: iraq
+  name: Iraq
+  names: [["1932-10-03", Mandatory Iraq], ["1958-07-14", Kingdom of Iraq]]
+  color: "#e6dcc9"
+  ink: brown
+  countries: [iq]
+  aliases: [Iraq, IRQ]
+- id: saudi-arabia
+  name: Saudi Arabia
+  names: [["1818-09-11", Emirate of Diriyah], ["1891-01-24", Emirate of Nejd], ["1913-05", Emirate of Riyadh], ["1921-11-02", Emirate of Nejd and Hasa], ["1926-01-08", Sultanate of Nejd], ["1932-09-23", Kingdom of Hejaz and Nejd]]
+  color: "#dce6cc"
+  ink: green
+  countries: [sa]
+  aliases: [Saudi Arabia, SAU]
+- id: kazakhstan
+  name: Kazakhstan
+  color: "#cfe0e9"
+  ink: teal
+  aliases: [Kazakhstan, KAZ, KAB]

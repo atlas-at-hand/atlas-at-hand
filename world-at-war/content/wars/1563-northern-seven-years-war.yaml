@@ -1,0 +1,222 @@
+id: northern-seven-years-war
+name: Northern Seven Years’ War
+start: "1563"
+end: "1570"
+tier: B
+summary: A war between Sweden and an alliance of Denmark–Norway, Lübeck and Poland–Lithuania over the control of the Baltic and the legacy of the Kalmar Union. After seven years of destructive fighting the Peace of Stettin in 1570 left the borders unchanged, but Sweden had to pay a ransom for the fortress of Älvsborg.
+sides:
+  - id: se
+    name: Sweden
+    polities:
+      - sweden
+    ink: blue
+    moves: Swedish and allied moves
+    success: Swedish success
+  - id: dk
+    name: Denmark–Norway
+    polities:
+      - denmark-norway
+      - danish-duchies
+    ink: red
+    moves: Danish–Norwegian moves
+    success: Danish–Norwegian success
+notes:
+  - Dates in Germany and Poland are New Style (Gregorian); Scandinavian dates are mostly Old Style (Julian), as usually cited, which ran ten days behind.
+  - Migrated from Sweden at War, so the story is told from Sweden’s side.
+sources:
+  - url: https://www.historyofwar.org/articles/wars_nordic_seven_years.html
+    title: Nordic Seven Years War (History of War)
+  - url: https://hhogman.se/swe_wars-1500s.htm
+    title: Swedish wars in the 1500s (Hans Högman)
+  - title: "The 1567 campaigns at Akershus and in Sweden (Store norske leksikon)"
+    url: https://snl.no/Den_nordiske_sju%C3%A5rskrigen
+  - title: Northern Seven Years’ War (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Northern_Seven_Years%27_War
+  - title: Treaty of Stettin (1570) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Treaty_of_Stettin_(1570)
+  - title: Den Nordiske Syvårskrig 1563–1570 (Nationalmuseet)
+    url: https://natmus.dk/historisk-viden/temaer/militaerhistorie/danmarks-krige/syvaarskrigen/
+steps:
+  - title: War with Denmark and Lübeck
+    date: 1563–1565
+    when: "1563"
+    borders: "1561"
+    countries:
+      - se
+      - dk
+      - no
+      - de
+    view:
+      center:
+        - 13.7829
+        - 57.3877
+      size:
+        - 523
+        - 501
+    body:
+      - Frederick II of Denmark resented the end of the Kalmar Union, and Eric XIV of Sweden wanted to break Denmark’s hold on the Baltic. Denmark–Norway, Lübeck and Poland–Lithuania went to war with Sweden in 1563. The Danes took Älvsborg, Sweden’s only port on the west coast, in September 1563, and beat a Swedish force at Mared in November.
+      - The Swedes did better at sea, and in August 1565 they took the Halland fortress of Varberg. But on 20 October 1565 a Danish army under Daniel Rantzau defeated a larger Swedish army at Axtorna nearby, the only major land battle of the war.
+    facts:
+      - - Älvsborg
+        - Lost to Denmark, September 1563
+      - - Battle of Axtorna
+        - 20 October 1565, Danish victory
+    markers:
+      - kind: siege
+        side: dk
+        name: Älvsborg
+        date: September 1563
+        lonlat:
+          - 11.8827
+          - 57.6901
+        lp: l
+        text: The Danes razed the town and quickly took the castle, despite its modernised defences.
+      - kind: battle
+        side: dk
+        name: Battle of Mared
+        date: 9 November 1563
+        lonlat:
+          - 13.0017
+          - 56.7501
+        text: A smaller Danish army caught the Swedes, who escaped but lost their artillery.
+      - kind: siege
+        side: se
+        name: Varberg
+        date: August 1565
+        lonlat:
+          - 12.2511
+          - 57.1087
+        lp: l
+        text: "The biggest Swedish success on land: the fortress fell after a six-day siege and stayed Swedish until 1569."
+      - kind: battle
+        side: dk
+        name: Battle of Axtorna
+        date: 20 October 1565
+        lonlat:
+          - 12.6193
+          - 56.999
+        text: Rantzau’s Danish army beat a bigger Swedish force not far from Varberg.
+    arrows:
+      - side: dk
+        bezier:
+          - - 12.2995
+            - 57.1994
+          - - 12.2591
+            - 57.2415
+          - - 12.1141
+            - 57.3732
+          - - 12.052
+            - 57.4492
+          - - 11.9895
+            - 57.5252
+          - - 11.9434
+            - 57.6235
+          - - 11.9212
+            - 57.6598
+  - title: Rantzau’s raid and the Peace of Stettin
+    date: 1566–1570
+    when: "1566"
+    borders: "1561"
+    countries:
+      - se
+      - dk
+      - no
+    view:
+      center:
+        - 14.1279
+        - 57.342
+      size:
+        - 663
+        - 959
+    body:
+      - In spring 1567 the Swedes attacked south-eastern Norway, took Hamar and besieged Akershus. In the winter of 1567–68 Daniel Rantzau led some 4,000 men on one of the most destructive raids of the war, deep into central Sweden, until supply problems forced him back. In 1568 Eric XIV, by now unstable and guilty of murdering nobles, was deposed by his brothers.
+      - Peace came at Stettin on 13 December 1570. No land changed hands, but Sweden had to buy back Älvsborg for 150,000 riksdaler, the First Älvsborg Ransom.
+    facts:
+      - - Treaty of Stettin
+        - 13 December 1570
+      - - First Älvsborg Ransom
+        - 150,000 riksdaler
+    markers:
+      - kind: event
+        side: dk
+        name: Rantzau’s raid
+        date: Winter 1567–1568
+        lonlat:
+          - 15.6213
+          - 58.4098
+        text: The Danish army burned its way through Östergötland and threatened Stockholm before turning back.
+      - kind: taken
+        side: se
+        name: Hamar
+        date: "1567"
+        lonlat:
+          - 11.0747
+          - 60.7888
+        text: A Swedish army took the town, badly damaging its cathedral, and went on to besiege Akershus fortress.
+      - kind: treaty
+        side: none
+        name: Treaty of Stettin
+        date: 13 December 1570
+        lonlat:
+          - 14.5495
+          - 53.4289
+        text: A peace congress called by the Emperor. Denmark gave up all claims on Sweden.
+    arrows:
+      - side: dk
+        label: Rantzau
+        label_at:
+          - 13.4013
+          - 57.6496
+        phase: 2
+        bezier:
+          - - 13.5993
+            - 56.5982
+          - - 13.7148
+            - 56.7322
+          - - 14.0693
+            - 57.1645
+          - - 14.301
+            - 57.3982
+          - - 14.5356
+            - 57.6315
+          - - 14.7954
+            - 57.8372
+          - - 15.003
+            - 57.9998
+          - - 15.2124
+            - 58.1621
+          - - 15.4563
+            - 58.316
+          - - 15.5497
+            - 58.3786
+      - side: se
+        phase: 1
+        bezier:
+          - - 13.0012
+            - 60.2997
+          - - 12.8374
+            - 60.349
+          - - 12.3184
+            - 60.5177
+          - - 12.0048
+            - 60.5992
+          - - 11.6903
+            - 60.6776
+          - - 11.2695
+            - 60.7505
+          - - 11.1207
+            - 60.7802
+outcome:
+  title: A costly draw
+  body:
+    - "Neither side won outright. Denmark held the upper hand at the end and briefly became the leading power of the North, but Paul Douglas Lockhart calls its victory one “only in the most marginal sense”; Tomas Blom judges the war undecided in principle, and Dick Harrison a draw, with Sweden stronger in the Baltic and Denmark in the western sea. Sweden had done best at sea, where Klas Horn beat the Danish–Lübeck fleets in 1565, and Frederick II did not bring back the Kalmar Union."
+    - "At Stettin Frederick II gave up all claims on Sweden, and John III gave up his to Norway and Gotland and for the first time recognised Skåne, Blekinge and Halland as Danish. Jämtland and Härjedalen, which Sweden had occupied, went back to Denmark–Norway. Sweden also had to hand back the warships it had taken, promise Lübeck 75,000 daler and trading privileges, neither of which Lübeck ever got, and give up its Livonian holdings for a payment from Emperor Maximilian II, which was never made. Sweden raised the Älvsborg ransom with a heavy tax on movable property, a tenth for peasants, and Denmark was paid in full. The dispute over the three crowns in both kingdoms’ arms was left open."
+    - "The Danish National Museum puts the dead in Sweden alone at 100,000 out of a population of 700,000, many of them civilians killed by marauding soldiers, and Denmark came out of the war close to bankruptcy. Farms and towns burned on both sides of the border, in Småland and Östergötland and at Skien and Sarpsborg in Norway. The war left a deep and lasting Swedish hatred of Denmark, and the rivalry went on for another century and a half."
+  facts:
+    - [Result, "Disputed; a narrow Danish advantage or a draw"]
+    - [Denmark–Norway won, "Sweden’s recognition of Skåne, Blekinge and Halland as Danish; Älvsborg ransomed back to Sweden"]
+    - [Sweden lost, "Its claims to Norway, Gotland and the Scanian lands; its occupation of Jämtland and Härjedalen"]
+    - [Killed, "About 100,000 in Sweden, out of 700,000 people (Danish National Museum)"]
+    - [Ships, "The Swedish flagship Mars sunk off Öland, 1564; the Danish flagship Jegermesther taken near Bornholm, 1565"]
+    - [Money, "150,000 riksdaler to Denmark for Älvsborg; 75,000 daler promised to Lübeck, never paid"]
+    - [Treaties, "Peace of Stettin, 13 December 1570"]

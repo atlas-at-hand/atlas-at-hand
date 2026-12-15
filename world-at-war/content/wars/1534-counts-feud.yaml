@@ -1,0 +1,205 @@
+id: counts-feud
+name: Count’s Feud and Dacke War
+start: "1534"
+end: "1543"
+tier: B
+summary: Denmark’s civil war of 1534–1536, in which Lübeck tried to restore the deposed Christian II and Christian III won the throne with Swedish help and then made Denmark–Norway Lutheran, followed by the Dacke War, the great peasant rising in Småland against Gustav Vasa in 1542–1543.
+sides:
+  - id: se
+    name: Sweden
+    polities:
+      - sweden
+    ink: blue
+    moves: Swedish and allied moves
+    success: Swedish success
+  - id: dk
+    name: Christian III
+    polities: [denmark-norway, danish-duchies]
+    ink: red
+    moves: Christian III’s moves
+    success: Christian III’s success
+  - id: lub
+    name: Lübeck and Count Christopher
+    polities: [lubeck]
+    ink: brown
+    moves: Moves of Lübeck and the Count
+    success: Success for Lübeck and the Count
+notes:
+  - Dates in Germany and Poland are New Style (Gregorian); Scandinavian dates are mostly Old Style (Julian), as usually cited, which ran ten days behind.
+  - Migrated from Sweden at War, so the story is told from Sweden’s side.
+sources:
+  - url: https://en.wikipedia.org/wiki/Battle_of_Bornholm_(1535)
+    title: Battle of Bornholm, 1535 (Wikipedia)
+  - url: https://en.wikipedia.org/wiki/Dacke_War
+    title: Dacke War (Wikipedia)
+  - url: https://hhogman.se/swe_wars-1500s.htm
+    title: Swedish wars in the 1500s (Hans Högman)
+  - url: https://en.wikipedia.org/wiki/Count%27s_Feud
+    title: Count’s Feud (Wikipedia)
+  - url: https://en.wikipedia.org/wiki/Reformation_in_Denmark%E2%80%93Norway_and_Holstein
+    title: Reformation in Denmark–Norway and Holstein (Wikipedia)
+  - title: "The Count’s Feud, 1534–1536 (Danmarkshistorien)"
+    url: https://danmarkshistorien.lex.dk/Grevens_Fejde_1534-1536
+  - title: Jürgen Wullenwever (Wikipedia)
+    url: https://en.wikipedia.org/wiki/J%C3%BCrgen_Wullenwever
+  - title: Grevens Fejde (Danish Wikipedia)
+    url: https://da.wikipedia.org/wiki/Grevens_Fejde
+  - title: Grafenfehde (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Grafenfehde
+steps:
+  - title: The Count’s Feud and Dacke’s revolt
+    date: 1534–1543
+    when: "1534"
+    borders: "1521"
+    countries:
+      - se
+      - dk
+      - de
+    view:
+      center:
+        - 14.4833
+        - 57.044
+      size:
+        - 560
+        - 576
+    body:
+      - In Denmark’s civil war, the Count’s Feud, Lübeck tried to restore the deposed Christian II. Gustav Vasa, deep in debt to Lübeck, sided with the Danish nobles and Duke Christian, later Christian III. Swedish troops took Halmstad in October 1534 and won at Helsingborg in January 1535, and in June 1535 a Swedish, Danish and Prussian fleet beat Lübeck’s ships off Bornholm. Lübeck’s defeat broke its grip on the Swedish economy.
+      - Gustav’s heavy taxes and his Lutheran Reformation provoked the most serious revolt of his reign. In 1542 Nils Dacke led the peasants of Småland in a rising that almost toppled the king. Gustav’s Swedish and German troops crushed it in 1543, and Dacke was killed that August.
+    facts:
+      - - Swedish victory at sea
+        - Off Bornholm, June 1535
+      - - Dacke War
+        - 1542–1543
+    markers:
+      - kind: siege
+        side: se
+        name: Halmstad
+        date: October 1534
+        lonlat:
+          - 12.8597
+          - 56.6702
+        text: Swedish troops took the Danish town in Halland.
+      - kind: battle
+        side: se
+        name: Battle of Helsingborg
+        date: January 1535
+        lonlat:
+          - 12.6911
+          - 56.05
+        text: Swedish and Danish noble forces beat an army of Lübeckers and Malmö burghers outside the castle.
+      - kind: naval
+        side: se
+        name: Battle of Bornholm
+        date: June 1535
+        lonlat:
+          - 15.2524
+          - 55.3984
+        text: One of the first sea battles fought with guns alone, remembered as the Swedish navy’s first big victory.
+      - kind: event
+        side: none
+        name: Dacke War
+        date: 1542–1543
+        lonlat:
+          - 15.8809
+          - 56.4184
+        text: The rising spread through the forests of Småland. Dacke fell in August 1543 in the parish of Gullabo.
+    arrows:
+      - side: se
+        phase: 1
+        bezier:
+          - - 13.6018
+            - 57.1994
+          - - 13.5337
+            - 57.1483
+          - - 13.3073
+            - 56.9815
+          - - 13.1989
+            - 56.8993
+          - - 13.0914
+            - 56.8148
+          - - 12.9925
+            - 56.733
+          - - 12.9522
+            - 56.6998
+      - side: se
+        phase: 2
+        bezier:
+          - - 13.4519
+            - 56.4998
+          - - 13.3759
+            - 56.4527
+          - - 13.1193
+            - 56.2905
+          - - 13.0024
+            - 56.2193
+          - - 12.886
+            - 56.148
+          - - 12.8003
+            - 56.0927
+          - - 12.7589
+            - 56.0687
+  - title: The siege of Copenhagen and the Reformation
+    date: 1534–1537
+    when: "1535-07"
+    borders: "1536-07-29"
+    countries: [dk, "no", de]
+    body:
+      - The civil war began in 1534, when Lübeck, under its mayor Jürgen Wullenwever, hired Count Christopher of Oldenburg to restore the imprisoned Christian II. Copenhagen and Malmö opened their gates to him, and in north Jutland the privateer Skipper Clement raised the peasants, who beat the nobles at Svenstrup in October. The frightened nobles of Jutland and Funen chose the Lutheran Duke Christian of Holstein as king. His general, Johan Rantzau, stormed Aalborg on 18 December 1534, killing some 2,000 people, and crushed the rising.
+      - In June 1535 Rantzau destroyed the Count’s army at Øksnebjerg on Funen, while the allied fleet beat Lübeck’s at sea. Christian III then besieged Copenhagen for a year. Malmö gave in in April 1536, and Copenhagen, starving, surrendered on 29 July. Christian used his victory to carry out the Reformation. In August he had the Catholic bishops arrested; an assembly in October deposed them and gave their estates to the crown, and a Lutheran church order followed in 1537. Norway, whose archbishop had opposed Christian III, lost its own council of the realm and was ruled from Copenhagen as part of the Danish realm.
+    facts:
+      - [Aalborg stormed, "18 December 1534, some 2,000 killed"]
+      - [Copenhagen surrenders, "29 July 1536, after a siege of a year"]
+      - [Catholic bishops arrested, "12 August 1536"]
+    markers:
+      - kind: battle
+        side: lub
+        name: Battle of Svenstrup
+        date: 16 October 1534
+        text: Skipper Clement’s peasants routed the army of the north Jutland nobles south of Aalborg.
+        lonlat: [9.85, 56.97]
+        lp: l
+      - kind: taken
+        side: dk
+        name: Aalborg
+        date: 18 December 1534
+        text: Rantzau’s troops stormed the town where the rebel peasants had taken refuge, and slaughtered many of its defenders. Skipper Clement was later executed.
+        lonlat: [9.917, 57.05]
+      - kind: battle
+        side: dk
+        name: Battle of Øksnebjerg
+        date: 11 June 1535
+        text: Rantzau’s army defeated the last field army of Count Christopher’s side near Assens on Funen.
+        lonlat: [9.98, 55.28]
+      - kind: siege
+        side: dk
+        name: Siege of Copenhagen
+        date: July 1535 – 29 July 1536
+        text: The city held out for a year until its people were starving. Christian III entered it in August 1536.
+        lonlat: [12.568, 55.676]
+    arrows:
+      - side: dk
+        label: Rantzau
+        phase: 1
+        via: [[9.95, 56.95], [9.6, 56.0], [9.85, 55.3]]
+      - side: dk
+        label: Christian III
+        phase: 2
+        via: [[10.2, 55.35], [11.3, 55.4], [12.45, 55.65]]
+    areas:
+      - style: occupied
+        side: lub
+        label: Held by Count Christopher’s side, 1534–1535
+        atoms: [DK-84!, DK-85]
+outcome:
+  title: Christian III wins, Lübeck loses its hold on the North
+  body:
+    - "Christian III and his Swedish allies won. Lübeck gave in first: after its defeats at sea its old council came back and removed Jürgen Wullenwever, and in February 1536, at Hamburg, the city recognised Christian III as king in return for the confirmation of its privileges. Wullenwever was seized while recruiting troops for besieged Copenhagen, handed to Duke Henry II of Brunswick-Wolfenbüttel and beheaded at Wolfenbüttel in 1537. When Copenhagen gave in, Count Christopher and Duke Albrecht of Mecklenburg renounced all claims to the Danish throne and were allowed to leave with their followers, and the townspeople received an almost general amnesty."
+    - "No land changed hands between the sides. The Swedes handed back what they had taken in Halland and Scania, though the campaign whetted their wish to win those provinces for themselves. Sweden’s gain was money: Christian made a separate peace with Lübeck without telling Gustav Vasa, and no formal peace was signed between Sweden and Lübeck, but under a convention signed in Copenhagen on 29 August 1537 Sweden’s debt to Lübeck from its war of liberation was considered settled, and Lübeck’s monopoly of Swedish trade ended. Lübeck went into lasting decline. In Denmark the peasants of the rebel districts kept their lives and farms only by paying heavy fines and taking their land on lease from the crown."
+    - "The Dacke War ended in defeat for the peasants of Småland. The rebel leaders who were caught and the priests who had backed Dacke were executed, peasants who had followed him were sent to serve in the army in Finland, the rebel districts were heavily fined, and Gustav Vasa came out of the rising with more power in the crown’s hands."
+  facts:
+    - [Result, "Victory of Christian III and Sweden; Christian III king of Denmark–Norway"]
+    - [Land, "None changed hands; Sweden handed back its conquests in Halland and Scania"]
+    - [Lübeck lost, "Its monopoly of Swedish trade; Wullenwever executed in 1537"]
+    - [Sweden gained, "Its debt to Lübeck considered settled"]
+    - [Dacke War, "Rising crushed, 1543; leaders executed, rebel districts fined"]
+    - [Treaties, "Peace of Hamburg with Lübeck, February 1536; convention of Copenhagen, 29 August 1537"]

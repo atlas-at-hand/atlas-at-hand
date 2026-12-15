@@ -1,0 +1,755 @@
+# Held land in Latin America (CONTENT_GUIDE.md, "What counts as a border"):
+# the towns, missions, forts, mining camps and ranch country a state held,
+# before a line agreed between independent states let its fill cover the
+# rest. Cut into atoms with tools/split-from-hb.mjs (99g-latin-america).
+
+# ---- Brazil
+
+# The sugar coast of the north-east, from Natal to the São Francisco.
+- name: brnecoast
+  km: 50
+  lines:
+    - path: [[-35.2, -5.6], [-34.86, -7.12], [-34.88, -8.05], [-35.2, -8.9], [-35.73, -9.67], [-36.4, -10.5], [-37.07, -10.91], [-37.4, -11.45]]
+# Ceará: Fortaleza and the coast.
+- name: cecoast
+  km: 35
+  lines:
+    - path: [[-37.3, -4.8], [-38.52, -3.73], [-39.6, -3.0], [-40.6, -2.85]]
+# Bahia: the coast from Sergipe to Caravelas and the Recôncavo of Salvador.
+- name: bacoast
+  km: 40
+  points:
+    - [-38.75, -12.7, 70]
+  lines:
+    - path: [[-37.4, -11.45], [-38.0, -12.4], [-38.5, -13.0], [-39.0, -13.9], [-39.05, -14.8], [-39.1, -15.7], [-39.06, -16.45], [-39.25, -17.73], [-39.6, -18.3]]
+# Bahia: the cattle ranches along the São Francisco, from the 1650s.
+- name: basertao
+  km: 45
+  rivers:
+    - {name: São  Francisco, lat: [-15.0, -8.8]}
+# Espírito Santo: Vitória and the coast; and the coastal colonies of the 1840s.
+- name: escoast
+  km: 30
+  lines:
+    - path: [[-39.75, -18.3], [-39.8, -19.6], [-40.3, -20.3], [-40.75, -21.0], [-41.0, -21.3]]
+- name: esvalleys
+  rings:
+    - [[-40.9, -19.0], [-39.6, -19.0], [-39.8, -19.6], [-40.3, -20.3], [-41.0, -21.3], [-41.8, -21.2], [-41.5, -20.3], [-41.2, -19.6]]
+# Rio de Janeiro: Guanabara Bay and the coast from Paraty to Cabo Frio.
+- name: rjcoast
+  km: 40
+  points:
+    - [-43.15, -22.75, 50]
+  lines:
+    - path: [[-44.7, -23.2], [-44.2, -23.0], [-43.6, -23.0], [-42.6, -22.95], [-42.0, -22.9]]
+# São Paulo: São Vicente and the coast (1532), the plateau of Piratininga
+# (1554), the towns of the 1600s, the roads of the 1700s, and the coffee west.
+- name: spcoast
+  km: 20
+  lines:
+    - path: [[-45.1, -23.6], [-45.9, -23.8], [-46.33, -23.96], [-46.8, -24.2], [-47.4, -24.6], [-47.93, -25.0]]
+- name: spplateau
+  points:
+    - [-46.63, -23.55, 35]
+    - [-46.92, -23.44, 20]
+    - [-46.19, -23.52, 20]
+- name: sp1700
+  km: 25
+  rivers:
+    - {name: Paraiba, lon: [-46.0, -44.6]}
+  points:
+    - [-47.3, -23.26, 30]
+    - [-47.46, -23.5, 30]
+    - [-46.88, -23.19, 25]
+    - [-46.55, -23.12, 20]
+- name: sp1780
+  km: 25
+  points:
+    - [-47.06, -22.9, 35]
+    - [-47.52, -23.21, 25]
+  lines:
+    - path: [[-46.88, -23.19], [-46.96, -22.43], [-47.09, -21.77], [-47.4, -20.54], [-47.7, -20.1]]
+- name: sp1850
+  rings:
+    - [[-48.6, -24.4], [-48.0, -23.0], [-48.4, -22.4], [-48.0, -21.7], [-47.6, -20.6], [-47.3, -20.0], [-46.6, -20.6], [-46.4, -21.5], [-45.9, -22.4], [-44.9, -22.5], [-44.4, -23.2], [-45.4, -23.8], [-47.0, -24.4], [-48.0, -25.2]]
+- name: sp1880
+  rings:
+    - [[-49.6, -24.0], [-49.0, -22.6], [-49.2, -22.0], [-48.6, -21.0], [-48.3, -20.2], [-47.6, -19.9], [-47.0, -20.3], [-46.4, -21.5], [-45.9, -22.4], [-44.9, -22.5], [-44.4, -23.2], [-45.4, -23.8], [-47.0, -24.4], [-48.0, -25.2], [-49.0, -24.8]]
+# Paraná: Paranaguá (1648), Curitiba (1693), the cattle road across the Campos
+# Gerais (1730s) and Guarapuava and Palmas (1810–1839).
+- name: prcoast
+  km: 25
+  points:
+    - [-48.51, -25.52, 30]
+  lines:
+    - path: [[-48.1, -25.3], [-48.51, -25.52], [-48.6, -25.95]]
+- name: prplateau
+  points:
+    - [-49.27, -25.43, 40]
+- name: prroad
+  km: 30
+  lines:
+    - path: [[-49.27, -25.43], [-50.16, -25.09], [-50.01, -24.79], [-49.7, -24.25], [-49.4, -23.9]]
+    - {km: 25, path: [[-50.16, -25.09], [-49.72, -25.77], [-49.8, -26.1]]}
+- name: prwest
+  points:
+    - [-51.46, -25.39, 40]
+    - [-51.99, -26.48, 30]
+# Santa Catarina: the coast from São Francisco do Sul to Laguna (1658–1676),
+# Lages (1771) and the colonies of the Itajaí and Joinville (1850–1851).
+- name: sccoast
+  km: 25
+  lines:
+    - path: [[-48.64, -26.24], [-48.6, -26.9], [-48.55, -27.6], [-48.65, -28.1], [-48.78, -28.48], [-49.2, -28.9], [-49.7, -29.3]]
+- name: sclages
+  km: 25
+  points:
+    - [-50.32, -27.82, 35]
+  lines:
+    - path: [[-50.32, -27.82], [-50.2, -28.6], [-50.4, -29.2]]
+- name: sccolonies
+  points:
+    - [-49.07, -26.92, 30]
+    - [-48.85, -26.3, 30]
+# Rio Grande do Sul: Rio Grande (1737) and the coast, Porto Alegre, Viamão and
+# the Jacuí valley (1750s).
+- name: rsrg
+  km: 25
+  points:
+    - [-52.1, -32.03, 40]
+  lines:
+    - path: [[-49.75, -29.35], [-50.3, -30.0], [-51.0, -30.8], [-51.6, -31.4], [-52.1, -32.0]]
+- name: rsjacui
+  km: 30
+  points:
+    - [-51.2, -30.03, 45]
+  lines:
+    - path: [[-51.2, -30.03], [-51.7, -29.95], [-52.38, -29.99], [-52.9, -30.04]]
+# Minas Gerais: the gold country (1690s–1710s), the north and the roads by
+# 1720, the south, west and Paracatu by the 1780s, and most of the province by
+# 1850, short of the forests of the Rio Doce and the Mucuri.
+- name: mggold
+  km: 20
+  rings:
+    - [[-44.4, -21.3], [-43.4, -21.2], [-43.0, -20.4], [-43.2, -19.6], [-43.6, -19.0], [-43.4, -18.2], [-43.9, -18.1], [-44.2, -19.4], [-44.5, -20.4]]
+  lines:
+    - path: [[-43.35, -21.76], [-43.77, -21.22]]
+- name: mg1720
+  km: 35
+  rivers:
+    - {name: São  Francisco, lat: [-17.6, -14.2]}
+    - {name: Velhas, km: 30}
+  points:
+    - [-44.89, -19.68, 30]
+    - [-45.4, -21.84, 35]
+    - [-42.59, -17.22, 35]
+- name: mg1780
+  rings:
+    - [[-47.0, -22.0], [-46.4, -21.0], [-46.8, -19.8], [-47.2, -17.8], [-46.4, -16.2], [-45.0, -15.0], [-43.8, -15.4], [-42.6, -16.6], [-42.4, -18.2], [-43.0, -19.6], [-42.6, -20.6], [-42.9, -21.6], [-44.2, -22.6], [-45.8, -22.8]]
+- name: mg1850
+  rings:
+    - [[-51.0, -19.9], [-49.8, -18.6], [-47.8, -17.6], [-46.4, -15.4], [-44.4, -14.3], [-43.0, -15.0], [-42.4, -16.4], [-42.8, -17.6], [-42.6, -18.8], [-42.2, -19.6], [-41.8, -20.4], [-41.9, -21.2], [-42.6, -22.0], [-44.6, -22.8], [-46.6, -22.8], [-48.0, -21.0], [-49.6, -20.2]]
+# Goiás and Tocantins: Vila Boa and Meia Ponte (1727) on the road from São
+# Paulo, the mining camps of the north (1730s–1740s), and the Tocantins and
+# the ranches of the south by 1800.
+- name: go1727
+  km: 20
+  points:
+    - [-50.14, -15.93, 35]
+    - [-48.96, -15.85, 30]
+  lines:
+    - path: [[-50.14, -15.93], [-48.96, -15.85], [-47.95, -16.25], [-47.3, -16.8], [-46.87, -17.22]]
+- name: go1740
+  km: 20
+  points:
+    - [-47.72, -11.71, 30]
+    - [-46.94, -12.93, 30]
+    - [-48.5, -14.1, 25]
+    - [-49.97, -14.55, 25]
+    - [-49.58, -14.76, 25]
+    - [-47.46, -13.8, 25]
+    - [-48.42, -10.7, 25]
+  lines:
+    - path: [[-48.96, -15.85], [-48.5, -14.1], [-47.9, -12.8], [-47.72, -11.71], [-48.42, -10.7]]
+- name: go1800
+  km: 25
+  rivers:
+    - {name: Tocantins, lat: [-12.5, -5.3]}
+  rings:
+    - [[-51.0, -16.6], [-50.4, -15.0], [-48.8, -14.6], [-47.3, -15.2], [-47.2, -17.0], [-47.6, -18.3], [-49.2, -18.5], [-50.8, -17.6]]
+# Mato Grosso: Cuiabá (1719); Vila Bela on the Guaporé (1752), the Guaporé forts
+# and Diamantino; Cáceres and the posts on the Paraguay (1770s–1790s).
+- name: mtcuiaba
+  points:
+    - [-56.1, -15.6, 40]
+- name: mtguapore
+  km: 20
+  rivers:
+    - {name: Guaporé, lon: [-65.5, -59.9]}
+  points:
+    - [-59.95, -15.0, 35]
+    - [-56.44, -14.41, 25]
+  lines:
+    - path: [[-56.1, -15.6], [-57.3, -15.4], [-58.6, -15.2], [-59.95, -15.0]]
+- name: mtparaguay
+  km: 20
+  points:
+    - [-57.68, -16.07, 25]
+    - [-56.38, -20.24, 25]
+  lines:
+    - path: [[-56.1, -15.6], [-57.68, -16.07], [-57.5, -17.0], [-57.6, -17.6], [-57.5, -18.3], [-57.65, -19.0], [-57.4, -19.4], [-57.79, -19.92]]
+# Southern Mato Grosso after the Paraguayan War: the ranches of Miranda,
+# Nioaque and Aquidauana, Corumbá, Santana do Paranaíba, Campo Grande and the
+# maté country of the south (1870s–1880s).
+- name: msranches
+  points:
+    - [-54.62, -20.45, 45]
+    - [-55.83, -21.14, 35]
+    - [-55.79, -20.47, 35]
+    - [-57.65, -19.0, 30]
+    - [-51.19, -19.68, 40]
+    - [-55.73, -22.53, 40]
+# Maranhão: São Luís (1615), the Itapecuru and Mearim valleys, and the ranches
+# of Pastos Bons in the south (1740s).
+- name: maisland
+  points:
+    - [-44.3, -2.53, 40]
+- name: mavalleys
+  km: 30
+  lines:
+    - path: [[-44.3, -2.9], [-44.35, -3.4], [-44.0, -4.2], [-43.6, -4.9], [-43.36, -4.86], [-43.4, -5.5]]
+  rivers:
+    - {name: Mearim, lat: [-5.0, -3.3], km: 25}
+- name: mapastos
+  points:
+    - [-44.08, -6.6, 60]
+# The Amazon: Belém (1616); the lower Amazon, Cametá, Gurupá, Santarém and
+# Óbidos (1630s–1690s); Manaus (1669); the Solimões, the Rio Negro and the
+# Madeira (1750s–1760s); the Rio Branco (1775); Macapá (1758).
+- name: belem
+  points:
+    - [-48.5, -1.45, 40]
+- name: loweramazon
+  km: 30
+  rivers:
+    - {name: Amazonas, lon: [-56.8, -52.7]}
+  points:
+    - [-49.5, -2.24, 30]
+    - [-51.64, -1.4, 25]
+  lines:
+    - path: [[-48.5, -1.45], [-49.5, -2.0], [-50.4, -1.8], [-51.64, -1.4], [-52.7, -1.6]]
+- name: manaus
+  km: 25
+  points:
+    - [-60.02, -3.1, 30]
+  rivers:
+    - {name: Amazonas, lon: [-60.0, -56.8]}
+- name: upperamazon
+  km: 20
+  rivers:
+    - {name: Amazonas, lon: [-69.95, -60.0]}
+    - {name: Negro, lon: [-67.1, -60.0], lat: [-3.5, 1.3]}
+    - {name: Madeira, lat: [-5.0, -3.3]}
+- name: riobranco
+  km: 20
+  rivers:
+    - {name: Branco, lat: [1.0, 3.8]}
+- name: macapa
+  km: 25
+  points:
+    - [-51.07, 0.03, 30]
+    - [-51.29, -0.11, 20]
+# The rubber rivers of the 1870s–1890s, the Purus, the Juruá and the upper
+# Madeira, and of Acre after 1903; Bolivia's customs post of Puerto Alonso (1899).
+- name: rubber
+  km: 15
+  rivers:
+    - {name: Purús, lat: [-8.6, -3.7]}
+    - {name: Juruá, lat: [-7.6, -2.6], km: 12}
+    - {name: Madeira, lat: [-8.9, -5.0]}
+- name: puertoalonso
+  points:
+    - [-67.55, -9.59, 25]
+- name: acrerivers
+  km: 18
+  points:
+    - [-67.81, -9.97, 35]
+    - [-68.5, -10.65, 25]
+    - [-72.67, -7.63, 25]
+  rivers:
+    - {name: Purús, lat: [-10.9, -8.6]}
+    - {name: Juruá, lat: [-10.0, -7.6], km: 12}
+
+# ---- Argentina
+
+# Buenos Aires: the city and its pagos along the Paraná and the Río de la
+# Plata, from San Nicolás to Magdalena, and Luján (1580–1770s).
+- name: bapagos
+  km: 40
+  points:
+    - [-59.1, -34.57, 35]
+  lines:
+    - path: [[-60.22, -33.33], [-59.65, -33.67], [-59.2, -34.1], [-58.75, -34.45], [-58.38, -34.6], [-57.95, -34.92], [-57.52, -35.08]]
+# Carmen de Patagones and the lower Río Negro (1779).
+- name: patagones
+  km: 20
+  points:
+    - [-62.98, -40.8, 25]
+  rivers:
+    - {name: Negro, lon: [-63.6, -62.8], lat: [-41.2, -40.5]}
+# The south-east of Buenos Aires beyond the Salado, held from the 1820s: Dolores
+# (1817), Tandil (1823), Azul (1832) and the coast; and the fort of Bahía Blanca
+# (1828) with the road to it.
+- name: basoutheast
+  rings:
+    - [[-58.0, -35.5], [-59.4, -35.9], [-60.1, -36.5], [-59.9, -37.1], [-59.3, -37.6], [-58.4, -38.2], [-57.6, -38.0], [-57.0, -37.2], [-56.7, -36.4], [-57.3, -35.8]]
+- name: bahiablanca
+  km: 20
+  points:
+    - [-62.27, -38.72, 35]
+  lines:
+    - path: [[-59.3, -37.6], [-60.4, -38.0], [-61.4, -38.3], [-62.27, -38.72]]
+# Alsina's line of 1876: Junín, Bragado, 25 de Mayo and the new forts of
+# Trenque Lauquen, Guaminí, Carhué and Puán.
+- name: bawest
+  rings:
+    - [[-60.9, -34.4], [-61.5, -35.0], [-62.75, -35.95], [-62.7, -37.0], [-62.75, -37.5], [-62.0, -38.3], [-61.4, -38.3], [-60.4, -38.0], [-59.3, -37.6], [-59.9, -37.1], [-60.1, -36.5], [-59.4, -35.9], [-60.0, -35.0]]
+# Córdoba: the city, the sierras and the north (1573), and the frontier of the
+# Río Cuarto (1786).
+- name: cordoba
+  rings:
+    - [[-65.6, -29.5], [-63.6, -29.5], [-62.7, -30.4], [-62.5, -31.4], [-62.9, -32.1], [-63.8, -32.35], [-64.8, -32.3], [-65.2, -31.6], [-65.5, -30.6]]
+- name: riocuarto
+  rings:
+    - [[-65.2, -32.1], [-63.8, -32.35], [-62.9, -32.1], [-62.2, -32.5], [-62.2, -33.1], [-63.4, -33.5], [-64.7, -33.5], [-65.25, -33.0]]
+# San Luis: the town and the sierras (1594), and the frontier of the Río
+# Quinto, Villa Mercedes (1856).
+- name: sanluis
+  rings:
+    - [[-67.3, -31.9], [-65.7, -31.9], [-65.1, -32.5], [-65.4, -33.4], [-66.5, -33.5], [-67.1, -33.0]]
+- name: rioquinto
+  rings:
+    - [[-66.5, -33.4], [-65.4, -33.4], [-65.0, -33.4], [-64.95, -34.1], [-65.6, -34.15], [-66.6, -33.9]]
+# Mendoza: the oases of Mendoza and the Uco valley (1561), and San Rafael on the
+# Diamante (1805).
+- name: mendoza
+  rings:
+    - [[-69.4, -32.0], [-67.7, -32.0], [-67.3, -32.9], [-68.2, -33.9], [-69.2, -34.0], [-69.6, -33.2]]
+- name: sanrafael
+  km: 25
+  points:
+    - [-68.33, -34.62, 40]
+  lines:
+    - path: [[-68.6, -33.6], [-68.4, -34.1], [-68.33, -34.62]]
+# Santa Fe: the towns along the Paraná, Santa Fe, Coronda and Rosario (1573–
+# 1730s); the farming colonies of the centre (1856–1870s) and Reconquista (1872).
+- name: santafe
+  km: 30
+  points:
+    - [-60.7, -31.63, 35]
+  lines:
+    - path: [[-60.55, -31.0], [-60.7, -31.63], [-60.9, -32.0], [-60.75, -32.5], [-60.65, -32.95], [-60.3, -33.25]]
+- name: santafe1870
+  km: 30
+  rings:
+    - [[-61.8, -30.8], [-60.6, -30.7], [-60.5, -31.6], [-60.6, -32.95], [-60.4, -33.4], [-61.2, -33.6], [-62.0, -33.1], [-62.1, -32.0]]
+  lines:
+    - path: [[-60.55, -31.0], [-59.9, -30.0], [-59.65, -29.15], [-59.4, -28.5]]
+# The south of Santa Fe, Pampas taken in 1879.
+- name: santafesouth
+  rings:
+    - [[-63.5, -32.2], [-60.3, -32.2], [-59.8, -33.5], [-60.9, -34.6], [-63.5, -34.6]]
+# Santiago del Estero: the valleys of the Dulce and the Salado (1553).
+- name: santiago
+  km: 25
+  points:
+    - [-64.26, -27.78, 35]
+  rivers:
+    - {name: Dulce, lat: [-29.6, -27.3]}
+    - {name: Salado, lat: [-29.3, -26.3], lon: [-64.5, -61.5]}
+# Salta: the Lerma valley (1582), the Calchaquí valleys after the Calchaquí
+# Wars (1660s), the road south through Metán and Rosario de la Frontera, and
+# Orán (1794).
+- name: salta
+  km: 20
+  points:
+    - [-65.41, -24.79, 45]
+  lines:
+    - path: [[-65.41, -24.79], [-65.1, -25.15], [-64.97, -25.48], [-64.97, -25.8], [-65.1, -26.1]]
+- name: calchaqui
+  km: 18
+  lines:
+    - path: [[-65.97, -26.07], [-66.05, -25.6], [-66.16, -25.12], [-66.2, -24.85]]
+- name: oran
+  km: 25
+  points:
+    - [-64.33, -23.13, 35]
+  lines:
+    - path: [[-65.1, -24.4], [-64.8, -23.9], [-64.5, -23.5], [-64.33, -23.13]]
+# The Chaco shore: Resistencia (1878) and the colonies along the Paraná and the
+# Paraguay; Formosa (1879).
+- name: resistencia
+  km: 25
+  points:
+    - [-58.98, -27.45, 35]
+  lines:
+    - path: [[-59.4, -28.5], [-59.1, -27.95], [-58.98, -27.45], [-58.7, -27.1]]
+- name: formosa
+  km: 20
+  points:
+    - [-58.18, -26.18, 30]
+  lines:
+    - path: [[-58.7, -27.1], [-58.4, -26.6], [-58.18, -26.18], [-57.9, -25.6]]
+# Entre Ríos: Paraná and the shore of the Paraná (1730).
+- name: entrerios
+  km: 30
+  points:
+    - [-60.52, -31.73, 35]
+  lines:
+    - path: [[-60.0, -31.0], [-60.52, -31.73], [-60.64, -32.06], [-60.15, -32.62]]
+# Chubut: the Welsh colony in the lower Chubut valley and Puerto Madryn (1865).
+- name: chubut
+  km: 15
+  points:
+    - [-65.04, -42.77, 15]
+  rivers:
+    - {name: Chubut, lon: [-65.9, -65.0]}
+
+# ---- Chile
+
+# Valdivia and the forts of its estuary, Corral, Niebla and Mancera (1645); the
+# royal road to Osorno and the plain of Osorno (1790s); the German colonies of
+# Llanquihue and Puerto Montt (1850s).
+- name: valdivia
+  km: 20
+  points:
+    - [-73.24, -39.81, 25]
+  lines:
+    - path: [[-73.43, -39.88], [-73.24, -39.81]]
+- name: osorno
+  km: 25
+  points:
+    - [-73.13, -40.57, 40]
+  lines:
+    - path: [[-73.24, -39.81], [-73.1, -40.2], [-73.13, -40.57]]
+- name: llanquihue
+  km: 20
+  points:
+    - [-72.94, -41.47, 25]
+    - [-72.98, -41.32, 15]
+  lines:
+    - path: [[-73.13, -40.57], [-73.0, -41.0], [-72.95, -41.3], [-72.94, -41.47]]
+# The Malleco frontier (1862–1868): Angol, Collipulli and the forts between the
+# Biobío and the Malleco.
+- name: malleco
+  rings:
+    - [[-73.15, -37.6], [-72.3, -37.55], [-71.8, -37.7], [-71.9, -38.0], [-72.6, -38.05], [-73.2, -37.95]]
+# Magallanes: Fort Bulnes (1843) and Punta Arenas (1848) on the Strait.
+- name: magallanes
+  km: 25
+  points:
+    - [-70.91, -53.16, 35]
+  lines:
+    - path: [[-70.93, -53.63], [-70.95, -53.4], [-70.91, -53.16], [-70.85, -52.95]]
+
+# ---- Uruguay
+
+# The towns and ranches along the Uruguay: Paysandú (1772), Salto, Belén (1801).
+- name: uruguayriver
+  km: 30
+  rivers:
+    - {name: Uruguay, lat: [-33.3, -30.2]}
+
+# ---- Bolivia
+
+# Not held land but the land not held: the Chaco east of the Andean foothills,
+# from the Parapetí and the Otuquis to the Pilcomayo, which Bolivia and
+# Paraguay disputed until 1938; the lowlands of northern La Paz; the Chapare.
+- name: bochaco
+  rings:
+    - [[-64.0, -22.0], [-63.8, -21.0], [-63.5, -20.0], [-63.3, -19.3], [-62.5, -18.95], [-61.0, -18.75], [-59.6, -18.6], [-58.5, -18.5], [-57.3, -18.4], [-57.3, -20.6], [-62.0, -22.7], [-64.1, -22.7]]
+- name: lapaznorth
+  rings:
+    - [[-69.6, -10.9], [-65.9, -10.9], [-66.5, -13.5], [-67.2, -14.6], [-67.6, -15.2], [-68.3, -15.0], [-68.7, -14.5], [-69.3, -14.3], [-69.6, -13.0]]
+- name: chapare
+  rings:
+    - [[-66.6, -16.6], [-65.7, -16.9], [-64.8, -17.2], [-64.3, -16.6], [-64.6, -15.8], [-65.8, -15.9], [-66.8, -16.0]]
+# Santa Cruz de la Sierra and its plain, with Vallegrande and Samaipata in the
+# foothills (1561–1612).
+- name: santacruz
+  km: 25
+  points:
+    - [-63.18, -17.78, 60]
+    - [-64.1, -18.49, 35]
+    - [-63.88, -18.18, 25]
+  lines:
+    - path: [[-63.18, -17.78], [-63.6, -18.0], [-63.88, -18.18], [-64.1, -18.49]]
+# The Jesuit missions of Chiquitos, from San Javier (1691) to Santo Corazón (1760).
+- name: chiquitos
+  km: 40
+  points:
+    - [-62.5, -16.27, 45]
+    - [-61.97, -16.13, 45]
+    - [-60.99, -16.37, 45]
+    - [-60.97, -16.7, 40]
+    - [-60.24, -17.85, 45]
+    - [-59.6, -18.33, 35]
+    - [-58.8, -17.98, 35]
+  lines:
+    - path: [[-63.18, -17.78], [-62.5, -16.27], [-61.97, -16.13], [-60.99, -16.37], [-60.67, -16.79], [-60.24, -17.85], [-59.6, -18.33], [-58.8, -17.98]]
+# The Jesuit missions of Moxos on the plains of the Mamoré, from Loreto (1682)
+# and Trinidad (1686) to Baures and Exaltación.
+- name: moxos
+  rings:
+    - [[-66.4, -12.9], [-65.2, -12.7], [-64.2, -12.8], [-63.3, -13.3], [-63.4, -14.0], [-64.4, -15.3], [-65.3, -15.6], [-66.0, -15.2], [-66.5, -14.2]]
+# The Franciscan missions of Apolobamba: Apolo, San José de Uchupiamonas,
+# Tumupasa, Ixiamas and San Buenaventura (1690s–1720s).
+- name: apolobamba
+  km: 20
+  points:
+    - [-68.41, -14.72, 30]
+    - [-67.88, -14.15, 25]
+    - [-68.13, -13.76, 25]
+    - [-67.59, -14.44, 20]
+  lines:
+    - path: [[-68.41, -14.72], [-67.88, -14.15], [-68.13, -13.76]]
+# Puerto Suárez (1875), Bolivia's port near the Paraguay.
+- name: puertosuarez
+  points:
+    - [-57.8, -18.96, 30]
+# The Cordillera and the Chaco foothills, taken from the Chiriguano after
+# Kuruyuki (1892): Lagunillas, Charagua, Camiri, Villa Montes, Caiza, Yacuiba.
+- name: cordillera
+  rings:
+    - [[-64.1, -19.3], [-63.2, -19.25], [-62.85, -20.0], [-63.05, -21.0], [-63.2, -21.6], [-63.4, -22.15], [-64.1, -22.15]]
+# Cobija (Puerto Bahía), 1906.
+- name: cobija
+  points:
+    - [-68.77, -11.03, 35]
+
+# ---- Paraguay
+
+# Curuguaty in the yerba mate forests (1715).
+- name: curuguaty
+  points:
+    - [-55.45, -24.47, 45]
+# Concepción and the shore of the Paraguay north of the Jejuí (1773).
+- name: concepcion
+  km: 30
+  points:
+    - [-57.43, -23.41, 40]
+  lines:
+    - path: [[-57.4, -23.9], [-57.43, -23.41], [-57.6, -22.6]]
+# Fuerte Olimpo (1792).
+- name: olimpo
+  points:
+    - [-57.88, -21.04, 25]
+# The lower Chaco between the Pilcomayo and the Verde, awarded in 1878.
+- name: lowerchaco
+  rings:
+    - [[-57.65, -25.4], [-57.55, -24.6], [-57.35, -24.0], [-57.6, -23.2], [-58.3, -23.3], [-58.45, -24.2], [-58.3, -25.0], [-57.9, -25.35]]
+# The tannin ports on the upper Paraguay, from Puerto Casado (1889) to Bahía Negra.
+- name: chacoports
+  km: 30
+  points:
+    - [-58.17, -20.23, 20]
+  lines:
+    - path: [[-57.6, -23.2], [-57.85, -22.65], [-57.94, -22.29], [-57.9, -21.6], [-57.88, -21.04], [-57.95, -20.5], [-58.17, -20.23]]
+# The Mennonite colonies of the central Chaco: Menno (1927) and Fernheim (1930).
+- name: menno
+  points:
+    - [-59.84, -22.38, 35]
+    - [-60.03, -22.35, 30]
+
+# ---- Peru
+
+# Maynas: San Francisco de Borja on the Marañón (1619); the Jesuit missions
+# along the Marañón, the lower Huallaga and the upper Amazon (1638–1760s).
+- name: borja
+  points:
+    - [-77.55, -4.47, 30]
+- name: maynas
+  km: 20
+  points:
+    - [-75.67, -5.23, 25]
+    - [-76.28, -5.29, 25]
+    - [-71.85, -3.32, 20]
+  rivers:
+    - {name: Marañón, lon: [-77.6, -73.4]}
+    - {name: Huallaga, lat: [-6.0, -5.0]}
+    - {name: Amazonas, lon: [-73.5, -71.5]}
+# Iquitos, Peru's river base (1864), and the Amazon to the Brazilian border.
+- name: iquitos
+  km: 20
+  points:
+    - [-73.25, -3.75, 30]
+  rivers:
+    - {name: Amazonas, lon: [-71.5, -69.95]}
+# The rubber rivers of Loreto and Ucayali: the Ucayali with Pucallpa (1888)
+# and the old Franciscan missions, and the lower Napo.
+- name: ucayali
+  km: 20
+  points:
+    - [-74.55, -8.38, 30]
+    - [-75.13, -6.73, 20]
+  rivers:
+    - {name: Ucayali, lat: [-9.0, -4.5]}
+    - {name: Napo, lon: [-75.0, -73.1], km: 15}
+# Puerto Maldonado (1902) on the Madre de Dios.
+- name: maldonado
+  km: 20
+  points:
+    - [-69.19, -12.6, 35]
+  rivers:
+    - {name: Madre de Dios, lon: [-70.6, -68.66]}
+# The Chachapoya highlands, conquered by the Inca about 1475.
+- name: chachapoyas
+  rings:
+    - [[-78.3, -5.6], [-77.6, -5.7], [-77.3, -6.3], [-77.6, -7.0], [-78.2, -6.9], [-78.5, -6.2]]
+# Moyobamba and Lamas (1540s), and the Huallaga valley from Tarapoto (1782).
+- name: moyobamba
+  km: 25
+  points:
+    - [-76.97, -6.03, 35]
+    - [-76.52, -6.42, 25]
+- name: huallaga
+  km: 20
+  points:
+    - [-76.36, -6.49, 25]
+  rivers:
+    - {name: Huallaga, lat: [-8.3, -6.0]}
+
+# ---- Ecuador
+
+# The Spanish towns east of the Andes: Baeza, Archidona and Tena in Quijos,
+# Macas, and Zamora and Valladolid in the south (1549–1575).
+- name: quijos
+  km: 25
+  lines:
+    - path: [[-77.88, -0.46], [-77.8, -0.91], [-77.81, -0.99]]
+- name: macas
+  points:
+    - [-78.12, -2.31, 30]
+- name: zamora
+  km: 20
+  points:
+    - [-78.95, -4.07, 30]
+    - [-79.13, -4.55, 25]
+    - [-79.13, -4.87, 20]
+# The Jesuit missions of Mainas on the Napo, and Canelos on the Bobonaza.
+- name: napo
+  km: 20
+  points:
+    - [-77.53, -1.58, 25]
+  rivers:
+    - {name: Napo, lon: [-77.2, -75.4]}
+
+# ---- Colombia and Venezuela
+
+# The Guajira peninsula, held by the Wayuu: land not held by either state
+# until their border was agreed (1891).
+- name: guajira
+  rings:
+    - [[-72.6, 11.25], [-72.2, 11.0], [-71.75, 10.8], [-71.55, 11.0], [-71.3, 11.85], [-71.6, 12.6], [-72.3, 12.5], [-72.9, 11.8]]
+# The towns of the llanos along the foot of the Andes, from Tame and Pore to
+# San Martín and San Juan de los Llanos (1555–1660s).
+- name: llanos
+  km: 40
+  lines:
+    - path: [[-71.73, 6.46], [-71.99, 5.72], [-72.4, 5.1], [-73.35, 4.5], [-73.63, 4.14], [-73.7, 3.7], [-73.88, 3.37]]
+# Mocoa and the valley of Sibundoy (1563).
+- name: mocoa
+  km: 20
+  points:
+    - [-76.65, 1.15, 25]
+    - [-76.92, 1.2, 20]
+# Guayana: Santo Tomé near the mouth of the Caroní (1595) and the shore of the
+# lower Orinoco; the Capuchin missions of the Caroní (1724); Angostura (1764)
+# and the Orinoco up to Caicara.
+- name: guayana
+  km: 20
+  points:
+    - [-62.65, 8.3, 30]
+  rivers:
+    - {name: Orinoco, lon: [-63.6, -62.2]}
+- name: caroni
+  rings:
+    - [[-63.2, 8.2], [-62.0, 8.4], [-61.3, 8.0], [-61.4, 7.2], [-62.2, 6.9], [-63.0, 7.3]]
+- name: angostura
+  km: 25
+  points:
+    - [-63.55, 8.12, 30]
+  rivers:
+    - {name: Orinoco, lon: [-66.4, -63.6]}
+# Tucupita in the delta (1848).
+- name: tucupita
+  points:
+    - [-62.05, 9.06, 25]
+# The posts of the boundary expedition on the upper Orinoco, the Casiquiare and
+# the Río Negro: San Fernando de Atabapo, Esmeralda, San Carlos (1759–1760s).
+- name: alto orinoco
+  km: 20
+  rivers:
+    - {name: Orinoco, lon: [-68.0, -65.3], lat: [2.5, 6.4]}
+    - {name: Casiquiare}
+    - {name: Negro, lat: [0.9, 2.9], lon: [-68.1, -66.4]}
+
+# ---- The Guianas
+
+# Essequibo: the fort of Kyk-over-al where the Cuyuni and the Mazaruni join the
+# Essequibo (1616).
+- name: kykoveral
+  km: 20
+  points:
+    - [-58.67, 6.38, 30]
+  rivers:
+    - {name: Essequibo, lat: [6.0, 6.9]}
+# Berbice: the river and its plantations, Fort Nassau and New Amsterdam (1627).
+- name: berbice
+  km: 20
+  lines:
+    - path: [[-57.52, 6.25], [-57.6, 5.9], [-57.75, 5.5], [-57.95, 5.15]]
+    - path: [[-57.52, 6.25], [-57.2, 6.0], [-57.1, 5.85]]
+# The plantations up the Demerara (1746).
+- name: demerara
+  km: 15
+  lines:
+    - path: [[-58.17, 6.8], [-58.2, 6.4], [-58.3, 6.0], [-58.3, 5.8]]
+# French Guiana: Cayenne and the coast from Mana to the Oyapock (1664).
+- name: cayenne
+  km: 25
+  points:
+    - [-52.33, 4.92, 30]
+  lines:
+    - path: [[-53.78, 5.73], [-53.2, 5.5], [-52.65, 5.16], [-52.33, 4.92], [-51.9, 4.5], [-51.65, 4.2]]
+
+# ---- Central America and Yucatán
+# The forest of southern Campeche and Quintana Roo, emptied when the Classic
+# cities fell about 900 and held by neither Spain nor Mexico until the
+# borders with Guatemala (1882) and British Honduras (1893) were agreed.
+# Not held land: the land outside it is.
+- name: selva
+  rings:
+    - [[-91.3, 17.5], [-90.95, 18.3], [-90.6, 18.75], [-90.2, 19.15], [-89.6, 19.3], [-89.0, 19.3], [-88.6, 19.45], [-88.35, 19.75], [-88.25, 19.95], [-87.95, 20.1], [-87.75, 19.9], [-87.75, 19.3], [-87.9, 18.9], [-88.2, 18.8], [-88.65, 18.85], [-88.75, 18.4], [-88.95, 18.0], [-89.1, 17.5]]
+# The Itza kingdom around Lake Petén Itzá and the Kowoj lakes, and after 1697
+# Spanish Flores and the road south to Dolores and San Luis.
+- name: itza
+  points:
+    - [-89.88, 16.97, 40]
+    - [-89.43, 17.06, 22]
+  lines:
+    - {km: 15, path: [[-89.88, 16.92], [-89.6, 16.7], [-89.42, 16.51], [-89.42, 16.25]]}
+# Chan Santa Cruz, the Maya state of the Talking Cross (1850–1901): the east
+# of Quintana Roo from Tulum to the Bacalar lagoon.
+- name: cruzob
+  rings:
+    - [[-87.3, 20.35], [-87.75, 20.4], [-88.15, 20.3], [-88.35, 19.9], [-88.75, 19.45], [-88.75, 19.0], [-88.2, 18.85], [-87.6, 18.85], [-87.3, 19.0]]
+# Bacalar and the land south of it to the Hondo, taken by the Cruzob in 1858.
+- name: bacalar
+  rings:
+    - [[-87.2, 19.05], [-88.9, 19.05], [-88.95, 18.0], [-88.9, 17.7], [-87.2, 17.7]]
+# Southern Mosquitia between the Coco and the Cruta (not held land; it
+# replaces a straight hand-drawn line).
+- name: cocosouth
+  rings:
+    - [[-83.0, 15.3], [-83.34, 15.18], [-83.6, 15.12], [-83.85, 15.08], [-84.1, 14.98], [-84.4, 14.92], [-84.76, 14.79], [-85.0, 14.6], [-83.0, 14.4]]

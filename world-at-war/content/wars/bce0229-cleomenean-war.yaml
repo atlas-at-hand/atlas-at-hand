@@ -1,0 +1,90 @@
+id: cleomenean-war
+name: Cleomenean War
+start: "-229"
+end: "-222"
+tier: B
+summary: "The war between Sparta under King Cleomenes III and the Achaean League, which brought Macedon back into the Peloponnese. From 229 BCE Cleomenes, who wanted to restore Spartan power, clashed with the league led by Aratus of Sicyon. He won at Mount Lycaeum and Ladoceia in 227 BCE, and the same year carried out a revolution at home, cancelling debts, sharing out land and enrolling new citizens. In 226 BCE he crushed the Achaeans at Hecatombaeum, and many cities, including Argos and Corinth, went over to him. Aratus then called in Antigonus III Doson of Macedon, at the price of the citadel of Corinth. Antigonus drove Cleomenes back, and at Sellasia in 222 BCE destroyed the Spartan army. Cleomenes fled to Egypt, and Sparta was occupied by an enemy for the first time in its history."
+countries: [gr]
+sides:
+  - id: spa
+    name: Sparta under Cleomenes III
+    polities: [sparta]
+    ink: red
+    moves: Spartan moves
+    success: Spartan success
+  - id: ach
+    name: Achaean League and Macedon
+    polities: [achaean-league, macedon]
+    ink: blue
+    moves: Achaean and Macedonian moves
+    success: Achaean and Macedonian success
+notes:
+  - The main sources are Polybius (book 2), who relied on the memoirs of Aratus and is hostile to Cleomenes, and Plutarch’s lives of Cleomenes and Aratus, which draw on the more sympathetic Phylarchus. The battle of Sellasia is dated to July 222 BCE, though some put it in 223 BCE.
+sources:
+  - title: Cleomenean War (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cleomenean_War
+  - title: Battle of Sellasia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Sellasia
+  - title: Cleomenes III (Britannica)
+    url: https://www.britannica.com/biography/Cleomenes-III
+  - title: "Paul Cartledge and Antony Spawforth, Hellenistic and Roman Sparta, 2nd ed. (Routledge, 2002)"
+  - title: "Polybius, Histories, book 2 (LacusCurtius)"
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/2*.html
+steps:
+  - title: Hecatombaeum to Sellasia
+    date: 226–222 BCE
+    when: "-226"
+    borders: "-222-07"
+    countries: [gr]
+    body:
+      - "In 226 BCE Cleomenes routed the Achaean army at Hecatombaeum near Dyme, in the league’s home territory. Argos, Corinth and other cities, where the poor hoped for the same reforms as at Sparta, went over to him, and the Achaean League seemed about to collapse. Aratus, who had once freed Corinth from a Macedonian garrison, now offered its citadel, the Acrocorinth, to Antigonus Doson in return for help."
+      - "In 224 BCE Antigonus marched south and was made leader of a new Hellenic League. Corinth and Argos were recovered, and Cleomenes sacked Megalopolis in 223 BCE. In July 222 BCE Antigonus attacked Cleomenes at Sellasia, where he held the two hills guarding the road into Laconia. The Macedonian phalanx broke the Spartans, and of about 6,000 Spartiates very few survived. Cleomenes fled to Alexandria, where he died in 219 BCE; Antigonus entered Sparta and abolished his reforms."
+    facts:
+      - [Battle of Hecatombaeum, "226 BCE, Spartan victory"]
+      - [Acrocorinth given to Macedon, "224 BCE"]
+      - [Battle of Sellasia, "July 222 BCE, Macedonian and Achaean victory"]
+    markers:
+      - kind: battle
+        side: spa
+        name: Battle of Hecatombaeum
+        date: 226 BCE
+        text: Cleomenes routed the Achaean army near Dyme.
+        lonlat: [21.55, 38.1]
+        lp: l
+      - kind: event
+        side: ach
+        name: Acrocorinth
+        date: 224 BCE
+        text: The citadel of Corinth was handed to Antigonus Doson as the price of his help.
+        lonlat: [22.87, 37.89]
+        lp: t
+      - kind: taken
+        side: spa
+        name: Megalopolis
+        date: 223 BCE
+        text: Cleomenes took the city by surprise and destroyed it.
+        lonlat: [22.13, 37.4]
+        lp: l
+      - kind: battle
+        side: ach
+        name: Battle of Sellasia
+        date: July 222 BCE
+        text: Antigonus Doson destroyed the Spartan army; Cleomenes fled to Egypt.
+        lonlat: [22.42, 37.23]
+    arrows:
+      - side: ach
+        label: Antigonus Doson
+        via: [[22.88, 37.92], [22.72, 37.63], [22.5, 37.4], [22.43, 37.26]]
+outcome:
+  title: Macedon back in the Peloponnese
+  body:
+    - "The war was won by Macedon more than by the Achaean League that had called it in. Antigonus Doson stayed in Sparta only a few days, then hurried home on news that the Illyrians had invaded Macedonia. He beat them, but strained himself shouting to his men and died soon after, and Philip V succeeded him. No treaty with Sparta is recorded, and Antigonus did not force it into his league."
+    - "Sparta lost its army: Plutarch says that only 200 of the 6,000 Spartans at Sellasia survived. The Achaeans had bought their safety by bringing Macedonian troops back into the Peloponnese, with garrisons in the Acrocorinth and at Orchomenus, and Macedon kept Corinth and Heraea; Athenaeum, taken from Sparta, went to Megalopolis. Megalopolis, sacked by Cleomenes, could not have yielded more than 300 talents of plunder, by Polybius’s reckoning, since most of its people had fled to Messene. Mantinea, which had gone over to Sparta and massacred its Achaean garrison, was plundered when Antigonus took it, and its men were sold as slaves."
+    - "Polybius, who drew on Aratus’s memoirs, and Plutarch, who followed the more sympathetic Phylarchus, tell the war from opposite sides. Without Cleomenes, Sparta’s power collapsed under a series of tyrants."
+  facts:
+    - [Result, "Achaean and Macedonian victory"]
+    - [Sparta lost, "the cities it had won since 226 BCE, among them Argos, Tegea and Mantinea; Athenaeum, to Megalopolis"]
+    - [Macedon gained, "the Acrocorinth, Corinth, Orchomenus and Heraea, held by Macedonian garrisons"]
+    - [Killed, "at Sellasia, all but 200 of 6,000 Spartans (Plutarch)"]
+    - [Plunder, "Megalopolis at most 300 talents; Mantinea 300 talents with its slaves (Polybius)"]
+    - [Treaty, "none recorded"]

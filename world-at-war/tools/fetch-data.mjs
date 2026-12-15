@@ -1,0 +1,53 @@
+// Downloads the raw source data into .cache/ (git-ignored).
+// Natural Earth (public domain) and historical-basemaps (GPL-3.0, A. Ourednik).
+import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { hbFile } from './lib.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CACHE = join(ROOT, '.cache');
+
+// Both sources are pinned to a commit so the committed geometry and keyframe
+// drafts can be rebuilt exactly (the Check workflow rebuilds the geometry on
+// every pull request). To move to a newer upstream, change the commit here.
+const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/';
+const HB = 'https://raw.githubusercontent.com/aourednik/historical-basemaps/4b5039e50d8d2464b065bd76ad6086cd4597108d/geojson/';
+
+// Years before 1 are negative; historical-basemaps calls them bc3000 … bc1.
+export const HB_YEARS = [-3000, -2000, -1500, -1000, -700, -500, -400, -323, -300, -200, -100, -1,
+  100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500, 1530, 1600, 1650,
+  1700, 1715, 1783, 1800, 1815, 1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1994, 2000, 2010];
+
+const files = [
+  ['ne/admin1.geojson', NE + 'ne_10m_admin_1_states_provinces.geojson'],
+  ['ne/admin0.geojson', NE + 'ne_10m_admin_0_countries.geojson'],
+  ['ne/lakes.geojson', NE + 'ne_10m_lakes.geojson'],
+  ['ne/rivers.geojson', NE + 'ne_10m_rivers_lake_centerlines.geojson'],
+  // Finer rivers and lakes for Europe and North America, and lakes that have
+  // since shrunk or been drained (the Aral Sea, Lake Texcoco).
+  ['ne/rivers_europe.geojson', NE + 'ne_10m_rivers_europe.geojson'],
+  ['ne/rivers_north_america.geojson', NE + 'ne_10m_rivers_north_america.geojson'],
+  ['ne/lakes_europe.geojson', NE + 'ne_10m_lakes_europe.geojson'],
+  ['ne/lakes_historic.geojson', NE + 'ne_10m_lakes_historic.geojson'],
+  ['ne/land.geojson', NE + 'ne_10m_land.geojson'],
+  ...HB_YEARS.map((y) => [`hb/${hbFile(y)}`, HB + hbFile(y)]),
+];
+
+async function exists(p) { try { return (await stat(p)).size > 0; } catch { return false; } }
+
+// Optional arguments limit the download to some folders, e.g. `ne` for build-geo.
+// Only when run directly: draft-keyframes imports this file and has its own args.
+const direct = process.argv[1] === fileURLToPath(import.meta.url);
+const only = direct ? process.argv.slice(2) : [];
+for (const [rel, url] of files) {
+  if (only.length && !only.includes(rel.split('/')[0])) continue;
+  const out = join(CACHE, rel);
+  if (await exists(out)) { console.log('cached  ', rel); continue; }
+  await mkdir(dirname(out), { recursive: true });
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  await writeFile(out, buf);
+  console.log('fetched ', rel, (buf.length / 1e6).toFixed(1) + ' MB');
+}

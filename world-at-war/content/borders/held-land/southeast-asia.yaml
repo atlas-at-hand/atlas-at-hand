@@ -1,0 +1,104 @@
+# Held land in Southeast Asia (CONTENT_GUIDE.md, "What counts as a
+# border"): the coasts and rivers the sultanates and the Dutch held, apart
+# from the interiors their peoples kept, and the Kachin hills British
+# officers held from 1895. Cut into atoms with
+# tools/split-from-hb.mjs (99k-southeast-asia).
+
+# Kutai on the Mahakam, with Pasir, Berau and Bulungan on the east coast.
+- name: kicoast
+  km: 25
+  rivers:
+    - {name: Mahakam, lon: [115.5, 117.3]}
+  rings:
+    - [[115.9, -2.0], [116.4, -1.3], [116.8, -0.6], [117.1, 0.2], [117.4, 1.0], [117.1, 2.0], [116.9, 2.9], [117.0, 3.6], [117.2, 4.3], [117.8, 4.4], [118.4, 3.0], [119.2, 1.0], [118.2, -0.2], [117.4, -1.3], [116.7, -2.4], [116.0, -2.5]]
+# Banjar's southern coast with Kotawaringin, Sampit and Kuala Kapuas, and
+# the lower Barito.
+- name: ktcoast
+  km: 25
+  rivers:
+    - {name: Barito, lat: [-2.4, -0.8]}
+  rings:
+    - [[110.8, -2.6], [111.6, -2.3], [112.5, -2.2], [113.4, -2.3], [114.2, -2.4], [114.6, -2.3], [114.9, -3.6], [110.8, -3.6]]
+# The west coast from Sambas to Ketapang, and the Kapuas up to Sintang.
+- name: kbcoast
+  km: 25
+  rivers:
+    - {name: Kapuas, lon: [109.3, 111.6]}
+  rings:
+    - [[108.8, 2.1], [109.8, 2.0], [109.9, 1.0], [109.8, 0.0], [110.3, -1.2], [110.5, -2.3], [110.3, -3.1], [108.8, -3.1]]
+# The east coast of North Borneo, from Kudat by Sandakan to Tawau.
+- name: sabahcoast
+  rings:
+    - [[116.75, 6.5], [117.3, 6.0], [117.8, 5.5], [117.9, 5.0], [118.0, 4.7], [117.5, 4.4], [117.4, 4.2], [117.4, 4.0], [119.0, 4.2], [119.5, 5.2], [118.8, 6.3], [117.5, 7.4], [116.6, 7.2]]
+# The Batak highlands: Karo, Simalungun, Pakpak, Toba and Silindung.
+- name: batak
+  rings:
+    - [[97.9, 3.3], [98.5, 3.35], [99.1, 3.0], [99.4, 2.5], [99.3, 1.9], [99.1, 1.5], [98.9, 1.3], [98.4, 1.6], [98.2, 2.0], [97.9, 2.6]]
+# Dutch posts in New Guinea: Manokwari and Fakfak (1898).
+- name: pbcoast
+  km: 40
+  points:
+    - [134.08, -0.86]
+    - [132.3, -2.92]
+# Merauke (1902), Hollandia (1910) and Biak.
+- name: pacoast
+  km: 45
+  points:
+    - [140.4, -8.5]
+    - [140.7, -2.53]
+    - [136.05, -1.0]
+# The Shan valleys of Mogaung, Myitkyina and Bhamo, apart from the Kachin
+# hills around them.
+- name: mogaung
+  km: 25
+  rivers:
+    - {name: Ayeyarwady, lat: [24.0, 25.6]}
+  rings:
+    - [[96.0, 24.9], [96.6, 24.0], [97.4, 23.9], [97.8, 24.4], [97.7, 25.6], [97.2, 25.9], [96.4, 25.8]]
+# The Kachin hills British civil officers held under the Kachin Hill Tribes
+# Regulation of 1895: south of a line drawn east and west from the
+# confluence of the Mali and the Nmai (25.72° N).
+- name: kachinhills
+  wobble: 6
+  rings:
+    - [[95.6, 25.72], [96.6, 25.72], [97.52, 25.72], [98.4, 25.72], [99.0, 25.72], [99.0, 23.3], [95.6, 23.3]]
+# Brunei's coasts in the Rajang and Baram countries: the Melanau coast from
+# the Igan to Kidurong Point with Mukah, Oya and Bintulu, the lower Rajang to
+# Kanowit, and the coast by Niah and Miri to the mouth of the Baram. Inland
+# the Kayan held the middle rivers.
+- name: sarawakcoast
+  km: 12
+  rivers:
+    - {name: Bajang, lon: [111.6, 112.16]}   # Natural Earth's spelling of the Rajang
+    - {name: Baram, lat: [4.3, 4.65]}
+  rings:
+    - [[111.2, 3.3], [111.6, 3.3], [112.6, 3.3], [113.0, 3.65], [113.6, 4.25], [113.85, 4.8], [114.1, 4.75], [114.2, 4.45], [114.15, 4.25], [113.9, 3.85], [113.5, 3.35], [113.3, 3.05], [113.15, 2.95], [112.6, 2.75], [112.1, 2.66], [111.6, 2.6], [111.45, 2.3], [111.2, 2.3]]
+# Not held: the Kayan country on the Rajang above the Pelagus rapids and on
+# the Balui, up to the border, which Sarawak ruled only from about 1885 (the
+# Kayan heat mark's ring, with the upper Balui beyond it). Cut out of the
+# Rajang atom Sarawak took in 1861.
+- name: rajangkayan
+  rings:
+    - [[113.0, 2.32], [113.3, 2.45], [113.6, 2.8], [113.85, 2.95], [114.15, 2.95], [114.45, 2.75], [114.8, 2.68], [115.1, 2.78], [115.25, 2.6], [115.2, 2.4], [114.95, 2.22], [114.78, 2.2], [114.75, 2.14], [114.85, 2.02], [114.83, 1.9], [114.55, 2.0], [114.3, 2.25], [114.05, 2.5], [113.8, 2.5], [113.55, 2.35], [113.3, 2.1], [113.05, 2.05]]
+# Sarawak's lower Baram above the coast: Marudi (Claudetown), where the
+# fort and the district's seat stood from 1883, and the river from the
+# coast up to it. Cut out of the Baram atom; the rest of the Baram went to
+# Sarawak only about 1891.
+- name: marudi
+  km: 12
+  rivers:
+    - {name: Baram, lat: [4.1, 4.32]}
+  points:
+    - [114.31, 4.18, 18]
+# Not held: the interior of North Borneo, which the British North Borneo
+# Company reached only after its charter (1881): the Dusun valleys around
+# Kinabalu, Ranau, Tambunan and Keningau, east of the crest of the Crocker
+# Range, until it took Mat Salleh's fort at Tambunan (1900), and the Murut
+# hills of Tenom, Sook, Pensiangan and Rundum, south of the Keningau plain,
+# until the end of the Rundum rising (1915).
+- name: dusun
+  rings:
+    - [[115.95, 5.17], [115.9, 5.5], [116.1, 5.9], [116.35, 6.3], [116.55, 6.5], [116.75, 6.42], [116.95, 6.27], [117.15, 6.08], [117.32, 5.92], [117.45, 5.72], [117.5, 5.55], [117.38, 5.38], [117.2, 5.3], [117.0, 5.28], [116.8, 5.25], [116.75, 5.05], [116.55, 5.1], [116.35, 5.12], [116.15, 5.15]]
+- name: murut
+  rings:
+    - [[115.6, 5.25], [115.95, 5.17], [116.15, 5.15], [116.35, 5.12], [116.55, 5.1], [116.75, 5.05], [116.95, 4.95], [117.1, 4.85], [117.18, 4.7], [117.22, 4.5], [117.0, 4.38], [116.8, 4.2], [116.4, 4.1], [116.0, 4.1], [115.6, 4.2], [115.55, 4.6], [115.55, 5.0]]

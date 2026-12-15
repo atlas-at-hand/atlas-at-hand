@@ -1,0 +1,165 @@
+id: kalmar-war
+name: Kalmar War
+start: "1611"
+end: "1613"
+tier: B
+summary: A war between Denmark–Norway and Sweden, begun by Christian IV partly over Swedish claims to the far north of Norway. The Danes took Kalmar and Älvsborg, and by the Peace of Knäred in 1613 Sweden had to pay one million riksdaler to get Älvsborg back.
+sides:
+  - id: se
+    name: Sweden
+    polities:
+      - sweden
+    ink: blue
+    moves: Swedish and allied moves
+    success: Swedish success
+  - id: dk
+    name: Denmark–Norway
+    polities:
+      - denmark-norway
+      - danish-duchies
+    ink: red
+    moves: Danish–Norwegian moves
+    success: Danish–Norwegian success
+notes:
+  - Dates in Germany and Poland are New Style (Gregorian); Scandinavian dates are mostly Old Style (Julian), as usually cited, which ran ten days behind.
+  - Migrated from Sweden at War, so the story is told from Sweden’s side.
+sources:
+  - url: https://en.wikipedia.org/wiki/Kalmar_War
+    title: Kalmar War (Wikipedia)
+  - title: "The Kalmar War (National Museum of Denmark)"
+    url: https://natmus.dk/historisk-viden/temaer/militaerhistorie/danmarks-krige/kalmarkrigen/
+  - title: "The campaigns at Vittsjö and Älvsborg (Svenska Militära minnesmärken)"
+    url: https://svmm.se/1611-1613-kalmarkriget-l01-no01/
+  - title: Treaty of Knäred (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Treaty_of_Kn%C3%A4red
+  - title: Älvsborg Ransom (1613) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/%C3%84lvsborg_Ransom_(1613)
+steps:
+  - title: The Kalmar War
+    date: 1611–1613
+    when: "1611"
+    borders: "1595"
+    countries:
+      - se
+      - dk
+      - no
+    commanders: [gustavus-adolphus]
+    view:
+      center:
+        - 13.9894
+        - 57.3474
+      size:
+        - 543
+        - 469
+    body:
+      - Christian IV of Denmark–Norway declared war in 1611, partly over Charles IX’s claims to the far north of Norway. The Danes besieged and took Kalmar that summer, and Charles IX died in October, leaving the throne to his 16-year-old son Gustav II Adolf.
+      - In 1612 the Danes held the sea, took Öland and in May captured Älvsborg and Gullberg, cutting Sweden off from the west coast again. The young king raided Danish Scania and narrowly escaped at Vittsjö. At Knäred on 20 January 1613, Sweden had to agree to a ransom of one million riksdaler to get Älvsborg back, a sum that took six years to pay.
+    facts:
+      - - Treaty of Knäred
+        - 20 January 1613
+      - - Second Älvsborg Ransom
+        - 1 million riksdaler, paid by 1619
+    markers:
+      - kind: siege
+        side: dk
+        name: Kalmar
+        date: Summer 1611
+        lonlat:
+          - 16.3612
+          - 56.6603
+        text: The Danes took the town and castle that gave the war its name. Charles IX and his son failed to relieve it.
+      - kind: siege
+        side: dk
+        name: Älvsborg and Gullberg
+        date: May 1612
+        lonlat:
+          - 11.8827
+          - 57.6901
+        lp: l
+        text: Both fortresses at the mouth of the Göta älv fell, leaving Sweden without a harbour on the west coast.
+      - kind: battle
+        side: dk
+        name: Vittsjö
+        date: February 1612
+        lonlat:
+          - 13.6621
+          - 56.3403
+        text: The Danes caught Gustav II Adolf’s raiding force, and the king barely escaped.
+      - kind: treaty
+        side: dk
+        name: Treaty of Knäred
+        date: 20 January 1613
+        lonlat:
+          - 13.322
+          - 56.5296
+        lp: l
+        text: Signed at a border bridge in Danish Halland, with James I of England as guarantor. Both sides returned their conquests.
+    arrows:
+      - side: dk
+        label: Christian IV
+        label_at:
+          - 16.8487
+          - 56.149
+        phase: 1
+        bezier:
+          - - 15.6001
+            - 55.9998
+          - - 15.6985
+            - 56.0487
+          - - 16.0789
+            - 56.2007
+          - - 16.2017
+            - 56.2995
+          - - 16.3251
+            - 56.3982
+          - - 16.311
+            - 56.548
+          - - 16.3304
+            - 56.5981
+      - side: dk
+        phase: 3
+        bezier:
+          - - 11.3001
+            - 57.2996
+          - - 11.3573
+            - 57.3323
+          - - 11.5628
+            - 57.4376
+          - - 11.6528
+            - 57.4986
+          - - 11.7437
+            - 57.5573
+          - - 11.8086
+            - 57.6329
+          - - 11.8419
+            - 57.6589
+      - side: se
+        phase: 2
+        bezier:
+          - - 14.4026
+            - 56.9492
+          - - 14.3339
+            - 56.8985
+          - - 14.117
+            - 56.7408
+          - - 14.0008
+            - 56.6496
+          - - 13.8893
+            - 56.5585
+          - - 13.7664
+            - 56.4406
+          - - 13.7187
+            - 56.4002
+outcome:
+  title: A Danish victory paid for in silver
+  body:
+    - "Denmark–Norway won the war but could not defeat Sweden outright: Christian IV lacked the means to push deeper into the country, and accepted English mediation. The National Museum of Denmark calls the peace extremely advantageous for Denmark, which remained the leading power of the North; it was the last time Denmark–Norway successfully defended its mastery of the Baltic against Sweden."
+    - "No land changed hands for good. Denmark–Norway gave back Kalmar, Borgholm and Öland, and Sweden gave back Jämtland and Härjedalen to Norway. Until the ransom was paid Denmark held, besides Älvsborg, the towns of Nya and Gamla Lödöse and Gothenburg and seven hundreds of Västergötland. The ransom was worth about four years of Swedish harvests; Sweden raised it by selling copper, by Dutch loans of 250,000 riksdaler and by a special tax paid by almost everyone over fifteen, nobles and royals included. Sweden also dropped its claims to the Sámi of Nordland, which had helped start the war, and Christian IV kept the three Swedish crowns in his arms, while Swedish ships won free passage through the Sound without paying the toll. The Swedes had scuttled some 20 ships at Kalmar to keep them from the Danes, and in Gudbrandsdalen the local defenders captured and killed more than a hundred Scottish mercenaries in Swedish service, by the museum’s count. No source counts the dead of the war as a whole."
+    - "The war left a lasting enmity between Christian IV and Gustav II Adolf, who became his great rival in the Thirty Years’ War."
+  facts:
+    - [Result, "Danish–Norwegian victory; conquests returned and a ransom paid by Sweden"]
+    - [Land, "None changed hands; Kalmar, Borgholm and Öland returned to Sweden, Jämtland and Härjedalen to Norway"]
+    - [Pledge, "Älvsborg, Nya and Gamla Lödöse, Gothenburg and seven hundreds of Västergötland, held by Denmark until the ransom was paid"]
+    - [Ships lost, "Some 20 Swedish ships, scuttled at Kalmar"]
+    - [Money, "1 million riksdaler from Sweden, raised by copper sales, Dutch loans of 250,000 riksdaler and a special tax"]
+    - [Treaties, "Treaty of Knäred, 20 January 1613"]
