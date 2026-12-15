@@ -1,6 +1,6 @@
 # Plan: own WebGL renderer, and World at War inside the atlas
 
-Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 4 are done, and step 5 has begun. D2 was confirmed on 2026-12-15.
+Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 4 are done, and step 5, the last one, has begun. D2 was confirmed on 2026-12-15. The same day the owner took out the translations (part 5 of step 5) and the switch-over (step 6): World at War keeps running as its own site.
 
 ## Goal
 
@@ -221,25 +221,24 @@ Seen in the data, not changed: areas follow today's land, so the Netherlands of 
 
 ### Step 5. World at War's content and tools
 
-Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
+Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its check that every ink and marker kind has its look. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
 
-It comes in five parts, each its own pull request:
+It comes in four parts, each its own pull request:
 
 1. **The project moves in.** The folder `world-at-war/` holds all of it, with its history, and the atlas builds its map data from there.
 2. **Wars on the map:** a list of wars, and one war followed step by step, with its text, markers, areas, fronts and arrows, and the outcome. Every ink, marker kind and area style must have its look.
 3. **Names on the map:** labels, capitals and polity names.
 4. **Ways in:** countries, commanders with their journeys, search, and links.
-5. **Languages and limits:** French and Swedish, and World at War's checks of the first load and of preloading, for the atlas's page.
 
 #### Results of part 1 (2026-12-15)
 
 - **The folder** came in as a merge, so its 305 commits are part of this repository's history, and later commits can still be taken in with one command (`CLAUDE.md`). It is byte for byte World at War's `main` at 3942088d, except that `package.json` no longer sets git hooks, which would have changed the atlas's. The history adds about 49 MB to a full clone.
-- **World at War stays the place to edit** until step 6, because its live site is built there. The atlas copy only takes changes in.
+- **World at War stays the place to edit** its content, because its live site is built there. The atlas copy only takes changes in.
 - **`atlas derive world-at-war`** runs World at War's checks and build, then writes the same files as before. The download of its site is gone.
 - **Checks:** World at War's own build and tests run in CI. A new test compares the atlas's owners, names, dated water, marshes, treaty lines, peoples and migrations with World at War's code in all 5,026 years, and fails on a planted error in owners, water or peoples.
 - **Licence:** as decided in D5, the owner's content in the folder is also offered under CC BY-SA 4.0, and the borders stay GPL-3.0 (`NOTICE.md`).
 
-Left for step 6: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
+Known limits of the copy: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
 
 #### Results of part 2 (2026-12-15)
 
@@ -278,10 +277,6 @@ Then the owner asked for a map that shows what the land looked like, as closely 
 - **Speed**, at a phone's size with the CPU slowed four times: turning, zooming, panning and dragging the date have no late frames. Following six steps of the Second World War has 8 of 699. The first load is 7.7 MB.
 - **Size:** 19 MB for all dates.
 
-### Step 6. Switch over
-
-Point the World at War site at the atlas, or redirect it, and keep its URLs and storage keys working. Update the battle sites (`waw-battle-*`), which share World at War's probe and compare tools and link to it. Keep World at War's attribution, as its `NOTICE.md` requires.
-
 ## Not decided here
 
-Hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
+Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
