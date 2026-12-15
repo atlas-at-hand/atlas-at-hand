@@ -24,6 +24,8 @@ interface Props {
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
   observations: Observation[];
+  /** Whom to credit for them. */
+  observationSource: string | null;
   /** The reconstruction the observations are compared against. */
   reconstructionId: string | null;
   /** Who held what, when that layer is on. */
@@ -140,6 +142,7 @@ export function Inspector(props: Props) {
               {observationLine(o, reconstructionId)}
             </p>
           ))}
+          {props.observationSource && <p className="meta">{t('source')}: {props.observationSource}</p>}
         </div>
       )}
     </section>

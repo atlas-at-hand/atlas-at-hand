@@ -206,6 +206,7 @@ test('the inspector lists sea-level observations near its point, with the coastl
   const errors = watchForErrors(page);
   await page.goto('/?t=-19999&layers=coastline&mode=flat&p=0,0');
   await expect(page.getByTestId('reading-observations')).toContainText('observed -120.0 m (-123.0 m to -117.0 m), model -118 m');
+  await expect(page.getByTestId('reading-observations')).toContainText('Source: Fixture');
 
   await openLayers(page);
   await page.getByLabel('Coastlines and sea level').uncheck();
