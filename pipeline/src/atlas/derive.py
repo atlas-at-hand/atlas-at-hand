@@ -1,7 +1,7 @@
 """Derivations: turn fetched source files into atlas products.
 
-Each derivation reads originals from the raw store, writes archival rasters to
-<data>/derived/ and display assets plus product metadata to <data>/web/<release>/.
+Each derivation reads originals from the raw store, and writes grids for the map,
+rasters for the inspector and product metadata to <data>/web/<release>/.
 The per-reconstruction steps live in atlas.derivations.
 """
 
@@ -14,11 +14,4 @@ DERIVATIONS = {
     ice6g_c.SOURCE_ID: ice6g.STEPS,
     glac1d_importer.SOURCE_ID: glac1d.STEPS,
     gapslip_importer.SOURCE_ID: gapslip.STEPS,
-}
-
-# Steps that run only when named with --step, because they replace the products of
-# the steps above. `grids` writes the products the WebGL renderer draws.
-OPTIONAL = {
-    ice6g_c.SOURCE_ID: ice6g.OPTIONAL_STEPS,
-    glac1d_importer.SOURCE_ID: glac1d.OPTIONAL_STEPS,
 }

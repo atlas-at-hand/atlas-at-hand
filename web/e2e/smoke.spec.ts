@@ -2,17 +2,21 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 
 const CATALOGUE = readFileSync(new URL('./fixtures/catalogue.json', import.meta.url), 'utf8');
-// A 1 x 1 transparent PNG.
-const PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
-  'base64',
-);
+// Terrain and a date's grid, borrowed from the renderer's test release (see gl.spec.ts).
+const shared = (path: string) => readFileSync(new URL(`../../shared/gl-case/${path}`, import.meta.url));
+const GRID = shared('model/21ka/surface.webp');
+
+test.use({ viewport: { width: 760, height: 380 } });
 
 // Serve a fixed catalogue so the tests do not depend on the local data directory.
 test.beforeEach(async ({ page }) => {
   await page.route('**/data/dev/catalogue.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: CATALOGUE }),
   );
+  await page.route('**/data/dev/terrain/**', (route) => {
+    const path = new URL(route.request().url()).pathname.replace('/data/dev/', '');
+    return route.fulfill({ contentType: path.endsWith('.json') ? 'application/json' : 'image/webp', body: shared(path) });
+  });
   await page.route('**/data/dev/fixture/**', (route) => {
     const name = new URL(route.request().url()).pathname.split('/').pop()!;
     if (name.endsWith('.geojson')) {
@@ -21,7 +25,7 @@ test.beforeEach(async ({ page }) => {
         body: readFileSync(new URL(`./fixtures/${name}`, import.meta.url)),
       });
     }
-    if (!name.endsWith('.tif')) return route.fulfill({ contentType: 'image/png', body: PNG });
+    if (!name.endsWith('.tif')) return route.fulfill({ contentType: 'image/webp', body: GRID });
     // GeoTIFF readers use range requests, so answer them as the data server does.
     const file = readFileSync(new URL(`./fixtures/${name}`, import.meta.url));
     const match = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
@@ -52,7 +56,7 @@ test('globe renders and state survives a reload', async ({ page }) => {
   const errors = watchForErrors(page);
   await page.goto('/?lat=60&lon=18&h=8000000&t=-19999&layers=ice&mode=globe&r=dev');
 
-  await expect(page.getByTestId('cesium-view').locator('canvas')).toBeVisible();
+  await expect(page.getByTestId('gl-view').locator('canvas')).toBeVisible();
   await expect(page.getByLabel('Date', { exact: true }).first()).toHaveValue('20,000 BCE');
   await expect(page.getByLabel('Ice and glaciers')).toBeChecked();
   await expect(page.getByLabel('Coastlines and sea level')).not.toBeChecked();
@@ -87,7 +91,7 @@ test('date entry, coordinate search and view modes update the link', async ({ pa
   expect(params(page).get('lon')).toBe('151.2');
 
   await page.getByRole('button', { name: 'Flat map' }).click();
-  await expect(page.getByTestId('cesium-view').locator('canvas')).toBeVisible();
+  await expect(page.getByTestId('gl-view').locator('canvas')).toBeVisible();
   expect(params(page).get('mode')).toBe('flat');
 
   await page.getByRole('button', { name: 'Text' }).click();
@@ -98,21 +102,22 @@ test('date entry, coordinate search and view modes update the link', async ({ pa
 
 test('layers show the nearest snapshot with its own date', async ({ page }) => {
   const errors = watchForErrors(page);
-  const images: string[] = [];
-  page.on('request', (req) => req.url().endsWith('.png') && images.push(new URL(req.url()).pathname));
+  const grids: string[] = [];
+  page.on('request', (req) => req.url().includes('/fixture/') && grids.push(new URL(req.url()).pathname));
   await page.goto('/?t=-19999&layers=coastline&mode=globe');
 
   const status = page.getByTestId('layer-status-coastline');
   await expect(status).toContainText('Shown: 19,051 BCE');
   await expect(status).toContainText('21 ka BP, counting present as 1950 (assumed)');
   await expect(status).toContainText('Internal only');
-  await expect.poll(() => images).toContain('/data/dev/fixture/21ka/land.png');
+  await expect.poll(() => grids).toContain('/data/dev/fixture/21ka/land.webp');
+  expect(grids).not.toContain('/data/dev/fixture/0ka/land.webp');
 
   const date = page.getByLabel('Date', { exact: true }).first();
   await date.fill('1900 CE');
   await date.press('Enter');
   await expect(status).toContainText('Shown: 1950 CE');
-  await expect.poll(() => images).toContain('/data/dev/fixture/0ka/land.png');
+  await expect.poll(() => grids).toContain('/data/dev/fixture/0ka/land.webp');
 
   await page.getByRole('button', { name: 'Text' }).click();
   const text = page.getByTestId('text-view');
@@ -122,20 +127,22 @@ test('layers show the nearest snapshot with its own date', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('tiled terrain requests tiles for the nearest snapshot', async ({ page }) => {
+test('every date shares the terrain, so a date change loads only its own grid', async ({ page }) => {
   const errors = watchForErrors(page);
-  const tiles: string[] = [];
-  page.on('request', (req) => req.url().includes('/terrain/') && tiles.push(new URL(req.url()).pathname));
+  const requests: string[] = [];
+  page.on('request', (req) => req.url().includes('/data/dev/') && requests.push(new URL(req.url()).pathname));
+  const settled = () => expect(page.getByTestId('gl-view').locator('canvas')).toHaveAttribute('data-idle', 'true');
   await page.goto('/?t=-19999&layers=terrain&mode=flat');
+  await expect.poll(() => requests).toContain('/data/dev/fixture/21ka/terrain.webp');
+  await settled();
 
-  await expect(page.getByTestId('layer-status-terrain')).toContainText('21 ka BP');
-  await expect.poll(() => tiles.length).toBeGreaterThan(0);
-  // Every request follows the {z}/{x}/{y} template of the 21 ka snapshot and stays within max_level.
-  for (const tile of tiles) {
-    const match = tile.match(/^\/data\/dev\/fixture\/21ka\/terrain\/(\d+)\/(\d+)\/(\d+)\.png$/);
-    expect(match, tile).not.toBeNull();
-    expect(Number(match![1])).toBeLessThanOrEqual(1);
-  }
+  requests.length = 0;
+  const date = page.getByLabel('Date', { exact: true }).first();
+  await date.fill('1900 CE');
+  await date.press('Enter');
+  await expect.poll(() => requests).toContain('/data/dev/fixture/0ka/terrain.webp');
+  await settled();
+  expect(requests).toEqual(['/data/dev/fixture/0ka/terrain.webp']);
   expect(errors).toEqual([]);
 });
 
@@ -156,17 +163,6 @@ test('inspecting a point shows values, the anomaly split and the alternative', a
   await expect(page.getByTestId('inspector')).toHaveCount(0);
   expect(params(page).has('p')).toBe(false);
   expect(errors).toEqual([]);
-});
-
-test('clicking the map inspects that point', async ({ page }) => {
-  await page.goto('/?t=-19999&layers=terrain&mode=flat');
-  const view = page.getByTestId('cesium-view');
-  await expect(view.locator('canvas')).toBeVisible();
-  await page.waitForTimeout(1500);
-  const box = (await view.boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await expect.poll(() => params(page).get('p')).toMatch(/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/);
-  await expect(page.getByTestId('inspector')).toBeVisible();
 });
 
 test('variants and reconstructions switch the product and stay in the link', async ({ page }) => {
@@ -191,13 +187,13 @@ test('compare shows two synchronized views with their own dates', async ({ page 
   await page.goto('/?t=-19999&layers=coastline&mode=globe');
   await page.getByLabel('Compare with another date').check();
 
-  await expect(page.getByTestId('cesium-view-compare')).toBeVisible();
+  await expect(page.getByTestId('gl-view-compare')).toBeVisible();
   await expect.poll(() => params(page).get('t2')).toBe(String(new Date().getFullYear()));
   await expect(page.getByTestId('layer-compare-coastline')).toContainText('1950 CE');
   await expect(page.locator('.view-label')).toHaveText(['20,000 BCE', `${new Date().getFullYear()} CE`]);
 
   await page.getByLabel('Compare with another date').uncheck();
-  await expect(page.getByTestId('cesium-view-compare')).toHaveCount(0);
+  await expect(page.getByTestId('gl-view-compare')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

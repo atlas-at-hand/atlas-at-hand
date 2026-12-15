@@ -1,4 +1,4 @@
-import { type FormEvent, lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
 import { parseCoordinates } from './coordinates';
 import {
@@ -7,9 +7,7 @@ import {
   availableVariants,
   type Catalogue,
   gridLayers,
-  hasGrids,
   reconstructions,
-  snapshotAsset,
   useCatalogue,
 } from './data/catalogue';
 import { formatMetres, formatShare, shownDate, sourceDate } from './data/describe';
@@ -37,13 +35,9 @@ import {
   VIEW_MODES,
 } from './state/mapState';
 import { store, useMapState } from './state/store';
-import type { Overlay } from './views/CesiumView';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { TextView } from './views/TextView';
-
-// Releases with drawn tiles still use Cesium. It is large, so it loads only for them.
-const CesiumView = lazy(() => import('./views/CesiumView').then((module) => ({ default: module.CesiumView })));
 
 // Height for the camera after a coordinate search, in metres.
 const SEARCH_HEIGHT = 1_500_000;
@@ -53,19 +47,6 @@ function useActive(catalogue: Catalogue | null, state: MapState, year: number | 
   return useMemo(
     () => (year === null ? null : activeLayers(catalogue, { layers, year, reconstruction, variants })),
     [catalogue, layers, reconstruction, variants, year],
-  );
-}
-
-function useOverlays(release: string, active: ActiveLayer[] | null): Overlay[] {
-  return useMemo(
-    () =>
-      (active ?? []).flatMap(({ product, snapshot }) => {
-        const asset = snapshotAsset(release, product, snapshot);
-        return asset
-          ? [{ group: product.id, key: asset.url, asset, rectangle: product.rectangle, credit: product.attribution }]
-          : [];
-      }),
-    [active, release],
   );
 }
 
@@ -98,9 +79,6 @@ export function App() {
   const { catalogue, status } = useCatalogue(state.release);
   const active = useActive(catalogue, state, state.year)!;
   const compareActive = useActive(catalogue, state, state.compareYear);
-  const overlays = useOverlays(state.release, active);
-  const compareOverlays = useOverlays(state.release, compareActive);
-  const grids = hasGrids(catalogue);
   const layers = useMemo(() => gridLayers(state.release, active), [state.release, active]);
   const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? []), [state.release, compareActive]);
   const [link] = useState(() => new CameraLink());
@@ -113,33 +91,22 @@ export function App() {
   const comparePoints = usePoints(observations, state.compareYear, reconstructionId);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
-    const shared = {
-      mode: state.mode as 'globe' | 'flat',
-      camera: state.camera,
-      onCameraChange: store.setCamera,
-      marker: state.inspect,
-      onPick: store.setInspect,
-      points: second ? comparePoints : points,
-      label,
-    };
-    const suffix = second ? '-compare' : '';
-    if (grids) {
-      const credits = new Set((second ? compareActive! : active).flatMap((a) => a.product.attribution.split('; ')));
-      return (
-        <GlView
-          {...shared}
-          release={state.release}
-          layers={second ? compareLayers : layers}
-          link={link}
-          credits={[...credits]}
-          testId={`gl-view${suffix}`}
-        />
-      );
-    }
+    const credits = new Set((second ? compareActive! : active).flatMap((a) => a.product.attribution.split('; ')));
     return (
-      <Suspense>
-        <CesiumView {...shared} overlays={second ? compareOverlays : overlays} testId={`cesium-view${suffix}`} />
-      </Suspense>
+      <GlView
+        release={state.release}
+        mode={state.mode as 'globe' | 'flat'}
+        camera={state.camera}
+        layers={second ? compareLayers : layers}
+        link={link}
+        onCameraChange={store.setCamera}
+        marker={state.inspect}
+        onPick={store.setInspect}
+        points={second ? comparePoints : points}
+        credits={[...credits]}
+        label={label}
+        testId={second ? 'gl-view-compare' : 'gl-view'}
+      />
     );
   };
   return (

@@ -8,7 +8,7 @@ const active = (epochAssumed: boolean): ActiveLayer =>
   ({
     layer: 'ice',
     product: { epoch: 1950, epoch_assumed: epochAssumed },
-    snapshot: { year: -19050, original_date: '21', original_unit: 'ka BP', image: '' },
+    snapshot: { year: -19050, original_date: '21', original_unit: 'ka BP', grid: '' },
   }) as ActiveLayer;
 
 describe('describe', () => {

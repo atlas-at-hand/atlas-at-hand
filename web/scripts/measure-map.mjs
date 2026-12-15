@@ -5,7 +5,7 @@
 
 import { chromium } from '@playwright/test';
 
-const [release = 'gl', slowdown = '1', ratio = '2'] = process.argv.slice(2);
+const [release = 'dev', slowdown = '1', ratio = '2'] = process.argv.slice(2);
 const base = process.env.ATLAS_URL ?? 'http://localhost:4173';
 const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
 // The map fills 60% of a phone held upright, so give the page a height that makes the map 412 x 915.

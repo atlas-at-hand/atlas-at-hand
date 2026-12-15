@@ -3,7 +3,7 @@ import pytest
 import rasterio
 
 from atlas.importers.ice6g_c import DOWNLOADS, slice_age
-from atlas.surface import SurfaceClass, classify, read_classes, to_north_up, write_cog, write_ice_image
+from atlas.surface import SurfaceClass, classify, read_classes, to_north_up, write_cog
 
 
 def test_classify():
@@ -65,18 +65,6 @@ def test_cog_round_trip(tmp_path):
     with rasterio.open(path) as dataset:
         assert dataset.crs.to_epsg() == 4326
         assert dataset.tags()["age"] == "21 ka BP"
-
-
-def test_ice_image_is_a_palette_png_with_transparency(tmp_path):
-    from PIL import Image
-
-    classes = np.array([[0, 1, 2, 3]], dtype=np.uint8)
-    write_ice_image(classes, tmp_path / "ice.png")
-    ice = Image.open(tmp_path / "ice.png")
-    assert ice.mode == "P"
-    assert np.array(ice).tolist() == [[0, 0, 1, 2]]
-    # Alpha per class: ocean, ice-free land, grounded ice, floating ice.
-    assert np.array(ice.convert("RGBA"))[0, :, 3].tolist() == [0, 0, 235, 220]
 
 
 def test_ice6g_downloads():

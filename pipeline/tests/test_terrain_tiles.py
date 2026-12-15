@@ -15,12 +15,11 @@ import numpy as np
 from PIL import Image
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values, build_catalogue, write_product
-from atlas.derivations.common import RELIEF_RAMP, write_grid
+from atlas.derivations.common import RELIEF_RAMP, THICKNESS_RAMP, write_grid
 from atlas.grids import compand, expand
 from atlas.paths import REPO
 from atlas.terrain import interpolate_to_grid, upsample_nearest
 from atlas.terrain_tiles import Grid, base_paths, window, write_set
-from atlas.tiles import THICKNESS_STOPS
 
 CASE = REPO / "shared" / "gl-case"
 TILE, BORDER = 10, 3
@@ -71,7 +70,7 @@ def write_case(out: Path) -> None:
                 legend=(LegendEntry(label="Coastline", colour="#1e2a33"),)),
         product("ice", "ice", "extent", "surface", legend=ice, values=Values(
             quantity="surface_class", classes=tuple(ValueClass(value=i, label=v) for i, v in enumerate(labels)))),
-        product("ice-thickness", "ice", "thickness", "ice-thickness", legend=(), ramp=tuple(THICKNESS_STOPS),
+        product("ice-thickness", "ice", "thickness", "ice-thickness", legend=(), ramp=THICKNESS_RAMP,
                 values=Values(quantity="thickness", units="m")),
     ):
         write_product(out, item)

@@ -1,6 +1,6 @@
 # Plan: own WebGL renderer, and World at War inside the atlas
 
-Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 and 2 are done, and D2 was confirmed on 2026-12-15. Step 3 is under way: the new renderer draws the app for releases that hold grids, and Cesium still draws the others.
+Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 3 are done, and D2 was confirmed on 2026-12-15.
 
 ## Goal
 
@@ -154,19 +154,21 @@ Grow the step 1 page into the renderer the app uses, behind a URL switch, with C
 
 Then remove Cesium, and stop the pipeline steps that pre-draw display tiles, keeping those the inspector or exports still need.
 
-#### Progress (2026-12-15)
+#### Results (2026-12-15)
 
-A release that holds grids is drawn by the new renderer, and any other by Cesium, so the switch is the release in the link (`?r=gl`). Every item in the list above is built.
+Done. The owner tried the new map in the app and confirmed that it works, so Cesium and the steps that drew tiles are gone. Every release holds grids, and the app's default release `dev` is one. The app's main JavaScript is 106 kB compressed, where Cesium alone was 1.04 MB.
 
 - **Projection:** each pixel works out which place it shows, so there is no mesh. The poles need no special case, and the flat map differs in that one step (`web/src/gl/shaders.ts`, and `view.ts` for the same on the CPU).
 - **Terrain:** four levels of tiles from 4 arc-minutes to 30 arc-seconds, shared by every date and both reconstructions. The bases for bedrock and for ICE-6G_C store only the tiles that differ (`pipeline/src/atlas/terrain_tiles.py`).
 - **Inspector:** reads the 2 arc-minute base once and adds the date's change from a raster on the model's own grid, instead of one terrain raster per date.
+- **Sea-level records:** the GAPSLIP points show as before, coloured by how the chosen reconstruction fits them.
 
 Measured on the M1, with the real data:
 
 | Check | Result |
 | --- | --- |
 | Land and ice classes against the pipeline on its 2 arc-minute grid, both reconstructions at 21, 12, 5 and 0 ka (`atlas.gl_check`) | No ice class differs. 0.006 to 0.024% of the globe differs on land, and every such cell lies within rounding of sea level. |
+| ICE-6G_C bedrock and ice thickness against the 1-degree source files | Bedrock matches at three points on ice sheets. Thickness is within 0.5 m at 3,000 random ice cells. |
 | Turning, zooming in while tiles load, and panning at 824 × 1830 pixels (`web/scripts/measure-map.mjs`) | 60 fps with no late frame and no task over 50 ms, also with the CPU slowed 6 times. Only while loading, at 6 times slower, were there four tasks of 59 to 118 ms. |
 | Date change | The next frame. |
 | First load | 2.4 MB in all. The globe appears after the first 0.42 MB of terrain. |
@@ -175,17 +177,12 @@ Measured on the M1, with the real data:
 | --- | --- |
 | Terrain tiles: ice surface, sub-ice and ICE-6G_C base | 398, 85 and 25 MB |
 | Terrain bases for the inspector | 94 MB |
-| ICE-6G_C, without bedrock and thickness | 37 MB |
+| ICE-6G_C, with bedrock and thickness | 68 MB |
 | GLAC-1D | 77 MB |
-| Total | 721 MB |
+| GAPSLIP records | 5 MB |
+| Total | 741 MB |
 
-With World at War's 120 MB that is about 0.85 GB, under the 1 GB limit of GitHub Pages but without much room.
-
-Still to do:
-
-1. Fetch the ICE-6G_C 1-degree files. The Internet Archive refused this network on 2026-12-15 (HTTP 429). Then run `--step bedrock-grids`, and `atlas derive gapslip-2.1 --release gl`, which needs the same files. The renderer's bedrock layer is tested only with made-up data until then.
-2. The owner tries `?r=gl` in the real app, on a phone too.
-3. Remove Cesium and the steps that draw tiles.
+With World at War's 120 MB that is about 0.86 GB, under the 1 GB limit of GitHub Pages but without much room.
 
 ### Step 4. World at War's map in the renderer
 
