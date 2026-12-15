@@ -2,7 +2,7 @@ id: saxon-wars
 name: Saxon Wars
 start: "772"
 end: "804"
-tier: C
+tier: A
 summary: The wars in which Charlemagne conquered the pagan Saxons of what is now north-west Germany, in some eighteen campaigns over more than thirty years. Led for years by Widukind, the Saxons rose again and again; the Franks answered with forced baptism, the death penalty for pagan practice and, at Verden in 782, the execution of about 4,500 prisoners, as the Frankish annals tell it. Widukind was baptised in 785, and after the last risings and mass deportations Saxony was part of the Frankish realm by 804.
 countries: [de, nl]
 commanders: [charlemagne]
@@ -19,9 +19,16 @@ sides:
     ink: green
     moves: Saxon moves
     success: Saxon success
+  - id: abo
+    name: Abodrites
+    polities: []
+    ink: teal
+    moves: Abodrite moves
+    success: Abodrite success
 notes:
   - Almost everything known comes from Frankish writers, above all the Royal Frankish Annals and Einhard’s Life of Charlemagne; there is no Saxon account. Some historians have doubted the number killed at Verden, or suggested a scribal error, but most accept that a mass execution took place.
   - The war began with the destruction of the Saxon sanctuary of the Irminsul, near the Eresburg (Marsberg), in 772. The Saxons’ last rising, the Stellinga of 841–845, came after Charlemagne’s death.
+  - Charlemagne’s routes are drawn from the places the annals name on his way; many camps, such as Medofulli on the Weser in 779, can no longer be found.
 sources:
   - title: Saxon Wars (Wikipedia)
     url: https://en.wikipedia.org/wiki/Saxon_Wars
@@ -31,3 +38,489 @@ sources:
     url: https://en.wikipedia.org/wiki/Widukind
   - title: Widukind (Britannica)
     url: https://www.britannica.com/biography/Widukind
+  - title: Sachsenkriege Karls des Großen (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Sachsenkriege_Karls_des_Gro%C3%9Fen
+  - title: Annales regni Francorum (Latin text, Wikisource)
+    url: https://la.wikisource.org/wiki/Annales_regni_Francorum
+  - title: Battle of Süntel (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_S%C3%BCntel
+  - title: Battle of Bornhöved (798) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Bornh%C3%B6ved_(798)
+  - title: "Einhard, Life of Charlemagne, ch. 7 (Internet Medieval Sourcebook)"
+    url: https://sourcebooks.fordham.edu/basis/einhard.asp
+  - title: Capitulatio de partibus Saxoniae (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Capitulatio_de_partibus_Saxoniae
+steps:
+  - title: Eresburg and the Irminsul
+    date: "772"
+    when: "772"
+    borders: "772"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 772, after an assembly at Worms, Charlemagne led his first campaign into Saxony, the land of the pagan Saxons between the Rhine and the Elbe. He took their stronghold of Eresburg and went on to the Irminsul, a Saxon holy place, which he destroyed, carrying off the gold and silver he found there. Where it stood is uncertain; it may have been at Eresburg or nearby."
+      - "The summer was so dry that the army ran out of water while it stayed two or three days to destroy the shrine; the annals tell that a stream suddenly gushed out at midday, enough for the whole army. Charlemagne then marched to the Weser, where he met the Saxons and took twelve hostages, and returned to Francia. It was the beginning of more than thirty years of war."
+    facts:
+      - [Eresburg taken, "772"]
+      - [Hostages, "12, at the Weser"]
+    markers:
+      - kind: taken
+        side: fr
+        name: Eresburg
+        date: "772"
+        text: Charlemagne took the Saxon stronghold and destroyed the Irminsul, at or near it.
+        lonlat: [8.87, 51.46]
+        lp: l
+      - kind: event
+        side: fr
+        name: Weser
+        date: "772"
+        text: The Saxons gave twelve hostages.
+        lonlat: [9.45, 51.64]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[8.36, 49.63], [8.57, 49.65], [8.65, 49.87], [8.68, 50.11], [8.76, 50.33], [8.67, 50.43], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.87, 51.27], [8.87, 51.44], [9.14, 51.49], [9.33, 51.57], [9.45, 51.64]]
+  - title: Syburg, the Weser and the Oker
+    date: "775"
+    when: "775"
+    borders: "775"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "Wintering at Quierzy, Charlemagne resolved, the revised annals say, to make war on the Saxons until they were either beaten and made Christian or wiped out. After an assembly at Düren in 775 he crossed the Rhine, stormed the Saxon fort of Syburg above the Ruhr, rebuilt Eresburg, which the Saxons had destroyed, and left a garrison in it. At Braunsberg on the Weser the Saxons tried to stop him crossing and were driven off with heavy losses."
+      - "With part of the army he pushed on to the Oker, where the Eastphalians under Hessi met him, gave hostages and swore loyalty; on his way back the Angrarii did the same in the Bückegau. Meanwhile Saxons slipped into the camp of the force he had left on the Weser, at Lübbecke, mingling with its returning foragers, and killed many men in their sleep. Charlemagne hurried back, cut down many of them and took hostages from the Westphalians before returning to Francia."
+    facts:
+      - [Syburg taken, "775"]
+      - [Battle at Braunsberg, "775, Frankish victory"]
+      - [Submissions, "The Eastphalians on the Oker, the Angrarii in the Bückegau, the Westphalians"]
+    markers:
+      - kind: taken
+        side: fr
+        name: Syburg
+        date: "775"
+        text: Charlemagne stormed the Saxon fort above the Ruhr.
+        lonlat: [7.49, 51.42]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Braunsberg
+        date: "775"
+        text: The Saxons tried to stop the crossing of the Weser and were driven off with heavy losses.
+        lonlat: [9.4, 51.78]
+      - kind: event
+        side: fr
+        name: Oker
+        date: "775"
+        text: The Eastphalians under Hessi gave hostages and swore loyalty.
+        lonlat: [10.55, 52.12]
+      - kind: battle
+        side: sax
+        name: Lübbecke
+        date: "775"
+        text: Saxons slipped into the Frankish camp with its foragers and killed many men in their sleep.
+        lonlat: [8.62, 52.3]
+        lp: l
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[6.48, 50.8], [6.64, 50.95], [6.96, 50.94], [7.04, 51.05], [7.11, 51.17], [7.29, 51.29], [7.49, 51.42], [7.69, 51.54], [7.91, 51.55], [8.11, 51.57], [8.34, 51.61], [8.51, 51.64], [8.56, 51.55], [8.72, 51.48], [8.87, 51.44], [9.14, 51.49], [9.25, 51.62], [9.37, 51.77], [9.69, 51.8], [9.87, 51.82], [10.03, 51.87], [10.27, 51.99], [10.55, 52.1], [10.25, 52.14], [9.95, 52.15], [9.74, 52.12], [9.36, 52.1], [9.08, 52.19], [8.92, 52.29], [8.62, 52.3]]
+  - title: Eresburg lost and retaken
+    date: "776"
+    when: "776"
+    borders: "776"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "Late in 775 Charlemagne hurried into Italy to put down the revolt of Hrodgaud, the Lombard duke of Friuli. He had barely come back over the Alps in 776 when he heard that the Saxons had taken Eresburg and driven out its garrison, though Syburg had held out against them."
+      - "After an assembly at Worms he marched into Saxony so fast that he forestalled any resistance. At the springs of the Lippe the Saxons met him in great numbers, asked for pardon and promised to become Christians, and many were baptised. Charlemagne rebuilt Eresburg, built a new fort on the Lippe and took hostages, then returned to spend Christmas at Herstal."
+    facts:
+      - [Eresburg taken by the Saxons, "776"]
+      - [Saxons submit, "776, at the springs of the Lippe"]
+    markers:
+      - kind: taken
+        side: sax
+        name: Eresburg
+        date: "776"
+        text: The Saxons took the fort and drove out its Frankish garrison.
+        lonlat: [8.87, 51.46]
+        lp: l
+      - kind: held
+        side: fr
+        name: Syburg
+        date: "776"
+        text: The Frankish garrison held out against the Saxons.
+        lonlat: [7.49, 51.42]
+        lp: l
+      - kind: treaty
+        side: fr
+        name: Springs of the Lippe
+        date: "776"
+        text: The Saxons asked for pardon, promised to become Christians, and many were baptised.
+        lonlat: [8.82, 51.78]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[8.36, 49.63], [8.57, 49.65], [8.65, 49.87], [8.68, 50.11], [8.76, 50.33], [8.67, 50.43], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.87, 51.27], [8.87, 51.44], [8.89, 51.61], [8.82, 51.78]]
+  - title: The assembly at Paderborn
+    date: "777"
+    when: "777"
+    borders: "777"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "After Easter at Nijmegen, Charlemagne marched into Saxony with a large army in 777 to hold his general assembly for the first time on Saxon soil, at Paderborn. The Saxons came from every part of their land except Widukind, one of the leaders of the Westphalians, who fled to Sigfrid, king of the Danes. Many Saxons were baptised there, and they pledged their freedom and their property as forfeit if they broke faith again."
+      - "To the same assembly came Sulayman al-Arabi and other Muslim lords from Spain, who offered to give themselves and their cities into Charlemagne’s hands. Their offer led him over the Pyrenees the next spring."
+    facts:
+      - [Assembly at Paderborn, "777"]
+      - [Widukind, "Fled to Sigfrid, king of the Danes"]
+    markers:
+      - kind: event
+        side: fr
+        name: Paderborn
+        date: "777"
+        text: The first Frankish assembly on Saxon soil; many Saxons were baptised and pledged their freedom and property.
+        lonlat: [8.75, 51.72]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[5.86, 51.84], [6.14, 51.79], [6.29, 51.74], [6.45, 51.66], [6.62, 51.66], [6.96, 51.66], [7.19, 51.74], [7.52, 51.62], [7.82, 51.68], [8.03, 51.67], [8.35, 51.67], [8.55, 51.71], [8.75, 51.72]]
+  - title: The raid to the Rhine, and Bocholt
+    date: 778–779
+    when: "778"
+    borders: "779"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 778, while Charlemagne was in Spain, the Saxons rose and raided as far as the Rhine at Deutz, opposite Cologne, laying waste the right bank up to the mouth of the Lahn and burning churches. They turned back through the Lahn country; Frankish forces caught them at Laisa on the Eder and killed many of them."
+      - "In 779, after an assembly at Düren, Charlemagne crossed the Rhine where the Lippe flows into it. The Saxons tried to make a stand at Bocholt but were driven off and abandoned their strongholds, and the Franks overran Westphalia and took the submission of its people. At Medofulli on the Weser, a place no longer known, he camped for some days, and the Angrarii and the Eastphalians came there to give hostages and swear oaths. Then he went back across the Rhine and wintered at Worms."
+    facts:
+      - [Saxon raid, "778, to the Rhine at Deutz"]
+      - [Battle of Laisa, "778, Frankish victory"]
+      - [Battle of Bocholt, "779, Frankish victory"]
+    markers:
+      - kind: event
+        side: sax
+        name: Deutz
+        date: "778"
+        text: The Saxons reached the Rhine opposite Cologne and laid waste its right bank up to the Lahn.
+        lonlat: [6.98, 50.94]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Laisa
+        date: "778"
+        text: Frankish forces caught the raiders on the Eder and killed many of them.
+        lonlat: [8.63, 51.03]
+      - kind: battle
+        side: fr
+        name: Bocholt
+        date: "779"
+        text: The Saxons tried to make a stand and were driven off.
+        lonlat: [6.61, 51.84]
+        lp: l
+    arrows:
+      - side: sax
+        label: Saxon raid
+        phase: 1
+        via: [[7.6, 51.7], [7.25, 51.35], [7.05, 51.0], [7.3, 50.65], [7.6, 50.35]]
+      - side: sax
+        phase: 2
+        via: [[7.6, 50.35], [8.0, 50.4], [8.35, 50.6], [8.6, 51.0]]
+      - side: fr
+        label: Charlemagne
+        phase: 3
+        via: [[6.48, 50.8], [6.64, 50.95], [6.69, 51.2], [6.68, 51.33], [6.66, 51.43], [6.6, 51.55], [6.62, 51.66], [6.61, 51.84], [6.86, 51.84], [7.17, 51.95], [7.63, 51.96], [7.99, 51.95], [8.3, 52], [8.53, 52.06], [8.67, 52.11], [8.86, 52.17]]
+  - title: To the Elbe
+    date: "780"
+    when: "780"
+    borders: "780"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In the spring of 780 Charlemagne marched from Worms into Saxony again, by Eresburg to the springs of the Lippe, where he held an assembly. From there he turned east. At Ohrum, beyond the Oker, all the Saxons of the Bardengau and many from beyond the Elbe were baptised, and he went on as far as the Elbe, where the Ohre flows into it."
+      - "There, in a camp held for some days, he settled the affairs of the Saxons on the near bank of the river and of the Slavs on the far bank, and then returned to Francia."
+    facts:
+      - [Baptisms, "780, at Ohrum"]
+      - [Farthest point, "the Elbe, at the mouth of the Ohre"]
+    markers:
+      - kind: event
+        side: fr
+        name: Ohrum
+        date: "780"
+        text: The Saxons of the Bardengau and many from beyond the Elbe were baptised.
+        lonlat: [10.56, 52.12]
+      - kind: event
+        side: fr
+        name: Elbe
+        date: "780"
+        text: In a camp at the mouth of the Ohre Charlemagne settled the affairs of the Saxons and of the Slavs beyond the river.
+        lonlat: [11.72, 52.28]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[8.36, 49.63], [8.57, 49.65], [8.65, 49.87], [8.68, 50.11], [8.76, 50.33], [8.67, 50.43], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.87, 51.27], [8.87, 51.44], [8.89, 51.61], [8.82, 51.78], [8.94, 51.87], [9.25, 51.96], [9.36, 52.1], [9.74, 52.12], [9.95, 52.15], [10.25, 52.13], [10.55, 52.12], [10.78, 52.15], [11.01, 52.23], [11.22, 52.24], [11.41, 52.29], [11.63, 52.25], [11.77, 52.31]]
+  - title: The Süntel and Verden
+    date: "782"
+    when: "782"
+    borders: "782"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In the summer of 782 Charlemagne crossed the Rhine at Cologne and held his assembly at the springs of the Lippe. All the Saxons came except Widukind, and envoys arrived from Sigfrid, king of the Danes, and from the rulers of the Avars. There he divided Saxony into counties under Frankish rule, and then returned to Francia."
+      - "Widukind came back from the Danes and stirred the Saxons to revolt. A Frankish force under three of Charlemagne’s officials, Adalgis, Geilo and Worad, sent against the Sorbs, turned instead against the Saxons and attacked them rashly at the Süntel hills. It was cut to pieces, and Adalgis and Geilo were killed with four counts and some twenty other nobles."
+      - "Charlemagne gathered an army and came to Verden, where the Aller flows into the Weser. The Saxon leaders blamed Widukind, who had fled again to the Danes, and handed over 4,500 men who had joined the revolt; on the king’s order they were beheaded in a single day. Some historians think the number exaggerated, and no trace of the killing has been found."
+    facts:
+      - [Saxony divided into counties, "782"]
+      - [Battle of the Süntel, "782, Saxon victory"]
+      - [Verden, "782, 4,500 Saxons beheaded, according to the annals"]
+    markers:
+      - kind: event
+        side: fr
+        name: Springs of the Lippe
+        date: "782"
+        text: Charlemagne’s assembly divided Saxony into counties under Frankish rule.
+        lonlat: [8.82, 51.78]
+        lp: l
+      - kind: battle
+        side: sax
+        name: Süntel
+        date: "782"
+        text: The Saxons destroyed a Frankish force; Adalgis and Geilo fell with four counts and some twenty nobles.
+        lonlat: [9.35, 52.2]
+      - kind: toll
+        side: none
+        name: Verden
+        date: "782"
+        text: 4,500 Saxons were beheaded in a single day on Charlemagne’s order, according to the annals.
+        lonlat: [9.23, 52.92]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[6.96, 50.94], [7.04, 51.05], [7.11, 51.17], [7.29, 51.29], [7.49, 51.42], [7.69, 51.54], [7.91, 51.55], [8.11, 51.57], [8.34, 51.61], [8.51, 51.64], [8.75, 51.72], [8.82, 51.78], [8.88, 51.94], [8.75, 52.09], [8.81, 52.2], [8.92, 52.29], [8.97, 52.38], [9.07, 52.52], [9.21, 52.64], [9.38, 52.79], [9.23, 52.92]]
+  - title: Detmold and the Hase
+    date: "783"
+    when: "783"
+    borders: "783"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In the spring of 783 the Saxons rose again. After the funeral of his wife Hildegard, who died at Thionville on 30 April, Charlemagne led the army into Saxony. At Detmold he attacked a Saxon army and beat it so badly that, the annals say, few escaped."
+      - "He fell back to Paderborn to wait for more troops from Francia, then heard that the Saxons were gathering on the Hase in Westphalia. He marched against them at once and won a second battle, taking much plunder and many prisoners, and then turned east, crossed the Weser and laid waste the land as far as the Elbe."
+    facts:
+      - [Battle of Detmold, "783, Frankish victory"]
+      - [Battle on the Hase, "783, Frankish victory"]
+    markers:
+      - kind: battle
+        side: fr
+        name: Detmold
+        date: "783"
+        text: Charlemagne beat a Saxon army so badly that, the annals say, few escaped.
+        lonlat: [8.88, 51.94]
+      - kind: battle
+        side: fr
+        name: Hase
+        date: "783"
+        text: A second Frankish victory, with much plunder and many prisoners.
+        lonlat: [8.05, 52.27]
+        lp: l
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[6.17, 49.36], [6.26, 49.54], [6.64, 49.75], [6.53, 49.97], [6.58, 50.34], [6.58, 50.48], [6.65, 50.69], [6.96, 50.94], [7.04, 51.05], [7.11, 51.17], [7.29, 51.29], [7.49, 51.42], [7.69, 51.54], [7.91, 51.55], [8.11, 51.57], [8.34, 51.61], [8.51, 51.64], [8.75, 51.72], [8.82, 51.78], [8.88, 51.94], [8.84, 51.84], [8.75, 51.72], [8.57, 51.77], [8.3, 51.84], [8.15, 52.04], [8.05, 52.16], [8.05, 52.27]]
+  - title: The winter war and Widukind’s baptism
+    date: 784–785
+    when: "784"
+    borders: "785"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 784 the Saxons and some of the Frisians rose again. Floods kept Charlemagne from crossing the Weser into northern Saxony, so he marched through Thuringia and laid waste the land of the Eastphalians, while his son Charles beat the Westphalians in the Dreingau. At Worms he decided to campaign through the winter. He spent Christmas at Lügde on the Emmer and pushed on to Rehme, where the Werre flows into the Weser, until floods and the cold forced him back to Eresburg."
+      - "He spent the winter at Eresburg with his family, sending out raiding parties and leading some himself, taking forts and laying waste the Saxon districts. After Easter he held an assembly at Paderborn and went on to the Bardengau, near Bardowick. From there he sent Saxons to persuade Widukind and Abbi, who were beyond the Elbe, to come over to him. They asked for a promise of safety and for hostages, and late in 785 they came to Charlemagne at Attigny and were baptised, with Charlemagne as Widukind’s godfather. The Saxons were quiet for some years."
+    facts:
+      - [Battle in the Dreingau, "784, Frankish victory under Charles the Younger"]
+      - [Winter at Eresburg, "784–785"]
+      - [Widukind baptised, "785, at Attigny"]
+    markers:
+      - kind: battle
+        side: fr
+        name: Dreingau
+        date: "784"
+        text: Charlemagne’s son Charles beat the Westphalians.
+        lonlat: [7.75, 51.9]
+        lp: l
+      - kind: event
+        side: fr
+        name: Eresburg
+        date: 784–785
+        text: Charlemagne wintered here and raided the Saxon districts.
+        lonlat: [8.87, 51.46]
+        lp: l
+      - kind: treaty
+        side: fr
+        name: Bardowick
+        date: "785"
+        text: From the Bardengau Charlemagne sent to Widukind and Abbi, who came to him at Attigny and were baptised.
+        lonlat: [10.39, 53.31]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        phase: 1
+        via: [[8.36, 49.63], [8.57, 49.65], [8.65, 49.87], [8.68, 50.11], [8.76, 50.33], [8.67, 50.43], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.87, 51.27], [8.87, 51.44], [8.89, 51.61], [9.02, 51.73], [9.09, 51.87], [9.25, 51.96], [9.12, 51.99], [8.9, 52.03], [8.75, 52.09], [8.81, 52.2]]
+      - side: fr
+        phase: 2
+        via: [[8.81, 52.2], [8.67, 52.11], [8.53, 52.02], [8.65, 51.88], [8.75, 51.72], [8.7, 51.53], [8.87, 51.44]]
+      - side: fr
+        phase: 3
+        via: [[8.89, 51.61], [8.75, 51.72], [8.88, 51.94], [8.75, 52.09], [8.81, 52.2], [8.92, 52.29], [8.97, 52.38], [9.07, 52.52], [9.21, 52.64], [9.38, 52.79], [9.59, 52.86], [9.84, 52.99], [9.99, 53.08], [10.21, 53.12], [10.39, 53.31]]
+  - title: The rising of 792 and the Sintfeld
+    date: 792–794
+    when: "792"
+    borders: "794"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 792 the Westphalians rose against Frankish rule, angered by being called up for the war against the Avars, and in 793 the Eastphalians and the Saxons beyond the Elbe joined them. In the autumn of 793, at work on his canal between the Rezat and the Altmühl, Charlemagne heard that the Saxons had broken faith again; the revised annals add that they had destroyed a force under Count Theoderic near the Weser."
+      - "After the synod at Frankfurt in 794 he marched into Saxony with two armies, leading one himself while his son Charles went by way of Cologne. The Saxons gathered on the Sintfeld, south of Paderborn, as if to fight, but finding themselves caught between the two armies they gave in without a battle and promised to be Christians and loyal to the king."
+    facts:
+      - [Rising, "792 in Westphalia, 793 in Eastphalia and beyond the Elbe"]
+      - [Saxons submit, "794, on the Sintfeld, without a battle"]
+    markers:
+      - kind: treaty
+        side: fr
+        name: Sintfeld
+        date: "794"
+        text: Caught between two Frankish armies, the Saxons gave in without a battle.
+        lonlat: [8.75, 51.55]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[8.68, 50.11], [8.76, 50.33], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.85, 51.3], [8.78, 51.5]]
+      - side: fr
+        label: Charles the Younger
+        via: [[6.96, 50.94], [7.29, 51.29], [7.69, 51.54], [8.11, 51.57], [8.68, 51.56]]
+  - title: Witzin’s death and Bardowick
+    date: 795–796
+    when: "795"
+    borders: "795"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 795 Charlemagne held his assembly at Kostheim, across the Main from Mainz, and on hearing that the Saxons had again broken their promises he marched through Saxony, laying it waste, as far as the Bardengau. He camped near Bardowick to wait for the Slavs he had called to join him, but news came that Witzin, king of the Abodrites, had been ambushed and killed by Saxons as he crossed the Elbe."
+      - "The killing spurred him on; he laid waste much of the land and took the hostages he demanded. In 796 he gathered his armies and marched through Saxony once more, while his son Pippin led an army against the Avars."
+    facts:
+      - [Witzin killed, "795, at the Elbe"]
+      - [Campaigns, "795 and 796, through Saxony"]
+    markers:
+      - kind: battle
+        side: sax
+        name: Elbe crossing
+        date: "795"
+        text: Saxons ambushed and killed Witzin, king of the Abodrites, as he crossed the Elbe (place approximate).
+        lonlat: [10.62, 53.38]
+      - kind: event
+        side: fr
+        name: Bardowick
+        date: "795"
+        text: Charlemagne camped here to wait for his Slav allies.
+        lonlat: [10.39, 53.31]
+        lp: l
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[8.3, 50.01], [8.45, 50.06], [8.68, 50.11], [8.76, 50.33], [8.67, 50.43], [8.68, 50.58], [8.77, 50.81], [8.8, 51.06], [8.87, 51.27], [8.87, 51.44], [8.89, 51.61], [8.75, 51.72], [8.88, 51.94], [8.75, 52.09], [8.81, 52.2], [8.92, 52.29], [8.97, 52.38], [9.07, 52.52], [9.21, 52.64], [9.38, 52.79], [9.59, 52.86], [9.84, 52.99], [9.99, 53.08], [10.21, 53.12], [10.39, 53.31]]
+  - title: Hadeln, Herstelle and Bornhöved
+    date: 797–798
+    when: "797"
+    borders: "798"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In 797 Charlemagne marched through the whole of Saxony, across the marshes and the pathless country, as far as Hadeln, where the sea washes Saxony between the Elbe and the Weser, and took the submission of all the Saxons, with hostages. To finish the war he decided to winter in Saxony. In mid-November he camped with his army on the Weser and named the camp Heristelli; the place is still called Herstelle. He kept Christmas and Easter there."
+      - "In the spring of 798 the Saxons beyond the Elbe, the Nordalbingians, seized and killed his envoys, and he marched from Minden to lay waste the land between the Weser and the Elbe. The same year the Nordalbingians fought the Abodrites under their duke Thrasco, with whom was the Frankish envoy Eburis, on the Sventanafeld near Bornhöved, and were beaten; the annals say 4,000 of them fell on the field, and the rest sued for peace."
+    facts:
+      - [Hadeln, "797"]
+      - [Winter camp, "797–798, at Herstelle on the Weser"]
+      - [Battle of Bornhöved, "798, Abodrite victory; 4,000 Saxons killed, according to the annals"]
+    markers:
+      - kind: event
+        side: fr
+        name: Hadeln
+        date: "797"
+        text: Charlemagne reached the coast between the Elbe and the Weser and took the submission of all the Saxons.
+        lonlat: [8.88, 53.78]
+      - kind: event
+        side: fr
+        name: Herstelle
+        date: 797–798
+        text: Charlemagne’s winter camp on the Weser, which he named Heristelli.
+        lonlat: [9.42, 51.66]
+      - kind: battle
+        side: abo
+        name: Bornhöved
+        date: "798"
+        text: The Abodrites under Thrasco beat the Nordalbingian Saxons; the annals say 4,000 Saxons fell.
+        lonlat: [10.24, 54.07]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        phase: 1
+        via: [[6.08, 50.78], [6.36, 50.92], [6.69, 51.2], [6.68, 51.33], [6.66, 51.43], [6.6, 51.55], [6.62, 51.66], [6.96, 51.66], [7.19, 51.74], [7.28, 51.83], [7.63, 51.96], [7.87, 52.18], [8.05, 52.27], [8.32, 52.37], [8.37, 52.61], [8.5, 52.71], [8.43, 52.9], [8.63, 53.05], [8.8, 53.08], [8.79, 53.23], [8.82, 53.43], [8.84, 53.63], [8.88, 53.78]]
+      - side: fr
+        phase: 2
+        via: [[6.48, 50.8], [6.96, 50.94], [7.04, 51.05], [7.11, 51.17], [7.29, 51.29], [7.49, 51.42], [7.69, 51.54], [7.91, 51.55], [8.11, 51.57], [8.34, 51.61], [8.51, 51.64], [8.75, 51.72], [9.02, 51.73], [9.18, 51.72], [9.43, 51.66]]
+      - side: fr
+        phase: 3
+        via: [[9.43, 51.66], [9.38, 51.77], [9.45, 51.83], [9.52, 51.97], [9.36, 52.1], [9.08, 52.19], [8.92, 52.29]]
+      - side: abo
+        label: Thrasco
+        label_at: [11.0, 53.72]
+        phase: 3
+        via: [[11.42, 53.75], [11.0, 53.9], [10.6, 54.0], [10.3, 54.06]]
+  - title: The deportations of 804
+    date: "804"
+    when: "804"
+    borders: "804"
+    countries: [de]
+    commanders: [charlemagne]
+    body:
+      - "In the summer of 804 Charlemagne led an army into Saxony for the last time. He moved all the Saxons who lived beyond the Elbe and in the Wihmodi district, east of the lower Weser, with their wives and children into Francia, and gave their lands beyond the Elbe to his allies the Abodrites. Einhard puts the number of Saxons moved from the banks of the Elbe at ten thousand."
+      - "While Charlemagne camped at Hollenstedt near the Elbe, Godfred, king of the Danes, came with his fleet and all his horsemen to Sliesthorp, on the border of his kingdom and Saxony, and promised to meet him, but on his men’s advice came no nearer and dealt only through envoys. In mid-September Charlemagne went to Cologne and on to Aachen. More than thirty years after his first campaign, the Saxon war was over."
+    facts:
+      - [Saxons moved into Francia, "804, from beyond the Elbe and the Wihmodi district; ten thousand by Einhard’s count"]
+      - [Nordalbingia, "Given to the Abodrites"]
+    markers:
+      - kind: event
+        side: fr
+        name: Hollenstedt
+        date: "804"
+        text: Charlemagne’s camp near the Elbe.
+        lonlat: [9.71, 53.36]
+        lp: l
+      - kind: event
+        side: none
+        name: Sliesthorp
+        date: "804"
+        text: Godfred, king of the Danes, came here with his fleet and horsemen but would not meet Charlemagne.
+        lonlat: [9.57, 54.49]
+    arrows:
+      - side: fr
+        label: Charlemagne
+        via: [[6.08, 50.78], [6.48, 50.8], [6.96, 50.94], [7.04, 51.05], [7.11, 51.17], [7.29, 51.29], [7.49, 51.42], [7.69, 51.54], [7.91, 51.55], [8.11, 51.57], [8.34, 51.61], [8.51, 51.64], [8.75, 51.72], [8.82, 51.78], [8.88, 51.94], [8.75, 52.09], [8.81, 52.2], [8.92, 52.29], [8.97, 52.38], [9.07, 52.52], [9.21, 52.64], [9.38, 52.79], [9.23, 52.92], [9.4, 53.11], [9.71, 53.28], [9.71, 53.36]]
+    areas:
+      - style: gained
+        side: abo
+        label: Nordalbingia, given to the Abodrites (approximate)
+        atoms: [DE-SH~holstein, DE-HH]
+outcome:
+  title: Saxony joined to the Frankish realm
+  body:
+    - "No peace treaty ended the war. The Saxons submitted again and again, and after the last risings Charlemagne moved those beyond the Elbe and in Wihmodi into Francia in 804 and gave Nordalbingia to the Abodrites, from whom the Franks took it back a few years later. Einhard, who says the war lasted thirty-three years and that no war of the Franks was carried on with such persistence and bitterness, writes that it ended when the Saxons accepted the king’s terms: to give up their heathen rites, take the Christian faith and unite with the Franks to form one people."
+    - "The Saxons lost their independence and their old religion. Their land between the Rhine and the Elbe, Westphalia, Engria and Eastphalia, was divided into counties under Frankish counts, the Frisians east of the Lauwers, who had joined the rising of 784, were subdued with them, and bishoprics were founded at Paderborn, Münster, Bremen, Minden, Verden and Osnabrück. A capitulary for Saxony, traditionally dated to 782, punished with death a Saxon who refused baptism and wished to stay a pagan. The cost of the war is counted only in Saxon lives and homes, and only by the Franks: 4,500 beheaded at Verden and 4,000 killed at Bornhöved, by the annals’ figures, and ten thousand moved from the Elbe in 804, by Einhard’s."
+  facts:
+    - [Result, "Frankish victory; the Saxons conquered and made Christian"]
+    - [Saxons lost, "Their independence: Westphalia, Engria and Eastphalia between the Rhine and the Elbe, and Nordalbingia, given to the Abodrites in 804"]
+    - [Killed, "Unknown in all; 4,500 Saxons beheaded at Verden (782) and 4,000 killed at Bornhöved (798), by the annals’ figures"]
+    - [Deported, "Ten thousand Saxons with their families in 804 (Einhard)"]
+    - [Treaty, "None; the Saxons submitted again and again, the last time in 804"]
+  taken_from: sax
