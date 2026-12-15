@@ -12,7 +12,7 @@ declare global {
 // A small made-up release with the mask the pipeline computes for it
 // (pipeline/tests/test_terrain_tiles.py).
 const file = (path: string) => new URL(`../../shared/gl-case/${path}`, import.meta.url);
-const EXPECTED = JSON.parse(readFileSync(file('expected.json')).toString()) as { land: string[]; classes: string[] };
+const EXPECTED = JSON.parse(readFileSync(file('expected.json')).toString()) as { land: string[]; classes: string[]; low: string[] };
 const TILE = 10;
 
 // Software rendering takes up to seconds per frame with every layer on, so the map
@@ -272,6 +272,23 @@ test('the landscape shows ground, sea and ice of the date', async ({ page }) => 
   // Without the ice layer, what would be there without ice.
   const bare = await at(glacier, 'biome');
   expect(Math.min(bare.red, bare.green, bare.blue)).toBeLessThan(100);
+});
+
+test('a lake of the date covers the land below its level, and only then', async ({ page }) => {
+  // Land in the corner that has a lake at 21 ka (write_case in test_terrain_tiles.py), away from the edges of its cells.
+  const cells = [29, 30, 31, 32, 33, 34].flatMap((row) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((column) => ({ row, column })))
+    .filter(({ row, column }) => [-1, 0, 1].every((i) => [-1, 0, 1].every((j) =>
+      EXPECTED.land[row + i]![column + j] === '1' && EXPECTED.classes[row + i]![column + j] === '1')));
+  const blue = async ({ row, column }: { row: number; column: number }, year: number) => {
+    const [lat, lon] = [90 - (row + 0.5) * 4.5, (column + 0.5) * 4.5 - 180];
+    await open(page, `&t=${year}&lat=${lat}&lon=${lon}&h=3000000&mode=flat&layers=biome`);
+    const spot = project(await page.evaluate(() => [...window.atlasMaps][0]!.view), { lat, lon })!;
+    const colour = await colourAt(page, Math.round(spot.x), Math.round(spot.y));
+    return colour[2]! > colour[0]! + 30;
+  };
+  const wet = cells.find(({ row, column }) => EXPECTED.low[row]![column] === '1')!;
+  expect(await blue(wet, -19999)).toBe(true);
+  expect(await blue(wet, 1950)).toBe(false);
 });
 
 test('sea ice covers the sea of the date and stops at its coast', async ({ page }) => {

@@ -104,8 +104,16 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
-- The climate model misses the green Sahara of the early Holocene. Say so wherever its vegetation shows, and do not correct it by hand.
+- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. Do not correct the model by hand anywhere else.
 - HYDE 3.3 (farmland over time) is not imported: its server answers programs with a bot check. Do not work around that. A person can download it in a browser.
+
+### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
+
+- NOAA states no licence for the first two, so they block publishing until someone answers (`docs/permission-requests.md`). `GREEN_SAHARA = False` in `atlas.derivations.landscape` makes a landscape without all three.
+- `sah_6k.txt` has decimal commas. Its readme calls the shares of sea, lake and wetland percentages, but they run from 0 to 1. Only the plant cover is in percent, and it leaves out lakes and wetlands, so it is 0 where a cell is all lake.
+- The lake database is a text table followed by its references. Read it with `split("\n")`: some sample names hold a byte that `splitlines` takes for the end of a line. It has 1,436 samples, not the 1,688 its description gives. Swamps can live on old groundwater, so only lakes (`L`) count for the timing.
+- The BIOME 6000 file ends its lines with a lone carriage return.
+- Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account.
 
 ### glomap-2021
 

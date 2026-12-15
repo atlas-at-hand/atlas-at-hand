@@ -27,6 +27,7 @@ from atlas.terrain_tiles import Grid, base_paths, window, write_set
 CASE = REPO / "shared" / "gl-case"
 TILE, BORDER = 10, 3
 SHAPE = (40, 80)
+LAKE_LEVEL = 600
 
 
 def read_image(path: Path) -> tuple[np.ndarray, np.ndarray]:
@@ -64,8 +65,11 @@ def write_case(out: Path) -> None:
     ground = np.where(west[..., None], (40, 80, 30), (150, 120, 80)).astype(np.uint8)
     picture = with_dry(ground, np.broadcast_to(np.arange(80) >= 60, SHAPE))
     write_picture(out, picture, tile=TILE, border=BORDER, levels=2, overviews=(4, 2), quality=None)
-    for age, red in ((21, 60), (0, 0)):
-        (out / f"model/{age}ka/change.webp").write_bytes(change_image(np.full((10, 20, 3), (red, 0, 0))))
+    # A lake up to 600 m in the south-west at 21 ka.
+    level = np.zeros((10, 20))
+    level[7:9, :3] = LAKE_LEVEL
+    for age, red, lake in ((21, 60, level), (0, 0, None)):
+        (out / f"model/{age}ka/change.webp").write_bytes(change_image(np.full((10, 20, 3), (red, 0, 0)), lake))
 
     def product(name: str, layer: str, variant: str, grid: str, **fields) -> Product:
         return Product(
@@ -107,6 +111,7 @@ def write_case(out: Path) -> None:
     (out / "expected.json").write_text(json.dumps({
         "land": ["".join("?" if not s else str(int(v)) for v, s in zip(*row)) for row in zip(land, sure)],
         "classes": ["".join(map(str, row)) for row in fine],
+        "low": ["".join(str(int(v)) for v in row) for row in z < LAKE_LEVEL],
     }, indent=1) + "\n")
 
 
@@ -125,8 +130,8 @@ def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypa
     for name in sorted(names):
         if name.endswith(".webp"):
             # Encoders may pack the same numbers into different bytes.
-            for a, b in zip(read_image(made / name), read_image(CASE / name)):
-                np.testing.assert_array_equal(a, b)
+            a, b = (np.asarray(Image.open(root / name).convert("RGBA")) for root in (made, CASE))
+            np.testing.assert_array_equal(a, b)
         else:
             a, b = (json.loads((root / name).read_text()) for root in (made, CASE))
             for document in (a, b):

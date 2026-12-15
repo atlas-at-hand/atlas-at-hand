@@ -273,6 +273,9 @@ const vec3 SHALLOW = vec3(0.16, 0.36, 0.46);
 const vec3 DEEP = vec3(0.035, 0.09, 0.2);
 const vec3 ICE = vec3(0.93, 0.955, 0.975);
 
+// Metres per step of a lake's level in the opacity of the change (atlas.derivations.green_sahara).
+const float LEVEL_STEP = 2.5;
+
 float edge(float value, float middle) { return clamp((value - middle) / max(fwidth(value), 1e-3) + 0.5, 0.0, 1.0); }
 
 void main() {
@@ -286,7 +289,11 @@ void main() {
   vec4 picture = satellite(p.uv, p.dx, p.dy);
   vec3 seen = picture.rgb;
   land = max(land, dryAt(picture));
-  vec3 since = textureGrad(change, p.uv, p.dx, p.dy).rgb - 128.0 / 255.0;
+  vec4 stored = textureGrad(change, p.uv, p.dx, p.dy);
+  vec3 since = stored.rgb - 128.0 / 255.0;
+  // A lake of the date covers the ground below its level.
+  float level = (1.0 - stored.a) * 255.0 * LEVEL_STEP;
+  float lake = level > 1.0 ? landAt(level - z) : 0.0;
   // Where the ice of the date still lies today, the picture shows it as it is. Lakes have no vegetation to change.
   float water = smoothstep(0.03, 0.12, seen.b - seen.r);
   vec3 ground = clamp(seen + since * (1.0 - now * still) * (1.0 - water), 0.0, 1.0);
@@ -296,6 +303,7 @@ void main() {
   // Ice shelves count as sea in some terrain, but the picture shows them white.
   float white = smoothstep(0.45, 0.65, min(seen.r, min(seen.g, seen.b)));
   vec3 surface = mix(sea, ground, max(land, now * still * white));
+  surface = mix(surface, mix(SHALLOW, DEEP, sqrt(clamp((level - z) / 600.0, 0.0, 1.0))) * mix(1.0, light, 0.3), lake);
   colour = vec4(mix(surface, ICE * mix(1.0, light, 0.7), now * (1.0 - still)), p.cover);
 }`;
 
