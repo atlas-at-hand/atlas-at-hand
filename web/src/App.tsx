@@ -15,8 +15,10 @@ import {
 import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, useRegionScene, useTimeline } from './data/vectors';
-import { loadStep, useFile, useMoment, useStory } from './data/wars';
-import { fitBox, type View } from './gl/view';
+import { useFile } from './data/files';
+import { loadStep, useMoment, useStory } from './data/wars';
+import { fitBox, focal, limitCamera, type View } from './gl/view';
+import { type NameFile, zoomOf } from './names/names';
 import { type Peoples } from './regions/peoples';
 import { endOf, shows, type Timeline, yearOf } from './regions/timeline';
 import { eraLabels, type MessageKey, locale, t } from './i18n';
@@ -34,6 +36,7 @@ import {
   variantOf,
   VIEW_MODES,
 } from './state/mapState';
+import { type FoundPlace, placesOf } from './search/places';
 import { openedWithoutPlace, store, useMapState } from './state/store';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
@@ -45,6 +48,8 @@ import type { WarEntry } from './wars/wars';
 
 // Height for the camera after a coordinate search, in metres.
 const SEARCH_HEIGHT = 1_500_000;
+/** The furthest out the map goes for an ocean and for any other place, in World at War's zoom (names/names.ts). */
+const [OCEAN_ZOOM, PLACE_ZOOM] = [0.3, 0.6];
 
 function useActive(catalogue: Catalogue | null, state: MapState, year: number | null): ActiveLayer[] | null {
   const { layers, reconstruction, variants } = state;
@@ -107,9 +112,11 @@ export function App() {
   const story = state.layers.includes('wars') && warSet ? state.story : null;
   const wars = useFile<WarEntry[]>(index && (searching || state.layers.includes('wars')) ? dataUrl(state.release, index.wars) : null, failed);
   const steps = useFile<StepLine[][]>(index && searching ? dataUrl(state.release, index.steps) : null, failed);
+  const nameFile = useFile<NameFile>(index && searching ? dataUrl(state.release, index.names) : null, failed);
   const found = useMemo(
-    () => (index && wars && steps ? { countries: index.countries, commanders: index.commanders, wars, steps } : null),
-    [index, wars, steps],
+    () => (index && wars && steps && nameFile
+      ? { countries: index.countries, commanders: index.commanders, places: placesOf(nameFile), wars, steps } : null),
+    [index, wars, steps, nameFile],
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
@@ -140,6 +147,16 @@ export function App() {
       fitBox(view.viewport, view.projection, { lon, lat }, width, height, covered);
     if (!link.fly(fit)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
   }, [link]);
+  /** Show a place that the search found, at the date on the map. */
+  const showPlace = ({ kind, at: [lon, lat], zoom }: FoundPlace) => {
+    // A little closer than where its name comes. The names of oceans show from any distance.
+    const perPixel = zoomOf(zoom === 0 ? OCEAN_ZOOM : Math.max(PLACE_ZOOM, zoom * 1.2));
+    const to = ({ viewport }: Pick<View, 'viewport'>) => limitCamera({ lon, lat, height: perPixel * focal(viewport) });
+    if (!link.fly(to)) store.setCamera(to({ viewport: { width: 800, height: 600 } }));
+    // A town gets a pin, and the panel says whose it was. A region or a sea shows its name.
+    store.setInspect(kind === 'capital' ? { lon, lat } : null);
+    if (kind !== 'capital' && !state.layers.includes('names')) store.toggleLayer('names');
+  };
   const opening = useRef(0);
   const openStory = useCallback(async (next: Story) => {
     if (!index) return;
@@ -237,6 +254,8 @@ export function App() {
         <Search
           index={found}
           names={warSet !== undefined}
+          polities={index?.polities ?? []}
+          onFound={showPlace}
           onWanted={() => setSearching(true)}
           onOpen={openStory}
           onPlace={(place) => store.setCamera({ ...place, height: SEARCH_HEIGHT })}

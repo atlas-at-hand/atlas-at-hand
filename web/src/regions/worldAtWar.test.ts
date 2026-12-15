@@ -11,6 +11,7 @@ import { type NameFile, Names } from '../names/names';
 import { type People, Peoples } from './peoples';
 import { type ChangeFile, endOf, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import type { RegionFile } from './topology';
+import { OTHER_PLACE_NAMES, placesOf } from '../search/places';
 import { AREA_LOOKS, INKS, MARKERS } from '../wars/looks';
 import { commanderStops, countryStops, type StepLine, type Stop } from '../wars/stories';
 import type { Commander, War, WarEntry } from '../wars/wars';
@@ -115,6 +116,11 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
         names(map.peoples.map(({ p, r }: any) => ({ name: p.name, shape: r.rings }))))
         && equal(moves.map(({ people, path }) => [people.name, path]), map.moves.map(({ p, m }: any) => [p.name, m.path]));
     })).toEqual([]);
+  });
+
+  it('knows other names only of places that are there', () => {
+    const there = new Set(placesOf(read<NameFile>(release, index.names)).map(({ name }) => name));
+    expect(Object.keys(OTHER_PLACE_NAMES).filter((name) => !there.has(name))).toEqual([]);
   });
 
   it('tells the story of every country and commander in the same order', async () => {
