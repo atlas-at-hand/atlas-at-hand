@@ -237,6 +237,27 @@ void main() {
   colour = kind == GROUNDED ? vec4(groundedIce * light, 0.92 * p.cover) : vec4(floatingIce, 0.86 * p.cover);
 }`;
 
+/**
+ * Sea ice where the share of it is above the one that counts (atlas.derivations.sea_ice),
+ * on what lies below the sea at the date. Without terrain the source's own sea decides.
+ */
+export const SEA_ICE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${CLASSES}
+uniform sampler2D ice;
+uniform bool onTerrain;
+uniform vec3 ink;
+out vec4 colour;
+// Blends over one pixel where the value crosses zero.
+float above(float value) { return clamp(value / max(length(vec2(dFdx(value), dFdy(value))), 1e-3) + 0.5, 0.0, 1.0); }
+void main() {
+  Place p = place();
+  float share = above(textureGrad(ice, p.uv, p.dx, p.dy).r);
+  float depth = onTerrain ? -elevation(p.uv, p.dx, p.dy) : 0.0;
+  float sea = onTerrain ? above(depth) : cellOf(ice, p.uv).g;
+  float cover = p.cover * share * sea;
+  if (cover == 0.0) discard;
+  colour = vec4(ink, 0.88 * cover);
+}`;
+
 export const THICKNESS_FRAGMENT = `${HEADER}${PLACE}${CLASSES}
 uniform sampler2D ice;
 uniform sampler2D ramp;

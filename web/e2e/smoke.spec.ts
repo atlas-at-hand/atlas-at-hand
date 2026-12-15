@@ -197,17 +197,12 @@ test('compare shows two synchronized views with their own dates', async ({ page 
   expect(errors).toEqual([]);
 });
 
-test('sea-level observations show with the coastline layer and in the inspector', async ({ page }) => {
+test('the inspector lists sea-level observations near its point, with the coastline layer', async ({ page }) => {
   const errors = watchForErrors(page);
   await page.goto('/?t=-19999&layers=coastline&mode=flat&p=0,0');
-
-  const status = page.getByTestId('observation-status');
-  await expect(status).toContainText('1 within 500 years of the selected date');
-  await expect(status).toContainText('the median misfit at 1 index points is 2 m, and 100% fall inside');
   await expect(page.getByTestId('reading-observations')).toContainText('observed -120.0 m (-123.0 m to -117.0 m), model -118 m');
 
   await page.getByLabel('Coastlines and sea level').uncheck();
-  await expect(page.getByTestId('observation-status')).toHaveCount(0);
   await expect(page.getByTestId('reading-observations')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

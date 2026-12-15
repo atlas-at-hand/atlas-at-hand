@@ -86,6 +86,17 @@ CHUNKS = {
 }
 LABELS = {
     "water": [{"periods": [["1850-00-00", None]]}, {"periods": [[None, "1850-00-00"]]}],
+    # A change of Red's capital in 1500, and a seat that Blue shares with it from then on.
+    "capitals": [{"name": "Rustburg", "ll": [0, 12], "owner": 0}, {"name": "Crimson", "ll": [-5, 30], "owner": 0},
+                 {"name": "Crimson", "ll": [-5, 30], "owner": 1, "role": "Summer seat"}, {"name": "Azure", "ll": [25, 30], "owner": 1}],
+    "capitalTimeline": [{"key": "-9520-00-00", "added": [0], "removed": []}, {"key": "0014-08-19", "added": [3], "removed": []},
+                        {"key": "1500-00-00", "added": [1, 2], "removed": [0]}],
+    "labels": [
+        {"t": "Middle Sea", "ll": [0, -10], "cls": "lbl-sea", "minZoom": 0.1, "from": None, "until": None, "anchor": "middle"},
+        {"t": "High Pass", "ll": [60, 30], "cls": "lbl-reg lbl-dim lbl-small", "sym": "pass", "minZoom": 3, "from": "1000-00-00", "until": "1800-00-00", "anchor": "middle"},
+        # Where the Battle of the River was.
+        {"t": "Midway", "ll": [10, 30], "cls": "lbl-reg", "minZoom": 0.1, "from": "1648-00-00", "until": "1649-00-00", "anchor": "end"},
+    ],
     "marshes": [{"kind": "marsh", "from": None, "until": "1800-00-00", "rings": [[[35, 10], [45, 10], [45, 18], [35, 18], [35, 10]]]}],
 }
 PEOPLES = {"peoples": [

@@ -60,4 +60,4 @@ Interpolation is allowed only for continuous fields whose method document permit
 
 Where reconstructions disagree, the inspector lists each one with its source (`web/src/views/Inspector.tsx`, using `alternatives` in `web/src/data/catalogue.ts`). The atlas does not average them unless a documented method produces a derived estimate, which then shows up as its own record.
 
-Observation points are coloured by how the reconstruction shown in the coastline layer compares with them (`web/src/data/observations.ts`), and the map shows only records within `OBSERVATION_WINDOW_YEARS` of the selected date.
+Sea-level observations are not drawn on the map, since the user found their dots annoying. With the coastline layer on, the inspector lists those near its point and within `OBSERVATION_WINDOW_YEARS` of the date, each beside the model's value (`web/src/data/observations.ts`).

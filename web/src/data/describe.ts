@@ -12,7 +12,9 @@ export function shownDate({ snapshot }: ActiveLayer): string {
 }
 
 export function sourceDate({ product, snapshot }: ActiveLayer): string {
-  return t(product.epoch_assumed ? 'epochAssumed' : 'epochStated', {
+  // Only ages counted back from a present need to say which one.
+  const key = snapshot.original_unit === 'CE' ? 'epochNone' : product.epoch_assumed ? 'epochAssumed' : 'epochStated';
+  return t(key, {
     date: snapshot.original_date,
     unit: snapshot.original_unit,
     epoch: product.epoch,
@@ -72,8 +74,4 @@ export function describeAnomaly({ value, base }: Reading): string | null {
 export function formatSeaLevel(metres: number, digits = 1): string {
   const format = numberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
   return `${format.format(metres + 0)} m`;
-}
-
-export function formatShare(share: number | null): string {
-  return share === null ? t('notAvailable') : numberFormat(locale, { style: 'percent' }).format(share);
 }

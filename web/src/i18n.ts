@@ -2,7 +2,7 @@
 // language means adding a catalogue, not editing components.
 
 import type { EvidenceClass } from './data/catalogue';
-import type { Agreement, ObservationType } from './data/observations';
+import type { ObservationType } from './data/observations';
 import type { LayerId, Variant, ViewMode } from './state/mapState';
 import type { AreaStyle, MarkerKind } from './wars/looks';
 
@@ -26,6 +26,7 @@ const en = {
   shown: 'Shown',
   originalDate: 'Source date',
   epochAssumed: '{date} {unit}, counting present as {epoch} (assumed)',
+  epochNone: '{date} {unit}',
   epochStated: '{date} {unit}, counting present as {epoch}',
   evidence: 'Evidence',
   method: 'Method',
@@ -61,6 +62,10 @@ const en = {
   treatyLines: 'Limit named in a colonial treaty (dashed, in the colours of the two sides)',
   holdersTitle: 'Polities holding land',
   heldBy: 'Held by {name}',
+  namesLegend: 'A ring marks a capital. Click it to see whose it is. More names show closer in.',
+  capital: 'Capital',
+  capitalOf: '{place} · {role} of {state}',
+  capitalsTitle: 'Capitals',
   heldByNone: 'No polity in the source. That does not mean nobody lived here.',
   heldNoArea: 'No land area in the source here',
   peopleNone: 'No people shown here in the source. That does not mean nobody lived here.',
@@ -113,21 +118,11 @@ const en = {
   'marker.toll': 'Toll station',
   'marker.air': 'Air attack',
   'marker.capital': 'Capital',
-  obsTitle: 'Sea-level observations',
-  obsShown: '{count} within {years} years of the selected date',
-  obsSummaryIndex: 'Against {reconstruction}, the median misfit at {count} index points is {median}, and {within} fall inside the observed range.',
-  obsSummaryLimiting: 'The model agrees with {share} of {count} limiting points.',
-  obsSummaryNearIce: '{count} records lie next to model ice and are not compared.',
   obsLine: '{type}, {age}: observed {observed} ({low} to {high}), model {model}',
   obsAge: '{age} ± {uncertainty} years BP',
   obsAgeAssumed: '{age} ± {uncertainty} years BP ({method}, counting present as {epoch}, assumed)',
   obsMethodUnknown: 'dating method unknown',
   obsNearby: 'Sea-level observations within {km} km',
-  'agreement.within': 'Model inside the observed range',
-  'agreement.too_high': 'Model sea level too high',
-  'agreement.too_low': 'Model sea level too low',
-  'agreement.near_ice': 'Next to model ice, not compared',
-  'agreement.no_model': 'No model value',
   'obsType.index': 'Index point',
   'obsType.marine_limiting': 'Marine limiting point',
   'obsType.terrestrial_limiting': 'Terrestrial limiting point',
@@ -139,6 +134,7 @@ const en = {
   'mode.flat': 'Flat map',
   'mode.text': 'Text',
   'layer.terrain': 'Terrain and seafloor',
+  'layer.sea_ice': 'Sea ice',
   'layer.coastline': 'Coastlines and sea level',
   'layer.ice': 'Ice and glaciers',
   'layer.inland_water': 'Rivers and inland water',
@@ -147,6 +143,7 @@ const en = {
   'layer.states': 'States and borders',
   'layer.peoples': 'Peoples and migrations',
   'layer.wars': 'Wars',
+  'layer.names': 'Names and capitals',
   'evidence.observation': 'Observation',
   'evidence.reconstruction': 'Published reconstruction',
   'evidence.derived_estimate': 'Atlas-derived estimate',
@@ -156,7 +153,6 @@ const en = {
     | `mode.${ViewMode}`
     | `evidence.${EvidenceClass}`
     | `variant.${Variant}`
-    | `agreement.${Agreement}`
     | `area.${AreaStyle}`
     | `marker.${MarkerKind}`
     | `obsType.${ObservationType}`,

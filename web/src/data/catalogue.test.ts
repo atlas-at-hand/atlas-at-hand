@@ -115,6 +115,11 @@ describe('gridLayers', () => {
   });
   const active = (...products: Product[]) => products.map((p) => ({ layer: p.layer, product: p, snapshot: p.snapshots[0]! }));
 
+  it('gives the renderer the sea ice with its colour', () => {
+    const seaIce = grid(product('s', 'sea_ice', [0]), { legend: [{ label: 'Sea ice all year', colour: '#ddeeff' }] });
+    expect(gridLayers('dev', active(seaIce))).toEqual([{ kind: 'seaIce', grid: '/data/dev/s.webp', colour: '#ddeeff' }]);
+  });
+
   it('describes each layer for the renderer, with full URLs', () => {
     expect(gridLayers('dev', active(terrain, coast, ice))).toEqual([
       { kind: 'relief', grid: '/data/dev/t.webp', terrain: '/data/dev/terrain/a.json', ramp: terrain.ramp },

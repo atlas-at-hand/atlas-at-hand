@@ -1,0 +1,44 @@
+id: sea-ice-index-4
+name: Sea Ice Index, monthly sea-ice extent
+version: >-
+  Version 4 (G02135). Monthly extent GeoTIFFs for September in the north and
+  February in the south, 1981 to 2010.
+reviewed_on: 2026-12-15
+url: https://nsidc.org/data/g02135/versions/4
+doi: 10.7265/a98x-0f50
+citation: >-
+  Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. and
+  Stafford, T. (2025). Sea Ice Index (G02135, Version 4). Boulder, Colorado
+  USA. National Snow and Ice Data Center. doi:10.7265/a98x-0f50. Monthly
+  extent, September (north) and February (south), 1981 to 2010.
+licence: >-
+  United States government work. The data.gov record gives
+  https://www.usa.gov/government-works as the licence. NSIDC's own pages name
+  no licence, say that most of its data are government-funded and in the public
+  domain, and ask for a citation.
+licence_url: https://www.usa.gov/government-works
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  North from 30.98 N and south from 39.23 S, each on a square polar grid that
+  does not reach those latitudes on every side.
+temporal_coverage: November 1978 to the present. The atlas uses 1981 to 2010.
+time_slices: One file per month and hemisphere.
+bp_epoch: not_applicable
+grid_spacing: 25 km
+cell_registration: corner
+horizontal_crs: >-
+  NSIDC Sea Ice Polar Stereographic, EPSG:3411 (north) and EPSG:3412 (south),
+  on the Hughes 1980 ellipsoid.
+vertical_reference:
+  unknown: Not applicable. The data give no heights.
+method: >-
+  Sea-ice concentration from passive microwave satellites with the NASA Team
+  algorithm. A cell counts as ice where the month's mean concentration is at
+  least 15 percent. The area around the pole that the satellites do not see
+  counts as ice.
+uncertainty: >-
+  No figure per cell. The guide says that concentrations below 15 percent are
+  too uncertain to use, that thin and melting ice is underestimated, and that
+  false ice can appear along coasts.

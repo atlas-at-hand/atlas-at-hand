@@ -2,7 +2,8 @@
 // behind it starts when something first needs them.
 
 import type { Mesh } from './mesh';
-import type { Question, RegionInfo, Reply, Request } from './worker';
+import type { RoomQuestion } from './rooms';
+import type { Question, RegionInfo, Reply, Request, Rooms } from './worker';
 
 export class Regions {
   private worker: Worker | null = null;
@@ -35,6 +36,11 @@ export class Regions {
   /** The number of the area at a place, or -1. */
   atomAt(lat: number, lon: number): Promise<number> {
     return this.ask({ kind: 'atom', lat, lon });
+  }
+
+  /** Where names of states and peoples fit in a view. */
+  rooms(question: RoomQuestion): Promise<Rooms> {
+    return this.ask({ kind: 'rooms', ...question });
   }
 
   private ask<Answer>(question: Question): Promise<Answer> {

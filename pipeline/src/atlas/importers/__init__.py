@@ -3,7 +3,7 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
-from atlas.importers import gapslip, gebco, glac1d, ice6g_c, ice6g_c_1deg, world_at_war
+from atlas.importers import gapslip, gebco, glac1d, glomap, ice6g_c, ice6g_c_1deg, sea_ice_index, world_at_war
 
 DOWNLOADS = {
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
@@ -11,6 +11,8 @@ DOWNLOADS = {
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
+    glomap.SOURCE_ID: glomap.DOWNLOADS,
+    sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

@@ -10,18 +10,10 @@ import {
   reconstructions,
   useCatalogue,
 } from './data/catalogue';
-import { formatMetres, formatShare, shownDate, sourceDate } from './data/describe';
-import {
-  AGREEMENT_COLOURS,
-  agreement,
-  type Agreement,
-  current,
-  type Observation,
-  OBSERVATION_WINDOW_YEARS,
-  useObservations,
-} from './data/observations';
-import type { ObservationSet, VectorSet } from './data/catalogue';
-import { activeVectors, type Moment, usePeoples, useRegionScene, useTimeline } from './data/vectors';
+import { shownDate, sourceDate } from './data/describe';
+import { useObservations } from './data/observations';
+import type { VectorSet } from './data/catalogue';
+import { activeVectors, type Moment, useNames, useNameScene, usePeoples, useRegionScene, useTimeline } from './data/vectors';
 import { loadWar, useMoment, useWar, useWarList } from './data/wars';
 import { fitBox, type View } from './gl/view';
 import { type Peoples } from './regions/peoples';
@@ -66,20 +58,6 @@ function comparedReconstruction(catalogue: Catalogue | null, state: MapState, ac
   );
 }
 
-function usePoints(observations: Observation[], year: number | null, reconstructionId: string | null) {
-  return useMemo(
-    () =>
-      year === null || reconstructionId === null
-        ? []
-        : current(observations, year).map((o) => ({
-            lat: o.lat,
-            lon: o.lon,
-            colour: AGREEMENT_COLOURS[agreement(o, reconstructionId)],
-          })),
-    [observations, year, reconstructionId],
-  );
-}
-
 export function App() {
   const state = useMapState();
   const { catalogue, status } = useCatalogue(state.release);
@@ -88,20 +66,19 @@ export function App() {
   const layers = useMemo(() => gridLayers(state.release, active), [state.release, active]);
   const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? []), [state.release, compareActive]);
   const [link] = useState(() => new CameraLink());
-  const observationSet = state.layers.includes('coastline')
+  // The inspector lists those near its point, so they load when there is one.
+  const observationSet = state.inspect && state.layers.includes('coastline')
     ? catalogue?.observations?.find((o) => o.layer === 'coastline')
     : undefined;
   const observations = useObservations(state.release, observationSet);
   const reconstructionId = comparedReconstruction(catalogue, state, active);
-  // Their dots would look like markers of a war.
-  const points = usePoints(observations, state.war ? null : state.year, reconstructionId);
-  const comparePoints = usePoints(observations, state.war ? null : state.compareYear, reconstructionId);
   const vectors = useMemo(() => activeVectors(catalogue, state.layers), [catalogue, state.layers]);
   const [vectorError, setVectorError] = useState<string | null>(null);
   const failed = useCallback((error: unknown) => setVectorError(error instanceof Error ? error.message : String(error)), []);
   useEffect(() => setVectorError(null), [vectors, state.year, state.compareYear]);
   const timeline = useTimeline(state.release, vectors, [state.year, state.compareYear], failed);
   const peoples = usePeoples(state.release, vectors, timeline, failed);
+  const names = useNames(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself.
   const coasts = !state.layers.includes('coastline');
   const warring = state.layers.includes('wars') && vectors.some((set) => set.layer === 'wars') ? state.war : null;
@@ -114,6 +91,8 @@ export function App() {
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
   const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, failed);
   const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, failed);
+  const mapNames = useNameScene(timeline, names, regions.scene, regions.moment);
+  const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
   useEffect(() => {
@@ -147,12 +126,12 @@ export function App() {
         camera={state.camera}
         layers={second ? compareLayers : layers}
         regions={scene}
+        names={second ? compareNames : mapNames}
         waiting={status === 'loading' || ((loading || (warring !== null && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
         onPick={store.setInspect}
-        points={second ? comparePoints : points}
         credits={[...credits]}
         story={!second && war && step ? { war, step, marker, onMarker: setMarker } : null}
         label={label}
@@ -207,13 +186,6 @@ export function App() {
               {vectors.filter((set) => set.layer === layer).map((set) => (
                 <VectorStatus key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} />
               ))}
-              {layer === 'coastline' && observationSet && !state.war && (
-                <ObservationStatus
-                  set={observationSet}
-                  shown={points.length}
-                  reconstructionId={reconstructionId}
-                />
-              )}
             </div>
           ))}
         </fieldset>
@@ -244,12 +216,14 @@ export function App() {
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}
           peoples={peoples}
+          names={names}
+          polities={timeline?.index.polities ?? []}
           peoplesFrom={vectors.find((set) => set.layer === 'peoples')?.first_year ?? null}
         />
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} />
+          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} names={names} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}
@@ -289,6 +263,7 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
             )}
           </p>
           {set.layer === 'peoples' && <p>{t('peoplesLegend')}</p>}
+          {set.layer === 'names' && <p>{t('namesLegend')}</p>}
           {moving.length > 0 && <p>{t('movesLegend', { names: moving.join(', ') })}</p>}
           <ul className="legend">
             {set.legend.map(({ label, colour }) => (
@@ -300,53 +275,6 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
           </ul>
           {treaties && <p>{t('treatyLines')}</p>}
         </>
-      )}
-      {!set.publishable && <p className="notice">{t('internalOnly')}</p>}
-    </div>
-  );
-}
-
-const AGREEMENTS: Agreement[] = ['within', 'too_high', 'too_low', 'near_ice', 'no_model'];
-
-/** Observation points: how many are shown, their legend, and the fit of the shown reconstruction. */
-function ObservationStatus({
-  set,
-  shown,
-  reconstructionId,
-}: {
-  set: ObservationSet;
-  shown: number;
-  reconstructionId: string | null;
-}) {
-  const summary = set.summaries.find((s) => s.reconstruction_id === reconstructionId);
-  return (
-    <div className="layer-status" data-testid="observation-status">
-      <p>
-        <strong>{set.title}</strong> ({t('evidence.observation')})
-        <br />
-        {t('obsShown', { count: shown, years: OBSERVATION_WINDOW_YEARS })}
-      </p>
-      <ul className="legend">
-        {AGREEMENTS.map((key) => (
-          <li key={key}>
-            <span className="swatch dot" style={{ background: AGREEMENT_COLOURS[key] }} />
-            {t(`agreement.${key}`)}
-          </li>
-        ))}
-      </ul>
-      {summary && (
-        <p className="meta">
-          {summary.median_abs_m !== null &&
-            t('obsSummaryIndex', {
-              reconstruction: summary.reconstruction,
-              count: summary.index_points,
-              median: formatMetres(summary.median_abs_m, false, 0.1),
-              within: formatShare(summary.within_band),
-            })}
-          {summary.limiting_consistent !== null &&
-            ` ${t('obsSummaryLimiting', { share: formatShare(summary.limiting_consistent), count: summary.limiting_points })}`}
-          {summary.near_ice > 0 && ` ${t('obsSummaryNearIce', { count: summary.near_ice })}`}
-        </p>
       )}
       {!set.publishable && <p className="notice">{t('internalOnly')}</p>}
     </div>

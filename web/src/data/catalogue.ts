@@ -13,7 +13,7 @@ export interface Snapshot {
   original_date: string;
   original_unit: string;
   // Paths are relative to the release directory.
-  /** Numbers for the renderer: height change or ice thickness, and surface classes. */
+  /** Numbers for the renderer: height change, ice thickness or share of sea ice, and surface classes. */
   grid: string;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
@@ -206,10 +206,10 @@ export function alternatives(catalogue: Catalogue, entry: ActiveLayer, year: num
     });
 }
 
-/** Reconstructions in the catalogue, in order of first appearance. */
+/** The reconstructions to choose between, in order of first appearance. Sea ice has one source whatever the choice. */
 export function reconstructions(catalogue: Catalogue | null): { id: string; name: string }[] {
   const seen = new Map<string, string>();
-  for (const p of catalogue?.products ?? []) if (!seen.has(p.reconstruction_id)) seen.set(p.reconstruction_id, p.reconstruction);
+  for (const p of catalogue?.products ?? []) if (p.layer !== 'sea_ice' && !seen.has(p.reconstruction_id)) seen.set(p.reconstruction_id, p.reconstruction);
   return [...seen].map(([id, name]) => ({ id, name }));
 }
 
@@ -232,6 +232,7 @@ export function gridLayers(release: string, active: readonly ActiveLayer[]): Gri
       const colour = product.legend[0]?.colour ?? '#000000';
       return [{ kind: 'coast', grid, terrain, colour, floatingIsSea: product.floating_is_sea ?? false }];
     }
+    if (layer === 'sea_ice') return [{ kind: 'seaIce', grid, colour: product.legend[0]?.colour ?? '#ffffff' }];
     if (layer !== 'ice') return [];
     if (product.values?.quantity === 'thickness') return [{ kind: 'thickness', grid, ramp: product.ramp ?? [] }];
     // The legend names the classes, so its colours are found by the classes' labels.

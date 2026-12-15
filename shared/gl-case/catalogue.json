@@ -1,6 +1,6 @@
 {
   "release": "gl-case",
-  "generated_at": "2026-12-15T10:21:16Z",
+  "generated_at": "2026-12-15T11:05:17Z",
   "products": [
     {
       "id": "model.bedrock",
@@ -312,6 +312,60 @@
       ]
     },
     {
+      "id": "model.sea-ice",
+      "layer": "sea_ice",
+      "variant": "default",
+      "reconstruction": "Test model",
+      "reconstruction_id": "model",
+      "source_id": "test",
+      "evidence_class": "derived_estimate",
+      "method": "Made up.",
+      "spatial_resolution_m": null,
+      "uncertainty": {
+        "state": "unknown",
+        "text": null
+      },
+      "epoch": 1950,
+      "epoch_assumed": true,
+      "attribution": "Made-up test data",
+      "citation": "None.",
+      "publishable": true,
+      "rectangle": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ],
+      "legend": [
+        {
+          "label": "Sea ice all year",
+          "colour": "#dfeaf2"
+        }
+      ],
+      "values": null,
+      "terrain": null,
+      "ramp": [],
+      "floating_is_sea": false,
+      "snapshots": [
+        {
+          "year": -19050,
+          "original_date": "21",
+          "original_unit": "ka BP",
+          "grid": "model/21ka/sea-ice.webp",
+          "values": null,
+          "classes": null
+        },
+        {
+          "year": 1950,
+          "original_date": "0",
+          "original_unit": "ka BP",
+          "grid": "model/0ka/sea-ice.webp",
+          "values": null,
+          "classes": null
+        }
+      ]
+    },
+    {
       "id": "model.terrain",
       "layer": "terrain",
       "variant": "surface",
@@ -408,6 +462,24 @@
   ],
   "observations": [],
   "vectors": [
+    {
+      "id": "made-up-world-names",
+      "layer": "names",
+      "title": "World at War",
+      "source_id": "made-up-world",
+      "evidence_class": "reconstruction",
+      "method": "World at War's names: states under the name they had at the date, peoples, regions, seas and passes, and the capitals it dates. The map puts a state's name where it fits best in the part on screen, and leaves out names that do not fit or would cover another. So a missing name says nothing about the place. A ring marks a capital, and only capitals whose name has room are shown. Names are in English, most in today's form.",
+      "uncertainty": {
+        "state": "unknown",
+        "text": null
+      },
+      "attribution": "Based on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, changed",
+      "citation": "Based on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war. Changed for this atlas.",
+      "publishable": true,
+      "first_year": -479,
+      "legend": [],
+      "index": "made-up-world/index.json"
+    },
     {
       "id": "made-up-world-peoples",
       "layer": "peoples",

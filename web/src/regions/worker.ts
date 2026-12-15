@@ -1,6 +1,7 @@
-// Makes the meshes off the main thread, and finds the area under a point.
+// Makes the meshes off the main thread, finds the area under a point, and the room for names.
 
 import { buildMesh, type Mesh, type ShapeNumbers, shapeNumbers } from './mesh';
+import { type Room, type RoomQuestion, roomsOf } from './rooms';
 import { atomAt, decode, type RegionFile, type Topology } from './topology';
 
 /** A lake's or river's rank and dated entry, which decide when it shows. */
@@ -17,7 +18,9 @@ export interface RegionInfo {
   marshes: number[];
 }
 
-export type Question = { kind: 'info' } | { kind: 'mesh'; level: number } | { kind: 'atom'; lat: number; lon: number };
+export type Question = { kind: 'info' } | { kind: 'mesh'; level: number } | { kind: 'atom'; lat: number; lon: number } | ({ kind: 'rooms' } & RoomQuestion);
+/** Of states, the one with the most on screen first. Of peoples, in the order asked. */
+export type Rooms = { states: Room[]; peoples: Room[] };
 export type Request = Question & { id: number; url: string };
 export type Reply = { id: number } & ({ answer: unknown } | { error: string });
 
@@ -31,7 +34,7 @@ async function load(url: string): Promise<Topology> {
 
 const water = (shapes: { r?: number; w?: number }[]): Water[] => shapes.map(({ r, w }) => ({ rank: r ?? 0, entry: w ?? null }));
 
-function answer(known: Topology, question: Question): RegionInfo | Mesh | number {
+function answer(known: Topology, question: Question): RegionInfo | Mesh | Rooms | number {
   switch (question.kind) {
     case 'info':
       return { numbers: shapeNumbers(known), lakes: water(known.lakes), rivers: water(known.rivers), marshes: known.marshes.map(({ w }) => w) };
@@ -39,6 +42,8 @@ function answer(known: Topology, question: Question): RegionInfo | Mesh | number
       return buildMesh(known, question.level);
     case 'atom':
       return atomAt(known, question.lat, question.lon);
+    case 'rooms':
+      return roomsOf(known, question);
   }
 }
 

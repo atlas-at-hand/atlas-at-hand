@@ -74,7 +74,7 @@ def write_cog(path: Path, classes: np.ndarray, transform: Affine, tags: dict[str
     with MemoryFile() as memory:
         with memory.open(**profile) as dataset:
             dataset.write(classes, 1)
-            dataset.update_tags(classes=CLASS_TAG, **tags)
+            dataset.update_tags(**{"classes": CLASS_TAG} | tags)
         with memory.open() as dataset:
             rio_copy(dataset, path, driver="COG", compress="deflate")
 

@@ -18,7 +18,7 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-Layer = Literal["terrain", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "wars"]
+Layer = Literal["terrain", "sea_ice", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "wars", "names"]
 
 # Variants per layer, default first. web/src/state/mapState.ts mirrors this.
 VARIANTS: dict[str, tuple[str, ...]] = {
@@ -34,7 +34,7 @@ class Snapshot(_Strict):
     original_unit: str
     # Paths relative to the release directory.
     # Numbers for the renderer as a lossless WebP (atlas.grids): the change in
-    # height since present or the ice thickness, and the surface class in blue.
+    # height since present, the ice thickness or the share of sea ice, and the surface class in blue.
     grid: str
     # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
     values: str | None = None

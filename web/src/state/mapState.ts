@@ -3,6 +3,7 @@
 
 export const LAYERS = [
   'terrain',
+  'sea_ice',
   'coastline',
   'ice',
   'inland_water',
@@ -11,6 +12,7 @@ export const LAYERS = [
   'states',
   'peoples',
   'wars',
+  'names',
 ] as const;
 export type LayerId = (typeof LAYERS)[number];
 
@@ -72,7 +74,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['terrain', 'coastline', 'ice', 'inland_water', 'states', 'peoples', 'wars'],
+  layers: ['terrain', 'sea_ice', 'coastline', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names'],
   mode: 'globe',
   release: 'dev',
   reconstruction: null,

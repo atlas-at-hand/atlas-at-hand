@@ -246,12 +246,27 @@ Left for step 6: World at War's `tools/compare.mjs` expects its project at the r
 - **The app has a Wars layer**, on by default. It lists the wars of the selected year (2,307 in all). A war opens with its first step. Each step moves the map to its view and shows its text, facts, markers, arrows, areas and fronts, and a legend in the war's own words. The outcome shows the land that changed hands. The 949 wars without steps show their summary and sources.
 - **A step shows the borders of its own day**, not the end of its year. World at War's dates are therefore stored with month and day: 1648.1024 is 24 October 1648. A test compares borders, water, peoples and the sides' names in all 6,482 steps with World at War's own code, and finds no difference.
 - **Looks:** a test checks that every ink, marker kind and area style in World at War's lists has a look in the atlas.
-- **Differences from World at War:** a marker's name moves to another side, or waits until its marker is pointed at, when names would overlap. Arrows have a light edge, since the atlas's deep sea is dark. Sea-level dots are hidden while a war is open.
+- **Differences from World at War:** a marker's name moves to another side, or waits until its marker is pointed at, when names would overlap. Arrows have a light edge, since the atlas's deep sea is dark. Sea-level dots are hidden while a war is open (and gone since part 3).
 - **Speed:** following six steps of the Second World War at a phone's size stays at 60 frames a second on the Mac, also with its CPU slowed four times.
 - **Size:** 32 MB of war files, one per war. The list is 54 KB compressed.
 - **Links:** `war=` and `step=` name the open step. Changing the date closes the war.
 
 Left for part 4: a link with `war=` but no camera should go to the step's view, and the browser's back button should leave a war.
+
+#### Results of part 3 (2026-12-15)
+
+- **The app has a Names and capitals layer**, on by default: states under the name of the date, peoples, regions, seas and passes, and 1,606 capitals with their dates. A state's name goes where it has most room in the part of the state on screen. A step of a war shows the names of its own day, with the capitals of its sides first.
+- **Capitals:** a click on one says whose it is, and the text view lists them all. One that several states shared names each.
+- **Checks:** capitals, regions and seas equal World at War's own code in all 5,026 years and all 6,482 steps.
+- **Differences from World at War:** a ring shows only with its name, and none on the whole globe, so the map has no unexplained dots. On the whole globe only oceans among the seas have names. A large people's name keeps off smaller peoples inside it. A region with the same name as its state shows it once. Names of seas are light, since the atlas's sea is dark.
+- **Drawn on a canvas, not in the DOM** as planned in step 4. Each name is drawn once as a picture that then only moves. The inspector and the text view carry the same names for screen readers.
+- **Speed**, at a phone's size with the CPU slowed four times: turning, panning and dragging the date stay at 60 frames a second. Following six steps of the Second World War has 9 late frames of 696, against 6 of 712 without names.
+- **Size:** 224 KB of names.
+
+With it came two changes the owner asked for:
+
+- **Sea ice**, as a layer of its own, on by default. It shows ice that lasts through the summer, so the Baltic stays open. There are two snapshots, and each date shows the nearer one with its own date: the Last Glacial Maximum (GLOMAP) and the median of 1981 to 2010 (NSIDC Sea Ice Index). Nothing is reconstructed between them, which the layer's text says. Both sources allow publishing.
+- **The sea-level dots are gone** from the map. The records are still in the inspector for a clicked place.
 
 ### Step 6. Switch over
 

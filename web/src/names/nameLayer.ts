@@ -1,0 +1,299 @@
+// The names over the map: states, peoples, regions, seas and capitals. They follow the map
+// in every frame, and once it has come to rest they are chosen and placed again.
+
+import type { GlobeMap } from '../gl/map';
+import { basis, EARTH_RADIUS_M, metresPerPixel, type Place, projector, unproject, type View } from '../gl/view';
+import type { Mark } from '../regions/peoples';
+import { unwrap } from '../regions/peoples';
+import type { Regions } from '../regions/regions';
+import { type Polity, polityName } from '../regions/timeline';
+import type { Rooms } from '../regions/worker';
+import { besides, type Box, boxAt, capitalBudget, Space } from './arrange';
+import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, linesOf, type Look, type NameImage, nameImage, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
+import { type Capital, type Label, zoomOf } from './names';
+
+export interface NameScene {
+  regions: Regions;
+  polities: Polity[];
+  /** Who holds each area, or null when the states are off and have no names. */
+  owners: Int16Array | null;
+  /** The date that decides what a state is called. */
+  date: number;
+  /** Polities whose capitals come first. */
+  focus: ReadonlySet<number> | null;
+  /** Null when that layer is off. */
+  peoples: Mark[] | null;
+  labels: Label[];
+  capitals: Capital[];
+}
+
+interface Shown {
+  text: string;
+  at: Place;
+  /** Towards the place from the middle of the Earth, for how near the horizon it is. */
+  out: readonly [number, number, number];
+  image: NameImage;
+  /** From the place to the middle of the name. */
+  x: number;
+  y: number;
+  /** Shown while the map covers at most this many metres a pixel. */
+  furthest: number;
+  capital?: boolean;
+}
+
+/** The map has come to rest after this many milliseconds without a move. */
+const REST = 140;
+/** Dates that follow each other faster than this, in milliseconds, belong to one run of the slider. */
+const RUNNING = 250;
+/** Pictures of names kept, since the same ones come back after a move or a step. */
+const KEPT = 250;
+/** How far in front of the horizon a name must lie, of the way to the middle of the globe. */
+const HORIZON = 0.12;
+/** Capitals this many pixels from a click take it. */
+const REACH = 12;
+
+const NOTHING: Rooms = { states: [], peoples: [] };
+
+export class NameLayer {
+  private readonly context: CanvasRenderingContext2D;
+  private readonly stop: () => void;
+  private readonly images = new Map<string, NameImage>();
+  private scene: NameScene | null = null;
+  private view: View | null = null;
+  private shown: Shown[] = [];
+  private dirty = true;
+  private rest = 0;
+  /** When the date last changed. */
+  private changed = -Infinity;
+  private asking = false;
+  private again = false;
+  private stopped = false;
+
+  constructor(private readonly canvas: HTMLCanvasElement, map: GlobeMap) {
+    this.context = canvas.getContext('2d')!;
+    this.stop = map.follow((view) => this.follow(view));
+  }
+
+  destroy(): void {
+    this.stopped = true;
+    window.clearTimeout(this.rest);
+    this.stop();
+  }
+
+  show(scene: NameScene | null): void {
+    this.scene = scene;
+    const now = performance.now();
+    // While the date runs on, the old names would be wrong and new ones unreadable.
+    if (now - this.changed < RUNNING) this.put([]);
+    else void this.place();
+    this.changed = now;
+    // Also again, once a step of a war has put its own names in place.
+    this.wait();
+  }
+
+  /** The place of the capital that a click is meant for, or the click's own. */
+  snap(place: Place): Place {
+    if (!this.view) return place;
+    const at = projector(this.view);
+    const spot = at(place);
+    const away = ({ at: there }: Shown) => {
+      const ring = at(there);
+      return ring && spot ? Math.hypot(ring.x - spot.x, ring.y - spot.y) : Infinity;
+    };
+    const near = this.shown.filter((name) => name.capital && away(name) <= REACH).sort((a, b) => away(a) - away(b));
+    return near[0]?.at ?? place;
+  }
+
+  private follow(view: View): void {
+    if (!sameView(view, this.view)) {
+      this.view = view;
+      this.dirty = true;
+      this.wait();
+    }
+    if (this.dirty) this.draw();
+  }
+
+  private wait(): void {
+    window.clearTimeout(this.rest);
+    this.rest = window.setTimeout(() => void this.place(), REST);
+  }
+
+  /** Find room for every name in the view. One question at a time: the last one wins. */
+  private async place(): Promise<void> {
+    const { scene, view } = this;
+    if (this.asking) {
+      this.again = true;
+      return;
+    }
+    if (!view || this.stopped) return;
+    if (!scene) return this.put([]);
+    this.asking = true;
+    try {
+      const rooms = scene.owners || scene.peoples?.length
+        ? await scene.regions.rooms({
+            view, owners: scene.owners,
+            hints: scene.polities.flatMap(({ hints }, of) => (hints ? [[of, hints] as [number, [number, number][]]] : [])),
+            peoples: (scene.peoples ?? []).map(({ range }) => range.rings.map(unwrap)),
+          })
+        : NOTHING;
+      // A run of the slider that began meanwhile shows none.
+      if (this.scene && !this.stopped && (this.scene === scene || performance.now() - this.changed > RUNNING)) this.put(this.choose(scene, rooms, view));
+    } catch (error) {
+      // The map itself says when the areas do not load.
+      console.warn(error);
+    } finally {
+      this.asking = false;
+      if (this.again) {
+        this.again = false;
+        void this.place();
+      }
+    }
+  }
+
+  private put(shown: Shown[]): void {
+    this.shown = shown;
+    if (this.images.size > KEPT) {
+      const used = new Set(shown.map(({ image }) => image));
+      for (const [key, image] of this.images) if (!used.has(image)) this.images.delete(key);
+    }
+    // For the browser tests.
+    this.canvas.dataset.names = JSON.stringify(shown.map(({ text }) => text));
+    this.draw();
+  }
+
+  /** `asked` is the view the rooms were found in, and the map may have moved since. */
+  private choose(scene: NameScene, rooms: Rooms, asked: View): Shown[] {
+    const view = this.view!;
+    const { width, height } = view.viewport;
+    const [at, perPixel] = [projector(view), metresPerPixel(view)];
+    const visible = horizonTest(view);
+    const zoom = zoomOf(perPixel);
+    const space = new Space(width, height);
+    this.obstacles().forEach((box) => space.block(box));
+    const out: Shown[] = [];
+    // A name may not run out over the edge of the globe.
+    const onMap = ([left, top, right, bottom]: Box) =>
+      [[left, top], [right, top], [left, bottom], [right, bottom]].every(([x, y]) => unproject(view, x!, y!) !== null);
+
+    const add = (text: string, [lon, lat]: [number, number], image: NameImage, furthest: number, x = 0) => {
+      const place = { lat, lon };
+      const spot = at(place);
+      const toward = basis(place)[2];
+      if (!spot || !visible(toward) || perPixel > furthest) return;
+      const box = boxAt(spot, image, x);
+      if (!onMap(box) || !space.take(box)) return;
+      out.push({ text, at: place, out: toward, image, x, y: 0, furthest });
+    };
+    const roomy = ({ width, height }: { width: number; height: number }, image: NameImage) =>
+      metresPerPixel(asked) * Math.min(width / image.width, height / image.height);
+
+    for (const room of rooms.states) {
+      const name = polityName(scene.polities[room.of]!, scene.date);
+      const image = this.image(linesOf(name), stateLook(room.area));
+      add(name, room.at, image, roomy(room, image));
+    }
+    for (const room of [...rooms.peoples].sort((a, b) => b.area - a.area)) {
+      const { people } = scene.peoples![room.of]!;
+      const image = this.image([people.name], peopleLook(room.area, people.ink));
+      add(people.name, room.at, image, roomy(room, image));
+    }
+    for (const label of scene.labels) {
+      // A region with the name of its state needs it only once.
+      if (zoom < label.zoom || out.some(({ text }) => text === label.text)) continue;
+      const image = this.image([label.text], labelLook(label), label.symbol);
+      const side = label.symbol ? image.width / 2 - SYMBOL_EDGE : label.anchor ? (label.anchor === 'start' ? 0.5 : -0.5) * image.width : 0;
+      add(label.text, label.at, image, label.zoom > 0 ? zoomOf(label.zoom) : Infinity, side);
+    }
+
+    const rank = new Map(rooms.states.map(({ of }, i) => [of, i]));
+    const cities = new Map<string, { capital: Capital; focused: boolean; rank: number }>();
+    for (const capital of scene.capitals) {
+      const key = capital.at.join();
+      const known = cities.get(key);
+      const focused = scene.focus?.has(capital.polity) ?? false;
+      const order = rank.get(capital.polity) ?? Infinity;
+      if (known) Object.assign(known, { focused: focused || known.focused, rank: Math.min(order, known.rank) });
+      else cities.set(key, { capital, focused, rank: order });
+    }
+    let left = capitalBudget(width, height, zoom);
+    const apart = Math.max(3, 20 / Math.max(0.4, zoom));
+    const sorted = [...cities.values()].sort((a, b) => Number(b.focused) - Number(a.focused) || (a.rank === b.rank ? 0 : a.rank - b.rank));
+    for (const { capital } of sorted) {
+      if (left === 0) break;
+      const place = { lon: capital.at[0], lat: capital.at[1] };
+      const spot = at(place);
+      const toward = basis(place)[2];
+      if (!spot || !visible(toward)) continue;
+      const ring: Box = [spot.x - 4, spot.y - 4, spot.x + 4, spot.y + 4];
+      if (!space.free(ring)) continue;
+      const image = this.image([capital.name], CAPITAL_LOOK);
+      const side = besides(image).find(([x, y]) => space.take(boxAt(spot, image, x, y), apart));
+      if (!side) continue;
+      space.block(ring);
+      left--;
+      // Zooming far out would crowd them before the map comes to rest.
+      out.push({ text: capital.name, at: place, out: toward, image, x: side[0], y: side[1], furthest: perPixel * 1.6, capital: true });
+    }
+    return out;
+  }
+
+  private image(lines: string[], look: Look, symbol?: Label['symbol']): NameImage {
+    const ratio = window.devicePixelRatio;
+    const key = [ratio, look.font, look.ink, symbol, ...lines].join('|');
+    let image = this.images.get(key);
+    if (!image) this.images.set(key, (image = nameImage(lines, look, ratio, symbol)));
+    return image;
+  }
+
+  /** What a step of a war, the credits and the date already cover. */
+  private obstacles(): Box[] {
+    const frame = this.canvas.parentElement!;
+    const { left, top } = frame.getBoundingClientRect();
+    return [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card')]
+      .filter((element) => getComputedStyle(element).visibility !== 'hidden')
+      .map((element) => element.getBoundingClientRect())
+      .map((box): Box => [box.left - left, box.top - top, box.right - left, box.bottom - top]);
+  }
+
+  private draw(): void {
+    const { canvas, context, view } = this;
+    if (!view) return;
+    this.dirty = false;
+    const ratio = window.devicePixelRatio;
+    const [width, height] = [Math.round(view.viewport.width * ratio), Math.round(view.viewport.height * ratio)];
+    if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
+    else context.clearRect(0, 0, width, height);
+    const [at, visible, perPixel] = [projector(view), horizonTest(view), metresPerPixel(view)];
+    for (const name of this.shown) {
+      const spot = perPixel <= name.furthest && visible(name.out) ? at(name.at) : null;
+      if (!spot) continue;
+      const { picture, width, height } = name.image;
+      // Whole pixels of the screen keep the letters sharp.
+      const left = Math.round((spot.x + name.x - width / 2 - IMAGE_MARGIN) * ratio);
+      const top = Math.round((spot.y + name.y - height / 2 - IMAGE_MARGIN) * ratio);
+      context.drawImage(picture, left, top);
+      if (!name.capital) continue;
+      context.beginPath();
+      context.arc(spot.x * ratio, spot.y * ratio, 2.8 * ratio, 0, Math.PI * 2);
+      context.fillStyle = '#ffffff';
+      context.fill();
+      context.lineWidth = 1.4 * ratio;
+      context.strokeStyle = '#1c232b';
+      context.stroke();
+    }
+  }
+}
+
+/** Whether a place is clear of the horizon. The flat map has none. */
+function horizonTest({ camera, projection }: View): (out: readonly [number, number, number]) => boolean {
+  if (projection === 'flat') return () => true;
+  const [x, y, z] = basis(camera)[2];
+  const horizon = 1 / (1 + camera.height / EARTH_RADIUS_M);
+  const least = horizon + (1 - horizon) * HORIZON;
+  return (out) => x * out[0] + y * out[1] + z * out[2] > least;
+}
+
+function sameView(a: View, b: View | null): boolean {
+  return b !== null && a.projection === b.projection && a.camera.lon === b.camera.lon && a.camera.lat === b.camera.lat
+    && a.camera.height === b.camera.height && a.viewport.width === b.viewport.width && a.viewport.height === b.viewport.height;
+}

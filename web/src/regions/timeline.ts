@@ -17,6 +17,8 @@ export interface Polity {
   muted: string;
   /** Earlier names, oldest first, each held until its date. */
   names?: [until: number, name: string][];
+  /** Places for its name, the best first: longitude and latitude. */
+  hints?: [number, number][];
 }
 
 /** From a date until another, the end not included. Null leaves that side open. */
@@ -45,6 +47,8 @@ export interface RegionIndex {
   peoples: string;
   /** The list of wars.ts. Each war's own file lies in the folder of the same name. */
   wars: string;
+  /** The file of names.ts. */
+  names: string;
 }
 
 export interface Change {

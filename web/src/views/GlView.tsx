@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { dataUrl } from '../data/catalogue';
-import { type Dot, GlobeMap, type GridLayer } from '../gl/map';
+import { GlobeMap, type GridLayer } from '../gl/map';
 import type { RegionScene } from '../gl/regionLayer';
 import type { Projection, View } from '../gl/view';
+import { NameLayer, type NameScene } from '../names/nameLayer';
 import { t } from '../i18n';
 import type { Step, War } from '../wars/wars';
 import { StepOverlay } from './StepOverlay';
@@ -47,6 +48,7 @@ interface Props {
   layers: GridLayer[];
   /** States, borders and inland water. */
   regions: RegionScene | null;
+  names: NameScene | null;
   /** True while something for this view still loads outside the map. */
   waiting: boolean;
   link: CameraLink;
@@ -54,8 +56,6 @@ interface Props {
   /** The inspected point, drawn as a marker. */
   marker: Point | null;
   onPick: (point: Point) => void;
-  /** Point observations, drawn as small dots. */
-  points: (Point & { colour: string })[];
   /** Credits for the layers on screen. */
   credits: string[];
   /** The step of a war to show, and the number of the marker whose text is open. */
@@ -70,8 +70,10 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, waiting, link, marker, points, credits, story, label, testId } = props;
+  const { release, mode, camera, layers, regions, names, waiting, link, marker, credits, story, label, testId } = props;
   const container = useRef<HTMLDivElement>(null);
+  const labels = useRef<HTMLCanvasElement>(null);
+  const nameLayer = useRef<NameLayer | null>(null);
   const [map, setMap] = useState<GlobeMap | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Read the latest values inside map callbacks without recreating the map.
@@ -98,7 +100,7 @@ export function GlView(props: Props) {
           window.clearTimeout(settle);
           settle = window.setTimeout(() => latest.current.onCameraChange(created.view.camera), SETTLE);
         },
-        onPick: (place) => latest.current.onPick(place),
+        onPick: (place) => latest.current.onPick(nameLayer.current?.snap(place) ?? place),
         onError: fail,
       });
     } catch (cause) {
@@ -127,14 +129,23 @@ export function GlView(props: Props) {
   useEffect(() => map?.setRegions(regions), [map, regions]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {
-    const dots: Dot[] = points.map((point) => ({ ...point, size: 7, edge: '#1e2a33' }));
-    if (marker) dots.push({ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' });
-    map?.setDots(dots);
-  }, [map, points, marker]);
+    if (!map) return;
+    const layer = (nameLayer.current = new NameLayer(labels.current!, map));
+    return () => {
+      layer.destroy();
+      nameLayer.current = null;
+    };
+  }, [map]);
+  useEffect(() => nameLayer.current?.show(names), [map, names]);
+  useEffect(() => {
+    map?.setDots(marker ? [{ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' }] : []);
+  }, [map, marker]);
 
   return (
     <div className="map-frame">
       <div ref={container} className="gl-view" data-testid={testId ?? 'gl-view'} />
+      {/* The inspector and the text view tell the same names. */}
+      <canvas ref={labels} className="names" aria-hidden="true" />
       {map && story && (
         // A new step starts its arrows from the beginning.
         <StepOverlay

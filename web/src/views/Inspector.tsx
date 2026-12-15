@@ -4,11 +4,12 @@ import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogu
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
-import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
+import { type Holding, type Moment, nameDate, peoplesHere, useHoldings } from '../data/vectors';
+import { capitalsAround, type Names } from '../names/names';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
-import { endOf, type Timeline } from '../regions/timeline';
+import { endOf, type Polity, polityName, type Timeline, yearOf } from '../regions/timeline';
 import { store } from '../state/store';
 
 interface Props {
@@ -30,16 +31,21 @@ interface Props {
   /** Peoples without a state, when that layer is on, and the year the source starts with them. */
   peoples: Peoples | null;
   peoplesFrom: number | null;
+  /** When names are on the map. */
+  names: Names | null;
+  polities: Polity[];
 }
 
 const MAX_NEARBY = 5;
+/** The class of atlas.derivations.sea_ice. */
+const SEA_ICE = 1;
 
 /**
  * Values at the inspected point: each layer's value for the shown date, how it
  * was made, the other reconstructions' values, and the compare date's value.
  */
 export function Inspector(props: Props) {
-  const { release, catalogue, point, year, moment, active, compare, observations, reconstructionId, timeline, peoples, peoplesFrom } = props;
+  const { release, catalogue, point, year, moment, active, compare, observations, reconstructionId, timeline, peoples, peoplesFrom, names } = props;
   const rows = useMemo(
     () =>
       active.map((entry) => ({
@@ -64,6 +70,8 @@ export function Inspector(props: Props) {
 
   const living = peoples && peoplesFrom !== null && point ? peoplesHere(peoples, point, both.map((m) => m.date).filter((date) => date >= peoplesFrom)) : [];
 
+  const seats = names && point ? both.map((m) => ({ date: nameDate(m), here: capitalsAround(names.capitalsAt(nameDate(m)), point) })) : [];
+
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);
   return (
@@ -79,7 +87,7 @@ export function Inspector(props: Props) {
       {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && <p>{t('inspectNothing')}</p>}
       {readable.length > 0 && !readings && <p>{t('inspectLoading')}</p>}
       {readings &&
-        readable.map(({ entry, others, compared }) => (
+        readable.filter(({ entry }) => entry.layer !== 'sea_ice' || iced(readings.get(entry))).map(({ entry, others, compared }) => (
           <div key={entry.layer} className="reading" data-testid={`reading-${entry.layer}`}>
             <h3>{t(`layer.${entry.layer}`)}</h3>
             <ReadingLines reading={readings.get(entry)} />
@@ -107,6 +115,17 @@ export function Inspector(props: Props) {
           {Array.isArray(holdings) && holdings.map((holding, i) => <HoldingLines key={i} holding={holding} />)}
         </div>
       )}
+      {seats.some(({ here }) => here.length > 0) && (
+        <div className="reading" data-testid="reading-names">
+          <h3>{t('capital')}</h3>
+          {seats.flatMap(({ date, here }) => here.map(({ name, polity, role }) => (
+            <p key={`${date} ${polity}`} className="value">
+              {formatYear(yearOf(date), locale, eraLabels)}:{' '}
+              {t('capitalOf', { place: name, role: role ?? t('capital'), state: polityName(props.polities[polity]!, date) })}
+            </p>
+          )))}
+        </div>
+      )}
       {living.length > 0 && (
         <div className="reading" data-testid="reading-peoples">
           <h3>{t('layer.peoples')}</h3>
@@ -126,6 +145,9 @@ export function Inspector(props: Props) {
     </section>
   );
 }
+
+/** The sources of sea ice do not cover the whole Earth, so only where they have ice is there something to say. */
+const iced = (reading: Reading | undefined) => reading === undefined || reading.failed || reading.value === SEA_ICE;
 
 function HoldingLines({ holding: { year, area, polity, since } }: { holding: Holding }) {
   const date = (y: number) => formatYear(y, locale, eraLabels);

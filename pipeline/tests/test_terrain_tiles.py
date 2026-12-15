@@ -17,6 +17,7 @@ from PIL import Image
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values, build_catalogue, write_product
 from atlas.derivations.common import RELIEF_RAMP, THICKNESS_RAMP, write_grid
+from atlas.derivations.sea_ice import SEA_ICE_COLOUR
 from atlas.grids import compand, expand
 from atlas.paths import REPO
 from atlas.terrain import interpolate_to_grid, upsample_nearest
@@ -52,6 +53,11 @@ def write_case(out: Path) -> None:
     write_grid(out / "model/21ka/ice-thickness.webp", np.where(classes >= 2, 1500, 0), classes)
     write_grid(out / "model/0ka/ice-thickness.webp", np.zeros_like(delta), np.ones_like(classes))
 
+    # Sea ice over the north, in a source that has no sea west of 90 W.
+    share = np.where(np.arange(10)[:, None] < 5, 500, -500) * np.ones((1, 20), int)
+    write_grid(out / "model/21ka/sea-ice.webp", share, np.ones((10, 1), int) * (np.arange(20) >= 5))
+    write_grid(out / "model/0ka/sea-ice.webp", np.full((10, 20), -500), np.ones((10, 20), int))
+
     def product(name: str, layer: str, variant: str, grid: str, **fields) -> Product:
         return Product(
             id=f"model.{name}", layer=layer, variant=variant, reconstruction="Test model", reconstruction_id="model",
@@ -71,6 +77,7 @@ def write_case(out: Path) -> None:
                 legend=(LegendEntry(label="Coastline", colour="#1e2a33"),)),
         product("ice", "ice", "extent", "surface", legend=ice, values=Values(
             quantity="surface_class", classes=tuple(ValueClass(value=i, label=v) for i, v in enumerate(labels)))),
+        product("sea-ice", "sea_ice", "default", "sea-ice", legend=(LegendEntry(label="Sea ice all year", colour=SEA_ICE_COLOUR),)),
         product("ice-thickness", "ice", "thickness", "ice-thickness", legend=(), ramp=THICKNESS_RAMP,
                 values=Values(quantity="thickness", units="m")),
     ):

@@ -7,7 +7,7 @@ import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
-  RELIEF_FRAGMENT, THICKNESS_FRAGMENT,
+  RELIEF_FRAGMENT, SEA_ICE_FRAGMENT, THICKNESS_FRAGMENT,
 } from './shaders';
 import { ease } from './fade';
 import { levelFor, Terrain, type TerrainIndex, TileStore } from './terrain';
@@ -19,6 +19,7 @@ import {
 export type GridLayer = { grid: string } & (
   | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
   | { kind: 'coast'; terrain: string; colour: string; floatingIsSea: boolean }
+  | { kind: 'seaIce'; colour: string }
   | { kind: 'extent'; grounded: string; floating: string }
   | { kind: 'thickness'; ramp: ColourStop[] }
 );
@@ -40,6 +41,7 @@ const FRAGMENTS = {
   base: BASE_FRAGMENT,
   relief: RELIEF_FRAGMENT,
   coast: COAST_FRAGMENT,
+  seaIce: SEA_ICE_FRAGMENT,
   extent: EXTENT_FRAGMENT,
   thickness: THICKNESS_FRAGMENT,
   mask: MASK_FRAGMENT,
@@ -436,6 +438,15 @@ export class GlobeMap {
         gl.uniform1i(pass.at('floatingIsSea'), layer.floatingIsSea ? 1 : 0);
         gl.uniform1f(pass.at('lineWidth'), COAST_WIDTH * ratio);
         break;
+      case 'seaIce': {
+        device.bind('ice', grid.texture);
+        // Any layer with heights says where the sea of the date is.
+        const ground = this.shown.find((l) => 'terrain' in l && gpu.grids.has(l.grid));
+        if (ground && 'terrain' in ground) this.bindTerrain(gpu, pass, gpu.ready.get(ground.terrain)!, gpu.grids.get(ground.grid)!);
+        gl.uniform1i(pass.at('onTerrain'), ground ? 1 : 0);
+        gl.uniform3fv(pass.at('ink'), rgb(layer.colour));
+        break;
+      }
       case 'extent': {
         device.bind('ice', grid.texture);
         // Ice lies on the terrain shown beneath it, so it takes that terrain's shading.

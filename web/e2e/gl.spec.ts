@@ -101,7 +101,7 @@ test('each layer, variant, date and projection changes the picture, and errors s
   page.on('pageerror', (error) => problems.push(error.message));
   const queries = [
     '&layers=', '&layers=terrain', '&layers=terrain&var=terrain:bedrock', '&layers=coastline', '&layers=ice',
-    '&layers=ice&var=ice:thickness', '&layers=terrain,ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
+    '&layers=ice&var=ice:thickness', '&layers=terrain,ice', '&layers=sea_ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
   ];
   const seen = new Set<string>();
   for (const query of queries) {
@@ -232,6 +232,83 @@ for (const mode of ['globe', 'flat'] as const) {
     await expectColour(page, -20, 110, SEA);
   });
 }
+
+test('sea ice covers the sea of the date and stops at its coast', async ({ page }) => {
+  const ICE = [0xdf, 0xea, 0xf2];
+  const under = (colour: number[]) => ICE.map((v, i) => v * 0.88 + colour[i]! * 0.12);
+  // The middle of the first large area of sea or land in some rows of the pipeline's mask, away from ice shelves.
+  const cell = 180 / EXPECTED.land.length;
+  const find = (kind: string, from: number, to: number) => {
+    for (let row = from + 1; row < to - 1; row++) {
+      for (let column = 42; column < 78; column++) {
+        const near = (lines: string[]) => lines.slice(row - 1, row + 2).map((line) => line.slice(column - 1, column + 2)).join('');
+        // Class 3 is an ice shelf: sea to the mask, with its top above the water.
+        if (near(EXPECTED.land) === kind.repeat(9) && !near(EXPECTED.classes).includes('3')) return [90 - (row + 0.5) * cell, (column + 0.5) * cell - 180] as const;
+      }
+    }
+    throw new Error(`no area of ${kind}`);
+  };
+  const places = [find('0', 6, 19), find('1', 4, 19), find('0', 21, 36)] as const;
+  for (const [i, [lat, lon]] of places.entries()) {
+    const at = `&t=-19999&lat=${lat}&lon=${lon}&h=5000000&mode=flat`;
+    await open(page, `${at}&layers=terrain`);
+    const spot = project(await page.evaluate(() => [...window.atlasMaps][0]!.view), { lat, lon })!;
+    const bare = await colourAt(page, Math.round(spot.x), Math.round(spot.y));
+    await open(page, `${at}&layers=terrain,sea_ice`);
+    // Ice on the northern sea only, not on northern land or on the southern sea.
+    await expectColour(page, lat, lon, i === 0 ? under(bare) : bare);
+  }
+  // Without terrain, the sea of the source itself.
+  await open(page, '&t=-19999&lat=15&lon=-80&h=12000000&mode=flat&layers=sea_ice');
+  await expectColour(page, 40, -70, under(SEA));
+  await expectColour(page, 40, -110, SEA);
+  await expectColour(page, -10, -70, SEA);
+});
+
+/** The names on the map, once they are the ones expected. */
+const expectNames = (page: Page, names: string[]) =>
+  expect.poll(async () => JSON.parse((await page.locator('canvas.names').getAttribute('data-names')) ?? '[]')).toEqual(names);
+
+for (const mode of ['globe', 'flat'] as const) {
+  test(`states, capitals, seas and peoples have names on the ${mode}, those of the date`, async ({ page }) => {
+    await open(page, `&t=1600&lat=20&lon=8&h=4600000&layers=states,names&mode=${mode}`);
+    // Red and Blue share Crimson, which has one ring.
+    await expectNames(page, ['Red', 'Old Blue', 'Crimson', 'Azure']);
+    const date = page.getByLabel('Date', { exact: true }).first();
+    await date.fill('1400 CE');
+    await date.press('Enter');
+    await expectNames(page, ['Red', 'Old Blue', 'Rustburg', 'Azure']);
+    await open(page, `&t=800&lat=-40&lon=-58&h=4000000&layers=peoples,names&mode=${mode}`);
+    await expectNames(page, ['Large people', 'Small people']);
+  });
+}
+
+test('a click on a capital says whose it is, and the layer goes off', async ({ page }) => {
+  await open(page, '&t=1600&lat=20&lon=8&h=4600000&layers=states,names&mode=flat');
+  await expectNames(page, ['Red', 'Old Blue', 'Crimson', 'Azure']);
+  const view = await page.evaluate(() => [...window.atlasMaps][0]!.view);
+  const { x, y } = project(view, { lat: 30, lon: -5 })!;
+  // Beside the ring, not on it.
+  await page.getByTestId('gl-view').locator('canvas').click({ position: { x: x + 6, y: y - 5 } });
+  const reading = page.getByTestId('reading-names');
+  await expect(reading).toContainText('Crimson · Capital of Red');
+  await expect(reading).toContainText('Crimson · Summer seat of Old Blue');
+  expect(params(page).get('p')).toBe('30,-5');
+  await page.getByLabel('Names and capitals').uncheck();
+  await expectNames(page, []);
+  await page.getByLabel('Names and capitals').check();
+  await page.getByRole('button', { name: 'Text' }).click();
+  await expect(page.getByTestId('text-view')).toContainText('Azure (Old Blue); Crimson (Old Blue); Crimson (Red)');
+});
+
+test('names give way to the markers of a war', async ({ page }) => {
+  const at = '&t=1648&lat=20&lon=8&h=4600000&mode=flat&layers=states,names';
+  await open(page, at);
+  await expectNames(page, ['Red', 'Old Blue', 'Midway', 'Crimson', 'Azure']);
+  await open(page, `${at},wars&war=island-war&step=1`);
+  await expect(page.getByRole('button', { name: 'Battle of the River, 3 March 1648' })).toBeVisible();
+  await expectNames(page, ['Red', 'Old Blue', 'Crimson', 'Azure']);
+});
 
 test('the inspector and the text view say who holds a place', async ({ page }) => {
   await open(page, '&t=1650&lat=20&lon=30&layers=states&p=20,30');

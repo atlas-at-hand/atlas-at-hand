@@ -8,6 +8,8 @@ Writes to <release>/<source>/:
 - index.json: polities, the year of every border change, where each file of changes
   starts, treaty lines, and the periods of dated lakes, drowned rivers and marshes.
 - peoples.json: where peoples without a state lived, and migrations, with their periods.
+- names.json: names of regions, seas and passes with their periods, every capital, and
+  the dates on which capitals come and go.
 - changes/<n>.json: border changes from entry n, with the owners before it.
 - wars.json: every war's name, years and number of steps.
 - wars/<id>.json: one war with its sides and steps. Border changes come closer than a
@@ -77,6 +79,22 @@ WARS_METHOD = (
 )
 
 
+NAMES_METHOD = (
+    "World at War's names: states under the name they had at the date, peoples, regions, seas and passes, and "
+    "the capitals it dates. The map puts a state's name where it fits best in the part on screen, and leaves out "
+    "names that do not fit or would cover another. So a missing name says nothing about the place. A ring marks "
+    "a capital, and only capitals whose name has room are shown. Names are in English, most in today's form."
+)
+# World at War's classes for a label's look.
+LABEL_KINDS = {"lbl-reg": "region", "lbl-reg lbl-dim": "minor", "lbl-sea": "sea"}
+
+
+# World at War names these seas at every zoom. On the whole globe the name of a gulf
+# would cover the land around it, so there only the oceans keep theirs.
+SEA_ZOOM = 0.25
+NARROW_SEAS = {"Gulf of Bothnia": 0.8}
+
+
 def periods(raw: list[list[str | None]]) -> list[list[float | None]]:
     """World at War's [from, until) periods. None leaves that side open."""
     return [[None if key is None else source.key_date(key) for key in period] for period in raw]
@@ -87,7 +105,38 @@ def polity(raw: dict) -> dict:
     if raw.get("names"):
         # Earlier names, each held until the date given.
         out["names"] = [[source.key_date(until), name] for until, name in raw["names"]]
+    if raw.get("hints"):
+        # Where its own name goes, if that place is on screen.
+        out["hints"] = raw["hints"]
     return out
+
+
+def names(labels: dict) -> dict:
+    """The labels, capitals and changes of capital in World at War's labels.json."""
+
+    def label(raw: dict) -> dict:
+        small = raw["cls"].endswith(" lbl-small")
+        out = {
+            "text": raw["t"], "at": raw["ll"], "kind": LABEL_KINDS[raw["cls"].removesuffix(" lbl-small")],
+            "zoom": raw.get("minZoom") or (0 if raw["t"].endswith("Ocean") else NARROW_SEAS.get(raw["t"], SEA_ZOOM)), "period": periods([[raw["from"], raw["until"]]])[0],
+        }
+        if small:
+            out["small"] = True
+        if raw.get("sym"):
+            out["symbol"] = raw["sym"]
+        if raw.get("anchor", "middle") != "middle":
+            out["anchor"] = raw["anchor"]
+        return out
+
+    changes = [{"date": source.key_date(c["key"]), "added": c["added"], "removed": c["removed"]} for c in labels["capitalTimeline"]]
+    if changes != sorted(changes, key=lambda change: change["date"]):
+        raise ValueError("changes of capital are not in date order")
+    return {
+        "labels": [label(raw) for raw in labels["labels"]],
+        "capitals": [{"name": c["name"], "at": c["ll"], "polity": c["owner"], **({"role": c["role"]} if c.get("role") else {})}
+                     for c in labels["capitals"]],
+        "changes": changes,
+    }
 
 
 def shape(raw: dict) -> dict:
@@ -250,6 +299,7 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         ],
         "peoples": f"{record.id}/peoples.json",
         "wars": f"{record.id}/wars.json",
+        "names": f"{record.id}/names.json",
         "treaty_lines": [
             {"name": line["name"], "inks": [line_ink(c) for c in line["colors"]],
              "periods": periods(line["periods"]), "lines": line["lines"]}
@@ -258,6 +308,7 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     }
     _write(folder / "regions.json", regions)
     _write(folder / "index.json", index)
+    _write(folder / "names.json", names(labels))
     _write(folder / "peoples.json", [people(p) for p in peoples["peoples"]])
     for start in starts:
         _write(folder / "changes" / f"{start}.json", changes[start])
@@ -300,6 +351,10 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         VectorSet(
             id=f"{record.id}-wars", layer="wars", title="World at War", method=WARS_METHOD,
             uncertainty=Uncertainty(state="qualitative", text="Routes, fronts and areas are approximate. The text says where sources differ."),
+            attribution=ATTRIBUTION.split("; ")[0], citation=str(record.citation), legend=(), **common),
+        VectorSet(
+            id=f"{record.id}-names", layer="names", title="World at War", method=NAMES_METHOD,
+            uncertainty=Uncertainty(state="unknown"),
             attribution=ATTRIBUTION.split("; ")[0], citation=str(record.citation), legend=(), **common),
     ]
     for product in products:
