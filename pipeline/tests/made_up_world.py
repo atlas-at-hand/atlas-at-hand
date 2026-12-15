@@ -72,7 +72,10 @@ BORDERS = {
         {"id": "blue", "name": "Blue", "color": "#6080e0", "ink": "blue", "names": [["1700-00-00", "Old Blue"]]},
     ],
     "keys": ["-9520-00-00", "0014-08-19", "1648-10-24", "1900-01-01"],
-    "buckets": {"borders": ["-9520", "1600"]},
+    "buckets": {"borders": ["-9520", "1600"], "catalogue": ["-9520", "1600"]},
+    # Real codes, since the browser knows the names. Vatican City is too small for a place of its own.
+    "countries": {"se": ["europe", 20, 22, 4000, 3000], "no": ["europe", 110, -20, 900, 900], "va": ["europe"]},
+    "commanders": [{"id": "general-rust", "name": "General Rust", "b": "1600-00-00", "d": "1660-05-01", "n": 1}],
 }
 CHUNKS = {
     "-9520": {"start": 0, "base": [-1, -1, -1], "entries": [
@@ -122,10 +125,19 @@ def made_step(**parts):
 
 # Newest first, to check that the order of the list is kept as given.
 WARS = [
-    {"id": "island-war", "name": "Island War", "sk": "1648-00-00", "ek": "1648-10-24", "tier": "B", "countries": [], "n": 3},
-    {"id": "old-feud", "name": "Old feud", "sk": "-9520-00-00", "ek": "9999-00-00", "tier": "C", "countries": [], "n": 0,
+    {"id": "island-war", "name": "Island War", "sk": "1648-00-00", "ek": "1648-10-24", "tier": "B", "countries": ["no", "se"], "n": 3,
+     "cm": ["general-rust"]},
+    {"id": "old-feud", "name": "Old feud", "sk": "-9520-00-00", "ek": "9999-00-00", "tier": "C", "countries": ["se", "va"], "n": 0,
      "ca": "s", "end": "ongoing"},
 ]
+CATALOGUE = {
+    "-9520": {"old-feud": {"summary": "", "steps": []}},
+    "1600": {"island-war": {"summary": "", "steps": [
+        {"t": "Red marches", "d": "March 1648", "w": "1648-03-00", "m": ["general-rust"]},
+        {"t": "Blue sails", "d": "June 1648", "w": "1648-06-00", "c": ["no"]},
+        {"t": "The island is Blue", "d": "24 October 1648", "w": "1648-10-24", "m": ["general-rust"]},
+    ]}},
+}
 WAR_FILES = {
     "island-war": {
         "id": "island-war", "name": "Island War", "start": "1648", "end": "1648-10-24", "tier": "B",
@@ -155,13 +167,27 @@ WAR_FILES = {
     "old-feud": {"id": "old-feud", "name": "Old feud", "start": "c. -480", "end": "ongoing", "tier": "C",
                  "summary": "They never liked each other.", "sides": [], "notes": [], "sources": [], "steps": []},
 }
+COMMANDER_FILES = {
+    "general-rust": {
+        "id": "general-rust", "name": "General Rust", "summary": "Rust led the Reds.", "notes": ["Nobody knows the first name."],
+        "sources": [{"title": "A life", "url": "https://example.org/rust"}],
+        "trips": [
+            # Between the first step and the last, by land and back by sea.
+            made_step(title="The way home", date="July 1648", when="1648-07-00", borders="1648-07-00", body=["Rust goes home."],
+                      view=[0, 10, 6000, 4000],
+                      journey=[{"by": "land", "line": [[20, 15], [5, 20], [-10, 15]]}, {"by": "sea", "line": [[-10, 15], [0, -5], [20, 5]]}]),
+        ],
+    },
+}
 
 
 def write_world(release_dir: Path, work: Path) -> None:
     """Derive the made-up world in `work`, and add it to a release. The catalogue is left to the caller."""
     files = {source.NEAR: NEAR, source.FAR: FAR, source.BORDERS: BORDERS, source.LABELS: LABELS, source.PEOPLES: PEOPLES, source.WARS: WARS,
              **{source.war_file(name): war for name, war in WAR_FILES.items()},
-             **{source.bucket_file(name): chunk for name, chunk in CHUNKS.items()}}
+             **{source.bucket_file(name): chunk for name, chunk in CHUNKS.items()},
+             **{source.catalogue_file(name): chunk for name, chunk in CATALOGUE.items()},
+             **{source.commander_file(name): person for name, person in COMMANDER_FILES.items()}}
     built = work / "built"
     for name, value in files.items():
         path = built / name

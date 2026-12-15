@@ -7,11 +7,12 @@ import {
   type MapState,
   normalizeCamera,
   normalizePoint,
+  type Story,
   type Variant,
   type VariantLayer,
   VARIANTS,
 } from './mapState';
-import { decodeState, encodeState } from './url';
+import { decodeState, encodeState, lacksPlace } from './url';
 
 type Listener = () => void;
 
@@ -26,8 +27,10 @@ export interface MapStore {
   setVariant(layer: VariantLayer, variant: Variant): void;
   setInspect(point: { lat: number; lon: number } | null): void;
   setCompareYear(year: number | null): void;
-  /** Follow a war, at a step's year. */
-  setWar(war: MapState['war'], year?: number): void;
+  /** Follow a story, at a step's year. */
+  setStory(story: Story | null, year?: number): void;
+  /** Take over another state as a whole. */
+  restore(state: MapState): void;
 }
 
 export function createMapStore(initial: MapState): MapStore {
@@ -45,8 +48,8 @@ export function createMapStore(initial: MapState): MapStore {
       return () => listeners.delete(listener);
     },
     setCamera: (camera) => update({ ...state, camera: normalizeCamera(camera) }),
-    // Another date is not the step's any more.
-    setYear: (year) => update({ ...state, year: clampYear(year), war: null }),
+    // Another date is not the step's any more. The page of a country or a commander has none.
+    setYear: (year) => update({ ...state, year: clampYear(year), story: state.story?.step === null ? state.story : null }),
     toggleLayer(layer) {
       const on = new Set(state.layers);
       if (on.has(layer)) on.delete(layer);
@@ -64,15 +67,57 @@ export function createMapStore(initial: MapState): MapStore {
     },
     setInspect: (point) => update({ ...state, inspect: point && normalizePoint(point) }),
     setCompareYear: (year) => update({ ...state, compareYear: year === null ? null : clampYear(year) }),
-    setWar: (war, year = state.year) => update({ ...state, war, year: clampYear(year) }),
+    setStory(story, year = state.year) {
+      // Stories are told with the layer of wars.
+      const layers = LAYERS.filter((layer) => state.layers.includes(layer) || (story !== null && layer === 'wars'));
+      update({ ...state, layers, story, year: clampYear(year) });
+    },
+    restore: update,
   };
 }
 
-/** The app's store, initialised from the URL and written back to it on every change. */
+/** The part of a state that the back button returns to when it changes. Steps are turned within one entry. */
+const entryOf = ({ story }: MapState) => (story ? `${story.kind} ${story.id} ${story.step === null}` : '');
+
+/** Browsers refuse an address that changes too often, as it would while the date is dragged. In milliseconds. */
+const WRITE_APART = 250;
+
+/** Keep the address in step with the store: a new story is a new entry in the history, and the back button leaves it. */
+export function keepInAddress(store: MapStore, page: Window): void {
+  let written = store.get();
+  let timer = 0;
+  let last = -Infinity;
+  const write = (state: MapState, how: 'pushState' | 'replaceState') => {
+    page.clearTimeout(timer);
+    timer = 0;
+    last = page.performance.now();
+    page.history[how](null, '', `?${encodeState(state)}`);
+  };
+  store.subscribe(() => {
+    const [before, now] = [written, store.get()];
+    written = now;
+    if (entryOf(before) !== entryOf(now)) {
+      // The entry left behind keeps the last that was shown in it.
+      if (timer) write(before, 'replaceState');
+      write(now, 'pushState');
+    } else if (page.performance.now() - last >= WRITE_APART) write(now, 'replaceState');
+    else timer ||= page.setTimeout(() => write(store.get(), 'replaceState'), WRITE_APART);
+  });
+  page.addEventListener('pagehide', () => timer && write(store.get(), 'replaceState'));
+  page.addEventListener('popstate', () => {
+    page.clearTimeout(timer);
+    timer = 0;
+    written = decodeState(page.location.search);
+    store.restore(written);
+  });
+}
+
+/** True if the page was opened by a link to a story that names no place on the map. */
+export const openedWithoutPlace = lacksPlace(window.location.search);
+
+/** The app's store, initialised from the address. */
 export const store = createMapStore(decodeState(window.location.search));
-store.subscribe(() => {
-  window.history.replaceState(null, '', `?${encodeState(store.get())}`);
-});
+keepInAddress(store, window);
 
 export function useMapState(): MapState {
   return useSyncExternalStore(store.subscribe, store.get);

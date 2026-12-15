@@ -11,9 +11,14 @@ Writes to <release>/<source>/:
 - names.json: names of regions, seas and passes with their periods, every capital, and
   the dates on which capitals come and go.
 - changes/<n>.json: border changes from entry n, with the owners before it.
-- wars.json: every war's name, years and number of steps.
+- wars.json: every war's name, years and number of steps, with the countries and the
+  commanders in it.
 - wars/<id>.json: one war with its sides and steps. Border changes come closer than a
   year apart in a war, so a step names the last change before its date, by its number.
+- steps.json: for each war of wars.json in turn, its steps as [title, date as written,
+  date, countries, commanders]. Countries are null where the step is about all of the
+  war's. The search reads it, and so do the stories of a country and of a commander.
+- commanders/<id>.json: one commander, with the trips between their wars.
 
 Dates become astronomical years, with month and day behind the point where the source
 gives them (key_date). The map shows a year as it stood at its end, as World at War does,
@@ -216,14 +221,39 @@ def step(raw: dict, keys: list[str]) -> dict:
     if raw.get("outcome"):
         # The land's old owners go by their names from the end of the year before the war.
         out["outcome"] = {"before": source.key_date(raw["before"]), "changes": raw["changes"]}
+    if raw.get("journey"):
+        out["journey"] = raw["journey"]
     return out
+
+
+def commander(raw: dict, keys: list[str]) -> dict:
+    """A commander's own file. The index has their dates."""
+    return {
+        **{key: raw[key] for key in ("id", "name", "summary", "notes", "sources")},
+        "trips": [step(trip, keys) for trip in checked_sources(raw)["trips"]],
+    }
+
+
+def checked_sources(raw: dict) -> dict:
+    for s in raw["sources"]:
+        if s.get("url"):
+            web_address(s["url"])
+    return raw
+
+
+def step_lines(entry: dict, details: dict) -> list[list]:
+    """A war's steps in short, for steps.json. `entry` is the war's line in the list of wars."""
+    if len(details["steps"]) != entry["n"]:
+        raise ValueError(f"{entry['id']}: {len(details['steps'])} steps in the catalogue, {entry['n']} in the list")
+    return [
+        [s["t"], str(s["d"]), source.key_date(s.get("w") or entry["sk"]), s.get("c"), s.get("m")]
+        for s in details["steps"]
+    ]
 
 
 def war(raw: dict, entry: dict, keys: list[str]) -> dict:
     """`entry` is the war's line in the list of wars."""
-    for s in raw["sources"]:
-        if s.get("url"):
-            web_address(s["url"])
+    checked_sources(raw)
     return {
         **war_entry(entry),
         **{key: raw[key] for key in ("summary", "sides", "notes", "sources")},
@@ -238,7 +268,10 @@ def war_entry(raw: dict) -> dict:
         "start": source.key_year(raw["sk"]),
         "end": None if raw.get("end") == "ongoing" else source.key_year(raw["ek"]),
         "steps": raw["n"],
+        "countries": raw["countries"],
     }
+    if raw.get("cm"):
+        out["commanders"] = raw["cm"]
     if raw.get("ca"):
         out["circa"] = raw["ca"]
     return out
@@ -299,6 +332,13 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         ],
         "peoples": f"{record.id}/peoples.json",
         "wars": f"{record.id}/wars.json",
+        "steps": f"{record.id}/steps.json",
+        # By ISO code: the middle of the country's land, and its width and height in km.
+        "countries": {code: place[1:] if len(place) == 5 else None for code, place in borders["countries"].items()},
+        "commanders": [
+            {"id": c["id"], "name": c["name"], "born": source.key_year(c["b"]), "died": source.key_year(c["d"])}
+            for c in borders["commanders"]
+        ],
         "names": f"{record.id}/names.json",
         "treaty_lines": [
             {"name": line["name"], "inks": [line_ink(c) for c in line["colors"]],
@@ -313,12 +353,19 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     for start in starts:
         _write(folder / "changes" / f"{start}.json", changes[start])
 
-    # The files of wars that are no longer there would stay.
-    shutil.rmtree(folder / "wars", ignore_errors=True)
+    # The files of wars and commanders that are no longer there would stay.
+    for name in ("wars", "commanders"):
+        shutil.rmtree(folder / name, ignore_errors=True)
     entries = read(source.WARS)
     _write(folder / "wars.json", [war_entry(entry) for entry in entries])
     for entry in entries:
         _write(folder / "wars" / f"{entry['id']}.json", war(read(source.war_file(entry["id"])), entry, borders["keys"]))
+    details = {}
+    for bucket in borders["buckets"]["catalogue"]:
+        details |= read(source.catalogue_file(bucket))
+    _write(folder / "steps.json", [step_lines(entry, details[entry["id"]]) for entry in entries])
+    for entry in borders["commanders"]:
+        _write(folder / "commanders" / f"{entry['id']}.json", commander(read(source.commander_file(entry["id"])), borders["keys"]))
 
     records = [record, *(get_source(source_id) for source_id in INPUTS)]
     common = {

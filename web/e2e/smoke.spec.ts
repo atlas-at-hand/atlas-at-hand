@@ -96,7 +96,7 @@ test('date entry, coordinate search and view modes update the link', async ({ pa
 
   await page.getByRole('button', { name: 'Flat map' }).click();
   await expect(page.getByTestId('gl-view').locator('canvas')).toBeVisible();
-  expect(params(page).get('mode')).toBe('flat');
+  await expect.poll(() => params(page).get('mode')).toBe('flat');
 
   await page.getByRole('button', { name: 'Text' }).click();
   await expect(page.getByTestId('text-view')).toContainText('9700 BCE');

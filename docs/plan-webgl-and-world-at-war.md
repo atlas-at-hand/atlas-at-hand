@@ -277,6 +277,15 @@ Then the owner asked for a map that shows what the land looked like, as closely 
 - **Speed**, at a phone's size with the CPU slowed four times: turning, zooming, panning and dragging the date have no late frames. Following six steps of the Second World War has 8 of 699. The first load is 7.7 MB.
 - **Size:** 19 MB for all dates.
 
+#### Results of part 4 (2026-12-15)
+
+- **The search** finds today's countries, the commanders, wars and steps of wars by the start of their words, without regard to accents, and coordinates as before. An empty search lists the commanders and the countries. Its names load when a reader comes to it, at most 0.3 MB compressed. Places, such as towns, are not in it.
+- **A country or a commander has a page** with its wars in order of time, and for a commander a summary and the trips between wars. From there a reader follows all the steps as one story. A war links to its countries and commanders.
+- **A journey** is drawn as World at War draws it: solid by land, dashed by water, with a movement the way the commander went, which stands still for readers who want less motion. The names of the map make room for it.
+- **Links** hold the story and its step. A link that names only a story, such as `?war=great-northern-war`, goes to its place and date. The back button leaves a story, and turning steps adds nothing to the history. The address changes at most four times a second, because browsers refuse more.
+- **The credits** stand behind a button on a phone, and in full on larger screens.
+- **Checks:** the order of steps equals World at War's own code for all 210 countries and 11 commanders (`worldAtWar.test.ts`). At a phone's size with the CPU slowed four times, no frame is late while a journey shows, at rest or while the map moves.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

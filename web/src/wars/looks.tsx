@@ -25,6 +25,12 @@ export type Ink = keyof typeof INKS;
 /** Sets `--ink` for an element and what is in it. The map frame is always light, the panel follows the reader's setting. */
 export const inkStyle = (ink: Ink) => ({ '--ink': `light-dark(${INKS[ink][0]}, ${INKS[ink][1]})` }) as CSSProperties;
 
+/**
+ * The lines a leg of a journey is drawn with, the lowest first: solid with running dots by
+ * land, dashed by water. World at War draws them the same way.
+ */
+export const journeyPaths = (water: boolean) => (water ? ['casing', 'water'] : ['casing', 'land', 'flow']);
+
 /** A marker's glyph around (0, 0). */
 export const MARKERS = {
   battle: <><circle r="7" className="m-fill" /><path d="M-3.1,-3.1L3.1,3.1M3.1,-3.1L-3.1,3.1" className="m-line" /></>,

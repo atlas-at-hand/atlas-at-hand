@@ -1,23 +1,30 @@
-// The wars of a year, and one war told step by step.
+// The wars of a year, and one story told step by step: a war, or the steps of a country or a commander.
 
-import { type CSSProperties, useEffect, useMemo } from 'react';
-import { formatSpan, formatWritten, formatYear } from '../chronology';
-import { eraLabels, locale, t } from '../i18n';
-import type { Polity } from '../regions/timeline';
-import { inkStyle, MARKERS, type Pattern } from '../wars/looks';
-import { inkOf, type LegendLine, legendOf, type LegendWords, type StepLink, type War, type WarEntry, warsIn } from '../wars/wars';
+import { type CSSProperties, type ReactNode, useEffect, useMemo } from 'react';
+import { formatSpan, formatYear } from '../chronology';
+import type { Told } from '../data/wars';
+import { countryName, eraLabels, locale, t } from '../i18n';
+import type { CommanderEntry, Polity } from '../regions/timeline';
+import type { Story } from '../state/mapState';
+import { inkStyle, journeyPaths, MARKERS, type Pattern } from '../wars/looks';
+import type { Chapter } from '../wars/stories';
+import { inkOf, type LegendLine, legendOf, type LegendWords, type Step, type StepLink, type War, type WarEntry, warsIn } from '../wars/wars';
+import { stepCount, warYears, written } from './words';
 
-const circa = (date: string) => t('warCirca', { date });
-/** A date of the source's text, for the page. */
-export const written = (date: string) => formatWritten(date, { locale, eraLabels, circa });
+type OnOpen = (story: Story) => void;
 
-const years = ({ start, end, circa: about }: Pick<WarEntry, 'start' | 'end' | 'circa'>) =>
-  formatSpan(start, end, {
-    locale, eraLabels, today: t('warOngoing'),
-    circa, approximate: [about?.includes('s') ?? false, about?.includes('e') ?? false],
-  });
+function WarRow({ war, steps, onClick }: { war: WarEntry; steps: number; onClick: () => void }) {
+  return (
+    <li>
+      <button type="button" onClick={onClick}>
+        {war.name}
+        <span className="meta">{warYears(war)}, {stepCount(steps)}</span>
+      </button>
+    </li>
+  );
+}
 
-export function WarList({ wars, year, onOpen }: { wars: readonly WarEntry[] | null; year: number; onOpen: (id: string, step: number) => void }) {
+export function WarList({ wars, year, onOpen }: { wars: readonly WarEntry[] | null; year: number; onOpen: OnOpen }) {
   const now = useMemo(() => (wars ? warsIn(wars, year) : []), [wars, year]);
   return (
     <section className="wars" data-testid="war-list">
@@ -26,16 +33,7 @@ export function WarList({ wars, year, onOpen }: { wars: readonly WarEntry[] | nu
       {wars !== null && now.length === 0 && <p className="hint">{t('warsNone')}</p>}
       {now.length > 0 && (
         <ul>
-          {now.map((war) => (
-            <li key={war.id}>
-              <button type="button" onClick={() => onOpen(war.id, 0)}>
-                {war.name}
-                <span className="meta">
-                  {years(war)}, {war.steps === 0 ? t('warNoSteps') : war.steps === 1 ? t('warOneStep') : t('warSteps', { count: war.steps })}
-                </span>
-              </button>
-            </li>
-          ))}
+          {now.map((war) => <WarRow key={war.id} war={war} steps={war.steps} onClick={() => onOpen({ kind: 'war', id: war.id, step: 0 })} />)}
         </ul>
       )}
     </section>
@@ -43,17 +41,16 @@ export function WarList({ wars, year, onOpen }: { wars: readonly WarEntry[] | nu
 }
 
 interface StoryProps {
-  /** Null while it loads. */
-  war: War | null;
-  /** The number of its step. */
-  at: number;
+  story: Story;
+  told: Told;
+  commanders: readonly CommanderEntry[];
   polities: readonly Polity[];
   /** Who holds each area on the map. */
   owners: Int16Array | null;
   /** The number of the marker whose text is open. */
   marker: number | null;
   onMarker: (marker: number | null) => void;
-  onOpen: (id: string, step: number) => void;
+  onOpen: OnOpen;
   onClose: () => void;
 }
 
@@ -62,108 +59,205 @@ const WORDS: LegendWords = {
   moves: (side) => (side === null ? t('moves') : t('sideMoves', { side })),
   success: (side) => (side === null ? t('neutral') : t('sideSuccess', { side })),
   change: (from, to) => t('landChange', { from, to }),
+  journey: (water) => t(water ? 'journeyWater' : 'journeyLand'),
 };
 
-export function WarStory({ war, at, polities, owners, marker, onMarker, onOpen, onClose }: StoryProps) {
-  const step = war?.steps[at];
-  const last = (war?.steps.length ?? 0) - 1;
+/** The panel of a story: its step, or the page of a country or a commander. */
+export function StoryPanel(props: StoryProps) {
+  const { story, told, commanders, onOpen, onClose } = props;
+  const { lens, war, step, at, total, inWar } = told;
+  const name = story.kind === 'country' ? countryName(story.id)
+    : story.kind === 'commander' ? (commanders.find(({ id }) => id === story.id)?.name ?? '') : null;
+  const page = story.step === null;
+
   useEffect(() => {
-    if (!war) return;
+    if (page || total === 0) return;
     const turn = (event: KeyboardEvent) => {
       // Fields and the map use these keys themselves.
       const inside = event.target instanceof Element && event.target.closest('input, select, textarea, canvas');
       if (inside || event.ctrlKey || event.metaKey || event.altKey) return;
       const next = event.key === 'ArrowRight' ? at + 1 : event.key === 'ArrowLeft' ? at - 1 : -1;
-      if (next < 0 || next > last) return;
+      if (next < 0 || next >= total) return;
       event.preventDefault();
-      onOpen(war.id, next);
+      onOpen({ ...story, step: next });
     };
     window.addEventListener('keydown', turn);
     return () => window.removeEventListener('keydown', turn);
-  }, [war, at, last, onOpen]);
-  const legend = useMemo(
-    () => (war && step ? legendOf(war, step, polities, owners, WORDS) : []),
-    [war, step, polities, owners],
-  );
+  }, [story, page, at, total, onOpen]);
+
+  // A commander's trips lie between the wars, under the commander's name.
+  const trip = step?.journey !== undefined;
   return (
     <section className="war" data-testid="war-story">
-      <button type="button" className="back" onClick={onClose}>‹ {t('warBack')}</button>
-      {!war && <p className="hint">{t('warLoading')}</p>}
-      {war && (
+      {page || name === null
+        ? <button type="button" className="back" onClick={onClose}>‹ {t('warBack')}</button>
+        : <button type="button" className="back" onClick={() => onOpen({ ...story, step: null })}>‹ {name}</button>}
+      {page && <LensPage {...props} name={name ?? ''} />}
+      {!page && !war && <p className="hint">{t('warLoading')}</p>}
+      {!page && war && (
         <>
-          <h2>{war.name}</h2>
-          <p className="meta">{years(war)}</p>
+          {/* The way back above names the commander. */}
+          <h2>{trip ? t('trip') : war.name}</h2>
+          {!trip && <p className="meta">{warYears(war)}</p>}
           {step && (
             <>
               <nav className="steps">
-                <button type="button" disabled={at === 0} onClick={() => onOpen(war.id, at - 1)}>{t('stepPrevious')}</button>
-                <span>{t('stepPosition', { number: at + 1, total: last + 1 })}</span>
-                <button type="button" disabled={at === last} onClick={() => onOpen(war.id, at + 1)}>{t('stepNext')}</button>
+                <button type="button" disabled={at === 0} onClick={() => onOpen({ ...story, step: at - 1 })}>{t('stepPrevious')}</button>
+                <span>{t('stepPosition', { number: at + 1, total })}</span>
+                <button type="button" disabled={at === total - 1} onClick={() => onOpen({ ...story, step: at + 1 })}>{t('stepNext')}</button>
               </nav>
-              <div aria-live="polite">
-                <h3>{step.title}</h3>
-                <p className="meta">{written(step.date)}{step.outcome && `, ${t('stepOutcome').toLowerCase()}`}</p>
-              </div>
-              {step.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-              {step.link && <p><Link link={step.link} onOpen={onOpen} /></p>}
-              {step.battle && <p><WebLink url={step.battle.url}>{t('warBattle', { name: step.battle.name })}</WebLink></p>}
-              {step.facts.length > 0 && (
-                <dl>
-                  {step.facts.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}
-                </dl>
-              )}
-              {step.markers.length > 0 && (
-                <>
-                  <h4>{t('warMarkers')}</h4>
-                  <ul className="chips">
-                    {step.markers.map(({ kind, side, name }, i) => (
-                      <li key={i}>
-                        <button type="button" aria-pressed={marker === i} style={inkStyle(inkOf(war, side))} onClick={() => onMarker(marker === i ? null : i)}>
-                          <svg viewBox="-9 -9 18 18" width="18" height="18" aria-hidden="true">{MARKERS[kind]}</svg>
-                          {name}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {legend.length > 0 && (
-                <>
-                  <h4>{t('warLegend')}</h4>
-                  <ul className="war-legend" data-testid="war-legend">
-                    {legend.map((line, i) => <li key={i}><Sign line={line} />{line.text}</li>)}
-                  </ul>
-                </>
-              )}
+              <StepText {...props} war={war} step={step} />
             </>
           )}
           {!step && <p className="hint">{t('warNoStory')}</p>}
-          <details open={!step}>
-            <summary>{t('warAbout')}</summary>
-            <p>{war.summary}</p>
-            {war.notes.map((note, i) => <p key={i}>{note}</p>)}
-            {war.sources.length > 0 && (
-              <>
-                <h4>{t('warSources')}</h4>
-                <ul>
-                  {war.sources.map(({ title, url }, i) => <li key={i}>{url ? <WebLink url={url}>{title}</WebLink> : title}</li>)}
-                </ul>
-              </>
-            )}
-          </details>
+          {name !== null && !trip && (
+            <p>
+              <button type="button" className="link" onClick={() => onOpen({ kind: 'war', id: war.id, step: inWar })}>
+                {t('warFollowOnly', { war: war.name })}
+              </button>
+            </p>
+          )}
+          {!trip && (
+            <details open={!step}>
+              <summary>{t('warAbout')}</summary>
+              <p>{war.summary}</p>
+              <Background notes={war.notes} sources={war.sources} />
+              <Links title={t('warCommanders')} links={(war.commanders ?? []).map((id) => [commanders.find((c) => c.id === id)?.name ?? id, { kind: 'commander', id, step: null }])} onOpen={onOpen} />
+              <Links title={t('warCountries')} links={war.countries.map((id) => [countryName(id), { kind: 'country', id, step: null }])} onOpen={onOpen} />
+            </details>
+          )}
         </>
       )}
+      {!page && lens && total === 0 && <p className="hint">{t('warNoStory')}</p>}
     </section>
   );
 }
 
-function WebLink({ url, children }: { url: string; children: string }) {
+/** The page of a country or a commander, with the way into their story. */
+function LensPage({ story, told: { lens }, commanders, onOpen, name }: StoryProps & { name: string }) {
+  const commander = story.kind === 'commander' ? commanders.find(({ id }) => id === story.id) : undefined;
+  const open = (chapter: Chapter) =>
+    // A war told only in short, or with no step about this country, opens as itself.
+    onOpen(chapter.at === null && 'war' in chapter ? { kind: 'war', id: chapter.war.id, step: 0 } : { ...story, step: chapter.at });
+  return (
+    <>
+      <h2>{name}</h2>
+      {commander && <p className="meta">{formatSpan(commander.born, commander.died, { locale, eraLabels, today: '', circa: String })}</p>}
+      {!lens && <p className="hint">{t('storyLoading')}</p>}
+      {lens && (
+        <>
+          {lens.commander && <p>{lens.commander.summary}</p>}
+          {story.kind === 'country' && <p className="hint">{t('countryWars', { country: name })}</p>}
+          {lens.stops.length > 0 && (
+            <button type="button" className="follow" onClick={() => onOpen({ ...story, step: 0 })}>
+              {t('follow', { steps: stepCount(lens.stops.length) })}
+            </button>
+          )}
+          <div className="wars">
+            <ul>
+              {lens.chapters.map((chapter, i) => ('war' in chapter
+                ? <WarRow key={i} war={chapter.war} steps={chapter.steps} onClick={() => open(chapter)} />
+                : (
+                  <li key={i}>
+                    <button type="button" onClick={() => open(chapter)}>
+                      {chapter.trip.title}
+                      <span className="meta">{written(chapter.trip.date)}, {t('trip').toLowerCase()}</span>
+                    </button>
+                  </li>
+                )))}
+            </ul>
+          </div>
+          {lens.commander && (
+            <details>
+              <summary>{t('commanderAbout')}</summary>
+              <Background notes={lens.commander.notes} sources={lens.commander.sources} />
+            </details>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+function StepText({ war, step, polities, owners, marker, onMarker, onOpen }: StoryProps & { war: War; step: Step }) {
+  const legend = useMemo(() => legendOf(war, step, polities, owners, WORDS), [war, step, polities, owners]);
+  return (
+    <>
+      <div aria-live="polite">
+        <h3>{step.title}</h3>
+        <p className="meta">{written(step.date)}{step.outcome && `, ${t('stepOutcome').toLowerCase()}`}</p>
+      </div>
+      {step.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      {step.link && <p><Link link={step.link} onOpen={onOpen} /></p>}
+      {step.battle && <p><WebLink url={step.battle.url}>{t('warBattle', { name: step.battle.name })}</WebLink></p>}
+      {step.facts.length > 0 && (
+        <dl>
+          {step.facts.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      )}
+      {step.markers.length > 0 && (
+        <>
+          <h4>{t('warMarkers')}</h4>
+          <ul className="chips">
+            {step.markers.map(({ kind, side, name }, i) => (
+              <li key={i}>
+                <button type="button" aria-pressed={marker === i} style={inkStyle(inkOf(war, side))} onClick={() => onMarker(marker === i ? null : i)}>
+                  <svg viewBox="-9 -9 18 18" width="18" height="18" aria-hidden="true">{MARKERS[kind]}</svg>
+                  {name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {legend.length > 0 && (
+        <>
+          <h4>{t('warLegend')}</h4>
+          <ul className="war-legend" data-testid="war-legend">
+            {legend.map((line, i) => <li key={i}><Sign line={line} />{line.text}</li>)}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+function Background({ notes, sources }: Pick<War, 'notes' | 'sources'>) {
+  return (
+    <>
+      {notes.map((note, i) => <p key={i}>{note}</p>)}
+      {sources.length > 0 && (
+        <>
+          <h4>{t('warSources')}</h4>
+          <ul>
+            {sources.map(({ title, url }, i) => <li key={i}>{url ? <WebLink url={url}>{title}</WebLink> : title}</li>)}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+/** Ways on to the stories of others. */
+function Links({ title, links, onOpen }: { title: string; links: [name: string, story: Story][]; onOpen: OnOpen }) {
+  if (links.length === 0) return null;
+  return (
+    <>
+      <h4>{title}</h4>
+      <ul className="chips">
+        {links.map(([name, story]) => <li key={story.id}><button type="button" onClick={() => onOpen(story)}>{name}</button></li>)}
+      </ul>
+    </>
+  );
+}
+
+function WebLink({ url, children }: { url: string; children: ReactNode }) {
   return <a href={url} target="_blank" rel="noreferrer">{children}</a>;
 }
 
-function Link({ link, onOpen }: { link: StepLink; onOpen: StoryProps['onOpen'] }) {
+function Link({ link, onOpen }: { link: StepLink; onOpen: OnOpen }) {
   if ('url' in link) return <WebLink url={link.url}>{link.text}</WebLink>;
-  return <button type="button" className="link" onClick={() => onOpen(link.war, link.step)}>{link.text}</button>;
+  return <button type="button" className="link" onClick={() => onOpen({ kind: 'war', id: link.war, step: link.step })}>{link.text}</button>;
 }
 
 /** The sign of a legend line. Those of the map keep the map's light ground behind them. */
@@ -178,6 +272,12 @@ function Sign({ line }: { line: LegendLine }) {
         <svg width="22" height="12" aria-hidden="true" className="arrow" style={inkStyle(line.ink)}>
           <path d="M1,6H15" />
           <path className="head" d="M21,6L14,2.5L15.6,6L14,9.5Z" />
+        </svg>
+      );
+    case 'journey':
+      return (
+        <svg width="22" height="12" aria-hidden="true" className="journey">
+          {journeyPaths(line.water).map((name) => <path key={name} className={name} d="M2,6H20" />)}
         </svg>
       );
     case 'marker':

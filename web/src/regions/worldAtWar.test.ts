@@ -12,7 +12,8 @@ import { type People, Peoples } from './peoples';
 import { type ChangeFile, endOf, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import type { RegionFile } from './topology';
 import { AREA_LOOKS, INKS, MARKERS } from '../wars/looks';
-import type { War, WarEntry } from '../wars/wars';
+import { commanderStops, countryStops, type StepLine, type Stop } from '../wars/stories';
+import type { Commander, War, WarEntry } from '../wars/wars';
 
 const SOURCE = resolve(import.meta.dirname, '../../../world-at-war');
 const read = <T>(...path: string[]) => JSON.parse(readFileSync(resolve(...path), 'utf8')) as T;
@@ -114,6 +115,22 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
         names(map.peoples.map(({ p, r }: any) => ({ name: p.name, shape: r.rings }))))
         && equal(moves.map(({ people, path }) => [people.name, path]), map.moves.map(({ p, m }: any) => [p.name, m.path]));
     })).toEqual([]);
+  });
+
+  it('tells the story of every country and commander in the same order', async () => {
+    const { countrySteps, commanderSteps } = await module('lenses.js');
+    const [wars, lines] = [read<WarEntry[]>(release, index.wars), read<StepLine[][]>(release, index.steps)];
+    const details = Object.assign({}, ...B.buckets.catalogue.map((bucket: string) => built(`catalogue/${bucket}.json`)));
+    const theirWars = built<any[]>('wars.json').map((war) => ({ ...war, ...details[war.id] }));
+    const order = (stops: Stop[]) => stops.map((stop) => ('trip' in stop ? `trip ${stop.trip}` : `${wars[stop.war]!.id} ${stop.step}`));
+    const theirOrder = (stops: any[]) => stops.map(({ w, s, trip }) => (trip === undefined ? `${w} ${s}` : `trip ${trip}`));
+    expect(Object.keys(index.countries).length).toBeGreaterThan(200);
+    for (const code of Object.keys(index.countries)) expect(order(countryStops(wars, lines, code)), code).toEqual(theirOrder(countrySteps(theirWars, code)));
+    for (const { id } of index.commanders) {
+      const { trips } = read<Commander>(release, `world-at-war/commanders/${id}.json`);
+      const theirs = built<any>(`commanders/${id}.json`).trips.map(({ when }: any) => ({ w: when }));
+      expect(order(commanderStops(wars, lines, id, trips)), id).toEqual(theirOrder(commanderSteps(theirWars, id, theirs)));
+    }
   });
 
   it('shows every step of every war with the same borders, water, peoples and names', { timeout: 300_000 }, async () => {

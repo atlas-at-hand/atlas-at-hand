@@ -1,6 +1,5 @@
-import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
-import { parseCoordinates } from './coordinates';
 import {
   type ActiveLayer,
   activeLayers,
@@ -10,12 +9,13 @@ import {
   groundOf,
   reconstructions,
   useCatalogue,
+  dataUrl,
+  type VectorSet,
 } from './data/catalogue';
 import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
-import type { VectorSet } from './data/catalogue';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, useRegionScene, useTimeline } from './data/vectors';
-import { loadWar, useMoment, useWar, useWarList } from './data/wars';
+import { loadStep, useFile, useMoment, useStory } from './data/wars';
 import { fitBox, type View } from './gl/view';
 import { type Peoples } from './regions/peoples';
 import { endOf, shows, type Timeline, yearOf } from './regions/timeline';
@@ -27,17 +27,21 @@ import {
   MAX_YEAR,
   MEASURING,
   MIN_YEAR,
+  type Story,
   type Variant,
   VARIANTS,
   type VariantLayer,
   variantOf,
   VIEW_MODES,
 } from './state/mapState';
-import { store, useMapState } from './state/store';
+import { openedWithoutPlace, store, useMapState } from './state/store';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
+import { Search } from './views/Search';
 import { TextView } from './views/TextView';
-import { WarList, WarStory } from './views/WarPanel';
+import { StoryPanel, WarList } from './views/WarPanel';
+import type { StepLine } from './wars/stories';
+import type { WarEntry } from './wars/wars';
 
 // Height for the camera after a coordinate search, in metres.
 const SEARCH_HEIGHT = 1_500_000;
@@ -89,18 +93,26 @@ export function App() {
   const [vectorError, setVectorError] = useState<string | null>(null);
   const failed = useCallback((error: unknown) => setVectorError(error instanceof Error ? error.message : String(error)), []);
   useEffect(() => setVectorError(null), [vectors, state.year, state.compareYear]);
-  const timeline = useTimeline(state.release, vectors, [state.year, state.compareYear], failed);
+  const [searching, setSearching] = useState(false);
+  const warSet = catalogue?.vectors?.find((set) => set.layer === 'wars');
+  // The search and a story need the timeline's index at any date.
+  const anyDate = (searching || state.story !== null) && warSet ? warSet.first_year : null;
+  const timeline = useTimeline(state.release, anyDate === null ? vectors : catalogue!.vectors!, [state.year, state.compareYear, anyDate], failed);
+  const index = timeline?.index ?? null;
   const peoples = usePeoples(state.release, vectors, timeline, failed);
   const names = useNames(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
   const natural = layers.some((layer) => layer.kind === 'landscape');
   const coasts = !state.layers.includes('coastline') && !natural;
-  const warring = state.layers.includes('wars') && vectors.some((set) => set.layer === 'wars') ? state.war : null;
-  const wars = useWarList(state.release, state.layers.includes('wars') ? timeline : null, failed);
-  const war = useWar(state.release, timeline, warring?.id ?? null, failed);
-  // A link may name a step that is not there.
-  const at = Math.min(warring?.step ?? 0, Math.max(0, (war?.steps.length ?? 0) - 1));
-  const step = war?.steps[at] ?? null;
+  const story = state.layers.includes('wars') && warSet ? state.story : null;
+  const wars = useFile<WarEntry[]>(index && (searching || state.layers.includes('wars')) ? dataUrl(state.release, index.wars) : null, failed);
+  const steps = useFile<StepLine[][]>(index && searching ? dataUrl(state.release, index.steps) : null, failed);
+  const found = useMemo(
+    () => (index && wars && steps ? { countries: index.countries, commanders: index.commanders, wars, steps } : null),
+    [index, wars, steps],
+  );
+  const told = useStory(state.release, index, story, failed);
+  const { war, step } = told;
   const moment = useMoment(state.year, war, step);
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
   const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, failed);
@@ -109,24 +121,52 @@ export function App() {
   const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
+
   useEffect(() => {
     // The date is the step's, whatever a link says.
-    if (warring && step && state.year !== yearOf(step.name_date)) store.setWar(warring, yearOf(step.name_date));
-  }, [warring, step, state.year]);
-  const openWar = useCallback(async (id: string, number: number) => {
-    if (!timeline) return;
+    if (story && step && state.year !== yearOf(step.name_date)) store.setStory(story, yearOf(step.name_date));
+  }, [story, step, state.year]);
+  useEffect(() => {
+    // A link may name a story that is not there.
+    if (!story || !index || !wars) return;
+    const known = story.kind === 'war' ? wars.some(({ id }) => id === story.id)
+      : story.kind === 'country' ? Object.hasOwn(index.countries, story.id) : index.commanders.some(({ id }) => id === story.id);
+    if (!known) store.setStory(null);
+  }, [story, index, wars]);
+
+  /** Show a place, given by its middle and its size in kilometres. */
+  const flyTo = useCallback(([lon, lat, width, height]: readonly [number, number, number, number]) => {
+    const fit = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) =>
+      fitBox(view.viewport, view.projection, { lon, lat }, width, height, covered);
+    if (!link.fly(fit)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+  }, [link]);
+  const opening = useRef(0);
+  const openStory = useCallback(async (next: Story) => {
+    if (!index) return;
+    // Of two stories opened quickly, the last one shows.
+    const turn = ++opening.current;
     try {
-      const next = (await loadWar(state.release, timeline, id)).steps[number];
-      store.setWar({ id, step: number }, next && yearOf(next.name_date));
-      if (!next) return;
-      const [lon, lat, width, height] = next.view;
-      const fit = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) =>
-        fitBox(view.viewport, view.projection, { lon, lat }, width, height, covered);
-      if (!link.fly(fit)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+      const to = await loadStep(state.release, index, next);
+      if (turn !== opening.current) return;
+      store.setStory(next, to ? yearOf(to.name_date) : undefined);
+      const place = to?.view ?? (next.kind === 'country' ? index.countries[next.id] : null);
+      if (place) flyTo(place);
     } catch (error) {
       failed(error);
     }
-  }, [timeline, state.release, link, failed]);
+  }, [index, state.release, flyTo, failed]);
+  const placeless = useRef(openedWithoutPlace);
+  useEffect(() => {
+    const place = step?.view ?? (story?.kind === 'country' && story.step === null ? index?.countries[story.id] : null);
+    if (!placeless.current || !place) return;
+    placeless.current = false;
+    flyTo(place);
+  }, [step, story, index, flyTo]);
+
+  const panel = useRef<HTMLElement>(null);
+  const opened = story && `${story.kind} ${story.id} ${story.step === null}`;
+  // A story stands at the top of the panel, above the list it was opened from.
+  useEffect(() => void (opened && panel.current?.scrollTo(0, 0)), [opened]);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
     const year = second ? state.compareYear! : state.year;
@@ -143,7 +183,7 @@ export function App() {
         layers={second ? compareLayers : layers}
         regions={scene}
         names={second ? compareNames : mapNames}
-        waiting={status === 'loading' || ((loading || (warring !== null && war === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || (story !== null && story.step !== null && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -179,25 +219,32 @@ export function App() {
   );
   return (
     <div className="app">
-      <aside className="panel">
+      <aside className="panel" ref={panel}>
         <h1>{t('appTitle')}</h1>
-        {warring && (
-          <WarStory
-            war={war}
-            at={at}
+        {story && (
+          <StoryPanel
+            story={story}
+            told={told}
+            commanders={index?.commanders ?? []}
             polities={timeline?.index.polities ?? []}
             owners={regions.scene?.states?.owners ?? null}
             marker={marker}
             onMarker={setMarker}
-            onOpen={openWar}
-            onClose={() => store.setWar(null)}
+            onOpen={openStory}
+            onClose={() => store.setStory(null)}
           />
         )}
-        <SearchBox />
+        <Search
+          index={found}
+          names={warSet !== undefined}
+          onWanted={() => setSearching(true)}
+          onOpen={openStory}
+          onPlace={(place) => store.setCamera({ ...place, height: SEARCH_HEIGHT })}
+        />
         <DateControl id="date" label={t('date')} year={state.year} onChange={store.setYear} />
         <CompareControl compareYear={state.compareYear} />
-        {!warring && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
-          <WarList wars={wars} year={state.year} onOpen={openWar} />
+        {!story && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
+          <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
         {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
         {status === 'error' && <p className="error">{t('catalogueError')}</p>}
@@ -384,35 +431,6 @@ function LayerStatus({ entry, compared }: { entry: ActiveLayer | undefined; comp
       </ul>
       {!entry.product.publishable && <p className="notice">{t('internalOnly')}</p>}
     </div>
-  );
-}
-
-function SearchBox() {
-  const [query, setQuery] = useState('');
-  const [invalid, setInvalid] = useState(false);
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const target = parseCoordinates(query);
-    setInvalid(target === null);
-    if (target) store.setCamera({ ...target, height: SEARCH_HEIGHT });
-  };
-  return (
-    <form onSubmit={submit} role="search">
-      <label htmlFor="search">{t('search')}</label>
-      <input
-        id="search"
-        value={query}
-        placeholder={t('searchPlaceholder')}
-        aria-invalid={invalid}
-        aria-describedby={invalid ? 'search-error' : undefined}
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      {invalid && (
-        <p id="search-error" className="error">
-          {t('searchInvalid')}
-        </p>
-      )}
-    </form>
   );
 }
 

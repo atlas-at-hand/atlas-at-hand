@@ -33,6 +33,14 @@ export interface TreatyLine {
   lines: [number, number][][];
 }
 
+export interface CommanderEntry {
+  id: string;
+  name: string;
+  /** Years. */
+  born: number;
+  died: number;
+}
+
 export interface RegionIndex {
   regions: string;
   polities: Polity[];
@@ -47,6 +55,12 @@ export interface RegionIndex {
   peoples: string;
   /** The list of wars.ts. Each war's own file lies in the folder of the same name. */
   wars: string;
+  /** The steps of all wars in short (wars/stories.ts). */
+  steps: string;
+  /** Today's countries by ISO code: the middle of their land, and its width and height in kilometres. Null without a place. */
+  countries: Record<string, [lon: number, lat: number, width: number, height: number] | null>;
+  /** In order of birth. Each one's own file lies in the folder "commanders". */
+  commanders: CommanderEntry[];
   /** The file of names.ts. */
   names: string;
 }

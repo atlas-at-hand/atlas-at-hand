@@ -9,6 +9,8 @@ import {
   type MapState,
   normalizeCamera,
   normalizePoint,
+  type Story,
+  STORY_KINDS,
   type Variant,
   type VariantLayer,
   VARIANTS,
@@ -17,8 +19,8 @@ import {
 } from './mapState';
 
 const RELEASE = /^[a-z0-9][a-z0-9._-]*$/;
-/** The id becomes part of a path. */
-const WAR = /^[a-z0-9][a-z0-9-]*$/;
+/** The id of a war or a commander becomes part of a path, and a country's is its ISO code. */
+const STORY = { war: /^[a-z0-9][a-z0-9-]*$/, commander: /^[a-z0-9][a-z0-9-]*$/, country: /^[a-z]{2}$/ };
 
 export function encodeState(state: MapState): string {
   const { lat, lon, height } = state.camera;
@@ -38,9 +40,9 @@ export function encodeState(state: MapState): string {
   if (variants.length) params.set('var', variants.join(','));
   if (state.inspect) params.set('p', `${state.inspect.lat},${state.inspect.lon}`);
   // Steps count from 1 in links, as on the page.
-  if (state.war) {
-    params.set('war', state.war.id);
-    params.set('step', String(state.war.step + 1));
+  if (state.story) {
+    params.set(state.story.kind, state.story.id);
+    if (state.story.step !== null) params.set('step', String(state.story.step + 1));
   }
   return params.toString();
 }
@@ -57,9 +59,19 @@ function decodeVariants(raw: string | null): MapState['variants'] {
   return variants;
 }
 
-function decodeWar(id: string | null, step: string | null): MapState['war'] {
-  if (id === null || !WAR.test(id)) return null;
-  return { id, step: /^[1-9]\d{0,3}$/.test(step ?? '') ? Number(step) - 1 : 0 };
+function decodeStory(params: URLSearchParams): Story | null {
+  const kind = STORY_KINDS.find((name) => params.has(name));
+  const id = kind && params.get(kind)!;
+  if (!id || !STORY[kind].test(id)) return null;
+  const step = params.get('step') ?? '';
+  // A war has no page of its own, so it starts at its first step.
+  return { kind, id, step: /^[1-9]\d{0,3}$/.test(step) ? Number(step) - 1 : kind === 'war' ? 0 : null };
+}
+
+/** Whether a link names a story but no place, so that the map has to find the place. */
+export function lacksPlace(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return decodeStory(params) !== null && !['lat', 'lon', 'h'].some((name) => params.has(name));
 }
 
 function decodePoint(raw: string | null): MapState['inspect'] {
@@ -100,6 +112,6 @@ export function decodeState(search: string, defaults: MapState = DEFAULT_STATE):
     variants: params.has('var') ? decodeVariants(params.get('var')) : defaults.variants,
     inspect: params.has('p') ? decodePoint(params.get('p')) : defaults.inspect,
     compareYear: params.has('t2') && Number.isFinite(number('t2', NaN)) ? clampYear(number('t2', 0)) : defaults.compareYear,
-    war: params.has('war') ? decodeWar(params.get('war'), params.get('step')) : defaults.war,
+    story: STORY_KINDS.some((kind) => params.has(kind)) ? decodeStory(params) : defaults.story,
   };
 }

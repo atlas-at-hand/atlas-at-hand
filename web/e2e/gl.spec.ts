@@ -529,3 +529,90 @@ test('a war opens from the list and is followed step by step, and the link keeps
   await expect(story).toContainText('They never liked each other.');
   await expect(overlay).toHaveCount(0);
 });
+
+test('the search opens a country, and the back button leaves its story', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  // Long before the first war, and with that layer off.
+  await open(page, '&t=-9999&layers=ice&mode=flat');
+  const search = page.getByRole('combobox', { name: 'Search' });
+  await search.click();
+  // Commanders and countries are listed before anything is typed.
+  const options = page.getByRole('option');
+  await expect(options).toHaveText([/^General Rust/, 'Norway', 'Sweden', 'Vatican City']);
+  await search.fill('swed');
+  await expect(options).toHaveText(['Sweden']);
+  await search.press('Enter');
+  const story = page.getByTestId('war-story');
+  await expect(story.getByRole('heading', { name: 'Sweden' })).toBeVisible();
+  await expect(story.getByRole('listitem')).toHaveText([/^Old feud.*summary only/, /^Island War.*2 steps/]);
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(20);
+  expect([params(page).get('country'), params(page).get('t'), params(page).has('step')]).toEqual(['se', '-9999', false]);
+
+  await story.getByRole('button', { name: 'Follow the story, 2 steps' }).click();
+  await expect(story).toContainText('Red marches');
+  await expect.poll(() => params(page).get('t')).toBe('1648');
+  // The war's second step is about Norway alone.
+  await story.getByRole('button', { name: 'Next' }).click();
+  await expect(story).toContainText('The island is Blue');
+  await expect(story).toContainText('Step 2 of 2');
+  // The view has come to rest.
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(110);
+
+  await page.goBack();
+  await expect(story.getByRole('heading', { name: 'Sweden' })).toBeVisible();
+  await expect.poll(() => params(page).get('t')).toBe('-9999');
+  await page.goBack();
+  await expect(story).toHaveCount(0);
+  await page.goForward();
+  await page.goForward();
+  await expect(story).toContainText('Step 2 of 2');
+});
+
+test('a link to a commander finds its place, and shows a journey between wars', async ({ page }) => {
+  await open(page, '&commander=general-rust&step=2&layers=states,wars&mode=flat');
+  const story = page.getByTestId('war-story');
+  await expect(story).toContainText('The way home');
+  await expect.poll(() => params(page).get('t')).toBe('1648');
+  // By land, then back by sea.
+  const journey = page.getByTestId('step-overlay').locator('.journey');
+  await expect(journey.locator('.land')).toHaveCount(1);
+  await expect(journey.locator('.water')).toHaveCount(1);
+  await expect(journey.locator('circle')).toHaveCount(3);
+  await expect(journey.locator('.water')).toHaveAttribute('d', /^M[\d.]+,[\d.]+C/);
+  await expect(page.getByTestId('war-legend')).toContainText('The way by sea or river');
+  // The map went to the step's view, about the middle of the journey.
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(0);
+
+  await story.getByRole('button', { name: '‹ General Rust' }).click();
+  await expect(story).toContainText('Rust led the Reds.');
+  await expect(story.getByRole('listitem')).toHaveText([/^Island War.*2 steps/, /^The way home.*journey between wars/]);
+});
+
+test('the search finds a step of a war, and says when there is nothing', async ({ page }) => {
+  await open(page, '&t=1648&layers=wars&mode=flat');
+  const search = page.getByRole('combobox', { name: 'Search' });
+  await search.fill('xyz');
+  await expect(page.getByText(/^Nothing found/)).toBeVisible();
+  await search.fill('sails');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('option', { name: /Blue sails/ })).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('war-story')).toContainText('Step 2 of 3');
+});
+
+test('a link to a story that is not there opens the map without it', async ({ page }) => {
+  await open(page, '&t=1648&layers=wars&mode=flat&country=xx');
+  await expect(page.getByTestId('war-list')).toBeVisible();
+  await expect.poll(() => params(page).has('country')).toBe(false);
+});
+
+test('a phone shows the credits behind a button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await open(page, '&layers=ice&mode=flat');
+  const credits = page.locator('.credits p');
+  await expect(credits).toBeHidden();
+  await page.getByRole('button', { name: 'Sources of the map' }).click();
+  await expect(credits).toBeVisible();
+  await page.setViewportSize({ width: 900, height: 600 });
+  await expect(credits).toBeVisible();
+});

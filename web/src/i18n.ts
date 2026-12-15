@@ -9,8 +9,17 @@ import type { AreaStyle, MarkerKind } from './wars/looks';
 const en = {
   appTitle: 'Atlas at hand',
   search: 'Search',
-  searchPlaceholder: 'Coordinates, such as 59.33N 18.07E',
-  searchInvalid: 'Enter latitude and longitude. Feature name search is not available yet.',
+  searchPlaceholder: 'Country, commander or war',
+  searchInvalid: 'Nothing found. Search for a country, a commander or a war, or enter coordinates such as 59.33N 18.07E.',
+  searchLoading: 'Loading the names.',
+  searchNothing: 'Nothing found. The search knows today’s countries, commanders, wars and coordinates such as 59.33N 18.07E.',
+  searchMore: 'and {count} more',
+  searchPlace: 'Go to {place}',
+  found: 'Found',
+  'found.commanders': 'Commanders',
+  'found.countries': 'Countries',
+  'found.wars': 'Wars',
+  'found.steps': 'Steps of wars',
   date: 'Date',
   dateInvalid: 'Enter a year with BCE or CE, such as 12000 BCE.',
   layers: 'Layers',
@@ -86,6 +95,17 @@ const en = {
   warOngoing: 'today',
   warCirca: 'c. {date}',
   warAbout: 'About this war',
+  warCountries: 'Countries of today it concerned',
+  warCommanders: 'Commanders to follow',
+  warFollowOnly: 'Follow only this war: {war}',
+  countryWars: 'Wars that concerned the land or the people of today’s {country}, in order of time.',
+  commanderAbout: 'Notes and sources',
+  storyLoading: 'Loading the story.',
+  follow: 'Follow the story, {steps}',
+  trip: 'Journey between wars',
+  journeyLand: 'The way by land',
+  journeyWater: 'The way by sea or river',
+  credits: 'Sources of the map',
   warSources: 'Sources',
   warNoStory: 'The source tells this war only in short.',
   warBattle: 'Watch the battle: {name}',
@@ -172,6 +192,18 @@ export function t(key: MessageKey, vars: Record<string, string | number> = {}): 
   return template.replace(/\{(\w+)\}/g, (match, name: string) =>
     name in vars ? String(vars[name]) : match,
   );
+}
+
+const regions = new Intl.DisplayNames([locale], { type: 'region' });
+
+/** The name of one of today's countries from its ISO code. */
+export function countryName(code: string): string {
+  try {
+    return regions.of(code.toUpperCase()) ?? code.toUpperCase();
+  } catch {
+    // Not the form of a code, as a link may have it.
+    return code;
+  }
 }
 
 export const eraLabels = { BCE: t('eraBCE'), CE: t('eraCE') };
