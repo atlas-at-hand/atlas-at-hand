@@ -152,7 +152,7 @@ English text the reader sees that has no translation in their language yet; the 
 The date whose **Owners** the map shows. For a war step it is the step's `borders` date.
 
 **Name date**:
-The date whose polity names and capitals the map shows. For a war step it is the step's `when`, which may differ from its **Border date**; in the year view the two are the same.
+The date whose polity names a war step's legend shows: the step's `when`, which may differ from its **Border date**. The map's own labels and capitals always follow the **Border date**, so the map agrees with itself.
 
 **Year before 1**:
 A year BCE. Content writes it with a minus sign, counted as historians count it, with no year 0: `"-480"` is 480 BCE, and the year after `-1` is `1`. The site shows it as "480 BCE", never with the minus sign.

@@ -206,7 +206,7 @@ polityStyle.textContent = polityCSS(POL.map((p) => p.color));
 document.head.appendChild(polityStyle);
 const datedPolities = POL.filter(p => p.names?.length);
 let curKey = keyOfYear(1648, '12-31');
-/** A polity's name at a date (site/map-at-date.js), by default the map's name date. */
+/** A polity's name at a date (site/map-at-date.js), by default the map's border date. */
 const polName = (p, key = curKey) => polityName(p, key);
 const geoms = topo.objects.atoms.geometries;
 geoms.forEach((g, i) => { g.i = i; });
@@ -751,16 +751,16 @@ function placeLabels() {
   apply(view);
   cullLabels();
 }
-/** Show the map at border date `key`; polity names and capitals follow `nameKey` (a step's own date). */
-function setBorders(key, focus, nameKey = key, deferLabels = false) {
-  showMap(mapAt(mapData, { key, nameKey, focus }), deferLabels);
+/** Show the map at border date `key`; its polity names and capitals follow the same date. */
+function setBorders(key, focus, deferLabels = false) {
+  showMap(mapAt(mapData, { key, focus }), deferLabels);
 }
 /** Draw what differs between the map on screen and `next`; returns the changes (mapChanges). */
 function showMap(next, deferLabels = false) {
   const c = mapChanges(shown, next, POL);
   const first = !shown;
   shown = next;
-  curKey = next.nameKey;
+  curKey = next.key;
   capitalFocus = next.focus;
   staticLabels.forEach((l, i) => { l.dateOk = next.labels[i]; });
   if (c.names || c.seats || c.labels) syncCapitals();
@@ -1211,7 +1211,7 @@ function setYear(y, opts = {}) {
   // The borders follow when their bucket is loaded (at once if it is).
   const showBorders = () => {
     $('loading')?.remove();
-    setBorders(key, null, key, opts.scrub);
+    setBorders(key, null, opts.scrub);
     if (opts.scrub) {
       svg.classList.add('scrubbing');
       scheduleLabels();
@@ -1367,13 +1367,18 @@ function renderNav(i) {
 }
 /** The most changes of hands an outcome's legend names, the largest first; the map shows them all. */
 const LEGEND_CHANGES = 8;
-/** `commander`: whose trip the step is, or null for a war's step. */
+/**
+ * `commander`: whose trip the step is, or null for a war's step. The legend
+ * names polities as they were called on the step's name date (`when`), while
+ * the map names them on its border date.
+ */
 function renderLegend(war, step, commander) {
   const h = [];
+  const at = step.when || step.borders;
   const minA = (cw * ch) / 2500;
   const present = new Set(visiblePolities(fit(stepBox(step))).filter((V) => V.sum > minA).map((V) => V.o));
   const shown = new Set();
-  for (const s of war.sides) for (const p of s.polities) if (present.has(p) && !shown.has(p)) { shown.add(p); h.push(`<span>${swatch(`var(--p${p})`)}${esc(polName(POL[p]))}</span>`); }
+  for (const s of war.sides) for (const p of s.polities) if (present.has(p) && !shown.has(p)) { shown.add(p); h.push(`<span>${swatch(`var(--p${p})`)}${esc(polName(POL[p], at))}</span>`); }
   const sideOf = (sid) => war.sides.find((s) => s.id === sid);
   for (const ar of step.areas) {
     const s = sideOf(ar.side); const ink = s?.ink || 'none';
@@ -1389,12 +1394,12 @@ function renderLegend(war, step, commander) {
     if (!h.includes(html)) h.push(html);
   }
   for (const [k, c] of (step.changes || []).slice(0, LEGEND_CHANGES).entries()) {
-    const s = sideOf(c.side), rot = HATCH_ROT[k % 4], ink = s?.ink || 'none', to = polName(POL[c.to]);
+    const s = sideOf(c.side), rot = HATCH_ROT[k % 4], ink = s?.ink || 'none', to = polName(POL[c.to], at);
     // The old owner by its name before the war, unless the new owner now bears it;
     // then the side that lost it, picked as landChanges picks the winner
     // (Spain's Kingdom of Sardinia → Savoy's).
     const loser = war.sides.find((side) => side.polities.includes(c.from) && !side.polities.includes(c.to));
-    const from = c.lost ? sideOf(c.lost)?.name : [polName(POL[c.from], step.before), polName(POL[c.from]), loser?.name].find((n) => n && n !== to) ?? to;
+    const from = c.lost ? sideOf(c.lost)?.name : [polName(POL[c.from], step.before), polName(POL[c.from], at), loser?.name].find((n) => n && n !== to) ?? to;
     h.push(`<span><span class="side-${ink}" style="display:inline-flex">${swatch(hatch(`${ink}-${rot}`, rot, 'hatch', 1.8, 7), 'var(--mc)')}</span>${esc(t('landChange', { from, to }))}</span>`);
   }
   const arrowSides = [...new Set(step.arrows.map((a) => a.side))];
@@ -1529,7 +1534,7 @@ async function go(i, instant = false, destination = story, push = false) {
   cur = i;
   // A trip fades no polity.
   const focus = it.trip === undefined ? new Set(war.sides.flatMap((s) => s.polities)) : null;
-  setBorders(step.borders, focus, step.when || step.borders, true);
+  setBorders(step.borders, focus, true);
   buildStepLayers(war, step);
   renderStory(i, war, step);
   if (themeRoot.classList.contains('fullmap')) $('panel').scrollTop = 0;
