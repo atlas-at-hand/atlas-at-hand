@@ -3,6 +3,7 @@
 
 import type { Camera } from '../state/mapState';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
+import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
@@ -68,6 +69,8 @@ interface Gpu {
   grids: Map<string, Heights>;
   gridRequests: Map<string, Promise<Heights>>;
   ramps: Map<string, WebGLTexture>;
+  /** Made when a map first shows regions. */
+  regions: RegionLayer | null;
 }
 
 export class GlobeMap {
@@ -77,11 +80,14 @@ export class GlobeMap {
   /** The layers on screen. They lag the wanted ones until those have loaded. */
   private shown: GridLayer[] = [];
   private dots: Dot[] = [];
+  private scene: RegionScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
   private frame = 0;
   /** Counts loads that are running, so tests can wait for the last one. */
   private loading = 0;
+  /** True from the start, as the map draws before the page first says what to show. */
+  private waiting = true;
   private destroyed = false;
   /** The tile readMask works on, which frames drawn meanwhile must keep. */
   private pinned: string | null = null;
@@ -134,6 +140,18 @@ export class GlobeMap {
     this.dots = dots;
     if (this.gpu) this.fillDots(this.gpu);
     this.redraw();
+  }
+
+  /** Say whether the page still waits for something to show, so `data-idle` does not come too early. */
+  setWaiting(waiting: boolean): void {
+    this.waiting = waiting;
+    this.redraw();
+  }
+
+  /** Show who held what, and the rivers and lakes, above the terrain. Null shows none. */
+  setRegions(scene: RegionScene | null): void {
+    this.scene = scene;
+    if (this.gpu) void this.showRegions(this.gpu);
   }
 
   /** Show these layers, bottom first, once all that they need has loaded. Until then the old ones stay. */
@@ -210,10 +228,11 @@ export class GlobeMap {
         grids: new Map(),
         gridRequests: new Map(),
         ramps: new Map(),
+        regions: null,
       };
       this.fillDots(this.gpu);
       this.redraw();
-      await this.load();
+      await Promise.all([this.load(), this.showRegions(this.gpu)]);
     } catch (error) {
       if (!this.destroyed && !gl.isContextLost()) this.events.onError(error);
     }
@@ -235,6 +254,32 @@ export class GlobeMap {
     const failure = results.find((r) => r.status === 'rejected');
     if (failure) this.events.onError(failure.reason);
     this.shown = wanted.filter((l) => gpu.grids.has(l.grid) && (!('terrain' in l) || gpu.ready.get(l.terrain)?.ready));
+    this.redraw();
+  }
+
+  private regionsMade: { gpu: Gpu; layer: Promise<RegionLayer> } | null = null;
+
+  private async showRegions(gpu: Gpu): Promise<void> {
+    if (!gpu.regions) {
+      if (!this.scene) return;
+      const fail = (error: unknown) => {
+        if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
+      };
+      if (this.regionsMade?.gpu !== gpu) {
+        this.regionsMade = { gpu, layer: RegionLayer.create(gpu.device, () => this.redraw(), fail) };
+      }
+      this.loading++;
+      try {
+        gpu.regions = await this.regionsMade.layer;
+      } catch (error) {
+        fail(error);
+        return;
+      } finally {
+        this.loading--;
+      }
+      if (this.gpu !== gpu || this.destroyed) return;
+    }
+    gpu.regions.show(this.scene);
     this.redraw();
   }
 
@@ -332,7 +377,15 @@ export class GlobeMap {
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     this.usePlace(gpu.passes.base, ratio);
     gpu.device.fill();
-    for (const layer of shown) this.drawLayer(gpu, layer, ratio);
+    const place = (program: Program) => this.usePlace(program, ratio);
+    const relief = shown.find((layer) => layer.kind === 'relief');
+    if (relief) this.drawLayer(gpu, relief, ratio);
+    const ground = relief && gpu.grids.get(relief.grid);
+    gpu.regions?.drawAreas(view, ratio, place, ground
+      ? (program) => this.bindTerrain(gpu, program, gpu.ready.get(relief.terrain)!, ground)
+      : null);
+    for (const layer of shown) if (layer !== relief) this.drawLayer(gpu, layer, ratio);
+    gpu.regions?.drawLines(view, ratio, place);
     if (gpu.dots.count > 0) {
       this.usePlace(gpu.points, ratio);
       gl.uniform1f(gpu.points.at('pixelRatio'), ratio);
@@ -340,7 +393,7 @@ export class GlobeMap {
       gl.drawArrays(gl.POINTS, 0, gpu.dots.count);
     }
 
-    const idle = this.loading === 0 && !gpu.store?.busy && this.wanted.length === shown.length;
+    const idle = !this.waiting && this.loading === 0 && !gpu.store?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 

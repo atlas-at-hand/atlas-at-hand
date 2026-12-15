@@ -8,6 +8,7 @@ export const LAYERS = [
   'inland_water',
   'biome',
   'landscape_change',
+  'states',
 ] as const;
 export type LayerId = (typeof LAYERS)[number];
 
@@ -67,7 +68,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['terrain', 'coastline', 'ice'],
+  layers: ['terrain', 'coastline', 'ice', 'inland_water', 'states'],
   mode: 'globe',
   release: 'dev',
   reconstruction: null,

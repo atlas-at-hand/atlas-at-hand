@@ -195,6 +195,24 @@ Port World at War's globe layer by layer:
 
 Keep labels, capitals and markers in the DOM, placed from longitude and latitude, because they carry text and accessibility roles.
 
+#### Results so far (2026-12-15)
+
+Items 1 and 2 are built; 3 and 4 are not. The app has a new layer, States and borders, and Rivers and inland water now has data. Both are on by default and show from 3000 BCE.
+
+- **Data:** `atlas fetch` takes the 67 built files from World at War's site, and `atlas derive world-at-war-2026-12-14` turns them into one file of areas, an index, and 38 files of border changes (6 MB, of which 1.1 MB compressed loads for the first date after 3000 BCE, and nothing before). Dates become astronomical years, and a year shows as it stood at its end. World at War's own repository is unchanged.
+- **Areas and lines:** a worker in the browser makes triangles and lines at two levels of detail. They stay on the GPU, and a new date replaces only a small table of owners and colours, so a border shows where its two sides have different owners.
+- **Replaced by the atlas's own:** World at War's relief picture (the terrain shades the areas) and its 10-degree graticule (the atlas draws lines every 30 degrees). With the coastline layer on, its coast for the date is drawn instead of the modern outlines of the areas.
+- **Inspector and text view:** the holder of a place, the latest change there with World at War's note, and the list of polities holding land.
+
+| Check | Result |
+| --- | --- |
+| Owners, polity names, dated water and treaty lines against World at War's own code, every year from 3000 BCE to 2026 | No difference in 5,026 years. |
+| Colour on the map against an independent lookup of the area and its owner, 32,194 places in six views on the globe and the flat map | No difference. |
+| Turning, zooming and panning in 1900 with every layer, at 824 × 1830 pixels on the M1 | 60 fps with no late frame. With the CPU slowed 6 times, one late frame of 240 while zooming. |
+| Dragging the date through four centuries in 4 seconds | No late frame. With the CPU slowed 6 times, 5 late frames of 236. |
+
+Seen in the data, not changed: areas follow today's land, so the Netherlands of 1648 includes Flevoland, and some rivers (Mackenzie, Nile) have narrow areas of their own along them.
+
 ### Step 5. World at War's content and tools
 
 Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline.

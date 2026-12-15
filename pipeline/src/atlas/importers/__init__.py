@@ -3,7 +3,7 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
-from atlas.importers import gapslip, gebco, glac1d, ice6g_c, ice6g_c_1deg
+from atlas.importers import gapslip, gebco, glac1d, ice6g_c, ice6g_c_1deg, world_at_war
 
 DOWNLOADS = {
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
@@ -11,6 +11,7 @@ DOWNLOADS = {
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
+    world_at_war.SOURCE_ID: world_at_war.DOWNLOADS,
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

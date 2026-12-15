@@ -1,0 +1,136 @@
+// Who holds each area in a year, from a release's index and its files of border
+// changes (pipeline/src/atlas/derivations/world_at_war.py). Ported from World at
+// War's site/border-timeline.js and map-at-date.js.
+//
+// Years are astronomical. The map shows a year as it stood at its end.
+
+export interface Polity {
+  id: string;
+  name: string;
+  colour: string;
+  /** Earlier names, oldest first, each held until its year. */
+  names?: [until: number, name: string][];
+}
+
+/** From a year until another, the end not included. Null leaves that side open. */
+export type Period = [from: number | null, until: number | null];
+
+export interface TreatyLine {
+  name: string;
+  /** One for each side. */
+  inks: [string, string];
+  periods: Period[];
+  /** Longitude and latitude. */
+  lines: [number, number][][];
+}
+
+export interface RegionIndex {
+  regions: string;
+  polities: Polity[];
+  /** The year of every border change, in order. */
+  years: number[];
+  /** Files of changes, and the number of the first change in each. */
+  changes: { start: number; path: string }[];
+  /** When each dated lake, canal or drowned river shows. */
+  water: Period[][];
+  treaty_lines: TreatyLine[];
+}
+
+export interface Change {
+  /** As the source writes it. */
+  date: string;
+  note: string;
+  /** Area and new owner in turn. Owner -1 is none. */
+  owners: number[];
+}
+
+export interface ChangeFile {
+  /** Every area's owner before the first change. */
+  base: number[];
+  entries: Change[];
+}
+
+export const inPeriod = (year: number, [from, until]: Period) =>
+  (from === null || year >= from) && (until === null || year < until);
+
+export const shows = (year: number, periods: readonly Period[]) => periods.some((period) => inPeriod(year, period));
+
+export function polityName(polity: Polity, year: number): string {
+  return polity.names?.find(([until]) => year < until)?.[1] ?? polity.name;
+}
+
+/** Owner lists kept, so going back to a year is instant and gives the same list. */
+const KEPT = 40;
+
+export class Timeline {
+  private readonly files = new Map<number, Promise<ChangeFile>>();
+  private readonly known = new Map<number, Int16Array>();
+
+  constructor(
+    readonly index: RegionIndex,
+    private readonly load: (path: string) => Promise<ChangeFile>,
+  ) {}
+
+  /** The number of the last change by the end of a year, or -1. */
+  changeAt(year: number): number {
+    const { years } = this.index;
+    let [low, high] = [0, years.length];
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (years[middle]! <= year) low = middle + 1;
+      else high = middle;
+    }
+    return low - 1;
+  }
+
+  /** Every area's owner at the end of a year: a polity's number, or -1. Null before the first change. */
+  async owners(year: number): Promise<Int16Array | null> {
+    const change = this.changeAt(year);
+    if (change < 0) return null;
+    const file = this.fileOf(change);
+    const { base, entries } = await this.file(file);
+    let owners = this.known.get(change);
+    if (!owners) {
+      owners = Int16Array.from(base);
+      const { start } = this.index.changes[file]!;
+      for (const { owners: changes } of entries.slice(0, change - start + 1)) {
+        for (let n = 0; n < changes.length; n += 2) owners[changes[n]!] = changes[n + 1]!;
+      }
+      if (this.known.size >= KEPT) this.known.delete(this.known.keys().next().value!);
+      this.known.set(change, owners);
+    }
+    return owners;
+  }
+
+  /** The change that gave an area its owner in a year. */
+  async lastChange(atom: number, year: number): Promise<{ year: number; change: Change } | null> {
+    const last = this.changeAt(year);
+    if (last < 0) return null;
+    for (let file = this.fileOf(last); file >= 0; file--) {
+      const { start } = this.index.changes[file]!;
+      const { entries } = await this.file(file);
+      for (let i = Math.min(last - start, entries.length - 1); i >= 0; i--) {
+        const { owners } = entries[i]!;
+        for (let n = 0; n < owners.length; n += 2) {
+          if (owners[n] === atom) return { year: this.index.years[start + i]!, change: entries[i]! };
+        }
+      }
+    }
+    return null;
+  }
+
+  private fileOf(change: number): number {
+    return this.index.changes.filter(({ start }) => start <= change).length - 1;
+  }
+
+  private file(number: number): Promise<ChangeFile> {
+    let file = this.files.get(number);
+    if (!file) {
+      file = this.load(this.index.changes[number]!.path);
+      // Forget a failure, so a later date can try again.
+      file.catch(() => this.files.delete(number));
+      this.files.set(number, file);
+    }
+    return file;
+  }
+}

@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
 import { parseCoordinates } from './coordinates';
 import {
@@ -20,7 +20,9 @@ import {
   OBSERVATION_WINDOW_YEARS,
   useObservations,
 } from './data/observations';
-import type { ObservationSet } from './data/catalogue';
+import type { ObservationSet, VectorSet } from './data/catalogue';
+import { activeVectors, useRegionScene, useTimeline } from './data/vectors';
+import { shows, type Timeline } from './regions/timeline';
 import { eraLabels, type MessageKey, locale, t } from './i18n';
 import {
   type LayerId,
@@ -89,15 +91,29 @@ export function App() {
   const reconstructionId = comparedReconstruction(catalogue, state, active);
   const points = usePoints(observations, state.year, reconstructionId);
   const comparePoints = usePoints(observations, state.compareYear, reconstructionId);
+  const vectors = useMemo(() => activeVectors(catalogue, state.layers), [catalogue, state.layers]);
+  const [vectorError, setVectorError] = useState<string | null>(null);
+  const failed = useCallback((error: unknown) => setVectorError(error instanceof Error ? error.message : String(error)), []);
+  useEffect(() => setVectorError(null), [vectors, state.year, state.compareYear]);
+  const timeline = useTimeline(state.release, vectors, [state.year, state.compareYear], failed);
+  // The coastline layer draws the coast of the date itself.
+  const coasts = !state.layers.includes('coastline');
+  const regions = useRegionScene(state.release, vectors, timeline, state.year, coasts, failed);
+  const compareRegions = useRegionScene(state.release, vectors, timeline, state.compareYear, coasts, failed);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
-    const credits = new Set((second ? compareActive! : active).flatMap((a) => a.product.attribution.split('; ')));
+    const year = second ? state.compareYear! : state.year;
+    const shown = [...(second ? compareActive! : active).map((a) => a.product), ...vectors.filter((v) => year >= v.first_year)];
+    const { scene, loading } = second ? compareRegions : regions;
+    const credits = new Set(shown.flatMap((a) => a.attribution.split('; ')));
     return (
       <GlView
         release={state.release}
         mode={state.mode as 'globe' | 'flat'}
         camera={state.camera}
         layers={second ? compareLayers : layers}
+        regions={scene}
+        waiting={status === 'loading' || (loading && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -138,6 +154,9 @@ export function App() {
                 entry={active.find((a) => a.layer === layer)}
                 compared={compareActive?.find((a) => a.layer === layer)}
               />
+              {vectors.filter((set) => set.layer === layer).map((set) => (
+                <VectorStatus key={set.id} set={set} year={state.year} timeline={timeline} />
+              ))}
               {layer === 'coastline' && observationSet && (
                 <ObservationStatus
                   set={observationSet}
@@ -148,6 +167,7 @@ export function App() {
             </div>
           ))}
         </fieldset>
+        {vectorError && <p className="error">{t('mapError', { reason: vectorError })}</p>}
         <fieldset className="modes">
           <legend>{t('view')}</legend>
           {VIEW_MODES.map((mode) => (
@@ -168,13 +188,15 @@ export function App() {
           year={state.year}
           active={active}
           compare={compareActive}
+          compareYear={state.compareYear}
           observations={observations}
           reconstructionId={reconstructionId}
+          timeline={state.layers.includes('states') ? timeline : null}
         />
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} active={active} compare={compareActive} />
+          <TextView state={state} active={active} compare={compareActive} vectors={vectors} timeline={timeline} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}
@@ -184,6 +206,41 @@ export function App() {
           view(false)
         )}
       </main>
+    </div>
+  );
+}
+
+/** What a vector layer shows for the date, or where its source starts. */
+function VectorStatus({ set, year, timeline }: { set: VectorSet; year: number; timeline: Timeline | null }) {
+  const mapped = year >= set.first_year;
+  const change = mapped && set.layer === 'states' ? (timeline?.changeAt(year) ?? -1) : -1;
+  const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(year, line.periods));
+  return (
+    <div className="layer-status" data-testid={`layer-status-${set.layer}`}>
+      {!mapped && <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>}
+      {mapped && (
+        <>
+          <p>
+            <strong>{set.title}</strong> ({t(`evidence.${set.evidence_class}`)})
+            {change >= 0 && (
+              <>
+                <br />
+                {t('latestChange', { date: formatYear(timeline!.index.years[change]!, locale, eraLabels) })}
+              </>
+            )}
+          </p>
+          <ul className="legend">
+            {set.legend.map(({ label, colour }) => (
+              <li key={label}>
+                <span className="swatch" style={{ background: colour }} />
+                {label}
+              </li>
+            ))}
+          </ul>
+          {treaties && <p>{t('treatyLines')}</p>}
+        </>
+      )}
+      {!set.publishable && <p className="notice">{t('internalOnly')}</p>}
     </div>
   );
 }

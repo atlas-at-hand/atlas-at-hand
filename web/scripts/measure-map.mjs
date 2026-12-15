@@ -1,11 +1,14 @@
 // Frame times, long tasks and date changes of the real map at a phone's canvas size.
 // Needs a release with grids and a running `pnpm preview`.
 //
-//   node scripts/measure-map.mjs [release] [CPU slowdown] [pixel ratio]
+//   node scripts/measure-map.mjs [release] [CPU slowdown] [pixel ratio] [year]
+//
+// From 3000 BCE on (astronomical year -2999) it shows states, borders and inland water
+// too, and measures frames while the date slider runs through four centuries.
 
 import { chromium } from '@playwright/test';
 
-const [release = 'dev', slowdown = '1', ratio = '2'] = process.argv.slice(2);
+const [release = 'dev', slowdown = '1', ratio = '2', year = '-18050'] = process.argv.slice(2);
 const base = process.env.ATLAS_URL ?? 'http://localhost:4173';
 const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
 // The map fills 60% of a phone held upright, so give the page a height that makes the map 412 x 915.
@@ -26,7 +29,8 @@ await page.addInitScript(() => {
   }).observe({ type: 'longtask', buffered: true });
 });
 const idle = () => page.waitForFunction(() => [...(window.atlasMaps ?? [])][0]?.canvas.dataset.idle === 'true');
-await page.goto(`${base}/?r=${release}&t=-18050`);
+const layers = 'terrain,coastline,ice,inland_water,states';
+await page.goto(`${base}/?r=${release}&t=${year}&layers=${layers}`);
 await idle();
 await page.waitForTimeout(300);
 const result = { canvas: await page.evaluate(() => { const c = document.querySelector('canvas'); return [c.width, c.height]; }), firstLoadMB: bytes / 1e6 };
@@ -56,8 +60,32 @@ result.zoomingInWhileTilesLoad = await turn({ lat: 50, lon: 5, height: 1.5e7 }, 
 result.panningClose = await turn({ lat: 59, lon: 18, height: 4e5 }, { lat: 55, lon: -5, height: 4e5 }, 4);
 await idle();
 
+if (Number(year) >= -2999) {
+  result.slidingDate = await page.evaluate((from) => new Promise((resolve) => {
+    const slider = document.querySelector('input[type=range]');
+    const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    const frames = [];
+    let [start, last] = [0, 0];
+    const step = (now) => {
+      if (last) frames.push(now - last);
+      start ||= now;
+      last = now;
+      const part = Math.min(1, (now - start) / 4000);
+      set.call(slider, String(Math.round(from - 400 * part)));
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      if (part < 1) return requestAnimationFrame(step);
+      frames.sort((a, b) => a - b);
+      resolve({
+        medianMs: +frames[frames.length >> 1].toFixed(1), p99Ms: +frames[Math.floor(frames.length * 0.99)].toFixed(1),
+        late: frames.filter((f) => f > 25).length, frames: frames.length, longTasks: window.longTasks.splice(0),
+      });
+    };
+    requestAnimationFrame(step);
+  }), Number(year));
+}
+
 // A date whose grid is already on the GPU must appear in the next frame.
-result.dateChange = await page.evaluate(async () => {
+if (Number(year) < -2999) result.dateChange = await page.evaluate(async () => {
   const [map] = window.atlasMaps;
   const now = map.wanted;
   const other = now.map((l) => ({ ...l, grid: l.grid.replace('/20ka/', '/12ka/') }));

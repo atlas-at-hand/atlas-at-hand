@@ -1,0 +1,58 @@
+// Makes the meshes off the main thread, and finds the area under a point.
+
+import { buildMesh, type Mesh, type ShapeNumbers, shapeNumbers } from './mesh';
+import { atomAt, decode, type RegionFile, type Topology } from './topology';
+
+/** A lake's or river's rank and dated entry, which decide when it shows. */
+export interface Water {
+  rank: number;
+  entry: number | null;
+}
+
+export interface RegionInfo {
+  numbers: ShapeNumbers;
+  lakes: Water[];
+  rivers: Water[];
+}
+
+export type Question = { kind: 'info' } | { kind: 'mesh'; level: number } | { kind: 'atom'; lat: number; lon: number };
+export type Request = Question & { id: number; url: string };
+export type Reply = { id: number } & ({ answer: unknown } | { error: string });
+
+let topology: Promise<Topology> | null = null;
+
+async function load(url: string): Promise<Topology> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
+  return decode((await response.json()) as RegionFile);
+}
+
+const water = (shapes: { r?: number; w?: number }[]): Water[] => shapes.map(({ r, w }) => ({ rank: r ?? 0, entry: w ?? null }));
+
+function answer(known: Topology, question: Question): RegionInfo | Mesh | number {
+  switch (question.kind) {
+    case 'info':
+      return { numbers: shapeNumbers(known), lakes: water(known.lakes), rivers: water(known.rivers) };
+    case 'mesh':
+      return buildMesh(known, question.level);
+    case 'atom':
+      return atomAt(known, question.lat, question.lon);
+  }
+}
+
+addEventListener('message', async ({ data }: MessageEvent<Request>) => {
+  // The lib for pages types postMessage for windows.
+  const post = postMessage as (reply: Reply, transfer?: Transferable[]) => void;
+  try {
+    topology ??= load(data.url);
+    const result = answer(await topology, data);
+    const parts = typeof result === 'object' && 'fill' in result
+      ? [...Object.values(result.fill), result.lines.vertices, result.lines.sides].map((array) => array.buffer as ArrayBuffer)
+      : [];
+    post({ id: data.id, answer: result }, parts);
+  } catch (error) {
+    // Forget a failed download, so a later question can try again.
+    topology = null;
+    post({ id: data.id, error: error instanceof Error ? error.message : String(error) });
+  }
+});
