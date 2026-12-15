@@ -1,4 +1,4 @@
-// Map state lives here, independent of any renderer. Cesium and the text view
+// Map state lives here, independent of any renderer. The map and the text view
 // read it and request changes through the store.
 
 export const LAYERS = [

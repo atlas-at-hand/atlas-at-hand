@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { formatYear, parseYear } from './chronology';
 import { parseCoordinates } from './coordinates';
 import {
@@ -6,6 +6,8 @@ import {
   activeLayers,
   availableVariants,
   type Catalogue,
+  gridLayers,
+  hasGrids,
   reconstructions,
   snapshotAsset,
   useCatalogue,
@@ -35,9 +37,13 @@ import {
   VIEW_MODES,
 } from './state/mapState';
 import { store, useMapState } from './state/store';
-import { CesiumView, type Overlay } from './views/CesiumView';
+import type { Overlay } from './views/CesiumView';
+import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { TextView } from './views/TextView';
+
+// Releases with drawn tiles still use Cesium. It is large, so it loads only for them.
+const CesiumView = lazy(() => import('./views/CesiumView').then((module) => ({ default: module.CesiumView })));
 
 // Height for the camera after a coordinate search, in metres.
 const SEARCH_HEIGHT = 1_500_000;
@@ -94,6 +100,10 @@ export function App() {
   const compareActive = useActive(catalogue, state, state.compareYear);
   const overlays = useOverlays(state.release, active);
   const compareOverlays = useOverlays(state.release, compareActive);
+  const grids = hasGrids(catalogue);
+  const layers = useMemo(() => gridLayers(state.release, active), [state.release, active]);
+  const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? []), [state.release, compareActive]);
+  const [link] = useState(() => new CameraLink());
   const observationSet = state.layers.includes('coastline')
     ? catalogue?.observations?.find((o) => o.layer === 'coastline')
     : undefined;
@@ -102,25 +112,36 @@ export function App() {
   const points = usePoints(observations, state.year, reconstructionId);
   const comparePoints = usePoints(observations, state.compareYear, reconstructionId);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
-  const view = (
-    mode: 'globe' | 'flat',
-    layers: Overlay[],
-    dots: { lat: number; lon: number; colour: string }[],
-    label?: string,
-    testId?: string,
-  ) => (
-    <CesiumView
-      mode={mode}
-      camera={state.camera}
-      overlays={layers}
-      onCameraChange={store.setCamera}
-      marker={state.inspect}
-      onPick={store.setInspect}
-      points={dots}
-      label={label}
-      testId={testId}
-    />
-  );
+  const view = (second: boolean, label?: string) => {
+    const shared = {
+      mode: state.mode as 'globe' | 'flat',
+      camera: state.camera,
+      onCameraChange: store.setCamera,
+      marker: state.inspect,
+      onPick: store.setInspect,
+      points: second ? comparePoints : points,
+      label,
+    };
+    const suffix = second ? '-compare' : '';
+    if (grids) {
+      const credits = new Set((second ? compareActive! : active).flatMap((a) => a.product.attribution.split('; ')));
+      return (
+        <GlView
+          {...shared}
+          release={state.release}
+          layers={second ? compareLayers : layers}
+          link={link}
+          credits={[...credits]}
+          testId={`gl-view${suffix}`}
+        />
+      );
+    }
+    return (
+      <Suspense>
+        <CesiumView {...shared} overlays={second ? compareOverlays : overlays} testId={`cesium-view${suffix}`} />
+      </Suspense>
+    );
+  };
   return (
     <div className="app">
       <aside className="panel">
@@ -187,13 +208,13 @@ export function App() {
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
           <TextView state={state} active={active} compare={compareActive} />
-        ) : compareActive && state.compareYear !== null ? (
+        ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
-            {view(state.mode, overlays, points, formatted(state.year), 'cesium-view')}
-            {view(state.mode, compareOverlays, comparePoints, formatted(state.compareYear), 'cesium-view-compare')}
+            {view(false, formatted(state.year))}
+            {view(true, formatted(state.compareYear))}
           </>
         ) : (
-          view(state.mode, overlays, points)
+          view(false)
         )}
       </main>
     </div>

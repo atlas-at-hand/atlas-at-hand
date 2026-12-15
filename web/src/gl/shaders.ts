@@ -1,0 +1,311 @@
+// Every layer is drawn as one triangle over the whole view. Each pixel works out
+// which place it shows, so the globe is exactly round, the poles need no special
+// case, and the flat map differs only in that one step. view.ts does the same on
+// the CPU; keep the two in step.
+//
+// uv runs over the world: u from 180°W to 180°E, v from north to south.
+
+const HEADER = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+precision highp sampler2DArray;
+precision highp usampler2D;
+const float PI = 3.141592653589793;
+`;
+
+/** One triangle that covers the viewport, from gl_VertexID. */
+export const FULL_VERTEX = `${HEADER}
+void main() {
+  gl_Position = vec4(vec2((gl_VertexID << 1) & 2, gl_VertexID & 2) * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+/**
+ * Turn the bytes of a stored image into heights once, so drawing can filter them.
+ * `reduce` averages that many cells each way, for a tile's smaller mipmap levels.
+ */
+export const DECODE_FRAGMENT = `${HEADER}
+uniform sampler2D stored;
+uniform bool companded;
+uniform int reduce;
+out vec2 height;
+
+// Inverse of atlas.grids.encode and compand.
+vec2 cell(ivec2 at) {
+  vec3 bytes = floor(texelFetch(stored, min(at, textureSize(stored, 0) - 1), 0).rgb * 255.0 + 0.5);
+  float code = bytes.r * 256.0 + bytes.g - 32768.0;
+  float size = abs(code);
+  float metres = companded && size > 200.0 ? sign(code) * (200.0 + 200.0 * (exp((size - 200.0) / 200.0) - 1.0)) : code;
+  return vec2(metres, bytes.b);
+}
+
+void main() {
+  ivec2 corner = ivec2(gl_FragCoord.xy) * reduce;
+  vec2 sum = vec2(0.0);
+  for (int y = 0; y < reduce; y++) for (int x = 0; x < reduce; x++) sum += cell(corner + ivec2(x, y));
+  height = sum / float(reduce * reduce);
+}`;
+
+/** The place a pixel shows. `cover` is the share of the pixel on the Earth. */
+const PLACE = `
+uniform bool flatMap;
+uniform vec2 viewport;
+uniform float focal;
+// Camera height in Earth radii, its longitude and latitude in radians, and its axes.
+uniform float height;
+uniform vec2 centre;
+uniform mat3 axes;
+
+struct Place { vec2 uv; vec2 dx; vec2 dy; float cover; };
+
+Place place() {
+  Place p;
+  vec2 at = (gl_FragCoord.xy - viewport * 0.5) / focal;
+  if (flatMap) {
+    float perPixel = height / focal;
+    vec2 off = at * height;
+    float lat = centre.y + off.y;
+    p.uv = vec2(fract((centre.x + off.x) / (2.0 * PI) + 0.5), clamp(0.5 - lat / PI, 0.0, 1.0));
+    p.dx = vec2(perPixel / (2.0 * PI), 0.0);
+    p.dy = vec2(0.0, -perPixel / PI);
+    p.cover = clamp(min(PI * 0.5 - abs(lat), PI - abs(off.x)) / perPixel + 0.5, 0.0, 1.0);
+    return p;
+  }
+  float far = height * (2.0 + height);
+  float len = length(vec3(at, 1.0));
+  float away = (1.0 + height) / len;
+  // Along the ray to the near side. This form keeps its precision close to the ground.
+  float t = far / (away + sqrt(max(away * away - far, 0.0))) / len;
+  vec3 hit = axes * vec3(at * t, 1.0 + height - t);
+  float r = max(length(hit.xy), 1e-5);
+  p.uv = vec2(fract(atan(hit.y, hit.x) / (2.0 * PI) + 0.5), 0.5 - atan(hit.z, r) / PI);
+  // Derivatives from the point on the sphere, which has no seam at 180 degrees.
+  vec3 hx = dFdx(hit), hy = dFdy(hit);
+  vec2 lonBy = vec2(-hit.y, hit.x) / (r * r * 2.0 * PI);
+  vec3 latBy = vec3(hit.xy * hit.z / r, -r) / PI;
+  p.dx = vec2(dot(lonBy, hx.xy), dot(latBy, hx));
+  p.dy = vec2(dot(lonBy, hy.xy), dot(latBy, hy));
+  p.cover = clamp(focal / sqrt(far) - length(at) * focal + 0.5, 0.0, 1.0);
+  return p;
+}
+`;
+
+/**
+ * Height above the sea level of the date: modern terrain plus the change since
+ * present, as in pipeline/src/atlas/terrain.py. Terrain comes from the finest tile
+ * that has loaded, or from the overview of the whole globe.
+ */
+const SURFACE = `
+uniform sampler2D overview;
+uniform sampler2DArray tiles;
+// Per tile of the finest level: the layer holding its terrain plus one (0 for none), and that tile's level.
+uniform usampler2D pages;
+uniform float tileCells;
+uniform float tileBorder;
+uniform float tileRows;
+uniform sampler2D grid;
+
+uvec2 page(vec2 uv) {
+  ivec2 size = textureSize(pages, 0);
+  return texelFetch(pages, min(ivec2(uv * vec2(size)), size - 1), 0).rg;
+}
+
+float modern(vec2 uv, vec2 dx, vec2 dy) {
+  uv = vec2(fract(uv.x), clamp(uv.y, 0.0, 0.9999999));
+  uvec2 found = page(uv);
+  if (found.x == 0u) return textureGrad(overview, uv, dx, dy).r;
+  vec2 count = vec2(2.0, 1.0) * tileRows * float(1u << found.y);
+  float stored = tileCells + 2.0 * tileBorder;
+  vec2 inside = (fract(uv * count) * tileCells + tileBorder) / stored;
+  vec2 scale = count * tileCells / stored;
+  return textureGrad(tiles, vec3(inside, float(found.x - 1u)), dx * scale, dy * scale).r;
+}
+
+float elevation(vec2 uv, vec2 dx, vec2 dy) {
+  return modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
+}
+
+float cellHeight(vec2 uv) {
+  uvec2 found = page(uv);
+  return found.x == 0u ? 1.0 / float(textureSize(overview, 0).y) : 1.0 / (tileRows * float(1u << found.y) * tileCells);
+}
+
+`;
+
+/** Shading as in pipeline/src/atlas/tiles.py: light from the north-west, 45 degrees up. */
+const SHADE = `
+float shade(Place p) {
+  const float RADIUS = 6371008.8;
+  float cosLat = max(sin(p.uv.y * PI), 0.01);
+  // Steps of one pixel or one terrain cell, whichever is larger, equal in metres both ways.
+  float stepV = max(length(vec2(p.dx.y, p.dy.y)), cellHeight(p.uv));
+  float stepU = min(0.5 * stepV / cosLat, 0.05);
+  vec2 east = vec2(stepU, 0.0), south = vec2(0.0, stepV);
+  float gx = (elevation(p.uv + east, p.dx, p.dy) - elevation(p.uv - east, p.dx, p.dy))
+    / (2.0 * stepU * 2.0 * PI * RADIUS * cosLat);
+  float gy = (elevation(p.uv + south, p.dx, p.dy) - elevation(p.uv - south, p.dx, p.dy)) / (2.0 * stepV * PI * RADIUS);
+  // Exaggerate relief more at coarse scales, where slopes average out.
+  float exaggeration = exp2(clamp(6.0 + log2(stepV * 256.0), 0.0, 6.0));
+  vec3 normal = normalize(vec3(-gx * exaggeration, gy * exaggeration, 1.0));
+  return 0.55 + 0.45 * max(dot(normal, vec3(-0.5, 0.5, 0.70710678)), 0.0) / 0.70710678;
+}
+`;
+
+/** Classes are never blended, so read the cell itself. */
+const CLASSES = `
+const int GROUNDED = 2;
+const int FLOATING = 3;
+vec2 cellOf(sampler2D from, vec2 uv) {
+  ivec2 size = textureSize(from, 0);
+  return texelFetch(from, clamp(ivec2(uv * vec2(size)), ivec2(0), size - 1), 0).rg;
+}
+int surfaceClass(sampler2D from, vec2 uv) { return int(cellOf(from, uv).g + 0.5); }
+`;
+
+/** The plain globe under every layer, with lines every 30 degrees. It shows where a layer has no data. */
+export const BASE_FRAGMENT = `${HEADER}${PLACE}
+out vec4 colour;
+void main() {
+  Place p = place();
+  if (p.cover == 0.0) discard;
+  vec2 degrees = p.uv * vec2(360.0, 180.0);
+  vec2 perPixel = vec2(length(vec2(p.dx.x, p.dy.x)) * 360.0, length(vec2(p.dx.y, p.dy.y)) * 180.0);
+  vec2 off = abs(mod(degrees + 15.0, 30.0) - 15.0) / max(perPixel, 1e-6);
+  float line = 1.0 - smoothstep(0.5, 1.5, min(off.x, off.y));
+  colour = vec4(mix(vec3(0.114, 0.165, 0.212), vec3(0.541, 0.627, 0.706), line * 0.5), p.cover);
+}`;
+
+export const RELIEF_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}
+uniform sampler2D ramp;
+out vec4 colour;
+void main() {
+  Place p = place();
+  if (p.cover == 0.0) discard;
+  float z = elevation(p.uv, p.dx, p.dy);
+  // Sea colours fill the left half of the ramp and land the right half.
+  float reach = sqrt(min(abs(z), 8000.0) / 8000.0) * 0.498;
+  vec3 sea = texture(ramp, vec2(0.499 - reach, 0.5)).rgb;
+  vec3 land = texture(ramp, vec2(0.501 + reach, 0.5)).rgb;
+  // Blend over one pixel at the coast, and nowhere else.
+  vec3 ground = mix(sea, land, clamp(z / max(fwidth(z), 1e-3) + 0.5, 0.0, 1.0));
+  colour = vec4(ground * shade(p), p.cover);
+}`;
+
+/** A line where the height crosses sea level. */
+export const COAST_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${CLASSES}
+uniform bool floatingIsSea;
+uniform vec3 ink;
+uniform float lineWidth;
+out vec4 colour;
+
+float seaward(Place p, vec2 uv) {
+  float z = elevation(uv, p.dx, p.dy);
+  return floatingIsSea && surfaceClass(grid, vec2(fract(uv.x), uv.y)) == FLOATING ? -abs(z) : z;
+}
+
+void main() {
+  Place p = place();
+  float z = seaward(p, p.uv);
+  float pixels = abs(z) / max(length(vec2(dFdx(z), dFdy(z))), 1e-3);
+  float reach = lineWidth * 0.5 + 0.5;
+  float line = clamp(reach - pixels, 0.0, 1.0);
+  if (p.cover * line == 0.0) discard;
+  // Low ground on a slope can look close to the coast, so also find the other side of it.
+  bool land = z > 0.0;
+  bool crossed = false;
+  for (int i = 0; i < 8; i++) {
+    float turn = float(i) * PI / 4.0;
+    vec2 step = (p.dx * cos(turn) + p.dy * sin(turn)) * reach;
+    crossed = crossed || (seaward(p, p.uv + step) > 0.0) != land;
+  }
+  if (!crossed) discard;
+  colour = vec4(ink, p.cover * line);
+}`;
+
+/** Ice extent. With terrain on, the ice shows the relief of its own surface. */
+export const EXTENT_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${CLASSES}
+uniform sampler2D ice;
+uniform bool shaded;
+uniform vec3 groundedIce;
+uniform vec3 floatingIce;
+out vec4 colour;
+void main() {
+  Place p = place();
+  float light = shaded ? mix(1.0, shade(p), 0.6) : 1.0;
+  int kind = surfaceClass(ice, p.uv);
+  if (p.cover == 0.0 || kind < GROUNDED) discard;
+  colour = kind == GROUNDED ? vec4(groundedIce * light, 0.92 * p.cover) : vec4(floatingIce, 0.86 * p.cover);
+}`;
+
+export const THICKNESS_FRAGMENT = `${HEADER}${PLACE}${CLASSES}
+uniform sampler2D ice;
+uniform sampler2D ramp;
+uniform float rampEnd;
+out vec4 colour;
+void main() {
+  Place p = place();
+  vec2 cell = cellOf(ice, p.uv);
+  if (p.cover == 0.0 || int(cell.g + 0.5) < GROUNDED) discard;
+  colour = vec4(texture(ramp, vec2(cell.r / rampEnd, 0.5)).rgb, 0.88 * p.cover);
+}`;
+
+/** Land (red) and surface class (green) at the cell centres of one window, for checking against the pipeline. */
+export const MASK_FRAGMENT = `${HEADER}${SURFACE}${CLASSES}
+uniform bool floatingIsSea;
+uniform vec2 origin;
+uniform vec2 perCell;
+out vec4 colour;
+void main() {
+  vec2 uv = origin + gl_FragCoord.xy * perCell;
+  int kind = surfaceClass(grid, uv);
+  bool land = elevation(uv, vec2(0.0), vec2(0.0)) > 0.0 && !(floatingIsSea && kind == FLOATING);
+  colour = vec4(land ? 1.0 : 0.0, float(kind) / 255.0, 0.0, 1.0);
+}`;
+
+export const POINT_VERTEX = `${HEADER}
+// Longitude and latitude in radians, colour, and diameter in pixels.
+layout(location = 0) in vec2 at;
+layout(location = 1) in vec3 fill;
+layout(location = 2) in float size;
+layout(location = 3) in vec3 edge;
+uniform bool flatMap;
+uniform vec2 viewport;
+uniform float focal;
+uniform float height;
+uniform vec2 centre;
+uniform mat3 axes;
+uniform float pixelRatio;
+out vec3 fillColour;
+out vec3 edgeColour;
+out float diameter;
+void main() {
+  fillColour = fill;
+  edgeColour = edge;
+  diameter = size * pixelRatio;
+  gl_PointSize = diameter + 2.0;
+  vec2 screen;
+  if (flatMap) {
+    screen = vec2(mod(at.x - centre.x + PI, 2.0 * PI) - PI, at.y - centre.y) / height;
+  } else {
+    vec3 local = vec3(cos(at.y) * cos(at.x), cos(at.y) * sin(at.x), sin(at.y)) * axes;
+    if (local.z * (1.0 + height) < 1.0) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      return;
+    }
+    screen = local.xy / (1.0 + height - local.z);
+  }
+  gl_Position = vec4(screen * focal / (viewport * 0.5), 0.0, 1.0);
+}`;
+
+export const POINT_FRAGMENT = `${HEADER}
+in vec3 fillColour;
+in vec3 edgeColour;
+in float diameter;
+out vec4 colour;
+void main() {
+  float from = length(gl_PointCoord - 0.5) * (diameter + 2.0);
+  float edge = max(1.0, diameter * 0.15);
+  float cover = clamp(diameter * 0.5 - from + 0.5, 0.0, 1.0);
+  if (cover == 0.0) discard;
+  colour = vec4(mix(fillColour, edgeColour, clamp(from - (diameter * 0.5 - edge) + 0.5, 0.0, 1.0)), cover);
+}`;
