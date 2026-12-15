@@ -272,12 +272,13 @@ Then the owner asked for a map that shows what the land looked like, as closely 
 - **The app has a Landscape layer**, on by default: NASA's satellite picture of 2004 without the sea, plus the change in colour since each date. The change comes from the climate and vegetation of Beyer et al. 2020, every 1,000 years: a place takes the mean colour of the 40 places today that are most like it. Coast, sea and ice come from the chosen reconstruction. Both sources allow publishing.
 - **The list of layers** is folded away behind one line at the bottom of the panel, since the defaults suit most visitors. Heights and coastlines are last in it and off by default. Heights take the landscape's place when switched on.
 - **Over the landscape**, states are a light veil with pale borders, peoples' marks are softer and names are light. Ice edges are rounded, since the corners of the models' one-degree cells are no evidence.
-- **It is an estimate**, and the layer says so. Two gaps are known. Today's fields, towns and reservoirs are in the picture at every date, because farmland over time (HYDE 3.3) could not be fetched by a program. Land that the sea covers today has smooth, estimated colours.
+- **It is an estimate**, and the layer says so. Two gaps are known. Today's reservoirs are in the picture at every date. Land that the sea covers today has smooth, estimated colours.
 - **The green Sahara** came later, since the climate model keeps the Sahara a desert 11,000 to 5,000 years ago. Its place comes from a published map of the plant cover 6,000 years ago, its timing from dated lakes, and its colours from today's places with the same plants. Lake Chad fills its old basin from 11,500 to 5,500 years ago. Two of the three sources state no licence, so there is a fourth letter in `docs/permission-requests.md`, and a switch to leave the green Sahara out.
 - **The larger Sahara of the ice age** came after that, since the same model keeps the desert's southern edge where it is today. Until 15,000 years ago its rain and plants are moved 4 to 6 degrees south between the Atlantic and the Nile, by as much as dust in sediment cores shows. The source allows publishing.
+- **Farmland and towns** (HYDE 3.3) came next. Where today's farmland came later than the date, a second grid per date (`wild.webp`) takes the place of the picture, fields and all, with what would grow there. Its colours come from today's places with hardly any farmland, and where trees grew they are no paler than the woods still standing nearby. The last 1,500 years have eight more dates, since farmland spreads much faster than the climate changes.
 - **Checks:** the land and ice masks equal the pipeline's, as before. The shared renderer case has a small landscape.
 - **Speed**, at a phone's size with the CPU slowed four times: turning, zooming, panning and dragging the date have no late frames. Following six steps of the Second World War has 8 of 699. The first load is 7.7 MB.
-- **Size:** 19 MB for all dates.
+- **Size:** 20 MB for all dates.
 
 #### Results of part 4 (2026-12-15)
 

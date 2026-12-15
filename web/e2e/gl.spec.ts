@@ -269,6 +269,9 @@ test('the landscape shows ground, sea and ice of the date', async ({ page }) => 
   const ice = await at(glacier, 'biome,ice');
   expect(Math.min(ice.red, ice.green, ice.blue)).toBeGreaterThan(150);
   expect(ice.blue).toBeGreaterThanOrEqual(ice.red);
+  // Woods stand where the picture shows tan ground that was farmed later.
+  const woods = await at(area('1', '1', [30, 39], [44, 58]), 'biome,ice');
+  expect(woods.green).toBeGreaterThan(woods.red + 30);
   // Without the ice layer, what would be there without ice.
   const bare = await at(glacier, 'biome');
   expect(Math.min(bare.red, bare.green, bare.blue)).toBeLessThan(100);

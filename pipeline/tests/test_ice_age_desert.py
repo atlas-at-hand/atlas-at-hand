@@ -79,9 +79,7 @@ def test_the_whole_record_is_read():
     assert max(shift, key=shift.get) == 16
 
 
-def test_todays_fields_fade_in_the_ice_age_but_not_in_todays_desert():
-    present, seen = np.full((*beyer.SHAPE, 3), 100.0), np.full((*beyer.SHAPE, 3), 140.0)
-    change = ice_age_desert.evened(np.full((*beyer.SHAPE, 3), 10.0), present, seen)
-    # The picture shows 140 + change: the new colour, 110, and 35 % of the difference of 40.
-    assert 140 + change[cell(13, 5)][0] == pytest.approx(110 + 0.35 * 40)
-    assert change[cell(24, 5)][0] == change[cell(0, 5)][0] == change[cell(13, 60)][0] == 10
+def test_todays_marshes_fade_in_the_ice_age_but_rock_in_todays_desert_stays():
+    gone = ice_age_desert.evened()
+    assert gone[cell(13, 5)] == pytest.approx(0.65)
+    assert gone[cell(24, 5)] == gone[cell(0, 5)] == gone[cell(13, 60)] == 0

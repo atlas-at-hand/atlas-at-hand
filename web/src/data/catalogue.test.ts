@@ -122,7 +122,8 @@ describe('gridLayers', () => {
   });
 
   describe('the landscape', () => {
-    const picture = grid(product('b', 'biome', [0]), { picture: 'landscape/picture.json' });
+    const made = grid(product('b', 'biome', [0]), { picture: 'landscape/picture.json' });
+    const picture = { ...made, snapshots: made.snapshots.map((s) => ({ ...s, wild: 'wild.webp' })) };
     const dated = { ...terrain, snapshots: [{ ...snap(-19050), grid: 'old.webp' }, { ...snap(1950), grid: 'now.webp' }] };
     const catalogue: Catalogue = { release: 'dev', generated_at: '', products: [dated, picture, ice] };
     const ground = (layers: Product['layer'][]) => groundOf(catalogue, { layers, year: -19000, reconstruction: null, variants: {} });
@@ -135,7 +136,7 @@ describe('gridLayers', () => {
     it('draws the ice itself, and knows where it lies today', () => {
       expect(gridLayers('dev', active(picture, ice), ground(['biome', 'ice']))).toEqual([{
         kind: 'landscape', grid: '/data/dev/old.webp', terrain: '/data/dev/terrain/a.json', picture: '/data/dev/landscape/picture.json',
-        change: '/data/dev/b.webp', present: '/data/dev/now.webp', iced: true,
+        change: '/data/dev/b.webp', wild: '/data/dev/wild.webp', present: '/data/dev/now.webp', iced: true,
       }]);
     });
 

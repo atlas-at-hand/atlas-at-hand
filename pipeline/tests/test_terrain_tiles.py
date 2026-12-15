@@ -17,7 +17,7 @@ from PIL import Image
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values, build_catalogue, write_product
 from atlas.derivations.common import RELIEF_RAMP, THICKNESS_RAMP, write_grid
-from atlas.derivations.landscape import change_image, with_dry, write_picture
+from atlas.derivations.landscape import change_image, wild_image, with_dry, write_picture
 from atlas.derivations.sea_ice import SEA_ICE_COLOUR
 from atlas.grids import compand, expand
 from atlas.paths import REPO
@@ -68,8 +68,12 @@ def write_case(out: Path) -> None:
     # A lake up to 600 m in the south-west at 21 ka.
     level = np.zeros((10, 20))
     level[7:9, :3] = LAKE_LEVEL
+    # Dark green woods instead of later farmland in the south-east at 21 ka.
+    woods = np.zeros((10, 20, 1))
+    woods[7:, 10:] = 1
     for age, red, lake in ((21, 60, level), (0, 0, None)):
         (out / f"model/{age}ka/change.webp").write_bytes(change_image(np.full((10, 20, 3), (red, 0, 0)), lake))
+        (out / f"model/{age}ka/wild.webp").write_bytes(wild_image(np.full((10, 20, 3), (10, 60, 10)), woods * (age > 0), quality=None))
 
     def product(name: str, layer: str, variant: str, grid: str, **fields) -> Product:
         return Product(
@@ -78,7 +82,8 @@ def write_case(out: Path) -> None:
             uncertainty=Uncertainty(state="unknown"), epoch=1950, epoch_assumed=True, attribution="Made-up test data",
             citation="None.", publishable=True, rectangle=(-180, -90, 180, 90),
             snapshots=tuple(Snapshot(year=1950 - age * 1000, original_date=str(age), original_unit="ka BP",
-                                     grid=f"model/{age}ka/{grid}.webp") for age in (21, 0)),
+                                     grid=f"model/{age}ka/{grid}.webp",
+                                     wild=f"model/{age}ka/wild.webp" if layer == "biome" else None) for age in (21, 0)),
             **fields)
 
     labels = ("Ocean", "Land", "Grounded ice", "Floating ice")

@@ -105,7 +105,6 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
 - The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`. Do not correct the model by hand anywhere else.
-- HYDE 3.3 (farmland over time) is not imported: its server answers programs with a bot check. Do not work around that. A person can download it in a browser.
 
 ### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
 
@@ -121,6 +120,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - It describes the edge by dust, so stronger winds count as a larger desert. Between 14 and 12 ka it has the edge 1 to 2 degrees south of today's while dated lakes already show more water in the Sahara. The landscape follows the lakes then.
 - Checked against the fixed dunes of GSDS30 (doi:10.5281/zenodo.10441041, CC BY 4.0, 1 GB), which lie 3 to 4 degrees south of today's moving sand from the Atlantic to the Nile.
 - Checked and not used: the ice-age vegetation map of Ray and Adams (2001, doi:10.11141/ia.11.2). It puts extreme desert down to 10 N around Chad and Sudan, 2 to 3 degrees beyond the old dunes.
+
+### hyde-3.3
+
+- Utrecht University's own server answers programs with a bot check. Do not work around that. The files come from an unmodified copy on Zenodo, put there for programs (record 23208896).
+- Utrecht's page says CC BY 4.0 and the files themselves CC BY 3.0. Both allow publishing with attribution.
+- Open a variable with GDAL's `netcdf:<path>:cropland` prefix: 126 bands, north-up. Values are square kilometres per cell, not shares. Time is in days from the year 1 with 365 days a year, so the year is days / 365 + 1. Cells off the land hold -9999.
+- The shares along the Nile and in Mesopotamia stay below a fifth until 1800, far less than was farmed there. `atlas.derivations.farmland` therefore leaves farmland in deserts as it looks today.
+- `rangeland.nc` is not used: much of it is natural grassland that people graze.
 
 ### glomap-2021
 

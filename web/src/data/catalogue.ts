@@ -15,6 +15,8 @@ export interface Snapshot {
   // Paths are relative to the release directory.
   /** Numbers for the renderer: height change, ice thickness or share of sea ice, and surface classes. */
   grid: string;
+  /** For the landscape: what grew where the picture shows later farmland, its opacity how much it replaces. */
+  wild?: string | null;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
   /** A raster of surface classes, for products that need it besides `values`. */
@@ -240,10 +242,10 @@ export function gridLayers(release: string, active: readonly ActiveLayer[], grou
   return active.flatMap(({ layer, product, snapshot }): GridLayer[] => {
     if (layer === 'biome') {
       const present = ground && nearestSnapshot(ground.product.snapshots, MAX_YEAR);
-      if (!landscape || !ground.product.terrain || !present || !product.picture) return [];
+      if (!landscape || !ground.product.terrain || !present || !product.picture || !snapshot.wild) return [];
       return [{
         kind: 'landscape', grid: url(ground.snapshot.grid), terrain: url(ground.product.terrain), picture: url(product.picture),
-        change: url(snapshot.grid), present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
+        change: url(snapshot.grid), wild: url(snapshot.wild), present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
       }];
     }
     // The landscape draws the ice itself.
