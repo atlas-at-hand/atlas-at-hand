@@ -3,7 +3,7 @@ import { formatYear } from '../chronology';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
 import { formatResolution, shownDate, sourceDate } from '../data/describe';
-import { type Moment, nameDate, useHolders } from '../data/vectors';
+import { type Moment, useHolders } from '../data/vectors';
 import type { Names } from '../names/names';
 import { eraLabels, locale, t } from '../i18n';
 import { type Peoples } from '../regions/peoples';
@@ -66,7 +66,7 @@ function VectorDetails({ set, moment, timeline, peoples, names }: { set: VectorS
   const lists = [
     ['holdersTitle', holders],
     ['peoplesTitle', (here?.marks ?? []).map(({ people }) => people.name).sort((a, b) => a.localeCompare(b))],
-    ['capitalsTitle', set.layer === 'names' && timeline && names ? capitals(timeline, names, nameDate(moment)) : []],
+    ['capitalsTitle', set.layer === 'names' && timeline && names ? capitals(timeline, names, moment.date) : []],
     ['migrationsTitle', here?.moving ?? []],
   ] as const;
   if (moment.date < set.first_year) {

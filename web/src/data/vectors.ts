@@ -76,20 +76,17 @@ export function useNames(
   return useMemo(() => file && new Names(file), [file]);
 }
 
-/** The date that decides what states are called and which capitals they have: a step's own. */
-export const nameDate = ({ date, step }: Moment) => step?.step.name_date ?? date;
-
 /** The names for what the map shows of states and peoples. */
 export function useNameScene(timeline: Timeline | null, names: Names | null, scene: RegionScene | null, moment: Moment | null): NameScene | null {
   return useMemo(() => {
     if (!timeline || !names || !scene || !moment) return null;
-    const date = nameDate(moment);
+    const { date } = moment;
     return {
       regions: scene.regions, polities: timeline.index.polities, date,
       owners: scene.states?.owners ?? null,
       focus: moment.focus ?? null,
       peoples: scene.peoples?.marks ?? null,
-      labels: names.labelsAt(moment.date),
+      labels: names.labelsAt(date),
       capitals: names.capitalsAt(date),
       natural: scene.natural,
     };
