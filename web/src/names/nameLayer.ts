@@ -250,12 +250,16 @@ export class NameLayer {
 
   /** What a step of a war, the credits and the date already cover. */
   private obstacles(): Box[] {
+    const view = this.view;
+    if (!view) return [];
     const frame = this.canvas.parentElement!;
     const { left, top } = frame.getBoundingClientRect();
-    return [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card')]
+    const boxes = [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card')]
       .filter((element) => getComputedStyle(element).visibility !== 'hidden')
       .map((element) => element.getBoundingClientRect())
       .map((box): Box => [box.left - left, box.top - top, box.right - left, box.bottom - top]);
+    const ways = [...frame.querySelectorAll<SVGPathElement>('.journey .casing')].flatMap((path) => along(path, view.viewport));
+    return [...boxes, ...ways];
   }
 
   private draw(): void {
@@ -300,3 +304,27 @@ function sameView(a: View, b: View | null): boolean {
   return b !== null && a.projection === b.projection && a.camera.lon === b.camera.lon && a.camera.lat === b.camera.lat
     && a.camera.height === b.camera.height && a.viewport.width === b.viewport.width && a.viewport.height === b.viewport.height;
 }
+
+/** Small boxes along the part of a line that is on the map. Its points lie closer than a name is wide. */
+function along(path: SVGPathElement, { width, height }: { width: number; height: number }): Box[] {
+  const boxes: Box[] = [];
+  // The path is curves through its points, and close together they are as good as straight.
+  const points = [...(path.getAttribute('d') ?? '').matchAll(/([MC ])(-?[\d.]+),(-?[\d.]+)(?=[MC]|$)/g)];
+  let last: [number, number] | null = null;
+  for (const [, command, a, b] of points) {
+    const to: [number, number] = [Number(a), Number(b)];
+    const from: [number, number] = command === 'M' || !last ? to : last;
+    last = to;
+    const beside = [width, height].some((end, k) => Math.max(from[k]!, to[k]!) < 0 || Math.min(from[k]!, to[k]!) > end);
+    if (beside) continue;
+    const parts = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / LINE_STEP));
+    for (let i = 1; i <= parts; i++) {
+      const [x, y] = [from[0] + ((to[0] - from[0]) * i) / parts, from[1] + ((to[1] - from[1]) * i) / parts];
+      if (x >= 0 && y >= 0 && x <= width && y <= height) boxes.push([x - LINE_HALF, y - LINE_HALF, x + LINE_HALF, y + LINE_HALF]);
+    }
+  }
+  return boxes;
+}
+
+/** Pixels between two boxes along a line, and half the size of each. */
+const [LINE_STEP, LINE_HALF] = [8, 4];

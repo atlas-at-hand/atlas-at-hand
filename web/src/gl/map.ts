@@ -143,6 +143,11 @@ export class GlobeMap {
   }
 
   setCamera(camera: Camera): void {
+    this.flight = null;
+    this.place(camera);
+  }
+
+  private place(camera: Camera): void {
     this.camera = limitCamera(camera);
     this.redraw();
   }
@@ -152,6 +157,11 @@ export class GlobeMap {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.flight = { from: this.camera, to, start: still ? -Infinity : performance.now() };
     this.redraw();
+  }
+
+  /** True until a smooth move has arrived. */
+  get flying(): boolean {
+    return this.flight !== null;
   }
 
   /** Call back with every frame drawn, to keep the page's own elements in place over the map. Returns how to stop. */
@@ -581,12 +591,11 @@ export class GlobeMap {
     const { from, to, start } = this.flight;
     const part = Math.min(1, (performance.now() - start) / FLIGHT);
     if (part >= 1) this.flight = null;
-    this.setCamera(part < 1 ? between(from, to, ease(part)) : to);
+    this.place(part < 1 ? between(from, to, ease(part)) : to);
     this.events.onCamera(this.camera);
   }
 
   private move(camera: Camera): void {
-    this.flight = null;
     this.setCamera(camera);
     this.events.onCamera(this.camera);
   }

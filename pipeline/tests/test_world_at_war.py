@@ -2,7 +2,7 @@ import json
 import math
 
 import pytest
-from made_up_world import CHUNKS, FAR, NAME, NEAR, WAR_FILES, write_world
+from made_up_world import CHUNKS, FAR, NAME, NEAR, WAR_FILES, WARS, write_world
 
 from atlas.catalogue import build_catalogue
 from atlas.colour import hex_to_oklch, line_ink, mark_colour, muted_fill, oklch_to_hex
@@ -107,8 +107,9 @@ def test_the_wars_have_years_and_the_border_change_of_each_step(tmp_path):
     write_world(out, tmp_path / "work")
     index = json.loads((out / NAME / "index.json").read_text())
     assert json.loads((out / index["wars"]).read_text()) == [
-        {"id": "island-war", "name": "Island War", "start": 1648, "end": 1648, "steps": 3},
-        {"id": "old-feud", "name": "Old feud", "start": -479, "end": None, "steps": 0, "circa": "s"},
+        {"id": "island-war", "name": "Island War", "start": 1648, "end": 1648, "steps": 3,
+         "countries": ["no", "se"], "commanders": ["general-rust"]},
+        {"id": "old-feud", "name": "Old feud", "start": -479, "end": None, "steps": 0, "countries": ["se", "va"], "circa": "s"},
     ]
     war = json.loads((out / NAME / "wars/island-war.json").read_text())
     march, june, outcome = war["steps"]
@@ -120,6 +121,26 @@ def test_the_wars_have_years_and_the_border_change_of_each_step(tmp_path):
     assert march["areas"][0] == {"style": "occupied", "side": "r", "atoms": [1]}
     assert june["battle"] == {"name": "The landing", "url": "https://example.org/landing"}
     assert outcome["outcome"]["before"] == 1647.9999 and "outcome" not in june
+
+
+def test_the_stories_of_countries_and_commanders_have_their_steps(tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    write_world(out, tmp_path / "work")
+    index = json.loads((out / NAME / "index.json").read_text())
+    assert index["countries"] == {"se": [20, 22, 4000, 3000], "no": [110, -20, 900, 900], "va": None}
+    assert index["commanders"] == [{"id": "general-rust", "name": "General Rust", "born": 1600, "died": 1660}]
+    assert json.loads((out / index["steps"]).read_text()) == [
+        [["Red marches", "March 1648", 1648.03, None, ["general-rust"]], ["Blue sails", "June 1648", 1648.06, ["no"], None],
+         ["The island is Blue", "24 October 1648", 1648.1024, None, ["general-rust"]]],
+        [],
+    ]
+    (trip,) = json.loads((out / NAME / "commanders/general-rust.json").read_text())["trips"]
+    assert (trip["name_date"], trip["change"]) == (1648.07, 1)
+    assert [leg["by"] for leg in trip["journey"]] == ["land", "sea"]
+    # A list and a catalogue that differ would shift every step after the gap.
+    monkeypatch.setitem(WARS[0], "n", 2)
+    with pytest.raises(ValueError, match="3 steps in the catalogue, 2 in the list"):
+        write_world(tmp_path / "again", tmp_path / "work2")
 
 
 @pytest.mark.parametrize("address", ["javascript:alert(1)", "#/war/Other War", "//example.org"])

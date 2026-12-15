@@ -18,6 +18,10 @@ export interface WarEntry {
   steps: number;
   /** Which of its years are approximate: the start, the end or both. */
   circa?: 's' | 'e' | 'se';
+  /** The ISO codes of today's countries it concerned. */
+  countries: string[];
+  /** Ids of the commanders whose stories it belongs to. */
+  commanders?: string[];
 }
 
 export interface Side {
@@ -100,6 +104,26 @@ export interface Step {
   battle?: { name: string; url: string };
   /** On the last step: the land that changed hands, whose old holders go by their names in `before`. */
   outcome?: { before: number; changes: LandChange[] };
+  /** On a commander's trip: the way they went. */
+  journey?: Leg[];
+}
+
+/** A part of a journey gone one way. */
+export interface Leg {
+  by: 'land' | 'sea' | 'river';
+  line: Point[];
+}
+
+export const byWater = ({ by }: Leg) => by !== 'land';
+
+/** A commander's own file. Their trips are steps without sides. */
+export interface Commander {
+  id: string;
+  name: string;
+  summary: string;
+  notes: string[];
+  sources: War['sources'];
+  trips: Step[];
 }
 
 export interface War extends Omit<WarEntry, 'steps'> {
@@ -143,6 +167,7 @@ export type LegendLine = { text: string } & (
   | { kind: 'fill'; colour: string }
   | { kind: 'ground'; pattern: Pattern; line: boolean }
   | { kind: 'arrow' | 'marker'; ink: Ink }
+  | { kind: 'journey'; water: boolean }
 );
 
 /** Words the legend falls back on where the war gives none. */
@@ -151,6 +176,7 @@ export interface LegendWords {
   moves: (side: string | null) => string;
   success: (side: string | null) => string;
   change: (from: string, to: string) => string;
+  journey: (water: boolean) => string;
 }
 
 /** More changes of land than this would hide the rest of the legend. */
@@ -188,6 +214,9 @@ export function legendOf(war: War, step: Step, polities: readonly Polity[], owne
   for (const id of new Set(step.markers.filter(({ kind }) => kind !== 'treaty' && kind !== 'toll').map((marker) => marker.side))) {
     const side = sideOf(war, id);
     lines.push({ kind: 'marker', ink: side?.ink ?? 'none', text: step.side_names[id] ?? side?.success ?? words.success(side?.name ?? null) });
+  }
+  for (const water of [false, true]) {
+    if (step.journey?.some((leg) => byWater(leg) === water)) lines.push({ kind: 'journey', water, text: words.journey(water) });
   }
   const seen = new Set<string>();
   return lines.filter((line) => {

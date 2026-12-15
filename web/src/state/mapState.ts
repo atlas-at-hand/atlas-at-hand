@@ -46,6 +46,16 @@ export interface Camera {
   height: number;
 }
 
+export const STORY_KINDS = ['war', 'country', 'commander'] as const;
+
+/** What the reader follows: one war, or the steps of many that a country or a commander was in. */
+export interface Story {
+  kind: (typeof STORY_KINDS)[number];
+  id: string;
+  /** Counted from 0. Null shows the page of the country or the commander. */
+  step: number | null;
+}
+
 export interface MapState {
   camera: Camera;
   /** Astronomical year. */
@@ -62,8 +72,8 @@ export interface MapState {
   inspect: { lat: number; lon: number } | null;
   /** Second date shown side by side, as an astronomical year. */
   compareYear: number | null;
-  /** The war being followed, and its step counted from 0. The date is the step's. */
-  war: { id: string; step: number } | null;
+  /** With a step open, the date is the step's. */
+  story: Story | null;
 }
 
 /** 20,000 BCE. */
@@ -83,7 +93,7 @@ export const DEFAULT_STATE: MapState = {
   variants: {},
   inspect: null,
   compareYear: null,
-  war: null,
+  story: null,
 };
 
 /** Round to about 10 m and wrap longitude, as for the camera. */

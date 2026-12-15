@@ -6,9 +6,9 @@ import { useEffect, useRef } from 'react';
 import type { GlobeMap } from '../gl/map';
 import { projector, type View } from '../gl/view';
 import { t } from '../i18n';
-import { inkStyle, MARKERS } from '../wars/looks';
-import { type Arrow, inkOf, type Marker, type Step, type War } from '../wars/wars';
-import { written } from './WarPanel';
+import { inkStyle, journeyPaths, MARKERS } from '../wars/looks';
+import { type Arrow, byWater, inkOf, type Leg, type Marker, type Step, type War } from '../wars/wars';
+import { written } from './words';
 
 interface Props {
   map: GlobeMap;
@@ -45,15 +45,24 @@ export function StepOverlay({ map, war, step, open, onOpen }: Props) {
     const arrows = [...frame.querySelectorAll<SVGGElement>('.arrow')];
     const [labels, markers] = ['.arrow-name', '.marker'].map((name) => [...frame.querySelectorAll<HTMLElement>(name)]);
     const named = step.arrows.filter((arrow) => arrow.label && arrow.lab);
+    const journey = step.journey ?? [];
+    const paths = journey.map((_, i) => [...frame.querySelectorAll<SVGPathElement>(`.journey [data-leg="${i}"]`)]);
+    const stops = [...frame.querySelectorAll<SVGCircleElement>('.journey circle')];
+    const stopPlaces = stopsOn(journey);
     const placeNames = namePlacer(step.markers, markers!, labels!);
     return map.follow((view) => {
       const at = projector(view);
       const spot = ([lon, lat]: [number, number]) => at({ lon, lat });
       step.arrows.forEach((arrow, i) => drawArrow(arrows[i]!, view, arrow.line.map(spot)));
+      journey.forEach(({ line }, i) => {
+        const d = splitLine(view, line.map(spot)).map((piece) => curve(aside(piece))).join('');
+        paths[i]!.forEach((path) => path.setAttribute('d', d));
+      });
+      stopPlaces.forEach((place, i) => putCircle(stops[i]!, spot(place)));
       const [names, places] = [named.map((arrow) => spot(arrow.lab!)), step.markers.map((marker) => spot(marker.ll))];
       names.forEach((at, i) => put(labels![i]!, at));
       places.forEach((at, i) => put(markers![i]!, at));
-      placeNames(places, names);
+      placeNames(places, names, view.viewport);
       if (card.current && open !== null) putCard(card.current, view, spot(step.markers[open]!.ll));
     });
   }, [map, step, open]);
@@ -80,6 +89,14 @@ export function StepOverlay({ map, war, step, open, onOpen }: Props) {
   const shown = open === null ? undefined : step.markers[open];
   return (
     <div ref={root} className="step-overlay" data-testid="step-overlay">
+      {step.journey && (
+        <svg className="journey" aria-hidden="true">
+          {/* The light edges of all legs lie under the lines. */}
+          {step.journey.map((_, i) => <path key={i} data-leg={i} className="casing" />)}
+          {step.journey.map((leg, i) => journeyPaths(byWater(leg)).slice(1).map((name) => <path key={`${i} ${name}`} data-leg={i} className={name} />))}
+          {stopsOn(step.journey).map((_, i) => <circle key={i} r={2.8} />)}
+        </svg>
+      )}
       <svg className="arrows" aria-hidden="true">
         {step.arrows.map((arrow, i) => {
           const { delay, drawn } = timing(arrow, i);
@@ -151,7 +168,7 @@ function namePlacer(markers: Marker[], elements: HTMLElement[], arrowNames: HTML
     const left = x - (anchor === 'start' ? 0 : anchor === 'end' ? length : length / 2);
     return [left, y - 10, left + length, y + 3];
   };
-  return (spots: (Spot | null)[], arrowSpots: (Spot | null)[]) => {
+  return (spots: (Spot | null)[], arrowSpots: (Spot | null)[], { width, height }: View['viewport']) => {
     const taken: (Box & { of?: number })[] = spots.flatMap((spot, of) =>
       spot ? [Object.assign([spot.x - 7, spot.y - 7, spot.x + 7, spot.y + 7] as Box, { of })] : []);
     const free = (box: Box, of?: number) => taken.every((other) =>
@@ -162,7 +179,10 @@ function namePlacer(markers: Marker[], elements: HTMLElement[], arrowNames: HTML
         const { x, y, textAnchor } = PLACES[side];
         return around({ x: spot.x + x, y: spot.y + y }, lengths[i]!, textAnchor);
       };
-      const side = ([...OTHERS[markers[i]!.lp]] as (keyof typeof PLACES)[]).find((side) => free(box(side), i));
+      const inside = ([left, top, right, bottom]: Box) => left >= 0 && top >= 0 && right <= width && bottom <= height;
+      const sides = ([...OTHERS[markers[i]!.lp]] as (keyof typeof PLACES)[]).filter((side) => free(box(side), i));
+      // A name cut off at the edge of the map is the last choice.
+      const side = sides.find((side) => inside(box(side))) ?? sides[0];
       elements[i]!.classList.toggle('crowded', !side);
       const { x, y, textAnchor } = PLACES[side ?? markers[i]!.lp];
       texts[i]!.setAttribute('x', String(x));
@@ -195,7 +215,45 @@ function putCard(card: HTMLElement, { viewport }: View, spot: Spot | null): void
   put(card, { x, y: Math.min(viewport.height - height - margin, Math.max(margin, y)) });
 }
 
-function drawArrow(group: SVGGElement, { viewport, projection }: View, line: (Spot | null)[]): void {
+/** Where a journey starts, ends, and changes between land and water. */
+function stopsOn(journey: readonly Leg[]): [number, number][] {
+  const ends = journey.flatMap((leg, i) => (i === 0 || byWater(leg) !== byWater(journey[i - 1]!) ? [leg.line[0]!] : []));
+  const last = journey.at(-1)?.line.at(-1);
+  return last ? [...ends, last] : [];
+}
+
+function putCircle(circle: SVGCircleElement, spot: Spot | null): void {
+  circle.style.visibility = spot ? '' : 'hidden';
+  if (spot) circle.setAttribute('transform', `translate(${spot.x.toFixed(1)},${spot.y.toFixed(1)})`);
+}
+
+/** A line moved a little to the right of the way it runs, so that a way back lies beside the way out. */
+const ASIDE = 2.2;
+function aside(piece: Spot[]): Spot[] {
+  let [nx, ny] = [0, 0];
+  return piece.map(({ x, y }, i) => {
+    const [a, b] = [piece[Math.max(0, i - 1)]!, piece[Math.min(piece.length - 1, i + 1)]!];
+    const length = Math.hypot(b.x - a.x, b.y - a.y);
+    // Where the line turns back on itself, it keeps the last way it ran.
+    if (length > 1e-6) [nx, ny] = [(a.y - b.y) / length, (b.x - a.x) / length];
+    return { x: x + nx * ASIDE, y: y + ny * ASIDE };
+  });
+}
+
+/** A path curved through its points (Catmull-Rom), so that it shows no corners close up. */
+function curve(p: Spot[]): string {
+  const write = (x: number, y: number) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  let d = `M${write(p[0]!.x, p[0]!.y)}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const [b, c] = [p[i]!, p[i + 1]!];
+    const [a, e] = [p[i - 1] ?? b, p[i + 2] ?? c];
+    d += `C${write(b.x + (c.x - a.x) / 6, b.y + (c.y - a.y) / 6)} ${write(c.x - (e.x - b.x) / 6, c.y - (e.y - b.y) / 6)} ${write(c.x, c.y)}`;
+  }
+  return d;
+}
+
+/** The parts of a line on screen. */
+function splitLine({ viewport, projection }: View, line: (Spot | null)[]): Spot[][] {
   const pieces: Spot[][] = [];
   let last: Spot | null = null;
   for (const spot of line) {
@@ -205,6 +263,11 @@ function drawArrow(group: SVGGElement, { viewport, projection }: View, line: (Sp
     else if (spot) pieces.push([spot]);
     last = spot;
   }
+  return pieces;
+}
+
+function drawArrow(group: SVGGElement, view: View, line: (Spot | null)[]): void {
+  const pieces = splitLine(view, line);
   const [casing, path, head] = group.children as unknown as [SVGPathElement, SVGPathElement, SVGPathElement];
   const d = pieces.map((piece) => `M${piece.map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}`).join('');
   casing.setAttribute('d', d);

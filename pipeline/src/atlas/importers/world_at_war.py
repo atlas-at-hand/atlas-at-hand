@@ -31,6 +31,14 @@ def war_file(war_id: str) -> str:
     return f"wars/{war_id}.json"
 
 
+def catalogue_file(bucket: str) -> str:
+    return f"catalogue/{bucket}.json"
+
+
+def commander_file(commander_id: str) -> str:
+    return f"commanders/{commander_id}.json"
+
+
 def build() -> Path:
     """Run World at War's checks and build, and return the folder with its data files."""
     if not (FOLDER / "node_modules").exists():

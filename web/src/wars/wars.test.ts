@@ -15,6 +15,7 @@ const words: LegendWords = {
   moves: (side) => `${side} moves`,
   success: (side) => `${side} success`,
   change: (from, to) => `${from} to ${to}`,
+  journey: (water) => (water ? 'by water' : 'by land'),
 };
 
 it('lists the wars of a year, with those that go on', () => {

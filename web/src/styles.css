@@ -220,7 +220,6 @@ legend {
 .map-error {
   position: absolute;
   margin: 0;
-  padding: 2px 8px;
   background: rgb(15 23 32 / 70%);
   color: #fff;
 }
@@ -228,9 +227,18 @@ legend {
 .credits {
   right: 0;
   bottom: 0;
-  font-size: 0.7rem;
   max-width: 100%;
+  padding: 2px 8px;
+  font-size: 0.7rem;
   pointer-events: none;
+}
+
+.credits p {
+  margin: 0;
+}
+
+.credits button {
+  display: none;
 }
 
 .map-error {
@@ -381,6 +389,39 @@ legend {
     grid-template-rows: 60dvh 1fr;
   }
 
+  /* The credits are long, so a button in the corner opens them. */
+  .credits {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    padding: 0;
+    border-top-left-radius: 8px;
+    pointer-events: auto;
+  }
+
+  .credits button {
+    display: block;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: italic 600 1rem Georgia, 'Times New Roman', serif;
+    cursor: pointer;
+  }
+
+  .credits p {
+    max-height: 30dvh;
+    padding: 6px 0 6px 8px;
+    overflow-y: auto;
+  }
+
+  .credits:not(.open) p {
+    display: none;
+  }
+
   .panel {
     grid-row: 2;
     border-right: 0;
@@ -391,6 +432,74 @@ legend {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
   }
+}
+
+/* The list of what the search finds lies over the panel. */
+.search {
+  position: relative;
+}
+
+.found {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: min(420px, 50dvh);
+  margin-top: 4px;
+  padding: 4px 0;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.found h3 {
+  margin: 8px 10px 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.found .hint {
+  margin: 4px 10px;
+}
+
+.found [role='option'] {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.found [role='option']:hover,
+.found [aria-selected='true'] {
+  background: var(--bg);
+}
+
+.found [aria-selected='true'] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.found .meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.search .go,
+.war .follow {
+  margin-top: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: light-dark(#fff, #0f151c);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.war .wars {
+  margin-top: 12px;
 }
 
 /* Wars: the list, the story of one, and what it lays over the map. */
@@ -614,10 +723,54 @@ legend {
   pointer-events: none;
 }
 
-.step-overlay .arrows {
+.step-overlay .arrows,
+.step-overlay .journey {
   position: absolute;
   width: 100%;
   height: 100%;
+}
+
+/* A journey is a smooth line and no arrow, since it was no move in a war. It runs the way the commander went. */
+.journey path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.journey .casing {
+  stroke: rgb(255 255 255 / 80%);
+  stroke-width: 5.4;
+}
+
+.journey .land {
+  stroke: #6b3f1d;
+}
+
+.journey .water {
+  stroke: #1b5e9e;
+  stroke-dasharray: 6 5;
+  animation: journey-flow 0.8s linear infinite;
+}
+
+.journey .flow {
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-dasharray: 0.1 10.9;
+  animation: journey-flow 0.8s linear infinite;
+}
+
+.journey circle {
+  fill: #fff;
+  stroke: #1c232b;
+  stroke-width: 1.4;
+}
+
+/* Both dash patterns are 11 pixels long. */
+@keyframes journey-flow {
+  to {
+    stroke-dashoffset: -11;
+  }
 }
 
 .arrow path:not(.head) {
@@ -835,6 +988,7 @@ legend {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .journey path,
   .step-overlay .arrow,
   .step-overlay .arrow path {
     animation: none;

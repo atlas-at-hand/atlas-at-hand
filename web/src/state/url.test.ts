@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_STATE, type MapState, normalizeCamera } from './mapState';
-import { decodeState, encodeState } from './url';
+import { decodeState, encodeState, lacksPlace } from './url';
 
 const STATE: MapState = {
   camera: { lon: 18.0686, lat: 59.3293, height: 250000 },
@@ -12,7 +12,7 @@ const STATE: MapState = {
   variants: { terrain: 'bedrock', ice: 'thickness' },
   inspect: { lat: 59.3293, lon: 18.0686 },
   compareYear: 1950,
-  war: { id: 'scanian-war', step: 2 },
+  story: { kind: 'war', id: 'scanian-war', step: 2 },
 };
 
 describe('share link', () => {
@@ -33,7 +33,7 @@ describe('share link', () => {
 
   it('leaves optional parameters out until they are set', () => {
     const query = new URLSearchParams(encodeState(DEFAULT_STATE));
-    expect(['t2', 'rec', 'var', 'p', 'war', 'step'].filter((key) => query.has(key))).toEqual([]);
+    expect(['t2', 'rec', 'var', 'p', 'war', 'country', 'commander', 'step'].filter((key) => query.has(key))).toEqual([]);
   });
 
   it('drops invalid variants, points and compare dates', () => {
@@ -50,9 +50,20 @@ describe('share link', () => {
 
   it('counts steps from 1 in the link, and drops a war that could leave its folder', () => {
     expect(encodeState(STATE)).toContain('war=scanian-war&step=3');
-    expect(decodeState('war=scanian-war').war).toEqual({ id: 'scanian-war', step: 0 });
-    expect(decodeState('war=scanian-war&step=0').war).toEqual({ id: 'scanian-war', step: 0 });
-    expect(decodeState('war=../x&step=2').war).toBeNull();
+    expect(decodeState('war=scanian-war').story).toEqual({ kind: 'war', id: 'scanian-war', step: 0 });
+    expect(decodeState('war=scanian-war&step=0').story).toEqual({ kind: 'war', id: 'scanian-war', step: 0 });
+    expect(decodeState('war=../x&step=2').story).toBeNull();
+  });
+
+  it('opens the page of a country or a commander without a step', () => {
+    expect(decodeState('country=se').story).toEqual({ kind: 'country', id: 'se', step: null });
+    expect(decodeState('commander=napoleon&step=4').story).toEqual({ kind: 'commander', id: 'napoleon', step: 3 });
+    expect(encodeState({ ...STATE, story: { kind: 'country', id: 'se', step: null } })).toMatch(/&country=se$/);
+    expect(['country=constructor', 'country=SE', 'commander=../x'].map((link) => decodeState(link).story)).toEqual([null, null, null]);
+  });
+
+  it('knows a link to a story that names no place', () => {
+    expect(['war=x', 'country=se&step=2', 'war=x&lat=3', '', 'lat=3', 'war=../x'].map(lacksPlace)).toEqual([true, true, false, false, false, false]);
   });
 
   it('wraps an inspected point like the camera', () => {

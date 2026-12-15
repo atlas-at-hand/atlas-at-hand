@@ -98,7 +98,8 @@ export function GlView(props: Props) {
         onCamera: (moved) => {
           link.moved(created, moved);
           window.clearTimeout(settle);
-          settle = window.setTimeout(() => latest.current.onCameraChange(created.view.camera), SETTLE);
+          // Frames can come so slowly that the map seems to rest on the way.
+          if (!created.flying) settle = window.setTimeout(() => latest.current.onCameraChange(created.view.camera), SETTLE);
         },
         onPick: (place) => latest.current.onPick(nameLayer.current?.snap(place) ?? place),
         onError: fail,
@@ -163,7 +164,18 @@ export function GlView(props: Props) {
           {t('mapError', { reason: error })}
         </p>
       )}
-      {credits.length > 0 && <p className="credits">{credits.join('; ')}</p>}
+      {credits.length > 0 && <Credits credits={credits} />}
+    </div>
+  );
+}
+
+/** In the corner of the map. A phone has no room for them, so there a button opens them. */
+function Credits({ credits }: { credits: string[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={open ? 'credits open' : 'credits'}>
+      <button type="button" aria-expanded={open} aria-label={t('credits')} onClick={() => setOpen(!open)}>{open ? '×' : 'i'}</button>
+      <p>{credits.join('; ')}</p>
     </div>
   );
 }
