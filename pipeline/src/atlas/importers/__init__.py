@@ -3,10 +3,26 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
-from atlas.importers import beyer, blue_marble, gapslip, gebco, glac1d, glomap, ice6g_c, ice6g_c_1deg, sea_ice_index, world_at_war
+from atlas.importers import (
+    africa_6k,
+    beyer,
+    biome6000,
+    blue_marble,
+    gapslip,
+    gebco,
+    glac1d,
+    glomap,
+    ice6g_c,
+    ice6g_c_1deg,
+    sahara_hydrology,
+    sea_ice_index,
+    world_at_war,
+)
 
 DOWNLOADS = {
+    africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
+    biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
     gebco.SOURCE_ID: gebco.DOWNLOADS,
@@ -14,6 +30,7 @@ DOWNLOADS = {
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
+    sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
 }
 

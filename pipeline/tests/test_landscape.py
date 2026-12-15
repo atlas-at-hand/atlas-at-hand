@@ -41,7 +41,7 @@ def world(climate_now, colours):
 def test_a_place_takes_the_colour_of_places_with_its_climate_today():
     wet, dry = (1200, 200, 4, 900, 20, 5), (20, 0, 0, 5, 30, 12)
     now, picture = world((wet, dry), (GRASS, SAND))
-    palette = landscape.learn(now, picture)
+    palette = landscape.learn(now, *landscape.land_colours(now, picture))
     then, _ = world((dry, wet), (GRASS, SAND))
     out = landscape.estimate(palette, then)
     np.testing.assert_allclose(out[100, 180], SAND, atol=1)
@@ -51,7 +51,7 @@ def test_a_place_takes_the_colour_of_places_with_its_climate_today():
 def test_cells_without_vegetation_take_the_colours_around_them():
     wet, dry = (1200, 200, 4, 900, 20, 5), (20, 0, 0, 5, 30, 12)
     now, picture = world((wet, dry), (GRASS, SAND))
-    palette = landscape.learn(now, picture)
+    palette = landscape.learn(now, *landscape.land_colours(now, picture))
     now.biome[150:160, 170:180] = beyer.ICE
     now.climate[100:110, 530:540] = np.nan
     out = landscape.estimate(palette, now)

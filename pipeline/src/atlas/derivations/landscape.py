@@ -24,6 +24,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
+from atlas.derivations import green_sahara
 from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
@@ -35,6 +36,8 @@ from atlas.surface import write_cog
 from atlas.terrain_tiles import BORDER, TILE
 
 PRODUCT_ID = "landscape"
+# Two of its sources state no licence. Without it every source of the landscape allows publishing, and the Sahara stays a desert.
+GREEN_SAHARA = True
 INDEX = f"{PRODUCT_ID}/picture.json"
 TRANSFORM = Affine(0.5, 0, -180, 0, -0.5, 90)
 LEVELS = 3
@@ -65,6 +68,8 @@ DIKED = (
 WEIGHTS = np.array([1.2, 0.6, 1.5, 1.0, 1.0, 0.6], np.float32)
 NEIGHBOURS = 40
 ATTRIBUTION = "Satellite picture: NASA Earth Observatory; Vegetation: Beyer et al. 2020 (CC BY 4.0), changed"
+if GREEN_SAHARA:
+    ATTRIBUTION += "; Green Sahara: Hoelzmann et al. 1998, Lézine et al. 2011 and BIOME 6000 (CC BY 4.0), changed"
 METHOD = (
     "A satellite picture of today's land in summer (July in the north, January in the south, blended across the "
     "tropics) plus the change in colour since the date. The colour of a half-degree cell is estimated from its rain, "
@@ -77,9 +82,26 @@ METHOD = (
 )
 UNCERTAINTY = (
     "This is what the land may have looked like, not a record of it. The vegetation is a model's, and it is "
-    "natural: past farming is not shown, while the picture still holds today's fields, towns and reservoirs. The "
-    "model keeps the Sahara a desert 11,000 to 5,000 years ago, when pollen, lakes and archaeology show grassland there."
+    "natural: past farming is not shown, while the picture still holds today's fields, towns and reservoirs. "
 )
+if GREEN_SAHARA:
+    METHOD += (
+        " The climate model misses the green Sahara, so northern Africa and Arabia (10 N to 31 N, fading out to 35 N) follow "
+        "evidence instead: a published map of the plant cover 6,000 years ago (Hoelzmann et al. 1998). Each kind of cover has the "
+        "colours of today's places whose pollen shows the same cover (BIOME 6000), from drier to wetter in the order of the model's rain. "
+        "Other dates are blends with the model's landscape. The share is the number of places north of 18 N with a dated lake "
+        "(Lézine et al. 2011) compared with 6,000 years ago, and at most that. From 11,500 to 5,500 years ago Lake Chad fills its basin up "
+        "to 325 m, the height that gives the area of that map's lakes there. The lake fell about 5,000 years ago (Armitage et al. 2015, "
+        "doi:10.1073/pnas.1417655112), between two slices."
+    )
+    UNCERTAINTY += (
+        "The green Sahara rests on scattered pollen and lake sites. Much of it lies far from any, and Arabia has the timing of the "
+        "Sahara. It may have been greener 9,000 years ago than shown. Of its lakes only Lake Chad is drawn."
+    )
+else:
+    UNCERTAINTY += (
+        "The model keeps the Sahara a desert 11,000 to 5,000 years ago, when pollen, lakes and archaeology show grassland there."
+    )
 
 
 def is_water(picture: np.ndarray) -> np.ndarray:
@@ -161,16 +183,19 @@ def vegetated(slice_: beyer.Slice) -> np.ndarray:
     return np.isfinite(slice_.climate).all(axis=-1) & (slice_.biome != beyer.WATER) & (slice_.biome != beyer.ICE)
 
 
-def learn(now: beyer.Slice, picture: np.ndarray) -> Palette:
-    """From cells that are mostly land without ice or snow."""
+def land_colours(now: beyer.Slice, picture: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The mean colour of the land in every half-degree cell, and which cells are mostly land without ice or snow."""
     rows, columns = beyer.SHAPE
     k = picture.shape[0] // rows
     land = ~is_water(picture)
     cells = lambda values: values.reshape(rows, k, columns, k, -1).sum(axis=(1, 3), dtype=np.float64)  # noqa: E731
     count = cells(land)[..., 0]
     colours = cells(picture * land[..., None]) / np.maximum(count, 1)[..., None]
-    good = vegetated(now) & (count > 0.6 * k * k) & (colours.min(axis=-1) < SNOWY)
-    return Palette.learn(now.climate[good], colours[good].astype(np.float32))
+    return colours.astype(np.float32), vegetated(now) & (count > 0.6 * k * k) & (colours.min(axis=-1) < SNOWY)
+
+
+def learn(now: beyer.Slice, colours: np.ndarray, good: np.ndarray) -> Palette:
+    return Palette.learn(now.climate[good], colours[good])
 
 
 def estimate(palette: Palette, slice_: beyer.Slice) -> np.ndarray:
@@ -312,9 +337,14 @@ def write_picture(release_dir: Path, picture: np.ndarray, *, tile: int = TILE, b
     return f"{name}/picture.json"
 
 
-def change_image(change: np.ndarray) -> bytes:
-    """The change in red, green and blue since present, as a lossless image."""
-    return webp(np.clip(np.rint(change) + ZERO, 0, 255).astype(np.uint8), lossless=True, quality=100)
+def change_image(change: np.ndarray, level: np.ndarray | None = None) -> bytes:
+    """The change in red, green and blue since present, as a lossless image. The level of a lake of the date, in metres,
+    is how much its opacity falls short of full, in steps of green_sahara.LEVEL_STEP."""
+    colour = np.clip(np.rint(change) + ZERO, 0, 255).astype(np.uint8)
+    if level is None or not level.any():
+        return webp(colour, lossless=True, quality=100)
+    opacity = 255 - np.rint(level / green_sahara.LEVEL_STEP).astype(np.uint8)
+    return webp(np.dstack([colour, opacity]), lossless=True, quality=100, exact=True)
 
 
 def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[Product]:
@@ -329,27 +359,33 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     del pictures
     source = raw_path(data_dir, lock.get(beyer.FILE).sha256)
     now = beyer.read_slice(source, 0)
-    palette = learn(now, reduce(picture, 5))
+    colours, good = land_colours(now, reduce(picture, 5))
+    palette = learn(now, colours, good)
     present = estimate(palette, now)
+    seen = smooth(np.where(good[..., None], colours, present), 0.7)
     heights = np.load(half_minute_path(data_dir, "surface"), mmap_mode="r")
     sea = below_sea(heights, picture.shape[:2])
     dry = dry_land(picture, sea)
     index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry))
     del picture
+    sahara = green_sahara.load(data_dir, now, beyer.read_slice(source, green_sahara.MAP_KA), colours, good, heights) if GREEN_SAHARA else None
 
-    names = beyer.biome_names(source)
+    names = beyer.biome_names(source) | (green_sahara.CLASSES if sahara else {})
     epoch = record.conversion_epoch()
     snapshots = []
     for age in beyer.AGES_KA:
         slice_ = beyer.read_slice(source, age)
         out = root / PRODUCT_ID / f"{age}ka"
         out.mkdir(parents=True, exist_ok=True)
-        (out / "change.webp").write_bytes(change_image(estimate(palette, slice_) - present))
-        write_cog(out / "biome.tif", slice_.biome, TRANSFORM, {
+        change, level, classes = estimate(palette, slice_) - present, None, slice_.biome
+        if sahara:
+            change, level, classes = sahara.change(age, change, present, seen), sahara.lake(age), sahara.classes(age, classes)
+        (out / "change.webp").write_bytes(change_image(change, level))
+        write_cog(out / "biome.tif", classes, TRANSFORM, {
             "source_id": record.id, "classes": ", ".join(f"{value} {name}" for value, name in sorted(names.items()))})
         snapshots.append(Snapshot(year=bp_to_astronomical(age, epoch=epoch, unit="ka"), original_date=str(age), original_unit="ka BP",
                                   grid=f"{PRODUCT_ID}/{age}ka/change.webp", values=f"{PRODUCT_ID}/{age}ka/biome.tif"))
-    common = product_common([record, marble], "Beyer et al. 2020 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
+    common = product_common([record, marble, *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
     return publish(root, [Product(
         id=PRODUCT_ID, layer="biome", method=METHOD, legend=(), picture=index,
         values=Values(quantity="surface_class", classes=tuple(ValueClass(value=v, label=n) for v, n in sorted(names.items()))),
