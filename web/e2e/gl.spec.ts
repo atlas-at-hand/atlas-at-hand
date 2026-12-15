@@ -14,7 +14,8 @@ const file = (path: string) => new URL(`../../shared/gl-case/${path}`, import.me
 const EXPECTED = JSON.parse(readFileSync(file('expected.json')).toString()) as { land: string[]; classes: string[] };
 const TILE = 10;
 
-// Software rendering is slow, so the map stays small.
+// Software rendering takes up to seconds per frame with every layer on, so the map
+// stays small and each test shows only the layers it needs.
 test.use({ viewport: { width: 760, height: 380 } });
 
 test.beforeEach(async ({ page }) => {
@@ -76,24 +77,26 @@ test('the shader computes the same land mask and classes as the pipeline, from t
   expect(wrong).toEqual([]);
 });
 
-test('each layer, variant and date changes the picture, and errors stay away', async ({ page }) => {
+test('each layer, variant, date and projection changes the picture, and errors stay away', async ({ page }) => {
+  test.slow();
   const problems: string[] = [];
   page.on('console', (message) => ['error', 'warning'].includes(message.type()) && problems.push(message.text()));
   page.on('pageerror', (error) => problems.push(error.message));
-  const seen = new Set<string>();
-  for (const query of [
+  const queries = [
     '&layers=', '&layers=terrain', '&layers=terrain&var=terrain:bedrock', '&layers=coastline', '&layers=ice',
     '&layers=ice&var=ice:thickness', '&layers=terrain,coastline,ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
-  ]) {
+  ];
+  const seen = new Set<string>();
+  for (const query of queries) {
     await open(page, query);
     seen.add((await picture(page)).toString('base64'));
   }
-  expect(seen.size).toBe(9);
+  expect(seen.size).toBe(queries.length);
   expect(problems.filter((text) => !text.includes('GPU stall due to ReadPixels'))).toEqual([]);
 });
 
 test('a date change shows the new slice without moving the map', async ({ page }) => {
-  await open(page, '&t=-19999');
+  await open(page, '&t=-19999&layers=terrain');
   await expect(page.getByTestId('layer-status-terrain')).toContainText('21 ka BP');
   const before = await picture(page);
   const date = page.getByLabel('Date', { exact: true }).first();
@@ -105,7 +108,7 @@ test('a date change shows the new slice without moving the map', async ({ page }
 });
 
 test('dragging, scrolling and keys move the map, and the link follows', async ({ page }) => {
-  await open(page, '&lat=10&lon=20&h=12000000');
+  await open(page, '&lat=10&lon=20&h=12000000&layers=');
   const box = (await page.getByTestId('gl-view').boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await page.mouse.move(x, y);
