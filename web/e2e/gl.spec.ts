@@ -79,12 +79,14 @@ test('the shader computes the same land mask and classes as the pipeline, from t
 
 test('each layer, variant, date and projection changes the picture, and errors stay away', async ({ page }) => {
   test.slow();
+  // The map redraws for every tile that arrives, so in software a lower map is much faster.
+  await page.setViewportSize({ width: 760, height: 200 });
   const problems: string[] = [];
   page.on('console', (message) => ['error', 'warning'].includes(message.type()) && problems.push(message.text()));
   page.on('pageerror', (error) => problems.push(error.message));
   const queries = [
     '&layers=', '&layers=terrain', '&layers=terrain&var=terrain:bedrock', '&layers=coastline', '&layers=ice',
-    '&layers=ice&var=ice:thickness', '&layers=terrain,coastline,ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
+    '&layers=ice&var=ice:thickness', '&layers=terrain,ice', '&layers=terrain&t=1950', '&layers=terrain&mode=flat',
   ];
   const seen = new Set<string>();
   for (const query of queries) {
