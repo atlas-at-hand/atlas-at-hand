@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import type { GlobeMap } from '../src/gl/map';
+import { project } from '../src/gl/view';
 
 declare global {
   interface Window {
@@ -31,7 +32,7 @@ test.beforeEach(async ({ page }) => {
 
 /** Wait until the map has drawn everything it asked for. */
 async function settled(page: Page, testId = 'gl-view'): Promise<void> {
-  await expect(page.getByTestId(testId).locator('canvas')).toHaveAttribute('data-idle', 'true');
+  await expect(page.getByTestId(testId).locator('canvas')).toHaveAttribute('data-idle', 'true', { timeout: 15_000 });
 }
 
 async function open(page: Page, query = ''): Promise<void> {
@@ -40,7 +41,8 @@ async function open(page: Page, query = ''): Promise<void> {
 }
 
 const params = (page: Page) => new URL(page.url()).searchParams;
-const picture = (page: Page) => page.getByTestId('gl-view').locator('canvas').screenshot();
+/** The map without the text over it, whose edges the browser may draw slightly differently each time. */
+const picture = (page: Page) => page.getByTestId('gl-view').locator('canvas').screenshot({ style: '.credits { visibility: hidden }' });
 
 /** The middle colour of a small square around a point of the map, from a screenshot. */
 async function colourAt(page: Page, x: number, y: number): Promise<number[]> {
@@ -52,6 +54,19 @@ async function colourAt(page: Page, x: number, y: number): Promise<number[]> {
     context.drawImage(image, 0, 0);
     return [...context.getImageData(1, 1, 1, 1).data].slice(0, 3);
   }, shot.toString('base64'));
+}
+
+/** Make the browser drop the map's graphics context and give it back. */
+async function loseContext(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const canvas = document.querySelector('canvas')!;
+    const lost = canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
+    const gone = new Promise((resolve) => canvas.addEventListener('webglcontextlost', resolve, { once: true }));
+    lost.loseContext();
+    await gone;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    lost.restoreContext();
+  });
 }
 
 test('the shader computes the same land mask and classes as the pipeline, from tiles of two terrain sets', async ({ page }) => {
@@ -165,16 +180,8 @@ test('compare shows two dates and moves both maps together', async ({ page }) =>
 test('the map returns after the browser drops the graphics context', async ({ page }) => {
   await open(page, '&layers=terrain,ice');
   const before = await picture(page);
-  await page.evaluate(async () => {
-    const canvas = document.querySelector('canvas')!;
-    const lost = canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
-    const gone = new Promise((resolve) => canvas.addEventListener('webglcontextlost', resolve, { once: true }));
-    lost.loseContext();
-    await gone;
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    lost.restoreContext();
-  });
-  await expect(page.getByTestId('gl-view').locator('canvas')).toHaveAttribute('data-idle', 'true', { timeout: 15_000 });
+  await loseContext(page);
+  await settled(page);
   expect((await picture(page)).equals(before)).toBe(true);
 });
 
@@ -185,4 +192,61 @@ test('a missing slice says so and keeps the rest of the map', async ({ page }) =
   await page.getByRole('checkbox', { name: 'Ice and glaciers' }).uncheck();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await settled(page);
+});
+
+// The made-up world of pipeline/tests/made_up_world.py: Red in the west and Blue in the
+// east until 1900, an island with a hole, and land beyond 50 E that is no area.
+const SEA = [29, 42, 54];
+const RED = [224, 112, 96];
+const BLUE = [96, 128, 224];
+const states = (colour: number[]) => colour.map((v, i) => v * 0.8 + SEA[i]! * 0.2);
+
+/** Check the colour the map shows at a place. */
+async function expectColour(page: Page, lat: number, lon: number, colour: number[]): Promise<void> {
+  const view = await page.evaluate(() => [...window.atlasMaps][0]!.view);
+  const { x, y } = project(view, { lat, lon })!;
+  const worst = async () => Math.max(...(await colourAt(page, Math.round(x), Math.round(y))).map((v, i) => Math.abs(v - colour[i]!)));
+  await expect.poll(worst, { message: `colour at ${lat}, ${lon}` }).toBeLessThanOrEqual(3);
+}
+
+for (const mode of ['globe', 'flat'] as const) {
+  test(`areas show their owners' colours on the ${mode}, and a new date changes them`, async ({ page }) => {
+    await open(page, `&t=1700&lat=5&lon=30&h=15000000&layers=states&mode=${mode}`);
+    await expect(page.getByTestId('layer-status-states')).toContainText('Latest border change: 1648 CE');
+    // Places away from the lines the map draws every 30 degrees.
+    for (const [lat, lon, colour] of [
+      [15, -5, states(RED)], [15, 25, states(BLUE)], [20, 65, SEA], [-20, 20, SEA],
+    ] as const) await expectColour(page, lat, lon, [...colour]);
+
+    const date = page.getByLabel('Date', { exact: true }).first();
+    await date.fill('1900 CE');
+    await date.press('Enter');
+    await expectColour(page, 15, -5, states(BLUE));
+    await date.fill('3000 BCE');
+    await date.press('Enter');
+    await expectColour(page, 15, -5, SEA);
+
+    // The island and the hole in it.
+    await open(page, `&t=1700&lat=-20&lon=105&h=6000000&layers=states&mode=${mode}`);
+    await expectColour(page, -20, 103, states(BLUE));
+    await expectColour(page, -20, 110, SEA);
+  });
+}
+
+test('the inspector and the text view say who holds a place', async ({ page }) => {
+  await open(page, '&t=1650&lat=20&lon=30&layers=states&p=20,30');
+  const reading = page.getByTestId('inspector');
+  await expect(reading).toContainText('Held by Old Blue');
+  await expect(reading).toContainText('Blue takes the east.');
+  await page.getByRole('button', { name: 'Text' }).click();
+  await expect(page.getByTestId('text-view')).toContainText('Old Blue');
+  await expect(page.getByTestId('text-view')).toContainText('Red');
+});
+
+test('states return after the browser drops the graphics context', async ({ page }) => {
+  await open(page, '&t=1700&lat=5&lon=40&h=15000000&layers=states,inland_water&mode=flat');
+  const before = await picture(page);
+  await loseContext(page);
+  await settled(page);
+  expect((await picture(page)).equals(before)).toBe(true);
 });

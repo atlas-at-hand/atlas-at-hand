@@ -77,3 +77,13 @@ Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_c
 - Ages reach 439,400 BP. 1,088 geological rows are older than 21,950 BP, the atlas start.
 - `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
 - The GitHub `v2.2` branch has newer data and no DOI, and it stops publishing `data.ods`. Treat it as a new source record if it is ever released.
+
+### world-at-war-2026-12-14
+
+`atlas.importers.world_at_war` reads the files that World at War's site loads, not its repository. Step 5 of the plan replaces it.
+
+- The site has no versioned addresses, so a later deploy changes the files. The lock's sha256 sums then fail on a fresh fetch. Make a new source record instead of updating this one.
+- `atoms.topo.json` and `atoms-far.json` are one topology cut in two. The second file's arc numbers continue the first one's, and its areas fill in placeholders with `type: null`.
+- Years before 1 are written as 10000 minus the year, with a minus sign, so `-9520-00-00` is 480 BCE. Month and day `00` mean unknown.
+- The outlines are simplified and follow modern regions and today's shores. Land without an owner has no polity in the source, which does not mean it was empty.
+- Its parts have different terms: borders drafted from historical-basemaps are GPL-3.0, and shapes from Natural Earth are public domain. Both have their own source record.

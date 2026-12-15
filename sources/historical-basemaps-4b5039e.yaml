@@ -1,0 +1,40 @@
+# Reviewed from the repository's README and licence, and World at War's
+# tools/fetch-data.mjs. The atlas uses it only through World at War's built map
+# data (world-at-war-2026-12-14).
+id: historical-basemaps-4b5039e
+name: historical-basemaps
+version: >-
+  GitHub commit 4b5039e50d8d2464b065bd76ad6086cd4597108d, the commit World at
+  War pins.
+reviewed_on: 2026-12-15
+url: https://github.com/aourednik/historical-basemaps
+doi:
+  unknown: The README states none.
+citation: historical-basemaps by André Ourednik and contributors, https://github.com/aourednik/historical-basemaps
+licence: GPL-3.0
+licence_url: https://github.com/aourednik/historical-basemaps/blob/master/LICENSE
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The world.
+temporal_coverage: World at War uses the maps from 3000 BCE to 2010 CE.
+time_slices: >-
+  One map per listed year. World at War uses 48 of them, from 3000 BCE to 2010.
+bp_epoch: not_applicable
+grid_spacing: >-
+  Not gridded. The README says the precision is "adapted for mapping data on
+  world/continent scale".
+cell_registration: not_gridded
+horizontal_crs: WGS84 geographic coordinates (EPSG:4326)
+vertical_reference:
+  unknown: Not applicable, the maps have no heights.
+method: >-
+  "A collection of basemaps collected, adapted and converted from diverse
+  sources, sometimes only available through the wayback machine." The sources of
+  each map are not listed.
+uncertainty: >-
+  Qualitative. BORDERPRECISION marks each border as 1 (approximate), 2
+  (moderately precise) or 3 (determined by international law). The README says
+  "It is work in progress: verify the maps by comparison to other sources before
+  using in academic work". World at War's built data does not carry
+  BORDERPRECISION.

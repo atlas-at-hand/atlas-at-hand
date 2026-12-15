@@ -5,7 +5,7 @@
 //
 // uv runs over the world: u from 180°W to 180°E, v from north to south.
 
-const HEADER = `#version 300 es
+export const HEADER = `#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -47,7 +47,7 @@ void main() {
 }`;
 
 /** The place a pixel shows. `cover` is the share of the pixel on the Earth. */
-const PLACE = `
+export const PLACE = `
 uniform bool flatMap;
 uniform vec2 viewport;
 uniform float focal;
@@ -95,7 +95,7 @@ Place place() {
  * present, as in pipeline/src/atlas/terrain.py. Terrain comes from the finest tile
  * that has loaded, or from the overview of the whole globe.
  */
-const SURFACE = `
+export const SURFACE = `
 uniform sampler2D overview;
 uniform sampler2DArray tiles;
 // Per tile of the finest level: the layer holding its terrain plus one (0 for none), and that tile's level.
@@ -133,7 +133,7 @@ float cellHeight(vec2 uv) {
 `;
 
 /** Shading as in pipeline/src/atlas/tiles.py: light from the north-west, 45 degrees up. */
-const SHADE = `
+export const SHADE = `
 float shade(Place p) {
   const float RADIUS = 6371008.8;
   float cosLat = max(sin(p.uv.y * PI), 0.01);

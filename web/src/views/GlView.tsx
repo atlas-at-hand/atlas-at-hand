@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { dataUrl } from '../data/catalogue';
 import { type Dot, GlobeMap, type GridLayer } from '../gl/map';
+import type { RegionScene } from '../gl/regionLayer';
 import type { Projection } from '../gl/view';
 import { t } from '../i18n';
 import type { Camera } from '../state/mapState';
@@ -30,6 +31,10 @@ interface Props {
   mode: Projection;
   camera: Camera;
   layers: GridLayer[];
+  /** States, borders and inland water. */
+  regions: RegionScene | null;
+  /** True while something for this view still loads outside the map. */
+  waiting: boolean;
   link: CameraLink;
   onCameraChange: (camera: Camera) => void;
   /** The inspected point, drawn as a marker. */
@@ -49,7 +54,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, link, marker, points, credits, label, testId } = props;
+  const { release, mode, camera, layers, regions, waiting, link, marker, points, credits, label, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<GlobeMap | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -103,6 +108,8 @@ export function GlView(props: Props) {
     setError(null);
     map?.setLayers(layers);
   }, [map, layers]);
+  useEffect(() => map?.setRegions(regions), [map, regions]);
+  useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {
     const dots: Dot[] = points.map((point) => ({ ...point, size: 7, edge: '#1e2a33' }));
     if (marker) dots.push({ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' });

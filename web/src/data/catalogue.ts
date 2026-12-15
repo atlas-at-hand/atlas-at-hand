@@ -91,11 +91,31 @@ export interface ObservationSet {
   summaries: ResidualSummary[];
 }
 
+/** Areas and lines that stay put, with the dates that change how they look. */
+export interface VectorSet {
+  id: string;
+  layer: LayerId;
+  title: string;
+  source_id: string;
+  evidence_class: EvidenceClass;
+  method: string;
+  uncertainty: { state: 'quantified' | 'qualitative' | 'unknown'; text?: string | null };
+  attribution: string;
+  citation: string;
+  publishable: boolean;
+  /** The astronomical year the data begins. Before it the layer is unmapped. */
+  first_year: number;
+  legend: { label: string; colour: string }[];
+  /** The index that src/regions/timeline.ts reads. */
+  index: string;
+}
+
 export interface Catalogue {
   release: string;
   generated_at: string;
   products: Product[];
   observations?: ObservationSet[];
+  vectors?: VectorSet[];
 }
 
 export function dataUrl(release: string, relativePath: string): string {

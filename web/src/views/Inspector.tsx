@@ -4,7 +4,10 @@ import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogu
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
-import { t } from '../i18n';
+import { type Holding, useHoldings } from '../data/vectors';
+import { formatYear } from '../chronology';
+import { eraLabels, locale, t } from '../i18n';
+import type { Timeline } from '../regions/timeline';
 import { store } from '../state/store';
 
 interface Props {
@@ -12,12 +15,15 @@ interface Props {
   catalogue: Catalogue | null;
   point: { lat: number; lon: number } | null;
   year: number;
+  compareYear: number | null;
   active: ActiveLayer[];
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
   observations: Observation[];
   /** The reconstruction the observations are compared against. */
   reconstructionId: string | null;
+  /** Who held what, when that layer is on. */
+  timeline: Timeline | null;
 }
 
 const MAX_NEARBY = 5;
@@ -26,7 +32,8 @@ const MAX_NEARBY = 5;
  * Values at the inspected point: each layer's value for the shown date, how it
  * was made, the other reconstructions' values, and the compare date's value.
  */
-export function Inspector({ release, catalogue, point, year, active, compare, observations, reconstructionId }: Props) {
+export function Inspector(props: Props) {
+  const { release, catalogue, point, year, active, compare, observations, reconstructionId, timeline } = props;
   const rows = useMemo(
     () =>
       active.map((entry) => ({
@@ -42,6 +49,10 @@ export function Inspector({ release, catalogue, point, year, active, compare, ob
   );
   const readings = useReadings(release, entries, point);
 
+  // The year compared with has its own row, like the other layers.
+  const years = [year, ...(props.compareYear === null ? [] : [props.compareYear])].filter((y) => (timeline?.changeAt(y) ?? -1) >= 0);
+  const holdings = useHoldings(release, timeline, point, years);
+
   const close = useMemo(() => (point ? nearby(observations, point, year).slice(0, MAX_NEARBY) : []), [observations, point, year]);
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
@@ -56,7 +67,7 @@ export function Inspector({ release, catalogue, point, year, active, compare, ob
       </header>
       {/* Two decimals, about 1 km: the finest grid shown is 2 arc-minutes (3.7 km). */}
       <p>{formatCoordinates(point, 2)}</p>
-      {readable.length === 0 && <p>{t('inspectNothing')}</p>}
+      {readable.length === 0 && years.length === 0 && <p>{t('inspectNothing')}</p>}
       {readable.length > 0 && !readings && <p>{t('inspectLoading')}</p>}
       {readings &&
         readable.map(({ entry, others, compared }) => (
@@ -79,6 +90,14 @@ export function Inspector({ release, catalogue, point, year, active, compare, ob
             )}
           </div>
         ))}
+      {years.length > 0 && (
+        <div className="reading" data-testid="reading-states">
+          <h3>{t('layer.states')}</h3>
+          {holdings === null && <p>{t('inspectLoading')}</p>}
+          {holdings === 'failed' && <p>{t('readingFailed')}</p>}
+          {Array.isArray(holdings) && holdings.map((holding) => <HoldingLines key={holding.year} holding={holding} />)}
+        </div>
+      )}
       {close.length > 0 && (
         <div className="reading" data-testid="reading-observations">
           <h3>{t('obsNearby', { km: NEARBY_KM })}</h3>
@@ -90,6 +109,18 @@ export function Inspector({ release, catalogue, point, year, active, compare, ob
         </div>
       )}
     </section>
+  );
+}
+
+function HoldingLines({ holding: { year, area, polity, since } }: { holding: Holding }) {
+  const date = (y: number) => formatYear(y, locale, eraLabels);
+  return (
+    <>
+      <p className="value">
+        {date(year)}: {polity ? t('heldBy', { name: polity.name }) : area ? t('heldByNone') : t('heldNoArea')}
+      </p>
+      {since && <p className="meta">{t('heldSince', { date: date(since.year), note: since.change.note })}</p>}
+    </>
   );
 }
 

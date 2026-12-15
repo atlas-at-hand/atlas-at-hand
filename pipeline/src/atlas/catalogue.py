@@ -18,7 +18,7 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-Layer = Literal["terrain", "coastline", "ice", "inland_water", "biome", "landscape_change"]
+Layer = Literal["terrain", "coastline", "ice", "inland_water", "biome", "landscape_change", "states"]
 
 # Variants per layer, default first. web/src/state/mapState.ts mirrors this.
 VARIANTS: dict[str, tuple[str, ...]] = {
@@ -154,6 +154,29 @@ class ObservationSet(_Strict):
     summaries: tuple[ResidualSummary, ...]
 
 
+class VectorSet(_Strict):
+    """Areas and lines that stay put, with the dates that change how they look.
+
+    The index and the files it names are described in atlas.derivations.world_at_war.
+    """
+
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]*$")
+    layer: Layer
+    title: str
+    source_id: str
+    evidence_class: Literal["observation", "reconstruction", "derived_estimate"]
+    method: str
+    uncertainty: Uncertainty
+    attribution: str
+    citation: str
+    publishable: bool
+    # The astronomical year the data begins. Before it the layer is unmapped. It runs to today.
+    first_year: int
+    legend: tuple[LegendEntry, ...]
+    # Relative to the release directory.
+    index: str
+
+
 def _check_variant(product: "Product") -> None:
     allowed = VARIANTS.get(product.layer, ("default",))
     if product.variant not in allowed:
@@ -165,6 +188,7 @@ class Catalogue(_Strict):
     generated_at: dt.datetime
     products: tuple[Product, ...]
     observations: tuple[ObservationSet, ...] = ()
+    vectors: tuple[VectorSet, ...] = ()
 
 
 def write_product(release_dir: Path, product: Product) -> None:
@@ -191,6 +215,12 @@ def write_observations(release_dir: Path, observations: ObservationSet) -> None:
     path.write_text(observations.model_dump_json(indent=2) + "\n")
 
 
+def write_vectors(release_dir: Path, vectors: VectorSet) -> None:
+    path = release_dir / "vectors" / f"{vectors.id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(vectors.model_dump_json(indent=2) + "\n")
+
+
 def build_catalogue(release_dir: Path) -> Catalogue:
     products = tuple(sorted(
         (Product.model_validate_json(path.read_text()) for path in (release_dir / "products").glob("*.json")),
@@ -200,11 +230,16 @@ def build_catalogue(release_dir: Path) -> Catalogue:
         ObservationSet.model_validate_json(path.read_text())
         for path in sorted((release_dir / "observations").glob("*.json"))
     )
+    vectors = tuple(
+        VectorSet.model_validate_json(path.read_text())
+        for path in sorted((release_dir / "vectors").glob("*.json"))
+    )
     catalogue = Catalogue(
         release=release_dir.name,
         generated_at=dt.datetime.now(dt.UTC).replace(microsecond=0),
         products=products,
         observations=observations,
+        vectors=vectors,
     )
     (release_dir / "catalogue.json").write_text(catalogue.model_dump_json(indent=2) + "\n")
     return catalogue

@@ -6,7 +6,9 @@ import { DECODE_FRAGMENT, FULL_VERTEX } from './shaders';
 const UPLOAD_PIXELS = 1_200_000;
 
 /** Samplers of different types may not share a unit, so each has its own, in every program. */
-export const UNITS = { overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6 } as const;
+export const UNITS = {
+  overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6, colours: 7, holders: 8, drawn: 9,
+} as const;
 export type Sampler = keyof typeof UNITS;
 
 /** Filterable heights on the GPU: metres in red, surface class in green. */

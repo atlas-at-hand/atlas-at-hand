@@ -1,7 +1,7 @@
 """Terrain tiles, and the case that the WebGL renderer must pass.
 
-shared/gl-case/ is a small made-up release: two terrain sets, one slice, and the
-land mask and classes computed here without tiles. web/e2e/gl.spec.ts draws the
+shared/gl-case/ is a small made-up release: two terrain sets, one slice, the land
+mask and classes computed here without tiles, and the world of made_up_world.py. web/e2e/gl.spec.ts draws the
 same files and compares. Set ATLAS_WRITE_GL_CASE=1 to write the files again after
 changing a format.
 """
@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 
 import numpy as np
+from made_up_world import write_world
 from PIL import Image
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values, build_catalogue, write_product
@@ -92,26 +93,30 @@ def write_case(out: Path) -> None:
     }, indent=1) + "\n")
 
 
-def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path):
+def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypatch):
+    def write(out: Path) -> None:
+        write_world(out, tmp_path / "work", monkeypatch)
+        write_case(out)
+
     if os.environ.get("ATLAS_WRITE_GL_CASE"):
-        write_case(CASE)
+        write(CASE)
     # The release takes the name of its directory.
-    tmp_path = tmp_path / CASE.name
-    write_case(tmp_path)
-    names = {str(p.relative_to(tmp_path)) for p in tmp_path.rglob("*") if p.is_file()}
+    made = tmp_path / CASE.name
+    write(made)
+    names = {str(p.relative_to(made)) for p in made.rglob("*") if p.is_file()}
     assert names == {str(p.relative_to(CASE)) for p in CASE.rglob("*") if p.is_file()}
     for name in sorted(names):
         if name.endswith(".webp"):
             # Encoders may pack the same numbers into different bytes.
-            for a, b in zip(read_image(tmp_path / name), read_image(CASE / name)):
+            for a, b in zip(read_image(made / name), read_image(CASE / name)):
                 np.testing.assert_array_equal(a, b)
         else:
-            a, b = (json.loads((root / name).read_text()) for root in (tmp_path, CASE))
+            a, b = (json.loads((root / name).read_text()) for root in (made, CASE))
             for document in (a, b):
                 if isinstance(document, dict):
                     document.pop("generated_at", None)
             assert a == b, name
-    expected = json.loads((tmp_path / "expected.json").read_text())
+    expected = json.loads((made / "expected.json").read_text())
     land = "".join(expected["land"])
     assert land.count("?") < 0.02 * len(land)
     assert min(land.count("0"), land.count("1")) > 0.2 * len(land)
