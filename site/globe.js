@@ -324,7 +324,7 @@ function boxBlur(px, w, h, r, passes = 3, rowR = null) {
  * Each owner's land, merged across its atoms (Globe.ownerShapes): owners
  * gives the owner of each atom of topo, merge is topojson-client's.
  */
-export function mergeOwnerShapes(topo, owners, merge) {
+function mergeOwnerShapes(topo, owners, merge) {
   const geoms = topo.objects.atoms.geometries;
   const groups = new Map();
   for (let i = 0; i < geoms.length; i++) { const o = owners[i]; if (o < 0) continue; (groups.get(o) || groups.set(o, []).get(o)).push(geoms[i]); }
@@ -518,8 +518,7 @@ export class Globe {
 
   resize(w, h, dpr) {
     this.screenDpr = dpr; this.size = [w, h];
-    // An OffscreenCanvas (site/globe-worker.js) has no style: the page sizes its own.
-    for (const c of [this.base, this.lines]) if (c.style) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
+    for (const c of [this.base, this.lines]) { c.style.width = w + 'px'; c.style.height = h + 'px'; }
     this.setDpr(dpr);
     this.drawnView = null;
   }
@@ -617,8 +616,7 @@ export class Globe {
    * samples a raster about as coarse as its pixels.
    */
   setRelief(img, bounds) {
-    // An image on the page, or an ImageBitmap in the worker.
-    let w = img.naturalWidth ?? img.width, h = img.naturalHeight ?? img.height;
+    let w = img.naturalWidth, h = img.naturalHeight;
     const c = this.createCanvas();
     c.width = w; c.height = h;
     const g = c.getContext('2d', { willReadFrequently: true });
