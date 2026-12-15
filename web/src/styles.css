@@ -149,6 +149,20 @@ legend {
   margin: 4px 0;
 }
 
+.layers summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.layers[open] summary {
+  margin-bottom: 8px;
+}
+
+.layers h2 {
+  font-size: 1rem;
+  margin: 12px 0 4px;
+}
+
 .modes {
   display: flex;
   flex-wrap: wrap;
@@ -358,10 +372,6 @@ legend {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
   }
-}
-
-.swatch.dot {
-  border-radius: 50%;
 }
 
 /* On a phone the map comes first, with the controls below it. */
@@ -587,6 +597,14 @@ legend {
 }
 
 /* The map is light in both themes, and so is what lies on it. */
+.names {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .step-overlay {
   position: absolute;
   inset: 0;

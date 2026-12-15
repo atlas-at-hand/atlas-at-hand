@@ -2,17 +2,21 @@
 // read it and request changes through the store.
 
 export const LAYERS = [
+  'biome',
   'terrain',
+  'sea_ice',
   'coastline',
   'ice',
   'inland_water',
-  'biome',
   'landscape_change',
   'states',
   'peoples',
   'wars',
+  'names',
 ] as const;
 export type LayerId = (typeof LAYERS)[number];
+/** Layers for measuring and comparing, folded away in the panel. */
+export const MEASURING: readonly LayerId[] = ['terrain', 'coastline', 'landscape_change'];
 
 /**
  * Variants per layer, default first. pipeline/src/atlas/catalogue.py mirrors this.
@@ -72,7 +76,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['terrain', 'coastline', 'ice', 'inland_water', 'states', 'peoples', 'wars'],
+  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names'],
   mode: 'globe',
   release: 'dev',
   reconstruction: null,

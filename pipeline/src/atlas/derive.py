@@ -5,15 +5,17 @@ rasters for the inspector and product metadata to <data>/web/<release>/.
 The per-reconstruction steps live in atlas.derivations.
 """
 
-from atlas.derivations import gapslip, glac1d, ice6g, world_at_war
+from atlas.derivations import gapslip, glac1d, ice6g, landscape, sea_ice, world_at_war
 from atlas.importers import gapslip as gapslip_importer
 from atlas.importers import glac1d as glac1d_importer
-from atlas.importers import ice6g_c
+from atlas.importers import beyer, ice6g_c, sea_ice_index
 from atlas.importers import world_at_war as world_at_war_importer
 
 DERIVATIONS = {
     ice6g_c.SOURCE_ID: ice6g.STEPS,
     glac1d_importer.SOURCE_ID: glac1d.STEPS,
     gapslip_importer.SOURCE_ID: gapslip.STEPS,
+    sea_ice_index.SOURCE_ID: sea_ice.STEPS,
+    beyer.SOURCE_ID: landscape.STEPS,
     world_at_war_importer.SOURCE_ID: world_at_war.STEPS,
 }

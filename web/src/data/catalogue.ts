@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import type { GridLayer } from '../gl/map';
-import { LAYERS, type LayerId, type MapState, variantOf } from '../state/mapState';
+import { LAYERS, type LayerId, type MapState, MAX_YEAR, variantOf } from '../state/mapState';
 
 export type EvidenceClass = 'observation' | 'reconstruction' | 'derived_estimate';
 
@@ -13,7 +13,7 @@ export interface Snapshot {
   original_date: string;
   original_unit: string;
   // Paths are relative to the release directory.
-  /** Numbers for the renderer: height change or ice thickness, and surface classes. */
+  /** Numbers for the renderer: height change, ice thickness or share of sea ice, and surface classes. */
   grid: string;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
@@ -53,6 +53,8 @@ export interface Product {
   values?: Values | null;
   /** Index of the modern terrain to add the grid to. */
   terrain?: string | null;
+  /** Index of the satellite picture to add the grid, a change in colour, to. */
+  picture?: string | null;
   /** Metres and colour. Two stops at 0 split sea from land. */
   ramp?: [number, string][];
   /** The model gives the top of ice shelves, so they count as sea whatever their height. */
@@ -206,10 +208,10 @@ export function alternatives(catalogue: Catalogue, entry: ActiveLayer, year: num
     });
 }
 
-/** Reconstructions in the catalogue, in order of first appearance. */
+/** The reconstructions to choose between, in order of first appearance. Sea ice and the landscape have one source whatever the choice. */
 export function reconstructions(catalogue: Catalogue | null): { id: string; name: string }[] {
   const seen = new Map<string, string>();
-  for (const p of catalogue?.products ?? []) if (!seen.has(p.reconstruction_id)) seen.set(p.reconstruction_id, p.reconstruction);
+  for (const p of catalogue?.products ?? []) if ((p.layer === 'terrain' || p.layer === 'ice' || p.layer === 'coastline') && !seen.has(p.reconstruction_id)) seen.set(p.reconstruction_id, p.reconstruction);
   return [...seen].map(([id, name]) => ({ id, name }));
 }
 
@@ -222,9 +224,30 @@ export function availableVariants(catalogue: Catalogue | null, layer: LayerId): 
 export const GROUNDED_ICE = 2;
 export const FLOATING_ICE = 3;
 
-/** What the renderer draws for the active layers, bottom first. */
-export function gridLayers(release: string, active: readonly ActiveLayer[]): GridLayer[] {
+/** The terrain of the date that the landscape lies on, whether or not its own layer is on. */
+export function groundOf(catalogue: Catalogue | null, selection: Selection): ActiveLayer | null {
+  if (!selection.layers.includes('biome')) return null;
+  return activeLayers(catalogue, { ...selection, layers: ['terrain'], variants: {} })[0] ?? null;
+}
+
+/**
+ * What the renderer draws for the active layers, bottom first. `ground` is what the landscape
+ * lies on. Height colours take the landscape's place when both are on.
+ */
+export function gridLayers(release: string, active: readonly ActiveLayer[], ground: ActiveLayer | null = null): GridLayer[] {
+  const url = (path: string) => dataUrl(release, path);
+  const landscape = ground !== null && !active.some(({ layer }) => layer === 'terrain');
   return active.flatMap(({ layer, product, snapshot }): GridLayer[] => {
+    if (layer === 'biome') {
+      const present = ground && nearestSnapshot(ground.product.snapshots, MAX_YEAR);
+      if (!landscape || !ground.product.terrain || !present || !product.picture) return [];
+      return [{
+        kind: 'landscape', grid: url(ground.snapshot.grid), terrain: url(ground.product.terrain), picture: url(product.picture),
+        change: url(snapshot.grid), present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
+      }];
+    }
+    // The landscape draws the ice itself.
+    if (landscape && layer === 'ice' && product.variant === 'extent') return [];
     const grid = dataUrl(release, snapshot.grid);
     const terrain = product.terrain ? dataUrl(release, product.terrain) : null;
     if (layer === 'terrain' && terrain) return [{ kind: 'relief', grid, terrain, ramp: product.ramp ?? [] }];
@@ -232,6 +255,7 @@ export function gridLayers(release: string, active: readonly ActiveLayer[]): Gri
       const colour = product.legend[0]?.colour ?? '#000000';
       return [{ kind: 'coast', grid, terrain, colour, floatingIsSea: product.floating_is_sea ?? false }];
     }
+    if (layer === 'sea_ice') return [{ kind: 'seaIce', grid, colour: product.legend[0]?.colour ?? '#ffffff' }];
     if (layer !== 'ice') return [];
     if (product.values?.quantity === 'thickness') return [{ kind: 'thickness', grid, ramp: product.ramp ?? [] }];
     // The legend names the classes, so its colours are found by the classes' labels.

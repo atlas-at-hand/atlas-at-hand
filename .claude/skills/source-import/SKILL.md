@@ -87,3 +87,27 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The outlines are simplified and follow modern regions and today's shores. Land without an owner has no polity in the source, which does not mean it was empty.
 - Outlines in `peoples.json` are open rings to fill even-odd: some rings are holes, and others partly overlap. They run across bays and lakes. A few migrations jump from 180 W to 180 E.
 - Its parts have different terms: borders drafted from historical-basemaps are GPL-3.0, and shapes from Natural Earth are public domain. Both have their own source record.
+
+### sea-ice-index-4
+
+- The atlas takes the month with the least ice: September in the north, February in the south, 30 files each. NSIDC publishes no checksums, so the lock holds the first download's SHA-256.
+- Codes: 0 water, 1 ice, 253 coast, 254 land, 255 missing. The area around the pole that the satellites do not see is already ice.
+- Narrow water near land shows false ice: the Gulf of Ob has it in all 30 Septembers. NSIDC's guide describes the error (section 6.2). `atlas.derivations.sea_ice.main_pack` keeps only the pack around the pole.
+- The ready-made median edges are lines without areas, so the atlas computes the median from the yearly files.
+
+### blue-marble-ng-2004
+
+- The base pictures have one flat colour for open sea, but shallow and muddy water keeps its own. Near river mouths it is as brown as land, so `atlas.derivations.landscape` takes the sea from GEBCO, not from colour.
+- NASA publishes no checksums, so the lock holds the first download's SHA-256.
+
+### late-quaternary-environment-4
+
+- Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
+- The biome names misspell "Evergreen". The importer corrects them.
+- The climate model misses the green Sahara of the early Holocene. Say so wherever its vegetation shows, and do not correct it by hand.
+- HYDE 3.3 (farmland over time) is not imported: its server answers programs with a bot check. Do not work around that. A person can download it in a browser.
+
+### glomap-2021
+
+- Open a variable with GDAL's `netcdf:<path>:fice_lgm_extrap` prefix: 12 bands, January first, north-up, longitudes from 0. `fice_lgm_extrap` is the fraction, continued over land. `fice_lgm` holds 1 for open water and 2 for ice (a fraction of one half or more), with a fill value on land.
+- The least ice is in August in the north and February in the south. The months between summer and winter follow a sine curve, so they are not evidence of their own.

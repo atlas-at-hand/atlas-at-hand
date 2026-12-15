@@ -1,6 +1,6 @@
 # Plan: own WebGL renderer, and World at War inside the atlas
 
-Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 4 are done, and step 5 has begun. D2 was confirmed on 2026-12-15.
+Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. Steps 1 to 4 are done, and step 5, the last one, has begun. D2 was confirmed on 2026-12-15. The same day the owner took out the translations (part 5 of step 5) and the switch-over (step 6): World at War keeps running as its own site.
 
 ## Goal
 
@@ -221,42 +221,62 @@ Seen in the data, not changed: areas follow today's land, so the Netherlands of 
 
 ### Step 5. World at War's content and tools
 
-Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its checks: the first-load budget, preload exactness, every ink and marker kind present in every language. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
+Move World at War's `content/` and its build into this repository, under the licence chosen in D5. Make its date logic, the border timeline and the map at a date, share the chronology code and `shared/chronology-cases.json`. Its build outputs become a product in the release manifest. Port its check that every ink and marker kind has its look. Move its 3000 BCE start into the atlas's single timeline. Draw the step areas and arrows of wars, moved here from step 4.
 
-It comes in five parts, each its own pull request:
+It comes in four parts, each its own pull request:
 
 1. **The project moves in.** The folder `world-at-war/` holds all of it, with its history, and the atlas builds its map data from there.
 2. **Wars on the map:** a list of wars, and one war followed step by step, with its text, markers, areas, fronts and arrows, and the outcome. Every ink, marker kind and area style must have its look.
 3. **Names on the map:** labels, capitals and polity names.
 4. **Ways in:** countries, commanders with their journeys, search, and links.
-5. **Languages and limits:** French and Swedish, and World at War's checks of the first load and of preloading, for the atlas's page.
 
 #### Results of part 1 (2026-12-15)
 
 - **The folder** came in as a merge, so its 305 commits are part of this repository's history, and later commits can still be taken in with one command (`CLAUDE.md`). It is byte for byte World at War's `main` at 3942088d, except that `package.json` no longer sets git hooks, which would have changed the atlas's. The history adds about 49 MB to a full clone.
-- **World at War stays the place to edit** until step 6, because its live site is built there. The atlas copy only takes changes in.
+- **World at War stays the place to edit** its content, because its live site is built there. The atlas copy only takes changes in.
 - **`atlas derive world-at-war`** runs World at War's checks and build, then writes the same files as before. The download of its site is gone.
 - **Checks:** World at War's own build and tests run in CI. A new test compares the atlas's owners, names, dated water, marshes, treaty lines, peoples and migrations with World at War's code in all 5,026 years, and fails on a planted error in owners, water or peoples.
 - **Licence:** as decided in D5, the owner's content in the folder is also offered under CC BY-SA 4.0, and the borders stay GPL-3.0 (`NOTICE.md`).
 
-Left for step 6: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
+Known limits of the copy: World at War's `tools/compare.mjs` expects its project at the root of a repository, and CI does not yet rebuild the areas from Natural Earth, which World at War's own CI does.
 
 #### Results of part 2 (2026-12-15)
 
 - **The app has a Wars layer**, on by default. It lists the wars of the selected year (2,307 in all). A war opens with its first step. Each step moves the map to its view and shows its text, facts, markers, arrows, areas and fronts, and a legend in the war's own words. The outcome shows the land that changed hands. The 949 wars without steps show their summary and sources.
 - **A step shows the borders of its own day**, not the end of its year. World at War's dates are therefore stored with month and day: 1648.1024 is 24 October 1648. A test compares borders, water, peoples and the sides' names in all 6,482 steps with World at War's own code, and finds no difference.
 - **Looks:** a test checks that every ink, marker kind and area style in World at War's lists has a look in the atlas.
-- **Differences from World at War:** a marker's name moves to another side, or waits until its marker is pointed at, when names would overlap. Arrows have a light edge, since the atlas's deep sea is dark. Sea-level dots are hidden while a war is open.
+- **Differences from World at War:** a marker's name moves to another side, or waits until its marker is pointed at, when names would overlap. Arrows have a light edge, since the atlas's deep sea is dark. Sea-level dots are hidden while a war is open (and gone since part 3).
 - **Speed:** following six steps of the Second World War at a phone's size stays at 60 frames a second on the Mac, also with its CPU slowed four times.
 - **Size:** 32 MB of war files, one per war. The list is 54 KB compressed.
 - **Links:** `war=` and `step=` name the open step. Changing the date closes the war.
 
 Left for part 4: a link with `war=` but no camera should go to the step's view, and the browser's back button should leave a war.
 
-### Step 6. Switch over
+#### Results of part 3 (2026-12-15)
 
-Point the World at War site at the atlas, or redirect it, and keep its URLs and storage keys working. Update the battle sites (`waw-battle-*`), which share World at War's probe and compare tools and link to it. Keep World at War's attribution, as its `NOTICE.md` requires.
+- **The app has a Names and capitals layer**, on by default: states under the name of the date, peoples, regions, seas and passes, and 1,606 capitals with their dates. A state's name goes where it has most room in the part of the state on screen. A step of a war shows the names of its own day, with the capitals of its sides first.
+- **Capitals:** a click on one says whose it is, and the text view lists them all. One that several states shared names each.
+- **Checks:** capitals, regions and seas equal World at War's own code in all 5,026 years and all 6,482 steps.
+- **Differences from World at War:** a ring shows only with its name, and none on the whole globe, so the map has no unexplained dots. On the whole globe only oceans among the seas have names. A large people's name keeps off smaller peoples inside it. A region with the same name as its state shows it once. Names of seas are light, since the atlas's sea is dark.
+- **Drawn on a canvas, not in the DOM** as planned in step 4. Each name is drawn once as a picture that then only moves. The inspector and the text view carry the same names for screen readers.
+- **Speed**, at a phone's size with the CPU slowed four times: turning, panning and dragging the date stay at 60 frames a second. Following six steps of the Second World War has 9 late frames of 696, against 6 of 712 without names.
+- **Size:** 224 KB of names.
+
+With it came two changes the owner asked for:
+
+- **Sea ice**, as a layer of its own, on by default. It shows ice that lasts through the summer, so the Baltic stays open. There are two snapshots, and each date shows the nearer one with its own date: the Last Glacial Maximum (GLOMAP) and the median of 1981 to 2010 (NSIDC Sea Ice Index). Nothing is reconstructed between them, which the layer's text says. Both sources allow publishing.
+- **The sea-level dots are gone** from the map. The records are still in the inspector for a clicked place.
+
+Then the owner asked for a map that shows what the land looked like, as closely as possible, in place of the height colours:
+
+- **The app has a Landscape layer**, on by default: NASA's satellite picture of 2004 without the sea, plus the change in colour since each date. The change comes from the climate and vegetation of Beyer et al. 2020, every 1,000 years: a place takes the mean colour of the 40 places today that are most like it. Coast, sea and ice come from the chosen reconstruction. Both sources allow publishing.
+- **The list of layers** is folded away behind one line at the bottom of the panel, since the defaults suit most visitors. Heights and coastlines are last in it and off by default. Heights take the landscape's place when switched on.
+- **Over the landscape**, states are a light veil with pale borders, peoples' marks are softer and names are light. Ice edges are rounded, since the corners of the models' one-degree cells are no evidence.
+- **It is an estimate**, and the layer says so. Three gaps are known. The climate model keeps the Sahara a desert 11,000 to 5,000 years ago, when the evidence shows grassland. Today's fields, towns and reservoirs are in the picture at every date, because farmland over time (HYDE 3.3) could not be fetched by a program. Land that the sea covers today has smooth, estimated colours.
+- **Checks:** the land and ice masks equal the pipeline's, as before. The shared renderer case has a small landscape.
+- **Speed**, at a phone's size with the CPU slowed four times: turning, zooming, panning and dragging the date have no late frames. Following six steps of the Second World War has 8 of 699. The first load is 7.7 MB.
+- **Size:** 19 MB for all dates.
 
 ## Not decided here
 
-Hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
+Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

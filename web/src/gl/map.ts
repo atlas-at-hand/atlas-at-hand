@@ -7,10 +7,10 @@ import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
-  RELIEF_FRAGMENT, THICKNESS_FRAGMENT,
+  LANDSCAPE_FRAGMENT, RELIEF_FRAGMENT, SEA_ICE_FRAGMENT, THICKNESS_FRAGMENT,
 } from './shaders';
 import { ease } from './fade';
-import { levelFor, Terrain, type TerrainIndex, TileStore } from './terrain';
+import { HEIGHTS, levelFor, PICTURE, Terrain, type TerrainIndex, TileStore } from './terrain';
 import {
   basis, between, EARTH_RADIUS_M, focal, limitCamera, metresPerPixel, pan, type Place, type Projection, unproject, type View, zoom,
 } from './view';
@@ -18,7 +18,10 @@ import {
 /** A layer at one date. URLs are complete. */
 export type GridLayer = { grid: string } & (
   | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
+  /** `grid` is the change in height. `present` is the same model's grid for today. `change` is the change in colour. */
+  | { kind: 'landscape'; terrain: string; picture: string; change: string; present: string; iced: boolean }
   | { kind: 'coast'; terrain: string; colour: string; floatingIsSea: boolean }
+  | { kind: 'seaIce'; colour: string }
   | { kind: 'extent'; grounded: string; floating: string }
   | { kind: 'thickness'; ramp: ColourStop[] }
 );
@@ -39,7 +42,9 @@ export interface MapEvents {
 const FRAGMENTS = {
   base: BASE_FRAGMENT,
   relief: RELIEF_FRAGMENT,
+  landscape: LANDSCAPE_FRAGMENT,
   coast: COAST_FRAGMENT,
+  seaIce: SEA_ICE_FRAGMENT,
   extent: EXTENT_FRAGMENT,
   thickness: THICKNESS_FRAGMENT,
   mask: MASK_FRAGMENT,
@@ -47,7 +52,7 @@ const FRAGMENTS = {
 type Pass = keyof typeof FRAGMENTS;
 
 /** Grids kept on the GPU, about 12 MB each for ICE-6G_C, so going back to a date is instant. */
-const GRIDS = 8;
+const GRIDS = 10;
 /** Pixel ratios above 2 cost time and show little. */
 const MAX_PIXEL_RATIO = 2;
 /** A press that moves less than this, in CSS pixels, is a click. */
@@ -60,6 +65,10 @@ const KEYS: Record<string, [number, number]> = {
 };
 const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
 
+/** Every grid that a layer needs, and every tiled set, the terrain first. */
+const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.present] : [layer.grid]);
+const terrainsOf = (layer: GridLayer) => ('terrain' in layer ? [layer.terrain, ...(layer.kind === 'landscape' ? [layer.picture] : [])] : []);
+
 /** Everything that lives on the GPU. It is built again after a lost context. */
 interface Gpu {
   device: Device;
@@ -67,6 +76,8 @@ interface Gpu {
   points: Program;
   dots: { array: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number };
   store: TileStore | null;
+  /** Tiles of the satellite picture. */
+  pictures: TileStore | null;
   terrains: Map<string, Promise<Terrain>>;
   ready: Map<string, Terrain>;
   grids: Map<string, Heights>;
@@ -242,6 +253,7 @@ export class GlobeMap {
         points: points!,
         dots: this.dotArray(),
         store: null,
+        pictures: null,
         terrains: new Map(),
         ready: new Map(),
         grids: new Map(),
@@ -263,8 +275,8 @@ export class GlobeMap {
     this.loading++;
     const results = await Promise.allSettled(
       wanted.flatMap((layer) => [
-        this.grid(gpu, layer.grid),
-        ...('terrain' in layer ? [this.terrain(gpu, layer.terrain)] : []),
+        ...gridsOf(layer).map((url) => this.grid(gpu, url, layer.kind === 'landscape' && url === layer.change)),
+        ...terrainsOf(layer).map((url, i) => this.terrain(gpu, url, i > 0)),
       ]),
     );
     this.loading--;
@@ -272,7 +284,7 @@ export class GlobeMap {
     if (this.wanted !== wanted || this.gpu !== gpu || this.destroyed) return;
     const failure = results.find((r) => r.status === 'rejected');
     if (failure) this.events.onError(failure.reason);
-    this.shown = wanted.filter((l) => gpu.grids.has(l.grid) && (!('terrain' in l) || gpu.ready.get(l.terrain)?.ready));
+    this.shown = wanted.filter((l) => gridsOf(l).every((url) => gpu.grids.has(url)) && terrainsOf(l).every((url) => gpu.ready.get(url)?.ready));
     this.redraw();
   }
 
@@ -302,7 +314,7 @@ export class GlobeMap {
     this.redraw();
   }
 
-  private grid(gpu: Gpu, url: string): Promise<Heights> {
+  private grid(gpu: Gpu, url: string, colours = false): Promise<Heights> {
     const known = gpu.grids.get(url);
     if (known) {
       // Map order is the order of use.
@@ -312,31 +324,32 @@ export class GlobeMap {
     }
     let request = gpu.gridRequests.get(url);
     if (!request) {
-      request = this.fetchGrid(gpu, url).finally(() => gpu.gridRequests.delete(url));
+      request = this.fetchGrid(gpu, url, colours).finally(() => gpu.gridRequests.delete(url));
       gpu.gridRequests.set(url, request);
     }
     return request;
   }
 
-  private async fetchGrid(gpu: Gpu, url: string): Promise<Heights> {
+  private async fetchGrid(gpu: Gpu, url: string, colours: boolean): Promise<Heights> {
     const image = await loadImage(url);
-    const heights = await gpu.device.heights(image, false);
+    const heights = colours ? gpu.device.picture(image) : await gpu.device.heights(image, false);
     image.close();
     gpu.grids.set(url, heights);
-    const used = new Set([...this.wanted, ...this.shown].map((l) => l.grid));
-    for (const [old, { texture }] of gpu.grids) {
+    const used = new Set([...this.wanted, ...this.shown].flatMap(gridsOf));
+    for (const [old, { texture, ice }] of gpu.grids) {
       if (gpu.grids.size <= GRIDS) break;
       if (used.has(old) || old === url) continue;
       this.gl.deleteTexture(texture);
+      if (ice) this.gl.deleteTexture(ice);
       gpu.grids.delete(old);
     }
     return heights;
   }
 
-  private terrain(gpu: Gpu, url: string): Promise<Terrain> {
+  private terrain(gpu: Gpu, url: string, picture = false): Promise<Terrain> {
     let known = gpu.terrains.get(url);
     if (!known) {
-      known = this.fetchTerrain(gpu, url);
+      known = this.fetchTerrain(gpu, url, picture);
       // Forget a failure, so a later date can try again.
       known.catch(() => gpu.terrains.delete(url));
       gpu.terrains.set(url, known);
@@ -344,15 +357,16 @@ export class GlobeMap {
     return known;
   }
 
-  private async fetchTerrain(gpu: Gpu, url: string): Promise<Terrain> {
+  private async fetchTerrain(gpu: Gpu, url: string, picture: boolean): Promise<Terrain> {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
     const index = (await response.json()) as TerrainIndex;
-    gpu.store ??= new TileStore(gpu.device, index.tile, index.border, () => this.redraw());
-    if (gpu.store.tile !== index.tile || gpu.store.border !== index.border) {
+    const store = (gpu[picture ? 'pictures' : 'store'] ??=
+      new TileStore(gpu.device, index.tile, index.border, () => this.redraw(), picture ? PICTURE : HEIGHTS));
+    if (store.tile !== index.tile || store.border !== index.border) {
       throw new Error('terrain sets must use tiles of one size');
     }
-    const terrain = new Terrain(gpu.device, index, gpu.store, this.url);
+    const terrain = new Terrain(gpu.device, index, store, this.url);
     await terrain.loadOverview(() => this.redraw());
     this.loading++;
     void terrain.finer.then(() => {
@@ -388,6 +402,10 @@ export class GlobeMap {
       gpu.store.want([...new Set([...(this.pinned ? [this.pinned] : []), ...sets.flatMap((set) => set.needs(view))])]);
       if (gpu.store.upload()) this.redraw();
     }
+    if (gpu.pictures) {
+      gpu.pictures.want(shown.flatMap((l) => (l.kind === 'landscape' ? gpu.ready.get(l.picture)!.needs(view) : [])));
+      if (gpu.pictures.upload()) this.redraw();
+    }
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, width, height);
@@ -398,11 +416,22 @@ export class GlobeMap {
     this.usePlace(gpu.passes.base, ratio);
     gpu.device.fill();
     const place = (program: Program) => this.usePlace(program, ratio);
-    const relief = shown.find((layer) => layer.kind === 'relief');
+    const relief = shown.find((layer) => layer.kind === 'relief' || layer.kind === 'landscape');
+    if (relief?.kind === 'landscape') {
+      // Made here, before anything is drawn, since making them uses another target and program.
+      for (const url of [relief.grid, relief.present]) gpu.device.ice(gpu.grids.get(url)!);
+      gl.viewport(0, 0, width, height);
+      gl.enable(gl.BLEND);
+    }
     if (relief) this.drawLayer(gpu, relief, ratio);
     const ground = relief && gpu.grids.get(relief.grid);
     gpu.regions?.drawAreas(view, ratio, place, ground
-      ? (program) => this.bindTerrain(gpu, program, gpu.ready.get(relief.terrain)!, ground)
+      ? (program) => {
+          this.bindTerrain(gpu, program, gpu.ready.get(relief.terrain)!, ground);
+          if (relief.kind !== 'landscape') return;
+          this.bindPicture(gpu, program, relief.picture);
+          this.bindShares(gpu, program, relief);
+        }
       : null);
     for (const layer of shown) if (layer !== relief) this.drawLayer(gpu, layer, ratio);
     gpu.regions?.drawLines(view, ratio, place);
@@ -415,7 +444,7 @@ export class GlobeMap {
 
     for (const drawn of this.followers) drawn(view);
 
-    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
+    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 
@@ -431,11 +460,29 @@ export class GlobeMap {
       case 'relief':
         device.bind('ramp', this.ramp(gpu, layer.ramp, reliefPixels));
         break;
+      case 'landscape': {
+        this.bindPicture(gpu, pass, layer.picture);
+        device.bind('change', gpu.grids.get(layer.change)!.texture);
+        device.bind('present', device.ice(gpu.grids.get(layer.present)!));
+        this.bindShares(gpu, pass, layer);
+        gl.uniform1i(pass.at('iced'), layer.iced ? 1 : 0);
+        break;
+      }
       case 'coast':
         gl.uniform3fv(pass.at('ink'), rgb(layer.colour));
         gl.uniform1i(pass.at('floatingIsSea'), layer.floatingIsSea ? 1 : 0);
         gl.uniform1f(pass.at('lineWidth'), COAST_WIDTH * ratio);
         break;
+      case 'seaIce': {
+        device.bind('ice', grid.texture);
+        // Any layer with heights says where the sea of the date is.
+        const ground = this.shown.find((l) => 'terrain' in l && gpu.grids.has(l.grid));
+        if (ground && 'terrain' in ground) this.bindTerrain(gpu, pass, gpu.ready.get(ground.terrain)!, gpu.grids.get(ground.grid)!);
+        gl.uniform1i(pass.at('onTerrain'), ground ? 1 : 0);
+        this.bindShares(gpu, pass, ground?.kind === 'landscape' ? ground : null);
+        gl.uniform3fv(pass.at('ink'), rgb(layer.colour));
+        break;
+      }
       case 'extent': {
         device.bind('ice', grid.texture);
         // Ice lies on the terrain shown beneath it, so it takes that terrain's shading.
@@ -463,6 +510,21 @@ export class GlobeMap {
     gl.uniform1f(pass.at('tileCells'), terrain.index.tile);
     gl.uniform1f(pass.at('tileBorder'), terrain.index.border);
     gl.uniform1f(pass.at('tileRows'), terrain.index.rows);
+  }
+
+  /** Over the landscape, the ground beside rounded ice takes the height of what lies around it. */
+  private bindShares(gpu: Gpu, pass: Program, landscape: GridLayer | null): void {
+    if (landscape) gpu.device.bind('shares', gpu.device.ice(gpu.grids.get(landscape.grid)!));
+    this.gl.uniform1i(pass.at('rounded'), landscape ? 1 : 0);
+  }
+
+  private bindPicture(gpu: Gpu, pass: Program, url: string): void {
+    const { gl } = this;
+    const picture = gpu.ready.get(url)!;
+    picture.bind(levelFor(picture.index, metresPerPixel(this.view)));
+    gl.uniform1f(pass.at('pictureCells'), picture.index.tile);
+    gl.uniform1f(pass.at('pictureBorder'), picture.index.border);
+    gl.uniform1f(pass.at('pictureRows'), picture.index.rows);
   }
 
   /** Start a program and tell it which place each pixel shows. */

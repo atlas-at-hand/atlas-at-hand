@@ -3,6 +3,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
+import type { NameScene } from '../names/nameLayer';
+import { type NameFile, Names } from '../names/names';
 import { type People, Peoples, peoplesAround } from '../regions/peoples';
 import { regionsAt } from '../regions/regions';
 import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline, yearOf } from '../regions/timeline';
@@ -77,9 +79,53 @@ export function usePeoples(
   return there ? loaded!.peoples : null;
 }
 
+/** The release's names, loaded when that layer is on. */
+export function useNames(
+  release: string,
+  sets: readonly VectorSet[],
+  timeline: Timeline | null,
+  onError: (error: unknown) => void,
+): Names | null {
+  const path = timeline && sets.some((set) => set.layer === 'names') ? dataUrl(release, timeline.index.names) : null;
+  const [loaded, setLoaded] = useState<{ path: string; names: Names } | null>(null);
+  const there = loaded?.path === path;
+  useEffect(() => {
+    if (!path || there) return;
+    let current = true;
+    json<NameFile>(path).then((file) => current && setLoaded({ path, names: new Names(file) }), (error) => current && onError(error));
+    return () => {
+      current = false;
+    };
+  }, [path, there, onError]);
+  return there ? loaded!.names : null;
+}
+
+/** The date that decides what states are called and which capitals they have: a step's own. */
+export const nameDate = ({ date, step }: Moment) => step?.step.name_date ?? date;
+
+/** The names for what the map shows of states and peoples. */
+export function useNameScene(timeline: Timeline | null, names: Names | null, scene: RegionScene | null, moment: Moment | null): NameScene | null {
+  return useMemo(() => {
+    if (!timeline || !names || !scene || !moment) return null;
+    const date = nameDate(moment);
+    return {
+      regions: scene.regions, polities: timeline.index.polities, date,
+      owners: scene.states?.owners ?? null,
+      focus: moment.focus ?? null,
+      peoples: scene.peoples?.marks ?? null,
+      labels: names.labelsAt(moment.date),
+      capitals: names.capitalsAt(date),
+      natural: scene.natural,
+    };
+  }, [timeline, names, scene, moment]);
+}
+
+/** Lakes over the landscape, close to the colour of its shallow sea. */
+const NATURAL_LAKE = '#2f5f7d';
+
 /**
  * What the map shows for a moment, or null for nothing. While one loads, the one
- * before it stays, as the terrain layers do, and `loading` is true.
+ * before it stays, as the terrain layers do, and `loading` is true. `moment` is the one shown.
  */
 export function useRegionScene(
   release: string,
@@ -88,8 +134,9 @@ export function useRegionScene(
   peoples: Peoples | null,
   moment: Moment | null,
   coasts: boolean,
+  natural: boolean,
   onError: (error: unknown) => void,
-): { scene: RegionScene | null; loading: boolean } {
+): { scene: RegionScene | null; moment: Moment | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
   const water = sets.find((set) => set.layer === 'inland_water');
   const peopled = sets.some((set) => set.layer === 'peoples');
@@ -131,17 +178,18 @@ export function useRegionScene(
         ? {
             entries: timeline.index.water.map((periods) => shows(shown.moment.date, periods)),
             river: ink(water, 'River'),
-            lake: ink(water, 'Lake'),
+            lake: natural ? NATURAL_LAKE : ink(water, 'Lake'),
             marsh: ink(water, 'Marsh or delta'),
           }
         : null,
       treatyLines,
       peoples: living,
       coasts,
+      natural,
       ground,
     };
-  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, ground]);
-  return { scene, loading: mapped && (!timeline || shown?.moment !== moment || (peopled && !peoples)) };
+  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, natural, ground]);
+  return { scene, moment: shown?.moment ?? null, loading: mapped && (!timeline || shown?.moment !== moment || (peopled && !peoples)) };
 }
 
 /** The peoples the source shows around a place at each date, the smallest first. */

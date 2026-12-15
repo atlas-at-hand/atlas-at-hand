@@ -88,8 +88,17 @@ def test_the_files_hold_years_owners_and_periods(tmp_path):
     assert large["moves"] == [{"period": [1000, 1100], "path": [[-150, 0], [-110, 0]]}]
     assert large["colour"] == mark_colour("#f3cbd3")
 
+    names = json.loads((out / index["names"]).read_text())
+    assert names["labels"] == [
+        {"text": "Middle Sea", "at": [0, -10], "kind": "sea", "zoom": 0.1, "period": [None, None]},
+        {"text": "High Pass", "at": [60, 30], "kind": "minor", "zoom": 3, "period": [1000, 1800], "small": True, "symbol": "pass"},
+        {"text": "Midway", "at": [10, 30], "kind": "region", "zoom": 0.1, "period": [1648, 1649], "anchor": "end"},
+    ]
+    assert names["capitals"][2] == {"name": "Crimson", "at": [-5, 30], "polity": 1, "role": "Summer seat"}
+    assert names["changes"][1:] == [{"date": 14.0819, "added": [3], "removed": []}, {"date": 1500, "added": [1, 2], "removed": [0]}]
+
     sets = build_catalogue(out).vectors
-    assert {s.layer for s in sets} == {"states", "inland_water", "peoples", "wars"}
+    assert {s.layer for s in sets} == {"states", "inland_water", "peoples", "wars", "names"}
     assert all(s.first_year == -479 and s.publishable for s in sets)
 
 

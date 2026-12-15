@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { type NameFile, Names } from '../names/names';
 import { type People, Peoples } from './peoples';
 import { type ChangeFile, endOf, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import type { RegionFile } from './topology';
@@ -45,6 +46,7 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
   const index = read<RegionIndex>(release, 'world-at-war/index.json');
   const regions = read<RegionFile>(release, index.regions);
   const peoples = new Peoples(read<People[]>(release, index.peoples));
+  const names = new Names(read<NameFile>(release, index.names));
   const timeline = new Timeline(index, async (path) => read<ChangeFile>(release, path));
 
   const [{ mapAt, polityName: nameAt }, { BorderTimeline }, { capOf, vecRings }, { endOfKey, keyOfYear, yearAt }] =
@@ -55,7 +57,7 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
     load: async (bucket: string) => built(`borders/${bucket}.json`),
   });
   const data = {
-    borders, polities: B.polities, capitalTimeline: [], labels: [], lines: P.lines, water: labels.water, marshes: labels.marshes,
+    borders, polities: B.polities, capitalTimeline: labels.capitalTimeline, labels: labels.labels, lines: P.lines, water: labels.water, marshes: labels.marshes,
     peoples: P.peoples.map((p: any) => ({ ...p, ranges: p.ranges.map((r: any) => ({ ...r, cap: capOf(vecRings(r.rings)) })) })),
   };
   /** World at War's map at the end of a year. */
@@ -93,6 +95,16 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
         map.lines.map((line: any) => line.name)))).toEqual([]);
   });
 
+  const capitalNames = (date: number) => names.capitalsAt(date).map(({ name, at, polity }) => [name, at, polity]);
+  const theirCapitals = (map: any) => map.seats.map((i: number) => labels.capitals[i]).map((c: any) => [c.name, c.ll, c.owner]);
+  const labelNames = (date: number) => names.labelsAt(date).map(({ text, at }) => [text, at]);
+  const theirLabels = (map: any) => labels.labels.filter((_: any, i: number) => map.labels[i]).map((l: any) => [l.t, l.ll]);
+
+  it('names the same capitals, regions and seas', { timeout: 120_000 }, async () => {
+    expect(await differing((year, _key, map) =>
+      equal(capitalNames(endOf(year)), theirCapitals(map)) && equal(labelNames(endOf(year)), theirLabels(map)))).toEqual([]);
+  });
+
   it('shows the same peoples and migrations', { timeout: 120_000 }, async () => {
     // Two peoples of almost the same size may come in either order.
     const names = (list: { name: string; shape: unknown }[]) => list.map(({ name, shape }) => name + JSON.stringify(shape)).sort();
@@ -105,7 +117,7 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
   });
 
   it('shows every step of every war with the same borders, water, peoples and names', { timeout: 300_000 }, async () => {
-    const differing = { owners: [] as string[], names: [] as string[], water: [] as string[], peoples: [] as string[] };
+    const differing = { owners: [] as string[], names: [] as string[], water: [] as string[], peoples: [] as string[], capitals: [] as string[] };
     let steps = 0;
     for (const { id } of read<WarEntry[]>(release, index.wars)) {
       const ours = read<War>(release, `world-at-war/wars/${id}.json`);
@@ -121,6 +133,7 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
         if (!owners.every((owner, atom) => owner === map.owners[atom])) differing.owners.push(where);
         if (!ours.sides.flatMap((side) => side.polities).every((n) => polityName(index.polities[n]!, step.name_date) === nameAt(B.polities[n], when))) differing.names.push(where);
         if (!equal(index.water.slice(0, labels.water.length).map((periods) => shows(step.border_date, periods)), map.water)) differing.water.push(where);
+        if (!equal(capitalNames(step.name_date), theirCapitals(map)) || !equal(labelNames(step.border_date), theirLabels(map))) differing.capitals.push(where);
         const { marks, moves } = peoples.at(step.border_date);
         const names = (list: string[]) => list.sort().join();
         if (names(marks.map((m) => m.people.name)) !== names(map.peoples.map(({ p }: any) => p.name))
@@ -128,6 +141,6 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
       }
     }
     expect(steps).toBeGreaterThan(6000);
-    expect(differing).toEqual({ owners: [], names: [], water: [], peoples: [] });
+    expect(differing).toEqual({ owners: [], names: [], water: [], peoples: [], capitals: [] });
   });
 });

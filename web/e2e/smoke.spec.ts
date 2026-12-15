@@ -50,6 +50,8 @@ function watchForErrors(page: Page): string[] {
   return errors;
 }
 
+/** The list of layers is folded away. */
+const openLayers = (page: Page) => page.locator('summary', { hasText: 'Layers' }).click();
 const params = (page: Page) => new URL(page.url()).searchParams;
 
 test('globe renders and state survives a reload', async ({ page }) => {
@@ -61,6 +63,8 @@ test('globe renders and state survives a reload', async ({ page }) => {
   await expect(page.getByLabel('Ice and glaciers')).toBeChecked();
   await expect(page.getByLabel('Coastlines and sea level')).not.toBeChecked();
 
+  await expect(page.getByLabel('Coastlines and sea level')).toBeHidden();
+  await openLayers(page);
   await page.getByLabel('Coastlines and sea level').check();
   await expect.poll(() => params(page).get('layers')).toBe('coastline,ice');
   await expect(page.getByTestId('layer-status-coastline')).toBeVisible();
@@ -169,6 +173,7 @@ test('variants and reconstructions switch the product and stay in the link', asy
   const errors = watchForErrors(page);
   await page.goto('/?t=-19999&layers=terrain,ice&mode=globe');
 
+  await openLayers(page);
   await page.getByRole('radio', { name: 'Bedrock beneath the ice' }).check();
   await expect.poll(() => params(page).get('var')).toBe('terrain:bedrock');
   await page.getByRole('radio', { name: 'Top surface' }).check();
@@ -197,17 +202,13 @@ test('compare shows two synchronized views with their own dates', async ({ page 
   expect(errors).toEqual([]);
 });
 
-test('sea-level observations show with the coastline layer and in the inspector', async ({ page }) => {
+test('the inspector lists sea-level observations near its point, with the coastline layer', async ({ page }) => {
   const errors = watchForErrors(page);
   await page.goto('/?t=-19999&layers=coastline&mode=flat&p=0,0');
-
-  const status = page.getByTestId('observation-status');
-  await expect(status).toContainText('1 within 500 years of the selected date');
-  await expect(status).toContainText('the median misfit at 1 index points is 2 m, and 100% fall inside');
   await expect(page.getByTestId('reading-observations')).toContainText('observed -120.0 m (-123.0 m to -117.0 m), model -118 m');
 
+  await openLayers(page);
   await page.getByLabel('Coastlines and sea level').uncheck();
-  await expect(page.getByTestId('observation-status')).toHaveCount(0);
   await expect(page.getByTestId('reading-observations')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

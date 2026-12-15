@@ -16,6 +16,8 @@ describe('describe', () => {
     expect(shownDate(active(true))).toBe('19,051 BCE');
     expect(sourceDate(active(true))).toBe('21 ka BP, counting present as 1950 (assumed)');
     expect(sourceDate(active(false))).toBe('21 ka BP, counting present as 1950');
+    const modern = { ...active(false), snapshot: { year: 1995, original_date: '1981 to 2010', original_unit: 'CE', grid: '' } };
+    expect(sourceDate(modern)).toBe('1981 to 2010 CE');
   });
 
   it('names the assumed epoch for ages not dated by radiocarbon', () => {

@@ -44,25 +44,6 @@ export const OBSERVATION_WINDOW_YEARS = 500;
 /** How far from the inspected point the inspector lists observations. */
 export const NEARBY_KM = 100;
 
-export type Agreement = 'within' | 'too_high' | 'too_low' | 'near_ice' | 'no_model';
-
-/** Whether the model agrees with an observation, and if not, which way it is off. */
-export function agreement(observation: Observation, reconstructionId: string): Agreement {
-  const model = observation.models[reconstructionId];
-  if (!model || model.rsl === null || model.consistent === null) return 'no_model';
-  if (model.near_ice) return 'near_ice';
-  if (model.consistent) return 'within';
-  return model.rsl > observation.rsl ? 'too_high' : 'too_low';
-}
-
-export const AGREEMENT_COLOURS: Record<Agreement, string> = {
-  within: '#1b9e77',
-  too_high: '#3b6fd1',
-  too_low: '#e07b1a',
-  near_ice: '#9b7fc2',
-  no_model: '#9aa5b1',
-};
-
 export function current(observations: readonly Observation[], year: number): Observation[] {
   return observations.filter((o) => Math.abs(o.year - year) <= OBSERVATION_WINDOW_YEARS);
 }

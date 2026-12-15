@@ -1,7 +1,7 @@
 // Shaders for areas and lines, which are drawn as triangles instead of per pixel.
 // Their vertices use the same two projections as shaders.ts and view.ts.
 
-import { HEADER, PLACE, SHADE, SURFACE } from './shaders';
+import { GROUND, HEADER, PLACE, SATELLITE, SHADE, SURFACE } from './shaders';
 
 const PROJECT = `
 uniform bool flatMap;
@@ -50,20 +50,26 @@ void main() {
 export const AREA_FRAGMENT = `${HEADER}
 flat in vec4 tint;
 in float near;
+uniform float strength;
 out vec4 colour;
 void main() {
   if (near < 0.0) discard;
-  colour = tint;
+  colour = tint * strength;
 }`;
 
 /** Lay the areas over the map. With terrain on they show its relief. */
-export const AREA_OVERLAY_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}
+export const AREA_OVERLAY_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}${SATELLITE}
 uniform sampler2D drawn;
 uniform bool shaded;
+// Over the landscape, states end at its own coast.
+uniform bool natural;
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
   Place p = place();
+  if (natural) {
+    area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)));
+  }
   if (area.a * p.cover == 0.0) discard;
   colour = vec4(area.rgb * (shaded ? shade(p) : 1.0), area.a) * p.cover;
 }`;
