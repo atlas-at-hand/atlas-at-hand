@@ -17,6 +17,8 @@ import {
 } from './mapState';
 
 const RELEASE = /^[a-z0-9][a-z0-9._-]*$/;
+/** The id becomes part of a path. */
+const WAR = /^[a-z0-9][a-z0-9-]*$/;
 
 export function encodeState(state: MapState): string {
   const { lat, lon, height } = state.camera;
@@ -35,6 +37,11 @@ export function encodeState(state: MapState): string {
   const variants = Object.entries(state.variants).map(([layer, variant]) => `${layer}:${variant}`);
   if (variants.length) params.set('var', variants.join(','));
   if (state.inspect) params.set('p', `${state.inspect.lat},${state.inspect.lon}`);
+  // Steps count from 1 in links, as on the page.
+  if (state.war) {
+    params.set('war', state.war.id);
+    params.set('step', String(state.war.step + 1));
+  }
   return params.toString();
 }
 
@@ -48,6 +55,11 @@ function decodeVariants(raw: string | null): MapState['variants'] {
     if (allowed.includes(variant ?? '')) variants[layer as VariantLayer] = variant as Variant;
   }
   return variants;
+}
+
+function decodeWar(id: string | null, step: string | null): MapState['war'] {
+  if (id === null || !WAR.test(id)) return null;
+  return { id, step: /^[1-9]\d{0,3}$/.test(step ?? '') ? Number(step) - 1 : 0 };
 }
 
 function decodePoint(raw: string | null): MapState['inspect'] {
@@ -88,5 +100,6 @@ export function decodeState(search: string, defaults: MapState = DEFAULT_STATE):
     variants: params.has('var') ? decodeVariants(params.get('var')) : defaults.variants,
     inspect: params.has('p') ? decodePoint(params.get('p')) : defaults.inspect,
     compareYear: params.has('t2') && Number.isFinite(number('t2', NaN)) ? clampYear(number('t2', 0)) : defaults.compareYear,
+    war: params.has('war') ? decodeWar(params.get('war'), params.get('step')) : defaults.war,
   };
 }

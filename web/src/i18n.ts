@@ -4,6 +4,7 @@
 import type { EvidenceClass } from './data/catalogue';
 import type { Agreement, ObservationType } from './data/observations';
 import type { LayerId, Variant, ViewMode } from './state/mapState';
+import type { AreaStyle, MarkerKind } from './wars/looks';
 
 const en = {
   appTitle: 'Atlas at hand',
@@ -69,6 +70,49 @@ const en = {
   peoplesLegend: 'Soft marks show about where peoples without a state of their own lived.',
   movesLegend: 'Chevrons point the way of migrations under way: {names}.',
   heldSince: 'Latest change here, {date}: {note}',
+  warsInYear: 'Wars in {year}',
+  warsNone: 'The source has no wars in this year. That does not mean there was peace.',
+  warsLoading: 'Loading the wars.',
+  warSteps: '{count} steps',
+  warOneStep: '1 step',
+  warNoSteps: 'summary only',
+  warBack: 'All wars',
+  warLoading: 'Loading the war.',
+  warOngoing: 'today',
+  warCirca: 'c. {date}',
+  warAbout: 'About this war',
+  warSources: 'Sources',
+  warNoStory: 'The source tells this war only in short.',
+  warBattle: 'Watch the battle: {name}',
+  warMarkers: 'On the map',
+  warLegend: 'What the map shows',
+  warMarkerClose: 'Close',
+  stepPrevious: 'Previous',
+  stepNext: 'Next',
+  stepPosition: 'Step {number} of {total}',
+  stepOutcome: 'Outcome',
+  moves: 'Moves',
+  sideMoves: '{side}: moves',
+  sideSuccess: '{side}: success',
+  neutral: 'Indecisive or neutral',
+  landChange: '{from} → {to}',
+  'area.occupied': 'Occupied by {side}',
+  'area.gained': 'Gained in this peace',
+  'area.pledged': 'Held on a pledge',
+  'area.lost': 'Lost in this peace',
+  'area.outline': 'Union',
+  'area.contested': 'Contested',
+  'area.front': 'Front line',
+  'marker.battle': 'Battle',
+  'marker.naval': 'Naval battle',
+  'marker.siege': 'Siege or capture',
+  'marker.held': 'Held out',
+  'marker.taken': 'Taken',
+  'marker.event': 'Event',
+  'marker.treaty': 'Treaty',
+  'marker.toll': 'Toll station',
+  'marker.air': 'Air attack',
+  'marker.capital': 'Capital',
   obsTitle: 'Sea-level observations',
   obsShown: '{count} within {years} years of the selected date',
   obsSummaryIndex: 'Against {reconstruction}, the median misfit at {count} index points is {median}, and {within} fall inside the observed range.',
@@ -102,6 +146,7 @@ const en = {
   'layer.landscape_change': 'Landscape change',
   'layer.states': 'States and borders',
   'layer.peoples': 'Peoples and migrations',
+  'layer.wars': 'Wars',
   'evidence.observation': 'Observation',
   'evidence.reconstruction': 'Published reconstruction',
   'evidence.derived_estimate': 'Atlas-derived estimate',
@@ -112,6 +157,8 @@ const en = {
     | `evidence.${EvidenceClass}`
     | `variant.${Variant}`
     | `agreement.${Agreement}`
+    | `area.${AreaStyle}`
+    | `marker.${MarkerKind}`
     | `obsType.${ObservationType}`,
     string
   >;

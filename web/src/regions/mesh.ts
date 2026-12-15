@@ -119,25 +119,18 @@ const toVertices = (degrees: number[]): Float32Array => {
   return out;
 };
 
-function buildFill({ atoms, lakes, marshes }: Topology, numbers: ShapeNumbers, arc: ArcSource, edge: number): Mesh['fill'] {
-  const degrees: number[] = [];
-  const shapes: number[] = [];
-  const indices: number[] = [];
-  const add = (shape: Shape<Polygons>, number: number) => {
-    for (const rings of shape.arcs) {
-      const flat: number[] = [];
-      const holes: number[] = [];
-      rings.forEach((ring, i) => {
-        const points = ringPoints(ring, arc);
-        // Too small to show at this level.
-        if (points.length < 6) return;
-        if (i > 0) holes.push(flat.length / 2);
-        for (const value of points) flat.push(value);
-      });
-      if (flat.length >= 6) addPolygon(flat, holes, number);
-    }
-  };
-  const addPolygon = (flat: number[], holes: number[], number: number) => {
+/** Polygons cut to triangles with short edges, all turning the same way. */
+class Triangles {
+  /** Longitude and latitude in turn, and the shape each point belongs to. */
+  readonly degrees: number[] = [];
+  readonly shapes: number[] = [];
+  readonly indices: number[] = [];
+
+  constructor(private readonly edge: number) {}
+
+  /** A polygon's points, and where each of its holes starts in them. */
+  add(flat: number[], holes: number[], number: number): void {
+    const { degrees, shapes, indices, edge } = this;
     const base = degrees.length / 2;
     for (const value of flat) degrees.push(value);
     for (let i = 0; i < flat.length / 2; i++) shapes.push(number);
@@ -182,24 +175,56 @@ function buildFill({ atoms, lakes, marshes }: Topology, numbers: ShapeNumbers, a
       if (turn > 0) cut(a, b, c);
       else if (turn < 0) cut(a, c, b);
     }
-  };
-  const run = (draw: () => void): Run => {
-    const start = indices.length;
+  }
+
+  /** Run `draw`, and say which indices it added. */
+  run(draw: () => void): Run {
+    const start = this.indices.length;
     draw();
-    return [start, indices.length - start];
+    return [start, this.indices.length - start];
+  }
+
+  get vertices(): Float32Array {
+    return toVertices(this.degrees);
+  }
+}
+
+/** Closed rings of longitude and latitude as triangles, each ring a piece of its own. */
+export function ringTriangles(rings: readonly (readonly [number, number][])[]): { vertices: Float32Array; indices: number[] } {
+  const triangles = new Triangles(LEVELS[0].edge);
+  for (const ring of rings) triangles.add(ring.slice(1).flat(), [], 0);
+  return { vertices: triangles.vertices, indices: triangles.indices };
+}
+
+function buildFill({ atoms, lakes, marshes }: Topology, numbers: ShapeNumbers, arc: ArcSource, edge: number): Mesh['fill'] {
+  const triangles = new Triangles(edge);
+  const add = (shape: Shape<Polygons>, number: number) => {
+    for (const rings of shape.arcs) {
+      const flat: number[] = [];
+      const holes: number[] = [];
+      rings.forEach((ring, i) => {
+        const points = ringPoints(ring, arc);
+        // Too small to show at this level.
+        if (points.length < 6) return;
+        if (i > 0) holes.push(flat.length / 2);
+        for (const value of points) flat.push(value);
+      });
+      if (flat.length >= 6) triangles.add(flat, holes, number);
+    }
   };
   const runs = {
-    atoms: run(() => atoms.forEach((shape, i) => add(shape, numbers.atoms + i))),
+    atoms: triangles.run(() => atoms.forEach((shape, i) => add(shape, numbers.atoms + i))),
     marshes: marshes.map(({ kind, rings }, i) => ({
       kind,
       anchor: rings[0]![0]!,
-      run: run(() => {
-        for (const ring of rings) addPolygon(ring.slice(1).flat(), [], numbers.marshes + i);
+      run: triangles.run(() => {
+        for (const ring of rings) triangles.add(ring.slice(1).flat(), [], numbers.marshes + i);
       }),
     })),
-    lakes: run(() => lakes.forEach((shape, i) => add(shape, numbers.lakes + i))),
+    lakes: triangles.run(() => lakes.forEach((shape, i) => add(shape, numbers.lakes + i))),
   };
-  return { vertices: toVertices(degrees), shapes: Uint16Array.from(shapes), indices: Uint32Array.from(indices), ...runs };
+  const { vertices, shapes, indices } = triangles;
+  return { vertices, shapes: Uint16Array.from(shapes), indices: Uint32Array.from(indices), ...runs };
 }
 
 /** A ring without its closing point. */

@@ -26,6 +26,8 @@ export interface MapStore {
   setVariant(layer: VariantLayer, variant: Variant): void;
   setInspect(point: { lat: number; lon: number } | null): void;
   setCompareYear(year: number | null): void;
+  /** Follow a war, at a step's year. */
+  setWar(war: MapState['war'], year?: number): void;
 }
 
 export function createMapStore(initial: MapState): MapStore {
@@ -43,7 +45,8 @@ export function createMapStore(initial: MapState): MapStore {
       return () => listeners.delete(listener);
     },
     setCamera: (camera) => update({ ...state, camera: normalizeCamera(camera) }),
-    setYear: (year) => update({ ...state, year: clampYear(year) }),
+    // Another date is not the step's any more.
+    setYear: (year) => update({ ...state, year: clampYear(year), war: null }),
     toggleLayer(layer) {
       const on = new Set(state.layers);
       if (on.has(layer)) on.delete(layer);
@@ -61,6 +64,7 @@ export function createMapStore(initial: MapState): MapStore {
     },
     setInspect: (point) => update({ ...state, inspect: point && normalizePoint(point) }),
     setCompareYear: (year) => update({ ...state, compareYear: year === null ? null : clampYear(year) }),
+    setWar: (war, year = state.year) => update({ ...state, war, year: clampYear(year) }),
   };
 }
 

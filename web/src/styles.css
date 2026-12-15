@@ -382,3 +382,443 @@ legend {
     grid-template-rows: 1fr 1fr;
   }
 }
+
+/* Wars: the list, the story of one, and what it lays over the map. */
+
+.wars h2,
+.war h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.wars ul {
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.wars li + li {
+  border-top: 1px solid var(--border);
+}
+
+.wars li button {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wars li button:hover {
+  background: var(--bg);
+}
+
+.wars li .meta {
+  display: block;
+}
+
+.wars .meta,
+.war .meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.war {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.war h3 {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+
+.war h4 {
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+}
+
+.war p {
+  margin: 6px 0;
+}
+
+.war .back,
+.war .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.war .back {
+  margin-bottom: 8px;
+}
+
+.war a {
+  color: var(--accent);
+}
+
+/* The way on stays in reach while the text scrolls. */
+.war .steps {
+  position: sticky;
+  z-index: 1;
+  top: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px -16px 0;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-block: 1px solid var(--border);
+}
+
+.war .steps button,
+.war .chips button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.war .steps button {
+  min-height: 36px;
+}
+
+.war .steps button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.6;
+}
+
+.war dl {
+  margin: 8px 0;
+  font-size: 0.9em;
+}
+
+.war dt {
+  color: var(--muted);
+}
+
+.war dd {
+  margin: 0 0 6px;
+}
+
+.war .chips,
+.war-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.war .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.war .chips button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 4px;
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.war .chips button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.war-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+  font-size: 0.85em;
+}
+
+.war-legend li > :first-child {
+  flex: none;
+}
+
+.war-legend .swatch {
+  width: 18px;
+}
+
+/* Hatching on the map has dark inks on light land, in the dark theme as well. */
+.war-legend .ground {
+  background-color: #f4f4ee;
+}
+
+.war-legend .front {
+  height: 3px;
+  border: 0;
+}
+
+.war details {
+  margin-top: 12px;
+  font-size: 0.9em;
+}
+
+.war details ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.war summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The map is light in both themes, and so is what lies on it. */
+.step-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color-scheme: light;
+  color: #1c232b;
+  pointer-events: none;
+}
+
+.step-overlay .arrows {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.arrow path:not(.head) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow .head {
+  fill: var(--ink);
+}
+
+/* Dark inks need a light edge over deep sea. */
+.step-overlay .arrow .casing {
+  stroke: rgb(255 255 255 / 65%);
+  stroke-width: 5.6;
+}
+
+.step-overlay .arrow .head {
+  stroke: rgb(255 255 255 / 65%);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.step-overlay .arrow {
+  animation: step-appear 1ms backwards;
+}
+
+.step-overlay .arrow path:not(.head) {
+  stroke-dasharray: 1 1;
+  animation: step-draw 1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.step-overlay .arrow .head {
+  animation: step-appear 0.2s backwards;
+}
+
+.step-overlay .arrow-name,
+.step-overlay .marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Drawn around their own corner, which the map puts in place. */
+.step-overlay .arrow-name,
+.step-overlay .marker svg {
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+
+.step-overlay text {
+  paint-order: stroke;
+  stroke: rgb(255 255 255 / 88%);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.step-overlay .arrow-name text {
+  fill: var(--ink);
+  font: italic 500 13px Georgia, 'Times New Roman', serif;
+}
+
+.step-overlay .marker {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.step-overlay .marker svg {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.step-overlay .marker text {
+  fill: #1c232b;
+  font: 600 11.5px system-ui, sans-serif;
+}
+
+/* A name without room shows while its marker is pointed at or open. */
+.marker.crowded:not(:hover, :focus-visible, [aria-expanded='true']) text {
+  visibility: hidden;
+}
+
+.marker:is(:hover, :focus-visible, [aria-expanded='true']) {
+  z-index: 1;
+}
+
+.step-overlay .marker:focus-visible {
+  outline: none;
+}
+
+.ring {
+  fill: none;
+  stroke: #1c232b;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.marker:hover .ring {
+  opacity: 0.6;
+}
+
+.marker:focus-visible .ring,
+.marker[aria-expanded='true'] .ring {
+  opacity: 1;
+}
+
+.m-fill {
+  fill: var(--ink);
+  stroke: light-dark(#fff, #161e27);
+  stroke-width: 1.5;
+}
+
+.m-hollow {
+  fill: light-dark(#fff, #161e27);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.m-line {
+  fill: none;
+  stroke: light-dark(#fff, #11161c);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.m-shape {
+  fill: light-dark(#fff, #11161c);
+}
+
+.m-ink {
+  fill: var(--ink);
+}
+
+.m-gold {
+  fill: light-dark(#efcd5f, #8f7019);
+  stroke: light-dark(#a87b05, #f2c94c);
+  stroke-width: 1.6;
+}
+
+.m-waves {
+  fill: none;
+  stroke: light-dark(#a87b05, #f2c94c);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.m-capital {
+  fill: light-dark(#1c232b, #e6eaee);
+  stroke: light-dark(#fff, #161e27);
+  stroke-width: 1.4;
+}
+
+.marker-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(280px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  padding: 8px 32px 10px 12px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+  font-size: 0.875rem;
+  pointer-events: auto;
+}
+
+.marker-card p {
+  margin: 2px 0 0;
+}
+
+.marker-card .meta {
+  color: #5b6878;
+  font-size: 0.85em;
+}
+
+.marker-card button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  color: #5b6878;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes step-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes step-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-overlay .arrow,
+  .step-overlay .arrow path {
+    animation: none;
+  }
+}

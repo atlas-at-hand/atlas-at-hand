@@ -3,7 +3,7 @@ import { formatYear } from '../chronology';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
 import { formatResolution, shownDate, sourceDate } from '../data/describe';
-import { useHolders } from '../data/vectors';
+import { type Moment, useHolders } from '../data/vectors';
 import { eraLabels, locale, t } from '../i18n';
 import { type Peoples } from '../regions/peoples';
 import type { Timeline } from '../regions/timeline';
@@ -11,6 +11,8 @@ import type { MapState } from '../state/mapState';
 
 interface Props {
   state: MapState;
+  /** What is shown of states and peoples: the year, or a step of a war. */
+  moment: Moment;
   active: ActiveLayer[];
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
@@ -19,7 +21,7 @@ interface Props {
   peoples: Peoples | null;
 }
 
-export function TextView({ state, active, compare, vectors, timeline, peoples }: Props) {
+export function TextView({ state, moment, active, compare, vectors, timeline, peoples }: Props) {
   return (
     <article className="text-view" data-testid="text-view">
       <h2>{formatYear(state.year, locale, eraLabels)}</h2>
@@ -45,7 +47,7 @@ export function TextView({ state, active, compare, vectors, timeline, peoples }:
             {entry ? (
               <LayerDetails entry={entry} compared={compare?.find((c) => c.layer === layer)} />
             ) : set ? (
-              <VectorDetails set={set} year={state.year} timeline={timeline} peoples={peoples} />
+              <VectorDetails set={set} moment={moment} timeline={timeline} peoples={peoples} />
             ) : (
               <p>{t('noData')}</p>
             )}
@@ -56,15 +58,15 @@ export function TextView({ state, active, compare, vectors, timeline, peoples }:
   );
 }
 
-function VectorDetails({ set, year, timeline, peoples }: { set: VectorSet; year: number } & Pick<Props, 'timeline' | 'peoples'>) {
-  const names = useHolders(set.layer === 'states' ? timeline : null, year);
-  const here = set.layer === 'peoples' ? peoples?.at(year) : undefined;
+function VectorDetails({ set, moment, timeline, peoples }: { set: VectorSet; moment: Moment } & Pick<Props, 'timeline' | 'peoples'>) {
+  const names = useHolders(set.layer === 'states' ? timeline : null, moment);
+  const here = set.layer === 'peoples' ? peoples?.at(moment.date) : undefined;
   const lists = [
     ['holdersTitle', names],
     ['peoplesTitle', (here?.marks ?? []).map(({ people }) => people.name).sort((a, b) => a.localeCompare(b))],
     ['migrationsTitle', here?.moving ?? []],
   ] as const;
-  if (year < set.first_year) {
+  if (moment.date < set.first_year) {
     return <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>;
   }
   return (

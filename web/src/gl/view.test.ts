@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { limitCamera, MIN_VIEW_HEIGHT, pan, project, type Projection, unproject, type View, zoom } from './view';
+import { between, fitBox, limitCamera, MIN_VIEW_HEIGHT, pan, project, type Projection, unproject, type View, zoom } from './view';
 
 const view = (projection: Projection, lat = 40, lon = 170, height = 9_000_000): View => ({
   camera: { lat, lon, height },
@@ -62,4 +62,30 @@ test('nothing lies beside the globe, beyond the poles of the flat map, or on the
 
 test('the camera stays over the Earth and above the closest height', () => {
   expect(limitCamera({ lat: 95, lon: 190, height: 1 })).toEqual({ lat: 90, lon: -170, height: MIN_VIEW_HEIGHT });
+});
+
+test.each([['globe', 60], ['flat', 60], ['globe', 0], ['flat', -45]] as const)('a box fits the %s at %d degrees north', (projection, lat) => {
+  const viewport = { width: 900, height: 600 };
+  const [width, height] = [2000, 800];
+  const camera = fitBox(viewport, projection, { lat, lon: 10 }, width, height);
+  const km = 111.2;
+  const east = project({ camera, projection, viewport }, { lat, lon: 10 + width / 2 / km / Math.cos((lat * Math.PI) / 180) })!;
+  const north = project({ camera, projection, viewport }, { lat: lat + height / 2 / km, lon: 10 })!;
+  expect(east.x).toBeLessThanOrEqual(901);
+  expect(east.x).toBeGreaterThan(800);
+  expect(north.y).toBeGreaterThan(0);
+});
+
+test('a flight turns the shorter way and ends where it should', () => {
+  const [from, to] = [{ lat: 0, lon: 170, height: 1e6 }, { lat: 10, lon: -170, height: 4e6 }];
+  expect(between(from, to, 0.5)).toEqual({ lat: 5, lon: -180, height: 2e6 });
+  expect(between(from, to, 1)).toEqual(to);
+});
+
+test('a box stays clear of what covers the bottom of the map', () => {
+  const viewport = { width: 400, height: 500 };
+  const view = { camera: fitBox(viewport, 'flat', { lat: 50, lon: 10 }, 100, 1000, 100), projection: 'flat', viewport } as const;
+  const [top, bottom] = [1, -1].map((side) => project(view, { lat: 50 + (side * 500) / 111.2, lon: 10 })!.y);
+  expect(top).toBeCloseTo(0, 0);
+  expect(bottom).toBeCloseTo(400, 0);
 });

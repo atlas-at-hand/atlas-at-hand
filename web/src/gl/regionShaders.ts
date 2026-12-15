@@ -311,3 +311,119 @@ void main() {
   if (edge == 0.0) discard;
   colour = vec4(one, 1.0) * share + vec4(edge) * (1.0 - share);
 }`;
+
+/** Ground a war's step marks, drawn into one channel each. */
+export const GROUND_VERTEX = `${HEADER}${PROJECT}
+layout(location = 0) in vec3 at;
+layout(location = 1) in vec2 lonLat;
+out float near;
+void main() {
+  near = nearSide(at);
+  vec3 eye = seen(at, lonLat);
+  gl_Position = vec4(eye.xy * focal / (viewport * 0.5), 0.0, eye.z);
+}`;
+
+export const GROUND_FRAGMENT = `${HEADER}
+in float near;
+out vec4 share;
+void main() {
+  if (near < 0.0) discard;
+  share = vec4(1.0);
+}`;
+
+/** Fill the ground in the four channels with their patterns, the first at the bottom. */
+export const PATTERN_FRAGMENT = `${HEADER}${PLACE}
+uniform sampler2D drawn;
+uniform vec4 inks[4];
+// The way across the stripes, their width and their gap in pixels. A gap of 0 fills the ground.
+uniform vec4 stripes[4];
+uniform bool crossed[4];
+uniform float pixelRatio;
+// The patterns hang on a place on the ground, so they move with the map.
+uniform vec2 origin;
+uniform float appear;
+out vec4 colour;
+
+float stripe(vec2 at, vec2 way, float width, float gap) {
+  float away = abs(mod(dot(at, way), gap) - gap * 0.5) - width * 0.5;
+  return clamp(0.5 - away * pixelRatio, 0.0, 1.0);
+}
+
+void main() {
+  vec4 share = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
+  if (share == vec4(0.0)) discard;
+  vec2 at = (gl_FragCoord.xy - origin) / pixelRatio;
+  colour = vec4(0.0);
+  for (int i = 0; i < 4; i++) {
+    vec4 s = stripes[i];
+    float part = 1.0;
+    if (s.w > 0.0) {
+      part = stripe(at, s.xy, s.z, s.w);
+      if (crossed[i]) part = max(part, stripe(at, vec2(-s.y, s.x), s.z, s.w));
+    }
+    float alpha = share[i] * inks[i].a * part * appear;
+    colour = vec4(inks[i].rgb * alpha, alpha) + colour * (1.0 - alpha);
+  }
+  colour *= place().cover;
+}`;
+
+/** Lines with a width and dashes of their own, with round ends, so that corners are round. */
+export const STROKE_VERTEX = `${HEADER}${PROJECT}${SEGMENT}
+layout(location = 0) in vec3 a;
+layout(location = 1) in vec2 aLonLat;
+layout(location = 2) in vec3 b;
+layout(location = 3) in vec2 bLonLat;
+// Radians from the start of the line to both ends.
+layout(location = 4) in vec2 distances;
+layout(location = 5) in vec3 ink;
+// Its width, and the length of a dash and of the gap after it, in CSS pixels. No gap makes a solid line.
+layout(location = 6) in vec3 stroke;
+uniform float pixelRatio;
+flat out vec3 tint;
+flat out vec3 drawnAs;
+flat out vec4 ends;
+// Radians from the start of the line.
+out float along;
+void main() {
+  gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+  tint = ink;
+  drawnAs = stroke * pixelRatio;
+  vec2 from, to, parts;
+  if (!segment(a, aLonLat, b, bLonLat, from, to, parts)) return;
+  ends = vec4(from, to);
+  vec2 way = to - from;
+  float len = length(way);
+  if (len < 1e-4) return;
+  way /= len;
+  bool first = (gl_VertexID & 1) == 0;
+  float reach = drawnAs.x * 0.5 + 1.0;
+  vec2 corner = first ? from - way * reach : to + way * reach;
+  corner += vec2(-way.y, way.x) * ((gl_VertexID & 2) == 0 ? -reach : reach);
+  vec2 covered = mix(vec2(distances.x), vec2(distances.y), parts);
+  float perPixel = (covered.y - covered.x) / len;
+  along = first ? covered.x - reach * perPixel : covered.y + reach * perPixel;
+  gl_Position = vec4(corner / (viewport * 0.5), 0.0, 1.0);
+}`;
+
+export const STROKE_FRAGMENT = `${HEADER}
+uniform vec2 viewport;
+uniform float scale;
+uniform float appear;
+flat in vec3 tint;
+flat in vec3 drawnAs;
+flat in vec4 ends;
+in float along;
+out vec4 colour;
+void main() {
+  vec2 at = gl_FragCoord.xy - viewport * 0.5 - ends.xy;
+  vec2 way = ends.zw - ends.xy;
+  float part = clamp(dot(at, way) / max(dot(way, way), 1e-8), 0.0, 1.0);
+  float share = clamp(drawnAs.x * 0.5 + 0.5 - length(at - way * part), 0.0, 1.0);
+  if (drawnAs.z > 0.0) {
+    float into = mod(along * scale, drawnAs.y + drawnAs.z);
+    share *= clamp(min(into, drawnAs.y - into) + 0.5, 0.0, 1.0);
+  }
+  share *= appear;
+  if (share == 0.0) discard;
+  colour = vec4(tint, 1.0) * share;
+}`;

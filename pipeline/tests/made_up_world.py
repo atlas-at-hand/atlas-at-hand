@@ -3,7 +3,7 @@
 Red holds the west (40 W to 10 E) and Blue the east (10 E to 50 E) of a block of land
 from 5 N to 40 N, with land that is no area beyond it, to 70 E. An island with a hole
 lies at 100 E to 120 E. Two peoples
-live in the south-west, one inside the other. It is part of shared/gl-case/ (see test_terrain_tiles.py), so
+live in the south-west, one inside the other. Red and Blue fight a war in 1648. It is part of shared/gl-case/ (see test_terrain_tiles.py), so
 the web tests draw the same files.
 """
 
@@ -103,9 +103,53 @@ PEOPLES = {"peoples": [
 }]}
 
 
+def made_step(**parts):
+    """A step as World at War's build writes it, with what is not given left empty."""
+    return {"when": "1648-00-00", "countries": None, "body": [], "facts": [], "link": None, "markers": [], "arrows": [],
+            "areas": [], "sideNames": None, "moveNames": None, "view": [5, 22, 6000, 4000], **parts}
+
+
+# Newest first, to check that the order of the list is kept as given.
+WARS = [
+    {"id": "island-war", "name": "Island War", "sk": "1648-00-00", "ek": "1648-10-24", "tier": "B", "countries": [], "n": 3},
+    {"id": "old-feud", "name": "Old feud", "sk": "-9520-00-00", "ek": "9999-00-00", "tier": "C", "countries": [], "n": 0,
+     "ca": "s", "end": "ongoing"},
+]
+WAR_FILES = {
+    "island-war": {
+        "id": "island-war", "name": "Island War", "start": "1648", "end": "1648-10-24", "tier": "B",
+        "summary": "Red and Blue fight over the island.",
+        "sides": [{"id": "r", "name": "The Reds", "ink": "red", "polities": [0], "moves": "Red moves", "success": None},
+                  {"id": "b", "name": "The Blues", "ink": "blue", "polities": [1], "moves": None, "success": "Blue success"}],
+        "notes": ["Nobody wrote this down."],
+        "sources": [{"title": "A book"}, {"title": "A page", "url": "https://example.org/war"}],
+        "steps": [
+            # In March, Blue does not hold the island yet, though it does at the end of the year.
+            made_step(title="Red marches", date="March 1648", borders="1648-03-00", body=["Red crosses the river.", "Blue waits."],
+                      facts=[["Red commander", "General Rust"]], link={"href": "#/war/old-feud", "text": "The old feud"},
+                      markers=[{"kind": "battle", "side": "r", "name": "Battle of the River", "date": "3 March 1648",
+                                "text": "Red won.", "ll": [10, 30], "lp": "r"}],
+                      arrows=[{"side": "r", "phase": 1, "line": [[-10, 15], [0, 14], [20, 15]], "label": "Rust", "lab": [5, 11]},
+                              {"side": "b", "phase": 2, "line": [[40, 30], [25, 30]], "label": None}],
+                      areas=[{"style": "occupied", "side": "r", "label": None, "atoms": [1]},
+                             {"style": "gained", "side": None, "label": "A free zone", "atoms": [],
+                              "rings": [[[-35, 8], [-25, 8], [-25, 18], [-35, 18], [-35, 8]]]},
+                             {"style": "front", "side": "b", "label": None, "atoms": [], "lines": [[[30, 8], [30, 38]]]}]),
+            made_step(title="Blue sails", date="June 1648", borders="1648-06-00", view=[110, -20, 4000, 4000],
+                      battle={"id": "x", "name": "The landing", "url": "https://example.org/landing"}),
+            made_step(title="The island is Blue", date="24 October 1648", when="1648-10-24", borders="1648-10-24", outcome=True,
+                      view=[110, -20, 4000, 4000], before="1647-99-99", changes=[{"side": "b", "atoms": [2], "from": -1, "to": 1, "lost": "r"}]),
+        ],
+    },
+    "old-feud": {"id": "old-feud", "name": "Old feud", "start": "c. -480", "end": "ongoing", "tier": "C",
+                 "summary": "They never liked each other.", "sides": [], "notes": [], "sources": [], "steps": []},
+}
+
+
 def write_world(release_dir: Path, work: Path) -> None:
     """Derive the made-up world in `work`, and add it to a release. The catalogue is left to the caller."""
-    files = {source.NEAR: NEAR, source.FAR: FAR, source.BORDERS: BORDERS, source.LABELS: LABELS, source.PEOPLES: PEOPLES,
+    files = {source.NEAR: NEAR, source.FAR: FAR, source.BORDERS: BORDERS, source.LABELS: LABELS, source.PEOPLES: PEOPLES, source.WARS: WARS,
+             **{source.war_file(name): war for name, war in WAR_FILES.items()},
              **{source.bucket_file(name): chunk for name, chunk in CHUNKS.items()}}
     built = work / "built"
     for name, value in files.items():

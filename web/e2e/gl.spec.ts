@@ -320,3 +320,104 @@ test('states return after the browser drops the graphics context', async ({ page
   await settled(page);
   expect((await picture(page)).equals(before)).toBe(true);
 });
+
+const over = (ground: number[], colour: number[], opacity: number) => ground.map((v, i) => v * (1 - opacity) + colour[i]! * opacity);
+const RED_INK = channels('#ad322c');
+const BLUE_INK = channels('#24579a');
+
+/** How many pixels of a square around a place have each of the colours. */
+async function countColours(page: Page, lat: number, lon: number, size: number, colours: number[][]): Promise<number[]> {
+  const view = await page.evaluate(() => [...window.atlasMaps][0]!.view);
+  const { x, y } = project(view, { lat, lon })!;
+  const shot = (await picture(page)).toString('base64');
+  return page.evaluate(async ([data, left, top, size, colours]) => {
+    const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+    const context = new OffscreenCanvas(size, size).getContext('2d')!;
+    context.drawImage(image, -left, -top);
+    const { data: pixels } = context.getImageData(0, 0, size, size);
+    return colours.map((colour) => {
+      let count = 0;
+      for (let i = 0; i < pixels.length; i += 4) if (colour.every((v, k) => Math.abs(pixels[i + k]! - v) <= 4)) count++;
+      return count;
+    });
+  }, [shot, Math.round(x - size / 2), Math.round(y - size / 2), size, colours] as const);
+}
+
+for (const mode of ['globe', 'flat'] as const) {
+  test(`a step of a war shows its borders, areas and front on the ${mode}`, async ({ page }) => {
+    await open(page, `&t=1648&lat=15&lon=10&h=15000000&layers=states,wars&war=island-war&step=1&mode=${mode}`);
+    await expect(page.getByTestId('war-story')).toContainText('Red marches');
+    await settled(page);
+    // Red's own land, and land gained by an agreement, inside a ring of its own.
+    await expectColour(page, 25, -5, states(RED));
+    await expectColour(page, 13, -27, over(states(RED), channels('#efcd5f'), 0.82));
+    // Blue's land under red stripes, with the land between them as it was.
+    const [stripes, between] = await countColours(page, 22, 22, 30, [over(states(BLUE), RED_INK, 0.52), states(BLUE)]);
+    expect(stripes).toBeGreaterThan(60);
+    expect(between).toBeGreaterThan(300);
+    const [front] = await countColours(page, 22, 30, 12, [BLUE_INK]);
+    expect(front).toBeGreaterThan(15);
+  });
+}
+
+test('the outcome shows the land that changed hands, on the day of the step', async ({ page }) => {
+  const at = async (step: number) => {
+    await open(page, `&t=1648&lat=-20&lon=105&h=6000000&layers=states,wars&war=island-war&step=${step}&mode=flat`);
+    await expect(page.getByTestId('war-story')).toContainText(`Step ${step} of 3`);
+    await settled(page);
+  };
+  // In March nobody holds the island yet, though Blue does at the end of the year.
+  await at(1);
+  await expectColour(page, -20, 103, SEA);
+  await at(3);
+  const [stripes, between] = await countColours(page, -20, 103, 24, [over(states(BLUE), BLUE_INK, 0.52), states(BLUE)]);
+  expect(stripes).toBeGreaterThan(40);
+  expect(between).toBeGreaterThan(150);
+  const before = await picture(page);
+  await loseContext(page);
+  await settled(page);
+  expect((await picture(page)).equals(before)).toBe(true);
+});
+
+test('a war opens from the list and is followed step by step, and the link keeps it', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  await open(page, '&t=1648&layers=states,wars&mode=flat');
+  const list = page.getByTestId('war-list');
+  await expect(list).toContainText('Old feud');
+  await list.getByRole('button', { name: /Island War/ }).click();
+  const story = page.getByTestId('war-story');
+  await expect(story).toContainText('Red crosses the river.');
+  await expect(story).toContainText('General Rust');
+  await settled(page);
+  // The map went to the step's view, above the credits.
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(5);
+  expect(Number(params(page).get('lat'))).toBeLessThan(22);
+
+  const overlay = page.getByTestId('step-overlay');
+  await expect(overlay.locator('.arrow')).toHaveCount(2);
+  await overlay.getByRole('button', { name: 'Battle of the River, 3 March 1648' }).click();
+  await expect(page.getByTestId('marker-card')).toContainText('Red won.');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('marker-card')).toHaveCount(0);
+
+  await story.getByRole('button', { name: 'Next' }).click();
+  await expect(story).toContainText('Blue sails');
+  await expect(story.getByRole('link', { name: /landing/i })).toHaveAttribute('href', 'https://example.org/landing');
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(110);
+  await page.reload();
+  await settled(page);
+  await expect(story).toContainText('Step 2 of 3');
+  expect([params(page).get('war'), params(page).get('step')]).toEqual(['island-war', '2']);
+
+  // A new date leaves the war.
+  const date = page.getByLabel('Date', { exact: true }).first();
+  await date.fill('1700 CE');
+  await date.press('Enter');
+  await expect(story).toHaveCount(0);
+  expect(params(page).has('war')).toBe(false);
+
+  // A war without steps has its summary only.
+  await list.getByRole('button', { name: /Old feud/ }).click();
+  await expect(story).toContainText('They never liked each other.');
+  await expect(overlay).toHaveCount(0);
+});

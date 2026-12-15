@@ -21,9 +21,11 @@ import {
   useObservations,
 } from './data/observations';
 import type { ObservationSet, VectorSet } from './data/catalogue';
-import { activeVectors, usePeoples, useRegionScene, useTimeline } from './data/vectors';
+import { activeVectors, type Moment, usePeoples, useRegionScene, useTimeline } from './data/vectors';
+import { loadWar, useMoment, useWar, useWarList } from './data/wars';
+import { fitBox, type View } from './gl/view';
 import { type Peoples } from './regions/peoples';
-import { shows, type Timeline } from './regions/timeline';
+import { endOf, shows, type Timeline, yearOf } from './regions/timeline';
 import { eraLabels, type MessageKey, locale, t } from './i18n';
 import {
   type LayerId,
@@ -41,6 +43,7 @@ import { store, useMapState } from './state/store';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { TextView } from './views/TextView';
+import { WarList, WarStory } from './views/WarPanel';
 
 // Height for the camera after a coordinate search, in metres.
 const SEARCH_HEIGHT = 1_500_000;
@@ -90,8 +93,9 @@ export function App() {
     : undefined;
   const observations = useObservations(state.release, observationSet);
   const reconstructionId = comparedReconstruction(catalogue, state, active);
-  const points = usePoints(observations, state.year, reconstructionId);
-  const comparePoints = usePoints(observations, state.compareYear, reconstructionId);
+  // Their dots would look like markers of a war.
+  const points = usePoints(observations, state.war ? null : state.year, reconstructionId);
+  const comparePoints = usePoints(observations, state.war ? null : state.compareYear, reconstructionId);
   const vectors = useMemo(() => activeVectors(catalogue, state.layers), [catalogue, state.layers]);
   const [vectorError, setVectorError] = useState<string | null>(null);
   const failed = useCallback((error: unknown) => setVectorError(error instanceof Error ? error.message : String(error)), []);
@@ -100,8 +104,36 @@ export function App() {
   const peoples = usePeoples(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself.
   const coasts = !state.layers.includes('coastline');
-  const regions = useRegionScene(state.release, vectors, timeline, peoples, state.year, coasts, failed);
-  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, state.compareYear, coasts, failed);
+  const warring = state.layers.includes('wars') && vectors.some((set) => set.layer === 'wars') ? state.war : null;
+  const wars = useWarList(state.release, state.layers.includes('wars') ? timeline : null, failed);
+  const war = useWar(state.release, timeline, warring?.id ?? null, failed);
+  // A link may name a step that is not there.
+  const at = Math.min(warring?.step ?? 0, Math.max(0, (war?.steps.length ?? 0) - 1));
+  const step = war?.steps[at] ?? null;
+  const moment = useMoment(state.year, war, step);
+  const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
+  const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, failed);
+  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, failed);
+  const [marker, setMarker] = useState<number | null>(null);
+  useEffect(() => setMarker(null), [step]);
+  useEffect(() => {
+    // The date is the step's, whatever a link says.
+    if (warring && step && state.year !== yearOf(step.name_date)) store.setWar(warring, yearOf(step.name_date));
+  }, [warring, step, state.year]);
+  const openWar = useCallback(async (id: string, number: number) => {
+    if (!timeline) return;
+    try {
+      const next = (await loadWar(state.release, timeline, id)).steps[number];
+      store.setWar({ id, step: number }, next && yearOf(next.name_date));
+      if (!next) return;
+      const [lon, lat, width, height] = next.view;
+      const fit = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) =>
+        fitBox(view.viewport, view.projection, { lon, lat }, width, height, covered);
+      if (!link.fly(fit)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+    } catch (error) {
+      failed(error);
+    }
+  }, [timeline, state.release, link, failed]);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
   const view = (second: boolean, label?: string) => {
     const year = second ? state.compareYear! : state.year;
@@ -115,13 +147,14 @@ export function App() {
         camera={state.camera}
         layers={second ? compareLayers : layers}
         regions={scene}
-        waiting={status === 'loading' || (loading && vectorError === null)}
+        waiting={status === 'loading' || ((loading || (warring !== null && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
         onPick={store.setInspect}
         points={second ? comparePoints : points}
         credits={[...credits]}
+        story={!second && war && step ? { war, step, marker, onMarker: setMarker } : null}
         label={label}
         testId={second ? 'gl-view-compare' : 'gl-view'}
       />
@@ -131,9 +164,24 @@ export function App() {
     <div className="app">
       <aside className="panel">
         <h1>{t('appTitle')}</h1>
+        {warring && (
+          <WarStory
+            war={war}
+            at={at}
+            polities={timeline?.index.polities ?? []}
+            owners={regions.scene?.states?.owners ?? null}
+            marker={marker}
+            onMarker={setMarker}
+            onOpen={openWar}
+            onClose={() => store.setWar(null)}
+          />
+        )}
         <SearchBox />
         <DateControl id="date" label={t('date')} year={state.year} onChange={store.setYear} />
         <CompareControl compareYear={state.compareYear} />
+        {!warring && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
+          <WarList wars={wars} year={state.year} onOpen={openWar} />
+        )}
         <fieldset>
           <legend>{t('layers')}</legend>
           {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
@@ -157,9 +205,9 @@ export function App() {
                 compared={compareActive?.find((a) => a.layer === layer)}
               />
               {vectors.filter((set) => set.layer === layer).map((set) => (
-                <VectorStatus key={set.id} set={set} year={state.year} timeline={timeline} peoples={peoples} />
+                <VectorStatus key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} />
               ))}
-              {layer === 'coastline' && observationSet && (
+              {layer === 'coastline' && observationSet && !state.war && (
                 <ObservationStatus
                   set={observationSet}
                   shown={points.length}
@@ -188,6 +236,7 @@ export function App() {
           catalogue={catalogue}
           point={state.inspect}
           year={state.year}
+          moment={moment}
           active={active}
           compare={compareActive}
           compareYear={state.compareYear}
@@ -200,7 +249,7 @@ export function App() {
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} />
+          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}
@@ -215,16 +264,16 @@ export function App() {
 }
 
 /** What a vector layer shows for the date, or where its source starts. */
-function VectorStatus({ set, year, timeline, peoples }: {
+function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }: {
   set: VectorSet;
-  year: number;
+  moment: Moment;
   timeline: Timeline | null;
   peoples: Peoples | null;
 }) {
-  const mapped = year >= set.first_year;
-  const change = mapped && set.layer === 'states' ? (timeline?.changeAt(year) ?? -1) : -1;
-  const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(year, line.periods));
-  const moving = set.layer === 'peoples' && mapped ? (peoples?.at(year).moving ?? []) : [];
+  const mapped = date >= set.first_year;
+  const change = mapped && set.layer === 'states' ? (last ?? timeline?.changeAt(date) ?? -1) : -1;
+  const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(date, line.periods));
+  const moving = set.layer === 'peoples' && mapped ? (peoples?.at(date).moving ?? []) : [];
   return (
     <div className="layer-status" data-testid={`layer-status-${set.layer}`}>
       {!mapped && <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>}

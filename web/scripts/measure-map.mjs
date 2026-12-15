@@ -4,7 +4,8 @@
 //   node scripts/measure-map.mjs [release] [CPU slowdown] [pixel ratio] [year]
 //
 // From 3000 BCE on (astronomical year -2999) it shows states, peoples, borders and inland water
-// too, and measures frames while the date slider runs through four centuries.
+// too, and measures frames while the date slider runs through four centuries and while
+// six steps of the Second World War are followed.
 
 import { chromium } from '@playwright/test';
 
@@ -82,6 +83,35 @@ if (Number(year) >= -2999) {
     };
     requestAnimationFrame(step);
   }), Number(year));
+}
+
+if (Number(year) >= -2999) {
+  // Six steps of the longest war, each with a flight to its view, its areas and its arrows.
+  await page.goto(`${base}/?r=${release}&t=1942&layers=${layers},wars&war=second-world-war&step=20`);
+  await page.waitForSelector('[data-testid=war-story] nav button');
+  await idle();
+  await page.evaluate(() => window.longTasks.splice(0));
+  result.followingWar = await page.evaluate(() => new Promise((resolve) => {
+    const frames = [];
+    let [start, last, steps] = [0, 0, 0];
+    const step = (now) => {
+      if (last) frames.push(now - last);
+      start ||= now;
+      last = now;
+      if (now - start >= steps * 2000 && steps < 6) {
+        document.querySelector('[data-testid=war-story] nav button:last-of-type').click();
+        steps++;
+      }
+      if (now - start < 12000) return requestAnimationFrame(step);
+      frames.sort((a, b) => a - b);
+      resolve({
+        step: new URL(location.href).searchParams.get('step'),
+        medianMs: +frames[frames.length >> 1].toFixed(1), p99Ms: +frames[Math.floor(frames.length * 0.99)].toFixed(1),
+        late: frames.filter((f) => f > 25).length, frames: frames.length, longTasks: window.longTasks.splice(0),
+      });
+    };
+    requestAnimationFrame(step);
+  }));
 }
 
 // A date whose grid is already on the GPU must appear in the next frame.

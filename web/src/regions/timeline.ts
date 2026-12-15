@@ -2,17 +2,24 @@
 // changes (pipeline/src/atlas/derivations/world_at_war.py). Ported from World at
 // War's site/border-timeline.js and map-at-date.js.
 //
-// Years are astronomical. The map shows a year as it stood at its end.
+// Years are astronomical. A date is a year with the month and the day behind the
+// point: 1648.1024 is 24 October 1648. The map shows a year as it stood at its end.
+
+/** The date a year is shown at. */
+export const endOf = (year: number) => year + 0.9999;
+export const yearOf = (date: number) => Math.floor(date);
 
 export interface Polity {
   id: string;
   name: string;
   colour: string;
-  /** Earlier names, oldest first, each held until its year. */
+  /** Paler, for when other polities matter. */
+  muted: string;
+  /** Earlier names, oldest first, each held until its date. */
   names?: [until: number, name: string][];
 }
 
-/** From a year until another, the end not included. Null leaves that side open. */
+/** From a date until another, the end not included. Null leaves that side open. */
 export type Period = [from: number | null, until: number | null];
 
 export interface TreatyLine {
@@ -36,6 +43,8 @@ export interface RegionIndex {
   treaty_lines: TreatyLine[];
   /** The file of peoples.ts. */
   peoples: string;
+  /** The list of wars.ts. Each war's own file lies in the folder of the same name. */
+  wars: string;
 }
 
 export interface Change {
@@ -52,13 +61,13 @@ export interface ChangeFile {
   entries: Change[];
 }
 
-export const inPeriod = (year: number, [from, until]: Period) =>
-  (from === null || year >= from) && (until === null || year < until);
+export const inPeriod = (date: number, [from, until]: Period) =>
+  (from === null || date >= from) && (until === null || date < until);
 
-export const shows = (year: number, periods: readonly Period[]) => periods.some((period) => inPeriod(year, period));
+export const shows = (date: number, periods: readonly Period[]) => periods.some((period) => inPeriod(date, period));
 
-export function polityName(polity: Polity, year: number): string {
-  return polity.names?.find(([until]) => year < until)?.[1] ?? polity.name;
+export function polityName(polity: Polity, date: number): string {
+  return polity.names?.find(([until]) => date < until)?.[1] ?? polity.name;
 }
 
 /** Owner lists kept, so going back to a year is instant and gives the same list. */
@@ -85,9 +94,11 @@ export class Timeline {
     return low - 1;
   }
 
-  /** Every area's owner at the end of a year: a polity's number, or -1. Null before the first change. */
-  async owners(year: number): Promise<Int16Array | null> {
-    const change = this.changeAt(year);
+  /**
+   * Every area's owner at the end of a year, or after a change: a polity's number, or -1.
+   * Null before the first change.
+   */
+  async owners(year: number, change = this.changeAt(year)): Promise<Int16Array | null> {
     if (change < 0) return null;
     const file = this.fileOf(change);
     const { base, entries } = await this.file(file);
@@ -104,9 +115,8 @@ export class Timeline {
     return owners;
   }
 
-  /** The change that gave an area its owner in a year. */
-  async lastChange(atom: number, year: number): Promise<{ year: number; change: Change } | null> {
-    const last = this.changeAt(year);
+  /** The change that gave an area its owner in a year, or by the change `last`. */
+  async lastChange(atom: number, year: number, last = this.changeAt(year)): Promise<{ year: number; change: Change } | null> {
     if (last < 0) return null;
     for (let file = this.fileOf(last); file >= 0; file--) {
       const { start } = this.index.changes[file]!;

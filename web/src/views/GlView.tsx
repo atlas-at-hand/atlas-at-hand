@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { dataUrl } from '../data/catalogue';
 import { type Dot, GlobeMap, type GridLayer } from '../gl/map';
 import type { RegionScene } from '../gl/regionLayer';
-import type { Projection } from '../gl/view';
+import type { Projection, View } from '../gl/view';
 import { t } from '../i18n';
+import type { Step, War } from '../wars/wars';
+import { StepOverlay } from './StepOverlay';
 import type { Camera } from '../state/mapState';
 
 type Point = { lat: number; lon: number };
@@ -19,6 +21,18 @@ export class CameraLink {
 
   moved(source: GlobeMap, camera: Camera): void {
     for (const map of this.maps) if (map !== source) map.setCamera(camera);
+  }
+
+  /**
+   * Move smoothly to the camera that `to` gives for the maps' view, whose lowest `covered`
+   * pixels lie under the credits. False without a map on the page.
+   */
+  fly(to: (view: View, covered: number) => Camera): boolean {
+    // One map moves, and the other follows it.
+    const [map] = this.maps;
+    const credits = map?.canvas.closest('.map-frame')?.querySelector<HTMLElement>('.credits');
+    map?.fly(to(map.view, credits?.offsetHeight ?? 0));
+    return map !== undefined;
   }
 }
 
@@ -44,6 +58,8 @@ interface Props {
   points: (Point & { colour: string })[];
   /** Credits for the layers on screen. */
   credits: string[];
+  /** The step of a war to show, and the number of the marker whose text is open. */
+  story?: { war: War; step: Step; marker: number | null; onMarker: (marker: number | null) => void } | null;
   /** Shown in a corner, such as the date in a compare view. */
   label?: string;
   testId?: string;
@@ -54,7 +70,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, waiting, link, marker, points, credits, label, testId } = props;
+  const { release, mode, camera, layers, regions, waiting, link, marker, points, credits, story, label, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<GlobeMap | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -119,6 +135,17 @@ export function GlView(props: Props) {
   return (
     <div className="map-frame">
       <div ref={container} className="gl-view" data-testid={testId ?? 'gl-view'} />
+      {map && story && (
+        // A new step starts its arrows from the beginning.
+        <StepOverlay
+          key={`${story.war.id} ${story.war.steps.indexOf(story.step)}`}
+          map={map}
+          war={story.war}
+          step={story.step}
+          open={story.marker}
+          onOpen={story.onMarker}
+        />
+      )}
       {label && <div className="view-label">{label}</div>}
       {error && (
         <p className="map-error" role="alert">

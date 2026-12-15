@@ -20,11 +20,15 @@ SOURCE_ID = "world-at-war"
 FOLDER = REPO / "world-at-war"
 
 NEAR, FAR = "atoms.topo.json", "atoms-far.json"
-BORDERS, LABELS, PEOPLES = "borders.json", "labels.json", "peoples.json"
+BORDERS, LABELS, PEOPLES, WARS = "borders.json", "labels.json", "peoples.json", "wars.json"
 
 
 def bucket_file(bucket: str) -> str:
     return f"borders/{bucket}.json"
+
+
+def war_file(war_id: str) -> str:
+    return f"wars/{war_id}.json"
 
 
 def build() -> Path:
@@ -53,6 +57,16 @@ def key_year(key: str) -> int:
     if (int(month), int(day)) > (12, 31):
         raise ValueError(f"{key!r} is the end of a period, not a date")
     return from_era(10000 - int(digits), Era.BCE) if before else from_era(int(digits), Era.CE)
+
+
+def key_date(key: str) -> float:
+    """A date key as a number that sorts as dates do: the astronomical year, with month and day behind the point.
+
+    24 October 1648 is 1648.1024, the same day in 480 BCE -478.8976, and the end of 1648 is 1648.9999.
+    """
+    # Only the month and the day stand open as 99. A year can hold 99 as well.
+    year = key_year(re.sub(r"-99(?=(-\d\d)?$)", "-00", key))
+    return round(year + int(key[-5:-3]) / 100 + int(key[-2:]) / 10_000, 4)
 
 
 def join_topology(near: dict, far: dict) -> dict:
