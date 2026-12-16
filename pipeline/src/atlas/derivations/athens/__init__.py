@@ -22,8 +22,10 @@ from atlas.importers import copernicus_dem, ghsl_built, osm_greece
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_greece.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID)
-# Houses from before this year belong to the city that the new capital took the place of.
-LATER = 1830
+# Houses from before the Ottoman conquest belong to the city that ended with it.
+LATER = 1430
+# Square metres per tree on the grounds of excavations.
+DIG = 700
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is "
@@ -59,6 +61,8 @@ def _athens(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     geography, entries = place.content("geography"), place.content("landmarks")
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     inland, green, fields = city.land(features)
+    digs = modern.digs(features)
+    green = [(part, dense) for shape, dense in [*green, *((s, DIG) for s in digs)] for part in place.polygons(shape.difference(rock.edge(geography)))]
     water = shores.sea(features, inland, surface)
     shore = shores.shores(water, geography["fills"])
     first_sea = shore.before(shore.years[0])
@@ -72,19 +76,21 @@ def _athens(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     below = ground.levelled(below, beside)
     heights = rock.raised(below, geography, ground.levelled(rock.raised(below, geography), above, margin=12))
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
-    squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
+    squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"]), s) for s in geography["squares"]]
+    paved = [s[:3] for s in squares if not s[3].get("green")]
+    squares = [s[:3] for s in squares if not s[3].get("houses")]
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, water)
     walls = shapely.union_all([shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 4) for w in lines if w["kind"] == "wall" and w["to"] - w["from"] > 60])
 
-    rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e})
+    rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e}, shapely.union_all([rock.edge(geography), *digs]))
     standing = landmarks.cleared(modern.buildings(rows, data_dir, geography, shore), [*taken, *squares])
     old = landmarks.cleared(fabric.ancient(geography, first_sea, walls), [*taken, *squares])
     near = shapely.union_all([lots.outlines(geography["later"])[2][1], *(place.area(e["area"]) for e in geography["ancient"])])
     old = landmarks.replaced([*old, *landmarks.cleared(quarters.farms(first_sea, near, fabric.FARMS), taken)], standing)
     houses = [*standing, *old]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER)
+    ground.write_cover(folder / "cover.webp", houses, paved, later=LATER)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing if b.end == place.NOW])
     starts = np.array([b.start for b in standing if b.end == place.NOW])
@@ -94,7 +100,7 @@ def _athens(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
         if won := shore.land_since(shapely.LineString(road["points"]).interpolate(0.5, normalized=True)):
             road["from"] = max(road["from"], won)
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1890) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 6000]
-    planted = trees.plant(green, avenues, geography, first_sea, rock.edge(geography).buffer(10), houses + city.taken_land(taken))
+    planted = trees.plant(green, avenues, geography, first_sea, rock.edge(geography), houses + city.taken_land(taken))
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {

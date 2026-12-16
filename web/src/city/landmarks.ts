@@ -569,12 +569,13 @@ function pyramid(out: Solids, side: number, low: number, high: number, surface: 
   ring.forEach((from, i) => out.triangle([...from, low - 1], [...ring[(i + 1) % 4]!, low - 1], [0, 0, high], surface));
 }
 
-function tower(out: Solids, { side, height, steps: levels }: Of<'tower'>): void {
+function tower(out: Solids, { side, height, steps: levels, stone }: Of<'tower'>): void {
+  const wall = stone ? patterned(S.tuff, MATERIAL.blocks, 0, 0) : null;
   let low = -3;
   for (let i = 0; i < (levels ?? 1); i++) {
     const [wide, high] = [side * (1 - i * 0.22), (height * (i + 1)) / (levels ?? 1)];
-    out.box(0, 0, wide, wide, low, high, patterned(S.brick, MATERIAL.windows, wide / 2.2, 7), S.paving);
-    for (const [x, y] of [...rectangle(0, 0, wide - 1, wide - 1), [0, wide / 2 - 0.5], [0, -wide / 2 + 0.5], [wide / 2 - 0.5, 0], [-wide / 2 + 0.5, 0]] as [number, number][]) out.box(x, y, 1, 1, high, high + 1.3, S.brick);
+    out.box(0, 0, wide, wide, low, high, wall ?? patterned(S.brick, MATERIAL.windows, wide / 2.2, 7), S.paving);
+    for (const [x, y] of [...rectangle(0, 0, wide - 1, wide - 1), [0, wide / 2 - 0.5], [0, -wide / 2 + 0.5], [wide / 2 - 0.5, 0], [-wide / 2 + 0.5, 0]] as [number, number][]) out.box(x, y, 1, 1, high, high + 1.3, wall ?? S.brick);
     low = high;
   }
 }

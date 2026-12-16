@@ -18,11 +18,12 @@ from atlas.derivations.city.ground import Ground, centres
 from atlas.derivations.city.place import HALF, INNER
 
 # How far from its edge the rock falls steeply, in metres.
-CLIFF = 9.0
+CLIFF = 8.0
 
 
 def edge(geography: dict) -> shapely.Polygon:
-    return place.area(geography["rock"]["edge"])
+    # The walls stand on its rim, so the top reaches a little farther than their line.
+    return place.area(geography["rock"]["edge"]).buffer(4)
 
 
 def hills(bare: Ground, surface: Ground, geography: dict) -> Ground:

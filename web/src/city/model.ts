@@ -42,7 +42,7 @@ export type Shape =
   | { kind: 'column'; height: number; diameter: number }
   | { kind: 'obelisk'; height: number }
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
-  | { kind: 'tower'; side: number; height: number; steps?: number }
+  | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
   | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' }
   | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
@@ -60,7 +60,7 @@ export type Shape =
   | { kind: 'sophia'; width: number; depth: number; height: number; minarets?: Minaret[] }
   | { kind: 'crossed'; width: number; depth: number; height: number; dome: number; top: number; domes?: number; minaret?: number }
   | { kind: 'forum'; diameter: number; height: number }
-  | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
+  | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; cones?: boolean; light?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }

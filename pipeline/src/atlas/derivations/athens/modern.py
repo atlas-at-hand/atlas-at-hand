@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
 
 from atlas.derivations.city import built, place, today
@@ -19,6 +20,7 @@ from atlas.derivations.city.buildings import Building, clean, roofed
 from atlas.derivations.city.lots import Growth, halves
 from atlas.derivations.city.shores import Shores
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, SMALL, Outline, dice, number, started
+from atlas.importers.osm import Feature
 
 # Today's lots that are larger had several houses before.
 LOT = 330
@@ -26,15 +28,24 @@ LOT = 330
 OPEN = 0.2
 # Outside this many metres from the Acropolis, outlines lose the corners that do not show, and sheds are left out:
 # metres away, tolerance, and the smallest area in square metres.
-DETAIL = ((4_200, 0.45, 14), (7_500, 1.1, 45), (99_000, 1.6, 62))
+DETAIL = ((3_800, 0.45, 14), (7_500, 1.2, 45), (99_000, 1.7, 62))
 
 
-def outlines(features, taken: set[str]) -> list[Outline]:
+def digs(features: list[Feature]) -> list[shapely.Polygon]:
+    """The fenced grounds of excavations, which are green land today with ruins that the map counts as buildings."""
+    found = [place.plane(f.shape) for f in features if f.tags.get("historic") == "archaeological_site" and f.shape.geom_type.endswith("Polygon")]
+    return [p for shape in found for p in place.polygons(shapely.make_valid(shape)) if 2_500 < p.area < 100_000]
+
+
+def outlines(features: list[Feature], taken: set[str], closed: BaseGeometry) -> list[Outline]:
+    """Today's buildings, but for ruins and sheds on `closed` land."""
     out = []
+    shut = prep(closed)
     for row in today.outlines(features, taken):
+        if row.tags["building"] not in CHURCHES and shut.contains(row.middle):
+            continue
         far = max(abs(row.middle.x), abs(row.middle.y))
         tolerance, smallest = next((t, s) for reach, t, s in DETAIL if far < reach)
-        # The port keeps its detail too, as people come to look at it.
         shape = row.shape if tolerance < 0.5 else clean(row.shape, tolerance)
         if shape is not None and shape.area >= smallest:
             out.append(Outline(row.name, row.tags, shape, row.middle))
@@ -74,7 +85,7 @@ def looks(tags: dict[str, str], area: float, year: int, *, middle: float, rng: n
 
 def houses_before(shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator, near: bool) -> Iterator[Building]:
     """What stood on a lot from when the town reached it until today's building."""
-    lot = shapely.Polygon(shape.exterior)
+    lot = clean(shapely.Polygon(shape.exterior), 1.2) or shapely.Polygon(shape.exterior)
     pieces = [p for p in halves(lot, LOT * 0.7, 1.5, rng) if p.geom_type == "Polygon" and p.area > 30] if shape.area > LOT else [lot]
     for piece in pieces:
         if rng.random() < OPEN:
@@ -126,9 +137,12 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, shores: Shor
             # The first blocks of flats, in the middle of the city.
             year = int(own.integers(1928, 1941))
         else:
-            year = max(int(own.triangular(1951, 1968, 1996)), drawn if drawn > 1990 else 0)
+            year = max(int(own.triangular(1949, 1965, 1992)), drawn if drawn > 1990 else 0)
         near = max(1 - middle.distance(shapely.Point(0, 600)) / 7000, 0.75 * (1 - middle.distance(harbour) / 3500), 0)
         kind, height = looks(tags, shape.area, year, middle=min(1.0, near * 1.25), rng=own)
+        if kind == "polykatoikia" and (plaka.contains(middle) or anafiotika.contains(middle)):
+            # Nothing high may be built in the old town.
+            height = min(height, 3.2 * int(own.integers(2, 4)) + 0.9)
         building = Building(shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         sloped = {"church": 1, "villa": 0.55}.get(kind, 0)
         out.append(roofed(building, 0.4) if own.random() < sloped else building)

@@ -177,7 +177,7 @@ export function forum(out: Solids, { diameter, height }: Of<'forum'>): void {
 }
 
 /** A round tower with a pointed cap, a flat top or a small dome. */
-export function spire(out: Solids, { diameter, height, cap, stone, galleries = 0, storey = 8 }: Of<'spire'>): void {
+export function spire(out: Solids, { diameter, height, cap, tiled, stone, galleries = 0, storey = 8 }: Of<'spire'>): void {
   const r = diameter / 2;
   const base = { stone: LIMESTONE, white: S.marble, concrete: S.concrete, banded: BANDED, red: { ...S.brick, colour: [176, 64, 52] } as Surface }[stone ?? 'stone'];
   const wall = patterned(base, stone === 'concrete' ? MATERIAL.flats : MATERIAL.windows, Math.max(2.5, r * 0.8), storey);
@@ -188,7 +188,7 @@ export function spire(out: Solids, { diameter, height, cap, stone, galleries = 0
     const z = top * (1 - i * 0.13);
     out.round(0, 0, z - 2.6, z - 1.2, r * 0.95, r * 1.14, base, sides).round(0, 0, z - 1.2, z, r * 1.14, r * 1.14, patterned(base, MATERIAL.arcade, r * 0.45, 2.6), sides).disc(0, 0, z, r * 1.14, S.lead, sides);
   }
-  if (cap === 'cone') out.round(0, 0, top, height, r * 0.98, 0.1, S.lead, sides);
+  if (cap === 'cone') out.round(0, 0, top, height, r * (tiled ? 1.06 : 0.98), 0.1, tiled ? S.tiles : S.lead, sides);
   else if (cap === 'dome') out.dome(0, 0, top, r * 0.98, height - top, S.lead, { sides, rings: 5 });
   else out.disc(0, 0, top, r, S.paving, sides);
   if (cap !== 'none') finial(out, 0, 0, height - 0.3, Math.max(1.5, height * 0.05));
