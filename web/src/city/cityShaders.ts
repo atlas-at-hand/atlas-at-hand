@@ -507,6 +507,31 @@ void main() {
     bool balcony = floor_ == 2.0 || floor_ == 5.0;
     surface = mix(surface, balcony ? vec3(0.28, 0.28, 0.29) : surface * 1.1, line * sharp * (balcony ? 0.75 : 1.0));
     surface *= 0.94 + 0.1 * noise(at.xy / 11.0 + at.z / 8.0);
+  } else if (made.x == ${MATERIAL.balconies}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count);
+    vec2 id = floor(count);
+    float sharp = 1.0 - smoothstep(0.15, 0.5, pixel / unit.y);
+    float soft = clamp(pixel / unit.y, 0.02, 0.4);
+    float above = step(0.0, count.y);
+    // A light parapet, the shade behind it, and the slab of the next floor. Shops stand open at the street.
+    float shadow = smoothstep(0.34 - soft, 0.34 + soft, cell.y) * (1.0 - smoothstep(0.90 - soft, 0.90 + soft, cell.y));
+    float pane = smoothstep(0.06, 0.10, cell.x) * (1.0 - smoothstep(0.90, 0.94, cell.x));
+    // Some stretches of a wall have no balcony but windows.
+    bool plain_ = hash(vec2(floor(id.x / 2.0), seed)) < 0.28;
+    float window = plain_ ? (1.0 - smoothstep(0.24, 0.24 + soft, abs(cell.x - 0.5))) * smoothstep(0.30, 0.30 + soft, cell.y) * (1.0 - smoothstep(0.78, 0.78 + soft, cell.y)) : shadow * mix(0.62, 1.0, pane);
+    if (id.y == 0.0) window = (1.0 - smoothstep(0.80, 0.84, cell.y)) * pane;
+    dark = mix(0.36, window, sharp) * above * 0.6;
+    if (!plain_ && id.y > 0.5) {
+      surface *= mix(1.0, 1.06, sharp * step(cell.y, 0.34));
+      if (hash(id + seed * 0.37) < 0.16) {
+        // An awning, let down halfway.
+        float cloth = step(0.52, cell.y) * step(cell.y, 0.90) * sharp;
+        surface = mix(surface, hash(id.yx + seed) < 0.5 ? vec3(0.80, 0.70, 0.52) : hash(id.yx + seed) < 0.75 ? vec3(0.42, 0.52, 0.44) : vec3(0.72, 0.46, 0.34), cloth);
+        dark = mix(dark, 0.05, cloth);
+      }
+    }
+    surface *= 0.94 + 0.1 * noise(at.xy / 9.0 + at.z / 7.0);
   } else if (made.x == ${MATERIAL.zinc}) {
     float seam = step(abs(fract(pattern.x / 0.65) - 0.5), 0.07) * (1.0 - smoothstep(0.08, 0.3, pixel));
     surface *= (0.92 + 0.14 * noise(at.xy / 4.0 + seed)) * (1.0 - 0.22 * seam);

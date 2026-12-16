@@ -25,7 +25,7 @@ export type Shape =
   | { kind: 'tholos'; diameter: number; height: number; columns: number }
   | { kind: 'pantheon'; height: number }
   | { kind: 'amphitheatre'; length: number; width: number; height: number; arena: [number, number]; storeys: number; gap?: [number, number] }
-  | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean }
+  | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
   | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
@@ -71,6 +71,34 @@ export type Shape =
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number }
   | { kind: 'steps'; width: number; depth: number; height: number }
+  /**
+   * A Greek temple on steps all around: columns on the front and on the side (corners count twice), `rows` of them around it.
+   * In a ruin `gap` is the part of both sides that fell, from front to back, and `standing` counts the columns that are left at the front on the right.
+   */
+  | {
+      kind: 'greek'; width: number; depth: number; step: number; column: number; front: number; side: number;
+      order?: 'doric' | 'ionic' | 'corinthian'; rows?: 1 | 2; around?: boolean; stone?: 'marble' | 'poros'; painted?: boolean; open?: boolean;
+      gap?: [from: number, to: number]; standing?: number; minaret?: number; inside?: [width: number, depth: number, height: number];
+    }
+  /** Their plans are like no other building's, so the sizes are in the drawing. */
+  | { kind: 'erechtheion' }
+  | { kind: 'propylaia' }
+  /** A long hall open to its front, with wings that stand out if it has them. */
+  | { kind: 'stoa'; width: number; depth: number; height: number; storeys?: 1 | 2; wings?: number; ionic?: boolean; stone?: 'marble' | 'poros' }
+  /** Seats on a slope, over an angle of so many degrees, with a stage in front. */
+  | { kind: 'cavea'; diameter: number; height: number; orchestra: number; angle?: number; stage?: [width: number, depth: number, height: number]; arches?: boolean; roof?: boolean }
+  /** A running track between banks of seats, open at its front. */
+  | { kind: 'stade'; length: number; width: number; height: number; track: [width: number, length: number] }
+  /** A house with a porch of columns under a gable, and lower wings if it has them. */
+  | {
+      kind: 'portico'; width: number; depth: number; height: number; columns: number; porch: [width: number, depth: number];
+      wings?: [width: number, depth: number, height: number]; storey?: number; colour?: 'marble' | 'ochre' | 'rose' | 'white'; roof?: 'tiles' | 'flat'; court?: number;
+    }
+  | { kind: 'octagon'; diameter: number; height: number }
+  /** A small round house of columns on a tall foot, or a square one. */
+  | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
+  /** Roofs side by side, for ships drawn out of the water. */
+  | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
