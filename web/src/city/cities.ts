@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople';
+export type CityId = 'rome' | 'constantinople' | 'paris';
 
 export interface City {
   id: CityId;
@@ -21,6 +21,11 @@ export const CITIES: readonly City[] = [
     // From over the Sea of Marmara's end, with the old city before it and the Golden Horn behind.
     id: 'constantinople', lat: 41.013, lon: 28.955, reach: 13_000,
     home: { lat: 41.0125, lon: 28.9665, height: 4_200, tilt: 60, heading: -48 },
+  },
+  {
+    // Up the Seine from the west, with the Louvre in front and the islands behind.
+    id: 'paris', lat: 48.853, lon: 2.349, reach: 13_000,
+    home: { lat: 48.8575, lon: 2.342, height: 3_400, tilt: 59, heading: 105 },
   },
 ];
 

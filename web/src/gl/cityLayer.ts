@@ -557,10 +557,12 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year));
-    const { ages, paved, green } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, sea: index.sea ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
+    gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
+    gl.uniform3fv(ground.at('newRoofs'), roofs[1]);
     const before = index.shores?.findIndex(({ until }) => this.year < until) ?? -1;
     const channel = before < 0 ? 0 : index.shores![before]!.channel;
     this.device.bind('shore', before < 0 ? this.made!.textures.land : this.made!.shores[before]!);

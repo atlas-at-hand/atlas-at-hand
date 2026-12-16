@@ -11,6 +11,15 @@ export interface Minaret {
   galleries?: number;
 }
 
+/** Its top is the lantern's. The heights of the lantern and of the dome itself follow from its width where they are not given. */
+export interface Dome {
+  diameter: number;
+  top: number;
+  lantern?: number;
+  rise?: number;
+  surface?: 'lead' | 'stone' | 'gold';
+}
+
 export type Shape =
   | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
   | { kind: 'tholos'; diameter: number; height: number; columns: number }
@@ -22,19 +31,19 @@ export type Shape =
   | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
   | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
   | {
-      kind: 'church'; width: number; depth: number; height: number; brick?: boolean; facade?: boolean; transept?: number; atrium?: number; towers?: number;
-      dome?: { along: number; diameter: number; top: number };
+      kind: 'church'; width: number; depth: number; height: number; brick?: boolean; roof?: 'lead'; facade?: boolean; transept?: number; atrium?: number; towers?: number;
+      dome?: Dome & { along: number };
       tower?: { x: number; y: number; side: number; height: number };
     }
   | { kind: 'baths'; width: number; depth: number; height: number; precinct?: [number, number] }
-  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble'; roof?: 'tiles' | 'flat' }
+  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble'; roof?: 'tiles' | 'flat' | 'lead' }
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
   | { kind: 'obelisk'; height: number }
-  | { kind: 'pyramid'; side: number; height: number }
+  | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number }
-  | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' }
+  | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
   | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' }
   | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
   | { kind: 'monument'; width: number; depth: number; height: number }
@@ -53,10 +62,14 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; cones?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; cones?: boolean; light?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
+  /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. */
+  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; burned?: boolean }
+  /** A tower of iron on four legs. */
+  | { kind: 'lattice'; side: number; height: number }
   | { kind: 'steps'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
@@ -65,7 +78,7 @@ export type Shape =
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
       minarets?: Minaret[];
-      domes?: { at: [number, number]; diameter: number; top: number }[];
+      domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];
     };
 

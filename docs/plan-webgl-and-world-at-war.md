@@ -310,6 +310,15 @@ The second city, built like Rome and from the same code: Byzantium from 660 BCE,
 - **Speed** on an M1 while the map turns: 55 frames a second at a phone's size, and 37 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 20 MB on disk for all dates.
 
+## The city of Paris (2026-12-16)
+
+The third city, and the first of about ten historic capitals that Mats chose to have in depth: after Paris come London, Athens, Cairo, Beijing, Baghdad, Moscow, Delhi, Mexico City and Tokyo, one after another. The other capitals stay as names on the map. Paris runs from 1000 BCE to today in 31 stages.
+
+- **What is known:** 140 landmarks are placed and sized by published figures. The houses inside the toll wall stand on the plots and around the yards of the maps of 1810 to 1836 (ALPAGE), and the city's edge, walls, streets and river follow maps of it from 1300 on. Today's houses, with their heights and the period most were built in, are Apur's.
+- **What is estimated:** what the houses before 1800 looked like and when each was built. The Roman and early medieval houses are made up inside outlines drawn by hand, and so are the villages around. In the suburbs few of today's houses have a known year, so most take one from their period or their nearest neighbour. Houses built after 1836 and since torn down are missing.
+- **Speed** on an M1 while the map turns: 44 frames a second at a phone's size, and 32 to 34 on a large sharp screen. It has not been measured on a real phone.
+- **Size:** 29 MB on disk for all dates, more than the 20 MB of Constantinople, since Paris has the most houses.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

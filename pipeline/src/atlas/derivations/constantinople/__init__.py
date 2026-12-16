@@ -15,16 +15,18 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
-from atlas.derivations.city import ground, landmarks, lots, place, today
-from atlas.derivations.city.buildings import write
-from atlas.derivations.constantinople import (
-    fabric,
-    modern,
-    mosques,
+from atlas.derivations.city import (
+    ground,
+    landmarks,
+    lots,
+    place,
+    quarters,
     shores,
     terrain,
-    trees,
+    today,
 )
+from atlas.derivations.city.buildings import write
+from atlas.derivations.constantinople import fabric, modern, mosques, trees
 from atlas.importers import copernicus_dem, ghsl_built, osm_turkey
 from atlas.sources import SourceRecord, get_source
 
@@ -64,7 +66,7 @@ def _constantinople(record: SourceRecord, data_dir: Path, root: Path) -> VectorS
     folder = root / record.id
     features = city.osm(data_dir, osm_turkey.SOURCE_ID, osm_turkey.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
-    surface = ground.heights(terrain.rasters(data_dir))
+    surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     inland, green, fields = city.land(features)
     water = shores.sea(features, inland, surface)
     shore = shores.shores(water, geography["fills"])
@@ -97,7 +99,7 @@ def _constantinople(record: SourceRecord, data_dir: Path, root: Path) -> VectorS
     standing += gone
     old = landmarks.cleared(fabric.byzantine(geography, first_sea, walls), [*taken, *squares])
     near = shapely.union_all([lots.outlines(geography["later"])[-1][1], *(place.area(e["area"]) for e in geography["byzantine"])])
-    old = landmarks.replaced([*old, *landmarks.cleared(fabric.farms(first_sea, near), taken)], standing)
+    old = landmarks.replaced([*old, *landmarks.cleared(quarters.farms(first_sea, near, fabric.FARMS), taken)], standing)
     houses = [*standing, *old]
     ground.write_cover(folder / "cover.webp", houses, squares, later=LATER)
 

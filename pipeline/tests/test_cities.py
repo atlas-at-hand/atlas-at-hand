@@ -10,10 +10,21 @@ import shapely.affinity
 from made_up_city import LANDMARKS, write_city
 from PIL import Image
 
-from atlas.derivations.city import ground, landmarks, lots, place, today
+from atlas.derivations.city import (
+    buildings,
+    built,
+    ground,
+    landmarks,
+    lots,
+    place,
+    quarters,
+    shores,
+    today,
+)
 from atlas.derivations.city.buildings import HIP, RING, Building, inset, roofed
-from atlas.derivations.constantinople import built, mosques, shores
-from atlas.derivations.constantinople import fabric as byzantine
+from atlas.derivations.constantinople import mosques
+from atlas.derivations.paris import fabric as paris_fabric
+from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
 from atlas.importers.osm import Feature
 
@@ -24,7 +35,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -245,7 +256,7 @@ def test_the_shores_of_constantinople_keep_its_monuments_dry():
 
 
 def test_a_quarter_empties_and_fills_lot_by_lot():
-    quarter = byzantine.Quarter("made up", shapely.box(0, 0, 1, 1), np.array([0, 100, 200, 300, 400]), np.array([0, 1, 0.2, 0.8, 0]), 360)
+    quarter = quarters.Quarter("made up", shapely.box(0, 0, 1, 1), np.array([0, 100, 200, 300, 400]), np.array([0, 1, 0.2, 0.8, 0]), 360)
     rng = np.random.default_rng(1)
     assert len(quarter.spans(0.1, rng)) == 1 and len(quarter.spans(0.5, rng)) == 2 and len(quarter.spans(0.9, rng)) == 1
     ranks = rng.random(400)
@@ -268,3 +279,38 @@ def test_lesser_mosques_look_away_from_mecca():
         (found,), names, land = mosques.minor([row], flat(), shapely.box(-99, -99, 99, 99), nothing, shores.Shores(nothing, []), nothing)
     assert found["turn"] == pytest.approx(325, abs=0.5) and found["phases"][0]["from"] == 1562
     assert names == {"w1.0"} and len(land) == 1
+
+
+def test_a_steep_roof_goes_around_the_yard_and_stays_inside_the_house():
+    outline = shapely.Polygon([(0, 0), (20, 0), (20, 20), (0, 20)], [[(8, 8), (8, 12), (12, 12), (12, 8)]])
+    house = buildings.mansard(buildings.Building(outline, "haussmann", 18, 1870, place.NOW))
+    assert house.roof == buildings.MANSARD and house.rise > 0 and house.inset > 0
+    narrow = buildings.mansard(buildings.Building(place.rectangle(0, 0, 3, 20, 0).normalize().reverse(), "haussmann", 18, 1870, place.NOW))
+    assert narrow.roof != buildings.MANSARD or narrow.inset < 1.5
+
+
+def test_old_banks_hold_until_their_year():
+    today, early, later = shapely.box(0, 0, 10, 1), shapely.box(0, 0, 10, 4), shapely.box(0, 0, 10, 2)
+    waters = shores.Waters(today, [(1356, early), (1850, later)])
+    assert waters.years == [1356, 1850]
+    assert [waters.before(year).area for year in (-500, 1356, 1357, 1850)] == [40, 40, 20, 20]
+
+
+def test_a_house_on_a_plot_ends_with_the_first_that_takes_its_ground():
+    def house(x, start, end):
+        return buildings.Building(place.rectangle(x, 0, 10, 10, 0).normalize().reverse(), "plastered", 12, start, end)
+
+    old = [house(0, 1600, place.NOW), house(100, 1600, place.NOW), house(200, 1600, place.NOW)]
+    new = [house(2, 1870, place.NOW), *(house(x, 1858, place.NOW) for x in (180, 182, 220, 222))]
+    ends = {round(b.shape.centroid.x): b.end for b in paris_fabric.until(old, new, [(1853, shapely.box(90, -20, 110, 20))])}
+    assert ends[0] == 1870
+    assert 1850 <= ends[100] <= 1853
+    # Nothing is known of the last one, so it went when its neighbours came.
+    assert ends[200] == 1858
+
+
+def test_round_years_are_spread_out_inside_their_period():
+    rng = np.random.default_rng(1)
+    years = [modern.drawn(1900, 3, rng) for _ in range(200)]
+    low, high = modern.apur_buildings.PERIODS[3]
+    assert min(years) >= max(low, 1894) and max(years) <= min(high, 1906) and len(set(years)) > 5

@@ -164,7 +164,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 ### copernicus-dem-glo-30
 
-- It is a model of the surface, with roofs and treetops. `atlas.derivations.constantinople.terrain` estimates the bare ground from it.
+- It is a model of the surface, with roofs and treetops. `atlas.derivations.city.terrain` estimates the bare ground from it.
 - Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
 - Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
 
@@ -172,3 +172,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Square metres of buildings per cell of 100 m, in Mollweide (ESRI:54009), with 65535 for no data. The tiles are zip files that GDAL reads in place.
 - Epochs before 2018 come from coarser satellites, so the year of a single cell is an estimate.
+
+### alpage-2026
+
+- One archive with a GeoPackage or shapefile per map of old Paris, in EPSG:2154. Each layer has authors of its own, named in `NOTICE.md`.
+- In `Vasserot_1_Bati` the field `BATI` is 1 for a building, 2 for a yard or a garden, and 3 for water or a named garden. The outer quarters have plots only, without buildings.
+- The water of `1380_hydro` and later maps stops at each bridge, and leaves out the river beyond the city.
+- `Tours_portes` has a tower or a gate per row, in no order along the wall.
+
+### apur-emprise-batie-2025
+
+- Served in pages of features, so one lock file holds several hundred files. The suburbs are a layer of their own, without roofs and slabs and with few years.
+- Many years are round ones. "1800" and "1850" mean only that a building is from the period that ends then.
+- A slab (`b_dalle`) is a deck over streets or rails, not a house.
+
+### ign-rge-alti-paris
+
+- Bare ground, asked from a map service as one picture of heights. Where it has none the value is -99999.

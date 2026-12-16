@@ -29,6 +29,14 @@ export const MATERIAL = {
   seats: 15,
   /** Courses of stone between bands of brick, with a few windows. */
   bands: 16,
+  /** Even rows of tall windows, with long balconies of iron on the second and the fifth floor, as Haussmann's rules had it. */
+  facade: 17,
+  /** Sheets of zinc with their seams. On a steep roof there are dormer windows in them. */
+  zinc: 18,
+  /** Dark beams with plaster between them. `a` and `b` as for windows. */
+  timber: 19,
+  /** Bars of iron with air between them. */
+  lattice: 20,
 } as const;
 export type Material = (typeof MATERIAL)[keyof typeof MATERIAL];
 
@@ -57,6 +65,7 @@ export const SURFACES = {
   plaster: surface(MATERIAL.plain, '#dcc7a0'),
   banded: surface(MATERIAL.bands, '#cbbd9f'),
   bronze: surface(MATERIAL.plain, '#a98a4e'),
+  gold: surface(MATERIAL.plain, '#c9a44c'),
   granite: surface(MATERIAL.plain, '#b98f7f'),
   tiles: surface(MATERIAL.tiles, '#ad755a'),
   lead: surface(MATERIAL.plain, '#8f9ba3'),
@@ -68,6 +77,8 @@ export const SURFACES = {
   concrete: surface(MATERIAL.terrace, '#c9c5bb'),
   water: surface(MATERIAL.water, '#4f7f86'),
   glass: surface(MATERIAL.glass, '#7f98a8'),
+  slate: surface(MATERIAL.plain, '#79818a'),
+  iron: surface(MATERIAL.lattice, '#7a6248', 3, 3),
   dark: surface(MATERIAL.plain, '#4a3f36'),
 } as const;
 

@@ -144,6 +144,9 @@ uniform float quays;
 uniform float fresh;
 uniform float thin;
 uniform float green;
+// What roofs look like from far away, in old times and today.
+uniform vec3 oldRoofs;
+uniform vec3 newRoofs;
 uniform vec4 keeps;
 // How much of the country beside the city shows: from high up the atlas's own landscape takes over.
 uniform float country;
@@ -219,7 +222,7 @@ void main() {
   // Gardens inside the blocks of today.
   paved = mix(paved, grass * 0.9, modern * 0.75 * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
-  vec3 tiles = mix(vec3(0.62, 0.46, 0.36), vec3(0.64, 0.53, 0.43), fresh);
+  vec3 tiles = mix(oldRoofs, newRoofs, fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
   float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);
   vec3 surface = mix(soil, paved, streets);
@@ -344,9 +347,11 @@ void main() {
   facing = normalize(normalAndSeed.xyz);
   // Rows of tiles run along the slope.
   vec2 down = length(facing.xy) > 0.05 ? normalize(facing.xy) : vec2(0.0, 1.0);
-  pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), dot(at.xy, down));
+  // On zinc it is the height above the eaves instead, in metres.
+  int made_ = int(colourAndMaterial.a * 255.0 + 0.5);
+  pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), made_ == ${MATERIAL.zinc} ? normalAndSeed.w * 12.7 : dot(at.xy, down));
   tint = colourAndMaterial.rgb;
-  made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), 0, 0, int(spot.w));
+  made = ivec4(made_, 0, 0, int(spot.w));
 }`;
 
 export const SOLID_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
@@ -487,6 +492,53 @@ void main() {
       float soft = clamp(pixel / unit.x, 0.02, 0.4);
       dark = mix(0.12, opening(cell - vec2(0.0, 0.28), 0.34, 0.34, true, soft) * step(0.28, cell.y) * step(0.0, pattern.y), 1.0 - smoothstep(0.15, 0.5, pixel / unit.x)) * 0.7;
     }
+  } else if (made.x == ${MATERIAL.facade}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count);
+    float floor_ = floor(count.y);
+    float sharp = 1.0 - smoothstep(0.12, 0.45, pixel / unit.x);
+    float soft = clamp(pixel / unit.x, 0.02, 0.4);
+    // Tall windows, and shops under an awning at the street.
+    vec2 size = floor_ == 0.0 ? vec2(0.74, 0.78) : vec2(0.40, 0.68);
+    float window = smoothstep(size.x * 0.5 + soft, size.x * 0.5 - soft, abs(cell.x - 0.5)) * smoothstep(size.y * 0.5 + soft, size.y * 0.5 - soft, abs(cell.y - size.y * 0.5 - 0.06));
+    if (count.y < 0.0) window = 0.0;
+    dark = mix(0.24, window, sharp) * 0.6;
+    float line = (1.0 - smoothstep(0.10, 0.16, cell.y)) * step(0.0, count.y);
+    bool balcony = floor_ == 2.0 || floor_ == 5.0;
+    surface = mix(surface, balcony ? vec3(0.28, 0.28, 0.29) : surface * 1.1, line * sharp * (balcony ? 0.75 : 1.0));
+    surface *= 0.94 + 0.1 * noise(at.xy / 11.0 + at.z / 8.0);
+  } else if (made.x == ${MATERIAL.zinc}) {
+    float seam = step(abs(fract(pattern.x / 0.65) - 0.5), 0.07) * (1.0 - smoothstep(0.08, 0.3, pixel));
+    surface *= (0.92 + 0.14 * noise(at.xy / 4.0 + seed)) * (1.0 - 0.22 * seam);
+    if (facing.z < 0.85 && pattern.y > 0.4 && pattern.y < 2.7) {
+      // Dormers: a light frame around a dark pane.
+      float x = abs(fract(pattern.x / 2.8 + seed * 0.13) - 0.5) * 2.8;
+      float near = 1.0 - smoothstep(0.3, 1.1, pixel);
+      float soft = max(pixel, 0.03);
+      surface = mix(surface, vec3(0.82, 0.79, 0.72), (1.0 - smoothstep(0.75, 0.75 + soft, x)) * near);
+      dark = mix(0.12, (1.0 - smoothstep(0.48, 0.48 + soft, x)) * step(0.65, pattern.y) * step(pattern.y, 2.35), near) * 0.62;
+    }
+  } else if (made.x == ${MATERIAL.timber}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count), id = floor(count);
+    vec2 metres = cell * unit;
+    float near = 1.0 - smoothstep(0.12, 0.5, pixel);
+    float soft = clamp(pixel, 0.02, 0.3);
+    float post = min(min(metres.x, unit.x - metres.x), abs(metres.x - unit.x * 0.5) + (hash(id + seed) < 0.75 ? 9.0 : 0.0));
+    float beam = min(post, min(metres.y, unit.y - metres.y));
+    // A slanting brace in some fields.
+    if (hash(id + seed * 1.7) < 0.4) beam = min(beam, abs(metres.x - metres.y * unit.x / unit.y) * 0.8);
+    float wood = mix(0.22, 1.0 - smoothstep(0.1, 0.1 + soft, beam), near) * step(0.0, count.y);
+    float window = opening(cell - vec2(0.0, 0.2), 0.36, 0.5, false, clamp(pixel / unit.x, 0.02, 0.4)) * step(0.2, cell.y) * step(0.3, hash(id + seed + 5.0)) * step(0.0, count.y);
+    surface = mix(surface, vec3(0.36, 0.27, 0.19), wood * 0.8);
+    dark = mix(0.10, window, 1.0 - smoothstep(0.15, 0.6, pixel / unit.x)) * 0.62;
+    surface *= 0.9 + 0.14 * noise(at.xy / 3.0 + at.z / 2.0);
+  } else if (made.x == ${MATERIAL.lattice}) {
+    vec2 cell = fract(pattern / unit);
+    float bar = min(min(abs(cell.x - cell.y), abs(cell.x + cell.y - 1.0)) * 0.71, min(min(cell.x, 1.0 - cell.x), min(cell.y, 1.0 - cell.y)));
+    // Seen from far away the bars are thinner than a pixel, and it is drawn whole.
+    if (bar > 0.085 && pixel < unit.x * 0.3) discard;
+    surface *= 0.9 + 0.14 * noise(at.xy / 3.0 + at.z / 4.0);
   } else if (made.x == ${MATERIAL.seats}) {
     float row = smoothstep(0.25, 0.45, abs(fract(at.z / 0.9) - 0.5));
     surface *= 0.82 + 0.22 * mix(0.5, row, 1.0 - smoothstep(0.3, 1.2, pixel)) + 0.10 * (noise(at.xy / 4.0) - 0.5) - 0.10 * smoothstep(0.72, 0.78, fract(at.z / 11.0));

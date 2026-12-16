@@ -195,8 +195,8 @@ export function spire(out: Solids, { diameter, height, cap, stone, galleries = 0
 }
 
 /** Round towers with walls from each to the next. */
-export function fort(out: Solids, { towers, wall, cones }: Of<'fort'>): void {
-  const stone = patterned(S.tuff, MATERIAL.blocks, 0, 0);
+export function fort(out: Solids, { towers, wall, cones, light }: Of<'fort'>): void {
+  const stone = patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
   towers.forEach(([x, y, diameter, height], i) => {
     const [nx, ny] = towers[(i + 1) % towers.length]!;
     const length = Math.hypot(nx - x, ny - y);

@@ -183,6 +183,7 @@ const en = {
   cityEnter: 'Go to {city}',
   'cityEnterText.rome': 'See Rome up close, from the first huts to today.',
   'cityEnterText.constantinople': 'See Byzantium become Constantinople and Istanbul, up close.',
+  'cityEnterText.paris': 'See Roman Lutetia become Paris, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

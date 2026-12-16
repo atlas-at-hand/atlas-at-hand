@@ -28,10 +28,12 @@ VERSION = 1
 TILE = 1625.0
 # What a building looks like. web/src/city/tiles.ts has the same numbers.
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
-         "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque")
+         "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque", "timbered", "plastered", "haussmann", "slab",
+         "pavilion")
 KIND = {name: i for i, name in enumerate(KINDS)}
-# Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court.
-FLAT, HIP, RING = 0, 1, 2
+# Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
+# steep along the outline and every court with a flat top, as Mansart built them.
+FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
 TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3}
 # Coordinates at the edge of a tile may pass it by this much, as a building belongs to the tile of its middle.
 LIMIT = 32_000
@@ -81,6 +83,21 @@ def roofed(building: Building, pitch: float) -> Building:
         inner = shapely.Polygon(inset(ring, step))
         if inner.is_valid and inner.exterior.is_ccw and inner.area < shape.area and shape.buffer(0.05).contains(inner):
             building.roof, building.inset, building.rise = HIP, step, min(step * pitch, 5.0)
+            break
+    return building
+
+
+def mansard(building: Building, step: float = 2.0, rise: float = 3.6) -> Building:
+    """The same building with a steep roof along the street and its courts, if its outline allows one, else with a flat one."""
+    shape = building.shape
+    rings = [np.array(ring.coords)[:-1] for ring in (shape.exterior, *shape.interiors)]
+    for part in (1.0, 0.6):
+        outer, *courts = (shapely.Polygon(inset(ring, step * part)) for ring in rings)
+        if not all(p.is_valid for p in (outer, *courts)) or not outer.exterior.is_ccw or any(p.exterior.is_ccw for p in courts):
+            continue
+        top = shapely.Polygon(outer.exterior, [p.exterior for p in courts])
+        if top.is_valid and shape.buffer(0.05).contains(top):
+            building.roof, building.inset, building.rise = MANSARD, step * part, rise * (0.5 + part / 2)
             break
     return building
 

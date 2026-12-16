@@ -5,6 +5,8 @@ Quirks of each source are in .claude/skills/source-import/SKILL.md.
 
 from atlas.importers import (
     africa_6k,
+    alpage,
+    apur_buildings,
     beyer,
     biome6000,
     blue_marble,
@@ -19,8 +21,10 @@ from atlas.importers import (
     hyde,
     ice6g_c,
     ice6g_c_1deg,
+    ign_ground,
     istat_2011,
     legacy_vegetation,
+    osm_idf,
     osm_rome,
     osm_turkey,
     sahara_edge,
@@ -33,6 +37,8 @@ from atlas.paths import REPO
 
 DOWNLOADS = {
     africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
+    alpage.SOURCE_ID: alpage.DOWNLOADS,
+    apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
@@ -43,12 +49,14 @@ DOWNLOADS = {
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
+    ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
@@ -62,8 +70,9 @@ IN_REPOSITORY = {
     world_at_war.SOURCE_ID: world_at_war.build,
     "rome": lambda: REPO / "content" / "rome",
     "constantinople": lambda: REPO / "content" / "constantinople",
+    "paris": lambda: REPO / "content" / "paris",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
 # several connections at once with 429.
-WORKERS = {ice6g_c_1deg.SOURCE_ID: 1}
+WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}

@@ -42,7 +42,7 @@ def years(built: np.ndarray, throws: np.ndarray) -> np.ndarray:
             continue
         at = throw * row[-1]
         if at <= row[0]:
-            # Istanbul grew faster every year.
+            # Cities grew faster every year.
             out[i] = FIRST + int((epochs[0] - FIRST) * (at / row[0]) ** 0.6)
         else:
             out[i] = int(np.interp(at, row, epochs))

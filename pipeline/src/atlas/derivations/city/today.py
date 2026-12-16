@@ -78,7 +78,7 @@ def outlines(features: list[Feature], taken: set[str]) -> list[Outline]:
 ROADS = {"motorway": (12, "asphalt"), "trunk": (13, "asphalt"), "primary": (13, "asphalt"), "secondary": (11, "asphalt"), "tertiary": (8.5, "asphalt")}
 
 
-def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None) -> list[dict]:
+def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None, tolerance: float = 0.8) -> list[dict]:
     """Today's larger roads and railways. A road takes its year from the houses along it, and those through the old town have one for all.
 
     Nothing of a road is drawn on `water`, where a bridge carries it.
@@ -112,6 +112,6 @@ def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, 
     for (year, width, surface), pieces in sorted(groups.items()):
         merged = shapely.line_merge(shapely.union_all(pieces))
         for piece in shapely.get_parts(merged):
-            points = np.array(piece.simplify(0.8).coords)
+            points = np.array(piece.simplify(tolerance).coords)
             out.append({"from": year, "to": place.NOW, "width": width, "surface": surface, "points": np.round(points, 1).tolist()})
     return out
