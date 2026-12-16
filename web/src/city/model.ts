@@ -94,6 +94,7 @@ export type Shape =
     }
   | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
   | { kind: 'lotus'; diameter: number; height: number }
+  | { kind: 'hindu'; width: number; depth: number; height: number; top: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';

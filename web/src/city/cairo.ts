@@ -324,3 +324,18 @@ export function lotus(out: Solids, { diameter, height }: Of<'lotus'>): void {
   out.round(0, 0, head, head + 7, r * 1.1, r * 1.1, patterned(concrete, MATERIAL.glass, 2, 3.5), 24).disc(0, 0, head + 7, r * 1.1, concrete);
   out.round(0, 0, head + 7, height * 0.9, r * 0.35, r * 0.25, concrete, 10).round(0, 0, height * 0.9, height, 0.8, 0.2, S.slate, 6);
 }
+
+/** A house of concrete in the shape of a Hindu temple: terraces with a tall curved tower at one corner. */
+export function hindu(out: Solids, { width, depth, height, top }: Of<'hindu'>): void {
+  const stone: Surface = { material: MATERIAL.recessed, colour: [196, 150, 112], a: 4, b: height / 2 };
+  const plain = tinted(DUSTY, [204, 160, 122]);
+  slope(out, 0, 0, [width * 1.5, depth * 1.6], -3, [width * 1.4, depth * 1.5], 3, plain);
+  out.box(0, 0, width, depth, 3, height * 0.72, stone, plain).box(-width * 0.08, 0, width * 0.72, depth * 0.8, height * 0.72, height, stone, plain);
+  const curve: [number, number][] = [[0, 1], [0.35, 0.96], [0.6, 0.84], [0.8, 0.62], [0.92, 0.36], [1, 0.12]];
+  const tower = (x: number, y: number, wide: number, low: number, high: number) => curve.slice(1).forEach(([z1, r1], i) => {
+    const [z0, r0] = curve[i]!;
+    slope(out, x, y, [wide * r0, wide * r0], low + (high - low) * z0, [wide * r1, wide * r1], low + (high - low) * z1, { ...stone, b: 2.4, a: 2 }, plain);
+  });
+  tower(width * 0.3, -depth * 0.12, width * 0.36, height * 0.6, top);
+  for (const [x, y] of [[-0.42, 0.42], [0.42, 0.42], [-0.42, -0.42]] as const) tower(width * x, depth * y, width * 0.15, height * 0.7, height * 1.12);
+}

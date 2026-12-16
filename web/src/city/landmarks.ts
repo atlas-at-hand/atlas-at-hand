@@ -2,7 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
-import { bab, cairene, cased, lotus, mastabas, pylon, sphinx } from './cairo';
+import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
@@ -71,6 +71,7 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'cairene': return cairene(out, shape, look);
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
+    case 'hindu': return hindu(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

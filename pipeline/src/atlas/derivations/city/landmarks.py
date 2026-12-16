@@ -16,7 +16,7 @@ WIKI = "https://en.wikipedia.org/wiki/"
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
          "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice",
-         "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus"}
+         "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin", "cased"}

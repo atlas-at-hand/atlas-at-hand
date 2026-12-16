@@ -35,7 +35,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.CAIRO], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -69,7 +69,7 @@ def test_hand_written_years():
 def test_the_stages_and_the_population_run_forwards(each):
     stages = [place.year(s["year"]) for s in place.content("stages")]
     people = place.content("population")
-    assert stages == sorted(set(stages)) and stages[0] == -999
+    assert stages == sorted(set(stages)) and stages[0] == each.first
     years = [place.year(p["year"]) for p in people]
     assert years == sorted(set(years))
     assert all(0 < p["low"] <= p["high"] and p["kind"] in ("estimate", "count") and (p.get("source") or p.get("note")) for p in people)

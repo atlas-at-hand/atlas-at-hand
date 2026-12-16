@@ -30,6 +30,9 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Chora Church': 'Kariye', 'Bosphorus Bridge': '15 July Martyrs Bridge Boğaziçi', Hippodrome: 'Hippodrome of Constantinople At Meydanı', 'Topkapı Palace': 'Seraglio',
   Paris: 'City of Paris Lutetia Lutèce', 'Notre-Dame': 'Cathedral of Our Lady', 'Eiffel Tower': 'Tour Eiffel', 'Place des Vosges': 'Place Royale', 'Panthéon': 'Sainte-Geneviève',
   'Palais Garnier': 'Opéra Paris Opera', 'Musée d’Orsay': 'Orsay Museum Gare d’Orsay', 'Baths of Cluny': 'Thermes de Cluny', 'Luxor Obelisk': 'Place de la Concorde', 'Les Invalides': 'Hôtel des Invalides',
+  Cairo: 'City of Cairo al-Qahira Fustat Misr Babylon Giza pyramids', 'Great Pyramid of Khufu': 'Pyramid of Cheops Giza', 'Pyramid of Khafre': 'Chephren', 'Pyramid of Menkaure': 'Mykerinos Mycerinus',
+  'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
+  'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 
