@@ -50,7 +50,7 @@ export class MarkLayer {
 
   /** Show other marks: from one frame to the next, or fading over from the ones before. */
   show(marks: readonly Mark[], fade: boolean): void {
-    const same = marks.length === this.marks.length && marks.every(({ range }, i) => range === this.marks[i]!.range);
+    const same = marks.length === this.marks.length && marks.every(({ people, range }, i) => range === this.marks[i]!.range && people === this.marks[i]!.people);
     this.next = same ? null : marks;
     if (fade) return;
     this.paintedAt = -Infinity;

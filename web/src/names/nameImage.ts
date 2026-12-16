@@ -16,8 +16,8 @@ export interface Look {
   opacity?: number;
 }
 
-/** The same look on the dark ground of the landscape: light letters with a dark edge. */
-export function onLandscape(look: Look): Look {
+/** The same look on dark ground, as of the landscape: light letters with a dark edge. */
+export function onDarkGround(look: Look): Look {
   if (look.ink === SEA_INK) return look;
   const ink = look.ink === DARK ? '#fdf8ea' : `color-mix(in srgb, ${look.ink} 15%, white)`;
   return { ...look, ink, halo: 'rgb(12 20 22 / 72%)', opacity: 1 };

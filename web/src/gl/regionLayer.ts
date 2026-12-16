@@ -32,6 +32,8 @@ export interface RegionScene extends RegionView {
   coasts: boolean;
   /** Over the landscape, which then shows through the colours of the states. */
   natural: boolean;
+  /** In dark mode, with dark colours for states and peoples. */
+  dark: boolean;
   /** What the step of a war marks, above the rest. */
   ground: StepGround | null;
 }
@@ -57,6 +59,8 @@ const WIDTHS: Record<LineGroup, number> = { majorRivers: 1.1, water: 0.8, border
 const OPACITY: Record<LineGroup, number> = { majorRivers: 0.95, water: 0.8, borders: 0.75, coasts: 0.75 };
 /** States over the landscape: how strong their colours are, and borders that show on dark ground. */
 const VEIL = { strength: 0.22, marks: 0.6, border: '#fff3d1' };
+/** Dark colours need more strength to show on ground that is dark itself. */
+const DARK_VEIL = { ...VEIL, strength: 0.6, marks: 1.2 };
 const DASH = { width: 1.9, length: 6, gap: 3 };
 /** Chevrons of migrations: the strip they fit in, and about how far apart they are. */
 const MOVE = { width: 14, gap: 15 };
@@ -151,6 +155,7 @@ export class RegionLayer {
     const { gl } = this.device;
     const { area, areaOverlay, marsh } = this.programs;
     const { areas } = this.targets!;
+    const veil = this.scene!.dark ? DARK_VEIL : VEIL;
     this.marks.paintDue();
     this.clearAreas();
     gl.disable(gl.BLEND);
@@ -165,11 +170,11 @@ export class RegionLayer {
     const draw = (program: Program, [start, count]: Run) =>
       turns(gl, view, program, () => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, start * 4));
     use(area);
-    gl.uniform1f(area.at('strength'), this.scene!.natural ? VEIL.strength : 1);
+    gl.uniform1f(area.at('strength'), this.scene!.natural ? veil.strength : 1);
     draw(area, mesh.mesh.fill.atoms);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (this.scene!.peoples) this.marks.draw(place, terrain, this.scene!.natural ? VEIL.marks : 1);
+    if (this.scene!.peoples) this.marks.draw(place, terrain, this.scene!.natural ? veil.marks : 1);
     if (this.scene!.water) {
       use(marsh);
       gl.uniform1f(marsh.at('pixelRatio'), ratio);
@@ -191,6 +196,7 @@ export class RegionLayer {
       terrain?.(areaOverlay);
       gl.uniform1i(areaOverlay.at('shaded'), terrain ? 1 : 0);
       gl.uniform1i(areaOverlay.at('natural'), terrain && this.scene!.natural ? 1 : 0);
+      gl.uniform1i(areaOverlay.at('bareIce'), this.scene!.dark ? 1 : 0);
     });
     if (this.fading < 1 || this.marks.busy || this.ground.busy) this.changed();
   }
@@ -226,7 +232,7 @@ export class RegionLayer {
     gl.blendEquation(gl.FUNC_ADD);
 
     this.overlay(lineOverlay, lines, place, () => {
-      const [river, border] = [scene.water?.river ?? '#000000', scene.natural ? VEIL.border : (scene.states?.borders ?? '#000000')];
+      const [river, border] = [scene.water?.river ?? '#000000', scene.natural || scene.dark ? VEIL.border : (scene.states?.borders ?? '#000000')];
       const inks = LINE_GROUPS.flatMap((name) => [...rgb(name === 'borders' || name === 'coasts' ? border : river), OPACITY[name]]);
       gl.uniform4fv(lineOverlay.at('inks'), inks);
     });
@@ -253,6 +259,7 @@ export class RegionLayer {
       gl.uniform1f(move.at('lineWidth'), MOVE.width * ratio);
       gl.uniform1f(move.at('pixelRatio'), ratio);
       gl.uniform1f(move.at('steps'), steps / MOVE.gap);
+      gl.uniform3fv(move.at('edgeInk'), rgb(scene.dark ? '#11161c' : '#ffffff'));
     });
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }

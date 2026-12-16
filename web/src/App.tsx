@@ -14,7 +14,7 @@ import {
 } from './data/catalogue';
 import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
-import { activeVectors, type Moment, useNames, useNameScene, usePeoples, useRegionScene, useTimeline } from './data/vectors';
+import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile } from './data/files';
 import { loadStep, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
@@ -38,6 +38,7 @@ import {
 import { type FoundPlace, placesOf } from './search/places';
 import { type FoundState, type StateTime, yearFor } from './search/search';
 import { openedWithoutPlace, store, useMapState } from './state/store';
+import { useTheme } from './state/theme';
 import { DateControl } from './views/DateControl';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
@@ -82,6 +83,7 @@ function comparedReconstruction(catalogue: Catalogue | null, state: MapState, ac
 
 export function App() {
   const state = useMapState();
+  const dark = useTheme() === 'dark';
   const { catalogue, status } = useCatalogue(state.release);
   const active = useActive(catalogue, state, state.year)!;
   const compareActive = useActive(catalogue, state, state.compareYear);
@@ -106,7 +108,8 @@ export function App() {
   const anyDate = (searching || state.story !== null) && warSet ? warSet.first_year : null;
   const timeline = useTimeline(state.release, anyDate === null ? vectors : catalogue!.vectors!, [state.year, state.compareYear, anyDate], failed);
   const index = timeline?.index ?? null;
-  const peoples = usePeoples(state.release, vectors, timeline, failed);
+  const peoples = usePeoples(state.release, vectors, timeline, dark, failed);
+  const polities = usePolities(timeline, dark);
   const names = useNames(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
   const natural = layers.some((layer) => layer.kind === 'landscape');
@@ -125,8 +128,8 @@ export function App() {
   const { war, step } = told;
   const moment = useMoment(state.year, war, step);
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
-  const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, failed);
-  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, natural, failed);
+  const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, dark, failed);
+  const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, natural, dark, failed);
   const mapNames = useNameScene(timeline, names, regions.scene, regions.moment);
   const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
   const [marker, setMarker] = useState<number | null>(null);
@@ -258,7 +261,7 @@ export function App() {
             story={story}
             told={told}
             commanders={index?.commanders ?? []}
-            polities={timeline?.index.polities ?? []}
+            polities={polities}
             owners={regions.scene?.states?.owners ?? null}
             marker={marker}
             onMarker={setMarker}

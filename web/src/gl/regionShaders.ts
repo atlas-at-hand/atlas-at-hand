@@ -63,12 +63,16 @@ uniform sampler2D drawn;
 uniform bool shaded;
 // Over the landscape, states end at its own coast.
 uniform bool natural;
+// Dark colours would make the landscape's ice look like land.
+uniform bool bareIce;
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
   Place p = place();
   if (natural) {
     area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)));
+    float ice = textureGrad(shares, p.uv, p.dx, p.dy).r;
+    if (bareIce) area *= 1.0 - clamp((ice - 0.5) / max(fwidth(ice), 1e-3) + 0.5, 0.0, 1.0);
   }
   if (area.a * p.cover == 0.0) discard;
   colour = vec4(area.rgb * (shaded ? shade(p) : 1.0), area.a) * p.cover;
@@ -299,6 +303,7 @@ export const MOVE_FRAGMENT = `${HEADER}
 // Steps between chevrons per radian, which follow the zoom in powers of two, and pixels per radian.
 uniform float steps;
 uniform float pixelRatio;
+uniform vec3 edgeInk;
 flat in float perRadian;
 flat in vec3 one;
 in float along;
@@ -312,10 +317,10 @@ void main() {
   at.x -= 1.8;
   float away = length(at - arm * clamp(dot(at, arm) / dot(arm, arm), 0.0, 1.0)) - 0.9;
   float share = 0.85 * clamp(0.5 - away * pixelRatio, 0.0, 1.0);
-  // A light edge, so that dark inks show on deep sea.
+  // An edge, so that dark inks show on deep sea and light ones on sand.
   float edge = 0.6 * clamp(0.5 - (away - 0.9) * pixelRatio, 0.0, 1.0);
   if (edge == 0.0) discard;
-  colour = vec4(one, 1.0) * share + vec4(edge) * (1.0 - share);
+  colour = vec4(one, 1.0) * share + vec4(edgeInk, 1.0) * edge * (1.0 - share);
 }`;
 
 /** Ground a war's step marks, drawn into one channel each. */

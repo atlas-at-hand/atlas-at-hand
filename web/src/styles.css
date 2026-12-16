@@ -824,9 +824,8 @@ html {
   width: 18px;
 }
 
-/* Hatching on the map has dark inks on light land, in the dark theme as well. */
 .war-legend .ground {
-  background-color: #f4f4ee;
+  background-color: light-dark(#f4f4ee, #262c31);
 }
 
 .war-legend .front {
@@ -849,7 +848,6 @@ html {
   cursor: pointer;
 }
 
-/* The map is light in both themes, and so is what lies on it. */
 .names {
   position: absolute;
   inset: 0;
@@ -862,8 +860,7 @@ html {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  color-scheme: light;
-  color: #1c232b;
+  color: light-dark(#1c232b, #e6eaee);
   pointer-events: none;
 }
 
@@ -883,30 +880,30 @@ html {
 }
 
 .journey .casing {
-  stroke: rgb(255 255 255 / 80%);
+  stroke: light-dark(rgb(255 255 255 / 80%), rgb(17 22 28 / 80%));
   stroke-width: 5.4;
 }
 
 .journey .land {
-  stroke: #6b3f1d;
+  stroke: light-dark(#6b3f1d, #e2b98a);
 }
 
 .journey .water {
-  stroke: #1b5e9e;
+  stroke: light-dark(#1b5e9e, #7fbcf2);
   stroke-dasharray: 6 5;
   animation: journey-flow 0.8s linear infinite;
 }
 
 .journey .flow {
-  stroke: #fff;
+  stroke: light-dark(#fff, #11161c);
   stroke-width: 1.4;
   stroke-dasharray: 0.1 10.9;
   animation: journey-flow 0.8s linear infinite;
 }
 
 .journey circle {
-  fill: #fff;
-  stroke: #1c232b;
+  fill: light-dark(#fff, #11161c);
+  stroke: light-dark(#1c232b, #e6eaee);
   stroke-width: 1.4;
 }
 
@@ -929,14 +926,14 @@ html {
   fill: var(--ink);
 }
 
-/* Dark inks need a light edge over deep sea. */
+/* Dark inks need a light edge over deep sea, and light inks a dark one over sand. */
 .step-overlay .arrow .casing {
-  stroke: rgb(255 255 255 / 65%);
+  stroke: light-dark(rgb(255 255 255 / 65%), rgb(17 22 28 / 65%));
   stroke-width: 5.6;
 }
 
 .step-overlay .arrow .head {
-  stroke: rgb(255 255 255 / 65%);
+  stroke: light-dark(rgb(255 255 255 / 65%), rgb(17 22 28 / 65%));
   stroke-width: 2.4;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -972,7 +969,7 @@ html {
 
 .step-overlay text {
   paint-order: stroke;
-  stroke: rgb(255 255 255 / 88%);
+  stroke: light-dark(rgb(255 255 255 / 88%), rgb(17 22 28 / 88%));
   stroke-width: 3.5px;
   stroke-linejoin: round;
 }
@@ -1001,7 +998,7 @@ html {
 }
 
 .step-overlay .marker text {
-  fill: #1c232b;
+  fill: light-dark(#1c232b, #e6eaee);
   font: 600 11.5px system-ui, sans-serif;
 }
 
@@ -1020,7 +1017,7 @@ html {
 
 .ring {
   fill: none;
-  stroke: #1c232b;
+  stroke: light-dark(#1c232b, #e6eaee);
   stroke-width: 2;
   opacity: 0;
 }
