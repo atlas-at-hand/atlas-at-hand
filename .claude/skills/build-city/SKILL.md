@@ -5,7 +5,7 @@ description: How to build a historic city in 3D, from sources to merged pull req
 
 # Build a city
 
-Mats chose about ten historic capitals "in depth", each at the level of Rome, Constantinople and Paris. The other capitals stay as names on the map. `content/` shows which cities exist; branches and open pull requests show which are under way. Still to come, after London and Cairo which were begun on 2026-12-16, with ideas to check, not facts to trust:
+Mats chose about ten historic capitals "in depth", each at the level of Rome and Constantinople. Paris, London, Athens and Cairo are done. The other capitals stay as names on the map. `content/` shows which cities exist; branches and open pull requests show which are under way. Still to come, with ideas to check, not facts to trust:
 
 - **Beijing:** Ji and Zhongdu, Khanbaliq, the Ming walls and Forbidden City, hutongs of courtyard houses, the walls torn down, the ring roads.
 - **Baghdad:** the round city of al-Mansur (its place is debated), Rusafa, 1258, the Ottoman town, the moving Tigris. Ctesiphon only if it fits.
