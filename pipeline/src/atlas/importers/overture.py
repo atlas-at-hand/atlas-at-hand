@@ -1,0 +1,122 @@
+"""Buildings of a city from Overture Maps, where OpenStreetMap alone is thin.
+
+Overture joins OpenStreetMap with outlines that Microsoft, Google and others found in pictures from the air. Its files
+hold the whole world, so fetching asks the bucket for one city's box and stores only that, as one Parquet file.
+
+To add a city, give it a line in AREAS and a source record like sources/overture-cairo-2026.yaml. `atlas fetch` prints
+which datasets the outlines come from and under which licences, and the record must name them all. Overture deletes a
+release after about two months, so take the newest one, and keep the older cities' releases as they are. Quirks are in
+the source-import skill.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass
+from math import cos, radians
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.dataset as ds
+import pyarrow.parquet as pq
+import shapely
+from pyarrow import fs
+
+from atlas.fetch import Download
+
+BUCKET, REGION = "overturemaps-us-west-2", "us-west-2"
+FILE = "buildings.parquet"
+# Kept as delivered. Of `sources` only the dataset, the licence and the record number of the outline are kept.
+COLUMNS = ("id", "geometry", "height", "num_floors", "subtype", "class", "has_parts", "is_underground", "roof_shape")
+
+
+@dataclass(frozen=True)
+class Area:
+    """A box around the middle of a city, and the release it is cut from."""
+
+    lat: float
+    lon: float
+    release: str
+    # From the middle to each side, in kilometres: a little more than half the city's ground (city/place.py).
+    reach: float = 14.0
+
+    @property
+    def box(self) -> tuple[float, float, float, float]:
+        """West, south, east and north."""
+        up = self.reach / 111.19
+        side = up / cos(radians(self.lat))
+        return tuple(round(v, 4) for v in (self.lon - side, self.lat - up, self.lon + side, self.lat + up))
+
+
+AREAS = {
+    "overture-cairo-2026": Area(30.0340, 31.2430, "2026-12-16.0"),
+}
+
+
+@dataclass(frozen=True)
+class House:
+    id: str
+    # Longitude and latitude.
+    shape: shapely.Geometry
+    # In metres, and the number of floors. None where no source knows them, which is most houses.
+    height: float | None
+    floors: int | None
+    # What it is used for, such as "mosque" or "residential", or an empty text.
+    use: str
+    underground: bool
+    # Who drew the outline, and its number there ("w123@4" for a way of OpenStreetMap).
+    dataset: str
+    record: str
+
+
+def _folder(release: str) -> str:
+    return f"{BUCKET}/release/{release}/theme=buildings/type=building"
+
+
+def open_release(release: str) -> ds.Dataset:
+    bucket = fs.S3FileSystem(anonymous=True, region=REGION)
+    if bucket.get_file_info(_folder(release)).type == fs.FileType.NotFound:
+        raise SystemExit(f"Overture no longer has release {release}. It keeps each for about two months. Copy the stored file "
+                         "from another computer, or choose a newer release and write a new source record.")
+    return ds.dataset(_folder(release), filesystem=bucket, format="parquet")
+
+
+def cut(world: ds.Dataset, area: Area, target: Path) -> None:
+    """Writes every building that touches the area's box, in the order of their ids."""
+    west, south, east, north = area.box
+
+    def at(side: str) -> pc.Expression:
+        return pc.field("bbox", side)
+
+    try:
+        found = world.to_table(columns=[*COLUMNS, "sources"],
+                               filter=(at("xmin") < east) & (at("xmax") > west) & (at("ymin") < north) & (at("ymax") > south))
+    except OSError as error:  # pyarrow's only sign of a lost connection. `atlas fetch` tries again after this one.
+        raise ConnectionError(str(error)) from error
+    # The first entry without a property is who drew the outline. Others are for single fields, such as a height.
+    drawn = [next((s for s in sources if not s["property"]), sources[0]) for sources in found["sources"].to_pylist()]
+    found = found.drop_columns(["sources"])
+    for name, field in (("dataset", "dataset"), ("licence", "license"), ("record", "record_id")):
+        found = found.append_column(name, pa.array([s[field] for s in drawn], pa.string()))
+    for (dataset, licence), count in Counter(zip(found["dataset"].to_pylist(), found["licence"].to_pylist())).most_common():
+        print(f"{count:>9,} outlines from {dataset} ({licence})")
+    pq.write_table(found.sort_by("id"), target, compression="zstd", compression_level=15)
+
+
+def _download(area: Area) -> Download:
+    return Download(FILE, f"s3://{_folder(area.release)}?bbox={','.join(map(str, area.box))}", None,
+                    lambda target: cut(open_release(area.release), area, target))
+
+
+DOWNLOADS = {source_id: [_download(area)] for source_id, area in AREAS.items()}
+
+
+def read(path: Path) -> Iterator[House]:
+    """Every building of a fetched file, a few thousand at a time."""
+    for batch in pq.ParquetFile(path).iter_batches(20_000):
+        rows = batch.drop_columns(["geometry"]).to_pylist()
+        for row, shape in zip(rows, shapely.from_wkb(batch["geometry"].to_numpy(zero_copy_only=False))):
+            yield House(row["id"], shape, row["height"], row["num_floors"], row["class"] or row["subtype"] or "", bool(row["is_underground"]),
+                        row["dataset"], row["record"] or "")

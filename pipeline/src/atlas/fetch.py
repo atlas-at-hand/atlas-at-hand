@@ -14,6 +14,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,6 +35,8 @@ class Download:
     url: str
     # The provider's checksum. None when the provider publishes none.
     md5: str | None
+    # Writes the file itself, for a source that is asked for a part of a larger dataset. `url` then says what was asked.
+    write: Callable[[Path], None] | None = None
 
 
 class LockedFile(BaseModel):
@@ -139,19 +142,30 @@ def _pause(error: Exception, attempt: int) -> float:
     return BACKOFF_SECONDS * 2**attempt
 
 
+def _chunks(download: Download, target: Path) -> Iterator[bytes]:
+    """The bytes of the file, from the provider or from what `download.write` has put at `target`."""
+    if download.write is not None:
+        download.write(target)
+        source = target.open("rb")
+    else:
+        source = urllib.request.urlopen(urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT}), timeout=120)
+    with source:
+        while chunk := source.read(CHUNK):
+            yield chunk
+
+
 def _download_once(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
     tmp_dir = data_dir / "raw" / "tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     md5, sha256, size = hashlib.md5(), hashlib.sha256(), 0
-    request = urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT})
     with tempfile.NamedTemporaryFile(dir=tmp_dir, delete=False) as tmp:
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                while chunk := response.read(CHUNK):
+            for chunk in _chunks(download, Path(tmp.name)):
+                if download.write is None:
                     tmp.write(chunk)
-                    md5.update(chunk)
-                    sha256.update(chunk)
-                    size += len(chunk)
+                md5.update(chunk)
+                sha256.update(chunk)
+                size += len(chunk)
             if download.md5 is not None and md5.hexdigest() != download.md5:
                 raise ChecksumMismatch(
                     f"{download.name}: md5 {md5.hexdigest()} does not match the provider's {download.md5}"
