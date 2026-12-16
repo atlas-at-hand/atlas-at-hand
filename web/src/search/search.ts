@@ -1,4 +1,4 @@
-// Finding countries, commanders, places, wars and steps of wars by name.
+// Finding countries, states of all times, commanders, places, wars and steps of wars by name.
 
 import type { CommanderEntry } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -13,6 +13,13 @@ const OTHER_NAMES: Record<string, string> = {
   tl: 'East Timor', tr: 'Turkey', us: 'USA America', va: 'Holy See',
 };
 
+/** The same for states of the past, by the name shown. */
+const OTHER_STATE_NAMES: Record<string, string> = {
+  'Byzantine Empire': 'Eastern Roman Empire', 'Achaemenid Empire': 'Persian Empire Persia', 'Sasanian Empire': 'Persian Empire Persia Sassanid',
+  'Parthian Empire': 'Persia Arsacid', 'Soviet Union': 'USSR', 'Aztec Empire': 'Mexica', 'Ottoman Empire': 'Turkish Empire',
+  'Holy Roman Empire': 'First Reich',
+};
+
 /** Letters that no accent makes, as a reader without them types them. */
 const PLAIN: Record<string, string> = { đ: 'd', ð: 'd', ı: 'i', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', þ: 'th' };
 
@@ -20,11 +27,33 @@ const PLAIN: Record<string, string> = { đ: 'd', ð: 'd', ı: 'i', ł: 'l', ø: 
 export const fold = (text: string) =>
   ` ${text.normalize('NFD').replace(/\p{M}|\p{Lm}|['’‘]/gu, '').toLowerCase().replace(/[đðıłøæœßþ]/g, (letter) => PLAIN[letter]!).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}`;
 
+/** A name a state had, from states.json. */
+export type StateTime = [
+  polity: number,
+  name: string,
+  /** The first and last years it was on the map. The last is null for today. */
+  spans: [first: number, last: number | null][],
+  /** A year when it was largest, and the middle, width and height in kilometres of its land then. */
+  largest: number,
+  place: [lon: number, lat: number, width: number, height: number],
+];
+
+export interface FoundState {
+  kind: 'state';
+  spans: StateTime[2];
+  largest: number;
+  place: StateTime[4];
+}
+
+/** The year to show a state at: the one on the map if it was there, or else when it was largest. */
+export const yearFor = ({ spans, largest }: FoundState, year: number) =>
+  (spans.some(([first, last]) => year >= first && (last === null || year <= last)) ? year : largest);
+
 export interface Entry {
-  group: 'commanders' | 'countries' | 'places' | 'wars' | 'steps';
+  group: 'commanders' | 'countries' | 'states' | 'places' | 'wars' | 'steps';
   name: string;
-  /** What choosing it opens: a story, or a place on the map. */
-  to: Story | FoundPlace;
+  /** What choosing it opens: a story, a state, or a place on the map. */
+  to: Story | FoundState | FoundPlace;
   /** The war of the entry, or of the step. */
   war?: WarEntry;
   /** A step's date, as the source writes it. */
@@ -37,13 +66,14 @@ export interface Entry {
 export interface Index {
   countries: Record<string, unknown>;
   commanders: readonly CommanderEntry[];
+  states: readonly StateTime[];
   places: readonly FoundPlace[];
   wars: readonly WarEntry[];
   steps: readonly StepLine[][];
 }
 
 /** Everything that can be found, in the order it is listed. */
-export function entriesOf({ countries, commanders, places, wars, steps }: Index, countryName: (code: string) => string): Entry[] {
+export function entriesOf({ countries, commanders, states, places, wars, steps }: Index, countryName: (code: string) => string): Entry[] {
   return [
     ...commanders.map((commander): Entry => ({
       group: 'commanders', name: commander.name, commander, folded: fold(commander.name), to: { kind: 'commander', id: commander.id, step: null },
@@ -52,6 +82,9 @@ export function entriesOf({ countries, commanders, places, wars, steps }: Index,
       const name = countryName(code);
       return { group: 'countries', name, folded: fold(`${name} ${OTHER_NAMES[code] ?? ''}`), to: { kind: 'country', id: code, step: null } };
     }).sort((a, b) => a.name.localeCompare(b.name)),
+    ...states.map(([, name, spans, largest, place]): Entry => (
+      { group: 'states', name, folded: fold(`${name} ${OTHER_STATE_NAMES[name] ?? ''}`), to: { kind: 'state', spans, largest, place } }
+    )).sort((a, b) => a.name.localeCompare(b.name)),
     ...places.map((place): Entry => ({ group: 'places', name: place.name, folded: fold(`${place.name} ${OTHER_PLACE_NAMES[place.name] ?? ''}`), to: place })),
     ...wars.map((war): Entry => ({ group: 'wars', name: war.name, war, folded: fold(war.name), to: { kind: 'war', id: war.id, step: 0 } })),
     ...wars.flatMap((war, i) => (steps[i] ?? []).map(([name, written], step): Entry => (

@@ -19,8 +19,9 @@ import {
 export type GridLayer = { grid: string } & (
   | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
   /** `grid` is the change in height. `present` is the same model's grid for today. `change` is the change in colour,
-   *  and `wild` what grew where the picture shows later farmland. */
-  | { kind: 'landscape'; terrain: string; picture: string; change: string; wild: string; present: string; iced: boolean }
+   *  `wild` what grew where the picture shows later farmland, and `dams` how far the picture's opacity falls short
+   *  of full where the date's reservoirs begin and where they are whole, or zeros for none. */
+  | { kind: 'landscape'; terrain: string; picture: string; change: string; wild: string; dams: [number, number]; present: string; iced: boolean }
   | { kind: 'coast'; terrain: string; colour: string; floatingIsSea: boolean }
   | { kind: 'seaIce'; colour: string }
   | { kind: 'extent'; grounded: string; floating: string }
@@ -477,6 +478,7 @@ export class GlobeMap {
         device.bind('wild', gpu.grids.get(layer.wild)!.texture);
         device.bind('present', device.ice(gpu.grids.get(layer.present)!));
         this.bindShares(gpu, pass, layer);
+        gl.uniform2fv(pass.at('dams'), layer.dams);
         gl.uniform1i(pass.at('iced'), layer.iced ? 1 : 0);
         break;
       }

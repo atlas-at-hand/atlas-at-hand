@@ -104,7 +104,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
-- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`. Do not correct the model by hand anywhere else.
+- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`, and the open steppe of ice-age Europe and Siberia, which `atlas.derivations.ice_age_steppe` takes from pollen. Do not correct the model by hand anywhere else.
 
 ### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
 
@@ -133,3 +133,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:fice_lgm_extrap` prefix: 12 bands, January first, north-up, longitudes from 0. `fice_lgm_extrap` is the fraction, continued over land. `fice_lgm` holds 1 for open water and 2 for ice (a fraction of one half or more), with a fill value on land.
 - The least ice is in August in the north and February in the south. The months between summer and winter follow a sine curve, so they are not evidence of their own.
+
+### glacial-europe-pollen-2025
+
+- One file of PANGAEA's data set 973049 is enough, and it downloads without an account.
+- The shares are 0 to 1, although the headers say percent. Missing values are written "NA".
+
+### legacy-vegetation-1
+
+- Shares are percent, 0 to 100. The files have 1,138 columns; the importer uses "forest [mean of cover in %]".
+- A few sites have no ages (12 of 1,287 in Europe, 5 of 446 in Asia) and are left out.
+
+### global-dam-watch-1.0
+
+- The licence, CC BY 4.0, stands only in the technical documentation, section 4.1. The authors ask people not to put the whole database in its original format on other websites, so it stays in `data/raw/`.
+- `LAKE_CTRL` marks only some of the natural lakes with a dam. Nearly every reservoir with a dam of 10 metres or lower is one too, and so are the names in `reservoirs.NATURAL`.
+- `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
+- The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.

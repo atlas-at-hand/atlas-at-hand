@@ -97,6 +97,13 @@ def test_the_files_hold_years_owners_and_periods(tmp_path):
     assert names["capitals"][2] == {"name": "Crimson", "at": [-5, 30], "polity": 1, "role": "Summer seat"}
     assert names["changes"][1:] == [{"date": 14.0819, "added": [3], "removed": []}, {"date": 1500, "added": [1, 2], "removed": [0]}]
 
+    # Red lost the east in 14 and the west in 1900. It was largest at the start. Blue was called Old Blue until 1700.
+    times = json.loads((out / index["states"]).read_text())
+    assert [entry[:4] for entry in times] == [
+        [0, "Red", [[-479, 1899]], -479], [1, "Old Blue", [[14, 1699]], 1648], [1, "Blue", [[1700, None]], 1900]]
+    lon, lat, width, height = times[0][4]
+    assert (lon, lat) == (5, 22.5) and height == pytest.approx(35 * 111.2, rel=0.01) and width == pytest.approx(90 * 111.2 * 0.924, rel=0.01)
+
     sets = build_catalogue(out).vectors
     assert {s.layer for s in sets} == {"states", "inland_water", "peoples", "wars", "names"}
     assert all(s.first_year == -479 and s.publishable for s in sets)

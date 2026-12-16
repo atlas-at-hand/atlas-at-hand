@@ -5,7 +5,7 @@ import type { RegionIndex } from '../regions/timeline';
 import type { StepLine } from '../wars/stories';
 import type { WarEntry } from '../wars/wars';
 import { placesOf } from './places';
-import { entriesOf, find, fold } from './search';
+import { entriesOf, find, fold, type FoundState, type StateTime, yearFor } from './search';
 
 // The made-up world of the pipeline's tests (pipeline/tests/made_up_world.py).
 const read = <T>(path: string) => JSON.parse(readFileSync(new URL(`../../../shared/gl-case/made-up-world/${path}`, import.meta.url), 'utf8')) as T;
@@ -35,7 +35,7 @@ it('takes capitals of one name for one place only where they lie close', () => {
   expect(placesOf(file).map(({ at, polities }) => [at, polities])).toEqual([[[-79.38, 43.65], [2]], [[-1.08, 53.96], [0, 1]]]);
 });
 
-const entries = entriesOf({ ...index, places, wars, steps }, (code) => ({ se: 'Sweden', no: 'Norway', va: 'Côte d’Azur' })[code]!);
+const entries = entriesOf({ ...index, states: read<StateTime[]>('states.json'), places, wars, steps }, (code) => ({ se: 'Sweden', no: 'Norway', va: 'Côte d’Azur' })[code]!);
 const names = (query: string) => find(entries, query).flatMap((group) => group.entries.map(({ name }) => name));
 
 it('finds names by the start of their words, in any order and without accents', () => {
@@ -46,12 +46,19 @@ it('finds names by the start of their words, in any order and without accents', 
   expect(names('land')).toEqual([]);
   expect(fold('Đại La, Łódź, Nukuʻalofa, Aydın')).toBe(' dai la lodz nukualofa aydin');
   // What starts with the query comes before what has it further in.
-  expect(names('blue')).toEqual(['Blue sails', 'The island is Blue']);
+  expect(names('blue')).toEqual(['Blue', 'Old Blue', 'Blue sails', 'The island is Blue']);
 });
 
 it('lists commanders and countries before anything is typed', () => {
   expect(find(entries, '').map(({ group }) => group)).toEqual(['commanders', 'countries']);
   expect(names(' ')).toEqual(['General Rust', 'Côte d’Azur', 'Norway', 'Sweden']);
+});
+
+it('finds a state by each of its names, at the date on the map if it was there', () => {
+  const [found] = find(entries, 'old blue')[0]!.entries;
+  expect(found).toMatchObject({ group: 'states', name: 'Old Blue', to: { spans: [[14, 1699]], largest: 1648 } });
+  const state = found!.to as FoundState;
+  expect([-3000, 13, 14, 1500, 1699, 1700].map((year) => yearFor(state, year))).toEqual([1648, 1648, 14, 1500, 1699, 1648]);
 });
 
 it('finds a place by its name, and marks where it is', () => {

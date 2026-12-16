@@ -37,6 +37,7 @@ import {
   VIEW_MODES,
 } from './state/mapState';
 import { type FoundPlace, placesOf } from './search/places';
+import { type FoundState, type StateTime, yearFor } from './search/search';
 import { openedWithoutPlace, store, useMapState } from './state/store';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
@@ -113,10 +114,11 @@ export function App() {
   const wars = useFile<WarEntry[]>(index && (searching || state.layers.includes('wars')) ? dataUrl(state.release, index.wars) : null, failed);
   const steps = useFile<StepLine[][]>(index && searching ? dataUrl(state.release, index.steps) : null, failed);
   const nameFile = useFile<NameFile>(index && searching ? dataUrl(state.release, index.names) : null, failed);
+  const stateTimes = useFile<StateTime[]>(index && searching ? dataUrl(state.release, index.states) : null, failed);
   const found = useMemo(
-    () => (index && wars && steps && nameFile
-      ? { countries: index.countries, commanders: index.commanders, places: placesOf(nameFile), wars, steps } : null),
-    [index, wars, steps, nameFile],
+    () => (index && wars && steps && nameFile && stateTimes
+      ? { countries: index.countries, commanders: index.commanders, states: stateTimes, places: placesOf(nameFile), wars, steps } : null),
+    [index, wars, steps, nameFile, stateTimes],
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
@@ -156,6 +158,15 @@ export function App() {
     // A town gets a pin, and the panel says whose it was. A region or a sea shows its name.
     store.setInspect(kind === 'capital' ? { lon, lat } : null);
     if (kind !== 'capital' && !state.layers.includes('names')) store.toggleLayer('names');
+  };
+  /** Show a state that the search found, at the date on the map if it was there then. */
+  const showState = (found: FoundState) => {
+    const year = yearFor(found, state.year);
+    // Another date leaves a story, whose step has a date of its own.
+    if (year !== state.year) store.setYear(year);
+    store.setInspect(null);
+    for (const layer of ['states', 'names'] as const) if (!state.layers.includes(layer)) store.toggleLayer(layer);
+    flyTo(found.place);
   };
   const opening = useRef(0);
   const openStory = useCallback(async (next: Story) => {
@@ -255,7 +266,7 @@ export function App() {
           index={found}
           names={warSet !== undefined}
           polities={index?.polities ?? []}
-          onFound={showPlace}
+          onFound={showPlace} onState={showState}
           onWanted={() => setSearching(true)}
           onOpen={openStory}
           onPlace={(place) => store.setCamera({ ...place, height: SEARCH_HEIGHT })}

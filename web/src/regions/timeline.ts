@@ -57,6 +57,8 @@ export interface RegionIndex {
   wars: string;
   /** The steps of all wars in short (wars/stories.ts). */
   steps: string;
+  /** When and where each state was (StateTime in search/search.ts). */
+  states: string;
   /** Today's countries by ISO code: the middle of their land, and its width and height in kilometres. Null without a place. */
   countries: Record<string, [lon: number, lat: number, width: number, height: number] | null>;
   /** In order of birth. Each one's own file lies in the folder "commanders". */

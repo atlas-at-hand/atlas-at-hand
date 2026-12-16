@@ -4,7 +4,7 @@ import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useStat
 import { formatSpan, formatYear } from '../chronology';
 import { formatCoordinates, type LatLon, parseCoordinates } from '../coordinates';
 import { countryName, eraLabels, locale, t } from '../i18n';
-import { entriesOf, type Entry, find, type Index } from '../search/search';
+import { entriesOf, type Entry, find, type FoundState, type Index } from '../search/search';
 import type { FoundPlace } from '../search/places';
 import { type Polity, yearOf } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -20,6 +20,7 @@ interface Props {
   onOpen: (story: Story) => void;
   onPlace: (place: LatLon) => void;
   onFound: (place: FoundPlace) => void;
+  onState: (state: FoundState) => void;
   polities: readonly Polity[];
 }
 
@@ -37,13 +38,17 @@ function about({ group, to, war, written: date, commander }: Entry, polities: re
   switch (group) {
     case 'places': return aboutPlace(to as FoundPlace, polities);
     case 'countries': return null;
+    case 'states': {
+      const { spans } = to as FoundState;
+      return formatSpan(spans[0]![0], spans.at(-1)![1], { locale, eraLabels, today: t('warOngoing'), circa: String });
+    }
     case 'commanders': return formatSpan(commander!.born, commander!.died, { locale, eraLabels, today: '', circa: String });
     case 'wars': return warYears(war!);
     case 'steps': return `${war!.name}, ${written(date!)}`;
   }
 }
 
-export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFound }: Props) {
+export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFound, onState }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -61,7 +66,8 @@ export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFo
   }, [active]);
 
   const choose = (entry: Entry) => {
-    if ('at' in entry.to) onFound(entry.to);
+    if (entry.to.kind === 'state') onState(entry.to);
+    else if ('at' in entry.to) onFound(entry.to);
     else onOpen(entry.to);
     setQuery('');
     setOpen(false);
