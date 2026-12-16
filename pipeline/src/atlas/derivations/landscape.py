@@ -14,7 +14,7 @@ import io
 import json
 import math
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -26,12 +26,12 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
-from atlas.derivations import farmland, green_sahara, ice_age_desert
+from atlas.derivations import farmland, green_sahara, ice_age_desert, ice_age_steppe, reservoirs
 from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import mean_blocks
-from atlas.importers import beyer, blue_marble
+from atlas.importers import beyer, biome6000, blue_marble
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
 from atlas.surface import write_cog
@@ -68,6 +68,8 @@ DIKED = (
 )
 # How much each number of beyer.CLIMATE counts when looking for similar places, and how many are averaged.
 WEIGHTS = np.array([1.2, 0.6, 1.5, 1.0, 1.0, 0.6], np.float32)
+# The same without the plants, for land whose plants the model has wrong.
+CLIMATE_ONLY = WEIGHTS * [1, 1, 0, 0, 1, 1]
 NEIGHBOURS = 40
 # How much trees count, from none (0) over scattered (0.5) to a forest (1), by the model's biomes, and how much distance does, in
 # radii of the Earth. Without the first, a forest took the colour of steppe with the same rain, and without the second Pakistan took
@@ -85,7 +87,9 @@ WOODS, WOODED, WOODED_NOW = 0.05, (0.1, 0.2), (0.3, 0.45)
 ATTRIBUTION = (
     "Satellite picture: NASA Earth Observatory; Vegetation: Beyer et al. 2020 (CC BY 4.0), changed; "
     "Farmland: Klein Goldewijk 2024 (HYDE 3.3, CC BY 4.0), changed; "
-    "Ice-age edge of the Sahara: Collins et al. 2013 (CC BY 3.0), changed"
+    "Dams: Lehner et al. 2024 (CC BY 4.0), changed; "
+    "Ice-age edge of the Sahara: Collins et al. 2013 (CC BY 3.0), changed; "
+    "Ice-age trees: Kern et al. 2025, Herzschuh et al. 2025 and BIOME 6000 (CC BY 4.0), changed"
 )
 if GREEN_SAHARA:
     ATTRIBUTION += "; Green Sahara: Hoelzmann et al. 1998, Lézine et al. 2011 and BIOME 6000 (CC BY 4.0), changed"
@@ -99,17 +103,23 @@ METHOD = (
     "plains that were green before. Land that the sea "
     "covers today, by the atlas's terrain, has no picture, so its colour is the estimate, blended with the nearest land. Dry "
     "land below sea level is taken from the picture too. Every date shows "
-    "the nearest slice, 1,000 years apart, with more of them since 500 CE. Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
+    "the nearest slice, 1,000 years apart, with more of them since 500 CE. Reservoirs give way to the colour of the land around them on dates before their dam (Lehner et al. 2024). Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
     "today, the satellite picture shows it. "
     "The climate model keeps the southern edge of the Sahara where it is today, so from 22,000 to 15,000 years ago its rain and plants "
     "are moved south between the Atlantic and the Nile, by as much as the dust in sediment cores off West Africa shows (Collins et al. "
-    "2013): about 4 degrees at the height of the ice age, and up to 6 degrees 16,000 years ago."
+    "2013): about 4 degrees at the height of the ice age, and up to 6 degrees 16,000 years ago. "
+    "It also covers ice-age Europe and western Siberia in forest, where pollen shows mostly open land. So from 22,000 to 10,000 years ago "
+    "only part of its forest stays there: the trees that pollen shows (Kern et al. 2025, Herzschuh et al. 2025), as a share of those around "
+    "the same site 7,000 years ago, when forests were widest. The rest takes the colour of today's treeless places with the same warmth and "
+    "rain. Where there is no such site, the kind of plant cover at other pollen sites counts (BIOME 6000)."
 )
 UNCERTAINTY = (
     "This is what the land may have looked like, not a record of it. The vegetation is a model's, and it is "
     "natural. How much land was farmed is itself an estimate, and a rough one before 1700. Where it replaces farmland, the picture has "
-    "no detail but the relief. Today's reservoirs show at every date. "
+    "no detail but the relief. Small reservoirs, and those without a known year or height, show at every date. "
     "The ice-age edge of the Sahara is known to about 3 degrees of latitude, from West Africa only. Old dunes support it as far east as the Nile. "
+    "How many trees ice-age Europe had is debated. The pollen figures used here give about 15 percent of the land, and other methods up to a "
+    "third. There are few sites in the east of Europe and hardly any near the Urals. "
 )
 if GREEN_SAHARA:
     METHOD += (
@@ -192,6 +202,8 @@ class Palette:
     mean: np.ndarray
     spread: np.ndarray
     colours: np.ndarray
+    weights: np.ndarray
+    tree_weight: float
 
     @staticmethod
     def scaled(climate: np.ndarray) -> np.ndarray:
@@ -200,21 +212,23 @@ class Palette:
                                np.sqrt(np.maximum(climate[..., 3:4], 0)), climate[..., 4:]], axis=-1)
 
     @staticmethod
-    def place(slice_: beyer.Slice, where: np.ndarray, mean: np.ndarray, spread: np.ndarray) -> np.ndarray:
+    def place(slice_: beyer.Slice, where: np.ndarray, mean: np.ndarray, spread: np.ndarray,
+              weights: np.ndarray, tree_weight: float) -> np.ndarray:
         row, column = np.nonzero(where)
         latitude, longitude = np.radians(90 - (row + 0.5) / 2), np.radians((column + 0.5) / 2 - 180)
         on_globe = np.stack([np.cos(latitude) * np.cos(longitude), np.cos(latitude) * np.sin(longitude), np.sin(latitude)], axis=1)
-        return np.concatenate([(Palette.scaled(slice_.climate[where]) - mean) / spread * WEIGHTS,
-                               TREE_WEIGHT * trees(slice_)[where], DISTANCE_WEIGHT * on_globe], axis=1)
+        return np.concatenate([(Palette.scaled(slice_.climate[where]) - mean) / spread * weights,
+                               tree_weight * trees(slice_)[where], DISTANCE_WEIGHT * on_globe], axis=1)
 
     @classmethod
-    def learn(cls, slice_: beyer.Slice, colours: np.ndarray, where: np.ndarray) -> "Palette":
+    def learn(cls, slice_: beyer.Slice, colours: np.ndarray, where: np.ndarray,
+              weights: np.ndarray = WEIGHTS, tree_weight: float = TREE_WEIGHT) -> "Palette":
         climate = cls.scaled(slice_.climate[where])
         mean, spread = climate.mean(axis=0), np.maximum(climate.std(axis=0), 1e-6)
-        return cls(cKDTree(cls.place(slice_, where, mean, spread)), mean, spread, colours[where])
+        return cls(cKDTree(cls.place(slice_, where, mean, spread, weights, tree_weight)), mean, spread, colours[where], weights, tree_weight)
 
     def colour(self, slice_: beyer.Slice, where: np.ndarray) -> np.ndarray:
-        distance, near = self.tree.query(self.place(slice_, where, self.mean, self.spread), k=min(NEIGHBOURS, len(self.colours)), workers=-1)
+        distance, near = self.tree.query(self.place(slice_, where, self.mean, self.spread, self.weights, self.tree_weight), k=min(NEIGHBOURS, len(self.colours)), workers=-1)
         weight = 1 / (distance + 0.15) ** 2
         return (self.colours[near] * weight[..., None]).sum(axis=1) / weight.sum(axis=1)[:, None]
 
@@ -283,6 +297,11 @@ def estimate(palette: Palette, slice_: beyer.Slice) -> np.ndarray:
         total += part * smooth(out * share, size)
         weight += part * smooth(share, size)
     return smooth(np.where(share > 0, out, total / weight), 0.7)
+
+
+def open_land(now: beyer.Slice, colours: np.ndarray, good: np.ndarray) -> Palette:
+    """The colours of today's land without trees by its warmth and rain alone, in `good` places."""
+    return Palette.learn(now, colours, good & (trees(now)[..., 0] < 0.1), CLIMATE_ONLY, 0)
 
 
 def below_sea(heights: np.ndarray, shape: tuple[int, int]) -> np.ndarray:
@@ -363,8 +382,9 @@ def without_sea(picture: np.ndarray, sea: np.ndarray, present: np.ndarray) -> np
     return out
 
 
-def with_dry(picture: np.ndarray, dry: np.ndarray) -> np.ndarray:
-    return np.dstack([picture, np.where(dry, DRY, 255).astype(np.uint8)])
+def with_dry(picture: np.ndarray, dry: np.ndarray, short: np.ndarray | int = 0) -> np.ndarray:
+    """The picture with its opacity: how far it falls short of full marks dry land below the sea, and above it reservoirs."""
+    return np.dstack([picture, np.where(dry, DRY, 255 - short).astype(np.uint8)])
 
 
 def webp(picture: np.ndarray, **options) -> bytes:
@@ -454,6 +474,7 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
                 for name in (blue_marble.JANUARY, blue_marble.JULY)]
     picture = summer(*pictures)
     del pictures
+    picture, short = reservoirs.take_out(picture, is_water, reservoirs.load(data_dir))
     source = raw_path(data_dir, lock.get(beyer.FILE).sha256)
     now = beyer.read_slice(source, 0)
     small = reduce(picture, 5)
@@ -468,11 +489,13 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     heights = np.load(half_minute_path(data_dir, "surface"), mmap_mode="r")
     sea = below_sea(heights, picture.shape[:2])
     dry = dry_land(picture, sea)
-    index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry))
-    del picture
+    index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry, short))
+    del picture, short
     sahara = green_sahara.load(data_dir, now, beyer.read_slice(source, green_sahara.MAP_KA), colours, good, heights) if GREEN_SAHARA else None
 
     southward = ice_age_desert.load(data_dir)
+    steppe = ice_age_steppe.load(data_dir)
+    treeless = open_land(now, colours, good & (in_use < farmland.NATURAL))
 
     names = beyer.biome_names(source) | farmland.CLASSES | (green_sahara.CLASSES if sahara else {})
     epoch = record.conversion_epoch()
@@ -482,7 +505,13 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
         if age in southward:
             slices[age] = ice_age_desert.moved(slices[age], southward[age])
         colour = estimate(palette, slices[age])
-        natural[age], grew[age] = colour - present, wooded(colour, slices[age], now, standing)
+        wild = wooded(colour, slices[age], now, standing)
+        if age in ice_age_steppe.AGES_KA:
+            opened = steppe.opened(age, trees(slices[age])[..., 0])
+            share, bare = smooth(opened[..., None], 0.7), estimate(treeless, slices[age])
+            colour, wild = (forest + (bare - forest) * share for forest in (colour, wild))
+            slices[age] = replace(slices[age], biome=ice_age_steppe.classes(opened, slices[age]))
+        natural[age], grew[age] = colour - present, wild
     snapshots = []
     for date in dates(epoch):
         # The climate between two slices lies on a line between them.
@@ -508,8 +537,9 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
             "source_id": record.id, "classes": ", ".join(f"{value} {name}" for value, name in sorted(names.items()))})
         snapshots.append(Snapshot(year=date.year, original_date=date.label, original_unit=date.unit,
                                   grid=f"{PRODUCT_ID}/{date.folder}/change.webp",
-                                  wild=f"{PRODUCT_ID}/{date.folder}/wild.webp", values=f"{PRODUCT_ID}/{date.folder}/biome.tif"))
-    common = product_common([record, marble, ice_age_desert.record(), farmland.record(), *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020, HYDE 3.3 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
+                                  wild=f"{PRODUCT_ID}/{date.folder}/wild.webp", dams=reservoirs.window(date.year), values=f"{PRODUCT_ID}/{date.folder}/biome.tif"))
+    sources = [record, marble, ice_age_desert.record(), farmland.record(), reservoirs.record(), *ice_age_steppe.records(), *(green_sahara.records() if GREEN_SAHARA else [get_source(biome6000.SOURCE_ID)])]
+    common = product_common(sources, "Beyer et al. 2020, HYDE 3.3, pollen and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
     return publish(root, [Product(
         id=PRODUCT_ID, layer="biome", method=METHOD, legend=(), picture=index,
         values=Values(quantity="surface_class", classes=tuple(ValueClass(value=v, label=n) for v, n in sorted(names.items()))),

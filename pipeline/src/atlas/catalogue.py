@@ -39,6 +39,9 @@ class Snapshot(_Strict):
     grid: str
     # For the landscape: what grew where the picture shows later farmland, its opacity how much of the picture it replaces.
     wild: str | None = None
+    # For the landscape: how far the picture's opacity falls short of full where the water of a reservoir of the date
+    # begins, and where it is whole. None on dates before the first dams.
+    dams: tuple[float, float] | None = None
     # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
     values: str | None = None
     # A raster of surface classes, for products that need it besides `values`.

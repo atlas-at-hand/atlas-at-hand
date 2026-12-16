@@ -17,6 +17,8 @@ export interface Snapshot {
   grid: string;
   /** For the landscape: what grew where the picture shows later farmland, its opacity how much it replaces. */
   wild?: string | null;
+  /** For the landscape: how far the picture's opacity falls short of full where reservoirs begin, and where they are whole. */
+  dams?: [number, number] | null;
   /** A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point. */
   values?: string | null;
   /** A raster of surface classes, for products that need it besides `values`. */
@@ -245,7 +247,7 @@ export function gridLayers(release: string, active: readonly ActiveLayer[], grou
       if (!landscape || !ground.product.terrain || !present || !product.picture || !snapshot.wild) return [];
       return [{
         kind: 'landscape', grid: url(ground.snapshot.grid), terrain: url(ground.product.terrain), picture: url(product.picture),
-        change: url(snapshot.grid), wild: url(snapshot.wild), present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
+        change: url(snapshot.grid), wild: url(snapshot.wild), dams: snapshot.dams ?? [0, 0], present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
       }];
     }
     // The landscape draws the ice itself.

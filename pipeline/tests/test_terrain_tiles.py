@@ -63,7 +63,10 @@ def write_case(out: Path) -> None:
     # Green ground west of Greenwich and tan ground east of it, dry below sea level east of 90 E, and more red at 21 ka.
     west = np.broadcast_to(np.arange(80) < 40, SHAPE)
     ground = np.where(west[..., None], (40, 80, 30), (150, 120, 80)).astype(np.uint8)
-    picture = with_dry(ground, np.broadcast_to(np.arange(80) >= 60, SHAPE))
+    # A reservoir in the west, whose dam is there today but not at 21 ka.
+    short = np.zeros(SHAPE, np.uint8)
+    short[:28, 14:38] = 128
+    picture = with_dry(ground, np.broadcast_to(np.arange(80) >= 60, SHAPE), short)
     write_picture(out, picture, tile=TILE, border=BORDER, levels=2, overviews=(4, 2), quality=None)
     # A lake up to 600 m in the south-west at 21 ka.
     level = np.zeros((10, 20))
@@ -83,7 +86,8 @@ def write_case(out: Path) -> None:
             citation="None.", publishable=True, rectangle=(-180, -90, 180, 90),
             snapshots=tuple(Snapshot(year=1950 - age * 1000, original_date=str(age), original_unit="ka BP",
                                      grid=f"model/{age}ka/{grid}.webp",
-                                     wild=f"model/{age}ka/wild.webp" if layer == "biome" else None) for age in (21, 0)),
+                                     wild=f"model/{age}ka/wild.webp" if layer == "biome" else None,
+                                     dams=(0.1, 0.5) if layer == "biome" and age == 0 else None) for age in (21, 0)),
             **fields)
 
     labels = ("Ocean", "Land", "Grounded ice", "Floating ice")

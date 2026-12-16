@@ -8,6 +8,8 @@ Writes to <release>/<source>/:
 - index.json: polities, the year of every border change, where each file of changes
   starts, treaty lines, and the periods of dated lakes, drowned rivers and marshes.
 - peoples.json: where peoples without a state lived, and migrations, with their periods.
+- states.json: when each state was on the map, when it was largest and where, for the
+  search (state_times.py).
 - names.json: names of regions, seas and passes with their periods, every capital, and
   the dates on which capitals come and go.
 - changes/<n>.json: border changes from entry n, with the owners before it.
@@ -36,6 +38,7 @@ from pathlib import Path
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.colour import line_ink, mark_colour, muted_fill
+from atlas.derivations import state_times
 from atlas.importers import world_at_war as source
 from atlas.sources import SourceRecord, get_source, publication_blockers
 
@@ -333,6 +336,7 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         "peoples": f"{record.id}/peoples.json",
         "wars": f"{record.id}/wars.json",
         "steps": f"{record.id}/steps.json",
+        "states": f"{record.id}/states.json",
         # By ISO code: the middle of the country's land, and its width and height in km.
         "countries": {code: place[1:] if len(place) == 5 else None for code, place in borders["countries"].items()},
         "commanders": [
@@ -348,7 +352,9 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     }
     _write(folder / "regions.json", regions)
     _write(folder / "index.json", index)
-    _write(folder / "names.json", names(labels))
+    capitals = names(labels)
+    _write(folder / "names.json", capitals)
+    _write(folder / "states.json", state_times.states(regions, index["polities"], years, changes, capitals))
     _write(folder / "peoples.json", [people(p) for p in peoples["peoples"]])
     for start in starts:
         _write(folder / "changes" / f"{start}.json", changes[start])

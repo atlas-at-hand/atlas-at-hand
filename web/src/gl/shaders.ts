@@ -266,6 +266,8 @@ export const LANDSCAPE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}$
 uniform sampler2D change;
 // What grew where the picture shows later farmland, and how much of the picture it replaces.
 uniform sampler2D wild;
+// How far the picture's opacity falls short of full where reservoirs of the date begin, and where they are whole.
+uniform vec2 dams;
 // The same shares for today in the same reconstruction.
 uniform sampler2D present;
 uniform bool iced;
@@ -274,6 +276,8 @@ out vec4 colour;
 const vec3 SHALLOW = vec3(0.16, 0.36, 0.46);
 const vec3 DEEP = vec3(0.035, 0.09, 0.2);
 const vec3 ICE = vec3(0.93, 0.955, 0.975);
+// Lakes in the picture (LAKE in atlas.derivations.landscape).
+const vec3 LAKE = vec3(34.0, 66.0, 88.0) / 255.0;
 
 // Metres per step of a lake's level in the opacity of the change (atlas.derivations.green_sahara).
 const float LEVEL_STEP = 2.5;
@@ -303,6 +307,9 @@ void main() {
   vec4 before = textureGrad(wild, p.uv, p.dx, p.dy);
   float snow = smoothstep(0.35, 0.55, min(seen.r, min(seen.g, seen.b)));
   ground = mix(ground, before.rgb, before.a * (1.0 - now * still) * (1.0 - water) * (1.0 - snow));
+  // Below the sea the same opacity marks dry land.
+  float held = dams.y > 0.0 ? smoothstep(dams.x, dams.y, 1.0 - picture.a) * smoothstep(1.0, 6.0, z) : 0.0;
+  ground = mix(ground, LAKE, held);
   // The picture is dark, as the Earth is from space.
   ground = pow(ground, vec3(0.8)) * light;
   vec3 sea = mix(SHALLOW, DEEP, sqrt(clamp(-z / 6000.0, 0.0, 1.0))) * mix(1.0, light, 0.3);

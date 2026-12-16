@@ -294,6 +294,18 @@ test('a lake of the date covers the land below its level, and only then', async 
   expect(await blue(wet, 1950)).toBe(false);
 });
 
+test('a reservoir shows only on dates after its dam', async ({ page }) => {
+  const [lat, lon] = area('1', '1', [0, 27], [15, 37]);
+  const blue = async (year: number) => {
+    await open(page, `&t=${year}&lat=${lat}&lon=${lon}&h=3000000&mode=flat&layers=biome`);
+    const spot = project(await page.evaluate(() => [...window.atlasMaps][0]!.view), { lat, lon })!;
+    const colour = await colourAt(page, Math.round(spot.x), Math.round(spot.y));
+    return colour[2]! > colour[0]! + 20;
+  };
+  expect(await blue(-19999)).toBe(false);
+  expect(await blue(1950)).toBe(true);
+});
+
 test('sea ice covers the sea of the date and stops at its coast', async ({ page }) => {
   const ICE = [0xdf, 0xea, 0xf2];
   const under = (colour: number[]) => ICE.map((v, i) => v * 0.88 + colour[i]! * 0.12);
@@ -635,6 +647,18 @@ test('a phone shows the credits behind a button', async ({ page }) => {
   await expect(credits).toBeVisible();
   await page.setViewportSize({ width: 900, height: 600 });
   await expect(credits).toBeVisible();
+});
+
+test('the search goes to a state, and to its time if it was not there', async ({ page }) => {
+  await open(page, '&t=1950&layers=ice&mode=flat');
+  const search = page.getByRole('combobox', { name: 'Search' });
+  await search.fill('red');
+  await expect(page.getByRole('option').first()).toHaveText(/^Red480 BCE–1899 CE$/);
+  await search.press('Enter');
+  await expect.poll(() => params(page).get('t')).toBe('-479');
+  // The middle of its land. The edge of the flat map keeps the view a little further south.
+  await expect.poll(() => Number(params(page).get('lon'))).toBe(5);
+  expect(params(page).get('layers')).toBe('ice,states,names');
 });
 
 test('the search goes to a town with a pin, and to a sea by its name', async ({ page }) => {
