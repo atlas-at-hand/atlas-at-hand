@@ -1,0 +1,441 @@
+# The landmarks of Constantinople, with the recipe each one is drawn from (web/src/city/landmarks.ts and domes.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. What is new here:
+# - osm with a shape of its own takes only the place from OpenStreetMap. A mosque's court lies in front of its hall.
+# - minarets: places in metres to the right of the hall's middle and in front of it, with heights and galleries.
+# - a fort's towers are latitude, longitude, diameter and height.
+# Mosques face Mecca, to the southeast, so their fronts look northwest. Churches have their front in the west.
+
+# Around the Hippodrome and Hagia Sophia
+- {id: hagia-sophia, name: Hagia Sophia, at: [41.00857, 28.98], turn: 304, rank: 1, evidence: standing,
+   shape: {kind: sophia, width: 71, depth: 77, height: 55.6, minarets: [{at: [-43, -40], height: 60}, {at: [43, -40], height: 60}, {at: [-43, 47], height: 60}, {at: [43, 47], height: 60}]},
+   phases: [[360, 404, whole, {kind: church, width: 55, depth: 80, height: 26, atrium: 40}], [415, 532, whole, {kind: church, width: 55, depth: 80, height: 26, atrium: 40}],
+     [537, 1481, whole, {kind: sophia, width: 71, depth: 77, height: 55.6}], [1481, 1500, whole, {kind: sophia, width: 71, depth: 77, height: 55.6, minarets: [{at: [-43, -40], height: 52}]}],
+     [1500, 1574, whole, {kind: sophia, width: 71, depth: 77, height: 55.6, minarets: [{at: [-43, -40], height: 60}, {at: [43, -40], height: 60}]}], [1574, now, whole]],
+   built: "537, after two earlier churches of 360 and 415. Its dome fell in 558 and was raised higher by 562", text: "The cathedral of Constantinople, and the largest church in the world for almost a thousand years. It was a mosque from 1453, a museum from 1935, and is a mosque again since 2020.", wiki: Hagia_Sophia}
+- {id: hagia-irene, name: Hagia Irene, at: [41.00975, 28.98112], turn: 304, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 33, depth: 57, height: 20, dome: 15, top: 35},
+   phases: [[337, 532, whole, {kind: church, width: 33, depth: 57, height: 17}], [548, now, whole]], built: "548, after a church of the 4th century burned in the Nika riot",
+   text: "The cathedral until Hagia Sophia was ready. It was never made a mosque, and served the palace as an arsenal.", wiki: Hagia_Irene}
+- {id: hippodrome, name: Hippodrome, at: [41.0057, 28.9752], turn: 38, rank: 1, evidence: excavated,
+   shape: {kind: circus, length: 450, width: 130, height: 14, obelisks: 0}, phases: [[203, 1204, whole], [1204, 1520, ruin]],
+   built: "203 under Septimius Severus, enlarged by Constantine before 330", text: "Chariot races were held here, and emperors showed themselves to the people. The Nika riot began in it in 532. The square of today follows its track.", wiki: Hippodrome_of_Constantinople}
+- {id: obelisk-theodosius, name: Obelisk of Theodosius, at: [41.00593, 28.9754], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 25.6}, phases: [[390, now, whole]], built: "cut in Egypt in the 15th century BCE, set up here in 390",
+   text: "Thutmose III had it made for Karnak. Its base shows Theodosius I watching the races.", wiki: Obelisk_of_Theodosius}
+- {id: serpent-column, name: Serpent Column, at: [41.00565, 28.97512], turn: 38, rank: 3, evidence: standing,
+   shape: {kind: column, height: 8, diameter: 0.8}, phases: [[330, now, whole]], built: "479 BCE in Delphi, brought here by Constantine",
+   text: "Three snakes wound together, made by the Greeks who beat the Persians at Plataea. The heads fell off in 1700.", wiki: Serpent_Column}
+- {id: walled-obelisk, name: Walled Obelisk, at: [41.0054, 28.97484], turn: 38, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 32}, phases: [[400, now, whole]], built: "in late antiquity, repaired in the 10th century",
+   text: "Built of stone blocks and once covered in gilded bronze plates.", wiki: Walled_Obelisk}
+- {id: milion, name: Milion, at: [41.00805, 28.978], turn: 60, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 13, depth: 13, height: 15, openings: 1}, phases: [[330, 1453, whole]], built: "about 330",
+   text: "The arch from which all distances in the empire were measured. One fragment of it stands again.", wiki: Milion}
+- {id: augustaion, name: Augustaion, at: [41.00765, 28.9794], turn: 304, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 62, depth: 85, height: 10, porch: 7, ground: marble}, phases: [[330, 1300, whole]], built: "330, rebuilt in 459 and in the 530s",
+   text: "The square between the cathedral, the palace and the Hippodrome, closed off from the city.", wiki: Augustaion}
+- {id: column-justinian, name: Column of Justinian, at: [41.00795, 28.97895], turn: 124, rank: 2, evidence: inferred,
+   shape: {kind: column, height: 60, diameter: 4.5}, phases: [[543, 1509, whole]], built: "543, gone by the early 16th century",
+   text: "It carried a bronze statue of the emperor on his horse. One visitor gave its height as 70 metres.", wiki: Column_of_Justinian}
+- {id: zeuxippus, name: Baths of Zeuxippus, at: [41.00705, 28.9785], turn: 38, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 70, depth: 62, height: 20}, phases: [[200, 532, whole], [540, 720, whole]], built: "about 200, rebuilt after the Nika riot of 532",
+   text: "The best known baths of the city, with a collection of statues. They were last named as baths in 713.", wiki: Baths_of_Zeuxippus}
+- {id: great-palace, name: Great Palace, at: [41.0047, 28.9775], turn: 300, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 66, depth: 56, height: 13, porch: 9, ground: marble}, phases: [[330, 1250, whole]], built: "from 330, this court in the 6th century",
+   text: "The emperors lived here for 800 years, in halls and gardens on terraces down to the sea. This court is known for its floor mosaic, now in a museum on the spot.", wiki: Great_Palace_of_Constantinople}
+- {id: daphne, name: Palace of Daphne, at: [41.0056, 28.97665], turn: 304, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 72, depth: 90, height: 16, porch: 8, ground: grass}, phases: [[330, 1000, whole]], built: "330",
+   text: "The oldest part of the Great Palace, beside the emperor’s box in the Hippodrome. Its place is known and its plan is not.", wiki: Great_Palace_of_Constantinople}
+- {id: chrysotriklinos, name: Chrysotriklinos, at: [41.0036, 28.9784], turn: 300, rank: 3, evidence: inferred,
+   shape: {kind: rotunda, diameter: 26, height: 14, dome: 10, aisle: 6, surface: brick}, phases: [[575, 1300, whole]], built: "in the late 6th century",
+   text: "The golden throne hall, under a dome with sixteen windows. Where it stood exactly is not known.", wiki: Chrysotriklinos}
+- {id: magnaura, name: Magnaura, at: [41.00725, 28.98105], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 32, depth: 46, height: 18, face: brick, apse: true}, phases: [[335, 1200, whole]], built: "in the 4th century",
+   text: "A great hall for receiving envoys, later the seat of a school.", wiki: Magnaura}
+- {id: boukoleon, name: Boukoleon Palace, at: [41.00243, 28.97612], turn: 183, rank: 2, evidence: standing,
+   shape: {kind: block, width: 110, depth: 22, height: 17, style: arches}, phases: [[842, 1453, whole], [1453, now, ruin, {kind: block, width: 60, depth: 8, height: 12, style: arches}]], built: "on the sea wall, enlarged under Theophilos before 842",
+   text: "The palace’s front to the sea, with its own small harbour. Part was torn down for the railway in 1873.", wiki: Boukoleon_Palace}
+- {id: nea, name: Nea Ekklesia, at: [41.0052, 28.9803], turn: 290, rank: 2, evidence: inferred,
+   shape: {kind: crossed, width: 32, depth: 36, height: 15, dome: 10, top: 29, domes: 5}, phases: [[880, 1490, whole]], built: "876 to 880",
+   text: "The New Church of Basil I had five domes, and set the pattern for many after it. As a powder store it was hit by lightning in 1490.", wiki: Nea_Ekklesia}
+- {id: basilica-cistern, name: Basilica Cistern, at: [41.0085, 28.97785], turn: 315, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 75, depth: 140, height: 12, porch: 9, ground: paving}, phases: [[330, 1200, whole], [1987, now, whole, {kind: block, width: 9, depth: 7, height: 4, style: plaster, roof: hip}]],
+   earlier: [Basilica, 532], built: "the court in the 4th century or before, the cistern under it in the 530s",
+   text: "Under the court of a basilica Justinian built a cistern, 138 by 65 metres, with 336 columns. It lies under the ground, so only its entrance shows today.", wiki: Basilica_Cistern}
+- {id: sergius-bacchus, name: Little Hagia Sophia, at: [41.00278, 28.97213], turn: 286, rank: 2, evidence: standing, earlier: [Saints Sergius and Bacchus, 1506],
+   shape: {kind: crossed, width: 29, depth: 34, height: 12, dome: 16.5, top: 21, minaret: 30}, phases: [[536, 1506, whole, {kind: crossed, width: 29, depth: 34, height: 12, dome: 16.5, top: 21}], [1506, now, whole]],
+   built: "between about 525 and 536, a mosque from the early 16th century", text: "A domed church beside the palace, built by Justinian before or beside Hagia Sophia.", wiki: Little_Hagia_Sophia}
+- {id: mangana, name: Saint George of Mangana, at: [41.01, 28.98605], turn: 300, rank: 4, evidence: excavated,
+   shape: {kind: crossed, width: 33, depth: 34, height: 14, dome: 10, top: 27}, phases: [[1050, 1453, whole]], built: "about 1050",
+   text: "A monastery of Constantine IX on the slope toward the Bosphorus. Its foundations were found beside the railway.", wiki: Mangana_(Constantinople)}
+
+# The first city
+- {id: acropolis-temple, name: Temple on the acropolis, at: [41.0123, 28.98385], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: temple, width: 15, depth: 32, podium: 2, column: 7, front: 6, around: true}, phases: [[600 BCE, 400, whole]], built: "known only from writers",
+   text: "Writers name temples of Apollo, Artemis, Aphrodite and others on the hill of old Byzantion. None has been found, and this one stands for them.", wiki: Byzantium}
+- {id: theatre, name: Theatre, at: [41.0128, 28.98545], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: theatre, diameter: 70, height: 13, storeys: 2}, phases: [[200, 450, whole]], built: "in Roman times",
+   text: "Byzantion’s theatre lay on the slope of its hill toward the Bosphorus. Its exact place is not known.", wiki: Byzantium}
+- {id: goths, name: Column of the Goths, at: [41.0145, 28.98544], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: column, height: 18.5, diameter: 1.4}, phases: [[270, now, whole]], built: "in the late 3rd or early 4th century",
+   text: "One of the oldest monuments of the city that still stand, for a victory over the Goths.", wiki: Column_of_the_Goths}
+
+# Along the Mese, the main street
+- {id: forum-constantine, name: Forum of Constantine, at: [41.00865, 28.97115], turn: 80, rank: 2, evidence: inferred,
+   shape: {kind: forum, diameter: 140, height: 15}, phases: [[330, 1204, whole]], built: "330, just outside the old wall",
+   text: "A round square with two storeys of columns. Most of it was lost in fires, the last of them in 1203.", wiki: Forum_of_Constantine}
+- {id: column-constantine, name: Column of Constantine, at: [41.00867, 28.97122], turn: 100, rank: 1, evidence: standing,
+   shape: {kind: column, height: 34.8, diameter: 2.9}, phases: [[330, 1106, whole, {kind: column, height: 50, diameter: 2.9}], [1106, now, whole]], built: "330",
+   text: "The middle of the new capital. A storm in 1106 took the emperor’s statue and the top. The Turkish name Çemberlitaş means the stone with hoops.", wiki: Column_of_Constantine}
+- {id: forum-theodosius, name: Forum of Theodosius, at: [41.00985, 28.9645], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: colonnade, length: 150, width: 120, height: 14, deep: 10}, phases: [[393, 1200, whole]], built: "393, on an older cattle market",
+   text: "The largest square of the city, made after Trajan’s Forum in Rome. Beyazıt Square lies on part of it.", wiki: Forum_of_Theodosius}
+- {id: column-theodosius, name: Column of Theodosius, at: [41.0101, 28.9648], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: column, height: 45, diameter: 4}, phases: [[386, 1500, whole]], built: "386",
+   text: "A column with a spiral of pictures and stairs inside. Pieces of it are built into the Bath of Bayezid II.", wiki: Forum_of_Theodosius}
+- {id: arch-theodosius, name: Arch of Theodosius, at: [41.00965, 28.9631], turn: 80, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 12, depth: 43, height: 23, openings: 1}, phases: [[393, 558, whole]], built: "393",
+   text: "The gate to the forum from the west. Its middle arch fell in the earthquake of 558. Column drums carved like tree trunks lie beside the street.", wiki: Forum_of_Theodosius}
+- {id: polyeuctus, name: Saint Polyeuctus, at: [41.01385, 28.953], turn: 292, rank: 2, evidence: excavated,
+   shape: {kind: crossed, width: 52, depth: 52, height: 22, dome: 18, top: 36}, phases: [[527, 1010, whole]], built: "about 524 to 527",
+   text: "The princess Anicia Juliana built it as the grandest church of its day, ten years before Hagia Sophia. Its dome is inferred from the foundations.", wiki: Church_of_St._Polyeuctus}
+- {id: forum-ox, name: Forum of the Ox, at: [41.01, 28.9531], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: colonnade, length: 230, width: 160, height: 11, deep: 8}, phases: [[400, 1000, whole]], built: "by about 400",
+   text: "Named for a hollow bronze ox. The square lay by the stream Lycus, and its size is uncertain.", wiki: Forum_of_the_Ox}
+- {id: forum-arcadius, name: Forum of Arcadius, at: [41.0077, 28.9432], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: colonnade, length: 110, width: 90, height: 12, deep: 8}, phases: [[403, 1100, whole]], built: "403",
+   text: "The last forum on the road to the Golden Gate.", wiki: Forum_of_Arcadius}
+- {id: column-arcadius, name: Column of Arcadius, at: [41.00783, 28.94295], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: column, height: 50, diameter: 4}, phases: [[421, 1716, whole], [1716, now, whole, {kind: block, width: 6.5, depth: 6.5, height: 8, style: marble}]], built: "401 to 421",
+   text: "It carried the emperor’s statue until an earthquake in 740, and was taken down as unsafe in the 1710s. Its base stands between two houses.", wiki: Column_of_Arcadius}
+- {id: column-marcian, name: Column of Marcian, at: [41.01543, 28.9503], turn: 330, rank: 3, evidence: standing,
+   shape: {kind: column, height: 17, diameter: 1.2}, phases: [[452, now, whole]], built: "about 450 to 452",
+   text: "A granite column for the emperor Marcian. In Turkish it is Kıztaşı, the maiden’s stone.", wiki: Column_of_Marcian}
+- {id: myrelaion-rotunda, name: Rotunda of the Myrelaion, at: [41.00862, 28.95522], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 41.8, height: 18, dome: 6, surface: brick}, phases: [[430, 700, whole]], built: "in the 5th century",
+   text: "The second largest round building of the ancient world after the Pantheon. It may never have been finished. Later a palace stood on it.", wiki: Bodrum_Mosque}
+
+# Churches and monasteries
+- {id: holy-apostles, name: Holy Apostles, at: [41.0198, 28.94985], turn: 303, rank: 1, evidence: inferred,
+   shape: {kind: crossed, width: 70, depth: 80, height: 21, dome: 15, top: 40, domes: 5}, phases: [[337, 536, whole, {kind: church, width: 55, depth: 75, height: 24}], [550, 1461, whole]], built: "337, rebuilt by Justinian in 550",
+   text: "The emperors were buried here for 700 years. Its five domes over a cross were copied in Saint Mark’s in Venice. The Fatih Mosque stands in its place.", wiki: Church_of_the_Holy_Apostles}
+- {id: stoudios, name: Monastery of Stoudios, osm: w531426146, turn: 284, rank: 2, evidence: standing,
+   shape: {kind: church, width: 26, depth: 28, height: 16, brick: true, atrium: 20}, phases: [[462, 1894, whole], [1894, now, ruin]], built: "462",
+   text: "The oldest church in the city with walls still standing. Its monks were known for copying books. It lost its roof around 1900.", wiki: Monastery_of_Stoudios}
+- {id: chora, name: Chora Church, osm: r7614527, turn: 285, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 27, depth: 30, height: 12, dome: 7.7, top: 18, domes: 2, minaret: 26}, phases: [[1120, 1500, whole, {kind: crossed, width: 27, depth: 30, height: 12, dome: 7.7, top: 18, domes: 2}], [1500, now, whole]],
+   earlier: [Chora Monastery, 1500], built: "about 1120 on older foundations, finished as it stands in 1321", text: "A small church with some of the finest late Byzantine mosaics. Turkish: Kariye Camii. It was a museum from 1945, and a mosque again since 2020.", wiki: Chora_Church}
+- {id: pantokrator, name: Pantokrator Monastery, osm: w137519649, turn: 292, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 6, roof: lead, domes: [{at: [-5, -12], diameter: 8, top: 23}, {at: [0, 0], diameter: 6.5, top: 20}, {at: [5, 12], diameter: 7.5, top: 21}]},
+   phases: [[1124, now, whole]], built: "1118 to 1136", text: "Two churches with a burial chapel between them, for the Komnenos emperors. Turkish: Zeyrek Camii.", wiki: Zeyrek_Mosque}
+- {id: pammakaristos, name: Pammakaristos Church, osm: w136456159, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 25, depth: 31, height: 13, dome: 7, top: 21, domes: 2, minaret: 26}, phases: [[1150, 1591, whole, {kind: crossed, width: 25, depth: 31, height: 13, dome: 7, top: 21, domes: 2}], [1591, now, whole]],
+   built: "in the 12th century, its chapel after 1310", text: "The patriarchs had their seat here from 1456 to 1587. Turkish: Fethiye Camii.", wiki: Pammakaristos_Church}
+- {id: lips, name: Lips Monastery, osm: w329095050, turn: 294, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 30, depth: 25, height: 11, dome: 6.5, top: 18, domes: 2, minaret: 24}, phases: [[907, 1497, whole, {kind: crossed, width: 24, depth: 24, height: 11, dome: 6.5, top: 18, domes: 2}], [1497, 1918, whole], [1960, now, whole]],
+   built: "907, its southern church about 1300", text: "Two churches side by side. Turkish: Fenari İsa Camii.", wiki: Fenari_Isa_Mosque}
+- {id: myrelaion, name: Myrelaion, osm: w198768798, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 18, height: 15, dome: 6, top: 22, minaret: 26}, phases: [[922, 1500, whole, {kind: crossed, width: 11, depth: 18, height: 15, dome: 6, top: 22}], [1500, now, whole]],
+   built: "about 922", text: "The palace church of Romanos I, raised on a lower church. Turkish: Bodrum Camii.", wiki: Bodrum_Mosque}
+- {id: kalenderhane, name: Kalenderhane Mosque, osm: w110314231, turn: 281, rank: 3, evidence: standing, earlier: [Theotokos Kyriotissa, 1453],
+   shape: {kind: crossed, width: 20, depth: 28, height: 15, dome: 8, top: 22, minaret: 28}, phases: [[1197, 1746, whole, {kind: crossed, width: 20, depth: 28, height: 15, dome: 8, top: 22}], [1746, now, whole]],
+   built: "late 12th century, beside the aqueduct", text: "A church that the Crusaders gave to Franciscans. Its name comes from dervishes who used it later.", wiki: Kalenderhane_Mosque}
+- {id: gul, name: Gül Mosque, osm: w330645373, turn: 317, rank: 3, evidence: standing, earlier: [Byzantine church, 1490],
+   shape: {kind: crossed, width: 20, depth: 26, height: 18, dome: 9, top: 26, domes: 1, minaret: 34}, phases: [[1100, 1490, whole, {kind: crossed, width: 20, depth: 26, height: 18, dome: 9, top: 26}], [1490, now, whole]],
+   built: "about the 11th or 12th century, a mosque from 1490", text: "A tall brick church whose first name is debated. Its name means the mosque of the roses.", wiki: Gül_Mosque}
+- {id: pantepoptes, name: Eski Imaret Mosque, osm: w525963958, turn: 280, rank: 4, evidence: standing, earlier: [Christ Pantepoptes, 1453],
+   shape: {kind: crossed, width: 13, depth: 21, height: 10, dome: 5, top: 16}, phases: [[1087, now, whole]], built: "before 1087",
+   text: "A convent built by Anna Dalassene, mother of the emperor Alexios I.", wiki: Eski_Imaret_Mosque}
+- {id: vefa-church, name: Church-Mosque of Vefa, osm: w111002436, turn: 290, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 18, depth: 24, height: 10, dome: 5, top: 16, domes: 2, minaret: 22}, phases: [[1080, 1484, whole, {kind: crossed, width: 18, depth: 24, height: 10, dome: 5, top: 16, domes: 2}], [1484, now, whole]],
+   built: "in the 11th century, its porch about 1300", text: "Once perhaps the church of Saint Theodore. A mosque since the late 15th century.", wiki: Vefa_Kilise_Mosque}
+- {id: atik-mustafa, name: Atik Mustafa Pasha Mosque, osm: w329233909, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 15, depth: 17, height: 9, dome: 6, top: 14, minaret: 20}, phases: [[1059, 1500, whole, {kind: crossed, width: 15, depth: 17, height: 9, dome: 6, top: 14}], [1500, now, whole]],
+   built: "perhaps 1059", text: "A church near the Blachernae palace, with a tomb that Muslims visit as that of a companion of the Prophet.", wiki: Atik_Mustafa_Pasha_Mosque}
+- {id: mongols, name: Saint Mary of the Mongols, osm: w261825033, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 16, depth: 19, height: 9, dome: 6, top: 17}, phases: [[1281, now, whole]], built: "about 1281",
+   text: "The only Byzantine church in the city that was never turned into a mosque and still holds services. Maria Palaiologina, widow of a Mongol khan, founded its convent.", wiki: Church_of_Saint_Mary_of_the_Mongols}
+- {id: blachernae-church, name: Saint Mary of Blachernae, at: [41.0384, 28.94262], turn: 290, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 22, depth: 24, height: 9, brick: true}, phases: [[473, 1434, whole, {kind: church, width: 36, depth: 96, height: 18, brick: true}], [1867, now, whole]],
+   built: "about 450 to 473, the small church of today 1867", text: "The city’s most loved shrine of Mary, with a holy spring. The old church burned down in 1434.", wiki: "Church_of_St._Mary_of_Blachernae_(Istanbul)"}
+
+# Palaces, walls and towers
+- {id: golden-gate, name: Golden Gate, at: [40.99302, 28.92251], turn: 254, rank: 1, evidence: standing,
+   shape: {kind: gate, width: 33, depth: 7, height: 18, tower: 17}, phases: [[390, now, whole]], built: "about 390, before the wall it became part of",
+   text: "Emperors entered the city here in triumph, through three arches with gilded doors between two marble towers. The arches were walled up later.", wiki: Golden_Gate_(Constantinople)}
+- {id: yedikule, name: Yedikule Fortress, at: [40.9932, 28.9232], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 12, towers: [[40.99372, 28.92224, 13, 19], [40.99403, 28.92335, 18, 21], [40.9934, 28.92421, 17, 20], [40.99249, 28.92398, 16, 20], [40.99235, 28.92275, 13, 19]]}, phases: [[1458, now, whole]], built: "1458",
+   text: "Mehmed II closed off the Golden Gate with new towers. The name means seven towers. It held treasure, then prisoners.", wiki: Yedikule_Fortress}
+- {id: porphyrogenitus, name: Palace of the Porphyrogenitus, at: [41.0338, 28.9402], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: block, width: 24, depth: 13, height: 19, style: arches, roof: hip}, phases: [[1290, 1750, whole], [1750, 2019, whole, {kind: block, width: 24, depth: 13, height: 16, style: arches}], [2019, now, whole]], built: "in the late 13th century",
+   text: "The best kept part of the last emperors’ palaces, in banded brick and marble. Turkish: Tekfur Sarayı. It had no roof for two centuries, and is now a museum.", wiki: Palace_of_the_Porphyrogenitus}
+- {id: blachernae-palace, name: Palace of Blachernae, at: [41.0371, 28.9414], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 80, depth: 60, height: 16}, phases: [[500, 1453, whole]], built: "from about 500, the main palace from the 12th century",
+   text: "The emperors moved here from the Great Palace under the Komnenos family. Almost nothing of it is left above the ground.", wiki: Palace_of_Blachernae}
+- {id: anemas, name: Prison of Anemas, at: [41.03848, 28.94083], turn: 310, rank: 3, evidence: standing,
+   shape: {kind: block, width: 42, depth: 16, height: 21, style: brick}, phases: [[1190, now, whole]], built: "in the 11th and 12th centuries",
+   text: "Two towers and cells in the sea-side corner of the wall. Four emperors are said to have been held there.", wiki: Prison_of_Anemas}
+- {id: galata-tower, name: Galata Tower, at: [41.02563, 28.97421], turn: 135, rank: 1, evidence: standing, earlier: [Tower of Christ, 1453],
+   shape: {kind: spire, diameter: 16.5, height: 62.6, cap: cone, galleries: 1, storey: 7},
+   phases: [[1348, 1794, whole, {kind: spire, diameter: 16.5, height: 55, cap: cone, storey: 7}], [1794, 1875, whole], [1875, 1965, whole, {kind: spire, diameter: 16.5, height: 52, cap: none, galleries: 1, storey: 7}], [1965, now, whole]], built: "1348",
+   text: "The Genoese built it at the top of their walled town. It later served to look out for fires. A storm took its roof in 1875, and the pointed roof of today is from the 1960s.", wiki: Galata_Tower}
+- {id: maidens-tower, name: Maiden’s Tower, at: [41.02109, 29.00412], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 9, height: 23, cap: dome, stone: white, galleries: 1}, phases: [[1110, 1509, whole, {kind: tower, side: 8, height: 14}], [1510, 1721, whole, {kind: tower, side: 8, height: 15}], [1725, now, whole]], built: "1110, its form of today after 1725",
+   text: "A tower on a rock in the Bosphorus, first built to guard the passage. Byzantines and Ottomans kept it as a fort, a light and a quarantine station.", wiki: "Maiden's_Tower"}
+- {id: rumeli-hisari, name: Rumelihisarı, at: [41.0849, 29.0561], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 11, towers: [[41.08593, 29.05576, 23.3, 28], [41.08503, 29.05651, 10, 16], [41.08486, 29.05673, 23.3, 22], [41.08388, 29.05671, 10, 16], [41.08391, 29.05551, 26.7, 21], [41.08469, 29.05567, 9, 15], [41.08521, 29.05572, 9, 15]]}, phases: [[1452, now, whole]], built: "1451 to 1452",
+   text: "Mehmed II built it in a few months to cut the city off from the Black Sea, a year before he took it.", wiki: Rumelihisarı}
+- {id: anadolu-hisari, name: Anadoluhisarı, at: [41.0821, 29.067], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 13, height: 25}, phases: [[1394, now, whole]], built: "1393 to 1394",
+   text: "The sultan Bayezid I built this small castle at the narrowest place of the Bosphorus. It is the oldest Turkish building in the city.", wiki: Anadoluhisarı}
+
+# Open cisterns
+- {id: cistern-aspar, name: Cistern of Aspar, at: [41.02594, 28.94986], turn: 328, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 152, depth: 152, height: 4}, phases: [[459, 1000, whole], [1000, now, whole, {kind: basin, width: 152, depth: 152, height: 2.5, dry: true}]], built: "459",
+   text: "An open reservoir about 10 metres deep. It ran dry in Byzantine times, and a village with gardens lay in it later.", wiki: Cistern_of_Aspar}
+- {id: cistern-aetius, name: Cistern of Aetius, at: [41.02785, 28.93914], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 85, depth: 244, height: 4}, phases: [[421, 1000, whole], [1000, 1928, whole, {kind: basin, width: 85, depth: 244, height: 2.5, dry: true}]], built: "421",
+   text: "The largest of the open cisterns. Since 1928 a football ground lies in it.", wiki: Cistern_of_Aetius}
+- {id: cistern-mocius, name: Cistern of Mocius, at: [41.0104, 28.93449], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 170, depth: 147, height: 4}, phases: [[500, 1000, whole], [1000, now, whole, {kind: basin, width: 170, depth: 147, height: 2.5, dry: true}]], built: "about 500, under Anastasius I",
+   text: "A reservoir on the highest of the southern hills. Today it holds a park.", wiki: Cistern_of_Mocius}
+
+# Topkapı, the sultans' palace
+- {id: topkapi, name: Topkapı Palace, osm: w103907772, turn: 298, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 6, roof: lead, domes: [{at: [-6, 3], diameter: 8, top: 13}, {at: [2, -2], diameter: 8, top: 13}]}, phases: [[1465, now, whole]], built: "1459 to about 1465, its council hall from the 1520s",
+   text: "The sultans lived and ruled here until 1856. Four courts follow one another along the hill. This is the hall where the viziers met.", wiki: Topkapı_Palace}
+- {id: tower-justice, name: Tower of Justice, at: [41.01246, 28.98334], turn: 118, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 8, height: 42, cap: cone, stone: white, storey: 12}, phases: [[1470, 1825, whole, {kind: spire, diameter: 8, height: 26, cap: cone}], [1825, now, whole]], built: "in the 15th century, its top from the 1820s",
+   text: "It stands over the council hall and the harem, and marks the palace on the skyline.", wiki: Topkapı_Palace}
+- {id: harem, name: Harem, osm: r4743322, turn: 302, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 4.5, roof: lead, vaults: 11}, phases: [[1560, now, whole]], built: "from the mid 16th century, after a fire in 1665 rebuilt in part",
+   text: "Home of the sultan’s mother, wives and children, with more than 300 rooms.", wiki: Topkapı_Palace}
+- {id: palace-kitchens, name: Palace kitchens, osm: w32396096, turn: 118, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, storey: 6, roof: lead, vaults: 11}, phases: [[1470, now, whole]], built: "in the 15th century, rebuilt by Sinan after a fire in 1574",
+   text: "Two rows of domes and chimneys. Food for thousands was cooked here every day.", wiki: Topkapı_Palace}
+- {id: gate-salutation, name: Gate of Salutation, osm: w335402649, turn: 208, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 8, roof: lead, towers: [{at: [-12, -4], side: 7, height: 18}, {at: [3, -12], side: 7, height: 18}]}, phases: [[1470, now, whole]], built: "in the 15th century, its towers by 1524",
+   text: "Only the sultan rode through this gate. Everyone else got off their horse.", wiki: Topkapı_Palace}
+- {id: gate-felicity, name: Gate of Felicity, osm: w32396111, turn: 208, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: lead, domes: [{at: [0, 0], diameter: 8, top: 13}]}, phases: [[1470, now, whole]], built: "in the 15th century, in its present style from 1774",
+   text: "The way into the sultan’s own court. New sultans took the throne in front of it.", wiki: Topkapı_Palace}
+- {id: privy-chamber, name: Privy Chamber, osm: w103907804, turn: 208, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: lead, vaults: 12}, phases: [[1478, now, whole]], built: "about 1478",
+   text: "The sultan’s rooms, where relics of the Prophet have been kept since the 16th century.", wiki: Topkapı_Palace}
+- {id: baghdad-kiosk, name: Baghdad Kiosk, osm: w32396296, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: lead, domes: [{at: [0, 0], diameter: 11, top: 13}]}, phases: [[1639, now, whole]], built: "1639",
+   text: "A tiled pavilion over the Golden Horn. Murad IV built it after he took Baghdad.", wiki: Topkapı_Palace}
+- {id: mecidiye, name: Mecidiye Kiosk, osm: w32396254, turn: 118, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: marble, storey: 5}, phases: [[1840, now, whole]], built: "about 1840",
+   text: "The last building added to the palace, with a view over the Bosphorus.", wiki: Topkapı_Palace}
+- {id: imperial-gate, name: Imperial Gate, osm: w335364925, turn: 224, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: marble, storey: 13}, phases: [[1478, now, whole]], built: "1478",
+   text: "The main gate in the palace wall, beside Hagia Sophia.", wiki: Topkapı_Palace}
+- {id: tiled-kiosk, name: Tiled Kiosk, osm: w103339339, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 6, roof: lead, domes: [{at: [0, 0], diameter: 11, top: 20}]}, phases: [[1472, now, whole]], built: "1472",
+   text: "A garden pavilion of Mehmed II in the Persian style.", wiki: Tiled_Kiosk}
+- {id: old-palace, name: Old Palace, at: [41.013, 28.9641], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 130, depth: 110, height: 13}, phases: [[1458, 1687, whole]], built: "1455 to 1458, burned in 1687",
+   text: "The first palace of Mehmed II, later home to the families of dead sultans. The university stands on its grounds.", wiki: Eski_Saray}
+- {id: fountain-ahmed, name: Fountain of Ahmed III, osm: w32396432, turn: 220, rank: 3, evidence: standing,
+   shape: {kind: block, width: 11, depth: 11, height: 8, style: marble, roof: hip}, phases: [[1728, now, whole]], built: "1728",
+   text: "A fountain house outside the palace gate, with water and sherbet behind its grilles.", wiki: Fountain_of_Ahmed_III}
+
+# Mosques of the sultans and their families
+- {id: fatih, name: Fatih Mosque, osm: r1661399, turn: 323, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 52, depth: 44, height: 20, dome: 26, top: 44, halves: 4, court: [52, 40], minarets: [{at: [-29, 20], height: 62, galleries: 2}, {at: [29, 20], height: 62, galleries: 2}]},
+   phases: [[1470, 1766, whole, {kind: mosque, width: 52, depth: 40, height: 18, dome: 26, top: 44, halves: 1, court: [52, 40], minarets: [{at: [-29, 18], height: 50}, {at: [29, 18], height: 50}]}], [1771, now, whole]], built: "1470, rebuilt in 1771 after an earthquake",
+   text: "Mehmed the Conqueror built it in place of the church of the Holy Apostles, with schools, a hospital and a kitchen around it. His tomb is behind it.", wiki: "Fatih_Mosque,_Istanbul"}
+- {id: bayezid, name: Bayezid II Mosque, osm: r12342892, turn: 321, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 41, depth: 41, height: 18, dome: 17, top: 36, halves: 2, court: [41, 40], minarets: [{at: [-45, 18], height: 52}, {at: [45, 18], height: 52}]}, phases: [[1505, now, whole]], built: "1500 to 1505",
+   text: "The oldest of the sultans’ mosques that still has its first form. Its minarets stand 79 metres apart.", wiki: "Bayezid_II_Mosque,_Istanbul"}
+- {id: yavuz-selim, name: Yavuz Selim Mosque, osm: r7328115, turn: 319, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 28, depth: 28, height: 20, dome: 24.5, top: 33, halves: 0, court: [46, 38], minarets: [{at: [-25, 14], height: 44}, {at: [25, 14], height: 44}]}, phases: [[1527, now, whole]], built: "1527 or 1528",
+   text: "Suleiman’s mosque for his father Selim I, on a terrace above the Golden Horn.", wiki: Yavuz_Selim_Mosque}
+- {id: sehzade, name: Şehzade Mosque, osm: r7656706, turn: 318, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 43, depth: 42, height: 17, dome: 19, top: 37, halves: 4, court: [43, 40], minarets: [{at: [-24, 20], height: 55, galleries: 2}, {at: [24, 20], height: 55, galleries: 2}]}, phases: [[1548, now, whole]], built: "1545 to 1548",
+   text: "Sinan’s first great mosque, for Suleiman’s son Mehmed, who died young.", wiki: Şehzade_Mosque}
+- {id: suleymaniye, name: Süleymaniye Mosque, osm: r1564032, turn: 318, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 62, depth: 59, height: 22, dome: 26.5, top: 53, halves: 2, court: [57, 47], minarets: [{at: [-33, 29], height: 76, galleries: 3}, {at: [33, 29], height: 76, galleries: 3}, {at: [-30, 76], height: 62, galleries: 2}, {at: [30, 76], height: 62, galleries: 2}]},
+   phases: [[1557, now, whole]], built: "1550 to 1557", text: "Sinan built it for Suleiman the Magnificent on the third hill, with schools, a hospital and baths around it. Both lie buried here.", wiki: Süleymaniye_Mosque}
+- {id: mihrimah-edirnekapi, name: Mihrimah Sultan Mosque, at: [41.02915, 28.93605], turn: 318, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 36, depth: 27, height: 15, dome: 20, top: 37, halves: 0, court: [42, 34], minarets: [{at: [-20, 14], height: 54}]}, phases: [[1570, now, whole]], built: "1563 to 1570",
+   text: "On the highest point by the land walls. Sinan filled its walls with windows.", wiki: "Mihrimah_Sultan_Mosque,_Edirnekapı"}
+- {id: mihrimah-uskudar, name: Mihrimah Sultan Mosque in Üsküdar, osm: w333931123, turn: 319, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 30, depth: 25, height: 13, dome: 11, top: 25, halves: 2, minarets: [{at: [-16, 12], height: 40}, {at: [16, 12], height: 40}]}, phases: [[1548, now, whole]], built: "1543 to 1548",
+   text: "Suleiman’s daughter had it built by the water, where boats crossed to Asia.", wiki: "Mihrimah_Sultan_Mosque,_Üsküdar"}
+- {id: rustem-pasha, name: Rüstem Pasha Mosque, osm: w175518494, turn: 316, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 27, depth: 21, height: 17, dome: 15.2, top: 29, halves: 0, minarets: [{at: [-15, 11], height: 44}]}, phases: [[1563, now, whole]], built: "about 1563",
+   text: "It stands on a terrace over shops. Its walls are covered in tiles from Iznik.", wiki: Rüstem_Pasha_Mosque}
+- {id: haseki, name: Haseki Sultan Mosque, osm: w520447847, turn: 336, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 28, depth: 14, height: 9, dome: 11.3, top: 17, halves: 0, colour: brick, minarets: [{at: [-15, 6], height: 28}]}, phases: [[1539, now, whole]], built: "1538 to 1539",
+   text: "Sinan’s first work for the court, for Hürrem, the wife of Suleiman. A school, a hospital and a kitchen belonged to it.", wiki: Haseki_Sultan_Complex}
+- {id: sokollu-kadirga, name: Sokollu Mehmed Pasha Mosque, osm: r4567928, turn: 309, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 19, depth: 16, height: 13, dome: 13, top: 22.8, halves: 4, court: [36, 30], minarets: [{at: [-11, 9], height: 38}]}, phases: [[1572, now, whole]], built: "1571 or 1572",
+   text: "A small masterpiece by Sinan on a steep slope below the Hippodrome.", wiki: "Sokollu_Mehmed_Pasha_Mosque,_Kadırga"}
+- {id: atik-ali, name: Atik Ali Pasha Mosque, osm: w111002508, turn: 317, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 25, depth: 26, height: 10, dome: 12.5, top: 20, halves: 1, minarets: [{at: [-15, 12], height: 34}]}, phases: [[1497, now, whole]], built: "1496 to 1497",
+   text: "One of the oldest mosques of the city, beside the Column of Constantine.", wiki: Gazi_Atik_Ali_Pasha_Mosque}
+- {id: cerrahpasa, name: Cerrahpaşa Mosque, osm: w316903990, turn: 318, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 27, depth: 22, height: 13, dome: 12, top: 24, halves: 4, minarets: [{at: [-15, 11], height: 38}]}, phases: [[1594, now, whole]], built: "1593 to 1594",
+   text: "Built for a grand vizier who had been a surgeon. Its name spread to the quarter and its hospital.", wiki: Fatih}
+- {id: blue-mosque, name: Blue Mosque, osm: r18055570, turn: 314, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 64, depth: 54, height: 21, dome: 23.5, top: 43, halves: 4, court: [62, 58], minarets: [{at: [-35, 27], height: 64, galleries: 3}, {at: [35, 27], height: 64, galleries: 3}, {at: [-35, -27], height: 64, galleries: 3}, {at: [35, -27], height: 64, galleries: 3}, {at: [-33, 85], height: 55, galleries: 2}, {at: [33, 85], height: 55, galleries: 2}]},
+   phases: [[1617, now, whole]], built: "1609 to 1617", text: "The mosque of Sultan Ahmed I, with six minarets, on the ground of the old imperial palace. Its English name comes from the tiles inside.", wiki: "Blue_Mosque,_Istanbul"}
+- {id: yeni-cami, name: New Mosque, osm: r7574356, turn: 319, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 41, depth: 41, height: 18, dome: 17.5, top: 36, halves: 4, court: [39, 39], minarets: [{at: [-23, 20], height: 52, galleries: 3}, {at: [23, 20], height: 52, galleries: 3}]}, phases: [[1665, now, whole]], built: "begun in 1597, finished in 1665",
+   text: "Two sultans’ mothers built it by the harbour. Work stood still for over fifty years in between.", wiki: "New_Mosque,_Istanbul"}
+- {id: nuruosmaniye, name: Nuruosmaniye Mosque, osm: r18161438, turn: 314, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 32, depth: 32, height: 24, dome: 25, top: 43, halves: 0, court: [32, 26], minarets: [{at: [-20, 16], height: 58, galleries: 2}, {at: [20, 16], height: 58, galleries: 2}]}, phases: [[1755, now, whole]], built: "1748 to 1755",
+   text: "The first large mosque in the Ottoman baroque style, at a gate of the Grand Bazaar.", wiki: Nuruosmaniye_Mosque}
+- {id: laleli, name: Laleli Mosque, osm: r7328116, turn: 314, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 24, depth: 22, height: 14, dome: 12.5, top: 24.5, halves: 2, court: [27, 24], minarets: [{at: [-15, 11], height: 42}, {at: [15, 11], height: 42}]}, phases: [[1764, now, whole]], built: "1760 to 1764, restored in 1783",
+   text: "A baroque mosque of Mustafa III, raised on a hall of shops.", wiki: Laleli_Mosque}
+- {id: eyup, name: Eyüp Sultan Mosque, osm: w261821356, turn: 327, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 34, depth: 26, height: 13, dome: 17.5, top: 27, halves: 4, colour: white, court: [34, 24], minarets: [{at: [-20, 13], height: 44, galleries: 2}, {at: [20, 13], height: 44, galleries: 2}]},
+   phases: [[1458, 1798, whole, {kind: mosque, width: 30, depth: 24, height: 11, dome: 15, top: 23, halves: 1, court: [32, 24], minarets: [{at: [-18, 12], height: 34}]}], [1800, now, whole]], built: "1458, rebuilt in 1800",
+   text: "The holiest place in the city for Muslims, beside the tomb of Abu Ayyub, a companion of the Prophet. New sultans were girded with a sword here.", wiki: Eyüp_Sultan_Mosque}
+- {id: atik-valide, name: Atik Valide Mosque, at: [41.01875, 29.02385], turn: 310, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 38, depth: 21, height: 13, dome: 12.7, top: 24, halves: 2, minarets: [{at: [-20, 11], height: 40}, {at: [20, 11], height: 40}]}, phases: [[1586, now, whole]], built: "1571 to 1586",
+   text: "The last large work of Sinan, for the sultan’s mother Nurbanu, on a hill over Üsküdar.", wiki: Atik_Valide_Mosque}
+- {id: semsi-pasha, name: Şemsi Pasha Mosque, osm: w237833983, turn: 315, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 12, depth: 12, height: 8, dome: 8.2, top: 14, halves: 0, minarets: [{at: [-7, 6], height: 22}]}, phases: [[1581, now, whole]], built: "1581",
+   text: "One of Sinan’s smallest mosques, right on the water of the Bosphorus.", wiki: Şemsi_Pasha_Mosque}
+- {id: yeni-valide, name: Yeni Valide Mosque, osm: r7321116, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 26, depth: 24, height: 14, dome: 13, top: 25, halves: 4, court: [28, 26], minarets: [{at: [-16, 12], height: 42, galleries: 2}, {at: [16, 12], height: 42, galleries: 2}]}, phases: [[1710, now, whole]], built: "1708 to 1710",
+   text: "A mosque of Ahmed III for his mother, near the landing of Üsküdar.", wiki: Yeni_Valide_Mosque}
+- {id: piyale-pasha, name: Piyale Pasha Mosque, osm: w498861900, turn: 312, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 6.5, roof: lead, domes: [{at: [-12, -4], diameter: 9, top: 20}, {at: [-4, 4], diameter: 9, top: 20}, {at: [4, 12], diameter: 9, top: 20}, {at: [-5, -11], diameter: 9, top: 20}, {at: [3, -3], diameter: 9, top: 20}, {at: [11, 5], diameter: 9, top: 20}], minarets: [{at: [-12, 14], height: 34}]}, phases: [[1573, now, whole]], built: "1565 to 1573",
+   text: "An admiral’s mosque with six equal domes, near the arsenal.", wiki: Piyale_Pasha_Mosque}
+- {id: kilic-ali, name: Kılıç Ali Pasha Mosque, osm: w165574748, turn: 311, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 27, depth: 33, height: 13, dome: 12.7, top: 25, halves: 2, minarets: [{at: [-15, 15], height: 38}]}, phases: [[1580, now, whole]], built: "1578 to 1580",
+   text: "Sinan built it for an admiral, like a small Hagia Sophia, on land won from the sea.", wiki: Kılıç_Ali_Pasha_Complex}
+- {id: molla-celebi, name: Molla Çelebi Mosque, osm: w498861881, turn: 319, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 19, depth: 16, height: 10, dome: 11.8, top: 20, halves: 4, minarets: [{at: [-11, 9], height: 32}]}, phases: [[1584, now, whole]], built: "between about 1570 and 1584",
+   text: "A mosque by Sinan on the shore at Fındıklı.", wiki: Molla_Çelebi_Mosque}
+- {id: nusretiye, name: Nusretiye Mosque, osm: w498861882, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 21, depth: 21, height: 17, dome: 15, top: 33, halves: 0, minarets: [{at: [-14, 13], height: 50, galleries: 2}, {at: [14, 13], height: 50, galleries: 2}]}, phases: [[1826, now, whole]], built: "1823 to 1826",
+   text: "Its name marks the victory of Mahmud II over his own janissaries in 1826.", wiki: Nusretiye_Mosque}
+- {id: dolmabahce-mosque, name: Dolmabahçe Mosque, osm: w498861874, turn: 327, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 25, depth: 25, height: 18, dome: 21, top: 33, halves: 0, colour: white, minarets: [{at: [-16, 16], height: 42}, {at: [16, 16], height: 42}]}, phases: [[1855, now, whole]], built: "1853 to 1855",
+   text: "Begun by the sultan’s mother Bezmiâlem, beside the new palace on the Bosphorus.", wiki: Dolmabahçe_Mosque}
+- {id: ortakoy, name: Ortaköy Mosque, osm: w498861735, turn: 321, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 17, depth: 17, height: 17, dome: 14, top: 29, halves: 0, colour: white, minarets: [{at: [-12, 11], height: 38}, {at: [12, 11], height: 38}]}, phases: [[1855, now, whole]], built: "about 1854 to 1856",
+   text: "A small mosque at the edge of the Bosphorus, now beside the first bridge.", wiki: Ortaköy_Mosque}
+- {id: pertevniyal, name: Pertevniyal Valide Sultan Mosque, osm: w316903988, turn: 316, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 15, depth: 15, height: 16, dome: 11, top: 27, halves: 0, colour: white, minarets: [{at: [-13, 10], height: 38}, {at: [13, 10], height: 38}]}, phases: [[1871, now, whole]], built: "1869 to 1871",
+   text: "A mosque in a mixture of styles, at the crossroads of Aksaray.", wiki: Pertevniyal_Valide_Sultan_Mosque}
+- {id: yildiz-mosque, name: Yıldız Hamidiye Mosque, osm: w437709811, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 15, depth: 22, height: 14, dome: 9, top: 26, halves: 0, colour: white, minarets: [{at: [-12, 9], height: 36}]}, phases: [[1886, now, whole]], built: "1884 to 1886",
+   text: "Abdul Hamid II came here every Friday from his palace. In 1905 a bomb meant for him went off outside.", wiki: Yıldız_Hamidiye_Mosque}
+- {id: sisli, name: Şişli Mosque, osm: w265741308, turn: 335, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 23, depth: 23, height: 13, dome: 13, top: 25, halves: 1, minarets: [{at: [-14, 12], height: 40, galleries: 2}]}, phases: [[1949, now, whole]], built: "1945 to 1949",
+   text: "The first new mosque of the city in the time of the Republic.", wiki: Şişli_Mosque}
+- {id: sakirin, name: Şakirin Mosque, at: [41.01298, 29.02436], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 31, depth: 31, height: 3, dome: 29, top: 20, halves: 0, court: [34, 28], minarets: [{at: [-19, 14], height: 35}, {at: [19, 14], height: 35}]}, phases: [[2009, now, whole]], built: "2009",
+   text: "A modern mosque under one shell, at the old cemetery of Karacaahmet.", wiki: Şakirin_Mosque}
+- {id: camlica-mosque, name: Çamlıca Mosque, osm: r7534888, turn: 332, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 92, depth: 82, height: 32, dome: 34, top: 72, halves: 4, court: [92, 86], minarets: [{at: [-52, 42], height: 107.1, galleries: 3}, {at: [52, 42], height: 107.1, galleries: 3}, {at: [-52, -38], height: 107.1, galleries: 3}, {at: [52, -38], height: 107.1, galleries: 3}, {at: [-49, 126], height: 90, galleries: 2}, {at: [49, 126], height: 90, galleries: 2}]},
+   phases: [[2019, now, whole]], built: "2013 to 2019", text: "The largest mosque in Turkey, on a hill on the Asian side.", wiki: Çamlıca_Mosque}
+- {id: taksim-mosque, name: Taksim Mosque, osm: w865322627, turn: 333, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 34, depth: 34, height: 15, dome: 27, top: 30, halves: 0, minarets: [{at: [-20, 18], height: 61}, {at: [20, 18], height: 61}]}, phases: [[2021, now, whole]], built: "2017 to 2021",
+   text: "A mosque on the square had been planned and argued over since 1952.", wiki: Taksim_Mosque}
+
+# Bazaars, baths and inns
+- {id: grand-bazaar, name: Grand Bazaar, osm: w303807317, turn: 264, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, storey: 9, roof: tiles, vaults: 10}, phases: [[1461, 1750, whole, {kind: block, width: 120, depth: 90, height: 10, style: brick, roof: hip}], [1750, now, whole]], built: "its core by 1461, under stone vaults after the fires of 1701 and 1750",
+   text: "Two old trading halls with more than sixty covered streets around them. It is one of the largest covered markets in the world.", wiki: "Grand_Bazaar,_Istanbul"}
+- {id: spice-bazaar, name: Spice Bazaar, osm: w24234971, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, storey: 6, roof: lead, vaults: 10}, phases: [[1665, now, whole]], built: "1660 to 1665",
+   text: "Its rents paid for the New Mosque. In Turkish it is the Egyptian Bazaar, after the taxes from Egypt that paid for it.", wiki: "Spice_Bazaar,_Istanbul"}
+- {id: valide-han, name: Büyük Valide Han, at: [41.0138, 28.96842], turn: 85, rank: 3, evidence: standing,
+   shape: {kind: court, width: 82, depth: 82, height: 12, porch: 7, ground: paving}, phases: [[1651, now, whole]], built: "1651",
+   text: "The largest inn for traders in the city, with rooms around three courts. The main one is drawn here.", wiki: Büyük_Valide_Han}
+- {id: hurrem-baths, name: Hürrem Sultan Baths, osm: w151790453, turn: 33, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, storey: 8, roof: lead, domes: [{at: [16, 25], diameter: 14, top: 18}, {at: [8, 12], diameter: 9, top: 13}, {at: [-8, -12], diameter: 9, top: 13}, {at: [-16, -25], diameter: 14, top: 18}]}, phases: [[1556, now, whole]], built: "1556",
+   text: "Sinan built these baths for men and women in mirrored halves, where the Baths of Zeuxippus had been.", wiki: Hagia_Sophia_Hurrem_Sultan_Bathhouse}
+- {id: ibrahim-pasha, name: Ibrahim Pasha Palace, osm: r8120955, turn: 125, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, storey: 5}, phases: [[1524, now, whole]], built: "by 1524",
+   text: "The palace of Suleiman’s grand vizier, from which he watched the games in the Hippodrome. Now the museum of Turkish and Islamic art.", wiki: Ibrahim_Pasha_Palace}
+
+# The last Ottoman century
+- {id: beyazit-tower, name: Beyazıt Tower, at: [41.01279, 28.9649], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 85, cap: cone, stone: white, galleries: 3, storey: 14}, phases: [[1828, now, whole]], built: "1828, with three floors added in 1849",
+   text: "A fire lookout in the yard of the ministry of war, now the university.", wiki: Beyazıt_Tower}
+- {id: university, name: Istanbul University, osm: w110016991, turn: 175, rank: 3, evidence: standing, earlier: [Ministry of War, 1923],
+   shape: {kind: outline, height: 19, wall: plaster, storey: 5}, phases: [[1866, now, whole]], built: "1866", text: "Built as the Ottoman ministry of war, on the ground of the Old Palace.", wiki: Istanbul_University}
+- {id: selimiye-barracks, name: Selimiye Barracks, at: [41.00806, 29.01583], turn: 235, rank: 2, evidence: standing,
+   shape: {kind: court, width: 200, depth: 267, height: 18, porch: 14, ground: paving}, phases: [[1800, 1807, whole], [1828, now, whole]], built: "1800 in wood, rebuilt in stone in 1828",
+   text: "In the Crimean War it was a British hospital, where Florence Nightingale worked. Towers were added to its corners in the 1840s.", wiki: Selimiye_Barracks}
+- {id: taksim-barracks, name: Taksim Barracks, at: [41.0382, 28.9869], turn: 260, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 190, depth: 150, height: 15, porch: 13, ground: grass}, phases: [[1806, 1940, whole]], built: "1806",
+   text: "Barracks for the artillery. From 1921 its yard was the first football stadium of Turkey. A park took its place.", wiki: Taksim_Military_Barracks}
+- {id: dolmabahce, name: Dolmabahçe Palace, osm: w263949162, turn: 148, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: marble, storey: 9, roof: lead}, phases: [[1856, now, whole]], built: "1843 to 1856",
+   text: "The sultans left Topkapı for this palace on the Bosphorus, 600 metres long. This is its hall for ceremonies, with a ceiling 36 metres high. Atatürk died here in 1938.", wiki: Dolmabahçe_Palace}
+- {id: dolmabahce-selamlik, name: State rooms of Dolmabahçe, osm: w175516451, turn: 158, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: marble, storey: 7.5}, phases: [[1856, now, whole]], built: "1843 to 1856", text: "The wing where the sultans and their ministers worked.", wiki: Dolmabahçe_Palace}
+- {id: dolmabahce-harem, name: Harem of Dolmabahçe, osm: w263949137, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: marble, storey: 7.5}, phases: [[1856, now, whole]], built: "1843 to 1856", text: "The sultan’s family lived in this wing.", wiki: Dolmabahçe_Palace}
+- {id: clock-tower, name: Dolmabahçe Clock Tower, at: [41.03766, 28.99636], turn: 150, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8.5, height: 27, steps: 3}, phases: [[1895, now, whole]], built: "1890 to 1895", text: "It stands between the palace gate and the mosque.", wiki: Dolmabahçe_Clock_Tower}
+- {id: ciragan, name: Çırağan Palace, osm: w498861861, turn: 157, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: marble, storey: 8}, phases: [[1867, 1910, whole], [1910, 1989, ruin], [1991, now, whole]], built: "1863 to 1867",
+   text: "It burned out in 1910, when it housed the parliament, and stood as a ruin for eighty years. Now it is a hotel.", wiki: Çırağan_Palace}
+- {id: beylerbeyi, name: Beylerbeyi Palace, osm: r16362131, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: marble, storey: 7}, phases: [[1865, now, whole]], built: "1861 to 1865", text: "A summer palace on the Asian shore, where foreign guests stayed.", wiki: Beylerbeyi_Palace}
+- {id: yildiz, name: Yıldız Palace, osm: w324022454, turn: 196, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: marble, storey: 6}, phases: [[1866, now, whole]], built: "from the 1860s, the main palace from 1880 to 1909",
+   text: "Abdul Hamid II ruled from this group of pavilions in a walled park. This is the Great Mabeyn.", wiki: Yıldız_Palace}
+- {id: kucuksu, name: Küçüksu Pavilion, osm: w230687140, turn: 297, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: marble, storey: 6}, phases: [[1857, now, whole]], built: "1857", text: "A small palace for rests on hunts and outings.", wiki: Küçüksu_Pavilion}
+- {id: kuleli, name: Kuleli Barracks, osm: r4465498, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 4.5, roof: tiles}, phases: [[1843, now, whole]], built: "1843, changed later", text: "Barracks and later a military school on the Bosphorus.", wiki: Kuleli_Military_High_School}
+- {id: archaeology, name: Archaeological Museum, osm: w319020883, turn: 299, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 7}, phases: [[1891, now, whole]], built: "1891, with wings in 1903 and 1907", text: "Built for the sarcophagi found at Sidon, among them the one named after Alexander.", wiki: Istanbul_Archaeology_Museums}
+- {id: public-debt, name: Istanbul High School, osm: w330527304, turn: 50, rank: 3, evidence: standing, earlier: [Ottoman Public Debt, 1933],
+   shape: {kind: outline, height: 24, wall: plaster, storey: 6, roof: tiles}, phases: [[1897, now, whole]], built: "by 1897", text: "Foreign lenders collected the empire’s taxes from here. A school since 1933.", wiki: Istanbul_High_School}
+- {id: sirkeci, name: Sirkeci Station, osm: w301653465, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, storey: 9, roof: tiles}, phases: [[1890, now, whole]], built: "1890", text: "The last stop of the Orient Express from Paris.", wiki: Sirkeci_railway_station}
+- {id: haydarpasa, name: Haydarpaşa Station, osm: w473151877, turn: 233, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 29, wall: plaster, storey: 6, roof: tiles}, phases: [[1909, now, whole]], built: "1906 to 1909", text: "Trains to Ankara and Baghdad left from here. It stands on 1,100 wooden piles in the sea. A fire took its roof in 2010.", wiki: Haydarpaşa_railway_station}
+- {id: pera-palace, name: Pera Palace Hotel, osm: w252672894, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: plaster, storey: 4.5}, phases: [[1895, now, whole]], built: "1892 to 1895", text: "The hotel for passengers of the Orient Express.", wiki: Pera_Palace_Hotel}
+- {id: anthony, name: Saint Anthony of Padua, osm: w112619334, turn: 289, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 46, height: 23, brick: true, facade: true, transept: 29}, phases: [[1912, now, whole]], built: "1906 to 1912", text: "The largest Catholic church of the city, on İstiklal Avenue.", wiki: "Church_of_Saint_Anthony_of_Padua,_Istanbul"}
+- {id: triada, name: Hagia Triada, osm: w206855035, turn: 279, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 34, height: 18, facade: true, towers: 2, dome: {along: -3, diameter: 12, top: 34}}, phases: [[1880, now, whole]], built: "1880", text: "The largest Greek Orthodox church of the city, at Taksim.", wiki: "Hagia_Triada_Church,_Istanbul"}
+- {id: patriarchate, name: Church of Saint George, osm: w526875901, turn: 318, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 32, height: 12}, phases: [[1601, now, whole]], built: "1601, the present church from the 1720s and later", text: "The church of the Patriarch of Constantinople, first among the Orthodox bishops.", wiki: "St._George's_Cathedral,_Istanbul"}
+- {id: phanar-college, name: Phanar College, osm: w330352317, turn: 52, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, storey: 5, domes: [{at: [0, 0], diameter: 11, top: 40}]}, phases: [[1883, now, whole]], built: "1881 to 1883", text: "The Great School of the Nation, red and high above the Golden Horn. It goes back to 1454.", wiki: Phanar_Greek_Orthodox_College}
+- {id: bulgarian, name: Bulgarian Iron Church, osm: w175519383, turn: 227, rank: 3, evidence: standing,
+   shape: {kind: church, width: 14, depth: 27, height: 14, transept: 17, tower: {x: 0, y: 12, side: 6, height: 40}}, phases: [[1898, now, whole]], built: "1898", text: "Saint Stephen’s was cast in iron in Vienna and put together here.", wiki: Bulgarian_St._Stephen_Church}
+- {id: galatasaray, name: Galatasaray High School, osm: r363925, turn: 130, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 5, roof: tiles}, phases: [[1908, now, whole]], built: "1908, the school from 1481", text: "The oldest school in Turkey. Its football team was founded by pupils in 1905.", wiki: Galatasaray_High_School}
+- {id: post-office, name: Grand Post Office, osm: w331666330, turn: 33, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 23, wall: plaster, storey: 6, roof: lead}, phases: [[1909, now, whole]], built: "1905 to 1909", text: "The largest post office in Turkey, by the architect Vedat Tek.", wiki: Grand_Post_Office}
+- {id: german-fountain, name: German Fountain, at: [41.00711, 28.97668], turn: 38, rank: 4, evidence: standing,
+   shape: {kind: tholos, diameter: 8, height: 9, columns: 8}, phases: [[1901, now, whole]], built: "1900 to 1901", text: "A gift of the German emperor Wilhelm II.", wiki: German_Fountain}
+
+# The Republic
+- {id: republic-monument, name: Republic Monument, at: [41.03694, 28.985], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 5, height: 11}, phases: [[1928, now, whole]], built: "1928", text: "It shows the founders of the Republic, on Taksim Square.", wiki: Republic_Monument}
+- {id: hilton, name: Istanbul Hilton, at: [41.0445, 28.9896], turn: 124, rank: 3, evidence: standing,
+   shape: {kind: block, width: 100, depth: 21, height: 36, style: flats}, phases: [[1955, now, whole]], built: "1952 to 1955", text: "The first large modern building of the city.", wiki: Hilton_Istanbul_Bosphorus}
+- {id: akm, name: Atatürk Cultural Center, osm: w1033333873, turn: 285, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass}, phases: [[1969, 2018, whole], [2021, now, whole]], built: "1969, rebuilt in 2021", text: "The city’s opera and concert house on Taksim Square.", wiki: Atatürk_Cultural_Center}
+- {id: bosphorus-bridge, name: Bosphorus Bridge, at: [41.04546, 29.0344], turn: 322, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 1074, side: 243, width: 33, deck: 64, height: 165, leaning: true}, phases: [[1973, now, whole]], built: "1970 to 1973", text: "The first bridge over the Bosphorus, from Europe to Asia. Since 2016 its official name is 15 July Martyrs Bridge.", wiki: Bosphorus_Bridge}
+- {id: fatih-bridge, name: Fatih Sultan Mehmet Bridge, at: [41.09131, 29.06117], turn: 78, rank: 2, evidence: standing, base: low,
+   shape: {kind: hanging, length: 1090, side: 210, width: 39, deck: 64, height: 169}, phases: [[1988, now, whole]], built: "1986 to 1988", text: "The second bridge, beside the castle of the sultan it is named after.", wiki: Fatih_Sultan_Mehmet_Bridge}
+- {id: besiktas-stadium, name: Beşiktaş Stadium, at: [41.03925, 28.99475], turn: 146, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 190, height: 32, field: [105, 68], roof: true}, phases: [[1947, 2013, whole, {kind: stadium, length: 200, width: 150, height: 18, field: [105, 68]}], [2016, now, whole]], built: "1947, rebuilt in 2016", text: "The stadium beside Dolmabahçe Palace had to stay low for its sake.", wiki: Beşiktaş_Stadium}
+- {id: fenerbahce-stadium, name: Şükrü Saracoğlu Stadium, at: [40.98763, 29.03695], turn: 155, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 162, height: 32, field: [105, 68], roof: true}, phases: [[1982, now, whole]], built: "a ground since 1908, rebuilt by 1982 and again by 2006", text: "The home of Fenerbahçe in Kadıköy.", wiki: Şükrü_Saracoğlu_Stadium}
+- {id: sapphire, name: Istanbul Sapphire, at: [41.08496, 29.00605], turn: 87, rank: 2, evidence: standing,
+   shape: {kind: block, width: 62, depth: 30, height: 238, style: glass}, phases: [[2011, now, whole]], built: "2006 to 2011", text: "It was the tallest building in Turkey when it opened.", wiki: Istanbul_Sapphire}
+- {id: is-kuleleri, name: İşbank Tower, at: [41.08277, 29.0119], turn: 148, rank: 4, evidence: standing,
+   shape: {kind: block, width: 48, depth: 48, height: 181, style: glass}, phases: [[2000, now, whole]], built: "2000", text: "The tallest building of the city until 2010.", wiki: İşbank_Tower_1}
+- {id: camlica-tower, name: Çamlıca Tower, osm: w722961117, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 28, height: 369, cap: none, stone: concrete, storey: 5}, phases: [[2021, now, whole]], built: "2016 to 2021", text: "One mast for all the radio and television stations, which took the place of many. Its top is 587 metres above the sea.", wiki: Çamlıca_Tower}

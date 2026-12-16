@@ -23,7 +23,7 @@ export interface Eye {
 
 const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-/** A place in the city's metres, on the plane that touches the Earth at its middle. atlas/derivations/rome/place.py has the same. */
+/** A place in the city's metres, on the plane that touches the Earth at its middle. atlas/derivations/city/place.py has the same. */
 export function toPlane(city: Pick<City, 'lat' | 'lon'>, lat: number, lon: number): [number, number] {
   const [phi, at, away] = [lat * RAD, city.lat * RAD, (lon - city.lon) * RAD];
   return [

@@ -1,7 +1,8 @@
-// The city's landmarks as solids, each made from the recipe in content/rome/landmarks.yaml. Sizes are those of the
+// The city's landmarks as solids, each made from the recipe in content/<city>/landmarks.yaml. Sizes are those of the
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Landmark, Line, Look, Phase, Shape } from './model';
 import { circle, dice, oval, rectangle, Solids } from './solids';
@@ -12,7 +13,7 @@ const MARBLE = S.marble;
 const roofed = (look: Look) => look !== 'ruin';
 
 /** Add everything a landmark was, each phase with its years. */
-export function addLandmark(out: Solids, landmark: Landmark): void {
+export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
   for (const phase of landmark.phases) {
     out.shown(phase.from, phase.to);
     const { at: [x, y, z], turn } = landmark;
@@ -21,7 +22,7 @@ export function addLandmark(out: Solids, landmark: Landmark): void {
   }
 }
 
-function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Landmark): void {
+function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
   switch (shape.kind) {
     case 'temple': return temple(out, shape, look);
     case 'tholos': return tholos(out, shape, look);
@@ -48,6 +49,17 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Landmark): v
     case 'basilica': return saintPeter(out, shape);
     case 'statue': return statue(out, shape);
     case 'steps': return steps(out, shape);
+    case 'mosque': return mosque(out, shape);
+    case 'sophia': return sophia(out, shape);
+    case 'crossed': return crossed(out, shape);
+    case 'forum': return forum(out, shape);
+    case 'spire': return spire(out, shape);
+    case 'fort': return fort(out, shape);
+    case 'basin': return basin(out, shape);
+    case 'hanging': return hanging(out, shape);
+    case 'gate':
+      pylons(out, shape);
+      return arch(out, { kind: 'arch', width: shape.width, depth: shape.depth, height: shape.height, openings: 3 });
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -658,7 +670,7 @@ function steps(out: Solids, { width, depth, height }: Of<'steps'>): void {
 }
 
 /** A building drawn from its outline today. */
-function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: rings }: Landmark): void {
+function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: rings }: Pick<Landmark, 'at' | 'outline'>): void {
   if (!rings) return;
   out.at({ x: at[0], y: at[1], z: at[2], turn: 0 });
   const face = {
@@ -691,6 +703,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       out.triangle([...a, height], [...(up ? b : c), height], [...(up ? c : b), height], roof);
     }
   }
+  if (shape.vaults && look !== 'ruin') for (const [outer] of rings) if (outer) domesOver(out, outer, height, shape.vaults);
+  for (const { at: [x, y], height: tall, galleries } of look === 'ruin' ? [] : shape.minarets ?? []) minaret(out, x, y, tall, galleries ?? 1);
   for (const { at: [x, y], diameter, top } of look === 'ruin' ? [] : shape.domes ?? []) domed(out, x, y, height, diameter, top, shape.roof === 'tiles' ? S.lead : undefined);
   for (const { at: [x, y], side, height: high } of look === 'ruin' ? [] : shape.towers ?? []) bellTower(out, x, y, side, high, shape.wall === 'brick' ? S.brick : S.travertine);
 }
@@ -699,8 +713,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
-  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : S.travertine;
-  const sides = line.kind === 'wall' ? { ...stone, material: MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : S.travertine;
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {
@@ -726,9 +740,11 @@ export function addLine(out: Solids, line: Line): void {
         const [x, y] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
         const turn = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
         const side = line.towerSide ?? 1;
-        out.at({ x: x + (nx / width) * 2 * side * 2, y: y + (ny / width) * 2 * side * 2, z: 0, turn });
-        out.box(0, 0, width + 3.6, 7.5, z[0]!, z[1]! + 4, stone);
-        for (const [cx, cy] of rectangle(0, 0, width + 2.6, 6.5)) out.box(cx, cy, 1, 1, z[1]! + 4, z[1]! + 5.2, stone);
+        const [deep, wide, rise] = line.tower ?? [width + 3.6, 7.5, 4];
+        const off = line.tower ? deep / 2 - width / 2 + 1 : 2;
+        out.at({ x: x + (nx / width) * 2 * side * off, y: y + (ny / width) * 2 * side * off, z: 0, turn });
+        out.box(0, 0, deep, wide, z[0]!, z[1]! + rise, stone);
+        for (const [cx, cy] of rectangle(0, 0, deep - 1, wide - 1)) out.box(cx, cy, 1, 1, z[1]! + rise, z[1]! + rise + 1.2, stone);
         out.at({ x: 0, y: 0, z: 0, turn: 0 });
       }
     }

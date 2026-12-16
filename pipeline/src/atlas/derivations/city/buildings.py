@@ -2,7 +2,7 @@
 
 A tile is a gzip file of 16-bit numbers, little-endian:
 
-- header: version, buildings, trees, 0
+- header: version, buildings, trees, and how many times 32,768 buildings there are besides
 - per building: kind + 256 * roof, points of its outline, number of its courts, seed, foot, ground, eaves (height over
   the ground), rise of the roof, inset of the roof, from, to; then for each court its number of points; then x and y of
   every point, the outline anticlockwise and the courts clockwise
@@ -22,13 +22,13 @@ from pathlib import Path
 import numpy as np
 import shapely
 
-from atlas.derivations.rome.place import HALF
+from atlas.derivations.city.place import HALF
 
 VERSION = 1
 TILE = 1625.0
 # What a building looks like. web/src/city/tiles.ts has the same numbers.
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
-         "hall", "church", "ruin", "farm", "glass")
+         "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court.
 FLAT, HIP, RING = 0, 1, 2
@@ -121,7 +121,7 @@ def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) ->
     for tile in sorted(grouped.keys() | planted.keys()):
         x0, y0 = middle(tile)
         group = sorted(grouped.get(tile, []), key=lambda b: b.start)
-        numbers: list[int] = [VERSION, len(group), 0, 0]
+        numbers: list[int] = [VERSION, len(group) % 32_768, 0, len(group) // 32_768]
         low, high = np.inf, -np.inf
         for b in group:
             rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]

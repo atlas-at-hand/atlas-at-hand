@@ -150,3 +150,25 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `LAKE_CTRL` marks only some of the natural lakes with a dam. Nearly every reservoir with a dam of 10 metres or lower is one too, and so are the names in `reservoirs.NATURAL`.
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
+
+### openstreetmap-centro-2026 and openstreetmap-turkey-2026
+
+- Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
+- The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
+- The sea lies to the right of a coastline's direction. Many `start_date` values are centuries such as "C16" (`atlas.derivations.city.today.started`).
+
+### istat-census-2011-lazio and tinitaly-1.1
+
+- The census counts residential buildings per period and section, not per house. The first period has no start.
+- TINITALY is bare ground in tiles that overlap by 50 m, named after their north-west corner.
+
+### copernicus-dem-glo-30
+
+- It is a model of the surface, with roofs and treetops. `atlas.derivations.constantinople.terrain` estimates the bare ground from it.
+- Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
+- Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
+
+### ghs-built-s-r2023a
+
+- Square metres of buildings per cell of 100 m, in Mollweide (ESRI:54009), with 65535 for no data. The tiles are zip files that GDAL reads in place.
+- Epochs before 2018 come from coarser satellites, so the year of a single cell is an estimate.

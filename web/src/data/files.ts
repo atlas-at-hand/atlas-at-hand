@@ -23,16 +23,21 @@ export function loadFile<T>(url: string): Promise<T> {
   return file.loading as Promise<T>;
 }
 
-/** A file's content, at once if it has loaded before. Null while it loads, and without a URL. */
-export function useFile<T>(url: string | null, onError: (error: unknown) => void): T | null {
+/** The content of some files, at once where they have loaded before. Null for one that loads, and for one without a URL. */
+export function useFiles<T>(urls: readonly (string | null)[], onError: (error: unknown) => void): (T | null)[] {
   const [, redraw] = useReducer((count: number) => count + 1, 0);
+  const key = urls.join('\n');
   useEffect(() => {
-    if (url === null || files.get(url)?.value !== undefined) return;
     let current = true;
-    loadFile<T>(url).then(() => current && redraw(), (error) => current && onError(error));
+    for (const url of key.split('\n')) {
+      if (url === '' || files.get(url)?.value !== undefined) continue;
+      loadFile<T>(url).then(() => current && redraw(), (error) => current && onError(error));
+    }
     return () => {
       current = false;
     };
-  }, [url, onError]);
-  return url === null ? null : ((files.get(url)?.value as T | undefined) ?? null);
+  }, [key, onError]);
+  return urls.map((url) => (url === null ? null : ((files.get(url)?.value as T | undefined) ?? null)));
 }
+
+export const useFile = <T>(url: string | null, onError: (error: unknown) => void): T | null => useFiles<T>([url], onError)[0]!;

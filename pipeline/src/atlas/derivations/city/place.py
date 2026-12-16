@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -13,19 +16,52 @@ from atlas.chronology import parse_year
 from atlas.derivations.common import EARTH_MEAN_RADIUS_M as RADIUS
 from atlas.paths import REPO
 
-CONTENT = REPO / "content" / "rome"
-# The middle of the city's plane, in the Forum. web/src/city/cities.ts has the same.
-LAT, LON = 41.8925, 12.4853
+
+@dataclass(frozen=True)
+class City:
+    """A city and the middle of its plane. web/src/city/cities.ts has the same places."""
+
+    id: str
+    lat: float
+    lon: float
+
+    @property
+    def content(self) -> Path:
+        return REPO / "content" / self.id
+
+
+# The Forum, and the middle of the old city between Hagia Sophia and the land walls.
+ROME = City("rome", 41.8925, 12.4853)
+CONSTANTINOPLE = City("constantinople", 41.0130, 28.9550)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.
 NOW = 9_999
 
+_visited: list[City] = []
+
+
+@contextmanager
+def visit(city: City) -> Iterator[City]:
+    """Everything in this package speaks of one city at a time: the one being visited."""
+    _visited.append(city)
+    try:
+        yield city
+    finally:
+        _visited.pop()
+
+
+def here() -> City:
+    if not _visited:
+        raise RuntimeError("no city: use `with place.visit(...)`")
+    return _visited[-1]
+
 
 def to_plane(lon, lat) -> tuple[np.ndarray, np.ndarray]:
     """Metres on the plane that touches the Earth at the city's middle, as the map's globe sees them."""
-    phi, at = np.radians(lat), np.radians(LAT)
-    away = np.radians(np.subtract(lon, LON))
+    phi, at = np.radians(lat), np.radians(here().lat)
+    away = np.radians(np.subtract(lon, here().lon))
     return (RADIUS * np.cos(phi) * np.sin(away),
             RADIUS * (np.sin(phi) * np.cos(at) - np.cos(phi) * np.sin(at) * np.cos(away)))
 
@@ -33,8 +69,8 @@ def to_plane(lon, lat) -> tuple[np.ndarray, np.ndarray]:
 def to_globe(x, y) -> tuple[np.ndarray, np.ndarray]:
     """Longitude and latitude of a place on the plane."""
     x, y = np.asarray(x, float) / RADIUS, np.asarray(y, float) / RADIUS
-    up, at = np.sqrt(1 - x * x - y * y), np.radians(LAT)
-    return (LON + np.degrees(np.arctan2(x, up * np.cos(at) - y * np.sin(at))),
+    up, at = np.sqrt(1 - x * x - y * y), np.radians(here().lat)
+    return (here().lon + np.degrees(np.arctan2(x, up * np.cos(at) - y * np.sin(at))),
             np.degrees(np.arcsin(y * np.cos(at) + up * np.sin(at))))
 
 
@@ -70,8 +106,8 @@ def year(value: int | str) -> int:
     return NOW if value == "now" else parse_year(value)
 
 
-def content(name: str, folder: Path = CONTENT):
-    return yaml.safe_load((folder / f"{name}.yaml").read_text())
+def content(name: str):
+    return yaml.safe_load((here().content / f"{name}.yaml").read_text())
 
 
 def polygons(shape: BaseGeometry) -> list[shapely.Polygon]:

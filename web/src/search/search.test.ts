@@ -35,7 +35,7 @@ it('takes capitals of one name for one place only where they lie close', () => {
   expect(placesOf(file).map(({ at, polities }) => [at, polities])).toEqual([[[-79.38, 43.65], [2]], [[-1.08, 53.96], [0, 1]]]);
 });
 
-const entries = entriesOf({ ...index, states: read<StateTime[]>('states.json'), places, wars, steps, city: null }, (code) => ({ se: 'Sweden', no: 'Norway', va: 'Côte d’Azur' })[code]!);
+const entries = entriesOf({ ...index, states: read<StateTime[]>('states.json'), places, wars, steps, cities: [] }, (code) => ({ se: 'Sweden', no: 'Norway', va: 'Côte d’Azur' })[code]!);
 const names = (query: string) => find(entries, query).flatMap((group) => group.entries.map(({ name }) => name));
 
 it('finds names by the start of their words, in any order and without accents', () => {

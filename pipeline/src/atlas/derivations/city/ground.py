@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import rasterio
 import shapely
 from affine import Affine
 from PIL import Image
@@ -15,8 +15,7 @@ from rasterio.warp import transform
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from atlas.derivations.rome.place import HALF, INNER, to_globe
-from atlas.importers import tinitaly
+from atlas.derivations.city.place import HALF, INNER, to_globe
 
 # Cells across the whole ground (20 m) and the finer middle (6.3 m, from a 10 m source), and of the covers (13 m).
 CELLS, INNER_CELLS, COVER_CELLS = 1300, 1024, 2048
@@ -64,34 +63,42 @@ def centres(half: float, cells: int) -> tuple[np.ndarray, np.ndarray]:
     return np.meshgrid(x, -x)
 
 
-def heights(paths: dict[str, Path]) -> Ground:
-    """TINITALY's heights at the cell centres of both grids."""
-    grids = []
-    for half, cells in ((HALF, CELLS), (INNER, INNER_CELLS)):
-        x, y = centres(half, cells)
-        lon, lat = to_globe(x, y)
-        east, north = (np.array(v).reshape(x.shape) for v in transform("EPSG:4326", tinitaly.CRS, lon.ravel(), lat.ravel()))
-        out = np.full(x.shape, np.nan)
-        for name, path in paths.items():
-            with rasterio.open(tinitaly.tile(path, name)) as source:
-                # Averaging first keeps the coarser grid from picking single cells.
-                size = max(1, round(2 * half / cells / 10))
-                data = source.read(1).astype(float)
-                known = data != source.nodata
-                if size > 1:
-                    # The sea has no heights, and one gap would spread along the whole row of a running mean.
-                    data = ndimage.uniform_filter(np.where(known, data, 0), size, mode="nearest")
-                    share = ndimage.uniform_filter(known.astype(float), size, mode="nearest")
-                    data, known = data / np.maximum(share, 1e-6), share > 0.5
-                data[~known] = np.nan
-                to_cell = ~source.transform
-                column = to_cell.a * east + to_cell.b * north + to_cell.c
-                row = to_cell.d * east + to_cell.e * north + to_cell.f
-                values = ndimage.map_coordinates(data, [row - 0.5, column - 0.5], order=1, cval=np.nan)
-            out = np.where(np.isnan(out), values, out)
-        if np.isnan(out).any():
-            raise ValueError("TINITALY's tiles do not cover the city")
-        grids.append(out)
+@dataclass
+class Raster:
+    """Heights of a source as it gives them, north-up, with NaN where it has none."""
+
+    heights: np.ndarray
+    transform: Affine
+    crs: str
+    # Metres per cell.
+    step: float
+
+
+def heights(rasters: Iterable[Raster]) -> Ground:
+    """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts."""
+    sizes = ((HALF, CELLS), (INNER, INNER_CELLS))
+    grids = [np.full((cells, cells), np.nan) for _, cells in sizes]
+    for raster in rasters:
+        for i, (half, cells) in enumerate(sizes):
+            x, y = centres(half, cells)
+            lon, lat = to_globe(x, y)
+            east, north = (np.array(v).reshape(x.shape) for v in transform("EPSG:4326", raster.crs, lon.ravel(), lat.ravel()))
+            data = raster.heights
+            # Averaging first keeps the coarser grid from picking single cells.
+            size = max(1, round(2 * half / cells / raster.step))
+            if size > 1:
+                # The sea has no heights, and one gap would spread along the whole row of a running mean.
+                known = ~np.isnan(data)
+                data = ndimage.uniform_filter(np.where(known, data, 0), size, mode="nearest")
+                share = ndimage.uniform_filter(known.astype(float), size, mode="nearest")
+                data = np.where(share > 0.5, data / np.maximum(share, 1e-6), np.nan)
+            to_cell = ~raster.transform
+            column = to_cell.a * east + to_cell.b * north + to_cell.c
+            row = to_cell.d * east + to_cell.e * north + to_cell.f
+            values = ndimage.map_coordinates(data, [row - 0.5, column - 0.5], order=1, cval=np.nan)
+            grids[i] = np.where(np.isnan(grids[i]), values, grids[i])
+    if any(np.isnan(grid).any() for grid in grids):
+        raise ValueError("the source's tiles do not cover the city")
     return Ground(*grids)
 
 
@@ -134,25 +141,37 @@ def mask(shapes: list, cells: int = COVER_CELLS, touched: bool = False) -> np.nd
     return rasterize(shapes, (cells, cells), transform=Affine(step, 0, -HALF, 0, -step, HALF), all_touched=touched).astype(bool)
 
 
-def write_land(path: Path, river: list, green: list, fields: list) -> None:
-    """Red: distance into the river in half metres, 128 at its bank. Green: parks and woods. Blue: fields."""
+def into(water: shapely.Geometry) -> np.ndarray:
+    """The distance into the water in half metres as a byte per cell, 128 at its bank."""
     cells, fine = COVER_CELLS, 2
-    # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
-    water = mask([shapely.union_all(river).buffer(3).buffer(-3)], cells * fine)
+    water = mask([water], cells * fine)
     step = 2 * HALF / (cells * fine)
     depth = (ndimage.distance_transform_edt(water) - ndimage.distance_transform_edt(~water)) * step
     depth -= np.sign(depth) * step / 2
     depth = depth.reshape(cells, fine, cells, fine).mean(axis=(1, 3))
-    red = np.clip(np.rint(depth * 2 + 128), 0, 255)
+    return np.clip(np.rint(depth * 2 + 128), 0, 255)
+
+
+def write_land(path: Path, river: list, green: list, fields: list) -> None:
+    """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields."""
+    # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
+    red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
     _save(path, np.dstack([red, *(np.rint(s) for s in soft)]).astype(np.uint8))
 
 
-def write_cover(path: Path, buildings: list, squares: list[tuple]) -> None:
+def write_shores(path: Path, waters: list) -> None:
+    """The water of up to three other ages, one in each colour, as in write_land's red."""
+    layers = [into(water) for water in waters]
+    layers += [np.zeros_like(layers[0])] * (3 - len(layers))
+    _save(path, np.dstack(layers).astype(np.uint8))
+
+
+def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900) -> None:
     """From when the ground around a cell was built on, until when, and from when again: red, green, blue as codes of years.
 
-    The first pair is the ancient city's, and the last the one that grew after it and still stands. `squares` are paved
-    too, each an area with its years.
+    The first pair is the ancient city's, and the last the one that grew after it and still stands, which is what began
+    in the year `later` or after it. `squares` are paved too, each an area with its years.
     """
     step = 2 * HALF / COVER_CELLS
     grids = {"old": np.full((COVER_CELLS, COVER_CELLS), np.inf), "end": np.full((COVER_CELLS, COVER_CELLS), -np.inf),
@@ -161,9 +180,11 @@ def write_cover(path: Path, buildings: list, squares: list[tuple]) -> None:
     middles = np.array([b.shape.centroid.coords[0] for b in buildings])
     # A farm or a tomb by the road stands in the grass, and paved ground needs neighbours of the same age.
     starts, ends = np.array([b.start for b in buildings]), np.array([b.end for b in buildings])
-    old_age = starts < 900
+    old_age = starts < later
     crowded = np.zeros((len(buildings), 2))
     for age in (old_age, ~old_age):
+        if not age.any():
+            continue
         tree = cKDTree(middles[age])
         away, near = tree.query(middles[age], k=min(CROWD * 4, int(age.sum())))
         first = np.where(away <= 45, starts[age][near], np.inf)
@@ -174,8 +195,7 @@ def write_cover(path: Path, buildings: list, squares: list[tuple]) -> None:
         if not np.isfinite(first) or not (0 <= column < COVER_CELLS and 0 <= row < COVER_CELLS):
             continue
         start, end = max(b.start, first), min(b.end, last)
-        # What came after the year 900 belongs to the city that stands.
-        if b.start < 900:
+        if b.start < later:
             if b.kind != "ruin":
                 grids["old"][row, column] = min(grids["old"][row, column], start)
                 grids["end"][row, column] = max(grids["end"][row, column], end)
@@ -191,7 +211,7 @@ def write_cover(path: Path, buildings: list, squares: list[tuple]) -> None:
     end = -_closed(-end, 7)
     for shape, start, finish in squares:
         inside = mask([shape])
-        if start < 900:
+        if start < later:
             old[inside] = np.minimum(old[inside], start)
             end[inside] = np.maximum(end[inside], finish)
         else:

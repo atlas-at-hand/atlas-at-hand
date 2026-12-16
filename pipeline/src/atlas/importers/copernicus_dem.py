@@ -1,0 +1,15 @@
+"""Heights around Istanbul, every second of arc (Copernicus DEM GLO-30).
+
+It is a model of the surface, with roofs and treetops. Quirks are in the source-import skill.
+"""
+
+from __future__ import annotations
+
+from atlas.fetch import Download
+
+SOURCE_ID = "copernicus-dem-glo-30"
+# Tiles of one degree, named after their south-west corner.
+TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029")
+_NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
+DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
+CRS = "EPSG:4326"

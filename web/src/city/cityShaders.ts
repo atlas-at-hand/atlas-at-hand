@@ -95,16 +95,28 @@ vec3 lighted(vec3 colour, vec3 normal, vec3 at) {
 vec3 hazed(vec3 colour, float away) { return mix(colour, hazeColour, 1.0 - exp(-away * haze)); }
 `;
 
+/** Metres into the water, negative on land. Half way up its channel lies the shore. */
+const SHORE = `
+// Today's shore or an earlier one, and which channel of the picture has it.
+uniform sampler2D shore;
+uniform vec3 shorePart;
+// 1 where the water is the sea, 0 where it is a river.
+uniform float sea;
+float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
+`;
+
 /** One corner of a patch of ground: a grid from 0 to 1, with a skirt that hides the joints between patches. */
 export const GROUND_VERTEX = `${HEADER}${SEEN}${GROUND}
 layout(location = 0) in vec3 corner;
 // The patch's south-west corner and its side.
 layout(location = 1) in vec3 patchAt;
-out vec3 at;
+${SHORE}out vec3 at;
 out vec3 from;
 void main() {
   vec2 spot = patchAt.xy + corner.xy * patchAt.z;
   at = vec3(spot, groundAt(spot));
+  // Land that was won from the sea lies at the sea's height while it is water.
+  if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
   from = placed(at - vec3(0.0, 0.0, corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
 }`;
@@ -112,16 +124,27 @@ void main() {
 export const GROUND_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
 in vec3 at;
 in vec3 from;
-uniform float year;
-// Since when the ground is built on, until when, and since when again, as codes of years.
+${SHORE}// Since when the ground is built on, until when, and since when again, as codes of years.
 uniform sampler2D cover;
-// How far into the river (red, half way at its bank), and today's parks and woods (green) and fields (blue).
+// Today's parks and woods (green) and fields (blue).
 uniform sampler2D land;
 uniform vec2 yearCode;
 // The lake in Nero's garden: its middle and its half sides. Nothing on other dates.
 uniform vec4 lake;
 // The park around it, where nothing is paved.
 uniform vec4 park;
+// How the city's land looked in the year, from ages.ts.
+uniform float tilled;
+uniform float wildness;
+uniform float modern;
+uniform float marsh;
+uniform float stoned;
+uniform float asphalted;
+uniform float quays;
+uniform float fresh;
+uniform float thin;
+uniform float green;
+uniform vec4 keeps;
 // How much of the country beside the city shows: from high up the atlas's own landscape takes over.
 uniform float country;
 // Where houses are too far away to be drawn, their roofs colour the ground.
@@ -159,9 +182,10 @@ void main() {
   // Patterns smaller than a pixel would flicker, so they fade into their mean.
   float fine = 1.0 - smoothstep(0.4, 2.5, pixel), middle = 1.0 - smoothstep(3.0, 20.0, pixel);
 
-  // Dry grass, earth and scrub, as around Rome in summer.
+  // Dry grass, earth and scrub, as in a Mediterranean summer, greener where it rains more.
   float patches = clouds(at.xy / 190.0), blades = mix(0.5, noise(at.xy / 1.7), fine), tufts = mix(0.5, clouds(at.xy / 14.0), middle);
   vec3 grass = mix(vec3(0.51, 0.49, 0.31), vec3(0.38, 0.42, 0.25), smoothstep(0.35, 0.65, patches));
+  grass = mix(grass, mix(vec3(0.42, 0.47, 0.26), vec3(0.29, 0.38, 0.19), smoothstep(0.35, 0.65, patches)), green);
   grass *= 0.86 + 0.16 * blades + 0.14 * tufts;
   // Fields and vineyards, each with its own colour and rows.
   vec2 turned = mat2(0.94, 0.34, -0.34, 0.94) * at.xy + 260.0 * vec2(noise(at.xy / 610.0), noise(at.yx / 540.0 + 3.0));
@@ -172,30 +196,30 @@ void main() {
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
-  float tilled = smoothstep(-600.0, -300.0, year) * (1.0 - 0.55 * smoothstep(450.0, 700.0, year) * (1.0 - smoothstep(1450.0, 1750.0, year)));
-  float modern = smoothstep(1900.0, 1990.0, year);
   float flat_ = smoothstep(0.93, 0.99, normal.z);
   vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0)), ground.b, modern));
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
-  float wooded = mix(smoothstep(0.50, 0.60, patches) * (1.0 - smoothstep(-500.0, -100.0, year) * 0.8) , ground.g, modern);
+  float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
   // The low ground by the river was marsh until it was drained.
-  float marsh = (1.0 - smoothstep(-640.0, -520.0, year)) * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
+  float low = marsh * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
   vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
-  soil = mix(soil, wet, marsh * 0.9);
+  soil = mix(soil, wet, low * 0.9);
 
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);
   if (park.z > 0.0) town *= smoothstep(0.92, 1.04, length((at.xy - park.xy) / park.zw));
+  // Where fewer people lived, grass and gardens grew between the houses.
+  town *= mix(1.0, smoothstep(0.42, 0.58, clouds(at.xy / 70.0 + 11.0)), thin);
   vec3 earth = mix(vec3(0.62, 0.53, 0.39), vec3(0.54, 0.46, 0.34), tufts);
   vec3 stone = mix(vec3(0.57, 0.53, 0.46), vec3(0.50, 0.47, 0.42), tufts) * (0.94 + 0.1 * blades);
   vec3 asphalt = mix(vec3(0.46, 0.46, 0.46), vec3(0.52, 0.51, 0.49), tufts);
-  vec3 paved = mix(earth, stone, smoothstep(-350.0, -100.0, year) * (1.0 - 0.6 * smoothstep(500.0, 700.0, year) * (1.0 - smoothstep(1400.0, 1600.0, year))));
-  paved = mix(paved, asphalt, smoothstep(1900.0, 1950.0, year) * smoothstep(900.0, 2200.0, length(at.xy + vec2(700.0, -400.0))));
+  vec3 paved = mix(earth, stone, stoned);
+  paved = mix(paved, asphalt, asphalted * smoothstep(keeps.z, keeps.w, length(at.xy - keeps.xy)));
   // Gardens inside the blocks of today.
   paved = mix(paved, grass * 0.9, modern * 0.75 * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
-  vec3 tiles = mix(vec3(0.62, 0.46, 0.36), vec3(0.69, 0.58, 0.44), max(modern, 1.0 - smoothstep(-400.0, -100.0, year)));
+  vec3 tiles = mix(vec3(0.62, 0.46, 0.36), vec3(0.64, 0.53, 0.43), fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
   float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);
   vec3 surface = mix(soil, paved, streets);
@@ -203,14 +227,15 @@ void main() {
   vec3 result = lighted(surface, normal, at);
   // The river, green-brown and darker in the middle, with sand at its banks until the embankments.
   float water = 0.0;
-  float depth = (ground.r - 0.5019608) * 255.0 * 0.5;
+  float depth = shoreAt(at.xy);
   bool held = lake.z > 0.0 && length((at.xy - lake.xy) / lake.zw) < 1.0;
   if (held) depth = 24.0;
-  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - smoothstep(1880.0, 1900.0, year) * step(length(at.xy), 4500.0));
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0));
   result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
-    vec3 deep = mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth));
+    vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
+      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;
@@ -220,7 +245,16 @@ void main() {
     result = mix(result, flow, water);
   }
   // The last kilometres blend into the atlas's landscape.
-  float shown = mix(country, 1.0, max(streets, water));
+  // Not on low ground by the sea or near it: the landscape's coast is coarser, and has water where land was won since.
+  float coast = 0.0;
+  if (sea > 0.0 && country < 1.0) {
+    for (int i = 0; i < 24; i++) {
+      float turn = float(i) * 0.7854 + float(i / 8) * 0.26;
+      coast += smoothstep(-60.0, 0.0, shoreAt(at.xy + float(i / 8 + 1) * 220.0 * vec2(cos(turn), sin(turn))));
+    }
+    coast = max(min(coast / 4.0, 1.0), 1.0 - smoothstep(4.0, 9.0, at.z));
+  }
+  float shown = mix(country, 1.0, max(max(streets, water), coast));
   colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, country), 0.98, edge)) * shown);
   colour.rgb *= colour.a;
 }`;
@@ -442,6 +476,17 @@ void main() {
     float frame = max(step(cell.x, 0.07), step(cell.y, 0.07)) * (1.0 - smoothstep(0.1, 0.5, pixel));
     surface = mix(surface, vec3(0.8), frame * 0.5);
     shine = 0.35;
+  } else if (made.x == ${MATERIAL.bands}) {
+    float course = fract(pattern.y / 2.7);
+    float brick = smoothstep(0.66, 0.70, course) * (1.0 - smoothstep(0.96, 1.0, course));
+    float near = 1.0 - smoothstep(0.5, 2.0, pixel);
+    surface = mix(surface, vec3(0.66, 0.42, 0.31), mix(0.3, brick, near) * 0.85);
+    surface *= 0.86 + 0.24 * mix(0.5, noise(vec2(pattern.x / 0.9, pattern.y / 0.6)), 1.0 - smoothstep(0.2, 0.8, pixel));
+    if (made.y > 0) {
+      vec2 cell = fract(pattern / unit);
+      float soft = clamp(pixel / unit.x, 0.02, 0.4);
+      dark = mix(0.12, opening(cell - vec2(0.0, 0.28), 0.34, 0.34, true, soft) * step(0.28, cell.y) * step(0.0, pattern.y), 1.0 - smoothstep(0.15, 0.5, pixel / unit.x)) * 0.7;
+    }
   } else if (made.x == ${MATERIAL.seats}) {
     float row = smoothstep(0.25, 0.45, abs(fract(at.z / 0.9) - 0.5));
     surface *= 0.82 + 0.22 * mix(0.5, row, 1.0 - smoothstep(0.3, 1.2, pixel)) + 0.10 * (noise(at.xy / 4.0) - 0.5) - 0.10 * smoothstep(0.72, 0.78, fract(at.z / 11.0));

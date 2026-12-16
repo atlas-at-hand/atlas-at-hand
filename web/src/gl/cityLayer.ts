@@ -3,6 +3,7 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
+import { GROUNDS } from '../city/ages';
 import { CityClient } from '../city/client';
 import {
   AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
@@ -42,7 +43,7 @@ const SUN: Vector = (() => {
 })();
 const HAZE = [0.80, 0.86, 0.91] as const;
 const PATCH_CELLS = 32;
-/** The years of the ground's cover, as atlas/derivations/rome/ground.py writes them: for the ancient city, and for the later one. */
+/** The years of the ground's cover, as atlas/derivations/city/ground.py writes them: for the ancient city, and for the later one. */
 const yearCodes = (year: number) => [(year + 1010) / 10, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
 
 const PROGRAMS = {
@@ -83,12 +84,15 @@ interface Tile {
 interface Made {
   index: CityIndex;
   textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture>;
+  /** The picture of each of the index's earlier shores. */
+  shores: WebGLTexture[];
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
   solids: WebGLVertexArrayObject;
   runs: Run[];
   ways: WebGLVertexArrayObject;
   wayCorners: number;
+  buffers: WebGLBuffer[];
 }
 
 interface Heights {
@@ -131,7 +135,7 @@ export class CityLayer {
   /** True while the picture shown has fewer pixels than the canvas. */
   private coarse = false;
   private rest = 0;
-  private readonly patch: { array: WebGLVertexArrayObject; instances: WebGLBuffer; corners: number };
+  private readonly patch: { array: WebGLVertexArrayObject; instances: WebGLBuffer; buffers: WebGLBuffer[]; corners: number };
   private readonly crown: { shape: WebGLBuffer; corners: number };
   private readonly shadow: { texture: WebGLTexture; framebuffer: WebGLFramebuffer };
   private shade: { key: string; matrix: Float32Array; cell: number } | null = null;
@@ -140,6 +144,7 @@ export class CityLayer {
   /** The landmark to light up. */
   private lit: string | null = null;
   private started = false;
+  private gone = false;
   private readonly small = matchMedia('(pointer: coarse)').matches;
 
   static async create(device: Device, city: City, url: string, files: (path: string) => string, changed: () => void, failed: (error: unknown) => void): Promise<CityLayer> {
@@ -162,9 +167,24 @@ export class CityLayer {
     this.shadow = this.makeShadow();
   }
 
+  /** Stop, and give back what it holds on the GPU. */
   destroy(): void {
     window.clearTimeout(this.rest);
     this.client.stop();
+    this.gone = true;
+    const { gl } = this.device;
+    for (const tile of [...this.tiles.values()]) this.dropTile(tile);
+    for (const target of this.targets.values()) this.dropTarget(target);
+    this.targets.clear();
+    for (const texture of [...Object.values(this.made?.textures ?? {}), ...(this.made?.shores ?? [])]) gl.deleteTexture(texture);
+    for (const buffer of this.made?.buffers ?? []) gl.deleteBuffer(buffer);
+    for (const array of this.made ? [this.made.solids, this.made.ways] : []) gl.deleteVertexArray(array);
+    this.made = null;
+    gl.deleteTexture(this.shadow.texture);
+    gl.deleteFramebuffer(this.shadow.framebuffer);
+    for (const buffer of [...this.patch.buffers, this.crown.shape]) gl.deleteBuffer(buffer);
+    gl.deleteVertexArray(this.patch.array);
+    for (const { program } of Object.values(this.programs)) gl.deleteProgram(program);
   }
 
   show(year: number, lit: string | null): void {
@@ -335,16 +355,17 @@ export class CityLayer {
     try {
       const shapes = await this.client.index(this.indexUrl);
       const { index } = shapes;
-      const [ground, inner, cover, land] = await Promise.all([index.ground, index.inner_ground, index.cover, index.land].map((path) => loadImage(this.files(path))));
-      if (this.device.gl.isContextLost()) return;
-      this.made = this.upload(shapes, ground!, inner!, cover!, land!);
+      const before = [...new Set((index.shores ?? []).map(({ path }) => path))];
+      const [ground, inner, cover, land, ...earlier] = await Promise.all([index.ground, index.inner_ground, index.cover, index.land, ...before].map((path) => loadImage(this.files(path))));
+      if (this.gone || this.device.gl.isContextLost()) return;
+      this.made = this.upload(shapes, ground!, inner!, cover!, land!, new Map(before.map((path, i) => [path, earlier[i]!])));
     } catch (error) {
-      this.failed(error);
+      if (!this.gone) this.failed(error);
     }
     this.changed();
   }
 
-  private upload({ index, solids, runs, ways }: CityShapes, ground: ImageBitmap, inner: ImageBitmap, cover: ImageBitmap, land: ImageBitmap): Made {
+  private upload({ index, solids, runs, ways }: CityShapes, ground: ImageBitmap, inner: ImageBitmap, cover: ImageBitmap, land: ImageBitmap, earlier: ReadonlyMap<string, ImageBitmap>): Made {
     const { gl } = this.device;
     const heights = { all: decode(ground, index), inner: decode(inner, index) };
     const texture = (make: () => void, filter: number) => {
@@ -358,16 +379,23 @@ export class CityLayer {
     const numbers = ({ cells, metres }: Heights) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cells, cells, 0, gl.RED, gl.FLOAT, metres), gl.LINEAR);
     const picture = (image: ImageBitmap, filter: number) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image), filter);
     const textures = { ground: numbers(heights.all), innerGround: numbers(heights.inner), cover: picture(cover, gl.NEAREST), land: picture(land, gl.LINEAR) };
-    for (const image of [ground, inner, cover, land]) image.close();
+    const pictures = new Map([...earlier].map(([path, image]) => [path, picture(image, gl.LINEAR)]));
+    const shores = (index.shores ?? []).map(({ path }) => pictures.get(path)!);
+    for (const image of [ground, inner, cover, land, ...earlier.values()]) image.close();
 
+    const buffers: WebGLBuffer[] = [];
+    const buffer = () => {
+      buffers.push(gl.createBuffer());
+      return buffers.at(-1)!;
+    };
     const array = (data: ArrayBuffer, set: () => void, corners?: Uint32Array<ArrayBuffer>) => {
       const made = gl.createVertexArray();
       gl.bindVertexArray(made);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer());
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
       set();
       if (corners) {
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer());
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
       }
       gl.bindVertexArray(null);
@@ -378,7 +406,7 @@ export class CityLayer {
       gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
     };
     return {
-      index, textures, heights, runs, wayCorners: ways.triangles.length,
+      index, textures, shores, heights, runs, buffers, wayCorners: ways.triangles.length,
       solids: array(solids, () => {
         part(0, 3, gl.FLOAT, false, SOLID_STRIDE, 0);
         part(1, 2, gl.FLOAT, false, SOLID_STRIDE, 12);
@@ -429,9 +457,11 @@ export class CityLayer {
     this.asked.add(entry.path);
     try {
       const mesh = await this.client.tile(this.files(entry.path));
+      if (this.gone) return;
       if (!this.device.gl.isContextLost()) this.tiles.set(entry.path, this.uploadTile(entry, mesh));
       this.shade = null;
     } catch (error) {
+      if (this.gone) return;
       // Asking again for every frame would not help.
       this.failedTiles.add(entry.path);
       this.failed(error);
@@ -527,11 +557,19 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year));
+    const { ages, paved, green } = GROUNDS[this.city.id];
+    const { stone, asphalt, wild, ...rest } = ages(this.year);
+    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, sea: index.sea ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
+    gl.uniform4fv(ground.at('keeps'), paved);
+    const before = index.shores?.findIndex(({ until }) => this.year < until) ?? -1;
+    const channel = before < 0 ? 0 : index.shores![before]!.channel;
+    this.device.bind('shore', before < 0 ? this.made!.textures.land : this.made!.shores[before]!);
+    gl.uniform3fv(ground.at('shorePart'), [0, 1, 2].map((i) => (i === channel ? 1 : 0)));
     gl.uniform1f(ground.at('country'), 1 - 0.85 * smooth(Math.log(COUNTRY_GOES[0]), Math.log(COUNTRY_GOES[1]), Math.log(seen.eye.height)));
     gl.uniform1f(ground.at('roofs'), smooth(Math.log(11_000), Math.log(HOUSES_BELOW), Math.log(seen.eye.height)));
     for (const name of ['lake', 'park'] as const) {
-      const { at, size, ...years } = index[name];
-      gl.uniform4fv(ground.at(name), shownIn(this.year, years) ? [...at, ...size] : [0, 0, 0, 0]);
+      const oval = index[name];
+      gl.uniform4fv(ground.at(name), oval && shownIn(this.year, oval) ? [...oval.at, ...oval.size] : [0, 0, 0, 0]);
     }
     gl.bindVertexArray(this.patch.array);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.patch.instances);
@@ -666,16 +704,18 @@ export class CityLayer {
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }
 
+  private dropTarget({ sampled, resolved, texture, buffers }: Target): void {
+    const { gl } = this.device;
+    for (const framebuffer of [sampled, resolved]) gl.deleteFramebuffer(framebuffer);
+    gl.deleteTexture(texture);
+    for (const buffer of buffers) gl.deleteRenderbuffer(buffer);
+  }
+
   private canvasTarget(kind: 'still' | 'moving', width: number, height: number): Target {
     const { gl } = this.device;
     const known = this.targets.get(kind);
     if (known?.width === width && known.height === height) return known;
-    if (known) {
-      gl.deleteFramebuffer(known.sampled);
-      gl.deleteFramebuffer(known.resolved);
-      gl.deleteTexture(known.texture);
-      known.buffers.forEach((buffer) => gl.deleteRenderbuffer(buffer));
-    }
+    if (known) this.dropTarget(known);
     const samples = Math.min(SAMPLES, gl.getParameter(gl.MAX_SAMPLES) as number);
     const sampled = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, sampled);
@@ -734,19 +774,19 @@ export class CityLayer {
     }
     const array = gl.createVertexArray();
     gl.bindVertexArray(array);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    const [shape, order, instances] = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    gl.bindBuffer(gl.ARRAY_BUFFER, shape);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(spots), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-    const instances = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, instances);
     gl.enableVertexAttribArray(1);
     gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
     gl.vertexAttribDivisor(1, 1);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(corners), gl.STATIC_DRAW);
     gl.bindVertexArray(null);
-    return { array, instances, corners: corners.length };
+    return { array, instances, buffers: [shape, order, instances], corners: corners.length };
   }
 
   /** A crown as a ball with few corners, and a trunk with three sides. The fourth number is 1 for the crown. */
@@ -774,7 +814,7 @@ export class CityLayer {
   }
 }
 
-/** The stored heights in metres (atlas/derivations/rome/ground.py). */
+/** The stored heights in metres (atlas/derivations/city/ground.py). */
 function decode(image: ImageBitmap, { step, low }: CityIndex): Heights {
   const canvas = new OffscreenCanvas(image.width, image.height);
   const context = canvas.getContext('2d', { willReadFrequently: true })!;

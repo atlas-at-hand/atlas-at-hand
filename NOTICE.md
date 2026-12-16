@@ -73,3 +73,14 @@ Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/. Their
 heights above the sea come from TINITALY 1.1 (INGV, CC BY 4.0) and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0), both changed.
 The texts, landmarks and outlines in `content/rome/` are the atlas's own.
+
+The houses, streets, shores and trees of Constantinople (`constantinople/` in a
+release) are derived from OpenStreetMap too, under the same Open Database
+License. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The heights of
+the ground were produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and ©
+Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+Union and ESA; all rights reserved. The organisations in charge of the Copernicus
+programme by law or by delegation do not incur any liability for any use of the
+Copernicus WorldDEM-30. The texts, landmarks and outlines in
+`content/constantinople/` are the atlas's own.

@@ -39,7 +39,10 @@ function about({ group, to, war, written: date, commander }: Entry, polities: re
   switch (group) {
     case 'places': return aboutPlace(to as FoundPlace, polities);
     case 'countries': return null;
-    case 'landmarks': return (to as FoundLandmark).landmark?.built ?? null;
+    case 'landmarks': {
+      const { cityName, landmark } = to as FoundLandmark;
+      return landmark ? `${cityName}, ${landmark.built}` : t('cityUpClose');
+    }
     case 'states': {
       const { spans } = to as FoundState;
       return formatSpan(spans[0]![0], spans.at(-1)![1], { locale, eraLabels, today: t('warOngoing'), circa: String });

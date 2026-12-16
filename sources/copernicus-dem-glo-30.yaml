@@ -1,0 +1,31 @@
+id: copernicus-dem-glo-30
+name: Copernicus DEM GLO-30, a digital surface model
+version: GLO-30 public tiles, as on the AWS Open Data bucket copernicus-dem-30m on 16 December 2026
+reviewed_on: 2026-12-16
+url: https://registry.opendata.aws/copernicus-dem/
+doi: 10.5270/ESA-c5d3d65
+citation: >-
+  Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
+  Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+  Union and ESA; all rights reserved.
+licence: Licence for the use of the Copernicus WorldDEM-30 (full, free and open)
+licence_url: https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+# Article 6 asks for the notice above and for the sentence on liability, which NOTICE.md holds.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: All land. The atlas reads the four tiles around Istanbul.
+temporal_coverage: The surface of 2011 to 2015
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 1 second of arc, about 30 metres
+cell_registration: centre
+horizontal_crs: EPSG:4326
+vertical_reference: EGM2008 geoid heights (EPSG:3855)
+method: >-
+  Radar heights of the TanDEM-X satellites, edited so that water is level.
+  It gives the surface with buildings and trees, not the bare ground.
+uncertainty: >-
+  The product handbook gives an absolute vertical accuracy better than 4 m
+  (90 percent linear error). In a dense city the surface lies several metres
+  above the ground.

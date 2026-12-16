@@ -1,8 +1,15 @@
-// What a release knows of a city (pipeline/src/atlas/derivations/rome). Places are metres
+// What a release knows of a city (pipeline/src/atlas/derivations/city). Places are metres
 // east and north of the city's middle, on the plane that touches the Earth there.
 
 /** How a landmark looked: whole, or as what time left of it. The pipeline's checks know the same words. */
 export type Look = 'whole' | 'ruin' | 'early' | 'grass' | 'garden' | 'castle' | 'floor' | 'vaults';
+
+/** In metres to the right of the building's middle and in front of it. */
+export interface Minaret {
+  at: [x: number, y: number];
+  height: number;
+  galleries?: number;
+}
 
 export type Shape =
   | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
@@ -33,11 +40,31 @@ export type Shape =
   | { kind: 'monument'; width: number; depth: number; height: number }
   | { kind: 'basilica'; width: number; depth: number; height: number; dome?: number }
   | { kind: 'statue'; height: number }
+  | {
+      kind: 'mosque'; width: number; depth: number; height: number;
+      /** The great dome's diameter, and its top above the ground. */
+      dome: number; top: number;
+      /** Half domes: one at the back, two at the back and the front, or four. */
+      halves?: 0 | 1 | 2 | 4;
+      court?: [width: number, depth: number]; minarets?: Minaret[]; colour?: 'stone' | 'brick' | 'white';
+    }
+  | { kind: 'sophia'; width: number; depth: number; height: number; minarets?: Minaret[] }
+  | { kind: 'crossed'; width: number; depth: number; height: number; dome: number; top: number; domes?: number; minaret?: number }
+  | { kind: 'forum'; diameter: number; height: number }
+  | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
+  /** `towers` are x, y, diameter and height, in the order of the walls between them. */
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; cones?: boolean }
+  | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
+  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
+  | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   | { kind: 'steps'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
+      /** Small domes all over the roof, this many metres apart. */
+      vaults?: number;
+      minarets?: Minaret[];
       domes?: { at: [number, number]; diameter: number; top: number }[];
       towers?: { at: [number, number]; side: number; height: number }[];
     };
@@ -82,9 +109,11 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood';
   span?: number;
   towers?: number;
+  /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
+  tower?: [deep: number, wide: number, rise: number];
   /** The side the towers stand out on, going along the points: 1 for the right. */
   towerSide?: 1 | -1;
   /** x, y, and the heights of its foot and its top above the sea. */
@@ -143,6 +172,8 @@ export interface TileEntry {
 export interface CityIndex {
   id: string;
   name: string;
+  /** What it was called over time, each name until a year. The last one is today's. */
+  names?: { name: string; until: number }[];
   lat: number;
   lon: number;
   /** Half the side of the ground, and of the finer ground in the middle, in metres. */
@@ -165,8 +196,14 @@ export interface CityIndex {
   population: Population[];
   quarters: Quarter[];
   /** The lake in Nero's garden, and the park around it: the middle and the half sides of an oval. */
-  lake: { at: [number, number]; size: [number, number]; from: number; to: number };
-  park: CityIndex['lake'];
+  lake?: { at: [number, number]; size: [number, number]; from: number; to: number };
+  park?: CityIndex['lake'];
+  /** True where the water is the sea, which lies level, and not a river. */
+  sea?: boolean;
+  /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
+  shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
+  /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
+  minor?: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases'>[];
   method: string;
   uncertainty: string;
   attribution: string;
@@ -174,6 +211,9 @@ export interface CityIndex {
 }
 
 export const shownIn = (year: number, { from, to }: { from: number; to: number }): boolean => year >= from && year < to;
+
+/** What the city is called in a year. */
+export const cityNameIn = ({ name, names }: Pick<CityIndex, 'name' | 'names'>, year: number): string => names?.find(({ until }) => year < until)?.name ?? name;
 
 /** What a landmark is called in a year. */
 export const nameIn = ({ name, earlier }: Pick<Landmark, 'name' | 'earlier'>, year: number): string => (earlier && year < earlier.until ? earlier.name : name);

@@ -23,8 +23,12 @@ const OTHER_STATE_NAMES: Record<string, string> = {
 
 /** The same for a city's landmarks. */
 const OTHER_LANDMARK_NAMES: Record<string, string> = {
-  Rome: 'Roma City of Rome', Colosseum: 'Colosseo Flavian Amphitheatre Coliseum', 'Trevi Fountain': 'Fontana di Trevi',
+  Rome: 'Roma City of Rome', Istanbul: 'City of Constantinople Byzantion Stambul', Colosseum: 'Colosseo Flavian Amphitheatre Coliseum', 'Trevi Fountain': 'Fontana di Trevi',
   'Saint Peter’s': 'St Peter Vatican San Pietro',
+  'Hagia Sophia': 'Ayasofya Saint Sophia', 'Blue Mosque': 'Sultan Ahmed Mosque Sultanahmet', 'Galata Tower': 'Galata Kulesi', 'Maiden’s Tower': 'Kız Kulesi Leander’s Tower',
+  'Grand Bazaar': 'Kapalıçarşı Covered Market', 'Spice Bazaar': 'Mısır Çarşısı Egyptian Bazaar', 'Basilica Cistern': 'Yerebatan Sunken Palace', 'New Mosque': 'Yeni Cami',
+  'Chora Church': 'Kariye', 'Bosphorus Bridge': '15 July Martyrs Bridge Boğaziçi', Hippodrome: 'Hippodrome of Constantinople At Meydanı', 'Topkapı Palace': 'Seraglio',
+  'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
@@ -59,6 +63,9 @@ export const yearFor = ({ spans, largest }: FoundState, year: number) =>
 /** A city, or a landmark in it. */
 export interface FoundLandmark {
   kind: 'landmark';
+  /** The city's id and name. */
+  city: string;
+  cityName: string;
   /** Null for the city itself. */
   landmark: Landmark | null;
 }
@@ -84,11 +91,11 @@ export interface Index {
   places: readonly FoundPlace[];
   wars: readonly WarEntry[];
   steps: readonly StepLine[][];
-  city: CityIndex | null;
+  cities: readonly CityIndex[];
 }
 
 /** Everything that can be found, in the order it is listed. */
-export function entriesOf({ countries, commanders, states, places, wars, steps, city }: Index, countryName: (code: string) => string): Entry[] {
+export function entriesOf({ countries, commanders, states, places, wars, steps, cities }: Index, countryName: (code: string) => string): Entry[] {
   return [
     ...commanders.map((commander): Entry => ({
       group: 'commanders', name: commander.name, commander, folded: fold(commander.name), to: { kind: 'commander', id: commander.id, step: null },
@@ -100,9 +107,9 @@ export function entriesOf({ countries, commanders, states, places, wars, steps, 
     ...states.map(([, name, spans, largest, place]): Entry => (
       { group: 'states', name, folded: fold(`${name} ${OTHER_STATE_NAMES[name] ?? ''}`), to: { kind: 'state', spans, largest, place } }
     )).sort((a, b) => a.name.localeCompare(b.name)),
-    ...(city ? [{ name: city.name, landmark: null }, ...city.landmarks.map((landmark) => ({ name: landmark.name, landmark }))] : []).map(({ name, landmark }): Entry => (
-      { group: 'landmarks', name, folded: fold(`${name} ${landmark?.earlier?.name ?? ''} ${OTHER_LANDMARK_NAMES[name] ?? ''}`), to: { kind: 'landmark', landmark } }
-    )),
+    ...cities.flatMap((city) => [{ name: city.name, landmark: null, also: (city.names ?? []).map(({ name }) => name).join(' ') }, ...city.landmarks.map((landmark) => ({ name: landmark.name, landmark, also: landmark.earlier?.name ?? '' }))].map(({ name, landmark, also }): Entry => (
+      { group: 'landmarks', name, folded: fold(`${name} ${also} ${OTHER_LANDMARK_NAMES[name] ?? ''}`), to: { kind: 'landmark', city: city.id, cityName: city.name, landmark } }
+    ))),
     ...places.map((place): Entry => ({ group: 'places', name: place.name, folded: fold(`${place.name} ${OTHER_PLACE_NAMES[place.name] ?? ''}`), to: place })),
     ...wars.map((war): Entry => ({ group: 'wars', name: war.name, war, folded: fold(war.name), to: { kind: 'war', id: war.id, step: 0 } })),
     ...wars.flatMap((war, i) => (steps[i] ?? []).map(([name, written], step): Entry => (

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { formatYear } from '../chronology';
+import { CITIES } from '../city/cities';
 import { type CityIndex, nameIn, phaseAt, stageAt } from '../city/model';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
@@ -23,12 +24,13 @@ interface Props {
   timeline: Timeline | null;
   peoples: Peoples | null;
   names: Names | null;
+  /** The city under the camera, and all that the release has. */
   city: VectorSet | null;
-  /** The city under the camera, if it is close. */
+  cities: readonly VectorSet[];
   cityIndex: CityIndex | null;
 }
 
-export function TextView({ state, moment, active, compare, vectors, timeline, peoples, names, city, cityIndex }: Props) {
+export function TextView({ state, moment, active, compare, vectors, timeline, peoples, names, city, cities, cityIndex }: Props) {
   return (
     <article className="text-view" data-testid="text-view">
       <h2>{formatYear(state.year, locale, eraLabels)}</h2>
@@ -57,6 +59,8 @@ export function TextView({ state, moment, active, compare, vectors, timeline, pe
               <VectorDetails set={set} moment={moment} timeline={timeline} peoples={peoples} names={names} />
             ) : layer === 'cities' && city ? (
               <CityDetails set={city} index={cityIndex} year={state.year} />
+            ) : layer === 'cities' && cities.length > 0 ? (
+              CITIES.filter(({ id }) => cities.some((set) => set.id === id)).map(({ id }) => <p key={id}>{t(`cityEnterText.${id}`)}</p>)
             ) : (
               <p>{t('noData')}</p>
             )}
@@ -68,7 +72,7 @@ export function TextView({ state, moment, active, compare, vectors, timeline, pe
 }
 
 function CityDetails({ set, index, year }: { set: VectorSet; index: CityIndex | null; year: number }) {
-  if (!index) return <p>{t('cityEnterText', { city: set.title })}</p>;
+  if (!index) return <p>{t('cityLoading')}</p>;
   const stage = index.stages[stageAt(index.stages, year)];
   const standing = index.landmarks.filter((mark) => phaseAt(mark, year)).map((mark) => nameIn(mark, year)).sort((a, b) => a.localeCompare(b));
   return (
