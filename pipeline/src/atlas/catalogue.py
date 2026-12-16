@@ -18,7 +18,7 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-Layer = Literal["terrain", "sea_ice", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "wars", "names"]
+Layer = Literal["terrain", "sea_ice", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "wars", "names", "cities"]
 
 # Variants per layer, default first. web/src/state/mapState.ts mirrors this.
 VARIANTS: dict[str, tuple[str, ...]] = {

@@ -1,0 +1,153 @@
+"""Buildings as the map stores them: outlines with heights, a roof, a kind and the years they stood.
+
+A tile is a gzip file of 16-bit numbers, little-endian:
+
+- header: version, buildings, trees, 0
+- per building: kind + 256 * roof, points of its outline, number of its courts, seed, foot, ground, eaves (height over
+  the ground), rise of the roof, inset of the roof, from, to; then for each court its number of points; then x and y of
+  every point, the outline anticlockwise and the courts clockwise
+- per tree: x, y, height, kind, from, to
+
+Lengths are tenths of a metre, places count from the tile's middle and heights from the sea.
+web/src/city/tiles.ts reads them.
+"""
+
+from __future__ import annotations
+
+import gzip
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import shapely
+
+from atlas.derivations.rome.place import HALF
+
+VERSION = 1
+TILE = 1625.0
+# What a building looks like. web/src/city/tiles.ts has the same numbers.
+KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
+         "hall", "church", "ruin", "farm", "glass")
+KIND = {name: i for i, name in enumerate(KINDS)}
+# Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court.
+FLAT, HIP, RING = 0, 1, 2
+TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3}
+# Coordinates at the edge of a tile may pass it by this much, as a building belongs to the tile of its middle.
+LIMIT = 32_000
+
+
+@dataclass
+class Building:
+    shape: shapely.Polygon
+    kind: str
+    height: float
+    start: int
+    end: int
+    roof: int = FLAT
+    rise: float = 0.0
+    inset: float = 0.0
+    seed: int = 0
+    # Whether streets and yards lie around it, or grass.
+    paved: bool = True
+
+
+def inset(ring: np.ndarray, by: float) -> np.ndarray:
+    """Every corner of an anticlockwise ring moved inwards, so that each side moves by the same distance."""
+    back, ahead = ring - np.roll(ring, 1, axis=0), np.roll(ring, -1, axis=0) - ring
+    back, ahead = (v / np.maximum(np.hypot(*v.T), 1e-9)[:, None] for v in (back, ahead))
+    n0, n1 = np.column_stack([-back[:, 1], back[:, 0]]), np.column_stack([-ahead[:, 1], ahead[:, 0]])
+    return ring + by * (n0 + n1) / np.maximum(1 + (n0 * n1).sum(axis=1), 0.2)[:, None]
+
+
+def roofed(building: Building, pitch: float) -> Building:
+    """The same building with a sloping roof, if its outline allows one, else with a flat one."""
+    shape = building.shape
+    ring = np.array(shape.exterior.coords)[:-1]
+    if len(shape.interiors) == 1 and len(ring) == 4 and len(shape.interiors[0].coords) == 5:
+        width = shape.exterior.distance(shape.interiors[0])
+        building.roof, building.inset, building.rise = RING, width / 2, width / 2 * pitch
+        return building
+    if len(shape.interiors) or len(ring) > 14:
+        return building
+    if len(ring) == 4:
+        sides = np.hypot(*(np.roll(ring, -1, axis=0) - ring).T)
+        steps = [min(sides[0] + sides[2], sides[1] + sides[3]) / 4 * 0.98]
+    else:
+        # The middle of the roof stays flat if it must, behind the slope.
+        widest = 2 * shape.area / shape.length
+        steps = [widest * part for part in (0.95, 0.7, 0.45)]
+    for step in steps:
+        inner = shapely.Polygon(inset(ring, step))
+        if inner.is_valid and inner.exterior.is_ccw and inner.area < shape.area and shape.buffer(0.05).contains(inner):
+            building.roof, building.inset, building.rise = HIP, step, min(step * pitch, 5.0)
+            break
+    return building
+
+
+def clean(shape: shapely.Polygon, tolerance: float) -> shapely.Polygon | None:
+    """An outline without corners that do not show, anticlockwise with its courts clockwise."""
+    shape = shape.simplify(tolerance)
+    if shape.geom_type != "Polygon" or shape.is_empty or not shape.is_valid:
+        return None
+    courts = [ring for ring in shape.interiors if shapely.Polygon(ring).area > 20]
+    return shapely.geometry.polygon.orient(shapely.Polygon(shape.exterior, courts))
+
+
+def tile_of(x: float, y: float) -> tuple[int, int]:
+    return int((x + HALF) // TILE), int((y + HALF) // TILE)
+
+
+def middle(tile: tuple[int, int]) -> tuple[float, float]:
+    return (tile[0] + 0.5) * TILE - HALF, (tile[1] + 0.5) * TILE - HALF
+
+
+def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) -> list[dict]:
+    """The tiles, and their entries for the index. `trees` has rows of x, y, height, kind, from, to."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.bin"):
+        old.unlink()
+    grouped: dict[tuple[int, int], list[Building]] = defaultdict(list)
+    for building in buildings:
+        at = building.shape.centroid
+        if abs(at.x) < HALF and abs(at.y) < HALF:
+            grouped[tile_of(at.x, at.y)].append(building)
+    planted: dict[tuple[int, int], np.ndarray] = {}
+    if len(trees):
+        cells = np.floor((trees[:, :2] + HALF) / TILE).astype(int)
+        for cell in np.unique(cells, axis=0):
+            planted[tuple(int(c) for c in cell)] = trees[(cells == cell).all(axis=1)]
+    entries = []
+    for tile in sorted(grouped.keys() | planted.keys()):
+        x0, y0 = middle(tile)
+        group = sorted(grouped.get(tile, []), key=lambda b: b.start)
+        numbers: list[int] = [VERSION, len(group), 0, 0]
+        low, high = np.inf, -np.inf
+        for b in group:
+            rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
+            heights = ground.at(rings[0][:, 0], rings[0][:, 1])
+            foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
+            numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot), _tenths(floor),
+                        _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
+            numbers += [len(r) for r in rings[1:]]
+            for ring in rings:
+                numbers += np.clip(np.rint((ring - (x0, y0)) * 10), -LIMIT, LIMIT).astype(int).ravel().tolist()
+            low, high = min(low, foot), max(high, floor + b.height + b.rise)
+        here = planted.get(tile, np.empty((0, 6)))
+        numbers[2] = len(here)
+        rows = np.column_stack([np.rint((here[:, :2] - (x0, y0)) * 10), np.rint(here[:, 2] * 10), here[:, 3:]]).astype(int)
+        if len(here):
+            base = ground.at(here[:, 0], here[:, 1])
+            low, high = min(low, float(base.min())), max(high, float(base.max()) + 25)
+        data = np.array(numbers + rows.ravel().tolist(), dtype="<i2").tobytes()
+        name = f"{tile[0]}-{tile[1]}.bin"
+        (folder / name).write_bytes(gzip.compress(data, 9, mtime=0))
+        years = [(b.start, b.end) for b in group]
+        entries.append({"path": name, "x": x0, "y": y0, "buildings": len(group),
+                        "from": min((a for a, _ in years), default=0), "to": max((b for _, b in years), default=0),
+                        "low": round(low, 1), "high": round(high, 1)})
+    return entries
+
+
+def _tenths(metres: float) -> int:
+    return int(np.clip(round(metres * 10), -LIMIT, LIMIT))

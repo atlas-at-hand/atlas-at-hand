@@ -1,0 +1,540 @@
+// Shaders for a city close up. Places are metres east and north of the city's middle, and heights
+// above the sea, so every corner lies where the globe under it puts the same longitude and latitude.
+
+import { HEADER } from '../gl/shaders';
+import { MATERIAL, PATTERN_STEPS } from './materials';
+
+const SEEN = `
+// The camera, in the city's metres, and its axes: right, up, and out of the screen.
+uniform vec3 eye;
+uniform mat3 look;
+// Pixels of the canvas per unit of a ray at distance one, over half the viewport.
+uniform vec2 scale;
+uniform vec2 nearFar;
+// The flat map is wider than the ground, away from the equator.
+uniform float wide;
+uniform float year;
+// While drawing shadows the sun looks on instead of the camera.
+uniform bool fromSun;
+uniform mat4 toSun;
+// Buildings rise out of the ground as the camera comes down.
+uniform float grow;
+float sunk() { return (1.0 - grow) * 30.0; }
+
+/** Where a place is from the camera. The Earth curves away from the plane the city's metres lie on. */
+vec3 placed(vec3 at) { return vec3(at.x * wide, at.y, wide == 1.0 ? at.z - dot(at.xy, at.xy) / 12742017.6 : at.z) - eye; }
+vec4 clip(vec3 from) {
+  if (fromSun) return toSun * vec4(from + eye, 1.0);
+  vec3 to = from * look;
+  float ahead = -to.z;
+  return vec4(to.xy * scale, (ahead * (nearFar.y + nearFar.x) - 2.0 * nearFar.x * nearFar.y) / (nearFar.y - nearFar.x), ahead);
+}
+/** Outside its years a thing is drawn nowhere. */
+bool there(vec2 years) { return year >= years.x && year < years.y; }
+const vec4 NOWHERE = vec4(2.0, 2.0, 2.0, 1.0);
+`;
+
+/** Heights of the ground: coarse everywhere, and finer in the middle. */
+const GROUND = `
+uniform highp sampler2D ground;
+uniform sampler2D innerGround;
+uniform vec2 halves;
+float groundAt(vec2 at) {
+  vec2 inside = abs(at) / halves.y;
+  float all = textureLod(ground, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).r;
+  float near = max(inside.x, inside.y);
+  if (near >= 1.0) return all;
+  return mix(textureLod(innerGround, at / halves.y * vec2(0.5, -0.5) + 0.5, 0.0).r, all, smoothstep(0.92, 1.0, near));
+}
+`;
+
+const NOISE = `
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noise(vec2 p) {
+  vec2 cell = floor(p), part = fract(p);
+  part = part * part * (3.0 - 2.0 * part);
+  return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), part.x), part.y);
+}
+float clouds(vec2 p) { return noise(p) * 0.5 + noise(p * 2.03 + 17.0) * 0.3 + noise(p * 4.1 + 5.0) * 0.2; }
+`;
+
+const LIGHT = `
+uniform vec3 sun;
+uniform highp sampler2DShadow shade;
+uniform mat4 toShade;
+// Metres per cell of the shadows, and 0 where there are none.
+uniform float shadeCell;
+uniform vec3 hazeColour;
+// One over the distance in which haze takes most of the colour.
+uniform float haze;
+
+float lit(vec3 at, vec3 normal) {
+  if (shadeCell == 0.0) return 1.0;
+  vec4 spot = toShade * vec4(at + normal * shadeCell * 1.5, 1.0);
+  vec3 p = spot.xyz * 0.5 + 0.5;
+  if (any(lessThan(p, vec3(0.0))) || any(greaterThan(p, vec3(1.0)))) return 1.0;
+  float cell = 1.0 / float(textureSize(shade, 0).x);
+  float sum = texture(shade, p) * 0.4;
+  for (int i = 0; i < 4; i++) sum += texture(shade, p + vec3(i < 2 ? (i == 0 ? 1.0 : -1.0) : 0.0, i < 2 ? 0.0 : (i == 2 ? 1.0 : -1.0), 0.0) * cell) * 0.15;
+  float edge = max(abs(p.x - 0.5), abs(p.y - 0.5)) * 2.0;
+  return mix(sum, 1.0, smoothstep(0.85, 1.0, edge));
+}
+/** Warm light from the sun and blue light from the sky. */
+vec3 lighted(vec3 colour, vec3 normal, vec3 at) {
+  float direct = max(dot(normal, sun), 0.0);
+  if (direct > 0.0) direct *= lit(at, normal);
+  vec3 sky = mix(vec3(0.42, 0.40, 0.40), vec3(0.50, 0.55, 0.64), normal.z * 0.5 + 0.5);
+  vec3 bright = colour * (sky + vec3(0.92, 0.84, 0.70) * direct);
+  // White stone in the sun keeps some of its shading.
+  return bright / (1.0 + 0.26 * bright * bright);
+}
+vec3 hazed(vec3 colour, float away) { return mix(colour, hazeColour, 1.0 - exp(-away * haze)); }
+`;
+
+/** One corner of a patch of ground: a grid from 0 to 1, with a skirt that hides the joints between patches. */
+export const GROUND_VERTEX = `${HEADER}${SEEN}${GROUND}
+layout(location = 0) in vec3 corner;
+// The patch's south-west corner and its side.
+layout(location = 1) in vec3 patchAt;
+out vec3 at;
+out vec3 from;
+void main() {
+  vec2 spot = patchAt.xy + corner.xy * patchAt.z;
+  at = vec3(spot, groundAt(spot));
+  from = placed(at - vec3(0.0, 0.0, corner.z * patchAt.z * 0.06));
+  gl_Position = clip(from);
+}`;
+
+export const GROUND_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
+in vec3 at;
+in vec3 from;
+uniform float year;
+// Since when the ground is built on, until when, and since when again, as codes of years.
+uniform sampler2D cover;
+// How far into the river (red, half way at its bank), and today's parks and woods (green) and fields (blue).
+uniform sampler2D land;
+uniform vec2 yearCode;
+// The lake in Nero's garden: its middle and its half sides. Nothing on other dates.
+uniform vec4 lake;
+// The park around it, where nothing is paved.
+uniform vec4 park;
+// How much of the country beside the city shows: from high up the atlas's own landscape takes over.
+uniform float country;
+// Where houses are too far away to be drawn, their roofs colour the ground.
+uniform float roofs;
+out vec4 colour;
+
+vec4 read(sampler2D from, vec2 at) { return texture(from, at / halves.x * vec2(0.5, -0.5) + 0.5); }
+
+/** The share of the ground around a place that is built on. Codes may not be blended, so the cells are looked at one by one. */
+float built(vec2 at) {
+  ivec2 size = textureSize(cover, 0);
+  vec2 spot = (at / halves.x * vec2(0.5, -0.5) + 0.5) * vec2(size) - 0.5;
+  vec2 part = fract(spot);
+  ivec2 cell = ivec2(floor(spot));
+  float sum = 0.0;
+  for (int i = 0; i < 4; i++) {
+    ivec2 next = ivec2(i & 1, i >> 1);
+    vec3 codes = floor(texelFetch(cover, clamp(cell + next, ivec2(0), size - 1), 0).rgb * 255.0 + 0.5);
+    bool on = (codes.r > 0.0 && yearCode.x >= codes.r && yearCode.x < codes.g) || (codes.b > 0.0 && yearCode.y >= codes.b);
+    vec2 weight = mix(1.0 - part, part, vec2(next));
+    sum += on ? weight.x * weight.y : 0.0;
+  }
+  return sum;
+}
+
+void main() {
+  float away = length(from);
+  float edge = max(abs(at.x), abs(at.y)) / halves.x;
+  if (edge > 1.0) discard;
+  float beside = max(halves.x / 650.0, away * 0.002);
+  vec3 normal = normalize(vec3(groundAt(at.xy - vec2(beside, 0.0)) - groundAt(at.xy + vec2(beside, 0.0)),
+    groundAt(at.xy - vec2(0.0, beside)) - groundAt(at.xy + vec2(0.0, beside)), 2.0 * beside));
+  vec3 ground = read(land, at.xy).rgb;
+  float pixel = max(length(fwidth(at.xy)), 0.01);
+  // Patterns smaller than a pixel would flicker, so they fade into their mean.
+  float fine = 1.0 - smoothstep(0.4, 2.5, pixel), middle = 1.0 - smoothstep(3.0, 20.0, pixel);
+
+  // Dry grass, earth and scrub, as around Rome in summer.
+  float patches = clouds(at.xy / 190.0), blades = mix(0.5, noise(at.xy / 1.7), fine), tufts = mix(0.5, clouds(at.xy / 14.0), middle);
+  vec3 grass = mix(vec3(0.51, 0.49, 0.31), vec3(0.38, 0.42, 0.25), smoothstep(0.35, 0.65, patches));
+  grass *= 0.86 + 0.16 * blades + 0.14 * tufts;
+  // Fields and vineyards, each with its own colour and rows.
+  vec2 turned = mat2(0.94, 0.34, -0.34, 0.94) * at.xy + 260.0 * vec2(noise(at.xy / 610.0), noise(at.yx / 540.0 + 3.0));
+  vec2 plot = floor(turned / vec2(95.0, 62.0));
+  float kind = hash(plot);
+  vec3 field = kind < 0.35 ? vec3(0.58, 0.53, 0.31) : kind < 0.6 ? vec3(0.42, 0.46, 0.25) : kind < 0.8 ? vec3(0.49, 0.40, 0.27) : vec3(0.35, 0.42, 0.21);
+  // Seen from the air the plots differ less than their crops do close by.
+  field = mix(field, grass, 0.45);
+  float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
+  field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
+  float tilled = smoothstep(-600.0, -300.0, year) * (1.0 - 0.55 * smoothstep(450.0, 700.0, year) * (1.0 - smoothstep(1450.0, 1750.0, year)));
+  float modern = smoothstep(1900.0, 1990.0, year);
+  float flat_ = smoothstep(0.93, 0.99, normal.z);
+  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0)), ground.b, modern));
+  vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
+  float wooded = mix(smoothstep(0.50, 0.60, patches) * (1.0 - smoothstep(-500.0, -100.0, year) * 0.8) , ground.g, modern);
+  soil = mix(soil, wood, wooded * 0.85);
+  // The low ground by the river was marsh until it was drained.
+  float marsh = (1.0 - smoothstep(-640.0, -520.0, year)) * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
+  vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
+  soil = mix(soil, wet, marsh * 0.9);
+
+  // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
+  float town = built(at.xy);
+  if (park.z > 0.0) town *= smoothstep(0.92, 1.04, length((at.xy - park.xy) / park.zw));
+  vec3 earth = mix(vec3(0.62, 0.53, 0.39), vec3(0.54, 0.46, 0.34), tufts);
+  vec3 stone = mix(vec3(0.57, 0.53, 0.46), vec3(0.50, 0.47, 0.42), tufts) * (0.94 + 0.1 * blades);
+  vec3 asphalt = mix(vec3(0.46, 0.46, 0.46), vec3(0.52, 0.51, 0.49), tufts);
+  vec3 paved = mix(earth, stone, smoothstep(-350.0, -100.0, year) * (1.0 - 0.6 * smoothstep(500.0, 700.0, year) * (1.0 - smoothstep(1400.0, 1600.0, year))));
+  paved = mix(paved, asphalt, smoothstep(1900.0, 1950.0, year) * smoothstep(900.0, 2200.0, length(at.xy + vec2(700.0, -400.0))));
+  // Gardens inside the blocks of today.
+  paved = mix(paved, grass * 0.9, modern * 0.75 * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
+  paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
+  vec3 tiles = mix(vec3(0.62, 0.46, 0.36), vec3(0.69, 0.58, 0.44), max(modern, 1.0 - smoothstep(-400.0, -100.0, year)));
+  paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
+  float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);
+  vec3 surface = mix(soil, paved, streets);
+
+  vec3 result = lighted(surface, normal, at);
+  // The river, green-brown and darker in the middle, with sand at its banks until the embankments.
+  float water = 0.0;
+  float depth = (ground.r - 0.5019608) * 255.0 * 0.5;
+  bool held = lake.z > 0.0 && length((at.xy - lake.xy) / lake.zw) < 1.0;
+  if (held) depth = 24.0;
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - smoothstep(1880.0, 1900.0, year) * step(length(at.xy), 4500.0));
+  result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
+  water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
+  if (water > 0.0) {
+    vec3 deep = mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth));
+    vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
+    vec3 up = normalize(vec3(ripple, 1.0));
+    vec3 toEye = -from / away;
+    float mirror = 0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0);
+    float glint = pow(max(dot(reflect(-sun, up), toEye), 0.0), 90.0) * 0.5;
+    vec3 flow = mix(deep * (0.55 + 0.6 * lit(at, vec3(0.0, 0.0, 1.0))), hazeColour, mirror) + glint;
+    result = mix(result, flow, water);
+  }
+  // The last kilometres blend into the atlas's landscape.
+  float shown = mix(country, 1.0, max(streets, water));
+  colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, country), 0.98, edge)) * shown);
+  colour.rgb *= colour.a;
+}`;
+
+/** A strip along a street. It follows the ground, and lies a little nearer to the camera than it. */
+export const WAY_VERTEX = `${HEADER}${SEEN}${GROUND}
+layout(location = 0) in vec2 spot;
+layout(location = 1) in vec2 across;
+layout(location = 2) in vec2 years;
+layout(location = 3) in vec2 kindAndWidth;
+out vec3 at;
+out vec3 from;
+out vec2 side;
+flat out int kind;
+void main() {
+  at = vec3(spot, groundAt(spot) + 0.25);
+  from = placed(at);
+  gl_Position = there(years) ? clip(from * 0.9985) : NOWHERE;
+  side = vec2(across.x, across.y);
+  kind = int(kindAndWidth.x);
+}`;
+
+export const WAY_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
+in vec3 at;
+in vec3 from;
+in vec2 side;
+flat in int kind;
+out vec4 colour;
+void main() {
+  float away = length(from);
+  float pixel = max(length(fwidth(at.xy)), 0.01);
+  float fine = 1.0 - smoothstep(0.3, 2.0, pixel);
+  float grain = mix(0.5, noise(at.xy * 1.3), fine);
+  vec3 surface = kind == 0 ? vec3(0.46, 0.44, 0.41) : kind == 1 ? vec3(0.64, 0.55, 0.41) : kind == 2 ? vec3(0.40, 0.40, 0.41) : vec3(0.45, 0.40, 0.36);
+  surface *= 0.92 + 0.16 * grain;
+  if (kind == 2) surface = mix(surface, vec3(0.85), fine * step(0.97, 1.0 - abs(side.x)) * step(0.5, fract(side.y / 9.0)) * 0.7);
+  if (kind == 3) surface = mix(surface, vec3(0.30), fine * step(0.75, fract(side.y / 0.8)) * 0.6);
+  float edge = 1.0 - smoothstep(0.86, 1.0, abs(side.x));
+  colour = vec4(hazed(lighted(surface, vec3(0.0, 0.0, 1.0), at), away), 1.0) * edge;
+}`;
+
+/** The material of a surface, its pattern and its place, shared by walls, roofs and landmarks. */
+const SURFACE_OUT = `
+out vec3 at;
+out vec3 from;
+out vec2 pattern;
+flat out vec3 facing;
+flat out vec3 tint;
+flat out ivec4 made;
+`;
+
+/** One wall of a building: an instance per wall, from one corner of the house to the next. */
+export const WALL_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
+// The middle of the tile, in metres.
+uniform vec2 tile;
+layout(location = 0) in vec4 ends;
+layout(location = 1) in vec2 heights;
+layout(location = 2) in vec2 years;
+layout(location = 3) in vec4 colourAndMaterial;
+layout(location = 4) in vec4 patternAndSeed;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  float along = float(gl_VertexID & 1), up = float(gl_VertexID >> 1);
+  vec2 a = ends.xy * 0.1, b = ends.zw * 0.1;
+  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 - sunk());
+  from = placed(at);
+  gl_Position = clip(from);
+  float length_ = length(b - a);
+  facing = vec3((b.y - a.y) / length_, -(b.x - a.x) / length_, 0.0);
+  // Floors count from the lowest ground at the house, which lies 1.5 metres above the foot of its walls.
+  pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - 1.5);
+  tint = colourAndMaterial.rgb;
+  made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), ivec3(patternAndSeed.xyz * 255.0 + 0.5));
+}`;
+
+export const ROOF_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
+uniform vec2 tile;
+layout(location = 0) in vec4 spot;
+layout(location = 2) in vec2 years;
+layout(location = 3) in vec4 colourAndMaterial;
+layout(location = 4) in vec4 normalAndSeed;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  at = vec3(tile + spot.xy * 0.1, spot.z * 0.1 - sunk());
+  from = placed(at);
+  gl_Position = clip(from);
+  facing = normalize(normalAndSeed.xyz);
+  // Rows of tiles run along the slope.
+  vec2 down = length(facing.xy) > 0.05 ? normalize(facing.xy) : vec2(0.0, 1.0);
+  pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), dot(at.xy, down));
+  tint = colourAndMaterial.rgb;
+  made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), 0, 0, int(spot.w));
+}`;
+
+export const SOLID_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
+layout(location = 0) in vec3 spot;
+layout(location = 1) in vec2 uv;
+layout(location = 2) in vec4 normal;
+layout(location = 3) in vec4 fill;
+layout(location = 4) in vec4 patternBytes;
+layout(location = 5) in vec2 years;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  at = spot - vec3(0.0, 0.0, sunk());
+  from = placed(at);
+  gl_Position = clip(from);
+  facing = normalize(normal.xyz);
+  pattern = uv;
+  tint = fill.rgb;
+  made = ivec4(patternBytes * 255.0 + 0.5);
+}`;
+
+const steps = PATTERN_STEPS.toFixed(1);
+export const SURFACE_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
+in vec3 at;
+in vec3 from;
+in vec2 pattern;
+flat in vec3 facing;
+flat in vec3 tint;
+flat in ivec4 made;
+// The landmark under the pointer stands out.
+uniform float glow;
+out vec4 colour;
+
+/** 1 inside an arch or a door of a row, 0 on the piers. Blurred over \`soft\` of a step. */
+float opening(vec2 cell, float wide, float high, bool round_, float soft) {
+  float x = abs(cell.x - 0.5) * 2.0 / wide;
+  float top = round_ ? high + (x < 1.0 ? sqrt(1.0 - x * x) : 0.0) * wide * 0.5 : high;
+  return (1.0 - smoothstep(1.0 - soft, 1.0 + soft, x)) * (1.0 - smoothstep(top - soft, top + soft, cell.y));
+}
+
+void main() {
+  float away = length(from);
+  vec3 toEye = -from / away;
+  // Banks and arches are single sheets that show from both sides.
+  vec3 normal = dot(facing, toEye) < 0.0 ? -facing : facing;
+  vec3 surface = tint;
+  float pixel = max(length(fwidth(pattern)), 0.005);
+  float seed = float(made.w);
+  vec2 unit = max(vec2(made.yz) / ${steps}, vec2(0.25));
+  float shine = 0.0;
+  float dark = 0.0;
+  if (made.x == ${MATERIAL.tiles}) {
+    float row = mix(0.5, smoothstep(0.15, 0.5, abs(fract(pattern.x / 0.55) - 0.5)), 1.0 - smoothstep(0.15, 0.5, pixel));
+    float patch_ = noise(at.xy / 2.3) * 0.5 + noise(at.xy / 0.7) * 0.5;
+    surface *= 0.80 + 0.22 * row + 0.20 * mix(0.5, patch_, 1.0 - smoothstep(0.5, 3.0, pixel));
+  } else if (made.x == ${MATERIAL.thatch}) {
+    surface *= 0.8 + 0.4 * mix(0.5, noise(vec2(pattern.x * 5.0, pattern.y * 0.8)), 1.0 - smoothstep(0.1, 0.5, pixel));
+  } else if (made.x == ${MATERIAL.windows} || made.x == ${MATERIAL.flats}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count);
+    vec2 id = floor(count);
+    bool modern = made.x == ${MATERIAL.flats};
+    float sharp = 1.0 - smoothstep(0.12, 0.45, pixel / min(unit.x, unit.y));
+    float soft = clamp(pixel / unit.x, 0.02, 0.4);
+    vec2 size = modern ? vec2(0.52, 0.46) : vec2(0.30, 0.42);
+    float window = smoothstep(size.x * 0.5 + soft, size.x * 0.5 - soft, abs(cell.x - 0.5)) * smoothstep(size.y * 0.5 + soft, size.y * 0.5 - soft, abs(cell.y - 0.52));
+    // Doors and shops on the ground floor of old houses. Some windows are walled up or were never there.
+    if (!modern && id.y == 0.0) window = opening(cell, 0.5, 0.72, false, soft);
+    else if (!modern && hash(id + seed) < 0.2) window = 0.0;
+    if (count.y < 0.0) window = 0.0;
+    float mean = size.x * size.y * 0.8;
+    dark = mix(mean, window, sharp) * 0.62;
+    if (modern) {
+      float slab = smoothstep(0.1, 0.06, cell.y) * step(0.0, count.y);
+      surface = mix(surface, surface * 1.12, slab * sharp);
+      if (hash(vec2(id.x, seed)) < 0.4) surface = mix(surface, surface * 0.86, sharp * step(cell.y, 0.32) * step(0.5, id.y));
+    }
+    surface *= 0.94 + 0.1 * noise(at.xy / 9.0 + at.z / 7.0);
+  } else if (made.x == ${MATERIAL.arcade} || made.x == ${MATERIAL.openArcade}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count);
+    float soft = clamp(pixel / unit.x, 0.01, 0.4);
+    float sharp = 1.0 - smoothstep(0.2, 0.6, pixel / unit.x);
+    // In metres an arch is as high as half its width.
+    vec2 metres = vec2(cell.x * unit.x, cell.y * unit.y);
+    float wide = unit.x * 0.36;
+    float off = abs(metres.x - unit.x * 0.5);
+    float spring = max(unit.y * 0.80 - wide, unit.y * 0.1);
+    float top = spring + (off < wide ? sqrt(max(wide * wide - off * off, 0.0)) : 0.0);
+    float hole = (1.0 - smoothstep(wide - soft * unit.x, wide + soft * unit.x, off)) * (1.0 - smoothstep(top - pixel, top + pixel, metres.y));
+    if (made.x == ${MATERIAL.openArcade}) {
+      // A bridge or an aqueduct is one storey, and below the springing only its piers go on down.
+      float y = pattern.y;
+      float narrow = min(wide, unit.y * 0.62);
+      float rise = unit.y * 0.84;
+      bool open_ = off < unit.x * 0.42 && y < rise - narrow + sqrt(max(1.0 - pow(off / (unit.x * 0.42), 2.0), 0.0)) * narrow;
+      if (open_) discard;
+    } else {
+      if (count.y < 0.0 || count.y > floor(count.y + 0.001) + 1.0) hole = 0.0;
+      dark = mix(0.42, hole, sharp) * 0.78;
+      surface *= mix(1.0, 1.08, sharp * step(0.93, cell.y));
+    }
+    surface *= 0.92 + 0.14 * noise(at.xy / 3.0 + at.z);
+  } else if (made.x == ${MATERIAL.colonnade}) {
+    vec2 count = pattern / unit;
+    float across = abs(fract(count.x) - 0.5) * 2.0;
+    float sharp = 1.0 - smoothstep(0.15, 0.5, pixel / unit.x);
+    float soft = clamp(2.0 * pixel / unit.x, 0.02, 0.5);
+    float between = smoothstep(0.36 - soft, 0.36 + soft, across);
+    float in_ = step(0.0, count.y) * step(count.y, 0.96);
+    // The round of a column is lighter in its middle.
+    surface *= 1.0 - 0.25 * sharp * in_ * smoothstep(0.1, 0.36, across) * (1.0 - between);
+    dark = mix(0.6, between, sharp) * in_ * 0.72;
+  } else if (made.x == ${MATERIAL.blocks}) {
+    vec2 size = vec2(1.6, 0.75);
+    float row = floor(pattern.y / size.y);
+    vec2 cell = vec2(fract(pattern.x / size.x + row * 0.5), fract(pattern.y / size.y));
+    float joint = max(step(cell.x, 0.04), step(cell.y, 0.08)) * (1.0 - smoothstep(0.08, 0.3, pixel));
+    surface *= (0.9 + 0.16 * noise(at.xy / 2.0 + at.z * 1.3)) * (1.0 - 0.25 * joint);
+  } else if (made.x == ${MATERIAL.grass}) {
+    surface *= 0.8 + 0.35 * clouds(at.xy / 6.0);
+  } else if (made.x == ${MATERIAL.foliage}) {
+    surface *= 0.7 + 0.6 * clouds(at.xy / 2.5 + at.z);
+  } else if (made.x == ${MATERIAL.terrace}) {
+    surface *= 0.9 + 0.16 * noise(at.xy / 3.5 + seed) + 0.05 * noise(at.xy);
+  } else if (made.x == ${MATERIAL.glass}) {
+    vec2 cell = fract(pattern / unit);
+    float frame = max(step(cell.x, 0.07), step(cell.y, 0.07)) * (1.0 - smoothstep(0.1, 0.5, pixel));
+    surface = mix(surface, vec3(0.8), frame * 0.5);
+    shine = 0.35;
+  } else if (made.x == ${MATERIAL.seats}) {
+    float row = smoothstep(0.25, 0.45, abs(fract(at.z / 0.9) - 0.5));
+    surface *= 0.82 + 0.22 * mix(0.5, row, 1.0 - smoothstep(0.3, 1.2, pixel)) + 0.10 * (noise(at.xy / 4.0) - 0.5) - 0.10 * smoothstep(0.72, 0.78, fract(at.z / 11.0));
+  } else if (made.x == ${MATERIAL.sand}) {
+    surface *= 0.92 + 0.14 * clouds(at.xy / 5.0);
+  } else if (made.x == ${MATERIAL.water}) {
+    shine = 0.5;
+  } else {
+    surface *= 0.93 + 0.12 * noise(at.xy / 2.7 + at.z / 2.1);
+  }
+  vec3 result = lighted(surface, normal, at);
+  result = mix(result, vec3(0.13, 0.11, 0.10), dark);
+  if (shine > 0.0) result = mix(result, hazeColour, shine * (0.25 + 0.75 * pow(1.0 - max(dot(toEye, normal), 0.0), 3.0)));
+  result = mix(result, vec3(1.0, 0.82, 0.45), glow * 0.35);
+  colour = vec4(hazed(result, away), 1.0);
+}`;
+
+/** A tree: a trunk and a crown, round, flat as of the stone pine, or tall as of the cypress. */
+export const TREE_VERTEX = `${HEADER}${SEEN}${GROUND}
+uniform vec2 tile;
+layout(location = 0) in vec4 corner;
+layout(location = 1) in vec4 spot;
+layout(location = 2) in vec2 years;
+out vec3 at;
+out vec3 from;
+out vec3 facing;
+out vec3 tint;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  int kind = int(spot.w + 0.5);
+  float size = spot.z * 0.1;
+  vec2 middle = tile + spot.xy * 0.1;
+  bool crown = corner.w > 0.5;
+  // Width and height of the crown, and where its middle is, per metre of the tree.
+  vec3 shape = kind == 1 ? vec3(0.42, 0.14, 0.84) : kind == 2 ? vec3(0.10, 0.46, 0.52) : kind == 3 ? vec3(0.45, 0.36, 0.5) : vec3(0.34, 0.34, 0.64);
+  vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * 0.025, (corner.z * 0.5 + 0.5) * shape.z);
+  float turn = fract(spot.x * 0.137 + spot.y * 0.071) * 6.283;
+  off.xy = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off.xy;
+  at = vec3(middle, groundAt(middle) - 0.3) + off * size;
+  from = placed(at);
+  gl_Position = clip(from);
+  facing = crown ? normalize(vec3(off.xy / shape.x, corner.z / shape.y * 0.35 + 0.25)) : vec3(0.0, 0.0, 1.0);
+  float tone = fract(spot.x * 0.31 + spot.y * 0.17);
+  vec3 leaf = kind == 1 ? vec3(0.27, 0.37, 0.18) : kind == 2 ? vec3(0.18, 0.27, 0.15) : kind == 3 ? vec3(0.45, 0.50, 0.36) : vec3(0.29, 0.38, 0.17);
+  tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : vec3(0.36, 0.28, 0.21);
+}`;
+
+export const TREE_FRAGMENT = `${HEADER}${GROUND}${LIGHT}
+in vec3 at;
+in vec3 from;
+in vec3 facing;
+in vec3 tint;
+out vec4 colour;
+void main() { colour = vec4(hazed(lighted(tint, normalize(facing), at), length(from)), 1.0); }`;
+
+/** For the shadows only the depth counts. */
+export const DEPTH_FRAGMENT = `${HEADER}
+out vec4 colour;
+void main() { colour = vec4(1.0); }`;
+
+/** The finished picture of the city over the map, faded in while the camera comes down. */
+export const OVER_FRAGMENT = `${HEADER}
+uniform sampler2D picture;
+// The canvas, which can have more pixels than the picture.
+uniform vec2 viewport;
+uniform float strength;
+out vec4 colour;
+void main() { colour = texture(picture, gl_FragCoord.xy / viewport) * strength; }`;
+
+/** The air: haze over the map under the city, and the sky above the horizon. */
+export const AIR_FRAGMENT = `${HEADER}
+uniform mat3 look;
+uniform vec2 scale;
+uniform vec2 viewport;
+uniform vec3 hazeColour;
+uniform float haze;
+// The height of the eye over the ground in metres.
+uniform float eyeHeight;
+uniform float strength;
+out vec4 colour;
+void main() {
+  vec3 ray = normalize(look * vec3((gl_FragCoord.xy / viewport * 2.0 - 1.0) / scale, -1.0));
+  // The distance to a round Earth, or none where the ray passes over it.
+  const float R = 6371008.8;
+  float b = ray.z * (R + eyeHeight);
+  float inside = b * b - eyeHeight * (2.0 * R + eyeHeight);
+  bool sky = inside < 0.0 || b > 0.0;
+  if (sky) {
+    vec3 high = mix(hazeColour, vec3(0.36, 0.56, 0.80), smoothstep(0.0, 0.5, ray.z));
+    colour = vec4(high * strength, strength);
+    return;
+  }
+  float away = -b - sqrt(inside);
+  float cover = (1.0 - exp(-away * haze)) * strength;
+  colour = vec4(hazeColour * cover, cover);
+}`;

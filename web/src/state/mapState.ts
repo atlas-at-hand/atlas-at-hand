@@ -13,6 +13,7 @@ export const LAYERS = [
   'peoples',
   'wars',
   'names',
+  'cities',
 ] as const;
 export type LayerId = (typeof LAYERS)[number];
 /** Layers for measuring and comparing, folded away in the panel. */
@@ -39,11 +40,15 @@ export function variantOf(layer: LayerId, variants: MapState['variants']): strin
 export const VIEW_MODES = ['globe', 'flat', 'text'] as const;
 export type ViewMode = (typeof VIEW_MODES)[number];
 
-/** Camera position in degrees and metres above the ellipsoid. */
+/** Where the map looks, in degrees, and from how far away, in metres. */
 export interface Camera {
   lon: number;
   lat: number;
   height: number;
+  /** Degrees from looking straight down. Only close to the ground of a city (gl/view.ts). */
+  tilt?: number;
+  /** The compass direction that is up on the screen, in degrees from north. */
+  heading?: number;
 }
 
 export const STORY_KINDS = ['war', 'country', 'commander'] as const;
@@ -86,7 +91,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names'],
+  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names', 'cities'],
   mode: 'globe',
   release: 'dev',
   reconstruction: null,
@@ -98,18 +103,25 @@ export const DEFAULT_STATE: MapState = {
 
 /** Round to about 10 m and wrap longitude, as for the camera. */
 export function normalizePoint({ lat, lon }: { lat: number; lon: number }): { lat: number; lon: number } {
-  const { lat: a, lon: o } = normalizeCamera({ lat, lon, height: MIN_HEIGHT });
+  const { lat: a, lon: o } = normalizeCamera({ lat, lon, height: CLOSE });
   return { lat: a, lon: o };
 }
 
-/** Round to about 10 m, wrap longitude to [-180, 180), and clamp latitude and height. */
-export function normalizeCamera({ lon, lat, height }: Camera): Camera {
+/** Below this height 10 m are pixels one can see, so the camera keeps more decimals. */
+const CLOSE = 60_000;
+
+/** Round to about 10 m, or 0.1 m close to the ground, wrap longitude to [-180, 180), and clamp latitude and height. */
+export function normalizeCamera({ lon, lat, height, tilt = 0, heading = 0 }: Camera): Camera {
+  const digits = height < CLOSE ? 6 : 4;
   // Round before wrapping, or 179.99999 would round to 180 after the wrap.
-  const wrapped = ((((round(lon, 4) + 180) % 360) + 360) % 360) - 180;
+  const wrapped = ((((round(lon, digits) + 180) % 360) + 360) % 360) - 180;
+  const [leaning, turned] = [round(Math.min(90, Math.max(0, tilt)), 1), round(((((heading + 180) % 360) + 360) % 360) - 180, 1)];
   return {
-    lon: round(wrapped, 4),
-    lat: round(Math.min(90, Math.max(-90, lat)), 4),
+    lon: round(wrapped, digits),
+    lat: round(Math.min(90, Math.max(-90, lat)), digits),
     height: Math.round(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, height))),
+    ...(leaning && { tilt: leaning }),
+    ...(turned && { heading: turned }),
   };
 }
 

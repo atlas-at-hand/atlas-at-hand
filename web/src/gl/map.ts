@@ -1,7 +1,9 @@
 // The globe and flat map: what to draw, the camera, input, and recovery when the
 // browser drops the graphics context. React stays outside; views/GlView.tsx wraps this.
 
+import { CITIES } from '../city/cities';
 import type { Camera } from '../state/mapState';
+import { CityLayer, presence } from './cityLayer';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
@@ -12,7 +14,7 @@ import {
 import { ease } from './fade';
 import { HEIGHTS, levelFor, PICTURE, Terrain, type TerrainIndex, TileStore } from './terrain';
 import {
-  basis, between, EARTH_RADIUS_M, focal, limitCamera, metresPerPixel, pan, type Place, type Projection, unproject, type View, zoom,
+  basis, between, EARTH_RADIUS_M, floorAt, focal, limitCamera, look, metresPerPixel, MIN_VIEW_HEIGHT, orbit, pan, type Place, type Projection, unproject, type View, zoom,
 } from './view';
 
 /** A layer at one date. URLs are complete. */
@@ -35,9 +37,21 @@ export interface Dot extends Place {
   edge: string;
 }
 
+/** A city to show close up, in a year. */
+export interface CityScene {
+  /** One of city/cities.ts. */
+  id: string;
+  /** Its index.json, as a complete URL. */
+  url: string;
+  year: number;
+  /** The landmark to light up. */
+  landmark: string | null;
+}
+
 export interface MapEvents {
   onCamera: (camera: Camera) => void;
-  onPick: (place: Place) => void;
+  /** A click, and the landmark of a city under it. */
+  onPick: (place: Place, landmark: string | null) => void;
   onError: (error: unknown) => void;
 }
 
@@ -60,6 +74,10 @@ const MAX_PIXEL_RATIO = 2;
 /** A press that moves less than this, in CSS pixels, is a click. */
 const CLICK_DISTANCE = 5;
 const COAST_WIDTH = 1.3;
+/** A city gets ready below this height, in metres, a little before it shows. */
+const CITY_NEAR = 90_000;
+/** Dragging this many pixels turns the camera by one degree. */
+const PER_DEGREE = 3;
 /** Flying to another place takes this long, in milliseconds. */
 const FLIGHT = 700;
 const KEYS: Record<string, [number, number]> = {
@@ -87,6 +105,8 @@ interface Gpu {
   ramps: Map<string, WebGLTexture>;
   /** Made when a map first shows regions. */
   regions: RegionLayer | null;
+  /** Made when the camera first comes close to it. */
+  city: CityLayer | null;
 }
 
 export class GlobeMap {
@@ -97,10 +117,11 @@ export class GlobeMap {
   private shown: GridLayer[] = [];
   private dots: Dot[] = [];
   private scene: RegionScene | null = null;
+  private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
   private frame = 0;
-  private flight: { from: Camera; to: Camera; start: number } | null = null;
+  private flight: { from: Camera; to: Camera; start: number; takes: number } | null = null;
   private readonly followers = new Set<(view: View) => void>();
   /** Counts loads that are running, so tests can wait for the last one. */
   private loading = 0;
@@ -129,6 +150,7 @@ export class GlobeMap {
 
   destroy(): void {
     this.destroyed = true;
+    this.gpu?.city?.destroy();
     this.release.abort();
     this.resized.disconnect();
     cancelAnimationFrame(this.frame);
@@ -137,11 +159,13 @@ export class GlobeMap {
   }
 
   get view(): View {
-    return {
+    const view: View = {
       camera: this.camera,
       projection: this.projection,
       viewport: { width: this.canvas.clientWidth, height: this.canvas.clientHeight },
     };
+    const lift = this.gpu?.city?.lift(view);
+    return lift ? { ...view, lift } : view;
   }
 
   setCamera(camera: Camera): void {
@@ -157,7 +181,9 @@ export class GlobeMap {
   /** Move the camera there smoothly, or at once for a reader who wants less motion. Touching the map stops it. */
   fly(to: Camera): void {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.flight = { from: this.camera, to, start: still ? -Infinity : performance.now() };
+    // Down to a city there is far to go, and the eye wants to see where.
+    const deep = Math.min(to.height, this.camera.height) < MIN_VIEW_HEIGHT ? Math.abs(Math.log(to.height / this.camera.height)) * 260 : 0;
+    this.flight = { from: this.camera, to: limitCamera(to), start: still ? -Infinity : performance.now(), takes: FLIGHT + Math.min(2_000, deep) };
     this.redraw();
   }
 
@@ -194,6 +220,13 @@ export class GlobeMap {
   setRegions(scene: RegionScene | null): void {
     this.scene = scene;
     if (this.gpu) void this.showRegions(this.gpu);
+  }
+
+  /** Show a city close up, or none. */
+  setCity(city: CityScene | null): void {
+    this.city = city;
+    if (city && this.gpu?.city) this.gpu.city.show(city.year, city.landmark);
+    this.redraw();
   }
 
   /** Show these layers, bottom first, once all that they need has loaded. Until then the old ones stay. */
@@ -272,6 +305,7 @@ export class GlobeMap {
         gridRequests: new Map(),
         ramps: new Map(),
         regions: null,
+        city: null,
       };
       this.fillDots(this.gpu);
       this.redraw();
@@ -323,6 +357,31 @@ export class GlobeMap {
       if (this.gpu !== gpu || this.destroyed) return;
     }
     gpu.regions.show(this.scene);
+    this.redraw();
+  }
+
+  private cityMade: Gpu | null = null;
+
+  /** Prepare the city's layer once the camera comes near it. */
+  private async approach(gpu: Gpu, view: View): Promise<void> {
+    const scene = this.city;
+    const city = scene && CITIES.find(({ id }) => id === scene.id);
+    if (!city || gpu.city || this.cityMade === gpu || view.camera.height > CITY_NEAR || floorAt(view.camera) === MIN_VIEW_HEIGHT) return;
+    this.cityMade = gpu;
+    const fail = (error: unknown) => {
+      if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
+    };
+    this.loading++;
+    try {
+      const layer = await CityLayer.create(gpu.device, city, scene.url, this.url, () => this.redraw(), fail);
+      if (this.gpu !== gpu || this.destroyed) return layer.destroy();
+      gpu.city = layer;
+      if (this.city) layer.show(this.city.year, this.city.landmark);
+    } catch (error) {
+      fail(error);
+    } finally {
+      this.loading--;
+    }
     this.redraw();
   }
 
@@ -409,6 +468,10 @@ export class GlobeMap {
     }
     this.glide();
     const { view } = this;
+    void this.approach(gpu, view);
+    const city = this.city && gpu.city;
+    // Close to a city the colours of states would only hide what is there.
+    const quiet = city ? 1 - presence(view.camera.height) : 1;
     const sets = [...new Set(shown.flatMap((l) => ('terrain' in l ? [gpu.ready.get(l.terrain)!] : [])))];
     if (gpu.store) {
       gpu.store.want([...new Set([...(this.pinned ? [this.pinned] : []), ...sets.flatMap((set) => set.needs(view))])]);
@@ -425,28 +488,46 @@ export class GlobeMap {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    // What lies under the city need not be drawn.
+    const covered = Math.floor((city?.covered(view) ?? 0) * height);
+    const scissor = (on: boolean) => {
+      if (on && covered > 0) {
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(0, covered, width, height - covered);
+      } else gl.disable(gl.SCISSOR_TEST);
+    };
+    scissor(true);
     this.usePlace(gpu.passes.base, ratio);
     gpu.device.fill();
     const place = (program: Program) => this.usePlace(program, ratio);
     const relief = shown.find((layer) => layer.kind === 'relief' || layer.kind === 'landscape');
     if (relief?.kind === 'landscape') {
+      scissor(false);
       // Made here, before anything is drawn, since making them uses another target and program.
       for (const url of [relief.grid, relief.present]) gpu.device.ice(gpu.grids.get(url)!);
       gl.viewport(0, 0, width, height);
       gl.enable(gl.BLEND);
+      scissor(true);
     }
     if (relief) this.drawLayer(gpu, relief, ratio);
     const ground = relief && gpu.grids.get(relief.grid);
-    gpu.regions?.drawAreas(view, ratio, place, ground
+    scissor(false);
+    if (quiet > 0) gpu.regions?.drawAreas(view, ratio, place, ground
       ? (program) => {
           this.bindTerrain(gpu, program, gpu.ready.get(relief.terrain)!, ground);
           if (relief.kind !== 'landscape') return;
           this.bindPicture(gpu, program, relief.picture);
           this.bindShares(gpu, program, relief);
         }
-      : null);
+      : null, quiet);
+    scissor(true);
     for (const layer of shown) if (layer !== relief) this.drawLayer(gpu, layer, ratio);
-    gpu.regions?.drawLines(view, ratio, place);
+    scissor(false);
+    if (quiet > 0) gpu.regions?.drawLines(view, ratio, place, quiet);
+    if (city) {
+      city.draw(view, width, height);
+      gl.viewport(0, 0, width, height);
+    }
     if (gpu.dots.count > 0) {
       this.usePlace(gpu.points, ratio);
       gl.uniform1f(gpu.points.at('pixelRatio'), ratio);
@@ -456,7 +537,8 @@ export class GlobeMap {
 
     for (const drawn of this.followers) drawn(view);
 
-    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !gpu.regions?.busy && this.wanted.length === shown.length;
+    // Over a city the states are not drawn, and then they need not load either.
+    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !(quiet > 0 && gpu.regions?.busy) && !(this.city && gpu.city?.busy) && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 
@@ -552,6 +634,7 @@ export class GlobeMap {
     gl.uniform1f(pass.at('height'), height / EARTH_RADIUS_M);
     gl.uniform2f(pass.at('centre'), (lon * Math.PI) / 180, (lat * Math.PI) / 180);
     gl.uniformMatrix3fv(pass.at('axes'), false, basis(view.camera).flat());
+    gl.uniformMatrix3fv(pass.at('look'), false, look(view.camera, view.projection).flat());
   }
 
   private ramp(gpu: Gpu, stops: ColourStop[], pixels: (stops: ColourStop[]) => Uint8Array): WebGLTexture {
@@ -592,8 +675,8 @@ export class GlobeMap {
   /** Take the flight one frame further. */
   private glide(): void {
     if (!this.flight) return;
-    const { from, to, start } = this.flight;
-    const part = Math.min(1, (performance.now() - start) / FLIGHT);
+    const { from, to, start, takes } = this.flight;
+    const part = Math.min(1, (performance.now() - start) / takes);
     if (part >= 1) this.flight = null;
     this.place(part < 1 ? between(from, to, ease(part)) : to);
     this.events.onCamera(this.camera);
@@ -609,13 +692,17 @@ export class GlobeMap {
     const { signal } = this.release;
     const pointers = new Map<number, { x: number; y: number }>();
     let travelled = 0;
+    /** The right button, or a key with the left one, turns the camera instead of moving the map. */
+    let turning = false;
+    /** Two fingers that move up or down side by side lean the camera. Their first pixels say which it is. */
+    let two: { kind: 'unknown' | 'lean' | 'pinch'; from: { x: number; y: number }[] } | null = null;
     const spot = (event: PointerEvent | WheelEvent) => {
       const box = canvas.getBoundingClientRect();
       return { x: event.clientX - box.left, y: event.clientY - box.top };
     };
     const pinch = () => {
       const [a, b] = [...pointers.values()];
-      return a && b ? { spread: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null;
+      return a && b ? { spread: Math.hypot(a.x - b.x, a.y - b.y), angle: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null;
     };
     canvas.addEventListener('pointerdown', (event) => {
       canvas.setPointerCapture(event.pointerId);
@@ -624,7 +711,10 @@ export class GlobeMap {
       // A second finger makes it a pinch, never a click.
       else travelled = Infinity;
       pointers.set(event.pointerId, spot(event));
+      turning = pointers.size === 1 && (event.button === 2 || event.shiftKey || event.ctrlKey);
+      two = pointers.size === 2 ? { kind: this.camera.height < MIN_VIEW_HEIGHT ? 'unknown' : 'pinch', from: [...pointers.values()] } : null;
     }, { signal });
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault(), { signal });
     canvas.addEventListener('pointermove', (event) => {
       const last = pointers.get(event.pointerId);
       if (!last) return;
@@ -632,18 +722,34 @@ export class GlobeMap {
       pointers.set(event.pointerId, now);
       const after = pinch();
       if (before && after) {
+        if (two?.kind === 'unknown') {
+          const [a, b] = [...pointers.values()].map((p, i) => ({ x: p.x - two!.from[i]!.x, y: p.y - two!.from[i]!.y })) as [{ x: number; y: number }, { x: number; y: number }];
+          if (Math.max(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)) < 2 * CLICK_DISTANCE) return;
+          // One finger reports before the other, so the second may not have moved yet.
+          const level = Math.abs(Math.sin(after.angle)) < 0.6;
+          const along = [a, b].every((p) => Math.abs(p.y) >= Math.abs(p.x)) && a.y * b.y > 0;
+          if (!along && level && Math.min(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)) < 2) return;
+          two.kind = level && along ? 'lean' : 'pinch';
+        }
+        if (two?.kind === 'lean') {
+          this.move(orbit(this.view, (before.y - after.y) / PER_DEGREE, 0));
+          return;
+        }
         if (before.spread > 0 && after.spread > 0) this.move(zoom(this.view, before.spread / after.spread, after));
         this.move(pan(this.view, after.x - before.x, after.y - before.y));
+        const turn = Math.atan2(Math.sin(after.angle - before.angle), Math.cos(after.angle - before.angle));
+        if (this.camera.height < MIN_VIEW_HEIGHT) this.move(orbit(this.view, 0, (-turn * 180) / Math.PI));
         return;
       }
       travelled += Math.hypot(now.x - last.x, now.y - last.y);
-      if (travelled > CLICK_DISTANCE) this.move(pan(this.view, now.x - last.x, now.y - last.y));
+      if (travelled > CLICK_DISTANCE && turning) this.move(orbit(this.view, (last.y - now.y) / PER_DEGREE, (last.x - now.x) / PER_DEGREE));
+      else if (travelled > CLICK_DISTANCE) this.move(pan(this.view, now.x - last.x, now.y - last.y));
     }, { signal });
     canvas.addEventListener('pointerup', (event) => {
-      if (!pointers.delete(event.pointerId) || pointers.size > 0 || travelled > CLICK_DISTANCE) return;
+      if (!pointers.delete(event.pointerId) || pointers.size > 0 || travelled > CLICK_DISTANCE || turning) return;
       const { x, y } = spot(event);
       const place = unproject(this.view, x, y);
-      if (place) this.events.onPick(place);
+      if (place) this.events.onPick(place, (this.city && this.gpu?.city?.landmarkAt(this.view, x, y)) || null);
     }, { signal });
     canvas.addEventListener('pointercancel', (event) => pointers.delete(event.pointerId), { signal });
     canvas.addEventListener('wheel', (event) => {
@@ -655,7 +761,8 @@ export class GlobeMap {
     canvas.addEventListener('keydown', (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const step = KEYS[event.key];
-      if (step) this.move(pan(this.view, ...step));
+      if (step && event.shiftKey) this.move(orbit(this.view, step[1] / 12, -step[0] / 6));
+      else if (step) this.move(pan(this.view, ...step));
       else if (event.key === '+' || event.key === '=') this.move(zoom(this.view, 0.7));
       else if (event.key === '-') this.move(zoom(this.view, 1 / 0.7));
       else return;

@@ -23,7 +23,7 @@ const RELEASE = /^[a-z0-9][a-z0-9._-]*$/;
 const STORY = { war: /^[a-z0-9][a-z0-9-]*$/, commander: /^[a-z0-9][a-z0-9-]*$/, country: /^[a-z]{2}$/ };
 
 export function encodeState(state: MapState): string {
-  const { lat, lon, height } = state.camera;
+  const { lat, lon, height, tilt, heading } = state.camera;
   const params = new URLSearchParams({
     lat: String(lat),
     lon: String(lon),
@@ -34,6 +34,8 @@ export function encodeState(state: MapState): string {
     r: state.release,
   });
   // Optional parameters appear only when set, so ordinary links stay short.
+  if (tilt) params.set('tilt', String(tilt));
+  if (heading) params.set('turn', String(heading));
   if (state.compareYear !== null) params.set('t2', String(state.compareYear));
   if (state.reconstruction !== null) params.set('rec', state.reconstruction);
   const variants = Object.entries(state.variants).map(([layer, variant]) => `${layer}:${variant}`);
@@ -103,6 +105,8 @@ export function decodeState(search: string, defaults: MapState = DEFAULT_STATE):
       lat: number('lat', defaults.camera.lat),
       lon: number('lon', defaults.camera.lon),
       height: number('h', defaults.camera.height),
+      tilt: number('tilt', 0),
+      heading: number('turn', 0),
     }),
     year: clampYear(number('t', defaults.year)),
     layers: layers as LayerId[],

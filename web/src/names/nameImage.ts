@@ -62,6 +62,12 @@ export function labelLook({ kind, small }: Pick<Label, 'kind' | 'small'>): Look 
     : { font: `500 ${size}px ${BODY}`, size, ink: DARK, halo: 'rgb(255 255 255 / 70%)', haloWidth: 2.5, opacity: 0.85 };
 }
 
+/** A city's landmark. The best known have larger letters. */
+export function landmarkLook(furthest: number): Look {
+  const size = furthest > 5 ? 13 : 11.5;
+  return { font: `600 ${size}px ${BODY}`, size, ink: DARK, halo: LIGHT_HALO, haloWidth: 3 };
+}
+
 export const CAPITAL_LOOK: Look = { font: `500 11px ${BODY}`, size: 11, ink: DARK, halo: LIGHT_HALO, haloWidth: 3 };
 
 /** Two slopes facing each other, and water across the way: drawn around its own middle. */

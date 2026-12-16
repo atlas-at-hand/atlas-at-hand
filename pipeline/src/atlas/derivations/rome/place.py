@@ -1,0 +1,88 @@
+"""Where things are in the city: metres east and north of its middle, and the hand-written content."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import shapely
+import yaml
+from shapely.geometry.base import BaseGeometry
+
+from atlas.chronology import parse_year
+from atlas.derivations.common import EARTH_MEAN_RADIUS_M as RADIUS
+from atlas.paths import REPO
+
+CONTENT = REPO / "content" / "rome"
+# The middle of the city's plane, in the Forum. web/src/city/cities.ts has the same.
+LAT, LON = 41.8925, 12.4853
+# Half the side of the ground, and of the finer ground in the middle, in metres.
+HALF, INNER = 13_000.0, 3_200.0
+# A year that never comes, for what still stands. It fits the 16 bits the map stores.
+NOW = 9_999
+
+
+def to_plane(lon, lat) -> tuple[np.ndarray, np.ndarray]:
+    """Metres on the plane that touches the Earth at the city's middle, as the map's globe sees them."""
+    phi, at = np.radians(lat), np.radians(LAT)
+    away = np.radians(np.subtract(lon, LON))
+    return (RADIUS * np.cos(phi) * np.sin(away),
+            RADIUS * (np.sin(phi) * np.cos(at) - np.cos(phi) * np.sin(at) * np.cos(away)))
+
+
+def to_globe(x, y) -> tuple[np.ndarray, np.ndarray]:
+    """Longitude and latitude of a place on the plane."""
+    x, y = np.asarray(x, float) / RADIUS, np.asarray(y, float) / RADIUS
+    up, at = np.sqrt(1 - x * x - y * y), np.radians(LAT)
+    return (LON + np.degrees(np.arctan2(x, up * np.cos(at) - y * np.sin(at))),
+            np.degrees(np.arcsin(y * np.cos(at) + up * np.sin(at))))
+
+
+def plane(shape: BaseGeometry) -> BaseGeometry:
+    return shapely.transform(shape, lambda c: np.column_stack(to_plane(c[:, 0], c[:, 1])))
+
+
+def spot(at: list[float]) -> tuple[float, float]:
+    """A hand-written [latitude, longitude] in metres."""
+    x, y = to_plane(at[1], at[0])
+    return float(x), float(y)
+
+
+def area(points: list[list[float]]) -> BaseGeometry:
+    return shapely.make_valid(shapely.Polygon([spot(p) for p in points]))
+
+
+def line(points: list[list[float]]) -> BaseGeometry:
+    return shapely.LineString([spot(p) for p in points])
+
+
+def along(x: float, y: float, bearing: float, length: float) -> BaseGeometry:
+    """A straight line around a middle, in a compass direction."""
+    a = np.radians(bearing)
+    dx, dy = np.sin(a) * length / 2, np.cos(a) * length / 2
+    return shapely.LineString([(x - dx, y - dy), (x + dx, y + dy)])
+
+
+def year(value: int | str) -> int:
+    """A hand-written year: 79, "509 BCE" or "now"."""
+    if isinstance(value, int):
+        return value
+    return NOW if value == "now" else parse_year(value)
+
+
+def content(name: str, folder: Path = CONTENT):
+    return yaml.safe_load((folder / f"{name}.yaml").read_text())
+
+
+def polygons(shape: BaseGeometry) -> list[shapely.Polygon]:
+    """The areas of any shape, without empty ones and lines."""
+    return [p for p in shapely.get_parts(shapely.make_valid(shape), return_index=False).tolist()
+            for p in (shapely.get_parts(p).tolist()) if p.geom_type == "Polygon" and not p.is_empty]
+
+
+def rectangle(x: float, y: float, width: float, depth: float, turn: float) -> shapely.Polygon:
+    """`width` across the front and `depth` behind it, where the front faces the compass direction `turn`."""
+    a = np.radians(turn)
+    front, right = np.array([np.sin(a), np.cos(a)]), np.array([np.cos(a), -np.sin(a)])
+    return shapely.Polygon([np.array([x, y]) + sx * right * width / 2 + sy * front * depth / 2
+                            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))])

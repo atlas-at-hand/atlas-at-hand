@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { dataUrl } from '../data/catalogue';
-import { GlobeMap, type GridLayer } from '../gl/map';
+import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
 import type { RegionScene } from '../gl/regionLayer';
 import type { Projection, View } from '../gl/view';
+import type { CityName } from '../city/names';
 import { NameLayer, type NameScene } from '../names/nameLayer';
 import { t } from '../i18n';
 import type { Step, War } from '../wars/wars';
+import { CameraButtons } from './CameraButtons';
 import { StepOverlay } from './StepOverlay';
 import type { Camera } from '../state/mapState';
 
@@ -49,13 +51,17 @@ interface Props {
   /** States, borders and inland water. */
   regions: RegionScene | null;
   names: NameScene | null;
+  /** A city to show close up. */
+  city: CityScene | null;
+  /** Its names in that year. */
+  cityNames: readonly CityName[] | null;
   /** True while something for this view still loads outside the map. */
   waiting: boolean;
   link: CameraLink;
   onCameraChange: (camera: Camera) => void;
   /** The inspected point, drawn as a marker. */
   marker: Point | null;
-  onPick: (point: Point) => void;
+  onPick: (point: Point, landmark: string | null) => void;
   /** Credits for the layers on screen. */
   credits: string[];
   /** The step of a war to show, and the number of the marker whose text is open. */
@@ -70,7 +76,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, names, waiting, link, marker, credits, story, label, testId } = props;
+  const { release, mode, camera, layers, regions, names, city, cityNames, waiting, link, marker, credits, story, label, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
@@ -101,7 +107,10 @@ export function GlView(props: Props) {
           // Frames can come so slowly that the map seems to rest on the way.
           if (!created.flying) settle = window.setTimeout(() => latest.current.onCameraChange(created.view.camera), SETTLE);
         },
-        onPick: (place) => latest.current.onPick(nameLayer.current?.snap(place) ?? place),
+        onPick: (place, landmark) => {
+          const found = nameLayer.current?.landmarkAt(place) ?? landmark;
+          latest.current.onPick(found ? place : (nameLayer.current?.snap(place) ?? place), found);
+        },
         onError: fail,
       });
     } catch (cause) {
@@ -128,6 +137,7 @@ export function GlView(props: Props) {
     map?.setLayers(layers);
   }, [map, layers]);
   useEffect(() => map?.setRegions(regions), [map, regions]);
+  useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {
     if (!map) return;
@@ -138,6 +148,7 @@ export function GlView(props: Props) {
     };
   }, [map]);
   useEffect(() => nameLayer.current?.show(names), [map, names]);
+  useEffect(() => nameLayer.current?.showCity(cityNames), [map, cityNames]);
   useEffect(() => {
     map?.setDots(marker ? [{ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' }] : []);
   }, [map, marker]);
@@ -158,6 +169,7 @@ export function GlView(props: Props) {
           onOpen={story.onMarker}
         />
       )}
+      {map && city && <CameraButtons map={map} />}
       {label && <div className="view-label">{label}</div>}
       {error && (
         <p className="map-error" role="alert">

@@ -1,17 +1,20 @@
 """Terrain tiles, and the case that the WebGL renderer must pass.
 
 shared/gl-case/ is a small made-up release: two terrain sets, one slice, the land
-mask and classes computed here without tiles, and the world of made_up_world.py. web/e2e/gl.spec.ts draws the
+mask and classes computed here without tiles, the world of made_up_world.py and the
+town of made_up_city.py. web/e2e draws the
 same files and compares. Set ATLAS_WRITE_GL_CASE=1 to write the files again after
 changing a format.
 """
 
+import gzip
 import io
 import json
 import os
 from pathlib import Path
 
 import numpy as np
+from made_up_city import write_city
 from made_up_world import write_world
 from PIL import Image
 
@@ -127,6 +130,7 @@ def write_case(out: Path) -> None:
 def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypatch):
     def write(out: Path) -> None:
         write_world(out, tmp_path / "work")
+        write_city(out)
         write_case(out)
 
     if os.environ.get("ATLAS_WRITE_GL_CASE"):
@@ -141,6 +145,9 @@ def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypa
             # Encoders may pack the same numbers into different bytes.
             a, b = (np.asarray(Image.open(root / name).convert("RGBA")) for root in (made, CASE))
             np.testing.assert_array_equal(a, b)
+        elif name.endswith(".bin"):
+            a, b = (gzip.decompress((root / name).read_bytes()) for root in (made, CASE))
+            assert a == b, name
         else:
             a, b = (json.loads((root / name).read_text()) for root in (made, CASE))
             for document in (a, b):

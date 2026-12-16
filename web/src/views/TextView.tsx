@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { formatYear } from '../chronology';
+import { type CityIndex, nameIn, phaseAt, stageAt } from '../city/model';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
 import { formatResolution, shownDate, sourceDate } from '../data/describe';
@@ -7,6 +8,7 @@ import { type Moment, useHolders } from '../data/vectors';
 import type { Names } from '../names/names';
 import { eraLabels, locale, t } from '../i18n';
 import { type Peoples } from '../regions/peoples';
+import { peopleIn } from './CityPanel';
 import { polityName, type Timeline } from '../regions/timeline';
 import type { MapState } from '../state/mapState';
 
@@ -21,9 +23,12 @@ interface Props {
   timeline: Timeline | null;
   peoples: Peoples | null;
   names: Names | null;
+  city: VectorSet | null;
+  /** The city under the camera, if it is close. */
+  cityIndex: CityIndex | null;
 }
 
-export function TextView({ state, moment, active, compare, vectors, timeline, peoples, names }: Props) {
+export function TextView({ state, moment, active, compare, vectors, timeline, peoples, names, city, cityIndex }: Props) {
   return (
     <article className="text-view" data-testid="text-view">
       <h2>{formatYear(state.year, locale, eraLabels)}</h2>
@@ -50,6 +55,8 @@ export function TextView({ state, moment, active, compare, vectors, timeline, pe
               <LayerDetails entry={entry} compared={compare?.find((c) => c.layer === layer)} />
             ) : set ? (
               <VectorDetails set={set} moment={moment} timeline={timeline} peoples={peoples} names={names} />
+            ) : layer === 'cities' && city ? (
+              <CityDetails set={city} index={cityIndex} year={state.year} />
             ) : (
               <p>{t('noData')}</p>
             )}
@@ -57,6 +64,28 @@ export function TextView({ state, moment, active, compare, vectors, timeline, pe
         );
       })}
     </article>
+  );
+}
+
+function CityDetails({ set, index, year }: { set: VectorSet; index: CityIndex | null; year: number }) {
+  if (!index) return <p>{t('cityEnterText', { city: set.title })}</p>;
+  const stage = index.stages[stageAt(index.stages, year)];
+  const standing = index.landmarks.filter((mark) => phaseAt(mark, year)).map((mark) => nameIn(mark, year)).sort((a, b) => a.localeCompare(b));
+  return (
+    <>
+      <p>{stage ? <><strong>{stage.title}.</strong> {stage.text}</> : t('cityBefore', { date: formatYear(index.first_year, locale, eraLabels) })}</p>
+      <dl>
+        <dt>{t('cityPeople')}</dt>
+        <dd>{peopleIn(index, year) ?? t('uncertaintyUnknown')}</dd>
+        {standing.length > 0 && <><dt>{t('cityStands', { date: formatYear(year, locale, eraLabels) })}</dt><dd>{standing.join('; ')}</dd></>}
+        <dt>{t('method')}</dt>
+        <dd>{index.method}</dd>
+        <dt>{t('uncertainty')}</dt>
+        <dd>{index.uncertainty}</dd>
+        <dt>{t('source')}</dt>
+        <dd>{set.citation}</dd>
+      </dl>
+    </>
   );
 }
 

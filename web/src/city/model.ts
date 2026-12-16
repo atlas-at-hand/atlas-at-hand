@@ -1,0 +1,206 @@
+// What a release knows of a city (pipeline/src/atlas/derivations/rome). Places are metres
+// east and north of the city's middle, on the plane that touches the Earth there.
+
+/** How a landmark looked: whole, or as what time left of it. The pipeline's checks know the same words. */
+export type Look = 'whole' | 'ruin' | 'early' | 'grass' | 'garden' | 'castle' | 'floor' | 'vaults';
+
+export type Shape =
+  | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
+  | { kind: 'tholos'; diameter: number; height: number; columns: number }
+  | { kind: 'pantheon'; height: number }
+  | { kind: 'amphitheatre'; length: number; width: number; height: number; arena: [number, number]; storeys: number; gap?: [number, number] }
+  | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean }
+  | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
+  | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
+  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
+  | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
+  | {
+      kind: 'church'; width: number; depth: number; height: number; brick?: boolean; facade?: boolean; transept?: number; atrium?: number; towers?: number;
+      dome?: { along: number; diameter: number; top: number };
+      tower?: { x: number; y: number; side: number; height: number };
+    }
+  | { kind: 'baths'; width: number; depth: number; height: number; precinct?: [number, number] }
+  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble'; roof?: 'tiles' | 'flat' }
+  | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
+  | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
+  | { kind: 'column'; height: number; diameter: number }
+  | { kind: 'obelisk'; height: number }
+  | { kind: 'pyramid'; side: number; height: number }
+  | { kind: 'tower'; side: number; height: number; steps?: number }
+  | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' }
+  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' }
+  | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
+  | { kind: 'monument'; width: number; depth: number; height: number }
+  | { kind: 'basilica'; width: number; depth: number; height: number; dome?: number }
+  | { kind: 'statue'; height: number }
+  | { kind: 'steps'; width: number; depth: number; height: number }
+  | {
+      kind: 'outline'; height: number; storey?: number;
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
+      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
+      domes?: { at: [number, number]; diameter: number; top: number }[];
+      towers?: { at: [number, number]; side: number; height: number }[];
+    };
+
+export interface Phase {
+  /** Astronomical years: it shows from the first until before the second. */
+  from: number;
+  to: number;
+  look: Look;
+  shape?: Shape;
+}
+
+export interface Landmark {
+  id: string;
+  name: string;
+  /** What it was called before a year. */
+  earlier?: { name: string; until: number };
+  at: [x: number, y: number, z: number];
+  lat: number;
+  lon: number;
+  /** The compass direction of its front. */
+  turn: number;
+  /** 1 for the best known, whose names show first. */
+  rank: number;
+  /** Metres from the ground to its name. */
+  top: number;
+  shape: Shape;
+  phases: Phase[];
+  /** Its outline today: areas of rings around its place, in metres. */
+  outline?: [number, number][][][];
+  built: string;
+  text: string;
+  sources: string[];
+  /** How sure its place and its shape are. */
+  evidence: 'standing' | 'excavated' | 'inferred';
+}
+
+export interface Line {
+  kind: 'wall' | 'bridge' | 'aqueduct';
+  name: string;
+  from: number;
+  to: number;
+  width: number;
+  height: number;
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete';
+  span?: number;
+  towers?: number;
+  /** The side the towers stand out on, going along the points: 1 for the right. */
+  towerSide?: 1 | -1;
+  /** x, y, and the heights of its foot and its top above the sea. */
+  points: [number, number, number, number][];
+}
+
+/** Streets and roads, as strips on the ground. */
+export interface Way {
+  from: number;
+  to: number;
+  width: number;
+  surface: 'stone' | 'earth' | 'asphalt' | 'rail';
+  points: [number, number][];
+}
+
+export interface Stage {
+  year: number;
+  title: string;
+  text: string;
+  view: { at: [lat: number, lon: number]; height: number; tilt: number; heading: number };
+  sources: string[];
+}
+
+export interface Population {
+  year: number;
+  low: number;
+  high: number;
+  kind: 'estimate' | 'count';
+  source?: string;
+  note?: string;
+}
+
+export interface Quarter {
+  name: string;
+  lat: number;
+  lon: number;
+  z: number;
+  kind: 'hill' | 'quarter' | 'water';
+  from: number;
+  to: number;
+}
+
+export interface TileEntry {
+  path: string;
+  x: number;
+  y: number;
+  buildings: number;
+  /** The years its first building came and its last one went. */
+  from: number;
+  to: number;
+  /** Metres above the sea: its lowest ground and its highest roof. */
+  low: number;
+  high: number;
+}
+
+export interface CityIndex {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  /** Half the side of the ground, and of the finer ground in the middle, in metres. */
+  half: number;
+  inner: number;
+  first_year: number;
+  ground: string;
+  inner_ground: string;
+  cover: string;
+  land: string;
+  /** Heights are stored in steps of this many metres above `low`. */
+  step: number;
+  low: number;
+  tile: number;
+  tiles: TileEntry[];
+  landmarks: Landmark[];
+  lines: Line[];
+  ways: Way[];
+  stages: Stage[];
+  population: Population[];
+  quarters: Quarter[];
+  /** The lake in Nero's garden, and the park around it: the middle and the half sides of an oval. */
+  lake: { at: [number, number]; size: [number, number]; from: number; to: number };
+  park: CityIndex['lake'];
+  method: string;
+  uncertainty: string;
+  attribution: string;
+  sources: { name: string; licence: string; url: string }[];
+}
+
+export const shownIn = (year: number, { from, to }: { from: number; to: number }): boolean => year >= from && year < to;
+
+/** What a landmark is called in a year. */
+export const nameIn = ({ name, earlier }: Pick<Landmark, 'name' | 'earlier'>, year: number): string => (earlier && year < earlier.until ? earlier.name : name);
+
+/** The phase of a landmark in a year, or null when nothing of it shows. */
+export const phaseAt = (landmark: Landmark, year: number): Phase | null => landmark.phases.find((phase) => shownIn(year, phase)) ?? null;
+
+/** The stage that a year belongs to, or -1 before the first. */
+export function stageAt(stages: readonly Stage[], year: number): number {
+  let at = -1;
+  while (at + 1 < stages.length && stages[at + 1]!.year <= year) at++;
+  return at;
+}
+
+/** The range of the number of inhabitants in a year, on a straight line between the years that have one. */
+export function populationAt(list: readonly Population[], year: number): { low: number; high: number; given: Population | null } | null {
+  const next = list.findIndex((entry) => entry.year >= year);
+  if (next === 0 && list[0]!.year !== year) return null;
+  if (next < 0) {
+    const last = list.at(-1);
+    return last ? { low: last.low, high: last.high, given: last } : null;
+  }
+  const to = list[next]!;
+  if (to.year === year) return { low: to.low, high: to.high, given: to };
+  const from = list[next - 1]!;
+  const part = (year - from.year) / (to.year - from.year);
+  // Numbers that grow tenfold are better joined by factors than by differences.
+  const mix = (a: number, b: number) => a * (b / a) ** part;
+  return { low: mix(from.low, to.low), high: mix(from.high, to.high), given: null };
+}

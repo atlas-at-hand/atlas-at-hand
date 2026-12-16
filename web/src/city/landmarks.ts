@@ -1,0 +1,737 @@
+// The city's landmarks as solids, each made from the recipe in content/rome/landmarks.yaml. Sizes are those of the
+// recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
+
+import earcut from 'earcut';
+import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
+import type { Landmark, Line, Look, Phase, Shape } from './model';
+import { circle, dice, oval, rectangle, Solids } from './solids';
+
+type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
+
+const MARBLE = S.marble;
+const roofed = (look: Look) => look !== 'ruin';
+
+/** Add everything a landmark was, each phase with its years. */
+export function addLandmark(out: Solids, landmark: Landmark): void {
+  for (const phase of landmark.phases) {
+    out.shown(phase.from, phase.to);
+    const { at: [x, y, z], turn } = landmark;
+    out.at({ x, y, z, turn });
+    draw(out, phase.shape ?? landmark.shape, phase, landmark);
+  }
+}
+
+function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Landmark): void {
+  switch (shape.kind) {
+    case 'temple': return temple(out, shape, look);
+    case 'tholos': return tholos(out, shape, look);
+    case 'pantheon': return pantheon(out, shape);
+    case 'amphitheatre': return amphitheatre(out, shape, look, landmark.turn);
+    case 'stadium': return stadium(out, shape);
+    case 'theatre': return theatre(out, shape, look);
+    case 'circus': return circus(out, shape, look);
+    case 'court': return court(out, shape, look);
+    case 'hall': return hall(out, shape, look);
+    case 'church': return church(out, shape);
+    case 'baths': return baths(out, shape, look);
+    case 'palace': return palace(out, shape, look);
+    case 'drum': return drum(out, shape, look);
+    case 'arch': return arch(out, shape);
+    case 'column': return column(out, shape);
+    case 'obelisk': return obelisk(out, shape);
+    case 'pyramid': return void pyramid(out, shape.side, 0, shape.height);
+    case 'tower': return tower(out, shape);
+    case 'block': return block(out, shape);
+    case 'rotunda': return rotunda(out, shape, look);
+    case 'colonnade': return colonnade(out, shape);
+    case 'monument': return monument(out, shape);
+    case 'basilica': return saintPeter(out, shape);
+    case 'statue': return statue(out, shape);
+    case 'steps': return steps(out, shape);
+    case 'outline': return outline(out, shape, look, landmark);
+  }
+}
+
+/** Walls that fell, higher in some places than in others, along a line. Both sides show. */
+function ragged(out: Solids, points: readonly (readonly [number, number])[], low: number, high: number, surface: Surface, thick: number, seed: number, closed = true): void {
+  const random = dice(seed);
+  const last = closed ? points.length : points.length - 1;
+  let rest = 0.4 + random() * 0.6;
+  for (let i = 0; i < last; i++) {
+    const [a, b] = [points[i]!, points[(i + 1) % points.length]!];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const parts = Math.max(1, Math.round(length / 7));
+    const [nx, ny] = [((b[1] - a[1]) / length) * thick, (-(b[0] - a[0]) / length) * thick];
+    for (let j = 0; j < parts; j++) {
+      rest = Math.min(1, Math.max(0.12, rest + (random() - 0.5) * 0.7));
+      // Gaps where a door or a whole stretch is gone.
+      if (random() < 0.16) continue;
+      const at = (k: number): [number, number] => [a[0] + ((b[0] - a[0]) * k) / parts, a[1] + ((b[1] - a[1]) * k) / parts];
+      const [p, q] = [at(j), at(j + 1)];
+      out.prism([p, [p[0] + nx, p[1] + ny], [q[0] + nx, q[1] + ny], q], low - 2, low + (high - low) * rest, surface);
+    }
+  }
+}
+
+function steps3(out: Solids, width: number, y: number, depth: number, high: number, surface: Surface): void {
+  const count = Math.max(2, Math.min(8, Math.round(high / 0.7)));
+  for (let i = 0; i < count; i++) out.box(0, y + (depth * (i + 0.5)) / count, width, depth / count, -2, high * (1 - i / count), surface);
+}
+
+function temple(out: Solids, { width, depth, podium, column: high, front, around, standing }: Of<'temple'>, look: Look): void {
+  const stone = MARBLE;
+  const stair = podium * 1.5;
+  // The middle of the building with its steps is the middle of the recipe.
+  out.box(0, 0, width, depth, -4, podium, S.travertine);
+  steps3(out, width * 0.8, depth / 2, stair, podium, S.travertine);
+  const [w, d] = [width - high / 6, depth - high / 6];
+  const gap = w / (front - 1);
+  const radius = Math.min(high / 17, gap / 3.2);
+  const along = Math.round(d / gap);
+  const spots: [number, number][] = [];
+  for (let i = 0; i < front; i++) spots.push([-w / 2 + i * gap, d / 2]);
+  const rows = around ? along : 2;
+  for (let j = 1; j <= rows; j++) for (const side of [-1, 1]) spots.push([(side * w) / 2, d / 2 - (j * d) / along]);
+  if (around) for (let i = 1; i < front - 1; i++) spots.push([-w / 2 + i * gap, -d / 2]);
+  const beam = high * 0.22;
+  if (look === 'ruin') {
+    const left = spots.slice(0, standing ?? 3);
+    for (const [x, y] of left) out.column(x, y, podium, high, stone, radius);
+    if (left.length > 1) {
+      const [from, to] = [left[0]!, left[Math.min(left.length, front) - 1]!];
+      out.box((from[0] + to[0]) / 2, from[1], to[0] - from[0] + radius * 3, radius * 2.4, podium + high, podium + high + beam, stone);
+    }
+    return;
+  }
+  for (const [x, y] of spots) out.column(x, y, podium, high, stone, radius);
+  const porch = around ? gap * 1.6 : gap * 2.3;
+  const room = around ? w - gap * 2 : w;
+  const back = around ? -d / 2 + gap * 1.2 : -d / 2;
+  const front0 = d / 2 - porch;
+  out.box(0, (front0 + back) / 2, room, front0 - back, podium, podium + high, S.plaster);
+  out.box(0, front0 + 0.1, Math.min(5, room * 0.3), 0.5, podium, podium + high * 0.6, S.bronze);
+  out.box(0, 0, w + radius * 3, d + radius * 3, podium + high, podium + high + beam, stone);
+  out.gable(0, 0, w + radius * 3, d + radius * 3, podium + high + beam, (w / 2) * 0.36, S.tiles, stone);
+}
+
+function tholos(out: Solids, { diameter, height, columns }: Of<'tholos'>, look: Look): void {
+  const r = diameter / 2;
+  out.round(0, 0, -2, 1.4, r + 1.2, r + 1.2, S.travertine, 24).disc(0, 0, 1.4, r + 1.2, S.travertine);
+  const high = height * 0.62;
+  const standing = look === 'ruin' ? 3 : columns;
+  for (let i = 0; i < standing; i++) {
+    const angle = (i / columns) * 2 * Math.PI;
+    out.column(r * Math.cos(angle), r * Math.sin(angle), 1.4, high, MARBLE, high / 20);
+  }
+  if (look === 'ruin') return;
+  out.round(0, 0, 1.4, 1.4 + high, r * 0.68, r * 0.68, MARBLE, 20);
+  out.round(0, 0, 1.4 + high, 2.6 + high, r + 0.5, r + 0.5, MARBLE, 24).round(0, 0, 2.6 + high, height, r + 0.9, 0.4, S.tiles, 24);
+}
+
+function pantheon(out: Solids, { height }: Of<'pantheon'>): void {
+  const wall = patterned(S.brick, MATERIAL.plain, 0, 0);
+  out.round(0, 0, -2, height * 0.7, 27.5, 27.5, wall, 40);
+  // The dome is steps of concrete outside, and flat towards the opening.
+  const rings: [number, number][] = [[27.5, 0.7], [25.5, 0.74], [24, 0.79], [22.4, 0.84], [20, 0.885]];
+  for (const [i, [r, low]] of rings.entries()) {
+    const [inner, top] = rings[i + 1] ?? [18.5, 0.91];
+    out.round(0, 0, height * low, height * low, r, inner + 0.4, S.lead, 40);
+    out.round(0, 0, height * low, height * top, inner + 0.4, inner, S.lead, 40);
+  }
+  out.dome(0, 0, height * 0.91, 18.5, height * 0.1, S.lead, { sides: 40, open: 4.4 });
+  out.disc(0, 0, height * 0.985, 4.4, S.dark, 20);
+  out.box(0, 29, 34, 8, -2, height * 0.68, wall, S.tiles);
+  for (let row = 0; row < 3; row++) {
+    for (let i = 0; i < 8; i++) if (row === 0 || [0, 2, 5, 7].includes(i)) out.column(-14.7 + i * 4.2, 45.5 - row * 4.3, 1, 14, S.granite, 0.75);
+  }
+  out.box(0, 39.5, 34, 14.5, -2, 1, S.travertine).box(0, 39.5, 33.5, 14, 15, 18.5, MARBLE);
+  out.gable(0, 38.5, 33.5, 16, 18.5, 6.4, S.tiles, MARBLE);
+}
+
+/** Whether a compass direction lies within [from, to), going clockwise. */
+const within = (bearing: number, [from, to]: readonly [number, number]) => ((bearing - from + 720) % 360) < ((to - from + 360) % 360);
+
+function amphitheatre(out: Solids, { length, width, height, arena, storeys, gap }: Of<'amphitheatre'>, look: Look, turn: number): void {
+  const sides = 80;
+  const ring = (share: number) => oval(arena[0] + (length - arena[0]) * share, arena[1] + (width - arena[1]) * share, sides);
+  const [outer, second, inner] = [ring(1), ring(0.86), ring(0)];
+  const storey = height / (storeys + 0.12);
+  const round = (Math.PI * (length + width)) / 2 / sides;
+  const face = { ...S.travertine, material: MATERIAL.arcade, a: round, b: storey } as Surface;
+  const broken = look === 'ruin';
+  const random = dice(length);
+  const floor = 0.4;
+  out.lid(inner, floor, broken ? S.brick : S.sand);
+  if (broken) {
+    // The floor is gone, and the passages below it lie open.
+    for (let i = -4; i <= 4; i++) out.box(i * (arena[1] / 11), 0, 1.2, arena[0] * 0.8 * Math.sqrt(1 - (i / 5.5) ** 2), floor, floor + 1.6, S.brick);
+  }
+  for (let i = 0; i < sides; i++) {
+    const j = (i + 1) % sides;
+    const angle = ((i + 0.5) / sides) * 360;
+    // The oval's angle runs anticlockwise from the building's right.
+    const bearing = (turn + 90 - angle + 720) % 360;
+    const gone = broken && gap !== undefined && within(bearing, gap);
+    const at = (points: typeof outer, k: number, z: number) => [points[k]![0], points[k]![1], z] as const;
+    const wall = (points: typeof outer, high: number, surface: Surface) => out.wall(points[i]!, points[j]!, -2, high, surface, i * round);
+    const top = broken ? height * (0.56 + random() * 0.07) : height * 0.8;
+    if (!gone) {
+      wall(outer, height, face);
+      out.wall(second[j]!, second[i]!, top - 3, height, S.travertine);
+      out.quad(at(outer, i, height), at(outer, j, height), at(second, j, height), at(second, i, height), S.travertine);
+    } else {
+      wall(second, top, face);
+    }
+    const low = at(inner, i, 4);
+    const [p, q] = [broken ? ring(0.8) : second, broken ? top : height * 0.8];
+    out.quad(at(p, i, q), low, at(inner, j, 4), at(p, j, q), broken ? S.brick : patterned(MARBLE, MATERIAL.seats, 1, 1));
+    if (broken) out.quad(at(second, i, top), at(p, i, q), at(p, j, q), at(second, j, top), S.travertine);
+    out.wall(inner[j]!, inner[i]!, floor, 4, MARBLE);
+  }
+}
+
+/** A sports ground of today: banks of seats around grass, with a roof over the seats if it has one. */
+function stadium(out: Solids, { length, width, height, field, roof }: Of<'stadium'>): void {
+  const sides = 48;
+  const shape = (l: number, w: number) => oval(l, w, sides);
+  const [outer, inner, cover] = [shape(length, width), shape(field[0], field[1]), shape(field[0] * 0.5 + length * 0.5, field[1] * 0.5 + width * 0.5)];
+  out.lid(inner, 0.6, { ...S.grass });
+  out.lid(rectangle(0, 0, field[1] * 0.62, field[0] * 0.66), 0.9, { ...S.grass, colour: [98, 140, 72] });
+  for (let i = 0; i < sides; i++) {
+    const j = (i + 1) % sides;
+    out.wall(outer[i]!, outer[j]!, -2, height, patterned(S.concrete, MATERIAL.flats, 5, 5));
+    out.quad([...outer[i]!, height], [...inner[i]!, 1.5], [...inner[j]!, 1.5], [...outer[j]!, height], S.concrete);
+    if (roof) {
+      const white = { ...MARBLE };
+      out.quad([...outer[i]!, height + 8], [...outer[j]!, height + 8], [...cover[j]!, height + 11], [...cover[i]!, height + 11], white);
+      out.quad([...outer[j]!, height + 8], [...outer[i]!, height + 8], [...cover[i]!, height + 11], [...cover[j]!, height + 11], white);
+    }
+  }
+}
+
+function theatre(out: Solids, { diameter, height, storeys, palace: above }: Of<'theatre'>, look: Look): void {
+  const r = diameter / 2;
+  const storey = height / storeys;
+  const broken = look === 'ruin';
+  // The seats are the half circle behind the stage, which stands at the front.
+  const range = broken ? ([200, 300] as const) : ([180, 360] as const);
+  const sides = broken ? 18 : 32;
+  const span = ((range[1] - range[0]) * Math.PI) / 180;
+  const top = broken ? storey * 2 : height;
+  out.round(0, 0, -2, top, r, r, { ...S.travertine, material: MATERIAL.arcade, a: (span * r) / sides, b: storey }, sides, range);
+  out.round(0, 0, top, top, r, r * 0.86, S.travertine, sides, range);
+  if (above) {
+    out.round(0, 0, top, top + above, r * 0.98, r * 0.98, patterned(S.plaster, MATERIAL.windows, 4, 5), sides, range);
+    out.round(0, 0, top + above, top + above + 3, r * 1.01, r * 0.72, S.tiles, sides, range);
+    out.round(0, 0, top + above + 3, 3, r * 0.72, r * 0.7, S.plaster, sides, range);
+    return;
+  }
+  out.round(0, 0, top, broken ? top * 0.7 : 2, r * 0.86, broken ? r * 0.6 : r * 0.3, broken ? S.brick : patterned(MARBLE, MATERIAL.seats, 1, 1), sides, range);
+  if (broken) return;
+  out.disc(0, 0, 1, r * 0.3, MARBLE, 24);
+  // The stage, as wide as the seats and as high.
+  out.box(0, r * 0.16, diameter * 0.98, r * 0.24, -2, height * 0.82, patterned(MARBLE, MATERIAL.colonnade, 4, storey), null);
+  out.gableAcross(0, r * 0.16, diameter * 0.98, r * 0.24, height * 0.82, 3, S.tiles, MARBLE);
+}
+
+/** Seats along a track, round at the front and straight at the back, where the races start. */
+function circus(out: Solids, { length, width, height, obelisks }: Of<'circus'>, look: Look): void {
+  const r = width / 2;
+  const bank = Math.min(r * 0.42, height * 1.35);
+  const end = length / 2 - r;
+  const line = (inset: number): [number, number][] => {
+    const points: [number, number][] = [[r - inset, -length / 2]];
+    for (let i = 0; i <= 16; i++) {
+      const angle = (i / 16) * Math.PI;
+      points.push([(r - inset) * Math.cos(angle), end + (r - inset) * Math.sin(angle)]);
+    }
+    return [...points, [-r + inset, -length / 2]];
+  };
+  const [outer, inner] = [line(0), line(bank)];
+  if (look === 'ruin') {
+    out.lid(inner, 0.3, S.grass);
+    return ragged(out, outer, 0, height * 0.6, S.brick, 2.5, length, false);
+  }
+  if (look === 'grass') {
+    // Its shape in the ground: banks around a long hollow.
+    out.lid(inner, 0.3, S.grass);
+    for (let i = 0; i + 1 < outer.length; i++) out.quad([...outer[i]!, 3], [...inner[i]!, 0.3], [...inner[i + 1]!, 0.3], [...outer[i + 1]!, 3], S.grass);
+    return;
+  }
+  const timber = look === 'early';
+  const face = timber ? patterned({ ...S.plaster, colour: [150, 118, 84] }, MATERIAL.plain, 0, 0) : patterned(S.travertine, MATERIAL.arcade, 5, height / 3);
+  out.lid(inner, 0.4, S.sand);
+  let along = 0;
+  for (let i = 0; i + 1 < outer.length; i++) {
+    const [a, b, c, d] = [outer[i]!, outer[i + 1]!, inner[i + 1]!, inner[i]!];
+    out.wall(a, b, -2, height, face, along);
+    along += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    out.quad([...a, height], [...d, 2], [...c, 2], [...b, height], timber ? face : patterned(MARBLE, MATERIAL.seats, 1, 1));
+    out.wall(c, d, 0.4, 2, S.travertine);
+  }
+  // Seen from outside the ends of the two banks are closed, with the starting gates between them.
+  for (const side of [-1, 1]) {
+    const [x0, x1] = [side * r, side * (r - bank)];
+    const [a, b, c] = [[x0, -length / 2, -2], [x1, -length / 2, 2], [x0, -length / 2, height]] as const;
+    if (side < 0) out.triangle(a, b, c, S.travertine);
+    else out.triangle(b, a, c, S.travertine);
+  }
+  if (timber) return;
+  out.box(0, -length / 2 + 4, (r - bank) * 2, 8, -2, height * 0.45, patterned(MARBLE, MATERIAL.arcade, 5, height * 0.45));
+  const spine = length * 0.55;
+  out.box(0, 0, 6, spine, 0.4, 1.8, MARBLE);
+  for (let i = 0; i < obelisks; i++) {
+    out.box(0, obelisks === 1 ? 0 : -spine / 4 + (i * spine) / 2, 4, 4, 1.8, 4, MARBLE);
+    needle(out, 0, obelisks === 1 ? 0 : -spine / 4 + (i * spine) / 2, 4, 24 + i * 6);
+  }
+  for (const y of [-spine / 2, spine / 2]) for (const x of [-1.5, 0, 1.5]) out.round(x, y, 1.8, 7, 0.9, 0.1, S.bronze, 8);
+}
+
+/** A square or a garden with halls of columns around it. */
+function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'court'>, look: Look): void {
+  const floor = { paving: S.paving, marble: MARBLE, grass: S.grass, water: S.water }[ground ?? 'paving'];
+  const [w, d] = [width - 2 * porch, depth - 2 * porch];
+  out.lid(rectangle(0, 0, w + 0.2, d + 0.2), 0.35, floor);
+  if (look === 'ruin') {
+    ragged(out, rectangle(0, 0, width, depth), 0, height * 0.5, S.brick, 1, width * 7 + depth);
+    const random = dice(width);
+    for (let i = 0; i < 10; i++) out.column((random() - 0.5) * w, (random() < 0.5 ? -0.5 : 0.5) * d, 0.3, 2 + random() * height * 0.6, MARBLE, 0.6);
+    return;
+  }
+  const row = patterned(MARBLE, MATERIAL.colonnade, Math.max(2.5, height / 2.6), height * 0.82);
+  // Each side is a long hall that opens inwards. The front can be left out.
+  const halls: [number, number, number, number, 0 | 1 | 2 | 3][] = [
+    [0, -depth / 2 + porch / 2, width, porch, 2], [width / 2 - porch / 2, 0, porch, d, 3], [-width / 2 + porch / 2, 0, porch, d, 1],
+    ...(open ? [] : [[0, depth / 2 - porch / 2, width, porch, 0] as [number, number, number, number, 0]]),
+  ];
+  for (const [x, y, across, deep, inside] of halls) {
+    const ring = rectangle(x, y, across, deep);
+    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : S.plaster));
+    if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
+    else out.gable(x, y, across, deep, height, across * 0.2, S.tiles, S.plaster);
+  }
+}
+
+/** A hall with a high nave and lower aisles: a Roman basilica, or a building like one. */
+function hall(out: Solids, { width, depth, height, apse, face }: Of<'hall'>, look: Look): void {
+  const wall = { arches: patterned(MARBLE, MATERIAL.arcade, 6, height * 0.32), columns: patterned(MARBLE, MATERIAL.colonnade, 4.5, height * 0.6), brick: patterned(S.brick, MATERIAL.windows, 6, height * 0.4) }[face ?? 'arches'];
+  if (look === 'ruin') return ragged(out, rectangle(0, 0, width, depth), 0, height * 0.45, S.brick, 2, width * 3 + depth);
+  if (look === 'vaults') {
+    // The three vaults of the north aisle still stand.
+    out.box(-width / 2 + width * 0.13, 0, width * 0.26, depth, -2, height * 0.72, patterned(S.brick, MATERIAL.arcade, depth / 3.2, height * 0.68), S.brick);
+    return void out.box(0, 0, width, depth, -2, 0.8, S.paving);
+  }
+  if (look === 'floor') {
+    out.box(0, 0, width, depth, -2, 1, S.paving);
+    for (let i = 0; i < 7; i++) out.column(width * 0.3, -depth * 0.4 + i * depth * 0.13, 1, 1.5 + (i % 3) * 1.2, S.travertine, 0.7);
+    return;
+  }
+  const [low, nave] = [height * 0.58, width * 0.5];
+  out.box(0, 0, width, depth, -2, low, wall, null);
+  out.hip(0, 0, width, depth, low, (width - nave) * 0.14, S.tiles);
+  out.box(0, 0, nave, depth * 0.9, low, height * 0.86, patterned(S.plaster, MATERIAL.windows, 5, height * 0.3), null);
+  out.gable(0, 0, nave, depth * 0.9, height * 0.86, height * 0.14, S.tiles, S.plaster);
+  if (apse) {
+    out.round(0, -depth / 2, -2, height * 0.7, nave * 0.42, nave * 0.42, S.brick, 14, [180, 360]);
+    out.round(0, -depth / 2, height * 0.7, height * 0.8, nave * 0.45, 0.2, S.tiles, 14, [180, 360]);
+  }
+}
+
+function church(out: Solids, shape: Of<'church'>): void {
+  const { width, depth, height, dome, tower: bells, towers, facade, atrium, brick } = shape;
+  const wall = patterned(brick ? S.brick : S.plaster, MATERIAL.windows, 6, height * 0.45);
+  const nave = width * 0.48;
+  out.box(0, 0, width, depth, -3, height * 0.55, wall, null).hip(0, 0, width, depth, height * 0.55, height * 0.12, S.tiles);
+  out.box(0, 0, nave, depth, height * 0.5, height * 0.84, wall, null).gable(0, 0, nave, depth, height * 0.84, height * 0.16, S.tiles, S.plaster);
+  if (shape.transept) {
+    const y = -depth * 0.27;
+    out.box(0, y, shape.transept, nave, -3, height * 0.84, wall, null).gableAcross(0, y, shape.transept, nave, height * 0.84, height * 0.16, S.tiles, S.plaster);
+  }
+  out.round(0, -depth / 2, -3, height * 0.7, nave * 0.4, nave * 0.4, wall, 12, [180, 360]);
+  out.round(0, -depth / 2, height * 0.7, height * 0.8, nave * 0.43, 0.2, S.tiles, 12, [180, 360]);
+  if (facade) {
+    const front = patterned(S.travertine, MATERIAL.colonnade, width / 8, height * 0.5);
+    out.box(0, depth / 2 + 1, width * 1.04, 3, -3, height * 0.62, front, S.travertine);
+    out.box(0, depth / 2 + 1, nave * 1.15, 3, height * 0.6, height * 1.08, front, S.travertine);
+    out.gable(0, depth / 2 + 1, nave * 1.15, 3, height * 1.08, height * 0.13, S.travertine, S.travertine, 0.2);
+  }
+  if (dome) domed(out, 0, dome.along * depth, height * 0.8, dome.diameter, dome.top);
+  for (const side of towers ? [-1, 1] : []) bellTower(out, side * width * 0.42, depth / 2 - 1, width * 0.17, towers!, S.travertine);
+  if (bells) bellTower(out, bells.x, bells.y, bells.side, bells.height, S.brick);
+  if (atrium) {
+    const y = depth / 2 + atrium / 2;
+    out.lid(rectangle(0, y, width * 0.8, atrium), 0.3, S.paving);
+    for (const side of [-1, 1]) out.box(side * width * 0.4, y, 5, atrium, -3, 7, patterned(S.plaster, MATERIAL.colonnade, 3, 5), S.tiles);
+    out.box(0, depth / 2 + atrium, width * 0.8 + 5, 6, -3, 8, patterned(S.plaster, MATERIAL.colonnade, 3, 5), S.tiles);
+  }
+}
+
+function bellTower(out: Solids, x: number, y: number, side: number, height: number, surface: Surface): void {
+  out.box(x, y, side, side, -3, height * 0.93, patterned(surface, MATERIAL.windows, side / 2.4, 4.6), null);
+  out.hip(x, y, side, side, height * 0.93, height * 0.07, S.tiles, 0.3);
+}
+
+/** A drum with windows, a dome and a lantern, up to a height. */
+function domed(out: Solids, x: number, y: number, low: number, diameter: number, top: number, surface: Surface = S.lead): void {
+  const r = diameter / 2;
+  const lantern = r * 0.42;
+  const rise = Math.min(r * 1.15, (top - low - lantern) * 0.7);
+  const drumTop = top - lantern - rise;
+  out.round(x, y, low - 3, drumTop, r * 1.05, r * 1.05, patterned(S.plaster, MATERIAL.windows, r * 0.5, drumTop - low + 3), 24);
+  out.round(x, y, drumTop, drumTop, r * 1.12, r, S.travertine, 24);
+  out.dome(x, y, drumTop, r, rise, surface, { open: r * 0.16 });
+  out.round(x, y, drumTop + rise * 0.96, top - lantern * 0.25, r * 0.16, r * 0.14, S.travertine, 10);
+  out.round(x, y, top - lantern * 0.25, top, r * 0.17, 0.05, surface, 10);
+}
+
+/** The great baths: a vaulted cold hall in the middle, a round hot hall at the front, a court for exercise on each side. */
+function baths(out: Solids, { width, depth, height, precinct }: Of<'baths'>, look: Look): void {
+  const [side, middle] = [width * 0.24, width * 0.52];
+  const brick = patterned(S.brick, MATERIAL.arcade, 9, height * 0.5);
+  const hot = Math.min(middle * 0.17, depth * 0.17);
+  if (precinct) {
+    const [w, d] = precinct;
+    out.lid(rectangle(0, 0, w, d), 0.15, look === 'ruin' ? S.grass : { ...S.grass, colour: [121, 141, 84] });
+    if (look !== 'ruin') {
+      const row = patterned(S.plaster, MATERIAL.colonnade, 4, 6);
+      for (const [x, y, across, deep] of [[0, -d / 2, w, 9], [0, d / 2, w, 9], [-w / 2, 0, 9, d], [w / 2, 0, 9, d]] as const) {
+        out.box(x, y, across, deep, -3, 7, row, null);
+        if (across > deep) out.gableAcross(x, y, across, deep, 7, 2, S.tiles, S.plaster);
+        else out.gable(x, y, across, deep, 7, 2, S.tiles, S.plaster);
+      }
+    } else ragged(out, rectangle(0, 0, w, d), 0, 7, S.brick, 1.5, w);
+  }
+  if (look === 'ruin') {
+    for (const [x, y, across, deep, high] of [
+      [0, 0, middle, depth * 0.42, 1], [-middle / 2 - side / 2, 0, side, depth * 0.9, 0.6], [middle / 2 + side / 2, 0, side, depth * 0.9, 0.6],
+      [0, -depth * 0.34, middle * 0.8, depth * 0.24, 0.75], [0, depth * 0.3, middle * 0.5, depth * 0.2, 0.7],
+    ] as const) ragged(out, rectangle(x, y, across, deep), 0, height * high, S.brick, 3, width + x * 3 + y);
+    ragged(out, circle(0, depth / 2, hot, 14), 0, height * 0.95, S.brick, 3, width + 5);
+    return;
+  }
+  // The cold hall under three vaults, higher than everything around it.
+  out.box(0, 0, middle * 0.62, depth * 0.24, -3, height * 0.86, brick, null);
+  for (const x of [-1, 0, 1]) out.gable((x * middle * 0.62) / 3, 0, (middle * 0.62) / 3, depth * 0.24, height * 0.86, height * 0.14, S.tiles, S.plaster, 0);
+  out.box(0, 0, middle, depth * 0.5, -3, height * 0.5, brick, S.paving);
+  out.box(0, depth * 0.31, middle * 0.8, depth * 0.16, -3, height * 0.55, brick, S.paving);
+  // The open pool behind it.
+  out.lid(rectangle(0, -depth * 0.32, middle * 0.5, depth * 0.12), 0.6, S.water);
+  out.box(0, -depth * 0.46, middle, depth * 0.06, -3, height * 0.6, brick, S.tiles);
+  for (const x of [-1, 1]) out.box(x * middle * 0.39, -depth * 0.34, middle * 0.22, depth * 0.2, -3, height * 0.45, brick, S.paving);
+  out.round(0, depth * 0.42, -3, height * 0.8, hot, hot, brick, 24).dome(0, depth * 0.42, height * 0.8, hot, height * 0.22, S.tiles);
+  for (const x of [-1, 1]) {
+    const middleOf = x * (middle / 2 + side / 2);
+    out.lid(rectangle(middleOf, 0, side * 0.6, depth * 0.5), 0.5, S.paving);
+    const ring = rectangle(middleOf, 0, side, depth * 0.92);
+    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -3, height * 0.45, brick));
+    for (const [cx, cy, across, deep] of [
+      [middleOf - side * 0.4, 0, side * 0.2, depth * 0.92], [middleOf + side * 0.4, 0, side * 0.2, depth * 0.92],
+      [middleOf, -depth * 0.36, side * 0.6, depth * 0.2], [middleOf, depth * 0.36, side * 0.6, depth * 0.2],
+    ] as const) out.box(cx, cy, across, deep, 0, height * 0.45, patterned(S.plaster, MATERIAL.colonnade, 4, height * 0.36), S.paving);
+  }
+}
+
+/** Wings around one or more courts. */
+function palace(out: Solids, { width, depth, height, courts, wing, storey, colour, roof }: Of<'palace'>, look: Look): void {
+  const face = { brick: S.brick, plaster: S.plaster, travertine: S.travertine, marble: MARBLE }[colour ?? 'plaster'];
+  const wall = patterned(face, MATERIAL.windows, 4.2, storey ?? 6);
+  if (look === 'ruin') {
+    for (let i = 0; i < courts; i++) {
+      const w = width / courts;
+      ragged(out, rectangle(-width / 2 + w * (i + 0.5), 0, w * 0.96, depth), 0, height * 0.6, S.brick, 2, width + i);
+      ragged(out, rectangle(-width / 2 + w * (i + 0.5), 0, w * 0.5, depth * 0.5), 0, height * 0.45, S.brick, 1.5, depth + i);
+    }
+    return;
+  }
+  const ring = rectangle(0, 0, width, depth);
+  ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -4, height, wall));
+  const cover = roof === 'flat' ? S.paving : S.tiles;
+  const beam = (x: number, y: number, across: number, deep: number) => {
+    if (roof === 'flat') return void out.lid(rectangle(x, y, across, deep), height, cover);
+    if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.17, cover, face, 0.5);
+    else out.gable(x, y, across, deep, height, across * 0.17, cover, face, 0.5);
+  };
+  for (const side of [-1, 1]) beam(0, side * (depth / 2 - wing / 2), width, wing);
+  const step = (width - wing) / courts;
+  for (let i = 0; i <= courts; i++) beam(-width / 2 + wing / 2 + i * step, 0, wing, depth);
+  for (let i = 0; i < courts; i++) {
+    const [x, w, d] = [-width / 2 + wing / 2 + (i + 0.5) * step, step - wing, depth - 2 * wing];
+    if (w < 2 || d < 2) continue;
+    const inner = rectangle(x, 0, w, d);
+    inner.forEach((from, k) => out.wall(inner[(k + 1) % 4]!, from, 0, height, patterned(face, MATERIAL.arcade, 4.2, storey ?? 6)));
+    out.lid(inner, 0.4, S.paving);
+  }
+}
+
+/** A great round tomb, and the castle one of them became. */
+function drum(out: Solids, { base, diameter, height, top }: Of<'drum'>, look: Look): void {
+  const r = diameter / 2;
+  const stone = look === 'castle' ? patterned({ ...S.brick, colour: [196, 160, 116] }, MATERIAL.blocks, 0, 0) : patterned(S.travertine, MATERIAL.blocks, 0, 0);
+  if (look === 'ruin' || look === 'garden') {
+    out.round(0, 0, -2, height * 0.34, r, r, S.brick, 40).round(0, 0, height * 0.34, height * 0.3, r, r * 0.72, look === 'garden' ? S.foliage : S.grass, 40);
+    out.round(0, 0, height * 0.3, 3, r * 0.72, r * 0.6, S.brick, 40).disc(0, 0, 3, r * 0.6, look === 'garden' ? S.foliage : S.sand, 40);
+    return;
+  }
+  const foot = base ? height * 0.2 : 0;
+  if (base) out.box(0, 0, base, base, -2, foot, stone, S.paving);
+  const wall = height * (top === 'trees' ? 0.3 : 0.55);
+  out.round(0, 0, foot - 2, wall, r, r, stone, 48);
+  if (look === 'castle') {
+    out.round(0, 0, wall, wall + 3, r + 1.2, r + 1.2, patterned(stone, MATERIAL.arcade, 1.6, 3), 48).disc(0, 0, wall + 3, r + 1.2, S.paving, 48);
+    out.box(0, 0, r * 0.95, r * 0.7, wall + 3, height * 0.86, patterned(S.plaster, MATERIAL.windows, 4, 5), null).hip(0, 0, r * 0.95, r * 0.7, height * 0.86, 3, S.tiles);
+    out.box(0, 0, 2.4, 2.4, height * 0.86, height * 0.92, S.travertine).round(0, 0, height * 0.92, height, 1, 0.3, S.bronze, 6);
+    for (const [x, y] of rectangle(0, 0, base! * 0.94, base! * 0.94)) {
+      out.round(x, y, -2, height * 0.34, 8, 8, stone, 12).disc(x, y, height * 0.34, 8, S.paving, 12);
+    }
+    return;
+  }
+  if (top === 'trees') {
+    out.round(0, 0, wall, height * 0.62, r, r * 0.45, S.foliage, 40);
+    out.round(0, 0, height * 0.62, height * 0.8, r * 0.36, r * 0.36, S.travertine, 24).round(0, 0, height * 0.8, height * 0.92, r * 0.36, 2, S.foliage, 24);
+  } else {
+    out.round(0, 0, wall, wall + height * 0.14, r, r * 0.5, S.foliage, 40);
+    out.box(0, 0, r * 0.55, r * 0.55, wall, height * 0.84, MARBLE);
+  }
+  out.box(0, 0, 3, 3, height * 0.8, height * 0.92, MARBLE).round(0, 0, height * 0.9, height, 1.3, 0.5, S.bronze, 7);
+}
+
+function arch(out: Solids, { width, depth, height, openings, four }: Of<'arch'>): void {
+  // The middle opening is twice as wide as those beside it.
+  const main = openings === 3 ? width * 0.26 : width * 0.4;
+  const beside = openings === 3 ? width * 0.135 : 0;
+  const attic = height * 0.72;
+  const gaps: [number, number, number][] = [[0, main, height * 0.56]];
+  if (beside) for (const side of [-1, 1]) gaps.push([side * width * 0.315, beside, height * 0.37]);
+  gaps.sort((a, b) => a[0] - b[0]);
+  let x = -width / 2;
+  for (const [middle, wide, high] of [...gaps, [width / 2, 0, 0] as [number, number, number]]) {
+    const edge = middle - wide / 2;
+    out.box((x + edge) / 2, 0, edge - x, depth, -2, attic, MARBLE);
+    x = middle + wide / 2;
+    if (!wide) continue;
+    // The round head of the opening, as steps of stone that close in on it.
+    const spring = high - wide / 2;
+    for (let i = 0; i < 6; i++) {
+      const [a, b] = [(i / 6) * wide - wide / 2, ((i + 1) / 6) * wide - wide / 2];
+      const rise = Math.sqrt(Math.max(0, (wide / 2) ** 2 - Math.min(Math.abs(a), Math.abs(b)) ** 2));
+      out.box(middle + (a + b) / 2, 0, b - a, depth, spring + rise, attic, MARBLE);
+      out.quad([middle + a, depth / 2, spring + rise], [middle + b, depth / 2, spring + rise], [middle + b, -depth / 2, spring + rise], [middle + a, -depth / 2, spring + rise], MARBLE);
+    }
+  }
+  out.box(0, 0, width * 1.03, depth * 1.08, attic, attic + height * 0.05, S.travertine).box(0, 0, width * 0.97, depth * 0.95, attic, height, MARBLE);
+  if (!four && openings) for (const side of [-1, 1]) for (const at of openings === 3 ? [-0.47, -0.19, 0.19, 0.47] : [-0.42, 0.42]) out.column(at * width, side * (depth / 2 + 0.5), height * 0.12, height * 0.58, S.granite, height / 45);
+}
+
+function column(out: Solids, { height, diameter }: Of<'column'>): void {
+  const r = diameter / 2;
+  const foot = height * 0.15;
+  out.box(0, 0, diameter * 1.6, diameter * 1.6, -1, foot, MARBLE);
+  out.round(0, 0, foot, height * 0.86, r, r * 0.9, patterned(MARBLE, MATERIAL.blocks, 0, 0), 16);
+  out.box(0, 0, diameter * 1.25, diameter * 1.25, height * 0.86, height * 0.89, MARBLE);
+  out.round(0, 0, height * 0.89, height * 0.92, r * 0.5, r * 0.5, MARBLE, 8).round(0, 0, height * 0.92, height, 0.7, 0.3, S.bronze, 6);
+}
+
+function needle(out: Solids, x: number, y: number, low: number, high: number): void {
+  const [a, b] = [high * 0.05, high * 0.034];
+  const [foot, head] = [rectangle(x, y, 2 * a, 2 * a), rectangle(x, y, 2 * b, 2 * b)];
+  foot.forEach((from, i) => {
+    const j = (i + 1) % 4;
+    out.quad([...from, low], [...foot[j]!, low], [...head[j]!, low + high * 0.92], [...head[i]!, low + high * 0.92], S.granite);
+    out.triangle([...head[i]!, low + high * 0.92], [...head[j]!, low + high * 0.92], [x, y, low + high], S.granite);
+  });
+}
+
+function obelisk(out: Solids, { height }: Of<'obelisk'>): void {
+  out.box(0, 0, height * 0.2, height * 0.2, -1, height * 0.16, S.travertine);
+  needle(out, 0, 0, height * 0.16, height * 0.84);
+}
+
+function pyramid(out: Solids, side: number, low: number, high: number): void {
+  const ring = rectangle(0, 0, side, side);
+  ring.forEach((from, i) => out.triangle([...from, low - 1], [...ring[(i + 1) % 4]!, low - 1], [0, 0, high], { ...MARBLE, material: MATERIAL.blocks }));
+}
+
+function tower(out: Solids, { side, height, steps: levels }: Of<'tower'>): void {
+  let low = -3;
+  for (let i = 0; i < (levels ?? 1); i++) {
+    const [wide, high] = [side * (1 - i * 0.22), (height * (i + 1)) / (levels ?? 1)];
+    out.box(0, 0, wide, wide, low, high, patterned(S.brick, MATERIAL.windows, wide / 2.2, 7), S.paving);
+    for (const [x, y] of [...rectangle(0, 0, wide - 1, wide - 1), [0, wide / 2 - 0.5], [0, -wide / 2 + 0.5], [wide / 2 - 0.5, 0], [-wide / 2 + 0.5, 0]] as [number, number][]) out.box(x, y, 1, 1, high, high + 1.3, S.brick);
+    low = high;
+  }
+}
+
+function block(out: Solids, { width, depth, height, style, roof }: Of<'block'>): void {
+  const wall = {
+    brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4, 5.5), marble: patterned(MARBLE, MATERIAL.windows, 5, 7),
+    columns: patterned(MARBLE, MATERIAL.colonnade, 5, height * 0.8), arches: patterned({ ...MARBLE, colour: [232, 226, 210] }, MATERIAL.arcade, width / 9, height / 6.6),
+    glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), flats: patterned({ ...S.concrete, colour: [222, 214, 198] }, MATERIAL.flats, 4, 3.2), concrete: patterned(S.concrete, MATERIAL.terrace, 0, 0),
+  }[style];
+  out.box(0, 0, width, depth, -3, height, wall, roof === 'hip' ? null : S.concrete);
+  if (roof === 'hip') out.hip(0, 0, width, depth, height, Math.min(width, depth) * 0.17, S.tiles);
+}
+
+function rotunda(out: Solids, { diameter, height, dome: rise, surface, aisle }: Of<'rotunda'>, look: Look): void {
+  const r = diameter / 2;
+  const wall = patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
+  if (look === 'ruin') return ragged(out, circle(0, 0, r, 10), 0, height, S.brick, 1.8, diameter);
+  if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, S.tiles, 32);
+  out.round(0, 0, -2, height, r, r, wall, 32);
+  const cover = surface === 'concrete' ? S.concrete : S.tiles;
+  if (rise) out.dome(0, 0, height, r * 1.02, rise, cover, { sides: 32 });
+  else out.round(0, 0, height, height + r * 0.35, r * 1.04, 0.2, cover, 32);
+}
+
+/** The two arms around the square in front of Saint Peter's. */
+function colonnade(out: Solids, { length, width, height, deep }: Of<'colonnade'>): void {
+  const face = patterned(S.travertine, MATERIAL.colonnade, 4.4, height * 0.78);
+  for (const side of [0, 180]) {
+    const [from, to] = [side - 62, side + 62];
+    const spot = (i: number, inset: number): [number, number] => {
+      const angle = ((from + ((to - from) * i) / 28) * Math.PI) / 180;
+      return [(width / 2 - inset) * Math.cos(angle), (length / 2 - inset) * Math.sin(angle)];
+    };
+    for (let i = 0; i < 28; i++) {
+      const [a, b, c, d] = [spot(i, 0), spot(i + 1, 0), spot(i + 1, deep), spot(i, deep)];
+      out.wall(a, b, -2, height, face, i * 5).wall(c, d, -2, height, face, i * 5);
+      out.quad([...a, height], [...b, height], [...c, height], [...d, height], S.travertine);
+      if (i % 2 === 0) out.box(d[0], d[1], 1.2, 1.2, height, height + 4, S.travertine);
+    }
+    for (const [i, flip] of [[0, false], [28, true]] as const) {
+      const [p, q] = [spot(i, 0), spot(i, deep)];
+      if (flip) out.wall(p, q, -2, height, S.travertine);
+      else out.wall(q, p, -2, height, S.travertine);
+    }
+  }
+  out.lid(oval(length - 2 * deep, width - 2 * deep, 48), 0.3, S.paving);
+}
+
+/** The monument to Victor Emmanuel II. */
+function monument(out: Solids, { width, depth, height }: Of<'monument'>): void {
+  const white = { ...MARBLE, colour: [244, 242, 236] as const };
+  const level = height * 0.42;
+  steps3(out, width * 0.3, depth * 0.1, depth * 0.4, level * 0.75, white);
+  for (const side of [-1, 1]) out.box(side * width * 0.32, depth * 0.06, width * 0.34, depth * 0.5, -5, level * 0.6, white);
+  out.box(0, -depth * 0.18, width, depth * 0.6, -5, level, patterned(white, MATERIAL.windows, 7, 9), white);
+  out.box(0, -depth * 0.28, width * 0.8, depth * 0.2, level, height * 0.8, patterned(white, MATERIAL.colonnade, width / 21, height * 0.34), white);
+  for (const side of [-1, 1]) {
+    out.box(side * width * 0.42, -depth * 0.24, width * 0.12, depth * 0.3, level, height * 0.84, patterned(white, MATERIAL.colonnade, width / 34, height * 0.34), white);
+    out.box(side * width * 0.42, -depth * 0.24, width * 0.05, depth * 0.1, height * 0.84, height, S.bronze);
+  }
+  out.box(0, depth * 0.03, 8, 14, level * 0.75, level + 4, white).box(0, depth * 0.03, 3.5, 9, level + 4, level + 13, S.bronze);
+}
+
+/** Saint Peter's: a long nave, two arms, the great dome with two small ones, and the wide front. */
+function saintPeter(out: Solids, { width, depth, height, dome }: Of<'basilica'>): void {
+  const wall = patterned(S.travertine, MATERIAL.colonnade, 9, height * 0.8);
+  const cross = -depth * 0.19;
+  out.box(0, depth * 0.02, width * 0.44, depth * 0.92, -4, height, wall, S.paving);
+  out.box(0, cross, width, width * 0.3, -4, height, wall, S.paving);
+  out.box(0, cross, width * 0.72, width * 0.72, -4, height, wall, S.paving);
+  for (const [x, y, range] of [[0, -depth * 0.44, [180, 360]], [width * 0.5, cross, [-90, 90]], [-width * 0.5, cross, [90, 270]]] as const) {
+    out.round(x, y, -4, height, width * 0.13, width * 0.13, wall, 14, range).round(x, y, height, height + 4, width * 0.135, 0.2, S.lead, 14, range);
+  }
+  out.gable(0, depth * 0.06, width * 0.2, depth * 0.7, height, 7, S.lead, S.travertine);
+  const front = depth / 2 - 4;
+  out.box(0, front, 114, 12, -4, 45, patterned(S.travertine, MATERIAL.colonnade, 9.5, 36), S.travertine);
+  for (let i = -6; i <= 6; i++) out.box(i * 8.4, front + 4, 1.6, 1.6, 45, 51, S.travertine);
+  if (!dome) return;
+  for (const side of [-1, 1]) domed(out, side * width * 0.23, cross + width * 0.23, height, 12, height + 24);
+  domed(out, 0, cross, height, 47, dome);
+  const r = 23.5;
+  for (let i = 0; i < 16; i++) {
+    const angle = ((i + 0.5) / 16) * 2 * Math.PI;
+    out.column((r + 3) * Math.cos(angle), cross + (r + 3) * Math.sin(angle), height + 2, 15, S.travertine, 1.2);
+  }
+}
+
+function statue(out: Solids, { height }: Of<'statue'>): void {
+  const foot = height * 0.2;
+  out.box(0, 0, height * 0.35, height * 0.35, -1, foot, MARBLE);
+  out.round(0, 0, foot, height * 0.6, height * 0.05, height * 0.07, S.bronze, 8).round(0, 0, height * 0.6, height * 0.88, height * 0.075, height * 0.05, S.bronze, 8);
+  out.round(0, 0, height * 0.88, height, height * 0.035, height * 0.03, S.bronze, 8);
+}
+
+/** A wide flight of steps down a slope. */
+function steps(out: Solids, { width, depth, height }: Of<'steps'>): void {
+  for (let i = 0; i < 12; i++) out.box(0, depth / 2 - ((i + 0.5) * depth) / 12, width * (i === 5 || i === 6 ? 1.25 : 1), depth / 12, -3, (height * (i + 1)) / 12, S.travertine);
+}
+
+/** A building drawn from its outline today. */
+function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: rings }: Landmark): void {
+  if (!rings) return;
+  out.at({ x: at[0], y: at[1], z: at[2], turn: 0 });
+  const face = {
+    brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
+    marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
+    ruin: S.brick, lead: S.lead,
+  }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
+  const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
+  const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
+  for (const [outer, ...holes] of rings) {
+    if (!outer) continue;
+    if (look === 'ruin') {
+      ragged(out, outer, 0, shape.height, S.brick, 1.5, Math.round(outer[0]![0] * 10));
+      continue;
+    }
+    for (const ring of [outer, ...holes]) {
+      let along = 0;
+      ring.forEach((from, i) => {
+        const to = ring[(i + 1) % ring.length]!;
+        out.wall(from, to, -4, height, face, along);
+        along += Math.hypot(to[0] - from[0], to[1] - from[1]);
+      });
+    }
+    const flat = [outer, ...holes].flat();
+    const starts = holes.map((_, i) => [outer, ...holes].slice(0, i + 1).reduce((sum, ring) => sum + ring.length, 0));
+    const corners = earcut(flat.flat(), starts);
+    for (let i = 0; i < corners.length; i += 3) {
+      const [a, b, c] = [flat[corners[i]!]!, flat[corners[i + 1]!]!, flat[corners[i + 2]!]!];
+      const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
+      out.triangle([...a, height], [...(up ? b : c), height], [...(up ? c : b), height], roof);
+    }
+  }
+  for (const { at: [x, y], diameter, top } of look === 'ruin' ? [] : shape.domes ?? []) domed(out, x, y, height, diameter, top, shape.roof === 'tiles' ? S.lead : undefined);
+  for (const { at: [x, y], side, height: high } of look === 'ruin' ? [] : shape.towers ?? []) bellTower(out, x, y, side, high, shape.wall === 'brick' ? S.brick : S.travertine);
+}
+
+/** A wall around the city, a bridge or an aqueduct: a strip with a height and a width along a line. */
+export function addLine(out: Solids, line: Line): void {
+  const { points, width } = line;
+  out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : S.travertine;
+  const sides = line.kind === 'wall' ? { ...stone, material: MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  let along = 0;
+  let next = 0;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [a, b] = [points[i]!, points[i + 1]!];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 0.5) continue;
+    const [nx, ny] = [((b[1] - a[1]) / length) * (width / 2), (-(b[0] - a[0]) / length) * (width / 2)];
+    const corner = (p: typeof a, side: number, z: number) => [p[0] + nx * side, p[1] + ny * side, z] as const;
+    // Points of a wall and of a bridge carry the ground or the water under them, and the top above it.
+    const [la, lb, ha, hb] = [a[2], b[2], a[3], b[3]];
+    for (const side of [1, -1]) {
+      const [p, q] = side === 1 ? [a, b] : [b, a];
+      const [lp, lq, hp, hq] = side === 1 ? [la, lb, ha, hb] : [lb, la, hb, ha];
+      const [s, e] = side === 1 ? [along, along + length] : [along + length, along];
+      out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
+        [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
+    }
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : stone);
+    if (line.towers) {
+      for (; next < along + length; next += line.towers) {
+        const t = (next - along) / length;
+        const z = [la + (lb - la) * t, ha + (hb - ha) * t];
+        const [x, y] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        const turn = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
+        const side = line.towerSide ?? 1;
+        out.at({ x: x + (nx / width) * 2 * side * 2, y: y + (ny / width) * 2 * side * 2, z: 0, turn });
+        out.box(0, 0, width + 3.6, 7.5, z[0]!, z[1]! + 4, stone);
+        for (const [cx, cy] of rectangle(0, 0, width + 2.6, 6.5)) out.box(cx, cy, 1, 1, z[1]! + 4, z[1]! + 5.2, stone);
+        out.at({ x: 0, y: 0, z: 0, turn: 0 });
+      }
+    }
+    along += length;
+  }
+}

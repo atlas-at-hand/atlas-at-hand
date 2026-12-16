@@ -148,8 +148,9 @@ export class RegionLayer {
     this.changed();
   }
 
-  /** The areas and lakes, for drawing above the terrain. `terrain` binds what their shading needs, if it is on. */
-  drawAreas(view: View, ratio: number, place: (program: Program) => void, terrain: ((program: Program) => void) | null): void {
+  /** The areas and lakes, for drawing above the terrain. `terrain` binds what their shading needs, if it is on.
+   *  States and peoples show with a part `quiet` of their strength. */
+  drawAreas(view: View, ratio: number, place: (program: Program) => void, terrain: ((program: Program) => void) | null, quiet = 1): void {
     const mesh = this.ready(view, ratio);
     if (!mesh) return;
     const { gl } = this.device;
@@ -170,11 +171,11 @@ export class RegionLayer {
     const draw = (program: Program, [start, count]: Run) =>
       turns(gl, view, program, () => gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, start * 4));
     use(area);
-    gl.uniform1f(area.at('strength'), this.scene!.natural ? veil.strength : 1);
+    gl.uniform1f(area.at('strength'), (this.scene!.natural ? veil.strength : 1) * quiet);
     draw(area, mesh.mesh.fill.atoms);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (this.scene!.peoples) this.marks.draw(place, terrain, this.scene!.natural ? veil.marks : 1);
+    if (this.scene!.peoples) this.marks.draw(place, terrain, (this.scene!.natural ? veil.marks : 1) * quiet);
     if (this.scene!.water) {
       use(marsh);
       gl.uniform1f(marsh.at('pixelRatio'), ratio);
@@ -201,7 +202,7 @@ export class RegionLayer {
   }
 
   /** Rivers, borders and treaty lines, for drawing above the other layers. */
-  drawLines(view: View, ratio: number, place: (program: Program) => void): void {
+  drawLines(view: View, ratio: number, place: (program: Program) => void, quiet = 1): void {
     const mesh = this.ready(view, ratio);
     if (!mesh) return;
     const { gl } = this.device;
@@ -232,7 +233,7 @@ export class RegionLayer {
 
     this.overlay(lineOverlay, lines, place, () => {
       const [river, border] = [scene.water?.river ?? '#000000', scene.natural || scene.dark ? VEIL.border : (scene.states?.borders ?? '#000000')];
-      const inks = LINE_GROUPS.flatMap((name) => [...rgb(name === 'borders' || name === 'coasts' ? border : river), OPACITY[name]]);
+      const inks = LINE_GROUPS.flatMap((name) => [...rgb(name === 'borders' || name === 'coasts' ? border : river), OPACITY[name] * quiet]);
       gl.uniform4fv(lineOverlay.at('inks'), inks);
     });
     // Patterns along lines grow in whole steps of two, so they stay put on the ground while the map zooms.

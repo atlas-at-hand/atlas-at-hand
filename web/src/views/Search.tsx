@@ -4,7 +4,7 @@ import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useStat
 import { formatSpan, formatYear } from '../chronology';
 import { formatCoordinates, type LatLon, parseCoordinates } from '../coordinates';
 import { countryName, eraLabels, locale, t } from '../i18n';
-import { entriesOf, type Entry, find, type FoundState, type Index } from '../search/search';
+import { entriesOf, type Entry, find, type FoundLandmark, type FoundState, type Index } from '../search/search';
 import type { FoundPlace } from '../search/places';
 import { type Polity, yearOf } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -21,6 +21,7 @@ interface Props {
   onPlace: (place: LatLon) => void;
   onFound: (place: FoundPlace) => void;
   onState: (state: FoundState) => void;
+  onLandmark: (found: FoundLandmark) => void;
   polities: readonly Polity[];
 }
 
@@ -38,6 +39,7 @@ function about({ group, to, war, written: date, commander }: Entry, polities: re
   switch (group) {
     case 'places': return aboutPlace(to as FoundPlace, polities);
     case 'countries': return null;
+    case 'landmarks': return (to as FoundLandmark).landmark?.built ?? null;
     case 'states': {
       const { spans } = to as FoundState;
       return formatSpan(spans[0]![0], spans.at(-1)![1], { locale, eraLabels, today: t('warOngoing'), circa: String });
@@ -48,7 +50,7 @@ function about({ group, to, war, written: date, commander }: Entry, polities: re
   }
 }
 
-export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFound, onState }: Props) {
+export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFound, onState, onLandmark }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -67,6 +69,7 @@ export function Search({ index, names, polities, onWanted, onOpen, onPlace, onFo
 
   const choose = (entry: Entry) => {
     if (entry.to.kind === 'state') onState(entry.to);
+    else if (entry.to.kind === 'landmark') onLandmark(entry.to);
     else if ('at' in entry.to) onFound(entry.to);
     else onOpen(entry.to);
     setQuery('');

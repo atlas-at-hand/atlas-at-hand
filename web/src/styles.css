@@ -1136,3 +1136,181 @@ html {
     animation: none;
   }
 }
+
+/* A city close up: the way in, its panel, its chart, and the buttons that lean and turn the map. */
+.enter {
+  margin: 0;
+}
+
+.enter button {
+  display: block;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: light-dark(#fff, #0f151c);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.enter span {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.city .chips button {
+  padding: 5px 10px;
+}
+
+.city .steps + .meta {
+  margin-top: 10px;
+}
+
+.city .landmark {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.city .landmark header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.city .landmark h3 {
+  margin: 0;
+}
+
+.city .landmark header button {
+  width: 32px;
+  height: 32px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.city .links {
+  padding: 0;
+  list-style: none;
+}
+
+.city .links button {
+  display: block;
+  padding: 4px 0;
+}
+
+.city .links [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.city table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.city th,
+.city td {
+  padding: 3px 4px 3px 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.city tr + tr > * {
+  border-top: 1px solid var(--border);
+}
+
+.population {
+  margin: 4px 0;
+}
+
+.population svg {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.population text {
+  fill: var(--muted);
+  font: 9.5px system-ui, sans-serif;
+}
+
+.population .grid {
+  stroke: var(--border);
+}
+
+.population .area {
+  fill: var(--accent);
+  opacity: 0.22;
+}
+
+.population .edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.population .now line {
+  stroke: var(--muted);
+}
+
+.population .now .span {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.population .now circle {
+  fill: var(--accent);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.population figcaption {
+  min-height: 1.4em;
+  font-size: 0.85em;
+}
+
+.camera-buttons {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.camera-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  font: 600 0.9rem system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.camera-buttons .north {
+  fill: light-dark(#c2381f, #ff7a5c);
+}
+
+.camera-buttons .south {
+  fill: var(--muted);
+}

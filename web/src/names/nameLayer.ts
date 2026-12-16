@@ -1,15 +1,18 @@
 // The names over the map: states, peoples, regions, seas and capitals. They follow the map
 // in every frame, and once it has come to rest they are chosen and placed again.
 
+import { cityUnder } from '../city/cities';
+import { eyeOver, toPlane } from '../city/eye';
+import type { CityName } from '../city/names';
 import type { GlobeMap } from '../gl/map';
-import { basis, EARTH_RADIUS_M, metresPerPixel, type Place, projector, unproject, type View } from '../gl/view';
+import { basis, EARTH_RADIUS_M, focal, metresPerPixel, type Place, projector, unproject, type View } from '../gl/view';
 import type { Mark } from '../regions/peoples';
 import { unwrap } from '../regions/peoples';
 import type { Regions } from '../regions/regions';
 import { type Polity, polityName } from '../regions/timeline';
 import type { Rooms } from '../regions/worker';
 import { besides, type Box, boxAt, capitalBudget, Space } from './arrange';
-import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, linesOf, type Look, type NameImage, nameImage, onDarkGround, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
+import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, landmarkLook, linesOf, type Look, type NameImage, nameImage, onDarkGround, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
 import { type Capital, type Label, zoomOf } from './names';
 
 export interface NameScene {
@@ -41,6 +44,10 @@ interface Shown {
   /** Shown while the map covers at most this many metres a pixel. */
   furthest: number;
   capital?: boolean;
+  /** A landmark of a city, by its id. */
+  landmark?: string;
+  /** In a city nothing lies behind the horizon that its place on the screen does not tell. */
+  close?: boolean;
 }
 
 /** The map has come to rest after this many milliseconds without a move. */
@@ -54,6 +61,9 @@ const HORIZON = 0.12;
 /** Capitals this many pixels from a click take it. */
 const REACH = 12;
 
+/** In a city, one name for this many square pixels at most. */
+const CITY_ROOM = 24_000;
+
 const NOTHING: Rooms = { states: [], peoples: [] };
 
 export class NameLayer {
@@ -61,6 +71,8 @@ export class NameLayer {
   private readonly stop: () => void;
   private readonly images = new Map<string, NameImage>();
   private scene: NameScene | null = null;
+  /** The names of the city under the camera, which take the place of the others. */
+  private city: readonly CityName[] | null = null;
   private view: View | null = null;
   private shown: Shown[] = [];
   private dirty = true;
@@ -91,6 +103,24 @@ export class NameLayer {
     this.changed = now;
     // Also again, once a step of a war has put its own names in place.
     this.wait();
+  }
+
+  /** Show a city's names while the camera is close to it. Null shows the names of the world there too. */
+  showCity(names: readonly CityName[] | null): void {
+    this.city = names;
+    if (this.view && cityUnder(this.view.camera)) this.show(this.scene);
+  }
+
+  /** The landmark whose name is at a place of the map. */
+  landmarkAt(place: Place): string | null {
+    if (!this.view) return null;
+    const at = projector(this.view);
+    const spot = at({ ...place, altitude: this.view.lift });
+    const on = ({ at: there, image, y, landmark }: Shown) => {
+      const middle = landmark && at(there);
+      return middle && spot && Math.abs(middle.x - spot.x) < image.width / 2 + 4 && Math.abs(middle.y + y - spot.y) < image.height / 2 + 4;
+    };
+    return this.shown.find(on)?.landmark ?? null;
   }
 
   /** The place of the capital that a click is meant for, or the click's own. */
@@ -128,6 +158,7 @@ export class NameLayer {
       return;
     }
     if (!view || this.stopped) return;
+    if (this.city && cityUnder(view.camera)) return this.put(this.chooseInCity(this.city, view));
     if (!scene) return this.put([]);
     this.asking = true;
     try {
@@ -239,8 +270,34 @@ export class NameLayer {
     return out;
   }
 
-  private image(lines: string[], plain: Look, symbol?: Label['symbol']): NameImage {
-    const look = this.scene?.onDark ? onDarkGround(plain) : plain;
+  private chooseInCity(names: readonly CityName[], view: View): Shown[] {
+    const { viewport, camera } = view;
+    const city = cityUnder(camera)!;
+    const [at, eye, f] = [projector(view), eyeOver(city, view), focal(viewport)];
+    const space = new Space(viewport.width, viewport.height);
+    this.obstacles().forEach((box) => space.block(box));
+    const out: Shown[] = [];
+    let room = Math.round((viewport.width * viewport.height) / CITY_ROOM);
+    for (const { id, text, lat, lon, altitude, kind, furthest, nearest } of names) {
+      if (room === 0) break;
+      const place = { lat, lon, altitude };
+      const [x, y] = toPlane(city, lat, lon);
+      const perPixel = Math.hypot(x * eye.wide - eye.at[0], y - eye.at[1], altitude - eye.at[2]) / f;
+      const spot = at(place);
+      if (!spot || perPixel > furthest || perPixel < nearest) continue;
+      const image = this.image(kind === 'landmark' ? linesOf(text) : [text],
+        kind === 'landmark' ? landmarkLook(furthest) : kind === 'hill' ? stateLook(20_000) : labelLook({ kind: kind === 'water' ? 'sea' : 'region', small: false }), undefined, true);
+      // A landmark's name stands above its roof.
+      const up = kind === 'landmark' ? -image.height / 2 - 2 : 0;
+      if (!space.take(boxAt(spot, image, 0, up), 3)) continue;
+      room--;
+      out.push({ text, at: place, out: basis(place)[2], image, x: 0, y: up, furthest: Infinity, close: true, landmark: id ?? undefined });
+    }
+    return out;
+  }
+
+  private image(lines: string[], plain: Look, symbol?: Label['symbol'], dark = this.scene?.onDark): NameImage {
+    const look = dark ? onDarkGround(plain) : plain;
     const ratio = window.devicePixelRatio;
     const key = [ratio, look.font, look.ink, symbol, ...lines].join('|');
     let image = this.images.get(key);
@@ -254,7 +311,7 @@ export class NameLayer {
     if (!view) return [];
     const frame = this.canvas.parentElement!;
     const { left, top } = frame.getBoundingClientRect();
-    const boxes = [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card')]
+    const boxes = [...frame.querySelectorAll('.ring, .marker text, .arrow-name text, .credits, .view-label, .marker-card, .camera-buttons')]
       .filter((element) => getComputedStyle(element).visibility !== 'hidden')
       .map((element) => element.getBoundingClientRect())
       .map((box): Box => [box.left - left, box.top - top, box.right - left, box.bottom - top]);
@@ -272,7 +329,7 @@ export class NameLayer {
     else context.clearRect(0, 0, width, height);
     const [at, visible, perPixel] = [projector(view), horizonTest(view), metresPerPixel(view)];
     for (const name of this.shown) {
-      const spot = perPixel <= name.furthest && visible(name.out) ? at(name.at) : null;
+      const spot = perPixel <= name.furthest && (name.close || visible(name.out)) ? at(name.at) : null;
       if (!spot) continue;
       const { picture, width, height } = name.image;
       // Whole pixels of the screen keep the letters sharp.
@@ -302,7 +359,7 @@ function horizonTest({ camera, projection }: View): (out: readonly [number, numb
 
 function sameView(a: View, b: View | null): boolean {
   return b !== null && a.projection === b.projection && a.camera.lon === b.camera.lon && a.camera.lat === b.camera.lat
-    && a.camera.height === b.camera.height && a.viewport.width === b.viewport.width && a.viewport.height === b.viewport.height;
+    && a.camera.height === b.camera.height && a.camera.tilt === b.camera.tilt && a.camera.heading === b.camera.heading && a.lift === b.lift && a.viewport.width === b.viewport.width && a.viewport.height === b.viewport.height;
 }
 
 /** Small boxes along the part of a line that is on the map. Its points lie closer than a name is wide. */

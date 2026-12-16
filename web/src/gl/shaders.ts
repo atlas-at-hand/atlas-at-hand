@@ -51,10 +51,12 @@ export const PLACE = `
 uniform bool flatMap;
 uniform vec2 viewport;
 uniform float focal;
-// Camera height in Earth radii, its longitude and latitude in radians, and its axes.
+// How far the camera is from the place it looks at, in Earth radii, that place's longitude and latitude
+// in radians, its axes to the east, the north and away from the Earth, and the camera's own axes along those.
 uniform float height;
 uniform vec2 centre;
 uniform mat3 axes;
+uniform mat3 look;
 
 struct Place { vec2 uv; vec2 dx; vec2 dy; float cover; };
 
@@ -71,12 +73,15 @@ Place place() {
     p.cover = clamp(min(PI * 0.5 - abs(lat), PI - abs(off.x)) / perPixel + 0.5, 0.0, 1.0);
     return p;
   }
-  float far = height * (2.0 + height);
-  float len = length(vec3(at, 1.0));
-  float away = (1.0 + height) / len;
+  vec3 ray = look * vec3(at, -1.0);
+  vec3 eye = look[2] * height;
   // Along the ray to the near side. This form keeps its precision close to the ground.
-  float t = far / (away + sqrt(max(away * away - far, 0.0))) / len;
-  vec3 hit = axes * vec3(at * t, 1.0 + height - t);
+  float a = dot(ray, ray);
+  float b = dot(eye, ray) + ray.z;
+  float far = dot(eye, eye) + 2.0 * eye.z;
+  float inside = b * b - a * far;
+  float t = far / (sqrt(max(inside, 0.0)) - b);
+  vec3 hit = axes * (eye + ray * t + vec3(0.0, 0.0, 1.0));
   float r = max(length(hit.xy), 1e-5);
   p.uv = vec2(fract(atan(hit.y, hit.x) / (2.0 * PI) + 0.5), 0.5 - atan(hit.z, r) / PI);
   // Derivatives from the point on the sphere, which has no seam at 180 degrees.
@@ -85,7 +90,10 @@ Place place() {
   vec3 latBy = vec3(hit.xy * hit.z / r, -r) / PI;
   p.dx = vec2(dot(lonBy, hx.xy), dot(latBy, hx));
   p.dy = vec2(dot(lonBy, hy.xy), dot(latBy, hy));
-  p.cover = clamp(focal / sqrt(far) - length(at) * focal + 0.5, 0.0, 1.0);
+  // Straight down the Earth is a disc. Leaning back, its edge is where rays begin to miss it.
+  p.cover = look[2].z == 1.0
+    ? clamp(focal / sqrt(far) - length(at) * focal + 0.5, 0.0, 1.0)
+    : b < 0.0 ? clamp(inside / max(length(vec2(dFdx(inside), dFdy(inside))), 1e-12) + 0.5, 0.0, 1.0) : 0.0;
   return p;
 }
 `;
@@ -426,6 +434,7 @@ uniform float focal;
 uniform float height;
 uniform vec2 centre;
 uniform mat3 axes;
+uniform mat3 look;
 uniform float pixelRatio;
 out vec3 fillColour;
 out vec3 edgeColour;
@@ -440,11 +449,12 @@ void main() {
     screen = vec2(mod(at.x - centre.x + PI, 2.0 * PI) - PI, at.y - centre.y) / height;
   } else {
     vec3 local = vec3(cos(at.y) * cos(at.x), cos(at.y) * sin(at.x), sin(at.y)) * axes;
-    if (local.z * (1.0 + height) < 1.0) {
+    vec3 from = (local - vec3(0.0, 0.0, 1.0) - look[2] * height) * look;
+    if (dot(local, look[2]) * height + local.z < 1.0 || from.z >= 0.0) {
       gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       return;
     }
-    screen = local.xy / (1.0 + height - local.z);
+    screen = from.xy / -from.z;
   }
   gl_Position = vec4(screen * focal / (viewport * 0.5), 0.0, 1.0);
 }`;

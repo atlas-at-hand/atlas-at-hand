@@ -105,6 +105,11 @@ describe('normalizeCamera', () => {
       lat: 0,
       height: 50_000_000,
     });
-    expect(normalizeCamera({ lon: 179.99999, lat: 0, height: 1000 }).lon).toBe(-180);
+    expect(normalizeCamera({ lon: 179.99999, lat: 0, height: 100_000 }).lon).toBe(-180);
+  });
+
+  it('keeps a close camera, its tilt and its heading in a link', () => {
+    const camera = { lat: 41.892512, lon: 12.485301, height: 900, tilt: 55, heading: -35 };
+    expect(decodeState(encodeState({ ...DEFAULT_STATE, camera })).camera).toEqual(camera);
   });
 });

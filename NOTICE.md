@@ -66,3 +66,10 @@ Data from other providers keeps its provider's terms, and a product derived
 from it follows them. `sources/` holds one record per source with its licence,
 its required citation and what may be redistributed. A source whose record
 shows no permission is not published, and neither is anything derived from it.
+
+The houses, streets and trees of Rome (`rome/` in a release) are derived from
+OpenStreetMap, © OpenStreetMap contributors, and are available under the Open
+Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/. Their
+heights above the sea come from TINITALY 1.1 (INGV, CC BY 4.0) and the ages of
+many of today's houses from Istat's census of 2011 (CC BY 4.0), both changed.
+The texts, landmarks and outlines in `content/rome/` are the atlas's own.
