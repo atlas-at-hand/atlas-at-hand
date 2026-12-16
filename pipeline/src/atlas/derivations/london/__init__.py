@@ -124,6 +124,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     growth = Growth(geography["growth"], np.random.default_rng(1), before=40)
     found = modern.houses(features, {e["osm"] for e in entries if "osm" in e}, growth, data_dir)
     standing = landmarks.cleared(modern.buildings(found), [*taken, *squares])
+    fabric.after_fire(standing, geography)
     cut = new_streets(geography["opened"], features)
     # Parks of today were mostly open land before, but for the small ones that took the place of houses.
     open_ = shapely.union_all([s for s, _ in green if s.area > 12_000])
@@ -150,7 +151,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])
-    roads = today.ways(features, shapely.prepared.prep(shapely.Polygon()), cKDTree(middles), starts, rail_from=1848, old_from=1900, motorways_from=1968, water=river.buffer(-3), tolerance=1.8)
+    roads = today.ways(features, shapely.prepared.prep(shapely.Polygon()), cKDTree(middles), starts, rail_from=1848, old_from=1900, motorways_from=1968, water=river.buffer(-3), tolerance=2.4)
     new = [{"from": year, "to": place.NOW, "width": width * 0.55, "surface": "stone", "points": np.round(np.array(piece.coords), 1).tolist()}
            for year, width, line in cut for piece in shapely.get_parts(line) if piece.length > 20]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1890) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 6500]

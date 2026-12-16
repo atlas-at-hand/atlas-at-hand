@@ -33,7 +33,7 @@ early:
 # The ground with houses by each year. A lot takes a year between the last outline that leaves it out and the first that holds it.
 growth:
   # Alfred's new streets ran between Cheapside and the river.
-  - year: 930
+  - year: 900
     areas:
       - [[51.5147, -0.1000], [51.5146, -0.0900], [51.5130, -0.0850], [51.5107, -0.0850], [51.5110, -0.0910], [51.5119, -0.1000]]
   - year: 1060
@@ -129,6 +129,17 @@ bombed:
 
 # Villages around the city, with the share of their lots built on in each year, until the city swallowed them. Their
 # middles move to where the oldest houses of today stand closest together.
+# Quarters that parks, stations and new buildings took the place of, so that today's map has no streets there. Rows by rule
+# stand in them until then: the South Bank, Burgess Park, Mile End Park, Shoreditch Park, Haggerston Park and Weavers Fields.
+lost:
+  areas:
+    - [[51.5086, -0.1160], [51.5078, -0.1128], [51.5040, -0.1150], [51.5012, -0.1165], [51.5012, -0.1190], [51.5045, -0.1185], [51.5070, -0.1172]]
+    - [[51.4850, -0.0870], [51.4838, -0.0860], [51.4815, -0.0770], [51.4833, -0.0690], [51.4846, -0.0700], [51.4836, -0.0780]]
+    - [[51.5310, -0.0385], [51.5310, -0.0365], [51.5235, -0.0325], [51.5180, -0.0300], [51.5180, -0.0330], [51.5240, -0.0355]]
+    - [[51.5360, -0.0885], [51.5355, -0.0850], [51.5337, -0.0853], [51.5339, -0.0885]]
+    - [[51.5322, -0.0680], [51.5320, -0.0655], [51.5295, -0.0655], [51.5297, -0.0680]]
+    - [[51.5263, -0.0640], [51.5263, -0.0600], [51.5243, -0.0600], [51.5243, -0.0640]]
+
 villages:
   - {name: Hampstead, at: [51.5560, -0.1780], radius: 230, levels: &old [[950, 0], [1086, 0.25], [1300, 0.5], [1400, 0.35], [1600, 0.6], [1750, 0.85], [1850, 0.95], [1900, 0.6], [1960, 0]]}
   - {name: Highgate, at: [51.5710, -0.1480], radius: 210, levels: *old}
@@ -296,21 +307,21 @@ walls:
      points: [[51.4885, -0.1215], [51.4920, -0.1120], [51.4955, -0.1030], [51.4955, -0.0960], [51.4935, -0.0850], [51.4955, -0.0730], [51.5010, -0.0620]]}
 # Bridges by their middle, compass direction and length.
 bridges:
-  - {name: Roman bridge, from: 52, to: 410, at: [51.5083, -0.0866], bearing: 20, length: 330, width: 7, surface: wood}
-  - {name: London Bridge of wood, from: 990, to: 1176, at: [51.5085, -0.0865], bearing: 20, length: 300, width: 7, surface: wood}
-  - {name: Old London Bridge, from: 1209, to: 1831, at: [51.5086, -0.0865], bearing: 20, length: 285, width: 9, span: 15, surface: travertine}
-  - {name: London Bridge, from: 1831, to: 1967, at: [51.5079, -0.0877], bearing: 20, length: 290, width: 17, span: 46, surface: travertine}
-  - {name: Westminster Bridge, from: 1750, to: 1861, at: [51.5008, -0.1218], bearing: 98, length: 370, width: 13, span: 23, surface: travertine}
-  - {name: Blackfriars Bridge, from: 1769, to: 1864, at: [51.5097, -0.1044], bearing: 355, length: 300, width: 13, span: 30, surface: travertine}
-  - {name: Waterloo Bridge, from: 1817, to: 1934, at: [51.5086, -0.1168], bearing: 326, length: 380, width: 13, span: 37, surface: travertine}
-  - {name: Southwark Bridge, from: 1819, to: 1913, at: [51.5089, -0.0942], bearing: 12, length: 220, width: 13, span: 73, surface: concrete}
-  - {name: Vauxhall Bridge, from: 1816, to: 1898, at: [51.4874, -0.1268], bearing: 315, length: 246, width: 11, span: 24, surface: concrete}
-  - {name: Battersea Bridge, from: 1771, to: 1885, at: [51.4811, -0.1726], bearing: 350, length: 224, width: 7, span: 12, surface: wood}
-  - {name: Putney Bridge, from: 1729, to: 1886, at: [51.4678, -0.2122], bearing: 335, length: 225, width: 7, span: 9, surface: wood}
-  - {name: Lambeth Bridge, from: 1862, to: 1929, at: [51.4946, -0.1230], bearing: 99, length: 240, width: 10, span: 80, surface: concrete}
+  - {name: Roman bridge, from: 52, to: 410, at: [51.5082, -0.0867], bearing: 20, length: 356, width: 7, surface: wood}
+  - {name: London Bridge of wood, from: 990, to: 1176, at: [51.5080, -0.0868], bearing: 20, length: 312, width: 7, surface: wood}
+  - {name: Old London Bridge, from: 1209, to: 1831, at: [51.5079, -0.0869], bearing: 20, length: 278, width: 9, span: 15, surface: travertine}
+  - {name: London Bridge, from: 1831, to: 1967, at: [51.5079, -0.0877], bearing: 20, length: 268, width: 17, span: 46, surface: travertine}
+  - {name: Westminster Bridge, from: 1750, to: 1861, at: [51.5008, -0.1214], bearing: 98, length: 335, width: 13, span: 23, surface: travertine}
+  - {name: Blackfriars Bridge, from: 1769, to: 1864, at: [51.5101, -0.1045], bearing: 355, length: 345, width: 13, span: 30, surface: travertine}
+  - {name: Waterloo Bridge, from: 1817, to: 1934, at: [51.5089, -0.1171], bearing: 326, length: 404, width: 13, span: 37, surface: travertine}
+  - {name: Southwark Bridge, from: 1819, to: 1913, at: [51.5089, -0.0942], bearing: 12, length: 228, width: 13, span: 73, surface: concrete}
+  - {name: Vauxhall Bridge, from: 1816, to: 1898, at: [51.4876, -0.1271], bearing: 303, length: 246, width: 11, span: 24, surface: concrete}
+  - {name: Battersea Bridge, from: 1771, to: 1885, at: [51.4812, -0.1726], bearing: 338, length: 246, width: 7, span: 12, surface: wood}
+  - {name: Putney Bridge, from: 1729, to: 1886, at: [51.4678, -0.2122], bearing: 30, length: 236, width: 7, span: 9, surface: wood}
+  - {name: Lambeth Bridge, from: 1862, to: 1929, at: [51.4946, -0.1226], bearing: 99, length: 318, width: 10, span: 80, surface: concrete}
 # Bridges that carried houses.
 bridge_houses:
-  - {at: [51.5086, -0.0865], bearing: 20, length: 268, gap: 5, deep: 8, from: 1212, to: 1758}
+  - {at: [51.5079, -0.0869], bearing: 20, length: 240, gap: 5, deep: 8, from: 1212, to: 1758}
 bridge_years:
   Westminster Bridge: 1862
   Blackfriars Bridge: 1869

@@ -24,14 +24,14 @@ from atlas.importers import colouring_london, voa_build_period
 from atlas.importers.osm import Feature
 
 # Sheds and garages are left out: square metres in the middle and beyond it, and where the middle ends in metres.
-SMALLEST, MIDDLE = (28, 42), 3000
+SMALLEST, MIDDLE = (28, 48), 3000
 # Years from old maps came with these ranges, and stand for the first map that shows a house.
 FROM_MAPS = {(1880, 1899), (1900, 1919), (1920, 1939)}
 # Streets and whole estates were built in one go, over about this many metres.
 TERRACE = 130
 TOWER = 46
 # A house that touches another one of its age joins it up to this many square metres.
-JOINED = 900
+JOINED = 1300
 
 
 @dataclass
@@ -75,8 +75,13 @@ def _rows(data_dir: Path) -> dict[str, np.ndarray]:
         return dict(data)
 
 
+def _of_a_castle(tags: dict[str, str]) -> bool:
+    """The walls and towers of the Tower of London, which its landmark draws."""
+    return tags["building"] == "ruins" or (tags["building"] == "castle" and tags.get("name", "Tower").endswith("Tower"))
+
+
 def houses(features: list[Feature], taken: set[str], growth: Growth, data_dir: Path, seed: int = 1890) -> list[House]:
-    found = [o for o in today.outlines(features, taken) if o.tags["building"] not in today.SMALL and o.shape.area >= SMALLEST[int(np.hypot(o.middle.x, o.middle.y) > MIDDLE)]]
+    found = [o for o in today.outlines(features, taken) if o.tags["building"] not in today.SMALL and not _of_a_castle(o.tags) and o.shape.area >= SMALLEST[int(np.hypot(o.middle.x, o.middle.y) > MIDDLE)]]
     shapes = np.array([o.shape for o in found], dtype=object)
     spots = shapely.get_coordinates(shapely.centroid(shapes))
     rows = _rows(data_dir)
@@ -210,7 +215,7 @@ def _joined(found: list[House], looks: list[tuple[str, str, float]]) -> list[lis
     """Houses outside the middle that touch and are alike, as groups. Every other house is a group of its own."""
     shapes = np.array([h.shape for h in found], dtype=object)
     can = np.array([np.hypot(h.x, h.y) > MIDDLE and h.shape.area < 260 and look[0] in ("georgian", "victorian", "semi", "council") for h, look in zip(found, looks, strict=True)])
-    alike = np.array([zlib.crc32(f"{look[0]}{h.start // 8}".encode()) for h, look in zip(found, looks, strict=True)])
+    alike = np.array([zlib.crc32(f"{look[0]}{h.start // 12}".encode()) for h, look in zip(found, looks, strict=True)])
     tall = np.array([look[2] for look in looks])
     spots = np.flatnonzero(can)
     a, b = shapely.STRtree(shapes[spots]).query(shapes[spots], predicate="dwithin", distance=0.4)

@@ -16,7 +16,7 @@ from shapely.prepared import prep
 
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, clean, roofed
-from atlas.derivations.city.lots import Growth, courtyard, halves
+from atlas.derivations.city.lots import Growth, box_around, courtyard, halves
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters, streets
 from atlas.importers.osm import Feature
 
@@ -72,8 +72,23 @@ def blocks(features: list[Feature], geography: dict, closed: BaseGeometry) -> li
         line = place.plane(f.shape)
         if line.length > 6:
             strips.append(line.buffer(half * (NARROW if old.contains(line.centroid) else 1), quad_segs=2))
+    strips += [line.buffer(5, quad_segs=2) for line in lost(geography)]
     ground = shapely.union_all([streets(geography, until=1900), closed, *strips])
     return [p for p in place.polygons(grown.difference(ground)) if p.area > SMALLEST]
+
+
+def lost(geography: dict) -> Iterator[shapely.LineString]:
+    """Streets by rule, where a park or a large new building took the place of a whole quarter."""
+    for area in geography["lost"]["areas"]:
+        shape = place.area(area)
+        corners = box_around(shape)
+        a, b = corners[1] - corners[0], corners[3] - corners[0]
+        if np.hypot(*a) < np.hypot(*b):
+            a, b = b, a
+        count = max(1, round(float(np.hypot(*b)) / 42))
+        for i in range(count + 1):
+            start = corners[0] + b * i / count
+            yield from (p for p in shapely.get_parts(shapely.LineString([start, start + a]).intersection(shape)) if p.length > 10)
 
 
 def rows(block: shapely.Polygon, wide: float, deep: float, rng: np.random.Generator) -> Iterator[shapely.Polygon]:
@@ -114,7 +129,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     last = place.year(geography["growth"][-1]["year"])
     gardens = [(place.year(g["from"]), place.year(g["to"]), prep(place.area(g["area"]))) for g in geography["gardens"]]
     burned, fire = prep(place.area(geography["burned"]["area"])), place.year(geography["burned"]["from"])
-    parks = prep(green)
+    parks = prep(green.difference(shapely.union_all([place.area(a) for a in geography["lost"]["areas"]])))
     out: list[Building] = []
     for block in blocks(features, geography, closed):
         middle = block.representative_point()
@@ -132,7 +147,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
                 continue
             # A terrace went up in one go, and the old town house by house.
             reached = growth.year(at) or last
-            start = reached if reached < 1680 else min(max(reached, first + own), last)
+            start = max(reached, TURNS[1] - 2) if reached < 1680 else min(max(reached, first + own), last)
             for opened, gone, garden in gardens:
                 if opened < start + 60 and gone > start and garden.contains(at):
                     start = gone + int(rng.integers(0, 30))
@@ -185,3 +200,12 @@ def bombed(old: list[Building], new: list[Building], geography: dict, seed: int 
         if b.end > 1941 and any(a.contains(b.shape.centroid) for a in areas) and not before.contains(b.shape.centroid):
             b.end = 1941 if rng.random() < 0.9 else b.end
     return [b for b in old if b.end - b.start >= 4]
+
+
+def after_fire(standing: list[Building], geography: dict, seed: int = 1667) -> None:
+    """Today's houses inside the burned city are from after the fire, even those a map or a list gives an older year."""
+    rng = np.random.default_rng(seed)
+    burned, fire = prep(place.area(geography["burned"]["area"])), place.year(geography["burned"]["from"])
+    for b in standing:
+        if b.start <= fire + 1 and burned.contains(b.shape.centroid):
+            b.start = fire + int(rng.integers(2, 40))

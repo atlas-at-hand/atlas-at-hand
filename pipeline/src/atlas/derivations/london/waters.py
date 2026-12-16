@@ -23,6 +23,20 @@ DOCK = 9000
 TIDE = 0.5
 
 
+# Until this year nobody had built at most of the banks, so they bend as a tidal river's do.
+WILD = 900
+
+
+def _wild(shape: BaseGeometry) -> BaseGeometry:
+    """Banks drawn with a few points, with bends of some metres at the size of a tidal creek's."""
+    def bend(points: np.ndarray) -> np.ndarray:
+        x, y = points[:, 0], points[:, 1]
+        return points + np.column_stack([
+            11 * np.sin(y / 41 + 2 * np.sin(x / 97)) + 5 * np.sin(y / 17 + x / 29),
+            11 * np.sin(x / 47 + 2 * np.sin(y / 89)) + 5 * np.sin(x / 19 - y / 31)])
+    return shapely.transform(shapely.segmentize(shape, 8), bend).buffer(0)
+
+
 def _is_water(feature: Feature) -> bool:
     return feature.tags.get("natural") == "water" and feature.shape.geom_type.endswith("Polygon")
 
@@ -60,7 +74,8 @@ def waters(features: list[Feature], geography: dict, river: BaseGeometry, inland
     wider = []
     for entry in geography["river"]:
         ground = place.area(entry["area"])
-        wider.append((place.year(entry["until"]), river.buffer(entry["reach"]).intersection(ground) if "reach" in entry else ground))
+        until = place.year(entry["until"])
+        wider.append((until, _wild(river.buffer(entry["reach"]).intersection(ground) if "reach" in entry else ground) if until <= WILD else river.buffer(entry["reach"]).intersection(ground) if "reach" in entry else ground))
     ages = []
     for until in AGES:
         whole = shapely.union_all([river, *(s for last, s in wider if last >= until), *(s for start, end, s in dug if start < until <= end)])

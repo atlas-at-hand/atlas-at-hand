@@ -188,6 +188,17 @@ const within = (bearing: number, [from, to]: readonly [number, number]) => ((bea
 
 function amphitheatre(out: Solids, { length, width, height, arena, storeys, gap }: Of<'amphitheatre'>, look: Look, turn: number): void {
   const sides = 80;
+  if (look === 'grass') {
+    // Its banks sank in and grew over.
+    const [edge, crest, floor] = [[length, width], [(length + arena[0]) / 2, (width + arena[1]) / 2], arena].map(([l, w]) => oval(l!, w!, 40)) as [[number, number][], [number, number][], [number, number][]];
+    out.lid(floor, 0.4, S.grass);
+    edge.forEach((from, i) => {
+      const j = (i + 1) % edge.length;
+      out.quad([...from, -1], [...edge[j]!, -1], [...crest[j]!, height * 0.3], [...crest[i]!, height * 0.3], S.grass);
+      out.quad([...crest[i]!, height * 0.3], [...crest[j]!, height * 0.3], [...floor[j]!, 0.4], [...floor[i]!, 0.4], S.grass);
+    });
+    return;
+  }
   const ring = (share: number) => oval(arena[0] + (length - arena[0]) * share, arena[1] + (width - arena[1]) * share, sides);
   const [outer, second, inner] = [ring(1), ring(0.86), ring(0)];
   const storey = height / (storeys + 0.12);

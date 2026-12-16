@@ -14,7 +14,7 @@ const PORTLAND: Surface = { ...S.travertine, colour: [221, 215, 200] };
 const YELLOW_BRICK: Surface = { ...S.brick, colour: [176, 142, 104] };
 const IRON: Surface = { ...S.lead, colour: [122, 140, 148] };
 const WHITE: Surface = { ...S.marble, colour: [238, 238, 234] };
-const PANES = patterned({ ...S.glass, colour: [168, 190, 198] }, MATERIAL.glass, 2.4, 2.4);
+const PANES = patterned({ ...S.glass, colour: [134, 162, 174] }, MATERIAL.glass, 2.4, 2.4);
 const GLASS = patterned(S.glass, MATERIAL.glass, 3, 3.6);
 
 /** A straight bar of four sides between two points anywhere. */
@@ -309,7 +309,7 @@ export function playhouse(out: Solids, { diameter, height, thatch }: Of<'playhou
 
 /** A palace of iron and glass: long halls that step up to a round roof, crossed by a higher one in the middle. */
 export function crystal(out: Solids, { width, depth, height }: Of<'crystal'>): void {
-  const iron = patterned({ ...S.glass, colour: [186, 206, 212] }, MATERIAL.glass, 2.4, 2.4);
+  const iron = patterned({ ...S.glass, colour: [128, 160, 174] }, MATERIAL.glass, 7.3, 5);
   const large = height > 45;
   const tiers = [[1, 0.2], [0.72, 0.38], [0.44, 0.53]] as const;
   let low = -10;
@@ -338,7 +338,7 @@ export function shed(out: Solids, { width, depth, height, spans, face }: Of<'she
   const rise = Math.min(one * 0.42, height * 0.62);
   const eaves = height - rise;
   for (const x of [-1, 1]) out.box((x * (width - 1.4)) / 2, -deep / 2, 1.4, long, -4, eaves + 1, patterned(front, MATERIAL.arcade, 7, eaves * 0.8), front);
-  const roof = patterned({ ...S.glass, colour: [150, 164, 170] }, MATERIAL.glass, 4, 3);
+  const roof = patterned({ ...S.glass, colour: [112, 128, 136] }, MATERIAL.glass, 8, 5);
   for (let i = 0; i < spans; i++) barrel(out, -width / 2 + one * (i + 0.5), -deep / 2, one, long, eaves, rise, roof, PANES);
   for (const end of [-1, 1]) out.box(0, -deep / 2 + (end * (long - 1)) / 2, width, 1, eaves * 0.55, eaves, front);
   out.lid(rectangle(0, -deep / 2, width - 1, long - 1), 0.4, { ...S.paving, colour: [146, 142, 134] });
@@ -441,7 +441,7 @@ export function ship(out: Solids, { width, depth, height, masts = 2, war }: Of<'
     const half: [number, number][] = [[0.06, -0.5], [0.4, -0.42], [0.5, -0.15], [0.5, 0.12], [0.32, 0.36], [0.02, 0.5]].map(([x, y]) => [x! * width * share, y! * depth * (0.94 + 0.06 * share)]);
     return [...half, ...half.map(([x, y]): [number, number] => [-x, y]).reverse()];
   };
-  loft(out, [[-5, ring(0.7)], [deck, ring(1)]], hull, S.wood);
+  loft(out, [[-5, ring(0.7)], [deck, ring(1)]], hull, war ? { ...S.wood, colour: [138, 134, 126] } : S.wood);
   if (!war) {
     for (let i = 0; i < masts; i++) {
       const y = depth * (0.28 - i * 0.28);
