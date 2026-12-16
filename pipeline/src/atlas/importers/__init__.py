@@ -76,7 +76,6 @@ IN_REPOSITORY = {
     "constantinople": lambda: REPO / "content" / "constantinople",
     "paris": lambda: REPO / "content" / "paris",
     "athens": lambda: REPO / "content" / "athens",
-    "athens": lambda: REPO / "content" / "athens",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
