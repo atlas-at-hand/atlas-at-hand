@@ -3,7 +3,7 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
-import { GROUNDS } from '../city/ages';
+import { GROUNDS, WETLAND } from '../city/ages';
 import { CityClient } from '../city/client';
 import {
   AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
@@ -557,10 +557,11 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0 } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, wetland = WETLAND } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
-    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
+    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0, tide: index.tide ?? 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
+    gl.uniform4fv(ground.at('wetland'), wetland);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
     gl.uniform3fv(ground.at('newRoofs'), roofs[1]);
     const before = index.shores?.findIndex(({ until }) => this.year < until) ?? -1;

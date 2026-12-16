@@ -97,3 +97,27 @@ def test_md5_mismatch_raises_and_keeps_good_files(tmp_path, remote):
     lock = load_lock(tmp_path, "test-source")
     assert [f.name for f in lock.files] == ["a.nc"]
     assert not list((tmp_path / "data" / "raw" / "tmp").iterdir())
+
+
+def test_a_part_of_a_file_is_asked_for_and_nothing_else_is_kept(tmp_path, monkeypatch):
+    import io
+
+    import atlas.fetch as fetch_module
+
+    class Answer(io.BytesIO):
+        status = 206
+
+    asked = []
+
+    def opened(request, timeout):
+        asked.append(request.get_header("Range"))
+        return Answer(b"lph")
+
+    monkeypatch.setattr(fetch_module.urllib.request, "urlopen", opened)
+    part = Download(name="part", url="https://example.org/a.nc#bytes=1-3", md5=None)
+    lock = run(tmp_path, [part])
+    assert asked == ["bytes=1-3"] and lock.get("part").sha256 == hashlib.sha256(b"lph").hexdigest()
+    # A server that sends the whole file instead is refused.
+    Answer.status = 200
+    with pytest.raises(RuntimeError, match="parts"):
+        fetch_module._download_once(part, tmp_path / "data", TODAY)

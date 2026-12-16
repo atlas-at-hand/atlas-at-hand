@@ -104,6 +104,17 @@ from GHS-BUILT-S and Copernicus WorldDEM-30, changed, with the same credits and
 terms as for Constantinople above. The texts, landmarks and outlines in
 `content/athens/` are the atlas's own.
 
+The houses, streets, old shores, docks and trees of London (`london/` in a
+release) are derived from two databases under the Open Database License, so the
+same licence goes with them: OpenStreetMap, and the years and heights of
+buildings from Colouring London (© Colouring London contributors). The ages of
+other homes come from the Council Tax statistics of the Valuation Office Agency,
+in areas of the Office for National Statistics, and the heights of the ground
+from OS Terrain 50, all changed and licensed under the Open Government Licence
+v3.0. Contains OS data and National Statistics data © Crown copyright and
+database right 2026. The texts, landmarks and outlines in `content/london/` are
+the atlas's own.
+
 The houses, streets, canals and trees of Cairo (`cairo/` in a release) are derived
 from OpenStreetMap and from the buildings of the Overture Maps Foundation, which
 joins data of OpenStreetMap, Microsoft and Google. Both are under the Open

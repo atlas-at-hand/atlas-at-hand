@@ -1,0 +1,663 @@
+# The landmarks of London, with the recipe each one is drawn from (web/src/city/landmarks.ts, domes.ts, gothic.ts and
+# london.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and directions
+# of what stands come from OpenStreetMap. What is gone is placed from published plans, to about 20 metres at best.
+# Old churches have their front in the west. New here: steeples, sheds of glass over railway tracks, round theatres of
+# wood, power stations, a bridge that opens, a great wheel and towers of glass.
+
+# Londinium
+- {id: forum, name: Forum of Londinium, at: [51.51250, -0.08400], turn: 196, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 167, depth: 110, height: 10, porch: 12, ground: paving}, phases: [[78, 112, whole, {kind: court, width: 53, depth: 100, height: 8, porch: 7, ground: paving}], [120, 300, whole]], built: "a small one after the fire of 60 or 61, and one five times larger by about 120",
+   text: "The market square and the town hall lay on Cornhill. Leadenhall Market stands on part of the site today.", wiki: "Londinium"}
+- {id: basilica, name: Basilica of Londinium, at: [51.51335, -0.08370], turn: 106, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 45, depth: 160, height: 25, face: brick}, phases: [[120, 300, whole]], built: "by about 120",
+   text: "The hall of the council and the courts, on the north side of the forum. It was one of the largest Roman buildings north of the Alps.", wiki: "Londinium"}
+- {id: amphitheatre, name: Amphitheatre, at: [51.51560, -0.09195], turn: 75, rank: 1, evidence: excavated,
+   shape: {kind: amphitheatre, length: 102, width: 88, height: 8, arena: [60, 46], storeys: 1}, phases: [[70, 360, whole], [360, 1060, grass]], built: "in timber about 70, with walls of stone from the early 2nd century",
+   text: "Games and executions drew thousands here. It was found under Guildhall Yard in 1988, where a curve of dark stones marks its edge.", wiki: "Guildhall,_London"}
+- {id: governors-palace, name: Great Roman house by the Walbrook, at: [51.51145, -0.09010], turn: 190, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 75, height: 9, courts: 1, wing: 14, colour: plaster}, phases: [[85, 300, whole]], built: "in the late 1st century",
+   text: "Large halls and a pool were found under Cannon Street station. Older books call it the governor’s palace, which is now doubted.", wiki: "Londinium"}
+- {id: mithraeum, name: Temple of Mithras, at: [51.51255, -0.09060], turn: 110, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 8, depth: 18, height: 8, apse: true, face: brick}, phases: [[240, 380, whole]], built: "about 240, on the bank of the Walbrook",
+   text: "A small dark temple where men met to worship the god Mithras. It was found in a bomb site in 1954, and crowds queued to see it.", wiki: "London_Mithraeum"}
+- {id: huggin-hill, name: Baths at Huggin Hill, at: [51.51145, -0.09590], turn: 190, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 62, depth: 48, height: 12}, phases: [[80, 200, whole]], built: "in the late 1st century",
+   text: "Public baths on the slope above the river, fed by springs. They were taken down about the year 200.", wiki: "Londinium"}
+
+# St Paul's and the churches and abbeys of the Middle Ages
+- {id: old-st-pauls, name: Old St Paul’s, at: [51.51378, -0.09850], turn: 260, rank: 1, evidence: inferred, earlier: [The first St Paul’s, 1087],
+   shape: {kind: cathedral, width: 34, depth: 178, height: 40, transept: 88, towers: [0, 0], crossing: 80, spire: 149},
+   phases: [[604, 1087, whole, {kind: church, roof: lead, width: 12, depth: 34, height: 11}], [1148, 1221, whole, {kind: cathedral, width: 34, depth: 130, height: 36, transept: 70, towers: [0, 0], crossing: 55}],
+     [1221, 1561, whole], [1561, 1666, whole, {kind: cathedral, width: 34, depth: 178, height: 40, transept: 88, towers: [0, 0], crossing: 80}],
+     [1666, 1675, whole, {kind: cathedral, width: 34, depth: 178, height: 40, transept: 88, towers: [0, 0], burned: true}]],
+   built: "604, again after a fire in 1087, with its spire by 1221 and a longer choir by 1314",
+   text: "One of the longest churches in Europe, with one of the tallest spires. Lightning burned the spire in 1561, and the Great Fire of 1666 the rest.", wiki: "Old_St_Paul's_Cathedral"}
+- {id: st-pauls, name: St Paul’s Cathedral, osm: w369161987, turn: 253, rank: 1, evidence: standing,
+   shape: {kind: stpauls, width: 37, depth: 157, height: 33, transept: 75, dome: 43, top: 111}, phases: [[1697, 1708, whole, {kind: stpauls, width: 37, depth: 157, height: 33, transept: 75, dome: 0, top: 33}], [1708, now, whole]], built: "1675 to 1710, by Christopher Wren",
+   text: "The first service was held in 1697 and the last stone laid in 1708. It was the tallest building in London until 1963 and stood through the bombs of 1940.", wiki: "St_Paul's_Cathedral"}
+- {id: westminster-abbey, name: Westminster Abbey, osm: w364313092, turn: 275, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 156, height: 42, transept: 62, towers: [69, 69]},
+   phases: [[960, 1065, whole, {kind: church, roof: lead, width: 14, depth: 40, height: 12}], [1065, 1269, whole, {kind: cathedral, width: 26, depth: 98, height: 27, transept: 45, towers: [0, 0], crossing: 44}],
+     [1269, 1745, whole, {kind: cathedral, width: 30, depth: 156, height: 42, transept: 62, towers: [0, 0]}], [1745, now, whole]],
+   built: "1065 under Edward the Confessor, again from 1245 under Henry III, its western towers in the 1740s",
+   text: "Monks lived here from about 959. Kings and queens have been crowned here since 1066, and many lie buried inside.", wiki: "Westminster_Abbey"}
+- {id: st-margarets, name: St Margaret’s, osm: w54486345, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 42, height: 15, side: 7, top: 28, tip: none}, phases: [[1523, now, whole]], built: "1523",
+   text: "The parish church beside the Abbey, used by members of Parliament since 1614.", wiki: "St_Margaret's,_Westminster"}
+- {id: temple-church, name: Temple Church, osm: w128454313, turn: 263, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1185, now, whole]], built: "1185, for the Knights Templar",
+   text: "Its round nave recalls the Church of the Holy Sepulchre in Jerusalem. Lawyers have used it since the order was dissolved.", wiki: "Temple_Church"}
+- {id: st-bartholomew, name: St Bartholomew the Great, osm: w31755876, turn: 296, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1145, 1543, whole, {kind: cathedral, width: 26, depth: 95, height: 24, transept: 40, towers: [0, 0], crossing: 36}], [1543, now, whole]], built: "founded in 1123 as a priory",
+   text: "The choir of the priory became a parish church after Henry VIII closed it. The nave was torn down in 1543.", wiki: "St_Bartholomew-the-Great"}
+- {id: holy-trinity, name: Holy Trinity Priory, at: [51.51385, -0.07850], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: cathedral, width: 22, depth: 80, height: 24, transept: 38, towers: [0, 0], crossing: 38}, phases: [[1150, 1540, whole]], built: "founded about 1108 by Queen Matilda",
+   text: "A large priory just inside Aldgate, the first religious house in England that Henry VIII closed, in 1532.", wiki: "Holy_Trinity_Priory"}
+- {id: greyfriars, name: Greyfriars, at: [51.51590, -0.09930], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: cathedral, width: 27, depth: 91, height: 24, towers: [0, 0]}, phases: [[1348, 1666, whole]], built: "1348",
+   text: "The church of the Franciscans was the second longest in the city after St Paul’s. Three queens were buried in it.", wiki: "Greyfriars,_London"}
+- {id: blackfriars, name: Blackfriars, at: [51.51240, -0.10270], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: cathedral, width: 20, depth: 67, height: 20, towers: [0, 0]}, phases: [[1290, 1538, whole]], built: "from about 1276",
+   text: "The priory of the Dominicans. Parliaments met here, and in 1529 the court that heard Henry VIII’s divorce from Catherine of Aragon.", wiki: "Blackfriars,_London"}
+- {id: austin-friars, name: Austin Friars, at: [51.51590, -0.08590], turn: 275, rank: 4, evidence: excavated,
+   shape: {kind: cathedral, width: 25, depth: 75, height: 21, towers: [0, 0]}, phases: [[1354, 1940, whole]], built: "founded in the 1260s, the church rebuilt in 1354",
+   text: "After the friars left, its nave went to Dutch and other foreign Protestants in 1550. A bomb destroyed it in 1940.", wiki: "Austin_Friars,_London"}
+- {id: bermondsey-abbey, name: Bermondsey Abbey, at: [51.49775, -0.08080], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: cathedral, width: 23, depth: 94, height: 25, transept: 42, towers: [0, 0], crossing: 38}, phases: [[1100, 1541, whole]], built: "from 1082",
+   text: "A Benedictine house south of the river. Two queens of England died here in the 15th century.", wiki: "Bermondsey_Abbey"}
+- {id: stratford-langthorne, name: Stratford Langthorne Abbey, at: [51.53000, 0.00020], turn: 275, rank: 4, evidence: excavated,
+   shape: {kind: cathedral, width: 21, depth: 78, height: 22, transept: 38, towers: [0, 0]}, phases: [[1170, 1538, whole]], built: "founded in 1135",
+   text: "A Cistercian abbey on the marshes by the Lea, which owned mills and much land in Essex.", wiki: "Stratford_Langthorne_Abbey"}
+- {id: southwark-cathedral, name: Southwark Cathedral, osm: w26183417, turn: 291, rank: 1, evidence: standing, earlier: [St Mary Overie, 1905],
+   shape: {kind: cathedral, width: 24, depth: 78, height: 20, transept: 37, towers: [0, 0], crossing: 50}, phases: [[1220, 1520, whole, {kind: cathedral, width: 24, depth: 78, height: 20, transept: 37, towers: [0, 0], crossing: 33}], [1520, now, whole]], built: "from about 1212 to 1420, after a fire",
+   text: "A priory church, then the parish church of Southwark, and a cathedral since 1905. The nave was built again in the 1890s.", wiki: "Southwark_Cathedral"}
+- {id: charterhouse, name: Charterhouse, at: [51.52125, -0.09950], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 92, depth: 66, height: 9, courts: 2, wing: 9, colour: brick, storey: 4}, phases: [[1371, now, whole]], built: "a monastery from 1371, a mansion from 1545",
+   text: "Monks of the Carthusian order lived here beside a burial ground of the Black Death. Since 1611 it has been an almshouse.", wiki: "London_Charterhouse"}
+- {id: st-johns-gate, name: St John’s Gate, at: [51.52180, -0.10267], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 5, depth: 8, height: 15, tower: 8}, phases: [[1504, now, whole]], built: "1504",
+   text: "The southern gate of the priory of the Knights of St John, who had their English seat in Clerkenwell.", wiki: "St_John's_Gate,_Clerkenwell"}
+- {id: st-giles-cripplegate, name: St Giles-without-Cripplegate, osm: w34038668, turn: 299, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 21, depth: 45, height: 15, side: 8, top: 37, tip: lantern}, phases: [[1394, 1682, whole, {kind: steeple, width: 21, depth: 45, height: 15, side: 8, top: 26, tip: none}], [1682, now, whole]], built: "1394, repaired after a fire in 1545, its tower in 1682",
+   text: "It escaped the Great Fire and was burned out in the Blitz. John Milton is buried here. Today it stands among the towers of the Barbican.", wiki: "St_Giles-without-Cripplegate"}
+- {id: st-helens, name: St Helen’s Bishopsgate, osm: r3850933, turn: 269, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: lead}, phases: [[1210, now, whole]], built: "from the 12th century, a convent from 1210",
+   text: "It has two naves, one for the nuns and one for the parish. It came through the Great Fire and the Blitz.", wiki: "St_Helen's_Church,_Bishopsgate"}
+- {id: all-hallows, name: All Hallows-by-the-Tower, osm: w59213570, turn: 287, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 38, height: 13, side: 6, top: 45, tip: spire}, phases: [[1087, 1650, whole, {kind: steeple, width: 18, depth: 34, height: 12, side: 6, top: 25, tip: none}], [1658, now, whole]], built: "founded in 675 by tradition, its tower in 1658",
+   text: "An arch of the Saxon church still stands inside. Samuel Pepys watched the Great Fire from its tower.", wiki: "All_Hallows-by-the-Tower"}
+- {id: st-dunstan-stepney, name: St Dunstan’s, Stepney, osm: w17368967, turn: 259, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 46, height: 13, side: 7, top: 28, tip: none}, phases: [[1029, 1480, whole, {kind: steeple, width: 12, depth: 30, height: 10, side: 5, top: 17, tip: none}], [1480, now, whole]], built: "the present church mostly in the 15th century",
+   text: "The mother church of the East End, once alone among fields and farms.", wiki: "St_Dunstan's,_Stepney"}
+
+# The Tower, London Bridge and the gates
+- {id: white-tower, name: White Tower, osm: w369135772, turn: 184, rank: 1, evidence: standing,
+   shape: {kind: keep, width: 36, depth: 33, height: 27, turret: 6}, phases: [[1100, now, whole]], built: "from about 1078 to 1100, begun by William the Conqueror",
+   text: "The keep that gave the Tower of London its name. The caps on its turrets are from the 16th century.", wiki: "White_Tower_(Tower_of_London)"}
+- {id: tower, name: Tower of London, at: [51.50785, -0.07690], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: fort, light: true, wall: 10, towers: [[51.50781, -0.07759, 11, 16], [51.50830, -0.07734, 12, 14], [51.50877, -0.07704, 11, 14], [51.50879, -0.07645, 10, 14], [51.50882, -0.07588, 10, 14], [51.50876, -0.07543, 10, 14], [51.50866, -0.07502, 11, 14], [51.50829, -0.07503, 9, 14], [51.50792, -0.07503, 9, 14], [51.50743, -0.07505, 11, 15], [51.50737, -0.07580, 11, 15], [51.50758, -0.07669, 15, 16]]},
+   phases: [[1285, now, whole]], built: "its two rings of walls by 1285, under Henry III and Edward I",
+   text: "A castle, a palace, a prison, a mint and a zoo. Anne Boleyn was beheaded here in 1536. The crown jewels are kept in it.", wiki: "Tower_of_London"}
+- {id: waterloo-block, name: Waterloo Block, osm: w369136185, turn: 181, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead}, phases: [[1845, now, whole]], built: "1845",
+   text: "Barracks in the style of a castle. The crown jewels are shown here.", wiki: "Tower_of_London"}
+- {id: london-bridge, name: London Bridge, at: [51.50852, -0.08655], turn: 290, rank: 1, evidence: excavated, earlier: [Old London Bridge, 1831], base: low,
+   shape: {kind: cathedral, width: 9, depth: 20, height: 24, towers: [0, 0]}, phases: [[1209, 1553, whole]], built: "1176 to 1209, with a chapel in its middle",
+   text: "Nineteen narrow arches of stone carried a street with houses for about 550 years. The chapel was for Thomas Becket, a Londoner.", wiki: "London_Bridge"}
+- {id: nonsuch-house, name: Nonsuch House, at: [51.50795, -0.08680], turn: 200, rank: 2, evidence: inferred, base: low,
+   shape: {kind: block, width: 20, depth: 16, height: 25, style: plaster, roof: hip}, phases: [[1579, 1757, whole]], built: "1579",
+   text: "A house of four storeys on the bridge. It was made in the Netherlands and put together here with wooden pegs.", wiki: "Nonsuch_House"}
+- {id: bridge-gate, name: Great Stone Gate, at: [51.50745, -0.08705], turn: 200, rank: 3, evidence: inferred, base: low,
+   shape: {kind: gate, width: 6, depth: 9, height: 20, tower: 8}, phases: [[1209, 1760, whole]], built: "1209, with the bridge",
+   text: "The gate at the Southwark end. The heads of people executed as traitors were shown on the bridge from 1305 to 1661, on this gate from the 1570s.", wiki: "London_Bridge"}
+- {id: aldgate, name: Aldgate, at: [51.51395, -0.07625], turn: 75, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 6, depth: 9, height: 14, tower: 7}, phases: [[200, 1761, whole]], built: "Roman, rebuilt in the 12th, 13th and 17th centuries",
+   text: "The eastern gate. Geoffrey Chaucer lived in the rooms above it from 1374.", wiki: "Aldgate"}
+- {id: bishopsgate, name: Bishopsgate, at: [51.51640, -0.08135], turn: 20, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 6, depth: 9, height: 14, tower: 7}, phases: [[200, 1760, whole]], built: "Roman, last rebuilt in 1735",
+   text: "The gate to the road north to Lincoln and York.", wiki: "Bishopsgate"}
+- {id: moorgate, name: Moorgate, at: [51.51755, -0.08890], turn: 5, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 5, depth: 8, height: 13, tower: 6}, phases: [[1415, 1762, whole]], built: "1415",
+   text: "A small gate that led to the wet meadows of Moorfields.", wiki: "Moorgate"}
+- {id: cripplegate, name: Cripplegate, at: [51.51852, -0.09370], turn: 5, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 5, depth: 9, height: 13, tower: 6}, phases: [[120, 1760, whole]], built: "about 120 or 150 as the northern gate of the Roman fort, rebuilt in the 1490s",
+   text: "Where its name comes from is not certain. It is first written down about the year 1000.", wiki: "Cripplegate"}
+- {id: aldersgate, name: Aldersgate, at: [51.51650, -0.09725], turn: 345, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 6, depth: 9, height: 14, tower: 7}, phases: [[350, 1761, whole]], built: "late Roman, rebuilt in 1617",
+   text: "James I entered London through it in 1603 when he came from Scotland.", wiki: "Aldersgate"}
+- {id: newgate, name: Newgate, at: [51.51605, -0.10185], turn: 285, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 7, depth: 10, height: 17, tower: 8}, phases: [[200, 1767, whole]], built: "Roman, rebuilt in the Middle Ages and after the Great Fire",
+   text: "The western gate, and from the 12th century a prison.", wiki: "Newgate"}
+- {id: ludgate, name: Ludgate, at: [51.51405, -0.10230], turn: 265, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 6, depth: 9, height: 14, tower: 7}, phases: [[200, 1760, whole]], built: "Roman, rebuilt in 1215 and 1586",
+   text: "The gate at the top of the slope to the Fleet, also a prison for debtors.", wiki: "Ludgate"}
+- {id: temple-bar, name: Temple Bar, at: [51.51358, -0.11190], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 6, height: 13, openings: 3}, phases: [[1672, 1878, whole]], built: "1669 to 1672",
+   text: "It marked the edge of the City on the road to Westminster. It was taken down in 1878 and stood in a park in Hertfordshire until 2003.", wiki: "Temple_Bar,_London"}
+- {id: temple-bar-today, name: Temple Bar, osm: w100684524, turn: 174, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: lead}, phases: [[2004, now, whole]], built: "1669 to 1672, here since 2004",
+   text: "The old gate from Fleet Street, put up again beside St Paul’s.", wiki: "Temple_Bar,_London"}
+
+# Palaces, castles and halls
+- {id: westminster-hall, name: Westminster Hall, osm: w367642704, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: longhall, width: 27, depth: 78, height: 29}, phases: [[1099, now, whole]], built: "1097 to 1099 for William II, its oak roof from 1393",
+   text: "The great hall of the kings’ palace and for centuries the seat of the law courts. Thomas More, Guy Fawkes and Charles I were tried here.", wiki: "Westminster_Hall"}
+- {id: old-westminster-palace, name: Palace of Westminster, at: [51.49920, -0.12500], turn: 98, rank: 1, evidence: excavated,
+   shape: {kind: palace, roof: lead, width: 150, depth: 52, height: 12, courts: 3, wing: 10, colour: travertine}, phases: [[1060, 1834, whole]], built: "from the 11th century on",
+   text: "The main home of the kings until 1512, and the meeting place of Parliament. It burned down on the night of 16 October 1834.", wiki: "Palace_of_Westminster"}
+- {id: st-stephens, name: St Stephen’s Chapel, at: [51.49975, -0.12475], turn: 278, rank: 3, evidence: excavated,
+   shape: {kind: cathedral, width: 13, depth: 30, height: 30, towers: [0, 0]}, phases: [[1362, 1834, whole]], built: "1292 to 1362",
+   text: "The kings’ chapel. The House of Commons sat in it from 1547 until the fire, on benches that faced each other as they still do.", wiki: "St_Stephen's_Chapel"}
+- {id: houses-of-parliament, name: Houses of Parliament, osm: r1567699, turn: 97, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1860, now, whole]], built: "1840 to about 1860, with details until 1870",
+   text: "Charles Barry drew the new palace and Augustus Pugin its Gothic ornament. The chamber of the Commons was bombed in 1941 and opened again in 1950.", wiki: "Palace_of_Westminster"}
+- {id: big-ben, name: Big Ben, osm: w123557148, turn: 6, rank: 1, evidence: standing,
+   shape: {kind: clock, side: 12, height: 96}, phases: [[1859, now, whole]], built: "1859",
+   text: "Big Ben is the great bell of 13.7 tonnes, and by custom the whole tower. It was named the Elizabeth Tower in 2012.", wiki: "Big_Ben"}
+- {id: victoria-tower, name: Victoria Tower, osm: w367642689, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 22, height: 98}, phases: [[1860, now, whole]], built: "1860",
+   text: "The taller tower of the palace held the records of Parliament. The monarch enters below it.", wiki: "Victoria_Tower"}
+- {id: jewel-tower, name: Jewel Tower, at: [51.49840, -0.12640], turn: 95, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 11, height: 14}, phases: [[1366, now, whole]], built: "1365 to 1366 for Edward III",
+   text: "It kept the king’s treasures and is one of the few parts of the old palace that the fire spared.", wiki: "Jewel_Tower"}
+- {id: lambeth-palace, name: Lambeth Palace, osm: r1403938, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1435, now, whole]], built: "from the 13th century, its oldest tower of 1435",
+   text: "The London home of the archbishops of Canterbury for about 800 years.", wiki: "Lambeth_Palace"}
+- {id: mortons-tower, name: Morton’s Tower, at: [51.49505, -0.12010], turn: 215, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 10, height: 20, tower: 9}, phases: [[1495, now, whole]], built: "1495",
+   text: "The gatehouse of Lambeth Palace, of red brick.", wiki: "Lambeth_Palace"}
+- {id: winchester-palace, name: Winchester Palace, at: [51.50695, -0.09100], turn: 20, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 80, depth: 42, height: 12, courts: 2, wing: 9, colour: travertine}, phases: [[1150, 1814, whole], [1814, now, ruin, {kind: hall, width: 9, depth: 25, height: 14}]], built: "in the 12th century",
+   text: "The town house of the bishops of Winchester, who also ran the Clink prison and licensed the brothels of Bankside. One wall with a rose window stands.", wiki: "Winchester_Palace"}
+- {id: savoy-palace, name: Savoy Palace, at: [51.51040, -0.12010], turn: 155, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 95, depth: 60, height: 13, courts: 2, wing: 11, colour: travertine}, phases: [[1350, 1381, whole], [1381, 1512, ruin], [1512, 1816, whole, {kind: palace, width: 90, depth: 55, height: 10, courts: 2, wing: 9, colour: brick}]], built: "from 1246, rebuilt in the 14th century, a hospital from 1512",
+   text: "John of Gaunt’s palace was the grandest house in England until rebels burned it in the Peasants’ Revolt of 1381.", wiki: "Savoy_Palace"}
+- {id: guildhall, name: Guildhall, osm: w539317283, turn: 181, rank: 2, evidence: standing,
+   shape: {kind: longhall, width: 47, depth: 18, height: 27}, phases: [[1440, now, whole]], built: "1411 to 1440",
+   text: "The hall of the City’s government. It lost its roof in the fire of 1666 and again in 1940.", wiki: "Guildhall,_London"}
+- {id: baynards-castle, name: Baynard’s Castle, at: [51.51155, -0.10010], turn: 190, rank: 2, evidence: excavated,
+   shape: {kind: palace, roof: lead, width: 52, depth: 42, height: 17, courts: 1, wing: 10, colour: travertine}, phases: [[1428, 1666, whole]], built: "1428, in place of an older castle nearby",
+   text: "A house of the dukes of York by the river. Edward IV was offered the crown here in 1461 and Richard III in 1483.", wiki: "Baynard's_Castle"}
+- {id: bridewell, name: Bridewell Palace, at: [51.51265, -0.10490], turn: 165, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 60, depth: 85, height: 12, courts: 2, wing: 10, colour: brick}, phases: [[1523, 1666, whole], [1667, 1863, whole]], built: "1515 to 1523 for Henry VIII",
+   text: "A palace on the Fleet that became a prison and a home for orphans in 1553. Its name came to mean a jail.", wiki: "Bridewell_Palace"}
+- {id: st-jamess-palace, name: St James’s Palace, at: [51.50475, -0.13770], turn: 335, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 105, depth: 78, height: 12, courts: 3, wing: 11, colour: brick, roof: flat}, phases: [[1536, now, whole]], built: "1531 to 1536 for Henry VIII",
+   text: "The chief palace of the monarchs from 1698 to 1837. Ambassadors are still sent to the Court of St James’s.", wiki: "St_James's_Palace"}
+- {id: whitehall-palace, name: Palace of Whitehall, at: [51.50480, -0.12510], turn: 262, rank: 1, evidence: inferred, earlier: [York Place, 1530],
+   shape: {kind: palace, width: 240, depth: 95, height: 11, courts: 4, wing: 11, colour: brick}, phases: [[1500, 1530, whole, {kind: palace, width: 110, depth: 70, height: 11, courts: 2, wing: 10, colour: brick}], [1530, 1698, whole]], built: "from 1530, when Henry VIII took it from Cardinal Wolsey",
+   text: "The largest palace in Europe in its time, with more than 1,500 rooms. All but the Banqueting House burned in 1698.", wiki: "Palace_of_Whitehall"}
+- {id: holbein-gate, name: Holbein Gate, at: [51.50430, -0.12630], turn: 352, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 5, depth: 9, height: 18, tower: 6}, phases: [[1532, 1759, whole]], built: "about 1532",
+   text: "It joined the two halves of the palace across the street. The painter’s name came to it later.", wiki: "Holbein_Gate"}
+- {id: banqueting-house, name: Banqueting House, osm: w140470549, turn: 261, rank: 1, evidence: standing,
+   shape: {kind: block, width: 37, depth: 18, height: 22, style: columns}, phases: [[1622, now, whole]], built: "1622, by Inigo Jones",
+   text: "The first building in London in the new style from Italy. Charles I was beheaded in front of it on 30 January 1649.", wiki: "Banqueting_House"}
+- {id: somerset-house, name: Somerset House, osm: w372841786, turn: 335, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead}, phases: [[1551, 1775, whole, {kind: palace, width: 80, depth: 90, height: 13, courts: 1, wing: 13, colour: travertine, roof: flat}], [1786, now, whole]], built: "from about 1549, and again from 1776 by William Chambers",
+   text: "The Lord Protector Somerset’s palace, later the house of three queens. The building of today was made for public offices.", wiki: "Somerset_House"}
+- {id: greenwich-palace, name: Palace of Placentia, at: [51.48360, -0.00600], turn: 332, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 170, depth: 60, height: 13, courts: 3, wing: 11, colour: brick}, phases: [[1447, 1694, whole]], built: "1443 to 1447, rebuilt by Henry VII about 1500",
+   text: "Henry VIII, Mary I and Elizabeth I were all born here.", wiki: "Palace_of_Placentia"}
+- {id: eltham-palace, name: Eltham Palace, osm: w17110975, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1305, now, whole]], built: "a royal palace from 1305, its great hall of the 1470s, its house of the 1930s",
+   text: "Henry VIII grew up here. In the 1930s the Courtauld family joined a modern house to the medieval hall.", wiki: "Eltham_Palace"}
+- {id: fulham-palace, name: Fulham Palace, osm: r3609581, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1495, now, whole]], built: "its present house from 1495",
+   text: "The bishops of London owned this ground from 704 and lived here until 1973.", wiki: "Fulham_Palace"}
+- {id: middle-temple-hall, name: Middle Temple Hall, osm: w372838180, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles}, phases: [[1573, now, whole]], built: "1562 to the early 1570s",
+   text: "A hall of the lawyers with a fine roof of oak. Shakespeare’s Twelfth Night was played in it in 1602.", wiki: "Middle_Temple"}
+- {id: holland-house, name: Holland House, osm: w542411304, turn: 158, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 40, height: 15, courts: 1, wing: 13, colour: brick}, phases: [[1605, 1940, whole], [1940, now, ruin]], built: "1605",
+   text: "A country house of Kensington where politicians and writers met in the early 19th century. Firebombs left one wing.", wiki: "Holland_House"}
+
+# Theatres of Shakespeare's time
+- {id: the-theatre, name: The Theatre, at: [51.52395, -0.07960], turn: 110, rank: 2, evidence: excavated,
+   shape: {kind: playhouse, diameter: 22, height: 10}, phases: [[1576, 1598, whole]], built: "1576",
+   text: "One of the first playhouses in England. Its actors took it apart in 1598 and carried the timber over the river to build the Globe.", wiki: "The_Theatre"}
+- {id: rose, name: The Rose, at: [51.50678, -0.09540], turn: 20, rank: 2, evidence: excavated,
+   shape: {kind: playhouse, diameter: 22, height: 10, thatch: true}, phases: [[1587, 1606, whole]], built: "1587",
+   text: "The first playhouse on Bankside. Plays by Christopher Marlowe were staged here. Its remains were found in 1989.", wiki: "The_Rose_(theatre)"}
+- {id: swan, name: The Swan, at: [51.50745, -0.10380], turn: 20, rank: 4, evidence: inferred,
+   shape: {kind: playhouse, diameter: 28, height: 11}, phases: [[1595, 1632, whole]], built: "1595",
+   text: "A Dutch visitor’s drawing of it is the only picture of the inside of such a theatre from its time.", wiki: "The_Swan_(theatre)"}
+- {id: globe, name: Globe Theatre, at: [51.50665, -0.09460], turn: 20, rank: 1, evidence: excavated,
+   shape: {kind: playhouse, diameter: 30, height: 11, thatch: true}, phases: [[1599, 1613, whole], [1614, 1644, whole, {kind: playhouse, diameter: 30, height: 11}]], built: "1599, again in 1614",
+   text: "The theatre of Shakespeare’s company. A cannon shot set its thatch on fire during a play in 1613. The Puritans closed it in 1642.", wiki: "Globe_Theatre"}
+- {id: globe-today, name: Shakespeare’s Globe, osm: r1239793, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: playhouse, diameter: 33, height: 11, thatch: true}, phases: [[1997, now, whole]], built: "1997",
+   text: "A copy of the Globe of 1599 about 230 metres from its old place. Its founder was the actor Sam Wanamaker.", wiki: "Shakespeare's_Globe"}
+
+# The city after the fire: Wren and those who followed him
+- {id: monument, name: The Monument, at: [51.51014, -0.08595], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: column, height: 62, diameter: 4.6}, phases: [[1677, now, whole]], built: "1671 to 1677",
+   text: "A column of 62 metres for the Great Fire. It stands as far from the bakery in Pudding Lane where the fire began as it is high.", wiki: "Monument_to_the_Great_Fire_of_London"}
+- {id: royal-exchange, name: Royal Exchange, osm: w367646970, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead}, phases: [[1571, 1666, whole, {kind: palace, width: 52, depth: 72, height: 13, courts: 1, wing: 9, colour: brick}], [1669, 1838, whole, {kind: palace, width: 55, depth: 80, height: 15, courts: 1, wing: 11, colour: travertine}], [1844, now, whole]], built: "1571, again in 1669 and in 1844",
+   text: "Thomas Gresham gave the merchants a place to trade, after the bourse of Antwerp. It burned in 1666 and in 1838.", wiki: "Royal_Exchange,_London"}
+- {id: st-mary-le-bow, name: St Mary-le-Bow, osm: w90244113, turn: 15, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 38, height: 15, side: 8, top: 68, tip: stages}, phases: [[1680, 1941, whole], [1941, 1956, whole, {kind: steeple, width: 24, depth: 38, height: 11, side: 8, top: 68, tip: stages, open: true}], [1956, now, whole]], built: "1670 to 1680, by Christopher Wren",
+   text: "By tradition a true Cockney is born within the sound of its bells. Only the tower and the walls were left after the Blitz.", wiki: "St_Mary-le-Bow"}
+- {id: st-brides, name: St Bride’s, osm: w4076420, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 40, height: 14, side: 8, top: 69, tip: stages}, phases: [[1703, now, whole]], built: "1675, its spire in 1703, by Christopher Wren",
+   text: "The church of Fleet Street’s printers and journalists. Its spire of shrinking tiers is said to have been the model for wedding cakes.", wiki: "St_Bride's_Church"}
+- {id: st-stephen-walbrook, name: St Stephen Walbrook, osm: w104053780, turn: 291, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 33, height: 12, side: 6, top: 38, tip: lantern, dome: 14}, phases: [[1679, now, whole]], built: "1672 to 1679, by Christopher Wren",
+   text: "Wren put a dome on it before he built the one of St Paul’s.", wiki: "St_Stephen_Walbrook"}
+- {id: st-magnus, name: St Magnus the Martyr, osm: w143415212, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 19, depth: 34, height: 13, side: 8, top: 56, tip: lantern}, phases: [[1706, now, whole]], built: "1671 to 1687, its steeple by 1706, by Christopher Wren",
+   text: "The way onto old London Bridge ran beside its tower, and later through it.", wiki: "St_Magnus_the_Martyr"}
+- {id: st-dunstan-east, name: St Dunstan-in-the-East, osm: w237522043, turn: 283, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 35, height: 13, side: 7, top: 54, tip: spire}, phases: [[1701, 1941, whole], [1941, now, whole, {kind: steeple, width: 22, depth: 35, height: 8, side: 7, top: 54, tip: spire, open: true}]], built: "its tower from 1695 to 1701, by Christopher Wren",
+   text: "Bombed in 1941. The walls without a roof have held a public garden since 1971.", wiki: "St_Dunstan-in-the-East"}
+- {id: christ-church-newgate, name: Christ Church Greyfriars, at: [51.51605, -0.09925], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 36, height: 13, side: 8, top: 49, tip: stages}, phases: [[1704, 1940, whole], [1940, now, whole, {kind: steeple, width: 25, depth: 36, height: 6, side: 8, top: 49, tip: stages, open: true}]], built: "1687, its steeple in 1704, by Christopher Wren",
+   text: "Built on part of the friars’ church after the Great Fire, and bombed in December 1940. Its nave is a garden of roses.", wiki: "Christ_Church_Greyfriars"}
+- {id: st-martin-ludgate, name: St Martin, Ludgate, osm: w107643576, turn: 193, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 23, depth: 18, height: 13, side: 5, top: 48, tip: spire}, phases: [[1684, now, whole]], built: "1677 to 1684, by Christopher Wren",
+   text: "Its thin black spire was set where it points at the dome of St Paul’s behind it.", wiki: "St_Martin,_Ludgate"}
+- {id: st-james-piccadilly, name: St James’s, Piccadilly, osm: w96237011, turn: 242, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 21, depth: 34, height: 13, side: 6, top: 45, tip: spire, brick: true}, phases: [[1684, now, whole]], built: "1684, by Christopher Wren",
+   text: "The church of the new quarter of St James’s. William Blake was baptised in it.", wiki: "St_James's_Church,_Piccadilly"}
+- {id: st-clement-danes, name: St Clement Danes, osm: w25904232, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 19, depth: 40, height: 14, side: 7, top: 47, tip: stages}, phases: [[1682, now, whole]], built: "1682 by Christopher Wren, its steeple in 1719",
+   text: "It stands on an island in the Strand. Since 1958 it has been the church of the Royal Air Force.", wiki: "St_Clement_Danes"}
+- {id: st-mary-woolnoth, name: St Mary Woolnoth, osm: w384032820, turn: 299, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 22, height: 14, side: 11, top: 29, tip: none}, phases: [[1727, now, whole]], built: "1716 to 1727, by Nicholas Hawksmoor",
+   text: "The only church of Hawksmoor in the City. An Underground station was built beneath it.", wiki: "St_Mary_Woolnoth"}
+- {id: christ-church-spitalfields, name: Christ Church, Spitalfields, osm: w420026096, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 60, height: 21, side: 12, top: 62, tip: spire}, phases: [[1729, now, whole]], built: "1714 to 1729, by Nicholas Hawksmoor",
+   text: "Raised among the streets of the Huguenot silk weavers.", wiki: "Christ_Church,_Spitalfields"}
+- {id: st-george-east, name: St George-in-the-East, osm: w24348883, turn: 257, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 42, height: 17, side: 10, top: 49, tip: lantern}, phases: [[1729, now, whole]], built: "1714 to 1729, by Nicholas Hawksmoor",
+   text: "A bomb burned it out in 1941. A modern church was built inside its walls in 1964.", wiki: "St_George_in_the_East"}
+- {id: st-annes, name: St Anne’s, Limehouse, osm: w4366294, turn: 269, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 46, height: 18, side: 11, top: 60, tip: lantern}, phases: [[1730, now, whole]], built: "completed in 1727 and opened in 1730, by Nicholas Hawksmoor",
+   text: "Its tower was a mark for ships on the river.", wiki: "St_Anne's_Limehouse"}
+- {id: st-george-bloomsbury, name: St George’s, Bloomsbury, osm: w51755264, turn: 166, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 27, depth: 34, height: 16, side: 8, top: 46, tip: spire, portico: true}, phases: [[1730, now, whole]], built: "1716 to 1731, by Nicholas Hawksmoor",
+   text: "Its steps climb like those of the Mausoleum of Halicarnassus, with George I on the top.", wiki: "St_George's,_Bloomsbury"}
+- {id: st-mary-strand, name: St Mary le Strand, osm: w25904245, turn: 238, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 31, height: 16, side: 6, top: 48, tip: stages}, phases: [[1724, now, whole]], built: "1714 to 1724, by James Gibbs",
+   text: "The first of the fifty new churches that Parliament planned in 1711. Only twelve were built.", wiki: "St_Mary_le_Strand"}
+- {id: st-martin-fields, name: St Martin-in-the-Fields, osm: w30734422, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 48, height: 17, side: 8, top: 59, tip: spire, portico: true}, phases: [[1222, 1542, whole, {kind: steeple, width: 10, depth: 22, height: 9, side: 4, top: 14, tip: none}], [1542, 1721, whole, {kind: steeple, width: 15, depth: 30, height: 10, side: 5, top: 22, tip: none}], [1726, now, whole]], built: "1722 to 1726, by James Gibbs",
+   text: "The old church did stand in the fields between Westminster and the City. Many churches in America copy this one.", wiki: "St_Martin-in-the-Fields"}
+- {id: st-giles-fields, name: St Giles in the Fields, osm: w40463234, turn: 265, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 35, height: 14, side: 7, top: 46, tip: spire}, phases: [[1101, 1623, whole, {kind: steeple, width: 10, depth: 24, height: 9, side: 4, top: 13, tip: none}], [1630, 1730, whole, {kind: steeple, width: 17, depth: 37, height: 12, side: 6, top: 30, tip: none, brick: true}], [1734, now, whole]], built: "founded in 1101 with a hospital for lepers, this church from 1730 to 1734",
+   text: "The plague of 1665 began in this parish.", wiki: "St_Giles_in_the_Fields"}
+- {id: st-johns-smith-square, name: St John’s, Smith Square, osm: w118720812, turn: 354, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, towers: [{at: [-15, 8], side: 7, height: 33}, {at: [13, 11], side: 7, height: 33}, {at: [-13, -11], side: 7, height: 33}, {at: [15, -8], side: 7, height: 33}]}, phases: [[1728, now, whole]], built: "1713 to 1728, by Thomas Archer",
+   text: "With a tower on each corner it looks like a footstool turned over, as people said. It is a concert hall now.", wiki: "St_John's,_Smith_Square"}
+- {id: covent-garden-church, name: St Paul’s, Covent Garden, at: [51.51142, -0.12380], turn: 57, rank: 4, evidence: standing,
+   shape: {kind: temple, width: 20, depth: 38, podium: 0.8, column: 9, front: 4}, phases: [[1633, now, whole]], built: "1633, by Inigo Jones",
+   text: "The first new church in London since the Reformation, on the first square in the city that was planned.", wiki: "St_Paul's,_Covent_Garden"}
+- {id: royal-hospital-chelsea, name: Royal Hospital Chelsea, at: [51.48715, -0.15760], turn: 134, rank: 2, evidence: standing,
+   shape: {kind: palace, roof: lead, width: 115, depth: 80, height: 15, courts: 1, wing: 13, colour: brick, storey: 4}, phases: [[1692, now, whole]], built: "1682 to 1692, by Christopher Wren",
+   text: "Charles II founded it for old soldiers, who still live here and wear red coats.", wiki: "Royal_Hospital_Chelsea"}
+- {id: greenwich-hospital-west, name: Old Royal Naval College, at: [51.48275, -0.00680], osm: r14291263, turn: 332, rank: 1, evidence: standing, earlier: [Greenwich Hospital, 1873],
+   shape: {kind: palace, roof: lead, width: 55, depth: 75, height: 18, courts: 1, wing: 14, colour: marble}, phases: [[1712, now, whole]], built: "1696 to 1712, by Christopher Wren",
+   text: "A home for sailors that its architect split in two, to keep the view from the Queen’s House to the river. The Painted Hall lies under its western dome.", wiki: "Old_Royal_Naval_College"}
+- {id: greenwich-hospital-east, name: Queen Mary Court, at: [51.48325, -0.00455], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: palace, roof: lead, width: 55, depth: 75, height: 18, courts: 1, wing: 14, colour: marble}, phases: [[1751, now, whole]], built: "by the middle of the 18th century, its chapel finished in 1789",
+   text: "The eastern half, with the chapel under its dome.", wiki: "Old_Royal_Naval_College"}
+- {id: greenwich-north-west, name: King Charles Court, at: [51.48350, -0.00740], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: palace, roof: lead, width: 42, depth: 75, height: 18, courts: 1, wing: 12, colour: marble}, phases: [[1669, now, whole]], built: "in the 1660s by John Webb, for a palace that was never finished",
+   text: "The oldest part of the college, by the river.", wiki: "Old_Royal_Naval_College"}
+- {id: greenwich-north-east, name: Queen Anne Court, at: [51.48400, -0.00520], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: palace, roof: lead, width: 42, depth: 75, height: 18, courts: 1, wing: 12, colour: marble}, phases: [[1728, now, whole]], built: "early in the 18th century",
+   text: "It mirrors King Charles Court across the lawn.", wiki: "Old_Royal_Naval_College"}
+- {id: greenwich-dome-west, name: Dome of the Painted Hall, at: [51.48322, -0.00655], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 13, height: 48, cap: dome, stone: white}, phases: [[1712, now, whole]], built: "by 1712",
+   text: "James Thornhill painted the hall below it from 1707 to 1726.", wiki: "Old_Royal_Naval_College"}
+- {id: greenwich-dome-east, name: Dome of the chapel, at: [51.48345, -0.00515], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 13, height: 48, cap: dome, stone: white}, phases: [[1751, now, whole]], built: "by the middle of the 18th century",
+   text: "It was made to match the dome across the court.", wiki: "Old_Royal_Naval_College"}
+- {id: queens-house, name: Queen’s House, osm: r15327162, turn: 332, rank: 2, evidence: standing,
+   shape: {kind: block, width: 35, depth: 34, height: 13, style: marble}, phases: [[1635, now, whole]], built: "1616 to 1635, by Inigo Jones",
+   text: "A white house for two queens, Anne of Denmark and Henrietta Maria, and the first in England in the manner of Palladio.", wiki: "Queen's_House"}
+- {id: royal-observatory, name: Royal Observatory, osm: w268533444, turn: 346, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: lead, domes: [{at: [10, -6], diameter: 5, top: 18}]}, phases: [[1676, now, whole]], built: "1675 to 1676, by Christopher Wren",
+   text: "Charles II founded it to find a way to know the longitude at sea. The line of zero degrees has run through it by agreement since 1884.", wiki: "Royal_Observatory,_Greenwich"}
+- {id: kensington-palace, name: Kensington Palace, osm: r904705, turn: 164, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: lead}, phases: [[1605, 1689, whole, {kind: block, width: 32, depth: 24, height: 13, style: brick, roof: hip}], [1691, now, whole]], built: "1605, enlarged from 1689 for William III and Mary II",
+   text: "Queen Victoria was born here in 1819 and lived here until she was queen.", wiki: "Kensington_Palace"}
+- {id: marlborough-house, name: Marlborough House, osm: w161800467, turn: 240, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: lead}, phases: [[1711, now, whole]], built: "1711, by Christopher Wren and his son",
+   text: "The town house of the Duchess of Marlborough, now the seat of the Commonwealth.", wiki: "Marlborough_House"}
+- {id: burlington-house, name: Burlington House, osm: r3848545, turn: 329, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead}, phases: [[1668, 1868, whole, {kind: palace, width: 60, depth: 60, height: 13, courts: 1, wing: 12, colour: travertine}], [1873, now, whole]], built: "from 1664, wings until 1873",
+   text: "One of the first great houses of Piccadilly. The Royal Academy moved in in 1868.", wiki: "Burlington_House"}
+- {id: bedlam-moorfields, name: Bethlem Hospital, at: [51.51735, -0.08680], turn: 5, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 165, depth: 12, height: 15, style: brick, roof: slate}, phases: [[1676, 1815, whole]], built: "1676, by Robert Hooke",
+   text: "A hospital for the mentally ill, known as Bedlam, with the face of a palace. Visitors paid to look at the patients until 1770.", wiki: "Bethlem_Royal_Hospital"}
+
+# Georgian London
+- {id: buckingham-palace, name: Buckingham Palace, osm: r5208404, turn: 57, rank: 1, evidence: standing, earlier: [Buckingham House, 1826],
+   shape: {kind: outline, height: 23, wall: travertine, roof: lead}, phases: [[1703, 1826, whole, {kind: block, width: 60, depth: 26, height: 16, style: brick, roof: slate}], [1830, now, whole]], built: "1703 as a duke’s house, rebuilt by John Nash from 1826",
+   text: "The London palace of the monarchs since Queen Victoria moved in in 1837. The front on the Mall got its white stone in 1913.", wiki: "Buckingham_Palace"}
+- {id: victoria-memorial, name: Victoria Memorial, at: [51.50185, -0.14062], turn: 57, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 30, depth: 30, height: 25}, phases: [[1911, now, whole]], built: "1911",
+   text: "Queen Victoria sits under a winged Victory of gilded bronze.", wiki: "Victoria_Memorial,_London"}
+- {id: bank-of-england, name: Bank of England, osm: r553472, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 32, wall: travertine, storey: 6, roof: lead}, phases: [[1734, 1833, whole, {kind: palace, width: 70, depth: 60, height: 12, courts: 2, wing: 11, colour: travertine}], [1833, 1925, whole, {kind: outline, height: 10, wall: marble, roof: lead}], [1939, now, whole]], built: "here since 1734, rebuilt by John Soane until 1833 and by Herbert Baker from 1925 to 1939",
+   text: "Soane’s wall without windows still runs around the block. Vaults of gold lie below.", wiki: "Bank_of_England"}
+- {id: mansion-house, name: Mansion House, osm: w33695114, turn: 20, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead}, phases: [[1752, now, whole]], built: "1739 to 1752, by George Dance the Elder",
+   text: "The home of the Lord Mayor of the City.", wiki: "Mansion_House,_London"}
+- {id: horse-guards, name: Horse Guards, osm: w133153176, turn: 259, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: lead, towers: [{at: [-0, 0], side: 8, height: 30}]}, phases: [[1759, now, whole]], built: "1750 to 1759, after designs by William Kent",
+   text: "The old gate to the palace of St James’s. Mounted soldiers stand guard at it every day.", wiki: "Horse_Guards_(building)"}
+- {id: downing-street, name: 10 Downing Street, osm: r1879842, turn: 5, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 4, roof: lead}, phases: [[1684, now, whole]], built: "1682 to 1684, joined to a larger house behind it by 1735",
+   text: "The prime minister’s house since Robert Walpole moved in in 1735. The bricks are yellow under the black paint.", wiki: "10_Downing_Street"}
+- {id: british-museum, name: British Museum, osm: r177044, turn: 146, rank: 1, evidence: standing, earlier: [Montagu House, 1759],
+   shape: {kind: outline, height: 21, wall: marble, roof: lead, storey: 9, domes: [{at: [2, -3], diameter: 46, top: 36, lantern: 4}]}, phases: [[1686, 1842, whole, {kind: palace, roof: lead, width: 66, depth: 70, height: 17, courts: 1, wing: 15, colour: brick}], [1847, now, whole]], built: "1823 to 1847, its reading room in 1857, by Robert and Sydney Smirke",
+   text: "The museum opened in Montagu House in 1759. Its present front has 44 columns. The court around the round reading room got a roof of glass in 2000.", wiki: "British_Museum"}
+- {id: foundling-hospital, name: Foundling Hospital, at: [51.52480, -0.12010], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 90, depth: 70, height: 13, porch: 13, ground: grass, open: true}, phases: [[1752, 1926, whole]], built: "1742 to 1752",
+   text: "Thomas Coram’s home for children whose mothers could not keep them. Handel gave concerts of his Messiah for it. The ground is a playground now.", wiki: "Foundling_Hospital"}
+- {id: st-barts-hospital, name: St Bartholomew’s Hospital, at: [51.51795, -0.10060], turn: 330, rank: 3, evidence: standing,
+   shape: {kind: court, width: 75, depth: 85, height: 15, porch: 14, ground: paving}, phases: [[1123, 1730, whole, {kind: palace, width: 60, depth: 60, height: 8, courts: 2, wing: 8, colour: plaster}], [1769, now, whole]], built: "founded in 1123, its square by James Gibbs from 1730 to 1769",
+   text: "The oldest hospital in Britain that still stands on its first ground.", wiki: "St_Bartholomew's_Hospital"}
+- {id: guys-hospital, name: Guy’s Hospital, osm: r13535999, turn: 29, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: lead}, phases: [[1725, now, whole]], built: "1721 to 1725",
+   text: "Thomas Guy, a bookseller who made a fortune in the South Sea Bubble, paid for it.", wiki: "Guy's_Hospital"}
+- {id: bevis-marks, name: Bevis Marks Synagogue, osm: w225077614, turn: 218, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: lead}, phases: [[1701, now, whole]], built: "1701",
+   text: "The oldest synagogue in Britain in use, built by Jews whose families came from Spain and Portugal.", wiki: "Bevis_Marks_Synagogue"}
+- {id: ranelagh, name: Ranelagh Rotunda, at: [51.48775, -0.15480], turn: 314, rank: 3, evidence: inferred,
+   shape: {kind: rotunda, diameter: 46, height: 14, dome: 7, roof: lead}, phases: [[1742, 1805, whole]], built: "1742",
+   text: "The great room of a pleasure garden, 46 metres across, where people walked in circles to music. Mozart played here as a boy in 1764.", wiki: "Ranelagh_Gardens"}
+- {id: chiswick-house, name: Chiswick House, osm: r8048634, turn: 134, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: marble, roof: lead, domes: [{at: [-3, -3], diameter: 10, top: 18, lantern: 1}]}, phases: [[1729, now, whole]], built: "1729, by Lord Burlington",
+   text: "A villa after those of Palladio, to show paintings and friends rather than to live in.", wiki: "Chiswick_House"}
+- {id: adelphi, name: Adelphi Terrace, at: [51.50930, -0.12270], turn: 152, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 120, depth: 30, height: 22, style: brick}, phases: [[1772, 1936, whole]], built: "1768 to 1772, by the brothers Adam",
+   text: "Houses on arches above the river. The name is Greek for brothers.", wiki: "Adelphi,_London"}
+- {id: newgate-prison, name: Newgate Prison, at: [51.51560, -0.10195], turn: 262, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 90, depth: 42, height: 15, courts: 3, wing: 9, colour: travertine, roof: flat}, phases: [[1782, 1902, whole]], built: "1769 to 1782, burned in the riots of 1780 before it was done",
+   text: "People were hanged in front of it from 1783 until 1868.", wiki: "Newgate_Prison"}
+- {id: carlton-house, name: Carlton House, at: [51.50660, -0.13220], turn: 345, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 62, depth: 38, height: 15, style: columns}, phases: [[1783, 1826, whole]], built: "early in the 18th century, rebuilt from 1783",
+   text: "The palace of the Prince Regent, for whom Nash laid out Regent Street from its door.", wiki: "Carlton_House"}
+- {id: deptford-dockyard, name: Deptford Dockyard, at: [51.48660, -0.02800], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 80, depth: 65, height: 10, courts: 1, wing: 11, colour: brick}, phases: [[1513, 1869, whole]], built: "1513, for Henry VIII",
+   text: "A yard of the royal navy for 350 years. Peter the Great of Russia came to study it in 1698.", wiki: "Deptford_Dockyard"}
+- {id: west-india-warehouses, name: West India Docks, at: [51.50745, -0.02050], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: block, width: 600, depth: 30, height: 18, style: brick, roof: slate}, phases: [[1802, 1940, whole]], built: "1800 to 1802",
+   text: "Warehouses in one long row held sugar, rum and coffee that enslaved people in the Caribbean had grown. Bombs burned most of them in the Second World War.", wiki: "West_India_Docks"}
+
+# The 19th century
+- {id: st-pancras-new, name: St Pancras New Church, osm: w51517078, turn: 241, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 16, side: 9, top: 50, tip: stages, portico: true}, phases: [[1822, now, whole]], built: "1819 to 1822",
+   text: "Its women of terracotta copy those of the Erechtheion in Athens.", wiki: "St_Pancras_New_Church"}
+- {id: st-marylebone, name: St Marylebone, osm: w80888188, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 28, depth: 46, height: 15, side: 8, top: 45, tip: lantern, portico: true}, phases: [[1817, now, whole]], built: "1813 to 1817",
+   text: "The poets Robert Browning and Elizabeth Barrett married here in secret in 1846.", wiki: "St_Marylebone_Parish_Church"}
+- {id: all-souls, name: All Souls, Langham Place, osm: w27922125, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 23, depth: 40, height: 14, side: 9, top: 46, tip: spire, portico: true}, phases: [[1824, now, whole]], built: "opened in 1824, by John Nash",
+   text: "Nash set its round porch where Regent Street bends.", wiki: "All_Souls_Church,_Langham_Place"}
+- {id: cumberland-terrace, name: Cumberland Terrace, at: [51.53265, -0.14600], turn: 257, rank: 4, evidence: standing,
+   shape: {kind: block, width: 240, depth: 18, height: 19, style: columns}, phases: [[1826, now, whole]], built: "1826, after designs by John Nash",
+   text: "One of the white terraces around the new Regent’s Park, made to look like one palace.", wiki: "Cumberland_Terrace"}
+- {id: marble-arch, name: Marble Arch, at: [51.51312, -0.15893], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 18, depth: 9, height: 14, openings: 3}, phases: [[1851, now, whole]], built: "1827 to 1833, by John Nash, here since 1851",
+   text: "It was made as the gate of Buckingham Palace and moved to the corner of Hyde Park, near the old gallows of Tyburn.", wiki: "Marble_Arch"}
+- {id: marble-arch-palace, name: Marble Arch, at: [51.50140, -0.14125], turn: 57, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 18, depth: 9, height: 14, openings: 3}, phases: [[1833, 1850, whole]], built: "1827 to 1833, by John Nash",
+   text: "The gate of the new palace, until the palace grew over its place.", wiki: "Marble_Arch"}
+- {id: wellington-arch, name: Wellington Arch, at: [51.50254, -0.15082], turn: 140, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 22, depth: 14, height: 24, openings: 1}, phases: [[1830, now, whole]], built: "1826 to 1830, by Decimus Burton",
+   text: "It was moved a short way to this place in the 1880s. The bronze chariot on top came in 1912.", wiki: "Wellington_Arch"}
+- {id: duke-of-york, name: Duke of York Column, at: [51.50637, -0.13180], turn: 165, rank: 4, evidence: standing,
+   shape: {kind: column, height: 42, diameter: 3.5}, phases: [[1834, now, whole]], built: "1834",
+   text: "For the commander of the army. Soldiers gave a day’s pay toward it.", wiki: "Duke_of_York_Column"}
+- {id: national-gallery, name: National Gallery, osm: w4372002, turn: 164, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead, storey: 8, domes: [{at: [11, -38], diameter: 10, top: 32}]}, phases: [[1838, now, whole]], built: "1832 to 1838, by William Wilkins, much enlarged since",
+   text: "It stands where the royal stables were. Entry to its paintings is free.", wiki: "National_Gallery"}
+- {id: nelsons-column, name: Nelson’s Column, at: [51.50776, -0.12793], turn: 170, rank: 1, evidence: standing,
+   shape: {kind: column, height: 52, diameter: 3.6}, phases: [[1843, now, whole]], built: "1840 to 1843",
+   text: "Admiral Nelson looks towards the Admiralty. The four lions were added in 1867.", wiki: "Nelson's_Column"}
+- {id: university-college, name: University College, osm: w680050665, turn: 236, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: marble, roof: lead, storey: 8, domes: [{at: [-7, -4], diameter: 15, top: 36}]}, phases: [[1828, now, whole]], built: "from 1827, by William Wilkins",
+   text: "The first university in England that asked no question about a student’s religion.", wiki: "University_College_London"}
+- {id: bedlam-southwark, name: Imperial War Museum, osm: w8614496, turn: 1, rank: 3, evidence: standing, earlier: [Bethlem Hospital, 1930],
+   shape: {kind: outline, height: 15, wall: brick, roof: lead, domes: [{at: [0, 10], diameter: 13, top: 36}]}, phases: [[1815, now, whole]], built: "1815, its dome from the 1840s",
+   text: "Bedlam moved here from Moorfields. The museum came in 1936.", wiki: "Imperial_War_Museum"}
+- {id: millbank-prison, name: Millbank Prison, at: [51.49170, -0.12800], turn: 117, rank: 3, evidence: excavated,
+   shape: {kind: fort, wall: 12, cones: true, light: true, towers: [[51.49330, -0.12880, 16, 19], [51.49245, -0.12620, 16, 19], [51.49080, -0.12560, 16, 19], [51.49010, -0.12750, 16, 19], [51.49095, -0.12990, 16, 19], [51.49250, -0.13050, 16, 19]]}, phases: [[1821, 1890, whole]], built: "1812 to 1821",
+   text: "The first national prison. Convicts waited here for the ships to Australia.", wiki: "Millbank_Prison"}
+- {id: tate-britain, name: Tate Britain, osm: w24553580, turn: 117, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead, storey: 8, domes: [{at: [30, -15], diameter: 13, top: 30}]}, phases: [[1897, now, whole]], built: "1897",
+   text: "The sugar maker Henry Tate paid for this gallery of British art on the ground of the old prison.", wiki: "Tate_Britain"}
+- {id: covent-garden, name: Covent Garden market, osm: w633369346, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: lead}, phases: [[1830, now, whole]], built: "1830",
+   text: "Fruit, vegetables and flowers were sold on the square from the 17th century until 1974.", wiki: "Covent_Garden"}
+- {id: crystal-palace-hyde-park, name: Crystal Palace, at: [51.50295, -0.16990], turn: 184, rank: 1, evidence: excavated,
+   shape: {kind: crystal, width: 564, depth: 124, height: 39}, phases: [[1851, 1852, whole]], built: "1851, by Joseph Paxton",
+   text: "A hall of iron and glass, 564 metres long, for the Great Exhibition. Six million people came in half a year. It was moved to Sydenham in 1852.", wiki: "The_Crystal_Palace"}
+- {id: crystal-palace-sydenham, name: Crystal Palace, at: [51.42245, -0.07570], turn: 118, rank: 1, evidence: excavated,
+   shape: {kind: crystal, width: 490, depth: 95, height: 51}, phases: [[1854, 1936, whole]], built: "1854, larger than in Hyde Park",
+   text: "It stood on the hill above a park with fountains. It burned down on the night of 30 November 1936.", wiki: "The_Crystal_Palace"}
+- {id: euston-arch, name: Euston Arch, at: [51.52745, -0.13290], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 21, depth: 13, height: 21, openings: 1}, phases: [[1837, 1962, whole]], built: "1837",
+   text: "The gate of the first railway station in London with trains to another city. Many protested when it was torn down in 1962.", wiki: "Euston_Arch"}
+- {id: paddington, name: Paddington station, at: [51.51680, -0.17700], turn: 138, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 74, depth: 213, height: 17, spans: 3}, phases: [[1854, now, whole]], built: "1854, by Isambard Kingdom Brunel",
+   text: "The end of the Great Western Railway. The first underground railway in the world began here in 1863.", wiki: "London_Paddington_station"}
+- {id: kings-cross, name: King’s Cross station, at: [51.53160, -0.12330], turn: 182, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 66, depth: 245, height: 22, spans: 2, face: brick}, phases: [[1852, now, whole]], built: "1852, by Lewis Cubitt",
+   text: "Two arches of its plain front show the two roofs behind them.", wiki: "London_King's_Cross_railway_station"}
+- {id: st-pancras, name: St Pancras station, at: [51.53110, -0.12610], turn: 157, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 74, depth: 210, height: 30, spans: 1}, phases: [[1868, now, whole]], built: "1868, by William Barlow",
+   text: "Its roof was the widest in the world that one arch held up. Trains to Paris have left from here since 2007.", wiki: "St_Pancras_railway_station"}
+- {id: midland-hotel, name: Midland Grand Hotel, osm: w15694166, turn: 157, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 31, wall: brick, storey: 5, roof: lead, towers: [{at: [48, 36], side: 10, height: 76}, {at: [-32, -27], side: 12, height: 70}]}, phases: [[1876, now, whole]], built: "opened in 1873 and finished in 1876, by George Gilbert Scott",
+   text: "The hotel in front of the station closed in 1935, and only a campaign saved it from being torn down. It opened again in 2011.", wiki: "St_Pancras_Renaissance_London_Hotel"}
+- {id: victoria-station, name: Victoria station, osm: r6036811, turn: 24, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 112, depth: 150, height: 19, spans: 3, face: stone}, phases: [[1862, now, whole]], built: "1860 to 1862, its fronts from 1906 to 1908",
+   text: "Two stations side by side, one for the trains to Dover and one for those to Brighton.", wiki: "London_Victoria_station"}
+- {id: charing-cross, name: Charing Cross station, osm: w27038418, turn: 312, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 52, depth: 155, height: 30, spans: 1}, phases: [[1864, 1990, whole], [1990, now, whole, {kind: skyscraper, width: 52, depth: 120, height: 42, form: vault}]], built: "1864, the offices over its tracks in 1990",
+   text: "Distances from London are measured from the statue of Charles I nearby. The first roof fell in in 1905.", wiki: "Charing_Cross_railway_station"}
+- {id: cannon-street, name: Cannon Street station, at: [51.51080, -0.09040], turn: 12, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 58, depth: 200, height: 32, spans: 1}, phases: [[1866, 1958, whole]], built: "1866",
+   text: "Only its two towers by the river are left of the first building.", wiki: "Cannon_Street_station"}
+- {id: liverpool-street, name: Liverpool Street station, at: [51.51880, -0.08170], turn: 197, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 92, depth: 215, height: 23, spans: 4, face: brick}, phases: [[1874, now, whole]], built: "1874",
+   text: "Thousands of children, most of them Jewish, who fled the Nazis without their parents arrived here before the Second World War.", wiki: "Liverpool_Street_station"}
+- {id: waterloo, name: Waterloo station, at: [51.50330, -0.11320], turn: 40, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 170, depth: 230, height: 18, spans: 7, face: stone}, phases: [[1848, 1900, whole, {kind: shed, width: 90, depth: 180, height: 14, spans: 4, face: brick}], [1922, now, whole]], built: "1848, rebuilt from 1900 to 1922",
+   text: "Its arch over the main door is a memorial to the railwaymen who died in the First World War.", wiki: "London_Waterloo_station"}
+- {id: foreign-office, name: Foreign Office, osm: r78291, turn: 95, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, storey: 6, roof: lead}, phases: [[1868, now, whole]], built: "1861 to 1868, by George Gilbert Scott",
+   text: "Scott wanted it Gothic, and the prime minister Palmerston made him build it in the Italian manner.", wiki: "Foreign,_Commonwealth_and_Development_Office"}
+- {id: albert-hall, name: Royal Albert Hall, osm: w372860405, turn: 354, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 82, height: 27, dome: 14, roof: lead}, phases: [[1871, now, whole]], built: "1867 to 1871",
+   text: "Queen Victoria named it for her husband. The Proms have been held here every summer since 1941.", wiki: "Royal_Albert_Hall"}
+- {id: albert-memorial, name: Albert Memorial, at: [51.50238, -0.17768], turn: 174, rank: 3, evidence: standing,
+   shape: {kind: pinnacled, side: 11, height: 54, slim: true}, phases: [[1872, now, whole]], built: "1872, by George Gilbert Scott",
+   text: "Prince Albert, covered in gold, under a Gothic roof.", wiki: "Albert_Memorial"}
+- {id: natural-history-museum, name: Natural History Museum, osm: w24436446, turn: 174, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 8, roof: lead, towers: [{at: [19, -44], side: 9, height: 58}, {at: [-9, -47], side: 9, height: 58}]}, phases: [[1881, now, whole]], built: "1881, by Alfred Waterhouse",
+   text: "Animals of terracotta cover its walls, those that still live in the west and the extinct ones in the east.", wiki: "Natural_History_Museum,_London"}
+- {id: v-and-a, name: Victoria and Albert Museum, osm: r29795, turn: 164, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, storey: 8, roof: lead, domes: [{at: [13, -82], diameter: 15, top: 56}]}, phases: [[1857, 1909, whole, {kind: outline, height: 14, wall: brick, roof: lead}], [1909, now, whole]], built: "here since 1857, its great front from 1899 to 1909",
+   text: "It grew out of the Great Exhibition of 1851 and is a museum of art and design.", wiki: "Victoria_and_Albert_Museum"}
+- {id: queens-tower, name: Imperial Institute, at: [51.49835, -0.17689], turn: 174, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 87, cap: dome, stone: white}, phases: [[1893, now, whole]], built: "1893",
+   text: "The tower is all that is left of the institute that marked fifty years of Queen Victoria’s reign.", wiki: "Imperial_Institute"}
+- {id: royal-courts, name: Royal Courts of Justice, osm: r2335557, turn: 161, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 27, wall: travertine, storey: 6, roof: lead, towers: [{at: [76, -29], side: 10, height: 48}, {at: [-28, -71], side: 8, height: 44}]}, phases: [[1882, now, whole]], built: "1873 to 1882, by George Edmund Street",
+   text: "Its Gothic hall is 73 metres long. A slum of 450 houses was cleared for it.", wiki: "Royal_Courts_of_Justice"}
+- {id: smithfield, name: Smithfield Market, osm: w145477213, turn: 153, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: lead}, phases: [[1868, now, whole]], built: "1868",
+   text: "Cattle were sold on this ground for some 800 years before the hall for meat was built. William Wallace was killed here in 1305.", wiki: "Smithfield,_London"}
+- {id: leadenhall-market, name: Leadenhall Market, osm: w143113935, turn: 196, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: lead}, phases: [[1881, now, whole]], built: "1881, by Horace Jones",
+   text: "Covered streets on the site of a market from the 14th century, and of the Roman forum.", wiki: "Leadenhall_Market"}
+- {id: abbey-mills, name: Abbey Mills Pumping Station, osm: w182764906, turn: 36, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead, domes: [{at: [0, 0], diameter: 12, top: 33}]}, phases: [[1868, now, whole]], built: "1865 to 1868, by Joseph Bazalgette",
+   text: "It lifts the sewage of north London to the drains that ended the cholera and the stench of the river.", wiki: "Abbey_Mills_Pumping_Station"}
+- {id: cleopatras-needle, name: Cleopatra’s Needle, at: [51.50852, -0.12030], turn: 125, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 21}, phases: [[1878, now, whole]], built: "about 1450 BCE in Heliopolis, here since 1878",
+   text: "A gift of Egypt. Six sailors died when the ship that towed it met a storm.", wiki: "Cleopatra's_Needle,_London"}
+- {id: tower-bridge, name: Tower Bridge, at: [51.50550, -0.07535], turn: 18, rank: 1, evidence: standing, base: low,
+   shape: {kind: bascule, length: 244, gap: 61, side: 17, width: 18, deck: 9, height: 65}, phases: [[1894, now, whole]], built: "1886 to 1894",
+   text: "The road between its towers opens for tall ships. Gothic stone covers a frame of steel.", wiki: "Tower_Bridge"}
+- {id: alexandra-palace, name: Alexandra Palace, osm: w4768526, turn: 137, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 8, roof: lead}, phases: [[1875, now, whole]], built: "1873, again in 1875 after a fire",
+   text: "The BBC began regular television from its tower in 1936.", wiki: "Alexandra_Palace"}
+- {id: brompton-oratory, name: Brompton Oratory, osm: w851727368, turn: 155, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, domes: [{at: [-7, 15], diameter: 17, top: 60}]}, phases: [[1884, now, whole]], built: "1880 to 1884, its dome in 1895",
+   text: "A Catholic church in the style of the Baroque churches of Rome.", wiki: "Brompton_Oratory"}
+- {id: cutty-sark, name: Cutty Sark, osm: w25608663, turn: 346, rank: 3, evidence: standing,
+   shape: {kind: ship, width: 11, depth: 65, height: 46, masts: 3}, phases: [[1954, now, whole]], built: "1869 in Dumbarton, here since 1954",
+   text: "One of the last and fastest ships that brought tea from China under sail.", wiki: "Cutty_Sark"}
+
+# The 20th century
+- {id: westminster-cathedral, name: Westminster Cathedral, osm: w10810446, turn: 329, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: brick, roof: lead, domes: [{at: [-13, 22], diameter: 18, top: 36, lantern: 1}, {at: [-2, 3], diameter: 18, top: 36, lantern: 1}, {at: [9, -15], diameter: 18, top: 36, lantern: 1}], towers: [{at: [-33, 20], side: 9, height: 84}]}, phases: [[1903, now, whole]], built: "1895 to 1903, by John Francis Bentley",
+   text: "The chief Catholic church of England and Wales, of striped brick in a Byzantine style.", wiki: "Westminster_Cathedral"}
+- {id: harrods, name: Harrods, osm: w25739565, turn: 311, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, storey: 5, roof: lead, domes: [{at: [-42, 36], diameter: 12, top: 46}]}, phases: [[1905, now, whole]], built: "its present shop from 1894 to 1905",
+   text: "A grocer’s shop that became the largest department store in Europe. It had one of the first moving stairs in 1898.", wiki: "Harrods"}
+- {id: selfridges, name: Selfridges, osm: w39814415, turn: 164, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: marble, storey: 12, roof: flat}, phases: [[1909, now, whole]], built: "1909, finished in 1928",
+   text: "Harry Gordon Selfridge brought the American department store to Oxford Street.", wiki: "Selfridges,_Oxford_Street"}
+- {id: old-bailey, name: Old Bailey, osm: r19248252, turn: 101, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, storey: 6, roof: lead, domes: [{at: [-2, -10], diameter: 15, top: 63}]}, phases: [[1907, now, whole]], built: "1907",
+   text: "The central criminal court, on the site of Newgate Prison. Lady Justice on its dome wears no blindfold.", wiki: "Old_Bailey"}
+- {id: admiralty-arch, name: Admiralty Arch, osm: r17074208, turn: 57, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, storey: 5, roof: lead}, phases: [[1912, now, whole]], built: "1912, by Aston Webb",
+   text: "The way from Trafalgar Square to the Mall, with offices above the arches.", wiki: "Admiralty_Arch"}
+- {id: cenotaph, name: Cenotaph, at: [51.50268, -0.12608], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 3, height: 11}, phases: [[1920, now, whole]], built: "1920, by Edwin Lutyens",
+   text: "An empty tomb for the dead of the First World War, and of the wars since.", wiki: "Cenotaph,_Whitehall"}
+- {id: county-hall, name: County Hall, osm: r1789966, turn: 281, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, storey: 5, roof: tiles}, phases: [[1922, now, whole]], built: "1911 to 1922, its northern part in the 1930s",
+   text: "The seat of London’s government until 1986.", wiki: "County_Hall,_London"}
+- {id: white-city, name: White City Stadium, at: [51.51370, -0.22750], turn: 10, rank: 4, evidence: excavated,
+   shape: {kind: stadium, length: 300, width: 180, height: 14, field: [235, 115]}, phases: [[1908, 1985, whole]], built: "1908",
+   text: "Built for the Olympic Games of 1908. The marathon ended here.", wiki: "White_City_Stadium"}
+- {id: old-wembley, name: Wembley Stadium, at: [51.55604, -0.27960], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: stadium, length: 270, width: 200, height: 20, field: [190, 110], roof: true}, phases: [[1923, 2003, whole]], built: "1923, with two white towers",
+   text: "England won the football World Cup here in 1966. The Olympic Games of 1948 and Live Aid in 1985 were held in it too.", wiki: "Wembley_Stadium_(1923)"}
+- {id: wembley, name: Wembley Stadium, at: [51.55604, -0.27960], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 265, height: 42, field: [150, 110], roof: true, arch: 133}, phases: [[2007, now, whole]], built: "2007, by Norman Foster’s firm and others",
+   text: "The national stadium, with 90,000 seats. An arch of 133 metres holds up part of its roof.", wiki: "Wembley_Stadium"}
+- {id: broadcasting-house, name: Broadcasting House, osm: w10811256, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 34, wall: travertine, storey: 4, roof: flat}, phases: [[1932, now, whole]], built: "1932",
+   text: "The house of the BBC.", wiki: "Broadcasting_House"}
+- {id: senate-house, name: Senate House, osm: r11948662, turn: 146, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, storey: 4, roof: flat, towers: [{at: [7, -10], side: 24, height: 64}]}, phases: [[1937, now, whole]], built: "1932 to 1937, by Charles Holden",
+   text: "The tower of the University of London was the Ministry of Information in the war, and the model for George Orwell’s Ministry of Truth.", wiki: "Senate_House,_London"}
+- {id: battersea, name: Battersea Power Station, at: [51.48179, -0.14454], turn: 13, rank: 1, evidence: standing,
+   shape: {kind: power, width: 120, depth: 160, height: 48, top: 103, chimneys: [[-50, 72], [-50, -72], [50, 72], [50, -72]]}, phases: [[1935, 1955, whole, {kind: power, width: 60, depth: 160, height: 48, top: 103, chimneys: [[-24, 72], [-24, -72]]}], [1955, now, whole]], built: "its first half in 1935 and the second in 1955",
+   text: "It burned coal until 1983 and stood empty for decades. Shops and offices opened in it in 2022.", wiki: "Battersea_Power_Station"}
+- {id: festival-hall, name: Royal Festival Hall, osm: w5987419, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete, storey: 6, roof: flat}, phases: [[1951, now, whole]], built: "1951",
+   text: "The concert hall of the Festival of Britain, and the only building of it that was meant to stay.", wiki: "Royal_Festival_Hall"}
+- {id: dome-of-discovery, name: Dome of Discovery, at: [51.50400, -0.11790], turn: 280, rank: 2, evidence: inferred,
+   shape: {kind: tent, diameter: 111, height: 28}, phases: [[1951, 1952, whole]], built: "1951",
+   text: "The largest dome in the world in its time, 111 metres across. It was sold for scrap after the festival.", wiki: "Dome_of_Discovery"}
+- {id: skylon, name: Skylon, at: [51.50490, -0.11870], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: skylon, height: 91}, phases: [[1951, 1952, whole]], built: "1951",
+   text: "A thin sign of steel and aluminium, held up by cables so that it seemed to float.", wiki: "Skylon_(Festival_of_Britain)"}
+- {id: bankside, name: Tate Modern, at: [51.50770, -0.09940], turn: 5, rank: 1, evidence: standing, earlier: [Bankside Power Station, 2000],
+   shape: {kind: power, width: 155, depth: 78, height: 30, top: 99, chimneys: [[0, 36]]}, phases: [[1963, now, whole]], built: "1947 to 1963, by Giles Gilbert Scott",
+   text: "It burned oil until 1981. The museum of modern art opened in it in 2000.", wiki: "Tate_Modern"}
+- {id: blavatnik, name: Blavatnik Building, at: [51.50688, -0.10000], turn: 185, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 58, depth: 52, height: 65, form: twisted}, phases: [[2016, now, whole]], built: "2016",
+   text: "The new wing of the museum, a leaning pyramid of brick.", wiki: "Tate_Modern"}
+- {id: millbank-tower, name: Millbank Tower, osm: w24553530, turn: 104, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 118, wall: glass, roof: flat}, phases: [[1963, now, whole]], built: "1963",
+   text: "The tallest tower in London for a short time.", wiki: "Millbank_Tower"}
+- {id: bt-tower, name: BT Tower, osm: w5022282, turn: 77, rank: 1, evidence: standing, earlier: [Post Office Tower, 1984],
+   shape: {kind: mast, diameter: 16, height: 189}, phases: [[1964, now, whole]], built: "1961 to 1964",
+   text: "It sent telephone calls by radio over the roofs of the city. The restaurant at the top turned around once in 22 minutes until 1980.", wiki: "BT_Tower"}
+- {id: centre-point, name: Centre Point, osm: w41117907, turn: 75, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 117, wall: concrete, storey: 3, roof: flat}, phases: [[1966, now, whole]], built: "1966",
+   text: "Its owner left it empty for years while rents rose, which made people angry. It holds flats now.", wiki: "Centre_Point"}
+- {id: central-mosque, name: London Central Mosque, osm: w5983916, turn: 117, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: marble, roof: flat, domes: [{at: [-12, -10], diameter: 16, top: 25, lantern: 1, surface: gold}], minarets: [{at: [22, 18], height: 43}]}, phases: [[1977, now, whole]], built: "1977",
+   text: "It stands on ground that the government gave in 1944, in thanks for Muslim soldiers of the empire.", wiki: "London_Central_Mosque"}
+- {id: trellick-tower, name: Trellick Tower, osm: w57721739, turn: 23, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 98, wall: concrete, storey: 3, roof: flat}, phases: [[1972, now, whole]], built: "1972, by Ernő Goldfinger",
+   text: "A tower of council flats, feared at first and much liked since.", wiki: "Trellick_Tower"}
+- {id: national-theatre, name: National Theatre, osm: r2023676, turn: 331, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, storey: 5, roof: flat, towers: [{at: [-6, -15], side: 26, height: 33}, {at: [38, -11], side: 20, height: 28}]}, phases: [[1976, now, whole]], built: "1976, by Denys Lasdun",
+   text: "Terraces of raw concrete by the river. Prince Charles compared it to a nuclear power station.", wiki: "Royal_National_Theatre"}
+- {id: barbican, name: Barbican, osm: w34038683, turn: 20, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 123, wall: concrete, storey: 3, roof: flat}, phases: [[1976, now, whole]], built: "1965 to 1976, its arts centre in 1982",
+   text: "Three towers and long blocks of flats with lakes and gardens, on ground that the Blitz had cleared.", wiki: "Barbican_Estate"}
+- {id: cromwell-tower, name: Cromwell Tower, osm: w34038684, turn: 20, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 123, wall: concrete, storey: 3, roof: flat}, phases: [[1973, now, whole]], built: "1973",
+   text: "The first of the three towers of the Barbican.", wiki: "Barbican_Estate"}
+- {id: lauderdale-tower, name: Lauderdale Tower, osm: w34038685, turn: 20, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 123, wall: concrete, storey: 3, roof: flat}, phases: [[1974, now, whole]], built: "1974",
+   text: "The western tower of the Barbican.", wiki: "Barbican_Estate"}
+- {id: hms-belfast, name: HMS Belfast, osm: w5006061, turn: 288, rank: 3, evidence: standing, base: low,
+   shape: {kind: ship, width: 20, depth: 185, height: 34, war: true}, phases: [[1971, now, whole]], built: "1938 in Belfast, here since 1971",
+   text: "A cruiser that fired at the coast of Normandy on D-Day.", wiki: "HMS_Belfast"}
+- {id: natwest-tower, name: Tower 42, osm: w166431059, turn: 133, rank: 2, evidence: standing, earlier: [NatWest Tower, 1995],
+   shape: {kind: outline, height: 183, wall: glass, roof: flat}, phases: [[1980, now, whole]], built: "1980",
+   text: "The tallest building in London until 1990. From above it has the shape of the bank’s sign.", wiki: "Tower_42"}
+- {id: thames-barrier, name: Thames Barrier, at: [51.49750, 0.03680], turn: 355, rank: 2, evidence: standing, base: low,
+   shape: {kind: barrier, length: 520, height: 24, piers: 9}, phases: [[1982, now, whole]], built: "1974 to 1982",
+   text: "Its steel gates rise when a storm drives the sea up the river. The great flood of 1953 was the reason to build it.", wiki: "Thames_Barrier"}
+- {id: lloyds, name: Lloyd’s building, osm: w23988892, turn: 23, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 72, wall: glass, storey: 4, roof: flat, towers: [{at: [-35, -7], side: 11, height: 88}, {at: [20, -30], side: 11, height: 84}, {at: [-20, 30], side: 11, height: 80}, {at: [35, 7], side: 11, height: 88}]}, phases: [[1986, now, whole]], built: "1978 to 1986, by Richard Rogers",
+   text: "Its pipes, stairs and lifts are on the outside.", wiki: "Lloyd's_building"}
+- {id: canary-wharf, name: One Canada Square, osm: w5986754, turn: 10, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 56, depth: 56, height: 235, form: peaked}, phases: [[1991, now, whole]], built: "1991, by César Pelli",
+   text: "The first tower of the new business quarter on the closed West India Docks, and the tallest in Britain until 2012.", wiki: "One_Canada_Square"}
+- {id: mi6, name: MI6, at: [51.48730, -0.12430], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 95, depth: 60, height: 39, form: stepped}, phases: [[1994, now, whole]], built: "1994, by Terry Farrell",
+   text: "The house of the foreign intelligence service at Vauxhall, blown up in several James Bond films.", wiki: "SIS_Building"}
+- {id: neasden-temple, name: Neasden Temple, at: [51.54755, -0.26160], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: mandir, width: 42, depth: 58, height: 21}, phases: [[1995, now, whole]], built: "1995",
+   text: "A Hindu temple of limestone and marble. Carvers in India cut its 26,300 pieces.", wiki: "BAPS_Shri_Swaminarayan_Mandir_London"}
+- {id: millennium-dome, name: The O2, osm: r1895281, turn: 173, rank: 1, evidence: standing, earlier: [Millennium Dome, 2005],
+   shape: {kind: tent, diameter: 365, height: 52, masts: 12}, phases: [[1999, now, whole]], built: "1999",
+   text: "A tent of 365 metres across on twelve masts, for an exhibition in the year 2000. It is an arena now.", wiki: "Millennium_Dome"}
+- {id: london-eye, name: London Eye, at: [51.50334, -0.11968], osm: w204068874, turn: 277, rank: 1, evidence: standing, base: low,
+   shape: {kind: wheel, diameter: 120, height: 135}, phases: [[2000, now, whole]], built: "2000",
+   text: "The tallest wheel in the world when it opened. It turns once in half an hour.", wiki: "London_Eye"}
+
+# The 21st century
+- {id: city-hall, name: City Hall, osm: w8877349, turn: 10, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 46, depth: 48, height: 45, form: bullet}, phases: [[2002, now, whole]], built: "2002, by Norman Foster’s firm",
+   text: "The seat of London’s mayor until 2021, leaning south to keep out the sun.", wiki: "City_Hall,_London_(Southwark)"}
+- {id: gherkin, name: The Gherkin, osm: w4959489, turn: 55, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 56, depth: 56, height: 180, form: bullet}, phases: [[2003, now, whole]], built: "2003, by Norman Foster’s firm",
+   text: "It stands where a bomb of the Irish Republican Army destroyed the Baltic Exchange in 1992.", wiki: "30_St_Mary_Axe"}
+- {id: emirates-stadium, name: Emirates Stadium, at: [51.55504, -0.10840], turn: 6, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 244, width: 198, height: 32, field: [125, 88], roof: true}, phases: [[2006, now, whole]], built: "2006",
+   text: "The ground of Arsenal, with 60,704 seats.", wiki: "Emirates_Stadium"}
+- {id: heron-tower, name: Heron Tower, osm: w96937598, turn: 208, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 202, wall: glass, roof: flat}, phases: [[2011, now, whole]], built: "2011",
+   text: "With its mast it is 230 metres high.", wiki: "110_Bishopsgate"}
+- {id: olympic-stadium, name: London Stadium, osm: w486297861, turn: 43, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 255, height: 40, field: [185, 110], roof: true}, phases: [[2011, now, whole]], built: "2011",
+   text: "Built for the Olympic Games of 2012. West Ham United plays football in it.", wiki: "London_Stadium"}
+- {id: orbit, name: ArcelorMittal Orbit, osm: w149637725, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 12, height: 114, cap: none, stone: red}, phases: [[2012, now, whole]], built: "2012, by Anish Kapoor and Cecil Balmond",
+   text: "A twisted tower of red steel with a slide. It is drawn here as a plain one.", wiki: "ArcelorMittal_Orbit"}
+- {id: shard, name: The Shard, osm: w31110737, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 58, depth: 58, height: 310, form: spike}, phases: [[2012, now, whole]], built: "2009 to 2012, by Renzo Piano",
+   text: "The tallest building in Britain, with offices, a hotel and flats in one splinter of glass.", wiki: "The_Shard"}
+- {id: walkie-talkie, name: The Walkie-Talkie, at: [51.51125, -0.08350], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 66, depth: 38, height: 160, form: flared}, phases: [[2014, now, whole]], built: "2014, by Rafael Viñoly",
+   text: "It grows wider towards the top. Its curved glass once threw sunlight so strong that it melted parts of a car.", wiki: "20_Fenchurch_Street"}
+- {id: cheesegrater, name: The Cheesegrater, osm: w309413981, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 48, depth: 56, height: 225, form: wedge}, phases: [[2014, now, whole]], built: "2014, by Richard Rogers’s firm",
+   text: "Its southern side leans back to leave the view of St Paul’s from Fleet Street free.", wiki: "122_Leadenhall_Street"}
+- {id: scalpel, name: The Scalpel, at: [51.51300, -0.08135], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 42, depth: 42, height: 190, form: blade}, phases: [[2018, now, whole]], built: "2018",
+   text: "A tower of sharp edges for insurance companies.", wiki: "The_Scalpel"}
+- {id: 22-bishopsgate, name: 22 Bishopsgate, osm: w717332347, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 278, wall: glass, roof: flat}, phases: [[2020, now, whole]], built: "2020",
+   text: "The tallest building in the City, and the second tallest in Britain.", wiki: "22_Bishopsgate"}

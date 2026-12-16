@@ -17,6 +17,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
          "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice",
          "greek", "erechtheion", "propylaia", "stoa", "cavea", "stade", "portico", "octagon", "shrine", "sheds",
+         "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
+         "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -30,7 +32,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
-SLIGHT = {"column", "obelisk", "statue"}
+SLIGHT = {"column", "obelisk", "statue", "skylon"}
 
 
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
@@ -38,7 +40,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     kind = shape["kind"]
     if kind == "outline":
         return outline
-    if kind in ("tholos", "rotunda"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -62,7 +64,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower", "lattice", "cased"):
+    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
@@ -72,7 +74,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
         return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
-    if kind == "hanging":
+    if kind in ("hanging", "bascule", "barrier", "wheel"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
     if kind == "gate":
@@ -139,7 +141,9 @@ def top(shape: dict) -> float:
     if isinstance(shape.get("towers"), list):
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
-        highs.append(shape.get("spire", 0))
+        highs += [shape.get("spire", 0), shape.get("crossing", 0)]
+    if shape["kind"] in ("stadium", "tent"):
+        highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     return float(max(highs))
 
 
@@ -331,7 +335,7 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
         # A little higher in the middle, and never below what boats need.
         # A bridge on floats lies low and level.
         deck = np.full(len(points), water + entry["clear"]) if "clear" in entry else np.maximum(base[0] + (base[-1] - base[0]) * reach, water + 6.5) + np.sin(reach * np.pi) * (1.2 if place.year(entry["from"]) < 1880 else 0.3)
-        spans = max(1, round(shape.length / (21 if place.year(entry["from"]) < 1880 else 32)))
+        spans = max(1, round(shape.length / (entry.get("span") or (21 if place.year(entry["from"]) < 1880 else 32))))
         add("bridge", {**entry, "height": float(deck.max() - water + 2)}, points, np.full(len(points), water - 2), deck,
             span=round(shape.length / spans, 1))
     return out

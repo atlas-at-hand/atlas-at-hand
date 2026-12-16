@@ -102,6 +102,8 @@ uniform sampler2D shore;
 uniform vec3 shorePart;
 // 1 where the water is the sea, 0 where it is a river.
 uniform float sea;
+// The height of a river that the tide reaches, or 0. Its old banks were lower than the embankments of today.
+uniform float tide;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -118,6 +120,8 @@ void main() {
   at = vec3(spot, groundAt(spot));
   // Land that was won from the sea lies at the sea's height while it is water.
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
+  // Lakes on higher ground stay where they are.
+  if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(7.5, 10.0, at.z)));
   // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
   from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
@@ -140,6 +144,8 @@ uniform float tilled;
 uniform float wildness;
 uniform float modern;
 uniform float marsh;
+// Marsh lies below the first height, thins out up to the second, and fades between two distances from the middle.
+uniform vec4 wetland;
 uniform float stoned;
 uniform float asphalted;
 uniform float quays;
@@ -221,7 +227,7 @@ void main() {
     soil = mix(sand, soil, max(valley, wooded * modern));
   }
   // The low ground by the river was marsh until it was drained.
-  float low = marsh * (1.0 - dry) * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
+  float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));
   vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
   soil = mix(soil, wet, low * 0.9);
 

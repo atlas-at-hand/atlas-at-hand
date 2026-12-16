@@ -32,12 +32,13 @@ class City:
         return REPO / "content" / self.id
 
 
-# The Forum, the middle of the old city between Hagia Sophia and the land walls, the square before Notre-Dame,
-# and the Acropolis.
+# The Forum, the middle of the old city between Hagia Sophia and the land walls, the square before Notre-Dame, the
+# Acropolis, and the Thames between the City and Westminster.
 ROME = City("rome", 41.8925, 12.4853)
 CONSTANTINOPLE = City("constantinople", 41.0130, 28.9550)
 PARIS = City("paris", 48.8530, 2.3490)
 ATHENS = City("athens", 37.9715, 23.7260)
+LONDON = City("london", 51.5085, -0.1050)
 # Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
 
