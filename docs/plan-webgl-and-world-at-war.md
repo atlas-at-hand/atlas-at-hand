@@ -330,12 +330,12 @@ Athens with Piraeus, from the old citadel of 1000 BCE to today, in 31 stages.
 
 ## The city of London (2026-12-16)
 
-The fourth city, from 1000 BCE to today in 31 stages.
+The fifth city, from 1000 BCE to today in 31 stages.
 
-- **What is known:** NLAND landmarks are placed and sized by published figures. Today's streets and house outlines are OpenStreetMap's. Colouring London, a project that volunteers and the Alan Turing Institute made, knows the year of 542,000 buildings in the area, mostly from the first old map that shows each, and the Council Tax statistics say how many homes of each small area come from which years.
+- **What is known:** 210 landmarks are placed and sized by published figures. Today's streets and house outlines are OpenStreetMap's. Colouring London, a project that volunteers and the Alan Turing Institute made, knows the year of 542,000 buildings in the area, mostly from the first old map that shows each, and the Council Tax statistics say how many homes of each small area come from which years.
 - **What is estimated:** what every house that is gone looked like and when it was built. From the 10th century on they stand in rows along today's streets, inside the edge of the town drawn by hand for 12 dates, and end in the fire of 1666, the Blitz, or with the first of today's houses that takes their ground. The Roman and Saxon towns are made up inside outlines. The Thames before its embankments is widened by hand for 9 dates. The ground comes from a grid of 50 metres, since the finer one of the Environment Agency refused every request.
-- **Speed** on an M1 while the map turns: SPEED. It has not been measured on a real phone.
-- **Size:** SIZE MB on disk for all dates.
+- **Speed** on an M1 while the map turns: 42 to 49 frames a second at a phone's size, and 30 to 38 on a large sharp screen. It has not been measured on a real phone.
+- **Size:** 28 MB on disk for all dates.
 
 ## Not decided here
 
