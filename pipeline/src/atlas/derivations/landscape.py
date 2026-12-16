@@ -4,13 +4,15 @@
 has a modern part that every date shares (a satellite picture without the sea, cut into
 tiles) and a small grid per date that the renderer adds to it. The change is the
 difference between two estimated colours, one from the climate and vegetation of the
-date and one from today's, so the detail of the picture stays.
+date and one from today's, so the detail of the picture stays. Where farmland and towns came
+later than the date, a second grid holds what grew there instead (atlas.derivations.farmland).
 """
 
 from __future__ import annotations
 
 import io
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,7 +26,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
-from atlas.derivations import green_sahara, ice_age_desert
+from atlas.derivations import farmland, green_sahara, ice_age_desert
 from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
@@ -67,8 +69,22 @@ DIKED = (
 # How much each number of beyer.CLIMATE counts when looking for similar places, and how many are averaged.
 WEIGHTS = np.array([1.2, 0.6, 1.5, 1.0, 1.0, 0.6], np.float32)
 NEIGHBOURS = 40
+# How much trees count, from none (0) over scattered (0.5) to a forest (1), by the model's biomes, and how much distance does, in
+# radii of the Earth. Without the first, a forest took the colour of steppe with the same rain, and without the second Pakistan took
+# the red of Australia.
+TREES = np.zeros(29, np.float32)
+TREES[1:12] = 1
+TREES[[12, 15, 16, 17, 18]] = 0.5
+TREE_WEIGHT, DISTANCE_WEIGHT = 1.5, 1.0
+# The model changes from forest to steppe between one cell and the next. Trees thin out over more of them, in rows.
+TREE_LINE = 2
+# The woods still standing around a cell are the darkest twentieth of its land. They count
+# from the first number of `trees`, in full from the second, for the date and for today's climate. Without the second the steppe on the
+# Black Sea, where the model has scattered trees 7,000 years ago, took the colour of woods.
+WOODS, WOODED, WOODED_NOW = 0.05, (0.1, 0.2), (0.3, 0.45)
 ATTRIBUTION = (
     "Satellite picture: NASA Earth Observatory; Vegetation: Beyer et al. 2020 (CC BY 4.0), changed; "
+    "Farmland: Klein Goldewijk 2024 (HYDE 3.3, CC BY 4.0), changed; "
     "Ice-age edge of the Sahara: Collins et al. 2013 (CC BY 3.0), changed"
 )
 if GREEN_SAHARA:
@@ -76,11 +92,14 @@ if GREEN_SAHARA:
 METHOD = (
     "A satellite picture of today's land in summer (July in the north, January in the south, blended across the "
     "tropics) plus the change in colour since the date. The colour of a half-degree cell is estimated from its rain, "
-    "temperature, leaf area and plant growth, as the mean of the 40 places today whose climate and vegetation are "
-    "most alike. The change is the estimate for the date minus the estimate for the present. Land that the sea "
+    "temperature, leaf area, plant growth and trees, as the mean of the 40 places today, with hardly any farmland, that are "
+    "most alike and not too far away. The change is the estimate for the date minus the estimate for the present. "
+    "Where less land was farmed or built on than in the picture (HYDE 3.3), the estimate takes the place of the picture, fields and all, by "
+    "the share of today's farmland that came later, but where trees grew it is no paler than the woods still standing nearby, and where more was, the colour moves to the colour of farmland. In deserts farmland keeps its colour, since most of it lies on river "
+    "plains that were green before. Land that the sea "
     "covers today, by the atlas's terrain, has no picture, so its colour is the estimate, blended with the nearest land. Dry "
     "land below sea level is taken from the picture too. Every date shows "
-    "the nearest slice, 1,000 years apart. Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
+    "the nearest slice, 1,000 years apart, with more of them since 500 CE. Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
     "today, the satellite picture shows it. "
     "The climate model keeps the southern edge of the Sahara where it is today, so from 22,000 to 15,000 years ago its rain and plants "
     "are moved south between the Atlantic and the Nile, by as much as the dust in sediment cores off West Africa shows (Collins et al. "
@@ -88,7 +107,8 @@ METHOD = (
 )
 UNCERTAINTY = (
     "This is what the land may have looked like, not a record of it. The vegetation is a model's, and it is "
-    "natural: past farming is not shown, while the picture still holds today's fields, towns and reservoirs. "
+    "natural. How much land was farmed is itself an estimate, and a rough one before 1700. Where it replaces farmland, the picture has "
+    "no detail but the relief. Today's reservoirs show at every date. "
     "The ice-age edge of the Sahara is known to about 3 degrees of latitude, from West Africa only. Old dunes support it as far east as the Nile. "
 )
 if GREEN_SAHARA:
@@ -158,9 +178,15 @@ def smooth(grid: np.ndarray, size: float) -> np.ndarray:
     return out
 
 
+def trees(slice_: beyer.Slice) -> np.ndarray:
+    """How wooded the land around each cell is."""
+    land = vegetated(slice_).astype(np.float32)[..., None]
+    return smooth(TREES[slice_.biome][..., None] * land, TREE_LINE) / np.maximum(smooth(land, TREE_LINE), 1e-6)
+
+
 @dataclass(frozen=True)
 class Palette:
-    """Colours of today's land by climate and vegetation."""
+    """Colours of some of today's land by climate, vegetation and place."""
 
     tree: cKDTree
     mean: np.ndarray
@@ -168,26 +194,38 @@ class Palette:
     colours: np.ndarray
 
     @staticmethod
-    def place(climate: np.ndarray) -> np.ndarray:
+    def scaled(climate: np.ndarray) -> np.ndarray:
         # Rain and growth vary over orders of magnitude, so differences between dry places count for more.
         return np.concatenate([np.sqrt(np.maximum(climate[..., :2], 0)), climate[..., 2:3],
                                np.sqrt(np.maximum(climate[..., 3:4], 0)), climate[..., 4:]], axis=-1)
 
-    @classmethod
-    def learn(cls, climate: np.ndarray, colours: np.ndarray) -> "Palette":
-        places = cls.place(climate)
-        mean, spread = places.mean(axis=0), np.maximum(places.std(axis=0), 1e-6)
-        return cls(cKDTree((places - mean) / spread * WEIGHTS), mean, spread, colours)
+    @staticmethod
+    def place(slice_: beyer.Slice, where: np.ndarray, mean: np.ndarray, spread: np.ndarray) -> np.ndarray:
+        row, column = np.nonzero(where)
+        latitude, longitude = np.radians(90 - (row + 0.5) / 2), np.radians((column + 0.5) / 2 - 180)
+        on_globe = np.stack([np.cos(latitude) * np.cos(longitude), np.cos(latitude) * np.sin(longitude), np.sin(latitude)], axis=1)
+        return np.concatenate([(Palette.scaled(slice_.climate[where]) - mean) / spread * WEIGHTS,
+                               TREE_WEIGHT * trees(slice_)[where], DISTANCE_WEIGHT * on_globe], axis=1)
 
-    def colour(self, climate: np.ndarray) -> np.ndarray:
-        distance, near = self.tree.query((self.place(climate) - self.mean) / self.spread * WEIGHTS,
-                                         k=min(NEIGHBOURS, len(self.colours)))
+    @classmethod
+    def learn(cls, slice_: beyer.Slice, colours: np.ndarray, where: np.ndarray) -> "Palette":
+        climate = cls.scaled(slice_.climate[where])
+        mean, spread = climate.mean(axis=0), np.maximum(climate.std(axis=0), 1e-6)
+        return cls(cKDTree(cls.place(slice_, where, mean, spread)), mean, spread, colours[where])
+
+    def colour(self, slice_: beyer.Slice, where: np.ndarray) -> np.ndarray:
+        distance, near = self.tree.query(self.place(slice_, where, self.mean, self.spread), k=min(NEIGHBOURS, len(self.colours)), workers=-1)
         weight = 1 / (distance + 0.15) ** 2
         return (self.colours[near] * weight[..., None]).sum(axis=1) / weight.sum(axis=1)[:, None]
 
 
 def vegetated(slice_: beyer.Slice) -> np.ndarray:
     return np.isfinite(slice_.climate).all(axis=-1) & (slice_.biome != beyer.WATER) & (slice_.biome != beyer.ICE)
+
+
+def land_share(picture: np.ndarray) -> np.ndarray:
+    """The share of every half-degree cell that is land in the picture."""
+    return mean_blocks((~is_water(picture)).astype(np.float32), picture.shape[0] // beyer.SHAPE[0])
 
 
 def land_colours(now: beyer.Slice, picture: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -201,15 +239,43 @@ def land_colours(now: beyer.Slice, picture: np.ndarray) -> tuple[np.ndarray, np.
     return colours.astype(np.float32), vegetated(now) & (count > 0.6 * k * k) & (colours.min(axis=-1) < SNOWY)
 
 
-def learn(now: beyer.Slice, colours: np.ndarray, good: np.ndarray) -> Palette:
-    return Palette.learn(now.climate[good], colours[good])
+def woods(picture: np.ndarray, now: beyer.Slice) -> np.ndarray:
+    """The colour of the woods that still stand in and around every half-degree cell."""
+    rows, columns = beyer.SHAPE
+    k = picture.shape[0] // rows
+    colour, land = np.zeros((rows, columns, 3), np.float32), np.zeros((rows, columns), np.int32)
+    # Row by row, to save memory.
+    for row in range(rows):
+        cells = picture[row * k : (row + 1) * k].reshape(k, columns, k, 3).transpose(1, 0, 2, 3).reshape(columns, k * k, 3)
+        light = np.where(is_water(cells), np.inf, cells.sum(axis=-1, dtype=np.float32))
+        land[row] = np.isfinite(light).sum(axis=-1)
+        order = light.argsort(axis=-1)[..., None]
+        count = np.maximum(np.ceil(land[row] * WOODS), 1)[:, None]
+        darkest = np.arange(k * k) < count
+        colour[row] = (np.take_along_axis(cells, order, axis=1) * darkest[..., None]).sum(axis=1) / count
+    known = (vegetated(now) & (land > 0.6 * k * k)).astype(np.float32)[..., None]
+    total, weight = np.zeros_like(colour), np.full(known.shape, 1e-6, np.float32)
+    for size, part in ((1.5, 1.0), (5, 0.001)):
+        total += part * smooth(colour * known, size)
+        weight += part * smooth(known, size)
+    return total / weight
+
+
+def wooded(colour: np.ndarray, slice_: beyer.Slice, now: beyer.Slice, standing: np.ndarray) -> np.ndarray:
+    """An estimate that is no paler than the woods `standing` nearby where trees grew. The places without farmland that the
+    estimate learns from are often too dry or steep for it, and paler than the woods that farmland replaced."""
+    share = 1.0
+    for at, (none, full) in ((slice_, WOODED), (now, WOODED_NOW)):
+        share = share * np.clip((trees(at) - none) / (full - none), 0, 1)
+    paler = colour.sum(axis=-1, keepdims=True) > standing.sum(axis=-1, keepdims=True)
+    return np.where(paler, colour + (standing - colour) * share, colour)
 
 
 def estimate(palette: Palette, slice_: beyer.Slice) -> np.ndarray:
     """The colour of every half-degree cell. Cells without vegetation take a mean of those around them, the near ones first."""
     known = vegetated(slice_)
     out = np.zeros((*beyer.SHAPE, 3), np.float32)
-    out[known] = palette.colour(slice_.climate[known])
+    out[known] = palette.colour(slice_, known)
     nearest = distance_transform_edt(~known, return_distances=False, return_indices=True)
     share = known.astype(np.float32)[..., None]
     total, weight = out[tuple(nearest)] * 1e-6, np.full(share.shape, 1e-6, np.float32)
@@ -354,6 +420,30 @@ def change_image(change: np.ndarray, level: np.ndarray | None = None) -> bytes:
     return webp(np.dstack([colour, opacity]), lossless=True, quality=100, exact=True)
 
 
+def wild_image(colour: np.ndarray, share: np.ndarray, quality: int | None = 90) -> bytes:
+    """What grew where the picture shows later farmland. Its opacity is how much of the picture it replaces."""
+    options = {"lossless": True, "quality": 100} if quality is None else {"quality": quality}
+    return webp(np.clip(np.rint(np.dstack([colour, share * 255])), 0, 255).astype(np.uint8), exact=True, **options)
+
+
+@dataclass(frozen=True)
+class Date:
+    year: int
+    # Thousands of years before present, for the climate.
+    age_ka: float
+    label: str
+    unit: str
+    folder: str
+
+
+def dates(epoch: int) -> list[Date]:
+    """The slices of the climate model, and more dates since farmland began to spread quickly. Oldest first."""
+    slices = [Date(bp_to_astronomical(age, epoch=epoch, unit="ka"), age, str(age), "ka BP", f"{age}ka") for age in beyer.AGES_KA]
+    # After the model's present the climate stays as it is.
+    more = [Date(year, max(0.0, (epoch - year) / 1000), str(year), "CE", f"{year}ce") for year in farmland.YEARS]
+    return sorted(slices + more, key=lambda date: date.year)
+
+
 def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[Product]:
     marble = get_source(blue_marble.SOURCE_ID)
     marble_lock = load_lock(SOURCES_DIR, marble.id)
@@ -366,8 +456,13 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     del pictures
     source = raw_path(data_dir, lock.get(beyer.FILE).sha256)
     now = beyer.read_slice(source, 0)
-    colours, good = land_colours(now, reduce(picture, 5))
-    palette = learn(now, colours, good)
+    small = reduce(picture, 5)
+    colours, good = land_colours(now, small)
+    farms = farmland.load(data_dir, land_share(small))
+    standing = woods(reduce(picture, 2), now)
+    in_use = farms.share(farmland.PICTURE_YEAR)
+    palette = Palette.learn(now, colours, good & (in_use < farmland.NATURAL))
+    farmed = estimate(Palette.learn(now, colours, good & (in_use > farmland.FARMED)), now)
     present = estimate(palette, now)
     seen = smooth(np.where(good[..., None], colours, present), 0.7)
     heights = np.load(half_minute_path(data_dir, "surface"), mmap_mode="r")
@@ -379,26 +474,42 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
 
     southward = ice_age_desert.load(data_dir)
 
-    names = beyer.biome_names(source) | (green_sahara.CLASSES if sahara else {})
+    names = beyer.biome_names(source) | farmland.CLASSES | (green_sahara.CLASSES if sahara else {})
     epoch = record.conversion_epoch()
-    snapshots = []
+    slices, natural, grew = {}, {}, {}
     for age in beyer.AGES_KA:
-        slice_ = beyer.read_slice(source, age)
+        slices[age] = beyer.read_slice(source, age)
         if age in southward:
-            slice_ = ice_age_desert.moved(slice_, southward[age])
-        out = root / PRODUCT_ID / f"{age}ka"
-        out.mkdir(parents=True, exist_ok=True)
-        change, level, classes = estimate(palette, slice_) - present, None, slice_.biome
-        if age in southward:
-            change = ice_age_desert.evened(change, present, seen)
+            slices[age] = ice_age_desert.moved(slices[age], southward[age])
+        colour = estimate(palette, slices[age])
+        natural[age], grew[age] = colour - present, wooded(colour, slices[age], now, standing)
+    snapshots = []
+    for date in dates(epoch):
+        # The climate between two slices lies on a line between them.
+        older, newer = math.ceil(date.age_ka), math.floor(date.age_ka)
+        part = date.age_ka - newer
+        change = natural[newer] * (1 - part) + natural[older] * part
+        nearest = round(date.age_ka)
+        gone, grown = farms.since(date.year, now.climate[..., 0])
+        evened = ice_age_desert.evened() if nearest in southward else np.zeros_like(gone)
+        # As smooth as `seen`.
+        gone, grown, evened = (smooth(share[..., None].astype(np.float32), 0.7) for share in (gone, grown, evened))
+        wild = grew[newer] * (1 - part) + grew[older] * part
+        change = change + evened * (present - seen) + grown * (farmed - seen)
+        level, classes = None, farms.classes(date.year, slices[nearest].biome)
         if sahara:
-            change, level, classes = sahara.change(age, change, present, seen), sahara.lake(age), sahara.classes(age, classes)
+            gone = gone * (1 - sahara.part(date.age_ka))
+            change, level, classes = sahara.change(date.age_ka, change, present, seen), sahara.lake(nearest), sahara.classes(date.age_ka, classes)
+        out = root / PRODUCT_ID / date.folder
+        out.mkdir(parents=True, exist_ok=True)
         (out / "change.webp").write_bytes(change_image(change, level))
+        (out / "wild.webp").write_bytes(wild_image(wild, gone))
         write_cog(out / "biome.tif", classes, TRANSFORM, {
             "source_id": record.id, "classes": ", ".join(f"{value} {name}" for value, name in sorted(names.items()))})
-        snapshots.append(Snapshot(year=bp_to_astronomical(age, epoch=epoch, unit="ka"), original_date=str(age), original_unit="ka BP",
-                                  grid=f"{PRODUCT_ID}/{age}ka/change.webp", values=f"{PRODUCT_ID}/{age}ka/biome.tif"))
-    common = product_common([record, marble, ice_age_desert.record(), *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
+        snapshots.append(Snapshot(year=date.year, original_date=date.label, original_unit=date.unit,
+                                  grid=f"{PRODUCT_ID}/{date.folder}/change.webp",
+                                  wild=f"{PRODUCT_ID}/{date.folder}/wild.webp", values=f"{PRODUCT_ID}/{date.folder}/biome.tif"))
+    common = product_common([record, marble, ice_age_desert.record(), farmland.record(), *(green_sahara.records() if GREEN_SAHARA else [])], "Beyer et al. 2020, HYDE 3.3 and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
     return publish(root, [Product(
         id=PRODUCT_ID, layer="biome", method=METHOD, legend=(), picture=index,
         values=Values(quantity="surface_class", classes=tuple(ValueClass(value=v, label=n) for v, n in sorted(names.items()))),

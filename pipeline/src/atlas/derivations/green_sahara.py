@@ -182,19 +182,27 @@ class GreenSahara:
     level: np.ndarray
     mostly_lake: np.ndarray
 
-    def change(self, age_ka: int, change: np.ndarray, present: np.ndarray, seen: np.ndarray) -> np.ndarray:
+    def share_at(self, age_ka: float) -> float:
+        ages = sorted(self.share)
+        return float(np.interp(age_ka, ages, [self.share[age] for age in ages]))
+
+    def part(self, age_ka: float) -> np.ndarray:
+        """How much the evidence counts in each cell, against the model."""
+        return (self.share_at(age_ka) * self.weight)[..., None]
+
+    def change(self, age_ka: float, change: np.ndarray, present: np.ndarray, seen: np.ndarray) -> np.ndarray:
         """The change in colour since a date, with the model's `change` where nothing better is known. `present` is the
         estimate for today, and `seen` today's picture."""
-        part = (self.share[age_ka] * self.weight)[..., None]
+        part = self.part(age_ka)
         own = seen + (present - seen) * KEPT
         return change * (1 - part) + (self.colour - own) * part
 
     def lake(self, age_ka: int) -> np.ndarray:
         return self.level if age_ka in CHAD_KA else np.zeros_like(self.level)
 
-    def classes(self, age_ka: int, biome: np.ndarray) -> np.ndarray:
+    def classes(self, age_ka: float, biome: np.ndarray) -> np.ndarray:
         """The model's classes, with those of the map where the evidence counts for at least half of the colour."""
-        out = np.where((self.share[age_ka] * self.weight >= 0.5) & (biome != beyer.WATER), self.kind, biome)
+        out = np.where((self.share_at(age_ka) * self.weight >= 0.5) & (biome != beyer.WATER), self.kind, biome)
         return np.where(self.mostly_lake, LAKE, out).astype(np.uint8) if age_ka in CHAD_KA else out.astype(np.uint8)
 
 

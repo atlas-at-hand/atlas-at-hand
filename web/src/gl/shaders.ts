@@ -264,6 +264,8 @@ float landAt(float z) { return clamp(z / max(length(vec2(dFdx(z), dFdy(z))), 1e-
  */
 export const LANDSCAPE_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}${SATELLITE}
 uniform sampler2D change;
+// What grew where the picture shows later farmland, and how much of the picture it replaces.
+uniform sampler2D wild;
 // The same shares for today in the same reconstruction.
 uniform sampler2D present;
 uniform bool iced;
@@ -297,6 +299,10 @@ void main() {
   // Where the ice of the date still lies today, the picture shows it as it is. Lakes have no vegetation to change.
   float water = smoothstep(0.03, 0.12, seen.b - seen.r);
   vec3 ground = clamp(seen + since * (1.0 - now * still) * (1.0 - water), 0.0, 1.0);
+  // Snow on the hills above the fields stays.
+  vec4 before = textureGrad(wild, p.uv, p.dx, p.dy);
+  float snow = smoothstep(0.35, 0.55, min(seen.r, min(seen.g, seen.b)));
+  ground = mix(ground, before.rgb, before.a * (1.0 - now * still) * (1.0 - water) * (1.0 - snow));
   // The picture is dark, as the Earth is from space.
   ground = pow(ground, vec3(0.8)) * light;
   vec3 sea = mix(SHALLOW, DEEP, sqrt(clamp(-z / 6000.0, 0.0, 1.0))) * mix(1.0, light, 0.3);

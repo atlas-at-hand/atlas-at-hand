@@ -37,6 +37,8 @@ class Snapshot(_Strict):
     # height since present, the ice thickness or the share of sea ice, and the surface class in blue.
     # For the landscape it is the change in red, green and blue, with 128 for none.
     grid: str
+    # For the landscape: what grew where the picture shows later farmland, its opacity how much of the picture it replaces.
+    wild: str | None = None
     # A Cloud Optimized GeoTIFF with the snapshot's values, for inspecting a point.
     values: str | None = None
     # A raster of surface classes, for products that need it besides `values`.

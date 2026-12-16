@@ -18,8 +18,9 @@ import {
 /** A layer at one date. URLs are complete. */
 export type GridLayer = { grid: string } & (
   | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
-  /** `grid` is the change in height. `present` is the same model's grid for today. `change` is the change in colour. */
-  | { kind: 'landscape'; terrain: string; picture: string; change: string; present: string; iced: boolean }
+  /** `grid` is the change in height. `present` is the same model's grid for today. `change` is the change in colour,
+   *  and `wild` what grew where the picture shows later farmland. */
+  | { kind: 'landscape'; terrain: string; picture: string; change: string; wild: string; present: string; iced: boolean }
   | { kind: 'coast'; terrain: string; colour: string; floatingIsSea: boolean }
   | { kind: 'seaIce'; colour: string }
   | { kind: 'extent'; grounded: string; floating: string }
@@ -52,7 +53,7 @@ const FRAGMENTS = {
 type Pass = keyof typeof FRAGMENTS;
 
 /** Grids kept on the GPU, about 12 MB each for ICE-6G_C, so going back to a date is instant. */
-const GRIDS = 10;
+const GRIDS = 15;
 /** Pixel ratios above 2 cost time and show little. */
 const MAX_PIXEL_RATIO = 2;
 /** A press that moves less than this, in CSS pixels, is a click. */
@@ -66,7 +67,7 @@ const KEYS: Record<string, [number, number]> = {
 const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
 
 /** Every grid that a layer needs, and every tiled set, the terrain first. */
-const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.present] : [layer.grid]);
+const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.wild, layer.present] : [layer.grid]);
 const terrainsOf = (layer: GridLayer) => ('terrain' in layer ? [layer.terrain, ...(layer.kind === 'landscape' ? [layer.picture] : [])] : []);
 
 /** Everything that lives on the GPU. It is built again after a lost context. */
@@ -285,7 +286,7 @@ export class GlobeMap {
     this.loading++;
     const results = await Promise.allSettled(
       wanted.flatMap((layer) => [
-        ...gridsOf(layer).map((url) => this.grid(gpu, url, layer.kind === 'landscape' && url === layer.change)),
+        ...gridsOf(layer).map((url) => this.grid(gpu, url, layer.kind === 'landscape' && (url === layer.change || url === layer.wild))),
         ...terrainsOf(layer).map((url, i) => this.terrain(gpu, url, i > 0)),
       ]),
     );
@@ -473,6 +474,7 @@ export class GlobeMap {
       case 'landscape': {
         this.bindPicture(gpu, pass, layer.picture);
         device.bind('change', gpu.grids.get(layer.change)!.texture);
+        device.bind('wild', gpu.grids.get(layer.wild)!.texture);
         device.bind('present', device.ice(gpu.grids.get(layer.present)!));
         this.bindShares(gpu, pass, layer);
         gl.uniform1i(pass.at('iced'), layer.iced ? 1 : 0);

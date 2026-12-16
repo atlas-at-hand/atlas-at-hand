@@ -54,10 +54,9 @@ def within(whole_north: float, none_north: float) -> np.ndarray:
             * np.interp(longitude, [WHOLE_EAST, NONE_EAST], [1, 0]) * (longitude > WEST))
 
 
-def evened(change: np.ndarray, present: np.ndarray, seen: np.ndarray) -> np.ndarray:
-    """The change in colour with most of what sets a place apart from its surroundings today taken out, such as fields and
-    the marshes of Lake Chad. `present` is the estimate for today, and `seen` today's picture."""
-    return change + (present - seen) * (1 - KEPT) * within(SAND_NORTH, NO_SAND_NORTH)[..., None].astype(np.float32)
+def evened() -> np.ndarray:
+    """How much of what sets a place apart from its surroundings today goes, such as the marshes of Lake Chad."""
+    return ((1 - KEPT) * within(SAND_NORTH, NO_SAND_NORTH)).astype(np.float32)
 
 
 def moved(slice_: beyer.Slice, shift: float) -> beyer.Slice:
