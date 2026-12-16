@@ -1,4 +1,4 @@
-"""Houses that OpenStreetMap lacks, above all in the western suburbs from Perama to Haidari, from Overture Maps.
+"""Houses that OpenStreetMap lacks, most of all in the western suburbs, from Overture Maps.
 
 Overture keeps OpenStreetMap's outlines and fills in others that programs found in pictures from the air. Those join
 houses that share a wall, so the large ones are cut into lots again.

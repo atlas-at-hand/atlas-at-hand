@@ -94,3 +94,12 @@ D. Gherdevich, L. Hermenault, E. Lallau, H. Noizet and P. Rouet
 (https://alpage.huma-num.fr/donnees-sig/). The heights of the ground come from
 RGE ALTI (IGN, Licence Ouverte 2.0), averaged. The texts, landmarks and outlines
 in `content/paris/` are the atlas's own.
+
+The houses, streets, shores and trees of Athens (`athens/` in a release) are
+derived from two databases under the Open Database License, so the same licence
+goes with them: OpenStreetMap, and the buildings of Overture Maps Foundation,
+https://overturemaps.org, of which the atlas uses the outlines by Microsoft ML
+Buildings. The years of many of today's houses and the heights of the ground come
+from GHS-BUILT-S and Copernicus WorldDEM-30, changed, with the same credits and
+terms as for Constantinople above. The texts, landmarks and outlines in
+`content/athens/` are the atlas's own.
