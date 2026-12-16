@@ -327,7 +327,7 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **What is estimated:** every house from before our time is made up, as many in each quarter and century as it is thought to have had. Few of today's houses have a known height or year, so most take them from satellites: the mean height of their hectare in 2018, and the growth of the built-up ground since 1975. The Nile's earlier courses are drawn by hand. That it ran further east, and that a branch passed below the pyramids, is known, but not exactly where. The valley and its fields are green all year, since the atlas has no seasons, and the texts tell of the flood.
 - **Left out:** a map of medieval Cairo by the DigCai project, whose licence forbids commercial use.
 - **Speed** on an M1 while the map turns: SPEED. It has not been measured on a real phone.
-- **Size:** 20 MB on disk for all dates.
+- **Size:** 21 MB on disk for all dates.
 
 ## Not decided here
 
