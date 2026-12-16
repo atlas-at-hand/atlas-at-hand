@@ -110,6 +110,7 @@ export const GROUND_VERTEX = `${HEADER}${SEEN}${GROUND}
 layout(location = 0) in vec3 corner;
 // The patch's south-west corner and its side.
 layout(location = 1) in vec3 patchAt;
+uniform float country;
 ${SHORE}out vec3 at;
 out vec3 from;
 void main() {
@@ -117,7 +118,8 @@ void main() {
   at = vec3(spot, groundAt(spot));
   // Land that was won from the sea lies at the sea's height while it is water.
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
-  from = placed(at - vec3(0.0, 0.0, corner.z * patchAt.z * 0.06));
+  // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
+  from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
 }`;
 

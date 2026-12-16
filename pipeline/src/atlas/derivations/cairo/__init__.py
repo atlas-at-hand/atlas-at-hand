@@ -100,7 +100,9 @@ def _cairo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     near = shapely.union_all([*(place.area(t["area"]).buffer(250) for t in geography["towns"]), *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 250) for v in geography["villages"])])
     before = landmarks.cleared([*towns, *villages, *fabric.hamlets(valley, near, dry)], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)
+    # A palace leaves dust behind, not grass.
+    palaces = [(shape, start, end) for shape, start, end in taken if 800 < start < LATER and end < 1400]
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS)
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], modern.fields(valley, water, standing), valley=[valley])
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
