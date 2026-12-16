@@ -15,9 +15,10 @@ import numpy as np
 import shapely
 from shapely.prepared import prep
 
-from atlas.derivations.city import place, today
+from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.city.lots import Growth, halves, lots
+from atlas.derivations.city.shores import Shores
 from atlas.derivations.city.today import (
     CHURCHES,
     HALLS,
@@ -28,8 +29,6 @@ from atlas.derivations.city.today import (
     number,
     started,
 )
-from atlas.derivations.constantinople import built
-from atlas.derivations.constantinople.shores import Shores
 
 # Wooden houses stood on lots no larger than this, so today's larger ones are cut.
 LOT = 420

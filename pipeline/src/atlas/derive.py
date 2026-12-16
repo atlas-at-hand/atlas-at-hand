@@ -11,6 +11,7 @@ from atlas.derivations import (
     glac1d,
     ice6g,
     landscape,
+    paris,
     rome,
     sea_ice,
     world_at_war,
@@ -29,4 +30,5 @@ DERIVATIONS = {
     world_at_war_importer.SOURCE_ID: world_at_war.STEPS,
     "rome": rome.STEPS,
     "constantinople": constantinople.STEPS,
+    "paris": paris.STEPS,
 }

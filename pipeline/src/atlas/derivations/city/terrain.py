@@ -1,4 +1,4 @@
-"""The bare ground around Istanbul, estimated from a model of its surface.
+"""The bare ground around a city, estimated from a model of its surface.
 
 Copernicus measured the tops of roofs and trees. In a dense city every cell is too high, by about half the height of its
 houses. Streets and yards between them lie lower, so the ground is taken from the lowest cells around each place.
@@ -29,9 +29,9 @@ LOW_SHARE = 18
 SHORE = 1.0
 
 
-def rasters(data_dir: Path) -> Iterator[ground.Raster]:
-    """One raster of all tiles, as the city lies where four of them meet."""
-    tiles = [rasterio.open(raw_path(data_dir, file.sha256)) for file in city.lock(copernicus_dem.SOURCE_ID).files]
+def rasters(data_dir: Path, source_id: str) -> Iterator[ground.Raster]:
+    """One raster of all tiles, as a city can lie where four of them meet."""
+    tiles = [rasterio.open(raw_path(data_dir, file.sha256)) for file in city.lock(source_id).files]
     data, transform = merge(tiles)
     for tile in tiles:
         tile.close()

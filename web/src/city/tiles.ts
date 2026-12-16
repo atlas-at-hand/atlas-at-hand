@@ -4,7 +4,7 @@ import earcut from 'earcut';
 import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './materials';
 
 const VERSION = 1;
-const [HIP, RING] = [1, 2];
+const [HIP, RING, MANSARD] = [1, 2, 3];
 
 /** The looks of a kind of house: what its walls are made of, how far its windows and floors are apart, and its colours. */
 interface Style {
@@ -24,6 +24,8 @@ const some = (...hex: string[]) => hex.map(colour);
 const TILES = some('#b37055', '#a8684f', '#bd7f60', '#a5735d', '#b98a6b', '#9c6450', '#b08c74');
 /** Older tiles were paler and browner, and flat roofs were of earth, boards and crushed brick. */
 const OLD = { tiled: 60, roofs: some('#b07a58', '#a36e50', '#ba8860', '#9a694e', '#bd9270', '#a5735a', '#b58263'), flats: some('#b7a283', '#a99376', '#bd9c7c', '#b0a084') };
+/** The grey roofs of Paris, of zinc and of slate. */
+const ZINC = some('#9fa6aa', '#a8adaf', '#969da2', '#adb0b0', '#8e959a', '#7c8388');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
@@ -55,6 +57,12 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 2.3, 3.1, some('#8a6d52', '#7a6049', '#9c8468', '#a89270', '#96584a', '#b3a083', '#6f5a48', '#8f7a5f'), { tiled: 98 }),
   style(MATERIAL.flats, 3.2, 3, some('#e2dccf', '#d9cdb9', '#e6d9c2', '#cfc6ba', '#d8bda0', '#dcd6d0', '#c9b8a0', '#d6c7b8', '#bfc4c4'), { tiled: 74 }),
   style(MATERIAL.windows, 4.5, 5, some('#cfc9b9', '#c4beae', '#d8d3c5'), { roofs: some('#8b9498', '#848d92', '#949da0'), flats: some('#9aa1a3', '#8f979a') }),
+  // timbered, plastered, haussmann, slab (of flats), pavilion (in its garden)
+  style(MATERIAL.timber, 2.4, 2.9, some('#d8c8a6', '#cfbd98', '#e0d3b6', '#c6b08a', '#d3bf9a'), { tiled: 94, roofs: some('#8f6a54', '#84604e', '#99745a', '#7c5f50', '#947a66', '#786659') }),
+  style(MATERIAL.windows, 2.7, 3.2, some('#ddd2ba', '#d3c6ab', '#e4dbc8', '#cbbda2', '#d9ccb4', '#e0d4bd'), { tiled: 70, roofs: some('#96694f', '#8c634c', '#a37658', '#8d8b88', '#9b7c64', '#7e858b'), flats: ZINC }),
+  style(MATERIAL.facade, 2.5, 3.3, some('#e2d6bd', '#dacdb2', '#e8ddc8', '#d3c6a9', '#ddd2bb', '#e5dbc3'), { flats: ZINC }),
+  style(MATERIAL.flats, 3.3, 2.8, some('#e3e0da', '#d8d4cc', '#ebe8e2', '#cfcac0', '#ddd3c4', '#c8c6c3', '#d6c4ae'), { flats: some('#b9b6b0', '#aaa8a4', '#c4c0b8', '#a09f9d') }),
+  style(MATERIAL.windows, 3.4, 3, some('#e2d6bf', '#d8c8a8', '#cdb48f', '#e8dfce', '#c2a582', '#dcccb2'), { tiled: 88, roofs: some('#a9674b', '#b5704f', '#9c6049', '#8c6a58', '#7f7d7c', '#b27d5c') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
@@ -162,10 +170,12 @@ function house(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Fl
       if (a[0] !== b[0] || a[1] !== b[1]) out.walls.row(WALL_STRIDE, [...a, ...b, foot, low, from, to], wall);
     });
   }
+  const zinc = roof === MANSARD;
   const face = (points: readonly (readonly [number, number, number])[], triangles: readonly number[], normal: readonly number[], flat: boolean) => {
     const first = out.roofs.used / ROOF_STRIDE;
-    const look = [...tone(pick(flat ? style.flats : style.roofs, 3)), flat ? MATERIAL.terrace : style.roof, ...normal.map((n) => Math.round(n * 127)), 0];
-    for (const [x, y, z] of points) out.roofs.row(ROOF_STRIDE, [Math.round(x), Math.round(y), Math.round(z), seed, from, to], look);
+    const look = [...tone(pick(zinc ? ZINC : flat ? style.flats : style.roofs, 3)), zinc ? MATERIAL.zinc : flat ? MATERIAL.terrace : style.roof, ...normal.map((n) => Math.round(n * 127))];
+    // Last comes the height above the eaves in decimetres, by which dormer windows stand in a row.
+    for (const [x, y, z] of points) out.roofs.row(ROOF_STRIDE, [Math.round(x), Math.round(y), Math.round(z), seed, from, to], [...look, Math.min(127, Math.max(0, Math.round(z - low)))]);
     for (const corner of triangles) out.corners.push(first + corner);
   };
   const lid = (shape: readonly Flat[][], z: number, flat: boolean) => {
@@ -191,6 +201,11 @@ function house(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Fl
     if (area > 400) lid([inner], low + rise, false);
   } else if (roof === RING && rings[1]) {
     for (const ring of rings) slopes(ring, inset(ring, slope));
+  } else if (roof === MANSARD) {
+    // Steep on every side and around every yard, and almost flat above.
+    const upper = rings.map((ring) => inset(ring, slope));
+    rings.forEach((ring, i) => slopes(ring, upper[i]!));
+    lid(upper, low + rise, true);
   } else {
     lid(rings, low, (seed * 37) % 100 >= style.tiled);
   }

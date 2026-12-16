@@ -1,7 +1,7 @@
-"""The sea around Istanbul, today and before land was won from it.
+"""The sea around a city, today and before land was won from it.
 
 Today's coastline is OpenStreetMap's. The earlier ones are today's without the land inside the areas drawn by hand in
-content/constantinople/geography.yaml, each of which was water until a year.
+content/<city>/geography.yaml, each of which was water until a year.
 """
 
 from __future__ import annotations
@@ -74,6 +74,21 @@ class Shores:
         return max((made for made, shape in self.fills if shape.contains(at)), default=None)
 
 
+@dataclass
+class Waters:
+    """A river of which old maps show the banks: today's water, and the whole water until each of some years."""
+
+    today: BaseGeometry
+    ages: list[tuple[int, BaseGeometry]]
+
+    def before(self, year: int) -> BaseGeometry:
+        return next(shape for until, shape in self.ages if year <= until)
+
+    @property
+    def years(self) -> list[int]:
+        return [until for until, _ in self.ages]
+
+
 def shores(water: BaseGeometry, entries: list[dict]) -> Shores:
     fills = []
     for entry in entries:
@@ -83,7 +98,7 @@ def shores(water: BaseGeometry, entries: list[dict]) -> Shores:
     return Shores(water, fills)
 
 
-def write(folder: Path, sea_: Shores) -> list[dict]:
+def write(folder: Path, sea_: Shores | Waters) -> list[dict]:
     """The pictures of the earlier shores, three to a file, and their entries for the index."""
     entries, years = [], sea_.years
     for first in range(0, len(years), 3):

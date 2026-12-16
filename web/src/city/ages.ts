@@ -27,7 +27,11 @@ export interface Ground {
   paved: readonly [x: number, y: number, from: number, to: number];
   /** How green the grass is in summer. */
   green: number;
+  /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
+  roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
 }
+
+const TILED = [[0.62, 0.46, 0.36], [0.64, 0.53, 0.43]] as const;
 
 const smooth = (from: number, to: number, value: number) => {
   const part = Math.min(1, Math.max(0, (value - from) / (to - from)));
@@ -61,6 +65,7 @@ export const GROUNDS: Record<CityId, Ground> = {
     },
     paved: [-700, 400, 900, 2200],
     green: 0,
+    roofs: TILED,
   },
   constantinople: {
     ages: (year) => {
@@ -80,5 +85,25 @@ export const GROUNDS: Record<CityId, Ground> = {
     // Nowhere.
     paved: [0, 0, -2, -1],
     green: 0.5,
+    roofs: TILED,
+  },
+  paris: {
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        tilled: smooth(-500, 50, year) * (1 - 0.45 * smooth(300, 500, year) * (1 - smooth(900, 1150, year))),
+        wild: 1 - smooth(-300, 100, year) * 0.5 - smooth(950, 1250, year) * 0.35,
+        modern,
+        marsh: 0,
+        stone: between([[-50, 0], [60, 0.7], [250, 0.8], [400, 0.35], [900, 0.15], [1185, 0.3], [1300, 0.5], [1700, 0.8], [1850, 1]], year),
+        asphalt: smooth(1900, 1940, year),
+        quays: smooth(1750, 1850, year),
+        fresh: smooth(1780, 1890, year),
+        thin: between([[290, 0], [350, 0.4], [900, 0.6], [1100, 0.2], [1200, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    roofs: [[0.55, 0.43, 0.35], [0.57, 0.57, 0.57]],
   },
 };

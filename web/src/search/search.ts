@@ -28,6 +28,8 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Hagia Sophia': 'Ayasofya Saint Sophia', 'Blue Mosque': 'Sultan Ahmed Mosque Sultanahmet', 'Galata Tower': 'Galata Kulesi', 'Maiden’s Tower': 'Kız Kulesi Leander’s Tower',
   'Grand Bazaar': 'Kapalıçarşı Covered Market', 'Spice Bazaar': 'Mısır Çarşısı Egyptian Bazaar', 'Basilica Cistern': 'Yerebatan Sunken Palace', 'New Mosque': 'Yeni Cami',
   'Chora Church': 'Kariye', 'Bosphorus Bridge': '15 July Martyrs Bridge Boğaziçi', Hippodrome: 'Hippodrome of Constantinople At Meydanı', 'Topkapı Palace': 'Seraglio',
+  Paris: 'City of Paris Lutetia Lutèce', 'Notre-Dame': 'Cathedral of Our Lady', 'Eiffel Tower': 'Tour Eiffel', 'Place des Vosges': 'Place Royale', 'Panthéon': 'Sainte-Geneviève',
+  'Palais Garnier': 'Opéra Paris Opera', 'Musée d’Orsay': 'Orsay Museum Gare d’Orsay', 'Baths of Cluny': 'Thermes de Cluny', 'Luxor Obelisk': 'Place de la Concorde', 'Les Invalides': 'Hôtel des Invalides',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 

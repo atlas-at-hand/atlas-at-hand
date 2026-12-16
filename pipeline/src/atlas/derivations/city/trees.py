@@ -12,6 +12,8 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import TREES, Building
 
 CELL = 12.0
+# The trees of the country around the Mediterranean.
+SOUTHERN = {"round": 0.62, "olive": 0.24, "pine": 0.08, "cypress": 0.06}
 
 
 class Built:
@@ -76,13 +78,13 @@ class Planting:
                 for side in (-1, 1):
                     self.add(p.x - dy * 8 * side, p.y + dx * 8 * side, self.rng.uniform(9, 15), "round", start, place.NOW)
 
-    def country(self, count: int = 2600) -> None:
+    def country(self, count: int = 2600, kinds: dict[str, float] = SOUTHERN) -> None:
         """Groups of trees, thicker before there were fields."""
         rng = self.rng
         for i, (x, y) in enumerate(rng.uniform(-place.HALF, place.HALF, (count, 2))):
             early = i % 3 == 0
             for dx, dy in rng.normal(0, 45, (int(rng.integers(5, 16)), 2)):
-                kind = rng.choice(["round", "olive", "pine", "cypress"], p=[0.62, 0.24, 0.08, 0.06])
+                kind = rng.choice(list(kinds), p=list(kinds.values()))
                 start, end = (-1100, int(rng.integers(-500, 0))) if early else (int(rng.integers(-1050, 100)), 1950)
                 self.add(x + dx, y + dy, rng.uniform(5, 13) if kind != "olive" else rng.uniform(4, 6.5), kind, start, end)
 

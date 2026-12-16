@@ -84,3 +84,13 @@ Union and ESA; all rights reserved. The organisations in charge of the Copernicu
 programme by law or by delegation do not incur any liability for any use of the
 Copernicus WorldDEM-30. The texts, landmarks and outlines in
 `content/constantinople/` are the atlas's own.
+
+The houses, streets, old shores, walls and trees of Paris (`paris/` in a release)
+are derived from three databases under the Open Database License, so the same
+licence goes with them: the buildings of Apur, the city's planning agency;
+OpenStreetMap; and the historical maps of the ALPAGE project, with layers by
+A.-L. Bethe, C. Bourlet, B. Bove, Y. Brault, N. Faucherre, M. Fernandez,
+D. Gherdevich, L. Hermenault, E. Lallau, H. Noizet and P. Rouet
+(https://alpage.huma-num.fr/donnees-sig/). The heights of the ground come from
+RGE ALTI (IGN, Licence Ouverte 2.0), averaged. The texts, landmarks and outlines
+in `content/paris/` are the atlas's own.

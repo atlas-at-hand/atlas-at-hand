@@ -11,8 +11,8 @@ import shapely
 from atlas.derivations.city import place
 from atlas.derivations.city.ground import Ground
 from atlas.derivations.city.lots import box_around
+from atlas.derivations.city.shores import Shores
 from atlas.derivations.city.today import Outline, dice, started
-from atlas.derivations.constantinople.shores import Shores
 
 # Within this many metres of the middle, and not smaller than this many square metres.
 NEAR, SMALLEST = 6_000, 170

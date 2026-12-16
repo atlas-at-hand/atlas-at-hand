@@ -5,9 +5,11 @@ import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
 import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, stageAt } from './model';
+import { addLandmark } from './landmarks';
+import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { shapes, strips, WAY_STRIDE } from './shapes';
-import { SOLID_STRIDE } from './solids';
+import { SOLID_STRIDE, Solids } from './solids';
 import { inset, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
@@ -130,6 +132,34 @@ describe('shapes', () => {
     expect([walls(500), walls(9999)]).toEqual([196, 196]);
     for (const { roofs, corners } of groups) expect(Math.max(...corners)).toBeLessThan(roofs.byteLength / ROOF_STRIDE);
     expect(all.reduce((sum, tile) => sum + tile.trees.byteLength / TREE_STRIDE, 0)).toBe(1);
+  });
+
+  it('slopes a steep roof of zinc around the house and its yard, with a flat top at one height', () => {
+    const ring = (low: number, high: number) => [low, low, high, low, high, high, low, high];
+    // 20 by 20 metres with a yard of 4 by 4, eaves at 15 metres, and a roof 3.6 metres high.
+    const hole = [80, 80, 80, 120, 120, 120, 120, 80];
+    const tile = new Int16Array([1, 1, 0, 0, 22 + (3 << 8), 4, 1, 3, -15, 0, 150, 36, 20, 1870, 9999, 4, ...ring(0, 200), ...hole]);
+    const { walls, roofs } = readTile(tile.buffer).groups[0]!;
+    expect(walls.byteLength / WALL_STRIDE).toBe(8);
+    const view = new DataView(roofs);
+    const corners = Array.from({ length: roofs.byteLength / ROOF_STRIDE }, (_, i) => ({ z: view.getInt16(i * ROOF_STRIDE + 4, true), material: view.getUint8(i * ROOF_STRIDE + 15), over: view.getInt8(i * ROOF_STRIDE + 19) }));
+    // Eight slopes of four corners each, and the top.
+    expect(corners).toHaveLength(8 * 4 + 8);
+    expect(new Set(corners.map(({ z }) => z))).toEqual(new Set([150, 186]));
+    expect(corners.every(({ z, material, over }) => material === MATERIAL.zinc && over === z - 150)).toBe(true);
+  });
+
+  it('builds a cathedral up to its spire, and a tower of iron on four legs', () => {
+    const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+    };
+    const church: Parameters<typeof highest>[0] = { kind: 'cathedral', width: 41, depth: 128, height: 43, transept: 48, towers: [69, 69], spire: 96 };
+    expect(highest(church)).toBeCloseTo(96, 0);
+    expect(highest({ ...church, burned: true } as typeof church)).toBeLessThan(80);
+    expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
   it('refuses a tile of another version', () => {

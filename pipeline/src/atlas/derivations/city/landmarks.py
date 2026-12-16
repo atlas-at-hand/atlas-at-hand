@@ -15,7 +15,7 @@ WIKI = "https://en.wikipedia.org/wiki/"
 # The kinds that web/src/city/model.ts knows.
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
-         "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate"}
+         "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin"}
@@ -54,7 +54,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower"):
+    if kind in ("pyramid", "tower", "lattice"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
     if kind in ("spire", "forum"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
@@ -93,7 +93,9 @@ def top(shape: dict) -> float:
     if isinstance(shape.get("domes"), list):
         highs += [d["top"] for d in shape["domes"]]
     if isinstance(shape.get("towers"), list):
-        highs += [t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
+        highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
+    if shape["kind"] == "cathedral":
+        highs.append(shape.get("spire", 0))
     return float(max(highs))
 
 
@@ -235,6 +237,8 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed or shape.length > 2000]
         if "points" in entry:
             shapes = [place.line(entry["points"])]
+        # A city's own module may have the lines from a survey.
+        shapes += entry.get("lines", [])
         shapes += [place.line(points) for points in entry.get("parts", [])]
         # Where the map draws every tower, the wall is the line through them.
         if smooth := entry.get("smooth"):

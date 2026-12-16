@@ -1,0 +1,343 @@
+# Where the city was built up and when, its streets, gardens and bridges. Places are latitude and longitude.
+# From 1300 on the blocks, plots and walls come from the maps of the ALPAGE project (pipeline/src/atlas/derivations/paris/
+# survey.py), and today's houses from the city's planners (modern.py). What is here is drawn by hand from general
+# knowledge of published maps, and is approximate.
+
+# Quarters before the mapped city, with the share of their lots that were built on in each year. Between two years the
+# share runs straight. A place belongs to the first quarter that holds it.
+early:
+  # A large Gaulish settlement was dug up here. Where the town of the Parisii lay that Caesar calls Lutetia is debated.
+  - name: The Parisii by the Seine
+    levels: [[300 BCE, 0], [200 BCE, 0.35], [80 BCE, 0.5], [40 BCE, 0]]
+    area: [[48.9085, 2.2010], [48.9080, 2.2110], [48.9035, 2.2120], [48.9030, 2.2020]]
+  - name: The Cité
+    levels: [[60 BCE, 0], [10, 0.2], [150, 0.4], [270, 0.5], [320, 0.8], [500, 0.65], [700, 0.6], [885, 0.8], [1000, 0.85], [1160, 0.95], [1215, 0]]
+    area: [[48.8569, 2.3432], [48.8561, 2.3478], [48.8551, 2.3508], [48.8532, 2.3528], [48.8521, 2.3518], [48.8530, 2.3478], [48.8546, 2.3438]]
+  - name: Lutetia
+    levels: [[20 BCE, 0], [40, 0.35], [120, 0.7], [200, 0.75], [270, 0.5], [310, 0.14], [450, 0.05], [900, 0.04], [1100, 0.12], [1190, 0.25], [1240, 0]]
+    area: [[48.8517, 2.3400], [48.8526, 2.3468], [48.8502, 2.3505], [48.8476, 2.3516], [48.8440, 2.3490], [48.8425, 2.3420], [48.8450, 2.3385], [48.8485, 2.3383]]
+  - name: The Right Bank in Roman times and after
+    levels: [[60, 0], [150, 0.2], [250, 0.15], [300, 0.03], [600, 0.08], [885, 0.25], [900, 0.1], [980, 0.35], [1060, 0.65], [1140, 0.9], [1200, 0]]
+    area: [[48.8588, 2.3430], [48.8606, 2.3470], [48.8600, 2.3520], [48.8572, 2.3570], [48.8548, 2.3572], [48.8564, 2.3510], [48.8577, 2.3440]]
+  - name: Along the roads to the north
+    levels: [[700, 0], [885, 0.05], [1000, 0.12], [1100, 0.3], [1190, 0.5], [1250, 0]]
+    area: [[48.8606, 2.3462], [48.8660, 2.3495], [48.8670, 2.3545], [48.8604, 2.3535]]
+  - name: Saint-Germain-des-Prés
+    levels: [[550, 0], [600, 0.15], [845, 0.25], [888, 0.05], [1050, 0.3], [1200, 0.55], [1280, 0]]
+    area: [[48.8553, 2.3318], [48.8553, 2.3362], [48.8520, 2.3368], [48.8512, 2.3325]]
+  - name: Saint-Marcel
+    levels: [[380, 0], [450, 0.15], [600, 0.25], [885, 0.15], [1000, 0.25], [1200, 0.5], [1300, 0.5], [1380, 0]]
+    area: [[48.8388, 2.3500], [48.8388, 2.3556], [48.8352, 2.3562], [48.8352, 2.3508]]
+
+# The ground with houses by each year before the first map. The plots of the survey take the year of their first house from it.
+growth:
+  - year: 1140
+    areas:
+      - [[48.8592, 2.3425], [48.8606, 2.3475], [48.8602, 2.3520], [48.8580, 2.3560], [48.8552, 2.3580], [48.8545, 2.3555], [48.8566, 2.3500], [48.8580, 2.3430]]
+      - [[48.8575, 2.3415], [48.8566, 2.3480], [48.8555, 2.3512], [48.8530, 2.3535], [48.8515, 2.3520], [48.8528, 2.3470], [48.8548, 2.3435]]
+  - year: 1200
+    areas:
+      - [[48.8590, 2.3390], [48.8625, 2.3415], [48.8642, 2.3480], [48.8628, 2.3535], [48.8602, 2.3575], [48.8555, 2.3602], [48.8533, 2.3575], [48.8580, 2.3440]]
+      - [[48.8535, 2.3432], [48.8537, 2.3482], [48.8515, 2.3505], [48.8490, 2.3478], [48.8495, 2.3425]]
+  - year: 1260
+    areas:
+      - [[48.8562, 2.3360], [48.8530, 2.3388], [48.8480, 2.3403], [48.8450, 2.3440], [48.8444, 2.3490], [48.8470, 2.3535], [48.8497, 2.3555], [48.8533, 2.3480]]
+      - [[48.8553, 2.3318], [48.8553, 2.3362], [48.8520, 2.3368], [48.8512, 2.3325]]
+
+# Villages around the city, with the share of their lots built on in each year, until the city swallowed them. Their
+# middles move to where the oldest houses of today stand closest together.
+villages:
+  - {name: Saint-Denis, at: [48.9355, 2.3598], radius: 420, levels: &town [[640, 0], [800, 0.3], [1100, 0.6], [1300, 0.95], [1450, 0.6], [1700, 0.85], [1850, 0.9], [1900, 0.5], [1965, 0]]}
+  - {name: Montmartre, at: [48.8867, 2.3410], radius: 190, levels: &old [[900, 0], [1100, 0.3], [1300, 0.6], [1440, 0.35], [1700, 0.75], [1850, 0.9], [1900, 0.5], [1960, 0]]}
+  - {name: Belleville, at: [48.8748, 2.3885], radius: 260, levels: *old}
+  - {name: Charonne, at: [48.8610, 2.4050], radius: 180, levels: *old}
+  - {name: Bercy, at: [48.8370, 2.3870], radius: 150, levels: *old}
+  - {name: Vaugirard, at: [48.8400, 2.2990], radius: 240, levels: *old}
+  - {name: Auteuil, at: [48.8476, 2.2690], radius: 200, levels: *old}
+  - {name: Passy, at: [48.8583, 2.2805], radius: 220, levels: *old}
+  - {name: Clichy, at: [48.9040, 2.3040], radius: 190, levels: *old}
+  - {name: La Chapelle, at: [48.8905, 2.3595], radius: 170, levels: *old}
+  - {name: La Villette, at: [48.8885, 2.3755], radius: 200, levels: *old}
+  - {name: Batignolles, at: [48.8870, 2.3190], radius: 260, levels: &late [[1790, 0], [1815, 0.3], [1850, 0.9], [1900, 0.4], [1960, 0]]}
+  - {name: Grenelle, at: [48.8460, 2.2930], radius: 300, levels: *late}
+  - {name: Gentilly, at: [48.8145, 2.3440], radius: 190, levels: *old}
+  - {name: Ivry, at: [48.8130, 2.3870], radius: 190, levels: *old}
+  - {name: Vitry, at: [48.7920, 2.3930], radius: 220, levels: *old}
+  - {name: Villejuif, at: [48.7920, 2.3650], radius: 200, levels: *old}
+  - {name: Montrouge, at: [48.8185, 2.3195], radius: 150, levels: *old}
+  - {name: Arcueil, at: [48.8035, 2.3345], radius: 170, levels: *old}
+  - {name: Vanves, at: [48.8215, 2.2900], radius: 190, levels: *old}
+  - {name: Issy, at: [48.8230, 2.2640], radius: 200, levels: *old}
+  - {name: Meudon, at: [48.8085, 2.2400], radius: 200, levels: *old}
+  - {name: Sèvres, at: [48.8235, 2.2115], radius: 200, levels: *old}
+  - {name: Saint-Cloud, at: [48.8440, 2.2190], radius: 230, levels: *old}
+  - {name: Boulogne, at: [48.8430, 2.2400], radius: 210, levels: *old}
+  - {name: Suresnes, at: [48.8710, 2.2260], radius: 190, levels: *old}
+  - {name: Puteaux, at: [48.8850, 2.2390], radius: 160, levels: *old}
+  - {name: Nanterre, at: [48.8920, 2.2060], radius: 240, levels: *town}
+  - {name: Rueil, at: [48.8765, 2.1800], radius: 190, levels: *old}
+  - {name: Courbevoie, at: [48.8970, 2.2560], radius: 160, levels: *old}
+  - {name: Neuilly, at: [48.8850, 2.2620], radius: 150, levels: *old}
+  - {name: Asnières, at: [48.9120, 2.2880], radius: 150, levels: *old}
+  - {name: Colombes, at: [48.9230, 2.2530], radius: 190, levels: *old}
+  - {name: Gennevilliers, at: [48.9330, 2.2930], radius: 170, levels: *old}
+  - {name: Saint-Ouen, at: [48.9130, 2.3290], radius: 160, levels: *old}
+  - {name: Aubervilliers, at: [48.9140, 2.3830], radius: 210, levels: *old}
+  - {name: La Courneuve, at: [48.9280, 2.3900], radius: 140, levels: *old}
+  - {name: Stains, at: [48.9540, 2.3830], radius: 150, levels: *old}
+  - {name: Drancy, at: [48.9260, 2.4450], radius: 140, levels: *old}
+  - {name: Le Bourget, at: [48.9350, 2.4260], radius: 120, levels: *old}
+  - {name: Bobigny, at: [48.9080, 2.4420], radius: 130, levels: *old}
+  - {name: Pantin, at: [48.8935, 2.4100], radius: 170, levels: *old}
+  - {name: Romainville, at: [48.8840, 2.4350], radius: 190, levels: *old}
+  - {name: Bagnolet, at: [48.8690, 2.4180], radius: 190, levels: *old}
+  - {name: Montreuil, at: [48.8610, 2.4430], radius: 260, levels: *old}
+  - {name: Noisy-le-Sec, at: [48.8910, 2.4520], radius: 190, levels: *old}
+  - {name: Rosny, at: [48.8710, 2.4850], radius: 170, levels: *old}
+  - {name: Fontenay-sous-Bois, at: [48.8520, 2.4750], radius: 200, levels: *old}
+  - {name: Vincennes, at: [48.8470, 2.4370], radius: 220, levels: *old}
+  - {name: Nogent, at: [48.8370, 2.4830], radius: 200, levels: *old}
+  - {name: Charenton, at: [48.8220, 2.4110], radius: 200, levels: *old}
+  - {name: Maisons-Alfort, at: [48.8020, 2.4370], radius: 150, levels: *old}
+  - {name: Créteil, at: [48.7790, 2.4560], radius: 190, levels: *old}
+  - {name: Saint-Maur, at: [48.7990, 2.4980], radius: 200, levels: *old}
+  - {name: Champigny, at: [48.8170, 2.5130], radius: 170, levels: *old}
+  - {name: Bagneux, at: [48.7980, 2.3090], radius: 180, levels: *old}
+  - {name: Châtillon, at: [48.8010, 2.2890], radius: 180, levels: *old}
+  - {name: Clamart, at: [48.8010, 2.2630], radius: 200, levels: *old}
+  - {name: Fontenay-aux-Roses, at: [48.7900, 2.2890], radius: 170, levels: *old}
+  - {name: Sceaux, at: [48.7780, 2.2950], radius: 170, levels: *old}
+  - {name: Bourg-la-Reine, at: [48.7790, 2.3160], radius: 150, levels: *old}
+  - {name: L’Haÿ, at: [48.7790, 2.3370], radius: 150, levels: *old}
+  - {name: Thiais, at: [48.7640, 2.3910], radius: 150, levels: *old}
+  - {name: Châtenay, at: [48.7660, 2.2780], radius: 140, levels: *old}
+
+# Ground that the old maps count to the town but that was empty until a year.
+empty:
+  - {name: The islands that became the Île Saint-Louis, until: 1616, filled: 1660, area: [[48.8533, 2.3528], [48.8530, 2.3560], [48.8513, 2.3605], [48.8500, 2.3600], [48.8508, 2.3550], [48.8522, 2.3518]]}
+  - {name: Île Louviers, until: 1800, filled: 1847, area: [[48.8506, 2.3610], [48.8500, 2.3650], [48.8478, 2.3668], [48.8480, 2.3645]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Place de Grève, from: 1140, to: now, area: [[48.8573, 2.3512], [48.8568, 2.3523], [48.8558, 2.3519], [48.8562, 2.3506]]}
+  - {name: Parvis Notre-Dame, from: 1200, to: now, area: [[48.8537, 2.3483], [48.8535, 2.3491], [48.8530, 2.3490], [48.8532, 2.3480]]}
+  - {name: The new parvis, from: 1867, to: now, area: [[48.8543, 2.3470], [48.8538, 2.3492], [48.8528, 2.3488], [48.8533, 2.3466]]}
+  - {name: The market, from: 1137, to: 1851, area: [[48.8626, 2.3446], [48.8622, 2.3462], [48.8613, 2.3462], [48.8617, 2.3444]]}
+  - {name: Place Dauphine, from: 1607, to: now, area: [[48.8568, 2.3418], [48.8566, 2.3428], [48.8562, 2.3427], [48.8566, 2.3417]]}
+  - {name: Place des Vosges, from: 1605, to: now, area: [[48.8564, 2.3650], [48.8561, 2.3665], [48.8549, 2.3661], [48.8551, 2.3645]]}
+  - {name: Place des Victoires, from: 1686, to: now, area: [[48.8661, 2.3409], [48.8659, 2.3417], [48.8654, 2.3415], [48.8656, 2.3407]]}
+  - {name: Place Vendôme, from: 1699, to: now, area: [[48.8682, 2.3290], [48.8680, 2.3302], [48.8667, 2.3298], [48.8669, 2.3286]]}
+  - {name: Place de la Concorde, from: 1763, to: now, area: [[48.8667, 2.3199], [48.8662, 2.3228], [48.8643, 2.3222], [48.8647, 2.3192]]}
+  - {name: Place de la Bastille, from: 1803, to: now, area: [[48.8537, 2.3685], [48.8536, 2.3700], [48.8526, 2.3699], [48.8527, 2.3684]]}
+  - {name: Place de la République, from: 1856, to: now, area: [[48.8681, 2.3627], [48.8677, 2.3645], [48.8667, 2.3641], [48.8671, 2.3624]]}
+  - {name: Place de l’Étoile, from: 1780, to: now, area: [[48.8749, 2.2950], [48.8743, 2.2966], [48.8732, 2.2966], [48.8727, 2.2950], [48.8732, 2.2935], [48.8743, 2.2935]]}
+  - {name: Place Saint-Sulpice, from: 1760, to: now, area: [[48.8513, 2.3329], [48.8511, 2.3341], [48.8505, 2.3340], [48.8506, 2.3328]]}
+  - {name: Place du Panthéon, from: 1790, to: now, area: [[48.8466, 2.3443], [48.8464, 2.3454], [48.8459, 2.3452], [48.8461, 2.3441]]}
+  - {name: Place de la Nation, from: 1660, to: now, area: [[48.8493, 2.3959], [48.8484, 2.3972], [48.8474, 2.3959], [48.8483, 2.3946]]}
+  - {name: Place du Carrousel, from: 1857, to: now, area: [[48.8628, 2.3320], [48.8616, 2.3368], [48.8604, 2.3363], [48.8616, 2.3313]]}
+
+# Gardens and open land that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Garden of the king’s palace, from: 1000, to: 1600, area: [[48.8573, 2.3413], [48.8570, 2.3434], [48.8559, 2.3430], [48.8563, 2.3408]]}
+  - {name: Tuileries, spread: 170, from: 1564, to: now, area: [[48.8657, 2.3227], [48.8637, 2.3316], [48.8613, 2.3300], [48.8636, 2.3214]]}
+  - {name: Luxembourg, spread: 150, from: 1612, to: now, area: [[48.8483, 2.3325], [48.8480, 2.3395], [48.8449, 2.3385], [48.8444, 2.3335]]}
+  - {name: Gardens of the Charterhouse, spread: 260, from: 1260, to: 1796, area: [[48.8458, 2.3340], [48.8452, 2.3385], [48.8428, 2.3380], [48.8432, 2.3330]]}
+  - {name: Jardin des Plantes, spread: 170, from: 1635, to: now, area: [[48.8451, 2.3646], [48.8437, 2.3660], [48.8413, 2.3565], [48.8438, 2.3558]]}
+  - {name: Garden of the Palais-Royal, spread: 110, from: 1633, to: now, area: [[48.8661, 2.3374], [48.8658, 2.3390], [48.8640, 2.3382], [48.8643, 2.3366]]}
+  - {name: Garden of the Temple, spread: 260, from: 1200, to: 1800, area: [[48.8660, 2.3600], [48.8655, 2.3628], [48.8643, 2.3622], [48.8647, 2.3594]]}
+  - {name: Champ de Mars, spread: 2600, from: 1765, to: now, area: [[48.8576, 2.2955], [48.8562, 2.3000], [48.8530, 2.3030], [48.8515, 2.3005], [48.8548, 2.2945]]}
+  - {name: Champs-Élysées, spread: 130, from: 1670, to: now, area: [[48.8687, 2.3105], [48.8663, 2.3192], [48.8645, 2.3186], [48.8655, 2.3098]]}
+  - {name: Esplanade of the Invalides, spread: 260, from: 1720, to: now, area: [[48.8625, 2.3118], [48.8625, 2.3146], [48.8583, 2.3142], [48.8583, 2.3112]]}
+  - {name: Orchards of Saint-Germain, spread: 700, from: 800, to: 1600, area: [[48.8580, 2.3250], [48.8560, 2.3330], [48.8520, 2.3300], [48.8530, 2.3230]]}
+
+# Vineyards and gardens inside and around the Roman and medieval town, as single trees and small groups.
+orchards: {area: [[48.8720, 2.3300], [48.8740, 2.3600], [48.8560, 2.3780], [48.8380, 2.3660], [48.8380, 2.3360], [48.8540, 2.3180]]}
+
+# Walls. `gate` is where the line through the towers and gates of the survey begins, and `part` a kind of earthwork in it.
+walls:
+  - {name: Wall of the Cité, from: 308, to: 1150, width: 2.6, height: 8, surface: travertine, survey: romaine, part: Rempart}
+  - {name: Earthwork of the Right Bank, from: 890, to: 1180, width: 4, height: 4, surface: wood, survey: carolingienne, part: Levée de terre}
+  - {name: Wall of Philip II, from: 1209, to: 1545, width: 3, height: 9, surface: travertine, towers: 68, tower: [6, 7, 5], chain: Philippe Auguste, gate: Porte Barbelle}
+  - {name: Wall of Philip II, from: 1215, to: 1680, width: 3, height: 9, surface: travertine, towers: 68, tower: [6, 7, 5], chain: Philippe Auguste, gate: Porte de Nesle}
+  - {name: Wall of Charles V, from: 1383, to: 1670, width: 4, height: 8, surface: travertine, towers: 90, tower: [7, 9, 5], chain: Charles V, gate: Porte des Célestins}
+  - {name: Wall of Louis XIII, from: 1647, to: 1690, width: 7, height: 6, surface: tuff, towers: 240, tower: [26, 40, 0], survey: Fossés jaunes, part: Rempart et fossé}
+  - {name: Wall of the Farmers-General, from: 1787, to: 1860, width: 1, height: 3.3, surface: travertine, survey: Fermiers généraux}
+  - {name: Wall of Thiers, from: 1844, to: 1924, width: 9, height: 9, surface: travertine, towers: 360, tower: [45, 90, 0], ring: true}
+  - {name: Wall of Vincennes, from: 1410, to: now, width: 3, height: 11, surface: travertine, towers: 105, tower: [9, 13, 14], around: [48.8427, 2.4359],
+     points: [[48.8443, 2.4347], [48.8443, 2.4372], [48.8412, 2.4372], [48.8412, 2.4347], [48.8443, 2.4347]]}
+
+# Bridges by their middle, compass direction and length.
+bridges:
+  - {name: Roman Grand Pont, from: 10, to: 886, at: [48.8562, 2.3488], bearing: 27, length: 130, width: 8, surface: wood}
+  - {name: Petit Pont, from: 10, to: 1186, at: [48.8533, 2.3470], bearing: 27, length: 50, width: 7, surface: wood}
+  - {name: Petit Pont, from: 1186, to: 1853, at: [48.8533, 2.3470], bearing: 27, length: 50, width: 9, surface: travertine}
+  - {name: Grand Pont, from: 870, to: 1621, at: [48.8569, 2.3467], bearing: 27, length: 125, width: 9, surface: wood}
+  - {name: Pont au Change, from: 1647, to: 1858, at: [48.8569, 2.3467], bearing: 27, length: 125, width: 33, surface: travertine}
+  - {name: Pont Notre-Dame, from: 1413, to: 1499, at: [48.8562, 2.3488], bearing: 27, length: 125, width: 14, surface: wood}
+  - {name: Pont Notre-Dame, from: 1507, to: 1912, at: [48.8562, 2.3488], bearing: 27, length: 125, width: 23, surface: travertine}
+  - {name: Pont Saint-Michel, from: 1387, to: 1616, at: [48.8540, 2.3446], bearing: 27, length: 62, width: 12, surface: wood}
+  - {name: Pont Saint-Michel, from: 1624, to: 1857, at: [48.8540, 2.3446], bearing: 27, length: 62, width: 25, surface: travertine}
+  - {name: Pont au Double, from: 1634, to: 1882, at: [48.8528, 2.3488], bearing: 27, length: 50, width: 12, surface: travertine}
+  - {name: Pont de la Tournelle, from: 1656, to: 1918, at: [48.8505, 2.3555], bearing: 27, length: 120, width: 14, surface: travertine}
+  - {name: Pont Rouge, from: 1632, to: 1684, at: [48.8602, 2.3300], bearing: 25, length: 150, width: 8, surface: wood}
+  - {name: Pont d’Austerlitz, from: 1807, to: 1884, at: [48.8449, 2.3655], bearing: 40, length: 175, width: 13, surface: concrete}
+  - {name: Pont du Carrousel, from: 1834, to: 1930, at: [48.8597, 2.3326], bearing: 25, length: 155, width: 12, surface: concrete}
+  - {name: Pont de Solférino, from: 1861, to: 1961, at: [48.8618, 2.3247], bearing: 25, length: 140, width: 20, surface: concrete}
+  - {name: Pont de l’Alma, from: 1856, to: 1970, at: [48.8636, 2.3016], bearing: 355, length: 150, width: 20, surface: travertine}
+# Bridges that carried houses, with the years and their height above the water.
+bridge_houses:
+  - {at: [48.8569, 2.3467], bearing: 27, length: 112, gap: 6, from: 1150, to: 1621}
+  - {at: [48.8569, 2.3467], bearing: 27, length: 112, gap: 12, deep: 10, from: 1647, to: 1788}
+  - {at: [48.8562, 2.3488], bearing: 27, length: 110, gap: 7, from: 1421, to: 1499}
+  - {at: [48.8562, 2.3488], bearing: 27, length: 110, gap: 8, deep: 7.5, from: 1512, to: 1786}
+  - {at: [48.8533, 2.3470], bearing: 27, length: 34, gap: 5, from: 1200, to: 1718}
+  - {at: [48.8540, 2.3446], bearing: 27, length: 52, gap: 7, from: 1390, to: 1616}
+  - {at: [48.8540, 2.3446], bearing: 27, length: 52, gap: 8, deep: 8, from: 1624, to: 1808}
+  - {at: [48.8526, 2.3574], bearing: 32, length: 80, gap: 9, from: 1645, to: 1788}
+bridge_years:
+  Pont Neuf: 1607
+  Pont Marie: 1635
+  Pont Royal: 1689
+  Pont de la Concorde: 1791
+  Pont d'Iéna: 1814
+  Pont des Arts: 1804
+  Pont de l'Archevêché: 1828
+  Pont National: 1853
+  Petit-Pont - Cardinal Lustiger: 1853
+  Pont d'Arcole: 1856
+  Pont des Invalides: 1856
+  Pont Saint-Michel: 1857
+  Pont au Change: 1860
+  Pont Louis-Philippe: 1862
+  Pont de Bercy: 1864
+  Pont de Sully: 1876
+  Pont de Tolbiac: 1882
+  Pont au Double: 1883
+  Pont d'Austerlitz: 1885
+  Pont Mirabeau: 1896
+  Pont Alexandre III: 1900
+  Passerelle Debilly: 1900
+  Pont de Bir Hakeim: 1905
+  Pont Notre-Dame: 1919
+  Pont de la Tournelle: 1928
+  Pont du Carrousel: 1939
+  Pont de Saint-Cloud: 1940
+  Pont de Neuilly: 1942
+  Pont de Suresnes: 1950
+  Pont de Sèvres: 1963
+  Pont de Grenelle - Cadets de Saumur: 1966
+  Pont du Garigliano: 1966
+  Pont de l'Alma: 1974
+  Pont Charles de Gaulle: 1996
+  Passerelle Léopold-Sédar-Senghor: 1999
+  Passerelle Simone de Beauvoir: 2006
+aqueducts:
+  - {name: Aqueduct of Arcueil, from: 1624, to: now, width: 4, height: 18, span: 10, surface: travertine, osm: [w63656243]}
+
+# Streets and roads, kept in use as long as given. The Roman streets come from the survey.
+streets:
+  - {name: The road through the city, from: 20 BCE, to: 1960, width: 9, points: [[48.8372, 2.3390], [48.8440, 2.3414], [48.8477, 2.3433], [48.8503, 2.3454], [48.8530, 2.3469]]}
+  - {name: Rue Saint-Martin, from: 20 BCE, to: 1960, width: 8, points: [[48.8568, 2.3491], [48.8600, 2.3511], [48.8640, 2.3531], [48.8692, 2.3558], [48.8750, 2.3590], [48.8830, 2.3640], [48.8900, 2.3770], [48.8990, 2.3890]]}
+  - {name: Rue Saint-Denis, from: 650, to: 1960, width: 7, points: [[48.8581, 2.3474], [48.8630, 2.3500], [48.8698, 2.3527], [48.8760, 2.3555], [48.8850, 2.3594], [48.8960, 2.3596], [48.9200, 2.3575], [48.9340, 2.3575]]}
+  - {name: Rue Saint-Honoré, from: 900, to: 1960, width: 7, points: [[48.8598, 2.3470], [48.8616, 2.3410], [48.8635, 2.3360], [48.8665, 2.3275], [48.8700, 2.3190], [48.8740, 2.3080], [48.8785, 2.2960]]}
+  - {name: Rue Saint-Antoine, from: 50, to: 1960, width: 11, points: [[48.8568, 2.3525], [48.8555, 2.3575], [48.8550, 2.3625], [48.8532, 2.3690], [48.8510, 2.3760], [48.8490, 2.3850], [48.8484, 2.3950], [48.8475, 2.4130], [48.8470, 2.4350]]}
+  - {name: Rue Mouffetard and the road to Italy, from: 1, to: 1960, width: 7, points: [[48.8490, 2.3480], [48.8455, 2.3490], [48.8400, 2.3500], [48.8350, 2.3530], [48.8313, 2.3557], [48.8200, 2.3590], [48.7920, 2.3645]]}
+  - {name: Rue de Vaugirard, from: 100, to: 1960, width: 7, points: [[48.8487, 2.3405], [48.8487, 2.3345], [48.8460, 2.3240], [48.8430, 2.3130], [48.8400, 2.3000], [48.8330, 2.2880]]}
+  - {name: Rue de Sèvres, from: 600, to: 1960, width: 7, points: [[48.8532, 2.3330], [48.8510, 2.3265], [48.8470, 2.3160], [48.8440, 2.3090], [48.8380, 2.2860], [48.8260, 2.2300]]}
+  - {name: Road to Orléans, from: 20 BCE, to: 1960, width: 8, points: [[48.8372, 2.3390], [48.8338, 2.3325], [48.8275, 2.3265], [48.8180, 2.3200], [48.7980, 2.3170], [48.7790, 2.3160]]}
+  - {name: Road to Montmartre, from: 700, to: 1960, width: 6, points: [[48.8630, 2.3445], [48.8680, 2.3425], [48.8740, 2.3415], [48.8810, 2.3400], [48.8860, 2.3400]]}
+  - {name: Champs-Élysées, from: 1670, to: now, width: 24, points: [[48.8656, 2.3212], [48.8698, 2.3078], [48.8738, 2.2950]]}
+  - {name: Avenue de Neuilly, from: 1772, to: now, width: 24, points: [[48.8738, 2.2950], [48.8783, 2.2820], [48.8850, 2.2590]]}
+  - {name: The Boulevards, from: 1705, to: now, width: 22, points: [[48.8533, 2.3690], [48.8580, 2.3680], [48.8640, 2.3660], [48.8674, 2.3630], [48.8690, 2.3560], [48.8698, 2.3527], [48.8705, 2.3480], [48.8715, 2.3420], [48.8712, 2.3360], [48.8700, 2.3290], [48.8695, 2.3250]]}
+
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Rue de Rivoli, year: 1854, width: 24}
+  - {street: Boulevard de Sébastopol, year: 1858, width: 32}
+  - {street: Boulevard de Strasbourg, year: 1853, width: 32}
+  - {street: Boulevard Saint-Michel, year: 1859, width: 32}
+  - {street: Boulevard du Palais, year: 1860, width: 30}
+  - {street: Boulevard Saint-Germain, year: 1868, width: 32}
+  - {street: Boulevard Voltaire, year: 1862, width: 32}
+  - {street: Boulevard de Magenta, year: 1859, width: 32}
+  - {street: Boulevard Haussmann, year: 1864, width: 30}
+  - {street: Boulevard Malesherbes, year: 1861, width: 32}
+  - {street: Boulevard Henri IV, year: 1877, width: 30}
+  - {street: Boulevard Raspail, year: 1906, width: 32}
+  - {street: Avenue de l'Opéra, year: 1877, width: 30}
+  - {street: Rue de Turbigo, year: 1858, width: 20}
+  - {street: Rue de Rennes, year: 1866, width: 22}
+  - {street: Rue des Écoles, year: 1855, width: 22}
+  - {street: Rue Monge, year: 1859, width: 20}
+  - {street: Rue Gay-Lussac, year: 1866, width: 20}
+  - {street: Rue Soufflot, year: 1846, width: 22}
+  - {street: Rue Réaumur, year: 1896, width: 20}
+  - {street: Rue du 4 Septembre, year: 1869, width: 20}
+  - {street: Rue La Fayette, year: 1861, width: 20}
+  - {street: Rue Étienne Marcel, year: 1883, width: 20}
+  - {street: Rue du Louvre, year: 1880, width: 20}
+  - {street: Rue Beaubourg, year: 1912, width: 20}
+  - {street: Rue Rambuteau, year: 1839, width: 13}
+  - {street: Rue du Renard, year: 1909, width: 20}
+  - {street: Avenue de la République, year: 1889, width: 30}
+  - {street: Avenue Victoria, year: 1855, width: 30}
+  - {street: Rue de Lutèce, year: 1866, width: 30}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Seine, at: [48.8586, 2.3360], kind: water, from: 1000 BCE, to: now}
+  - {name: Marne, at: [48.8165, 2.4250], kind: water, from: 1000 BCE, to: now}
+  - {name: Canal Saint-Martin, at: [48.8725, 2.3645], kind: water, from: 1825, to: now}
+  - {name: Bassin de la Villette, at: [48.8862, 2.3735], kind: water, from: 1808, to: now}
+  - {name: Nemetodurum, at: [48.9060, 2.2060], kind: quarter, from: 300 BCE, to: 300}
+  - {name: Lutetia, at: [48.8465, 2.3455], kind: quarter, from: 20 BCE, to: 350}
+  - {name: Île de la Cité, at: [48.8547, 2.3478], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Île Notre-Dame, at: [48.8518, 2.3560], kind: quarter, from: 800, to: 1614}
+  - {name: Île aux Vaches, at: [48.8508, 2.3592], kind: quarter, from: 800, to: 1614}
+  - {name: Île Saint-Louis, at: [48.8516, 2.3568], kind: quarter, from: 1614, to: now}
+  - {name: Île Louviers, at: [48.8497, 2.3632], kind: quarter, from: 1400, to: 1843}
+  - {name: Montagne Sainte-Geneviève, at: [48.8468, 2.3480], kind: hill, from: 520, to: now}
+  - {name: Montmartre, at: [48.8865, 2.3400], kind: hill, from: 800, to: now}
+  - {name: Latin Quarter, at: [48.8498, 2.3452], kind: quarter, from: 1220, to: now}
+  - {name: Saint-Germain-des-Prés, at: [48.8545, 2.3325], kind: quarter, from: 600, to: now}
+  - {name: Faubourg Saint-Germain, at: [48.8572, 2.3220], kind: quarter, from: 1680, to: now}
+  - {name: Le Marais, at: [48.8592, 2.3618], kind: quarter, from: 1180, to: now}
+  - {name: Saint-Marcel, at: [48.8372, 2.3530], kind: quarter, from: 450, to: 1860}
+  - {name: Faubourg Saint-Antoine, at: [48.8510, 2.3770], kind: quarter, from: 1250, to: now}
+  - {name: La Courtille, at: [48.8700, 2.3730], kind: quarter, from: 1300, to: 1860}
+  - {name: Belleville, at: [48.8722, 2.3850], kind: quarter, from: 1100, to: now}
+  - {name: Ménilmontant, at: [48.8672, 2.3900], kind: quarter, from: 1300, to: now}
+  - {name: Charonne, at: [48.8575, 2.4000], kind: quarter, from: 1100, to: now}
+  - {name: Bercy, at: [48.8365, 2.3850], kind: quarter, from: 1150, to: now}
+  - {name: Vaugirard, at: [48.8410, 2.3000], kind: quarter, from: 1100, to: now}
+  - {name: Grenelle, at: [48.8470, 2.2900], kind: quarter, from: 1824, to: now}
+  - {name: Montparnasse, at: [48.8420, 2.3290], kind: quarter, from: 1780, to: now}
+  - {name: Auteuil, at: [48.8480, 2.2640], kind: quarter, from: 1100, to: now}
+  - {name: Passy, at: [48.8580, 2.2780], kind: quarter, from: 1250, to: now}
+  - {name: Chaillot, at: [48.8665, 2.2960], kind: quarter, from: 1100, to: now}
+  - {name: Batignolles, at: [48.8875, 2.3180], kind: quarter, from: 1815, to: now}
+  - {name: La Chapelle, at: [48.8905, 2.3590], kind: quarter, from: 1200, to: now}
+  - {name: La Villette, at: [48.8905, 2.3790], kind: quarter, from: 1200, to: now}
+  - {name: Saint-Denis, at: [48.9330, 2.3560], kind: quarter, from: 600, to: now}
+  - {name: Vincennes, at: [48.8480, 2.4330], kind: quarter, from: 1180, to: now}
+  - {name: Bois de Boulogne, at: [48.8630, 2.2500], kind: quarter, from: 1300, to: now}
+  - {name: Bois de Vincennes, at: [48.8310, 2.4340], kind: quarter, from: 1150, to: now}
+  - {name: Montreuil, at: [48.8620, 2.4420], kind: quarter, from: 1100, to: now}
+  - {name: Boulogne, at: [48.8390, 2.2400], kind: quarter, from: 1320, to: now}
+  - {name: Saint-Cloud, at: [48.8445, 2.2160], kind: quarter, from: 600, to: now}
+  - {name: Neuilly, at: [48.8855, 2.2680], kind: quarter, from: 1300, to: now}
+  - {name: La Défense, at: [48.8905, 2.2420], kind: quarter, from: 1958, to: now}
+  - {name: Nanterre, at: [48.8920, 2.2040], kind: quarter, from: 450, to: now}
+  - {name: Saint-Ouen, at: [48.9110, 2.3330], kind: quarter, from: 650, to: now}
+  - {name: Aubervilliers, at: [48.9130, 2.3820], kind: quarter, from: 1100, to: now}
+  - {name: Pantin, at: [48.8940, 2.4080], kind: quarter, from: 1100, to: now}
+  - {name: Ivry, at: [48.8130, 2.3870], kind: quarter, from: 1000, to: now}
+  - {name: Meudon, at: [48.8090, 2.2370], kind: quarter, from: 1200, to: now}
+  - {name: Créteil, at: [48.7840, 2.4560], kind: quarter, from: 900, to: now}
+
+# Woods that were royal hunting grounds and never became fields.
+forests:
+  - {name: Bois de Boulogne, area: [[48.8790, 2.2560], [48.8720, 2.2780], [48.8530, 2.2640], [48.8470, 2.2560], [48.8560, 2.2240], [48.8700, 2.2280]]}
+  - {name: Bois de Vincennes, area: [[48.8440, 2.4080], [48.8460, 2.4700], [48.8200, 2.4700], [48.8190, 2.4200]]}
+  - {name: Forest of Meudon, area: [[48.8300, 2.1600], [48.8060, 2.2380], [48.7800, 2.2500], [48.7400, 2.2300], [48.7400, 2.1600]]}
+  - {name: Park of Saint-Cloud, area: [[48.8440, 2.1900], [48.8400, 2.2200], [48.8270, 2.2190], [48.8290, 2.1800]]}
