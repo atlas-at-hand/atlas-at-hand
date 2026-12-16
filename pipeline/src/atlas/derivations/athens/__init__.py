@@ -15,13 +15,13 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
-from atlas.derivations.athens import fabric, modern, rock, trees
+from atlas.derivations.athens import fabric, gaps, modern, rock, trees
 from atlas.derivations.city import ground, landmarks, lots, place, quarters, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.importers import copernicus_dem, ghsl_built, osm_greece
 from atlas.sources import SourceRecord, get_source
 
-INPUTS = (osm_greece.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID)
+INPUTS = (osm_greece.SOURCE_ID, gaps.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID)
 # Houses from before the Ottoman conquest belong to the city that ended with it.
 LATER = 1430
 # Square metres per tree on the grounds of excavations.
@@ -29,7 +29,7 @@ DIG = 700
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is "
-    "known, the rest is a plain reconstruction. Today's buildings are OpenStreetMap's outlines, with years that are estimated: inside "
+    "known, the rest is a plain reconstruction. Today's buildings are OpenStreetMap's outlines, and where it has none, outlines that programs found in pictures from the air (Overture Maps). Their years are estimated: inside "
     "hand-drawn outlines of the town most are taken to be blocks of flats from 1950 to 1995, with a house of one to three floors on "
     "the same lot before, from the year the outlines reach it. Outside them they share out over the years as the built ground that "
     "satellites saw grew there since 1975. Houses before 1834 are laid out by rule between the known streets, as many in each "
@@ -44,7 +44,7 @@ UNCERTAINTY = (
     "because they are too narrow to be seen."
 )
 ATTRIBUTION = (
-    "© OpenStreetMap contributors (ODbL); heights produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence "
+    "© OpenStreetMap contributors (ODbL); more buildings from Overture Maps Foundation (ODbL), drawn by Microsoft ML Buildings; heights produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence "
     "and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved; GHS-BUILT-S R2023A "
     "(European Commission, JRC, CC BY 4.0)"
 )
@@ -84,8 +84,11 @@ def _athens(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     lines = landmarks.lines(geography, features, heights, water)
     walls = shapely.union_all([shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 4) for w in lines if w["kind"] == "wall" and w["to"] - w["from"] > 60])
 
-    rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e}, shapely.union_all([rock.edge(geography), *digs]))
-    standing = landmarks.cleared(modern.buildings(rows, data_dir, geography, shore), [*taken, *squares])
+    closed = shapely.union_all([rock.edge(geography), *digs])
+    rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e}, closed)
+    rows += gaps.missing(rows, data_dir, shapely.union_all([closed, water]))
+    low = shapely.union_all([rock.edge(geography).buffer(150), place.area(geography["plaka"])])
+    standing = landmarks.cleared(modern.buildings(rows, data_dir, geography, shore, low), [*taken, *squares])
     old = landmarks.cleared(fabric.ancient(geography, first_sea, walls), [*taken, *squares])
     near = shapely.union_all([lots.outlines(geography["later"])[2][1], *(place.area(e["area"]) for e in geography["ancient"])])
     old = landmarks.replaced([*old, *landmarks.cleared(quarters.farms(first_sea, near, fabric.FARMS), taken)], standing)

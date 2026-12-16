@@ -1,6 +1,6 @@
 """Today's buildings of Athens and Piraeus with the years they were built, and the houses that stood on their lots before.
 
-Outlines come from OpenStreetMap, and hardly any carries a year. Most are blocks of flats from between 1950 and 1985, the
+Outlines come from OpenStreetMap, with what it lacks from Overture (gaps.py), and hardly any carries a year. Most are blocks of flats from between 1950 and 1985, the
 polykatoikies, in the place of houses with one or two floors. Those are drawn on today's lots, which is an assumption,
 from the year the hand-drawn outlines of the town reach them. Elsewhere satellites tell when the ground was built on.
 """
@@ -26,9 +26,11 @@ from atlas.importers.osm import Feature
 LOT = 330
 # The share of lots that were still yards and gardens when the flats came.
 OPEN = 0.2
+# How far a house can lie from where its place among the outlines is looked up, in metres.
+RAGGED = 95
 # Outside this many metres from the Acropolis, outlines lose the corners that do not show, and sheds are left out:
 # metres away, tolerance, and the smallest area in square metres.
-DETAIL = ((3_800, 0.45, 14), (7_500, 1.2, 45), (99_000, 1.7, 62))
+DETAIL = ((3_800, 0.45, 14), (7_500, 1.5, 50), (99_000, 2.2, 70))
 
 
 def digs(features: list[Feature]) -> list[shapely.Polygon]:
@@ -38,7 +40,7 @@ def digs(features: list[Feature]) -> list[shapely.Polygon]:
 
 
 def outlines(features: list[Feature], taken: set[str], closed: BaseGeometry) -> list[Outline]:
-    """Today's buildings, but for ruins and sheds on `closed` land."""
+    """Today's buildings of OpenStreetMap, but for ruins and sheds on `closed` land."""
     out = []
     shut = prep(closed)
     for row in today.outlines(features, taken):
@@ -97,17 +99,22 @@ def houses_before(shape: shapely.Polygon, start: int, end: int, rng: np.random.G
         yield roofed(Building(shapely.geometry.polygon.orient(piece), kind, float(height), first, end, seed=int(rng.integers(1, 32000))), 0.36)
 
 
-def buildings(rows: list[Outline], data_dir: Path, geography: dict, shores: Shores, seed: int = 1834) -> list[Building]:
-    """Everything that stands today, and what stood on the lots of the 19th and early 20th century before."""
+def buildings(rows: list[Outline], data_dir: Path, geography: dict, shores: Shores, low: BaseGeometry, seed: int = 1834) -> list[Building]:
+    """Everything that stands today, and what stood on the lots of the 19th and early 20th century before.
+
+    Nothing high may be built on `low` land, the old town around the Acropolis.
+    """
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
     later = Growth(geography["later"], np.random.default_rng(seed), before=6)
     plaka, anafiotika, old = (prep(place.area(geography[name])) for name in ("plaka", "anafiotika", "middle"))
+    around = prep(low)
     harbour = shapely.Point(place.spot([37.9430, 23.6480]))
     out: list[Building] = []
     for row, drawn in zip(rows, seen.tolist(), strict=True):
         tags, shape, middle, own = row.tags, row.shape, row.middle, dice(row.name)
-        known, reached = started(tags, own), later.year(middle)
+        # The outlines are drawn with straight lines, and a town ends in scattered houses.
+        known, reached = started(tags, own), later.year(shapely.Point(own.normal(middle.x, RAGGED), own.normal(middle.y, RAGGED)))
         if known and known < 1834 and tags["building"] not in CHURCHES:
             known = None
         if won := shores.land_since(middle):
@@ -140,8 +147,7 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, shores: Shor
             year = max(int(own.triangular(1949, 1965, 1992)), drawn if drawn > 1990 else 0)
         near = max(1 - middle.distance(shapely.Point(0, 600)) / 7000, 0.75 * (1 - middle.distance(harbour) / 3500), 0)
         kind, height = looks(tags, shape.area, year, middle=min(1.0, near * 1.25), rng=own)
-        if kind == "polykatoikia" and (plaka.contains(middle) or anafiotika.contains(middle)):
-            # Nothing high may be built in the old town.
+        if kind == "polykatoikia" and around.contains(middle):
             height = min(height, 3.2 * int(own.integers(2, 4)) + 0.9)
         building = Building(shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         sloped = {"church": 1, "villa": 0.55}.get(kind, 0)

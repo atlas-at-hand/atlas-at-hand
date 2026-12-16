@@ -83,6 +83,9 @@ def test_every_landmark_has_what_the_page_needs(each):
         assert e["rank"] in (1, 2, 3, 4) and e["evidence"] in ("standing", "excavated", "inferred"), e["id"]
         assert "at" in e or "osm" in e, e["id"]
         assert e["text"] and e["wiki"] and e["built"], e["id"]
+        # Without it the page draws nothing of the church and says nothing.
+        for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
+            assert shape["kind"] != "church" or "dome" not in shape or "along" in shape["dome"], e["id"]
     # Those without an outline from OpenStreetMap can be made here. Wrong shapes, looks and phases raise.
     made, land, _ = landmarks.landmarks([e for e in entries if "osm" not in e], [], flat())
     assert len(land) == sum(len(m["phases"]) for m in made)
