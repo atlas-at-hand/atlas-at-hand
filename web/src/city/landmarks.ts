@@ -6,6 +6,10 @@ import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylon
 import { cathedral, lattice } from './gothic';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
+import { greekTemple, erechtheion, propylaia, stoa } from './greek';
+import { octagon, portico, sheds, shrine } from './portico';
+import { ragged } from './ruins';
+import { cavea, stade } from './seats';
 import { circle, dice, oval, rectangle, Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
@@ -63,28 +67,17 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
       return arch(out, { kind: 'arch', width: shape.width, depth: shape.depth, height: shape.height, openings: 3 });
     case 'cathedral': return cathedral(out, shape);
     case 'lattice': return lattice(out, shape);
+    case 'greek': return greekTemple(out, shape, look);
+    case 'erechtheion': return erechtheion(out, look);
+    case 'propylaia': return propylaia(out, look);
+    case 'stoa': return stoa(out, shape, look);
+    case 'cavea': return cavea(out, shape, look);
+    case 'stade': return stade(out, shape, look);
+    case 'portico': return portico(out, shape);
+    case 'octagon': return octagon(out, shape);
+    case 'shrine': return shrine(out, shape);
+    case 'sheds': return sheds(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
-  }
-}
-
-/** Walls that fell, higher in some places than in others, along a line. Both sides show. */
-function ragged(out: Solids, points: readonly (readonly [number, number])[], low: number, high: number, surface: Surface, thick: number, seed: number, closed = true): void {
-  const random = dice(seed);
-  const last = closed ? points.length : points.length - 1;
-  let rest = 0.4 + random() * 0.6;
-  for (let i = 0; i < last; i++) {
-    const [a, b] = [points[i]!, points[(i + 1) % points.length]!];
-    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const parts = Math.max(1, Math.round(length / 7));
-    const [nx, ny] = [((b[1] - a[1]) / length) * thick, (-(b[0] - a[0]) / length) * thick];
-    for (let j = 0; j < parts; j++) {
-      rest = Math.min(1, Math.max(0.12, rest + (random() - 0.5) * 0.7));
-      // Gaps where a door or a whole stretch is gone.
-      if (random() < 0.16) continue;
-      const at = (k: number): [number, number] => [a[0] + ((b[0] - a[0]) * k) / parts, a[1] + ((b[1] - a[1]) * k) / parts];
-      const [p, q] = [at(j), at(j + 1)];
-      out.prism([p, [p[0] + nx, p[1] + ny], [q[0] + nx, q[1] + ny], q], low - 2, low + (high - low) * rest, surface);
-    }
   }
 }
 
@@ -206,7 +199,7 @@ function amphitheatre(out: Solids, { length, width, height, arena, storeys, gap 
 }
 
 /** A sports ground of today: banks of seats around grass, with a roof over the seats if it has one. */
-function stadium(out: Solids, { length, width, height, field, roof }: Of<'stadium'>): void {
+function stadium(out: Solids, { length, width, height, field, roof, arches }: Of<'stadium'>): void {
   const sides = 48;
   const shape = (l: number, w: number) => oval(l, w, sides);
   const [outer, inner, cover] = [shape(length, width), shape(field[0], field[1]), shape(field[0] * 0.5 + length * 0.5, field[1] * 0.5 + width * 0.5)];
@@ -220,6 +213,16 @@ function stadium(out: Solids, { length, width, height, field, roof }: Of<'stadiu
       const white = { ...MARBLE };
       out.quad([...outer[i]!, height + 8], [...outer[j]!, height + 8], [...cover[j]!, height + 11], [...cover[i]!, height + 11], white);
       out.quad([...outer[j]!, height + 8], [...outer[i]!, height + 8], [...cover[i]!, height + 11], [...cover[j]!, height + 11], white);
+    }
+  }
+  // Two bows of steel carry the roof, one over each long side.
+  for (const side of arches ? [-1, 1] : []) {
+    const spot = (i: number): [number, number] => [(i / 20 - 0.5) * length * 1.12, 4 + (arches! - 4) * Math.sin((i / 20) * Math.PI)];
+    for (let i = 0; i < 20; i++) {
+      const [[y0, z0], [y1, z1]] = [spot(i), spot(i + 1)];
+      const [x, r] = [side * width * 0.34, 1.7];
+      out.quad([x - r, y0, z0 + r], [x + r, y0, z0 + r], [x + r, y1, z1 + r], [x - r, y1, z1 + r], MARBLE).quad([x + r, y0, z0 - r], [x - r, y0, z0 - r], [x - r, y1, z1 - r], [x + r, y1, z1 - r], MARBLE);
+      out.quad([x + r, y0, z0 - r], [x + r, y1, z1 - r], [x + r, y1, z1 + r], [x + r, y0, z0 + r], MARBLE).quad([x - r, y1, z1 - r], [x - r, y0, z0 - r], [x - r, y0, z0 + r], [x - r, y1, z1 + r], MARBLE);
     }
   }
 }
@@ -566,12 +569,13 @@ function pyramid(out: Solids, side: number, low: number, high: number, surface: 
   ring.forEach((from, i) => out.triangle([...from, low - 1], [...ring[(i + 1) % 4]!, low - 1], [0, 0, high], surface));
 }
 
-function tower(out: Solids, { side, height, steps: levels }: Of<'tower'>): void {
+function tower(out: Solids, { side, height, steps: levels, stone }: Of<'tower'>): void {
+  const wall = stone ? patterned(S.tuff, MATERIAL.blocks, 0, 0) : null;
   let low = -3;
   for (let i = 0; i < (levels ?? 1); i++) {
     const [wide, high] = [side * (1 - i * 0.22), (height * (i + 1)) / (levels ?? 1)];
-    out.box(0, 0, wide, wide, low, high, patterned(S.brick, MATERIAL.windows, wide / 2.2, 7), S.paving);
-    for (const [x, y] of [...rectangle(0, 0, wide - 1, wide - 1), [0, wide / 2 - 0.5], [0, -wide / 2 + 0.5], [wide / 2 - 0.5, 0], [-wide / 2 + 0.5, 0]] as [number, number][]) out.box(x, y, 1, 1, high, high + 1.3, S.brick);
+    out.box(0, 0, wide, wide, low, high, wall ?? patterned(S.brick, MATERIAL.windows, wide / 2.2, 7), S.paving);
+    for (const [x, y] of [...rectangle(0, 0, wide - 1, wide - 1), [0, wide / 2 - 0.5], [0, -wide / 2 + 0.5], [wide / 2 - 0.5, 0], [-wide / 2 + 0.5, 0]] as [number, number][]) out.box(x, y, 1, 1, high, high + 1.3, wall ?? S.brick);
     low = high;
   }
 }

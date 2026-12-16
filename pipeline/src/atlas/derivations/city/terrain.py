@@ -16,7 +16,7 @@ from rasterio.merge import merge
 from scipy import ndimage
 
 from atlas.derivations import city
-from atlas.derivations.city import ground
+from atlas.derivations.city import ground, place
 from atlas.derivations.city.place import HALF, INNER
 from atlas.fetch import raw_path
 from atlas.importers import copernicus_dem
@@ -30,8 +30,11 @@ SHORE = 1.0
 
 
 def rasters(data_dir: Path, source_id: str) -> Iterator[ground.Raster]:
-    """One raster of all tiles, as a city can lie where four of them meet."""
+    """One raster of the tiles around the city, as it can lie where four of them meet."""
+    lon, lat = place.to_globe([-HALF, HALF], [-HALF, HALF])
+    window = shapely.box(lon[0], lat[0], lon[1], lat[1]).buffer(city.MARGIN)
     tiles = [rasterio.open(raw_path(data_dir, file.sha256)) for file in city.lock(source_id).files]
+    tiles = [tile for tile in tiles if shapely.box(*tile.bounds).intersects(window)]
     data, transform = merge(tiles)
     for tile in tiles:
         tile.close()
