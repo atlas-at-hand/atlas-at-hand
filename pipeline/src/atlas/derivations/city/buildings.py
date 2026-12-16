@@ -29,12 +29,12 @@ TILE = 1625.0
 # What a building looks like. web/src/city/tiles.ts has the same numbers.
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
          "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque", "timbered", "plastered", "haussmann", "slab",
-         "pavilion")
+         "pavilion", "mudbrick", "courtyard", "khedival", "dusty", "redbrick")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
 FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
-TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3}
+TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3, "palm": 4}
 # Coordinates at the edge of a tile may pass it by this much, as a building belongs to the tile of its middle.
 LIMIT = 32_000
 

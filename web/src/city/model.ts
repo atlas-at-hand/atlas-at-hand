@@ -11,6 +11,15 @@ export interface Minaret {
   galleries?: number;
 }
 
+/** A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil. */
+export interface Spire {
+  at: readonly [x: number, y: number];
+  height: number;
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman';
+  /** Metres above the ground where it begins, on a gate. */
+  low?: number;
+}
+
 /** Its top is the lantern's. The heights of the lantern and of the dome itself follow from its width where they are not given. */
 export interface Dome {
   diameter: number;
@@ -71,6 +80,20 @@ export type Shape =
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number }
   | { kind: 'steps'; width: number; depth: number; height: number }
+  /** An Egyptian king's pyramid. `built` is the share of its height that stands while it is built, `granite` the share that is cased in red granite. */
+  | { kind: 'cased'; side: number; height: number; casing?: 'whole' | 'cap' | 'none'; built?: number; granite?: number }
+  | { kind: 'mastabas'; width: number; depth: number; rows: number; columns: number; height: number }
+  | { kind: 'sphinx'; length: number; height: number; sand?: number }
+  | { kind: 'pylon'; width: number; depth: number; height: number; courts: number; masts?: boolean }
+  /** A mosque, school or tomb of Cairo around its court. The front is the side away from Mecca. */
+  | {
+      kind: 'cairene'; width: number; depth: number; height: number; court?: [width: number, depth: number]; plan?: 'arcades' | 'iwans';
+      stripes?: boolean; portal?: number; fountain?: boolean; colour?: 'stone' | 'brick' | 'plaster' | 'white';
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; style?: 'plain' | 'carved' | 'ribbed' | 'green' | 'lead' }[];
+      minarets?: Spire[];
+    }
+  | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
+  | { kind: 'lotus'; diameter: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
@@ -211,6 +234,8 @@ export interface CityIndex {
   /** The lake in Nero's garden, and the park around it: the middle and the half sides of an oval. */
   lake?: { at: [number, number]; size: [number, number]; from: number; to: number };
   park?: CityIndex['lake'];
+  /** The first year and the step of the codes in `cover` for the older houses, where they are not the usual ones. */
+  old_years?: [first: number, step: number];
   /** True where the water is the sea, which lies level, and not a river. */
   sea?: boolean;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */

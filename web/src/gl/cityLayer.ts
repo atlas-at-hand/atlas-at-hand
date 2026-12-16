@@ -44,7 +44,7 @@ const SUN: Vector = (() => {
 const HAZE = [0.80, 0.86, 0.91] as const;
 const PATCH_CELLS = 32;
 /** The years of the ground's cover, as atlas/derivations/city/ground.py writes them: for the ancient city, and for the later one. */
-const yearCodes = (year: number) => [(year + 1010) / 10, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
+const yearCodes = (year: number, [first, step]: readonly [number, number] = [-1010, 10]) => [(year - first) / step, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
 
 const PROGRAMS = {
   ground: [GROUND_VERTEX, GROUND_FRAGMENT],
@@ -556,10 +556,10 @@ export class CityLayer {
     if (squares.length === 0) return;
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
-    gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year));
-    const { ages, paved, green, roofs } = GROUNDS[this.city.id];
+    gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
+    const { ages, paved, green, roofs, dry = 0 } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
-    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, sea: index.sea ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
+    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
     gl.uniform3fv(ground.at('newRoofs'), roofs[1]);

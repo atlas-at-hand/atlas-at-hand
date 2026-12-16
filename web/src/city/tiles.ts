@@ -63,6 +63,12 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 2.5, 3.3, some('#e2d6bd', '#dacdb2', '#e8ddc8', '#d3c6a9', '#ddd2bb', '#e5dbc3'), { flats: ZINC }),
   style(MATERIAL.flats, 3.3, 2.8, some('#e3e0da', '#d8d4cc', '#ebe8e2', '#cfcac0', '#ddd3c4', '#c8c6c3', '#d6c4ae'), { flats: some('#b9b6b0', '#aaa8a4', '#c4c0b8', '#a09f9d') }),
   style(MATERIAL.windows, 3.4, 3, some('#e2d6bf', '#d8c8a8', '#cdb48f', '#e8dfce', '#c2a582', '#dcccb2'), { tiled: 88, roofs: some('#a9674b', '#b5704f', '#9c6049', '#8c6a58', '#7f7d7c', '#b27d5c') }),
+  // mudbrick, courtyard (houses of old Cairo), khedival, dusty (blocks of flats in Cairo), redbrick
+  style(MATERIAL.windows, 4.2, 3.4, some('#a98a64', '#9d7e59', '#b5966e', '#94764f', '#bfa27c'), { flats: some('#b59a70', '#a98d64', '#c0a67e') }),
+  style(MATERIAL.bays, 3.4, 3.7, some('#cdb288', '#c2a67c', '#d8c09a', '#b89a70', '#ccb698', '#d2b890'), { flats: some('#c0a67e', '#b59b74', '#cbb38c', '#ab9069') }),
+  style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
+  style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
+  style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

@@ -27,6 +27,8 @@ export interface Ground {
   paved: readonly [x: number, y: number, from: number, to: number];
   /** How green the grass is in summer. */
   green: number;
+  /** 1 where the country beyond the river's valley is desert. */
+  dry?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
 }
@@ -105,5 +107,25 @@ export const GROUNDS: Record<CityId, Ground> = {
     paved: [0, 0, -2, -1],
     green: 1,
     roofs: [[0.55, 0.43, 0.35], [0.57, 0.57, 0.57]],
+  },
+  cairo: {
+    ages: (year) => {
+      const modern = smooth(1930, 1990, year);
+      return {
+        tilled: between([[-2700, 0.55], [-1500, 0.8], [0, 1]], year),
+        wild: 1 - smooth(-2700, 0, year) * 0.9,
+        modern,
+        marsh: 1 - 0.8 * smooth(-2400, -300, year) - 0.2 * smooth(600, 1300, year),
+        stone: 0,
+        asphalt: smooth(1900, 1955, year),
+        quays: smooth(1865, 1910, year),
+        fresh: smooth(1900, 1980, year),
+        thin: 0,
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    dry: 1,
+    roofs: [[0.66, 0.55, 0.41], [0.58, 0.51, 0.43]],
   },
 };

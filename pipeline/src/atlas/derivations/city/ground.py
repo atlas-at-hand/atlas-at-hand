@@ -152,11 +152,17 @@ def into(water: shapely.Geometry) -> np.ndarray:
     return np.clip(np.rint(depth * 2 + 128), 0, 255)
 
 
-def write_land(path: Path, river: list, green: list, fields: list) -> None:
-    """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields."""
+def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None) -> None:
+    """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields.
+
+    Around a city in the desert, `valley` is the land that the river waters. There blue is half for the valley and full
+    for its fields of today, and nothing for the desert.
+    """
     # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
     red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
+    if valley is not None:
+        soft[1] = (soft[1] + ndimage.gaussian_filter(mask(valley).astype(float), 0.7) * 255) / 2
     _save(path, np.dstack([red, *(np.rint(s) for s in soft)]).astype(np.uint8))
 
 
@@ -167,11 +173,12 @@ def write_shores(path: Path, waters: list) -> None:
     _save(path, np.dstack(layers).astype(np.uint8))
 
 
-def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900) -> None:
+def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900, old_years: tuple[int, int] = OLD_YEARS) -> None:
     """From when the ground around a cell was built on, until when, and from when again: red, green, blue as codes of years.
 
     The first pair is the ancient city's, and the last the one that grew after it and still stands, which is what began
-    in the year `later` or after it. `squares` are paved too, each an area with its years.
+    in the year `later` or after it. `squares` are paved too, each an area with its years. A city that is older than
+    OLD_YEARS reach gives its own, and tells the map so in its index.
     """
     step = 2 * HALF / COVER_CELLS
     grids = {"old": np.full((COVER_CELLS, COVER_CELLS), np.inf), "end": np.full((COVER_CELLS, COVER_CELLS), -np.inf),
@@ -216,7 +223,7 @@ def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 
             end[inside] = np.maximum(end[inside], finish)
         else:
             new[inside] = np.minimum(new[inside], start)
-    codes = [np.where(np.isfinite(g), year_code(np.where(np.isfinite(g), g, 0), scale), 0) for g, scale in ((old, OLD_YEARS), (end, OLD_YEARS), (new, NEW_YEARS))]
+    codes = [np.where(np.isfinite(g), year_code(np.where(np.isfinite(g), g, 0), scale), 0) for g, scale in ((old, old_years), (end, old_years), (new, NEW_YEARS))]
     _save(path, np.dstack(codes).astype(np.uint8))
 
 

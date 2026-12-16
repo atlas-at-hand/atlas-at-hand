@@ -15,12 +15,13 @@ WIKI = "https://en.wikipedia.org/wiki/"
 # The kinds that web/src/city/model.ts knows.
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
-         "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice"}
+         "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice",
+         "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
-LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin"}
+LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin", "cased"}
 # Streets and squares around them, in metres.
-AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6}
+AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6}
 # These take hardly any land from the houses around them.
 SLIGHT = {"column", "obelisk", "statue"}
 
@@ -54,9 +55,11 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower", "lattice"):
+    if kind in ("pyramid", "tower", "lattice", "cased"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
-    if kind in ("spire", "forum"):
+    if kind == "sphinx":
+        return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
+    if kind in ("spire", "forum", "lotus"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "fort":
         return shapely.union_all([shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]]), *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
@@ -92,6 +95,7 @@ def top(shape: dict) -> float:
         highs.append(shape["tower"]["height"])
     if isinstance(shape.get("domes"), list):
         highs += [d["top"] for d in shape["domes"]]
+    highs += [m["height"] for m in shape.get("minarets", [])] if shape["kind"] in ("cairene", "bab") else []
     if isinstance(shape.get("towers"), list):
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":

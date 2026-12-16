@@ -106,7 +106,7 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
     """Write the index and tell the catalogue of the city. The first record is the city's own."""
     city = place.here()
     index = {
-        "id": city.id, "name": title, "lat": city.lat, "lon": city.lon, "half": place.HALF, "inner": place.INNER, "first_year": -999,
+        "id": city.id, "name": title, "lat": city.lat, "lon": city.lon, "half": place.HALF, "inner": place.INNER, "first_year": city.first,
         "ground": f"{city.id}/ground.webp", "inner_ground": f"{city.id}/inner.webp", "cover": f"{city.id}/cover.webp", "land": f"{city.id}/land.webp",
         "step": ground.STEP, "low": ground.LOW, "tile": TILE,
         **parts, "tiles": [{**t, "path": f"{city.id}/tiles/{t['path']}"} for t in parts["tiles"]],

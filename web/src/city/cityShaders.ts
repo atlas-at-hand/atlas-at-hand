@@ -144,6 +144,8 @@ uniform float quays;
 uniform float fresh;
 uniform float thin;
 uniform float green;
+// 1 where only the land that the river waters is green, and desert lies around it.
+uniform float dry;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -200,12 +202,24 @@ void main() {
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
   float flat_ = smoothstep(0.93, 0.99, normal.z);
-  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0)), ground.b, modern));
+  // In the desert the picture says where the valley is, and where its fields are today.
+  float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
+  float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
+  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry), fieldsNow, modern));
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
   float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
+  if (dry > 0.0) {
+    // Reeds and pools in the low parts of the valley, sand and gravel beside it, and bare rock on the slopes.
+    soil = mix(soil, mix(vec3(0.30, 0.38, 0.19), vec3(0.24, 0.33, 0.27), smoothstep(0.45, 0.6, clouds(at.xy / 40.0))), marsh * smoothstep(0.52, 0.62, clouds(at.xy / 520.0 + 9.0)));
+    vec3 sand = mix(vec3(0.75, 0.65, 0.48), vec3(0.67, 0.57, 0.42), smoothstep(0.3, 0.7, clouds(at.xy / 420.0)));
+    sand *= 0.92 + 0.10 * tufts + 0.06 * blades;
+    vec3 rock = mix(vec3(0.72, 0.64, 0.50), vec3(0.60, 0.52, 0.40), smoothstep(0.35, 0.65, noise(vec2(at.z / 4.0, length(at.xy) / 300.0))));
+    sand = mix(sand, rock, smoothstep(0.985, 0.93, normal.z));
+    soil = mix(sand, soil, max(valley, wooded * modern));
+  }
   // The low ground by the river was marsh until it was drained.
-  float low = marsh * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
+  float low = marsh * (1.0 - dry) * (1.0 - smoothstep(13.0, 19.0, at.z)) * (1.0 - smoothstep(2500.0, 4000.0, length(at.xy)));
   vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
   soil = mix(soil, wet, low * 0.9);
 
@@ -220,7 +234,7 @@ void main() {
   vec3 paved = mix(earth, stone, stoned);
   paved = mix(paved, asphalt, asphalted * smoothstep(keeps.z, keeps.w, length(at.xy - keeps.xy)));
   // Gardens inside the blocks of today.
-  paved = mix(paved, grass * 0.9, modern * 0.75 * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
+  paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
   vec3 tiles = mix(oldRoofs, newRoofs, fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
@@ -539,6 +553,59 @@ void main() {
     // Seen from far away the bars are thinner than a pixel, and it is drawn whole.
     if (bar > 0.085 && pixel < unit.x * 0.3) discard;
     surface *= 0.9 + 0.14 * noise(at.xy / 3.0 + at.z / 4.0);
+  } else if (made.x == ${MATERIAL.bays}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count), id = floor(count);
+    float sharp = 1.0 - smoothstep(0.15, 0.55, pixel / unit.x);
+    float soft = clamp(pixel / unit.x, 0.02, 0.4);
+    float up = step(1.0, count.y);
+    // Screens of turned wood in some bays of the upper floors, and small windows high in the others.
+    bool screen = hash(id + seed) < 0.5;
+    vec2 half_ = screen ? vec2(0.34, 0.33) : vec2(0.13, 0.15);
+    float box = smoothstep(half_.x + soft, half_.x - soft, abs(cell.x - 0.5)) * smoothstep(half_.y + soft, half_.y - soft, abs(cell.y - 0.55)) * up;
+    float grid = mix(0.5, step(0.5, fract(pattern.x / 0.16)) * 0.5 + step(0.5, fract(pattern.y / 0.16)) * 0.5, 1.0 - smoothstep(0.03, 0.09, pixel));
+    float door = opening(cell, 0.42, 0.62, true, soft) * step(0.0, count.y) * (1.0 - up) * step(hash(id + seed + 3.0), 0.4);
+    surface *= 0.9 + 0.16 * noise(at.xy / 5.0 + at.z / 4.0);
+    // The ground floor is of stone, paler than the plaster over it.
+    surface = mix(surface, surface * vec3(1.06, 1.05, 1.02), 1.0 - up);
+    if (screen) surface = mix(surface, vec3(0.36, 0.25, 0.16) * (0.8 + 0.4 * grid), mix(0.45 * up, box, sharp));
+    dark = mix(0.05, max(screen ? 0.0 : box, door), sharp) * 0.6;
+  } else if (made.x == ${MATERIAL.striped}) {
+    float near = 1.0 - smoothstep(0.2, 0.8, pixel);
+    float course = step(0.5, fract(pattern.y / 1.5));
+    surface = mix(surface, vec3(0.70, 0.46, 0.35), mix(0.5, course, near) * 0.62);
+    surface *= 0.92 + 0.12 * noise(at.xy / 2.4 + at.z);
+    vec2 cell = fract(pattern / unit);
+    dark = mix(0.1, opening(cell - vec2(0.0, 0.3), 0.26, 0.36, true, clamp(pixel / unit.x, 0.02, 0.4)) * step(0.3, cell.y) * step(0.0, pattern.y), 1.0 - smoothstep(0.15, 0.5, pixel / unit.x)) * 0.66;
+  } else if (made.x == ${MATERIAL.infill}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count), id = floor(count);
+    float sharp = 1.0 - smoothstep(0.12, 0.45, pixel / min(unit.x, unit.y));
+    float soft = clamp(pixel / unit.x, 0.02, 0.3);
+    float frame = max(smoothstep(0.055 + soft, 0.055, min(cell.x, 1.0 - cell.x)), smoothstep(0.08 + soft, 0.08, min(cell.y, 1.0 - cell.y))) * step(0.0, count.y);
+    surface *= 0.86 + 0.24 * mix(0.5, noise(vec2(pattern.x / 0.5, pattern.y / 0.22)), 1.0 - smoothstep(0.1, 0.5, pixel));
+    surface = mix(surface, vec3(0.62, 0.59, 0.54), mix(0.22, frame, sharp) * 0.85);
+    float window = smoothstep(0.17 + soft, 0.17 - soft, abs(cell.x - 0.5)) * smoothstep(0.2 + soft, 0.2 - soft, abs(cell.y - 0.54)) * step(hash(id + seed), 0.62) * step(0.0, count.y);
+    dark = mix(0.09, window, sharp) * 0.66;
+  } else if (made.x == ${MATERIAL.carved}) {
+    float zig = abs(fract(pattern.x / unit.x) - 0.5) * unit.x;
+    float line = abs(fract((pattern.y + zig * 1.4) / unit.x) - 0.5) * 2.0;
+    float near = 1.0 - smoothstep(0.15, 0.6, pixel);
+    surface *= (0.90 + 0.14 * noise(at.xy / 2.7 + at.z / 2.1)) * (1.0 - 0.28 * mix(0.35, smoothstep(0.62, 0.8, line), near));
+  } else if (made.x == ${MATERIAL.recessed}) {
+    vec2 count = pattern / unit;
+    vec2 cell = fract(count);
+    float soft = clamp(pixel / unit.x, 0.02, 0.4);
+    float sharp = 1.0 - smoothstep(0.15, 0.5, pixel / unit.x);
+    float row = floor(pattern.y / 0.75);
+    vec2 block = vec2(fract(pattern.x / 1.6 + row * 0.5), fract(pattern.y / 0.75));
+    float joint = max(step(block.x, 0.04), step(block.y, 0.08)) * (1.0 - smoothstep(0.08, 0.3, pixel));
+    surface *= (0.9 + 0.16 * noise(at.xy / 2.0 + at.z * 1.3)) * (1.0 - 0.2 * joint);
+    float niche = smoothstep(0.27 + soft, 0.27, abs(cell.x - 0.5)) * step(0.12, cell.y) * step(cell.y, 0.93) * step(0.0, count.y) * step(count.y, 1.0);
+    surface *= 1.0 - 0.13 * niche * sharp;
+    float lower = smoothstep(0.15 + soft, 0.15, abs(cell.x - 0.5)) * step(0.18, cell.y) * step(cell.y, 0.42);
+    float upper = opening(cell - vec2(0.0, 0.58), 0.22, 0.18, true, soft) * step(0.58, cell.y);
+    dark = mix(0.07, max(lower, upper) * step(0.0, count.y) * step(count.y, 1.0), sharp) * 0.62;
   } else if (made.x == ${MATERIAL.seats}) {
     float row = smoothstep(0.25, 0.45, abs(fract(at.z / 0.9) - 0.5));
     surface *= 0.82 + 0.22 * mix(0.5, row, 1.0 - smoothstep(0.3, 1.2, pixel)) + 0.10 * (noise(at.xy / 4.0) - 0.5) - 0.10 * smoothstep(0.72, 0.78, fract(at.z / 11.0));
@@ -573,7 +640,7 @@ void main() {
   vec2 middle = tile + spot.xy * 0.1;
   bool crown = corner.w > 0.5;
   // Width and height of the crown, and where its middle is, per metre of the tree.
-  vec3 shape = kind == 1 ? vec3(0.42, 0.14, 0.84) : kind == 2 ? vec3(0.10, 0.46, 0.52) : kind == 3 ? vec3(0.45, 0.36, 0.5) : vec3(0.34, 0.34, 0.64);
+  vec3 shape = kind == 4 ? vec3(0.23, 0.12, 0.88) : kind == 1 ? vec3(0.42, 0.14, 0.84) : kind == 2 ? vec3(0.10, 0.46, 0.52) : kind == 3 ? vec3(0.45, 0.36, 0.5) : vec3(0.34, 0.34, 0.64);
   vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * 0.025, (corner.z * 0.5 + 0.5) * shape.z);
   float turn = fract(spot.x * 0.137 + spot.y * 0.071) * 6.283;
   off.xy = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off.xy;
@@ -582,7 +649,7 @@ void main() {
   gl_Position = clip(from);
   facing = crown ? normalize(vec3(off.xy / shape.x, corner.z / shape.y * 0.35 + 0.25)) : vec3(0.0, 0.0, 1.0);
   float tone = fract(spot.x * 0.31 + spot.y * 0.17);
-  vec3 leaf = kind == 1 ? vec3(0.27, 0.37, 0.18) : kind == 2 ? vec3(0.18, 0.27, 0.15) : kind == 3 ? vec3(0.45, 0.50, 0.36) : vec3(0.29, 0.38, 0.17);
+  vec3 leaf = kind == 4 ? vec3(0.34, 0.42, 0.20) : kind == 1 ? vec3(0.27, 0.37, 0.18) : kind == 2 ? vec3(0.18, 0.27, 0.15) : kind == 3 ? vec3(0.45, 0.50, 0.36) : vec3(0.29, 0.38, 0.17);
   tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : vec3(0.36, 0.28, 0.21);
 }`;
 
