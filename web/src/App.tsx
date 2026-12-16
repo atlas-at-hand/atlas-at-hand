@@ -1,5 +1,5 @@
-import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { formatYear, parseYear } from './chronology';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { formatYear } from './chronology';
 import {
   type ActiveLayer,
   activeLayers,
@@ -28,7 +28,6 @@ import {
   type MapState,
   MAX_YEAR,
   MEASURING,
-  MIN_YEAR,
   type Story,
   type Variant,
   VARIANTS,
@@ -39,6 +38,7 @@ import {
 import { type FoundPlace, placesOf } from './search/places';
 import { type FoundState, type StateTime, yearFor } from './search/search';
 import { openedWithoutPlace, store, useMapState } from './state/store';
+import { DateControl } from './views/DateControl';
 import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
@@ -271,8 +271,8 @@ export function App() {
           onOpen={openStory}
           onPlace={(place) => store.setCamera({ ...place, height: SEARCH_HEIGHT })}
         />
-        <DateControl id="date" label={t('date')} year={state.year} onChange={store.setYear} />
-        <CompareControl compareYear={state.compareYear} />
+        <DateControl id="date" label={t('date')} year={state.year} wars={wars} onChange={store.setYear} />
+        <CompareControl compareYear={state.compareYear} wars={wars} />
         {!story && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
           <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
@@ -417,7 +417,7 @@ function VariantPicker({ catalogue, layer, chosen }: { catalogue: Catalogue | nu
   );
 }
 
-function CompareControl({ compareYear }: { compareYear: number | null }) {
+function CompareControl({ compareYear, wars }: { compareYear: number | null; wars: WarEntry[] | null }) {
   return (
     <div className="compare-control">
       <label className="check">
@@ -429,7 +429,7 @@ function CompareControl({ compareYear }: { compareYear: number | null }) {
         {t('compare')}
       </label>
       {compareYear !== null && (
-        <DateControl id="compare-date" label={t('compareDate')} year={compareYear} onChange={store.setCompareYear} />
+        <DateControl id="compare-date" label={t('compareDate')} year={compareYear} wars={wars} onChange={store.setCompareYear} />
       )}
     </div>
   );
@@ -462,60 +462,5 @@ function LayerStatus({ entry, compared }: { entry: ActiveLayer | undefined; comp
       </ul>
       {!entry.product.publishable && <p className="notice">{t('internalOnly')}</p>}
     </div>
-  );
-}
-
-function DateControl({
-  id,
-  label,
-  year,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  year: number;
-  onChange: (year: number) => void;
-}) {
-  const formatted = formatYear(year, locale, eraLabels);
-  const [draft, setDraft] = useState(formatted);
-  const [invalid, setInvalid] = useState(false);
-  useEffect(() => {
-    setDraft(formatted);
-    setInvalid(false);
-  }, [formatted]);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    try {
-      onChange(parseYear(draft));
-    } catch {
-      setInvalid(true);
-    }
-  };
-  return (
-    <form onSubmit={submit}>
-      <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        value={draft}
-        aria-invalid={invalid}
-        aria-describedby={invalid ? `${id}-error` : undefined}
-        onChange={(event) => setDraft(event.target.value)}
-      />
-      <input
-        type="range"
-        aria-label={label}
-        min={MIN_YEAR}
-        max={MAX_YEAR}
-        step={1}
-        value={year}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-      {invalid && (
-        <p id={`${id}-error`} className="error">
-          {t('dateInvalid')}
-        </p>
-      )}
-    </form>
   );
 }

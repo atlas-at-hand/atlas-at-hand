@@ -59,7 +59,7 @@ async function colourAt(page: Page, x: number, y: number): Promise<number[]> {
 /** Make the browser drop the map's graphics context and give it back. */
 async function loseContext(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    const canvas = document.querySelector('canvas')!;
+    const canvas = document.querySelector<HTMLCanvasElement>('.gl-view canvas')!;
     const lost = canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!;
     const gone = new Promise((resolve) => canvas.addEventListener('webglcontextlost', resolve, { once: true }));
     lost.loseContext();

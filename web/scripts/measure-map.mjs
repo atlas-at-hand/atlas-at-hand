@@ -4,7 +4,7 @@
 //   node scripts/measure-map.mjs [release] [CPU slowdown] [pixel ratio] [year]
 //
 // From 3000 BCE on (astronomical year -2999) it shows states, peoples, borders and inland water
-// too, and measures frames while the date slider runs through four centuries and while
+// too, and measures frames while the date slider runs through several centuries and while
 // six steps of the Second World War are followed.
 
 import { chromium } from '@playwright/test';
@@ -34,7 +34,7 @@ const layers = 'biome,ice,sea_ice,inland_water,states,peoples,names';
 await page.goto(`${base}/?r=${release}&t=${year}&layers=${layers}`);
 await idle();
 await page.waitForTimeout(300);
-const result = { canvas: await page.evaluate(() => { const c = document.querySelector('canvas'); return [c.width, c.height]; }), firstLoadMB: bytes / 1e6 };
+const result = { canvas: await page.evaluate(() => { const c = document.querySelector('.gl-view canvas'); return [c.width, c.height]; }), firstLoadMB: bytes / 1e6 };
 result.longTasksLoading = await page.evaluate(() => window.longTasks.splice(0));
 
 const turn = (from, to, seconds) => page.evaluate(([from, to, seconds]) => new Promise((resolve) => {
@@ -62,9 +62,11 @@ result.panningClose = await turn({ lat: 59, lon: 18, height: 4e5 }, { lat: 55, l
 await idle();
 
 if (Number(year) >= -2999) {
-  result.slidingDate = await page.evaluate((from) => new Promise((resolve) => {
+  // A tenth of the slider back: some 750 years from 1700.
+  result.slidingDate = await page.evaluate(() => new Promise((resolve) => {
     const slider = document.querySelector('input[type=range]');
     const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    const from = Number(slider.value);
     const frames = [];
     let [start, last] = [0, 0];
     const step = (now) => {
@@ -72,7 +74,7 @@ if (Number(year) >= -2999) {
       start ||= now;
       last = now;
       const part = Math.min(1, (now - start) / 4000);
-      set.call(slider, String(Math.round(from - 400 * part)));
+      set.call(slider, String(from - 0.1 * part));
       slider.dispatchEvent(new Event('input', { bubbles: true }));
       if (part < 1) return requestAnimationFrame(step);
       frames.sort((a, b) => a - b);
@@ -82,7 +84,7 @@ if (Number(year) >= -2999) {
       });
     };
     requestAnimationFrame(step);
-  }), Number(year));
+  }));
 }
 
 if (Number(year) >= -2999) {
