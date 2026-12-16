@@ -8,6 +8,8 @@ import type { AreaStyle, MarkerKind } from './wars/looks';
 
 const en = {
   appTitle: 'Atlas at hand',
+  toDarkTheme: 'Switch to dark mode',
+  toLightTheme: 'Switch to light mode',
   search: 'Search',
   searchPlaceholder: 'State, place, commander or war',
   searchInvalid: 'Nothing found. Search for a country, a state of the past, a place, a commander or a war, or enter coordinates such as 59.33N 18.07E.',

@@ -6,6 +6,7 @@ import { formatYear, parseYear } from '../chronology';
 import { dialSteps, isMultiple, notchOf, positionOf, SLIDER_YEARS, turned, yearAtPosition, yearOfNotch } from '../dial/years';
 import { eraLabels, locale, t } from '../i18n';
 import { MAX_YEAR, MIN_YEAR } from '../state/mapState';
+import { useTheme } from '../state/theme';
 import type { WarEntry } from '../wars/wars';
 
 const formatted = (year: number) => formatYear(year, locale, eraLabels);
@@ -56,14 +57,17 @@ function YearWheel({ id, label, year, wars, onChange }: DateProps) {
     const size = new ResizeObserver(() => wheel.resize());
     size.observe(canvas.current!.parentElement!);
     const redraw = () => wheel.draw();
-    const themes = ['(prefers-color-scheme: dark)', '(forced-colors: active)'].map((query) => matchMedia(query));
-    for (const theme of themes) theme.addEventListener('change', redraw);
+    const contrast = matchMedia('(forced-colors: active)');
+    contrast.addEventListener('change', redraw);
     return () => {
       wheel.stop();
       size.disconnect();
-      for (const theme of themes) theme.removeEventListener('change', redraw);
+      contrast.removeEventListener('change', redraw);
     };
   }, []);
+
+  const theme = useTheme();
+  useEffect(() => dial.current!.draw(), [theme]);
 
   const placed = useRef(false);
   useEffect(() => {
