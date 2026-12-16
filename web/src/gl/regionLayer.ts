@@ -58,7 +58,7 @@ type Name = keyof typeof PROGRAMS;
 const WIDTHS: Record<LineGroup, number> = { majorRivers: 1.1, water: 0.8, borders: 1.1, coasts: 1.1 };
 const OPACITY: Record<LineGroup, number> = { majorRivers: 0.95, water: 0.8, borders: 0.75, coasts: 0.75 };
 /** States over the landscape: how strong their colours are, and borders that show on dark ground. */
-const VEIL = { strength: 0.22, marks: 0.6, border: '#fff3d1' };
+const VEIL = { strength: 0.45, marks: 1, border: '#fff3d1' };
 /** Dark colours need more strength to show on ground that is dark itself. */
 const DARK_VEIL = { ...VEIL, strength: 0.6, marks: 1.2 };
 const DASH = { width: 1.9, length: 6, gap: 3 };
@@ -196,7 +196,6 @@ export class RegionLayer {
       terrain?.(areaOverlay);
       gl.uniform1i(areaOverlay.at('shaded'), terrain ? 1 : 0);
       gl.uniform1i(areaOverlay.at('natural'), terrain && this.scene!.natural ? 1 : 0);
-      gl.uniform1i(areaOverlay.at('bareIce'), this.scene!.dark ? 1 : 0);
     });
     if (this.fading < 1 || this.marks.busy || this.ground.busy) this.changed();
   }

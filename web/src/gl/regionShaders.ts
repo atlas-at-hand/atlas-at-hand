@@ -61,10 +61,8 @@ void main() {
 export const AREA_OVERLAY_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}${SATELLITE}
 uniform sampler2D drawn;
 uniform bool shaded;
-// Over the landscape, states end at its own coast.
+// Over the landscape, states end at its own coast and leave its ice bare, which would look like land in their colours.
 uniform bool natural;
-// Dark colours would make the landscape's ice look like land.
-uniform bool bareIce;
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
@@ -72,7 +70,7 @@ void main() {
   if (natural) {
     area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)));
     float ice = textureGrad(shares, p.uv, p.dx, p.dy).r;
-    if (bareIce) area *= 1.0 - clamp((ice - 0.5) / max(fwidth(ice), 1e-3) + 0.5, 0.0, 1.0);
+    area *= 1.0 - clamp((ice - 0.5) / max(fwidth(ice), 1e-3) + 0.5, 0.0, 1.0);
   }
   if (area.a * p.cover == 0.0) discard;
   colour = vec4(area.rgb * (shaded ? shade(p) : 1.0), area.a) * p.cover;
