@@ -104,6 +104,49 @@ test('date entry, coordinate search and view modes update the link', async ({ pa
   expect(errors).toEqual([]);
 });
 
+test('the dial turns through single years and the slider through all of them', async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto('/?t=1648');
+  const date = page.getByLabel('Date', { exact: true }).first();
+  const dial = page.getByRole('slider', { name: 'Date dial' });
+  await expect(dial).toHaveAttribute('aria-valuetext', '1648 CE');
+
+  await dial.press('ArrowRight');
+  await expect(date).toHaveValue('1649 CE');
+  await dial.press('PageDown');
+  await expect(date).toHaveValue('1639 CE');
+
+  // Dragged to the left, later years come up. Held still before it is let go, it does not run on.
+  await dial.scrollIntoViewIfNeeded();
+  // The dial is still turning from the last key, and a drag would start from where it has got to.
+  await page.waitForTimeout(300);
+  const { x, y, width } = (await dial.boundingBox())!;
+  const perYear = ((width / 2 - 4) / Math.sin((40 * Math.PI) / 180) - 26) * ((80 * Math.PI) / 180) / 100;
+  const [middle, rim] = [x + width / 2, y + 35];
+  await page.mouse.move(middle, rim);
+  await page.mouse.down();
+  await page.mouse.move(middle - 10.2 * perYear, rim, { steps: 4 });
+  await expect(date).toHaveValue('1649 CE');
+  await page.waitForTimeout(100);
+  await page.mouse.up();
+  await expect.poll(() => params(page).get('t')).toBe('1649');
+
+  // The dial follows a year that was typed in, and goes by tens before 3000 BCE.
+  await date.fill('12000 BCE');
+  await date.press('Enter');
+  await expect(dial).toHaveAttribute('aria-valuetext', '12,000 BCE');
+  await dial.press('ArrowLeft');
+  await expect(date).toHaveValue('12,010 BCE');
+
+  const slider = page.getByRole('slider', { name: 'Date', exact: true });
+  await slider.press('ArrowRight');
+  await expect(date).toHaveValue('12,000 BCE');
+  await slider.press('Home');
+  await expect(date).toHaveValue('20,000 BCE');
+  await expect(dial).toHaveAttribute('aria-valuetext', '20,000 BCE');
+  expect(errors).toEqual([]);
+});
+
 test('layers show the nearest snapshot with its own date', async ({ page }) => {
   const errors = watchForErrors(page);
   const grids: string[] = [];

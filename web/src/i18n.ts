@@ -32,6 +32,7 @@ const en = {
   'found.wars': 'Wars',
   'found.steps': 'Steps of wars',
   date: 'Date',
+  dial: '{label} dial',
   dateInvalid: 'Enter a year with BCE or CE, such as 12000 BCE.',
   layers: 'Layers',
   view: 'View',

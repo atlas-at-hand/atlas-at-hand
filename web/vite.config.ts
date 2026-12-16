@@ -69,6 +69,8 @@ function atlasData(): Plugin {
 
 export default defineConfig({
   plugins: [react(), atlasData()],
+  // The date's dial is World at War's own.
+  server: { fs: { allow: ['.', '../world-at-war/site'] } },
   test: {
     include: ['src/**/*.test.ts'],
   },
