@@ -46,6 +46,13 @@ def test_rerun_skips_stored_files(tmp_path, remote):
     assert lock.get("a.nc").sha256 == hashlib.sha256(b"alpha").hexdigest()
 
 
+def test_a_source_can_write_its_own_file(tmp_path):
+    part = Download("part.parquet", "s3://bucket/world?bbox=1,2,3,4", None, lambda target: target.write_bytes(b"a part of the world"))
+    lock = run(tmp_path, [part])
+    assert lock.get("part.parquet").url == "s3://bucket/world?bbox=1,2,3,4"
+    assert raw_path(tmp_path / "data", lock.get("part.parquet").sha256).read_bytes() == b"a part of the world"
+
+
 def test_retries_transient_errors(tmp_path, remote, monkeypatch):
     import urllib.error
 
