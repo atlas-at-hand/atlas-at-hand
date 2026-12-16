@@ -56,7 +56,7 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "tombs":
         # A tomb in its walled yard, with rooms for the family's visits.
         shape = courtyard(shape, 4.5) if throw < 0.7 else shape
-        return Building(shape, "mudbrick" if start < 1300 or throw > 0.5 else "courtyard", rng.uniform(3.2, 5), start, end, seed=seed, paved=False)
+        return Building(shape, "mudbrick" if start < 1300 or throw > 0.5 else "bayed", rng.uniform(3.2, 5), start, end, seed=seed, paved=False)
     if style == "khedival":
         # Villas at first, and blocks of flats in their place from about 1900.
         low = throw < (0.6 if start < 1895 else 0.3)
@@ -66,8 +66,8 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "fustat":
         # Travellers of the 11th century wrote of houses with many floors, and diggers found courts with fountains.
         tall = 1.5 if start < 1150 and throw > 0.75 else 1.0
-        return Building(courtyard(shape, 5) if throw < 0.5 else shape, "mudbrick" if rng.random() < 0.45 else "courtyard", rng.uniform(5, 10) * tall, start, end, seed=seed)
-    return Building(courtyard(shape, 5) if throw < 0.4 else shape, "courtyard" if rng.random() < 0.82 else "mudbrick", rng.uniform(6, 13.5), start, end, seed=seed)
+        return Building(courtyard(shape, 5) if throw < 0.5 else shape, "mudbrick" if rng.random() < 0.45 else "bayed", rng.uniform(5, 10) * tall, start, end, seed=seed)
+    return Building(courtyard(shape, 5) if throw < 0.4 else shape, "bayed" if rng.random() < 0.82 else "mudbrick", rng.uniform(6, 13.5), start, end, seed=seed)
 
 
 def on_land(houses: list[Building], dry: Dry) -> list[Building]:

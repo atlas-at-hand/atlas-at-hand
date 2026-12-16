@@ -116,7 +116,7 @@ def looks(row: today.Outline, year: int, usual: float, *, brick: bool, tomb: boo
     if use in CHURCHES:
         return "church", min(7 + area**0.5 * 0.35, 22)
     if tomb:
-        return "courtyard" if rng.random() < 0.4 else "mudbrick", min(height, rng.uniform(3.4, 7.5))
+        return "bayed" if rng.random() < 0.4 else "mudbrick", min(height, rng.uniform(3.4, 7.5))
     if use in HALLS or (area > 2200 and use in ("yes", "university", "school", "hospital")):
         return "hall", min(height, rng.uniform(7, 14))
     if year < 1950:
@@ -127,7 +127,7 @@ def looks(row: today.Outline, year: int, usual: float, *, brick: bool, tomb: boo
     if tagged and 2 < tagged < 290:
         height = tagged
     if year < 1876:
-        kind, height = "courtyard", min(height, 13)
+        kind, height = "bayed", min(height, 13)
     elif use in HOUSES or (year < 1955 and height < 10):
         kind = "villa" if rng.random() < 0.5 else "khedival"
     elif year < 1945:

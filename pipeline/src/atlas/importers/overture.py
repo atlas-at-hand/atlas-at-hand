@@ -52,6 +52,7 @@ class Area:
 
 AREAS = {
     "overture-cairo-2026": Area(30.0340, 31.2430, "2026-12-16.0"),
+    "overture-athens-2026": Area(37.9715, 23.7260, "2026-12-16.0"),
 }
 
 

@@ -1,0 +1,363 @@
+# The landmarks of Athens, with the recipe each one is drawn from (web/src/city/landmarks.ts, greek.ts, seats.ts and
+# portico.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. What is new here:
+# - a greek temple has its columns by number: `front` and `side`, where the ones at the corners count twice.
+#   `gap` is the part of its long sides that fell, from front to back, and `open` one that had no roof yet.
+# - a cavea's place is the middle of its orchestra, and its front looks to the stage.
+# - the Erechtheion and the Propylaia have drawings of their own, with the sizes in them.
+
+# The Acropolis
+- {id: hekatompedon, name: Hekatompedon, at: [37.97150, 23.72672], turn: 77, rank: 2, evidence: inferred,
+   shape: {kind: greek, width: 21, depth: 46, step: 1, column: 6, front: 6, side: 13, stone: poros, painted: true}, phases: [[570 BCE, 490 BCE, whole]], built: "about 570 to 550 BCE",
+   text: "The temple of a hundred feet. Pieces of its painted limestone gables are in the Acropolis Museum. Where it stood is debated, and here it stands on the place of the Parthenon.", wiki: Hekatompedon}
+- {id: old-athena, name: Old Temple of Athena, at: [37.97187, 23.72662], turn: 84, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 21.3, depth: 43.1, step: 0.9, column: 7.4, front: 6, side: 12, stone: poros, painted: true}, phases: [[525 BCE, 480 BCE, whole], [480 BCE, 421 BCE, ruin, {kind: greek, width: 21.3, depth: 43.1, step: 0.9, column: 7.4, front: 6, side: 12, stone: poros, gap: [0, 1], standing: 0}]],
+   built: "in the late 6th century BCE", text: "It held the old wooden image of Athena. The Persians burned it in 480 BCE, and its columns were built into the north wall of the Acropolis.", wiki: Old_Temple_of_Athena}
+- {id: older-parthenon, name: Older Parthenon, at: [37.97148, 23.72665], turn: 77, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 26, depth: 69, step: 1.6, column: 3, front: 6, side: 16, open: true}, phases: [[488 BCE, 480 BCE, whole]], built: "begun about 490 BCE and never finished",
+   text: "The first temple of marble on the Acropolis. It was still being built when the Persians came.", wiki: Older_Parthenon}
+- {id: parthenon, name: Parthenon, at: [37.97150, 23.72662], turn: 77, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, gap: [0.34, 0.62]},
+   phases: [[447 BCE, 438 BCE, whole, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, open: true}],
+     [438 BCE, 550, whole, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, painted: true}],
+     [550, 1458, castle, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17}],
+     [1458, 1687, castle, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, minaret: 27}],
+     [1687, 1715, ruin, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, gap: [0.25, 0.7]}],
+     [1715, 1843, ruin, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, gap: [0.25, 0.7], inside: [14, 15, 7]}],
+     [1843, 1930, ruin, {kind: greek, width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17, gap: [0.25, 0.7]}], [1930, now, ruin]],
+   built: "447 to 438 BCE, its sculptures until 432 BCE", text: "The temple of Athena the Virgin, built under Pericles. It became a church in late antiquity and a mosque after 1458. In 1687 a Venetian shell blew up the gunpowder stored in it. The old columns of the north side were set up again in the 1920s.", wiki: Parthenon}
+- {id: erechtheion, name: Erechtheion, at: [37.97208, 23.72652], turn: 84, rank: 1, evidence: standing,
+   shape: {kind: erechtheion}, phases: [[409 BCE, 1827, whole], [1827, now, ruin]], built: "between 421 and 406 BCE",
+   text: "The temple that took the place of the burned one, over the holiest spots of the rock. Six statues of women carry the roof of its southern porch. Those in place today are copies.", wiki: Erechtheion}
+- {id: propylaia, name: Propylaia, at: [37.97175, 23.72517], turn: 257, rank: 1, evidence: standing,
+   shape: {kind: propylaia}, phases: [[432 BCE, 1640, whole], [1640, now, ruin]], built: "437 to 432 BCE",
+   text: "The gateway of the Acropolis. The dukes of Athens lived in it. In 1640 lightning struck the gunpowder that was kept inside.", wiki: "Propylaea_(Acropolis_of_Athens)"}
+- {id: nike, name: Temple of Athena Nike, at: [37.97153, 23.72489], turn: 95, rank: 2, evidence: standing,
+   shape: {kind: greek, width: 5.4, depth: 8.2, step: 0.8, column: 4, front: 4, side: 5, order: ionic, around: false}, phases: [[420 BCE, 1686, whole], [1836, now, whole]], built: "about 420 BCE",
+   text: "A small temple for Athena as victory, on a bastion beside the gateway. It was taken down for a gun battery in 1686 and put together again from 1836.", wiki: Temple_of_Athena_Nike}
+- {id: promachos, name: Athena Promachos, at: [37.97170, 23.72573], turn: 257, rank: 2, evidence: inferred,
+   shape: {kind: statue, height: 10.5}, phases: [[456 BCE, 465, whole]], built: "about 456 BCE",
+   text: "A bronze statue of Athena by Pheidias, about 9 metres high. Sailors are said to have seen the tip of its spear from the sea. It was later taken to Constantinople.", wiki: Athena_Promachos}
+- {id: brauroneion, name: Brauroneion, at: [37.97147, 23.72552], turn: 347, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 38, depth: 6.8, height: 5.5, wings: 4}, phases: [[430 BCE, 390, whole]], built: "its stoa about 430 BCE",
+   text: "The sanctuary of Artemis of Brauron, who protected women in childbirth.", wiki: Brauroneion}
+- {id: chalkotheke, name: Chalkotheke, at: [37.97136, 23.72597], turn: 347, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 43, depth: 14, height: 7, style: marble, roof: hip}, phases: [[450 BCE, 390, whole]], built: "in the middle of the 5th century BCE",
+   text: "The store of the bronze things given to Athena.", wiki: Chalkotheke}
+- {id: roma-augustus, name: Temple of Roma and Augustus, at: [37.97163, 23.72731], turn: 77, rank: 3, evidence: excavated,
+   shape: {kind: tholos, diameter: 8.6, height: 7.4, columns: 9}, phases: [[19 BCE, 400, whole]], built: "about 19 BCE",
+   text: "A ring of nine columns in front of the Parthenon, for the goddess of Rome and the emperor.", wiki: Temple_of_Roma_and_Augustus}
+- {id: agrippa, name: Monument of Agrippa, at: [37.97178, 23.72484], turn: 257, rank: 4, evidence: standing,
+   shape: {kind: block, width: 3.3, depth: 3.8, height: 13, style: marble}, phases: [[178 BCE, now, whole]], built: "in the early 2nd century BCE, for a king of Pergamon",
+   text: "A tall base beside the gateway. It carried a chariot of bronze, and from the time of Augustus a statue of Agrippa.", wiki: "Propylaea_(Acropolis_of_Athens)"}
+- {id: beule, name: Beulé Gate, at: [37.97163, 23.72456], turn: 257, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 12, depth: 4, height: 8, tower: 6}, phases: [[280, now, whole]], built: "soon after 267, of older stones",
+   text: "A fortified gate at the foot of the steps, from the years after the Heruli. Ernest Beulé dug it out of a Turkish bastion in 1852.", wiki: Beulé_Gate}
+- {id: frankish-tower, name: Frankish Tower, at: [37.97156, 23.72508], turn: 257, rank: 2, evidence: inferred,
+   shape: {kind: tower, side: 8.2, height: 26, stone: true}, phases: [[1390, 1875, whole]], built: "under the dukes of Athens. The year is not known",
+   text: "The tower of the dukes’ palace in the gateway. Heinrich Schliemann paid to have it pulled down in 1875.", wiki: "Frankish_Tower_(Acropolis_of_Athens)"}
+- {id: old-museum, name: Old Acropolis Museum, osm: w910010375, turn: 347, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4, wall: travertine, roof: flat}, phases: [[1874, now, whole]], built: "1874",
+   text: "A low building behind the Parthenon. Its collection moved to the new museum below the hill in 2007.", wiki: Acropolis_Museum}
+
+# The southern slope
+- {id: theatre-dionysos, name: Theatre of Dionysos, at: [37.97030, 23.72778], turn: 162, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 106, height: 23, orchestra: 22, angle: 190, stage: [46, 7, 8]},
+   phases: [[530 BCE, 330 BCE, early, {kind: cavea, diameter: 76, height: 15, orchestra: 25, angle: 180, stage: [26, 8, 5]}], [330 BCE, 500, whole], [500, 1862, grass], [1862, now, ruin]],
+   built: "from the 6th century BCE, in stone about 330 BCE", text: "The plays of Aeschylus, Sophocles, Euripides and Aristophanes were first shown here, to people on benches of wood. The seats of stone came a century later.", wiki: Theatre_of_Dionysus}
+- {id: temple-dionysos, name: Temple of Dionysos, at: [37.96975, 23.72795], turn: 77, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 10.5, depth: 22, step: 0.8, column: 6, front: 4, side: 8, around: false}, phases: [[340 BCE, 390, whole]], built: "in the 4th century BCE, beside an older one",
+   text: "The god of wine and of the theatre had his sanctuary below the stage.", wiki: Theatre_of_Dionysus}
+- {id: odeon-pericles, name: Odeon of Pericles, at: [37.97045, 23.72868], turn: 162, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 62.4, depth: 68.6, height: 9, style: columns, roof: hip}, phases: [[435 BCE, 86 BCE, whole], [55 BCE, 267, whole]], built: "435 BCE, rebuilt after the fire of 86 BCE",
+   text: "A hall for music on a forest of 90 columns. Its pointed roof was said to copy the tent of King Xerxes.", wiki: Odeon_of_Pericles}
+- {id: asklepieion, name: Asklepieion, at: [37.97093, 23.72690], turn: 175, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 48, depth: 10, height: 9, storeys: 2}, phases: [[300 BCE, 500, whole], [500, now, ruin]], built: "founded in 419 BCE, this stoa about 300 BCE",
+   text: "The sanctuary of the god of healing. The sick slept in its stoa and hoped to see him in a dream.", wiki: Asclepieion_of_Athens}
+- {id: stoa-eumenes, name: Stoa of Eumenes, at: [37.97053, 23.72602], turn: 186, rank: 2, evidence: standing,
+   shape: {kind: stoa, width: 163, depth: 17.6, height: 11, storeys: 2}, phases: [[160 BCE, 267, whole], [267, now, ruin]], built: "about 160 BCE",
+   text: "A gift of King Eumenes II of Pergamon, where the crowd from the theatre could walk in the shade.", wiki: Stoa_of_Eumenes}
+- {id: nikias, name: Monument of Nikias, at: [37.97043, 23.72712], turn: 257, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 11.8, depth: 16.7, step: 0.8, column: 5.5, front: 6, side: 6, around: false}, phases: [[319 BCE, 267, whole]], built: "319 BCE",
+   text: "Like a small temple, for a prize won with a chorus. Its stones were used again in the Beulé Gate.", wiki: Choragic_Monument_of_Nikias}
+- {id: herodes, name: Odeon of Herodes Atticus, at: [37.97070, 23.72448], turn: 187, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 76, height: 21, orchestra: 19, angle: 180, stage: [82, 8, 28], arches: true},
+   phases: [[161, 267, whole, {kind: cavea, diameter: 76, height: 21, orchestra: 19, angle: 180, stage: [82, 8, 28], arches: true, roof: true}], [267, now, ruin]],
+   built: "161", text: "Herodes Atticus, a very rich Athenian, built it in memory of his wife Regilla. It had a roof of cedar. Its marble seats were restored in the 1950s for the Athens Festival.", wiki: Odeon_of_Herodes_Atticus}
+- {id: lysikrates, name: Monument of Lysikrates, at: [37.97108, 23.72994], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: shrine, side: 3, foot: 4, height: 10}, phases: [[334 BCE, now, whole]], built: "335 or 334 BCE",
+   text: "It carried the tripod that Lysikrates won with a chorus. It is the first building known with Corinthian columns on its outside. Later it was part of a monastery of Capuchins.", wiki: Choragic_Monument_of_Lysicrates}
+- {id: acropolis-museum, name: Acropolis Museum, osm: w983921252, turn: 15, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: glass, storey: 7, roof: flat}, phases: [[2009, now, whole]], built: "2009",
+   text: "It stands on pillars over the remains of ancient houses. Its top floor is turned like the Parthenon.", wiki: Acropolis_Museum}
+
+# The hills in the west
+- {id: pnyx, name: Pnyx, at: [37.97151, 23.71932], turn: 209, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 120, height: 4, orchestra: 16, angle: 180}, phases: [[500 BCE, 300, early], [300, now, grass]], built: "about 500 BCE, rebuilt twice in the next two centuries",
+   text: "The citizens met here to debate and to vote. The speakers stood on a block cut from the rock.", wiki: Pnyx}
+- {id: philopappos, name: Philopappos Monument, at: [37.96736, 23.72137], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: block, width: 9.8, depth: 9.3, height: 12, style: marble}, phases: [[116, 1500, whole], [1500, now, whole, {kind: block, width: 7, depth: 2.6, height: 12, style: marble}]], built: "114 to 116",
+   text: "The tomb of a prince of Kommagene who became a citizen of Athens and a consul of Rome. Two thirds of its front are left.", wiki: Philopappos_Monument}
+
+# The Agora
+- {id: hephaisteion, name: Temple of Hephaistos, at: [37.97560, 23.72141], turn: 101, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 13.7, depth: 31.8, step: 1.1, column: 5.7, front: 6, side: 13},
+   phases: [[449 BCE, 430 BCE, whole, {kind: greek, width: 13.7, depth: 31.8, step: 1.1, column: 5.7, front: 6, side: 13, open: true}], [430 BCE, 600, whole, {kind: greek, width: 13.7, depth: 31.8, step: 1.1, column: 5.7, front: 6, side: 13, painted: true}], [600, 1834, castle], [1834, now, castle]],
+   built: "from 449 BCE, finished about 415 BCE", text: "The temple of the god of the forge, above the Agora. It is the best preserved temple of its age, because it was a church of Saint George until 1834.", wiki: Temple_of_Hephaestus}
+- {id: royal-stoa, name: Royal Stoa, at: [37.97612, 23.72235], turn: 112, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 17.7, depth: 7.2, height: 6, stone: poros}, phases: [[500 BCE, 267, whole]], built: "about 500 BCE",
+   text: "The seat of the king archon, who had the care of religion. Socrates came here to hear the charge against him.", wiki: Stoa_Basileios}
+- {id: stoa-zeus, name: Stoa of Zeus, at: [37.97583, 23.72210], turn: 101, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 46.5, depth: 11, height: 8, wings: 6}, phases: [[420 BCE, 267, whole]], built: "about 425 to 410 BCE",
+   text: "A stoa with two wings for Zeus of freedom. Socrates is said to have talked with his friends in it.", wiki: Stoa_of_Zeus_Eleutherios}
+- {id: apollo-patroos, name: Temple of Apollo Patroos, at: [37.97556, 23.72212], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: greek, width: 10, depth: 16.5, step: 0.8, column: 5.6, front: 4, side: 6, order: ionic, around: false}, phases: [[330 BCE, 267, whole]], built: "in the 4th century BCE",
+   text: "Apollo was held to be the forefather of the Athenians.", wiki: Temple_of_Apollo_Patroos}
+- {id: old-bouleuterion, name: Old Bouleuterion, at: [37.97520, 23.72210], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 23, depth: 23, height: 7, style: marble, roof: hip}, phases: [[500 BCE, 140 BCE, whole]], built: "about 500 BCE",
+   text: "The council of five hundred met here, chosen by lot each year. Later the hall held the archives.", wiki: Bouleuterion}
+- {id: metroon, name: Metroon, at: [37.97522, 23.72210], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 39, depth: 28, height: 8, ionic: true}, phases: [[140 BCE, 267, whole]], built: "about 140 BCE",
+   text: "The sanctuary of the Mother of the Gods, with the archives of the city.", wiki: Metroon}
+- {id: new-bouleuterion, name: New Bouleuterion, at: [37.97514, 23.72178], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 22, depth: 17, height: 8, style: marble, roof: hip}, phases: [[410 BCE, 267, whole]], built: "at the end of the 5th century BCE",
+   text: "The later hall of the council of five hundred.", wiki: Bouleuterion}
+- {id: tholos, name: Tholos, at: [37.97487, 23.72194], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: spire, diameter: 18.3, height: 8, cap: cone, tiled: true}, phases: [[465 BCE, 450, whole]], built: "about 465 BCE",
+   text: "A round house where fifty members of the council ate and some slept, so that somebody was always on duty.", wiki: Ancient_Agora_of_Athens}
+- {id: eponymoi, name: Monument of the Eponymous Heroes, at: [37.97507, 23.72239], turn: 96, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 17, depth: 2, height: 3.4, style: marble}, phases: [[330 BCE, 400, whole]], built: "in the 4th century BCE",
+   text: "Statues of the ten heroes whose names the tribes of Athens bore. New laws were put up on its base for all to read.", wiki: Monument_of_the_Eponymous_Heroes}
+- {id: twelve-gods, name: Altar of the Twelve Gods, at: [37.97572, 23.72273], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 9.8, depth: 9.8, height: 1.4, style: marble}, phases: [[522 BCE, 267, whole]], built: "522 or 521 BCE",
+   text: "Distances from Athens were measured from this altar, and people in need found shelter at it.", wiki: Altar_of_the_Twelve_Gods}
+- {id: stoa-poikile, name: Painted Stoa, at: [37.97630, 23.72300], turn: 190, rank: 2, evidence: excavated,
+   shape: {kind: stoa, width: 36, depth: 12.6, height: 8, stone: poros}, phases: [[465 BCE, 500, whole]], built: "in the 460s BCE",
+   text: "Paintings of battles hung in it, among them Marathon. Zeno taught here from about 300 BCE, and his school got the name Stoics from it.", wiki: Stoa_Poikile}
+- {id: south-stoa, name: South Stoa, at: [37.97432, 23.72312], turn: 358, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 80.5, depth: 14.9, height: 8, stone: poros}, phases: [[425 BCE, 150 BCE, whole]], built: "about 425 BCE",
+   text: "A hall with sixteen rooms behind it, where officials are thought to have dined.", wiki: "South_Stoa_I_(Athens)"}
+- {id: middle-stoa, name: Middle Stoa, at: [37.97458, 23.72300], turn: 358, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 147, depth: 17.5, height: 8, stone: poros}, phases: [[160 BCE, 267, whole]], built: "about 180 to 140 BCE",
+   text: "The longest building of the Agora. It cut off a smaller square in the south.", wiki: Middle_Stoa}
+- {id: south-stoa-2, name: South Stoa II, at: [37.97417, 23.72318], turn: 358, rank: 4, evidence: excavated,
+   shape: {kind: stoa, width: 93, depth: 8.5, height: 7, stone: poros}, phases: [[145 BCE, 86 BCE, whole]], built: "in the middle of the 2nd century BCE",
+   text: "It closed the southern square of the Agora, until Sulla’s soldiers wrecked it.", wiki: Ancient_Agora_of_Athens}
+- {id: stoa-attalos, name: Stoa of Attalos, at: [37.97517, 23.72422], turn: 269, rank: 1, evidence: standing,
+   shape: {kind: stoa, width: 115, depth: 20, height: 12.5, storeys: 2}, phases: [[145 BCE, 267, whole], [267, 1953, ruin], [1956, now, whole]], built: "between 159 and 138 BCE, rebuilt in the 1950s",
+   text: "A gift of King Attalos II of Pergamon, who had studied in Athens. It had 42 shops on two floors. American archaeologists built it again, and it holds the museum of the Agora.", wiki: Stoa_of_Attalos}
+- {id: odeon-agrippa, name: Odeon of Agrippa, at: [37.97510, 23.72320], turn: 358, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 44, depth: 52, height: 17, style: columns, roof: hip}, phases: [[15 BCE, 267, whole], [410, 550, whole, {kind: court, width: 60, depth: 70, height: 8, porch: 6, ground: paving}]], built: "about 15 BCE",
+   text: "A roofed concert hall in the middle of the Agora. A large villa took its place in the early 5th century, behind statues of giants from the old front.", wiki: Odeon_of_Agrippa}
+- {id: temple-ares, name: Temple of Ares, at: [37.97553, 23.72275], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 14.3, depth: 33, step: 1.1, column: 5.8, front: 6, side: 13}, phases: [[10 BCE, 400, whole]], built: "about 440 to 425 BCE in the country, moved here under Augustus",
+   text: "A whole temple from Pallene, taken apart stone by stone and built up again in the Agora.", wiki: Temple_of_Ares}
+- {id: pantainos, name: Library of Pantainos, at: [37.97445, 23.72445], turn: 285, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 36, height: 7, porch: 5, ground: marble}, phases: [[100, 267, whole]], built: "about 100",
+   text: "A notice on stone told its readers that no book may leave, and that it was open from the first to the sixth hour.", wiki: Library_of_Pantainos}
+- {id: holy-apostles, name: Holy Apostles, osm: w10974079, turn: 271, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 12, depth: 15, height: 6, dome: 4, top: 11}, phases: [[1000, now, whole]], built: "about 1000",
+   text: "The only building of the medieval quarter on the Agora that was kept when the houses were cleared for the excavation.", wiki: "Church_of_the_Holy_Apostles,_Athens"}
+
+# The Kerameikos, the Academy and the Lyceum
+- {id: dipylon, name: Dipylon, at: [37.97868, 23.71925], turn: 305, rank: 1, evidence: excavated,
+   shape: {kind: gate, width: 22, depth: 36, height: 9, tower: 8}, phases: [[478 BCE, 267, whole]], built: "478 BCE, rebuilt in the late 4th century BCE",
+   text: "The main gate, where the road to the Academy left the city. It was the largest gate of the ancient world.", wiki: Dipylon}
+- {id: sacred-gate, name: Sacred Gate, at: [37.97815, 23.71862], turn: 295, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 10, depth: 20, height: 9, tower: 6}, phases: [[478 BCE, 267, whole]], built: "478 BCE",
+   text: "The Sacred Way to Eleusis began here. The stream Eridanos left the city through the same gate.", wiki: Themistoclean_Wall}
+- {id: pompeion, name: Pompeion, at: [37.97829, 23.71929], turn: 125, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 48, height: 6, porch: 5, ground: grass}, phases: [[400 BCE, 86 BCE, whole], [150, 267, whole, {kind: hall, width: 24, depth: 46, height: 11}]], built: "about 400 BCE",
+   text: "A court where the procession of the Panathenaia got ready. Sulla destroyed it.", wiki: Pompeion}
+- {id: academy-plato, name: Plato’s Academy, at: [37.99240, 23.70780], turn: 190, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 40, depth: 60, height: 6, porch: 5, ground: grass}, phases: [[387 BCE, 86 BCE, whole], [100, 529, whole]], built: "the school about 387 BCE",
+   text: "Plato taught in the grove of olives around this exercise ground. The school lasted, with breaks, until Justinian closed it in 529. Which building was his is not known.", wiki: Platonic_Academy}
+- {id: lyceum, name: Lyceum, at: [37.97408, 23.74350], turn: 190, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 48, depth: 50, height: 6, porch: 5, ground: grass}, phases: [[334 BCE, 86 BCE, whole], [20, 267, whole]], built: "Aristotle’s school in 334 BCE, in an older exercise ground",
+   text: "Aristotle walked up and down here with his students. The remains were found in 1996.", wiki: "Lyceum_(classical)"}
+
+# Roman Athens
+- {id: roman-agora, name: Roman Agora, at: [37.97443, 23.72615], turn: 279, rank: 1, evidence: standing,
+   shape: {kind: court, width: 98, depth: 111, height: 7, porch: 8, ground: marble}, phases: [[10 BCE, 550, whole]], built: "begun with money of Caesar and Augustus, finished about 10 BCE",
+   text: "The new market of the city, a square with columns on all sides.", wiki: Roman_Agora}
+- {id: archegetis, name: Gate of Athena Archegetis, at: [37.97457, 23.72556], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: greek, width: 11.2, depth: 5.5, step: 0.5, column: 7.9, front: 4, side: 4, around: false}, phases: [[10 BCE, now, whole]], built: "about 10 BCE",
+   text: "The western gate of the Roman Agora.", wiki: Roman_Agora}
+- {id: winds, name: Tower of the Winds, at: [37.97420, 23.72703], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: octagon, diameter: 8, height: 12}, phases: [[50 BCE, now, whole]], built: "by about 50 BCE, perhaps earlier",
+   text: "A clock driven by water, with sundials on its walls and a carving of one wind on each side.", wiki: Tower_of_the_Winds}
+- {id: hadrian-library, name: Hadrian’s Library, at: [37.97540, 23.72652], turn: 284, rank: 1, evidence: standing,
+   shape: {kind: court, width: 82, depth: 122, height: 11, porch: 8, ground: grass}, phases: [[132, 267, whole], [267, 407, ruin], [407, 1000, whole], [1000, now, ruin]], built: "132",
+   text: "Halls for books and lectures around a garden with a pool. Three churches stood in the garden later, one after the other.", wiki: "Hadrian's_Library"}
+- {id: olympieion, name: Temple of Olympian Zeus, at: [37.96937, 23.73310], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 41.1, depth: 107.9, step: 2.4, column: 17, front: 8, side: 20, order: corinthian, rows: 2, standing: 16},
+   phases: [[520 BCE, 174 BCE, whole, {kind: block, width: 41, depth: 108, height: 2.2, style: marble}], [174 BCE, 131, whole, {kind: greek, width: 41.1, depth: 107.9, step: 2.4, column: 17, front: 8, side: 20, order: corinthian, rows: 2, open: true}],
+     [131, 450, whole], [450, 1436, ruin, {kind: greek, width: 41.1, depth: 107.9, step: 2.4, column: 17, front: 8, side: 20, order: corinthian, rows: 2, standing: 40}], [1436, 1759, ruin, {kind: greek, width: 41.1, depth: 107.9, step: 2.4, column: 17, front: 8, side: 20, order: corinthian, rows: 2, standing: 21}], [1759, now, ruin]],
+   built: "begun about 520 BCE, finished under Hadrian about 131", text: "The largest temple of Greece took more than 600 years to build. It had 104 columns. Sixteen are left, and one of them has lain on the ground since a storm in 1852.", wiki: "Temple_of_Olympian_Zeus,_Athens"}
+- {id: hadrian-arch, name: Arch of Hadrian, at: [37.97019, 23.73201], turn: 302, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 13.5, depth: 2.3, height: 18, openings: 1}, phases: [[131, now, whole]], built: "131 or 132",
+   text: "One side says that this is Athens, the old city of Theseus. The other says that it is the city of Hadrian.", wiki: "Arch_of_Hadrian_(Athens)"}
+- {id: stadium, name: Panathenaic Stadium, at: [37.96828, 23.74106], turn: 329, rank: 1, evidence: standing,
+   shape: {kind: stade, length: 255, width: 128, height: 20, track: [33, 205]}, phases: [[330 BCE, 144, early], [144, 400, whole], [400, 1895, grass], [1895, now, whole]],
+   built: "about 330 BCE, in marble by 144, rebuilt for 1896", text: "Games in honour of Athena were held here every four years. Herodes Atticus gave it seats of marble. It was dug out in 1869 and held the first modern Olympic Games in 1896.", wiki: Panathenaic_Stadium}
+
+# Piraeus
+- {id: zea-sheds, name: Ship sheds of Zea, at: [37.93900, 23.64800], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: sheds, width: 130, depth: 40, height: 7, count: 20}, phases: [[450 BCE, 404 BCE, whole], [370 BCE, 86 BCE, whole]], built: "in the 5th century BCE, rebuilt in the 4th",
+   text: "The warships were drawn up out of the water under long roofs. In the fourth century BCE the three harbours had 372 sheds. Only some are drawn here.", wiki: Piraeus}
+- {id: zea-sheds-west, name: Ship sheds of Zea, at: [37.93700, 23.64573], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 130, depth: 40, height: 7, count: 20}, phases: [[450 BCE, 404 BCE, whole], [370 BCE, 86 BCE, whole]], built: "in the 5th century BCE, rebuilt in the 4th",
+   text: "The western side of the war harbour.", wiki: Piraeus}
+- {id: zea-sheds-east, name: Ship sheds of Zea, at: [37.93700, 23.65054], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 130, depth: 40, height: 7, count: 20}, phases: [[450 BCE, 404 BCE, whole], [370 BCE, 86 BCE, whole]], built: "in the 5th century BCE, rebuilt in the 4th",
+   text: "The eastern side of the war harbour.", wiki: Piraeus}
+- {id: skeuotheke, name: Arsenal of Philon, at: [37.94045, 23.64620], turn: 34, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 17, depth: 125, height: 10}, phases: [[330 BCE, 86 BCE, whole]], built: "about 330 BCE",
+   text: "The store for the rigging of the fleet, planned by Philon. Sulla burned it.", wiki: Piraeus}
+- {id: theatre-zea, name: Theatre of Zea, at: [37.93720, 23.64467], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: cavea, diameter: 66, height: 8, orchestra: 16, angle: 180, stage: [30, 5, 6]}, phases: [[150 BCE, 267, whole], [267, 1880, grass], [1880, now, ruin]], built: "in the 2nd century BCE",
+   text: "A small copy of the Theatre of Dionysos. It lies beside the Archaeological Museum of Piraeus.", wiki: Piraeus}
+
+# Churches of the Middle Ages
+- {id: kapnikarea, name: Kapnikarea, osm: w771404754, turn: 279, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 14, depth: 16, height: 6.5, dome: 4.2, top: 12, domes: 2}, phases: [[1050, now, whole]], built: "in the 11th century, perhaps about 1050",
+   text: "It was to be pulled down for the new streets of 1834. King Ludwig of Bavaria, the father of King Otto, had it saved.", wiki: Church_of_Panagia_Kapnikarea}
+- {id: little-metropolis, name: Little Metropolis, osm: w713424516, turn: 271, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 7.5, depth: 12, height: 6, dome: 3, top: 11}, phases: [[1460, now, whole]], built: "long dated to about 1200, now often to after 1436",
+   text: "A tiny church built almost wholly of older stones, with 90 carved pieces in its walls.", wiki: Little_Metropolis}
+- {id: lykodemou, name: Church of the Holy Trinity, osm: w769278591, turn: 316, rank: 3, evidence: standing, earlier: [Soteira Lykodemou, 1855],
+   shape: {kind: crossed, width: 14, depth: 19, height: 10, dome: 10, top: 18}, phases: [[1031, now, whole]], built: "before 1044, perhaps before 1031, and largely rebuilt from 1850 to 1855",
+   text: "The church of a convent. It was a ruin when the emperor of Russia took it over in 1847 for the Russians of Athens, and it is their church today.", wiki: "Church_of_the_Holy_Trinity,_Athens"}
+- {id: rangavas, name: Saint Nicholas Rangavas, osm: w816523005, turn: 318, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 13, depth: 17, height: 6, dome: 3.6, top: 12}, phases: [[1040, now, whole]], built: "in the 11th century",
+   text: "A church of the old town on the slope of the Acropolis.", wiki: Plaka}
+- {id: daphni, name: Daphni Monastery, osm: w208889169, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 15, depth: 18, height: 9, dome: 8.2, top: 18}, phases: [[1080, now, whole]], built: "about 1080, on a church of the 6th century",
+   text: "A monastery on the road to Eleusis, known for its mosaics on gold. It is a World Heritage Site.", wiki: Daphni_Monastery}
+- {id: kaisariani, name: Kaisariani Monastery, at: [37.96075, 23.79824], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 8.5, depth: 14, height: 6, dome: 3.8, top: 12}, phases: [[1100, now, whole]], built: "about 1100",
+   text: "A monastery at a spring in the woods of Mount Hymettos.", wiki: Kaisariani_Monastery}
+
+# The Ottoman town
+- {id: fethiye, name: Fethiye Mosque, osm: w208068229, turn: 308, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 16, depth: 17, height: 7, dome: 7.5, top: 13.5, halves: 4, colour: stone, minarets: [{at: [8, 8], height: 25}]},
+   phases: [[1670, 1826, whole], [1826, now, whole, {kind: mosque, width: 16, depth: 17, height: 7, dome: 7.5, top: 13.5, halves: 4, colour: stone}]],
+   built: "1668 to 1670, in the place of a church that was a mosque from about 1456", text: "The mosque of the conquest, on the Roman Agora. After independence it served the army as barracks, prison and bakery. It is open for exhibitions since 2017.", wiki: "Fethiye_Mosque_(Athens)"}
+- {id: tzistarakis, name: Tzistarakis Mosque, osm: w729674900, turn: 306, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 13, depth: 13, height: 9, dome: 10, top: 14, colour: white, minarets: [{at: [7, 7], height: 24}]},
+   phases: [[1759, 1835, whole], [1835, now, whole, {kind: mosque, width: 13, depth: 13, height: 9, dome: 10, top: 14, colour: white}]],
+   built: "1759", text: "The governor had an ancient column blown up to make lime for it, and lost his office. It became a museum of folk art.", wiki: Tzistarakis_Mosque}
+- {id: winds-bath, name: Bath House of the Winds, osm: w223018298, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: flat, vaults: 6}, phases: [[1650, now, whole]], built: "in the early centuries of Ottoman rule",
+   text: "The only public bath of the Ottoman town that is left. It was in use until 1965, and is a museum now.", wiki: Aerides_Bath}
+
+# The new capital
+- {id: royal-palace, name: Old Royal Palace, at: [37.97527, 23.73699], turn: 279, rank: 1, evidence: standing, earlier: [Royal Palace, 1910],
+   shape: {kind: portico, width: 96, depth: 84, height: 20, columns: 10, porch: [36, 5], storey: 6.6, colour: ochre, court: 30}, phases: [[1843, now, whole]], built: "1836 to 1843",
+   text: "Built for King Otto after plans by Friedrich von Gärtner. On 3 September 1843 a crowd before it made him promise a constitution. The parliament moved in between 1929 and 1935.", wiki: Old_Royal_Palace}
+- {id: observatory, name: National Observatory, osm: w759263422, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 6, top: 14}]}, phases: [[1846, now, whole]], built: "1842 to 1846",
+   text: "Theophil Hansen’s first building in Athens, on the Hill of the Nymphs.", wiki: National_Observatory_of_Athens}
+- {id: university, name: University of Athens, at: [37.98062, 23.73372], turn: 236, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 52, depth: 50, height: 11, columns: 4, porch: [14, 6], storey: 5.5, colour: ochre, court: 14}, phases: [[1841, now, whole]], built: "from 1839, after plans by Christian Hansen",
+   text: "The oldest of three buildings side by side that were to bring back the classical age.", wiki: National_and_Kapodistrian_University_of_Athens}
+- {id: academy, name: Academy of Athens, osm: r11640079, turn: 236, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 19, depth: 40, height: 14, columns: 6, porch: [17, 7], wings: [20, 30, 9], storey: 7, colour: marble}, phases: [[1885, now, whole]], built: "1859 to 1885",
+   text: "Theophil Hansen designed it after the temples of the Acropolis. Athena and Apollo stand on two tall columns in front.", wiki: "Academy_of_Athens_(modern)"}
+- {id: library, name: National Library, osm: r11628142, turn: 236, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 40, height: 12, columns: 6, porch: [18, 6], wings: [20, 24, 9], storey: 6, colour: marble}, phases: [[1903, now, whole]], built: "1888 to 1903",
+   text: "The last of the three buildings. The books moved to the Niarchos Cultural Center in 2018.", wiki: National_Library_of_Greece}
+- {id: metropolis, name: Metropolitan Cathedral, osm: w713354220, turn: 287, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 43, height: 18, facade: true, transept: 27, dome: {along: -0.2, diameter: 11, top: 31}, towers: 29}, phases: [[1862, now, whole]], built: "1842 to 1862",
+   text: "Marble from 72 demolished churches went into its walls.", wiki: Metropolitan_Cathedral_of_Athens}
+- {id: old-parliament, name: Old Parliament House, osm: r19040143, turn: 237, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 42, depth: 36, height: 13, columns: 4, porch: [16, 6], storey: 6.5, colour: ochre}, phases: [[1875, now, whole]], built: "1858 to 1875",
+   text: "The parliament met here until 1935. Today it is the National Historical Museum.", wiki: "Old_Parliament_House,_Athens"}
+- {id: zappeion, name: Zappeion, at: [37.97148, 23.73672], turn: 207, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 108, depth: 62, height: 12, columns: 8, porch: [25, 9], storey: 6, colour: ochre, court: 30}, phases: [[1888, now, whole]], built: "1874 to 1888",
+   text: "The first building put up for the new Olympic Games, with a round court inside. Fencers met in it in 1896. Greece signed its treaty with the European Communities here in 1979.", wiki: Zappeion}
+- {id: grande-bretagne, name: Hotel Grande Bretagne, osm: w23183765, turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 33, wall: plaster, storey: 3.6, roof: flat}, phases: [[1874, 1957, whole, {kind: block, width: 45, depth: 40, height: 19, style: plaster}], [1958, now, whole]], built: "a hotel since 1874, this building from 1957 on",
+   text: "It began as a merchant’s house of 1842. In both the occupation and the fighting of December 1944 it was a headquarters.", wiki: Hotel_Grande_Bretagne}
+- {id: iliou-melathron, name: Iliou Melathron, osm: w81916363, turn: 236, rank: 3, evidence: standing,
+   shape: {kind: block, width: 25, depth: 25, height: 16, style: arches}, phases: [[1880, now, whole]], built: "1878 to 1880",
+   text: "The house of Heinrich Schliemann, who dug at Troy and Mycenae. It is the Numismatic Museum today.", wiki: Numismatic_Museum_of_Athens}
+- {id: archaeological-museum, name: National Archaeological Museum, at: [37.98905, 23.73255], turn: 281, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 118, depth: 100, height: 11, columns: 4, porch: [18, 6], storey: 11, colour: ochre, court: 34}, phases: [[1889, now, whole]], built: "1866 to 1889",
+   text: "One of the great museums of the world for Greek antiquity, from the gold of Mycenae to the statues of late antiquity.", wiki: "National_Archaeological_Museum,_Athens"}
+- {id: polytechnic, name: Athens Polytechnic, at: [37.98785, 23.73161], turn: 281, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 56, depth: 48, height: 13, columns: 6, porch: [18, 6], storey: 6.5, colour: marble, court: 16}, phases: [[1878, now, whole]], built: "1862 to 1878",
+   text: "Students held the grounds for three days in November 1973 against the military rulers. A tank broke down the gate.", wiki: National_Technical_University_of_Athens}
+- {id: national-theatre, name: National Theatre, osm: w228904505, turn: 191, rank: 3, evidence: standing, earlier: [Royal Theatre, 1908],
+   shape: {kind: block, width: 24, depth: 39, height: 18, style: columns}, phases: [[1900, now, whole]], built: "in the 1890s, opened in 1901",
+   text: "Ernst Ziller designed it for King George I.", wiki: National_Theatre_of_Greece}
+- {id: crown-prince, name: Presidential Mansion, osm: w32296707, turn: 97, rank: 2, evidence: standing, earlier: [Crown Prince’s Palace, 1910],
+   shape: {kind: portico, width: 45, depth: 28, height: 15, columns: 4, porch: [12, 5], storey: 5, colour: ochre}, phases: [[1897, now, whole]], built: "1891 to 1897",
+   text: "Built for Crown Prince Constantine and home of the kings until 1967. It is the president’s residence since 1974.", wiki: "Presidential_Mansion,_Athens"}
+- {id: maximos, name: Maximos Mansion, osm: w220868025, turn: 98, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 33, depth: 25, height: 11, columns: 4, porch: [10, 4], storey: 5.5, colour: white}, phases: [[1921, now, whole]], built: "begun in 1912, finished in the early 1920s",
+   text: "The seat of the prime minister since 1982.", wiki: Maximos_Mansion}
+- {id: catholic-cathedral, name: Saint Dionysius the Areopagite, osm: w771034664, turn: 237, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 23, depth: 46, height: 14, columns: 4, porch: [20, 5], storey: 14, colour: ochre}, phases: [[1865, now, whole]], built: "1853 to 1865",
+   text: "The cathedral of the Catholics of Athens.", wiki: Cathedral_Basilica_of_St._Dionysius_the_Areopagite}
+- {id: lycabettus-chapel, name: Saint George on Lycabettus, osm: w391814751, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: church, width: 8, depth: 12, height: 7, dome: {along: -0.1, diameter: 4, top: 12}}, phases: [[1870, now, whole]], built: "in the 19th century",
+   text: "A white chapel on the highest hill of the city, 277 metres above the sea.", wiki: Mount_Lycabettus}
+- {id: villa-ilissia, name: Villa Ilissia, at: [37.97490, 23.74470], turn: 348, rank: 4, evidence: standing,
+   shape: {kind: block, width: 44, depth: 16, height: 11, style: marble}, phases: [[1848, now, whole]], built: "1848",
+   text: "The villa of the Duchess of Plaisance, by Stamatios Kleanthis. It is the Byzantine and Christian Museum now.", wiki: Byzantine_and_Christian_Museum}
+- {id: benaki, name: Benaki Museum, osm: w23183030, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 30, height: 14, columns: 4, porch: [12, 4], storey: 4.6, colour: white}, phases: [[1912, now, whole]], built: "a family’s house, a museum since 1930",
+   text: "Antonis Benakis gave it to the state with more than 37,000 objects.", wiki: Benaki_Museum}
+- {id: gasworks, name: Gasworks, osm: w189636640, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: drum, diameter: 33, height: 13, top: statue}, phases: [[1862, now, whole]], built: "from 1857",
+   text: "It made gas from coal for the lamps of the city until 1984. The quarter Gazi has its name from it, and it is a place for concerts now.", wiki: "Gazi,_Athens"}
+- {id: larissa-station, name: Athens Railway Station, osm: w49274334, turn: 102, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles}, phases: [[1904, now, whole]], built: "1904",
+   text: "The main station for trains to the north.", wiki: Athens_railway_station}
+- {id: piraeus-theatre, name: Municipal Theatre of Piraeus, osm: w155056290, turn: 124, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 36, depth: 46, height: 18, columns: 4, porch: [16, 6], storey: 6, colour: ochre}, phases: [[1895, now, whole]], built: "1884 to 1895",
+   text: "The centre of the arts in the port, restored in 2013.", wiki: Piraeus}
+
+# The modern city
+- {id: leoforos, name: Leoforos Alexandras Stadium, at: [37.98719, 23.75414], turn: 13, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 174, width: 108, height: 11, field: [106, 68]}, phases: [[1928, now, whole]], built: "opened in 1922, its first stand from 1928",
+   text: "The oldest football ground of Greece still in use, and the home of Panathinaikos.", wiki: Leoforos_Alexandras_Stadium}
+- {id: hilton, name: The Ilisian, osm: w451699253, turn: 260, rank: 3, evidence: standing, earlier: [Athens Hilton, 2022],
+   shape: {kind: outline, height: 50, wall: marble, storey: 3.6, roof: flat}, phases: [[1963, now, whole]], built: "1958 to 1963",
+   text: "Built as the Hilton, the first hotel of an international chain in Athens, and its tallest building until the Athens Tower. It closed in 2022 and opened again under a new name in 2026.", wiki: Conrad_Athens_The_Ilisian}
+- {id: us-embassy, name: Embassy of the United States, osm: r1780958, turn: 218, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: marble, storey: 4, roof: flat}, phases: [[1961, now, whole]], built: "1959 to 1961",
+   text: "Walter Gropius designed it with a court and tall pillars, after the houses of ancient Greece.", wiki: "Embassy_of_the_United_States,_Athens"}
+- {id: athens-tower, name: Athens Tower, osm: w1430053643, turn: 245, rank: 3, evidence: standing,
+   shape: {kind: block, width: 55, depth: 24, height: 100, style: glass}, phases: [[1971, now, whole]], built: "1968 to 1971",
+   text: "With 28 floors it is the tallest building of Greece. Later laws allow no house in the city to be so high.", wiki: Athens_Towers}
+- {id: athens-tower-2, name: Athens Tower 2, osm: w132795202, turn: 245, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 58, wall: glass, storey: 3.8, roof: flat}, phases: [[1971, now, whole]], built: "1968 to 1971",
+   text: "The lower of the two towers.", wiki: Athens_Towers}
+- {id: piraeus-tower, name: Piraeus Tower, osm: w204025388, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: block, width: 37, depth: 24, height: 84, style: glass}, phases: [[1974, 2021, whole, {kind: block, width: 37, depth: 24, height: 84, style: concrete}], [2021, now, whole]], built: "its frame in 1974, finished in 2023",
+   text: "Most of its floors stood empty for almost fifty years.", wiki: Piraeus_Tower}
+- {id: oaka, name: Olympic Stadium, at: [38.03615, 23.78764], turn: 160, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 250, height: 24, field: [182, 104], roof: true, arches: 72}, phases: [[1982, 2004, whole, {kind: stadium, length: 265, width: 201, height: 24, field: [182, 104]}], [2004, now, whole]], built: "1982, its roof in 2004",
+   text: "The main stadium of the Olympic Games of 2004, with a roof by Santiago Calatrava. It is named after Spyros Louis, who won the marathon of 1896.", wiki: "Olympic_Stadium_(Athens)"}
+- {id: velodrome, name: Olympic Velodrome, osm: r2991845, turn: 161, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 190, width: 130, height: 10, field: [92, 52], roof: true}, phases: [[1991, now, whole]], built: "1991, renewed for 2004",
+   text: "The track for the cyclists of the Olympic Games of 2004.", wiki: Athens_Olympic_Sports_Complex}
+- {id: karaiskakis, name: Karaiskakis Stadium, at: [37.94644, 23.66442], turn: 168, rank: 2, evidence: standing, earlier: [Neo Phaliron Velodrome, 1964],
+   shape: {kind: stadium, length: 205, width: 165, height: 24, field: [112, 76], roof: true}, phases: [[1895, 1964, whole, {kind: stadium, length: 150, width: 80, height: 3, field: [130, 60]}], [1964, 2003, whole, {kind: stadium, length: 215, width: 150, height: 12, field: [182, 104]}], [2004, now, whole]],
+   built: "a cycle track for the Games of 1896, rebuilt in the 1960s and in 2004", text: "The home of Olympiacos. In 1981 twenty-one supporters died in a crush at Gate 7.", wiki: Karaiskakis_Stadium}
+- {id: peace-friendship, name: Peace and Friendship Stadium, at: [37.94245, 23.66725], turn: 16, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 112, height: 20, dome: 8, surface: concrete}, phases: [[1985, now, whole]], built: "1985",
+   text: "A hall for basketball at the bay of Faliro.", wiki: Peace_and_Friendship_Stadium}
+- {id: agia-sophia, name: Agia Sophia Stadium, at: [38.03710, 23.74155], turn: 17, rank: 3, evidence: standing, earlier: [Nikos Goumas Stadium, 2003],
+   shape: {kind: stadium, length: 200, width: 136, height: 30, field: [112, 76], roof: true}, phases: [[1930, 2003, whole, {kind: stadium, length: 190, width: 130, height: 14, field: [112, 76]}], [2022, now, whole]], built: "1930, and anew in 2022",
+   text: "The club AEK was founded by Greeks from Constantinople, and its ground lies in a quarter built for refugees.", wiki: Agia_Sophia_Stadium}
+- {id: megaron, name: Athens Concert Hall, osm: w32297072, turn: 308, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: marble, storey: 7, roof: flat}, phases: [[1991, now, whole]], built: "1991",
+   text: "Two large halls for music and opera, and two small ones.", wiki: Athens_Concert_Hall}
+- {id: onassis, name: Onassis Stegi, osm: w233898764, turn: 316, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: marble, storey: 1, roof: flat}, phases: [[2010, now, whole]], built: "2010",
+   text: "A theatre and cultural centre behind a veil of white marble strips.", wiki: Onassis_Stegi}
+- {id: niarchos, name: Niarchos Cultural Center, at: [37.93975, 23.69170], turn: 136, rank: 1, evidence: standing,
+   shape: {kind: block, width: 190, depth: 95, height: 24, style: glass}, phases: [[2016, now, whole]], built: "2012 to 2016",
+   text: "The National Opera and the National Library lie at the top of an artificial hill with a park on it. Renzo Piano designed it, in the place of a racecourse.", wiki: Stavros_Niarchos_Foundation_Cultural_Center}

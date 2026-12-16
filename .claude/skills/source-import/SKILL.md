@@ -195,6 +195,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Bare ground, asked from a map service as one picture of heights. Where it has none the value is -99999.
 
+### openstreetmap-greece-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. The western suburbs of Athens have streets but few houses: from Perama to Korydallos about one in ten of those that Overture has, and in Haidari about half. Compare the outlines with the built ground of GHS-BUILT-S per square kilometre before trusting an extract, because the map looks whole from its streets.
+- Ruins and foundations are tagged `building` too, so leave out what lies on a `historic=archaeological_site`, or it becomes a block of flats.
+
 ### overture-cairo-2026 and other cities from Overture Maps
 
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.
