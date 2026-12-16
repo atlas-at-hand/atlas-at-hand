@@ -16,13 +16,19 @@ WIKI = "https://en.wikipedia.org/wiki/"
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
          "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice",
+         "greek", "erechtheion", "propylaia", "stoa", "cavea", "stade", "portico", "octagon", "shrine", "sheds",
          "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
          "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
-LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin"}
+LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
+         "greek", "stoa", "stade", "portico"}
+# The sizes of buildings that have a drawing of their own, with room for their porches.
+OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
-AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6}
+AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6, "greek": 6, "stoa": 5, "portico": 8, "octagon": 5}
+# Banks of seats on a slope, with a level floor in front.
+SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
 SLIGHT = {"column", "obelisk", "statue", "skylon"}
 
@@ -71,6 +77,24 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, (wide, deep) = np.radians(turn), shape["court"]
         away = (shape["depth"] + deep) / 2
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(x + np.sin(a) * away, y + np.cos(a) * away, wide, deep, turn)])
+    if kind in OWN:
+        return place.rectangle(x, y, *OWN[kind], turn)
+    if kind == "shrine":
+        return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind == "octagon":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "cavea":
+        # The half circle of the seats, and the stage in front of them.
+        r, (wide, deep, _) = shape["diameter"] / 2, shape.get("stage") or (0, 0, 0)
+        a, ahead = np.radians(turn), shape["orchestra"] / 2 + deep
+        front = place.rectangle(x + np.sin(a) * (ahead + r), y + np.cos(a) * (ahead + r), 2.2 * r, 2 * r, turn)
+        return shapely.Point(x, y).buffer(r).difference(front)
+    if kind in ("stade", "stoa", "portico"):
+        width, depth = shape["width"], shape.get("length") or shape["depth"]
+        ahead = shape.get("wings", 0) if kind == "stoa" else shape["porch"][1] if kind == "portico" else 0
+        width += 2 * shape["wings"][0] if kind == "portico" and shape.get("wings") else 0
+        a = np.radians(turn)
+        return place.rectangle(x + np.sin(a) * ahead / 2, y + np.cos(a) * ahead / 2, width, depth + ahead, turn)
     if kind in SLIGHT:
         return shapely.Point(x, y).buffer(shape["height"] * 0.12)
     width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
@@ -80,10 +104,23 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     return place.rectangle(x, y, width, depth, turn)
 
 
+def terraces(shape: dict, x: float, y: float, turn: float) -> list[tuple[BaseGeometry, float]]:
+    """The slope under the seats of a theatre as rings with a level floor each, from the highest to the orchestra."""
+    all_, inner, outer = footprint(shape, "whole", x, y, turn, None), shape["orchestra"] / 2, shape["diameter"] / 2
+    edges = np.linspace(inner, outer, 7)
+    rings = [(shapely.Point(x, y).buffer(b).difference(shapely.Point(x, y).buffer(a)).intersection(all_), shape["height"] * (a - inner) / (outer - inner) - 1.2)
+             for a, b in zip(edges, edges[1:], strict=False)]
+    return [*reversed(rings), (shapely.Point(x, y).buffer(inner), 0.0)]
+
+
 def top(shape: dict) -> float:
     """Metres from the ground to the highest point, for the name."""
     highs = [shape.get("height", 0), shape.get("podium", 0) + shape.get("column", 0) * 1.4 + shape.get("width", 0) * 0.15 if shape["kind"] == "temple" else 0]
     dome = shape.get("dome")
+    if shape["kind"] == "greek":
+        highs.append(shape["step"] + shape["column"] * 1.3 + shape["width"] * 0.13)
+    elif shape["kind"] in OWN:
+        highs.append(14)
     if "top" in shape and shape["kind"] != "drum":
         highs.append(shape["top"])
     elif isinstance(dome, dict):
@@ -151,11 +188,16 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         if any(a["to"] > b["from"] for a, b in zip(phases, phases[1:])) or any(p["from"] >= p["to"] for p in phases):
             raise ValueError(f"{entry['id']}: its phases overlap or run backwards")
         under = land[-1][0]
+        if entry["shape"]["kind"] in SEATED:
+            # The slope goes up behind the seats, so only the floor in front of them counts.
+            under = shapely.Point(x, y).buffer(entry["shape"].get("orchestra", 30) / 2)
         spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
         heights = ground.at(spots[:, 0], spots[:, 1])
         z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
         whole = placed(entry["shape"], x, y)
-        if whole["kind"] in LEVEL and entry.get("base") != "low":
+        if whole["kind"] == "cavea":
+            floors += [(entry["rank"], floor, z + over) for floor, over in terraces(whole, x, y, turn)]
+        elif whole["kind"] in LEVEL and entry.get("base") != "low":
             floors.append((entry["rank"], footprint(whole, "whole", x, y, turn, outline), z))
         lon, lat = place.to_globe(x, y)
         landmark = {

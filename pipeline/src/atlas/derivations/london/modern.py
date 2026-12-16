@@ -32,6 +32,7 @@ TALL, REBUILT = ((1890, 27), (1950, 40)), (1955, 2005)
 # Streets and whole estates were built in one go, over about this many metres.
 TERRACE = 130
 TOWER = 46
+NAVE = 14.0
 # A house that touches another one of its age joins it up to this many square metres.
 JOINED = 1300
 
@@ -120,7 +121,10 @@ def houses(features: list[Feature], taken: set[str], growth: Growth, data_dir: P
     out = []
     for i, outline in enumerate(found):
         own = today.number(outline.tags.get("height")) or (today.number(outline.tags.get("building:levels")) or 0) * 3.2 + 1.0
-        out.append(House(outline.name, outline.tags, outline.shape, *spots[i].tolist(), int(starts[i]), float(height[i]) or (own if own > 2.5 else 0.0), bool(listed[i])))
+        top = float(height[i]) or (own if own > 2.5 else 0.0)
+        # The height of a church is that of its steeple, and its outline holds the nave too.
+        top = min(top, NAVE) if outline.tags["building"] in ("church", "chapel") else top
+        out.append(House(outline.name, outline.tags, outline.shape, *spots[i].tolist(), int(starts[i]), top, bool(listed[i])))
     return out
 
 

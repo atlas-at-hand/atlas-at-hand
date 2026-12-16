@@ -66,6 +66,10 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 2.5, 3.3, some('#e2d6bd', '#dacdb2', '#e8ddc8', '#d3c6a9', '#ddd2bb', '#e5dbc3'), { flats: ZINC }),
   style(MATERIAL.flats, 3.3, 2.8, some('#e3e0da', '#d8d4cc', '#ebe8e2', '#cfcac0', '#ddd3c4', '#c8c6c3', '#d6c4ae'), { flats: some('#b9b6b0', '#aaa8a4', '#c4c0b8', '#a09f9d') }),
   style(MATERIAL.windows, 3.4, 3, some('#e2d6bf', '#d8c8a8', '#cdb48f', '#e8dfce', '#c2a582', '#dcccb2'), { tiled: 88, roofs: some('#a9674b', '#b5704f', '#9c6049', '#8c6a58', '#7f7d7c', '#b27d5c') }),
+  // courtyard (of mud brick, with few windows), neoclassical, polykatoikia (the flats of Athens)
+  style(MATERIAL.windows, 4.6, 3.1, some('#d8c6a2', '#cdb78f', '#e0d2b4', '#c6ac82', '#d3bd96'), { tiled: 92, roofs: some('#b57a58', '#a96e4e', '#bd8862', '#9f6b4e', '#b98e6c') }),
+  style(MATERIAL.windows, 2.9, 4.3, some('#e2c48e', '#dcb27c', '#ead8b4', '#d9a88a', '#efe4cc', '#cf9f74', '#e6cfa0'), { tiled: 92, roofs: some('#b5694a', '#a9614a', '#bf7a58', '#9d5f48', '#b0765a') }),
+  style(MATERIAL.balconies, 3.6, 3, some('#ebe6da', '#e2dccd', '#f0ece2', '#ddd2bd', '#e6dcc8', '#d8d4ca', '#e9dfcf', '#cfc9bc'), { flats: some('#c4beb0', '#b8b2a6', '#cec8ba', '#bba893', '#adaba4') }),
   // georgian, victorian, semi (a pair of houses in a suburb), council (flats of brick), portland (offices of white stone)
   style(MATERIAL.windows, 2.6, 3.2, some('#a98f6c', '#9c8262', '#b39a76', '#8f7458', '#a3775a', '#b9a584', '#d8cfbc'), { tiled: 50, roofs: SLATE, flats: LEADS }),
   style(MATERIAL.windows, 2.7, 3.1, some('#b5a07a', '#a58e6a', '#a8694e', '#9a5f49', '#b98a66', '#bda983', '#94654f', '#c9bda4'), { tiled: 55, roofs: SLATE, flats: LEADS }),

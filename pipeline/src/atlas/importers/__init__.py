@@ -25,6 +25,7 @@ from atlas.importers import (
     ign_ground,
     istat_2011,
     legacy_vegetation,
+    osm_greece,
     os_terrain50,
     osm_idf,
     osm_london,
@@ -62,6 +63,7 @@ DOWNLOADS = {
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
@@ -81,6 +83,7 @@ IN_REPOSITORY = {
     "rome": lambda: REPO / "content" / "rome",
     "constantinople": lambda: REPO / "content" / "constantinople",
     "paris": lambda: REPO / "content" / "paris",
+    "athens": lambda: REPO / "content" / "athens",
     "london": lambda: REPO / "content" / "london",
 }
 

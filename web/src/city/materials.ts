@@ -37,6 +37,8 @@ export const MATERIAL = {
   timber: 19,
   /** Bars of iron with air between them. */
   lattice: 20,
+  /** Floors of flats behind balconies as long as the house, here and there with an awning. */
+  balconies: 21,
 } as const;
 export type Material = (typeof MATERIAL)[keyof typeof MATERIAL];
 
