@@ -189,3 +189,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-rge-alti-paris
 
 - Bare ground, asked from a map service as one picture of heights. Where it has none the value is -99999.
+
+### colouring-london-2026
+
+- The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
+- It has points and no outlines. `date_year` is mostly the year of the first old map that shows a house: 1890, 1910 and 1930 hold most of them. `modern.py` spreads them over the time before.
+
+### voa-build-period-2026
+
+- Counts are rounded to tens, "-" hides 1 to 4 homes, and the areas are those of 2021. The outlines come in pages from the statistics office's map service.
+
+### os-terrain-50-2026
+
+- A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
+- The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).

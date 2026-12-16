@@ -31,6 +31,7 @@ MAX_PAUSE_SECONDS = 600.0
 @dataclass(frozen=True)
 class Download:
     name: str
+    # "#bytes=0-99" at its end asks for a part of a file alone.
     url: str
     # The provider's checksum. None when the provider publishes none.
     md5: str | None
@@ -144,9 +145,14 @@ def _download_once(download: Download, data_dir: Path, today: dt.date) -> Locked
     tmp_dir.mkdir(parents=True, exist_ok=True)
     md5, sha256, size = hashlib.md5(), hashlib.sha256(), 0
     request = urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT})
+    part = request.fragment if (request.fragment or "").startswith("bytes=") else None
+    if part:
+        request.add_header("Range", part)
     with tempfile.NamedTemporaryFile(dir=tmp_dir, delete=False) as tmp:
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
+                if part and response.status != 206:
+                    raise RuntimeError(f"{download.name}: the server does not give parts of a file")
                 while chunk := response.read(CHUNK):
                     tmp.write(chunk)
                     md5.update(chunk)

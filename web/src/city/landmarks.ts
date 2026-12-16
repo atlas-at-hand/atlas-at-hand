@@ -4,6 +4,7 @@
 import earcut from 'earcut';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
+import * as london from './london';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { circle, dice, oval, rectangle, Solids } from './solids';
@@ -63,6 +64,25 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
       return arch(out, { kind: 'arch', width: shape.width, depth: shape.depth, height: shape.height, openings: 3 });
     case 'cathedral': return cathedral(out, shape);
     case 'lattice': return lattice(out, shape);
+    case 'steeple': return london.steeple(out, shape);
+    case 'stpauls': return london.stpauls(out, shape);
+    case 'keep': return london.keep(out, shape);
+    case 'longhall': return london.longhall(out, shape);
+    case 'clock': return london.clock(out, shape);
+    case 'pinnacled': return london.pinnacled(out, shape);
+    case 'playhouse': return london.playhouse(out, shape);
+    case 'crystal': return london.crystal(out, shape);
+    case 'shed': return london.shed(out, shape);
+    case 'power': return london.power(out, shape);
+    case 'tent': return london.tent(out, shape);
+    case 'skylon': return london.skylon(out, shape);
+    case 'mast': return london.mast(out, shape);
+    case 'ship': return london.ship(out, shape);
+    case 'barrier': return london.barrier(out, shape);
+    case 'mandir': return london.mandir(out, shape);
+    case 'wheel': return london.wheel(out, shape);
+    case 'bascule': return london.bascule(out, shape);
+    case 'skyscraper': return london.skyscraper(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -206,10 +226,11 @@ function amphitheatre(out: Solids, { length, width, height, arena, storeys, gap 
 }
 
 /** A sports ground of today: banks of seats around grass, with a roof over the seats if it has one. */
-function stadium(out: Solids, { length, width, height, field, roof }: Of<'stadium'>): void {
+function stadium(out: Solids, { length, width, height, field, roof, arch: over }: Of<'stadium'>): void {
   const sides = 48;
   const shape = (l: number, w: number) => oval(l, w, sides);
   const [outer, inner, cover] = [shape(length, width), shape(field[0], field[1]), shape(field[0] * 0.5 + length * 0.5, field[1] * 0.5 + width * 0.5)];
+  if (over) london.over(out, -width * 0.3, length * 1.05, over);
   out.lid(inner, 0.6, { ...S.grass });
   out.lid(rectangle(0, 0, field[1] * 0.62, field[0] * 0.66), 0.9, { ...S.grass, colour: [98, 140, 72] });
   for (let i = 0; i < sides; i++) {
@@ -586,13 +607,13 @@ function block(out: Solids, { width, depth, height, style, roof }: Of<'block'>):
   if (roof) out.hip(0, 0, width, depth, height, Math.min(width, depth) * (roof === 'slate' ? 0.4 : 0.17), roof === 'slate' ? S.slate : S.tiles);
 }
 
-function rotunda(out: Solids, { diameter, height, dome: rise, surface, aisle }: Of<'rotunda'>, look: Look): void {
+function rotunda(out: Solids, { diameter, height, dome: rise, surface, aisle, roof }: Of<'rotunda'>, look: Look): void {
   const r = diameter / 2;
   const wall = patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
   if (look === 'ruin') return ragged(out, circle(0, 0, r, 10), 0, height, S.brick, 1.8, diameter);
   if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, S.tiles, 32);
   out.round(0, 0, -2, height, r, r, wall, 32);
-  const cover = surface === 'concrete' ? S.concrete : S.tiles;
+  const cover = roof === 'lead' ? S.lead : surface === 'concrete' ? S.concrete : S.tiles;
   if (rise) out.dome(0, 0, height, r * 1.02, rise, cover, { sides: 32 });
   else out.round(0, 0, height, height + r * 0.35, r * 1.04, 0.2, cover, 32);
 }

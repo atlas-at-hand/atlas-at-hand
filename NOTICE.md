@@ -94,3 +94,14 @@ D. Gherdevich, L. Hermenault, E. Lallau, H. Noizet and P. Rouet
 (https://alpage.huma-num.fr/donnees-sig/). The heights of the ground come from
 RGE ALTI (IGN, Licence Ouverte 2.0), averaged. The texts, landmarks and outlines
 in `content/paris/` are the atlas's own.
+
+The houses, streets, old shores, docks and trees of London (`london/` in a
+release) are derived from two databases under the Open Database License, so the
+same licence goes with them: OpenStreetMap, and the years and heights of
+buildings from Colouring London (© Colouring London contributors). The ages of
+other homes come from the Council Tax statistics of the Valuation Office Agency,
+in areas of the Office for National Statistics, and the heights of the ground
+from OS Terrain 50, all changed and licensed under the Open Government Licence
+v3.0. Contains OS data and National Statistics data © Crown copyright and
+database right 2026. The texts, landmarks and outlines in `content/london/` are
+the atlas's own.

@@ -11,6 +11,7 @@ from atlas.derivations import (
     glac1d,
     ice6g,
     landscape,
+    london,
     paris,
     rome,
     sea_ice,
@@ -31,4 +32,5 @@ DERIVATIONS = {
     "rome": rome.STEPS,
     "constantinople": constantinople.STEPS,
     "paris": paris.STEPS,
+    "london": london.STEPS,
 }

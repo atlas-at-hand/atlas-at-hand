@@ -26,6 +26,9 @@ const TILES = some('#b37055', '#a8684f', '#bd7f60', '#a5735d', '#b98a6b', '#9c64
 const OLD = { tiled: 60, roofs: some('#b07a58', '#a36e50', '#ba8860', '#9a694e', '#bd9270', '#a5735a', '#b58263'), flats: some('#b7a283', '#a99376', '#bd9c7c', '#b0a084') };
 /** The grey roofs of Paris, of zinc and of slate. */
 const ZINC = some('#9fa6aa', '#a8adaf', '#969da2', '#adb0b0', '#8e959a', '#7c8388');
+/** Welsh slate and older tiles over brick, and the flat roofs behind the parapets. */
+const SLATE = some('#74777c', '#7d7f82', '#6b6e74', '#85817d', '#8c6a5a', '#787370');
+const LEADS = some('#a29d94', '#938f88', '#aca79c', '#8a8783');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
@@ -63,6 +66,12 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 2.5, 3.3, some('#e2d6bd', '#dacdb2', '#e8ddc8', '#d3c6a9', '#ddd2bb', '#e5dbc3'), { flats: ZINC }),
   style(MATERIAL.flats, 3.3, 2.8, some('#e3e0da', '#d8d4cc', '#ebe8e2', '#cfcac0', '#ddd3c4', '#c8c6c3', '#d6c4ae'), { flats: some('#b9b6b0', '#aaa8a4', '#c4c0b8', '#a09f9d') }),
   style(MATERIAL.windows, 3.4, 3, some('#e2d6bf', '#d8c8a8', '#cdb48f', '#e8dfce', '#c2a582', '#dcccb2'), { tiled: 88, roofs: some('#a9674b', '#b5704f', '#9c6049', '#8c6a58', '#7f7d7c', '#b27d5c') }),
+  // georgian, victorian, semi (a pair of houses in a suburb), council (flats of brick), portland (offices of white stone)
+  style(MATERIAL.windows, 2.6, 3.2, some('#a98f6c', '#9c8262', '#b39a76', '#8f7458', '#a3775a', '#b9a584', '#d8cfbc'), { tiled: 50, roofs: SLATE, flats: LEADS }),
+  style(MATERIAL.windows, 2.7, 3.1, some('#b5a07a', '#a58e6a', '#a8694e', '#9a5f49', '#b98a66', '#bda983', '#94654f', '#c9bda4'), { tiled: 55, roofs: SLATE, flats: LEADS }),
+  style(MATERIAL.windows, 3.2, 2.8, some('#d9d2c2', '#b0765a', '#a86a50', '#e2dccd', '#c08e70', '#cfc5b0', '#b98468'), { tiled: 90, roofs: some('#9a5f48', '#8f5a47', '#a66a50', '#7f5a4b', '#86736a', '#95604c') }),
+  style(MATERIAL.flats, 3.3, 2.9, some('#a8745a', '#b3846a', '#9c6a53', '#bfa58a', '#c6b49a', '#8f6754', '#d5cdc0'), { tiled: 25, roofs: some('#8c6253', '#77695f', '#94695a'), flats: some('#a9a59d', '#98958f', '#b5b0a6') }),
+  style(MATERIAL.windows, 2.9, 3.8, some('#dcd7ca', '#d2ccbd', '#e3dfd4', '#cbc4b4', '#d8cdb8', '#bfb7a6'), { tiled: 30, roofs: SLATE, flats: LEADS }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
