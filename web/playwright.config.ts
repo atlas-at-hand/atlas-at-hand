@@ -8,6 +8,8 @@ export default defineConfig({
   timeout: process.env.CI ? 60_000 : 30_000,
   use: {
     baseURL: 'http://localhost:4173',
+    // What the page did and showed, step by step. CI keeps it for a test that failed.
+    trace: process.env.CI ? 'retain-on-failure' : 'off',
     ...devices['Desktop Chrome'],
     // Headless Chromium has no GPU. SwiftShader gives the map a software WebGL context.
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
