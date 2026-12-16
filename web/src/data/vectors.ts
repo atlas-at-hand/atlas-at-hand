@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
 import type { NameScene } from '../names/nameLayer';
 import { type NameFile, Names } from '../names/names';
-import { darkInk, darkPeople, darkPolity } from '../regions/darkColours';
+import { darkInk, darkPeople, darkPolity, richPolity } from '../regions/mapColours';
 import { type People, Peoples, peoplesAround } from '../regions/peoples';
 import { regionsAt } from '../regions/regions';
 import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline, yearOf } from '../regions/timeline';
@@ -137,7 +137,8 @@ export function useRegionScene(
     };
   }, [timeline, wanted, onError]);
 
-  const polities = usePolities(timeline, dark);
+  const themed = usePolities(timeline, dark);
+  const polities = useMemo(() => (natural && !dark ? themed.map(richPolity) : themed), [themed, natural, dark]);
   const colours = useMemo(() => polities.map((p) => p.colour), [polities]);
   const muted = useMemo(() => polities.map((p) => p.muted), [polities]);
   const shown = owners?.timeline === timeline ? owners : null;
