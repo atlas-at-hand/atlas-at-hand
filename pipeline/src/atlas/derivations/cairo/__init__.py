@@ -46,7 +46,8 @@ UNCERTAINTY = (
     "That the Nile ran along the foot of the pyramids and that its bank at Cairo lay up to a kilometre and a half further east is known, but the "
     "courses and widths drawn are guesses and can be wrong by hundreds of metres. How full the towns were is a guess too. "
     "The ground is today's, estimated from a model of roofs, and can be wrong by several metres: ancient fields lay lower. The yearly flood is not drawn. "
-    "Lesser mosques have their true place and size but an estimated year and look."
+    "Lesser mosques have their true place and size but an estimated year and look. "
+    "In the old quarters, houses made up by rule stand on where today's outlines show none, since the outlines miss many small houses."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); buildings Overture Maps Foundation (ODbL), with data from OpenStreetMap, Microsoft and Google; heights produced using "
@@ -95,7 +96,7 @@ def _cairo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     standing = landmarks.cleared(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography), [*taken, *squares, *strips])
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
-    towns = fabric.towns(geography, features, dry, closed)
+    towns = fabric.towns(geography, features, dry, closed, [s for s, _ in green])
     villages = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     near = shapely.union_all([*(place.area(t["area"]).buffer(250) for t in geography["towns"]), *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 250) for v in geography["villages"])])
     before = landmarks.cleared([*towns, *villages, *fabric.hamlets(valley, near, dry)], [*taken, *squares, *strips])

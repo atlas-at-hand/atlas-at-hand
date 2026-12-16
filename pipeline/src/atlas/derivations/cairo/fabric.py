@@ -21,6 +21,7 @@ TURNS = (641, 1250, 1870)
 LOT = 230
 LANES = {"residential", "living_street", "pedestrian", "unclassified", "tertiary", "footway", "path", "service"}
 STREETS = {"residential", "unclassified", "tertiary", "secondary", "primary", "trunk"}
+WIDE = {"tertiary", "secondary", "primary", "trunk"}
 # Groups of huts among the fields: from and until when, how many groups, and how many houses in each.
 HAMLETS = (((-2690, -600, 300, 900), 260, (4, 12)), ((700, 1200, 1320, 1420), 150, (3, 9)), ((1450, 1850, 1940, 1990), 240, (3, 10)))
 
@@ -32,8 +33,8 @@ def lanes(features: list[Feature], towns: BaseGeometry, kinds: set[str] = LANES,
     return shapely.union_all([line.buffer(half, cap_style="flat", quad_segs=2) for line in lines if towns.intersects(line)])
 
 
-def towns(geography: dict, features: list[Feature], dry: Dry, closed: BaseGeometry, seed: int = 969) -> list[Building]:
-    """Every town and quarter of the geography. `closed` is ground without houses in every age."""
+def towns(geography: dict, features: list[Feature], dry: Dry, closed: BaseGeometry, green: list[BaseGeometry], seed: int = 969) -> list[Building]:
+    """Every town and quarter of the geography. `closed` is ground without houses in every age, and `green` is today's parks."""
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
     found = quarters(geography["towns"], lot=LOT)
     for quarter in found:
@@ -44,7 +45,13 @@ def towns(geography: dict, features: list[Feature], dry: Dry, closed: BaseGeomet
     new = [q for q in found if styles[q.name] == "khedival"]
     closed = shapely.union_all([closed, lanes(features, shapely.union_all([q.area for q in old])), lanes(features, shapely.union_all([q.area for q in new]), STREETS, 7)])
 
+    # Today's outlines miss many small houses of the old city. Where none is mapped, an older one stays.
+    open_now = shapely.union_all([*green, lanes(features, shapely.union_all([q.area for q in old]), WIDE, 8)])
+    shapely.prepare(open_now)
+
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
+        if styles[quarter.name] == "cairo" and quarter.name != "The Citadel" and end >= quarter.years[-1] and not open_now.intersects(shape):
+            end = place.NOW
         return house(styles[quarter.name], shape, start, end, rng)
 
     houses = laid_out(found, closed, geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=430, block=2600)
