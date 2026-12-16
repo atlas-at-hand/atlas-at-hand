@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atlas at hand</title>
+    <script>
+      // Before anything shows, so a dark page never flashes white. src/state/theme.ts has the rest.
+      let theme = null;
+      try { theme = localStorage.getItem('atlas-at-hand.theme'); } catch { /* Storage may be off. */ }
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+    </script>
   </head>
   <body>
     <div id="root"></div>

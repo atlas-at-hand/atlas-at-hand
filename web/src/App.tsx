@@ -43,6 +43,7 @@ import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
 import { TextView } from './views/TextView';
+import { ThemeButton } from './views/ThemeButton';
 import { StoryPanel, WarList } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
 import type { WarEntry } from './wars/wars';
@@ -248,7 +249,10 @@ export function App() {
   return (
     <div className="app">
       <aside className="panel" ref={panel}>
-        <h1>{t('appTitle')}</h1>
+        <header>
+          <h1>{t('appTitle')}</h1>
+          <ThemeButton />
+        </header>
         {story && (
           <StoryPanel
             story={story}

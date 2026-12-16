@@ -147,6 +147,27 @@ test('the dial turns through single years and the slider through all of them', a
   expect(errors).toEqual([]);
 });
 
+test('dark mode follows the device until it is chosen, and the choice stays', async ({ page }) => {
+  const errors = watchForErrors(page);
+  const root = page.locator('html');
+  await page.goto('/');
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.panel')).toHaveCSS('background-color', 'rgb(22, 30, 39)');
+
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('.panel')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  expect(errors).toEqual([]);
+});
+
 test('layers show the nearest snapshot with its own date', async ({ page }) => {
   const errors = watchForErrors(page);
   const grids: string[] = [];

@@ -9,17 +9,16 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f151c;
-    --panel: #161e27;
-    --text: #e4e9ef;
-    --muted: #9aa7b6;
-    --border: #2b3643;
-    --accent: #58a6ff;
-    --error: #ff8a80;
-    color-scheme: dark;
-  }
+/* Set by index.html and src/state/theme.ts: the device's theme, or the one the reader picked. */
+:root[data-theme='dark'] {
+  --bg: #0f151c;
+  --panel: #161e27;
+  --text: #e4e9ef;
+  --muted: #9aa7b6;
+  --border: #2b3643;
+  --accent: #58a6ff;
+  --error: #ff8a80;
+  color-scheme: dark;
 }
 
 * {
@@ -55,9 +54,46 @@ body {
   gap: 16px;
 }
 
+.panel {
+  position: relative;
+}
+
+.panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .panel h1 {
   font-size: 1.1rem;
   margin: 0;
+}
+
+.panel .theme {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.panel .theme:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.theme svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .panel label {
@@ -186,7 +222,7 @@ legend {
 .modes button[aria-pressed='true'] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: light-dark(#fff, #0f151c);
 }
 
 .view {
@@ -334,14 +370,14 @@ legend {
 }
 
 .hint {
-  color: #5b6b78;
+  color: var(--muted);
   font-size: 0.9em;
 }
 
 .inspector {
   margin-top: 12px;
   padding-top: 8px;
-  border-top: 1px solid #d8dee4;
+  border-top: 1px solid var(--border);
 }
 
 .inspector header {
@@ -372,7 +408,7 @@ legend {
 .inspector .alternative,
 .inspector .compared {
   font-size: 0.85em;
-  color: #46535e;
+  color: var(--muted);
 }
 
 @media (max-width: 720px) {
@@ -523,6 +559,14 @@ html {
 
 /* On a phone the dial and the slider fit under the map without scrolling. The year needs no heading there. */
 @media (max-width: 700px) {
+  /* The button alone, level with the heading of the search. */
+  .panel > header {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 20px;
+  }
+
   .panel h1,
   .panel label[for='date'] {
     position: absolute;
@@ -1046,7 +1090,8 @@ html {
   padding: 8px 32px 10px 12px;
   overflow-y: auto;
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel);
+  color: var(--text);
   box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
   font-size: 0.875rem;
   pointer-events: auto;
@@ -1057,7 +1102,7 @@ html {
 }
 
 .marker-card .meta {
-  color: #5b6878;
+  color: var(--muted);
   font-size: 0.85em;
 }
 
@@ -1069,7 +1114,7 @@ html {
   height: 32px;
   border: 0;
   background: none;
-  color: #5b6878;
+  color: var(--muted);
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
