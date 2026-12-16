@@ -122,7 +122,7 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
     growth = Growth(geography["growth"], np.random.default_rng(1), before=40)
-    found = modern.houses(features, {e["osm"] for e in entries if "osm" in e}, growth, data_dir)
+    found = modern.houses(features, {e["osm"] for e in entries if "osm" in e}, growth, data_dir, geography["building_years"])
     standing = landmarks.cleared(modern.buildings(found), [*taken, *squares])
     fabric.after_fire(standing, geography)
     cut = new_streets(geography["opened"], features)

@@ -313,8 +313,12 @@ export function crystal(out: Solids, { width, depth, height }: Of<'crystal'>): v
   const large = height > 45;
   const tiers = [[1, 0.2], [0.72, 0.38], [0.44, 0.53]] as const;
   let low = -10;
+  const frames = Math.round(width / 14.6);
   for (const [share, top] of tiers) {
     out.box(0, 0, width, depth * share, low, height * top, iron);
+    // The white iron frames, and the edge of each storey.
+    out.box(0, 0, width + 0.8, depth * share + 0.8, height * top - 1.1, height * top, WHITE, null);
+    for (let i = 0; i <= frames; i++) out.box(width * (i / frames - 0.5), 0, 0.8, depth * share + 1, low, height * top + 0.3, WHITE);
     low = height * top - 0.5;
   }
   const nave = depth * 0.2;
@@ -339,7 +343,12 @@ export function shed(out: Solids, { width, depth, height, spans, face }: Of<'she
   const eaves = height - rise;
   for (const x of [-1, 1]) out.box((x * (width - 1.4)) / 2, -deep / 2, 1.4, long, -4, eaves + 1, patterned(front, MATERIAL.arcade, 7, eaves * 0.8), front);
   const roof = patterned({ ...S.glass, colour: [112, 128, 136] }, MATERIAL.glass, 8, 5);
-  for (let i = 0; i < spans; i++) barrel(out, -width / 2 + one * (i + 0.5), -deep / 2, one, long, eaves, rise, roof, PANES);
+  const ribs = Math.round(long / 18);
+  for (let i = 0; i < spans; i++) {
+    const x = -width / 2 + one * (i + 0.5);
+    barrel(out, x, -deep / 2, one, long, eaves, rise, roof, PANES);
+    for (let k = 0; k <= ribs; k++) barrel(out, x, -deep / 2 + (k / ribs - 0.5) * long, one, 0.9, eaves, rise + 0.35, S.lead, S.lead);
+  }
   for (const end of [-1, 1]) out.box(0, -deep / 2 + (end * (long - 1)) / 2, width, 1, eaves * 0.55, eaves, front);
   out.lid(rectangle(0, -deep / 2, width - 1, long - 1), 0.4, { ...S.paving, colour: [146, 142, 134] });
   if (!face) return;
@@ -595,6 +604,8 @@ export function skyscraper(out: Solids, { width, depth, height, form }: Of<'skys
     case 'wedge':
       loft(out, [[-3, box(1)], [height, box(1, -depth * 0.42, 0.16)]], GLASS, S.concrete);
       return void out.box(0, -depth / 2 - 4, width * 0.5, 8, -3, height * 0.96, patterned(S.concrete, MATERIAL.flats, 4, 4), S.concrete);
+    case 'blade':
+      return loft(out, [[-3, box(1)], [height * 0.6, box(0.94, -depth * 0.04, 0.86)], [height, box(0.55, -depth * 0.4, 0.05)]], GLASS);
     case 'flared': {
       const steps = 8;
       const rings = Array.from({ length: steps + 1 }, (_, i) => {

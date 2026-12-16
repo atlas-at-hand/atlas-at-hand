@@ -96,7 +96,7 @@ export type Shape =
   | { kind: 'wheel'; diameter: number; height: number }
   /** A bridge that opens: `gap` is the way between its towers, and `side` how deep they are. */
   | { kind: 'bascule'; length: number; gap: number; side: number; width: number; deck: number; height: number }
-  | { kind: 'skyscraper'; width: number; depth: number; height: number; form: 'bullet' | 'spike' | 'wedge' | 'flared' | 'peaked' | 'stepped' | 'vault' | 'twisted' }
+  | { kind: 'skyscraper'; width: number; depth: number; height: number; form: 'bullet' | 'spike' | 'wedge' | 'blade' | 'flared' | 'peaked' | 'stepped' | 'vault' | 'twisted' }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';

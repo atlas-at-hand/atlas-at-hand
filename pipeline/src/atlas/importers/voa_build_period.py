@@ -18,7 +18,7 @@ SOURCE_ID = "voa-build-period-2026"
 TABLE = "CTSOP_4_1.zip"
 _IN_TABLE = "CTSOP_4_1/CTSOP4_1_2026_03_31.csv"
 _AREAS = "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LSOA_2021_EW_BFE_V10_RUC/FeatureServer/3/query"
-# The server gives this many areas at a time. 3,418 touch London's plane.
+# The server gives this many areas at a time. 3,552 touch London's plane.
 PAGE, PAGES = 1000, 4
 # West, south, east and north of the areas that are asked for.
 BOX = (-0.30, 51.385, 0.09, 51.632)

@@ -172,7 +172,7 @@ describe('shapes', () => {
       { kind: 'pinnacled', side: 11, height: 60, slim: true }, { kind: 'crystal', width: 560, depth: 120, height: 60 }, { kind: 'shed', width, depth, height: 60, spans: 2 },
       { kind: 'power', width: 120, depth: 160, height: 30, top: 60, chimneys: [[-50, 70], [50, 70]] }, { kind: 'skylon', height: 60 }, { kind: 'mast', diameter: 16, height: 60 },
       { kind: 'barrier', length: 500, height: 60, piers: 9 }, { kind: 'mandir', width, depth, height: 60 }, { kind: 'bascule', length: 244, gap: 61, side: 17, width: 18, deck: 9, height: 60 },
-      ...(['bullet', 'spike', 'wedge', 'flared', 'peaked', 'stepped', 'vault', 'twisted'] as const).map((form) => ({ kind: 'skyscraper', width, depth, height: 60, form }) as const),
+      ...(['bullet', 'spike', 'wedge', 'blade', 'flared', 'peaked', 'stepped', 'vault', 'twisted'] as const).map((form) => ({ kind: 'skyscraper', width, depth, height: 60, form }) as const),
     ];
     for (const shape of high) expect([shape.kind, Math.round(highest(shape))]).toEqual([shape.kind, shape.kind === 'stpauls' ? 111 : 60]);
     // The capsules of the wheel and the masts of the tent stand out.

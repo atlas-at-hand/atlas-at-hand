@@ -27,6 +27,8 @@ from atlas.importers.osm import Feature
 SMALLEST, MIDDLE = (28, 48), 3000
 # Years from old maps came with these ranges, and stand for the first map that shows a house.
 FROM_MAPS = {(1880, 1899), (1900, 1919), (1920, 1939)}
+# Until these years hardly any house was taller than this many metres. The taller ones took the place of others in the years after.
+TALL, REBUILT = ((1890, 27), (1950, 40)), (1955, 2005)
 # Streets and whole estates were built in one go, over about this many metres.
 TERRACE = 130
 TOWER = 46
@@ -80,7 +82,8 @@ def _of_a_castle(tags: dict[str, str]) -> bool:
     return tags["building"] == "ruins" or (tags["building"] == "castle" and tags.get("name", "Tower").endswith("Tower"))
 
 
-def houses(features: list[Feature], taken: set[str], growth: Growth, data_dir: Path, seed: int = 1890) -> list[House]:
+def houses(features: list[Feature], taken: set[str], growth: Growth, data_dir: Path, years: dict[str, int], seed: int = 1890) -> list[House]:
+    """Today's houses. `years` are those of buildings that the sources give wrongly."""
     found = [o for o in today.outlines(features, taken) if o.tags["building"] not in today.SMALL and not _of_a_castle(o.tags) and o.shape.area >= SMALLEST[int(np.hypot(o.middle.x, o.middle.y) > MIDDLE)]]
     shapes = np.array([o.shape for o in found], dtype=object)
     spots = shapely.get_coordinates(shapely.centroid(shapes))
@@ -102,10 +105,16 @@ def houses(features: list[Feature], taken: set[str], growth: Growth, data_dir: P
     part, within = Terraces(seed).at(*spots.T), Terraces(seed + 1).at(*spots.T)
     starts = np.zeros(len(found), int)
     for i, outline in enumerate(found):
+        if outline.name.split(".")[0] in years:
+            starts[i] = years[outline.name.split(".")[0]]
+            continue
         year = today.started(outline.tags, today.dice(outline.name))
         if year is None and i in best:
             key = max(best[i], key=lambda k: (best[i][k], k))
             year = _drawn(key, float(part[i]), outline.middle, bool(listed[i]), growth, rng)
+        # An old map shows an earlier house where such a tall one stands now.
+        if year and not listed[i] and any(height[i] > top and year < until for until, top in TALL):
+            year = int(REBUILT[0] + part[i] * (REBUILT[1] - REBUILT[0]))
         starts[i] = year or 0
     _from_homes(starts, shapes, spots, height, part, within, growth, data_dir)
     out = []
