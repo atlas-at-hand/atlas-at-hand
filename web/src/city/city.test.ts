@@ -162,6 +162,33 @@ describe('shapes', () => {
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
+  it('builds what Athens has, whole and in ruins, with every corner at a place', () => {
+    const corners = (shape: CityIndex['landmarks'][number]['shape'], look: 'whole' | 'early' | 'ruin' | 'grass') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const parthenon = { kind: 'greek', width: 30.9, depth: 69.5, step: 1.6, column: 10.4, front: 8, side: 17 } as const;
+    const all: [Parameters<typeof corners>[0], number, number][] = [
+      // The shape, and between which heights its highest point lies.
+      [parthenon, 16, 23], [{ ...parthenon, minaret: 27 }, 26, 29], [{ ...parthenon, gap: [0.3, 0.7], inside: [14, 15, 7] }, 12, 23],
+      [{ kind: 'greek', width: 41, depth: 108, step: 2.4, column: 17, front: 8, side: 20, order: 'corinthian', rows: 2, standing: 16 }, 22, 33],
+      [{ kind: 'erechtheion' }, 8, 13], [{ kind: 'propylaia' }, 9, 18], [{ kind: 'stoa', width: 115, depth: 20, height: 12, storeys: 2 }, 11, 17],
+      [{ kind: 'cavea', diameter: 106, height: 23, orchestra: 22, angle: 190, stage: [46, 7, 8] }, 20, 27], [{ kind: 'stade', length: 255, width: 128, height: 20, track: [33, 205] }, 17, 24],
+      [{ kind: 'portico', width: 52, depth: 50, height: 11, columns: 4, porch: [14, 6], court: 14 }, 10, 17], [{ kind: 'octagon', diameter: 8, height: 12 }, 11, 15],
+      [{ kind: 'shrine', side: 3, foot: 4, height: 10 }, 9, 12], [{ kind: 'sheds', width: 130, depth: 40, height: 7, count: 20 }, 6, 10], [{ kind: 'tower', side: 8, height: 26, stone: true }, 25, 29],
+    ];
+    for (const [shape, low, high] of all) {
+      for (const look of ['whole', 'early', 'ruin', 'grass'] as const) expect(corners(shape, look).flat().every(Number.isFinite), `${shape.kind} ${look}`).toBe(true);
+      const top = Math.max(...corners(shape, 'whole').map(([, , z]) => z!));
+      expect(top, shape.kind).toBeGreaterThan(low);
+      expect(top, shape.kind).toBeLessThan(high);
+    }
+    // Without its roof and its middle a temple is lower and has fewer sides.
+    expect(corners({ ...parthenon, gap: [0.3, 0.7] }, 'ruin').length).toBeLessThan(corners(parthenon, 'whole').length * 1.2);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

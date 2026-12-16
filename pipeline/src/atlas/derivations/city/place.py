@@ -30,10 +30,12 @@ class City:
         return REPO / "content" / self.id
 
 
-# The Forum, the middle of the old city between Hagia Sophia and the land walls, and the square before Notre-Dame.
+# The Forum, the middle of the old city between Hagia Sophia and the land walls, the square before Notre-Dame,
+# and the Acropolis.
 ROME = City("rome", 41.8925, 12.4853)
 CONSTANTINOPLE = City("constantinople", 41.0130, 28.9550)
 PARIS = City("paris", 48.8530, 2.3490)
+ATHENS = City("athens", 37.9715, 23.7260)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

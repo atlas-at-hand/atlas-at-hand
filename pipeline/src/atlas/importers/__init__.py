@@ -24,6 +24,7 @@ from atlas.importers import (
     ign_ground,
     istat_2011,
     legacy_vegetation,
+    osm_greece,
     osm_idf,
     osm_rome,
     osm_turkey,
@@ -57,6 +58,7 @@ DOWNLOADS = {
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
@@ -73,6 +75,7 @@ IN_REPOSITORY = {
     "rome": lambda: REPO / "content" / "rome",
     "constantinople": lambda: REPO / "content" / "constantinople",
     "paris": lambda: REPO / "content" / "paris",
+    "athens": lambda: REPO / "content" / "athens",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
