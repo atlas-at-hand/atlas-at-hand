@@ -27,6 +27,8 @@ export const MATERIAL = {
   water: 14,
   /** Rows of seats that climb a bank. */
   seats: 15,
+  /** Courses of stone between bands of brick, with a few windows. */
+  bands: 16,
 } as const;
 export type Material = (typeof MATERIAL)[keyof typeof MATERIAL];
 
@@ -53,6 +55,7 @@ export const SURFACES = {
   tuff: surface(MATERIAL.blocks, '#b59d77'),
   brick: surface(MATERIAL.plain, '#b9805c'),
   plaster: surface(MATERIAL.plain, '#dcc7a0'),
+  banded: surface(MATERIAL.bands, '#cbbd9f'),
   bronze: surface(MATERIAL.plain, '#a98a4e'),
   granite: surface(MATERIAL.plain, '#b98f7f'),
   tiles: surface(MATERIAL.tiles, '#ad755a'),
@@ -61,6 +64,7 @@ export const SURFACES = {
   foliage: surface(MATERIAL.foliage, '#4c6238'),
   sand: surface(MATERIAL.sand, '#d8bf8e'),
   paving: surface(MATERIAL.terrace, '#cbbfa5'),
+  wood: surface(MATERIAL.blocks, '#8a6a4c'),
   concrete: surface(MATERIAL.terrace, '#c9c5bb'),
   water: surface(MATERIAL.water, '#4f7f86'),
   glass: surface(MATERIAL.glass, '#7f98a8'),

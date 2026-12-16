@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
-import { type CityIndex, nameIn, phaseAt, populationAt, stageAt } from './model';
+import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, stageAt } from './model';
 import { cityNames } from './names';
 import { shapes, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE } from './solids';
@@ -13,6 +13,7 @@ import { inset, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles'
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
 const file = (path: string) => readFileSync(new URL(`../../../shared/gl-case/${path}`, import.meta.url));
 const index = JSON.parse(file('rome/index.json').toString()) as CityIndex;
+const port = JSON.parse(file('constantinople/index.json').toString()) as CityIndex;
 const rome = CITIES[0]!;
 const arena = index.landmarks[0]!;
 
@@ -31,6 +32,7 @@ describe('places', () => {
   it('belong to a city only from close by', () => {
     expect(cityUnder({ lat: 41.9, lon: 12.5, height: 5_000 })?.id).toBe('rome');
     expect(cityUnder({ lat: 41.9, lon: 12.5, height: 50_000 })).toBeNull();
+    expect(cityUnder({ lat: 41.03, lon: 29, height: 5_000 })?.id).toBe('constantinople');
     expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
   });
 });
@@ -83,6 +85,31 @@ describe('years', () => {
     const names = cityNames(index, 100, 'arena');
     expect(names.map(({ text }) => text)).toEqual(['First Arena', 'Flat Hill']);
     expect(names[0]).toMatchObject({ id: 'arena', furthest: Infinity });
+  });
+});
+
+describe('a city by the sea', () => {
+  it('changes its name', () => {
+    expect([-500, 329, 330, 1929, 1930].map((year) => cityNameIn(port, year))).toEqual(['Byzantium', 'Byzantium', 'Constantinople', 'Constantinople', 'Istanbul']);
+    expect(cityNameIn(index, 100)).toBe('Rome');
+  });
+
+  it('draws a mosque under its dome, its minarets higher, and lesser ones without a name', () => {
+    const { runs, solids } = shapes(port);
+    expect(runs.map(({ landmark, from }) => [landmark, from])).toEqual([['mosque', 1470], [null, 1600]]);
+    const heights = (run: (typeof runs)[number]) => {
+      const view = new DataView(solids);
+      return Array.from({ length: run.count }, (_, i) => view.getFloat32((run.first + i) * SOLID_STRIDE + 8, true));
+    };
+    expect(Math.max(...heights(runs[0]!))).toBeGreaterThan(10 + 70);
+    expect(Math.max(...heights(runs[0]!))).toBeLessThan(10 + 74);
+    expect(Math.max(...heights(runs[1]!))).toBeLessThan(10 + 31);
+  });
+
+  it('reads the number of houses of a tile beyond what one number holds', () => {
+    const house = [1, 3, 0, 5, 0, 10, 50, 0, 0, 100, 500, 0, 0, 100, 0, 0, 100];
+    const many = new Int16Array([1, 1, 0, 1, ...Array.from({ length: 32_769 }, () => house).flat()]);
+    expect(readTile(many.buffer).groups[0]!.walls.byteLength / WALL_STRIDE).toBe(32_769 * 3);
   });
 });
 

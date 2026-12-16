@@ -3,15 +3,16 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
-from atlas.paths import REPO
 from atlas.importers import (
     africa_6k,
     beyer,
     biome6000,
     blue_marble,
+    copernicus_dem,
     dams,
     gapslip,
     gebco,
+    ghsl_built,
     glac1d,
     glacial_pollen,
     glomap,
@@ -21,21 +22,25 @@ from atlas.importers import (
     istat_2011,
     legacy_vegetation,
     osm_rome,
+    osm_turkey,
     sahara_edge,
     sahara_hydrology,
     sea_ice_index,
     tinitaly,
     world_at_war,
 )
+from atlas.paths import REPO
 
 DOWNLOADS = {
     africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
+    copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
     gebco.SOURCE_ID: gebco.DOWNLOADS,
+    ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
@@ -45,6 +50,7 @@ DOWNLOADS = {
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
+    osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
@@ -52,7 +58,11 @@ DOWNLOADS = {
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
-IN_REPOSITORY = {world_at_war.SOURCE_ID: world_at_war.build, "rome": lambda: REPO / "content" / "rome"}
+IN_REPOSITORY = {
+    world_at_war.SOURCE_ID: world_at_war.build,
+    "rome": lambda: REPO / "content" / "rome",
+    "constantinople": lambda: REPO / "content" / "constantinople",
+}
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
 # several connections at once with 429.

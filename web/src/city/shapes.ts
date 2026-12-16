@@ -71,6 +71,7 @@ export function shapes(index: CityIndex): CityShapes {
     });
   };
   for (const landmark of index.landmarks) run(landmark.id, landmark.phases, () => addLandmark(out, landmark));
+  for (const small of index.minor ?? []) run(null, small.phases, () => addLandmark(out, small));
   for (const line of index.lines) run(null, [line], () => addLine(out, line));
   if (out.count * SOLID_STRIDE > 2 ** 30) throw new Error('the landmarks are too large');
   return { index, solids: out.done(), runs, ways: strips(index.ways) };

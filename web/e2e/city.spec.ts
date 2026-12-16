@@ -94,6 +94,26 @@ test('the search finds a landmark and goes to a year when it stood', async ({ pa
   expect(params(page).get('t')).toBe('81');
 });
 
+// The made-up port at Constantinople's place, where the sea lay 300 metres closer until 1500.
+test('a city by the sea has its name and its shore of the time', async ({ page }) => {
+  test.slow();
+  const problems: string[] = [];
+  page.on('console', (message) => ['error', 'warning'].includes(message.type()) && problems.push(message.text()));
+  const seen = new Set<string>();
+  // Sea in the east of the view, a mosque beside it, land instead of the sea, and then houses with a lesser mosque.
+  for (const [year, name] of [[300, 'Byzantium'], [1480, 'Constantinople'], [1510, 'Constantinople'], [1940, 'Istanbul']] as const) {
+    await open(page, `&lat=41.013&lon=28.957&layers=names,cities&h=900&tilt=45&t=${year}`);
+    await expect(page.getByTestId('city-panel').getByRole('heading', { level: 2 })).toHaveText(name);
+    seen.add((await picture(page)).toString('base64'));
+  }
+  expect(seen.size).toBe(4);
+  expect(problems.filter((text) => !text.includes('GPU stall due to ReadPixels'))).toEqual([]);
+
+  // Any of its names finds it.
+  await page.getByRole('combobox', { name: 'Search' }).fill('constantinop');
+  await expect(page.getByRole('option', { name: /^Istanbul/ })).toBeVisible();
+});
+
 test('the buttons and the keys lean and turn the view, and the link keeps it', async ({ page }) => {
   test.slow();
   await open(page, `${HERE}&h=900&t=200`);

@@ -12,13 +12,13 @@ import {
   dataUrl,
   type VectorSet,
 } from './data/catalogue';
-import { CITIES, cityUnder } from './city/cities';
+import { CITIES, type City, cityUnder, nearestCity } from './city/cities';
 import { type CityIndex, type Landmark, phaseAt, type Stage } from './city/model';
 import { cityNames } from './city/names';
 import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
-import { useFile } from './data/files';
+import { useFile, useFiles } from './data/files';
 import { loadStep, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
@@ -120,13 +120,17 @@ export function App() {
   // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
   const natural = layers.some((layer) => layer.kind === 'landscape');
   const coasts = !state.layers.includes('coastline') && !natural;
-  const citySet = state.layers.includes('cities') ? catalogue?.vectors?.find((set) => set.layer === 'cities') : undefined;
-  const [landmark, setLandmark] = useState<string | null>(null);
-  const near = citySet !== undefined && cityUnder(state.camera) !== null;
-  const cityIndex = useFile<CityIndex>(citySet && (near || searching) ? dataUrl(state.release, citySet.index) : null, failed);
-  const inCity = near ? cityIndex : null;
-  // Away from the city its landmark has no card.
-  useEffect(() => void (!near && setLandmark(null)), [near]);
+  const citySets = useMemo(() => (state.layers.includes('cities') ? catalogue?.vectors?.filter((set) => set.layer === 'cities') ?? [] : []), [catalogue, state.layers]);
+  const under = cityUnder(state.camera);
+  const citySet = citySets.find(({ id }) => id === under?.id);
+  const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
+  const nearestSet = citySets.find(({ id }) => id === nearest?.id);
+  const [chosen, setChosen] = useState<{ city: string; id: string } | null>(null);
+  // Away from its city a landmark has no card.
+  const landmark = chosen !== null && chosen.city === citySet?.id ? chosen.id : null;
+  const cityIndexes = useFiles<CityIndex>(citySets.map((set) => (set === citySet || searching ? dataUrl(state.release, set.index) : null)), failed);
+  const loadedCities = cityIndexes.filter((city) => city !== null);
+  const inCity = loadedCities.find(({ id }) => id === citySet?.id) ?? null;
   const naming = state.layers.includes('names') ? inCity : null;
   const named = useMemo(() => naming && cityNames(naming, state.year, landmark), [naming, state.year, landmark]);
   const comparedNames = useMemo(() => (naming && state.compareYear !== null ? cityNames(naming, state.compareYear, landmark) : null), [naming, state.compareYear, landmark]);
@@ -137,8 +141,9 @@ export function App() {
   const stateTimes = useFile<StateTime[]>(index && searching ? dataUrl(state.release, index.states) : null, failed);
   const found = useMemo(
     () => (index && wars && steps && nameFile && stateTimes
-      ? { countries: index.countries, commanders: index.commanders, states: stateTimes, places: placesOf(nameFile), wars, steps, city: cityIndex } : null),
-    [index, wars, steps, nameFile, stateTimes, cityIndex],
+      ? { countries: index.countries, commanders: index.commanders, states: stateTimes, places: placesOf(nameFile), wars, steps, cities: loadedCities } : null),
+    // The cities' files stay the same once they have loaded.
+    [index, wars, steps, nameFile, stateTimes, loadedCities.map(({ id }) => id).join()],
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
@@ -195,13 +200,13 @@ export function App() {
   };
   const showStage = ({ year, view: { at: [lat, lon], height, tilt, heading } }: Stage) => {
     if (year !== state.year) store.setYear(year);
-    setLandmark(null);
+    setChosen(null);
     store.setInspect(null);
     enter({ lat, lon, height, tilt, heading });
   };
-  const showWhole = () => enter(CITIES[0]!.home);
-  const showLandmark = (found: Landmark | null) => {
-    setLandmark(found?.id ?? null);
+  const showWhole = (city: City) => enter(city.home);
+  const showLandmark = (city: string, found: Landmark | null) => {
+    setChosen(found && { city, id: found.id });
     if (!found) return;
     store.setInspect(null);
     // At another date if it is not there now: when it was whole.
@@ -209,7 +214,7 @@ export function App() {
     if (when !== null) store.setYear(Math.min(when + 1, MAX_YEAR));
     enter({ lat: found.lat, lon: found.lon, height: Math.max(380, found.top * 7), tilt: 60, heading: ((found.turn + 180 + 25 + 540) % 360) - 180 });
   };
-  const showFoundLandmark = ({ landmark: found }: FoundLandmark) => (found ? showLandmark(found) : showWhole());
+  const showFoundLandmark = ({ city, landmark: found }: FoundLandmark) => (found ? showLandmark(city, found) : showWhole(CITIES.find(({ id }) => id === city)!));
   const opening = useRef(0);
   const openStory = useCallback(async (next: Story) => {
     if (!index) return;
@@ -242,7 +247,7 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...vectors.filter((v) => year >= v.first_year), ...(citySet && near ? [citySet] : [])];
+    const mapped = [...shown, ...vectors.filter((v) => year >= v.first_year), ...(citySet ? [citySet] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
     return (
@@ -254,13 +259,13 @@ export function App() {
         regions={scene}
         names={second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
-        city={citySet ? { id: citySet.id, url: dataUrl(state.release, citySet.index), year, landmark } : null}
+        city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
         waiting={status === 'loading' || ((loading || (story !== null && story.step !== null && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
         onPick={(place, found) => {
-          setLandmark(found);
+          setChosen(found !== null && citySet ? { city: citySet.id, id: found } : null);
           store.setInspect(found ? null : place);
         }}
         credits={[...credits]}
@@ -323,18 +328,18 @@ export function App() {
         />
         <DateControl id="date" label={t('date')} year={state.year} wars={wars} onChange={store.setYear} />
         <CompareControl compareYear={state.compareYear} wars={wars} />
-        {inCity && (
+        {inCity && under && (
           <CityPanel
             index={inCity} year={state.year} last={MAX_YEAR} landmark={inCity.landmarks.find(({ id }) => id === landmark) ?? null}
-            onYear={store.setYear} onStage={showStage} onWhole={showWhole} onLandmark={showLandmark}
+            onYear={store.setYear} onStage={showStage} onWhole={() => showWhole(under)} onLandmark={(found) => showLandmark(under.id, found)}
           />
         )}
-        {citySet && !near && !story && (
-          <p className="enter">
-            <button type="button" onClick={showWhole}>{t('cityEnter', { city: citySet.title })}</button>
-            <span>{t('cityEnterText', { city: citySet.title })}</span>
+        {!citySet && !story && CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id).map(({ id, title }) => (
+          <p key={id} className="enter">
+            <button type="button" onClick={() => showWhole(city)}>{t('cityEnter', { city: title })}</button>
+            <span>{t(`cityEnterText.${city.id}`)}</span>
           </p>
-        )}
+        )))}
         {!story && !inCity && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
           <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
@@ -382,7 +387,7 @@ export function App() {
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} names={names} city={citySet ?? null} cityIndex={inCity} />
+          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} names={names} city={citySet ?? null} cities={citySets} cityIndex={inCity} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}

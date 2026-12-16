@@ -225,7 +225,13 @@ export class GlobeMap {
   /** Show a city close up, or none. */
   setCity(city: CityScene | null): void {
     this.city = city;
-    if (city && this.gpu?.city) this.gpu.city.show(city.year, city.landmark);
+    if (this.gpu?.city && this.gpu.city.city.id !== city?.id) {
+      // Far from the first one by now. Its houses take room that the next needs.
+      this.gpu.city.destroy();
+      this.gpu.city = null;
+      this.cityMade = null;
+    }
+    if (city) this.gpu?.city?.show(city.year, city.landmark);
     this.redraw();
   }
 
@@ -360,21 +366,21 @@ export class GlobeMap {
     this.redraw();
   }
 
-  private cityMade: Gpu | null = null;
+  private cityMade: { gpu: Gpu; id: string } | null = null;
 
   /** Prepare the city's layer once the camera comes near it. */
   private async approach(gpu: Gpu, view: View): Promise<void> {
     const scene = this.city;
     const city = scene && CITIES.find(({ id }) => id === scene.id);
-    if (!city || gpu.city || this.cityMade === gpu || view.camera.height > CITY_NEAR || floorAt(view.camera) === MIN_VIEW_HEIGHT) return;
-    this.cityMade = gpu;
+    if (!city || gpu.city || (this.cityMade?.gpu === gpu && this.cityMade.id === city.id) || view.camera.height > CITY_NEAR || floorAt(view.camera) === MIN_VIEW_HEIGHT) return;
+    const made = (this.cityMade = { gpu, id: city.id });
     const fail = (error: unknown) => {
       if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
     };
     this.loading++;
     try {
       const layer = await CityLayer.create(gpu.device, city, scene.url, this.url, () => this.redraw(), fail);
-      if (this.gpu !== gpu || this.destroyed) return layer.destroy();
+      if (this.gpu !== gpu || this.destroyed || this.city?.id !== city.id || this.cityMade !== made) return layer.destroy();
       gpu.city = layer;
       if (this.city) layer.show(this.city.year, this.city.landmark);
     } catch (error) {

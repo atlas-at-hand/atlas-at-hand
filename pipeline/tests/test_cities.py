@@ -1,4 +1,4 @@
-"""The city of Rome: its hand-written files, and the rules that make houses, ground and years."""
+"""The cities close up: their hand-written files, and the rules that make houses, ground and years. Rome stands for what they share."""
 
 import gzip
 import json
@@ -10,8 +10,24 @@ import shapely.affinity
 from made_up_city import LANDMARKS, write_city
 from PIL import Image
 
-from atlas.derivations.rome import fabric, ground, landmarks, modern, place
-from atlas.derivations.rome.buildings import HIP, RING, Building, inset, roofed
+from atlas.derivations.city import ground, landmarks, lots, place, today
+from atlas.derivations.city.buildings import HIP, RING, Building, inset, roofed
+from atlas.derivations.constantinople import built, mosques, shores
+from atlas.derivations.constantinople import fabric as byzantine
+from atlas.derivations.rome import fabric
+from atlas.importers.osm import Feature
+
+
+@pytest.fixture(autouse=True)
+def rome():
+    with place.visit(place.ROME):
+        yield
+
+
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE], ids=lambda city: city.id)
+def each(request):
+    with place.visit(request.param):
+        yield request.param
 
 
 def flat(z=20.0):
@@ -23,10 +39,10 @@ def block(x, y, start, end=place.NOW, size=20.0, **more):
 
 
 def test_places_go_to_the_plane_and_back():
-    assert place.spot([place.LAT, place.LON]) == pytest.approx((0, 0))
-    x, y = place.spot([place.LAT + 0.01, place.LON + 0.01])
+    assert place.spot([place.ROME.lat, place.ROME.lon]) == pytest.approx((0, 0))
+    x, y = place.spot([place.ROME.lat + 0.01, place.ROME.lon + 0.01])
     assert (x, y) == pytest.approx((827.6, 1112), abs=1)
-    assert place.to_globe(x, y) == pytest.approx((place.LON + 0.01, place.LAT + 0.01))
+    assert place.to_globe(x, y) == pytest.approx((place.ROME.lon + 0.01, place.ROME.lat + 0.01))
 
 
 def test_a_rectangle_faces_the_way_it_is_turned():
@@ -39,7 +55,7 @@ def test_hand_written_years():
     assert [place.year(v) for v in (79, "509 BCE", "now")] == [79, -508, place.NOW]
 
 
-def test_the_stages_and_the_population_run_forwards():
+def test_the_stages_and_the_population_run_forwards(each):
     stages = [place.year(s["year"]) for s in place.content("stages")]
     people = place.content("population")
     assert stages == sorted(set(stages)) and stages[0] == -999
@@ -49,7 +65,7 @@ def test_the_stages_and_the_population_run_forwards():
     assert all(s["sources"] and s["text"] for s in place.content("stages"))
 
 
-def test_every_landmark_has_what_the_page_needs():
+def test_every_landmark_has_what_the_page_needs(each):
     entries = place.content("landmarks")
     assert len({e["id"] for e in entries}) == len(entries)
     for e in entries:
@@ -72,13 +88,13 @@ def test_a_roof_rises_over_the_outline():
     np.testing.assert_allclose(inset(ring, 2), [(2, 2), (18, 2), (18, 8), (2, 8)])
     assert roofed(block(0, 0, 100), 0.4).roof == HIP
     court = block(0, 0, 100, size=40)
-    court.shape = fabric.courtyard(court.shape, 8)
+    court.shape = lots.courtyard(court.shape, 8)
     assert len(court.shape.interiors) == 1 and roofed(court, 0.4).roof == RING
 
 
 def test_lots_fill_a_block_without_overlap():
     area = shapely.box(0, 0, 200, 120)
-    found = list(fabric.lots(area, block=4000, lot=300, gap=5, rng=np.random.default_rng(1)))
+    found = list(lots.lots(area, block=4000, lot=300, gap=5, rng=np.random.default_rng(1)))
     assert 40 < len(found) < 110
     whole = shapely.union_all(found)
     assert area.buffer(1).contains(whole)
@@ -88,20 +104,20 @@ def test_lots_fill_a_block_without_overlap():
 
 def test_the_box_around_a_shape_holds_it_and_is_the_smallest():
     turned = shapely.affinity.rotate(shapely.box(0, 0, 30, 10), 27)
-    assert shapely.Polygon(fabric.box_around(turned)).area == pytest.approx(300)
+    assert shapely.Polygon(lots.box_around(turned)).area == pytest.approx(300)
     rng = np.random.default_rng(3)
     for _ in range(300):
         shape = shapely.MultiPoint(rng.normal(size=(8, 2)) * (900, 200)).convex_hull
-        box = shapely.Polygon(fabric.box_around(shape))
+        box = shapely.Polygon(lots.box_around(shape))
         assert box.buffer(0.01).contains(shape)
         assert box.area <= shape.envelope.area * 1.0001
 
 
 def test_land_lost_while_cutting_is_an_error(monkeypatch):
     # Once a box without area lost a third of the early city, and nothing said so.
-    monkeypatch.setattr(fabric, "box_around", lambda piece: np.array([(0, 0), (200, 0), (200, 2), (0, 2)], float))
+    monkeypatch.setattr(lots, "box_around", lambda piece: np.array([(0, 0), (200, 0), (200, 2), (0, 2)], float))
     with pytest.raises(ValueError, match="got lost"):
-        list(fabric.halves(shapely.box(0, 0, 200, 120), 400, 5, np.random.default_rng(1)))
+        list(lots.halves(shapely.box(0, 0, 200, 120), 400, 5, np.random.default_rng(1)))
 
 
 def test_no_quarter_of_the_ancient_city_is_left_out():
@@ -109,7 +125,7 @@ def test_no_quarter_of_the_ancient_city_is_left_out():
     river = shapely.box(-9000, -9000, -8999, -8999)
     found = fabric.ancient(geography, flat(30.0), river)
     for year, outline in ((-389, -599), (-150, -199), (150, 100)):
-        shape = dict(fabric.outlines(geography["growth"]))[outline]
+        shape = dict(lots.outlines(geography["growth"]))[outline]
         standing = shapely.STRtree([b.shape for b in found if b.start <= year < b.end and b.kind != "ruin"])
         opened = [place.area(s["area"]) for s in geography["gardens"] if place.year(s["from"]) <= year < place.year(s["to"])]
         inside = shape.difference(shapely.union_all(opened)).buffer(-70)
@@ -120,8 +136,8 @@ def test_no_quarter_of_the_ancient_city_is_left_out():
 
 
 def test_a_house_comes_between_the_outlines_around_it():
-    entries = [{"year": -500, "circles": [{"at": [place.LAT, place.LON], "radius": 100}]}, {"year": 100, "circles": [{"at": [place.LAT, place.LON], "radius": 500}]}]
-    growth = fabric.Growth(entries, np.random.default_rng(1))
+    entries = [{"year": -500, "circles": [{"at": [place.ROME.lat, place.ROME.lon], "radius": 100}]}, {"year": 100, "circles": [{"at": [place.ROME.lat, place.ROME.lon], "radius": 500}]}]
+    growth = lots.Growth(entries, np.random.default_rng(1))
     assert all(-500 <= growth.year(shapely.Point(300, 0)) < 100 for _ in range(50))
     assert growth.year(shapely.Point(0, 0)) < -500
     assert growth.year(shapely.Point(900, 0)) is None
@@ -143,10 +159,10 @@ def test_a_lost_bridge_moves_to_the_water():
 
 def test_years_in_openstreetmap():
     rng = np.random.default_rng(1)
-    assert modern.started({"start_date": "1936-05-01"}, rng) == 1936
-    assert 1501 <= modern.started({"start_date": "C16"}, rng) <= 1600
-    assert modern.started({"start_date": "unknown"}, rng) is None and modern.started({}, rng) is None
-    assert modern.number("12,5 m") == 12.5 and modern.number("tall") is None
+    assert today.started({"start_date": "1936-05-01"}, rng) == 1936
+    assert 1501 <= today.started({"start_date": "C16"}, rng) <= 1600
+    assert today.started({"start_date": "unknown"}, rng) is None and today.started({}, rng) is None
+    assert today.number("12,5 m") == 12.5 and today.number("tall") is None
 
 
 def test_the_ground_is_level_under_a_floor_and_slopes_back():
@@ -163,7 +179,7 @@ def test_the_cover_holds_the_years_of_a_town_and_leaves_out_a_farm(tmp_path):
     ground.write_cover(tmp_path / "cover.webp", [*town, *later, block(6000, 0, 100), block(0, 3000, 100, paved=False)], [])
     codes = np.asarray(Image.open(tmp_path / "cover.webp").convert("RGB")).astype(int)
     step = 2 * place.HALF / ground.COVER_CELLS
-    cell = lambda x, y: codes[int((place.HALF - y) // step), int((x + place.HALF) // step)].tolist()  # noqa: E731
+    cell = lambda x, y: codes[int((place.HALF - y) // step), int((x + place.HALF) // step)].tolist()
     years = [int(ground.year_code(np.array(y), s)) for y, s in ((-100, ground.OLD_YEARS), (500, ground.OLD_YEARS), (1950, ground.NEW_YEARS))]
     assert cell(5, 5) == [*years[:2], 0] and cell(3005, 5) == [0, 0, years[2]]
     assert cell(6000, 0) == cell(0, 3000) == cell(1000, 1000) == [0, 0, 0]
@@ -179,3 +195,76 @@ def test_a_tile_holds_its_houses_and_trees(tmp_path):
         houses, trees = houses + head[1], trees + head[2]
     assert (houses, trees) == (98, 1)
     assert index["landmarks"][0]["earlier"] == {"name": "First Arena", "until": 200}
+
+
+def test_a_city_is_only_known_while_it_is_visited():
+    with place.visit(place.CONSTANTINOPLE):
+        assert place.spot([41.0130, 28.9550]) == pytest.approx((0, 0))
+    assert place.here() is place.ROME
+
+
+def test_a_mosque_stands_behind_its_court():
+    with place.visit(place.CONSTANTINOPLE):
+        outline = place.rectangle(0, 0, 40, 80, turn=0)
+        entry = {"turn": 0, "shape": {"kind": "mosque", "width": 40, "depth": 40, "height": 15, "dome": 20, "top": 30, "court": [40, 40]}}
+        assert landmarks.spot_of(entry, outline) == pytest.approx((0, -20), abs=0.1)
+        # An outline of the hall alone is its place.
+        assert landmarks.spot_of(entry, place.rectangle(0, 0, 40, 45, turn=0)) == pytest.approx((0, 0), abs=0.1)
+
+
+def test_the_sea_lies_to_the_right_of_the_coast():
+    with place.visit(place.CONSTANTINOPLE):
+        lon, lat = place.to_globe([0, 0], [20_000, -20_000])
+        # Going south, the right hand is the west.
+        coast = Feature("w1", {"natural": "coastline"}, shapely.LineString(np.column_stack([lon, lat])))
+        water = shores.sea([coast], [], flat())
+        assert water.contains(shapely.Point(-500, 0)) and not water.contains(shapely.Point(500, 0))
+
+
+def test_won_land_is_water_until_its_year():
+    shore = shores.Shores(shapely.box(-1000, -1000, 0, 1000), [(1580, shapely.box(0, -100, 100, 100)), (1958, shapely.box(0, 300, 100, 500))])
+    harbour, road = shapely.Point(50, 0), shapely.Point(50, 400)
+    assert shore.years == [1580, 1958]
+    assert [(shore.before(y).contains(harbour), shore.before(y).contains(road)) for y in shore.years] == [(True, True), (False, True)]
+    assert shore.land_since(harbour) == 1580 and shore.land_since(shapely.Point(500, 0)) is None
+
+
+def test_the_sea_keeps_its_islands_and_loses_specks():
+    water = shapely.box(0, 0, 500, 500).difference(shapely.union_all([shapely.box(100, 100, 120, 120), shapely.box(300, 300, 340, 340)]))
+    left = shores.without_specks(water)
+    assert left.contains(shapely.Point(110, 110)) and not left.contains(shapely.Point(320, 320))
+
+
+def test_the_shores_of_constantinople_keep_its_monuments_dry():
+    with place.visit(place.CONSTANTINOPLE):
+        fills = [place.area(e["area"]) for e in place.content("geography")["fills"]]
+        for entry in place.content("landmarks"):
+            first = place.year(entry["phases"][0][0])
+            if "at" in entry and entry.get("base") != "low" and first < 1100:
+                assert not any(fill.contains(shapely.Point(place.spot(entry["at"]))) for fill in fills), entry["id"]
+
+
+def test_a_quarter_empties_and_fills_lot_by_lot():
+    quarter = byzantine.Quarter("made up", shapely.box(0, 0, 1, 1), np.array([0, 100, 200, 300, 400]), np.array([0, 1, 0.2, 0.8, 0]), 360)
+    rng = np.random.default_rng(1)
+    assert len(quarter.spans(0.1, rng)) == 1 and len(quarter.spans(0.5, rng)) == 2 and len(quarter.spans(0.9, rng)) == 1
+    ranks = rng.random(400)
+    standing = sum(any(a <= 200 < b for a, b in quarter.spans(r, rng)) for r in ranks)
+    assert standing / 400 == pytest.approx(0.2, abs=0.07)
+
+
+def test_new_houses_share_out_as_the_built_ground_grew():
+    row = np.array([0, 0, 0, 1000, 1000, 2000, 2000, 2000, 2000, 2000], float)
+    years = built.years(np.tile(row, (200, 1)), np.linspace(0.001, 0.999, 200))
+    assert years.min() >= 1985 and years.max() <= 2000
+    assert np.mean(years <= 1990) == pytest.approx(0.5, abs=0.02)
+
+
+def test_lesser_mosques_look_away_from_mecca():
+    with place.visit(place.CONSTANTINOPLE):
+        shape = shapely.geometry.polygon.orient(place.rectangle(0, 0, 18, 24, turn=325))
+        row = today.Outline("w1.0", {"building": "mosque", "start_date": "1562"}, shape, shape.centroid)
+        nothing = shapely.Polygon()
+        (found,), names, land = mosques.minor([row], flat(), shapely.box(-99, -99, 99, 99), nothing, shores.Shores(nothing, []), nothing)
+    assert found["turn"] == pytest.approx(325, abs=0.5) and found["phases"][0]["from"] == 1562
+    assert names == {"w1.0"} and len(land) == 1

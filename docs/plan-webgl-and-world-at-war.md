@@ -301,6 +301,15 @@ Added after the plan, at Mats's request. Zooming in on Rome, or "Go to Rome" in 
 - **Size:** 14 MB on disk for all dates, of which a view loads only the tiles it sees.
 - **Licence:** the houses, streets and trees follow OpenStreetMap's ODbL (`NOTICE.md`).
 
+## The city of Constantinople (2026-12-16)
+
+The second city, built like Rome and from the same code: Byzantium from 660 BCE, Constantinople from 330, Istanbul from 1930, in 29 stages.
+
+- **What is known:** 145 landmarks are placed and sized by published figures, and 368 lesser mosques have the place and size they have today. Today's streets, house outlines and shore are OpenStreetMap's.
+- **What is estimated:** every house of the Greek and Byzantine city is made up, as many in each quarter and century as it is thought to have had. The wooden houses of the Ottoman city stand on today's lots, inside outlines drawn by hand for 8 dates. Outside the old towns, houses share out over the years as the built ground that satellites saw grew there since 1975. The shore is today's without the land won from the sea, drawn by hand for 6 dates. The ground is estimated from a model of roofs and treetops.
+- **Speed** on an M1 while the map turns: 55 frames a second at a phone's size, and 37 on a large sharp screen. It has not been measured on a real phone.
+- **Size:** 20 MB on disk for all dates.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

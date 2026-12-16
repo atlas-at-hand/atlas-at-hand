@@ -1,7 +1,9 @@
 // The cities the atlas shows close up, as they looked at each date.
 
+export type CityId = 'rome' | 'constantinople';
+
 export interface City {
-  id: string;
+  id: CityId;
   lat: number;
   lon: number;
   /** The camera can go down to the ground this far from the middle, in metres. */
@@ -15,17 +17,28 @@ export const CITIES: readonly City[] = [
     id: 'rome', lat: 41.8925, lon: 12.4853, reach: 13_000,
     home: { lat: 41.8925, lon: 12.4853, height: 3_200, tilt: 58, heading: -35 },
   },
+  {
+    // From over the Sea of Marmara's end, with the old city before it and the Golden Horn behind.
+    id: 'constantinople', lat: 41.013, lon: 28.955, reach: 13_000,
+    home: { lat: 41.0125, lon: 28.9665, height: 4_200, tilt: 60, heading: -48 },
+  },
 ];
 
 /** Below this height, in metres, the panel and the names on the map are the city's. */
 const CLOSE = 32_000;
 const DEGREE = (6_371_008.8 * Math.PI) / 180;
 
+type Place = { lat: number; lon: number };
+
+/** Metres from a place to a city's middle, well enough for places near it. */
+const metresTo = (city: City, { lat, lon }: Place) => Math.hypot((((lon - city.lon + 540) % 360) - 180) * Math.cos((city.lat * Math.PI) / 180), lat - city.lat) * DEGREE;
+
 /** The city that a camera looks at from close by. */
-export function cityUnder({ lat, lon, height }: { lat: number; lon: number; height: number }): City | null {
+export function cityUnder({ height, ...place }: Place & { height: number }): City | null {
   if (height > CLOSE) return null;
-  return CITIES.find((city) => {
-    const away = Math.hypot((lon - city.lon) * Math.cos((city.lat * Math.PI) / 180), lat - city.lat) * DEGREE;
-    return away < city.reach * 1.2;
-  }) ?? null;
+  return CITIES.find((city) => metresTo(city, place) < city.reach * 1.2) ?? null;
 }
+
+/** The nearest of some cities, which the map gets ready first. */
+export const nearestCity = (place: Place, ids: readonly string[]): City | null =>
+  CITIES.filter(({ id }) => ids.includes(id)).sort((a, b) => metresTo(a, place) - metresTo(b, place))[0] ?? null;

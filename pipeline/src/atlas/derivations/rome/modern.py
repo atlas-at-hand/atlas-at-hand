@@ -7,52 +7,29 @@ the city instead, and its houses before about 1450 are lower ones on today's lot
 
 from __future__ import annotations
 
-import re
-import zlib
-
 import numpy as np
 import shapely
 from rasterio.warp import transform
 from scipy.spatial import cKDTree
 
-from atlas.derivations.rome import place
-from atlas.derivations.rome.buildings import Building, clean, roofed
-from atlas.derivations.rome.fabric import Growth, outlines
+from atlas.derivations.city import place, today
+from atlas.derivations.city.buildings import Building, roofed
+from atlas.derivations.city.lots import Growth, outlines
+from atlas.derivations.city.today import (
+    CHURCHES,
+    HALLS,
+    HOUSES,
+    SMALL,
+    dice,
+    number,
+    started,
+)
 from atlas.importers import istat_2011
 from atlas.importers.istat_2011 import PERIODS, Section
-from atlas.importers.osm_rome import Feature
+from atlas.importers.osm import Feature
 
-# Not houses, or not above the ground.
-LEAVE = {"no", "roof", "ruins", "construction", "collapsed", "proposed", "bridge", "tent", "carport", "grandstand"}
-HALLS = {"industrial", "warehouse", "retail", "supermarket", "hangar", "train_station", "commercial", "sports_hall", "sports_centre", "arena",
-         "greenhouse", "storage_tank", "silo", "barn", "stable", "farm_auxiliary", "transportation", "parking", "stadium"}
-SMALL = {"garage", "garages", "shed", "hut", "kiosk", "service", "cabin", "container", "toilets", "greenhouse", "guardhouse"}
-HOUSES = {"house", "detached", "villa", "bungalow", "semidetached_house", "terrace", "farm"}
-CHURCHES = {"church", "chapel", "basilica", "cathedral", "monastery", "convent", "mosque", "temple", "baptistery"}
 # The census counts everything before 1919 in one period. Outside the old centre that is mostly the capital's first growth.
 FIRST_PERIOD = 1873
-CENTURY = re.compile(r"^C(\d{1,2})$")
-
-
-def dice(name: str) -> np.random.Generator:
-    """The same throws for the same building in every run."""
-    return np.random.default_rng(zlib.crc32(name.encode()))
-
-
-def started(tags: dict[str, str], rng: np.random.Generator) -> int | None:
-    """The year of `start_date`, where it says one or a century."""
-    text = tags.get("start_date", "").strip("~ ")
-    if match := CENTURY.match(text):
-        century = int(match[1])
-        return int(rng.integers(century * 100 - 99, century * 100 + 1))
-    if match := re.match(r"^(1[0-9]{3}|20[0-2][0-9])\b", text):
-        return int(match[1])
-    return None
-
-
-def number(text: str | None) -> float | None:
-    match = re.match(r"^\s*(\d+(?:[.,]\d+)?)", text or "")
-    return float(match[1].replace(",", ".")) if match else None
 
 
 class Census:
@@ -119,31 +96,18 @@ def looks(tags: dict[str, str], area: float, year: int, old: bool, away: float, 
 
 def buildings(features: list[Feature], sections: list[Section], geography: dict, taken: set[str], seed: int = 1950) -> list[Building]:
     """Everything that stands today and what stood on the lots of the old centre before. `taken` are the landmarks' outlines."""
-    rows = []
-    for feature in features:
-        use = feature.tags.get("building")
-        if use is None or use in LEAVE or feature.id in taken or not feature.shape.geom_type.endswith("Polygon"):
-            continue
-        if feature.tags.get("location") == "underground" or (number(feature.tags.get("layer")) or 0) < 0 or feature.tags.get("layer", "").startswith("-"):
-            continue
-        for part, shape in enumerate(shapely.get_parts(place.plane(feature.shape))):
-            middle = shape.centroid
-            if shape.area < 14 or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
-                continue
-            outline = clean(shape, 0.45)
-            if outline is not None and outline.area >= 14:
-                rows.append((f"{feature.id}.{part}", feature.tags, outline, middle))
-    lon, lat = place.to_globe([r[3].x for r in rows], [r[3].y for r in rows])
+    rows = today.outlines(features, taken)
+    lon, lat = place.to_globe([r.middle.x for r in rows], [r.middle.y for r in rows])
     census = Census(sections)
     east, north = transform("EPSG:4326", istat_2011.CRS, lon, lat)
-    years = census.years(census.find(np.array(east), np.array(north)), [r[0] for r in rows])
+    years = census.years(census.find(np.array(east), np.array(north)), [r.name for r in rows])
     rng = np.random.default_rng(seed)
     later = Growth(geography["later"], rng, before=100)
     old_town = shapely.prepared.prep(outlines(geography["later"])[-1][1])
     dated = [(e, shapely.prepared.prep(place.line(e["along"]).buffer(e["beside"]))) for e in geography["dated"]]
     out: list[Building] = []
-    for (name, tags, shape, middle), drawn in zip(rows, years.tolist(), strict=True):
-        own = dice(name)
+    for row, drawn in zip(rows, years.tolist(), strict=True):
+        tags, shape, middle, own = row.tags, row.shape, row.middle, dice(row.name)
         known = started(tags, own) or next((e["year"] for e, area in dated if area.contains(middle) and shape.area > 250), None)
         old = old_town.contains(middle)
         reached = later.year(middle) if old else None
@@ -174,42 +138,4 @@ def buildings(features: list[Feature], sections: list[Section], geography: dict,
         else:
             before = Building(low, "palazzo", min(height, own.uniform(8, 14)), reached, year, seed=int(own.integers(1, 32000)))
             out.append(roofed(before, 0.36))
-    return out
-
-
-# Width in metres and the class of `Way` on the map, per kind of road.
-ROADS = {"motorway": (12, "asphalt"), "trunk": (13, "asphalt"), "primary": (13, "asphalt"), "secondary": (11, "asphalt"), "tertiary": (8.5, "asphalt")}
-
-
-def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray) -> list[dict]:
-    """Today's larger roads and railways. A road takes its year from the houses along it."""
-    groups: dict[tuple, list] = {}
-    for feature in features:
-        kind = feature.tags.get("highway")
-        rail = feature.tags.get("railway") == "rail" and "service" not in feature.tags
-        if feature.shape.geom_type != "LineString" or feature.tags.get("tunnel") or (kind not in ROADS and not rail):
-            continue
-        shape = place.plane(feature.shape)
-        shape = shape.intersection(shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF))
-        for piece in shapely.get_parts(shape):
-            if piece.geom_type != "LineString" or piece.length < 8:
-                continue
-            middle = piece.interpolate(0.5, normalized=True)
-            if rail:
-                year = 1890
-            else:
-                _, near = built.query([middle.x, middle.y], k=25)
-                year = int(np.clip(np.quantile(starts[near], 0.3) // 10 * 10, 1880, 2000))
-                if kind == "motorway":
-                    year = max(year, 1962)
-            if old_town.contains(middle):
-                year = 1888
-            width, surface = (5.0, "rail") if rail else ROADS[kind]
-            groups.setdefault((year, width, surface), []).append(piece)
-    out = []
-    for (year, width, surface), pieces in sorted(groups.items()):
-        merged = shapely.line_merge(shapely.union_all(pieces))
-        for piece in shapely.get_parts(merged):
-            points = np.array(piece.simplify(0.8).coords)
-            out.append({"from": year, "to": place.NOW, "width": width, "surface": surface, "points": np.round(points, 1).tolist()})
     return out

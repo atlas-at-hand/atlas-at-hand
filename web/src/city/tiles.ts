@@ -1,4 +1,4 @@
-// Houses and trees of one tile, from the pipeline's file (atlas/derivations/rome/buildings.py) to what the GPU draws.
+// Houses and trees of one tile, from the pipeline's file (atlas/derivations/city/buildings.py) to what the GPU draws.
 
 import earcut from 'earcut';
 import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './materials';
@@ -50,6 +50,11 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#a9785a', '#b1866a', '#9c7a62'), { flats: some('#8d8a5e', '#7f8656', '#9a8f68') }),
   style(MATERIAL.windows, 4.5, 4, some('#d8bd92', '#cfa981', '#e0cca8'), { tiled: 95 }),
   style(MATERIAL.glass, 3, 3.6, some('#8ea3b0', '#7f98a8', '#a3b3bb')),
+  // byzantine, wooden, block (of flats in Istanbul), mosque
+  style(MATERIAL.windows, 3.6, 3.6, some('#b98a68', '#c49a78', '#ad7d5e', '#cbb08c', '#b3957a'), { ...OLD, tiled: 84 }),
+  style(MATERIAL.windows, 2.3, 3.1, some('#8a6d52', '#7a6049', '#9c8468', '#a89270', '#96584a', '#b3a083', '#6f5a48', '#8f7a5f'), { tiled: 98 }),
+  style(MATERIAL.flats, 3.2, 3, some('#e2dccf', '#d9cdb9', '#e6d9c2', '#cfc6ba', '#d8bda0', '#dcd6d0', '#c9b8a0', '#d6c7b8', '#bfc4c4'), { tiled: 74 }),
+  style(MATERIAL.windows, 4.5, 5, some('#cfc9b9', '#c4beae', '#d8d3c5'), { roofs: some('#8b9498', '#848d92', '#949da0'), flats: some('#9aa1a3', '#8f979a') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
@@ -72,7 +77,7 @@ export interface TileMesh {
 }
 
 /** Houses that were gone by this year go in a group of their own, so that a date draws few that it does not show. */
-const AGES = [-100, 900, 9_999];
+const AGES = [-100, 900, 1460, 1800, 9_998, 9_999];
 
 class Bytes {
   private view = new DataView(new ArrayBuffer(1 << 15));
@@ -112,7 +117,7 @@ export function inset(ring: readonly Flat[], by: number): Flat[] {
 export function readTile(file: ArrayBuffer): TileMesh {
   const data = new Int16Array(file);
   if (data[0] !== VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION}`);
-  const [, houses, trees] = [data[0], data[1]!, data[2]!];
+  const [houses, trees] = [data[1]! + 32_768 * data[3]!, data[2]!];
   const groups = AGES.map(() => ({ from: Infinity, to: -Infinity, walls: new Bytes(), roofs: new Bytes(), corners: [] as number[] }));
   let at = 4;
   for (let i = 0; i < houses; i++) {

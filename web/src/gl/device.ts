@@ -9,7 +9,7 @@ const UPLOAD_PIXELS = 1_200_000;
 export const UNITS = {
   overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6, colours: 7, holders: 8, drawn: 9, marks: 10,
   marksBefore: 11, pictureOverview: 12, pictureTiles: 13, picturePages: 14, change: 15, present: 16, shares: 17, wild: 18,
-  ground: 19, innerGround: 20, cover: 21, land: 22, shade: 23, picture: 24,
+  ground: 19, innerGround: 20, cover: 21, land: 22, shade: 23, picture: 24, shore: 25,
 } as const;
 export type Sampler = keyof typeof UNITS;
 

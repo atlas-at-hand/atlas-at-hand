@@ -1,7 +1,7 @@
 // The panel of a city while the map is close to it: the stage of its history, its people, and its landmarks.
 
 import { formatYear } from '../chronology';
-import { type CityIndex, type Landmark, nameIn, phaseAt, populationAt, type Stage, stageAt } from '../city/model';
+import { type CityIndex, cityNameIn, type Landmark, nameIn, phaseAt, populationAt, type Stage, stageAt } from '../city/model';
 import { eraLabels, locale, t } from '../i18n';
 import { exact, PopulationChart, range, rounded } from './PopulationChart';
 
@@ -53,7 +53,7 @@ export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhol
   return (
     <section className="war city" data-testid="city-panel">
       {landmark && <LandmarkCard landmark={landmark} year={year} onClose={() => onLandmark(null)} />}
-      <h2>{index.name}</h2>
+      <h2>{cityNameIn(index, year)}</h2>
       <nav className="steps">
         <button type="button" disabled={at <= 0} onClick={() => onStage(stages[at - 1]!)}>{t('cityEarlier')}</button>
         <span>{at < 0 ? '' : t('cityStageAt', { number: at + 1, total: stages.length })}</span>

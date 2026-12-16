@@ -1,4 +1,4 @@
-"""The landmarks, walls, bridges and aqueducts of content/rome, put on the ground, with the land each of them takes."""
+"""The landmarks, walls, bridges and aqueducts of content/<city>, put on the ground, with the land each of them takes."""
 
 from __future__ import annotations
 
@@ -6,20 +6,22 @@ import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from atlas.derivations.rome import place
-from atlas.derivations.rome.buildings import Building
-from atlas.importers.osm_rome import Feature
+from atlas.derivations.city import place
+from atlas.derivations.city.buildings import Building
+from atlas.derivations.city.lots import box_around
+from atlas.importers.osm import Feature
 
 WIKI = "https://en.wikipedia.org/wiki/"
 # The kinds that web/src/city/model.ts knows.
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
-         "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline"}
+         "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
+         "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
-# Columns and the like take no land from the houses around them.
 # These have a level floor, so the ground under them is made level.
-LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade"}
+LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin"}
 # Streets and squares around them, in metres.
-AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8}
+AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6}
+# These take hardly any land from the houses around them.
 SLIGHT = {"column", "obelisk", "statue"}
 
 
@@ -54,6 +56,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind in ("spire", "forum"):
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "fort":
+        return shapely.union_all([shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]]), *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
+    if kind == "hanging":
+        # The towers stand in the water or beside it, and the road runs high over the houses.
+        return shapely.Point(x, y).buffer(2)
+    if kind == "gate":
+        return place.rectangle(x, y, shape["width"] + 2 * shape["tower"], shape["tower"] * 1.1, turn)
+    if kind == "mosque" and shape.get("court"):
+        a, (wide, deep) = np.radians(turn), shape["court"]
+        away = (shape["depth"] + deep) / 2
+        return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(x + np.sin(a) * away, y + np.cos(a) * away, wide, deep, turn)])
     if kind in SLIGHT:
         return shapely.Point(x, y).buffer(shape["height"] * 0.12)
     width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
@@ -67,14 +82,43 @@ def top(shape: dict) -> float:
     """Metres from the ground to the highest point, for the name."""
     highs = [shape.get("height", 0), shape.get("podium", 0) + shape.get("column", 0) * 1.4 + shape.get("width", 0) * 0.15 if shape["kind"] == "temple" else 0]
     dome = shape.get("dome")
-    if isinstance(dome, dict):
+    if "top" in shape and shape["kind"] != "drum":
+        highs.append(shape["top"])
+    elif isinstance(dome, dict):
         highs.append(dome["top"])
     elif dome:
         highs.append(dome if shape["kind"] == "basilica" else shape["height"] + dome)
     if isinstance(shape.get("tower"), dict):
         highs.append(shape["tower"]["height"])
-    highs += [d["top"] for d in shape.get("domes", [])] + [t["height"] for t in shape.get("towers", [])]
+    if isinstance(shape.get("domes"), list):
+        highs += [d["top"] for d in shape["domes"]]
+    if isinstance(shape.get("towers"), list):
+        highs += [t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
     return float(max(highs))
+
+
+def placed(shape: dict, x: float, y: float) -> dict:
+    """The same recipe with the towers of a castle in metres from its place instead of latitudes and longitudes."""
+    if shape["kind"] != "fort":
+        return shape
+    towers = [(*place.spot(t[:2]), *t[2:]) for t in shape["towers"]]
+    return {**shape, "towers": [[round(tx - x, 1), round(ty - y, 1), wide, high] for tx, ty, wide, high in towers]}
+
+
+def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
+    """The middle of a landmark. A mosque's hall lies behind its court where the outline holds both."""
+    if "at" in entry:
+        return place.spot(entry["at"])
+    if entry["shape"]["kind"] == "outline":
+        return outline.centroid.coords[0]
+    corners = box_around(shapely.convex_hull(outline))
+    x, y = corners.mean(axis=0)
+    if court := entry["shape"].get("court"):
+        a = np.radians(entry["turn"])
+        reach = np.ptp(corners @ np.array([np.sin(a), np.cos(a)]))
+        if reach > entry["shape"]["depth"] + court[1] * 0.6:
+            x, y = x - np.sin(a) * court[1] / 2, y - np.cos(a) * court[1] / 2
+    return float(x), float(y)
 
 
 def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[list[dict], list[tuple[BaseGeometry, int, int]], list[tuple[BaseGeometry, float]]]:
@@ -89,11 +133,11 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
     out, land, floors = [], [], []
     for entry in entries:
         outline = outlines.get(entry.get("osm"))
-        x, y = place.spot(entry["at"]) if "at" in entry else outline.centroid.coords[0]
+        x, y = spot_of(entry, outline)
         turn = float(entry["turn"])
         phases = []
         for start, end, look, *own in entry["phases"]:
-            shape = own[0] if own else entry["shape"]
+            shape = placed(own[0] if own else entry["shape"], x, y)
             if shape["kind"] not in KINDS or look not in LOOKS:
                 raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
             phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
@@ -104,13 +148,14 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
         heights = ground.at(spots[:, 0], spots[:, 1])
         z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
-        if entry["shape"]["kind"] in LEVEL and entry.get("base") != "low":
-            floors.append((entry["rank"], footprint(entry["shape"], "whole", x, y, turn, outline), z))
+        whole = placed(entry["shape"], x, y)
+        if whole["kind"] in LEVEL and entry.get("base") != "low":
+            floors.append((entry["rank"], footprint(whole, "whole", x, y, turn, outline), z))
         lon, lat = place.to_globe(x, y)
         landmark = {
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
-            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(entry["shape"]), 1),
-            "shape": entry["shape"], "phases": phases, "built": entry["built"], "text": entry["text"],
+            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(whole), 1),
+            "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
             "sources": [WIKI + entry["wiki"]], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
@@ -190,6 +235,13 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed or shape.length > 2000]
         if "points" in entry:
             shapes = [place.line(entry["points"])]
+        shapes += [place.line(points) for points in entry.get("parts", [])]
+        # Where the map draws every tower, the wall is the line through them.
+        if smooth := entry.get("smooth"):
+            shapes = [s.simplify(smooth) for s in shapes]
+        # An outer wall runs along the inner one, at a distance from it.
+        if aside := entry.get("aside"):
+            shapes = [s.offset_curve(-aside * outside(s), join_style="mitre", mitre_limit=2) for s in shapes]
         if "beside" in entry:
             # What stands comes from the map, and this is only what is gone.
             standing = shapely.union_all(names[entry["beside"]]).buffer(75)
@@ -197,7 +249,9 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
         for shape in shapes:
             points = _points(shape.simplify(0.6), 20)
             base = ground.at(points[:, 0], points[:, 1])
-            more = {"towers": entry["towers"], "towerSide": outside(shape)} if entry.get("towers") else {}
+            more = {"towers": entry["towers"], "towerSide": outside(shape, place.spot(entry["around"]) if "around" in entry else (0, 0))} if entry.get("towers") else {}
+            if "tower" in entry:
+                more["tower"] = entry["tower"]
             add("wall", entry, points, base - 1.5, base + entry["height"], **more)
     for entry in geography["aqueducts"]:
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]
@@ -222,7 +276,8 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
         water = float(base.min())
         reach = np.linspace(0, 1, len(points))
         # A little higher in the middle, and never below what boats need.
-        deck = np.maximum(base[0] + (base[-1] - base[0]) * reach, water + 6.5) + np.sin(reach * np.pi) * (1.2 if place.year(entry["from"]) < 1880 else 0.3)
+        # A bridge on floats lies low and level.
+        deck = np.full(len(points), water + entry["clear"]) if "clear" in entry else np.maximum(base[0] + (base[-1] - base[0]) * reach, water + 6.5) + np.sin(reach * np.pi) * (1.2 if place.year(entry["from"]) < 1880 else 0.3)
         spans = max(1, round(shape.length / (21 if place.year(entry["from"]) < 1880 else 32)))
         add("bridge", {**entry, "height": float(deck.max() - water + 2)}, points, np.full(len(points), water - 2), deck,
             span=round(shape.length / spans, 1))
@@ -240,11 +295,11 @@ def over_water(at: tuple[float, float], bearing: float, length: float, channel: 
     return place.along(middle.x, middle.y, bearing, length)
 
 
-def outside(shape: BaseGeometry) -> int:
-    """Which side of a wall looks away from the city's middle: 1 for the right of its direction."""
+def outside(shape: BaseGeometry, around: tuple[float, float] = (0, 0)) -> int:
+    """Which side of a wall looks away from the city's middle, or from another place: 1 for the right of its direction."""
     middle, ahead = shape.interpolate(0.5, normalized=True), shape.interpolate(shape.length / 2 + 1)
     right = (ahead.y - middle.y, -(ahead.x - middle.x))
-    return 1 if right[0] * middle.x + right[1] * middle.y > 0 else -1
+    return 1 if right[0] * (middle.x - around[0]) + right[1] * (middle.y - around[1]) > 0 else -1
 
 
 def todays_bridges(features: list[Feature], years: dict[str, int], river: BaseGeometry) -> list[dict]:
