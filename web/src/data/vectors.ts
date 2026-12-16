@@ -5,10 +5,12 @@ import { useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
 import type { NameScene } from '../names/nameLayer';
 import { type NameFile, Names } from '../names/names';
+import { darkInk, darkPeople, darkPolity } from '../regions/darkColours';
 import { type People, Peoples, peoplesAround } from '../regions/peoples';
 import { regionsAt } from '../regions/regions';
 import { type Change, type Polity, polityName, type RegionIndex, shows, Timeline, yearOf } from '../regions/timeline';
 import type { LayerId } from '../state/mapState';
+import { darkPattern } from '../wars/looks';
 import { groundOf, type Step, type War } from '../wars/wars';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { json, useFile } from './files';
@@ -57,11 +59,12 @@ export function usePeoples(
   release: string,
   sets: readonly VectorSet[],
   timeline: Timeline | null,
+  dark: boolean,
   onError: (error: unknown) => void,
 ): Peoples | null {
   const wanted = timeline && sets.some((set) => set.layer === 'peoples');
   const file = useFile<People[]>(wanted ? dataUrl(release, timeline.index.peoples) : null, onError);
-  return useMemo(() => file && new Peoples(file), [file]);
+  return useMemo(() => file && new Peoples(dark ? file.map(darkPeople) : file), [file, dark]);
 }
 
 /** The release's names, loaded when that layer is on. */
@@ -88,9 +91,17 @@ export function useNameScene(timeline: Timeline | null, names: Names | null, sce
       peoples: scene.peoples?.marks ?? null,
       labels: names.labelsAt(date),
       capitals: names.capitalsAt(date),
-      natural: scene.natural,
+      onDark: scene.natural || scene.dark,
     };
   }, [timeline, names, scene, moment]);
+}
+
+/** The release's polities, in the colours of the theme. */
+export function usePolities(timeline: Timeline | null, dark: boolean): Polity[] {
+  return useMemo(() => {
+    const polities = timeline?.index.polities ?? [];
+    return dark ? polities.map(darkPolity) : polities;
+  }, [timeline, dark]);
 }
 
 /** Lakes over the landscape, close to the colour of its shallow sea. */
@@ -108,6 +119,7 @@ export function useRegionScene(
   moment: Moment | null,
   coasts: boolean,
   natural: boolean,
+  dark: boolean,
   onError: (error: unknown) => void,
 ): { scene: RegionScene | null; moment: Moment | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
@@ -125,20 +137,25 @@ export function useRegionScene(
     };
   }, [timeline, wanted, onError]);
 
-  const colours = useMemo(() => timeline?.index.polities.map((p) => p.colour) ?? [], [timeline]);
-  const muted = useMemo(() => timeline?.index.polities.map((p) => p.muted) ?? [], [timeline]);
+  const polities = usePolities(timeline, dark);
+  const colours = useMemo(() => polities.map((p) => p.colour), [polities]);
+  const muted = useMemo(() => polities.map((p) => p.muted), [polities]);
   const shown = owners?.timeline === timeline ? owners : null;
   const treaties = shown && states ? shown.timeline.index.treaty_lines.filter((line) => shows(shown.moment.date, line.periods)) : [];
   // The same lines give the same list, so the map keeps what it has.
   const treatyKey = treaties.map((line) => line.name).join('|');
-  const treatyLines = useMemo(() => treaties, [timeline, treatyKey]);
+  const treatyLines = useMemo(
+    () => (dark ? treaties.map(({ lines, inks: [one, two] }) => ({ lines, inks: [darkInk(one), darkInk(two)] as [string, string] })) : treaties),
+    [timeline, treatyKey, dark],
+  );
   const living = (peopled && shown && peoples?.at(shown.moment.date)) || null;
   const told = shown?.moment.step;
   const ground = useMemo(() => {
     if (!told) return null;
     const [lon, lat] = told.step.view;
-    return { grounds: groundOf(told.war, told.step), anchor: { lat, lon } };
-  }, [told]);
+    const grounds = groundOf(told.war, told.step);
+    return { grounds: dark ? grounds.map((g) => ({ ...g, pattern: darkPattern(g.pattern) })) : grounds, anchor: { lat, lon } };
+  }, [told, dark]);
   const scene = useMemo(() => {
     if (!mapped || !timeline || !shown) return null;
     const ink = (set: VectorSet, label: string) => set.legend.find((entry) => entry.label === label)?.colour ?? '#000000';
@@ -159,9 +176,10 @@ export function useRegionScene(
       peoples: living,
       coasts,
       natural,
+      dark,
       ground,
     };
-  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, natural, ground]);
+  }, [release, mapped, timeline, shown, states, water, colours, muted, treatyLines, living, coasts, natural, dark, ground]);
   return { scene, moment: shown?.moment ?? null, loading: mapped && (!timeline || shown?.moment !== moment || (peopled && !peoples)) };
 }
 

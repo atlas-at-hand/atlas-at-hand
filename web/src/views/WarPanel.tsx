@@ -6,7 +6,8 @@ import type { Told } from '../data/wars';
 import { countryName, eraLabels, locale, t } from '../i18n';
 import type { CommanderEntry, Polity } from '../regions/timeline';
 import type { Story } from '../state/mapState';
-import { inkStyle, journeyPaths, MARKERS, type Pattern } from '../wars/looks';
+import { useTheme } from '../state/theme';
+import { darkPattern, inkStyle, journeyPaths, MARKERS, type Pattern } from '../wars/looks';
 import type { Chapter } from '../wars/stories';
 import { inkOf, type LegendLine, legendOf, type LegendWords, type Step, type StepLink, type War, type WarEntry, warsIn } from '../wars/wars';
 import { stepCount, warYears, written } from './words';
@@ -260,13 +261,14 @@ function Link({ link, onOpen }: { link: StepLink; onOpen: OnOpen }) {
   return <button type="button" className="link" onClick={() => onOpen({ kind: 'war', id: link.war, step: link.step })}>{link.text}</button>;
 }
 
-/** The sign of a legend line. Those of the map keep the map's light ground behind them. */
+/** The sign of a legend line. */
 function Sign({ line }: { line: LegendLine }) {
+  const dark = useTheme() === 'dark';
   switch (line.kind) {
     case 'fill':
       return <span className="swatch" style={{ background: line.colour }} />;
     case 'ground':
-      return <span className={line.line ? 'swatch front' : 'swatch ground'} style={groundStyle(line.pattern, line.line)} />;
+      return <span className={line.line ? 'swatch front' : 'swatch ground'} style={groundStyle(dark ? darkPattern(line.pattern) : line.pattern, line.line)} />;
     case 'arrow':
       return (
         <svg width="22" height="12" aria-hidden="true" className="arrow" style={inkStyle(line.ink)}>

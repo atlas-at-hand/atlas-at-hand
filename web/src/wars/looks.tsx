@@ -22,7 +22,7 @@ export const INKS = {
 } as const;
 export type Ink = keyof typeof INKS;
 
-/** Sets `--ink` for an element and what is in it. The map frame is always light, the panel follows the reader's setting. */
+/** Sets `--ink` for an element and what is in it. Both the map and the panel follow the theme. */
 export const inkStyle = (ink: Ink) => ({ '--ink': `light-dark(${INKS[ink][0]}, ${INKS[ink][1]})` }) as CSSProperties;
 
 /**
@@ -56,6 +56,14 @@ export interface Pattern {
 const GOLD = '#a87b05';
 const GOLD_FILL = '#efcd5f';
 const DARK = '#1c232b';
+
+const DARK_TWINS = new Map<string, string>([...Object.values(INKS), [GOLD, '#f2c94c'], [GOLD_FILL, '#8f7019'], [DARK, '#e6eaee']]);
+
+/** The same pattern in dark mode. */
+export function darkPattern({ fill, edge }: Pattern): Pattern {
+  const twin = <Part extends { colour: string }>(part: Part): Part => ({ ...part, colour: DARK_TWINS.get(part.colour) ?? part.colour });
+  return { fill: fill && twin(fill), edge: twin(edge) };
+}
 
 interface AreaLook {
   /** Null where the side's ink and angle decide. */

@@ -1,5 +1,5 @@
-// What the atlas uses of World at War's dial. The file is JavaScript, and World at War keeps its
-// interface, since its battle sites load it too.
+// What the atlas uses of World at War's dial and colours. The files are JavaScript, and World at War
+// keeps their interface, since its battle sites load them too.
 declare module '*/world-at-war/site/dial.js' {
   export interface DialOptions {
     start: number;
@@ -28,4 +28,14 @@ declare module '*/world-at-war/site/dial.js' {
     stop(): void;
     draw(): void;
   }
+}
+
+declare module '*/world-at-war/site/colors.js' {
+  /** Lightness, chroma, and hue in degrees. */
+  export function hexToOklch(hex: string): [number, number, number];
+  export function oklchToHex(lightness: number, chroma: number, hue: number): string;
+  /** The dark twin of a state's colour. */
+  export function darkFill(hex: string): string;
+  /** For a state outside the war in view. */
+  export function mutedFill(hex: string, dark: boolean): string;
 }

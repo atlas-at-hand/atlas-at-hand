@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import type { GlobeMap } from '../src/gl/map';
 import { project } from '../src/gl/view';
+import { darkFill } from '../../world-at-war/site/colors.js';
 
 declare global {
   interface Window {
@@ -451,6 +452,19 @@ test('the inspector and the text view name the peoples, and say when the source 
   await expect(page.getByTestId('text-view')).toContainText('Large people; Small people');
   await open(page, '&t=1050&lat=0&lon=0&layers=peoples&p=5,5');
   await expect(reading).toContainText('That does not mean nobody lived here');
+});
+
+test('dark mode gives states and peoples dark colours, and light mode gives the old ones back', async ({ page }) => {
+  await open(page, '&t=1700&lat=5&lon=40&h=15000000&layers=states,inland_water,peoples&mode=flat');
+  await expectColour(page, 15, 40, states(BLUE));
+  const before = await picture(page);
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expectColour(page, 15, 40, states(channels(darkFill('#6080e0'))));
+  await settled(page);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expectColour(page, 15, 40, states(BLUE));
+  await settled(page);
+  expect((await picture(page)).equals(before)).toBe(true);
 });
 
 test('states return after the browser drops the graphics context', async ({ page }) => {
