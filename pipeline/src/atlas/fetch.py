@@ -32,6 +32,7 @@ MAX_PAUSE_SECONDS = 600.0
 @dataclass(frozen=True)
 class Download:
     name: str
+    # "#bytes=0-99" at its end asks for a part of a file alone.
     url: str
     # The provider's checksum. None when the provider publishes none.
     md5: str | None
@@ -143,12 +144,22 @@ def _pause(error: Exception, attempt: int) -> float:
 
 
 def _chunks(download: Download, target: Path) -> Iterator[bytes]:
-    """The bytes of the file, from the provider or from what `download.write` has put at `target`."""
+    """The bytes of the file, from the provider or from what `download.write` has put at `target`.
+
+    A URL that ends in `#bytes=a-b` asks for that part of a large file only.
+    """
     if download.write is not None:
         download.write(target)
         source = target.open("rb")
     else:
-        source = urllib.request.urlopen(urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT}), timeout=120)
+        request = urllib.request.Request(download.url, headers={"User-Agent": USER_AGENT})
+        part = request.fragment if (request.fragment or "").startswith("bytes=") else None
+        if part:
+            request.add_header("Range", part)
+        source = urllib.request.urlopen(request, timeout=120)
+        if part and source.status != 206:
+            source.close()
+            raise RuntimeError(f"{download.name}: the server does not give parts of a file")
     with source:
         while chunk := source.read(CHUNK):
             yield chunk

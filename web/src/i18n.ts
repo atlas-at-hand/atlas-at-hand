@@ -185,6 +185,7 @@ const en = {
   'cityEnterText.constantinople': 'See Byzantium become Constantinople and Istanbul, up close.',
   'cityEnterText.paris': 'See Roman Lutetia become Paris, up close.',
   'cityEnterText.athens': 'See Athens up close, from the old citadel to today.',
+  'cityEnterText.london': 'See Londinium become London, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

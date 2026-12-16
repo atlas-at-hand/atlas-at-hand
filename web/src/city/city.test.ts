@@ -35,6 +35,7 @@ describe('places', () => {
     expect(cityUnder({ lat: 41.9, lon: 12.5, height: 5_000 })?.id).toBe('rome');
     expect(cityUnder({ lat: 41.9, lon: 12.5, height: 50_000 })).toBeNull();
     expect(cityUnder({ lat: 41.03, lon: 29, height: 5_000 })?.id).toBe('constantinople');
+    expect(cityUnder({ lat: 51.48, lon: 0, height: 5_000 })?.id).toBe('london');
     expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
   });
 });
@@ -149,13 +150,14 @@ describe('shapes', () => {
     expect(corners.every(({ z, material, over }) => material === MATERIAL.zinc && over === z - 150)).toBe(true);
   });
 
+  const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+
   it('builds a cathedral up to its spire, and a tower of iron on four legs', () => {
-    const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
-      const out = new Solids();
-      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
-      const view = new DataView(out.done());
-      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
-    };
     const church: Parameters<typeof highest>[0] = { kind: 'cathedral', width: 41, depth: 128, height: 43, transept: 48, towers: [69, 69], spire: 96 };
     expect(highest(church)).toBeCloseTo(96, 0);
     expect(highest({ ...church, burned: true } as typeof church)).toBeLessThan(80);
@@ -187,6 +189,23 @@ describe('shapes', () => {
     }
     // Without its roof and its middle a temple is lower and has fewer sides.
     expect(corners({ ...parthenon, gap: [0.3, 0.7] }, 'ruin').length).toBeLessThan(corners(parthenon, 'whole').length * 1.2);
+  });
+
+  it('builds London’s landmarks as high as their recipes say', () => {
+    const [width, depth] = [40, 60];
+    const high: Parameters<typeof highest>[0][] = [
+      ...(['spire', 'lantern', 'stages'] as const).map((tip) => ({ kind: 'steeple', width: 20, depth: 40, height: 14, side: 8, top: 60, tip }) as const),
+      { kind: 'stpauls', width: 37, depth: 157, height: 33, transept: 75, dome: 43, top: 111 }, { kind: 'clock', side: 12, height: 60 }, { kind: 'longhall', width, depth, height: 60 },
+      { kind: 'pinnacled', side: 11, height: 60, slim: true }, { kind: 'crystal', width: 560, depth: 120, height: 60 }, { kind: 'shed', width, depth, height: 60, spans: 2 },
+      { kind: 'power', width: 120, depth: 160, height: 30, top: 60, chimneys: [[-50, 70], [50, 70]] }, { kind: 'skylon', height: 60 }, { kind: 'mast', diameter: 16, height: 60 },
+      { kind: 'barrier', length: 500, height: 60, piers: 9 }, { kind: 'mandir', width, depth, height: 60 }, { kind: 'bascule', length: 244, gap: 61, side: 17, width: 18, deck: 9, height: 60 },
+      ...(['bullet', 'spike', 'wedge', 'blade', 'flared', 'peaked', 'stepped', 'vault', 'twisted'] as const).map((form) => ({ kind: 'skyscraper', width, depth, height: 60, form }) as const),
+    ];
+    for (const shape of high) expect([shape.kind, Math.round(highest(shape))]).toEqual([shape.kind, shape.kind === 'stpauls' ? 111 : 60]);
+    // The capsules of the wheel and the masts of the tent stand out.
+    expect(highest({ kind: 'wheel', diameter: 50, height: 60 })).toBeLessThan(66);
+    expect(highest({ kind: 'tent', diameter: 300, height: 30, masts: 12 })).toBeCloseTo(57.6, 0);
+    expect(highest({ kind: 'playhouse', diameter: 30, height: 11 })).toBeLessThan(18);
   });
 
   it('refuses a tile of another version', () => {

@@ -47,7 +47,7 @@ function gothicTower(out: Solids, x: number, y: number, side: number, height: nu
 }
 
 /** Its front looks out of the two towers, and its round end lies at the back. */
-export function cathedral(out: Solids, { width, depth, height, transept, towers: [left, right], spire, burned }: Of<'cathedral'>): void {
+export function cathedral(out: Solids, { width, depth, height, transept, towers: [left, right], spire, crossing, burned }: Of<'cathedral'>): void {
   const slim = width < 20;
   const nave = slim ? width * 0.72 : width * 0.36;
   const eaves = height * 0.76;
@@ -88,7 +88,12 @@ export function cathedral(out: Solids, { width, depth, height, transept, towers:
     rose(out, [transept / 2 + 0.35, cross], eaves * 0.68, wide * 0.4, 'right');
     rose(out, [-transept / 2 - 0.35, cross], eaves * 0.68, wide * 0.4, 'left');
   }
-  if (spire && !burned) {
+  if (crossing && !burned) {
+    const side = nave * 0.94;
+    out.box(0, cross, side, side, eaves, crossing, windows(side / 2, (crossing - eaves) * 0.48), STONE);
+    for (const dx of [-1, 1]) for (const dy of [-1, 1]) needle(out, (dx * side) / 2, cross + (dy * side) / 2, crossing - 1, crossing + side * 0.5, side * 0.1, STONE);
+    if (spire) needle(out, 0, cross, crossing, spire, side * 0.46, ROOF);
+  } else if (spire && !burned) {
     const [r, foot] = [Math.max(1.2, nave * 0.17), height - 2];
     const stage = foot + (spire - foot) * 0.3;
     out.round(0, cross, foot, stage, r, r * 0.86, patterned(ROOF, MATERIAL.arcade, r * 0.75, stage - foot), 8);

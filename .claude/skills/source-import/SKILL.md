@@ -195,6 +195,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The whole country from Geofabrik, as it was on 1 January 2026. The western suburbs of Athens have streets but few houses: from Perama to Korydallos about one in ten of those that Overture has, and in Haidari about half. Compare the outlines with the built ground of GHS-BUILT-S per square kilometre before trusting an extract, because the map looks whole from its streets.
 - Ruins and foundations are tagged `building` too, so leave out what lies on a `historic=archaeological_site`, or it becomes a block of flats.
 
+### colouring-london-2026
+
+- The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
+- It has points and no outlines. `date_year` is mostly the year of the first old map that shows a house: 1890, 1910 and 1930 hold most of them. `modern.py` spreads them over the time before.
+
+### voa-build-period-2026
+
+- Counts are rounded to tens, "-" hides 1 to 4 homes, and the areas are those of 2021. The outlines come in pages from the statistics office's map service.
+
+### os-terrain-50-2026
+
+- A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
+- The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
+
 ### overture-cairo-2026 and other cities from Overture Maps
 
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.

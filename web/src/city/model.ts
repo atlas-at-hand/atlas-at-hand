@@ -25,7 +25,7 @@ export type Shape =
   | { kind: 'tholos'; diameter: number; height: number; columns: number }
   | { kind: 'pantheon'; height: number }
   | { kind: 'amphitheatre'; length: number; width: number; height: number; arena: [number, number]; storeys: number; gap?: [number, number] }
-  | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number }
+  | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number; /** The height of one arch over it. */ arch?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
   | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
@@ -44,7 +44,7 @@ export type Shape =
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
-  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' }
+  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete'; roof?: 'lead' }
   | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
   | { kind: 'monument'; width: number; depth: number; height: number }
   | { kind: 'basilica'; width: number; depth: number; height: number; dome?: number }
@@ -66,8 +66,8 @@ export type Shape =
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
-  /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. */
-  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; burned?: boolean }
+  /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
+  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number }
   | { kind: 'steps'; width: number; depth: number; height: number }
@@ -99,6 +99,32 @@ export type Shape =
   | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
   | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
+  /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. */
+  | {
+      kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages';
+      brick?: boolean; portico?: boolean; dome?: number; open?: boolean;
+    }
+  /** Its dome is as wide as the columns around it, or 0 before it was built. */
+  | { kind: 'stpauls'; width: number; depth: number; height: number; transept: number; dome: number; top: number }
+  | { kind: 'keep'; width: number; depth: number; height: number; turret: number }
+  | { kind: 'longhall'; width: number; depth: number; height: number }
+  | { kind: 'clock'; side: number; height: number }
+  | { kind: 'pinnacled'; side: number; height: number; slim?: boolean }
+  | { kind: 'playhouse'; diameter: number; height: number; thatch?: boolean }
+  | { kind: 'crystal'; width: number; depth: number; height: number }
+  | { kind: 'shed'; width: number; depth: number; height: number; spans: number; face?: 'brick' | 'stone' }
+  /** `chimneys` are in metres to the right of its middle and in front of it, and `top` is theirs. */
+  | { kind: 'power'; width: number; depth: number; height: number; top: number; chimneys: [number, number][] }
+  | { kind: 'tent'; diameter: number; height: number; masts?: number }
+  | { kind: 'skylon'; height: number }
+  | { kind: 'mast'; diameter: number; height: number }
+  | { kind: 'ship'; width: number; depth: number; height: number; masts?: number; war?: boolean }
+  | { kind: 'barrier'; length: number; height: number; piers: number }
+  | { kind: 'mandir'; width: number; depth: number; height: number }
+  | { kind: 'wheel'; diameter: number; height: number }
+  /** A bridge that opens: `gap` is the way between its towers, and `side` how deep they are. */
+  | { kind: 'bascule'; length: number; gap: number; side: number; width: number; deck: number; height: number }
+  | { kind: 'skyscraper'; width: number; depth: number; height: number; form: 'bullet' | 'spike' | 'wedge' | 'blade' | 'flared' | 'peaked' | 'stepped' | 'vault' | 'twisted' }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
@@ -241,6 +267,8 @@ export interface CityIndex {
   park?: CityIndex['lake'];
   /** True where the water is the sea, which lies level, and not a river. */
   sea?: boolean;
+  /** The height of the river where the tide reaches it. Land below its old banks is drawn at it while it is water. */
+  tide?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */

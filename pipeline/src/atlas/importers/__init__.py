@@ -10,6 +10,7 @@ from atlas.importers import (
     beyer,
     biome6000,
     blue_marble,
+    colouring_london,
     copernicus_dem,
     dams,
     gapslip,
@@ -25,7 +26,9 @@ from atlas.importers import (
     istat_2011,
     legacy_vegetation,
     osm_greece,
+    os_terrain50,
     osm_idf,
+    osm_london,
     osm_rome,
     osm_turkey,
     overture,
@@ -33,6 +36,7 @@ from atlas.importers import (
     sahara_hydrology,
     sea_ice_index,
     tinitaly,
+    voa_build_period,
     world_at_war,
 )
 from atlas.paths import REPO
@@ -44,6 +48,7 @@ DOWNLOADS = {
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
+    colouring_london.SOURCE_ID: colouring_london.DOWNLOADS,
     copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
@@ -59,7 +64,9 @@ DOWNLOADS = {
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
+    os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
+    osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
@@ -67,6 +74,7 @@ DOWNLOADS = {
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
+    voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -76,6 +84,7 @@ IN_REPOSITORY = {
     "constantinople": lambda: REPO / "content" / "constantinople",
     "paris": lambda: REPO / "content" / "paris",
     "athens": lambda: REPO / "content" / "athens",
+    "london": lambda: REPO / "content" / "london",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
