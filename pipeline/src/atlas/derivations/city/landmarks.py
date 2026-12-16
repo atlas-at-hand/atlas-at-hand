@@ -62,7 +62,9 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("spire", "forum", "lotus"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "fort":
-        return shapely.union_all([shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]]), *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
+        ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
+        # One with a `town` in it takes no more than its walls.
+        return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
     if kind == "hanging":
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)

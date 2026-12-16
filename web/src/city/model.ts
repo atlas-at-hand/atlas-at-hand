@@ -71,7 +71,7 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; cones?: boolean; light?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }

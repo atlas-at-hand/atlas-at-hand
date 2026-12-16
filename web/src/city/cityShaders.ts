@@ -211,7 +211,7 @@ void main() {
   soil = mix(soil, wood, wooded * 0.85);
   if (dry > 0.0) {
     // Reeds and pools in the low parts of the valley, sand and gravel beside it, and bare rock on the slopes.
-    soil = mix(soil, mix(vec3(0.30, 0.38, 0.19), vec3(0.24, 0.33, 0.27), smoothstep(0.45, 0.6, clouds(at.xy / 40.0))), marsh * smoothstep(0.52, 0.62, clouds(at.xy / 520.0 + 9.0)));
+    soil = mix(soil, mix(vec3(0.30, 0.38, 0.19), vec3(0.25, 0.34, 0.22), smoothstep(0.5, 0.72, clouds(at.xy / 60.0))), marsh * 0.8 * smoothstep(0.58, 0.72, clouds(at.xy / 520.0 + 9.0)));
     vec3 sand = mix(vec3(0.75, 0.65, 0.48), vec3(0.67, 0.57, 0.42), smoothstep(0.3, 0.7, clouds(at.xy / 420.0)));
     sand *= 0.92 + 0.10 * tufts + 0.06 * blades;
     vec3 rock = mix(vec3(0.72, 0.64, 0.50), vec3(0.60, 0.52, 0.40), smoothstep(0.35, 0.65, noise(vec2(at.z / 4.0, length(at.xy) / 300.0))));

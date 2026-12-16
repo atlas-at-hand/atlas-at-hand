@@ -9,7 +9,7 @@ import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from atlas.derivations.cairo.river import Dry
+from atlas.derivations.cairo.river import Dry, rough
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.lots import courtyard
@@ -20,23 +20,29 @@ from atlas.importers.osm import Feature
 TURNS = (641, 1250, 1870)
 LOT = 230
 LANES = {"residential", "living_street", "pedestrian", "unclassified", "tertiary", "footway", "path", "service"}
+STREETS = {"residential", "unclassified", "tertiary", "secondary", "primary", "trunk"}
 # Groups of huts among the fields: from and until when, how many groups, and how many houses in each.
-HAMLETS = (((-2690, -600, 300, 900), 150, (3, 9)), ((700, 1200, 1320, 1420), 150, (3, 9)), ((1450, 1850, 1940, 1990), 240, (3, 10)))
+HAMLETS = (((-2690, -600, 300, 900), 260, (4, 12)), ((700, 1200, 1320, 1420), 150, (3, 9)), ((1450, 1850, 1940, 1990), 240, (3, 10)))
 
 
-def lanes(features: list[Feature], towns: BaseGeometry) -> BaseGeometry:
-    """Today's narrow streets inside the old towns, as ground without houses."""
+def lanes(features: list[Feature], towns: BaseGeometry, kinds: set[str] = LANES, half: float = 2.1) -> BaseGeometry:
+    """Today's streets inside the towns, as ground without houses."""
     shapely.prepare(towns)
-    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in LANES]
-    return shapely.union_all([line.buffer(2.1, cap_style="flat", quad_segs=2) for line in lines if towns.intersects(line)])
+    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in kinds]
+    return shapely.union_all([line.buffer(half, cap_style="flat", quad_segs=2) for line in lines if towns.intersects(line)])
 
 
 def towns(geography: dict, features: list[Feature], dry: Dry, closed: BaseGeometry, seed: int = 969) -> list[Building]:
     """Every town and quarter of the geography. `closed` is ground without houses in every age."""
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
     found = quarters(geography["towns"], lot=LOT)
+    for quarter in found:
+        # The walls keep the Citadel and the first city to their own ground.
+        if styles[quarter.name] != "khedival" and quarter.name != "The Citadel":
+            quarter.area = rough(quarter.area, 24, 190)
     old = [q for q in found if styles[q.name] == "cairo"]
-    closed = shapely.union_all([closed, lanes(features, shapely.union_all([q.area for q in old]))])
+    new = [q for q in found if styles[q.name] == "khedival"]
+    closed = shapely.union_all([closed, lanes(features, shapely.union_all([q.area for q in old])), lanes(features, shapely.union_all([q.area for q in new]), STREETS, 7)])
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
@@ -51,6 +57,10 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         # A tomb in its walled yard, with rooms for the family's visits.
         shape = courtyard(shape, 4.5) if throw < 0.7 else shape
         return Building(shape, "mudbrick" if start < 1300 or throw > 0.5 else "courtyard", rng.uniform(3.2, 5), start, end, seed=seed, paved=False)
+    if style == "khedival":
+        # Villas at first, and blocks of flats in their place from about 1900.
+        low = throw < (0.6 if start < 1895 else 0.3)
+        return Building(shape, "villa" if low else "khedival", rng.uniform(7, 11) if low else rng.uniform(12, 21), start, end, seed=seed)
     if style == "mud" or start < 641:
         return Building(courtyard(shape, 4) if throw < 0.35 else shape, "mudbrick", rng.uniform(3, 6.5), start, end, seed=seed)
     if style == "fustat":
@@ -80,6 +90,7 @@ def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1320) 
         turns = np.linspace(0, 2 * np.pi, 14, endpoint=False)
         reach = entry["radius"] * rng.uniform(0.7, 1.1, len(turns))
         ring = shapely.Polygon(np.column_stack([x + np.cos(turns) * reach, y + np.sin(turns) * reach])).buffer(30).buffer(-30)
+        ring = rough(ring, 22, 120)
         years = np.array([place.year(year) for year, _ in entry["levels"]])
         entries.append(Quarter(entry["name"], ring, years, np.array([share for _, share in entry["levels"]], float), 170))
     build = lambda _, shape, start, end, rng: house("mud", shape, start, end, rng)  # noqa: E731

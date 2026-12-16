@@ -119,6 +119,9 @@ def looks(row: today.Outline, year: int, usual: float, *, brick: bool, tomb: boo
         return "courtyard" if rng.random() < 0.4 else "mudbrick", min(height, rng.uniform(3.4, 7.5))
     if use in HALLS or (area > 2200 and use in ("yes", "university", "school", "hospital")):
         return "hall", min(height, rng.uniform(7, 14))
+    if year < 1950:
+        # What is higher today came later, but few of its years are known.
+        height = min(height, round(rng.uniform(2.5, 6.4)) * 3.4)
     if levels and levels < 80:
         height = levels * 3.1 + 0.8
     if tagged and 2 < tagged < 290:

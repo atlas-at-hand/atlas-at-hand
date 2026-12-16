@@ -151,7 +151,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026 and openstreetmap-turkey-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026 and openstreetmap-egypt-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
@@ -172,6 +172,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Square metres of buildings per cell of 100 m, in Mollweide (ESRI:54009), with 65535 for no data. The tiles are zip files that GDAL reads in place.
 - Epochs before 2018 come from coarser satellites, so the year of a single cell is an estimate.
+
+### ghs-built-h-r2023a
+
+- The mean height of what is built in a cell of 100 m, in metres, for 2018 only. The file says 255 is no data. It is low where a tower stands among low houses, so `derivations/cairo/modern.py` varies it from house to house.
+- Its tiles have the names and the grid of GHS-BUILT-S: R5_C21 holds Istanbul and R6_C21 Cairo.
 
 ### alpage-2026
 

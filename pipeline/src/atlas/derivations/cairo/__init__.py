@@ -105,6 +105,12 @@ def _cairo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1856, old_from=1900, motorways_from=1985, water=water.buffer(-3), tolerance=1.5)
+    # The new quarters were laid out with their streets, before most of the houses that stand there now.
+    for quarter in (t for t in geography["towns"] if t["style"] == "khedival"):
+        area, begun = place.area(quarter["area"]), place.year(quarter["levels"][0][0])
+        for road in roads:
+            if road["from"] > begun and area.contains(shapely.LineString(road["points"]).interpolate(0.5, normalized=True)):
+                road["from"] = begun
     # Trees line some of the wide streets of the quarters from before 1960.
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1870) + 12) for r in roads if r["width"] in (13, 11) and r["from"] < 1965 and np.hypot(*r["points"][0]) < 7500]
     planted = trees.plant(green, avenues, geography, valley, waters, houses + city.taken_land(taken))

@@ -41,11 +41,12 @@ export function cased(out: Solids, { side, height, casing = 'whole', built, gran
     // Half way up, with the ramp that its stones were dragged along. Nobody knows what the real ramps looked like.
     part(0, built, CORE);
     const [edge, top] = [(side * (1 - built)) / 2, height * built];
+    // To the south, where the quarries are: the front looks east.
     const [near, far, w] = [edge - 6, side / 2 + top * 3.4, 14];
     const ramp = tinted(MUD, [186, 158, 116]);
-    out.quad([-w, far, 0], [w, far, 0], [w, near, top], [-w, near, top], ramp);
+    out.quad([far, w, 0], [far, -w, 0], [near, -w, top], [near, w, top], ramp);
     for (const s of [-1, 1]) {
-      const [a, b, c] = [[s * w, far, 0], [s * w, near, 0], [s * w, near, top]] as const;
+      const [a, b, c] = [[far, -s * w, 0], [near, -s * w, 0], [near, -s * w, top]] as const;
       if (s > 0) out.triangle(a, b, c, ramp);
       else out.triangle(a, c, b, ramp);
     }
@@ -84,7 +85,7 @@ export function mastabas(out: Solids, { width, depth, rows, columns, height }: O
 export function sphinx(out: Solids, { length, height, sand = 0 }: Of<'sphinx'>, look: Look): void {
   const [l, h] = [length / 73, height / 20];
   const rock: Surface = { material: MATERIAL.blocks, colour: look === 'whole' ? [196, 158, 112] : [205, 178, 134] };
-  const face = tinted({ ...rock, material: MATERIAL.plain }, look === 'whole' ? [178, 104, 72] : [206, 180, 138]);
+  const face = tinted({ ...rock, material: MATERIAL.plain }, look === 'whole' ? [194, 132, 96] : [206, 180, 138]);
   const cloth = tinted({ ...rock, material: MATERIAL.plain }, look === 'whole' ? [206, 172, 92] : [198, 170, 126]);
   const z = (metres: number) => metres * h - sand;
   // The hind legs, the back, the chest and the two long paws.
