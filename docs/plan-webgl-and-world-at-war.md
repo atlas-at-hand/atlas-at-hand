@@ -337,6 +337,16 @@ The fifth city, from 1000 BCE to today in 31 stages.
 - **Speed** on an M1 while the map turns: 42 to 49 frames a second at a phone's size, and 30 to 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 28 MB on disk for all dates.
 
+## The city of Cairo (2026-12-16)
+
+One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs from 2700 BCE to today in 31 stages, through Babylon, Fustat, al-Askar, al-Qata'i and al-Qahira.
+
+- **What is known:** 124 landmarks are placed and sized by published figures, and 100 lesser mosques have the place and size they have today. Today's house outlines are those of Overture Maps, since OpenStreetMap has few houses here, and the streets and the river are OpenStreetMap's.
+- **What is estimated:** every house from before our time is made up, as many in each quarter and century as it is thought to have had. Few of today's houses have a known height or year, so most take them from satellites: the mean height of their hectare in 2018, and the growth of the built-up ground since 1975. In the old quarters, made-up houses stand on where today's outlines show none. The Nile's earlier courses are drawn by hand. That it ran further east, and that a branch passed below the pyramids, is known, but not exactly where. The valley and its fields are green all year, since the atlas has no seasons, and the texts tell of the flood.
+- **Left out:** a map of medieval Cairo by the DigCai project, whose licence forbids commercial use.
+- **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
+- **Size:** 21 MB on disk for all dates.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

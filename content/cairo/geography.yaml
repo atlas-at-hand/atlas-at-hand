@@ -1,0 +1,299 @@
+# Where the river ran, where the land was built on and when, its walls, streets, gardens and bridges. Places are
+# latitude and longitude. All of it is drawn by hand from general knowledge of published maps and from today's streets,
+# and is approximate. Today's houses come from Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/cairo/modern.py).
+
+# The edges of the land that the river waters, from north to south. Beyond them lies desert.
+valley:
+  west: [[30.160, 31.058], [30.120, 31.080], [30.090, 31.096], [30.062, 31.099], [30.040, 31.106], [30.018, 31.110], [30.002, 31.117], [29.990, 31.1295], [29.9815, 31.1385], [29.9760, 31.1392], [29.9700, 31.1398], [29.9640, 31.1440], [29.9500, 31.1475], [29.9350, 31.1540], [29.9100, 31.1660]]
+  east: [[30.160, 31.410], [30.1387, 31.352], [30.1285, 31.328], [30.1080, 31.317], [30.0900, 31.306], [30.0715, 31.2790], [30.0620, 31.2690], [30.0550, 31.2640], [30.0460, 31.2625], [30.0380, 31.2575], [30.0300, 31.2530], [30.0220, 31.2470], [30.0160, 31.2390], [30.0060, 31.2345], [29.9990, 31.2400], [29.9930, 31.2530], [29.9820, 31.2600], [29.9600, 31.2630], [29.9400, 31.2780], [29.9100, 31.2960]]
+
+# The river until each of some years, as the middle and the width in metres of its channel. North and south of the two
+# latitudes of `between`, and everywhere after the last year, it runs where it does today. The bank moved west in the
+# Middle Ages, which is well known. Where the channels lay before that is an estimate, and so is every width.
+river:
+  between: [29.985, 30.102]
+  ages:
+    # In the time of the pyramids a branch ran along the edge of the desert and fed a harbour below them.
+    - {until: 2150 BCE, channels: [old], giza: 190, harbour: true}
+    - {until: 1000 BCE, channels: [old], giza: 90}
+    - {until: 100, channels: [old]}
+    - {until: 750, channels: [old], canal: true}
+    - {until: 1175, channels: [fatimid], canal: true, ponds: [Birkat al-Habash, Birkat al-Fil]}
+    - {until: 1340, channels: [ayyubid], canal: true, ponds: [Birkat al-Habash, Birkat al-Fil]}
+    - {until: 1476, channels: [mamluk, roda, west], canal: true, ponds: [Birkat al-Habash, Birkat al-Fil]}
+    - {until: 1837, channels: [ottoman, roda, west], canal: true, ponds: [Birkat al-Fil, Birkat al-Azbakiya]}
+    - {until: 1865, channels: [ottoman, roda, west], canal: true, ponds: [Birkat al-Fil]}
+    - {until: 1898, today: true, canal: true}
+  channels:
+    old: [[29.980, 31.2268, 560], [29.995, 31.2256, 720], [30.005, 31.2245, 900], [30.015, 31.2255, 940], [30.025, 31.2284, 940], [30.035, 31.2324, 900], [30.045, 31.2364, 850], [30.055, 31.2404, 800], [30.0625, 31.2432, 770], [30.075, 31.2432, 700], [30.090, 31.2400, 640], [30.107, 31.2400, 520]]
+    fatimid: [[29.980, 31.2268, 560], [29.995, 31.2252, 720], [30.005, 31.2238, 880], [30.015, 31.2246, 900], [30.025, 31.2274, 900], [30.035, 31.2312, 860], [30.045, 31.2352, 820], [30.055, 31.2397, 780], [30.0625, 31.2427, 760], [30.075, 31.2428, 700], [30.090, 31.2398, 640], [30.107, 31.2400, 520]]
+    ayyubid: [[29.980, 31.2268, 560], [29.995, 31.2248, 720], [30.005, 31.2230, 860], [30.015, 31.2236, 880], [30.025, 31.2256, 900], [30.035, 31.2286, 880], [30.045, 31.2312, 860], [30.055, 31.2335, 820], [30.0625, 31.2350, 780], [30.075, 31.2350, 720], [30.090, 31.2345, 660], [30.107, 31.2395, 520]]
+    mamluk: [[29.980, 31.2266, 540], [29.995, 31.2240, 720], [30.005, 31.2222, 840], [30.015, 31.2224, 860], [30.025, 31.2238, 880], [30.035, 31.2262, 820], [30.045, 31.2288, 640], [30.055, 31.2275, 600], [30.0625, 31.2262, 600], [30.075, 31.2262, 640], [30.090, 31.2290, 660], [30.107, 31.2390, 520]]
+    ottoman: [[29.980, 31.2264, 520], [29.995, 31.2236, 700], [30.005, 31.2212, 840], [30.015, 31.2214, 840], [30.025, 31.2222, 860], [30.035, 31.2246, 780], [30.045, 31.2286, 520], [30.055, 31.2264, 500], [30.0625, 31.2244, 480], [30.075, 31.2238, 560], [30.090, 31.2280, 640], [30.107, 31.2388, 520]]
+    # The narrow arm between Roda and the east bank, about where it runs today.
+    roda: [[30.0010, 31.2250, 200], [30.0060, 31.2256, 120], [30.0120, 31.2272, 100], [30.0180, 31.2286, 100], [30.0240, 31.2299, 100], [30.0285, 31.2305, 100], [30.0320, 31.2298, 110], [30.0365, 31.2270, 200]]
+    # The arm behind the island of Gezira, which held water only for part of the year until it was dug out in the 1860s.
+    west: [[30.029, 31.2232, 180], [30.036, 31.2205, 160], [30.045, 31.2186, 150], [30.055, 31.2164, 150], [30.065, 31.2146, 150], [30.075, 31.2196, 170], [30.084, 31.2262, 200]]
+  # The island of Roda, with its nilometer at the south end.
+  islands: [[[30.0070, 31.2250], [30.0120, 31.2264], [30.0200, 31.2276], [30.0270, 31.2294], [30.0310, 31.2290], [30.0310, 31.2268], [30.0230, 31.2238], [30.0140, 31.2226], [30.0085, 31.2232]]]
+  # The branch below the pyramids, and the basin that Khufu's builders dug.
+  giza: [[29.905, 31.1950], [29.925, 31.1820], [29.945, 31.1660], [29.960, 31.1530], [29.972, 31.1475], [29.985, 31.1455], [30.000, 31.1400], [30.020, 31.1320], [30.045, 31.1300], [30.070, 31.1330], [30.095, 31.1330], [30.120, 31.1250], [30.160, 31.1130]]
+  harbour: [[29.9725, 31.1412], [29.9790, 31.1412], [29.9830, 31.1425], [29.9830, 31.1460], [29.9725, 31.1470]]
+  # The canal from the river to the northeast, which is Port Said Street today.
+  canal: {width: 15, points: [[30.0218, 31.2294], [30.0230, 31.2312], [30.0265, 31.2345], [30.0318, 31.2412], [30.0360, 31.2478], [30.0400, 31.2507], [30.0450, 31.2535], [30.0500, 31.2556], [30.0558, 31.2581], [30.0640, 31.2630], [30.0730, 31.2672], [30.0900, 31.2742], [30.1080, 31.2812], [30.1250, 31.2885], [30.1600, 31.3030]]}
+  # Low ground that the flood filled each summer. The rich built around it.
+  ponds:
+    Birkat al-Fil: [[30.0358, 31.2525], [30.0362, 31.2545], [30.0342, 31.2545], [30.0326, 31.2526], [30.0309, 31.2512], [30.0312, 31.2498], [30.0338, 31.2502]]
+    Birkat al-Azbakiya: [[30.0528, 31.2462], [30.0526, 31.2488], [30.0498, 31.2492], [30.0476, 31.2478], [30.0482, 31.2452], [30.0508, 31.2446]]
+    Birkat al-Habash: [[29.9985, 31.2345], [30.0010, 31.2400], [29.9990, 31.2480], [29.9930, 31.2510], [29.9870, 31.2490], [29.9860, 31.2420], [29.9910, 31.2350]]
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py).
+towns:
+  - {name: Workers’ town of the pyramids, style: mud, lot: 150, levels: [[2575 BCE, 0], [2545 BCE, 0.8], [2500 BCE, 0.9], [2480 BCE, 0]],
+     area: [[29.9715, 31.1383], [29.9715, 31.1415], [29.9688, 31.1418], [29.9686, 31.1388]]}
+  - {name: Town at the valley temple of Khufu, style: mud, lot: 150, levels: [[2585 BCE, 0], [2560 BCE, 0.35], [2250 BCE, 0.3], [2150 BCE, 0]],
+     area: [[29.9850, 31.1395], [29.9850, 31.1424], [29.9815, 31.1408], [29.9815, 31.1398]]}
+  - {name: Town of the priests of Menkaure, style: mud, lot: 150, levels: [[2515 BCE, 0], [2490 BCE, 0.7], [2250 BCE, 0.5], [2160 BCE, 0]],
+     area: [[29.9738, 31.1362], [29.9738, 31.1384], [29.9724, 31.1384], [29.9724, 31.1362]]}
+  - {name: Heliopolis, style: mud, lot: 170, levels: [[2710 BCE, 0.25], [2600 BCE, 0.3], [2000 BCE, 0.4], [1250 BCE, 0.65], [500 BCE, 0.5], [200 BCE, 0.2], [30 BCE, 0.05], [300, 0]],
+     area: [[30.1362, 31.2985], [30.1372, 31.3140], [30.1290, 31.3165], [30.1215, 31.3135], [30.1215, 31.3000]]}
+  - {name: Babylon, style: mud, lot: 170, levels: [[520 BCE, 0], [400 BCE, 0.2], [100, 0.4], [300, 0.6], [640, 0.6], [1000, 0.85], [1350, 0.75], [1800, 0.7], [1900, 0.8], [1990, 0.8]],
+     area: [[30.0036, 31.2300], [30.0080, 31.2300], [30.0082, 31.2338], [30.0040, 31.2338]]}
+  - {name: Fustat by the river, style: fustat, levels: [[641, 0.2], [655, 0.4], [750, 0.6], [1000, 0.92], [1066, 0.88], [1074, 0.6], [1150, 0.75], [1167, 0.75], [1170, 0.25], [1260, 0.55], [1340, 0.55], [1420, 0.35], [1800, 0.4], [1900, 0.65], [1950, 0.85]],
+     area: [[30.0005, 31.2282], [30.0060, 31.2286], [30.0120, 31.2298], [30.0175, 31.2312], [30.0200, 31.2336], [30.0175, 31.2352], [30.0110, 31.2350], [30.0050, 31.2350], [30.0005, 31.2320]]}
+  - {name: Fustat on the hills, style: fustat, levels: [[641, 0.12], [660, 0.3], [750, 0.6], [1000, 0.9], [1062, 0.85], [1074, 0.35], [1150, 0.35], [1167, 0.35], [1170, 0.03], [1250, 0.02], [1300, 0]],
+     area: [[30.0005, 31.2318], [30.0175, 31.2348], [30.0165, 31.2410], [30.0110, 31.2455], [30.0040, 31.2455], [30.0000, 31.2400]]}
+  - {name: al-Askar, style: fustat, levels: [[750, 0.2], [780, 0.45], [870, 0.55], [1000, 0.45], [1062, 0.4], [1075, 0.08], [1170, 0.02], [1200, 0]],
+     area: [[30.0180, 31.2350], [30.0262, 31.2440], [30.0248, 31.2500], [30.0190, 31.2500], [30.0165, 31.2410]]}
+  - {name: al-Qahira, style: cairo, levels: [[969, 0.1], [973, 0.3], [1000, 0.45], [1062, 0.7], [1074, 0.5], [1170, 0.75], [1340, 0.97], [1355, 0.75], [1410, 0.7], [1480, 0.9], [1800, 0.92], [1900, 0.95], [1990, 0.95]],
+     area: [[30.0556, 31.2584], [30.0556, 31.2640], [30.0530, 31.2676], [30.0476, 31.2682], [30.0442, 31.2668], [30.0418, 31.2632], [30.0412, 31.2592], [30.0424, 31.2548], [30.0455, 31.2538], [30.0505, 31.2558]]}
+  - {name: The southern quarters, style: cairo, levels: [[868, 0], [885, 0.4], [904, 0.45], [907, 0.12], [1000, 0.08], [1100, 0.12], [1180, 0.3], [1340, 0.92], [1355, 0.7], [1410, 0.5], [1480, 0.8], [1800, 0.85], [1900, 0.92], [1990, 0.95]],
+     area: [[30.0424, 31.2548], [30.0412, 31.2592], [30.0418, 31.2632], [30.0372, 31.2606], [30.0335, 31.2584], [30.0300, 31.2556], [30.0262, 31.2548], [30.0238, 31.2522], [30.0238, 31.2482], [30.0278, 31.2440], [30.0316, 31.2416], [30.0358, 31.2482], [30.0398, 31.2512]]}
+  - {name: West of the canal, style: cairo, levels: [[1180, 0], [1260, 0.15], [1340, 0.6], [1355, 0.35], [1410, 0.15], [1480, 0.45], [1600, 0.65], [1800, 0.75], [1870, 0.8], [1920, 0.9]],
+     area: [[30.0318, 31.2406], [30.0360, 31.2470], [30.0400, 31.2500], [30.0500, 31.2550], [30.0558, 31.2574], [30.0590, 31.2550], [30.0606, 31.2486], [30.0560, 31.2478], [30.0528, 31.2500], [30.0476, 31.2494], [30.0440, 31.2440], [30.0380, 31.2420], [30.0340, 31.2392]]}
+  - {name: al-Husayniyya, style: cairo, levels: [[1090, 0], [1180, 0.15], [1265, 0.35], [1340, 0.8], [1355, 0.4], [1410, 0.2], [1600, 0.35], [1800, 0.35], [1880, 0.6], [1930, 0.9]],
+     area: [[30.0568, 31.2598], [30.0640, 31.2625], [30.0645, 31.2668], [30.0600, 31.2682], [30.0562, 31.2650]]}
+  - {name: Bulaq, style: cairo, levels: [[1345, 0], [1420, 0.25], [1480, 0.6], [1600, 0.8], [1800, 0.7], [1820, 0.75], [1900, 0.9], [1975, 0.9]],
+     area: [[30.0535, 31.2300], [30.0545, 31.2345], [30.0600, 31.2358], [30.0640, 31.2325], [30.0625, 31.2286], [30.0580, 31.2290]]}
+  - {name: Giza, style: cairo, lot: 220, levels: [[642, 0], [700, 0.2], [1000, 0.5], [1200, 0.4], [1800, 0.5], [1900, 0.7], [1950, 0.9]],
+     area: [[30.0130, 31.2090], [30.0135, 31.2148], [30.0075, 31.2158], [30.0065, 31.2100]]}
+  - {name: al-Maqs, style: cairo, lot: 220, levels: [[500, 0], [650, 0.25], [1000, 0.4], [1180, 0.5], [1340, 0.8], [1410, 0.4], [1800, 0.5], [1900, 0.8]],
+     area: [[30.0640, 31.2486], [30.0640, 31.2520], [30.0600, 31.2540], [30.0600, 31.2490]]}
+  - {name: The northern cemetery, style: tombs, lot: 420, levels: [[1380, 0], [1420, 0.06], [1520, 0.2], [1800, 0.18], [1900, 0.45], [1960, 0.7], [2000, 0.75]],
+     area: [[30.0560, 31.2800], [30.0552, 31.2832], [30.0500, 31.2822], [30.0420, 31.2745], [30.0365, 31.2690], [30.0372, 31.2668], [30.0430, 31.2712], [30.0510, 31.2780]]}
+  - {name: The southern cemetery, style: tombs, lot: 420, levels: [[680, 0], [800, 0.08], [1000, 0.25], [1168, 0.3], [1340, 0.35], [1500, 0.3], [1800, 0.28], [1900, 0.45], [1960, 0.7], [2000, 0.75]],
+     area: [[30.0225, 31.2520], [30.0240, 31.2560], [30.0180, 31.2612], [30.0100, 31.2640], [30.0020, 31.2640], [30.0010, 31.2575], [30.0120, 31.2560]]}
+
+  - {name: The Citadel, style: cairo, lot: 260, levels: [[1205, 0], [1240, 0.3], [1340, 0.6], [1800, 0.5], [1830, 0.25], [1950, 0.1], [1984, 0.08]],
+     area: [[30.0293, 31.2612], [30.0301, 31.2609], [30.0313, 31.2622], [30.0316, 31.2634], [30.0314, 31.2648], [30.0313, 31.2658], [30.0305, 31.2654], [30.0296, 31.2648], [30.0293, 31.2635]]}
+  - {name: Downtown, style: khedival, lot: 520, levels: [[1868, 0], [1875, 0.14], [1900, 0.55], [1925, 0.8], [1945, 0.85]],
+     area: [[30.0380, 31.2345], [30.0520, 31.2335], [30.0600, 31.2440], [30.0606, 31.2480], [30.0528, 31.2498], [30.0476, 31.2490], [30.0440, 31.2440], [30.0400, 31.2410]]}
+  - {name: Garden City, style: khedival, lot: 560, levels: [[1906, 0], [1925, 0.6], [1950, 0.75]],
+     area: [[30.0340, 31.2310], [30.0410, 31.2318], [30.0390, 31.2348], [30.0320, 31.2332]]}
+  - {name: Zamalek, style: khedival, lot: 560, levels: [[1906, 0], [1925, 0.55], [1950, 0.75]],
+     area: [[30.0580, 31.2212], [30.0690, 31.2195], [30.0700, 31.2220], [30.0580, 31.2250]]}
+  - {name: New Heliopolis, style: khedival, lot: 560, levels: [[1907, 0], [1913, 0.35], [1930, 0.65], [1950, 0.75]],
+     area: [[30.0850, 31.3190], [30.0930, 31.3180], [30.0980, 31.3270], [30.0900, 31.3360], [30.0850, 31.3300]]}
+
+# Villages of the valley, with the share of their lots built on in each year. The city swallowed most of them.
+villages:
+  - {name: Kafr al-Gabal and Nazlat al-Samman, at: [29.9775, 31.1425], radius: 190, levels: [[1750, 0], [1800, 0.3], [1900, 0.7], [1960, 0.9], [1990, 0.9]]}
+  - {name: Kardasa, at: [30.0318, 31.1118], radius: 260, levels: &old [[900, 0], [1100, 0.25], [1320, 0.5], [1400, 0.3], [1800, 0.5], [1900, 0.85], [1970, 0.9], [1990, 0.9]]}
+  - {name: Nahia, at: [30.0485, 31.1249], radius: 240, levels: *old}
+  - {name: Beni Magdul, at: [30.0411, 31.1089], radius: 170, levels: *old}
+  - {name: Kumbura, at: [30.0780, 31.1263], radius: 150, levels: *old}
+  - {name: Baragil, at: [30.0763, 31.1577], radius: 190, levels: *old}
+  - {name: Kom al-Ahmar, at: [30.1119, 31.1701], radius: 180, levels: *old}
+  - {name: Jazirat Muhammad, at: [30.1114, 31.1967], radius: 150, levels: *old}
+  - {name: Warraq al-Arab, at: [30.1023, 31.2094], radius: 210, levels: *old}
+  - {name: Warraq al-Hadar, at: [30.1028, 31.2170], radius: 190, levels: *old}
+  - {name: Bashtil, at: [30.0869, 31.1867], radius: 200, levels: *old}
+  - {name: Mit Uqba, at: [30.0614, 31.1949], radius: 190, levels: *old}
+  - {name: al-Mutamadiya, at: [30.0485, 31.1669], radius: 190, levels: *old}
+  - {name: Birak al-Khiyam, at: [30.0514, 31.1559], radius: 160, levels: *old}
+  - {name: Zenin, at: [30.0320, 31.1831], radius: 150, levels: *old}
+  - {name: Saft al-Laban, at: [30.0279, 31.1675], radius: 220, levels: *old}
+  - {name: Kafr Tuhurmus, at: [30.0206, 31.1730], radius: 150, levels: *old}
+  - {name: Minshat al-Bakkari, at: [30.0171, 31.1383], radius: 180, levels: *old}
+  - {name: Bulaq al-Dakrur, at: [30.0334, 31.1957], radius: 200, levels: *old}
+  - {name: Dokki, at: [30.0356, 31.2090], radius: 130, levels: *old}
+  - {name: al-Hutiya, at: [30.0570, 31.2080], radius: 110, levels: *old}
+  - {name: Embaba, at: [30.0737, 31.2115], radius: 170, levels: *old}
+  - {name: Ausim, at: [30.1231, 31.1330], radius: 330, levels: [[2710 BCE, 0.2], [1000 BCE, 0.4], [600, 0.4], [1320, 0.6], [1400, 0.4], [1800, 0.5], [1900, 0.85], [1990, 0.9]]}
+  - {name: Shubra al-Khayma, at: [30.1140, 31.2440], radius: 190, levels: *old}
+  - {name: Bahtim, at: [30.1386, 31.2767], radius: 230, levels: *old}
+  - {name: Musturud, at: [30.1412, 31.2884], radius: 200, levels: *old}
+  - {name: Amiriya, at: [30.1133, 31.2816], radius: 150, levels: *old}
+  - {name: Matariya, at: [30.1217, 31.3108], radius: 210, levels: [[1000, 0], [1320, 0.35], [1400, 0.25], [1800, 0.4], [1900, 0.85], [1990, 0.9]]}
+  - {name: Waili, at: [30.0947, 31.2767], radius: 170, levels: *old}
+  - {name: Minyat al-Sirag, at: [30.0921, 31.2514], radius: 170, levels: *old}
+  - {name: al-Basatin, at: [29.9840, 31.2640], radius: 200, levels: *old}
+  - {name: Dayr al-Tin, at: [29.9850, 31.2395], radius: 130, levels: *old}
+  - {name: Athar al-Nabi, at: [29.9945, 31.2305], radius: 120, levels: *old}
+  - {name: Maadi al-Khabiri, at: [29.9610, 31.2490], radius: 130, levels: *old}
+  - {name: Tura, at: [29.9330, 31.2800], radius: 170, levels: *old}
+  - {name: Saqiyat Makki, at: [29.9940, 31.2085], radius: 170, levels: *old}
+  - {name: al-Talibiya, at: [30.0015, 31.1790], radius: 140, levels: *old}
+  - {name: al-Munib, at: [29.9810, 31.2110], radius: 130, levels: *old}
+  - {name: Abu al-Numrus, at: [29.9510, 31.2080], radius: 220, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1870
+    areas:
+      - [[30.0575, 31.2580], [30.0620, 31.2600], [30.0600, 31.2680], [30.0476, 31.2700], [30.0372, 31.2612], [30.0300, 31.2562], [30.0232, 31.2525], [30.0238, 31.2478], [30.0316, 31.2406], [30.0400, 31.2400], [30.0480, 31.2440], [30.0606, 31.2470]]
+      - [[30.0535, 31.2290], [30.0545, 31.2345], [30.0600, 31.2358], [30.0640, 31.2325], [30.0625, 31.2276], [30.0580, 31.2282]]
+      - [[30.0005, 31.2284], [30.0175, 31.2300], [30.0200, 31.2336], [30.0110, 31.2340], [30.0005, 31.2330]]
+      - [[30.0130, 31.2090], [30.0135, 31.2158], [30.0075, 31.2166], [30.0065, 31.2100]]
+  - year: 1900
+    areas:
+      - [[30.0380, 31.2345], [30.0520, 31.2330], [30.0600, 31.2440], [30.0606, 31.2480], [30.0480, 31.2450], [30.0400, 31.2410]]
+      - [[30.0600, 31.2470], [30.0640, 31.2490], [30.0665, 31.2600], [30.0700, 31.2680], [30.0640, 31.2690], [30.0600, 31.2600]]
+      - [[30.0640, 31.2420], [30.0740, 31.2420], [30.0740, 31.2490], [30.0640, 31.2490]]
+      - [[30.0290, 31.2330], [30.0380, 31.2345], [30.0400, 31.2410], [30.0316, 31.2410]]
+  - year: 1920
+    areas:
+      - [[30.0340, 31.2305], [30.0410, 31.2315], [30.0390, 31.2350], [30.0320, 31.2335]]
+      - [[30.0560, 31.2215], [30.0700, 31.2190], [30.0715, 31.2225], [30.0560, 31.2260]]
+      - [[30.0740, 31.2400], [30.0860, 31.2390], [30.0860, 31.2500], [30.0740, 31.2500]]
+      - [[30.0640, 31.2650], [30.0760, 31.2720], [30.0800, 31.2850], [30.0720, 31.2880], [30.0630, 31.2740]]
+      - [[30.0850, 31.3190], [30.0930, 31.3180], [30.0980, 31.3270], [30.0900, 31.3360], [30.0850, 31.3300]]
+      - [[30.0880, 31.2940], [30.1060, 31.3020], [30.1230, 31.3070], [30.1220, 31.3160], [30.1040, 31.3130], [30.0880, 31.3040]]
+      - [[29.9620, 31.2500], [29.9620, 31.2600], [29.9560, 31.2610], [29.9555, 31.2520]]
+  - year: 1950
+    areas:
+      - [[30.0180, 31.2250], [30.0340, 31.2290], [30.0330, 31.2245], [30.0180, 31.2215]]
+      - [[30.0300, 31.2050], [30.0480, 31.2060], [30.0580, 31.2100], [30.0580, 31.2150], [30.0400, 31.2185], [30.0300, 31.2180]]
+      - [[30.0050, 31.2060], [30.0200, 31.2080], [30.0200, 31.2170], [30.0050, 31.2175]]
+      - [[30.0640, 31.2320], [30.0900, 31.2350], [30.0980, 31.2420], [30.0980, 31.2530], [30.0640, 31.2500]]
+      - [[30.0740, 31.2060], [30.0820, 31.2080], [30.0820, 31.2140], [30.0740, 31.2150]]
+      - [[30.0800, 31.2740], [30.1000, 31.2900], [30.1150, 31.3000], [30.1260, 31.3180], [30.1050, 31.3250], [30.0850, 31.3080], [30.0740, 31.2860]]
+      - [[30.0820, 31.3120], [30.1000, 31.3150], [30.1080, 31.3330], [30.0980, 31.3480], [30.0830, 31.3380]]
+      - [[29.9680, 31.2480], [29.9680, 31.2680], [29.9500, 31.2700], [29.9500, 31.2560]]
+      - [[30.0180, 31.2300], [30.0300, 31.2330], [30.0260, 31.2440], [30.0190, 31.2360]]
+
+# Quarters that people built themselves, most of them without a permit, on fields and state land. Bare brick and concrete.
+brick:
+  - [[30.0560, 31.1500], [30.0560, 31.1990], [30.0300, 31.1990], [30.0040, 31.2040], [30.0040, 31.1500], [30.0180, 31.1350], [30.0400, 31.1200]]
+  - [[30.1300, 31.1400], [30.1300, 31.2300], [30.0960, 31.2230], [30.0790, 31.2120], [30.0660, 31.2040], [30.0660, 31.1700]]
+  - [[29.9990, 31.2360], [29.9990, 31.2750], [29.9760, 31.2800], [29.9700, 31.2560], [29.9800, 31.2360]]
+  - [[30.0560, 31.2830], [30.0480, 31.2960], [30.0300, 31.2850], [30.0290, 31.2720], [30.0420, 31.2770]]
+  - [[30.1510, 31.2300], [30.1510, 31.3700], [30.1300, 31.3500], [30.1180, 31.3180], [30.1100, 31.2600], [30.1060, 31.2420]]
+  - [[30.0000, 31.1400], [30.0000, 31.2060], [29.9200, 31.2400], [29.9200, 31.1660], [29.9650, 31.1420]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The maydan below the Citadel, from: 870, to: now, area: [[30.0330, 31.2560], [30.0326, 31.2582], [30.0288, 31.2572], [30.0262, 31.2562], [30.0264, 31.2548], [30.0300, 31.2556]]}
+  - {name: Between the Two Palaces, from: 973, to: 1180, area: [[30.0506, 31.2612], [30.0503, 31.2624], [30.0476, 31.2614], [30.0479, 31.2600]]}
+  - {name: Tahrir Square, from: 1870, to: now, area: [[30.0462, 31.2340], [30.0460, 31.2366], [30.0430, 31.2362], [30.0432, 31.2338]]}
+  - {name: Abdin Square, from: 1874, to: now, area: [[30.0440, 31.2450], [30.0436, 31.2472], [30.0414, 31.2466], [30.0418, 31.2444]]}
+  - {name: Opera Square, from: 1869, to: now, area: [[30.0518, 31.2464], [30.0514, 31.2474], [30.0502, 31.2470], [30.0506, 31.2460]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Gardens of Roda, spread: 230, from: 900, to: 1910, area: [[30.0090, 31.2240], [30.0200, 31.2270], [30.0310, 31.2290], [30.0300, 31.2268], [30.0200, 31.2238], [30.0100, 31.2230]]}
+  - {name: Garden of Kafur, spread: 200, from: 940, to: 1080, area: [[30.0510, 31.2565], [30.0506, 31.2596], [30.0472, 31.2588], [30.0478, 31.2554]]}
+  - {name: Azbakiya garden, spread: 120, from: 1872, to: now, area: [[30.0526, 31.2462], [30.0524, 31.2486], [30.0498, 31.2488], [30.0500, 31.2462]]}
+  - {name: Gardens of Gezira, spread: 260, from: 1869, to: now, area: [[30.0430, 31.2195], [30.0570, 31.2185], [30.0570, 31.2262], [30.0440, 31.2285]]}
+  - {name: Garden of the harem of Giza, spread: 160, from: 1870, to: now, area: [[30.0290, 31.2110], [30.0285, 31.2168], [30.0200, 31.2165], [30.0205, 31.2105]]}
+  - {name: Gardens of Shubra Palace, spread: 240, from: 1810, to: 1940, area: [[30.1060, 31.2405], [30.1060, 31.2450], [30.1010, 31.2445], [30.1010, 31.2398]]}
+  - {name: Orchards west of the city, spread: 420, from: 1250, to: 1868, area: [[30.0600, 31.2360], [30.0600, 31.2465], [30.0480, 31.2435], [30.0360, 31.2385], [30.0290, 31.2350], [30.0290, 31.2315], [30.0420, 31.2335], [30.0520, 31.2340]]}
+
+walls:
+  - {name: Wall of the temple of Heliopolis, from: 1450 BCE, to: 30 BCE, width: 15, height: 9, surface: brick, points: [[30.1338, 31.3022], [30.1336, 31.3136], [30.1254, 31.3134], [30.1256, 31.3020], [30.1338, 31.3022]]}
+  - {name: Wall of the Crow, from: 2560 BCE, to: now, width: 10, height: 9, surface: travertine, points: [[29.9720, 31.1390], [29.9722, 31.1409]]}
+  - {name: Causeway of Khufu, from: 2560 BCE, to: 1150, width: 9, height: 5, surface: travertine, points: [[29.9791, 31.1364], [29.9818, 31.1405]]}
+  - {name: Causeway of Khafre, from: 2530 BCE, to: 1500 BCE, width: 8, height: 5, surface: travertine, points: [[29.9760, 31.1331], [29.9749, 31.1372]]}
+  - {name: Causeway of Menkaure, from: 2500 BCE, to: 1500 BCE, width: 7, height: 4, surface: brick, points: [[29.9724, 31.1297], [29.9721, 31.1362]]}
+  - {name: First wall of al-Qahira, from: 970, to: 1087, width: 2.4, height: 7, surface: brick, towers: 90, around: [30.0490, 31.2610],
+     points: [[30.0541, 31.2588], [30.0536, 31.2648], [30.0500, 31.2668], [30.0452, 31.2662], [30.0432, 31.2622], [30.0434, 31.2572], [30.0448, 31.2541], [30.0502, 31.2560], [30.0541, 31.2588]]}
+  # Between its two gates the wall of Badr al-Gamali still stands. The rest was lost among houses.
+  - {name: Wall of Badr al-Gamali, from: 1092, to: 1500, width: 4, height: 9, surface: travertine, towers: 70, tower: [8, 9, 3], around: [30.0490, 31.2610],
+     points: [[30.0543, 31.2652], [30.0518, 31.2680], [30.0452, 31.2672], [30.0426, 31.2624], [30.0428, 31.2583]]}
+  - {name: Wall of Badr al-Gamali, from: 1092, to: 1500, width: 4, height: 9, surface: travertine, towers: 70, tower: [8, 9, 3], around: [30.0490, 31.2610],
+     points: [[30.0428, 31.2573], [30.0442, 31.2538], [30.0502, 31.2558], [30.0558, 31.2586], [30.0556, 31.2630]]}
+  - {name: Northern wall, from: 1087, to: now, width: 4, height: 10, surface: travertine, towers: 75, tower: [8, 9, 3], around: [30.0490, 31.2610], points: [[30.0556, 31.2637], [30.0544, 31.2648]]}
+  - {name: Wall of Saladin, from: 1176, to: now, width: 3.4, height: 9, surface: travertine, towers: 95, tower: [8, 11, 3], around: [30.0450, 31.2600],
+     points: [[30.0531, 31.2664], [30.0525, 31.2682], [30.0521, 31.2697], [30.0496, 31.2698], [30.0479, 31.2689], [30.0463, 31.2683], [30.0448, 31.2673], [30.0400, 31.2634], [30.0353, 31.2607]]}
+  - {name: Wall of Saladin, from: 1176, to: 1750, width: 3.4, height: 9, surface: travertine, towers: 95, tower: [8, 11, 3], around: [30.0450, 31.2600],
+     points: [[30.0617, 31.2474], [30.0600, 31.2520], [30.0580, 31.2560], [30.0561, 31.2606]]}
+  - {name: Lower wall of the Citadel, from: 1270, to: now, width: 3, height: 11, surface: travertine, towers: 70, tower: [7, 8, 3], around: [30.0290, 31.2600],
+     points: [[30.0306, 31.2603], [30.0313, 31.2592], [30.0312, 31.2581], [30.0297, 31.2580], [30.0281, 31.2585], [30.0268, 31.2592], [30.0262, 31.2606], [30.0270, 31.2617], [30.0283, 31.2614], [30.0290, 31.2620]]}
+
+bridges:
+  - {name: Bridge of boats to Roda, from: 750, to: 1250, at: [30.0085, 31.2275], bearing: 100, length: 300, width: 6, surface: wood, clear: 1.6}
+  - {name: Qasr al-Nil Bridge, from: 1872, to: 1931, at: [30.0437, 31.2292], bearing: 82, length: 400, width: 11, surface: concrete}
+  - {name: Qasr al-Nil Bridge, from: 1933, to: now, at: [30.0437, 31.2292], bearing: 82, length: 382, width: 20, surface: travertine}
+  - {name: Abu al-Ila Bridge, from: 1912, to: 1998, at: [30.0577, 31.2267], bearing: 102, length: 275, width: 20, surface: concrete}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened.
+bridge_years:
+  كوبري 6 أكتوبر: 1976
+  كوبرى 15 مايو: 1979
+  كوبرى الجامعه: 1958
+  كوبري عباس: 1971
+  كوبري امبابه: 1924
+  كوبري الجلاء: 1914
+  كوبرى روض الفرج: 1990
+  كوبري محور المنيب: 2000
+  محور الضبعة: 2019
+
+aqueducts:
+  - {name: Aqueduct of the Citadel, from: 1312, to: now, width: 4, height: 17, span: 8, surface: travertine, points: [[30.0222, 31.2304], [30.0218, 31.2326], [30.0212, 31.2358], [30.0203, 31.2420], [30.0192, 31.2465], [30.0181, 31.2512]]}
+  - {name: Aqueduct of the Citadel, from: 1312, to: 1872, width: 4, height: 12, span: 8, surface: travertine, points: [[30.0181, 31.2512], [30.0215, 31.2545], [30.0262, 31.2574]]}
+
+streets:
+  - {name: The road from Babylon to Heliopolis, from: 500 BCE, to: 969, width: 7, surface: earth, points: [[30.0070, 31.2336], [30.0160, 31.2400], [30.0250, 31.2490], [30.0330, 31.2560], [30.0430, 31.2600], [30.0560, 31.2650], [30.0750, 31.2800], [30.1000, 31.3010], [30.1260, 31.3090]]}
+  - {name: The great street of Fustat, from: 650, to: 1168, width: 6, surface: earth, points: [[30.0035, 31.2305], [30.0090, 31.2322], [30.0150, 31.2335], [30.0195, 31.2360], [30.0260, 31.2455], [30.0285, 31.2500]]}
+  - {name: al-Muizz Street, from: 969, to: now, width: 8, surface: stone, points: [[30.0553, 31.2634], [30.0526, 31.2624], [30.0500, 31.2613], [30.0465, 31.2599], [30.0429, 31.2578]]}
+  - {name: The street to the south, from: 1080, to: now, width: 6, surface: earth, points: [[30.0427, 31.2577], [30.0395, 31.2566], [30.0345, 31.2545], [30.0302, 31.2530], [30.0260, 31.2522], [30.0222, 31.2524]]}
+  - {name: al-Darb al-Ahmar, from: 1180, to: now, width: 6, surface: earth, points: [[30.0427, 31.2580], [30.0418, 31.2592], [30.0397, 31.2597], [30.0365, 31.2602], [30.0335, 31.2590]]}
+  - {name: Saliba Street, from: 880, to: now, width: 7, surface: earth, points: [[30.0318, 31.2425], [30.0312, 31.2470], [30.0306, 31.2530], [30.0318, 31.2562]]}
+  - {name: The road to Bulaq, from: 1420, to: 1900, width: 7, surface: earth, points: [[30.0505, 31.2448], [30.0530, 31.2400], [30.0560, 31.2345], [30.0580, 31.2300]]}
+  - {name: Shubra Avenue, from: 1808, to: now, width: 14, surface: earth, points: [[30.0625, 31.2465], [30.0720, 31.2452], [30.0850, 31.2445], [30.1000, 31.2425]]}
+  - {name: Road to the pyramids, from: 1869, to: now, width: 12, surface: earth, points: [[30.0130, 31.2090], [30.0080, 31.1930], [29.9990, 31.1650], [29.9905, 31.1420], [29.9870, 31.1330]]}
+
+# Names on the map.
+quarters:
+  - {name: Nile, at: [30.0180, 31.2220], kind: water, from: 2700 BCE, to: now}
+  - {name: The canal, at: [30.0480, 31.2548], kind: water, from: 106, to: 1897}
+  - {name: Azbakiya pond, at: [30.0503, 31.2469], kind: water, from: 1476, to: 1837}
+  - {name: Elephant’s Pond, at: [30.0333, 31.2525], kind: water, from: 969, to: 1865}
+  - {name: Abyssinian Pond, at: [29.9935, 31.2430], kind: water, from: 800, to: 1476}
+  - {name: Western branch of the Nile, at: [29.9870, 31.1450], kind: water, from: 2700 BCE, to: 1000 BCE}
+  - {name: Giza plateau, at: [29.9760, 31.1330], kind: hill, from: 2700 BCE, to: now}
+  - {name: Muqattam, at: [30.0150, 31.2900], kind: hill, from: 2700 BCE, to: now}
+  - {name: Workers’ town, at: [29.9702, 31.1400], kind: quarter, from: 2560 BCE, to: 2480 BCE}
+  - {name: Heliopolis (Iunu), at: [30.1250, 31.3060], kind: quarter, from: 2700 BCE, to: 1 BCE}
+  - {name: Letopolis, at: [30.1231, 31.1330], kind: quarter, from: 2700 BCE, to: 600}
+  - {name: Babylon, at: [30.0060, 31.2310], kind: quarter, from: 500 BCE, to: 641}
+  - {name: Fustat, at: [30.0080, 31.2370], kind: quarter, from: 641, to: now}
+  - {name: al-Askar, at: [30.0215, 31.2450], kind: quarter, from: 751, to: 1100}
+  - {name: al-Qata’i, at: [30.0300, 31.2530], kind: quarter, from: 870, to: 1000}
+  - {name: al-Qahira, at: [30.0490, 31.2600], kind: quarter, from: 969, to: 1500}
+  - {name: Islamic Cairo, at: [30.0465, 31.2620], kind: quarter, from: 1870, to: now}
+  - {name: al-Maqs, at: [30.0620, 31.2495], kind: quarter, from: 600, to: 1500}
+  - {name: al-Husayniyya, at: [30.0600, 31.2650], kind: quarter, from: 1090, to: now}
+  - {name: al-Darb al-Ahmar, at: [30.0385, 31.2590], kind: quarter, from: 1250, to: now}
+  - {name: Bulaq, at: [30.0590, 31.2320], kind: quarter, from: 1350, to: now}
+  - {name: Azbakiya, at: [30.0535, 31.2450], kind: quarter, from: 1480, to: now}
+  - {name: Giza, at: [30.0100, 31.2120], kind: quarter, from: 650, to: now}
+  - {name: Roda, at: [30.0200, 31.2255], kind: quarter, from: 600, to: now}
+  - {name: City of the Dead, at: [30.0480, 31.2780], kind: quarter, from: 1400, to: now}
+  - {name: Southern cemetery, at: [30.0150, 31.2585], kind: quarter, from: 700, to: now}
+  - {name: Downtown, at: [30.0485, 31.2395], kind: quarter, from: 1870, to: now}
+  - {name: Old Cairo, at: [30.0075, 31.2300], kind: quarter, from: 1170, to: now}
+  - {name: Gezira, at: [30.0500, 31.2230], kind: quarter, from: 1400, to: now}
+  - {name: Zamalek, at: [30.0640, 31.2205], kind: quarter, from: 1905, to: now}
+  - {name: Garden City, at: [30.0370, 31.2325], kind: quarter, from: 1906, to: now}
+  - {name: Shubra, at: [30.0800, 31.2450], kind: quarter, from: 1810, to: now}
+  - {name: Abbasiya, at: [30.0700, 31.2780], kind: quarter, from: 1850, to: now}
+  - {name: Heliopolis, at: [30.0910, 31.3250], kind: quarter, from: 1906, to: now}
+  - {name: Maadi, at: [29.9600, 31.2580], kind: quarter, from: 1907, to: now}
+  - {name: Dokki, at: [30.0380, 31.2110], kind: quarter, from: 1800, to: now}
+  - {name: Mohandessin, at: [30.0560, 31.2010], kind: quarter, from: 1955, to: now}
+  - {name: Imbaba, at: [30.0790, 31.2080], kind: quarter, from: 1500, to: now}
+  - {name: Nasr City, at: [30.0560, 31.3300], kind: quarter, from: 1960, to: now}
+  - {name: Bulaq al-Dakrur, at: [30.0340, 31.1900], kind: quarter, from: 1500, to: now}
+  - {name: Manshiyat Nasser, at: [30.0370, 31.2790], kind: quarter, from: 1965, to: now}
+  - {name: Shubra al-Khayma, at: [30.1230, 31.2500], kind: quarter, from: 1800, to: now}

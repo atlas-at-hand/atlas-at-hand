@@ -39,6 +39,16 @@ export const MATERIAL = {
   lattice: 20,
   /** Floors of flats behind balconies as long as the house, here and there with an awning. */
   balconies: 21,
+  /** A plain ground floor, and bays of dark wooden screens standing out above it, as in the houses of old Cairo. `a` and `b` as for windows. */
+  bays: 22,
+  /** Courses of pale and red stone in turn, with a few windows. */
+  striped: 23,
+  /** Walls of red brick between pillars and floors of bare concrete, with windows here and there. */
+  infill: 24,
+  /** Zigzag lines cut in the stone of a dome. `a` is how wide one is. */
+  carved: 25,
+  /** Tall flat niches with two rows of windows in them. */
+  recessed: 26,
 } as const;
 export type Material = (typeof MATERIAL)[keyof typeof MATERIAL];
 

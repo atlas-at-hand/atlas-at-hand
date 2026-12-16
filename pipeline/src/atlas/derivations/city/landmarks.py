@@ -18,15 +18,17 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "mosque", "sophia", "crossed", "forum", "spire", "fort", "basin", "hanging", "gate", "cathedral", "lattice",
          "greek", "erechtheion", "propylaia", "stoa", "cavea", "stade", "portico", "octagon", "shrine", "sheds",
          "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
-         "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper"}
+         "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
+         "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico"}
+         "greek", "stoa", "stade", "portico", "cased"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
-AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6, "greek": 6, "stoa": 5, "portico": 8, "octagon": 5}
+AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
+          "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6}
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
@@ -62,12 +64,16 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled"):
+    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
-    if kind in ("spire", "forum"):
+    if kind == "sphinx":
+        return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
+    if kind in ("spire", "forum", "lotus"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "fort":
-        return shapely.union_all([shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]]), *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
+        ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
+        # One with a `town` in it takes no more than its walls.
+        return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
     if kind in ("hanging", "bascule", "barrier", "wheel"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
@@ -131,6 +137,7 @@ def top(shape: dict) -> float:
         highs.append(shape["tower"]["height"])
     if isinstance(shape.get("domes"), list):
         highs += [d["top"] for d in shape["domes"]]
+    highs += [m["height"] for m in shape.get("minarets", [])] if shape["kind"] in ("cairene", "bab") else []
     if isinstance(shape.get("towers"), list):
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":

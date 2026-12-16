@@ -7,6 +7,7 @@ The per-reconstruction steps live in atlas.derivations.
 
 from atlas.derivations import (
     athens,
+    cairo,
     constantinople,
     gapslip,
     glac1d,
@@ -35,4 +36,5 @@ DERIVATIONS = {
     "paris": paris.STEPS,
     "athens": athens.STEPS,
     "london": london.STEPS,
+    "cairo": cairo.STEPS,
 }

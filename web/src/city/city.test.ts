@@ -208,6 +208,24 @@ describe('shapes', () => {
     expect(highest({ kind: 'playhouse', diameter: 30, height: 11 })).toBeLessThan(18);
   });
 
+  it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+    };
+    const khufu = { kind: 'cased', side: 230.3, height: 146.6 } as const;
+    expect(top(khufu)).toBeCloseTo(146.6, 0);
+    expect(top({ ...khufu, casing: 'none' })).toBeLessThan(141);
+    expect(top({ ...khufu, built: 0.5 })).toBeCloseTo(73.3, 0);
+    expect(top({ kind: 'sphinx', length: 73, height: 20 })).toBeCloseTo(20, 0);
+    expect(top({ kind: 'sphinx', length: 73, height: 20, sand: 10 })).toBeCloseTo(10, 0);
+    const mosque = { kind: 'cairene', width: 68, depth: 150, height: 34, court: [35, 32], plan: 'iwans' } as const;
+    expect(top({ ...mosque, court: [35, 32], minarets: [{ at: [32, -74], height: 81 }] })).toBeGreaterThan(80);
+    expect(top({ ...mosque, court: [35, 32], domes: [{ at: [0, -62], diameter: 21, top: 52 }] })).toBeGreaterThan(51);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

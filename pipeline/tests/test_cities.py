@@ -22,6 +22,8 @@ from atlas.derivations.city import (
     today,
 )
 from atlas.derivations.city.buildings import HIP, RING, Building, inset, roofed
+from atlas.derivations.cairo import mosques as cairo_mosques
+from atlas.derivations.cairo import river
 from atlas.derivations.constantinople import mosques
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
@@ -35,7 +37,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -69,7 +71,7 @@ def test_hand_written_years():
 def test_the_stages_and_the_population_run_forwards(each):
     stages = [place.year(s["year"]) for s in place.content("stages")]
     people = place.content("population")
-    assert stages == sorted(set(stages)) and stages[0] == -999
+    assert stages == sorted(set(stages)) and stages[0] == each.first
     years = [place.year(p["year"]) for p in people]
     assert years == sorted(set(years))
     assert all(0 < p["low"] <= p["high"] and p["kind"] in ("estimate", "count") and (p.get("source") or p.get("note")) for p in people)
@@ -317,3 +319,64 @@ def test_round_years_are_spread_out_inside_their_period():
     years = [modern.drawn(1900, 3, rng) for _ in range(200)]
     low, high = modern.apur_buildings.PERIODS[3]
     assert min(years) >= max(low, 1894) and max(years) <= min(high, 1906) and len(set(years)) > 5
+
+
+def test_a_course_of_the_river_is_as_wide_as_its_points_say():
+    with place.visit(place.CAIRO):
+        lat, lon = place.CAIRO.lat, place.CAIRO.lon
+        course = river.channel([[lat - 0.05, lon, 400], [lat + 0.05, lon, 800]])
+        _, south = place.spot([lat - 0.045, lon])
+        _, north = place.spot([lat + 0.045, lon])
+        widths = [course.intersection(shapely.LineString([(-2000, y), (2000, y)])).length for y in (south, north)]
+    assert widths == pytest.approx([420, 780], abs=30)
+
+
+def test_the_nile_leaves_its_landmarks_dry():
+    """Every landmark stands on land in each phase, whichever way the river ran then. The Nilometer stands in it."""
+    with place.visit(place.CAIRO):
+        geography = place.content("geography")
+        waters = river.waters(geography, shapely.Polygon(), shapely.Polygon())
+        for entry in place.content("landmarks"):
+            if "osm" in entry or entry["id"] == "nilometer":
+                continue
+            at = shapely.Point(place.spot(entry["at"]))
+            for start, end, *_ in entry["phases"]:
+                begins = -100_000
+                for until, water in waters.ages:
+                    if place.year(start) < until and place.year(end) > begins:
+                        assert not water.contains(at), f"{entry['id']} stands in the river before {until}"
+                    begins = until
+
+
+def test_mosques_of_cairo_have_mecca_at_the_back():
+    with place.visit(place.CAIRO):
+        along = shapely.affinity.rotate(shapely.box(380, 490, 420, 510), 30)
+        beside = shapely.affinity.translate(along, 200, 0)
+        rows = [today.Outline("w1", {"building": "mosque"}, along, along.centroid), today.Outline("w2", {"building": "yes"}, beside, beside.centroid)]
+        found, names, land = cairo_mosques.minor(rows, flat(), shapely.Point(0, 0).buffer(2000), shapely.Polygon())
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert abs(found[0]["turn"] - cairo_mosques.FRONT) <= 45
+    assert found[0]["shape"]["kind"] == "cairene" and found[0]["phases"][0]["to"] == place.NOW
+
+
+def test_land_under_a_pyramid_is_a_plain():
+    """The model of roofs has the pyramid itself in it, which the landmark builds again."""
+    with place.visit(place.CAIRO):
+        steps = np.linspace(-place.HALF, place.HALF, 64)
+        x, _ = np.meshgrid(steps, steps)
+        plain = 20 + x / 1000
+        hill = plain + 100 * (np.hypot(x, np.meshgrid(steps, steps)[1]) < 1500)
+        model = ground.Ground(hill, hill)
+        done = river.relief(model, model, shapely.Polygon(), shapely.box(-2500, -2500, 2500, 2500))
+        assert float(done.at(0, 0)[0]) == pytest.approx(20, abs=1)
+
+
+def test_rough_edges_still_meet_and_a_fort_with_a_town_takes_only_its_walls():
+    left, right = shapely.box(0, 0, 500, 500), shapely.box(500, 0, 1000, 500)
+    a, b = river.rough(left, 24, 190), river.rough(right, 24, 190)
+    assert a.intersection(b).area < 1 and shapely.union_all([a, b]).area == pytest.approx(a.area + b.area, abs=1)
+    assert 2 < a.hausdorff_distance(left) < 40
+    fort = {"kind": "fort", "wall": 10, "towers": [[-50, -50, 8, 15], [50, -50, 8, 15], [50, 50, 8, 15], [-50, 50, 8, 15]]}
+    middle = shapely.Point(0, 0)
+    assert landmarks.footprint(fort, "whole", 0, 0, 0, None).contains(middle)
+    assert not landmarks.footprint({**fort, "town": True}, "whole", 0, 0, 0, None).contains(middle)

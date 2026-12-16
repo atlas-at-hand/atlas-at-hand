@@ -11,10 +11,28 @@ from rasterio.warp import transform
 from atlas.derivations import city
 from atlas.derivations.city import place
 from atlas.fetch import raw_path
-from atlas.importers import ghsl_built
+from atlas.importers import ghsl_built, ghsl_height
 
 # What stood in 1975 and lay outside every town drawn by hand came after this year.
 FIRST = 1955
+
+
+def cells(raster: str, east: np.ndarray, north: np.ndarray) -> np.ndarray:
+    """The value of the cell that each place lies in."""
+    with rasterio.open(raster) as source:
+        cell = ~source.transform
+        column = np.floor(cell.a * east + cell.b * north + cell.c).astype(int)
+        row = np.floor(cell.d * east + cell.e * north + cell.f).astype(int)
+        return source.read(1)[row, column].astype(float)
+
+
+def heights(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """For each place, how high the houses of its hectare were in 2018 on average, in metres, or 0."""
+    lon, lat = place.to_globe(x, y)
+    east, north = (np.array(v) for v in transform("EPSG:4326", ghsl_height.CRS, lon, lat))
+    file = ghsl_height.name(ghsl_built.tile_of(east.mean(), north.mean()))
+    values = cells(ghsl_built.raster(raw_path(data_dir, city.lock(ghsl_height.SOURCE_ID).get(file).sha256), file), east, north)
+    return np.where(values == ghsl_height.NODATA, 0, values)
 
 
 def shares(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -22,13 +40,12 @@ def shares(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     lon, lat = place.to_globe(x, y)
     east, north = (np.array(v) for v in transform("EPSG:4326", ghsl_built.CRS, lon, lat))
     lock, out = city.lock(ghsl_built.SOURCE_ID), []
+    # A city lies in one tile.
+    tile = ghsl_built.tile_of(east.mean(), north.mean())
     for epoch in ghsl_built.EPOCHS:
-        with rasterio.open(ghsl_built.raster(raw_path(data_dir, lock.get(ghsl_built.name(epoch)).sha256), epoch)) as source:
-            cell = ~source.transform
-            column = np.floor(cell.a * east + cell.b * north + cell.c).astype(int)
-            row = np.floor(cell.d * east + cell.e * north + cell.f).astype(int)
-            values = source.read(1)[row, column].astype(float)
-            out.append(np.where(values == ghsl_built.NODATA, 0, values))
+        file = ghsl_built.name(epoch, tile)
+        values = cells(ghsl_built.raster(raw_path(data_dir, lock.get(file).sha256), file), east, north)
+        out.append(np.where(values == ghsl_built.NODATA, 0, values))
     return np.maximum.accumulate(np.array(out), axis=0).T
 
 

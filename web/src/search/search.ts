@@ -37,6 +37,9 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'The Gherkin': '30 St Mary Axe', 'The O2': 'Millennium Dome', 'The Cheesegrater': 'Leadenhall Building', 'The Walkie-Talkie': '20 Fenchurch Street', 'Old Bailey': 'Central Criminal Court',
   'Tower of London': 'Traitors’ Gate', 'Westminster Abbey': 'Collegiate Church of Saint Peter', 'BT Tower': 'Post Office Tower', 'Tower 42': 'NatWest Tower', 'London Eye': 'Millennium Wheel',
   'Old Royal Naval College': 'Greenwich Hospital', 'Victoria and Albert Museum': 'V&A South Kensington Museum', 'Bethlem Hospital': 'Bedlam', 'British Museum': 'Montagu House', 'MI6': 'SIS Building',
+  Cairo: 'City of Cairo al-Qahira Fustat Misr Babylon Giza pyramids', 'Great Pyramid of Khufu': 'Pyramid of Cheops Giza', 'Pyramid of Khafre': 'Chephren', 'Pyramid of Menkaure': 'Mykerinos Mycerinus',
+  'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
+  'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 

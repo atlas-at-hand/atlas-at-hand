@@ -16,6 +16,7 @@ from atlas.importers import (
     gapslip,
     gebco,
     ghsl_built,
+    ghsl_height,
     glac1d,
     glacial_pollen,
     glomap,
@@ -27,6 +28,7 @@ from atlas.importers import (
     legacy_vegetation,
     osm_greece,
     os_terrain50,
+    osm_egypt,
     osm_idf,
     osm_london,
     osm_rome,
@@ -54,6 +56,7 @@ DOWNLOADS = {
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
     gebco.SOURCE_ID: gebco.DOWNLOADS,
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
+    ghsl_height.SOURCE_ID: ghsl_height.DOWNLOADS,
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
@@ -65,6 +68,7 @@ DOWNLOADS = {
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
+    osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
@@ -85,6 +89,7 @@ IN_REPOSITORY = {
     "paris": lambda: REPO / "content" / "paris",
     "athens": lambda: REPO / "content" / "athens",
     "london": lambda: REPO / "content" / "london",
+    "cairo": lambda: REPO / "content" / "cairo",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

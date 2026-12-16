@@ -1,0 +1,21 @@
+"""How high the houses of each hectare were in 2018, on average (GHS-BUILT-H R2023A)."""
+
+from __future__ import annotations
+
+from atlas.fetch import Download
+
+SOURCE_ID = "ghs-built-h-r2023a"
+# The tiles of ghsl_built.py: the one with Cairo.
+TILES = ("R6_C21",)
+_SET = "GHS_BUILT_H_ANBH_E2018_GLOBE_R2023A_54009_100"
+_BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_GLOBE_R2023A"
+
+
+def name(tile: str) -> str:
+    return f"{_SET}_V1_0_{tile}.zip"
+
+
+DOWNLOADS = [Download(name(tile), f"{_BASE}/{_SET}/V1-0/tiles/{name(tile)}", None) for tile in TILES]
+CRS = "ESRI:54009"
+# Values are metres. Cells without buildings hold 0, and those without data this.
+NODATA = 255
