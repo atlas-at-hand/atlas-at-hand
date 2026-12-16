@@ -24,7 +24,7 @@ from atlas.importers.osm import Feature
 STREETS = {"trunk": 9, "primary": 8.5, "secondary": 7.5, "tertiary": 6.5, "unclassified": 5.5, "residential": 5.5, "living_street": 4, "pedestrian": 4.5}
 NARROW = 0.72
 # Metres along the street and behind it: of a house where the town is oldest, beside it, and of a piece of terrace farther out.
-OLD, NEAR, FAR = (6.6, 12.5), (8.0, 11.5), (21.0, 9.5)
+OLD, NEAR, FAR = (6.6, 12.5), (8.0, 11.5), (28.0, 9.5)
 # Blocks are between these sizes in square metres. Larger ones are fields, railways and parks, and only their edges get houses.
 SMALLEST = 160
 # The back yards of the old town filled up with houses too.
