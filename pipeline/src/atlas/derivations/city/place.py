@@ -24,6 +24,8 @@ class City:
     id: str
     lat: float
     lon: float
+    # The first year that shows.
+    first: int = -999
 
     @property
     def content(self) -> Path:
@@ -34,6 +36,8 @@ class City:
 ROME = City("rome", 41.8925, 12.4853)
 CONSTANTINOPLE = City("constantinople", 41.0130, 28.9550)
 PARIS = City("paris", 48.8530, 2.3490)
+# Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
+CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
