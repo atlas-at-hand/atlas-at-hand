@@ -1,0 +1,71 @@
+// What a surface is made of. cityShaders.ts draws the pattern of each, so walls need no pictures.
+
+export const MATERIAL = {
+  /** One colour with a little grain: stone, plaster, marble. */
+  plain: 0,
+  /** Rows of roof tiles. */
+  tiles: 1,
+  thatch: 2,
+  /** Floors of windows, small and scattered as in old houses. `a` is the distance between windows and `b` between floors. */
+  windows: 3,
+  /** Floors of larger windows in even rows, with balconies here and there. */
+  flats: 4,
+  /** Arches against the dark behind them. `a` is the distance between piers and `b` the height of a storey. */
+  arcade: 5,
+  /** Arches that one can see through. */
+  openArcade: 6,
+  /** Columns before a shaded wall. `a` is the distance between them, `b` the height of the row. */
+  colonnade: 7,
+  /** Cut blocks, with their joints. */
+  blocks: 8,
+  grass: 9,
+  /** Walkways, terraces and flat roofs of concrete. */
+  terrace: 10,
+  glass: 11,
+  foliage: 12,
+  sand: 13,
+  water: 14,
+  /** Rows of seats that climb a bank. */
+  seats: 15,
+} as const;
+export type Material = (typeof MATERIAL)[keyof typeof MATERIAL];
+
+/** Steps of `a` and `b` per metre. */
+export const PATTERN_STEPS = 4;
+
+export type Colour = readonly [number, number, number];
+/** "#rrggbb" as bytes. */
+export const colour = (hex: string): Colour => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as unknown as Colour;
+
+/** A surface: its material, its colour, and the two distances of its pattern in metres. */
+export interface Surface {
+  material: Material;
+  colour: Colour;
+  a?: number;
+  b?: number;
+}
+
+const surface = (material: Material, hex: string, a = 0, b = 0): Surface => ({ material, colour: colour(hex), a, b });
+
+export const SURFACES = {
+  travertine: surface(MATERIAL.plain, '#d9ccb0'),
+  marble: surface(MATERIAL.plain, '#ece6d8'),
+  tuff: surface(MATERIAL.blocks, '#b59d77'),
+  brick: surface(MATERIAL.plain, '#b9805c'),
+  plaster: surface(MATERIAL.plain, '#dcc7a0'),
+  bronze: surface(MATERIAL.plain, '#a98a4e'),
+  granite: surface(MATERIAL.plain, '#b98f7f'),
+  tiles: surface(MATERIAL.tiles, '#ad755a'),
+  lead: surface(MATERIAL.plain, '#8f9ba3'),
+  grass: surface(MATERIAL.grass, '#6f7b47'),
+  foliage: surface(MATERIAL.foliage, '#4c6238'),
+  sand: surface(MATERIAL.sand, '#d8bf8e'),
+  paving: surface(MATERIAL.terrace, '#cbbfa5'),
+  concrete: surface(MATERIAL.terrace, '#c9c5bb'),
+  water: surface(MATERIAL.water, '#4f7f86'),
+  glass: surface(MATERIAL.glass, '#7f98a8'),
+  dark: surface(MATERIAL.plain, '#4a3f36'),
+} as const;
+
+/** A surface with another pattern. */
+export const patterned = (base: Surface, material: Material, a: number, b: number): Surface => ({ ...base, material, a, b });

@@ -1,0 +1,407 @@
+# The landmarks of Rome, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` and `ruin` are looks.
+# Dates are of the building that is drawn, mostly its completion. rank: 1 shows its name first.
+# earlier: [what it was called at first, until when].
+# evidence: standing, excavated (its plan is known from remains) or inferred (its place or plan is debated).
+# Sizes are those published for the building, rounded. What was above the ground is a simple reconstruction.
+
+# The Capitoline and the Forum
+- {id: jupiter-capitoline, name: Temple of Jupiter on the Capitoline, at: [41.8922, 12.4819], turn: 150, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 53, depth: 62, podium: 4, column: 16, front: 6, around: true},
+   phases: [[509 BCE, 83 BCE, whole], [69 BCE, 500, whole]], built: "by tradition dedicated in 509 BCE, rebuilt after fires in 69 BCE, 75 and 82",
+   text: "The main temple of the Roman state, where triumphs ended. Parts of its foundations are in the Capitoline Museums.", wiki: Temple_of_Jupiter_Optimus_Maximus}
+- {id: tabularium, name: Tabularium, at: [41.89298, 12.48362], turn: 124, rank: 3, evidence: standing,
+   shape: {kind: block, width: 73, depth: 36, height: 24, style: arches},
+   phases: [[78 BCE, 1144, whole]], built: "78 BCE",
+   text: "A long building with arcades on the slope above the Forum, usually taken for the state archive. The city hall stands on it.", wiki: Tabularium}
+- {id: palazzo-senatorio, name: Palazzo Senatorio, osm: r1691910, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 27, wall: plaster, storey: 8, towers: [{at: [0, 0], side: 8, height: 46}]},
+   phases: [[1144, now, whole]], built: "a seat of the city’s government since about 1144, its front from after 1550",
+   text: "The city hall, built on the ancient Tabularium. Michelangelo planned the square in front of it.", wiki: Palazzo_Senatorio}
+- {id: aracoeli, name: Santa Maria in Aracoeli, osm: w25640152, turn: 258, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick}, phases: [[1250, now, whole]], built: "about 1250, its steps 1348",
+   text: "The church on the Capitoline’s northern top, with 124 marble steps in front.", wiki: Santa_Maria_in_Aracoeli}
+- {id: saturn, name: Temple of Saturn, at: [41.8924, 12.48409], turn: 32, rank: 2, evidence: standing,
+   shape: {kind: temple, width: 24, depth: 40, podium: 9, column: 11, front: 6, standing: 8},
+   phases: [[497 BCE, 500, whole], [500, now, ruin]], built: "by tradition 497 BCE, rebuilt 42 BCE and after a fire in the 4th century",
+   text: "The state treasury was kept in it. Eight columns of its porch stand, from the last rebuilding.", wiki: Temple_of_Saturn}
+- {id: castor, name: Temple of Castor and Pollux, at: [41.89178, 12.4857], turn: 28, rank: 2, evidence: standing,
+   shape: {kind: temple, width: 32, depth: 50, podium: 6.5, column: 14.8, front: 8, around: true, standing: 3},
+   phases: [[484 BCE, 500, whole], [500, now, ruin]], built: "484 BCE, the building drawn here from 6 CE",
+   text: "Three of its columns have stood alone since at least the 15th century.", wiki: "Temple_of_Castor_and_Pollux,_Rome"}
+- {id: vesta, name: Temple of Vesta, at: [41.89169, 12.4862], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: tholos, diameter: 14.5, height: 15, columns: 20},
+   phases: [[600 BCE, 500, whole], [500, 1549, ruin], [1930, now, ruin]], built: "an old sanctuary, its last building from about 191",
+   text: "The Vestals kept the city’s fire burning here until 394. What stands was put together again in 1930.", wiki: Temple_of_Vesta}
+- {id: vestals, name: House of the Vestals, at: [41.89133, 12.48672], turn: 115, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 46, depth: 104, height: 12, porch: 9, ground: grass},
+   phases: [[113, 550, whole], [1900, now, ruin]], built: "rebuilt after the fire of 64 and in about 113",
+   text: "Six priestesses of Vesta lived around this long court.", wiki: House_of_the_Vestals}
+- {id: antoninus, name: Temple of Antoninus and Faustina, at: [41.89209, 12.48664], turn: 213, rank: 3, evidence: standing,
+   shape: {kind: temple, width: 22, depth: 36, podium: 5, column: 17, front: 6},
+   phases: [[141, now, whole]], built: "141",
+   text: "It became a church in the early Middle Ages, which saved its columns and walls.", wiki: Temple_of_Antoninus_and_Faustina}
+- {id: divus-julius, name: Temple of Caesar, at: [41.892, 12.48615], turn: 303, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 26, depth: 30, podium: 5.5, column: 12, front: 6},
+   phases: [[29 BCE, 500, whole]], built: "29 BCE", text: "It stood where Caesar’s body was burnt in 44 BCE.", wiki: Temple_of_Caesar}
+- {id: concord, name: Temple of Concord, at: [41.89293, 12.48421], turn: 122, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 45, depth: 34, podium: 5, column: 14, front: 8},
+   phases: [[121 BCE, 800, whole]], built: "121 BCE, rebuilt in 10 CE", text: "The Senate sometimes met in it.", wiki: Temple_of_Concord}
+- {id: vespasian-temple, name: Temple of Vespasian and Titus, at: [41.89273, 12.48392], turn: 123, rank: 3, evidence: standing,
+   shape: {kind: temple, width: 22, depth: 32, podium: 4, column: 14.2, front: 6, standing: 3},
+   phases: [[87, 500, whole], [500, now, ruin]], built: "about 87", text: "Three columns of one corner stand.", wiki: Temple_of_Vespasian_and_Titus}
+- {id: curia, name: Curia Julia, at: [41.89296, 12.4854], turn: 230, rank: 2, evidence: standing,
+   shape: {kind: block, width: 18, depth: 27, height: 21, style: brick, roof: hip},
+   phases: [[29 BCE, now, whole]], built: "29 BCE, rebuilt after a fire in 283",
+   text: "The house of the Senate. It became a church in about 630, and was taken back to its ancient shape in the 1930s.", wiki: Curia_Julia}
+- {id: basilica-aemilia, name: Basilica Aemilia, at: [41.89255, 12.48602], turn: 213, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 100, depth: 30, height: 22, face: arches},
+   phases: [[179 BCE, 410, whole], [410, 700, floor], [1900, now, floor]], built: "179 BCE, rebuilt several times",
+   text: "A hall for business and courts. Coins melted into its floor are linked to the fire of 410.", wiki: Basilica_Aemilia}
+- {id: basilica-julia, name: Basilica Julia, at: [41.89196, 12.48478], turn: 28, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 101, depth: 49, height: 25, face: arches},
+   phases: [[46 BCE, 500, whole], [500, 800, floor], [1850, now, floor]], built: "begun in 54 BCE, finished under Augustus",
+   text: "Law courts sat in its nave. People scratched game boards into its steps.", wiki: Basilica_Julia}
+- {id: arch-severus, name: Arch of Septimius Severus, at: [41.89283, 12.48474], turn: 126, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 23, depth: 11, height: 21, openings: 3}, phases: [[203, now, whole]], built: "203",
+   text: "It celebrates the emperor’s wars against Parthia.", wiki: Arch_of_Septimius_Severus}
+- {id: phocas, name: Column of Phocas, at: [41.8925, 12.4849], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: column, height: 17, diameter: 1.4}, phases: [[608, now, whole]], built: "608",
+   text: "The last monument added to the Forum, for an emperor in Constantinople.", wiki: Column_of_Phocas}
+- {id: arch-titus, name: Arch of Titus, at: [41.89067, 12.48858], turn: 112, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 13.5, depth: 4.8, height: 15.4, openings: 1}, phases: [[81, now, whole]], built: "about 81",
+   text: "Its reliefs show the treasure of the Temple of Jerusalem, taken in 70.", wiki: Arch_of_Titus}
+- {id: maxentius-basilica, name: Basilica of Maxentius, at: [41.89183, 12.48835], turn: 121, rank: 1, evidence: standing,
+   shape: {kind: hall, width: 65, depth: 100, height: 35, face: brick, apse: true},
+   phases: [[312, 847, whole], [847, now, vaults]], built: "begun by Maxentius in 308, finished by Constantine after 312",
+   text: "The last and largest hall of the Forum. Three vaults of its northern side still stand. The rest is thought to have fallen in an earthquake, perhaps that of 847.", wiki: Basilica_of_Maxentius}
+- {id: venus-roma, name: Temple of Venus and Roma, at: [41.8908, 12.4898], turn: 111, rank: 2, evidence: standing,
+   shape: {kind: temple, width: 66, depth: 108, podium: 3, column: 18, front: 10, around: true, standing: 6},
+   phases: [[135, 847, whole], [847, now, ruin]], built: "135, rebuilt after a fire in 307",
+   text: "Two halls back to back, one for each goddess. It was the largest temple in the city.", wiki: Temple_of_Venus_and_Roma}
+
+# The imperial forums
+- {id: forum-caesar, name: Forum of Caesar, at: [41.8936, 12.48535], turn: 139, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 75, depth: 124, height: 12, porch: 14}, phases: [[46 BCE, 800, whole]], built: "46 BCE",
+   text: "The first of the new squares that emperors added to the old Forum.", wiki: Forum_of_Caesar}
+- {id: venus-genetrix, name: Temple of Venus Genetrix, at: [41.89408, 12.48486], turn: 139, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 29, depth: 38, podium: 5, column: 14, front: 8, standing: 3}, phases: [[46 BCE, 800, whole], [1932, now, ruin]],
+   built: "46 BCE", text: "Caesar promised it before the battle of Pharsalus. Three columns were put up again in the 1930s.", wiki: Temple_of_Venus_Genetrix}
+- {id: forum-augustus, name: Forum of Augustus, at: [41.894, 12.4865], turn: 227, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 90, depth: 118, height: 16, porch: 14, ground: marble}, phases: [[2 BCE, 800, whole]], built: "2 BCE",
+   text: "A square around the temple of Mars, with statues of great Romans. The high wall behind it kept out fires and still stands.", wiki: Forum_of_Augustus}
+- {id: mars-ultor, name: Temple of Mars Ultor, at: [41.89432, 12.48689], turn: 227, rank: 2, evidence: standing,
+   shape: {kind: temple, width: 38, depth: 46, podium: 3.5, column: 17.7, front: 8, around: true, standing: 4}, phases: [[2 BCE, 800, whole], [800, now, ruin]],
+   built: "2 BCE", text: "The temple of Mars the Avenger, promised by Octavian before the battle of Philippi.", wiki: Temple_of_Mars_Ultor}
+- {id: temple-peace, name: Temple of Peace, at: [41.8927, 12.4877], turn: 317, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 125, depth: 120, height: 14, porch: 13, ground: grass}, phases: [[75, 550, whole]], built: "75",
+   text: "A garden square that held the treasure from Jerusalem. The marble map of Rome hung on one of its walls.", wiki: "Temple_of_Peace,_Rome"}
+- {id: forum-nerva, name: Forum of Nerva, at: [41.89335, 12.4867], turn: 227, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 45, depth: 118, height: 12, porch: 5}, phases: [[97, 850, whole]], built: "97",
+   text: "A narrow square made of the street between two others. Houses stood in it in the 9th century.", wiki: Forum_of_Nerva}
+- {id: forum-trajan, name: Trajan’s Forum, at: [41.89495, 12.48525], turn: 143, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 118, depth: 110, height: 15, porch: 14, ground: marble}, phases: [[112, 850, whole]], built: "112",
+   text: "The last and largest of the forums, paid for with the plunder of Dacia. Its architect was Apollodorus of Damascus.", wiki: "Trajan's_Forum"}
+- {id: basilica-ulpia, name: Basilica Ulpia, at: [41.89555, 12.48457], turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 168, depth: 58, height: 32, face: columns}, phases: [[112, 850, whole], [1932, now, floor, {kind: hall, width: 58, depth: 56, height: 32}]],
+   built: "112", text: "The largest hall in Rome in its time. Part of its columns have been put up again.", wiki: Basilica_Ulpia}
+- {id: trajan-column, name: Trajan’s Column, at: [41.89581, 12.48427], turn: 143, rank: 1, evidence: standing,
+   shape: {kind: column, height: 38, diameter: 3.7}, phases: [[113, now, whole]], built: "113",
+   text: "A band of carvings 200 metres long winds up it and tells of the wars in Dacia. The emperor’s ashes lay in its foot.", wiki: "Trajan's_Column"}
+- {id: temple-trajan, name: Temple of Trajan, at: [41.8963, 12.4839], turn: 143, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 30, depth: 50, podium: 5, column: 18, front: 8, around: true}, phases: [[128, 900, whole]], built: "about 128",
+   text: "Ancient texts name it, but its place and shape are debated. Excavations have not settled them.", wiki: Temple_of_Trajan}
+- {id: trajan-markets, name: Trajan’s Market, osm: r13353039, turn: 230, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 5.5, roof: paving}, phases: [[110, now, whole]], built: "about 110",
+   text: "Offices and shops in up to six floors against the cut slope of the Quirinal.", wiki: "Trajan's_Market"}
+
+# The Palatine
+- {id: magna-mater, name: Temple of the Great Mother, at: [41.88949, 12.48498], turn: 207, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 17, depth: 33, podium: 5, column: 10, front: 6}, phases: [[191 BCE, 500, whole]], built: "191 BCE",
+   text: "It held a black stone brought from Asia Minor, in which the goddess Cybele was worshipped.", wiki: Temple_of_Cybele_(Palatine)}
+- {id: apollo-palatine, name: Temple of Apollo on the Palatine, at: [41.8884, 12.4856], turn: 222, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 24, depth: 42, podium: 5, column: 14, front: 6}, phases: [[28 BCE, 363, whole]], built: "28 BCE",
+   text: "Augustus built it beside his own house. It burnt down in 363.", wiki: Temple_of_Apollo_Palatinus}
+- {id: domus-tiberiana, name: Domus Tiberiana, at: [41.89027, 12.48615], turn: 42, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 120, depth: 150, height: 20, courts: 1, wing: 34, colour: brick}, phases: [[60, 700, whole], [700, 1550, ruin]],
+   built: "under Nero, on older houses", text: "The oldest of the palaces on the hill. The Farnese gardens were laid out over it in the 16th century.", wiki: Domus_Tiberiana}
+- {id: domus-flavia, name: Flavian Palace, at: [41.88881, 12.48661], turn: 42, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 78, depth: 150, height: 26, courts: 1, wing: 24, colour: marble}, phases: [[92, 700, whole], [700, now, ruin]],
+   built: "92", text: "The state rooms of the emperors, planned by the architect Rabirius. The word palace comes from the name of this hill.", wiki: Flavian_Palace}
+- {id: domus-augustana, name: Domus Augustana, at: [41.88811, 12.48704], turn: 222, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 80, depth: 150, height: 22, courts: 1, wing: 22, colour: brick}, phases: [[92, 700, whole], [700, now, ruin]],
+   built: "92", text: "The private part of the palace, on two levels above the Circus Maximus.", wiki: Domus_Augustana}
+- {id: palatine-stadium, name: Garden of the palace, at: [41.88756, 12.48749], turn: 221, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 50, depth: 160, height: 10, porch: 6, ground: grass}, phases: [[92, 700, whole], [700, now, ruin]], built: "about 92",
+   text: "A sunken garden in the shape of a racecourse.", wiki: Palatine_Hill}
+- {id: septizodium, name: Septizodium, at: [41.88562, 12.4886], turn: 145, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 90, depth: 12, height: 30, style: columns}, phases: [[203, 1300, whole], [1300, 1588, whole, {kind: block, width: 28, depth: 12, height: 30, style: columns}]],
+   built: "203", text: "A front of columns in three floors that met travellers from the Appian Way. Pope Sixtus V had its last part taken down for the stone.", wiki: Septizodium}
+- {id: circus-maximus, name: Circus Maximus, at: [41.886, 12.4855], turn: 127, rank: 1, evidence: excavated,
+   shape: {kind: circus, length: 621, width: 130, height: 28, obelisks: 2},
+   phases: [[600 BCE, 46 BCE, early, {kind: circus, length: 600, width: 118, height: 6, obelisks: 0}],
+     [46 BCE, 103, whole, {kind: circus, length: 621, width: 130, height: 20, obelisks: 1}], [103, 549, whole], [549, now, grass]],
+   built: "by tradition about 600 BCE, in stone from Caesar and Trajan on", text: "The racecourse for chariots, with room for perhaps 150,000 people. The last known races were in 549.", wiki: Circus_Maximus}
+
+# Around the Colosseum
+- {id: nero-house, name: Golden House of Nero, at: [41.8919, 12.4953], turn: 190, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 240, depth: 62, height: 13, courts: 2, wing: 18, colour: marble}, phases: [[66, 104, whole]], built: "64 to 68",
+   text: "One wing of the palace Nero built after the great fire, above a garden with a lake. Trajan’s baths were built on top of it.", wiki: Domus_Aurea}
+- {id: colossus, name: Colossus of Nero, at: [41.89087, 12.49099], turn: 110, rank: 3, evidence: excavated,
+   shape: {kind: statue, height: 37}, phases: [[128, 480, whole]], built: "about 66, moved here by Hadrian in 128",
+   text: "A bronze statue about 30 metres high, turned into the sun god after Nero’s death. The Colosseum probably has its name from it.", wiki: Colossus_of_Nero}
+- {id: colosseum, name: Colosseum, at: [41.89026, 12.49234], turn: 108.4, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 189, width: 156, height: 48.5, arena: [83, 48], storeys: 4, gap: [112, 290]}, phases: [[80, 1349, whole], [1349, now, ruin]],
+   built: "80", text: "The largest amphitheatre ever built, for perhaps 50,000 people. The southern half of its outer ring is gone, much of it since an earthquake in 1349, and the stone was used in other buildings.", wiki: Colosseum}
+- {id: ludus-magnus, name: Ludus Magnus, at: [41.89013, 12.49499], turn: 107, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 76, depth: 100, height: 13, porch: 14}, phases: [[90, 550, whole]], built: "about 90",
+   text: "The largest school for gladiators, joined to the Colosseum by a tunnel.", wiki: Ludus_Magnus}
+- {id: arch-constantine, name: Arch of Constantine, at: [41.88976, 12.49067], turn: 193, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 25.9, depth: 7.4, height: 21, openings: 3}, phases: [[315, now, whole]], built: "315",
+   text: "It remembers the victory over Maxentius in 312. Many of its reliefs were taken from older monuments.", wiki: Arch_of_Constantine}
+- {id: claudius-temple, name: Temple of Claudius, at: [41.8872, 12.4928], turn: 292, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 180, depth: 200, height: 10, porch: 9, ground: grass}, phases: [[75, 600, whole]], built: "about 75",
+   text: "A garden on a great platform, with the temple of the dead emperor in the middle.", wiki: Temple_of_Claudius}
+- {id: claudius-cella, name: Temple of Claudius, at: [41.8872, 12.4928], turn: 292, rank: 4, evidence: inferred,
+   shape: {kind: temple, width: 30, depth: 46, podium: 4, column: 13, front: 6}, phases: [[75, 600, whole]], built: "about 75", text: "The temple in the middle of the garden.", wiki: Temple_of_Claudius}
+- {id: baths-titus, name: Baths of Titus, at: [41.89155, 12.4938], turn: 190, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 105, depth: 80, height: 22}, phases: [[81, 550, whole]], built: "81", text: "Public baths beside the Colosseum, built fast for its opening.", wiki: Baths_of_Titus}
+- {id: baths-trajan, name: Baths of Trajan, at: [41.893, 12.4973], turn: 216, rank: 2, evidence: excavated,
+   shape: {kind: baths, width: 190, depth: 150, height: 32, precinct: [330, 315]}, phases: [[109, 537, whole], [537, 1500, ruin]], built: "109",
+   text: "The first of the really large public baths. Pieces of its walls stand in the park on the Oppian Hill.", wiki: Baths_of_Trajan}
+
+# The cattle market, the Tiber and the Aventine
+- {id: portunus, name: Temple of Portunus, at: [41.88925, 12.4809], turn: 343, rank: 3, evidence: standing,
+   shape: {kind: temple, width: 10.5, depth: 19, podium: 2.5, column: 8.2, front: 4}, phases: [[80 BCE, now, whole]], built: "about 80 BCE",
+   text: "The temple of the god of the harbour. It was a church from the 9th century, so it is whole.", wiki: Temple_of_Portunus}
+- {id: hercules, name: Temple of Hercules Victor, at: [41.88874, 12.48077], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: tholos, diameter: 14.8, height: 13, columns: 20}, phases: [[120 BCE, now, whole]], built: "about 120 BCE",
+   text: "The oldest marble building that still stands in Rome.", wiki: Temple_of_Hercules_Victor}
+- {id: janus, name: Arch of Janus, at: [41.88934, 12.48276], turn: 72, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 12, height: 16, openings: 1, four: true}, phases: [[340, now, whole]], built: "4th century",
+   text: "An arch with four fronts over a crossing in the cattle market.", wiki: Arch_of_Janus}
+- {id: cosmedin, name: Santa Maria in Cosmedin, at: [41.88812, 12.4817], turn: 304, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 40, height: 14, brick: true, tower: {x: 8, y: 15, side: 5, height: 34}}, phases: [[782, 1123, whole, {kind: church, width: 22, depth: 40, height: 14, brick: true}], [1123, now, whole]],
+   built: "782, its tower about 1123", text: "The Mouth of Truth hangs in its porch.", wiki: Santa_Maria_in_Cosmedin}
+- {id: diana, name: Temple of Diana, at: [41.8839, 12.4813], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 35, depth: 60, podium: 4, column: 13, front: 8, around: true}, phases: [[550 BCE, 450, whole]], built: "by tradition in the 6th century BCE",
+   text: "A temple that Rome shared with the other Latin towns. Its exact place on the Aventine is not certain.", wiki: Temple_of_Diana_(Rome)}
+- {id: sabina, name: Santa Sabina, at: [41.8845, 12.47976], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: church, width: 25, depth: 53, height: 19, brick: true}, phases: [[432, now, whole]], built: "432",
+   text: "It shows best what the first large churches looked like.", wiki: Santa_Sabina}
+- {id: porticus-aemilia, name: Porticus Aemilia, at: [41.8806, 12.4743], turn: 317, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 487, depth: 60, height: 14, face: arches}, phases: [[174 BCE, 400, whole]], built: "174 BCE",
+   text: "A long hall with vaults of concrete at the river port, probably a store or a shed for ships.", wiki: Porticus_Aemilia}
+- {id: horrea-galbae, name: Horrea Galbae, at: [41.8789, 12.4755], turn: 317, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 150, depth: 145, height: 9, courts: 3, wing: 16, colour: brick}, phases: [[60 BCE, 500, whole]], built: "1st century BCE",
+   text: "Stores for oil, wine and other goods around three long courts.", wiki: Horrea_Galbae}
+- {id: cestius, name: Pyramid of Cestius, at: [41.87645, 12.48085], turn: 24, rank: 2, evidence: standing,
+   shape: {kind: pyramid, side: 29.5, height: 36.4}, phases: [[12 BCE, now, whole]], built: "between 18 and 12 BCE",
+   text: "The tomb of a rich man, built in 330 days and later made part of the city wall.", wiki: Pyramid_of_Cestius}
+- {id: caracalla, name: Baths of Caracalla, at: [41.87895, 12.4925], turn: 224, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 214, depth: 114, height: 40, precinct: [330, 330]}, phases: [[216, 537, whole], [537, now, ruin]], built: "216",
+   text: "Room for some 1,600 bathers at a time, with libraries and gardens. They stopped when the Goths cut the aqueducts in 537.", wiki: Baths_of_Caracalla}
+
+# The Campus Martius
+- {id: argentina-a, name: Temples of Largo Argentina, at: [41.89572, 12.47692], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 15, depth: 27, podium: 4, column: 9, front: 6, around: true, standing: 9}, phases: [[241 BCE, 600, whole], [1929, now, ruin]],
+   built: "3rd century BCE", text: "Four temples of the Republic side by side. Caesar was killed just west of them in 44 BCE. They came to light in 1926 to 1929.", wiki: Largo_di_Torre_Argentina}
+- {id: argentina-b, name: Temple B of Largo Argentina, at: [41.89545, 12.4769], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: tholos, diameter: 18, height: 16, columns: 18}, phases: [[101 BCE, 600, whole], [1929, now, ruin]], built: "101 BCE", text: "A round temple for the Fortune of This Day.", wiki: Largo_di_Torre_Argentina}
+- {id: argentina-c, name: Temple C of Largo Argentina, at: [41.89518, 12.47688], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 17, depth: 30, podium: 4, column: 9, front: 4, standing: 2}, phases: [[290 BCE, 600, whole], [1929, now, ruin]], built: "early 3rd century BCE", text: "The oldest of the four.", wiki: Largo_di_Torre_Argentina}
+- {id: pompey, name: Theatre of Pompey, at: [41.8953, 12.474], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: theatre, diameter: 150, height: 36, storeys: 3}, phases: [[55 BCE, 900, whole]], built: "55 BCE",
+   text: "The first theatre of stone in Rome. The houses that were built on its ruins still follow its curve.", wiki: Theatre_of_Pompey}
+- {id: pompey-court, name: Portico of Pompey, at: [41.8954, 12.4757], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 130, depth: 150, height: 10, porch: 10, ground: grass}, phases: [[55 BCE, 600, whole]], built: "55 BCE",
+   text: "A garden behind the stage of the theatre. The Senate met in a hall at its end on the day Caesar was killed.", wiki: Theatre_of_Pompey}
+- {id: balbus, name: Theatre of Balbus, at: [41.8946, 12.4785], turn: 95, rank: 3, evidence: excavated,
+   shape: {kind: theatre, diameter: 90, height: 26, storeys: 3}, phases: [[13 BCE, 700, whole]], built: "13 BCE", text: "The smallest of the three stone theatres.", wiki: Theatre_of_Balbus}
+- {id: marcellus, name: Theatre of Marcellus, at: [41.89183, 12.47945], turn: 232, rank: 1, evidence: standing,
+   shape: {kind: theatre, diameter: 130, height: 32, storeys: 3}, phases: [[13 BCE, 1100, whole], [1100, 1520, ruin], [1520, now, ruin, {kind: theatre, diameter: 130, height: 32, storeys: 3, palace: 12}]],
+   built: "13 BCE", text: "Begun by Caesar and finished by Augustus. It became a castle, and in the 16th century a palace was built on top.", wiki: Theatre_of_Marcellus}
+- {id: porticus-octaviae, name: Porticus Octaviae, at: [41.893, 12.4788], turn: 208, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 115, depth: 125, height: 10, porch: 10}, phases: [[146 BCE, 800, whole]], built: "146 BCE, rebuilt by Augustus",
+   text: "Halls around two temples, named after the sister of Augustus. Its gate stands at the edge of the old Ghetto.", wiki: Porticus_Octaviae}
+- {id: agrippa-pantheon, name: Pantheon of Agrippa, at: [41.8988, 12.4768], turn: 356, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 44, depth: 26, podium: 2, column: 12, front: 10}, phases: [[25 BCE, 110, whole]], built: "about 25 BCE", text: "The first building here. The Pantheon still carries its inscription.", wiki: "Pantheon,_Rome"}
+- {id: pantheon, name: Pantheon, at: [41.89853, 12.47684], turn: 356, rank: 1, evidence: standing,
+   shape: {kind: pantheon, height: 44}, phases: [[126, now, whole]], built: "about 126",
+   text: "Its dome, 43.3 metres across, is still the largest of concrete without steel. It has been a church since 609.", wiki: "Pantheon,_Rome"}
+- {id: baths-agrippa, name: Baths of Agrippa, at: [41.8971, 12.4768], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 95, depth: 110, height: 20}, phases: [[19 BCE, 600, whole]], built: "19 BCE", text: "The first large public baths.", wiki: Baths_of_Agrippa}
+- {id: baths-nero, name: Baths of Nero, at: [41.8991, 12.475], turn: 178, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 190, depth: 120, height: 26}, phases: [[62, 700, whole]], built: "62, rebuilt in about 227", text: "What could be worse than Nero, and what better than his baths, wrote the poet Martial.", wiki: Baths_of_Nero}
+- {id: domitian-stadium, name: Stadium of Domitian, at: [41.89891, 12.4731], turn: 357, rank: 2, evidence: excavated,
+   shape: {kind: circus, length: 275, width: 106, height: 20, obelisks: 0}, phases: [[86, 800, whole]], built: "about 86",
+   text: "A running track for Greek games, for perhaps 20,000 to 30,000 people. Piazza Navona keeps its exact shape.", wiki: Stadium_of_Domitian}
+- {id: four-rivers, name: Piazza Navona, at: [41.89896, 12.47308], turn: 357, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 30}, phases: [[1651, now, whole]], built: "Bernini’s fountain 1651",
+   text: "The square lies in the ancient stadium. An obelisk stands over Bernini’s Fountain of the Four Rivers in its middle.", wiki: Piazza_Navona}
+- {id: hadrian-temple, name: Temple of Hadrian, at: [41.89975, 12.47943], turn: 176, rank: 3, evidence: standing,
+   shape: {kind: temple, width: 50, depth: 27, podium: 4, column: 15, front: 13, around: true, standing: 11}, phases: [[145, 900, whole], [900, 1695, ruin]], built: "145",
+   text: "Eleven columns of its side are part of the old stock exchange on Piazza di Pietra.", wiki: Temple_of_Hadrian}
+- {id: marcus-column, name: Column of Marcus Aurelius, at: [41.90085, 12.47999], turn: 118, rank: 2, evidence: standing,
+   shape: {kind: column, height: 42, diameter: 3.8}, phases: [[193, now, whole]], built: "about 193", text: "Its carvings show the wars on the Danube. It is hollow, with 190 steps.", wiki: Column_of_Marcus_Aurelius}
+- {id: solarium, name: Sundial of Augustus, at: [41.9037, 12.4784], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: obelisk, height: 30}, phases: [[10 BCE, 900, whole]], built: "10 BCE", text: "An obelisk from Egypt whose shadow showed the time of year. It stands at Montecitorio today.", wiki: Solarium_Augusti}
+- {id: ara-pacis, name: Ara Pacis, at: [41.9032, 12.4791], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 11.6, depth: 10.6, height: 6, style: marble}, phases: [[9 BCE, 300, whole]], built: "9 BCE",
+   text: "The altar of the peace of Augustus. Its pieces were put together again by the river in 1938.", wiki: Ara_Pacis}
+- {id: ara-pacis-museum, name: Ara Pacis Museum, osm: w201293294, turn: 277, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: glass, roof: flat}, phases: [[2006, now, whole]], built: "2006, by Richard Meier", text: "It holds the altar of peace from 9 BCE.", wiki: Ara_Pacis}
+- {id: augustus-mausoleum, name: Mausoleum of Augustus, at: [41.90602, 12.47643], turn: 190, rank: 1, evidence: standing,
+   shape: {kind: drum, diameter: 89, height: 44, top: trees}, phases: [[28 BCE, 1000, whole], [1000, 1550, ruin], [1550, 1936, garden], [1936, now, ruin]], built: "28 BCE",
+   text: "The tomb of the first emperors. Later it was a castle, a garden, a bullring and a concert hall.", wiki: Mausoleum_of_Augustus}
+
+# The Quirinal, the Viminal and the Esquiline
+- {id: serapis-quirinal, name: Temple on the Quirinal, at: [41.8995, 12.4863], turn: 118, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 85, depth: 95, podium: 5, column: 21, front: 12, around: true, standing: 2}, phases: [[217, 600, whole], [600, 1630, ruin]], built: "about 217",
+   text: "One of the largest temples of the city, perhaps of Serapis or of Hercules and Bacchus. A corner of it stood until about 1630.", wiki: Temple_of_Serapis_(Quirinal)}
+- {id: diocletian, name: Baths of Diocletian, at: [41.9032, 12.4972], turn: 231, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 244, depth: 144, height: 34, precinct: [376, 361]}, phases: [[306, 537, whole], [537, 1566, ruin]], built: "306",
+   text: "The largest baths of the ancient world. Michelangelo made a church of their great hall, and Piazza della Repubblica follows the curve of their garden wall.", wiki: Baths_of_Diocletian}
+- {id: angeli, name: Santa Maria degli Angeli, osm: w201482365, turn: 231, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick}, phases: [[1566, now, whole]], built: "1566, in halls of 306", text: "A church in the great hall of the Baths of Diocletian, planned by Michelangelo.", wiki: Santa_Maria_degli_Angeli_e_dei_Martiri}
+- {id: castra-praetoria, name: Camp of the Praetorians, at: [41.9063, 12.5065], turn: 17, rank: 2, evidence: standing,
+   shape: {kind: court, width: 380, depth: 440, height: 5, porch: 8}, phases: [[23, 312, whole]], built: "23",
+   text: "The barracks of the emperor’s guard. Constantine broke up the guard in 312. Three of the camp’s sides are part of the city wall.", wiki: Castra_Praetoria}
+- {id: gallienus, name: Arch of Gallienus, at: [41.89578, 12.50136], turn: 88, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 3.5, height: 8.8, openings: 1}, phases: [[10 BCE, now, whole]], built: "under Augustus, on an older gate", text: "A gate of the old city wall, dedicated to the emperor Gallienus in 262.", wiki: Arch_of_Gallienus}
+- {id: minerva-medica, name: Nymphaeum known as Minerva Medica, at: [41.89413, 12.5118], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 25, height: 23, dome: 9}, phases: [[310, 1828, whole], [1828, now, ruin]], built: "early 4th century", text: "A hall with ten sides in a garden. Its dome fell in 1828.", wiki: Temple_of_Minerva_Medica_(nymphaeum)}
+- {id: porta-maggiore, name: Porta Maggiore, at: [41.89144, 12.51518], turn: 116, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 32, depth: 6.2, height: 24, openings: 3}, phases: [[52, now, whole]], built: "52", text: "Two aqueducts crossed two roads here. The arch became a gate of the city wall in the 270s.", wiki: Porta_Maggiore}
+- {id: porta-san-sebastiano, name: Porta San Sebastiano, at: [41.87349, 12.50153], turn: 165, rank: 2, evidence: standing,
+   shape: {kind: block, width: 33, depth: 17, height: 22, style: brick}, phases: [[275, now, whole]], built: "275, strengthened about 400", text: "The gate of the Appian Way, the largest one left in the Aurelian Walls.", wiki: Porta_San_Sebastiano}
+- {id: porta-san-paolo, name: Porta San Paolo, at: [41.87637, 12.4817], turn: 195, rank: 3, evidence: standing,
+   shape: {kind: block, width: 30, depth: 15, height: 17, style: brick}, phases: [[275, now, whole]], built: "275", text: "The gate of the road to Ostia.", wiki: Porta_San_Paolo}
+
+# Outside the walls, and the Vatican
+- {id: circus-nero, name: Circus of Nero, at: [41.9014, 12.4547], turn: 269, rank: 3, evidence: excavated,
+   shape: {kind: circus, length: 540, width: 100, height: 9, obelisks: 1}, phases: [[40, 200, whole]], built: "about 40",
+   text: "A private racecourse of the emperors. By tradition Saint Peter died here, and was buried beside it.", wiki: Circus_of_Nero}
+- {id: hadrian-mausoleum, name: Castel Sant’Angelo, earlier: [Mausoleum of Hadrian, 590], at: [41.90307, 12.46635], turn: 176, rank: 1, evidence: standing,
+   shape: {kind: drum, diameter: 64, height: 48, base: 86, top: statue}, phases: [[139, 403, whole], [403, now, castle]], built: "139",
+   text: "The tomb of Hadrian and of the emperors after him. It became a fortress of the city, and the refuge of the popes.", wiki: "Castel_Sant'Angelo"}
+- {id: old-peter, name: Old Saint Peter’s, at: [41.9022, 12.4542], turn: 89, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 64, depth: 110, height: 37, transept: 90, atrium: 62, brick: true}, phases: [[349, 1506, whole], [1506, 1609, whole, {kind: church, width: 64, depth: 60, height: 37, atrium: 85, brick: true}]], built: "about 320 to 349",
+   text: "Constantine’s church over the grave believed to be Peter’s. It stood for nearly 1,200 years.", wiki: "Old_St._Peter's_Basilica"}
+- {id: new-peter, name: The new Saint Peter’s, at: [41.90216, 12.45324], turn: 89, rank: 2, evidence: standing,
+   shape: {kind: basilica, width: 137, depth: 137, height: 45, dome: 136}, phases: [[1546, 1590, whole, {kind: basilica, width: 137, depth: 137, height: 40}], [1590, 1612, whole]], built: "begun in 1506",
+   text: "The new church grew for a century while the front of the old one was still in use.", wiki: "St._Peter's_Basilica"}
+- {id: peter, name: Saint Peter’s, at: [41.90216, 12.45373], turn: 89, rank: 1, evidence: standing,
+   shape: {kind: basilica, width: 150, depth: 218, height: 45, dome: 136.6}, phases: [[1612, now, whole]], built: "1506 to 1626, its dome 1590",
+   text: "Bramante, Michelangelo, Maderno and Bernini worked on it. The dome is the highest in the world.", wiki: "St._Peter's_Basilica"}
+- {id: vatican-obelisk, name: Saint Peter’s Square, at: [41.90224, 12.45726], turn: 89, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 41}, phases: [[1586, now, whole]], built: "the obelisk was moved here in 1586", text: "Nine hundred men and 75 horses moved the obelisk from the side of the church.", wiki: "St._Peter's_Square"}
+- {id: colonnade, name: Bernini’s colonnade, at: [41.90222, 12.45726], turn: 89, rank: 3, evidence: standing,
+   shape: {kind: colonnade, length: 196, width: 232, height: 20, deep: 17}, phases: [[1667, now, whole]], built: "1656 to 1667", text: "Two arms of 284 columns around the square.", wiki: "St._Peter's_Square"}
+- {id: sistine, name: Sistine Chapel, osm: w215289671, turn: 89, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick}, phases: [[1481, now, whole]], built: "1481", text: "Michelangelo painted its ceiling from 1508 to 1512. Popes are elected in it.", wiki: Sistine_Chapel}
+- {id: apostolic-palace, name: Apostolic Palace, osm: r49690, turn: 136, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, storey: 7}, phases: [[1589, now, whole]], built: "its present main part 1589, on older ones", text: "The home of the popes in the Vatican.", wiki: Apostolic_Palace}
+- {id: vatican-museums, name: Vatican Museums, osm: w255959482, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 7}, phases: [[1587, now, whole]], built: "the long courts from 1506 on", text: "Bramante joined the palace to a villa on the hill with a court 300 metres long.", wiki: Vatican_Museums}
+- {id: lateran, name: Saint John Lateran, at: [41.8859, 12.5056], turn: 78, rank: 1, evidence: standing,
+   shape: {kind: church, width: 56, depth: 125, height: 33, transept: 70, facade: true}, phases: [[324, 1735, whole, {kind: church, width: 56, depth: 110, height: 30, transept: 70, brick: true}], [1735, now, whole]], built: "324, much changed, its front 1735",
+   text: "The cathedral of Rome and its first great church. The popes lived beside it until 1309.", wiki: Archbasilica_of_Saint_John_Lateran}
+- {id: baptistery, name: Lateran Baptistery, at: [41.88614, 12.5043], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 19, height: 15, dome: 5}, phases: [[440, now, whole]], built: "about 440", text: "The model for baptisteries everywhere, with eight sides.", wiki: Lateran_Baptistery}
+- {id: lateran-palace, name: Lateran Palace, osm: r2752093, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, storey: 8}, phases: [[1589, now, whole]], built: "1589", text: "It took the place of the old palace of the popes.", wiki: Lateran_Palace}
+- {id: lateran-obelisk, name: Lateran Obelisk, at: [41.88684, 12.5048], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 45.7}, phases: [[1588, now, whole]], built: "Egypt, 15th century BCE, here since 1588", text: "The largest ancient obelisk that stands. It came to the Circus Maximus in 357.", wiki: Lateran_Obelisk}
+- {id: paul, name: Saint Paul Outside the Walls, at: [41.85869, 12.47684], turn: 282, rank: 1, evidence: standing,
+   shape: {kind: church, width: 65, depth: 128, height: 31, transept: 72, atrium: 70}, phases: [[395, 1823, whole], [1823, 1854, ruin, {kind: hall, width: 65, depth: 128, height: 31}], [1854, now, whole]], built: "about 395, rebuilt after a fire in 1823",
+   text: "The largest church in Rome until the new Saint Peter’s.", wiki: Basilica_of_Saint_Paul_Outside_the_Walls}
+- {id: maggiore, name: Santa Maria Maggiore, at: [41.89759, 12.49846], turn: 131, rank: 1, evidence: standing,
+   shape: {kind: church, width: 36, depth: 92, height: 28, facade: true, transept: 84, tower: {x: -13, y: 40, side: 8, height: 75}}, phases: [[434, 1377, whole, {kind: church, width: 36, depth: 80, height: 27, brick: true}], [1377, now, whole]], built: "about 434, its tower 1377 and its front 1743",
+   text: "Its mosaics are from the 430s. The bell tower is the highest in Rome.", wiki: Santa_Maria_Maggiore}
+- {id: lorenzo, name: Saint Lawrence Outside the Walls, at: [41.90255, 12.52095], turn: 256, rank: 3, evidence: standing,
+   shape: {kind: church, width: 28, depth: 80, height: 18, brick: true, tower: {x: 17, y: -5, side: 6, height: 33}}, phases: [[580, now, whole]], built: "about 580 and 1216, restored after the bombs of 1943", text: "Two churches, joined back to back.", wiki: Basilica_of_Saint_Lawrence_outside_the_Walls}
+- {id: croce, name: Santa Croce in Gerusalemme, at: [41.88822, 12.51586], turn: 294, rank: 3, evidence: standing,
+   shape: {kind: church, width: 27, depth: 66, height: 21, tower: {x: 16, y: 18, side: 6, height: 40}}, phases: [[325, now, whole]], built: "about 325, its front 1744", text: "A hall of an imperial palace made into a church for relics from Jerusalem.", wiki: Santa_Croce_in_Gerusalemme}
+- {id: stefano-rotondo, name: Santo Stefano Rotondo, at: [41.88466, 12.49673], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 23, height: 21, aisle: 10}, phases: [[470, now, whole]], built: "about 470", text: "The oldest round church in the city.", wiki: Santo_Stefano_al_Monte_Celio}
+- {id: clemente, name: San Clemente, at: [41.88932, 12.49757], turn: 103, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 42, height: 15, atrium: 22}, phases: [[392, now, whole]], built: "before 392, this church about 1108", text: "A church on top of an older one, which stands on Roman houses and a room for the god Mithras.", wiki: Basilica_of_San_Clemente_al_Laterano}
+- {id: trastevere, name: Santa Maria in Trastevere, at: [41.88943, 12.46948], turn: 92, rank: 2, evidence: standing,
+   shape: {kind: church, width: 28, depth: 58, height: 18, transept: 36, tower: {x: 10, y: 27, side: 5.5, height: 36}}, phases: [[340, now, whole]], built: "about 340, rebuilt in about 1140", text: "One of the oldest churches of the city, with gold mosaics of the 12th century.", wiki: Santa_Maria_in_Trastevere}
+- {id: metella, name: Tomb of Caecilia Metella, at: [41.85218, 12.52087], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 29.5, height: 12, dome: 7}, phases: [[25 BCE, now, whole]], built: "about 25 BCE", text: "The best known tomb on the Appian Way. A family of barons made it the tower of a castle in 1303.", wiki: Tomb_of_Caecilia_Metella}
+- {id: maxentius-circus, name: Circus of Maxentius, at: [41.85469, 12.52243], turn: 93, rank: 2, evidence: excavated,
+   shape: {kind: circus, length: 513, width: 92, height: 11, obelisks: 1}, phases: [[311, 600, whole], [600, now, ruin]], built: "311", text: "The best kept of the Roman racecourses.", wiki: Circus_of_Maxentius}
+
+# Towers of the Middle Ages
+- {id: milizie, name: Torre delle Milizie, at: [41.89595, 12.48669], turn: 39, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 14, height: 50, steps: 2}, phases: [[1210, now, whole]], built: "early 13th century", text: "The largest tower left from the time when noble families fought each other. It leans since the earthquake of 1349.", wiki: Torre_delle_Milizie}
+- {id: conti, name: Torre dei Conti, at: [41.89358, 12.48795], turn: 138, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 19, height: 29}, phases: [[1238, 1349, whole, {kind: tower, side: 19, height: 52, steps: 2}], [1349, now, whole]], built: "1238", text: "Once much higher, it lost its top in the earthquake of 1349 and later ones. Part of it fell down during repairs on 3 November 2025.", wiki: Torre_dei_Conti}
+- {id: capocci, name: Torre dei Capocci, at: [41.89489, 12.49755], turn: 51, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8.5, height: 36}, phases: [[1200, now, whole]], built: "about 1200", text: "One of two towers of a family’s fortress on the Esquiline.", wiki: Torre_dei_Capocci}
+
+# Palaces, churches and squares since the Renaissance
+- {id: palazzo-venezia, name: Palazzo Venezia, osm: w140186882, turn: 75, rank: 3, evidence: standing, shape: {kind: outline, height: 27, wall: plaster, storey: 8, towers: [{at: [20, -42], side: 10, height: 38}]}, phases: [[1467, now, whole]], built: "1455 to 1467", text: "One of the first palaces of the Renaissance in Rome.", wiki: Palazzo_Venezia}
+- {id: cancelleria, name: Palazzo della Cancelleria, osm: r1709797, turn: 106, rank: 3, evidence: standing, shape: {kind: outline, height: 26, wall: travertine, storey: 8}, phases: [[1513, now, whole]], built: "1489 to 1513", text: "Much of its stone came from the Colosseum and other ruins.", wiki: Palazzo_della_Cancelleria}
+- {id: farnese, name: Palazzo Farnese, osm: r22289, turn: 44, rank: 2, evidence: standing, shape: {kind: outline, height: 29, wall: plaster, storey: 9}, phases: [[1546, now, whole]], built: "1517 to 1589", text: "Sangallo and Michelangelo built it for Pope Paul III. It is the French embassy.", wiki: Palazzo_Farnese}
+- {id: farnesina, name: Villa Farnesina, osm: w86249135, turn: 337, rank: 3, evidence: standing, shape: {kind: outline, height: 15, wall: plaster, storey: 7}, phases: [[1510, now, whole]], built: "1510", text: "A banker’s villa by the river, painted by Raphael.", wiki: Villa_Farnesina}
+- {id: villa-medici, name: Villa Medici, osm: w23442671, turn: 223, rank: 3, evidence: standing, shape: {kind: outline, height: 24, wall: plaster, storey: 7, towers: [{at: [14, 14], side: 8, height: 32}, {at: [-14, -14], side: 8, height: 32}]}, phases: [[1576, now, whole]], built: "1576", text: "The French Academy has been here since 1803.", wiki: Villa_Medici}
+- {id: villa-giulia, name: Villa Giulia, osm: r15322665, turn: 210, rank: 3, evidence: standing, shape: {kind: outline, height: 13, wall: plaster, storey: 6}, phases: [[1553, now, whole]], built: "1551 to 1553", text: "A pope’s country house that holds the Etruscan museum.", wiki: Villa_Giulia}
+- {id: quirinale, name: Quirinal Palace, osm: r2707110, turn: 226, rank: 1, evidence: standing, shape: {kind: outline, height: 22, wall: plaster, storey: 7, towers: [{at: [-120, -60], side: 10, height: 36}]}, phases: [[1585, now, whole]], built: "from 1583", text: "The summer home of the popes, then of the kings, and since 1946 of the president.", wiki: Quirinal_Palace}
+- {id: gesu, name: Il Gesù, osm: w25610962, turn: 74, rank: 2, evidence: standing, shape: {kind: outline, height: 28, wall: plaster, storey: 12, domes: [{at: [-16, -5], diameter: 22, top: 58}]}, phases: [[1580, now, whole]], built: "1568 to 1580", text: "The mother church of the Jesuits, copied all over the world.", wiki: Church_of_the_Gesù}
+- {id: andrea-valle, name: "Sant’Andrea della Valle", osm: w25625603, turn: 0, rank: 2, evidence: standing, shape: {kind: outline, height: 31, wall: plaster, storey: 12}, phases: [[1622, now, whole, {kind: outline, height: 31, wall: plaster, storey: 12, domes: [{at: [0, -14], diameter: 23, top: 75}]}]], built: "1591 to 1650, its dome 1622", text: "After Saint Peter’s its dome was the highest in the city.", wiki: "Sant'Andrea_della_Valle"}
+- {id: carlo-corso, name: San Carlo al Corso, osm: r3078796, turn: 82, rank: 3, evidence: standing, shape: {kind: outline, height: 28, wall: plaster, storey: 12, domes: [{at: [-14, -2], diameter: 22, top: 72}]}, phases: [[1669, now, whole]], built: "1612 to 1669", text: "The church of the people of Lombardy in Rome.", wiki: San_Carlo_al_Corso}
+- {id: agnese, name: "Sant’Agnese in Agone", osm: w52333460, turn: 87, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: travertine, storey: 10, domes: [{at: [4, 0], diameter: 19, top: 57}]}, phases: [[1672, now, whole]], built: "1652 to 1672", text: "Borromini curved its front so that the dome can be seen from the square.", wiki: "Sant'Agnese_in_Agone"}
+- {id: ivo, name: "Sant’Ivo alla Sapienza", osm: w128740194, turn: 266, rank: 3, evidence: standing, shape: {kind: outline, height: 24, wall: plaster, storey: 10, domes: [{at: [0, 0], diameter: 20, top: 56}]}, phases: [[1660, now, whole]], built: "1642 to 1660", text: "Borromini’s church for the university, with a lantern like a screw.", wiki: "Sant'Ivo_alla_Sapienza"}
+- {id: vallicella, name: Chiesa Nuova, osm: w29181216, turn: 188, rank: 3, evidence: standing, shape: {kind: outline, height: 27, wall: plaster, storey: 12, domes: [{at: [4, 14], diameter: 16, top: 46}]}, phases: [[1599, now, whole]], built: "1575 to 1606", text: "The church of Saint Philip Neri.", wiki: Santa_Maria_in_Vallicella}
+- {id: fiorentini, name: San Giovanni dei Fiorentini, osm: w127942183, turn: 237, rank: 3, evidence: standing, shape: {kind: outline, height: 26, wall: plaster, storey: 12, domes: [{at: [8, 5], diameter: 15, top: 48}]}, phases: [[1614, now, whole]], built: "begun in about 1523, its dome 1614", text: "The church of the people of Florence in Rome.", wiki: San_Giovanni_dei_Fiorentini}
+- {id: ignazio, name: "Sant’Ignazio", osm: w23840659, turn: 171, rank: 3, evidence: standing, shape: {kind: outline, height: 32, wall: plaster, storey: 13}, phases: [[1650, now, whole]], built: "1626 to 1650", text: "It has no dome. A painted one on a flat ceiling takes its place.", wiki: "Sant'Ignazio,_Rome"}
+- {id: minerva, name: Santa Maria sopra Minerva, osm: w25400176, turn: 269, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: plaster}, phases: [[1370, now, whole]], built: "1280 to 1370", text: "The only large Gothic church in the old city.", wiki: Santa_Maria_sopra_Minerva}
+- {id: popolo, name: Santa Maria del Popolo, osm: w52430153, turn: 171, rank: 3, evidence: standing, shape: {kind: outline, height: 18, wall: brick, domes: [{at: [5, 8], diameter: 10, top: 32}]}, phases: [[1477, now, whole]], built: "1477", text: "Two paintings by Caravaggio hang in it.", wiki: Santa_Maria_del_Popolo}
+- {id: loreto, name: Santa Maria di Loreto, osm: w140031975, turn: 190, rank: 3, evidence: standing, shape: {kind: outline, height: 18, wall: brick, domes: [{at: [0, 0], diameter: 17, top: 42}]}, phases: [[1582, now, whole]], built: "1507 to 1582", text: "The first of the two domed churches beside Trajan’s Column.", wiki: Santa_Maria_di_Loreto}
+- {id: nome-maria, name: Santissimo Nome di Maria, osm: r1892863, turn: 190, rank: 3, evidence: standing, shape: {kind: outline, height: 18, wall: plaster, domes: [{at: [0, 0], diameter: 17, top: 42}]}, phases: [[1741, now, whole]], built: "1736 to 1741", text: "The second of the two domed churches beside Trajan’s Column.", wiki: Santissimo_Nome_di_Maria_al_Foro_Traiano}
+- {id: martina, name: Santi Luca e Martina, osm: r13357824, turn: 230, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: travertine, storey: 10, domes: [{at: [0, 0], diameter: 15, top: 44}]}, phases: [[1669, now, whole]], built: "1635 to 1669", text: "Pietro da Cortona’s church beside the Forum.", wiki: Santi_Luca_e_Martina}
+- {id: montesanto, name: Santa Maria in Montesanto, osm: w60517009, turn: 344, rank: 3, evidence: standing, shape: {kind: outline, height: 16, wall: plaster, domes: [{at: [-2, 4], diameter: 19, top: 42}]}, phases: [[1675, now, whole]], built: "1675", text: "One of the twin churches where the Corso begins.", wiki: Santa_Maria_in_Montesanto}
+- {id: miracoli, name: Santa Maria dei Miracoli, osm: w60517021, turn: 338, rank: 3, evidence: standing, shape: {kind: outline, height: 16, wall: plaster, domes: [{at: [-3, 4], diameter: 18, top: 42}]}, phases: [[1681, now, whole]], built: "1681", text: "The other of the twin churches where the Corso begins.", wiki: Santa_Maria_dei_Miracoli}
+- {id: trinita, name: Trinità dei Monti, osm: w54044477, turn: 256, rank: 2, evidence: standing, shape: {kind: outline, height: 21, wall: plaster, towers: [{at: [-22, 4], side: 6, height: 36}, {at: [-17, -13], side: 6, height: 36}]}, phases: [[1585, now, whole]], built: "1502 to 1585", text: "The church above the Spanish Steps.", wiki: Trinità_dei_Monti}
+- {id: spanish-steps, name: Spanish Steps, at: [41.90598, 12.48278], turn: 250, rank: 1, evidence: standing, base: low, shape: {kind: steps, width: 30, depth: 68, height: 23}, phases: [[1725, now, whole]], built: "1725", text: "Its 136 steps join the Spanish embassy’s square to the French church above.", wiki: Spanish_Steps}
+- {id: trevi, name: Trevi Fountain, at: [41.90095, 12.48332], turn: 165, rank: 1, evidence: standing, shape: {kind: block, width: 49, depth: 14, height: 26, style: columns}, phases: [[1762, now, whole]], built: "1762", text: "The end of the Aqua Virgo, an aqueduct that Agrippa built in 19 BCE and that still brings water.", wiki: Trevi_Fountain}
+- {id: obelisk-popolo, name: Piazza del Popolo, at: [41.91071, 12.47634], turn: 0, rank: 2, evidence: standing, shape: {kind: obelisk, height: 36.5}, phases: [[1589, now, whole]], built: "the obelisk here since 1589, the square 1822", text: "The square behind the northern gate, where most travellers came into Rome. The obelisk stood in the Circus Maximus.", wiki: Piazza_del_Popolo}
+- {id: obelisk-esquiline, name: Esquiline Obelisk, at: [41.89818, 12.4975], turn: 0, rank: 4, evidence: standing, shape: {kind: obelisk, height: 25.5}, phases: [[1587, now, whole]], built: "here since 1587", text: "It stood at the Mausoleum of Augustus.", wiki: List_of_obelisks_in_Rome}
+- {id: obelisk-quirinal, name: Quirinal Obelisk, at: [41.89906, 12.48664], turn: 0, rank: 4, evidence: standing, shape: {kind: obelisk, height: 29}, phases: [[1786, now, whole]], built: "here since 1786", text: "It stood at the Mausoleum of Augustus, as the twin of the one on the Esquiline.", wiki: List_of_obelisks_in_Rome}
+- {id: obelisk-trinita, name: Sallustian Obelisk, at: [41.90615, 12.48321], turn: 0, rank: 4, evidence: standing, shape: {kind: obelisk, height: 30}, phases: [[1789, now, whole]], built: "here since 1789", text: "A Roman copy of the one on Piazza del Popolo, from the Gardens of Sallust.", wiki: List_of_obelisks_in_Rome}
+- {id: montecitorio-obelisk, name: Obelisk of Montecitorio, at: [41.90068, 12.47867], turn: 0, rank: 3, evidence: standing, shape: {kind: obelisk, height: 34}, phases: [[1792, now, whole]], built: "here since 1792", text: "The pointer of the sundial of Augustus.", wiki: Obelisk_of_Montecitorio}
+- {id: barberini, name: Palazzo Barberini, osm: r2716050, turn: 328, rank: 3, evidence: standing, shape: {kind: outline, height: 26, wall: plaster, storey: 8}, phases: [[1633, now, whole]], built: "1625 to 1633", text: "Maderno, Bernini and Borromini built it for the family of Pope Urban VIII.", wiki: Palazzo_Barberini}
+- {id: pamphilj, name: Palazzo Doria Pamphilj, osm: r1707363, turn: 74, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: plaster, storey: 7}, phases: [[1650, now, whole]], built: "16th to 18th century", text: "A family’s palace with its own gallery of paintings.", wiki: Palazzo_Doria_Pamphilj}
+- {id: montecitorio, name: Palazzo Montecitorio, osm: r2766788, turn: 180, rank: 3, evidence: standing, shape: {kind: outline, height: 27, wall: plaster, storey: 8}, phases: [[1694, now, whole]], built: "1694, made larger by 1918", text: "The lower house of parliament has met here since 1871.", wiki: Palazzo_Montecitorio}
+- {id: borghese, name: Galleria Borghese, osm: w50842218, turn: 190, rank: 2, evidence: standing, shape: {kind: outline, height: 18, wall: plaster, storey: 7}, phases: [[1613, now, whole]], built: "1613", text: "A cardinal’s villa for his collection, in what is now the city’s best known park.", wiki: Galleria_Borghese}
+- {id: porta-pia, name: Porta Pia, osm: r2739193, turn: 46, rank: 2, evidence: standing, shape: {kind: outline, height: 17, wall: brick}, phases: [[1565, now, whole]], built: "1565, by Michelangelo", text: "Italian troops came through a breach in the wall beside this gate on 20 September 1870.", wiki: Porta_Pia}
+- {id: porta-popolo, name: Porta del Popolo, osm: w798054736, turn: 346, rank: 3, evidence: standing, shape: {kind: outline, height: 18, wall: travertine, storey: 9, roof: flat}, phases: [[1565, now, whole]], built: "1565, on the ancient Porta Flaminia", text: "The northern gate of the city.", wiki: Porta_del_Popolo}
+
+# Since 1870
+- {id: vittoriano, name: Victor Emmanuel II Monument, at: [41.89464, 12.48308], turn: 348, rank: 1, evidence: standing, shape: {kind: monument, width: 135, depth: 130, height: 72}, phases: [[1911, now, whole]], built: "1885 to 1911, finished 1935", text: "For the first king of Italy. A medieval quarter on the Capitoline’s slope was taken down to make room for it.", wiki: Victor_Emmanuel_II_Monument}
+- {id: justice, name: Palace of Justice, osm: r325578, turn: 156, rank: 3, evidence: standing, shape: {kind: outline, height: 34, wall: travertine, storey: 10}, phases: [[1911, now, whole]], built: "1888 to 1911", text: "The supreme court. Romans call it the ugly palace.", wiki: "Palace_of_Justice,_Rome"}
+- {id: synagogue, name: Great Synagogue, osm: r1840091, turn: 113, rank: 3, evidence: standing, shape: {kind: outline, height: 24, wall: travertine, storey: 9, domes: [{at: [0, 0], diameter: 18, top: 45}]}, phases: [[1904, now, whole]], built: "1904", text: "It stands where the Ghetto was taken down. Jews have lived in Rome for more than 2,000 years.", wiki: Great_Synagogue_of_Rome}
+- {id: opera, name: Opera house, osm: w201389491, turn: 242, rank: 3, evidence: standing, shape: {kind: outline, height: 24, wall: plaster}, phases: [[1880, now, whole]], built: "1880", text: "Puccini’s Tosca, which plays in Rome, was first given here in 1900.", wiki: "Teatro_dell'Opera_di_Roma"}
+- {id: termini, name: Termini station, osm: r14242310, turn: 310, rank: 2, evidence: standing, shape: {kind: outline, height: 18, wall: travertine, roof: flat}, phases: [[1942, now, whole]], built: "a station since 1863, this one 1937 to 1950", text: "Named after the Baths, thermae in Latin, not after the end of the line.", wiki: Roma_Termini_railway_station}
+- {id: termini-hall, name: Hall of Termini station, osm: w23276946, turn: 310, rank: 4, evidence: standing, shape: {kind: outline, height: 12, wall: glass, roof: flat}, phases: [[1950, now, whole]], built: "1950", text: "The hall with its curved roof beside a piece of the oldest city wall.", wiki: Roma_Termini_railway_station}
+- {id: marmi, name: Stadio dei Marmi, osm: w23951383, at: [41.93425, 12.45744], turn: 320, rank: 3, evidence: standing, shape: {kind: stadium, length: 230, width: 108, height: 5, field: [215, 88]}, phases: [[1932, now, whole]], built: "1932", text: "A stadium with 60 marble statues, part of a sports centre from Mussolini’s time.", wiki: Stadio_dei_Marmi}
+- {id: olimpico, name: Stadio Olimpico, at: [41.93394, 12.45477], turn: 343, rank: 2, evidence: standing, shape: {kind: stadium, length: 304, width: 232, height: 24, field: [200, 118], roof: true}, phases: [[1953, 1990, whole, {kind: stadium, length: 290, width: 215, height: 14, field: [200, 118]}], [1990, now, whole]], built: "1953, with its roof since 1990", text: "The main stadium of the Olympic Games of 1960, and the home of Roma and Lazio.", wiki: Stadio_Olimpico}
+- {id: flaminio, name: Stadio Flaminio, at: [41.92696, 12.47231], turn: 8, rank: 3, evidence: standing, shape: {kind: stadium, length: 183, width: 138, height: 15, field: [125, 78]}, phases: [[1959, now, whole]], built: "1959", text: "Built by Pier Luigi Nervi for the Olympic Games. It has been empty since 2011.", wiki: Stadio_Flaminio}
+- {id: palazzetto, name: Palazzetto dello Sport, at: [41.9296, 12.47075], turn: 0, rank: 3, evidence: standing, shape: {kind: rotunda, diameter: 66, height: 9, dome: 10, surface: concrete}, phases: [[1957, now, whole]], built: "1957", text: "Nervi made its dome of 1,620 ready-cast pieces of concrete.", wiki: Palazzetto_dello_Sport}
+- {id: civilta, name: Palazzo della Civiltà Italiana, at: [41.83671, 12.46532], turn: 111, rank: 1, evidence: standing, shape: {kind: block, width: 52, depth: 52, height: 62, style: arches}, phases: [[1940, now, whole]], built: "1940", text: "Planned for a world’s fair in 1942 that never took place. Romans call it the Square Colosseum.", wiki: Palazzo_della_Civiltà_Italiana}
+- {id: congressi, name: Palazzo dei Congressi, osm: w23959054, turn: 292, rank: 3, evidence: standing, shape: {kind: outline, height: 24, wall: marble, roof: flat}, phases: [[1954, now, whole]], built: "1938 to 1954", text: "One of the halls of the world’s fair that never was.", wiki: Palazzo_dei_Congressi}
+- {id: pietro-paolo, name: Santi Pietro e Paolo, osm: w23432370, turn: 111, rank: 3, evidence: standing, shape: {kind: outline, height: 34, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 32, top: 72}]}, phases: [[1955, now, whole]], built: "1939 to 1955", text: "The church above the EUR quarter.", wiki: Santi_Pietro_e_Paolo_a_Via_Ostiense}
+- {id: marconi, name: Marconi Obelisk, at: [41.83354, 12.47084], turn: 22, rank: 3, evidence: standing, shape: {kind: obelisk, height: 45}, phases: [[1959, now, whole]], built: "1959", text: "For Guglielmo Marconi, who made radio work.", wiki: List_of_obelisks_in_Rome}
+- {id: palalottomatica, name: Palazzo dello Sport, at: [41.8253, 12.46657], turn: 0, rank: 2, evidence: standing, shape: {kind: rotunda, diameter: 118, height: 22, dome: 14, surface: concrete}, phases: [[1960, now, whole]], built: "1960", text: "Nervi’s large hall for the Olympic Games.", wiki: PalaLottomatica}
+- {id: farnesina-ministry, name: Palazzo della Farnesina, osm: r930870, turn: 140, rank: 3, evidence: standing, shape: {kind: outline, height: 48, wall: travertine, storey: 5.5, roof: flat}, phases: [[1959, now, whole]], built: "1937 to 1959", text: "The foreign ministry, one of the largest buildings in Italy.", wiki: Palazzo_della_Farnesina}
+- {id: mosque, name: Mosque of Rome, osm: w30312316, turn: 124, rank: 2, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: lead, domes: [{at: [0, 0], diameter: 24, top: 25}]}, phases: [[1995, now, whole]], built: "1984 to 1995", text: "One of the largest mosques in western Europe, by Paolo Portoghesi.", wiki: Mosque_of_Rome}
+- {id: parco-musica, name: Parco della Musica, osm: r13516991, turn: 169, rank: 2, evidence: standing, shape: {kind: outline, height: 28, wall: brick, roof: lead}, phases: [[2002, now, whole]], built: "2002, by Renzo Piano", text: "The largest of three concert halls that look like beetles.", wiki: Parco_della_Musica}
+- {id: sinopoli, name: Sala Sinopoli, osm: r13516990, turn: 169, rank: 4, evidence: standing, shape: {kind: outline, height: 24, wall: brick, roof: lead}, phases: [[2002, now, whole]], built: "2002", text: "The middle one of the three concert halls.", wiki: Parco_della_Musica}
+- {id: petrassi, name: Sala Petrassi, osm: r13516992, turn: 169, rank: 4, evidence: standing, shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[2002, now, whole]], built: "2002", text: "The smallest of the three concert halls.", wiki: Parco_della_Musica}
+- {id: jubilee, name: Jubilee Church, osm: w201594753, turn: 79, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: marble, roof: flat}, phases: [[2003, now, whole]], built: "2003, by Richard Meier", text: "White concrete sails between the blocks of a suburb.", wiki: Jubilee_Church}
+- {id: eurosky, name: Eurosky Tower, osm: w1230544607, turn: 19, rank: 2, evidence: standing, shape: {kind: outline, height: 120, wall: glass, roof: flat}, phases: [[2013, now, whole]], built: "2012", text: "The highest building with flats in Rome, about 155 metres to the tip.", wiki: Torre_Eurosky}
+- {id: nuvola, name: La Nuvola, osm: w263558453, turn: 22, rank: 2, evidence: standing, shape: {kind: outline, height: 37, wall: glass, roof: flat}, phases: [[2016, now, whole]], built: "2016", text: "A congress centre by Massimiliano Fuksas, with a hall like a cloud inside a box of glass.", wiki: Roma_Convention_Center_La_Nuvola}

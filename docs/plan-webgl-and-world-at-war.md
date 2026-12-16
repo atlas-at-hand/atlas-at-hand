@@ -291,6 +291,16 @@ Then the owner asked for a map that shows what the land looked like, as closely 
 - **The credits** stand behind a button on a phone, and in full on larger screens.
 - **Checks:** the order of steps equals World at War's own code for all 210 countries and 11 commanders (`worldAtWar.test.ts`). At a phone's size with the CPU slowed four times, no frame is late while a journey shows, at rest or while the map moves.
 
+## The city of Rome (2026-12-16)
+
+Added after the plan, at Mats's request. Zooming in on Rome, or "Go to Rome" in the panel, leads down to the city, which stands in 3D as it looked in the chosen year, from huts in 1000 BCE to today.
+
+- **What is known:** 172 landmarks are placed and sized by published figures, and each says whether it stands, is known from excavation, or is debated. Today's streets and house outlines are OpenStreetMap's, the ground is TINITALY's, and the census of 2011 says how old the homes of each small area are.
+- **What is estimated:** every ordinary house of the ancient city is made up, inside outlines of the city drawn by hand for 14 dates. Today's houses outside the old centre have years that are right for their area and not for the single house. The ground is today's at all dates, except that it is levelled under large landmarks, so the ancient city stands some metres too high in the valleys. The panel says so under "What is known and what is estimated".
+- **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 43 on a large sharp screen. While the map moves, the city has fewer pixels on large screens. It has not been measured on a real phone.
+- **Size:** 14 MB on disk for all dates, of which a view loads only the tiles it sees.
+- **Licence:** the houses, streets and trees follow OpenStreetMap's ODbL (`NOTICE.md`).
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

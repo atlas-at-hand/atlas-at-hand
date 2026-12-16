@@ -1,5 +1,6 @@
 // Finding countries, states of all times, commanders, places, wars and steps of wars by name.
 
+import type { CityIndex, Landmark } from '../city/model';
 import type { CommanderEntry } from '../regions/timeline';
 import type { Story } from '../state/mapState';
 import type { StepLine } from '../wars/stories';
@@ -18,6 +19,12 @@ const OTHER_STATE_NAMES: Record<string, string> = {
   'Byzantine Empire': 'Eastern Roman Empire', 'Achaemenid Empire': 'Persian Empire Persia', 'Sasanian Empire': 'Persian Empire Persia Sassanid',
   'Parthian Empire': 'Persia Arsacid', 'Soviet Union': 'USSR', 'Aztec Empire': 'Mexica', 'Ottoman Empire': 'Turkish Empire',
   'Holy Roman Empire': 'First Reich',
+};
+
+/** The same for a city's landmarks. */
+const OTHER_LANDMARK_NAMES: Record<string, string> = {
+  Rome: 'Roma City of Rome', Colosseum: 'Colosseo Flavian Amphitheatre Coliseum', 'Trevi Fountain': 'Fontana di Trevi',
+  'Saint Peter’s': 'St Peter Vatican San Pietro',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
@@ -49,11 +56,18 @@ export interface FoundState {
 export const yearFor = ({ spans, largest }: FoundState, year: number) =>
   (spans.some(([first, last]) => year >= first && (last === null || year <= last)) ? year : largest);
 
+/** A city, or a landmark in it. */
+export interface FoundLandmark {
+  kind: 'landmark';
+  /** Null for the city itself. */
+  landmark: Landmark | null;
+}
+
 export interface Entry {
-  group: 'commanders' | 'countries' | 'states' | 'places' | 'wars' | 'steps';
+  group: 'commanders' | 'countries' | 'states' | 'landmarks' | 'places' | 'wars' | 'steps';
   name: string;
   /** What choosing it opens: a story, a state, or a place on the map. */
-  to: Story | FoundState | FoundPlace;
+  to: Story | FoundState | FoundPlace | FoundLandmark;
   /** The war of the entry, or of the step. */
   war?: WarEntry;
   /** A step's date, as the source writes it. */
@@ -70,10 +84,11 @@ export interface Index {
   places: readonly FoundPlace[];
   wars: readonly WarEntry[];
   steps: readonly StepLine[][];
+  city: CityIndex | null;
 }
 
 /** Everything that can be found, in the order it is listed. */
-export function entriesOf({ countries, commanders, states, places, wars, steps }: Index, countryName: (code: string) => string): Entry[] {
+export function entriesOf({ countries, commanders, states, places, wars, steps, city }: Index, countryName: (code: string) => string): Entry[] {
   return [
     ...commanders.map((commander): Entry => ({
       group: 'commanders', name: commander.name, commander, folded: fold(commander.name), to: { kind: 'commander', id: commander.id, step: null },
@@ -85,6 +100,9 @@ export function entriesOf({ countries, commanders, states, places, wars, steps }
     ...states.map(([, name, spans, largest, place]): Entry => (
       { group: 'states', name, folded: fold(`${name} ${OTHER_STATE_NAMES[name] ?? ''}`), to: { kind: 'state', spans, largest, place } }
     )).sort((a, b) => a.name.localeCompare(b.name)),
+    ...(city ? [{ name: city.name, landmark: null }, ...city.landmarks.map((landmark) => ({ name: landmark.name, landmark }))] : []).map(({ name, landmark }): Entry => (
+      { group: 'landmarks', name, folded: fold(`${name} ${landmark?.earlier?.name ?? ''} ${OTHER_LANDMARK_NAMES[name] ?? ''}`), to: { kind: 'landmark', landmark } }
+    )),
     ...places.map((place): Entry => ({ group: 'places', name: place.name, folded: fold(`${place.name} ${OTHER_PLACE_NAMES[place.name] ?? ''}`), to: place })),
     ...wars.map((war): Entry => ({ group: 'wars', name: war.name, war, folded: fold(war.name), to: { kind: 'war', id: war.id, step: 0 } })),
     ...wars.flatMap((war, i) => (steps[i] ?? []).map(([name, written], step): Entry => (

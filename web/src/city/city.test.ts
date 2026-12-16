@@ -1,0 +1,128 @@
+import { gunzipSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { limitCamera, type View } from '../gl/view';
+import { CITIES, cityUnder } from './cities';
+import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
+import { type CityIndex, nameIn, phaseAt, populationAt, stageAt } from './model';
+import { cityNames } from './names';
+import { shapes, strips, WAY_STRIDE } from './shapes';
+import { SOLID_STRIDE } from './solids';
+import { inset, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
+
+// The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
+const file = (path: string) => readFileSync(new URL(`../../../shared/gl-case/${path}`, import.meta.url));
+const index = JSON.parse(file('rome/index.json').toString()) as CityIndex;
+const rome = CITIES[0]!;
+const arena = index.landmarks[0]!;
+
+const view = (more: Partial<View['camera']> = {}, projection: View['projection'] = 'globe'): View =>
+  ({ camera: limitCamera({ lat: rome.lat, lon: rome.lon, height: 1000, tilt: 0, heading: 0, ...more }), projection, viewport: { width: 800, height: 600 } });
+
+describe('places', () => {
+  it('go to the city’s plane and back, as in the pipeline', () => {
+    expect(toPlane(rome, arena.lat, arena.lon).map((v) => Math.abs(v))).toEqual([expect.closeTo(arena.at[0], 0), expect.closeTo(arena.at[1], 0)]);
+    const [x, y] = toPlane(rome, rome.lat + 0.01, rome.lon + 0.01);
+    expect([x, y]).toEqual([expect.closeTo(827.6, 0), expect.closeTo(1112, 0)]);
+    const back = toGlobe(rome, x, y);
+    expect([back.lat, back.lon]).toEqual([expect.closeTo(rome.lat + 0.01, 8), expect.closeTo(rome.lon + 0.01, 8)]);
+  });
+
+  it('belong to a city only from close by', () => {
+    expect(cityUnder({ lat: 41.9, lon: 12.5, height: 5_000 })?.id).toBe('rome');
+    expect(cityUnder({ lat: 41.9, lon: 12.5, height: 50_000 })).toBeNull();
+    expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
+  });
+});
+
+describe('the eye', () => {
+  it('is straight above, or behind and lower when the camera leans', () => {
+    const close = (at: number[]) => at.map((v) => expect.closeTo(v, 0));
+    expect(eyeOver(rome, view()).at).toEqual(close([0, 0, 1000]));
+    expect(eyeOver(rome, { ...view({ tilt: 60 }), lift: 20 }).at).toEqual(close([0, -866, 520]));
+    expect(eyeOver(rome, view({ tilt: 60, heading: 90 })).at).toEqual(close([-866, 0, 500]));
+  });
+
+  it('sees what lies ahead and not what lies behind it', () => {
+    const eye = eyeOver(rome, view({ tilt: 70 }));
+    expect(sees(eye, 0, 0, 0, 10)).toBe(true);
+    expect(sees(eye, 0, -5000, 0, 100)).toBe(false);
+    expect(sees(eye, 5000, 0, 0, 100)).toBe(false);
+  });
+
+  it('cuts the ground into squares that do not overlap, small ones near it', () => {
+    const found = patches(eyeOver(rome, view({ height: 300, tilt: 70 })), index.half);
+    const at = found.filter(({ x, y, size }) => x <= 1 && 1 < x + size && y <= 1 && 1 < y + size);
+    expect(at).toHaveLength(1);
+    expect(at[0]!.size).toBeLessThan(250);
+    expect(Math.max(...found.map(({ size }) => size))).toBeGreaterThan(3000);
+  });
+});
+
+describe('years', () => {
+  it('choose a landmark’s phase and its name', () => {
+    expect([79, 80, 1348, 1349, 2026].map((year) => phaseAt(arena, year)?.look ?? null)).toEqual([null, 'whole', 'whole', 'ruin', 'ruin']);
+    expect([199, 200].map((year) => nameIn(arena, year))).toEqual(['First Arena', 'Great Arena']);
+  });
+
+  it('choose the stage', () => {
+    expect([-100, -99, 79, 80, 2026].map((year) => stageAt(index.stages, year))).toEqual([-1, 0, 0, 1, 2]);
+  });
+
+  it('give the people: what the list says, between its years a range, and nothing before it', () => {
+    expect(populationAt(index.population, -100)).toBeNull();
+    expect(populationAt(index.population, 1950)).toMatchObject({ low: 5000, given: { kind: 'count' } });
+    expect(populationAt(index.population, 2026)).toMatchObject({ low: 5000 });
+    const between = populationAt([{ year: 0, low: 100, high: 100, kind: 'estimate' }, { year: 100, low: 10_000, high: 10_000, kind: 'estimate' }], 50)!;
+    expect(between.low).toBeCloseTo(1000);
+    expect(between.given).toBeNull();
+  });
+
+  it('choose the names, and the chosen landmark comes first at any height', () => {
+    expect(cityNames(index, 50, null).map(({ text }) => text)).toEqual(['Flat Hill']);
+    const names = cityNames(index, 100, 'arena');
+    expect(names.map(({ text }) => text)).toEqual(['First Arena', 'Flat Hill']);
+    expect(names[0]).toMatchObject({ id: 'arena', furthest: Infinity });
+  });
+});
+
+describe('shapes', () => {
+  const all = index.tiles.map(({ path }) => {
+    const bytes = gunzipSync(file(path));
+    return readTile(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
+  });
+
+  it('moves every side of a ring inwards', () => {
+    expect(inset([[0, 0], [20, 0], [20, 10], [0, 10]], 2)).toEqual([[2, 2], [18, 2], [18, 8], [2, 8]]);
+  });
+
+  it('reads the houses of both ages from the pipeline’s tiles', () => {
+    const groups = all.flatMap((tile) => tile.groups);
+    const walls = (to: number) => groups.filter((g) => g.to === to).reduce((sum, g) => sum + g.walls.byteLength / WALL_STRIDE, 0);
+    // 49 houses with four walls each, until the year 500 and from 1950 until now.
+    expect([walls(500), walls(9999)]).toEqual([196, 196]);
+    for (const { roofs, corners } of groups) expect(Math.max(...corners)).toBeLessThan(roofs.byteLength / ROOF_STRIDE);
+    expect(all.reduce((sum, tile) => sum + tile.trees.byteLength / TREE_STRIDE, 0)).toBe(1);
+  });
+
+  it('refuses a tile of another version', () => {
+    expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
+  });
+
+  it('builds the landmarks, as large as they are', () => {
+    const { runs, solids } = shapes(index);
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({ landmark: 'arena', from: 80, to: 9999 });
+    expect(runs[0]!.count * SOLID_STRIDE).toBe(solids.byteLength);
+    expect(runs[0]!.reach).toBeGreaterThan(110);
+    expect(runs[0]!.reach).toBeLessThan(135);
+  });
+
+  it('makes a street of pieces that follow the ground, as wide as it is', () => {
+    const { corners, triangles } = strips([{ from: 0, to: 10, width: 6, surface: 'stone', points: [[0, 0], [0, 90]] }]);
+    expect(corners.byteLength / WAY_STRIDE).toBe(8);
+    expect(triangles).toHaveLength(18);
+    const at = new DataView(corners);
+    expect([at.getFloat32(0, true), at.getFloat32(WAY_STRIDE, true)].sort()).toEqual([-3, 3]);
+  });
+});

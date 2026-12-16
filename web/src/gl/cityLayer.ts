@@ -1,0 +1,794 @@
+// Draws a city close up: its ground, streets, houses, trees and landmarks of a year, with shadows, haze and a sky.
+// It paints into a picture of its own with smooth edges, which then goes over the map. The houses of all years stay on
+// the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
+
+import type { City } from '../city/cities';
+import { CityClient } from '../city/client';
+import {
+  AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
+  TREE_VERTEX, WALL_VERTEX, WAY_FRAGMENT, WAY_VERTEX,
+} from '../city/cityShaders';
+import { type Eye, eyeOver, patches, sees, toPlane, type Vector } from '../city/eye';
+import { type CityIndex, shownIn, type TileEntry } from '../city/model';
+import { type CityShapes, type Run, WAY_STRIDE } from '../city/shapes';
+import { SOLID_STRIDE } from '../city/solids';
+import { ROOF_STRIDE, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
+import { compile, type Device, loadImage, type Program } from './device';
+import { FULL_VERTEX } from './shaders';
+import { unproject, type View } from './view';
+
+/** The city fades in while the camera comes down between these heights, in metres. */
+const [FAR, NEAR] = [48_000, 24_000];
+/** Houses are drawn from below this height. They rise out of the ground over the last part. */
+const HOUSES_BELOW = 17_000;
+/** Below this the sun throws shadows. */
+const SHADOWS_BELOW = 9_000;
+const TREES_WITHIN = 5_000;
+/** Between these heights the atlas's own landscape takes over from the country around the city. */
+const COUNTRY_GOES = [9_000, 26_000] as const;
+const COVER_ROWS = 24;
+const SHADE_CELLS = 2048;
+const SAMPLES = 4;
+/** While the map moves the city's picture has at most this many pixels, and once it rests as many as the canvas. */
+const MOVING_PIXELS = 2.0e6;
+/** The map rests after this many milliseconds. */
+const REST = 130;
+/** Files asked for at the same time. */
+const AT_ONCE = 4;
+/** From the west-south-west, as on a late afternoon in summer. */
+const SUN: Vector = (() => {
+  const [azimuth, altitude] = [(248 * Math.PI) / 180, (41 * Math.PI) / 180];
+  return [Math.sin(azimuth) * Math.cos(altitude), Math.cos(azimuth) * Math.cos(altitude), Math.sin(altitude)];
+})();
+const HAZE = [0.80, 0.86, 0.91] as const;
+const PATCH_CELLS = 32;
+/** The years of the ground's cover, as atlas/derivations/rome/ground.py writes them: for the ancient city, and for the later one. */
+const yearCodes = (year: number) => [(year + 1010) / 10, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
+
+const PROGRAMS = {
+  ground: [GROUND_VERTEX, GROUND_FRAGMENT],
+  way: [WAY_VERTEX, WAY_FRAGMENT],
+  wall: [WALL_VERTEX, SURFACE_FRAGMENT],
+  roof: [ROOF_VERTEX, SURFACE_FRAGMENT],
+  solid: [SOLID_VERTEX, SURFACE_FRAGMENT],
+  tree: [TREE_VERTEX, TREE_FRAGMENT],
+  wallDepth: [WALL_VERTEX, DEPTH_FRAGMENT],
+  roofDepth: [ROOF_VERTEX, DEPTH_FRAGMENT],
+  solidDepth: [SOLID_VERTEX, DEPTH_FRAGMENT],
+  treeDepth: [TREE_VERTEX, DEPTH_FRAGMENT],
+  over: [FULL_VERTEX, OVER_FRAGMENT],
+  air: [FULL_VERTEX, AIR_FRAGMENT],
+} as const;
+type Name = keyof typeof PROGRAMS;
+
+interface Group {
+  from: number;
+  to: number;
+  walls: WebGLVertexArrayObject;
+  wallCount: number;
+  roofs: WebGLVertexArrayObject;
+  corners: number;
+}
+
+interface Tile {
+  entry: TileEntry;
+  groups: Group[];
+  trees: WebGLVertexArrayObject;
+  treeCount: number;
+  bytes: number;
+  buffers: WebGLBuffer[];
+  used: number;
+}
+
+interface Made {
+  index: CityIndex;
+  textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture>;
+  /** The same heights for the page itself. */
+  heights: { all: Heights; inner: Heights };
+  solids: WebGLVertexArrayObject;
+  runs: Run[];
+  ways: WebGLVertexArrayObject;
+  wayCorners: number;
+}
+
+interface Heights {
+  cells: number;
+  metres: Float32Array;
+}
+
+interface Target {
+  width: number;
+  height: number;
+  sampled: WebGLFramebuffer;
+  resolved: WebGLFramebuffer;
+  texture: WebGLTexture;
+  buffers: WebGLRenderbuffer[];
+}
+
+/** One camera's view as the shaders want it: the eye, its axes, and the parts of the view. */
+interface Seen {
+  eye: Eye;
+  scale: [number, number];
+  nearFar: [number, number];
+}
+
+const smooth = (from: number, to: number, value: number) => {
+  const part = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return part * part * (3 - 2 * part);
+};
+
+/** How much of the city shows over the map, from 0 to 1. */
+export const presence = (height: number): number => smooth(Math.log(FAR), Math.log(NEAR), Math.log(height));
+
+export class CityLayer {
+  private made: Made | null = null;
+  private readonly client = new CityClient();
+  private readonly tiles = new Map<string, Tile>();
+  private readonly asked = new Set<string>();
+  private readonly failedTiles = new Set<string>();
+  private readonly targets = new Map<'still' | 'moving', Target>();
+  private last = { view: '', at: -Infinity };
+  /** True while the picture shown has fewer pixels than the canvas. */
+  private coarse = false;
+  private rest = 0;
+  private readonly patch: { array: WebGLVertexArrayObject; instances: WebGLBuffer; corners: number };
+  private readonly crown: { shape: WebGLBuffer; corners: number };
+  private readonly shadow: { texture: WebGLTexture; framebuffer: WebGLFramebuffer };
+  private shade: { key: string; matrix: Float32Array; cell: number } | null = null;
+  private frame = 0;
+  private year = 2000;
+  /** The landmark to light up. */
+  private lit: string | null = null;
+  private started = false;
+  private readonly small = matchMedia('(pointer: coarse)').matches;
+
+  static async create(device: Device, city: City, url: string, files: (path: string) => string, changed: () => void, failed: (error: unknown) => void): Promise<CityLayer> {
+    const names = Object.keys(PROGRAMS) as Name[];
+    const built = await Promise.all(names.map((name) => compile(device.gl, PROGRAMS[name][0], PROGRAMS[name][1])));
+    return new CityLayer(device, city, url, files, Object.fromEntries(names.map((name, i) => [name, built[i]!])) as Record<Name, Program>, changed, failed);
+  }
+
+  private constructor(
+    private readonly device: Device,
+    readonly city: City,
+    private readonly indexUrl: string,
+    private readonly files: (path: string) => string,
+    private readonly programs: Record<Name, Program>,
+    private readonly changed: () => void,
+    private readonly failed: (error: unknown) => void,
+  ) {
+    this.patch = this.makePatch();
+    this.crown = this.makeCrown();
+    this.shadow = this.makeShadow();
+  }
+
+  destroy(): void {
+    window.clearTimeout(this.rest);
+    this.client.stop();
+  }
+
+  show(year: number, lit: string | null): void {
+    this.year = year;
+    this.lit = lit;
+    this.changed();
+  }
+
+  get index(): CityIndex | null {
+    return this.made?.index ?? null;
+  }
+
+  /** True while something that the view needs is on its way. */
+  get busy(): boolean {
+    return this.coarse || (this.started && (this.made === null || this.asked.size > 0));
+  }
+
+  /** Metres above the sea at a place in the city's metres. */
+  heightAt(x: number, y: number): number {
+    if (!this.made) return 0;
+    const { index: { half, inner }, heights } = this.made;
+    const near = Math.max(Math.abs(x), Math.abs(y)) / inner;
+    const all = sample(heights.all, half, x, y);
+    if (near >= 1) return all;
+    const part = smooth(0.92, 1, near);
+    return sample(heights.inner, inner, x, y) * (1 - part) + all * part;
+  }
+
+  /** How far to lift the camera's middle above the sea, so that it circles the ground and never goes below it. */
+  lift(view: View): number {
+    if (!this.made || presence(view.camera.height) === 0) return 0;
+    const flat = eyeOver(this.city, { ...view, lift: 0 });
+    const { half } = this.made.index;
+    const outside = Math.max(Math.abs(flat.target[0]), Math.abs(flat.target[1])) / half;
+    if (outside > 1.3) return 0;
+    const ground = this.heightAt(...flat.target);
+    const under = this.heightAt(flat.at[0] / flat.wide, flat.at[1]);
+    const room = Math.max(6, Math.min(40, view.camera.height * 0.05));
+    return Math.max(ground, under + room - flat.at[2]) * (1 - smooth(0.95, 1.3, outside));
+  }
+
+  /** Draw the city over the canvas. `flat` is true for the flat map, which has no horizon. */
+  draw(view: View, width: number, height: number): void {
+    const strength = presence(view.camera.height);
+    if (strength === 0) return;
+    const eye = eyeOver(this.city, view);
+    const reach = this.city.reach * 1.1;
+    const away = Math.max(Math.abs(eye.target[0]), Math.abs(eye.target[1]));
+    if (away > reach + view.camera.height * 3) return;
+    if (!this.started) {
+      this.started = true;
+      void this.load();
+    }
+    const { gl } = this.device;
+    const lean = view.camera.tilt ?? 0;
+    const haze = smooth(8, 45, lean) * (1 - smooth(5_000, 17_000, view.camera.height)) / 42_000;
+    this.drawAir(view, eye, haze, width, height);
+    if (!this.made || !sees(eye, 0, 0, 0, reach * Math.SQRT2)) return;
+    this.frame++;
+    const far = Math.max(view.camera.height * 1.6, 1.2 * Math.hypot(eye.at[0] / eye.wide, eye.at[1], eye.at[2]) + reach * 1.5);
+    const seen: Seen = { eye, scale: [1 / eye.half[0], 1 / eye.half[1]], nearFar: [Math.max(1, eye.height * 0.012), far] };
+    const drawn = this.wantTiles(eye);
+    const grow = 1 - smooth(Math.log(11_000), Math.log(HOUSES_BELOW), Math.log(eye.height));
+    const shaded = eye.height < SHADOWS_BELOW && grow > 0;
+    if (shaded) this.drawShadows(eye);
+    else this.shade = null;
+
+    const [wide, high] = this.size(view, width, height);
+    const target = this.canvasTarget(this.coarse ? 'moving' : 'still', wide, high);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.sampled);
+    gl.viewport(0, 0, wide, high);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clearDepth(1);
+    gl.depthMask(true);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    this.bindGround();
+    if (grow > 0) {
+      const set = (program: Program) => {
+        this.use(program, seen, haze);
+        gl.uniform1f(program.at('glow'), 0);
+        gl.uniform1f(program.at('grow'), grow);
+      };
+      gl.enable(gl.CULL_FACE);
+      this.drawHouses(drawn, set, 'wall', 'roof');
+      this.drawSolids(eye, set, 'solid', true);
+      this.drawTrees(drawn, eye, set, 'tree');
+      gl.disable(gl.CULL_FACE);
+    }
+    // After the houses, which hide most of it. It lies a little behind its place, since from far away its coarse
+    // squares would rise through floors that lie on it.
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1, 160);
+    this.drawGround(seen, haze);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.disable(gl.DEPTH_TEST);
+
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, target.sampled);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, target.resolved);
+    gl.blitFramebuffer(0, 0, wide, high, 0, 0, wide, high, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, width, height);
+    gl.useProgram(this.programs.over.program);
+    this.device.bind('picture', target.texture);
+    gl.uniform2f(this.programs.over.at('viewport'), width, height);
+    gl.uniform1f(this.programs.over.at('strength'), strength);
+    this.device.fill();
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  /** The pixels of the picture: fewer while the view or the year changes, and a frame with all of them once it rests. */
+  private size(view: View, width: number, height: number): [number, number] {
+    const now = performance.now();
+    const key = JSON.stringify([view.camera, view.projection, width, height, this.year]);
+    if (key !== this.last.view) this.last = { view: key, at: now };
+    const scale = Math.sqrt(MOVING_PIXELS / (width * height));
+    this.coarse = scale < 1 && now - this.last.at < REST;
+    if (!this.coarse) return [width, height];
+    window.clearTimeout(this.rest);
+    this.rest = window.setTimeout(this.changed, REST + 20);
+    return [Math.round(width * scale), Math.round(height * scale)];
+  }
+
+  /** How much of the canvas, from its lower edge, shows nothing but the city, so that the map below can be left out. */
+  covered(view: View): number {
+    if (!this.made || presence(view.camera.height) < 1 || view.camera.height > COUNTRY_GOES[0]) return 0;
+    const { viewport } = view;
+    const limit = this.made.index.half * 0.78;
+    for (let row = 0; row <= COVER_ROWS; row++) {
+      for (let column = 0; column <= 4; column++) {
+        const place = unproject(view, (viewport.width * column) / 4, viewport.height * (1 - row / COVER_ROWS));
+        const at = place && toPlane(this.city, place.lat, place.lon);
+        if (!at || Math.max(Math.abs(at[0]), Math.abs(at[1])) > limit) return Math.max(0, row - 1) / COVER_ROWS;
+      }
+    }
+    return 1;
+  }
+
+  /** The landmark under a place on the screen, or null. */
+  landmarkAt(view: View, x: number, y: number): string | null {
+    if (!this.made || view.camera.height > HOUSES_BELOW) return null;
+    const { eye } = { eye: eyeOver(this.city, view) };
+    const [px, py] = [(x / view.viewport.width) * 2 - 1, 1 - (y / view.viewport.height) * 2];
+    const ray = [0, 1, 2].map((i) => eye.axes[0][i]! * px * eye.half[0] + eye.axes[1][i]! * py * eye.half[1] - eye.axes[2][i]!) as Vector;
+    const length = Math.hypot(...ray);
+    let best: { id: string; along: number } | null = null;
+    // Walk along the ray until it meets the ground, and look what stands where it passes.
+    for (let along = eye.height * 0.02; along < eye.height * 12; along += Math.max(2, eye.height * 0.006)) {
+      const at = eye.at.map((v, i) => v + (ray[i]! / length) * along) as Vector;
+      const ground = this.heightAt(at[0] / eye.wide, at[1]);
+      for (const landmark of this.made.index.landmarks) {
+        if (!landmark.phases.some((p) => this.year >= p.from && this.year < p.to)) continue;
+        const run = this.made.runs.find((r) => r.landmark === landmark.id);
+        if (!run || at[2] > landmark.at[2] + landmark.top) continue;
+        const aside = Math.hypot(at[0] / eye.wide - run.x, at[1] - run.y);
+        if (aside < run.reach * 0.75 && (!best || run.reach < this.made.runs.find((r) => r.landmark === best!.id)!.reach)) best = { id: landmark.id, along };
+      }
+      if (best && along > best.along + eye.height * 0.02) break;
+      if (at[2] <= ground) break;
+    }
+    return best?.id ?? null;
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const shapes = await this.client.index(this.indexUrl);
+      const { index } = shapes;
+      const [ground, inner, cover, land] = await Promise.all([index.ground, index.inner_ground, index.cover, index.land].map((path) => loadImage(this.files(path))));
+      if (this.device.gl.isContextLost()) return;
+      this.made = this.upload(shapes, ground!, inner!, cover!, land!);
+    } catch (error) {
+      this.failed(error);
+    }
+    this.changed();
+  }
+
+  private upload({ index, solids, runs, ways }: CityShapes, ground: ImageBitmap, inner: ImageBitmap, cover: ImageBitmap, land: ImageBitmap): Made {
+    const { gl } = this.device;
+    const heights = { all: decode(ground, index), inner: decode(inner, index) };
+    const texture = (make: () => void, filter: number) => {
+      const made = gl.createTexture();
+      this.device.bind('stored', made);
+      make();
+      for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, filter);
+      for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
+      return made;
+    };
+    const numbers = ({ cells, metres }: Heights) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cells, cells, 0, gl.RED, gl.FLOAT, metres), gl.LINEAR);
+    const picture = (image: ImageBitmap, filter: number) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image), filter);
+    const textures = { ground: numbers(heights.all), innerGround: numbers(heights.inner), cover: picture(cover, gl.NEAREST), land: picture(land, gl.LINEAR) };
+    for (const image of [ground, inner, cover, land]) image.close();
+
+    const array = (data: ArrayBuffer, set: () => void, corners?: Uint32Array<ArrayBuffer>) => {
+      const made = gl.createVertexArray();
+      gl.bindVertexArray(made);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      set();
+      if (corners) {
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+      }
+      gl.bindVertexArray(null);
+      return made;
+    };
+    const part = (at: number, size: number, type: number, normalized: boolean, stride: number, offset: number) => {
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
+    };
+    return {
+      index, textures, heights, runs, wayCorners: ways.triangles.length,
+      solids: array(solids, () => {
+        part(0, 3, gl.FLOAT, false, SOLID_STRIDE, 0);
+        part(1, 2, gl.FLOAT, false, SOLID_STRIDE, 12);
+        part(2, 4, gl.BYTE, true, SOLID_STRIDE, 20);
+        part(3, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 24);
+        part(4, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 28);
+        part(5, 2, gl.SHORT, false, SOLID_STRIDE, 32);
+      }),
+      ways: array(ways.corners, () => {
+        part(0, 2, gl.FLOAT, false, WAY_STRIDE, 0);
+        part(1, 2, gl.FLOAT, false, WAY_STRIDE, 8);
+        part(2, 2, gl.SHORT, false, WAY_STRIDE, 16);
+        part(3, 2, gl.SHORT, false, WAY_STRIDE, 20);
+      }, ways.triangles),
+    };
+  }
+
+  /** The tiles to draw, nearest first, after asking for those that are missing and dropping what is long unused. */
+  private wantTiles(eye: Eye): Tile[] {
+    if (eye.height > HOUSES_BELOW * 1.3) return [];
+    const { index } = this.made!;
+    const far = Math.min(this.small ? 7_500 : 14_000, Math.max(3_500, eye.height * 3.2));
+    const wanted = index.tiles
+      .map((entry) => ({ entry, away: Math.max(0, Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], (entry.low + entry.high) / 2 - eye.at[2]) - index.tile * 0.7) }))
+      .filter(({ entry, away }) => away < Math.max(far, eye.height) && sees(eye, entry.x, entry.y, (entry.low + entry.high) / 2, index.tile * 0.75 + (entry.high - entry.low) / 2))
+      .sort((a, b) => a.away - b.away);
+    const out: Tile[] = [];
+    for (const { entry } of wanted) {
+      const tile = this.tiles.get(entry.path);
+      if (tile) {
+        tile.used = this.frame;
+        out.push(tile);
+      } else if (this.asked.size < AT_ONCE && !this.asked.has(entry.path) && !this.failedTiles.has(entry.path)) {
+        void this.fetchTile(entry);
+      }
+    }
+    const room = (this.small ? 130 : 420) * 2 ** 20;
+    let total = [...this.tiles.values()].reduce((sum, tile) => sum + tile.bytes, 0);
+    for (const tile of [...this.tiles.values()].sort((a, b) => a.used - b.used)) {
+      if (total <= room || tile.used === this.frame) break;
+      total -= tile.bytes;
+      this.dropTile(tile);
+    }
+    return out;
+  }
+
+  private async fetchTile(entry: TileEntry): Promise<void> {
+    this.asked.add(entry.path);
+    try {
+      const mesh = await this.client.tile(this.files(entry.path));
+      if (!this.device.gl.isContextLost()) this.tiles.set(entry.path, this.uploadTile(entry, mesh));
+      this.shade = null;
+    } catch (error) {
+      // Asking again for every frame would not help.
+      this.failedTiles.add(entry.path);
+      this.failed(error);
+    }
+    this.asked.delete(entry.path);
+    this.changed();
+  }
+
+  private uploadTile(entry: TileEntry, { groups, trees }: TileMesh): Tile {
+    const { gl } = this.device;
+    const buffers: WebGLBuffer[] = [];
+    let bytes = 0;
+    const fill = (kind: number, data: ArrayBuffer | Uint32Array<ArrayBuffer>) => {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(kind, buffer);
+      gl.bufferData(kind, data, gl.STATIC_DRAW);
+      buffers.push(buffer);
+      bytes += data.byteLength;
+    };
+    const part = (at: number, size: number, type: number, normalized: boolean, stride: number, offset: number, each: number) => {
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
+      gl.vertexAttribDivisor(at, each);
+    };
+    const tile: Tile = {
+      entry, used: this.frame, buffers, bytes: 0, treeCount: trees.byteLength / TREE_STRIDE, trees: gl.createVertexArray(),
+      groups: groups.map(({ from, to, walls, roofs, corners }) => {
+        const group = { from, to, walls: gl.createVertexArray(), wallCount: walls.byteLength / WALL_STRIDE, roofs: gl.createVertexArray(), corners: corners.length };
+        gl.bindVertexArray(group.walls);
+        fill(gl.ARRAY_BUFFER, walls);
+        part(0, 4, gl.SHORT, false, WALL_STRIDE, 0, 1);
+        part(1, 2, gl.SHORT, false, WALL_STRIDE, 8, 1);
+        part(2, 2, gl.SHORT, false, WALL_STRIDE, 12, 1);
+        part(3, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 16, 1);
+        part(4, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 20, 1);
+        gl.bindVertexArray(group.roofs);
+        fill(gl.ARRAY_BUFFER, roofs);
+        part(0, 4, gl.SHORT, false, ROOF_STRIDE, 0, 0);
+        part(2, 2, gl.SHORT, false, ROOF_STRIDE, 8, 0);
+        part(3, 4, gl.UNSIGNED_BYTE, true, ROOF_STRIDE, 12, 0);
+        part(4, 4, gl.BYTE, true, ROOF_STRIDE, 16, 0);
+        fill(gl.ELEMENT_ARRAY_BUFFER, corners);
+        return group;
+      }),
+    };
+    gl.bindVertexArray(tile.trees);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.crown.shape);
+    part(0, 4, gl.FLOAT, false, 16, 0, 0);
+    fill(gl.ARRAY_BUFFER, trees);
+    part(1, 4, gl.SHORT, false, TREE_STRIDE, 0, 1);
+    part(2, 2, gl.SHORT, false, TREE_STRIDE, 8, 1);
+    gl.bindVertexArray(null);
+    tile.bytes = bytes;
+    return tile;
+  }
+
+  private dropTile(tile: Tile): void {
+    const { gl } = this.device;
+    for (const buffer of tile.buffers) gl.deleteBuffer(buffer);
+    for (const array of [tile.trees, ...tile.groups.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
+    this.tiles.delete(tile.entry.path);
+  }
+
+  private bindGround(): void {
+    for (const [name, texture] of Object.entries(this.made!.textures)) this.device.bind(name as keyof Made['textures'], texture);
+    this.device.bind('shade', this.shadow.texture);
+  }
+
+  /** Start a program and tell it about the camera, the light and the air. */
+  private use(program: Program, { eye, scale, nearFar }: Seen, haze: number): void {
+    const { gl } = this.device;
+    const { index } = this.made!;
+    gl.useProgram(program.program);
+    gl.uniform3fv(program.at('eye'), eye.at);
+    gl.uniformMatrix3fv(program.at('look'), false, eye.axes.flat());
+    gl.uniform2fv(program.at('scale'), scale);
+    gl.uniform2fv(program.at('nearFar'), nearFar);
+    gl.uniform1f(program.at('wide'), eye.wide);
+    gl.uniform1f(program.at('year'), this.year);
+    gl.uniform2f(program.at('halves'), index.half, index.inner);
+    gl.uniform3fv(program.at('sun'), SUN);
+    gl.uniform3fv(program.at('hazeColour'), HAZE);
+    gl.uniform1f(program.at('haze'), haze);
+    gl.uniform1f(program.at('shadeCell'), this.shade?.cell ?? 0);
+    if (this.shade) gl.uniformMatrix4fv(program.at('toShade'), false, this.shade.matrix);
+  }
+
+  private drawGround(seen: Seen, haze: number): void {
+    const { gl } = this.device;
+    const { index, ways, wayCorners } = this.made!;
+    const squares = patches(seen.eye, index.half);
+    if (squares.length === 0) return;
+    const { ground, way } = this.programs;
+    this.use(ground, seen, haze);
+    gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year));
+    gl.uniform1f(ground.at('country'), 1 - 0.85 * smooth(Math.log(COUNTRY_GOES[0]), Math.log(COUNTRY_GOES[1]), Math.log(seen.eye.height)));
+    gl.uniform1f(ground.at('roofs'), smooth(Math.log(11_000), Math.log(HOUSES_BELOW), Math.log(seen.eye.height)));
+    for (const name of ['lake', 'park'] as const) {
+      const { at, size, ...years } = index[name];
+      gl.uniform4fv(ground.at(name), shownIn(this.year, years) ? [...at, ...size] : [0, 0, 0, 0]);
+    }
+    gl.bindVertexArray(this.patch.array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.patch.instances);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(squares.flatMap((p) => [p.x, p.y, p.size])), gl.DYNAMIC_DRAW);
+    gl.drawElementsInstanced(gl.TRIANGLES, this.patch.corners, gl.UNSIGNED_SHORT, 0, squares.length);
+    if (seen.eye.height > HOUSES_BELOW) return;
+    this.use(way, seen, haze);
+    gl.bindVertexArray(ways);
+    gl.depthMask(false);
+    gl.drawElements(gl.TRIANGLES, wayCorners, gl.UNSIGNED_INT, 0);
+    gl.depthMask(true);
+  }
+
+  private drawHouses(tiles: readonly Tile[], set: (program: Program) => void, wall: 'wall' | 'wallDepth', roof: 'roof' | 'roofDepth'): void {
+    const { gl } = this.device;
+    for (const name of [wall, roof]) {
+      const program = this.programs[name];
+      set(program);
+      for (const { entry, groups } of tiles) {
+        gl.uniform2f(program.at('tile'), entry.x, entry.y);
+        for (const group of groups) {
+          if (this.year < group.from || this.year >= group.to) continue;
+          gl.bindVertexArray(name === wall ? group.walls : group.roofs);
+          if (name === wall) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, group.wallCount);
+          else gl.drawElements(gl.TRIANGLES, group.corners, gl.UNSIGNED_INT, 0);
+        }
+      }
+    }
+  }
+
+  private drawSolids(eye: Eye, set: (program: Program) => void, name: 'solid' | 'solidDepth', culled: boolean): void {
+    const { gl } = this.device;
+    const program = this.programs[name];
+    set(program);
+    gl.bindVertexArray(this.made!.solids);
+    // Arches one can look through show their far side.
+    gl.disable(gl.CULL_FACE);
+    for (const run of this.made!.runs) {
+      if (this.year < run.from || this.year >= run.to) continue;
+      if (culled && !sees(eye, run.x, run.y, 40, run.reach + 90)) continue;
+      gl.uniform1f(program.at('glow'), run.landmark !== null && run.landmark === this.lit ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, run.first, run.count);
+    }
+    gl.enable(gl.CULL_FACE);
+  }
+
+  private drawTrees(tiles: readonly Tile[], eye: Eye, set: (program: Program) => void, name: 'tree' | 'treeDepth'): void {
+    const { gl } = this.device;
+    const program = this.programs[name];
+    set(program);
+    for (const { entry, trees, treeCount } of tiles) {
+      const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2]);
+      if (treeCount === 0 || away > TREES_WITHIN * (this.small ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
+      gl.uniform2f(program.at('tile'), entry.x, entry.y);
+      gl.bindVertexArray(trees);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, this.crown.corners, treeCount);
+    }
+  }
+
+  /** Depths seen from the sun, over a square around the middle of the view. They stay until the square moves or the year changes. */
+  private drawShadows(eye: Eye): void {
+    const { gl } = this.device;
+    // Steps of size and place keep the shadows still while the map moves.
+    const half = 250 * 2 ** (Math.ceil(Math.log2(Math.max(1, (eye.height * 1.25) / 250)) * 2) / 2);
+    const step = half / 4;
+    const ahead = [-eye.axes[2][0], -eye.axes[2][1]] as const;
+    const [cx, cy] = [0, 1].map((i) => Math.round((eye.target[i]! + ahead[i]! * half * 0.25) / step) * step) as [number, number];
+    const key = [half, cx, cy, this.year].join();
+    if (this.shade?.key === key) return;
+    const cz = this.heightAt(cx, cy);
+    // The sun's axes: along the ground, up its sky, and towards it.
+    const right: Vector = [-SUN[1] / Math.hypot(SUN[0], SUN[1]), SUN[0] / Math.hypot(SUN[0], SUN[1]), 0];
+    const up: Vector = [-right[1] * SUN[2], right[0] * SUN[2], right[1] * SUN[0] - right[0] * SUN[1]];
+    const flip = up[2] < 0 ? -1 : 1;
+    const deep = half * 1.6 + 400;
+    const row = (axis: Vector, size: number) => [...axis.map((v) => v / size), -(axis[0] * cx + axis[1] * cy + axis[2] * cz) / size];
+    const rows = [row(right, half), row(up.map((v) => v * flip) as Vector, half), row(SUN.map((v) => -v) as Vector, deep), [0, 0, 0, 1]];
+    const matrix = new Float32Array(16);
+    rows.forEach((r, i) => r.forEach((v, j) => (matrix[j * 4 + i] = v)));
+    this.shade = { key, matrix, cell: (2 * half) / SHADE_CELLS };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.framebuffer);
+    gl.viewport(0, 0, SHADE_CELLS, SHADE_CELLS);
+    gl.depthMask(true);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.CULL_FACE);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1.5, 3);
+    this.bindGroundHeights();
+    const reach = half * Math.SQRT2 + this.made!.index.tile;
+    const near = [...this.tiles.values()].filter(({ entry }) => Math.hypot(entry.x - cx, entry.y - cy) < reach);
+    const set = (program: Program) => {
+      gl.useProgram(program.program);
+      gl.uniform1i(program.at('fromSun'), 1);
+      gl.uniformMatrix4fv(program.at('toSun'), false, matrix);
+      gl.uniform1f(program.at('year'), this.year);
+      gl.uniform1f(program.at('wide'), 1);
+      gl.uniform1f(program.at('grow'), 1);
+      gl.uniform2f(program.at('halves'), this.made!.index.half, this.made!.index.inner);
+    };
+    this.drawHouses(near, set, 'wallDepth', 'roofDepth');
+    this.drawSolids(eye, set, 'solidDepth', false);
+    gl.disable(gl.CULL_FACE);
+    if (eye.height < TREES_WITHIN) this.drawTrees(near, { ...eye, at: [cx, cy, 0], wide: 1 }, set, 'treeDepth');
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.disable(gl.DEPTH_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  private bindGroundHeights(): void {
+    this.device.bind('ground', this.made!.textures.ground);
+    this.device.bind('innerGround', this.made!.textures.innerGround);
+  }
+
+  /** The sky above the horizon and haze over the map, while the camera leans. */
+  private drawAir(view: View, eye: Eye, haze: number, width: number, height: number): void {
+    if (haze === 0 || view.projection === 'flat') return;
+    const { gl } = this.device;
+    const { air } = this.programs;
+    gl.useProgram(air.program);
+    gl.uniformMatrix3fv(air.at('look'), false, eye.axes.flat());
+    gl.uniform2f(air.at('scale'), 1 / eye.half[0], 1 / eye.half[1]);
+    gl.uniform2f(air.at('viewport'), width, height);
+    gl.uniform3fv(air.at('hazeColour'), HAZE);
+    gl.uniform1f(air.at('haze'), haze);
+    gl.uniform1f(air.at('eyeHeight'), Math.max(1, eye.at[2] + (eye.at[0] ** 2 + eye.at[1] ** 2) / 12_742_017.6));
+    gl.uniform1f(air.at('strength'), 1);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    this.device.fill();
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  private canvasTarget(kind: 'still' | 'moving', width: number, height: number): Target {
+    const { gl } = this.device;
+    const known = this.targets.get(kind);
+    if (known?.width === width && known.height === height) return known;
+    if (known) {
+      gl.deleteFramebuffer(known.sampled);
+      gl.deleteFramebuffer(known.resolved);
+      gl.deleteTexture(known.texture);
+      known.buffers.forEach((buffer) => gl.deleteRenderbuffer(buffer));
+    }
+    const samples = Math.min(SAMPLES, gl.getParameter(gl.MAX_SAMPLES) as number);
+    const sampled = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sampled);
+    const buffers = ([[gl.RGBA8, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]] as const).map(([format, at]) => {
+      const buffer = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, buffer);
+      gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, format, width, height);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, buffer);
+      return buffer;
+    });
+    const texture = gl.createTexture();
+    this.device.bind('picture', texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    const resolved = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, resolved);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    const made = { width, height, sampled, resolved, texture, buffers };
+    this.targets.set(kind, made);
+    return made;
+  }
+
+  private makeShadow(): CityLayer['shadow'] {
+    const { gl } = this.device;
+    const texture = gl.createTexture();
+    this.device.bind('shade', texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SHADE_CELLS, SHADE_CELLS);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+    for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.LINEAR);
+    const framebuffer = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, texture, 0);
+    gl.drawBuffers([gl.NONE]);
+    gl.readBuffer(gl.NONE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { texture, framebuffer };
+  }
+
+  /** A grid of PATCH_CELLS squares each way, and a skirt around it. */
+  private makePatch(): CityLayer['patch'] {
+    const { gl } = this.device;
+    const n = PATCH_CELLS + 3;
+    const spots: number[] = [];
+    const corners: number[] = [];
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const [x, y] = [i, j].map((k) => Math.min(1, Math.max(0, (k - 1) / PATCH_CELLS)));
+        const edge = i === 0 || j === 0 || i === n - 1 || j === n - 1;
+        spots.push(x!, y!, edge ? 1 : 0);
+        if (i + 1 < n && j + 1 < n) {
+          const a = j * n + i;
+          corners.push(a, a + 1, a + n + 1, a, a + n + 1, a + n);
+        }
+      }
+    }
+    const array = gl.createVertexArray();
+    gl.bindVertexArray(array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(spots), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    const instances = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, instances);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(1, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(corners), gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    return { array, instances, corners: corners.length };
+  }
+
+  /** A crown as a ball with few corners, and a trunk with three sides. The fourth number is 1 for the crown. */
+  private makeCrown(): CityLayer['crown'] {
+    const { gl } = this.device;
+    const numbers: number[] = [];
+    const [sides, rings] = [6, 3];
+    const spot = (i: number, j: number) => {
+      const [a, b] = [((i + (j % 2) / 2) / sides) * 2 * Math.PI, (j / rings - 0.5) * Math.PI];
+      return [Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b), 1];
+    };
+    for (let j = 0; j < rings; j++) {
+      for (let i = 0; i < sides; i++) {
+        numbers.push(...spot(i, j), ...spot(i + 1, j), ...spot(i + 1, j + 1), ...spot(i, j), ...spot(i + 1, j + 1), ...spot(i, j + 1));
+      }
+    }
+    for (let i = 0; i < 3; i++) {
+      const [a, b] = [i, i + 1].map((k) => [Math.cos((k * 2 * Math.PI) / 3), Math.sin((k * 2 * Math.PI) / 3)]) as [number[], number[]];
+      numbers.push(...a, -1, 0, ...b, -1, 0, ...b, 1, 0, ...a, -1, 0, ...b, 1, 0, ...a, 1, 0);
+    }
+    const shape = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, shape);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(numbers), gl.STATIC_DRAW);
+    return { shape, corners: numbers.length / 4 };
+  }
+}
+
+/** The stored heights in metres (atlas/derivations/rome/ground.py). */
+function decode(image: ImageBitmap, { step, low }: CityIndex): Heights {
+  const canvas = new OffscreenCanvas(image.width, image.height);
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+  context.drawImage(image, 0, 0);
+  const { data } = context.getImageData(0, 0, image.width, image.height);
+  const metres = new Float32Array(image.width * image.height);
+  for (let i = 0; i < metres.length; i++) metres[i] = (data[i * 4]! * 256 + data[i * 4 + 1]!) * step + low;
+  return { cells: image.width, metres };
+}
+
+function sample({ cells, metres }: Heights, half: number, x: number, y: number): number {
+  const [u, v] = [((x + half) / (2 * half)) * cells - 0.5, ((half - y) / (2 * half)) * cells - 0.5].map((c) => Math.min(cells - 1.001, Math.max(0, c))) as [number, number];
+  const [i, j] = [Math.floor(u), Math.floor(v)];
+  const at = (a: number, b: number) => metres[b * cells + a]!;
+  const [p, q] = [u - i, v - j];
+  return (at(i, j) * (1 - p) + at(i + 1, j) * p) * (1 - q) + (at(i, j + 1) * (1 - p) + at(i + 1, j + 1) * p) * q;
+}

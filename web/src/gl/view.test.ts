@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { between, fitBox, limitCamera, MIN_VIEW_HEIGHT, pan, project, type Projection, unproject, type View, zoom } from './view';
+import { between, EARTH_RADIUS_M, fitBox, floorAt, limitCamera, MIN_CITY_HEIGHT, MIN_VIEW_HEIGHT, orbit, pan, project, type Projection, unproject, type View, zoom } from './view';
 
 const view = (projection: Projection, lat = 40, lon = 170, height = 9_000_000): View => ({
   camera: { lat, lon, height },
@@ -88,4 +88,61 @@ test('a box stays clear of what covers the bottom of the map', () => {
   const [top, bottom] = [1, -1].map((side) => project(view, { lat: 50 + (side * 500) / 111.2, lon: 10 })!.y);
   expect(top).toBeCloseTo(0, 0);
   expect(bottom).toBeCloseTo(400, 0);
+});
+
+describe('leaning and turning over a city', () => {
+  const rome = { lat: 41.8925, lon: 12.4853 };
+  const leaning = (tilt: number, heading: number, height = 2000): View => ({
+    camera: { ...rome, height, tilt, heading }, projection: 'globe', viewport: { width: 900, height: 600 },
+  });
+
+  test.each([[0, 0], [50, 0], [70, 130], [30, -90]])('a place comes back from its screen point (tilt %d, heading %d)', (tilt, heading) => {
+    const v = leaning(tilt, heading);
+    for (const [x, y] of [[450, 300], [100, 560], [700, 420], [455, 260]]) {
+      const back = project(v, unproject(v, x!, y!)!)!;
+      expect(back.x).toBeCloseTo(x!, 3);
+      expect(back.y).toBeCloseTo(y!, 3);
+    }
+  });
+
+  test('the place in the middle stays there', () => {
+    const place = unproject(leaning(65, 40), 450, 300)!;
+    expect(place.lat).toBeCloseTo(rome.lat, 8);
+    expect(place.lon).toBeCloseTo(rome.lon, 8);
+  });
+
+  test('the heading is up on the screen', () => {
+    const east = unproject(leaning(40, 90), 450, 200)!;
+    expect(east.lon).toBeGreaterThan(rome.lon);
+    expect(east.lat).toBeCloseTo(rome.lat, 4);
+  });
+
+  test('leaning back shows the sky, and what stands up goes up on the screen', () => {
+    const v = leaning(80, 0);
+    expect(unproject(v, 450, 1)).toBeNull();
+    expect(project(v, { ...rome, altitude: 100 })!.y).toBeLessThan(280);
+    expect(project(leaning(0, 0), { ...rome, altitude: 100 })!.y).toBeCloseTo(300, 6);
+  });
+
+  test('a small drag keeps the place under the pointer', () => {
+    const v = leaning(45, 60);
+    const before = unproject(v, 450, 300)!;
+    const after = project({ ...v, camera: pan(v, 12, -9) }, before)!;
+    expect(after.x).toBeCloseTo(462, 0);
+    expect(after.y).toBeCloseTo(291, 0);
+  });
+
+  test('only a city lets the camera down to the ground', () => {
+    expect(limitCamera({ ...rome, height: 1 }).height).toBe(MIN_CITY_HEIGHT);
+    expect(limitCamera({ lat: 0, lon: 0, height: 1 }).height).toBe(MIN_VIEW_HEIGHT);
+    const beside = floorAt({ lat: rome.lat + ((16_000 / EARTH_RADIUS_M) * 180) / Math.PI, lon: rome.lon });
+    expect(beside).toBeGreaterThan(MIN_CITY_HEIGHT);
+    expect(beside).toBeLessThan(MIN_VIEW_HEIGHT);
+  });
+
+  test('far from the ground the map looks straight down with north up', () => {
+    const far = limitCamera({ ...rome, height: 100_000, tilt: 50, heading: 70 });
+    expect([far.tilt, far.heading]).toEqual([undefined, undefined]);
+    expect(orbit(leaning(79, 170), 30, 20)).toMatchObject({ height: 2000, tilt: 80, heading: -170 });
+  });
 });

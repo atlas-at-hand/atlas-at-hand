@@ -3,6 +3,7 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
+from atlas.paths import REPO
 from atlas.importers import (
     africa_6k,
     beyer,
@@ -17,10 +18,13 @@ from atlas.importers import (
     hyde,
     ice6g_c,
     ice6g_c_1deg,
+    istat_2011,
     legacy_vegetation,
+    osm_rome,
     sahara_edge,
     sahara_hydrology,
     sea_ice_index,
+    tinitaly,
     world_at_war,
 )
 
@@ -38,14 +42,17 @@ DOWNLOADS = {
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
     hyde.SOURCE_ID: hyde.DOWNLOADS,
+    istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
+    tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
-IN_REPOSITORY = {world_at_war.SOURCE_ID: world_at_war.build}
+IN_REPOSITORY = {world_at_war.SOURCE_ID: world_at_war.build, "rome": lambda: REPO / "content" / "rome"}
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
 # several connections at once with 429.

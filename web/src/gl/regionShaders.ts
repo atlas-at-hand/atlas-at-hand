@@ -10,18 +10,19 @@ uniform float focal;
 uniform float height;
 uniform vec2 centre;
 uniform mat3 axes;
+uniform mat3 look;
 // The flat map repeats past 180 degrees, so it is drawn twice, a whole turn apart.
 uniform float turn;
 
 /** From the camera: right and up, and how far in front. On the flat map everything is at the camera's height. */
 vec3 seen(vec3 at, vec2 lonLat) {
   if (flatMap) return vec3(lonLat.x - centre.x + turn, lonLat.y - centre.y, height);
-  vec3 local = at * axes;
-  return vec3(local.xy, 1.0 + height - local.z);
+  vec3 from = (at * axes - vec3(0.0, 0.0, 1.0) - look[2] * height) * look;
+  return vec3(from.xy, -from.z);
 }
 
 /** Above zero on the near side of the globe. */
-float nearSide(vec3 at) { return flatMap ? 1.0 : dot(at, axes[2]) * (1.0 + height) - 1.0; }
+float nearSide(vec3 at) { return flatMap ? 1.0 : dot(at, axes[2]) + dot(at * axes, look[2]) * height - 1.0; }
 `;
 
 /** Tables for the date, with one entry per shape in rows of 256. */

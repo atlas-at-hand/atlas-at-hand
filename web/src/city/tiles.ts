@@ -1,0 +1,192 @@
+// Houses and trees of one tile, from the pipeline's file (atlas/derivations/rome/buildings.py) to what the GPU draws.
+
+import earcut from 'earcut';
+import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './materials';
+
+const VERSION = 1;
+const [HIP, RING] = [1, 2];
+
+/** The looks of a kind of house: what its walls are made of, how far its windows and floors are apart, and its colours. */
+interface Style {
+  wall: Material;
+  a: number;
+  b: number;
+  walls: Colour[];
+  /** For roofs that slope, and for flat ones. */
+  roof: Material;
+  roofs: Colour[];
+  flats: Colour[];
+  /** How many of a hundred houses with an outline too irregular for a drawn slope have tiles all the same. */
+  tiled: number;
+}
+
+const some = (...hex: string[]) => hex.map(colour);
+const TILES = some('#b37055', '#a8684f', '#bd7f60', '#a5735d', '#b98a6b', '#9c6450', '#b08c74');
+/** Older tiles were paler and browner, and flat roofs were of earth, boards and crushed brick. */
+const OLD = { tiled: 60, roofs: some('#b07a58', '#a36e50', '#ba8860', '#9a694e', '#bd9270', '#a5735a', '#b58263'), flats: some('#b7a283', '#a99376', '#bd9c7c', '#b0a084') };
+const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
+const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
+const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
+  ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
+
+/** In the order of KINDS in buildings.py. */
+const STYLES: Style[] = [
+  // hut, house, insula, brick, domus
+  style(MATERIAL.plain, 0, 0, some('#a08560', '#94794f', '#ab8f68'), { roof: MATERIAL.thatch, roofs: some('#a58c5e', '#95804f', '#b0986a') }),
+  style(MATERIAL.windows, 5, 4, some('#cdb48c', '#c0a27a', '#d8c4a0', '#b99a72'), OLD),
+  style(MATERIAL.windows, 3.4, 3.4, some('#d9bd92', '#cfa57a', '#e0cba6', '#c48f66', '#d5b08a'), OLD),
+  style(MATERIAL.windows, 3.2, 3.6, some('#bb7f5a', '#b27450', '#c48c66', '#c9a076'), OLD),
+  style(MATERIAL.windows, 6, 5.5, some('#e6d8bb', '#dcc6a0', '#d6a986', '#efe6d2'), OLD),
+  // medieval, tower, palazzo, umbertine, flats, villa
+  style(MATERIAL.windows, 3.6, 3.3, some('#b7946c', '#a98560', '#c3a680', '#b08a66', '#9f8163'), { ...OLD, tiled: 92 }),
+  style(MATERIAL.windows, 3.6, 6.5, some('#a9785a', '#b1866a', '#9f7a60')),
+  style(MATERIAL.windows, 3.5, 4.2, OCHRES, { tiled: 78 }),
+  style(MATERIAL.windows, 3.3, 4.4, some('#e2cfa8', '#d9bb8c', '#e8d9ba', '#d2a67c', '#dcc39b', '#cf9c74'), { tiled: 55 }),
+  style(MATERIAL.flats, 3.6, 3.2, some('#e6dccb', '#ddcdb4', '#e9e1d4', '#d8bb98', '#cfae8c', '#e0d2bf', '#c99d7c')),
+  style(MATERIAL.flats, 4, 3.1, some('#ece2cf', '#e3d0b0', '#e6c9a2', '#f0e9dc', '#d9b48c')),
+  // hall, church, ruin, farm, glass
+  style(MATERIAL.terrace, 0, 0, some('#cfcac0', '#c2bcb0', '#d8d2c6', '#b8b4ac'), { flats: some('#d2cec6', '#c4c0b8', '#bdb7ac', '#dcd8d0') }),
+  style(MATERIAL.windows, 7, 8, some('#e2cfaa', '#dcc298', '#c99a74', '#ead9b8'), { tiled: 90 }),
+  style(MATERIAL.plain, 0, 0, some('#a9785a', '#b1866a', '#9c7a62'), { flats: some('#8d8a5e', '#7f8656', '#9a8f68') }),
+  style(MATERIAL.windows, 4.5, 4, some('#d8bd92', '#cfa981', '#e0cca8'), { tiled: 95 }),
+  style(MATERIAL.glass, 3, 3.6, some('#8ea3b0', '#7f98a8', '#a3b3bb')),
+];
+
+/** Bytes of a wall, of a corner of a roof, and of a tree. */
+export const WALL_STRIDE = 24;
+export const ROOF_STRIDE = 20;
+export const TREE_STRIDE = 12;
+
+/** Houses of one age: those whose years end early, or the others. */
+export interface Houses {
+  from: number;
+  to: number;
+  walls: ArrayBuffer;
+  roofs: ArrayBuffer;
+  corners: Uint32Array<ArrayBuffer>;
+}
+
+export interface TileMesh {
+  groups: Houses[];
+  trees: ArrayBuffer;
+}
+
+/** Houses that were gone by this year go in a group of their own, so that a date draws few that it does not show. */
+const AGES = [-100, 900, 9_999];
+
+class Bytes {
+  private view = new DataView(new ArrayBuffer(1 << 15));
+  used = 0;
+
+  row(stride: number, shorts: readonly number[], bytes: readonly number[]): void {
+    if (this.used + stride > this.view.byteLength) {
+      const larger = new Uint8Array(this.view.byteLength * 2);
+      larger.set(new Uint8Array(this.view.buffer));
+      this.view = new DataView(larger.buffer);
+    }
+    let at = this.used;
+    for (const n of shorts) this.view.setInt16((at += 2) - 2, n, true);
+    for (const n of bytes) this.view.setUint8(at++, n & 255);
+    this.used += stride;
+  }
+
+  done(): ArrayBuffer {
+    return this.view.buffer.slice(0, this.used) as ArrayBuffer;
+  }
+}
+
+type Flat = [number, number];
+
+/** Every corner of a ring moved to its left, so that each side moves by the same distance. buildings.py has the same sum. */
+export function inset(ring: readonly Flat[], by: number): Flat[] {
+  return ring.map(([x, y], i) => {
+    const [a, b] = [ring[(i + ring.length - 1) % ring.length]!, ring[(i + 1) % ring.length]!];
+    const [back, ahead] = [Math.hypot(x - a[0], y - a[1]) || 1, Math.hypot(b[0] - x, b[1] - y) || 1];
+    const [p, q] = [[-(y - a[1]) / back, (x - a[0]) / back], [-(b[1] - y) / ahead, (b[0] - x) / ahead]] as [Flat, Flat];
+    const out = by / Math.max(1 + p[0] * q[0] + p[1] * q[1], 0.2);
+    return [x + out * (p[0] + q[0]), y + out * (p[1] + q[1])];
+  });
+}
+
+/** `file` is the unpacked file. */
+export function readTile(file: ArrayBuffer): TileMesh {
+  const data = new Int16Array(file);
+  if (data[0] !== VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION}`);
+  const [, houses, trees] = [data[0], data[1]!, data[2]!];
+  const groups = AGES.map(() => ({ from: Infinity, to: -Infinity, walls: new Bytes(), roofs: new Bytes(), corners: [] as number[] }));
+  let at = 4;
+  for (let i = 0; i < houses; i++) {
+    const [first, points, courts, seed, foot, ground, eaves, rise, slope, from, to] = data.subarray(at, at + 11) as unknown as number[];
+    at += 11;
+    const lengths = [points!, ...data.subarray(at, at + courts!)];
+    at += courts!;
+    const rings = lengths.map((count) => Array.from({ length: count }, (): Flat => [data[at++]!, data[at++]!]));
+    const group = groups[AGES.findIndex((end) => to! <= end)] ?? groups.at(-1)!;
+    group.from = Math.min(group.from, from!);
+    group.to = Math.max(group.to, to!);
+    house(group, rings, { style: STYLES[first! & 255]!, roof: first! >> 8, seed: seed!, foot: foot!, low: ground! + eaves!, rise: rise!, slope: slope!, from: from!, to: to! });
+  }
+  return {
+    groups: groups.filter((g) => g.walls.used > 0).map(({ from, to, walls, roofs, corners }) => ({ from, to, walls: walls.done(), roofs: roofs.done(), corners: new Uint32Array(corners) })),
+    trees: file.slice(at * 2, at * 2 + trees * TREE_STRIDE),
+  };
+}
+
+interface House {
+  style: Style;
+  roof: number;
+  seed: number;
+  foot: number;
+  /** The height of the eaves, above the sea. */
+  low: number;
+  rise: number;
+  slope: number;
+  from: number;
+  to: number;
+}
+
+function house(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Flat[][], { style, roof, seed, foot, low, rise, slope, from, to }: House): void {
+  const pick = (list: Colour[], salt: number): Colour => list[(seed * salt) % list.length]!;
+  // No two houses have quite the same colour.
+  const shade = 0.93 + ((seed * 7) % 13) / 90;
+  const tone = (c: Colour) => c.map((v) => Math.min(255, Math.round(v * shade)));
+  const wall = [...tone(pick(style.walls, 1)), style.wall, Math.round(style.a * PATTERN_STEPS), Math.round(style.b * PATTERN_STEPS), seed & 255, 0];
+  for (const ring of rings) {
+    ring.forEach((a, i) => {
+      const b = ring[(i + 1) % ring.length]!;
+      if (a[0] !== b[0] || a[1] !== b[1]) out.walls.row(WALL_STRIDE, [...a, ...b, foot, low, from, to], wall);
+    });
+  }
+  const face = (points: readonly (readonly [number, number, number])[], triangles: readonly number[], normal: readonly number[], flat: boolean) => {
+    const first = out.roofs.used / ROOF_STRIDE;
+    const look = [...tone(pick(flat ? style.flats : style.roofs, 3)), flat ? MATERIAL.terrace : style.roof, ...normal.map((n) => Math.round(n * 127)), 0];
+    for (const [x, y, z] of points) out.roofs.row(ROOF_STRIDE, [Math.round(x), Math.round(y), Math.round(z), seed, from, to], look);
+    for (const corner of triangles) out.corners.push(first + corner);
+  };
+  const lid = (shape: readonly Flat[][], z: number, flat: boolean) => {
+    const all = shape.flat();
+    const starts = shape.slice(1).map((_, i) => shape.slice(0, i + 1).reduce((sum, ring) => sum + ring.length, 0));
+    const found = earcut(all.flat(), starts);
+    if (found.length) face(all.map(([x, y]) => [x, y, z]), found, [0, 0, 1], flat);
+  };
+  /** The slope from each side of one ring up to another with as many corners. */
+  const slopes = (eaves: readonly Flat[], ridge: readonly Flat[]) => eaves.forEach((a, i) => {
+    const j = (i + 1) % eaves.length;
+    const [b, c, d] = [eaves[j]!, ridge[j]!, ridge[i]!];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 1) return;
+    const steep = Math.hypot(rise, slope) || 1;
+    const normal = [((b[1] - a[1]) / length) * (rise / steep), (-(b[0] - a[0]) / length) * (rise / steep), slope / steep];
+    face([[...a, low], [...b, low], [...c, low + rise], [...d, low + rise]], [0, 1, 2, 0, 2, 3], normal, false);
+  });
+  if (roof === HIP) {
+    const inner = inset(rings[0]!, slope);
+    slopes(rings[0]!, inner);
+    const area = inner.reduce((sum, [x, y], i) => sum + x * inner[(i + 1) % inner.length]![1] - inner[(i + 1) % inner.length]![0] * y, 0) / 2;
+    if (area > 400) lid([inner], low + rise, false);
+  } else if (roof === RING && rings[1]) {
+    for (const ring of rings) slopes(ring, inset(ring, slope));
+  } else {
+    lid(rings, low, (seed * 37) % 100 >= style.tiled);
+  }
+}

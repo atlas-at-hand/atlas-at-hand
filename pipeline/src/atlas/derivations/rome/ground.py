@@ -1,0 +1,211 @@
+"""The ground of the city: its heights, the river, today's green land, and what was built on in each year."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import rasterio
+import shapely
+from affine import Affine
+from PIL import Image
+from rasterio.features import rasterize
+from rasterio.warp import transform
+from scipy import ndimage
+from scipy.spatial import cKDTree
+
+from atlas.derivations.rome.place import HALF, INNER, to_globe
+from atlas.importers import tinitaly
+
+# Cells across the whole ground (20 m) and the finer middle (6.3 m, from a 10 m source), and of the covers (13 m).
+CELLS, INNER_CELLS, COVER_CELLS = 1300, 1024, 2048
+# Heights in steps of this many metres above LOW.
+STEP, LOW = 0.02, -20.0
+# Years of the cover in one byte each, as (first, step): the ancient city's and the later one's. web/src/gl/cityLayer.ts has the same.
+OLD_YEARS, NEW_YEARS = (-1010, 10), (890, 5)
+# Ground counts as paved where this many houses stand close together.
+CROWD = 5
+
+
+def year_code(years: np.ndarray, scale: tuple[int, int]) -> np.ndarray:
+    first, step = scale
+    return np.clip((np.asarray(years) - first) // step, 1, 255).astype(np.uint8)
+
+
+@dataclass
+class Ground:
+    """Heights on a grid of cell centres from the north-west, over a square of 2 * half metres."""
+
+    all: np.ndarray
+    inner: np.ndarray
+
+    def at(self, x, y) -> np.ndarray:
+        """Metres above the sea, between cell centres as the map draws them."""
+        x, y = np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float))
+        out = _sample(self.all, HALF, x, y)
+        near = np.maximum(np.abs(x), np.abs(y)) / INNER
+        if (near < 1).any():
+            part = np.clip((near - 0.92) / 0.08, 0, 1)
+            part = part * part * (3 - 2 * part)
+            fine = _sample(self.inner, INNER, x, y)
+            out = np.where(near < 1, fine * (1 - part) + out * part, out)
+        return out
+
+
+def _sample(grid: np.ndarray, half: float, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    cell = 2 * half / grid.shape[0]
+    return ndimage.map_coordinates(grid, [(half - y) / cell - 0.5, (x + half) / cell - 0.5], order=1, mode="nearest")
+
+
+def centres(half: float, cells: int) -> tuple[np.ndarray, np.ndarray]:
+    step = 2 * half / cells
+    x = -half + (np.arange(cells) + 0.5) * step
+    return np.meshgrid(x, -x)
+
+
+def heights(paths: dict[str, Path]) -> Ground:
+    """TINITALY's heights at the cell centres of both grids."""
+    grids = []
+    for half, cells in ((HALF, CELLS), (INNER, INNER_CELLS)):
+        x, y = centres(half, cells)
+        lon, lat = to_globe(x, y)
+        east, north = (np.array(v).reshape(x.shape) for v in transform("EPSG:4326", tinitaly.CRS, lon.ravel(), lat.ravel()))
+        out = np.full(x.shape, np.nan)
+        for name, path in paths.items():
+            with rasterio.open(tinitaly.tile(path, name)) as source:
+                # Averaging first keeps the coarser grid from picking single cells.
+                size = max(1, round(2 * half / cells / 10))
+                data = source.read(1).astype(float)
+                known = data != source.nodata
+                if size > 1:
+                    # The sea has no heights, and one gap would spread along the whole row of a running mean.
+                    data = ndimage.uniform_filter(np.where(known, data, 0), size, mode="nearest")
+                    share = ndimage.uniform_filter(known.astype(float), size, mode="nearest")
+                    data, known = data / np.maximum(share, 1e-6), share > 0.5
+                data[~known] = np.nan
+                to_cell = ~source.transform
+                column = to_cell.a * east + to_cell.b * north + to_cell.c
+                row = to_cell.d * east + to_cell.e * north + to_cell.f
+                values = ndimage.map_coordinates(data, [row - 0.5, column - 0.5], order=1, cval=np.nan)
+            out = np.where(np.isnan(out), values, out)
+        if np.isnan(out).any():
+            raise ValueError("TINITALY's tiles do not cover the city")
+        grids.append(out)
+    return Ground(*grids)
+
+
+def levelled(ground: Ground, floors: list[tuple], margin: float = 24.0) -> Ground:
+    """The same ground made flat under buildings with a level floor, such as a circus, and sloping back beside them.
+
+    `floors` has areas and their heights. Where two meet, the later one counts.
+    """
+    grids = []
+    for grid, half in ((ground.all, HALF), (ground.inner, INNER)):
+        out, step = grid.copy(), 2 * half / grid.shape[0]
+        for shape, z in floors:
+            west, south, east, north = shape.buffer(margin + step).bounds
+            rows = slice(max(0, int((half - north) / step)), max(0, int((half - south) / step) + 1))
+            columns = slice(max(0, int((west + half) / step)), max(0, int((east + half) / step) + 1))
+            part = out[rows, columns]
+            if not part.size:
+                continue
+            y, x = np.mgrid[rows.start:rows.start + part.shape[0], columns.start:columns.start + part.shape[1]]
+            away = shapely.distance(shape, shapely.points((x + 0.5) * step - half, half - (y + 0.5) * step))
+            beside = np.clip((away - step) / margin, 0, 1)
+            beside = beside * beside * (3 - 2 * beside)
+            out[rows, columns] = part * beside + z * (1 - beside)
+        grids.append(out)
+    return Ground(*grids)
+
+
+def write_heights(path: Path, grid: np.ndarray) -> None:
+    """16 bits in red (high) and green (low), lossless."""
+    code = np.clip(np.rint((grid - LOW) / STEP), 0, 65535).astype(np.uint16)
+    _save(path, np.dstack([code >> 8, code & 255, np.zeros_like(code)]).astype(np.uint8))
+
+
+def mask(shapes: list, cells: int = COVER_CELLS, touched: bool = False) -> np.ndarray:
+    """Cells whose middle lies in one of the areas, from the north-west."""
+    shapes = [s for s in shapes if not s.is_empty]
+    if not shapes:
+        return np.zeros((cells, cells), bool)
+    step = 2 * HALF / cells
+    return rasterize(shapes, (cells, cells), transform=Affine(step, 0, -HALF, 0, -step, HALF), all_touched=touched).astype(bool)
+
+
+def write_land(path: Path, river: list, green: list, fields: list) -> None:
+    """Red: distance into the river in half metres, 128 at its bank. Green: parks and woods. Blue: fields."""
+    cells, fine = COVER_CELLS, 2
+    # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
+    water = mask([shapely.union_all(river).buffer(3).buffer(-3)], cells * fine)
+    step = 2 * HALF / (cells * fine)
+    depth = (ndimage.distance_transform_edt(water) - ndimage.distance_transform_edt(~water)) * step
+    depth -= np.sign(depth) * step / 2
+    depth = depth.reshape(cells, fine, cells, fine).mean(axis=(1, 3))
+    red = np.clip(np.rint(depth * 2 + 128), 0, 255)
+    soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
+    _save(path, np.dstack([red, *(np.rint(s) for s in soft)]).astype(np.uint8))
+
+
+def write_cover(path: Path, buildings: list, squares: list[tuple]) -> None:
+    """From when the ground around a cell was built on, until when, and from when again: red, green, blue as codes of years.
+
+    The first pair is the ancient city's, and the last the one that grew after it and still stands. `squares` are paved
+    too, each an area with its years.
+    """
+    step = 2 * HALF / COVER_CELLS
+    grids = {"old": np.full((COVER_CELLS, COVER_CELLS), np.inf), "end": np.full((COVER_CELLS, COVER_CELLS), -np.inf),
+             "new": np.full((COVER_CELLS, COVER_CELLS), np.inf)}
+    buildings = [b for b in buildings if b.paved]
+    middles = np.array([b.shape.centroid.coords[0] for b in buildings])
+    # A farm or a tomb by the road stands in the grass, and paved ground needs neighbours of the same age.
+    starts, ends = np.array([b.start for b in buildings]), np.array([b.end for b in buildings])
+    old_age = starts < 900
+    crowded = np.zeros((len(buildings), 2))
+    for age in (old_age, ~old_age):
+        tree = cKDTree(middles[age])
+        away, near = tree.query(middles[age], k=min(CROWD * 4, int(age.sum())))
+        first = np.where(away <= 45, starts[age][near], np.inf)
+        last = np.where(away <= 45, ends[age][near], -np.inf)
+        crowded[age] = np.column_stack([np.sort(first, axis=1)[:, CROWD - 1], -np.sort(-last, axis=1)[:, CROWD - 1]])
+    for b, (x, y), (first, last) in zip(buildings, middles, crowded, strict=True):
+        column, row = int((x + HALF) // step), int((HALF - y) // step)
+        if not np.isfinite(first) or not (0 <= column < COVER_CELLS and 0 <= row < COVER_CELLS):
+            continue
+        start, end = max(b.start, first), min(b.end, last)
+        # What came after the year 900 belongs to the city that stands.
+        if b.start < 900:
+            if b.kind != "ruin":
+                grids["old"][row, column] = min(grids["old"][row, column], start)
+                grids["end"][row, column] = max(grids["end"][row, column], end)
+        else:
+            grids["new"][row, column] = min(grids["new"][row, column], start)
+    # Yards and streets belong to the houses around them, up to about 25 metres.
+    reach = np.hypot(*np.mgrid[-2:3, -2:3]) <= 2.3
+    old = ndimage.minimum_filter(grids["old"], footprint=reach, mode="nearest")
+    end = ndimage.maximum_filter(grids["end"], footprint=reach, mode="nearest")
+    new = ndimage.minimum_filter(grids["new"], footprint=reach, mode="nearest")
+    # Squares between the houses are paved too. Parks come from the map's green land, which the page draws over this.
+    old, new = (_closed(g, size) for g, size in ((old, 7), (new, 11)))
+    end = -_closed(-end, 7)
+    for shape, start, finish in squares:
+        inside = mask([shape])
+        if start < 900:
+            old[inside] = np.minimum(old[inside], start)
+            end[inside] = np.maximum(end[inside], finish)
+        else:
+            new[inside] = np.minimum(new[inside], start)
+    codes = [np.where(np.isfinite(g), year_code(np.where(np.isfinite(g), g, 0), scale), 0) for g, scale in ((old, OLD_YEARS), (end, OLD_YEARS), (new, NEW_YEARS))]
+    _save(path, np.dstack(codes).astype(np.uint8))
+
+
+def _closed(grid: np.ndarray, size: int) -> np.ndarray:
+    """Years with the gaps filled that are narrower than `size` cells. Infinity is a place without a year."""
+    round_ = np.hypot(*np.mgrid[-size // 2 + 1:size // 2 + 1, -size // 2 + 1:size // 2 + 1]) <= size / 2
+    return ndimage.maximum_filter(ndimage.minimum_filter(grid, footprint=round_, mode="nearest"), footprint=round_, mode="nearest")
+
+
+def _save(path: Path, pixels: np.ndarray) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(pixels).save(path, lossless=True, quality=100, method=4, exact=True)

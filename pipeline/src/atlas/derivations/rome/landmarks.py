@@ -1,0 +1,261 @@
+"""The landmarks, walls, bridges and aqueducts of content/rome, put on the ground, with the land each of them takes."""
+
+from __future__ import annotations
+
+import numpy as np
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from atlas.derivations.rome import place
+from atlas.derivations.rome.buildings import Building
+from atlas.importers.osm_rome import Feature
+
+WIKI = "https://en.wikipedia.org/wiki/"
+# The kinds that web/src/city/model.ts knows.
+KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
+         "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline"}
+LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
+# Columns and the like take no land from the houses around them.
+# These have a level floor, so the ground under them is made level.
+LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade"}
+# Streets and squares around them, in metres.
+AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8}
+SLIGHT = {"column", "obelisk", "statue"}
+
+
+def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
+    """The land a landmark takes, in metres."""
+    kind = shape["kind"]
+    if kind == "outline":
+        return outline
+    if kind in ("tholos", "rotunda"):
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
+    if kind == "drum":
+        return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
+    if kind == "theatre":
+        r = shape["diameter"] / 2
+        circle = shapely.Point(x, y).buffer(r)
+        a = np.radians(turn)
+        if look == "ruin":
+            # Angles run anticlockwise from the building's right (web/src/city/landmarks.ts).
+            arc = [np.radians(90 - (turn + 90)) + np.radians(t) for t in np.linspace(200, 300, 12)]
+            ring = [(x + r * np.cos(t), y + r * np.sin(t)) for t in arc] + [(x + r * 0.6 * np.cos(t), y + r * 0.6 * np.sin(t)) for t in arc[::-1]]
+            return shapely.Polygon(ring)
+        # The stage closes the half circle a little in front of its middle.
+        front = place.rectangle(x + np.sin(a) * (r + r * 0.28), y + np.cos(a) * (r + r * 0.28), 2 * r, 2 * r, turn)
+        return circle.difference(front)
+    if kind == "pantheon":
+        a = np.radians(turn)
+        return shapely.union_all([shapely.Point(x, y).buffer(28), place.rectangle(x + np.sin(a) * 36, y + np.cos(a) * 36, 34, 24, turn)])
+    if kind in ("amphitheatre", "stadium"):
+        oval = shapely.affinity.scale(shapely.Point(0, 0).buffer(1, 16), shape["width"] / 2, shape["length"] / 2)
+        return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
+    if kind in ("circus", "colonnade"):
+        return place.rectangle(x, y, shape["width"], shape["length"], turn)
+    if kind in ("pyramid", "tower"):
+        return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind in SLIGHT:
+        return shapely.Point(x, y).buffer(shape["height"] * 0.12)
+    width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
+    if kind == "church" and shape.get("atrium"):
+        a = np.radians(turn)
+        return place.rectangle(x + np.sin(a) * shape["atrium"] / 2, y + np.cos(a) * shape["atrium"] / 2, width, depth + shape["atrium"], turn)
+    return place.rectangle(x, y, width, depth, turn)
+
+
+def top(shape: dict) -> float:
+    """Metres from the ground to the highest point, for the name."""
+    highs = [shape.get("height", 0), shape.get("podium", 0) + shape.get("column", 0) * 1.4 + shape.get("width", 0) * 0.15 if shape["kind"] == "temple" else 0]
+    dome = shape.get("dome")
+    if isinstance(dome, dict):
+        highs.append(dome["top"])
+    elif dome:
+        highs.append(dome if shape["kind"] == "basilica" else shape["height"] + dome)
+    if isinstance(shape.get("tower"), dict):
+        highs.append(shape["tower"]["height"])
+    highs += [d["top"] for d in shape.get("domes", [])] + [t["height"] for t in shape.get("towers", [])]
+    return float(max(highs))
+
+
+def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[list[dict], list[tuple[BaseGeometry, int, int]], list[tuple[BaseGeometry, float]]]:
+    """The landmarks for the map's index, and the land they take with the years they take it.
+
+    Last come the floors to make level, those of the best known last.
+    """
+    wanted = {e["osm"] for e in entries if "osm" in e}
+    outlines = {f.id: place.plane(f.shape) for f in features if f.id in wanted and f.shape.geom_type.endswith("Polygon")}
+    if missing := wanted - outlines.keys():
+        raise ValueError(f"OpenStreetMap has no area {', '.join(sorted(missing))}")
+    out, land, floors = [], [], []
+    for entry in entries:
+        outline = outlines.get(entry.get("osm"))
+        x, y = place.spot(entry["at"]) if "at" in entry else outline.centroid.coords[0]
+        turn = float(entry["turn"])
+        phases = []
+        for start, end, look, *own in entry["phases"]:
+            shape = own[0] if own else entry["shape"]
+            if shape["kind"] not in KINDS or look not in LOOKS:
+                raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
+            phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
+            land.append((footprint(shape, look, x, y, turn, outline).buffer(AROUND.get(shape["kind"], 0)), place.year(start), place.year(end)))
+        if any(a["to"] > b["from"] for a, b in zip(phases, phases[1:])) or any(p["from"] >= p["to"] for p in phases):
+            raise ValueError(f"{entry['id']}: its phases overlap or run backwards")
+        under = land[-1][0]
+        spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
+        heights = ground.at(spots[:, 0], spots[:, 1])
+        z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
+        if entry["shape"]["kind"] in LEVEL and entry.get("base") != "low":
+            floors.append((entry["rank"], footprint(entry["shape"], "whole", x, y, turn, outline), z))
+        lon, lat = place.to_globe(x, y)
+        landmark = {
+            "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
+            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(entry["shape"]), 1),
+            "shape": entry["shape"], "phases": phases, "built": entry["built"], "text": entry["text"],
+            "sources": [WIKI + entry["wiki"]], "evidence": entry["evidence"],
+        }
+        if "earlier" in entry:
+            name, until = entry["earlier"]
+            landmark["earlier"] = {"name": name, "until": place.year(until)}
+        if outline is not None and entry["shape"]["kind"] == "outline":
+            landmark["outline"] = [
+                [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]
+                for part in (shapely.geometry.polygon.orient(p) for p in shapely.get_parts(outline.simplify(0.4)))
+            ]
+        out.append(landmark)
+    return out, land, [(shape, z) for _, shape, z in sorted(floors, key=lambda f: -f[0])]
+
+
+def cleared(buildings: list[Building], land: list[tuple[BaseGeometry, int, int]], share: float = 0.22) -> list[Building]:
+    """Houses end where a landmark takes their ground, and start again only once it is gone."""
+    tree = shapely.STRtree([shape for shape, _, _ in land])
+    shapes = [b.shape for b in buildings]
+    pairs = tree.query(shapes, predicate="intersects")
+    touched: dict[int, list[int]] = {}
+    for building, area in pairs.T.tolist():
+        touched.setdefault(building, []).append(area)
+    out = []
+    for i, building in enumerate(buildings):
+        spans = []
+        for area in touched.get(i, []):
+            shape, start, end = land[area]
+            if shape.intersection(building.shape).area > share * building.shape.area:
+                spans.append((start, end))
+        for start, end in sorted(spans):
+            if building.start < start:
+                building.end = min(building.end, start)
+            elif building.start < end:
+                building.start = end
+        if building.end - building.start >= 4:
+            out.append(building)
+    return out
+
+
+def replaced(old: list[Building], new: list[Building]) -> list[Building]:
+    """Houses of an earlier city end when the first later one needs their ground."""
+    tree = shapely.STRtree([b.shape for b in new])
+    starts = np.array([b.start for b in new])
+    ends = np.full(len(old), place.NOW)
+    building, other = tree.query([b.shape for b in old], predicate="intersects")
+    np.minimum.at(ends, building, starts[other])
+    out = []
+    for b, end in zip(old, ends.tolist(), strict=True):
+        b.end = min(b.end, end)
+        if b.end - b.start >= 4:
+            out.append(b)
+    return out
+
+
+def _points(shape: BaseGeometry, step: float) -> np.ndarray:
+    return np.array(shape.segmentize(step).coords)
+
+
+def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry) -> list[dict]:
+    """Walls, bridges and aqueducts, each a strip with the heights of its foot and its top."""
+    names: dict[str, list] = {}
+    for f in features:
+        if f.shape.geom_type != "LineString":
+            continue
+        if f.tags.get("barrier") == "city_wall" or f.tags.get("historic") in ("citywalls", "aqueduct"):
+            names.setdefault(f.id, []).append(place.plane(f.shape))
+            if name := f.tags.get("name"):
+                names.setdefault(name, []).append(place.plane(f.shape))
+    out = []
+
+    def add(kind: str, entry: dict, points: np.ndarray, low: np.ndarray, high: np.ndarray, **more) -> None:
+        out.append({"kind": kind, "name": entry["name"], "from": place.year(entry["from"]), "to": place.year(entry["to"]), "width": entry["width"],
+                    "height": round(float(entry.get("height") or (high - low).max()), 1), "surface": entry.get("surface", "travertine"), **more,
+                    "points": np.round(np.column_stack([points, low, high]), 1).tolist()})
+
+    for entry in geography["walls"]:
+        shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed or shape.length > 2000]
+        if "points" in entry:
+            shapes = [place.line(entry["points"])]
+        if "beside" in entry:
+            # What stands comes from the map, and this is only what is gone.
+            standing = shapely.union_all(names[entry["beside"]]).buffer(75)
+            shapes = [s for s in shapely.get_parts(shapes[0].difference(standing)) if s.length > 25]
+        for shape in shapes:
+            points = _points(shape.simplify(0.6), 20)
+            base = ground.at(points[:, 0], points[:, 1])
+            more = {"towers": entry["towers"], "towerSide": outside(shape)} if entry.get("towers") else {}
+            add("wall", entry, points, base - 1.5, base + entry["height"], **more)
+    for entry in geography["aqueducts"]:
+        shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]
+        shapes = [place.line(entry["points"])] if "points" in entry else shapes
+        for shape in shapes:
+            points = _points(shape.simplify(0.6), 24)
+            base = ground.at(points[:, 0], points[:, 1])
+            # Water runs evenly, so the top lies on a line that clears the ground, as high over it as the entry says in the middle.
+            reach = np.linspace(0, 1, len(points))
+            slope = np.poly1d(np.polyfit(reach, base, 1 if len(points) > 1 else 0))(reach)
+            add("aqueduct", entry, points, base - 1, np.maximum(slope + entry["height"] * 0.8, base + 2.5), span=entry["span"])
+    channel = river.buffer(6).buffer(-6)
+    for entry in [*geography["bridges"], *todays_bridges(features, geography["bridge_years"], river)]:
+        if "shape" in entry:
+            shape = entry["shape"]
+        else:
+            shape = over_water(place.spot(entry["at"]), entry["bearing"], entry["length"], channel)
+        points = _points(shape, 6)
+        if len(points) < 2:
+            continue
+        base = ground.at(points[:, 0], points[:, 1])
+        water = float(base.min())
+        reach = np.linspace(0, 1, len(points))
+        # A little higher in the middle, and never below what boats need.
+        deck = np.maximum(base[0] + (base[-1] - base[0]) * reach, water + 6.5) + np.sin(reach * np.pi) * (1.2 if place.year(entry["from"]) < 1880 else 0.3)
+        spans = max(1, round(shape.length / (21 if place.year(entry["from"]) < 1880 else 32)))
+        add("bridge", {**entry, "height": float(deck.max() - water + 2)}, points, np.full(len(points), water - 2), deck,
+            span=round(shape.length / spans, 1))
+    return out
+
+
+def over_water(at: tuple[float, float], bearing: float, length: float, channel: BaseGeometry) -> BaseGeometry:
+    """A bridge through a place. Where maps of a lost one put it beside today's river, it moves along its road to the water."""
+    middle = shapely.Point(at)
+    if channel.distance(middle) > 25:
+        crossings = shapely.get_parts(place.along(*at, bearing, 800).intersection(channel))
+        wide = [c for c in crossings if c.length > 30]
+        if wide:
+            middle = min(wide, key=middle.distance).centroid
+    return place.along(middle.x, middle.y, bearing, length)
+
+
+def outside(shape: BaseGeometry) -> int:
+    """Which side of a wall looks away from the city's middle: 1 for the right of its direction."""
+    middle, ahead = shape.interpolate(0.5, normalized=True), shape.interpolate(shape.length / 2 + 1)
+    right = (ahead.y - middle.y, -(ahead.x - middle.x))
+    return 1 if right[0] * middle.x + right[1] * middle.y > 0 else -1
+
+
+def todays_bridges(features: list[Feature], years: dict[str, int], river: BaseGeometry) -> list[dict]:
+    found: dict[str, BaseGeometry] = {}
+    for f in features:
+        name = f.tags.get("name", "")
+        if f.shape.geom_type == "LineString" and name in years and f.tags.get("highway") and f.tags.get("bridge"):
+            found.setdefault(name, []).append(place.plane(f.shape))
+    out = []
+    for name, pieces in sorted(found.items()):
+        whole = max(shapely.get_parts(shapely.line_merge(shapely.union_all(pieces))), key=lambda s: s.length)
+        if whole.intersects(river):
+            out.append({"name": name, "from": years[name], "to": place.NOW, "width": 20 if years[name] < 1945 else 24, "shape": whole, "surface": "travertine" if years[name] < 1945 else "concrete"})
+    return out
