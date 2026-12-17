@@ -34,6 +34,7 @@ from atlas.derivations import (
     paleomist,
     paris,
     rome,
+    samarkand,
     sea_ice,
     seoul,
     st_petersburg,
@@ -86,4 +87,5 @@ DERIVATIONS = {
     "bangkok": bangkok.STEPS,
     "berlin": berlin.STEPS,
     "madrid": madrid.STEPS,
+    "samarkand": samarkand.STEPS,
 }

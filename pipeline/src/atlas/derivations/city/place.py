@@ -120,6 +120,11 @@ BERLIN = City("berlin", 52.5160, 13.3950)
 # Cerro de los Ángeles lie on its ground. The city lies 550 to 770 m up.
 MADRID = City("madrid", 40.4165, -3.7080, first=100, low=400.0, base=650.0)
 
+# Between the Registan and Afrasiab, so that the old city on its plateau, Timur's city, the Russian town to the west, the
+# Zarafshan in the north and the Dargom canal in the south lie on its ground. It starts with Marakanda. The city lies
+# about 700 m up, and the hills south of it rise to 1,000 m.
+SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.0)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

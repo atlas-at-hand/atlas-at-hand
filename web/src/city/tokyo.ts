@@ -200,10 +200,15 @@ export function tanbo(out: Solids, { fields, stream }: Of<'tanbo'>, z: number): 
   }
 }
 
-/** A bank of earth grown over with grass, its sides sloping to a narrow top, with a ditch along its outside. */
+/**
+ * A bank of earth grown over with grass, its sides sloping to a narrow top, with a ditch along its outside. A `loess`
+ * bank is the bare, washed-down rampart of a town long left, as at Afrasiab in Samarkand.
+ */
 const TURF = tone(MATERIAL.grass, [112, 116, 72]);
+const LOESS = tone(MATERIAL.sand, [184, 162, 124]);
 const DITCH = tone(MATERIAL.grass, [74, 80, 56]);
-export function bank(out: Solids, { points, width, ditch }: Line): void {
+export function bank(out: Solids, { points, width, ditch, surface }: Line): void {
+  const cover = surface === 'loess' ? LOESS : TURF;
   for (let i = 0; i + 1 < points.length; i++) {
     const [a, b] = [points[i]!, points[i + 1]!];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -214,9 +219,9 @@ export function bank(out: Solids, { points, width, ditch }: Line): void {
     const at = (p: typeof a, side: number, off: number, z: number) => [p[0] + nx * side * off, p[1] + ny * side * off, z] as const;
     for (const side of [1, -1]) {
       const [p, q, gp, gq] = side === 1 ? [a, b, ga, gb] : [b, a, gb, ga];
-      out.quad(at(p, side, width / 2, gp - 1), at(q, side, width / 2, gq - 1), at(q, side, width * 0.15, q[3]), at(p, side, width * 0.15, p[3]), TURF);
+      out.quad(at(p, side, width / 2, gp - 1), at(q, side, width / 2, gq - 1), at(q, side, width * 0.15, q[3]), at(p, side, width * 0.15, p[3]), cover);
     }
-    out.quad(at(a, 1, width * 0.15, a[3]), at(b, 1, width * 0.15, b[3]), at(b, -1, width * 0.15, b[3]), at(a, -1, width * 0.15, a[3]), TURF);
+    out.quad(at(a, 1, width * 0.15, a[3]), at(b, 1, width * 0.15, b[3]), at(b, -1, width * 0.15, b[3]), at(a, -1, width * 0.15, a[3]), cover);
     if (ditch) {
       const [side, wide] = ditch;
       const [p, q, gp, gq] = side === 1 ? [a, b, ga, gb] : [b, a, gb, ga];

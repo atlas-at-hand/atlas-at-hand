@@ -294,7 +294,9 @@ export type Shape =
    */
   | {
       kind: 'iwan'; width: number; depth: number; height: number; court?: [width: number, depth: number]; iwans?: 0 | 2 | 4; iwan?: number;
-      dome?: { diameter: number; top: number; glaze?: Glaze; at?: [x: number, y: number] }; domes?: { at: [x: number, y: number]; diameter: number; top: number; glaze?: Glaze }[];
+      /** A dome's `ribs` are the ridges around a melon-shaped dome of the Timurids. */
+      dome?: { diameter: number; top: number; glaze?: Glaze; at?: [x: number, y: number]; ribs?: number };
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; glaze?: Glaze; ribs?: number }[];
       minarets?: { at: [x: number, y: number]; height: number; glaze?: Glaze; low?: number }[]; portal?: [width: number, height: number];
       /** Small domes over the roof of the halls, this many metres apart. */
       vaults?: number; colour?: 'brick' | 'tiled' | 'plaster' | 'mud';
@@ -393,6 +395,8 @@ export type Shape =
   | { kind: 'pom'; side: number; height: number; sides?: 4 | 8; tower?: number; bastions?: boolean }
   /** Slabs standing around a turret, as on the Democracy Monument. */
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
+  /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
+  | { kind: 'observatory'; diameter: number; height: number; arc?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -444,8 +448,8 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;

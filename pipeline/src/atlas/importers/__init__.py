@@ -63,6 +63,7 @@ from atlas.importers import (
     osm_thailand,
     osm_turkey,
     osm_vietnam,
+    osm_uzbekistan,
     overture,
     paleomist,
     plateau,
@@ -137,6 +138,7 @@ DOWNLOADS = {
     osm_thailand.SOURCE_ID: osm_thailand.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     osm_vietnam.SOURCE_ID: osm_vietnam.DOWNLOADS,
+    osm_uzbekistan.SOURCE_ID: osm_uzbekistan.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -178,6 +180,7 @@ IN_REPOSITORY = {
     "bangkok": lambda: REPO / "content" / "bangkok",
     "berlin": lambda: REPO / "content" / "berlin",
     "madrid": lambda: REPO / "content" / "madrid",
+    "samarkand": lambda: REPO / "content" / "samarkand",
 }
 
 # Files fetched at the same time, where not the default.
