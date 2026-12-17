@@ -284,6 +284,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
+- Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -294,3 +295,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-mexico-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
+
+### openstreetmap-peru-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
