@@ -173,13 +173,14 @@ def write_shores(path: Path, waters: list) -> None:
     _save(path, np.dstack(layers).astype(np.uint8))
 
 
-def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900, old_years: tuple[int, int] = OLD_YEARS, gaps: int = 11) -> None:
+def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900, old_years: tuple[int, int] = OLD_YEARS, gaps: int = 11,
+                fields: list = ()) -> None:
     """From when the ground around a cell was built on, until when, and from when again: red, green, blue as codes of years.
 
     The first pair is the ancient city's, and the last the one that grew after it and still stands, which is what began
     in the year `later` or after it. `squares` are paved too, each an area with its years. A city that is older than
     OLD_YEARS reach gives its own, and tells the map so in its index. Gaps between the later houses narrower than `gaps`
-    cells are paved too.
+    cells are paved too. `fields`, such as terraces, stay unbuilt in the older city up to their edge.
     """
     step = 2 * HALF / COVER_CELLS
     grids = {"old": np.full((COVER_CELLS, COVER_CELLS), np.inf), "end": np.full((COVER_CELLS, COVER_CELLS), -np.inf),
@@ -224,6 +225,9 @@ def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 
             end[inside] = np.maximum(end[inside], finish)
         else:
             new[inside] = np.minimum(new[inside], start)
+    if fields:
+        inside = mask(list(fields))
+        old[inside], end[inside] = np.inf, -np.inf
     codes = [np.where(np.isfinite(g), year_code(np.where(np.isfinite(g), g, 0), scale), 0) for g, scale in ((old, old_years), (end, old_years), (new, NEW_YEARS))]
     _save(path, np.dstack(codes).astype(np.uint8))
 

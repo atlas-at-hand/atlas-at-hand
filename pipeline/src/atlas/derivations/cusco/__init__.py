@@ -108,11 +108,13 @@ def _cusco(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     channels = shapely.union_all([rivers.course(c) for c in geography["rivers"]]).buffer(2)
     closed = shapely.union_all([channels, *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
-    towns = fabric.towns(geography, features, closed)
-    villages = fabric.villages(geography, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
-    before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips, *terraced])
+    hamlets = fabric.Hamlets(geography)
+    towns = fabric.towns(geography, features, closed, hamlets)
+    villages = fabric.villages(geography, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]), hamlets)
+    pens, paths = hamlets.around()
+    before = landmarks.cleared([*towns, *villages, *pens], [*taken, *squares, *strips, *terraced])
     houses = [*standing, *landmarks.replaced(before, standing)]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)
+    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS, fields=[shape for shape, _, _ in terraced])
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     farmed = [*fields, *(shape for shape, _, _ in terraced)]
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], [f.intersection(window) for f in farmed])
@@ -124,7 +126,7 @@ def _cusco(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "old_years": OLD_YEARS, "shores": earlier,
-        "tiles": tiles, "landmarks": marks, "lines": [*lines, *steps], "ways": [*city.streets(geography["streets"], water), *roads],
+        "tiles": tiles, "landmarks": marks, "lines": [*lines, *steps], "ways": [*city.streets(geography["streets"], water), *roads, *paths],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]

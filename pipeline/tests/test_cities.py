@@ -496,7 +496,7 @@ def test_terraces_follow_the_lines_of_equal_height():
             assert np.ptp(slope.at(points[:, 0], points[:, 1])) < 1.5
 
 
-def test_the_huatanay_winds_until_its_channel_and_early_houses_stand_in_groups():
+def test_the_huatanay_winds_until_its_channel_and_early_farms_gather_in_hamlets():
     from atlas.derivations.cusco import fabric, rivers
 
     with place.visit(place.CUSCO):
@@ -508,3 +508,8 @@ def test_the_huatanay_winds_until_its_channel_and_early_houses_stand_in_groups()
         rng, lot = np.random.default_rng(3), shapely.box(0, 0, 40, 40)
         counts = [len([h for h in fabric.homestead(lot, 1100, 1440, rng) if h.height > 1.5]) for _ in range(60)]
         assert counts.count(0) >= 5 and max(counts) >= 5 and sum(2 <= c <= 4 for c in counts) >= 20
+        # Farms gather in hamlets with empty land between, and each hamlet gets a corral.
+        hamlets = fabric.Hamlets(place.content("geography"))
+        held = [hamlets.holds(shapely.box(x, y, x + 20, y + 20), 1100, 1440) for x in range(-3000, 3000, 20) for y in range(-3000, -2400, 20)]
+        pens, _ = hamlets.around()
+        assert 0.05 < np.mean(held) < 0.5 and len(pens) >= len(hamlets.lived)
