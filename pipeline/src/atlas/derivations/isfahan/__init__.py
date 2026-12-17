@@ -46,12 +46,13 @@ METHOD = (
     "only a small part of the city's houses, and no other open map of them was found, so where it has none, houses are laid out by rule on "
     "lots between today's streets: as many as the built-up share of each hectare that satellites saw, as high as their mean height in 2018, "
     "and from the year in which the built-up ground grew there, or from hand-drawn outlines of the older city. Earlier houses are laid out by "
-    "rule, as many in each century as a quarter is thought to have had. Walls, gardens, streets and quarters of the past are drawn by hand, "
+    "rule, as many in each century as a quarter is thought to have had, with gardens and orchards between them that grow more common away "
+    "from the bazaar, and trees in many of their courts. Walls, gardens, streets and quarters of the past are drawn by hand, "
     "after the plans of Pascal Coste (1840) and Seyyed Reza Khan (1924) where these show them."
 )
 UNCERTAINTY = (
     "Most of today's houses are made up. Their places follow today's streets and their number and height what satellites saw, but no single "
-    "one is evidence of a house in that place. No single house before 1950 is either. Where Jay and Yahudiyya lay is known roughly, and their "
+    "one is evidence of a house in that place. No single house before 1950 is either, and where the gardens and orchards lay between them is a guess. Where Jay and Yahudiyya lay is known roughly, and their "
     "walls, the Buyid and Seljuk walls, the old square and the quarters of each age are drawn by hand and can be wrong by hundreds of metres. "
     "The Safavid palaces and gardens are placed after what stands and after old plans, and their outlines are estimates. "
     "The river's bed is today's at all dates. It is drawn flowing before 2000, though in dry summers it may have run low before then too, and "
@@ -123,7 +124,7 @@ def _isfahan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, bed)
-    strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
+    strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 0.5), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
     rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e})
     old = lots.outlines(geography["later"])[0][1]
@@ -137,7 +138,7 @@ def _isfahan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     standing = landmarks.cleared(modern.dated(made, rows, data_dir, geography), [*taken, *squares, *strips])
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
-    towns = fabric.towns(geography, features, bed, closed)
+    towns, orchards = fabric.towns(geography, features, bed, closed)
     villages = fabric.villages(geography, bed, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips])
     houses = [*standing, *_replaced(before, standing)]
@@ -154,7 +155,7 @@ def _isfahan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1960, old_from=1935, motorways_from=1990, water=bed.buffer(-3), tolerance=1.5)
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1935) + 8) for r in roads if r["width"] >= 11 and r["from"] < 1975 and np.hypot(*r["points"][0][:2]) < 6000]
-    planted = trees.plant(green, avenues, geography, valley, bed, _canals(features, valley), houses + city.taken_land(taken))
+    planted = trees.plant(green, avenues, geography, valley, bed, _canals(features, valley), houses + city.taken_land(taken), orchards)
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {

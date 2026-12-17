@@ -11,7 +11,7 @@ type Flat = readonly [number, number];
 
 /** Yellow fired brick, mud plaster, and the glazed tiles of the Safavids: turquoise on domes, deep blue in courts. */
 const BRICK: Surface = { material: MATERIAL.plain, colour: [196, 162, 116] };
-export const MUD: Surface = { material: MATERIAL.plain, colour: [184, 160, 124] };
+const MUD: Surface = { material: MATERIAL.plain, colour: [184, 160, 124] };
 const PLASTER: Surface = { material: MATERIAL.plain, colour: [226, 214, 190] };
 const GLAZES: Record<Glaze, Colour> = { turquoise: [70, 148, 166], blue: [52, 96, 148], cream: [214, 192, 150], brick: [190, 152, 104], green: [88, 140, 112] };
 const glazed = (glaze: Glaze): Surface => (glaze === 'brick' ? { ...BRICK, colour: GLAZES.brick } : { material: MATERIAL.carved, colour: GLAZES[glaze], a: 1.5, b: 1.8 });

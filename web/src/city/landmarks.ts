@@ -14,7 +14,7 @@ import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } 
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
-import { bazaar, dovecote, iwan, MUD, menar, talar } from './isfahan';
+import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
@@ -789,10 +789,10 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead, mud: MUD,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
-  const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass, mud: MUD }[shape.roof ?? 'tiles'];
+  const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {

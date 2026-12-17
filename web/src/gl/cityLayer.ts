@@ -557,7 +557,7 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, wetland = WETLAND } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     for (const [name, value] of Object.entries({ yards: 0, ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0, tide: index.tide ?? 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
@@ -578,7 +578,7 @@ export class CityLayer {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.patch.instances);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(squares.flatMap((p) => [p.x, p.y, p.size])), gl.DYNAMIC_DRAW);
     gl.drawElementsInstanced(gl.TRIANGLES, this.patch.corners, gl.UNSIGNED_SHORT, 0, squares.length);
-    if (seen.eye.height > HOUSES_BELOW) return;
+    if (seen.eye.height > Math.min(waysBelow, HOUSES_BELOW)) return;
     this.use(way, seen, haze);
     gl.bindVertexArray(ways);
     gl.depthMask(false);

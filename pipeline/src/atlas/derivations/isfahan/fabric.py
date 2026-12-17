@@ -10,6 +10,7 @@ from __future__ import annotations
 import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
+from shapely.prepared import prep
 
 from atlas.derivations.cairo.fabric import lanes
 from atlas.derivations.cairo.river import rough
@@ -26,10 +27,16 @@ TURNS = (642, 1051, 1240, 1387, 1598, 1722, 1930)
 LOT = 260
 # The walls keep these to their own ground.
 WALLED = {"Jay", "The royal precinct"}
+# The bazaar from the Friday Mosque to the Qeysarieh: houses stood closest along it, and gardens and orchards lay
+# between them towards the walls.
+SPINE = ((32.6697, 51.6853), (32.6603, 51.6769))
+# Metres between the points of the field that decides where the gardens lie, so that they come in patches.
+PATCH = 260.0
 
 
-def towns(geography: dict, features: list[Feature], river: BaseGeometry, closed: BaseGeometry, seed: int = 1598) -> list[Building]:
-    """Every town and quarter of the geography. `closed` is ground without houses in every age."""
+def towns(geography: dict, features: list[Feature], river: BaseGeometry, closed: BaseGeometry, seed: int = 1598) -> tuple[list[Building], list[Building]]:
+    """Every town and quarter of the geography, and the lots that were gardens instead. `closed` is ground without houses
+    in every age."""
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
     found = quarters(geography["towns"], lot=LOT)
     for quarter in found:
@@ -42,7 +49,50 @@ def towns(geography: dict, features: list[Feature], river: BaseGeometry, closed:
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
-    return laid_out(found, closed, geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=430, block=2600)
+    houses = laid_out(found, closed, geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=430, block=2600)
+    return gardens(houses, geography, styles, np.random.default_rng(seed + 1))
+
+
+def gardens(houses: list[Building], geography: dict, styles: dict, rng: np.random.Generator) -> tuple[list[Building], list[Building]]:
+    """The houses that stood, and the lots that were gardens and orchards instead.
+
+    How open a quarter was is a guess: none of its gardens is known. Near the bazaar every lot is built on, and away
+    from it more and more of them lie in patches of garden, so that the town thins out towards its walls. Jay is
+    thinner towards its wall too.
+    """
+    field = _field(rng)
+    spine = shapely.LineString([place.spot(p) for p in SPINE])
+    areas = {t["name"]: place.area(t["area"]) for t in geography["towns"]}
+    jay = areas["Jay"]
+    open_ = [prep(areas[name]) for name, style in styles.items() if style in ("old", "safavid") and name != "Jay"]
+    kept, dropped = [], []
+    for b in houses:
+        middle = b.shape.centroid
+        if jay.contains(middle):
+            share = 0.2 + 0.25 * middle.distance(jay.centroid) / 450
+        elif any(area.contains(middle) for area in open_):
+            share = float(np.clip((spine.distance(middle) - 500) / 2400, 0, 0.42))
+        else:
+            share = 0.0
+        # A little chance of its own at each lot, the same in every age, so that the edge of a garden is ragged.
+        jitter = (np.sin(round(middle.x) * 12.9898 + round(middle.y) * 78.233) * 43758.5453) % 1 - 0.5
+        (dropped if field(middle.x, middle.y) + 0.16 * jitter < share else kept).append(b)
+    return kept, dropped
+
+
+def _field(rng: np.random.Generator):
+    """Smooth noise between 0 and 1 over the city, the same for every age."""
+    n = int(2 * place.HALF / PATCH) + 2
+    grid = rng.random((n, n))
+
+    def at(x: float, y: float) -> float:
+        fx, fy = (x + place.HALF) / PATCH, (y + place.HALF) / PATCH
+        i, j = int(fx), int(fy)
+        u, v = fx - i, fy - j
+        u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+        return float((grid[j, i] * (1 - u) + grid[j, i + 1] * u) * (1 - v) + (grid[j + 1, i] * (1 - u) + grid[j + 1, i + 1] * u) * v)
+
+    return at
 
 
 def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:

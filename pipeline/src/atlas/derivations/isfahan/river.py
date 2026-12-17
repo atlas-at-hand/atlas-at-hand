@@ -37,7 +37,26 @@ def bed(features: list[Feature], geography: dict) -> BaseGeometry:
     joined = shapely.union_all([*areas, middle.buffer(half, quad_segs=4)]).intersection(window)
     # Only what touches the middle line is the river: the other areas are ponds and pools.
     parts = [p for p in place.polygons(joined.buffer(8).buffer(-8)) if p.distance(middle) < 1]
-    return rough(shapely.union_all(parts), 3, 90).intersection(window)
+    return rough(smooth(shapely.union_all(parts)), 3, 90).intersection(window)
+
+
+def smooth(shape: BaseGeometry, tolerance: float = 15, rounds: int = 4) -> BaseGeometry:
+    """The outline with its corners rounded, so that a bend mapped with few points, as at the Si-o-se-pol, is no spike."""
+    out = []
+    for polygon in place.polygons(shape.simplify(tolerance)):
+        rings = [_rounded(np.array(ring.coords), rounds) for ring in (polygon.exterior, *polygon.interiors)]
+        out.append(shapely.make_valid(shapely.Polygon(rings[0], rings[1:])))
+    return shapely.union_all(out)
+
+
+def _rounded(ring: np.ndarray, rounds: int) -> np.ndarray:
+    """Chaikin's corner cutting: each side keeps its middle half, and the corners between become new sides."""
+    for _ in range(rounds):
+        a, b = ring[:-1], ring[1:]
+        ring = np.empty((len(a) * 2 + 1, 2))
+        ring[0:-1:2], ring[1:-1:2] = 0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b
+        ring[-1] = ring[0]
+    return ring
 
 
 def channel(river: BaseGeometry, share: float) -> BaseGeometry:

@@ -35,6 +35,8 @@ export interface Ground {
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
   /** Where marsh lies: below which height in metres, up to which one it thins out, and between which distances from the middle it ends. */
   wetland?: readonly [below: number, until: number, from: number, to: number];
+  /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
+  waysBelow?: number;
 }
 
 /** Around Rome's Tiber. */
@@ -369,11 +371,14 @@ export const GROUNDS: Record<CityId, Ground> = {
         fresh: smooth(1930, 1990, year),
         // Empty quarters of mud brick after the Mongols, Timur and the Afghan siege.
         thin: between([[1235, 0], [1245, 0.4], [1300, 0.15], [1387, 0.1], [1390, 0.3], [1450, 0.05], [1720, 0], [1725, 0.45], [1800, 0.35], [1900, 0.15], [1950, 0]], year),
+        // Gardens with fruit trees and a pool in the courts and behind the houses, until the town was built up after 1960.
+        yards: between([[300, 1], [1900, 1], [1960, 0.4], [1990, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
     green: 0.6,
     dry: 1,
+    waysBelow: 7_000,
     roofs: [[0.70, 0.60, 0.47], [0.64, 0.59, 0.52]],
   },
 };

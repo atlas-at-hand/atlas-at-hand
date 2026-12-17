@@ -289,8 +289,8 @@ export type Shape =
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
   | {
       kind: 'outline'; height: number; storey?: number;
-      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'mud';
-      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | 'mud';
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
+      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
       minarets?: Minaret[];
