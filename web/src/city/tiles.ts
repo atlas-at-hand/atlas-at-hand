@@ -91,6 +91,10 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.8, 3.3, some('#9b9892', '#8f8c86', '#a6a39b', '#88857f', '#a09a90', '#948f86'), { tiled: 96, roofs: GREY_TILES, flats: some('#8c8b86', '#82817c', '#96948e') }),
   style(MATERIAL.plain, 0, 0, some('#b49c78', '#a88f6c', '#bea783', '#9f8a6a', '#b8a07c'), { tiled: 90, roofs: GREY_TILES, flats: some('#a99678', '#9c8a6e', '#b2a084') }),
   style(MATERIAL.colonnade, 4.2, 4, some('#963a2c', '#8c3528', '#9e4232', '#87382c'), { tiled: 100, roofs: some('#d6a43e', '#cc9a38', '#dcac48', '#c8963a') }),
+  // adobe (houses of Tenochtitlan, whitewashed, with doors and no windows), tezontle (of New Spain, of red stone and plaster), painted (concrete of today's Mexico City)
+  style(MATERIAL.plain, 0, 0, some('#e7dfcc', '#ddd3bd', '#e2d6bb', '#d3c4a6', '#c9b694', '#ece6d8', '#b59c7a'), { flats: some('#cfc3a9', '#c2b59b', '#d6ccb6', '#b9aa8d') }),
+  style(MATERIAL.windows, 4.4, 4.8, some('#8e4e3e', '#9a5a46', '#a46a52', '#d8c3a0', '#c98f6a', '#e0d3bd', '#b47a5e', '#d4b07c'), { flats: some('#b3a690', '#a89a84', '#bdb09a', '#9f927e') }),
+  style(MATERIAL.windows, 3.2, 2.9, some('#d9a46a', '#c97b6b', '#e3d3a8', '#9fb5a8', '#d98f52', '#e7e0d0', '#b8c4cc', '#d7b9c9', '#cfc8bc', '#e2c49a'), { flats: some('#a8a6a0', '#b6b3ab', '#9a9890', '#c1bdb4') }),
   // log (wooden houses of Russia, grey with age), pastel (plastered houses of Moscow under iron roofs painted green and red),
   // stalinka (flats of the 1930s to 1950s), panel (flats of concrete panels from 1955 on)
   style(MATERIAL.windows, 3.6, 3.2, some('#8d7a64', '#7f6d59', '#9a8770', '#76685a', '#a08c72', '#86705a'), { tiled: 97, roofs: some('#837d74', '#77716a', '#8c8579', '#6f6a64', '#7d6a58'), flats: some('#837d74', '#77716a') }),
