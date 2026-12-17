@@ -583,8 +583,9 @@ export const GROUNDS: Record<CityId, Ground> = {
         asphalt: smooth(1925, 1980, year),
         quays: smooth(1890, 1940, year) * 0.6,
         fresh: smooth(1950, 1990, year),
-        // Heijō-kyō emptied after 784 but for the outer capital, and its blocks became fields.
-        thin: between([[790, 0], [850, 0.3], [1000, 0.2], [1180, 0.1], [1182, 0.4], [1200, 0.15], [1600, 0]], year),
+        // Heijō-kyō emptied after 784 but for the outer capital, and its blocks became fields. The towns of the temples
+        // that grew there had gardens and fields between their houses until the Edo period.
+        thin: between([[790, 0], [850, 0.3], [1000, 0.4], [1180, 0.4], [1182, 0.7], [1200, 0.6], [1560, 0.6], [1600, 0.2], [1650, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
