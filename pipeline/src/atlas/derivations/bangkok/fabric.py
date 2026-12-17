@@ -18,11 +18,13 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
+from shapely.prepared import prep
 
 from atlas.derivations.beijing.fabric import _village, lanes
 from atlas.derivations.city import built, place, shores
 from atlas.derivations.city.buildings import Building, roofed
-from atlas.derivations.city.lots import box_around, courtyard
+from atlas.derivations.city.lots import box_around, courtyard, outlines as grown_by
+from atlas.derivations.london.fabric import rows
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters
 from atlas.derivations.xian.fabric import built as filled
 from atlas.importers.osm import Feature
@@ -39,6 +41,16 @@ RAFT_GAP, OUT = (8.0, 12.0), (5.0, 9.0)
 # Farms along the canals: where groups of them stand, in metres apart along the water, and how many in a group.
 FARM_GAP, FARM_GROUP = (180.0, 520.0), (1, 5)
 WATERS = {"river", "canal", "stream"}
+# Metres from the outline before at which a place inside the next outline of the growing city is reached last.
+SPREAD = 3000
+# Half the width of today's roads in the growing city, by kind. The main ones, and the canals, have rows of shophouses.
+ROADS = {"trunk": 10.0, "primary": 9.0, "secondary": 7.5, "tertiary": 6.0, "unclassified": 4.0, "residential": 3.5}
+MAIN = {"trunk", "primary", "secondary", "tertiary"}
+# A shophouse row is three or four shops wide and 12 to 15 m deep. Wooden houses stand this far apart in the old
+# city's next blocks, and further apart by one metre for every `THINS` metres out.
+SHOPS, HOMES, THINS = (12.0, 14.0), 30.0, 120.0
+# Where the city is less dense than this share of the old city's next blocks, no houses stand away from the lanes.
+INFILL = 0.45
 
 
 def _bank(water: BaseGeometry, zone: BaseGeometry, gap: tuple[float, float], offset: float, rng: np.random.Generator) -> list[tuple[float, float, float]]:
@@ -231,4 +243,82 @@ def farms(features: list[Feature], water: BaseGeometry, near: BaseGeometry, data
             if wet.intersects(shape):
                 continue
             out.append(stilt(shape, start + int(rng.integers(0, 20)), end, rng, 0.08 if start < 1850 else 0.3))
+    return out
+
+
+class Spread:
+    """When the city reached a place inside its outline of a year: the farther from the outline before, the later, give
+    or take a tenth of the time between them, so that the city spreads outwards instead of filling the fields evenly.
+    The first outline spreads from the old city, from 30 years before it."""
+
+    def __init__(self, old: shapely.Polygon, entries: list[dict]):
+        steps = grown_by(entries)
+        self.steps = [(year, prep(shape), before) for (year, shape), before in zip(steps, [old, *(shape for _, shape in steps[:-1])], strict=True)]
+        self.first = steps[0][0] - 30
+
+    def year(self, at: shapely.Point, rng: np.random.Generator) -> int | None:
+        last = self.first
+        for year, shape, before in self.steps:
+            if shape.contains(at):
+                share = np.clip(before.distance(at) / SPREAD + rng.normal(0, 0.1), 0, 1)
+                return int(last + (year - last) * share)
+            last = year
+        return None
+
+
+def suburbs(geography: dict, features: list[Feature], closed: BaseGeometry, canals: BaseGeometry, seed: int = 1906) -> list[Building]:
+    """The city that grew from 1906 to 1958 outside the old one: rows of shophouses along the main roads and the canals,
+    wooden houses on posts in gardens along the lanes, and near the old city more of them between the lanes. Each comes
+    some years after the city reached its place, and today's houses replace them."""
+    rng = np.random.default_rng(seed)
+    old = place.area(geography["old"])
+    spread = Spread(old, geography["later"])
+    grown = shapely.union_all([shape for _, shape in grown_by(geography["later"])])
+    towns = shapely.union_all([old, *(place.area(t["area"]) for t in geography["towns"])])
+    roads, main = [], []
+    for f in features:
+        half = ROADS.get(f.tags.get("highway", ""))
+        if half is None or f.shape.geom_type != "LineString" or f.tags.get("tunnel") or f.tags.get("bridge"):
+            continue
+        line = place.plane(f.shape)
+        if line.length > 6 and line.intersects(grown):
+            roads.append(line.buffer(half, quad_segs=2))
+            if f.tags["highway"] in MAIN:
+                main.append(line)
+    fronts = prep(shapely.union_all([*main, canals]).buffer(16))
+    blocks = place.polygons(grown.difference(shapely.union_all([towns, closed, *roads])))
+    out = []
+    for block in blocks:
+        if block.area < 400:
+            continue
+        middle = block.representative_point()
+        away = old.distance(middle)
+        dense = float(np.exp(-away / 3500))
+        for shape in rows(block, rng.uniform(*SHOPS), 13.0, rng):
+            at = shape.centroid
+            front = fronts.contains(at)
+            if rng.random() < (0.25 + 0.7 * dense if front else 0.2 + 0.5 * dense):
+                start = (spread.year(at, rng) or 1958) + int(rng.exponential(6))
+                if front:
+                    out.append(house("shophouse", shape, max(start, 1900), max(start + 10, int(rng.integers(1965, 2010))), rng))
+                else:
+                    # Along the lanes, a wooden house in its garden.
+                    out.append(stilt(_shrunk(shape, rng, rng.uniform(0.55, 0.8), rng.uniform(7, 9)), start, max(start + 10, int(rng.integers(1960, 2000))), rng, 0.6))
+        # Farther out the houses keep to the roads and lanes, with fields and orchards behind them.
+        inner = block.buffer(-14, join_style="mitre")
+        if inner.is_empty or dense < INFILL:
+            continue
+        step = HOMES + away / THINS
+        x0, y0, x1, y1 = inner.bounds
+        turn = rng.uniform(0, np.pi)
+        inside = prep(inner)
+        for x in np.arange(x0 + rng.uniform(0, step), x1, step):
+            for y in np.arange(y0 + rng.uniform(0, step), y1, step):
+                x_, y_ = x + rng.normal(0, step * 0.2), y + rng.normal(0, step * 0.2)
+                if rng.random() > 0.35 + 0.5 * dense or not inside.contains(shapely.Point(x_, y_)):
+                    continue
+                at = shapely.Point(x_, y_)
+                start = (spread.year(at, rng) or 1958) + int(rng.exponential(8))
+                shape = _box(x_, y_, turn + rng.normal(0, 0.1), rng.uniform(8, 12), rng.uniform(6, 8))
+                out.append(stilt(shape, start, max(start + 10, int(rng.integers(1960, 2000))), rng, 0.6))
     return out

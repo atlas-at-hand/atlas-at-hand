@@ -643,5 +643,9 @@ export const GROUNDS: Record<CityId, Ground> = {
     roofs: [[0.50, 0.42, 0.34], [0.58, 0.56, 0.53]],
     wetland: [4, 7, 11_000, 13_000],
     yardsAround: [-1000, 0, 250, 1300],
+    // The courts of the temples and palaces had lawns and trees between their halls.
+    lawns: 0.4,
+    // Walls and bridges along lines are a pixel wide from higher up.
+    linesBelow: 7_000,
   },
 };

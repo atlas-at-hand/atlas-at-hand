@@ -470,6 +470,10 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
                 more["tower"] = entry["tower"]
             if "ditch" in entry:
                 more["ditch"] = [outside(shape, (shape.centroid.x, shape.centroid.y)), entry["ditch"]]
+            if "merlons" in entry:
+                # Merlons this many metres apart along the outer edge of the top.
+                more["merlons"] = entry["merlons"]
+                more.setdefault("towerSide", outside(shape, place.spot(entry["around"]) if "around" in entry else (shape.centroid.x, shape.centroid.y)))
             add("wall", entry, points, base - 1.5, base + entry["height"], **more)
     for entry in geography["aqueducts"]:
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]

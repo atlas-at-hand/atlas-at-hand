@@ -885,6 +885,18 @@ export function addLine(out: Solids, line: Line): void {
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
     out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
+    if (line.merlons && line.kind === 'wall') {
+      const side = line.towerSide ?? 1;
+      const turn = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
+      const off = Math.max(width / 2 - 0.35, 0);
+      for (let m = Math.ceil(along / line.merlons) * line.merlons; m < along + length; m += line.merlons) {
+        const t = (m - along) / length;
+        const top = ha + (hb - ha) * t;
+        out.at({ x: a[0] + (b[0] - a[0]) * t + (nx / width) * 2 * side * off, y: a[1] + (b[1] - a[1]) * t + (ny / width) * 2 * side * off, z: 0, turn });
+        out.box(0, 0, 0.7, 1.1, top, top + 1.1, stone);
+      }
+      out.at({ x: 0, y: 0, z: 0, turn: 0 });
+    }
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;

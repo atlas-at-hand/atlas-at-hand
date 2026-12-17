@@ -82,3 +82,18 @@ def test_rafts_lie_on_the_water_and_houses_on_posts_stay_out_of_the_towns():
     north = place.area(town)
     assert len(houses) > 50 and not any(north.intersects(h.shape) for h in houses)
     assert not any(river.intersects(h.shape) for h in houses)
+
+
+def test_the_growing_city_has_shophouses_on_the_main_road_and_wooden_houses_behind_them_after_the_city_reached_it():
+    lat, lon = place.BANGKOK.lat, place.BANGKOK.lon
+    old = [[lat + 0.005, lon - 0.005], [lat + 0.005, lon + 0.005], [lat - 0.005, lon + 0.005], [lat - 0.005, lon - 0.005]]
+    grown = [[lat + 0.02, lon - 0.02], [lat + 0.02, lon + 0.02], [lat - 0.02, lon + 0.02], [lat - 0.02, lon - 0.02]]
+    main = Feature("w40", {"highway": "primary"}, _lonlat([[lat + 0.02, lon + 0.01], [lat - 0.02, lon + 0.01]]))
+    lane = Feature("w41", {"highway": "residential"}, _lonlat([[lat + 0.02, lon + 0.013], [lat - 0.02, lon + 0.013]]))
+    geography = {"old": old, "later": [{"year": 1936, "areas": [grown]}], "towns": []}
+    houses = fabric.suburbs(geography, [main, lane], shapely.Polygon(), shapely.Polygon())
+    road = place.plane(main.shape)
+    shops = [h for h in houses if h.kind == "plastered"]
+    assert shops and all(road.distance(h.shape) < 20 for h in shops)
+    assert len(houses) > len(shops) and all(1906 <= h.start < h.end for h in houses)
+    assert not any(place.area(old).intersects(h.shape) for h in houses)

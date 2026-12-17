@@ -4,7 +4,7 @@
 
 import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Look, Shape } from './model';
-import type { Solids } from './solids';
+import { rectangle, type Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 type Flat = readonly [number, number];
@@ -29,7 +29,8 @@ const DARK = tone(MATERIAL.plain, [70, 52, 40]);
 const SURFACE: Record<string, Surface> = {
   white: tone(MATERIAL.plain, [234, 230, 220]),
   gold: GOLD,
-  tiled: tone(MATERIAL.blocks, [206, 200, 186]),
+  // Pale and mottled, as the broken porcelain of many colours reads from a little way off.
+  tiled: tone(MATERIAL.sand, [226, 221, 210]),
   brick: tone(MATERIAL.plain, [168, 120, 92]),
   grey: tone(MATERIAL.plain, [186, 182, 172]),
   green: tone(MATERIAL.tiles, [76, 128, 92]),
@@ -259,32 +260,65 @@ export function wings(out: Solids, { diameter, height, wings: count, turret }: O
  * A fort of the city walls (pom): a solid bastion of whitewashed brick, battered a little, with a walk on top behind a
  * parapet of merlons shaped like leaves (bai sema), and a small watch pavilion under a tiled roof where `tower` is given.
  */
-export function pom(out: Solids, { side, height, sides = 4, tower = 0 }: Of<'pom'>, look: Look): void {
-  const white = wallOf('white');
+export function pom(out: Solids, { side, height, sides = 4, tower = 0, bastions = false }: Of<'pom'>, look: Look): void {
+  // Whitewash weathered by rain, darker at the foot, and a floor of worn brick, so that the fort does not glare from above.
+  const wash = tone(MATERIAL.plain, [216, 210, 198]);
+  const foot = tone(MATERIAL.plain, [196, 190, 178]);
+  const floor = tone(MATERIAL.plain, [150, 138, 122]);
   const ring = (r: number): Flat[] =>
     Array.from({ length: sides }, (_, i) => {
       const a = ((i + 0.5) / sides) * Math.PI * 2 + (sides === 4 ? 0 : Math.PI / 8 - Math.PI / sides);
       return [Math.cos(a) * r, Math.sin(a) * r] as Flat;
     });
   // The corners lie on a circle, so a square's sides are `side` long and an octagon is `side` across.
-  const radius = sides === 4 ? side / Math.SQRT2 : side / 2 / Math.cos(Math.PI / 8);
-  out.prism(ring(radius), -1.5, height * 0.5, white, null);
-  out.prism(ring(radius * 0.97), height * 0.5, height, white, BASE);
+  const radius = (sides === 4 ? side / Math.SQRT2 : side / 2 / Math.cos(Math.PI / 8)) * (bastions ? 0.8 : 1);
+  const core = ring(radius);
+  // Arrowhead bastions at the corners, as Europeans built them: each a kite from the two sides to a point outside.
+  const kites = bastions
+    ? core.map((c, i) => {
+        const [p, n] = [core[(i + sides - 1) % sides]!, core[(i + 1) % sides]!];
+        return [
+          [c[0] + (p[0] - c[0]) * 0.22, c[1] + (p[1] - c[1]) * 0.22], [c[0] * 1.35, c[1] * 1.35],
+          [c[0] + (n[0] - c[0]) * 0.22, c[1] + (n[1] - c[1]) * 0.22], [c[0] * 0.8, c[1] * 0.8],
+        ] as Flat[];
+      })
+    : [];
+  for (const part of [core, ...kites]) {
+    out.prism(part, -1.5, height * 0.45, foot, null);
+    out.prism(part, height * 0.45, height, wash, floor);
+  }
   if (look === 'ruin') return;
-  const top = ring(radius * 0.97);
-  for (let i = 0; i < sides; i++) {
-    const [ax, ay] = top[i]!;
-    const [bx, by] = top[(i + 1) % sides]!;
-    const long = Math.hypot(bx - ax, by - ay);
-    const count = Math.max(2, Math.floor(long / 2.4));
+  // The parapet along the outer edge: a low wall with merlons on it, shaped like leaves.
+  const parapet = (a: Flat, b: Flat) => {
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (long < 1) return;
+    const [ux, uy] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
+    // Inward is the side of the middle.
+    const s = ux * -a[1] - uy * -a[0] > 0 ? 1 : -1;
+    const [ix, iy] = [-uy * s * 0.8, ux * s * 0.8];
+    const at = (t: number, inner: number): Flat => [a[0] + ux * t + ix * inner, a[1] + uy * t + iy * inner];
+    out.prism([at(0, 0), at(long, 0), at(long, 1), at(0, 1)], height, height + 0.8, wash);
+    const count = Math.max(2, Math.floor(long / 2.2));
     for (let k = 0; k < count; k++) {
-      const t = (k + 0.5) / count;
-      out.box(ax + (bx - ax) * t, ay + (by - ay) * t, 1, 1, height, height + 1.4, white);
+      const t = ((k + 0.5) / count) * long;
+      out.prism([at(t - 0.5, 0), at(t + 0.5, 0), at(t + 0.5, 1), at(t - 0.5, 1)], height + 0.8, height + 1.6, wash);
     }
+  };
+  if (bastions) {
+    core.forEach((_, i) => {
+      const [k, next] = [kites[i]!, kites[(i + 1) % sides]!];
+      parapet(k[0]!, k[1]!);
+      parapet(k[1]!, k[2]!);
+      parapet(k[2]!, next[0]!);
+    });
+  } else {
+    core.forEach((c, i) => parapet(c, core[(i + 1) % sides]!));
   }
   if (tower > 0) {
-    const wide = Math.min(side * 0.3, 8);
-    out.box(0, 0, wide, wide, height, tower - wide * 0.45, white);
+    // A watch pavilion: an open hall on posts under a tiled roof, on a plinth.
+    const wide = Math.min(side * 0.28, 8);
+    out.box(0, 0, wide + 1, wide + 1, height, height + 1, wash);
+    for (const [x, y] of rectangle(0, 0, wide - 0.6, wide - 0.6)) out.box(x, y, 0.5, 0.5, height + 1, tower - wide * 0.45, wash);
     out.hip(0, 0, wide + 1.2, wide + 1.2, tower - wide * 0.45, wide * 0.45, ROOFS.orange![0]);
   }
 }

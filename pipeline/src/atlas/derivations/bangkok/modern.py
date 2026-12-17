@@ -17,9 +17,10 @@ from shapely.prepared import prep
 
 from atlas.derivations import city
 from atlas.derivations.bangkok import waters
+from atlas.derivations.bangkok.fabric import Spread
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, clean, roofed
-from atlas.derivations.city.lots import box_around, halves, outlines as grown_by
+from atlas.derivations.city.lots import box_around, halves
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
 from atlas.fetch import raw_path
 from atlas.importers import overture
@@ -30,13 +31,14 @@ SOURCE_ID = "overture-bangkok-2026"
 SMALLEST, LARGEST, ROW = 22, 700, 180
 # Beyond each distance from the middle, in metres, outlines smaller than so many square metres are left out, to keep the
 # files small. Far out they are mostly sheds and the low houses of villages, seen only from high up.
-FAR = ((5000, 50), (8000, 90), (10500, 140))
+FAR = ((5000, 60), (8000, 110), (10500, 160))
 # Higher than this only with steel and lifts.
 TOWER = 45
 # Houses that satellites saw by this year take their year from the outlines of the growing city, if one holds them.
 SEEN_BY = 1975
-# Metres from the outline before at which a place inside the next outline is reached last.
-SPREAD = 3000
+# Today's buildings at least this large, in square metres, or this high, stood when the city reached their place. Smaller
+# ones replaced its wooden houses and shophouses later, when satellites saw them.
+LARGE, HIGH = 1200, 20
 # OpenStreetMap draws the gates and walls of the palaces and temples as buildings too.
 LEAVE = {"wall", "gate", "city_gate"}
 # The halls of a temple are of brick and plaster under steep roofs. Smaller buildings in its grounds are the monks' houses.
@@ -145,7 +147,7 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, featur
         elif in_old and kind == "plastered":
             # Shophouses of brick and plaster of the old city, most of them of 1900 to 1960.
             year = int(own.triangular(1890, 1935, 1975))
-        elif (grown := later.year(row.middle, own)) and drawn <= SEEN_BY:
+        elif (grown := later.year(row.middle, own)) and drawn <= SEEN_BY and (row.shape.area >= LARGE or height >= HIGH):
             year = grown
         else:
             year = drawn
@@ -153,26 +155,6 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, featur
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         out.append(roofed(building, 0.42) if kind in ("plastered", "mokuzo") else building)
     return out
-
-
-class Spread:
-    """When the city reached a place inside its outline of a year: the farther from the outline before, the later, give
-    or take a tenth of the time between them, so that the city spreads outwards instead of filling the fields evenly.
-    The first outline spreads from the old city, from 30 years before it."""
-
-    def __init__(self, old: shapely.Polygon, entries: list[dict]):
-        steps = grown_by(entries)
-        self.steps = [(year, prep(shape), before) for (year, shape), before in zip(steps, [old, *(shape for _, shape in steps[:-1])], strict=True)]
-        self.first = steps[0][0] - 30
-
-    def year(self, at: shapely.Point, rng: np.random.Generator) -> int | None:
-        last = self.first
-        for year, shape, before in self.steps:
-            if shape.contains(at):
-                share = np.clip(before.distance(at) / SPREAD + rng.normal(0, 0.1), 0, 1)
-                return int(last + (year - last) * share)
-            last = year
-        return None
 
 
 def _not_before(kind: str, height: float, rng: np.random.Generator) -> int:

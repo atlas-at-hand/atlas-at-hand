@@ -367,8 +367,8 @@ export type Shape =
   | { kind: 'prasat'; width: number; depth: number; height: number; body: number; cross?: boolean; spires?: number; wall?: 'white' | 'marble' | 'ochre' | 'red' | 'gold'; roof?: 'orange' | 'green' | 'blue' | 'gold' | 'grey'; european?: boolean }
   /** Two tall red posts with a beam across their tops. */
   | { kind: 'swing'; width: number; height: number }
-  /** A bastion of whitewashed brick, square or with eight sides, under a parapet of merlons, with a watch pavilion `tower` high where given. */
-  | { kind: 'pom'; side: number; height: number; sides?: 4 | 8; tower?: number }
+  /** A bastion of whitewashed brick, square or with eight sides, with arrowhead `bastions` at the corners where given, under a parapet of merlons, and with a watch pavilion `tower` high where given. */
+  | { kind: 'pom'; side: number; height: number; sides?: 4 | 8; tower?: number; bastions?: boolean }
   /** Slabs standing around a turret, as on the Democracy Monument. */
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   | {
@@ -430,8 +430,10 @@ export interface Line {
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
   tower?: [deep: number, wide: number, rise: number];
-  /** The side the towers stand out on, going along the points: 1 for the right. */
+  /** The side the towers stand out on, and the merlons stand on, going along the points: 1 for the right. */
   towerSide?: 1 | -1;
+  /** Metres between the merlons along the outer edge of a wall's top. */
+  merlons?: number;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }

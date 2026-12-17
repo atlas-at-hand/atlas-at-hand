@@ -42,19 +42,20 @@ METHOD = (
     "known, the rest is a plain reconstruction. Today's buildings are the outlines of Overture Maps, which joins OpenStreetMap's with "
     "those that Google and Microsoft found with programs in satellite pictures. They take tagged heights, or the mean of their "
     "hectare as satellites measured it in 2018. Their years come from the precinct for the halls of the temples and palaces, from "
-    "hand-drawn outlines of the built city in 1936 and 1958 for houses that satellites saw by 1975, and from the growth of the "
-    "built-up ground for the rest. The houses before today's "
+    "hand-drawn outlines of the built city in 1936 and 1958 for large buildings that satellites saw by 1975, and from the growth "
+    "of the built-up ground for the rest. The houses before today's "
     "are laid out by rule: rows of houses on posts along the banks and of rafts on the river where the geography says people lived "
-    "by the water, quarters between today's lanes in the walled towns, palaces and the Chinese town, villages along the nearest canal "
+    "by the water, quarters between today's lanes in the walled towns, palaces and the Chinese town, rows of shophouses along today's "
+    "main roads and canals with wooden houses in gardens behind them where the city grew from 1906 to 1958, villages along the nearest canal "
     "at places that keep their names, and farms in small groups along the canals until satellites see their ground built over. The "
     "river, the old loop and the canals of each time are today's outlines from OpenStreetMap, with widths and years drawn by hand. "
-    "Canals narrower than 18 metres are drawn 18 metres wide so that they show. More than 5 km from the middle, outlines under 50 "
-    "square metres are left out, under 90 beyond 8 km and under 140 beyond 10.5 km."
+    "Canals narrower than 18 metres are drawn 18 metres wide so that they show. More than 5 km from the middle, outlines under 60 "
+    "square metres are left out, under 110 beyond 8 km and under 160 beyond 10.5 km."
 )
 UNCERTAINTY = (
     "No single house before about 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
-    "estimates. The outlines of the city in 1936 and 1958 are drawn roughly from published maps, and the city between 1906 and "
-    "1975 is drawn with today's houses that stand where it grew, not with the wooden houses and shophouses of the time. Sources date the shortcut across the river's loop to 1538 or 1542; how fast the river moved into it, and the widths "
+    "estimates. The outlines of the city in 1936 and 1958 are drawn roughly from published maps, and the houses that grew between 1906 and "
+    "1958 are laid out by rule along today's roads and canals, some of which are later than the houses. Sources date the shortcut across the river's loop to 1538 or 1542; how fast the river moved into it, and the widths "
     "of the loop and the canals in each age, are guesses. The canals east of the river whose years are not written down appear in 1800, "
     "1825, 1850 or 1875, by chance, which is an assumption. The canals filled for roads are drawn along today's roads, and when "
     "the one along Rama IV Road was filled is a guess. The walls of the towns of Thonburi "
@@ -161,12 +162,18 @@ SHARED: dict = {}
 
 
 def _before() -> list:
-    """The houses before today's: the towns, the villages, the houses on the banks and the farms."""
+    """The houses before today's: the towns, the villages, the houses on the banks, the farms and the growing city of
+    the 20th century."""
     geography, features, closed = SHARED["geography"], SHARED["features"], SHARED["closed"]
     near = shapely.union_all([*(place.area(e["area"]).buffer(150) for e in [*geography["towns"], *geography["banks"]]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] * 2 + 150) for v in geography["villages"])])
-    return [*fabric.towns(geography, features, closed), *fabric.villages(geography, closed, features),
-            *fabric.banks(geography, SHARED["water"], closed), *fabric.farms(features, SHARED["every_water"], near, SHARED["data_dir"])]
+    older = [*fabric.towns(geography, features, closed), *fabric.villages(geography, closed, features),
+             *fabric.banks(geography, SHARED["water"], closed), *fabric.farms(features, SHARED["every_water"], near, SHARED["data_dir"])]
+    # The growing city of the 20th century leaves the older houses where they stand.
+    grew = fabric.suburbs(geography, features, closed, shapely.union_all([line for line, _, _ in waters.lines(features, geography)]))
+    taken = shapely.STRtree([b.shape for b in older])
+    clash = set(taken.query([b.shape for b in grew], predicate="intersects")[0].tolist())
+    return [*older, *(b for i, b in enumerate(grew) if i not in clash)]
 
 
 def _today() -> list:
