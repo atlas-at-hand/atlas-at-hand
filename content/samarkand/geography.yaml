@@ -1,0 +1,207 @@
+# The Zarafshan and its canals, the walls, the quarters and the villages of Samarkand through time. Places are latitude
+# and longitude. Afrasiab, the old city on its loess plateau, is OpenStreetMap's outline of the site, and its walls run
+# along the plateau's edge. Its quarters inside and the size of the suburbs before 1220 are not known in detail. The walls
+# of Timur's city, the Russian town, the gardens and the villages are drawn by hand from descriptions and today's
+# streets, and can be wrong by a hundred metres or more. Today's houses come from Overture Maps and OpenStreetMap
+# (pipeline/src/atlas/derivations/samarkand/modern.py).
+
+# The oasis that the Zarafshan and its canals water: all the ground but the hills. Afrasiab's plateau lies above the
+# canals and is bare loess once its houses are gone (samarkand/__init__.py).
+valley: [[39.5400, 66.8100], [39.5400, 67.1450], [39.7850, 67.1450], [39.7850, 66.8100]]
+# Hills of loess that no canal reaches: Chupan-ata north-east of Afrasiab, OpenStreetMap's outline (w631559749).
+hills: [w631559749]
+
+river:
+  # The Zarafshan, the Siab and the Dargom, and every river, stream, canal and ditch that OpenStreetMap maps as a line,
+  # are water at all dates, in these widths in metres. The Zarafshan is today's areas of water where the map has them.
+  # Its bed of gravel shifts from flood to flood, so the channels of each age were not quite these.
+  main: {names: [Zarafshon, Oqdaryo, Qoradaryo, Oqdaryo-Zarafshon, Qoradaryo-Zarafshon, Zeravshan], width: 40}
+  named: {Darg'om: 24, Даргом: 24, Siab: 8, Siyob daryosi: 8, Obimashat: 5}
+  widths: {river: 8, canal: 6, stream: 5, ditch: 4}
+  # Where they run in a pipe or under a street today, they are open until `covered`, a guess.
+  covered: 1950
+  # Today's ponds, fish ponds and reservoirs came after this year, and the rowing canal at Konigil in `rowing`.
+  ponds_from: 1965
+  rowing: 2016
+  # Canals that are gone, drawn by hand. Their courses are guesses.
+  canals:
+    # The canal that brought water into Afrasiab, over a causeway lined with lead at the Kesh gate in the south, as the
+    # geographers of the 10th century describe it. It took its water from the canals south of the town.
+    - {name: Juy-Arziz, from: -500, to: 1220, width: 5, points: [[39.6360, 66.9905], [39.6440, 66.9905], [39.6520, 66.9890], [39.6580, 66.9880], [39.6618, 66.9880], [39.6650, 66.9880]]}
+
+walls:
+  # The ramparts of Afrasiab along the edge of its plateau, of rammed earth and mud brick, rebuilt again and again from
+  # the 6th century BCE to the 13th century CE. Their heights are guesses. After 1220 they wear down into banks of loess.
+  - {name: Walls of Afrasiab, from: -540, to: 1220, width: 9, height: 11, surface: earth, towers: 45, tower: [8, 9, 2], around: [39.6700, 66.9880], plateau: true}
+  - {name: Ramparts of Afrasiab, from: 1220, to: now, width: 26, height: 6, surface: loess, plateau: true}
+  # The citadel in the north of Afrasiab, by the Siab.
+  - {name: Walls of the citadel, from: -540, to: 1220, width: 8, height: 14, surface: earth, towers: 30, tower: [8, 9, 3], around: [39.6760, 66.9850],
+     points: [[39.6772, 66.9822], [39.6776, 66.9850], [39.6769, 66.9878], [39.6748, 66.9877], [39.6743, 66.9847], [39.6750, 66.9823], [39.6772, 66.9822]]}
+  - {name: Ramparts of the citadel, from: 1220, to: now, width: 22, height: 8, surface: loess,
+     points: [[39.6772, 66.9822], [39.6776, 66.9850], [39.6769, 66.9878], [39.6748, 66.9877], [39.6743, 66.9847], [39.6750, 66.9823], [39.6772, 66.9822]]}
+  # The wall around the suburbs south of Afrasiab, which the geographers of the 10th century describe with eight gates.
+  # Its line is a guess, close to that of Timur's wall.
+  - {name: Wall of the suburbs, from: 850, to: 1220, width: 7, height: 8, surface: earth, towers: 70, tower: [7, 8, 1], around: [39.6510, 66.9790],
+     points: [[39.6640, 66.9780], [39.6630, 66.9700], [39.6600, 66.9600], [39.6520, 66.9560], [39.6440, 66.9590], [39.6390, 66.9680], [39.6370, 66.9790], [39.6395, 66.9890], [39.6460, 66.9965], [39.6560, 67.0000], [39.6650, 66.9990]]}
+  - {name: Wall of the suburbs, from: 1220, to: 1371, width: 16, height: 4, surface: loess,
+     points: [[39.6640, 66.9780], [39.6630, 66.9700], [39.6600, 66.9600], [39.6520, 66.9560], [39.6440, 66.9590], [39.6390, 66.9680], [39.6370, 66.9790], [39.6395, 66.9890], [39.6460, 66.9965], [39.6560, 67.0000], [39.6650, 66.9990]]}
+  # Timur's wall of 1371, about 8 km around with six gates and a ditch, of mud brick on a bank of earth. The Russians
+  # pulled most of it down after 1868; when each stretch went is not recorded here. Its line is drawn by hand.
+  - {name: Walls of Timur's city, from: 1371, to: 1880, width: 8, height: 10, surface: earth, towers: 60, tower: [8, 9, 2], around: [39.6510, 66.9790],
+     points: [[39.6595, 66.9650], [39.6615, 66.9675], [39.6628, 66.9731], [39.6632, 66.9790], [39.6622, 66.9840], [39.6600, 66.9880], [39.6570, 66.9915], [39.6531, 66.9941], [39.6480, 66.9945], [39.6438, 66.9913], [39.6410, 66.9851], [39.6402, 66.9777], [39.6418, 66.9709], [39.6456, 66.9663], [39.6501, 66.9639], [39.6527, 66.9630]]}
+  - {name: Walls of Timur's city, from: 1880, to: 1925, width: 14, height: 4, surface: loess,
+     points: [[39.6418, 66.9709], [39.6402, 66.9777], [39.6410, 66.9851], [39.6438, 66.9913], [39.6480, 66.9945], [39.6531, 66.9941]]}
+  # Kok Saray, Timur's citadel on the west side of the city, with its palace. The Russians held it as their fortress
+  # from 1868; its walls were pulled down in the 20th century.
+  - {name: Walls of the citadel of Kok Saray, from: 1371, to: 1925, width: 9, height: 12, surface: earth, towers: 40, tower: [9, 9, 2], around: [39.6540, 66.9638],
+     points: [[39.6570, 66.9600], [39.6572, 66.9668], [39.6527, 66.9675], [39.6510, 66.9640], [39.6522, 66.9600], [39.6570, 66.9600]]}
+
+aqueducts: []
+bridges: []
+bridge_years: {}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py). All
+# shares before 1900 are estimates, and so are the outlines but Afrasiab's.
+towns:
+  # Afrasiab: Marakanda of the Achaemenids and Alexander, the Sogdian city, and the inner city of the Samanids and
+  # Karakhanids. Its outline is OpenStreetMap's (osm). Emptied by the Mongols in 1220 and never lived in again.
+  - {name: Afrasiab, style: sogdian, osm: w110296439, levels: [[-699, 0], [-560, 0], [-540, 0.2], [-330, 0.3], [-328, 0.18], [-250, 0.22], [-100, 0.26], [300, 0.32], [500, 0.4], [650, 0.5], [712, 0.42], [800, 0.45], [950, 0.55], [1100, 0.5], [1212, 0.42], [1220, 0.04], [1230, 0]],
+     area: [[39.6749, 66.9783], [39.6770, 66.9821], [39.6774, 66.9843], [39.6770, 66.9883], [39.6749, 66.9932], [39.6719, 66.9990], [39.6695, 66.9968], [39.6647, 66.9914], [39.6616, 66.9879], [39.6640, 66.9821], [39.6674, 66.9803]]}
+  # The first town, around the citadel at the plateau's northern end, before walls ran around the whole plateau. Its
+  # size is a guess.
+  - {name: Early Marakanda, style: sogdian, levels: [[-699, 0.3], [-600, 0.4], [-545, 0.4], [-540, 0]],
+     area: [[39.6772, 66.9825], [39.6770, 66.9880], [39.6745, 66.9912], [39.6712, 66.9905], [39.6705, 66.9858], [39.6725, 66.9822], [39.6752, 66.9808]]}
+  # Kok Saray, Timur's citadel and palace, and the Russian fortress in it after 1868.
+  - {name: Kok Saray, style: palace, lot: 700, levels: [[1371, 0], [1380, 0.5], [1450, 0.55], [1500, 0.4], [1720, 0.15], [1790, 0.3], [1868, 0.3], [1870, 0.2], [1925, 0]],
+     area: [[39.6570, 66.9600], [39.6572, 66.9668], [39.6527, 66.9675], [39.6510, 66.9640], [39.6522, 66.9600]]}
+  # The city inside Timur's wall. Before the Mongols it was the southern part of the suburbs; after them the town grew
+  # back here, around the Registan and the bazaars. It stood nearly empty in the 1720s to 1760s. Old houses stand until
+  # one of today's takes their lot, so the levels go on to 1975.
+  - {name: Old city, style: old, levels: [[750, 0], [850, 0.2], [950, 0.45], [1100, 0.5], [1212, 0.4], [1220, 0.04], [1260, 0.08], [1333, 0.25], [1370, 0.35], [1404, 0.65], [1449, 0.7], [1500, 0.55], [1650, 0.6], [1720, 0.25], [1730, 0.08], [1770, 0.12], [1800, 0.35], [1868, 0.55], [1900, 0.65], [1975, 0.65]],
+     area: [[39.6595, 66.9650], [39.6615, 66.9675], [39.6628, 66.9731], [39.6632, 66.9790], [39.6622, 66.9840], [39.6600, 66.9880], [39.6570, 66.9915], [39.6531, 66.9941], [39.6480, 66.9945], [39.6438, 66.9913], [39.6410, 66.9851], [39.6402, 66.9777], [39.6418, 66.9709], [39.6456, 66.9663], [39.6501, 66.9639], [39.6527, 66.9630]]}
+  # The suburbs of the Samanids and Karakhanids outside Timur's later wall, with gardens between the houses, and the
+  # quarters that grew outside the gates from the 15th century on.
+  - {name: Suburbs, style: old, levels: [[750, 0], [850, 0.12], [950, 0.3], [1100, 0.35], [1212, 0.25], [1220, 0.02], [1380, 0], [1420, 0.12], [1500, 0.1], [1720, 0.02], [1800, 0.06], [1868, 0.15], [1900, 0.25], [1960, 0.35]],
+     area: [[39.6745, 66.9760], [39.6650, 66.9790], [39.6616, 66.9879], [39.6680, 66.9937], [39.6705, 67.0010], [39.6600, 67.0030], [39.6480, 67.0000], [39.6370, 66.9890], [39.6355, 66.9720], [39.6440, 66.9570], [39.6560, 66.9545], [39.6680, 66.9610], [39.6750, 66.9690]]}
+  # The Russian town, laid out from 1871 west of the citadel on avenues that run out from it: houses of brick under iron
+  # roofs in gardens, with the offices of the governor, barracks, churches and schools.
+  - {name: Russian town, style: russian, levels: [[1869, 0], [1875, 0.15], [1888, 0.3], [1900, 0.4], [1917, 0.5], [1940, 0.5]],
+     area: [[39.6592, 66.9625], [39.6630, 66.9520], [39.6640, 66.9400], [39.6600, 66.9310], [39.6490, 66.9290], [39.6405, 66.9360], [39.6385, 66.9480], [39.6425, 66.9590], [39.6505, 66.9630]]}
+  # The quarter by the station from 1888, with the railway's houses and stores.
+  - {name: Station quarter, style: russian, levels: [[1888, 0], [1895, 0.2], [1917, 0.35], [1940, 0.4]],
+     area: [[39.6905, 66.9210], [39.6900, 66.9370], [39.6800, 66.9390], [39.6790, 66.9220]]}
+
+# Villages of the oasis, at OpenStreetMap's places, with the share of their lots built on in each year. Most are older
+# than any record. Their sizes and all shares are guesses. The city reached many of them in the 20th century.
+villages:
+  - {name: Dahbed, at: [39.7649, 66.9171], radius: 420, levels: &old [[-500, 0.04], [0, 0.12], [700, 0.22], [1000, 0.28], [1220, 0.08], [1300, 0.12], [1400, 0.28], [1720, 0.1], [1800, 0.22], [1900, 0.32], [1960, 0.45]]}
+  - {name: Charkhin, at: [39.6970, 66.8345], radius: 400, levels: *old}
+  - {name: Chordara, at: [39.6873, 66.8865], radius: 380, levels: *old}
+  - {name: Nayman, at: [39.6829, 66.8547], radius: 320, levels: *old}
+  - {name: Namazgah, at: [39.6801, 66.8673], radius: 280, levels: *old}
+  - {name: Jomboy, at: [39.6972, 67.0946], radius: 400, levels: *old}
+  - {name: Toyloq, at: [39.6046, 67.0859], radius: 380, levels: *old}
+  - {name: Gulobod, at: [39.5829, 66.9662], radius: 360, levels: *old}
+  - {name: Ukrach, at: [39.5877, 67.0491], radius: 330, levels: *old}
+  - {name: Khonchorbog, at: [39.6195, 67.0442], radius: 300, levels: *old}
+  - {name: Tut, at: [39.7646, 66.9900], radius: 300, levels: *old}
+  - {name: Galaba, at: [39.7290, 66.9108], radius: 280, levels: *old}
+  - {name: Navbagar, at: [39.7196, 66.8749], radius: 260, levels: *old}
+  - {name: Bakhshitepa, at: [39.6458, 67.0900], radius: 260, levels: *old}
+  - {name: Oqmachit, at: [39.6217, 66.9945], radius: 280, levels: *old}
+  - {name: Farkhod, at: [39.6977, 67.0657], radius: 260, levels: *old}
+  - {name: Galakapa, at: [39.6797, 67.1147], radius: 260, levels: *old}
+  - {name: Guliston, at: [39.5933, 66.9095], radius: 280, levels: *old}
+  - {name: Mehrobod, at: [39.5631, 66.8638], radius: 300, levels: *old}
+  - {name: Panjob, at: [39.6405, 66.9316], radius: 300, levels: [[1400, 0], [1500, 0.12], [1720, 0.05], [1800, 0.15], [1900, 0.3], [1940, 0.4]]}
+  - {name: Nazar, at: [39.7153, 67.1154], radius: 250, levels: *old}
+  - {name: Kattakishlak, at: [39.7186, 67.0835], radius: 280, levels: *old}
+  - {name: Kunduzak, at: [39.6563, 67.0878], radius: 230, levels: *old}
+  - {name: Urmanzar, at: [39.6741, 67.0897], radius: 220, levels: *old}
+  - {name: Saykhun, at: [39.6393, 67.0024], radius: 220, levels: *old}
+  - {name: Parrandachi, at: [39.5779, 66.9195], radius: 240, levels: *old}
+  - {name: Qorasuv, at: [39.7185, 66.9317], radius: 240, levels: *old}
+  - {name: Farmanabad, at: [39.7477, 66.9151], radius: 230, levels: *old}
+  - {name: Qirk, at: [39.7673, 67.0803], radius: 230, levels: *old}
+  - {name: Taldirazzoq, at: [39.7604, 67.0605], radius: 220, levels: *old}
+  - {name: Oqbosh, at: [39.7560, 67.0707], radius: 230, levels: *old}
+  - {name: Charjuy, at: [39.7432, 66.9296], radius: 200, levels: *old}
+  - {name: Turkman, at: [39.6616, 66.8912], radius: 320, levels: *old}
+  - {name: Ipakchi, at: [39.7225, 66.8492], radius: 250, levels: *old}
+  - {name: Pichakchi, at: [39.7456, 66.8441], radius: 220, levels: *old}
+  - {name: Tukal, at: [39.5559, 67.1100], radius: 280, levels: *old}
+  - {name: Shakhkash, at: [39.5668, 67.1224], radius: 220, levels: *old}
+  - {name: Zafarabad, at: [39.5474, 66.9288], radius: 220, levels: *old}
+
+# The ground with houses by each year, for today's buildings. The first is the old city and the Russian town of about
+# 1900. Outside them satellites say when the ground was built on. The outlines of 1935 and 1960 are drawn by hand from
+# the growth of the city that historians describe, and are approximate.
+later:
+  - year: 1900
+    areas:
+      - [[39.6595, 66.9650], [39.6615, 66.9675], [39.6628, 66.9731], [39.6632, 66.9790], [39.6622, 66.9840], [39.6600, 66.9880], [39.6570, 66.9915], [39.6531, 66.9941], [39.6480, 66.9945], [39.6438, 66.9913], [39.6410, 66.9851], [39.6402, 66.9777], [39.6418, 66.9709], [39.6456, 66.9663], [39.6501, 66.9639], [39.6527, 66.9630]]
+      - [[39.6592, 66.9625], [39.6625, 66.9530], [39.6630, 66.9420], [39.6590, 66.9350], [39.6490, 66.9340], [39.6415, 66.9390], [39.6395, 66.9480], [39.6430, 66.9590], [39.6505, 66.9630]]
+  - year: 1935
+    areas:
+      - [[39.6700, 66.9600], [39.6680, 66.9350], [39.6660, 66.9250], [39.6560, 66.9200], [39.6420, 66.9250], [39.6340, 66.9420], [39.6340, 66.9650], [39.6360, 66.9900], [39.6450, 67.0030], [39.6600, 67.0040], [39.6650, 66.9950], [39.6640, 66.9750]]
+      - [[39.6930, 66.9180], [39.6920, 66.9400], [39.6780, 66.9420], [39.6760, 66.9200]]
+  - year: 1960
+    areas:
+      - [[39.6780, 66.9600], [39.6800, 66.9250], [39.6700, 66.9050], [39.6520, 66.9050], [39.6330, 66.9150], [39.6250, 66.9400], [39.6250, 66.9800], [39.6330, 67.0050], [39.6500, 67.0150], [39.6640, 67.0100], [39.6620, 66.9950], [39.6660, 66.9760]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The Registan, the sandy place, the city's main square from Timur's time.
+  - {name: Registan, from: 1400, to: now, area: [[39.65512, 66.97518], [39.65530, 66.97615], [39.65452, 66.97633], [39.65434, 66.97536]]}
+  # The open ground around Kok Saray, kept free after the Russians took the citadel, a park and square today.
+  - {name: Esplanade of the citadel, paved: false, from: 1870, to: now, area: [[39.6572, 66.9595], [39.6575, 66.9672], [39.6528, 66.9680], [39.6510, 66.9640], [39.6522, 66.9595]]}
+  # The square before the Siab bazaar and Bibi-Khanym.
+  - {name: Bazaar square, paved: false, from: 1400, to: now, area: [[39.6620, 66.9790], [39.6620, 66.9812], [39.6612, 66.9812], [39.6612, 66.9790]]}
+  # Ulugh Beg's observatory on its hill: nothing else stood there.
+  - {name: Observatory hill, paved: false, from: 1420, to: now, area: [[39.6760, 67.0040], [39.6760, 67.0070], [39.6742, 67.0070], [39.6742, 67.0040]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # Timur's gardens around the city, each behind a wall with a palace or pavilion in its middle, and Ulugh Beg's. Where
+  # each lay is known only roughly, and their outlines and years here are guesses. They fell to ruin in the 16th century.
+  - {name: Bagh-i Dilkusha, spread: 150, from: 1397, to: 1560, area: [[39.6600, 67.0130], [39.6600, 67.0200], [39.6545, 67.0200], [39.6545, 67.0130]]}
+  - {name: Bagh-i Shamal, spread: 150, from: 1397, to: 1560, area: [[39.6895, 66.9600], [39.6895, 66.9670], [39.6845, 66.9670], [39.6845, 66.9600]]}
+  - {name: Bagh-i Chinar, spread: 150, from: 1397, to: 1560, area: [[39.6320, 66.9580], [39.6320, 66.9650], [39.6270, 66.9650], [39.6270, 66.9580]]}
+  - {name: Bagh-i Bihisht, spread: 150, from: 1378, to: 1560, area: [[39.6340, 66.9950], [39.6340, 67.0020], [39.6290, 67.0020], [39.6290, 66.9950]]}
+  - {name: Bagh-i Naw, spread: 150, from: 1404, to: 1560, area: [[39.6250, 66.9760], [39.6250, 66.9830], [39.6195, 66.9830], [39.6195, 66.9760]]}
+  - {name: Bagh-i Maydan, spread: 150, from: 1405, to: 1560, area: [[39.6805, 67.0035], [39.6805, 67.0110], [39.6765, 67.0110], [39.6765, 67.0035]]}
+  # The governor's garden and the town garden of the Russian town, today's central park.
+  - {name: Town garden, spread: 120, from: 1872, to: now, area: [[39.6522, 66.9555], [39.6515, 66.9600], [39.6488, 66.9598], [39.6492, 66.9552]]}
+
+# Streets that are gone. Houses keep off them.
+streets:
+  # A street of shops from the Registan towards Bibi-Khanym, under Timur. Today's Tashkent Street keeps its line. Its
+  # years and width are estimates.
+  - {name: Timur's bazaar street, from: 1404, to: 1700, width: 12, surface: earth, points: [[39.65530, 66.97620], [39.65600, 66.97720], [39.65720, 66.97800], [39.65850, 66.97880], [39.65970, 66.97960], [39.66120, 66.98030]]}
+  # The avenues of the Russian town, with rows of poplars and planes along their ditches.
+  - {name: Abramov Boulevard, from: 1872, to: now, width: 46, surface: earth, trees: [-17, -9, 9, 17], points: [[39.65060, 66.96480], [39.64700, 66.96180], [39.64300, 66.95850], [39.63930, 66.95560]]}
+
+# Names on the map.
+quarters:
+  - {name: Zarafshan, at: [39.7380, 66.9000], kind: water, from: -699, to: now}
+  - {name: Siab, at: [39.6800, 66.9700], kind: water, from: -699, to: now}
+  - {name: Dargom, at: [39.6000, 66.9500], kind: water, from: -699, to: now}
+  - {name: Chupan-ata, at: [39.6870, 67.0300], kind: hill, from: -699, to: now}
+  - {name: Marakanda, at: [39.6700, 66.9880], kind: quarter, from: -699, to: 712}
+  - {name: Samarkand, at: [39.6700, 66.9880], kind: quarter, from: 712, to: 1220}
+  - {name: Afrasiab, at: [39.6700, 66.9880], kind: quarter, from: 1220, to: now}
+  - {name: Old city, at: [39.6500, 66.9820], kind: quarter, from: 1370, to: now}
+  - {name: Registan, at: [39.6548, 66.9757], kind: quarter, from: 1400, to: now}
+  - {name: Kok Saray, at: [39.6545, 66.9637], kind: quarter, from: 1371, to: now}
+  - {name: Shah-i-Zinda, at: [39.6630, 66.9880], kind: quarter, from: 1350, to: now}
+  - {name: Jewish quarter, at: [39.6575, 66.9853], kind: quarter, from: 1850, to: now}
+  - {name: New town, at: [39.6510, 66.9450], kind: quarter, from: 1871, to: now}
+  - {name: Station, at: [39.6850, 66.9290], kind: quarter, from: 1888, to: now}
+  - {name: Bagishamal, at: [39.6880, 66.9600], kind: quarter, from: 1397, to: now}
+  - {name: Konigil, at: [39.6600, 67.0500], kind: quarter, from: 1404, to: now}
+  - {name: Sogdiana, at: [39.6560, 66.9150], kind: quarter, from: 1975, to: now}
+  - {name: Dahbed, at: [39.7649, 66.9171], kind: quarter, from: -500, to: now}
+  - {name: Kafir-kala, at: [39.5720, 67.0215], kind: quarter, from: 500, to: now}
+  - {name: Gulobod, at: [39.5829, 66.9662], kind: quarter, from: 1500, to: now}
+  - {name: Panjob, at: [39.6405, 66.9316], kind: quarter, from: 1600, to: now}

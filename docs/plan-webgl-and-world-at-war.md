@@ -462,6 +462,14 @@ One of the great capitals, at the foot of Mount Qasioun, where the Barada leaves
 - **Speed** on a Linux machine with a desktop graphics card while the map turns over the old city: 60 frames a second, 2.3 to 2.6 ms a frame at a phone's size with 5.8 to 5.9 million triangles, and 3.1 ms on a large sharp screen with 7.0 to 7.2 million. Most of them are the trees of the orchards. It has not been measured on an M1 or a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of Samarkand (2026-12-17)
+
+One of the great capitals, on the Zarafshan's oasis. It runs from 699 BCE to today in 30 stages, from Marakanda on the plateau of Afrasiab through Alexander, the Sogdian kings, the Arab conquest, the Samanids and the Karakhanids, the Mongols in 1220, Timur's capital with Bibi-Khanym, Gur-e Amir and Shah-i-Zinda, Ulugh Beg's Registan and observatory, the Shaybanids, the empty years of the 1720s, the emirs of Bukhara, the Russian town and the railway, the Soviet city and Silk Road Samarkand.
+
+- **What is known:** 76 landmarks are placed from OpenStreetMap and sized by published figures where they exist, and the lesser mosques have the place and size they have today. Afrasiab is OpenStreetMap's outline of the site. Today's house outlines are those of Overture Maps, about half of them drawn by Microsoft's programs, and the streets, the Zarafshan, the Siab, the Dargom and the canals are OpenStreetMap's.
+- **What is estimated:** the walls of Afrasiab follow the plateau's edge, and after 1220 they are bare ramparts of loess. The suburbs below it, the line of Timur's wall, the citadel with Kok Saray, the Russian town and Timur's gardens are drawn by hand from descriptions and today's streets, and the gardens' places are known only roughly. Every house from before our time is made up, as many in each quarter and century as it is thought to have had, with gardens on more of the lots away from the bazaars. The villages of the oasis stand where places of the same name are today, with guessed sizes. Nobody mapped the orchards, so they are laid out by chance on plots inside the watered land, larger and further apart than real ones. The canals are today's at all dates. Many lesser mosques, madrasas and shrines have estimated years, and the places of the small tombs along Shah-i-Zinda's lane can be one building off. The ground is today's.
+- **Size and time:** SIZE on disk for all dates. Deriving takes about 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

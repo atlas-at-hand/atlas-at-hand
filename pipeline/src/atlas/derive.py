@@ -25,6 +25,7 @@ from atlas.derivations import (
     moscow,
     paris,
     rome,
+    samarkand,
     sea_ice,
     vienna,
     tokyo,
@@ -61,4 +62,5 @@ DERIVATIONS = {
     "isfahan": isfahan.STEPS,
     "cusco": cusco.STEPS,
     "damascus": damascus.STEPS,
+    "samarkand": samarkand.STEPS,
 }

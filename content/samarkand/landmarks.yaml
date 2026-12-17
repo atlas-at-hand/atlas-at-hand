@@ -1,0 +1,357 @@
+# The landmarks of Samarkand, with the recipe each one is drawn from (web/src/city/landmarks.ts, isfahan.ts and
+# samarkand.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what
+# stands come from OpenStreetMap. A mosque's front looks away from Mecca, which lies to the west-southwest, so its
+# prayer hall and dome are at the back. The Timurid domes are melon-shaped, with ribs.
+# Afrasiab has been dug in many places, but the plans of its citadel, its mosque and its palaces above their
+# foundations are estimates. So are the sizes of most buildings that are gone, and the places of the small
+# mausoleums along the lane of Shah-i-Zinda, which can be one building off.
+# New here: the observatory of Ulugh Beg (observatory) and the ribs of iwan domes.
+
+# Afrasiab: Marakanda, Sogdian Samarkand and the city of the Samanids and Karakhanids
+- {id: afrasiab-citadel, name: Citadel of Afrasiab, earlier: [Citadel of Marakanda, 712], at: [39.67587, 66.98496], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 12, cones: true, towers: [[39.67640, 66.98420, 10, 16], [39.67640, 66.98497, 9, 15], [39.67640, 66.98575, 10, 16], [39.67535, 66.98575, 10, 16], [39.67535, 66.98497, 9, 15], [39.67535, 66.98420, 10, 16]]},
+   phases: [[-540, 1220, whole]], built: "estimated 6th century BCE, rebuilt many times",
+   text: "The citadel stood on the highest, northern part of the plateau, above the Siab. In 1220 about 2,000 men held it for a month against the Mongols, and it was never rebuilt. Its towers and walls here are an estimate.", wiki: "Afrasiyab_(Samarkand)"}
+- {id: karakhanid-palace, name: Palace of the Karakhanids, at: [39.67600, 66.98470], turn: 175, rank: 3, evidence: excavated,
+   shape: {kind: iwan, width: 46, depth: 52, height: 8, court: [22, 22], iwans: 4, iwan: 11, colour: mud},
+   phases: [[1180, 1220, whole]], built: "late 12th century, for Ibrahim ibn Husayn",
+   text: "The palace of the Karakhanid khan Ibrahim ibn Husayn in the citadel. Its paintings show a Turkic warrior with a bow, horses, dogs, birds and women. It was destroyed in the rising of 1212 and rebuilt. Its plan above the ground is an estimate.", wiki: "Afrasiyab_(Samarkand)"}
+- {id: afrasiab-mosque, name: Great Mosque of Samarkand, at: [39.67410, 66.98600], turn: 60, rank: 2, evidence: excavated,
+   shape: {kind: iwan, width: 80, depth: 120, height: 8, court: [50, 70], iwans: 0, colour: mud, vaults: 6},
+   phases: [[750, 950, whole, {kind: iwan, width: 60, depth: 60, height: 7, court: [34, 30], iwans: 0, colour: mud, vaults: 6}],
+            [950, 1050, whole, {kind: iwan, width: 78, depth: 78, height: 7, court: [46, 40], iwans: 0, colour: mud, vaults: 6}],
+            [1050, 1220, whole]],
+   built: "8th century, enlarged under the Samanids and the Karakhanids",
+   text: "The Friday mosque of the city, south of the citadel, where the Sogdians are thought to have had their temple. Under the Samanids in the 10th century it was 78 metres square, and under the Karakhanids it grew to 120 by 80 metres. The Mongols destroyed it.", wiki: "Afrasiyab_(Samarkand)"}
+- {id: varkhuman-hall, name: Hall of the Ambassadors' paintings, at: [39.67000, 66.99050], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: iwan, width: 22, depth: 22, height: 7, colour: mud},
+   phases: [[650, 712, whole], [712, 1000, ruin]], built: "paintings probably of 648 to 651",
+   text: "A room in a house whose walls were painted in the time of the Sogdian king Varkhuman with China, India, a royal procession, and Turkic guards and envoys. It was found in 1965 when a road was cut across the plateau, and the paintings are in the museum beside it. The house around the room is an estimate.", wiki: Afrasiab_murals}
+- {id: kesh-gate, name: Kesh Gate, at: [39.66480, 66.98680], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 24, depth: 14, height: 11, tower: 8},
+   phases: [[-300, 1220, whole]], built: "estimated",
+   text: "One of the four gates of the walled city on Afrasiab, on the south, where the road to Kesh, today's Shahrisabz, went out. Its place and form are estimates.", wiki: "Afrasiyab_(Samarkand)"}
+- {id: afrasiab-museum, name: Afrasiab Museum, osm: r2554586, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 30, height: 10, style: concrete},
+   phases: [[1970, now, whole]], built: "1970, by the architect Bagdasar Arzumanyan",
+   text: "The museum of the city's history on the plateau. It holds the paintings of the Hall of the Ambassadors.", wiki: Afrasiab_Museum_of_Samarkand}
+- {id: khoja-doniyor, name: Mausoleum of Khoja Doniyor, osm: w302989825, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 7, depth: 24, height: 5, colour: plaster, domes: [{at: [0, -9], diameter: 5, top: 8, glaze: cream}, {at: [0, -4.5], diameter: 5, top: 8, glaze: cream}, {at: [0, 0], diameter: 5, top: 8, glaze: cream}, {at: [0, 4.5], diameter: 5, top: 8, glaze: cream}, {at: [0, 9], diameter: 5, top: 8, glaze: cream}]},
+   phases: [[1900, now, whole]], built: "early 20th century",
+   text: "A tomb about 15 metres long under five domes, beside the Siab east of Afrasiab. Muslims, Christians and Jews honour it as the grave of the prophet Daniel.", wiki: Khoja_Doniyor_Mausoleum}
+
+# The suburbs below Afrasiab, the Siab bazaar and Bibi-Khanym
+- {id: hazrat-khizr, name: Hazrat Khizr Mosque, osm: w614044909, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: talar, width: 24, depth: 17, height: 8, porch: [6, 7], colour: brick, lantern: 7},
+   phases: [[1854, 1919, whole, {kind: talar, width: 24, depth: 17, height: 8, porch: [6, 7], colour: brick}], [1919, now, whole]], built: "1854, with a portal, a minaret and a dome finished in 1919",
+   text: "A mosque at the old southern gate of Afrasiab, with a porch of carved wooden columns. A mosque is said to have stood here since the Arab conquest, and it was destroyed in 1220.", wiki: Hazrat_Khizr_Mosque}
+- {id: karimov-tomb, name: Mausoleum of Islam Karimov, osm: r19075595, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 9, depth: 9, height: 8, colour: plaster, dome: {diameter: 6, top: 14, glaze: turquoise}},
+   phases: [[2018, now, whole]], built: "opened on 30 January 2018",
+   text: "The tomb of Islam Karimov, Uzbekistan's first president, who was buried beside the Hazrat Khizr Mosque in 2016.", wiki: Hazrat_Khizr_Mosque}
+- {id: bibi-khanym, name: Bibi-Khanym Mosque, osm: r17797143, turn: 83, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 103, depth: 137, height: 14, court: [64, 78], iwans: 4, iwan: 30, colour: tiled, vaults: 6, portal: [19, 35],
+     dome: {diameter: 18, top: 40, glaze: turquoise}, domes: [{at: [-42, 4], diameter: 11, top: 26, glaze: turquoise}, {at: [42, 4], diameter: 11, top: 26, glaze: turquoise}],
+     minarets: [{at: [-9, 72], height: 50, glaze: turquoise}, {at: [9, 72], height: 50, glaze: turquoise}, {at: [-51, -68], height: 40}, {at: [51, -68], height: 40}, {at: [-51, 68], height: 40}, {at: [51, 68], height: 40}]},
+   phases: [[1404, 1897, whole], [1897, 2000, whole, {kind: iwan, width: 103, depth: 137, height: 9, court: [64, 78], iwans: 2, iwan: 26, colour: brick, portal: [19, 30],
+       dome: {diameter: 18, top: 34, glaze: brick}, domes: [{at: [-42, 4], diameter: 11, top: 24, glaze: turquoise}, {at: [42, 4], diameter: 11, top: 24, glaze: turquoise}],
+       minarets: [{at: [-9, 72], height: 30, glaze: brick}, {at: [-51, -68], height: 20, glaze: brick}]}], [2000, now, whole]],
+   built: "1399 to 1404, for Timur",
+   text: "Timur's Friday mosque, begun after his campaign in India, 167 by 109 metres. A portal 35 metres high leads into the court, and the dome of the prayer hall at the back rises to 40 metres. Bricks began to fall from it within a few years. The earthquake of 1897 brought down the inner arch of the portal, and the rebuilding began in 1974.", wiki: Bibi-Khanym_Mosque}
+- {id: bibi-khanym-tomb, name: Bibi-Khanym Mausoleum, osm: w628619237, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 15, depth: 15, height: 12, colour: brick, dome: {diameter: 11, top: 26, glaze: turquoise, ribs: 16}},
+   phases: [[1400, 1900, whole], [1900, 2000, ruin], [2000, now, whole]], built: "estimated about 1400",
+   text: "The tomb of Saray Mulk Khanum, Timur's wife, across the street from the mosque named after her. When it fell into ruin and when it was rebuilt are estimates.", wiki: Bibi-Khanym_Mosque}
+- {id: siab-bazaar, name: Siab Bazaar, osm: w235763894, turn: 13, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 40, depth: 160, height: 9, spans: 3},
+   phases: [[1975, now, whole]], built: "the market is old, its halls are of the late 20th century",
+   text: "The main market of Samarkand, more than 7 hectares with seven covered halls, beside Bibi-Khanym. It is named after the Siab.", wiki: Siyob_Bazaar}
+- {id: bazaar-lane, name: Timur's bazaar street, at: [39.65810, 66.97860], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: bazaar, width: 10, height: 8, path: [[39.65600, 66.97720], [39.65720, 66.97800], [39.65850, 66.97880], [39.65970, 66.97960]]},
+   phases: [[1404, 1700, whole]], built: "1404, for Timur",
+   text: "A covered street of shops from the Registan towards Timur's mosque. Its line follows today's street, and its years and form are estimates.", wiki: Samarkand}
+- {id: chorsu, name: Chorsu, osm: w183108084, turn: 13, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 28, depth: 28, height: 8, colour: brick, portal: [10, 12], dome: {diameter: 14, top: 19, glaze: brick}},
+   phases: [[1785, now, whole]], built: "1785, under Shahmurad",
+   text: "A domed market hall with four entrances behind the Sher-Dor Madrasa, where clothing, caps, cloth, books and medicines were sold. A market had stood here since the 15th century. It is an art gallery today.", wiki: "Chorsu_(Samarkand)"}
+
+# The Registan
+- {id: ulugh-beg-madrasa, name: Ulugh Beg Madrasa, osm: r2437665, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 56, depth: 81, height: 14, court: [30, 40], iwans: 4, iwan: 20, colour: tiled, portal: [16, 35],
+     domes: [{at: [-18, 28], diameter: 10, top: 24, glaze: turquoise, ribs: 12}, {at: [18, 28], diameter: 10, top: 24, glaze: turquoise, ribs: 12}, {at: [-18, -28], diameter: 10, top: 24, glaze: turquoise, ribs: 12}, {at: [18, -28], diameter: 10, top: 24, glaze: turquoise, ribs: 12}],
+     minarets: [{at: [-27, 39], height: 33}, {at: [27, 39], height: 33}, {at: [-27, -39], height: 33}, {at: [27, -39], height: 33}]},
+   phases: [[1420, now, whole]],
+   built: "1417 to 1420, for Ulugh Beg",
+   text: "The oldest of the three schools on the Registan, 81 by 56 metres, with a minaret 33 metres high at each corner. Fifty cells for students in two storeys stand around the court, and a domed hall for teaching in each corner. It was part of Ulugh Beg's square with mosques, caravanserais, a bazaar and a hostel for dervishes.", wiki: Ulugh_Beg_Madrasa}
+- {id: ulugh-beg-khanqah, name: Khanqah of Ulugh Beg, at: [39.65492, 66.97649], turn: 259, rank: 3, evidence: inferred,
+   shape: {kind: iwan, width: 50, depth: 60, height: 12, colour: tiled, portal: [14, 26], dome: {diameter: 16, top: 34, glaze: turquoise}},
+   phases: [[1424, 1619, whole]], built: "1420s, for Ulugh Beg",
+   text: "A hostel for dervishes under a great dome, opposite Ulugh Beg's school. It fell into ruin and the Sher-Dor Madrasa was built in its place. Its plan is an estimate.", wiki: Registan}
+- {id: registan-caravanserai, name: Caravanserai on the Registan, at: [39.65554, 66.97551], turn: 169, rank: 4, evidence: inferred,
+   shape: {kind: iwan, width: 70, depth: 66, height: 8, court: [44, 40], iwans: 2, iwan: 12, colour: brick, portal: [10, 14]},
+   phases: [[1420, 1646, whole]], built: "1420s",
+   text: "Ulugh Beg's square had caravanserais, inns for merchants. One is thought to have stood where the Tilya-Kori Madrasa is. Its place and plan are estimates.", wiki: Registan}
+- {id: sher-dor, name: Sher-Dor Madrasa, osm: r2437666, turn: 259, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 56, depth: 70, height: 14, court: [30, 30], iwans: 4, iwan: 20, colour: tiled, portal: [16, 35],
+     domes: [{at: [-22, 30], diameter: 11, top: 31, glaze: turquoise, ribs: 24}, {at: [22, 30], diameter: 11, top: 31, glaze: turquoise, ribs: 24}],
+     minarets: [{at: [-27, 34], height: 31}, {at: [27, 34], height: 31}]},
+   phases: [[1636, now, whole]], built: "1619 to 1636, for Yalangtush Bahadur",
+   text: "The school that mirrors Ulugh Beg's across the square, on the site of his hostel for dervishes, built by the governor Yalangtush Bahadur. Its portal shows big cats chasing deer, with the sun rising behind them. Two ribbed domes stand on high drums beside it.", wiki: Sherdar_Madrasa}
+- {id: tilya-kori, name: Tilya-Kori Madrasa, osm: r2437664, turn: 169, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 75, depth: 70, height: 12, court: [44, 40], iwans: 2, iwan: 18, colour: tiled, portal: [16, 30],
+     domes: [{at: [24, 0], diameter: 15, top: 32, glaze: turquoise}], minarets: [{at: [-36, 33], height: 18}, {at: [36, 33], height: 18}]},
+   phases: [[1660, now, whole]],
+   built: "1646 to 1660, for Yalangtush Bahadur",
+   text: "A school and the main mosque of the city on the north side of the Registan, named 'gilded' after the gold of the mosque's hall in its west wing.", wiki: Tilakari_Madrasa}
+- {id: dusmatbay, name: Dusmatbay Madrasa, osm: w615451846, turn: 79, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 30, depth: 24, height: 7, court: [14, 10], iwans: 0, colour: brick, portal: [7, 10]},
+   phases: [[1880, now, whole]], built: "estimated late 19th century",
+   text: "A small school south of the Registan. Its year is an estimate.", wiki: Registan}
+
+# Timur's tombs and the Rukhobod
+- {id: gur-e-amir, name: Gur-e Amir, osm: r17849587, turn: 343, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 30, depth: 30, height: 15, colour: tiled, portal: [12, 22], dome: {diameter: 15, top: 36, glaze: turquoise, ribs: 32, at: [0, -2]},
+     minarets: [{at: [-15, -15], height: 25}, {at: [15, -15], height: 25}]},
+   phases: [[1404, now, whole]], built: "1403 to 1404, for Timur",
+   text: "The tomb was begun in 1403 for Timur's grandson and heir Muhammad Sultan, and Timur was buried here himself after he died in 1405 on his campaign to China. Ulugh Beg finished it as the family's tomb, and he lies here too. Its fluted dome of blue tiles is 15 metres across.", wiki: Gur-e-Amir}
+- {id: muhammad-sultan-madrasa, name: Madrasa of Muhammad Sultan, at: [39.64892, 66.96935], turn: 343, rank: 3, evidence: excavated,
+   shape: {kind: iwan, width: 50, depth: 34, height: 10, court: [24, 18], iwans: 2, iwan: 15, colour: tiled},
+   phases: [[1401, 1750, whole], [1750, now, ruin]], built: "end of the 14th century, for Muhammad Sultan",
+   text: "A school and a hostel for dervishes around a court before the tomb. Only their foundations, the portal and part of one minaret are left. When they fell is not known.", wiki: Gur-e-Amir}
+- {id: ak-saray, name: Ak-Saray Mausoleum, osm: w615780496, turn: 73, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 16, depth: 20, height: 10, colour: brick, portal: [7, 13]},
+   phases: [[1470, now, whole]], built: "15th century",
+   text: "A Timurid tomb of the 15th century behind Gur-e Amir, restored in recent years. Its year here is an estimate.", wiki: Gur-e-Amir}
+- {id: rukhobod, name: Rukhobod Mausoleum, osm: w417531739, turn: 73, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 14, depth: 14, height: 9, colour: brick, portal: [7, 12], dome: {diameter: 10, top: 20, glaze: brick}},
+   phases: [[1380, now, whole]], built: "14th century",
+   text: "A plain tomb of brick of the 14th century near Gur-e Amir, said to hold a hair of the Prophet. Its year here is an estimate.", wiki: Gur-e-Amir}
+- {id: kok-saray, name: Kok Saray, at: [39.65400, 66.96380], turn: 79, rank: 2, evidence: inferred,
+   shape: {kind: iwan, width: 70, depth: 80, height: 18, court: [36, 36], iwans: 4, iwan: 26, colour: tiled, portal: [14, 30], dome: {diameter: 14, top: 34, glaze: blue}},
+   phases: [[1371, 1760, whole], [1760, 1868, ruin]], built: "1370s, for Timur",
+   text: "Timur's palace, the Blue Palace, in the citadel that he built on the west of his city from 1371. It was used for ceremonies, while the court lived in the gardens around the town. Its place in the citadel and its plan are estimates, and so is when it fell.", wiki: Samarkand}
+- {id: russian-fort, name: Russian fortress, at: [39.65400, 66.96380], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 7, light: true, towers: [[39.65560, 66.96180, 12, 9], [39.65560, 66.96580, 12, 9], [39.65240, 66.96580, 12, 9], [39.65240, 66.96180, 12, 9]]},
+   phases: [[1868, 1925, whole]], built: "1868, on the old citadel",
+   text: "In May 1868 the Russian army took Samarkand and made the citadel its fortress. In June a small garrison held it for a week against the townspeople and the emir's men until help came. Its walls here are an estimate.", wiki: "Siege_of_Samarkand_(1868)"}
+
+# The observatory and the shrines outside the walls
+- {id: observatory, name: Ulugh Beg Observatory, osm: w167457601, turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: observatory, diameter: 46, height: 31, arc: 80},
+   phases: [[1428, 1449, whole], [1449, 1908, floor], [1908, now, ruin]],
+   built: "begun in the early 1420s, finished about 1428, for Ulugh Beg",
+   text: "A round building of three storeys, 46 metres across and 30 to 33 metres high, on a hill. A meridian arc of about 40 metres in radius ran through it from south to north, part of it in a trench, to measure the heights of the sun and the stars. It was destroyed after Ulugh Beg was murdered in 1449. In 1908 the archaeologist Vasily Vyatkin found the part of the arc below the ground.", wiki: Ulugh_Beg_Observatory}
+- {id: chupan-ata, name: Chupan-Ata Mausoleum, osm: w414071054, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 14, depth: 14, height: 9, colour: brick, portal: [7, 12], dome: {diameter: 10, top: 19, glaze: turquoise}},
+   phases: [[1430, now, whole]], built: "estimated 15th century",
+   text: "A small domed building on the hills of Chupan-Ata above the Zarafshan valley. Below them the Russians defeated the emir's army on 1 May 1868. Its year is an estimate.", wiki: Battle_of_Chupan-Ata}
+- {id: ishratkhana, name: Ishratkhana Mausoleum, osm: w189129099, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 22, depth: 30, height: 14, colour: tiled, portal: [12, 22], dome: {diameter: 14, top: 33, glaze: turquoise, ribs: 24}},
+   phases: [[1463, 1903, whole], [1903, now, whole, {kind: iwan, width: 22, depth: 30, height: 12, colour: brick, portal: [12, 18]}]],
+   built: "finished in 1463, under Abu Sa'id",
+   text: "A tomb that Habiba Sultan built for her daughter, where 23 women and children of the Timurid family were buried. The earthquake of 1903 brought down its dome and drum, and it stands as a ruin.", wiki: Ishratkhana_Mausoleum}
+- {id: abdi-darun, name: Khoja Abdi Darun, osm: w177478676, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 22, depth: 16, height: 8, colour: brick, portal: [8, 12], dome: {diameter: 9, top: 17, glaze: brick}},
+   phases: [[1430, now, whole]], built: "hall of the 15th century, mosque and rooms of the 19th",
+   text: "The shrine of a jurist who died about 861 and was buried in a garden near the city's outer wall. A hall of the 15th century stands among a court and a mosque of the 19th century.", wiki: Abdidarun_Complex}
+- {id: abdi-berun, name: Khoja Abdi Berun, osm: w615440421, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 30, depth: 30, height: 9, colour: brick, portal: [10, 14], dome: {diameter: 10, top: 18, glaze: brick}},
+   phases: [[1633, now, whole]], built: "1633, by Nadir Divan-Begi",
+   text: "A shrine south of the city's wall, built up by the vizier Nadir Divan-Begi around an older grave.", wiki: Abdiberun_Ensemble}
+- {id: khoja-ahrar, name: Khoja Ahrar Complex, osm: w499422030, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 70, depth: 60, height: 10, court: [40, 30], iwans: 2, iwan: 18, colour: tiled, portal: [14, 22]},
+   phases: [[1636, now, whole]], built: "1630 to 1636, by Nadir Divan-Begi",
+   text: "A mosque and a school beside the grave of the 15th-century Sufi Khoja Ahrar, south of the city. The school copies the Sher-Dor, except for its domes.", wiki: Khoja_Ahrar_Complex}
+- {id: maturidi, name: Mausoleum of Imam al-Maturidi, osm: w189129100, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 14, depth: 14, height: 9, colour: tiled, portal: [7, 13], dome: {diameter: 10, top: 20, glaze: turquoise}},
+   phases: [[2000, now, whole]], built: "estimated about 2000",
+   text: "A new tomb over the grave of the 10th-century theologian Abu Mansur al-Maturidi, in the old cemetery of Chokardiza. Its year is an estimate.", wiki: Abu_Mansur_al-Maturidi}
+- {id: kafir-kala, name: Kafir-Kala, osm: w447147110, turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: fort, wall: 10, towers: [[39.57230, 67.02105, 8, 13], [39.57230, 67.02150, 8, 13], [39.57230, 67.02195, 8, 13], [39.57164, 67.02195, 8, 13], [39.57164, 67.02150, 8, 13], [39.57164, 67.02105, 8, 13]]},
+   phases: [[350, 712, whole], [712, now, grass, {kind: fort, wall: 4, towers: [[39.57230, 67.02105, 8, 5], [39.57230, 67.02195, 8, 5], [39.57164, 67.02195, 8, 5], [39.57164, 67.02105, 8, 5]]}]],
+   built: "4th to 6th century",
+   text: "A castle of mud brick, 75 metres square with six towers and a moat, beside the Dargom 12 km south of the city. The Kidarites first held it, and its palace was destroyed in the Arab conquest of 712. Its walls are a mound today.", wiki: "Kafir-kala_(Uzbekistan)"}
+
+# Shah-i-Zinda
+- {id: shah-i-zinda-gate, name: Gate of Shah-i-Zinda, at: [39.66167, 66.98797], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 14, depth: 10, height: 8, colour: tiled, portal: [8, 14]},
+   phases: [[1435, now, whole]], built: "1434 to 1435, under Ulugh Beg",
+   text: "The entrance at the foot of the lane of tombs, turned south. From it a stair leads up between the mausoleums to the shrine of Qutham ibn Abbas.", wiki: Shah-i-Zinda}
+- {id: qazi-zade-rumi, name: Mausoleum of Qazi Zade Rumi, osm: w167462759, turn: 85, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 16, depth: 16, height: 10, colour: brick, portal: [8, 14], domes: [{at: [0, -3], diameter: 10, top: 22, glaze: turquoise, ribs: 16}, {at: [0, 5], diameter: 6, top: 16, glaze: turquoise}]},
+   phases: [[1435, now, whole]], built: "1434 to 1435, by Ulugh Beg",
+   text: "The largest tomb of the lane, under two domes, by the stair. It bears the name of the astronomer Qazi Zade Rumi, Ulugh Beg's teacher.", wiki: Shah-i-Zinda}
+- {id: shadi-mulk-aka, name: Mausoleum of Shadi Mulk Aka, at: [39.66232, 66.98764], turn: 95, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 8, depth: 9, height: 8, colour: tiled, portal: [6, 12], dome: {diameter: 7, top: 17, glaze: turquoise, ribs: 16}},
+   phases: [[1372, now, whole]], built: "1372",
+   text: "A tomb of one room behind a portal for Timur's niece. Its place in the lane is approximate.", wiki: Shah-i-Zinda}
+- {id: shirin-bika-aka, name: Mausoleum of Shirin Bika Aka, at: [39.66235, 66.98784], turn: 275, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 8, depth: 9, height: 9, colour: tiled, portal: [6, 13], dome: {diameter: 7, top: 19, glaze: turquoise}},
+   phases: [[1385, now, whole]], built: "1385",
+   text: "The tomb of Timur's sister, opposite that of Shadi Mulk Aka, under a dome on a high drum. Its place in the lane is approximate.", wiki: Shah-i-Zinda}
+- {id: octagon, name: Octagon of Shah-i-Zinda, at: [39.66249, 66.98792], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 7, depth: 7, height: 7, colour: brick, dome: {diameter: 6, top: 13, glaze: brick}},
+   phases: [[1430, now, whole]], built: "first half of the 15th century",
+   text: "An unusual tomb of eight sides beside that of Shirin Bika Aka. Its place in the lane is approximate.", wiki: Shah-i-Zinda}
+- {id: tuman-aka, name: Mausoleum of Tuman Aka, at: [39.66291, 66.98785], turn: 275, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 9, depth: 10, height: 9, colour: tiled, portal: [6, 13], dome: {diameter: 7, top: 18, glaze: turquoise}},
+   phases: [[1405, now, whole]], built: "1404 to 1405",
+   text: "The tomb of one of Timur's wives. Its place in the lane is approximate.", wiki: Shah-i-Zinda}
+- {id: kutluk-aka, name: Mausoleum of 1361, at: [39.66309, 66.98793], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 8, depth: 8, height: 8, colour: tiled, portal: [6, 11], dome: {diameter: 6, top: 14, glaze: turquoise}},
+   phases: [[1361, now, whole]], built: "1361",
+   text: "A tomb of the upper group, from before Timur's time, that closes the lane from the east.", wiki: Shah-i-Zinda}
+- {id: khoja-ahmad, name: Mausoleum of Khoja Ahmad, at: [39.66322, 66.98802], turn: 175, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 8, depth: 8, height: 8, colour: tiled, portal: [6, 11], dome: {diameter: 6, top: 14, glaze: brick}},
+   phases: [[1345, now, whole]], built: "1340s",
+   text: "The oldest of the three tombs of the upper group, which closes the lane from the north.", wiki: Shah-i-Zinda}
+- {id: qutham, name: Shrine of Qutham ibn Abbas, osm: w203544250, turn: 265, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 18, depth: 24, height: 9, colour: tiled, portal: [8, 13], domes: [{at: [0, -5], diameter: 9, top: 19, glaze: turquoise}, {at: [0, 6], diameter: 7, top: 15, glaze: turquoise}]},
+   phases: [[1100, 1220, whole, {kind: iwan, width: 14, depth: 16, height: 8, colour: brick, dome: {diameter: 8, top: 16, glaze: brick}}], [1220, 1460, whole, {kind: iwan, width: 14, depth: 16, height: 7, colour: brick, dome: {diameter: 8, top: 15, glaze: brick}}], [1460, now, whole]],
+   built: "11th century, rebuilt in the 15th and 16th",
+   text: "The shrine at the head of the lane. The name Shah-i-Zinda, 'the living king', comes from the legend that Qutham ibn Abbas, a cousin of the Prophet, is buried here. The shrine survived the Mongols and was rebuilt later.", wiki: Shah-i-Zinda}
+- {id: davlat-kushbegi, name: Davlat Kushbegi Madrasa, osm: r17141904, turn: 265, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 22, depth: 20, height: 7, court: [10, 8], iwans: 0, colour: brick, portal: [7, 10]},
+   phases: [[1813, now, whole]], built: "estimated early 19th century",
+   text: "A small school at the foot of Shah-i-Zinda. Its year is an estimate.", wiki: Shah-i-Zinda}
+
+# Timur's gardens
+- {id: dilkusha-pavilion, name: Pavilion of the Bagh-i Dilkusha, at: [39.65725, 67.01650], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: talar, width: 26, depth: 26, height: 12, plan: octagon, colour: brick, lantern: 10},
+   phases: [[1397, 1550, whole]], built: "estimated 1397, for Timur",
+   text: "The Garden of Heart's Delight was one of Timur's two great gardens outside the city, with a palace in it. Where it lay is known only roughly, and the pavilion and its years are estimates.", wiki: Samarkand}
+
+# The Russian town
+- {id: st-alexius, name: St Alexius Cathedral, osm: w201223897, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 34, height: 13, top: 32, domes: 1, dome: 9, gilt: blue, wall: white,
+     belfry: {at: [0, 21], side: 7, height: 30}},
+   phases: [[1912, now, whole]], built: "about 1912",
+   text: "The Orthodox cathedral of St Alexius in the Russian town. Its year is an estimate.", wiki: Samarkand}
+- {id: armenian-church, name: Armenian Church, osm: w450921348, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: church, width: 18, depth: 30, height: 12, brick: true, dome: {along: -0.1, diameter: 8, top: 22}},
+   phases: [[1903, now, whole]], built: "about 1903",
+   text: "The Armenian church of the Holy Mother of God, Surb Astvatsatsin, in the west of the city. Its year is an estimate.", wiki: Samarkand}
+- {id: st-john-catholic, name: Church of St John the Baptist, osm: w201223989, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: church, width: 12, depth: 24, height: 11, brick: true, tower: {x: 0, y: 12, side: 6, height: 26}},
+   phases: [[1916, now, whole]], built: "1916",
+   text: "A small Catholic church in the Gothic style, for Polish and German settlers and prisoners of war. It was closed in 1930 and made a school, and it was given back in 1997.", wiki: "St._John_the_Baptist_Church,_Samarkand"}
+- {id: station, name: Samarkand station, osm: r2973467, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: block, width: 110, depth: 40, height: 16, style: concrete},
+   phases: [[1888, 1960, whole, {kind: block, width: 60, depth: 18, height: 9, style: brick, roof: hip}], [1960, now, whole]],
+   built: "the line reached Samarkand in 1888, and today's building is later",
+   text: "The station of the Trans-Caspian railway first opened in May 1888, far to the north-west beyond the Russian town. The first building and the year of today's are estimates.", wiki: Samarkand}
+- {id: university, name: Samarkand State University, at: [39.64700, 66.96030], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 80, depth: 22, height: 16, style: columns},
+   phases: [[1930, now, whole]], built: "estimated 1930s",
+   text: "The university began in 1927 as a teachers' college, when Samarkand was the capital of the Uzbek Soviet republic. The place and year of the building drawn are estimates.", wiki: Samarkand_State_University}
+
+# Today
+- {id: congress-hall, name: Silk Road Samarkand Congress Hall, osm: w1083693563, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 130, depth: 90, height: 24, style: columns},
+   phases: [[2022, now, whole]], built: "2022",
+   text: "The congress hall of Silk Road Samarkand, a resort of 260 hectares east of the city that opened in 2022, where the Shanghai Cooperation Organisation met on 15 and 16 September 2022.", wiki: 2022_Samarkand_SCO_summit}
+
+# Mosques, schools and shrines of the quarters, standing, with their years estimated where no source gives them
+- {id: ruhobod-madrasa, name: Rukhobod Madrasa, osm: w172108142, turn: 73, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 30, depth: 28, height: 6, court: [14, 12], iwans: 0, colour: brick, portal: [7, 9]},
+   phases: [[1880, now, whole]], built: "estimated 19th century",
+   text: "A small school beside the Rukhobod Mausoleum. Its year is an estimate.", wiki: Gur-e-Amir}
+- {id: zudmurod, name: Khoja Zudmurod Mosque, osm: w615446506, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 50, depth: 40, height: 8, porch: [7, 12], colour: plaster, lantern: 8},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "The Friday mosque of a quarter of the old city, a hall behind a porch of wooden columns. Its year is an estimate.", wiki: Samarkand}
+- {id: nisbatdor, name: Khoja Nisbatdor Mosque, osm: w615444805, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 30, depth: 26, height: 7, porch: [6, 8], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A mosque of a quarter south of the Registan, with a porch of wooden columns. Its year is an estimate.", wiki: Samarkand}
+- {id: mubarak, name: Mubarak Mosque, osm: w411390279, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 20, depth: 18, height: 7, porch: [5, 6], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A mosque of a quarter of the old city. Its year is an estimate.", wiki: Samarkand}
+- {id: maddohi, name: Maddohi Complex, osm: w615445735, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 22, depth: 20, height: 7, porch: [5, 7], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A mosque of a quarter of the old city. Its year is an estimate.", wiki: Samarkand}
+- {id: dahbedi, name: Dahbedi Complex, osm: w615445898, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 18, depth: 15, height: 7, porch: [5, 6], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A mosque of a quarter of the old city. Its year is an estimate.", wiki: Samarkand}
+- {id: khavasi, name: Khavasi Complex, osm: w615446201, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 22, depth: 14, height: 7, porch: [5, 7], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A mosque of a quarter of the old city. Its year is an estimate.", wiki: Samarkand}
+- {id: khoja-imam, name: Khoja Imam Mosque, osm: w975927951, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 14, depth: 12, height: 6, porch: [4, 5], colour: plaster},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A small mosque of a quarter near Gur-e Amir. Its year is an estimate.", wiki: Samarkand}
+- {id: naqshin, name: Naqshin Mosque, osm: w975981700, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: talar, width: 16, depth: 13, height: 6, porch: [4, 5], colour: plaster},
+   phases: [[1900, now, whole]], built: "19th or 20th century",
+   text: "A small mosque of a quarter near Gur-e Amir, of the 19th or the early 20th century.", wiki: Samarkand}
+- {id: makhdumi-khorezmi, name: Makhdumi Khorezmi Mausoleum, osm: w615889742, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 15, depth: 15, height: 8, colour: brick, portal: [6, 11], dome: {diameter: 9, top: 16, glaze: brick}},
+   phases: [[1560, now, whole]], built: "estimated 16th century",
+   text: "A domed tomb in the old city east of the Registan. Its year is an estimate.", wiki: Samarkand}
+- {id: nuriddin-basir, name: Nuriddin Basir Mausoleum, osm: w614043943, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 10, depth: 11, height: 6, colour: brick, dome: {diameter: 7, top: 12, glaze: brick}},
+   phases: [[1500, now, whole]], built: "estimated",
+   text: "A small domed tomb at the foot of Afrasiab. Its year is an estimate.", wiki: Samarkand}
+- {id: makhsumbobo, name: Makhsumbobo Mausoleum, osm: w1186558718, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 7, depth: 7, height: 5, colour: brick, dome: {diameter: 5, top: 9, glaze: brick}},
+   phases: [[1800, now, whole]], built: "estimated",
+   text: "A small domed tomb near the Hazrat Khizr Mosque. Its year is an estimate.", wiki: Samarkand}
+- {id: shayboni-hut, name: Shaybanid tombs, at: [39.65530, 66.97500], turn: 79, rank: 4, evidence: standing,
+   shape: {kind: block, width: 11, depth: 10, height: 1.2, style: marble},
+   phases: [[1962, now, whole]], built: "16th century, moved to the Registan in 1960 to 1962",
+   text: "A platform of marble, 10 to 11 metres on a side, with 36 tombstones of the Shaybanid family, among them Muhammad Shaybani's. It was moved twice, the second time to the Registan.", wiki: "Shayboni's_hut_(Samarkand)"}
+- {id: panjob-mosque, name: Panjob Mosque, osm: w615442024, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 30, depth: 26, height: 8, colour: brick, portal: [8, 13], dome: {diameter: 10, top: 18, glaze: turquoise}},
+   phases: [[1889, now, whole]], built: "1889",
+   text: "A Shia mosque in the west of the city, of the Iranis, whose forebears were brought from Merv in the late 18th century.", wiki: Samarkand}
+- {id: panjob-madrasa, name: Panjob Madrasa, osm: w615442470, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 44, depth: 40, height: 7, court: [22, 20], iwans: 2, iwan: 10, colour: brick, portal: [8, 11]},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A Shia school beside the Panjob Mosque. Its year is an estimate.", wiki: Samarkand}
+- {id: murad-avliya, name: Murad Avliya Mausoleum, osm: w614035210, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 8, depth: 7, height: 5, colour: brick, dome: {diameter: 5, top: 9, glaze: turquoise}},
+   phases: [[1900, now, whole]], built: "estimated",
+   text: "A small Shia shrine in the west of the city. Its year is an estimate.", wiki: Samarkand}
+
+# Houses, churches and monuments of the Russian and the Soviet town
+- {id: pokrovsky, name: Church of the Intercession, osm: w211095433, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 30, height: 10, top: 26, domes: 1, dome: 7, gilt: blue, wall: white,
+     belfry: {at: [0, 18], side: 6, height: 22}},
+   phases: [[1910, now, whole]], built: "estimated early 20th century",
+   text: "An Orthodox church of the Russian town. Its year is an estimate.", wiki: Samarkand}
+- {id: st-george, name: Church of St George, osm: w450687751, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 9, depth: 15, height: 7, top: 15, domes: 1, dome: 4, gilt: gold, wall: white},
+   phases: [[1900, now, whole]], built: "estimated",
+   text: "A small Orthodox church in the Russian town. Its year is an estimate.", wiki: Samarkand}
+- {id: or-avner, name: Or Avner Synagogue, osm: w432035530, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 26, depth: 24, height: 9, style: brick},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "A synagogue in the Russian town. Its year is an estimate.", wiki: Samarkand}
+- {id: hoji-muin, name: Hoji Muin House, osm: w631551737, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 18, depth: 15, height: 7, style: brick, roof: hip},
+   phases: [[1900, now, whole]], built: "estimated early 20th century",
+   text: "The house of the writer Hoji Muin near the Rukhobod, a museum today. Its year is an estimate.", wiki: Samarkand}
+- {id: ayni-house, name: Sadriddin Ayni House, osm: w210907842, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 28, height: 7, style: plaster},
+   phases: [[1900, now, whole]], built: "estimated",
+   text: "The house of the writer Sadriddin Ayni near the Registan, a museum today. Its year is an estimate.", wiki: Samarkand}
+- {id: filatov, name: Filatov winery, osm: w348165024, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 32, depth: 27, height: 8, style: brick, roof: hip},
+   phases: [[1900, now, whole]], built: "estimated about 1900",
+   text: "The house of the winemaker Filatov in the Russian town, with a museum of wine. Its year is an estimate.", wiki: Samarkand}
+- {id: musicians-monument, name: Monument to Uzbek Musicians and Poets, osm: w514365029, turn: 79, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6},
+   phases: [[2000, now, whole]], built: "estimated",
+   text: "A group of statues west of the Registan. Its year is an estimate.", wiki: Registan}
+- {id: caravan-statues, name: Statues of a caravan, osm: w628612548, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4},
+   phases: [[2010, now, whole]], built: "estimated",
+   text: "Statues of camels and merchants on the road past Afrasiab, for the Silk Road. Its year is an estimate.", wiki: Samarkand}
+- {id: archaeology-institute, name: Institute of Archaeology, osm: w309624220, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 27, height: 10, style: concrete},
+   phases: [[1975, now, whole]], built: "estimated",
+   text: "The Institute of Archaeology north of Afrasiab, which has dug the site for decades. Its year is an estimate.", wiki: "Afrasiyab_(Samarkand)"}

@@ -39,8 +39,8 @@ function sideArch(out: Solids, x: number, y: number, wide: number, high: number,
   else out.wall([at, y - wide / 2], [at, y + wide / 2], -3, high, arch);
 }
 
-/** A dome on a tall drum, slightly swollen and drawn to a point, as the Safavids built them, or a lower one of brick. */
-export function persianDome(out: Solids, x: number, y: number, low: number, diameter: number, top: number, glaze: Glaze = 'turquoise'): void {
+/** A dome on a tall drum, slightly swollen and drawn to a point, as the Safavids built them, or a lower one of brick. With `ribs` it swells more, as a melon of the Timurids. */
+export function persianDome(out: Solids, x: number, y: number, low: number, diameter: number, top: number, glaze: Glaze = 'turquoise', ribs = 0): void {
   const r = diameter / 2;
   const shell = glazed(glaze);
   const tall = top - low;
@@ -54,14 +54,27 @@ export function persianDome(out: Solids, x: number, y: number, low: number, diam
     out.round(x, y, zone, springs - 1.6, r * 1.0, r * 1.0, patterned(swollen ? TILES : BRICK, MATERIAL.arcade, (Math.PI * diameter) / 16, Math.max(2, (springs - zone) * 0.6)), 24);
     out.round(x, y, springs - 1.6, springs, r, r, swollen ? { material: MATERIAL.plain, colour: [236, 232, 220] } : BRICK, 24);
   }
-  const curve: [number, number][] = swollen
-    ? [[0, 1], [0.12, 1.05], [0.28, 1.06], [0.45, 0.97], [0.6, 0.82], [0.74, 0.62], [0.86, 0.38], [0.95, 0.15], [1, 0.02]]
-    : [[0, 1], [0.2, 0.98], [0.4, 0.9], [0.6, 0.74], [0.78, 0.5], [0.92, 0.22], [1, 0.02]];
+  const curve: [number, number][] = ribs
+    ? [[0, 1], [0.14, 1.1], [0.3, 1.13], [0.46, 1.05], [0.6, 0.9], [0.73, 0.68], [0.85, 0.42], [0.94, 0.17], [1, 0.02]]
+    : swollen
+      ? [[0, 1], [0.12, 1.05], [0.28, 1.06], [0.45, 0.97], [0.6, 0.82], [0.74, 0.62], [0.86, 0.38], [0.95, 0.15], [1, 0.02]]
+      : [[0, 1], [0.2, 0.98], [0.4, 0.9], [0.6, 0.74], [0.78, 0.5], [0.92, 0.22], [1, 0.02]];
   curve.slice(1).forEach(([z1, r1], i) => {
     const [z0, r0] = curve[i]!;
-    out.round(x, y, springs + rise * z0, springs + rise * z1, r * r0, r * r1, shell, 24);
+    if (ribs) melon(out, x, y, springs + rise * z0, springs + rise * z1, r * r0, r * r1, shell, ribs);
+    else out.round(x, y, springs + rise * z0, springs + rise * z1, r * r0, r * r1, shell, 24);
   });
   out.round(x, y, top - 0.2, top + Math.max(1, diameter * 0.1), 0.2, 0.06, S.gold, 6);
+}
+
+/** A band of a ribbed dome: each rib a ridge between two grooves that lie a little further in. */
+function melon(out: Solids, x: number, y: number, z0: number, z1: number, r0: number, r1: number, shell: Surface, ribs: number): void {
+  const spot = (k: number, r: number, z: number) => {
+    const angle = (k * Math.PI) / ribs;
+    const deep = k % 2 === 0 ? 0.93 : 1;
+    return [x + r * deep * Math.cos(angle), y + r * deep * Math.sin(angle), z] as const;
+  };
+  for (let k = 0; k < 2 * ribs; k++) out.quad(spot(k, r0, z0), spot(k + 1, r0, z0), spot(k + 1, r1, z1), spot(k, r1, z1), shell);
 }
 
 /** A slender minaret: of brick under bands of tiles with a balcony on niches and a little wooden lantern, or of bare brick as the Seljuks built them. */
@@ -158,11 +171,11 @@ export function iwan(out: Solids, shape: Of<'iwan'>, look: Look): void {
   }
   if (dome) {
     const [x, y] = dome.at ?? [0, court ? (-depth / 2 + (cy - d / 2)) / 2 : 0];
-    persianDome(out, x, y, height, dome.diameter, dome.top, dome.glaze);
+    persianDome(out, x, y, height, dome.diameter, dome.top, dome.glaze, dome.ribs);
   }
-  for (const { at: [x, y], diameter, top, glaze } of domes) {
+  for (const { at: [x, y], diameter, top, glaze, ribs } of domes) {
     if (Math.abs(x) > width / 2 || Math.abs(y) > depth / 2) out.box(x, y, diameter * 1.1, diameter * 1.1, -3, height, face, ROOF);
-    persianDome(out, x, y, height, diameter, top, glaze);
+    persianDome(out, x, y, height, diameter, top, glaze, ribs);
   }
   for (const { at: [x, y], height: tall, glaze, low = 0 } of minarets) slender(out, x, y, low, tall, glaze);
 }

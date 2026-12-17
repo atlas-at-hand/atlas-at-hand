@@ -398,6 +398,24 @@ describe('shapes', () => {
     expect(top({ kind: 'iwan', width: 100, depth: 40, height: 6, colour: 'mud' }, 'ruin')).toBeLessThan(6);
   });
 
+  it('builds the ribbed domes and the observatory of Samarkand as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' | 'floor' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 700], turn: 343, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 700;
+    };
+    const tomb: Shape = { kind: 'iwan', width: 30, depth: 30, height: 15, dome: { diameter: 15, top: 36, ribs: 32 } };
+    // The finial stands a little over the dome's top.
+    expect(top(tomb)).toBeGreaterThan(36);
+    expect(top(tomb)).toBeLessThan(38.5);
+    const observatory: Shape = { kind: 'observatory', diameter: 46, height: 31, arc: 80 };
+    expect(top(observatory)).toBeCloseTo(34.5, 0);
+    // Its foundations, and since 1908 the vault over the arc.
+    expect(top(observatory, 'floor')).toBeLessThan(1.6);
+    expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });
