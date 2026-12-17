@@ -2,12 +2,12 @@
 
 elevation(t) = base + [Topo(t) - Topo(0)], all relative to the slice's own sea level.
 
-ICE-6G_C's Topo is the ice surface on grounded ice and the sea floor under floating
+ICE-7G_NA's Topo is the ice surface on grounded ice and the sea floor under floating
 ice. The base must mean the same thing, so it is GEBCO's ice-surface grid, except
 where the model has floating ice at present, where it is GEBCO's sub-ice grid.
 The result is the top solid or grounded-ice surface. Floating ice is drawn by the
-ice layer on top. Bedrock under ice needs the 1-degree ice thickness and is a
-separate product.
+ice layer on top. Bedrock under ice needs the ice thickness and is a separate
+product.
 """
 
 from __future__ import annotations
@@ -83,9 +83,18 @@ def interpolate_to_grid(
     return bilinear_periodic(field.astype(np.float32), lat_centres, lon_centres, target_lat, target_lon)
 
 
-def west_edges_to_centres(lon_west: np.ndarray) -> np.ndarray:
-    """ICE-6G_C 10-minute longitudes are cell west edges (see surface.to_north_up)."""
-    return lon_west + 180 / len(lon_west)
+# Seawater over ice density, less one: how far a column of floating ice reaches above the sea
+# per metre of sea below it.
+FREEBOARD = 1028 / 917 - 1
+
+
+def afloat(surface: np.ndarray, sub_ice: np.ndarray) -> np.ndarray:
+    """Where GEBCO's ice must float: its top is lower than ice resting on the sub-ice ground could be.
+
+    Grounded ice of thickness H on ground at depth d below the sea needs H at least d times
+    1028/917, so its top lies at least d * FREEBOARD above the sea.
+    """
+    return (sub_ice < 0) & (surface < -sub_ice.astype(np.float32) * FREEBOARD)
 
 
 def upsample_nearest(grid: np.ndarray, shape: tuple[int, int]) -> np.ndarray:

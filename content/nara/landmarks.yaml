@@ -1,0 +1,410 @@
+# The landmarks of Nara, with the recipe each one is drawn from (web/src/city/landmarks.ts, kyoto.ts and nara.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. The halls, pagodas, gates, corridors, castle keeps and mansions are Kyoto's kinds (content/kyoto). New
+# here: the keyhole tombs of the Kofun period (kofun), `length` long with a round mound `diameter` across at the back
+# rising to `height`, and a front `width` wide rising to `front`, in `tiers`. They are faced with stones when new and
+# grown over with trees later (the look `grass`). `moat` is the width of the ground around them that is made level with
+# the country. `height` is the top above the ground. Sizes are published ones where an article gives them, else
+# estimates from the outline and photographs. The halls of the Heijō palace stand where digs put them, and the look of
+# those not rebuilt is a reconstruction. The places of Rajōmon, the markets and Prince Nagaya's mansion come from the
+# plan of the city (pipeline/src/atlas/derivations/nara/grid.py).
+
+# The tombs of the Saki group and others before the capital
+- {id: gosashi, name: Gosashi kofun, at: [34.70615, 135.78528], turn: 168, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 267, diameter: 190, width: 150, height: 27, front: 20.5, tiers: 4, moat: 15},
+   phases: [[390, 450, whole], [450, now, grass]],
+   built: "end of the 4th century", text: "The largest tomb of the Saki group, about 267 metres long. The Imperial Household Agency holds it as the tomb of the empress Jingū, so nobody may dig it.", wiki: ja:五社神古墳}
+- {id: misasagiyama, name: Saki Misasagiyama kofun, at: [34.69958, 135.78900], turn: 174, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 207, diameter: 131, width: 87, height: 20, front: 12.3, tiers: 3, moat: 20},
+   phases: [[370, 430, whole], [430, now, grass]],
+   built: "late 4th century", text: "A tomb of three tiers with a narrow front. It is held as the tomb of Hibasu-hime. Looters opened it in 1915.", wiki: ja:佐紀陵山古墳}
+- {id: ishizukayama, name: Saki Ishizukayama kofun, at: [34.70006, 135.78746], turn: 179, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 218, diameter: 132, width: 121, height: 19, front: 16, tiers: 3, moat: 15},
+   phases: [[390, 450, whole], [450, now, grass]],
+   built: "late 4th century, after Saki Misasagiyama", text: "Its slopes are faced with many stones. It is held as the tomb of the emperor Seimu.", wiki: ja:佐紀石塚山古墳}
+- {id: horaisan, name: Hōraisan kofun, at: [34.67991, 135.78138], turn: 155, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 227, diameter: 123, width: 118, height: 17.3, front: 15.6, tiers: 3, moat: 25},
+   phases: [[360, 420, whole], [420, now, grass]],
+   built: "4th century", text: "Held as the tomb of the emperor Suinin. It stood in the right capital, and its wide moat is a pond for the fields. The small island in it is said to be the grave of Tajimamori, who went to find a fruit that never dies.", wiki: ja:宝来山古墳}
+- {id: konabe, name: Konabe kofun, at: [34.69795, 135.80475], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 204, diameter: 125, width: 129, height: 20, front: 17.5, tiers: 3, moat: 15},
+   phases: [[410, 470, whole], [470, now, grass]],
+   built: "early 5th century", text: "A tomb in a moat shaped like a shield, with ten small tombs in a row along it.", wiki: ja:コナベ古墳}
+- {id: uwanabe, name: Uwanabe kofun, at: [34.69770, 135.80906], turn: 177, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 270, diameter: 128, width: 130, height: 19.8, front: 16, tiers: 3, moat: 15},
+   phases: [[440, 500, whole], [500, now, grass]],
+   built: "middle of the 5th century", text: "A dig of 2020 found it 270 to 280 metres long, longer than thought, which makes it the largest tomb at Saki.", wiki: ja:ウワナベ古墳}
+- {id: hishiage, name: Hishiage kofun, at: [34.70121, 135.80271], turn: 184, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 219, diameter: 124, width: 145, height: 16.2, front: 13.6, tiers: 3, moat: 15},
+   phases: [[460, 520, whole], [520, now, grass]],
+   built: "middle to late 5th century", text: "Held as the tomb of Iwanohime, the empress of Nintoku. It has two moats at its front.", wiki: ja:ヒシアゲ古墳}
+- {id: ichiniwa, name: Ichiniwa kofun, at: [34.69602, 135.79720], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kofun, length: 253, diameter: 147, width: 164, height: 18, front: 15, tiers: 3},
+   phases: [[420, 480, whole], [480, 710, grass]],
+   built: "early 5th century. Its heights are a guess", text: "The builders of the palace levelled its front in 710, and it was long taken for a round tomb. Its round part is held as the tomb of the emperor Heizei.", wiki: ja:市庭古墳}
+- {id: heizei-tomb, name: Tomb of Heizei, at: [34.69650, 135.79720], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 147, diameter: 147, height: 14, tiers: 2},
+   phases: [[710, now, grass]],
+   built: "the round part of Ichiniwa kofun, left when the palace was built in 710", text: "What is left of Ichiniwa kofun, north of the palace.", wiki: ja:市庭古墳}
+- {id: tomio-maruyama, name: Tomio Maruyama kofun, at: [34.66650, 135.75210], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 109, diameter: 109, height: 12, tiers: 3},
+   phases: [[380, 440, whole], [440, now, grass]],
+   built: "late 4th century. Its height is a guess", text: "The largest round tomb of Japan, 109 metres across. A dig of 2022 found a sword of 2.37 metres, bent like a snake, and a bronze mirror shaped like a shield.", wiki: ja:富雄丸山古墳}
+- {id: fujinoki, name: Fujinoki kofun, at: [34.61180, 135.72940], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 50, diameter: 50, height: 9, tiers: 2},
+   phases: [[580, 640, whole], [640, now, grass]],
+   built: "late 6th century", text: "A round tomb west of Hōryū-ji. Its stone chamber was never looted, and digs from 1985 found a gilt saddle and two bodies in a red coffin.", wiki: Fujinoki_Tomb}
+
+# Ikaruga
+- {id: wakakusa-kondo, name: Wakakusa-garan, at: [34.61345, 135.73589], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: kondo, width: 19, depth: 16, height: 15, roof: irimoya, cover: tiles, walls: red, base: 1.2},
+   phases: [[607, 670, whole]],
+   built: "by tradition 607, burned in 670", text: "The first Hōryū-ji of Prince Shōtoku, south-east of today's. A dig of 1939 found its burnt tiles, on a plan turned 20 degrees from north. The hall stood behind its pagoda.", wiki: ja:若草伽藍}
+- {id: wakakusa-pagoda, name: Pagoda of Wakakusa-garan, at: [34.61295, 135.73611], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: tou, side: 7, height: 30, storeys: 5, walls: red},
+   phases: [[607, 670, whole]],
+   built: "by tradition 607, burned in 670", text: "The pagoda in front of the first hall. Its base was about 15.5 metres across; its height is a guess.", wiki: ja:若草伽藍}
+- {id: horyuji-kondo, name: Kondō of Hōryū-ji, osm: w43549770, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 18.5, depth: 15.2, height: 18, roof: irimoya, cover: tiles, walls: red, base: 1.5, skirt: true, storeys: 2},
+   phases: [[690, now, whole]],
+   built: "by about 693, after the fire of 670", text: "One of the oldest wooden buildings in the world. A fire in 1949 burned the paintings on its walls, and that loss gave Japan its law to protect cultural property.", wiki: Hōryū-ji}
+- {id: horyuji-pagoda, name: Five-storey pagoda of Hōryū-ji, osm: w43549771, turn: 171, rank: 1, evidence: standing,
+   shape: {kind: tou, side: 7.5, height: 32.5, storeys: 5},
+   phases: [[700, now, whole]],
+   built: "complete by 711. Its middle post was felled in 594", text: "The oldest pagoda of Japan. Its top roof is half as wide as its lowest.", wiki: Hōryū-ji}
+- {id: horyuji-chumon, name: Chūmon of Hōryū-ji, osm: w43549772, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 9, height: 14, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[700, now, whole]],
+   built: "by 711", text: "The middle gate, four bays wide with a post in its middle, which is rare.", wiki: Hōryū-ji}
+- {id: horyuji-kairo, name: Kairō of Hōryū-ji, at: [34.61436, 135.73429], turn: 171, rank: 4, evidence: standing,
+   shape: {kind: kairo, width: 92, depth: 86, height: 6, walls: red, cover: tiles},
+   phases: [[690, now, whole]],
+   built: "with the Kondō. The part north of its bends is of the Heian period", text: "The roofed corridor around the Kondō and the pagoda, which stand side by side in its court.", wiki: Hōryū-ji}
+- {id: horyuji-daikodo, name: Daikōdō of Hōryū-ji, osm: w43549773, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 34, depth: 18, height: 17, roof: irimoya, cover: tiles, walls: red, base: 1},
+   phases: [[700, 925, whole], [990, now, whole]],
+   built: "burned in 925 with the bell tower, the present hall 990", text: "The great lecture hall, nine bays wide, at the north of the court.", wiki: Hōryū-ji}
+- {id: horyuji-nandaimon, name: Nandaimon of Hōryū-ji, osm: w43549763, turn: 171, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 8, height: 12, roof: irimoya, cover: tiles, walls: red, gate: true},
+   phases: [[1438, now, whole]],
+   built: "1438, after the gate before it burned in 1435", text: "The great south gate at the head of the avenue of pines.", wiki: Hōryū-ji}
+- {id: yumedono, name: Yumedono, osm: w43549800, turn: 171, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 11, depth: 11, height: 12, roof: pyramid, cover: tiles, walls: red, base: 2},
+   phases: [[739, now, whole]],
+   built: "739", text: "The hall of dreams, an octagon on the place of Prince Shōtoku's palace. It holds his statue as Kannon, hidden for centuries.", wiki: Hōryū-ji}
+- {id: hokkiji-pagoda, name: Pagoda of Hokki-ji, at: [34.62280, 135.74600], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tou, side: 6.5, height: 24, storeys: 3},
+   phases: [[706, now, whole]],
+   built: "706, repaired in 1678", text: "The oldest three-storey pagoda of Japan, among the fields north-east of Hōryū-ji.", wiki: Hokki-ji}
+- {id: horinji-pagoda, name: Pagoda of Hōrin-ji, at: [34.62250, 135.73890], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tou, side: 6.5, height: 24, storeys: 3, walls: red},
+   phases: [[680, 1944, whole], [1975, now, whole]],
+   built: "7th century, the first year a guess. Burned by lightning in 1944, rebuilt in 1975", text: "Lightning struck it in 1944 because its lightning rod had gone to the war's metal drive. The carpenter Nishioka Tsunekazu built it again.", wiki: Hōrin-ji_(Nara)}
+
+# The palace of Heijō-kyō
+- {id: daigokuden, name: Daigokuden, osm: w105145325, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 44, depth: 20, height: 27, roof: irimoya, cover: tiles, walls: red, base: 2.5, storeys: 2},
+   phases: [[710, 740, whole], [2010, now, whole]],
+   built: "710, taken down in 740 for Kuni-kyō, rebuilt here from 2001 to 2010", text: "The hall of state, where emperors were enthroned and met the court at the new year. The new hall copies the old one in cypress, on posts placed as at Kuni-kyō.", wiki: Heijō_Palace}
+- {id: daigokuden-in, name: Court of the Daigokuden, at: [34.69313, 135.79425], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kairo, width: 177, depth: 304, height: 6, walls: white, cover: tiles, floor: earth},
+   phases: [[710, 784, whole]],
+   built: "710", text: "The walled court before the hall of state, where officials stood in rows. After 745 it became a palace of its own.", wiki: Heijō_Palace}
+- {id: daigokumon, name: Daigokumon, osm: w1423223776, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 22, depth: 10, height: 20, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[710, 784, whole], [2022, now, whole]],
+   built: "710, rebuilt in wood in 2022", text: "The south gate of the court of the hall of state.", wiki: Heijō_Palace}
+- {id: chodoin, name: Chōdōin, at: [34.69036, 135.79430], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kairo, width: 200, depth: 252, height: 5, walls: white, cover: tiles, floor: earth},
+   phases: [[710, 784, whole]],
+   built: "710", text: "The court of the halls of state south of the Daigokuden, where the court held its great feasts.", wiki: Heijō_Palace}
+- {id: daigokuden-2, name: Second Daigokuden, osm: w378249366, turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kondo, width: 40, depth: 20, height: 24, roof: hip, cover: tiles, walls: red, base: 2},
+   phases: [[745, 784, whole]],
+   built: "after 745", text: "The hall of state of the court's return from Kuni-kyō, east of the first. It was as large as the Burakuden of Kyoto's palace and may have been taken there.", wiki: ja:大極殿}
+- {id: chodoin-2, name: Eastern Chōdōin, at: [34.69036, 135.79720], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kairo, width: 178, depth: 274, height: 5, walls: white, cover: tiles, floor: earth},
+   phases: [[710, 784, whole]],
+   built: "710", text: "The court of twelve halls where the officials did the business of the state.", wiki: Heijō_Palace}
+- {id: dairi, name: Dairi, at: [34.69342, 135.79710], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kairo, width: 190, depth: 190, height: 5, walls: wood, cover: bark, floor: earth},
+   phases: [[710, 784, whole]],
+   built: "710", text: "The emperor's own palace, with halls of wood under bark roofs. A dig of 1973 found its well, lined with cedar.", wiki: Heijō_Palace}
+- {id: suzakumon, name: Suzakumon, osm: w378251094, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 25, depth: 10, height: 22, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[710, 850, whole], [1998, now, whole]],
+   built: "710, rebuilt from 1993 to 1998. When the first fell is not known; here it stands until 850", text: "The main gate of the palace, on the Suzaku avenue, where the court met guests from abroad and held festivals.", wiki: Heijō_Palace}
+- {id: mibumon, name: Mibumon, osm: w378259780, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 25, depth: 10, height: 20, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[710, 850, whole]],
+   built: "710. When it fell is not known", text: "The gate before the eastern part of the palace, one of twelve in its walls.", wiki: Heijō_Palace}
+- {id: toin, name: Tōin garden, osm: w379300173, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 15, depth: 8, height: 8, roof: irimoya, cover: bark, walls: red, base: 0.8},
+   phases: [[745, 784, whole], [1998, now, whole]],
+   built: "8th century, found in 1967 and rebuilt in 1998", text: "A hall over the pond of the garden in the palace's eastern part, where the court held banquets and poetry contests.", wiki: Heijō_Palace}
+
+# The city's plan
+- {id: rajomon, name: Rajōmon, at: [34.65292, 135.79461], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: kondo, width: 41.5, depth: 12, height: 22, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[710, 850, whole]],
+   built: "710. When it fell is not known", text: "The great gate at the south end of the Suzaku avenue, 3.7 km from the palace. Its place lies under the bank of the Saho, and its stones went to Kōriyama castle.", wiki: Rajōmon}
+- {id: nagaya, name: Mansion of Prince Nagaya, at: [34.68548, 135.80156], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: shinden, width: 240, depth: 240, height: 11},
+   phases: [[715, 729, whole]],
+   built: "about 715", text: "The mansion of a grandson of Emperor Tenmu who led the court until he was made to kill himself in 729. A dig of 1988 found about 40,000 wooden tablets here, the records of his household. Its look is a reconstruction.", wiki: Prince_Nagaya}
+- {id: east-market, name: East market, at: [34.66038, 135.80909], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: kairo, width: 240, depth: 240, height: 4, walls: wood, cover: thatch, floor: earth},
+   phases: [[710, 800, whole]],
+   built: "710", text: "The market of the left capital, run by an office of the court. Its stalls are drawn as a ring of low sheds, a guess.", wiki: Heijō-kyō}
+- {id: west-market, name: West market, at: [34.66023, 135.78580], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: kairo, width: 240, depth: 240, height: 4, walls: wood, cover: thatch, floor: earth},
+   phases: [[710, 800, whole]],
+   built: "710", text: "The market of the right capital. Its stalls are drawn as a ring of low sheds, a guess.", wiki: Heijō-kyō}
+
+# Tōdai-ji
+- {id: daibutsuden, name: Daibutsuden, osm: w43558119, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 57, depth: 50, height: 47, roof: hip, cover: tiles, walls: wood, base: 2, skirt: true, storeys: 2},
+   phases: [[751, 1180, whole, {kind: kondo, width: 86, depth: 50, height: 47, roof: hip, cover: tiles, walls: red, base: 2, skirt: true, storeys: 2}],
+            [1195, 1567, whole, {kind: kondo, width: 86, depth: 50, height: 47, roof: hip, cover: tiles, walls: red, base: 2, skirt: true, storeys: 2}],
+            [1709, now, whole]],
+   built: "about 751, burned in 1180 and 1567, the present hall 1709", text: "The hall of the Great Buddha, a bronze statue of about 15 metres cast from 747. The first hall was 11 bays and about 86 metres wide. The present one has 7 bays and is still one of the largest wooden buildings in the world.", wiki: Tōdai-ji}
+- {id: todaiji-nandaimon, name: Nandaimon of Tōdai-ji, osm: w43558121, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 29, depth: 11, height: 25, roof: irimoya, cover: tiles, walls: wood, storeys: 2, gate: true},
+   phases: [[760, 962, whole], [1199, now, whole]],
+   built: "8th century, blown down in 962, the present gate 1199", text: "The great south gate of Chōgen's rebuilding. Its two guardian kings, 8.4 metres tall, were carved in 1203.", wiki: Tōdai-ji}
+- {id: todaiji-chumon, name: Chūmon of Tōdai-ji, osm: w354981884, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 24, depth: 11, height: 18, roof: irimoya, cover: tiles, walls: wood, storeys: 2, gate: true},
+   phases: [[758, 1180, whole], [1716, now, whole]],
+   built: "8th century, burned in 1180, the present gate 1716", text: "The middle gate before the court of the Great Buddha Hall.", wiki: Tōdai-ji}
+- {id: todaiji-east-pagoda, name: East pagoda of Tōdai-ji, at: [34.68718, 135.84221], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: tou, side: 17, height: 70, storeys: 7, walls: red},
+   phases: [[764, 1180, whole], [1227, 1362, whole], [1362, now, ruin]],
+   built: "about 764, burned in 1180, rebuilt in 1227, burned by lightning in 1362", text: "One of two pagodas of seven storeys. A study of 2024 puts their height at about 70 metres, not the 100 metres often told. Its base is a park.", wiki: Tōdai-ji}
+- {id: todaiji-west-pagoda, name: West pagoda of Tōdai-ji, at: [34.68718, 135.83753], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tou, side: 17, height: 70, storeys: 7, walls: red},
+   phases: [[764, 934, whole], [934, now, ruin]],
+   built: "about 764, burned by lightning in 934", text: "The twin of the east pagoda, never built again.", wiki: Tōdai-ji}
+- {id: todaiji-kodo, name: Kōdō of Tōdai-ji, osm: w1123331423, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 54, depth: 28.5, height: 25, roof: hip, cover: tiles, walls: red, base: 1.5},
+   phases: [[756, 917, whole], [935, 1180, whole], [1220, 1508, whole], [1508, now, ruin]],
+   built: "about 756, burned in 917, 1180 and 1508. The years of its rebuildings are guesses", text: "The lecture hall behind the Great Buddha Hall. Its foundation stones lie in the grass.", wiki: Tōdai-ji}
+- {id: shoro, name: Bell tower of Tōdai-ji, osm: w243382987, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 12, height: 14, roof: irimoya, cover: tiles, walls: wood, base: 1.2},
+   phases: [[1210, now, whole]],
+   built: "1207 to 1211, by Eisai", text: "It holds the bell cast in 752, 3.85 metres high.", wiki: Tōdai-ji}
+- {id: hokkedo, name: Hokke-dō, osm: w196087156, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 20, depth: 26, height: 13, roof: irimoya, cover: tiles, walls: wood, base: 1},
+   phases: [[740, now, whole]],
+   built: "about 733 or in the 740s, its front hall 1199 or 1264", text: "The Sangatsu-dō, the oldest building of Tōdai-ji, older than the temple itself.", wiki: Tōdai-ji}
+- {id: nigatsudo, name: Nigatsu-dō, osm: w354993353, turn: 270, rank: 2, evidence: standing, base: low,
+   shape: {kind: kondo, width: 28, depth: 24, height: 17, roof: irimoya, cover: tiles, walls: wood, base: 1, stage: [28, 8, 7]},
+   phases: [[752, 1667, whole], [1669, now, whole]],
+   built: "8th century, burned in 1667, rebuilt in 1669", text: "The hall of the second month on the slope of Mount Wakakusa. Monks run along its balcony with great torches each March, and the view takes in the whole city.", wiki: Tōdai-ji}
+- {id: shosoin, name: Shōsōin, osm: w231813417, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 33, depth: 9.3, height: 14, roof: hip, cover: tiles, walls: wood, base: 2.5},
+   phases: [[756, now, whole]],
+   built: "8th century", text: "The storehouse of the emperor Shōmu's treasures, given to the Great Buddha by his widow in 756, on posts 2.5 metres high. Its walls are of logs laid on each other.", wiki: Shōsōin}
+- {id: tegaimon, name: Tegaimon, osm: w195840408, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 17, depth: 8.5, height: 11, roof: irimoya, cover: tiles, walls: red, gate: true},
+   phases: [[760, now, whole]],
+   built: "757 to 765", text: "The west gate of Tōdai-ji, which came through both burnings of the temple.", wiki: Tōdai-ji}
+- {id: kaidanin, name: Kaidan-in, osm: w344611531, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 16, height: 12, roof: irimoya, cover: tiles, walls: wood, base: 1.5},
+   phases: [[755, 1180, whole], [1733, now, whole]],
+   built: "755, burned in 1180 and later, the present hall 1733", text: "The hall of ordination that the Chinese monk Ganjin founded.", wiki: Tōdai-ji}
+
+# Kōfuku-ji
+- {id: chukondo, name: Chūkondō of Kōfuku-ji, osm: w158203506, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 37, depth: 23, height: 21, roof: hip, cover: tiles, walls: red, base: 1.5, skirt: true, storeys: 2},
+   phases: [[714, 1180, whole], [1194, 1717, whole],
+            [1819, 2000, whole, {kind: kondo, width: 30, depth: 20, height: 17, roof: irimoya, cover: tiles, walls: wood, base: 1}],
+            [2018, now, whole]],
+   built: "714, burned seven times, the last in 1717. A hall for the time being stood from 1819 to 2000, and the present one was dedicated in 2018", text: "The middle golden hall of the temple of the Fujiwara.", wiki: Kōfuku-ji}
+- {id: kofukuji-pagoda, name: Five-storey pagoda of Kōfuku-ji, osm: w98093571, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: tou, side: 9, height: 50.1, storeys: 5},
+   phases: [[730, 1017, whole], [1031, 1046, whole], [1078, 1180, whole], [1205, 1356, whole], [1375, 1411, whole], [1426, now, whole]],
+   built: "730, burned five times, the present pagoda 1426", text: "At 50 metres the sign of Nara above Sarusawa pond. A story says that in 1872, when the temple was closed, it was sold for 250 yen, and only the neighbours' fear of fire stopped its burning for its metal. Some call the story a legend.", wiki: Kōfuku-ji}
+- {id: tokondo, name: Tōkondō, osm: w98093572, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 26, depth: 15, height: 18, roof: hip, cover: tiles, walls: wood, base: 1.5},
+   phases: [[726, 1411, whole], [1415, now, whole]],
+   built: "726, the present hall 1415", text: "The eastern golden hall, built by the emperor Shōmu for his aunt's health.", wiki: Kōfuku-ji}
+- {id: saikondo, name: Saikondō, at: [34.68300, 135.83013], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 25, depth: 15, height: 17, roof: hip, cover: tiles, walls: red, base: 1.5},
+   phases: [[734, 1180, whole], [1200, 1717, whole]],
+   built: "734, burned four times, the last in 1717, not built again", text: "The western golden hall. Its famous dry lacquer statues, among them the Ashura, survived the fires.", wiki: Kōfuku-ji}
+- {id: hokuendo, name: Hokuendō, osm: w97571315, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 15, depth: 15, height: 14, roof: pyramid, cover: tiles, walls: wood, base: 1.5},
+   phases: [[721, 1180, whole], [1210, now, whole]],
+   built: "721, the present hall 1210", text: "The northern octagonal hall, the oldest building of the temple.", wiki: Kōfuku-ji}
+- {id: nanendo, name: Nan'endō, osm: w97571320, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 18, height: 17, roof: pyramid, cover: tiles, walls: red, base: 1.5},
+   phases: [[813, 1180, whole], [1189, 1717, whole], [1789, now, whole]],
+   built: "813, the present hall finished in 1789", text: "The southern octagonal hall, a stop of the pilgrimage of 33 temples of Kannon in western Japan.", wiki: Kōfuku-ji}
+- {id: kofukuji-sanju, name: Three-storey pagoda of Kōfuku-ji, osm: w98093575, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tou, side: 4.5, height: 19, storeys: 3},
+   phases: [[1143, 1180, whole], [1185, now, whole]],
+   built: "1143, the present pagoda early in the Kamakura period", text: "A small pagoda below the terrace, which came through the fire of 1717.", wiki: Kōfuku-ji}
+- {id: kofukuji-kodo, name: Kōdō of Kōfuku-ji, osm: w98093567, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 30, depth: 19, height: 17, roof: irimoya, cover: tiles, walls: red, base: 1},
+   phases: [[730, 1717, whole, {kind: kondo, width: 36, depth: 20, height: 18, roof: hip, cover: tiles, walls: red, base: 1.5}], [1974, now, whole]],
+   built: "8th century, burned in 1717. The hall on its place is Yakushi-ji's Kondō of 1600, moved here in 1974", text: "The fire of 1717 started here. The hall moved from Yakushi-ji served as the golden hall until 2018.", wiki: Kōfuku-ji}
+- {id: kofukuji-nandaimon, name: Nandaimon of Kōfuku-ji, osm: w1122846781, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 24, depth: 11, height: 16, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[720, 1717, whole]],
+   built: "8th century, burned five times, the last in 1717", text: "The great south gate, not built again after 1717. Its base is marked in the grass.", wiki: Kōfuku-ji}
+
+# Gangō-ji
+- {id: gangoji-pagoda, name: Five-storey pagoda of Gangō-ji, osm: w314071587, turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: tou, side: 10, height: 57, storeys: 5},
+   phases: [[780, 1859, whole], [1859, now, ruin]],
+   built: "late 8th century, burned in 1859", text: "The temple said it was 72 metres high; it was more likely about 57. It came through the fire of 1451 and burned in 1859. Its base stands among the houses.", wiki: Gangō-ji}
+- {id: gokurakubo, name: Gokurakubō of Gangō-ji, osm: w309678778, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 17, depth: 17, height: 11, roof: hip, cover: tiles, walls: wood, base: 0.8},
+   phases: [[1244, now, whole]],
+   built: "1244, from a monks' house of the Nara period", text: "Some of its roof tiles came from the temple's first home in Asuka, made before 600.", wiki: Gangō-ji}
+- {id: zenshitsu, name: Zenshitsu of Gangō-ji, osm: w309678779, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 27, depth: 13, height: 9, roof: gable, cover: tiles, walls: wood, base: 0.6},
+   phases: [[1250, now, whole]],
+   built: "Kamakura period, on the monks' house of the Nara period", text: "The hall of meditation beside the Gokurakubō, all that is left of the long houses of the monks.", wiki: Gangō-ji}
+
+# Yakushi-ji
+- {id: yakushiji-kondo, name: Kondō of Yakushi-ji, osm: w293509288, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 27, depth: 17, height: 23, roof: irimoya, cover: tiles, walls: red, base: 1.5, skirt: true, storeys: 2},
+   phases: [[718, 1528, whole], [1600, 1974, whole, {kind: kondo, width: 24, depth: 15, height: 17, roof: irimoya, cover: tiles, walls: red, base: 1}], [1976, now, whole]],
+   built: "718, burned in 1528, a hall of 1600, the present hall 1976", text: "The golden hall, rebuilt as of old in 1976.", wiki: Yakushi-ji}
+- {id: yakushiji-east, name: East pagoda of Yakushi-ji, osm: w293509277, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: tou, side: 9, height: 34.1, storeys: 6},
+   phases: [[730, now, whole]],
+   built: "730, repaired from 2009 to 2020", text: "Three storeys, each with a skirt roof, so that it seems to have six. It is the one building of the temple that came through the fire of 1528.", wiki: Yakushi-ji}
+- {id: yakushiji-west, name: West pagoda of Yakushi-ji, osm: w161658641, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: tou, side: 9, height: 34, storeys: 6, walls: red},
+   phases: [[730, 1528, whole], [1981, now, whole]],
+   built: "730, burned in 1528, rebuilt in 1981", text: "The new twin of the east pagoda, in fresh red paint.", wiki: Yakushi-ji}
+- {id: yakushiji-daikodo, name: Daikōdō of Yakushi-ji, osm: w293509236, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 41, depth: 20, height: 27, roof: irimoya, cover: tiles, walls: red, base: 1.5, skirt: true, storeys: 2},
+   phases: [[718, 1528, whole], [1852, 2000, whole, {kind: kondo, width: 30, depth: 16, height: 16, roof: irimoya, cover: tiles, walls: wood, base: 1}], [2003, now, whole]],
+   built: "718, burned in 1528, a hall of 1852, the present hall 2003", text: "The great lecture hall, the largest of the temple.", wiki: Yakushi-ji}
+- {id: yakushiji-chumon, name: Chūmon of Yakushi-ji, osm: w293509235, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 22, depth: 9, height: 16, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true},
+   phases: [[718, 1528, whole], [1984, now, whole]],
+   built: "718, burned in 1528, rebuilt in 1984", text: "The middle gate, with two guardian kings.", wiki: Yakushi-ji}
+
+# Tōshōdai-ji
+- {id: toshodaiji-kondo, name: Kondō of Tōshōdai-ji, osm: w293510586, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 28, depth: 16, height: 16, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[781, now, whole]],
+   built: "after 781, as the felling of its timber shows", text: "The golden hall of the temple of Ganjin, the Chinese monk who went blind on his voyages to Japan. Its eight front posts stand under the deep eaves. Its roof was raised by more than 2 metres in 1694.", wiki: Tōshōdai-ji}
+- {id: toshodaiji-kodo, name: Kōdō of Tōshōdai-ji, osm: w293510583, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 34, depth: 14, height: 12, roof: irimoya, cover: tiles, walls: red, base: 1},
+   phases: [[760, now, whole]],
+   built: "about 760", text: "The only hall left of the Heijō palace. It was the East Chōshūden there and came here as a gift of the court.", wiki: Tōshōdai-ji}
+- {id: toshodaiji-koro, name: Korō of Tōshōdai-ji, osm: w293510581, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 6, depth: 8, height: 11, roof: irimoya, cover: tiles, walls: wood, storeys: 2},
+   phases: [[1240, now, whole]],
+   built: "1240", text: "The drum tower, a storehouse of relics of the Buddha that Ganjin brought.", wiki: Tōshōdai-ji}
+
+# Saidai-ji, Daian-ji and the temples of the north
+- {id: saidaiji-hondo, name: Hondō of Saidai-ji, osm: w237321591, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 25, depth: 22, height: 16, roof: irimoya, cover: tiles, walls: wood, base: 1},
+   phases: [[1808, now, whole]],
+   built: "about 1798 to 1808", text: "The main hall of the great western temple, which the empress Shōtoku founded in 765 as the twin of Tōdai-ji.", wiki: Saidai-ji}
+- {id: saidaiji-pagoda, name: East pagoda of Saidai-ji, osm: w455230271, turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tou, side: 11, height: 46, storeys: 5, walls: red},
+   phases: [[772, 1502, whole], [1502, now, ruin]],
+   built: "about 772, the year a guess, burned in 1502", text: "Planned as an octagon of seven storeys and built square, with five. Its base lies before the main hall.", wiki: Saidai-ji}
+- {id: daianji-east, name: East pagoda of Daian-ji, at: [34.66581, 135.81413], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tou, side: 12, height: 70, storeys: 7, walls: red},
+   phases: [[770, 1600, whole], [1600, now, ruin]],
+   built: "later Nara period. Its end is not known; here it falls in 1600", text: "One of the two pagodas of seven storeys south of Daian-ji's great gate. Its height is a guess.", wiki: Daian-ji}
+- {id: daianji-west, name: West pagoda of Daian-ji, at: [34.66580, 135.81267], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: tou, side: 12, height: 70, storeys: 7, walls: red},
+   phases: [[790, 949, whole], [949, now, ruin]],
+   built: "end of the Nara period, burned by lightning in 949", text: "Its foundation stones went to Kashihara Jingū in 1889. Its height is a guess.", wiki: Daian-ji}
+- {id: hokkeji, name: Hokke-ji, at: [34.69240, 135.80410], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 22, depth: 14, height: 14, roof: hip, cover: tiles, walls: wood, base: 1},
+   phases: [[1601, now, whole]],
+   built: "the nunnery 745, burned in 1499 and 1506, the present hall 1601", text: "The empress Kōmyō's nunnery on the place of her father's mansion, the head of the nunneries of the provinces.", wiki: Hokke-ji}
+- {id: akishino, name: Akishino-dera, at: [34.70320, 135.77560], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 14, height: 11, roof: hip, cover: tiles, walls: wood, base: 0.8},
+   phases: [[1230, now, whole]],
+   built: "the temple by 780, burned in 1135. The hall is of the Kamakura period; the year is a guess", text: "The hall stands where the lecture hall stood, the one building the fire of 1135 spared. It holds the statue of the goddess of arts.", wiki: Akishino-dera}
+- {id: shinyakushiji, name: Shin-Yakushi-ji, osm: w343182629, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 22, depth: 15, height: 10, roof: irimoya, cover: tiles, walls: wood, base: 0.8},
+   phases: [[760, now, whole]],
+   built: "8th century; the temple was founded in 747", text: "A low hall of the Nara period, which came through the burning of 1180. Its twelve heavenly generals of clay stand in a ring around the Buddha of healing.", wiki: Shin-Yakushi-ji}
+- {id: hannyaji, name: Rōmon of Hannya-ji, osm: w398722152, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 8, depth: 5, height: 11, roof: irimoya, cover: tiles, walls: wood, storeys: 2, gate: true},
+   phases: [[1267, now, whole]],
+   built: "1267", text: "A tall, narrow gate on the road from Nara to Kyoto, after the temple burned in 1180.", wiki: Hannya-ji}
+
+# Shrines
+- {id: kasuga, name: Kasuga Taisha, at: [34.68160, 135.84835], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kairo, width: 75, depth: 60, height: 6, walls: red, cover: bark},
+   phases: [[768, now, whole]],
+   built: "768. Its halls are rebuilt in turn, the 60th time in 2015 and 2016", text: "The shrine of the Fujiwara at the foot of Mount Mikasa, behind red corridors. About 3,000 lanterns of stone and bronze line its paths and halls.", wiki: Kasuga-taisha}
+- {id: kasuga-chumon, name: Chūmon of Kasuga Taisha, osm: w1123268906, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 9, depth: 6, height: 12, roof: irimoya, cover: bark, walls: red, colours: [red, white], storeys: 2, gate: true},
+   phases: [[768, now, whole]],
+   built: "the shrine 768", text: "The red tower gate before the four main halls.", wiki: Kasuga-taisha}
+- {id: ichinotorii, name: Ichi-no-torii, at: [34.68207, 135.83487], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: otorii, width: 10, height: 7.75},
+   phases: [[1638, now, whole]],
+   built: "1638", text: "The first gate of Kasuga Taisha, at the start of its long approach through the park.", wiki: Kasuga-taisha}
+- {id: isonokami, name: Isonokami shrine, at: [34.59810, 135.85250], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 9, height: 11, roof: irimoya, cover: bark, walls: wood, base: 0.8},
+   phases: [[1200, now, whole]],
+   built: "early Kamakura period", text: "One of the oldest shrines of Japan, of the Mononobe clan, in a grove at the foot of the eastern hills.", wiki: Isonokami_Shrine}
+
+# Kuni-kyō
+- {id: kuni-daigokuden, name: Daigokuden of Kuni-kyō, at: [34.76550, 135.86180], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: kondo, width: 44.7, depth: 19.8, height: 27, roof: irimoya, cover: tiles, walls: red, base: 2.5, storeys: 2},
+   phases: [[741, 882, whole], [898, 1450, whole]],
+   built: "brought from Heijō-kyō in 741, given to the provincial temple in 748. Burned in 882, rebuilt in 898. When it was left is not known; here it stands until 1450", text: "The capital of the emperor Shōmu from 740 to 744. Its hall of state became the golden hall of the provincial temple of Yamashiro.", wiki: Kuni-kyō}
+- {id: kuni-pagoda, name: Pagoda of Yamashiro Kokubun-ji, at: [34.76480, 135.86360], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tou, side: 9.8, height: 55, storeys: 7, walls: red},
+   phases: [[750, 882, whole], [898, 1450, whole], [1450, now, ruin]],
+   built: "about 750, burned in 882, rebuilt in 898. Its height and its exact place are guesses", text: "A pagoda of seven storeys on a base 17 metres square.", wiki: Kuni-kyō}
+
+# Castles
+- {id: tamonyama, name: Tamon-yama castle, at: [34.69440, 135.83140], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tenshukaku, width: 14, depth: 12, height: 20, base: 4, storeys: 4},
+   phases: [[1564, 1577, whole]],
+   built: "1559 to 1564, pulled down in 1577", text: "The castle of Matsunaga Hisahide on the hill north of the town. A tower of four storeys here may have been one of the first castle keeps. Its look is a guess.", wiki: ja:多聞山城}
+- {id: koriyama-keep, name: Keep of Kōriyama castle, at: [34.65270, 135.77770], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: tenshukaku, width: 18, depth: 16, height: 28, base: 8, storeys: 5},
+   phases: [[1583, 1600, whole], [1600, now, ruin]],
+   built: "1583. It went to Nijō castle in Kyoto, in a year that is not known; here it goes in 1600", text: "The keep of Tsutsui Junkei. Its stone base holds gravestones and statues of the Buddha taken from the temples around. That it had five storeys is a tradition that some doubt.", wiki: Kōriyama_Castle}
+- {id: koriyama-otemon, name: Ōtemon of Kōriyama castle, osm: w363760392, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 7, height: 10, roof: irimoya, cover: tiles, walls: white, colours: [white, black], storeys: 2, gate: true},
+   phases: [[1983, now, whole]],
+   built: "rebuilt in 1983", text: "The main gate of the castle, built again with its turrets in the 1980s.", wiki: Kōriyama_Castle}
+
+# The modern city
+- {id: museum, name: Nara National Museum, osm: w97666701, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, storey: 6, wall: plaster, roof: lead},
+   phases: [[1894, now, whole]],
+   built: "1894, by Katayama Tōkuma", text: "The museum's first hall, in the manner of a French palace, in Nara Park. It shows statues of the Buddha.", wiki: Nara_National_Museum}
+- {id: nara-hotel, name: Nara Hotel, at: [34.67951, 135.83398], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 60, depth: 16, height: 15, roof: irimoya, cover: tiles, walls: white, base: 1, storeys: 2},
+   phases: [[1909, now, whole]],
+   built: "1909, by Tatsuno Kingo and Kataoka Yasushi", text: "A hotel of wood under temple roofs on a hill over Ara-ike pond, where emperors and visitors from abroad stay.", wiki: Nara_Hotel}
+- {id: old-station, name: Old Nara Station, osm: w174376109, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 20, depth: 20, height: 17, roof: pyramid, cover: tiles, walls: white, base: 0.5},
+   phases: [[1934, now, whole]],
+   built: "1934. Moved on rollers in 2004 for the raised tracks", text: "A station under a temple roof with a spire like a pagoda's. It is a tourist office now.", wiki: Nara_Station}
+- {id: station, name: Nara Station, osm: w220852400, turn: 110, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6, wall: glass, roof: flat},
+   phases: [[2010, now, whole]],
+   built: "the tracks raised in 2008 and 2010", text: "The JR station since its tracks were raised.", wiki: Nara_Station}
+- {id: prefecture, name: Nara Prefectural Office, osm: r2998627, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, storey: 4, wall: concrete, roof: flat},
+   phases: [[1965, now, whole]],
+   built: "1965, by Katayama Mitsuo", text: "The offices of the prefecture, of six storeys, on ground of Kōfuku-ji. Its roof is open for the view.", wiki: ja:奈良県庁舎}
+- {id: memorial-hall, name: Memorial Hall of Nara Women's University, osm: w450180816, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 5, wall: plaster, roof: tiles},
+   phases: [[1909, now, whole]],
+   built: "1909", text: "The wooden main hall of the women's higher normal school, now the university's memorial hall.", wiki: Nara_Women's_University}
+- {id: centennial-hall, name: Nara Centennial Hall, osm: w174376113, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, storey: 6, wall: concrete, roof: flat},
+   phases: [[1999, now, whole]],
+   built: "1999, by Arata Isozaki", text: "A long hall for concerts beside the railway, built for the city's hundredth year.", wiki: Nara_Centennial_Hall}

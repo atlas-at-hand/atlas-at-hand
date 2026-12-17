@@ -278,7 +278,9 @@ export function hyperboloid(out: Solids, { diameter, height, sections }: Of<'hyp
 
 /** A tomb of steps of stone, or of wood before it. */
 export function stepped(out: Solids, { width, depth, height, steps, stone = 'granite' }: Of<'stepped'>): void {
-  const surface = stone === 'wood' ? { ...S.wood, colour: [122, 82, 60] as const } : patterned({ ...S.granite, colour: [118, 62, 56] }, MATERIAL.blocks, 0, 0);
+  // Red granite as Lenin's, grey as Hồ Chí Minh's in Hanoi.
+  const granite = stone === 'grey' ? ([128, 126, 122] as const) : ([118, 62, 56] as const);
+  const surface = stone === 'wood' ? { ...S.wood, colour: [122, 82, 60] as const } : patterned({ ...S.granite, colour: granite }, MATERIAL.blocks, 0, 0);
   const dark = { ...S.dark, colour: [52, 40, 40] as const };
   // A low wide foot, the hall, and a temple of columns on top.
   out.box(0, 0, width, depth, -2, height * 0.45, surface, surface);

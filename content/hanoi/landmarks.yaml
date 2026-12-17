@@ -1,0 +1,433 @@
+# The landmarks of Hanoi, with the recipe each one is drawn from (web/src/city/landmarks.ts, beijing.ts, kyoto.ts and
+# xian.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come
+# from OpenStreetMap. Temples, pagodas and communal houses are drawn as halls under curved roofs (kondo), the halls of
+# the court on terraces (dian), the gates of the citadels as gatehouses. `height` is the top above the ground. Sizes are
+# published ones where the article gives them, else estimates from the outline and photographs. Halls that are gone
+# stand where excavations or old maps put them, and their look is a reconstruction.
+
+# Cổ Loa
+- {id: co-loa-palace, name: Palace of An Dương Vương, at: [21.1131, 105.8712], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: kondo, width: 24, depth: 12, height: 10, roof: gable, cover: thatch, walls: wood, base: 1},
+   phases: [[257 BCE, 179 BCE, whole], [939, 965, whole]],
+   built: "by tradition about 257 BCE", text: "Where the king of Âu Lạc held court, by tradition, by the temple to him of today. Ngô Quyền made Cổ Loa his capital again in 939. The hall is a guess.", wiki: Citadel_of_Cổ_Loa}
+- {id: co-loa-temple, name: Temple of An Dương Vương, osm: w776438252, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 10, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1600, now, whole]],
+   built: "a shrine of long standing, its halls of today from the last centuries", text: "The upper temple of Cổ Loa, to the king who built the ramparts. A festival is held here early each year.", wiki: An_Dương_Vương}
+- {id: co-loa-my-chau, name: Shrine of Mỵ Châu, at: [21.1118, 105.8702], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 8, depth: 6, height: 6, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1600, now, whole]],
+   built: "a shrine of long standing", text: "A small shrine to the king's daughter, who in the legend gave away the secret of his magic crossbow.", wiki: Citadel_of_Cổ_Loa}
+
+# Tống Bình and Đại La
+- {id: annam-seat, name: Seat of the Protectorate of Annam, at: [21.0365, 105.8392], turn: 188, rank: 2, evidence: inferred,
+   shape: {kind: kondo, width: 28, depth: 14, height: 13, roof: hip, cover: tiles, walls: red, base: 1.5},
+   phases: [[679, 939, whole]],
+   built: "679, rebuilt after raids", text: "The seat of the Tang governors, from which the Protectorate of Annam was ruled. Excavations below the imperial citadel found its foundations. The hall is a reconstruction.", wiki: Annan_(Tang_protectorate)}
+
+- {id: khai-quoc, name: Khai Quốc Pagoda, at: [21.0512, 105.8398], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: hip, cover: tiles, walls: wood, base: 0.6},
+   phases: [[544, 1615, whole]],
+   built: "544", text: "By tradition Lý Bí founded it on the bank of the Red River. In 1615 it was moved to an islet in West Lake, where it stands as Trấn Quốc. Its place on the bank and its look are estimates.", wiki: Trấn_Quốc_Pagoda}
+
+# The imperial city of the Lý, Trần and Lê
+- {id: dragon-court, name: Court before the hall of state, at: [21.03592, 105.84029], turn: 188, rank: 4, evidence: inferred,
+   shape: {kind: kairo, width: 120, depth: 122, height: 6, walls: red, cover: tiles, floor: brick},
+   phases: [[1010, 1407, whole], [1428, 1886, whole]],
+   built: "1010, rebuilt from 1428", text: "The court between the south gate and the hall of state, where officials stood in rows at audiences. Its size and its corridors are a reconstruction.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: thien-an, name: Thiên An Hall, at: [21.0365, 105.8403], turn: 188, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 36, depth: 20, height: 18, roof: hip, eaves: 2, tiles: green, terrace: [2, 1], walls: red},
+   phases: [[1010, 1407, whole]], earlier: [Càn Nguyên Hall, 1029],
+   built: "1010, renamed in 1029", text: "The hall of state of the Lý, at the heart of the palace on the hill of Nùng. The Trần kept it. Its look is a reconstruction.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: hoang-dieu, name: Halls at 18 Hoàng Diệu, at: [21.0349, 105.8378], turn: 188, rank: 3, evidence: excavated,
+   shape: {kind: kondo, width: 40, depth: 16, height: 12, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[1010, 1407, whole], [2004, now, ruin]],
+   built: "11th century", text: "Digging for a new parliament from 2002 found the foundations of halls, wells and drains from the 7th to the 19th centuries. They are kept open under roofs, and in 2010 became a World Heritage Site.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: kinh-thien, name: Kính Thiên Palace, at: [21.0366, 105.8403], turn: 188, rank: 1, evidence: excavated,
+   shape: {kind: dian, width: 40, depth: 24, height: 22, roof: hip, eaves: 2, tiles: green, terrace: [2.5, 1], walls: red},
+   phases: [[1428, 1886, whole]],
+   built: "1428, finished under Lê Thánh Tông, rebuilt in 1816", text: "The main hall of the Lê, where the court met on great days. The French pulled it down in 1886 and built on its terrace, but the steps with their stone dragons remain.", wiki: Kính_Thiên_Palace}
+- {id: doan-mon, name: Đoan Môn, osm: w696389268, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 52, depth: 18, base: 7, height: 14, style: hall, hall: [18, 9], arches: 5, walls: grey, tiles: green},
+   phases: [[1428, now, whole]],
+   built: "15th century, repaired under the Nguyễn", text: "The south gate of the forbidden city, with five arched ways through it. Excavations below it found a road of the Trần, laid with bricks of the Lý.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: bao-thien-tower, name: Báo Thiên Tower, at: [21.02860, 105.84880], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: ta, width: 14, depth: 14, height: 42, body: 10, storeys: 12, base: 2},
+   phases: [[1057, 1426, whole]],
+   built: "1057, by the chronicles", text: "A tower of twelve storeys at the pagoda of Báo Thiên, one of the great works of the Lý. It was destroyed during the Ming occupation. Its height and look are guesses.", wiki: "St._Joseph's_Cathedral,_Hanoi"}
+- {id: bao-thien, name: Báo Thiên Pagoda, at: [21.02875, 105.84845], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: kondo, width: 18, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 1},
+   phases: [[1057, 1542, whole]],
+   built: "1057", text: "A great pagoda of the Lý. It fell down in 1542 and was not repaired, and the French cleared its ruins for the cathedral.", wiki: "St._Joseph's_Cathedral,_Hanoi"}
+- {id: tran-quoc, name: Trấn Quốc Pagoda, osm: w220302249, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1615, now, whole]], earlier: [Khai Quốc Pagoda, 1615],
+   built: "founded in the 6th century on the river bank, moved to this island in 1615", text: "The oldest pagoda of the city, on a small island in West Lake reached by a causeway.", wiki: Trấn_Quốc_Pagoda}
+- {id: tran-quoc-stupa, name: Stupa of Trấn Quốc, at: [21.04778, 105.83660], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: ta, width: 4, depth: 4, height: 15, body: 3.2, storeys: 11, base: 0.8},
+   phases: [[1998, now, whole]],
+   built: "1998", text: "A tower of eleven storeys, each with Buddha statues in its niches.", wiki: Trấn_Quốc_Pagoda}
+- {id: quan-thanh, name: Quán Thánh Temple, osm: w698018288, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 12, height: 10, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1010, now, whole]],
+   built: "11th century, its bronze statue cast in 1677", text: "The temple of the guardian of the north, one of the four that guarded the city. A bronze statue of Trấn Vũ almost four metres high sits in it.", wiki: Quán_Thánh_Temple}
+- {id: bach-ma, name: Bạch Mã Temple, osm: w700840711, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 30, height: 9, roof: irimoya, cover: shingle, walls: red, base: 0.6},
+   phases: [[1010, now, whole]],
+   built: "by tradition 9th century, rebuilt in 1839", text: "The temple of the guardian of the east, on Hàng Buồm. A white horse, the story goes, showed Lý Thái Tổ where to build his walls.", wiki: "Old_Quarter,_Hanoi"}
+- {id: voi-phuc, name: Voi Phục Temple, osm: w699905206, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1010, now, whole]],
+   built: "11th century by tradition", text: "The temple of the guardian of the west, with two stone elephants kneeling before it.", wiki: Quán_Thánh_Temple}
+- {id: kim-lien, name: Kim Liên Temple, osm: w947089943, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1010, now, whole]],
+   built: "11th century by tradition", text: "The temple of the guardian of the south, by the ponds of Kim Liên.", wiki: Quán_Thánh_Temple}
+- {id: mot-cot, name: One Pillar Pagoda, osm: w697326496, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 3.6, depth: 3.6, height: 8.5, roof: irimoya, cover: shingle, walls: wood, base: 4},
+   phases: [[1049, 1954, whole], [1955, now, whole]],
+   built: "1049, rebuilt many times, last in 1955", text: "A small shrine on a single stone pillar in a square lotus pond, built by Lý Thái Tông after a dream. A soldier of the French army blew it up as the French left in 1954, and it was rebuilt the next year.", wiki: One_Pillar_Pagoda}
+- {id: lang, name: Láng Pagoda, osm: w175975025, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 20, depth: 14, height: 10, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1140, now, whole]],
+   built: "12th century", text: "A pagoda of the Lý in the village of Láng, to the monk Từ Đạo Hạnh.", wiki: Chiêu_Thiền_Pagoda}
+
+# The Temple of Literature
+- {id: van-mieu, name: Temple of Literature, osm: w702185189, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 32, depth: 10, height: 9, roof: irimoya, cover: shingle, walls: red, base: 1},
+   phases: [[1070, now, whole]],
+   built: "1070, its halls of today mostly of the 19th century", text: "A temple to Confucius, and from 1076 the Imperial Academy, the first university of the country. Its five courts lie behind one another between walls.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: van-mieu-gate, name: Văn Miếu Gate, osm: w702185143, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 5, height: 9, roof: irimoya, cover: shingle, walls: red, storeys: 2, gate: true, base: 0.5},
+   phases: [[1070, now, whole]],
+   built: "the gate of today from the 19th century", text: "The main gate of the Temple of Literature, on today's Quốc Tử Giám.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: dai-trung-mon, name: Đại Trung Môn, osm: w702185144, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 11, depth: 4, height: 7, roof: irimoya, cover: shingle, walls: red, gate: true, base: 0.5},
+   phases: [[1070, now, whole]],
+   built: "19th century", text: "The gate into the second court.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: khue-van-cac, name: Khuê Văn Các, osm: w702185155, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 6.5, depth: 6.5, height: 9, roof: irimoya, cover: shingle, walls: red, storeys: 2, gate: true, base: 0.5},
+   phases: [[1805, now, whole]],
+   built: "1805", text: "A pavilion on four white stone pillars, with a round window to each side, where poems were read. It is the symbol of the city.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: dai-thanh-mon, name: Đại Thành Môn, osm: w702185176, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 10, depth: 4, height: 7, roof: irimoya, cover: shingle, walls: red, gate: true, base: 0.5},
+   phases: [[1070, now, whole]],
+   built: "19th century", text: "The gate to the court of the temple itself, beyond the pond and the stelae of the doctors.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: thai-hoc, name: Imperial Academy, at: [21.02975, 105.83638], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 30, depth: 13, height: 11, roof: irimoya, cover: shingle, walls: red, storeys: 2, base: 0.8},
+   phases: [[1076, 1946, whole], [2000, now, whole]],
+   built: "1076, the halls of today from 2000", text: "The school of the court for the sons of nobles, later for the best scholars of the land. When the Nguyễn moved it to Huế, a shrine took its place. Its court was destroyed in 1946, and the halls were built again in 2000.", wiki: Quốc_Tử_Giám}
+
+# The Lê and the Trịnh
+- {id: trinh-palace, name: Palace of the Trịnh lords, at: [21.0228, 105.8488], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 34, depth: 18, height: 15, roof: hip, eaves: 2, tiles: green, terrace: [1.6, 1], walls: red},
+   phases: [[1599, 1787, whole]],
+   built: "about 1599", text: "The Trịnh lords ruled the north in the name of the Lê kings from this palace south of the lake. It burned in 1787 and was not built again. Where it stood exactly is debated.", wiki: Trịnh_lords}
+- {id: ba-da, name: Bà Đá Pagoda, osm: w701605967, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 22, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1054, now, whole]],
+   built: "11th century under Lý Thánh Tông, its halls of today of the 19th", text: "The pagoda of a stone lady, a statue found in the ground here under Lê Thánh Tông, the story goes.", wiki: List_of_Buddhist_temples_in_Hanoi}
+- {id: o-quan-chuong, name: Ô Quan Chưởng, osm: w700627452, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 10, base: 6, height: 10, style: hall, hall: [9, 6], arches: 3, walls: grey, tiles: grey},
+   phases: [[1749, now, whole]],
+   built: "1749, rebuilt in 1817", text: "The last of the gates in the city's wall towards the river. In 1873 an officer died defending it against the French, and the gate is named after him.", wiki: "Old_Quarter,_Hanoi"}
+- {id: dong-da, name: Đống Đa mound, osm: w29133247, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tai, width: 60, depth: 50, height: 8, top: 0.45},
+   phases: [[1789, now, whole]],
+   built: "1789", text: "By tradition the dead of the battle of Đống Đa lie in this mound, where the Tây Sơn under Quang Trung defeated the Qing army on 30 January 1789.", wiki: Battle_of_Ngọc_Hồi-Đống_Đa}
+- {id: boc, name: Bộc Pagoda, osm: w888629812, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1600, now, whole]],
+   built: "17th century, rebuilt in the 19th", text: "A village pagoda by the field of Đống Đa, with a shrine to Quang Trung.", wiki: Battle_of_Ngọc_Hồi-Đống_Đa}
+- {id: lien-phai, name: Liên Phái Pagoda, osm: w840803791, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 12, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1732, now, whole]],
+   built: "1732", text: "A pagoda founded by a lord of the Trịnh family who became a monk, with a stone tower of nine storeys.", wiki: List_of_Buddhist_temples_in_Hanoi}
+
+# The citadel of the Nguyễn
+- {id: flag-tower, name: Flag Tower of Hanoi, osm: w184959290, turn: 188, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 6, height: 33.4},
+   phases: [[1812, now, whole]],
+   built: "1805 to 1812", text: "An octagonal tower of brick on three square terraces, 33.4 metres high and 41 metres with its flagpole. It was the watchtower of the citadel, and one of the few parts of it the French kept.", wiki: Flag_Tower_of_Hanoi}
+- {id: flag-tower-base, name: Terraces of the Flag Tower, osm: w184959290, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 42.5, depth: 42.5, height: 13.3, tiers: 3, faced: true},
+   phases: [[1812, now, whole]],
+   built: "1805 to 1812", text: "Three square terraces, 42.5, 25 and 12.8 metres to a side.", wiki: Flag_Tower_of_Hanoi}
+- {id: cua-bac, name: North Gate, osm: w185531691, turn: 8, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 17, depth: 14, base: 7, height: 12, style: hall, hall: [10, 6], arches: 1, walls: grey, tiles: grey},
+   phases: [[1805, now, whole]],
+   built: "1805", text: "The only gate of the citadel still standing. Its wall still shows two marks of the French cannon of 1882.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: cua-dong, name: East Gate, at: [21.0349, 105.8454], turn: 98, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 17, depth: 14, base: 7, height: 12, style: hall, hall: [10, 6], arches: 1, walls: grey, tiles: grey},
+   phases: [[1805, 1897, whole]],
+   built: "1805", text: "One of the five gates of the citadel, pulled down with its walls.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: cua-tay, name: West Gate, at: [21.0354, 105.8346], turn: 278, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 17, depth: 14, base: 7, height: 12, style: hall, hall: [10, 6], arches: 1, walls: grey, tiles: grey},
+   phases: [[1805, 1897, whole]],
+   built: "1805", text: "One of the five gates of the citadel, pulled down with its walls.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: cua-nam, name: South Gate, at: [21.0304, 105.8390], turn: 188, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 17, depth: 14, base: 7, height: 12, style: hall, hall: [10, 6], arches: 1, walls: grey, tiles: grey},
+   phases: [[1805, 1897, whole]],
+   built: "1805", text: "One of the five gates of the citadel, pulled down with its walls.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: hau-lau, name: Hậu Lâu, osm: w185531692, turn: 188, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 15, depth: 8, height: 13, roof: hip, cover: tiles, walls: white, storeys: 3, base: 0.6},
+   phases: [[1821, now, whole]],
+   built: "1821, rebuilt by the French", text: "The tower of the princesses, behind the hall of the palace.", wiki: Imperial_Citadel_of_Thăng_Long}
+- {id: ngoc-son, name: Ngọc Sơn Temple, osm: w178995262, turn: 220, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 15, depth: 15, height: 9, roof: irimoya, cover: shingle, walls: red, base: 0.8},
+   phases: [[1800, now, whole]],
+   built: "early 19th century, repaired in 1864", text: "A temple on Jade Island in the lake, to Trần Hưng Đạo and to the god of literature. The red Thê Húc bridge leads to it.", wiki: Ngọc_Sơn_Temple}
+- {id: thap-rua, name: Turtle Tower, osm: w178995269, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 5, height: 8, steps: 3},
+   phases: [[1886, now, whole]],
+   built: "1886", text: "A small tower of brick on an islet in the middle of the lake, recalling the turtle that took back the sword of Lê Lợi.", wiki: Turtle_Tower}
+- {id: viet-dong, name: Việt Đông guild hall, osm: w700840708, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 30, height: 9, roof: gable, cover: tiles, walls: wood, base: 0.4},
+   phases: [[1800, now, whole]],
+   built: "about 1800", text: "The meeting hall of the merchants from Canton, in the old quarter.", wiki: "Old_Quarter,_Hanoi"}
+
+# The French years
+- {id: cathedral, name: St. Joseph's Cathedral, osm: w28912942, turn: 92, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 21, depth: 64, height: 20, towers: [31.5, 31.5]},
+   phases: [[1886, now, whole]],
+   built: "1884 to 1886", text: "A neo-Gothic church built on the ground of the Báo Thiên pagoda, with two square towers.", wiki: "St._Joseph's_Cathedral,_Hanoi"}
+- {id: dragon-house, name: Dragon House, osm: w696798127, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1886, now, whole]],
+   built: "after 1886", text: "The French artillery built its headquarters on the terrace of Kính Thiên, between the stone dragons of its steps.", wiki: Kính_Thiên_Palace}
+- {id: dong-xuan, name: Đồng Xuân Market, osm: w1255852379, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat},
+   phases: [[1889, 1994, whole], [1996, now, whole]],
+   built: "1889, rebuilt after a fire in 1994", text: "The largest covered market of the city, at the north end of the old quarter. A fire in 1994 left only its front.", wiki: Đồng_Xuân_Market}
+- {id: water-tower, name: Hàng Đậu water tower, osm: w242518340, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: brick, roof: flat},
+   phases: [[1894, now, whole]],
+   built: "1894", text: "A round water tower of brick at the edge of the old quarter, about 21 metres high.", wiki: "Old_Quarter,_Hanoi"}
+- {id: hoa-lo, name: Hỏa Lò Prison, osm: w340128580, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles},
+   phases: [[1896, now, whole]],
+   built: "1896 to 1901, mostly pulled down in the 1990s", text: "The French held Vietnamese prisoners here. During the American war it held captured pilots, who called it the Hanoi Hilton. Its gate and some cells are a museum.", wiki: Hỏa_Lò_Prison}
+- {id: bat-giac, name: Octagon house, osm: w571030204, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 18, height: 9},
+   phases: [[1898, now, whole]],
+   built: "1898", text: "A pavilion of the French years in the botanical garden.", wiki: Ba_Đình_district}
+- {id: presidential-palace, name: Presidential Palace, osm: w37629570, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 5, wall: plaster, roof: tiles},
+   phases: [[1906, now, whole]], earlier: [Palace of the Governor-General of Indochina, 1954],
+   built: "1900 to 1906", text: "Built for the French governor-general, in yellow plaster. Hồ Chí Minh would not live in it, but received guests here.", wiki: "Presidential_Palace,_Hanoi"}
+- {id: long-bien-station, name: Long Biên station, osm: w968898255, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1902, now, whole]],
+   built: "1902", text: "The station at the city end of the Long Biên bridge.", wiki: Long_Biên_Bridge}
+- {id: hanoi-station, name: Hanoi station, osm: w220305168, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1902, 1972, whole], [1976, now, whole, {kind: outline, height: 15, wall: concrete, roof: flat}]],
+   built: "1902, its middle rebuilt in 1976", text: "The main station, at the end of the railway from Saigon. American bombs destroyed its middle hall in December 1972.", wiki: Hanoi_railway_station}
+- {id: metropole, name: Hotel Métropole, osm: w643142345, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 30, height: 17, style: plaster, roof: slate},
+   phases: [[1901, now, whole]],
+   built: "1901", text: "The grand hotel of the French city, on Ngô Quyền.", wiki: Sofitel_Legend_Metropole_Hanoi}
+- {id: opera, name: Hanoi Opera House, osm: w37933050, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, storey: 6, wall: plaster, roof: lead},
+   phases: [[1911, now, whole]],
+   built: "1901 to 1911", text: "Built on the model of the Palais Garnier in Paris. On 19 August 1945 a rally in the square before it began the Việt Minh's rising in the city.", wiki: Hanoi_Opera_House}
+- {id: supreme-court, name: Palace of Justice, osm: w1088847126, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, storey: 6, wall: plaster, roof: tiles},
+   phases: [[1906, now, whole]],
+   built: "about 1906", text: "The French law courts, today the Supreme People's Court.", wiki: Supreme_People's_Court_of_Vietnam}
+- {id: bac-bo-phu, name: Bắc Bộ Phủ, osm: w704153616, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 6, wall: plaster, roof: tiles},
+   phases: [[1919, now, whole]],
+   built: "1918 to 1919", text: "The palace of the French resident superior of Tonkin. The crowds took it on 19 August 1945. Today it is a guest house of the government.", wiki: Tonkin_Palace}
+- {id: indochina-university, name: University of Indochina, at: [21.02420, 105.85940], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 30, height: 18, style: plaster, roof: hip},
+   phases: [[1926, now, whole]],
+   built: "1923 to 1926", text: "The first modern university of French Indochina.", wiki: "Vietnam_National_University,_Hanoi"}
+- {id: history-museum, name: National Museum of Vietnamese History, osm: w37933258, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: block, width: 46, depth: 32, height: 18, style: plaster, roof: hip},
+   phases: [[1932, now, whole]], earlier: [Louis Finot Museum, 1958],
+   built: "1925 to 1932", text: "Built for the French School of the Far East, in a mix of French and Asian styles, with an octagonal hall.", wiki: Vietnam_National_Museum_of_History}
+- {id: state-bank, name: State Bank of Vietnam, osm: w170207454, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6, wall: plaster, roof: flat},
+   phases: [[1930, now, whole]], earlier: [Bank of Indochina, 1954],
+   built: "about 1930", text: "The Hanoi branch of the Bank of Indochina, in the art deco style of its years.", wiki: State_Bank_of_Vietnam}
+- {id: ministry-of-finance, name: Ministry of Foreign Affairs, osm: w697572004, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 5, wall: plaster, roof: tiles},
+   phases: [[1925, now, whole]],
+   built: "about 1925", text: "Built for the French finance office of Indochina, in an Indochinese style.", wiki: Ministry_of_Foreign_Affairs_(Vietnam)}
+- {id: cua-bac-church, name: Cửa Bắc Church, osm: w698018249, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [0, 0], side: 7, height: 30}]},
+   phases: [[1932, now, whole]],
+   built: "1930 to 1932", text: "A church of the French architect Ernest Hébrard, with a square bell tower and a dome.", wiki: Cửa_Bắc_Church}
+- {id: ham-long, name: Hàm Long Church, osm: w944513319, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: cathedral, width: 14, depth: 38, height: 14, towers: [28, 0]},
+   phases: [[1934, now, whole]],
+   built: "1934", text: "A church of the French years in the south of the city.", wiki: Hàm_Long_Church}
+- {id: quan-su, name: Quán Sứ Pagoda, osm: w704134588, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 24, depth: 30, height: 14, roof: irimoya, cover: shingle, walls: wood, storeys: 2, base: 1.5},
+   phases: [[1942, now, whole]],
+   built: "1936 to 1942 on an older pagoda", text: "The seat of the Buddhist church of Vietnam, on the site of a house for envoys of the 15th century.", wiki: Quán_Sứ_Pagoda}
+- {id: hang-day, name: Hàng Đẫy Stadium, osm: w186664791, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 140, height: 14, field: [105, 68]},
+   phases: [[1934, now, whole]],
+   built: "1934", text: "The city's football ground since the French years.", wiki: Hàng_Đẫy_Stadium}
+
+# Since 1954
+- {id: stilt-house, name: Hồ Chí Minh's stilt house, osm: w207178342, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 11, depth: 7, height: 8, roof: hip, cover: tiles, walls: wood, base: 2.5},
+   phases: [[1958, now, whole]],
+   built: "1958", text: "A plain wooden house on posts behind the palace, where Hồ Chí Minh lived and worked from 1958 until his death in 1969.", wiki: "Presidential_Palace,_Hanoi"}
+- {id: ba-dinh-hall, name: National Assembly House, osm: w695966191, turn: 278, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, storey: 6, wall: marble, roof: flat},
+   phases: [[1963, 2008, whole, {kind: block, width: 66, depth: 50, height: 14, style: columns}], [2014, now, whole]], earlier: [Ba Đình Hall, 2008],
+   built: "Ba Đình Hall 1963, the National Assembly House 2009 to 2014", text: "The parliament met in Ba Đình Hall from 1963. It was pulled down in 2008 for a new building, on a new site. The halls at 18 Hoàng Diệu were found in 2002 to 2004, on the first site planned for it.", wiki: National_Assembly_Building_of_Vietnam}
+- {id: mausoleum, name: Ho Chi Minh Mausoleum, osm: w37625751, turn: 98, rank: 1, evidence: standing,
+   shape: {kind: stepped, width: 41, depth: 41, height: 21.6, steps: 3, stone: grey},
+   phases: [[1975, now, whole]],
+   built: "1973 to 1975", text: "Hồ Chí Minh's body lies here, against his own wish to be cremated. It faces Ba Đình Square, where he declared independence on 2 September 1945.", wiki: Ho_Chi_Minh_Mausoleum}
+- {id: hcm-museum, name: Ho Chi Minh Museum, osm: w37629143, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6, wall: marble, roof: flat},
+   phases: [[1990, now, whole]],
+   built: "1990", text: "A museum of his life, in white stone, opened for the hundredth year of his birth.", wiki: Ho_Chi_Minh_Museum}
+- {id: friendship-palace, name: Vietnam-Soviet Friendship Cultural Palace, osm: w228075195, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 110, depth: 70, height: 24, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "1985", text: "A hall for congresses and concerts, a gift of the Soviet Union.", wiki: "Grand_Palais_(Hanoi)"}
+- {id: daewoo, name: Daewoo Hotel, osm: w727578326, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 62, storey: 3.6, wall: concrete, roof: flat},
+   phases: [[1996, now, whole]],
+   built: "1996", text: "For years the tallest building of the city, built by a Korean company after Đổi Mới.", wiki: Ba_Đình_district}
+- {id: hanoi-towers, name: Hanoi Towers, osm: w37933626, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 36, depth: 28, height: 96, form: blade},
+   phases: [[1999, now, whole]],
+   built: "1999", text: "Towers of flats and offices, of 27 and 14 storeys, built where most of the Hỏa Lò prison stood.", wiki: Hỏa_Lò_Prison}
+- {id: my-dinh, name: Mỹ Đình National Stadium, osm: w533838254, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 240, width: 210, height: 35, field: [105, 68]},
+   phases: [[2003, now, whole]],
+   built: "2003", text: "Built for the Southeast Asian Games of 2003.", wiki: Mỹ_Đình_National_Stadium}
+- {id: convention-center, name: National Convention Center, osm: w208251764, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 200, depth: 100, height: 30, style: glass},
+   phases: [[2006, now, whole]],
+   built: "2004 to 2006", text: "Built for the summit of Asia-Pacific leaders in 2006, under a long wave of a roof.", wiki: Vietnam_National_Convention_Center}
+- {id: hanoi-museum, name: Hanoi Museum, osm: w208255133, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, storey: 7, wall: glass, roof: flat},
+   phases: [[2010, now, whole]],
+   built: "2010", text: "A museum of the city, shaped as an upturned pyramid, opened for its thousandth year.", wiki: Hanoi_Museum}
+- {id: keangnam, name: Keangnam Hanoi Landmark Tower, at: [21.01695, 105.78390], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 64, depth: 40, height: 345, form: vault},
+   phases: [[2012, now, whole]],
+   built: "2007 to 2012", text: "The tallest building of the country when it was finished, 345 metres to its roof.", wiki: Landmark_72}
+- {id: lotte, name: Lotte Center Hanoi, osm: w727570329, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 60, depth: 40, height: 272, form: peaked},
+   phases: [[2014, now, whole]],
+   built: "2010 to 2014", text: "A tower of 65 floors on Liễu Giai, with a glass floor to look down from at the top.", wiki: Lotte_Center_Hanoi}
+- {id: ly-thai-to, name: Statue of Lý Thái Tổ, at: [21.02770, 105.85370], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 10},
+   phases: [[2004, now, whole]],
+   built: "2004", text: "The founder of Thăng Long in bronze, by the lake, cast for the coming thousandth year of the city.", wiki: Lý_Thái_Tổ}
+
+# More of the old city and its villages
+- {id: stelae-west, name: Stelae of the doctors, at: [21.02878, 105.83568], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 4, depth: 34, height: 4.5, roof: gable, cover: shingle, walls: red, gate: true, base: 0.4},
+   phases: [[1484, now, whole]],
+   built: "from 1484", text: "Stone stelae on the backs of turtles beside the pond, with the names of those who passed the court's highest examinations from 1442 to 1779. 82 of them remain.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: stelae-east, name: Stelae of the doctors, east row, at: [21.02886, 105.83626], turn: 110, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 4, depth: 34, height: 4.5, roof: gable, cover: shingle, walls: red, gate: true, base: 0.4},
+   phases: [[1484, now, whole]],
+   built: "from 1484", text: "The other row of stelae, east of the pond.", wiki: "Temple_of_Literature,_Hanoi"}
+- {id: thap-but, name: Pen Tower, at: [21.03110, 105.85290], turn: 240, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 3, height: 9, steps: 3, stone: true},
+   phases: [[1865, now, whole]],
+   built: "1865", text: "A stone tower shaped as a writing brush, at the way to Ngọc Sơn Temple, raised by the scholar Nguyễn Văn Siêu.", wiki: Ngọc_Sơn_Temple}
+- {id: bao-an, name: Báo Ân Pagoda, at: [21.02640, 105.85330], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: kondo, width: 20, depth: 14, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1846, 1888, whole]],
+   built: "1842 to 1846", text: "A large pagoda on the east shore of the lake, pulled down by the French to make way for their offices. Only its small tower remains.", wiki: Hoàn_Kiếm_Lake}
+- {id: hoa-phong, name: Hòa Phong Tower, at: [21.02660, 105.85300], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 4.5, height: 11, steps: 3},
+   phases: [[1846, now, whole]],
+   built: "1846", text: "The tower of three storeys left from the Báo Ân pagoda, by the lake's east shore.", wiki: Hoàn_Kiếm_Lake}
+- {id: hai-ba-trung, name: Hai Bà Trưng Temple, at: [21.01280, 105.85980], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1819, now, whole]],
+   built: "founded about 1160 under Lý Anh Tông, here since the 19th century", text: "The temple of the Trưng sisters, who rose against the Han in the year 40.", wiki: Hai_Bà_Trưng_Temple_(Đồng_Nhân)}
+- {id: tay-ho, name: Phủ Tây Hồ, osm: w941901613, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: red, base: 0.8},
+   phases: [[1700, now, whole]],
+   built: "17th century", text: "A temple to the Mother Goddess Liễu Hạnh on a spit of land in West Lake, crowded at the new year.", wiki: West_Lake_(Hanoi)}
+- {id: yen-phu, name: Yên Phụ communal house, osm: w894857495, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1700, now, whole]],
+   built: "by tradition 18th century", text: "The communal house of the village of Yên Phụ, on the dike between West Lake and the river.", wiki: Vietnamese_communal_house}
+- {id: ngu-xa, name: Ngũ Xã communal house, osm: w700671931, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1700, now, whole]],
+   built: "by tradition 18th century", text: "The communal house of the five villages of bronze casters who settled by Trúc Bạch Lake.", wiki: Vietnamese_communal_house}
+- {id: bach-mai, name: Bạch Mai Hospital, osm: w218625367, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 90, depth: 18, height: 14, style: plaster, roof: hip},
+   phases: [[1911, now, whole]],
+   built: "1911", text: "The largest hospital of the north. B-52 bombs hit it on 22 December 1972 and killed patients and staff.", wiki: Bạch_Mai_Hospital}
+- {id: gia-lam, name: Gia Lâm Airport, osm: w217455233, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 70, depth: 20, height: 10, style: plaster},
+   phases: [[1936, now, whole]],
+   built: "1936", text: "The French airfield across the river, and the city's airport until Nội Bài took over in the 1970s.", wiki: Gia_Lam_Airport}
+- {id: hust, name: Hanoi University of Science and Technology, osm: r16092230, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 100, depth: 16, height: 16, style: flats},
+   phases: [[1960, now, whole]],
+   built: "founded in 1956", text: "The first technical university of the north, built with help from the Soviet Union.", wiki: Hanoi_University_of_Science_and_Technology}
+- {id: fine-arts, name: Vietnam National Fine Arts Museum, osm: w700145152, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 20, height: 14, style: plaster, roof: hip},
+   phases: [[1937, now, whole]],
+   built: "in the 1930s as a boarding school, a museum since 1966", text: "A building of the French years, its roofs in Vietnamese style, across from the Temple of Literature.", wiki: Vietnam_National_Museum_of_Fine_Arts}
+- {id: women-museum, name: Vietnamese Women's Museum, osm: w704147278, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 30, height: 18, style: concrete},
+   phases: [[1995, now, whole]],
+   built: "1995", text: "A museum of the lives of women in Vietnam.", wiki: Vietnamese_Women's_Museum}
+- {id: ethnology, name: Vietnam Museum of Ethnology, osm: w339936730, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 70, depth: 40, height: 14, style: plaster},
+   phases: [[1997, now, whole]],
+   built: "1997", text: "A museum of the country's 54 peoples, with their houses built in its garden.", wiki: Vietnam_Museum_of_Ethnology}
+- {id: military-museum, name: Vietnam Military History Museum, osm: w1148571536, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 160, depth: 90, height: 30, style: concrete},
+   phases: [[2024, now, whole]],
+   built: "2024", text: "The new army museum on the Thăng Long avenue, which took over from the old one by the Flag Tower.", wiki: Vietnam_Military_History_Museum}
+- {id: dai-yen, name: Đại Yên communal house, osm: w698659336, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "The communal house of the village of Đại Yên, where the men of the village met and kept the shrine of its guardian spirit.", wiki: Vietnamese_communal_house}
+- {id: lieu-giai, name: Liễu Giai communal house, osm: w257715376, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 10, depth: 7, height: 7, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "The communal house of the village of Liễu Giai, west of the citadel.", wiki: Vietnamese_communal_house}
+- {id: kim-ngan, name: Kim Ngân communal house, osm: w700840685, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 10, depth: 30, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.4},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "The communal house of the silversmiths of Hàng Bạc, deep behind the fronts of the street.", wiki: "Old_Quarter,_Hanoi"}
+- {id: ba-kieu, name: Bà Kiệu Temple, osm: r16640104, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: red, base: 0.6},
+   phases: [[1800, now, whole]],
+   built: "date not known", text: "A temple of the Mother Goddess across the street from the lake's east shore.", wiki: Hoàn_Kiếm_Lake}
+- {id: kim-son, name: Kim Sơn Pagoda, osm: w1286509472, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "A village pagoda west of the citadel, among the houses of Kim Mã.", wiki: List_of_Buddhist_temples_in_Hanoi}
+- {id: thanh-nhan, name: Thanh Nhàn Pagoda, osm: w862095211, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "A village pagoda in the fields west of the city, now among the houses of Giảng Võ.", wiki: List_of_Buddhist_temples_in_Hanoi}
+- {id: chua-vua, name: Vua Pagoda, osm: w1273307132, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "A pagoda of the old south of the city, named, it is said, after a king of the Lê who lived here as a commoner.", wiki: List_of_Buddhist_temples_in_Hanoi}
+- {id: phuc-khanh, name: Phúc Khánh Pagoda, osm: w1140667038, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 10, height: 8, roof: irimoya, cover: shingle, walls: wood, base: 0.6},
+   phases: [[1700, now, whole]],
+   built: "date not known", text: "A pagoda by the south-west gate of the old ramparts, at today's Ngã Tư Sở.", wiki: List_of_Buddhist_temples_in_Hanoi}
+- {id: bat-trang, name: Bát Tràng communal house, at: [20.97935, 105.91470], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 20, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1720, now, whole]],
+   built: "18th century", text: "The communal house of the potters' village of Bát Tràng, on the left bank of the river, making ceramics since the 14th century or before. Its place here is approximate.", wiki: Bát_Tràng}
+- {id: phu-dong, name: Phù Đổng Temple, at: [21.05640, 105.95900], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 18, depth: 12, height: 9, roof: irimoya, cover: shingle, walls: wood, base: 0.8},
+   phases: [[1600, now, whole]],
+   built: "date not known", text: "The temple of Thánh Gióng, the child hero of legend who drove off invaders on an iron horse. Its festival is on UNESCO's list of intangible heritage. Its place here is approximate.", wiki: Gióng_Festival}

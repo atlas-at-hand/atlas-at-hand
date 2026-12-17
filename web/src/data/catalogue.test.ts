@@ -151,7 +151,7 @@ describe('gridLayers', () => {
 
   it('describes each layer for the renderer, with full URLs', () => {
     expect(gridLayers('dev', active(terrain, coast, ice))).toEqual([
-      { kind: 'relief', grid: '/data/dev/t.webp', terrain: '/data/dev/terrain/a.json', ramp: terrain.ramp },
+      { kind: 'relief', grid: '/data/dev/t.webp', terrain: '/data/dev/terrain/a.json', ramp: terrain.ramp, floatingIsSea: false },
       { kind: 'coast', grid: '/data/dev/c.webp', terrain: '/data/dev/terrain/a.json', colour: '#123456', floatingIsSea: true },
       { kind: 'extent', grid: '/data/dev/i.webp', grounded: '#eeeeee', floating: '#0000ff' },
     ]);

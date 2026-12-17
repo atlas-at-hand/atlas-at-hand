@@ -28,6 +28,8 @@ const COVERS: Record<Cover, Surface> = {
 const WALLS: Record<Walls, Colour> = { red: [184, 66, 44], wood: [104, 80, 60], white: [232, 228, 216], gold: [214, 172, 72], black: [52, 48, 46] };
 const PLINTH = tone(MATERIAL.blocks, [176, 170, 158]);
 const GRAVEL = tone(MATERIAL.terrace, [222, 218, 206]);
+// The floors of courts: white gravel in Japan, and brick or beaten earth in Vietnam.
+const FLOORS = { gravel: GRAVEL, brick: tone(MATERIAL.terrace, [150, 114, 92]), earth: tone(MATERIAL.terrace, [164, 146, 116]) };
 const BEAMS = tone(MATERIAL.plain, [70, 54, 44]);
 const STONE = tone(MATERIAL.blocks, [150, 146, 136]);
 const WATER = { ...S.water, colour: [72, 112, 116] as Colour };
@@ -260,10 +262,10 @@ export function shinden(out: Solids, { width, depth, height, cover = 'bark', pon
 }
 
 /** Roofed corridors (kairo) around a court of white gravel, with a gate in the middle of the front and the back. */
-export function kairo(out: Solids, { width, depth, height, walls = 'red', cover = 'tiles' }: Of<'kairo'>, look: Look): void {
+export function kairo(out: Solids, { width, depth, height, walls = 'red', cover = 'tiles', floor = 'gravel' }: Of<'kairo'>, look: Look): void {
   const roofs = COVERS[cover];
   const wide = Math.max(4, Math.min(width, depth) * 0.06);
-  out.box(0, 0, width - 2 * wide, depth - 2 * wide, -1, 0.15, GRAVEL);
+  out.box(0, 0, width - 2 * wide, depth - 2 * wide, -1, 0.15, FLOORS[floor]);
   const sides: [number, number, number, number][] = [
     [0, -depth / 2 + wide / 2, width, wide], [0, depth / 2 - wide / 2, width, wide],
     [-width / 2 + wide / 2, 0, wide, depth - 2 * wide], [width / 2 - wide / 2, 0, wide, depth - 2 * wide],

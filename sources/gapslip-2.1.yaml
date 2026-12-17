@@ -17,33 +17,37 @@ citation: >-
   sheet reconstruction for the past 80 000 years. Nature Communications 12,
   1199. doi:10.1038/s41467-021-21469-w. Also cite the data release,
   doi:10.5281/zenodo.10121689.
-licence:
-  unknown: >-
-    The two provider documents disagree. LICENSE.txt in the V2.1 zip and on
-    GitHub is CC BY-SA 4.0. The Zenodo record metadata says CC BY 4.0. No
-    document explains the difference. Both permit redistribution, derived
-    products and format conversion with attribution. CC BY-SA would require
-    any published copy, subset or derived points layer to carry CC BY-SA 4.0.
-    The zip also bundles GSHHG coastlines under LGPL-3.0 in GIS/coastlines/.
-licence_url:
-  unknown: >-
-    CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) per
-    LICENSE.txt, or CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
-    per Zenodo, until the author settles which applies.
-redistribution:
-  unknown: >-
-    Permitted under both candidate licences, but the conditions differ
-    (share-alike or not). Recorded as unknown until the licence conflict is
-    resolved.
-derived_products:
-  unknown: >-
-    Permitted under both candidate licences. Under CC BY-SA, residual tables
-    and point layers built from the records would themselves be CC BY-SA 4.0.
-exports:
-  unknown: >-
-    Format conversion (GeoJSON, GeoParquet) is permitted under both candidate
-    licences. Under CC BY-SA the exported files must carry CC BY-SA 4.0 and a
-    note that they were modified.
+licence: >-
+  CC BY-SA 4.0, the stricter of two statements, recorded by the owner on
+  2026-12-17. LICENSE.txt in the V2.1 zip and on GitHub opens with
+  "Attribution-ShareAlike 4.0 International"; the Zenodo API for record
+  10121689 says "license": {"id": "cc-by-4.0"}. CC BY 4.0 section 3(a)(4)
+  lets an adapter apply its own licence to adapted material, so publishing
+  the atlas's layer under CC BY-SA 4.0 satisfies both. The question which
+  governs is in docs/permission-requests.md. Credit Gowan with the citations
+  above and the DOI, link the licence, say what was changed, and add no terms.
+  Two regional sets inside GAPSLIP were deposited under a non-commercial
+  licence, and their rows stay out of everything published
+  (atlas.importers.gapslip.NON_COMMERCIAL) until the author says they may be
+  passed on: Baranskaya et al. 2018, Russian Arctic (Mendeley Data
+  10.17632/9878ptjg5m, "Attribution-NonCommercial 3.0 Unported"; all 605 rows
+  of Eurasian_Arctic), and Mann et al. 2019, SEAMIS (Mendeley Data
+  10.17632/mr247yy42x, "CC BY NC 3.0"; 445 of the 611 rows of Southeast_Asia,
+  those citing MannEtal2019; the HOLSEA copy on Zenodo, 14999749, says CC BY
+  4.0, which conflicts). The other deposits checked are CC BY 4.0: Vacchi et
+  al. 2018, eastern Canada (10.17632/fx4hcmf4bv), Rosentau et al. 2021,
+  Baltic (10.5880/gfz.1.3.2020.003), and Hijma and Cohen 2019, Rhine-Meuse
+  (the publisher's data box). Engelhart and Horton 2012, Vink et al. 2007,
+  Lewis et al. 2013, Briggs and Tarasov 2013 and Hibbert et al. 2016 came as
+  journal supplements with no licence of their own. Shennan et al. 2018
+  (Britain and Ireland, 10.17632/rfw98r8g83, CC BY-NC 3.0), Vacchi et al. 2018
+  (western Mediterranean, 10.17632/7sj3wb3mjs, CC BY-NC 3.0) and Joy 2019
+  (Gulf of Mexico) are not in V2.1: no row cites them. The GSHHG
+  coastlines in GIS/coastlines/ are LGPL-3.0 and are not used.
+licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
 spatial_coverage: >-
   Point observations in 12 regions, dense in formerly glaciated North
   America, Greenland, the Baltic and North Sea, the Russian Arctic and

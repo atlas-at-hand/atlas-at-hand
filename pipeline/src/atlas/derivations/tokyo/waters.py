@@ -37,8 +37,8 @@ def today(features: list[Feature], inland: list[BaseGeometry], heights: ground.G
     return sea, shapely.union_all([sea, *inland]).buffer(1).buffer(-1).simplify(0.5)
 
 
-def waters(features: list[Feature], geography: dict, water: BaseGeometry) -> shores.Waters:
-    """Today's water and the water until each of AGES."""
+def waters(features: list[Feature], geography: dict, water: BaseGeometry, ages: tuple[int, ...] = AGES) -> shores.Waters:
+    """Today's water and the water until each of `ages`, by default Tokyo's. Amsterdam's derivation uses it too."""
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
         if _is_water(f) and (name := f.tags.get("name")):
@@ -72,11 +72,11 @@ def waters(features: list[Feature], geography: dict, water: BaseGeometry) -> sho
     _AGES.update(water=water, fills=fills, gone=gone, later=later, islands=islands)
     try:
         gc.freeze()
-        with ProcessPoolExecutor(min(len(AGES), common.worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
-            ages = list(zip(AGES, pool.map(_age, AGES), strict=True))
+        with ProcessPoolExecutor(min(len(ages), common.worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
+            made = list(zip(ages, pool.map(_age, ages), strict=True))
     finally:
         _AGES.clear()
-    return shores.Waters(water, ages)
+    return shores.Waters(water, made)
 
 
 # What the workers of `waters` share.

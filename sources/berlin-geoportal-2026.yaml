@@ -1,0 +1,45 @@
+id: berlin-geoportal-2026
+name: Open geodata of the State of Berlin, buildings and history
+version: The layers of the state's map services (gdi.berlin.de) as served in December 2026
+reviewed_on: 2026-12-17
+url: https://www.berlin.de/sen/sbw/stadtdaten/geoportal/
+doi:
+  unknown: The state gives none.
+citation: >-
+  Geoportal Berlin / Gebäudehöhen (Umweltatlas); Gebäudealter der Wohnbebauung (Umweltatlas); Verlauf der Berliner
+  Mauer, 1989; Städtebauliche Entwicklung (scans of the maps of "Städtebauliche Entwicklung Berlins seit 1650 in
+  Karten"). Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin.
+licence: Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)
+licence_url: https://www.govdata.de/dl-de/zero-2-0
+# Each of the four datasets is under dl-de/zero-2-0 in the state's catalogue (datenregister.berlin.de), which allows any
+# use without conditions. The atlas names the source anyway (NOTICE.md).
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  The State of Berlin. The maps of its development cover only the historic middle, a window of 3.3 by 3.1 km from
+  the Charité to Moritzplatz and from the Brandenburg Gate to Alexanderplatz.
+temporal_coverage: >-
+  Buildings and heights as surveyed by laser scanning and the cadastre about 2020 to 2024; the ages of the houses of each
+  block up to 2015; the border installations as on an aerial picture of 25 April 1989; the built-up middle about 1650,
+  1690, 1750, 1800, 1850, 1880, 1910, 1940 and 1986, and the damage to its buildings in 1945.
+time_slices: >-
+  One per layer, and one map per year listed above. The ages of the houses of a block are counted per decade, with all
+  before 1901 in one class.
+bp_epoch: not_applicable
+grid_spacing: >-
+  The vector layers are not gridded. The maps are asked from the map service at one metre per pixel; they were drawn at
+  about 1:5,000.
+cell_registration: not_gridded
+horizontal_crs: EPSG:4326 as the map services are asked for the vector layers; EPSG:25833 for the maps.
+vertical_reference: >-
+  Heights of buildings are metres from the ground beside them to the ridge of the roof, from laser scanning.
+method: >-
+  The heights and roof forms come from the state's 3D model of buildings (LoD2), whose outlines are the cadastre's. The
+  ages of houses were counted from the state's records per block of the map 1:5,000. The Wall was traced by hand from
+  an aerial picture of 1989 onto the map 1:5,000. The maps of the development of the middle were drawn for a book of
+  the Senate in the 1980s from historic plans, and later scanned and placed on today's map.
+uncertainty: >-
+  Qualitative. A few buildings have no height. The border strip is not exact to the parcel. The old maps are
+  reconstructions on a modern base map and can be off by some metres, and their colours mark kinds of use, not single
+  houses, until 1940.
