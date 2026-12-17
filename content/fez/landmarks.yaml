@@ -1,0 +1,288 @@
+# The landmarks of Fez, with the recipe each one is drawn from (web/src/city/landmarks.ts and fez.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from OpenStreetMap. A
+# mosque's front looks away from Mecca: the prayer hall of the old mosques of Fez lies to the south-east of the court,
+# so their fronts look north-west, and the hall is at the back. Their sizes are published ones where the articles give
+# them, or those of today's outline. The plans of the Idrisid buildings, of most buildings that are gone and of the
+# palace of the sultans, which nobody may enter, are estimates.
+# New here: the mosques and madrasas of the Maghreb under green tiles with square minarets (jamaa), houses and palaces
+# around a garden court (riad) and the dye pits of a tannery (tannery).
+
+# The Qarawiyyin and the shrines around it
+- {id: qarawiyyin, name: Qarawiyyin Mosque, osm: w574668246, turn: 343, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 88, depth: 74, height: 9, court: [46, 20], aisles: 10, nave: 7, minaret: {at: [-26, 28], height: 26.75, side: 5.5}},
+   phases: [[859, 956, whole, {kind: jamaa, width: 36, depth: 32, height: 7, court: [16, 10], aisles: 4}],
+     [956, 1143, whole, {kind: jamaa, width: 70, depth: 52, height: 8, court: [36, 18], aisles: 7, minaret: {at: [-20, 18], height: 26.75, side: 5.5}}],
+     [1143, now, whole]],
+   built: "founded in 857 or 859, enlarged in 956 and from 1134 to 1143",
+   text: "By tradition Fatima al-Fihri, a woman from Kairouan, founded the mosque in 857 or 859. It became the city's main mosque and a place of learning, today a state university. The Almoravid ruler Ali ibn Yusuf lengthened the prayer hall to ten aisles. From the street little of it shows but its green roofs and its minaret of 956.", wiki: University_of_al-Qarawiyyin}
+- {id: qarawiyyin-library, name: Qarawiyyin Library, osm: w486051888, turn: 343, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1590, now, whole]],
+   built: "begun in the late 16th century, mostly from 1940 to 1949",
+   text: "The library behind the mosque's south wall, begun by the Saadian sultan Ahmad al-Mansur. Most of the building is from an enlargement for Mohammed V, opened in 1949.", wiki: University_of_al-Qarawiyyin}
+- {id: moulay-idris, name: Zawiya of Moulay Idris II, osm: r8161914, turn: 347, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 38, depth: 34, height: 9, court: [16, 10], minaret: {at: [14, 13], height: 36, side: 5}, pyramid: {at: [0, -8], side: 12, top: 24}},
+   phases: [[809, 1308, whole, {kind: jamaa, width: 20, depth: 18, height: 7, aisles: 3}],
+     [1308, 1717, whole, {kind: jamaa, width: 32, depth: 30, height: 8, court: [14, 9], minaret: {at: [12, 11], height: 22, side: 4.5}}],
+     [1720, now, whole]],
+   built: "the mosque of Idris II, perhaps 808 or 809, rebuilt after 1308 and from 1717 to 1720",
+   text: "The shrine of Idris II, who founded the town on the west bank. It was his mosque, and his tomb was found there in 1437. Moulay Ismail rebuilt it from 1717 to 1720, with the tallest minaret of the old city and the great green pyramid over the tomb.", wiki: Zawiya_of_Moulay_Idris_II}
+- {id: tijani, name: Zawiya of Sidi Ahmed al-Tijani, osm: r8161896, turn: 336, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 36, height: 8, court: [18, 12], minaret: {at: [-15, 14], height: 22}, pyramid: {at: [8, -10], side: 9, top: 17}},
+   phases: [[1800, now, whole]], built: "begun in 1800 and enlarged until 1903",
+   text: "The house of the Tijani order of Sufis, where its founder Ahmed al-Tijani was buried in 1815. Pilgrims come to it from across West Africa.", wiki: Zawiya_of_Sidi_Ahmed_al-Tijani}
+- {id: attarine, name: Al-Attarine Madrasa, at: [34.06508, -4.97369], turn: 343, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 18, depth: 34, height: 11, court: [11, 18], aisles: 1, minaret: {at: [6, 14], height: 18, side: 3.2}},
+   phases: [[1325, now, whole]], built: "1323 to 1325",
+   text: "A school for students of the Qarawiyyin, built by the Marinid sultan Abu Sa'id Uthman II by the spice market. Its small court is covered in tiles, carved plaster and cedar wood.", wiki: Al-Attarine_Madrasa}
+- {id: mesbahiyya, name: Mesbahiyya Madrasa, at: [34.06519, -4.97319], turn: 163, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 30, height: 12, court: [12, 16], aisles: 1, roofs: flat}, phases: [[1346, now, whole]], built: "1346",
+   text: "The school of marble, after the white marble from Almería in its court. It housed about 140 students in four storeys, the top one now lost.", wiki: Mesbahiyya_Madrasa}
+- {id: seffarine, name: Saffarin Madrasa, osm: r8164759, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 46, height: 9, court: [12, 24], aisles: 1, minaret: {at: [12, 18], height: 14, side: 3}, pyramid: {at: [0, -16], side: 10, top: 15}},
+   phases: [[1271, now, whole]], built: "1271, with a school beside it from the 18th century",
+   text: "The first of the Marinid schools, on the square of the coppersmiths. Its prayer hall has a pyramid roof and stands at an angle to the court, to face Mecca.", wiki: Saffarin_Madrasa}
+- {id: cherratine, name: Cherratine Madrasa, osm: r8164758, turn: 316, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 33, depth: 25, height: 11, court: [16, 14], aisles: 1}, phases: [[1670, now, whole]], built: "begun in 1670",
+   text: "A school for 130 to 150 students, built by Moulay al-Rashid, the first Alaouite sultan, in brick and cedar wood around a square court.", wiki: Cherratine_Madrasa}
+- {id: nejjarine, name: Funduq al-Najjarin, osm: w315627077, turn: 271, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 17, depth: 24, height: 12, courts: 1, wing: 5, storey: 4, colour: plaster, roof: tiles}, phases: [[1711, now, whole]], built: "1711",
+   text: "An inn for merchants and a store for their goods, on three floors around a court, on the square of the carpenters. It holds a museum of woodwork today.", wiki: Funduq_al-Najjarin}
+- {id: maristan, name: Maristan of Sidi Frej, at: [34.06514, -4.975], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 24, depth: 24, height: 8, court: [10, 10], roofs: flat}, phases: [[1286, now, whole]], built: "1286",
+   text: "A hospital founded by the Marinid sultan Abu Yusuf Ya'qub, which cared for the sick and the mad until the 20th century. Shops for henna and spices fill it today.", wiki: Maristan_of_Sidi_Frej}
+
+# Fes el-Bali
+- {id: andalusiyyin, name: Mosque of the Andalusians, osm: r10832776, turn: 323, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 57, depth: 80, height: 9, court: [30, 24], aisles: 8, nave: 6, minaret: {at: [-20, 32], height: 22, side: 5}},
+   phases: [[860, 1203, whole, {kind: jamaa, width: 40, depth: 50, height: 8, court: [22, 16], aisles: 6, minaret: {at: [-14, 20], height: 22, side: 5}}], [1207, now, whole]],
+   built: "founded in 859 or 860, minaret 956, rebuilt from 1203 to 1207",
+   text: "The main mosque of the east bank, which by tradition Maryam al-Fihri, the sister of the Qarawiyyin's founder, founded. The Almohads rebuilt it almost whole, with a tall gate on the north side. The minaret of 956 still stands.", wiki: Mosque_of_the_Andalusians}
+- {id: anouar, name: Al-Anouar Mosque, at: [34.06433, -4.96756], turn: 323, rank: 4, evidence: inferred,
+   shape: {kind: jamaa, width: 16, depth: 20, height: 7, aisles: 3}, phases: [[790, 1912, whole], [1912, now, ruin]],
+   built: "the first mosque of Madinat Fas, by tradition founded by Idris I",
+   text: "The Mosque of the Sheikhs, the first mosque of the town on the east bank. It had no minaret. Only remains of it stand, and when it fell is not known.", wiki: Al-Anouar_Mosque}
+- {id: sahrij, name: Sahrij Madrasa, at: [34.06289, -4.96869], turn: 343, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 28, height: 10, court: [12, 15], aisles: 1}, phases: [[1323, now, whole]], built: "1321 to 1323",
+   text: "The school of the basin, after the large pool in its court, built beside the Mosque of the Andalusians by the Marinid prince Abu al-Hasan.", wiki: Sahrij_Madrasa}
+- {id: sbaiyyin, name: Sba'iyyin Madrasa, at: [34.06280, -4.96840], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 12, depth: 15, height: 9, court: [6, 7], aisles: 1, roofs: flat}, phases: [[1323, now, whole]], built: "1323",
+   text: "A small school beside the Sahrij, where students learned the seven ways of reciting the Quran.", wiki: Sba'iyyin_Madrasa}
+- {id: el-oued, name: El-Oued Mosque, at: [34.06267, -4.96936], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 40, height: 8, court: [20, 22], minaret: {at: [-11, 16], height: 22}},
+   phases: [[1323, 1800, whole, {kind: jamaa, width: 22, depth: 26, height: 10, court: [12, 12], aisles: 1}], [1800, now, whole]],
+   built: "a Marinid madrasa of about 1321, replaced by a mosque about 1800",
+   text: "Moulay Slimane pulled down a Marinid school here and built a mosque with a large court, partly planted with fruit trees.", wiki: El-Oued_Mosque}
+- {id: rcif, name: R'cif Mosque, osm: w116257044, turn: 275, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 42, depth: 43, height: 9, court: [26, 18], minaret: {at: [-15, 17], height: 34, side: 5.5}}, phases: [[1800, now, whole]],
+   built: "under Moulay Slimane, who ruled from 1792 to 1822",
+   text: "A great mosque by the river, with one of the tallest minarets of the old city, banded with green tiles.", wiki: R'cif_Mosque}
+- {id: chouara, name: Chouara Tannery, osm: w123115443, turn: 301, rank: 1, evidence: standing,
+   shape: {kind: tannery, width: 80, depth: 46, rows: 9, columns: 16}, phases: [[1100, now, whole]], built: "tradition dates it to Idris II, but its age is not clear",
+   text: "The largest of the city's tanneries, beside the river, with many stone vats of white liquids and dyes. Al-Jazna'i counted 86 tanning workshops in the city under the Almohads.", wiki: Chouara_Tannery}
+- {id: abdelkader-fassi, name: Zawiya of Sidi Abdelkader al-Fassi, at: [34.06058, -4.97356], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 22, height: 8, court: [10, 8], pyramid: {at: [0, -6], side: 8, top: 15}}, phases: [[1680, now, whole]],
+   built: "after the burial of Abdelkader al-Fassi in 1680, enlarged under Moulay Ismail",
+   text: "The zawiya and tomb of a scholar of a family of Sufis who taught in Fez for generations.", wiki: Zawiya_of_Sidi_Abdelkader_al-Fassi}
+- {id: ben-souda, name: Zawiya of Sidi Taoudi Ben Souda, at: [34.0625, -4.97569], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 24, depth: 24, height: 8, court: [10, 10], minaret: {at: [8, 9], height: 24.6, side: 4}}, phases: [[1800, now, whole]],
+   built: "after the death of Sidi Taoudi Ben Souda in 1795, a guess",
+   text: "A mosque and zawiya named after a sheikh who died in 1795. The article on it gives no date.", wiki: Zawiya_of_Sidi_Taoudi_Ben_Souda}
+- {id: ain-al-kheil, name: Ain al-Kheil Mosque, at: [34.06558, -4.97639], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 20, depth: 24, height: 8, court: [10, 8], minaret: {at: [-6, 9], height: 18, side: 3.5}}, phases: [[1190, now, whole]],
+   built: "late 12th century",
+   text: "An Almohad mosque in the quarter of the Spring of the Horse, with an eight-sided minaret, rare in Fez.", wiki: Ain_al-Kheil_Mosque}
+- {id: sharabliyyin, name: Sharabliyyin Mosque, at: [34.06486, -4.97781], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 26, height: 8, court: [11, 6], minaret: {at: [-7, 10], height: 20, side: 3.6}}, phases: [[1340, now, whole]],
+   built: "probably under Abu al-Hasan, who ruled from 1331 to 1348",
+   text: "A Marinid mosque on the Tala'a Kebira, with a carved minaret over its gate.", wiki: Sharabliyyin_Mosque}
+- {id: diwan, name: Diwan Mosque, at: [34.06556, -4.97411], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 18, depth: 20, height: 8, court: [8, 6], minaret: {at: [6, 8], height: 18, side: 3.5}}, phases: [[1800, now, whole]],
+   built: "under Moulay Slimane, who ruled from 1792 to 1822",
+   text: "A neighbourhood mosque founded by Moulay Slimane, who built many in Fez.", wiki: Diwan_Mosque}
+- {id: bab-guissa-mosque, name: Bab Guissa Mosque, osm: w486042864, turn: 326, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 34, depth: 32, height: 8, court: [20, 14], minaret: {at: [-12, 13], height: 24, side: 4.5}},
+   phases: [[1340, now, whole]], built: "14th century, under Abu al-Hasan, enlarged in the 18th century",
+   text: "The mosque inside the north gate, high on the slope, whose plain minaret marks the city's northern skyline. Fig trees shade its court.", wiki: Bab_Guissa_Mosque}
+- {id: bou-inania, name: Bou Inania Madrasa, osm: w486060233, turn: 317, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 35, depth: 39, height: 11, court: [18, 20], aisles: 2, minaret: {at: [-13, 16], height: 28, side: 4.5}},
+   phases: [[1355, now, whole]], built: "1350 to 1355",
+   text: "The largest of the Marinid schools, built by the sultan Abu Inan Faris on the main street, the Tala'a Kebira. It was also a Friday mosque, so it has a tall minaret. Its court is paved in marble, with a channel of the river along one side.", wiki: Bou_Inania_Madrasa}
+- {id: dar-magana, name: Dar al-Magana, at: [34.0622, -4.9824], turn: 137, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 6, height: 10, style: plaster}, phases: [[1357, now, whole]], built: "1357",
+   text: "A water clock across the street from the Bou Inania, which struck the hours by dropping balls into twelve brass bowls under its windows. The bowls were taken down in 2004 to mend it.", wiki: Dar_al-Magana}
+- {id: abu-al-hasan, name: Abu al-Hasan Mosque, at: [34.062, -4.98228], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 17, depth: 18, height: 7, court: [7, 6], minaret: {at: [6, 7], height: 18.65, side: 3.1}}, phases: [[1341, now, whole]], built: "1341",
+   text: "A small Marinid mosque on the Tala'a Seghira, under a sloping roof, with a carved minaret over its gate.", wiki: Abu_al-Hasan_Mosque}
+- {id: bou-jeloud-mosque, name: Bou Jeloud Mosque, at: [34.06106, -4.98458], turn: 323, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 30, height: 8, court: [14, 12], minaret: {at: [0, 13], height: 24, side: 4.5}}, phases: [[1190, now, whole]],
+   built: "Almohad, before 1214, its minaret after 1248",
+   text: "The mosque of the Almohad kasbah at the western end of the old city. Its minaret stands on the axis of the court.", wiki: Bou_Jeloud_Mosque}
+- {id: dar-batha, name: Dar Batha, at: [34.0605, -4.9828], turn: 343, rank: 2, evidence: standing,
+   shape: {kind: riad, width: 80, depth: 56, height: 9, court: [46, 32], roofs: green, pool: true}, phases: [[1900, now, whole]],
+   built: "begun under Moulay Hassan I, finished under Abdelaziz, who ruled from 1894 to 1908",
+   text: "A palace of the sultans around a long garden in four beds with a fountain in the middle. It has been a museum of the arts of Fez since 1915.", wiki: Dar_Batha}
+- {id: mnebhi, name: Mnebhi Palace, at: [34.06297, -4.979], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 36, depth: 32, height: 10, court: [16, 14], roofs: flat}, phases: [[1905, now, whole]], built: "early 20th century",
+   text: "The house of Mehdi al-Mnebhi, minister of defence from 1900 to 1908, with a great hall under a high wooden ceiling. The Treaty of Fes was signed here in 1912.", wiki: Mnebhi_Palace}
+- {id: dar-chergui, name: Dar ba Mohammed Chergui, osm: r8161950, turn: 331, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 48, depth: 56, height: 10, court: [24, 22], roofs: flat}, phases: [[1905, now, whole]], built: "built over 15 years in the early 20th century, or in 1860 by another account",
+   text: "Two great houses side by side, one around a court of marble and tiles with three domed halls, the other around a garden of beds in the shapes of stars and crosses.", wiki: Dar_Ba_Mohammed_Chergui}
+- {id: borj-nord, name: Borj Nord, osm: w468305418, turn: 316, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1582, now, whole]], built: "1582, its corner bastions probably later",
+   text: "A fort of the Saadian sultan Ahmad al-Mansur on the hill north of the old city, after the model of Portuguese forts. Its corner bastions give it the shape of a star. It has held a museum of arms since 1963.", wiki: Borj_Nord}
+- {id: borj-sud, name: Borj Sud, osm: w574668091, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: flat}, phases: [[1582, now, whole]], built: "about 1582",
+   text: "The Saadian fort on the hill south of the old city, the twin of Borj Nord.", wiki: Borj_Sud}
+- {id: marinid-tomb-west, name: Marinid Tombs, at: [34.06985, -4.97950], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 14, depth: 11, height: 13, colour: brick}, phases: [[1361, 1700, whole], [1700, now, ruin]],
+   built: "14th century",
+   text: "The tombs of Marinid sultans on the hill north of the old city, of which two tall ruined chambers stand among the graves. When they fell is not known.", wiki: Marinid_Tombs}
+- {id: marinid-tomb-east, name: Marinid Tombs, at: [34.06968, -4.97898], turn: 160, rank: 5, evidence: standing,
+   shape: {kind: cairene, width: 12, depth: 10, height: 12, colour: brick}, phases: [[1361, 1700, whole], [1700, now, ruin]],
+   built: "14th century",
+   text: "The second of the two ruined tombs on the hill.", wiki: Marinid_Tombs}
+- {id: sidi-harazem-tomb, name: Mausoleum of Sidi Harazem, at: [34.05972, -4.96169], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 14, depth: 14, height: 7, pyramid: {at: [0, 0], side: 10, top: 15}}, phases: [[1780, now, whole]],
+   built: "rebuilt in the late 18th century for a mystic who died in 1164 or 1165",
+   text: "The tomb under a green pyramid roof that rises over the cemetery outside Bab Ftouh. The Alaouite sultan Moulay al-Rashid was buried here.", wiki: Mausoleum_of_Sidi_Harazem}
+
+# Gates of Fes el-Bali
+- {id: bab-bou-jeloud, name: Bab Bou Jeloud, osm: w574667510, turn: 327, rank: 1, evidence: standing,
+   shape: {kind: bab, width: 22, depth: 8, height: 14}, phases: [[1913, now, whole]], built: "1913",
+   text: "The main gate of the old city on the west, built under the French in 1913 with three arches and blue tiles outside and green ones inside.", wiki: Bab_Bou_Jeloud}
+- {id: bab-guissa, name: Bab Guissa, osm: w1369110361, turn: 350, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 18, depth: 13, height: 12}, phases: [[1204, now, whole]], built: "rebuilt by the Almohads, finished in 1204 or 1212",
+   text: "The north gate of the old city, with a bent passage. Its name is thought to be that of al-Guissa, a Zenata prince who built a gate here between 1059 and 1061. The Almohads rebuilt it, and it was mended after the earthquake of 1755.", wiki: Bab_Guissa}
+- {id: bab-ftouh, name: Bab Ftouh, at: [34.05983, -4.96531], turn: 120, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 18, depth: 12, height: 15}, phases: [[1204, now, whole]], built: "rebuilt by the Almohads, finished in 1204 or 1212, restored in the 18th century",
+   text: "One of the most massive gates of the city, about 15 metres high, between two towers. It takes the name of al-Fetouh, a Zenata emir who ruled the east bank from 1059 to 1061. The great cemetery lies on the slopes outside it.", wiki: Bab_Ftouh}
+- {id: bab-mahrouk, name: Bab Mahrouk, at: [34.0625, -4.98606], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 12, depth: 10, height: 12}, phases: [[1204, now, whole]], built: "about 1204",
+   text: "The Burnt Gate on the west, built by the Almohad caliph Muhammad al-Nasir, with a passage that turns at a right angle.", wiki: Bab_Mahrouk}
+- {id: bab-chorfa, name: Bab Chorfa, at: [34.06253, -4.98511], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 11, height: 13}, phases: [[1204, now, whole]], built: "in its present form Alaouite",
+   text: "The only gate of the Kasbah an-Nouar, a walled quarter at the western tip of the old city, between two octagonal towers. Moulay al-Rashid gave the quarter to settlers from the Tafilalt.", wiki: Kasbah_An-Nouar}
+
+# Fes el-Jdid, the palace and the Mellah
+- {id: dar-makhzen, name: Dar al-Makhzen, at: [34.05490, -4.99380], turn: 343, rank: 1, evidence: inferred,
+   shape: {kind: riad, width: 120, depth: 90, height: 12, court: [72, 50], roofs: green, pool: true},
+   phases: [[1280, 1870, whole, {kind: riad, width: 96, depth: 72, height: 11, court: [56, 38], roofs: green, pool: true}], [1870, now, whole]],
+   built: "founded with Fes el-Jdid in 1276, enlarged by the Alaouites, most of all under Moulay Hassan I",
+   text: "The palace of the sultans and today of the king, about 80 hectares of courts, halls, gardens and mosques. It is closed to visitors, and its plan is an estimate.", wiki: Royal_Palace_of_Fez}
+- {id: dar-makhzen-east, name: Dar al-Makhzen, at: [34.0562, -4.9922], turn: 343, rank: 5, evidence: inferred,
+   shape: {kind: riad, width: 60, depth: 45, height: 10, court: [32, 22], roofs: green}, phases: [[1700, now, whole]],
+   built: "Alaouite, a guess",
+   text: "Halls of the palace around a garden court. Their plan and age are estimates.", wiki: Royal_Palace_of_Fez}
+- {id: dar-makhzen-west, name: Dar al-Makhzen, at: [34.0557, -4.9956], turn: 343, rank: 5, evidence: inferred,
+   shape: {kind: riad, width: 55, depth: 40, height: 9, court: [30, 20], roofs: green, pool: true}, phases: [[1870, now, whole]],
+   built: "under Moulay Hassan I, a guess",
+   text: "Pavilions of the western part of the palace grounds. Their plan and age are estimates.", wiki: Royal_Palace_of_Fez}
+- {id: dar-makhzen-south, name: Dar al-Makhzen, at: [34.0538, -4.9930], turn: 343, rank: 5, evidence: inferred,
+   shape: {kind: riad, width: 40, depth: 30, height: 9, court: [18, 12], roofs: flat}, phases: [[1600, now, whole]],
+   built: "a guess",
+   text: "Rooms of the palace's servants and guards around a court. Their plan and age are estimates.", wiki: Royal_Palace_of_Fez}
+- {id: palace-gates, name: Gates of the Royal Palace, at: [34.05340, -4.99475], turn: 140, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 42, depth: 10, height: 15}, phases: [[1971, now, whole]], built: "1969 to 1971",
+   text: "Gates of gilt bronze in walls of tiles and carved cedar, built for Hassan II on the Place des Alaouites, when the palace's entrance was turned to the south.", wiki: Royal_Palace_of_Fez}
+- {id: great-mosque-jdid, name: Great Mosque of Fes el-Jdid, at: [34.05748, -4.99163], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 34, depth: 54, height: 9, court: [24, 18.6], minaret: {at: [-12, 22], height: 29.2, side: 5.7}},
+   phases: [[1278, now, whole]], built: "1276 to 1278",
+   text: "The Friday mosque of the royal town, built by Abu Yusuf Ya'qub with the town. A tomb in it is said to be that of Abu Inan.", wiki: Great_Mosque_of_Fes_el-Jdid}
+- {id: madrasa-jdid, name: Madrasa of Fes el-Jdid, at: [34.05683, -4.99119], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 24, height: 9, court: [10.3, 9.25], aisles: 1, minaret: {at: [-8, 9], height: 18, side: 3.2}},
+   phases: [[1320, 1880, whole, {kind: jamaa, width: 22, depth: 24, height: 9, court: [10.3, 9.25], aisles: 1}], [1880, now, whole]],
+   built: "1320, its minaret under Moulay Hassan I",
+   text: "A Marinid school south of the Great Mosque, taken into the palace under Moulay Hassan I and made a mosque.", wiki: Madrasa_of_Fes_el-Jdid}
+- {id: hamra, name: Al-Hamra Mosque, at: [34.05531, -4.98997], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 26, depth: 34, height: 8, court: [11.3, 13.7], minaret: {at: [-9, 14], height: 22, side: 4}},
+   phases: [[1340, now, whole]], built: "14th century, a more exact date is debated",
+   text: "The Red Mosque on the main street of Fes el-Jdid, under sloping green-tiled roofs.", wiki: Al-Hamra_Mosque}
+- {id: beida, name: Al-Beida Mosque, at: [34.05597, -4.99025], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 20, depth: 24, height: 8, court: [8.2, 8.5], minaret: {at: [6, 9], height: 18, side: 3.5}},
+   phases: [[1360, now, whole]], built: "Marinid, after the al-Hamra Mosque",
+   text: "The White Mosque of Fes el-Jdid, with a tiled fountain beside its gate.", wiki: Al-Beida_Mosque}
+- {id: lalla-zhar, name: Lalla ez-Zhar Mosque, at: [34.05519, -4.99141], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 18, depth: 18, height: 7, court: [6.6, 6.6], minaret: {at: [6, -6], height: 18, side: 3.2}},
+   phases: [[1357, now, whole]], built: "1357",
+   text: "A small square mosque of Abu Inan in Fes el-Jdid.", wiki: Lalla_ez-Zhar_Mosque}
+- {id: moulay-abdallah, name: Moulay Abdallah Mosque, osm: r8161893, turn: 6, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 20, height: 9, court: [12, 6], minaret: {at: [11, 7], height: 28, side: 4.5}, pyramid: {at: [-8, -4], side: 8, top: 16}},
+   phases: [[1740, now, whole]], built: "under Moulay Abdallah, who ruled between 1729 and 1757",
+   text: "The mosque of the quarter that grew in the 18th century north-west of the palace, with the tombs of Moulay Abdallah and later Alaouite sultans.", wiki: Moulay_Abdallah_Mosque}
+- {id: ibn-danan, name: Ibn Danan Synagogue, osm: w606168861, turn: 316, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 9, height: 8, style: plaster}, phases: [[1650, now, whole]], built: "17th century, the sources disagree on when",
+   text: "A synagogue of the Mellah, closed in the 1960s and reopened after its restoration in 1999.", wiki: Ibn_Danan_Synagogue}
+- {id: bab-dekkakin, name: Bab Dekkakin, at: [34.05867, -4.99136], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 28, depth: 10, height: 15}, phases: [[1276, now, whole]], built: "1276",
+   text: "The old northern gate of Fes el-Jdid, between two pairs of massive square towers, at the end of the Old Mechouar, which was a fortified bridge over the river.", wiki: Bab_Dekkakin}
+- {id: bab-segma, name: Bab Segma, at: [34.06, -4.9925], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 18, depth: 14, height: 15}, phases: [[1286, now, whole]], built: "1286",
+   text: "Two massive eight-sided towers of a Marinid gate, through which an aqueduct carried water to the royal gardens. The gardens are gone and only the towers stand.", wiki: Bab_Segma}
+- {id: bab-semmarine, name: Bab Semmarine, at: [34.05421, -4.99006], turn: 140, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 10, height: 12}, phases: [[1276, now, whole]], built: "1276, rebuilt in 1924",
+   text: "The southern gate of Fes el-Jdid's main street. In 1924 its bent passage was opened up into several arches for traffic.", wiki: Bab_Semmarine}
+- {id: bab-amer, name: Bab al-Amer, at: [34.05144, -4.99414], turn: 220, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 12, depth: 10, height: 11}, phases: [[1276, now, whole]], built: "1276",
+   text: "The south-west gate of Fes el-Jdid in its outer wall, by the Place des Alaouites, which the French laid out on a Jewish cemetery.", wiki: Bab_al-Amer}
+
+# The ville nouvelle and today
+- {id: stadium, name: Fez Stadium, osm: w72852357, turn: 164, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 250, width: 210, height: 30, field: [105, 68]}, phases: [[2003, now, whole]], built: "2003",
+   text: "The main stadium of the city, finished in 2003 after years of delay. It holds matches of the Africa Cup of Nations of 2025.", wiki: Fez_Stadium}
+
+# More of Fes el-Bali
+- {id: sidi-moussa-tannery, name: Sidi Moussa Tannery, at: [34.06425, -4.97603], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: tannery, width: 30, depth: 22, rows: 5, columns: 8}, phases: [[1110, now, whole]], built: "mentioned in the early 12th century",
+   text: "A smaller tannery in the middle of the old city, which tradition also dates to Idris II.", wiki: Sidi_Moussa_Tannery}
+- {id: neffara, name: Borj Neffara, at: [34.06481, -4.97389], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 5, height: 22, stone: true}, phases: [[1355, now, whole]], built: "attributed to Abu Inan, in the middle of the 14th century",
+   text: "A tower for watching the sky, to tell the hours of prayer, beside a house near the Qarawiyyin. It is often taken for a minaret.", wiki: Borj_Neffara}
+- {id: tetwaniyyin, name: Funduq al-Tetwaniyyin, at: [34.06506, -4.97289], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 18, depth: 22, height: 12, courts: 1, wing: 5, storey: 4, colour: plaster, roof: tiles}, phases: [[1325, now, whole]], built: "14th century",
+   text: "An inn of the merchants of Tetouan, with three floors of galleries around its court.", wiki: Funduq_al-Tetwaniyyin}
+- {id: sagha, name: Funduq Sagha, at: [34.06611, -4.97456], turn: 343, rank: 5, evidence: standing,
+   shape: {kind: palace, width: 16, depth: 20, height: 12, courts: 1, wing: 5, storey: 4, colour: plaster, roof: tiles}, phases: [[1711, now, whole]], built: "1711",
+   text: "An inn on the small square of the goldsmiths, much like the Funduq al-Najjarin of the same year.", wiki: Funduq_Sagha}
+- {id: shammain, name: Funduq Shamma'in, at: [34.06442, -4.97411], turn: 343, rank: 5, evidence: standing,
+   shape: {kind: palace, width: 18, depth: 20, height: 10, courts: 1, wing: 5, storey: 4, colour: plaster, roof: flat}, phases: [[1250, now, whole]], built: "generally dated to the 13th century",
+   text: "An inn with workshops on its upper floors, by the Qarawiyyin. Fire damaged it at least twice, last in 1974.", wiki: Funduq_Shamma'in}
+- {id: hammam-saffarin, name: Hammam Saffarin, at: [34.06406, -4.97289], turn: 343, rank: 5, evidence: standing,
+   shape: {kind: cairene, width: 16, depth: 20, height: 5, colour: white, domes: [{at: [0, 0], diameter: 7, top: 10, style: plain}, {at: [0, -7], diameter: 4, top: 7.5, style: plain}]},
+   phases: [[1330, now, whole]], built: "14th century",
+   text: "A Marinid bath on the square of the coppersmiths. From the roofs its domes, pierced with small windows, show where it is.", wiki: Hammam_Saffarin}
+- {id: hammam-mokhfiya, name: Hammam al-Mokhfiya, at: [34.0605, -4.97183], turn: 343, rank: 5, evidence: standing,
+   shape: {kind: cairene, width: 14, depth: 18, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]},
+   phases: [[1355, now, whole]], built: "about the middle of the 14th century",
+   text: "A Marinid bath in the south of the Andalusian bank.", wiki: Hammam_al-Mokhfiya}
+- {id: dar-glaoui, name: Dar Glaoui, at: [34.05919, -4.97714], turn: 343, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 70, depth: 50, height: 9, court: [36, 24], roofs: flat, pool: true}, phases: [[1880, now, whole]],
+   built: "in the second half of the 19th century",
+   text: "A palace of up to twelve houses with baths, stables and large gardens in the quarter of the gardens in the south-west of the old city. Madani el-Glaoui seized it in 1907, and it fell into neglect after 1956.", wiki: Dar_Glaoui}
+- {id: dar-moqri, name: Dar Moqri, at: [34.0585, -4.97514], turn: 343, rank: 5, evidence: standing,
+   shape: {kind: riad, width: 40, depth: 34, height: 9, court: [18, 14], roofs: flat}, phases: [[1880, now, whole]], built: "about 1880, renewed in 1901 and 1902",
+   text: "Two mansions of the al-Moqri family side by side, with a garden of three terraces with cypresses.", wiki: Dar_Moqri}
+- {id: jamai, name: Jamai Palace, at: [34.06917, -4.97417], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 50, depth: 40, height: 10, court: [26, 18], roofs: green, pool: true}, phases: [[1880, now, whole]],
+   built: "begun in 1879 for the grand vizier al-Jami'i, a hotel since 1919",
+   text: "The mansion of a grand vizier on the hill by Bab Guissa, among gardens that look over the city. It has been a hotel since 1919.", wiki: Jamai_Palace}
+- {id: kasbah-tamdert, name: Kasbah Tamdert, at: [34.06125, -4.9635], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 7, square: true, towers: [[34.06160, -4.96395, 5, 9], [34.06160, -4.96305, 5, 9], [34.06090, -4.96305, 5, 9], [34.06090, -4.96395, 5, 9]]},
+   phases: [[1549, now, whole]], built: "1549, or with the forts of the 1580s",
+   text: "A simple walled enclosure of the Saadians by Bab Ftouh, barracks until the protectorate. Its size is a guess.", wiki: Kasbah_Tamdert}
+
+# More of Fes el-Jdid and the Mellah
+- {id: makina, name: Dar al-Makina, at: [34.05897, -4.99206], turn: 70, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 80, depth: 50, height: 10, courts: 1, wing: 12, colour: plaster, roof: flat}, phases: [[1886, now, whole]],
+   built: "1885 to 1886",
+   text: "An arms factory that Moulay Hassan I set up with Italian officers, on the west side of the New Mechouar. It stands empty.", wiki: Dar_al-Makina}
+- {id: fassiyine, name: Al Fassiyine Synagogue, at: [34.0532, -4.9908], turn: 316, rank: 4, evidence: standing,
+   shape: {kind: block, width: 16, depth: 10, height: 8, style: plaster}, phases: [[1650, now, whole]], built: "before 1492 or in the 17th century, the sources disagree",
+   text: "A synagogue of the Mellah, a prison from 1790 to 1792, closed in 1970 and opened again in 2013.", wiki: Al_Fassiyine_Synagogue}
+
+# The ville nouvelle
+- {id: catholic-church, name: Catholic church, osm: w192606914, turn: 241, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 40, height: 12, towers: 24}, phases: [[1920, now, whole]], built: "probably the Church of Saint Francis of Assisi, of 1919 or 1920",
+   text: "The Catholic church of the ville nouvelle. The map names it only as the Catholic church of Fez, and it is probably the Church of Saint Francis of Assisi, set up in 1919 or 1920.", wiki: Fez,_Morocco}
+- {id: university, name: Sidi Mohamed Ben Abdellah University, at: [34.03333, -4.98056], turn: 12, rank: 4, evidence: standing,
+   shape: {kind: block, width: 120, depth: 50, height: 14, style: concrete}, phases: [[1975, now, whole]], built: "founded in 1975",
+   text: "The public university of Fez, founded in 1975 in the ville nouvelle. The building drawn stands for its campus.", wiki: Sidi_Mohamed_Ben_Abdellah_University}

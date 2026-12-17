@@ -14,6 +14,7 @@ from atlas.derivations import (
     cusco,
     damascus,
     delhi,
+    fez,
     gapslip,
     glac1d,
     ice6g,
@@ -63,4 +64,5 @@ DERIVATIONS = {
     "isfahan": isfahan.STEPS,
     "cusco": cusco.STEPS,
     "damascus": damascus.STEPS,
+    "fez": fez.STEPS,
 }

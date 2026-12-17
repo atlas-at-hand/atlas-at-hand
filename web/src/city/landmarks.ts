@@ -20,6 +20,7 @@ import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { jamaa, riad, tannery } from './fez';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -192,6 +193,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'jamaa': return jamaa(out, shape, look);
+    case 'riad': return riad(out, shape, look);
+    case 'tannery': return tannery(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

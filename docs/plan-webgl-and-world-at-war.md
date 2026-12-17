@@ -472,6 +472,15 @@ One of the great capitals, from the village of Amsa about 4000 BCE to today in 2
 - **Speed** on a Linux machine with a desktop graphics card while the map turns over the old city: 60 frames a second at a phone's size and on a large sharp screen, with 1.8 to 2.3 milliseconds of drawing a frame and 3.6 to 5.1 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of Fez (2026-12-17)
+
+One of the great capitals, in the valley of the Wadi Fes, from 750 to today in 28 stages, through Madinat Fas of Idris I and al-Aliya of Idris II, the refugees from Córdoba and Kairouan, the Qarawiyyin, the Almoravids who joined the two banks, the Almohad walls, the Marinid capital with Fes el-Jdid, its schools and its Mellah, the Saadian forts, the Alaouites, the protectorate with its ville nouvelle, and the city that spread over the hills.
+
+- **What is known:** 72 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap, among them the Qarawiyyin, the shrine of Moulay Idris II, the madrasas, the tanneries, the gates and the forts. 119 lesser mosques have the place and size they have today. The walls follow OpenStreetMap where they stand. Today's 61,000 house outlines are those of Overture Maps, and the streets and the Wadi Fes are OpenStreetMap's.
+- **What is estimated:** every house before ours is made up, as many in each quarter and century as it is thought to have had. The walls of Madinat Fas and al-Aliya before 1070, and the line of the Almoravid wall, are drawn by hand from descriptions. The Wadi Fes runs open under today's covered stretches until 1950, and its width and the two canals inside the walls are sketches. The gardens of the valley, the Mosara garden of the Marinids, the olive groves and the fruit trees in the garden lots of the medina are laid out by chance where gardens are known to have been. The halls and courts of Dar al-Makhzen are guessed, because the palace is closed and its outline on the map is one block. The population of about 200,000 in 1150 is an estimate. Today's houses spread outward between hand-drawn outlines of the city in 1912, 1935 and 1960, and most take their year from satellites. The ground is today's.
+- **Speed** on a Linux machine with a desktop graphics card while the map turns over the old city: 60 frames a second, 2.1 to 2.5 ms a frame at a phone's size with 4.9 to 5.2 million triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 7.4 MB on disk for all dates. Deriving takes about 1.5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
