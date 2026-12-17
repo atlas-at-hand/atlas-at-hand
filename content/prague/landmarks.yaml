@@ -1,0 +1,411 @@
+# The landmarks of Prague, with the recipe each one is drawn from (web/src/city/landmarks.ts, gothic.ts, moscow.ts and
+# london.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places
+# of what stands come from OpenStreetMap. What is gone is placed from published plans, to about 20 metres at best. Old
+# churches have their front in the west. Heights are those published, rounded, and where none is published, estimates.
+
+# Before the castle
+- {id: levy-hradec, name: St Clement at Levý Hradec, osm: w35875949, turn: 276, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 10, depth: 24, height: 9, side: 5, top: 20, tip: spire},
+   phases: [[885, 1100, whole, {kind: hall, width: 7, depth: 14, height: 6}], [1100, now, whole]], built: "a first church by Duke Bořivoj about 885, rebuilt in stone and later in the Baroque",
+   text: "Bořivoj, the first Christian duke of Bohemia, built a church here in his stronghold above the Vltava before he moved his seat to Prague. The present church is Baroque.", wiki: Levý_Hradec}
+
+# Prague Castle
+- {id: st-vitus, name: St Vitus Cathedral, osm: r15317899, turn: 249, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 40, depth: 124, height: 33, transept: 60, towers: [82, 82]},
+   phases: [[930, 1060, whole, {kind: rotunda, diameter: 13, height: 9, dome: 5}], [1060, 1344, whole, {kind: church, width: 30, depth: 70, height: 18, towers: 32}],
+     [1344, 1929, whole, {kind: cathedral, width: 40, depth: 60, height: 33, transept: 60, towers: [0, 0]}], [1929, now, whole]],
+   built: "a rotunda of Wenceslas about 930, a basilica from 1060, the Gothic cathedral from 1344, finished in 1929",
+   text: "The cathedral of the archbishops of Prague and the burial place of kings. Matthias of Arras and Peter Parler built its choir in the 14th century. The nave and the west front were only built from 1873 to 1929.", wiki: St._Vitus_Cathedral}
+- {id: great-tower, name: Great South Tower of St Vitus, osm: r3367913, turn: 161, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 15, height: 99},
+   phases: [[1420, 1562, whole, {kind: pinnacled, side: 15, height: 56}], [1562, now, whole]], built: "Gothic, left unfinished in the Hussite wars, its Renaissance cap 1562 and Baroque roof 1770",
+   text: "The cathedral's main tower stands on its south side above the Golden Gate. It holds the bell Zikmund, the largest in the country.", wiki: St._Vitus_Cathedral}
+- {id: st-george, name: St George's Basilica, osm: r3372132, turn: 247, rank: 2, evidence: standing,
+   shape: {kind: church, width: 20, depth: 45, height: 16, facade: true, towers: 41},
+   phases: [[920, 1142, whole, {kind: church, width: 15, depth: 30, height: 10}], [1142, now, whole]], built: "founded about 920, rebuilt after a fire in 1142, its red Baroque front 1670s",
+   text: "The oldest church that stands in the castle, beside a convent of Benedictine nuns founded in 973. Its two white towers are from the 12th century.", wiki: "St._George's_Basilica,_Prague"}
+- {id: old-royal-palace, name: Old Royal Palace, osm: r6311645, turn: 147, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1135, now, whole]], built: "a Romanesque palace of Soběslav I from 1135, built over by later kings",
+   text: "The palace of the Bohemian kings until the 16th century. In 1618 two governors and their secretary were thrown from a window of its Louis Wing, which began the Thirty Years' War.", wiki: Old_Royal_Palace}
+- {id: vladislav-hall, name: Vladislav Hall, osm: w1359871863, turn: 159, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1502, now, whole]], built: "1493 to 1502, by Benedikt Rejt",
+   text: "A hall 62 metres long under a vault of ribs that wind like stems. Knights rode into it on horseback for tournaments, and presidents are sworn in here.", wiki: Vladislav_Hall}
+- {id: castle-wings, name: West and South Wings of the Castle, osm: r3367557, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1775, now, whole]], built: "1753 to 1775, by Nicolò Pacassi for Maria Theresa",
+   text: "Maria Theresa gave the castle one plain front around its courts, with the Matthias Gate of 1614 in the middle.", wiki: Prague_Castle}
+- {id: daliborka, name: Daliborka, osm: r3367848, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 12, height: 21, round: true, wall: white},
+   phases: [[1496, now, whole]], built: "1496, by Benedikt Rejt",
+   text: "A round tower of the castle's walls, used as a prison. It is named after the knight Dalibor of Kozojedy, its first prisoner, beheaded in 1498.", wiki: Prague_Castle}
+- {id: mihulka, name: Powder Tower of the Castle, osm: r3367566, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 17, height: 21, round: true, wall: white},
+   phases: [[1496, now, whole]], built: "1496, by Benedikt Rejt",
+   text: "A round artillery tower on the castle's north side. Under Rudolf II it held bell founders and, by tradition, alchemists.", wiki: Prague_Castle}
+- {id: black-tower, name: Black Tower, osm: r3367850, turn: 79, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 10, height: 24, stone: true},
+   phases: [[1135, now, whole]], built: "about 1135, in Soběslav I's stone castle",
+   text: "The east gate tower of the Romanesque castle. It took its name after a fire in 1538 blackened it.", wiki: Prague_Castle}
+- {id: belvedere, name: Queen Anne's Summer Palace, osm: w251243578, turn: 80, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: lead},
+   phases: [[1563, now, whole]], built: "from 1538 to the 1560s, for Ferdinand I and his queen Anne",
+   text: "A garden palace in the style of the Italian Renaissance, ringed by arcades, at the end of the Royal Garden. Rudolf II made its upper floor an observatory.", wiki: Queen_Anne's_Summer_Palace}
+- {id: ball-game-hall, name: Ball Game Hall, osm: r3372234, turn: 158, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1569, 1945, whole], [1945, 1952, ruin], [1952, now, whole]], built: "1567 to 1569, by Bonifaz Wohlmut, burned in May 1945 and rebuilt",
+   text: "A long hall for ball games in the Royal Garden, its front covered in sgraffito.", wiki: Royal_Garden_of_Prague_Castle}
+- {id: castle-lobkowicz, name: Lobkowicz Palace, osm: r3367881, turn: 156, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1570, now, whole]], built: "from the 1550s, for the Pernštejn family",
+   text: "The only palace inside the castle that a noble family still owns. It holds the collections of the Lobkowicz family.", wiki: Lobkowicz_Palace}
+
+# Hradčany
+- {id: archbishops-palace, name: Archbishop's Palace, osm: r295830, turn: 71, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1562, now, whole]], built: "bought for the archbishops in 1562, its Rococo front 1764 and 1765",
+   text: "The seat of the archbishops of Prague since the see was renewed in 1561, on Hradčany Square before the castle gate.", wiki: "Archbishop's_Palace,_Prague"}
+- {id: schwarzenberg, name: Schwarzenberg Palace, osm: r15317893, turn: 347, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1567, now, whole]], built: "1545 to 1567",
+   text: "A Renaissance palace covered with sgraffito that looks like cut stone. It holds a part of the National Gallery.", wiki: Schwarzenberg_Palace_(Prague)}
+- {id: sternberg, name: Sternberg Palace, osm: r295831, turn: 91, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1708, now, whole]], built: "1698 to 1708",
+   text: "A Baroque palace behind the Archbishop's Palace, with the National Gallery's European paintings.", wiki: Sternberg_Palace}
+- {id: cernin, name: Czernin Palace, osm: r2403951, turn: 173, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: tiles},
+   phases: [[1697, now, whole]], built: "1669 to 1697, for Humprecht Jan Czernin",
+   text: "The largest Baroque palace in Prague, with a front 150 metres long. It holds the Ministry of Foreign Affairs. Jan Masaryk died below its windows in 1948.", wiki: Czernin_Palace}
+- {id: loreta, name: Loreta, osm: w42743295, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [0, 32], side: 8, height: 47}]},
+   phases: [[1626, 1722, whole, {kind: outline, height: 10, wall: plaster, roof: tiles}], [1722, now, whole]], built: "the Holy House 1626, the cloister and the front with its bell tower 1720 to 1722",
+   text: "A place of pilgrimage around a copy of the Holy House of Loreto. Its carillon of 27 bells plays every hour.", wiki: Loreta_(Prague)}
+- {id: strahov, name: Strahov Monastery, osm: w34638497, turn: 262, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 66, height: 22, facade: true, towers: 40},
+   phases: [[1143, 1258, whole, {kind: church, width: 24, depth: 66, height: 18, towers: 30}], [1258, now, whole]], built: "founded in 1143, rebuilt after a fire in 1258, Baroque from the 1740s",
+   text: "A monastery of the Premonstratensians, founded by Vladislaus II and Bishop Jindřich Zdík. Its two library halls are among the finest of the Baroque.", wiki: Strahov_Monastery}
+
+# Outside the walls to the west
+- {id: brevnov, name: Břevnov Monastery, osm: w31064702, turn: 164, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 62, height: 22, facade: true},
+   phases: [[993, 1708, whole, {kind: church, width: 20, depth: 45, height: 14}], [1715, now, whole]], built: "founded in 993, nearly destroyed in the Hussite wars, the church 1708 to 1715 by Christoph Dientzenhofer",
+   text: "The oldest monastery of men in Bohemia, founded by Bishop Adalbert and Duke Boleslaus II for Benedictine monks.", wiki: Břevnov_Monastery}
+- {id: hvezda, name: Star Summer Palace, osm: w9093338, turn: 42, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1556, now, whole]], built: "1555 and 1556, for Archduke Ferdinand of Tyrol",
+   text: "A hunting lodge in the shape of a six-pointed star, in a game park. The Battle of White Mountain was fought on the fields beside it in 1620.", wiki: Letohrádek_Hvězda}
+- {id: white-mountain, name: Our Lady Victorious on White Mountain, at: [50.07608, 14.32193], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 14, depth: 26, height: 13, dome: {diameter: 9, top: 22, along: 0.5}},
+   phases: [[1730, now, whole]], built: "1704 to 1730, with a cloister around it",
+   text: "A church of pilgrimage on the battlefield of 1620, where the Catholic armies of the emperor defeated the Bohemian estates.", wiki: Battle_of_White_Mountain}
+
+# Lesser Town
+- {id: st-nicholas-lesser, name: "St Nicholas Church, Lesser Town", osm: w7645355, turn: 271, rank: 1, evidence: standing,
+   shape: {kind: church, width: 40, depth: 75, height: 30, facade: true, dome: {diameter: 20, top: 70, lantern: 6, along: 0.7}},
+   phases: [[1283, 1673, whole, {kind: steeple, width: 20, depth: 45, height: 16, side: 8, top: 40, tip: spire}], [1711, 1752, whole, {kind: church, width: 40, depth: 45, height: 30, facade: true}], [1752, now, whole]],
+   built: "a Gothic parish church from 1283, the Jesuits' church 1704 to 1755 by Christoph and Kilian Ignaz Dientzenhofer",
+   text: "The main work of the Baroque in Prague, in the middle of the Lesser Town Square. Mozart played its organ in 1787.", wiki: St._Nicholas_Church_(Malá_Strana)}
+- {id: st-nicholas-belfry, name: Belfry of St Nicholas, osm: w26426951, turn: 271, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 10, height: 79, stone: true},
+   phases: [[1756, now, whole]], built: "1751 to 1756, by Anselmo Lurago",
+   text: "The town's bell tower beside the church. Its gallery was a lookout of the secret police in communist times.", wiki: St._Nicholas_Church_(Malá_Strana)}
+- {id: lesser-bridge-tower, name: Lesser Town Bridge Towers, osm: w839278891, turn: 92, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 12, height: 43},
+   phases: [[1172, 1464, whole, {kind: tower, side: 10, height: 26, stone: true}], [1464, now, whole]], built: "the lower tower with the Judith Bridge in the 12th century, the higher one 1464",
+   text: "Two towers joined by a gate guard the left end of Charles Bridge. The lower one is a remnant of the Judith Bridge.", wiki: Charles_Bridge}
+- {id: wallenstein, name: Wallenstein Palace, osm: r73471, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1630, now, whole]], built: "1623 to 1630, for Albrecht von Wallenstein",
+   text: "The general of the imperial armies had 23 houses and three gardens cleared for his palace. The Senate sits in it.", wiki: Wallenstein_Palace}
+- {id: maltese, name: Our Lady beneath the Chain, osm: w30874540, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 60, height: 18, facade: true, towers: 36},
+   phases: [[1169, 1389, whole, {kind: church, width: 18, depth: 45, height: 14}], [1389, now, whole]], built: "a Romanesque church of the Knights of St John from 1169, its Gothic towers by 1389",
+   text: "The church of the Knights of Malta by the bridge. Its Gothic choir was never finished, and its two heavy towers guard an open court.", wiki: Malá_Strana}
+- {id: st-thomas, name: St Thomas Church, osm: w30765613, turn: 264, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 70, height: 22, side: 9, top: 65, tip: lantern},
+   phases: [[1379, 1731, whole, {kind: steeple, width: 22, depth: 65, height: 20, side: 9, top: 50, tip: spire}], [1731, now, whole]], built: "Gothic, finished 1379, rebuilt 1723 to 1731 by Kilian Ignaz Dientzenhofer",
+   text: "The church of the Augustinian friars in the Lesser Town, with a brewery in their monastery since 1352.", wiki: Malá_Strana}
+- {id: infant-jesus, name: Our Lady Victorious, osm: w30027491, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 40, height: 16, side: 6, top: 30, tip: lantern},
+   phases: [[1613, now, whole]], built: "1611 to 1613, for the Lutherans, given to the Carmelites in 1624",
+   text: "The first Baroque church in Prague. It keeps the Infant Jesus of Prague, a small wax figure dressed in robes that change with the seasons.", wiki: Infant_Jesus_of_Prague}
+- {id: petrin-tower, name: Petřín Lookout Tower, osm: w7645353, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 10, height: 63.5},
+   phases: [[1891, now, whole]], built: "1891, for the Jubilee Exhibition",
+   text: "A steel tower that looks like the Eiffel Tower at a fifth of its height. On its hill it reaches as high as the Eiffel Tower's top above the sea.", wiki: Petřín_Lookout_Tower}
+- {id: strahov-stadium, name: Great Strahov Stadium, osm: r1515375, turn: 89, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 330, width: 220, height: 14, field: [310, 200]},
+   phases: [[1926, now, whole]], built: "1926, of wood, its stands of concrete 1932, enlarged in 1948 and 1975",
+   text: "Built for the mass gymnastic displays of the Sokol movement, later the Spartakiads. Its field is the size of nine football pitches.", wiki: Great_Strahov_Stadium}
+
+# Charles Bridge and the Old Town
+- {id: old-town-bridge-tower, name: Old Town Bridge Tower, osm: w839278890, turn: 285, rank: 1, evidence: standing,
+   shape: {kind: pinnacled, side: 13, height: 47},
+   phases: [[1380, now, whole]], built: "about 1370 to 1380, by Peter Parler",
+   text: "The gate tower of Charles Bridge on the Old Town side, one of the finest Gothic gates in Europe. Students defended it against the Swedes in 1648.", wiki: Old_Town_Bridge_Tower}
+- {id: old-town-hall, name: Old Town Hall, osm: w255771323, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1338, now, whole]], built: "the town's hall from 1338, grown from houses bought one by one",
+   text: "The hall of the Old Town. Its east wing burned in the fighting of May 1945 and was not rebuilt. The astronomical clock on its tower dates from 1410.", wiki: Old_Town_Hall_(Prague)}
+- {id: town-hall-tower, name: Old Town Hall Tower, osm: w391354925, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 10, height: 70},
+   phases: [[1364, now, whole]], built: "finished 1364",
+   text: "The tower of the town hall, with the astronomical clock on its south side. Twenty-seven leaders of the Bohemian revolt were executed before it in 1621.", wiki: Prague_astronomical_clock}
+- {id: tyn, name: Church of Our Lady before Týn, osm: w379512802, turn: 252, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 52, height: 30, towers: [80, 80]},
+   phases: [[1135, 1365, whole, {kind: church, width: 14, depth: 30, height: 12}], [1450, 1511, whole, {kind: cathedral, width: 28, depth: 52, height: 30, towers: [60, 0]}], [1511, now, whole]],
+   built: "a Romanesque church before it, the Gothic church from the 1360s, its north tower 1463 and its south tower 1511",
+   text: "The main church of the Old Town and of the Hussites, behind a row of houses on the square. Its two towers end in many small spires.", wiki: Church_of_Our_Lady_before_Týn}
+- {id: st-nicholas-old, name: "St Nicholas Church, Old Town", osm: w27859115, turn: 169, rank: 3, evidence: standing,
+   shape: {kind: church, width: 25, depth: 50, height: 25, facade: true, towers: 48, dome: {diameter: 14, top: 50, along: 0.6}},
+   phases: [[1737, now, whole]], built: "1732 to 1737, by Kilian Ignaz Dientzenhofer",
+   text: "A Baroque church on the corner of the Old Town Square, its front to the south. It is a Hussite church today.", wiki: St._Nicholas_Church_(Staré_Město)}
+- {id: marian-column, name: Marian Column, osm: w815041625, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: column, height: 16, diameter: 1.4},
+   phases: [[1650, 1918, whole], [2020, now, whole]], built: "1650, pulled down in November 1918, put up again in 2020",
+   text: "A column with the Virgin Mary, raised after the Swedes failed to take the Old Town in 1648. A crowd brought it down days after independence as a sign of Habsburg rule.", wiki: Marian_column_(Prague)}
+- {id: hus-memorial, name: Jan Hus Memorial, osm: w176442801, turn: 146, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 30, depth: 14, height: 7},
+   phases: [[1915, now, whole]], built: "1915, by Ladislav Šaloun, 500 years after Hus was burned",
+   text: "The reformer Jan Hus stands among Hussite warriors and exiles of the Protestant faith.", wiki: Jan_Hus_Memorial}
+- {id: stone-bell, name: House at the Stone Bell, osm: r10437481, turn: 248, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: tiles},
+   phases: [[1340, now, whole]], built: "Gothic, about 1340, its stone front found again in the 1960s",
+   text: "A Gothic town palace on the Old Town Square, perhaps a home of the queen. Its Baroque plaster was taken off to show the stone.", wiki: Stone_Bell_House}
+- {id: kinsky, name: Kinsky Palace, osm: r127987, turn: 158, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1765, now, whole]], built: "1755 to 1765",
+   text: "A Rococo palace on the Old Town Square. Klement Gottwald spoke from its balcony in February 1948 when the communists took power.", wiki: Kinský_Palace}
+- {id: clam-gallas, name: Clam-Gallas Palace, osm: r2318358, turn: 224, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1719, now, whole]], built: "1713 to 1719, by Johann Bernhard Fischer von Erlach",
+   text: "A Baroque palace with giants holding up its gates, built by the Viennese court architect.", wiki: Clam-Gallas_Palace}
+- {id: clementinum, name: Clementinum, osm: r3366616, turn: 273, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1232, 1653, whole, {kind: outline, height: 12, wall: plaster, roof: tiles}], [1726, now, whole]], built: "a Dominican priory from 1232, a Jesuit college from 1556, its buildings 1653 to 1726",
+   text: "The college of the Jesuits, the second largest group of buildings in Prague after the castle. It holds the National Library.", wiki: Clementinum}
+- {id: bethlehem-chapel, name: Bethlehem Chapel, osm: w173149696, turn: 173, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1391, 1786, whole], [1954, now, whole]], built: "1391, pulled down in 1786, rebuilt 1950 to 1954",
+   text: "A hall for preaching in Czech, where Jan Hus preached from 1402 to 1412. It was rebuilt from old pictures and the walls that remained.", wiki: Bethlehem_Chapel}
+- {id: carolinum, name: Carolinum, osm: r2318351, turn: 147, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1383, now, whole]], built: "a house given to the university by King Wenceslaus IV in 1383",
+   text: "The oldest seat of Charles University, founded in 1348 as the first university in central Europe. Its Gothic oriel faces the Estates Theatre.", wiki: Carolinum}
+- {id: estates-theatre, name: Estates Theatre, osm: r5012258, turn: 319, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead},
+   phases: [[1783, now, whole]], built: "1781 to 1783, for Count Nostitz",
+   text: "Mozart's Don Giovanni had its first night here in 1787.", wiki: Estates_Theatre}
+- {id: powder-tower, name: Powder Tower, osm: w27124370, turn: 107, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 12, height: 65},
+   phases: [[1475, now, whole]], built: "begun 1475, its roof 1886",
+   text: "A gate of the Old Town where the coronation processions began. It held gunpowder in the 17th century, and got its Gothic roof in the 1880s.", wiki: "Powder_Tower,_Prague"}
+- {id: municipal-house, name: Municipal House, osm: w27124435, turn: 257, rank: 2, evidence: standing, earlier: [Royal Court, 1903],
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 36}]},
+   phases: [[1383, 1903, whole, {kind: palace, width: 45, depth: 40, height: 14, courts: 1, wing: 10, colour: plaster, roof: tiles}], [1912, now, whole]],
+   built: "the Royal Court from 1383, pulled down from 1902, the Municipal House 1905 to 1912",
+   text: "The kings lived in the Royal Court beside the Powder Gate until 1484. The Art Nouveau house of the city on its site has the Smetana Hall, where independence was declared in 1918.", wiki: Municipal_House}
+- {id: st-james, name: St James Church, osm: w28517340, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: church, width: 30, depth: 110, height: 28, facade: true},
+   phases: [[1374, 1689, whole, {kind: church, width: 28, depth: 100, height: 22}], [1702, now, whole]], built: "Gothic, consecrated 1374, rebuilt after the fire of 1689",
+   text: "The long church of the Minorite friars, with 21 altars. A mummified arm hangs by its door.", wiki: Old_Town_(Prague)}
+- {id: st-agnes, name: Convent of St Agnes, osm: r2390824, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1234, now, whole]], built: "from 1231, for the Poor Clares",
+   text: "Agnes, sister of King Wenceslaus I, founded it and lived in it as abbess. It is among the first Gothic buildings in Bohemia.", wiki: Convent_of_Saint_Agnes_(Prague)}
+- {id: holy-cross, name: Rotunda of the Holy Cross, osm: w31773692, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 8, height: 7, dome: 4},
+   phases: [[1100, now, whole]], built: "early 12th century",
+   text: "One of three Romanesque round churches left in Prague, at the edge of the Old Town.", wiki: Old_Town_(Prague)}
+- {id: st-martin-wall, name: St Martin in the Wall, osm: w30530331, turn: 265, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 11, side: 6, top: 25, tip: spire},
+   phases: [[1187, now, whole]], built: "1178 to 1187, made part of the Old Town wall in the 13th century",
+   text: "A village church that the Old Town's wall took in, so that it stood half inside the town. Communion in both kinds was first given here in 1414.", wiki: Church_of_St._Martin_in_the_Wall}
+- {id: st-gall, name: St Gall's Church, osm: r5012264, turn: 235, rank: 4, evidence: standing,
+   shape: {kind: church, width: 22, depth: 45, height: 22, facade: true, towers: 40},
+   phases: [[1280, 1722, whole, {kind: church, width: 20, depth: 40, height: 16}], [1722, now, whole]], built: "Gothic, about 1280, its Baroque front 1700 to 1722",
+   text: "The church of the Gall Town, a market quarter of German settlers founded about 1230 and later part of the Old Town.", wiki: Old_Town_(Prague)}
+- {id: rudolfinum, name: Rudolfinum, osm: w30123527, turn: 285, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead},
+   phases: [[1885, now, whole]], built: "1876 to 1885, by Josef Zítek and Josef Schulz",
+   text: "A hall for music and art, named after Crown Prince Rudolf. The Czech Philharmonic plays here, and the parliament sat in it from 1918 to 1939.", wiki: Rudolfinum}
+- {id: decorative-arts, name: Museum of Decorative Arts, osm: w30825119, turn: 285, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1901, now, whole]], built: "1897 to 1901",
+   text: "A museum of glass, furniture and fashion beside the Old Jewish Cemetery.", wiki: Museum_of_Decorative_Arts_in_Prague}
+- {id: old-town-water-tower, name: Old Town Water Tower, osm: w30619195, turn: 274, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8, height: 32, stone: true},
+   phases: [[1489, now, whole]], built: "1489, rebuilt after fires",
+   text: "A tower that lifted the river's water into pipes for the fountains of the Old Town.", wiki: Old_Town_(Prague)}
+
+# The Jewish Town
+- {id: old-new, name: Old New Synagogue, osm: w27376006, turn: 266, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1270, now, whole]], built: "about 1270",
+   text: "The oldest synagogue in Europe that is still in use. By legend the Golem of Rabbi Loew lies in its attic.", wiki: Old_New_Synagogue}
+- {id: pinkas, name: Pinkas Synagogue, osm: w179183380, turn: 267, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles},
+   phases: [[1535, now, whole]], built: "1535",
+   text: "Its walls carry the names of 77,297 Jews of Bohemia and Moravia killed in the Holocaust.", wiki: Pinkas_Synagogue}
+- {id: maisel, name: Maisel Synagogue, osm: w28518987, turn: 256, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1592, now, whole]], built: "1592, for Mordecai Maisel, rebuilt in the Gothic style 1893 to 1905",
+   text: "The private synagogue of the mayor of the Jewish Town, the richest man in Prague of his time.", wiki: Maisel_Synagogue}
+- {id: spanish, name: Spanish Synagogue, osm: w28517451, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 12, top: 24}]},
+   phases: [[1868, now, whole]], built: "1868, on the site of the Old School, the oldest synagogue of the town",
+   text: "A synagogue of the Reform community, painted inside in the Moorish style.", wiki: Spanish_Synagogue_(Prague)}
+- {id: jewish-town-hall, name: Jewish Town Hall, osm: w30825232, turn: 354, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [0, 0], side: 5, height: 24}]},
+   phases: [[1586, now, whole]], built: "1586, its Rococo look 1765",
+   text: "The hall of the Jewish Town, with a clock whose hands run backwards under Hebrew numbers.", wiki: Jewish_Town_Hall_(Prague)}
+- {id: klausen, name: Klausen Synagogue, osm: w27376005, turn: 274, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1694, now, whole]], built: "1694, after the fire of 1689",
+   text: "The largest synagogue of the Jewish Town, beside the Old Jewish Cemetery.", wiki: Klausen_Synagogue}
+- {id: high-synagogue, name: High Synagogue, osm: w27376007, turn: 268, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1568, now, whole]], built: "1568",
+   text: "A synagogue on the upper floor of a house, built with the town hall by Mordecai Maisel.", wiki: High_Synagogue_(Prague)}
+
+# The New Town
+- {id: horse-gate, name: Horse Gate, at: [50.07960, 14.42980], turn: 315, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 22, depth: 14, height: 18, tower: 30},
+   phases: [[1350, 1876, whole]], built: "with the New Town's wall about 1350, pulled down in 1876",
+   text: "The gate at the top of the Horse Market, now Wenceslas Square, where the road left for Vinohrady.", wiki: Wenceslas_Square}
+- {id: national-museum, name: National Museum, osm: r3366506, turn: 318, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 22, top: 70}]},
+   phases: [[1891, now, whole]], built: "1885 to 1891, by Josef Schulz",
+   text: "The museum closes Wenceslas Square at its top, where the Horse Gate stood. Soviet troops shot at its front in August 1968.", wiki: National_Museum_(Prague)}
+- {id: wenceslas-statue, name: Statue of St Wenceslas, osm: w172997075, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 10},
+   phases: [[1912, now, whole]], built: "1912, by Josef Václav Myslbek",
+   text: "The patron saint on horseback, with four other saints of Bohemia around him. Crowds gathered below it in 1918, 1968 and 1989.", wiki: Wenceslas_Square}
+- {id: our-lady-snows, name: Our Lady of the Snows, osm: w27909528, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 33, wall: plaster, roof: tiles},
+   phases: [[1397, now, whole]], built: "founded by Charles IV in 1347, only its choir built, vaulted again in 1611",
+   text: "Charles IV meant it to be the largest church in Prague. Only its choir was built, and its vault is the highest of any church in the city.", wiki: Church_of_Our_Lady_of_the_Snows_(Prague)}
+- {id: new-town-hall, name: New Town Hall, osm: r76777, turn: 92, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1418, now, whole]], built: "1377 to 1418, its tower 1452 to 1456",
+   text: "In 1419 a crowd of Hussites threw the councillors from its windows, the first Defenestration of Prague.", wiki: New_Town_Hall_(Prague)}
+- {id: st-ignatius, name: St Ignatius Church, osm: w27113302, turn: 9, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 60, height: 20, side: 8, top: 45, tip: lantern},
+   phases: [[1670, now, whole]], built: "1665 to 1670, its tower 1687",
+   text: "The church of the Jesuits on Charles Square, beside their college.", wiki: "St._Ignatius_Church,_Prague"}
+- {id: emmaus, name: Emmaus Monastery, osm: w28518985, turn: 264, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 20, depth: 60, height: 25, towers: [32, 32]},
+   phases: [[1372, 1945, whole, {kind: cathedral, width: 20, depth: 60, height: 25, towers: [42, 42]}], [1945, 1967, ruin, {kind: cathedral, width: 20, depth: 60, height: 25, towers: [0, 0]}], [1967, now, whole]],
+   built: "founded by Charles IV in 1347 for Slavonic monks, consecrated 1372, its spires of 1967",
+   text: "American planes hit the monastery by mistake on 14 February 1945. Its two crossed spires of concrete replaced the towers that burned.", wiki: Emmaus_Monastery}
+- {id: karlov, name: Karlov Church, osm: r92362, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 24, height: 28},
+   phases: [[1377, now, whole]], built: "founded by Charles IV in 1350, consecrated 1377, its vault 1575",
+   text: "An octagonal church at the New Town's south edge, dedicated to Charlemagne. Its star vault spans 24 metres without a pillar.", wiki: "Church_of_the_Assumption_of_the_Virgin_Mary_and_St._Charles_the_Great,_Prague"}
+- {id: jindrisska, name: Jindřišská Tower, osm: w1175034425, turn: 313, rank: 4, evidence: standing,
+   shape: {kind: pinnacled, side: 10, height: 66},
+   phases: [[1476, now, whole]], built: "1472 to 1476",
+   text: "The highest free-standing belfry in Prague, beside the church of St Henry.", wiki: "New_Town,_Prague"}
+- {id: national-theatre, name: National Theatre, osm: w7649971, turn: 354, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: lead},
+   phases: [[1881, now, whole]], built: "1868 to 1881, burned in 1881 and opened again in 1883",
+   text: "A theatre paid for by the gifts of the Czech nation, on the river by the Legion Bridge. When it burned weeks after opening, the money to rebuild it came in within 47 days.", wiki: National_Theatre_(Prague)}
+- {id: zofin, name: Žofín Palace, osm: w7649966, turn: 267, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1837, now, whole]], built: "1837, rebuilt 1885 and 1886",
+   text: "A hall for balls and concerts on Slovanský Island, named after Archduchess Sophie.", wiki: Žofín_Palace}
+- {id: sitkov, name: Šítkov Water Tower, osm: w30169179, turn: 246, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8, height: 39, stone: true},
+   phases: [[1591, now, whole]], built: "1591, its onion roof 1789",
+   text: "The tower of the Šítkov mills, which lifted water for the fountains of the New Town.", wiki: Mánes_Union_of_Fine_Arts}
+- {id: dancing-house, name: Dancing House, osm: r6751056, turn: 269, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: glass, roof: flat},
+   phases: [[1996, now, whole]], built: "1992 to 1996, by Vlado Milunić and Frank Gehry",
+   text: "Two towers lean into each other like a pair of dancers, on a corner bombed in 1945. Václav Havel lived next door.", wiki: Dancing_House}
+- {id: main-station, name: Prague Main Station, osm: w188824307, turn: 295, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1871, 1901, whole, {kind: outline, height: 16, wall: plaster, roof: tiles}], [1909, now, whole]], built: "the Franz Joseph station from 1871, the present one 1901 to 1909, by Josef Fanta",
+   text: "The Art Nouveau station on the site of the Franz Joseph station of 1871. The trains of children that Nicholas Winton arranged left from here in 1939.", wiki: Praha_hlavní_nádraží}
+- {id: masaryk-station, name: Masaryk Station, osm: w274479279, turn: 269, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1845, now, whole]], built: "1845",
+   text: "The first railway station in Prague, where the first train from Olomouc arrived in 1845.", wiki: Praha_Masarykovo_nádraží}
+
+# Vyšehrad
+- {id: peter-paul, name: Basilica of St Peter and St Paul, osm: w24376643, turn: 273, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 70, height: 22, towers: [58, 58]},
+   phases: [[1080, 1420, whole, {kind: church, width: 24, depth: 60, height: 18, towers: 30}], [1503, 1885, whole, {kind: church, width: 24, depth: 60, height: 18, facade: true}], [1903, now, whole]],
+   built: "founded by Vratislaus II about 1070, wrecked by the Hussites in 1420, rebuilt, its neo-Gothic towers 1902 and 1903",
+   text: "The church of the chapter of Vyšehrad, above the Vltava. The graves of Smetana, Dvořák and many other Czech artists lie in the cemetery beside it.", wiki: "Basilica_of_St._Peter_and_St._Paul,_Prague"}
+- {id: st-martin-vysehrad, name: Rotunda of St Martin, osm: w560209917, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 9, height: 9, dome: 5},
+   phases: [[1100, now, whole]], built: "second half of the 11th century",
+   text: "The oldest of the three Romanesque round churches left in Prague. It was a store for gunpowder in the 18th century.", wiki: Vyšehrad}
+- {id: congress-centre, name: Prague Congress Centre, osm: w8102317, turn: 331, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat},
+   phases: [[1981, now, whole]], built: "1976 to 1981",
+   text: "Built as the Palace of Culture for the congresses of the Communist Party, at the end of the Nusle Bridge.", wiki: Prague_Congress_Centre}
+
+# Around the old towns
+- {id: zizka-statue, name: Statue of Jan Žižka, osm: w241763487, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 15},
+   phases: [[1950, now, whole]], built: "1950, by Bohumil Kafka",
+   text: "One of the largest bronze riders in the world, on Vítkov hill, where the Hussites under Žižka beat the crusaders in 1420.", wiki: National_Monument_at_Vítkov}
+- {id: vitkov, name: National Memorial on Vítkov, osm: r6726869, turn: 256, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat},
+   phases: [[1938, now, whole]], built: "1929 to 1938",
+   text: "A memorial to the legions and to Czechoslovak independence. From 1953 to 1962 it held the embalmed body of Klement Gottwald.", wiki: National_Monument_at_Vítkov}
+- {id: zizkov-tower, name: Žižkov Television Tower, osm: w457404360, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tvtower, diameter: 12, height: 216, pod: [63, 93, 20]},
+   phases: [[1992, now, whole]], built: "1985 to 1992",
+   text: "A tower of three steel columns with pods that hold a restaurant and a hotel room. Figures of crawling babies by David Černý climb it.", wiki: Žižkov_Television_Tower}
+- {id: st-ludmila, name: St Ludmila Church, osm: w27854653, turn: 262, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 62, height: 22, towers: [60, 60]},
+   phases: [[1892, now, whole]], built: "1888 to 1892, by Josef Mocker",
+   text: "The neo-Gothic church of Vinohrady, on the square named Náměstí Míru, Peace Square.", wiki: Basilica_of_St._Ludmila}
+- {id: sacred-heart, name: Church of the Most Sacred Heart of Our Lord, osm: w28553161, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat, towers: [{at: [0, -26], side: 12, height: 42}]},
+   phases: [[1932, now, whole]], built: "1929 to 1932, by Jože Plečnik",
+   text: "A church like a ship of dark brick with a slab of a tower and a round clock as wide as the tower itself.", wiki: Church_of_the_Most_Sacred_Heart_of_Our_Lord}
+- {id: invalidovna, name: Invalidovna, osm: r23106, turn: 162, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1737, now, whole]], built: "1731 to 1737, by Kilian Ignaz Dientzenhofer, a ninth of what was planned",
+   text: "A home for old and wounded soldiers in Karlín, after the Invalides in Paris.", wiki: Invalidovna}
+- {id: industrial-palace, name: Industrial Palace, osm: w9113424, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: crystal, width: 40, depth: 207, height: 26},
+   phases: [[1891, 2008, whole], [2008, now, ruin]], built: "1891, for the Jubilee Exhibition. Its left wing burned in 2008",
+   text: "A hall of steel and glass from the exhibition of 1891, among the first such buildings in Bohemia. It is being rebuilt.", wiki: Výstaviště_Praha}
+- {id: trade-fair-palace, name: Trade Fair Palace, osm: r18088834, turn: 172, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat},
+   phases: [[1928, now, whole]], built: "1925 to 1928, by Oldřich Tyl and Josef Fuchs",
+   text: "One of the first large buildings of the modern movement, built for trade fairs. Le Corbusier saw it in 1928. It holds the National Gallery's modern art.", wiki: Trade_Fair_Palace}
+- {id: stalin, name: Stalin Monument, at: [50.09590, 14.41660], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 22, depth: 12, height: 30},
+   phases: [[1955, 1962, whole], [1962, now, floor]], built: "1949 to 1955, blown up in 1962",
+   text: "The largest group statue in Europe, of Stalin leading a line of people. It stood seven years and was blown up after Khrushchev condemned Stalin. A giant metronome stands on its plinth since 1991.", wiki: Stalin_Monument_(Prague)}
+- {id: hotel-international, name: Hotel International, osm: w25550853, turn: 12, rank: 3, evidence: standing,
+   shape: {kind: vysotka, width: 60, depth: 25, height: 60, top: 88, colour: cream},
+   phases: [[1956, now, whole]], built: "1952 to 1956",
+   text: "A hotel in the style of Stalin's Moscow towers, with a star on its spire, in Dejvice.", wiki: Grand_Hotel_International_Prague}
+- {id: troja, name: Troja Palace, osm: w23607662, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1691, now, whole]], built: "1679 to 1691, for Count Sternberg",
+   text: "A summer palace in the style of Roman villas, with red walls, a garden of French design and a stair of stone giants.", wiki: Troja_Palace}
+- {id: liben-chateau, name: Libeň Château, osm: r966307, turn: 256, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1608, now, whole]], built: "a manor of the 16th century, Baroque in the 1770s",
+   text: "Emperor Rudolf II and his brother Matthias made peace here in 1608, giving Matthias Hungary, Austria and Moravia.", wiki: Treaty_of_Lieben}
+- {id: zbraslav, name: Zbraslav Monastery, osm: w116028175, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1739, now, whole]], built: "founded in 1292 by Wenceslaus II, Baroque 1709 to 1739",
+   text: "A Cistercian abbey where the last kings of the Přemyslid family were buried. It was a château from the 19th century.", wiki: Zbraslav_Monastery}
+- {id: city-empiria, name: City Empiria, osm: w28498966, turn: 349, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 25, height: 104, form: blade},
+   phases: [[1977, now, whole]], built: "1977",
+   text: "Built as a hotel, it was the tallest building in the country for three decades.", wiki: City_Empiria}
+- {id: city-tower, name: City Tower, osm: w182957682, turn: 346, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 40, height: 109, form: blade},
+   phases: [[2008, now, whole]], built: "begun in the 1980s, finished 2008",
+   text: "The tallest building in the Czech Republic, at Pankrác.", wiki: City_Tower_(Prague)}

@@ -125,6 +125,10 @@ MADRID = City("madrid", 40.4165, -3.7080, first=100, low=400.0, base=650.0)
 # about 700 m up, and the hills south of it rise to 1,000 m.
 SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.0)
 
+# The Old Town end of Charles Bridge, so that the castle, Vyšehrad, the hillforts of Šárka and Levý Hradec, White Mountain,
+# Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
+PRAGUE = City("prague", 50.0865, 14.4130, first=550)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

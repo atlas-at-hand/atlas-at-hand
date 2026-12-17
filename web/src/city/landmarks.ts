@@ -15,7 +15,7 @@ import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto'
 import * as london from './london';
 import * as moscow from './moscow';
 import * as petersburg from './petersburg';
-import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
+import { bank, gojunoto, goten, hondo, kaizuka, rampart, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
@@ -875,6 +875,7 @@ export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
   if (line.surface === 'bank' || line.surface === 'loess') return bank(out, line);
+  if (line.surface === 'rampart') return rampart(out, line);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
   const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'plaster' ? MATERIAL.plain : line.surface === 'mound' ? MATERIAL.grass : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;

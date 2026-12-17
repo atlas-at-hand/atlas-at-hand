@@ -448,8 +448,9 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one.
+   * `rampart` is a rampart of bastions: a brick face with a parapet on the ditch's side, a flat grass top and a grass slope behind. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;
