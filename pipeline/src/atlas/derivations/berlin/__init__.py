@@ -74,7 +74,8 @@ UNCERTAINTY = (
     "The heights and outlines of today's buildings are measured. Their years are estimates within the decades that the state counts for each block, "
     "and outside the city they come from satellites. A house before today's is evidence of a built-up block, not of that house: its size, look and "
     "years are estimates. The map of 1945 shows which buildings were destroyed, but not when in the war, and which tenements outside the middle were "
-    "bombed is a guess from what replaced them. The ruins stand for a guessed number of years. Villages, the towns of Spandau and Köpenick before "
+    "bombed is a guess from what replaced them. Outside the maps, ground with no homes today, such as the parks laid out on bombed blocks "
+    "after the war, has no houses before either. The ruins stand for a guessed number of years. Villages, the towns of Spandau and Köpenick before "
     "the maps, and the settlements of the Bronze Age and of the Slavs are laid out by rule. Where a map leaves a place out, the map before it "
     "stands in. The ground is today's, with its newer hills of rubble, such as the Teufelsberg."
 )
@@ -416,7 +417,7 @@ def _part(name: str) -> object:
     if name == "1945":
         return fabric.of_1945(s["maps"], s["found"], s["wet"])
     if name == "tenements":
-        return fabric.tenements(modern.Blocks.read(s["data_dir"]), s["ring"], s["maps"].window, s["found"], s["wet"])
+        return fabric.tenements(modern.Blocks.read(s["data_dir"]), s["ring"], shapely.union_all(list(s["maps"].drawn.values())), s["found"], s["wet"])
     if name == "towns":
         return fabric.towns(s["geography"]["towns"], s["features"], s["wet"])
     if name == "villages":

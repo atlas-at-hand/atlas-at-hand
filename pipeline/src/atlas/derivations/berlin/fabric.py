@@ -189,24 +189,24 @@ def ruins(ended: list[Building], seed: int = 1946) -> list[Building]:
     return out
 
 
-def tenements(blocks: Blocks, ring: BaseGeometry, window: BaseGeometry, standing: list[House], closed: BaseGeometry,
+def tenements(blocks: Blocks, ring: BaseGeometry, drawn: BaseGeometry, standing: list[House], closed: BaseGeometry,
               seed: int = 1871) -> tuple[list[Building], list[Building]]:
     """The tenements and the houses of 1860 to 1918 where no house of before 1945 stands today, and those of them that
-    the bombs ended."""
+    the bombs ended. Where the maps draw the city, the buildings of the map of 1945 stand for them."""
     rng = np.random.default_rng(seed)
     shapes = np.array([h.shape for h in standing], dtype=object)
     starts = np.array([h.start for h in standing])
     tree = shapely.STRtree(shapes)
-    inner, shut, mapped = prep(ring), prep(closed), prep(window)
+    inner, shut, mapped = prep(ring), prep(closed), prep(drawn)
     old_kinds = TENEMENTS | REBUILT | MIXED_OLD | {29, 38}
     later_kinds = ESTATES | ROWS_1950S | NEW_FLATS | PUBLIC_LATER
     out, ended = [], []
     for block, kind, counts in zip(blocks.shapes, blocks.types.tolist(), blocks.counts, strict=True):
         if kind not in old_kinds and not (kind in later_kinds and inner.contains(block.representative_point())):
             continue
-        middle = block.representative_point()
-        if mapped.contains(middle):
+        if mapped.contains(block):
             continue
+        middle = block.representative_point()
         away = float(np.hypot(middle.x, middle.y))
         base = int(np.clip(1835 + away / 1000 * 11 + rng.integers(-8, 9), 1845, 1914))
         if counts[0] > 0 and counts[1:3].sum() == 0:
@@ -217,7 +217,7 @@ def tenements(blocks: Blocks, ring: BaseGeometry, window: BaseGeometry, standing
         for part in _split(block):
             for shape in rows(part, TENEMENT[0] * rng.uniform(0.85, 1.15), deep, rng):
                 at = shape.centroid
-                if shut.contains(at):
+                if shut.contains(at) or mapped.contains(at):
                     continue
                 near = tree.query(shape, predicate="intersects")
                 cover = shapely.area(shapely.intersection(shapes[near], shape)) if len(near) else np.zeros(0)
