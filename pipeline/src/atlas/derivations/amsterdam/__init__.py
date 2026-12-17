@@ -44,7 +44,7 @@ METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, the rest is "
     "a plain reconstruction. Today's buildings have their outlines from OpenStreetMap, their year of construction from the national register of "
     "buildings (BAG) and their height and kind of roof from the 3D BAG. Houses before today's stand on today's outlines, cut into lots where a later "
-    "building took several, from the year the town reached the place, which is drawn by hand for about fifteen dates. Until the 15th century they are "
+    "building took several, from the year the town reached the place, which is drawn by hand for 12 dates. Until the 15th century they are "
     "of wood, later of brick. The fires of 1421 and 1452 end the houses in their areas. Quarters that were cleared and the farms along the dikes are laid "
     "out by rule. The shore of the IJ, the lakes, the canals and the land won from the water are drawn by hand for each year in which they changed. "
     "Today's ditches cut the polders into strips. The ground is AHN's."

@@ -25,7 +25,7 @@ POLDERS, FARTHER = 1850, 3000.0
 def todays(geography: dict, features: list[Feature], water: shores.Waters) -> list[dict]:
     years = geography["bridge_years"]
     today = water.today.buffer(-1)
-    shapely.prepare(today)
+    shapely.prepare([today, *(shape for _, shape in water.ages)])
     found: dict[tuple[str, bool], list] = {}
     for f in features:
         rail = f.tags.get("railway") in ("rail", "tram", "subway", "light_rail")
