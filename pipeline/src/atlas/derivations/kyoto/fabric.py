@@ -35,6 +35,12 @@ PATHS = {"footway", "path", "service", "pedestrian"}
 # Today's avenues that were cleared of houses against fire in 1945, and the year the other wide streets were.
 FIREBREAKS = ("五条通", "御池通", "堀川通")
 WIDENED = 1912
+# How far into a fire's area, in metres, the chance that a house burned grows from a half to three in four.
+EDGE = 40 / np.log(3)
+# How far into a block of the old plan its yards begin, in metres.
+YARD = 24.0
+# Half of the houses stand this many metres inside the edge of the towns, more further in.
+FRAYED = 30.0
 # Half the width of a medieval street beyond the old plan.
 STREET_HALF = 3.0
 WIDE = {"secondary", "primary", "trunk"}
@@ -95,6 +101,26 @@ def precincts(geography: dict) -> list[tuple[shapely.Polygon, int, int]]:
         years, _ = _levels(entry)
         out.append((shapely.union_all(blocks).envelope, int(years[0]), place.NOW if years[-1] >= 2000 else int(years[-1])))
     return out
+
+
+def yards(geography: dict, features: list[Feature]) -> list[BaseGeometry]:
+    """The middles of the blocks of the old plan, and of the medieval towns beyond it, behind the houses on their fronts:
+    gardens and fields, not trodden ground. The palace's and the temples' blocks are left out."""
+    plan = _plan()
+    beyond = []
+    for entry in geography["medieval"]:
+        area = place.area(entry["area"]).difference(plan)
+        if lines := _beyond(features, area):
+            beyond.append(area.difference(shapely.union_all(lines).buffer(STREET_HALF + MEDIEVAL_DEEP + 8)))
+    kept = set()
+    for entry in geography["heian"]:
+        if entry.get("style") in ("palace", "precinct"):
+            continue
+        for spec in entry["blocks"]:
+            for side in (["east", "west"] if spec["side"] == "both" else [spec["side"]]):
+                kept |= {key for key, _ in grid.blocks(side, spec["rows"], spec["columns"])}
+    return beyond + [shape.buffer(-YARD, join_style="mitre") for side in ("east", "west")
+                     for key, shape in grid.blocks(side, (0, grid.ROWS - 1), (0, grid.COLUMNS - 1)) if key in kept]
 
 
 def walled(shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> list[Building]:
@@ -180,7 +206,9 @@ def streets(geography: dict, features: list[Feature]) -> list[dict]:
         for spec in entry["blocks"]:
             for side in (["east", "west"] if spec["side"] == "both" else [spec["side"]]):
                 for key, _ in grid.blocks(side, spec["rows"], spec["columns"]):
-                    lived.setdefault(key, on)
+                    # A temple's walls stand on their own, and the streets beside them go with the blocks across them.
+                    if entry.get("style") != "precinct":
+                        lived.setdefault(key, on)
                     if entry.get("style") in ("palace", "precinct"):
                         palace.add(key)
     medieval = [(place.area(e["area"]), np.interp(years, *_levels(e), left=0, right=0) > STREETS) for e in geography["medieval"]]
@@ -260,18 +288,30 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cuts: 
             end = min([year for ground, year in cuts if ground.intersects(shape)], default=place.NOW)
         return house(styles[quarter.name], shape, start, end, rng)
 
-    houses = laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=(), rng=np.random.default_rng(seed), lot=130, block=2600, lasts=(200, 400))
+    rng = np.random.default_rng(seed)
+    houses = laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=(), rng=rng, lot=130, block=2600, lasts=(200, 400))
+    # The towns thin out towards their edges instead of ending on the drawn lines.
+    edge = shapely.union_all([place.area(entry["area"]) for entry in geography["towns"]]).boundary
+    inside = shapely.distance(shapely.centroid([b.shape for b in houses]), edge)
+    kept = rng.random(len(houses)) < 1 / (1 + np.exp(-(inside - FRAYED) / (FRAYED * 0.8)))
+    houses = [b for b, keep in zip(houses, kept.tolist(), strict=True) if keep]
     return burned(houses, geography["fires"], np.random.default_rng(seed + 1))
 
 
 def burned(houses: list[Building], fires: list[dict], rng: np.random.Generator) -> list[Building]:
-    """Houses in a great fire end in its year, and others stand on their lots one to five years later."""
+    """Houses in a great fire end in its year, and others stand on their lots one to five years later.
+
+    The fires' areas are rough, so near their edge a house burns or not by chance, more often the further inside it is.
+    """
     for fire in fires:
-        area, year = shapely.prepared.prep(place.area(fire["area"])), place.year(fire["year"])
+        area, year = place.area(fire["area"]), place.year(fire["year"])
         more = []
-        for b in houses:
-            if b.start < year < b.end and area.contains(b.shape.centroid):
-                again = int(rng.integers(0, 5))
+        middles = shapely.centroid([b.shape for b in houses])
+        inside = shapely.distance(middles, area.exterior) * np.where(shapely.contains(area, middles), 1, -1)
+        burn = rng.random(len(houses)) < 1 / (1 + np.exp(-inside / EDGE))
+        for b, burns in zip(houses, burn.tolist(), strict=True):
+            if burns and b.start < year < b.end:
+                again = int(rng.integers(1, 6))
                 if b.end - year > again + 3:
                     more.append(Building(b.shape, b.kind, b.height, year + again, b.end, b.roof, b.rise, b.inset, int(rng.integers(1, 32000)), b.paved))
                 b.end = year
@@ -335,7 +375,7 @@ def villages(geography: dict, closed: BaseGeometry, features: list[Feature], see
         ring = _village(at, reach, ways[nearest], streams[nearest], rng)
         years, shares = _levels(entry)
         entries.append(Quarter(entry["name"], ring, years, shares, 420))
-    build: Callable[..., Building] = lambda _, shape, start, end, rng: house("kayabuki", shape, start, end, rng)  # noqa: E731
+    build: Callable[..., Building] = lambda _, shape, start, end, rng: house("kayabuki", shape, start, end, rng)
     return laid_out(entries, closed, [], build, turns=TURNS[2:], rng=rng, lot=420, block=2200, lasts=(150, 300))
 
 

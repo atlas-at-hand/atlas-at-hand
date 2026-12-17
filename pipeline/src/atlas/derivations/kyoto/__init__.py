@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+from PIL import Image
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
@@ -20,13 +21,20 @@ from atlas.derivations import city
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.kyoto import fabric, modern, trees, waters
-from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_kansai, plateau_kyoto
+from atlas.importers import (
+    copernicus_dem,
+    ghsl_built,
+    ghsl_height,
+    osm_kansai,
+    plateau_kyoto,
+)
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_kansai.SOURCE_ID, plateau_kyoto.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
 # Houses from before this year belong to the cities before Hideyoshi's, whose ground could fall empty again, as the
-# western capital did. What was built later grew into today's city.
-LATER = 1600
+# western capital did. What was built later grew into today's city. Hideyoshi's towns begin in this year
+# (content/kyoto/geography.yaml), so that none of their houses counts as older.
+LATER = 1584
 # The codes of the older cover start in 600 and have steps of 6 years.
 OLD_YEARS = (600, 6)
 # Today's streets through the old city were widened and paved for the trams from this year. Before it they are of earth.
@@ -41,7 +49,9 @@ METHOD = (
     "the precinct for the halls of temples, shrines and palaces, from hand-drawn outlines of the growing city before 1975, and from "
     "the growth of the built-up ground since. A low house of wood in the old city stands since before 1945 in about one case of three. "
     "Earlier houses are laid out by rule: in Heian-kyō a court family's mansion on a whole block or the houses of commoners along "
-    "its streets, later the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. "
+    "its streets, in the Middle Ages houses on the fronts of the old blocks and, beyond the old plan, along today's streets, and after "
+    "Hideyoshi the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. The woods of "
+    "the hills are today's, at every date. "
     "Beyond 4 km from the middle, small outlines are left out."
 )
 UNCERTAINTY = (
@@ -52,7 +62,8 @@ UNCERTAINTY = (
     "stands of it and general maps, and can be off by 100 to 200 m. The Ogura pond is drawn from its size and the villages around "
     "it, and the rivers keep today's beds, though the Kamo and the Uji have moved and Hideyoshi turned the Uji away from the pond. "
     "Villages lie where today's place names keep their names, and their number, size and shape are guesses. The ground is today's, "
-    "estimated from a model of roofs, and can be wrong by several metres."
+    "estimated from a model of roofs, and can be wrong by several metres. The woods of the hills are today's at every date, though for "
+    "centuries many hills near the city were cut for wood and were thinner, with more pine."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); buildings of the city of Kyoto from PLATEAU, Ministry of Land, Infrastructure, Transport "
@@ -118,6 +129,7 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # A palace leaves bare ground behind, not grass.
     palaces = [(shape, start, end) for shape, start, end in taken if start < LATER and end < 1500]
     ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS)
+    _green_yards(folder / "cover.webp", houses, geography, features)
     ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], fields)
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
@@ -141,6 +153,16 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     product = city.publish(root, records, parts, title="Kyoto", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
     print(f"{len(houses):,} houses ({len(standing):,} of today), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+def _green_yards(path: Path, houses: list, geography: dict, features: list) -> None:
+    """Takes the old cover off the middles of the blocks of the old plan and of the medieval towns, where no house of before LATER ever stood, so that
+    they show as gardens and fields rather than as trodden ground between the houses on the fronts."""
+    yards = ground.mask(fabric.yards(geography, features))
+    built = ground.mask([b.shape.buffer(4) for b in houses if b.start < LATER], touched=True)
+    pixels = np.array(Image.open(path))
+    pixels[yards & ~built, :2] = 0
+    Image.fromarray(pixels).save(path, lossless=True, quality=100, method=4, exact=True)
 
 
 SHARED: dict = {}

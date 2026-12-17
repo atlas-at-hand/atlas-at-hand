@@ -52,10 +52,10 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], part: int
     shapes = place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms
     out = []
     for house, shape in zip(houses, shapes, strict=True):
-        for part, piece in enumerate(place.polygons(shapely.make_valid(shape))):
+        for index, piece in enumerate(place.polygons(shapely.make_valid(shape))):
             outline = _kept(piece)
             if outline is not None:
-                out.append((today.Outline(f"{house.id}.{part}", {"building": "yes"}, outline, outline.centroid), house.solid, house.height))
+                out.append((today.Outline(f"{house.id}.{index}", {"building": "yes"}, outline, outline.centroid), house.solid, house.height))
     # Only OpenStreetMap's buildings away from PLATEAU's are needed, and finding them first in degrees saves planing the rest.
     tree = shapely.STRtree([h.shape for h in every])
     candidates = [f for f in features if "building" in f.tags and f.shape.geom_type.endswith("Polygon")][part::parts]
@@ -117,7 +117,8 @@ def _years(rows, seen, mean, later, old, halls) -> list[Building]:
             height = float(np.clip((measured or 9) * 0.62, 3.5, 20))
             first, seed_ = started(row.tags, own) or year, int(own.integers(1, 32000))
             spans = [(first, gone[0]), (max(first, gone[1]), place.NOW)] if gone and first < gone[0] else [(first, place.NOW)]
-            out += [roofed(Building(row.shape, style, height, start, end, seed=seed_), 0.62) for start, end in spans]
+            # The temples of the hills stand among moss and trees, those of the city on gravel courts between the houses.
+            out += [roofed(Building(row.shape, style, height, start, end, seed=seed_, paved=in_old), 0.62) for start, end in spans]
             continue
         kind, height, pitch = looks(row, solid, measured, usual, own)
         if known := started(row.tags, own):
