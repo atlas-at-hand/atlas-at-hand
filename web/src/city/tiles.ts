@@ -101,6 +101,12 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.5, 4.2, some('#e6cc84', '#ead9a6', '#ddb0a0', '#bfcac6', '#c6d2b0', '#ece4d4', '#dca684', '#e2c290'), { tiled: 92, roofs: some('#5f7d60', '#6d8a66', '#8e5040', '#9b5c46', '#86898b', '#577261', '#a0644c'), flats: some('#7f8486', '#8a8f90', '#6f7a72') }),
   style(MATERIAL.windows, 3.1, 3.5, some('#dcc8a2', '#cfb68e', '#d9b9a0', '#c9a27f', '#e3d6bc', '#c4b49c', '#d6b98a'), { tiled: 25, roofs: some('#7a7e80', '#6e7274', '#86898a'), flats: some('#7f8283', '#8b8d8c', '#747778') }),
   style(MATERIAL.flats, 3.2, 2.8, some('#dedcd6', '#d2d0c8', '#e6e2da', '#c9cdcc', '#d8d0c2', '#bfc6c8', '#e0d8cc', '#cdd2cf'), { flats: some('#76746f', '#83817b', '#6c6b67', '#8c8983') }),
+  // gruenderzeit (Vienna's ornate blocks of flats of 1850 to 1918), biedermeier (plastered houses of the 18th and early 19th centuries),
+  // gemeindebau (the city's blocks of flats of the 1920s and 1930s)
+  style(MATERIAL.facade, 2.8, 3.8, some('#e3d3b2', '#d9c49e', '#e8dcc4', '#d2c2a8', '#e2c9a6', '#cfc8ba', '#e6d6b8', '#d8b99a'),
+    { tiled: 70, roofs: some('#a2614a', '#9a5c47', '#ab6a50', '#8e8a86', '#7f7d7b', '#a8735a'), flats: ZINC }),
+  style(MATERIAL.windows, 3.2, 3.4, some('#e8c878', '#e2c27c', '#ecd59c', '#efe2c0', '#dcb57a', '#e6d0a8', '#f0e6cc'), { tiled: 90 }),
+  style(MATERIAL.windows, 3, 3, some('#d9b48e', '#cf9f7c', '#e0c9a6', '#c98a6a', '#d8cfc0', '#bfa58c', '#e4d6bd'), { tiled: 85 }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
