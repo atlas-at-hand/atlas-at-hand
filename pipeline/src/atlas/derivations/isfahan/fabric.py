@@ -77,7 +77,7 @@ def villages(geography: dict, river: BaseGeometry, closed: BaseGeometry, seed: i
         for part, (cx, cy, reach) in enumerate(cores):
             area = _blob(cx, cy, reach, rng).difference(river.buffer(25))
             entries.append(Quarter(f"{entry['name']} {part}" if part else entry["name"], area, years, shares, 190))
-    build = lambda _, shape, start, end, rng: house("village", shape, start, end, rng)  # noqa: E731
+    build = lambda _, shape, start, end, rng: house("village", shape, start, end, rng)
     return laid_out(entries, closed, [], build, turns=(642, 1240, 1722), rng=rng, lot=430, block=1500)
 
 

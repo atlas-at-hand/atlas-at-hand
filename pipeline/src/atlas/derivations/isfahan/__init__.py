@@ -17,7 +17,15 @@ from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.cairo import modern as cairo_modern
 from atlas.derivations.cairo.river import rough
-from atlas.derivations.city import ground, landmarks, lots, place, shores, terrain, today
+from atlas.derivations.city import (
+    ground,
+    landmarks,
+    lots,
+    place,
+    shores,
+    terrain,
+    today,
+)
 from atlas.derivations.city.buildings import write
 from atlas.derivations.isfahan import fabric, modern, mosques, river, trees
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_iran
@@ -29,6 +37,8 @@ INPUTS = (osm_iran.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, gh
 LATER = 1900
 # The codes of the older cover start in 280 and have steps of 7 years, to reach past 1900.
 OLD_YEARS = (280, 7)
+# The old city's lots hold houses of up to ten ages, so the cover looks at more neighbours than elsewhere.
+NEIGHBOURS = 100
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, "
@@ -72,6 +82,26 @@ def _canals(features, valley) -> list[tuple]:
     return out
 
 
+def _replaced(old: list, new: list) -> list:
+    """Houses of an earlier city end when a later one takes a fair part of their ground.
+
+    Unlike landmarks.replaced, a corner of a house that stands since 1800 does not end the old house beside it, which
+    would empty the old city long before its houses were rebuilt.
+    """
+    tree = shapely.STRtree([b.shape for b in new])
+    building, other = tree.query([b.shape for b in old], predicate="intersects")
+    shared = shapely.area(shapely.intersection(np.array([old[i].shape for i in building]), np.array([new[j].shape for j in other])))
+    big = shared > 0.25 * np.array([min(old[i].shape.area, new[j].shape.area) for i, j in zip(building, other, strict=True)])
+    ends = np.full(len(old), place.NOW)
+    np.minimum.at(ends, building[big], np.array([b.start for b in new])[other[big]])
+    out = []
+    for b, end in zip(old, ends.tolist(), strict=True):
+        b.end = min(b.end, end)
+        if b.end - b.start >= 4:
+            out.append(b)
+    return out
+
+
 def _isfahan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_iran.SOURCE_ID, osm_iran.FILE)
@@ -110,8 +140,8 @@ def _isfahan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     towns = fabric.towns(geography, features, bed, closed)
     villages = fabric.villages(geography, bed, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips])
-    houses = [*standing, *landmarks.replaced(before, standing)]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)
+    houses = [*standing, *_replaced(before, standing)]
+    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS, neighbours=NEIGHBOURS)
     # The plain is watered by the river's canals and the qanats, and what lies beyond is desert. The bed is sand when dry.
     valley = plain.difference(bed.buffer(4))
     ground.write_land(folder / "land.webp", [waters.today if not waters.today.is_empty else shapely.Point(0, 0).buffer(0.1)], [s for s, _ in green],

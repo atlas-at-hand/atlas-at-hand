@@ -20,7 +20,7 @@ from shapely.prepared import prep
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, clean
 from atlas.derivations.city.lots import Growth, lots
-from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
+from atlas.derivations.city.today import CHURCHES, HALLS, dice, number, started
 from atlas.derivations.mexico_city.work import spread
 from atlas.importers.osm import Feature
 
