@@ -63,8 +63,9 @@ def _ranks(seed: int) -> Callable[[Quarter, list[shapely.Polygon], np.random.Gen
 
 def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010) -> list[Building]:
     rng = np.random.default_rng(seed)
-    styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
-    found = _claimed(geography["towns"])
+    entries = [_drawn(entry) for entry in geography["towns"]]
+    styles = {entry["name"]: entry["style"] for entry in entries}
+    found = _claimed(entries)
     out: list[Building] = []
     for i, quarter in enumerate(found):
         style = styles[quarter.name]
@@ -81,6 +82,15 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
             out += laid_out([quarter], closed, geography["gardens"], build, turns=TURNS, rng=rng, lot=quarter.lot, block=max(2600.0, quarter.lot * 3),
                             lasts=LASTS, ranks=_ranks(seed + i))
     return burned(out, geography["fires"], np.random.default_rng(seed + 1))
+
+
+def _drawn(entry: dict) -> dict:
+    """A town written as a road `along` which it lies, `width` metres wide, as the strip of land it holds."""
+    if "along" not in entry:
+        return entry
+    strip = place.line(entry["along"]).buffer(entry["width"] / 2, cap_style="flat")
+    lon, lat = place.to_globe(*np.array(strip.exterior.coords).T)
+    return {**entry, "area": np.column_stack([lat, lon]).tolist()}
 
 
 def _claimed(entries: list[dict]) -> list[Quarter]:
@@ -179,6 +189,12 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         hall = courtyard(shape, 8) if throw < 0.25 else inner(shape, 0.45, long=1.8)
         kind = "palatial" if rng.random() < 0.15 else "jiin"
         return roofed(Building(hall, kind, rng.uniform(6, 9), start, end, seed=seed), 0.55)
+    if style == "barracks":
+        # Long halls of the garrison under grey tiles, in rows.
+        return roofed(Building(inner(shape, 0.5, long=3.0), "jiin", rng.uniform(4.5, 5.5), start, end, seed=seed), 0.6)
+    if style == "stalls":
+        # The stalls of a market under thatch, close together on beaten earth.
+        return roofed(Building(inner(shape, 0.6, long=1.4), "kayabuki", rng.uniform(2.6, 3.2), start, end, seed=seed), 0.7)
     # Houses of wood under thatch, in their gardens.
     return roofed(Building(inner(shape, 0.28, long=1.8), "kayabuki", rng.uniform(3, 4), start, end, seed=seed, paved=False), 0.8)
 

@@ -45,7 +45,7 @@ UNCERTAINTY = (
     "around the hall of Kính Thiên. The ramparts of Cổ Loa follow rises in today's ground, and the palace there stands by the temple, as tradition has it. The rampart of La Thành follows the streets named after it and can be off by some tens of metres. "
     "The river's banks before 1900 are an estimate, as are the sandbanks in it: the Red River moved its bed many times. The heights of the "
     "dikes in each age are guesses. Which lakes were dug and when is known for some; the ponds filled as the city grew are placed by rule. "
-    "Where the Trịnh lords' palace stood is debated. The towns, their edges and the share of their lots built on in each century are "
+    "The walled seat of the Tang governors, its barracks and its market are laid out by rule around the place where digging found its halls. Where the Trịnh lords' palace stood is debated. The towns, their edges and the share of their lots built on in each century are "
     "estimates, and so are the villages: their number, size and shape are guesses, though most of their names are old. No single ordinary "
     "house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are estimates. The ground is "
     "today's, estimated from a model of roofs, and can be wrong by a few metres; it holds the fill of the old quarter, which rose over the centuries."
@@ -100,7 +100,8 @@ def _hanoi(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     earlier = shores.write(folder, waters)
     every_water = shapely.union_all([every_water, *(pond.shape for pond in village_ponds)])
 
-    town_houses = fabric.towns(geography, features, closed)
+    # The towns keep off the villages, which have houses of their own.
+    town_houses = fabric.towns(geography, features, shapely.union_all([closed, *(ring for _, ring in rings)]))
     before = landmarks.cleared([*town_houses, *village_houses], [*taken, *squares, *strips])
     before = fabric.settled(before, standing, np.random.default_rng(1986))
     houses = [*standing, *landmarks.replaced(before, standing)]

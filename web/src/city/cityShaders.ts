@@ -169,6 +169,8 @@ uniform float quaysWithin;
 uniform float canals;
 // 1 where the fields are wet rice, in small level beds between banks of earth.
 uniform float paddies;
+// How much more of the yards is grass.
+uniform float lawns;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -292,7 +294,7 @@ void main() {
   paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
   // Kitchen gardens and orchards behind the houses before our time, fewer in the crowded middle.
-  paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42, 0.6, clouds(at.xy / 30.0 + 5.0)));
+  paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42 - 0.3 * lawns, 0.6 - 0.3 * lawns, clouds(at.xy / 30.0 + 5.0)));
   vec3 tiles = mix(oldRoofs, newRoofs, fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
   float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);

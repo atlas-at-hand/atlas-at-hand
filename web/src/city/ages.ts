@@ -45,6 +45,8 @@ export interface Ground {
   canals?: number;
   /** 1 where the fields are wet rice in small beds between banks of earth, as in the Red River's delta. */
   paddies?: number;
+  /** How much more of the yards between old buildings is grass, from 0 to 1, where the city's courts had lawns and trees. */
+  lawns?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
   waysBelow?: number;
   /** Around which middle the yards before our time are fewest, and between which distances from it they come (YARDS_AROUND). */
@@ -585,18 +587,20 @@ export const GROUNDS: Record<CityId, Ground> = {
         // The Mongols, the Ming and the wars of the 1780s left quarters empty.
         thin: between([[1010, 0.25], [1200, 0.1], [1258, 0.4], [1300, 0.2], [1407, 0.35], [1440, 0.15], [1600, 0.05], [1786, 0.3], [1820, 0.2], [1890, 0.1], [1930, 0]], year),
         // Gardens, ponds and bamboo behind the houses, until the city was built up after 1960.
-        yards: between([[1000, 0.8], [1900, 0.6], [1960, 0.25], [1990, 0]], year),
+        yards: between([[1000, 1], [1890, 0.8], [1960, 0.25], [1990, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
     green: 1,
     paddies: 1,
+    // The courts of the palaces were gardens more than bare ground.
+    lawns: 0.7,
     // The streams and ponds of the delta have banks of mud and grass, and narrow water keeps its dark colour.
     banks: 0.3,
     canals: 1,
     // Reeds and pools only in the lowest ground.
     wetland: [6, 8, 9_000, 13_000],
-    // Fewest gardens behind the houses in the old quarter, the most from 700 m around it.
+    // Fewest gardens behind the houses in the old quarter, the most from 450 m around it.
     yardsAround: [360, 110, 60, 450],
     // Thatch and brown tiles, then concrete and red and grey roofs.
     roofs: [[0.50, 0.42, 0.34], [0.60, 0.57, 0.54]],

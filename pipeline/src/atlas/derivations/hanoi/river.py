@@ -114,9 +114,30 @@ def lakes(features: list[Feature], geography: dict) -> list[Lake]:
             inside = place.area(walls[gone["around"]]["points"])
             shape = inside.buffer(gone["out"] + gone["width"], join_style="mitre").difference(inside.buffer(gone["out"], join_style="mitre"))
         else:
-            shape = rough(place.area(gone["area"]), 6, 120)
+            shape = rough(natural(place.area(gone["area"]), gone["name"]), 4, 80)
         out.append(Lake(shape, place.year(gone["from"]), place.year(gone["to"])))
     return out
+
+
+# Waves along a natural shore: their lengths as shares of the lake's size, and their weights.
+WAVES = ((0.9, 1.0), (0.42, 0.6), (0.19, 0.35))
+
+
+def natural(shape: BaseGeometry, name: str, wiggle: float = 0.07, radius: float = 0.12) -> BaseGeometry:
+    """A lake drawn as a few points, with a natural shore: moved in and out in smooth waves by up to `wiggle` of its
+    size, and its corners rounded by `radius` of its size. The waves close on themselves around the shore."""
+    size = shape.area**0.5
+    ring = np.array(shapely.segmentize(shape.exterior, size / 30).coords)[:-1]
+    steps = np.hypot(*(np.roll(ring, -1, axis=0) - ring).T)
+    along, around = np.concatenate([[0.0], np.cumsum(steps)[:-1]]), float(steps.sum())
+    tangent = np.roll(ring, -1, axis=0) - np.roll(ring, 1, axis=0)
+    normal = np.column_stack([tangent[:, 1], -tangent[:, 0]]) / np.maximum(np.hypot(*tangent.T), 1e-6)[:, None]
+    rng = np.random.default_rng(sum(map(ord, name)))
+    waves = sum(w * np.sin(2 * np.pi * max(1, round(around / (share * size))) * along / around + rng.uniform(0, 2 * np.pi)) for share, w in WAVES)
+    moved = shapely.make_valid(shapely.Polygon(ring + normal * (waves / sum(w for _, w in WAVES) * wiggle * size)[:, None]))
+    r = radius * size
+    rounded = moved.buffer(r).buffer(-2 * r).buffer(r)
+    return max(place.polygons(rounded), key=lambda p: p.area)
 
 
 def ponds(heights: ground.Ground, reached, avoid: BaseGeometry, seed: int = 1890, count: int = 700) -> list[Lake]:

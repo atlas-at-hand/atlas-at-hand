@@ -79,3 +79,14 @@ def test_tube_houses_line_the_streets_on_narrow_lots():
     assert all(b.kind == "courtyard" for b in fronts) and all(b.start >= 1010 for b in houses)
     # None stands in the street.
     assert not any(b.shape.intersects(street.buffer(2.5)) for b in houses)
+
+
+def test_a_lake_drawn_as_a_square_gets_a_natural_shore():
+    square = shapely.box(0, 0, 400, 400)
+    lake = river.natural(square, "Pond")
+    # About as large, but with no corner and no straight side left.
+    assert 0.85 < lake.area / square.area < 1.05
+    assert not lake.buffer(5).contains(shapely.Point(0, 0))
+    side = np.array([lake.exterior.distance(shapely.Point(200 + d, 0)) for d in range(-150, 151, 50)])
+    assert side.std() > 3
+    assert river.natural(square, "Pond").equals(lake)
