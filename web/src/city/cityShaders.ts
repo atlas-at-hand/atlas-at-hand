@@ -104,6 +104,8 @@ uniform vec3 shorePart;
 uniform float sea;
 // The height of a river that the tide reaches, or 0. Its old banks were lower than the embankments of today.
 uniform float tide;
+// Ground lower than this many metres lies at the tide's height while it is water. Fill can lie higher than 10 m.
+uniform float banks;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -121,7 +123,7 @@ void main() {
   // Land that was won from the sea lies at the sea's height while it is water.
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
   // Lakes on higher ground stay where they are.
-  if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(7.5, 10.0, at.z)));
+  if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(banks - 2.5, banks, at.z)));
   // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
   from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);

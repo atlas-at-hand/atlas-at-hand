@@ -306,7 +306,7 @@ export interface Line {
   width: number;
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'rampart';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
@@ -403,6 +403,8 @@ export interface CityIndex {
   sea?: boolean;
   /** The height of the river where the tide reaches it. Land below its old banks is drawn at it while it is water. */
   tide?: number;
+  /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
+  banks?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
