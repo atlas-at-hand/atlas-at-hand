@@ -39,5 +39,5 @@ The maintainer, depending on how serious and how repeated:
 - **An account:** report it to GitHub from its profile page (**Block or
   report**).
 - **Something that should not be public**, about the project or one of its
-  people: open a [private report](https://github.com/matsakelarsson/world-at-war/security/advisories/new);
+  people: open a [private report](https://github.com/atlas-at-hand/world-at-war/security/advisories/new);
   only the maintainer can read it.

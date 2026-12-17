@@ -44,11 +44,11 @@ from atlas.sources import SourceRecord, get_source, publication_blockers
 
 INPUTS = ("historical-basemaps-4b5039e", "natural-earth-ca96624")
 ATTRIBUTION = (
-    "Based on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, changed; "
+    "Based on World at War by Mats Larsson, https://github.com/atlas-at-hand/world-at-war, changed; "
     "borders drafted from historical-basemaps (GPL-3.0)"
 )
 WATER_ATTRIBUTION = (
-    "Based on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, changed; "
+    "Based on World at War by Mats Larsson, https://github.com/atlas-at-hand/world-at-war, changed; "
     "Made with Natural Earth"
 )
 BORDER_COLOUR = "#262c34"

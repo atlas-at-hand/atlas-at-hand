@@ -4,7 +4,7 @@ Written 2026-12-14. Status: decisions D1 to D5 made by the owner on 2026-12-14. 
 
 ## Goal
 
-The owner wants Atlas at hand to become 20,000 years of history of the Earth and its inhabitants, drawn with WebGL, and later to take in World at War (github.com/matsakelarsson/world-at-war). Both projects should live in one repository with all their data.
+The owner wants Atlas at hand to become 20,000 years of history of the Earth and its inhabitants, drawn with WebGL, and later to take in World at War (github.com/atlas-at-hand/world-at-war). Both projects should live in one repository with all their data.
 
 ## Where the two projects stand
 

@@ -7,7 +7,7 @@ The atlas needs no permission to publish anything it uses. Every source has an o
 
 Record any answer in the source record (`licence`, `redistribution`, `derived_products`, `exports`). Background is in `reports/Source review GEBCO ICE6GC GLAC1D.md`.
 
-The repository is public at https://github.com/matsakelarsson/atlas-at-hand, so the letters link to it. Fill in the name and contact at the end of each before sending.
+The repository is public at https://github.com/atlas-at-hand/atlas-at-hand, so the letters link to it. Fill in the name and contact at the end of each before sending.
 
 ## ICE-7G_NA (VM7)
 
@@ -19,7 +19,7 @@ Subject: ICE-7G_NA (VM7) on Borealis: is CC0 the intended licence?
 
 Dear Professor Peltier,
 
-I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. The project is at https://github.com/matsakelarsson/atlas-at-hand. It shows coastlines, terrain and ice from 26,000 years ago to today as GEBCO_2026 plus the change in ICE-7G_NA's `Topo` since present, with grounded and floating ice and ice thickness from `stgit`. The map credits ICE-7G_NA with the Borealis record and Roy and Peltier (2015, 2017, 2018).
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. The project is at https://github.com/atlas-at-hand/atlas-at-hand. It shows coastlines, terrain and ice from 26,000 years ago to today as GEBCO_2026 plus the change in ICE-7G_NA's `Topo` since present, with grounded and floating ice and ice thickness from `stgit`. The map credits ICE-7G_NA with the Borealis record and Roy and Peltier (2015, 2017, 2018).
 
 The Borealis record of the 1-degree files gives the licence CC0 1.0. Your data page states no licence. Could you confirm that CC0 is what you intend, so that the atlas may publish maps and data files derived from the model? If you would prefer attribution terms such as CC BY 4.0, the atlas will follow them.
 
@@ -46,7 +46,7 @@ Subject: The licence of GAPSLIP V2.1, and two regional sets in it
 
 Dear Dr Gowan,
 
-I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. On top of that it shows states, peoples and wars from 3000 BCE on. The project is at https://github.com/matsakelarsson/atlas-at-hand. The code is licensed under GPL-3.0 or later, the atlas needs no account, and it carries no advertising.
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. On top of that it shows states, peoples and wars from 3000 BCE on. The project is at https://github.com/atlas-at-hand/atlas-at-hand. The code is licensed under GPL-3.0 or later, the atlas needs no account, and it carries no advertising.
 
 I use GAPSLIP V2.1 as dated sea-level observations. A visitor who clicks the map sees up to five of the nearest records within 100 km and 500 years, each next to the sea level that a global ice-sheet reconstruction (ICE-7G_NA or PaleoMIST 1.0) gives there. The records are credited to you with the papers your readme asks users to cite and the DOI 10.5281/zenodo.10121689. The atlas publishes them under CC BY-SA 4.0, as a file of their own, with a note of what it changed: only records 26,000 years old or younger, without the proxy estimates, 1950 assumed as present for ages not from radiocarbon, and the model's sea level added.
 
