@@ -1,8 +1,10 @@
 """The houses of Samarkand before today's, of which nobody knows each, so they are estimates (city/quarters.py).
 
 Houses of rammed earth and mud brick with flat roofs of earth, around a yard, stand on Afrasiab until 1220, in the
-suburbs below it, and in the city inside Timur's wall, between today's lanes where the city has them. Gardens and
-orchards take more and more of the lots away from the bazaars, so that the town thins out towards its walls. The
+suburbs below it, and in the city inside Timur's wall, between today's lanes where the city has them. In the quarters
+(mahallas) of the city they stand wall to wall in blocks between the lanes, turned inwards around their courts, and
+whole patches of a quarter fill or empty together, those by the bazaars and the lanes first. Gardens and orchards take
+more and more of the lots away from the bazaars, so that the town thins out towards its walls. The
 Russian town has houses of brick under iron roofs in gardens along its avenues. Villages of houses along lanes, each
 with a walled garden, and farms lie among the orchards of the oasis. Each quarter of the old city has its pool, and
 Kok Saray lies half in ruins in the 18th century.
@@ -37,7 +39,14 @@ WALLED = {"Afrasiab", "Kok Saray", "Old city"}
 SPINES = (((39.6550, 66.9760), (39.6612, 66.9800)), ((39.6745, 66.9850), (39.6640, 66.9880)))
 # Metres between the points of the field that decides where gardens lie, so that they come in patches, and over how many
 # metres from the bazaar more and more lots are gardens, up to the share in the second number.
-PATCH, OPEN = 240.0, (900.0, 0.55)
+PATCH, OPEN = 240.0, (900.0, 0.4)
+# Quarters of courtyard houses wall to wall.
+QUARTERS = ("old",)
+# Square metres of a block between the lanes before an alley this many metres wide cuts it, and the half width of today's
+# lanes in the quarters.
+BLOCK, ALLEY, LANE = 1600, 2.4, 1.6
+# Metres across a patch of a quarter that fills or empties together, and from a lane within which lots fill first.
+FILL, NEAR = 110.0, 9.0
 # The pools (hauz) of the quarters of the old city: metres between them, and the years in which the first were dug and
 # the last were filled. Each quarter had one, with trees around it. Their places and years are estimates.
 POOLS, DUG, FILLED = 230.0, (1380, 1600), (1925, 1940)
@@ -57,13 +66,18 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, seed:
         # Inside walls the edge is the wall's. Outside them the quarters fray into the orchards.
         quarter.area = rough(quarter.area, 10 if quarter.name in WALLED else 60, 160 if quarter.name in WALLED else 320)
     old = shapely.union_all([q.area for q in found if styles[q.name] == "old"])
-    closed = shapely.union_all([closed, lanes(features, old), lanes(features, shapely.union_all([q.area for q in found if styles[q.name] == "russian"]), half=6)])
+    # Today's roundabouts and the paths around today's flower beds are new, and no lane of the old city ran in a ring.
+    alleys = lanes([f for f in features if not _ring(f)], old, half=LANE)
+    near = alleys.buffer(NEAR, quad_segs=2)
+    shapely.prepare(near)
+    spines = shapely.union_all([shapely.LineString([place.spot(p) for p in spine]) for spine in SPINES])
+    closed = shapely.union_all([closed, alleys, lanes(features, shapely.union_all([q.area for q in found if styles[q.name] == "russian"]), half=6)])
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
     # Each quarter is laid out by a worker of its own, with a seed of its own, the largest first.
-    SHARED.update(found=found, closed=closed, gardens=geography["gardens"], build=build, here=place.here())
+    SHARED.update(found=found, closed=closed, gardens=geography["gardens"], build=build, here=place.here(), styles=styles, near=near, spines=spines)
     order = sorted(range(len(found)), key=lambda i: -found[i].area.area)
     try:
         with ProcessPoolExecutor(min(len(found), worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
@@ -75,10 +89,50 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, seed:
     return [h for h, g in zip(houses, garden, strict=True) if not g], [h for h, g in zip(houses, garden, strict=True) if g]
 
 
+def _ring(feature) -> bool:
+    """Whether a way is a roundabout, or a path that runs round in a ring."""
+    tags = feature.tags
+    return tags.get("junction") in ("roundabout", "circular") or (
+        tags.get("highway") in ("footway", "path", "service", "pedestrian") and feature.shape.geom_type == "LineString" and feature.shape.is_closed)
+
+
 def _quarter(i: int, seed: int) -> list[Building]:
+    quarter = SHARED["found"][i]
     with place.visit(SHARED["here"]):
+        if SHARED["styles"][quarter.name] in QUARTERS:
+            return laid_out([quarter], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=TURNS,
+                            rng=np.random.default_rng(seed), lot=380, block=BLOCK, gap=ALLEY, ranks=ranks)
         return laid_out([SHARED["found"][i]], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=TURNS,
                         rng=np.random.default_rng(seed), lot=380, block=2400)
+
+
+def _smooth(seed: int, size: float):
+    """A field of numbers between 0 and 1 over the city, which changes smoothly over about `size` metres."""
+    grid = np.random.default_rng(seed).random((int(2 * place.HALF / size) + 3,) * 2)
+
+    def at(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        gx, gy = (np.asarray(x, float) + place.HALF) / size, (np.asarray(y, float) + place.HALF) / size
+        i, j = np.clip(gx.astype(int), 0, len(grid) - 2), np.clip(gy.astype(int), 0, len(grid) - 2)
+        fx, fy = np.clip(gx - i, 0, 1), np.clip(gy - j, 0, 1)
+        fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+        return grid[i, j] * (1 - fx) * (1 - fy) + grid[i + 1, j] * fx * (1 - fy) + grid[i, j + 1] * (1 - fx) * fy + grid[i + 1, j + 1] * fx * fy
+
+    return at
+
+
+FILLS = _smooth(1405, FILL)
+
+
+def ranks(quarter: Quarter, pieces: list[shapely.Polygon], rng: np.random.Generator) -> np.ndarray:
+    """The order in which the lots of a quarter fill: by the bazaars and today's lanes first, and in patches."""
+    at = np.array([p.representative_point().coords[0] for p in pieces]).reshape(-1, 2)
+    if not len(at):
+        return np.zeros(0)
+    far = shapely.distance(SHARED["spines"], shapely.points(at))
+    near = shapely.contains_xy(SHARED["near"], at[:, 0], at[:, 1])
+    patch = np.argsort(np.argsort(FILLS(*at.T))) / len(at)
+    score = 0.4 * far / max(far.max(), 1.0) + 0.5 * patch + 0.1 * rng.random(len(at)) - 0.1 * near
+    return (np.argsort(np.argsort(score)) + 0.5) / len(at)
 
 
 class Gardens:
@@ -131,10 +185,10 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         return roofed(Building(small, "pastel" if rng.random() < 0.75 else "khedival", rng.uniform(4.2, 6.5), start, end, seed=seed, paved=False), 0.35)
     if style == "village":
         return Building(courtyard(shape, 4) if throw < 0.35 else shape, "mudbrick", rng.uniform(3, 4.8), start, end, seed=seed, paved=False)
-    # The houses of the city: mud brick on a frame of timber around a yard, with flat roofs of earth. The rich had rooms of
-    # fired brick with painted ceilings.
+    # The houses of the city: mud brick on a frame of timber, wall to wall, blind to the lane and turned inwards around a
+    # court, with flat roofs of earth. The rich had rooms of fired brick with painted ceilings.
     kind = "mudbrick" if rng.random() < (0.85 if start < 1400 else 0.75) else "baghdadi"
-    return Building(courtyard(shape, 4.5) if throw < 0.55 else shape, kind, rng.uniform(3.8, 7), start, end, seed=seed)
+    return Building(courtyard(shape, 4.4) if throw < 0.8 else shape, kind, rng.uniform(3.8, 6.5), start, end, seed=seed)
 
 
 @dataclass

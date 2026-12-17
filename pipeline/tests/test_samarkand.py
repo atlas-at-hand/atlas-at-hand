@@ -104,3 +104,38 @@ def test_ruins_stand_only_in_their_years_and_not_on_houses():
     assert len(found) > 50
     assert all(1720 <= r.start and r.end <= 1870 and r.height < 3.5 for r in found)
     assert not any(r.shape.intersects(hall.shape) for r in found)
+
+
+def test_quarters_fill_by_the_bazaar_and_the_lanes_first():
+    spine = shapely.LineString([place.spot(p) for p in fabric.SPINES[0]])
+    x, y = spine.interpolate(0.5, normalized=True).coords[0]
+    pieces = [shapely.box(x + d, y - 6, x + d + 12, y + 6) for d in np.arange(-900, 900, 30.0)]
+    fabric.SHARED.update(spines=spine, near=shapely.Polygon())
+    try:
+        found = fabric.ranks(fabric.Quarter("Old city", shapely.Polygon(), np.zeros(1), np.zeros(1), 300), pieces, np.random.default_rng(1))
+    finally:
+        fabric.SHARED.clear()
+    far = shapely.distance(spine, shapely.points([p.centroid.coords[0] for p in pieces]))
+    assert sorted(found.tolist()) == pytest.approx((np.arange(len(pieces)) + 0.5) / len(pieces))
+    assert found[far < 150].mean() < found[far > 500].mean()
+
+
+def test_lanes_leave_out_roundabouts_and_paths_in_rings():
+    class Way:
+        def __init__(self, tags, shape):
+            self.tags, self.shape = tags, shape
+    ring = shapely.LineString([(0, 0), (10, 0), (10, 10), (0, 0)])
+    assert fabric._ring(Way({"highway": "footway"}, ring))
+    assert fabric._ring(Way({"highway": "residential", "junction": "roundabout"}, shapely.LineString([(0, 0), (5, 5)])))
+    assert not fabric._ring(Way({"highway": "residential"}, ring))
+    assert not fabric._ring(Way({"highway": "footway"}, shapely.LineString([(0, 0), (5, 5)])))
+
+
+def test_tall_and_large_buildings_without_a_year_come_after_the_low_town():
+    shape = shapely.box(0, 0, 40, 40)
+    rng = np.random.default_rng(3)
+    assert modern._not_before(today.Outline("w1", {"building": "yes", "building:levels": "9"}, shape, shape.centroid), rng) >= modern.HIGH[1]
+    big = shapely.box(0, 0, 50, 50)
+    assert modern._not_before(today.Outline("w2", {"building": "yes"}, big, big.centroid), rng) >= modern.LARGE[1]
+    small = shapely.box(0, 0, 10, 10)
+    assert modern._not_before(today.Outline("w3", {"building": "yes"}, small, small.centroid), rng) == 0

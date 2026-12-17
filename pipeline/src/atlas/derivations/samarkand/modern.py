@@ -33,6 +33,9 @@ TOWER = 40
 BLOCK = 1200
 # Houses smaller than this, in square metres, with no more than two floors, get a roof that slopes from all sides.
 HIPPED = 400
+# The Russian town and the old city had houses of one or two floors. Without a year of their own, buildings of more
+# floors than this came after the first year, and those larger than so many square metres after the second.
+HIGH, LARGE = (4, 1960), (1200, 1930)
 
 
 def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: BaseGeometry) -> list[today.Outline]:
@@ -60,12 +63,24 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
             # Many houses of the first years of a quarter made way for larger ones.
             if year < 1960 and own.random() < 0.35:
                 year = max(drawn, int(own.integers(1962, 2015)))
+        if not known:
+            year = max(year, _not_before(row, own))
         kind, height = looks(row, year, usual, old=in_old, russian=russian.contains(row.middle), rng=own)
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         if kind in ("pastel", "khedival") and row.shape.area < HIPPED and height < 8:
             building = roofed(building, 0.32)
         out.append(building)
     return out
+
+
+def _not_before(row: today.Outline, rng: np.random.Generator) -> int:
+    """The first year in which a building this high or this large can have stood, given the city's houses before then."""
+    levels = number(row.tags.get("building:levels")) or 0
+    if levels >= HIGH[0]:
+        return int(rng.integers(HIGH[1], 1992))
+    if row.shape.area > LARGE[0]:
+        return int(rng.integers(LARGE[1], 1975))
+    return 0
 
 
 def looks(row: today.Outline, year: int, usual: float, *, old: bool, russian: bool, rng: np.random.Generator) -> tuple[str, float]:
