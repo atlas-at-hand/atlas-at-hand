@@ -54,6 +54,10 @@ BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
 MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, base=2230.0)
 # Near India Gate, so that the Qutb and Tughlaqabad in the south and Shahjahanabad and the Ridge in the north lie on its ground.
 DELHI = City("delhi", 28.6100, 77.2200)
+# Cathedral Square in the Kremlin.
+MOSCOW = City("moscow", 55.7505, 37.6175)
+# St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
+VIENNA = City("vienna", 48.2085, 16.3735)
 # South of the Naqsh-e Jahan, so that the old city, Jay at Shahrestan, New Julfa, the fire temple on its hill and Mount Soffeh lie on
 # its ground. The plain is 1,570 m high.
 ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)

@@ -220,6 +220,34 @@ export type Shape =
   /** Rings of petals around a hall, as of a lotus flower. */
   | { kind: 'petals'; diameter: number; height: number }
   /**
+   * A Russian church: walls up to `height` with apses at the back, and `domes` onions (1, 5, or 9 with four small ones
+   * over the corners). `dome` is the middle drum's diameter, `top` its cross's. `refectory` is a lower hall in front.
+   */
+  | {
+      kind: 'onion'; width: number; depth: number; height: number; top: number; domes?: number; dome?: number;
+      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green'; apses?: number;
+      belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
+      refectory?: [width: number, depth: number, height: number];
+    }
+  /** A church under a tall tent of eight sides up to `top`, with chapels around it under onions. */
+  | {
+      kind: 'tented'; width: number; height: number; top: number; wall?: 'white' | 'red' | 'plaster' | 'green'; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black';
+      chapels?: { at: [x: number, y: number]; diameter: number; top: number; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black' }[];
+      belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
+    }
+  /** A tower of a Kremlin or a gate: a square or round foot up to `height`, and `tiers` storeys under a tent up to `top`, if it has one. `pair` is a gate of two such towers this far apart. */
+  | { kind: 'kremlin'; side: number; height: number; top?: number; round?: boolean; tiers?: number; star?: boolean; wall?: 'red' | 'white'; pair?: number }
+  /** A bell tower of `tiers` storeys of eight sides under a gilded helmet. */
+  | { kind: 'belfry'; side: number; height: number; tiers: number; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black' }
+  /** A tall tower of Moscow in the 1950s: setbacks over a body `height` high, wings beside it, and a spire up to `top`. */
+  | { kind: 'vysotka'; width: number; depth: number; height: number; top: number; wings?: [width: number, depth: number, height: number]; colour?: 'cream' | 'brick' }
+  /** A tower of steel bars in rings, `sections` of them. */
+  | { kind: 'hyperboloid'; diameter: number; height: number; sections: number }
+  /** A tomb of steps. */
+  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
+  /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
+  | { kind: 'telecom'; diameter: number; height: number; pod: number }
+  /**
    * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
    * one towards Mecca, at the back, and a portal on the front. Tops of domes and heights of minarets count from the ground.
    */

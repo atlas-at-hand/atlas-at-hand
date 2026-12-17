@@ -19,6 +19,8 @@ export interface Ages {
   fresh: number;
   /** How much of the city's ground had gone back to grass and gardens between its houses. */
   thin: number;
+  /** Gardens inside the blocks before our time, as `modern` draws them today. */
+  yards?: number;
 }
 
 /** Where asphalt stops, around the part that keeps its paving: its middle, and between which distances. */
@@ -259,6 +261,53 @@ export const GROUNDS: Record<CityId, Ground> = {
     paved: [0, 0, -2, -1],
     green: 0.55,
     roofs: [[0.66, 0.57, 0.47], [0.62, 0.58, 0.53]],
+  },
+  moscow: {
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        // Forest until the Slavs cleared fields around their villages, and fields until the city covered them.
+        tilled: smooth(950, 1300, year) * 0.8 + smooth(-500, 0, year) * 0.1,
+        wild: 1 - smooth(1000, 1400, year) * 0.55 - smooth(1700, 1900, year) * 0.3,
+        modern,
+        // Meadows that the river flooded every spring, until it was held between walls.
+        marsh: between([[1000, 0.8], [1500, 0.6], [1800, 0.4], [1937, 0.15], [1960, 0]], year),
+        // Streets of logs and planks, then of cobbles from the late 18th century.
+        stone: between([[1700, 0], [1780, 0.2], [1830, 0.5], [1900, 0.8]], year),
+        asphalt: smooth(1925, 1960, year),
+        quays: smooth(1830, 1950, year),
+        fresh: smooth(1850, 1960, year),
+        thin: 0,
+        // Every house of the wooden town had its kitchen garden, and the estates their orchards.
+        yards: between([[1400, 0.6], [1800, 0.8], [1900, 0.6], [1950, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    roofs: [[0.52, 0.47, 0.41], [0.50, 0.50, 0.48]],
+    wetland: [124, 127, 6_000, 13_000],
+  },
+  vienna: {
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        // Fields and vineyards around the town from the Middle Ages, and fewer while the Roman camp's land lay waste.
+        tilled: between([[-1000, 0.25], [100, 0.55], [450, 0.3], [900, 0.35], [1200, 0.8], [1900, 0.9]], year),
+        wild: 1 - smooth(-500, 200, year) * 0.25 - smooth(1000, 1400, year) * 0.45,
+        modern,
+        // Meadow woods and backwaters along the Danube until its regulation in the 1870s.
+        marsh: 1 - smooth(1870, 1900, year),
+        stone: between([[100, 0], [150, 0.5], [400, 0.4], [500, 0.05], [1200, 0.1], [1400, 0.35], [1700, 0.6], [1830, 0.9], [1880, 1]], year),
+        asphalt: smooth(1900, 1940, year),
+        quays: smooth(1870, 1905, year),
+        fresh: smooth(1700, 1900, year),
+        thin: between([[380, 0], [450, 0.5], [900, 0.7], [1050, 0.3], [1200, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    roofs: [[0.58, 0.42, 0.34], [0.54, 0.45, 0.4]],
+    wetland: [160, 162.5, 11_000, 13_000],
   },
   isfahan: {
     ages: (year) => {

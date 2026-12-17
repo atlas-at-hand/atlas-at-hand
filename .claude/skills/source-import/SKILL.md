@@ -211,6 +211,29 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
 - The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
 
+### openstreetmap-central-russia-2026
+
+- The Central Federal District from Geofabrik, as it was on 1 January 2026, 0.85 GB. Moscow is well mapped. Of the 121,936 buildings around it, 78,243 have `building:levels`, 22,155 a `start_date` and only 1,994 a `height`.
+- The Kremlin wall is a multipolygon of 16 pieces between the towers (r17256358), and other pieces of wall are `building=wall`. Some monasteries' whole grounds are `building=monastery`. Leave both out of the houses (`derivations/moscow/modern.py`).
+- The Vodootvodny Canal is only `waterway` lines inside the river's area, with no area of its own.
+
+### openstreetmap-austria-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 790 MB. Read once, Vienna's 26 km square holds about a million features, which `city.osm` keeps as a pickle. The City of Vienna's border is relation r109166 (`admin_level=4`, name `Wien`); its data cover nothing outside it.
+- The pieces of the fortress that still stand, such as the Mölker Bastei, are `barrier=city_wall` lines, some of them unnamed.
+
+### wien-ogd-2026
+
+- The City of Vienna's open data come from its WFS at data.wien.gv.at, layer by layer as GeoJSON in WGS84. Most are CC BY 4.0 with the credit "Datenquelle: Stadt Wien – data.wien.gv.at", but some are CC BY-NC: check each layer's entry in the catalogue.
+- The large layers need paging (WFS 2.0.0 with `count`, `startIndex` and a `sortBy` on `OBJECTID`), and only the needed fields (`propertyName`), or the server stops answering.
+- In the building periods (`BAUPERIODEDETAILOGD`) the fine period `OBJ_STR` is empty for most buildings. `OBJ_STR2` has the coarse one (30 before 1848, 31 to 1918, 32 to 1945, 33 since), and `BAUTYP` the type of building (1 to 41).
+- The building model (`FMZKBKMOGD`) gives `O_KOTE` and `T_KOTE` above Vienna's zero (Wiener Null), not above the sea, so a height is their difference.
+- The cadastre of 1829 (`FRANZKATOGD`) has every parcel with its use in `TYP`: houses of stone and of wood, churches, gardens, vineyards, water, and the Linienwall.
+
+### dgm-austria-10m
+
+- One GeoTIFF for all of Austria inside a zip. GDAL reads a window of it without unpacking, but the path needs braces: `/vsizip/{path}/dhm_at_lamb_10m_2018.tif`. Heights are metres above the Adriatic, as measured at Trieste; Wiener Null lies about 157 metres above it.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
