@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
@@ -21,11 +22,13 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
-/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls. */
+/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
+ * and the red sandstone of the Mughals' walls in Delhi and the grey quartzite of the sultans'. */
 const WALLS: Record<string, Surface> = {
   earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
   // The sides of a causeway or a dike in Lake Texcoco, of stone and stakes.
   causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
+  sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
@@ -136,6 +139,12 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'teocalli': return teocalli(out, shape, look);
     case 'ballcourt': return ballcourt(out, shape, look);
     case 'baroque': return baroque(out, shape, look);
+    case 'minar': return minar(out, shape, look);
+    case 'mausoleum': return mausoleum(out, shape, look);
+    case 'masjid': return masjid(out, shape, look);
+    case 'pavilion': return pavilion(out, shape, look);
+    case 'darwaza': return darwaza(out, shape, look);
+    case 'petals': return petals(out, shape);
     case 'onion': return moscow.onionChurch(out, shape);
     case 'tented': return moscow.tented(out, shape);
     case 'kremlin': return moscow.kremlinTower(out, shape);

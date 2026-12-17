@@ -196,6 +196,26 @@ export type Shape =
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
       transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre'; atrium?: number;
     }
+  /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
+  | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
+  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
+  | {
+      kind: 'mausoleum'; side: number; height: number; plan?: 'square' | 'octagon' | 'chamfered';
+      dome?: { diameter: number; top: number; bulb?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
+      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean;
+    }
+  /** A mosque of the sultans and the Mughals: a court with cloisters and gates, and the prayer hall at the back, towards Mecca. `keep` draws the hall of a ruin. The tops of domes and minarets count from the ground, the rest from the platform. */
+  | {
+      kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
+      domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
+      minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+    }
+  /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
+  | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }
+  /** A gate between towers of eight sides. */
+  | { kind: 'darwaza'; width: number; depth: number; height: number; towers?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean }
+  /** Rings of petals around a hall, as of a lotus flower. */
+  | { kind: 'petals'; diameter: number; height: number }
   /**
    * A Russian church: walls up to `height` with apses at the back, and `domes` onions (1, 5, or 9 with four small ones
    * over the corners). `dome` is the middle drum's diameter, `top` its cross's. `refectory` is a lower hall in front.
@@ -276,7 +296,7 @@ export interface Line {
   width: number;
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
