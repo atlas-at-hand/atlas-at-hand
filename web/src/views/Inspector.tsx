@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { formatCoordinates } from '../coordinates';
 import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogue';
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
-import { NEARBY_KM, nearby, type Observation } from '../data/observations';
+import { NEARBY_KM, nearby, sourcesOf, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
 import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
 import { capitalsAround, type Names } from '../names/names';
@@ -24,8 +24,6 @@ interface Props {
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
   observations: Observation[];
-  /** Whom to credit for them. */
-  observationSource: string | null;
   /** The reconstruction the observations are compared against. */
   reconstructionId: string | null;
   /** Who held what, when that layer is on. */
@@ -142,7 +140,7 @@ export function Inspector(props: Props) {
               {observationLine(o, reconstructionId)}
             </p>
           ))}
-          {props.observationSource && <p className="meta">{t('source')}: {props.observationSource}</p>}
+          <p className="meta">{t('source')}: {sourcesOf(close).join('; ')}</p>
         </div>
       )}
     </section>

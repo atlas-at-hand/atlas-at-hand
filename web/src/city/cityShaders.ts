@@ -169,6 +169,8 @@ uniform float quaysWithin;
 uniform float canals;
 // 1 where the fields are wet rice, in small level beds between banks of earth.
 uniform float paddies;
+// 1 where the land picture's alpha holds a silty river, not strips of polders.
+uniform float siltAlpha;
 // Wet rice in squares of strips: the grid's middle, its side in metres, and its turn from north in degrees. Inside the box
 // the squares are paddyGridInside metres across instead, as in an old city's plan. A side of 0 leaves them out.
 uniform vec4 paddyGrid;
@@ -214,8 +216,8 @@ void main() {
     groundAt(at.xy - vec2(0.0, beside)) - groundAt(at.xy + vec2(0.0, beside)), 2.0 * beside));
   vec4 landAt = read(land, at.xy);
   vec3 ground = landAt.rgb;
-  // A river heavy with silt, where the picture's alpha is below 1.
-  float silt = 1.0 - landAt.a;
+  // A river heavy with silt, where the city says so and the picture's alpha is below 1.
+  float silt = siltAlpha * (1.0 - landAt.a);
   float pixel = max(length(fwidth(at.xy)), 0.01);
   // Patterns smaller than a pixel would flicker, so they fade into their mean.
   float fine = 1.0 - smoothstep(0.4, 2.5, pixel), middle = 1.0 - smoothstep(3.0, 20.0, pixel);
@@ -303,6 +305,15 @@ void main() {
   float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));
   vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
   soil = mix(soil, wet, low * 0.9);
+  // Polders cut into long strips by ditches, where the land picture has an alpha (Amsterdam's): each strip a shade of
+  // its own, and the ditches dark with water once the land was drained. Far away they fade into their mean.
+  float drained = (1.0 - marsh) * (1.0 - dry);
+  if (siltAlpha == 0.0 && landAt.a < 0.995 && drained > 0.0) {
+    float ditch = mix(0.12, 1.0 - smoothstep(0.12, 0.38, landAt.a), middle);
+    float shade = mix(0.5, smoothstep(0.4, 0.98, landAt.a), middle);
+    soil *= mix(1.0, 0.86 + 0.24 * shade, drained * (1.0 - ditch));
+    soil = mix(soil, vec3(0.17, 0.23, 0.21), ditch * drained * 0.8);
+  }
 
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);

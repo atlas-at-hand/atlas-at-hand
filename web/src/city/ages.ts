@@ -45,6 +45,8 @@ export interface Ground {
   canals?: number;
   /** 1 where the fields are wet rice in small beds between banks of earth, as in the Red River's delta. */
   paddies?: number;
+  /** 1 where the land picture's alpha holds the courses of a river heavy with silt, which the map draws brown. */
+  silt?: number;
   /** How much more of the yards between old buildings is grass, from 0 to 1, where the city's courts had lawns and trees. */
   lawns?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
@@ -484,6 +486,39 @@ export const GROUNDS: Record<CityId, Ground> = {
     canals: 1,
     roofs: [[0.66, 0.58, 0.47], [0.62, 0.6, 0.55]],
   },
+  fez: {
+    ages: (year) => {
+      const modern = smooth(1920, 1990, year);
+      return {
+        // Wheat and barley on the plain of the Saïss and the slopes, gardens in the river's valley.
+        tilled: between([[750, 0.4], [1100, 0.55], [1350, 0.6], [1550, 0.5], [1700, 0.55], [1900, 0.65]], year),
+        // Scrub of oak, lentisk and dwarf palm on the hills that the olive groves leave.
+        wild: 0.5,
+        modern,
+        marsh: 0,
+        // Lanes of beaten earth, cobbled in the medina over the centuries.
+        stone: between([[750, 0.05], [1250, 0.3], [1900, 0.45]], year),
+        asphalt: smooth(1925, 1970, year),
+        // The river and its channels ran between the walls of houses and mills.
+        quays: between([[750, 0.2], [1070, 0.7]], year),
+        fresh: smooth(1930, 1990, year),
+        // Gardens and ruins between the houses while the towns were young, after the sieges of 1145 and the 1550s, and in
+        // the wars and plagues after Moulay Ismail's death.
+        thin: between([[750, 0.6], [900, 0.35], [1070, 0.12], [1145, 0.3], [1200, 0.05], [1465, 0.1], [1550, 0.3], [1600, 0.1], [1730, 0.3], [1800, 0.1], [1912, 0]], year),
+        // Orange trees and vines in the courts of the riads and gardens behind the houses, until the medina filled up.
+        yards: between([[750, 0.7], [1900, 0.6], [1950, 0.35], [1990, 0.15]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 0.75,
+    banks: 0,
+    canals: 1,
+    waysBelow: 7_000,
+    // Fewest yards around the Qarawiyyin and the markets, the most from 500 m out.
+    yardsAround: [1076, 529, 260, 900],
+    // Flat terraces of lime plaster, and today's concrete and whitewash.
+    roofs: [[0.74, 0.69, 0.6], [0.79, 0.76, 0.71]],
+  },
   seoul: {
     ages: (year) => {
       const modern = smooth(1920, 1985, year);
@@ -575,6 +610,68 @@ export const GROUNDS: Record<CityId, Ground> = {
     // Quays from Pedrouços to the Expo and along the Almada shore, with no sand at their foot.
     quaysWithin: 8_000,
   },
+  amsterdam: {
+    ages: (year) => {
+      const modern = smooth(1920, 1990, year);
+      return {
+        // Peat bog until farmers drained it from about 1000. They grew grain at first, and as the peat sank the land
+        // became wet meadow for cattle.
+        tilled: between([[1000, 0.05], [1200, 0.45], [1350, 0.4], [1500, 0.15], [1900, 0.12]], year),
+        wild: 1 - smooth(900, 1300, year) * 0.85,
+        modern,
+        marsh: between([[1000, 1], [1150, 0.85], [1300, 0.35], [1600, 0.15], [1900, 0.05], [1950, 0]], year),
+        // Brick paving from the 16th century, which the map draws as stone.
+        stone: between([[1250, 0], [1450, 0.25], [1600, 0.6], [1700, 0.85], [1900, 0.9]], year),
+        asphalt: smooth(1925, 1975, year),
+        // Wooden banks at first, and brick walls along the canals from the 16th century.
+        quays: between([[1300, 0], [1500, 0.3], [1620, 0.9]], year),
+        fresh: smooth(1950, 2000, year),
+        // Open ground between the rows on the dikes while the town was young.
+        thin: between([[1250, 0.7], [1400, 0.55], [1500, 0.4], [1600, 0.2], [1650, 0.05], [1700, 0]], year),
+        // The long gardens behind the houses on the dikes and canals, built over from the 17th century on.
+        yards: between([[1250, 1], [1500, 0.95], [1600, 0.8], [1700, 0.6], [1850, 0.5], [1900, 0.3], [1950, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // The Dam and its market stay paved; the gardens come from 60 m out.
+    yardsAround: [0, 0, 60, 220],
+    // Red and dark glazed tiles.
+    roofs: [[0.5, 0.38, 0.33], [0.47, 0.4, 0.37]],
+    // The peat that the polders were drained from lies below the sea.
+    wetland: [-0.5, 1, 12_000, 14_000],
+  },
+  stockholm: {
+    ages: (year) => {
+      const modern = smooth(1880, 1970, year);
+      return {
+        // Pine on the rocks and mixed forest in the valleys, with fields on the old sea bed around the farms of the Iron Age and later,
+        // until the suburbs took them in the 20th century.
+        tilled: between([[-999, 0.08], [0, 0.25], [600, 0.4], [1300, 0.5], [1700, 0.56], [1900, 0.52], [1950, 0.25], [1980, 0.08]], year),
+        wild: 1 - smooth(1000, 1700, year) * 0.35 - smooth(1850, 1960, year) * 0.4,
+        modern,
+        // Reeds and wet meadow in the shallow bays that the rising land left behind.
+        marsh: between([[-999, 0.35], [1300, 0.3], [1700, 0.2], [1900, 0.05], [1940, 0]], year),
+        // Cobbles in the town from the 15th century, and asphalt from the 1920s.
+        stone: between([[1300, 0], [1450, 0.2], [1650, 0.5], [1880, 0.85], [1920, 0.9]], year),
+        asphalt: smooth(1925, 1965, year),
+        // Quays of stone along Skeppsbron from the 17th century, and along most shores of the inner city by 1900.
+        quays: smooth(1620, 1900, year),
+        fresh: smooth(1850, 1960, year),
+        // Grass between the houses of the young town and the malmar, until the stone city filled the blocks.
+        thin: between([[1250, 0.85], [1450, 0.75], [1550, 0.6], [1640, 0.45], [1700, 0.35], [1880, 0.15], [1930, 0]], year),
+        // Kitchen gardens and trees behind the wooden houses of the malmar.
+        yards: between([[1300, 1], [1640, 0.9], [1700, 0.8], [1880, 0.55], [1930, 0.4], [1970, 0.25]], year),
+      };
+    },
+    // Few yards around Storkyrkan and Stortorget, and yards and gardens behind the houses in the rest of the town between the bridges.
+    yardsAround: [886, -89, 40, 170],
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Red tiles and tarred boards, then copper and black iron sheet over the stone city.
+    roofs: [[0.52, 0.42, 0.37], [0.5, 0.49, 0.47]],
+    wetland: [1.5, 3, 9_000, 13_000],
+  },
   hanoi: {
     ages: (year) => {
       const modern = smooth(1960, 2005, year);
@@ -600,6 +697,8 @@ export const GROUNDS: Record<CityId, Ground> = {
     paved: [0, 0, -2, -1],
     green: 1,
     paddies: 1,
+    // The Red River carries much silt, held in the land picture's alpha.
+    silt: 1,
     // The courts of the palaces were gardens more than bare ground.
     lawns: 0.7,
     // The streams and ponds of the delta have banks of mud and grass, and narrow water keeps its dark colour.

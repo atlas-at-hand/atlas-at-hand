@@ -71,6 +71,10 @@ VIENNA = City("vienna", 48.2085, 16.3735)
 # Vasilievsky Island, Lakhta and the Kirov Works all lie on its ground. The town began in 1703, but Swedes and Novgorodians
 # were in the delta before.
 ST_PETERSBURG = City("st_petersburg", 59.9375, 30.3100, first=1000)
+# Over Riddarfjärden west of Stadsholmen, so that the town between the bridges, the malmar, Djurgården, Hammarby Sjöstad,
+# Drottningholm and Vällingby in the west and Farsta in the south lie on its ground. The land rises out of the sea, so the
+# story begins with an archipelago in 1000 BCE.
+STOCKHOLM = City("stockholm", 59.3265, 18.0550)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
 TOKYO = City("tokyo", 35.6850, 139.7600)
 # West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
@@ -88,6 +92,14 @@ DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)
 # In the Baixa between the Rossio and the Chiado, so that the castle hill, Belém in the west, the Expo of 1998 in the north-east
 # and Almada with Cristo Rei across the Tagus all lie on its ground.
 LISBON = City("lisbon", 38.7120, -9.1400)
+# The Dam, so that Zaandam, Schiphol, the Bijlmer, IJburg and the castle of Muiden all lie on its ground. Much of it lies
+# below the sea, down to about 6 metres in the polders, which the default `low` holds.
+AMSTERDAM = City("amsterdam", 52.3731, 4.8926, first=1000)
+
+# Between Fes el-Bali and Fes el-Jdid, so that the Merinid tombs, the ville nouvelle, the olive groves of the hills and the
+# Saïss to the south lie on its ground. The valley lies 200 to 450 m up, and Jbel Zalagh to the north-east rises to 900 m.
+FEZ = City("fez", 34.0600, -4.9850, first=750, low=100.0, base=400.0)
+
 # Between the old quarter and the citadel, so that Cổ Loa to the north, West Lake, the Red River with its dikes and the towers
 # of today's west all lie on its ground.
 HANOI = City("hanoi", 21.0350, 105.8470, first=-299)

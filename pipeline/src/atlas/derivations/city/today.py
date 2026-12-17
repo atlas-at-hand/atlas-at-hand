@@ -78,8 +78,8 @@ def outlines(features: list[Feature], taken: set[str]) -> list[Outline]:
 ROADS = {"motorway": (12, "asphalt"), "trunk": (13, "asphalt"), "primary": (13, "asphalt"), "secondary": (11, "asphalt"), "tertiary": (8.5, "asphalt")}
 
 
-def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None, tolerance: float = 0.8) -> list[dict]:
-    """Today's larger roads and railways. A road takes its year from the houses along it, and those through the old town have one for all.
+def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None, tolerance: float = 0.8, earliest: int = 1880) -> list[dict]:
+    """Today's larger roads and railways. A road takes its year from the houses along it, not before `earliest`, and those through the old town have one for all.
 
     Nothing of a road is drawn on `water`, where a bridge carries it.
     """
@@ -101,7 +101,7 @@ def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, 
                 year = rail_from
             else:
                 _, near = built.query([middle.x, middle.y], k=25)
-                year = int(np.clip(np.quantile(starts[near], 0.3) // 10 * 10, 1880, 2000))
+                year = int(np.clip(np.quantile(starts[near], 0.3) // 10 * 10, earliest, 2000))
                 if kind == "motorway":
                     year = max(year, motorways_from)
             if old_town.contains(middle):

@@ -51,6 +51,17 @@ TERRESTRIAL_LIMITING = 1
 # Global deep-sea proxy estimates, not local sea-level indicators.
 PROXY_REGION = "Proxy_Based_Sea_Level"
 
+# Records that came into GAPSLIP from data sets deposited under a non-commercial
+# licence, by the BibTeX key each such row cites in its references. They stay out
+# of everything published until the author says they may be passed on
+# (docs/permission-requests.md). The other regional sets checked are open.
+NON_COMMERCIAL = {
+    # Mendeley Data 10.17632/9878ptjg5m, CC BY-NC 3.0. All 605 rows of Eurasian_Arctic.
+    "BaranskayaEtal2018": "Baranskaya et al. 2018, Russian Arctic, CC BY-NC 3.0",
+    # SEAMIS, Mendeley Data 10.17632/mr247yy42x, CC BY-NC 3.0. 445 of the 611 rows of Southeast_Asia.
+    "MannEtal2019": "Mann et al. 2019, SEAMIS, CC BY-NC 3.0",
+}
+
 # The only Dating_Method value the provider calibrates. Those ages count from
 # 1950. Every other method's age is copied from its publication unchanged, with
 # an undocumented epoch.
@@ -89,6 +100,16 @@ def read_calibrated(zip_path: Path) -> list[CalibratedRow]:
                     raise ValueError(f"{member}: expected {len(CALIBRATED_COLUMNS)} columns, got {len(fields)}")
                 rows.append(CalibratedRow(region, location, member, dict(zip(CALIBRATED_COLUMNS, fields))))
     return rows
+
+
+def references(row: CalibratedRow) -> list[str]:
+    """The row's BibTeX keys, which the file separates with commas."""
+    return [key.strip() for key in row.values["references"].split(",") if key.strip()]
+
+
+def withheld(row: CalibratedRow) -> str | None:
+    """Why the row may not be published, or None when it may."""
+    return next((NON_COMMERCIAL[key] for key in references(row) if key in NON_COMMERCIAL), None)
 
 
 def read_ods_rows(data: bytes) -> list[list[str]]:

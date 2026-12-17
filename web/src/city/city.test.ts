@@ -381,6 +381,24 @@ describe('shapes', () => {
     expect(top({ kind: 'fort', wall: 9, square: true, towers: [[0, 0, 12, 15], [80, 0, 12, 16], [80, 60, 12, 15]] })).toBeCloseTo(16, 0);
   });
 
+  it('builds the mosques, shrines, riads and tanneries of Fez as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 300], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 300;
+    };
+    const mosque: Shape = { kind: 'jamaa', width: 88, depth: 74, height: 9, court: [46, 20], aisles: 10, nave: 7, minaret: { at: [-26, 28], height: 26.75, side: 5.5 } };
+    // The finial stands a little above the minaret's height.
+    expect(top(mosque)).toBeGreaterThan(26.75);
+    expect(top(mosque)).toBeLessThan(27.8);
+    expect(top({ kind: 'jamaa', width: 38, depth: 34, height: 9, pyramid: { at: [0, -8], side: 12, top: 24 } })).toBeCloseTo(24, 0);
+    expect(top({ kind: 'jamaa', width: 30, depth: 30, height: 8, roofs: 'flat' })).toBeCloseTo(8, 0);
+    expect(top({ ...mosque, minaret: undefined }, 'ruin')).toBeLessThan(9);
+    expect(top({ kind: 'riad', width: 80, depth: 56, height: 9, court: [46, 32] })).toBeCloseTo(9, 0);
+    expect(top({ kind: 'tannery', width: 80, depth: 46, rows: 9, columns: 16 })).toBeLessThan(1);
+  });
+
   it('builds the platforms and pagodas of Xi\'an as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

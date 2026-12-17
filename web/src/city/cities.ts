@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'hanoi' | 'nara';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi' | 'nara';
 
 export interface City {
   id: CityId;
@@ -103,6 +103,11 @@ export const CITIES: readonly City[] = [
     home: { lat: -13.5265, lon: -71.9695, height: 3_000, tilt: 60, heading: -40 },
   },
   {
+    // From the south over the river's valley, with the Qarawiyyin and the Andalusian bank in front and the Marinid tombs on the hill behind.
+    id: 'fez', lat: 34.06, lon: -4.985, reach: 13_000,
+    home: { lat: 34.0545, lon: -4.9745, height: 3_600, tilt: 58, heading: 345 },
+  },
+  {
     // From over Namsan's south side, with Namsan Tower in front and the old city, the palaces and Bugaksan behind.
     id: 'seoul', lat: 37.569, lon: 127.006, reach: 13_000,
     home: { lat: 37.562, lon: 126.986, height: 4_600, tilt: 58, heading: -8 },
@@ -116,6 +121,16 @@ export const CITIES: readonly City[] = [
     // From over the Tagus, up the Baixa to the Rossio, with the castle hill on the right and the Bairro Alto on the left.
     id: 'lisbon', lat: 38.712, lon: -9.14, reach: 13_000,
     home: { lat: 38.7105, lon: -9.1385, height: 4_000, tilt: 60, heading: 5 },
+  },
+  {
+    // From over the IJ, south over the station and the Damrak to the Dam, with the ring of canals around it.
+    id: 'amsterdam', lat: 52.3731, lon: 4.8926, reach: 13_000,
+    home: { lat: 52.3925, lon: 4.9035, height: 3_800, tilt: 59, heading: 200 },
+  },
+  {
+    // From over Riddarfjärden in the west, with the City Hall on the left, the old town in front and Södermalm on the right.
+    id: 'stockholm', lat: 59.3265, lon: 18.055, reach: 13_000,
+    home: { lat: 59.3245, lon: 18.0570, height: 3_400, tilt: 59, heading: 80 },
   },
   {
     // From over the Red River in the south-east, with Hoàn Kiếm Lake and the old quarter in front, the citadel behind them and West Lake beyond.
