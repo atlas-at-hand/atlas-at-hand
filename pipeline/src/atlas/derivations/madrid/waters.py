@@ -102,7 +102,7 @@ def waters(geography: dict, features: list[Feature], now: BaseGeometry) -> Water
     ages = []
     for until in edges:
         shapes = [shape for start, end, shape in channels if start < until <= end]
-        water = now if until > CHANNELLED else shapely.union_all([now, old])
+        water = now if until > CHANNELLED else shapely.union_all([now.difference(manzanares), old])
         water = water.difference(shapely.union_all([shape for year, shape in dug if year >= until]))
         ages.append((until, shapely.union_all([water, *shapes])))
     return Waters(now, ages)

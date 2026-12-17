@@ -92,10 +92,12 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cut: B
 def outward(geography: dict, found: list[Quarter]):
     """The order in which a quarter's lots fill: the suburbs and the city of the court grow outwards from the older town and
     along the roads out of it, so that their edge is ragged and their outer lots fill last; patches of gardens and empty
-    lots stay among them. The first quarter, the citadel, fills at random."""
+    lots stay among them. `outward` in a town of the geography says how strongly, 0.65 if not given. The first quarter, the
+    citadel, fills at random."""
     roads = shapely.union_all([place.line(s["points"]) for s in geography["streets"] if place.year(s["from"]) < 1600]).buffer(30)
     shapely.prepare(roads)
     inner = {}
+    weight = {t["name"]: t.get("outward", 0.65) for t in geography.get("towns", [])}
     before = shapely.Polygon()
     for quarter in found:
         inner[quarter.name] = before
@@ -113,7 +115,8 @@ def outward(geography: dict, found: list[Quarter]):
         out = near / np.maximum(near + far, 1.0)
         out = np.where(shapely.contains(roads, at), out * 0.3, out)
         xy = shapely.get_coordinates(at)
-        return np.clip(0.35 * chance + 0.65 * out + 0.25 * (field(xy) - 0.5), 0.0, 0.999)
+        share = weight.get(quarter.name, 0.65)
+        return np.clip((1 - share) * chance + share * out + 0.25 * (field(xy) - 0.5), 0.0, 0.999)
 
     return ranks
 

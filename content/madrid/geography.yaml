@@ -24,6 +24,8 @@ dug:
 # The town and its quarters, from the first that takes a place. `levels` are the share of the land that was built, by year.
 # `mudayna` is the walled citadel of Mayrit; `villa` the town inside the Christian wall; `arrabal` the suburbs that grew
 # outside it in the late Middle Ages; `corte` the city of the court inside the walls of 1566 and 1625.
+# The suburbs fill outwards from the older town and along the roads (`outward`, fabric.py); the wall of 1625 was built
+# around a city that had mostly reached it, so the city of the court fills almost evenly.
 towns:
   - {name: Almudayna, style: villa, lot: 260,
      levels: [[860, 0.15], [900, 0.45], [1000, 0.6], [1085, 0.6], [1090, 0.45], [1300, 0.6], [1500, 0.7], [1561, 0.75], [1734, 0.75]],
@@ -41,7 +43,7 @@ towns:
      levels: [[1450, 0.02], [1540, 0.1], [1561, 0.2], [1580, 0.55], [1600, 0.8], [1625, 0.88], [1800, 0.92], [now, 0.92]],
      area: [[40.42050, -3.71450], [40.41300, -3.71600], [40.40850, -3.71150], [40.40900, -3.70400], [40.41150, -3.69950], [40.41600, -3.69850],
             [40.41950, -3.69950], [40.42150, -3.70400], [40.42250, -3.71000]]}
-  - {name: The city of the court, style: corte, lot: 360,
+  - {name: The city of the court, style: corte, lot: 360, outward: 0.25,
      levels: [[1561, 0.02], [1600, 0.3], [1625, 0.5], [1656, 0.65], [1700, 0.7], [1750, 0.78], [1800, 0.84], [1868, 0.9], [1900, 0.92], [now, 0.92]],
      area: [[40.42150, -3.71680], [40.41950, -3.71680], [40.41930, -3.71450], [40.41300, -3.71600], [40.41100, -3.71800], [40.40860, -3.71660],
             [40.40780, -3.71470], [40.40650, -3.71150], [40.40600, -3.70850], [40.40510, -3.70300], [40.40590, -3.69940], [40.40700, -3.69560],
@@ -132,7 +134,8 @@ gardens: []
 
 # Raised lines. The Islamic wall and the Christian wall are drawn through their remains and the places of their gates;
 # the wall of 1625 follows the rondas and streets that took its line when it fell in 1868. It was a low wall of brick and
-# rammed earth, about 4 m high, drawn in the colour of earth so that it does not show as a dark line across the fields.
+# rammed earth, about 4 m high, drawn pale like the plastered earth of Kyoto's walls so that it does not show as a dark line
+# across the fields.
 walls:
   - {name: Islamic wall of Mayrit, from: 870, to: 1600, width: 2.6, height: 9, surface: travertine, towers: 20, tower: [6, 6, 3],
      points: [[40.41720, -3.71585], [40.41495, -3.71595], [40.41482, -3.71460], [40.41492, -3.71330], [40.41560, -3.71300], [40.41700, -3.71300], [40.41760, -3.71310]]}
@@ -140,7 +143,7 @@ walls:
      points: [[40.41495, -3.71595], [40.41380, -3.71460], [40.41240, -3.71300], [40.41150, -3.71130], [40.41125, -3.71040], [40.41120, -3.70950],
               [40.41250, -3.70910], [40.41360, -3.70880], [40.41470, -3.70860], [40.41570, -3.70840], [40.41680, -3.70900], [40.41800, -3.70940],
               [40.41860, -3.71070], [40.41900, -3.71230], [40.41930, -3.71370]]}
-  - {name: Wall of Philip IV, from: 1625, to: 1868, width: 2.4, height: 4.5, surface: earth,
+  - {name: Wall of Philip IV, from: 1625, to: 1868, width: 2.4, height: 4.5, surface: plaster,
      parts: [[[40.42150, -3.71740], [40.41960, -3.71700], [40.41720, -3.71680], [40.41391, -3.71688], [40.41130, -3.71815], [40.40863, -3.71664], [40.40782, -3.71473],
               [40.40653, -3.71106], [40.40598, -3.70839], [40.40514, -3.70317], [40.40512, -3.70244], [40.40595, -3.69939], [40.40696, -3.69576], [40.40798, -3.69299],
               [40.40900, -3.69050], [40.41200, -3.68960], [40.41475, -3.68897], [40.41664, -3.68905], [40.41801, -3.68894], [40.41990, -3.68870]],
