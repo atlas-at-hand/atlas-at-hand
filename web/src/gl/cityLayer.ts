@@ -3,7 +3,8 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
-import { GROUNDS, WETLAND, YARDS_AROUND } from '../city/ages';
+import { WETLAND, YARDS_AROUND } from '../city/ages';
+import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
 import {
   AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,

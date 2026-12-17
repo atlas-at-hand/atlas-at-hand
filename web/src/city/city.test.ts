@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
+import { GROUNDS } from './grounds';
 import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
 import { addLandmark } from './landmarks';
 import { pushed } from './petersburg';
@@ -38,6 +39,10 @@ describe('places', () => {
     expect(cityUnder({ lat: 41.03, lon: 29, height: 5_000 })?.id).toBe('constantinople');
     expect(cityUnder({ lat: 51.48, lon: 0, height: 5_000 })?.id).toBe('london');
     expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
+  });
+
+  it('each have a ground of their own, and no ground is left without a city', () => {
+    expect(Object.keys(GROUNDS).sort()).toEqual(CITIES.map(({ id }) => id).sort());
   });
 });
 
