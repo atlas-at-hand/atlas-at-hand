@@ -110,6 +110,11 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Bolshoy Dom': 'Big House NKVD KGB', 'Mikhailovsky Castle': "Engineers' Castle Saint Michael's Castle", 'Twelve Collegia': 'Saint Petersburg State University',
   'Trinity Cathedral of the Alexander Nevsky Lavra': 'Alexander Nevsky Monastery', 'Singer House': 'House of Books Dom Knigi Zinger', 'Saint Petersburg Mosque': 'Cathedral Mosque',
   Landskrona: 'Landskron Swedish fort', 'Datsan Gunzechoinei': 'Buddhist temple',
+  Fez: 'City of Fez Fes Fès Fas Faas Madinat Fas فاس', 'Qarawiyyin Mosque': 'Al-Qarawiyyin Karaouine Quaraouiyine University of al-Qarawiyyin القرويين',
+  'Zawiya of Moulay Idris II': 'Moulay Idriss II Mausoleum Shrine', 'Mosque of the Andalusians': 'Al-Andalus Mosque Andalusiyyin Jamaa al-Andalus',
+  'Bou Inania Madrasa': 'Bou Inaniya Medersa Bouanania', 'Al-Attarine Madrasa': 'Attarin Medersa', 'Chouara Tannery': 'Chouwara Tanneries Dar Dbagh',
+  'Bab Bou Jeloud': 'Bab Boujloud Blue Gate', 'Dar al-Makhzen': 'Royal Palace of Fez Dar el-Makhzen', 'Great Mosque of Fes el-Jdid': 'Fes Jdid Fez Jdid New Fez',
+  'Saffarin Madrasa': 'Seffarine Medersa', 'Cherratine Madrasa': 'Chrratine Rachidia Medersa', 'Borj Nord': 'Burj al-Shamal', 'Borj Sud': 'Burj al-Janub',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
