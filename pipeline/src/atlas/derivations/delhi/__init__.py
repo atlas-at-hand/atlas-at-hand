@@ -74,7 +74,7 @@ def _delhi(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     waters = river.waters(geography, yamuna, water)
     dry = Dry(waters)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
-    heights = relief(surface, terrain.bare(surface, yamuna), yamuna, shapely.Polygon())
+    heights = river.beds(relief(surface, terrain.bare(surface, yamuna), yamuna, shapely.Polygon()), geography)
     earlier = shores.write(folder, waters)
 
     *_, floors = landmarks.landmarks(entries, features, heights)

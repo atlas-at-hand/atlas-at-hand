@@ -8,13 +8,16 @@ with their years. Today's river is OpenStreetMap's.
 from __future__ import annotations
 
 import shapely
+from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.cairo.river import channel, rough
-from atlas.derivations.city import place
+from atlas.derivations.city import ground, place
 from atlas.derivations.city.shores import Waters
 from atlas.importers.osm import Feature
 
+# How far the beds of the old tanks are smoothed, in metres.
+BED = 60
 # Smaller water of today is ponds and pools, which the map would draw as specks.
 SMALLEST = 6000
 # Points in the Yamuna. OpenStreetMap calls drains and canals rivers too, and only what touches these is the Yamuna.
@@ -61,3 +64,20 @@ def waters(geography: dict, river: BaseGeometry, whole: BaseGeometry) -> Waters:
         course = river if age.get("today") else shapely.union_all([beyond, *(channel(entry["channels"][name]) for name in age["channels"])])
         ages.append((until, shapely.union_all([course, *tanks(geography, until - 1)]).intersection(window)))
     return Waters(whole, ages)
+
+
+def beds(heights: ground.Ground, geography: dict) -> ground.Ground:
+    """The ground with smooth beds where the old tanks lay. Today's roads cross them, and would show as lines in the water."""
+    lakes = shapely.union_all([place.area(t["area"]).buffer(30) for t in geography["tanks"]])
+    grids = []
+    for grid, half in ((heights.all, place.HALF), (heights.inner, place.INNER)):
+        x, y = ground.centres(half, grid.shape[0])
+        cell = 2 * half / grid.shape[0]
+        inside = shapely.contains_xy(lakes, x, y).astype(float)
+        if not inside.any():
+            grids.append(grid)
+            continue
+        weight = ndimage.gaussian_filter(inside, max(1.0, 20 / cell))
+        smooth = ndimage.gaussian_filter(grid, max(1.0, BED / cell))
+        grids.append(grid * (1 - weight) + smooth * weight)
+    return ground.Ground(*grids)

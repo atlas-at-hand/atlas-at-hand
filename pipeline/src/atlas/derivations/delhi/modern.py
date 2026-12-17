@@ -25,12 +25,16 @@ SOURCE_ID = "overture-delhi-2026"
 REBUILT = (1880, 1965, 2008)
 # One old house in so many still stands.
 KEPT = 0.06
+# Square metres. Larger buildings of the old city are not among the old houses that still stand.
+OLDEST = 800
 # Higher than this only with steel and lifts.
 TOWER = 42
 
 
 def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
-    return cairo.outlines(data_dir, features, taken, SOURCE_ID)
+    """Overture's outlines, without those that OpenStreetMap has since turned into building sites, such as on the Central Vista."""
+    sites = {f.id for f in features if f.tags.get("landuse") == "construction" and "building" not in f.tags}
+    return cairo.outlines(data_dir, features, taken | sites, SOURCE_ID)
 
 
 def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1931) -> list[Building]:
@@ -46,7 +50,9 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
         if known := started(row.tags, own):
             year = known
         elif in_old:
-            year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(1700, 1857))
+            # Only houses are this old. The large halls of the old city, such as its Town Hall, came with the British.
+            kept = own.random() <= KEPT and row.shape.area < OLDEST
+            year = int(own.integers(1700, 1857)) if kept else int(own.triangular(*REBUILT))
         else:
             year = later.year(row.middle) or drawn
             # Many houses of the first years of a quarter made way for higher ones.
