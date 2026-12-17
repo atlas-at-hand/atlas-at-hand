@@ -27,7 +27,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
          "hondo", "gojunoto", "tenshu", "goten", "torii", "spindle", "kaizuka", "tanbo",
          "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle",
-         "iwan", "talar", "dovecote", "menar", "bazaar"}
+         "iwan", "talar", "dovecote", "menar", "bazaar",
+         "belem", "padrao", "cristo"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -148,6 +149,10 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "bazaar":
         # Its path is in metres from its place once placed() has turned it from latitudes and longitudes.
         return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"] / 2 + 2, cap_style="flat")
+    if kind == "belem":
+        return place.rectangle(x, y, shape["bastion"][0], shape["depth"], turn)
+    if kind == "cristo":
+        return place.rectangle(x, y, shape["foot"] * 0.32, shape["foot"] * 0.2, turn)
     if kind == "shrine":
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
     if kind in ("onion", "tented") and (shape.get("refectory") or shape.get("belfry")):

@@ -16,6 +16,7 @@ import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
+import { belem, cristo, padrao } from './lisbon';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
@@ -183,6 +184,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'dovecote': return dovecote(out, shape);
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
+    case 'belem': return belem(out, shape);
+    case 'padrao': return padrao(out, shape);
+    case 'cristo': return cristo(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'lisbon';
 
 export interface City {
   id: CityId;
@@ -91,6 +91,11 @@ export const CITIES: readonly City[] = [
     // From over the Si-o-se-pol, up the Chahar Bagh to the square and the Friday Mosque beyond it.
     id: 'isfahan', lat: 32.655, lon: 51.676, reach: 13_500,
     home: { lat: 32.638, lon: 51.664, height: 4_200, tilt: 60, heading: 20 },
+  },
+  {
+    // From over the Tagus, up the Baixa to the Rossio, with the castle hill on the right and the Bairro Alto on the left.
+    id: 'lisbon', lat: 38.712, lon: -9.14, reach: 13_000,
+    home: { lat: 38.7105, lon: -9.1385, height: 4_000, tilt: 60, heading: 5 },
   },
 ];
 

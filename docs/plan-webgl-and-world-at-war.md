@@ -443,6 +443,17 @@ One of the great capitals, with Jay and Yahudiyya, the Friday Mosque of the Buyi
 - **Speed** on a Linux desktop with a graphics card, while the map turns: 60 frames a second at a phone's size (1.8 ms, 3.4 million triangles) and on a large sharp screen (2.5 ms, 4.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 17 MB on disk for all dates. Deriving takes about 5 minutes.
 
+## The city of Lisbon (2026-12-17)
+
+One of the great capitals, from the hill over the Tagus in 1000 BCE to today in 31 stages, through Roman Olisipo, Moorish al-Ushbuna, the city of the voyages, the earthquake of 1755 and Pombal's Baixa, the land won from the river, and the Expo of 1998.
+
+- **What is known:** 101 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap, and 261 lesser churches have the place and size they have today. Today's buildings are OpenStreetMap's north of the river and in the middle of Almada. Overture adds Microsoft's outlines where OpenStreetMap lacks them, most of all in Seixal, Barreiro and Loures. The arches of the aqueduct follow OpenStreetMap.
+- **What is estimated:** no building has a year, so today's take one by rule: the Baixa's from the rebuilding of 1758 to 1805, most of the old quarters' from the 17th to the 19th century, and the rest from hand-drawn outlines of the town for 9 dates and from satellites. The houses before them on their lots, the Roman and Moorish town, the Baixa before 1755, 20 villages and the quarters cleared below the castle and at Martim Moniz are laid out by rule. The bay of the Baixa, the shores and the 16 pieces of land won from the river with their years are drawn by hand from general knowledge of the old plans and can be wrong by a hundred metres or more. The Moorish wall's course is known only in part. The ground is today's, so the Baixa does not show that it lay a few metres lower before 1755. After the earthquake the Baixa stands empty until its new houses rise, without ruins.
+- **Left out:** the City of Lisbon's CC0 footprints, which have 14% more outlines than OpenStreetMap but no years or heights, its georeferenced historic plans (free to use, but only as tiles to fetch one by one), the census periods of INE per subsection, and DGT's LiDAR, which needs an account.
+- **Known flaws:** the Moorish town and the Baixa before 1755 are laid out on lots of one size, so from close by they are more regular than real lanes. The docks of Belém and Alcântara look like ponds with grass banks.
+- **Speed** on a Linux desktop with a graphics card while the map turns: 60 frames a second at a phone's size (1.4 to 5.3 ms, 1.3 to 2 million triangles) and on a large sharp screen (1.7 to 2.1 ms, 1.7 to 2.4 million). It has not been measured on an M1 or a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes about 5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

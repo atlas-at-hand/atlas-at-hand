@@ -1,0 +1,247 @@
+# Where Lisbon was built up and when, its shores, walls and streets. Places are latitude and longitude.
+# The outlines are drawn by hand from general knowledge of published maps (the plan of Tinoco of 1650, the survey of
+# Filipe Folque of 1856 to 1858 and Silva Pinto's of 1911) and are approximate. Houses inside them are estimates: the
+# pipeline lays out lots and gives each house its years (pipeline/src/atlas/derivations/lisbon/).
+
+# The castle inside its walls, where no ordinary house of today stands. The quarter of Santa Cruz inside the outer walls has houses.
+castle: [[38.71432, -9.13400], [38.71436, -9.13298], [38.71354, -9.13296], [38.71350, -9.13400]]
+
+# Pombal's Baixa, rebuilt on a new plan after 1755. Today's houses here are of the new plan, and those before it are laid out by rule.
+baixa:
+  area: [[38.71400, -9.14050], [38.71400, -9.13560], [38.71200, -9.13540], [38.70900, -9.13500], [38.70820, -9.13330], [38.70700, -9.13380], [38.70700, -9.13960], [38.70830, -9.14110], [38.71100, -9.14080]]
+# What the earthquake and the fire of 1755 left in ruins: the Baixa, the lower Chiado, the Ribeira and the edges of the
+# hills on both sides. Houses here end in 1755 and are rebuilt a few years later.
+burned:
+  area: [[38.71620, -9.14220], [38.71650, -9.13700], [38.71420, -9.13500], [38.71100, -9.13400], [38.70950, -9.13250], [38.70800, -9.13200], [38.70650, -9.13400], [38.70600, -9.14420], [38.70800, -9.14500], [38.71100, -9.14400], [38.71400, -9.14300]]
+# The blocks of the Chiado that burned in 1988 and were rebuilt behind their old fronts by 1999.
+chiado:
+  area: [[38.71200, -9.14080], [38.71185, -9.13930], [38.71060, -9.13950], [38.71040, -9.14100]]
+# The old quarters, where most houses that stand are old: the Bairro Alto, the Chiado, the Baixa, the castle hill, the
+# Alfama and the Mouraria.
+old:
+  area: [[38.71600, -9.14950], [38.71600, -9.14400], [38.71700, -9.13950], [38.71850, -9.13600], [38.71800, -9.13100], [38.71650, -9.12700], [38.71300, -9.12350], [38.71000, -9.12600],
+    [38.70850, -9.13100], [38.70720, -9.13400], [38.70720, -9.14400], [38.70850, -9.14700], [38.70900, -9.15000]]
+
+# Land won from the river, and the year by which it was land. Today's shore is the map's. The areas reach out into the
+# water on purpose, because only today's land inside them counts, and where two hold a place the later one counts.
+# The quays of the port are `paved` from the year they were made.
+# The Baixa was a bay that silted up and was filled: where its shore lay before the Romans is known only roughly.
+fills:
+  - {name: Head of the bay of the Baixa, year: 500 BCE, area: [[38.71500, -9.14020], [38.71500, -9.13700], [38.71200, -9.13600], [38.71000, -9.13580], [38.71000, -9.14080], [38.71200, -9.14080]]}
+  - {name: Middle of the bay of the Baixa, year: 50 BCE, area: [[38.71000, -9.14120], [38.71000, -9.13500], [38.70880, -9.13450], [38.70880, -9.14150]]}
+  - {name: Medieval shore of the Ribeira, year: 1250, area: [[38.70880, -9.14200], [38.70900, -9.13400], [38.70920, -9.13200], [38.70780, -9.13200], [38.70780, -9.14250]]}
+  - {name: Terreiro do Paço and the Ribeira das Naus, year: 1505, area: [[38.70780, -9.14450], [38.70780, -9.13200], [38.70400, -9.13200], [38.70400, -9.14500]]}
+  - {name: Shore below the Alfama, year: 1700, area: [[38.70950, -9.13250], [38.71000, -9.12900], [38.70800, -9.12900], [38.70750, -9.13250]]}
+  - {name: Jardim do Tabaco and Santa Apolónia, year: 1865, area: [[38.70950, -9.13100], [38.71120, -9.12500], [38.71500, -9.12000], [38.71900, -9.11650], [38.71500, -9.11500], [38.70850, -9.12500], [38.70800, -9.13000]]}
+  - {name: Quays from Santa Apolónia to Xabregas, paved: true, year: 1945, area: [[38.70800, -9.13200], [38.70850, -9.12500], [38.71500, -9.12000], [38.72300, -9.11400], [38.72900, -9.10900], [38.73600, -9.10300], [38.74400, -9.09900], [38.74400, -9.09000], [38.70600, -9.11500], [38.70600, -9.13200]]}
+  - {name: Container terminal of Xabregas, paved: true, year: 1975, area: [[38.74250, -9.10100], [38.73000, -9.10500], [38.72400, -9.10950], [38.72300, -9.09500], [38.74250, -9.09500]]}
+  - {name: Riverside of Olivais and Cabo Ruivo, year: 1950, area: [[38.74400, -9.09950], [38.75500, -9.09900], [38.77000, -9.09750], [38.78600, -9.09550], [38.78600, -9.08000], [38.74400, -9.08800]]}
+  - {name: Aterro da Boavista, year: 1867, area: [[38.70780, -9.14450], [38.70800, -9.14750], [38.70770, -9.15000], [38.70720, -9.15300], [38.70680, -9.15600], [38.70580, -9.15950], [38.70480, -9.16250], [38.70400, -9.16500], [38.70000, -9.16500], [38.70000, -9.14450]]}
+  - {name: Mouth of the Alcântara, year: 1887, area: [[38.70400, -9.16500], [38.70380, -9.17000], [38.70500, -9.17300], [38.70650, -9.17550], [38.70600, -9.17850], [38.70350, -9.18000], [38.70200, -9.18300], [38.69900, -9.18300], [38.69900, -9.16500]]}
+  - {name: Quays of the port, paved: true, year: 1905, area: [[38.70500, -9.14700], [38.70450, -9.15500], [38.70350, -9.16200], [38.70300, -9.17000], [38.70200, -9.18300], [38.69500, -9.18300], [38.69500, -9.14700]]}
+  - {name: Container terminal of Alcântara, paved: true, year: 1985, area: [[38.70050, -9.17200], [38.70050, -9.18300], [38.69500, -9.18300], [38.69500, -9.17200]]}
+  - {name: Shore of Belém under the railway, year: 1889, area: [[38.69950, -9.18300], [38.69850, -9.19000], [38.69750, -9.19800], [38.69650, -9.20500], [38.69550, -9.21200], [38.69450, -9.22000], [38.69500, -9.22500], [38.68800, -9.22500], [38.68800, -9.18300]]}
+  - {name: Riverside of the exhibition of 1940, year: 1940, area: [[38.69500, -9.19000], [38.69450, -9.20000], [38.69380, -9.20800], [38.69300, -9.21600], [38.69300, -9.22500], [38.68800, -9.22500], [38.68800, -9.19000]]}
+  - {name: Shipyard of the Margueira, paved: true, year: 1967, area: [[38.68850, -9.15050], [38.68850, -9.13800], [38.66200, -9.13000], [38.66200, -9.14700], [38.66800, -9.15200], [38.67400, -9.15450], [38.68000, -9.15300], [38.68550, -9.15050]]}
+
+# The town before today's lots took over, with the share of its lots that were built on in each year. Between two
+# years the share runs straight. Every lot has a rank of its own, so a quarter empties and fills up lot by lot. A place
+# belongs to the first quarter that holds it. From about 1100 today's lots take over.
+early:
+  # The hilltop: the village of the Iron Age, the upper town of Olisipo and the Moorish citadel.
+  - name: Castle hill
+    lot: 200
+    levels: [[1100 BCE, 0.2], [800 BCE, 0.4], [500 BCE, 0.5], [138 BCE, 0.6], [30 BCE, 0.8], [100, 0.9], [300, 0.85], [450, 0.6], [600, 0.5], [714, 0.55], [900, 0.75], [1050, 0.85], [1100, 0.5], [1130, 0]]
+    area: [[38.71500, -9.13520], [38.71520, -9.13200], [38.71400, -9.13050], [38.71250, -9.13100], [38.71220, -9.13400], [38.71320, -9.13550]]
+  # The slope down to the bay, with the theatre, the forum and later the cathedral and the Moorish town.
+  - name: Slope to the river
+    levels: [[1100 BCE, 0.05], [800 BCE, 0.15], [500 BCE, 0.25], [138 BCE, 0.4], [30 BCE, 0.75], [100, 0.9], [300, 0.75], [450, 0.45], [600, 0.35], [714, 0.4], [900, 0.7], [1050, 0.85], [1100, 0.5], [1130, 0]]
+    area: [[38.71250, -9.13600], [38.71220, -9.13050], [38.71050, -9.12900], [38.70900, -9.13050], [38.70880, -9.13400], [38.70980, -9.13600]]
+  # The Roman town by the bay, with its fish-salting works, and the suburb of the Moorish town.
+  - name: Bay of the Baixa
+    levels: [[30 BCE, 0], [1, 0.35], [100, 0.65], [300, 0.5], [450, 0.2], [600, 0.08], [714, 0.08], [900, 0.25], [1050, 0.4], [1100, 0.35], [1147, 0]]
+    area: [[38.71000, -9.14050], [38.71000, -9.13600], [38.70850, -9.13450], [38.70780, -9.14000]]
+  # The Alfama, a suburb of the Moorish town with its baths.
+  - name: Alfama
+    levels: [[30 BCE, 0], [100, 0.12], [300, 0.08], [714, 0.05], [900, 0.35], [1050, 0.6], [1100, 0.4], [1130, 0]]
+    area: [[38.71250, -9.13050], [38.71350, -9.12700], [38.71150, -9.12500], [38.70950, -9.12700], [38.70920, -9.13000], [38.71050, -9.13000]]
+  # Houses along the road north, at the foot of the hill.
+  - name: Below the hill to the north
+    levels: [[30 BCE, 0], [100, 0.12], [300, 0.1], [450, 0.03], [900, 0.1], [1050, 0.25], [1100, 0.2], [1147, 0]]
+    area: [[38.71650, -9.13800], [38.71680, -9.13500], [38.71500, -9.13450], [38.71480, -9.13700]]
+
+# The Baixa before the earthquake, whose crooked streets the new plan replaced. The earthquake ends every house in it.
+before_quake:
+  - name: Rua Nova and the Ribeira
+    lot: 150
+    levels: [[1147, 0.3], [1250, 0.7], [1350, 0.9], [1755, 0.95]]
+    area: [[38.71050, -9.14100], [38.71050, -9.13530], [38.70880, -9.13420], [38.70800, -9.14060]]
+  - name: Between the Rossio and the Rua Nova
+    lot: 150
+    levels: [[1147, 0.15], [1300, 0.6], [1450, 0.9], [1755, 0.95]]
+    area: [[38.71400, -9.14060], [38.71400, -9.13560], [38.71050, -9.13530], [38.71050, -9.14100]]
+
+# The ground lived on by each year. Today's lots take the year of their first house from it: some time between the
+# outline that first holds them and the one before. Outside the last outline, satellites tell when the ground was built on.
+growth:
+  # The Moorish town and the Alfama, as the crusaders found them.
+  - year: 1100
+    areas:
+      - [[38.71480, -9.13550], [38.71500, -9.13200], [38.71400, -9.12950], [38.71280, -9.12600], [38.71100, -9.12550], [38.70950, -9.12750], [38.70880, -9.13100], [38.70900, -9.13450], [38.71000, -9.13550], [38.71200, -9.13600]]
+  # Inside the wall of King Fernando.
+  - year: 1375
+    areas:
+      - [[38.70780, -9.14300], [38.71070, -9.14360], [38.71350, -9.14100], [38.71580, -9.13900], [38.71700, -9.13450], [38.71650, -9.13050], [38.71500, -9.12750], [38.71280, -9.12400], [38.71100, -9.12600], [38.70900, -9.13100], [38.70830, -9.13600], [38.70780, -9.14200]]
+  # The Bairro Alto, laid out from 1513, and the riverside west to the Boavista.
+  - year: 1550
+    areas:
+      - [[38.70720, -9.14400], [38.70800, -9.15600], [38.70920, -9.15400], [38.71100, -9.14950], [38.71450, -9.14950], [38.71620, -9.14600], [38.71650, -9.14000], [38.72000, -9.13650], [38.71850, -9.13250], [38.71720, -9.12950], [38.71550, -9.12650], [38.71350, -9.12300], [38.71180, -9.12380], [38.70900, -9.13000], [38.70750, -9.13600]]
+  # The plan of Tinoco: the Madragoa and Santos, the hill of Santa Catarina, the road to the Anjos, and Belém and Alcântara apart.
+  - year: 1650
+    areas:
+      - [[38.70600, -9.14400], [38.70600, -9.16200], [38.70850, -9.16200], [38.71100, -9.15600], [38.71400, -9.15400], [38.71700, -9.15000], [38.71850, -9.14200], [38.72250, -9.13850], [38.72250, -9.13400], [38.71950, -9.13000], [38.71800, -9.12600], [38.71600, -9.12200], [38.71400, -9.11950], [38.71200, -9.12100], [38.70900, -9.13000], [38.70700, -9.13600]]
+    circles:
+      - {at: [38.69780, -9.20400], radius: 220}
+      - {at: [38.70450, -9.17750], radius: 200}
+  # Before the earthquake: the Lapa and the Estrela, the Rato, the Anjos, and the riverside east to Xabregas.
+  - year: 1755
+    areas:
+      - [[38.70450, -9.14400], [38.70400, -9.17000], [38.70600, -9.17200], [38.70900, -9.16800], [38.71200, -9.16400], [38.71600, -9.16000], [38.71950, -9.15400], [38.72100, -9.14700], [38.72400, -9.14000], [38.72500, -9.13500], [38.72300, -9.13000], [38.72000, -9.12500], [38.71750, -9.11850], [38.72100, -9.11500], [38.72500, -9.11200], [38.72400, -9.11000], [38.71800, -9.11500], [38.71300, -9.11950], [38.70900, -9.13000], [38.70600, -9.13600]]
+    circles:
+      - {at: [38.70650, -9.19750], radius: 180}
+      - {at: [38.68000, -9.15850], radius: 260}
+  # The survey of Folque: the city along the river from Belém to Xabregas, up to the Rato, the Arroios road and Penha de França.
+  - year: 1856
+    areas:
+      - [[38.70400, -9.14400], [38.70300, -9.18000], [38.69900, -9.19500], [38.69750, -9.21000], [38.69900, -9.21000], [38.70200, -9.19500], [38.70600, -9.18000], [38.71000, -9.17000], [38.71500, -9.16800], [38.72000, -9.16000], [38.72300, -9.15200], [38.72600, -9.14400], [38.72900, -9.13800], [38.72900, -9.13200], [38.72500, -9.12700], [38.72200, -9.12000], [38.72700, -9.11200], [38.73000, -9.10800], [38.72800, -9.10600], [38.72000, -9.11300], [38.71400, -9.11900], [38.70900, -9.13000], [38.70550, -9.13600]]
+  # Silva Pinto's survey: the Avenida da Liberdade and the first Avenidas Novas, Campo de Ourique, the Estefânia, the
+  # Avenida Almirante Reis, and factories in Alcântara and along the river east.
+  - year: 1910
+    areas:
+      - [[38.70350, -9.14400], [38.69900, -9.18000], [38.69600, -9.20000], [38.69500, -9.21500], [38.70000, -9.21500], [38.70600, -9.20500], [38.71000, -9.19000], [38.71500, -9.17500], [38.72300, -9.17000], [38.72700, -9.16000], [38.73300, -9.15200], [38.73700, -9.14500], [38.73600, -9.13800], [38.73400, -9.13000], [38.73100, -9.12300], [38.73400, -9.11000], [38.74000, -9.10300], [38.73900, -9.10000], [38.73000, -9.10600], [38.72000, -9.11300], [38.71400, -9.11900], [38.70900, -9.13000], [38.70500, -9.13600]]
+  # The Avenidas Novas up to the Campo Grande, the Areeiro, Campolide and the slopes of Ajuda.
+  - year: 1940
+    areas:
+      - [[38.70350, -9.14400], [38.69600, -9.21500], [38.70500, -9.21500], [38.71500, -9.18500], [38.72500, -9.17500], [38.73200, -9.16800], [38.74200, -9.16000], [38.74900, -9.15200], [38.74800, -9.14000], [38.74400, -9.13000], [38.74000, -9.12000], [38.74500, -9.10500], [38.74500, -9.09900], [38.73000, -9.10600], [38.71400, -9.11900], [38.70900, -9.13000], [38.70500, -9.13600]]
+  # Alvalade, the Restelo, Benfica, the Olivais and the heart of Almada.
+  - year: 1965
+    areas:
+      - [[38.70350, -9.14400], [38.69400, -9.22500], [38.70500, -9.22500], [38.71500, -9.21000], [38.72000, -9.20500], [38.74000, -9.17500], [38.75000, -9.19000], [38.75600, -9.20500], [38.76200, -9.18000], [38.76200, -9.15000], [38.77000, -9.12500], [38.76500, -9.11000], [38.75000, -9.09900], [38.73000, -9.10600], [38.71400, -9.11900], [38.70900, -9.13000], [38.70500, -9.13600]]
+    circles:
+      - {at: [38.68000, -9.15850], radius: 650}
+
+# Villages around the city until it reached them, laid out by rule. `at` is near their old church or square, and they
+# take their place from today's oldest houses close by. `radius` is in metres.
+villages:
+  - {name: Belém, at: [38.69780, -9.20350], radius: 230, levels: [[1300, 0.15], [1500, 0.5], [1600, 0.8], [1856, 0.85], [1900, 0.7], [1940, 0]]}
+  - {name: Alcântara, at: [38.70450, -9.17750], radius: 210, levels: [[1400, 0.15], [1600, 0.6], [1800, 0.8], [1900, 0.5], [1930, 0]]}
+  - {name: Ajuda, at: [38.70650, -9.19750], radius: 170, levels: [[1500, 0.1], [1760, 0.6], [1850, 0.8], [1940, 0]]}
+  - {name: Benfica, at: [38.75100, -9.20100], radius: 240, levels: [[1250, 0.2], [1500, 0.5], [1700, 0.7], [1900, 0.8], [1960, 0]]}
+  - {name: Carnide, at: [38.76050, -9.18850], radius: 170, levels: [[1300, 0.3], [1600, 0.6], [1900, 0.75], [1970, 0]]}
+  - {name: Lumiar, at: [38.77000, -9.16000], radius: 200, levels: [[1250, 0.3], [1600, 0.6], [1900, 0.75], [1970, 0]]}
+  - {name: Telheiras, at: [38.76000, -9.16600], radius: 100, levels: [[1500, 0.3], [1800, 0.5], [1970, 0]]}
+  - {name: Ameixoeira, at: [38.78150, -9.15800], radius: 130, levels: [[1300, 0.3], [1700, 0.6], [1975, 0]]}
+  - {name: Charneca, at: [38.78800, -9.14400], radius: 120, levels: [[1400, 0.3], [1700, 0.55], [1975, 0]]}
+  - {name: Olivais, at: [38.76900, -9.12150], radius: 150, levels: [[1300, 0.3], [1700, 0.6], [1955, 0]]}
+  - {name: Marvila, at: [38.73800, -9.10700], radius: 110, levels: [[1500, 0.2], [1700, 0.5], [1900, 0.6], [1960, 0]]}
+  - {name: Sacavém, at: [38.79350, -9.10300], radius: 220, levels: [[1200, 0.3], [1600, 0.6], [1900, 0.8], [1970, 0]]}
+  - {name: Camarate, at: [38.80300, -9.13000], radius: 130, levels: [[1300, 0.25], [1700, 0.5], [1975, 0]]}
+  - {name: Odivelas, at: [38.79250, -9.18100], radius: 210, levels: [[1295, 0.3], [1600, 0.6], [1900, 0.75], [1970, 0]]}
+  - {name: Porcalhota, at: [38.75600, -9.23100], radius: 150, levels: [[1500, 0.2], [1800, 0.5], [1900, 0.7], [1960, 0]]}
+  - {name: Algés, at: [38.70150, -9.22900], radius: 140, levels: [[1500, 0.2], [1800, 0.5], [1900, 0.6], [1950, 0]]}
+  - {name: Almada, at: [38.68050, -9.15900], radius: 280, levels: [[1150, 0.3], [1300, 0.5], [1600, 0.75], [1900, 0.85], [1960, 0]]}
+  - {name: Cacilhas, at: [38.68700, -9.14900], radius: 150, levels: [[1300, 0.3], [1700, 0.6], [1900, 0.7], [1960, 0]]}
+  - {name: Barreiro, at: [38.66200, -9.07300], radius: 280, levels: [[1300, 0.3], [1600, 0.6], [1900, 0.8], [1960, 0]]}
+  - {name: Seixal, at: [38.64050, -9.10150], radius: 220, levels: [[1300, 0.3], [1600, 0.6], [1900, 0.8], [1965, 0]]}
+
+# Quarters that were cleared for squares and avenues, with their small lots and narrow streets.
+lost:
+  - name: Lower Mouraria
+    levels: [[1147, 0.1], [1200, 0.5], [1300, 0.8], [1755, 0.85], [1756, 0.6], [1770, 0.85], [1930, 0.85], [1940, 0.5], [1950, 0.2], [1961, 0]]
+    area: [[38.71750, -9.13800], [38.71780, -9.13550], [38.71480, -9.13500], [38.71450, -9.13720]]
+
+  # The houses and barracks inside the outer walls of the castle, cleared when it was restored in 1938 to 1940.
+  - name: Precinct of the castle
+    levels: [[1147, 0.2], [1300, 0.5], [1755, 0.55], [1756, 0.3], [1800, 0.55], [1937, 0.6], [1940, 0]]
+    area: [[38.71460, -9.13450], [38.71470, -9.13260], [38.71350, -9.13230], [38.71290, -9.13300], [38.71300, -9.13450]]
+
+# Squares and grounds without ordinary houses, in the years they were kept open. Those with `green` have grass on them
+# today.
+squares:
+  # The beach and market of the Ribeira below the walls, before the palace and its square.
+  - {name: Ribeira, from: 1250, to: 1505, area: [[38.70880, -9.14250], [38.70880, -9.13250], [38.70760, -9.13250], [38.70760, -9.14250]]}
+  - {name: Rossio, from: 1200, to: now, area: [[38.71480, -9.13990], [38.71480, -9.13880], [38.71280, -9.13860], [38.71280, -9.13980]]}
+  - {name: Terreiro do Paço, from: 1505, to: 1755, area: [[38.70850, -9.13950], [38.70850, -9.13600], [38.70720, -9.13600], [38.70720, -9.13950]]}
+  - {name: Praça do Comércio, from: 1760, to: now, area: [[38.70848, -9.13750], [38.70848, -9.13550], [38.70692, -9.13550], [38.70692, -9.13750]]}
+  - {name: Praça da Figueira, from: 1775, to: now, area: [[38.71430, -9.13820], [38.71430, -9.13700], [38.71330, -9.13700], [38.71330, -9.13820]]}
+  - {name: Restauradores, from: 1886, to: now, area: [[38.71600, -9.14180], [38.71620, -9.14100], [38.71450, -9.14050], [38.71430, -9.14120]]}
+  - {name: Martim Moniz, from: 1961, to: now, area: [[38.71700, -9.13750], [38.71720, -9.13600], [38.71500, -9.13550], [38.71480, -9.13680]]}
+  - {name: Praça do Império, green: true, from: 1940, to: now, area: [[38.69650, -9.20750], [38.69650, -9.20400], [38.69450, -9.20400], [38.69450, -9.20750]]}
+
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Orchards of the Valverde, from: 1200, to: 1764, spread: 800, area: [[38.72550, -9.15050], [38.72400, -9.14800], [38.71750, -9.14200], [38.71650, -9.14300], [38.72300, -9.15100]]}
+  - {name: Passeio Público, from: 1764, to: 1879, spread: 110, area: [[38.71900, -9.14400], [38.71950, -9.14250], [38.71620, -9.14050], [38.71580, -9.14200]]}
+  - {name: Orchards of Arroios, from: 1300, to: 1890, spread: 1000, area: [[38.73300, -9.14000], [38.73300, -9.13200], [38.72300, -9.13300], [38.72300, -9.13900]]}
+  - {name: Orchards of the Alcântara valley, from: 1300, to: 1880, spread: 1000, area: [[38.72000, -9.17800], [38.72000, -9.17200], [38.70800, -9.17300], [38.70800, -9.17900]]}
+
+  # The terrace of the castle with its pines and olives, laid out in the restoration.
+  - {name: Terrace of the castle, from: 1940, to: now, spread: 110, area: [[38.71420, -9.13440], [38.71440, -9.13410], [38.71350, -9.13410], [38.71300, -9.13330], [38.71300, -9.13440]]}
+
+# The forest of Monsanto, planted from 1934 on bare hills.
+monsanto: [[38.74800, -9.20500], [38.74500, -9.18000], [38.73500, -9.17000], [38.72500, -9.17000], [38.71500, -9.18500], [38.71500, -9.20500], [38.72500, -9.21500], [38.74000, -9.21500]]
+
+# Walls. `points` is a line drawn by hand.
+walls:
+  # The late Roman wall and the Moorish wall on its line, from the castle down to the river. Its course is known only in part.
+  - {name: Cerca Moura, around: [38.71150, -9.13250], from: 300, to: 1500, width: 3, height: 9, surface: stone, towers: 45, tower: [6, 6, 2],
+     points: [[38.71300, -9.13450], [38.71150, -9.13520], [38.71030, -9.13500], [38.70920, -9.13400], [38.70880, -9.13180], [38.70980, -9.13050], [38.71100, -9.13000], [38.71210, -9.13020], [38.71320, -9.13100], [38.71400, -9.13180]]}
+  # The wall of King Fernando, built in two years. Most of it went in the rebuilding after 1755.
+  - {name: Cerca Fernandina, around: [38.71200, -9.13400], from: 1375, to: 1760, width: 3, height: 9, surface: stone, towers: 60, tower: [6, 6, 2],
+     points: [[38.70760, -9.14320], [38.70900, -9.14320], [38.71070, -9.14380], [38.71200, -9.14200], [38.71350, -9.14120], [38.71480, -9.14000], [38.71580, -9.13920], [38.71600, -9.13780], [38.71650, -9.13600],
+       [38.71750, -9.13450], [38.71780, -9.13250], [38.71680, -9.13100], [38.71600, -9.12950], [38.71530, -9.12780], [38.71450, -9.12620], [38.71350, -9.12450], [38.71250, -9.12350],
+       [38.71100, -9.12600], [38.70980, -9.12850], [38.70900, -9.13100], [38.70850, -9.13300], [38.70830, -9.13600], [38.70820, -9.14000], [38.70780, -9.14250], [38.70760, -9.14320]]}
+
+bridges: []
+# Both bridges over the Tagus are landmarks.
+bridge_years: {}
+
+aqueducts:
+  # The arches over the valley of Alcântara. Water ran over them from 1748.
+  - {name: Aqueduto das Águas Livres, from: 1744, to: now, width: 4, height: 40, span: 24, surface: stone, points: [[38.73361, -9.17242], [38.73258, -9.17204], [38.72681, -9.16665]]}
+  - {name: Aqueduto das Águas Livres, from: 1748, to: now, width: 3, height: 6, span: 8, surface: stone, points: [[38.72679, -9.16666], [38.72502, -9.16670], [38.72425, -9.16559], [38.72346, -9.16426], [38.72204, -9.16187], [38.72188, -9.15943], [38.72214, -9.15725], [38.72140, -9.15589]]}
+
+# Streets and roads, kept in use as long as given.
+streets:
+  - {name: Rua Nova dos Mercadores, from: 1300, to: 1755, width: 7, surface: stone, points: [[38.70930, -9.14080], [38.70960, -9.13800], [38.70970, -9.13550], [38.70940, -9.13420]]}
+  - {name: Street from the Rossio to the river, from: 1200, to: 1755, width: 5, surface: stone, points: [[38.71300, -9.13930], [38.71150, -9.13900], [38.71000, -9.13850], [38.70900, -9.13800]]}
+  - {name: Road north from Olisipo, from: 100 BCE, to: 1100, width: 5, points: [[38.71000, -9.13550], [38.71200, -9.13600], [38.71400, -9.13650], [38.71650, -9.13700]]}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Tagus, at: [38.69300, -9.14000], kind: water, from: 1000 BCE, to: now}
+  - {name: Mar da Palha, at: [38.72500, -9.05000], kind: water, from: 1500, to: now}
+  - {name: Bay of the Baixa, at: [38.71150, -9.13850], kind: water, from: 1000 BCE, to: 50 BCE}
+  - {name: Castle hill, at: [38.71390, -9.13350], kind: hill, from: 1000 BCE, to: now}
+  - {name: Monsanto, at: [38.73000, -9.19000], kind: hill, from: 1000 BCE, to: now}
+  - {name: Alfama, at: [38.71150, -9.12900], kind: quarter, from: 1147, to: now}
+  - {name: Mouraria, at: [38.71620, -9.13500], kind: quarter, from: 1147, to: now}
+  - {name: Baixa, at: [38.71120, -9.13800], kind: quarter, from: 1760, to: now}
+  - {name: Chiado, at: [38.71050, -9.14200], kind: quarter, from: 1500, to: now}
+  - {name: Bairro Alto, at: [38.71250, -9.14550], kind: quarter, from: 1520, to: now}
+  - {name: Graça, at: [38.71650, -9.13050], kind: quarter, from: 1300, to: now}
+  - {name: Madragoa, at: [38.70850, -9.15750], kind: quarter, from: 1600, to: now}
+  - {name: Lapa, at: [38.70900, -9.16250], kind: quarter, from: 1700, to: now}
+  - {name: Estrela, at: [38.71400, -9.16000], kind: quarter, from: 1790, to: now}
+  - {name: Campo de Ourique, at: [38.71750, -9.16650], kind: quarter, from: 1880, to: now}
+  - {name: Alcântara, at: [38.70450, -9.17750], kind: quarter, from: 1400, to: now}
+  - {name: Belém, at: [38.69780, -9.20450], kind: quarter, from: 1500, to: now}
+  - {name: Avenidas Novas, at: [38.74000, -9.14600], kind: quarter, from: 1900, to: now}
+  - {name: Alvalade, at: [38.75300, -9.14300], kind: quarter, from: 1945, to: now}
+  - {name: Olivais, at: [38.76900, -9.12150], kind: quarter, from: 1300, to: now}
+  - {name: Parque das Nações, at: [38.76850, -9.09400], kind: quarter, from: 1998, to: now}
+  - {name: Benfica, at: [38.75100, -9.20100], kind: quarter, from: 1250, to: now}
+  - {name: Lumiar, at: [38.77000, -9.16000], kind: quarter, from: 1250, to: now}
+  - {name: Almada, at: [38.68050, -9.15900], kind: quarter, from: 1150, to: now}
+  - {name: Barreiro, at: [38.66200, -9.07300], kind: quarter, from: 1300, to: now}
+  - {name: Seixal, at: [38.64050, -9.10150], kind: quarter, from: 1300, to: now}

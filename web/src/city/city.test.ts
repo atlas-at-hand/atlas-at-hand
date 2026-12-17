@@ -357,6 +357,26 @@ describe('shapes', () => {
     expect(top({ kind: 'iwan', width: 100, depth: 40, height: 6, colour: 'mud' }, 'ruin')).toBeLessThan(6);
   });
 
+  it('builds the Tower of Belém, the Monument to the Discoveries and Cristo Rei as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 200, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const all: [Parameters<typeof corners>[0], number, number][] = [
+      [{ kind: 'belem', width: 12, depth: 50, height: 30, bastion: [24, 30, 9] }, 29, 32],
+      [{ kind: 'padrao', width: 20, depth: 46, height: 52 }, 51, 53],
+      [{ kind: 'cristo', height: 110, foot: 82 }, 108, 112],
+    ];
+    for (const [shape, low, high] of all) {
+      for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite), `${shape.kind} ${look}`).toBe(true);
+      const top = Math.max(...corners(shape).map(([, , z]) => z!)) - 30;
+      expect(top, shape.kind).toBeGreaterThan(low);
+      expect(top, shape.kind).toBeLessThan(high);
+    }
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

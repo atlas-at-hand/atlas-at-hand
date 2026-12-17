@@ -18,6 +18,7 @@ from atlas.derivations import (
     isfahan,
     kyoto,
     landscape,
+    lisbon,
     london,
     mexico_city,
     moscow,
@@ -57,4 +58,5 @@ DERIVATIONS = {
     "tokyo": tokyo.STEPS,
     "kyoto": kyoto.STEPS,
     "isfahan": isfahan.STEPS,
+    "lisbon": lisbon.STEPS,
 }

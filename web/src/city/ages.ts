@@ -409,4 +409,30 @@ export const GROUNDS: Record<CityId, Ground> = {
     yardsAround: [160, 280, 450, 1200],
     roofs: [[0.70, 0.60, 0.47], [0.64, 0.59, 0.52]],
   },
+  lisbon: {
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        // Olives, vines and wheat around the town from Roman times, and market gardens and orchards in the valleys.
+        tilled: between([[-1000, 0.3], [-100, 0.55], [100, 0.75], [450, 0.55], [900, 0.75], [1500, 0.85], [1930, 0.85]], year),
+        wild: 1 - smooth(-500, 100, year) * 0.45 - smooth(1100, 1500, year) * 0.3,
+        modern,
+        // Salt marsh along the river in the north-east, until it was filled for docks and factories.
+        marsh: between([[1000, 1], [1800, 0.8], [1900, 0.5], [1950, 0.1], [1990, 0]], year),
+        // Roman paving, earth after it, and from the 1840s the black and white stones of the Portuguese pavement.
+        stone: between([[-100, 0], [50, 0.5], [400, 0.4], [500, 0.05], [1500, 0.15], [1700, 0.3], [1760, 0.6], [1850, 0.85]], year),
+        asphalt: smooth(1920, 1960, year),
+        quays: smooth(1850, 1910, year),
+        fresh: smooth(1850, 1960, year),
+        thin: between([[300, 0], [450, 0.4], [700, 0.6], [900, 0.4], [1100, 0.1], [1200, 0]], year),
+        // Gardens behind the houses, the quintais, until the town filled them after 1900.
+        yards: between([[900, 0.5], [1700, 0.6], [1900, 0.4], [1960, 0]], year),
+      };
+    },
+    // The Baixa keeps its stone pavement.
+    paved: [250, -250, 600, 1100],
+    green: 0.6,
+    roofs: TILED,
+    wetland: [3, 5, 5_000, 13_000],
+  },
 };

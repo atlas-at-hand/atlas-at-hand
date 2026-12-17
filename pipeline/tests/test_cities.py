@@ -35,6 +35,9 @@ from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.isfahan import fabric as isfahan_fabric
 from atlas.derivations.isfahan import mosques as isfahan_mosques
 from atlas.derivations.isfahan import river as zayandeh
+from atlas.derivations.lisbon import churches as lisbon_churches
+from atlas.derivations.lisbon import fabric as lisbon_fabric
+from atlas.derivations.lisbon import modern as lisbon_modern
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -47,7 +50,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.LISBON], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -506,3 +509,33 @@ def test_the_lake_shrinks_and_its_islands_and_bed_are_land():
         assert lake.Dry(found).since(templo) < 1325
         levelled = lake.levelled(ground.Ground(bowl, bowl[100:160, 100:160]), found)
         assert float(levelled.at(*east.coords[0])[0]) == pytest.approx(geography["lake"]["level"], abs=0.01)
+
+
+def test_the_earthquake_of_1755_ends_the_houses_of_the_baixa():
+    with place.visit(place.LISBON):
+        geography = place.content("geography")
+        houses = lisbon_fabric.baixa(geography, shapely.Polygon())
+        assert houses and all(h.end <= lisbon_fabric.QUAKE for h in houses)
+        rng = np.random.default_rng(1)
+        lot = shapely.box(0, 0, 12, 20)
+        before = list(lisbon_modern.before(lot, 1500, 1790, [lisbon_modern.QUAKE], rng))
+        assert before and not any(h.start < lisbon_modern.QUAKE < h.end for h in before)
+
+
+def test_houses_on_land_won_from_the_tagus_come_after_it():
+    with place.visit(place.LISBON):
+        sea = shapely.box(-2000, -3000, 2000, -1000)
+        won = shapely.box(-2000, -1000, 2000, -900)
+        shore = shores.Shores(sea, [(1867, won)])
+        houses = lisbon_fabric.dry([block(0, -950, 1500, 1990), block(0, -800, 1500, 1990)], shore)
+        assert [h.start for h in houses][1] == 1500 and 1867 < houses[0].start < 1890
+
+
+def test_a_lesser_church_of_lisbon_faces_its_street():
+    with place.visit(place.LISBON):
+        nave = shapely.box(-6, 0, 6, 30)
+        rows = [today.Outline("w1", {"building": "church"}, nave, nave.centroid)]
+        streets = shapely.STRtree([shapely.LineString([(-50, 40), (50, 40)])])
+        found, names, land = lisbon_churches.minor(rows, flat(), shapely.Polygon(), shapely.Polygon(), streets)
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert found[0]["shape"]["kind"] == "baroque" and found[0]["turn"] == pytest.approx(0, abs=1)

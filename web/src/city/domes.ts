@@ -221,8 +221,8 @@ export function basin(out: Solids, { width, depth, height, dry }: Of<'basin'>): 
 }
 
 /** A bridge that hangs from two towers. Its front looks along it, and heights count from the water. */
-export function hanging(out: Solids, { length, side, width, deck, height, leaning }: Of<'hanging'>): void {
-  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: [176, 182, 186] };
+export function hanging(out: Solids, { length, side, width, deck, height, leaning, red }: Of<'hanging'>): void {
+  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : [176, 182, 186] };
   const road = { ...S.paving, colour: [112, 112, 114] } as Surface;
   out.box(0, 0, width, length + side * 2, deck - 3, deck, steel, road);
   for (const end of [-1, 1]) {

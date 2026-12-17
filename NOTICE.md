@@ -242,3 +242,13 @@ at Constantinople, with the same terms. The old city, its walls and gardens are
 drawn after the plans of Pascal Coste (1840) and Seyyed Reza Khan (1924), both
 in the public domain. The texts, landmarks and outlines in `content/isfahan/`
 are the atlas's own.
+
+The houses, streets, walls, docks and trees of Lisbon (`lisbon/` in a release)
+are derived from OpenStreetMap and from Overture Maps Foundation, Buildings
+release 2026-12-16.0, with outlines from Microsoft ML Buildings, both under the
+Open Database License, and so are these. The
+years of many of today's houses come from GHS-BUILT-S R2023A and the heights of
+many from GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY
+4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/lisbon/` are the atlas's own.
