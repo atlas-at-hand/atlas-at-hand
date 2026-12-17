@@ -25,11 +25,12 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
+         "hondo", "gojunoto", "tenshu", "goten", "torii", "spindle", "kaizuka", "tanbo",
          "iwan", "talar", "dovecote", "menar", "bazaar"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "iwan", "talar"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten", "iwan", "talar"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -44,7 +45,7 @@ TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
-SLIGHT = {"column", "obelisk", "statue", "skylon"}
+SLIGHT = {"column", "obelisk", "statue", "skylon", "torii"}
 
 
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
@@ -52,7 +53,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     kind = shape["kind"]
     if kind == "outline":
         return outline
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "dovecote", "menar"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -76,7 +77,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry"):
+    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "teocalli":
@@ -392,6 +393,8 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
             more = {"towers": entry["towers"], "towerSide": outside(shape, place.spot(entry["around"]) if "around" in entry else (0, 0))} if entry.get("towers") else {}
             if "tower" in entry:
                 more["tower"] = entry["tower"]
+            if "ditch" in entry:
+                more["ditch"] = [outside(shape, (shape.centroid.x, shape.centroid.y)), entry["ditch"]]
             add("wall", entry, points, base - 1.5, base + entry["height"], **more)
     for entry in geography["aqueducts"]:
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]

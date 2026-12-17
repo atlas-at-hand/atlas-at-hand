@@ -412,6 +412,16 @@ One of the great capitals, from the villages of the Bronze Age in 1000 BCE to to
 - **Speed** on a Linux machine with a desktop graphics card while the map turns over the old town today: 60 frames a second at a phone's size (3.8 million triangles) and on a large screen (5.0 million). It has not been measured on an M1 or a real phone.
 - **Size:** 19 MB on disk for all dates. Deriving takes about 4 to 5 minutes, with today's houses and the town before 1829 made in forked processes.
 
+## The city of Tokyo (2026-12-17)
+
+One of the same ten, with Edo before it. It runs from 1000 BCE to today in 28 stages, from the shell mounds of the Jōmon to the castle town of the Tokugawa shoguns and the city of today.
+
+- **What is known:** 110 landmarks are placed and sized by published figures. Inside the 23 wards, today's buildings have their outlines and measured heights from PLATEAU, the 3D city model of the Ministry of Land, Infrastructure, Transport and Tourism. Beyond them, the outlines and the streets are OpenStreetMap's.
+- **What is estimated:** no building in PLATEAU or OpenStreetMap has a year, so all of today's take one by rule from their height and kind, the edge of the town drawn by hand for 12 dates, the land won from the bay and the fires of 1945. Every house before today's is made up: rows of shops in the townspeople's quarters, lots with long houses and a hall in the warriors' estates, and rows of wooden houses after them, ended by the fires of 1657, 1923 and 1945. Beyond about 3.3 km from the palace, away from Asakusa and Shiba, low blocks on the ground of today's houses stand for the older ones. More than 3.8 km out, today's low houses close together are joined into blocks. Small pieces of land in the bay that are not drawn one by one become land in 1965. The shore, the canals and the moats are drawn by hand for 17 dates.
+- **Left out:** the elevation model of the Geospatial Information Authority of Japan, which is finer than Copernicus. Under the Survey Act, publishing what is derived from it may need the authority's approval, and that is not clear enough. The ground does not show that the delta has sunk by up to four metres since 1900.
+- **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size and on a large sharp screen, with 1.7 to 2.6 milliseconds of drawing a frame. Edo in 1850 has the most triangles, 5.5 to 6 million, against 3.3 to 3.8 million today. It has not been measured on an M1 or a real phone.
+- **Size:** 28 MB on disk for all dates, more than the 20 MB aimed at, since Tokyo has the most buildings. Deriving takes about 5 minutes.
+
 ## The city of Isfahan (2026-12-17)
 
 One of the great capitals, with Jay and Yahudiyya, the Friday Mosque of the Buyids and Seljuks and the Safavid city of Shah Abbas around Naqsh-e Jahan Square and the Chahar Bagh. It runs from 300 to today in 29 stages.

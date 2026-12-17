@@ -1,0 +1,409 @@
+# The landmarks of Tokyo and Edo, with the recipe each one is drawn from (web/src/city/landmarks.ts, london.ts and
+# tokyo.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and directions
+# of what stands come from OpenStreetMap. What is gone is placed from published plans, to about 50 metres at best.
+# New here: halls of temples and shrines under great roofs, pagodas, the keep and turrets of a castle on stone bases,
+# palaces of low halls, shrine gates and a tower of 634 metres.
+
+# Before Edo. The shell mounds and the hamlet of the rice farmers are where their remains were found, but how they looked is a guess.
+- {id: omori-kaizuka, name: Ōmori shell mound, at: [35.58930, 139.72900], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: kaizuka, width: 110, depth: 70, height: 2.5, heaps: 7}, phases: [[1500 BCE, 400 BCE, whole]], built: "about 1500 to 400 BCE",
+   text: "Heaps of shells, broken pots and bones that the people of the Jōmon period left on the edge of the bluff above the shore. Edward S. Morse dug here in 1877, the first scientific excavation in Japan. Their size and shape here are a guess.", wiki: Ōmori_Shell_Mounds}
+- {id: nakazato-kaizuka, name: Nakazato shell mound, at: [35.74750, 139.74400], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: kaizuka, width: 90, depth: 60, height: 2, heaps: 5}, phases: [[1500 BCE, 500 BCE, whole]], built: "about 1500 to 500 BCE",
+   text: "A shell mound of the Jōmon period at the foot of the bluff, where oysters were opened and dried in great numbers. Its size and shape here are a guess.", wiki: Jōmon_period}
+- {id: yayoi-paddies, name: Rice fields below Yayoi, at: [35.71720, 139.76680], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: tanbo, width: 370, depth: 550, valley: {level: 11.5, reach: 230, along: 165}}, phases: [[1 BCE, 400, whole]], built: "Yayoi period",
+   text: "Small wet fields of rice on the floor of the valley below the farmers' hamlet, stepping down along its stream. No fields have been dug up here, so their place and size are a guess after those found elsewhere in Japan.", wiki: Yayoi_period}
+
+# Edo Castle and the Imperial Palace
+- {id: edo-clan-house, name: House of the Edo clan, at: [35.68840, 139.75510], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 60, depth: 45, height: 8, halls: 3, wall: wood, roof: bark}, phases: [[1180, 1456, whole]], built: "late 12th century",
+   text: "The fortified house of the Edo clan, warriors who held the land around the mouth of the Sumida River. Nothing of it has been found. Its place on the hill of the later castle follows tradition, and its halls and the bank of earth along the hilltop are a guess.", wiki: Edo_clan}
+- {id: dokan-castle, name: Edo Castle of Ōta Dōkan, at: [35.68790, 139.75560], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 80, depth: 60, height: 10, halls: 4, wall: wood, roof: bark}, phases: [[1457, 1590, whole]], built: "1457",
+   text: "Ōta Dōkan, a retainer of the Uesugi, built the first castle on the bluff above the bay, behind banks of earth and dry moats along the edge of the hill. It was left half empty by 1590. Its halls and banks here are placed and shaped by guess.", wiki: Edo_Castle}
+- {id: seishoken, name: Seishōken, at: [35.68850, 139.75560], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: hondo, width: 12, depth: 10, height: 14, eaves: 5, roofs: 2, wall: wood, roof: bark}, phases: [[1457, 1590, whole]], built: "1457",
+   text: "Dōkan's hall in the castle, with an upper floor. Poems by monks who visited him describe its view over the bay to Mount Fuji. Its place and shape are a guess.", wiki: Ōta_Dōkan}
+- {id: edo-keep, name: Keep of Edo Castle, osm: w176046314, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: copper},
+   phases: [[1607, 1622, whole, {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: tiles}], [1623, 1637, whole, {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: tiles}],
+     [1638, 1657, whole], [1659, now, ruin]],
+   built: "1607, rebuilt in 1623 and 1638, its stone base again in 1659",
+   text: "The tallest castle keep in Japan, with five storeys and 51 metres high. The Meireki fire of 1657 burned it, and only its stone base was built again.", wiki: Edo_Castle}
+- {id: honmaru-palace, name: Honmaru Palace, at: [35.68620, 139.75560], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 180, depth: 180, height: 13, halls: 7, wall: wood, roof: tiles},
+   phases: [[1607, 1657, whole], [1659, 1863, whole]], built: "early 17th century, rebuilt after the fire of 1657 and after fires between 1844 and 1863",
+   text: "The halls where the shōgun ruled and lived covered 33,000 square metres in the 1630s. A fire in 1863 burned them, and they were not built again.", wiki: Edo_Castle}
+- {id: nishinomaru-palace, name: Nishinomaru Palace, at: [35.68250, 139.75280], turn: 110, rank: 3, evidence: inferred,
+   shape: {kind: goten, width: 150, depth: 130, height: 12, halls: 5, wall: wood, roof: tiles}, phases: [[1600, 1873, whole]], built: "in the 1590s, rebuilt after fires",
+   text: "The palace of the retired shōgun and the heir, where the shōgun moved when the Honmaru burned. The emperor lived here from 1868 until it burned on 5 May 1873.", wiki: Edo_Castle}
+- {id: fujimi-yagura, name: Fujimi-yagura, osm: w176109780, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: tenshu, width: 16, depth: 16, base: 8, height: 24, storeys: 3, wall: white}, phases: [[1659, now, whole]], built: "1659",
+   text: "A turret of three storeys at the southern corner of the Honmaru. Once the keep was gone, it took its place.", wiki: Edo_Castle}
+- {id: fushimi-yagura, name: Fushimi-yagura, osm: w184212776, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: tenshu, width: 46, depth: 13, base: 4, height: 17, storeys: 2, wall: white}, phases: [[1628, now, whole]], built: "about the 1620s, said to come from Fushimi Castle in Kyoto",
+   text: "A turret of two storeys with a long gallery on each side. It stands above the iron bridge called Nijūbashi.", wiki: Edo_Castle}
+- {id: tatsumi-yagura, name: Tatsumi-yagura, osm: w176109781, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: tenshu, width: 20, depth: 17, base: 4, height: 16, storeys: 2, wall: white}, phases: [[1659, now, whole]], built: "17th century, repaired after 1923",
+   text: "The only turret left of the Sannomaru, at the corner of the Kikyō moat.", wiki: Edo_Castle}
+- {id: otemon, name: Ōte-mon, osm: w617118937, turn: 14, rank: 2, evidence: standing,
+   shape: {kind: tenshu, width: 44, depth: 11, base: 5, height: 14, storeys: 1, wall: white}, phases: [[1620, 1657, whole], [1658, 1945, whole], [1967, now, whole]],
+   built: "1620s, rebuilt in 1658 and 1967", text: "The main gate of the castle. Its gatehouse burned on 30 April 1945 and was built again in 1967.", wiki: Edo_Castle}
+- {id: sakuradamon, name: Sakurada Gate, osm: w145400030, turn: 116, rank: 2, evidence: standing,
+   shape: {kind: tenshu, width: 37, depth: 11, base: 5, height: 14, storeys: 1, wall: white}, phases: [[1663, now, whole]], built: "about 1663",
+   text: "The outer gate to the south. Ii Naosuke, chief minister of the shōgun, was killed outside it in 1860.", wiki: Sakurada_Gate}
+- {id: tayasumon, name: Tayasu-mon, osm: w176046390, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: tenshu, width: 40, depth: 11, base: 5, height: 14, storeys: 1, wall: white}, phases: [[1636, now, whole]], built: "1636",
+   text: "The northern gate of the Kitanomaru. With Shimizu-mon it is one of the oldest buildings left of the castle.", wiki: Edo_Castle}
+- {id: shimizumon, name: Shimizu-mon, osm: w43935790, turn: 128, rank: 4, evidence: standing,
+   shape: {kind: tenshu, width: 39, depth: 10, base: 5, height: 14, storeys: 1, wall: white}, phases: [[1658, now, whole]], built: "1658",
+   text: "A gate of the Kitanomaru, rebuilt after the great fire of 1657.", wiki: Edo_Castle}
+- {id: meiji-palace, name: Meiji Palace, at: [35.68250, 139.75280], turn: 110, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 200, depth: 150, height: 15, halls: 6, wall: wood, roof: copper}, phases: [[1888, 1945, whole]], built: "1888",
+   text: "The palace of Emperor Meiji, on the site of the Nishinomaru. Most of it burned in the air raid on the night of 25 May 1945.", wiki: Tokyo_Imperial_Palace}
+- {id: kyuden, name: Imperial Palace, osm: r1968066, turn: 110, rank: 1, evidence: standing,
+   shape: {kind: goten, width: 190, depth: 160, height: 16, halls: 5, wall: white, roof: copper}, phases: [[1968, now, whole]], built: "1964 to 1968, by Junzō Yoshimura",
+   text: "The halls for state ceremonies and guests, with two storeys above the ground. On 2 January and on the emperor's birthday the public may gather in the plaza in front of it.", wiki: Tokyo_Imperial_Palace}
+
+# Marunouchi, Hibiya and Nihonbashi
+- {id: tokyo-station, name: Tokyo Station, osm: r4856156, turn: 283, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, storey: 6.5, wall: brick, roof: lead, domes: [{at: [-125, 0], diameter: 22, top: 36, surface: lead}, {at: [125, 0], diameter: 22, top: 36, surface: lead}]},
+   phases: [[1914, 1945, whole], [1947, 2012, whole, {kind: outline, height: 15, storey: 6.5, wall: brick, roof: lead}], [2012, now, whole]],
+   built: "1908 to 1914, by Tatsuno Kingo, restored in 2012",
+   text: "The station of red brick faces the Imperial Palace. Bombs on 25 May 1945 burned its domes and top storey. It was rebuilt with two storeys, and the domes came back in 2012.", wiki: Tokyo_Station}
+- {id: ichigokan, name: Mitsubishi Ichigokan, osm: w306116935, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 5, wall: brick, roof: lead}, phases: [[1894, 1968, whole], [2009, now, whole]], built: "1894, by Josiah Conder, built again in 2009",
+   text: "The first office building of Marunouchi, in red brick. It was torn down in 1968 and built again from the old plans as an art museum.", wiki: "Mitsubishi_Ichigokan_Museum,_Tokyo"}
+- {id: marunouchi-building, name: Marunouchi Building, osm: w145394394, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 180, storey: 4.5, wall: glass, roof: flat},
+   phases: [[1923, 1999, whole, {kind: outline, height: 31, storey: 3.4, wall: plaster, roof: flat}], [2002, now, whole]], built: "1923, again in 2002",
+   text: "The first Marubiru, of nine storeys, was the largest office building in Asia when it was finished in 1923. It closed in 1997, and a tower of 180 metres took its place.", wiki: Marunouchi_Building}
+- {id: jp-tower, name: JP Tower, osm: w145394391, turn: 285, rank: 3, evidence: standing, earlier: [Tokyo Central Post Office, 2012],
+   shape: {kind: outline, height: 200, storey: 4.5, wall: glass, roof: flat},
+   phases: [[1931, 2009, whole, {kind: outline, height: 22, storey: 4.4, wall: plaster, roof: flat}], [2012, now, whole]], built: "1931 by Tetsuro Yoshida, the tower in 2012",
+   text: "Much of the white front of the old Central Post Office was kept at the foot of the new tower, and holds shops and a museum.", wiki: JP_Tower}
+- {id: forum, name: Tokyo International Forum, osm: w144508545, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 57, storey: 5, wall: glass, roof: flat}, phases: [[1996, now, whole]], built: "1996, by Rafael Viñoly",
+   text: "A hall of glass and curved steel shaped like a long boat, on the site of the old city hall.", wiki: Tokyo_International_Forum}
+- {id: old-city-hall, name: Tokyo City Hall, at: [35.67690, 139.76359], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 30, height: 31, style: concrete}, phases: [[1957, 1991, whole]], built: "1957, by Kenzo Tange",
+   text: "The city hall stood here in Yūrakuchō until the government moved to Shinjuku in 1991. The Tokyo International Forum took its place.", wiki: Tokyo_Metropolitan_Government_Building}
+- {id: imperial-hotel, name: Imperial Hotel, osm: w145403144, turn: 290, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 58, storey: 3.4, wall: concrete, roof: flat},
+   phases: [[1890, 1922, whole, {kind: palace, width: 70, depth: 45, height: 16, courts: 1, wing: 13, storey: 5, colour: plaster, roof: tiles}],
+     [1923, 1968, whole, {kind: palace, width: 92, depth: 150, height: 14, courts: 2, wing: 16, storey: 4.5, colour: brick, roof: flat}], [1970, now, whole]],
+   built: "1890, again in 1923 by Frank Lloyd Wright, and in 1970",
+   text: "The first hotel burned in 1922. Wright's low building of concrete and carved Ōya stone opened on 1 September 1923, the day of the great earthquake, and came through it. Its lobby was rebuilt at the Meiji Mura museum when the rest was torn down in 1968.", wiki: "Imperial_Hotel,_Tokyo"}
+- {id: rokumeikan, name: Rokumeikan, at: [35.67180, 139.75779], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 52, depth: 34, height: 14, courts: 1, wing: 11, storey: 6, colour: plaster, roof: tiles}, phases: [[1883, 1941, whole]], built: "1881 to 1883, by Josiah Conder",
+   text: "A hall of two storeys for foreign guests, where the government held Western balls to show that Japan had become modern. It was sold in 1890 and torn down in 1941.", wiki: Rokumeikan}
+- {id: bank-of-japan, name: Bank of Japan, osm: r3069611, turn: 290, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 62, depth: 58, height: 20, courts: 1, wing: 14, storey: 6.5, colour: travertine, roof: lead}, phases: [[1896, now, whole]], built: "1890 to 1896, by Tatsuno Kingo",
+   text: "The head office of the central bank. Its architect drew on the National Bank of Belgium.", wiki: Bank_of_Japan}
+- {id: takashimaya, name: Takashimaya Nihonbashi, osm: w187643809, turn: 297, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 31, storey: 4, wall: travertine, roof: flat}, phases: [[1933, now, whole]], built: "1933",
+   text: "The Tokyo flagship store of Takashimaya, opened in 1933 on Chūō-dōri in Nihonbashi.", wiki: Takashimaya}
+
+# Ginza, Tsukiji and Shimbashi
+- {id: wako, name: Wako, osm: w103509469, turn: 267, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, storey: 5, wall: travertine, roof: flat, towers: [{at: [0, 10], side: 10, height: 39}]}, phases: [[1932, now, whole]], built: "1932",
+   text: "The clock tower on the corner of the Ginza 4-chome crossing, built as the headquarters of K. Hattori, the watchmaker that is now Seiko. It reopened as Seiko House Ginza in 2022.", wiki: "Wako_(retailer)"}
+- {id: kabukiza, name: Kabuki-za, osm: r4859313, turn: 135, rank: 1, evidence: standing,
+   shape: {kind: hondo, width: 56, depth: 60, height: 24, eaves: 14, wall: white, roof: tiles, gable: true},
+   phases: [[1889, 1921, whole, {kind: palace, width: 50, depth: 55, height: 16, courts: 0, wing: 50, storey: 5, colour: plaster, roof: tiles}], [1924, 1945, whole], [1950, 2010, whole], [2013, now, whole]],
+   built: "1889, rebuilt in 1924, 1950 and 2013",
+   text: "The great theatre of kabuki. Since 1924 each rebuilding has kept the look of a castle and an old temple. A tower of offices rises behind the theatre of 2013.", wiki: Kabuki-za}
+- {id: tsukiji-hongwanji, name: Tsukiji Hongan-ji, at: [35.66647, 139.77231], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 58, depth: 87, height: 20, dome: 16, top: 33, colour: stone},
+   phases: [[1679, 1923, whole, {kind: hondo, width: 40, depth: 40, height: 25, eaves: 10, wall: wood, roof: tiles}], [1934, now, whole]],
+   built: "in Tsukiji after the fire of 1657, the present hall 1931 to 1934 by Itō Chūta",
+   text: "A temple of Jōdo Shinshū Buddhism that moved here when the fire of 1657 burned it in Asakusa. Its hall of stone, after temples in India, replaced the wooden one that the earthquake of 1923 brought down.", wiki: Tsukiji_Hongan-ji}
+- {id: tsukiji-market, name: Tsukiji fish market, at: [35.66330, 139.76950], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 300, depth: 140, height: 12, count: 6}, phases: [[1935, 2018, whole]], built: "1935",
+   text: "The largest wholesale fish market in the world, opened in 1935 after the earthquake of 1923 destroyed the old one by the Nihonbashi bridge. It closed on 6 October 2018.", wiki: Tsukiji_fish_market}
+- {id: nakagin, name: Nakagin Capsule Tower, at: [35.66560, 139.76330], turn: 280, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 20, depth: 16, height: 54, style: concrete}, phases: [[1972, 2022, whole]], built: "1970 to 1972, by Kisho Kurokawa",
+   text: "The world's first building of capsules, small rooms made in a factory and hung on two concrete towers. Campaigns to keep it failed, and it was torn down in 2022.", wiki: Nakagin_Capsule_Tower}
+- {id: old-shimbashi, name: Shimbashi Station of 1872, at: [35.66470, 139.76140], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: block, width: 36, depth: 14, height: 9, style: columns}, phases: [[1872, 1914, whole], [2003, now, whole]], built: "1872, rebuilt as a copy in 2003",
+   text: "The first Shimbashi Station opened on 10 October 1872. It was pulled down for a freight yard when trains went on to Tokyo Station in 1914, and a copy of it was built in 2003.", wiki: Shimbashi_Station}
+
+# Kasumigaseki, Nagatachō and Akasaka
+- {id: diet, name: National Diet Building, osm: r3361370, turn: 77, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, storey: 5, wall: travertine, roof: flat, towers: [{at: [0, -6], side: 24, height: 65}]}, phases: [[1936, now, whole]], built: "1920 to 1936",
+   text: "The parliament, built of Japanese materials. The House of Representatives meets in the south wing and the House of Councillors in the north, on either side of a tower with a pyramid roof.", wiki: National_Diet_Building}
+- {id: hie-shrine, name: Hie Shrine, osm: w509411457, turn: 95, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 26, depth: 36, height: 15, eaves: 6, wall: red, roof: copper}, phases: [[1659, 1945, whole], [1958, now, whole]], built: "here since 1659, the present hall 1958",
+   text: "Ieyasu moved the shrine into Edo Castle, and after the fire of 1657 it came to this hill. Its Sannō festival is one of the three great festivals of Tokyo.", wiki: Hie_Shrine}
+- {id: kasumigaseki-building, name: Kasumigaseki Building, osm: w206266663, turn: 128, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 147, storey: 4, wall: concrete, roof: flat}, phases: [[1968, now, whole]], built: "1968",
+   text: "Japan's first modern office skyscraper. Until 1963 the law held buildings to 31 metres.", wiki: Kasumigaseki_Building}
+- {id: akasaka-palace, name: Akasaka Palace, osm: r6109212, turn: 7, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 125, depth: 80, height: 20, courts: 2, wing: 18, storey: 7, colour: marble, roof: lead}, phases: [[1909, now, whole]], built: "1899 to 1909, by Katayama Tōkuma",
+   text: "A French Neo-Baroque palace built for the crown prince. Since 1974 it has been the state guest house.", wiki: Akasaka_Palace}
+
+# Kudan and Kioichō
+- {id: yasukuni, name: Yasukuni Shrine, osm: r3786655, turn: 80, rank: 1, evidence: standing, earlier: [Tōkyō Shōkonsha, 1879],
+   shape: {kind: hondo, width: 30, depth: 27, height: 14, eaves: 6, wall: wood, roof: copper}, phases: [[1872, now, whole]], built: "founded in 1869, its main hall built in 1872 and its prayer hall in 1901",
+   text: "Founded by Emperor Meiji in 1869 for those who died in the service of Japan. Its dead include 1,068 convicted war criminals, which makes it highly controversial in East Asia.", wiki: Yasukuni_Shrine}
+- {id: yasukuni-torii, name: Daiichi Torii of Yasukuni, at: [35.69445, 139.74660], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: torii, width: 34, height: 25, wall: black}, phases: [[1921, 1943, whole], [1974, now, whole]], built: "1921 in steel, again in 1974",
+   text: "The largest torii in Japan when it was put up, 25 metres high. Weather damaged the first, and it was taken down in 1943.", wiki: Yasukuni_Shrine}
+- {id: budokan, name: Nippon Budokan, osm: w43896730, turn: 148, rank: 2, evidence: standing,
+   shape: {kind: octagon, diameter: 97, height: 42}, phases: [[1964, now, whole]], built: "1964",
+   text: "An octagonal hall, 42 metres high, built for judo at the 1964 Olympics. The Beatles played here in 1966.", wiki: Nippon_Budokan}
+- {id: new-otani, name: Hotel New Otani Tokyo, osm: w122343572, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 72, storey: 3.5, wall: plaster, roof: flat}, phases: [[1964, now, whole]], built: "1964",
+   text: "A hotel built at the government's request for visitors to the Olympic Games of 1964, around a garden 400 years old. It was the tallest building in Tokyo until the Kasumigaseki Building of 1968.", wiki: Hotel_New_Otani_Tokyo}
+
+# Kanda, Yushima and Hongō
+- {id: kanda-shrine, name: Kanda Shrine, osm: w89431877, turn: 123, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 30, depth: 30, height: 15, eaves: 7, wall: red, roof: copper}, phases: [[1616, 1923, whole], [1934, now, whole]], built: "here since 1616, rebuilt in concrete in 1934",
+   text: "The shrine of the Kanda festival, which Tokugawa Ieyasu began in 1600 for his victory at Sekigahara. Its concrete hall of 1934 came through the air raids.", wiki: Kanda_Shrine}
+- {id: yushima-seido, name: Yushima Seidō, osm: w91528891, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 25, depth: 18, height: 14, eaves: 7, wall: black, roof: tiles}, phases: [[1691, 1923, whole], [1935, now, whole]], built: "1691, rebuilt in 1799, and in 1935 by Itō Chūta",
+   text: "The Confucian temple and academy of the shōgunate, painted black like the temple in Mito. It is one of the forerunners of the University of Tokyo.", wiki: Yushima_Seidō}
+- {id: nikolai-do, name: Holy Resurrection Cathedral, osm: r4080936, turn: 293, rank: 2, evidence: standing, earlier: [Nikolai-dō, 1891],
+   shape: {kind: church, width: 26, depth: 38, height: 16, dome: {along: -0.05, diameter: 16, top: 35, surface: lead}, tower: {x: 0, y: 21, side: 8, height: 32}},
+   phases: [[1891, 1923, whole, {kind: church, width: 26, depth: 38, height: 16, dome: {along: -0.05, diameter: 15, top: 37, surface: lead}, tower: {x: 0, y: 21, side: 8, height: 40}}], [1929, now, whole]],
+   built: "1884 to 1891, rebuilt by 1929",
+   text: "The cathedral of the Japanese Orthodox Church, called Nikolai-dō after its founder, Saint Nicholas of Japan. The earthquake of 1923 broke it, and it was rebuilt with a shorter bell tower and a new dome.", wiki: Holy_Resurrection_Cathedral}
+- {id: akamon, name: Akamon, osm: w240891310, turn: 259, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 25, depth: 7, height: 9, eaves: 5, wall: red, roof: tiles}, phases: [[1827, now, whole]], built: "1827",
+   text: "The red gate of the Maeda lords of Kaga, built when a daughter of the shōgun married into the family. It is now a gate of the University of Tokyo.", wiki: "Akamon_(Tokyo)"}
+- {id: yasuda, name: Yasuda Auditorium, osm: w134668789, turn: 258, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 5, wall: brick, roof: flat, towers: [{at: [0, 12], side: 14, height: 40}]}, phases: [[1925, now, whole]], built: "1925",
+   text: "The hall of the University of Tokyo, given by Yasuda Zenjirō. Students held it against the police in January 1969.", wiki: Yasuda_Auditorium}
+- {id: nezu-shrine, name: Nezu Shrine, osm: w455128091, turn: 163, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 23, depth: 14, height: 12, eaves: 5, wall: red, roof: copper}, phases: [[1706, now, whole]], built: "1706",
+   text: "The shōgun Tokugawa Tsunayoshi moved the shrine here in 1705. Its halls and gates of 1706 all stand.", wiki: Nezu_Shrine}
+- {id: korakuen-stadium, name: Korakuen Stadium, at: [35.70440, 139.75370], turn: 225, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 190, width: 180, height: 20, field: [110, 110]}, phases: [[1937, 1987, whole]], built: "1937",
+   text: "The baseball ground of the Yomiuri Giants until 1987. The Tokyo Dome Hotel and a plaza stand on its site.", wiki: Tokyo_Dome}
+- {id: tokyo-dome, name: Tokyo Dome, osm: w20028328, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 201, height: 56}, phases: [[1988, now, whole]], built: "1985 to 1988",
+   text: "The home of the Yomiuri Giants, under a roof of cable and fabric held up by air. It opened on 17 March 1988, next to the old Korakuen Stadium.", wiki: Tokyo_Dome}
+
+# Ueno and Kan'ei-ji
+- {id: konponchudo, name: Konponchūdō of Kan'ei-ji, at: [35.71600, 139.77430], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: hondo, width: 45, depth: 42, height: 32, eaves: 13, roofs: 2, wall: red, roof: copper}, phases: [[1698, 1868, whole]], built: "1697 to 1698",
+   text: "The main hall of Kan'ei-ji, the temple that the monk Tenkai founded in 1625 after Enryaku-ji near Kyoto. Most of the temple burned in the Battle of Ueno on 4 July 1868.", wiki: "Kan'ei-ji"}
+- {id: kaneiji, name: Kan'ei-ji, osm: w1269060311, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 24, depth: 22, height: 16, eaves: 7, wall: red, roof: copper}, phases: [[1879, now, whole]], built: "moved here from Kita-in in Kawagoe in 1879",
+   text: "The main hall of today's Kan'ei-ji was brought from Kita-in in Kawagoe and set up on the site of one of its lesser temples.", wiki: "Kan'ei-ji"}
+- {id: ueno-toshogu, name: Ueno Tōshō-gū, osm: w145344085, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 26, depth: 24, height: 13, eaves: 6, wall: red, roof: copper}, phases: [[1627, 1650, whole], [1651, now, whole]], built: "1627, rebuilt in 1651 by Tokugawa Iemitsu",
+   text: "A shrine to Tokugawa Ieyasu, decorated with gold foil and carvings. It came through the Battle of Ueno, the earthquake of 1923 and the war.", wiki: Ueno_Tōshō-gū}
+- {id: bentendo, name: Benten-dō, osm: w91725747, turn: 170, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 22, depth: 13, height: 13, eaves: 5, roofs: 2, wall: red, roof: tiles}, phases: [[1630, 1945, whole], [1958, now, whole]], built: "about 1630, rebuilt after 1945",
+   text: "Tenkai had an island made in Shinobazu Pond, after Chikubushima in Lake Biwa, and a hall of the goddess Benten built on it. The present hall replaces one lost in the war.", wiki: Shinobazu_Pond}
+- {id: kaneiji-pagoda, name: Five-storey pagoda of Kan'ei-ji, osm: w203960901, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: gojunoto, side: 7, height: 32, storeys: 5, wall: red}, phases: [[1639, now, whole]], built: "1639",
+   text: "One of the few buildings of Kan'ei-ji left after 1868. It stands today inside Ueno Zoo.", wiki: Ueno_Park}
+- {id: kiyomizu-kannondo, name: Kiyomizu Kannon-dō, osm: w138585452, turn: 261, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 40, depth: 20, height: 14, eaves: 6, wall: red, roof: tiles}, phases: [[1631, now, whole]], built: "1631",
+   text: "A hall of Kan'ei-ji on a stage of beams over the slope, after Kiyomizu-dera in Kyoto. It looks over Shinobazu Pond.", wiki: Ueno_Park}
+- {id: tnm, name: Tokyo National Museum, osm: r2737745, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 110, depth: 50, height: 24, eaves: 15, wall: white, roof: tiles},
+   phases: [[1881, 1923, whole, {kind: palace, width: 110, depth: 40, height: 16, courts: 0, wing: 40, storey: 7, colour: brick, roof: tiles}], [1938, now, whole]],
+   built: "1881 by Josiah Conder, rebuilt in 1938",
+   text: "The oldest national museum and the largest art museum in Japan. Conder's building of brick was ruined by the earthquake of 1923.", wiki: Tokyo_National_Museum}
+- {id: hyokeikan, name: Hyōkeikan, osm: w145344185, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, storey: 7, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 15, top: 28, surface: lead}]}, phases: [[1908, now, whole]], built: "1908, by Katayama Tōkuma",
+   text: "A domed gallery of the Tokyo National Museum. It came through the earthquake of 1923, and the museum's collection moved into it.", wiki: Tokyo_National_Museum}
+- {id: western-art, name: National Museum of Western Art, at: [35.71528, 139.77556], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: block, width: 44, depth: 44, height: 15, style: concrete}, phases: [[1959, now, whole]], built: "1959, by Le Corbusier",
+   text: "Le Corbusier's only building in East Asia, made for the collection of Kōjirō Matsukata. It is a World Heritage Site with his other works.", wiki: National_Museum_of_Western_Art}
+- {id: bunka-kaikan, name: Tokyo Bunka Kaikan, osm: r5419119, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, storey: 6, wall: concrete, roof: flat}, phases: [[1961, now, whole]], built: "1961, by Kunio Maekawa",
+   text: "A concert hall at the entrance to Ueno Park, across from the National Museum of Western Art.", wiki: Tokyo_Bunka_Kaikan}
+
+# Asakusa
+- {id: sensoji, name: Sensō-ji, osm: w91008673, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: hondo, width: 40, depth: 38, height: 29, eaves: 11, wall: red, roof: tiles},
+   phases: [[645, 941, whole, {kind: hondo, width: 12, depth: 10, height: 9, eaves: 4, wall: wood, roof: bark}], [942, 1642, whole, {kind: hondo, width: 28, depth: 24, height: 20, eaves: 8, wall: red, roof: bark}], [1649, 1945, whole], [1958, now, whole]],
+   built: "by legend founded in 628, its main hall rebuilt in 1649 and again from 1951 to 1958",
+   text: "Tokyo's oldest temple. By legend two fishing brothers found its statue of Kannon in the Sumida River in 628. The size of its first halls is a guess. The hall of 1649 burned in the air raid of 10 March 1945.", wiki: Sensō-ji}
+- {id: sensoji-old-pagoda, name: Five-storey pagoda of Sensō-ji, at: [35.71400, 139.79735], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: gojunoto, side: 10, height: 33, storeys: 5, wall: red}, phases: [[1648, 1945, whole]], built: "1648",
+   text: "Rebuilt with the help of the shōgun Tokugawa Iemitsu in 1648, a year before the main hall. It burned in 1945.", wiki: Sensō-ji}
+- {id: sensoji-pagoda, name: Five-storey pagoda, osm: w173154770, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: gojunoto, side: 12, height: 53, storeys: 5, wall: red}, phases: [[1973, now, whole]], built: "1973",
+   text: "Built again in 1973, beside the path to the main hall.", wiki: Sensō-ji}
+- {id: kaminarimon, name: Kaminarimon, osm: w173154849, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: hondo, width: 12, depth: 8, height: 12, eaves: 6, wall: red, roof: tiles}, phases: [[941, 1865, whole], [1960, now, whole]],
+   built: "first in 941, the present gate in 1960", text: "The outer gate of Sensō-ji, with a giant red lantern under its middle. The gate before it burned in 1865.", wiki: Sensō-ji}
+- {id: hozomon, name: Hōzōmon, osm: w573271561, turn: 180, rank: 2, evidence: standing, earlier: [Niōmon, 1964],
+   shape: {kind: hondo, width: 22, depth: 9, height: 22, eaves: 9, roofs: 2, wall: red, roof: tiles}, phases: [[942, 1945, whole], [1964, now, whole]],
+   built: "first in 942, the present gate in 1964", text: "The inner gate of Sensō-ji. Its upper storey keeps the temple's sutras.", wiki: Sensō-ji}
+- {id: asakusa-shrine, name: Asakusa Shrine, osm: w92037457, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 14, depth: 26, height: 11, eaves: 5, wall: red, roof: copper}, phases: [[1649, now, whole]], built: "1649, for Tokugawa Iemitsu",
+   text: "A shrine to the men who found the statue of Kannon. With the Nitenmon gate it came through the air raids of 1945.", wiki: Asakusa_Shrine}
+- {id: ryounkaku, name: Ryōunkaku, at: [35.71557, 139.79338], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: spire, diameter: 15, height: 69, cap: cone, stone: red, galleries: 3}, phases: [[1890, 1923, whole]], built: "1890, by the Scottish engineer W. K. Burton",
+   text: "A tower of red brick, twelve storeys and 69 metres high, with Japan's first electric lift. The earthquake of 1923 broke it, and it was blown up three weeks later.", wiki: Ryōunkaku}
+
+# East of the Sumida
+- {id: skytree, name: Tokyo Skytree, osm: w288269147, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: spindle, diameter: 68, height: 634, decks: [[345, 42, 12], [447, 30, 6]]}, phases: [[2012, now, whole]], built: "29 February 2012",
+   text: "A broadcasting tower of 634 metres, the tallest tower in the world when it reached full height in 2011. It has two decks for visitors.", wiki: Tokyo_Skytree}
+- {id: asahi-hall, name: Asahi Beer Hall, at: [35.71025, 139.80140], turn: 260, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 30, height: 22, style: concrete}, phases: [[1989, now, whole]], built: "1989, by Philippe Starck",
+   text: "A black hall by the Sumida River, crowned with a golden flame of 360 tonnes that Tokyoites have given a ruder name.", wiki: Asahi_Beer_Hall}
+- {id: old-kokugikan, name: Kokugikan of 1909, at: [35.69370, 139.79250], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: tent, diameter: 62, height: 24}, phases: [[1909, 1917, whole], [1920, 1983, whole]], built: "1909, rebuilt in 1920",
+   text: "Sumo's first indoor hall, in the grounds of the temple Ekōin, called the big iron umbrella for its roof. It burned in 1917, and after 1945 the occupying forces took it over.", wiki: Ryōgoku_Kokugikan}
+- {id: kokugikan, name: Ryōgoku Kokugikan, osm: w76187058, turn: 194, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 90, depth: 90, height: 40, eaves: 17, wall: white, roof: copper}, phases: [[1985, now, whole]], built: "1985",
+   text: "The hall of sumo since 1985, when the tournaments left the Kuramae Kokugikan.", wiki: Ryōgoku_Kokugikan}
+- {id: edo-tokyo-museum, name: Edo-Tokyo Museum, osm: w76187056, turn: 193, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 62, storey: 6, wall: concrete, roof: flat}, phases: [[1993, now, whole]], built: "1993",
+   text: "The museum of the city's history, from Edo to today. It reopened in 2026 after its first great renovation.", wiki: Edo-Tokyo_Museum}
+- {id: tomioka-hachimangu, name: Tomioka Hachiman Shrine, osm: w180555529, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 32, depth: 36, height: 16, eaves: 7, wall: red, roof: copper}, phases: [[1627, now, whole]], built: "1627, rebuilt after 1945",
+   text: "The shrine of Fukagawa, on land won from a shoal. Sumo bouts for money began here in 1684. It burned on 10 March 1945 and was built again.", wiki: Tomioka_Hachiman_Shrine}
+- {id: kameido-tenjin, name: Kameido Tenjin Shrine, osm: w243644237, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 21, depth: 20, height: 13, eaves: 6, wall: red, roof: copper}, phases: [[1646, now, whole]], built: "1646, rebuilt after 1945",
+   text: "A shrine to the scholar Sugawara no Michizane. Arched bridges lead over its pond to the hall.", wiki: Kameido_Tenjin_Shrine}
+
+# Shiba and Takanawa
+- {id: sangedatsumon, name: Sangedatsumon, osm: w30516556, turn: 97, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 28, depth: 17, height: 21, eaves: 9, roofs: 2, wall: red, roof: tiles}, phases: [[1622, now, whole]], built: "1622",
+   text: "The main gate of Zōjō-ji, 21 metres high in two storeys. It is the oldest wooden building in Tokyo.", wiki: Zōjō-ji}
+- {id: zojoji, name: Zōjō-ji, osm: w751591140, turn: 96, rank: 1, evidence: standing,
+   shape: {kind: hondo, width: 50, depth: 46, height: 26, eaves: 11, wall: red, roof: copper}, phases: [[1600, 1945, whole, {kind: hondo, width: 44, depth: 40, height: 26, eaves: 11, wall: red, roof: tiles}], [1974, now, whole]],
+   built: "the temple moved here under Tokugawa Ieyasu, its great hall rebuilt in 1974",
+   text: "The family temple of the Tokugawa, where six shōguns lie. It once had more than 120 buildings, and most of them burned in the air raids of 1945.", wiki: Zōjō-ji}
+- {id: taitokuin, name: Taitoku-in Mausoleum, at: [35.65580, 139.74800], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: hondo, width: 30, depth: 40, height: 15, eaves: 6, wall: red, roof: copper}, phases: [[1632, 1945, whole]], built: "1632",
+   text: "The mausoleum of the second shōgun, Tokugawa Hidetada, with gates, two halls and a pagoda. The air raids of May 1945 destroyed most of it.", wiki: Taitoku-in_Mausoleum}
+- {id: taitokuin-somon, name: Sōmon of Taitoku-in, osm: w87439175, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: hondo, width: 13, depth: 7, height: 10, eaves: 5, wall: red, roof: tiles}, phases: [[1632, now, whole]], built: "1632, moved in 1959",
+   text: "The outer gate of the mausoleum came through the war. It was moved 45 metres east in 1959 to make room for a hotel.", wiki: Taitoku-in_Mausoleum}
+- {id: tokyo-tower, name: Tokyo Tower, at: [35.65861, 139.74556], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: lattice, side: 80, height: 333, colour: aviation}, phases: [[1958, now, whole]], built: "1958",
+   text: "A tower for television, after the Eiffel Tower, painted white and orange for aircraft. At 333 metres it was the tallest tower in Japan until the Skytree.", wiki: Tokyo_Tower}
+- {id: wtc, name: World Trade Center Building, at: [35.65530, 139.75580], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 50, depth: 40, height: 152, style: concrete}, phases: [[1970, 2021, whole]], built: "1970",
+   text: "One of Japan's first skyscrapers, and its tallest until 1971. Its demolition, finished in 2023, was the largest ever of a building of its height.", wiki: "World_Trade_Center_(Tokyo)"}
+- {id: sengakuji, name: Sengaku-ji, osm: w92648543, turn: 177, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 33, depth: 24, height: 15, eaves: 6, wall: wood, roof: copper}, phases: [[1642, now, whole]], built: "rebuilt here after the fire of 1641",
+   text: "Asano Naganori and the forty-seven rōnin who avenged him in 1702 are buried here.", wiki: Sengaku-ji}
+
+# Roppongi, Toranomon and Azabudai
+- {id: mori-tower, name: Roppongi Hills Mori Tower, osm: w153924771, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 238, storey: 4.2, wall: glass, roof: flat}, phases: [[2003, now, whole]], built: "2003",
+   text: "The centre of Roppongi Hills, named after its builder Minoru Mori, with an art museum and observation decks near the top.", wiki: Roppongi_Hills_Mori_Tower}
+- {id: midtown-tower, name: Midtown Tower, osm: w103007069, turn: 221, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 248, storey: 4.2, wall: glass, roof: flat}, phases: [[2007, now, whole]], built: "2004 to 2007, by Skidmore, Owings and Merrill",
+   text: "The tallest of the six buildings of Tokyo Midtown. It was the tallest building in Tokyo from 2007 to 2014.", wiki: Midtown_Tower}
+- {id: toranomon-hills, name: Toranomon Hills Mori Tower, osm: w390949465, turn: 204, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 48, height: 255, style: glass}, phases: [[2014, now, whole]], built: "2011 to 2014",
+   text: "A tower of 255 metres built over a new road, so that the people whose houses made way for the road could move into it.", wiki: Toranomon_Hills}
+- {id: station-tower, name: Toranomon Hills Station Tower, osm: w1158726591, turn: 203, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 266, storey: 4.2, wall: glass, roof: flat}, phases: [[2023, now, whole]], built: "2023",
+   text: "The last of the four towers of Toranomon Hills, and for a few months the tallest building in Tokyo.", wiki: Toranomon_Hills}
+- {id: azabudai, name: Azabudai Hills Mori JP Tower, osm: w1158739441, turn: 116, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 325, storey: 4.2, wall: glass, roof: flat}, phases: [[2023, now, whole]], built: "2019 to 2023",
+   text: "The tallest building in Japan since 2023. Offices fill its lower floors and homes its top ten.", wiki: Azabudai_Hills}
+
+# Odaiba and the bay
+- {id: daiba-3, name: Third Battery, osm: r12446683, turn: 0, rank: 2, evidence: standing, base: low,
+   shape: {kind: fort, wall: 6, towers: [[35.63307, 139.77086, 6, 7], [35.63257, 139.77266, 6, 7], [35.63405, 139.77325, 6, 7], [35.63446, 139.77171, 6, 7], [35.63432, 139.77138, 6, 7]]},
+   phases: [[1853, now, whole]], built: "1853, by Egawa Hidetatsu",
+   text: "An island fort built in eight months to defend Edo against Commodore Perry's Black Ships. It has been a park since 1928.", wiki: Odaiba}
+- {id: daiba-6, name: Sixth Battery, osm: w130974582, turn: 0, rank: 3, evidence: standing, base: low,
+   shape: {kind: fort, wall: 6, towers: [[35.63319, 139.76551, 6, 7], [35.63292, 139.76656, 6, 7], [35.63318, 139.76722, 6, 7], [35.63411, 139.76757, 6, 7], [35.63440, 139.76627, 6, 7]]},
+   phases: [[1854, now, whole]], built: "1854",
+   text: "Of the eleven batteries planned, six were finished, this one and the fifth by the end of 1854.", wiki: Odaiba}
+- {id: rainbow-bridge, name: Rainbow Bridge, at: [35.63632, 139.76390], turn: 111, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 580, side: 109, width: 49, deck: 52, height: 126}, phases: [[1993, now, whole]], built: "1987 to 1993",
+   text: "A suspension bridge of two decks, 798 metres long, from Shibaura to Odaiba. Its towers are painted white to suit the skyline.", wiki: "Rainbow_Bridge_(Tokyo)"}
+- {id: big-sight, name: Tokyo Big Sight, osm: w154080988, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 58, storey: 5, wall: glass, roof: flat}, phases: [[1996, now, whole]], built: "1996",
+   text: "The exhibition centre of the bay, home of the Comiket fair since 1996. Its glass Conference Tower is the part best known.", wiki: Tokyo_Big_Sight}
+- {id: fuji-tv, name: Fuji Television Building, osm: w287770734, turn: 327, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 123, storey: 5, wall: concrete, roof: flat}, phases: [[1996, now, whole]], built: "1996, by Kenzo Tange",
+   text: "Kenzo Tange designed the headquarters that Fuji Television moved into in 1997, when Odaiba was still almost empty.", wiki: Fuji_Television}
+- {id: palette-wheel, name: Giant Ferris wheel of Palette Town, at: [35.62680, 139.78070], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: wheel, diameter: 100, height: 115}, phases: [[1999, 2022, whole]], built: "1999",
+   text: "A great wheel in the shopping and amusement complex of Palette Town, which closed in 2022.", wiki: Palette_Town}
+- {id: toyosu, name: Toyosu Market, osm: w436183396, turn: 55, rank: 3, evidence: standing,
+   shape: {kind: block, width: 220, depth: 560, height: 28, style: concrete}, phases: [[2018, now, whole]], built: "2018",
+   text: "The wholesale market for fish, on land won from Tokyo Bay. It replaced the Tsukiji market in the autumn of 2018.", wiki: Toyosu_Market}
+
+# Shinjuku
+- {id: keio-plaza, name: Keio Plaza Hotel, osm: w116596175, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: block, width: 75, depth: 25, height: 178, style: concrete}, phases: [[1971, now, whole]], built: "1971",
+   text: "The first skyscraper of west Shinjuku, 178 metres high. It was the tallest building in Tokyo until 1974.", wiki: Keio_Plaza_Hotel}
+- {id: tmg, name: Tokyo Metropolitan Government Building, osm: w89877471, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 160, storey: 4, wall: concrete, roof: flat, towers: [{at: [-28, 0], side: 32, height: 243}, {at: [28, 0], side: 32, height: 243}]}, phases: [[1990, now, whole]], built: "1990, by Kenzo Tange",
+   text: "The city government's twin towers, which part at the 33rd floor. It was the tallest building in Tokyo until 2007, and its two observation decks are free.", wiki: Tokyo_Metropolitan_Government_Building}
+- {id: sumitomo, name: Shinjuku Sumitomo Building, osm: r2266005, turn: 109, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 200, storey: 3.8, wall: concrete, roof: flat}, phases: [[1974, now, whole]], built: "1971 to 1974",
+   text: "A tower of three sides with cut corners, nicknamed the Triangle. It was the tallest building in Japan from March to September 1974.", wiki: Shinjuku_Sumitomo_Building}
+- {id: mitsui, name: Shinjuku Mitsui Building, osm: w145495565, turn: 169, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 212, storey: 3.8, wall: glass, roof: flat}, phases: [[1974, now, whole]], built: "1974",
+   text: "Built in the style of American towers of the 1970s, with braces in an X on its west side. It was the tallest building in Japan until 1978.", wiki: Shinjuku_Mitsui_Building}
+- {id: center-building, name: Shinjuku Center Building, osm: w312900232, turn: 171, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 223, storey: 4, wall: glass, roof: flat}, phases: [[1979, now, whole]], built: "1979",
+   text: "A tower of 54 floors and 223 metres, opened in 1979.", wiki: Shinjuku_Center_Building}
+- {id: cocoon-tower, name: Mode Gakuen Cocoon Tower, osm: w145495557, turn: 87, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 48, depth: 44, height: 204, form: bullet}, phases: [[2008, now, whole]], built: "2008, by Tange Associates",
+   text: "A tower of schools, a curved shell of white aluminium and dark blue glass crossed by a web of white lines. Its architects meant its cocoon shape to stand for the students growing inside.", wiki: Mode_Gakuen_Cocoon_Tower}
+- {id: park-tower, name: Shinjuku Park Tower, osm: w153148303, turn: 170, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 41, depth: 38, height: 235, form: peaked}, phases: [[1994, now, whole]], built: "1994, by Kenzo Tange",
+   text: "Three towers of stepped heights, the tallest with 52 floors. The Park Hyatt Tokyo hotel is on floors 39 to 52.", wiki: Shinjuku_Park_Tower}
+- {id: docomo-yoyogi, name: NTT Docomo Yoyogi Building, osm: w137189971, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 34, height: 240, form: peaked}, phases: [[2000, now, whole]], built: "2000",
+   text: "A tower of 240 metres with a spire, and one of the tallest clock towers in the world since a clock 15 metres across was added in 2002.", wiki: NTT_Docomo_Yoyogi_Building}
+
+# Meiji Shrine, Yoyogi, Shibuya and the Outer Garden
+- {id: meiji-jingu, name: Meiji Shrine, osm: r3603909, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: hondo, width: 40, depth: 26, height: 14, eaves: 6, wall: wood, roof: copper}, phases: [[1920, 1945, whole], [1958, now, whole]], built: "1915 to 1920, rebuilt in 1958",
+   text: "The shrine to Emperor Meiji and Empress Shōken, of Japanese cypress and copper in a forest planted for it. The air raids of 1945 burned it.", wiki: Meiji_Shrine}
+- {id: meiji-torii, name: Great torii of Meiji Shrine, osm: w469908912, turn: 266, rank: 3, evidence: standing,
+   shape: {kind: torii, width: 17, height: 12, wall: wood}, phases: [[1920, now, whole]], built: "1920, renewed in 1975",
+   text: "A torii of bare wood, 12 metres high, on the path to the shrine.", wiki: Meiji_Shrine}
+- {id: yoyogi, name: Yoyogi National Stadium, osm: w101925760, turn: 113, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 130, height: 21, masts: 2}, phases: [[1964, now, whole]], built: "1961 to 1964, by Kenzo Tange and Yoshikatsu Tsuboi",
+   text: "The hall of swimming and diving at the 1964 Olympics. Its roof hangs from cables between two masts.", wiki: Yoyogi_National_Stadium}
+- {id: scramble-square, name: Shibuya Scramble Square, osm: w617560918, turn: 249, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 230, storey: 4.5, wall: glass, roof: flat}, phases: [[2019, now, whole]], built: "2019",
+   text: "The tallest building in Shibuya, with the open deck Shibuya Sky on its roof.", wiki: Shibuya_Scramble_Square}
+- {id: national-stadium, name: Japan National Stadium, osm: r10071391, turn: 153, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 290, height: 50, field: [180, 105], roof: true},
+   phases: [[1958, 2015, whole, {kind: stadium, length: 280, width: 220, height: 30, field: [180, 105]}], [2019, now, whole]], built: "1958 for the Asian Games, again in 2019 by Kengo Kuma",
+   text: "The old stadium held the opening of the 1964 Olympics and was torn down in 2015. Kengo Kuma's new one, chosen after Zaha Hadid's design was dropped, held the ceremonies of the Olympics of 2020.", wiki: Japan_National_Stadium}
+- {id: jingu-stadium, name: Meiji Jingu Stadium, osm: w15772082, turn: 166, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 204, width: 195, height: 18, field: [120, 120]}, phases: [[1926, now, whole]], built: "1926",
+   text: "A baseball ground owned by the Meiji Shrine and the home of the Tokyo Yakult Swallows. Babe Ruth played here.", wiki: Meiji_Jingu_Stadium}
+- {id: picture-gallery, name: Meiji Memorial Picture Gallery, osm: w94104811, turn: 159, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 8, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 16, top: 32, surface: lead}]}, phases: [[1926, now, whole]], built: "1926",
+   text: "A domed gallery at the end of the ginkgo avenue in the Outer Garden of the Meiji Shrine. It shows eighty large paintings of the life and times of the Meiji Emperor.", wiki: Meiji_Memorial_Picture_Gallery}
+
+# Ikebukuro, Mejiro and Waseda
+- {id: sunshine-60, name: Sunshine 60, at: [35.72958, 139.71778], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: block, width: 60, depth: 40, height: 240, style: concrete}, phases: [[1978, now, whole]], built: "1978",
+   text: "The tallest building in Asia when it was finished, 240 metres. It stands on the site of Sugamo Prison, where seven war criminals, among them Hideki Tojo, were hanged in 1948.", wiki: Sunshine_60}
+- {id: sugamo, name: Sugamo Prison, at: [35.72958, 139.71778], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 160, depth: 200, height: 9, style: brick}, phases: [[1895, 1971, whole]], built: "1895, after the prisons of Europe",
+   text: "The occupation forces held suspected war criminals here after 1945. The buildings were taken down in 1971, and Sunshine 60 was built on the site.", wiki: Sugamo_Prison}
+- {id: gokokuji, name: Gokoku-ji, osm: w450192601, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: hondo, width: 32, depth: 30, height: 18, eaves: 8, wall: wood, roof: copper}, phases: [[1697, now, whole]], built: "1697",
+   text: "The fifth shōgun, Tokugawa Tsunayoshi, founded it for his mother. Its great hall came through the air raids, when most old buildings in Tokyo did not.", wiki: Gokoku-ji}
+- {id: st-marys, name: St. Mary's Cathedral, osm: w120704384, turn: 161, rank: 2, evidence: standing,
+   shape: {kind: pyramid, side: 52, height: 39}, phases: [[1964, now, whole]], built: "1964, by Kenzo Tange",
+   text: "The cathedral of the Catholic archdiocese of Tokyo, eight thin shells in the form of a cross that open upward into a cross of light. A bell tower of 62 metres stands to its west.", wiki: "St._Mary's_Cathedral,_Tokyo"}
+- {id: okuma, name: Okuma Auditorium, osm: w94117018, turn: 22, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, storey: 5, wall: brick, roof: lead, towers: [{at: [-12, 10], side: 8, height: 38}]}, phases: [[1927, now, whole]], built: "1927, by Kōichi Satō",
+   text: "Waseda University's hall in memory of its founder, Ōkuma Shigenobu, opened for the university's 45th year. Its clock tower chimes six times a day.", wiki: Okuma_Auditorium}
+
+# The south of the city
+- {id: teien, name: Prince Asaka Residence, osm: w161011785, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, storey: 4.5, wall: plaster, roof: flat}, phases: [[1933, now, whole]], built: "1933",
+   text: "An Art Deco house built for Prince Asaka Yasuhiko, with glass by René Lalique. It has been an art museum since 1983.", wiki: Tokyo_Metropolitan_Teien_Art_Museum}
+- {id: honmonji-pagoda, name: Five-storey pagoda of Ikegami Honmon-ji, osm: w320317713, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: gojunoto, side: 7, height: 29, storeys: 5, wall: red}, phases: [[1608, now, whole]], built: "1608",
+   text: "The pagoda of the head temple of the Nichiren Shū, an Important Cultural Property.", wiki: Ikegami_Honmon-ji}
