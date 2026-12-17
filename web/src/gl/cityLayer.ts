@@ -3,7 +3,7 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
-import { GROUNDS, WETLAND } from '../city/ages';
+import { GROUNDS, WETLAND, YARDS_AROUND } from '../city/ages';
 import { CityClient } from '../city/client';
 import {
   AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
@@ -557,10 +557,11 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, wetland = WETLAND } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     for (const [name, value] of Object.entries({ yards: 0, ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, banks: index.banks ?? 10 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
+    gl.uniform4fv(ground.at('yardsAround'), yardsAround);
     gl.uniform4fv(ground.at('wetland'), wetland);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
     gl.uniform3fv(ground.at('newRoofs'), roofs[1]);
@@ -578,7 +579,7 @@ export class CityLayer {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.patch.instances);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(squares.flatMap((p) => [p.x, p.y, p.size])), gl.DYNAMIC_DRAW);
     gl.drawElementsInstanced(gl.TRIANGLES, this.patch.corners, gl.UNSIGNED_SHORT, 0, squares.length);
-    if (seen.eye.height > HOUSES_BELOW) return;
+    if (seen.eye.height > Math.min(waysBelow, HOUSES_BELOW)) return;
     this.use(way, seen, haze);
     gl.bindVertexArray(ways);
     gl.depthMask(false);

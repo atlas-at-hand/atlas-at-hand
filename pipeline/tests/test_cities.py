@@ -32,6 +32,9 @@ from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
 from atlas.derivations.delhi import mosques as delhi_mosques
 from atlas.derivations.delhi import river as yamuna
+from atlas.derivations.isfahan import fabric as isfahan_fabric
+from atlas.derivations.isfahan import mosques as isfahan_mosques
+from atlas.derivations.isfahan import river as zayandeh
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -44,7 +47,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.SEOUL], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.SEOUL], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -392,6 +395,38 @@ def test_mosques_of_delhi_face_east():
     assert names == {"w1"} and len(found) == len(land) == 1
     assert abs(found[0]["turn"] - delhi_mosques.FRONT) <= 45
     assert found[0]["shape"]["kind"] == "masjid" and 1650 <= found[0]["phases"][0]["from"] <= 2015
+
+
+def test_the_zayandeh_rud_flows_until_2000_and_is_dry_today():
+    with place.visit(place.ISFAHAN):
+        geography = place.content("geography")
+        bed, pond = shapely.box(-5000, -1200, 5000, -1000), shapely.Point(0, 3000).buffer(100)
+        waters, others = zayandeh.waters(geography, bed, [pond])
+        assert waters.before(1600).contains(shapely.Point(0, -1100)) and waters.before(1600).contains(pond.centroid)
+        assert not waters.before(2001).contains(shapely.Point(0, -1100))
+        assert not waters.today.contains(shapely.Point(0, -1100)) and waters.today.contains(pond.centroid)
+        assert others.equals(pond)
+
+
+def test_mosques_of_isfahan_face_away_from_mecca():
+    with place.visit(place.ISFAHAN):
+        hall = shapely.affinity.rotate(shapely.box(380, 490, 420, 530), 12)
+        rows = [today.Outline("w1", {"building": "mosque"}, hall, hall.centroid)]
+        found, names, land = isfahan_mosques.minor(rows, flat(), shapely.Point(0, 0).buffer(2000), shapely.Polygon())
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert abs(found[0]["turn"] - isfahan_mosques.FRONT) <= 45
+    assert found[0]["shape"]["kind"] == "iwan" and 1650 <= found[0]["phases"][0]["from"] <= 2015
+
+
+def test_pigeon_towers_stand_among_the_fields_of_isfahan():
+    with place.visit(place.ISFAHAN):
+        geography = {"villages": [{"name": "A", "at": [32.70, 51.60], "radius": 150, "levels": [[600, 0], [1000, 0.3]], "dovecotes": 6}]}
+        village = shapely.Point(place.spot([32.70, 51.60]))
+        towers = isfahan_fabric.dovecotes(geography, shapely.Polygon(), village.buffer(300), [(100.0, 200.0)], flat())
+    assert towers[0]["at"][:2] == [100.0, 200.0] and towers[0]["shape"]["kind"] == "dovecote"
+    for tower in towers[1:]:
+        assert 300 < village.distance(shapely.Point(tower["at"][:2])) < 1400
+        assert 1580 <= tower["phases"][0]["from"] < tower["phases"][0]["to"] <= 2000
 
 
 def test_land_under_a_pyramid_is_a_plain():
