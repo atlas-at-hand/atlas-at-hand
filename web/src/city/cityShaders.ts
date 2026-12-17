@@ -163,6 +163,8 @@ uniform float slopes;
 uniform float banks;
 // 1 where narrow water is as dark as deep water and mirrors less.
 uniform float canals;
+// 1 where the fields are wet rice, in small level beds between banks of earth.
+uniform float paddies;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -199,7 +201,10 @@ void main() {
   float beside = max(halves.x / 650.0, away * 0.002);
   vec3 normal = normalize(vec3(groundAt(at.xy - vec2(beside, 0.0)) - groundAt(at.xy + vec2(beside, 0.0)),
     groundAt(at.xy - vec2(0.0, beside)) - groundAt(at.xy + vec2(0.0, beside)), 2.0 * beside));
-  vec3 ground = read(land, at.xy).rgb;
+  vec4 landAt = read(land, at.xy);
+  vec3 ground = landAt.rgb;
+  // A river heavy with silt, where the picture's alpha is below 1.
+  float silt = 1.0 - landAt.a;
   float pixel = max(length(fwidth(at.xy)), 0.01);
   // Patterns smaller than a pixel would flicker, so they fade into their mean.
   float fine = 1.0 - smoothstep(0.4, 2.5, pixel), middle = 1.0 - smoothstep(3.0, 20.0, pixel);
@@ -220,11 +225,31 @@ void main() {
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
+  float sown = step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry);
+  if (paddies > 0.0) {
+    // Wet rice in beds of a few hundred square metres between low banks of earth. Each is flooded, green with young
+    // rice, grown, or ripe, as its owner planted it, and the beds of a village's land keep pace in patches.
+    vec2 size = vec2(34.0, 22.0) + 10.0 * vec2(noise(at.xy / 470.0), noise(at.yx / 390.0 + 5.0));
+    vec2 bed = turned / size;
+    float own = hash(floor(bed) + 31.0);
+    float season = clouds(at.xy / 650.0 + 2.0) + 0.3 * (own - 0.5);
+    vec3 rice = mix(vec3(0.38, 0.44, 0.42), vec3(0.50, 0.60, 0.25), smoothstep(0.30, 0.40, season));
+    rice = mix(rice, vec3(0.31, 0.45, 0.18), smoothstep(0.46, 0.60, season));
+    rice = mix(rice, vec3(0.60, 0.55, 0.29), smoothstep(0.64, 0.76, season));
+    // Standing water shows the sky.
+    rice = mix(rice, hazeColour, 0.3 * (1.0 - smoothstep(0.30, 0.42, season)));
+    rice *= 0.9 + 0.12 * own + 0.06 * tufts;
+    vec2 inside = (0.5 - abs(fract(bed) - 0.5)) * size;
+    float bank = (1.0 - smoothstep(0.5, 1.3, min(inside.x, inside.y))) * middle;
+    rice = mix(rice, vec3(0.47, 0.45, 0.31), bank * 0.75);
+    field = mix(field, rice, paddies);
+    sown = mix(sown, 0.95, paddies);
+  }
   float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
-  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry), fieldsNow, modern));
+  vec3 soil = mix(grass, field, tilled * flat_ * mix(sown, fieldsNow, modern));
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
   float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
@@ -277,6 +302,7 @@ void main() {
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
       : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
+    deep = mix(deep, mix(vec3(0.58, 0.45, 0.32), vec3(0.50, 0.37, 0.26), smoothstep(0.0, 60.0, depth + far * 40.0)), silt);
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;

@@ -1,0 +1,428 @@
+# The Red River and its dikes, the lakes, the ramparts, the towns and the villages of Hanoi through time. Places are
+# latitude and longitude. The dikes follow today's streets on their tops. Cổ Loa's ramparts are traced from the model of
+# heights, where they still stand. The lines of the walls of Đại La and of the imperial city are estimates, and so are the
+# towns, the villages, the river's banks of earlier ages and the lakes that are gone, all drawn by hand from today's map
+# and general knowledge of the old maps. Today's houses come from Overture Maps and OpenStreetMap
+# (pipeline/src/atlas/derivations/hanoi/modern.py).
+
+# The right bank of the Red River before the sand built out between the dike and the water. Each age's bank lies
+# `from_dike` metres outside the right-bank dike between the latitudes `between`, and today's river is unchanged
+# elsewhere. `bars` are sandbanks of the age. Both are estimates: the river moved its bed many times.
+river:
+  between: [20.985, 21.085]
+  ages:
+    - {until: 1500, from_dike: 40}
+    - {until: 1888, from_dike: 120,
+       bars: [[[21.0420, 105.8600], [21.0420, 105.8640], [21.0330, 105.8670], [21.0280, 105.8665], [21.0300, 105.8630]]]}
+
+# The dikes, each along today's streets on its top, as pieces from upstream down. The first is the right bank's, which
+# held the river off Thăng Long from 1108, and which the river's banks of earlier ages are measured from. They were
+# raised in steps: `phases` are the years, the height above the land and the width at the foot, all estimates.
+dikes:
+  - name: Dike of the right bank
+    from: 1108
+    pieces:
+      - [[21.09179, 105.78442], [21.08951, 105.79675], [21.09028, 105.81082], [21.0899, 105.81271], [21.08691, 105.81603], [21.08159, 105.81804]]
+      - [[21.07728, 105.82092], [21.07296, 105.82573], [21.06831, 105.82653], [21.06492, 105.82922], [21.06429, 105.83163], [21.06118, 105.8329], [21.05919, 105.8344]]
+      - [[21.05286, 105.83821], [21.05081, 105.84025]]
+      - [[21.042, 105.84856]]
+      - [[21.03989, 105.85126], [21.03415, 105.85535]]
+      - [[21.02442, 105.86058]]
+      - [[21.01958, 105.8616], [21.01292, 105.86337]]
+      - [[21.00951, 105.86535], [21.00334, 105.87182], [21.00218, 105.87677], [21.00075, 105.8795], [21.00137, 105.88181], [21.0011, 105.88361], [21.00041, 105.88537], [20.99883, 105.88737],
+         [20.99673, 105.89208], [20.99588, 105.89261], [20.99237, 105.8922], [20.98686, 105.89516]]
+  - name: Dike of the left bank
+    from: 1248
+    pieces:
+      - [[21.06606, 105.8704], [21.06171, 105.86234], [21.05622, 105.8659], [21.05256, 105.86351], [21.05082, 105.86388], [21.04997, 105.86474], [21.04736, 105.86534], [21.04586, 105.86513]]
+      - [[21.04519, 105.86567], [21.04115, 105.86519], [21.03933, 105.86565], [21.03882, 105.86719], [21.03147, 105.8788], [21.02359, 105.88629], [21.02285, 105.8878], [21.02206, 105.89169],
+         [21.02101, 105.90091], [21.01828, 105.90405], [21.01503, 105.90481], [21.01291, 105.90471], [21.01155, 105.90386], [21.00914, 105.90532], [21.00837, 105.90646], [21.00696, 105.90754],
+         [21.00511, 105.90768], [21.00012, 105.91073], [20.99671, 105.9118], [20.9948, 105.91181], [20.99375, 105.91268], [20.99255, 105.91725], [20.99156, 105.91796], [20.98993, 105.9181],
+         [20.98676, 105.91926], [20.97935, 105.91998], [20.9745, 105.91984]]
+  - name: Dike of the left bank above the Đuống
+    from: 1248
+    pieces:
+      - [[21.11025, 105.81401], [21.11127, 105.81641], [21.11163, 105.81887], [21.11194, 105.82635], [21.10912, 105.83872], [21.1073, 105.84341], [21.10401, 105.84595], [21.10227, 105.84615],
+         [21.09994, 105.84738], [21.09604, 105.85079], [21.0944, 105.8509], [21.09132, 105.84939], [21.08927, 105.84959], [21.08771, 105.84905], [21.0858, 105.84661]]
+dike_phases: [[1108, 1803, 3.5, 18], [1803, 1971, 5, 24], [1971, now, 7, 32]]
+
+# Water that came or went. All of today's water is there at every date, but for what is named here. `made` is water of
+# today that came in a year, `made_in` gives a year to all water of today inside an area, and `gone` is water that is no
+# more, as an area or as a line with a width. The years of the lakes dug since 1958 are estimates.
+waters:
+  made:
+    - {name: Bảy Mẫu Lake, osm: [r6971369], from: 1960}
+    - {name: Giảng Võ Lake, osm: [w570596478], from: 1970}
+    - {name: Thành Công Lake, osm: [w11839514], from: 1975}
+    - {name: Ngọc Khánh Lake, osm: [w11837692], from: 1975}
+    - {name: Nghĩa Tân Lake, osm: [w148202948], from: 1980}
+    - {name: Điều Hòa Lake, osm: [w208191865], from: 2005}
+    - {name: Lake by Mỹ Đình, osm: [w932758884], from: 2008}
+  made_in:
+    # The regulating lakes and park of Yên Sở.
+    - {from: 2005, area: [[20.9750, 105.8520], [20.9750, 105.8720], [20.9440, 105.8720], [20.9440, 105.8520]]}
+    # The lakes of Ecopark, of Vinhomes Ocean Park and of Vinhomes Riverside.
+    - {from: 2012, area: [[20.9650, 105.9180], [20.9650, 105.9470], [20.9480, 105.9470], [20.9480, 105.9180]]}
+    - {from: 2019, area: [[21.0000, 105.9300], [21.0000, 105.9560], [20.9820, 105.9560], [20.9820, 105.9300]]}
+    - {from: 2012, area: [[21.0560, 105.9050], [21.0560, 105.9260], [21.0360, 105.9260], [21.0360, 105.9050]]}
+  gone:
+    # West Lake and Trúc Bạch were one lake until a causeway of the villages divided them in the 17th century.
+    - {name: Channel at the Cổ Ngư causeway, from: -299, to: 1620, width: 45, line: [[21.04271, 105.83595], [21.04684, 105.83674], [21.04859, 105.83845], [21.05002, 105.83932], [21.05069, 105.84022]]}
+    # The Tô Lịch left the Red River at Hà Khẩu, by today's Hàng Buồm, and ran west past the citadel to Bưởi. Its
+    # eastern reach silted up and was filled in about 1889. The line is drawn along today's streets.
+    - {name: Tô Lịch through the town, from: -299, to: 1889, width: 22,
+       line: [[21.0372, 105.8522], [21.0378, 105.8495], [21.0392, 105.8472], [21.0398, 105.8440], [21.0405, 105.8390], [21.0415, 105.8355]]}
+    - {name: Tô Lịch along West Lake, from: -299, to: 1900, width: 24,
+       line: [[21.0415, 105.8355], [21.0418, 105.8300], [21.0412, 105.8282], [21.0428, 105.8231], [21.0432, 105.8172], [21.0445, 105.8147], [21.0459, 105.8131], [21.0472, 105.8110]]}
+    # The southern part of the lake, Hữu Vọng or Thủy Quân, cut off by a causeway of the Trịnh and filled by the French from 1884.
+    - {name: Hữu Vọng Lake, from: -299, to: 1890,
+       area: [[21.0258, 105.8508], [21.0252, 105.8545], [21.0228, 105.8562], [21.0200, 105.8552], [21.0182, 105.8512], [21.0192, 105.8478], [21.0222, 105.8488], [21.0244, 105.8496]]}
+    # Thiền Quang was larger on the map of 1831, and was filled in parts from 1920.
+    - {name: Thiền Quang Lake, from: -299, to: 1925,
+       area: [[21.0200, 105.8430], [21.0198, 105.8478], [21.0172, 105.8484], [21.0162, 105.8452], [21.0170, 105.8425]]}
+    # Elephant Lake, filled 1894 to 1897.
+    - {name: Elephant Lake, from: -299, to: 1896, area: [[21.0322, 105.8382], [21.0322, 105.8405], [21.0305, 105.8405], [21.0305, 105.8382]]}
+    # Hữu Tiệp lake, an old bed of a river, most of it filled in 1994.
+    - {name: Hữu Tiệp Lake, from: -299, to: 1994, area: [[21.0402, 105.8258], [21.0398, 105.8292], [21.0378, 105.8296], [21.0371, 105.8268], [21.0384, 105.8252]]}
+    # The moat of the Nguyễn citadel, 16 metres wide, 7 metres out from its walls, filled when the walls came down.
+    - {name: Moat of the citadel, from: 1805, to: 1895, width: 16, around: Citadel of Hà Nội, out: 7}
+    # The ponds of Kim Liên before the temple, filled for the ring road.
+    - {name: Kim Liên pond, from: -299, to: 1965, area: [[21.0110, 105.8385], [21.0108, 105.8398], [21.0097, 105.8398], [21.0098, 105.8384]]}
+
+# Walls and ramparts. Cổ Loa's ramparts are earth and stand today, grown over. The rest are gone but for pieces.
+walls:
+  # Cổ Loa, traced from the model of heights. The rings are, from outside in, over 8,000, 6,500 and 1,650 metres long.
+  - {name: Outer rampart of Cổ Loa, from: -299, to: now, width: 26, height: 4, surface: bank, ditch: 16,
+     points: [[21.1296, 105.8496], [21.1226, 105.8489], [21.1170, 105.8507], [21.1115, 105.8538], [21.1073, 105.8580], [21.1041, 105.8649], [21.1041, 105.8732], [21.1073, 105.8753], [21.1101, 105.8781],
+              [21.1142, 105.8836], [21.1191, 105.8864], [21.1240, 105.8850], [21.1296, 105.8809], [21.1330, 105.8732], [21.1334, 105.8628], [21.1323, 105.8545], [21.1296, 105.8496]]}
+  - {name: Middle rampart of Cổ Loa, from: -299, to: now, width: 30, height: 8, surface: bank, ditch: 20,
+     points: [[21.1264, 105.8649], [21.1156, 105.8625], [21.1132, 105.8649], [21.1108, 105.8711], [21.1128, 105.8795], [21.1170, 105.8836], [21.1212, 105.8843], [21.1250, 105.8808], [21.1261, 105.8732], [21.1264, 105.8649]]}
+  - {name: Inner rampart of Cổ Loa, from: -299, to: now, width: 24, height: 5, surface: bank, ditch: 14,
+     points: [[21.1140, 105.8790], [21.1185, 105.8790], [21.1185, 105.8830], [21.1140, 105.8830], [21.1140, 105.8790]]}
+  # The walls of Đại La, and on their line those of the imperial city of the Lý to the Lê. Where they ran is an estimate:
+  # a rectangle of about 1.7 by 1.3 kilometres around the hall of Kính Thiên, as the imperial city is described.
+  - {name: Walls of Đại La, from: 767, to: 1010, width: 20, height: 6, surface: bank, ditch: 12,
+     points: [[21.0300, 105.8290], [21.0418, 105.8290], [21.0418, 105.8455], [21.0300, 105.8455], [21.0300, 105.8290]]}
+  - {name: Walls of the imperial city, from: 1010, to: 1428, width: 16, height: 5, surface: bank, ditch: 10,
+     points: [[21.0300, 105.8290], [21.0418, 105.8290], [21.0418, 105.8455], [21.0300, 105.8455], [21.0300, 105.8290]]}
+  - {name: Walls of the imperial city, from: 1428, to: 1805, width: 5, height: 6, surface: brick,
+     points: [[21.0300, 105.8290], [21.0418, 105.8290], [21.0418, 105.8455], [21.0300, 105.8455], [21.0300, 105.8290]]}
+  # The citadel of the Nguyễn, of brick in the manner of Vauban, with five gates, on the lines of today's Phan Đình Phùng,
+  # Lý Nam Đế, Trần Phú and Hùng Vương. Its bastions are drawn by rule. The French pulled it down from 1894; only the
+  # north gate stands.
+  - {name: Citadel of Hà Nội, from: 1805, to: 1895, width: 7, height: 5.5, surface: brick,
+     points: [[21.03931, 105.83561], [21.03934, 105.83545], [21.04035, 105.8352], [21.03995, 105.83623], [21.03981, 105.83623], [21.03985, 105.84071], [21.03997, 105.84071], [21.04008, 105.8409],
+              [21.03998, 105.84109], [21.03985, 105.84109], [21.03989, 105.84557], [21.04004, 105.84557], [21.04036, 105.84669], [21.03939, 105.84615], [21.03941, 105.846], [21.03513, 105.84514],
+              [21.0351, 105.84527], [21.03491, 105.84535], [21.03475, 105.8452], [21.03477, 105.84506], [21.03049, 105.8442], [21.03046, 105.84435], [21.02942, 105.84456], [21.02991, 105.84356],
+              [21.03005, 105.84357], [21.03048, 105.83924], [21.03036, 105.83923], [21.03027, 105.83902], [21.03039, 105.83884], [21.03052, 105.83886], [21.03095, 105.83453], [21.0308, 105.83451],
+              [21.03057, 105.83338], [21.03151, 105.83394], [21.03149, 105.83409], [21.03522, 105.83482], [21.03525, 105.83468], [21.03544, 105.8346], [21.0356, 105.83475], [21.03558, 105.83488],
+              [21.03931, 105.83561]]}
+  # The earthen rampart around Thăng Long, La Thành, raised in 1014 by the chronicles, with a ditch outside. It runs
+  # along today's Bưởi, La Thành, Đê La Thành, Đại Cồ Việt and Trần Khát Chân to the river's dike, and in the north
+  # along Thụy Khuê by West Lake. The French levelled most of the north and the south; in the west a road ran on it until
+  # the city grew over it after 1960. Short pieces are left.
+  - {name: La Thành, from: 1014, to: 1960, width: 26, height: 6, surface: bank, ditch: 14,
+     points: [[21.00883, 105.86586], [21.00925, 105.85616], [21.00875, 105.85335], [21.00878, 105.85142], [21.00781, 105.84147], [21.01188, 105.83698], [21.01774, 105.83128], [21.02150, 105.82500],
+              [21.02305, 105.8213], [21.02476, 105.81154], [21.02742, 105.80927], [21.02849, 105.80553], [21.03246, 105.80364], [21.03626, 105.80625], [21.03737, 105.80661], [21.03976, 105.80657],
+              [21.04147, 105.80576], [21.04604, 105.80558], [21.04772, 105.81038]]}
+  - {name: La Thành, from: 1014, to: 1900, width: 22, height: 5, surface: bank, ditch: 10,
+     points: [[21.04772, 105.81038], [21.04591, 105.81315], [21.04451, 105.81467], [21.04356, 105.81643], [21.04332, 105.81723], [21.0436, 105.8197], [21.04308, 105.8231], [21.04092, 105.8279],
+              [21.04098, 105.82844], [21.04203, 105.83022], [21.0427, 105.83272], [21.04271, 105.8358]]}
+
+bridges:
+  # The red wooden bridge to the Temple of the Jade Mountain, of 1865, burned in 1887 and built again in 1897.
+  - {name: Thê Húc Bridge, from: 1865, to: 1887, at: [21.03042, 105.85288], bearing: 60, length: 48, width: 2.5, surface: wood, span: 3, clear: 0.8}
+  - {name: Thê Húc Bridge, from: 1897, to: now, at: [21.03042, 105.85288], bearing: 60, length: 48, width: 2.5, surface: wood, span: 3, clear: 0.8}
+# Today's bridges over the Red River, by their names on the map.
+bridge_years:
+  Cầu Long Biên: 1902
+  Cầu Chương Dương: 1985
+  Cầu Thăng Long: 1985
+  Cầu Thanh Trì: 2007
+  Cầu Vĩnh Tuy: 2010
+  Cầu Nhật Tân: 2015
+  Cầu Đông Trù: 2015
+aqueducts: []
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py): tube
+# houses along the streets of the merchants, halls of the court, houses in gardens. All shares are estimates.
+towns:
+  # Tống Bình and then the town of Đại La, by the river east of the governors' seat.
+  - name: Tống Bình
+    style: early
+    levels: [[454, 0], [500, 0.12], [603, 0.2], [700, 0.28], [767, 0.35], [866, 0.42], [939, 0.25], [1000, 0.2], [1010, 0]]
+    area: [[21.0415, 105.8455], [21.0425, 105.8515], [21.0375, 105.8545], [21.0330, 105.8530], [21.0318, 105.8470], [21.0360, 105.8455]]
+  # The merchants' streets between the citadel, the river and the lake: the 36 streets, each of one trade. The Mongols
+  # burned the city three times and the Ming took it in 1407, and it emptied in the wars of the 1780s.
+  - name: Old quarter
+    style: tube
+    levels: [[1010, 0.15], [1050, 0.35], [1150, 0.5], [1250, 0.55], [1259, 0.35], [1280, 0.5], [1350, 0.6], [1400, 0.55], [1410, 0.35], [1430, 0.5], [1500, 0.7], [1650, 0.8],
+             [1780, 0.82], [1789, 0.6], [1805, 0.7], [1850, 0.82], [1880, 0.9], [1950, 0.95]]
+    area: [[21.0405, 105.8462], [21.0420, 105.8472], [21.0425, 105.8500], [21.0405, 105.8524], [21.0342, 105.8552], [21.0312, 105.8560], [21.0316, 105.8530], [21.0312, 105.8507],
+           [21.0300, 105.8494], [21.0296, 105.8470], [21.0300, 105.8458]]
+  # The streets south and west of the lake, among temples and the houses of officials.
+  - name: South of the lake
+    style: tube
+    levels: [[1010, 0.08], [1100, 0.2], [1250, 0.3], [1259, 0.15], [1300, 0.25], [1407, 0.15], [1450, 0.3], [1600, 0.45], [1789, 0.3], [1805, 0.35], [1860, 0.5], [1885, 0.3], [1900, 0]]
+    area: [[21.0296, 105.8458], [21.0298, 105.8492], [21.0272, 105.8505], [21.0258, 105.8505], [21.0245, 105.8495], [21.0222, 105.8488], [21.0228, 105.8440], [21.0260, 105.8432]]
+  # The halls and offices of the court inside the imperial city, around the forbidden city in its middle.
+  - name: Imperial city
+    style: court
+    lot: 1500
+    levels: [[1010, 0.25], [1100, 0.45], [1250, 0.5], [1259, 0.25], [1300, 0.45], [1400, 0.35], [1410, 0.15], [1430, 0.4], [1500, 0.55], [1600, 0.45], [1700, 0.4], [1789, 0.15], [1805, 0]]
+    area: [[21.0305, 105.8295], [21.0413, 105.8295], [21.0413, 105.8450], [21.0305, 105.8450]]
+  # The governor's offices and the barracks in the Nguyễn citadel, until the French cleared it.
+  - name: Nguyễn citadel
+    style: court
+    lot: 1200
+    levels: [[1805, 0.3], [1850, 0.4], [1882, 0.3], [1895, 0]]
+    area: [[21.0392, 105.8362], [21.0393, 105.8455], [21.0305, 105.8438], [21.0313, 105.8345]]
+  # The palace of the Trịnh lords, between today's Bà Triệu and Quang Trung, which Lê Chiêu Thống had burned in 1787.
+  - name: Palace of the lords
+    style: court
+    lot: 1100
+    levels: [[1599, 0], [1610, 0.4], [1700, 0.55], [1786, 0.5], [1787, 0]]
+    area: [[21.0255, 105.8468], [21.0255, 105.8508], [21.0195, 105.8508], [21.0195, 105.8468]]
+  # Cổ Loa inside its middle rampart, the seat of An Dương Vương and again of Ngô Quyền.
+  - name: Cổ Loa
+    style: early
+    lot: 700
+    levels: [[-299, 0.25], [-250, 0.35], [-179, 0.2], [0, 0.12], [939, 0.3], [944, 0.3], [960, 0.12], [1900, 0.15]]
+    area: [[21.1255, 105.8660], [21.1160, 105.8640], [21.1120, 105.8710], [21.1135, 105.8790], [21.1175, 105.8826], [21.1245, 105.8805], [21.1255, 105.8730]]
+
+# Great destructions: houses inside an area end in its year, and others stand on their lots from soon after.
+fires:
+  - {name: Mongol capture, year: 1258, area: [[21.0430, 105.8280], [21.0430, 105.8560], [21.0180, 105.8620], [21.0180, 105.8400], [21.0290, 105.8280]]}
+  - {name: Mongol capture, year: 1285, area: [[21.0430, 105.8280], [21.0430, 105.8560], [21.0180, 105.8620], [21.0180, 105.8400], [21.0290, 105.8280]]}
+  - {name: Mongol capture, year: 1288, area: [[21.0430, 105.8280], [21.0430, 105.8560], [21.0180, 105.8620], [21.0180, 105.8400], [21.0290, 105.8280]]}
+  # The battle in the old quarter from December 1946 to February 1947.
+  - {name: Battle of Hanoi, year: 1947, area: [[21.0405, 105.8462], [21.0420, 105.8500], [21.0342, 105.8552], [21.0316, 105.8530], [21.0300, 105.8494], [21.0300, 105.8458]]}
+
+# Villages at places that keep their names. fabric.py strings each along the nearest road or stream and varies its size
+# and shape, with ponds and a hedge of bamboo around it. How many there were and how large is a guess. In the villages
+# of the city the fields gave way to houses after 1950, and today's buildings take their places as they come.
+villages:
+  - {name: Cổ Loa, at: [21.1205, 105.8733], radius: 190, levels: &ancient [[-299, 0.2], [0, 0.3], [600, 0.35], [1000, 0.45], [1500, 0.55], [1800, 0.62], [1950, 0.7], [2025, 0.7]]}
+  - {name: Mạch Tràng, at: [21.1105, 105.8810], radius: 130, levels: *ancient}
+  - {name: Uy Nỗ, at: [21.1381, 105.8553], radius: 180, levels: *ancient}
+  - {name: Dục Tú, at: [21.1153, 105.8976], radius: 170, levels: *ancient}
+  - {name: Việt Hùng, at: [21.1368, 105.8761], radius: 150, levels: &old [[-299, 0.08], [0, 0.18], [600, 0.3], [1000, 0.42], [1500, 0.55], [1800, 0.62], [1950, 0.7], [2025, 0.7]]}
+  - {name: Vân Hà, at: [21.1477, 105.9160], radius: 160, levels: *old}
+  - {name: Liên Hà, at: [21.1517, 105.8993], radius: 140, levels: *old}
+  - {name: Tàm Xá, at: [21.1098, 105.8432], radius: 130, levels: *old}
+  - {name: Vĩnh Ngọc, at: [21.1154, 105.8252], radius: 170, levels: *old}
+  - {name: Hải Bối, at: [21.1128, 105.8015], radius: 160, levels: *old}
+  - {name: Kim Nỗ, at: [21.1326, 105.7936], radius: 160, levels: *old}
+  - {name: Kim Chung, at: [21.1318, 105.7784], radius: 170, levels: *old}
+  - {name: Đại Mạch, at: [21.1275, 105.7578], radius: 150, levels: *old}
+  - {name: Võng La, at: [21.1087, 105.7710], radius: 140, levels: *old}
+  - {name: Xuân Canh, at: [21.0951, 105.8525], radius: 150, levels: *old}
+  - {name: Đông Hội, at: [21.0823, 105.8735], radius: 150, levels: *old}
+  - {name: Mai Lâm, at: [21.0893, 105.8916], radius: 140, levels: *old}
+  - {name: Lại Đà, at: [21.0816, 105.8691], radius: 110, levels: *old}
+  - {name: Yên Viên, at: [21.0900, 105.9137], radius: 190, levels: *old}
+  - {name: Ninh Hiệp, at: [21.0818, 105.9450], radius: 220, levels: *old}
+  - {name: Phù Đổng, at: [21.0557, 105.9599], radius: 200, levels: *ancient}
+  - {name: Thiên Đức, at: [21.0778, 105.9372], radius: 140, levels: *old}
+  - {name: Đặng Xá, at: [21.0274, 105.9588], radius: 160, levels: *old}
+  - {name: Cổ Bi, at: [21.0297, 105.9417], radius: 150, levels: *old}
+  - {name: Trâu Quỳ, at: [21.0135, 105.9350], radius: 160, levels: *old}
+  - {name: Dương Xá, at: [21.0046, 105.9701], radius: 150, levels: *old}
+  - {name: Kiêu Kỵ, at: [20.9826, 105.9564], radius: 170, levels: *old}
+  - {name: Xuân Thụy, at: [20.9754, 105.9460], radius: 120, levels: *old}
+  - {name: Đa Tốn, at: [20.9862, 105.9300], radius: 150, levels: *old}
+  - {name: Bát Tràng, at: [20.9796, 105.9146], radius: 210, levels: [[1350, 0.2], [1500, 0.5], [1800, 0.7], [1950, 0.8], [2025, 0.8]]}
+  - {name: Kim Lan, at: [20.9620, 105.9060], radius: 170, levels: *old}
+  - {name: Văn Đức, at: [20.9470, 105.8960], radius: 150, levels: *old}
+  - {name: Đông Dư, at: [20.9985, 105.9135], radius: 150, levels: *old}
+  - {name: Cự Khối, at: [21.0000, 105.9050], radius: 140, levels: *old}
+  - {name: Thạch Bàn, at: [21.0170, 105.9100], radius: 160, levels: *old}
+  - {name: Long Biên, at: [21.0240, 105.8930], radius: 130, levels: *old}
+  - {name: Phúc Lợi, at: [21.0400, 105.9200], radius: 140, levels: *old}
+  - {name: Hội Xá, at: [21.0450, 105.9050], radius: 110, levels: *old}
+  - {name: Việt Hưng, at: [21.0550, 105.9020], radius: 130, levels: *old}
+  - {name: Giang Biên, at: [21.0610, 105.9150], radius: 130, levels: *old}
+  - {name: Đức Giang, at: [21.0650, 105.9000], radius: 140, levels: *old}
+  - {name: Thượng Thanh, at: [21.0650, 105.8870], radius: 160, levels: *old}
+  - {name: Gia Thụy, at: [21.0470, 105.8810], radius: 140, levels: *old}
+  - {name: Bồ Đề, at: [21.0375, 105.8740], radius: 140, levels: *old}
+  - {name: Ngọc Thụy, at: [21.0560, 105.8655], radius: 170, levels: *old}
+  - {name: Tứ Liên, at: [21.0640, 105.8400], radius: 150, levels: *old}
+  - {name: Nhật Tân, at: [21.0790, 105.8195], radius: 140, levels: *old}
+  - {name: Phú Thượng, at: [21.0870, 105.8130], radius: 170, levels: *old}
+  - {name: Quảng Bá, at: [21.0661, 105.8230], radius: 120, levels: *old}
+  - {name: Nghi Tàm, at: [21.0585, 105.8324], radius: 120, levels: *old}
+  - {name: Yên Phụ, at: [21.0530, 105.8362], radius: 110, levels: *old}
+  - {name: Xuân La, at: [21.0640, 105.8130], radius: 120, levels: *old}
+  - {name: Xuân Tảo, at: [21.0650, 105.8030], radius: 120, levels: *old}
+  - {name: Quan La, at: [21.0696, 105.8050], radius: 90, levels: *old}
+  - {name: Cáo Đỉnh, at: [21.0699, 105.7909], radius: 110, levels: *old}
+  - {name: Xuân Đỉnh, at: [21.0715, 105.7860], radius: 170, levels: *old}
+  - {name: Cổ Nhuế, at: [21.0615, 105.7811], radius: 220, levels: *old}
+  - {name: Đông Ngạc, at: [21.0870, 105.7830], radius: 200, levels: *ancient}
+  - {name: Thụy Phương, at: [21.0850, 105.7740], radius: 140, levels: *old}
+  - {name: Liên Mạc, at: [21.0880, 105.7600], radius: 150, levels: *old}
+  - {name: Thượng Cát, at: [21.0950, 105.7400], radius: 160, levels: *old}
+  - {name: Phú Diễn, at: [21.0480, 105.7600], radius: 150, levels: *old}
+  - {name: Xuân Phương, at: [21.0390, 105.7480], radius: 150, levels: *old}
+  - {name: Mai Dịch, at: [21.0400, 105.7780], radius: 150, levels: *old}
+  - {name: Mỹ Đình, at: [21.0300, 105.7700], radius: 160, levels: *old}
+  - {name: Phú Đô, at: [21.0130, 105.7700], radius: 140, levels: *old}
+  - {name: Tây Mỗ, at: [21.0050, 105.7450], radius: 170, levels: *old}
+  - {name: Đại Mỗ, at: [20.9870, 105.7600], radius: 170, levels: *old}
+  - {name: Trung Văn, at: [20.9940, 105.7830], radius: 150, levels: *old}
+  - {name: Phùng Khoang, at: [20.9905, 105.7925], radius: 130, levels: *old}
+  - {name: Mễ Trì Thượng, at: [21.0068, 105.7797], radius: 140, levels: *old}
+  - {name: Mễ Trì Hạ, at: [21.0117, 105.7803], radius: 130, levels: *old}
+  - {name: Trung Kính, at: [21.0116, 105.7974], radius: 130, levels: *old}
+  - {name: Hạ Yên Quyết, at: [21.0238, 105.7950], radius: 130, levels: *old}
+  - {name: Yên Hòa, at: [21.0300, 105.7980], radius: 140, levels: *old}
+  - {name: Dịch Vọng, at: [21.0340, 105.7900], radius: 170, levels: *old}
+  - {name: Nghĩa Đô, at: [21.0460, 105.8035], radius: 160, levels: *old}
+  - {name: Bái Ân, at: [21.0524, 105.8067], radius: 100, levels: *old}
+  - {name: Yên Thái, at: [21.0495, 105.8090], radius: 120, levels: *old}
+  - {name: Hồ Khẩu, at: [21.0475, 105.8122], radius: 100, levels: *old}
+  - {name: Đông Xã, at: [21.0552, 105.8100], radius: 110, levels: *old}
+  - {name: Thụy Khuê, at: [21.0440, 105.8220], radius: 130, levels: &town [[-299, 0.05], [600, 0.2], [1010, 0.4], [1500, 0.55], [1800, 0.62], [1900, 0.65], [1930, 0.5], [1950, 0.3], [1965, 0]]}
+  - {name: Ngọc Hà, at: [21.0365, 105.8285], radius: 140, levels: *town}
+  - {name: Đại Yên, at: [21.0370, 105.8215], radius: 120, levels: *town}
+  - {name: Vạn Phúc, at: [21.0333, 105.8237], radius: 110, levels: *town}
+  - {name: Liễu Giai, at: [21.0372, 105.8177], radius: 130, levels: *town}
+  - {name: Vĩnh Phúc, at: [21.0420, 105.8140], radius: 130, levels: *town}
+  - {name: Kim Mã, at: [21.0330, 105.8150], radius: 110, levels: *town}
+  - {name: Cống Vị, at: [21.0358, 105.8084], radius: 140, levels: *old}
+  - {name: Thủ Lệ, at: [21.0335, 105.8040], radius: 140, levels: *old}
+  - {name: Ngọc Khánh, at: [21.0262, 105.8110], radius: 110, levels: *town}
+  - {name: Giảng Võ, at: [21.0255, 105.8170], radius: 100, levels: *town}
+  - {name: Láng Thượng, at: [21.0231, 105.8017], radius: 170, levels: *old}
+  - {name: Láng Trung, at: [21.0162, 105.8058], radius: 130, levels: *old}
+  - {name: Láng Hạ, at: [21.0119, 105.8119], radius: 140, levels: *town}
+  - {name: Thịnh Hào, at: [21.0212, 105.8275], radius: 120, levels: *town}
+  - {name: Hào Nam, at: [21.0265, 105.8250], radius: 100, levels: *town}
+  - {name: Văn Chương, at: [21.0230, 105.8385], radius: 110, levels: *town}
+  - {name: Thổ Quan, at: [21.0185, 105.8345], radius: 110, levels: *town}
+  - {name: Kim Liên, at: [21.0075, 105.8365], radius: 140, levels: *town}
+  - {name: Trung Tự, at: [21.0110, 105.8305], radius: 100, levels: *town}
+  - {name: Khương Thượng, at: [21.0045, 105.8265], radius: 120, levels: *town}
+  - {name: Thái Hà, at: [21.0115, 105.8225], radius: 110, levels: *town}
+  - {name: Thịnh Quang, at: [21.0075, 105.8185], radius: 120, levels: *old}
+  - {name: Hoàng Cầu, at: [21.0148, 105.8175], radius: 90, levels: *town}
+  - {name: Nhân Chính, at: [21.0030, 105.8040], radius: 140, levels: *old}
+  - {name: Nhân Mục, at: [20.9990, 105.8085], radius: 150, levels: *old}
+  - {name: Thượng Đình, at: [20.9985, 105.8150], radius: 110, levels: *old}
+  - {name: Hạ Đình, at: [20.9905, 105.8100], radius: 130, levels: *old}
+  - {name: Khương Đình, at: [20.9930, 105.8165], radius: 140, levels: *old}
+  - {name: Kim Giang, at: [20.9860, 105.8200], radius: 130, levels: *old}
+  - {name: Phương Liệt, at: [20.9985, 105.8380], radius: 150, levels: *old}
+  - {name: Bạch Mai, at: [21.0010, 105.8500], radius: 150, levels: *town}
+  - {name: Quỳnh Lôi, at: [21.0045, 105.8560], radius: 120, levels: *town}
+  - {name: Mai Động, at: [20.9950, 105.8615], radius: 170, levels: *old}
+  - {name: Tương Mai, at: [20.9900, 105.8470], radius: 130, levels: *old}
+  - {name: Hoàng Mai, at: [20.9855, 105.8535], radius: 150, levels: *old}
+  - {name: Giáp Bát, at: [20.9850, 105.8410], radius: 130, levels: *old}
+  - {name: Định Công, at: [20.9850, 105.8320], radius: 170, levels: *old}
+  - {name: Đại Từ, at: [20.9750, 105.8370], radius: 140, levels: *old}
+  - {name: Thịnh Liệt, at: [20.9740, 105.8460], radius: 170, levels: *old}
+  - {name: Yên Duyên, at: [20.9740, 105.8650], radius: 140, levels: *old}
+  - {name: Yên Sở, at: [20.9660, 105.8720], radius: 170, levels: *old}
+  - {name: Lĩnh Nam, at: [20.9800, 105.8830], radius: 160, levels: *old}
+  - {name: Thanh Trì, at: [20.9930, 105.8790], radius: 150, levels: *old}
+  - {name: Vĩnh Tuy, at: [20.9990, 105.8770], radius: 130, levels: *old}
+  - {name: Thanh Lương, at: [21.0080, 105.8720], radius: 100, levels: *old}
+  - {name: Pháp Vân, at: [20.9580, 105.8470], radius: 150, levels: *old}
+  - {name: Hoàng Liệt, at: [20.9600, 105.8300], radius: 150, levels: *old}
+  - {name: Đại Kim, at: [20.9720, 105.8170], radius: 150, levels: *old}
+  - {name: Thanh Liệt, at: [20.9690, 105.8100], radius: 150, levels: *old}
+  - {name: Tả Thanh Oai, at: [20.9347, 105.8064], radius: 170, levels: *old}
+  - {name: Hữu Hòa, at: [20.9468, 105.8044], radius: 150, levels: *old}
+  - {name: Vĩnh Quỳnh, at: [20.9361, 105.8309], radius: 170, levels: *old}
+  - {name: Văn Điển, at: [20.9486, 105.8489], radius: 150, levels: *old}
+  - {name: Tứ Hiệp, at: [20.9420, 105.8540], radius: 140, levels: *old}
+  - {name: Ngọc Hồi, at: [20.9234, 105.8427], radius: 160, levels: *old}
+  - {name: Ngũ Hiệp, at: [20.9275, 105.8560], radius: 150, levels: *old}
+  - {name: Yên Mỹ, at: [20.9472, 105.8702], radius: 150, levels: *old}
+  - {name: Duyên Hà, at: [20.9248, 105.8786], radius: 150, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1890
+    areas:
+      - [[21.0425, 105.8340], [21.0425, 105.8540], [21.0300, 105.8580], [21.0220, 105.8615], [21.0185, 105.8625], [21.0185, 105.8500], [21.0230, 105.8430], [21.0290, 105.8380], [21.0300, 105.8330]]
+  - year: 1925
+    areas:
+      - [[21.0470, 105.8300], [21.0470, 105.8480], [21.0400, 105.8545], [21.0180, 105.8625], [21.0110, 105.8620], [21.0110, 105.8450], [21.0180, 105.8360], [21.0260, 105.8260], [21.0400, 105.8270]]
+  - year: 1945
+    areas:
+      - [[21.0500, 105.8250], [21.0500, 105.8480], [21.0400, 105.8550], [21.0100, 105.8650], [21.0020, 105.8620], [21.0020, 105.8440], [21.0120, 105.8300], [21.0200, 105.8150], [21.0350, 105.8100], [21.0450, 105.8150]]
+      - [[21.0500, 105.8700], [21.0500, 105.8860], [21.0400, 105.8860], [21.0400, 105.8700]]
+  - year: 1965
+    areas:
+      - [[21.0550, 105.8150], [21.0550, 105.8480], [21.0400, 105.8560], [21.0050, 105.8700], [20.9950, 105.8650], [20.9950, 105.8350], [21.0050, 105.8150], [21.0250, 105.8050], [21.0450, 105.8050]]
+      - [[21.0550, 105.8680], [21.0550, 105.8920], [21.0350, 105.8920], [21.0350, 105.8680]]
+  - year: 1985
+    areas:
+      - [[21.0650, 105.7950], [21.0650, 105.8350], [21.0560, 105.8480], [21.0400, 105.8570], [21.0000, 105.8800], [20.9850, 105.8750], [20.9850, 105.8100], [21.0000, 105.7900], [21.0300, 105.7850], [21.0500, 105.7850]]
+      - [[21.0650, 105.8650], [21.0650, 105.9050], [21.0250, 105.9050], [21.0250, 105.8700], [21.0400, 105.8650]]
+
+# The quarters that the French laid out, with villas in gardens and the offices of the colony: south of the lake, and
+# around the citadel after they pulled it down. Today's buildings there that are older than 1955 take their looks.
+french:
+  - {name: South of the lake, area: [[21.0265, 105.8430], [21.0282, 105.8505], [21.0255, 105.8580], [21.0240, 105.8622], [21.0140, 105.8628], [21.0120, 105.8540], [21.0130, 105.8440], [21.0200, 105.8420]]}
+  - {name: Ba Đình, area: [[21.0430, 105.8330], [21.0420, 105.8460], [21.0300, 105.8440], [21.0290, 105.8360], [21.0360, 105.8300]]}
+
+# Bombing that took houses of today's quarters: none there is older than it.
+bombed:
+  - {name: Khâm Thiên, year: 1972, area: [[21.0198, 105.8412], [21.0203, 105.8318], [21.0184, 105.8318], [21.0180, 105.8412]]}
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Ba Đình Square, from: 1945, to: now, area: [[21.0384, 105.8349], [21.0386, 105.8370], [21.0355, 105.8375], [21.0353, 105.8352]]}
+  - {name: Court of Kính Thiên, from: 1010, to: 1886, area: [[21.0352, 105.8395], [21.0352, 105.8410], [21.0333, 105.8410], [21.0333, 105.8395]]}
+  - {name: Square of the Opera, from: 1911, to: now, area: [[21.0246, 105.8566], [21.0246, 105.8582], [21.0236, 105.8582], [21.0236, 105.8566]]}
+
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Botanical Garden, spread: 90, from: 1890, to: now, area: [[21.0420, 105.8290], [21.0430, 105.8335], [21.0395, 105.8345], [21.0385, 105.8300]]}
+  - {name: Garden of the Presidential Palace, spread: 110, from: 1906, to: now, area: [[21.0412, 105.8333], [21.0412, 105.8365], [21.0388, 105.8368], [21.0385, 105.8338]]}
+  - {name: Shore of Hoàn Kiếm Lake, spread: 60, from: 1890, to: now, area: [[21.0322, 105.8520], [21.0322, 105.8540], [21.0300, 105.8545], [21.0300, 105.8520]]}
+  - {name: Temple of Literature, spread: 80, from: 1076, to: now, area: [[21.0302, 105.8352], [21.0302, 105.8370], [21.0262, 105.8367], [21.0262, 105.8350]]}
+  - {name: Thống Nhất Park, spread: 120, from: 1962, to: now, area: [[21.0150, 105.8410], [21.0150, 105.8465], [21.0085, 105.8465], [21.0085, 105.8410]]}
+  - {name: Đống Đa mound, spread: 70, from: 1989, to: now, area: [[21.0130, 105.8235], [21.0130, 105.8255], [21.0112, 105.8255], [21.0112, 105.8235]]}
+
+# Old roads, which houses keep off. Today's streets take over from the year they end.
+streets:
+  # The road south to the Ngọc Hồi gate and on to the south of the country, along today's Lê Duẩn and Giải Phóng.
+  - {name: Road south, from: 1010, to: 1925, width: 7, surface: earth,
+     points: [[21.0230, 105.8420], [21.0130, 105.8415], [21.0040, 105.8412], [20.9915, 105.8410], [20.9724, 105.8408], [20.9590, 105.8418], [20.9400, 105.8430], [20.9234, 105.8427]]}
+  # The road west to Sơn Tây, through the gate of Cầu Giấy, along today's Kim Mã.
+  - {name: Road west, from: 1010, to: 1925, width: 6, surface: earth,
+     points: [[21.0330, 105.8350], [21.0324, 105.8293], [21.0304, 105.8162], [21.0285, 105.8055], [21.0310, 105.7900], [21.0330, 105.7700]]}
+
+# Names on the map.
+quarters:
+  - {name: Cổ Loa, at: [21.1190, 105.8700], kind: quarter, from: -299, to: now}
+  - {name: Tống Bình, at: [21.0380, 105.8470], kind: quarter, from: 454, to: 767}
+  - {name: Đại La, at: [21.0360, 105.8400], kind: quarter, from: 767, to: 1010}
+  - {name: Thăng Long, at: [21.0360, 105.8400], kind: quarter, from: 1010, to: 1397}
+  - {name: Đông Đô, at: [21.0360, 105.8400], kind: quarter, from: 1397, to: 1408}
+  - {name: Đông Quan, at: [21.0360, 105.8400], kind: quarter, from: 1408, to: 1428}
+  - {name: Đông Kinh, at: [21.0360, 105.8400], kind: quarter, from: 1428, to: 1802}
+  - {name: Old quarter, at: [21.0360, 105.8505], kind: quarter, from: 1010, to: now}
+  - {name: French quarter, at: [21.0220, 105.8520], kind: quarter, from: 1890, to: now}
+  - {name: Ba Đình, at: [21.0360, 105.8330], kind: quarter, from: 1945, to: now}
+  - {name: Gia Lâm, at: [21.0470, 105.8790], kind: quarter, from: 1900, to: now}
+  - {name: Long Biên, at: [21.0400, 105.8900], kind: quarter, from: 2003, to: now}
+  - {name: Cầu Giấy, at: [21.0320, 105.7950], kind: quarter, from: 1960, to: now}
+  - {name: Mỹ Đình, at: [21.0230, 105.7700], kind: quarter, from: 1995, to: now}
+  - {name: Thanh Xuân, at: [20.9950, 105.8100], kind: quarter, from: 1965, to: now}
+  - {name: Hoàng Mai, at: [20.9800, 105.8500], kind: quarter, from: 1960, to: now}
+  - {name: Đông Anh, at: [21.1380, 105.8450], kind: quarter, from: 1900, to: now}
+  - {name: Bát Tràng, at: [20.9796, 105.9146], kind: quarter, from: 1350, to: now}
+  - {name: Long Biên Bridge, at: [21.0440, 105.8600], kind: quarter, from: 1902, to: now}
+  - {name: Red River, at: [21.0500, 105.8600], kind: water, from: -299, to: now}
+  - {name: Đuống River, at: [21.0800, 105.9000], kind: water, from: -299, to: now}
+  - {name: West Lake, at: [21.0560, 105.8200], kind: water, from: -299, to: now}
+  - {name: Trúc Bạch Lake, at: [21.0460, 105.8390], kind: water, from: 1620, to: now}
+  - {name: Hoàn Kiếm Lake, at: [21.0290, 105.8524], kind: water, from: 1428, to: now}
+  - {name: Tô Lịch, at: [21.0150, 105.8010], kind: water, from: -299, to: now}

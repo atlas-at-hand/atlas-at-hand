@@ -33,6 +33,8 @@ export interface Ground {
   dry?: number;
   /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
   slopes?: number;
+  /** 1 where the fields are wet rice in small beds between banks of earth, as in the Red River's delta. */
+  paddies?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
   /** Where marsh lies: below which height in metres, up to which one it thins out, and between which distances from the middle it ends. */
@@ -470,5 +472,33 @@ export const GROUNDS: Record<CityId, Ground> = {
     banks: 0,
     canals: 1,
     roofs: [[0.66, 0.58, 0.47], [0.62, 0.6, 0.55]],
+  },
+  hanoi: {
+    ages: (year) => {
+      const modern = smooth(1960, 2005, year);
+      return {
+        // Wet rice on nearly all the land of the delta that the villages did not take, two crops a year.
+        tilled: between([[-300, 0.75], [1000, 0.85], [1900, 0.9]], year),
+        wild: between([[-300, 0.2], [1000, 0.08]], year),
+        modern,
+        // Reeds and pools in the low ground between the villages, drained and built on as the city grew.
+        marsh: between([[-300, 0.8], [1010, 0.6], [1900, 0.45], [1960, 0.3], [2000, 0]], year),
+        // The French paved the streets of the old quarter and their own with stone and tar.
+        stone: smooth(1888, 1930, year) * 0.5,
+        asphalt: smooth(1920, 1970, year),
+        // The lakes in the middle had stone banks from the 1890s, and most of the others since the 1990s.
+        quays: smooth(1888, 1930, year) * 0.5 + smooth(1995, 2015, year) * 0.5,
+        fresh: smooth(1990, 2010, year),
+        // The Mongols, the Ming and the wars of the 1780s left quarters empty.
+        thin: between([[1010, 0.25], [1200, 0.1], [1258, 0.4], [1300, 0.2], [1407, 0.35], [1440, 0.15], [1600, 0.05], [1786, 0.3], [1820, 0.2], [1890, 0.1], [1930, 0]], year),
+        // Gardens, ponds and bamboo behind the houses, until the city was built up after 1960.
+        yards: between([[1000, 0.8], [1900, 0.6], [1960, 0.25], [1990, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    paddies: 1,
+    // Thatch and brown tiles, then concrete and red and grey roofs.
+    roofs: [[0.50, 0.42, 0.34], [0.60, 0.57, 0.54]],
   },
 };

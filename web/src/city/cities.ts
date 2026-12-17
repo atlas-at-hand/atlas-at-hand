@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'hanoi';
 
 export interface City {
   id: CityId;
@@ -101,6 +101,11 @@ export const CITIES: readonly City[] = [
     // From the south-east down the valley, with the Plaza de Armas and Coricancha in front and Sacsayhuamán on the hill behind.
     id: 'cusco', lat: -13.5167, lon: -71.9787, reach: 13_000,
     home: { lat: -13.5265, lon: -71.9695, height: 3_000, tilt: 60, heading: -40 },
+  },
+  {
+    // From over the Red River in the south-east, with Hoàn Kiếm Lake and the old quarter in front, the citadel behind them and West Lake beyond.
+    id: 'hanoi', lat: 21.035, lon: 105.847, reach: 13_000,
+    home: { lat: 21.017, lon: 105.866, height: 4_200, tilt: 58, heading: -40 },
   },
 ];
 

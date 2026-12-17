@@ -261,7 +261,7 @@ export type Shape =
   /** A tower of steel bars in rings, `sections` of them. */
   | { kind: 'hyperboloid'; diameter: number; height: number; sections: number }
   /** A tomb of steps. */
-  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
+  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' | 'grey' }
   /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
   | { kind: 'telecom'; diameter: number; height: number; pod: number }
   // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.

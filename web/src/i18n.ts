@@ -197,6 +197,7 @@ const en = {
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
+  'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',
   'cityEnterText.cusco': 'See the Inca capital rise in its valley and become a Spanish and Peruvian city, up close.',
   cityUpClose: 'the whole city, up close',
