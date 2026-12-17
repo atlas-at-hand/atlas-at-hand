@@ -50,7 +50,8 @@ In `tools/`; each file begins with how to call it. The picture scripts need the 
 
 Only when the user asks for it. One agent builds one city, in its own worktree from `worktree.sh` with its own port. Give each this skill, its city, port, worktree and ideas, and what the user has approved. One agent looks at the pictures and merges.
 
-- With 8 GB of memory three at a time is the most. Every derivation, full test run and picture script goes through `heavy.py`, in the background, because waiting counts towards a command's time limit.
+- With 8 GB of memory three at a time is the most, and every derivation, full test run and picture script goes through `heavy.py`, in the background, because waiting counts towards a command's time limit. With hundreds of GB, run them side by side and keep `heavy.py` for `atlas derive <city>`, which rewrites the shared catalogue.
+- Shared sources such as `copernicus-dem-glo-30` and the GHSL tiles list each city's tiles. Add and fetch the tiles of all cities once, before the agents start.
 - Leave Playwright to CI: its server has one port that all would share.
 - Cities collide in the lists of step 5 and in the documents. Merge them one by one, and keep both sides.
 - Stop each web server by the pid that `lsof -iTCP:<port>` shows, and remove the worktree once the city is merged.

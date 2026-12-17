@@ -7,7 +7,8 @@ export const DATA = process.env.ATLAS_DATA_DIR ?? `${repo}data`;
 const { chromium, devices } = createRequire(`${repo}web/`)('@playwright/test');
 export { devices };
 
-const graphics = process.platform === 'darwin' ? ['--use-angle=metal'] : [];
+// Without a flag, Chromium on Linux draws with SwiftShader on the processor, which is slow and says nothing about speed.
+const graphics = { darwin: ['--use-angle=metal'], linux: ['--use-angle=gl-egl'] }[process.platform] ?? [];
 export const launch = () => chromium.launch({ channel: 'chromium', args: [...graphics, '--ignore-gpu-blocklist'] });
 
 /** Opens the map of the app on PORT (5173 if not set) and waits until it has drawn everything. */
