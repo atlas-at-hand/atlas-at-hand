@@ -564,6 +564,22 @@ def test_the_earthquake_of_1755_ends_the_houses_of_the_baixa():
         assert before and not any(h.start < lisbon_modern.QUAKE < h.end for h in before)
 
 
+def test_land_won_from_the_tagus_since_the_1860s_ends_in_upright_quays():
+    from atlas.derivations.lisbon import quays
+
+    def corners(x0, x1):
+        return [[38.712 + y / 111_190, -9.14 + x / 86_700] for x, y in ((x0, -1200), (x1, -1200), (x1, -800), (x0, -800))]
+
+    with place.visit(place.LISBON):
+        water = shapely.box(-2000, -3000, 2000, -1000)
+        walls, paved = quays.quays({"fills": [{"year": 1900, "area": corners(-500, 500)}, {"year": 1700, "area": corners(1000, 1500)}]}, water, flat(4.0))
+        assert len(walls) == 1 and walls[0]["from"] == 1902 and len(paved) == 1
+        points = np.array(walls[0]["points"])
+        assert np.all(np.abs(points[:, 1] + 1000) < 1) and np.ptp(points[:, 0]) > 900
+        assert np.all(points[:, 2] < 0) and np.all(points[:, 3] == 4.0), "from below the water up to the ground behind"
+        assert paved[0][0].area > 900 * 15 and not paved[0][0].intersects(water.buffer(-1))
+
+
 def test_houses_on_land_won_from_the_tagus_come_after_it():
     with place.visit(place.LISBON):
         sea = shapely.box(-2000, -3000, 2000, -1000)

@@ -39,6 +39,8 @@ export interface Ground {
   wetland?: readonly [below: number, until: number, from: number, to: number];
   /** How much sand lies at the banks of the water, 1 if not given: none along canals with banks of earth and grass. */
   banks?: number;
+  /** How far from the middle `quays` take the sand from the banks, in metres: 4,500 if not given. */
+  quaysWithin?: number;
   /** 1 where narrow water takes the dark colour of deep water and mirrors less of the sky, so that canals read as water. */
   canals?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
@@ -519,8 +521,8 @@ export const GROUNDS: Record<CityId, Ground> = {
         quays: smooth(1850, 1910, year),
         fresh: smooth(1850, 1960, year),
         thin: between([[300, 0], [450, 0.4], [700, 0.6], [900, 0.4], [1100, 0.1], [1200, 0]], year),
-        // Gardens behind the houses, the quintais, until the town filled them after 1900.
-        yards: between([[900, 0.5], [1700, 0.6], [1900, 0.4], [1960, 0]], year),
+        // Gardens, orchards and olives behind the houses, the quintais, until the town filled them after 1900.
+        yards: between([[900, 0.6], [1150, 0.85], [1755, 0.85], [1900, 0.55], [1960, 0]], year),
       };
     },
     // The Baixa keeps its stone pavement.
@@ -528,5 +530,9 @@ export const GROUNDS: Record<CityId, Ground> = {
     green: 0.6,
     roofs: TILED,
     wetland: [3, 5, 5_000, 13_000],
+    // Few yards in the crowded Baixa, Alfama and Mouraria, more from Graça, the Bairro Alto and the slopes to the west on.
+    yardsAround: [150, 150, 400, 1000],
+    // Quays from Pedrouços to the Expo and along the Almada shore, with no sand at their foot.
+    quaysWithin: 8_000,
   },
 };

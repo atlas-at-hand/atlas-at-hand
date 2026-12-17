@@ -20,7 +20,7 @@ from atlas.derivations import city
 from atlas.derivations.city import ground, landmarks, place, quarters, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.athens import gaps
-from atlas.derivations.lisbon import churches, fabric, modern, trees
+from atlas.derivations.lisbon import bridges, churches, fabric, modern, quays, trees
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_portugal
 from atlas.sources import SourceRecord, get_source
 
@@ -80,6 +80,9 @@ def _lisbon(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, water)
     walls = shapely.union_all([shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3) for w in lines if w["kind"] == "wall"])
+    # Upright quays where land won from the river meets the water, and the viaducts of the Vasco da Gama Bridge.
+    quay_walls, quay_land = quays.quays(geography, water, heights)
+    lines += [*quay_walls, *bridges.viaducts(features)]
 
     castle = place.area(geography["castle"])
     rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e}, castle)
@@ -103,8 +106,8 @@ def _lisbon(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     made = fabric.dry(landmarks.cleared([*early, *baixa, *lost, *around, *countryside], [*taken, *squares]), shore)
     before = landmarks.replaced(made, standing)
     houses = [*standing, *before]
-    quays = [(place.area(f["area"]).difference(water), place.year(f["year"]), place.NOW) for f in geography["fills"] if f.get("paved")]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *quays], later=LATER)
+    port = [(place.area(f["area"]).difference(water), place.year(f["year"]), place.NOW) for f in geography["fills"] if f.get("paved")]
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *port, *quay_land], later=LATER)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing if b.end == place.NOW])
     starts = np.array([b.start for b in standing if b.end == place.NOW])

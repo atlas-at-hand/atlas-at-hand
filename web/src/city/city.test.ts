@@ -416,6 +416,11 @@ describe('shapes', () => {
       expect(top, shape.kind).toBeGreaterThan(low);
       expect(top, shape.kind).toBeLessThan(high);
     }
+    // A cable-stayed bridge has no main cables sagging between its towers, so nothing hangs low over the middle of its span.
+    const bridge = { kind: 'hanging', length: 420, side: 203, width: 31, deck: 50, height: 150 } as const;
+    const middle = (shape: Parameters<typeof corners>[0]) => corners(shape).filter(([, y, z]) => Math.abs(y!) < 20 && z! - 30 > 52).length;
+    expect(middle(bridge)).toBeGreaterThan(0);
+    expect(middle({ ...bridge, stayed: true })).toBe(0);
   });
 
   it('refuses a tile of another version', () => {
