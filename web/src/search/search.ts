@@ -48,6 +48,11 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Tomb of Ghiyasuddin Tughlaq': 'Tughlaqabad Tughlakabad', 'Ashoka pillar of Firoz Shah Kotla': 'Feroz Shah Kotla Firozabad', 'Lotus Temple': 'Bahai House of Worship',
   'Laxminarayan Temple': 'Birla Mandir', 'Swaminarayan Akshardham': 'Akshardham', 'Samvidhan Sadan': 'Old Parliament House Sansad Bhavan',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
+  Beijing: 'City of Beijing Peking Beiping Peiping Khanbaliq Dadu Zhongdu Yanjing Ji Forbidden City', 'Hall of Supreme Harmony': 'Taihedian Forbidden City',
+  'Gate of Heavenly Peace': 'Tiananmen', 'Meridian Gate': 'Wumen', 'Hall of Prayer for Good Harvests': 'Qiniandian Temple of Heaven Tiantan', 'Circular Mound Altar': 'Huanqiu',
+  'Yonghe Temple': 'Lama Temple Yonghegong', Zhengyangmen: 'Qianmen', 'Tower of Buddhist Incense': 'Summer Palace Foxiangge Yiheyuan', 'White Dagoba of Beihai': 'Beihai Park',
+  'National Stadium': 'Bird\'s Nest', 'National Aquatics Center': 'Water Cube', 'National Centre for the Performing Arts': 'NCPA Egg Opera House', 'CITIC Tower': 'China Zun',
+  'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

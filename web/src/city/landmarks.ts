@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
@@ -19,9 +20,12 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
-/** The red sandstone of the Mughals' walls in Delhi, and the grey quartzite of the sultans'. */
-const RED_SANDSTONE: Surface = { material: MATERIAL.blocks, colour: [176, 98, 72] };
-const QUARTZITE: Surface = { material: MATERIAL.blocks, colour: [160, 150, 134] };
+/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
+ * and the red sandstone of the Mughals' walls in Delhi and the grey quartzite of the sultans'. */
+const WALLS: Record<string, Surface> = {
+  earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
+  sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
+};
 const roofed = (look: Look) => look !== 'ruin';
 
 /** Add everything a landmark was, each phase with its years. */
@@ -111,6 +115,16 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'dian': return dian(out, shape, look);
+    case 'gatehouse': return gatehouse(out, shape, look);
+    case 'pagoda': return pagoda(out, shape, look);
+    case 'dagoba': return dagoba(out, shape);
+    case 'roundhall': return roundhall(out, shape);
+    case 'stele': return stele(out, shape);
+    case 'loop': return loop(out, shape);
+    case 'egg': return egg(out, shape);
+    case 'nest': return nest(out, shape);
+    case 'tvtower': return tvtower(out, shape);
     case 'muqarnas': return muqarnas(out, shape);
     case 'shaheed': return shaheed(out, shape);
     case 'swords': return swords(out, shape);
@@ -777,9 +791,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
-  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood
-    : line.surface === 'sandstone' ? RED_SANDSTONE : line.surface === 'quartzite' ? QUARTZITE : S.travertine;
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {

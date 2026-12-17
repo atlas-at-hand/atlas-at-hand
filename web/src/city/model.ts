@@ -162,6 +162,28 @@ export type Shape =
   | { kind: 'shield'; width: number; depth: number; height: number }
   /** A tower with a round house of `floors` floors at the share `at` of its height. */
   | { kind: 'pod'; diameter: number; height: number; at: number; floors?: number }
+  /** Beijing (beijing.ts). `height` is the top above the ground, terraces included. `terrace` is the height of the terraces, how many there are, and how far each stands out. */
+  | {
+      kind: 'dian'; width: number; depth: number; height: number; roof?: 'hip' | 'gable' | 'pyramid'; eaves?: 1 | 2; storeys?: number;
+      tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black'; terrace?: [height: number, tiers: number, margin?: number]; walls?: 'red' | 'grey' | 'earth';
+    }
+  /** A gate on a wall: its platform `base` high, a hall, an archers' tower or a corner tower on it, and the archers' tower in front with the yard between. */
+  | {
+      kind: 'gatehouse'; width: number; depth: number; height: number; base: number; style?: 'hall' | 'arrows' | 'corner' | 'open';
+      tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black'; walls?: 'red' | 'grey' | 'earth'; upper?: 'red' | 'grey'; arches?: number; eaves?: 1 | 2;
+      hall?: [width: number, depth: number]; arrows?: [ahead: number, width: number, depth: number, height: number]; barbican?: number; wings?: [ahead: number, width: number]; precinct?: [number, number];
+    }
+  | { kind: 'pagoda'; diameter: number; height: number; eaves: number; sides?: number; style?: 'dense' | 'storeys'; surface?: 'grey' | 'white' | 'brick'; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black' }
+  | { kind: 'dagoba'; base: number; diameter: number; height: number }
+  | {
+      kind: 'roundhall'; diameter: number; height: number; roofs: number; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | ('yellow' | 'green' | 'grey' | 'blue')[];
+      terrace?: [diameter: number, height: number, tiers: number]; ring?: [diameter: number, height: number];
+    }
+  | { kind: 'stele'; width: number; depth: number; height: number; terrace?: [width: number, height: number] }
+  | { kind: 'loop'; width: number; depth: number; height: number }
+  | { kind: 'egg'; width: number; depth: number; height: number }
+  | { kind: 'tvtower'; diameter: number; height: number; pod: [low: number, high: number, diameter: number] }
+  | { kind: 'nest'; length: number; width: number; height: number; field: [number, number] }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
   /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
@@ -233,7 +255,7 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'sandstone' | 'quartzite';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'sandstone' | 'quartzite';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */

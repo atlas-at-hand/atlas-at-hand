@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'delhi';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'delhi';
 
 export interface City {
   id: CityId;
@@ -46,6 +46,11 @@ export const CITIES: readonly City[] = [
     // Down the Tigris from the north, with the old city on the left bank and al-Karkh on the right.
     id: 'baghdad', lat: 33.34, lon: 44.39, reach: 13_000,
     home: { lat: 33.352, lon: 44.384, height: 4_200, tilt: 59, heading: 160 },
+  },
+  {
+    // From the south along the old axis, with Tiananmen and the Forbidden City in front and the lakes beside them.
+    id: 'beijing', lat: 39.912, lon: 116.38, reach: 13_500,
+    home: { lat: 39.914, lon: 116.3915, height: 4_400, tilt: 58, heading: 0 },
   },
   {
     // From over Purana Qila, up the river to Shahjahanabad, with New Delhi on the left.
