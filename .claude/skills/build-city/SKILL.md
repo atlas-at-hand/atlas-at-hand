@@ -5,8 +5,7 @@ description: How to build a historic city in 3D, from sources to merged pull req
 
 # Build a city
 
-Mats chose about ten historic capitals "in depth", each at the level of Rome and Constantinople. Paris, London, Athens, Cairo, Baghdad, Beijing, Mexico City, Delhi, Moscow, Vienna, Xi'an, Tokyo, Kyoto, Isfahan, Seoul, St Petersburg, Amsterdam, Stockholm, Bangkok and Berlin are done. The other capitals stay as names on the map. `content/` shows which cities exist; branches and open pull requests show which are under way. Still to come, with ideas to check, not facts to trust:
-
+Mats chose historic capitals "in depth", each at the level of Rome and Constantinople. `content/` shows which cities exist: 31 by 2026-12-17, when Mats asked to stop adding them. Start a new city only when Mats asks for one. The other capitals stay as names on the map.
 
 ## Steps
 
@@ -17,7 +16,7 @@ Mats chose about ten historic capitals "in depth", each at the level of Rome and
 5. **Register** it in the places `CLAUDE.md` names, with other names in `search.ts`, and test what is new.
 6. **Look**, fix, derive and look again, until every stage, 8 close-ups in different ages, straight down from 10 to 30 km in several years, a phone, dark mode, the flat map and the compare view all look right. Tests miss an absent quarter, a floating bridge, an empty view, a river cut by dams and lines from streams too narrow to read as water.
 7. **Check the facts.** Every claim in the stages and the population against the article it cites, and the dates of at least the 40 best-known landmarks. For Paris one cited article did not exist and several figures were wrong. The pull request says what was not checked.
-8. **Document:** a paragraph in `CLAUDE.md`, the credits in `NOTICE.md`, quirks of new sources in `source-import`, a section in the plan with what is known, what is estimated, speed and size. Take it off the list above.
+8. **Document:** a paragraph in `CLAUDE.md`, the credits in `NOTICE.md`, quirks of new sources in `source-import`, a section in the plan with what is known, what is estimated, speed and size.
 9. **Finish.** Merge `origin/main`, then `uv run pytest`, `npx tsc --noEmit` and `npx vitest run`. Commit, push, open and merge a pull request as far as the user has approved. CI must pass, and someone must have looked at the pictures, before a merge.
 
 ## Limits
