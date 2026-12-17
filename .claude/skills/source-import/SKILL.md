@@ -210,6 +210,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
 - The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
 
+### openstreetmap-central-russia-2026
+
+- The Central Federal District from Geofabrik, as it was on 1 January 2026, 0.85 GB. Moscow is well mapped. Of the 121,936 buildings around it, 78,243 have `building:levels`, 22,155 a `start_date` and only 1,994 a `height`.
+- The Kremlin wall is a multipolygon of 16 pieces between the towers (r17256358), and other pieces of wall are `building=wall`. Some monasteries' whole grounds are `building=monastery`. Leave both out of the houses (`derivations/moscow/modern.py`).
+- The Vodootvodny Canal is only `waterway` lines inside the river's area, with no area of its own.
+
 ### openstreetmap-shaanxi-2026
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.

@@ -180,3 +180,11 @@ and years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
 heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/delhi/` are the atlas's own.
+
+The houses, streets, rivers and trees of Moscow (`moscow/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/moscow/` are the atlas's own.

@@ -385,6 +385,15 @@ One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages
 - **Speed** on a Linux machine with a desktop graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 3.1 to 3.4 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 22 MB on disk for all dates. Deriving takes about 4 minutes.
 
+## The city of Moscow (2026-12-17)
+
+One of the same ten, from 1000 BCE to today in 30 stages: the hillfort, the wooden, white and red Kremlins, Kitai-gorod, the White City and the Earth City, the fires of 1571 and 1812, the plan of 1935 and the towers of the 1950s.
+
+- **What is known:** 119 landmarks are placed from OpenStreetMap and sized by published figures, among them the Kremlin's 20 towers, Saint Basil's, the Seven Sisters, Shukhov's tower and the television tower. 412 lesser churches have their place and size from the map. Today's streets and 85,000 house outlines are OpenStreetMap's, and two thirds of the houses have their floors there.
+- **What is estimated:** every house that is gone. Log houses, and from 1700 plastered ones, stand along today's streets from the year the town reached a place, which is drawn by hand for ten dates, and the great fires end them. Large blocks of today are crossed by made-up lanes, and sheds and gardens with trees fill the yards behind the houses. The rings of walls follow today's ring roads, and the earlier walls of the Kremlin stand 8 and 25 metres inside today's, which is a guess. The Neglinnaya, its ponds and the moat are drawn by hand. Most of today's houses have no year in the map and take one from rules and satellites.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, the most the screen shows, at a phone's size and on a large sharp screen, with 3.5 to 4 ms of work a frame. The towns of 1800 and 1900 have 8 to 9 million triangles in view, more than twice today's. It has not been measured on an M1 or a real phone.
+- **Size:** 29 MB on disk for all dates, as much as Paris.
+
 ## The city of Xi'an (2026-12-17)
 
 One of the great capitals, from the village of Banpo in 4800 BCE to today in 32 stages, through the Epang Palace of the Qin, Han Chang'an, the Sui and Tang city of Daxing and Chang'an, the small town of 904, the Ming walls of 1370, the Manchu city and the city of today.
