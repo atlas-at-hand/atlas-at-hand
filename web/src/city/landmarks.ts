@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
@@ -17,6 +18,9 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
+/** The red sandstone of the Mughals' walls in Delhi, and the grey quartzite of the sultans'. */
+const RED_SANDSTONE: Surface = { material: MATERIAL.blocks, colour: [176, 98, 72] };
+const QUARTZITE: Surface = { material: MATERIAL.blocks, colour: [160, 150, 134] };
 const roofed = (look: Look) => look !== 'ruin';
 
 /** Add everything a landmark was, each phase with its years. */
@@ -106,6 +110,12 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'minar': return minar(out, shape, look);
+    case 'mausoleum': return mausoleum(out, shape, look);
+    case 'masjid': return masjid(out, shape, look);
+    case 'pavilion': return pavilion(out, shape, look);
+    case 'darwaza': return darwaza(out, shape, look);
+    case 'petals': return petals(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -761,7 +771,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
-  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : S.travertine;
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood
+    : line.surface === 'sandstone' ? RED_SANDSTONE : line.surface === 'quartzite' ? QUARTZITE : S.travertine;
   const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;

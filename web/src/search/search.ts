@@ -40,6 +40,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   Cairo: 'City of Cairo al-Qahira Fustat Misr Babylon Giza pyramids', 'Great Pyramid of Khufu': 'Pyramid of Cheops Giza', 'Pyramid of Khafre': 'Chephren', 'Pyramid of Menkaure': 'Mykerinos Mycerinus',
   'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
   'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
+  Delhi: 'City of Delhi Dilli Dehli New Delhi Old Delhi Shahjahanabad Indraprastha', 'Qutb Minar': 'Qutub Minar Kutub', 'Lahori Gate': 'Red Fort Lal Qila Qila-i-Mubarak',
+  'Jama Masjid': 'Masjid-i-Jahan-Numa Friday Mosque', 'Humayun’s Tomb': 'Humayun ka Maqbara', 'Bara Darwaza': 'Purana Qila Old Fort Dinpanah Shergarh',
+  'Tomb of Ghiyasuddin Tughlaq': 'Tughlaqabad Tughlakabad', 'Ashoka pillar of Firoz Shah Kotla': 'Feroz Shah Kotla Firozabad', 'Lotus Temple': 'Bahai House of Worship',
+  'Laxminarayan Temple': 'Birla Mandir', 'Swaminarayan Akshardham': 'Akshardham', 'Samvidhan Sadan': 'Old Parliament House Sansad Bhavan',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 

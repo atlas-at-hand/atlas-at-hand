@@ -10,7 +10,6 @@ Mats chose about ten historic capitals "in depth", each at the level of Rome and
 - **Beijing:** Ji and Zhongdu, Khanbaliq, the Ming walls and Forbidden City, hutongs of courtyard houses, the walls torn down, the ring roads.
 - **Baghdad:** the round city of al-Mansur (its place is debated), Rusafa, 1258, the Ottoman town, the moving Tigris. Ctesiphon only if it fits.
 - **Moscow:** the wooden, white and brick Kremlins, the rings of walls, the fire of 1812, the avenues and towers of the 1930s.
-- **Delhi:** its many cities one after another: Lal Kot, Siri, Tughlaqabad, Firozabad, Purana Qila, Shahjahanabad, New Delhi.
 - **Mexico City:** Tenochtitlan on its island in the lake, with causeways and chinampas, the city of 1521 on top, the draining of the lake.
 - **Tokyo:** Edo castle and its moats, the districts of warriors and townspeople, the fires of 1657, 1923 and 1945, land won from the bay.
 

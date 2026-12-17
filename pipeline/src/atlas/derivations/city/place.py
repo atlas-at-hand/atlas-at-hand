@@ -41,6 +41,8 @@ ATHENS = City("athens", 37.9715, 23.7260)
 LONDON = City("london", 51.5085, -0.1050)
 # Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
+# Near India Gate, so that the Qutb and Tughlaqabad in the south and Shahjahanabad and the Ridge in the north lie on its ground.
+DELHI = City("delhi", 28.6100, 77.2200)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

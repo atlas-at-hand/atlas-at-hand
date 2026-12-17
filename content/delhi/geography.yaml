@@ -1,0 +1,300 @@
+# Where the Yamuna ran, where the land was built on and when, the walls of Delhi's many cities, its streets, gardens
+# and bridges. Places are latitude and longitude. Walls that stand come from OpenStreetMap. Everything else is drawn by
+# hand from general knowledge of published maps and from what stands today, and is approximate. Today's houses come
+# from Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/delhi/modern.py).
+
+# The river until each of some years, as the middle and the width in metres of its channel. North and south of the two
+# latitudes of `between`, and everywhere after the last year, it runs where it does today. That it flowed along the
+# walls of Firozabad, Purana Qila, the Red Fort and Shahjahanabad is well known. Where exactly, and how wide, is an
+# estimate.
+river:
+  between: [28.572, 28.690]
+  ages:
+    - {until: 1700, channels: [early]}
+    - {until: 1870, channels: [mughal]}
+    - {until: 1930, channels: [british]}
+    - {until: 1960, today: true}
+  channels:
+    early: [[28.690, 77.2335, 420], [28.680, 77.2342, 420], [28.672, 77.2370, 440], [28.6665, 77.2410, 460], [28.6625, 77.2452, 480], [28.6575, 77.2472, 470], [28.6520, 77.2480, 480], [28.6460, 77.2490, 500], [28.6400, 77.2496, 520], [28.6340, 77.2500, 520], [28.6260, 77.2510, 520], [28.6180, 77.2512, 520], [28.6110, 77.2508, 520], [28.6040, 77.2520, 540], [28.5960, 77.2555, 560], [28.5880, 77.2600, 600], [28.5800, 77.2650, 640], [28.5720, 77.2700, 700]]
+    mughal: [[28.690, 77.2335, 420], [28.680, 77.2345, 420], [28.672, 77.2375, 440], [28.6665, 77.2420, 470], [28.6625, 77.2465, 500], [28.6575, 77.2490, 500], [28.6520, 77.2505, 520], [28.6460, 77.2520, 520], [28.6400, 77.2530, 540], [28.6340, 77.2540, 540], [28.6260, 77.2550, 540], [28.6180, 77.2552, 540], [28.6110, 77.2548, 540], [28.6040, 77.2560, 560], [28.5960, 77.2590, 600], [28.5880, 77.2630, 640], [28.5800, 77.2670, 680], [28.5720, 77.2710, 700]]
+    british: [[28.690, 77.2335, 420], [28.680, 77.2345, 420], [28.672, 77.2380, 440], [28.6665, 77.2430, 480], [28.6625, 77.2480, 520], [28.6575, 77.2515, 540], [28.6520, 77.2535, 540], [28.6460, 77.2555, 560], [28.6400, 77.2570, 560], [28.6340, 77.2580, 560], [28.6260, 77.2585, 560], [28.6180, 77.2585, 560], [28.6110, 77.2580, 560], [28.6040, 77.2590, 580], [28.5960, 77.2620, 620], [28.5880, 77.2655, 660], [28.5800, 77.2690, 700], [28.5720, 77.2720, 700]]
+
+# Tanks and lakes that held water in their years. Most of today's lakes are OpenStreetMap's. These are the ones that
+# were larger, or are gone, and their sizes and ends are estimates.
+tanks:
+  - {name: Anang Tal, from: 1060, to: 1700, area: [[28.5290, 77.1818], [28.5290, 77.1840], [28.5272, 77.1842], [28.5270, 77.1820]]}
+  - {name: Hauz-i-Shamsi, from: 1230, to: now, area: [[28.5146, 77.1760], [28.5143, 77.1779], [28.5128, 77.1784], [28.5124, 77.1764]]}
+  - {name: Hauz-i-Alai, from: 1295, to: 1700, area: [[28.5596, 77.1868], [28.5600, 77.1925], [28.5560, 77.1932], [28.5540, 77.1922], [28.5538, 77.1876], [28.5570, 77.1862]]}
+  # The tomb of Ghiyasuddin stood in it on an island, its walls joined to the city by a causeway.
+  - {name: Lake of Tughlaqabad, from: 1324, to: 1500, area: [[28.5108, 77.2552], [28.5100, 77.2640], [28.5085, 77.2680], [28.5068, 77.2668], [28.5060, 77.2600], [28.5072, 77.2560]],
+     islands: [[[28.50943, 77.26092], [28.50913, 77.26130], [28.50893, 77.26164], [28.50935, 77.26171], [28.50957, 77.26136], [28.50968, 77.26138]]]}
+  - {name: Satpula reservoir, from: 1328, to: 1700, area: [[28.5340, 77.2205], [28.5352, 77.2240], [28.5330, 77.2258], [28.5318, 77.2238], [28.5322, 77.2210]]}
+
+# The Ridge, the last hills of the Aravallis: rock and thorny scrub that was never tilled. Drawn by hand after the
+# reserved forests of today and the hills of old maps.
+ridge:
+  - [[28.6930, 77.2060], [28.6900, 77.2150], [28.6780, 77.2180], [28.6660, 77.2120], [28.6640, 77.2060], [28.6760, 77.2040]]
+  - [[28.6470, 77.1880], [28.6440, 77.1960], [28.6300, 77.1930], [28.6140, 77.1870], [28.5980, 77.1830], [28.5880, 77.1760], [28.5900, 77.1640], [28.6050, 77.1640], [28.6230, 77.1720], [28.6380, 77.1800]]
+  - [[28.5560, 77.1500], [28.5450, 77.1700], [28.5330, 77.1760], [28.5160, 77.1720], [28.5000, 77.1820], [28.4920, 77.1700], [28.4930, 77.1500], [28.5200, 77.1450]]
+  - [[28.5000, 77.2050], [28.5050, 77.2300], [28.5020, 77.2560], [28.4930, 77.2700], [28.4880, 77.2300], [28.4890, 77.2050]]
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py).
+towns:
+  - {name: The Red Fort, style: mughal, lot: 900, levels: [[1639, 0], [1648, 0.5], [1739, 0.55], [1857, 0.55], [1858, 0.12], [1947, 0.1]],
+     area: [[28.6526, 77.2432], [28.6560, 77.2435], [28.6585, 77.2437], [28.6593, 77.2429], [28.6604, 77.2411], [28.6596, 77.2399], [28.6589, 77.2390], [28.6562, 77.2389], [28.6538, 77.2393], [28.6527, 77.2412]]}
+  - {name: Shahjahanabad, style: mughal, levels: [[1639, 0], [1648, 0.5], [1660, 0.85], [1739, 0.85], [1760, 0.7], [1803, 0.65], [1850, 0.85], [1857, 0.85], [1859, 0.72], [1900, 0.9], [1947, 0.95]],
+     area: [[28.6665, 77.2292], [28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6500, 77.2210], [28.6466, 77.2240], [28.6492, 77.2280], [28.6503, 77.2370], [28.6530, 77.2378], [28.6600, 77.2382], [28.6625, 77.2370], [28.6645, 77.2340]]}
+  # The south of Shahjahanabad stands on part of Firozabad.
+  - {name: Daryaganj and Turkman Gate, style: mughal, levels: [[1354, 0], [1370, 0.45], [1398, 0.3], [1450, 0.2], [1550, 0.15], [1640, 0.05], [1650, 0.55], [1670, 0.85], [1739, 0.85], [1760, 0.7], [1803, 0.65], [1850, 0.85], [1900, 0.92], [1947, 0.95]],
+     area: [[28.6492, 77.2280], [28.6503, 77.2370], [28.6504, 77.2440], [28.6468, 77.2453], [28.6411, 77.2455], [28.6411, 77.2405], [28.6423, 77.2327], [28.6466, 77.2240]]}
+  - {name: Firozabad, style: sultanate, levels: [[1354, 0], [1358, 0.5], [1370, 0.55], [1398, 0.35], [1450, 0.25], [1540, 0.3], [1556, 0.25], [1640, 0.1], [1700, 0.04], [1739, 0]],
+     area: [[28.6411, 77.2280], [28.6411, 77.2470], [28.6380, 77.2478], [28.6330, 77.2480], [28.6250, 77.2475], [28.6250, 77.2340], [28.6330, 77.2290]]}
+  - {name: Shergarh, style: sultanate, levels: [[1533, 0], [1545, 0.5], [1556, 0.35], [1600, 0.2], [1650, 0.05], [1700, 0]],
+     area: [[28.6250, 77.2360], [28.6250, 77.2475], [28.6140, 77.2470], [28.6130, 77.2395], [28.6190, 77.2362]]}
+  - {name: Indrapat, style: village, lot: 260, levels: [[1000 BCE, 0.08], [400 BCE, 0.2], [300 BCE, 0.4], [200, 0.5], [700, 0.35], [1100, 0.3], [1533, 0.25], [1545, 0.55], [1556, 0.35], [1650, 0.25], [1900, 0.25], [1912, 0.2], [1914, 0]],
+     area: [[28.6123, 77.2423], [28.6110, 77.2412], [28.6094, 77.2412], [28.6066, 77.2445], [28.6078, 77.2472], [28.6100, 77.2455], [28.6118, 77.2434]]}
+  - {name: Paharganj, style: mughal, levels: [[1650, 0], [1700, 0.3], [1739, 0.35], [1800, 0.3], [1857, 0.4], [1900, 0.6], [1931, 0.85]],
+     area: [[28.6466, 77.2240], [28.6500, 77.2210], [28.6497, 77.2155], [28.6440, 77.2075], [28.6380, 77.2080], [28.6372, 77.2180], [28.6430, 77.2215]]}
+  - {name: Sabzi Mandi and Kishanganj, style: mughal, levels: [[1650, 0], [1700, 0.25], [1800, 0.3], [1857, 0.35], [1870, 0.5], [1900, 0.75], [1930, 0.9]],
+     area: [[28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6500, 77.2210], [28.6497, 77.2155], [28.6560, 77.2050], [28.6650, 77.2040], [28.6685, 77.2120]]}
+  - {name: Civil Lines, style: colonial, lot: 2600, levels: [[1830, 0], [1857, 0.3], [1858, 0.18], [1880, 0.3], [1912, 0.45], [1931, 0.5]],
+     area: [[28.6700, 77.2245], [28.6705, 77.2330], [28.6800, 77.2335], [28.6880, 77.2290], [28.6895, 77.2215], [28.6780, 77.2190]]}
+  - {name: Cantonment on the Ridge, style: colonial, lot: 1800, levels: [[1828, 0], [1840, 0.35], [1857, 0.35], [1858, 0]],
+     area: [[28.6890, 77.2035], [28.6920, 77.2150], [28.6985, 77.2125], [28.6955, 77.2020]]}
+  - {name: Nizamuddin, style: mughal, lot: 300, levels: [[1300, 0], [1330, 0.3], [1560, 0.5], [1700, 0.6], [1900, 0.7], [1950, 0.9]],
+     area: [[28.5930, 77.2392], [28.5928, 77.2446], [28.5892, 77.2446], [28.5890, 77.2395]]}
+  - {name: Mehrauli, style: mughal, lot: 300, levels: [[1235, 0], [1260, 0.2], [1330, 0.3], [1400, 0.35], [1700, 0.4], [1850, 0.6], [1950, 0.8]],
+     area: [[28.5215, 77.1760], [28.5218, 77.1848], [28.5165, 77.1858], [28.5138, 77.1795], [28.5160, 77.1745]]}
+  - {name: Lal Kot, style: sultanate, levels: [[1052, 0], [1070, 0.3], [1150, 0.55], [1192, 0.6], [1200, 0.5], [1300, 0.65], [1330, 0.4], [1400, 0.25], [1500, 0.15], [1700, 0.1], [1900, 0.1]],
+     area: [[28.5315, 77.1800], [28.5310, 77.1880], [28.5285, 77.1915], [28.5235, 77.1910], [28.5220, 77.1820], [28.5245, 77.1795]]}
+  - {name: Qila Rai Pithora, style: sultanate, levels: [[1170, 0], [1190, 0.2], [1230, 0.5], [1300, 0.6], [1330, 0.35], [1400, 0.15], [1500, 0.05], [1600, 0]],
+     area: [[28.5345, 77.1790], [28.5355, 77.1930], [28.5310, 77.2010], [28.5275, 77.2055], [28.5225, 77.2070], [28.5170, 77.2000], [28.5125, 77.1900], [28.5130, 77.1770], [28.5205, 77.1740]]}
+  - {name: Siri, style: sultanate, levels: [[1303, 0], [1307, 0.4], [1320, 0.55], [1330, 0.3], [1360, 0.25], [1400, 0.12], [1500, 0.04], [1550, 0]],
+     area: [[28.5495, 77.2085], [28.5555, 77.2135], [28.5585, 77.2220], [28.5580, 77.2250], [28.5520, 77.2265], [28.5450, 77.2215], [28.5440, 77.2130]]}
+  - {name: Jahanpanah, style: sultanate, levels: [[1326, 0], [1332, 0.3], [1345, 0.35], [1360, 0.25], [1398, 0.2], [1420, 0.1], [1500, 0.04], [1550, 0]],
+     area: [[28.5355, 77.1930], [28.5495, 77.2085], [28.5440, 77.2130], [28.5450, 77.2215], [28.5330, 77.2250], [28.5275, 77.2055], [28.5310, 77.2010]]}
+  - {name: Tughlaqabad, style: sultanate, levels: [[1321, 0], [1324, 0.5], [1327, 0.55], [1330, 0.12], [1340, 0.04], [1350, 0]],
+     area: [[28.5178, 77.2578], [28.5225, 77.2615], [28.5236, 77.2630], [28.5212, 77.2695], [28.5212, 77.2723], [28.5135, 77.2724], [28.5090, 77.2716], [28.5090, 77.2662], [28.5110, 77.2640], [28.5130, 77.2600], [28.5150, 77.2552]]}
+
+# Villages, with the share of their lots built on in each year. The city swallowed most of them, and their old cores
+# are dense today. Those of Raisina were cleared in 1912 and 1913 for New Delhi.
+villages:
+  - {name: Raisina, at: [28.6140, 77.2010], radius: 170, levels: &cleared [[1200, 0], [1300, 0.3], [1500, 0.35], [1800, 0.45], [1911, 0.5], [1913, 0]]}
+  - {name: Malcha, at: [28.6040, 77.1835], radius: 160, levels: *cleared}
+  - {name: Todapur, at: [28.6230, 77.1600], radius: 170, levels: &old [[1100, 0], [1300, 0.3], [1500, 0.35], [1800, 0.45], [1900, 0.6], [1960, 0.85], [1990, 0.9]]}
+  - {name: Jaisinghpura, at: [28.6280, 77.2110], radius: 150, levels: *cleared}
+  - {name: Madhoganj, at: [28.6240, 77.2220], radius: 130, levels: *cleared}
+  - {name: Kushak, at: [28.6050, 77.2080], radius: 120, levels: *cleared}
+  - {name: Aliganj, at: [28.5850, 77.2250], radius: 130, levels: *cleared}
+  - {name: Khairpur, at: [28.5945, 77.2210], radius: 120, levels: [[1450, 0], [1550, 0.3], [1800, 0.4], [1911, 0.45], [1936, 0]]}
+  - {name: Kotla Mubarakpur, at: [28.5770, 77.2240], radius: 220, levels: [[1430, 0], [1450, 0.3], [1600, 0.35], [1800, 0.45], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Pilanji, at: [28.5790, 77.2010], radius: 150, levels: *old}
+  - {name: Mohammadpur, at: [28.5680, 77.1830], radius: 140, levels: *old}
+  - {name: Munirka, at: [28.5545, 77.1710], radius: 220, levels: *old}
+  - {name: Katwaria Sarai, at: [28.5420, 77.1860], radius: 150, levels: *old}
+  - {name: Ber Sarai, at: [28.5485, 77.1815], radius: 140, levels: *old}
+  - {name: Humayunpur, at: [28.5612, 77.1945], radius: 130, levels: *old}
+  - {name: Yusuf Sarai, at: [28.5610, 77.2070], radius: 140, levels: *old}
+  - {name: Arakpur Bagh Mochi, at: [28.5860, 77.1700], radius: 140, levels: *old}
+  - {name: Masjid Moth, at: [28.5625, 77.2185], radius: 150, levels: [[1505, 0], [1550, 0.3], [1800, 0.4], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Shahpur Jat, at: [28.5495, 77.2165], radius: 200, levels: [[1500, 0], [1600, 0.3], [1800, 0.45], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Kalu Sarai, at: [28.5415, 77.2037], radius: 130, levels: *old}
+  - {name: Begumpur, at: [28.5385, 77.2085], radius: 140, levels: [[1350, 0], [1400, 0.25], [1800, 0.4], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Sarai Shahji, at: [28.5385, 77.2135], radius: 130, levels: *old}
+  - {name: Hauz Rani, at: [28.5292, 77.2118], radius: 170, levels: *old}
+  - {name: Khirki, at: [28.5318, 77.2185], radius: 160, levels: [[1352, 0], [1400, 0.3], [1800, 0.4], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Chirag Delhi, at: [28.5385, 77.2275], radius: 220, levels: [[1360, 0], [1400, 0.3], [1729, 0.4], [1800, 0.55], [1900, 0.65], [1960, 0.9], [1990, 0.9]]}
+  - {name: Lado Sarai, at: [28.5255, 77.1925], radius: 170, levels: *old}
+  - {name: Saidulajab, at: [28.5140, 77.1955], radius: 150, levels: *old}
+  - {name: Kishangarh, at: [28.5200, 77.1665], radius: 170, levels: *old}
+  - {name: Neb Sarai, at: [28.5060, 77.2010], radius: 160, levels: *old}
+  - {name: Khanpur, at: [28.5125, 77.2320], radius: 150, levels: *old}
+  - {name: Tigri, at: [28.5115, 77.2410], radius: 140, levels: *old}
+  - {name: Tughlakabad village, at: [28.5185, 77.2650], radius: 200, levels: [[1700, 0], [1800, 0.3], [1900, 0.5], [1960, 0.85], [1990, 0.9]]}
+  - {name: Kalkaji, at: [28.5480, 77.2585], radius: 180, levels: *old}
+  - {name: Bahapur, at: [28.5560, 77.2600], radius: 130, levels: *old}
+  - {name: Zamrudpur, at: [28.5545, 77.2350], radius: 130, levels: *old}
+  - {name: Okhla, at: [28.5637, 77.2890], radius: 200, levels: *old}
+  - {name: Jasola, at: [28.5470, 77.2920], radius: 180, levels: *old}
+  - {name: Madanpur Khadar, at: [28.5350, 77.3005], radius: 180, levels: *old}
+  - {name: Kilokri, at: [28.5782, 77.2643], radius: 150, levels: *old}
+  - {name: Bhogal, at: [28.5860, 77.2470], radius: 160, levels: *old}
+  - {name: Sarai Kale Khan, at: [28.5880, 77.2560], radius: 150, levels: *old}
+  - {name: Naraina, at: [28.6220, 77.1385], radius: 220, levels: *old}
+  - {name: Basai Darapur, at: [28.6570, 77.1330], radius: 200, levels: *old}
+  - {name: Shadipur, at: [28.6520, 77.1535], radius: 160, levels: *old}
+  - {name: Chandrawal, at: [28.6950, 77.2240], radius: 160, levels: *old}
+  - {name: Wazirabad, at: [28.7140, 77.2250], radius: 180, levels: [[1360, 0], [1400, 0.3], [1800, 0.4], [1900, 0.6], [1960, 0.9], [1990, 0.9]]}
+  - {name: Shahdara, at: [28.6773, 77.2900], radius: 320, levels: [[1600, 0], [1700, 0.35], [1800, 0.5], [1900, 0.65], [1950, 0.9], [1990, 0.9]]}
+  - {name: Ghonda, at: [28.6930, 77.2700], radius: 170, levels: *old}
+  - {name: Khureji, at: [28.6460, 77.2960], radius: 160, levels: *old}
+  - {name: Mandawali, at: [28.6260, 77.2970], radius: 160, levels: *old}
+  - {name: Patparganj, at: [28.6116, 77.2906], radius: 180, levels: *old}
+  - {name: Shakarpur, at: [28.6281, 77.2794], radius: 170, levels: *old}
+  - {name: Chilla, at: [28.5847, 77.3022], radius: 170, levels: *old}
+  - {name: Gharoli, at: [28.6166, 77.3320], radius: 170, levels: *old}
+  - {name: Ghazipur, at: [28.6303, 77.3203], radius: 170, levels: *old}
+  - {name: Mahipalpur, at: [28.5445, 77.1280], radius: 220, levels: *old}
+  - {name: Rangpuri, at: [28.5400, 77.1198], radius: 160, levels: *old}
+  - {name: Nangal Dewat, at: [28.5260, 77.1390], radius: 150, levels: [[1300, 0], [1400, 0.3], [1800, 0.4], [1900, 0.5], [1960, 0.6], [1972, 0]]}
+  - {name: Sarai Rohilla, at: [28.6679, 77.1903], radius: 160, levels: *old}
+  - {name: Majnu ka Tila, at: [28.6987, 77.2260], radius: 120, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1857
+    areas:
+      # Shahjahanabad, Daryaganj and Paharganj.
+      - [[28.6668, 77.2292], [28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6500, 77.2210], [28.6497, 77.2155], [28.6440, 77.2075], [28.6380, 77.2080], [28.6372, 77.2180], [28.6423, 77.2327], [28.6411, 77.2405], [28.6411, 77.2455], [28.6504, 77.2440], [28.6520, 77.2390], [28.6600, 77.2385], [28.6645, 77.2340]]
+      - [[28.5215, 77.1760], [28.5218, 77.1848], [28.5165, 77.1858], [28.5138, 77.1795], [28.5160, 77.1745]]
+      - [[28.5930, 77.2392], [28.5928, 77.2446], [28.5892, 77.2446], [28.5890, 77.2395]]
+  - year: 1912
+    areas:
+      - [[28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6497, 77.2155], [28.6560, 77.2050], [28.6650, 77.2040], [28.6685, 77.2120]]
+      - [[28.6700, 77.2245], [28.6705, 77.2330], [28.6800, 77.2335], [28.6880, 77.2290], [28.6895, 77.2215], [28.6780, 77.2190]]
+      - [[28.6773, 77.2850], [28.6810, 77.2900], [28.6773, 77.2950], [28.6730, 77.2900]]
+  - year: 1935
+    areas:
+      # New Delhi: Raisina Hill, the bungalows, Connaught Place and Gole Market.
+      - [[28.6420, 77.2050], [28.6400, 77.2260], [28.6250, 77.2340], [28.6130, 77.2390], [28.6010, 77.2330], [28.5880, 77.2180], [28.5940, 77.1960], [28.6080, 77.1900], [28.6200, 77.1950], [28.6330, 77.1980]]
+      # Karol Bagh and the extensions of the old city.
+      - [[28.6560, 77.1850], [28.6560, 77.2050], [28.6440, 77.2075], [28.6420, 77.1880]]
+      - [[28.6800, 77.2040], [28.6800, 77.2160], [28.6700, 77.2180], [28.6680, 77.2060]]
+  - year: 1950
+    areas:
+      # Lodi Colony, Jangpura and the first colonies for those who came from Pakistan.
+      - [[28.5940, 77.2170], [28.5880, 77.2300], [28.5780, 77.2380], [28.5700, 77.2260], [28.5800, 77.2150]]
+      - [[28.6560, 77.1700], [28.6600, 77.1850], [28.6420, 77.1880], [28.6400, 77.1720]]
+      - [[28.5880, 77.2380], [28.5850, 77.2470], [28.5750, 77.2470], [28.5760, 77.2380]]
+      - [[28.6990, 77.1980], [28.7000, 77.2150], [28.6900, 77.2160], [28.6880, 77.2000]]
+  - year: 1962
+    areas:
+      # Lajpat Nagar, Defence Colony, Rajinder and Patel Nagar, Kingsway Camp, Malviya Nagar, Kalkaji and the government quarters.
+      - [[28.5760, 77.2280], [28.5760, 77.2450], [28.5620, 77.2470], [28.5610, 77.2300]]
+      - [[28.6450, 77.1600], [28.6480, 77.1840], [28.6330, 77.1860], [28.6320, 77.1650]]
+      - [[28.7150, 77.1950], [28.7150, 77.2150], [28.7020, 77.2150], [28.7020, 77.1950]]
+      - [[28.5420, 77.2050], [28.5420, 77.2200], [28.5300, 77.2200], [28.5300, 77.2050]]
+      - [[28.5520, 77.2500], [28.5520, 77.2650], [28.5400, 77.2650], [28.5400, 77.2500]]
+      - [[28.5880, 77.1800], [28.5900, 77.2000], [28.5700, 77.2100], [28.5640, 77.1850]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The maidan between the fort and the Jama Masjid, from: 1859, to: now, area: [[28.6528, 77.2352], [28.6530, 77.2380], [28.6505, 77.2385], [28.6502, 77.2355]]}
+  - {name: Ramlila Maidan, from: 1883, to: now, area: [[28.6418, 77.2275], [28.6420, 77.2320], [28.6390, 77.2325], [28.6388, 77.2280]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Garden of Humayun’s Tomb, spread: 150, from: 1569, to: now, area: [[28.5949, 77.2489], [28.5949, 77.2525], [28.5917, 77.2525], [28.5917, 77.2489]]}
+  - {name: Hayat Bakhsh Bagh, spread: 130, from: 1648, to: 1858, area: [[28.6585, 77.2405], [28.6585, 77.2425], [28.6568, 77.2428], [28.6568, 77.2405]]}
+  - {name: Sahibabad, Jahanara’s garden, spread: 160, from: 1650, to: now, area: [[28.6605, 77.2262], [28.6605, 77.2322], [28.6572, 77.2322], [28.6572, 77.2262]]}
+  - {name: Roshanara Bagh, spread: 200, from: 1650, to: now, area: [[28.6765, 77.1970], [28.6765, 77.2032], [28.6722, 77.2032], [28.6722, 77.1970]]}
+  - {name: Qudsia Bagh, spread: 180, from: 1748, to: now, area: [[28.6728, 77.2270], [28.6722, 77.2318], [28.6690, 77.2312], [28.6694, 77.2262]]}
+  - {name: Garden of Safdarjung’s Tomb, spread: 150, from: 1754, to: now, area: [[28.5910, 77.2082], [28.5910, 77.2130], [28.5872, 77.2130], [28.5872, 77.2082]]}
+  - {name: Lawns before the Red Fort, spread: 450, from: 1859, to: now, area: [[28.6598, 77.2368], [28.6600, 77.2386], [28.6560, 77.2386], [28.6530, 77.2395], [28.6510, 77.2420], [28.6504, 77.2390], [28.6530, 77.2370], [28.6560, 77.2362]]}
+  - {name: Shalimar of Shahdara, spread: 300, from: 1650, to: 1800, area: [[28.6720, 77.2760], [28.6720, 77.2810], [28.6690, 77.2810], [28.6690, 77.2760]]}
+  - {name: Lodi Gardens, spread: 160, from: 1936, to: now, area: [[28.5965, 77.2175], [28.5965, 77.2240], [28.5900, 77.2240], [28.5900, 77.2175]]}
+
+walls:
+  # Lal Kot and Qila Rai Pithora: rubble walls, in ruins for centuries.
+  - {name: Walls of Lal Kot, from: 1060, to: now, width: 6, height: 8, surface: quartzite, towers: 70, tower: [10, 12, 2], osm: [w632926842]}
+  - {name: Walls of Qila Rai Pithora, from: 1180, to: 1700, width: 6, height: 7, surface: quartzite, towers: 80, tower: [10, 12, 2], around: [28.5240, 77.1880],
+     points: [[28.5345, 77.1790], [28.5355, 77.1930], [28.5310, 77.2010], [28.5275, 77.2055], [28.5225, 77.2070], [28.5170, 77.2000], [28.5125, 77.1900], [28.5128, 77.1800], [28.5175, 77.1760], [28.5230, 77.1782]]}
+  - {name: Walls of Qila Rai Pithora, from: 1700, to: now, width: 5, height: 3.5, surface: quartzite, towers: 40, tower: [9, 10, 1], around: [28.5240, 77.1880],
+     points: [[28.5345, 77.1790], [28.5355, 77.1930], [28.5310, 77.2010], [28.5275, 77.2055], [28.5225, 77.2070], [28.5170, 77.2000], [28.5125, 77.1900], [28.5128, 77.1800], [28.5175, 77.1760], [28.5230, 77.1782]]}
+  # Siri, the walled camp against the Mongols.
+  - {name: Walls of Siri, from: 1303, to: 1700, width: 7, height: 9, surface: quartzite, towers: 60, tower: [9, 11, 2], around: [28.5520, 77.2180],
+     points: [[28.5495, 77.2085], [28.5525, 77.2105], [28.5555, 77.2135], [28.5575, 77.2175], [28.5585, 77.2220], [28.5580, 77.2250], [28.5550, 77.2262], [28.5520, 77.2265], [28.5485, 77.2245], [28.5450, 77.2215], [28.5438, 77.2170], [28.5440, 77.2130], [28.5465, 77.2100], [28.5495, 77.2085]]}
+  - {name: Walls of Siri, from: 1700, to: now, width: 6, height: 5, surface: quartzite, towers: 60, tower: [9, 11, 1], around: [28.5520, 77.2180],
+     points: [[28.5495, 77.2085], [28.5525, 77.2105], [28.5555, 77.2135], [28.5575, 77.2175], [28.5585, 77.2220]]}
+  # Jahanpanah joined the walls of Qila Rai Pithora to those of Siri.
+  - {name: Walls of Jahanpanah, from: 1328, to: 1700, width: 6, height: 7, surface: quartzite, towers: 80, tower: [9, 11, 2], around: [28.5400, 77.2100],
+     parts: [[[28.5355, 77.1930], [28.5420, 77.2000], [28.5495, 77.2085]], [[28.5450, 77.2215], [28.5390, 77.2240], [28.5332, 77.2245], [28.5318, 77.2236], [28.5300, 77.2170], [28.5285, 77.2100], [28.5275, 77.2055]]]}
+  - {name: Satpula, from: 1328, to: now, width: 12, height: 9, surface: quartzite, points: [[28.5316, 77.2228], [28.5318, 77.2242]]}
+  # Tughlaqabad: the citadel from OpenStreetMap, and the walls of the city around it drawn after what stands.
+  - {name: Walls of Tughlaqabad, from: 1323, to: now, width: 9, height: 15, surface: quartzite, towers: 55, tower: [12, 14, 2], around: [28.5150, 77.2640], osm: [w102684251]}
+  - {name: Walls of Tughlaqabad, from: 1323, to: now, width: 9, height: 13, surface: quartzite, towers: 55, tower: [12, 14, 2], around: [28.5150, 77.2640],
+     points: [[28.5179, 77.2572], [28.5225, 77.2615], [28.5236, 77.2630], [28.5212, 77.2695], [28.5212, 77.2723], [28.5190, 77.2725], [28.5135, 77.2724], [28.5108, 77.2718], [28.5088, 77.2716], [28.5089, 77.2662], [28.5112, 77.2652]]}
+  - {name: Causeway to the tomb of Ghiyasuddin, from: 1325, to: now, width: 8, height: 4, surface: quartzite, points: [[28.5100, 77.2617], [28.5109, 77.2621], [28.5118, 77.2625]]}
+  - {name: Walls of the tomb of Ghiyasuddin, from: 1325, to: now, width: 4, height: 7, surface: quartzite, towers: 25, tower: [6, 7, 1], around: [28.50930, 77.26136],
+     points: [[28.50943, 77.26092], [28.50913, 77.26130], [28.50893, 77.26164], [28.50935, 77.26171], [28.50957, 77.26136], [28.50968, 77.26138], [28.50943, 77.26092]]}
+  - {name: Walls of Adilabad, from: 1325, to: now, width: 6, height: 9, surface: quartzite, towers: 40, tower: [9, 10, 2], around: [28.50560, 77.26760],
+     points: [[28.50546, 77.26646], [28.50502, 77.26677], [28.50497, 77.26756], [28.50490, 77.26818], [28.50500, 77.26876], [28.50531, 77.26885], [28.50583, 77.26876], [28.50607, 77.26821], [28.50629, 77.26736], [28.50599, 77.26696], [28.50565, 77.26691], [28.50546, 77.26646]]}
+  # Firozabad's citadel, the Kotla.
+  - {name: Walls of Feroz Shah Kotla, from: 1354, to: now, width: 6, height: 10, surface: quartzite, towers: 50, tower: [9, 10, 2], around: [28.63550, 77.24450],
+     points: [[28.63497, 77.24273], [28.63454, 77.24292], [28.63391, 77.24584], [28.63536, 77.24593], [28.63663, 77.24584], [28.63659, 77.24360], [28.63545, 77.24338], [28.63550, 77.24306], [28.63497, 77.24273]]}
+  # Dinpanah and Shergarh: Purana Qila.
+  - {name: Walls of Purana Qila, from: 1538, to: now, width: 6, height: 16, surface: quartzite, towers: 75, tower: [11, 13, 2], around: [28.60920, 77.24400],
+     points: [[28.61234, 77.24226], [28.61189, 77.24176], [28.61191, 77.24160], [28.61172, 77.24159], [28.61166, 77.24144], [28.61157, 77.24150], [28.61079, 77.24084], [28.61069, 77.24110], [28.61008, 77.24123], [28.60889, 77.24210], [28.60877, 77.24231], [28.60748, 77.24337], [28.60748, 77.24348], [28.60633, 77.24438], [28.60626, 77.24459], [28.60678, 77.24532], [28.60787, 77.24752], [28.60816, 77.24743], [28.60970, 77.24578], [28.61149, 77.24337], [28.61247, 77.24242], [28.61234, 77.24226]]}
+  - {name: Walls of Salimgarh, from: 1546, to: now, width: 6, height: 11, surface: quartzite, towers: 50, tower: [9, 10, 2], around: [28.66110, 77.24260],
+     points: [[28.66230, 77.24217], [28.66211, 77.24165], [28.66147, 77.24096], [28.66121, 77.24100], [28.65929, 77.24409], [28.66121, 77.24389], [28.66224, 77.24360], [28.66240, 77.24228], [28.66230, 77.24217]]}
+  # Shahjahanabad: the Red Fort's walls of red sandstone, and the city's of grey stone.
+  - {name: Walls of the Red Fort, from: 1648, to: now, width: 9, height: 22, surface: sandstone, towers: 90, tower: [12, 14, 3], around: [28.65620, 77.24120], osm: [w490516122, w973086029, w973086030]}
+  - {name: Walls of the Red Fort, from: 1648, to: now, width: 9, height: 22, surface: sandstone, towers: 90, tower: [12, 14, 3], around: [28.65620, 77.24120],
+     points: [[28.65612, 77.23863], [28.65400, 77.23880], [28.65270, 77.23960], [28.65225, 77.24060], [28.65241, 77.24344]]}
+  - {name: Walls of Shahjahanabad, from: 1650, to: 1870, width: 5, height: 8, surface: quartzite, towers: 110, tower: [9, 10, 2], around: [28.6550, 77.2280],
+     points: [[28.6668, 77.2292], [28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6500, 77.2210], [28.6466, 77.2240], [28.6423, 77.2327], [28.6411, 77.2405]]}
+  - {name: Walls of Shahjahanabad, from: 1650, to: now, width: 5, height: 8, surface: quartzite, towers: 110, tower: [9, 10, 2], around: [28.6550, 77.2280], osm: [City Wall South of Daryaganj]}
+  - {name: Walls of Shahjahanabad, from: 1650, to: 1900, width: 5, height: 8, surface: quartzite, towers: 110, tower: [9, 10, 2], around: [28.6550, 77.2280],
+     points: [[28.6605, 77.2410], [28.6630, 77.2375], [28.6648, 77.2345], [28.6660, 77.2318], [28.6668, 77.2292]]}
+  - {name: Walls of the garden of Humayun’s Tomb, from: 1569, to: now, width: 2.5, height: 6, surface: quartzite, around: [28.5933, 77.2507],
+     points: [[28.5949, 77.2489], [28.5949, 77.2525], [28.5917, 77.2525], [28.5917, 77.2489], [28.5949, 77.2489]]}
+
+bridges:
+  - {name: Bridge of boats, from: 1650, to: 1866, at: [28.6625, 77.2452], bearing: 85, length: 520, width: 6, surface: wood, clear: 1.6}
+  - {name: Old Iron Bridge, from: 1866, to: now, at: [28.6636, 77.2487], bearing: 72, length: 840, width: 12, surface: concrete, span: 61}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened.
+bridge_years:
+  Vikas Marg: 1964
+  DND Flyway: 2001
+  Delhi - Meerut Expressway: 1958
+  Baba Banda Singh Bahadur Setu: 2010
+  Okhla Barrage: 1986
+  Wazirabad Road: 1959
+
+aqueducts: []
+
+streets:
+  - {name: The road from Lal Kot to the river, from: 1100, to: 1930, width: 7, surface: earth, points: [[28.5250, 77.1880], [28.5380, 77.1945], [28.5530, 77.2000], [28.5700, 77.2075], [28.5880, 77.2130], [28.6010, 77.2195], [28.6130, 77.2290], [28.6250, 77.2380], [28.6350, 77.2410]]}
+  - {name: The road to Mathura, from: 1540, to: 1930, width: 8, surface: earth, points: [[28.6411, 77.2408], [28.6300, 77.2410], [28.6200, 77.2390], [28.6115, 77.2385], [28.6020, 77.2395], [28.5930, 77.2418], [28.5850, 77.2490], [28.5700, 77.2600], [28.5500, 77.2750], [28.5200, 77.2900], [28.4960, 77.3000]]}
+  - {name: Chandni Chowk, from: 1650, to: now, width: 24, surface: stone, points: [[28.6560, 77.2378], [28.6560, 77.2340], [28.6561, 77.2300], [28.6562, 77.2260], [28.6563, 77.2232]]}
+  - {name: Faiz Bazaar, from: 1650, to: now, width: 20, surface: stone, points: [[28.6510, 77.2402], [28.6470, 77.2405], [28.6440, 77.2406], [28.6413, 77.2407]]}
+  - {name: Khari Baoli, from: 1650, to: now, width: 10, surface: earth, points: [[28.6568, 77.2222], [28.6572, 77.2210], [28.6576, 77.2198]]}
+
+# Names on the map.
+quarters:
+  - {name: Yamuna, at: [28.6200, 77.2600], kind: water, from: 1000 BCE, to: now}
+  - {name: The Ridge, at: [28.6040, 77.1700], kind: hill, from: 1000 BCE, to: now}
+  - {name: Northern Ridge, at: [28.6830, 77.2150], kind: hill, from: 1000 BCE, to: now}
+  - {name: Indraprastha, at: [28.6095, 77.2430], kind: quarter, from: 1000 BCE, to: 1533}
+  - {name: Lal Kot, at: [28.5280, 77.1850], kind: quarter, from: 1060, to: 1192}
+  - {name: Qila Rai Pithora, at: [28.5250, 77.1950], kind: quarter, from: 1192, to: 1303}
+  - {name: Mehrauli, at: [28.5180, 77.1800], kind: quarter, from: 1303, to: now}
+  - {name: Siri, at: [28.5520, 77.2180], kind: quarter, from: 1303, to: now}
+  - {name: Tughlaqabad, at: [28.5160, 77.2650], kind: quarter, from: 1321, to: now}
+  - {name: Jahanpanah, at: [28.5390, 77.2080], kind: quarter, from: 1328, to: 1550}
+  - {name: Firozabad, at: [28.6330, 77.2400], kind: quarter, from: 1354, to: 1639}
+  - {name: Dinpanah, at: [28.6100, 77.2440], kind: quarter, from: 1533, to: 1540}
+  - {name: Shergarh, at: [28.6180, 77.2420], kind: quarter, from: 1540, to: 1639}
+  - {name: Shahjahanabad, at: [28.6560, 77.2270], kind: quarter, from: 1639, to: 1931}
+  - {name: Old Delhi, at: [28.6560, 77.2270], kind: quarter, from: 1931, to: now}
+  - {name: Daryaganj, at: [28.6450, 77.2420], kind: quarter, from: 1650, to: now}
+  - {name: Paharganj, at: [28.6440, 77.2130], kind: quarter, from: 1650, to: now}
+  - {name: Nizamuddin, at: [28.5905, 77.2420], kind: quarter, from: 1325, to: now}
+  - {name: Civil Lines, at: [28.6790, 77.2260], kind: quarter, from: 1830, to: now}
+  - {name: Sadar Bazaar, at: [28.6590, 77.2110], kind: quarter, from: 1860, to: now}
+  - {name: Karol Bagh, at: [28.6510, 77.1910], kind: quarter, from: 1920, to: now}
+  - {name: New Delhi, at: [28.6200, 77.2100], kind: quarter, from: 1931, to: now}
+  - {name: Connaught Place, at: [28.6315, 77.2190], kind: quarter, from: 1933, to: now}
+  - {name: Chanakyapuri, at: [28.5960, 77.1880], kind: quarter, from: 1955, to: now}
+  - {name: Lajpat Nagar, at: [28.5680, 77.2420], kind: quarter, from: 1950, to: now}
+  - {name: Hauz Khas, at: [28.5540, 77.2000], kind: quarter, from: 1950, to: now}
+  - {name: Greater Kailash, at: [28.5480, 77.2380], kind: quarter, from: 1960, to: now}
+  - {name: Saket, at: [28.5230, 77.2130], kind: quarter, from: 1965, to: now}
+  - {name: Rajouri Garden, at: [28.6440, 77.1220], kind: quarter, from: 1960, to: now}
+  - {name: Shahdara, at: [28.6773, 77.2900], kind: quarter, from: 1650, to: now}
+  - {name: Laxmi Nagar, at: [28.6340, 77.2760], kind: quarter, from: 1960, to: now}
+  - {name: Mayur Vihar, at: [28.6050, 77.2950], kind: quarter, from: 1980, to: now}
+  - {name: Noida, at: [28.5850, 77.3300], kind: quarter, from: 1976, to: now}
+  - {name: Vasant Kunj, at: [28.5300, 77.1550], kind: quarter, from: 1985, to: now}
+  - {name: Model Town, at: [28.7070, 77.1890], kind: quarter, from: 1950, to: now}

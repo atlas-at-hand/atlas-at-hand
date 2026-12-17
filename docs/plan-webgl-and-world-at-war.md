@@ -347,6 +347,16 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 21 MB on disk for all dates.
 
+## The city of Delhi (2026-12-17)
+
+One of the same ten, with the cities that were built one after another between the Ridge and the Yamuna. It runs from 1000 BCE to today in 28 stages: Lal Kot, Qila Rai Pithora, Siri, Tughlaqabad, Jahanpanah, Firozabad, Purana Qila, Shahjahanabad and New Delhi.
+
+- **What is known:** LANDMARKS landmarks are placed and sized by published figures, and MOSQUES lesser mosques have the place and size they have today. The walls of Lal Kot, Tughlaqabad's citadel, the Red Fort and a stretch of Shahjahanabad's are OpenStreetMap's. Today's house outlines are those of Overture Maps, mostly from Google Open Buildings, and the streets and the river are OpenStreetMap's.
+- **What is estimated:** no open map of the old cities was found, so the lost walls of Qila Rai Pithora, Siri, Jahanpanah, Tughlaqabad and Shahjahanabad, the outlines of the towns and how full they were in each century are drawn by hand after what stands and after general knowledge. Every house from before our time is made up. The Yamuna's courses along Firozabad, Purana Qila and the Red Fort, and the sizes and ends of the old tanks, are guesses. Few of today's houses have a known height or year, so most take them from satellites.
+- **Left out:** the map of Shahjahanabad of the 1840s that a historical GIS project traced, which is not published, and declassified satellite pictures, which are not free.
+- **Speed** SPEED
+- **Size:** SIZE on disk for all dates.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

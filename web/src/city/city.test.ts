@@ -226,6 +226,33 @@ describe('shapes', () => {
     expect(top({ ...mosque, court: [35, 32], domes: [{ at: [0, -62], diameter: 21, top: 52 }] })).toBeGreaterThan(51);
   });
 
+  it('builds the minar, tombs, mosques, gates and the Lotus Temple of Delhi as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 20, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const top = (shape: Parameters<typeof corners>[0], look: 'whole' | 'ruin' = 'whole') => Math.max(...corners(shape, look).map(([, , z]) => z!)) - 30;
+    const all: [Parameters<typeof corners>[0], number, number][] = [
+      [{ kind: 'minar', diameter: 14.3, height: 72.5, top: 2.7, storeys: 5, marble: 2 }, 72, 74], [{ kind: 'minar', diameter: 25, height: 24.5, top: 24, storeys: 1, rubble: true }, 24, 25],
+      [{ kind: 'mausoleum', side: 47, height: 21, plan: 'chamfered', plinth: [91, 7], chhatris: 5, dome: { diameter: 26, top: 42 } }, 42, 50],
+      [{ kind: 'mausoleum', side: 15, height: 9, plan: 'octagon', verandah: true, dome: { diameter: 12, top: 22 } }, 21, 25],
+      [{ kind: 'mausoleum', side: 28, height: 17, plinth: [50, 3], towers: 27, dome: { diameter: 17, top: 31, bulb: true } }, 30, 36],
+      [{ kind: 'masjid', width: 96, depth: 96, height: 7, plinth: 9, hall: [61, 27, 13], domes: 3, dome: { diameter: 18, top: 44, bulb: true, striped: true }, minarets: 49, gates: 22 }, 48, 53],
+      [{ kind: 'masjid', width: 20, depth: 14, height: 8, hall: [20, 14, 8], court: false }, 7, 13], [{ kind: 'pavilion', width: 30, depth: 20, height: 8, chhatris: true, domes: 2 }, 8, 24],
+      [{ kind: 'darwaza', width: 40, depth: 28, height: 23, towers: 30 }, 35, 42], [{ kind: 'petals', diameter: 70, height: 34 }, 33, 35],
+    ];
+    for (const [shape, low, high] of all) {
+      for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite), `${shape.kind} ${look}`).toBe(true);
+      expect(top(shape), shape.kind).toBeGreaterThan(low);
+      expect(top(shape), shape.kind).toBeLessThan(high);
+    }
+    // A ruined mosque keeps its screen of arches but loses its hall and domes.
+    const quwwat: Parameters<typeof corners>[0] = { kind: 'masjid', width: 90, depth: 100, height: 6, hall: [90, 18, 9], screen: 16 };
+    expect(top(quwwat, 'ruin')).toBeLessThan(17);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

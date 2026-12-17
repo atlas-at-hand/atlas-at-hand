@@ -1,0 +1,281 @@
+# The landmarks of Delhi, with the recipe each one is drawn from (web/src/city/landmarks.ts and delhi.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap. A mosque's front looks east, away from Mecca, so its prayer hall is at the west. New here: the minar of
+# storeys, the domed tombs of the sultans and the Mughals, their mosques, gates and pavilions, and the Lotus Temple.
+
+# Lal Kot, Qila Rai Pithora and the Qutb
+- {id: iron-pillar, name: Iron Pillar, at: [28.52468, 77.18502], turn: 90, rank: 3, evidence: standing, shape: {kind: column, height: 7.2, diameter: 0.42}, phases: [[1060, now, whole]],
+   built: "probably in the 5th century, set up here later", text: "A pillar of nearly pure iron, about 6 tonnes, that has hardly rusted in 1,600 years. Its inscription names a king Chandra. When and by whom it was brought to Delhi is debated.", wiki: "Iron_pillar_of_Delhi"}
+- {id: yogmaya, name: Yogmaya Temple, at: [28.52570, 77.18222], turn: 90, rank: 4, evidence: inferred, shape: {kind: hindu, width: 12, depth: 14, height: 6, top: 14}, phases: [[1060, 1192, whole], [1827, now, whole]],
+   built: "said to be older than Lal Kot; the present temple is of 1827", text: "A temple of the goddess Yogmaya. Tradition says it stood before the Tomars built Lal Kot. The temple of today was put up in the 19th century.", wiki: "Yogmaya_Temple,_Delhi"}
+- {id: quwwat, name: Quwwat-ul-Islam Mosque, at: [28.52475, 77.18522], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: masjid, width: 46, depth: 66, height: 6, hall: [46, 16, 9], screen: 16, gates: 9, colour: grey},
+   phases: [[1193, 1230, whole], [1230, 1300, whole, {kind: masjid, width: 90, depth: 100, height: 6, hall: [90, 18, 9], screen: 16, gates: 10, colour: grey}], [1300, now, ruin, {kind: masjid, width: 90, depth: 100, height: 6, hall: [90, 18, 9], screen: 16, colour: grey}]],
+   built: "1193 to 1197, enlarged by Iltutmish and Alauddin Khalji", text: "The first mosque of the sultans in Delhi. An inscription says it was built with the stones of 27 Hindu and Jain temples, and their carved pillars still stand in its cloisters. A screen of tall pointed arches stands before the lost prayer hall.", wiki: "Qutb_Minar_complex"}
+- {id: qutb-minar, name: Qutb Minar, at: [28.52442, 77.18545], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: minar, diameter: 14.3, height: 72.5, top: 2.7, storeys: 5, marble: 2},
+   phases: [[1199, 1220, whole, {kind: minar, diameter: 14.3, height: 29, top: 9.6, storeys: 1}], [1220, 1369, whole, {kind: minar, diameter: 14.3, height: 61, top: 4.5, storeys: 4}],
+            [1369, 1803, whole, {kind: minar, diameter: 14.3, height: 72.5, top: 2.7, storeys: 5, marble: 2, cupola: 3.4}], [1803, 1828, whole], [1828, 1848, whole, {kind: minar, diameter: 14.3, height: 72.5, top: 2.7, storeys: 5, marble: 2, cupola: 4}], [1848, now, whole]],
+   built: "begun about 1199 by Qutb al-Din Aibak, finished by Iltutmish, rebuilt at the top by Firuz Shah Tughlaq after 1369", text: "A tower of victory and a minaret, 72.5 metres high, the tallest of brick and stone in the world. Its fluted storeys of red sandstone carry bands of Quranic writing. Lightning and earthquakes broke its top several times. The cupola that the British engineer Robert Smith set on it in 1828 was taken down in 1848.", wiki: "Qutb_Minar"}
+- {id: iltutmish-tomb, name: Tomb of Iltutmish, at: [28.52517, 77.18456], turn: 90, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 14, height: 9, colour: red},
+   phases: [[1235, 1400, whole, {kind: mausoleum, side: 14, height: 9, colour: red, dome: {diameter: 11, top: 18, surface: grey}}], [1400, now, whole]],
+   built: "1235", text: "The tomb of the sultan who made Delhi the capital of his realm. Its walls inside are carved all over. The roof fell long ago and the grave lies open to the sky.", wiki: "Iltutmish"}
+- {id: alai-darwaza, name: Alai Darwaza, at: [28.52422, 77.18568], turn: 180, rank: 2, evidence: standing, shape: {kind: mausoleum, side: 17, height: 11, colour: red, dome: {diameter: 13, top: 18, surface: grey}}, phases: [[1311, now, whole]],
+   built: "1311, by Alauddin Khalji", text: "The southern gate of the mosque, of red sandstone inlaid with white marble. Its true arches and its dome were new in India.", wiki: "Alai_Darwaza"}
+- {id: alai-minar, name: Alai Minar, at: [28.52580, 77.18535], turn: 0, rank: 3, evidence: standing, shape: {kind: minar, diameter: 25, height: 24.5, top: 24, storeys: 1, rubble: true}, phases: [[1314, now, ruin]],
+   built: "begun about 1311, left unfinished in 1316", text: "Alauddin Khalji meant it to rise twice as high as the Qutb Minar. Work stopped when he died, and only the core of rough stone of its first storey stands.", wiki: "Qutb_Minar_complex"}
+- {id: alauddin-tomb, name: Tomb and madrasa of Alauddin Khalji, at: [28.52395, 77.18447], turn: 90, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 15, height: 7, colour: grey}, phases: [[1316, 1500, whole, {kind: mausoleum, side: 15, height: 9, colour: grey, dome: {diameter: 12, top: 19, surface: grey}}], [1500, now, ruin]],
+   built: "about 1316", text: "A school with the sultan’s tomb at its south side, now in ruins. It may be the first tomb in India that stood beside a madrasa.", wiki: "Madrasa_and_tomb_of_Alauddin_Khalji"}
+- {id: imam-zamin, name: Tomb of Imam Zamin, at: [28.52420, 77.18588], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 7, height: 6, colour: buff, plinth: [9, 1], dome: {diameter: 6, top: 12, surface: white}}, phases: [[1538, now, whole]],
+   built: "1537 to 1538", text: "A small tomb of a Sufi from Turkestan, with screens of carved stone and a dome of white plaster.", wiki: "Tomb_of_Imam_Zamin"}
+- {id: adham-khan, name: Tomb of Adham Khan, at: [28.52307, 77.18195], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 15, height: 9, plan: octagon, verandah: true, colour: grey, plinth: [30, 3], dome: {diameter: 12, top: 23, surface: grey}}, phases: [[1562, now, whole]],
+   built: "1562, by Akbar", text: "The tomb of Akbar’s foster brother, whom Akbar had thrown twice from a terrace of the fort at Agra for murder. It stands on the walls of Lal Kot. A British officer lived in it in the 19th century, and later it was a police station and a post office.", wiki: "Tomb_of_Adham_Khan"}
+- {id: jamali-kamali, name: Jamali Kamali Mosque, at: [28.51946, 77.18717], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 40, depth: 48, height: 4, hall: [40, 12, 10], domes: 1, dome: {diameter: 9, top: 20, surface: grey}, colour: red}, phases: [[1529, now, whole]],
+   built: "1528 to 1529", text: "A mosque of red sandstone and marble beside the tomb of the poet Jamali, who is buried there with an unknown companion called Kamali.", wiki: "Jamali_Kamali_Mosque_and_Tomb"}
+- {id: balban, name: Tomb of Balban, at: [28.51967, 77.18879], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 13, height: 6, colour: grey}, phases: [[1287, now, ruin]],
+   built: "about 1287", text: "A tomb of rubble, open to the sky. Its arches are thought to be the first true arches built in India.", wiki: "Tomb_of_Balban"}
+- {id: quli-khan, name: Tomb of Quli Khan, at: [28.52248, 77.18697], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 10, height: 7, plan: octagon, colour: plaster, dome: {diameter: 8, top: 15, surface: plaster}}, phases: [[1610, now, whole]],
+   earlier: ["Dilkusha", 1857], built: "about 1610", text: "The tomb of Adham Khan’s brother. In the 1830s Thomas Metcalfe, the British agent at the Mughal court, made it a country house called Dilkusha, with a garden and follies.", wiki: "Mehrauli_Archaeological_Park"}
+- {id: bakhtiyar-kaki, name: Dargah of Qutbuddin Bakhtiyar Kaki, at: [28.51919, 77.18033], turn: 90, rank: 3, evidence: standing, shape: {kind: pavilion, width: 14, depth: 14, height: 5, colour: white, chhatris: true}, phases: [[1235, now, whole]],
+   built: "after 1235, with many later buildings", text: "The shrine of a Sufi saint who died in 1235. Three Mughal emperors of the 18th and 19th centuries lie beside it, and pilgrims crowd it on Thursdays.", wiki: "Qutbuddin_Bakhtiar_Kaki"}
+- {id: zafar-mahal, name: Zafar Mahal, at: [28.51900, 77.17900], turn: 0, rank: 3, evidence: standing, shape: {kind: darwaza, width: 22, depth: 12, height: 15, towers: 15, colour: red, chhatris: false}, phases: [[1847, now, whole]],
+   built: "palace of the 18th century, gate of 1847", text: "The summer palace of the last Mughal emperors. Bahadur Shah Zafar added its tall gate, wide enough for an elephant. He wished to be buried here, but died in exile in Rangoon.", wiki: "Zafar_Mahal_(Mehrauli)"}
+- {id: jahaz-mahal, name: Jahaz Mahal, at: [28.51437, 77.17856], turn: 270, rank: 4, evidence: standing, shape: {kind: pavilion, width: 34, depth: 24, height: 8, colour: grey, chhatris: true}, phases: [[1480, now, whole]],
+   built: "about 1452 to 1526, under the Lodis", text: "An inn for pilgrims at the edge of the tank of Hauz-i-Shamsi. Seen in the water, it looked like a ship, which gave it its name.", wiki: "Jahaz_Mahal"}
+- {id: rajon-ki-baoli, name: Rajon ki Baoli, at: [28.52030, 77.18339], turn: 0, rank: 4, evidence: standing, shape: {kind: basin, width: 18, depth: 50, height: 2, dry: true}, phases: [[1506, now, whole]],
+   built: "1506, under Sikandar Lodi", text: "A step well of four levels with a mosque beside it. Masons, raj in Hindi, used it, which gave it its name.", wiki: "Rajon_Ki_Baoli"}
+- {id: sultan-ghari, name: Sultan Ghari, at: [28.53340, 77.13706], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 22, height: 5, towers: 8, colour: grey}, phases: [[1231, now, whole]],
+   built: "1231, by Iltutmish", text: "The first tomb that a sultan built in India, for Iltutmish’s eldest son. The grave lies in a chamber under a walled court with round towers at its corners.", wiki: "Sultan_Ghari"}
+- {id: kos-minar, name: Kos Minar, at: [28.60246, 77.24542], turn: 0, rank: 4, evidence: standing, shape: {kind: tower, side: 4, height: 9, stone: true}, phases: [[1560, now, whole]],
+   built: "16th century", text: "A pillar that marked a kos, about three kilometres, on the Mughal road to Agra.", wiki: "Kos_Minar"}
+
+# Siri, Hauz Khas and Jahanpanah
+- {id: hauz-khas-tomb, name: Tomb of Firuz Shah Tughlaq, at: [28.55302, 77.19345], turn: 0, rank: 2, evidence: standing, shape: {kind: mausoleum, side: 14, height: 10, colour: plaster, sloped: true, dome: {diameter: 11, top: 20, surface: plaster}}, phases: [[1388, now, whole]],
+   built: "1388", text: "The sultan’s tomb at the corner where the two wings of his school meet, above the tank of Alauddin Khalji.", wiki: "Hauz_Khas_Complex"}
+- {id: hauz-khas-madrasa, name: Madrasa of Firuz Shah, at: [28.55319, 77.19301], turn: 300, rank: 3, evidence: standing, shape: {kind: pavilion, width: 76, depth: 10, height: 8, colour: plaster, open: true, domes: 3}, phases: [[1352, now, whole]],
+   built: "1352", text: "One of the largest schools of its time, in two long wings of two floors along the water.", wiki: "Hauz_Khas_Complex"}
+- {id: hauz-khas-east, name: Madrasa of Firuz Shah, east wing, at: [28.55354, 77.19368], turn: 210, rank: 4, evidence: standing, shape: {kind: pavilion, width: 76, depth: 10, height: 8, colour: plaster, open: true, domes: 2}, phases: [[1352, now, whole]],
+   built: "1352", text: "The other wing of the school, with small domed pavilions along it.", wiki: "Hauz_Khas_Complex"}
+- {id: begumpur, name: Begumpur Mosque, at: [28.53917, 77.20640], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: masjid, width: 94, depth: 90, height: 7, plinth: 2, hall: [94, 24, 11], domes: 3, dome: {diameter: 15, top: 27, surface: grey}, gates: 14, colour: grey}, phases: [[1343, now, whole]],
+   built: "about 1343, under Muhammad bin Tughlaq", text: "The great mosque of Jahanpanah, with 64 small domes over its cloisters around a court as large as a field. Villagers of Begumpur lived inside it until the 1920s.", wiki: "Begumpur_Mosque"}
+- {id: bijay-mandal, name: Bijay Mandal, at: [28.54120, 77.20605], turn: 0, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 12, height: 6, plan: octagon, colour: grey, plinth: [44, 9]}, phases: [[1330, 1400, whole], [1400, now, ruin]],
+   built: "about 1330", text: "A high platform with an eight-sided pavilion, where the sultan may have watched his troops. It was part of the palace of a Thousand Pillars, of which nothing else stands.", wiki: "Jahanpanah"}
+- {id: khirki, name: Khirki Mosque, at: [28.53146, 77.21975], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 52, depth: 52, height: 9, plinth: 3, hall: [52, 52, 9], court: false, domes: 3, dome: {diameter: 6, top: 17, surface: grey}, gates: 8, colour: grey}, phases: [[1354, now, whole]],
+   built: "1351 to 1354, by Khan-i-Jahan Junan Shah", text: "A mosque under a roof of 81 small domes, lit by four small courts. Its windows, khirki in Hindi and Urdu, gave it and the village around it their name.", wiki: "Khirki_Mosque"}
+- {id: lal-gumbad, name: Lal Gumbad, at: [28.54009, 77.21367], turn: 90, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 13, height: 10, colour: red, sloped: true, dome: {diameter: 10, top: 21, surface: red}}, phases: [[1397, now, whole]],
+   built: "1397", text: "The tomb of the Sufi Kabiruddin Auliya, of red sandstone with sloping walls, like the tomb at Tughlaqabad.", wiki: "Jahanpanah"}
+- {id: moth-masjid, name: Moth ki Masjid, at: [28.56258, 77.21796], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 54, depth: 54, height: 6, plinth: 2, hall: [42, 13, 10], domes: 3, dome: {diameter: 9, top: 21, surface: grey}, gates: 10, colour: red}, phases: [[1505, now, whole]],
+   built: "about 1505", text: "Built by Sikandar Lodi’s minister. A story says it was paid for with a grain of moth, a lentil, that the sultan gave him and that he sowed again year after year.", wiki: "Moth_ki_Mosque"}
+
+# Tughlaqabad
+- {id: ghiyasuddin-tomb, name: Tomb of Ghiyasuddin Tughlaq, at: [28.50930, 77.26136], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: mausoleum, side: 18, height: 13, colour: red, sloped: true, dome: {diameter: 14, top: 25, surface: white}}, phases: [[1325, now, whole]],
+   built: "about 1325", text: "The founder of the Tughlaq dynasty lies here with his son. The tomb has sloping walls of red sandstone under a dome of white marble, in a small fort of its own that stood in a lake and was joined to the city by a causeway.", wiki: "Tughluq_tombs"}
+- {id: tughlaqabad-baoli, name: Step well of Tughlaqabad, at: [28.51260, 77.25995], turn: 0, rank: 4, evidence: standing, shape: {kind: basin, width: 18, depth: 30, height: 2, dry: true}, phases: [[1324, now, whole]],
+   built: "about 1324", text: "One of the step wells and tanks that gave the fort water.", wiki: "Tughlaqabad_Fort"}
+
+# Firozabad
+- {id: kotla-pillar, name: Ashoka pillar of Firoz Shah Kotla, at: [28.63540, 77.24440], turn: 0, rank: 2, evidence: standing, shape: {kind: tower, side: 30, height: 13, steps: 3, stone: true}, phases: [[1356, 1500, whole], [1500, now, ruin]],
+   built: "pillar about 250 BCE, set up here in 1356", text: "Firuz Shah had a polished stone pillar of the emperor Ashoka, 13 metres long, brought from Topra, 200 kilometres away, and set on top of this building of three storeys. It carries Ashoka’s edicts, the first ever read again, in 1837.", wiki: "Feroz_Shah_Kotla"}
+- {id: kotla-masjid, name: Jami Masjid of Firoz Shah Kotla, at: [28.63490, 77.24510], turn: 90, rank: 3, evidence: standing, shape: {kind: masjid, width: 60, depth: 50, height: 6, plinth: 5, hall: [60, 14, 9], colour: grey, keep: false}, phases: [[1354, 1500, whole], [1500, now, ruin]],
+   built: "1354", text: "The great mosque of Firozabad, on a platform of vaults. Timur prayed here in 1398 and liked it so much that he built a copy in Samarkand.", wiki: "Feroz_Shah_Kotla"}
+- {id: kotla-baoli, name: Baoli of Firoz Shah Kotla, at: [28.63599, 77.24468], turn: 0, rank: 4, evidence: standing, shape: {kind: basin, width: 30, depth: 30, height: 2}, phases: [[1354, now, whole]],
+   built: "about 1354", text: "A round step well in the palace of Firozabad.", wiki: "Feroz_Shah_Kotla"}
+- {id: ridge-pillar, name: Ashoka pillar on the Ridge, at: [28.67384, 77.21188], turn: 0, rank: 4, evidence: standing, shape: {kind: column, height: 10, diameter: 0.9}, phases: [[1356, 1713, whole], [1713, 1867, ruin, {kind: column, height: 2, diameter: 1}], [1867, now, whole]],
+   built: "about 250 BCE, set up here in 1356", text: "The second pillar of Ashoka that Firuz Shah brought, from Meerut, for his hunting palace. A gunpowder explosion broke it into five pieces in 1713, and the British put it up again in 1867.", wiki: "Pillars_of_Ashoka"}
+
+# Lodi Gardens
+- {id: muhammad-shah, name: Tomb of Muhammad Shah, at: [28.59101, 77.21829], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 15, height: 9, plan: octagon, verandah: true, colour: grey, dome: {diameter: 12, top: 22, surface: grey}}, phases: [[1444, now, whole]],
+   built: "1444", text: "The tomb of a Sayyid sultan. Its plan of an octagon in an arcade was copied for nearly a century.", wiki: "Lodi_Gardens"}
+- {id: bara-gumbad, name: Bara Gumbad, at: [28.59306, 77.22034], turn: 90, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 20, height: 15, colour: grey, dome: {diameter: 15, top: 29, surface: grey}}, phases: [[1490, now, whole]],
+   built: "1490", text: "A great domed gateway or tomb, nobody knows for whom, with a mosque of 1494 beside it.", wiki: "Bara_Gumbad"}
+- {id: bara-gumbad-masjid, name: Bara Gumbad Mosque, at: [28.59300, 77.21995], turn: 90, rank: 4, evidence: standing, shape: {kind: masjid, width: 26, depth: 10, height: 9, hall: [26, 10, 9], court: false, domes: 3, dome: {diameter: 6, top: 15, surface: grey}, colour: grey}, phases: [[1494, now, whole]],
+   built: "1494", text: "A mosque with walls carved all over in plaster.", wiki: "Bara_Gumbad"}
+- {id: sheesh-gumbad, name: Sheesh Gumbad, at: [28.59376, 77.22019], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 20, height: 14, colour: grey, dome: {diameter: 14, top: 27, surface: grey}}, phases: [[1495, now, whole]],
+   built: "about 1489 to 1517", text: "Once covered with blue glazed tiles, which gave it its name, the glass dome. Nobody knows who lies in it.", wiki: "Shish_Gumbad"}
+- {id: sikandar-lodi, name: Tomb of Sikandar Lodi, at: [28.59630, 77.22155], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 15, height: 9, plan: octagon, verandah: true, colour: grey, dome: {diameter: 12, top: 22, surface: grey}}, phases: [[1518, now, whole]],
+   built: "1517 to 1518", text: "The tomb of the sultan who moved his court to Agra, in a walled garden. It has the first double dome in India.", wiki: "Tomb_of_Sikandar_Lodi"}
+
+# Nizamuddin, Humayun's tomb and the tombs around them
+- {id: nizamuddin, name: Dargah of Nizamuddin Auliya, at: [28.59137, 77.24198], turn: 90, rank: 2, evidence: standing, shape: {kind: mausoleum, side: 10, height: 6, verandah: true, colour: white, dome: {diameter: 7, top: 16, bulb: true, surface: white}}, phases: [[1325, 1562, whole, {kind: mausoleum, side: 9, height: 5, colour: plaster, dome: {diameter: 6, top: 12, surface: plaster}}], [1562, now, whole]],
+   built: "after 1325; the tomb of today is of 1562", text: "The shrine of the Sufi saint Nizamuddin Auliya. Qawwali is sung at it every Thursday evening. The poet Amir Khusrau lies near him.", wiki: "Hazrat_Nizamuddin_Dargah"}
+- {id: chausath-khamba, name: Chausath Khamba, at: [28.59120, 77.24304], turn: 90, rank: 4, evidence: standing, shape: {kind: pavilion, width: 30, depth: 30, height: 6, colour: white, open: true, domes: 5}, phases: [[1624, now, whole]],
+   built: "1623 to 1624", text: "A hall of white marble on 64 pillars, built as a tomb for Akbar’s foster brother Mirza Aziz Koka.", wiki: "Chausath_Khamba"}
+- {id: atgah-khan, name: Tomb of Atgah Khan, at: [28.59160, 77.24255], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 12, height: 9, colour: red, dome: {diameter: 9, top: 19, surface: white}}, phases: [[1567, now, whole]],
+   built: "1566 to 1567", text: "The tomb of Akbar’s foster father, whom Adham Khan stabbed to death.", wiki: "Ataga_Khan"}
+- {id: sabz-burj, name: Sabz Burj, at: [28.59317, 77.24364], turn: 0, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 14, height: 10, plan: octagon, colour: plaster, dome: {diameter: 11, top: 22, surface: blue}}, phases: [[1535, now, whole]],
+   built: "about 1530", text: "An early Mughal tomb with a dome of blue tiles, on a roundabout today.", wiki: "Sabz_Burj"}
+- {id: isa-khan, name: Tomb of Isa Khan, at: [28.59224, 77.24618], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 16, height: 9, plan: octagon, verandah: true, colour: grey, dome: {diameter: 12, top: 22, surface: grey}}, phases: [[1548, now, whole]],
+   built: "1547 to 1548", text: "The tomb of a noble at the court of Sher Shah Suri, in a garden with walls. A village stood inside the walls until the 1920s.", wiki: "Tomb_of_Isa_Khan"}
+- {id: bu-halima, name: Bu Halima’s gate, at: [28.59321, 77.24883], turn: 270, rank: 4, evidence: standing, shape: {kind: darwaza, width: 14, depth: 10, height: 10, colour: grey, chhatris: false}, phases: [[1560, now, whole]],
+   built: "early 16th century", text: "The gate of the garden of Bu Halima, through which visitors walk to Humayun’s tomb today.", wiki: "Humayun's_tomb"}
+- {id: arab-sarai, name: Gate of Arab Sarai, at: [28.59129, 77.24820], turn: 0, rank: 4, evidence: standing, shape: {kind: darwaza, width: 16, depth: 10, height: 13, colour: red, chhatris: false}, phases: [[1561, now, whole]],
+   built: "about 1561", text: "The gate of the lodgings of the craftsmen who built Humayun’s tomb.", wiki: "Humayun's_tomb"}
+- {id: humayun, name: Humayun’s Tomb, at: [28.59329, 77.25065], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: mausoleum, side: 47, height: 21, plan: chamfered, colour: red, plinth: [91, 7], chhatris: 5, dome: {diameter: 26, top: 42, surface: white}}, phases: [[1570, now, whole]],
+   built: "1565 to 1572, for Humayun’s widow Bega Begum", text: "The first garden tomb in India, of red sandstone and white marble, 47 metres high on a terrace with 56 cells. The Taj Mahal was built after its example. In 1857 Bahadur Shah Zafar hid here and gave himself up to the British.", wiki: "Humayun's_tomb"}
+- {id: barber, name: Barber’s Tomb, at: [28.59227, 77.25190], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 9, height: 7, colour: red, plinth: [14, 2], dome: {diameter: 7, top: 15, surface: white}}, phases: [[1590, now, whole]],
+   built: "1590 to 1591", text: "A small tomb in the garden of Humayun’s tomb. Tradition says the emperor’s barber lies here.", wiki: "Humayun's_tomb"}
+- {id: nila-gumbad, name: Nila Gumbad, at: [28.59190, 77.25314], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 12, height: 9, plan: octagon, colour: plaster, dome: {diameter: 9, top: 18, surface: blue}}, phases: [[1625, now, whole]],
+   built: "about 1625", text: "A tomb with a dome of blue tiles, just outside the garden of Humayun’s tomb.", wiki: "Nila_Gumbad"}
+- {id: khan-i-khanan, name: Tomb of Abdul Rahim Khan-i-Khanan, at: [28.58806, 77.24802], turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 22, height: 14, colour: red, plinth: [32, 4], chhatris: 4, dome: {diameter: 14, top: 31, surface: grey}}, phases: [[1627, 1753, whole, {kind: mausoleum, side: 22, height: 14, colour: white, plinth: [32, 4], chhatris: 4, dome: {diameter: 14, top: 31, surface: white}}], [1753, now, whole]],
+   built: "1598, for the wife of the poet and general Abdul Rahim; he was buried here in 1627", text: "Its marble and red sandstone were stripped in 1753 for the tomb of Safdarjung.", wiki: "Abdul_Rahim_Khan-i-Khanan"}
+
+# Dinpanah and Shergarh
+- {id: qila-kuhna, name: Qila-i-Kuhna Mosque, at: [28.60950, 77.24497], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: masjid, width: 51, depth: 15, height: 12, hall: [51, 15, 12], court: false, domes: 1, dome: {diameter: 12, top: 25, surface: grey}, colour: red}, phases: [[1541, now, whole]],
+   built: "1541, by Sher Shah Suri", text: "A mosque of a single hall with five tall arches of red and buff sandstone and white marble.", wiki: "Qila-i-Kuhna_Mosque"}
+- {id: sher-mandal, name: Sher Mandal, at: [28.60866, 77.24506], turn: 0, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 9, height: 12, plan: octagon, colour: red, chhatris: 2, dome: {diameter: 6, top: 18, surface: white}}, phases: [[1545, now, whole]],
+   built: "about 1541 to 1545", text: "A tower of two storeys that Humayun used as his library. He fell down its steep stairs in 1556 and died of his wounds.", wiki: "Sher_Mandal"}
+- {id: bara-darwaza, name: Bara Darwaza, at: [28.60885, 77.24230], turn: 270, rank: 3, evidence: standing, shape: {kind: darwaza, width: 34, depth: 20, height: 18, towers: 21, colour: red}, phases: [[1538, now, whole]],
+   built: "about 1538", text: "The great gate on the west of Purana Qila, through which visitors still enter.", wiki: "Purana_Qila"}
+- {id: humayun-darwaza, name: Humayun Darwaza, at: [28.60688, 77.24546], turn: 180, rank: 4, evidence: standing, shape: {kind: darwaza, width: 30, depth: 18, height: 17, towers: 20, colour: red}, phases: [[1538, now, whole]],
+   built: "about 1538", text: "The southern gate of Purana Qila.", wiki: "Purana_Qila"}
+- {id: talaqi-darwaza, name: Talaqi Darwaza, at: [28.61172, 77.24165], turn: 0, rank: 4, evidence: standing, shape: {kind: darwaza, width: 30, depth: 18, height: 17, towers: 20, colour: red}, phases: [[1538, now, whole]],
+   built: "about 1538", text: "The northern gate of Purana Qila, closed for centuries. Its name means the forbidden gate.", wiki: "Purana_Qila"}
+- {id: lal-darwaza, name: Lal Darwaza, at: [28.60869, 77.23903], turn: 90, rank: 4, evidence: standing, shape: {kind: darwaza, width: 18, depth: 12, height: 15, towers: 16, colour: red}, phases: [[1545, now, whole]],
+   built: "about 1545", text: "A gate of the city of Sher Shah, across the road from Purana Qila.", wiki: "Gates_of_Delhi"}
+- {id: khooni-darwaza, name: Khooni Darwaza, at: [28.63599, 77.24102], turn: 90, rank: 3, evidence: standing, shape: {kind: darwaza, width: 14, depth: 10, height: 15, towers: 15, colour: grey, chhatris: false}, phases: [[1545, now, whole]],
+   earlier: ["Kabuli Darwaza", 1857], built: "about 1540 to 1545", text: "A gate of Sher Shah’s city. Its name means the bloody gate. Here a British officer, William Hodson, shot three Mughal princes in 1857.", wiki: "Khooni_Darwaza"}
+
+# Shahjahanabad and the Red Fort
+- {id: lahori-gate, name: Lahori Gate, at: [28.65590, 77.23873], turn: 270, rank: 2, evidence: standing, shape: {kind: darwaza, width: 42, depth: 30, height: 20, towers: 24, colour: red}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The main gate of the Red Fort, facing Lahore. The prime minister raises the flag above it every Independence Day, as Nehru first did on 16 August 1947.", wiki: "Red_Fort"}
+- {id: fort-delhi-gate, name: Delhi Gate of the Red Fort, at: [28.65223, 77.24017], turn: 180, rank: 4, evidence: standing, shape: {kind: darwaza, width: 40, depth: 28, height: 19, towers: 23, colour: red}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The southern gate of the fort, towards the Jama Masjid, through which the emperor rode to Friday prayers.", wiki: "Red_Fort"}
+- {id: naubat-khana, name: Naubat Khana, at: [28.65579, 77.24099], turn: 270, rank: 4, evidence: standing, shape: {kind: darwaza, width: 30, depth: 15, height: 16, towers: 16, colour: red, chhatris: false}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The drum house, where music was played five times a day. Visitors left their elephants here.", wiki: "Red_Fort"}
+- {id: diwan-i-am, name: Diwan-i-Am, at: [28.65572, 77.24230], turn: 270, rank: 2, evidence: standing, shape: {kind: pavilion, width: 54, depth: 24, height: 11, colour: red, open: true, chhatris: true}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The hall of public audience, where the emperor sat on a throne under a canopy of marble. It was coated with white polished plaster, which is mostly lost.", wiki: "Diwan-i-Am_(Red_Fort)"}
+- {id: rang-mahal, name: Rang Mahal, at: [28.65568, 77.24353], turn: 90, rank: 3, evidence: standing, shape: {kind: pavilion, width: 50, depth: 25, height: 8, colour: white, open: true}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The palace of the emperor’s wives, with a channel of water, the stream of paradise, running through it.", wiki: "Rang_Mahal"}
+- {id: mumtaz-mahal, name: Mumtaz Mahal, at: [28.65452, 77.24342], turn: 90, rank: 4, evidence: standing, shape: {kind: pavilion, width: 40, depth: 20, height: 7, colour: white}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "Part of the women’s palace. The British used it as a prison and a mess. It is a museum today.", wiki: "Red_Fort"}
+- {id: khas-mahal, name: Khas Mahal, at: [28.65613, 77.24358], turn: 90, rank: 4, evidence: standing, shape: {kind: pavilion, width: 30, depth: 20, height: 8, colour: white, chhatris: true}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The emperor’s own rooms. From its tower on the river he showed himself to the people every morning.", wiki: "Khas_Mahal"}
+- {id: diwan-i-khas, name: Diwan-i-Khas, at: [28.65647, 77.24358], turn: 270, rank: 2, evidence: standing, shape: {kind: pavilion, width: 27, depth: 20, height: 9, colour: white, open: true, chhatris: true}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The hall of private audience, of white marble inlaid with stones. The Peacock Throne stood here until Nader Shah carried it to Persia in 1739. On its ceiling is written, if there is paradise on earth, it is this.", wiki: "Diwan-i-Khas_(Red_Fort)"}
+- {id: hammam, name: Hammam, at: [28.65682, 77.24353], turn: 90, rank: 4, evidence: standing, shape: {kind: pavilion, width: 26, depth: 20, height: 7, colour: white}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "The emperor’s baths, with floors of marble inlaid with flowers.", wiki: "Red_Fort"}
+- {id: moti-masjid, name: Moti Masjid, at: [28.65685, 77.24314], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 20, depth: 24, height: 5, plinth: 1, hall: [18, 9, 7], domes: 3, dome: {diameter: 6, top: 17, bulb: true, surface: white}, colour: white}, phases: [[1660, now, whole]],
+   built: "1659 to 1660, for Aurangzeb", text: "The pearl mosque, a small mosque of white marble for the emperor himself. Its domes were of gilded copper until 1857.", wiki: "Moti_Masjid_(Red_Fort)"}
+- {id: shahi-burj, name: Shah Burj, at: [28.65850, 77.24372], turn: 90, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 12, height: 13, plan: octagon, colour: white, chhatris: 2, dome: {diameter: 6, top: 19, surface: white}}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "A tower of eight sides at the north-east corner of the fort, where the stream of paradise began.", wiki: "Red_Fort"}
+- {id: zafar-mahal-fort, name: Zafar Mahal in the Red Fort, at: [28.65778, 77.24264], turn: 0, rank: 4, evidence: standing, shape: {kind: pavilion, width: 12, depth: 12, height: 6, colour: red}, phases: [[1842, now, whole]],
+   built: "1842, for Bahadur Shah Zafar", text: "A small pavilion of red sandstone that stood in the middle of a tank in the garden.", wiki: "Hayat_Bakhsh_Bagh"}
+- {id: sawan, name: Sawan Pavilion, osm: w320353007, turn: 0, rank: 4, evidence: standing, shape: {kind: pavilion, width: 12, depth: 12, height: 6, colour: white}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "Named after the first month of the rains. Water fell over niches lit with lamps.", wiki: "Hayat_Bakhsh_Bagh"}
+- {id: bhadon, name: Bhadon Pavilion, osm: w320353006, turn: 180, rank: 4, evidence: standing, shape: {kind: pavilion, width: 12, depth: 12, height: 6, colour: white}, phases: [[1648, now, whole]],
+   built: "1639 to 1648", text: "Named after the second month of the rains, facing its twin across the garden.", wiki: "Hayat_Bakhsh_Bagh"}
+- {id: barracks-1, name: Barracks of the Red Fort, osm: w80429788, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 4.2}, phases: [[1863, now, whole]],
+   built: "after 1857", text: "The British pulled down most of the palace after 1857 and built barracks for their soldiers in its place.", wiki: "Red_Fort"}
+- {id: barracks-2, name: Barracks of the Red Fort, osm: w80429844, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 4.2}, phases: [[1863, now, whole]], built: "after 1857", text: "One of the British barracks in the fort. The army left it in 2003.", wiki: "Red_Fort"}
+- {id: barracks-3, name: Barracks of the Red Fort, osm: w80429889, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 4.2}, phases: [[1863, now, whole]], built: "after 1857", text: "One of the British barracks in the fort, now a museum.", wiki: "Red_Fort"}
+- {id: barracks-4, name: Barracks of the Red Fort, osm: w80429891, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 4.2}, phases: [[1863, now, whole]], built: "after 1857", text: "One of the British barracks in the fort, now a museum.", wiki: "Red_Fort"}
+- {id: jama-masjid, name: Jama Masjid, at: [28.65070, 77.23360], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: masjid, width: 96, depth: 96, height: 7, plinth: 10, hall: [61, 27, 13], domes: 3, dome: {diameter: 18, top: 45, bulb: true, striped: true}, minarets: 50, gates: 22, colour: red}, phases: [[1656, now, whole]],
+   built: "1650 to 1656, for Shah Jahan", text: "One of the largest mosques in India, on a platform 10 metres above the city. Two tall minarets stand beside three domes of white marble with black stripes. Three gates open on wide steps.", wiki: "Jama_Masjid,_Delhi"}
+- {id: fatehpuri, name: Fatehpuri Masjid, at: [28.65668, 77.22263], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 70, depth: 70, height: 6, plinth: 1, hall: [50, 18, 12], domes: 1, dome: {diameter: 15, top: 30, bulb: true, surface: red}, minarets: 28, gates: 12, colour: red}, phases: [[1650, now, whole]],
+   built: "1650, for Fatehpuri Begum, a wife of Shah Jahan", text: "The mosque at the west end of Chandni Chowk. The British sold it to a merchant after 1857 and gave it back in 1877.", wiki: "Fatehpuri_Mosque"}
+- {id: sunehri, name: Sunehri Masjid, at: [28.65606, 77.23190], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: masjid, width: 16, depth: 14, height: 8, plinth: 3, hall: [16, 10, 8], court: false, domes: 3, dome: {diameter: 5, top: 17, bulb: true, surface: gold}, minarets: 21, colour: buff}, phases: [[1721, now, whole]],
+   built: "1721", text: "A small mosque with three gilded domes on Chandni Chowk. In 1739 Nader Shah watched from its roof as his soldiers killed thousands of people in the city.", wiki: "Sunehri_Masjid_(Chandni_Chowk)"}
+- {id: sis-ganj, name: Gurdwara Sis Ganj Sahib, osm: w265824668, turn: 180, rank: 3, evidence: standing, shape: {kind: outline, height: 14, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 10, top: 28, surface: gold}]},
+   phases: [[1783, 1930, early, {kind: mausoleum, side: 12, height: 7, colour: white, dome: {diameter: 6, top: 15, bulb: true, surface: white}}], [1930, now, whole]],
+   built: "1783, rebuilt from 1930", text: "Where the ninth Sikh Guru, Tegh Bahadur, was beheaded in 1675 on the orders of Aurangzeb.", wiki: "Gurdwara_Sis_Ganj_Sahib"}
+- {id: jain-mandir, name: Shri Digambar Jain Lal Mandir, at: [28.65573, 77.23612], turn: 270, rank: 4, evidence: standing, shape: {kind: hindu, width: 22, depth: 30, height: 9, top: 20}, phases: [[1656, now, whole]],
+   built: "1656, rebuilt in the 19th century", text: "The oldest Jain temple of Delhi, of red sandstone, across from the Red Fort. A hospital for birds is in its courtyard.", wiki: "Sri_Digambar_Jain_Lal_Mandir"}
+- {id: kashmiri-gate, name: Kashmiri Gate, at: [28.66684, 77.22902], turn: 0, rank: 2, evidence: standing, shape: {kind: darwaza, width: 30, depth: 16, height: 12, towers: 12, colour: grey, chhatris: false}, phases: [[1835, now, whole]],
+   built: "about 1650, rebuilt in 1835", text: "The northern gate of Shahjahanabad, on the road to Kashmir. On 14 September 1857 British engineers blew it open to storm the city.", wiki: "Kashmiri_Gate,_Delhi"}
+- {id: kashmiri-gate-old, name: Kashmiri Gate, at: [28.66684, 77.22902], turn: 0, rank: 2, evidence: inferred, shape: {kind: darwaza, width: 22, depth: 14, height: 12, towers: 13, colour: grey}, phases: [[1650, 1835, whole]],
+   built: "about 1650", text: "The northern gate of Shahjahanabad, on the road to Kashmir.", wiki: "Kashmiri_Gate,_Delhi"}
+- {id: ajmeri-gate, name: Ajmeri Gate, at: [28.64629, 77.22401], turn: 225, rank: 3, evidence: standing, shape: {kind: darwaza, width: 24, depth: 14, height: 13, towers: 14, colour: grey, chhatris: false}, phases: [[1650, now, whole]],
+   built: "about 1650", text: "The south-western gate of the walled city, on the road to Ajmer.", wiki: "Gates_of_Delhi"}
+- {id: turkman-gate, name: Turkman Gate, at: [28.64228, 77.23269], turn: 180, rank: 3, evidence: standing, shape: {kind: darwaza, width: 24, depth: 14, height: 13, towers: 14, colour: grey, chhatris: false}, phases: [[1650, now, whole]],
+   built: "about 1650", text: "A gate named after the Sufi Shah Turkman. In 1976, during the Emergency, police fired on people here who resisted the demolition of their houses.", wiki: "Gates_of_Delhi"}
+- {id: delhi-gate, name: Delhi Gate, at: [28.64118, 77.24056], turn: 180, rank: 3, evidence: standing, shape: {kind: darwaza, width: 24, depth: 14, height: 13, towers: 14, colour: grey, chhatris: false}, phases: [[1650, now, whole]],
+   built: "about 1650", text: "The southern gate of the walled city, towards the older cities of Delhi.", wiki: "Delhi_Gate,_Delhi"}
+- {id: qudsia-gate, name: Gate of Qudsia Bagh, at: [28.67083, 77.22895], turn: 270, rank: 4, evidence: standing, shape: {kind: darwaza, width: 22, depth: 12, height: 14, towers: 14, colour: plaster, chhatris: false}, phases: [[1748, now, whole]],
+   built: "1748, for Qudsia Begum", text: "The gate of the garden palace of the mother of the emperor Ahmad Shah, by the river. Much of the palace was destroyed in 1857.", wiki: "Qudsia_Bagh"}
+- {id: roshanara-tomb, name: Tomb of Roshanara, at: [28.67365, 77.20034], turn: 0, rank: 4, evidence: standing, shape: {kind: pavilion, width: 22, depth: 22, height: 7, colour: plaster, chhatris: true}, phases: [[1671, now, whole]],
+   built: "1650 to 1671", text: "The garden pavilion where Roshanara, a daughter of Shah Jahan, is buried.", wiki: "Roshanara_Bagh"}
+- {id: dara-library, name: Library of Dara Shikoh, at: [28.66347, 77.23305], turn: 180, rank: 4, evidence: standing, shape: {kind: palace, width: 40, depth: 30, height: 11, courts: 1, wing: 14, colour: plaster, roof: flat}, phases: [[1643, now, whole]],
+   built: "1637 to 1643, rebuilt by the British", text: "Built for Shah Jahan’s eldest son, who translated the Upanishads. Later it was the house of the British Resident and a college. Today it holds the archaeology of Delhi.", wiki: "Dara_Shikoh"}
+- {id: jantar-mantar, name: Jantar Mantar, at: [28.62705, 77.21660], turn: 0, rank: 2, evidence: standing, shape: {kind: steps, width: 6, depth: 34, height: 21}, phases: [[1724, now, whole]],
+   built: "1724, by Maharaja Jai Singh II", text: "An observatory with instruments of brick and plaster as large as buildings. The largest, a sundial with a triangle 21 metres high, tells the time to about two minutes.", wiki: "Jantar_Mantar,_New_Delhi"}
+- {id: agrasen-baoli, name: Agrasen ki Baoli, at: [28.62608, 77.22501], turn: 0, rank: 3, evidence: standing, shape: {kind: basin, width: 15, depth: 60, height: 2, dry: true}, phases: [[1400, now, whole]],
+   built: "probably 14th century, rebuilt later", text: "A step well 60 metres long, with 108 steps down to the water.", wiki: "Agrasen_Ki_Baoli"}
+- {id: safdarjung, name: Safdarjung’s Tomb, at: [28.58924, 77.21060], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 28, height: 17, colour: buff, plinth: [50, 3], towers: 27, dome: {diameter: 17, top: 31, bulb: true, surface: white}}, phases: [[1754, now, whole]],
+   built: "1754", text: "The last great garden tomb of the Mughals, for a prime minister of the empire, built of stone taken from older tombs.", wiki: "Tomb_of_Safdar_Jang"}
+
+# The British city
+- {id: st-james, name: St James’ Church, at: [28.66571, 77.23104], turn: 270, rank: 3, evidence: standing, shape: {kind: church, width: 26, depth: 34, height: 10, transept: 30, dome: {diameter: 10, top: 25, along: 0}}, phases: [[1836, now, whole]],
+   built: "1836, for James Skinner", text: "The oldest church in Delhi, built by a soldier of Scottish and Rajput birth. Its dome carries a gilded cross.", wiki: "St._James'_Church,_Delhi"}
+- {id: flagstaff, name: Flagstaff Tower, at: [28.68797, 77.21816], turn: 0, rank: 4, evidence: standing, shape: {kind: tower, side: 7, height: 10, stone: true}, phases: [[1828, now, whole]],
+   built: "1828", text: "A signal tower on the Ridge. British families fled to it on 11 May 1857 when the soldiers of Meerut reached Delhi.", wiki: "Flagstaff_Tower"}
+- {id: ajitgarh, name: Mutiny Memorial, at: [28.67136, 77.21076], turn: 0, rank: 3, evidence: standing, shape: {kind: pinnacled, side: 8, height: 34, slim: true}, phases: [[1863, now, whole]],
+   earlier: ["Mutiny Memorial", 1972], built: "1863", text: "A Gothic tower of red sandstone on the Ridge, put up by the British for their dead of 1857. In 1972 India renamed it Ajitgarh and added a plaque for those who fought against the British.", wiki: "Mutiny_Memorial"}
+- {id: clock-tower, name: Clock Tower of Chandni Chowk, at: [28.65660, 77.22890], turn: 180, rank: 4, evidence: inferred, shape: {kind: clock, side: 6, height: 34}, phases: [[1870, 1951, whole]],
+   built: "1868 to 1870", text: "A clock tower of red brick in the middle of Chandni Chowk, in front of the Town Hall. It fell in 1951.", wiki: "Chandni_Chowk"}
+- {id: station, name: Old Delhi Railway Station, osm: w1287299123, turn: 0, rank: 3, evidence: standing, shape: {kind: outline, height: 15, wall: brick, roof: flat, storey: 5}, phases: [[1903, now, whole]],
+   built: "1903", text: "A station of red brick like a fort, with towers and battlements. The first trains reached Delhi in 1867, over the bridge across the Yamuna.", wiki: "Delhi_Junction_railway_station"}
+- {id: viceregal-lodge, name: Viceregal Lodge, at: [28.68894, 77.21359], turn: 90, rank: 4, evidence: standing, shape: {kind: palace, width: 60, depth: 30, height: 12, courts: 1, wing: 14, colour: plaster, roof: flat}, phases: [[1912, now, whole]],
+   built: "1912", text: "The viceroy’s house while New Delhi was built. Today it is the office of the head of the University of Delhi.", wiki: "Delhi_University"}
+- {id: coronation, name: Coronation Memorial, at: [28.72282, 77.19683], turn: 180, rank: 3, evidence: standing, shape: {kind: obelisk, height: 20}, phases: [[1911, now, whole]],
+   built: "1911", text: "On this field the British held the Delhi Durbars of 1877, 1903 and 1911. At the last, King George V announced that the capital would move from Calcutta to Delhi. Statues of British rulers were brought here after independence.", wiki: "Coronation_Park,_Delhi"}
+
+# New Delhi
+- {id: rashtrapati-bhavan, name: Rashtrapati Bhavan, osm: r5354966, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat, storey: 6, domes: [{at: [0, 0], diameter: 24, top: 55, surface: stone}]}, phases: [[1929, now, whole]],
+   earlier: ["Viceroy’s House", 1950], built: "1912 to 1929, by Edwin Lutyens", text: "The house of the viceroy, and since 1950 of the president of India, with 340 rooms. Its dome mixes the shape of a Buddhist stupa with that of Rome’s Pantheon. It is of cream sandstone above red.", wiki: "Rashtrapati_Bhavan"}
+- {id: north-block, name: North Block, osm: r5507630, turn: 180, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: travertine, roof: flat, storey: 5, domes: [{at: [0, 0], diameter: 14, top: 42, surface: stone}]}, phases: [[1931, now, whole]],
+   built: "1912 to 1931, by Herbert Baker", text: "One of the two secretariats on Raisina Hill. The ministries of finance and home affairs work here.", wiki: "Secretariat_Building,_New_Delhi"}
+- {id: south-block, name: South Block, osm: r5507631, turn: 0, rank: 3, evidence: standing, shape: {kind: outline, height: 22, wall: travertine, roof: flat, storey: 5, domes: [{at: [0, 0], diameter: 14, top: 42, surface: stone}]}, phases: [[1931, now, whole]],
+   built: "1912 to 1931, by Herbert Baker", text: "The other secretariat, with the offices of the prime minister and of defence and foreign affairs.", wiki: "Secretariat_Building,_New_Delhi"}
+- {id: parliament, name: Samvidhan Sadan, osm: r6087635, turn: 0, rank: 2, evidence: standing, shape: {kind: outline, height: 21, wall: travertine, roof: flat, storey: 7}, phases: [[1927, now, whole]],
+   earlier: ["Parliament House", 2023], built: "1921 to 1927, by Edwin Lutyens and Herbert Baker", text: "A round building with 144 columns around it. The Constituent Assembly wrote India’s constitution here, and Parliament met in it until 2023.", wiki: "Old_Parliament_House,_New_Delhi"}
+- {id: new-parliament, name: Parliament House, osm: r12737019, turn: 0, rank: 2, evidence: standing, shape: {kind: outline, height: 26, wall: travertine, roof: flat, storey: 6}, phases: [[2023, now, whole]],
+   built: "2020 to 2023", text: "The new building of India’s parliament, a triangle of red and cream sandstone.", wiki: "Parliament_House,_New_Delhi"}
+- {id: india-gate, name: India Gate, at: [28.61293, 77.22949], turn: 90, rank: 1, evidence: standing, shape: {kind: arch, width: 30, depth: 10, height: 42, openings: 1}, phases: [[1931, now, whole]],
+   earlier: ["All India War Memorial", 1947], built: "1921 to 1931, by Edwin Lutyens", text: "An arch 42 metres high for the soldiers of the British Indian Army who died in the First World War and the Afghan war of 1919. About 13,000 of their names are carved on it.", wiki: "India_Gate"}
+- {id: canopy, name: Canopy near India Gate, at: [28.61284, 77.23114], turn: 270, rank: 4, evidence: standing, shape: {kind: shrine, side: 10, foot: 3, height: 22, square: true}, phases: [[1936, now, whole]],
+   built: "1936", text: "A stone canopy that held a statue of George V until 1968. Since 2022 a statue of Subhas Chandra Bose stands in it.", wiki: "India_Gate"}
+- {id: sacred-heart, name: Sacred Heart Cathedral, osm: w80926769, turn: 180, rank: 4, evidence: standing, shape: {kind: church, width: 24, depth: 52, height: 14, towers: 2}, phases: [[1934, now, whole]],
+   built: "1930 to 1934", text: "The Catholic cathedral of New Delhi, in the Italian style.", wiki: "Sacred_Heart_Cathedral,_New_Delhi"}
+- {id: redemption, name: Cathedral Church of the Redemption, at: [28.61797, 77.20188], turn: 180, rank: 4, evidence: standing, shape: {kind: church, width: 26, depth: 52, height: 13, transept: 36, tower: {x: 0, y: 0, side: 12, height: 30}}, phases: [[1935, now, whole]],
+   built: "1927 to 1935", text: "The church of the viceroys, near the secretariats, after a church of Palladio in Venice.", wiki: "Cathedral_Church_of_the_Redemption"}
+- {id: bangla-sahib, name: Gurdwara Bangla Sahib, at: [28.62632, 77.20909], turn: 180, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 32, height: 10, colour: white, chhatris: 4, dome: {diameter: 14, top: 30, bulb: true, surface: gold}}, phases: [[1783, 1945, early, {kind: mausoleum, side: 14, height: 7, colour: white, dome: {diameter: 7, top: 16, bulb: true, surface: white}}], [1945, now, whole]],
+   built: "1783, rebuilt in the 20th century", text: "Where the eighth Sikh Guru, Har Krishan, cared for the sick in a smallpox epidemic in 1664, in the house of the Raja of Amber. The water of its tank is thought to heal.", wiki: "Gurdwara_Bangla_Sahib"}
+- {id: birla-mandir, name: Laxminarayan Temple, at: [28.63280, 77.19970], turn: 90, rank: 3, evidence: standing, shape: {kind: hindu, width: 40, depth: 50, height: 12, top: 49}, phases: [[1939, now, whole]],
+   earlier: ["Birla Mandir", 1939], built: "1933 to 1939, paid for by the Birla family", text: "A temple of Vishnu and Lakshmi. Mahatma Gandhi opened it on the condition that people of every caste could enter.", wiki: "Laxminarayan_Temple"}
+- {id: national-stadium, name: Major Dhyan Chand National Stadium, osm: w58719551, turn: 90, rank: 4, evidence: standing, shape: {kind: outline, height: 12, wall: concrete, roof: grass}, phases: [[1933, now, whole]],
+   earlier: ["Irwin Amphitheatre", 1951], built: "1933", text: "The first Asian Games were held here in 1951.", wiki: "Major_Dhyan_Chand_National_Stadium"}
+- {id: teen-murti, name: Teen Murti Bhavan, at: [28.60279, 77.19877], turn: 90, rank: 4, evidence: standing, shape: {kind: palace, width: 60, depth: 40, height: 12, courts: 1, wing: 12, colour: plaster, roof: flat}, phases: [[1930, now, whole]],
+   built: "1929 to 1930", text: "The house of the British commander in chief, then of Jawaharlal Nehru while he was prime minister, from 1948 to 1964. Today it is a museum of the prime ministers.", wiki: "Teen_Murti_Bhavan"}
+
+# India since 1947
+- {id: raj-ghat, name: Raj Ghat, at: [28.64060, 77.24950], turn: 0, rank: 2, evidence: standing, shape: {kind: court, width: 28, depth: 28, height: 1.2, porch: 0, ground: grass, open: true}, phases: [[1948, now, whole]],
+   built: "1948", text: "A platform of black marble where Mahatma Gandhi was cremated on 31 January 1948, the day after he was shot. An eternal flame burns at one end.", wiki: "Raj_Ghat_and_associated_memorials"}
+- {id: supreme-court, name: Supreme Court of India, osm: r5492821, turn: 270, rank: 3, evidence: standing, shape: {kind: outline, height: 20, wall: travertine, roof: flat, storey: 5, domes: [{at: [0, 0], diameter: 16, top: 37, surface: stone}]}, phases: [[1958, now, whole]],
+   built: "1958", text: "The building of India’s highest court has the shape of a pair of scales.", wiki: "Supreme_Court_of_India"}
+- {id: jln-stadium, name: Jawaharlal Nehru Stadium, at: [28.58277, 77.23442], turn: 0, rank: 3, evidence: standing, shape: {kind: stadium, length: 300, width: 240, height: 32, field: [80, 125], roof: true}, phases: [[1982, now, whole]],
+   built: "1982, for the Asian Games, roofed in 2010", text: "The stadium of the Asian Games of 1982 and the Commonwealth Games of 2010, with about 60,000 seats.", wiki: "Jawaharlal_Nehru_Stadium,_Delhi"}
+- {id: lotus-temple, name: Lotus Temple, at: [28.55336, 77.25862], turn: 0, rank: 1, evidence: standing, shape: {kind: petals, diameter: 70, height: 34}, phases: [[1986, now, whole]],
+   built: "1986", text: "A house of worship of the Baháʼí Faith, open to people of every religion. Its 27 petals are clad in white marble from Greece.", wiki: "Lotus_Temple"}
+- {id: akshardham, name: Swaminarayan Akshardham, osm: w400921719, turn: 270, rank: 2, evidence: standing, shape: {kind: hindu, width: 96, depth: 109, height: 18, top: 43}, phases: [[2005, now, whole]],
+   built: "2000 to 2005", text: "A Hindu temple of pink sandstone and white marble, carved by thousands of craftsmen, by the Yamuna.", wiki: "Swaminarayan_Akshardham_(Delhi)"}
+- {id: bharat-mandapam, name: Bharat Mandapam, osm: w1248079205, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 32, wall: glass, roof: flat, storey: 8}, phases: [[2023, now, whole]],
+   built: "2023", text: "A hall for congresses on the old fairground of Pragati Maidan, where the G20 met in 2023.", wiki: "Bharat_Mandapam"}
+- {id: signature-bridge, name: Signature Bridge, at: [28.70550, 77.23370], turn: 90, rank: 2, evidence: standing, shape: {kind: hanging, length: 575, side: 12, width: 35, deck: 16, height: 154, leaning: true}, phases: [[2018, now, whole]],
+   built: "2010 to 2018", text: "A bridge across the Yamuna that hangs from a single bent pylon of steel, 154 metres high.", wiki: "Signature_Bridge"}

@@ -9,6 +9,7 @@ from atlas.derivations import (
     athens,
     cairo,
     constantinople,
+    delhi,
     gapslip,
     glac1d,
     ice6g,
@@ -37,4 +38,5 @@ DERIVATIONS = {
     "athens": athens.STEPS,
     "london": london.STEPS,
     "cairo": cairo.STEPS,
+    "delhi": delhi.STEPS,
 }
