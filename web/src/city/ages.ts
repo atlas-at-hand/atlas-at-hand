@@ -31,6 +31,8 @@ export interface Ground {
   green: number;
   /** 1 where the country beyond the river's valley is desert. */
   dry?: number;
+  /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
+  slopes?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
   /** Where marsh lies: below which height in metres, up to which one it thins out, and between which distances from the middle it ends. */
@@ -286,5 +288,33 @@ export const GROUNDS: Record<CityId, Ground> = {
     green: 1,
     roofs: [[0.52, 0.47, 0.41], [0.50, 0.50, 0.48]],
     wetland: [124, 127, 6_000, 13_000],
+  },
+  cusco: {
+    // Maize and potatoes on the valley floor and on terraces and fields up the slopes, puna grass above, few trees until
+    // eucalyptus was planted on the hills from the late 19th century (the trees in the tiles).
+    ages: (year) => {
+      const modern = smooth(1940, 1990, year);
+      return {
+        tilled: between([[-1000, 0.3], [900, 0.45], [1440, 0.85], [1540, 0.6], [1700, 0.7], [1900, 0.75]], year),
+        wild: 0.15,
+        modern,
+        marsh: 0,
+        // Some Inca streets were paved, and the Spanish city's were cobbled. The old city keeps its stones.
+        stone: between([[1400, 0.1], [1460, 0.5], [1540, 0.4], [1700, 0.6], [1900, 0.7]], year),
+        asphalt: smooth(1950, 1990, year),
+        // The Inca set the streams in channels of stone, without banks of sand.
+        quays: between([[1440, 0], [1470, 0.7]], year),
+        fresh: smooth(1950, 1990, year),
+        // The siege of 1536 burned the city, and it emptied as its people died of disease.
+        thin: between([[1530, 0], [1537, 0.45], [1570, 0.25], [1620, 0.05]], year),
+        // Gardens of maize and potatoes inside the compounds and around the houses of the outer quarters.
+        yards: between([[1300, 0.4], [1500, 0.3], [1900, 0.25], [1970, 0]], year),
+      };
+    },
+    paved: [0, 0, 700, 1300],
+    green: 0.15,
+    slopes: 1,
+    // Thatch, then red tiles.
+    roofs: [[0.56, 0.48, 0.37], [0.53, 0.45, 0.39]],
   },
 };

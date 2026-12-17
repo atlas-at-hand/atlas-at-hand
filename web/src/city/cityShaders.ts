@@ -155,6 +155,8 @@ uniform float yards;
 uniform float green;
 // 1 where only the land that the river waters is green, and desert lies around it.
 uniform float dry;
+// 1 where fields climb slopes.
+uniform float slopes;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -203,14 +205,16 @@ void main() {
   grass *= 0.86 + 0.16 * blades + 0.14 * tufts;
   // Fields and vineyards, each with its own colour and rows.
   vec2 turned = mat2(0.94, 0.34, -0.34, 0.94) * at.xy + 260.0 * vec2(noise(at.xy / 610.0), noise(at.yx / 540.0 + 3.0));
-  vec2 plot = floor(turned / vec2(95.0, 62.0));
+  vec2 plot = floor(turned / mix(vec2(95.0, 62.0), vec2(52.0, 30.0), slopes));
+  // Where fields climb slopes they lie in strips along the lines of equal height.
+  if (slopes > 0.0 && normal.z < 0.985) plot = vec2(floor(turned.x / 45.0), floor(at.z / 5.0) + 4000.0);
   float kind = hash(plot);
   vec3 field = kind < 0.35 ? vec3(0.58, 0.53, 0.31) : kind < 0.6 ? vec3(0.42, 0.46, 0.25) : kind < 0.8 ? vec3(0.49, 0.40, 0.27) : vec3(0.35, 0.42, 0.21);
   // Seen from the air the plots differ less than their crops do close by.
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
-  float flat_ = smoothstep(0.93, 0.99, normal.z);
+  float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
@@ -339,8 +343,9 @@ flat out ivec4 made;
 
 /** One wall of a building: an instance per wall, from one corner of the house to the next. */
 export const WALL_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
-// The middle of the tile, in metres.
+// The middle of the tile, in metres, and the height that the tile's heights count from.
 uniform vec2 tile;
+uniform float datum;
 layout(location = 0) in vec4 ends;
 layout(location = 1) in vec2 heights;
 layout(location = 2) in vec2 years;
@@ -350,26 +355,27 @@ void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
   float along = float(gl_VertexID & 1), up = float(gl_VertexID >> 1);
   vec2 a = ends.xy * 0.1, b = ends.zw * 0.1;
-  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 - sunk());
+  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   float length_ = length(b - a);
   facing = vec3((b.y - a.y) / length_, -(b.x - a.x) / length_, 0.0);
   // Floors count from the lowest ground at the house, which lies 1.5 metres above the foot of its walls.
-  pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - 1.5);
+  pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - datum - 1.5);
   tint = colourAndMaterial.rgb;
   made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), ivec3(patternAndSeed.xyz * 255.0 + 0.5));
 }`;
 
 export const ROOF_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
 uniform vec2 tile;
+uniform float datum;
 layout(location = 0) in vec4 spot;
 layout(location = 2) in vec2 years;
 layout(location = 3) in vec4 colourAndMaterial;
 layout(location = 4) in vec4 normalAndSeed;
 void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
-  at = vec3(tile + spot.xy * 0.1, spot.z * 0.1 - sunk());
+  at = vec3(tile + spot.xy * 0.1, spot.z * 0.1 + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   facing = normalize(normalAndSeed.xyz);

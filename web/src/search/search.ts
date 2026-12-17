@@ -61,6 +61,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   GUM: 'Upper Trading Rows State Department Store', 'Ivan the Great Bell Tower': 'Ivan Veliky', 'Spasskaya Tower': 'Saviour Tower Kremlin clock', 'Dormition Cathedral': 'Assumption Cathedral Uspensky',
   'Moscow State University': 'MGU MSU Lomonosov Seven Sisters', 'Shukhov Tower': 'Shabolovka radio tower', 'Federation Tower': 'Moscow City', 'White House': 'House of Government Moscow',
   'Lubyanka Building': 'KGB FSB', 'Hotel Rossiya': 'Rossiya Hotel Zaryadye', 'Bolshoi Theatre': 'Bolshoy', 'Novodevichy Convent': 'Novodevichy Monastery', 'Sukharev Tower': 'Sukharevskaya',
+  Cusco: 'Cuzco Qosqo Qusqu Inca capital', Coricancha: 'Qorikancha Qurikancha Koricancha Temple of the Sun', 'Santo Domingo': 'Church and Convent of Santo Domingo Cusco',
+  Sacsayhuamán: 'Saqsaywaman Saksaywaman Sacsahuaman', Muyuqmarka: 'Muyucmarca Muyuq Marka', "Q'enqo": 'Qenqo Kenko Qenko', 'Amaru Marka Wasi': 'Temple of the Moon Templo de la Luna',
+  'Cusco Cathedral': 'Catedral del Cusco', 'La Compañía': 'Iglesia de la Compañía de Jesús', Qasana: 'Cassana Casana', Kusicancha: 'Kusikancha Cusicancha', 'Puka Pukara': 'Puca Pucara',
+  'Palace of Inca Roca': 'Hatun Rumiyoc twelve-angled stone', 'Monument to Pachacuti': 'Pachacutec Pachacuteq', 'Estadio Garcilaso': 'Estadio Inca Garcilaso de la Vega',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

@@ -22,7 +22,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
          "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
          "muqarnas", "shaheed", "swords", "shield", "pod",
-         "teocalli", "ballcourt", "baroque",
+         "teocalli", "ballcourt", "baroque", "kancha", "torreon", "rock",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
@@ -35,7 +35,7 @@ OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
-          "teocalli": 6, "ballcourt": 4, "baroque": 3,
+          "teocalli": 6, "ballcourt": 4, "baroque": 3, "kancha": 2,
           "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
@@ -50,7 +50,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     kind = shape["kind"]
     if kind == "outline":
         return outline
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "torreon"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)

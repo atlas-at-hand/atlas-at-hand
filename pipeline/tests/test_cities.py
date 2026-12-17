@@ -44,7 +44,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.CUSCO], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -471,3 +471,38 @@ def test_the_lake_shrinks_and_its_islands_and_bed_are_land():
         assert lake.Dry(found).since(templo) < 1325
         levelled = lake.levelled(ground.Ground(bowl, bowl[100:160, 100:160]), found)
         assert float(levelled.at(*east.coords[0])[0]) == pytest.approx(geography["lake"]["level"], abs=0.01)
+
+
+def test_houses_of_a_city_above_3276_metres_count_from_its_datum(tmp_path):
+    """Cusco lies 3,400 metres up, higher than 16 bits of decimetres reach, so its tiles count from its datum."""
+    with place.visit(place.CUSCO):
+        house = Building(place.rectangle(5, 5, 10, 10, 0).normalize().reverse(), "courtyard", 8, 1700, place.NOW)
+        buildings.write(tmp_path, [house], np.empty((0, 6)), flat(3401.5))
+        numbers = np.frombuffer(gzip.decompress(next(tmp_path.glob("*.bin")).read_bytes()), "<i2")
+        assert numbers[4 + 4] == 0 and numbers[4 + 5] == 15, "foot and floor in decimetres above 3,400 metres"
+
+
+def test_terraces_follow_the_lines_of_equal_height():
+    from atlas.derivations.cusco import terraces
+
+    with place.visit(place.CUSCO):
+        steps = np.linspace(-place.HALF, place.HALF, 400)
+        x, y = np.meshgrid(steps, -steps)
+        slope = ground.Ground(3400 + 0.2 * y, 3400 + 0.2 * y[150:250, 150:250])
+        lines = terraces.contours(shapely.box(-200, -200, 200, 200), slope, 3.0)
+        assert len(lines) > 20
+        for line in lines:
+            points = np.array(line.coords)
+            assert np.ptp(slope.at(points[:, 0], points[:, 1])) < 1.5
+
+
+def test_the_huatanay_winds_until_its_channel_and_early_houses_stand_in_groups():
+    from atlas.derivations.cusco import fabric, rivers
+
+    with place.visit(place.CUSCO):
+        river = shapely.LineString([(-3000, -2000), (3000, -2600)]).buffer(5, cap_style="flat")
+        waters = rivers.waters(place.content("geography"), river)
+        old, now = waters.before(1900), waters.today
+        assert now.equals(river) and old.area > river.area * 1.5 and not old.buffer(1).contains(river)
+        houses = fabric.homestead(shapely.box(0, 0, 30, 30), 1100, 1440, np.random.default_rng(3))
+        assert 2 <= len(houses) <= 5 and all(shapely.box(0, 0, 30, 30).contains(h.shape) for h in houses)

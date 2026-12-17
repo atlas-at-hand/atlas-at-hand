@@ -101,6 +101,10 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.5, 4.2, some('#e6cc84', '#ead9a6', '#ddb0a0', '#bfcac6', '#c6d2b0', '#ece4d4', '#dca684', '#e2c290'), { tiled: 92, roofs: some('#5f7d60', '#6d8a66', '#8e5040', '#9b5c46', '#86898b', '#577261', '#a0644c'), flats: some('#7f8486', '#8a8f90', '#6f7a72') }),
   style(MATERIAL.windows, 3.1, 3.5, some('#dcc8a2', '#cfb68e', '#d9b9a0', '#c9a27f', '#e3d6bc', '#c4b49c', '#d6b98a'), { tiled: 25, roofs: some('#7a7e80', '#6e7274', '#86898a'), flats: some('#7f8283', '#8b8d8c', '#747778') }),
   style(MATERIAL.flats, 3.2, 2.8, some('#dedcd6', '#d2d0c8', '#e6e2da', '#c9cdcc', '#d8d0c2', '#bfc6c8', '#e0d8cc', '#cdd2cf'), { flats: some('#76746f', '#83817b', '#6c6b67', '#8c8983') }),
+  // inca (rooms and walls of fitted grey andesite and limestone in Cusco, with doors and no windows, under steep thatch)
+  style(MATERIAL.blocks, 0, 0, some('#9d978b', '#a8a092', '#918c83', '#b0a898', '#978e80', '#a39b8b'), {
+    roof: MATERIAL.thatch, roofs: some('#a88f5f', '#9a8452', '#b39b6b', '#9e8657', '#a48a5a'), flats: some('#7f7a71', '#888277', '#77736b'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
