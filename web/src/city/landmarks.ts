@@ -18,6 +18,7 @@ import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
+import { belem, cristo, padrao } from './lisbon';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
@@ -199,6 +200,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'bastions': return petersburg.bastions(out, shape, phase);
+    case 'belem': return belem(out, shape);
+    case 'padrao': return padrao(out, shape);
+    case 'cristo': return cristo(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
