@@ -14,11 +14,12 @@ export interface Minaret {
 /**
  * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
  * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ * Or one of Damascus: a square shaft of stone with a small lantern (syrian), or an octagonal one with a tall cap on a square base (needle).
  */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden' | 'syrian' | 'needle';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -77,7 +78,7 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
@@ -306,6 +307,11 @@ export type Shape =
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
   /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
+  | {
+      kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
+      dome: { diameter: number; top: number }; minarets?: Spire[];
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -460,7 +466,7 @@ export interface CityIndex {
   /** The height of the river where the tide reaches it. Land below its old banks is drawn at it while it is water. */
   tide?: number;
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
-  banks?: number;
+  tide_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */

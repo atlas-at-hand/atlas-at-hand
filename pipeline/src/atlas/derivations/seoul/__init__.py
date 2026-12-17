@@ -170,7 +170,7 @@ def _seoul(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": False, "tide": TIDE, "banks": BANKS, "old_years": OLD_YEARS, "shores": earlier.result(),
+        "names": NAMES, "sea": False, "tide": TIDE, "tide_below": BANKS, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], every_water), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }

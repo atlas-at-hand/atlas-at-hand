@@ -91,6 +91,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   Sacsayhuamán: 'Saqsaywaman Saksaywaman Sacsahuaman', Muyuqmarka: 'Muyucmarca Muyuq Marka', "Q'enqo": 'Qenqo Kenko Qenko', 'Amaru Marka Wasi': 'Temple of the Moon Templo de la Luna',
   'Cusco Cathedral': 'Catedral del Cusco', 'La Compañía': 'Iglesia de la Compañía de Jesús', Qasana: 'Cassana Casana', Kusicancha: 'Kusikancha Cusicancha', 'Puka Pukara': 'Puca Pucara',
   'Palace of Inca Roca': 'Hatun Rumiyoc twelve-angled stone', 'Monument to Pachacuti': 'Pachacutec Pachacuteq', 'Estadio Garcilaso': 'Estadio Inca Garcilaso de la Vega',
+  Damascus: 'City of Damascus Dimashq Dimashk al-Sham Sham Damas Damaskus دمشق', 'Umayyad Mosque': 'Great Mosque of Damascus Jami al-Umawi', 'Mausoleum of Saladin': 'Tomb of Saladin Salah al-Din',
+  'Roman arch on Straight Street': 'Via Recta Straight Street', 'Midhat Pasha Souq': 'Straight Street Via Recta Souq Tawil', 'Bab Tuma': 'Bab Touma Gate of Thomas', 'Al-Hamidiyah Souq': 'Hamidiyya Souq Hamidiye',
+  'Nur al-Din Bimaristan': 'Maristan Nuri hospital', 'Sulaymaniyya Takiyya': 'Tekkiye Takiyya Sulaymaniyya', 'Azm Palace': 'Qasr al-Azm', "Khan As'ad Pasha": 'Khan Asad Pasha',
+  'Hejaz railway station': 'Hijaz station', 'Tishreen Palace': 'Teshreen', "People's Palace": 'Qasr al-Shaab Presidential palace', 'Masts on Qasioun': 'Mount Qasioun Jabal Qasyun',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
