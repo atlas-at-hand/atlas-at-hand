@@ -7,6 +7,7 @@ and the orchards of the Ghouta in trees.py.
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 
 import numpy as np
@@ -44,13 +45,15 @@ METHOD = (
     "In the old quarters, outlines larger than 1,200 square metres that cover a whole block of houses are left out, and the houses there are "
     "laid out by rule. Earlier houses are laid out by rule, as many in each century as a quarter is thought to have had. The walls follow today's map and the "
     "district of the old city. The Barada and the canals are today's where the map has them, and drawn by hand where it does not. Canals that run in pipes today are open until 1930. The orchards "
-    "of the Ghouta are laid out by chance over the land the canals water."
+    "of the Ghouta are laid out by chance over the land the canals water, with the trees further apart and larger than in a real orchard, "
+    "so that there are fewer to draw. Towards the edge of the old town more and more lots are gardens, fewer along the main roads, and "
+    "houses stand in broken rows along the roads out of the gates."
 )
 UNCERTAINTY = (
     "The walled city keeps the outline and the main streets of the Roman town, but almost nothing of the Aramaean and Hellenistic towns under it "
     "has been dug, so their size and their houses are estimates. Where the medieval walls are gone, their line is drawn from the district of the "
     "old city and can be wrong by some tens of metres. The quarters outside the walls are drawn from descriptions and from the oldest maps, and "
-    "their edges and the number of their houses in each century are estimates. The canals of the Ghouta are today's where OpenStreetMap maps them, "
+    "their edges and the number of their houses in each century are estimates, and so is which of their lots were gardens. The canals of the Ghouta are today's where OpenStreetMap maps them, "
     "and elsewhere drawn by hand from descriptions; their widths are guesses. No single orchard or ordinary house before 1950 is evidence of one in "
     "that place, and the years and heights of most houses since then are estimates. Many houses of the Ghouta and of the quarters around the city were "
     "damaged or destroyed in the war after 2011, and the outlines show those that were mapped before or after. The ground is today's, estimated from a "
@@ -113,6 +116,11 @@ def _damascus(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     small, drawn, small_land = mosques.minor(rows, heights, old, sites, front=FRONT, minaret="mamluk", oldest=1400, tiled=0.08)
     taken += small_land
     standing = landmarks.cleared(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography), [*taken, *squares, *strips])
+    # An old house of today on a lot that was a garden came only when the town filled up in the late 19th century.
+    late = np.random.default_rng(1870)
+    gardens = fabric.Fray(geography, features).gardens(standing)
+    standing = [dataclasses.replace(b, start=int(late.integers(1870, 1930))) if garden and b.start < fabric.LATE else b
+                for b, garden in zip(standing, gardens, strict=True)]
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     towns = fabric.towns(geography, features, dry, closed, [s for s, _ in green])

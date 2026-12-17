@@ -27,6 +27,15 @@ from atlas.derivations.common import SHARED, worker_count
 TURNS = (750, 1401, 1516, 1860)
 LOT = 260
 WALLED = {"Hariqa", "Christian quarter", "Early town", "Walled city"}
+# Over how many metres inside the edge of the old town gardens take more and more of the lots, how many they take at
+# the edge outside the walls and inside them, how wide a patch of gardens is, and how near a road out of town keeps its houses.
+EDGE = 320.0
+OPEN = (0.8, 0.45)
+PATCH = 230.0
+ROADSIDE = 30.0
+ROADS = {"trunk", "primary", "secondary"}
+# The share of lots that were gardens along the roads out of town.
+ALONG = 0.45
 # Groups of farm houses among the orchards: from and until when, how many groups, and how many houses in each.
 HAMLETS = (((-900, -300, 0, 400), 160, (2, 6)), ((300, 900, 1300, 1500), 200, (2, 7)), ((1300, 1700, 1950, 2000), 260, (2, 8)))
 
@@ -40,6 +49,8 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, green
         # Inside the walls the edge is the wall's. Outside them quarters fray into the orchards.
         if quarter.name in WALLED:
             quarter.area = rough(quarter.area, 10, 160)
+        elif styles[quarter.name] == "road":
+            quarter.area = rough(quarter.area, 30, 220)
         elif styles[quarter.name] not in ("modern",):
             quarter.area = rough(quarter.area, 80, 350)
     old = shapely.union_all([q.area for q in found if styles[q.name] == "old"])
@@ -62,7 +73,67 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, green
             done = dict(zip(order, pool.map(_quarter, order, [seed + i for i in order]), strict=True))
     finally:
         SHARED.clear()
-    return on_land([house for i in range(len(found)) for house in done[i]], dry)
+    fray = Fray(geography, features)
+    houses = [house for i in range(len(found)) for house in done[i]]
+    gardens = fray.gardens(houses)
+    return on_land([house for house, garden in zip(houses, gardens, strict=True) if not garden or house.start >= LATE], dry)
+
+
+# Houses from this year on are those of the growing modern city, which the gardens do not thin.
+LATE = 1900
+
+
+class Fray:
+    """Gardens and orchards between the houses towards the edge of the old town, so that it thins out into the Ghouta.
+
+    Where they lay is a guess. A smooth random field, the same in every age, decides which lots were gardens: none deep
+    inside the town, more and more towards its edge, and fewer along the main roads out of it, where houses stood in a
+    line. Inside the walls fewer lots are gardens than outside them. Along the roads out of town (style `road`) gardens
+    take a share of the lots everywhere, so that the houses stand in broken rows.
+    """
+
+    def __init__(self, geography: dict, features: list, seed: int = 1148):
+        styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
+        areas = [place.area(entry["area"]) for entry in geography["towns"] if styles[entry["name"]] == "old"]
+        self.old = shapely.union_all(areas)
+        self.edge = self.old.boundary
+        self.road = shapely.union_all([place.area(entry["area"]) for entry in geography["towns"] if styles[entry["name"]] == "road"])
+        self.walled = shapely.union_all([place.area(entry["area"]) for entry in geography["towns"] if entry["name"] in WALLED])
+        lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in ROADS]
+        near = self.old.buffer(EDGE)
+        shapely.prepare(near)
+        self.roads = shapely.union_all([line for line in lines if near.intersects(line)]).buffer(ROADSIDE)
+        for shape in (self.old, self.edge, self.road, self.walled, self.roads):
+            shapely.prepare(shape)
+        self.grid = np.random.default_rng(seed).random((int(2 * place.HALF / PATCH) + 2,) * 2)
+
+    def shares(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """The share of lots that were gardens at each place."""
+        points = shapely.points(x, y)
+        inside = shapely.contains(self.old, points)
+        deep = shapely.distance(self.edge, points)
+        most = np.where(shapely.contains(self.walled, points), OPEN[1], OPEN[0])
+        share = np.clip(1 - deep / EDGE, 0, 1) * most * inside
+        share = np.where(~inside & shapely.contains(self.road, points), ALONG, share)
+        return np.where(shapely.intersects(self.roads, points), share * 0.15, share)
+
+    def field(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Smooth noise from 0 to 1, with a little of each lot's own so that the edge of a garden is ragged."""
+        fx, fy = (x + place.HALF) / PATCH, (y + place.HALF) / PATCH
+        i, j = np.clip(fx.astype(int), 0, len(self.grid) - 2), np.clip(fy.astype(int), 0, len(self.grid) - 2)
+        u, v = fx - i, fy - j
+        u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+        g = self.grid
+        smooth = (g[j, i] * (1 - u) + g[j, i + 1] * u) * (1 - v) + (g[j + 1, i] * (1 - u) + g[j + 1, i + 1] * u) * v
+        jitter = (np.sin(np.round(x) * 12.9898 + np.round(y) * 78.233) * 43758.5453) % 1 - 0.5
+        return smooth + 0.16 * jitter
+
+    def gardens(self, houses: list[Building]) -> np.ndarray:
+        """True for each house whose lot was a garden."""
+        if not houses:
+            return np.zeros(0, bool)
+        x, y = np.array([b.shape.centroid.coords[0] for b in houses]).T
+        return self.field(x, y) < self.shares(x, y)
 
 
 def _quarter(i: int, seed: int) -> list[Building]:

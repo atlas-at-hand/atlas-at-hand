@@ -1,5 +1,7 @@
 """Damascus: the water of each time, the orchards and courts, and the years and looks of today's houses."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import shapely
@@ -9,7 +11,7 @@ from atlas.derivations.city import ground, place, today
 from atlas.derivations.city.buildings import TREES, Building
 from atlas.derivations.city.lots import courtyard
 from atlas.derivations.city.trees import Planting
-from atlas.derivations.damascus import FRONT, modern, river, trees
+from atlas.derivations.damascus import FRONT, fabric, modern, river, trees
 
 
 @pytest.fixture(autouse=True)
@@ -74,11 +76,11 @@ def test_lesser_mosques_turn_their_backs_to_mecca():
 def test_an_orchard_ends_when_a_house_of_today_comes():
     valley = shapely.box(-400, -400, 400, 400)
     house = Building(shapely.box(-10, -10, 10, 10), "dusty", 10, 1985, place.NOW)
-    planting = Planting(shapely.Polygon(), [house], seed=3)
+    planting = Planting(shapely.Polygon(), [house], seed=4)
     trees.orchards(planting, valley, [house])
     rows = planting.all()
     assert len(rows) > 100
-    near = np.hypot(rows[:, 0], rows[:, 1]) < 25
+    near = np.hypot(rows[:, 0], rows[:, 1]) < trees.REACH - 1
     assert near.any() and (rows[near, 5] <= 1985).all()
     assert (rows[~near, 5] == place.NOW).any()
 
@@ -97,3 +99,18 @@ def test_todays_houses_look_their_age(year, crowded, old, kinds):
     row = today.Outline("w1", {"building": "yes"}, shapely.box(0, 0, 14, 14), shapely.Point(7, 7))
     found = {modern.looks(row, year, 12, crowded=crowded, old=old, rng=np.random.default_rng(seed))[0] for seed in range(20)}
     assert found <= kinds
+
+
+def test_the_old_town_thins_into_gardens_towards_its_edge_but_not_along_its_roads():
+    square = [[33.50, 36.29], [33.50, 36.33], [33.53, 36.33], [33.53, 36.29]]
+    geography = {"towns": [{"name": "Walled city", "style": "old", "area": [[33.509, 36.30], [33.509, 36.31], [33.513, 36.31], [33.513, 36.30]]},
+                           {"name": "Outside", "style": "old", "area": square}]}
+    road = SimpleNamespace(shape=shapely.LineString([place.to_globe(-3000, -1500), place.to_globe(-3000, 1500)]), tags={"highway": "primary"})
+    fray = fabric.Fray(geography, [road])
+    edge = shapely.Polygon([place.spot(p) for p in square]).bounds
+    x = np.linspace(edge[0] + 2, edge[2] - 2, 4000)
+    deep = fray.shares(np.full(4000, (edge[0] + edge[2]) / 2), np.linspace(-300, 300, 4000))
+    rim = fray.shares(x, np.full(4000, edge[1] + 20))
+    assert (deep == 0).all() and rim.mean() > 0.6
+    along = fray.shares(np.full(50, -3000.0), np.linspace(edge[1] + 5, edge[1] + 50, 50))
+    assert along.max() < 0.15

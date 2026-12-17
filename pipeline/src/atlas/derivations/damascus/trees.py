@@ -22,10 +22,14 @@ from atlas.derivations.delhi.trees import dry
 ORCHARD = {"round": 0.9, "olive": 0.1}
 WESTERN = {"round": 0.45, "olive": 0.55}
 # The old city's middle, from which the orchards thin out: plots of about 90 by 65 metres, the share of them that are
-# orchards, and metres between the trees, within each distance.
+# orchards, metres between the trees, and how much larger than an average fruit tree they are drawn, within each distance.
+# The trees stand further apart than in a real orchard and are drawn larger, so that the plots look as full with half
+# as many trees to draw.
 MIDDLE = (300.0, -100.0)
 PLOT = (90.0, 65.0)
-RINGS = ((4_500, 0.6, 9.5), (7_000, 0.32, 12.0), (place.HALF * 1.5, 0.1, 15.0))
+RINGS = ((4_500, 0.6, 14.0, 1.4), (7_000, 0.32, 15.0, 1.25), (place.HALF * 1.5, 0.1, 16.0, 1.07))
+# Metres between the poplars of a row.
+POPLARS = 9.0
 # Today's houses closer than this, in metres, end the orchard trees around them.
 REACH = 30.0
 
@@ -69,7 +73,7 @@ def orchards(trees: Planting, valley: BaseGeometry, standing: list[Building]) ->
             if max(abs(x), abs(y)) > place.HALF * 0.97 or not shapely.contains_xy(valley, x, y):
                 continue
             away = float(np.hypot(x - MIDDLE[0], y - MIDDLE[1]))
-            _, share, gap = next(ring for ring in RINGS if away < ring[0])
+            _, share, gap, grow = next(ring for ring in RINGS if away < ring[0])
             # Orchards lie together in tracts, with fields between them.
             if rng.random() > share * 2 * _tracts(x, y):
                 continue
@@ -88,7 +92,7 @@ def orchards(trees: Planting, valley: BaseGeometry, standing: list[Building]) ->
             if rng.random() < 0.45:
                 # A row of poplars along one side of the plot.
                 side = rng.choice([-1, 1]) * deep / 2
-                spots += [(x + pc * a - ps * side, y + ps * a + pc * side, "poplar") for a in np.arange(-wide / 2, wide / 2, 5.0)]
+                spots += [(x + pc * a - ps * side, y + ps * a + pc * side, "poplar") for a in np.arange(-wide / 2, wide / 2, POPLARS)]
             kind = rng.choice(list(kinds), p=list(kinds.values()))
             for px, py, what in spots:
                 end = place.NOW
@@ -100,7 +104,8 @@ def orchards(trees: Planting, valley: BaseGeometry, standing: list[Building]) ->
                 if what == "poplar":
                     trees.add(px, py, rng.uniform(14, 22), "cypress", first, end)
                 else:
-                    trees.add(px, py, rng.uniform(4, 6) if kind == "olive" else rng.uniform(5, 9.5) if rng.random() < 0.85 else rng.uniform(10, 15), kind, first, end)
+                    tall = rng.uniform(4, 6) if kind == "olive" else rng.uniform(5, 9.5) if rng.random() < 0.85 else rng.uniform(10, 15)
+                    trees.add(px, py, tall * grow, kind, first, end)
 
 
 def _tracts(x: float, y: float) -> float:
