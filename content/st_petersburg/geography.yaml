@@ -1,0 +1,292 @@
+# Where the town was built up and when, its waters, fires, gardens, walls and bridges. Places are latitude and longitude.
+# Everything here is drawn by hand from general knowledge of published maps and from today's streets, and is
+# approximate: the edges of the town to some hundreds of metres, the old shores to about a hundred.
+
+# The old town, where today's main roads are older than the houses along them (today.ways), and where bridges over
+# the canals without a year of their own are of the 18th and 19th centuries (bridges.py).
+old: &old [[59.9520, 30.2780], [59.9600, 30.2900], [59.9620, 30.3380], [59.9560, 30.3420], [59.9600, 30.3700], [59.9520, 30.3950], [59.9380, 30.3990],
+           [59.9220, 30.3920], [59.9140, 30.3600], [59.9090, 30.3300], [59.9095, 30.2950], [59.9130, 30.2700], [59.9250, 30.2600], [59.9310, 30.2400],
+           [59.9420, 30.2420], [59.9520, 30.2550]]
+
+# Parts of the town where most houses of today without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (modern.py).
+eras:
+  # Inside the Fontanka and on the point of Vasilievsky Island.
+  - area: [[59.9440, 30.3140], [59.9462, 30.3380], [59.9330, 30.3440], [59.9285, 30.3370], [59.9240, 30.3260], [59.9205, 30.3110], [59.9175, 30.2990],
+           [59.9160, 30.2850], [59.9170, 30.2740], [59.9255, 30.2700], [59.9330, 30.2950], [59.9385, 30.2850], [59.9445, 30.3040]]
+    years: [[1760, 1840, 0.3], [1840, 1917, 0.55], [1930, 1960, 0.05]]
+  - area: *old
+    years: [[1800, 1840, 0.07], [1840, 1917, 0.68], [1930, 1960, 0.1]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  - year: 1705
+    areas:
+      - [[59.9530, 30.3220], [59.9575, 30.3225], [59.9580, 30.3330], [59.9545, 30.3360], [59.9528, 30.3300]]
+      - [[59.9395, 30.3155], [59.9435, 30.3240], [59.9425, 30.3290], [59.9385, 30.3200]]
+  - year: 1715
+    areas:
+      - [[59.9520, 30.2990], [59.9600, 30.3050], [59.9610, 30.3330], [59.9545, 30.3380], [59.9525, 30.3290], [59.9560, 30.3180], [59.9535, 30.3050]]
+      - [[59.9420, 30.3170], [59.9450, 30.3300], [59.9445, 30.3350], [59.9400, 30.3330], [59.9355, 30.3240], [59.9345, 30.3150], [59.9380, 30.3130]]
+      - [[59.9445, 30.3040], [59.9430, 30.3070], [59.9385, 30.2920], [59.9375, 30.2840], [59.9395, 30.2830], [59.9425, 30.2950]]
+      - [[59.9500, 30.3400], [59.9505, 30.3520], [59.9465, 30.3540], [59.9455, 30.3420]]
+  - year: 1730
+    areas:
+      - [[59.9420, 30.3150], [59.9435, 30.3290], [59.9448, 30.3360], [59.9415, 30.3335], [59.9360, 30.3190], [59.9330, 30.3100], [59.9290, 30.2900], [59.9310, 30.2860], [59.9360, 30.2990], [59.9395, 30.3050]]
+      - [[59.9445, 30.3040], [59.9470, 30.2990], [59.9480, 30.2850], [59.9395, 30.2780], [59.9365, 30.2800], [59.9390, 30.2930]]
+      - [[59.9515, 30.2960], [59.9620, 30.3000], [59.9625, 30.3330], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9505, 30.3390], [59.9510, 30.3600], [59.9440, 30.3600], [59.9420, 30.3460], [59.9455, 30.3400]]
+      - [[59.9560, 30.3420], [59.9580, 30.3600], [59.9560, 30.3700], [59.9545, 30.3500]]
+      - [[59.9365, 30.3200], [59.9400, 30.3360], [59.9340, 30.3420], [59.9320, 30.3300]]
+  - year: 1760
+    areas:
+      - [[59.9440, 30.3150], [59.9450, 30.3380], [59.9330, 30.3430], [59.9285, 30.3370], [59.9240, 30.3260], [59.9205, 30.3110], [59.9175, 30.2990], [59.9160, 30.2850],
+         [59.9170, 30.2740], [59.9255, 30.2730], [59.9300, 30.2860], [59.9360, 30.2980], [59.9395, 30.3050]]
+      - [[59.9445, 30.3040], [59.9480, 30.2980], [59.9515, 30.2780], [59.9460, 30.2650], [59.9350, 30.2680], [59.9345, 30.2780], [59.9390, 30.2930]]
+      - [[59.9510, 30.2900], [59.9650, 30.2950], [59.9665, 30.3200], [59.9620, 30.3370], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9505, 30.3390], [59.9515, 30.3680], [59.9430, 30.3700], [59.9330, 30.3600], [59.9330, 30.3440], [59.9450, 30.3400]]
+      - [[59.9290, 30.3400], [59.9290, 30.3550], [59.9200, 30.3500], [59.9180, 30.3300], [59.9240, 30.3280]]
+      - [[59.9555, 30.3400], [59.9600, 30.3600], [59.9590, 30.3800], [59.9545, 30.3550]]
+      - [[59.9250, 30.3780], [59.9240, 30.3880], [59.9195, 30.3870], [59.9210, 30.3760]]
+  - year: 1800
+    areas:
+      - [[59.9505, 30.3390], [59.9520, 30.3800], [59.9470, 30.3920], [59.9400, 30.3800], [59.9320, 30.3640], [59.9250, 30.3600], [59.9150, 30.3400], [59.9130, 30.3150],
+         [59.9135, 30.2900], [59.9160, 30.2740], [59.9255, 30.2700], [59.9330, 30.2950], [59.9440, 30.3150]]
+      - [[59.9445, 30.3040], [59.9490, 30.2950], [59.9530, 30.2650], [59.9430, 30.2540], [59.9320, 30.2600], [59.9345, 30.2780], [59.9390, 30.2930]]
+      - [[59.9505, 30.2850], [59.9680, 30.2900], [59.9700, 30.3200], [59.9620, 30.3380], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9555, 30.3350], [59.9640, 30.3500], [59.9620, 30.3850], [59.9560, 30.3700]]
+      - [[59.9320, 30.3600], [59.9280, 30.3850], [59.9195, 30.3900], [59.9200, 30.3700]]
+  - year: 1850
+    areas:
+      - [[59.9505, 30.3390], [59.9525, 30.3900], [59.9480, 30.3990], [59.9380, 30.3990], [59.9250, 30.3950], [59.9200, 30.3920], [59.9140, 30.3600], [59.9100, 30.3300],
+         [59.9100, 30.2950], [59.9120, 30.2700], [59.9255, 30.2650], [59.9330, 30.2950], [59.9440, 30.3150]]
+      - [[59.9445, 30.3040], [59.9500, 30.2950], [59.9560, 30.2550], [59.9470, 30.2400], [59.9300, 30.2400], [59.9320, 30.2650], [59.9390, 30.2930]]
+      - [[59.9500, 30.2800], [59.9720, 30.2850], [59.9730, 30.3200], [59.9640, 30.3400], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9555, 30.3300], [59.9700, 30.3400], [59.9680, 30.3900], [59.9580, 30.3950]]
+      - [[59.9110, 30.2700], [59.9100, 30.2800], [59.8950, 30.2750], [59.8960, 30.2650]]
+      - [[59.9100, 30.3150], [59.9100, 30.3250], [59.8950, 30.3250], [59.8950, 30.3150]]
+  - year: 1890
+    areas:
+      - [[59.9505, 30.3390], [59.9530, 30.3950], [59.9460, 30.4000], [59.9300, 30.4050], [59.9150, 30.4200], [59.9000, 30.4300], [59.8950, 30.4200], [59.9100, 30.3950],
+         [59.9020, 30.3500], [59.8950, 30.3200], [59.8900, 30.2800], [59.9000, 30.2650], [59.9150, 30.2600], [59.9255, 30.2650], [59.9330, 30.2950], [59.9440, 30.3150]]
+      - [[59.9445, 30.3040], [59.9510, 30.2950], [59.9580, 30.2500], [59.9500, 30.2350], [59.9280, 30.2330], [59.9310, 30.2650], [59.9390, 30.2930]]
+      - [[59.9495, 30.2750], [59.9750, 30.2800], [59.9760, 30.3250], [59.9650, 30.3420], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9555, 30.3250], [59.9780, 30.3350], [59.9760, 30.4050], [59.9600, 30.4050]]
+      - [[59.9480, 30.4080], [59.9620, 30.4100], [59.9600, 30.4350], [59.9450, 30.4250]]
+  - year: 1914
+    areas:
+      - [[59.9505, 30.3390], [59.9530, 30.3950], [59.9460, 30.4000], [59.9300, 30.4100], [59.9000, 30.4450], [59.8750, 30.4600], [59.8700, 30.4450], [59.8950, 30.4100],
+         [59.8900, 30.3500], [59.8800, 30.3200], [59.8700, 30.2900], [59.8750, 30.2500], [59.8950, 30.2500], [59.9150, 30.2550], [59.9255, 30.2650], [59.9330, 30.2950], [59.9440, 30.3150]]
+      - [[59.9445, 30.3040], [59.9520, 30.2950], [59.9600, 30.2500], [59.9520, 30.2380], [59.9280, 30.2330], [59.9310, 30.2650], [59.9390, 30.2930]]
+      - [[59.9495, 30.2700], [59.9800, 30.2700], [59.9900, 30.2900], [59.9820, 30.3300], [59.9650, 30.3420], [59.9545, 30.3390], [59.9525, 30.3290], [59.9555, 30.3200], [59.9525, 30.3060]]
+      - [[59.9555, 30.3250], [59.9950, 30.3300], [59.9950, 30.3700], [59.9750, 30.4200], [59.9600, 30.4100]]
+      - [[59.9480, 30.4080], [59.9700, 30.4150], [59.9650, 30.4600], [59.9400, 30.4500], [59.9350, 30.4300]]
+
+# Nyen, with the share of its lots that were built on in each year. Between two years the share runs straight.
+early:
+  # Across the Okhta from the fort, with town rights from 1632, damaged in 1656, and burned in 1702 or 1703.
+  - name: Nyen
+    lot: 420
+    levels: [[1600, 0], [1632, 0.25], [1650, 0.6], [1656, 0.2], [1665, 0.5], [1700, 0.65], [1702, 0.6], [1703, 0]]
+    area: [[59.9465, 30.4100], [59.9493, 30.4100], [59.9497, 30.4175], [59.9470, 30.4185], [59.9448, 30.4135]]
+
+# The fires and the flood, which end the houses in their areas. Most of an area was built again within `until`, and
+# `rebuilt` is the share of lots that were. The areas are estimates.
+fires:
+  - {year: 1737, until: 1745, rebuilt: 0.8, area: [[59.9365, 30.3050], [59.9365, 30.3380], [59.9310, 30.3420], [59.9280, 30.3150], [59.9300, 30.2950]]}
+  - {year: 1824, until: 1832, rebuilt: 0.7, area: [[59.9400, 30.2300], [59.9420, 30.2500], [59.9300, 30.2550], [59.9280, 30.2350]]}
+  - {year: 1862, until: 1866, rebuilt: 1, area: [[59.9300, 30.3170], [59.9300, 30.3260], [59.9270, 30.3260], [59.9270, 30.3170]]}
+
+# From when houses were built of brick and plaster rather than logs, in parts of the town. Elsewhere from 1870.
+stone:
+  - {from: 1714, area: [[59.9425, 30.3150], [59.9450, 30.3330], [59.9420, 30.3330], [59.9395, 30.3170]]}
+  - {from: 1720, area: [[59.9445, 30.3040], [59.9420, 30.3050], [59.9365, 30.2800], [59.9390, 30.2780], [59.9440, 30.2960]]}
+  - {from: 1740, area: [[59.9440, 30.3140], [59.9450, 30.3380], [59.9325, 30.3440], [59.9300, 30.3200], [59.9280, 30.2900], [59.9330, 30.2950], [59.9395, 30.3050]]}
+  - from: 1780
+    area: [[59.9440, 30.3140], [59.9462, 30.3380], [59.9505, 30.3400], [59.9505, 30.3600], [59.9330, 30.3600], [59.9285, 30.3370], [59.9205, 30.3110], [59.9160, 30.2850],
+           [59.9170, 30.2740], [59.9255, 30.2700], [59.9330, 30.2950], [59.9385, 30.2850], [59.9445, 30.3040]]
+  - {from: 1830, area: *old}
+
+# Villages, manors and suburbs, with the share of their lots built on in each year, until the city swallowed them.
+# Those before 1703 are placed on higher ground by the water where later names and maps put them, and are estimates.
+villages:
+  - {name: Spasskoye, at: [59.9478, 30.3880], radius: 220, levels: &before [[1000, 0.05], [1300, 0.2], [1500, 0.3], [1611, 0.35], [1700, 0.4], [1703, 0.35], [1712, 0.1], [1730, 0]]}
+  - {name: Kalinkina, at: [59.9165, 30.2790], radius: 170, levels: *before}
+  - {name: Matisov, at: [59.9255, 30.2760], radius: 110, levels: *before}
+  - {name: The manor on Koivusaari, at: [59.9580, 30.3050], radius: 120, levels: *before}
+  - {name: Volkovo, at: [59.9050, 30.3600], radius: 180, levels: [[1000, 0.05], [1300, 0.2], [1611, 0.35], [1703, 0.35], [1750, 0.4], [1850, 0.3], [1880, 0]]}
+  - {name: Avtovo, at: [59.8700, 30.2600], radius: 220, levels: [[1000, 0.05], [1300, 0.2], [1611, 0.35], [1703, 0.35], [1800, 0.45], [1900, 0.5], [1935, 0]]}
+  - {name: Kupchino, at: [59.8550, 30.3800], radius: 200, levels: [[1000, 0.05], [1300, 0.2], [1611, 0.35], [1703, 0.35], [1800, 0.45], [1930, 0.5], [1965, 0]]}
+  - {name: Lakhta, at: [59.9960, 30.1450], radius: 250, levels: [[1000, 0.05], [1300, 0.2], [1611, 0.35], [1703, 0.35], [1850, 0.45], [1910, 0.6], [1960, 0.5], [1990, 0]]}
+  - {name: Staraya Derevnya, at: [59.9890, 30.2550], radius: 260, levels: [[1715, 0], [1740, 0.35], [1850, 0.5], [1910, 0.6], [1940, 0.35], [1965, 0]]}
+  - {name: Novaya Derevnya, at: [59.9850, 30.2900], radius: 240, levels: [[1730, 0], [1760, 0.35], [1850, 0.5], [1900, 0.55], [1935, 0]]}
+  - {name: Bolshaya Okhta, at: [59.9545, 30.4170], radius: 400, levels: [[1715, 0], [1730, 0.45], [1850, 0.6], [1910, 0.6], [1942, 0.3], [1965, 0]]}
+  - {name: Malaya Okhta, at: [59.9380, 30.4180], radius: 260, levels: [[1715, 0], [1740, 0.35], [1850, 0.5], [1900, 0.5], [1935, 0]]}
+
+# Land of today that was water until a year: won from the Gulf or from the river. Areas that hold today's water keep it.
+fills:
+  # The canal through the shallow bay to the new port, dug from 1874 to 1885, with its dams, Kanonersky Island and the port's land.
+  - {year: 1885, areas: [[[59.9180, 30.2380], [59.9050, 30.2400], [59.8920, 30.2450], [59.8850, 30.2500], [59.8780, 30.2480], [59.8650, 30.2350], [59.8700, 30.1950],
+                          [59.8850, 30.1750], [59.9000, 30.1900], [59.9150, 30.2050], [59.9200, 30.2250]]]}
+  # Bely Island, from the earth dug out of the canal and the port, and the plant that cleans the city's water on it.
+  - {year: 1978, areas: [[[59.9165, 30.2000], [59.9140, 30.2180], [59.9040, 30.2150], [59.9060, 30.1960]]]}
+  # The hill of the Kirov Stadium on the western end of Krestovsky Island, raised with sand from 1932.
+  - {year: 1950, areas: [[[59.9740, 30.2050], [59.9760, 30.2250], [59.9680, 30.2260], [59.9680, 30.2080]]]}
+  # Sand pumped from the bottom of the Gulf west of Vasilievsky Island and Dekabristov Island, from the 1960s.
+  - {year: 1980, areas: [[[59.9625, 30.2480], [59.9600, 30.2150], [59.9480, 30.2080], [59.9300, 30.2080], [59.9265, 30.2200], [59.9300, 30.2370], [59.9400, 30.2380],
+                          [59.9480, 30.2450], [59.9560, 30.2500]]]}
+  # The Marine Facade, from 2008.
+  - {year: 2016, areas: [[[59.9640, 30.2150], [59.9600, 30.1850], [59.9300, 30.1700], [59.9255, 30.2050], [59.9290, 30.2090], [59.9480, 30.2085], [59.9600, 30.2150]]]}
+
+# Waters of today that were dug later, with the year they first held water, by their names or ids on the map.
+dug:
+  - {name: The moat of the crownwork, from: 1706, osm: [Кронверкский проток]}
+  - {name: Kryukov Canal, from: 1720, osm: [Крюков канал]}
+  - {name: Griboyedov Canal, from: 1765, osm: [канал Грибоедова]}
+  - {name: Obvodny Canal, from: 1833, osm: [Обводный канал, Бассейн Обводного канала]}
+  - {name: The rowing canal on Krestovsky Island, from: 1955, osm: [Гребной канал]}
+# Ponds smaller than this many square metres were dug in gardens, parks and pits, from the year given.
+ponds: {from: 1760, smaller: 100000}
+
+# Waters that are gone, with a width in metres at every point.
+lost:
+  # The moat south of the Admiralty's ramparts, filled in 1817.
+  - {name: The Admiralty moat, from: 1705, to: 1817, channels: [[[59.9399, 30.3010, 22], [59.9375, 30.3008, 22], [59.9356, 30.3025, 26], [59.9351, 30.3090, 26], [59.9356, 30.3150, 26], [59.9378, 30.3168, 22], [59.9399, 30.3164, 22]]]}
+  # From the Admiralty to New Holland, filled from 1842 to 1844 for the Horse Guards Boulevard.
+  - {name: The Admiralty Canal, from: 1719, to: 1844, channels: [[[59.93492, 30.30325, 16], [59.93159, 30.29217, 16]]]}
+  # Canals between the lines of Vasilievsky Island, dug in the 1720s and filled in by the 1760s.
+  - {name: Canal of the First Line, from: 1721, to: 1767, channels: [[[59.93840, 30.29400, 14], [59.94728, 30.28340, 14]]]}
+  - {name: Canal of the Sixth and Seventh Lines, from: 1721, to: 1767, channels: [[[59.93933, 30.28305, 14], [59.94695, 30.27415, 14]]]}
+  # The moats around Paul's castle, dug in 1797 to 1800 and filled in 1823.
+  - {name: The moats of Mikhailovsky Castle, from: 1800, to: 1823, channels: [[[59.9418, 30.3356, 20], [59.9389, 30.3356, 20], [59.9389, 30.3412, 20]]]}
+  # Water for the fountains of the Summer Garden, from the heights to the south, filled in 1891 and 1892 for Ligovsky Prospekt.
+  - {name: Ligovsky Canal, from: 1721, to: 1892, channels: [[[59.9385, 30.3600, 12], [59.9318, 30.3622, 12], [59.9250, 30.3585, 12], [59.9200, 30.3550, 12], [59.91512, 30.35035, 12],
+                                                              [59.90766, 30.3454, 12], [59.90394, 30.34146, 12], [59.89883, 30.33705, 12], [59.8959, 30.33239, 12], [59.89422, 30.32857, 12], [59.89221, 30.3193, 12], [59.8850, 30.3050, 12]]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The meadow before the Admiralty, from: 1705, to: 1874, area: [[59.9366, 30.3030], [59.9363, 30.3150], [59.9346, 30.3150], [59.9350, 30.3020]]}
+  - {name: Palace Square, from: 1760, to: now, area: [[59.9400, 30.3135], [59.9395, 30.3185], [59.9378, 30.3195], [59.9373, 30.3150], [59.9385, 30.3125]]}
+  - {name: Senate Square, from: 1720, to: now, area: [[59.9375, 30.3010], [59.9370, 30.3045], [59.9355, 30.3040], [59.9360, 30.3005]]}
+  - {name: Field of Mars, from: 1711, to: now, area: [[59.9455, 30.3325], [59.9445, 30.3355], [59.9410, 30.3315], [59.9420, 30.3280]]}
+  - {name: The Spit of Vasilievsky Island, from: 1810, to: now, area: [[59.9447, 30.3045], [59.9440, 30.3075], [59.9428, 30.3060], [59.9435, 30.3030]]}
+  - {name: Sennaya Square, from: 1737, to: now, area: [[59.9275, 30.3180], [59.9270, 30.3215], [59.9255, 30.3210], [59.9260, 30.3175]]}
+  - {name: Trinity Square, from: 1710, to: now, area: [[59.9540, 30.3260], [59.9535, 30.3310], [59.9520, 30.3305], [59.9525, 30.3255]]}
+  - {name: Saint Isaac's Square, from: 1840, to: now, area: [[59.9335, 30.3065], [59.9330, 30.3100], [59.9315, 30.3095], [59.9320, 30.3060]]}
+
+# Gardens and parks that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Summer Garden, spread: 150, from: 1704, to: now, area: [[59.9468, 30.3338], [59.9466, 30.3372], [59.9426, 30.3375], [59.9428, 30.3343]]}
+  - {name: Mikhailovsky Garden, spread: 170, from: 1720, to: now, area: [[59.9405, 30.3300], [59.9410, 30.3340], [59.9390, 30.3350], [59.9385, 30.3310]]}
+  - {name: Tauride Garden, spread: 170, from: 1789, to: now, area: [[59.9490, 30.3700], [59.9490, 30.3780], [59.9450, 30.3780], [59.9450, 30.3700]]}
+  - {name: Alexander Garden, spread: 160, from: 1874, to: now, area: [[59.9366, 30.3030], [59.9363, 30.3150], [59.9346, 30.3150], [59.9350, 30.3020]]}
+  - {name: The garden of the Field of Mars, spread: 220, from: 1924, to: now, area: [[59.9455, 30.3325], [59.9445, 30.3355], [59.9410, 30.3315], [59.9420, 30.3280]]}
+  - {name: The Apothecary Garden, spread: 200, from: 1714, to: now, area: [[59.9725, 30.3180], [59.9720, 30.3280], [59.9680, 30.3270], [59.9690, 30.3180]]}
+  - {name: Yekateringof, spread: 200, from: 1711, to: now, area: [[59.9070, 30.2550], [59.9060, 30.2700], [59.8990, 30.2680], [59.9000, 30.2560]]}
+  - {name: Yusupov Garden, spread: 180, from: 1790, to: now, area: [[59.9250, 30.3110], [59.9245, 30.3170], [59.9225, 30.3165], [59.9230, 30.3105]]}
+  - {name: Moscow Victory Park, spread: 200, from: 1946, to: now, area: [[59.8720, 30.3270], [59.8720, 30.3350], [59.8650, 30.3350], [59.8650, 30.3270]]}
+forests:
+  - {name: The forest south of the Neva, from: 1000, to: 1730, area: [[59.9445, 30.2700], [59.9450, 30.3400], [59.9380, 30.4000], [59.9120, 30.4000], [59.9100, 30.2650]]}
+  - {name: The forest of Hirvisaari, from: 1000, to: 1760, area: [[59.9540, 30.2400], [59.9500, 30.3000], [59.9430, 30.3040], [59.9330, 30.2650], [59.9300, 30.2400]]}
+  - {name: The forest of Koivusaari, from: 1000, to: 1750, area: [[59.9520, 30.2700], [59.9700, 30.2800], [59.9720, 30.3300], [59.9560, 30.3330], [59.9520, 30.3000]]}
+  - {name: The forest north of the Neva, from: 1000, to: 1830, area: [[59.9580, 30.3400], [59.9950, 30.3300], [60.0450, 30.3300], [60.0450, 30.4500], [59.9600, 30.4500]]}
+  - {name: The forest of the islands, from: 1000, to: 1800, area: [[59.9750, 30.2300], [59.9900, 30.2500], [59.9950, 30.2900], [59.9800, 30.3200], [59.9700, 30.2800]]}
+  - {name: The forest south of the city, from: 1000, to: 1860, area: [[59.9100, 30.2600], [59.9100, 30.4200], [59.8300, 30.4300], [59.8300, 30.2500]]}
+  - {name: The forest east of the Okhta, from: 1000, to: 1880, area: [[59.9600, 30.4200], [60.0000, 30.4300], [60.0000, 30.5300], [59.9300, 30.5300], [59.9300, 30.4300]]}
+
+# The walls and earthworks.
+walls:
+  # Nyenschantz: five bastions of earth and timber on the point between the Okhta and the Neva, and the ring of outworks of 1677.
+  - {name: Nyenschantz, from: 1611, to: 1704, width: 16, height: 6, surface: earth,
+     points: [[59.94504, 30.40665], [59.94531, 30.40729], [59.94492, 30.40757], [59.94467, 30.40797], [59.94445, 30.40868], [59.94419, 30.40802], [59.94392, 30.40767],
+              [59.94352, 30.40747], [59.94375, 30.40679], [59.94384, 30.40617], [59.94381, 30.40534], [59.94421, 30.40557], [59.94453, 30.40553], [59.94491, 30.40522],
+              [59.94493, 30.40605], [59.94504, 30.40665]]}
+  - {name: Outworks of Nyenschantz, from: 1677, to: 1704, width: 12, height: 4, surface: earth,
+     points: [[59.9428, 30.4046], [59.9420, 30.4058], [59.9424, 30.4072], [59.9417, 30.4088], [59.9422, 30.4102]]}
+  # The Peter and Paul Fortress, on the edge of its grounds today: earth in 1703, then brick from 1706, faced with granite on the river from the 1780s.
+  - {name: Peter and Paul Fortress, from: 1703, to: 1710, width: 14, height: 7, surface: earth, outline: [r227969]}
+  - {name: Peter and Paul Fortress, from: 1710, to: 1785, width: 10, height: 10, surface: brick, outline: [r227969]}
+  - {name: Peter and Paul Fortress, from: 1785, to: now, width: 10, height: 10, surface: travertine, outline: [r227969]}
+  # The crownwork across the strait, of earth since 1705.
+  - {name: Kronverk, from: 1706, to: now, width: 18, height: 5, surface: earth,
+     points: [[59.9549, 30.3086], [59.9566, 30.3093], [59.9571, 30.3118], [59.9561, 30.3150], [59.9565, 30.3180], [59.9551, 30.3205]]}
+  # The ramparts around the Admiralty's shipyard, taken down by 1817.
+  - {name: Admiralty ramparts, from: 1705, to: 1817, width: 14, height: 5, surface: earth,
+     points: [[59.9398, 30.3020], [59.9378, 30.3020], [59.9362, 30.3035], [59.9358, 30.3090], [59.9362, 30.3142], [59.9378, 30.3155], [59.9398, 30.3153]]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py).
+bridges:
+  # Bridges on boats across the Neva, taken away for the ice every winter.
+  - {name: Isaakievsky floating bridge, from: 1727, to: 1916, at: [59.9395, 30.2995], bearing: 340, length: 330, width: 12, surface: wood, clear: 1.2}
+  - {name: Troitsky floating bridge, from: 1803, to: 1903, at: [59.9480, 30.3275], bearing: 0, length: 580, width: 12, surface: wood, clear: 1.2}
+  - {name: Tuchkov Bridge, from: 1758, to: 1965, at: [59.9498, 30.2858], bearing: 330, length: 260, width: 10, span: 14, surface: wood}
+  - {name: Sampsonievsky Bridge, from: 1848, to: 1955, at: [59.9560, 30.3375], bearing: 20, length: 260, width: 10, span: 16, surface: wood}
+  - {name: Birzhevoy Bridge, from: 1894, to: 1960, at: [59.9470, 30.3050], bearing: 345, length: 300, width: 12, span: 20, surface: wood}
+bridge_years:
+  Благовещенский мост: 1850
+  Литейный мост: 1879
+  Троицкий мост: 1903
+  Дворцовый мост: 1916
+  Большеохтинский мост: 1911
+  Биржевой мост: 1960
+  Тучков мост: 1965
+  Сампсониевский мост: 1955
+  мост Александра Невского: 1965
+  Володарский мост: 1936
+  мост Бетанкура: 2004
+  ЗСД: 2016
+  Аничков мост: 1841
+  мост Ломоносова: 1787
+  Пантелеймоновский мост: 1907
+  Прачечный мост: 1769
+  Старо-Калинкин мост: 1788
+  Поцелуев мост: 1816
+  Синий мост: 1818
+  Красный мост: 1814
+  Казанский мост: 1766
+  Египетский мост: 1955
+  Каменноостровский мост: 1953
+  Ушаковский мост: 1955
+  Гренадерский мост: 1975
+  Кантемировский мост: 1982
+  Большой Петровский мост: 1964
+  Большой Крестовский мост: 1956
+
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened: []
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Neva, at: [59.9420, 30.3150], kind: water, from: 1000, to: now}
+  - {name: Neva, at: [59.9300, 30.4000], kind: water, from: 1000, to: now}
+  - {name: Bolshaya Neva, at: [59.9330, 30.2750], kind: water, from: 1000, to: now}
+  - {name: Malaya Neva, at: [59.9540, 30.2750], kind: water, from: 1000, to: now}
+  - {name: Bolshaya Nevka, at: [59.9600, 30.3350], kind: water, from: 1000, to: now}
+  - {name: Malaya Nevka, at: [59.9680, 30.2600], kind: water, from: 1000, to: now}
+  - {name: Fontanka, at: [59.9300, 30.3410], kind: water, from: 1000, to: now}
+  - {name: Moika, at: [59.9330, 30.3050], kind: water, from: 1000, to: now}
+  - {name: Okhta, at: [59.9405, 30.4120], kind: water, from: 1000, to: now}
+  - {name: Gulf of Finland, at: [59.9450, 30.1500], kind: water, from: 1000, to: now}
+  - {name: Hirvisaari, at: [59.9420, 30.2700], kind: quarter, from: 1000, to: 1703}
+  - {name: Koivusaari, at: [59.9620, 30.3050], kind: quarter, from: 1000, to: 1703}
+  - {name: Hare Island, at: [59.9500, 30.3170], kind: quarter, from: 1000, to: 1703}
+  - {name: Nyen, at: [59.9478, 30.4140], kind: quarter, from: 1632, to: 1703}
+  - {name: Vasilievsky Island, at: [59.9420, 30.2700], kind: quarter, from: 1703, to: now}
+  - {name: Petersburg Side, at: [59.9620, 30.3050], kind: quarter, from: 1703, to: 1914}
+  - {name: Petrograd Side, at: [59.9620, 30.3050], kind: quarter, from: 1914, to: now}
+  - {name: Vyborg Side, at: [59.9650, 30.3600], kind: quarter, from: 1710, to: now}
+  - {name: Admiralty Side, at: [59.9310, 30.3100], kind: quarter, from: 1710, to: now}
+  - {name: Kolomna, at: [59.9230, 30.2850], kind: quarter, from: 1730, to: now}
+  - {name: Liteyny, at: [59.9440, 30.3500], kind: quarter, from: 1711, to: now}
+  - {name: Smolny, at: [59.9470, 30.3870], kind: quarter, from: 1710, to: now}
+  - {name: Okhta, at: [59.9550, 30.4200], kind: quarter, from: 1720, to: now}
+  - {name: Peski, at: [59.9350, 30.3750], kind: quarter, from: 1750, to: now}
+  - {name: Narvskaya Zastava, at: [59.9000, 30.2750], kind: quarter, from: 1850, to: now}
+  - {name: Krestovsky Island, at: [59.9720, 30.2500], kind: quarter, from: 1703, to: now}
+  - {name: Kamenny Island, at: [59.9800, 30.2950], kind: quarter, from: 1703, to: now}
+  - {name: Yelagin Island, at: [59.9800, 30.2650], kind: quarter, from: 1703, to: now}
+  - {name: Gutuevsky Island, at: [59.9000, 30.2450], kind: quarter, from: 1870, to: now}
+  - {name: Kupchino, at: [59.8450, 30.3900], kind: quarter, from: 1965, to: now}
+  - {name: Lakhta, at: [59.9950, 30.1500], kind: quarter, from: 1703, to: now}

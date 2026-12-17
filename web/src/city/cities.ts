@@ -77,6 +77,11 @@ export const CITIES: readonly City[] = [
     id: 'vienna', lat: 48.2085, lon: 16.3735, reach: 13_000,
     home: { lat: 48.2085, lon: 16.3735, height: 3_800, tilt: 59, heading: 40 },
   },
+  {
+    // From over the Neva west of the Spit, with the Admiralty and the Winter Palace on the right and the fortress on the left.
+    id: 'st_petersburg', lat: 59.9375, lon: 30.31, reach: 13_000,
+    home: { lat: 59.9395, lon: 30.2945, height: 3_600, tilt: 59, heading: 75 },
+  },
 ];
 
 /** Below this height, in metres, the panel and the names on the map are the city's. */

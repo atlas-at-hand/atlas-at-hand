@@ -61,6 +61,10 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
+# The Admiralty, from which the three avenues fan out, so that Nyenschantz on the Okhta, the land won from the Gulf west of
+# Vasilievsky Island, Lakhta and the Kirov Works all lie on its ground. The town began in 1703, but Swedes and Novgorodians
+# were in the delta before.
+ST_PETERSBURG = City("st_petersburg", 59.9375, 30.3100, first=1000)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

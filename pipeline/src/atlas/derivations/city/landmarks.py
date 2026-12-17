@@ -24,11 +24,12 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "muqarnas", "shaheed", "swords", "shield", "pod",
          "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
-         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta"}
+         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
+         "facade", "domed"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "domed"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -36,7 +37,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
           "teocalli": 6, "ballcourt": 4, "baroque": 3,
-          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4}
+          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4,
+          "domed": 6}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -48,8 +50,13 @@ SLIGHT = {"column", "obelisk", "statue", "skylon"}
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
     """The land a landmark takes, in metres."""
     kind = shape["kind"]
-    if kind == "outline":
+    if kind == "outline" or (kind == "facade" and outline is not None):
         return outline
+    if kind == "domed" and shape.get("curve"):
+        # The curved colonnade stands in front, as wide as its radius twice.
+        a, r = np.radians(turn), shape["curve"]
+        return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
+                                  place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
     if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
@@ -197,6 +204,10 @@ def top(shape: dict) -> float:
         highs.append(shape["step"] + shape["column"] * 1.3 + shape["width"] * 0.13)
     elif shape["kind"] in OWN:
         highs.append(14)
+    if shape["kind"] == "facade":
+        highs += [p["top"] for p in shape.get("spires", [])] + [d["top"] for d in shape.get("domes", [])]
+    if shape["kind"] == "domed":
+        highs += [shape["dome"]["top"], (shape.get("corners") or {}).get("top", 0), (shape.get("tower") or {}).get("top", 0)]
     if "top" in shape and shape["kind"] != "drum":
         highs.append(shape["top"])
     elif isinstance(dome, dict):
@@ -224,7 +235,14 @@ def top(shape: dict) -> float:
 
 
 def placed(shape: dict, x: float, y: float) -> dict:
-    """The same recipe with the towers of a castle in metres from its place instead of latitudes and longitudes."""
+    """The same recipe with the towers of a castle, and the spires, domes and porches of a facade, in metres east and north of
+    its place instead of latitudes and longitudes."""
+    if shape["kind"] == "facade":
+        def moved(part: dict) -> dict:
+            px, py = place.spot(part["at"])
+            return {**part, "at": [round(px - x, 1), round(py - y, 1)]}
+        return {**shape, **{key: [moved(p) for p in shape[key]] for key in ("spires", "domes") if key in shape},
+                **({"portico": moved(shape["portico"])} if "portico" in shape else {})}
     if shape["kind"] != "fort":
         return shape
     towers = [(*place.spot(t[:2]), *t[2:]) for t in shape["towers"]]
@@ -235,7 +253,7 @@ def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
     """The middle of a landmark. A mosque's hall lies behind its court where the outline holds both."""
     if "at" in entry:
         return place.spot(entry["at"])
-    if entry["shape"]["kind"] == "outline":
+    if entry["shape"]["kind"] in ("outline", "facade"):
         return outline.centroid.coords[0]
     corners = box_around(shapely.convex_hull(outline))
     x, y = corners.mean(axis=0)
@@ -292,7 +310,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         if "earlier" in entry:
             name, until = entry["earlier"]
             landmark["earlier"] = {"name": name, "until": place.year(until)}
-        if outline is not None and entry["shape"]["kind"] == "outline":
+        if outline is not None and entry["shape"]["kind"] in ("outline", "facade"):
             landmark["outline"] = [
                 [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]
                 for part in (shapely.geometry.polygon.orient(p) for p in shapely.get_parts(outline.simplify(0.4)))

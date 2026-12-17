@@ -232,7 +232,7 @@ export type Shape =
    */
   | {
       kind: 'onion'; width: number; depth: number; height: number; top: number; domes?: number; dome?: number;
-      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green'; apses?: number;
+      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green' | 'blue'; apses?: number;
       belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
       refectory?: [width: number, depth: number, height: number];
     }
@@ -254,6 +254,31 @@ export type Shape =
   | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
   /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
   | { kind: 'telecom'; diameter: number; height: number; pod: number }
+  /**
+   * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
+   * spire or a dome is in metres east and north of the landmark's place.
+   */
+  | {
+      kind: 'facade'; height: number; width?: number; depth?: number;
+      colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
+      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable';
+      spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
+      portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
+    }
+  /**
+   * A domed church or hall of the 18th and 19th centuries: a body `width` by `depth` up to `height`, a cross where it is `cross`, porches of
+   * columns on `porticos` sides (1 the front, 2 front and back, 4 all), a dome on a drum, smaller domes or belfries on the corners, and
+   * a curved colonnade in front where it has a `curve` of that radius.
+   */
+  | {
+      kind: 'domed'; width: number; depth: number; height: number; cross?: boolean; porticos?: 0 | 1 | 2 | 4;
+      dome: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue'; columns?: boolean };
+      corners?: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' };
+      colour?: 'grey' | 'yellow' | 'white' | 'blue' | 'ochre' | 'pink' | 'granite';
+      curve?: number; tower?: { at: [x: number, y: number]; side: number; top: number };
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

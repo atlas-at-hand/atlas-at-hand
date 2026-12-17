@@ -22,6 +22,7 @@ from atlas.derivations import (
     paris,
     rome,
     sea_ice,
+    st_petersburg,
     vienna,
     world_at_war,
     xian,
@@ -51,4 +52,5 @@ DERIVATIONS = {
     "moscow": moscow.STEPS,
     "xian": xian.STEPS,
     "vienna": vienna.STEPS,
+    "st_petersburg": st_petersburg.STEPS,
 }
