@@ -20,8 +20,11 @@ from atlas.chronology import bp_to_astronomical
 from atlas.derivations.common import (
     COASTLINE_COLOUR,
     DRAWN_METHOD,
+    EXTENT_LEGEND,
+    GEBCO_ATTRIBUTION,
     RELIEF_RAMP,
     SHARED,
+    SURFACE_CLASSES,
     THICKNESS_RAMP,
     ka_snapshot,
     product_common,
@@ -35,7 +38,6 @@ from atlas.derivations.common import (
     write_change,
     write_grid,
 )
-from atlas.derivations.ice6g import EXTENT_LEGEND, GEBCO_ATTRIBUTION, SURFACE_CLASSES
 from atlas.fetch import SourceLock, raw_path
 from atlas.importers import paleomist
 from atlas.regrid import bilinear_periodic, cell_centres
@@ -46,7 +48,7 @@ from atlas.terrain_tiles import PALEOMIST, SUB_ICE, base_paths, index_path
 RECONSTRUCTION = "PaleoMIST 1.0"
 RECONSTRUCTION_ID = "paleomist"
 ATTRIBUTION = "PaleoMIST 1.0: Gowan et al. 2021, doi:10.1594/PANGAEA.905800, CC BY 4.0"
-# The atlas's cells: 10 arc-minutes, north-up from -180, like ICE-6G_C's grid.
+# The atlas's cells: 10 arc-minutes, north-up from -180, which divide the terrain's grids evenly.
 SHAPE = (1080, 2160)
 TRANSFORM = Affine(1 / 6, 0, -180.0, 0, -1 / 6, 90.0)
 # Thinner ice counts as none. The provider's smoothing leaves a few hundred cells of a metre or less.

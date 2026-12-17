@@ -15,7 +15,7 @@ from atlas.derivations import (
     damascus,
     delhi,
     gapslip,
-    ice6g,
+    ice7g,
     isfahan,
     kyoto,
     landscape,
@@ -34,13 +34,13 @@ from atlas.derivations import (
     world_at_war,
     xian,
 )
-from atlas.importers import beyer, ice6g_c, sea_ice_index
+from atlas.importers import beyer, ice7g_na, sea_ice_index
 from atlas.importers import gapslip as gapslip_importer
 from atlas.importers import paleomist as paleomist_importer
 from atlas.importers import world_at_war as world_at_war_importer
 
 DERIVATIONS = {
-    ice6g_c.SOURCE_ID: ice6g.STEPS,
+    ice7g_na.SOURCE_ID: ice7g.STEPS,
     paleomist_importer.SOURCE_ID: paleomist.STEPS,
     gapslip_importer.SOURCE_ID: gapslip.STEPS,
     sea_ice_index.SOURCE_ID: sea_ice.STEPS,

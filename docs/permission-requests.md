@@ -1,44 +1,29 @@
-# Permission requests for ICE-6G_C, GAPSLIP and the green Sahara
+# Permission requests for ICE-7G_NA, GAPSLIP and the green Sahara
 
-Drafts for the project owner to send. ICE-6G_C and the two NOAA data sets behind the green Sahara state no licence, so the atlas keeps both internal until a written answer is recorded in the source records (`licence`, `redistribution`, `derived_products`, `exports`). Background is in `reports/Source review GEBCO ICE6GC GLAC1D.md`.
+Drafts for the project owner to send. The two NOAA data sets behind the green Sahara state no licence, so the atlas keeps them internal until a written answer is recorded in the source records (`licence`, `redistribution`, `derived_products`, `exports`). Background is in `reports/Source review GEBCO ICE6GC GLAC1D.md`.
 
 Checked against what the atlas does on 2026-12-15. The repository is still private, so a link to it would not open for the reader: make it public first, or leave out the bracketed sentence about the link.
 
 Fill in the bracketed parts before sending. Each email also asks the technical questions the documentation leaves open, because the same people can answer them.
 
-## ICE-6G_C (VM5a)
+## ICE-7G_NA (VM7)
 
-To: W. R. Peltier, peltier@atmosp.physics.utoronto.ca (listed on the data page)
+The Borealis record of ICE-7G_NA (doi:10.5683/SP2/ZCDLY1) says CC0 1.0, so the atlas publishes what it derives from it. CC0 is Borealis's default and the Peltier data page states no licence, so this short note asks the group to confirm. It replaces the earlier request about ICE-6G_C, which the atlas no longer uses.
 
-Subject: Permission to show ICE-6G_C (VM5a) in a free public atlas
+To: W. R. Peltier, peltier@atmosp.physics.utoronto.ca (listed on the data page). Copy: Jesse Velay-Vitow, the contact on the Borealis record.
+
+Subject: ICE-7G_NA (VM7) on Borealis: is CC0 the intended licence?
 
 Dear Professor Peltier,
 
-I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. On top of that it shows states, peoples and wars from 3000 BCE on. The code is licensed under GPL-3.0 or later, the atlas needs no account, and it carries no advertising. [Link to the project, once public.]
+I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. [Link to the project, once public.] It shows coastlines, terrain and ice from 26,000 years ago to today as GEBCO_2026 plus the change in ICE-7G_NA's `Topo` since present, with grounded and floating ice and ice thickness from `stgit`. The map credits ICE-7G_NA with the Borealis record and Roy and Peltier (2015, 2017, 2018).
 
-I would like to use ICE-6G_C (VM5a) as one of its global reconstructions. I use the PMIP4 10-arc-minute files and your 1-degree files (copies of your `I6_C.VM5a_1deg.*.nc.gz` files from the Internet Archive, because your site's TLS certificate fails verification). From them the atlas derives, for each time slice:
+The Borealis record of the 1-degree files gives the licence CC0 1.0. Your data page states no licence. Could you confirm that CC0 is what you intend, so that the atlas may publish maps and data files derived from the model? If you would prefer attribution terms such as CC BY 4.0, the atlas will follow them.
 
-- coastlines and land-sea extent, from `Topo` and `sftlf`
-- grounded and floating ice extent, from `sftgif`
-- terrain, as GEBCO_2026 plus `Topo(t) - Topo(0)`
-- bedrock and ice thickness, from `stgit`
-- the change in sea level at the sites of dated observations (the GAPSLIP archive), to compare the two
+Two technical questions, if you have time:
 
-The map first shows a satellite picture of today's land, recoloured for the climate of the date, with the coasts, terrain and ice of ICE-6G_C. The corners of the model's grid cells are rounded off along the ice edge for display. Layers with the heights, coastlines and ice thickness can be switched on.
-
-The map's credits name ICE-6G_C with Argus et al. (2014) and Peltier, Argus and Drummond (2015), and a text page gives both citations in full. The ice extent is labelled as a published reconstruction, and what the atlas works out from it as the atlas's own estimate. Both say that the uncertainty is unknown.
-
-I could not find a licence for the data, so I would like to ask for written permission to:
-
-1. Show these derived products publicly on the atlas website, as maps and as values at clicked points. The browser draws the map and reads the values itself, so the site would send it data files for each time slice: small images that hold the change in height since present, the ice thickness, and the land and ice masks, and GeoTIFF files with the same quantities. A visitor could save those files.
-2. Offer the derived products for download, as rasters (Cloud Optimized GeoTIFF) and vector features (GeoJSON and GeoParquet), with attribution. If you agree, I would publish the derived products under CC BY-SA 4.0. Please say if you prefer other terms.
-3. Optionally, mirror your original files in the atlas's archive so the derivations can be reproduced. I will not do this unless you agree.
-
-Three technical questions, if you have time:
-
-4. What year counts as "present" for the ages in the file names: 1950, the year of the model run, or another year? The atlas currently assumes 1950 and labels that as an assumption.
-5. In the 10-minute files, do the longitude values mark cell centres or cell west edges? Latitudes appear to be centres.
-6. How is `Topo_Diff` in the 1-degree files defined? Under ice it differs from `Topo(t) - Topo(0)` by up to about 2 km, so the atlas uses `Topo` directly for now.
+1. What year counts as "present" for the ages in the file names? The atlas assumes 1950 and labels that as an assumption.
+2. Is there a 10-arc-minute version, or land and ice fractions, as for ICE-6G_C? The atlas now derives the masks from `Topo` and `stgit` at 1 degree.
 
 Thank you for making the model available.
 
@@ -60,7 +45,7 @@ Dear Dr Gowan,
 
 I am building Atlas at hand, a free, public, open-source atlas of 20,000 years of history of the Earth and its inhabitants. Its base is how coastlines, ice and terrain changed from 20,000 BCE to today. On top of that it shows states, peoples and wars from 3000 BCE on. [Link to the project, once public.] The code is licensed under GPL-3.0 or later, the atlas needs no account, and it carries no advertising.
 
-I would like to use GAPSLIP V2.1 as dated sea-level observations. With the coastline layer on, a visitor who clicks the map sees up to five of the nearest records within 100 km and 500 years, each next to the sea level that a global ice-sheet reconstruction (ICE-6G_C or PaleoMIST 1.0) gives there. The records are credited to GAPSLIP V2.1.
+I would like to use GAPSLIP V2.1 as dated sea-level observations. With the coastline layer on, a visitor who clicks the map sees up to five of the nearest records within 100 km and 500 years, each next to the sea level that a global ice-sheet reconstruction (ICE-7G_NA or PaleoMIST 1.0) gives there. The records are credited to GAPSLIP V2.1.
 
 The licence statements disagree. `LICENSE.txt` in the V2.1 release (and on GitHub) is CC BY-SA 4.0, while the Zenodo record (10.5281/zenodo.10121689) lists CC BY 4.0. Which one applies to the data? If it is CC BY-SA, I would publish the points and anything derived from them under CC BY-SA 4.0, kept separate from the other layers.
 

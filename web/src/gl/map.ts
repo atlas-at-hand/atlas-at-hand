@@ -67,7 +67,7 @@ const FRAGMENTS = {
 };
 type Pass = keyof typeof FRAGMENTS;
 
-/** Grids kept on the GPU, about 12 MB each for ICE-6G_C, so going back to a date is instant. */
+/** Grids kept on the GPU, so going back to a date is instant. */
 const GRIDS = 15;
 /** Pixel ratios above 2 cost time and show little. */
 const MAX_PIXEL_RATIO = 2;

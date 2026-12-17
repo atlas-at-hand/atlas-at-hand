@@ -67,6 +67,13 @@ from it follows them. `sources/` holds one record per source with its licence,
 its required citation and what may be redistributed. A source whose record
 shows no permission is not published, and neither is anything derived from it.
 
+The terrain, coasts, ice and ice thickness of the past (`ice-7g_na-vm7-1deg/`
+in a release) are derived from ICE-7G_NA (VM7) by W. R. Peltier, University of
+Toronto, published on Borealis (doi:10.5683/SP2/ZCDLY1) under CC0 1.0. As the
+files ask, the atlas cites Roy and Peltier (2015, 2017, 2018); `sources/` has
+the full references. The modern terrain under them comes from the GEBCO_2026
+Grid (GEBCO Compilation Group 2026).
+
 The alternative ice sheets, coasts and terrain (`paleomist-1.0/` in a release)
 are derived from PaleoMIST 1.0: Gowan, E. J. et al. (2021), "A new global ice
 sheet reconstruction for the past 80 000 years", Nature Communications 12,

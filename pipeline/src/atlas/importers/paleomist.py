@@ -42,7 +42,7 @@ README = Entry("ice_reconstruction/readme.txt", 3706035128, 2936, 7904, 0x3BD529
 GRID_FILE, README_FILE = "reconstruction_0.25_degree.nc", "readme.txt"
 
 # Slices the atlas takes, in ka before 1950. The file has 0 to 80 ka every 2.5 ka. The atlas starts
-# 21,950 years before 1950, and 27.5 ka lets GAPSLIP records up to 26 ka, where ICE-6G_C ends, have a value.
+# 21,950 years before 1950, and 27.5 ka lets GAPSLIP records up to 26 ka, where ICE-7G_NA ends, have a value.
 AGES_KA = tuple(i * 2.5 for i in range(12))
 VARIABLES = ("paleo_topography", "base_topography", "ice_thickness", "sea_level")
 # Densities for the flotation rule. The readme gives 910 kg/m3 for ice and none for sea water.

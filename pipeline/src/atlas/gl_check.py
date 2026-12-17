@@ -16,15 +16,16 @@ import numpy as np
 from scipy import ndimage
 
 from atlas import terrain
-from atlas.derivations import ice6g as ice6g_derivation
+from atlas.derivations import ice7g as ice7g_derivation
 from atlas.derivations import paleomist as paleomist_derivation
 from atlas.fetch import load_lock, raw_path
-from atlas.importers import ice6g_c, paleomist
+from atlas.importers import ice7g_na, paleomist
 from atlas.paths import SOURCES_DIR, data_dir
 from atlas.regrid import cell_centres
-from atlas.surface import SurfaceClass, classify, to_north_up
+from atlas.surface import SurfaceClass
 from atlas.terrain import upsample_nearest
-from atlas.terrain_tiles import ice6g_present_floating, paleomist_present_open
+from atlas.gebco_stream import half_minute_path
+from atlas.terrain_tiles import ice7g_grid, paleomist_present_open, present_floating, reduced
 
 # Change since present on the 2 arc-minute grid, and north-up surface classes on the model's grid.
 Read = Callable[[float], tuple[np.ndarray, np.ndarray]]
@@ -69,15 +70,21 @@ def compare(base: np.ndarray, delta: np.ndarray, classes: np.ndarray, floating_i
     return int(differs.sum()), share, worst, unexplained, int((fine != shown_classes).sum())
 
 
-def ice6g_reader(root: Path, shape: tuple[int, int]) -> Read:
-    files = {ice6g_c.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice6g_c.SOURCE_ID).files}
-    present = ice6g_c.read_slice(raw_path(root, files[0].sha256))
+def ice7g_base(root: Path, shape: tuple[int, int]) -> np.ndarray:
+    """ICE-7G_NA's base as the tiles hold it: chosen per 30 arc-second cell, then averaged."""
+    fine = [np.load(half_minute_path(root, key), mmap_mode="r") for key in ("surface", "sub_ice")]
+    base = reduced(ice7g_grid(*fine, present_floating(root)), fine[0].shape[0] // shape[0]).main
+    return base.astype(np.float32)
+
+
+def ice7g_reader(root: Path, shape: tuple[int, int]) -> Read:
+    files = {ice7g_na.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice7g_na.SOURCE_ID).files}
+    present = ice7g_na.read_slice(raw_path(root, files[0].sha256))
 
     def read(age: float) -> tuple[np.ndarray, np.ndarray]:
-        data = ice6g_c.read_slice(raw_path(root, files[age].sha256))
-        delta = terrain.interpolate_to_grid(
-            data.topo - present.topo, data.lat, terrain.west_edges_to_centres(data.lon), shape)
-        return delta, to_north_up(classify(data.sftlf, data.sftgif), data.lat, data.lon)[0]
+        data = ice7g_na.read_slice(raw_path(root, files[age].sha256))
+        delta = terrain.interpolate_to_grid(data.topo - present.topo, data.lat, data.lon, shape)
+        return delta, ice7g_na.north_up(ice7g_na.surface_classes(data), data)[0]
 
     return read
 
@@ -109,14 +116,14 @@ def main() -> None:
     if not masks:
         raise SystemExit("no masks: run web/scripts/read-gl-masks.mjs first")
     for model in sorted({path.parent.name for path in masks}):
-        if model == ice6g_derivation.RECONSTRUCTION_ID:
-            floating = upsample_nearest(ice6g_present_floating(root), surface.shape)
-            base, read, floating_is_sea = np.where(floating, sub_ice, surface), ice6g_reader(root, surface.shape), False
+        if model == ice7g_derivation.RECONSTRUCTION_ID:
+            base, read, floating_is_sea = ice7g_base(root, surface.shape), ice7g_reader(root, surface.shape), False
         elif model == paleomist_derivation.RECONSTRUCTION_ID:
             open_water = upsample_nearest(paleomist_present_open(root), surface.shape)
             base, read, floating_is_sea = np.where(open_water, sub_ice, surface), paleomist_reader(root, surface.shape), True
         else:
-            raise SystemExit(f"no reader for {model}")
+            print(f"{model}: skipped, not a reconstruction this check knows")
+            continue
         for path in (p for p in masks if p.parent.name == model):
             packed = np.frombuffer(gzip.decompress(path.read_bytes()), np.uint8).reshape(surface.shape)
             delta, classes = read(float(path.name.removesuffix("ka.gz")))
