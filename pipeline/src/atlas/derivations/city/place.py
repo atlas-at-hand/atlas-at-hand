@@ -88,6 +88,9 @@ DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)
 # In the Baixa between the Rossio and the Chiado, so that the castle hill, Belém in the west, the Expo of 1998 in the north-east
 # and Almada with Cristo Rei across the Tagus all lie on its ground.
 LISBON = City("lisbon", 38.7120, -9.1400)
+# Between the old quarter and the citadel, so that Cổ Loa to the north, West Lake, the Red River with its dikes and the towers
+# of today's west all lie on its ground.
+HANOI = City("hanoi", 21.0350, 105.8470, first=-299)
 # South-east of the palace of Heijō-kyō, between Suzaku avenue and the temples of the outer capital, so that the Saki tombs
 # and Saidai-ji in the north-west, Kōriyama in the south-west, Tōdai-ji and Kasuga in the east, Hōryū-ji at Ikaruga 10 km
 # to the south-west and Kuni-kyō by the Kizu 11 km to the north-east all lie on its ground.

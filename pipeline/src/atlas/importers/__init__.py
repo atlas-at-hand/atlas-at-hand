@@ -50,6 +50,7 @@ from atlas.importers import (
     osm_st_petersburg,
     osm_syria,
     osm_turkey,
+    osm_vietnam,
     overture,
     plateau,
     plateau_kyoto,
@@ -110,6 +111,7 @@ DOWNLOADS = {
     osm_syria.SOURCE_ID: osm_syria.DOWNLOADS,
     osm_south_korea.SOURCE_ID: osm_south_korea.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
+    osm_vietnam.SOURCE_ID: osm_vietnam.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -144,6 +146,7 @@ IN_REPOSITORY = {
     "cusco": lambda: REPO / "content" / "cusco",
     "damascus": lambda: REPO / "content" / "damascus",
     "lisbon": lambda: REPO / "content" / "lisbon",
+    "hanoi": lambda: REPO / "content" / "hanoi",
     "nara": lambda: REPO / "content" / "nara",
 }
 
