@@ -65,6 +65,8 @@ VIENNA = City("vienna", 48.2085, 16.3735)
 # Vasilievsky Island, Lakhta and the Kirov Works all lie on its ground. The town began in 1703, but Swedes and Novgorodians
 # were in the delta before.
 ST_PETERSBURG = City("st_petersburg", 59.9375, 30.3100, first=1000)
+# Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
+TOKYO = City("tokyo", 35.6850, 139.7600)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'st_petersburg';
 
 export interface City {
   id: CityId;
@@ -76,6 +76,11 @@ export const CITIES: readonly City[] = [
     // From the south-west over the Ring, with St Stephen's in front and the Danube behind.
     id: 'vienna', lat: 48.2085, lon: 16.3735, reach: 13_000,
     home: { lat: 48.2085, lon: 16.3735, height: 3_800, tilt: 59, heading: 40 },
+  },
+  {
+    // From over the bay, with the old town of Nihonbashi in front and the castle's moats behind.
+    id: 'tokyo', lat: 35.685, lon: 139.76, reach: 13_000,
+    home: { lat: 35.6745, lon: 139.773, height: 4_200, tilt: 59, heading: -35 },
   },
   {
     // From over the Neva west of the Spit, with the Admiralty and the Winter Palace on the right and the fortress on the left.
