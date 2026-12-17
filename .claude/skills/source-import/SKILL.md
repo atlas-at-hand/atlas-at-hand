@@ -57,7 +57,7 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - PANGAEA serves one zip of 3.7 GB. `atlas.importers.paleomist` asks for the bytes of `global_grid/reconstruction_0.25_degree.nc` (554 MB, deflated) and the readme alone, inflates them and checks the zip's CRC-32. The offsets are pinned from the zip's central directory; a new zip means new offsets.
 - netCDF-4, so xarray's scipy engine cannot read it. Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 33 bands, oldest (80 ka) first, time in years since 1950. Values sit on nodes from -180 to 180, both included, and from 90 to -90.
 - `paleo_topography` is `base_topography` plus `ice_thickness`. `base_topography` is RTopo-2's bed minus `sea_level`, the change in sea level since today, so all heights are above the slice's own sea level and a site's relative sea level is `sea_level` itself.
-- Only grounded ice is modelled. Today's ice shelves, such as the Ross and the Ronne, are open sea with the sea floor as height, and glaciers outside the great ice sheets are missing. Where the smoothed thickness is too thin to rest on the sea floor, `derivations/paleomist.py` counts it as floating.
+- Only grounded ice is modelled. Today's ice shelves, such as the Ross and the Ronne, are open sea with the sea floor as height, and glaciers outside the great ice sheets are missing. Where the smoothed thickness is too thin to rest on the sea floor, `derivations/paleomist.py` counts it as floating. It adds today's shelves from GEBCO today and at slices where the model's grounding line lies at or seaward of today's (`Today`).
 - Files with "a1" in the name are the maximal North American scenario for MIS 3. The atlas uses the default, minimal one.
 
 ### glac-1d-pmip4 (replaced)

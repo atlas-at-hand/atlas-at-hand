@@ -12,7 +12,9 @@ each one is a terrain set:
 - ice-7g_na: the ice surface, with the sub-ice grid where GEBCO's ice floats inside the 1-degree
   cells of ICE-7G_NA's present-day floating ice. Taking the whole cells would show bedrock under
   the grounded ice in them;
-- paleomist: the ice surface, with the sub-ice grid wherever PaleoMIST 1.0 has no ice today.
+- paleomist: the ice surface, with the sub-ice grid wherever GEBCO's ice floats. PaleoMIST 1.0
+  has no ice shelves, so its derivation adds today's from GEBCO and measures change under them
+  from the sea floor.
 
 The last three store only the tiles that differ from `surface`. Each set has an
 index that web/src/gl/terrain.ts reads, overviews of the whole globe, tiles at
@@ -68,7 +70,8 @@ def base_paths(terrain_set: str) -> tuple[str, ...]:
 class Grid:
     """A global grid, switching to a second one where a coarser mask says so. Rows are read on demand.
 
-    With `where`, only the cells of the mask where where(main, other) holds switch.
+    With `where`, only the cells of the mask where where(main, other) holds switch. Without a mask, every cell
+    where it holds switches.
     """
 
     main: np.ndarray
@@ -82,11 +85,14 @@ class Grid:
 
     def rows(self, start: int, stop: int) -> np.ndarray:
         main = self.main[start:stop]
-        if self.other is None or self.mask is None:
+        if self.other is None or (self.mask is None and self.where is None):
             return main
-        repeat = self.shape[0] // self.mask.shape[0]
-        chosen = np.repeat(self.mask[np.arange(start, stop) // repeat], repeat, axis=1)
         other = self.other[start:stop]
+        if self.mask is None:
+            chosen = np.ones(main.shape, bool)
+        else:
+            repeat = self.shape[0] // self.mask.shape[0]
+            chosen = np.repeat(self.mask[np.arange(start, stop) // repeat], repeat, axis=1)
         if self.where is not None:
             chosen &= self.where(main, other)
         return np.where(chosen, other, main)
@@ -188,18 +194,12 @@ def ice7g_grid(surface: np.ndarray, sub_ice: np.ndarray, floating: np.ndarray) -
     return Grid(surface, sub_ice, floating, afloat)
 
 
-def paleomist_present_open(root: Path) -> np.ndarray:
-    """Where PaleoMIST 1.0 has no ice today, on the 10 arc-minute grid, north up. There its surface is the sea floor."""
-    from atlas.derivations.paleomist import present_ice
-    from atlas.importers import paleomist
-
-    lock = load_lock(SOURCES_DIR, paleomist.SOURCE_ID)
-    if lock is None:
-        raise RuntimeError(f"run atlas fetch {paleomist.SOURCE_ID} first")
-    return ~present_ice(raw_path(root, lock.get(paleomist.GRID_FILE).sha256))
+def paleomist_grid(surface: np.ndarray, sub_ice: np.ndarray) -> Grid:
+    """The base of PaleoMIST 1.0's terrain: sub-ice wherever GEBCO's ice floats."""
+    return Grid(surface, sub_ice, where=afloat)
 
 
-def write_bases(release_dir: Path, root: Path, floating: np.ndarray, open_water: np.ndarray) -> None:
+def write_bases(release_dir: Path, root: Path, floating: np.ndarray) -> None:
     """The 2 arc-minute rasters behind each set. Cells equal to `surface` have no value in the other two."""
     bases = gebco_bases(load_lock(SOURCES_DIR, GEBCO_SOURCE_ID), root)
     surface, transform = bases["surface"]
@@ -210,7 +210,7 @@ def write_bases(release_dir: Path, root: Path, floating: np.ndarray, open_water:
         SUB_ICE: (np.where(differs, sub_ice, np.nan), transform),
         ICE7G: (np.where(differs & upsample_nearest(floating, surface.shape) & afloat(surface, sub_ice), sub_ice, np.nan),
                 transform),
-        PALEOMIST: (np.where(differs & upsample_nearest(open_water, surface.shape), sub_ice, np.nan), transform),
+        PALEOMIST: (np.where(differs & afloat(surface, sub_ice), sub_ice, np.nan), transform),
     }
     for name, (grid, place) in grids.items():
         write_float_cog(release_dir / "terrain" / f"{name}.tif", grid, place, {
@@ -222,14 +222,14 @@ def write_bases(release_dir: Path, root: Path, floating: np.ndarray, open_water:
 def build(root: Path, release: str) -> dict[str, int]:
     release_dir = root / "web" / release
     surface, sub_ice = (np.load(half_minute_path(root, key), mmap_mode="r") for key in ("surface", "sub_ice"))
-    floating, open_water = present_floating(root), paleomist_present_open(root)
+    floating = present_floating(root)
     shared = Grid(surface)
-    write_bases(release_dir, root, floating, open_water)
+    write_bases(release_dir, root, floating)
     return {
         SURFACE: write_set(release_dir, SURFACE, shared),
         SUB_ICE: write_set(release_dir, SUB_ICE, Grid(sub_ice), shared),
         ICE7G: write_set(release_dir, ICE7G, ice7g_grid(surface, sub_ice, floating), shared),
-        PALEOMIST: write_set(release_dir, PALEOMIST, Grid(surface, sub_ice, open_water), shared),
+        PALEOMIST: write_set(release_dir, PALEOMIST, paleomist_grid(surface, sub_ice), shared),
     }
 
 

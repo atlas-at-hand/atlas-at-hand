@@ -45,23 +45,78 @@ def test_paleomist_classes_float_thin_ice_on_deep_sea_floor():
     assert paleomist_derivation.classify(data).tolist() == [[
         SurfaceClass.OCEAN, SurfaceClass.LAND, SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE, SurfaceClass.OCEAN]]
     surface = paleomist_derivation.surface(data, paleomist_derivation.classify(data))
-    # Floating ice shows the part above water; the rest keeps paleo_topography.
-    assert surface[0, 3] == pytest.approx(300 * (1 - 910 / 1028))
+    # Below floating ice the height is how far the ice falls short of resting on the ground, or the sea floor.
+    assert surface[0, 3] == pytest.approx(300 - 600 * 1028 / 910)
     assert surface[0, [0, 1, 2]].tolist() == [-100, 50, 1500]
 
 
-def test_paleomist_nodes_reach_cells_by_nearest_node_and_bilinearly():
+def test_paleomist_nodes_reach_cells_bilinearly_before_classes():
     # Nodes every 90 degrees: rows at 90, 0 and -90, columns at -180, -90, 0 and 90 east.
     nodes = np.array([[0, 0, 0, 0], [0, 10, 20, 30], [0, 0, 0, 0]], dtype=np.float32)
-    # Cells of 45 degrees: the first row's centres lie at 67.5 N, the second's at 22.5 N.
-    near = paleomist_derivation.nearest(nodes, (4, 8))
-    assert near[1].tolist() == [0, 10, 10, 20, 20, 30, 30, 0]
-    assert near[0].tolist() == [0] * 8
     smooth = paleomist_derivation.bilinear(nodes, (4, 8))
     # Centre at 22.5 N and -67.5 E: a quarter of the way from the node row at 0 to the pole, between -90 and 0 east.
     assert smooth[1, 2] == pytest.approx(0.75 * (0.75 * 10 + 0.25 * 20))
     # Longitudes wrap: the centre at 157.5 E lies between 90 E (30) and -180 (0).
     assert smooth[1, 7] == pytest.approx(0.75 * (0.25 * 30))
+    # Ice from 0 to 6 m thick on the nodes: classes follow the thickness interpolated to the cells.
+    data = paleomist.Slice(age_ka=5, paleo_topography=nodes * 0, base_topography=nodes * 0 + 100,
+                           ice_thickness=nodes * 0.2, sea_level=nodes * 0)
+    cells = paleomist_derivation.to_cells(data, (4, 8))
+    assert cells.paleo_topography[1, 2] == pytest.approx(100 + 0.2 * smooth[1, 2])
+    expected = np.where(cells.ice_thickness >= 1, SurfaceClass.GROUNDED_ICE, SurfaceClass.LAND)
+    assert (paleomist_derivation.classify(cells) == expected).all() and (expected == SurfaceClass.LAND).any()
+
+
+def test_paleomist_regions_join_across_180_degrees():
+    mask = np.zeros((4, 6), bool)
+    mask[1, 0] = mask[2, 5] = mask[1, 3] = True
+    labels = paleomist_derivation.label_round(mask)
+    assert labels[1, 0] == labels[2, 5] != labels[1, 3]
+    assert sorted(np.unique(labels).tolist()) == [0, 1, 2]
+
+
+def observed_ice(ice, shelf, thickness):
+    return paleomist_derivation.Observed(ice=np.array(ice, bool), shelf=np.array(shelf, bool),
+                                         thickness=np.array(thickness, np.float32))
+
+
+def test_paleomist_observed_ice_needs_ten_metres_and_floats_by_gebco():
+    # 30 arc-second rows: a shelf 300 m thick on 600 m of water, ice on land, a lake and a metre of rounding.
+    surface = np.array([[33, 33, 1500, 1500, 5, 5, -4000, -4000]], np.float32).repeat(2, axis=0)
+    sub_ice = np.array([[-600, -600, 500, 500, -20, -20, -4001, -4001]], np.float32).repeat(2, axis=0)
+    seen = paleomist_derivation.observed(surface, sub_ice, (1, 4))
+    assert seen.ice.tolist() == [[True, True, True, False]]
+    assert seen.shelf.tolist() == [[True, False, False, False]]
+    assert seen.thickness[0, :2].tolist() == [633, 1000]
+    assert seen.classes.tolist() == [[SurfaceClass.FLOATING_ICE, SurfaceClass.GROUNDED_ICE, SurfaceClass.GROUNDED_ICE, 0]]
+
+
+def test_paleomist_adds_todays_shelf_while_the_model_keeps_its_ice_beside_it():
+    # One row of cells: the model's ice of today in the first two, a shelf it lacks in the next two, open sea after.
+    seen = observed_ice([[1, 1, 1, 1, 0, 0]], [[0, 0, 1, 1, 0, 0]], [[900, 900, 400, 300, 0, 0]])
+    present = np.array([[2, 2, 0, 0, 0, 0]], np.uint8)
+    now = paleomist_derivation.today(seen, present)
+    assert (now.regions[0, 2:4] > 0).all() and now.regions[0, 4:].tolist() == [0, 0]
+    assert now.added(present, 2.5)[0].tolist() == [False, False, True, True, False, False]
+    # The model's grounding line lies landward of today's: open water stays.
+    retreated = np.array([[1, 2, 0, 0, 0, 0]], np.uint8)
+    assert not now.added(retreated, 2.5).any()
+
+    def slice_of(age, thickness, base):
+        thickness, base = np.array([thickness], np.float32), np.array([base], np.float32)
+        return paleomist.Slice(age_ka=age, paleo_topography=base + thickness, base_topography=base,
+                               ice_thickness=thickness, sea_level=base * 0)
+
+    today_slice = slice_of(0, [900, 900, 0, 0, 0, 0], [100, 100, -600, -600, -900, -900])
+    classes, delta, thickness = paleomist_derivation.snapshot(today_slice, today_slice, now)
+    assert classes[0].tolist() == [2, 2, 3, 3, 0, 0] and not delta.any()
+    assert thickness[0, :4].tolist() == [900, 900, 400, 300]
+    # Earlier, the model grounds ice on the first cell of the shelf. Its change counts from the sea floor of today.
+    earlier = slice_of(10, [1200, 1200, 900, 0, 0, 0], [90, 90, -610, -610, -910, -910])
+    classes, delta, thickness = paleomist_derivation.snapshot(earlier, today_slice, now)
+    assert classes[0].tolist() == [2, 2, 2, 3, 0, 0]
+    assert delta[0, :4].tolist() == [290, 290, 890, -10]
+    assert thickness[0, 2:4].tolist() == [900, 300]
 
 
 def test_ice7g_masks_and_bedrock_come_from_topo_and_thickness():
@@ -207,3 +262,15 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     assert at("ice-thickness.tif", 60.5, -40.5) is None
     for name in ("surface.webp", "bedrock.webp", "ice-thickness.webp"):
         assert Image.open(tmp_path / "21ka" / name).size == (360, 180)
+
+
+def test_paleomist_rounded_ice_drops_lone_cells_and_cuts_corners_by_kilometres():
+    # Ten arc-minute cells near 80 S, where a cell is 18.5 km tall and 3.2 km wide.
+    thickness = np.zeros((1080, 2160), np.float32)
+    thickness[1020:1080, :] = 500
+    thickness[1000:1020, 100:400] = 500
+    thickness[900, 50] = 500
+    ice = paleomist_derivation.rounded_ice(thickness)
+    assert not ice[900, 50] and ice[1040, 0] and ice[1010, 250]
+    # The corner of the step is cut back in both directions.
+    assert not ice[1000, 100] and not ice[1000, 399]
