@@ -51,6 +51,9 @@ RAILWAYS = {"Stammbahn": 1838, "Anhalter Bahn": 1841, "Stettiner Bahn": 1842, "N
             "Berliner Stadtbahn": 1882, "Kremmener Bahn": 1893, "Wriezener Bahn": 1898, "Heidekrautbahn": 1901, "Goerzbahn": 1908,
             "Berliner Außenring": 1956}
 RAIL = 1880
+# The kinds of block of the state's survey whose buildings stand far apart: courts of the 1920s, rows and estates. The
+# ground of their blocks counts as built from the decade of their first house, OLD_BLOCK for those before 1901.
+SPREAD, OLD_BLOCK = modern.LARGE_COURTS | modern.ROWS_1920S | modern.ESTATES | modern.ROWS_1950S | modern.NEW_FLATS, 1880
 # The death strip: rings of bare sand this far apart across its width.
 STRIP = 8.0
 # How far either side of a railway and of a motorway its embankment or cutting reaches, in metres.
@@ -65,7 +68,8 @@ METHOD = (
     "blocks, along whose edges rows of houses stand from the map that first shows them, and its map of 1945 gives the buildings of the war years "
     "with their damage. The town wall and the fortress are traced from the same maps. Elsewhere the tenements of 1860 to 1918 stand in rows around "
     "courts in the blocks that the state counts as such, where no house of their time stands today. Inside the Ringbahn they also fill the "
-    "blocks of the estates, schools and offices after the war, which took their place. Villages are rows of farms along their old "
+    "blocks of the estates, schools and offices after the war, which took their place, and land that has no house in 1940 but built blocks "
+    "around it. Villages are rows of farms along their old "
     "streets. The water of the middle is the maps', with today's river from 1850, and elsewhere today's without the canals before they were dug. "
     "The Wall and its strip are the state's map of 1989. The ground is the state's model, with the embankments of railways and motorways "
     "filled in from the ground beside them."
@@ -74,8 +78,9 @@ UNCERTAINTY = (
     "The heights and outlines of today's buildings are measured. Their years are estimates within the decades that the state counts for each block, "
     "and outside the city they come from satellites. A house before today's is evidence of a built-up block, not of that house: its size, look and "
     "years are estimates. The map of 1945 shows which buildings were destroyed, but not when in the war, and which tenements outside the middle were "
-    "bombed is a guess from what replaced them. Outside the maps, ground with no homes today, such as the parks laid out on bombed blocks "
-    "after the war, has no houses before either. The ruins stand for a guessed number of years. Villages, the towns of Spandau and Köpenick before "
+    "bombed is a guess from what replaced them. Inside the Ringbahn, land up to 10 ha with no house in 1940 among built blocks, such as the "
+    "parks laid out on bombed blocks, gets tenements by the same rule. Parks larger than 5 ha and squares whose names end in \"platz\" count as "
+    "parks of before the war and stay open. The blocks of estates and the railway yards count as built ground from their first year. The ruins stand for a guessed number of years. Villages, the towns of Spandau and Köpenick before "
     "the maps, and the settlements of the Bronze Age and of the Slavs are laid out by rule. Where a map leaves a place out, the map before it "
     "stands in. The ground is today's, with its newer hills of rubble, such as the Teufelsberg."
 )
@@ -161,6 +166,11 @@ def _polygon(features: list[Feature], names: set[str], level: str) -> shapely.Ge
                               if f.tags.get("boundary") == "administrative" and f.tags.get("admin_level") == level and f.tags.get("name") in names and f.shape.geom_type.endswith("Polygon")])
 
 
+# The maps whose blocks get trees in their yards, with the year of the map before, about when a block's yards began.
+YARD_MAPS = ((1650, 1560), (1750, 1660), (1800, 1750))
+# Metres behind the street where the yards begin, and square metres of yard for each tree.
+YARD_DEPTH, YARD_SPREAD = 13.0, 240.0
+
 # The stations of the southern Ringbahn, from Westkreuz round to Ostkreuz (latitude, longitude). OpenStreetMap names
 # only the northern half of the ring's tracks; each of these lies within 50 m of its S-Bahn tracks.
 SOUTH_RING = ((52.5013, 13.2835), (52.4963, 13.2903), (52.4886, 13.2999), (52.4797, 13.3119), (52.4777, 13.3286),
@@ -178,7 +188,7 @@ def _ring(features: list[Feature]) -> shapely.Geometry:
 
 def _walls(geography: dict, maps: Maps, data_dir: Path) -> None:
     """Give the walls of the geography their lines: the town wall and the fortress from the maps, and the Wall from
-    the state's map of the border. A wall of many pieces gets towers on each by its length."""
+    the state's map of the border."""
     lock = city.lock(berlin_gdi.SOURCE_ID)
     hull = shapely.convex_hull(shapely.union_all(maps.walls[1690])).buffer(-160)
     out = []
@@ -198,10 +208,27 @@ def _walls(geography: dict, maps: Maps, data_dir: Path) -> None:
         for line in found:
             piece = {key: value for key, value in wall.items() if key not in ("map", "wall")}
             piece["lines"] = [line]
-            if "towers" in wall:
-                piece["towers"] = max(1, round(line.length / 80))
             out.append(piece)
     geography["walls"] = out
+
+
+def _paved(blocks: modern.Blocks, features: list[Feature]) -> list[tuple]:
+    """Ground that the houses alone would leave green, because they stand far apart: the blocks of the estates and rows
+    of flats from the decade of their first house, and the railway yards from the year their line opened."""
+    years: dict[int, list] = {}
+    for shape, kind, counts in zip(blocks.shapes, blocks.types.tolist(), blocks.counts, strict=True):
+        if kind in SPREAD and counts.any():
+            first = int(np.argmax(counts > 0))
+            years.setdefault(modern.DECADES[first][1] if first else OLD_BLOCK, []).append(shape)
+    rails = [(place.plane(f.shape), RAILWAYS.get(f.tags.get("name", ""), RAIL)) for f in features
+             if f.tags.get("railway") == "rail" and f.shape.geom_type == "LineString" and f.tags.get("name") in RAILWAYS]
+    tree = shapely.STRtree([line for line, _ in rails])
+    for f in features:
+        if f.tags.get("landuse") == "railway" and f.shape.geom_type.endswith("Polygon"):
+            yard = place.plane(f.shape)
+            near = tree.query(yard, predicate="dwithin", distance=150)
+            years.setdefault(min((rails[i][1] for i in near), default=RAIL), []).append(yard)
+    return [(shapely.union_all(shapes), year, place.NOW) for year, shapes in years.items()]
 
 
 def _squares(geography: dict, features: list[Feature]) -> list[tuple]:
@@ -336,7 +363,8 @@ def _berlin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     making.shutdown()
     wet = shapely.union_all([first, river]).buffer(3)
     walled = shapely.convex_hull(shapely.union_all(maps.walls[1650])) if maps.walls[1650] else shapely.Polygon()
-    SHARED.update(found=found, maps=maps, wet=wet, walled=walled, geography=geography, ring=_ring(features))
+    ring, drawn = _ring(features), shapely.union_all(list(maps.drawn.values()))
+    SHARED.update(found=found, maps=maps, wet=wet, walled=walled, geography=geography, ring=ring, drawn=drawn)
     with ProcessPoolExecutor(6, mp_context=multiprocessing.get_context("fork")) as pool:
         jobs = {name: pool.submit(_part, name) for name in ("window", "1945", "tenements", "towns", "villages", "early")}
         made = {name: job.result() for name, job in jobs.items()}
@@ -345,13 +373,16 @@ def _berlin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     standing = landmarks.cleared(standing, land)
     footprints, bombed_1945 = made["1945"]
     tenements, bombed = made["tenements"]
+    filling = fabric.gaps([*standing, *made["window"], *footprints, *tenements, *made["towns"], *made["villages"]], ring, features, wet)
+    more, also = fabric.tenements(filling, ring, drawn, found, wet, seed=1943)
+    tenements, bombed = [*tenements, *more], [*bombed, *also]
     old = until([*made["window"], *made["towns"], *made["villages"]], [*standing, *footprints, *tenements], [])
     shells = fabric.ruins([*bombed_1945, *bombed])
     walls = [*strips, (strip, 1961, 1990)]
     before = landmarks.cleared([b for b in [*old, *footprints, *tenements, *shells, *made["early"]] if b.end - b.start >= 2], [*land, *walls])
     standing = landmarks.cleared(standing, walls)
     houses = [*standing, *before]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER)
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *_paved(modern.Blocks.read(data_dir), features)], later=LATER)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])
@@ -359,7 +390,7 @@ def _berlin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1870) + 6) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 7000]
     streets = _along_names(geography["streets"], features)
     avenues += [(place.line(s["points"]), place.year(s["from"]) + 3) for s in streets if s.get("trees")]
-    planted = _trees(green, avenues, shapely.union_all([first, *inland]), houses + city.taken_land([*taken, (strip, 1961, 1990)]))
+    planted = _trees(green, avenues, maps, walled, shapely.union_all([first, *inland]), houses + city.taken_land([*taken, (strip, 1961, 1990)]))
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
@@ -375,10 +406,22 @@ def _berlin(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     return product
 
 
-def _trees(green: list, avenues: list, water: shapely.Geometry, buildings: list[Building]) -> np.ndarray:
-    """The pine woods of the Grunewald, Tegel, Spandau and Köpenick, the Tiergarten, today's parks and the avenues."""
+def _trees(green: list, avenues: list, maps: Maps, walled: shapely.Geometry, water: shapely.Geometry, buildings: list[Building]) -> np.ndarray:
+    """The pine woods of the Grunewald, Tegel, Spandau and Köpenick, the Tiergarten, today's parks, the avenues, and the
+    trees in the yards of the old town."""
     trees = Planting(water, buildings, seed=1640)
     rng, add = trees.rng, trees.add
+    # Fruit trees and limes in the yards behind the rows of the maps' blocks, until back houses and wings filled the
+    # lots. Inside the town wall from the town's first years, outside it from about when the map before shows the block.
+    done = shapely.Polygon()
+    for year, before in YARD_MAPS:
+        yards = maps.built[year].difference(done).buffer(-YARD_DEPTH)
+        done = done.union(maps.built[year])
+        points = scatter(yards, int(yards.area / YARD_SPREAD), rng)
+        inside = shapely.contains_xy(walled, points[:, 0], points[:, 1]) if len(points) else np.zeros(0, bool)
+        for (x, y), old in zip(points, inside, strict=True):
+            start = int(rng.integers(1240, 1320)) if old else int(rng.integers(before, year))
+            add(x, y, rng.uniform(5, 11), "round", start, int(rng.integers(1780, 1880)))
     tiergarten = shapely.box(*place.spot([52.5095, 13.3360])[::1], *place.spot([52.5205, 13.3770]))
     young = []
     for shape, dense in green:
@@ -417,7 +460,7 @@ def _part(name: str) -> object:
     if name == "1945":
         return fabric.of_1945(s["maps"], s["found"], s["wet"])
     if name == "tenements":
-        return fabric.tenements(modern.Blocks.read(s["data_dir"]), s["ring"], shapely.union_all(list(s["maps"].drawn.values())), s["found"], s["wet"])
+        return fabric.tenements(modern.Blocks.read(s["data_dir"]), s["ring"], s["drawn"], s["found"], s["wet"])
     if name == "towns":
         return fabric.towns(s["geography"]["towns"], s["features"], s["wet"])
     if name == "villages":

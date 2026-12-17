@@ -98,8 +98,10 @@ squares:
 # the Wall of 1989: the front wall facing West Berlin, or the wall on the side of the East.
 walls:
   # The town wall of Berlin and Cölln, of field stone and brick, with towers and gates. It went with the fortress,
-  # except where houses were built against it. A piece stands in Littenstraße.
-  - {name: Town wall, map: 1650, from: 1260, to: 1700, width: 2.2, height: 7, surface: brick, towers: 30, tower: [5, 5, 3]}
+  # except where houses were built against it. A piece stands in Littenstraße. Its half towers (Wiekhäuser) stand
+  # every 45 m here, which is a guess; their number is not known.
+  - {name: Town wall, map: 1650, from: 1260, to: 1700, width: 2.4, height: 8, surface: brick, towers: 45, tower: [6, 7, 4],
+     around: [52.5165, 13.4060]}
   - {name: Town wall, osm: [w105742815, w105742816], from: 1260, to: now, width: 2.2, height: 4, surface: brick}
   # The fortress of the Great Elector, built 1658 to 1683 with 13 bastions around Berlin, Cölln and Friedrichswerder,
   # and taken down from 1734.

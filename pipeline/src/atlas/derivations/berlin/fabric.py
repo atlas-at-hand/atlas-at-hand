@@ -8,7 +8,9 @@ shell until the rubble was cleared.
 
 Outside the maps, the blocks of tenements of 1860 to 1918 come from the state's survey of the types of its blocks. Their
 houses stand in rows around courts where no house of before 1945 stands today. They are reached from the middle
-outwards, and end in the bombing where a house of the years after it stands, or where none does. Towns and villages
+outwards, and end in the bombing where a house of the years after it stands, or where none does. Inside the Ringbahn,
+land with no house in 1940 among built-up blocks gets tenements too: mostly blocks that the bombs ended and that became
+parks, car parks or wider streets after the war. Towns and villages
 have their own rows along their streets. That houses stood on these lines, and their years and heights, are estimates.
 """
 
@@ -19,11 +21,14 @@ from collections.abc import Iterator
 import numpy as np
 import shapely
 import shapely.affinity
+from affine import Affine
+from rasterio.features import rasterize, shapes
+from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
 
 from atlas.derivations.berlin.maps import YEARS, Maps
-from atlas.derivations.berlin.modern import ESTATES, MIXED_OLD, NEW_FLATS, PUBLIC_LATER, REBUILT, ROWS_1950S, TENEMENTS, Blocks, House
+from atlas.derivations.berlin.modern import DECADES, ESTATES, MIXED_OLD, NEW_FLATS, PUBLIC_LATER, REBUILT, ROWS_1950S, TENEMENTS, Blocks, House
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import FLAT, Building, clean, mansard, roofed
 from atlas.derivations.city.lots import box_around, courtyard, halves
@@ -41,6 +46,16 @@ LASTS = (70, 170)
 TENEMENT = (19.0, 34.0)
 # Blocks larger than this in square metres are cut into blocks of about this side, by streets this wide.
 SPLIT = (14_000.0, 110.0, 14.0)
+# Land inside the Ringbahn with no house in 1940 is filled where at least GAP_SHARE of the ground within GAP_REACH metres
+# around it is built on, up to GAP_LARGEST square metres, on a grid of GAP_CELL metres. Houses build on the ground
+# within GAP_NEAR metres of them.
+GAP_SHARE, GAP_REACH, GAP_LARGEST, GAP_CELL, GAP_NEAR = 0.6, 60.0, 100_000.0, 10.0, 18.0
+# Railways and their yards stay open this many metres either side of a track of today's or a disused one.
+GAP_RAIL = 40.0
+# Land that stays open: cemeteries, railways, allotments, woods and sports grounds, parks larger than OLD_PARK square
+# metres, and the squares that the plan of 1862 laid out, whose names end in "platz".
+KEEP_OPEN = {"cemetery", "grave_yard", "railway", "allotments", "forest", "wood", "pitch", "stadium", "sports_centre", "water"}
+OLD_PARK = 50_000.0
 # Half the width of the streets that cut a town into blocks.
 STREETS = {"primary": 8, "secondary": 7, "tertiary": 6, "unclassified": 5, "residential": 5, "living_street": 4, "pedestrian": 4.5}
 # The streets that a village's farms stand along take this much of each side, and its farms these metres of street.
@@ -247,6 +262,48 @@ def tenements(blocks: Blocks, ring: BaseGeometry, drawn: BaseGeometry, standing:
                 if bombed:
                     ended.append(house)
     return out, ended
+
+
+def gaps(standing: list[Building], ring: BaseGeometry, features: list[Feature], closed: BaseGeometry) -> Blocks:
+    """Land inside the Ringbahn with no house in 1940, among blocks that are mostly built on, as blocks of tenements
+    between today's streets. Parks that were parks before the war, cemeteries, railways and the like stay open."""
+    cells = int(2 * place.HALF / GAP_CELL)
+    grid = dict(out_shape=(cells, cells), transform=Affine(GAP_CELL, 0, -place.HALF, 0, -GAP_CELL, place.HALF))
+    then = [b.shape.buffer(GAP_NEAR, quad_segs=2) for b in standing if b.start <= 1940 < b.end]
+    built = rasterize(then, **grid).astype(bool)
+    kept = [closed]
+    for f in features:
+        if f.tags.get("railway") in ("rail", "disused", "abandoned", "light_rail") and f.shape.geom_type == "LineString":
+            kept.append(place.plane(f.shape).buffer(GAP_RAIL, quad_segs=2))
+        if not f.shape.geom_type.endswith("Polygon"):
+            continue
+        tags = f.tags
+        kinds = {tags.get(k) for k in ("landuse", "leisure", "amenity", "natural")}
+        name = tags.get("name", "")
+        if kinds & KEEP_OPEN or ("park" in kinds and (name.lower().endswith("platz") or place.plane(f.shape).area > OLD_PARK)):
+            kept.append(place.plane(f.shape))
+    open_ = rasterize([k for k in kept if not k.is_empty], **grid).astype(bool)
+    inside = rasterize([ring], **grid).astype(bool)
+    candidates = ndimage.binary_opening(~built & ~open_ & inside, iterations=2)
+    labels, _ = ndimage.label(candidates)
+    gap = np.zeros_like(candidates)
+    reach = int(GAP_REACH / GAP_CELL)
+    for number, window in enumerate(ndimage.find_objects(labels), start=1):
+        if window is None:
+            continue
+        rows, columns = window
+        if (rows.stop - rows.start) * (columns.stop - columns.start) * GAP_CELL**2 > GAP_LARGEST * 4:
+            continue
+        around = (slice(max(rows.start - reach, 0), rows.stop + reach), slice(max(columns.start - reach, 0), columns.stop + reach))
+        part = labels[around] == number
+        if part.sum() * GAP_CELL**2 > GAP_LARGEST:
+            continue
+        band = ndimage.binary_dilation(part, iterations=reach) & ~part
+        if built[around][band].mean() >= GAP_SHARE:
+            gap[around] |= part
+    area = shapely.union_all([shapely.geometry.shape(g) for g, v in shapes(gap.astype(np.uint8), mask=gap, transform=grid["transform"]) if v])
+    found = [b for b in _blocks(features, area, closed) if b.area > 800]
+    return Blocks(np.array(found, dtype=object), np.zeros((len(found), len(DECADES))), np.full(len(found), 2))
 
 
 def _split(block: BaseGeometry) -> list[shapely.Polygon]:
