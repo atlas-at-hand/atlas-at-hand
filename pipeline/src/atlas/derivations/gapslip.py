@@ -1,4 +1,4 @@
-"""GAPSLIP observations and their residuals against each reconstruction.
+"""Sea-level observations (GAPSLIP, and others through write_set) and their residuals against each reconstruction.
 
 Relative sea level (RSL) at a site is the sea level of a past date measured from
 the site's present sea level. A model gives it as -(B(t) - B(0)), where B is the
@@ -27,7 +27,7 @@ from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.importers import gapslip, glac1d, ice6g_c, ice6g_c_1deg
 from atlas.paths import SOURCES_DIR
 from atlas.regrid import bilinear_periodic, bilinear_points
-from atlas.sources import SourceRecord, publication_blockers
+from atlas.sources import SourceRecord, get_source, publication_blockers
 from atlas.surface import SurfaceClass, classify
 from atlas.terrain import west_edges_to_centres
 
@@ -36,12 +36,16 @@ EPOCH = 1950
 # The models start at 26 ka. Older observations get no residual.
 TYPES = {gapslip.INDEX_POINT: "index", gapslip.MARINE_LIMITING: "marine_limiting",
          gapslip.TERRESTRIAL_LIMITING: "terrestrial_limiting"}
-METHOD = (
-    "GAPSLIP V2.1 geological records (the global proxy estimates are left out), as calibrated by the "
-    "provider: ages are the midpoint and half-width of the 2-sigma calibrated range, in years before "
-    "1950, and sea level is metres relative to present, with 2-sigma bounds. The provider states 1950 "
-    "for radiocarbon ages; for other dating methods the epoch is undocumented, so the atlas assumes "
-    "1950 and marks each such record as assumed. Each record's model sea level comes from the reconstruction's change in the height of the "
+ATTRIBUTION = "GAPSLIP V2.1, Gowan 2023 (CC BY-SA 4.0), changed"
+LICENCE = "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/"
+CHANGES = (
+    "Changed by Atlas at hand: only local records, without the global proxy estimates and without the records "
+    "from non-commercial data sets (Baranskaya et al. 2018 and Mann et al. 2019, SEAMIS); 1950 assumed as "
+    "present for ages not from radiocarbon."
+)
+# How every observation set is compared with the reconstructions. model_series names them.
+COMPARISON = (
+    "Each record's model sea level comes from the reconstruction's change in the height of the "
     "solid surface since present at the site: ICE-6G_C Topo minus its 1-degree ice thickness under "
     "grounded ice, and GLAC-1D HDC minus HGLOBH under grounded ice. GLAC-1D gives no sea floor under "
     "ice shelves, so records there get no GLAC-1D value. Values are interpolated bilinearly in space "
@@ -49,8 +53,16 @@ METHOD = (
     "an index point the residual is model minus observed. A marine-limiting point says sea level was "
     "at least the lower bound, and a terrestrial-limiting point says it was at most the upper bound. "
     "Records whose surrounding model cells hold ice at that date are flagged and left out of the "
-    "summary figures, because the models' ice margins are too coarse for coastal records there. "
-    "Positions were not harmonized to one datum, and some were estimated from maps."
+    "summary figures, because the models' ice margins are too coarse for coastal records there."
+)
+METHOD = (
+    "GAPSLIP V2.1 geological records (the global proxy estimates are left out, and so are the records from "
+    "Baranskaya et al. 2018 and Mann et al. 2019, which were deposited under a non-commercial licence), as "
+    "calibrated by the provider: ages are the midpoint and half-width of the 2-sigma calibrated range, in "
+    "years before 1950, and sea level is metres relative to present, with 2-sigma bounds. The provider states "
+    "1950 for radiocarbon ages; for other dating methods the epoch is undocumented, so the atlas assumes "
+    "1950 and marks each such record as assumed. " + COMPARISON + " Positions were not harmonized to one "
+    "datum, and some were estimated from maps."
 )
 
 
@@ -176,82 +188,144 @@ def summarise(series: ModelSeries, features: list[dict]) -> ResidualSummary:
     )
 
 
-def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[ObservationSet]:
-    zip_path = raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256)
-    rows = [r for r in gapslip.read_calibrated(zip_path) if r.region != gapslip.PROXY_REGION]
-    methods = gapslip.read_dating_methods(zip_path)
-    series = [ice6g_series(data_dir), glac1d_series(data_dir)]
-    max_age = max(float(s.ages_ka[-1]) for s in series) * 1000
+def model_series(data_dir: Path) -> list[ModelSeries]:
+    """The reconstructions every observation set is compared with."""
+    return [ice6g_series(data_dir), glac1d_series(data_dir)]
 
-    records = []
-    for number, row in enumerate(rows):
-        v = row.values
-        age = float(v["median_age"])
-        if age > max_age:
-            continue
-        records.append((number, row, age))
-    lat = np.array([float(r.values["latitude"]) for _, r, _ in records])
-    lon = np.array([float(r.values["longitude"]) for _, r, _ in records])
-    ages_ka = np.array([age / 1000 for _, _, age in records])
+
+# The source records behind model_series. A residual is derived from them too.
+MODEL_SOURCES = (ice6g_c.SOURCE_ID, ice6g_c_1deg.SOURCE_ID, glac1d.SOURCE_ID)
+
+
+@dataclass(frozen=True)
+class Record:
+    """One dated observation, in the form every observation set shares."""
+
+    lat: float
+    lon: float
+    # Years before the epoch, the middle of the 2-sigma range, and its half-width.
+    age_bp: float
+    age_uncertainty: float
+    kind: str  # a value of TYPES
+    rsl: float
+    # Positive offsets from rsl to its 2-sigma bounds.
+    rsl_upper: float
+    rsl_lower: float
+    # The rest of the feature's properties: id, sample_code, region, location,
+    # dating_method and epoch_assumed.
+    properties: dict
+
+
+def publishable(record: SourceRecord) -> bool:
+    """True when the observations' source and every model compared with them allow publishing."""
+    return not publication_blockers(record) and not any(
+        publication_blockers(get_source(source_id)) for source_id in MODEL_SOURCES)
+
+
+def write_set(record: SourceRecord, records: list[Record], series: list[ModelSeries], data_dir: Path,
+              release: str, *, method: str, attribution: str, licence: str, changes: str) -> ObservationSet:
+    """Compare the records with each model and write their GeoJSON and catalogue entry.
+
+    Records older than the models reach are left out, since they get no residual.
+    `changes` says what the atlas changed in the source; the age limit and the models are added here.
+    """
+    max_age = max(float(s.ages_ka[-1]) for s in series) * 1000
+    changes += (f" Only records up to {max_age:,.0f} years old are kept, as far back as the reconstructions reach. "
+                f"The sea level that {' and '.join(s.reconstruction for s in series)} give at each record is added, "
+                "with the difference.")
+    records = [r for r in records if r.age_bp <= max_age]
+    lat = np.array([r.lat for r in records])
+    lon = np.array([r.lon for r in records])
+    ages_ka = np.array([r.age_bp / 1000 for r in records])
     model_values = {s.reconstruction_id: s.rsl(ages_ka, lat, lon) for s in series}
     near_ice = {s.reconstruction_id: s.near_ice(ages_ka, lat, lon) for s in series}
 
     features = []
-    for i, (number, row, age) in enumerate(records):
-        v = row.values
-        kind = TYPES[int(float(v["indicator_type"]))]
-        rsl, upper, lower = float(v["rsl"]), float(v["rsl_upper"]), float(v["rsl_lower"])
-        method = methods.get((row.member, v["sample_code"].strip()))
+    for i, r in enumerate(records):
         features.append({
             "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [round(lon[i], 4), round(lat[i], 4)]},
+            "geometry": {"type": "Point", "coordinates": [round(r.lon, 4), round(r.lat, 4)]},
             "properties": {
-                # Sample codes repeat, so the id is the row's place in the archive.
-                "id": f"{record.id}:{number}",
-                "sample_code": v["sample_code"],
-                "region": row.region,
-                "location": row.location,
-                "age_bp": round(age),
-                "age_uncertainty": round(float(v["age_uncertainty"])),
-                "dating_method": method,
-                # Only calibrated radiocarbon ages document 1950. Other methods keep their
-                # publication's unstated epoch, so 1950 is an assumption for them.
-                "epoch_assumed": method != gapslip.RADIOCARBON,
-                "year": bp_to_astronomical(round(age), epoch=EPOCH),
-                "type": kind,
-                "rsl": rsl,
-                "rsl_upper": upper,
-                "rsl_lower": lower,
-                "models": {s.reconstruction_id: judge(kind, rsl, upper, lower,
+                **r.properties,
+                "age_bp": round(r.age_bp),
+                "age_uncertainty": round(r.age_uncertainty),
+                "year": bp_to_astronomical(round(r.age_bp), epoch=EPOCH),
+                "type": r.kind,
+                "rsl": r.rsl,
+                "rsl_upper": r.rsl_upper,
+                "rsl_lower": r.rsl_lower,
+                "models": {s.reconstruction_id: judge(r.kind, r.rsl, r.rsl_upper, r.rsl_lower,
                                                       float(model_values[s.reconstruction_id][i]),
                                                       bool(near_ice[s.reconstruction_id][i]))
                            for s in series},
             },
         })
 
+    citation = record.citation if isinstance(record.citation, str) else record.name
     release_root = data_dir / "web" / release
     path = f"{record.id}/observations.geojson"
     (release_root / record.id).mkdir(parents=True, exist_ok=True)
-    (release_root / path).write_text(json.dumps({"type": "FeatureCollection", "features": features},
-                                                separators=(",", ":")))
+    # The file is what a visitor can save, so it carries its own credit and terms.
+    collection = {"type": "FeatureCollection", "attribution": attribution, "citation": citation,
+                  "licence": licence, "changes": changes, "features": features}
+    (release_root / path).write_text(json.dumps(collection, separators=(",", ":")))
     observations = ObservationSet(
         id=f"{record.id}.rsl",
         layer="coastline",
         title="Relative sea-level observations",
         source_id=record.id,
-        method=METHOD,
+        method=method,
         epoch=EPOCH,
         epoch_assumed=any(f["properties"]["epoch_assumed"] for f in features),
-        attribution="GAPSLIP V2.1, Gowan (2023)",
-        citation=record.citation if isinstance(record.citation, str) else "GAPSLIP V2.1",
-        publishable=not publication_blockers(record),
+        attribution=attribution,
+        citation=citation,
+        licence=licence,
+        publishable=publishable(record),
         path=path,
         count=len(features),
         summaries=tuple(summarise(s, features) for s in series),
     )
     write_observations(release_root, observations)
     build_catalogue(release_root)
-    return [observations]
+    return observations
+
+
+def published_rows(zip_path: Path) -> list[tuple[int, gapslip.CalibratedRow]]:
+    """GAPSLIP's local records that may be published, each with its number in the archive.
+
+    The number counts the rows outside the proxy folder, withheld ones included,
+    so a record keeps its id when the list of withheld sets changes.
+    """
+    rows = [r for r in gapslip.read_calibrated(zip_path) if r.region != gapslip.PROXY_REGION]
+    return [(number, row) for number, row in enumerate(rows) if gapslip.withheld(row) is None]
+
+
+def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[ObservationSet]:
+    zip_path = raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256)
+    methods = gapslip.read_dating_methods(zip_path)
+    records = []
+    for number, row in published_rows(zip_path):
+        v = row.values
+        method = methods.get((row.member, v["sample_code"].strip()))
+        records.append(Record(
+            lat=float(v["latitude"]), lon=float(v["longitude"]),
+            age_bp=float(v["median_age"]), age_uncertainty=float(v["age_uncertainty"]),
+            kind=TYPES[int(float(v["indicator_type"]))],
+            rsl=float(v["rsl"]), rsl_upper=float(v["rsl_upper"]), rsl_lower=float(v["rsl_lower"]),
+            properties={
+                # Sample codes repeat, so the id is the row's place in the archive.
+                "id": f"{record.id}:{number}",
+                "sample_code": v["sample_code"],
+                "region": row.region,
+                "location": row.location,
+                "dating_method": method,
+                # Only calibrated radiocarbon ages document 1950. Other methods keep their
+                # publication's unstated epoch, so 1950 is an assumption for them.
+                "epoch_assumed": method != gapslip.RADIOCARBON,
+            },
+        ))
+    return [write_set(record, records, model_series(data_dir), data_dir, release, method=METHOD,
+                      attribution=ATTRIBUTION, licence=LICENCE, changes=CHANGES)]
 
 
 STEPS = {"residuals": derive_residuals}

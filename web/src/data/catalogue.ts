@@ -91,6 +91,8 @@ export interface ObservationSet {
   epoch_assumed: boolean;
   attribution: string;
   citation: string;
+  /** The terms its GeoJSON is published under. Missing in older releases. */
+  licence?: string | null;
   publishable: boolean;
   path: string;
   count: number;

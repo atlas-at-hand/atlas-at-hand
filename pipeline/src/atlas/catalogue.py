@@ -155,6 +155,8 @@ class ObservationSet(_Strict):
     epoch_assumed: bool
     attribution: str
     citation: str
+    # The terms the GeoJSON is published under, with a link. None in releases made before it was recorded.
+    licence: str | None = None
     publishable: bool
     # GeoJSON FeatureCollection, relative to the release directory.
     path: str
