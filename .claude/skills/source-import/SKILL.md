@@ -87,8 +87,19 @@ Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_c
 - `rsl_upper` and `rsl_lower` are positive offsets from `rsl`, and in some rows the two differ. Records carry no sample elevation, indicative range or reference water level, so RSL cannot be recomputed from GAPSLIP alone.
 - Duplicates: Kikaijima appears six times, once per uplift-rate correction, and Bonaparte Gulf and the Sahul Shelf have alternative interpretations. `sample_code` repeats 362 times and is sometimes a made-up ID with trailing spaces, so it is not a key.
 - Ages reach 439,400 BP. 1,088 geological rows are older than 21,950 BP, the atlas start.
-- `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
+- `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. The record takes CC BY-SA 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
+- Some regions came from data sets deposited under CC BY-NC 3.0: the Russian Arctic (Baranskaya et al. 2018) and most of Southeast Asia (SEAMIS, Mann et al. 2019). Each such row cites the set's BibTeX key in `references`, so `atlas.importers.gapslip.withheld` finds them by key, not by region. Mendeley Data's API (`data.mendeley.com/public-api/datasets/<id>`) gives a deposit's licence in `data_licence`.
+- `references` holds BibTeX keys separated by commas, resolved in `latex/references.bib`. `scatch_datasets/<Region>/readme.txt` says which compilation each region came from.
 - The GitHub `v2.2` branch has newer data and no DOI, and it stops publishing `data.ods`. Treat it as a new source record if it is ever released.
+
+### hibbert-2018
+
+- One workbook, `Database_PUBLIC_FINAL.xlsx`, read without a spreadsheet library by `atlas.importers.hibbert2018.read_sheet`. The sheet "Field descriptors" names every column of "Database" by its letter; `COLUMNS` in the importer holds the ones the atlas uses.
+- Ages are in ka BP from 1950 for radiocarbon (recalibrated with the 2013 curves) and U-series (recalculated). AAR and OSL ages are copied as published, so their epoch is assumed.
+- An index point has a PRSL (column HN) with 2-sigma-like bounds in HQ and HR. Read the bounds: the offsets in HW and HX are negative in 40 rows. Limiting markers have only IA (sea level below) or IB (sea level above). Go by which of the two holds a number: the "Limiting - intertidal" rows of column CJ have only IA, or a word in both.
+- The authors' own rejections are in IC (age) and IE (sea level), as "yes", "yes?", "no" or "no?". 817 of 2,616 rows are "yes" or "yes?" in one of them.
+- Many of its markers are in GAPSLIP too, under the same lab code (GAPSLIP adds "_1" to repeated rows) or with none. `atlas.derivations.hibbert.duplicates` finds them by code, or by place, age and height.
+- About two thirds of the positions are estimated (column L). Figshare's API returns no licence; DataCite says CC BY 4.0.
 
 ### world-at-war
 
