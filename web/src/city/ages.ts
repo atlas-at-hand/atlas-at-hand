@@ -548,7 +548,7 @@ export const GROUNDS: Record<CityId, Ground> = {
         quays: between([[1300, 0], [1500, 0.3], [1620, 0.9]], year),
         fresh: smooth(1950, 2000, year),
         // Open ground between the rows on the dikes while the town was young.
-        thin: between([[1250, 0.5], [1400, 0.35], [1550, 0.2], [1650, 0.05], [1700, 0]], year),
+        thin: between([[1250, 0.7], [1400, 0.55], [1500, 0.4], [1600, 0.2], [1650, 0.05], [1700, 0]], year),
         // The long gardens behind the houses on the dikes and canals, built over from the 17th century on.
         yards: between([[1250, 1], [1500, 0.95], [1600, 0.8], [1700, 0.6], [1850, 0.5], [1900, 0.3], [1950, 0]], year),
       };
