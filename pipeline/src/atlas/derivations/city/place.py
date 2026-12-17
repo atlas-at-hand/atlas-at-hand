@@ -30,6 +30,9 @@ class City:
     low: float = -20.0
     # The height that its ground lies near, from which the map judges how far the eye is from the city.
     base: float = 0.0
+    # Heights in the tiles of houses count from this many metres above the sea (buildings.py), since 16 bits of
+    # decimetres reach only 3,276 m.
+    datum: float = 0.0
 
     @property
     def content(self) -> Path:
@@ -69,6 +72,9 @@ KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
 # South of the Naqsh-e Jahan, so that the old city, Jay at Shahrestan, New Julfa, the fire temple on its hill and Mount Soffeh lie on
 # its ground. The plain is 1,570 m high.
 ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
+# The Plaza de Armas, the Inca Haukaypata, so that Sacsayhuamán, Tambomachay and the valley down to San Jerónimo lie on
+# its ground. The valley floor lies 3,300 to 3,400 m up and the hills reach 4,430 m.
+CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

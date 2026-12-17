@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { kancha, rock, torreon } from './cusco';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -154,6 +155,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'teocalli': return teocalli(out, shape, look);
     case 'ballcourt': return ballcourt(out, shape, look);
     case 'baroque': return baroque(out, shape, look);
+    case 'kancha': return kancha(out, shape, look);
+    case 'torreon': return torreon(out, shape, look);
+    case 'rock': return rock(out, shape);
     case 'minar': return minar(out, shape, look);
     case 'mausoleum': return mausoleum(out, shape, look);
     case 'masjid': return masjid(out, shape, look);

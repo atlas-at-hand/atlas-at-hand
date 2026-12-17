@@ -292,6 +292,28 @@ describe('shapes', () => {
     expect(top(quwwat, 'ruin')).toBeLessThan(17);
   });
 
+  it('builds the compounds, towers and carved rocks of Cusco as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 3400], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const zs = Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true));
+      expect(zs.every(Number.isFinite), shape.kind).toBe(true);
+      return Math.max(...zs) - 3400;
+    };
+    const kancha = { kind: 'kancha', width: 60, depth: 50, height: 4.5, rooms: 2 } as const;
+    // Steep thatch rises over the rooms, and a ruin keeps only the foot of its walls.
+    expect(top(kancha)).toBeGreaterThan(7);
+    expect(top(kancha)).toBeLessThan(11);
+    expect(top(kancha, 'ruin')).toBeLessThan(3);
+    expect(top({ ...kancha, curve: true })).toBeGreaterThan(7);
+    expect(top({ kind: 'kancha', width: 80, depth: 16, height: 5.5, hall: true })).toBeGreaterThan(10);
+    expect(top({ kind: 'torreon', diameter: 22, height: 20, rings: 3 })).toBeGreaterThan(25);
+    expect(top({ kind: 'torreon', diameter: 22, height: 20, rings: 3 }, 'ruin')).toBeLessThan(2);
+    expect(top({ kind: 'rock', width: 22, depth: 16, height: 7 })).toBeCloseTo(7, 0);
+    expect(top({ kind: 'baroque', width: 46, depth: 85, height: 21, towers: 33, colour: 'andesite' })).toBeGreaterThan(32);
+  });
+
   it('builds the churches and towers of Moscow as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape']) => {
       const out = new Solids();

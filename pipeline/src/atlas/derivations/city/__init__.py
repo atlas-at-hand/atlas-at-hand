@@ -108,7 +108,7 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
     index = {
         "id": city.id, "name": title, "lat": city.lat, "lon": city.lon, "half": place.HALF, "inner": place.INNER, "first_year": city.first,
         "ground": f"{city.id}/ground.webp", "inner_ground": f"{city.id}/inner.webp", "cover": f"{city.id}/cover.webp", "land": f"{city.id}/land.webp",
-        "step": ground.STEP, "low": city.low, **({"base": city.base} if city.base else {}), "tile": TILE,
+        "step": ground.STEP, "low": city.low, **({"base": city.base} if city.base else {}), **({"datum": city.datum} if city.datum else {}), "tile": TILE,
         **parts, "tiles": [{**t, "path": f"{city.id}/tiles/{t['path']}"} for t in parts["tiles"]],
         "stages": [{**s, "year": place.year(s["year"])} for s in place.content("stages")],
         "population": [{**p, "year": place.year(p["year"])} for p in place.content("population")],
