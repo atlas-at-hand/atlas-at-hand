@@ -28,7 +28,36 @@ def plant(green: list, avenues: list, geography: dict, ridge: BaseGeometry, wate
     roadside(trees, geography)
     scrub(trees, ridge, waters)
     country(trees, ridge, waters)
-    return trees.all()
+    return dry(trees.all(), waters)
+
+
+def dry(rows: np.ndarray, waters, shortest: int = 10) -> np.ndarray:
+    """Each tree in the longest part of its years in which neither the river nor a tank of that age covers it.
+
+    The water of an age lasts from the end of the age before it until its own end. Today's water is the planting's.
+    """
+    x, y, start, end = rows[:, 0], rows[:, 1], rows[:, 4].astype(int), rows[:, 5].astype(int)
+    spans, before = [], -10_000
+    for until, shape in waters.ages:
+        wet = shapely.contains_xy(shape.buffer(3), x, y)
+        # The map shows an age's water in the years after the age before it, up to and with its own last year.
+        spans.append((before + 1, until + 1, wet))
+        before = until
+    keep = np.ones(len(rows), bool)
+    for i in np.flatnonzero(np.any([wet for _, _, wet in spans], axis=0)):
+        cuts = sorted((lo, hi) for lo, hi, wet in spans if wet[i])
+        free, at = [], int(start[i])
+        for lo, hi in cuts:
+            if lo > at:
+                free.append((at, min(lo, int(end[i]))))
+            at = max(at, hi)
+        free.append((at, int(end[i])))
+        first, last = max(free, key=lambda f: f[1] - f[0])
+        if last - first < shortest:
+            keep[i] = False
+        else:
+            rows[i, 4], rows[i, 5] = first, last
+    return rows[keep]
 
 
 def roadside(trees: Planting, geography: dict) -> None:
