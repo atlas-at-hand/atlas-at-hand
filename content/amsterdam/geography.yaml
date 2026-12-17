@@ -43,7 +43,7 @@ fills:
   # The lakes that were drained. Their polders were laid out in fields between straight ditches. Their shores before are
   # drawn as a few points, so `wiggle` and `round` give them a natural edge. The Haarlemmermeer follows its ring canal.
   - {name: The Bijlmermeer, year: 1626, wiggle: 70, round: 150, area: [[52.3300, 4.9480], [52.3320, 4.9750], [52.3240, 4.9950], [52.3080, 4.9950], [52.3030, 4.9700], [52.3120, 4.9480]]}
-  - {name: The Buikslotermeer, year: 1627, wiggle: 50, round: 100, area: [[52.4110, 4.9260], [52.4110, 4.9500], [52.4000, 4.9520], [52.3975, 4.9300]]}
+  - {name: The Buikslotermeer, year: 1627, wiggle: 110, round: 220, area: [[52.4110, 4.9260], [52.4110, 4.9500], [52.4000, 4.9520], [52.3975, 4.9300]]}
   - {name: The Watergraafsmeer, year: 1629, wiggle: 60, round: 120, area: [[52.3495, 4.9140], [52.3550, 4.9300], [52.3570, 4.9405], [52.3568, 4.9585], [52.3480, 4.9630], [52.3385, 4.9555], [52.3375, 4.9350], [52.3425, 4.9185]]}
   - {name: The Slootermeer, year: 1644, wiggle: 60, round: 120, area: [[52.3810, 4.7920], [52.3800, 4.8250], [52.3700, 4.8300], [52.3600, 4.8200], [52.3610, 4.7950], [52.3720, 4.7880]]}
   - {name: The Haarlemmermeer, year: 1852, round: 120, area: [[52.2739, 4.7520], [52.2769, 4.7645], [52.2834, 4.7795], [52.2921, 4.7910], [52.2995, 4.7947], [52.3081, 4.8118], [52.3130, 4.8150], [52.3255, 4.8170], [52.3345, 4.7975], [52.3413, 4.7900], [52.3552, 4.7558], [52.3582, 4.7540], [52.3746, 4.7574], [52.3788, 4.7545], [52.3824, 4.7477], [52.3854, 4.7290], [52.3792, 4.6925], [52.3700, 4.6800], [52.2600, 4.6800], [52.2600, 4.7500]]}
@@ -182,6 +182,8 @@ burned:
 lost:
   # Vlooienburg's houses north of the Waterlooplein, cleared in 1882 for the square and its market.
   - {name: Vlooienburg by the Houtgracht, area: [[52.3693, 4.9008], [52.3690, 4.9028], [52.3679, 4.9026], [52.3681, 4.9004]], levels: [[1596, 0], [1620, 0.85], [1881, 0.85], [1882, 0]]}
+  # The houses on the west side of the Dam, cleared from 1640 to 1655 for the new town hall and a larger square.
+  - {name: Houses west of the Dam, area: [[52.3737, 4.8918], [52.3737, 4.8930], [52.3725, 4.8931], [52.3724, 4.8921]], levels: [[1300, 0], [1350, 0.8], [1640, 0.8], [1655, 0]]}
   # The houses where the Mr. Visserplein lies, cleared in the 1960s for the road through the old Jewish quarter.
   - {name: Houses at the Mr. Visserplein, area: [[52.3688, 4.9036], [52.3686, 4.9055], [52.3676, 4.9052], [52.3678, 4.9034]], levels: [[1600, 0], [1630, 0.8], [1964, 0.8], [1965, 0]]}
 
@@ -231,7 +233,9 @@ bridge_years:
   Amstelsluizen: 1673
 
 squares:
-  - {name: Dam, from: 1300, to: now, area: [[52.3737, 4.8918], [52.3736, 4.8945], [52.3726, 4.8948], [52.3724, 4.8922]]}
+  # The Dam was the square by the dam in the Amstel until houses west of it were cleared for the new town hall.
+  - {name: Dam, from: 1300, to: 1655, area: [[52.3736, 4.8931], [52.3736, 4.8945], [52.3726, 4.8948], [52.3725, 4.8932]]}
+  - {name: Dam, from: 1655, to: now, area: [[52.3737, 4.8918], [52.3736, 4.8945], [52.3726, 4.8948], [52.3724, 4.8922]]}
   - {name: Nieuwmarkt, from: 1614, to: now, area: [[52.3735, 4.8994], [52.3734, 4.9012], [52.3721, 4.9011], [52.3721, 4.8994]]}
   - {name: Museumplein, from: 1883, to: now, area: [[52.3590, 4.8790], [52.3585, 4.8835], [52.3565, 4.8845], [52.3560, 4.8800]]}
 

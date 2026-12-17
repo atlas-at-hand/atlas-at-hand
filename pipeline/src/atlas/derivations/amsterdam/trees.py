@@ -17,7 +17,7 @@ QUAY, APART = 4.5, 10.0
 CANAL, REACH = 60.0, 2600.0
 # Square metres of the old town for each tree in its gardens, the last outline of the town that has them, and the years
 # between which the gardens were built over.
-GARDEN, GARDENS_UNTIL, BUILT_OVER = 420.0, 1665, (1650, 1880)
+GARDEN, GARDENS_UNTIL, BUILT_OVER = 200.0, 1665, (1650, 1880)
 
 
 def _canals(water: shores.Waters) -> list[tuple[shapely.LineString, int]]:

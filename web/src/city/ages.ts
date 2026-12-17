@@ -550,13 +550,13 @@ export const GROUNDS: Record<CityId, Ground> = {
         // Open ground between the rows on the dikes while the town was young.
         thin: between([[1250, 0.5], [1400, 0.35], [1550, 0.2], [1650, 0.05], [1700, 0]], year),
         // The long gardens behind the houses on the dikes and canals, built over from the 17th century on.
-        yards: between([[1250, 0.9], [1500, 0.85], [1600, 0.75], [1700, 0.6], [1850, 0.5], [1900, 0.3], [1950, 0]], year),
+        yards: between([[1250, 1], [1500, 0.95], [1600, 0.8], [1700, 0.6], [1850, 0.5], [1900, 0.3], [1950, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
     green: 1,
-    // The Dam and its market stay paved; the gardens come from 150 m out.
-    yardsAround: [0, 0, 150, 450],
+    // The Dam and its market stay paved; the gardens come from 60 m out.
+    yardsAround: [0, 0, 60, 220],
     // Red and dark glazed tiles.
     roofs: [[0.5, 0.38, 0.33], [0.47, 0.4, 0.37]],
     // The peat that the polders were drained from lies below the sea.
