@@ -45,7 +45,8 @@ def plant(green: list, avenues: list, geography: dict, valley: BaseGeometry, wat
     inside = []
     for garden in geography["gardens"]:
         shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])
-        for x, y in scatter(shape, int(shape.area / garden.get("spread", 200)), rng):
+        points = orchard(shape, garden["rows"], rng) if "rows" in garden else scatter(shape, int(shape.area / garden.get("spread", 200)), rng)
+        for x, y in points:
             kind = "cypress" if rng.random() < 0.15 else "palm" if rng.random() < garden.get("palms", 0.05) else "round"
             tall, start, end = rng.uniform(6, 13), first + int(rng.integers(0, 25)), min(last + int(rng.integers(0, 30)), place.NOW)
             if garden.get("court"):
@@ -59,6 +60,25 @@ def plant(green: list, avenues: list, geography: dict, valley: BaseGeometry, wat
     inner(trees, fray, geography, near)
     rows = dry(trees.all(), waters)
     return np.concatenate([rows, courts(buildings, np.random.default_rng(1350)), np.array(inside, float).reshape(-1, 6)])
+
+
+def orchard(shape: BaseGeometry, rows: dict, rng: np.random.Generator) -> np.ndarray:
+    """A royal garden's trees in rows `apart` metres apart, turned `angle` degrees, cut into four by two paths `paths` metres
+    wide, with gaps here and there and fewer trees towards a ragged edge."""
+    apart, angle, paths = rows["apart"], np.radians(rows.get("angle", 0.0)), rows.get("paths", 14.0)
+    middle = shape.centroid
+    reach = np.hypot(*(np.array(shape.bounds[2:]) - shape.bounds[:2])) / 2
+    u, v = np.meshgrid(np.arange(-reach, reach, apart), np.arange(-reach, reach, apart))
+    u, v = u.ravel() + rng.normal(0, apart * 0.12, u.size), v.ravel() + rng.normal(0, apart * 0.12, v.size)
+    keep = (np.abs(u) > paths / 2) & (np.abs(v) > paths / 2) & (rng.random(u.size) > 0.12)
+    x = middle.x + u * np.cos(angle) - v * np.sin(angle)
+    y = middle.y + u * np.sin(angle) + v * np.cos(angle)
+    inside = shapely.contains_xy(shape, x, y) & keep
+    x, y = x[inside], y[inside]
+    # Within 60 metres of the edge, fewer and fewer trees stand.
+    edge = shapely.distance(shape.exterior, shapely.points(x, y))
+    kept = rng.random(x.size) < np.clip(edge / 60.0, 0.15, 1.0)
+    return np.column_stack([x[kept], y[kept]])
 
 
 def inner(trees: Planting, fray, geography: dict, near: tuple[cKDTree, np.ndarray]) -> None:
