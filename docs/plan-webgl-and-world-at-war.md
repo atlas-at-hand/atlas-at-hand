@@ -443,6 +443,16 @@ One of the great capitals, with Jay and Yahudiyya, the Friday Mosque of the Buyi
 - **Speed** on a Linux desktop with a graphics card, while the map turns: 60 frames a second at a phone's size (1.8 ms, 3.4 million triangles) and on a large sharp screen (2.5 ms, 4.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 17 MB on disk for all dates. Deriving takes about 5 minutes.
 
+## The city of Cusco (2026-12-17)
+
+The capital of the Inca in its high valley, from the farmers of Marcavalle in 1000 BCE to today in 30 stages: the Killke town, Pachacuti's city of walled compounds, the arrival of the Spaniards in 1533, the siege and fire of 1536, the earthquakes of 1650 and 1950, the railway, and the city that fills the valley floor today.
+
+- **What is known:** 74 landmarks are placed from OpenStreetMap and published accounts and sized by published figures where they exist. The zigzag walls of Sacsayhuamán follow OpenStreetMap's line of their foot. Today's streets and rivers are OpenStreetMap's, today's house outlines Overture Maps', and the ground is Copernicus's model at 30 metres.
+- **What is estimated:** every house that is gone. Before the Inca, farms of two to eight round and oblong houses gather in hamlets on a loose grid, more of them near the streams, each with a corral and a path of earth to its nearest neighbour. Walled compounds with rooms under thatch fill the blocks of the Inca city, and patio houses on their walls follow after 1534, as many in each quarter and century as it is thought to have had. Where the Inca palaces stood and how large they were follows the chroniclers, who differ, and the size of a block. The courses of the Saphy, the Tullumayo and the winding Huatanay before they were covered or channelled are drawn by hand. The terraces follow today's lines of equal height in hand-drawn areas, so their number and line are a guess. Most of today's houses take their year and height from satellites.
+- **Known flaws:** the burned walls of 1536 to 1560 look much the same everywhere. The paths between the hamlets are straight across the slopes, not along them.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 1.3 to 2.5 ms of drawing a frame and up to 2.3 million triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 8.5 MB on disk for all dates. Deriving takes about 2 minutes.
+
 ## The city of Seoul (2026-12-17)
 
 One of the great capitals, from the village of Amsa about 4000 BCE to today in 29 stages, through the Baekje walls of Pungnap and Mongchon, Silla on the Han, the Goryeo town of Namgyeong, Hanyang of the Joseon with its walls and palaces, the Imjin War and the rebuilding, the Korean Empire, the colonial city, the Korean War and the growth south of the Han.

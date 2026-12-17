@@ -19,9 +19,12 @@ const THATCH: Surface = { material: MATERIAL.thatch, colour: [168, 140, 92] };
 /** The red volcanic stone of the colonial city, its grey chiluca, plaster and ochre. */
 export const TEZONTLE: Surface = { material: MATERIAL.blocks, colour: [134, 72, 58] };
 const CHILUCA: Surface = { material: MATERIAL.blocks, colour: [196, 188, 172] };
-const FACES: Record<'tezontle' | 'stone' | 'plaster' | 'ochre', Surface> = {
+const FACES: Record<'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite', Surface> = {
   tezontle: TEZONTLE, stone: CHILUCA, plaster: tinted(S.plaster, [226, 212, 186]), ochre: { material: MATERIAL.plain, colour: [214, 168, 104] },
+  andesite: { material: MATERIAL.blocks, colour: [138, 124, 110] },
 };
+/** The churches of Cusco are of andesite all over, their domes too, and their lanterns whitewashed. */
+const ANDES_DOME: Surface = { material: MATERIAL.blocks, colour: [150, 136, 120] };
 /** Domes covered in glazed tiles, yellow, blue and white. */
 const GLAZED: Surface = { material: MATERIAL.tiles, colour: [196, 170, 104] };
 
@@ -151,6 +154,8 @@ export function ballcourt(out: Solids, { length, width, height }: Of<'ballcourt'
 /** A church of New Spain: a vaulted nave under a flat roof, a dome over the crossing, and bell towers on its front. */
 export function baroque(out: Solids, { width, depth, height, towers, single, tower, dome, transept, colour = 'tezontle', atrium }: Of<'baroque'>, look: Look): void {
   const face = FACES[colour];
+  const andes = colour === 'andesite';
+  const [trim, glazed] = andes ? [face, ANDES_DOME] : [CHILUCA, GLAZED];
   const wall = patterned(face, MATERIAL.windows, 7, height * 0.5);
   const roof = tinted(S.paving, [206, 196, 178]);
   const nave = width;
@@ -160,15 +165,15 @@ export function baroque(out: Solids, { width, depth, height, towers, single, tow
   if (transept) out.box(0, -depth * 0.22, transept, Math.min(width, depth * 0.25), -3, height, wall, roof);
   // The front rises above the roof, carved round its door.
   const front = patterned(colour === 'tezontle' ? CHILUCA : face, MATERIAL.colonnade, width / 7, height * 0.45);
-  out.box(0, depth / 2 - 0.6, width * 0.5, 1.6, -3, height * 1.16, front, CHILUCA);
+  out.box(0, depth / 2 - 0.6, width * 0.5, 1.6, -3, height * 1.16, front, trim);
   if (look === 'early') return;
   if (dome) {
     const r = dome.diameter / 2;
     const y = transept ? -depth * 0.22 : -depth * 0.25;
     const drum = Math.max(height + 1, dome.top - r * 1.25);
     out.round(0, y, height - 1, drum, r * 1.02, r * 1.02, patterned(face, MATERIAL.windows, r * 0.6, drum - height), 16);
-    out.dome(0, y, drum, r, Math.max(r * 0.95, 1), GLAZED, { sides: 16, open: r * 0.18 });
-    out.round(0, y, drum + r * 0.9, dome.top - 1.2, r * 0.2, r * 0.18, CHILUCA, 8).round(0, y, dome.top - 1.2, dome.top, r * 0.22, 0.1, GLAZED, 8);
+    out.dome(0, y, drum, r, Math.max(r * 0.95, 1), glazed, { sides: 16, open: r * 0.18 });
+    out.round(0, y, drum + r * 0.9, dome.top - 1.2, r * 0.2, r * 0.18, andes ? S.plaster : CHILUCA, 8).round(0, y, dome.top - 1.2, dome.top, r * 0.22, 0.1, glazed, 8);
   }
   if (towers) {
     const side = tower ?? Math.max(5, width * 0.22);
@@ -176,10 +181,10 @@ export function baroque(out: Solids, { width, depth, height, towers, single, tow
       const [x, y] = [s * (width / 2 - side / 2), depth / 2 - side / 2];
       const body = Math.max(height + 1, towers * 0.62);
       const belfry = towers * 0.86;
-      out.box(x, y, side, side, -3, body, patterned(face, MATERIAL.windows, side / 2, 5), CHILUCA);
-      out.box(x, y, side * 0.82, side * 0.82, body, belfry, patterned(CHILUCA, MATERIAL.openArcade, side * 0.4, belfry - body), CHILUCA);
+      out.box(x, y, side, side, -3, body, patterned(face, MATERIAL.windows, side / 2, 5), trim);
+      out.box(x, y, side * 0.82, side * 0.82, body, belfry, patterned(trim, MATERIAL.openArcade, side * 0.4, belfry - body), trim);
       // A cupola shaped like a bell, and a cross.
-      out.dome(x, y, belfry, side * 0.38, (towers - belfry) * 0.75, GLAZED, { sides: 8, rings: 3 });
+      out.dome(x, y, belfry, side * 0.38, (towers - belfry) * 0.75, glazed, { sides: 8, rings: 3 });
       out.round(x, y, belfry + (towers - belfry) * 0.7, towers, 0.25, 0.15, S.iron, 4);
     }
   }

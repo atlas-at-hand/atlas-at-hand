@@ -1,0 +1,332 @@
+# The landmarks of Cusco, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from OpenStreetMap. New here
+# (web/src/city/cusco.ts): the kancha, a walled compound of the Inca with long rooms under thatch along its sides, or a
+# great hall on a square, with a round wall at its back at the Coricancha; the torreon, a round tower within rings of
+# walls; and the rock, a carved outcrop. The churches are the baroque churches of Mexico City (mexico.ts) in andesite.
+# Where the Inca palaces stood is told by the chroniclers, and their accounts differ, so most are `inferred`. Their sizes
+# are those of the blocks they are thought to have filled.
+
+# Inca Cusco: the palaces around the great square
+- {id: qasana, name: Qasana, at: [-13.51583, -71.97955], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 90, depth: 50, height: 4.5, rooms: 3},
+   phases: [[1440, 1536, whole], [1536, 1560, ruin]], built: "15th century, by tradition under Pachacuti",
+   text: "By tradition the palace of Pachacuti, on the northwest side of the great square, under today's Portal de Panes. Calle Tigre was cut through it after 1560. Its rooms are a reconstruction.", wiki: Plaza de Armas (Cusco)}
+- {id: qasana-hall, name: Great hall of the Qasana, at: [-13.51606, -71.97931], turn: 135, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 80, depth: 16, height: 5.5, hall: true},
+   phases: [[1440, 1536, whole], [1536, 1560, ruin]], built: "15th century",
+   text: "Chroniclers describe great halls (kallanka) on the square, where people gathered for feasts when it rained. Halls of up to 105 by 26 metres are known from other Inca sites. This one's size is a guess.", wiki: Kallanka}
+- {id: coracora, name: Coracora, at: [-13.51625, -71.98025], turn: 135, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 50, depth: 40, height: 4},
+   phases: [[1420, 1536, whole], [1536, 1560, ruin]], built: "15th century",
+   text: "A palace on the west of the great square. Its place and its builder are told in different ways.", wiki: Plaza de Armas (Cusco)}
+- {id: kiswarkancha, name: Kiswarkancha, at: [-13.51628, -71.97787], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 80, depth: 48, height: 4.5, rooms: 2},
+   phases: [[1420, 1536, whole], [1536, 1552, ruin]], built: "15th century",
+   text: "By tradition the palace of Viracocha Inca, on the northeast side of the square. The city council bought its lot in 1552 to build the cathedral on it.", wiki: Cusco Cathedral}
+- {id: suntur-wasi, name: Suntur Wasi, at: [-13.51641, -71.97749], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: torreon, diameter: 16, height: 8, rings: 1},
+   phases: [[1440, 1538, whole]], built: "15th century",
+   text: "A building on the square, described as an armoury of the Inca royalty. Some accounts make it round under a tall roof of thatch, and it is drawn so. In the siege of 1536 the Spaniards held out in it. The church of El Triunfo stands in its place.", wiki: Cusco Cathedral}
+- {id: ushnu, name: Ushnu of the great square, at: [-13.51664, -71.97878], turn: 225, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 10, depth: 10, height: 2.5, tiers: 2, shrine: 0, colour: stone},
+   phases: [[1440, 1559, whole]], built: "15th century",
+   text: "Betanzos describes a stone shaped like a sugarloaf and covered in gold in the middle of the square, where the Inca offered drink to the Sun. Excavations found carved stone and channels below the plaza. Its shape here, a low platform, is a guess.", wiki: Ushnu}
+- {id: amarucancha, name: Amarucancha, at: [-13.51772, -71.97858], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 90, depth: 60, height: 4.5, rooms: 3},
+   phases: [[1495, 1536, whole], [1536, 1571, ruin]], built: "about 1500, by tradition under Huayna Capac",
+   text: "By tradition the palace of Huayna Capac, between the square, Loreto, Mantas and Afligidos. In 1571 Viceroy Toledo gave it to the Jesuits, who built the Compañía on it.", wiki: "Iglesia de la Compañía de Jesús, Cusco"}
+- {id: hatunkancha, name: Hatunkancha and the Acllawasi, at: [-13.51795, -71.97710], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 110, depth: 80, height: 4.5, rooms: 4},
+   phases: [[1440, 1536, whole], [1536, 1605, ruin]], built: "15th century",
+   text: "A great compound with one gate to the square. The Spaniards who saw it wrote of nine yards and about a hundred houses. It held the house of the chosen women (acllawasi), who wove cloth and made chicha for the state and the Sun. Its walls line Loreto and Arequipa streets. The convent of Santa Catalina stands on it.", wiki: Inca kancha}
+- {id: inca-roca, name: Palace of Inca Roca, at: [-13.5162, -71.97617], turn: 150, rank: 2, evidence: standing,
+   shape: {kind: kancha, width: 62, depth: 42, height: 4.5, rooms: 2},
+   phases: [[1400, 1536, whole], [1536, 1550, ruin]], built: "by tradition under Inca Roca, about 1400",
+   text: "Its wall of fitted stone along Hatun Rumiyoc street holds the stone with twelve angles. The archbishops' palace was built on it.", wiki: Hatun Rumiyoc}
+- {id: kusicancha, name: Kusicancha, at: [-13.51914, -71.97571], turn: 315, rank: 2, evidence: excavated,
+   shape: {kind: kancha, width: 96, depth: 44, height: 4, rooms: 4},
+   phases: [[1180, 1440, whole, {kind: kancha, width: 48, depth: 40, height: 3, fine: false}], [1440, 1536, whole], [1536, 1600, ruin], [2001, now, ruin]],
+   built: "Killke houses from about 1180, Inca compounds of the 15th century",
+   text: "By tradition the birthplace of Pachacuti, beside the Coricancha. Its compounds measure 48 by 44 metres, with rooms of 13 by 10 metres. The army handed the block over in 2001, and its walls have been dug out and shown since.", wiki: Coricancha}
+- {id: coricancha, name: Coricancha, at: [-13.52000, -71.97556], turn: 30, rank: 1, evidence: standing,
+   shape: {kind: kancha, width: 58, depth: 64, height: 5, rooms: 2, curve: true},
+   phases: [[1200, 1440, whole, {kind: kancha, width: 40, depth: 40, height: 3, fine: false}], [1440, 1534, whole], [1534, 1540, ruin], [1956, now, ruin]],
+   built: "rebuilt by Pachacuti in the 15th century on older foundations",
+   text: "The temple of the Sun, the most holy place of the Inca, with its walls covered in sheets of gold. The lines of shrines (ceques) ran out from it. Its curved wall still stands under the church of Santo Domingo. The earthquake of 1950 laid its walls bare, and they have been shown since.", wiki: Coricancha}
+- {id: colcampata, name: Colcampata, at: [-13.51355, -71.97955], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: kancha, width: 44, depth: 28, height: 4},
+   phases: [[1440, 1546, whole], [1546, now, ruin]], built: "15th century",
+   text: "A palace on the slope above the city, said to be the house of Manco Cápac. Paullu Inca lived here after the conquest. A wall with niches remains beside the church of San Cristóbal.", wiki: Plaza de Armas (Cusco)}
+
+- {id: pucamarca, name: Pucamarca, at: [-13.51770, -71.97640], turn: 315, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 60, depth: 50, height: 4.5, rooms: 2},
+   phases: [[1470, 1536, whole], [1536, 1570, ruin]], built: "late 15th century, by tradition under Topa Inca",
+   text: "By Garcilaso's account the houses of Topa Inca Yupanqui, south of Hatunkancha across a street. Casa Concha stands on its walls. Its size is that of the block.", wiki: Casa Concha}
+
+# Sacsayhuamán and the hills above the city
+- {id: muyuqmarka, name: Muyuqmarka, osm: w480267375, turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: torreon, diameter: 22, height: 20, rings: 3},
+   phases: [[1460, 1536, whole], [1934, now, ruin]], built: "15th century",
+   text: "A round tower with three rings of walls and a cistern, on top of Sacsayhuamán. In the siege of 1536 the Inca held it, and Cahuide is said to have leapt from it. The Spaniards took it apart for stone, and Luis Valcárcel found its foot in 1934. Its height of about 20 metres and four floors are from the chroniclers.", wiki: Muyuq Marka}
+- {id: sallaqmarka, name: Sallaqmarka, at: [-13.50890, -71.98215], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kancha, width: 22, depth: 22, height: 9, hall: true},
+   phases: [[1460, 1536, whole], [1934, now, ruin]], built: "15th century",
+   text: "A square tower beside Muyuqmarka, whose foot was found in 1934. A third tower, Paucarmarka, has not been found. Their height is a guess.", wiki: Sacsayhuamán}
+- {id: killke-sacsayhuaman, name: Killke temple at Sacsayhuamán, at: [-13.50795, -71.98330], turn: 150, rank: 3, evidence: excavated,
+   shape: {kind: kancha, width: 22, depth: 14, height: 3, fine: false},
+   phases: [[1100, 1450, whole], [1450, 1536, ruin], [2008, now, ruin]], built: "about 1100",
+   text: "Pottery shows that the hill was lived on from about 900. In 2008 a Killke temple of 11 rooms, with a road and a channel for water, was found at the edge of the later fortress. Its place on the hill is drawn roughly.", wiki: Killke culture}
+- {id: qenqo, name: Q'enqo, osm: w49887276, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 22, depth: 16, height: 7},
+   phases: [[1000 BCE, now, whole]], built: "a rock of limestone, carved in the 15th century",
+   text: "A shrine (huaca) cut into an outcrop of limestone, with steps, channels, a cave with an altar, and a half circle of niches. The shape drawn is the rock, not its carvings.", wiki: Qenko}
+- {id: qenqo-chico, name: Q'enqo Chico, osm: w226278014, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 14, depth: 10, height: 4},
+   phases: [[1000 BCE, now, whole]], built: "carved in the 15th century",
+   text: "A smaller carved rock below Q'enqo.", wiki: Qenko}
+- {id: kusilluchayoq, name: Kusilluchayoq, at: [-13.50835, -71.96568], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 12, depth: 10, height: 4},
+   phases: [[1000 BCE, now, whole]], built: "carved in the 15th century",
+   text: "A carved rock whose name means the place of monkeys, for the animals cut into it.", wiki: Amaru Marka Wasi}
+- {id: amaru-marka-wasi, name: Amaru Marka Wasi, at: [-13.50564, -71.96470], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 26, depth: 18, height: 8},
+   phases: [[1000 BCE, now, whole]], built: "carved in the 15th century",
+   text: "Also called the Temple of the Moon: a large rock with caves, an altar and carved snakes and pumas. It may have belonged to the estate of Amaru Yupanqui.", wiki: Amaru Marka Wasi}
+- {id: puka-pukara, name: Puka Pukara, osm: w37082862, turn: 220, rank: 2, evidence: standing,
+   shape: {kind: kancha, width: 70, depth: 44, height: 4, rooms: 2, fine: false},
+   phases: [[1450, 1536, whole], [1536, now, ruin]], built: "15th century",
+   text: "A walled place of terraces, rooms and stairs on the road to the Antisuyu, of field stone that looks red. It may have been a lodge on the road, or a guard post.", wiki: Puka Pukara}
+- {id: tambomachay, name: Tambomachay, at: [-13.48083, -71.96472], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: teocalli, width: 26, depth: 14, height: 6, tiers: 4, shrine: 0, colour: stone},
+   phases: [[1450, now, whole]], built: "15th century",
+   text: "Terraces of fitted stone against the slope, where springs fall through channels in three jets. It is one of the shrines on the lines that ran out from the Coricancha. It is drawn as stepped terraces.", wiki: Tambomachay}
+- {id: inkilltambo, name: Inkilltambo, at: [-13.50217, -71.95242], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: kancha, width: 40, depth: 28, height: 3.5, fine: false},
+   phases: [[1450, 1536, whole], [1536, now, ruin]], built: "15th century",
+   text: "An Inca site of carved rock, terraces and walls in a side valley east of the city. Its buildings are drawn roughly.", wiki: Inkilltambo}
+- {id: wanakawri, name: Wanakawri, at: [-13.59400, -71.90768], turn: 315, rank: 2, evidence: excavated,
+   shape: {kind: kancha, width: 22, depth: 14, height: 3, fine: false},
+   phases: [[1300, 1534, whole], [1534, now, ruin]], built: "a shrine of the 14th and 15th centuries",
+   text: "A mountain of 4,089 metres south of the city. The story of the Inca's origins passes by it, and it was one of their most holy shrines. The buildings on top are drawn roughly.", wiki: Wanakawri (Cusco)}
+
+- {id: suchuna, name: Suchuna, at: [-13.50672, -71.98195], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 60, depth: 40, height: 5},
+   phases: [[1000 BCE, now, whole]], built: "a rock of diorite, terraced and carved in the 15th century",
+   text: "The outcrop north of the esplanade of Sacsayhuamán, polished into grooves by ice, which children slide down as the Rodadero. The Inca cut terraces, stairs and a stepped seat into it, often called the Inca's throne. Its size here is a guess.", wiki: Sacsayhuamán}
+
+# The Spanish city: the cathedral and the churches on the square
+- {id: cathedral, name: Cusco Cathedral, at: [-13.51628, -71.97787], turn: 225, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 46, depth: 85, height: 21, towers: 33, tower: 9, colour: andesite},
+   phases: [[1560, 1654, early], [1654, now, whole]], built: "1560 to 1654, consecrated in 1668",
+   text: "Built of andesite and of red granite taken from Sacsayhuamán, on the palace of Viracocha Inca. It is a hall church of three naves of equal height. After the earthquake of 1650 its towers were left a stage lower than planned, which is why they are short.", wiki: Cusco Cathedral}
+- {id: triunfo, name: El Triunfo, at: [-13.51641, -71.97749], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 35, height: 14, dome: {diameter: 11, top: 26}, colour: andesite},
+   phases: [[1539, 1729, whole, {kind: baroque, width: 24, depth: 34, height: 11, colour: andesite}], [1732, now, whole]],
+   built: "1539 as the first cathedral, rebuilt 1729 to 1732",
+   text: "The first church of the Spaniards, on the Suntur Wasi. Its name, the triumph, recalls that they held out there in the siege of 1536. The church of today is a Greek cross under a dome, by Miguel de los Ángeles Menchaca.", wiki: Cusco Cathedral}
+- {id: sagrada-familia, name: Sagrada Familia, osm: w554501325, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 7.5, roof: tiles},
+   phases: [[1735, now, whole]], built: "1723 to 1735",
+   text: "A church at the northwest end of the cathedral's front, begun in 1723 and finished in 1735.", wiki: "Templo de la Sagrada Familia, Cusco"}
+- {id: compania, name: La Compañía, at: [-13.51760, -71.97800], turn: 315, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 60, height: 20, towers: 34, tower: 8, dome: {diameter: 11, top: 31}, colour: andesite},
+   phases: [[1576, 1650, whole, {kind: baroque, width: 22, depth: 54, height: 15, towers: 22, tower: 7, colour: andesite}], [1651, 1668, early], [1668, now, whole]],
+   built: "first church from 1576, fell in 1650; the church of today 1651 to 1668",
+   text: "The church of the Jesuits, on the palace of Huayna Capac. Its front of carved stone with two towers rivals the cathedral's across the square. In 1950 its east tower fell and its dome split, and both were rebuilt. The height of its towers is not well recorded.", wiki: "Iglesia de la Compañía de Jesús, Cusco"}
+- {id: paraninfo, name: Paraninfo Universitario, at: [-13.51800, -71.97850], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 30, depth: 40, height: 11, courts: 1, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1696, now, whole]], built: "17th century",
+   text: "The hall of the old Jesuit university beside the Compañía. The university of San Antonio Abad opened in 1696, and its hall is still used for ceremonies.", wiki: National University of Saint Anthony the Abbot in Cusco}
+
+# The churches and convents of the Spanish city
+- {id: santo-domingo, name: Santo Domingo, at: [-13.52016, -71.97567], turn: 30, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 56, height: 15, towers: 30, single: true, tower: 7, colour: andesite},
+   phases: [[1540, 1650, whole, {kind: baroque, width: 20, depth: 52, height: 13, colour: andesite}], [1650, 1680, early], [1680, now, whole]],
+   built: "from 1538 on the Coricancha, rebuilt after 1650 until 1680",
+   text: "The church of the Dominicans, set on the walls of the temple of the Sun, whose curved wall stands under its west end. In 1950 it was the worst hit of the churches. Its tower was rebuilt around a core of concrete.", wiki: "Church and Convent of Santo Domingo, Cusco"}
+- {id: santo-domingo-cloister, name: Convent of Santo Domingo, osm: r9045384, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 56, depth: 56, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1680, now, whole]], built: "17th century",
+   text: "The cloister of the Dominicans, built around the Inca rooms of the Coricancha, which are shown again since 1956.", wiki: Coricancha}
+- {id: merced, name: La Merced, osm: w448924563, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 62, height: 16, towers: 34, single: true, tower: 8, colour: andesite},
+   phases: [[1536, 1650, whole, {kind: baroque, width: 18, depth: 50, height: 12, colour: andesite}], [1651, 1692, early], [1696, now, whole]],
+   built: "founded 1535 to 1536, rebuilt 1651 to about 1670, tower 1692 to 1696",
+   text: "The church of the Mercedarians, on land beside the Kusipata. The earthquake of 1650 destroyed the first church. Its tower is one of the finest of the city.", wiki: Historic Centre of Cusco}
+- {id: merced-cloister, name: Cloister of La Merced, osm: r7087477, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 46, height: 10, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1670, now, whole]], built: "17th century",
+   text: "A cloister of two storeys of arches beside the church.", wiki: Historic Centre of Cusco}
+- {id: san-francisco, name: San Francisco, osm: w68629618, turn: 75, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 62, height: 16, towers: 30, single: true, tower: 8, colour: andesite},
+   phases: [[1572, 1645, whole, {kind: baroque, width: 20, depth: 55, height: 13, colour: andesite}], [1652, now, whole]],
+   built: "on this site from 1549, church from 1572, rebuilt until 1652",
+   text: "The church of the Franciscans, who came to this site in 1549. It has three naves and one tower.", wiki: "Church of San Francisco, Cusco"}
+- {id: san-francisco-cloister, name: Convent of San Francisco, osm: w371242334, turn: 75, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 34, depth: 30, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1652, now, whole]], built: "17th century",
+   text: "The cloister of the Franciscans, now a museum of colonial painting.", wiki: "Church of San Francisco, Cusco"}
+- {id: santa-catalina, name: Santa Catalina, at: [-13.51750, -71.97727], turn: 290, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 42, height: 13, colour: andesite},
+   phases: [[1612, 1650, whole], [1651, 1669, early], [1669, now, whole]],
+   built: "1610 to 1612, rebuilt 1651 to about 1669",
+   text: "The church of the Dominican nuns, who moved onto the house of the chosen women of the Inca in 1605. In 1950 their cloisters partly fell and laid bare Inca walls.", wiki: Historic Centre of Cusco}
+- {id: santa-catalina-convent, name: Convent of Santa Catalina, at: [-13.51818, -71.97700], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 40, depth: 36, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1605, now, whole]], built: "from 1605",
+   text: "The nuns' cloister. Part of it has been a museum since 1975.", wiki: Historic Centre of Cusco}
+- {id: santa-clara, name: Santa Clara, at: [-13.52004, -71.98210], turn: 75, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 44, height: 15, towers: 26, single: true, tower: 6, colour: andesite},
+   phases: [[1622, now, whole]], built: "1603 to 1622",
+   text: "The church of the Poor Clares, the oldest convent of nuns in the city. It was the least harmed of the churches in 1950.", wiki: Historic Centre of Cusco}
+- {id: santa-teresa, name: Santa Teresa, osm: w446991884, turn: 110, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 13, towers: 20, single: true, tower: 5, colour: andesite},
+   phases: [[1676, now, whole]], built: "1673 to 1676",
+   text: "The church of the Carmelite nuns, built on part of a mansion at the corner of Saphy.", wiki: Historic Centre of Cusco}
+- {id: santa-teresa-convent, name: Convent of Santa Teresa, osm: w446991885, turn: 110, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 50, depth: 44, height: 8, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1676, now, whole]], built: "1673 to 1676",
+   text: "The Carmelite nuns' cloister and garden.", wiki: Historic Centre of Cusco}
+- {id: san-blas, name: San Blas, osm: w23799145, turn: 170, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 10, towers: 17, single: true, tower: 5, colour: plaster},
+   phases: [[1563, now, whole]], built: "1563",
+   text: "The oldest parish church of the city, of adobe on Inca foundations, in the quarter of Toqokachi. Its carved pulpit is one of the best known works of colonial Cusco. In 1950 its bell tower fell onto the choir.", wiki: Historic Centre of Cusco}
+- {id: san-cristobal, name: San Cristóbal, osm: w76344171, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 46, height: 12, towers: 25, single: true, tower: 6, colour: andesite},
+   phases: [[1546, 1650, whole, {kind: baroque, width: 14, depth: 40, height: 10, colour: plaster}], [1680, now, whole]],
+   built: "1546, rebuilt in the late 17th century",
+   text: "Founded by Paullu Inca, who was baptised Cristóbal, beside his house at Colcampata. The earthquake of 1650 destroyed the first chapel, and the church and its tower were rebuilt by Marcos Uscamayta.", wiki: Historic Centre of Cusco}
+- {id: santa-ana, name: Santa Ana, osm: w446991480, turn: 130, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 44, height: 12, towers: 22, single: true, tower: 6, colour: plaster},
+   phases: [[1560, 1650, whole, {kind: baroque, width: 14, depth: 40, height: 10, colour: plaster}], [1660, 1950, whole], [1950, 1970, early], [1970, now, whole]],
+   built: "parish founded 1559, rebuilt after 1650, its tower again in 1970",
+   text: "The parish church on the hill of Carmenca, where the road to the Chinchaysuyu left the city. Its tower fell in 1950 and was built again in 1970.", wiki: Historic Centre of Cusco}
+- {id: belen, name: Belén, at: [-13.52721, -71.98132], turn: 15, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 50, height: 14, towers: 30, tower: 7, colour: andesite},
+   phases: [[1560, 1650, whole, {kind: baroque, width: 15, depth: 40, height: 10, colour: plaster}], [1650, 1696, early], [1696, now, whole]],
+   built: "parish founded 1559, rebuilt by 1696, tower and altar 1715",
+   text: "The parish church of Cayaucachi, south of the city. In 1950 a tower and the apse fell, and they were rebuilt.", wiki: Historic Centre of Cusco}
+- {id: san-pedro, name: San Pedro, at: [-13.52080, -71.98352], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 66, height: 15, towers: 30, tower: 7, colour: andesite},
+   phases: [[1572, 1650, whole, {kind: baroque, width: 14, depth: 40, height: 10, colour: plaster}], [1690, now, whole]],
+   built: "chapel of the Indians' hospital 1572, church from 1688",
+   text: "The church of the hospital for the Indians, founded in 1556. All but one room fell in 1650. The church of today, with two towers, was begun in 1688 by Juan Tomás Tuyro Túpac.", wiki: Historic Centre of Cusco}
+- {id: san-sebastian, name: San Sebastián, at: [-13.53003, -71.93810], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 52, height: 15, towers: 30, tower: 7, colour: andesite},
+   phases: [[1565, 1678, early], [1678, now, whole]], built: "begun in the 1560s; finished in 1678 or in 1799, as accounts differ",
+   text: "The church of the town of San Sebastián, east of the city, with a front of carved stone between two towers. In 1950 its tower arches and dome fell. A fire in 2016 destroyed its main altar.", wiki: "San Sebastián District, Cusco"}
+- {id: san-jeronimo, name: San Jerónimo, at: [-13.54390, -71.88368], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 44, height: 12, towers: 24, single: true, tower: 6, colour: plaster},
+   phases: [[1572, now, whole]], built: "from 1572",
+   text: "The church of the town of San Jerónimo, built on an Inca shrine at the east end of the map.", wiki: "San Jerónimo District, Cusco"}
+
+- {id: almudena, name: La Almudena, at: [-13.52706, -71.98764], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 46, height: 12, towers: 24, single: true, tower: 6, colour: andesite},
+   phases: [[1698, now, whole]], built: "finished in 1698",
+   text: "The church of the Bethlehemite hospital at the southwest edge of the city, finished in 1698. Its bell tower partly fell in 1950 and was rebuilt within a year.", wiki: Historic Centre of Cusco}
+- {id: santiago, name: Santiago, at: [-13.52576, -71.98347], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 44, height: 12, towers: 22, single: true, tower: 6, colour: plaster},
+   phases: [[1572, 1650, whole, {kind: baroque, width: 13, depth: 36, height: 10, colour: plaster}], [1680, now, whole]],
+   built: "1571 to 1572, rebuilt after 1650",
+   text: "The church of an Indian parish made under Viceroy Toledo, on an Inca terrace. The earthquake of 1650 destroyed it, and the year it was rebuilt is not known, so it is drawn from 1680. It was damaged again in 1950 and restored from 2019 to 2022.", wiki: Historic Centre of Cusco}
+- {id: recoleta, name: La Recoleta, at: [-13.51653, -71.96559], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 44, height: 12, towers: 22, single: true, tower: 6, colour: plaster},
+   phases: [[1601, now, whole]], built: "1559 to 1601",
+   text: "A house and church of the Franciscans east of the city. The earthquake of 1650 damaged it badly, and its tower was rebuilt in 1688.", wiki: Iglesia de la Recoleta (Peru)}
+- {id: san-agustin, name: San Agustín, at: [-13.51692, -71.97569], turn: 315, rank: 3, evidence: inferred,
+   shape: {kind: baroque, width: 20, depth: 55, height: 14, towers: 28, single: true, tower: 7, colour: andesite},
+   phases: [[1560, 1836, whole]], built: "from 1556; pulled down in the 1830s",
+   text: "The house and church of the Augustinians, ruined in 1650 and rebuilt piece by piece. Agustín Gamarra had it pulled down, in 1836 by one account, and its stones went into the cemetery of La Almudena. Part of its cloister stands inside a hotel opened in 2012. Its shape here is a guess.", wiki: Cementerio General de La Almudena}
+
+# Houses of the Spanish city
+- {id: archbishops-palace, name: Archbishop's Palace, osm: r8261812, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles},
+   phases: [[1550, now, whole]], built: "16th century, on the palace of Inca Roca",
+   text: "A colonial mansion on the Inca walls of Hatun Rumiyoc. Bishop Valverde lived here. It is now a museum of religious art.", wiki: Hatun Rumiyoc}
+- {id: casa-garcilaso, name: House of Garcilaso, osm: r9046466, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1550, now, whole]], built: "16th century",
+   text: "The house on Plaza Regocijo where the writer Inca Garcilaso de la Vega, son of a conquistador and an Inca princess, grew up. It holds the regional museum.", wiki: Inca Garcilaso de la Vega}
+- {id: monasterio, name: Seminary of San Antonio Abad, osm: r3616286, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 50, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1600, 1650, whole], [1692, now, whole]], built: "founded 1598, rebuilt 1678 to 1692",
+   text: "The seminary of the city on Plaza Nazarenas, around a cloister, founded in 1598 and rebuilt after the earthquake of 1650. The seminary left in 1965, and it is a hotel since 1995.", wiki: Belmond Hotel Monasterio}
+- {id: arco-santa-clara, name: Arch of Santa Clara, at: [-13.51941, -71.98159], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 3, height: 13, openings: 1},
+   phases: [[1835, now, whole]], built: "1835",
+   text: "An arch of triumph over the street from the Plaza San Francisco to the market of San Pedro, built in 1835 under Marshal Santa Cruz for the Peru-Bolivian Confederation. Its upper part with the arms of Peru came later in the century.", wiki: Historic Centre of Cusco}
+
+- {id: nazarenas, name: Nazarenas, osm: r3616285, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1560, now, whole]], built: "16th century, a convent from 1715",
+   text: "A house built in the 16th century on Inca walls carved with snakes. Nazarene nuns lived in it from 1715 until the 1970s, and it is a hotel today.", wiki: Belmond Palacio Nazarenas}
+- {id: san-antonio-chapel, name: Chapel of San Antonio Abad, osm: w584936271, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 13, roof: tiles},
+   phases: [[1692, now, whole]], built: "rebuilt after 1650, by 1692",
+   text: "The baroque chapel of the seminary, still used for Mass.", wiki: Belmond Hotel Monasterio}
+- {id: casa-almirante, name: House of the Admiral, at: [-13.51563, -71.97815], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 34, depth: 30, height: 9, courts: 1, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1620, now, whole]], built: "early 17th century, rebuilt after 1650",
+   text: "Built by Admiral Francisco Alderete Maldonado on the site of Huáscar's house, with a carved doorway and a patio of arches. It has held the university's Inca Museum since 1920.", wiki: Inka Museum}
+- {id: casa-concha, name: Casa Concha, at: [-13.51729, -71.97684], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 36, depth: 30, height: 9, courts: 1, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1710, now, whole]], built: "1710",
+   text: "The house of the Santiago Concha family, built in 1710 on the Inca walls of Pucamarca. It holds the finds from Machu Picchu that Yale University returned, since 2011.", wiki: Casa Concha}
+- {id: cuatro-bustos, name: House of the Four Busts, osm: w648297466, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1600, now, whole]], built: "colonial; the year is not known",
+   text: "A house of two storeys on the street to the Coricancha, with four busts carved over its door. It was the viceregal museum until 1967 and is a hotel today. It is drawn from 1600, which is a guess.", wiki: Historic Centre of Cusco}
+- {id: valleumbroso, name: House of Valleumbroso, at: [-13.51888, -71.98053], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 34, depth: 32, height: 9, courts: 1, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1660, now, whole]], built: "about the middle of the 17th century",
+   text: "The house of the Marquesses of Valleumbroso, whose family lived there until 1780. It holds the school of fine arts today.", wiki: Historic Centre of Cusco}
+
+# The 20th century
+- {id: wanchaq-station, name: Wanchaq station, at: [-13.52544, -71.97116], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 18, height: 9, style: plaster},
+   phases: [[1908, now, whole]], built: "1908",
+   text: "The railway from the coast reached Cusco on 13 September 1908, at this station at the lower end of today's Avenida El Sol. Trains to Puno leave from it.", wiki: Wánchaq Station}
+- {id: san-pedro-station, name: San Pedro station, osm: w23949833, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1928, now, whole]], built: "1920s",
+   text: "The station of the narrow railway down the Urubamba valley to Machu Picchu, which was begun in 1914 and reached it in 1929. The year the station opened is not certain.", wiki: Cusco}
+- {id: mercado-san-pedro, name: San Pedro market, osm: w66325451, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 8, roof: lead},
+   phases: [[1925, now, whole]], built: "1925",
+   text: "The city's central market, a hall of iron and stone opened in 1925. That Gustave Eiffel built it is told often but is unlikely.", wiki: Cusco}
+- {id: cristo-blanco, name: Cristo Blanco, at: [-13.50957, -71.97809], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 8},
+   phases: [[1945, now, whole]], built: "1945",
+   text: "A white statue of Christ on the hill of Pukamuqu, given to the city by its Palestinian Christians.", wiki: Pukamuqu}
+- {id: estadio-garcilaso, name: Estadio Garcilaso, osm: w458007629, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 215, width: 170, height: 18, field: [105, 68]},
+   phases: [[1958, now, whole]], built: "1958, enlarged since",
+   text: "The football stadium of the city, opened in 1958 and enlarged to hold 45,000.", wiki: Estadio Garcilaso}
+- {id: airport, name: Velasco Astete airport, at: [-13.53660, -71.93880], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: block, width: 140, depth: 40, height: 12, style: concrete},
+   phases: [[1964, now, whole]], built: "1964 or a few years later, as accounts differ",
+   text: "The airport on the valley floor east of the city, where most visitors to Machu Picchu arrive. An airfield worked in Wanchaq from 1937.", wiki: Alejandro Velasco Astete International Airport}
+- {id: pachacuti-monument, name: Monument to Pachacuti, at: [-13.53175, -71.96842], turn: 315, rank: 2, evidence: standing,
+   shape: {kind: drum, diameter: 10, height: 22, top: statue},
+   phases: [[1992, now, whole]], built: "1992",
+   text: "A bronze statue of Pachacuti, 11.5 metres high, on a tower of 22 metres, at the end of Avenida El Sol. The sculptor is Fausto Espinoza.", wiki: Pachacuti}
+- {id: hospital-lorena, name: Antonio Lorena hospital, osm: w85617623, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 3.5, roof: tiles},
+   phases: [[1934, now, whole]], built: "1934",
+   text: "The main public hospital of the city, opened in 1934 on Plazoleta Belén.", wiki: Historic Centre of Cusco}
+- {id: hotel-cusco, name: Hotel Cusco, at: [-13.51778, -71.97972], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 30, height: 14, style: plaster},
+   phases: [[1944, now, whole]], built: "1944",
+   text: "A hotel for tourists in the colonial style, on the site of the mint of the 17th century beside Plaza Regocijo, after a competition of 1938. Murals by José Sabogal decorate it.", wiki: Hotel de Turistas del Cusco}
+- {id: palacio-justicia, name: Palace of Justice, osm: w83720006, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 5, roof: tiles},
+   phases: [[1957, now, whole]], built: "1952 to 1957",
+   text: "The courts of the city on Avenida El Sol, on the Amarucancha's ground, opened in 1957.", wiki: Plaza de Armas (Cusco)}
+- {id: colegio-ciencias, name: Colegio Nacional de Ciencias, osm: r7229772, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1959, now, whole]], built: "founded 1825; this building after 1950",
+   text: "The state school founded by Bolívar in 1825, on Plaza San Francisco since 1842. The earthquake of 1950 destroyed its old building, and the school returned to a new one in 1959.", wiki: National School of Sciences and Arts of Cuzco}
+- {id: tupac-amaru-monument, name: Monument to Túpac Amaru II, at: [-13.52276, -71.96641], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 7},
+   phases: [[1980, now, whole]], built: "cast 1976, set up 1980",
+   text: "A statue of Túpac Amaru II on horseback by Joaquín Ugarte, set up in 1980 in a square made for it in Wanchaq.", wiki: Túpac Amaru II}

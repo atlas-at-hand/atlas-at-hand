@@ -87,6 +87,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   Donauturm: 'Danube Tower', Ringturm: 'Wiener Städtische', 'Church of St Leopold at Steinhof': 'Kirche am Steinhof Otto Wagner', 'Postal Savings Bank': 'Postsparkasse',
   'Vienna International Centre': 'UNO City United Nations', 'Spittelau incinerator': 'Müllverbrennungsanlage Spittelau', 'Karl-Marx-Hof': 'Gemeindebau council housing',
   'Flak tower in the Augarten': 'Flakturm', 'Flak tower in Arenbergpark': 'Flakturm', 'Flak tower at the Stiftskaserne': 'Flakturm', 'Haus des Meeres': 'Flakturm Esterhazypark',
+  Cusco: 'Cuzco Qosqo Qusqu Inca capital', Coricancha: 'Qorikancha Qurikancha Koricancha Temple of the Sun', 'Santo Domingo': 'Church and Convent of Santo Domingo Cusco',
+  Sacsayhuamán: 'Saqsaywaman Saksaywaman Sacsahuaman', Muyuqmarka: 'Muyucmarca Muyuq Marka', "Q'enqo": 'Qenqo Kenko Qenko', 'Amaru Marka Wasi': 'Temple of the Moon Templo de la Luna',
+  'Cusco Cathedral': 'Catedral del Cusco', 'La Compañía': 'Iglesia de la Compañía de Jesús', Qasana: 'Cassana Casana', Kusicancha: 'Kusikancha Cusicancha', 'Puka Pukara': 'Puca Pucara',
+  'Palace of Inca Roca': 'Hatun Rumiyoc twelve-angled stone', 'Monument to Pachacuti': 'Pachacutec Pachacuteq', 'Estadio Garcilaso': 'Estadio Inca Garcilaso de la Vega',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
