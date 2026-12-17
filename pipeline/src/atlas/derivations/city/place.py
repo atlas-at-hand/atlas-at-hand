@@ -92,6 +92,10 @@ LISBON = City("lisbon", 38.7120, -9.1400)
 # below the sea, down to about 6 metres in the polders, which the default `low` holds.
 AMSTERDAM = City("amsterdam", 52.3731, 4.8926, first=1000)
 
+# Between Fes el-Bali and Fes el-Jdid, so that the Merinid tombs, the ville nouvelle, the olive groves of the hills and the
+# Saïss to the south lie on its ground. The valley lies 200 to 450 m up, and Jbel Zalagh to the north-east rises to 900 m.
+FEZ = City("fez", 34.0600, -4.9850, first=750, low=100.0, base=400.0)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

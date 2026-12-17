@@ -12,11 +12,23 @@ import numpy as np
 from affine import Affine
 
 from atlas import grids, terrain
-from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, build_catalogue, write_product
+from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, build_catalogue, write_product
 from atlas.sources import Assumed, SourceRecord, Unknown, publication_blockers
+from atlas.surface import FLOATING_ICE_COLOUR, GROUNDED_ICE_COLOUR, SurfaceClass
 
 EARTH_MEAN_RADIUS_M = 6_371_008.8
 COASTLINE_COLOUR = "#1e2a33"
+GEBCO_ATTRIBUTION = "GEBCO Compilation Group (2026) GEBCO 2026 Grid"
+SURFACE_CLASSES = (
+    ValueClass(value=SurfaceClass.OCEAN, label="Ocean"),
+    ValueClass(value=SurfaceClass.LAND, label="Ice-free land"),
+    ValueClass(value=SurfaceClass.GROUNDED_ICE, label="Grounded ice"),
+    ValueClass(value=SurfaceClass.FLOATING_ICE, label="Floating ice"),
+)
+EXTENT_LEGEND = (
+    LegendEntry(label="Grounded ice", colour=GROUNDED_ICE_COLOUR),
+    LegendEntry(label="Floating ice", colour=FLOATING_ICE_COLOUR),
+)
 # Elevation (m, relative to the slice's sea level) to colour. Land and sea split at 0.
 SEA_STOPS = ((-8000, "#0b1f3a"), (-4000, "#173a63"), (-1000, "#2c6596"), (-200, "#5f9bc4"), (0, "#a9d0e6"))
 LAND_STOPS = ((0, "#5c8a4f"), (300, "#9cb36a"), (1000, "#d2c48a"), (2000, "#b48a5c"), (3500, "#8c6a55"), (5000, "#f2f0ec"))
@@ -28,7 +40,7 @@ DRAWN_METHOD = (
     "The map adds the two while drawing, with heights rounded to 1 m within 200 m of present sea "
     "level and more coarsely beyond (5 m at 1000 m)."
 )
-# Room for one worker. The largest job, ICE-6G_C's bedrock and thickness, peaks at about 420 MB.
+# Room for one worker. The per-slice jobs of the reconstructions need less.
 WORKER_PEAK_BYTES = 512 * 1024**2
 MAX_WORKERS = 32
 
