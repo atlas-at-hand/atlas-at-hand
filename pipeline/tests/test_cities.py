@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import re
 import tempfile
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from made_up_city import LANDMARKS, write_city
 from PIL import Image
 
 from atlas.derivations import baghdad
+from atlas.paths import REPO
 from atlas.derivations.city import (
     buildings,
     built,
@@ -597,3 +599,11 @@ def test_a_lesser_church_of_lisbon_faces_its_street():
         found, names, land = lisbon_churches.minor(rows, flat(), shapely.Polygon(), shapely.Polygon(), streets)
     assert names == {"w1"} and len(found) == len(land) == 1
     assert found[0]["shape"]["kind"] == "baroque" and found[0]["turn"] == pytest.approx(0, abs=1)
+
+
+def test_a_city_with_silt_in_its_land_picture_draws_it():
+    # write_land(silt=...) lowers the alpha of the land picture, and only a ground with `silt` reads it as silt.
+    for city in place.CITIES:
+        passes = any("silt=" in f.read_text() for f in (REPO / "pipeline/src/atlas/derivations" / city.id).rglob("*.py"))
+        sets = re.search(r"^\s*silt:\s*1\b", (REPO / "web/src/city/grounds" / f"{city.id}.ts").read_text(), re.M) is not None
+        assert passes == sets, city.id

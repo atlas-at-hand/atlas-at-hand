@@ -6,7 +6,7 @@ export default {
   'Julius Tower': 'Juliusturm', 'Spandau Citadel': 'Zitadelle Spandau', 'Köpenick Palace': 'Schloss Köpenick',
   'Humboldt Forum': 'Berliner Schloss Stadtschloss Berlin Palace City Palace', 'Palace of the Republic': 'Palast der Republik', 'Berlin Cathedral': 'Berliner Dom',
   Zeughaus: 'Arsenal German Historical Museum Deutsches Historisches Museum', 'State Council Building': 'Staatsratsgebäude',
-  'Brandenburg Gate': 'Brandenburger Tor Quadriga', 'Humboldt University': 'Humboldt-Universität Prince Henry Palace', 'Neue Wache': 'New Guardhouse',
+  'Brandenburg Gate': 'Brandenburger Tor Quadriga', 'State Opera': 'Staatsoper Unter den Linden Berlin State Opera', 'Humboldt University': 'Humboldt-Universität Prince Henry Palace', 'Neue Wache': 'New Guardhouse',
   "St Hedwig's Cathedral": 'Sankt-Hedwigs-Kathedrale', 'Konzerthaus Berlin': 'Schauspielhaus Gendarmenmarkt', 'French Dome': 'Französischer Dom',
   'German Dome': 'Deutscher Dom', 'Checkpoint Charlie': 'Friedrichstraße border crossing',
   'Gestapo headquarters': 'Topography of Terror Topographie des Terrors Prinz-Albrecht-Straße', 'Gropius Bau': 'Martin-Gropius-Bau',
