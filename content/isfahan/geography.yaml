@@ -1,0 +1,261 @@
+# The geography of Isfahan through time, drawn by hand, in latitude and longitude. Where this file says nothing, the
+# ground is today's. Outlines of the old city, its walls and gardens follow the plans of Pascal Coste (1840) and
+# Seyyed Reza Khan (1924), both in the public domain on Wikimedia Commons, fitted by eye to today's streets, so they
+# can be wrong by a hundred metres or more. What lay before the Safavids is drawn from written sources only.
+
+# The hills that no canal reaches: Mount Soffeh in the south, the hills east of Jey and west of the fire temple.
+# Traced from the model of heights above 1,640 metres.
+hills:
+  - [[32.5589, 51.5795], [32.5590, 51.5900], [32.5715, 51.5889], [32.5785, 51.5881], [32.5857, 51.5859], [32.5967, 51.5901], [32.6046, 51.5855], [32.6089, 51.5949], [32.6120, 51.6583], [32.6097, 51.6694], [32.6052, 51.6801], [32.6015, 51.6855], [32.6041, 51.7003], [32.5992, 51.7114], [32.5906, 51.7172], [32.5834, 51.7204], [32.5786, 51.7086], [32.5763, 51.6892], [32.5719, 51.6877], [32.5622, 51.6766], [32.5539, 51.6591], [32.5512, 51.6177], [32.5465, 51.6035], [32.5507, 51.5943]]
+  - [[32.6352, 51.5666], [32.6310, 51.5810], [32.6259, 51.5867], [32.6253, 51.5953], [32.6201, 51.5974], [32.6165, 51.5931], [32.6181, 51.5852], [32.6285, 51.5745], [32.6316, 51.5681]]
+  - [[32.6078, 51.7866], [32.6172, 51.7907], [32.6296, 51.7890], [32.6395, 51.7943], [32.6447, 51.8148], [32.5857, 51.8148], [32.5857, 51.8049], [32.5900, 51.7962], [32.5988, 51.7877]]
+  - [[32.7182, 51.5370], [32.7630, 51.5370], [32.7411, 51.5518], [32.7298, 51.5541], [32.7242, 51.5499]]
+  - [[32.5382, 51.5414], [32.5420, 51.5554], [32.5440, 51.5740], [32.5453, 51.6051], [32.5381, 51.6201]]
+
+# The plain that the river's canals, the madis, and the qanats water. Beyond it lies desert.
+valley: [[32.7400, 51.5370], [32.7350, 51.6400], [32.7300, 51.7300], [32.7100, 51.8150], [32.5950, 51.8150], [32.6050, 51.7300], [32.6080, 51.6600], [32.5950, 51.5900], [32.5700, 51.5370]]
+
+# The Zayandeh Rud. Its bed is today's at all dates, as wide as OpenStreetMap maps it, or `width` metres around its
+# middle line. It flowed all year, with a flood in spring from the snow of the Zagros, until the drought of 2000 to
+# 2002. It ran again from 2003, and since 2006 it has been dry most of the year, but for some weeks in a few springs
+# when water is let out of the dam (2022, 2025). Water until each year: `dry` has none, `low` only a stream in the
+# middle of the bed.
+river:
+  width: 120
+  ages:
+    - {until: 2000}
+    - {until: 2003, dry: true}
+    - {until: 2006, low: 35}
+  dry_today: true
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py).
+towns:
+  # Jay, the Sasanian town on the river, around the mound of Tappeh Ashraf. Its round wall had four gates. It shrank
+  # after the 10th century and became the village of Shahrestan.
+  - {name: Jay, style: old, levels: [[250, 0], [290, 0.5], [642, 0.55], [900, 0.45], [1000, 0.3], [1100, 0.15], [1240, 0.05], [1250, 0]],
+     area: [[32.6363, 51.7146], [32.6359, 51.7164], [32.6351, 51.7180], [32.6338, 51.7190], [32.6322, 51.7194], [32.6306, 51.7190], [32.6293, 51.7180], [32.6285, 51.7164], [32.6281, 51.7146], [32.6285, 51.7128], [32.6293, 51.7112], [32.6306, 51.7102], [32.6322, 51.7098], [32.6338, 51.7102], [32.6351, 51.7112], [32.6359, 51.7128]]}
+  # The royal precinct between the square and the Chahar Bagh: courts, harem, kitchens and stables between the gardens.
+  # Zell-e Soltan pulled down most of it after 1880.
+  - {name: The royal precinct, style: palace, lot: 900, levels: [[1595, 0], [1605, 0.45], [1660, 0.55], [1722, 0.5], [1730, 0.35], [1800, 0.3], [1880, 0.25], [1905, 0.05], [1930, 0]],
+     area: [[32.6618, 51.6697], [32.6610, 51.6762], [32.6553, 51.6767], [32.6550, 51.6740], [32.6552, 51.6697]]}
+  # Yahudiyya, the town of the Jews that tradition says Yazdegerd's queen settled. It grew around the Friday Mosque into
+  # the city of the caliphs' governors and of the Buyids, and is the oldest part of the walled city.
+  - {name: Yahudiyya, style: old, levels: [[380, 0], [450, 0.3], [642, 0.4], [771, 0.5], [900, 0.6], [1000, 0.75], [1100, 0.85], [1228, 0.8], [1241, 0.45], [1300, 0.6], [1387, 0.6], [1390, 0.4], [1450, 0.65], [1600, 0.8], [1722, 0.8], [1724, 0.6], [1800, 0.65], [1872, 0.6], [1900, 0.75], [1975, 0.75]],
+     area: [[32.6759, 51.6885], [32.6758, 51.6925], [32.6729, 51.6945], [32.6700, 51.6944], [32.6671, 51.6945], [32.6642, 51.6925], [32.6641, 51.6885], [32.6657, 51.6856], [32.6671, 51.6825], [32.6700, 51.6805], [32.6729, 51.6825], [32.6743, 51.6856]]}
+  # The walled city of the Buyids and Seljuks, which the Safavids filled to the walls. After the Afghans took it in
+  # 1722 whole quarters stood empty, and the famine of 1871 to 1872 emptied more. Old houses stand until
+  # one of today's houses takes their lot, so the levels go on to 1975.
+  - {name: The walled city, style: old, levels: [[900, 0], [960, 0.2], [1051, 0.45], [1092, 0.7], [1228, 0.65], [1241, 0.3], [1300, 0.4], [1387, 0.4], [1390, 0.25], [1450, 0.4], [1598, 0.55], [1650, 0.8], [1722, 0.8], [1724, 0.4], [1800, 0.4], [1870, 0.45], [1873, 0.35], [1900, 0.5], [1975, 0.5]],
+     area: [[32.6625, 51.6690], [32.6650, 51.6650], [32.6690, 51.6640], [32.6740, 51.6680], [32.6775, 51.6742], [32.6790, 51.6830], [32.6785, 51.6920], [32.6760, 51.6990], [32.6700, 51.7030], [32.6640, 51.7010], [32.6590, 51.6975], [32.6550, 51.6930], [32.6520, 51.6870], [32.6522, 51.6800], [32.6528, 51.6745], [32.6545, 51.6705]]}
+  # New Julfa, given in 1606 to the Armenians that Shah Abbas brought from Julfa on the Aras.
+  - {name: New Julfa, style: julfa, levels: [[1604, 0], [1608, 0.4], [1620, 0.6], [1690, 0.75], [1722, 0.65], [1750, 0.35], [1850, 0.3], [1900, 0.4], [1975, 0.4]],
+     area: [[32.6293, 51.6379], [32.6286, 51.6435], [32.6282, 51.6528], [32.6337, 51.6535], [32.6341, 51.6570], [32.6341, 51.6586], [32.6365, 51.6588], [32.6382, 51.6429], [32.6346, 51.6394]]}
+  # Abbasabad, laid out about 1611 for the people brought from Tabriz, west of the Chahar Bagh.
+  - {name: Abbasabad, style: safavid, levels: [[1608, 0], [1625, 0.6], [1722, 0.6], [1724, 0.2], [1800, 0.15], [1900, 0.25], [1975, 0.25]],
+     area: [[32.6600, 51.6545], [32.6600, 51.6670], [32.6465, 51.6666], [32.6440, 51.6600], [32.6452, 51.6545]]}
+  # The Safavid city outside the walls: Hasanabad and Shamsabad, the quarters along the river and by the bazaars.
+  # Chardin counted more houses here than inside. Most were left after 1722 and fell to ruin.
+  - {name: The Safavid suburbs, style: safavid, levels: [[1598, 0], [1640, 0.45], [1700, 0.55], [1722, 0.5], [1725, 0.12], [1800, 0.06], [1900, 0.12], [1975, 0.12]],
+     area: [[32.6830, 51.6700], [32.6840, 51.6900], [32.6810, 51.7050], [32.6700, 51.7100], [32.6580, 51.7050], [32.6470, 51.6990], [32.6435, 51.6900], [32.6430, 51.6800], [32.6455, 51.6705], [32.6620, 51.6680], [32.6680, 51.6600], [32.6760, 51.6620]]}
+
+# Villages, with the share of their lots built on in each year. Each is placed at the neighbourhood of today that keeps
+# its name, and most of them the city has swallowed. When each began and how large it was are guesses, and there were
+# more than these. `dovecotes` is how many towers for pigeons stood near each, 3 if not given; Chardin counted more
+# than 3,000 around the city.
+villages:
+  - {name: Sudan, at: [32.6988, 51.7142], radius: 169, levels: &old [[250, 0], [300, 0.2], [1000, 0.3], [1240, 0.3], [1250, 0.2], [1400, 0.3], [1600, 0.4], [1722, 0.35], [1900, 0.4], [1960, 0.6], [1990, 0.85]]}
+  - {name: Hafton, at: [32.6836, 51.7332], radius: 164, levels: *old}
+  - {name: Garakan, at: [32.6917, 51.7274], radius: 210, levels: *old}
+  - {name: Gian, at: [32.6899, 51.7702], radius: 120, levels: *old}
+  - {name: Dehnow, at: [32.6668, 51.7821], radius: 120, levels: *old}
+  - {name: Mahdiabad, at: [32.7195, 51.6669], radius: 210, levels: *old}
+  - {name: Amir Arab, at: [32.7201, 51.6390], radius: 174, levels: *old}
+  - {name: Asheqabad, at: [32.7235, 51.6044], radius: 210, levels: *old}
+  - {name: Tameh, at: [32.7063, 51.6668], radius: 163, levels: *old}
+  - {name: Jozdan, at: [32.6606, 51.6482], radius: 180, levels: *old}
+  - {name: Khorram, at: [32.6701, 51.6515], radius: 158, levels: *old}
+  - {name: Hamadanian, at: [32.6538, 51.7186], radius: 153, levels: *old}
+  - {name: Lonban, at: [32.6509, 51.6478], radius: 167, levels: *old}
+  - {name: Valdan, at: [32.6743, 51.6191], radius: 210, levels: *old}
+  - {name: Kalman, at: [32.6452, 51.7256], radius: 120, levels: *old}
+  - {name: Barzan, at: [32.6770, 51.6363], radius: 210, levels: *old}
+  - {name: Kordabad, at: [32.6447, 51.7331], radius: 175, levels: *old}
+  - {name: Afaran, at: [32.6729, 51.6441], radius: 172, levels: *old}
+  - {name: Javan, at: [32.6680, 51.6296], radius: 210, levels: *old}
+  - {name: Babukan, at: [32.7097, 51.5939], radius: 210, levels: *old}
+  - {name: Kalameh Khoran, at: [32.6244, 51.7439], radius: 120, levels: *old}
+  - {name: Zavan, at: [32.6173, 51.7539], radius: 120, levels: *old}
+  - {name: Pinart, at: [32.6120, 51.7593], radius: 120, levels: *old}
+  - {name: Sichan, at: [32.6316, 51.6601], radius: 179, levels: *old}
+  - {name: Hoseynabad, at: [32.6257, 51.6447], radius: 171, levels: *old}
+  - {name: Kujan, at: [32.6985, 51.6315], radius: 210, levels: *old}
+  - {name: Bahramabad, at: [32.7131, 51.6360], radius: 141, levels: *old}
+  - {name: Marchin, at: [32.7083, 51.6194], radius: 210, levels: *old}
+  - {name: Denart, at: [32.6128, 51.7442], radius: 120, levels: *old}
+  - {name: Radan, at: [32.5931, 51.7531], radius: 144, levels: *old}
+  - {name: Fizadan, at: [32.5973, 51.7583], radius: 120, levels: *old}
+  - {name: Joharan, at: [32.6755, 51.7473], radius: 120, levels: *old}
+  - {name: Fardvan, at: [32.6860, 51.6449], radius: 165, levels: *old}
+  - {name: Kasareh, at: [32.6914, 51.6527], radius: 146, levels: *old}
+  - {name: Parteman, at: [32.6931, 51.6412], radius: 210, levels: *old}
+  - {name: Atsharan, at: [32.6703, 51.7370], radius: 128, levels: *old}
+  - {name: Hesseh, at: [32.7061, 51.7550], radius: 120, levels: *old}
+  - {name: Tiran, at: [32.6762, 51.6648], radius: 179, levels: *old}
+  - {name: Dastgerd, at: [32.6797, 51.6516], radius: 193, levels: *old}
+  - {name: Shamsabad, at: [32.6867, 51.6648], radius: 208, levels: *old}
+  - {name: Buzan, at: [32.6604, 51.7284], radius: 142, levels: *old}
+  - {name: Abr, at: [32.6619, 51.7375], radius: 198, levels: *old}
+  - {name: Sattar, at: [32.6614, 51.7566], radius: 170, levels: *old}
+  - {name: Kangaz, at: [32.6617, 51.7480], radius: 157, levels: *old}
+  - {name: Ardaji, at: [32.6575, 51.7694], radius: 210, levels: *old}
+  - {name: Golestan, at: [32.6698, 51.6069], radius: 166, levels: *old}
+  - {name: Soltanabad, at: [32.6537, 51.7431], radius: 139, levels: *old}
+  - {name: Azadan, at: [32.6595, 51.6097], radius: 204, levels: *old}
+  - {name: Ladan, at: [32.6626, 51.6182], radius: 153, levels: *old}
+  - {name: Gurtan, at: [32.6553, 51.6183], radius: 120, levels: *old}
+  - {name: Kuhanestan, at: [32.6589, 51.6258], radius: 132, levels: *old}
+  - {name: Nasrabad, at: [32.6495, 51.6013], radius: 181, levels: *old}
+  - {name: Baharanchi, at: [32.6572, 51.6353], radius: 131, levels: *old}
+  - {name: Zahran, at: [32.6528, 51.6317], radius: 202, levels: *old}
+  - {name: Nazhvan, at: [32.6468, 51.6378], radius: 153, levels: *old}
+  - {name: Karladan, at: [32.6597, 51.5946], radius: 210, levels: *old}
+  - {name: Jarukan, at: [32.6533, 51.5762], radius: 210, levels: *old}
+  - {name: Limjir, at: [32.6978, 51.6128], radius: 195, levels: *old}
+  - {name: Mashadeh, at: [32.6906, 51.6089], radius: 210, levels: *old}
+  - {name: Tahuneh, at: [32.6840, 51.5968], radius: 199, levels: *old}
+  - {name: Zajan, at: [32.6773, 51.6043], radius: 210, levels: *old}
+  - {name: Khiadan, at: [32.6442, 51.7520], radius: 163, levels: *old}
+  - {name: Andovan, at: [32.6969, 51.7680], radius: 120, levels: *old}
+  - {name: Raran, at: [32.6768, 51.7532], radius: 120, levels: *old}
+  - {name: Khatunabad, at: [32.6606, 51.7886], radius: 120, levels: *old}
+  - {name: Jey Shir, at: [32.6317, 51.7366], radius: 120, levels: *old}
+  - {name: Histan, at: [32.6334, 51.7480], radius: 120, levels: *old}
+  - {name: Sanjvan, at: [32.6285, 51.7526], radius: 120, levels: *old}
+  - {name: Pazveh, at: [32.6456, 51.7448], radius: 152, levels: *old}
+  - {name: Shahrestan, at: [32.6312, 51.7215], radius: 170, levels: [[1100, 0], [1250, 0.3], [1600, 0.4], [1900, 0.4], [1960, 0.6], [1990, 0.85]]}
+
+# How far the city reached in each year, for the years of today's houses (modern.py). The first is the old city of
+# 1924, whose houses were rebuilt in the 20th century. Beyond these, the years come from satellite pictures since 1975.
+later:
+  - year: 1930
+    areas:
+      # The walled city, the royal precinct, Abbasabad and the Safavid quarters by the river, as the plan of 1924 shows them.
+      - [[32.6800, 51.6860], [32.6790, 51.6960], [32.6700, 51.7040], [32.6560, 51.6970], [32.6500, 51.6880], [32.6470, 51.6700], [32.6440, 51.6560], [32.6500, 51.6550], [32.6620, 51.6560], [32.6700, 51.6630], [32.6775, 51.6740]]
+      # New Julfa.
+      - [[32.6293, 51.6379], [32.6286, 51.6435], [32.6282, 51.6528], [32.6337, 51.6535], [32.6341, 51.6586], [32.6365, 51.6588], [32.6382, 51.6429], [32.6346, 51.6394]]
+  - year: 1956
+    areas:
+      # The new streets of Reza Shah and the quarters along them, and the first houses south of the river.
+      - [[32.6880, 51.6700], [32.6870, 51.6950], [32.6800, 51.7080], [32.6620, 51.7120], [32.6460, 51.7000], [32.6380, 51.6880], [32.6300, 51.6700], [32.6260, 51.6500], [32.6300, 51.6350], [32.6480, 51.6400], [32.6650, 51.6480], [32.6780, 51.6560]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Naqsh-e Jahan Square, from: 1602, to: now, area: [[32.65992, 51.67616], [32.65548, 51.67716], [32.65574, 51.67871], [32.66018, 51.67768]]}
+  # The old square of the Seljuks before the Friday Mosque. Shops and houses took most of it after the court moved to the
+  # new square, and the city opened it again in 2012.
+  - {name: The old square, from: 1090, to: 1650, area: [[32.66670, 51.68245], [32.66595, 51.68330], [32.66740, 51.68560], [32.66835, 51.68455]]}
+  # The square opened in 2012 (OpenStreetMap's outline).
+  - {name: Imam Ali Square, from: 2012, to: now, area: [[32.66642, 51.68275], [32.66594, 51.68331], [32.66730, 51.68529], [32.66808, 51.68452]]}
+  # The courts of the royal precinct.
+  - {name: The court before Ali Qapu, from: 1600, to: 1905, area: [[32.6585, 51.6737], [32.6582, 51.6762], [32.6562, 51.6765], [32.6566, 51.6740]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # The garden called Naqsh-e Jahan, which gave the square its name, under the Timurids and the first Safavids.
+  - {name: Garden of Naqsh-e Jahan, spread: 260, from: 1450, to: 1600, area: [[32.6605, 51.6760], [32.6600, 51.6800], [32.6545, 51.6805], [32.6548, 51.6765]]}
+  - {name: Garden of Chehel Sotoun, spread: 140, from: 1647, to: now, area: [[32.6590, 51.6703], [32.6588, 51.6744], [32.6562, 51.6748], [32.6560, 51.6706]]}
+  - {name: Garden of the Nightingale, spread: 150, from: 1669, to: now, area: [[32.6552, 51.6693], [32.6550, 51.6735], [32.6512, 51.6737], [32.6511, 51.6694]]}
+  - {name: Gardens of the royal precinct, spread: 220, from: 1600, to: 1905, area: [[32.6612, 51.6700], [32.6610, 51.6735], [32.6592, 51.6735], [32.6592, 51.6700]]}
+  # The gardens along both sides of the Chahar Bagh, each behind a wall with a pavilion on the avenue. They ran wild
+  # after 1722 and were built over in the 20th century.
+  - {name: Gardens of the Chahar Bagh, spread: 190, from: 1597, to: 1935, area: [[32.6620, 51.6684], [32.6618, 51.6668], [32.6463, 51.6660], [32.6463, 51.6676]]}
+  - {name: Gardens of the Chahar Bagh, spread: 190, from: 1597, to: 1935, area: [[32.6510, 51.6690], [32.6463, 51.6684], [32.6463, 51.6705], [32.6510, 51.6710]]}
+  - {name: Gardens of the upper Chahar Bagh, spread: 200, from: 1597, to: 1945, area: [[32.6420, 51.6655], [32.6240, 51.6635], [32.6240, 51.6655], [32.6420, 51.6672]]}
+  - {name: Gardens of the upper Chahar Bagh, spread: 200, from: 1597, to: 1945, area: [[32.6420, 51.6680], [32.6240, 51.6662], [32.6240, 51.6682], [32.6420, 51.6700]]}
+  # Hezar Jarib, the garden of a thousand jarib at the head of the Chahar Bagh, on nine terraces or more. The
+  # University of Isfahan stands on it since 1950.
+  - {name: Hezar Jarib, spread: 220, from: 1597, to: 1946, area: [[32.6235, 51.6575], [32.6230, 51.6720], [32.6120, 51.6705], [32.6125, 51.6565]]}
+  # The gardens and palaces of Saadat Abad on the south bank, laid out under Shah Safi and Shah Abbas II, with the
+  # palaces of Haft Dast, Ayeneh Khaneh and Namakdan. Zell-e Soltan had them pulled down.
+  - {name: Gardens of Saadat Abad, spread: 200, from: 1650, to: 1895, area: [[32.6410, 51.6690], [32.6395, 51.6800], [32.6300, 51.6800], [32.6300, 51.6690]]}
+  # Farahabad, the great garden of Shah Soltan Hoseyn, which the Afghans made their camp and laid waste.
+  - {name: Farahabad, spread: 240, from: 1702, to: 1722, area: [[32.6260, 51.6330], [32.6255, 51.6460], [32.6170, 51.6450], [32.6175, 51.6335]]}
+  # Gardens and orchards of the Safavid quarters, and those of the old city's great houses.
+  - {name: Garden of Abbasabad, spread: 260, from: 1612, to: 1930, area: [[32.6560, 51.6600], [32.6560, 51.6640], [32.6530, 51.6640], [32.6530, 51.6600]]}
+  - {name: Gardens of Julfa, spread: 260, from: 1610, to: 1950, area: [[32.6290, 51.6450], [32.6288, 51.6520], [32.6262, 51.6520], [32.6265, 51.6450]]}
+
+walls:
+  # Jay's round wall of mud brick, which the Arab geographers describe with four gates.
+  - {name: Walls of Jay, from: 300, to: 1100, width: 7, height: 9, surface: earth, towers: 40, tower: [7, 9, 1], around: [32.6322, 51.7146],
+     points: [[32.6363, 51.7146], [32.6359, 51.7164], [32.6351, 51.7180], [32.6338, 51.7190], [32.6322, 51.7194], [32.6306, 51.7190], [32.6293, 51.7180], [32.6285, 51.7164], [32.6281, 51.7146], [32.6285, 51.7128], [32.6293, 51.7112], [32.6306, 51.7102], [32.6322, 51.7098], [32.6338, 51.7102], [32.6351, 51.7112], [32.6359, 51.7128], [32.6363, 51.7146]]}
+  - {name: Walls of Jay, from: 1100, to: 1400, width: 6, height: 3, surface: earth, around: [32.6322, 51.7146],
+     points: [[32.6363, 51.7146], [32.6359, 51.7164], [32.6351, 51.7180], [32.6338, 51.7190], [32.6322, 51.7194], [32.6306, 51.7190], [32.6293, 51.7180], [32.6285, 51.7164], [32.6281, 51.7146], [32.6285, 51.7128], [32.6293, 51.7112], [32.6306, 51.7102], [32.6322, 51.7098], [32.6338, 51.7102], [32.6351, 51.7112], [32.6359, 51.7128], [32.6363, 51.7146]]}
+  # The city wall that Ala al-Dawla built in 1037, on the line of the Buyids' wall, mended many times and still
+  # standing in ruins on the plan of 1924. Reza Shah's new streets cut through it.
+  - {name: Walls of Isfahan, from: 1037, to: 1800, width: 7, height: 9, surface: earth, towers: 120, tower: [7, 9, 1], around: [32.6660, 51.6840],
+     points: [[32.6625, 51.6690], [32.6650, 51.6650], [32.6690, 51.6640], [32.6740, 51.6680], [32.6775, 51.6742], [32.6790, 51.6830], [32.6785, 51.6920], [32.6760, 51.6990], [32.6700, 51.7030], [32.6640, 51.7010], [32.6590, 51.6975], [32.6550, 51.6930], [32.6520, 51.6870], [32.6522, 51.6800], [32.6528, 51.6745], [32.6545, 51.6705], [32.6625, 51.6690]]}
+  - {name: Walls of Isfahan, from: 1800, to: 1935, width: 6, height: 5, surface: earth, towers: 60, tower: [6, 6, 1], around: [32.6660, 51.6840],
+     points: [[32.6625, 51.6690], [32.6650, 51.6650], [32.6690, 51.6640], [32.6740, 51.6680], [32.6775, 51.6742], [32.6790, 51.6830], [32.6785, 51.6920], [32.6760, 51.6990], [32.6700, 51.7030], [32.6640, 51.7010], [32.6590, 51.6975], [32.6550, 51.6930], [32.6520, 51.6870], [32.6522, 51.6800], [32.6528, 51.6745], [32.6545, 51.6705], [32.6625, 51.6690]]}
+  # Tabarak, the citadel of the Buyids in the east of the walled city, a square of thick walls with towers. It stands
+  # on the plan of 1924 and lies under houses today.
+  - {name: Tabarak citadel, from: 960, to: 1935, width: 10, height: 12, surface: earth, towers: 24, tower: [9, 13, 1], around: [32.65725, 51.6887],
+     points: [[32.6587, 51.6870], [32.6587, 51.6904], [32.6558, 51.6904], [32.6558, 51.6870], [32.6587, 51.6870]]}
+  # Walls of the royal precinct, with Ali Qapu as its gate on the square.
+  - {name: Walls of the royal precinct, from: 1600, to: 1905, width: 2.5, height: 6, surface: earth, around: [32.6580, 51.6730],
+     points: [[32.6618, 51.6697], [32.6614, 51.6762], [32.6599, 51.6764]]}
+  - {name: Walls of the royal precinct, from: 1600, to: 1905, width: 2.5, height: 6, surface: earth, around: [32.6580, 51.6730],
+     points: [[32.6567, 51.6767], [32.6553, 51.6767], [32.6550, 51.6740], [32.6552, 51.6697], [32.6618, 51.6697]]}
+
+bridges:
+  - {name: Shahrestan Bridge, from: 1000, to: now, at: [32.62703, 51.71772], bearing: 37, length: 108, width: 5.2, surface: brick, span: 8.3}
+  - {name: Si-o-se-pol, from: 1602, to: now, at: [32.64459, 51.66751], bearing: 7, length: 298, width: 14.75, surface: brick, span: 9}
+  - {name: Marnan Bridge, from: 1600, to: now, at: [32.64139, 51.64341], bearing: 8, length: 155, width: 6, surface: brick, span: 9}
+  - {name: Joubi Bridge, from: 1655, to: now, at: [32.63802, 51.67757], bearing: 60, length: 147, width: 4, surface: brick, span: 7}
+  - {name: Khaju Bridge, from: 1650, to: now, at: [32.63684, 51.68329], bearing: 167, length: 133, width: 12, surface: brick, span: 5.8}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened. These years are estimates.
+bridge_years:
+  پل فلزی: 1956
+  پل فردوسی: 1958
+  پل آذر: 1972
+  پل بزرگمهر: 1975
+  پل وحید: 1978
+  پل غدیر: 2001
+  پل بعثت: 1995
+  پل شهدا: 1995
+  پل قلعه چوم: 1990
+
+aqueducts: []
+
+# Avenues and roads drawn by hand. `trees` is where rows of plane trees stand, in metres left (less than 0) and right
+# of the middle.
+streets:
+  # The Chahar Bagh: an avenue of plane trees with a channel and pools in its middle, from the gate of the palace to
+  # the river and on beyond it to Hezar Jarib.
+  - {name: Chahar Bagh, from: 1597, to: 1935, trees_until: now, width: 48, surface: earth, trees: [-15, 15], points: [[32.6625, 51.6688], [32.6570, 51.6686], [32.6521, 51.6684], [32.6462, 51.6677]]}
+  - {name: Upper Chahar Bagh, from: 1597, to: 1935, trees_until: now, width: 48, surface: earth, trees: [-15, 15], points: [[32.6432, 51.6673], [32.6360, 51.6666], [32.6250, 51.6650], [32.6236, 51.6648]]}
+  # The avenue from the Khaju Bridge to the city.
+  - {name: Khaju Chahar Bagh, from: 1650, to: 1935, trees_until: now, width: 30, surface: earth, trees: [-12, 12], points: [[32.6375, 51.6829], [32.6440, 51.6823], [32.6505, 51.6815]]}
+
+quarters:
+  - {name: Zayandeh Rud, at: [32.6400, 51.6600], kind: water, from: 300, to: now}
+  - {name: Mount Soffeh, at: [32.5900, 51.6450], kind: hill, from: 300, to: now}
+  - {name: Jay, at: [32.6322, 51.7146], kind: quarter, from: 300, to: 1250}
+  - {name: Shahrestan, at: [32.6312, 51.7215], kind: quarter, from: 1250, to: now}
+  - {name: Yahudiyya, at: [32.6705, 51.6900], kind: quarter, from: 400, to: 960}
+  - {name: Jubareh, at: [32.6693, 51.6899], kind: quarter, from: 960, to: now}
+  - {name: Dardasht, at: [32.6740, 51.6790], kind: quarter, from: 960, to: now}
+  - {name: Sonbolestan, at: [32.6689, 51.6733], kind: quarter, from: 1100, to: now}
+  - {name: Darb-e Kushk, at: [32.6616, 51.6652], kind: quarter, from: 1450, to: now}
+  - {name: Bidabad, at: [32.6622, 51.6565], kind: quarter, from: 1600, to: now}
+  - {name: Abbasabad, at: [32.6520, 51.6600], kind: quarter, from: 1611, to: now}
+  - {name: New Julfa, at: [32.6340, 51.6510], kind: quarter, from: 1606, to: now}
+  - {name: Hasanabad, at: [32.6560, 51.6830], kind: quarter, from: 1600, to: now}
+  - {name: Shamsabad, at: [32.6867, 51.6648], kind: quarter, from: 1600, to: now}
+  - {name: Takht-e Foulad, at: [32.6275, 51.6831], kind: quarter, from: 1000, to: now}
+  - {name: Khaju, at: [32.6440, 51.6864], kind: quarter, from: 1650, to: now}
+  - {name: Khvorasgan, at: [32.6600, 51.7550], kind: quarter, from: 900, to: now}
+  - {name: Shahin Shahr, at: [32.7700, 51.5850], kind: quarter, from: 1970, to: now}
+  - {name: Sepahan Shahr, at: [32.5503, 51.6743], kind: quarter, from: 1995, to: now}
+  - {name: Mardavij, at: [32.6050, 51.6850], kind: quarter, from: 1975, to: now}
+  - {name: Chaharbagh-e Bala, at: [32.6320, 51.6660], kind: quarter, from: 1950, to: now}

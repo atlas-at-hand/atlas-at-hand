@@ -31,19 +31,26 @@ export interface Ground {
   green: number;
   /** 1 where the country beyond the river's valley is desert. */
   dry?: number;
+  /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
+  slopes?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
   /** Where marsh lies: below which height in metres, up to which one it thins out, and between which distances from the middle it ends. */
   wetland?: readonly [below: number, until: number, from: number, to: number];
-  /** The colour of shallow river water, as shares of red, green and blue: olive for a muddy river. */
-  shallow?: readonly [number, number, number];
+  /** How much sand lies at the banks of the water, 1 if not given: none along canals with banks of earth and grass. */
+  banks?: number;
+  /** 1 where narrow water takes the dark colour of deep water and mirrors less of the sky, so that canals read as water. */
+  canals?: number;
+  /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
+  waysBelow?: number;
+  /** Around which middle the yards before our time are fewest, and between which distances from it they come (YARDS_AROUND). */
+  yardsAround?: readonly [x: number, y: number, from: number, to: number];
 }
-
-/** Olive, as a muddy river such as the Tiber is. */
-export const SHALLOW = [0.40, 0.44, 0.30] as const;
 
 /** Around Rome's Tiber. */
 export const WETLAND = [13, 19, 2500, 4000] as const;
+/** The yards before our time are fewest in the city's middle and come between 900 m and 2.4 km from it. */
+export const YARDS_AROUND = [0, 0, 900, 2400] as const;
 
 const TILED = [[0.62, 0.46, 0.36], [0.64, 0.53, 0.43]] as const;
 
@@ -359,6 +366,111 @@ export const GROUNDS: Record<CityId, Ground> = {
     roofs: [[0.40, 0.41, 0.43], [0.62, 0.61, 0.60]],
     wetland: [3, 4.5, 11_000, 13_000],
   },
+  kyoto: {
+    ages: (year) => {
+      const modern = smooth(1950, 2000, year);
+      return {
+        // Rice fields filled the basin from before the city, and woods covered the hills.
+        tilled: smooth(400, 800, year),
+        wild: 1 - smooth(500, 900, year) * 0.7,
+        modern,
+        marsh: 0,
+        stone: 0,
+        asphalt: smooth(1912, 1965, year),
+        quays: smooth(1890, 1940, year) * 0.6,
+        fresh: smooth(1950, 1990, year),
+        // The western capital went back to fields, and the Ōnin war left Kamigyō waste for years.
+        thin: between([[900, 0], [1000, 0.3], [1200, 0.2], [1466, 0.1], [1470, 0.5], [1500, 0.3], [1590, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Boards and bark, then grey tiles.
+    roofs: [[0.44, 0.4, 0.36], [0.4, 0.41, 0.42]],
+  },
+  isfahan: {
+    ages: (year) => {
+      const modern = smooth(1930, 1990, year);
+      return {
+        // Canals from the river, the madis, and qanats watered the plain. Fields were left after the Mongols and after 1722.
+        tilled: between([[300, 0.6], [1000, 0.8], [1240, 0.8], [1260, 0.6], [1350, 0.7], [1600, 0.9], [1722, 0.85], [1740, 0.65], [1900, 0.7], [1960, 0.8]], year),
+        wild: 0.1,
+        modern,
+        marsh: 0,
+        stone: 0,
+        asphalt: smooth(1925, 1965, year),
+        quays: smooth(1950, 2000, year),
+        fresh: smooth(1930, 1990, year),
+        // Empty quarters of mud brick after the Mongols, Timur and the Afghan siege.
+        thin: between([[1235, 0], [1245, 0.4], [1300, 0.15], [1387, 0.1], [1390, 0.3], [1450, 0.05], [1720, 0], [1725, 0.45], [1800, 0.35], [1900, 0.15], [1950, 0]], year),
+        // Gardens with fruit trees and a pool in the courts and behind the houses, until the town was built up after 1960.
+        yards: between([[300, 1], [1900, 1], [1960, 0.4], [1990, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 0.6,
+    dry: 1,
+    waysBelow: 7_000,
+    // Bare around the Naqsh-e Jahan, with gardens in the courts from the bazaar on.
+    yardsAround: [160, 280, 450, 1200],
+    roofs: [[0.70, 0.60, 0.47], [0.64, 0.59, 0.52]],
+  },
+  cusco: {
+    // Maize and potatoes on the valley floor and on terraces and fields up the slopes, puna grass above, few trees until
+    // eucalyptus was planted on the hills from the late 19th century (the trees in the tiles).
+    ages: (year) => {
+      const modern = smooth(1940, 1990, year);
+      return {
+        tilled: between([[-1000, 0.5], [900, 0.6], [1440, 0.85], [1540, 0.6], [1700, 0.7], [1900, 0.75]], year),
+        wild: 0.15,
+        modern,
+        marsh: 0,
+        // The Inca paved the streets and courts of their city with stone, and the Spanish city's streets were cobbled.
+        // The old city keeps its stones.
+        stone: between([[1400, 0.1], [1460, 0.9], [1536, 0.85], [1560, 0.45], [1700, 0.6], [1900, 0.7]], year),
+        asphalt: smooth(1950, 1990, year),
+        // The Inca set the streams in channels of stone, without banks of sand.
+        quays: between([[1440, 0], [1470, 0.7]], year),
+        fresh: smooth(1950, 1990, year),
+        // Before the Inca, farms with fields between them. Gardens and fields lay between the compounds of the Inca city.
+        // The siege of 1536 burned the city, and it emptied as its people died of disease.
+        thin: between([[-1000, 0.7], [1420, 0.6], [1450, 0.3], [1530, 0.3], [1537, 0.45], [1570, 0.25], [1620, 0.05]], year),
+        // Gardens of maize and potatoes inside the compounds and around the houses of the outer quarters.
+        yards: between([[1300, 0.4], [1440, 0.55], [1534, 0.5], [1600, 0.3], [1900, 0.25], [1970, 0]], year),
+      };
+    },
+    paved: [0, 0, 700, 1300],
+    green: 0.15,
+    slopes: 1,
+    // Thatch, then red tiles.
+    roofs: [[0.56, 0.48, 0.37], [0.53, 0.45, 0.39]],
+  },
+  damascus: {
+    ages: (year) => {
+      const modern = smooth(1925, 1990, year);
+      return {
+        // The Barada's canals water the Ghouta, fields among orchards, more of it tilled as the canals grew.
+        tilled: between([[-1000, 0.35], [0, 0.45], [700, 0.5], [1401, 0.4], [1500, 0.5]], year),
+        // Orchards, drawn as wood: the Ghouta was famous for them.
+        wild: 0.75,
+        modern,
+        marsh: 0,
+        // Paved streets under Rome, earth again after, and stone in the old city from the 1880s.
+        stone: between([[-60, 0], [100, 0.5], [700, 0.3], [1300, 0.2], [1880, 0.5]], year),
+        asphalt: smooth(1925, 1965, year),
+        quays: smooth(1950, 1980, year),
+        fresh: smooth(1930, 1990, year),
+        thin: between([[700, 0], [760, 0.35], [900, 0.2], [1150, 0], [1395, 0], [1405, 0.4], [1500, 0.1], [1600, 0]], year),
+        yards: 0.5,
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 0.9,
+    dry: 1,
+    banks: 0,
+    canals: 1,
+    roofs: [[0.66, 0.58, 0.47], [0.62, 0.6, 0.55]],
+  },
   berlin: {
     ages: (year) => {
       const modern = smooth(1890, 1970, year);
@@ -379,9 +491,9 @@ export const GROUNDS: Record<CityId, Ground> = {
     },
     paved: [0, 0, -2, -1],
     green: 1,
+    // The Landwehrkanal and the other canals are narrow: dark like deep water, so that they do not read as grass.
+    canals: 1,
     roofs: [[0.58, 0.42, 0.34], [0.55, 0.48, 0.44]],
     wetland: [31.6, 32.6, 11_000, 13_000],
-    // The Spree and the canals are narrow and dark: olive would read as grass between their trees.
-    shallow: [0.29, 0.36, 0.35],
   },
 };

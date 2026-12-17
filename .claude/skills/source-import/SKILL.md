@@ -151,12 +151,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026 and openstreetmap-kanto-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026, openstreetmap-kanto-2026 and openstreetmap-iran-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
 - The sea lies to the right of a coastline's direction. Many `start_date` values are centuries such as "C16" (`atlas.derivations.city.today.started`).
 - India's northern zone tags drains and canals as `water=river` too, such as the Najafgarh drain. `derivations/delhi/river.py` keeps only what touches points in the Yamuna.
+- Around Isfahan it has about 13,000 building outlines, a small part of what stands, but nearly every street and lane. Overture Maps adds nothing there, and Microsoft's outlines leave Iran out, so `derivations/isfahan/modern.py` lays out houses between the streets. The Zayandeh Rud is `water=river` with `intermittent=yes` in some stretches and only a middle line in others (`derivations/isfahan/river.py`).
 
 ### istat-census-2011-lazio and tinitaly-1.1
 
@@ -237,6 +238,21 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - One GeoTIFF for all of Austria inside a zip. GDAL reads a window of it without unpacking, but the path needs braces: `/vsizip/{path}/dhm_at_lamb_10m_2018.tif`. Heights are metres above the Adriatic, as measured at Trieste; Wiener Null lies about 157 metres above it.
 
+### openstreetmap-kansai-2026
+
+- The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
+- Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
+
+### plateau-kyoto-2023
+
+- One Parquet file of the city of Kyoto from Flateau, which converted PLATEAU's CityGML. 508,000 outlines with `measured_height`, the height of the highest point from the air, and `class`, the structure: written as a code (3001 ordinary, 3002 solid, 3003 and 3004 roofs without walls) in some wards and as words (普通建物, 堅ろう建物, 普通無壁舎, 堅ろう無壁舎) in others. Nothing has a year, a use or floors.
+- The outlines are longitude first, whatever the CRS says of its axes. Only the city of Kyoto is in it: Uji, Mukō, Ōtsu and the towns to the south come from OpenStreetMap.
+- PLATEAU's terms are the Public Data License 1.0, compatible with CC BY 4.0: say the data were edited and credit the ministry and the City of Kyoto. The finer ground model of the Geospatial Information Authority (5 m) was left out, as copying and publishing what is made from it may need leave under the Survey Act.
+
+### openstreetmap-syria-2026
+
+- Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -265,8 +281,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Outlines found by programs join houses that share a wall, so cut the large ones into lots. They carry no use, and almost never a height or a number of floors.
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
 - In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it, in Xi'an's 146,239 of 279,502. Credit the authors by name.
+- In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
+- Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -278,6 +296,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
 
+### openstreetmap-peru-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
 ### openstreetmap-brandenburg-2026
 
 - Geofabrik's extract of Brandenburg, which holds Berlin too, as it was on 1 January 2026. The extract of Berlin alone would leave the corners of the city's square empty, as they lie in Brandenburg. Reading the 26 km around Werderscher Markt takes a few minutes the first time.

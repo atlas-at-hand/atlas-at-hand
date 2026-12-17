@@ -64,7 +64,8 @@ METHOD = (
     "from satellites. In the historic middle the state's maps of 1650 to 1940 give the built "
     "blocks, along whose edges rows of houses stand from the map that first shows them, and its map of 1945 gives the buildings of the war years "
     "with their damage. The town wall and the fortress are traced from the same maps. Elsewhere the tenements of 1860 to 1918 stand in rows around "
-    "courts in the blocks that the state counts as such, where no house of their time stands today. Villages are rows of farms along their old "
+    "courts in the blocks that the state counts as such, where no house of their time stands today. Inside the Ringbahn they also fill the "
+    "blocks of the estates, schools and offices after the war, which took their place. Villages are rows of farms along their old "
     "streets. The water of the middle is the maps', with today's river from 1850, and elsewhere today's without the canals before they were dug. "
     "The Wall and its strip are the state's map of 1989. The ground is the state's model, with the embankments of railways and motorways "
     "filled in from the ground beside them."
@@ -159,11 +160,19 @@ def _polygon(features: list[Feature], names: set[str], level: str) -> shapely.Ge
                               if f.tags.get("boundary") == "administrative" and f.tags.get("admin_level") == level and f.tags.get("name") in names and f.shape.geom_type.endswith("Polygon")])
 
 
+# The stations of the southern Ringbahn, from Westkreuz round to Ostkreuz (latitude, longitude). OpenStreetMap names
+# only the northern half of the ring's tracks; each of these lies within 50 m of its S-Bahn tracks.
+SOUTH_RING = ((52.5013, 13.2835), (52.4963, 13.2903), (52.4886, 13.2999), (52.4797, 13.3119), (52.4777, 13.3286),
+              (52.4782, 13.3427), (52.4795, 13.3524), (52.4753, 13.3655), (52.4703, 13.3857), (52.4672, 13.4317),
+              (52.4693, 13.4425), (52.4728, 13.4553), (52.4935, 13.4612), (52.5030, 13.4690))
+
+
 def _ring(features: list[Feature]) -> shapely.Geometry:
     """The ground inside the Ringbahn, which the tenements filled before 1918. The ring is nearly convex, and its gaps
     in OpenStreetMap do not matter to the hull around it."""
     lines = [place.plane(f.shape) for f in features if f.tags.get("railway") == "rail" and f.tags.get("name") == "Berliner Ringbahn" and f.shape.geom_type == "LineString"]
-    return shapely.convex_hull(shapely.union_all(lines)).buffer(100)
+    south = [place.plane(shapely.Point(lon, lat)) for lat, lon in SOUTH_RING]
+    return shapely.convex_hull(shapely.union_all([*lines, *south])).buffer(100)
 
 
 def _walls(geography: dict, maps: Maps, data_dir: Path) -> None:

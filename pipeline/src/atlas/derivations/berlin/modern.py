@@ -33,6 +33,9 @@ DECADES = (("x_bis_1900", 1860, 1900), ("x1901_1910", 1901, 1910), ("x1911_1920"
 TENEMENTS, REBUILT, MIXED_OLD = {1, 2, 3}, {7, 8}, {6, 29, 38}
 LARGE_COURTS, ROWS_1920S, ESTATES, ROWS_1950S, NEW_FLATS = {10}, {72}, {9}, {11}, {73}
 TERRACES, DETACHED, VILLAS, VILLAGE = {22}, {23, 25, 59}, {24}, {21}
+# Schools built after 1945, offices of the state, culture and day care: inside the Ringbahn they mostly stand where
+# tenements stood.
+PUBLIC_LATER = {13, 43, 45, 47}
 # Roofs of the 3D model that are pitched.
 PITCHED = {"Satteldach", "Walmdach", "Mansarddach", "Krüppelwalmdach", "Zeltdach", "Kegeldach", "Pultdach", "Mischform"}
 UNKNOWN = 1965

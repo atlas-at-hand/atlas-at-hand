@@ -1,0 +1,197 @@
+# The landmarks of Isfahan, with the recipe each one is drawn from (web/src/city/landmarks.ts and isfahan.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap. Mecca lies to the southwest, so a mosque's front looks northeast (turn 46) and its dome stands at the
+# back. New here: the court with two or four great arches (iwan), the palace hall behind a porch of wooden columns
+# (talar), the minaret that stands alone (menar), the covered bazaar, and the tower for pigeons (dovecote).
+
+# Jay and the Sasanians
+- {id: atashgah, name: Fire Temple of Isfahan, at: [32.64862, 51.57071], turn: 0, rank: 2, evidence: excavated, shape: {kind: tower, side: 10, height: 8},
+   phases: [[300, 642, whole], [642, now, ruin, {kind: tower, side: 10, height: 4}]],
+   built: "Sasanian, about the 3rd to 7th centuries", text: "The ruins of a Sasanian fire temple of mud brick on a rocky hill west of the city. A round building stands on its top, and about 20 rooms climb its southern slope.", wiki: "Fire_Temple_of_Isfahan"}
+- {id: marbin, name: Rooms on the hill of the fire temple, osm: w505118281, turn: 0, rank: 4, evidence: excavated, shape: {kind: iwan, width: 100, depth: 40, height: 6, colour: mud},
+   phases: [[300, 642, whole], [642, now, ruin]],
+   built: "Sasanian", text: "Rooms of mud brick on the southern slope of the hill below the fire temple. The fort of Marbin of the early Islamic centuries was here.", wiki: "Fire_Temple_of_Isfahan"}
+- {id: tappeh-ashraf, name: Tappeh Ashraf, osm: w966286551, turn: 37, rank: 3, evidence: excavated, shape: {kind: tai, width: 210, depth: 120, height: 17},
+   phases: [[300, now, ruin]],
+   built: "Sasanian, perhaps older", text: "A mound by the river at Shahrestan, thought to be the citadel of Jay, the Sasanian town that Isfahan grew from. Excavations found walls of mud brick.", wiki: "Isfahan"}
+
+# The Friday Mosque and the old city
+- {id: jameh, name: Jameh Mosque of Isfahan, at: [32.66975, 51.68515], turn: 40, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 140, depth: 170, height: 10, court: [65, 60], iwans: 4, iwan: 22, colour: brick, vaults: 7,
+           dome: {diameter: 15, top: 27, glaze: brick}, domes: [{at: [0, 82], diameter: 10, top: 20, glaze: brick}],
+           minarets: [{at: [-11, -24], height: 38, glaze: turquoise}, {at: [11, -24], height: 38, glaze: turquoise}], portal: [12, 16]},
+   phases: [[771, 841, whole, {kind: iwan, width: 52, depth: 90, height: 7, court: [30, 50], iwans: 0, colour: mud, vaults: 6}],
+            [841, 985, whole, {kind: iwan, width: 88, depth: 128, height: 8, court: [52, 68], iwans: 0, colour: mud, vaults: 6}],
+            [985, 1087, whole, {kind: iwan, width: 130, depth: 160, height: 8, court: [62, 70], iwans: 0, colour: brick, vaults: 7,
+                                minarets: [{at: [-12, 82], height: 30, glaze: brick}, {at: [12, 82], height: 30, glaze: brick}]}],
+            [1087, 1122, whole, {kind: iwan, width: 130, depth: 160, height: 8, court: [62, 70], iwans: 0, colour: brick, vaults: 7,
+                                 dome: {diameter: 15, top: 27, glaze: brick}, domes: [{at: [0, 82], diameter: 10, top: 20, glaze: brick}]}],
+            [1122, 1600, whole, {kind: iwan, width: 140, depth: 170, height: 10, court: [65, 60], iwans: 4, iwan: 20, colour: brick, vaults: 7,
+                                 dome: {diameter: 15, top: 27, glaze: brick}, domes: [{at: [0, 82], diameter: 10, top: 20, glaze: brick}]}],
+            [1600, now, whole]],
+   built: "from 771 to the 17th century", text: "The Friday Mosque of the city, rebuilt and enlarged for a thousand years. Nizam al-Mulk, vizier of the Seljuks, built its great brick dome in 1086 and 1087, and his rival Taj al-Mulk the smaller one at the north end in 1088 and 1089. After a fire in 1121 the court got its four great arches, the first of this plan in a mosque. Hundreds of small brick vaults cover the halls around it.", wiki: "Jameh_Mosque_of_Isfahan"}
+- {id: sareban, name: Sareban Minaret, at: [32.66861, 51.69306], turn: 0, rank: 3, evidence: standing, shape: {kind: menar, diameter: 6.5, height: 54, glaze: turquoise}, phases: [[1130, now, whole]],
+   built: "12th century, under the Seljuks", text: "The tallest of the brick minarets of the Seljuks in the city, of bare brick laid in patterns, with bands of turquoise tiles near its top.", wiki: "Sarban_minaret"}
+- {id: chehel-dokhtaran, name: Chehel Dokhtaran Minaret, at: [32.66500, 51.70222], turn: 0, rank: 4, evidence: standing, shape: {kind: menar, diameter: 5.5, height: 40}, phases: [[1112, now, whole]],
+   built: "1112, after its inscription", text: "A minaret of patterned brick of the Seljuks. Its name means the forty girls. It stood higher once.", wiki: "Chehel_Dokhtaran_minaret"}
+- {id: ali-minaret, name: Ali Minaret, at: [32.66600, 51.68365], turn: 0, rank: 3, evidence: standing, shape: {kind: menar, diameter: 6.5, height: 52, glaze: turquoise}, phases: [[1080, now, whole]],
+   built: "11th century, under the Seljuks", text: "The oldest minaret of the city, 52 metres high and the second tallest, beside the Ali Mosque.", wiki: "Ali_minaret"}
+- {id: ali-mosque, name: Ali Mosque, at: [32.66555, 51.68345], turn: 40, rank: 4, evidence: standing,
+   shape: {kind: iwan, width: 50, depth: 60, height: 9, court: [28, 28], iwans: 2, colour: brick, dome: {diameter: 12, top: 26, glaze: turquoise}},
+   phases: [[1130, 1520, whole, {kind: iwan, width: 50, depth: 60, height: 8, court: [28, 28], iwans: 0, colour: brick}], [1522, now, whole]],
+   built: "Seljuk, rebuilt in the early 16th century", text: "A mosque on the site of a Seljuk one, rebuilt under the first Safavids with a large tiled dome. Its year here is an estimate.", wiki: "Ali_minaret"}
+- {id: harun-velayat, name: Harun-e Velayat, osm: w521737544, turn: 36, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 40, depth: 60, height: 9, court: [24, 28], iwans: 2, colour: tiled, portal: [12, 18], dome: {diameter: 12, top: 23, glaze: turquoise}}, phases: [[1513, now, whole]],
+   built: "1513, under Shah Ismail I", text: "A shrine of a holy man, venerated by Muslims and by some Armenian Christians, with a tiled portal on its court and a turquoise dome.", wiki: "Imamzadeh_Haroun-e-Velayat"}
+- {id: imamzadeh-jafar, name: Imamzadeh Jafar, osm: w521734371, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 10, height: 10, plan: octagon, colour: buff, dome: {diameter: 8, top: 16, surface: blue}},
+   phases: [[1325, now, whole]],
+   built: "1325, under the Ilkhanids", text: "A tomb tower of eight sides of the Mongol period. Its first roof was a pyramid, replaced by a dome.", wiki: "Imamzadeh_Ja'far,_Isfahan"}
+- {id: imamzadeh-ismail, name: Imamzadeh Ismail and Shaya Mosque, osm: w541831033, turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 30, depth: 38, height: 9, colour: tiled, portal: [10, 14], dome: {diameter: 11, top: 22, glaze: turquoise}},
+   phases: [[1100, 1630, whole, {kind: iwan, width: 24, depth: 30, height: 7, colour: brick}], [1634, now, whole]],
+   built: "Seljuk, rebuilt in the 1630s", text: "A shrine of a son of the Imam Hasan and a mosque that tradition says holds the grave of the prophet Isaiah.", wiki: "Isfahan"}
+- {id: darb-e-imam, name: Darb-e Imam, at: [32.66885, 51.67719], turn: 46, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 40, depth: 50, height: 9, court: [22, 24], iwans: 2, colour: tiled, portal: [10, 15], dome: {diameter: 10, top: 22, glaze: turquoise}},
+   phases: [[1453, now, whole]],
+   built: "1453, under the Qara Qoyunlu, with later additions", text: "A shrine with two tombs of holy men and some of the finest tile mosaics of the 15th century, around a small court.", wiki: "Darb-e_Imam"}
+- {id: bazaar-old, name: Grand Bazaar of Isfahan, at: [32.66400, 51.68040], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bazaar, width: 8, height: 7, path: [[32.66050, 51.67705], [32.66140, 51.67790], [32.66251, 51.67881], [32.66400, 51.68040], [32.66560, 51.68170], [32.66640, 51.68262]]},
+   phases: [[1090, 1620, whole, {kind: bazaar, width: 7, height: 6, path: [[32.66330, 51.67965], [32.66400, 51.68040], [32.66560, 51.68170], [32.66640, 51.68262]]}], [1620, now, whole]],
+   built: "11th century, lengthened to the new square about 1620", text: "A street under brick vaults and small domes about two kilometres long, from the old square of the Seljuks to the new one of Shah Abbas, with caravanserais, baths and mosques along it.", wiki: "Grand_Bazaar,_Isfahan"}
+- {id: hakim, name: Hakim Mosque, osm: w435328909, turn: 36, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 74, depth: 96, height: 10, court: [44, 50], iwans: 4, iwan: 18, colour: tiled, portal: [12, 16], dome: {diameter: 12, top: 24, glaze: turquoise}},
+   phases: [[975, 1240, whole, {kind: iwan, width: 40, depth: 50, height: 8, court: [24, 26], iwans: 0, colour: brick, portal: [9, 12]}], [1240, 1656, ruin, {kind: iwan, width: 40, depth: 50, height: 8}], [1662, now, whole]],
+   built: "1656 to 1662, on the Buyid Jorjir mosque", text: "A mosque built by the physician of Shah Abbas II with money he made at the court of India. Under it lay the Jorjir mosque of the Buyids, whose carved brick portal came to light in 1957.", wiki: "Hakim_Mosque,_Isfahan"}
+- {id: jarchi, name: Jarchi Mosque, at: [32.66083, 51.67556], turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 22, depth: 26, height: 8, colour: tiled, dome: {diameter: 11, top: 21, glaze: turquoise}}, phases: [[1610, now, whole]],
+   built: "1610", text: "A small mosque by the bazaar, a single hall under a tiled dome, built by a crier of the shah's court.", wiki: "Jarchi_Mosque"}
+- {id: ilchi, name: Ilchi Mosque, at: [32.66222, 51.69361], turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 30, depth: 36, height: 8, court: [14, 14], iwans: 2, colour: tiled, dome: {diameter: 11, top: 21, glaze: turquoise}}, phases: [[1686, now, whole]],
+   built: "1686", text: "A mosque of the late Safavid years in the east of the old city.", wiki: "Ilchi_Mosque"}
+- {id: seyed, name: Seyed Mosque, osm: w452747344, turn: 27, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 110, depth: 120, height: 11, court: [62, 66], iwans: 4, iwan: 20, colour: tiled, portal: [14, 20], dome: {diameter: 16, top: 34, glaze: turquoise},
+           minarets: [{at: [-12, -26], height: 36, glaze: turquoise}, {at: [12, -26], height: 36, glaze: turquoise}]},
+   phases: [[1830, now, whole]],
+   built: "about 1825 to 1830", text: "The largest mosque of the Qajar years in Isfahan, built by the cleric Mohammad Bagher Shafti, who is buried there.", wiki: "Seyyed_Mosque_(Isfahan)"}
+- {id: ali-qoli-agha, name: Ali Qoli Agha Mosque, osm: w915042949, turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 40, depth: 38, height: 8, court: [16, 14], iwans: 2, colour: tiled, dome: {diameter: 10, top: 20, glaze: turquoise}},
+   phases: [[1711, now, whole]],
+   built: "1710 to 1711", text: "A mosque with a bath and a bazaar beside it, built by a courtier of Shah Soltan Hoseyn in the quarter of Bidabad.", wiki: "Ali_Gholi_Agha_Mosque"}
+- {id: ali-qoli-agha-bath, name: Ali Qoli Agha Bath, at: [32.66820, 51.66740], turn: 0, rank: 4, evidence: standing, shape: {kind: iwan, width: 30, depth: 40, height: 5, colour: brick, vaults: 6, dome: {diameter: 9, top: 11, glaze: brick}},
+   phases: [[1713, now, whole]],
+   built: "1713", text: "A public bath of two halls under domes, a museum today.", wiki: "Ali_Gholi_Agha_hammam"}
+
+# The new square of Shah Abbas
+- {id: shah-mosque, name: Shah Mosque, at: [32.65448, 51.67790], turn: 40, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 100, depth: 126, height: 13, court: [60, 66], iwans: 4, iwan: 33, colour: tiled,
+           dome: {diameter: 25, top: 52, glaze: blue}, minarets: [{at: [-16, -28], height: 48, glaze: blue}, {at: [16, -28], height: 48, glaze: blue}],
+           domes: [{at: [-38, -44], diameter: 12, top: 24, glaze: blue}, {at: [38, -44], diameter: 12, top: 24, glaze: blue}]},
+   phases: [[1612, 1630, whole, {kind: iwan, width: 100, depth: 126, height: 13, court: [60, 66], iwans: 4, iwan: 33, colour: tiled}], [1630, now, whole]],
+   built: "1611 to about 1630", text: "The great mosque of Shah Abbas on the south side of the square, covered inside and out in tiles of blue and yellow. Its portal faces the square, and the mosque turns behind it towards Mecca. The dome, of two shells, rises 52 metres.", wiki: "Shah_Mosque_(Isfahan)"}
+- {id: shah-mosque-portal, name: Portal of the Shah Mosque, at: [32.65560, 51.67760], turn: 349, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 32, depth: 14, height: 14, colour: tiled, portal: [22, 27.5], minarets: [{at: [-12, 9], height: 33.5, glaze: blue}, {at: [12, 9], height: 33.5, glaze: blue}]},
+   phases: [[1616, now, whole]],
+   built: "1616", text: "The portal of the mosque on the square, 27.5 metres high, with a half dome of stalactites and two minarets of 33.5 metres.", wiki: "Shah_Mosque_(Isfahan)"}
+- {id: lotfollah, name: Sheikh Lotfollah Mosque, at: [32.65735, 51.67885], turn: 46, rank: 1, evidence: standing,
+   shape: {kind: iwan, width: 26, depth: 26, height: 14, colour: tiled, dome: {diameter: 13, top: 32, glaze: cream}},
+   phases: [[1618, now, whole]],
+   built: "1603 to 1619", text: "A mosque of a single square room under a dome, for the shah's household, without a court or minarets. Its dome of cream tiles turns pink in the evening sun. A dark corridor leads from the portal on the square around to the room, which faces Mecca.", wiki: "Sheikh_Lotfollah_Mosque"}
+- {id: lotfollah-portal, name: Portal of Sheikh Lotfollah Mosque, at: [32.65757, 51.67855], turn: 259, rank: 4, evidence: standing, shape: {kind: iwan, width: 18, depth: 8, height: 10, colour: tiled, portal: [11, 16]},
+   phases: [[1618, now, whole]],
+   built: "1603 to 1619", text: "The portal of the mosque on the east side of the square.", wiki: "Sheikh_Lotfollah_Mosque"}
+- {id: ali-qapu, name: Ali Qapu, osm: w807478006, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: talar, width: 28, depth: 36, height: 38, porch: [15, 6], base: 13, colour: brick},
+   phases: [[1598, 1640, whole, {kind: talar, width: 20, depth: 19, height: 13, colour: brick}], [1640, 1660, whole, {kind: talar, width: 28, depth: 30, height: 26, colour: brick}], [1660, now, whole]],
+   built: "from about 1597, raised in six stages over about 70 years", text: "The gate of the royal precinct on the square, a tower of six floors. From the porch of 18 wooden columns on its top the shah watched polo and parades on the square below. Its highest room has walls cut out in the shapes of jars and lutes to carry sound.", wiki: "Ali_Qapu"}
+- {id: qeysarie, name: Qeysarie Gate, at: [32.66030, 51.67690], turn: 169, rank: 2, evidence: standing, shape: {kind: iwan, width: 34, depth: 22, height: 14, colour: tiled, portal: [16, 22], vaults: 6},
+   phases: [[1620, now, whole]],
+   built: "about 1620", text: "The gate of the royal bazaar on the north side of the square, with paintings of Shah Abbas's battles and a balcony for drums and trumpets that played at sunset.", wiki: "Qeysarie_Gate"}
+- {id: tohid-khaneh, name: Tohid Khaneh, osm: w312636931, turn: 79, rank: 4, evidence: standing, shape: {kind: iwan, width: 24, depth: 24, height: 8, colour: tiled, dome: {diameter: 9, top: 16, glaze: turquoise}},
+   phases: [[1650, now, whole]],
+   built: "17th century", text: "A domed hall behind Ali Qapu that belonged to the royal precinct, later a house of Sufis.", wiki: "Naqsh-e_Jahan_Square"}
+
+# The palaces and the Chahar Bagh
+- {id: chehel-sotoun, name: Chehel Sotoun, osm: w244274794, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: talar, width: 38, depth: 42, height: 14, porch: [17, 6], colour: plaster},
+   phases: [[1647, now, whole]],
+   built: "1647", text: "A pavilion of Shah Abbas II for feasts and audiences. Its porch of 20 slender wooden columns is mirrored in the long pool before it, which gave the forty columns of its name. Paintings of battles and banquets cover the hall.", wiki: "Chehel_Sotoun"}
+- {id: chehel-sotoun-pool, name: Pool of Chehel Sotoun, at: [32.65765, 51.67265], turn: 79, rank: 4, evidence: standing, shape: {kind: basin, width: 16, depth: 110, height: 0.6},
+   phases: [[1647, now, whole]],
+   built: "1647", text: "The long pool before the palace.", wiki: "Chehel_Sotoun"}
+- {id: hasht-behesht, name: Hasht Behesht, osm: w244274792, turn: 7, rank: 2, evidence: standing, shape: {kind: talar, width: 30, depth: 30, height: 14, plan: octagon, lantern: 7, colour: plaster},
+   phases: [[1669, now, whole]],
+   built: "1669, under Shah Soleyman", text: "A palace of two storeys and eight sides in the Garden of the Nightingale, open on all sides around a hall under a dome with a lantern. Its name means eight paradises.", wiki: "Hasht_Behesht"}
+- {id: talar-ashraf, name: Talar Ashraf, at: [32.65950, 51.67390], turn: 79, rank: 4, evidence: standing, shape: {kind: talar, width: 26, depth: 22, height: 12, colour: brick},
+   phases: [[1690, now, whole]],
+   built: "begun under Shah Abbas II, finished under Shah Soleyman", text: "A hall of the royal precinct with painted and gilded vaults, one of the few rooms left of the palace.", wiki: "Chehel_Sotoun"}
+- {id: chahar-bagh-madrasa, name: Chahar Bagh School, at: [32.65180, 51.66920], turn: 46, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 90, depth: 110, height: 10, court: [60, 66], iwans: 4, iwan: 22, colour: tiled, portal: [14, 22], dome: {diameter: 16, top: 38, glaze: turquoise},
+           minarets: [{at: [-12, -30], height: 36, glaze: turquoise}, {at: [12, -30], height: 36, glaze: turquoise}]},
+   phases: [[1714, now, whole]],
+   built: "1704 to 1714, under Shah Soltan Hoseyn", text: "The last great building of the Safavids, a school of theology on the Chahar Bagh with rooms for students around a court of trees and a channel of water.", wiki: "Chaharbagh_School"}
+- {id: abbasi-caravanserai, name: Caravanserai of the Shah's Mother, at: [32.65090, 51.67070], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: iwan, width: 110, depth: 90, height: 8, court: [80, 62], iwans: 4, iwan: 12, colour: brick},
+   phases: [[1714, now, whole]],
+   built: "1704 to 1714", text: "A caravanserai built with the school beside it, whose rent paid for the school. It is the Abbasi Hotel today.", wiki: "Chaharbagh_School"}
+- {id: jahan-nama, name: Jahan Nama Gate, osm: w757798337, turn: 277, rank: 4, evidence: standing, shape: {kind: talar, width: 42, depth: 14, height: 10, colour: brick},
+   phases: [[1600, 1880, whole, {kind: talar, width: 42, depth: 20, height: 16, colour: brick}], [1880, now, ruin, {kind: iwan, width: 42, depth: 14, height: 7, colour: brick}]],
+   built: "about 1600", text: "What is left of the pavilion over the gate from the royal precinct to the head of the Chahar Bagh.", wiki: "Chaharbagh,_Isfahan"}
+- {id: haft-dast, name: Haft Dast Palace, at: [32.63640, 51.67480], turn: 350, rank: 3, evidence: inferred, shape: {kind: talar, width: 50, depth: 40, height: 12, porch: [14, 6], colour: plaster},
+   phases: [[1650, 1895, whole]],
+   built: "under Shah Abbas II", text: "A palace of the gardens of Saadat Abad on the south bank, where three Qajar shahs were crowned. Zell-e Soltan had it pulled down. Its plan here is an estimate.", wiki: "Chaharbagh,_Isfahan"}
+- {id: ayeneh-khaneh, name: Ayeneh Khaneh, at: [32.63880, 51.67430], turn: 350, rank: 3, evidence: inferred, shape: {kind: talar, width: 30, depth: 34, height: 13, porch: [14, 4], colour: plaster},
+   phases: [[1650, 1895, whole]],
+   built: "under Shah Abbas II", text: "The hall of mirrors, a pavilion with a porch of wooden columns on the river, drawn by Pascal Coste in 1840 and pulled down under Zell-e Soltan. Its plan here is an estimate.", wiki: "Chaharbagh,_Isfahan"}
+- {id: farahabad, name: Palace of Farahabad, at: [32.62130, 51.63950], turn: 0, rank: 4, evidence: inferred, shape: {kind: talar, width: 40, depth: 40, height: 12, porch: [12, 6], colour: plaster},
+   phases: [[1702, 1722, whole], [1722, 1800, ruin, {kind: iwan, width: 40, depth: 40, height: 6, colour: brick}]],
+   built: "about 1700, under Shah Soltan Hoseyn", text: "The palace of the last Safavid shah's great garden, where the Afghans camped during the siege of 1722 and which they left in ruins. Its place and plan are estimates.", wiki: "Siege_of_Isfahan"}
+
+# New Julfa
+- {id: vank, name: Vank Cathedral, osm: r15540549, turn: 270, rank: 2, evidence: standing, shape: {kind: iwan, width: 22, depth: 40, height: 13, colour: brick, dome: {diameter: 13, top: 28, glaze: brick}},
+   phases: [[1606, 1655, whole, {kind: iwan, width: 18, depth: 30, height: 9, colour: brick}], [1664, now, whole]],
+   built: "begun 1606, rebuilt 1655 to 1664", text: "The cathedral of the Armenians of New Julfa, of plain brick outside, under a dome in the Persian manner, and painted all over inside with scenes of the Bible.", wiki: "Vank_Cathedral"}
+- {id: vank-belfry, name: Belfry of Vank Cathedral, osm: w385007887, turn: 270, rank: 4, evidence: standing, shape: {kind: tower, side: 6, height: 18}, phases: [[1702, now, whole]],
+   built: "1702", text: "The bell tower before the cathedral.", wiki: "Vank_Cathedral"}
+- {id: bethlehem, name: Bethlehem Church, osm: w165554482, turn: 270, rank: 3, evidence: standing, shape: {kind: iwan, width: 24, depth: 40, height: 13, colour: brick, dome: {diameter: 13, top: 29, glaze: brick}},
+   phases: [[1628, now, whole]],
+   built: "1628", text: "A church built by a merchant of New Julfa, with a tall dome of brick and paintings inside.", wiki: "New_Julfa"}
+- {id: st-mary, name: Church of Saint Mary, osm: w165558222, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 18, depth: 30, height: 10, colour: brick, dome: {diameter: 9, top: 20, glaze: brick}},
+   phases: [[1613, now, whole]], built: "1613", text: "One of the oldest churches of New Julfa.", wiki: "New_Julfa"}
+- {id: st-stepanos, name: Church of Saint Stepanos, osm: w165558231, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 18, depth: 30, height: 10, colour: brick, dome: {diameter: 9, top: 20, glaze: brick}},
+   phases: [[1614, now, whole]], built: "1614", text: "A church of New Julfa.", wiki: "New_Julfa"}
+- {id: st-george, name: Church of Saint George, osm: r14347105, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 16, depth: 26, height: 9, colour: brick, dome: {diameter: 8, top: 18, glaze: brick}},
+   phases: [[1611, now, whole]], built: "1611", text: "The first church of New Julfa, built with stones brought from Armenia.", wiki: "New_Julfa"}
+- {id: st-sarkis, name: Church of Saint Sarkis, osm: w165558235, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 18, depth: 30, height: 10, colour: brick, dome: {diameter: 9, top: 20, glaze: brick}},
+   phases: [[1659, now, whole]], built: "1659", text: "A church of New Julfa.", wiki: "New_Julfa"}
+- {id: st-minas, name: Church of Saint Minas, osm: w165558224, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 16, depth: 28, height: 9, colour: brick, dome: {diameter: 8, top: 18, glaze: brick}},
+   phases: [[1659, now, whole]], built: "1659", text: "A church of New Julfa.", wiki: "New_Julfa"}
+- {id: st-nerses, name: Church of Saint Nerses, osm: w519068312, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 16, depth: 28, height: 9, colour: brick, dome: {diameter: 8, top: 18, glaze: brick}},
+   phases: [[1666, now, whole]], built: "1666", text: "A church of New Julfa.", wiki: "New_Julfa"}
+- {id: katarine, name: Convent of Saint Catherine, osm: w165558221, turn: 270, rank: 4, evidence: standing, shape: {kind: iwan, width: 16, depth: 28, height: 9, colour: brick, dome: {diameter: 8, top: 18, glaze: brick}},
+   phases: [[1623, now, whole]], built: "1623", text: "A convent of Armenian nuns in New Julfa.", wiki: "New_Julfa"}
+
+# West of the city
+- {id: menar-jonban, name: Menar Jonban, at: [32.65056, 51.59417], turn: 46, rank: 2, evidence: standing,
+   shape: {kind: iwan, width: 14, depth: 14, height: 10, colour: brick, portal: [9, 10], minarets: [{at: [-4.5, 10], height: 17.5, glaze: turquoise, low: 8}, {at: [4.5, 10], height: 17.5, glaze: turquoise, low: 8}]},
+   phases: [[1316, 1600, whole, {kind: iwan, width: 14, depth: 14, height: 10, colour: brick, portal: [9, 10]}], [1600, now, whole]],
+   built: "1316, the minarets added under the Safavids", text: "The tomb of a hermit, Amu Abdollah Soqla. When one of its two minarets is shaken, the other sways too.", wiki: "Monar_Jonban"}
+
+# The south bank and Takht-e Foulad
+- {id: baba-rokn, name: Tomb of Baba Rokn al-Din, osm: w197416223, turn: 0, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 14, height: 9, plan: octagon, colour: buff, dome: {diameter: 10, top: 22, surface: blue}},
+   phases: [[1630, now, whole]],
+   built: "1629, over the grave of a Sufi who died in 1367", text: "The oldest tomb of the great graveyard of Takht-e Foulad, under a tall dome of turquoise tiles.", wiki: "Takht-e_Foulad"}
+- {id: rokn-ol-molk, name: Rokn-ol-Molk Mosque, osm: w198116208, turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 60, depth: 70, height: 9, court: [34, 34], iwans: 2, colour: tiled, portal: [10, 16], dome: {diameter: 11, top: 22, glaze: turquoise}},
+   phases: [[1902, now, whole]],
+   built: "about 1902", text: "A mosque of the late Qajar years in Takht-e Foulad, with fine tiles of its time.", wiki: "Takht-e_Foulad"}
+- {id: madar-shahzadeh, name: Tekyeh of Madar-e Shahzadeh, osm: w541894798, turn: 46, rank: 4, evidence: standing, shape: {kind: iwan, width: 45, depth: 45, height: 7, court: [26, 26], iwans: 2, colour: brick},
+   phases: [[1880, now, whole]],
+   built: "Qajar", text: "A walled tomb garden of the Qajar years in Takht-e Foulad.", wiki: "Takht-e_Foulad"}
+
+# The hills
+- {id: shah-dezh, name: Shah Dezh, osm: w194436360, turn: 14, rank: 3, evidence: excavated, shape: {kind: iwan, width: 180, depth: 150, height: 9, colour: mud},
+   phases: [[1050, 1107, whole], [1107, now, ruin]],
+   built: "11th century, under the Seljuks", text: "A castle on Mount Soffeh that the Ismailis of Ahmad ibn Attash held against the Seljuks until 1107, when Sultan Muhammad Tapar took it and had it destroyed.", wiki: "Shahdiz"}
+
+# The 20th century
+- {id: railway-station, name: Isfahan Railway Station, osm: w194434667, turn: 30, rank: 4, evidence: standing, shape: {kind: hall, width: 90, depth: 40, height: 12, face: arches},
+   phases: [[1966, now, whole]],
+   built: "1966", text: "The station of the line from Tehran, south of the city.", wiki: "Isfahan_railway_station"}
+- {id: stadium, name: Naghsh-e Jahan Stadium, osm: r7594533, turn: 0, rank: 3, evidence: standing, shape: {kind: stadium, length: 300, width: 250, height: 28, field: [105, 68], roof: true},
+   phases: [[2003, now, whole]],
+   built: "2003, enlarged until 2016", text: "The football stadium in the north of the city, for 75,000.", wiki: "Naghsh-e_Jahan_Stadium"}

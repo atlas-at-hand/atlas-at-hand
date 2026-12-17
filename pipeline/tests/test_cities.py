@@ -32,6 +32,9 @@ from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
 from atlas.derivations.delhi import mosques as delhi_mosques
 from atlas.derivations.delhi import river as yamuna
+from atlas.derivations.isfahan import fabric as isfahan_fabric
+from atlas.derivations.isfahan import mosques as isfahan_mosques
+from atlas.derivations.isfahan import river as zayandeh
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -44,7 +47,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.BERLIN], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.CUSCO, place.DAMASCUS, place.BERLIN], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -394,6 +397,38 @@ def test_mosques_of_delhi_face_east():
     assert found[0]["shape"]["kind"] == "masjid" and 1650 <= found[0]["phases"][0]["from"] <= 2015
 
 
+def test_the_zayandeh_rud_flows_until_2000_and_is_dry_today():
+    with place.visit(place.ISFAHAN):
+        geography = place.content("geography")
+        bed, pond = shapely.box(-5000, -1200, 5000, -1000), shapely.Point(0, 3000).buffer(100)
+        waters, others = zayandeh.waters(geography, bed, [pond])
+        assert waters.before(1600).contains(shapely.Point(0, -1100)) and waters.before(1600).contains(pond.centroid)
+        assert not waters.before(2001).contains(shapely.Point(0, -1100))
+        assert not waters.today.contains(shapely.Point(0, -1100)) and waters.today.contains(pond.centroid)
+        assert others.equals(pond)
+
+
+def test_mosques_of_isfahan_face_away_from_mecca():
+    with place.visit(place.ISFAHAN):
+        hall = shapely.affinity.rotate(shapely.box(380, 490, 420, 530), 12)
+        rows = [today.Outline("w1", {"building": "mosque"}, hall, hall.centroid)]
+        found, names, land = isfahan_mosques.minor(rows, flat(), shapely.Point(0, 0).buffer(2000), shapely.Polygon())
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert abs(found[0]["turn"] - isfahan_mosques.FRONT) <= 45
+    assert found[0]["shape"]["kind"] == "iwan" and 1650 <= found[0]["phases"][0]["from"] <= 2015
+
+
+def test_pigeon_towers_stand_among_the_fields_of_isfahan():
+    with place.visit(place.ISFAHAN):
+        geography = {"villages": [{"name": "A", "at": [32.70, 51.60], "radius": 150, "levels": [[600, 0], [1000, 0.3]], "dovecotes": 6}]}
+        village = shapely.Point(place.spot([32.70, 51.60]))
+        towers = isfahan_fabric.dovecotes(geography, shapely.Polygon(), village.buffer(300), [(100.0, 200.0)], flat())
+    assert towers[0]["at"][:2] == [100.0, 200.0] and towers[0]["shape"]["kind"] == "dovecote"
+    for tower in towers[1:]:
+        assert 300 < village.distance(shapely.Point(tower["at"][:2])) < 1400
+        assert 1580 <= tower["phases"][0]["from"] < tower["phases"][0]["to"] <= 2000
+
+
 def test_land_under_a_pyramid_is_a_plain():
     """The model of roofs has the pyramid itself in it, which the landmark builds again."""
     with place.visit(place.CAIRO):
@@ -471,3 +506,45 @@ def test_the_lake_shrinks_and_its_islands_and_bed_are_land():
         assert lake.Dry(found).since(templo) < 1325
         levelled = lake.levelled(ground.Ground(bowl, bowl[100:160, 100:160]), found)
         assert float(levelled.at(*east.coords[0])[0]) == pytest.approx(geography["lake"]["level"], abs=0.01)
+
+
+def test_houses_of_a_city_above_3276_metres_count_from_its_datum(tmp_path):
+    """Cusco lies 3,400 metres up, higher than 16 bits of decimetres reach, so its tiles count from its datum."""
+    with place.visit(place.CUSCO):
+        house = Building(place.rectangle(5, 5, 10, 10, 0).normalize().reverse(), "courtyard", 8, 1700, place.NOW)
+        buildings.write(tmp_path, [house], np.empty((0, 6)), flat(3401.5))
+        numbers = np.frombuffer(gzip.decompress(next(tmp_path.glob("*.bin")).read_bytes()), "<i2")
+        assert numbers[4 + 4] == 0 and numbers[4 + 5] == 15, "foot and floor in decimetres above 3,400 metres"
+
+
+def test_terraces_follow_the_lines_of_equal_height():
+    from atlas.derivations.cusco import terraces
+
+    with place.visit(place.CUSCO):
+        steps = np.linspace(-place.HALF, place.HALF, 400)
+        x, y = np.meshgrid(steps, -steps)
+        slope = ground.Ground(3400 + 0.2 * y, 3400 + 0.2 * y[150:250, 150:250])
+        lines = terraces.contours(shapely.box(-200, -200, 200, 200), slope, 3.0)
+        assert len(lines) > 20
+        for line in lines:
+            points = np.array(line.coords)
+            assert np.ptp(slope.at(points[:, 0], points[:, 1])) < 1.5
+
+
+def test_the_huatanay_winds_until_its_channel_and_early_farms_gather_in_hamlets():
+    from atlas.derivations.cusco import fabric, rivers
+
+    with place.visit(place.CUSCO):
+        river = shapely.LineString([(-3000, -2000), (3000, -2600)]).buffer(5, cap_style="flat")
+        waters = rivers.waters(place.content("geography"), river)
+        old, now = waters.before(1900), waters.today
+        assert now.equals(river) and old.area > river.area * 1.5 and not old.buffer(1).contains(river)
+        # Farms of a few houses, some lots only fields and some larger groups, so they do not stand evenly.
+        rng, lot = np.random.default_rng(3), shapely.box(0, 0, 40, 40)
+        counts = [len([h for h in fabric.homestead(lot, 1100, 1440, rng) if h.height > 1.5]) for _ in range(60)]
+        assert counts.count(0) >= 5 and max(counts) >= 5 and sum(2 <= c <= 4 for c in counts) >= 20
+        # Farms gather in hamlets with empty land between, and each hamlet gets a corral.
+        hamlets = fabric.Hamlets(place.content("geography"))
+        held = [hamlets.holds(shapely.box(x, y, x + 20, y + 20), 1100, 1440) for x in range(-3000, 3000, 20) for y in range(-3000, -2400, 20)]
+        pens, _ = hamlets.around()
+        assert 0.05 < np.mean(held) < 0.5 and len(pens) >= len(hamlets.lived)

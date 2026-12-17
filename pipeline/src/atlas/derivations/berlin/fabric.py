@@ -23,7 +23,7 @@ from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
 
 from atlas.derivations.berlin.maps import YEARS, Maps
-from atlas.derivations.berlin.modern import ESTATES, MIXED_OLD, NEW_FLATS, REBUILT, ROWS_1950S, TENEMENTS, Blocks, House
+from atlas.derivations.berlin.modern import ESTATES, MIXED_OLD, NEW_FLATS, PUBLIC_LATER, REBUILT, ROWS_1950S, TENEMENTS, Blocks, House
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import FLAT, Building, clean, mansard, roofed
 from atlas.derivations.city.lots import box_around, courtyard, halves
@@ -39,6 +39,8 @@ LOTS = {1650: (8.0, 13.0), 1690: (13.0, 14.0), 1750: (15.0, 15.0), 1800: (16.0, 
 LASTS = (70, 170)
 # Lots of the tenements: metres along the street, and behind it around one or more courts.
 TENEMENT = (19.0, 34.0)
+# Blocks larger than this in square metres are cut into blocks of about this side, by streets this wide.
+SPLIT = (14_000.0, 110.0, 14.0)
 # Half the width of the streets that cut a town into blocks.
 STREETS = {"primary": 8, "secondary": 7, "tertiary": 6, "unclassified": 5, "residential": 5, "living_street": 4, "pedestrian": 4.5}
 # The streets that a village's farms stand along take this much of each side, and its farms these metres of street.
@@ -197,7 +199,7 @@ def tenements(blocks: Blocks, ring: BaseGeometry, window: BaseGeometry, standing
     tree = shapely.STRtree(shapes)
     inner, shut, mapped = prep(ring), prep(closed), prep(window)
     old_kinds = TENEMENTS | REBUILT | MIXED_OLD | {29, 38}
-    later_kinds = ESTATES | ROWS_1950S | NEW_FLATS
+    later_kinds = ESTATES | ROWS_1950S | NEW_FLATS | PUBLIC_LATER
     out, ended = [], []
     for block, kind, counts in zip(blocks.shapes, blocks.types.tolist(), blocks.counts, strict=True):
         if kind not in old_kinds and not (kind in later_kinds and inner.contains(block.representative_point())):
@@ -212,7 +214,7 @@ def tenements(blocks: Blocks, ring: BaseGeometry, window: BaseGeometry, standing
         elif counts[0] == 0 and counts[1:3].sum() > 0:
             base = max(base, 1901)
         deep = TENEMENT[1] if kind in (1, 2) or kind in REBUILT or kind in later_kinds else 15.0
-        for part in place.polygons(block):
+        for part in _split(block):
             for shape in rows(part, TENEMENT[0] * rng.uniform(0.85, 1.15), deep, rng):
                 at = shape.centroid
                 if shut.contains(at):
@@ -245,6 +247,28 @@ def tenements(blocks: Blocks, ring: BaseGeometry, window: BaseGeometry, standing
                 if bombed:
                     ended.append(house)
     return out, ended
+
+
+def _split(block: BaseGeometry) -> list[shapely.Polygon]:
+    """A block of today as the blocks of the tenements' time. The estates after the war joined several blocks into one
+    and took away the streets between them, so a large block is cut by streets on a grid along its sides."""
+    out = []
+    for part in place.polygons(block):
+        if part.area < SPLIT[0]:
+            out.append(part)
+            continue
+        corners = box_around(part)
+        along, across = corners[1] - corners[0], corners[3] - corners[0]
+        cuts = []
+        for side, other in ((along, across), (across, along)):
+            length = float(np.hypot(*side))
+            pieces = max(1, round(length / SPLIT[1]))
+            for i in range(1, pieces):
+                at = corners[0] + side * i / pieces
+                cuts.append(shapely.LineString([at - other * 0.1, at + other * 1.1]).buffer(SPLIT[2] / 2, cap_style="flat"))
+        rest = part.difference(shapely.union_all(cuts)) if cuts else part
+        out += [p for p in place.polygons(rest) if p.area > 400]
+    return out
 
 
 def _blocks(features: list[Feature], area: BaseGeometry, closed: BaseGeometry) -> list[shapely.Polygon]:

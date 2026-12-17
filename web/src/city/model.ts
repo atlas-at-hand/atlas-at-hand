@@ -14,11 +14,12 @@ export interface Minaret {
 /**
  * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
  * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ * Or one of Damascus: a square shaft of stone with a small lantern (syrian), or an octagonal one with a tall cap on a square base (needle).
  */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden' | 'syrian' | 'needle';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -31,6 +32,9 @@ export interface Dome {
   rise?: number;
   surface?: 'lead' | 'stone' | 'gold';
 }
+
+/** The glaze of a dome or a minaret in Isfahan, or bare brick. */
+export type Glaze = 'turquoise' | 'blue' | 'cream' | 'brick' | 'green';
 
 export type Shape =
   | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
@@ -74,7 +78,7 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
@@ -204,8 +208,14 @@ export type Shape =
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
-      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre'; atrium?: number;
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite'; atrium?: number;
     }
+  /** Cusco (cusco.ts). A walled compound of the Inca with `rooms` along each side, or a great `hall` on a square. `curve` closes its back with a round wall, and `fine` is fitted stone rather than field stone. */
+  | { kind: 'kancha'; width: number; depth: number; height: number; rooms?: number; hall?: boolean; curve?: boolean; fine?: boolean }
+  /** A round tower within `rings` of walls, the innermost the tower. */
+  | { kind: 'torreon'; diameter: number; height: number; rings?: number }
+  /** A carved outcrop of rock. */
+  | { kind: 'rock'; width: number; depth: number; height: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
   /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
@@ -265,6 +275,43 @@ export type Shape =
   | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
   /** Wet rice fields, each level at its height above the sea, and the stream between them with the ground's height along it. */
   | { kind: 'tanbo'; width: number; depth: number; fields: [z: number, ring: [number, number][]][]; stream?: [number, number, number][] }
+  /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
+  | {
+      kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
+      cover?: 'tiles' | 'bark' | 'copper' | 'thatch' | 'gold' | 'green' | 'shingle'; walls?: 'red' | 'wood' | 'white' | 'gold' | 'black';
+      colours?: ('red' | 'wood' | 'white' | 'gold' | 'black')[]; base?: number; skirt?: boolean; storeys?: number; gate?: boolean;
+      stage?: [width: number, depth: number, drop: number];
+    }
+  | { kind: 'tou'; side: number; height: number; storeys: number; walls?: 'red' | 'wood'; cover?: 'tiles' | 'bark' | 'copper' }
+  | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
+  | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
+  | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'candle'; width: number; depth: number; height: number; base: number }
+  /**
+   * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
+   * one towards Mecca, at the back, and a portal on the front. Tops of domes and heights of minarets count from the ground.
+   */
+  | {
+      kind: 'iwan'; width: number; depth: number; height: number; court?: [width: number, depth: number]; iwans?: 0 | 2 | 4; iwan?: number;
+      dome?: { diameter: number; top: number; glaze?: Glaze; at?: [x: number, y: number] }; domes?: { at: [x: number, y: number]; diameter: number; top: number; glaze?: Glaze }[];
+      minarets?: { at: [x: number, y: number]; height: number; glaze?: Glaze; low?: number }[]; portal?: [width: number, height: number];
+      /** Small domes over the roof of the halls, this many metres apart. */
+      vaults?: number; colour?: 'brick' | 'tiled' | 'plaster' | 'mud';
+    }
+  /** A palace hall behind a porch of wooden columns, `porch` deep with so many columns across, on a gatehouse `base` high; or a garden pavilion of eight sides. */
+  | { kind: 'talar'; width: number; depth: number; height: number; porch?: [depth: number, columns: number]; base?: number; plan?: 'square' | 'octagon'; colour?: 'plaster' | 'brick'; lantern?: number }
+  /** A round tower for pigeons with turrets on its top. */
+  | { kind: 'dovecote'; diameter: number; height: number; turrets?: number }
+  /** A minaret that stands alone. */
+  | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
+  /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
+  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
+  | {
+      kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
+      dome: { diameter: number; top: number }; minarets?: Spire[];
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -317,7 +364,7 @@ export interface Line {
   width: number;
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;
@@ -399,6 +446,8 @@ export interface CityIndex {
   low: number;
   /** The height that the ground lies near, where the city lies high above the sea. */
   base?: number;
+  /** Heights in the tiles of houses count from this many metres above the sea, where 16 bits of decimetres would not reach. */
+  datum?: number;
   tile: number;
   tiles: TileEntry[];
   landmarks: Landmark[];
