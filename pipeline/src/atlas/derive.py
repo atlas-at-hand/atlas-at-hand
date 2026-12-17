@@ -17,6 +17,7 @@ from atlas.derivations import (
     paris,
     rome,
     sea_ice,
+    tokyo,
     world_at_war,
 )
 from atlas.importers import beyer, ice6g_c, sea_ice_index
@@ -37,4 +38,5 @@ DERIVATIONS = {
     "athens": athens.STEPS,
     "london": london.STEPS,
     "cairo": cairo.STEPS,
+    "tokyo": tokyo.STEPS,
 }

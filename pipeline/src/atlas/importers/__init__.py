@@ -30,10 +30,12 @@ from atlas.importers import (
     os_terrain50,
     osm_egypt,
     osm_idf,
+    osm_kanto,
     osm_london,
     osm_rome,
     osm_turkey,
     overture,
+    plateau,
     sahara_edge,
     sahara_hydrology,
     sea_ice_index,
@@ -70,10 +72,12 @@ DOWNLOADS = {
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
+    osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
+    plateau.SOURCE_ID: plateau.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
@@ -90,6 +94,7 @@ IN_REPOSITORY = {
     "athens": lambda: REPO / "content" / "athens",
     "london": lambda: REPO / "content" / "london",
     "cairo": lambda: REPO / "content" / "cairo",
+    "tokyo": lambda: REPO / "content" / "tokyo",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

@@ -30,6 +30,8 @@ const ZINC = some('#9fa6aa', '#a8adaf', '#969da2', '#adb0b0', '#8e959a', '#7c838
 const SLATE = some('#74777c', '#7d7f82', '#6b6e74', '#85817d', '#8c6a5a', '#787370');
 const LEADS = some('#a29d94', '#938f88', '#aca79c', '#8a8783');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
+/** The grey fired tiles of Japan. */
+const KAWARA = some('#5f6266', '#6a6d70', '#55585c', '#646668', '#5a5c5e', '#707274');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
   ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
@@ -82,6 +84,13 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
   style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
   style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
+  // machiya (the shops and houses of Edo's townspeople), yashiki (the houses of warriors behind their walls), mokuzo (wooden
+  // houses of Tokyo from the 1870s to the 1960s), jiin (halls of the lesser temples), jutaku (today's houses of Tokyo)
+  style(MATERIAL.timber, 1.8, 2.6, some('#6e5a48', '#5d4b3d', '#7a6450', '#4f4a46', '#d9d2c4', '#665446', '#83705c'), { tiled: 96, roofs: KAWARA, flats: KAWARA }),
+  style(MATERIAL.timber, 2.4, 3, some('#e2ddd0', '#d8d1c2', '#cfc6b4', '#e6e1d6', '#bdb4a2'), { tiled: 96, roofs: some('#5f6266', '#6a6d70', '#55585c', '#6d6a64', '#7f7460'), flats: KAWARA }),
+  style(MATERIAL.windows, 3, 2.9, some('#8a7058', '#7d6650', '#b9b2a6', '#a8a196', '#94806a', '#c4bcae', '#6f6052'), { tiled: 85, roofs: some('#5f6266', '#6a6d70', '#8c5a46', '#5d6a78', '#7b7f82', '#77655a'), flats: some('#8f8a80', '#9a948a', '#85817a') }),
+  style(MATERIAL.timber, 2.2, 3.4, some('#7a5c44', '#6a4e3a', '#c9bfae', '#84654b'), { tiled: 100, roofs: some('#4f5257', '#5a5d62', '#55575a', '#6e9684'), flats: KAWARA }),
+  style(MATERIAL.windows, 3.5, 3, some('#e8e4dc', '#ded6c8', '#cfc8bc', '#e6dccb', '#bfb8ad', '#d9cfc0', '#a8a39b', '#c8bfb2'), { tiled: 80, roofs: some('#5b5f66', '#6e6258', '#4e5560', '#7a6f64', '#8a8580', '#3f4a5a', '#6b6f72'), flats: some('#b4b0a8', '#a6a29a', '#c0bcb4', '#9c9890') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

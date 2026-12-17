@@ -40,6 +40,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   Cairo: 'City of Cairo al-Qahira Fustat Misr Babylon Giza pyramids', 'Great Pyramid of Khufu': 'Pyramid of Cheops Giza', 'Pyramid of Khafre': 'Chephren', 'Pyramid of Menkaure': 'Mykerinos Mycerinus',
   'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
   'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
+  Tokyo: 'City of Tokyo Edo Tōkyō', 'Keep of Edo Castle': 'Edo-jō tenshu donjon', 'Imperial Palace': 'Kōkyo Kyūden', 'Sensō-ji': 'Senso-ji Asakusa Kannon',
+  Kaminarimon: 'Thunder Gate', 'Tokyo Skytree': 'Sky Tree', 'Ryōunkaku': 'Asakusa Twelve Storeys', 'Meiji Shrine': 'Meiji Jingū', 'Zōjō-ji': 'Zojo-ji',
+  'National Diet Building': 'Kokkai Gijidō Parliament', 'Tokyo Metropolitan Government Building': 'Tochō City Hall', 'Holy Resurrection Cathedral': 'Nikolai-dō',
+  'Tsukiji fish market': 'Tsukiji Market', 'Rainbow Bridge': 'Odaiba', 'Ryōgoku Kokugikan': 'Sumo hall', 'Third Battery': 'Daiba Odaiba',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 

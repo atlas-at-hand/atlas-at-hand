@@ -153,11 +153,15 @@ function buttresses(out: Solids, { width, nave, aisle, eaves, back, front, bay, 
 const PROFILE: readonly (readonly [height: number, half: number, leg: number])[] = [
   [0, 0.5, 0.2], [0.06, 0.435, 0.18], [0.12, 0.365, 0.155], [0.174, 0.283, 0.13], [0.25, 0.215, 0.105], [0.35, 0.152, 0.085],
 ];
+/** The colours that warn aircraft. */
+const ORANGE: Surface = { ...S.iron, colour: [214, 92, 46] };
+const WHITE_STEEL: Surface = { ...S.iron, colour: [226, 222, 214] };
+
 /** Above the second floor the four legs are one. */
 const SHAFT: readonly (readonly [height: number, half: number])[] = [[0.35, 0.152], [0.43, 0.112], [0.53, 0.083], [0.65, 0.06], [0.75, 0.047], [0.837, 0.04]];
 
-export function lattice(out: Solids, { side, height }: Of<'lattice'>): void {
-  const iron = (a: number) => patterned(S.iron, MATERIAL.lattice, a, a);
+export function lattice(out: Solids, { side, height, colour }: Of<'lattice'>): void {
+  const iron = (a: number, band = 0) => patterned(colour && band % 2 ? WHITE_STEEL : colour ? ORANGE : S.iron, MATERIAL.lattice, a, a);
   const solid: Surface = { ...S.iron, material: MATERIAL.plain };
   /** A slanting box between two squares. */
   const between = (low: number, high: number, a: readonly (readonly [number, number])[], b: typeof a, surface: Surface) => {
@@ -181,11 +185,11 @@ export function lattice(out: Solids, { side, height }: Of<'lattice'>): void {
     out.box(sx * side * 0.4, sy * side * 0.4, side * 0.22, side * 0.22, -3, 2, STONE);
     PROFILE.slice(1).forEach(([high, half, wide], i) => {
       const [low, from, thick] = PROFILE[i]!;
-      between(low * height, high * height, leg(sx, sy, from, thick), leg(sx, sy, half, wide), iron(5));
+      between(low * height, high * height, leg(sx, sy, from, thick), leg(sx, sy, half, wide), iron(5, i));
     });
   }
   const square = (half: number) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [x! * half * side, y! * half * side] as const);
-  SHAFT.slice(1).forEach(([high, half], i) => between(SHAFT[i]![0] * height, high * height, square(SHAFT[i]![1]), square(half), iron(4 - i * 0.5)));
+  SHAFT.slice(1).forEach(([high, half], i) => between(SHAFT[i]![0] * height, high * height, square(SHAFT[i]![1]), square(half), iron(4 - i * 0.5, i + 1)));
   // Three floors, the cabin at the top and the mast.
   for (const [at, half, thick] of [[0.174, 0.3, 6], [0.35, 0.17, 4.5], [0.837, 0.07, 5]] as const) out.box(0, 0, half * 2 * side, half * 2 * side, at * height - thick * 0.4, at * height + thick * 0.6, solid);
   out.round(0, 0, height * 0.85, height * 0.905, side * 0.045, side * 0.02, solid, 8).round(0, 0, height * 0.9, height, 1.2, 0.2, solid, 6);

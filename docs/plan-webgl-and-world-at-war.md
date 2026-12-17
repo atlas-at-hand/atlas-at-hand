@@ -347,6 +347,16 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 21 MB on disk for all dates.
 
+## The city of Tokyo (2026-12-17)
+
+One of the same ten, with Edo before it. It runs from 1000 BCE to today in 28 stages, from the shell mounds of the Jōmon to the castle town of the Tokugawa shoguns and the city of today.
+
+- **What is known:** 110 landmarks are placed and sized by published figures. Inside the 23 wards, today's buildings have their outlines and measured heights from PLATEAU, the 3D city model of the Ministry of Land, Infrastructure, Transport and Tourism. Beyond them, the outlines and the streets are OpenStreetMap's.
+- **What is estimated:** no building in PLATEAU or OpenStreetMap has a year, so all of today's take one by rule from their height and kind, the edge of the town drawn by hand for 12 dates, the land won from the bay and the fires of 1945. Every house before today's is made up: rows of shops in the townspeople's quarters, lots with long houses and a hall in the warriors' estates, and rows of wooden houses after them, ended by the fires of 1657, 1923 and 1945. Beyond 3.8 km from the middle, today's outlines, joined into blocks, stand for the older houses. The shore, the canals and the moats are drawn by hand for 17 dates.
+- **Left out:** the elevation model of the Geospatial Information Authority of Japan, which is finer than Copernicus. Under the Survey Act, publishing what is derived from it may need the authority's approval, and that is not clear enough. The ground does not show that the delta has sunk by up to four metres since 1900.
+- **Speed:** SPEED
+- **Size:** SIZE on disk for all dates.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

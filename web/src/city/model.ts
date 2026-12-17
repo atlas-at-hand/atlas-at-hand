@@ -78,7 +78,7 @@ export type Shape =
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
   /** A tower of iron on four legs. */
-  | { kind: 'lattice'; side: number; height: number }
+  | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }
   /**
    * A Greek temple on steps all around: columns on the front and on the side (corners count twice), `rows` of them around it.
@@ -149,6 +149,13 @@ export type Shape =
   | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
   | { kind: 'lotus'; diameter: number; height: number }
   | { kind: 'hindu'; width: number; depth: number; height: number; top: number }
+  // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
+  | { kind: 'hondo'; width: number; depth: number; height: number; eaves: number; roofs?: 1 | 2; wall?: 'red' | 'wood' | 'white' | 'black'; roof?: 'tiles' | 'copper' | 'bark'; gable?: boolean }
+  | { kind: 'pagoda'; side: number; height: number; storeys: number; wall?: 'red' | 'wood' }
+  | { kind: 'tenshu'; width: number; depth: number; base: number; height: number; storeys: number; wall?: 'white' | 'black'; roof?: 'tiles' | 'copper' }
+  | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
+  | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
+  | { kind: 'spindle'; diameter: number; height: number; decks: [at: number, diameter: number, thick: number][] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';

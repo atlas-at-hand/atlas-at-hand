@@ -1,0 +1,151 @@
+// Solids for the buildings of Tokyo and Edo: halls of temples and shrines under one great roof, pagodas, the keeps and
+// turrets of the castle on their stone bases, the low halls of a palace, gates of shrines and the tall towers of today.
+// landmarks.ts calls them. Sizes are those of the recipe in content/tokyo/landmarks.yaml.
+
+import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
+import type { Look, Shape } from './model';
+import { rectangle, type Solids } from './solids';
+
+type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
+type Flat = readonly [number, number];
+
+const tone = (material: (typeof MATERIAL)[keyof typeof MATERIAL], colour: Colour): Surface => ({ material, colour });
+/** Grey fired tiles, and roofs of copper gone green. */
+const KAWARA = tone(MATERIAL.tiles, [92, 96, 102]);
+const COPPER = tone(MATERIAL.plain, [108, 150, 132]);
+const BARK = tone(MATERIAL.tiles, [104, 82, 66]);
+/** Lacquer of vermilion, bare dark wood, and white plaster. */
+const WALLS: Record<string, Colour> = { red: [176, 62, 44], wood: [112, 84, 62], white: [232, 228, 218], black: [58, 54, 52] };
+const ISHIGAKI = tone(MATERIAL.blocks, [168, 160, 146]);
+const PLINTH = tone(MATERIAL.plain, [190, 182, 168]);
+
+const roofOf = (roof: 'tiles' | 'copper' | 'bark' | undefined) => (roof === 'copper' ? COPPER : roof === 'bark' ? BARK : KAWARA);
+const wallOf = (wall: string | undefined, fallback = 'wood') => WALLS[wall ?? fallback] ?? WALLS[fallback]!;
+
+/** A frustum on four sides, from a rectangle on the ground to a smaller one above: a base of stones, or a slope. */
+function battered(out: Solids, [w0, d0]: Flat, low: number, [w1, d1]: Flat, high: number, side: Surface, top: Surface | null = side): void {
+  const [foot, head] = [rectangle(0, 0, w0, d0), rectangle(0, 0, w1, d1)];
+  const rise = Math.hypot(high - low, (w0 - w1) / 2);
+  foot.forEach((from, i) => {
+    const j = (i + 1) % 4;
+    const [to, up, beside] = [foot[j]!, head[j]!, head[i]!];
+    const [long, short] = [Math.hypot(to[0] - from[0], to[1] - from[1]), Math.hypot(up[0] - beside[0], up[1] - beside[1])];
+    out.quad([...from, low], [...to, low], [...up, high], [...beside, high], side, [[0, 0], [long, 0], [(long + short) / 2, rise], [(long - short) / 2, rise]]);
+  });
+  if (top) out.lid(head, high, top);
+}
+
+/** A roof that slopes from all four sides and ends in a small gable on top, as Japanese halls have it (irimoya). */
+function irimoya(out: Solids, x: number, y: number, width: number, depth: number, low: number, rise: number, roof: Surface, ends: Surface, over: number): void {
+  const along = depth >= width;
+  out.hip(x, y, width, depth, low, rise * 0.62, roof, over);
+  const [w, d] = along ? [width * 0.52, depth * 0.86] : [width * 0.86, depth * 0.52];
+  const base = low + rise * 0.42;
+  if (along) out.gable(x, y, w, d, base, rise * 0.58, roof, ends, 0.3);
+  else out.gableAcross(x, y, w, d, base, rise * 0.58, roof, ends, 0.3);
+}
+
+/** A hall of a temple or a shrine: a low body on a stone floor under one great roof, or two (a skirt roof below). */
+export function hondo(out: Solids, { width, depth, height, eaves, roofs = 1, wall, roof, gable }: Of<'hondo'>, look: Look): void {
+  const walls = wallOf(wall);
+  const sides = patterned(tone(MATERIAL.plain, walls), MATERIAL.colonnade, 3, eaves * 0.9);
+  const ends = tone(MATERIAL.plain, walls);
+  const cover = roofOf(roof);
+  const over = Math.min(width, depth) * 0.12;
+  out.box(0, 0, width, depth, -1.5, 1.2, PLINTH);
+  if (look === 'ruin') return;
+  if (roofs === 2) {
+    // The lower roof runs around the body as a skirt, and the upper body stands inside it.
+    const low = eaves * 0.55;
+    out.box(0, 0, width * 0.86, depth * 0.86, 1.2, low, sides, null);
+    out.hip(0, 0, width * 0.86, depth * 0.86, low, (height - low) * 0.18, cover, over * 0.8);
+    out.box(0, 0, width * 0.66, depth * 0.66, low, eaves, sides, null);
+    irimoya(out, 0, 0, width * 0.66, depth * 0.66, eaves, height - eaves, cover, ends, over);
+    return;
+  }
+  out.box(0, 0, width * 0.84, depth * 0.84, 1.2, eaves, sides, null);
+  if (gable) {
+    // A roof with plain slopes on two sides, as in many gates and storehouses.
+    if (depth >= width) out.gable(0, 0, width * 0.84, depth * 0.84, eaves, height - eaves, cover, ends, over);
+    else out.gableAcross(0, 0, width * 0.84, depth * 0.84, eaves, height - eaves, cover, ends, over);
+    return;
+  }
+  irimoya(out, 0, 0, width * 0.84, depth * 0.84, eaves, height - eaves, cover, ends, over);
+}
+
+/** A pagoda: storeys growing narrower, each under a wide roof, and a mast of rings on top. */
+export function pagoda(out: Solids, { side, height, storeys, wall }: Of<'pagoda'>): void {
+  const walls = tone(MATERIAL.plain, wallOf(wall, 'red'));
+  const mast = height * 0.3;
+  const body = height - mast;
+  const step = body / storeys;
+  out.box(0, 0, side * 1.3, side * 1.3, -1.5, 1.2, PLINTH);
+  for (let i = 0; i < storeys; i++) {
+    const wide = side * (1 - (0.38 * i) / Math.max(1, storeys - 1));
+    const low = 1.2 + i * step;
+    out.box(0, 0, wide, wide, low, low + step * 0.55, patterned(walls, MATERIAL.colonnade, wide / 3, step * 0.5), null);
+    out.hip(0, 0, wide * 1.15, wide * 1.15, low + step * 0.55, step * 0.42, KAWARA, wide * 0.42);
+  }
+  out.round(0, 0, body, height, 0.55, 0.25, S.bronze, 8);
+  for (let i = 0; i < 9; i++) out.round(0, 0, body + mast * (0.12 + i * 0.07), body + mast * (0.12 + i * 0.07) + 0.35, 1.1, 1.1, S.bronze, 8);
+}
+
+/** The keep or a turret of a castle: a base of stones that leans back, and storeys of white plaster, each under a roof. */
+export function tenshu(out: Solids, { width, depth, base, height, storeys, wall, roof }: Of<'tenshu'>, look: Look): void {
+  if (base > 0) battered(out, [width * 1.18, depth * 1.18], -3, [width, depth], base, ISHIGAKI, tone(MATERIAL.plain, [176, 168, 150]));
+  if (look === 'ruin') return;
+  const plaster = tone(MATERIAL.plain, wallOf(wall, 'white'));
+  const cover = roofOf(roof);
+  const step = (height - base) / (storeys + 0.6);
+  for (let i = 0; i < storeys; i++) {
+    const shrink = 1 - (0.42 * i) / Math.max(1, storeys - 1 || 1);
+    const [w, d] = [width * shrink, depth * shrink];
+    const low = base + i * step;
+    out.box(0, 0, w, d, low, low + step * 0.8, patterned(plaster, MATERIAL.windows, 3.2, step * 0.8), null);
+    if (i < storeys - 1) out.hip(0, 0, w, d, low + step * 0.8, step * 0.3, cover, Math.max(1.2, w * 0.08));
+    else irimoya(out, 0, 0, w, d, low + step * 0.8, height - low - step * 0.8, cover, plaster, Math.max(1.2, w * 0.1));
+  }
+}
+
+/** The low halls of a palace, one beside the other as geese fly, each under its own roof, around small gardens. */
+export function goten(out: Solids, { width, depth, height, halls, wall, roof }: Of<'goten'>, look: Look): void {
+  const walls = tone(MATERIAL.plain, wallOf(wall, 'white'));
+  const sides = patterned(walls, MATERIAL.timber, 1.9, 3);
+  const cover = roofOf(roof);
+  const eaves = Math.max(3.5, height * 0.42);
+  if (look === 'ruin') return void out.box(0, 0, width, depth, -1.5, 0.8, PLINTH);
+  const [w, d] = [width / (halls * 0.7 + 0.3), depth / (halls * 0.7 + 0.3)];
+  for (let i = 0; i < halls; i++) {
+    // Each hall stands a little behind and to the side of the one before it.
+    const x = -width / 2 + w / 2 + (width - w) * (halls > 1 ? i / (halls - 1) : 0.5);
+    const y = depth / 2 - d / 2 - (depth - d) * (halls > 1 ? i / (halls - 1) : 0.5);
+    out.box(x, y, w * 0.9, d * 0.9, -1.5, eaves, sides, null);
+    irimoya(out, x, y, w * 0.9, d * 0.9, eaves, height - eaves, cover, walls, 1.4);
+  }
+}
+
+/** The gate of a shrine: two posts and two beams across, the upper one longer. */
+export function torii(out: Solids, { width, height, wall }: Of<'torii'>): void {
+  const colour = tone(MATERIAL.plain, wallOf(wall, 'red'));
+  const thick = Math.max(0.5, height * 0.06);
+  for (const side of [-1, 1]) out.round((side * width) / 2, 0, -1, height * 0.92, thick, thick * 0.85, colour, 10);
+  out.box(0, 0, width + thick * 2.2, thick * 1.2, height * 0.72, height * 0.72 + thick, colour);
+  out.box(0, 0, width + thick * 5, thick * 1.6, height * 0.9, height, wall === 'wood' ? colour : tone(MATERIAL.plain, WALLS.black!));
+}
+
+/** A tall tower of steel: a shaft that turns from three legs at its foot into a round mast, with decks for visitors. */
+export function spindle(out: Solids, { diameter, height, decks }: Of<'spindle'>): void {
+  const white = patterned(tone(MATERIAL.plain, [226, 230, 232]), MATERIAL.lattice, 4, 4);
+  const r = diameter / 2;
+  const ring = (z: number, at: number, k: number) => [z, r * (1 - 0.72 * at), k] as const;
+  const shaft = height * 0.78;
+  const levels = [0, 0.1, 0.25, 0.45, 0.65, 0.85, 1].map((at) => ring(at * shaft, at, 0));
+  levels.slice(1).forEach(([high, top], i) => {
+    const [low, foot] = levels[i]!;
+    out.round(0, 0, low, high, foot, top, white, 18);
+  });
+  for (const [at, wide, thick] of decks) {
+    out.round(0, 0, at - thick / 2, at + thick / 2, wide / 2, wide / 2, patterned(S.glass, MATERIAL.glass, 2, 3), 24).disc(0, 0, at + thick / 2, wide / 2, S.concrete, 24);
+  }
+  out.round(0, 0, shaft, height, r * 0.2, r * 0.06, white, 10);
+}
