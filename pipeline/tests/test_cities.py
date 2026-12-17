@@ -35,6 +35,9 @@ from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.isfahan import fabric as isfahan_fabric
 from atlas.derivations.isfahan import mosques as isfahan_mosques
 from atlas.derivations.isfahan import river as zayandeh
+from atlas.derivations.lisbon import churches as lisbon_churches
+from atlas.derivations.lisbon import fabric as lisbon_fabric
+from atlas.derivations.lisbon import modern as lisbon_modern
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -47,7 +50,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.CUSCO, place.DAMASCUS, place.SEOUL, place.ST_PETERSBURG], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.CUSCO, place.DAMASCUS, place.SEOUL, place.ST_PETERSBURG, place.LISBON], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -548,3 +551,49 @@ def test_the_huatanay_winds_until_its_channel_and_early_farms_gather_in_hamlets(
         held = [hamlets.holds(shapely.box(x, y, x + 20, y + 20), 1100, 1440) for x in range(-3000, 3000, 20) for y in range(-3000, -2400, 20)]
         pens, _ = hamlets.around()
         assert 0.05 < np.mean(held) < 0.5 and len(pens) >= len(hamlets.lived)
+
+
+def test_the_earthquake_of_1755_ends_the_houses_of_the_baixa():
+    with place.visit(place.LISBON):
+        geography = place.content("geography")
+        houses = lisbon_fabric.baixa(geography, shapely.Polygon())
+        assert houses and all(h.end <= lisbon_fabric.QUAKE for h in houses)
+        rng = np.random.default_rng(1)
+        lot = shapely.box(0, 0, 12, 20)
+        before = list(lisbon_modern.before(lot, 1500, 1790, [lisbon_modern.QUAKE], rng))
+        assert before and not any(h.start < lisbon_modern.QUAKE < h.end for h in before)
+
+
+def test_land_won_from_the_tagus_since_the_1860s_ends_in_upright_quays():
+    from atlas.derivations.lisbon import quays
+
+    def corners(x0, x1):
+        return [[38.712 + y / 111_190, -9.14 + x / 86_700] for x, y in ((x0, -1200), (x1, -1200), (x1, -800), (x0, -800))]
+
+    with place.visit(place.LISBON):
+        water = shapely.box(-2000, -3000, 2000, -1000)
+        walls, paved = quays.quays({"fills": [{"year": 1900, "area": corners(-500, 500)}, {"year": 1700, "area": corners(1000, 1500)}]}, water, flat(4.0))
+        assert len(walls) == 1 and walls[0]["from"] == 1902 and len(paved) == 1
+        points = np.array(walls[0]["points"])
+        assert np.all(np.abs(points[:, 1] + 1000) < 1) and np.ptp(points[:, 0]) > 900
+        assert np.all(points[:, 2] < 0) and np.all(points[:, 3] == 4.0), "from below the water up to the ground behind"
+        assert paved[0][0].area > 900 * 15 and not paved[0][0].intersects(water.buffer(-1))
+
+
+def test_houses_on_land_won_from_the_tagus_come_after_it():
+    with place.visit(place.LISBON):
+        sea = shapely.box(-2000, -3000, 2000, -1000)
+        won = shapely.box(-2000, -1000, 2000, -900)
+        shore = shores.Shores(sea, [(1867, won)])
+        houses = lisbon_fabric.dry([block(0, -950, 1500, 1990), block(0, -800, 1500, 1990)], shore)
+        assert [h.start for h in houses][1] == 1500 and 1867 < houses[0].start < 1890
+
+
+def test_a_lesser_church_of_lisbon_faces_its_street():
+    with place.visit(place.LISBON):
+        nave = shapely.box(-6, 0, 6, 30)
+        rows = [today.Outline("w1", {"building": "church"}, nave, nave.centroid)]
+        streets = shapely.STRtree([shapely.LineString([(-50, 40), (50, 40)])])
+        found, names, land = lisbon_churches.minor(rows, flat(), shapely.Polygon(), shapely.Polygon(), streets)
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert found[0]["shape"]["kind"] == "baroque" and found[0]["turn"] == pytest.approx(0, abs=1)

@@ -1,0 +1,354 @@
+# The landmarks of Lisbon, with the recipe each one is drawn from (web/src/city/landmarks.ts, domes.ts and lisbon.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. What is new here:
+# - belem is the Tower of Belém. width is the side of the tower, depth the whole length with the bastion in front,
+#   height the tower's top, and bastion its width, depth and height. Its front looks to the river.
+# - padrao is the Monument to the Discoveries, a slab with the prow of a ship in front of it. width, depth and height
+#   are its own, and the prow points the way it faces.
+# - cristo is Cristo Rei: a portal of four pillars up to its platform at `foot`, and the figure on it up to `height`.
+# - red: true paints a hanging bridge red. Its place is the middle of its main span, and its turn the bearing of its road.
+# Churches have their fronts in the west unless their square lies elsewhere. Most of the old town fell in the
+# earthquake and fire of 1 November 1755, so many entries end in 1755 or start again after it.
+
+# Olisipo, the Roman town
+- {id: roman-theatre, name: Roman theatre, at: [38.71058, -9.13238], turn: 170, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 60, height: 12, orchestra: 16, angle: 180, stage: [40, 6, 8]},
+   phases: [[1, 400, whole], [1964, now, ruin]], built: "under Augustus, rebuilt in 57 under Nero",
+   text: "The theatre of Roman Olisipo, cut into the slope below the castle and looking over the river. It was found in 1798 and dug out from 1964.", wiki: Olisipo}
+- {id: cassii-baths, name: Baths of the Cassii, at: [38.71030, -9.13520], turn: 160, rank: 3, evidence: inferred,
+   shape: {kind: baths, width: 40, depth: 30, height: 10}, phases: [[50, 450, whole]], built: "1st century, restored in 336",
+   text: "Public baths known from an inscription found on the Rua das Pedras Negras. Their plan is not known.", wiki: Olisipo}
+- {id: roman-circus, name: Circus of Olisipo, at: [38.71400, -9.13880], turn: 339, rank: 3, evidence: inferred,
+   shape: {kind: circus, length: 350, width: 75, height: 8, obelisks: 0}, phases: [[100, 400, whole]], built: "probably the 1st or 2nd century",
+   text: "A track for chariot races under today's Rossio and Praça da Figueira. Only pieces of it have been found, so its length is a guess.", wiki: Olisipo}
+
+# Al-Ushbuna, the Moorish town
+- {id: great-mosque, name: Great Mosque, at: [38.70982, -9.13280], turn: 275, rank: 2, evidence: inferred,
+   shape: {kind: cairene, width: 50, depth: 56, height: 9, court: [44, 20], plan: arcades, colour: plaster, minarets: [{at: [20, 26], height: 22}]},
+   phases: [[900, 1147, whole]], built: "probably in the 10th or 11th century",
+   text: "The main mosque of the Moorish town stood where the cathedral stands. Remains of it lie under the cathedral's cloister.", wiki: Lisbon_Cathedral}
+- {id: castle, name: São Jorge Castle, osm: w1382432568, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 10, towers: [[38.71362, -9.13396, 8, 14], [38.71357, -9.13358, 8, 14], [38.71363, -9.13303, 8, 14], [38.71422, -9.13307, 8, 14], [38.71427, -9.13346, 8, 14], [38.71426, -9.13372, 10, 20], [38.71410, -9.13387, 8, 14], [38.71379, -9.13388, 8, 14]]},
+   phases: [[1050, 1755, whole], [1755, 1938, ruin], [1940, now, whole]], built: "11th century, rebuilt by the kings from 1147, restored 1938 to 1940",
+   text: "The Moorish citadel on the highest hill of the old town, taken by Afonso I in 1147. The kings lived here until about 1500.", wiki: São_Jorge_Castle}
+
+# The Sé, Alfama and Graça
+- {id: se, name: Lisbon Cathedral, osm: r19372558, turn: 275, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 90, height: 22, transept: 40, towers: [30, 30]},
+   phases: [[1150, now, whole]], built: "begun in 1147, its Gothic cloister and chancel about 1300",
+   text: "The cathedral, built over the great mosque after the Christians took the city. Its two towers make it look like a fortress.", wiki: Lisbon_Cathedral}
+- {id: santo-antonio, name: Church of Saint Anthony, osm: w96319696, turn: 279, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 21, depth: 42, height: 16, single: true, tower: 6, towers: 26, colour: stone},
+   phases: [[1812, now, whole]], built: "1767 to 1812, after the earthquake",
+   text: "It stands where Saint Anthony of Padua is said to have been born, in about 1195.", wiki: Church_of_Saint_Anthony_of_Lisbon}
+- {id: casa-dos-bicos, name: Casa dos Bicos, at: [38.70916, -9.13264], turn: 165, rank: 3, evidence: standing,
+   shape: {kind: block, width: 23, depth: 15, height: 14, style: marble}, phases: [[1523, 1755, whole, {kind: block, width: 23, depth: 15, height: 18, style: marble}], [1755, 1983, whole, {kind: block, width: 23, depth: 15, height: 7, style: marble}], [1983, now, whole]],
+   built: "1523, its upper floors lost in 1755 and rebuilt in 1983",
+   text: "A house with a front of stones cut to points, built for a son of Afonso de Albuquerque. It now holds the José Saramago Foundation.", wiki: Casa_dos_Bicos}
+- {id: conceicao-velha, name: Church of Conceição Velha, osm: w96319788, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: church, width: 21, depth: 24, height: 15}, phases: [[1534, now, whole]], built: "about 1534, rebuilt after 1755",
+   text: "Only the south side of the old church of Misericórdia stood after the earthquake. Its carved Manueline portal is one of the finest in the city.", wiki: Church_of_Nossa_Senhora_da_Conceição_Velha}
+- {id: sao-miguel, name: Church of São Miguel, osm: w96758905, turn: 239, rank: 4, evidence: standing,
+   shape: {kind: church, width: 16, depth: 24, height: 13, towers: 20}, phases: [[1673, now, whole]], built: "1673, repaired after 1755",
+   text: "A parish church in the lanes of Alfama.", wiki: Alfama}
+- {id: santo-estevao, name: Church of Santo Estêvão, osm: w142915549, turn: 280, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 30, height: 14, single: true, tower: 6, towers: 24, colour: plaster},
+   phases: [[1733, now, whole]], built: "rebuilt from 1733 on a church of the 12th century",
+   text: "A baroque church on the hill above Alfama.", wiki: Igreja_de_Santo_Estêvão_(Lisbon)}
+- {id: sao-vicente, name: São Vicente de Fora, osm: r3310877, turn: 263, rank: 1, evidence: standing,
+   shape: {kind: church, width: 34, depth: 80, height: 27, towers: 42, facade: true},
+   phases: [[1147, 1582, whole, {kind: church, width: 20, depth: 45, height: 14}], [1629, now, whole]], built: "1582 to 1629, on a monastery founded in 1147",
+   text: "A monastery outside the walls, founded by Afonso I for the crusaders who fell taking the city. The church of today was planned in the time of Philip II.", wiki: Monastery_of_São_Vicente_de_Fora}
+- {id: santa-engracia, name: Church of Santa Engrácia, osm: w9253917, turn: 239, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 56, depth: 56, height: 26, towers: 36, tower: 10, dome: {diameter: 24, top: 80}, colour: stone},
+   phases: [[1682, 1966, early, {kind: baroque, width: 56, depth: 56, height: 26, towers: 36, tower: 10, colour: stone}], [1966, now, whole]],
+   built: "begun in 1682, its dome finished only in 1966",
+   text: "It took so long to build that 'works of Santa Engrácia' means an endless task in Portuguese. It is the National Pantheon since 1916.", wiki: Church_of_Santa_Engrácia}
+- {id: graca, name: Graça Convent, osm: r3324508, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1271, now, whole]], built: "founded in 1271, rebuilt after 1755",
+   text: "An Augustinian convent on one of the highest hills of the city. The view from its square is one of the best known.", wiki: Graça_Convent}
+- {id: madre-de-deus, name: Madre de Deus Convent, osm: w1451054089, turn: 222, rank: 3, evidence: standing,
+   shape: {kind: church, width: 11, depth: 44, height: 14}, phases: [[1509, now, whole]], built: "founded in 1509 by Queen Leonor, rebuilt after 1755",
+   text: "A convent of Poor Clares, with a gilded church. It holds the National Tile Museum.", wiki: National_Museum_of_the_Azulejo}
+- {id: santos-o-novo, name: Santos-o-Novo, osm: r3174204, turn: 208, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1609, now, whole]], built: "1609 to the 18th century",
+   text: "A convent of the knights of Santiago above the river, one of the longest buildings of the old city.", wiki: Lisbon}
+- {id: beato, name: Convent of Beato, osm: w137622216, turn: 237, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1455, now, whole]], built: "1455, rebuilt in the 16th century",
+   text: "A convent by the river, later a biscuit factory and now a place for events.", wiki: Convent_of_Beato_António}
+- {id: santa-apolonia, name: Santa Apolónia station, osm: w9254766, turn: 221, rank: 3, evidence: standing,
+   shape: {kind: block, width: 51, depth: 156, height: 15, style: plaster, roof: hip}, phases: [[1865, now, whole]], built: "1865",
+   text: "The terminus of the lines from the north and east, opened in 1865.", wiki: Santa_Apolónia_railway_station}
+
+# The Baixa, Rossio and Chiado
+- {id: ribeira-palace, name: Ribeira Palace, at: [38.70712, -9.13790], turn: 69, rank: 1, evidence: inferred,
+   shape: {kind: palace, width: 150, depth: 70, height: 18, courts: 2, wing: 14, colour: plaster, roof: tiles},
+   phases: [[1505, 1755, whole]], built: "1505 for Manuel I, enlarged until the 18th century",
+   text: "The royal palace by the river, which gave its square the name Terreiro do Paço. The earthquake destroyed it with its library of 70,000 books.", wiki: Ribeira_Palace}
+- {id: terzi-tower, name: Tower of the Ribeira Palace, at: [38.70640, -9.13730], turn: 159, rank: 2, evidence: inferred,
+   shape: {kind: tower, side: 28, height: 40, stone: true}, phases: [[1619, 1755, whole]], built: "planned by Filippo Terzi, finished about 1619",
+   text: "A square tower under a dome at the river's edge, built for Philip II when he ruled Portugal.", wiki: Ribeira_Palace}
+- {id: opera-tejo, name: Ópera do Tejo, at: [38.70700, -9.13920], turn: 159, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 75, height: 22, style: columns}, phases: [[1754, 1755, whole]], built: "1752 to 1755",
+   text: "An opera house beside the palace that opened on 31 March 1755. It was lost seven months later in the earthquake.", wiki: Ópera_do_Tejo}
+- {id: comercio-east, name: Praça do Comércio, east side, at: [38.70786, -9.13533], turn: 249, rank: 2, evidence: standing,
+   shape: {kind: block, width: 180, depth: 30, height: 18, style: arches}, phases: [[1775, now, whole]], built: "1759 to 1775, some parts in the 19th century",
+   text: "Arcades on three sides of the square, built after the earthquake for the ministries, the customs and the stock exchange.", wiki: Praça_do_Comércio}
+- {id: comercio-west, name: Praça do Comércio, west side, at: [38.70718, -9.13759], turn: 69, rank: 3, evidence: standing,
+   shape: {kind: block, width: 180, depth: 30, height: 18, style: arches}, phases: [[1775, now, whole]], built: "1759 to 1775",
+   text: "It stands on part of the site of the Ribeira Palace.", wiki: Praça_do_Comércio}
+- {id: comercio-north-west, name: Praça do Comércio, north side, at: [38.70826, -9.13741], turn: 159, rank: 4, evidence: standing,
+   shape: {kind: block, width: 80, depth: 30, height: 18, style: arches}, phases: [[1775, now, whole]], built: "1759 to 1775",
+   text: "The north side of the square, beside the arch to Rua Augusta.", wiki: Praça_do_Comércio}
+- {id: comercio-north-east, name: Praça do Comércio, north side, at: [38.70862, -9.13623], turn: 159, rank: 4, evidence: standing,
+   shape: {kind: block, width: 80, depth: 30, height: 18, style: arches}, phases: [[1775, now, whole]], built: "1759 to 1775",
+   text: "The north side of the square, beside the arch to Rua Augusta.", wiki: Praça_do_Comércio}
+- {id: rua-augusta-arch, name: Rua Augusta Arch, osm: w41683195, turn: 163, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 30, depth: 14, height: 30, openings: 1}, phases: [[1875, now, whole]], built: "planned in 1759, finished in 1875",
+   text: "The gate from the Praça do Comércio into the Baixa. Its statues show Glory crowning Genius and Valour.", wiki: Rua_Augusta_Arch}
+- {id: jose-i, name: Statue of José I, at: [38.70752, -9.13646], turn: 159, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 14}, phases: [[1775, now, whole]], built: "1775, by Joaquim Machado de Castro",
+   text: "The king in whose reign the city was rebuilt rides in the middle of the square.", wiki: Statue_of_José_I_of_Portugal}
+- {id: city-hall, name: Lisbon City Hall, osm: w95417254, turn: 73, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 49, depth: 44, height: 20, courts: 1, wing: 12, colour: plaster, roof: tiles}, phases: [[1880, now, whole]], built: "1865 to 1880",
+   text: "The city's republic was proclaimed from its balcony on 5 October 1910.", wiki: Lisbon_City_Hall}
+- {id: sao-carlos, name: São Carlos Theatre, osm: w96321688, turn: 354, rank: 3, evidence: standing,
+   shape: {kind: block, width: 36, depth: 64, height: 20, style: columns}, phases: [[1793, now, whole]], built: "1792 to 1793",
+   text: "The opera house built by merchants after the earthquake, on the model of La Scala in Milan.", wiki: Teatro_Nacional_de_São_Carlos}
+- {id: loreto, name: Church of Loreto, osm: w96359446, turn: 6, rank: 4, evidence: standing,
+   shape: {kind: church, width: 21, depth: 44, height: 16}, phases: [[1522, now, whole]], built: "1518 to 1522, rebuilt in 1785",
+   text: "The church of the Italian merchants, on the Chiado.", wiki: Chiado}
+- {id: carmo, name: Carmo Convent, osm: w96301719, turn: 230, rank: 1, evidence: standing,
+   shape: {kind: church, width: 26, depth: 70, height: 24}, phases: [[1423, 1755, whole], [1755, now, ruin]], built: "1389 to 1423",
+   text: "A Gothic church founded by Nuno Álvares Pereira. The earthquake brought down its roof, and its nave was left open to the sky.", wiki: Carmo_Convent}
+- {id: santa-justa, name: Santa Justa Lift, osm: w115238861, turn: 74, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 8, height: 45}, phases: [[1902, now, whole]], built: "1900 to 1902, by Raoul Mesnier du Ponsard",
+   text: "An iron tower with a lift from the Baixa up to the Carmo.", wiki: Santa_Justa_Lift}
+- {id: sao-roque, name: Church of São Roque, osm: w1350027072, turn: 177, rank: 2, evidence: standing,
+   shape: {kind: church, width: 28, depth: 48, height: 18}, phases: [[1565, now, whole]], built: "second half of the 16th century",
+   text: "The first Jesuit church in Portugal. It came through the earthquake almost unharmed.", wiki: Igreja_de_São_Roque}
+- {id: estaus, name: Estaus Palace, at: [38.71478, -9.13977], turn: 162, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 30, height: 16, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[1450, 1836, whole]], built: "about 1449",
+   text: "A palace for foreign guests on the north side of the Rossio. It became the seat of the Inquisition, and later burned.", wiki: Estaus_Palace}
+- {id: d-maria-ii, name: D. Maria II National Theatre, osm: w77473968, turn: 162, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 61, depth: 29, height: 16, columns: 6, porch: [24, 6]}, phases: [[1846, now, whole]], built: "1842 to 1846",
+   text: "The national theatre, built where the Estaus Palace had been. Fire gutted it in 1964 and it opened again in 1978.", wiki: D._Maria_II_National_Theatre}
+- {id: todos-os-santos, name: Royal Hospital of All Saints, at: [38.71380, -9.13810], turn: 249, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 90, depth: 110, height: 14, courts: 4, wing: 12, colour: plaster, roof: tiles}, phases: [[1504, 1755, whole]], built: "1492 to 1504",
+   text: "The great hospital on the east side of the Rossio, with its church facing the square. The earthquake ruined it, and its last walls came down in 1775.", wiki: Hospital_Real_de_Todos-os-Santos}
+- {id: pedro-iv, name: Column of Pedro IV, at: [38.71380, -9.13937], turn: 159, rank: 2, evidence: standing,
+   shape: {kind: column, height: 27, diameter: 2.4}, phases: [[1870, now, whole]], built: "1870",
+   text: "A column in the middle of the Rossio with the first constitutional king on top.", wiki: Column_of_Pedro_IV}
+- {id: sao-domingos, name: Church of São Domingos, osm: w95408993, turn: 294, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 84, height: 20}, phases: [[1241, now, whole]], built: "1241, rebuilt after 1531 and from 1755 to 1807",
+   text: "Once the largest church of the city and a seat of the Inquisition. It keeps the scars of the fire of 1959.", wiki: Igreja_de_São_Domingos_(Lisbon)}
+- {id: rossio-station, name: Rossio station, osm: w96530649, turn: 146, rank: 2, evidence: standing,
+   shape: {kind: block, width: 83, depth: 46, height: 24, style: arches}, phases: [[1890, now, whole]], built: "1886 to 1890",
+   text: "A station with a front in the style of Manuel I. Its trains leave through a tunnel under the city towards Sintra.", wiki: Rossio_railway_station}
+- {id: santo-antao, name: São José Hospital, osm: r8383242, turn: 249, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1593, now, whole]], built: "1579 as the Jesuit college of Santo Antão, a hospital since 1775",
+   text: "The great Jesuit college of the city became its main hospital after the Jesuits were expelled.", wiki: São_José_Hospital}
+- {id: coliseu, name: Coliseu dos Recreios, osm: w96390844, turn: 232, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 70, height: 20, dome: 12, surface: concrete}, phases: [[1890, now, whole]], built: "1890",
+   text: "A hall for circus, concerts and opera under an iron dome.", wiki: Coliseu_dos_Recreios}
+- {id: foz-palace, name: Foz Palace, osm: w96188746, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1777, now, whole]], built: "begun in 1777",
+   text: "A palace on the west side of the Restauradores square.", wiki: Restauradores_Square}
+- {id: restauradores, name: Monument to the Restorers, at: [38.71576, -9.14170], turn: 162, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 30}, phases: [[1886, now, whole]], built: "1886",
+   text: "An obelisk for the restoration of Portugal's independence from Spain in 1640.", wiki: Restauradores_Square}
+- {id: academia, name: Lisbon Academy of Sciences, osm: r3280489, turn: 174, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1615, now, whole]], built: "the Convent of Jesus of 1615, the Academy since 1834",
+   text: "A Franciscan convent that holds the Academy of Sciences.", wiki: Lisbon_Academy_of_Sciences}
+- {id: ribeira-market, name: Mercado da Ribeira, osm: w39729235, turn: 181, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1882, now, whole]], built: "1882, its hall of today from 1930",
+   text: "The city's main market. Half of it is a food hall since 2014.", wiki: Time_Out_Market_Lisboa}
+- {id: sul-sueste, name: South and Southeast station, at: [38.70671, -9.13395], turn: 339, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 32, height: 12, style: plaster}, phases: [[1932, now, whole]], built: "1929 to 1932",
+   text: "The ferry station for the trains to the south, with tiles of the towns it served.", wiki: South_and_Southeast_railway_station}
+
+# Bairro Alto, Estrela, Lapa and Amoreiras
+- {id: sao-bento, name: São Bento Palace, osm: r6456903, turn: 116, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 117, depth: 60, height: 24, columns: 8, porch: [44, 8], storey: 6, colour: white},
+   phases: [[1615, 1834, whole, {kind: palace, width: 117, depth: 120, height: 18, courts: 2, wing: 14, colour: plaster, roof: tiles}], [1834, now, whole]],
+   built: "a Benedictine monastery from 1598, the parliament since 1834",
+   text: "The seat of the Assembly of the Republic. The monastery got its portico and front in the 19th century.", wiki: São_Bento_Palace}
+- {id: estrela, name: Estrela Basilica, osm: w96359439, turn: 194, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 41, depth: 66, height: 22, towers: 40, tower: 8, dome: {diameter: 14, top: 49}, colour: stone},
+   phases: [[1790, now, whole]], built: "1779 to 1790, for Queen Maria I",
+   text: "The queen built it in thanks for the birth of a son. Its white dome can be seen from much of the city.", wiki: Estrela_Basilica}
+- {id: mnaa, name: National Museum of Ancient Art, osm: w98656587, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1700, now, whole]], built: "the Alvor Palace of the 17th century, enlarged in 1940",
+   text: "The national gallery of old art, in a palace above the river at Janelas Verdes.", wiki: National_Museum_of_Ancient_Art}
+- {id: necessidades, name: Necessidades Palace, osm: r12988834, turn: 130, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1750, now, whole]], built: "1745 to 1750, for João V",
+   text: "A royal palace and the home of the last kings until 1910. It is the Ministry of Foreign Affairs.", wiki: Necessidades_Palace}
+- {id: synagogue, name: Lisbon Synagogue, osm: w96715411, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1904, now, whole]], built: "1902 to 1904",
+   text: "The first synagogue built in Portugal since the Jews were expelled in 1497.", wiki: Lisbon_Synagogue}
+- {id: mae-dagua, name: "Mãe d'Água das Amoreiras", osm: w95408856, turn: 42, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 45, height: 20, style: marble}, phases: [[1834, now, whole]], built: "begun in 1746, finished in 1834",
+   text: "The reservoir at the end of the Águas Livres Aqueduct, from which water went out to the city's fountains.", wiki: Águas_Livres_Aqueduct}
+- {id: amoreiras, name: Amoreiras towers, osm: w96502767, turn: 117, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 42, depth: 42, height: 75, form: stepped}, phases: [[1985, now, whole]], built: "1985, by Tomás Taveira",
+   text: "A shopping centre with office towers in pink and blue, the city's best-known postmodern buildings.", wiki: Tomás_Taveira}
+- {id: amoreiras-1, name: Amoreiras towers, osm: w96502765, turn: 37, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 39, depth: 39, height: 70, form: stepped}, phases: [[1985, now, whole]], built: "1985, by Tomás Taveira",
+   text: "One of the three office towers of the Amoreiras.", wiki: Tomás_Taveira}
+- {id: amoreiras-3, name: Amoreiras towers, osm: w96502775, turn: 37, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 39, depth: 39, height: 70, form: stepped}, phases: [[1985, now, whole]], built: "1985, by Tomás Taveira",
+   text: "One of the three office towers of the Amoreiras.", wiki: Tomás_Taveira}
+- {id: pombal, name: Marquis of Pombal monument, at: [38.72527, -9.15002], turn: 159, rank: 2, evidence: standing,
+   shape: {kind: column, height: 40, diameter: 5}, phases: [[1934, now, whole]], built: "1917 to 1934",
+   text: "The minister who rebuilt the city after the earthquake stands on a column at the top of the Avenida da Liberdade, with a lion at his side.", wiki: Marquis_of_Pombal_Square}
+
+# Avenidas Novas and the north
+- {id: gulbenkian, name: Calouste Gulbenkian Foundation, osm: w39784735, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1969, now, whole]], built: "1962 to 1969",
+   text: "The foundation of the oil magnate Calouste Gulbenkian, with its museum and concert hall in a park.", wiki: Calouste_Gulbenkian_Museum}
+- {id: mosque, name: Central Mosque of Lisbon, osm: r12687531, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 40, depth: 40, height: 12, dome: 16, top: 26, halves: 0, colour: white, minarets: [{at: [18, 18], height: 35}]},
+   phases: [[1985, now, whole]], built: "1978 to 1985",
+   text: "The main mosque of the city's Muslims.", wiki: Central_Mosque_of_Lisbon}
+- {id: fatima, name: Church of Our Lady of the Rosary of Fátima, osm: w206201929, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: church, width: 39, depth: 65, height: 20, tower: {x: 15, y: 25, side: 7, height: 40}}, phases: [[1938, now, whole]], built: "1934 to 1938, by Porfírio Pardal Monteiro",
+   text: "A modern church with stained glass by Almada Negreiros.", wiki: Church_of_Our_Lady_of_the_Rosary_of_Fátima}
+- {id: campo-pequeno, name: Campo Pequeno Bullring, osm: r8872281, turn: 159, rank: 2, evidence: standing,
+   shape: {kind: amphitheatre, length: 86, width: 86, height: 20, arena: [60, 60], storeys: 2}, phases: [[1892, now, whole]], built: "1890 to 1892",
+   text: "A bullring of red brick with onion domes in a Moorish style. A shopping centre lies under it since 2006.", wiki: Campo_Pequeno_Bullring}
+- {id: galveias, name: Galveias Palace, osm: w97694753, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1700, now, whole]], built: "late 17th century",
+   text: "A country house of the Távora family, now a library beside the bullring.", wiki: Galveias_Palace}
+- {id: fronteira, name: Fronteira Palace, osm: w145116280, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1672, now, whole]], built: "1670 to 1672",
+   text: "A country house below Monsanto, known for the tiles of its gardens.", wiki: Palace_of_the_Marquises_of_Fronteira}
+- {id: sao-domingos-benfica, name: Convent of São Domingos de Benfica, osm: r5900311, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1399, now, whole]], built: "founded in 1399, rebuilt in the 17th century",
+   text: "A Dominican convent, now the Military College.", wiki: São_Domingos_de_Benfica}
+- {id: torre-do-tombo, name: Torre do Tombo, osm: w54753984, turn: 68, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: travertine, roof: flat}, phases: [[1990, now, whole]], built: "1990",
+   text: "The national archive, named after a tower of the castle where it was kept until 1755.", wiki: Torre_do_Tombo_National_Archive}
+- {id: reitoria, name: Rectory of the University of Lisbon, osm: r3177188, turn: 68, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[1961, now, whole]], built: "1961, by Porfírio Pardal Monteiro",
+   text: "The head building of the university, at the top of its campus.", wiki: University_of_Lisbon}
+- {id: santa-maria-hospital, name: Santa Maria Hospital, at: [38.74859, -9.16085], turn: 68, rank: 4, evidence: standing,
+   shape: {kind: block, width: 230, depth: 60, height: 40, style: concrete}, phases: [[1953, now, whole]], built: "1940 to 1953",
+   text: "The largest hospital in Portugal, built with the medical school.", wiki: Hospital_de_Santa_Maria}
+- {id: luz, name: Estádio da Luz, osm: w71229178, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 250, width: 206, height: 42, field: [105, 68], roof: true},
+   phases: [[1954, 2003, whole, {kind: stadium, length: 250, width: 200, height: 28, field: [105, 68]}], [2003, now, whole]], built: "1954, rebuilt beside the old one in 2003",
+   text: "The ground of Benfica. The old stadium held more than 120,000 people at its largest.", wiki: Estádio_da_Luz}
+- {id: alvalade, name: Estádio José Alvalade, osm: w657418772, turn: 13, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 214, width: 205, height: 42, field: [105, 68], roof: true},
+   phases: [[1956, 2003, whole, {kind: stadium, length: 220, width: 190, height: 24, field: [105, 68]}], [2003, now, whole]], built: "1956, rebuilt beside the old one in 2003",
+   text: "The ground of Sporting, rebuilt for Euro 2004.", wiki: Estádio_José_Alvalade}
+- {id: odivelas, name: Monastery of Odivelas, osm: r6032573, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1305, now, whole]], built: "1295 to 1305, for King Dinis",
+   text: "A Cistercian convent where King Dinis lies buried.", wiki: Monastery_of_São_Dinis_de_Odivelas}
+- {id: queluz, name: Palace of Queluz, osm: r3124941, turn: 233, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1760, now, whole]], built: "1747 to the 1790s",
+   text: "A rococo summer palace of the royal family, where Maria I lived after her mind failed.", wiki: Palace_of_Queluz}
+
+# Alcântara, Belém and Ajuda
+- {id: santo-amaro, name: Santo Amaro chapel, at: [38.70211, -9.18262], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 14, height: 8, dome: 5}, phases: [[1549, now, whole]], built: "1549",
+   text: "A round chapel on a hill above Alcântara, with tiles of the 16th century.", wiki: "Alcântara,_Lisbon"}
+- {id: bridge-25-abril, name: 25 de Abril Bridge, at: [38.68996, -9.17730], turn: 350, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 1013, side: 483, width: 24, deck: 70, height: 190, red: true}, phases: [[1966, now, whole]], built: "1962 to 1966",
+   text: "A suspension bridge over the Tagus, first named after Salazar and renamed for the revolution of 25 April 1974. Trains run on a lower deck since 1999.", wiki: 25_de_Abril_Bridge}
+- {id: central-tejo, name: Tejo Power Station, osm: w522306708, turn: 177, rank: 3, evidence: standing,
+   shape: {kind: power, width: 122, depth: 55, height: 26, top: 50, chimneys: [[-40, -10], [-20, -10], [0, -10], [20, -10]]},
+   phases: [[1914, now, whole]], built: "from 1914 on the site of a plant of 1909, enlarged until 1951",
+   text: "The coal power station that lit Lisbon until 1972. It is part of the MAAT.", wiki: Tejo_Power_Station}
+- {id: maat, name: Museum of Art, Architecture and Technology, osm: r11381632, turn: 174, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: marble, roof: paving}, phases: [[2016, now, whole]], built: "2016, by Amanda Levete",
+   text: "A low curved museum by the river, clad in white tiles. People can walk over its roof.", wiki: "Museum_of_Art,_Architecture_and_Technology"}
+- {id: cordoaria, name: Cordoaria Nacional, osm: r3258277, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1779, now, whole]], built: "1771 to 1779",
+   text: "The royal rope works, two buildings more than 350 metres long, where ropes for the navy were made.", wiki: Cordoaria_Nacional}
+- {id: ajuda, name: Palace of Ajuda, osm: r6053715, turn: 88, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 128, depth: 108, height: 22, courts: 1, wing: 22, colour: travertine, roof: flat},
+   phases: [[1796, 1861, early], [1861, 2021, whole, {kind: palace, width: 128, depth: 80, height: 22, courts: 1, wing: 22, colour: travertine, roof: flat}], [2021, now, whole]],
+   built: "begun in 1796, its west wing closed only in 2021",
+   text: "A neoclassical palace that was never finished as planned. Kings lived in it from 1861.", wiki: Palace_of_Ajuda}
+- {id: real-barraca, name: Real Barraca, at: [38.70763, -9.19783], turn: 88, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 60, height: 12, courts: 1, wing: 14, colour: plaster, roof: tiles}, phases: [[1761, 1794, whole]], built: "1756 to 1761",
+   text: "A palace of wood where José I lived after the earthquake. It burned in 1794.", wiki: Palace_of_Ajuda}
+- {id: memoria, name: Igreja da Memória, osm: w375312003, turn: 272, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 34, height: 14, dome: {diameter: 10, top: 30}, colour: stone}, phases: [[1779, now, whole]], built: "1760 to 1779",
+   text: "A church built where José I survived an attempt on his life in 1758. The Marquis of Pombal is buried in it.", wiki: Igreja_da_Memória}
+- {id: belem-palace, name: Belém Palace, osm: r15475183, turn: 167, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 71, depth: 69, height: 14, courts: 1, wing: 14, colour: plaster, roof: tiles}, phases: [[1726, now, whole]], built: "about 1559, bought by João V in 1726",
+   text: "A pink palace facing the river, the home of the President of the Republic.", wiki: Belém_Palace}
+- {id: picadeiro, name: Royal Riding School, osm: r15475185, turn: 169, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1787, now, whole]], built: "1787",
+   text: "The riding hall of the palace, where the coaches of the kings were shown from 1905.", wiki: National_Coach_Museum}
+- {id: coach-museum, name: National Coach Museum, osm: r5363219, turn: 216, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[2015, now, whole]], built: "2015, by Paulo Mendes da Rocha",
+   text: "A raised white box that holds the royal coaches since 2015.", wiki: National_Coach_Museum}
+- {id: jeronimos, name: Jerónimos Monastery, osm: r11318402, turn: 251, rank: 1, evidence: standing,
+   shape: {kind: church, width: 45, depth: 95, height: 25, tower: {x: 18, y: -38, side: 10, height: 40}},
+   phases: [[1510, 1601, ruin], [1601, now, whole]], built: "1501 to 1601, for Manuel I",
+   text: "The monastery the king built where Vasco da Gama set out for India, paid for by the spice trade. Vasco da Gama and Luís de Camões lie in its church.", wiki: Jerónimos_Monastery}
+- {id: jeronimos-cloister, name: Jerónimos Monastery, cloister, at: [38.69811, -9.20600], turn: 161, rank: 3, evidence: standing,
+   shape: {kind: court, width: 55, depth: 55, height: 14, porch: 6, ground: grass}, phases: [[1544, now, whole]], built: "1517 to 1544",
+   text: "A cloister of two storeys, carved with ropes, plants and sea creatures in the style of Manuel I.", wiki: Jerónimos_Monastery}
+- {id: jeronimos-wing, name: Jerónimos Monastery, west wing, at: [38.69760, -9.20730], turn: 161, rank: 3, evidence: standing,
+   shape: {kind: block, width: 170, depth: 20, height: 16, style: arches}, phases: [[1600, now, whole]], built: "the dormitory of the 16th century, given its front about 1850",
+   text: "The long wing west of the church. It holds the Archaeology and Navy museums.", wiki: Jerónimos_Monastery}
+- {id: sao-jeronimo, name: Restelo Hermitage, osm: w176257624, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 8, depth: 18, height: 9}, phases: [[1514, now, whole]], built: "1514",
+   text: "A small chapel of the monks, high above Belém.", wiki: Restelo_Hermitage}
+- {id: ccb, name: Belém Cultural Center, osm: r10093261, turn: 162, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: paving}, phases: [[1992, now, whole]], built: "1988 to 1992, by Vittorio Gregotti and Manuel Salgado",
+   text: "A centre for the arts, built for Portugal's first presidency of the European Union.", wiki: Belém_Cultural_Center}
+- {id: padrao, name: Monument of the Discoveries, osm: w152327819, turn: 167, rank: 1, evidence: standing,
+   shape: {kind: padrao, width: 20, depth: 46, height: 52}, phases: [[1940, 1943, whole], [1960, now, whole]], built: "1940 for an exhibition, demolished in 1943, rebuilt in stone 1958 to 1960",
+   text: "A ship's prow with Henry the Navigator and 32 other figures of the age of discoveries, looking out to the river. The first one was a temporary monument for the exhibition of 1940.", wiki: Monument_of_the_Discoveries}
+- {id: bom-sucesso, name: Fort of Bom Sucesso, osm: w186267353, turn: 225, rank: 4, evidence: standing,
+   shape: {kind: fort, wall: 6, towers: [[38.69191, -9.21746, 4, 7], [38.69217, -9.21697, 4, 7], [38.69247, -9.21756, 4, 7], [38.69286, -9.21837, 4, 7], [38.69330, -9.21843, 4, 7], [38.69330, -9.21874, 4, 7], [38.69258, -9.21862, 4, 7]]},
+   phases: [[1782, now, whole]], built: "1780 to 1782",
+   text: "A low battery that guarded the river beside the Tower of Belém.", wiki: Fort_of_Bom_Sucesso}
+- {id: belem-tower, name: Belém Tower, osm: w24341353, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: belem, width: 12, depth: 42, height: 30, bastion: [24, 30, 9]}, phases: [[1519, now, whole]], built: "finished in 1519, by Francisco de Arruda",
+   text: "A fort built in the river to guard the way into Lisbon. The shore has since moved out to it.", wiki: Belém_Tower}
+- {id: champalimaud, name: Champalimaud Foundation, osm: w155331041, turn: 223, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[2010, now, whole]], built: "2010, by Charles Correa",
+   text: "A centre for research on cancer and the brain, where the Tagus meets the sea.", wiki: Champalimaud_Foundation}
+- {id: restelo-stadium, name: Estádio do Restelo, osm: w28355917, turn: 161, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 220, width: 170, height: 15, field: [105, 68]}, phases: [[1956, now, whole]], built: "1956",
+   text: "The ground of Belenenses, open to the river on one side.", wiki: Estádio_do_Restelo}
+- {id: monsanto-tower, name: Monsanto Tower, osm: w193025303, turn: 111, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 34, depth: 33, height: 120, form: bullet}, phases: [[2001, now, whole]], built: "2001",
+   text: "An office tower in Algés, the tallest building of the city's area.", wiki: Monsanto_Tower}
+- {id: estadio-nacional, name: Estádio Nacional, osm: w36615985, turn: 123, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 240, width: 200, height: 16, field: [105, 68]}, phases: [[1944, now, whole]], built: "1939 to 1944",
+   text: "The national stadium in the valley of the Jamor, where the cup final is played.", wiki: Estádio_Nacional}
+
+# Parque das Nações, the ground of Expo 98
+- {id: oriente, name: Oriente Station, osm: w1437052582, turn: 75, rank: 2, evidence: standing,
+   shape: {kind: crystal, width: 238, depth: 78, height: 25}, phases: [[1998, now, whole]], built: "1998, by Santiago Calatrava",
+   text: "A station whose platforms lie under a forest of white steel trees.", wiki: Oriente_Station}
+- {id: oceanario, name: Lisbon Oceanarium, at: [38.76352, -9.09372], turn: 73, rank: 2, evidence: standing,
+   shape: {kind: block, width: 60, depth: 60, height: 24, style: concrete}, phases: [[1998, now, whole]], built: "1998, by Peter Chermayeff",
+   text: "A great aquarium on a pier in a dock, built for Expo 98.", wiki: Lisbon_Oceanarium}
+- {id: pavilhao-portugal, name: Portugal Pavilion, osm: r3266709, turn: 94, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1998, now, whole]], built: "1998, by Álvaro Siza",
+   text: "Its square is covered by a thin roof of concrete that hangs like a sheet between two porticoes.", wiki: Pavilhão_de_Portugal}
+- {id: meo-arena, name: MEO Arena, osm: w821784762, turn: 4, rank: 3, evidence: standing,
+   shape: {kind: egg, width: 232, depth: 150, height: 35}, phases: [[1998, now, whole]], built: "1998",
+   text: "The largest indoor arena of the country, shaped like the upturned hull of a ship. It was the Utopia Pavilion of Expo 98.", wiki: MEO_Arena}
+- {id: vasco-da-gama-tower, name: Vasco da Gama Tower, osm: w1387098203, turn: 92, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 20, height: 145, form: blade}, phases: [[1998, now, whole]], built: "1998, a hotel added at its foot in 2012",
+   text: "A tower shaped like the sail of a caravel, the tallest structure in Lisbon.", wiki: Vasco_da_Gama_Tower}
+- {id: bridge-vasco-da-gama, name: Vasco da Gama Bridge, at: [38.78584, -9.08807], turn: 98, rank: 2, evidence: standing, base: low,
+   shape: {kind: hanging, length: 420, side: 203, width: 31, deck: 50, height: 150, stayed: true}, phases: [[1998, now, whole]], built: "1995 to 1998",
+   text: "The main span of a bridge more than 12 kilometres long across the estuary. Its cables run straight from two towers.", wiki: Vasco_da_Gama_Bridge}
+
+# Across the river
+- {id: cristo-rei, name: Christ the King, osm: w87891338, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: cristo, height: 110, foot: 82}, phases: [[1959, now, whole]], built: "1949 to 1959",
+   text: "A statue of Christ with open arms, which Portugal's bishops vowed to build if the country stayed out of the Second World War.", wiki: Christ_the_King_(Almada)}
+- {id: almada-castle, name: Castle of Almada, osm: r9681528, turn: 338, rank: 3, evidence: standing,
+   shape: {kind: fort, wall: 8, towers: [[38.68470, -9.15657, 6, 10], [38.68440, -9.15626, 6, 10], [38.68434, -9.15587, 6, 10], [38.68479, -9.15510, 6, 10], [38.68529, -9.15500, 6, 10], [38.68494, -9.15616, 6, 10]]},
+   phases: [[1150, now, whole]], built: "a Moorish castle, rebuilt after 1147 and again after 1755",
+   text: "A castle on the cliff of Almada, across the river from Lisbon.", wiki: Castle_of_Almada}
