@@ -82,6 +82,12 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
   style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
   style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
+  // log (wooden houses of Russia, grey with age), pastel (plastered houses of Moscow under iron roofs painted green and red),
+  // stalinka (flats of the 1930s to 1950s), panel (flats of concrete panels from 1955 on)
+  style(MATERIAL.windows, 3.6, 3.2, some('#8d7a64', '#7f6d59', '#9a8770', '#76685a', '#a08c72', '#86705a'), { tiled: 97, roofs: some('#837d74', '#77716a', '#8c8579', '#6f6a64', '#7d6a58'), flats: some('#837d74', '#77716a') }),
+  style(MATERIAL.windows, 3.5, 4.2, some('#e6cc84', '#ead9a6', '#ddb0a0', '#bfcac6', '#c6d2b0', '#ece4d4', '#dca684', '#e2c290'), { tiled: 92, roofs: some('#5f7d60', '#6d8a66', '#8e5040', '#9b5c46', '#86898b', '#577261', '#a0644c'), flats: some('#7f8486', '#8a8f90', '#6f7a72') }),
+  style(MATERIAL.windows, 3.1, 3.5, some('#dcc8a2', '#cfb68e', '#d9b9a0', '#c9a27f', '#e3d6bc', '#c4b49c', '#d6b98a'), { tiled: 25, roofs: some('#7a7e80', '#6e7274', '#86898a'), flats: some('#7f8283', '#8b8d8c', '#747778') }),
+  style(MATERIAL.flats, 3.2, 2.8, some('#dedcd6', '#d2d0c8', '#e6e2da', '#c9cdcc', '#d8d0c2', '#bfc6c8', '#e0d8cc', '#cdd2cf'), { flats: some('#76746f', '#83817b', '#6c6b67', '#8c8983') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

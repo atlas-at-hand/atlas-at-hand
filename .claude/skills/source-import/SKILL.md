@@ -200,6 +200,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The whole country from Geofabrik, as it was on 1 January 2026. The western suburbs of Athens have streets but few houses: from Perama to Korydallos about one in ten of those that Overture has, and in Haidari about half. Compare the outlines with the built ground of GHS-BUILT-S per square kilometre before trusting an extract, because the map looks whole from its streets.
 - Ruins and foundations are tagged `building` too, so leave out what lies on a `historic=archaeological_site`, or it becomes a block of flats.
 
+### openstreetmap-central-russia-2026
+
+- The Central Federal District from Geofabrik, as it was on 1 January 2026, 0.85 GB. Moscow is well mapped. Of the 121,936 buildings around it, 78,243 have `building:levels`, 22,155 a `start_date` and only 1,994 a `height`.
+- The Kremlin wall is a multipolygon of 16 pieces between the towers (r17256358), and other pieces of wall are `building=wall`. Some monasteries' whole grounds are `building=monastery`. Leave both out of the houses (`derivations/moscow/modern.py`).
+- The Vodootvodny Canal is only `waterway` lines inside the river's area, with no area of its own.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.

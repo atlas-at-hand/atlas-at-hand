@@ -226,6 +226,25 @@ describe('shapes', () => {
     expect(top({ ...mosque, court: [35, 32], domes: [{ at: [0, -62], diameter: 21, top: 52 }] })).toBeGreaterThan(51);
   });
 
+  it('builds the churches and towers of Moscow as high as they are', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape']) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+    };
+    expect(top({ kind: 'onion', width: 25, depth: 33, height: 20, top: 45, domes: 5, dome: 9 })).toBeCloseTo(45, -1);
+    expect(top({ kind: 'tented', width: 11, height: 22, top: 62 })).toBeCloseTo(62, -1);
+    expect(top({ kind: 'kremlin', side: 13, height: 40, top: 80, tiers: 3, star: true })).toBeCloseTo(80, 0);
+    expect(top({ kind: 'kremlin', side: 18, height: 13.5, round: true })).toBeLessThan(17);
+    expect(top({ kind: 'kremlin', side: 8, height: 15, top: 32, tiers: 1, pair: 18 })).toBeCloseTo(32, 0);
+    expect(top({ kind: 'belfry', side: 21, height: 81, tiers: 3 })).toBeCloseTo(81, 0);
+    expect(top({ kind: 'vysotka', width: 75, depth: 55, height: 120, top: 240, wings: [160, 80, 55] })).toBeCloseTo(240, 0);
+    expect(top({ kind: 'hyperboloid', diameter: 40, height: 160, sections: 6 })).toBeCloseTo(160, 0);
+    expect(top({ kind: 'stepped', width: 24, depth: 24, height: 12, steps: 5 })).toBeCloseTo(12, 0);
+    expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

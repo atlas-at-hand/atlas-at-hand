@@ -347,6 +347,15 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 21 MB on disk for all dates.
 
+## The city of Moscow (2026-12-17)
+
+One of the same ten, from 1000 BCE to today in 30 stages: the hillfort, the wooden, white and red Kremlins, Kitai-gorod, the White City and the Earth City, the fires of 1571 and 1812, the plan of 1935 and the towers of the 1950s.
+
+- **What is known:** 119 landmarks are placed from OpenStreetMap and sized by published figures, among them the Kremlin's 20 towers, Saint Basil's, the Seven Sisters, Shukhov's tower and the television tower. 412 lesser churches have their place and size from the map. Today's streets and 85,000 house outlines are OpenStreetMap's, and two thirds of the houses have their floors there.
+- **What is estimated:** every house that is gone. Log houses, and from 1700 plastered ones, stand along today's streets from the year the town reached a place, which is drawn by hand for ten dates, and the great fires end them. Large blocks of today in the old town are crossed by made-up lanes. The rings of walls follow today's ring roads, and the earlier walls of the Kremlin stand 8 and 25 metres inside today's, which is a guess. The Neglinnaya, its ponds and the moat are drawn by hand. Most of today's houses have no year in the map and take one from rules and satellites.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, the most the screen shows, at a phone's size and on a large sharp screen, with 2 to 3 ms of work a frame. The town of 1700 has 6 million triangles in view, twice today's. It has not been measured on an M1 or a real phone.
+- **Size:** 19 MB on disk for all dates.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

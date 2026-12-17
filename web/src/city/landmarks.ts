@@ -6,6 +6,7 @@ import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './ca
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
+import * as moscow from './moscow';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
@@ -106,6 +107,14 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'onion': return moscow.onionChurch(out, shape);
+    case 'tented': return moscow.tented(out, shape);
+    case 'kremlin': return moscow.kremlinTower(out, shape);
+    case 'belfry': return moscow.belfry(out, shape);
+    case 'vysotka': return moscow.vysotka(out, shape);
+    case 'hyperboloid': return moscow.hyperboloid(out, shape);
+    case 'stepped': return moscow.stepped(out, shape);
+    case 'telecom': return moscow.telecom(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

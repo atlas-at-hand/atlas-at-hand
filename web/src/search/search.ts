@@ -41,6 +41,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
   'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
+  Moscow: 'City of Moscow Moskva Москва Muscovy Kremlin', "Saint Basil's Cathedral": 'Cathedral of Vasily the Blessed Intercession Pokrovsky', "Lenin's Mausoleum": 'Lenin Mausoleum',
+  GUM: 'Upper Trading Rows State Department Store', 'Ivan the Great Bell Tower': 'Ivan Veliky', 'Spasskaya Tower': 'Saviour Tower Kremlin clock', 'Dormition Cathedral': 'Assumption Cathedral Uspensky',
+  'Moscow State University': 'MGU MSU Lomonosov Seven Sisters', 'Shukhov Tower': 'Shabolovka radio tower', 'Federation Tower': 'Moscow City', 'White House': 'House of Government Moscow',
+  'Lubyanka Building': 'KGB FSB', 'Hotel Rossiya': 'Rossiya Hotel Zaryadye', 'Bolshoi Theatre': 'Bolshoy', 'Novodevichy Convent': 'Novodevichy Monastery', 'Sukharev Tower': 'Sukharevskaya',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */
