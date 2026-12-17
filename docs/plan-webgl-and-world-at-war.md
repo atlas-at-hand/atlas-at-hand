@@ -354,7 +354,7 @@ One of the same ten, with the cities that were built one after another between t
 - **What is known:** 117 landmarks are placed and sized by published figures, and 36 lesser mosques have the place and size they have today. The walls of Lal Kot, Tughlaqabad's citadel, the Red Fort and a stretch of Shahjahanabad's are OpenStreetMap's. Today's house outlines are those of Overture Maps, mostly from Google Open Buildings, and the streets and the river are OpenStreetMap's.
 - **What is estimated:** no open map of the old cities was found, so the lost walls of Qila Rai Pithora, Siri, Jahanpanah, Tughlaqabad and Shahjahanabad, the outlines of the towns and how full they were in each century are drawn by hand after what stands and after general knowledge. Every house from before our time is made up. The Yamuna's courses along Firozabad, Purana Qila and the Red Fort, and the sizes and ends of the old tanks, are guesses. Few of today's houses have a known height or year, so most take them from satellites.
 - **Left out:** the map of Shahjahanabad of the 1840s that a historical GIS project traced, which is not published, and declassified satellite pictures, which are not free.
-- **Speed** SPEED
+- **Speed** on a Linux desktop with a graphics card, while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with up to 2 million triangles drawn in under 2 ms a frame. It has not been measured on an M1 or a real phone.
 - **Size:** 22 MB on disk for all dates.
 
 ## Not decided here
