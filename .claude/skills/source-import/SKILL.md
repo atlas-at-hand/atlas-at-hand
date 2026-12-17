@@ -252,6 +252,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The Peter and Paul Fortress's grounds are r227969, the edge of its bastions. Most canals are areas named for the canal, and the Neva's arms are `water=river` areas.
 - The city's own register of houses with their years (data.gov.spb.ru, "technical and economic passports of apartment buildings") could not be reached from here and its licence was not checked, so it is not used.
 
+### openstreetmap-sweden-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.79 GB. Reading Stockholm's 26 km square the first time takes about 5 minutes. Of its 201,775 buildings 33,431 have `building:levels`, 3,557 a `start_date` and 410 a `height`. The coast is drawn, so the sea comes from it.
+- Only one of the five Hötorget towers is a building with its levels and height (w121854817); the map has no such building for the other four.
+- Lantmäteriet's ground model of 1 m (STAC collection `dtm-cog`, CC BY 4.0) would show the old shores far better than Copernicus's model of roofs and treetops, but its files need a Geotorget account and a password, so it is not used.
+
 ### openstreetmap-shaanxi-2026
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.

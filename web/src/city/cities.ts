@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm';
 
 export interface City {
   id: CityId;
@@ -126,6 +126,11 @@ export const CITIES: readonly City[] = [
     // From over the IJ, south over the station and the Damrak to the Dam, with the ring of canals around it.
     id: 'amsterdam', lat: 52.3731, lon: 4.8926, reach: 13_000,
     home: { lat: 52.3925, lon: 4.9035, height: 3_800, tilt: 59, heading: 200 },
+  },
+  {
+    // From over Riddarfjärden in the west, with the City Hall on the left, the old town in front and Södermalm on the right.
+    id: 'stockholm', lat: 59.3265, lon: 18.055, reach: 13_000,
+    home: { lat: 59.3245, lon: 18.0570, height: 3_400, tilt: 59, heading: 80 },
   },
 ];
 

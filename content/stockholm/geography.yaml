@@ -1,0 +1,257 @@
+# Where the town was built up and when, its waters, fires, gardens, walls and bridges. Places are latitude and longitude.
+# Everything here is drawn by hand from general knowledge of published maps and from today's streets, and is
+# approximate: the edges of the town to some hundreds of metres, the fills to about a hundred. The water of each age
+# before 1850 comes mostly from today's ground and the rising of the land (derivations/stockholm/waters.py).
+
+# The old town and the near malmar, where bridges without a year of their own are of the 18th and 19th centuries
+# (st_petersburg/bridges.py).
+old: [[59.3300, 18.0600], [59.3320, 18.0700], [59.3305, 18.0790], [59.3270, 18.0850], [59.3225, 18.0860], [59.3200, 18.0760], [59.3195, 18.0640],
+      [59.3230, 18.0610], [59.3265, 18.0600]]
+
+# Parts of the town where most houses of today without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (modern.py).
+eras:
+  # The town between the bridges, Riddarholmen and Helgeandsholmen: medieval cores under houses of the 17th and 18th centuries.
+  - area: [[59.32790, 18.06850], [59.32790, 18.07450], [59.32560, 18.07600], [59.32250, 18.07520], [59.32150, 18.07250], [59.32200, 18.06850],
+           [59.32300, 18.06350], [59.32530, 18.06250], [59.32680, 18.06450]]
+    years: [[1450, 1640, 0.25], [1640, 1760, 0.45], [1760, 1860, 0.2], [1860, 1910, 0.07]]
+  # Klara and the south of Norrmalm, most of it pulled down and built again from 1955 to the 1970s.
+  - area: [[59.33050, 18.05800], [59.33600, 18.05950], [59.33620, 18.06450], [59.33450, 18.06750], [59.33200, 18.06800], [59.33050, 18.06550]]
+    years: [[1955, 1978, 0.72], [1880, 1915, 0.18]]
+  # The stone city of the 1870s to the 1910s on Norrmalm, Vasastan, Östermalm, Kungsholmen and Södermalm.
+  - area: [[59.32880, 18.04950], [59.34000, 18.03000], [59.35050, 18.03700], [59.35000, 18.06000], [59.34700, 18.08000], [59.34400, 18.10000],
+           [59.33300, 18.10200], [59.33000, 18.08800], [59.32900, 18.07800], [59.33050, 18.06000]]
+    years: [[1700, 1860, 0.06], [1870, 1915, 0.62], [1915, 1945, 0.2]]
+  - area: [[59.32200, 18.02700], [59.32250, 18.06500], [59.32050, 18.08000], [59.31900, 18.09800], [59.31100, 18.10800], [59.30450, 18.09500],
+           [59.30500, 18.05500], [59.31150, 18.02800]]
+    years: [[1700, 1860, 0.12], [1870, 1915, 0.45], [1915, 1945, 0.25]]
+  - area: [[59.32700, 18.05400], [59.33350, 18.05100], [59.34000, 18.03000], [59.33500, 18.01200], [59.32650, 18.02500]]
+    years: [[1700, 1860, 0.04], [1870, 1915, 0.45], [1915, 1945, 0.35]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  # The first town on the high middle of the island, around the square and the church.
+  - year: 1270
+    areas:
+      - [[59.32660, 18.07020], [59.32620, 18.07250], [59.32460, 18.07300], [59.32370, 18.07180], [59.32400, 18.06990], [59.32550, 18.06950]]
+  # The whole island inside the wall, and the shores as they rose and were filled.
+  - year: 1350
+    areas:
+      - [[59.32740, 18.06900], [59.32740, 18.07420], [59.32550, 18.07540], [59.32280, 18.07500], [59.32190, 18.07250], [59.32240, 18.06880],
+         [59.32460, 18.06700], [59.32650, 18.06780]]
+  # Wooden suburbs at the bridgeheads on Norrmalm and Södermalm.
+  - year: 1480
+    areas:
+      - [[59.32880, 18.06500], [59.33020, 18.06750], [59.33150, 18.07150], [59.33050, 18.07400], [59.32900, 18.07250], [59.32860, 18.06800]]
+      - [[59.32100, 18.06700], [59.32120, 18.07450], [59.31950, 18.07550], [59.31830, 18.07250], [59.31870, 18.06750]]
+      - [[59.32480, 18.06280], [59.32550, 18.06560], [59.32420, 18.06650], [59.32350, 18.06400]]
+  - year: 1600
+    areas:
+      - [[59.32860, 18.06000], [59.33220, 18.05900], [59.33380, 18.06400], [59.33300, 18.07200], [59.33050, 18.07600], [59.32900, 18.07400], [59.32850, 18.06700]]
+      - [[59.32150, 18.06000], [59.32150, 18.07800], [59.31850, 18.08000], [59.31650, 18.07200], [59.31700, 18.06200], [59.31950, 18.05900]]
+      - [[59.32900, 18.07450], [59.33100, 18.07600], [59.33000, 18.08000], [59.32800, 18.07900]]
+  # The grid plans of the great power years on the malmar, and Ladugårdslandet and Kungsholmen.
+  - year: 1660
+    areas:
+      - [[59.32800, 18.05600], [59.33400, 18.05500], [59.33700, 18.06000], [59.33750, 18.07000], [59.33450, 18.07400], [59.33100, 18.07700], [59.32850, 18.07400]]
+      - [[59.32150, 18.04500], [59.32150, 18.08500], [59.31700, 18.08800], [59.31500, 18.07800], [59.31500, 18.05500], [59.31800, 18.04500]]
+      - [[59.33000, 18.07500], [59.33500, 18.07400], [59.33800, 18.07800], [59.33700, 18.08800], [59.33200, 18.08800], [59.33000, 18.08000]]
+      - [[59.32900, 18.05200], [59.33150, 18.05000], [59.33350, 18.04500], [59.33200, 18.04000], [59.32900, 18.04400]]
+      - [[59.32700, 18.08150], [59.32720, 18.08600], [59.32500, 18.08650], [59.32480, 18.08200]]
+  - year: 1760
+    areas:
+      - [[59.32800, 18.05000], [59.34000, 18.05000], [59.34200, 18.06000], [59.34000, 18.07200], [59.33450, 18.07450], [59.33100, 18.07700], [59.32850, 18.07400]]
+      - [[59.32150, 18.03000], [59.32150, 18.09000], [59.31100, 18.10000], [59.30800, 18.08000], [59.31000, 18.04000], [59.31700, 18.03000]]
+      - [[59.33000, 18.07500], [59.33900, 18.07400], [59.34200, 18.08000], [59.34000, 18.09500], [59.33100, 18.09500], [59.33000, 18.08000]]
+      - [[59.32800, 18.05500], [59.33300, 18.05200], [59.33450, 18.03500], [59.33000, 18.03000], [59.32700, 18.04000]]
+  - year: 1870
+    areas:
+      - [[59.32800, 18.04800], [59.34300, 18.04300], [59.34600, 18.06000], [59.34300, 18.07500], [59.33450, 18.07450], [59.33100, 18.07700], [59.32850, 18.07400]]
+      - [[59.32150, 18.02500], [59.32150, 18.09500], [59.31100, 18.10500], [59.30600, 18.09000], [59.30700, 18.04000], [59.31500, 18.02500]]
+      - [[59.33000, 18.07500], [59.34200, 18.07400], [59.34400, 18.08500], [59.34000, 18.09800], [59.33100, 18.09800], [59.33000, 18.08000]]
+      - [[59.32800, 18.05500], [59.33300, 18.05200], [59.33700, 18.03000], [59.33200, 18.02000], [59.32700, 18.03000]]
+  # The stone city of Lindhagen's plan, out to its customs gates and to Ringvägen.
+  - year: 1912
+    areas:
+      - [[59.32800, 18.04800], [59.34200, 18.02500], [59.35100, 18.03500], [59.35000, 18.06500], [59.34600, 18.08200], [59.34500, 18.10300],
+         [59.33250, 18.10500], [59.33000, 18.08000], [59.32850, 18.07400]]
+      - [[59.32150, 18.02300], [59.32200, 18.06500], [59.32050, 18.08000], [59.31900, 18.10000], [59.31100, 18.11000], [59.30350, 18.09500],
+         [59.30450, 18.05000], [59.31100, 18.02500]]
+      - [[59.32700, 18.05500], [59.33350, 18.05100], [59.34000, 18.03000], [59.33500, 18.01000], [59.32600, 18.02200]]
+
+# The farms, villages and inns around the town, with the share of their lots built on in each year, until the city
+# swallowed them. Those before the town are placed where the names of today's villages and the graves of the Iron Age
+# put them, on ground that had risen out of the water; their sizes and years are estimates.
+villages:
+  - {name: Solna, at: [59.3600, 18.0170], radius: 260, levels: &iron [[0, 0], [200, 0.15], [600, 0.3], [1100, 0.35], [1600, 0.35], [1880, 0.4], [1925, 0]]}
+  - {name: Bromma, at: [59.3540, 17.9300], radius: 260, levels: [[0, 0], [200, 0.15], [600, 0.3], [1100, 0.35], [1600, 0.35], [1880, 0.35], [1930, 0]]}
+  - {name: Brännkyrka, at: [59.2880, 18.0170], radius: 240, levels: *iron}
+  - {name: Årsta, at: [59.2990, 18.0480], radius: 200, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.35], [1900, 0.3], [1940, 0]]}
+  - {name: Enskede, at: [59.2850, 18.0700], radius: 220, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.35], [1900, 0.3], [1915, 0]]}
+  - {name: Hammarby, at: [59.2980, 18.0960], radius: 200, levels: [[600, 0], [900, 0.2], [1300, 0.3], [1650, 0.3], [1900, 0.3], [1930, 0]]}
+  - {name: Ulvsunda, at: [59.3400, 17.9700], radius: 200, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.35], [1900, 0.3], [1935, 0]]}
+  - {name: Traneberg, at: [59.3350, 17.9930], radius: 160, levels: [[900, 0], [1100, 0.25], [1650, 0.3], [1900, 0.3], [1934, 0]]}
+  - {name: Huvudsta, at: [59.3480, 17.9900], radius: 180, levels: [[600, 0], [900, 0.25], [1650, 0.3], [1900, 0.3], [1940, 0]]}
+  - {name: Spånga, at: [59.3830, 17.9000], radius: 240, levels: *iron}
+  - {name: Hässelby, at: [59.3770, 17.8350], radius: 220, levels: [[200, 0], [500, 0.2], [1100, 0.3], [1650, 0.35], [1920, 0.3], [1950, 0]]}
+  - {name: Vällingby, at: [59.3640, 17.8700], radius: 180, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.3], [1920, 0.3], [1950, 0]]}
+  - {name: Råcksta, at: [59.3520, 17.8850], radius: 160, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.3], [1920, 0.3], [1950, 0]]}
+  - {name: Farsta, at: [59.2430, 18.0950], radius: 200, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.3], [1930, 0.3], [1957, 0]]}
+  - {name: Vantör, at: [59.2650, 18.0400], radius: 180, levels: [[400, 0], [700, 0.2], [1100, 0.3], [1650, 0.3], [1920, 0.3], [1940, 0]]}
+  - {name: Ladugården, at: [59.3370, 18.0880], radius: 160, levels: [[1300, 0], [1400, 0.3], [1640, 0.35], [1660, 0]]}
+  - {name: Liljeholmen, at: [59.3100, 18.0210], radius: 180, levels: [[1600, 0], [1700, 0.2], [1850, 0.35], [1900, 0.5], [1935, 0]]}
+  - {name: Danviken, at: [59.3140, 18.1160], radius: 140, levels: [[1550, 0], [1600, 0.3], [1850, 0.35], [1915, 0]]}
+  - {name: Norrtull, at: [59.3530, 18.0500], radius: 180, levels: [[1650, 0], [1700, 0.25], [1850, 0.4], [1900, 0]]}
+  - {name: Lilla Essingen, at: [59.3250, 18.0040], radius: 140, levels: [[1700, 0], [1800, 0.2], [1880, 0.3], [1930, 0]]}
+
+# The fires, which end the houses in their areas. Most of an area was built again within `until`, and `rebuilt` is the
+# share of lots that were. The areas are estimates.
+fires:
+  - {year: 1407, until: 1415, rebuilt: 0.8, area: [[59.32700, 18.06900], [59.32700, 18.07400], [59.32300, 18.07450], [59.32250, 18.06950]]}
+  - {year: 1625, until: 1640, rebuilt: 0.9, area: [[59.32480, 18.06750], [59.32440, 18.07150], [59.32260, 18.07300], [59.32200, 18.06900], [59.32350, 18.06700]]}
+  - {year: 1723, until: 1735, rebuilt: 0.8, area: [[59.31950, 18.07400], [59.31950, 18.08700], [59.31450, 18.08900], [59.31350, 18.07800], [59.31650, 18.07300]]}
+  - {year: 1759, until: 1770, rebuilt: 0.75, area: [[59.32050, 18.05700], [59.32000, 18.06900], [59.31650, 18.06950], [59.31600, 18.05800]]}
+
+# From when houses were built of brick or stone rather than timber, in parts of the town, and `share`, how many of them
+# were of brick in the two centuries before. Elsewhere from 1880.
+stone:
+  - {from: 1625, share: 0.55, area: [[59.32790, 18.06850], [59.32790, 18.07450], [59.32560, 18.07600], [59.32250, 18.07520], [59.32150, 18.07250], [59.32200, 18.06850], [59.32460, 18.06650]]}
+  - {from: 1650, share: 0.6, area: [[59.32530, 18.06250], [59.32570, 18.06600], [59.32400, 18.06680], [59.32300, 18.06350]]}
+  - {from: 1700, share: 0.35, area: [[59.32860, 18.06000], [59.33220, 18.05900], [59.33380, 18.06400], [59.33300, 18.07200], [59.33050, 18.07700], [59.32850, 18.07400]]}
+  - {from: 1780, share: 0.25, area: [[59.32150, 18.06200], [59.32150, 18.07800], [59.31850, 18.08000], [59.31700, 18.07200], [59.31800, 18.06200]]}
+  - {from: 1800, share: 0.2, area: [[59.33000, 18.07500], [59.33700, 18.07400], [59.33800, 18.08200], [59.33300, 18.08600], [59.33000, 18.08000]]}
+
+# Land of today that was water until a year: quays and fills built out into the water. Areas that hold today's water keep it.
+fills:
+  # The quay of Skeppsbron, built out along the east shore of the town from the 1630s.
+  - {year: 1650, areas: [[[59.32740, 18.07400], [59.32720, 18.07560], [59.32300, 18.07560], [59.32250, 18.07400]]]}
+  # The bay of Klara sjö reached Vasagatan; its east end was filled for the railway and Kungsbron.
+  - {year: 1870, areas: [[[59.33350, 18.04950], [59.33450, 18.05500], [59.33200, 18.05750], [59.32980, 18.05600], [59.33050, 18.05150]]]}
+  # The inner end of Nybroviken, filled for Berzelii park and Norrmalmstorg.
+  - {year: 1855, areas: [[[59.33250, 18.07200], [59.33300, 18.07450], [59.33180, 18.07700], [59.33050, 18.07600], [59.33100, 18.07300]]]}
+  # The quays of Strandvägen, built out into Ladugårdslandsviken from the 1860s.
+  - {year: 1885, areas: [[[59.33280, 18.07800], [59.33300, 18.08000], [59.33200, 18.09600], [59.33100, 18.09550], [59.33150, 18.07900]]]}
+  # The harbours of Värtan and Frihamnen, built out into Lilla Värtan from the 1880s to the 1960s.
+  - {year: 1930, areas: [[[59.35300, 18.10500], [59.35400, 18.11500], [59.34300, 18.12500], [59.34000, 18.11800], [59.34600, 18.11000]]]}
+
+# Waters of today that were dug later, with the year they first held water, by their names or ids on the map.
+dug:
+  # The rising land closed the old strait in the middle of the 18th century; the canal opened in 1834 (sv.wikipedia.org/wiki/Djurgårdsbrunnskanalen).
+  - {name: Djurgårdsbrunnskanalen, from: 1834, osm: [r8316934]}
+
+# Waters that are gone, from a year until a year, by areas or by channels with a width in metres at every point.
+lost:
+  # Fatburen, a lake on Södermalm that drained by Zinkensdamm to Årstaviken. In the Middle Ages it reached from today's
+  # Östgötagatan to Rosenlundsgatan, by Medborgarplatsen; it was filled for the railway and Södra station at the end of the
+  # 1850s (sv.wikipedia.org/wiki/Fatburen). Its shapes are estimates, about 1 km and later 550 m long.
+  - {name: Fatburen, from: 1000 BCE, to: 1650, areas: [[[59.31453, 18.07463], [59.31491, 18.07455], [59.31514, 18.07283], [59.31520, 18.06995], [59.31515, 18.06687], [59.31505, 18.06389], [59.31488, 18.06082], [59.31461, 18.05799], [59.31426, 18.05635], [59.31387, 18.05637], [59.31353, 18.05749], [59.31329, 18.05902], [59.31320, 18.06105], [59.31324, 18.06394], [59.31336, 18.06731], [59.31352, 18.07018], [59.31376, 18.07216], [59.31410, 18.07361]]]}
+  - {name: Fatburen, from: 1650, to: 1860, areas: [[[59.31450, 18.06665], [59.31481, 18.06650], [59.31496, 18.06555], [59.31493, 18.06404], [59.31481, 18.06245], [59.31465, 18.06094], [59.31443, 18.05939], [59.31414, 18.05799], [59.31381, 18.05724], [59.31350, 18.05735], [59.31324, 18.05803], [59.31309, 18.05888], [59.31307, 18.05996], [59.31318, 18.06145], [59.31336, 18.06316], [59.31357, 18.06461], [59.31382, 18.06557], [59.31413, 18.06623]]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Stortorget, from: 1270, to: now, area: [[59.32518, 18.07020], [59.32512, 18.07100], [59.32480, 18.07100], [59.32486, 18.07020]]}
+  - {name: Järntorget, from: 1500, to: now, area: [[59.32335, 18.07150], [59.32330, 18.07230], [59.32295, 18.07230], [59.32300, 18.07150]]}
+  - {name: Slottsbacken, from: 1700, to: now, area: [[59.32640, 18.07320], [59.32620, 18.07420], [59.32500, 18.07420], [59.32520, 18.07300]]}
+  - {name: Gustav Adolfs torg, from: 1640, to: now, area: [[59.32950, 18.06910], [59.32950, 18.07030], [59.32880, 18.07030], [59.32880, 18.06910]]}
+  - {name: Hötorget, from: 1640, to: now, area: [[59.33530, 18.06220], [59.33520, 18.06380], [59.33440, 18.06380], [59.33450, 18.06220]]}
+  - {name: Norrmalmstorg, from: 1855, to: now, area: [[59.33300, 18.07320], [59.33290, 18.07440], [59.33220, 18.07430], [59.33230, 18.07320]]}
+  - {name: Sergels torg, from: 1967, to: now, area: [[59.33290, 18.06300], [59.33290, 18.06520], [59.33200, 18.06520], [59.33200, 18.06300]]}
+  - {name: Mariatorget, from: 1760, to: now, area: [[59.31800, 18.06180], [59.31790, 18.06380], [59.31710, 18.06380], [59.31720, 18.06180]]}
+
+# Gardens and parks that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Kungsträdgården, spread: 200, from: 1545, to: now, area: [[59.33190, 18.07020], [59.33180, 18.07230], [59.32980, 18.07250], [59.32990, 18.07040]]}
+  - {name: Humlegården, spread: 160, from: 1619, to: now, area: [[59.34100, 18.06900], [59.34120, 18.07500], [59.33800, 18.07600], [59.33780, 18.07000]]}
+  - {name: The royal hunting park of Djurgården, spread: 320, from: 1580, to: 1890, area: [[59.33200, 18.09600], [59.33500, 18.13000], [59.32800, 18.15000], [59.32000, 18.14500], [59.32050, 18.10500], [59.32600, 18.09400]]}
+  - {name: Karlberg park, spread: 220, from: 1690, to: now, area: [[59.34350, 18.02700], [59.34450, 18.03600], [59.34050, 18.03650], [59.34000, 18.02800]]}
+  - {name: Haga park, spread: 260, from: 1785, to: now, area: [[59.36800, 18.03500], [59.36600, 18.05000], [59.35500, 18.04800], [59.35600, 18.03500]]}
+  - {name: Observatorielunden, spread: 180, from: 1753, to: now, area: [[59.34200, 18.05300], [59.34220, 18.05650], [59.34050, 18.05680], [59.34050, 18.05320]]}
+  - {name: Drottningholm park, spread: 220, from: 1690, to: now, area: [[59.32350, 17.87800], [59.32350, 17.88400], [59.31700, 17.88500], [59.31700, 17.87700]]}
+  - {name: Ulriksdal park, spread: 240, from: 1650, to: now, area: [[59.38800, 18.01800], [59.38700, 18.02600], [59.38200, 18.02500], [59.38300, 18.01700]]}
+
+# Forest on the islands and the land around them, until fields and the town took it. Its trees start on their ground once it is land.
+forests:
+  - {name: The forest of Norrmalm, from: 1000 BCE, to: 1500, area: [[59.32800, 18.04500], [59.34600, 18.03500], [59.35000, 18.07000], [59.34500, 18.08500], [59.33000, 18.08000]]}
+  - {name: The forest of Södermalm, from: 1000 BCE, to: 1550, area: [[59.32200, 18.02000], [59.32200, 18.10000], [59.31000, 18.11500], [59.30300, 18.09000], [59.30500, 18.03000]]}
+  - {name: The forest of Ladugårdsgärdet, from: 1000 BCE, to: 1400, area: [[59.33000, 18.08000], [59.34600, 18.08500], [59.35500, 18.11500], [59.33800, 18.12000]]}
+  - {name: The forest of Kungsholmen, from: 1000 BCE, to: 1640, area: [[59.32600, 18.05400], [59.33400, 18.05000], [59.34000, 18.02800], [59.33500, 18.00800], [59.32500, 18.02000]]}
+  - {name: The forests north of the town, from: 1000 BCE, to: 1900, area: [[59.34600, 18.03500], [59.36000, 17.98000], [59.44000, 17.98000], [59.44000, 18.12000], [59.35500, 18.11500], [59.35000, 18.07000]]}
+  - {name: The forests of Bromma, from: 1000 BCE, to: 1920, area: [[59.33500, 18.00800], [59.36000, 17.98000], [59.44000, 17.98000], [59.44000, 17.80000], [59.31000, 17.80000], [59.31500, 17.98000]]}
+  - {name: The forests south of the town, from: 1000 BCE, to: 1930, area: [[59.30500, 18.03000], [59.30300, 18.09000], [59.31000, 18.11500], [59.30000, 18.30000], [59.20000, 18.30000], [59.20000, 17.95000], [59.31000, 17.98000]]}
+  - {name: The forests of Lidingö and Nacka, from: 1000 BCE, to: now, area: [[59.32000, 18.14000], [59.36000, 18.13000], [59.40000, 18.30000], [59.30000, 18.30000]]}
+
+# The walls and earthworks.
+walls:
+  # The town wall, along the shores of the island in the 13th and 14th centuries, west of Västerlånggatan and east of
+  # Österlånggatan. It was given up as the shores moved out and the houses were built over it.
+  - {name: The town wall, from: 1300, to: 1640, width: 3, height: 7, surface: greybrick, towers: 14,
+     points: [[59.32720, 18.06960], [59.32580, 18.06930], [59.32420, 18.06960], [59.32320, 18.06980], [59.32260, 18.07080], [59.32250, 18.07230],
+              [59.32300, 18.07330], [59.32420, 18.07340], [59.32560, 18.07320], [59.32680, 18.07280]]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py).
+bridges:
+  - {name: The bridge to Norrmalm, from: 1300, to: 1787, at: [59.32850, 18.06920], bearing: 0, length: 120, width: 6, span: 8, surface: wood}
+  - {name: The bridge to Helgeandsholmen, from: 1300, to: 1787, at: [59.32745, 18.06930], bearing: 0, length: 50, width: 6, span: 8, surface: wood}
+  - {name: The bridge to Södermalm, from: 1300, to: 1642, at: [59.32150, 18.07150], bearing: 0, length: 90, width: 6, span: 8, surface: wood}
+bridge_years:
+  Norrbro: 1806
+  Riksbron: 1931
+  Strömbron: 1946
+  Vasabron: 1878
+  Centralbron: 1958
+  Västerbron: 1935
+  Tranebergsbron: 1934
+  Skeppsholmsbron: 1861
+  Djurgårdsbron: 1897
+  Lidingöbron: 1925
+  Danvikbron: 1924
+  Skanstullsbron: 1946
+  Johanneshovsbron: 1984
+  Liljeholmsbron: 1928
+  Årstabron: 1929
+  Nya Årstabron: 2005
+  Essingebron: 1966
+  Gröndalsbron: 1966
+  Fredhällsbron: 1966
+  Stallbron: 1907
+  Riddarholmsbron: 1867
+  Sankt Eriksbron: 1906
+  Barnhusbron: 1880
+  Kungsbron: 1910
+  Stadshusbron: 1911
+  Kungsholmsbron: 1890
+  Klaraborgsbron: 1910
+
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Kungsgatan, year: 1911, width: 30}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Saltsjön, at: [59.3240, 18.0950], kind: water, from: 1200, to: now}
+  - {name: Riddarfjärden, at: [59.3230, 18.0550], kind: water, from: 1200, to: now}
+  - {name: Strömmen, at: [59.3285, 18.0760], kind: water, from: 1200, to: now}
+  - {name: Lake Mälaren, at: [59.3200, 17.9600], kind: water, from: 1200, to: now}
+  - {name: Brunnsviken, at: [59.3580, 18.0450], kind: water, from: 1000 BCE, to: now}
+  - {name: Hammarby sjö, at: [59.3030, 18.0850], kind: water, from: 1200, to: now}
+  - {name: Lilla Värtan, at: [59.3500, 18.1280], kind: water, from: 1000 BCE, to: now}
+  - {name: Klara sjö, at: [59.3310, 18.0480], kind: water, from: 1200, to: now}
+  - {name: The town between the bridges, at: [59.3245, 18.0715], kind: quarter, from: 1252, to: 1980}
+  - {name: Gamla stan, at: [59.3245, 18.0715], kind: quarter, from: 1980, to: now}
+  - {name: Gråmunkeholmen, at: [59.3247, 18.0640], kind: quarter, from: 1270, to: 1640}
+  - {name: Riddarholmen, at: [59.3247, 18.0640], kind: quarter, from: 1640, to: now}
+  - {name: Helgeandsholmen, at: [59.3277, 18.0680], kind: quarter, from: 1300, to: now}
+  - {name: Norrmalm, at: [59.3340, 18.0600], kind: quarter, from: 1300, to: now}
+  - {name: Södermalm, at: [59.3150, 18.0700], kind: quarter, from: 1300, to: now}
+  - {name: Kungsholmen, at: [59.3310, 18.0350], kind: quarter, from: 1640, to: now}
+  - {name: Ladugårdslandet, at: [59.3380, 18.0850], kind: quarter, from: 1600, to: 1885}
+  - {name: Östermalm, at: [59.3380, 18.0850], kind: quarter, from: 1885, to: now}
+  - {name: Vasastan, at: [59.3440, 18.0450], kind: quarter, from: 1880, to: now}
+  - {name: Djurgården, at: [59.3260, 18.1150], kind: quarter, from: 1580, to: now}
+  - {name: Skeppsholmen, at: [59.3255, 18.0840], kind: quarter, from: 1640, to: now}
+  - {name: Hammarby Sjöstad, at: [59.3030, 18.1050], kind: quarter, from: 2000, to: now}
+  - {name: Vällingby, at: [59.3630, 17.8720], kind: quarter, from: 1954, to: now}
+  - {name: Brunkeberg, at: [59.3355, 18.0650], kind: hill, from: 1000 BCE, to: 1910}

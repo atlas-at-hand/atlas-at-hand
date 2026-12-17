@@ -32,6 +32,7 @@ from atlas.derivations import (
     sea_ice,
     seoul,
     st_petersburg,
+    stockholm,
     vienna,
     tokyo,
     world_at_war,
@@ -74,4 +75,5 @@ DERIVATIONS = {
     "lisbon": lisbon.STEPS,
     "fez": fez.STEPS,
     "amsterdam": amsterdam.STEPS,
+    "stockholm": stockholm.STEPS,
 }

@@ -52,6 +52,7 @@ from atlas.importers import (
     osm_shaanxi,
     osm_south_korea,
     osm_st_petersburg,
+    osm_sweden,
     osm_syria,
     osm_turkey,
     overture,
@@ -116,6 +117,7 @@ DOWNLOADS = {
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_shaanxi.SOURCE_ID: osm_shaanxi.DOWNLOADS,
     osm_st_petersburg.SOURCE_ID: osm_st_petersburg.DOWNLOADS,
+    osm_sweden.SOURCE_ID: osm_sweden.DOWNLOADS,
     osm_syria.SOURCE_ID: osm_syria.DOWNLOADS,
     osm_south_korea.SOURCE_ID: osm_south_korea.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
@@ -154,6 +156,7 @@ IN_REPOSITORY = {
     "lisbon": lambda: REPO / "content" / "lisbon",
     "fez": lambda: REPO / "content" / "fez",
     "amsterdam": lambda: REPO / "content" / "amsterdam",
+    "stockholm": lambda: REPO / "content" / "stockholm",
 }
 
 # Files fetched at the same time, where not the default.

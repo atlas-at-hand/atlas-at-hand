@@ -50,7 +50,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.CUSCO, place.DAMASCUS, place.SEOUL, place.ST_PETERSBURG, place.LISBON, place.FEZ, place.AMSTERDAM], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.MOSCOW, place.VIENNA, place.XIAN, place.TOKYO, place.KYOTO, place.ISFAHAN, place.CUSCO, place.DAMASCUS, place.SEOUL, place.ST_PETERSBURG, place.LISBON, place.FEZ, place.AMSTERDAM, place.STOCKHOLM], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
