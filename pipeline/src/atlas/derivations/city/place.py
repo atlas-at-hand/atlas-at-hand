@@ -19,7 +19,7 @@ from atlas.paths import REPO
 
 @dataclass(frozen=True)
 class City:
-    """A city and the middle of its plane. web/src/city/cities.ts has the same places."""
+    """A city and the middle of its plane. web/src/city/cities.ts has the same places, and CITIES below lists them all."""
 
     id: str
     lat: float
@@ -128,6 +128,10 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # The Old Town end of Charles Bridge, so that the castle, Vyšehrad, the hillforts of Šárka and Levý Hradec, White Mountain,
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
+
+# Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
+# city needs only its line above.
+CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

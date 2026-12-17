@@ -3,6 +3,7 @@
 Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
+from atlas.derivations.city import place
 from atlas.importers import (
     africa_biome_latitudes,
     ahn,
@@ -78,7 +79,6 @@ from atlas.importers import (
     wien_ogd,
     world_at_war,
 )
-from atlas.paths import REPO
 
 DOWNLOADS = {
     africa_biome_latitudes.SOURCE_ID: africa_biome_latitudes.DOWNLOADS,
@@ -158,36 +158,8 @@ DOWNLOADS = {
 # Sources this repository holds itself. Each function builds their files and returns the folder.
 IN_REPOSITORY = {
     world_at_war.SOURCE_ID: world_at_war.build,
-    "rome": lambda: REPO / "content" / "rome",
-    "constantinople": lambda: REPO / "content" / "constantinople",
-    "paris": lambda: REPO / "content" / "paris",
-    "athens": lambda: REPO / "content" / "athens",
-    "london": lambda: REPO / "content" / "london",
-    "cairo": lambda: REPO / "content" / "cairo",
-    "baghdad": lambda: REPO / "content" / "baghdad",
-    "beijing": lambda: REPO / "content" / "beijing",
-    "mexico_city": lambda: REPO / "content" / "mexico_city",
-    "delhi": lambda: REPO / "content" / "delhi",
-    "moscow": lambda: REPO / "content" / "moscow",
-    "xian": lambda: REPO / "content" / "xian",
-    "vienna": lambda: REPO / "content" / "vienna",
-    "st_petersburg": lambda: REPO / "content" / "st_petersburg",
-    "seoul": lambda: REPO / "content" / "seoul",
-    "tokyo": lambda: REPO / "content" / "tokyo",
-    "kyoto": lambda: REPO / "content" / "kyoto",
-    "cusco": lambda: REPO / "content" / "cusco",
-    "damascus": lambda: REPO / "content" / "damascus",
-    "lisbon": lambda: REPO / "content" / "lisbon",
-    "fez": lambda: REPO / "content" / "fez",
-    "amsterdam": lambda: REPO / "content" / "amsterdam",
-    "stockholm": lambda: REPO / "content" / "stockholm",
-    "hanoi": lambda: REPO / "content" / "hanoi",
-    "nara": lambda: REPO / "content" / "nara",
-    "bangkok": lambda: REPO / "content" / "bangkok",
-    "berlin": lambda: REPO / "content" / "berlin",
-    "madrid": lambda: REPO / "content" / "madrid",
-    "samarkand": lambda: REPO / "content" / "samarkand",
-    "prague": lambda: REPO / "content" / "prague",
+    # Each city's hand-written files are in content/<city>.
+    **{city.id: (lambda city=city: city.content) for city in place.CITIES},
 }
 
 # Files fetched at the same time, where not the default.

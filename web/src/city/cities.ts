@@ -1,9 +1,7 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi' | 'nara' | 'bangkok' | 'berlin' | 'madrid' | 'samarkand' | 'prague';
-
-export interface City {
-  id: CityId;
+interface CityPlace {
+  id: string;
   lat: number;
   lon: number;
   /** The camera can go down to the ground this far from the middle, in metres. */
@@ -12,7 +10,7 @@ export interface City {
   home: { lat: number; lon: number; height: number; tilt: number; heading: number };
 }
 
-export const CITIES: readonly City[] = [
+export const CITIES = [
   {
     id: 'rome', lat: 41.8925, lon: 12.4853, reach: 13_000,
     home: { lat: 41.8925, lon: 12.4853, height: 3_200, tilt: 58, heading: -35 },
@@ -167,7 +165,14 @@ export const CITIES: readonly City[] = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
-];
+] as const satisfies readonly CityPlace[];
+
+/** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
+export type CityId = (typeof CITIES)[number]['id'];
+
+export interface City extends CityPlace {
+  id: CityId;
+}
 
 /** Below this height, in metres, the panel and the names on the map are the city's. */
 const CLOSE = 32_000;

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { CITIES } from '../city/cities';
 import type { NameFile } from '../names/names';
 import type { RegionIndex } from '../regions/timeline';
 import type { StepLine } from '../wars/stories';
@@ -63,4 +64,9 @@ it('finds a state by each of its names, at the date on the map if it was there',
 
 it('finds a place by its name, and marks where it is', () => {
   expect(find(entries, 'rustb')).toMatchObject([{ group: 'places', entries: [{ name: 'Rustburg', to: { at: [0, 12] } }] }]);
+});
+
+it('keeps other names of landmarks only in files named after a city', () => {
+  const ids: string[] = CITIES.map(({ id }) => id);
+  expect(Object.keys(import.meta.glob('./landmarks/*.ts')).map((path) => path.replace(/^.*\/|\.ts$/g, '')).filter((id) => !ids.includes(id))).toEqual([]);
 });
