@@ -305,8 +305,9 @@ export const GROUNDS: Record<CityId, Ground> = {
         // The Inca set the streams in channels of stone, without banks of sand.
         quays: between([[1440, 0], [1470, 0.7]], year),
         fresh: smooth(1950, 1990, year),
-        // The siege of 1536 burned the city, and it emptied as its people died of disease.
-        thin: between([[1530, 0], [1537, 0.45], [1570, 0.25], [1620, 0.05]], year),
+        // Before the Inca, farms with fields between them. The siege of 1536 burned the city, and it emptied as its
+        // people died of disease.
+        thin: between([[-1000, 0.7], [1420, 0.6], [1450, 0], [1530, 0], [1537, 0.45], [1570, 0.25], [1620, 0.05]], year),
         // Gardens of maize and potatoes inside the compounds and around the houses of the outer quarters.
         yards: between([[1300, 0.4], [1500, 0.3], [1900, 0.25], [1970, 0]], year),
       };

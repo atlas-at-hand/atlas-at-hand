@@ -504,5 +504,7 @@ def test_the_huatanay_winds_until_its_channel_and_early_houses_stand_in_groups()
         waters = rivers.waters(place.content("geography"), river)
         old, now = waters.before(1900), waters.today
         assert now.equals(river) and old.area > river.area * 1.5 and not old.buffer(1).contains(river)
-        houses = fabric.homestead(shapely.box(0, 0, 30, 30), 1100, 1440, np.random.default_rng(3))
-        assert 2 <= len(houses) <= 5 and all(shapely.box(0, 0, 30, 30).contains(h.shape) for h in houses)
+        # Farms of a few houses, some lots only fields and some larger groups, so they do not stand evenly.
+        rng, lot = np.random.default_rng(3), shapely.box(0, 0, 40, 40)
+        counts = [len([h for h in fabric.homestead(lot, 1100, 1440, rng) if h.height > 1.5]) for _ in range(60)]
+        assert counts.count(0) >= 5 and max(counts) >= 5 and sum(2 <= c <= 4 for c in counts) >= 20

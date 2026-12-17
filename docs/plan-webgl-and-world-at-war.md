@@ -394,6 +394,16 @@ One of the same ten, from 1000 BCE to today in 30 stages: the hillfort, the wood
 - **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, the most the screen shows, at a phone's size and on a large sharp screen, with 3.5 to 4 ms of work a frame. The towns of 1800 and 1900 have 8 to 9 million triangles in view, more than twice today's. It has not been measured on an M1 or a real phone.
 - **Size:** 29 MB on disk for all dates, as much as Paris.
 
+## The city of Cusco (2026-12-17)
+
+The capital of the Inca in its high valley, from the farmers of Marcavalle in 1000 BCE to today in 30 stages: the Killke town, Pachacuti's city of walled compounds, the arrival of the Spaniards in 1533, the siege and fire of 1536, the earthquakes of 1650 and 1950, the railway, and the city that fills the valley floor today.
+
+- **What is known:** 74 landmarks are placed from OpenStreetMap and published accounts and sized by published figures where they exist. The zigzag walls of Sacsayhuamán follow OpenStreetMap's line of their foot. Today's streets and rivers are OpenStreetMap's, today's house outlines Overture Maps', and the ground is Copernicus's model at 30 metres.
+- **What is estimated:** every house that is gone. Farms of two to eight round and oblong houses stand before the Inca, walled compounds with rooms under thatch fill the blocks of the Inca city, and patio houses on their walls follow after 1534, as many in each quarter and century as it is thought to have had. Where the Inca palaces stood and how large they were follows the chroniclers, who differ, and the size of a block. The courses of the Saphy, the Tullumayo and the winding Huatanay before they were covered or channelled are drawn by hand. The terraces follow today's lines of equal height in hand-drawn areas, so their number and line are a guess. Most of today's houses take their year and height from satellites.
+- **Known flaws:** the burned walls of 1536 to 1560 look much the same everywhere. Before 1440 the farms sit one to a lot, so in places they still look evenly spread.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 1.3 to 2.5 ms of drawing a frame and up to 2.3 million triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 8.5 MB on disk for all dates. Deriving takes about 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -73,14 +73,19 @@ def burned(lot: shapely.Polygon, start: int, end: int, seed: int, rng: np.random
 
 def homestead(lot: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> list[Building]:
     """A family's houses before the Inca: two to four small houses, round or oblong, around a yard, some behind a low wall
-    of field stone."""
+    of field stone. Some lots are only fields, and some hold a larger kin group, so the farms do not stand evenly."""
     x, y = lot.representative_point().coords[0]
-    yard = rng.uniform(2.5, 4.5)
+    throw = rng.random()
+    if throw < 0.2:
+        return []
+    count = int(rng.integers(2, 5)) if throw < 0.75 else int(rng.integers(5, 9))
+    yard = rng.uniform(2.5, 4.5) * (1.0 if count < 5 else 1.8)
     turn = rng.uniform(0, 2 * np.pi)
     out = []
-    for i in range(int(rng.integers(2, 5))):
-        a = turn + i * rng.uniform(1.3, 2.2)
-        px, py = x + np.cos(a) * (yard + 2.5), y + np.sin(a) * (yard + 2.5)
+    for i in range(count):
+        a = turn + i * (2 * np.pi / count) * rng.uniform(0.75, 1.0)
+        away = yard + 2.5 + (rng.uniform(0, 4) if count >= 5 else 0)
+        px, py = x + np.cos(a) * away, y + np.sin(a) * away
         if rng.random() < 0.55:
             shape = shapely.Point(px, py).buffer(rng.uniform(1.8, 2.6), quad_segs=3)
         else:
@@ -90,7 +95,8 @@ def homestead(lot: shapely.Polygon, start: int, end: int, rng: np.random.Generat
             # Houses of the first years shown are there from the start.
             first = start if start <= place.here().first + 20 else start + int(rng.integers(0, 15))
             out.append(roofed(Building(shape, "hut", rng.uniform(1.8, 2.4), first, end, seed=int(rng.integers(1, 32000))), THATCH))
-    if out and rng.random() < 0.4 and (wall := clean(courtyard(lot.buffer(-1.0), 0.6), 0.3)) is not None and len(wall.interiors) == 1:
+    inner = lot.buffer(-1.0)
+    if out and rng.random() < 0.4 and inner.geom_type == "Polygon" and (wall := clean(courtyard(inner, 0.6), 0.3)) is not None and len(wall.interiors) == 1:
         out.append(Building(wall, "hut", 1.1, start, end, seed=int(rng.integers(1, 32000)), paved=False))
     return out
 
