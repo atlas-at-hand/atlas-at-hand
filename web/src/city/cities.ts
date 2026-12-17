@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'kyoto';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'kyoto';
 
 export interface City {
   id: CityId;
@@ -51,6 +51,16 @@ export const CITIES: readonly City[] = [
     // From the south along the old axis, with Tiananmen and the Forbidden City in front and the lakes beside them.
     id: 'beijing', lat: 39.912, lon: 116.38, reach: 13_500,
     home: { lat: 39.914, lon: 116.3915, height: 4_400, tilt: 58, heading: 0 },
+  },
+  {
+    // From the southwest, with the Zócalo and the Templo Mayor in front and the hills of Guadalupe behind.
+    id: 'mexico_city', lat: 19.433, lon: -99.133, reach: 13_000,
+    home: { lat: 19.4245, lon: -99.1435, height: 3_800, tilt: 60, heading: 35 },
+  },
+  {
+    // From over Purana Qila, up the river to Shahjahanabad, with New Delhi on the left.
+    id: 'delhi', lat: 28.61, lon: 77.22, reach: 13_500,
+    home: { lat: 28.6, lon: 77.252, height: 5_200, tilt: 60, heading: -28 },
   },
   {
     // From the south over the station, up the old city towards the palace, with the eastern hills on the right.

@@ -2,6 +2,8 @@
 
 import gzip
 import json
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -26,7 +28,10 @@ from atlas.derivations.city.buildings import HIP, RING, Building, inset, roofed
 from atlas.derivations.baghdad import river as baghdad_river
 from atlas.derivations.cairo import mosques as cairo_mosques
 from atlas.derivations.cairo import river
+from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
+from atlas.derivations.delhi import mosques as delhi_mosques
+from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -39,7 +44,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.KYOTO], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.KYOTO], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -361,6 +366,34 @@ def test_mosques_of_cairo_have_mecca_at_the_back():
     assert found[0]["shape"]["kind"] == "cairene" and found[0]["phases"][0]["to"] == place.NOW
 
 
+def test_the_yamuna_leaves_the_landmarks_of_delhi_dry():
+    """Firozabad, Purana Qila and the Red Fort stood on the bank, but never in the river."""
+    with place.visit(place.DELHI):
+        geography = place.content("geography")
+        waters = yamuna.waters(geography, shapely.Polygon(), shapely.Polygon())
+        assert len(waters.ages) > 4
+        for entry in place.content("landmarks"):
+            if "osm" in entry or entry["id"] in ("signature-bridge", "raj-ghat"):
+                continue
+            at = shapely.Point(place.spot(entry["at"]))
+            for start, end, *_ in entry["phases"]:
+                begins = -100_000
+                for until, water in waters.ages:
+                    if place.year(start) < until and place.year(end) > begins:
+                        assert not water.contains(at), f"{entry['id']} stands in the river before {until}"
+                    begins = until
+
+
+def test_mosques_of_delhi_face_east():
+    with place.visit(place.DELHI):
+        hall = shapely.affinity.rotate(shapely.box(380, 490, 410, 510), 10)
+        rows = [today.Outline("w1", {"building": "mosque"}, hall, hall.centroid)]
+        found, names, land = delhi_mosques.minor(rows, flat(), shapely.Point(0, 0).buffer(2000), shapely.Polygon())
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert abs(found[0]["turn"] - delhi_mosques.FRONT) <= 45
+    assert found[0]["shape"]["kind"] == "masjid" and 1650 <= found[0]["phases"][0]["from"] <= 2015
+
+
 def test_land_under_a_pyramid_is_a_plain():
     """The model of roofs has the pyramid itself in it, which the landmark builds again."""
     with place.visit(place.CAIRO):
@@ -409,3 +442,32 @@ def test_the_canals_of_baghdad_leave_its_landmarks_dry():
                     if place.year(start) < last and place.year(end) > first:
                         assert not shape.buffer(8).contains(at), entry["id"]
 
+
+def test_heights_of_a_high_city_fit_its_code():
+    """Mexico City lies 2,240 metres up, far above the heights that the default lowest one lets 16 bits hold."""
+    with place.visit(place.MEXICO_CITY), tempfile.TemporaryDirectory() as folder:
+        grid = np.full((8, 8), 2240.37)
+        ground.write_heights(Path(folder) / "ground.webp", grid)
+        pixels = np.asarray(Image.open(Path(folder) / "ground.webp")).astype(int)
+        code = pixels[..., 0] * 256 + pixels[..., 1]
+        assert code * ground.STEP + place.MEXICO_CITY.low == pytest.approx(grid, abs=ground.STEP)
+
+
+def test_the_lake_shrinks_and_its_islands_and_bed_are_land():
+    """Tenochtitlan is an island in 1519 and stands on land in 1700, and the lake is gone before today."""
+    with place.visit(place.MEXICO_CITY):
+        steps = np.linspace(-place.HALF, place.HALF, 260)
+        x, y = np.meshgrid(steps, -steps)
+        # A bowl that is lowest east of the middle, as the valley is.
+        bowl = 2225 + 3e-7 * ((x - 3000) ** 2 + y**2)
+        geography = place.content("geography")
+        found = lake.lake(geography, ground.Ground(bowl, bowl[100:160, 100:160]))
+        templo, south = shapely.Point(place.spot([19.4351, -99.1314])), shapely.Point(place.spot([19.418, -99.136]))
+        east = shapely.Point(place.spot([19.43, -99.07]))
+        assert found.at(1420).contains(south) and not found.at(1519).contains(south) and found.at(1519).contains(east)
+        assert not found.at(1700).contains(templo) and found.at(1700).contains(east)
+        assert found.at(1630).contains(templo), "the flood of 1629 covers the city"
+        assert not found.at(2020).contains(east)
+        assert lake.Dry(found).since(templo) < 1325
+        levelled = lake.levelled(ground.Ground(bowl, bowl[100:160, 100:160]), found)
+        assert float(levelled.at(*east.coords[0])[0]) == pytest.approx(geography["lake"]["level"], abs=0.01)

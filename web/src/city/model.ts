@@ -48,7 +48,7 @@ export type Shape =
       tower?: { x: number; y: number; side: number; height: number };
     }
   | { kind: 'baths'; width: number; depth: number; height: number; precinct?: [number, number] }
-  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble'; roof?: 'tiles' | 'flat' | 'lead' }
+  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'tezontle'; roof?: 'tiles' | 'flat' | 'lead' }
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
@@ -184,6 +184,38 @@ export type Shape =
   | { kind: 'egg'; width: number; depth: number; height: number }
   | { kind: 'tvtower'; diameter: number; height: number; pod: [low: number, high: number, diameter: number] }
   | { kind: 'nest'; length: number; width: number; height: number; field: [number, number] }
+  /**
+   * A temple of Tenochtitlan on stepped tiers, with its stair on the front: two stairs and two shrines where it is `twin`, a round body and a cone of thatch
+   * where it is `round`. `shrine` is the height of the shrines on top, 0 for none.
+   */
+  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
+  /** A court for the ball game, in the shape of an I, with its long side along the front. */
+  | { kind: 'ballcourt'; length: number; width: number; height: number }
+  /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
+  | {
+      kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre'; atrium?: number;
+    }
+  /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
+  | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
+  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
+  | {
+      kind: 'mausoleum'; side: number; height: number; plan?: 'square' | 'octagon' | 'chamfered';
+      dome?: { diameter: number; top: number; bulb?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
+      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean;
+    }
+  /** A mosque of the sultans and the Mughals: a court with cloisters and gates, and the prayer hall at the back, towards Mecca. `keep` draws the hall of a ruin. The tops of domes and minarets count from the ground, the rest from the platform. */
+  | {
+      kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
+      domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
+      minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+    }
+  /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
+  | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }
+  /** A gate between towers of eight sides. */
+  | { kind: 'darwaza'; width: number; depth: number; height: number; towers?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean }
+  /** Rings of petals around a hall, as of a lotus flower. */
+  | { kind: 'petals'; diameter: number; height: number }
   /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
   | {
       kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
@@ -199,7 +231,7 @@ export type Shape =
   | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   | {
       kind: 'outline'; height: number; storey?: number;
-      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
@@ -248,7 +280,8 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'plaster' | 'mound';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'plaster' | 'mound';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
@@ -326,6 +359,8 @@ export interface CityIndex {
   /** Heights are stored in steps of this many metres above `low`. */
   step: number;
   low: number;
+  /** The height that the ground lies near, where the city lies high above the sea. */
+  base?: number;
   tile: number;
   tiles: TileEntry[];
   landmarks: Landmark[];

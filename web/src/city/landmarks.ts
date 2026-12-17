@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto';
@@ -12,6 +13,7 @@ import * as london from './london';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
+import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -22,12 +24,18 @@ type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 const MARBLE = S.marble;
 /**
  * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
- * the pale earthen walls of Kyoto's palaces and temples, and a rampart of earth grown over with grass.
+ * the red sandstone of the Mughals' walls in Delhi and the grey quartzite of the sultans', the pale earthen walls of Kyoto's
+ * palaces and temples, and a rampart of earth grown over with grass.
  */
 const WALLS: Record<string, Surface> = {
   earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
+  // The sides of a causeway or a dike in Lake Texcoco, of stone and stakes.
+  causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
+  sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
 };
+/** The trodden earth on top of a causeway. */
+const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 const roofed = (look: Look) => look !== 'ruin';
 
 /** Add everything a landmark was, each phase with its years. */
@@ -139,6 +147,15 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'swords': return swords(out, shape);
     case 'shield': return shield(out, shape);
     case 'pod': return pod(out, shape);
+    case 'teocalli': return teocalli(out, shape, look);
+    case 'ballcourt': return ballcourt(out, shape, look);
+    case 'baroque': return baroque(out, shape, look);
+    case 'minar': return minar(out, shape, look);
+    case 'mausoleum': return mausoleum(out, shape, look);
+    case 'masjid': return masjid(out, shape, look);
+    case 'pavilion': return pavilion(out, shape, look);
+    case 'darwaza': return darwaza(out, shape, look);
+    case 'petals': return petals(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -525,7 +542,7 @@ function baths(out: Solids, { width, depth, height, precinct }: Of<'baths'>, loo
 
 /** Wings around one or more courts. */
 function palace(out: Solids, { width, depth, height, courts, wing, storey, colour, roof }: Of<'palace'>, look: Look): void {
-  const face = { brick: S.brick, plaster: S.plaster, travertine: S.travertine, marble: MARBLE }[colour ?? 'plaster'];
+  const face = { brick: S.brick, plaster: S.plaster, travertine: S.travertine, marble: MARBLE, tezontle: TEZONTLE }[colour ?? 'plaster'];
   const wall = patterned(face, MATERIAL.windows, 4.2, storey ?? 6);
   if (look === 'ruin') {
     for (let i = 0; i < courts; i++) {
@@ -757,7 +774,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    ruin: S.brick, lead: S.lead,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
   const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
@@ -813,7 +830,7 @@ export function addLine(out: Solids, line: Line): void {
       out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
-    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : stone);
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;

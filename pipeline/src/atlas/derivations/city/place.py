@@ -26,6 +26,10 @@ class City:
     lon: float
     # The first year that shows.
     first: int = -999
+    # Heights are stored from this many metres above the sea (ground.py), which a city high above it needs.
+    low: float = -20.0
+    # The height that its ground lies near, from which the map judges how far the eye is from the city.
+    base: float = 0.0
 
     @property
     def content(self) -> Path:
@@ -46,6 +50,10 @@ BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
 # South-west of the Forbidden City, so that the Jin capital Zhongdu, the walls of the Yuan to the north and the Ming outer
 # city all lie on its ground.
 BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
+# The Zócalo, beside the Templo Mayor, so that Tlatelolco, Chapultepec and Tepeyac lie on its ground. The valley is 2,240 m high.
+MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, base=2230.0)
+# Near India Gate, so that the Qutb and Tughlaqabad in the south and Shahjahanabad and the Ridge in the north lie on its ground.
+DELHI = City("delhi", 28.6100, 77.2200)
 # West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
 # the hills, Mount Hiei and the Byōdō-in at Uji all lie on its ground.
 KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
