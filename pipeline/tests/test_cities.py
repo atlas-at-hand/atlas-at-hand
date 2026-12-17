@@ -30,6 +30,8 @@ from atlas.derivations.cairo import mosques as cairo_mosques
 from atlas.derivations.cairo import river
 from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
+from atlas.derivations.delhi import mosques as delhi_mosques
+from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.paris import fabric as paris_fabric
 from atlas.derivations.paris import modern
 from atlas.derivations.rome import fabric
@@ -42,7 +44,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.VIENNA], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.BEIJING, place.MEXICO_CITY, place.DELHI, place.VIENNA], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -362,6 +364,34 @@ def test_mosques_of_cairo_have_mecca_at_the_back():
     assert names == {"w1"} and len(found) == len(land) == 1
     assert abs(found[0]["turn"] - cairo_mosques.FRONT) <= 45
     assert found[0]["shape"]["kind"] == "cairene" and found[0]["phases"][0]["to"] == place.NOW
+
+
+def test_the_yamuna_leaves_the_landmarks_of_delhi_dry():
+    """Firozabad, Purana Qila and the Red Fort stood on the bank, but never in the river."""
+    with place.visit(place.DELHI):
+        geography = place.content("geography")
+        waters = yamuna.waters(geography, shapely.Polygon(), shapely.Polygon())
+        assert len(waters.ages) > 4
+        for entry in place.content("landmarks"):
+            if "osm" in entry or entry["id"] in ("signature-bridge", "raj-ghat"):
+                continue
+            at = shapely.Point(place.spot(entry["at"]))
+            for start, end, *_ in entry["phases"]:
+                begins = -100_000
+                for until, water in waters.ages:
+                    if place.year(start) < until and place.year(end) > begins:
+                        assert not water.contains(at), f"{entry['id']} stands in the river before {until}"
+                    begins = until
+
+
+def test_mosques_of_delhi_face_east():
+    with place.visit(place.DELHI):
+        hall = shapely.affinity.rotate(shapely.box(380, 490, 410, 510), 10)
+        rows = [today.Outline("w1", {"building": "mosque"}, hall, hall.centroid)]
+        found, names, land = delhi_mosques.minor(rows, flat(), shapely.Point(0, 0).buffer(2000), shapely.Polygon())
+    assert names == {"w1"} and len(found) == len(land) == 1
+    assert abs(found[0]["turn"] - delhi_mosques.FRONT) <= 45
+    assert found[0]["shape"]["kind"] == "masjid" and 1650 <= found[0]["phases"][0]["from"] <= 2015
 
 
 def test_land_under_a_pyramid_is_a_plain():
