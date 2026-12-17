@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'stockholm';
 
 export interface City {
   id: CityId;
@@ -111,6 +111,11 @@ export const CITIES: readonly City[] = [
     // From over the Neva west of the Spit, with the Admiralty and the Winter Palace on the right and the fortress on the left.
     id: 'st_petersburg', lat: 59.9375, lon: 30.31, reach: 13_000,
     home: { lat: 59.9395, lon: 30.2945, height: 3_600, tilt: 59, heading: 75 },
+  },
+  {
+    // From over Riddarfjärden in the west, with the City Hall on the left, the old town in front and Södermalm on the right.
+    id: 'stockholm', lat: 59.3265, lon: 18.055, reach: 13_000,
+    home: { lat: 59.3245, lon: 18.0570, height: 3_400, tilt: 59, heading: 80 },
   },
 ];
 

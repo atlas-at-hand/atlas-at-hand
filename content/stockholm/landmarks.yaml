@@ -1,0 +1,412 @@
+# The landmarks of Stockholm, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from OpenStreetMap.
+# What is gone is placed from published plans and old pictures, to about 30 metres at best, and its sizes are estimates.
+# Plastered palaces and houses of the 17th to 19th centuries are St Petersburg's `facade`, on their outlines of today.
+
+# The castle and the town between the bridges
+- {id: tre-kronor, name: Tre Kronor, at: [59.32680, 18.07170], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: facade, width: 110, depth: 85, height: 20, colour: sand, roof: iron, spires: [{at: [59.32698, 18.07161], side: 15, height: 48, top: 76}]},
+   phases: [[1252, 1360, whole, {kind: keep, width: 16, depth: 16, height: 24, turret: 3}],
+            [1360, 1540, whole, {kind: facade, width: 70, depth: 55, height: 14, colour: grey, roof: red, spires: [{at: [59.32698, 18.07161], side: 14, height: 38, top: 52}]}],
+            [1540, 1697, whole]],
+   built: "a tower guarding the northern current, perhaps from the 1250s, grown into a castle in the 14th century and rebuilt from the 1540s to the 1690s; burned on 7 May 1697",
+   text: "The royal castle on the north of the island, named after the three gilded crowns on its tower. Its cellars survive under today's palace. Its size and the height of its tower here are estimates after old pictures.", wiki: "Tre_Kronor_(castle)"}
+- {id: royal-palace, name: Stockholm Palace, osm: r34394, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 30, colour: sand, roof: flat},
+   phases: [[1697, 1727, ruin], [1727, 1754, whole, {kind: facade, height: 20, colour: sand, roof: flat}], [1754, now, whole]],
+   built: "1697 to 1754, by Nicodemus Tessin the Younger, on the site of Tre Kronor",
+   text: "The king's official residence, a square palace around a court with wings towards the water. Building stopped during the Great Northern War and went on from 1727; the royal family moved in in 1754.", wiki: "Stockholm_Palace"}
+- {id: storkyrkan, name: Storkyrkan, osm: w8049504, at: [59.32576, 18.07039], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 36, depth: 54, height: 24, side: 11, top: 66, tip: lantern},
+   phases: [[1279, 1480, whole, {kind: steeple, width: 20, depth: 40, height: 16, side: 9, top: 30, tip: spire, brick: true}],
+            [1480, 1745, whole, {kind: steeple, width: 36, depth: 54, height: 22, side: 11, top: 60, tip: spire, brick: true}], [1745, now, whole]],
+   built: "first named in 1279, rebuilt as a hall church of brick in the 15th century; its outer walls and the top of its tower are baroque, of 1736 to 1745",
+   text: "The church of Saint Nicholas, the oldest church of the town and its cathedral since 1942. Kings were crowned here, and inside stands the carving of Saint George and the Dragon.", wiki: "Storkyrkan"}
+- {id: tyska-kyrkan, name: German Church, osm: w8049509, at: [59.32413, 18.07172], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 40, height: 22, side: 9, top: 96, tip: spire, brick: true},
+   phases: [[1648, 1878, whole, {kind: steeple, width: 26, depth: 40, height: 22, side: 9, top: 60, tip: lantern, brick: true}], [1886, now, whole]],
+   built: "the hall of a German guild from the 14th century, made the German parish's church in 1571 and enlarged by 1648; its spire burned in 1878 and the new one of 96 metres was finished in 1886",
+   text: "The church of the German parish, which the merchants of the Hanseatic towns made one of the richest of the town.", wiki: "German_Church,_Stockholm"}
+- {id: riddarholmskyrkan, name: Riddarholmen Church, osm: w23841420, at: [59.32467, 18.06459], turn: 270, rank: 1, evidence: standing,
+   earlier: [Greyfriars Church, 1527],
+   shape: {kind: steeple, width: 24, depth: 60, height: 20, side: 10, top: 90, tip: spire, brick: true},
+   phases: [[1290, 1590, whole, {kind: steeple, width: 22, depth: 50, height: 18, side: 9, top: 40, tip: spire, brick: true}],
+            [1590, 1835, whole, {kind: steeple, width: 24, depth: 60, height: 20, side: 10, top: 70, tip: spire, brick: true}],
+            [1835, 1846, whole, {kind: steeple, width: 24, depth: 60, height: 20, side: 10, top: 40, tip: none, brick: true}], [1846, now, whole]],
+   built: "the church of the Franciscan friars from the 1270s, the burial church of the kings since the 17th century; its spire burned after lightning in 1835 and was replaced by one of cast iron",
+   text: "The only medieval convent church left in the city. Swedish kings from Gustavus Adolphus to Gustaf V are buried here. The heights of the earlier spires are estimates.", wiki: "Riddarholmen_Church"}
+- {id: birger-jarls-torn, name: Birger Jarl's Tower, osm: w34590001, at: [59.32588, 18.06163], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 11, height: 22, stone: true}, phases: [[1530, now, whole]],
+   built: "around 1530, under Gustav Vasa, as part of the defences of the islet",
+   text: "A tower of Gustav Vasa's time on the north-west corner of Riddarholmen, wrongly named after the founder of the town.", wiki: "Birger_jarls_torn"}
+- {id: helgeandshuset, name: Holy Spirit House, at: [59.32760, 18.06850], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 16, depth: 36, height: 10}, phases: [[1300, 1531, whole]],
+   built: "in the 14th century; moved off the islet under Gustav Vasa",
+   text: "The town's hospital for the poor and sick on the islet in the northern current, which is named after it. Its walls were found under the parliament in 1978 to 1980; its size here is an estimate.", wiki: "Helgeandsholmen"}
+- {id: blackfriars, name: Blackfriars convent, at: [59.32300, 18.07250], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: steeple, width: 14, depth: 40, height: 14, side: 7, top: 26, tip: spire, brick: true}, phases: [[1343, 1547, whole]],
+   built: "founded in 1336, taken down after the Reformation",
+   text: "The convent of the Dominicans in the south of the town. Its cellars remain under the houses there; its church here is an estimate.", wiki: "Gamla_Stan"}
+- {id: borshuset, name: Stock Exchange Building, osm: r255059, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, roof: iron}, phases: [[1778, now, whole]],
+   built: "1773 to 1778, by Erik Palmstedt, on the site of the old town hall",
+   text: "The stock exchange on the north side of the great square, now the home of the Swedish Academy and the Nobel Prize Museum.", wiki: "Stockholm_Stock_Exchange_Building"}
+- {id: riddarhuset, name: House of Nobility, osm: w8049544, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 17, colour: brick, roof: green}, phases: [[1641, 1674, early, {kind: facade, height: 9, colour: brick, roof: flat}], [1674, now, whole]],
+   built: "1641 to 1674, by Simon de la Vallée, Joost Vingboons and Jean de la Vallée",
+   text: "Where the nobles of Sweden met as an estate of the Riksdag until 1866. Its curved roof was the model for many manors.", wiki: "House_of_Nobility_(Sweden)"}
+- {id: wrangel-palace, name: Wrangel Palace, osm: w34590009, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: iron}, phases: [[1670, now, whole]],
+   built: "1652 to 1670, for Carl Gustaf Wrangel, on a tower of Gustav Vasa's defences",
+   text: "The palace of a field marshal of the Thirty Years' War. The royal family lived here for decades after Tre Kronor burned; today it houses the court of appeal.", wiki: "Wrangel_Palace"}
+- {id: bonde-palace, name: Bonde Palace, osm: w16095343, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, roof: iron}, phases: [[1667, now, whole]],
+   built: "1662 to 1667, by Nicodemus Tessin the Elder and Jean de la Vallée, for Gustaf Bonde",
+   text: "A palace of the Bonde family by Riddarhustorget, the city's court house from the 18th century and the seat of the Supreme Court since 1949.", wiki: "Bonde_Palace"}
+- {id: tessin-palace, name: Tessin Palace, osm: w41079299, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 17, colour: yellow, roof: iron}, phases: [[1700, now, whole]],
+   built: "1694 to 1700, by Nicodemus Tessin the Younger for himself",
+   text: "The architect of the palace built himself a house across the slope from it, with a garden in the style of Rome on a narrow lot. It is the governor's residence today.", wiki: "Tessin_Palace"}
+- {id: finnish-church, name: Finnish Church, osm: w108375145, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: ochre, roof: iron}, phases: [[1650, now, whole]],
+   built: "in the 17th century as the court's small ball house, Lilla Bollhuset; rebuilt as the church of the Finnish parish and opened in 1725",
+   text: "The court's ball house, given to the Finnish congregation, behind the palace.", wiki: "Finnish_Church,_Stockholm"}
+- {id: riksdagshuset, name: Parliament House, osm: r34395, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 24, colour: granite, roof: green}, phases: [[1905, now, whole]],
+   built: "1897 to 1905, by Aron Johansson, with the old building of the national bank, which the Riksdag took over in the 1980s",
+   text: "The house of the Riksdag on Helgeandsholmen, built over the medieval hospital and the town's old cemetery.", wiki: "Parliament_House,_Stockholm"}
+- {id: gamla-riksdagshuset, name: Old Parliament House, osm: r139295, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, roof: iron}, phases: [[1834, now, whole]],
+   built: "1833 to 1834, by Fredrik Blom, for the estates",
+   text: "Where the four estates of the Riksdag met on Riddarholmen until 1866, and the two chambers until 1905.", wiki: "Riddarholmen"}
+
+# Norrmalm and Klara
+- {id: makalos, name: Makalös, at: [59.33040, 18.07150], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 48, depth: 38, height: 20, colour: sand, roof: iron,
+           spires: [{at: [59.33055, 18.07111], side: 7, height: 22, top: 40}, {at: [59.33055, 18.07189], side: 7, height: 22, top: 40}, {at: [59.33025, 18.07111], side: 7, height: 22, top: 40}, {at: [59.33025, 18.07189], side: 7, height: 22, top: 40}]},
+   phases: [[1653, 1825, whole]], built: "from the 1630s, finished in 1653, for the De la Gardie family; burned in 1825 and taken down",
+   text: "A palace with four corner towers by Kungsträdgården, whose name means peerless. Later it was the city's theatre. Its size and towers here are estimates after pictures.", wiki: "Makal%C3%B6s"}
+- {id: jakobs-kyrka, name: Saint James's Church, osm: w16108404, at: [59.33044, 18.07045], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 22, side: 10, top: 63, tip: spire}, phases: [[1643, now, whole]],
+   built: "1588 to 1643; its tower of 1739",
+   text: "The church of Norrmalm by Kungsträdgården, begun under John III and finished under Queen Christina.", wiki: "https://sv.wikipedia.org/wiki/Jakobs_kyrka,_Stockholm"}
+- {id: klara-kloster, name: Convent of Saint Clare, at: [59.33190, 18.06130], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: steeple, width: 14, depth: 38, height: 13, side: 7, top: 24, tip: spire, brick: true}, phases: [[1289, 1527, whole]],
+   built: "founded in the 1280s, pulled down by Gustav Vasa in 1527",
+   text: "A convent of the Poor Clares on Norrmalm, which gave its name to the quarter of Klara. Its church here is an estimate.", wiki: "Klara,_Stockholm"}
+- {id: klara-kyrka, name: Klara Church, osm: w163637452, at: [59.33120, 18.06156], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 54, height: 22, side: 10, top: 116, tip: spire, brick: true},
+   phases: [[1590, 1886, whole, {kind: steeple, width: 26, depth: 54, height: 22, side: 10, top: 60, tip: spire, brick: true}], [1886, now, whole]],
+   built: "1577 to 1590, on the site of the convent; its tower of 116 metres from the restoration of the 1880s",
+   text: "The church whose spire is the second tallest in the city. Around it the old quarters of Klara were pulled down in the 1950s and 1960s.", wiki: "Klara_Church"}
+- {id: old-opera, name: Gustav III's Opera, at: [59.32960, 18.07060], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 40, depth: 60, height: 18, colour: yellow, roof: iron}, phases: [[1782, 1892, whole]],
+   built: "1775 to 1782, by Carl Fredrik Adelcrantz; pulled down in 1892",
+   text: "The opera house of Gustav III on Gustav Adolfs torg, where he was shot at a masked ball on 16 March 1792. Its size here is an estimate.", wiki: "Royal_Swedish_Opera"}
+- {id: royal-opera, name: Royal Swedish Opera, osm: w16108358, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 26, colour: sand, roof: green}, phases: [[1898, now, whole]],
+   built: "1891 to 1898, by Axel Anderberg, in place of Gustav III's opera house",
+   text: "The opera house on the east side of Gustav Adolfs torg, across the square from the palace that Gustav III built for his sister.", wiki: "Royal_Swedish_Opera"}
+- {id: arvfurstens-palats, name: Arvfurstens palats, osm: r279567, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: pink, roof: iron}, phases: [[1794, now, whole]],
+   built: "1783 to 1794, by Erik Palmstedt, after the opera house it faces",
+   text: "The palace of Princess Sophia Albertina, the king's sister, facing the opera across the square. The foreign ministry has its seat here.", wiki: "Arvfurstens_palats"}
+- {id: rosenbad, name: Rosenbad, osm: r279566, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 22, colour: sand, roof: green}, phases: [[1902, now, whole]],
+   built: "completed in 1902, by Ferdinand Boberg",
+   text: "A house of flats, shops and a restaurant by the water, where the government has met since 1981.", wiki: "Rosenbad"}
+- {id: centralstationen, name: Stockholm Central Station, osm: w35473137, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 16, colour: brick, roof: iron}, phases: [[1871, now, whole]],
+   built: "1867 to 1871, by Adolf W. Edelsvärd, on land won from Klara sjö",
+   text: "The main station, where the line from the north and the line across the old town to the south meet.", wiki: "Stockholm_Central_Station"}
+- {id: centralposthuset, name: Central Post Office, osm: r174078, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 28, colour: granite, roof: green}, phases: [[1903, now, whole]],
+   built: "1898 to 1903, by Ferdinand Boberg",
+   text: "The post office beside the station, its front of granite carved with the symbols of the post.", wiki: "Central_Post_Office_Building,_Stockholm"}
+- {id: nk, name: NK, osm: w1347756608, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 26, colour: sand, roof: flat}, phases: [[1915, now, whole]],
+   built: "1915, by Ferdinand Boberg",
+   text: "Nordiska Kompaniet, the city's great department store on Hamngatan.", wiki: "Nordiska_Kompaniet"}
+- {id: kungstornen-n, name: Kungstornen, osm: w121566299, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 60, wall: brick, roof: flat}, phases: [[1924, now, whole]],
+   built: "1919 to 1924 (the northern tower, 60 metres) and 1924 to 1925 (the southern, 61 metres), over the street cut through Brunkeberg",
+   text: "Two towers of brick on either side of Kungsgatan, among the first high houses of Europe, after those of New York.", wiki: "Kungstornen"}
+- {id: kungstornen-s, name: Kungstornen, osm: w121265089, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 61, wall: brick, roof: flat}, phases: [[1925, now, whole]],
+   built: "1924 to 1925", text: "The southern of the two towers on Kungsgatan.", wiki: "Kungstornen"}
+- {id: hotorgsskrapa-1, name: Hötorget buildings, osm: w121854817, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 72, wall: glass, roof: flat}, phases: [[1960, now, whole]], built: "1952 to 1966, one after another",
+   text: "One of five office towers of 19 storeys in a row along Sveavägen, built where the old quarters of lower Norrmalm were pulled down. The others are drawn from the map's outlines and heights.", wiki: "H%C3%B6torget_buildings"}
+- {id: kulturhuset, name: Kulturhuset, osm: w40859302, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, wall: glass, roof: flat}, phases: [[1974, now, whole]],
+   built: "1968 to 1974, by Peter Celsing",
+   text: "A house of culture with a long front of glass on the south side of Sergels torg. It held the Riksdag from 1971 to 1983.", wiki: "The_House_of_Culture_(Stockholm)"}
+- {id: sergel-obelisk, name: Crystal Vertical Accent, at: [59.33245, 18.06420], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 37}, phases: [[1974, now, whole]], built: "1974, by Edvin Öhrström",
+   text: "A column of glass and steel in the fountain over Sergels torg, lit from within at night.", wiki: "Sergels_torg"}
+- {id: konserthuset, name: Stockholm Concert Hall, osm: w18779818, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: blue, roof: flat, portico: {at: [59.33508, 18.06382], width: 26, columns: 10, turn: 90}}, phases: [[1926, now, whole]],
+   built: "1920 to 1926, by Ivar Tengbom",
+   text: "The blue hall of the city's orchestra on Hötorget, with ten tall columns on its front. The Nobel Prizes are handed out here.", wiki: "Stockholm_Concert_Hall"}
+- {id: adolf-fredrik, name: Adolf Fredrik Church, osm: w42038493, at: [59.33790, 18.06012], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 32, depth: 40, height: 14, cross: true, dome: {diameter: 14, top: 40, surface: lead}, colour: ochre}, phases: [[1774, now, whole]],
+   built: "1768 to 1774, in place of a wooden chapel of 1674",
+   text: "A domed church on a Greek cross. Olof Palme is buried in its churchyard.", wiki: "Adolf_Fredrik_Church"}
+- {id: observatoriet, name: Stockholm Observatory, osm: w771856432, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron}, phases: [[1753, now, whole]],
+   built: "1748 to 1753, by Carl Hårleman, for the Royal Academy of Sciences",
+   text: "The observatory on its hill, where Pehr Wargentin measured the people of Sweden as well as the stars.", wiki: "Stockholm_Observatory"}
+- {id: stadsbiblioteket, name: Stockholm Public Library, osm: w31990167, at: [59.34335, 18.05475], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 30, height: 31, surface: concrete}, phases: [[1928, now, whole]],
+   built: "1924 to 1928, by Gunnar Asplund",
+   text: "A drum of books rising from a square of low wings, the best known work of Swedish classicism of the 1920s.", wiki: "Stockholm_Public_Library"}
+- {id: gustav-vasa-kyrka, name: Gustav Vasa Church, osm: w35275663, at: [59.34251, 18.04761], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 55, height: 20, cross: true, dome: {diameter: 18, top: 60, surface: green}, colour: white}, phases: [[1906, now, whole]],
+   built: "1901 to 1906, by Agi Lindegren",
+   text: "A domed church in the neo-baroque style on Odenplan, for the new quarters of Vasastan.", wiki: "Gustaf_Vasa_Church"}
+
+# Östermalm
+- {id: hedvig-eleonora, name: Hedvig Eleonora Church, osm: w27741605, at: [59.33522, 18.08056], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 50, height: 18, dome: {diameter: 22, top: 60, surface: green}, colour: yellow}, phases: [[1737, 1866, whole, {kind: domed, width: 40, depth: 50, height: 18, dome: {diameter: 20, top: 38, surface: lead}, colour: yellow}], [1868, now, whole]],
+   built: "1669 to 1737, by Jean de la Vallée and Göran Josua Adelcrantz; its high dome of 1866 to 1868",
+   text: "The church of Ladugårdslandet, the navy's parish, an octagon under a dome.", wiki: "Hedvig_Eleonora_Church"}
+- {id: dramaten, name: Royal Dramatic Theatre, osm: w24210110, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 26, colour: white, roof: green}, phases: [[1908, now, whole]],
+   built: "1901 to 1908, by Fredrik Lilljekvist",
+   text: "The national theatre on Nybroplan, in a white front of marble and gilded figures.", wiki: "Royal_Dramatic_Theatre"}
+- {id: ostermalms-saluhall, name: Östermalm Market Hall, osm: w120023281, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: iron}, phases: [[1888, now, whole]],
+   built: "1885 to 1888, by Isak Gustaf Clason and Kasper Salin",
+   text: "A market hall of red brick under towers on Östermalmstorg.", wiki: "https://sv.wikipedia.org/wiki/%C3%96stermalms_saluhall"}
+- {id: engelbrektskyrkan, name: Engelbrekt Church, osm: w21572801, at: [59.34411, 18.06763], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 32, depth: 50, height: 32, side: 12, top: 63, tip: spire, brick: true}, phases: [[1914, now, whole]],
+   built: "1909 to 1914, by Lars Israel Wahlman",
+   text: "A church of red brick in the national romantic style on the rock of Lärkstaden.", wiki: "Engelbrekt_Church"}
+- {id: oscarskyrkan, name: Oscar's Church, osm: w32137548, at: [59.33346, 18.09349], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 20, side: 9, top: 70, tip: spire, brick: true}, phases: [[1903, now, whole]],
+   built: "by Gustaf Hermansson, after a competition of 1894; inaugurated in 1903",
+   text: "A Gothic church of brick for the new quarters of eastern Östermalm.", wiki: "Oscar%27s_Church"}
+- {id: stadion, name: Stockholm Olympic Stadium, osm: r10187551, at: [59.34560, 18.07880], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 205, width: 150, height: 16, field: [110, 68]}, phases: [[1912, now, whole]],
+   built: "1910 to 1912, by Torben Grut, for the Olympic Games",
+   text: "A stadium of brick in the shape of a horseshoe with towers, where the Olympic Games of 1912 were held.", wiki: "Stockholm_Olympic_Stadium"}
+- {id: kaknastornet, name: Kaknäs Tower, osm: w593144774, at: [59.33504, 18.12675], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tvtower, diameter: 12, height: 170, pod: [120, 142, 20]}, phases: [[1967, now, whole]],
+   built: "1963 to 1967, by Bengt Lindroos and Hans Borgström",
+   text: "The television tower on Ladugårdsgärdet, 155 metres of concrete with a mast to 170, and a view over the archipelago.", wiki: "Kakn%C3%A4stornet"}
+- {id: gasklockor-1, name: Gasholders of Värtan, osm: w5352492, at: [59.35730, 18.08985], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 49, height: 40, surface: brick}, phases: [[1893, now, whole]],
+   built: "1893, for the gasworks of Värtan",
+   text: "Houses of brick around the tanks of the city's gasworks at Hjorthagen, now halls for theatre and offices. Their sizes are estimates.", wiki: "V%C3%A4rtagasverket"}
+- {id: gasklockor-2, name: Gasholders of Värtan, osm: w5352444, at: [59.35716, 18.09114], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 55, height: 45, surface: brick}, phases: [[1900, now, whole]], built: "1900",
+   text: "The second of the gasholders of brick at Hjorthagen.", wiki: "V%C3%A4rtagasverket"}
+
+# Blasieholmen, Skeppsholmen and Djurgården
+- {id: nationalmuseum, name: Nationalmuseum, osm: w24968329, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: sand, roof: green}, phases: [[1866, now, whole]],
+   built: "1844 to 1866, by Friedrich August Stüler",
+   text: "The national gallery of art on the point of Blasieholmen, facing the palace across the water.", wiki: "Nationalmuseum"}
+- {id: grand-hotel, name: Grand Hôtel, osm: r18489276, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 24, colour: sand, roof: green}, phases: [[1874, now, whole]],
+   built: "1872 to 1874, by Axel Kumlien",
+   text: "The city's grand hotel on the quay opposite the palace, where the Nobel laureates stay.", wiki: "Grand_H%C3%B4tel_(Stockholm)"}
+- {id: skeppsholmskyrkan, name: Skeppsholmen Church, osm: w27742094, at: [59.32639, 18.08248], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 28, depth: 28, height: 12, porticos: 1, dome: {diameter: 18, top: 28, surface: lead}, colour: yellow}, phases: [[1842, now, whole]],
+   built: "from 1823, by Fredrik Blom; inaugurated in 1842",
+   text: "The navy's church on Skeppsholmen, an octagon under a low dome after the Pantheon in Rome, now Eric Ericsonhallen, a hall for music.", wiki: "Skeppsholmen_Church"}
+- {id: kastellet, name: Kastellet, osm: w49744847, at: [59.32260, 18.09017], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: keep, width: 22, depth: 16, height: 12, turret: 6},
+   phases: [[1667, 1845, whole, {kind: keep, width: 40, depth: 30, height: 10, turret: 6}], [1848, now, whole]],
+   built: "a citadel from 1667, blown up in 1845; the small castle of brick of today in 1848, by Fredrik Blom",
+   text: "The fort on Kastellholmen from which the flag of Sweden flies as the sign that the country is at peace, and salutes are fired. Its first form here is an estimate.", wiki: "Kastellet,_Stockholm"}
+- {id: af-chapman, name: af Chapman, at: [59.32640, 18.08190], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: ship, width: 11, depth: 85, height: 40, masts: 3}, phases: [[1949, now, whole]],
+   built: "1888, at Whitehaven, as the Dunboyne; moored at Skeppsholmen since 1949",
+   text: "A full-rigged sailing ship, a youth hostel at the quay of Skeppsholmen.", wiki: "af_Chapman_(ship)"}
+- {id: vasa, name: Vasa, at: [59.32250, 18.09300], turn: 100, rank: 1, evidence: standing,
+   shape: {kind: ship, width: 12, depth: 69, height: 52, masts: 3, war: true}, phases: [[1628, 1629, whole]],
+   built: "1626 to 1628, at the navy's yard in Stockholm",
+   text: "The warship that capsized on its first voyage on 10 August 1628. It was raised in 1961 and stands in the Vasa Museum.", wiki: "Vasa_(ship)"}
+- {id: vasamuseet, name: Vasa Museum, osm: w27288534, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat, towers: [{at: [0, 10], side: 2, height: 52}, {at: [12, 10], side: 2, height: 46}, {at: [-12, 10], side: 2, height: 40}]},
+   phases: [[1990, now, whole]], built: "1987 to 1990, by Månsson Dahlbäck",
+   text: "The museum around the Vasa on Djurgården, with masts of metal on its roof as high as the ship's were.", wiki: "Vasa_Museum"}
+- {id: nordiska-museet, name: Nordic Museum, osm: w348345482, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 26, colour: sand, roof: green, spires: [{at: [59.32915, 18.09387], side: 16, height: 52, top: 70}]}, phases: [[1907, now, whole]],
+   built: "1888 to 1907, by Isak Gustaf Clason",
+   text: "A museum of Swedish life and work since the 16th century, in a palace in the style of the Danish Renaissance.", wiki: "Nordic_Museum"}
+- {id: exhibition-1897, name: Industry Hall of 1897, at: [59.32950, 18.09900], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 150, depth: 60, height: 18, colour: white, roof: flat, domes: [{at: [59.32950, 18.09900], diameter: 30, top: 60, surface: lead}],
+           spires: [{at: [59.32972, 18.09777], side: 6, height: 30, top: 60}, {at: [59.32972, 18.10023], side: 6, height: 30, top: 60}]},
+   phases: [[1897, 1898, whole]], built: "1896 to 1897, by Ferdinand Boberg; taken down after the exhibition",
+   text: "The great hall of timber of the General Art and Industrial Exhibition on Djurgården, under a dome between two tall towers. Its size and towers here are estimates.", wiki: "General_Art_and_Industrial_Exposition_of_Stockholm"}
+- {id: rosendal, name: Rosendal Palace, osm: w145662484, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 12, colour: pink, roof: flat}, phases: [[1827, now, whole]],
+   built: "1823 to 1827, by Fredrik Blom, for Charles XIV John",
+   text: "The first Bernadotte king's summer house on Djurgården, in the Empire style.", wiki: "Rosendal_Palace"}
+- {id: waldemarsudde, name: Prins Eugens Waldemarsudde, osm: w104727642, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: white, roof: green}, phases: [[1905, now, whole]],
+   built: "1903 to 1905, by Ferdinand Boberg, for Prince Eugen; the gallery in 1913",
+   text: "The house of the painter prince on the shore of Djurgården, a museum of art since 1948.", wiki: "Waldemarsudde"}
+
+# Södermalm
+- {id: sodra-stadshuset, name: Stockholm City Museum, osm: w37265277, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: iron}, phases: [[1685, now, whole]],
+   built: "1663 to 1685, by Nicodemus Tessin the Elder, as the town hall of Södermalm",
+   text: "The south town hall at Slussen, the house of the city's museum since 1942.", wiki: "Stockholm_City_Museum"}
+- {id: maria-magdalena, name: Maria Magdalena Church, osm: w156840831, at: [59.31898, 18.06722], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 46, height: 18, side: 9, top: 50, tip: lantern},
+   phases: [[1634, 1759, whole, {kind: steeple, width: 26, depth: 46, height: 18, side: 9, top: 44, tip: spire}], [1759, 1763, ruin], [1763, now, whole]],
+   built: "1588 to 1634; burned in 1759 and rebuilt by Carl Johan Cronstedt by 1763",
+   text: "The oldest church of Södermalm. The fire of 1759 took its tower and roof; the poet Evert Taube is buried in its churchyard.", wiki: "Maria_Magdalena_Church"}
+- {id: katarina-kyrka, name: Katarina Church, osm: w37079169, at: [59.31706, 18.07813], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 46, depth: 46, height: 18, cross: true, dome: {diameter: 22, top: 72, surface: lead}, corners: {diameter: 5, top: 30, surface: lead}, colour: yellow},
+   phases: [[1695, 1723, whole], [1723, 1724, ruin], [1724, 1990, whole], [1990, 1995, ruin], [1995, now, whole]],
+   built: "1656 to 1695, by Jean de la Vallée; burned in 1723 and 1990 and rebuilt both times",
+   text: "A church on a Greek cross under a dome, named after Charles X's mother Catherine. It burned out in 1723 and again in 1990; the dome was rebuilt by 1995.", wiki: "Katarina_Church"}
+- {id: katarinahissen, name: Katarina Elevator, at: [59.32010, 18.07350], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: lattice, side: 8, height: 38}, phases: [[1881, 1933, whole], [1936, now, whole]],
+   built: "1881, by Knut Lindmark; rebuilt in 1936",
+   text: "A lift from the quay at Slussen to the heights of Södermalm, with a footbridge to them.", wiki: "Katarina_Elevator"}
+- {id: sofia-kyrka, name: Sofia Church, osm: w1350868500, at: [59.31229, 18.08831], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 30, depth: 40, height: 18, side: 11, top: 60, tip: lantern}, phases: [[1906, now, whole]],
+   built: "1902 to 1906, by Gustaf Hermansson, on the hill of Vita bergen",
+   text: "A church in the national romantic style high on Södermalm, among the wooden houses that the parks of Vita bergen kept.", wiki: "Sofia_Church"}
+- {id: hogalidskyrkan, name: Högalid Church, osm: r1257127, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [-12, 30], side: 8, height: 84}, {at: [12, 30], side: 8, height: 84}]}, phases: [[1923, now, whole]],
+   built: "1916 to 1923, by Ivar Tengbom",
+   text: "A church of brick with two slender towers, on the hill above Långholmen.", wiki: "H%C3%B6galid_Church"}
+- {id: skatteskrapan, name: Skatteskrapan, osm: w37046494, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 81, wall: concrete, roof: flat}, phases: [[1959, now, whole]],
+   built: "1955 to 1959, by Paul Hedqvist, for the tax office",
+   text: "A tower of 25 storeys on the top of Södermalm, the tallest house of the city for years.", wiki: "Skatteskrapan"}
+- {id: stockholm-mosque, name: Stockholm Mosque, osm: w37079917, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: flat},
+   phases: [[1903, 2000, whole, {kind: outline, height: 18, wall: brick, roof: flat}], [2000, now, whole]], earlier: [Katarina power station, 2000],
+   built: "1903, by Ferdinand Boberg, as a power station; a mosque since 2000",
+   text: "A power station of brick with the look of a mosque, which became the city's great mosque.", wiki: "Stockholm_Mosque"}
+- {id: fotografiska, name: Fotografiska, osm: w40153273, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: brick, roof: iron}, phases: [[1906, now, whole]],
+   built: "1906, by Ferdinand Boberg, as the customs house of the port",
+   text: "The customs house of brick on the quay of Stadsgården, a museum of photography since 2010.", wiki: "Fotografiska"}
+
+# Kungsholmen
+- {id: stadshuset, name: Stockholm City Hall, osm: r29368, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 30, colour: brick, roof: green, spires: [{at: [59.32719, 18.05592], side: 15, height: 90, top: 106}]}, phases: [[1923, now, whole]],
+   built: "1911 to 1923, by Ragnar Östberg",
+   text: "The city's hall of dark red brick on the point of Kungsholmen, with a tower of 106 metres with three gilded crowns. The Nobel banquet is held in its Blue Hall.", wiki: "Stockholm_City_Hall"}
+- {id: radhuset, name: Stockholm Court House, osm: w24488933, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 22, colour: granite, roof: green}, phases: [[1915, now, whole]],
+   built: "1909 to 1915, by Carl Westman",
+   text: "The court house of the city, with a tower over its gate, in the national romantic style.", wiki: "Stockholm_Court_House"}
+- {id: kungsholms-kyrka, name: Kungsholm Church, osm: w28300619, at: [59.32893, 18.04875], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 36, depth: 36, height: 14, cross: true, dome: {diameter: 14, top: 40, surface: lead}, colour: yellow}, phases: [[1688, now, whole]],
+   built: "1672 to 1688, by Mathias Spihler",
+   text: "The church of Kungsholmen, on a Greek cross under a dome.", wiki: "Kungsholm_Church"}
+- {id: dn-skrapan, name: DN Tower, osm: w247981011, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 84, wall: glass, roof: flat}, phases: [[1964, now, whole]],
+   built: "1960 to 1964, by Paul Hedqvist, for the newspaper Dagens Nyheter",
+   text: "The newspaper's tower at Marieberg, its clock and name seen from far over Riddarfjärden.", wiki: "Dagens_Nyheter_Tower"}
+
+# Around the city
+- {id: karlberg, name: Karlberg Palace, osm: r11144024, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: green}, phases: [[1630, now, whole]],
+   built: "1630, for Carl Carlsson Gyllenhielm, and enlarged for Magnus Gabriel De la Gardie from the 1660s; the military academy since 1792",
+   text: "A palace by the bay of Karlberg, where Charles X Gustav died in 1660, and the oldest military academy of the world still in its first house.", wiki: "Karlberg_Palace"}
+- {id: haga-pavilion, name: Gustav III's Pavilion, osm: w24239453, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 9, colour: white, roof: iron}, phases: [[1788, now, whole]],
+   built: "from 1787, by Olof Tempelman, after the detailed wishes of Gustav III",
+   text: "Gustav III's small pavilion on the shore of Brunnsviken, one of the purest rooms of the Gustavian style.", wiki: "Gustav_III%27s_Pavilion"}
+- {id: koppartalten, name: Copper Tents, osm: w23512291, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: blue, roof: iron}, phases: [[1790, now, whole]],
+   built: "1787 to 1790, by Louis Jean Desprez",
+   text: "Stables and guardhouses in Haga park whose fronts of painted copper look like the tents of an army camp.", wiki: "Hagaparken"}
+- {id: haga-palace, name: Haga Palace, osm: r551226, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: flat}, phases: [[1805, now, whole]],
+   built: "1802 to 1805, by Carl Christoffer Gjörwell, for Gustav IV Adolf and his family",
+   text: "The palace in Haga park, the home of the crown princess's family.", wiki: "Haga_Palace"}
+- {id: ulriksdal, name: Ulriksdal Palace, osm: w148212373, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, roof: green}, phases: [[1645, now, whole]],
+   built: "1638 to 1645, by Hans Jacob Kristler, for Jacob De la Gardie, as Jakobsdal; enlarged for the court later",
+   text: "A royal palace by the water of Edsviken, named after a son of Charles XI.", wiki: "Ulriksdal_Palace"}
+- {id: solna-kyrka, name: Solna Church, osm: w23513690, at: [59.35302, 18.02404], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 9, top: 22, tip: none}, phases: [[1200, now, whole]],
+   built: "the round tower in the late 12th century, the church in the 13th",
+   text: "A medieval stone church on the hill of the old village of Solna, near graves of the Iron Age.", wiki: "Solna_Church"}
+- {id: strawberry-arena, name: Strawberry Arena, osm: r1932910, at: [59.37252, 18.00056], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 270, width: 230, height: 45, field: [105, 68], roof: true}, phases: [[2012, now, whole]],
+   built: "opened on 27 October 2012",
+   text: "The national stadium in Solna, with a roof that closes.", wiki: "Nationalarenan"}
+- {id: drottningholm, name: Drottningholm Palace, osm: r3182815, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: green}, phases: [[1686, now, whole]],
+   built: "from 1662, by Nicodemus Tessin the Elder and, after his death in 1681, his son, for Queen Hedvig Eleonora",
+   text: "The royal family's home on an island of Lake Mälaren, with a theatre of 1766 and a park in the French style.", wiki: "Drottningholm_Palace"}
+- {id: bromma-kyrka, name: Bromma Church, osm: w43395699, at: [59.35440, 17.92076], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 11, top: 18, tip: none}, phases: [[1180, now, whole]],
+   built: "the round church in the late 12th century, lengthened later",
+   text: "A round church of the 12th century, built partly to defend the farms of Bromma.", wiki: "Bromma_Church"}
+- {id: spanga-kyrka, name: Spånga Church, osm: w27157155, at: [59.39159, 17.91180], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 32, height: 10, side: 8, top: 28, tip: spire}, phases: [[1250, now, whole]],
+   built: "the 12th and 13th centuries",
+   text: "A medieval church of the farms west of the city, with rune stones in its walls.", wiki: "Sp%C3%A5nga_Church"}
+- {id: brannkyrka-kyrka, name: Brännkyrka Church, osm: w196843632, at: [59.28221, 18.02348], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 8, top: 30, tip: spire}, phases: [[1200, now, whole]],
+   built: "the 12th century, enlarged in the 15th",
+   text: "The oldest building of the city's land, the church of the farms south of the town.", wiki: "https://sv.wikipedia.org/wiki/Br%C3%A4nnkyrka_kyrka"}
+- {id: woodland-chapel, name: Woodland Crematorium, osm: w117573208, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: white, roof: flat}, phases: [[1940, now, whole]],
+   built: "1935 to 1940, by Gunnar Asplund",
+   text: "The chapels and crematorium of the Woodland Cemetery, among pines on a gravel ridge, a world heritage site since 1994.", wiki: "Skogskyrkog%C3%A5rden"}
+- {id: globen, name: Avicii Arena, osm: w25431325, at: [59.29361, 18.08321], turn: 0, rank: 1, evidence: standing,
+   earlier: [Ericsson Globe, 2021],
+   shape: {kind: egg, width: 110, depth: 110, height: 85}, phases: [[1989, now, whole]],
+   built: "1986 to 1989, by Berg Arkitektkontor",
+   text: "A white ball of 110 metres for sport and concerts, the largest spherical building in the world until 2023.", wiki: "Avicii_Arena"}
+- {id: stockholmsarenan, name: 3Arena, osm: w193461738, at: [59.29111, 18.08453], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 195, height: 40, field: [105, 68], roof: true}, phases: [[2013, now, whole]],
+   earlier: [Tele2 Arena, 2025],
+   built: "2010 to 2013; named Tele2 Arena until 2025",
+   text: "A football stadium with a roof that closes, beside the Globe.", wiki: "3Arena_(Stockholm)"}
+- {id: bromma-airport, name: Stockholm Bromma Airport, at: [59.35440, 17.94170], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 20, depth: 90, height: 12}, phases: [[1936, now, whole]],
+   built: "1936, by Paul Hedqvist",
+   text: "The city's airport, opened in 1936, one of the first in Europe with paved runways.", wiki: "Stockholm_Bromma_Airport"}
+- {id: kth, name: KTH Royal Institute of Technology, osm: w8107989, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 18, colour: brick, roof: green}, phases: [[1917, now, whole]],
+   built: "1914 to 1917, by Erik Lallerstedt",
+   text: "The technical university's houses of red brick around courts on the slope of Valhallavägen.", wiki: "KTH_Royal_Institute_of_Technology"}
+
+# Museums, halls and towers of the last two centuries
+- {id: hallwylska, name: Hallwyl House, osm: r2440883, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 20, colour: brick, roof: iron}, phases: [[1898, now, whole]],
+   built: "1893 to 1898, by Isak Gustaf Clason, for Count Walther von Hallwyl and Wilhelmina von Hallwyl",
+   text: "A town palace on Hamngatan built for a count's family and its collections, a museum since 1938.", wiki: "Hallwyl_Museum"}
+- {id: kungliga-biblioteket, name: National Library of Sweden, osm: w15803083, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: sand, roof: iron}, phases: [[1877, now, whole]],
+   built: "by Gustaf Dahl, with an inner frame of cast iron; the library moved in in 1877 and 1878, and two wings came in 1926 and 1927",
+   text: "The national library in the park of Humlegården. Its books had been kept in the castle of Tre Kronor, where many burned in 1697.", wiki: "National_Library_of_Sweden"}
+- {id: liljevalchs, name: Liljevalchs konsthall, osm: w33114705, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: white, roof: flat}, phases: [[1916, now, whole]],
+   built: "by Carl Bergsten, opened in March 1916",
+   text: "A hall for art on Djurgården, owned by the city.", wiki: "Liljevalchs_konsthall"}
+- {id: biologiska-museet, name: Biological Museum, osm: w33114307, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: wood, roof: iron}, phases: [[1893, now, whole]],
+   built: "1893, by Agi Lindegren, after the stave churches of Norway",
+   text: "A museum of the animals of Scandinavia in their landscapes, in a house of timber on Djurgården. Bruno Liljefors painted the backgrounds.", wiki: "Biological_museum_(Stockholm)"}
+- {id: sjohistoriska, name: Swedish Maritime Museum, osm: w10502251, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: sand, roof: iron}, phases: [[1936, now, whole]],
+   built: "1933 to 1936, by Ragnar Östberg",
+   text: "The museum of the sea on Ladugårdsgärdet, looking over the bay of Djurgårdsbrunnsviken.", wiki: "Sj%C3%B6historiska_museet"}
+- {id: wenner-gren, name: Wenner-Gren Center, osm: w23511958, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 74, wall: glass, roof: flat}, phases: [[1961, now, whole]],
+   built: "1959 to 1961, opened in 1962",
+   text: "A tower at the north end of Sveavägen, Pylon, beside a low curved house, Helicon, for scientists from abroad.", wiki: "Wenner-Gren_Center"}
+- {id: waterfront, name: Stockholm Waterfront, osm: w232363414, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 45, wall: glass, roof: flat}, phases: [[2011, now, whole]],
+   built: "by White arkitekter, opened in January 2011, where the post's sorting office of Klara stood",
+   text: "A hotel, congress hall and offices by the water of Klara, beside the railway.", wiki: "Stockholm_Waterfront"}
+- {id: norra-tornen, name: Norra Tornen, osm: r15270955, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 125, wall: concrete, roof: flat}, phases: [[2018, now, whole]],
+   built: "the eastern tower of 36 floors in 2018, the western of 33 floors in 2020",
+   text: "Two towers of flats at the edge of Vasastaden, 125 and 110 metres high. The map's outline here is of one of them.", wiki: "Norra_Tornen"}

@@ -103,6 +103,16 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Bolshoy Dom': 'Big House NKVD KGB', 'Mikhailovsky Castle': "Engineers' Castle Saint Michael's Castle", 'Twelve Collegia': 'Saint Petersburg State University',
   'Trinity Cathedral of the Alexander Nevsky Lavra': 'Alexander Nevsky Monastery', 'Singer House': 'House of Books Dom Knigi Zinger', 'Saint Petersburg Mosque': 'Cathedral Mosque',
   Landskrona: 'Landskron Swedish fort', 'Datsan Gunzechoinei': 'Buddhist temple',
+  Stockholm: 'City of Stockholm Holmia Tukholma Gamla stan Staden mellan broarna', 'Tre Kronor': 'Three Crowns castle Slottet Tre Kronor',
+  'Stockholm Palace': 'Royal Palace Kungliga slottet Stockholms slott', Storkyrkan: 'Stockholm Cathedral Church of Saint Nicholas Sankt Nikolai kyrka',
+  'German Church': 'Tyska kyrkan Saint Gertrude', 'Riddarholmen Church': 'Riddarholmskyrkan Greyfriars Gråbrödraklostret', 'House of Nobility': 'Riddarhuset',
+  'Stock Exchange Building': 'Börshuset Nobel Prize Museum Swedish Academy', 'Stockholm City Hall': 'Stadshuset Blue Hall', 'Stockholm Concert Hall': 'Konserthuset',
+  'Hötorget buildings': 'Hötorgsskraporna Hötorgscity', 'Kaknäs Tower': 'Kaknästornet', 'Avicii Arena': 'Globen Ericsson Globe Globe Arena',
+  'Katarina Church': 'Katarina kyrka', 'Klara Church': 'Klara kyrka', 'Saint James\'s Church': 'Sankt Jakobs kyrka', 'Vasa Museum': 'Vasamuseet Wasa',
+  Vasa: 'Wasa warship regalskeppet', 'Nordic Museum': 'Nordiska museet', 'Stockholm Public Library': 'Stadsbiblioteket Asplund', 'Stockholm Olympic Stadium': 'Stadion',
+  'Royal Swedish Opera': 'Kungliga Operan', 'Gustav III\'s Opera': 'Gustav III:s operahus', 'Royal Dramatic Theatre': 'Dramaten', 'Drottningholm Palace': 'Drottningholms slott',
+  'Copper Tents': 'Koppartälten Haga', 'Woodland Crematorium': 'Skogskyrkogården Woodland Cemetery', 'Stockholm City Museum': 'Stadsmuseet Södra stadshuset',
+  'Holy Spirit House': 'Helgeandshuset', 'Blackfriars convent': 'Svartbrödraklostret Dominicans', 'Convent of Saint Clare': 'Klara kloster',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

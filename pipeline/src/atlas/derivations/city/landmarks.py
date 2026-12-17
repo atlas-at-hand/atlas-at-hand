@@ -349,7 +349,8 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(whole), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [WIKI + entry["wiki"]], "evidence": entry["evidence"],
+            # A landmark without an English article gives the whole address of one in another language.
+            "sources": [entry["wiki"] if entry["wiki"].startswith("https://") else WIKI + entry["wiki"]], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
             name, until = entry["earlier"]
