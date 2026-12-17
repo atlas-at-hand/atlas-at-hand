@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import numpy as np
 import shapely
-from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.city import landmarks, place, shores
 from atlas.importers.osm import Feature
@@ -40,7 +39,6 @@ def todays(geography: dict, features: list[Feature], water: shores.Waters) -> li
         for whole in shapely.get_parts(shapely.line_merge(shapely.union_all(pieces))):
             if not today.intersects(whole) or not 6 < whole.length < LONGEST:
                 continue
-            middle = whole.interpolate(0.5, normalized=True)
             year = years.get(name) or (1890 if rail else _dug(water, whole))
             wide = 10 if rail else 16 if whole.length > 60 else 12
             # The canal bridges arch a little over the street; the map makes others high enough for ships.

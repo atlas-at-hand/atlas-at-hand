@@ -11,8 +11,8 @@ import gzip
 import shutil
 import sqlite3
 import tempfile
-from dataclasses import dataclass
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np

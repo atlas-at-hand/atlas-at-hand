@@ -12,7 +12,7 @@ import numpy as np
 from scipy import ndimage
 
 from atlas.derivations import city
-from atlas.derivations.city import ground, place
+from atlas.derivations.city import ground
 from atlas.fetch import raw_path
 from atlas.importers import ahn
 

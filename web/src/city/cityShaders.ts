@@ -159,6 +159,10 @@ uniform float green;
 uniform float dry;
 // 1 where fields climb slopes.
 uniform float slopes;
+// How much sand lies at the banks of the water.
+uniform float banks;
+// 1 where narrow water is as dark as deep water and mirrors less.
+uniform float canals;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -277,16 +281,16 @@ void main() {
   // Seen from far away the banks are thinner than a pixel and narrow water takes the colour of deep water, so a canal
   // stays water and does not become a pale line.
   float far = smoothstep(4.0, 12.0, pixel);
-  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far);
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far) * banks;
   result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
-      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + far * 18.0));
+      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;
-    float mirror = 0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0);
+    float mirror = (0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0)) * (1.0 - 0.6 * canals);
     float glint = pow(max(dot(reflect(-sun, up), toEye), 0.0), 90.0) * 0.5;
     vec3 flow = mix(deep * (0.55 + 0.6 * lit(at, vec3(0.0, 0.0, 1.0))), hazeColour, mirror) + glint;
     result = mix(result, flow, water);

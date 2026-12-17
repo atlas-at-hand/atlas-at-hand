@@ -19,7 +19,15 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
-from atlas.derivations.amsterdam import bridges, fabric, ground_ahn, modern, strips, trees, waters
+from atlas.derivations.amsterdam import (
+    bridges,
+    fabric,
+    ground_ahn,
+    modern,
+    strips,
+    trees,
+    waters,
+)
 from atlas.derivations.city import ground, landmarks, place, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.city.lots import Growth

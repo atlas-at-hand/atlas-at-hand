@@ -1,5 +1,7 @@
 """Amsterdam: the houses before today's on the old lots, the farms along the dikes, today's looks and the strips of the polders."""
 
+import itertools
+
 import numpy as np
 import pytest
 import shapely
@@ -39,7 +41,7 @@ def test_wooden_houses_burn_and_brick_ones_follow():
     lot = shapely.geometry.polygon.orient(shapely.box(0, 0, 6, 15))
     made = fabric.houses_on(lot, 1300, 1700, [1452], rng)
     assert made[0].kind == "wooden" and made[0].start == 1300
-    assert all(a.end <= b.start for a, b in zip(made, made[1:], strict=False))
+    assert all(a.end <= b.start for a, b in itertools.pairwise(made))
     assert any(b.end == 1452 for b in made) and all(b.kind == "canal" for b in made if b.start > 1452)
     assert made[-1].end == 1700
 
