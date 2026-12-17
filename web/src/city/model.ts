@@ -191,6 +191,16 @@ export type Shape =
   | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
   /** A court for the ball game, in the shape of an I, with its long side along the front. */
   | { kind: 'ballcourt'; length: number; width: number; height: number }
+  /**
+   * A platform of rammed earth in steps, faced with brick where it is `faced`, with a hall of `hall` width, depth and height on top. A tomb's mound
+   * narrows to `top` of its foot.
+   */
+  | {
+      kind: 'tai'; width: number; depth: number; height: number; tiers?: number; faced?: boolean; hall?: [width: number, depth: number, height: number]; top?: number;
+      roof?: 'hip' | 'gable' | 'pyramid'; eaves?: 1 | 2; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black';
+    }
+  /** A square pagoda of brick: its platform `width` wide and `base` high, a first storey `body` wide, and storeys or dense eaves above. */
+  | { kind: 'ta'; width: number; depth: number; height: number; body: number; storeys: number; base?: number; style?: 'storeys' | 'dense'; broken?: boolean }
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };

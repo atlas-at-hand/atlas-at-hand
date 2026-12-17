@@ -40,6 +40,7 @@ from atlas.importers import (
     osm_mexico,
     osm_moscow,
     osm_rome,
+    osm_shaanxi,
     osm_turkey,
     overture,
     sahara_edge,
@@ -89,6 +90,7 @@ DOWNLOADS = {
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
+    osm_shaanxi.SOURCE_ID: osm_shaanxi.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
@@ -113,6 +115,7 @@ IN_REPOSITORY = {
     "mexico_city": lambda: REPO / "content" / "mexico_city",
     "delhi": lambda: REPO / "content" / "delhi",
     "moscow": lambda: REPO / "content" / "moscow",
+    "xian": lambda: REPO / "content" / "xian",
     "vienna": lambda: REPO / "content" / "vienna",
 }
 
