@@ -5,6 +5,8 @@ Quirks of each source are in .claude/skills/source-import/SKILL.md.
 
 from atlas.importers import (
     africa_biome_latitudes,
+    ahn,
+    bag3d,
     alpage,
     apur_buildings,
     beyer,
@@ -42,6 +44,7 @@ from atlas.importers import (
     osm_london,
     osm_mexico,
     osm_morocco,
+    osm_netherlands,
     osm_moscow,
     osm_peru,
     osm_portugal,
@@ -66,6 +69,8 @@ from atlas.paths import REPO
 
 DOWNLOADS = {
     africa_biome_latitudes.SOURCE_ID: africa_biome_latitudes.DOWNLOADS,
+    ahn.SOURCE_ID: ahn.DOWNLOADS,
+    bag3d.SOURCE_ID: bag3d.DOWNLOADS,
     alpage.SOURCE_ID: alpage.DOWNLOADS,
     apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
@@ -104,6 +109,7 @@ DOWNLOADS = {
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_morocco.SOURCE_ID: osm_morocco.DOWNLOADS,
+    osm_netherlands.SOURCE_ID: osm_netherlands.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_peru.SOURCE_ID: osm_peru.DOWNLOADS,
     osm_portugal.SOURCE_ID: osm_portugal.DOWNLOADS,
@@ -147,7 +153,8 @@ IN_REPOSITORY = {
     "damascus": lambda: REPO / "content" / "damascus",
     "lisbon": lambda: REPO / "content" / "lisbon",
     "fez": lambda: REPO / "content" / "fez",
+    "amsterdam": lambda: REPO / "content" / "amsterdam",
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {apur_buildings.SOURCE_ID: 2}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2}

@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam';
 
 export interface City {
   id: CityId;
@@ -121,6 +121,11 @@ export const CITIES: readonly City[] = [
     // From over the Tagus, up the Baixa to the Rossio, with the castle hill on the right and the Bairro Alto on the left.
     id: 'lisbon', lat: 38.712, lon: -9.14, reach: 13_000,
     home: { lat: 38.7105, lon: -9.1385, height: 4_000, tilt: 60, heading: 5 },
+  },
+  {
+    // From over the IJ, south over the station and the Damrak to the Dam, with the ring of canals around it.
+    id: 'amsterdam', lat: 52.3731, lon: 4.8926, reach: 13_000,
+    home: { lat: 52.3925, lon: 4.9035, height: 3_800, tilt: 59, heading: 200 },
   },
 ];
 

@@ -320,6 +320,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
 - The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
 
+### openstreetmap-netherlands-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 1.4 GB. Noord-Holland's extract alone misses the south-east corner of Amsterdam's square, around Abcoude and part of the IJmeer. Reading Amsterdam's square takes about 10 minutes, so the city keeps a cache.
+- Nearly every building was imported from the BAG, with `ref:bag` and its year as `start_date`: 479,000 of 495,000 in the square. A year of 1005 stands for an unknown one. Canals carry their names on `waterway=canal` lines, while their water areas mostly have none. Ditches are mapped both as lines and as narrow areas.
+
+### 3dbag-2025.09.03
+
+- 369 tiles of GeoPackage, gzipped (not zipped), 794 MB for Amsterdam's square. Table `pand` has `identificatie` (`NL.IMBAG.Pand.` and 16 digits), `oorspronkelijkbouwjaar`, `b3_h_maaiveld` and `b3_dak_type`; the heights of each roof part (`b3_h_50p`, `b3_h_70p`, `b3_h_max`) are in `lod12_2d`. Join on `identificatie`, which is OpenStreetMap's `ref:bag` with leading zeros. Python's sqlite3 reads them after gunzipping to a temporary file.
+- The licence is CC BY 4.0 with the credit "© 3DBAG by tudelft3d and 3DGI".
+
+### ahn5-dtm-5m
+
+- 36 sheets of the bare ground at 5 m, float32 GeoTIFFs in EPSG:28992 heights above NAP. Holes under buildings and water hold the largest float32 as nodata, so `importers/ahn.py` masks values above 1e30. CC0.
+
 ### overture-cairo-2026 and other cities from Overture Maps
 
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.

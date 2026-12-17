@@ -368,6 +368,8 @@ export type Shape =
   | { kind: 'padrao'; width: number; depth: number; height: number }
   /** Cristo Rei: a portal up to its platform at `foot`, and the figure with its arms held out up to `height`. */
   | { kind: 'cristo'; height: number; foot: number }
+  /** Amsterdam (amsterdam.ts). A windmill of eight sides on a foot of brick `base` high, thatched or of `brick`, with sails `sails` from tip to tip. */
+  | { kind: 'windmill'; diameter: number; height: number; base?: number; sails?: number; brick?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
