@@ -76,12 +76,14 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.2, 2.8, some('#d9d2c2', '#b0765a', '#a86a50', '#e2dccd', '#c08e70', '#cfc5b0', '#b98468'), { tiled: 90, roofs: some('#9a5f48', '#8f5a47', '#a66a50', '#7f5a4b', '#86736a', '#95604c') }),
   style(MATERIAL.flats, 3.3, 2.9, some('#a8745a', '#b3846a', '#9c6a53', '#bfa58a', '#c6b49a', '#8f6754', '#d5cdc0'), { tiled: 25, roofs: some('#8c6253', '#77695f', '#94695a'), flats: some('#a9a59d', '#98958f', '#b5b0a6') }),
   style(MATERIAL.windows, 2.9, 3.8, some('#dcd7ca', '#d2ccbd', '#e3dfd4', '#cbc4b4', '#d8cdb8', '#bfb7a6'), { tiled: 30, roofs: SLATE, flats: LEADS }),
-  // mudbrick, bayed (houses of old Cairo), khedival, dusty (blocks of flats in Cairo), redbrick
+  // mudbrick, bayed (houses of old Cairo and Baghdad), khedival, dusty (blocks of flats in Cairo), redbrick
   style(MATERIAL.windows, 4.2, 3.4, some('#a98a64', '#9d7e59', '#b5966e', '#94764f', '#bfa27c'), { flats: some('#b59a70', '#a98d64', '#c0a67e') }),
   style(MATERIAL.bays, 3.4, 3.7, some('#cdb288', '#c2a67c', '#d8c09a', '#b89a70', '#ccb698', '#d2b890'), { flats: some('#c0a67e', '#b59b74', '#cbb38c', '#ab9069') }),
   style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
   style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
   style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
+  // baghdadi (houses of yellow brick in Baghdad)
+  style(MATERIAL.windows, 3.8, 3.4, some('#cdae78', '#c4a26c', '#d6bb88', '#bc9a66', '#d2b483', '#c8ac80', '#dccaa6'), { flats: some('#c2ad8a', '#b6a07c', '#cbb694', '#ad9a7c') }),
   // log (wooden houses of Russia, grey with age), pastel (plastered houses of Moscow under iron roofs painted green and red),
   // stalinka (flats of the 1930s to 1950s), panel (flats of concrete panels from 1955 on)
   style(MATERIAL.windows, 3.6, 3.2, some('#8d7a64', '#7f6d59', '#9a8770', '#76685a', '#a08c72', '#86705a'), { tiled: 97, roofs: some('#837d74', '#77716a', '#8c8579', '#6f6a64', '#7d6a58'), flats: some('#837d74', '#77716a') }),

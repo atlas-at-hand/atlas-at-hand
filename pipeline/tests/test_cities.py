@@ -10,6 +10,7 @@ import shapely.affinity
 from made_up_city import LANDMARKS, write_city
 from PIL import Image
 
+from atlas.derivations import baghdad
 from atlas.derivations.city import (
     buildings,
     built,
@@ -22,6 +23,7 @@ from atlas.derivations.city import (
     today,
 )
 from atlas.derivations.city.buildings import HIP, RING, Building, inset, roofed
+from atlas.derivations.baghdad import river as baghdad_river
 from atlas.derivations.cairo import mosques as cairo_mosques
 from atlas.derivations.cairo import river
 from atlas.derivations.constantinople import mosques
@@ -37,7 +39,7 @@ def rome():
         yield
 
 
-@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.MOSCOW], ids=lambda city: city.id)
+@pytest.fixture(params=[place.ROME, place.CONSTANTINOPLE, place.PARIS, place.ATHENS, place.LONDON, place.CAIRO, place.BAGHDAD, place.MOSCOW], ids=lambda city: city.id)
 def each(request):
     with place.visit(request.param):
         yield request.param
@@ -380,3 +382,30 @@ def test_rough_edges_still_meet_and_a_fort_with_a_town_takes_only_its_walls():
     middle = shapely.Point(0, 0)
     assert landmarks.footprint(fort, "whole", 0, 0, 0, None).contains(middle)
     assert not landmarks.footprint({**fort, "town": True}, "whole", 0, 0, 0, None).contains(middle)
+
+
+def test_the_walls_of_the_round_city_are_circles():
+    with place.visit(place.BAGHDAD):
+        geography = baghdad.rounded(place.content("geography"))
+        middle = np.array(place.spot(geography["round"]["at"]))
+        rings = [w for w in geography["walls"] if "circle" in w]
+        assert len(rings) == 3
+        for wall in rings:
+            spots = np.array([place.spot(p) for p in wall["points"]])
+            assert np.hypot(*(spots - middle).T) == pytest.approx(wall["circle"], abs=1)
+
+
+def test_the_canals_of_baghdad_leave_its_landmarks_dry():
+    """No landmark stands in a canal or in the ditch of the round city while they hold water."""
+    with place.visit(place.BAGHDAD):
+        geography = place.content("geography")
+        lines = [*baghdad_river.canals(geography), baghdad_river.moat(geography)]
+        for entry in place.content("landmarks"):
+            if "at" not in entry:
+                continue
+            at = shapely.Point(place.spot(entry["at"]))
+            for start, end, *_ in entry["phases"]:
+                for shape, first, last in lines:
+                    if place.year(start) < last and place.year(end) > first:
+                        assert not shape.buffer(8).contains(at), entry["id"]
+

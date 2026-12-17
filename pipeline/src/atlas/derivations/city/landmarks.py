@@ -20,6 +20,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
          "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
+         "muqarnas", "shaheed", "swords", "shield", "pod",
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -70,7 +71,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
-    if kind in ("spire", "forum", "lotus", "hyperboloid", "telecom"):
+    if kind in ("spire", "forum", "lotus", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "fort":
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
