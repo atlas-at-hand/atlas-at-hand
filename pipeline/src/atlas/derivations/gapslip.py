@@ -22,14 +22,13 @@ import numpy as np
 from atlas.catalogue import ObservationSet, ResidualSummary, build_catalogue, write_observations
 from atlas.chronology import bp_to_astronomical
 from atlas.derivations import glac1d as glac1d_derivation
-from atlas.derivations import ice6g as ice6g_derivation
+from atlas.derivations import ice7g as ice7g_derivation
 from atlas.fetch import SourceLock, load_lock, raw_path
-from atlas.importers import gapslip, glac1d, ice6g_c, ice6g_c_1deg
+from atlas.importers import gapslip, glac1d, ice7g_na
 from atlas.paths import SOURCES_DIR
-from atlas.regrid import bilinear_periodic, bilinear_points
+from atlas.regrid import bilinear_points
 from atlas.sources import SourceRecord, publication_blockers
-from atlas.surface import SurfaceClass, classify
-from atlas.terrain import west_edges_to_centres
+from atlas.surface import SurfaceClass
 
 # The year GAPSLIP's radiocarbon ages count from. Records dated another way assume it.
 EPOCH = 1950
@@ -42,7 +41,7 @@ METHOD = (
     "1950, and sea level is metres relative to present, with 2-sigma bounds. The provider states 1950 "
     "for radiocarbon ages; for other dating methods the epoch is undocumented, so the atlas assumes "
     "1950 and marks each such record as assumed. Each record's model sea level comes from the reconstruction's change in the height of the "
-    "solid surface since present at the site: ICE-6G_C Topo minus its 1-degree ice thickness under "
+    "solid surface since present at the site: ICE-7G_NA Topo minus its ice thickness under "
     "grounded ice, and GLAC-1D HDC minus HGLOBH under grounded ice. GLAC-1D gives no sea floor under "
     "ice shelves, so records there get no GLAC-1D value. Values are interpolated bilinearly in space "
     "and linearly in time between slices. At "
@@ -96,22 +95,17 @@ class ModelSeries:
         return (at_points[index, points] > 0) | (at_points[index + 1, points] > 0)
 
 
-def ice6g_series(data_dir: Path) -> ModelSeries:
-    """Solid-surface height on the 10-minute grid: Topo, minus the 1-degree thickness under grounded ice."""
-    ten = {ice6g_c.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice6g_c.SOURCE_ID).files}
-    one = {ice6g_c_1deg.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice6g_c_1deg.SOURCE_ID).files}
-    ages, beds, ices = sorted(ten), [], []
+def ice7g_series(data_dir: Path) -> ModelSeries:
+    """Solid-surface height: Topo, minus the ice thickness under grounded ice."""
+    files = {ice7g_na.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice7g_na.SOURCE_ID).files}
+    ages, beds, ices = sorted(files), [], []
     for age in ages:
-        fine = ice6g_c.read_slice(raw_path(data_dir, ten[age].sha256))
-        coarse = ice6g_c_1deg.read_slice(raw_path(data_dir, one[age].sha256))
-        lon = west_edges_to_centres(fine.lon)
-        thickness = bilinear_periodic(coarse.stgit, coarse.lat, coarse.lon, fine.lat, lon)
-        grounded = classify(fine.sftlf, fine.sftgif) == SurfaceClass.GROUNDED_ICE
-        beds.append(fine.topo - np.where(grounded, thickness, 0))
-        ices.append((fine.sftgif == 100).astype(np.float32))
+        data = ice7g_na.read_slice(raw_path(data_dir, files[age].sha256))
+        beds.append(ice7g_na.model_bedrock(data))
+        ices.append((data.stgit > 0).astype(np.float32))
     bed = np.stack(beds)
-    return ModelSeries(ice6g_derivation.RECONSTRUCTION, ice6g_derivation.RECONSTRUCTION_ID,
-                       np.array(ages), bed - bed[0], fine.lat, lon, np.stack(ices))
+    return ModelSeries(ice7g_derivation.RECONSTRUCTION, ice7g_derivation.RECONSTRUCTION_ID,
+                       np.array(ages), bed - bed[0], data.lat, data.lon, np.stack(ices))
 
 
 def glac1d_series(data_dir: Path) -> ModelSeries:
@@ -180,7 +174,7 @@ def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, rel
     zip_path = raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256)
     rows = [r for r in gapslip.read_calibrated(zip_path) if r.region != gapslip.PROXY_REGION]
     methods = gapslip.read_dating_methods(zip_path)
-    series = [ice6g_series(data_dir), glac1d_series(data_dir)]
+    series = [ice7g_series(data_dir), glac1d_series(data_dir)]
     max_age = max(float(s.ages_ka[-1]) for s in series) * 1000
 
     records = []

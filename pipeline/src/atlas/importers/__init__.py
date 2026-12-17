@@ -22,8 +22,7 @@ from atlas.importers import (
     glacial_pollen,
     glomap,
     hyde,
-    ice6g_c,
-    ice6g_c_1deg,
+    ice7g_na,
     ign_ground,
     inegi_ground,
     istat_2011,
@@ -78,8 +77,7 @@ DOWNLOADS = {
     gebco.SOURCE_ID: gebco.DOWNLOADS,
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
     ghsl_height.SOURCE_ID: ghsl_height.DOWNLOADS,
-    ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
-    ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
+    ice7g_na.SOURCE_ID: ice7g_na.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
     inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
@@ -146,6 +144,5 @@ IN_REPOSITORY = {
     "lisbon": lambda: REPO / "content" / "lisbon",
 }
 
-# Files fetched at the same time, where not the default. The Wayback Machine answers
-# several connections at once with 429.
-WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}
+# Files fetched at the same time, where not the default.
+WORKERS = {apur_buildings.SOURCE_ID: 2}

@@ -4,10 +4,9 @@ import rasterio
 from affine import Affine
 from rasterio.io import MemoryFile
 
-from atlas.importers.ice6g_c_1deg import DOWNLOADS as DOWNLOADS_1DEG
-from atlas.importers.ice6g_c_1deg import slice_age as slice_age_1deg
+from atlas.importers import ice7g_na
 from atlas.regrid import bilinear_periodic, block_mean, cell_centres
-from atlas.terrain import interpolate_to_grid, upsample_nearest, west_edges_to_centres, write_float_cog
+from atlas.terrain import interpolate_to_grid, upsample_nearest, write_float_cog
 
 
 def test_block_mean_skips_nodata():
@@ -41,11 +40,10 @@ def test_bilinear_clamps_beyond_the_outermost_rows():
 
 
 def test_delta_uses_model_cell_centres():
-    # Two model columns with west edges at 0 and 180, so centres at 90 and 270.
+    # Two model columns with centres at 90 and 270.
     lat = np.array([-45.0, 45.0])
-    lon_west = np.array([0.0, 180.0])
     topo = np.array([[10.0, 30.0], [10.0, 30.0]])
-    delta = interpolate_to_grid(topo, lat, west_edges_to_centres(lon_west), (2, 4))
+    delta = interpolate_to_grid(topo, lat, np.array([90.0, 270.0]), (2, 4))
     # Target centres -135, -45, 45 and 135 sit a quarter of the way between the
     # model centres at 90 (10 m) and 270 (30 m), counting across the seam.
     assert delta[0].tolist() == [25.0, 25.0, 15.0, 15.0]
@@ -66,12 +64,14 @@ def test_int16_cog_rounds_and_marks_nodata(tmp_path):
         assert dataset.nodata == -32768 and dataset.tags()["source_id"] == "x"
 
 
-def test_ice6g_1deg_downloads_pin_wayback_captures():
-    assert len(DOWNLOADS_1DEG) == 48
-    assert all("web.archive.org/web/" in d.url and "id_/https://www.atmosp" in d.url for d in DOWNLOADS_1DEG)
-    assert slice_age_1deg("I6_C.VM5a_1deg.20.5.nc.gz") == 20.5
+def test_ice7g_downloads_have_dataverse_md5s():
+    downloads = ice7g_na.DOWNLOADS
+    assert len(downloads) == 48 and len({d.url for d in downloads}) == 48
+    assert all(d.url.startswith("https://borealisdata.ca/api/access/datafile/") and len(d.md5) == 32 for d in downloads)
+    ages = sorted(ice7g_na.slice_age(d.name) for d in downloads)
+    assert ages[0] == 0 and ages[-1] == 26 and 20.5 in ages
     with pytest.raises(ValueError):
-        slice_age_1deg("I6_C.VM5a_10min.21.nc")
+        ice7g_na.slice_age("I6_C.VM5a_1deg.21.nc.gz")
 
 
 def test_cell_centres():

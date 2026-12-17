@@ -9,7 +9,9 @@ each one is a terrain set:
 
 - surface: GEBCO's ice surface;
 - sub-ice: GEBCO's sub-ice grid, for bedrock;
-- ice-6g_c: the ice surface, with the sub-ice grid under ICE-6G_C's present-day floating ice.
+- ice-7g_na: the ice surface, with the sub-ice grid where GEBCO's ice floats inside ICE-7G_NA's
+  present-day floating ice (atlas.ice7g_fine). Taking the model's whole cells would show bedrock
+  under the grounded ice in them.
 
 The last two store only the tiles that differ from `surface`. Each set has an
 index that web/src/gl/terrain.ts reads, overviews of the whole globe, tiles at
@@ -24,7 +26,7 @@ from __future__ import annotations
 
 import json
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,10 +37,9 @@ from affine import Affine
 from atlas.fetch import load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import compand, encode, mean_blocks
-from atlas.importers import ice6g_c
+from atlas.ice7g_fine import present_floating
 from atlas.paths import SOURCES_DIR, data_dir
-from atlas.surface import SurfaceClass, classify, to_north_up
-from atlas.terrain import GEBCO_SOURCE_ID, gebco_bases, upsample_nearest, write_float_cog
+from atlas.terrain import GEBCO_SOURCE_ID, afloat, gebco_bases, upsample_nearest, write_float_cog
 
 TILE = 450
 BORDER = 3
@@ -46,8 +47,8 @@ LEVELS = 4
 # Cells of the 30 arc-second grid per cell of each overview, coarse first: 20 and 10 arc-minutes.
 OVERVIEWS = (40, 20)
 
-SURFACE, SUB_ICE, ICE6G = "surface", "sub-ice", "ice-6g_c"
-SETS = (SURFACE, SUB_ICE, ICE6G)
+SURFACE, SUB_ICE, ICE7G = "surface", "sub-ice", "ice-7g_na"
+SETS = (SURFACE, SUB_ICE, ICE7G)
 
 
 def index_path(terrain_set: str) -> str:
@@ -63,11 +64,15 @@ def base_paths(terrain_set: str) -> tuple[str, ...]:
 
 @dataclass(frozen=True)
 class Grid:
-    """A global grid, switching to a second one where a coarser mask says so. Rows are read on demand."""
+    """A global grid, switching to a second one where a coarser mask says so. Rows are read on demand.
+
+    With `where`, only the cells of the mask where where(main, other) holds switch.
+    """
 
     main: np.ndarray
     other: np.ndarray | None = None
     mask: np.ndarray | None = None
+    where: Callable[[np.ndarray, np.ndarray], np.ndarray] | None = None
 
     @property
     def shape(self) -> tuple[int, int]:
@@ -79,7 +84,10 @@ class Grid:
             return main
         repeat = self.shape[0] // self.mask.shape[0]
         chosen = np.repeat(self.mask[np.arange(start, stop) // repeat], repeat, axis=1)
-        return np.where(chosen, self.other[start:stop], main)
+        other = self.other[start:stop]
+        if self.where is not None:
+            chosen &= self.where(main, other)
+        return np.where(chosen, other, main)
 
 
 def reduced(grid: Grid, factor: int) -> Grid:
@@ -162,12 +170,9 @@ def write_set(release_dir: Path, name: str, grid: Grid, shared: Grid | None = No
     return written
 
 
-def ice6g_present_floating(root: Path) -> np.ndarray:
-    """ICE-6G_C's floating ice at present on its native 10 arc-minute grid, north up."""
-    files = {ice6g_c.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice6g_c.SOURCE_ID).files}
-    present = ice6g_c.read_slice(raw_path(root, files[0].sha256))
-    classes, _ = to_north_up(classify(present.sftlf, present.sftgif), present.lat, present.lon)
-    return classes == SurfaceClass.FLOATING_ICE
+def ice7g_grid(surface: np.ndarray, sub_ice: np.ndarray, floating: np.ndarray) -> Grid:
+    """The base of ICE-7G_NA's terrain: sub-ice where GEBCO's ice floats in the model's floating cells."""
+    return Grid(surface, sub_ice, floating, afloat)
 
 
 def write_bases(release_dir: Path, root: Path, floating: np.ndarray) -> None:
@@ -179,7 +184,8 @@ def write_bases(release_dir: Path, root: Path, floating: np.ndarray) -> None:
     grids: dict[str, tuple[np.ndarray, Affine]] = {
         SURFACE: (surface, transform),
         SUB_ICE: (np.where(differs, sub_ice, np.nan), transform),
-        ICE6G: (np.where(differs & upsample_nearest(floating, surface.shape), sub_ice, np.nan), transform),
+        ICE7G: (np.where(differs & upsample_nearest(floating, surface.shape) & afloat(surface, sub_ice), sub_ice, np.nan),
+                transform),
     }
     for name, (grid, place) in grids.items():
         write_float_cog(release_dir / "terrain" / f"{name}.tif", grid, place, {
@@ -191,13 +197,13 @@ def write_bases(release_dir: Path, root: Path, floating: np.ndarray) -> None:
 def build(root: Path, release: str) -> dict[str, int]:
     release_dir = root / "web" / release
     surface, sub_ice = (np.load(half_minute_path(root, key), mmap_mode="r") for key in ("surface", "sub_ice"))
-    floating = ice6g_present_floating(root)
+    floating = present_floating(root)
     shared = Grid(surface)
     write_bases(release_dir, root, floating)
     return {
         SURFACE: write_set(release_dir, SURFACE, shared),
         SUB_ICE: write_set(release_dir, SUB_ICE, Grid(sub_ice), shared),
-        ICE6G: write_set(release_dir, ICE6G, Grid(surface, sub_ice, floating), shared),
+        ICE7G: write_set(release_dir, ICE7G, ice7g_grid(surface, sub_ice, floating), shared),
     }
 
 
