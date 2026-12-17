@@ -451,18 +451,24 @@ export const GROUNDS: Record<CityId, Ground> = {
         modern,
         // Reeds and sand on the Han's banks and islands, until the embankments of 1967 to 1986.
         marsh: between([[-4000, 0.7], [1900, 0.5], [1965, 0.4], [1986, 0]], year),
-        // Hanyang's streets were of beaten earth.
-        stone: smooth(1900, 1940, year) * 0.4,
+        // Yards, courts and lanes of pale sand of weathered granite, and the palace courts paved with granite. Streets
+        // were of beaten earth, so less of it in the town than in the courts.
+        stone: between([[1390, 0.25], [1400, 0.5], [1900, 0.55], [1940, 0.4]], year),
         asphalt: smooth(1930, 1975, year),
         quays: smooth(1967, 1986, year),
         fresh: smooth(1960, 2000, year),
-        thin: 0,
-        // The kitchen gardens of the thatched houses.
-        yards: between([[1400, 0.5], [1900, 0.55], [1950, 0]], year),
+        // Gardens and open ground while Hanyang was young, and after the Imjin War, when many houses had burned.
+        thin: between([[1394, 0.55], [1450, 0.35], [1591, 0.25], [1592, 0.75], [1610, 0.55], [1700, 0.3], [1800, 0.2], [1900, 0.15], [1940, 0.05], [1960, 0]], year),
+        // Kitchen gardens and trees in the yards of the houses, fewest along Jongno.
+        yards: between([[1394, 0.9], [1900, 0.8], [1940, 0.4], [1965, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
     green: 1,
+    // Roads across fields would show as pale lines from high up.
+    waysBelow: 7_000,
+    // Fewest yards around Jongno and the markets, the most from 1 km out.
+    yardsAround: [-1850, 130, 250, 1000],
     // Grey tiles and brown thatch, and today's concrete.
     roofs: [[0.49, 0.47, 0.43], [0.56, 0.55, 0.53]],
     wetland: [5, 8, 11_000, 13_000],

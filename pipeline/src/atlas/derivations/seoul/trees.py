@@ -21,6 +21,8 @@ PARKS = {"round": 0.65, "pine": 0.35}
 MOUNTAINS = {"round": 0.45, "pine": 0.55}
 COUNTRY = {"round": 0.7, "pine": 0.3}
 BARE, PLANTED = (1880, 1930), (1965, 1990)
+# Square metres for each tree in the yards of a quarter of houses, and among the halls of a palace.
+YARD_TREES = {"hanok": 700, "palace": 900}
 
 
 def plant(green: list, avenues: list, geography: dict, water: shores.Waters, buildings: list[Building]) -> np.ndarray:
@@ -53,6 +55,14 @@ def plant(green: list, avenues: list, geography: dict, water: shores.Waters, bui
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
             kind = rng.choice(list(PARKS), p=list(PARKS.values()))
             trees.add(x, y, rng.uniform(10, 18) if kind == "pine" else rng.uniform(8, 15), kind, first + int(rng.integers(0, 30)), min(last + int(rng.integers(0, 40)), place.NOW))
+    # A tree or two in the yards of the houses of Hanyang, fewer near Jongno, until the yards were built over.
+    for town in geography["towns"]:
+        if town.get("style", "hanok") not in ("hanok", "palace") or not any(share for _, share in town["levels"]):
+            continue
+        shape, first = place.area(town["area"]), place.year(town["levels"][0][0])
+        for x, y in scatter(shape, int(shape.area / YARD_TREES[town.get("style", "hanok")]), rng):
+            kind = rng.choice(list(PARKS), p=list(PARKS.values()))
+            trees.add(x, y, rng.uniform(6, 12), kind, first + int(rng.integers(5, 60)), int(rng.integers(1940, 1975)))
     # Groves in the country: thick before there were fields, then around villages and graves until the city reached them.
     for i, (x, y) in enumerate(rng.uniform(-place.HALF, place.HALF, (2400, 2))):
         early = i % 3 == 0

@@ -19,7 +19,9 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.city.lots import box_around, courtyard
 from atlas.derivations.city.quarters import Quarter, farms, laid_out, quarters
-from atlas.derivations.xian.fabric import banpo, built
+from atlas.derivations.kyoto import noise
+from atlas.derivations.kyoto.fabric import even
+from atlas.derivations.xian.fabric import built
 from atlas.importers.osm import Feature
 
 # The fall of Hanseong in 475, the Imjin War, and the Korean War: houses changed with each.
@@ -32,6 +34,12 @@ FARMS = (((-300, 300, 450, 700), 160, (8, 13)), ((900, 1500, 1930, 1980), 420, (
 # Villages lie along these roads and streams, if one is this close to the place that keeps the village's name.
 ROADS = {"trunk", "primary", "secondary", "tertiary"}
 STREAMS = {"river", "canal", "stream"}
+# The market streets. In a quarter of houses the lots near them fill first, so that the town thins towards the slopes,
+# by this share of a lot's rank, the rest being patches and chance.
+BUSY = {"Jongno", "Namdaemun-ro"}
+NEAR_SHARE = 0.45
+# The least distance between two huts at Amsa, in metres.
+HUT_GAP = 13.0
 
 
 def ancient(geography: dict, closed: BaseGeometry, seed: int = 475) -> list[Building]:
@@ -43,9 +51,27 @@ def ancient(geography: dict, closed: BaseGeometry, seed: int = 475) -> list[Buil
         return house(styles[quarter.name], shape, start, end, rng)
 
     made = laid_out(built(quarters(entries, lot=LOT)), closed, [], build, turns=TURNS[:1], rng=np.random.default_rng(seed), lot=LOT, block=3000, lasts=LASTS)
-    # Amsa has no large house on its square, as Banpo has.
-    huts = [hut for e in geography["ancient"] if e["style"] == "amsa" for hut in banpo(e, seed=4000)[:-1]]
+    huts = [hut for e in geography["ancient"] if e["style"] == "amsa" for hut in amsa(e)]
     return [*made, *huts]
+
+
+def amsa(entry: dict, seed: int = 4000) -> list[Building]:
+    """Round pit houses at Amsa, 5 to 6 metres across, their roofs of reeds and grass coming down almost to the ground."""
+    rng = np.random.default_rng(seed)
+    ring = place.area(entry["area"]).buffer(-9)
+    years = np.array([place.year(y) for y, _ in entry["levels"]])
+    village = Quarter(entry["name"], ring, years, np.array([s for _, s in entry["levels"]], float), entry["lot"])
+    out, spots = [], []
+    x0, y0, x1, y1 = ring.bounds
+    for x, y in rng.uniform((x0, y0), (x1, y1), (3000, 2)):
+        if not ring.contains(shapely.Point(x, y)) or any(np.hypot(x - a, y - b) < HUT_GAP for a, b in spots):
+            continue
+        spots.append((x, y))
+        for start, end in village.spans(rng.random(), rng):
+            # Twelve sides, so that the roof comes to a point (roofed takes up to 14).
+            shape = shapely.geometry.polygon.orient(shapely.Point(x, y).buffer(rng.uniform(3.0, 3.6), quad_segs=3))
+            out.append(roofed(Building(shape, "hut", rng.uniform(0.8, 1.1), start, end, seed=int(rng.integers(1, 32000)), paved=False), 1.25))
+    return out
 
 
 def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1394) -> list[Building]:
@@ -59,7 +85,19 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
         share = float(np.interp(start, tiles[quarter.name][:, 0], tiles[quarter.name][:, 1]))
         return house(styles[quarter.name], shape, start, end, rng, share)
 
-    return laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=TURNS[1:], rng=np.random.default_rng(seed), lot=LOT, block=2600, lasts=LASTS)
+    busy = shapely.union_all([place.line(s["points"]) for s in geography["streets"] if s["name"] in BUSY])
+
+    def ranks(quarter: Quarter, lots_: list[shapely.Polygon], rng: np.random.Generator) -> np.ndarray:
+        """Lots near Jongno and Namdaemun-ro fill first, and those towards the slopes last, in patches of a few lanes."""
+        middles = shapely.centroid(lots_)
+        if styles[quarter.name] != "hanok":
+            return rng.random(len(lots_))
+        x, y = shapely.get_coordinates(middles).T
+        near = even(shapely.distance(middles, busy))
+        return even(NEAR_SHARE * near + 0.3 * noise.share(x, y, 180.0, seed) + (0.7 - NEAR_SHARE) * rng.random(len(x)))
+
+    return laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=TURNS[1:], rng=np.random.default_rng(seed), lot=LOT,
+                    block=2600, lasts=LASTS, ranks=ranks)
 
 
 def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator, tiled: float = 0.3) -> Building:
