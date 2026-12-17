@@ -45,12 +45,34 @@ def towns(geography: dict, features: list[Feature], dry: Dry, closed: BaseGeomet
 
 
 def ruins(houses: list[Building], rng: np.random.Generator) -> list[Building]:
-    """The siege of 1521 left most of the city in ruins, which stood until the new city was built over them."""
+    """The siege of 1521 left most of the city in ruins: broken walls of adobe on rubble, until the new city was built over them.
+
+    They are not paved (city/ground.py), since rubble() gives their ground the years it lay in ruins.
+    """
     out = []
     for b in houses:
-        if b.start < CONQUEST <= b.end + 3 and b.end < CONQUEST + 3 and rng.random() < 0.8:
-            out.append(Building(b.shape, "ruin", b.height * rng.uniform(0.4, 0.8), CONQUEST, CONQUEST + int(rng.integers(3, 14)), seed=b.seed))
+        if not (b.start < CONQUEST <= b.end + 3 and b.end < CONQUEST + 3) or rng.random() > 0.6:
+            continue
+        walls = b.shape.difference(b.shape.buffer(-rng.uniform(0.9, 1.4)))
+        (x, y), turn = b.shape.centroid.coords[0], rng.uniform(0, np.pi)
+        cuts = shapely.union_all([shapely.LineString([(x - 40 * np.cos(a), y - 40 * np.sin(a)), (x + 40 * np.cos(a), y + 40 * np.sin(a))]).buffer(rng.uniform(1.5, 4))
+                                  for a in (turn, turn + rng.uniform(1.0, 2.1))])
+        end = CONQUEST + int(rng.integers(3, 25))
+        for piece in shapely.get_parts(walls.difference(cuts)):
+            if piece.geom_type == "Polygon" and piece.area > 3 and rng.random() < 0.65:
+                out.append(Building(piece, "adobe", b.height * rng.uniform(0.25, 0.7), CONQUEST, end, seed=b.seed, paved=False))
     return out
+
+
+def rubble(houses: list[Building], old_years: tuple[int, int]) -> list[tuple[BaseGeometry, int, int]]:
+    """The ground of the houses that the siege ruined, with the streets and yards between them, as squares that stay paved
+    (city/ground.py) until the ruins were cleared, in 1533 or 1545. The cover's codes round down, so the years lie on codes."""
+    first, step = old_years
+    ends: dict[int, list] = {}
+    for b in houses:
+        if b.start < CONQUEST <= b.end < CONQUEST + 3 and b.paved:
+            ends.setdefault(first + step * (-(-(CONQUEST + 3 - first) // step) + b.seed % 2), []).append(b.shape.buffer(22, quad_segs=1))
+    return [(shapely.union_all(shapes).buffer(-10), CONQUEST - 1, end) for end, shapes in sorted(ends.items())]
 
 
 def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
@@ -79,15 +101,27 @@ def on_land(houses: list[Building], dry: Dry) -> list[Building]:
     return out
 
 
+def town(at: tuple[float, float], size: list[float], turn: float, rng: np.random.Generator) -> BaseGeometry:
+    """The ground of a town `size` metres long and wide, its length `turn` degrees from north: an uneven oval with hamlets
+    along its length, some of them beyond its ends, so that its edge frays."""
+    (x, y), (long, wide), a = at, size, np.radians(turn)
+    along, across = np.array([np.sin(a), np.cos(a)]), np.array([np.cos(a), -np.sin(a)])
+    t = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    wobble = 1 + sum(rng.uniform(-0.13, 0.13) * np.cos(k * t + rng.uniform(0, 2 * np.pi)) for k in (2, 3, 5)) + rng.normal(0, 0.04, len(t))
+    oval = np.outer(np.cos(t) * long / 2 * wobble, along) + np.outer(np.sin(t) * wide / 2 * wobble, across)
+    parts = [shapely.Polygon(oval + (x, y))]
+    for _ in range(2 + int(long // 350)):
+        reach, side = rng.uniform(-0.8, 0.8) * long, rng.normal(0, 0.45) * wide
+        middle = np.array([x, y]) + reach * along + side * across
+        parts.append(shapely.Point(middle).buffer(rng.uniform(45, 70 + long * 0.06), quad_segs=3))
+    return shapely.union_all(parts).buffer(25).buffer(-25)
+
+
 def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1428) -> list[Building]:
     rng = np.random.default_rng(seed)
     entries = []
     for entry in geography["villages"]:
-        x, y = place.spot(entry["at"])
-        # Not quite round.
-        turns = np.linspace(0, 2 * np.pi, 14, endpoint=False)
-        reach = entry["radius"] * rng.uniform(0.7, 1.1, len(turns))
-        ring = shapely.Polygon(np.column_stack([x + np.cos(turns) * reach, y + np.sin(turns) * reach])).buffer(30).buffer(-30)
+        ring = town(place.spot(entry["at"]), entry["size"], entry.get("turn", 0), rng)
         years = np.array([place.year(year) for year, _ in entry["levels"]])
         entries.append(Quarter(entry["name"], ring, years, np.array([share for _, share in entry["levels"]], float), 200))
 

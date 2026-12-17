@@ -19,6 +19,7 @@ from PIL import Image
 from rasterio.features import shapes
 from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
+from shapely.ops import substring
 
 from atlas.derivations import city
 from atlas.derivations.city import ground, place
@@ -146,9 +147,22 @@ def lake(geography: dict, heights: ground.Ground) -> Lake:
     land += [(place.year(r["year"]), _west_of(r["line"], n)) for n, r in enumerate(entry["retreat"])]
     land += [(place.year(d["year"]), _wavy_area(d["area"], 100 + n)) for n, d in enumerate(entry.get("dried", []))]
     floods = [(place.year(f["from"]), place.year(f["until"]), _flooded(f, bed)) for f in entry["floods"]]
-    canals = [(place.year(c["from"]), place.year(c["to"]), place.line(c["points"]).buffer(c["width"] / 2, cap_style="flat")) for c in entry["canals"]]
-    ditches = [(place.year(c["from"]), place.year(c.get("to", 1900)), _ditches(place.area(c["area"]))) for c in entry.get("chinampas", [])]
+    canals, ditches = [], [(place.year(c["from"]), place.year(c.get("to", 1900)), _ditches(place.area(c["area"]))) for c in entry.get("chinampas", [])]
+    for c in entry["canals"]:
+        # The rounding of the banks closes water narrower than 16 metres, and the shore pictures lose what is narrower than a cell.
+        narrow = c["width"] < 16
+        shape = place.line(c["points"]).buffer(max(c["width"], DITCH * 1.05) / 2 if narrow else c["width"] / 2, cap_style="flat")
+        for start, end in _open(place.year(c["from"]), place.year(c["to"]), [[place.year(y) for y in gap] for gap in c.get("choked", [])]):
+            (ditches if narrow else canals).append((start, end, shape))
     return Lake(bed, land, floods, canals, entry["level"], ditches)
+
+
+def _open(start: int, end: int, choked: list[list[int]]) -> list[tuple[int, int]]:
+    """The years a canal holds water, without those when rubble or mud choked it."""
+    spans = [(start, end)]
+    for first, last in choked:
+        spans = [part for a, b in spans for part in ((a, min(b, first)), (max(a, last), b)) if part[0] < part[1]]
+    return spans
 
 
 def ditches(x0: float, x1: float) -> np.ndarray:
@@ -255,3 +269,35 @@ def _mask(shape: BaseGeometry, half: float, cells: int) -> np.ndarray:
 
     cell = 2 * half / cells
     return rasterize([shape], (cells, cells), transform=Affine(cell, 0, -half, 0, -cell, half)).astype(bool)
+
+
+def bridged(walls: list[dict], found: Lake, every: float = 700.0, gap: float = 10.0) -> tuple[list[dict], list[dict]]:
+    """The causeways with cuts through them where they cross open water, and a wooden bridge over each cut. The cuts let the
+    water through and could be opened against an enemy. How many there were on each causeway is not known."""
+    out, bridges = [], []
+    for wall in walls:
+        if not wall["name"].startswith("Causeway"):
+            out.append(wall)
+            continue
+        line = place.line(wall["points"])
+        # Water from the causeway's first year until the conquest, when it mattered most.
+        start, end = place.year(wall["from"]), place.year(wall["to"])
+        water = found.at(start + 1).intersection(found.at(min(end - 1, 1519)))
+        shapely.prepare(water)
+        cuts = [d for d in np.arange(every / 2, line.length - 150, every) if d > 150 and water.contains(line.interpolate(d).buffer(gap * 2))]
+        ends = [0.0, *(d for cut in cuts for d in (cut - gap / 2, cut + gap / 2)), line.length]
+        out.append({**{k: v for k, v in wall.items() if k != "points"}, "lines": [substring(line, a, b) for a, b in zip(ends[::2], ends[1::2], strict=True)]})
+        bridges += [{"name": f"Bridge on the {wall['name']}", "from": wall["from"], "to": wall["to"], "width": wall["width"] - 1, "surface": "wood",
+                     "shape": substring(line, cut - gap, cut + gap), "clear": 2.6, "span": gap * 2} for cut in cuts]
+    return out, bridges
+
+
+def banks(geography: dict) -> list[dict]:
+    """The banks of earth dug out of the Gran Canal, along both its sides."""
+    out = []
+    for canal in geography["lake"]["canals"]:
+        if canal.get("banks"):
+            line, reach = place.line(canal["points"]), canal["width"] / 2 + canal["banks"] / 2 + 2
+            out.append({"name": f"Banks of the {canal['name']}", "from": canal["from"], "to": canal["to"], "width": canal["banks"], "height": 2.5,
+                        "surface": "causeway", "lines": [line.offset_curve(reach), line.offset_curve(-reach)]})
+    return out

@@ -17,7 +17,8 @@ from shapely.prepared import prep
 from atlas.derivations import city
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, clean
-from atlas.derivations.city.lots import Growth, box_around, halves
+from atlas.derivations.city.lots import box_around, halves
+from atlas.derivations.city.lots import outlines as reached
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
 from atlas.derivations.mexico_city.work import spread
 from atlas.fetch import raw_path
@@ -94,35 +95,60 @@ def _lots(shape: shapely.Polygon, *, named: bool, name: str, tolerance: float = 
     return [outline]
 
 
-def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1870) -> list[Building]:
+def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, dry, seed: int = 1870) -> list[Building]:
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows])).tolist()
     mean = built.heights(data_dir, x, y).tolist()
     old = prep(shapely.union_all([place.area(points) for points in geography["later"][0]["areas"]]))
+    grown = front(geography["later"], x, y, np.random.default_rng(seed)).tolist()
+    # Nobody built on the lake's bed before it was dry.
+    dried = [since or -9999 for since in dry.many(x, y)]
     size = -(-len(rows) // 64)
 
     def part(n: int) -> list[Building]:
-        later = Growth(geography["later"], np.random.default_rng(seed + n), before=20)
         span = slice(n * size, (n + 1) * size)
-        return [_building(row, drawn, usual, later, old) for row, drawn, usual in zip(rows[span], seen[span], mean[span], strict=True)]
+        return [_building(row, drawn, usual, reached_at, since, old) for row, drawn, usual, reached_at, since
+                in zip(rows[span], seen[span], mean[span], grown[span], dried[span], strict=True)]
 
     return [b for found in spread(part, 64) for b in found]
 
 
-def _building(row: today.Outline, drawn: int, usual: float, later: Growth, old) -> Building:
+def front(entries: list[dict], x: np.ndarray, y: np.ndarray, rng: np.random.Generator | None = None, before: int = 20) -> np.ndarray:
+    """When the city reached each place, NaN outside the last outline. Between two outlines it spreads outward from the first,
+    so that a place halfway between them is reached halfway between their years. `rng` frays the edge."""
+    out = np.full(len(x), np.nan)
+    last, earlier = None, shapely.Polygon()
+    for year, shape in reached(entries):
+        inside = np.isnan(out) & shapely.contains_xy(shape, x, y)
+        if last is None:
+            share = rng.random(int(inside.sum())) if rng is not None else np.full(int(inside.sum()), 0.5)
+            last = year - before
+        else:
+            at = shapely.points(x[inside], y[inside])
+            away, ahead = shapely.distance(earlier, at), shapely.distance(shape.boundary, at)
+            share = away / (away + ahead + 1)
+            if rng is not None:
+                share = np.clip(share + rng.normal(0, 0.12, len(share)), 0, 1)
+        out[inside] = last + (year - last) * share
+        last, earlier = year, shape
+    return out
+
+
+def _building(row: today.Outline, drawn: int, usual: float, reached_at: float, since: int, old) -> Building:
     own, in_old = dice(row.name), old.contains(row.middle)
     if known := started(row.tags, own):
         year = known
     elif in_old:
         year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(1680, 1875))
     else:
-        year = later.year(row.middle) or drawn
+        year = drawn if np.isnan(reached_at) else int(reached_at)
         # Many houses of the first years of a quarter made way for higher ones.
         if year < 1950 and own.random() < 0.45:
             year = max(drawn, int(own.integers(1952, 2005)))
     # Few buildings were higher than this before 1950, and those few are landmarks.
     if year < 1950 and looks(row, 2000, usual, rng=dice(row.name + "high"))[1] > 26:
         year = max(drawn, int(own.integers(1955, 2012)))
+    year = min(max(year, since + 5 + int(own.integers(0, 15))), place.NOW)
     kind, height = looks(row, year, usual, rng=own)
     return Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
 
