@@ -209,6 +209,7 @@ const en = {
   'cityEnterText.amsterdam': 'See Amsterdam grow from a dam in the Amstel to a city of canals, up close.',
   'cityEnterText.bangkok': 'See Bangkok grow among canals and rice fields, from the customs town in the river\'s loop to today, up close.',
   'cityEnterText.berlin': 'See Berlin grow from two towns on the Spree to a divided and rejoined capital, up close.',
+  'cityEnterText.madrid': 'See Mayrit grow from a fortress above the Manzanares into the capital of Spain, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

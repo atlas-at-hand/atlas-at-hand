@@ -13,6 +13,7 @@ from atlas.importers import (
     beyer,
     biome6000,
     blue_marble,
+    catastro,
     colouring_london,
     copernicus_dem,
     dams,
@@ -28,6 +29,7 @@ from atlas.importers import (
     hyde,
     ice7g_na,
     ign_ground,
+    ign_mdt,
     inegi_ground,
     istat_2011,
     legacy_vegetation,
@@ -45,6 +47,7 @@ from atlas.importers import (
     osm_kansai,
     osm_kanto,
     osm_london,
+    osm_madrid,
     osm_mexico,
     osm_morocco,
     osm_netherlands,
@@ -83,6 +86,7 @@ DOWNLOADS = {
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
+    catastro.SOURCE_ID: catastro.DOWNLOADS,
     colouring_london.SOURCE_ID: colouring_london.DOWNLOADS,
     copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
@@ -94,6 +98,7 @@ DOWNLOADS = {
     ghsl_height.SOURCE_ID: ghsl_height.DOWNLOADS,
     ice7g_na.SOURCE_ID: ice7g_na.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
+    ign_mdt.SOURCE_ID: ign_mdt.DOWNLOADS,
     inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     paleomist.SOURCE_ID: paleomist.DOWNLOADS,
@@ -116,6 +121,7 @@ DOWNLOADS = {
     osm_kansai.SOURCE_ID: osm_kansai.DOWNLOADS,
     osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
+    osm_madrid.SOURCE_ID: osm_madrid.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_morocco.SOURCE_ID: osm_morocco.DOWNLOADS,
     osm_netherlands.SOURCE_ID: osm_netherlands.DOWNLOADS,
@@ -171,7 +177,8 @@ IN_REPOSITORY = {
     "nara": lambda: REPO / "content" / "nara",
     "bangkok": lambda: REPO / "content" / "bangkok",
     "berlin": lambda: REPO / "content" / "berlin",
+    "madrid": lambda: REPO / "content" / "madrid",
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4}

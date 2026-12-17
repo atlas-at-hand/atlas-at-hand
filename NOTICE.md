@@ -407,3 +407,14 @@ in Brandenburg, come from the same Copernicus WorldDEM-30 as at Constantinople,
 with the same terms, and the years of houses outside the city from GHS-BUILT-S
 R2023A (European Commission, Joint Research Centre, CC BY 4.0). The texts,
 landmarks and outlines in `content/berlin/` are the atlas's own.
+
+The houses, streets, rivers and trees of Madrid (`madrid/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines, years and floors of today's buildings come from the Spanish
+cadastre: "Dirección General del Catastro", CC BY 4.0, changed. The heights of
+the ground come from the terrain model MDT05 of the Instituto Geográfico
+Nacional: "MDT05 CC BY 4.0 scne.es", changed. The years and heights of the
+houses beyond the cadastre's municipalities come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/madrid/` are the atlas's
+own.

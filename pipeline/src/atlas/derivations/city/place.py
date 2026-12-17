@@ -116,6 +116,10 @@ BANGKOK = City("bangkok", 13.7500, 100.5000, first=1350)
 # Tempelhof and the Grunewald all lie on its ground.
 BERLIN = City("berlin", 52.5160, 13.3950)
 
+# Between the Plaza Mayor and the Royal Palace, so that the Retiro, the Castellana's towers, El Pardo, the airport and the
+# Cerro de los Ángeles lie on its ground. The city lies 550 to 770 m up.
+MADRID = City("madrid", 40.4165, -3.7080, first=100, low=400.0, base=650.0)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.
