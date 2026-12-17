@@ -44,7 +44,7 @@ Users can choose a place and date, see the best available reconstruction, and in
 
 ## 4. Sources and reconstruction
 
-Use ICE-7G_NA (the openly licensed successor of ICE-6G_C) and GLAC-1D as candidate global reconstructions, GEBCO for modern terrain and bathymetry, GAPSLIP for relative sea-level observations, and NOAA paleoclimate archives for lake-level and environmental records. Add published regional geological surveys and dated observations for independent checks and finer detail. Review each source's geographic and temporal coverage, methods, and licence before import.
+Use ICE-7G_NA (the openly licensed successor of ICE-6G_C) and PaleoMIST 1.0 as candidate global reconstructions (PaleoMIST replaced GLAC-1D, which has no licence), GEBCO for modern terrain and bathymetry, GAPSLIP for relative sea-level observations, and NOAA paleoclimate archives for lake-level and environmental records. Add published regional geological surveys and dated observations for independent checks and finer detail. Review each source's geographic and temporal coverage, methods, and licence before import.
 
 For states, wars, borders, peoples and commanders, use World at War (the folder `world-at-war/`): its hand-written content, its borders, drafted from historical-basemaps and corrected by hand, and its regions, coasts, lakes and rivers from Natural Earth. Both outside sources have a source record. Sources for settlements, archaeological sites, animals and plants are not chosen yet. Each needs the same review first.
 

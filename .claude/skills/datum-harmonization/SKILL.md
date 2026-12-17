@@ -9,7 +9,7 @@ Source rules: `docs/spec.md` sections 2 and 4. Every operation here reads native
 
 ## One reconstruction per derivation
 
-Terrain, shoreline and ice for one date all come from the same reconstruction run. ICE-7G_NA ice never pairs with GLAC-1D topography. Each reconstruction yields its own set of derived layers, and the atlas shows them as **alternatives**.
+Terrain, shoreline and ice for one date all come from the same reconstruction run. ICE-7G_NA ice never pairs with PaleoMIST topography. Each reconstruction yields its own set of derived layers, and the atlas shows them as **alternatives**.
 
 ## Horizontal
 
@@ -38,10 +38,10 @@ When the reconstruction supports it, build paleo-terrain with the **anomaly meth
 
 This keeps modern detail and applies the model's change. Record where the method does not apply, for example where an ice sheet or a large sediment change makes modern detail meaningless.
 
-The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice7g.py` and `atlas/derivations/glac1d.py` hold each choice in their method text:
+The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice7g.py` and `atlas/derivations/paleomist.py` hold each choice in their method text:
 
 - ICE-7G_NA `Topo` is the sea floor under floating ice, so its terrain base switches to GEBCO's sub-ice grid where GEBCO's ice floats inside the model's present-day floating ice (`atlas.terrain.afloat`). The model's cells alone would put bedrock under grounded ice near the grounding line. The model comes at 1 degree, so `atlas.ice7g_fine` interpolates it to 10 arc-minutes before land and ice are told apart. Bedrock is a second delta, from `Topo` minus `stgit` under grounded ice, added to GEBCO's sub-ice grid.
-- GLAC-1D `HDC` is the ice-shelf top, so its terrain base is GEBCO's ice-surface grid everywhere. GLAC-1D has no sea floor under shelves, so it has no bedrock product.
+- PaleoMIST `paleo_topography` is the ice surface where it has ice and the sea floor elsewhere, as under today's ice shelves, which it lacks. Its terrain base is GEBCO's ice-surface grid, and the sub-ice grid wherever GEBCO's ice floats (terrain set `paleomist`). Under today's shelves its change counts from the model's sea floor of today. `Today` in `derivations/paleomist.py` adds today's shelves from GEBCO, and `to_cells` interpolates bed and thickness before any class is found. Its bedrock is `base_topography` on GEBCO's sub-ice grid.
 
 ## Shorelines and ice masks
 

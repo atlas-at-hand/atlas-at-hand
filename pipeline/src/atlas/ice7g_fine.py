@@ -29,6 +29,7 @@ from scipy import ndimage
 from atlas.fetch import load_lock, raw_path
 from atlas.grids import mean_blocks
 from atlas.importers import ice7g_na
+from atlas.masks import despeckle
 from atlas.paths import SOURCES_DIR
 from atlas.surface import SurfaceClass, classify
 from atlas.terrain import GEBCO_SOURCE_ID, gebco_bases, interpolate_to_grid
@@ -83,32 +84,6 @@ def relief(data_dir: Path, present: ice7g_na.Slice) -> np.ndarray:
     return below * np.clip(ground / LAND_RAMP, 0, 1)
 
 
-def _wrapped_labels(mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Connected patches, joined across 180 degrees, and the number of cells in each."""
-    labels, count = ndimage.label(mask)
-    parent = np.arange(count + 1)
-
-    def root(i: int) -> int:
-        while parent[i] != i:
-            i = parent[i]
-        return i
-
-    for a, b in zip(labels[:, 0], labels[:, -1]):
-        if a and b:
-            parent[root(int(a))] = root(int(b))
-    roots = np.array([root(i) for i in range(count + 1)])
-    labels = roots[labels]
-    return labels, np.bincount(labels.ravel(), minlength=count + 1)
-
-
-def despeckle(ice: np.ndarray, cells: int = SPECK_CELLS, holes: int = HOLE_CELLS) -> np.ndarray:
-    """Take away patches of ice smaller than `cells` cells, and fill holes in it smaller than `holes`."""
-    labels, sizes = _wrapped_labels(ice)
-    ice = ice & (sizes[labels] >= cells)
-    labels, sizes = _wrapped_labels(~ice)
-    return ice | (sizes[labels] < holes)
-
-
 def ice_mask(data: ice7g_na.Slice, ground_below: np.ndarray) -> np.ndarray:
     shift = np.clip(ground_below / RELIEF_SCALE, -SHIFT_LIMIT, SHIFT_LIMIT)
     share = interpolate((data.stgit > 0).astype(np.float32), data)
@@ -118,7 +93,8 @@ def ice_mask(data: ice7g_na.Slice, ground_below: np.ndarray) -> np.ndarray:
     peak = ndimage.maximum_filter(share, 2 * CELLS_PER_DEGREE + 1, mode=("nearest", "wrap"))
     ice = (peak > 0.05) & (share + shift * peak >= peak * (0.5 + 0.25 * (1 - peak)))
     # A majority of each 3 x 3 block takes away lines one cell wide where the share hovers at one half.
-    return despeckle(ndimage.uniform_filter(ice.astype(np.float32), 3, mode=("nearest", "wrap")) > 0.5)
+    return despeckle(ndimage.uniform_filter(ice.astype(np.float32), 3, mode=("nearest", "wrap")) > 0.5,
+                     SPECK_CELLS, HOLE_CELLS)
 
 
 def surface(data: ice7g_na.Slice, ice: np.ndarray) -> np.ndarray:

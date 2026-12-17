@@ -21,10 +21,10 @@ import numpy as np
 
 from atlas.catalogue import ObservationSet, ResidualSummary, build_catalogue, write_observations
 from atlas.chronology import bp_to_astronomical
-from atlas.derivations import glac1d as glac1d_derivation
 from atlas.derivations import ice7g as ice7g_derivation
+from atlas.derivations import paleomist as paleomist_derivation
 from atlas.fetch import SourceLock, load_lock, raw_path
-from atlas.importers import gapslip, glac1d, ice7g_na
+from atlas.importers import gapslip, ice7g_na, paleomist
 from atlas.paths import SOURCES_DIR
 from atlas.regrid import bilinear_points
 from atlas.sources import SourceRecord, publication_blockers
@@ -32,7 +32,7 @@ from atlas.surface import SurfaceClass
 
 # The year GAPSLIP's radiocarbon ages count from. Records dated another way assume it.
 EPOCH = 1950
-# The models start at 26 ka. Older observations get no residual.
+# ICE-7G_NA starts at 26 ka and the atlas takes PaleoMIST to 27.5 ka. Older observations get no residual.
 TYPES = {gapslip.INDEX_POINT: "index", gapslip.MARINE_LIMITING: "marine_limiting",
          gapslip.TERRESTRIAL_LIMITING: "terrestrial_limiting"}
 METHOD = (
@@ -42,9 +42,9 @@ METHOD = (
     "for radiocarbon ages; for other dating methods the epoch is undocumented, so the atlas assumes "
     "1950 and marks each such record as assumed. Each record's model sea level comes from the reconstruction's change in the height of the "
     "solid surface since present at the site: ICE-7G_NA Topo minus its ice thickness under "
-    "grounded ice, and GLAC-1D HDC minus HGLOBH under grounded ice. GLAC-1D gives no sea floor under "
-    "ice shelves, so records there get no GLAC-1D value. Values are interpolated bilinearly in space "
-    "and linearly in time between slices. At "
+    "grounded ice, and PaleoMIST's base_topography, the ground or sea floor under its ice. Values are "
+    "interpolated bilinearly in space and linearly in time between slices, which are 500 to 1,000 years apart in "
+    "ICE-7G_NA and 2,500 years apart in PaleoMIST. At "
     "an index point the residual is model minus observed. A marine-limiting point says sea level was "
     "at least the lower bound, and a terrestrial-limiting point says it was at most the upper bound. "
     "Records whose surrounding model cells hold ice at that date are flagged and left out of the "
@@ -108,27 +108,21 @@ def ice7g_series(data_dir: Path) -> ModelSeries:
                        np.array(ages), bed - bed[0], data.lat, data.lon, np.stack(ices))
 
 
-def glac1d_series(data_dir: Path) -> ModelSeries:
-    """Solid-surface height: HDC, minus HGLOBH under grounded ice, unknown under floating ice."""
-    lock = load_lock(SOURCES_DIR, glac1d.SOURCE_ID)
-    path = raw_path(data_dir, lock.get(glac1d.TOPO_FILE).sha256)
-    thickness_path = raw_path(data_dir, lock.get(glac1d.THICKNESS_FILE).sha256)
-    order = sorted(enumerate(glac1d.ages(path)), key=lambda pair: pair[1])
+def paleomist_series(data_dir: Path) -> ModelSeries:
+    """Solid-surface height: base_topography, on the file's nodes. Its change is minus the file's sea_level."""
+    path = raw_path(data_dir, load_lock(SOURCES_DIR, paleomist.SOURCE_ID).get(paleomist.GRID_FILE).sha256)
     beds, ices = [], []
-    for index, _ in order:
-        data = glac1d.read_slice(path, index)
-        hglobh, _ = glac1d.read_thickness(thickness_path, index)
-        # 2 x 2 block mean onto the topography grid, then back to the file's
-        # south-to-north rows starting at 0 degrees east.
-        coarse = hglobh.reshape(360, 2, 360, 2).mean(axis=(1, 3))
-        thickness = np.roll(coarse[::-1], 180, axis=1)
-        classes = glac1d_derivation.classify(data)
-        bed = np.where(classes == SurfaceClass.GROUNDED_ICE, data.hdc - thickness, data.hdc)
-        beds.append(np.where(classes == SurfaceClass.FLOATING_ICE, np.nan, bed))
-        ices.append(np.isin(classes, (SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE)).astype(np.float32))
+    for age in paleomist.AGES_KA:
+        data = paleomist.read_slice(path, age)
+        ice = np.isin(paleomist_derivation.classify(data), (SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE))
+        # Back to south-to-north rows starting at 0 degrees east.
+        half = data.base_topography.shape[1] // 2
+        beds.append(np.roll(data.base_topography[::-1], -half, axis=1))
+        ices.append(np.roll(ice[::-1], -half, axis=1).astype(np.float32))
     bed = np.stack(beds)
-    return ModelSeries(glac1d_derivation.RECONSTRUCTION, glac1d_derivation.RECONSTRUCTION_ID,
-                       np.array([a for _, a in order]), bed - bed[0], data.lat, data.lon, np.stack(ices))
+    return ModelSeries(paleomist_derivation.RECONSTRUCTION, paleomist_derivation.RECONSTRUCTION_ID,
+                       np.array(paleomist.AGES_KA), bed - bed[0], data.lat[::-1], np.arange(2 * half) * 180 / half,
+                       np.stack(ices))
 
 
 def judge(kind: str, rsl: float, upper: float, lower: float, model: float, near_ice: bool = False) -> dict:
@@ -174,7 +168,7 @@ def derive_residuals(record: SourceRecord, lock: SourceLock, data_dir: Path, rel
     zip_path = raw_path(data_dir, lock.get(gapslip.ZIP_NAME).sha256)
     rows = [r for r in gapslip.read_calibrated(zip_path) if r.region != gapslip.PROXY_REGION]
     methods = gapslip.read_dating_methods(zip_path)
-    series = [ice7g_series(data_dir), glac1d_series(data_dir)]
+    series = [ice7g_series(data_dir), paleomist_series(data_dir)]
     max_age = max(float(s.ages_ka[-1]) for s in series) * 1000
 
     records = []
