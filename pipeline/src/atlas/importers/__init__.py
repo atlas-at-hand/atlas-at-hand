@@ -160,6 +160,7 @@ IN_REPOSITORY = {
     "amsterdam": lambda: REPO / "content" / "amsterdam",
     "stockholm": lambda: REPO / "content" / "stockholm",
     "hanoi": lambda: REPO / "content" / "hanoi",
+    "nara": lambda: REPO / "content" / "nara",
 }
 
 # Files fetched at the same time, where not the default.

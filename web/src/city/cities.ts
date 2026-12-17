@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi' | 'nara';
 
 export interface City {
   id: CityId;
@@ -136,6 +136,11 @@ export const CITIES: readonly City[] = [
     // From over the Red River in the south-east, with Hoàn Kiếm Lake and the old quarter in front, the citadel behind them and West Lake beyond.
     id: 'hanoi', lat: 21.035, lon: 105.847, reach: 13_000,
     home: { lat: 21.017, lon: 105.866, height: 4_200, tilt: 58, heading: -40 },
+  },
+  {
+    // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
+    id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
+    home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
   },
 ];
 

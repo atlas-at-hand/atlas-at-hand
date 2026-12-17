@@ -103,6 +103,10 @@ FEZ = City("fez", 34.0600, -4.9850, first=750, low=100.0, base=400.0)
 # Between the old quarter and the citadel, so that Cổ Loa to the north, West Lake, the Red River with its dikes and the towers
 # of today's west all lie on its ground.
 HANOI = City("hanoi", 21.0350, 105.8470, first=-299)
+# South-east of the palace of Heijō-kyō, between Suzaku avenue and the temples of the outer capital, so that the Saki tombs
+# and Saidai-ji in the north-west, Kōriyama in the south-west, Tōdai-ji and Kasuga in the east, Hōryū-ji at Ikaruga 10 km
+# to the south-west and Kuni-kyō by the Kizu 11 km to the north-east all lie on its ground.
+NARA = City("nara", 34.6800, 135.8120, first=400)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

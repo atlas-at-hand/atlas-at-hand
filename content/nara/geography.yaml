@@ -1,0 +1,306 @@
+# Where the city was built up and when, its waters, walls and gardens. Places are latitude and longitude.
+# The plan of Heijō-kyō is placed on the rebuilt Suzakumon and today's streets that keep its lines
+# (pipeline/src/atlas/derivations/nara/grid.py). Its blocks are named by side (east is Sakyō, west Ukyō), row from the
+# north (0 to 35; the palace's two jō are rows 0 to 7, the Nijō avenue runs south of row 7, Sanjō of 11, Shijō of 15,
+# Gojō of 19, Rokujō of 23, Shichijō of 27, Hachijō of 31) and column from the Suzaku avenue out (0 to 15, each bō four
+# columns). The outer capital (Gekyō) is columns 16 to 27 on the east in rows 4 to 19, and the northern extension rows
+# -2 and -1 on the west. Everything else is drawn by hand from general knowledge of published maps and from today's
+# streets, and is approximate. Houses inside the outlines are estimates: the pipeline lays out lots and gives each house
+# its years (pipeline/src/atlas/derivations/nara/).
+
+# Water that came or went. All of today's water is there at every date, but for what is named here. `made` is water of
+# today that came in a year. `kinds` gives a year to reservoirs larger than 5 hectares; most of the basin's ponds for the
+# fields were dug in the Edo period, and the year is a guess. `in_plan` is the year from which the ponds and reservoirs
+# inside Heijō-kyō stand, as the capital's streets and houses lay there before them. `ponds` is the year from which the
+# smaller ponds and reservoirs outside it stand, as most were dug for the fields in the Middle Ages or later; when each
+# was dug is not known. `gone` is water that is no more.
+waters:
+  kinds: {reservoir: 1650}
+  in_plan: 900
+  ponds: 1300
+  made:
+    - {name: Sarusawa pond, osm: [w59465653], from: 749}
+    # The pond in the north-west of the palace, dug with it.
+    - {name: Saki pond, osm: [w215327004], from: 710}
+    # The moats of the keyhole tombs, from the years of the tombs. Many were widened as ponds for the fields later.
+    - {name: Moats of Saki Misasagiyama and Ishizukayama, osm: [w364093577, w364093584, w364093580, w364093581, w364093583], from: 400}
+    - {name: Moat of Hōraisan, osm: [r7028045], from: 400}
+    - {name: Moat of Konabe, osm: [r3559458], from: 420}
+    - {name: Moat of Uwanabe, osm: [r3559460], from: 450}
+    - {name: Moat of Hishiage, osm: [r14941208], from: 470}
+    # Gosashi's moat is probably later than the tomb.
+    - {name: Moat of Gosashi, osm: [w223322524, w223322525, w234957171], from: 1650}
+    - {name: Moats of Kōriyama castle, osm: [w136484147, w136484149, w136484150, w136484157, w136483614], from: 1580}
+  gone:
+    # The pond of the garden of the palace's eastern part, about 60 by 50 m. It is drawn from its restored outline.
+    - name: Pond of the Tōin garden
+      from: 745
+      to: 850
+      area: [[34.6900, 135.8020], [34.6900, 135.8027], [34.6895, 135.8029], [34.6892, 135.8022], [34.6896, 135.8019]]
+
+# The wards of Heijō-kyō, as ranges of blocks, with the share of their ground that was built on in each year. Between two
+# years the share runs straight. `mansions` is the share of blocks that a noble family held as one estate, with its halls
+# behind an earthen wall; the rest holds lots of commoners. The court left for Kuni-kyō from 740 to 745 and for Nagaoka
+# in 784. A `precinct` holds no houses and no streets of the plan: the great temples. The palace and the precincts come
+# first, so that the wards around them leave their blocks alone.
+heijo:
+  - name: The palace
+    style: palace
+    lot: 1500
+    blocks: [{side: both, rows: [0, 7], columns: [0, 3]}, {side: east, rows: [0, 5], columns: [4, 5]}]
+    levels: [[710, 0], [715, 0.4], [740, 0.45], [741, 0.2], [745, 0.3], [760, 0.5], [784, 0.45], [790, 0.15], [808, 0.1], [810, 0.25], [825, 0.08], [850, 0]]
+  - {name: Yakushi-ji, style: precinct, blocks: [{side: west, rows: [20, 23], columns: [5, 7]}], levels: [[718, 1], [2025, 1]]}
+  - {name: Tōshōdai-ji, style: precinct, blocks: [{side: west, rows: [16, 17], columns: [5, 6]}], levels: [[759, 1], [2025, 1]]}
+  - {name: Saidai-ji, style: precinct, blocks: [{side: west, rows: [0, 3], columns: [8, 15]}], levels: [[765, 1], [1100, 1]]}
+  - {name: Daian-ji, style: precinct, blocks: [{side: east, rows: [20, 23], columns: [12, 15]}], levels: [[716, 1], [1100, 1]]}
+  - {name: Pagodas of Daian-ji, style: precinct, blocks: [{side: east, rows: [24, 25], columns: [12, 13]}], levels: [[766, 1], [1100, 1]]}
+  - {name: Kōfuku-ji, style: precinct, blocks: [{side: east, rows: [9, 11], columns: [24, 27]}], levels: [[710, 1], [1868, 1]]}
+  - {name: Gangō-ji, style: precinct, blocks: [{side: east, rows: [13, 16], columns: [24, 25]}], levels: [[718, 1], [1451, 1]]}
+  - {name: Hokke-ji, style: precinct, blocks: [{side: east, rows: [0, 3], columns: [6, 7]}], levels: [[745, 1], [1500, 1]]}
+  - name: Beside the palace
+    mansions: 0.6
+    blocks: [{side: east, rows: [0, 7], columns: [4, 15]}]
+    levels: [[710, 0.29], [720, 0.65], [740, 0.72], [741, 0.36], [745, 0.51], [760, 0.8], [784, 0.72], [790, 0.29], [810, 0.12], [850, 0.04], [900, 0]]
+  - name: North of the left capital
+    mansions: 0.45
+    blocks: [{side: east, rows: [8, 15], columns: [0, 15]}]
+    levels: [[710, 0.22], [720, 0.58], [740, 0.72], [741, 0.36], [745, 0.51], [760, 0.72], [784, 0.65], [790, 0.29], [820, 0.1], [900, 0.03], [950, 0]]
+  - name: South of the left capital
+    mansions: 0.1
+    blocks: [{side: east, rows: [16, 35], columns: [0, 15]}]
+    levels: [[710, 0.08], [720, 0.3], [740, 0.45], [741, 0.22], [745, 0.3], [760, 0.45], [784, 0.38], [790, 0.15], [850, 0.02], [900, 0]]
+  - name: North of the right capital
+    mansions: 0.3
+    blocks: [{side: west, rows: [0, 15], columns: [4, 15]}, {side: west, rows: [8, 15], columns: [0, 3]}]
+    levels: [[710, 0.15], [720, 0.45], [740, 0.52], [741, 0.22], [745, 0.38], [760, 0.52], [784, 0.45], [790, 0.15], [850, 0.02], [880, 0]]
+  - name: South of the right capital
+    mansions: 0.03
+    blocks: [{side: west, rows: [16, 35], columns: [0, 15]}]
+    levels: [[710, 0.03], [720, 0.13], [740, 0.22], [741, 0.09], [745, 0.13], [760, 0.22], [784, 0.17], [790, 0.06], [830, 0]]
+  # The outer capital, on the slope below Kasuga, lived on around its temples after the court left.
+  - name: Outer capital
+    mansions: 0.12
+    blocks: [{side: east, rows: [4, 19], columns: [16, 27]}]
+    levels: [[712, 0.06], [720, 0.29], [740, 0.4], [741, 0.23], [745, 0.34], [760, 0.46], [784, 0.44], [800, 0.3], [900, 0.25], [1000, 0.2], [1100, 0.1], [1200, 0]]
+  - name: Northern extension
+    mansions: 0.15
+    blocks: [{side: west, rows: [-2, -1], columns: [4, 15]}]
+    levels: [[715, 0], [725, 0.2], [740, 0.25], [741, 0.1], [745, 0.15], [784, 0.15], [790, 0.03], [800, 0]]
+
+# Kuni-kyō, the capital of 740 to 744 by the Kizu. Only its palace is known well; the town is a guess, south of the
+# palace towards the river.
+wards:
+  - name: Kuni-kyō
+    style: itaya
+    levels: [[739, 0], [740, 0.3], [743, 0.35], [745, 0.1], [750, 0]]
+    area: [[34.7628, 135.8510], [34.7632, 135.8600], [34.7625, 135.8690], [34.7610, 135.8735], [34.7585, 135.8740], [34.7568, 135.8690],
+           [34.7562, 135.8600], [34.7570, 135.8520], [34.7590, 135.8485], [34.7615, 135.8482]]
+
+# The towns of the Middle Ages and of the Edo period, laid out between today's lanes. `style` is how they looked
+# (kyoto/fabric.py): itaya houses under boards in the Middle Ages, machiya on narrow, deep lots in the Edo period, and the
+# walled houses of samurai (kuge). The towns of the temples grew in the outer capital, the only part of Heijō-kyō that
+# stayed a town. The Edo period's town of Nara had about 35,000 people in 1631 and 1698 and about 21,000 in 1857. Which
+# lots fell empty is not known, so here the last lots to fill are the first to empty. The towns of each age are laid out apart, and where
+# two of the same age overlap, the first holds the ground.
+towns:
+  # Gangō-ji burned in 1451, and houses were built on its ground.
+  - name: Gangō-ji's town
+    style: itaya
+    levels: [[1451, 0], [1470, 0.2], [1550, 0.35], [1600, 0]]
+    area: [[34.6795, 135.8290], [34.6795, 135.8340], [34.6745, 135.8340], [34.6745, 135.8290]]
+  - name: Towns of Kōfuku-ji
+    style: itaya
+    levels: [[950, 0.04], [1100, 0.15], [1250, 0.25], [1400, 0.35], [1550, 0.4], [1600, 0]]
+    area: [[34.6845, 135.8255], [34.6845, 135.8292], [34.6812, 135.8292], [34.6808, 135.8345], [34.6760, 135.8360], [34.6735, 135.8290], [34.6770, 135.8250]]
+  - name: Towns of Tōdai-ji
+    style: itaya
+    levels: [[1000, 0.04], [1150, 0.12], [1300, 0.22], [1550, 0.25], [1600, 0]]
+    area: [[34.6950, 135.8285], [34.6958, 135.8320], [34.6945, 135.8352], [34.6918, 135.8362], [34.6893, 135.8358], [34.6878, 135.8335],
+           [34.6872, 135.8300], [34.6890, 135.8282], [34.6925, 135.8275]]
+  - name: Ikaruga of the Middle Ages
+    style: itaya
+    levels: [[800, 0.05], [1200, 0.2], [1500, 0.3], [1600, 0]]
+    area: [[34.6112, 135.7310], [34.6112, 135.7420], [34.6070, 135.7420], [34.6070, 135.7310]]
+  - name: Nara-machi
+    style: machiya
+    levels: [[1580, 0.35], [1631, 0.55], [1700, 0.58], [1800, 0.5], [1857, 0.42], [1890, 0.46], [1950, 0.6]]
+    area: [[34.6845, 135.8220], [34.6845, 135.8292], [34.6812, 135.8292], [34.6808, 135.8345], [34.6790, 135.8380], [34.6745, 135.8420], [34.6700, 135.8400],
+           [34.6685, 135.8270], [34.6740, 135.8215]]
+  - name: Kitamachi
+    style: machiya
+    levels: [[1580, 0.2], [1631, 0.42], [1700, 0.48], [1857, 0.36], [1950, 0.52]]
+    area: [[34.6960, 135.8250], [34.6960, 135.8365], [34.6890, 135.8365], [34.6870, 135.8340], [34.6850, 135.8300], [34.6845, 135.8220], [34.6900, 135.8230]]
+  - name: Kōriyama
+    style: machiya
+    levels: [[1580, 0.2], [1585, 0.32], [1600, 0.45], [1724, 0.55], [1868, 0.46], [1950, 0.58]]
+    area: [[34.6500, 135.7815], [34.6500, 135.7915], [34.6390, 135.7915], [34.6390, 135.7800], [34.6440, 135.7800]]
+  - name: Samurai of Kōriyama
+    style: kuge
+    lot: 1400
+    levels: [[1585, 0], [1600, 0.5], [1868, 0.5], [1880, 0.15], [1950, 0]]
+    area: [[34.6600, 135.7720], [34.6600, 135.7840], [34.6550, 135.7840], [34.6550, 135.7720]]
+  - name: Ikaruga
+    style: machiya
+    levels: [[1600, 0.35], [1868, 0.4], [1950, 0.5]]
+    area: [[34.6112, 135.7310], [34.6112, 135.7420], [34.6070, 135.7420], [34.6070, 135.7310]]
+
+# Fires that burned a large part of a town, with what they burned roughly. The houses in them end that year, and about
+# half stand again a year later, most after three (kyoto/fabric.py). The Taira burned Nara on the 28th day of the 12th
+# month of Jishō 4, which is 15 January 1181; here it is the year 1180. Where the fire of 1704 burned is not known, and
+# its outline is a guess.
+fires:
+  - {name: Burning of Nara, year: 1180, area: [[34.6960, 135.8250], [34.6960, 135.8460], [34.6740, 135.8460], [34.6740, 135.8250]]}
+  - {name: Battle at Tōdai-ji, year: 1567, area: [[34.6930, 135.8330], [34.6930, 135.8420], [34.6860, 135.8420], [34.6860, 135.8330]]}
+  - {name: Fire of 1704, year: 1704, area: [[34.6810, 135.8240], [34.6810, 135.8340], [34.6740, 135.8340], [34.6740, 135.8240]]}
+
+# Villages at places that keep their names today. kyoto/fabric.py strings each along the nearest road or stream and
+# varies its size and shape. How many there were, and how large, is a guess. Those inside Heijō-kyō begin after the court
+# left, when its blocks became fields.
+villages:
+  - {name: Saki, at: [34.6968, 135.7913], radius: 150, levels: &old [[400, 0.3], [700, 0.4], [1000, 0.45], [1400, 0.55], [1700, 0.65], [1900, 0.7], [1950, 0.7], [1990, 0.3]]}
+  - {name: Utahime, at: [34.7220, 135.8009], radius: 130, levels: *old}
+  - {name: Akishino, at: [34.7032, 135.7785], radius: 170, levels: *old}
+  - {name: Oshikuma, at: [34.7179, 135.7723], radius: 150, levels: *old}
+  - {name: Misasagi, at: [34.7074, 135.7830], radius: 120, levels: *old}
+  - {name: Hikita, at: [34.6887, 135.7628], radius: 140, levels: *old}
+  - {name: Rokujō, at: [34.6694, 135.7681], radius: 160, levels: *old}
+  - {name: Kyōbate, at: [34.6693, 135.8284], radius: 130, levels: *old}
+  - {name: Takabatake, at: [34.6753, 135.8418], radius: 180, levels: *old}
+  - {name: Byakugōji, at: [34.6715, 135.8472], radius: 120, levels: *old}
+  - {name: Furuichi, at: [34.6565, 135.8373], radius: 170, levels: *old}
+  - {name: Hannyaji, at: [34.6994, 135.8357], radius: 130, levels: *old}
+  - {name: Narazaka, at: [34.7030, 135.8332], radius: 150, levels: *old}
+  - {name: Koizumi, at: [34.6236, 135.7608], radius: 190, levels: *old}
+  - {name: Tsutsui, at: [34.6220, 135.7801], radius: 180, levels: *old}
+  - {name: Ichinomoto, at: [34.6224, 135.8321], radius: 190, levels: *old}
+  - {name: Chōanji, at: [34.6105, 135.7823], radius: 140, levels: *old}
+  - {name: Hosshiin, at: [34.6271, 135.8060], radius: 150, levels: *old}
+  - {name: Hachijō, at: [34.6021, 135.7930], radius: 160, levels: *old}
+  - {name: Futana, at: [34.7069, 135.7375], radius: 130, levels: *old}
+  - {name: Tomi, at: [34.6919, 135.7261], radius: 150, levels: *old}
+  - {name: Tomio, at: [34.6933, 135.7349], radius: 170, levels: *old}
+  - {name: Mitsugarasu, at: [34.6895, 135.7401], radius: 130, levels: *old}
+  - {name: Nakayama, at: [34.7113, 135.7604], radius: 140, levels: *old}
+  - {name: Obitoke, at: [34.6447, 135.8280], radius: 170, levels: *old}
+  - {name: Shimomitsuhashi, at: [34.6489, 135.8091], radius: 150, levels: *old}
+  - {name: Kizu, at: [34.7364, 135.8219], radius: 220, levels: *old}
+  - {name: Kamo, at: [34.7500, 135.8697], radius: 200, levels: *old}
+  - {name: Kuni, at: [34.7689, 135.8596], radius: 150, levels: *old}
+  - {name: Kaseyama, at: [34.7345, 135.8485], radius: 130, levels: *old}
+  - {name: Kamikoma, at: [34.7496, 135.8211], radius: 190, levels: *old}
+  - {name: Hōryūji, at: [34.6084, 135.7409], radius: 160, levels: [[600, 0.3], [1000, 0.4], [1599, 0.45], [1600, 0]]}
+  - {name: Ikaruga, at: [34.6078, 135.7356], radius: 150, levels: [[600, 0.3], [1000, 0.4], [1599, 0.45], [1600, 0]]}
+  - {name: Saidaiji, at: [34.6926, 135.7813], radius: 160, levels: &after [[850, 0.15], [1000, 0.35], [1200, 0.45], [1400, 0.55], [1700, 0.65], [1900, 0.7], [1950, 0.7], [1990, 0.3]]}
+  - {name: Shichijō, at: [34.6640, 135.7794], radius: 170, levels: *after}
+  - {name: Kujō, at: [34.6593, 135.7955], radius: 160, levels: *after}
+  - {name: Daianji, at: [34.6699, 135.8107], radius: 180, levels: *after}
+  - {name: Nishikujō, at: [34.6556, 135.8084], radius: 140, levels: *after}
+  - {name: Higashikujō, at: [34.6576, 135.8137], radius: 150, levels: *after}
+  - {name: Sugawara, at: [34.6864, 135.7763], radius: 160, levels: *after}
+  - {name: Hōrai, at: [34.6831, 135.7762], radius: 130, levels: *after}
+  - {name: Shijō-ōji, at: [34.6792, 135.7959], radius: 140, levels: *after}
+  - {name: Hiramatsu, at: [34.6774, 135.7745], radius: 130, levels: *after}
+  - {name: Nishinokyō, at: [34.6658, 135.7860], radius: 150, levels: *after}
+  - {name: Gojō, at: [34.6754, 135.7876], radius: 140, levels: *after}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1868
+    areas:
+      # The old town of Nara, Kitamachi and Nara-machi around Kōfuku-ji.
+      - [[34.6960, 135.8250], [34.6960, 135.8365], [34.6890, 135.8365], [34.6870, 135.8340], [34.6850, 135.8300], [34.6812, 135.8292], [34.6808, 135.8345],
+         [34.6790, 135.8380], [34.6745, 135.8420], [34.6700, 135.8400], [34.6685, 135.8270], [34.6740, 135.8215], [34.6845, 135.8220], [34.6900, 135.8230]]
+      - [[34.6600, 135.7720], [34.6600, 135.7840], [34.6500, 135.7840], [34.6500, 135.7915], [34.6390, 135.7915], [34.6390, 135.7800], [34.6550, 135.7720]]
+      - [[34.6112, 135.7310], [34.6112, 135.7420], [34.6070, 135.7420], [34.6070, 135.7310]]
+  - year: 1912
+    areas:
+      # Around the railway station of 1890.
+      - [[34.6860, 135.8150], [34.6860, 135.8220], [34.6770, 135.8220], [34.6770, 135.8150]]
+  - year: 1935
+    areas:
+      - [[34.6950, 135.8120], [34.6950, 135.8250], [34.6660, 135.8250], [34.6660, 135.8120]]
+      - [[34.6960, 135.7760], [34.6960, 135.7860], [34.6890, 135.7860], [34.6890, 135.7760]]
+  - year: 1965
+    areas:
+      - [[34.7000, 135.8100], [34.7000, 135.8450], [34.6650, 135.8450], [34.6650, 135.8100]]
+      - [[34.6980, 135.7700], [34.6980, 135.7880], [34.6860, 135.7880], [34.6860, 135.7700]]
+      - [[34.7000, 135.7350], [34.7000, 135.7650], [34.6850, 135.7650], [34.6850, 135.7350]]
+      - [[34.6600, 135.7700], [34.6600, 135.7950], [34.6350, 135.7950], [34.6350, 135.7700]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+# A square that is not `paved` only keeps houses off: the palace site is grass, the castle's baileys gardens and fields.
+# One without `trees` has none of the trees that the map's green land would give it.
+squares:
+  # The palace site, bought up and dug from 1959 on.
+  - {name: Site of the Heijō palace, from: 1959, to: now, paved: false, trees: false, area: [[34.68673, 135.78854], [34.69608, 135.78845], [34.69618, 135.80288], [34.6891, 135.80295], [34.68909, 135.79997], [34.6868, 135.79999]]}
+  - {name: Kōriyama castle, from: 1580, to: now, paved: false, area: [[34.6545, 135.7755], [34.6545, 135.7820], [34.6490, 135.7820], [34.6490, 135.7755]]}
+
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Tōin garden, spread: 150, from: 745, to: 850, area: [[34.6903, 135.8016], [34.6903, 135.8030], [34.6890, 135.8030], [34.6890, 135.8016]]}
+  - {name: Nara Park, spread: 260, from: 1880, to: now, area: [[34.6855, 135.8335], [34.6855, 135.8420], [34.6790, 135.8420], [34.6790, 135.8335]]}
+
+# Precincts whose buildings of today are old: temples and shrines. Outlines inside get the year and the look given here
+# (kyoto/modern.py). `trees` gives the year the precinct was founded and the square metres for each of its trees: from
+# then on it holds no ordinary houses, and its trees stand among the halls. How wooded each one was is a guess.
+halls:
+  - {name: Tōdai-ji, year: 1709, style: jiin, osm: w1134669589, trees: [745, 400]}
+  - {name: Kōfuku-ji, year: 1717, style: jiin, osm: w1134439456, trees: [710, 350]}
+  - {name: Kasuga Taisha, year: 1863, style: shinden, osm: w1134481286, trees: [768, 70]}
+  - {name: Gangō-ji, year: 1244, style: jiin, osm: w218642880}
+  - {name: Yakushi-ji, year: 1976, style: jiin, osm: w208682432, trees: [718, 260]}
+  - {name: Tōshōdai-ji, year: 1700, style: jiin, osm: w218644927, trees: [759, 110]}
+  - {name: Saidai-ji, year: 1800, style: jiin, osm: w211906944, trees: [765, 260]}
+  - {name: Daian-ji, year: 1900, style: jiin, osm: w239435287, trees: [716, 200]}
+  - {name: Akishino-dera, year: 1230, style: jiin, osm: w223321895, trees: [780, 90]}
+  - {name: Hōryū-ji, year: 1600, style: jiin, osm: w43549741, trees: [607, 150]}
+  - {name: Hokki-ji, year: 1694, style: jiin, osm: w218651765}
+  - {name: Shin-Yakushi-ji, year: 1600, style: jiin, osm: w343175186}
+  - {name: Hannya-ji, year: 1267, style: jiin, osm: w398727736}
+  - {name: Kikō-ji, year: 1700, style: jiin, osm: w234985057}
+  - {name: Himuro shrine, year: 1864, style: shinden, osm: w1454256057}
+  - {name: Isonokami shrine, year: 1200, style: shinden, osm: w1279202543, trees: [400, 90]}
+
+# The earthen wall around the palace, about 5 m high, with the eastern part that holds the Tōin garden. Its line is the
+# plan's (grid.py). When it fell is not known; here it goes in 900.
+walls:
+  - {name: Wall of the palace, from: 710, to: 900, width: 3, height: 5, surface: plaster,
+     points: [[34.68673, 135.78854], [34.69608, 135.78845], [34.69618, 135.80288], [34.6891, 135.80295], [34.68909, 135.79997], [34.6868, 135.79999], [34.68673, 135.78854]]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# Streets outside the plan of Heijō-kyō. Those of the plan are in grid.py, and today's come from OpenStreetMap.
+streets: []
+
+# Names on the map.
+quarters:
+  - {name: Heijō-kyō, at: [34.6750, 135.7950], kind: quarter, from: 710, to: 784}
+  - {name: Heijō palace, at: [34.6915, 135.7950], kind: quarter, from: 710, to: 784}
+  - {name: Site of the Heijō palace, at: [34.6915, 135.7950], kind: quarter, from: 1922, to: now}
+  - {name: Left capital, at: [34.6700, 135.8050], kind: quarter, from: 710, to: 900}
+  - {name: Right capital, at: [34.6700, 135.7800], kind: quarter, from: 710, to: 850}
+  - {name: Outer capital, at: [34.6850, 135.8230], kind: quarter, from: 710, to: 1100}
+  - {name: Kuni-kyō, at: [34.7640, 135.8600], kind: quarter, from: 740, to: 745}
+  - {name: Saki, at: [34.7010, 135.7950], kind: quarter, from: 400, to: now}
+  - {name: Nara, at: [34.6810, 135.8270], kind: quarter, from: 1000, to: 1580}
+  - {name: Nara-machi, at: [34.6765, 135.8300], kind: quarter, from: 1580, to: now}
+  - {name: Kitamachi, at: [34.6920, 135.8300], kind: quarter, from: 1580, to: now}
+  - {name: Takabatake, at: [34.6753, 135.8418], kind: quarter, from: 1200, to: now}
+  - {name: Kōriyama, at: [34.6460, 135.7850], kind: quarter, from: 1580, to: now}
+  - {name: Ikaruga, at: [34.6100, 135.7360], kind: quarter, from: 600, to: now}
+  - {name: Kizu, at: [34.7364, 135.8219], kind: quarter, from: 700, to: now}
+  - {name: Tomio, at: [34.6933, 135.7349], kind: quarter, from: 400, to: now}
+  - {name: Gakuen-mae, at: [34.6950, 135.7500], kind: quarter, from: 1950, to: now}
+  - {name: Nara Park, at: [34.6840, 135.8440], kind: quarter, from: 1880, to: now}
+  - {name: Nara station, at: [34.6807, 135.8190], kind: quarter, from: 1890, to: now}
+  - {name: Mount Wakakusa, at: [34.6900, 135.8500], kind: hill, from: 400, to: now}
+  - {name: Mount Kasuga, at: [34.6810, 135.8620], kind: hill, from: 400, to: now}
+  - {name: Nara hills, at: [34.7120, 135.8050], kind: hill, from: 400, to: now}
+  - {name: Yata hills, at: [34.6350, 135.7350], kind: hill, from: 400, to: now}
+  - {name: Saho River, at: [34.6620, 135.8020], kind: water, from: 400, to: now}
+  - {name: Akishino River, at: [34.6780, 135.7860], kind: water, from: 400, to: now}
+  - {name: Kizu River, at: [34.7460, 135.8450], kind: water, from: 400, to: now}
+  - {name: Yamato River, at: [34.5960, 135.7650], kind: water, from: 400, to: now}
+  - {name: Tomio River, at: [34.6600, 135.7480], kind: water, from: 400, to: now}

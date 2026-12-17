@@ -370,6 +370,12 @@ export type Shape =
   | { kind: 'cristo'; height: number; foot: number }
   /** Amsterdam (amsterdam.ts). A windmill of eight sides on a foot of brick `base` high, thatched or of `brick`, with sails `sails` from tip to tip. */
   | { kind: 'windmill'; diameter: number; height: number; base?: number; sails?: number; brick?: boolean }
+  /**
+   * Nara (nara.ts). A tomb of the Kofun period, `length` long: a round mound `diameter` across at the back up to `height`,
+   * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
+   * A round tomb has no `width`.
+   */
+  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
