@@ -19,6 +19,7 @@ from atlas.derivations.city.lots import Growth
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, Outline, dice, number, started
 from atlas.derivations.st_petersburg.modern import _from_era
 from atlas.derivations.st_petersburg.waters import Dry
+from atlas.derivations.stockholm.fabric import Edge
 
 # Satellites saw a hectare built up after this year: the house is that new.
 SEEN = 1985
@@ -47,6 +48,7 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
     mean = built.heights(data_dir, x, y)
     land = dry.many(np.column_stack([x, y]))
     growth = Growth(geography["growth"], np.random.default_rng(seed), before=30)
+    edge = Edge()
     eras = [(prep(place.area(e["area"])), [(place.year(a), place.year(b), share) for a, b, share in e["years"]]) for e in geography["eras"]]
     dated = geography.get("dated", {})
     out = []
@@ -55,9 +57,13 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
         tags, use = row.tags, row.tags["building"]
         levels = number(tags.get("building:levels"))
         year = dated.get(row.name.split(".")[0]) or started(tags, own)
-        era = next((spans for area, spans in eras if area.contains(row.middle)), None)
+        # The outlines of the eras and of the town's growth are tested at a point moved from the house by about 70 m, so
+        # that their straight lines do not show as edges of the built-up town. The first era, the town between the
+        # bridges, is an island and keeps its own outline.
+        moved = edge.point(row.middle)
+        era = next((spans for i, (area, spans) in enumerate(eras) if area.contains(row.middle if i == 0 else moved)), None)
         if year is None:
-            reached = growth.year(row.middle)
+            reached = edge.reached(growth, row.middle)
             if drawn > SEEN and era is None:
                 year = drawn
             elif era is not None and use not in HALLS:

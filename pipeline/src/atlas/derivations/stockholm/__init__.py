@@ -40,7 +40,7 @@ METHOD = (
     "known, the rest is a plain reconstruction. Today's buildings have their outlines, and many their floors and years, from OpenStreetMap. "
     "Where it gives no year, a house takes one from the growth of the built-up ground that satellites saw since 1975, or from rules for its "
     "floors, its use and its part of the town. Houses before today's stand along today's streets from the year that the town reached a place, "
-    "which is drawn by hand for several dates, with sheds and gardens in the yards. They are of timber, painted red or ochre, until brick and "
+    "which is drawn by hand for several dates with an edge made ragged by chance, with sheds, gardens and trees in the yards. They are of timber, painted red or ochre, until brick and "
     "stone were usual or required in each part of the town. Fires end some of them. The farms and villages around the town are laid out by rule. "
     "The land rises out of the sea: before each year the water stood higher against today's ground, by the shore displacement that geologists "
     "give for the Stockholm area, about 14 metres in 1000 BCE and 3 metres around 1300. Water reaches every place lower than that which it can "
@@ -116,7 +116,8 @@ def _stockholm(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     around = fabric.villages(geography["villages"], shapely.union_all([closed, town]), dry)
     before = landmarks.replaced(landmarks.cleared(around, [*taken, *squares, *strips]), [*old_houses, *standing])
     houses = [*standing, *old_houses, *before]
-    ground.write_cover(folder / "cover.webp", houses, squares)
+    # Gaps wider than about 50 m between houses stay gardens and grass: the yards of the malmar and the parks of the stone city.
+    ground.write_cover(folder / "cover.webp", houses, squares, gaps=GAPS)
 
     # A street takes its year from the houses along it, those before today's too: the grids of the malmar from the 1640s,
     # the lanes of the town between the bridges from about 1300.
@@ -139,7 +140,7 @@ def _stockholm(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "names": NAMES, "sea": True, "shores": earlier.result(),
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *new, *roads],
+        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *new, *roads, *_lanes(features, lanes, water)],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     drawing.shutdown()
@@ -147,6 +148,30 @@ def _stockholm(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     product = city.publish(root, records, parts, title="Stockholm", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
     print(f"{len(houses):,} houses ({len(standing):,} of today, {len(old_houses):,} along the streets), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+# Cells of about 13 m: gaps between houses up to this many are paved.
+GAPS = 4
+# The lanes of the town between the bridges, of earth and then cobbled, and their widths by OpenStreetMap's kind.
+LANES = {"pedestrian": 5.0, "residential": 5.0, "living_street": 5.0, "service": 3.5, "footway": 2.5, "steps": 2.5}
+COBBLED = 1500
+
+
+def _lanes(features: list, town, water) -> list[dict]:
+    """Today's lanes inside the medieval town, which follow the medieval ones, so that its streets stay paved between the yards."""
+    town = town.difference(water)
+    shapely.prepare(town)
+    out = []
+    for f in features:
+        width = LANES.get(f.tags.get("highway", ""))
+        if width is None or f.shape.geom_type != "LineString" or not town.intersects(f.shape):
+            continue
+        for piece in shapely.get_parts(f.shape.intersection(town)):
+            if piece.geom_type == "LineString" and piece.length > 8:
+                points = np.round(np.array(piece.coords), 1).tolist()
+                out += [{"from": 1300, "to": COBBLED, "width": width, "surface": "earth", "points": points},
+                        {"from": COBBLED, "to": place.NOW, "width": width, "surface": "stone", "points": points}]
+    return out
 
 
 SHARED: dict = {}

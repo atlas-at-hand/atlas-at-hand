@@ -582,13 +582,13 @@ export const GROUNDS: Record<CityId, Ground> = {
         quays: smooth(1620, 1900, year),
         fresh: smooth(1850, 1960, year),
         // Grass between the houses of the young town and the malmar, until the stone city filled the blocks.
-        thin: between([[1250, 0.6], [1500, 0.4], [1700, 0.35], [1880, 0.15], [1930, 0]], year),
+        thin: between([[1250, 0.85], [1450, 0.75], [1550, 0.6], [1640, 0.45], [1700, 0.35], [1880, 0.15], [1930, 0]], year),
         // Kitchen gardens and trees behind the wooden houses of the malmar.
-        yards: between([[1300, 0.85], [1700, 0.8], [1880, 0.55], [1930, 0.4], [1970, 0.25]], year),
+        yards: between([[1300, 1], [1640, 0.9], [1700, 0.8], [1880, 0.55], [1930, 0.4], [1970, 0.25]], year),
       };
     },
-    // Fewest yards in the town between the bridges, around Storkyrkan.
-    yardsAround: [886, -89, 250, 700],
+    // Few yards around Storkyrkan and Stortorget, and yards and gardens behind the houses in the rest of the town between the bridges.
+    yardsAround: [886, -89, 40, 170],
     paved: [0, 0, -2, -1],
     green: 1,
     // Red tiles and tarred boards, then copper and black iron sheet over the stone city.

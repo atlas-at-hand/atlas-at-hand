@@ -10,9 +10,12 @@ ground has risen out of the water or has been filled. The farms and villages are
 
 from __future__ import annotations
 
+import functools
+
 import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
+from scipy.special import ndtr
 from shapely.prepared import prep
 
 from atlas.derivations.city import place
@@ -38,16 +41,66 @@ CHURCH = [59.3257, 18.0706]
 OPEN, OPEN_TOWN = (0.4, 0.2), 0.08
 # Behind the houses on the street, a yard this deep, then sheds, stables and wings along its edge, and a garden in the rest.
 YARD, BACK = 6.0, (10.0, 7.0)
-BACK_FILL = ((TOWN, 0.85), (MALMAR, 0.3), (np.inf, 0.15))
+# In the town between the bridges half the yards held wings and sheds; on the malmar most were gardens.
+BACK_FILL = ((TOWN, 0.55), (MALMAR, 0.12), (np.inf, 0.1))
 # Red and ochre paint on timber spread from the 17th century; before it the logs were bare.
 PAINTED = (1620, 1760)
 WOOD_LASTS = (45, 110)
 # The farms of a village gather in groups about this many metres across.
 FARMSTEAD = 70
+# The edge of the town that `growth` draws in straight lines wanders by about this many metres, over about a kilometre.
+EDGE, EDGE_WAVE = 70.0, 900.0
+MEDIEVAL = 1500
+# Streets of the malmar were built up more or less fully in patches of about this size.
+STREET_PATCH = 260.0
 STONE_LASTS = (120, 260)
 # Most houses that stood in these years were changed in them: the rebuilding after the fire of 1625 and the great power
 # years, and the stone city of the 1870s to 1900s.
 TURNS = (1640, 1880)
+
+
+class Smooth:
+    """A smooth random field over the city's plane (kyoto/noise.py), worked out once on a grid of 25 m and then read
+    at any point, which is much faster than working it out for each point."""
+
+    STEP = 25.0
+
+    def __init__(self, wavelength: float, seed: int):
+        n = int(2 * place.HALF / self.STEP) + 1
+        centres = -place.HALF + np.arange(n) * self.STEP
+        x, y = np.meshgrid(centres, centres)
+        self.values = noise.field(x, y, wavelength, seed)
+
+    def __call__(self, x, y) -> np.ndarray:
+        n = self.values.shape[0]
+        column = np.clip(np.rint((np.asarray(x) + place.HALF) / self.STEP).astype(int), 0, n - 1)
+        row = np.clip(np.rint((np.asarray(y) + place.HALF) / self.STEP).astype(int), 0, n - 1)
+        return self.values[row, column]
+
+
+class Edge:
+    """Points moved smoothly by about EDGE metres, so that the hand-drawn outlines of the growing town come out ragged
+    where they are also tested at the moved points."""
+
+    def __init__(self, seed: int = 1661):
+        self.dx, self.dy = Smooth(EDGE_WAVE, seed), Smooth(EDGE_WAVE, seed + 1)
+
+    def moved(self, x, y) -> tuple[np.ndarray, np.ndarray]:
+        return np.asarray(x) + EDGE * self.dx(x, y), np.asarray(y) + EDGE * self.dy(x, y)
+
+    def point(self, at: shapely.Point) -> shapely.Point:
+        x, y = self.moved(at.x, at.y)
+        return shapely.Point(float(x), float(y))
+
+    def reached(self, growth: Growth, at: shapely.Point) -> int | None:
+        """When the town reached the point moved from a place. The medieval town on its islands keeps its own outline."""
+        own = growth.year(at)
+        return own if own is not None and own <= MEDIEVAL else growth.year(self.point(at))
+
+
+@functools.cache
+def _patches() -> Smooth:
+    return Smooth(STREET_PATCH, 1642)
 
 
 def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green: BaseGeometry, dry: Dry,
@@ -62,11 +115,12 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     gardens = [(place.year(g["from"]), place.year(g["to"]), prep(place.area(g["area"]))) for g in geography["gardens"]]
     parks = prep(green)
     church = place.spot(CHURCH)
+    edge = Edge()
     out: list[Building] = []
     yards: list[tuple[shapely.Polygon, int]] = []
 
     def begins(at: shapely.Point, first: int) -> int:
-        start = max(growth.year(at) or last, first - 20)
+        start = max(edge.reached(growth, at) or last, first - 20)
         for opened, gone, garden in gardens:
             if opened < start + 60 and gone > start and garden.contains(at):
                 start = gone + int(rng.integers(0, 20))
@@ -78,7 +132,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
 
     for block in blocks(features, geography, closed):
         middle = block.representative_point()
-        first = growth.year(middle) or last
+        first = edge.reached(growth, middle) or last
         away = float(np.hypot(middle.x - church[0], middle.y - church[1]))
         size = CROWDED if away < TOWN else NEAR if away < MALMAR else FAR
         for shape in rows(block, *size, rng):
@@ -90,9 +144,14 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
         for yard in place.polygons(block.buffer(-(size[1] + YARD), join_style="mitre")):
             for shape in rows(yard, *BACK, rng):
                 at = shape.centroid
-                if rng.random() < fill and not parks.contains(at):
+                if parks.contains(at):
+                    continue
+                if rng.random() < fill:
                     out += _lot(shape, at, begins(at, first) + int(rng.integers(5, 40)), fires, stony(at), away, rng, back=True)
                     sheds.append(shape)
+                elif away < MALMAR:
+                    # An empty piece of the yard has a fruit tree or a lime, as long as no later house takes it.
+                    yards.append((shape, begins(at, first)))
         behind = block.buffer(-(size[1] + 2), join_style="mitre").difference(shapely.union_all(sheds).buffer(2, quad_segs=1))
         for garden in place.polygons(behind):
             if garden.area > 60 and not parks.contains(garden.representative_point()):
@@ -106,6 +165,9 @@ def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, st
     the `back` of a yard is lower."""
     out = []
     throw, early = rng.random(), rng.random()
+    if away >= TOWN:
+        # Some streets of the malmar were built up all along, others had more fences and empty lots than houses.
+        throw = 0.35 * throw + 0.65 * float(ndtr(_patches()(at.x, at.y)))
     required, share = stone
     for first, last in fires.spans(at, start, place.NOW, rng):
         while last - first >= 6:
@@ -116,7 +178,7 @@ def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, st
                 if first < turn - 10 < until and rng.random() < (0.6 if not stony else 0.3):
                     until = turn + int(rng.integers(-5, 30))
             if throw > (OPEN_TOWN if away < TOWN else OPEN[first > 1700]):
-                house = _house(shape, first, min(until, last), away, stony, rng)
+                house = _house(shape, first, min(until, last), away, stony, rng, back)
                 if back:
                     house.height *= 0.7
                 out.append(house)
@@ -124,8 +186,15 @@ def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, st
     return out
 
 
-def _house(shape: shapely.Polygon, start: int, end: int, away: float, stone: bool, rng: np.random.Generator) -> Building:
+def _house(shape: shapely.Polygon, start: int, end: int, away: float, stone: bool, rng: np.random.Generator, back: bool = False) -> Building:
     seed = int(rng.integers(1, 32000))
+    if not stone and away >= TOWN and not back:
+        # On the malmar a timber house takes the street front of its lot, a metre or two from its neighbours.
+        height = rng.uniform(4.5, 8) if away < MALMAR else rng.uniform(3.6, 6)
+        painted = rng.random() < np.interp(start, PAINTED, (0.0, 1.0))
+        front = shape.buffer(-rng.uniform(0.6, 1.2), join_style="mitre")
+        front = shapely.geometry.polygon.orient(front) if front.geom_type == "Polygon" and front.area > 30 else part(shape, rng)
+        return roofed(Building(front, "falu" if painted else "log", height, start, end, seed=seed), 0.9)
     if not stone:
         # Timber houses of one storey, or two in the town, of bare logs and later painted red or ochre, under steep roofs.
         height = rng.uniform(4.5, 8) if away < MALMAR else rng.uniform(3.6, 6)
