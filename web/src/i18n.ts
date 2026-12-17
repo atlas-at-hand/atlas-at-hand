@@ -200,6 +200,7 @@ const en = {
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',
   'cityEnterText.cusco': 'See the Inca capital rise in its valley and become a Spanish and Peruvian city, up close.',
+  'cityEnterText.seoul': 'See Baekje\'s walls by the Han and Hanyang between its mountains become Seoul, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
