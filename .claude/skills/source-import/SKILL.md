@@ -151,7 +151,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026, openstreetmap-kanto-2026 and openstreetmap-iran-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026, openstreetmap-kanto-2026, openstreetmap-iran-2026 and openstreetmap-portugal-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
@@ -298,6 +298,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
 - Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
+- Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 
 ### inegi-mdt-5m-mexico-city

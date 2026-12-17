@@ -29,9 +29,9 @@ LOT = 300
 SAME = 0.12
 
 
-def missing(rows: list[Outline], data_dir: Path, closed: shapely.Geometry) -> list[Outline]:
-    """Houses of Overture where `rows` has none."""
-    file = raw_path(data_dir, city.lock(SOURCE_ID).get(overture.FILE).sha256)
+def missing(rows: list[Outline], data_dir: Path, closed: shapely.Geometry, source_id: str = SOURCE_ID) -> list[Outline]:
+    """Houses of Overture where `rows` has none. Other cities name their own file of Overture."""
+    file = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     found = [h for h in overture.read(file) if not h.underground and h.dataset != "OpenStreetMap"]
     shapes = [p for h in found for p in shapely.get_parts(place.plane(h.shape)) if p.geom_type == "Polygon"]
     names = [h.id for h in found for p in shapely.get_parts(h.shape) if p.geom_type == "Polygon"]

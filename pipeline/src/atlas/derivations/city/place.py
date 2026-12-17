@@ -85,6 +85,9 @@ CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
 # Just west of the Umayyad Mosque, so that Qasioun and Salhiyeh in the north, Mezzeh in the west and the orchards of the Ghouta
 # east and south lie on its ground. It lies about 690 m up, and the hills west of it rise to 1,500 m.
 DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)
+# In the Baixa between the Rossio and the Chiado, so that the castle hill, Belém in the west, the Expo of 1998 in the north-east
+# and Almada with Cristo Rei across the Tagus all lie on its ground.
+LISBON = City("lisbon", 38.7120, -9.1400)
 # A kilometre east of the Grand Palace, so that the river's old loop through Thonburi, Rattanakosin, Sampheng, Dusit,
 # Sukhumvit and Khlong Toei lie on its ground. The customs town of Bang Kok on the loop is older than its first record.
 BANGKOK = City("bangkok", 13.7500, 100.5000, first=1350)
