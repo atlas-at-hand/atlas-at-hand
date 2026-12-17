@@ -29,19 +29,23 @@ def test_a_wall_keeps_what_stands_and_ends_the_rest_where_it_was_torn_down():
     lat, lon = place.SEOUL.lat, place.SEOUL.lon
     ring = [[lat, lon], [lat, lon + 0.02], [lat, lon + 0.04], [lat, lon + 0.06]]
     stands = Feature("w1", {"barrier": "city_wall", "name": "Wall"}, _lonlat(ring[:2]))
+    # A piece without a name on the ring stands too, and one away from it does not.
+    nameless = Feature("w2", {"barrier": "city_wall"}, _lonlat([ring[2], ring[3]]))
+    apart = Feature("w3", {"barrier": "city_wall"}, _lonlat([[lat + 0.01, lon], [lat + 0.01, lon + 0.02]]))
     geography = {"walls": [
         {"name": "Ring", "standing": ["Wall"], "ring": ring, "lost": [[lat, lon + 0.03, 1915]], "lost_to": 1960, "from": 1396},
         {"name": "Other", "points": ring[:2], "from": 1500},
     ]}
-    seoul._walls(geography, [stands])
+    seoul._walls(geography, [stands, nameless, apart])
     walls = geography["walls"]
     assert [w["name"] for w in walls].count("Other") == 1
     ring_walls = [w for w in walls if w["name"] == "Ring"]
     standing = next(w for w in ring_walls if "to" not in w)
     lost = next(w for w in ring_walls if "to" in w)
-    assert sum(line.length for line in standing["lines"]) == pytest.approx(1760, rel=0.02)
-    # The piece torn down runs from the end of what stands to the ring's end, and its middle is nearest the gate lost in 1915.
-    assert lost["to"] == 1915 and lost["lines"][0].length == pytest.approx(2 * 1760 - 60, rel=0.03)
+    assert sum(line.length for line in standing["lines"]) == pytest.approx(2 * 1760, rel=0.02)
+    # The piece torn down fills the whole gap between the two that stand, and its middle is nearest the
+    # gate lost in 1915.
+    assert lost["to"] == 1915 and lost["lines"][0].length == pytest.approx(1760, rel=0.02)
     assert all("lost_to" not in w and "standing" not in w for w in walls)
 
 

@@ -89,7 +89,7 @@ export const CITIES: readonly City[] = [
   },
   {
     // From over Namsan's south side, with Namsan Tower in front and the old city, the palaces and Bugaksan behind.
-    id: 'seoul', lat: 37.569, lon: 126.993, reach: 13_000,
+    id: 'seoul', lat: 37.569, lon: 127.006, reach: 13_000,
     home: { lat: 37.562, lon: 126.986, height: 4_600, tilt: 58, heading: -8 },
   },
 ];

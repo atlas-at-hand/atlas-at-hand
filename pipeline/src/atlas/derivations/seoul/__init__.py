@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+import shapely.ops
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
@@ -72,6 +73,10 @@ def seoul(record: SourceRecord, _files, data_dir: Path, release: str) -> list[Ve
         return [_seoul(record, data_dir, data_dir / "web" / release)]
 
 
+# How far the drawn ring can lie from the pieces of wall that stand, in metres.
+NEAR = 60
+
+
 def _walls(geography: dict, features: list) -> None:
     """The walls of the geography that stand in part: what stands from OpenStreetMap, and the rest of the ring as drawn.
 
@@ -86,13 +91,18 @@ def _walls(geography: dict, features: list) -> None:
         if "standing" not in entry:
             out.append(entry)
             continue
-        standing = shapely.union_all([line for name in entry.pop("standing") for line in names[name]])
         ring = place.line(entry.pop("ring"))
+        # Many pieces have no name, such as most of those on Bugaksan: those that run along the ring belong to it.
+        along = [line for line in names.get("", []) if line.difference(ring.buffer(NEAR)).length < 0.3 * line.length]
+        standing = shapely.union_all([*(line for name in entry.pop("standing") for line in names[name]), *along])
         lost = entry.pop("lost", [])
         out.append({**entry, "lines": [piece for piece in shapely.get_parts(shapely.line_merge(standing)) if piece.length > 20]})
-        for piece in shapely.get_parts(ring.difference(standing.buffer(60))):
-            if piece.length < 30:
+        for gap in shapely.get_parts(ring.difference(standing.buffer(NEAR))):
+            if gap.length < 30:
                 continue
+            # The ring is drawn a little beside the pieces that stand, so a piece torn down reaches into them, leaving no gap.
+            ends = sorted(ring.project(shapely.Point(gap.coords[i])) for i in (0, -1))
+            piece = shapely.ops.substring(ring, max(ends[0] - NEAR, 0), min(ends[1] + NEAR, ring.length))
             middle = piece.interpolate(0.5, normalized=True)
             near = [(shapely.Point(place.spot(p[:2])).distance(middle), p[2]) for p in lost]
             end = min(near)[1] if near and min(near)[0] < 1500 else entry["lost_to"]
