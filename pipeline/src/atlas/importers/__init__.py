@@ -36,6 +36,7 @@ from atlas.importers import (
     osm_idf,
     osm_iraq,
     osm_india,
+    osm_kanto,
     osm_london,
     osm_mexico,
     osm_moscow,
@@ -43,6 +44,7 @@ from atlas.importers import (
     osm_shaanxi,
     osm_turkey,
     overture,
+    plateau,
     sahara_edge,
     sahara_hydrology,
     sea_ice_index,
@@ -86,6 +88,7 @@ DOWNLOADS = {
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_iraq.SOURCE_ID: osm_iraq.DOWNLOADS,
     osm_india.SOURCE_ID: osm_india.DOWNLOADS,
+    osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
@@ -93,6 +96,7 @@ DOWNLOADS = {
     osm_shaanxi.SOURCE_ID: osm_shaanxi.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
+    plateau.SOURCE_ID: plateau.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
     sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
@@ -117,6 +121,7 @@ IN_REPOSITORY = {
     "moscow": lambda: REPO / "content" / "moscow",
     "xian": lambda: REPO / "content" / "xian",
     "vienna": lambda: REPO / "content" / "vienna",
+    "tokyo": lambda: REPO / "content" / "tokyo",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

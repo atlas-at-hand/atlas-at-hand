@@ -61,6 +61,8 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
+# Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
+TOKYO = City("tokyo", 35.6850, 139.7600)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

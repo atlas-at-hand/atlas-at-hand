@@ -151,7 +151,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026 and openstreetmap-india-north-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026 and openstreetmap-kanto-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
@@ -250,6 +250,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
+
+### plateau-tokyo-23-wards-2023
+
+- PLATEAU's own CityGML is many gigabytes per ward. Pacific Spatial Solutions' Flateau has the footprints and attributes of the fiscal 2023 models as one Parquet file per ward, which is all the atlas needs. Its files sent in parts have no md5 in their ETag, so their lock holds the first download's SHA-256 only.
+- The Parquet's CRS says latitude comes first, but the outlines are longitude first.
+- No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
+- The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
 
 ### overture-cairo-2026 and other cities from Overture Maps
 
