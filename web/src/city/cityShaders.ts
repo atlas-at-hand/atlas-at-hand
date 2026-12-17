@@ -161,6 +161,8 @@ uniform float green;
 uniform float dry;
 // 1 where fields climb slopes.
 uniform float slopes;
+// 1 where the fields are wet rice, green or flooded, between low banks of earth.
+uniform float paddies;
 // How much sand lies at the banks of the water.
 uniform float banks;
 // 1 where narrow water is as dark as deep water and mirrors less.
@@ -222,6 +224,20 @@ void main() {
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
+  if (paddies > 0.0) {
+    // Rice in its months: young and bright, grown and darker, ripening, or a field still under water. Each field lies
+    // inside a low bank of earth that shows close by.
+    vec3 rice = kind < 0.3 ? vec3(0.37, 0.49, 0.22) : kind < 0.55 ? vec3(0.29, 0.41, 0.19) : kind < 0.8 ? vec3(0.45, 0.50, 0.25) : vec3(0.27, 0.36, 0.31);
+    // Neighbours differ less from the air than close by, so the fields do not read as a board of squares.
+    rice = mix(vec3(0.34, 0.44, 0.22), rice, 0.35 + 0.3 * middle);
+    rice *= 0.92 + 0.12 * tufts;
+    vec2 size = mix(vec2(95.0, 62.0), vec2(52.0, 30.0), slopes);
+    vec2 inside = fract(turned / size) * size;
+    float edge = min(min(inside.x, size.x - inside.x), min(inside.y, size.y - inside.y));
+    float bank = (1.0 - smoothstep(0.6, 1.4, edge)) * middle;
+    rice = mix(rice, vec3(0.50, 0.47, 0.33), bank * 0.7);
+    field = mix(field, rice, paddies);
+  }
   float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);

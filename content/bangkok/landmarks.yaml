@@ -1,0 +1,252 @@
+# The landmarks of Bangkok, with the recipe each one is drawn from (web/src/city/landmarks.ts and bangkok.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and directions of what stands
+# come from OpenStreetMap. What is gone is placed from descriptions and old maps, to about 50 metres at best.
+# New here: halls of Thai temples under stacked roofs (ubosot), bell-shaped stupas (chedi), towers of Khmer form
+# (prang), halls under a spire (prasat), the forts of the city walls (pom), the Giant Swing and the Democracy Monument.
+
+# Bang Kok and Thonburi, on the west bank
+- {id: wichai-prasit, name: Wichai Prasit Fort, osm: w1204519132, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: pom, side: 48, height: 8, sides: 4}, phases: [[1560, now, whole]],
+   built: "16th or 17th century, rebuilt in 1767 and since",
+   text: "The western of the two forts that guarded the river at Bang Kok, at the mouth of the old loop. Under Taksin it was part of his palace. Most of its ground was later built over, and the navy holds what is left.", wiki: Fortifications_of_Bangkok}
+- {id: french-fort, name: Fort of Bangkok, at: [13.74263, 100.49377], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: pom, side: 70, height: 6, sides: 8}, phases: [[1687, 1689, whole], [1689, 1700, ruin]],
+   built: "1685 to 1687, by the French engineer de la Mare",
+   text: "A fort of the European kind on the east bank, built for King Narai. Its French garrison was besieged for four months in the revolution of 1688 and then left, and the fort was pulled down. Its shape here is a guess.", wiki: Siege_of_Bangkok}
+- {id: wat-arun-prang, name: Wat Arun, osm: w23482275, turn: 73, rank: 1, evidence: standing,
+   shape: {kind: prang, side: 34, height: 76, surface: tiled, satellites: 4, terraces: 3},
+   phases: [[1600, 1842, whole, {kind: prang, side: 14, height: 16, surface: white}], [1842, 1851, early, {kind: prang, side: 30, height: 45, surface: white, satellites: 4, terraces: 3}], [1851, now, whole]],
+   built: "an old temple of Ayutthaya times, its great prang raised from 1842 and finished in 1851",
+   text: "The Temple of Dawn. Its central tower is covered in pieces of Chinese porcelain. Sources give its height as 67 to 86 metres; the size of the old prang before it is a guess.", wiki: Wat_Arun}
+- {id: wat-arun-ubosot, name: Ordination hall of Wat Arun, osm: w23482282, turn: 73, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 16, depth: 34, height: 18, tiers: 2, roof: green, gallery: true}, phases: [[1820, now, whole]],
+   built: "under Rama II", text: "The hall where monks are ordained, west of the prang, with a gallery around it.", wiki: Wat_Arun}
+- {id: wat-molilok, name: Wat Molilokkayaram, osm: w1204536594, turn: 55, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 17, depth: 44, height: 16, tiers: 2}, phases: [[1700, now, whole]],
+   built: "Ayutthaya times, rebuilt under Rama III", text: "An old temple beside Taksin's palace, where princes and nobles studied.", wiki: Wat_Molilokkayaram}
+- {id: wat-hong, name: Wat Hong Rattanaram, osm: w1214770678, turn: 146, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 24, depth: 50, height: 18, tiers: 2}, phases: [[1700, now, whole]],
+   built: "Ayutthaya times, rebuilt under Taksin", text: "A temple of Ayutthaya times by Khlong Bangkok Yai that Taksin had rebuilt.", wiki: Wat_Hong_Rattanaram}
+- {id: wat-rakhang, name: Wat Rakhang, osm: w333227708, turn: 102, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 22, depth: 38, height: 17, tiers: 2}, phases: [[1785, now, whole]],
+   built: "Ayutthaya times, rebuilt under Rama I", text: "The Temple of the Bell, on the west bank opposite the Grand Palace.", wiki: Wat_Rakhangkhositaram}
+- {id: wat-kalayanamit, name: Wat Kalayanamit, osm: w783759507, turn: 39, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 30, depth: 36, height: 30, tiers: 2}, phases: [[1837, now, whole]],
+   built: "founded in 1825, its great hall of the 1830s",
+   text: "A temple founded by a Chinese noble at the mouth of Khlong Bangkok Yai. Its tall hall holds a seated Buddha 15 metres high.", wiki: Wat_Kanlayanamit}
+- {id: wat-prayun-chedi, name: Chedi of Wat Prayurawongsawat, osm: w30753271, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 40, height: 60, surface: white}, phases: [[1836, now, whole]],
+   built: "1828 to 1836", text: "A great white stupa of the Sri Lankan kind, built by a noble of the Bunnag family on the west bank.", wiki: Wat_Prayurawongsawat}
+- {id: santa-cruz, name: Santa Cruz Church, osm: w304092134, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 15, depth: 38, height: 12, dome: {diameter: 8, top: 28, along: 8}},
+   phases: [[1770, 1913, whole, {kind: church, width: 12, depth: 30, height: 10}], [1916, now, whole]],
+   built: "about 1770, the present church 1913 to 1916",
+   text: "The church of the Portuguese whom Taksin settled at Kudi Chin. The earlier churches on the site are drawn as one plain building.", wiki: "Santa_Cruz_Church,_Bangkok"}
+
+# The Grand Palace and Wat Phra Kaew
+- {id: wat-phra-kaew, name: Wat Phra Kaew, osm: w23482983, turn: 87, rank: 1, evidence: standing,
+   shape: {kind: ubosot, width: 26, depth: 54, height: 28, tiers: 3, wall: gold, roof: orange, gallery: true}, phases: [[1784, now, whole]],
+   built: "1783 to 1784", text: "The Temple of the Emerald Buddha, the chapel royal inside the Grand Palace. The Buddha was brought here in 1784.", wiki: Wat_Phra_Kaew}
+- {id: prasat-phra-thep-bidon, name: Prasat Phra Thep Bidon, osm: w23482990, turn: 87, rank: 3, evidence: standing,
+   shape: {kind: prasat, width: 30, depth: 30, height: 42, body: 14, cross: true, spires: 1, roof: green}, phases: [[1856, 1903, whole], [1903, now, whole]],
+   built: "1855, rebuilt after a fire in 1903", text: "The royal pantheon on the upper terrace of Wat Phra Kaew, under a spire in the form of a prang.", wiki: Wat_Phra_Kaew}
+- {id: phra-mondop, name: Phra Mondop, at: [13.75166, 100.49254], turn: 87, rank: 4, evidence: standing,
+   shape: {kind: prasat, width: 18, depth: 18, height: 30, body: 9, cross: false, spires: 1, roof: green}, phases: [[1789, now, whole]],
+   built: "1789", text: "The library for the scriptures on the upper terrace.", wiki: Wat_Phra_Kaew}
+- {id: phra-si-rattana-chedi, name: Phra Si Rattana Chedi, at: [13.75168, 100.49232], turn: 87, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 20, height: 40, surface: gold}, phases: [[1855, now, whole]],
+   built: "1855", text: "A golden stupa of the Sri Lankan kind at the western end of the upper terrace.", wiki: Wat_Phra_Kaew}
+- {id: chakri-maha-prasat, name: Chakri Maha Prasat, osm: r18593471, turn: 357, rank: 2, evidence: standing,
+   shape: {kind: prasat, width: 87, depth: 27, height: 42, body: 18, cross: false, spires: 3, wall: white, roof: green, european: true}, phases: [[1882, now, whole]],
+   built: "1876 to 1882, by the British architect John Clunis", text: "A throne hall of European form under three Thai spires, built for King Chulalongkorn.", wiki: Chakri_Maha_Prasat_Throne_Hall}
+- {id: dusit-maha-prasat, name: Dusit Maha Prasat, osm: w82541999, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: prasat, width: 34, depth: 34, height: 42, body: 15, cross: true, spires: 1, roof: orange}, phases: [[1790, now, whole]],
+   built: "1789 to 1790", text: "A throne hall in the shape of a cross under a tall spire, where kings and queens lie in state.", wiki: Grand_Palace}
+- {id: amarin-winitchai, name: Amarin Winitchai Throne Hall, osm: w205631558, turn: 359, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 23, depth: 30, height: 18, tiers: 2}, phases: [[1785, now, whole]],
+   built: "1785", text: "The audience hall of the first kings of the Chakri dynasty, in the Phra Maha Monthien group.", wiki: Grand_Palace}
+
+# Wat Pho and the inner city
+- {id: wat-pho-ubosot, name: Wat Pho, osm: w23630098, turn: 74, rank: 1, evidence: standing,
+   shape: {kind: ubosot, width: 24, depth: 42, height: 25, tiers: 3, gallery: true}, phases: [[1801, now, whole]],
+   built: "rebuilt from 1788 to 1801, enlarged under Rama III",
+   text: "The ordination hall of the temple of the reclining Buddha, one of the oldest and largest temples of the city, with the first public school of Thailand.", wiki: Wat_Pho}
+- {id: wat-pho-early, name: Wat Photaram, at: [13.74654, 100.49328], turn: 74, rank: 4, evidence: inferred,
+   shape: {kind: ubosot, width: 14, depth: 26, height: 14, tiers: 1}, phases: [[1688, 1788, whole]],
+   built: "Ayutthaya times", text: "The older temple on the site of Wat Pho, which Rama I had rebuilt. Its size and place here are a guess.", wiki: Wat_Pho}
+- {id: reclining-buddha, name: Hall of the Reclining Buddha, osm: w23630142, turn: 68, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 26, depth: 60, height: 26, tiers: 2}, phases: [[1832, now, whole]],
+   built: "1832", text: "The hall built around the reclining Buddha, 46 metres long and 15 metres high.", wiki: Wat_Pho}
+- {id: wat-pho-green, name: Phra Maha Chedi Si Sanphet Dayan, osm: w783589708, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 42, surface: green, redented: true}, phases: [[1790, now, whole]],
+   built: "under Rama I", text: "The green-tiled stupa of the first king, one of four, each 42 metres high.", wiki: Wat_Pho}
+- {id: wat-pho-white, name: Phra Maha Chedi Dilok Thammakaranyan, osm: w783589706, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 42, surface: white, redented: true}, phases: [[1835, now, whole]],
+   built: "under Rama III", text: "The white-tiled stupa of the four, dedicated to Rama II.", wiki: Wat_Pho}
+- {id: wat-pho-yellow, name: Phra Maha Chedi Munibat Borikhan, osm: w783589709, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 42, surface: gold, redented: true}, phases: [[1835, now, whole]],
+   built: "under Rama III", text: "The yellow-tiled stupa of the four, for Rama III.", wiki: Wat_Pho}
+- {id: wat-pho-blue, name: Phra Maha Chedi Phra Si Suriyothai, osm: w783589707, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 42, surface: blue, redented: true}, phases: [[1855, now, whole]],
+   built: "under Rama IV", text: "The blue-tiled stupa of the four, for Queen Suriyothai.", wiki: Wat_Pho}
+- {id: city-pillar, name: City Pillar Shrine, osm: w127290889, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: prasat, width: 13, depth: 13, height: 22, body: 7, cross: true, spires: 1, wall: white, roof: green}, phases: [[1782, now, whole]],
+   built: "1782, the shrine rebuilt in 1852", text: "The pillar set up on 21 April 1782, the founding of the city, and the shrine of its guardian spirit.", wiki: Lak_Mueang}
+- {id: wat-mahathat, name: Wat Mahathat, osm: w205638071, turn: 107, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 20, depth: 48, height: 20, tiers: 2}, phases: [[1700, 1783, whole, {kind: ubosot, width: 14, depth: 26, height: 14, tiers: 1}], [1783, now, whole]],
+   built: "Ayutthaya times as Wat Salak, rebuilt from 1783", text: "A royal temple between Sanam Luang and the river, a seat of Buddhist learning.", wiki: Wat_Mahathat_Yuwaratrangsarit}
+- {id: ministry-of-defence, name: Ministry of Defence, osm: r1307598, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1884, now, whole]],
+   built: "1882 to 1884", text: "Built as barracks for the royal guards across the road from the Grand Palace.", wiki: Ministry_of_Defence_(Thailand)}
+- {id: saranrom-palace, name: Saranrom Palace, osm: r16017576, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1868, now, whole]],
+   built: "1866 to 1868", text: "A palace of European form beside its garden, later the foreign ministry.", wiki: Saranrom_Palace}
+- {id: buddhaisawan, name: Buddhaisawan Chapel, at: [13.75770, 100.49200], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 16, depth: 34, height: 18, tiers: 2}, phases: [[1795, now, whole]],
+   built: "1795", text: "The chapel of the Front Palace, which kept its halls when the rest was pulled down. Its place here is approximate.", wiki: Bangkok_National_Museum}
+
+# The forts of Rama I's walls. Phra Sumen and Mahakan stand. The others were pulled down between the 1850s and the
+# 1920s; when each went is not known, so all end in 1900 here.
+- {id: phra-sumen, name: Phra Sumen Fort, osm: w107936513, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: pom, side: 45, height: 10.5, sides: 8, tower: 15}, phases: [[1783, now, whole]],
+   built: "1783", text: "The northern fort of the walls, eight-sided, at the mouth of Khlong Bang Lamphu. It was restored in 1981.", wiki: Fortifications_of_Bangkok}
+- {id: mahakan, name: Mahakan Fort, osm: w103022352, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: pom, side: 38, height: 9, sides: 8, tower: 19}, phases: [[1783, now, whole]],
+   built: "1783", text: "An eight-sided fort of three levels, 19 metres high to its tower, with the longest piece of the walls that is left.", wiki: Fortifications_of_Bangkok}
+- {id: isinthon, name: Isinthon Fort, at: [13.76270, 100.49360], turn: 315, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls between Phra Athit and Phra Sumen. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: phra-athit, name: Phra Athit Fort, at: [13.76150, 100.49200], turn: 300, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls on the river, at the end of today's Phra Athit Road. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: phra-chan, name: Phra Chan Fort, at: [13.75650, 100.48900], turn: 270, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls on the river at Tha Phra Chan. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: maha-yak, name: Maha Yak Fort, at: [13.74650, 100.49030], turn: 270, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls on the river beside Wat Pho. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: maha-roek, name: Maha Roek Fort, at: [13.74263, 100.49377], turn: 225, rank: 4, evidence: inferred, shape: {kind: pom, side: 30, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls opposite Wichai Prasit, where Rajini School stands. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: phisuea, name: Phisuea Fort, at: [13.74120, 100.49480], turn: 225, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls near today's Pak Khlong Talat. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: chak-phet, name: Chak Phet Fort, at: [13.74000, 100.49900], turn: 180, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls by the mouth of Khlong Ong Ang. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: maha-chai, name: Maha Chai Fort, at: [13.74450, 100.50270], turn: 120, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls near today's crossing of Maha Chai and Yaowarat roads. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: suea-thayan, name: Suea Thayan Fort, at: [13.74950, 100.50440], turn: 100, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls north of Sam Yot Gate. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: mu-thaluang, name: Mu Thaluang Fort, at: [13.75250, 100.50510], turn: 100, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls in front of the old prison. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: maha-prap, name: Maha Prap Fort, at: [13.75780, 100.50460], turn: 45, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls between Phan Fa Lilat and Chaloem Wan Chat bridges. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: yukhonthon, name: Yukhonthon Fort, at: [13.76150, 100.50020], turn: 45, rank: 4, evidence: inferred, shape: {kind: pom, side: 26, height: 6}, phases: [[1783, 1900, whole]],
+   built: "1783", text: "A fort of the walls just north of Wat Bowonniwet. Its size is a guess.", wiki: Fortifications_of_Bangkok}
+- {id: pong-patchamit, name: Pong Patchamit Fort, osm: w1156218683, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: pom, side: 30, height: 5}, phases: [[1852, now, whole]],
+   built: "1852 to 1854", text: "The only fort left of those built to guard Khlong Phadung Krung Kasem, the moat of 1851.", wiki: Fortifications_of_Bangkok}
+
+# Between the moats
+- {id: wat-suthat-ubosot, name: Ordination hall of Wat Suthat, osm: w88335204, turn: 96, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 22, depth: 72, height: 27, tiers: 3, gallery: true}, phases: [[1847, now, whole]],
+   built: "finished under Rama III", text: "At 72 metres the longest ordination hall in Thailand.", wiki: Wat_Suthat}
+- {id: wat-suthat-wihan, name: Wat Suthat, osm: w88335184, turn: 7, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 30, depth: 46, height: 27, tiers: 2, gallery: true}, phases: [[1827, now, whole]],
+   built: "begun in 1807, finished under Rama III", text: "The great hall of a royal temple begun by Rama I, facing the Giant Swing.", wiki: Wat_Suthat}
+- {id: giant-swing, name: Giant Swing, osm: w178353988, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: swing, width: 12, height: 21}, phases: [[1784, now, whole]],
+   built: "1784, renewed in 1920 and 2007", text: "Two red teak posts for the swinging ceremony of the Brahmins, held until 1935.", wiki: Giant_Swing}
+- {id: thewasathan, name: Thewasathan, osm: w629260929, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 24, height: 11, tiers: 1, wall: white, roof: grey}, phases: [[1784, now, whole]],
+   built: "1784", text: "The Brahmin temple of the court, by the Giant Swing.", wiki: Devasathan}
+- {id: golden-mount, name: Golden Mount, osm: w243936903, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 14, height: 58, surface: gold, mound: [70, 40]},
+   phases: [[1840, 1870, early, {kind: chedi, diameter: 14, height: 30, surface: brick, mound: [70, 25]}], [1870, now, whole]],
+   built: "begun under Rama III, finished early in the reign of Rama V",
+   text: "An artificial hill at Wat Saket, raised where a great stupa collapsed in the soft ground, with a golden stupa on top. It was long the highest point in the city.", wiki: Wat_Saket}
+- {id: loha-prasat, name: Loha Prasat, osm: w103097698, turn: 75, rank: 2, evidence: standing,
+   shape: {kind: prasat, width: 34, depth: 34, height: 36, body: 22, cross: false, spires: 1, roof: grey}, phases: [[1846, now, whole]],
+   built: "begun in 1846", text: "The Metal Castle of Wat Ratchanatdaram, three storeys high under 37 metal spires, drawn here as one spire.", wiki: Wat_Ratchanatdaram}
+- {id: wat-ratchabophit, name: Wat Ratchabophit, at: [13.74914, 100.49732], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 43, surface: tiled}, phases: [[1870, now, whole]],
+   built: "1869 to 1870", text: "A temple of King Chulalongkorn, whose stupa stands in a round cloister covered in tiles of Chinese porcelain.", wiki: Wat_Ratchabophit}
+- {id: wat-bowonniwet, name: Wat Bowonniwet, at: [13.76034, 100.49985], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 22, height: 50, surface: gold}, phases: [[1830, now, whole]],
+   built: "1826 to 1830s", text: "A royal temple where King Mongkut was abbot before he was crowned, with a golden stupa. Which of its buildings is drawn here is approximate.", wiki: Wat_Bowonniwet_Vihara}
+- {id: chalerm-krung, name: Sala Chalermkrung, osm: w1265994092, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat}, phases: [[1933, now, whole]],
+   built: "1933", text: "The first cinema in Thailand built with air conditioning.", wiki: Sala_Chalermkrung_Royal_Theatre}
+- {id: democracy-monument, name: Democracy Monument, osm: w178329973, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: wings, diameter: 48, height: 24, wings: 4, turret: 3}, phases: [[1939, now, whole]],
+   built: "1939", text: "Four wings 24 metres high around a turret that holds the constitution, for the revolution of 1932.", wiki: Democracy_Monument}
+
+# Sampheng, Bang Rak and the river south of the city
+- {id: wat-traimit, name: Wat Traimit, osm: w342811168, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: prasat, width: 35, depth: 35, height: 42, body: 18, cross: false, spires: 1, wall: white, roof: gold}, phases: [[2009, now, whole]],
+   built: "the temple in the 1830s, this hall 2009", text: "The hall of the Golden Buddha, a seated image of 5.5 tonnes of gold found under plaster in 1955.", wiki: Wat_Traimit}
+- {id: hua-lamphong, name: Bangkok Railway Station, osm: r18050303, turn: 340, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1916, now, whole]],
+   built: "1910 to 1916", text: "Hua Lamphong, the main station of the state railway, under a great arched roof.", wiki: Hua_Lamphong_railway_station}
+- {id: holy-rosary, name: Holy Rosary Church, osm: w245676490, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 15, depth: 40, height: 14, towers: 40}, phases: [[1891, now, whole]],
+   built: "1891", text: "A Gothic church of the Portuguese community on the river at Talat Noi.", wiki: "Holy_Rosary_Church,_Bangkok"}
+- {id: assumption-cathedral, name: Assumption Cathedral, osm: w32005418, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 55, height: 18, towers: 34},
+   phases: [[1821, 1910, whole, {kind: church, width: 14, depth: 35, height: 12}], [1918, now, whole]],
+   built: "1821, the present church 1910 to 1918", text: "The Catholic cathedral of Bangkok, near the French consulate. The first church is drawn as one plain building.", wiki: "Assumption_Cathedral,_Bangkok"}
+- {id: old-customs-house, name: Old Customs House, at: [13.72544, 100.51385], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 28, height: 15, style: plaster}, phases: [[1888, now, whole]],
+   built: "1888", text: "The customs house of the port, of three floors facing the river.", wiki: "Customs_House_(Bangkok)"}
+- {id: east-asiatic, name: East Asiatic Company Building, osm: w231405186, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1901, now, whole]],
+   built: "1901", text: "The offices of a Danish trading company on the river.", wiki: EAC_Invest_A/S}
+- {id: oriental-hotel, name: Mandarin Oriental, osm: w134464577, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 70, wall: concrete, roof: flat}, phases: [[1958, now, whole]],
+   built: "the hotel in 1876, these wings 1958 and 1976", text: "The oldest hotel of the city, on the river at Bang Rak. Its wing of 1887 is not drawn.", wiki: "Mandarin_Oriental,_Bangkok"}
+
+# Dusit and the north
+- {id: ananta-samakhom, name: Ananta Samakhom Throne Hall, at: [13.77170, 100.51307], turn: 204, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 50, depth: 110, height: 22, porticos: 1, colour: white, dome: {diameter: 22, top: 49.5, surface: green}, corners: {diameter: 10, top: 32, surface: green}},
+   phases: [[1915, now, whole]], built: "1908 to 1915", text: "A throne hall of Italian marble at the head of Ratchadamnoen Avenue, later the seat of the parliament.", wiki: Ananta_Samakhom_Throne_Hall}
+- {id: vimanmek, name: Vimanmek Mansion, osm: w31987914, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1901, now, whole]],
+   built: "1900 to 1901", text: "A mansion of golden teak in the Dusit Palace, said to be the largest teak building in the world.", wiki: Vimanmek_Mansion}
+- {id: amphorn-sathan, name: Amphorn Sathan Residential Hall, osm: w347586838, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1906, now, whole]],
+   built: "1906", text: "King Chulalongkorn's residence in the Dusit Palace.", wiki: Amphorn_Sathan_Residential_Hall}
+- {id: wat-benchamabophit, name: Wat Benchamabophit, osm: w1371677889, turn: 74, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 24, depth: 30, height: 24, tiers: 3, wall: marble, roof: orange, gallery: true}, phases: [[1901, now, whole]],
+   built: "begun in 1899", text: "The Marble Temple, built of Italian marble for King Chulalongkorn beside his new palace.", wiki: Wat_Benchamabophit}
+- {id: victory-monument, name: Victory Monument, osm: w158185227, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 50}, phases: [[1941, now, whole]],
+   built: "1941", text: "An obelisk of bayonets for the war with French Indochina in 1940 and 1941.", wiki: Victory_Monument_(Bangkok)}
+- {id: parliament, name: Sappaya-Sapasathan, osm: w665907390, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat, towers: [{at: [0, 0], side: 24, height: 75}]}, phases: [[2019, now, whole]],
+   built: "2013 to 2019", text: "The parliament house by the river at Kiakkai, with a golden hall in its middle.", wiki: Sappaya-Sapasathan}
+
+# Towers of today
+- {id: bangkok-bank, name: Bangkok Bank headquarters, osm: w156639194, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 125, wall: concrete, roof: flat}, phases: [[1982, now, whole]],
+   built: "1982", text: "The head office of the largest bank of Thailand on Silom Road.", wiki: Bangkok_Bank}
+- {id: baiyoke-2, name: Baiyoke Tower II, osm: r18728184, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 304, wall: glass, roof: flat, towers: [{at: [0, 0], side: 6, height: 328}]}, phases: [[1997, now, whole]],
+   built: "1997", text: "The tallest building of Thailand until 2016.", wiki: Baiyoke_Tower_II}
+- {id: state-tower, name: State Tower, osm: w25805374, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 247, wall: concrete, roof: flat, domes: [{at: [0, 0], diameter: 22, top: 262, surface: gold}]}, phases: [[2001, now, whole]],
+   built: "1990 to 2001", text: "A tower of 68 floors with a golden dome on top.", wiki: State_Tower}
+- {id: sathorn-unique, name: Sathorn Unique Tower, osm: w321722223, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 185, wall: concrete, roof: flat}, phases: [[1997, now, ruin]],
+   built: "1990 to 1997, never finished", text: "A tower of flats left unfinished in the financial crisis of 1997.", wiki: Sathorn_Unique_Tower}
+- {id: mahanakhon, name: King Power MahaNakhon, at: [13.72330, 100.52830], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 40, height: 314, form: stepped}, phases: [[2016, now, whole]],
+   built: "2011 to 2016", text: "A tower of 314 metres whose glass skin looks cut away in steps.", wiki: King_Power_Mahanakhon}
+- {id: magnolias, name: Magnolias Waterfront Residences, osm: w680736465, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 318, wall: glass, roof: flat}, phases: [[2018, now, whole]],
+   built: "2018", text: "The tallest building of Thailand, beside the Iconsiam mall on the west bank.", wiki: Iconsiam}
+- {id: oriental-residences, name: The Residences at Mandarin Oriental, osm: w680739268, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 272, wall: glass, roof: flat}, phases: [[2018, now, whole]],
+   built: "2018", text: "A tower of flats beside the Iconsiam mall.", wiki: Iconsiam}
+- {id: iconsiam, name: Iconsiam, osm: w680735864, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat}, phases: [[2018, now, whole]],
+   built: "2018", text: "A mall on the west bank of the river.", wiki: Iconsiam}
+- {id: siam-paragon, name: Siam Paragon, osm: w781138575, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat}, phases: [[2005, now, whole]],
+   built: "2005", text: "A mall at Siam on the site of the Siam Intercontinental Hotel.", wiki: Siam_Paragon}
+- {id: mbk, name: MBK Center, osm: w157487610, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 35, wall: concrete, roof: flat}, phases: [[1985, now, whole]],
+   built: "1985", text: "One of the first great malls of the city, at Pathum Wan.", wiki: MBK_Center}

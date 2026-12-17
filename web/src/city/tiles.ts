@@ -125,6 +125,13 @@ const STYLES: Style[] = [
   style(MATERIAL.blocks, 0, 0, some('#9d978b', '#a8a092', '#918c83', '#b0a898', '#978e80', '#a39b8b'), {
     roof: MATERIAL.thatch, roofs: some('#a88f5f', '#9a8452', '#b39b6b', '#9e8657', '#a48a5a'), flats: some('#7f7a71', '#888277', '#77736b'),
   }),
+  // canal and falu: placeholders for the styles of Amsterdam and Stockholm, which other branches bring.
+  style(MATERIAL.windows, 3.2, 3.6, some('#bb7f5a', '#b27450', '#c48c66', '#c9a076'), OLD),
+  style(MATERIAL.windows, 3.2, 3.6, some('#bb7f5a', '#b27450', '#c48c66', '#c9a076'), OLD),
+  // wat (the lesser halls of Thai temples and palaces: whitewashed walls under steep roofs of glazed orange and green tiles)
+  style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
+    tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

@@ -1,0 +1,440 @@
+# The ground of Bangkok through time, drawn by hand from the sources in sources/bangkok.yaml. Places are [lat, lon].
+# Where an entry gives `osm` instead of an `area`, the area is that of OpenStreetMap (bangkok/__init__.py).
+
+# The river and the canals (bangkok/waters.py). Today's canals that no entry names are there from the start west of the
+# river, and appear in one of the years of EAST_CANALS east of it. `names` takes every water of OpenStreetMap with that
+# name, `osm` those with these ids, `channel` is a lost course with a width at each point, and `land` is ground that was
+# dry in its years, with a `cut` through it.
+waters:
+  # Ponds and lakes of today are mostly dug for earth, for fish or for parks in the 20th century.
+  others: 1950
+  entries:
+    # Before the shortcut the Chao Phraya ran round the loop that is now Khlong Bangkok Noi, Khlong Chak Phra and
+    # Khlong Bangkok Yai. Its width then is a guess, as wide as the river is today below the city.
+    - name: Old loop of the Chao Phraya
+      width: 220
+      from: 1350
+      to: 1542
+      trees: false
+      osm: &loop [w783973553, w783973552, w784019627, w784019628, w784019634, w784019633, w784019699, w784019697, w784019698, w784019643, w784019644,
+                  w784019645, w784019649, w784019648, w784019651, w784019650, w784019684, w784019683, w784019674, w830801815,
+                  w830801806, w29798315, w111146599, w830066184, w830801747, w830066224, w830801748, w830801759]
+    # Once the shortcut carried the river, the loop silted up and narrowed.
+    - {name: Old loop silting up, width: 120, from: 1542, to: 1700, trees: false, osm: *loop}
+    # The reach of today's river in front of the Grand Palace was land until the shortcut, Khlong Lat Bangkok, was dug
+    # in 1538 or 1542. The river widened it over the next century or so.
+    - name: Ground of the shortcut
+      land: true
+      from: 1350
+      to: 1542
+      area: &reach [[13.7586, 100.4845], [13.7586, 100.4926], [13.7550, 100.4916], [13.7500, 100.4915], [13.7470, 100.4921], [13.7450, 100.4942],
+                    [13.7446, 100.4890], [13.7470, 100.4862], [13.7520, 100.4851], [13.7560, 100.4849]]
+    - name: Banks of the shortcut
+      land: true
+      from: 1542
+      to: 1620
+      area: *reach
+      cut: [[13.7600, 100.48860, 70], [13.7557, 100.48775, 70], [13.7525, 100.48758, 70], [13.7481, 100.48820, 70], [13.7469, 100.48870, 70], [13.7436, 100.49090, 70]]
+    - name: Banks of the shortcut
+      land: true
+      from: 1620
+      to: 1680
+      area: *reach
+      cut: [[13.7600, 100.48860, 150], [13.7557, 100.48775, 150], [13.7525, 100.48758, 150], [13.7481, 100.48820, 150], [13.7469, 100.48870, 150], [13.7436, 100.49090, 150]]
+    # Taksin's moats of 1771 on the west bank, and on the east bank the moat that Rama I kept as the inner one.
+    - {name: Moat of Thonburi, names: [Khlong Ban Khamin], from: 1771}
+    - {name: Khlong Khu Mueang Doem, names: [Khlong Khu Mueang Doem], from: 1771}
+    # Rama I's outer moat of 1783, with the canals between the two moats and the canal to the east for the Lao and Khmer
+    # workers' quarter.
+    - {name: Khlong Rop Krung, names: [Khlong Rop Krung], from: 1783}
+    - {name: Khlong Lot, names: [Khlong Lot Wat Ratchanatda, Khlong Lot Wat Ratchabophit], from: 1783}
+    - {name: Khlong Maha Nak, names: [Khlong Maha Nak], from: 1783}
+    # Dug for the war with Vietnam in 1837 to 1840.
+    - {name: Khlong Saen Saep, names: [Khlong Saen Saep], from: 1837}
+    # The third moat, of 1851 to 1854.
+    - {name: Khlong Phadung Krung Kasem, names: [Khlong Phadung Krung Kasem], from: 1851}
+    - {name: Khlong Phasi Charoen, names: [Khlong Phasi Charoen], from: 1867}
+    - {name: Khlong Prem Prachakon, names: [Khlong Prem Prachakon], from: 1870}
+    - {name: Khlong Sathon, names: [Khlong Sathon], from: 1890}
+    - {name: Khlong Prapa, names: [Khlong Prapa], from: 1914}
+    # Natural streams of the east bank, older than the city.
+    - {name: Old streams of the east bank, names: [Khlong Sam Sen, Khlong Phra Khanong, Khlong Bang Sue, Khlong Bang Khen, Khlong Lat Phrao, Khlong Huai Khwang], from: 1350}
+    # Dug along the new road of 1857 from Hua Lamphong to Khlong Phra Khanong, and filled for Rama IV Road. When it was
+    # filled is not known: about 1960 here.
+    - name: Khlong Thanon Trong
+      from: 1857
+      to: 1960
+      channel: [[13.7392, 100.5167, 18], [13.7333, 100.5262, 18], [13.7256, 100.5467, 18], [13.7192, 100.5622, 18], [13.7198, 100.5656, 18],
+                [13.7133, 100.5810, 18], [13.7130, 100.5899, 18], [13.7145, 100.5927, 18]]
+    # Dug from the French consulate to Khlong Thanon Trong in about 1861, filled when Silom Road was widened in 1963.
+    - name: Khlong Silom
+      from: 1861
+      to: 1963
+      channel: [[13.7247, 100.5160, 16], [13.7262, 100.5200, 16], [13.7271, 100.5305, 16], [13.7293, 100.5362, 16]]
+
+# The city inside the moat of 1851, where most of today's houses that are not temples are shophouses of 1890 to 1975.
+old: [[13.77215, 100.50030], [13.77139, 100.50179], [13.76951, 100.50399], [13.76366, 100.50921], [13.75699, 100.51602], [13.75475, 100.51713], [13.75246, 100.51731],
+      [13.74169, 100.51567], [13.73821, 100.51557], [13.73447, 100.51578], [13.73144, 100.51494], [13.73016, 100.51291], [13.73392, 100.51155], [13.73549, 100.51060],
+      [13.73747, 100.50759], [13.73858, 100.50469], [13.73941, 100.50044], [13.74037, 100.49656], [13.74227, 100.49334], [13.74428, 100.49162], [13.74712, 100.48960],
+      [13.75195, 100.48859], [13.75583, 100.48859], [13.75891, 100.48990], [13.76109, 100.49135], [13.76493, 100.49564], [13.76846, 100.49837], [13.77125, 100.50009]]
+
+# When the city reached a place: some time in the 30 years before the year of the first outline that holds it, for
+# houses that satellites saw by 1975. Elsewhere, and for houses built later, satellites tell (city/built.py). The
+# outlines of 1936 and 1958 are drawn from the published maps of the built city in those years, on each bank.
+later:
+  - year: 1936
+    areas:
+      - [[13.8080, 100.5300], [13.7900, 100.5330], [13.7780, 100.5400], [13.7650, 100.5420], [13.7520, 100.5460], [13.7330, 100.5480], [13.7220, 100.5450],
+         [13.7120, 100.5360], [13.6980, 100.5250], [13.6880, 100.5150], [13.6880, 100.4970], [13.6902, 100.4933], [13.6910, 100.4921], [13.6919, 100.4913],
+         [13.6950, 100.4900], [13.6977, 100.4901], [13.6997, 100.4912], [13.7014, 100.4926], [13.7027, 100.4943], [13.7042, 100.4967], [13.7082, 100.5039],
+         [13.7101, 100.5061], [13.7125, 100.5084], [13.7150, 100.5101], [13.7183, 100.5118], [13.7224, 100.5126], [13.7263, 100.5127], [13.7306, 100.5120],
+         [13.7331, 100.5110], [13.7354, 100.5092], [13.7362, 100.5081], [13.7370, 100.5061], [13.7402, 100.4948], [13.7408, 100.4937], [13.7420, 100.4923],
+         [13.7448, 100.4900], [13.7610, 100.4900], [13.7629, 100.4923], [13.7663, 100.4953], [13.7690, 100.4972], [13.7734, 100.4995], [13.7790, 100.5015],
+         [13.7823, 100.5030], [13.7858, 100.5053], [13.7930, 100.5120], [13.7959, 100.5143], [13.7975, 100.5152], [13.8011, 100.5168], [13.8029, 100.5173],
+         [13.8047, 100.5175], [13.8072, 100.5176], [13.8093, 100.5173]]
+      - [[13.8000, 100.5163], [13.7959, 100.5143], [13.7930, 100.5120], [13.7858, 100.5053], [13.7823, 100.5030], [13.7790, 100.5015], [13.7734, 100.4995],
+         [13.7690, 100.4972], [13.7663, 100.4953], [13.7629, 100.4923], [13.7609, 100.4900], [13.7587, 100.4885], [13.7571, 100.4880], [13.7525, 100.4876],
+         [13.7496, 100.4879], [13.7469, 100.4887], [13.7436, 100.4909], [13.7412, 100.4933], [13.7402, 100.4948], [13.7370, 100.5061], [13.7362, 100.5081],
+         [13.7354, 100.5092], [13.7331, 100.5110], [13.7306, 100.5120], [13.7284, 100.5125], [13.7258, 100.5128], [13.7224, 100.5126], [13.7183, 100.5118],
+         [13.7150, 100.5101], [13.7150, 100.4950], [13.7250, 100.4850], [13.7450, 100.4800], [13.7600, 100.4800], [13.7800, 100.4850], [13.8000, 100.4700]]
+  - year: 1958
+    areas:
+      - [[13.8250, 100.5350], [13.8100, 100.5480], [13.7850, 100.5550], [13.7700, 100.5650], [13.7500, 100.5700], [13.7350, 100.5800], [13.7200, 100.5870],
+         [13.7050, 100.5750], [13.7030, 100.5710], [13.7060, 100.5624], [13.7064, 100.5599], [13.7061, 100.5565], [13.7051, 100.5541], [13.7046, 100.5535],
+         [13.7032, 100.5524], [13.7006, 100.5515], [13.6981, 100.5514], [13.6922, 100.5522], [13.6800, 100.5400], [13.6740, 100.5279], [13.6801, 100.5206],
+         [13.6830, 100.5166], [13.6843, 100.5144], [13.6853, 100.5104], [13.6863, 100.5020], [13.6874, 100.4983], [13.6890, 100.4952], [13.6910, 100.4921],
+         [13.6919, 100.4913], [13.6933, 100.4906], [13.6950, 100.4900], [13.6971, 100.4900], [13.6988, 100.4906], [13.7009, 100.4922], [13.7027, 100.4943],
+         [13.7082, 100.5039], [13.7101, 100.5061], [13.7123, 100.5082], [13.7150, 100.5101], [13.7175, 100.5114], [13.7193, 100.5121], [13.7224, 100.5126],
+         [13.7258, 100.5128], [13.7284, 100.5125], [13.7306, 100.5120], [13.7331, 100.5110], [13.7354, 100.5092], [13.7362, 100.5081], [13.7370, 100.5061],
+         [13.7402, 100.4948], [13.7408, 100.4937], [13.7420, 100.4923], [13.7448, 100.4900], [13.7610, 100.4900], [13.7629, 100.4923], [13.7663, 100.4953],
+         [13.7690, 100.4972], [13.7734, 100.4995], [13.7790, 100.5015], [13.7823, 100.5030], [13.7858, 100.5053], [13.7930, 100.5120], [13.7959, 100.5143],
+         [13.7975, 100.5152], [13.8011, 100.5168], [13.8047, 100.5175], [13.8072, 100.5176], [13.8091, 100.5174], [13.8114, 100.5166], [13.8121, 100.5162],
+         [13.8137, 100.5144], [13.8143, 100.5135], [13.8167, 100.5056], [13.8179, 100.5036], [13.8195, 100.5021], [13.8213, 100.5012], [13.8250, 100.4998]]
+      - [[13.8150, 100.5116], [13.8137, 100.5144], [13.8121, 100.5162], [13.8114, 100.5166], [13.8091, 100.5174], [13.8072, 100.5176], [13.8047, 100.5175],
+         [13.8011, 100.5168], [13.7975, 100.5152], [13.7959, 100.5143], [13.7930, 100.5120], [13.7863, 100.5057], [13.7823, 100.5030], [13.7790, 100.5015],
+         [13.7734, 100.4995], [13.7690, 100.4972], [13.7655, 100.4946], [13.7629, 100.4923], [13.7609, 100.4900], [13.7599, 100.4892], [13.7571, 100.4880],
+         [13.7525, 100.4876], [13.7496, 100.4879], [13.7469, 100.4887], [13.7436, 100.4909], [13.7408, 100.4937], [13.7398, 100.4958], [13.7369, 100.5066],
+         [13.7354, 100.5092], [13.7344, 100.5101], [13.7331, 100.5110], [13.7306, 100.5120], [13.7284, 100.5125], [13.7258, 100.5128], [13.7224, 100.5126],
+         [13.7193, 100.5121], [13.7175, 100.5114], [13.7150, 100.5101], [13.7125, 100.5084], [13.7101, 100.5061], [13.7082, 100.5039], [13.7027, 100.4943],
+         [13.7009, 100.4922], [13.6988, 100.4906], [13.6977, 100.4901], [13.6966, 100.4899], [13.6950, 100.4900], [13.6950, 100.4800], [13.7150, 100.4650],
+         [13.7400, 100.4550], [13.7700, 100.4550], [13.7950, 100.4600], [13.8150, 100.4600]]
+
+# Temples and palaces whose halls of today take their year (bangkok/modern.py). Other Buddhist temples of OpenStreetMap
+# take a year by rule. A temple inside a palace comes before it.
+temples:
+  - {name: Wat Phra Kaew, osm: w230010054, year: 1783}
+  - {name: Grand Palace, osm: w23482754, year: 1782, style: palace}
+  - {name: Thonburi Palace, osm: w1348245391, year: 1768, style: palace}
+  - {name: Wat Pho, osm: r11169995, year: 1788}
+  - {name: Wat Arun, osm: w23481741, year: 1768}
+  - {name: Wat Molilokkayaram, osm: w1000481571, year: 1700}
+  - {name: Wat Hong Rattanaram, osm: w376311483, year: 1700}
+  - {name: Wat Rakhang, osm: w333227704, year: 1785}
+  - {name: Wat Kalayanamit, osm: w342355805, year: 1825}
+  - {name: Wat Prayurawongsawat, osm: w304092138, year: 1828}
+  - {name: Wat Mahathat, osm: w178329987, year: 1783}
+  - {name: Wat Chana Songkhram, osm: w178329976, year: 1787}
+  - {name: Wat Bowonniwet, osm: w233810865, year: 1826}
+  - {name: Wat Suthat, osm: w32011053, year: 1807}
+  - {name: Wat Saket, osm: w88359230, year: 1783}
+  - {name: Wat Ratchanatdaram, osm: w103022363, year: 1846}
+  - {name: Wat Ratchabophit, osm: w138947464, year: 1869}
+  - {name: Wat Ratchapradit, osm: w342337807, year: 1864}
+  - {name: Wat Benchamabophit, osm: w31987718, year: 1899}
+  - {name: Wat Traimit, osm: w241879483, year: 1832}
+  - {name: Wat Pathum Wanaram, osm: w31983987, year: 1857}
+  - {name: Wat Mangkon Kamalawat, osm: w301157259, year: 1871}
+  - {name: Wat Chakkrawat, osm: w241879486, year: 1760}
+  - {name: Wat Pathum Khongkha, osm: r17551859, year: 1700}
+
+# Quarters laid out by rule between today's lanes (bangkok/fabric.py). `styles` say from which year houses are of which
+# kind: palace, nobles, chinese, shophouse (from 1860), wooden (from 1880), and otherwise houses on posts. `levels` are
+# the share of the lots built on in each year. Where two quarters overlap, the first holds the ground.
+towns:
+  - name: Grand Palace
+    styles: [[1782, palace]]
+    lot: 600
+    levels: [[1782, 0], [1784, 0.3], [1800, 0.45], [1870, 0.55], [1925, 0.45], [1950, 0.25], [1980, 0.15]]
+    area: [[13.75221, 100.48950], [13.74778, 100.49027], [13.74674, 100.49086], [13.74771, 100.49407], [13.75235, 100.49346]]
+  # The Front Palace of the viceroys, which King Chulalongkorn took down after the office ended in 1885, all but its
+  # throne halls, which became the museum.
+  - name: Front Palace
+    styles: [[1782, palace]]
+    lot: 600
+    levels: [[1782, 0], [1785, 0.35], [1800, 0.5], [1885, 0.45], [1887, 0.1], [1890, 0]]
+    area: [[13.75963, 100.49030], [13.75924, 100.49092], [13.75803, 100.49269], [13.75705, 100.49242], [13.75560, 100.49203], [13.75661, 100.48893]]
+  # Taksin's palace beside the old fort, and the palace of princes after 1782. The navy has held it since 1900.
+  - name: Thonburi Palace
+    styles: [[1768, palace], [1783, nobles]]
+    lot: 450
+    levels: [[1767, 0], [1768, 0.45], [1782, 0.55], [1783, 0.3], [1900, 0.25], [1950, 0.1]]
+    area: [[13.74274, 100.48889], [13.74164, 100.48939], [13.74214, 100.49057], [13.74329, 100.48996]]
+  # The ground inside Taksin's moat on the east bank. Chinese traders lived where the Grand Palace stands until Rama I
+  # moved them to Sampheng, and then the princes, nobles and offices of the court took it.
+  - name: Inner city
+    styles: [[1700, chinese], [1782, nobles], [1890, wooden]]
+    levels: [[1700, 0], [1730, 0.06], [1767, 0.1], [1771, 0.35], [1782, 0.1], [1786, 0.4], [1850, 0.55], [1890, 0.5], [1930, 0.35], [1960, 0.15], [1980, 0]]
+    area: [[13.75695, 100.49510], [13.75247, 100.49610], [13.74988, 100.49636], [13.74564, 100.49628], [13.74438, 100.49641], [13.74174, 100.49420], [13.74227, 100.49334],
+           [13.74339, 100.49216], [13.74633, 100.48996], [13.74879, 100.48909], [13.75195, 100.48859], [13.75583, 100.48859], [13.75891, 100.48990], [13.76114, 100.49141]]
+  # Between the two moats: the commoners, craftsmen and the Lao, Mon and Khmer brought as war captives, in wooden houses.
+  - name: Rattanakosin
+    styles: [[1783, stilt], [1880, wooden]]
+    levels: [[1782, 0], [1784, 0.1], [1800, 0.4], [1850, 0.6], [1900, 0.65], [1950, 0.6], [1975, 0.25], [1995, 0]]
+    area: [[13.76481, 100.49553], [13.75902, 100.50415], [13.75553, 100.50602], [13.74539, 100.50353], [13.74140, 100.50089], [13.73944, 100.50032], [13.74017, 100.49758],
+           [13.74085, 100.49530], [13.74227, 100.49334], [13.74428, 100.49162], [13.74712, 100.48960], [13.75195, 100.48859], [13.75583, 100.48859], [13.75891, 100.48990],
+           [13.76109, 100.49135], [13.76389, 100.49437]]
+  # The Chinese town that Rama I moved here in 1782: rows of brick shops under tiles along lanes down to the river.
+  - name: Sampheng
+    styles: [[1782, chinese], [1900, shophouse]]
+    lot: 180
+    levels: [[1781, 0], [1783, 0.35], [1820, 0.6], [1900, 0.75], [1950, 0.7], [1980, 0.3], [2000, 0]]
+    area: [[13.74050, 100.50040], [13.74520, 100.50400], [13.74320, 100.51100], [13.73850, 100.51550], [13.73350, 100.51600], [13.73050, 100.51350], [13.73500, 100.50850],
+           [13.73850, 100.50300]]
+  # Merchants, consulates and missions along the river south of the city after the treaty of 1855.
+  - name: Bang Rak
+    styles: [[1820, stilt], [1862, shophouse]]
+    levels: [[1820, 0], [1830, 0.05], [1855, 0.2], [1880, 0.45], [1950, 0.55], [1980, 0.25], [2000, 0]]
+    area: [[13.73050, 100.51300], [13.72900, 100.51800], [13.72000, 100.52100], [13.71200, 100.51800], [13.71400, 100.51300], [13.72300, 100.51300]]
+  # Between the moats of 1783 and 1851: Bang Lamphu, Ban Bat, Ban Mo and the quarters along the third moat.
+  - name: Outside the walls
+    styles: [[1783, stilt], [1890, wooden]]
+    levels: [[1782, 0], [1790, 0.05], [1820, 0.15], [1851, 0.3], [1890, 0.45], [1950, 0.55], [1975, 0.2], [1995, 0]]
+    area: [[13.77215, 100.50030], [13.77139, 100.50179], [13.76951, 100.50399], [13.76366, 100.50921], [13.75699, 100.51602], [13.75475, 100.51713], [13.75246, 100.51731],
+           [13.74169, 100.51567], [13.73821, 100.51557], [13.73447, 100.51578], [13.73144, 100.51494], [13.73016, 100.51291], [13.73392, 100.51155], [13.73549, 100.51060],
+           [13.73747, 100.50759], [13.73858, 100.50469], [13.73941, 100.50044], [13.74037, 100.49656], [13.74227, 100.49334], [13.74428, 100.49162], [13.74712, 100.48960],
+           [13.75195, 100.48859], [13.75583, 100.48859], [13.75891, 100.48990], [13.76109, 100.49135], [13.76493, 100.49564], [13.76846, 100.49837], [13.77125, 100.50009]]
+  # The customs post of Bang Kok on the bank of the loop, and the walled town beside its fort, on western maps of
+  # the 1680s a small rectangle.
+  - name: Bang Kok
+    styles: [[1400, stilt], [1782, nobles]]
+    lot: 240
+    levels: [[1400, 0], [1430, 0.15], [1542, 0.25], [1560, 0.35], [1688, 0.45], [1767, 0.25], [1768, 0.5], [1782, 0.55], [1783, 0.35], [1950, 0.4], [1980, 0.2], [2000, 0]]
+    area: [[13.74620, 100.48780], [13.74180, 100.49000], [13.74120, 100.48620], [13.74580, 100.48480]]
+  # Taksin's town between his moat and the river.
+  - name: Thonburi
+    styles: [[1700, stilt]]
+    levels: [[1700, 0], [1720, 0.08], [1767, 0.12], [1768, 0.4], [1782, 0.55], [1783, 0.4], [1900, 0.5], [1950, 0.5], [1980, 0.25], [2000, 0]]
+    area: [[13.7604, 100.4826], [13.7598, 100.4878], [13.7587, 100.4874], [13.7557, 100.4867], [13.7525, 100.4865], [13.7481, 100.4871], [13.7469, 100.4876],
+           [13.7436, 100.4898], [13.7418, 100.4910], [13.7400, 100.4893], [13.7412, 100.4883], [13.7442, 100.4869], [13.7449, 100.4860], [13.7468, 100.4843],
+           [13.7499, 100.4832], [13.7560, 100.4830]]
+
+# Houses on posts along the water, outside the towns (bangkok/fabric.py). `water` is the year whose water they line.
+# How many there were is a guess after travellers' accounts of the 1820s to 1880s.
+banks:
+  - name: River above the city
+    water: 1700
+    tiled: 0.15
+    levels: [[1350, 0.08], [1600, 0.15], [1782, 0.3], [1850, 0.55], [1950, 0.55], [1980, 0.25], [2000, 0]]
+    area: [[13.8150, 100.4850], [13.8150, 100.5300], [13.7720, 100.5120], [13.7640, 100.4990], [13.7620, 100.4850], [13.7900, 100.4800]]
+  - name: River below the city
+    water: 1700
+    tiled: 0.15
+    levels: [[1350, 0.08], [1600, 0.15], [1782, 0.3], [1850, 0.5], [1950, 0.5], [1980, 0.25], [2000, 0]]
+    area: [[13.7420, 100.4750], [13.7400, 100.5050], [13.7300, 100.5220], [13.7000, 100.5250], [13.6800, 100.5150], [13.6800, 100.4800], [13.7000, 100.4700], [13.7200, 100.4700]]
+  # Along the old loop while it was the river: the houses stood back from its wider banks.
+  - name: Banks of the old loop
+    water: 1500
+    tiled: 0.05
+    levels: [[1350, 0.12], [1542, 0.22], [1690, 0.15], [1700, 0]]
+    area: [[13.7900, 100.4400], [13.7900, 100.4950], [13.7400, 100.4950], [13.7150, 100.4950], [13.7150, 100.4400]]
+  # Along the canals of Thonburi, the old loop and the orchards behind it.
+  - name: Canals of Thonburi
+    water: 1800
+    tiled: 0.15
+    levels: [[1690, 0], [1700, 0.3], [1782, 0.45], [1900, 0.55], [1960, 0.5], [1985, 0.25], [2005, 0]]
+    area: [[13.7900, 100.4400], [13.7900, 100.4950], [13.7400, 100.4950], [13.7150, 100.4950], [13.7150, 100.4400]]
+  # Along the canals east of the city once they were dug, among them the Cham of Ban Khrua on Khlong Saen Saep.
+  - name: Canals east of the city
+    water: now
+    tiled: 0.2
+    levels: [[1837, 0], [1845, 0.25], [1900, 0.45], [1950, 0.45], [1975, 0.15], [1990, 0]]
+    area: [[13.7700, 100.5050], [13.7700, 100.5600], [13.7350, 100.5600], [13.7350, 100.5150], [13.7550, 100.5050]]
+
+# Houses on rafts of bamboo moored along the banks. Crawfurd in 1822 and later visitors saw rows of them, several deep,
+# along the city. The government had them moved ashore from the 1860s and they were gone by the 1950s.
+rafts:
+  - name: Rafts on the river
+    water: 1800
+    levels: [[1781, 0], [1786, 0.4], [1820, 0.8], [1870, 0.65], [1900, 0.35], [1930, 0.15], [1950, 0.04], [1960, 0]]
+    area: [[13.7750, 100.4900], [13.7750, 100.5150], [13.7450, 100.5050], [13.7250, 100.5250], [13.7150, 100.5200], [13.7150, 100.5000], [13.7400, 100.4850], [13.7620, 100.4800]]
+
+# Villages at places that keep their names, strung along the nearest canal (bangkok/fabric.py). Sizes are guesses.
+villages:
+  - {name: Bang Yi Khan, at: [13.7790, 100.4900], radius: 200, levels: &village [[1350, 0.1], [1550, 0.2], [1767, 0.3], [1850, 0.45], [1950, 0.5], [1975, 0.2], [1990, 0]]}
+  - {name: Bang Phlat, at: [13.7935, 100.4960], radius: 220, levels: *village}
+  - {name: Bang O, at: [13.8030, 100.5030], radius: 180, levels: *village}
+  - {name: Bang Khun Non, at: [13.7630, 100.4660], radius: 200, levels: &west [[1350, 0.1], [1550, 0.2], [1767, 0.3], [1850, 0.45], [1960, 0.5], [1985, 0.2], [2005, 0]]}
+  - {name: Taling Chan, at: [13.7770, 100.4560], radius: 220, levels: *west}
+  - {name: Bang Ramat, at: [13.7700, 100.4170], radius: 200, levels: *west}
+  - {name: Bang Chueak Nang, at: [13.7465, 100.4170], radius: 180, levels: *west}
+  - {name: Bang Waek, at: [13.7310, 100.4140], radius: 180, levels: *west}
+  - {name: Bang Phrom, at: [13.7615, 100.4090], radius: 180, levels: *west}
+  - {name: Bang Phai, at: [13.7790, 100.4030], radius: 160, levels: *west}
+  - {name: Bang Chak, at: [13.7140, 100.4433], radius: 200, levels: *west}
+  - {name: Bang Sakae, at: [13.7525, 100.4632], radius: 160, levels: *west}
+  - {name: Bang Yi Ruea, at: [13.7250, 100.4760], radius: 220, levels: *west}
+  - {name: Bang Sai Kai, at: [13.7190, 100.4927], radius: 200, levels: *village}
+  - {name: Samre, at: [13.7130, 100.4888], radius: 180, levels: *village}
+  - {name: Dao Khanong, at: [13.6950, 100.4900], radius: 200, levels: *village}
+  - {name: Bang Pakaeo, at: [13.6800, 100.4868], radius: 180, levels: *west}
+  - {name: Bang Mot, at: [13.6630, 100.4680], radius: 200, levels: *west}
+  - {name: Bang Khun Thian, at: [13.6850, 100.4685], radius: 200, levels: *west}
+  - {name: Bang Kho Laem, at: [13.6950, 100.5100], radius: 220, levels: *village}
+  - {name: Yan Nawa, at: [13.7000, 100.5250], radius: 200, levels: *village}
+  - {name: Bang Rak, at: [13.7280, 100.5230], radius: 160, levels: [[1700, 0.1], [1820, 0.25], [1855, 0.3], [1880, 0]]}
+  - {name: Khlong Toei, at: [13.7150, 100.5600], radius: 200, levels: [[1700, 0.08], [1850, 0.25], [1938, 0.3], [1950, 0]]}
+  - {name: Phra Khanong, at: [13.7130, 100.5950], radius: 220, levels: *village}
+  - {name: Bang Krachao, at: [13.6880, 100.5600], radius: 220, levels: [[1600, 0.1], [1767, 0.2], [1850, 0.35], [2000, 0.35], [2010, 0.25]]}
+  - {name: Bang Pho, at: [13.8050, 100.5230], radius: 200, levels: *village}
+  - {name: Bang Sue, at: [13.8200, 100.5330], radius: 220, levels: *village}
+  - {name: Bang Khen, at: [13.8420, 100.5400], radius: 220, levels: *village}
+  - {name: Samsen, at: [13.7840, 100.5130], radius: 220, levels: *village}
+  - {name: Bang Khun Phrom, at: [13.7660, 100.4990], radius: 160, levels: [[1700, 0.1], [1782, 0.25], [1850, 0.4], [1890, 0]]}
+  - {name: Ban Khrua, at: [13.7520, 100.5280], radius: 180, levels: [[1785, 0], [1790, 0.3], [1850, 0.45], [1950, 0.5], [1975, 0.3], [1990, 0]]}
+  - {name: Huai Khwang, at: [13.7790, 100.5725], radius: 180, levels: [[1700, 0.08], [1850, 0.2], [1950, 0.25], [1970, 0]]}
+  - {name: Bang Kapi, at: [13.7530, 100.6050], radius: 200, levels: [[1700, 0.1], [1840, 0.25], [1950, 0.3], [1975, 0]]}
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  # Thung Phra Men, the field for royal cremations and ploughing, in front of the Grand Palace.
+  - {name: Sanam Luang, from: 1782, to: now, osm: w23630232}
+  - {name: Royal Plaza, from: 1908, to: now, area: [[13.76800, 100.51150], [13.77000, 100.51290], [13.77130, 100.51130], [13.76930, 100.50980]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Saranrom garden, spread: 150, from: 1874, to: now, osm: w23486019}
+  - {name: Dusit gardens, spread: 220, from: 1899, to: now, area: [[13.7790, 100.5080], [13.7790, 100.5170], [13.7720, 100.5170], [13.7710, 100.5085]]}
+  - {name: Garden of the Front Palace, spread: 200, from: 1785, to: 1887, area: [[13.75963, 100.49030], [13.75924, 100.49092], [13.75820, 100.49040], [13.75880, 100.48980]]}
+
+# Today's parks that were made on ground without trees, with the year they were planted (bangkok/trees.py).
+parks:
+  - {name: Lumphini Park, from: 1925, osm: w23483299}
+  - {name: Chitralada, from: 1913, osm: w23630366}
+  - {name: Chatuchak Park, from: 1980, osm: w23486417}
+  - {name: Queen Sirikit Park, from: 1992, osm: w23487332}
+  - {name: Wachirabenchathat Park, from: 1991, osm: w23487550}
+  - {name: Benchasiri Park, from: 1992, osm: w23487144}
+  - {name: Benjakitti Park, from: 2004, osm: w1306732424}
+  - {name: Benjakitti Forest Park, from: 2022, osm: w864170465}
+  - {name: Romaninat Park, from: 1999, osm: r10904051}
+  - {name: Suan Luang Rama VIII, from: 2002, osm: w203011799}
+  - {name: Sri Nakhon Khuean Khan Park, from: 1991, osm: w40348145}
+
+# Orchards on raised beds between ditches, between `from` and a year between the two of `to` (bangkok/trees.py).
+orchards:
+  # The gardens of Thonburi, famous for durian, mango and betel, until houses and roads took them from the 1960s.
+  - {name: Orchards of Thonburi, from: 1350, to: [1965, 2010], spread: 300,
+     area: [[13.7920, 100.4400], [13.7920, 100.4850], [13.7650, 100.4840], [13.7610, 100.4825], [13.7400, 100.4880], [13.7300, 100.4880], [13.7150, 100.4920], [13.7050, 100.4850], [13.7050, 100.4400]]}
+  # Bang Krachao, in the loop of the river, still largely green.
+  - {name: Orchards of Bang Krachao, from: 1600, to: [9998, 9999], spread: 400, osm: r19388969}
+  - {name: Orchards of Bang Kho Laem, from: 1700, to: [1900, 1965], spread: 320,
+     area: [[13.7300, 100.5150], [13.7250, 100.5350], [13.7050, 100.5450], [13.6900, 100.5300], [13.6900, 100.5050], [13.7100, 100.5100]]}
+  - {name: Orchards of Samsen, from: 1700, to: [1900, 1960], spread: 320,
+     area: [[13.8100, 100.5100], [13.8100, 100.5300], [13.7750, 100.5200], [13.7720, 100.5050]]}
+
+walls:
+  - {name: Walls of the Grand Palace, from: 1783, to: now, width: 3, height: 5, surface: plaster, osm: [w23482754]}
+  # The walls of Bang Kok on western maps of the 1680s, a rectangle with the fort at its southeast corner. Their place
+  # and size are a guess.
+  - {name: Walls of Bang Kok, from: 1560, to: 1771, width: 4, height: 5, surface: brick,
+     points: [[13.74620, 100.48780], [13.74180, 100.49000], [13.74120, 100.48620], [13.74580, 100.48480], [13.74620, 100.48780]]}
+  # Taksin's walls of 1771 along his moats on both banks, pulled down for Rama I's.
+  - {name: Walls of Thonburi, from: 1771, to: 1783, width: 3.5, height: 4.5, surface: brick,
+     points: [[13.7603, 100.4825], [13.7560, 100.4833], [13.7499, 100.4835], [13.7469, 100.4846], [13.7453, 100.4857], [13.7443, 100.4871], [13.7413, 100.4886], [13.7402, 100.4896]]}
+  - {name: Walls of Thonburi, from: 1771, to: 1783, width: 3.5, height: 4.5, surface: brick,
+     points: [[13.75354, 100.48871], [13.75594, 100.48883], [13.75911, 100.49019], [13.76082, 100.49150], [13.75686, 100.49492], [13.75244, 100.49590], [13.74987, 100.49615],
+              [13.74564, 100.49607], [13.74442, 100.49620], [13.74282, 100.49476], [13.74198, 100.49419], [13.74248, 100.49344], [13.74405, 100.49189], [13.74521, 100.49112],
+              [13.74637, 100.49017], [13.74784, 100.48956], [13.74956, 100.48913], [13.75211, 100.48872], [13.75354, 100.48871]]}
+  # Rama I's walls of 1783, 7.2 km along the outer moat and the river with 14 forts and 63 gates, 1.8 m thick and 6 m
+  # high. They were pulled down for roads and houses from the 1850s and were mostly gone by the 1920s.
+  - {name: Walls of Rattanakosin, from: 1783, to: 1910, width: 3.5, height: 6, surface: plaster,
+     points: [[13.75354, 100.48871], [13.75594, 100.48883], [13.75911, 100.49019], [13.76085, 100.49153], [13.76319, 100.49410], [13.76455, 100.49555], [13.76326, 100.49728],
+              [13.75888, 100.50400], [13.75551, 100.50581], [13.74545, 100.50333], [13.74150, 100.50072], [13.73981, 100.50010], [13.74048, 100.49725], [13.74103, 100.49539],
+              [13.74184, 100.49451], [13.74248, 100.49344], [13.74405, 100.49189], [13.74521, 100.49112], [13.74598, 100.49041], [13.74784, 100.48956], [13.74956, 100.48913],
+              [13.75211, 100.48872], [13.75354, 100.48871]]}
+  # What stands of them: 180 metres south of Mahakan Fort, and 40 metres in front of Wat Bowonniwet.
+  - {name: Walls of Rattanakosin, from: 1783, to: now, width: 3.5, height: 6, surface: plaster, points: [[13.75551, 100.50581], [13.75390, 100.50541]]}
+  - {name: Walls of Rattanakosin, from: 1783, to: now, width: 3.5, height: 6, surface: plaster, points: [[13.76015, 100.50150], [13.75995, 100.50182]]}
+  - {name: Walls of the Front Palace, from: 1782, to: 1887, width: 3, height: 4.5, surface: plaster,
+     points: [[13.75963, 100.49030], [13.75924, 100.49092], [13.75803, 100.49269], [13.75705, 100.49242], [13.75560, 100.49203], [13.75661, 100.48893], [13.75963, 100.49030]]}
+
+bridges:
+  # The railway bridge to the south, bombed in 1945 and rebuilt.
+  - {name: Rama VI Bridge, from: 1927, to: 1945, at: [13.81400, 100.51600], bearing: 95, length: 440, width: 10, span: 110, surface: concrete}
+  - {name: Rama VI Bridge, from: 1953, to: now, at: [13.81400, 100.51600], bearing: 95, length: 440, width: 10, span: 110, surface: concrete}
+# Today's bridges over the river, by the name OpenStreetMap gives the way across them, with the year they opened.
+bridge_years:
+  สะพานพระพุทธยอดฟ้า: 1932
+  ถนนมไหสวรรย์: 1959
+  ถนนราชวิถี: 1958
+  ถนนสมเด็จพระปิ่นเกล้า: 1973
+  ถนนกรุงธนบุรี: 1982
+  ถนนประชาธิปก: 1984
+  ถนนรัตนาธิเบศร์: 1985
+  ทางพิเศษเฉลิมมหานคร: 1987
+  ถนนวงศ์สว่าง: 1992
+  ถนนพระรามที่ 3: 2000
+  สะพานพระราม 8: 2002
+  ถนนนครอินทร์: 2002
+  ถนนวงแหวนอุตสาหกรรม: 2006
+aqueducts: []
+
+# The main streets before today's, which follow most of them.
+streets:
+  - {name: Sanam Chai, from: 1783, to: now, width: 10, surface: earth, points: [[13.74750, 100.49430], [13.75250, 100.49360]]}
+  - {name: Na Phra Lan, from: 1783, to: now, width: 10, surface: earth, points: [[13.75250, 100.49360], [13.75240, 100.48940]]}
+  - {name: Khlong Thanon Trong road, from: 1857, to: now, width: 10, surface: earth,
+     points: [[13.73880, 100.51650], [13.73310, 100.52620], [13.72530, 100.54660], [13.71890, 100.56220], [13.71955, 100.56558], [13.71303, 100.58097], [13.71270, 100.58994], [13.71422, 100.59254]]}
+  - {name: Silom Road, from: 1861, to: now, width: 8, surface: earth, points: [[13.72580, 100.51680], [13.72710, 100.53054], [13.72946, 100.53657]]}
+  - {name: Bamrung Mueang Road, from: 1863, to: now, width: 10, points: [[13.75174, 100.50055], [13.75217, 100.50496], [13.75192, 100.50873], [13.74913, 100.51669]]}
+  - {name: Fueang Nakhon Road, from: 1863, to: now, width: 8, points: [[13.74723, 100.49764], [13.75148, 100.49819]]}
+  - {name: Charoen Krung Road, from: 1864, to: now, width: 12,
+     points: [[13.74750, 100.49640], [13.74660, 100.50100], [13.74480, 100.50500], [13.74250, 100.50850], [13.73900, 100.51130], [13.73500, 100.51400], [13.72910, 100.51577],
+              [13.72217, 100.51663], [13.71029, 100.51150], [13.69793, 100.49786]]}
+  - {name: Sathon Road, from: 1890, to: now, width: 10, surface: earth, points: [[13.71839, 100.51880], [13.72589, 100.54425]]}
+  - {name: Samsen Road, from: 1898, to: now, width: 10, points: [[13.76255, 100.49852], [13.76691, 100.50110], [13.77116, 100.50500], [13.78535, 100.51179], [13.79142, 100.51610], [13.79728, 100.52134]]}
+  - {name: Ratchadamnoen Avenue, from: 1899, to: now, width: 30,
+     points: [[13.75247, 100.49355], [13.75637, 100.49449], [13.75793, 100.49619], [13.75694, 100.50157], [13.75638, 100.50578], [13.76837, 100.51138]]}
+  - {name: Yaowarat Road, from: 1900, to: now, width: 12, points: [[13.74505, 100.50265], [13.74352, 100.50582], [13.74126, 100.50819], [13.73922, 100.51176], [13.73782, 100.51288]]}
+  - {name: Sukhumvit Road, from: 1936, to: now, width: 16,
+     points: [[13.74280, 100.55130], [13.73800, 100.56000], [13.73050, 100.57000], [13.72300, 100.58000], [13.71550, 100.59200], [13.70500, 100.60200], [13.69500, 100.60600]]}
+
+# Names on the map.
+quarters:
+  - {name: Bang Kok, at: [13.7440, 100.4870], kind: quarter, from: 1350, to: 1767}
+  - {name: Thonburi, at: [13.7470, 100.4850], kind: quarter, from: 1767, to: now}
+  - {name: Rattanakosin, at: [13.7540, 100.4980], kind: quarter, from: 1782, to: now}
+  - {name: Sampheng, at: [13.7400, 100.5060], kind: quarter, from: 1782, to: now}
+  - {name: Yaowarat, at: [13.7405, 100.5100], kind: quarter, from: 1900, to: now}
+  - {name: Pahurat, at: [13.7450, 100.5000], kind: quarter, from: 1898, to: now}
+  - {name: Bang Lamphu, at: [13.7610, 100.4990], kind: quarter, from: 1783, to: now}
+  - {name: Dusit, at: [13.7760, 100.5130], kind: quarter, from: 1899, to: now}
+  - {name: Bang Rak, at: [13.7270, 100.5220], kind: quarter, from: 1700, to: now}
+  - {name: Talat Noi, at: [13.7320, 100.5145], kind: quarter, from: 1800, to: now}
+  - {name: Silom, at: [13.7260, 100.5320], kind: quarter, from: 1960, to: now}
+  - {name: Sathon, at: [13.7200, 100.5300], kind: quarter, from: 1890, to: now}
+  - {name: Pathum Wan, at: [13.7440, 100.5300], kind: quarter, from: 1857, to: now}
+  - {name: Siam, at: [13.7450, 100.5340], kind: quarter, from: 1970, to: now}
+  - {name: Ratchaprasong, at: [13.7470, 100.5400], kind: quarter, from: 1960, to: now}
+  - {name: Pratunam, at: [13.7520, 100.5410], kind: quarter, from: 1900, to: now}
+  - {name: Sukhumvit, at: [13.7380, 100.5600], kind: quarter, from: 1950, to: now}
+  - {name: Khlong Toei, at: [13.7120, 100.5600], kind: quarter, from: 1700, to: now}
+  - {name: Thewet, at: [13.7700, 100.5020], kind: quarter, from: 1850, to: now}
+  - {name: Samsen, at: [13.7840, 100.5140], kind: quarter, from: 1700, to: now}
+  - {name: Bang Kho Laem, at: [13.6950, 100.5100], kind: quarter, from: 1700, to: now}
+  - {name: Yan Nawa, at: [13.7000, 100.5250], kind: quarter, from: 1700, to: now}
+  - {name: Bang Krachao, at: [13.6850, 100.5620], kind: quarter, from: 1600, to: now}
+  - {name: Bangkok Noi, at: [13.7700, 100.4750], kind: quarter, from: 1542, to: now}
+  - {name: Bangkok Yai, at: [13.7300, 100.4750], kind: quarter, from: 1542, to: now}
+  - {name: Taling Chan, at: [13.7770, 100.4560], kind: quarter, from: 1350, to: now}
+  - {name: Bang Phlat, at: [13.7935, 100.4960], kind: quarter, from: 1350, to: now}
+  - {name: Chatuchak, at: [13.8080, 100.5530], kind: quarter, from: 1980, to: now}
+  - {name: Huai Khwang, at: [13.7790, 100.5725], kind: quarter, from: 1700, to: now}
+  - {name: Chao Phraya, at: [13.7250, 100.5100], kind: water, from: 1350, to: now}
+  - {name: Chao Phraya, at: [13.7560, 100.4720], kind: water, from: 1350, to: 1542}
+  - {name: Khlong Bangkok Noi, at: [13.7660, 100.4745], kind: water, from: 1542, to: now}
+  - {name: Khlong Bangkok Yai, at: [13.7240, 100.4780], kind: water, from: 1542, to: now}
+  - {name: Khlong Rop Krung, at: [13.7480, 100.5045], kind: water, from: 1783, to: now}
+  - {name: Khlong Phadung Krung Kasem, at: [13.7600, 100.5115], kind: water, from: 1851, to: now}
+  - {name: Khlong Saen Saep, at: [13.7490, 100.5420], kind: water, from: 1837, to: now}
+  - {name: Golden Mount, at: [13.7538, 100.5067], kind: hill, from: 1865, to: now}

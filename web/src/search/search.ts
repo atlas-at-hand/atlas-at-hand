@@ -103,6 +103,11 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Bolshoy Dom': 'Big House NKVD KGB', 'Mikhailovsky Castle': "Engineers' Castle Saint Michael's Castle", 'Twelve Collegia': 'Saint Petersburg State University',
   'Trinity Cathedral of the Alexander Nevsky Lavra': 'Alexander Nevsky Monastery', 'Singer House': 'House of Books Dom Knigi Zinger', 'Saint Petersburg Mosque': 'Cathedral Mosque',
   Landskrona: 'Landskron Swedish fort', 'Datsan Gunzechoinei': 'Buddhist temple',
+  Bangkok: 'City of Bangkok Krung Thep Maha Nakhon Krung Thep กรุงเทพมหานคร Bang Kok Thonburi Rattanakosin', 'Wat Arun': 'Temple of Dawn Wat Chaeng Wat Makok',
+  'Wat Phra Kaew': 'Temple of the Emerald Buddha Grand Palace', 'Wat Pho': 'Wat Phra Chettuphon Temple of the Reclining Buddha', 'Golden Mount': 'Phu Khao Thong Wat Saket',
+  'Loha Prasat': 'Metal Castle Wat Ratchanatdaram', 'Wat Benchamabophit': 'Marble Temple', 'Giant Swing': 'Sao Ching Cha', 'Bangkok Railway Station': 'Hua Lamphong',
+  'Wat Traimit': 'Temple of the Golden Buddha', 'City Pillar Shrine': 'Lak Mueang', 'Sappaya-Sapasathan': 'Parliament House of Thailand', 'King Power MahaNakhon': 'MahaNakhon',
+  'Fort of Bangkok': 'French fort Siege of Bangkok', 'Chakri Maha Prasat': 'Grand Palace throne hall',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

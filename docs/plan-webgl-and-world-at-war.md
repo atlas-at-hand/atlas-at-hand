@@ -481,6 +481,16 @@ A capital of Mats's choice after the ten, from the Neva delta in 1000 CE to toda
 - **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (2.5 to 2.6 ms a frame, 3.5 to 5.3 million triangles) and on a large sharp screen (2.8 to 3.7 ms, 3.8 to 6 million). The town of 1850 to 1910 has the most triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 19 MB on disk for all dates. Deriving takes about 10 minutes.
 
+## The city of Bangkok (2026-12-17)
+
+A capital of Mats's choice after the ten, from the villages in the loop of the Chao Phraya in 1350 to today in 29 stages: the customs post of Bang Kok, the shortcut of 1542, the forts of the 1680s and the siege of 1688, Taksin's Thonburi, Rattanakosin with its palace, temples, walls and moats, the Chinese town of Sampheng, the city on the water, the roads and Dusit of the 19th century, the bridges, the war, the filled canals, the growth since the 1960s and the towers.
+
+- **What is known:** LANDMARK_COUNT landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap, among them Wat Arun, the Grand Palace with Wat Phra Kaew and its throne halls, Wat Pho with its four great stupas, the Golden Mount, Phra Sumen and Mahakan forts and the towers of today. The halls of 24 temples and palaces take the years of their precincts, and other temples' halls a year by rule. The river, the moats and the canals are OpenStreetMap's, with the years they were dug from their articles. Today's house outlines are those of Overture Maps, two thirds of them drawn from satellite pictures by Google.
+- **What is estimated:** every house before ours: rows of houses on posts along the river and the canals, houses on rafts on the river from the 1780s to the 1950s, the quarters of the towns, the palaces and Sampheng, villages along the nearest canal at places that keep their names, and farms along the canals until satellites see their ground built over. How many there were in each year is a guess. The river's old loop is today's canals made wider until 1542 and 1700, and the reach of today's river in front of the Grand Palace is drawn as land until the shortcut. The walls of Bang Kok and Thonburi, the forts of Rama I that are gone, the canals along Rama IV and Silom roads, and the orchards of Thonburi, Bang Kho Laem and Samsen are drawn by hand. Canals east of the river without a known year appear in 1800, 1825, 1850 or 1875 by chance. Only 1,155 of today's 1.28 million outlines have a height, so the rest take the mean height of their hectare from GHS-BUILT-H.
+- **Left out:** the ground before the city sank by up to a metre since the 1970s, and the Memorial Bridge's gap from 1945 to 1949. The ground is Copernicus's model of 30 m, a model of roofs and treetops.
+- **Speed** SPEED_LINE
+- **Size:** SIZE_MB MB on disk for all dates. Deriving takes about DERIVE_MINUTES.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
