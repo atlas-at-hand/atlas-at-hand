@@ -55,6 +55,12 @@ describe('the eye', () => {
     expect(sees(eye, 5000, 0, 0, 100)).toBe(false);
   });
 
+  it('sees the ground under it on the flat map far north, where the map is twice as wide', () => {
+    const north = { lat: 59.94, lon: 30.3 };
+    const found = patches(eyeOver(north, view({ lat: north.lat, lon: north.lon, height: 2000 }, 'flat')), 13_000);
+    expect(found.some(({ x, y, size }) => x <= 0 && 0 < x + size && y <= 0 && 0 < y + size)).toBe(true);
+  });
+
   it('cuts the ground into squares that do not overlap, small ones near it', () => {
     const found = patches(eyeOver(rome, view({ height: 300, tilt: 70 })), index.half);
     const at = found.filter(({ x, y, size }) => x <= 1 && 1 < x + size && y <= 1 && 1 < y + size);

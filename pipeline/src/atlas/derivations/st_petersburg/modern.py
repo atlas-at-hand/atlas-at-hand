@@ -26,13 +26,15 @@ SMALLEST = (30, 45)
 # Satellites saw a hectare built up after this year: the house is that new.
 SEEN = 1985
 TOWER = 60
+# Ships and boats moored as museums or homes are not houses.
+AFLOAT = {"ship", "boat", "houseboat"}
 
 
 def outlines(features: list[Feature], taken: set[str]) -> list[Outline]:
     """Today's buildings but sheds, garages and the landmarks'."""
     out = []
     for o in today.outlines(features, taken):
-        if o.tags["building"] in SMALL or o.tags["building"] in ("garages", "construction", "wall"):
+        if o.tags["building"] in SMALL or o.tags["building"] in ("garages", "construction", "wall") or o.tags["building"] in AFLOAT:
             continue
         if o.shape.area >= SMALLEST[int(np.hypot(o.middle.x, o.middle.y) > 4000)]:
             out.append(o)
@@ -64,6 +66,9 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
                 year = _by_floors(levels, use, False, own)
                 if reached is not None and reached > year:
                     year = reached + int(own.integers(0, 15))
+                elif reached is None:
+                    # Beyond the town of 1914 the satellites' years hold, or the years after the Revolution when they saw it built by 1975.
+                    year = max(year, min(drawn, int(own.integers(1925, 1960))))
         # Nothing stands on land that was still water.
         if wet > year:
             year = wet + int(own.integers(2, 12))

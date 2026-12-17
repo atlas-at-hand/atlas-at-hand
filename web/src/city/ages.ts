@@ -373,7 +373,7 @@ export const GROUNDS: Record<CityId, Ground> = {
         fresh: smooth(1850, 1960, year),
         thin: 0,
         // Kitchen gardens behind the wooden houses of the suburbs.
-        yards: between([[1710, 0.5], [1800, 0.6], [1880, 0.35], [1930, 0]], year),
+        yards: between([[1703, 0.85], [1800, 0.8], [1880, 0.55], [1930, 0.45], [1970, 0.25]], year),
       };
     },
     paved: [0, 0, -2, -1],

@@ -83,10 +83,13 @@ def _st_petersburg(record: SourceRecord, data_dir: Path, root: Path) -> VectorSe
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines({**geography, "bridges": [], "bridge_years": {}}, features, heights, water)
-    lines += bridges.lines(geography, features, heights, water)
+    lines += bridges.lines(geography, features, heights, water, ages)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
     rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e})
+    # Sheds on piers and pontoons that the map draws in the water.
+    wet = shapely.prepared.prep(water.buffer(-2))
+    rows = [r for r in rows if not wet.contains(r.middle)]
     old = place.area(geography["old"])
     sites = shapely.union_all([shape for shape, _, end in taken if end > 2020])
     small, drawn, small_land = churches.minor(rows, heights, old, sites)

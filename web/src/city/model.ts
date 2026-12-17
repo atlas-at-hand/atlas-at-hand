@@ -288,6 +288,7 @@ export type Shape =
       dome: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue'; columns?: boolean };
       corners?: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' };
       colour?: 'grey' | 'yellow' | 'white' | 'blue' | 'ochre' | 'pink' | 'granite';
+      /** A bell tower at metres right and ahead of the middle. */
       curve?: number; tower?: { at: [x: number, y: number]; side: number; top: number };
     }
   | {

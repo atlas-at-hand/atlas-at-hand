@@ -10,6 +10,7 @@ import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylon
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
 import * as moscow from './moscow';
+import * as petersburg from './petersburg';
 import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
@@ -165,6 +166,8 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'spindle': return spindle(out, shape);
     case 'kaizuka': return kaizuka(out, shape);
     case 'tanbo': return tanbo(out, shape, landmark.at[2]);
+    case 'facade': return petersburg.facade(out, shape, look, landmark);
+    case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
