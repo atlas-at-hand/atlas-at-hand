@@ -91,3 +91,14 @@ def test_streams_wind_and_the_river_was_wider_before_its_walls():
     assert 8000 < stream.area < 16000
     river = shapely.box(-50, -2000, 0, 2000)
     assert waters.wandering(river).area > 1.3 * river.area and waters.wandering(river).contains(river)
+
+
+def test_a_house_outside_the_old_town_has_one_before_it_from_1850_at_the_earliest():
+    class Early:
+        def year(self, _):
+            return 1700
+
+    town = shapely.box(-500, -500, 0, 500)
+    out, inside = (modern.House(n, shapely.box(x, 0, x + 20, 15), 1960, 6, "", {"building": "apartments"}, []) for n, x in (("a", 100), ("b", -100)))
+    gone = fabric.before([out, inside], Early(), shapely.Polygon(), town)
+    assert gone and all(b.start >= 1850 and b.end <= 1960 and b.shape.intersects(out.shape) for b in gone)

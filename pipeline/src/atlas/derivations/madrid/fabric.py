@@ -116,17 +116,23 @@ def until(old: list[Building], new: list[Building], cuts: list[tuple[int, BaseGe
     return out
 
 
-def before(found: list[House], growth: Growth, front: BaseGeometry, seed: int = 1870) -> list[Building]:
+def before(found: list[House], growth: Growth, front: BaseGeometry, town: BaseGeometry | None = None, seed: int = 1870) -> list[Building]:
     """The houses that stood where a house of today stands, outside the old town, from the time the city reached the place:
     houses of the Ensanche with four or five floors, and low houses and workshops in the suburbs. In the front line of the
-    war they end in ruins."""
+    war they end in ruins. `town` is the old town, whose houses are laid out by rule; outside it, nobody built much
+    before 1850."""
     rng = np.random.default_rng(seed)
     shapely.prepare(front)
+    if town is not None:
+        shapely.prepare(town)
     out = []
     for house_ in found:
         at = house_.shape.centroid
         reached = growth.year(at)
-        if reached is None or reached < 1840 or house_.start - reached < GAP:
+        if reached is None or (town.contains(at) if town is not None else reached < 1840):
+            continue
+        reached = max(reached, 1850)
+        if house_.start - reached < GAP:
             continue
         if house_.tags.get("building") in ("industrial", "warehouse", "garage", "hangar"):
             continue

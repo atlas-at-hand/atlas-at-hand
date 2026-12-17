@@ -107,7 +107,7 @@ def _madrid(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     wet = water.before(water.years[0]).buffer(4)
     old = fabric.towns(geography, features, wet, cut)
     old = fabric.until(old, standing, cuts)
-    gone = fabric.before(found, growth, fabric.front(geography))
+    gone = fabric.before(found, growth, fabric.front(geography), shapely.union_all([place.area(t["area"]) for t in geography["towns"]]))
     spots = np.array([h.shape.centroid.coords[0] for h in found if h.start < 1920])
     around = fabric.villages(geography["villages"], spots, wet)
     grown = lots.outlines(geography["later"])[-1][1]
