@@ -55,6 +55,7 @@ AREAS = {
     "overture-athens-2026": Area(37.9715, 23.7260, "2026-12-16.0"),
     "overture-baghdad-2026": Area(33.3400, 44.3900, "2026-12-16.0"),
     "overture-beijing-2026": Area(39.9120, 116.3800, "2026-12-16.0"),
+    "overture-mexico-city-2026": Area(19.4330, -99.1330, "2026-12-16.0"),
 }
 
 

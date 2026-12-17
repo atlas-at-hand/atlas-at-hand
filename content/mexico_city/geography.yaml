@@ -1,0 +1,203 @@
+# The lake and its islands, where the land was built on and when, the causeways, dikes, canals, gardens and streets.
+# Places are latitude and longitude. All of it is drawn by hand from general knowledge of published maps and from today's
+# streets and ground, and is approximate. Today's houses come from Overture Maps and OpenStreetMap
+# (pipeline/src/atlas/derivations/mexico_city/modern.py).
+
+# Lake Texcoco at its largest was where today's ground lies below `shore` metres inside `basin`: the edges of the valley
+# sank little, so the old shore still shows there (lake.py). Its bed is drawn level at `level`, since the middle of the
+# city has sunk by up to about 9 metres since 1900. Land in the lake is drawn by hand, each piece with the year from which
+# it was land. All of it is an estimate.
+lake:
+  shore: 2237
+  level: 2230
+  # The valley floor between the hills, loosely. It leaves out the land between the Cerro de la Estrella and the hills of Santa Catarina.
+  basin: [[19.565, -99.215], [19.565, -98.98], [19.362, -98.98], [19.352, -99.072], [19.300, -99.075], [19.300, -99.200], [19.400, -99.200], [19.470, -99.205], [19.500, -99.220]]
+  islands:
+    # Rocks and reeds in the lake, where the Mexica settled.
+    - {name: The rock of Tenochtitlan, from: 1200 BCE, area: [[19.4362, -99.1330], [19.4364, -99.1312], [19.4356, -99.1300], [19.4344, -99.1298], [19.4336, -99.1308], [19.4337, -99.1324], [19.4348, -99.1334]]}
+    - {name: The rock of Tlatelolco, from: 1200 BCE, area: [[19.4530, -99.1388], [19.4532, -99.1370], [19.4524, -99.1360], [19.4512, -99.1360], [19.4506, -99.1372], [19.4509, -99.1386], [19.4520, -99.1392]]}
+    - {name: Tenochtitlan, from: 1325, area: [[19.4378, -99.1362], [19.4386, -99.1325], [19.4380, -99.1292], [19.4356, -99.1268], [19.4330, -99.1262], [19.4306, -99.1280], [19.4290, -99.1318], [19.4294, -99.1350], [19.4310, -99.1374], [19.4345, -99.1380]]}
+    - {name: Tlatelolco, from: 1337, area: [[19.4548, -99.1410], [19.4556, -99.1372], [19.4545, -99.1346], [19.4520, -99.1336], [19.4498, -99.1342], [19.4486, -99.1370], [19.4490, -99.1400], [19.4515, -99.1416]]}
+    - {name: Tenochtitlan, from: 1400, area: [[19.4422, -99.1425], [19.4428, -99.1262], [19.4386, -99.1228], [19.4330, -99.1215], [19.4252, -99.1240], [19.4204, -99.1300], [19.4206, -99.1386], [19.4246, -99.1448], [19.4340, -99.1466]]}
+    - {name: Tlatelolco, from: 1400, area: [[19.4604, -99.1445], [19.4610, -99.1338], [19.4560, -99.1300], [19.4500, -99.1310], [19.4466, -99.1356], [19.4472, -99.1446], [19.4540, -99.1470]]}
+    # The two islands grew together with chinampas, beds of mud and reeds held by stakes and willows.
+    - {name: The islands joined, from: 1460, area: [[19.4630, -99.1435], [19.4636, -99.1330], [19.4566, -99.1262], [19.4444, -99.1212], [19.4332, -99.1192], [19.4214, -99.1228], [19.4170, -99.1336], [19.4206, -99.1462], [19.4330, -99.1505], [19.4458, -99.1488], [19.4566, -99.1478]]}
+    - {name: Tenochtitlan and Tlatelolco, from: 1500, area: [[19.4662, -99.1428], [19.4668, -99.1322], [19.4604, -99.1244], [19.4522, -99.1198], [19.4438, -99.1176], [19.4346, -99.1160], [19.4258, -99.1170], [19.4180, -99.1206], [19.4136, -99.1298], [19.4138, -99.1400], [19.4184, -99.1482], [19.4262, -99.1524], [19.4350, -99.1532], [19.4442, -99.1506], [19.4520, -99.1490], [19.4604, -99.1482]]}
+    # Iztacalco, a town on an island among chinampas south of the city.
+    - {name: Iztacalco, from: 1200, area: [[19.4004, -99.1128], [19.4008, -99.1092], [19.3990, -99.1066], [19.3958, -99.1058], [19.3930, -99.1074], [19.3922, -99.1112], [19.3940, -99.1142], [19.3976, -99.1146]]}
+  # The lake withdrew from the city to the east, as canals and droughts drained it. West of each line was land by its year.
+  dried:
+    # The western lagoon behind the dike became marsh and then fields soon after the conquest.
+    - {year: 1580, area: [[19.4900, -99.2200], [19.4900, -99.1520], [19.4620, -99.1400], [19.4440, -99.1420], [19.4260, -99.1420], [19.4180, -99.1400], [19.3950, -99.1480], [19.3700, -99.1600], [19.3500, -99.2200]]}
+    - {year: 1620, area: [[19.4950, -99.2200], [19.4950, -99.1450], [19.4880, -99.1400], [19.4700, -99.1350], [19.4670, -99.1440], [19.4600, -99.1500], [19.4500, -99.1700], [19.4500, -99.2200]]}
+    - {year: 1620, area: [[19.4200, -99.1550], [19.4200, -99.1400], [19.4180, -99.1300], [19.4000, -99.1290], [19.3800, -99.1370], [19.3600, -99.1430], [19.3400, -99.1500], [19.3400, -99.2200], [19.4100, -99.2200]]}
+  retreat:
+    - {year: 1680, line: [[19.495, -99.122], [19.470, -99.124], [19.445, -99.1150], [19.425, -99.1140], [19.405, -99.1200], [19.385, -99.1290], [19.365, -99.1320], [19.340, -99.1300]]}
+    - {year: 1760, line: [[19.495, -99.112], [19.470, -99.114], [19.445, -99.1070], [19.425, -99.1060], [19.405, -99.1110], [19.385, -99.1210], [19.365, -99.1270], [19.340, -99.1290]]}
+    - {year: 1820, line: [[19.495, -99.100], [19.470, -99.102], [19.445, -99.0960], [19.425, -99.0960], [19.405, -99.1020], [19.385, -99.1100], [19.365, -99.1150], [19.340, -99.1200]]}
+    - {year: 1870, line: [[19.495, -99.090], [19.470, -99.088], [19.445, -99.0820], [19.425, -99.0830], [19.405, -99.0900], [19.385, -99.0980], [19.365, -99.1000], [19.340, -99.1050]]}
+    - {year: 1905, line: [[19.495, -99.072], [19.470, -99.068], [19.445, -99.0620], [19.425, -99.0640], [19.405, -99.0700], [19.385, -99.0760], [19.365, -99.0800], [19.340, -99.0800]]}
+    - {year: 1925, line: [[19.495, -99.050], [19.470, -99.046], [19.445, -99.0420], [19.425, -99.0440], [19.405, -99.0480], [19.385, -99.0520], [19.365, -99.0560], [19.340, -99.0560]]}
+    - {year: 1940, line: [[19.495, -99.025], [19.470, -99.022], [19.445, -99.0200], [19.425, -99.0210], [19.405, -99.0230], [19.385, -99.0260], [19.365, -99.0280], [19.340, -99.0280]]}
+    - {year: 1955, line: [[19.500, -98.960], [19.300, -98.960]]}
+  # The great flood: from September 1629 the city stood in water for about five years. The square in front of the cathedral stayed dry.
+  floods:
+    - {name: The flood of 1629, from: 1629, until: 1634, area: [[19.4660, -99.1500], [19.4680, -99.1300], [19.4560, -99.1200], [19.4400, -99.1160], [19.4250, -99.1170], [19.4140, -99.1250], [19.4120, -99.1420], [19.4200, -99.1560], [19.4350, -99.1590], [19.4500, -99.1560]],
+       except: [[[19.4338, -99.1348], [19.4340, -99.1318], [19.4314, -99.1316], [19.4312, -99.1346]], [[19.4535, -99.1395], [19.4538, -99.1360], [19.4508, -99.1356], [19.4505, -99.1392]]]}
+  # Canals that held water after the lake around them was gone.
+  canals:
+    - {name: Canal de la Viga, from: 1530, to: 1940, width: 16, points: [[19.3300, -99.1210], [19.3600, -99.1225], [19.3800, -99.1228], [19.4000, -99.1232], [19.4150, -99.1240], [19.4240, -99.1255], [19.4285, -99.1268]]}
+    - {name: Gran Canal del Desagüe, from: 1900, to: 2008, width: 22, banks: 9, points: [[19.4310, -99.1140], [19.4420, -99.1050], [19.4560, -99.0920], [19.4700, -99.0790], [19.4840, -99.0660], [19.5000, -99.0520], [19.5200, -99.0350], [19.5400, -99.0180], [19.5600, -99.0000]]}
+    # Canals of the island city, by which canoes reached the houses. In the siege of 1521 the Spaniards filled many with rubble
+    # to cross them, and they were dug out again in the years after (`choked`).
+    - {name: Acequia Real, from: 1400, to: 1790, choked: [[1521, 1524]], width: 9, points: [[19.4318, -99.1322], [19.4310, -99.1300], [19.4302, -99.1270], [19.4296, -99.1240], [19.4294, -99.1215]]}
+    - {name: Canal of Roldán, from: 1400, to: 1790, choked: [[1521, 1524]], width: 8, points: [[19.4302, -99.1270], [19.4290, -99.1268], [19.4285, -99.1268]]}
+    - {name: Canal between Tenochtitlan and Tlatelolco, from: 1460, to: 1600, choked: [[1521, 1524]], width: 10, points: [[19.4432, -99.1505], [19.4436, -99.1440], [19.4440, -99.1360], [19.4446, -99.1280], [19.4452, -99.1210]]}
+    # Chinampas south of the city, around Iztacalco and along the way to Mexicaltzingo.
+  chinampas:
+    - {name: Chinampas of Iztacalco, from: 1430, area: [[19.4150, -99.1290], [19.4110, -99.1180], [19.4020, -99.1080], [19.3900, -99.1050], [19.3780, -99.1110], [19.3640, -99.1190], [19.3600, -99.1250], [19.3680, -99.1300], [19.3820, -99.1270], [19.3960, -99.1260], [19.4060, -99.1300]]}
+
+# Towns and quarters, from the first that takes a place. `levels` are the share of the land that was built, by year.
+# Before 1521 houses are Mexica, of adobe with flat roofs. After it, the Spanish town in its grid (the traza) is of stone and
+# red tezontle, and the barrios around it of adobe.
+towns:
+  - {name: The traza, style: traza, levels: [[1325, 0.1], [1400, 0.4], [1440, 0.65], [1480, 0.85], [1519, 0.9], [1521, 0.04], [1524, 0.3], [1550, 0.6], [1600, 0.75], [1700, 0.85], [1800, 0.92], [1900, 0.95], [1990, 0.95]],
+     area: [[19.4395, -99.1405], [19.4397, -99.1265], [19.4265, -99.1262], [19.4262, -99.1402]]}
+  - {name: Tlatelolco, style: barrio, levels: [[1337, 0.05], [1400, 0.35], [1473, 0.6], [1519, 0.65], [1521, 0.03], [1530, 0.15], [1700, 0.25], [1850, 0.35], [1900, 0.6], [1960, 0.9]],
+     area: [[19.4662, -99.1428], [19.4668, -99.1322], [19.4604, -99.1244], [19.4522, -99.1198], [19.4455, -99.1205], [19.4450, -99.1500], [19.4520, -99.1490], [19.4604, -99.1482]]}
+  - {name: The barrios of Tenochtitlan, style: barrio, levels: [[1325, 0.05], [1400, 0.25], [1460, 0.45], [1500, 0.6], [1519, 0.65], [1521, 0.04], [1530, 0.25], [1600, 0.35], [1700, 0.45], [1800, 0.55], [1880, 0.7], [1930, 0.9], [1990, 0.95]],
+     area: [[19.4455, -99.1205], [19.4438, -99.1176], [19.4346, -99.1160], [19.4258, -99.1170], [19.4180, -99.1206], [19.4136, -99.1298], [19.4138, -99.1400], [19.4184, -99.1482], [19.4262, -99.1524], [19.4350, -99.1532], [19.4450, -99.1506]]}
+
+# Villages and towns on the shores. `size` is the length and width of the built ground in metres, and `turn` the direction
+# of its length from north. Both are guesses: the larger the town was by the accounts, the larger it is drawn, and it runs
+# along its shore or its road. Hamlets along its length fray its edge (fabric.town).
+villages:
+  - {name: Tlatilco, at: [19.4800, -99.2200], size: [600, 380], turn: 40, levels: [[1200 BCE, 0.25], [900 BCE, 0.4], [500 BCE, 0.15], [200 BCE, 0]]}
+  - {name: Zacatenco, at: [19.5070, -99.1330], size: [520, 260], turn: 70, levels: [[1200 BCE, 0.15], [700 BCE, 0.3], [300 BCE, 0.1], [100, 0]]}
+  - {name: El Arbolillo, at: [19.5160, -99.1210], size: [380, 220], turn: 70, levels: [[1100 BCE, 0.15], [600 BCE, 0.25], [200 BCE, 0]]}
+  - {name: Copilco, at: [19.3350, -99.1800], size: [420, 300], turn: 10, levels: [[1000 BCE, 0.15], [500 BCE, 0.25], [100 BCE, 0.1], [200, 0]]}
+  - {name: Azcapotzalco, at: [19.4846, -99.1838], size: [1500, 950], turn: 25, levels: [[300, 0.1], [700, 0.25], [1000, 0.3], [1300, 0.55], [1428, 0.45], [1521, 0.35], [1600, 0.25], [1800, 0.35], [1900, 0.55], [1950, 0.8]]}
+  - {name: Tlacopan, at: [19.4592, -99.1888], size: [1000, 600], turn: 95, levels: [[1200, 0.1], [1428, 0.45], [1500, 0.55], [1521, 0.4], [1600, 0.3], [1800, 0.4], [1900, 0.6], [1950, 0.85]]}
+  - {name: Tacubaya, at: [19.4030, -99.1880], size: [750, 450], turn: 30, levels: [[1300, 0.1], [1500, 0.3], [1600, 0.3], [1800, 0.45], [1900, 0.7], [1950, 0.9]]}
+  - {name: Mixcoac, at: [19.3755, -99.1870], size: [600, 350], turn: 5, levels: [[1300, 0.1], [1500, 0.3], [1800, 0.35], [1900, 0.6], [1950, 0.9]]}
+  - {name: Coyoacán, at: [19.3500, -99.1620], size: [1400, 800], turn: 65, levels: [[900, 0.1], [1300, 0.3], [1500, 0.5], [1521, 0.5], [1600, 0.4], [1800, 0.4], [1900, 0.6], [1950, 0.85]]}
+  - {name: Huitzilopochco, at: [19.3590, -99.1490], size: [500, 300], turn: 90, levels: [[1300, 0.1], [1500, 0.35], [1600, 0.25], [1800, 0.3], [1900, 0.5], [1950, 0.85]]}
+  - {name: Mexicaltzingo, at: [19.3580, -99.1230], size: [550, 250], turn: 15, levels: [[1300, 0.1], [1500, 0.35], [1600, 0.25], [1800, 0.3], [1900, 0.5], [1950, 0.85]]}
+  - {name: Iztapalapa, at: [19.3575, -99.0925], size: [1600, 550], turn: 75, levels: [[700, 0.1], [1300, 0.4], [1500, 0.6], [1521, 0.3], [1600, 0.3], [1800, 0.35], [1900, 0.5], [1950, 0.8]]}
+  - {name: Culhuacán, at: [19.3330, -99.1110], size: [900, 500], turn: 70, levels: [[600, 0.1], [1000, 0.4], [1300, 0.4], [1500, 0.4], [1800, 0.35], [1900, 0.5], [1950, 0.85]]}
+  - {name: Iztacalco, at: [19.3965, -99.1100], size: [480, 320], turn: 15, levels: [[1200, 0.15], [1500, 0.5], [1800, 0.4], [1900, 0.5], [1950, 0.85]]}
+  - {name: Tepeyac, at: [19.4840, -99.1170], size: [500, 300], turn: 95, levels: [[1300, 0.1], [1500, 0.3], [1531, 0.2], [1700, 0.4], [1800, 0.5], [1900, 0.65], [1950, 0.9]]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first
+# holds the old city and the old towns around it, where many houses are older.
+later:
+  - year: 1600
+    areas:
+      - [[19.4560, -99.1440], [19.4560, -99.1330], [19.4460, -99.1240], [19.4360, -99.1210], [19.4250, -99.1220], [19.4200, -99.1300], [19.4200, -99.1420], [19.4280, -99.1480], [19.4380, -99.1490], [19.4470, -99.1470]]
+      - &coyoacan [[19.3530, -99.1660], [19.3530, -99.1580], [19.3470, -99.1580], [19.3470, -99.1660]]
+      - &tacubaya [[19.4050, -99.1910], [19.4050, -99.1850], [19.4010, -99.1850], [19.4010, -99.1910]]
+      - &azcapotzalco [[19.4870, -99.1870], [19.4870, -99.1810], [19.4820, -99.1810], [19.4820, -99.1870]]
+      - &tacuba [[19.4610, -99.1910], [19.4610, -99.1860], [19.4570, -99.1860], [19.4570, -99.1910]]
+      - &villa [[19.4860, -99.1200], [19.4860, -99.1140], [19.4820, -99.1140], [19.4820, -99.1200]]
+  - year: 1800
+    areas:
+      - [[19.4570, -99.1500], [19.4580, -99.1330], [19.4480, -99.1200], [19.4360, -99.1170], [19.4230, -99.1190], [19.4140, -99.1290], [19.4150, -99.1450], [19.4260, -99.1560], [19.4380, -99.1560], [19.4470, -99.1540]]
+  - year: 1880
+    areas:
+      - [[19.4620, -99.1530], [19.4600, -99.1680], [19.4480, -99.1720], [19.4380, -99.1650], [19.4280, -99.1640], [19.4140, -99.1520], [19.4120, -99.1300], [19.4220, -99.1170], [19.4380, -99.1150], [19.4510, -99.1190], [19.4610, -99.1320]]
+  - year: 1910
+    areas:
+      - [[19.4700, -99.1550], [19.4640, -99.1750], [19.4450, -99.1780], [19.4300, -99.1760], [19.4130, -99.1720], [19.4040, -99.1600], [19.4020, -99.1400], [19.4060, -99.1230], [19.4200, -99.1120], [19.4400, -99.1090], [19.4560, -99.1140], [19.4680, -99.1300]]
+      - [[19.3590, -99.1690], [19.3585, -99.1580], [19.3540, -99.1520], [19.3460, -99.1525], [19.3415, -99.1590], [19.3425, -99.1690], [19.3480, -99.1730], [19.3545, -99.1735]]
+      - [[19.4110, -99.1930], [19.4105, -99.1850], [19.4060, -99.1795], [19.3990, -99.1790], [19.3945, -99.1840], [19.3950, -99.1925], [19.3995, -99.1985], [19.4065, -99.1975]]
+  - year: 1930
+    areas:
+      - [[19.4780, -99.1550], [19.4720, -99.1850], [19.4500, -99.1950], [19.4300, -99.1900], [19.4050, -99.1850], [19.3900, -99.1700], [19.3900, -99.1400], [19.3980, -99.1150], [19.4200, -99.1000], [19.4450, -99.1000], [19.4650, -99.1100], [19.4780, -99.1300]]
+  - year: 1950
+    areas:
+      - [[19.5050, -99.1500], [19.4950, -99.1950], [19.4700, -99.2100], [19.4350, -99.2150], [19.4000, -99.2000], [19.3700, -99.1850], [19.3600, -99.1600], [19.3650, -99.1300], [19.3800, -99.1100], [19.4100, -99.0950], [19.4450, -99.0900], [19.4750, -99.0950], [19.5000, -99.1150]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The sacred precinct of Tenochtitlan, from: 1430, to: 1525, area: [[19.4372, -99.1345], [19.4374, -99.1290], [19.4322, -99.1288], [19.4320, -99.1343]]}
+  - {name: The square of Tenochtitlan, from: 1340, to: 1430, area: [[19.4356, -99.1330], [19.4357, -99.1305], [19.4336, -99.1304], [19.4335, -99.1329]]}
+  - {name: Zócalo, from: 1522, to: now, area: [[19.4340, -99.1347], [19.4341, -99.1318], [19.4314, -99.1316], [19.4312, -99.1346]]}
+  - {name: The sacred precinct and market of Tlatelolco, from: 1400, to: now, area: [[19.4532, -99.1398], [19.4534, -99.1352], [19.4494, -99.1350], [19.4492, -99.1396]]}
+  - {name: Plaza de Santo Domingo, from: 1530, to: now, area: [[19.4378, -99.1340], [19.4379, -99.1328], [19.4365, -99.1327], [19.4364, -99.1339]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Woods of Chapultepec, spread: 140, from: 1430, to: now, area: [[19.4250, -99.1880], [19.4245, -99.1820], [19.4228, -99.1772], [19.4195, -99.1758], [19.4162, -99.1785], [19.4140, -99.1850], [19.4152, -99.1918], [19.4200, -99.1948], [19.4236, -99.1925]]}
+  - {name: Alameda Central, spread: 90, from: 1592, to: now, area: [[19.4371, -99.1474], [19.4372, -99.1414], [19.4352, -99.1412], [19.4351, -99.1473]]}
+  - {name: Gardens of Moctezuma, spread: 160, from: 1470, to: 1521, area: [[19.4388, -99.1415], [19.4390, -99.1385], [19.4372, -99.1384], [19.4371, -99.1414]]}
+
+# Raised lines: the causeways and dikes of earth and stone in the lake, and walls.
+walls:
+  - {name: Causeway of Tepeyac, from: 1440, to: 1680, width: 9, height: 2.2, surface: causeway, points: [[19.4600, -99.1385], [19.4665, -99.1335], [19.4740, -99.1272], [19.4810, -99.1210], [19.4850, -99.1180]]}
+  - {name: Causeway of Tlacopan, from: 1430, to: 1580, width: 9, height: 2.2, surface: causeway, points: [[19.4374, -99.1480], [19.4381, -99.1530], [19.4392, -99.1580], [19.4408, -99.1630], [19.4440, -99.1700], [19.4490, -99.1770], [19.4545, -99.1830], [19.4580, -99.1870]]}
+  - {name: Causeway of Iztapalapa, from: 1430, to: 1620, width: 10, height: 2.2, surface: causeway, points: [[19.4140, -99.1335], [19.4050, -99.1345], [19.3900, -99.1370], [19.3780, -99.1400], [19.3650, -99.1445], [19.3560, -99.1500]]}
+  - {name: Causeway of Iztapalapa, from: 1430, to: 1620, width: 9, height: 2.2, surface: causeway, points: [[19.3900, -99.1370], [19.3780, -99.1320], [19.3660, -99.1262], [19.3595, -99.1235]]}
+  - {name: Causeway of Chapultepec, from: 1466, to: 1580, width: 7, height: 2, surface: causeway, points: [[19.4212, -99.1790], [19.4270, -99.1715], [19.4330, -99.1640], [19.4392, -99.1580]]}
+  - {name: Dike of Nezahualcoyotl, from: 1450, to: 1600, width: 12, height: 3, surface: causeway, points: [[19.4930, -99.0870], [19.4700, -99.0885], [19.4450, -99.0915], [19.4200, -99.0905], [19.3950, -99.0900], [19.3700, -99.0920], [19.3600, -99.0925]]}
+  - {name: Dike of San Lázaro, from: 1556, to: 1700, width: 8, height: 2.5, surface: causeway, points: [[19.4835, -99.1165], [19.4600, -99.1150], [19.4400, -99.1120], [19.4250, -99.1150], [19.4050, -99.1200]]}
+  - {name: Wall of the sacred precinct, from: 1470, to: 1521, width: 2.5, height: 3.5, surface: travertine, points: [[19.4372, -99.1345], [19.4374, -99.1290], [19.4322, -99.1288], [19.4320, -99.1343], [19.4372, -99.1345]]}
+
+bridges: []
+bridge_years: {}
+
+aqueducts:
+  - {name: Aqueduct of Chapultepec, from: 1779, to: 1885, width: 3, height: 6, span: 5, surface: tezontle, points: [[19.4215, -99.1770], [19.4220, -99.1700], [19.4235, -99.1640], [19.4245, -99.1580], [19.4255, -99.1520], [19.4262, -99.1460], [19.4268, -99.1422]]}
+  - {name: Aqueduct of Chapultepec, from: 1779, to: now, width: 3, height: 6, span: 5, surface: tezontle, points: [[19.4219, -99.1712], [19.4222, -99.1690]]}
+  - {name: Aqueduct of Santa Fe, from: 1620, to: 1852, width: 3, height: 5, span: 5, surface: tezontle, points: [[19.4470, -99.1750], [19.4420, -99.1650], [19.4402, -99.1600], [19.4388, -99.1550], [19.4378, -99.1490], [19.4368, -99.1435]]}
+
+streets:
+  - {name: Tacuba, from: 1430, to: now, width: 10, surface: causeway, points: [[19.4364, -99.1440], [19.4362, -99.1400], [19.4360, -99.1350]]}
+  - {name: The way south, from: 1430, to: now, width: 10, surface: causeway, points: [[19.4314, -99.1324], [19.4250, -99.1330], [19.4180, -99.1333], [19.4140, -99.1335]]}
+  - {name: Paseo de la Reforma, from: 1865, to: now, width: 40, surface: stone, points: [[19.4360, -99.1480], [19.4330, -99.1540], [19.4290, -99.1600], [19.4270, -99.1630], [19.4240, -99.1680], [19.4220, -99.1740], [19.4205, -99.1780]]}
+
+# Names on the map.
+quarters:
+  - {name: Lake Texcoco, at: [19.4450, -99.0700], kind: water, from: 1200 BCE, to: 1940}
+  - {name: Lake of Mexico, at: [19.4050, -99.1580], kind: water, from: 1450, to: 1580}
+  - {name: Chapultepec, at: [19.4204, -99.1819], kind: hill, from: 1200 BCE, to: now}
+  - {name: Tepeyac, at: [19.4885, -99.1185], kind: hill, from: 1200 BCE, to: now}
+  - {name: Cerro de la Estrella, at: [19.3420, -99.0880], kind: hill, from: 1200 BCE, to: now}
+  - {name: Peñón de los Baños, at: [19.4420, -99.0870], kind: hill, from: 1200 BCE, to: now}
+  - {name: Sierra de Guadalupe, at: [19.5350, -99.1200], kind: hill, from: 1200 BCE, to: now}
+  - {name: Tlatilco, at: [19.4800, -99.2200], kind: quarter, from: 1200 BCE, to: 200 BCE}
+  - {name: Zacatenco, at: [19.5070, -99.1330], kind: quarter, from: 1200 BCE, to: 100}
+  - {name: Copilco, at: [19.3350, -99.1800], kind: quarter, from: 1000 BCE, to: 100}
+  - {name: Tenochtitlan, at: [19.4330, -99.1330], kind: quarter, from: 1325, to: 1521}
+  - {name: Tlatelolco, at: [19.4515, -99.1370], kind: quarter, from: 1337, to: now}
+  - {name: Cuepopan, at: [19.4410, -99.1420], kind: quarter, from: 1325, to: 1521}
+  - {name: Atzacoalco, at: [19.4410, -99.1245], kind: quarter, from: 1325, to: 1521}
+  - {name: Moyotlan, at: [19.4260, -99.1420], kind: quarter, from: 1325, to: 1521}
+  - {name: Teopan, at: [19.4260, -99.1245], kind: quarter, from: 1325, to: 1521}
+  - {name: Historic centre, at: [19.4340, -99.1370], kind: quarter, from: 1522, to: now}
+  - {name: San Juan, at: [19.4270, -99.1450], kind: quarter, from: 1522, to: 1900}
+  - {name: La Merced, at: [19.4270, -99.1240], kind: quarter, from: 1600, to: now}
+  - {name: Azcapotzalco, at: [19.4846, -99.1838], kind: quarter, from: 300, to: now}
+  - {name: Tlacopan, at: [19.4592, -99.1888], kind: quarter, from: 1200, to: 1521}
+  - {name: Tacuba, at: [19.4592, -99.1888], kind: quarter, from: 1521, to: now}
+  - {name: Tacubaya, at: [19.4030, -99.1880], kind: quarter, from: 1300, to: now}
+  - {name: Mixcoac, at: [19.3755, -99.1870], kind: quarter, from: 1300, to: now}
+  - {name: Coyoacán, at: [19.3500, -99.1620], kind: quarter, from: 900, to: now}
+  - {name: Churubusco, at: [19.3590, -99.1490], kind: quarter, from: 1300, to: now}
+  - {name: Mexicaltzingo, at: [19.3580, -99.1230], kind: quarter, from: 1300, to: now}
+  - {name: Iztapalapa, at: [19.3575, -99.0925], kind: quarter, from: 700, to: now}
+  - {name: Culhuacán, at: [19.3330, -99.1110], kind: quarter, from: 600, to: now}
+  - {name: Iztacalco, at: [19.3965, -99.1100], kind: quarter, from: 1200, to: now}
+  - {name: Villa de Guadalupe, at: [19.4840, -99.1170], kind: quarter, from: 1531, to: now}
+  - {name: Guerrero, at: [19.4450, -99.1460], kind: quarter, from: 1874, to: now}
+  - {name: Santa María la Ribera, at: [19.4500, -99.1600], kind: quarter, from: 1861, to: now}
+  - {name: Juárez, at: [19.4270, -99.1580], kind: quarter, from: 1880, to: now}
+  - {name: Roma, at: [19.4170, -99.1600], kind: quarter, from: 1903, to: now}
+  - {name: Condesa, at: [19.4120, -99.1730], kind: quarter, from: 1902, to: now}
+  - {name: Doctores, at: [19.4200, -99.1450], kind: quarter, from: 1890, to: now}
+  - {name: Polanco, at: [19.4330, -99.1950], kind: quarter, from: 1937, to: now}
+  - {name: Del Valle, at: [19.3870, -99.1680], kind: quarter, from: 1910, to: now}
+  - {name: Narvarte, at: [19.3950, -99.1550], kind: quarter, from: 1940, to: now}
+  - {name: Lindavista, at: [19.4880, -99.1340], kind: quarter, from: 1930, to: now}
+  - {name: Moctezuma, at: [19.4280, -99.1000], kind: quarter, from: 1930, to: now}
+  - {name: Airport, at: [19.4361, -99.0719], kind: quarter, from: 1931, to: now}
+  - {name: Nezahualcóyotl, at: [19.4000, -99.0200], kind: quarter, from: 1960, to: now}

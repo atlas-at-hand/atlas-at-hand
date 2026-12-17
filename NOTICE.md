@@ -144,3 +144,17 @@ houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
 Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/beijing/` are the atlas's own.
+
+The houses, streets, lake shores and trees of Mexico City (`mexico_city/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The heights of the
+ground: Fuente: INEGI, Modelo Digital de Terreno de alta resolución LiDAR y de
+imágenes de satélite, escala 1:10 000, under INEGI's Términos de Libre Uso de la
+Información (https://www.inegi.org.mx/inegi/terminos.html). The atlas has
+changed them: it averages them to a coarser grid and draws the bed of the old
+lake level, so they are not INEGI's heights there. INEGI does not endorse the
+atlas. The texts, landmarks and outlines in `content/mexico_city/` are the
+atlas's own.
