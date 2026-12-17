@@ -548,7 +548,8 @@ export const GROUNDS: Record<CityId, Ground> = {
         asphalt: smooth(1920, 1960, year),
         quays: smooth(1850, 1910, year),
         fresh: smooth(1850, 1960, year),
-        thin: between([[300, 0], [450, 0.4], [700, 0.6], [900, 0.4], [1100, 0.1], [1200, 0]], year),
+        // Gardens between the houses of the late Roman and Moorish town, and on the slopes outside the crowded quarters until the 19th century.
+        thin: between([[300, 0], [450, 0.4], [700, 0.6], [900, 0.4], [1100, 0.6], [1755, 0.6], [1850, 0.2], [1900, 0]], year),
         // Gardens, orchards and olives behind the houses, the quintais, until the town filled them after 1900.
         yards: between([[900, 0.6], [1150, 0.85], [1755, 0.85], [1900, 0.55], [1960, 0]], year),
       };

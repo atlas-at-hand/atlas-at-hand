@@ -30,6 +30,8 @@ INPUTS = (osm_portugal.SOURCE_ID, OVERTURE, copernicus_dem.SOURCE_ID, ghsl_built
 NAMES = [{"name": "Olisipo", "until": 714}, {"name": "al-Ushbuna", "until": 1147}]
 # Houses from before this year belong to the town laid out by rule, and later ones to the town on today's lots.
 LATER = 900
+# Cells of about 13 m: gaps between houses up to this many are paved.
+GAPS = 5
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is "
@@ -65,6 +67,8 @@ def _lisbon(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     inland, green, fields = city.land(features)
     water = shores.sea(features, inland, surface)
+    # The nature reserve of the estuary covers the Mar da Palha: only its land is green.
+    green = [(part, dense) for shape, dense in green for part in place.polygons(shape.difference(water)) if part.area > 300]
     shore = shores.shores(water, geography["fills"])
     first_sea = shore.before(shore.years[0])
     ponds = [p for p in inland if p.area > 4000 and p.distance(water) > 30]
@@ -107,7 +111,8 @@ def _lisbon(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.replaced(made, standing)
     houses = [*standing, *before]
     port = [(place.area(f["area"]).difference(water), place.year(f["year"]), place.NOW) for f in geography["fills"] if f.get("paved")]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *port, *quay_land], later=LATER)
+    # Gaps wider than about 60 m between houses stay gardens, olives and fields, as on the slopes outside the old town.
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *port, *quay_land], later=LATER, gaps=GAPS)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing if b.end == place.NOW])
     starts = np.array([b.start for b in standing if b.end == place.NOW])
