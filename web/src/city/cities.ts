@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'bangkok';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'hanoi' | 'bangkok';
 
 export interface City {
   id: CityId;
@@ -116,6 +116,11 @@ export const CITIES: readonly City[] = [
     // From over the Tagus, up the Baixa to the Rossio, with the castle hill on the right and the Bairro Alto on the left.
     id: 'lisbon', lat: 38.712, lon: -9.14, reach: 13_000,
     home: { lat: 38.7105, lon: -9.1385, height: 4_000, tilt: 60, heading: 5 },
+  },
+  {
+    // From over the Red River in the south-east, with Hoàn Kiếm Lake and the old quarter in front, the citadel behind them and West Lake beyond.
+    id: 'hanoi', lat: 21.035, lon: 105.847, reach: 13_000,
+    home: { lat: 21.017, lon: 105.866, height: 4_200, tilt: 58, heading: -40 },
   },
   {
     // From over the river south of Wat Arun, with the Grand Palace and Wat Pho on the right and the old city behind.

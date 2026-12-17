@@ -261,7 +261,7 @@ export type Shape =
   /** A tower of steel bars in rings, `sections` of them. */
   | { kind: 'hyperboloid'; diameter: number; height: number; sections: number }
   /** A tomb of steps. */
-  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
+  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' | 'grey' }
   /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
   | { kind: 'telecom'; diameter: number; height: number; pod: number }
   // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
@@ -286,7 +286,7 @@ export type Shape =
   | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
   | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
   | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
-  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green'; floor?: 'gravel' | 'brick' | 'earth' }
   | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   /**
    * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
