@@ -1,0 +1,72 @@
+id: hibbert-2018
+name: >-
+  Database of biological and geomorphological sea-level markers from the Last
+  Glacial Maximum to the present (Hibbert et al. 2018)
+version: >-
+  Figshare item 5367880, version 2, published 2018-02-16. The workbook's
+  READ ME says "Last updated: Feb. 2018". One file, Database_PUBLIC_FINAL.xlsx.
+reviewed_on: 2026-12-17
+url: https://doi.org/10.6084/m9.figshare.5367880
+doi: 10.6084/m9.figshare.5367880.v2
+citation: >-
+  Hibbert, F. D., Williams, F. H., Fallon, S. J. and Rohling, E. J. (2018). A
+  database of biological and geomorphological sea-level markers from the Last
+  Glacial Maximum to present. Scientific Data 5, 180088.
+  doi:10.1038/sdata.2018.88. Data: Figshare, doi:10.6084/m9.figshare.5367880.
+  The READ ME asks users to cite the compilation and each marker's original
+  reference, which the sheet "Sources" lists.
+licence: >-
+  CC BY 4.0. DataCite's record for 10.6084/m9.figshare.5367880 gives
+  "Creative Commons Attribution 4.0 International" (rightsIdentifier
+  cc-by-4.0). The Figshare API for article 5367880 returns "license":
+  {"value": null, "name": null, "url": null}, so DataCite is the only
+  statement found. The atlas publishes its derived layer under CC BY-SA 4.0,
+  which CC BY 4.0 section 3(a)(4) allows, with the credit and a note of the
+  changes.
+licence_url: https://creativecommons.org/licenses/by/4.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  Point markers at 47 locations, nearly all far from the former ice sheets:
+  Australia (617 rows), China and its seas, Belize, New Zealand, Florida,
+  Barbados and other Caribbean islands, Singapore, Malaysia, Thailand,
+  Vietnam, the Maldives, Sri Lanka, India, the Comoros, Mauritius, South
+  Africa, Tanzania, the Argentine Shelf, Japan and French Polynesia. No
+  records near the former ice sheets of North America or Europe. About two
+  thirds of the positions are marked as estimated in the sheet's column L.
+temporal_coverage: >-
+  The paper's interval is 0 to 25 ka. The rows run from -0.02 to 64 ka; 78
+  are older than 21,950 BP, the atlas start.
+time_slices: >-
+  Not applicable, each record has its own age. Column CY holds the authors'
+  recalculated age in ka BP with a 2-sigma uncertainty (CZ); column HM the
+  median age sampled for the sea-level calculation.
+bp_epoch: 1950
+grid_spacing: Not gridded. One latitude and longitude per record.
+cell_registration: not_gridded
+horizontal_crs:
+  unknown: >-
+    Decimal degrees (columns J and K) with no datum named. Many positions were
+    estimated from maps in the original papers.
+vertical_reference: >-
+  Metres relative to present mean sea level (column AN, "Elevation Used (m)
+  referenced to MSL"), with the original datum of each study in column V and
+  the conversion noted. Sea level is corrected for uplift or subsidence at
+  the rates in column P.
+method: >-
+  Compiled by the authors from 194 studies, with all published fields kept.
+  Radiocarbon ages were recalibrated with Marine13, IntCal13 or SHCal13 and
+  regional delta-R; U-series ages were recalculated with the decay constants
+  of Cheng et al. (2013) and referenced to 1950. Each coral's relative sea
+  level (PRSL) comes from a probability calculation over its taxon's modern
+  depth distribution from OBIS; other material from its indicative range.
+  Markers that only bound sea level are "limiting" (columns IA and IB). The
+  authors flag rejected ages (column IC) and rejected sea levels (IE): 817 of
+  2,616 rows are rejected or doubtful. AAR (6 rows) and OSL (2 rows) ages are
+  copied as published.
+uncertainty: >-
+  Ages carry 2-sigma uncertainties. PRSL carries 1, 2 and 3 sigma-like
+  bounds; the 2-sigma-like offsets in columns HW and HX are negative in 40
+  rows, so the atlas reads the bounds in HQ and HR. Limiting markers
+  give one height without an uncertainty of their own.

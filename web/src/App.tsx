@@ -98,10 +98,11 @@ export function App() {
   const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? [], compareGround), [state.release, compareActive, compareGround]);
   const [link] = useState(() => new CameraLink());
   // The inspector lists those near its point, so they load when there is one.
-  const observationSet = state.inspect && state.layers.includes('coastline')
-    ? catalogue?.observations?.find((o) => o.layer === 'coastline')
-    : undefined;
-  const observations = useObservations(state.release, observationSet);
+  const observationSets = useMemo(
+    () => (state.inspect && state.layers.includes('coastline') ? (catalogue?.observations ?? []).filter((o) => o.layer === 'coastline') : []),
+    [catalogue, state.inspect, state.layers],
+  );
+  const observations = useObservations(state.release, observationSets);
   const reconstructionId = comparedReconstruction(catalogue, state, active);
   const vectors = useMemo(() => activeVectors(catalogue, state.layers), [catalogue, state.layers]);
   const [vectorError, setVectorError] = useState<string | null>(null);
@@ -369,7 +370,6 @@ export function App() {
           compare={compareActive}
           compareYear={state.compareYear}
           observations={observations}
-          observationSource={observationSet?.attribution ?? null}
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}
           peoples={peoples}

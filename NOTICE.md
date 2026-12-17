@@ -86,6 +86,31 @@ https://creativecommons.org/licenses/by/4.0/. The atlas changed them: it
 regridded them, added their change in height to GEBCO's terrain of today, and
 counts ice too thin to rest on the sea floor as floating.
 
+The sea-level records of GAPSLIP (`gapslip-2.1/` and
+`observations/gapslip-2.1.rsl.json` in a release) are adapted from GAPSLIP V2.1,
+the Global Archive of Paleo Sea Level Indicators and Proxies, by Evan J. Gowan,
+doi:10.5281/zenodo.10121689. Its author asks that users cite Gowan, E. J.
+(2023), GEUS Bulletin 53, 8355, doi:10.34194/geusb.v53.8355; Gowan, E. J. et
+al. (2022), Nature Communications, doi:10.1038/s41467-022-33954-x; and Gowan,
+E. J. et al. (2021), Nature Communications 12, 1199,
+doi:10.1038/s41467-021-21469-w. They are available under CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/. The atlas changed them: it
+keeps only local records as old as the reconstructions reach, drops the global proxy
+estimates and the records of Baranskaya et al. 2018 and Mann et al. 2019, which
+were deposited under a non-commercial licence, assumes 1950 as present for ages
+not from radiocarbon, and adds the sea level that each reconstruction gives at
+each record, with the difference. No terms are added to the licence.
+
+The sea-level records of Hibbert et al. (`hibbert-2018/` and
+`observations/hibbert-2018.rsl.json` in a release) are adapted from Hibbert, F.
+D., Williams, F. H., Fallon, S. J. and Rohling, E. J. (2018), "A database of
+biological and geomorphological sea-level markers from the Last Glacial Maximum
+to present", Scientific Data 5, 180088, doi:10.1038/sdata.2018.88, data
+doi:10.6084/m9.figshare.5367880 (CC BY 4.0). The atlas left out the markers the
+authors rejected and those GAPSLIP already holds, kept those as old as the
+reconstructions reach, and added each reconstruction's sea level. They are available under CC
+BY-SA 4.0. The original reference of each marker is in the authors' workbook.
+
 The houses, streets and trees of Rome (`rome/` in a release) are derived from
 OpenStreetMap, © OpenStreetMap contributors, and are available under the Open
 Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/. Their
