@@ -365,6 +365,17 @@ One of the same ten, with Tenochtitlan and Tlatelolco on their islands in Lake T
 - **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, with 1.8 ms of drawing a frame at a phone's size and 3.4 ms on a large sharp screen, about 3 million triangles. Cairo there takes 2.0 and 2.4 ms. It has not been measured on an M1 or a real phone.
 - **Size:** 28 MB on disk for all dates, most of it the 709,000 houses of today.
 
+## The city of Delhi (2026-12-17)
+
+One of the same ten, with the cities that were built one after another between the Ridge and the Yamuna. It runs from 1000 BCE to today in 28 stages: Lal Kot, Qila Rai Pithora, Siri, Tughlaqabad, Jahanpanah, Firozabad, Purana Qila, Shahjahanabad and New Delhi.
+
+- **What is known:** 125 landmarks are placed and sized by published figures, and 36 lesser mosques have the place and size they have today. The walls of Lal Kot, Tughlaqabad's citadel, the Red Fort and a stretch of Shahjahanabad's are OpenStreetMap's. The palace in the Red Fort before 1857, with its courts, gardens, channels and streets, follows a public-domain plan in Murray's handbook of 1911, fitted to the halls that stand to about 15 metres. Today's house outlines are those of Overture Maps, mostly from Google Open Buildings, and the streets and the river are OpenStreetMap's.
+- **What is estimated:** no open map of the old cities was found, so the lost walls of Qila Rai Pithora, Siri, Jahanpanah, Tughlaqabad and Shahjahanabad, the outlines of the towns and how full they were in each century are drawn by hand after what stands and after general knowledge. Every house from before our time is made up. The Yamuna's course from 1866 to 1930 follows a map of about 1911, which shows its bed still at the Red Fort's walls. Its earlier courses, and the sizes and ends of the old tanks, are guesses. The 60 villages stand where urban villages of the same name are today, but which there were in each century and how large they were are guesses. Few of today's houses have a known height or year, so most take them from satellites. In the Red Fort, the rooms around the courts and the houses of the household and the women's palaces are laid out by rule, and today's buildings in the fort take years by their size: the large ones 1859 to 1865, those of 250 to 600 square metres the army's years to 1945, and the small ones 1950 to 2005.
+- **Known flaws:** Tughlaqabad lies 11 km from the city's middle, where its ground fades into the atlas's landscape. The fields of that landscape show through the lake of 1324 as faint straight lines. From 25 km up, the colour of the state that held Delhi tints the whole view, so years differ in colour.
+- **Left out:** the map of Shahjahanabad of the 1840s that a historical GIS project traced, which is not published, and declassified satellite pictures, which are not free.
+- **Speed** on a Linux desktop with a graphics card, while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with up to 2 million triangles drawn in under 2 ms a frame. It has not been measured on an M1 or a real phone.
+- **Size:** 22 MB on disk for all dates.
+
 ## The city of Beijing (2026-12-17)
 
 One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages, through Youzhou, the Liao's Yanjing, the Jin's Zhongdu, Kublai Khan's Dadu, and the Beijing of the Ming and the Qing.
