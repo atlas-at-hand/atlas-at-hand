@@ -472,6 +472,15 @@ One of the great capitals, from the village of Amsa about 4000 BCE to today in 2
 - **Speed** on a Linux machine with a desktop graphics card while the map turns over the old city: 60 frames a second at a phone's size and on a large sharp screen, with 1.8 to 2.3 milliseconds of drawing a frame and 3.6 to 5.1 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of St Petersburg (2026-12-17)
+
+A capital of Mats's choice after the ten, from the Neva delta in 1000 CE to today in 30 stages: Landskrona, the Swedish fort of Nyenschantz and the town of Nyen, Peter's fortress and Admiralty, the three avenues, the palaces of the 18th century, the floods, the industrial city, the siege, the Soviet blocks and the land won from the Gulf.
+
+- **What is known:** 112 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap, among them the Winter Palace in its three colours, Saint Isaac's, the Kazan Cathedral, Smolny and the Peter and Paul Cathedral with its spire. About 150 lesser churches have their place and size from the map. Today's streets, water and 63,000 house outlines are OpenStreetMap's, and many houses have their floors there.
+- **What is estimated:** every house that is gone. Log houses, and plastered brick ones where and when brick was required, stand along today's streets from the year the town reached a place, which is drawn by hand for eight dates. The fires of 1737 and 1862, the flood of 1824 and the firewood of the siege end some of them. Nyen and the villages are laid out by rule where later maps and names put them, and so are the timber houses in the yards of Nyenschantz and of the Peter and Paul Fortress before 1765. The forts' ramparts follow the traces of the map and of Swedish plans, and the year each bastion of Peter and Paul was rebuilt in brick is published for some and guessed for the rest. The land won from the Gulf, the canals that were dug and filled, the moats and the ditches are drawn by hand, the moats wider than they may have been so that they show from above. Only 3,000 of today's houses have a year in the map, so the rest take one from rules and satellites. The city's register of house years could not be reached and is not used.
+- **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (2.5 to 2.6 ms a frame, 3.5 to 5.3 million triangles) and on a large sharp screen (2.8 to 3.7 ms, 3.8 to 6 million). The town of 1850 to 1910 has the most triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 19 MB on disk for all dates. Deriving takes about 10 minutes.
+
 ## The city of Berlin (2026-12-17)
 
 One of the great capitals, from a Bronze Age village at Lichterfelde in 1000 BCE to today in 31 stages, through the Slavic castles of Spandau and Köpenick, the twin towns of Berlin and Cölln, the fortress of the Great Elector, the royal capital, the tenements of the empire, the Nazi years and the bombing, the divided city with its Wall, and the capital again.

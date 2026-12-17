@@ -30,9 +30,20 @@ def heights(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """For each place, how high the houses of its hectare were in 2018 on average, in metres, or 0."""
     lon, lat = place.to_globe(x, y)
     east, north = (np.array(v) for v in transform("EPSG:4326", ghsl_height.CRS, lon, lat))
-    file = ghsl_height.name(ghsl_built.tile_of(east.mean(), north.mean()))
-    values = cells(ghsl_built.raster(raw_path(data_dir, city.lock(ghsl_height.SOURCE_ID).get(file).sha256), file), east, north)
+    lock = city.lock(ghsl_height.SOURCE_ID)
+    values = by_tile(east, north, lambda tile: ghsl_built.raster(raw_path(data_dir, lock.get(ghsl_height.name(tile)).sha256), ghsl_height.name(tile)))
     return np.where(values == ghsl_height.NODATA, 0, values)
+
+
+def by_tile(east: np.ndarray, north: np.ndarray, raster) -> np.ndarray:
+    """The value of the cell that each place lies in, from the tile that holds it. Most cities lie in one tile, and St
+    Petersburg in two."""
+    tiles = np.array([ghsl_built.tile_of(e, n) for e, n in zip(east.tolist(), north.tolist(), strict=True)])
+    out = np.zeros(len(east))
+    for tile in np.unique(tiles).tolist():
+        inside = tiles == tile
+        out[inside] = cells(raster(tile), east[inside], north[inside])
+    return out
 
 
 def shares(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -40,11 +51,8 @@ def shares(data_dir: Path, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     lon, lat = place.to_globe(x, y)
     east, north = (np.array(v) for v in transform("EPSG:4326", ghsl_built.CRS, lon, lat))
     lock, out = city.lock(ghsl_built.SOURCE_ID), []
-    # A city lies in one tile.
-    tile = ghsl_built.tile_of(east.mean(), north.mean())
     for epoch in ghsl_built.EPOCHS:
-        file = ghsl_built.name(epoch, tile)
-        values = cells(ghsl_built.raster(raw_path(data_dir, lock.get(file).sha256), file), east, north)
+        values = by_tile(east, north, lambda tile, epoch=epoch: ghsl_built.raster(raw_path(data_dir, lock.get(ghsl_built.name(epoch, tile)).sha256), ghsl_built.name(epoch, tile)))
         out.append(np.where(values == ghsl_built.NODATA, 0, values))
     return np.maximum.accumulate(np.array(out), axis=0).T
 

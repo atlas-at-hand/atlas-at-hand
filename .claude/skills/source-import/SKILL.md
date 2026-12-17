@@ -217,6 +217,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The Kremlin wall is a multipolygon of 16 pieces between the towers (r17256358), and other pieces of wall are `building=wall`. Some monasteries' whole grounds are `building=monastery`. Leave both out of the houses (`derivations/moscow/modern.py`).
 - The Vodootvodny Canal is only `waterway` lines inside the river's area, with no area of its own.
 
+### openstreetmap-northwestern-russia-2026
+
+- The Northwestern Federal District from Geofabrik, as it was on 1 January 2026. St Petersburg is well mapped: of its 181,320 buildings in the 26 km square, 83,205 have `building:levels`, 3,097 a `start_date` and 7,267 a `height`. The coastline of the Gulf is drawn, so the sea comes from it (`shores.sea`).
+- The Peter and Paul Fortress's grounds are r227969, the edge of its bastions. Most canals are areas named for the canal, and the Neva's arms are `water=river` areas.
+- The city's own register of houses with their years (data.gov.spb.ru, "technical and economic passports of apartment buildings") could not be reached from here and its licence was not checked, so it is not used.
+
 ### openstreetmap-shaanxi-2026
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
