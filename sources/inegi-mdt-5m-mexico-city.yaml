@@ -1,0 +1,31 @@
+id: inegi-mdt-5m-mexico-city
+name: INEGI's terrain models of 5 metres, Mexico City
+version: Twenty charts of 1:10,000 (E14A29D4 to E14A39F2), editions of 2011 and 2017 to 2021, as served in December 2026
+reviewed_on: 2026-12-17
+url: https://www.inegi.org.mx/app/geo2/elevacionesmex/
+doi:
+  unknown: INEGI gives none. Each chart has its own number in INEGI's catalogue, which the importer lists.
+citation: >-
+  INEGI, Instituto Nacional de Estadística y Geografía (2011 to 2021). Modelo Digital de Elevación tipo terreno con
+  resolución de 5 m, cartas E14A29D4 to E14A39F2. https://www.inegi.org.mx/app/geo2/elevacionesmex/.
+licence: Términos de Libre Uso de la Información del INEGI
+licence_url: https://www.inegi.org.mx/inegi/terminos.html
+# The terms let anyone copy, share, adapt and sell the information, also commercially, if they name INEGI as the source.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: Mexico. The atlas fetches the 20 charts that cover about 28 by 28 kilometres around the Zócalo.
+temporal_coverage: The northern row of charts was measured about 2008 to 2011, the rest from satellite pictures of about 2017 to 2021.
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 5 metres
+cell_registration: centre
+horizontal_crs: UTM zone 14 north on ITRF92 (northern row) or ITRF2008 (the others), within a metre of EPSG:32614
+vertical_reference: Metres above mean sea level. The metadata name the North American Vertical Datum of 1988.
+method: >-
+  The northern row from laser points measured from aircraft (LiDAR), the others from points that cameras on satellites
+  measured in pairs of pictures. INEGI classified and filtered out buildings and trees and gridded the ground.
+uncertainty: >-
+  Not stated per chart. INEGI warns of errors in shadows, on steep slopes, under dense trees and fields, and of holes
+  under clouds that were filled by triangles. Neighbouring charts of different years may differ where water came and went.
+  The city sinks by up to tens of centimetres a year, so the ground is that of the years measured.

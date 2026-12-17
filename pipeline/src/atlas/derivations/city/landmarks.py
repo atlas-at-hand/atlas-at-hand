@@ -22,6 +22,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
          "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
          "muqarnas", "shaheed", "swords", "shield", "pod",
+         "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -33,7 +34,10 @@ OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
+          "teocalli": 6, "ballcourt": 4, "baroque": 3,
           "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6}
+# The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
+TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
@@ -71,6 +75,16 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased"):
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind == "teocalli":
+        # The stair stands out of the front.
+        out = max(0.0, shape["depth"] * (TEOCALLI_TOP[1] / 2 - 0.04) + max(shape["height"] * TEOCALLI_RUN, 4) - shape["depth"] / 2)
+        if shape.get("round"):
+            return shapely.union_all([shapely.Point(x, y).buffer(shape["width"] / 2), place.rectangle(*_ahead(x, y, turn, shape["width"] / 2), shape["width"] * 0.4, out * 2 + 4, turn)])
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "ballcourt":
+        return place.rectangle(x, y, shape["width"], shape["length"], turn)
+    if kind == "baroque" and shape.get("atrium"):
+        return place.rectangle(*_ahead(x, y, turn, shape["atrium"] / 2), max(shape["width"] * 1.7, shape.get("transept", 0)), shape["depth"] + shape["atrium"], turn)
     if kind == "mausoleum":
         side = (shape.get("plinth") or [shape["side"] + (9 if shape.get("verandah") else 0)])[0]
         return place.rectangle(x, y, side, side, turn)
@@ -140,6 +154,11 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     return place.rectangle(x, y, width, depth, turn)
 
 
+def _ahead(x: float, y: float, turn: float, by: float) -> tuple[float, float]:
+    a = np.radians(turn)
+    return x + np.sin(a) * by, y + np.cos(a) * by
+
+
 def terraces(shape: dict, x: float, y: float, turn: float) -> list[tuple[BaseGeometry, float]]:
     """The slope under the seats of a theatre as rings with a level floor each, from the highest to the orchestra."""
     all_, inner, outer = footprint(shape, "whole", x, y, turn, None), shape["orchestra"] / 2, shape["diameter"] / 2
@@ -174,6 +193,10 @@ def top(shape: dict) -> float:
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
+    if shape["kind"] == "teocalli":
+        highs.append(shape["height"] + shape.get("shrine", shape["height"] * 0.25) * (1.3 if shape.get("round") else 1))
+    if shape["kind"] == "baroque":
+        highs.append(shape.get("towers", 0))
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     return float(max(highs))
