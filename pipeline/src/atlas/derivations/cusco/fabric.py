@@ -100,8 +100,8 @@ def homestead(lot: shapely.Polygon, start: int, end: int, rng: np.random.Generat
         shape = shapely.geometry.polygon.orient(shape)
         # Lots are small, so the houses of a farm may reach a little beyond its own.
         if room.contains(shape):
-            # Houses of the first years shown are there from the start.
-            first = start if start <= place.here().first + 20 else start + int(rng.integers(0, 15))
+            # Houses of the first years shown stand already, since the map raises a house over its first years.
+            first = start - 40 if start <= place.here().first + 20 else start + int(rng.integers(0, 15))
             out.append(roofed(Building(shape, "hut", rng.uniform(1.8, 2.4), first, end, seed=int(rng.integers(1, 32000)), paved=False), THATCH))
     inner = lot.buffer(-1.0)
     if out and rng.random() < 0.4 and inner.geom_type == "Polygon" and (wall := clean(courtyard(inner, 0.6), 0.3)) is not None and len(wall.interiors) == 1:
