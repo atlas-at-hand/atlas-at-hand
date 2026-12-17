@@ -168,6 +168,13 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
     return out
 
 
+def _placed(hall: shapely.Polygon, lot: shapely.Polygon, rng: np.random.Generator) -> shapely.Polygon:
+    """A hall moved off the middle of its lot and turned a little, if it still fits, so that rows of lots do not show."""
+    reach = 0.25 * (lot.area - hall.area) ** 0.5
+    moved = shapely.affinity.rotate(shapely.affinity.translate(hall, *rng.uniform(-reach, reach, 2)), rng.normal(0, 6))
+    return moved if lot.contains(moved) else hall
+
+
 def _largest(shape: BaseGeometry) -> shapely.Polygon | None:
     parts = [p for p in place.polygons(shape) if p.area > 12]
     if not parts:
@@ -185,13 +192,14 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         # Shophouses of two or three storeys with plastered fronts.
         return roofed(Building(shape, "plastered", rng.uniform(6.6, 10.4), start, end, seed=seed), 0.42)
     if style == "court":
-        # Halls of the court under glazed tiles, and the offices of state under grey ones, around their yards.
-        hall = courtyard(shape, 8) if throw < 0.25 else inner(shape, 0.45, long=1.8)
-        kind = "palatial" if rng.random() < 0.15 else "jiin"
+        # Halls and offices of the court under grey tiles, of brick or of dark wood, each placed a little differently in
+        # its yard. The great halls under glazed tiles are landmarks.
+        hall = courtyard(shape, 8) if throw < 0.1 else _placed(inner(shape, rng.uniform(0.22, 0.45), long=rng.uniform(1.4, 2.4)), shape, rng)
+        kind = "jiin" if rng.random() < 0.4 else "siheyuan"
         return roofed(Building(hall, kind, rng.uniform(6, 9), start, end, seed=seed), 0.55)
     if style == "barracks":
-        # Long halls of the garrison under grey tiles, in rows.
-        return roofed(Building(inner(shape, 0.5, long=3.0), "jiin", rng.uniform(4.5, 5.5), start, end, seed=seed), 0.6)
+        # Long halls of the garrison, of earth under grey tiles.
+        return roofed(Building(_placed(inner(shape, rng.uniform(0.35, 0.5), long=3.0), shape, rng), "rammed", rng.uniform(4.5, 5.5), start, end, seed=seed), 0.6)
     if style == "stalls":
         # The stalls of a market under thatch, close together on beaten earth.
         return roofed(Building(inner(shape, 0.6, long=1.4), "kayabuki", rng.uniform(2.6, 3.2), start, end, seed=seed), 0.7)

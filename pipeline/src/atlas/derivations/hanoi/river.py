@@ -23,8 +23,9 @@ from atlas.importers.osm import Feature
 SMALLEST = 400
 # The river's arms are larger than this, in square metres. Smaller water of its kind is a stream or a canal.
 ARM = 200_000
-# The years until which the water is drawn anew. Each pond and lake that comes or goes does so at one of them.
-AGES = (1009, 1427, 1619, 1804, 1888, 1895, 1924, 1945, 1959, 1974, 1985, 1995, 2004, 2011, 2018)
+# The years until which the water is drawn anew. Each pond, lake and moat that comes or goes does so at one of them;
+# a moat dug in 621 needs 620, or it is water in every year before the first age.
+AGES = (620, 766, 1009, 1013, 1427, 1619, 1804, 1888, 1895, 1899, 1924, 1945, 1959, 1974, 1985, 1995, 2004, 2011, 2018)
 
 
 def today(features: list[Feature], inland: list[shapely.Polygon]) -> tuple[BaseGeometry, BaseGeometry]:
@@ -116,7 +117,16 @@ def lakes(features: list[Feature], geography: dict) -> list[Lake]:
         else:
             shape = rough(natural(place.area(gone["area"]), gone["name"]), 4, 80)
         out.append(Lake(shape, place.year(gone["from"]), place.year(gone["to"])))
+    out += [Lake(moat(wall), place.year(wall["from"]), place.year(wall["to"])) for wall in geography["walls"] if "moat" in wall]
     return out
+
+
+def moat(wall: dict) -> BaseGeometry:
+    """The water outside a wall, `moat` metres wide, a metre beyond its foot. Outside is the side whose line is longer."""
+    line = place.line(wall["points"])
+    off = wall["width"] / 2 + 1 + wall["moat"] / 2
+    side = max((line.offset_curve(sign * off) for sign in (1, -1)), key=lambda s: s.length)
+    return side.buffer(wall["moat"] / 2, cap_style="flat")
 
 
 # Waves along a natural shore: their lengths as shares of the lake's size, and their weights.

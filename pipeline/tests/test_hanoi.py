@@ -90,3 +90,19 @@ def test_a_lake_drawn_as_a_square_gets_a_natural_shore():
     side = np.array([lake.exterior.distance(shapely.Point(200 + d, 0)) for d in range(-150, 151, 50)])
     assert side.std() > 3
     assert river.natural(square, "Pond").equals(lake)
+
+
+def test_a_moat_lies_outside_its_wall():
+    ring = [spot(x, y) for x, y in ((-200, -200), (200, -200), (200, 200), (-200, 200), (-200, -200))]
+    water = river.moat({"points": ring, "width": 20, "moat": 12})
+    # Outside the bank's foot, 11 to 23 metres from the wall's line, and nowhere inside.
+    assert water.contains(shapely.Point(217, 0)) and water.contains(shapely.Point(0, -217))
+    assert not water.intersects(shapely.box(-205, -205, 205, 205).buffer(-1))
+
+
+def test_each_moat_comes_and_goes_at_an_age_of_the_water():
+    walls = [w for w in place.content("geography")["walls"] if "moat" in w]
+    assert walls
+    for wall in walls:
+        assert wall["from"] - 1 in river.AGES, wall["name"]
+        assert wall["to"] == "now" or wall["to"] - 1 in river.AGES, wall["name"]

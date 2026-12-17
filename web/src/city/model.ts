@@ -286,7 +286,7 @@ export type Shape =
   | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
   | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
   | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
-  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green'; floor?: 'gravel' | 'brick' | 'earth' }
   | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   /**
    * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the

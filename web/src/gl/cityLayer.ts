@@ -612,8 +612,10 @@ export class CityLayer {
     gl.bindVertexArray(this.made!.solids);
     // Arches one can look through show their far side.
     gl.disable(gl.CULL_FACE);
+    const linesBelow = GROUNDS[this.city.id].linesBelow ?? Infinity;
     for (const run of this.made!.runs) {
       if (this.year < run.from || this.year >= run.to) continue;
+      if (run.along && eye.height > linesBelow) continue;
       if (culled && !sees(eye, run.x, run.y, run.z, run.reach + 90)) continue;
       gl.uniform1f(program.at('glow'), run.landmark !== null && run.landmark === this.lit ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, run.first, run.count);

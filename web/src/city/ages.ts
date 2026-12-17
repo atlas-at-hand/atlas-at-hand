@@ -49,6 +49,8 @@ export interface Ground {
   lawns?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
   waysBelow?: number;
+  /** Above which height in metres walls, banks and bridges along lines are left out, where they would draw thin lines across the fields. */
+  linesBelow?: number;
   /** Around which middle the yards before our time are fewest, and between which distances from it they come (YARDS_AROUND). */
   yardsAround?: readonly [x: number, y: number, from: number, to: number];
 }
@@ -600,6 +602,10 @@ export const GROUNDS: Record<CityId, Ground> = {
     canals: 1,
     // Reeds and pools only in the lowest ground.
     wetland: [6, 8, 9_000, 13_000],
+    // Roads across the fields with nothing beside them would draw lines from high up.
+    waysBelow: 7_000,
+    // Walls, dikes and ramparts too, which from higher up are lines a pixel wide.
+    linesBelow: 7_000,
     // Fewest gardens behind the houses in the old quarter, the most from 450 m around it.
     yardsAround: [360, 110, 60, 450],
     // Thatch and brown tiles, then concrete and red and grey roofs.
