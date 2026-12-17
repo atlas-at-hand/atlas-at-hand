@@ -42,9 +42,6 @@ GAP, SPELL = 25, 15
 PIECE = 120.0
 # From this year on, the streets of the plan are at most so wide.
 NARROWED, NARROW = 1250, 9.0
-# The roads across the empty west that stayed in use, as paths of this width: Sanjō and Shijō to Saga and Matsuo,
-# Shichijō to Katsura, and the Suzaku avenue to the south.
-KEPT, PATH = {"Sanjō", "Shijō", "Shichijō", "Suzaku"}, 5.0
 LANES = {"residential", "living_street", "pedestrian", "unclassified", "tertiary", "footway", "path", "service"}
 PATHS = {"footway", "path", "service", "pedestrian"}
 # Today's avenues that were cleared of houses against fire in 1945, and the year the other wide streets were.
@@ -235,8 +232,8 @@ def _beyond(features: list[Feature], area: BaseGeometry) -> list[shapely.LineStr
 
 def streets(geography: dict, features: list[Feature], houses: list[Building]) -> list[dict]:
     """The streets of the old plan, and of the medieval towns beyond it, each piece for the years in which houses stood
-    beside it. Where nobody lived the streets went back to the fields, but for a few roads across the empty west of the
-    plan, which stay as paths. In the Middle Ages fields and houses took most of the width of the great avenues."""
+    beside it. Where nobody lived the streets went back to the fields. In the Middle Ages fields and houses took most of
+    the width of the great avenues."""
     first = min(place.year(e["levels"][0][0]) for e in geography["heian"])
     years = np.arange(first, STREETS_UNTIL)
     palace: set[tuple] = set()
@@ -245,27 +242,27 @@ def streets(geography: dict, features: list[Feature], houses: list[Building]) ->
             for spec in entry["blocks"]:
                 for side in (["east", "west"] if spec["side"] == "both" else [spec["side"]]):
                     palace |= {key for key, _ in grid.blocks(side, spec["rows"], spec["columns"])}
-    # Each piece: its line, its width, how deep the houses beside it reach, and whether it stays as a path.
-    pieces = [(street.line, street.width, DEEP, street.name in KEPT) for street in grid.streets() if not all(key in palace for key in street.beside)]
+    # Each piece: its line, its width, and how deep the houses beside it reach.
+    pieces = [(street.line, street.width, DEEP) for street in grid.streets() if not all(key in palace for key in street.beside)]
     plan = _plan()
     for entry in geography["medieval"]:
         for line in _beyond(features, place.area(entry["area"]).difference(plan)):
             cuts = np.linspace(0, line.length, max(2, round(line.length / PIECE) + 1))
-            pieces += [(substring(line, a, b), STREET_HALF * 2, MEDIEVAL_DEEP, False) for a, b in itertools.pairwise(cuts)]
+            pieces += [(substring(line, a, b), STREET_HALF * 2, MEDIEVAL_DEEP) for a, b in itertools.pairwise(cuts)]
     # The walls of the temples on the plan stand alone and keep no street open.
     temples = shapely.union_all([shape.buffer(1) for shape, _, _ in precincts(geography)])
     # Nor do the farmhouses of the villages, which had their own paths.
     early = [b for b in houses if b.start < STREETS_UNTIL and b.kind != "kayabuki" and not temples.contains(b.shape)]
     starts = np.clip(np.array([b.start for b in early]) - first, 0, len(years))
     ends = np.clip(np.array([b.end for b in early]) - first, 0, len(years))
-    zones = [line.buffer(width / 2 + deep + 4, cap_style="flat") for line, width, deep, _ in pieces]
+    zones = [line.buffer(width / 2 + deep + 4, cap_style="flat") for line, width, deep in pieces]
     which, found = shapely.STRtree([b.shape for b in early]).query(zones, predicate="intersects")
     count = np.zeros((len(pieces), len(years) + 1), int)
     np.add.at(count, (which, starts[found]), 1)
     np.add.at(count, (which, ends[found]), -1)
     lived = _together(pieces, np.cumsum(count, axis=1)[:, :-1] >= BESIDE)
     groups: dict[tuple, list] = {}
-    for (line, width, _, kept), on in zip(pieces, lived, strict=True):
+    for (line, width, _), on in zip(pieces, lived, strict=True):
         if width > STREET_HALF * 2:
             # The whole plan was laid out at once, and its streets stood open for a generation before the wards filled or emptied.
             on = on | (years < LAID_OUT)
@@ -273,8 +270,6 @@ def streets(geography: dict, features: list[Feature], houses: list[Building]) ->
         runs = []
         for start, end in _runs(on, years):
             runs += [(start, min(end, NARROWED), width), (max(start, NARROWED), end, min(width, NARROW))]
-        if kept:
-            runs += [(start, end, PATH) for start, end in _runs(~on & (years >= LAID_OUT), years)]
         for start, end, wide in runs:
             if end > start:
                 groups.setdefault((start, end, round(wide, 1)), []).append(line)

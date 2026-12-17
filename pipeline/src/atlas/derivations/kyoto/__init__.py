@@ -52,7 +52,7 @@ METHOD = (
     "its streets, in the Middle Ages houses on the fronts of the old blocks and, beyond the old plan, along today's streets, and after "
     "Hideyoshi the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. A town "
     "fills from its busy streets out, in patches, and thins out at its edge and along the roads out of it. A street of the old plan "
-    "shows while houses stand beside it, and a few roads across the empty west stay as paths. The precincts of the great temples "
+    "shows while houses stand beside it. The precincts of the great temples "
     "hold trees and no houses from their founding. Burned houses stand again on their lots, about half of them a year after the "
     "fire. The woods of the hills are today's, at every date. "
     "Beyond 4 km from the middle, small outlines are left out."
