@@ -126,8 +126,11 @@ export interface Catalogue {
   vectors?: VectorSet[];
 }
 
+/** Where the releases lie: the dev server's /data/ unless the build names another place, such as the published bucket. */
+const DATA = (import.meta.env.VITE_DATA_URL ?? '/data').replace(/\/$/, '');
+
 export function dataUrl(release: string, relativePath: string): string {
-  return `/data/${release}/${relativePath}`;
+  return `${DATA}/${release}/${relativePath}`;
 }
 
 /** Load a release's catalogue. Returns null when the release has none. */

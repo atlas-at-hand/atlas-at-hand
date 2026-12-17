@@ -93,7 +93,8 @@ export const DEFAULT_STATE: MapState = {
   year: MIN_YEAR,
   layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names', 'cities'],
   mode: 'globe',
-  release: 'dev',
+  // A published build names its release; links can still ask for another with r=.
+  release: import.meta.env.VITE_RELEASE ?? 'dev',
   reconstruction: null,
   variants: {},
   inspect: null,
