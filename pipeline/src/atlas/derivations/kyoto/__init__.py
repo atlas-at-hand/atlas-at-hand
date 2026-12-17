@@ -42,7 +42,7 @@ METHOD = (
     "the growth of the built-up ground since. A low house of wood in the old city stands since before 1945 in about one case of three. "
     "Earlier houses are laid out by rule: in Heian-kyō a court family's mansion on a whole block or the houses of commoners along "
     "its streets, later the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. "
-    "Beyond 5 km from the middle, small outlines are left out."
+    "Beyond 4 km from the middle, small outlines are left out."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years of most houses since then are "
@@ -79,34 +79,40 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # No house ever stood in the old ponds and moats. Reservoirs made since take the houses of their place below.
     old_water = shapely.union_all([shape for until, shape in water.ages if until < 1950])
     closed = shapely.union_all([old_water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
-    # Today's houses and those of Heian-kyō take minutes each, so forked copies of this process make them beside the rest.
-    # They fork before any thread starts, and read what they need from SHARED rather than having it sent.
-    SHARED.update(data_dir=data_dir, features=features, geography=geography, closed=closed, taken={e["osm"] for e in entries if "osm" in e})
-    making = ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("fork"))
-    made_today, made_heian, made_medieval = making.submit(_today), making.submit(_heian), making.submit(_medieval)
+    cuts = [*fabric.cleared_ways(features, rail=1877), (shapely.union_all([s for s, _ in green]), 1950)]
+    # Today's houses, those of Heian-kyō and those of the towns take minutes, so forked copies of this process make them
+    # beside the rest, the towns one quarter each. They fork before any thread starts, and read what they need from SHARED
+    # rather than having it sent.
+    SHARED.update(data_dir=data_dir, features=features, geography=geography, closed=closed, cuts=cuts, taken={e["osm"] for e in entries if "osm" in e})
+    names = [entry["name"] for entry in geography["towns"]]
+    making = ProcessPoolExecutor(2 + TODAY + len(names), mp_context=multiprocessing.get_context("fork"))
+    made_today = [making.submit(_today, part) for part in range(TODAY)]
+    made_heian, made_medieval = making.submit(_heian), making.submit(_medieval)
+    made_towns = [making.submit(_towns, name) for name in names]
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, water)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
-    squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]] + fabric.precincts(geography)
+    squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
+    # The precincts on the old plan hold no houses, and their ground stays grass around the halls.
+    precincts = fabric.precincts(geography)
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, water.today)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
-    cuts = [*fabric.cleared_ways(features, rail=1877), (shapely.union_all([s for s, _ in green]), 1950)]
-    later = [*fabric.towns(geography, features, closed, cuts), *fabric.villages(geography, closed, features)]
+    later = [*fabric.villages(geography, closed, features), *(b for made in made_towns for b in made.result())]
     near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in [*geography["medieval"], *geography["towns"]]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"]),
                               shapely.box(-2000, -2400, 1700, 3000)])
-    standing = landmarks.cleared(made_today.result(), [*taken, *strips])
+    standing = landmarks.cleared([b for made in made_today for b in made.result()], [*taken, *strips])
     early = [*made_heian.result(), *made_medieval.result()]
     before = [*landmarks.replaced(early, later), *later, *fabric.country(every_water, near)]
     making.shutdown()
     SHARED.clear()
-    before = landmarks.cleared(before, [*taken, *squares, *strips])
+    before = landmarks.cleared(before, [*taken, *squares, *precincts, *strips])
     before = fabric.settled(before, standing, np.random.default_rng(1945))
     houses = [*standing, *landmarks.replaced(before, standing)]
     # A palace leaves bare ground behind, not grass.
@@ -119,7 +125,7 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     roads = today.ways(features, shapely.prepared.prep(old_town), cKDTree(middles), starts, rail_from=1877, old_from=PAVED, motorways_from=1963,
                        water=water.today.buffer(-3), tolerance=1.5)
     # Before they were paved, the streets of the old city were of earth and narrower.
-    earthen = [{**r, "from": LATER, "to": PAVED, "width": 6, "surface": "earth"} for r in roads if r["from"] == PAVED and r["surface"] != "rail"]
+    earthen = [{**r, "from": fabric.STREETS_UNTIL, "to": PAVED, "width": 6, "surface": "earth"} for r in roads if r["from"] == PAVED and r["surface"] != "rail"]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1950) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 8000]
     planted = trees.plant(green, avenues, geography, every_water, houses + city.taken_land(taken))
     tiles = write(folder / "tiles", houses, planted, heights)
@@ -127,7 +133,7 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     parts = {
         "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines,
-        "ways": [*fabric.streets(geography), *city.streets(geography["streets"], every_water), *earthen, *roads],
+        "ways": [*fabric.streets(geography, features), *city.streets(geography["streets"], every_water), *earthen, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     drawing.shutdown()
@@ -138,11 +144,17 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
 
 SHARED: dict = {}
+# Today's buildings are made in so many parts side by side.
+TODAY = 8
 
 
-def _today() -> list:
-    rows = modern.outlines(SHARED["data_dir"], SHARED["features"], SHARED["taken"])
-    return modern.buildings(rows, SHARED["data_dir"], SHARED["geography"], SHARED["features"])
+def _today(part: int) -> list:
+    rows = modern.outlines(SHARED["data_dir"], SHARED["features"], SHARED["taken"], part, TODAY)
+    return modern.buildings(rows, SHARED["data_dir"], SHARED["geography"], SHARED["features"], seed=1950 + part)
+
+
+def _towns(name: str) -> list:
+    return fabric.towns(SHARED["geography"], SHARED["features"], SHARED["closed"], SHARED["cuts"], name)
 
 
 def _heian() -> list:
@@ -150,7 +162,7 @@ def _heian() -> list:
 
 
 def _medieval() -> list:
-    return fabric.medieval(SHARED["geography"], SHARED["closed"])
+    return fabric.medieval(SHARED["geography"], SHARED["closed"], SHARED["features"])
 
 
 STEPS = {"city": kyoto}

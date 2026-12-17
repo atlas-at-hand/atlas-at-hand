@@ -39,12 +39,16 @@ LOW, SMALL = 10.5, 260
 SAME = 2.0
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[tuple[today.Outline, bool | None, float | None]]:
-    """Every building of today but the landmarks', with whether it is solid and its measured height, where known."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], part: int = 0, parts: int = 1) -> list[tuple[today.Outline, bool | None, float | None]]:
+    """Every building of today but the landmarks', with whether it is solid and its measured height, where known.
+
+    With `parts`, only every so many buildings from the one numbered `part`, so that several processes can share the work.
+    """
     path = raw_path(data_dir, city.lock(SOURCE_ID).get(plateau_kyoto.FILE).sha256)
     west, south = place.to_globe(-place.HALF, -place.HALF)
     east, north = place.to_globe(place.HALF, place.HALF)
-    houses = [h for h in plateau_kyoto.read(path, (west, south, east, north)) if not h.open]
+    every = [h for h in plateau_kyoto.read(path, (west, south, east, north)) if not h.open]
+    houses = every[part::parts]
     shapes = place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms
     out = []
     for house, shape in zip(houses, shapes, strict=True):
@@ -53,8 +57,8 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[t
             if outline is not None:
                 out.append((today.Outline(f"{house.id}.{part}", {"building": "yes"}, outline, outline.centroid), house.solid, house.height))
     # Only OpenStreetMap's buildings away from PLATEAU's are needed, and finding them first in degrees saves planing the rest.
-    tree = shapely.STRtree([h.shape for h in houses])
-    candidates = [f for f in features if "building" in f.tags and f.shape.geom_type.endswith("Polygon")]
+    tree = shapely.STRtree([h.shape for h in every])
+    candidates = [f for f in features if "building" in f.tags and f.shape.geom_type.endswith("Polygon")][part::parts]
     near, _ = tree.query([f.shape for f in candidates], predicate="dwithin", distance=SAME / 111_000)
     alone = np.ones(len(candidates), bool)
     alone[near] = False

@@ -48,24 +48,24 @@ heian:
   - name: North of the left capital
     mansions: 0.45
     blocks: [{side: east, rows: [0, 13], columns: [4, 15]}]
-    levels: [[794, 0], [810, 0.35], [900, 0.6], [1000, 0.75], [1100, 0.75], [1177, 0.7], [1220, 0.55], [1300, 0.4], [1350, 0]]
+    levels: [[794, 0.25], [800, 0.4], [810, 0.45], [900, 0.6], [1000, 0.75], [1100, 0.75], [1177, 0.7], [1220, 0.55], [1300, 0.4], [1350, 0]]
   - name: Middle of the left capital
     mansions: 0.12
     blocks: [{side: east, rows: [10, 21], columns: [0, 3]}, {side: east, rows: [14, 21], columns: [4, 15]}]
-    levels: [[794, 0], [810, 0.3], [900, 0.5], [1000, 0.65], [1100, 0.6], [1177, 0.5], [1220, 0.45], [1300, 0.35], [1350, 0]]
+    levels: [[794, 0.15], [800, 0.25], [810, 0.35], [900, 0.5], [1000, 0.65], [1100, 0.6], [1177, 0.5], [1220, 0.45], [1300, 0.35], [1350, 0]]
   - name: South of the left capital
     mansions: 0.05
     blocks: [{side: east, rows: [22, 37], columns: [0, 15]}]
-    levels: [[794, 0], [820, 0.25], [900, 0.4], [1000, 0.35], [1100, 0.25], [1200, 0.18], [1300, 0.08], [1400, 0.02], [1450, 0]]
+    levels: [[794, 0.03], [800, 0.15], [820, 0.3], [900, 0.4], [1000, 0.35], [1100, 0.25], [1200, 0.18], [1300, 0.08], [1400, 0.02], [1450, 0]]
   # The right capital lay low and wet, and its people left it from the 9th century on.
   - name: North of the right capital
     mansions: 0.2
     blocks: [{side: west, rows: [0, 13], columns: [4, 15]}, {side: west, rows: [10, 13], columns: [0, 3]}]
-    levels: [[794, 0], [810, 0.3], [850, 0.35], [900, 0.25], [980, 0.12], [1050, 0.06], [1150, 0.03], [1250, 0]]
+    levels: [[794, 0.05], [800, 0.25], [810, 0.3], [850, 0.35], [900, 0.25], [980, 0.12], [1050, 0.06], [1150, 0.03], [1250, 0]]
   - name: South of the right capital
     mansions: 0.04
     blocks: [{side: west, rows: [14, 37], columns: [0, 15]}]
-    levels: [[794, 0], [820, 0.2], [880, 0.15], [950, 0.06], [1050, 0.02], [1150, 0]]
+    levels: [[794, 0.02], [800, 0.12], [820, 0.2], [880, 0.15], [950, 0.06], [1050, 0.02], [1150, 0]]
 
 # The towns of the Middle Ages, along the streets of the old plan: houses on the front of each block, gardens and fields
 # behind them. The Ōnin war burned Kamigyō in 1467 and 1468, and Oda Nobunaga burned it again in 1573. The Tenbun riot of
@@ -150,7 +150,7 @@ towns:
     area: [[35.0190, 135.6760], [35.0190, 135.6830], [35.0130, 135.6830], [35.0130, 135.6760]]
   - name: Uji
     style: machiya
-    levels: [[1050, 0.1], [1600, 0.35], [1868, 0.45], [1950, 0.55]]
+    levels: [[1590, 0], [1600, 0.3], [1868, 0.45], [1950, 0.55]]
     area: [[34.8945, 135.7990], [34.8945, 135.8110], [34.8875, 135.8110], [34.8875, 135.7990]]
   - name: Ōtsu
     style: machiya
@@ -179,7 +179,7 @@ fires:
 # Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
 # size and shape. How many there were, and how large, is a guess.
 villages:
-  - {name: Saiin, at: [35.0009, 135.7282], radius: 170, levels: &old [[800, 0], [1000, 0.3], [1400, 0.4], [1700, 0.6], [1900, 0.7], [1950, 0.7], [1990, 0.3]]}
+  - {name: Saiin, at: [35.0009, 135.7282], radius: 170, levels: &old [[600, 0.12], [800, 0.2], [1000, 0.3], [1400, 0.4], [1700, 0.6], [1900, 0.7], [1950, 0.7], [1990, 0.3]]}
   - {name: Kisshōin, at: [34.9760, 135.7270], radius: 180, levels: *old}
   - {name: Kamitoba, at: [34.9626, 135.7441], radius: 170, levels: *old}
   - {name: Shimotoba, at: [34.9368, 135.7454], radius: 180, levels: *old}
@@ -188,6 +188,8 @@ villages:
   - {name: Katsura, at: [34.9863, 135.7056], radius: 190, levels: *old}
   - {name: Kawashima, at: [34.9728, 135.7016], radius: 160, levels: *old}
   - {name: Uzumasa, at: [35.0146, 135.7094], radius: 180, levels: *old}
+  # Before the town of Uji, the houses around the villas of the nobles and the bridge.
+  - {name: Uji, at: [34.8905, 135.8040], radius: 220, levels: [[700, 0.15], [1000, 0.3], [1599, 0.3], [1600, 0]]}
   - {name: Hanazono, at: [35.0204, 135.7220], radius: 140, levels: *old}
   - {name: Kinugasa, at: [35.0395, 135.7323], radius: 130, levels: *old}
   - {name: Takagamine, at: [35.0640, 135.7300], radius: 150, levels: [[1615, 0], [1630, 0.5], [1950, 0.6], [1990, 0.4]]}

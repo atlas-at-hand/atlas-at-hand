@@ -35,6 +35,8 @@ PATHS = {"footway", "path", "service", "pedestrian"}
 # Today's avenues that were cleared of houses against fire in 1945, and the year the other wide streets were.
 FIREBREAKS = ("五条通", "御池通", "堀川通")
 WIDENED = 1912
+# Half the width of a medieval street beyond the old plan.
+STREET_HALF = 3.0
 WIDE = {"secondary", "primary", "trunk"}
 FARMS = (((700, 1200, 1700, 1990), 260, (9, 14)),)
 ROADS = {"trunk", "primary", "secondary", "tertiary"}
@@ -127,17 +129,21 @@ def estate(quarter: Quarter, block: shapely.Polygon, rng: np.random.Generator) -
     return out
 
 
-def medieval(geography: dict, closed: BaseGeometry, seed: int = 1338) -> list[Building]:
-    """The towns of the Middle Ages: houses on the front of the old blocks, or by rule where the old plan did not reach."""
+def medieval(geography: dict, closed: BaseGeometry, features: list[Feature], seed: int = 1338) -> list[Building]:
+    """The towns of the Middle Ages: houses on the front of the old blocks, and beyond the old plan on the front of
+    today's streets, which there follow those of the time."""
     rng = np.random.default_rng(seed)
     every = [shape for side in ("east", "west") for _, shape in grid.blocks(side, (0, grid.ROWS - 1), (0, grid.COLUMNS - 1))]
     tree = shapely.STRtree(every)
+    plan = _plan()
     found = quarters(geography["medieval"], lot=120)
     for quarter in found:
         near = [every[i] for i in tree.query(quarter.area, predicate="intersects")]
-        if near:
-            fronts = shapely.union_all([b.difference(b.buffer(-MEDIEVAL_DEEP, join_style="mitre")) for b in near])
-            quarter.area = quarter.area.intersection(fronts)
+        beyond = quarter.area.difference(plan)
+        lines = _beyond(features, beyond)
+        band = shapely.union_all(lines).buffer(STREET_HALF + MEDIEVAL_DEEP).difference(shapely.union_all(lines).buffer(STREET_HALF)) if lines else shapely.Polygon()
+        fronts = shapely.union_all([b.difference(b.buffer(-MEDIEVAL_DEEP, join_style="mitre")) for b in near]) if near else shapely.Polygon()
+        quarter.area = shapely.union_all([quarter.area.intersection(plan).intersection(fronts), beyond.intersection(band)])
     styles = {entry["name"]: entry["style"] for entry in geography["medieval"]}
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
@@ -146,9 +152,26 @@ def medieval(geography: dict, closed: BaseGeometry, seed: int = 1338) -> list[Bu
     return laid_out(found, closed, geography["gardens"], build, turns=TURNS[:2], rng=rng, lot=120, block=900, lasts=LASTS)
 
 
-def streets(geography: dict) -> list[dict]:
-    """The streets of the old plan, each piece for the years in which a block beside it was lived in."""
-    years = np.arange(place.year(geography["heian"][0]["levels"][0][0]), STREETS_UNTIL)
+def _plan() -> shapely.Polygon:
+    """The ground of the old plan, out to the outer side of its edge streets."""
+    every = [shape for side in ("east", "west") for _, shape in grid.blocks(side, (0, grid.ROWS - 1), (0, grid.COLUMNS - 1))]
+    x0, y0, x1, _ = shapely.union_all(every).bounds
+    return shapely.box(x0, y0, x1, grid.NORTH)
+
+
+def _beyond(features: list[Feature], area: BaseGeometry) -> list[shapely.LineString]:
+    """Today's streets and lanes within `area`."""
+    if area.is_empty:
+        return []
+    shapely.prepare(area)
+    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in (LANES | WIDE) - PATHS]
+    return [part for line in lines if area.intersects(line) for part in shapely.get_parts(line.intersection(area)) if part.length > 20]
+
+
+def streets(geography: dict, features: list[Feature]) -> list[dict]:
+    """The streets of the old plan, each piece for the years in which a block beside it was lived in, and the streets of
+    the medieval towns beyond it."""
+    years = np.arange(min(place.year(e["levels"][0][0]) for e in geography["heian"]), STREETS_UNTIL)
     lived: dict[tuple, np.ndarray] = {}
     palace: set[tuple] = set()
     for entry in geography["heian"]:
@@ -180,6 +203,19 @@ def streets(geography: dict) -> list[dict]:
     for (start, end, width), lines in sorted(groups.items()):
         for piece in shapely.get_parts(shapely.line_merge(shapely.union_all(lines))):
             out.append({"from": start, "to": end, "width": width, "surface": "earth", "points": np.round(np.array(piece.coords), 1).tolist()})
+    plan = _plan()
+    for entry in geography["medieval"]:
+        lines = _beyond(features, place.area(entry["area"]).difference(plan))
+        if not lines:
+            continue
+        on = np.interp(years, *_levels(entry), left=0, right=0) > STREETS
+        edges = np.flatnonzero(np.diff(np.concatenate([[False], on, [False]]).astype(int)))
+        merged = shapely.get_parts(shapely.line_merge(shapely.union_all(lines)))
+        for a, b in zip(edges[::2], edges[1::2], strict=True):
+            for piece in merged:
+                if piece.geom_type == "LineString":
+                    out.append({"from": int(years[a]), "to": int(years[b - 1]) + 1, "width": STREET_HALF * 2, "surface": "earth",
+                                "points": np.round(np.array(piece.coords), 1).tolist()})
     return out
 
 
@@ -206,10 +242,14 @@ def cleared_ways(features: list[Feature], rail: int) -> list[tuple[BaseGeometry,
     return [(shapely.union_all(rails), rail), (shapely.union_all(breaks), 1945), (shapely.union_all(wide), WIDENED)]
 
 
-def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cuts: list[tuple[BaseGeometry, int]], seed: int = 1590) -> list[Building]:
-    """The quarters since Hideyoshi. Their houses stand until today's buildings or streets take their ground."""
+def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cuts: list[tuple[BaseGeometry, int]], name: str, seed: int = 1590) -> list[Building]:
+    """The houses of the quarter `name` since Hideyoshi. They stand until today's buildings or streets take their ground.
+
+    Each quarter is made on its own, so that they can be made side by side.
+    """
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
-    found = quarters(geography["towns"], lot=130)
+    found = [q for q in quarters(geography["towns"], lot=130) if q.name == name]
+    seed += [entry["name"] for entry in geography["towns"]].index(name)
     lanes_ = lanes(features, shapely.union_all([q.area for q in found]), LANES | WIDE)
     for shape, _ in cuts:
         shapely.prepare(shape)
@@ -220,7 +260,7 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cuts: 
             end = min([year for ground, year in cuts if ground.intersects(shape)], default=place.NOW)
         return house(styles[quarter.name], shape, start, end, rng)
 
-    houses = laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=TURNS[2:], rng=np.random.default_rng(seed), lot=130, block=2600, lasts=(200, 400))
+    houses = laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=(), rng=np.random.default_rng(seed), lot=130, block=2600, lasts=(200, 400))
     return burned(houses, geography["fires"], np.random.default_rng(seed + 1))
 
 
@@ -263,18 +303,20 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         height = rng.uniform(4.2, 5.6) if start < 1700 or throw < 0.4 else rng.uniform(5.8, 7.2)
         return roofed(Building(shape, "machiya", height, start, end, seed=seed), 0.48)
     if style == "kayabuki":
-        return roofed(Building(inner(shape, 0.3), "kayabuki", rng.uniform(3, 4), start, end, seed=seed, paved=False), 0.95)
+        return roofed(Building(inner(shape, 0.3, long=1.7), "kayabuki", rng.uniform(3, 4), start, end, seed=seed, paved=False), 0.8)
     # A house of boards on the street, under a roof of boards held down with stones.
     return roofed(Building(inner(shape, 0.8), "itaya", rng.uniform(3.2, 4.4), start, end, seed=seed), 0.32)
 
 
-def inner(shape: shapely.Polygon, share: float) -> shapely.Polygon:
-    """A rectangle turned as the lot, around its middle, with about this share of its area."""
+def inner(shape: shapely.Polygon, share: float, long: float = 1.0) -> shapely.Polygon:
+    """A rectangle turned as the lot, around its middle, with about this share of its area, and `long` times longer
+    than the lot along its longer side, for its proportions."""
     box = box_around(shape)
     a, b = box[1] - box[0], box[3] - box[0]
     middle = box.mean(axis=0)
-    scale = share**0.5
-    corners = [middle + (u * a + v * b) * scale / 2 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    stretch = long**0.5 if np.hypot(*a) >= np.hypot(*b) else long**-0.5
+    sa, sb = share**0.5 * stretch, share**0.5 / stretch
+    corners = [middle + (u * a * sa + v * b * sb) / 2 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     rect = shapely.geometry.polygon.orient(shapely.Polygon(corners))
     return rect if shape.contains(rect) else shape
 
