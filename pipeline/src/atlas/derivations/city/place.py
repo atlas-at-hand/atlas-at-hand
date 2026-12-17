@@ -62,8 +62,15 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 # North-west of the Ming walls, so that Han Chang'an and the Wei to the north-west, the Tang city with the Daming palace and
 # Qujiang to the south-east, and Banpo by the Chan to the east all lie on its ground. The plain lies about 400 m up.
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
+# East of Jongmyo, so that Hanyang, Yeouido to the west, and the Baekje walls of Pungnap and Mongchon and the Neolithic
+# village of Amsa to the east lie on its ground, Amsa 11 km out, before the ground fades into the map.
+SEOUL = City("seoul", 37.5690, 127.0060, first=-3999)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
+# The Admiralty, from which the three avenues fan out, so that Nyenschantz on the Okhta, the land won from the Gulf west of
+# Vasilievsky Island, Lakhta and the Kirov Works all lie on its ground. The town began in 1703, but Swedes and Novgorodians
+# were in the delta before.
+ST_PETERSBURG = City("st_petersburg", 59.9375, 30.3100, first=1000)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
 TOKYO = City("tokyo", 35.6850, 139.7600)
 # West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
@@ -75,6 +82,9 @@ ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
 # The Plaza de Armas, the Inca Haukaypata, so that Sacsayhuamán, Tambomachay and the valley down to San Jerónimo lie on
 # its ground. The valley floor lies 3,300 to 3,400 m up and the hills reach 4,430 m.
 CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
+# Just west of the Umayyad Mosque, so that Qasioun and Salhiyeh in the north, Mezzeh in the west and the orchards of the Ghouta
+# east and south lie on its ground. It lies about 690 m up, and the hills west of it rise to 1,500 m.
+DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)
 # The Old Town end of Charles Bridge, so that the castle, Vyšehrad, the hillforts of Šárka and Levý Hradec, White Mountain,
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
