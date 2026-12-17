@@ -39,16 +39,22 @@ def rivers(features: list[Feature]) -> BaseGeometry:
 
 
 def old(data: Ogd) -> BaseGeometry:
-    """The water of 1829 where the cadastre covers the city, without streams too narrow to read as water."""
-    cadastre = [f.shape for f in data.read("FRANZKATOGD") if f.tags.get("TYP") in WET]
-    traced = [f.shape for f in data.read("HISTGEWAESSEROGD") if f.tags.get("HIST") == "1829"]
-    whole = shapely.union_all([*cadastre, *traced]).buffer(1).buffer(-1)
-    return shores.without_specks(whole.buffer(-5.5).buffer(6.5))
+    """The water of 1829 where the cadastre covers the city, without streams too narrow to read as water. It takes a
+    minute, so it is kept."""
+
+    def make() -> BaseGeometry:
+        cadastre = [f.shape for f in data.read("FRANZKATOGD") if f.tags.get("TYP") in WET]
+        traced = [f.shape for f in data.read("HISTGEWAESSEROGD") if f.tags.get("HIST") == "1829"]
+        whole = shapely.union_all([*cadastre, *traced]).buffer(1).buffer(-1)
+        return shores.without_specks(whole.buffer(-7).buffer(8))
+
+    return data.made("water-1829", make)
 
 
-def covered(data: Ogd) -> BaseGeometry:
-    """The ground that the cadastre of 1829 covers."""
-    return shapely.union_all([f.shape.buffer(30) for f in data.read("FRANZKATOGD")]).buffer(-30).buffer(-20)
+def covered(features: list[Feature]) -> BaseGeometry:
+    """The ground of the City of Vienna, which its data and the cadastre of 1829 cover."""
+    return next(shapely.make_valid(place.plane(f.shape)) for f in features
+                if f.tags.get("boundary") == "administrative" and f.tags.get("admin_level") == "4" and f.tags.get("name") == "Wien" and f.shape.geom_type.endswith("Polygon"))
 
 
 def waters(features: list[Feature], data: Ogd, river: BaseGeometry, inland: list[BaseGeometry]) -> shores.Waters:
@@ -57,7 +63,7 @@ def waters(features: list[Feature], data: Ogd, river: BaseGeometry, inland: list
     dug = _named(features, {NEW})
     then = old(data)
     # Outside the city the cadastre has no water, and today's river stands for the old one.
-    outside = river.difference(covered(data)).difference(dug)
+    outside = river.difference(covered(features)).difference(dug)
     # The arms that the regulation cut off, which are lakes now.
     arms = shapely.union_all([shapely.make_valid(place.plane(f.shape)) for f in features if _is_water(f) and f.tags.get("water") == "oxbow"])
     wild_wien = then.intersection(wien.buffer(80))

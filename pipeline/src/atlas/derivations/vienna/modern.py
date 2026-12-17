@@ -57,22 +57,32 @@ def _most(a: np.ndarray, b: np.ndarray, share: np.ndarray, count: int) -> np.nda
 
 def _heights(shapes: np.ndarray, data: Ogd) -> np.ndarray:
     """The height of each outline: that of the parts of the city's model that cover most of it, reaching up to the highest
-    part that covers a third of it."""
+    part that covers a third of it. A part counts for the outline that holds a point inside it."""
     parts, tops = data.heights()
-    a, b = shapely.STRtree(parts).query(shapes, predicate="intersects")
-    share = shapely.area(shapely.intersection(shapes[a], parts[b])) / np.maximum(shapely.area(shapes[a]), 1)
-    out = np.zeros(len(shapes))
+    b, a = shapely.STRtree(shapes).query(shapely.point_on_surface(parts), predicate="within")
+    share = shapely.area(parts[b]) / np.maximum(shapely.area(shapes[a]), 1)
+    keep = share >= 0.02
+    a, b, share = a[keep], b[keep], share[keep]
+    # Down the parts of each outline from the highest, until they cover a third of it.
     order = np.lexsort((-tops[b], a))
     a, b, share = a[order], b[order], share[order]
-    # Down the parts of each outline from the highest, until they cover a third of it.
-    covered: dict[int, float] = {}
-    for i, j, s in zip(a.tolist(), b.tolist(), share.tolist(), strict=True):
-        if s < 0.02 or out[i] > 0:
-            continue
-        covered[i] = covered.get(i, 0.0) + s
-        if covered[i] >= 0.33:
-            out[i] = tops[j]
+    total = np.cumsum(share)
+    first = np.r_[0, np.flatnonzero(np.diff(a)) + 1]
+    total -= np.repeat(total[first] - share[first], np.diff(np.r_[first, len(a)]))
+    hits = np.flatnonzero(total >= 0.33)
+    out = np.zeros(len(shapes))
+    reached, at = np.unique(a[hits], return_index=True)
+    out[reached] = tops[b[hits[at]]]
+    # An outline inside a larger part takes its height.
+    _within(out, shapes, parts, tops)
     return out
+
+
+def _within(out: np.ndarray, shapes: np.ndarray, parts: np.ndarray, values: np.ndarray, empty: float = 0) -> None:
+    """Outlines that have no value yet take that of the part that holds a point inside them."""
+    open_ = np.flatnonzero(out == empty)
+    i, j = shapely.STRtree(parts).query(shapely.point_on_surface(shapes[open_]), predicate="within")
+    out[open_[i]] = values[j]
 
 
 def houses(features: list, taken: set[str], data: Ogd, data_dir: Path, city_ground: shapely.Geometry) -> list[House]:
@@ -81,11 +91,14 @@ def houses(features: list, taken: set[str], data: Ogd, data_dir: Path, city_grou
     shapes = np.array([o.shape for o in found], dtype=object)
     spots = shapely.get_coordinates(shapely.centroid(shapes))
     parts, spans, types = data.periods()
-    a, b = shapely.STRtree(parts).query(shapes, predicate="intersects")
-    share = shapely.area(shapely.intersection(shapes[a], parts[b])) / np.maximum(shapely.area(shapes[a]), 1)
+    # A part of the city's survey belongs to the outline that holds a point inside it.
+    b, a = shapely.STRtree(shapes).query(shapely.point_on_surface(parts), predicate="within")
+    share = shapely.area(parts[b]) / np.maximum(shapely.area(shapes[a]), 1)
     known = spans[b, 1] > 0
     period = _most(a[known], b[known], share[known] + 1e-3, len(found))
     kind = _most(a, b, share + 1e-3 * (types[b] > 0), len(found))
+    _within(period, shapes, parts, np.where(spans[:, 1] > 0, np.arange(len(parts)), -1), -1)
+    _within(kind, shapes, parts, np.arange(len(parts)), -1)
     height = _heights(shapes, data)
     years = _years(data)
     house, point = shapely.STRtree(years[0]).query(shapes, predicate="contains")
@@ -150,7 +163,7 @@ def _look(house: House, rng: np.random.Generator) -> tuple[str, str, float]:
     if height < 3.6:
         return "hall", "flat", height
     if height > 45 and year > 1955:
-        return ("glass" if rng.random() < 0.6 or year > 1990 else "slab"), "flat", height
+        return ("glass" if rng.random() < 0.6 or year >= 1985 else "slab"), "flat", height
     if year < 1849:
         if kind in FARMHOUSES or (home and not central):
             return "biedermeier", "sloped", height

@@ -6,7 +6,10 @@ in data/derived.
 
 from __future__ import annotations
 
+import hashlib
+import inspect
 import pickle
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,21 +31,43 @@ class Ogd:
     def __init__(self, data_dir: Path):
         self.lock = city.lock(wien_ogd.SOURCE_ID)
         self.data_dir = data_dir
+        self.layers: dict[str, list[Feature]] = {}
 
     def read(self, layer: str) -> list[Feature]:
-        window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
-        out = []
-        for row in wien_ogd.read(self.lock, self.data_dir, layer):
-            shape = shapely.make_valid(place.plane(row.shape))
-            if shape.intersects(window):
-                out.append(Feature(shape, row.tags))
-        return out
+        """The features of a layer on the plane, kept in data/derived after the first time."""
+        if layer in self.layers:
+            return self.layers[layer]
+        files = sorted(f.sha256[:6] for f in self.lock.files if f.name == f"{layer}.json" or f.name.startswith(f"{layer}-"))
+        kept = self.data_dir / "derived" / f"vienna-{layer.lower()}-{''.join(files)[:24]}.pickle"
+        if not kept.exists():
+            window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
+            out = []
+            for row in wien_ogd.read(self.lock, self.data_dir, layer):
+                shape = shapely.make_valid(place.plane(row.shape))
+                if shape.intersects(window):
+                    out.append(Feature(shape, row.tags))
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_bytes(pickle.dumps(out))
+        self.layers[layer] = pickle.loads(kept.read_bytes())
+        return self.layers[layer]
+
+    def made(self, name: str, make: Callable[[], object]) -> object:
+        """What `make` makes from these data, kept in data/derived until the data or the code of `make` change."""
+        key = hashlib.sha256((inspect.getsource(make) + "".join(f.sha256 for f in self.lock.files)).encode()).hexdigest()[:16]
+        kept = self.data_dir / "derived" / f"vienna-{name}-{key}.pickle"
+        if not kept.exists():
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_bytes(pickle.dumps(make()))
+        return pickle.loads(kept.read_bytes())
 
     def _kept(self, layer: str, fields: tuple[str, ...]) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+        """A large layer as an array of shapes and arrays of some of its fields."""
         files = sorted(f.sha256[:6] for f in self.lock.files if f.name.startswith(f"{layer}-"))
         kept = self.data_dir / "derived" / f"vienna-{layer.lower()}-{''.join(files)[:24]}.pickle"
         if not kept.exists():
-            found = self.read(layer)
+            window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
+            found = [Feature(shape, row.tags) for row in wien_ogd.read(self.lock, self.data_dir, layer)
+                     if (shape := shapely.make_valid(place.plane(row.shape))).intersects(window)]
             shapes = np.array([f.shape for f in found], dtype=object)
             values = {name: np.array([f.tags.get(name) for f in found], dtype=object) for name in fields}
             kept.parent.mkdir(parents=True, exist_ok=True)

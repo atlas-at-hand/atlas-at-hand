@@ -35,6 +35,8 @@ SIEGES = (1529, 1683)
 # The houses of the map of 1704 stood by then.
 MAPPED = 1704
 SURVEYED = 1829
+# The year the fortress was mostly gone.
+FORTRESS = 1862
 # A house did not last forever before the 18th century: after this many years another one stood on its plot.
 LASTS = (110, 260)
 # Where more than this share of the ground within REACH metres was built on in 1829, the town was dense.
@@ -95,7 +97,10 @@ def surveyed(data: Ogd, zones: Zones, closed: BaseGeometry, seed: int = 1829) ->
     """The houses of the cadastre, from the year their place was reached until something later needs their ground."""
     rng = np.random.default_rng(seed)
     found = [(f.tags["TYP"], p) for f in data.read("FRANZKATOGD") if f.tags.get("TYP") in BUILT for p in place.polygons(f.shape)]
-    found = [(kind, shape) for kind, shape in found if shape.area > 14]
+    # The cadastre draws the walls of the fortress as narrow military buildings, which the walls of the geography
+    # stand for. The fortress's own buildings went with it from 1858.
+    found = [(kind, shape) for kind, shape in found if shape.area > 14 and (kind != "Militaer" or 2 * shape.area / shape.length > 8)]
+    fortress = prep(shapely.union_all([f.shape for f in data.read("STADTBEFESTIGOGD")]).buffer(15))
     dense = _dense([shape for _, shape in found])
     shut, walled = prep(closed), prep(zones.walled)
     middle = shapely.Point(0, 0)
@@ -116,7 +121,7 @@ def surveyed(data: Ogd, zones: Zones, closed: BaseGeometry, seed: int = 1829) ->
                 continue
             spans.append((start, siege))
             start = siege + int(rng.integers(3, 40 if siege == 1529 else 22))
-        spans.append((start, place.NOW))
+        spans.append((start, FORTRESS if kind == "Militaer" and fortress.intersects(shape) else place.NOW))
         for first, last in spans:
             while last - first >= 6:
                 end = last if first >= 1700 or last - first < LASTS[1] else first + int(rng.integers(*LASTS))
@@ -153,12 +158,11 @@ def lost(found: list[House], seed: int = 1890) -> list[Building]:
     old = np.flatnonzero((starts < GRUENDERZEIT) & (starts > 1840))
     tree = cKDTree(spots[old])
     later = np.flatnonzero(starts >= GRUENDERZEIT)
-    near = tree.query_ball_point(spots[later], 110)
-    every = cKDTree(spots).query_ball_point(spots[later], 110)
+    around = cKDTree(spots).query_ball_point(spots[later], 110, return_length=True)
+    mine = tree.query_ball_point(spots[later], 110, return_length=True)
+    later = later[(around >= 6) & (mine >= 0.45 * around)]
     out = []
-    for i, mine, around in zip(later.tolist(), near, every, strict=True):
-        if len(around) < 6 or len(mine) < 0.45 * len(around):
-            continue
+    for i, mine in zip(later.tolist(), tree.query_ball_point(spots[later], 110), strict=True):
         house = found[i]
         if house.tags.get("building") in ("house", "detached", "villa", "garage", "industrial", "warehouse"):
             continue
@@ -194,7 +198,7 @@ def quarters_of(geography: dict, data: Ogd, zones: Zones, lot: float = 380) -> l
         tags = f.tags
         if tags.get("HAUPT_ART") == "Dorf" and tags.get("ENDE") is not None and -1000 < int(tags["ENDE"]) <= 0:
             first, last = max(int(tags["BEGINN"]), -1100), int(tags["ENDE"])
-            out.append(Quarter("village", f.shape.difference(before), np.array([first, first + 40, last - 40, last]), np.array([0, 0.22, 0.22, 0]), 650))
+            out.append(Quarter("village", f.shape.difference(before), np.array([first, first + 40, last - 40, last]), np.array([0, 0.14, 0.14, 0]), 650))
     return out
 
 
@@ -210,8 +214,9 @@ def _early(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: 
     if start < 450:
         if quarter.name.startswith("Legionary camp"):
             return roofed(Building(_part(shape, rng, 0.75), "house", rng.uniform(4.5, 7), start, end, seed=seed), 0.42)
+        # Outside the camp the houses stood along the roads with gardens behind them, so the ground between stays green.
         kind = "domus" if throw < 0.25 else "house"
-        building = Building(courtyard(shape, 5.5) if kind == "domus" else _part(shape, rng, 0.55), kind, rng.uniform(4, 7), start, end, seed=seed)
+        building = Building(courtyard(shape, 5.5) if kind == "domus" else _part(shape, rng, 0.55), kind, rng.uniform(4, 7), start, end, seed=seed, paved=False)
         return roofed(building, 0.42)
     if start < 1100:
         return roofed(Building(_part(shape, rng, 0.35), "hut", rng.uniform(2.8, 4.2), start, end, seed=seed, paved=False), 0.8)

@@ -91,6 +91,12 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.8, 3.3, some('#9b9892', '#8f8c86', '#a6a39b', '#88857f', '#a09a90', '#948f86'), { tiled: 96, roofs: GREY_TILES, flats: some('#8c8b86', '#82817c', '#96948e') }),
   style(MATERIAL.plain, 0, 0, some('#b49c78', '#a88f6c', '#bea783', '#9f8a6a', '#b8a07c'), { tiled: 90, roofs: GREY_TILES, flats: some('#a99678', '#9c8a6e', '#b2a084') }),
   style(MATERIAL.colonnade, 4.2, 4, some('#963a2c', '#8c3528', '#9e4232', '#87382c'), { tiled: 100, roofs: some('#d6a43e', '#cc9a38', '#dcac48', '#c8963a') }),
+  // gruenderzeit (Vienna's ornate blocks of flats of 1850 to 1918), biedermeier (plastered houses of the 18th and early 19th centuries),
+  // gemeindebau (the city's blocks of flats of the 1920s and 1930s)
+  style(MATERIAL.facade, 2.8, 3.8, some('#e3d3b2', '#d9c49e', '#e8dcc4', '#d2c2a8', '#e2c9a6', '#cfc8ba', '#e6d6b8', '#d8b99a'),
+    { tiled: 70, roofs: some('#a2614a', '#9a5c47', '#ab6a50', '#8e8a86', '#7f7d7b', '#a8735a'), flats: ZINC }),
+  style(MATERIAL.windows, 3.2, 3.4, some('#e8c878', '#e2c27c', '#ecd59c', '#efe2c0', '#dcb57a', '#e6d0a8', '#f0e6cc'), { tiled: 90 }),
+  style(MATERIAL.windows, 3, 3, some('#d9b48e', '#cf9f7c', '#e0c9a6', '#c98a6a', '#d8cfc0', '#bfa58c', '#e4d6bd'), { tiled: 85 }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

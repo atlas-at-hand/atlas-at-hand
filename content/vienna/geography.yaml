@@ -16,14 +16,14 @@ early:
     levels: [[96, 0], [104, 0.7], [166, 0.75], [171, 0.45], [182, 0.75], [350, 0.7], [380, 0.8], [400, 0.7], [430, 0.3], [480, 0.1], [550, 0.05], [800, 0.04], [900, 0.06], [1000, 0.08], [1150, 0]]
   - name: Canabae of the legion
     roman: Lagervorstadt (canabae legionis)
-    levels: [[100, 0], [130, 0.3], [166, 0.42], [171, 0.15], [190, 0.42], [300, 0.38], [370, 0.12], [400, 0.02], [420, 0]]
+    levels: [[100, 0], [130, 0.22], [166, 0.32], [171, 0.12], [190, 0.32], [300, 0.28], [370, 0.1], [400, 0.02], [420, 0]]
   - name: Civil town, the middle
     roman: Zivilsiedlung (Kernbereich)
-    levels: [[100, 0], [140, 0.35], [166, 0.42], [171, 0.15], [200, 0.5], [300, 0.5], [360, 0.25], [395, 0.03], [410, 0]]
+    levels: [[100, 0], [140, 0.25], [166, 0.32], [171, 0.12], [200, 0.36], [300, 0.36], [360, 0.18], [395, 0.03], [410, 0]]
   - name: Civil town, the edge
     roman: Zivilsiedlung (Randbereich)
     lot: 520
-    levels: [[110, 0], [150, 0.15], [166, 0.2], [171, 0.05], [200, 0.25], [300, 0.22], [360, 0.08], [395, 0]]
+    levels: [[110, 0], [150, 0.1], [166, 0.14], [171, 0.04], [200, 0.16], [300, 0.15], [360, 0.06], [395, 0]]
   - name: Station on the road to Carnuntum
     roman: Straßenstation
     lot: 600
@@ -58,12 +58,20 @@ squares:
 
 gardens: []
 
-# Walls drawn as lines. `data` takes the line from the city's archaeologists. The bastions and the Linienwall are
-# landmarks, as their outlines are known.
+# Walls drawn as lines. `data` takes the line from the city's archaeologists, and `works` from the city's map of the
+# fortress or the cadastre.
 walls:
   - {name: Wall of the legionary camp, data: Legionslagermauer, from: 100, to: 430, width: 2.6, height: 8, surface: travertine, towers: 36, tower: [6, 7, 4]}
   - {name: Old wall of the camp, data: Legionslagermauer, from: 430, to: 1200, width: 2.6, height: 6, surface: travertine, towers: 20, tower: [6, 7, 2]}
   - {name: Babenberg wall, data: Babenberger Mauer, from: 1200, to: 1560, width: 3, height: 10, surface: travertine, towers: 19, tower: [7, 9, 6]}
+  # The bastions, from the city's map of the fortress as it stood before 1858. Their walls were torn down from 1858 to
+  # about 1864. Pieces of the Mölker Bastei and of the bastions by the Dominican church still stand.
+  - {name: Bastions, works: bastions, standing: &bastei [w123272250, w224262770, w224262771, w345895350, w492060401], from: 1560, to: 1862, width: 8, height: 11, surface: brick}
+  - {name: Bastions, osm: *bastei, from: 1560, to: now, width: 8, height: 11, surface: brick}
+  - {name: Ravelins, works: outworks, from: 1660, to: 1860, width: 5, height: 7, surface: brick}
+  # An earthen wall around the suburbs against the Kuruc raids, with a ditch outside. It was taken down from 1894.
+  - {name: Linienwall, works: linienwall, standing: &linie [w209383327, w522068915, w522070011, w1035123767], from: 1704, to: 1894, width: 4, height: 4, surface: earth}
+  - {name: Linienwall, osm: *linie, from: 1704, to: now, width: 4, height: 4, surface: earth}
 
 # Bridges by their middle, compass direction and length. `like` takes the line of today's bridge of that name.
 bridges:

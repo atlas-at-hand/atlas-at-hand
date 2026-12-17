@@ -49,6 +49,13 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Yonghe Temple': 'Lama Temple Yonghegong', Zhengyangmen: 'Qianmen', 'Tower of Buddhist Incense': 'Summer Palace Foxiangge Yiheyuan', 'White Dagoba of Beihai': 'Beihai Park',
   'National Stadium': 'Bird\'s Nest', 'National Aquatics Center': 'Water Cube', 'National Centre for the Performing Arts': 'NCPA Egg Opera House', 'CITIC Tower': 'China Zun',
   'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
+  Vienna: 'City of Vienna Wien Vindobona Wenia Bécs Vídeň Ring Ringstrasse', "St Stephen's Cathedral": 'Stephansdom Steffl', 'Neue Burg': 'Hofburg Heldenplatz',
+  'Schönbrunn Palace': 'Schloss Schönbrunn', 'Upper Belvedere': 'Oberes Belvedere', 'Lower Belvedere': 'Unteres Belvedere', 'State Opera': 'Staatsoper Vienna Opera',
+  'City Hall': 'Rathaus', Parliament: 'Parlament Reichsrat', Riesenrad: 'Giant Ferris Wheel Prater', 'Kunsthistorisches Museum': 'Museum of Art History KHM',
+  'Natural History Museum': 'Naturhistorisches Museum NHM', Karlskirche: "St Charles's Church", 'State Hall of the National Library': 'Prunksaal Hofbibliothek',
+  Donauturm: 'Danube Tower', Ringturm: 'Wiener Städtische', 'Church of St Leopold at Steinhof': 'Kirche am Steinhof Otto Wagner', 'Postal Savings Bank': 'Postsparkasse',
+  'Vienna International Centre': 'UNO City United Nations', 'Spittelau incinerator': 'Müllverbrennungsanlage Spittelau', 'Karl-Marx-Hof': 'Gemeindebau council housing',
+  'Flak tower in the Augarten': 'Flakturm', 'Flak tower in Arenbergpark': 'Flakturm', 'Flak tower at the Stiftskaserne': 'Flakturm', 'Haus des Meeres': 'Flakturm Esterhazypark',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

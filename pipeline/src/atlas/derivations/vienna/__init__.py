@@ -8,6 +8,8 @@ in content/vienna.
 
 from __future__ import annotations
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -24,15 +26,15 @@ from atlas.derivations.paris.fabric import until, villages
 from atlas.derivations.vienna import fabric, modern, trees, waters
 from atlas.derivations.vienna.ogd import Ogd
 from atlas.fetch import raw_path
-from atlas.importers import dgm_austria, ghsl_built, ghsl_height, osm_austria, wien_ogd
+from atlas.importers import dgm_austria, ghsl_built, osm_austria, wien_ogd
 from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
 
-INPUTS = (osm_austria.SOURCE_ID, wien_ogd.SOURCE_ID, dgm_austria.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
+INPUTS = (osm_austria.SOURCE_ID, wien_ogd.SOURCE_ID, dgm_austria.SOURCE_ID, ghsl_built.SOURCE_ID)
 NAMES = [{"name": "Vindobona", "until": 500}]
-# Houses from before this year pave the ground from their first year to their last: the Roman town, the medieval
-# suburbs and those that burned in the sieges. The codes of their years have steps of 12 years, so that they reach today.
-LATER, OLD_YEARS = 1700, (-1010, 12)
+# Houses from before this year pave the ground from their first year to their last: the Roman town and the few houses
+# in its ruins. The codes of their years have steps of 12 years, so that they reach back to 1000 BCE.
+LATER, OLD_YEARS = 1000, (-1010, 12)
 FARMS = (((-60, 150, 250, 420), 60, (12, 24)), ((1000, 1300, 1700, 1900), 140, (10, 22)))
 # The parts of the bastions that were raised ground, with grass on top, and the outer wall of their ditch.
 RAISED = {("Bastion", None), ("Kurtine", "Umrissfläche"), ("Erdwerk", "Umrissfläche"), ("Reduit", "Umrissfläche")}
@@ -58,7 +60,7 @@ UNCERTAINTY = (
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); Datenquelle: Stadt Wien – data.wien.gv.at (CC BY 4.0); ground: geoland.at, Digitales Geländemodell "
-    "Österreich (CC BY 4.0); GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, JRC, CC BY 4.0)"
+    "Österreich (CC BY 4.0); GHS-BUILT-S R2023A (European Commission, JRC, CC BY 4.0)"
 )
 
 
@@ -73,23 +75,6 @@ def _heights(data_dir: Path) -> ground.Ground:
     bounds = transform_bounds("EPSG:4326", dgm_austria.CRS, lon[0] - 0.01, lat[0] - 0.01, lon[1] + 0.01, lat[1] + 0.01)
     grid, transform = dgm_austria.window(path, *bounds)
     return ground.heights([ground.Raster(grid, transform, dgm_austria.CRS, dgm_austria.STEP)])
-
-
-def _works(data: Ogd) -> list[Feature]:
-    """The bastions, their outworks and the Linienwall as areas that landmarks can take their outlines from."""
-    found = data.read("STADTBEFESTIGOGD")
-    groups = {
-        "vienna:bastions": [f.shape for f in found if (f.tags["ANSPRACHE"], f.tags["FLAECHENTYP"]) in RAISED],
-        "vienna:outworks": [f.shape for f in found if (f.tags["ANSPRACHE"], f.tags["FLAECHENTYP"]) in OUTWORKS],
-        "vienna:counterscarp": [f.shape for f in found if f.tags["ANSPRACHE"] == "Kontereskarpe"],
-        "vienna:linienwall": [f.shape for f in data.read("FRANZKATOGD") if f.tags.get("TYP") == "Linienwall"],
-    }
-    out = []
-    for name, shapes in groups.items():
-        whole = shapely.union_all(shapes).buffer(0.5).buffer(-0.5).simplify(0.8)
-        lon_lat = shapely.transform(whole, lambda c: np.column_stack(place.to_globe(c[:, 0], c[:, 1])))
-        out.append(Feature(name, {}, lon_lat))
-    return out
 
 
 def _along_names(entries: list[dict], features: list[Feature]) -> list[dict]:
@@ -159,12 +144,27 @@ def _bridges(geography: dict, features: list[Feature]) -> None:
             bridge["shape"] = max(shapely.get_parts(shapely.line_merge(shapely.union_all(pieces[bridge["like"]]))), key=lambda s: s.length)
 
 
-def _walls(geography: dict, data: Ogd) -> None:
-    """Give the walls of the geography their lines from the city's archaeologists."""
+def _walls(geography: dict, data: Ogd, features: list[Feature]) -> None:
+    """Give the walls of the geography their lines: the medieval ones from the city's archaeologists, the bastions and
+    their outworks from its map of the fortress, and the Linienwall from the cadastre of 1829. `works` names the parts
+    of the fortress, and `standing` the pieces of it that still stand, which the line of the lost wall goes around."""
     lines = {f.tags["TYP_TEXT"]: f.shape for f in data.read("MITTELALTMAUEROGD")}
+    found = data.read("STADTBEFESTIGOGD")
+    works = {
+        "bastions": [f.shape for f in found if (f.tags["ANSPRACHE"], f.tags["FLAECHENTYP"]) in RAISED],
+        "outworks": [f.shape for f in found if (f.tags["ANSPRACHE"], f.tags["FLAECHENTYP"]) in OUTWORKS],
+        "linienwall": [f.shape for f in data.read("FRANZKATOGD") if f.tags.get("TYP") == "Linienwall"],
+    }
+    walls = {f.id: place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and (f.tags.get("barrier") == "city_wall" or f.tags.get("historic") == "citywalls")}
     for wall in geography["walls"]:
         if "data" in wall:
             wall["lines"] = [next(shape for name, shape in lines.items() if wall["data"] in name)]
+        if "works" in wall:
+            whole = shapely.union_all(works[wall["works"]]).buffer(1).buffer(-1)
+            standing = shapely.union_all([walls[i] for i in wall.get("standing", [])]).buffer(40)
+            # The outer face of each work, where its wall stood.
+            edges = shapely.union_all([shapely.LineString(p.exterior.coords) for p in place.polygons(whole) if p.area > 300]).difference(standing)
+            wall["lines"] = [p.simplify(1) for p in shapely.get_parts(shapely.line_merge(edges)) if p.length > 25]
 
 
 def _vienna(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
@@ -175,13 +175,21 @@ def _vienna(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     zones = fabric.Zones.read(data)
     geography["streets"] = [*_along_names(geography["streets"], features), *_old_town(features, zones.walled), *_roman(data)]
     _bridges(geography, features)
-    features = [*features, *_works(data)]
+    covered = waters.covered(features)
+    # Today's houses and the town before 1829 take minutes each, so forked copies of this process make them beside the
+    # rest. They fork before any thread starts, and read what they need from SHARED rather than having it sent.
+    SHARED.update(features=features, data=data, data_dir=data_dir, covered=covered, geography=geography, zones=zones,
+                  taken={e["osm"] for e in entries if "osm" in e})
+    making = ProcessPoolExecutor(2, mp_context=multiprocessing.get_context("fork"))
+    made_today = making.submit(_today)
     inland, green, fields = city.land(features)
     river = waters.rivers(features)
     water = waters.waters(features, data, river, inland)
     first = water.before(water.years[0])
     ground.write_land(folder / "land.webp", inland, [s for s, _ in green], fields)
-    earlier = shores.write(folder, water)
+    # The pictures of the earlier waters take a while, mostly outside Python, so a thread draws them.
+    drawing = ThreadPoolExecutor(1)
+    earlier = drawing.submit(shores.write, folder, water)
 
     heights = _heights(data_dir)
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -190,27 +198,30 @@ def _vienna(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     squares = _squares(geography, features)
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
-    _walls(geography, data)
+    _walls(geography, data, features)
     lines = landmarks.lines(geography, features, heights, river)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
-    covered = waters.covered(data)
-    found = modern.houses(features, {e["osm"] for e in entries if "osm" in e}, data, data_dir, covered)
-    standing = landmarks.cleared(modern.buildings(found), [*taken, *squares])
-    gone = landmarks.cleared(fabric.lost(found), [*taken, *squares])
     wet = shapely.union_all([first, river]).buffer(3)
-    old = fabric.surveyed(data, zones, wet)
+    made_before = making.submit(_before, wet)
+    spots, standing, gone = made_today.result()
+    old, early = made_before.result()
+    making.shutdown()
+    SHARED.clear()
+    standing = landmarks.cleared(standing, [*taken, *squares])
+    gone = landmarks.cleared(gone, [*taken, *squares])
     old = until(old, [*standing, *gone], [])
     old = landmarks.cleared([b for b in old if b.end - b.start >= 4], [*taken, *squares, *strips])
 
-    closed = shapely.union_all([wet, quarters.streets(geography, until=1600)])
-    early = fabric.early(geography, data, zones, closed)
-    spots = np.array([[h.x, h.y] for h in found if h.start < 1900])
     around = villages(geography["villages"], spots, shapely.union_all([wet, covered]))
     countryside = quarters.farms(first, covered.union(shapely.union_all([shapely.Point(place.spot(v["at"])).buffer(v["radius"] * 1.5) for v in geography["villages"]])), FARMS)
     before = landmarks.replaced(landmarks.cleared([*early, *around, *countryside], [*taken, *squares, *strips]), [*old, *gone, *standing])
     houses = [*standing, *gone, *old, *before]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)
+    # The suburbs that the sieges burned, and the villages before 1800, stood in grass: only the town inside the walls
+    # and the suburbs that grew after 1683 have trodden ground between their houses.
+    walled = shapely.prepared.prep(zones.walled.buffer(40))
+    paved = [b for b in houses if b.start < LATER or b.end >= 1800 or walled.contains(b.shape.centroid)]
+    ground.write_cover(folder / "cover.webp", paved, squares, later=LATER, old_years=OLD_YEARS)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])
@@ -221,15 +232,33 @@ def _vienna(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier,
+        "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], first.buffer(4)), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
+    drawing.shutdown()
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Vienna", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
     print(f"{len(standing):,} houses of today, {len(gone):,} gone since 1829, {len(old):,} of the cadastre, {len(before):,} by rule, "
           f"{len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+SHARED: dict = {}
+
+
+def _today() -> tuple[np.ndarray, list, list]:
+    """Today's houses, the houses of the 19th century that they replaced, and where the houses before 1900 stand."""
+    found = modern.houses(SHARED["features"], SHARED["taken"], SHARED["data"], SHARED["data_dir"], SHARED["covered"])
+    spots = np.array([[h.x, h.y] for h in found if h.start < 1900])
+    return spots, modern.buildings(found), fabric.lost(found)
+
+
+def _before(wet: shapely.Geometry) -> tuple[list, list]:
+    """The houses of the cadastre of 1829, and those of the town before it."""
+    geography, data, zones = SHARED["geography"], SHARED["data"], SHARED["zones"]
+    closed = shapely.union_all([wet, quarters.streets(geography, until=1600)])
+    return fabric.surveyed(data, zones, wet), fabric.early(geography, data, zones, closed)
 
 
 STEPS = {"city": vienna}
