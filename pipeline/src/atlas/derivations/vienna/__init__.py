@@ -96,17 +96,24 @@ def _along_names(entries: list[dict], features: list[Feature]) -> list[dict]:
     return out
 
 
-def _old_town(features: list[Feature], walled: shapely.Geometry) -> list[dict]:
-    """The streets inside the medieval wall, which run where they ran in the 13th century."""
-    shapely.prepare(walled)
+def _old_town(features: list[Feature], zones: fabric.Zones) -> list[dict]:
+    """The streets inside the medieval wall, which run where they ran in the 13th century. Each is paved from when the
+    town reached it: the oldest ring from 1100, the town of the 12th century from 1200, the rest of the walled town
+    from 1300."""
+    rings = [(zones.tenth, 1100), (zones.twelfth.difference(zones.tenth), 1200), (zones.walled.difference(zones.twelfth), 1300)]
+    walled = shapely.prepared.prep(zones.walled)
     out = []
     for f in features:
         if f.shape.geom_type != "LineString" or f.tags.get("highway") not in STREETS or f.tags.get("tunnel"):
             continue
-        for piece in shapely.get_parts(place.plane(f.shape).intersection(walled)):
-            if piece.geom_type == "LineString" and piece.length > 12:
-                lon, lat = place.to_globe(*np.array(piece.simplify(1.0).coords).T)
-                out.append({"from": 1200, "to": "now", "width": 6, "surface": "stone", "points": np.column_stack([lat, lon]).tolist()})
+        line = place.plane(f.shape)
+        if not walled.intersects(line):
+            continue
+        for ring, first in rings:
+            for piece in shapely.get_parts(line.intersection(ring)):
+                if piece.geom_type == "LineString" and piece.length > 12:
+                    lon, lat = place.to_globe(*np.array(piece.simplify(1.0).coords).T)
+                    out.append({"from": first, "to": "now", "width": 6, "surface": "stone", "points": np.column_stack([lat, lon]).tolist()})
     return out
 
 
@@ -173,7 +180,7 @@ def _vienna(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     data = Ogd(data_dir)
     geography, entries = place.content("geography"), place.content("landmarks")
     zones = fabric.Zones.read(data)
-    geography["streets"] = [*_along_names(geography["streets"], features), *_old_town(features, zones.walled), *_roman(data)]
+    geography["streets"] = [*_along_names(geography["streets"], features), *_old_town(features, zones), *_roman(data)]
     _bridges(geography, features)
     covered = waters.covered(features)
     # Today's houses and the town before 1829 take minutes each, so forked copies of this process make them beside the
