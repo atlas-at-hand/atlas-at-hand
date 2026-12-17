@@ -29,6 +29,11 @@ CROWDED, NEAR, FAR = (11.0, 10.0), (13.0, 10.0), (17.0, 9.0)
 # The share of the street front that was fences and gates, before the fire of 1812 and after it, and how much of
 # that the crowded middle had.
 OPEN, MIDDLE = (0.4, 0.2), 0.6
+# Behind the houses on the street, a yard this deep, then outbuildings along its edge (sheds, stables, and from the
+# 19th century wings of flats) of these metres along and behind, and a garden in the rest. The share of the yard's
+# edge that has them falls away from the middle, where the gardens were larger.
+YARD, BACK = 7.0, (10.0, 8.0)
+BACK_FILL = ((1600, 0.9), (2600, 0.7), (4000, 0.5), (np.inf, 0.35))
 SMALLEST = 250
 # A wooden house lasted about this long, if no fire took it first.
 LOG_LASTS = (50, 110)
@@ -79,12 +84,13 @@ def blocks(features: list[Feature], geography: dict, closed: BaseGeometry) -> li
     ground = shapely.union_all([streets(geography, until=1900), closed, *strips, *own])
     inner = prep(place.area(geography["old"]))
     found = [p for p in place.polygons(grown.difference(ground)) if p.area > SMALLEST]
-    return [q for p in found for q in (lanes(p) if inner.contains(p.representative_point()) else [p]) if q.area > SMALLEST]
+    return [q for p in found for q in (lanes(p) if inner.contains(p.representative_point()) else lanes(p, apart=100)) if q.area > SMALLEST]
 
 
 def lanes(block: shapely.Polygon, apart: float = 75, half: float = 2.5) -> list[shapely.Polygon]:
-    """In the old town, a large block of today, such as a park on a cleared quarter, was crossed by lanes that are
-    gone. They run along its sides this far apart, so that houses also stand inside it."""
+    """A large block of today, such as a park on a cleared quarter or a block of flats of the 1960s, was crossed by
+    lanes that are gone. They run along its sides this far apart, closer in the old town, so that houses also stand
+    inside it."""
     if block.area < apart * apart * 3:
         return [block]
     c0, c1, c2 = np.array(block.minimum_rotated_rectangle.exterior.coords)[:3]
@@ -97,8 +103,10 @@ def lanes(block: shapely.Polygon, apart: float = 75, half: float = 2.5) -> list[
     return place.polygons(block.difference(shapely.union_all(cuts).buffer(half, quad_segs=1)))
 
 
-def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green: BaseGeometry, dry: Dry, seed: int = 1812) -> list[Building]:
-    """The houses of the town from the 14th century on, until something later needs their ground."""
+def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green: BaseGeometry, dry: Dry,
+          seed: int = 1812) -> tuple[list[Building], list[tuple[shapely.Polygon, int]]]:
+    """The houses of the town from the 14th century on, until something later needs their ground, and the gardens
+    inside the blocks with the year they began."""
     rng = np.random.default_rng(seed)
     growth = Growth(geography["growth"], rng, before=40)
     last = place.year(geography["growth"][-1]["year"])
@@ -107,6 +115,15 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     stone = prep(shapely.union_all([place.area(a) for a in geography["stone"]]))
     parks = prep(green)
     out: list[Building] = []
+    yards: list[tuple[shapely.Polygon, int]] = []
+
+    def begins(at: shapely.Point, first: int) -> int:
+        start = max(growth.year(at) or last, first - 30)
+        for opened, gone, garden in gardens:
+            if opened < start + 60 and gone > start and garden.contains(at):
+                start = gone + int(rng.integers(0, 30))
+        return start
+
     for block in blocks(features, geography, closed):
         middle = block.representative_point()
         first = growth.year(middle) or last
@@ -114,19 +131,28 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
         size = CROWDED if away < 1600 else NEAR if away < 2600 else FAR
         for shape in rows(block, *size, rng):
             at = shape.centroid
-            if parks.contains(at):
-                continue
-            reached = growth.year(at) or last
-            start = max(reached, first - 30)
-            for opened, gone, garden in gardens:
-                if opened < start + 60 and gone > start and garden.contains(at):
-                    start = gone + int(rng.integers(0, 30))
-            out += _lot(shape, at, start, fires, stone.contains(at), away, rng)
-    return on_land(out, dry)
+            if not parks.contains(at):
+                out += _lot(shape, at, begins(at, first), fires, stone.contains(at), away, rng)
+        fill = next(share for reach, share in BACK_FILL if away < reach)
+        sheds = []
+        for yard in place.polygons(block.buffer(-(size[1] + YARD), join_style="mitre")):
+            for shape in rows(yard, *BACK, rng):
+                at = shape.centroid
+                if rng.random() < fill and not parks.contains(at):
+                    out += _lot(shape, at, begins(at, first) + int(rng.integers(5, 40)), fires, stone.contains(at), away, rng, back=True)
+                    sheds.append(shape)
+        # The garden is what lies behind the houses on the street and around the outbuildings.
+        behind = block.buffer(-(size[1] + 2), join_style="mitre").difference(shapely.union_all(sheds).buffer(2, quad_segs=1))
+        for garden in place.polygons(behind):
+            if garden.area > 60 and not parks.contains(garden.representative_point()):
+                yards.append((garden, begins(garden.representative_point(), first)))
+    return on_land(out, dry), yards
 
 
-def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, stony: bool, away: float, rng: np.random.Generator) -> list[Building]:
-    """One house after another on a lot, from when the town reached it until today's buildings replace them."""
+def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, stony: bool, away: float, rng: np.random.Generator,
+         back: bool = False) -> list[Building]:
+    """One house after another on a lot, from when the town reached it until today's buildings replace them. One at
+    the `back` of a yard is lower."""
     out = []
     throw = rng.random()
     for first, last in fires.spans(at, start, place.NOW, rng):
@@ -136,7 +162,10 @@ def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, st
             until = last if last - first < lasts[1] or first > 1870 else first + int(rng.integers(*lasts))
             # Where yards and fences were, no house stands.
             if throw > OPEN[first > 1812] * (MIDDLE if away < 1600 else 1):
-                out.append(_house(shape, first, min(until, last), away, stony, rng))
+                house = _house(shape, first, min(until, last), away, stony, rng)
+                if back:
+                    house.height *= 0.7
+                out.append(house)
             first = until
     return out
 

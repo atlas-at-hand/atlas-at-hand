@@ -32,15 +32,16 @@ METHOD = (
     "known, the rest is a plain reconstruction. Today's buildings have their outlines, and many their floors and years, from OpenStreetMap. "
     "Where it gives no year, a house takes one from the growth of the built-up ground that satellites saw since 1975, or from rules for its "
     "floors and its part of the town. Houses before today's stand along today's streets from the year that the town reached a place, which is "
-    "drawn by hand for ten dates, with gaps for yards. Large blocks of today in the old town are crossed by made-up lanes, so that houses stand "
-    "inside them too. The great fires end the houses in their areas. Inside the Kremlin, before the 14th century and in the villages they are "
+    "drawn by hand for ten dates, with gaps for yards. Large blocks of today are crossed by made-up lanes, so that houses stand inside them "
+    "too. Sheds, stables and wings stand in rows in the yards, more of them in the crowded middle, and the rest of each yard is a garden with "
+    "trees. The great fires end the houses in their areas. Inside the Kremlin, before the 14th century and in the villages they are "
     "laid out by rule. The Kremlin's walls follow today's, the outer rings follow today's ring roads, and the Neglinnaya and its ponds are drawn "
     "by hand from general knowledge of published maps."
 )
 UNCERTAINTY = (
     "A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates, and so are the areas of the fires. "
     "Many of today's houses have no year in the map, so theirs come from rules and satellites and can be wrong by decades. "
-    "Streets and lanes that are gone are missing or made up. The lines of the outer walls follow today's ring roads and can be wrong by tens of "
+    "Streets and lanes that are gone are missing or made up, and so are the outbuildings and gardens behind the houses. The lines of the outer walls follow today's ring roads and can be wrong by tens of "
     "metres where the walls did not. Where the earlier walls of the Kremlin stood, inside today's, is estimated. "
     "Lesser churches have their true place and size, but an estimated year and look, and keep their domes in the Soviet years, when many lost them. "
     "The ground is today's, estimated from a model of roofs and treetops, and the old town lay some metres lower in places."
@@ -144,7 +145,7 @@ def _moscow(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # Parks laid out on the ground of a quarter that was cleared, such as Zaryadye, were houses before.
     late = shapely.union_all([place.area(g["area"]) for g in geography["gardens"] if place.year(g["from"]) > 1900])
     open_ = shapely.union_all([s for s, _ in green if s.area > 15_000]).difference(late)
-    old_houses = fabric.lined(features, geography, closed, open_, dry)
+    old_houses, yards = fabric.lined(features, geography, closed, open_, dry)
     old_houses = until(old_houses, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut])
     old_houses = landmarks.cleared(old_houses, [*taken, *squares, *strips])
     town = shapely.union_all([place.area(a) for g in geography["growth"] for a in g["areas"]])
@@ -160,7 +161,7 @@ def _moscow(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     new = [{"from": year, "to": place.NOW, "width": width * 0.6, "surface": "stone", "points": np.round(np.array(piece.coords), 1).tolist()}
            for year, width, line in cut for piece in shapely.get_parts(line) if piece.length > 20]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1890) + 10) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 9000]
-    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken))
+    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), yards)
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {

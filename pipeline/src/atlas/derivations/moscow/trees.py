@@ -13,7 +13,7 @@ from atlas.derivations.city.trees import Planting, scatter
 NORTHERN = {"round": 0.78, "cypress": 0.14, "pine": 0.08}
 
 
-def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, buildings: list[Building]) -> np.ndarray:
+def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, buildings: list[Building], yards: list) -> np.ndarray:
     trees = Planting(water, buildings, seed=1147)
     rng, add = trees.rng, trees.add
     trees.parks(green, NORTHERN)
@@ -28,6 +28,12 @@ def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, 
         first, last = place.year(garden["from"]), place.year(garden["to"])
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
             add(x, y, rng.uniform(7, 16), "round", first + int(rng.integers(0, 25)), min(last + int(rng.integers(0, 40)), place.NOW))
+    # Apple trees, limes and birches in the gardens inside the blocks, more of them away from the middle.
+    for shape, start in yards:
+        middle = shape.representative_point()
+        spread = 110 if np.hypot(middle.x, middle.y) > 2600 else 170
+        for x, y in scatter(shape, max(1, round(shape.area / spread)), rng):
+            add(x, y, rng.uniform(5, 13), "round", start + int(rng.integers(5, 30)), place.NOW)
     # Orchards and birches in the yards of the wooden town.
     for x, y in scatter(place.area(geography["orchards"]["area"]), 9000, rng):
         add(x, y, rng.uniform(5, 12), "round", int(rng.integers(1350, 1700)), int(rng.integers(1830, 1930)))

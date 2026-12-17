@@ -19,6 +19,8 @@ export interface Ages {
   fresh: number;
   /** How much of the city's ground had gone back to grass and gardens between its houses. */
   thin: number;
+  /** Gardens inside the blocks before our time, as `modern` draws them today. */
+  yards?: number;
 }
 
 /** Where asphalt stops, around the part that keeps its paving: its middle, and between which distances. */
@@ -190,6 +192,8 @@ export const GROUNDS: Record<CityId, Ground> = {
         quays: smooth(1830, 1950, year),
         fresh: smooth(1850, 1960, year),
         thin: 0,
+        // Every house of the wooden town had its kitchen garden, and the estates their orchards.
+        yards: between([[1400, 0.6], [1800, 0.8], [1900, 0.6], [1950, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
