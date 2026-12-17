@@ -184,7 +184,7 @@ Measured on the M1, with the real data:
 
 With World at War's 120 MB that is about 0.86 GB, under the 1 GB limit of GitHub Pages but without much room.
 
-On 2026-12-17 ICE-7G_NA took ICE-6G_C's place, since ICE-6G_C has no licence (`sources/ice-7g_na-vm7-1deg.yaml`). It comes at 1 degree only, so its grids take 6 MB instead of 68 MB and its base tiles 20 MB instead of 25 MB. `atlas.gl_check` passed for it at 21, 12, 5 and 0 ka.
+On 2026-12-17 ICE-7G_NA took ICE-6G_C's place, since ICE-6G_C has no licence (`sources/ice-7g_na-vm7-1deg.yaml`). It comes at 1 degree only. The atlas interpolates it to 10 arc-minutes so no cells show, and its grids take 85 MB, against 68 MB for ICE-6G_C. `atlas.gl_check` passed for it at 21, 12, 5 and 0 ka.
 
 The same day PaleoMIST 1.0 replaced GLAC-1D, which has no licence either. Its 12 slices from 0 to 27.5 ka, with bedrock and thickness, take 28 MB instead of 77 MB, and the terrain base it needs, GEBCO's sub-ice grid wherever GEBCO's ice floats, adds 53 MB of tiles and 2 MB for the inspector. PaleoMIST has no ice shelves, so its derivation takes today's from GEBCO, today and at slices where the model's grounding line lies at or seaward of today's. `atlas.gl_check` passed for it at 20, 15, 10, 5 and 0 ka.
 

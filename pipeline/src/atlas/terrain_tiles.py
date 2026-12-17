@@ -9,9 +9,9 @@ each one is a terrain set:
 
 - surface: GEBCO's ice surface;
 - sub-ice: GEBCO's sub-ice grid, for bedrock;
-- ice-7g_na: the ice surface, with the sub-ice grid where GEBCO's ice floats inside the 1-degree
-  cells of ICE-7G_NA's present-day floating ice. Taking the whole cells would show bedrock under
-  the grounded ice in them;
+- ice-7g_na: the ice surface, with the sub-ice grid where GEBCO's ice floats inside ICE-7G_NA's
+  present-day floating ice (atlas.ice7g_fine). Taking the model's whole cells would show bedrock
+  under the grounded ice in them;
 - paleomist: the ice surface, with the sub-ice grid wherever GEBCO's ice floats. PaleoMIST 1.0
   has no ice shelves, so its derivation adds today's from GEBCO and measures change under them
   from the sea floor.
@@ -37,12 +37,11 @@ from pathlib import Path
 import numpy as np
 from affine import Affine
 
-from atlas.fetch import load_lock, raw_path
+from atlas.fetch import load_lock
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import compand, encode, mean_blocks
-from atlas.importers import ice7g_na
+from atlas.ice7g_fine import present_floating
 from atlas.paths import SOURCES_DIR, data_dir
-from atlas.surface import SurfaceClass
 from atlas.terrain import GEBCO_SOURCE_ID, afloat, gebco_bases, upsample_nearest, write_float_cog
 
 TILE = 450
@@ -176,17 +175,6 @@ def write_set(release_dir: Path, name: str, grid: Grid, shared: Grid | None = No
     }
     save(index_path(name), (json.dumps(index, separators=(",", ":")) + "\n").encode())
     return written
-
-
-def present_floating(root: Path) -> np.ndarray:
-    """ICE-7G_NA's floating ice at present on its native 1-degree grid, north up."""
-    lock = load_lock(SOURCES_DIR, ice7g_na.SOURCE_ID)
-    if lock is None:
-        raise RuntimeError(f"run atlas fetch {ice7g_na.SOURCE_ID} first")
-    files = {ice7g_na.slice_age(f.name): f for f in lock.files}
-    present = ice7g_na.read_slice(raw_path(root, files[0].sha256))
-    classes, _ = ice7g_na.north_up(ice7g_na.surface_classes(present), present)
-    return classes == SurfaceClass.FLOATING_ICE
 
 
 def ice7g_grid(surface: np.ndarray, sub_ice: np.ndarray, floating: np.ndarray) -> Grid:

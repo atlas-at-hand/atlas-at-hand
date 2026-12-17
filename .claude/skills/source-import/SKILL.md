@@ -48,8 +48,8 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 
 - The default reconstruction since 2026-12-17. It replaced ICE-6G_C (VM5a), which states no licence; its records and importers are in the git history before that date.
 - The age is only in the file name, never a time axis. `stgit` is ice thickness. `Topo` is the ice surface on grounded ice and the sea floor under floating ice and ocean, relative to the slice's own sea level. `Topo_Diff` equals `Topo(t) - Topo(0)`.
-- There are no land or ice masks, no `orog` and no 10-arc-minute files. `atlas.importers.ice7g_na.surface_classes` derives the classes from `Topo` and `stgit`. The same rules match ICE-6G_C's provider masks in 98 percent (land) and 99.6 percent (ice) of cells.
-- Longitudes are cell centres (0.5 to 359.5). `atlas.importers.ice7g_na.north_up` subtracts half a cell before `atlas.surface.to_north_up`.
+- There are no land or ice masks, no `orog` and no 10-arc-minute files. `atlas.ice7g_fine` interpolates `Topo` and `stgit` to 10 arc-minutes, rounds them with a Gaussian of half a degree and derives the classes there, because the 1-degree cells show as squares and ruled lines on the map. On the model grid the same rules match ICE-6G_C's provider masks in 98 percent (land) and 99.6 percent (ice) of cells.
+- Longitudes are cell centres (0.5 to 359.5), which `atlas.terrain.interpolate_to_grid` takes as they are.
 - Borealis gives each file's md5 in its API, so every file is checked. The licence is the Dataverse default, CC0. Peltier's own data page states none (`docs/permission-requests.md`).
 
 ### paleomist-1.0

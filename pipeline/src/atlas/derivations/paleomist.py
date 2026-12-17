@@ -45,10 +45,11 @@ from atlas.fetch import SourceLock, raw_path
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import mean_blocks
 from atlas.importers import paleomist
-from atlas.regrid import bilinear_periodic, cell_centres
+from atlas.masks import despeckle, wrapped_labels
+from atlas.regrid import cell_centres
 from atlas.sources import SourceRecord, get_source
 from atlas.surface import SurfaceClass, write_cog
-from atlas.terrain import afloat
+from atlas.terrain import afloat, interpolate_to_grid
 from atlas.terrain_tiles import PALEOMIST, SUB_ICE, base_paths, index_path
 
 RECONSTRUCTION = "PaleoMIST 1.0"
@@ -67,6 +68,8 @@ OBSERVED_MIN_M = 10.0
 COVERED = 0.9
 # How far the margins of the model's ice are rounded, in kilometres (one standard deviation).
 ROUNDING_KM = 15.0
+# Smaller patches of ice are taken away and smaller holes in it filled, in cells, as for ICE-7G_NA.
+SPECK_CELLS, HOLE_CELLS = 4, 16
 
 PLACEMENT = (
     "The file's values sit on nodes every 0.25 degrees, made by the provider from 5 km grids smoothed over 25 km. "
@@ -80,7 +83,8 @@ SLICES = (
 CLASS_METHOD = (
     f"Ice where PaleoMIST's grounded ice thickness is at least {ICE_MIN_M:g} m on more than half of the ground nearby, "
     f"weighted by a Gaussian of {ROUNDING_KM:g} km each way. This rounds off the steps of the model's rows, 28 km "
-    "apart, that its margins show near the poles. PaleoMIST models only grounded ice, "
+    f"apart, that its margins show near the poles. Patches of ice smaller than {SPECK_CELLS} cells are taken away, "
+    f"and holes in it smaller than {HOLE_CELLS} cells filled. PaleoMIST models only grounded ice, "
     "but where its smoothed ice is too thin to rest on the sea floor (densities 910 kg/m3 for ice, from the provider, "
     "and 1028 kg/m3 for sea water, the atlas's choice) the atlas counts it as floating. Land where paleo_topography, "
     "the height above the slice's own sea level, is above 0. PaleoMIST has no ice shelves and no glaciers outside "
@@ -163,18 +167,15 @@ def rounded_ice(thickness: np.ndarray, sigma_km: float = ROUNDING_KM) -> np.ndar
             share[row] = ndimage.gaussian_filter1d(share[row], across, mode="wrap")
         else:
             share[row] = share[row].mean()
-    return share > 0.5
+    return despeckle(share > 0.5, SPECK_CELLS, HOLE_CELLS)
 
 
 def bilinear(grid: np.ndarray, shape: tuple[int, int] = SHAPE) -> np.ndarray:
     """Bilinear values at each cell's centre from the nodes."""
     rows, cols = grid.shape
-    lat = np.linspace(-90, 90, rows)
-    lon = np.arange(cols) * 360 / cols
     # Nodes south to north, from 0 degrees east.
     nodes = np.roll(grid[::-1], -(cols // 2), axis=1)
-    return bilinear_periodic(nodes, lat, lon, cell_centres(shape[0], 90, -180 / shape[0]),
-                             cell_centres(shape[1], -180, 360 / shape[1]))
+    return interpolate_to_grid(nodes, np.linspace(-90, 90, rows), np.arange(cols) * 360 / cols, shape)
 
 
 def to_cells(data: paleomist.Slice, shape: tuple[int, int] = SHAPE) -> paleomist.Slice:
@@ -224,27 +225,6 @@ def observed(surface_grid: np.ndarray, sub_ice: np.ndarray, shape: tuple[int, in
     return Observed(ice=ice, shelf=shelf, thickness=thickness)
 
 
-def label_round(mask: np.ndarray) -> np.ndarray:
-    """Connected regions of a mask, touching across corners and across 180 degrees, numbered from 1."""
-    labels, count = ndimage.label(mask, structure=np.ones((3, 3)))
-    parent = np.arange(count + 1)
-
-    def root(a: int) -> int:
-        while parent[a] != a:
-            parent[a] = parent[parent[a]]
-            a = parent[a]
-        return a
-
-    west, east, rows = labels[:, 0], labels[:, -1], labels.shape[0]
-    for step in (-1, 0, 1):
-        a = west[max(0, -step):rows - max(0, step)]
-        b = east[max(0, step):rows - max(0, -step)]
-        for x, y in set(zip(a[(a > 0) & (b > 0)].tolist(), b[(a > 0) & (b > 0)].tolist())):
-            parent[root(x)] = root(y)
-    roots = np.array([root(i) for i in range(count + 1)])
-    return np.unique(roots, return_inverse=True)[1].reshape(roots.shape)[labels]
-
-
 @dataclass(frozen=True)
 class Today:
     """What the atlas adds to the model from today's observed ice.
@@ -273,7 +253,7 @@ class Today:
 def today(observed_ice: Observed, present: np.ndarray) -> Today:
     """Today's additions, from GEBCO's ice and the model's classes of today."""
     model_ice = is_ice(present)
-    regions = label_round(observed_ice.shelf | (observed_ice.ice & ~model_ice))
+    regions, _ = wrapped_labels(observed_ice.shelf | (observed_ice.ice & ~model_ice), corners=True)
     near = ndimage.maximum_filter(regions, size=2 * RING + 1, mode=("nearest", "wrap"))
     return Today(observed=observed_ice, regions=regions, edge=np.where(model_ice & (regions == 0), near, 0))
 

@@ -7,6 +7,7 @@ from PIL import Image
 from atlas.catalogue import Product, Snapshot, Uncertainty, Values
 from atlas.derivations import paleomist as paleomist_derivation
 from atlas.importers import ice7g_na, paleomist
+from atlas.masks import wrapped_labels
 from atlas.surface import SurfaceClass
 
 
@@ -67,10 +68,10 @@ def test_paleomist_nodes_reach_cells_bilinearly_before_classes():
     assert (paleomist_derivation.classify(cells) == expected).all() and (expected == SurfaceClass.LAND).any()
 
 
-def test_paleomist_regions_join_across_180_degrees():
+def test_regions_join_across_180_degrees_at_corners():
     mask = np.zeros((4, 6), bool)
     mask[1, 0] = mask[2, 5] = mask[1, 3] = True
-    labels = paleomist_derivation.label_round(mask)
+    labels, _ = wrapped_labels(mask, corners=True)
     assert labels[1, 0] == labels[2, 5] != labels[1, 3]
     assert sorted(np.unique(labels).tolist()) == [0, 1, 2]
 
@@ -92,44 +93,73 @@ def test_paleomist_observed_ice_needs_ten_metres_and_floats_by_gebco():
 
 
 def test_paleomist_adds_todays_shelf_while_the_model_keeps_its_ice_beside_it():
-    # One row of cells: the model's ice of today in the first two, a shelf it lacks in the next two, open sea after.
-    seen = observed_ice([[1, 1, 1, 1, 0, 0]], [[0, 0, 1, 1, 0, 0]], [[900, 900, 400, 300, 0, 0]])
-    present = np.array([[2, 2, 0, 0, 0, 0]], np.uint8)
+    # One row of cells: the model's ice of today in the first five, a shelf it lacks in the next two, then open
+    # sea, wide enough to be no hole in the ice.
+    def row(ice, shelf, sea):
+        return [[ice] * 5 + list(shelf) + [sea] * 22]
+
+    seen = observed_ice(row(1, (1, 1), 0), row(0, (1, 1), 0), row(900, (400, 300), 0))
+    present = np.array(row(2, (0, 0), 0), np.uint8)
     now = paleomist_derivation.today(seen, present)
-    assert (now.regions[0, 2:4] > 0).all() and now.regions[0, 4:].tolist() == [0, 0]
-    assert now.added(present, 2.5)[0].tolist() == [False, False, True, True, False, False]
+    assert (now.regions[0, 5:7] > 0).all() and not now.regions[0, 7:].any()
+    assert now.added(present, 2.5)[0, :9].tolist() == [False] * 5 + [True, True, False, False]
     # The model's grounding line lies landward of today's: open water stays.
-    retreated = np.array([[1, 2, 0, 0, 0, 0]], np.uint8)
+    retreated = np.array([[2, 2, 2, 0, 0] + [0] * 24], np.uint8)
     assert not now.added(retreated, 2.5).any()
 
     def slice_of(age, thickness, base):
-        thickness, base = np.array([thickness], np.float32), np.array([base], np.float32)
+        thickness, base = np.array(thickness, np.float32), np.array(base, np.float32)
         return paleomist.Slice(age_ka=age, paleo_topography=base + thickness, base_topography=base,
                                ice_thickness=thickness, sea_level=base * 0)
 
-    today_slice = slice_of(0, [900, 900, 0, 0, 0, 0], [100, 100, -600, -600, -900, -900])
+    today_slice = slice_of(0, row(900, (0, 0), 0), row(100, (-600, -600), -900))
     classes, delta, thickness = paleomist_derivation.snapshot(today_slice, today_slice, now)
-    assert classes[0].tolist() == [2, 2, 3, 3, 0, 0] and not delta.any()
-    assert thickness[0, :4].tolist() == [900, 900, 400, 300]
+    assert classes[0, :9].tolist() == [2] * 5 + [3, 3, 0, 0] and not delta.any()
+    assert thickness[0, :7].tolist() == [900] * 5 + [400, 300]
     # Earlier, the model grounds ice on the first cell of the shelf. Its change counts from the sea floor of today.
-    earlier = slice_of(10, [1200, 1200, 900, 0, 0, 0], [90, 90, -610, -610, -910, -910])
+    earlier = slice_of(10, row(1200, (900, 0), 0), row(90, (-610, -610), -910))
     classes, delta, thickness = paleomist_derivation.snapshot(earlier, today_slice, now)
-    assert classes[0].tolist() == [2, 2, 2, 3, 0, 0]
-    assert delta[0, :4].tolist() == [290, 290, 890, -10]
-    assert thickness[0, 2:4].tolist() == [900, 300]
+    assert classes[0, :9].tolist() == [2] * 6 + [3, 0, 0]
+    assert delta[0, :7].tolist() == [290] * 5 + [890, -10]
+    assert thickness[0, 5:7].tolist() == [900, 300]
 
 
-def test_ice7g_masks_and_bedrock_come_from_topo_and_thickness():
+def test_ice7g_bedrock_subtracts_thickness_only_under_grounded_ice():
     as_grid = lambda v: np.array(v, dtype=np.float64).reshape(1, 4)
     data = ice7g_na.Slice(
         lat=np.array([0.0]), lon=np.array([0.5, 1.5, 2.5, 3.5]),
         topo=as_grid([2000, -600, 50, -40]), stgit=as_grid([1500, 300, 0, 0]),
     )
-    assert ice7g_na.surface_classes(data).tolist() == [[
-        SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE, SurfaceClass.LAND, SurfaceClass.OCEAN,
-    ]]
     # Grounded: surface minus thickness. Floating: Topo is already the sea floor. Ice-free: Topo.
     assert ice7g_na.model_bedrock(data).tolist() == [[500, -600, 50, -40]]
+
+
+def test_despeckle_takes_small_patches_and_holes_and_joins_across_180_degrees():
+    from atlas.masks import despeckle
+
+    ice = np.zeros((8, 12), bool)
+    ice[1, 1] = True  # a speck
+    ice[4:8, 0:2] = ice[4:8, 11] = True  # one patch across 180 degrees
+    ice[0:4, 5:10] = True
+    ice[1, 7] = False  # a small hole
+    out = despeckle(ice, cells=3, holes=3)
+    assert not out[1, 1] and out[1, 7] and out[4:8, 11].all() and out[4:8, 0:2].all()
+
+
+def test_ice7g_fine_keeps_a_lone_ice_cell_round_and_near_its_size():
+    from atlas import ice7g_fine
+
+    lat, lon = np.arange(-89.5, 90), np.arange(0.5, 360)
+    stgit = np.zeros((180, 360))
+    stgit[90, 10] = 500  # the cell from 0 to 1 N, 10 to 11 E
+    data = ice7g_na.Slice(lat, lon, np.full((180, 360), 1000.0), stgit)
+    ice = ice7g_fine.ice_mask(data, np.zeros(ice7g_fine.SHAPE))
+    rows, cols = np.nonzero(ice)
+    # Rows 534 to 539 and columns 1140 to 1145 are the model cell on the 10 arc-minute grid.
+    assert 0.7 * 36 < ice.sum() < 1.5 * 36
+    assert abs(rows.mean() - 536.5) < 0.5 and abs(cols.mean() - 1142.5) < 0.5
+    # Rounded: the corners of the cell are not ice.
+    assert not ice[534, 1140] and not ice[539, 1145]
 
 
 def test_bilinear_points_keeps_leading_axes_and_wraps():
@@ -230,7 +260,7 @@ def test_near_ice_counts_only_records_with_a_model_value():
 
 
 def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, monkeypatch):
-    """A made-up 1-degree slice with a block of grounded ice."""
+    """A made-up 1-degree slice with a block of grounded ice, on the 10 arc-minute grid."""
     import rasterio
 
     from atlas.derivations import ice7g
@@ -245,7 +275,7 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     monkeypatch.setattr(ice7g_na, "read_slice", lambda path: data)
     monkeypatch.setitem(SHARED, "data_dir", tmp_path)
     monkeypatch.setitem(SHARED, "present", ice7g_na.Slice(lat, lon, zeros + 100, zeros))
-    monkeypatch.setitem(SHARED, "present_bedrock", zeros + 100)
+    monkeypatch.setitem(SHARED, "relief", np.zeros((1080, 2160)))
     ice7g._slice_grids("a" * 64, "21", tmp_path, {"source_id": "x"})
 
     def at(name, lat, lon):
@@ -256,12 +286,15 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     assert at("surface-change.tif", 60.5, 40.5) == 1200
     assert at("surface-classes.tif", 60.5, 40.5) == SurfaceClass.GROUNDED_ICE
     assert at("surface-classes.tif", 60.5, -40.5) == SurfaceClass.LAND
+    # The edge lies halfway between the centres of the model's cells at 19.5 and 20.5°E.
+    assert at("surface-classes.tif", 60.5, 19.6) == SurfaceClass.LAND
+    assert at("surface-classes.tif", 60.5, 20.4) == SurfaceClass.GROUNDED_ICE
     assert at("bedrock-change.tif", 60.5, 40.5) == -300
     assert at("bedrock-change.tif", 60.5, -40.5) == 0
     assert at("ice-thickness.tif", 60.5, 40.5) == 1500
     assert at("ice-thickness.tif", 60.5, -40.5) is None
     for name in ("surface.webp", "bedrock.webp", "ice-thickness.webp"):
-        assert Image.open(tmp_path / "21ka" / name).size == (360, 180)
+        assert Image.open(tmp_path / "21ka" / name).size == (2160, 1080)
 
 
 def test_paleomist_rounded_ice_drops_lone_cells_and_cuts_corners_by_kilometres():
