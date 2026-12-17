@@ -41,7 +41,8 @@ METHOD = (
     "measured it in 2018. Their years come from the precinct for the halls of the palace and the great temples, from hand-drawn outlines "
     "of the growing city before 1980, and from the growth of the built-up ground since 1975. A low house in the lanes of the old city "
     "stands since before 1949 in about three cases of ten. Earlier houses are laid out by rule between today's lanes, as many in each "
-    "century as a quarter is thought to have had. The walls of the Ming follow today's moats and ring road."
+    "century as a quarter is thought to have had. More than 6 km from the middle, outlines under 90 square metres are left out, "
+    "and under 150 beyond 9 km. The walls of the Ming follow today's moats and ring road."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
