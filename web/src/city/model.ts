@@ -14,11 +14,12 @@ export interface Minaret {
 /**
  * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
  * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ * Or one of Damascus: a square shaft of stone with a small lantern (syrian), or an octagonal one with a tall cap on a square base (needle).
  */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden' | 'syrian' | 'needle';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -77,7 +78,7 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
@@ -241,7 +242,7 @@ export type Shape =
    */
   | {
       kind: 'onion'; width: number; depth: number; height: number; top: number; domes?: number; dome?: number;
-      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green'; apses?: number;
+      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green' | 'blue'; apses?: number;
       belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
       refectory?: [width: number, depth: number, height: number];
     }
@@ -306,6 +307,47 @@ export type Shape =
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
   /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
+  | {
+      kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
+      dome: { diameter: number; top: number }; minarets?: Spire[];
+    }
+  /**
+   * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
+   * spire or a dome is in metres east and north of the landmark's place.
+   */
+  | {
+      kind: 'facade'; height: number; width?: number; depth?: number;
+      colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
+      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable';
+      spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
+      portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
+    }
+  /**
+   * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
+   * in metres east and north of its place. Their faces are of earth grown over with grass until the `stone` year of the nearest
+   * of its `faces`, then of brick, and of granite from its `granite` year where they look within 80 degrees of `toward`.
+   */
+  | {
+      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
+      trace: [x: number, y: number][]; core: [x: number, y: number][][];
+      faces: { at: [x: number, y: number]; stone?: number; granite?: number; toward?: number; name?: string }[];
+    }
+  /**
+   * A domed church or hall of the 18th and 19th centuries: a body `width` by `depth` up to `height`, a cross where it is `cross`, porches of
+   * columns on `porticos` sides (1 the front, 2 front and back, 4 all), a dome on a drum, smaller domes or belfries on the corners, and
+   * a curved colonnade in front where it has a `curve` of that radius.
+   */
+  | {
+      kind: 'domed'; width: number; depth: number; height: number; cross?: boolean; porticos?: 0 | 1 | 2 | 4;
+      dome: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue'; columns?: boolean };
+      corners?: { diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' };
+      colour?: 'grey' | 'yellow' | 'white' | 'blue' | 'ochre' | 'pink' | 'granite';
+      /** A bell tower at metres right and ahead of the middle. */
+      curve?: number; tower?: { at: [x: number, y: number]; side: number; top: number };
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -459,6 +501,8 @@ export interface CityIndex {
   sea?: boolean;
   /** The height of the river where the tide reaches it. Land below its old banks is drawn at it while it is water. */
   tide?: number;
+  /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
+  tide_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
