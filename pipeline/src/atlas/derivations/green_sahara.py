@@ -73,6 +73,10 @@ UPLAND, HIGHLAND = 1500, 2500
 # south across which it begins. The Sahel and the savannas south of it were wetter then too, and the climate model has
 # some of them drier than today, such as the Sudd.
 GUARDED = 0.33
+# The share of a cell's land in watered fields from which today's picture shows them more than what the rain grows.
+WATERED = 0.1
+# Units of colour, out of 255. A drying change much larger than this loses its shift in hue with its drying.
+HUE_KEPT = 8.0
 GUARD_SOUTH, GUARD_WHOLE = 4, 7
 # The evidence fades out between these latitudes in the south and in the north, and holds between them. Further south the
 # model is wetter at 6,000 years ago than today, as the pollen is, while most modern samples lie in the Sahel, so the
@@ -332,6 +336,8 @@ class GreenSahara:
     mostly_lake: np.ndarray
     # A unit vector in colour from plant cover towards bare desert.
     drier: np.ndarray
+    # The share of each cell where today's picture shows watered fields rather than what the rain grows, from 0 to 1.
+    watered: np.ndarray
 
     def share_at(self, age_ka: float) -> float:
         ages = sorted(self.share)
@@ -347,12 +353,15 @@ class GreenSahara:
         part = self.part(age_ka)
         own = seen + (present - seen) * KEPT
         out = change * (1 - part) + (self.colour - own) * part
-        # Every source has the Sahara and the Sahel wetter then than today, so no date may be drier than today's colour.
-        # Today's is the drier of the picture and the estimate, so that neither fields watered today nor bare sand count.
+        # Every source has the Sahara and the Sahel wetter then than today, so no date may be drier than today's picture.
+        # Where fields are watered today, the estimate of what the rain grows takes the picture's place, if it is drier.
         guard = self.area * min(1.0, self.share_at(age_ka) / GUARDED)
-        today = np.maximum(seen @ self.drier, present @ self.drier)
+        today = seen @ self.drier + np.maximum(present @ self.drier - seen @ self.drier, 0) * self.watered
         excess = np.maximum((seen + out) @ self.drier - today, 0) * guard
-        return out - excess[..., None] * self.drier
+        # A change that is mostly towards desert also loses most of its shift in hue, which would otherwise leave a haze of
+        # olive over greener ground. A small change keeps its hue.
+        fading = excess / (np.linalg.norm(out, axis=-1) + HUE_KEPT)
+        return (out - excess[..., None] * self.drier) * (1 - fading)[..., None]
 
     def lake(self, age_ka: int) -> np.ndarray:
         return self.level if age_ka in CHAD_KA else np.zeros_like(self.level)
@@ -379,16 +388,17 @@ def read(data_dir: Path) -> tuple[namphora.Namphora, list[biome6000.Site]]:
     return namphora.read(stored(data_dir, namphora.SOURCE_ID)), biome6000.read(stored(data_dir, biome6000.SOURCE_ID)(biome6000.FILE))
 
 
-def load(data_dir: Path, now: beyer.Slice, natural: np.ndarray, heights: np.ndarray) -> GreenSahara:
+def load(data_dir: Path, now: beyer.Slice, natural: np.ndarray, heights: np.ndarray, irrigated: np.ndarray) -> GreenSahara:
     """`now` is the climate model's slice for today, `natural` the estimated colour of today's land without farms in each
-    half-degree cell, and `heights` the terrain."""
+    half-degree cell, `heights` the terrain, and `irrigated` the share of each cell's land that is watered fields today."""
     data, biomes = read(data_dir)
     land = now.biome != beyer.WATER
     analogues = Analogues(data, on_land(natural, land), on_land(now.biome, land))
     colours = on_land(natural, land)
     sites = evidence(data, biomes, analogues, colours, lambda latitude, longitude: highest(heights, latitude, longitude))
     counts = dict(zip(beyer.AGES_KA, wet_sites_by_age(data.fossil, data.taxa, beyer.AGES_KA)))
-    return GreenSahara(*spread(sites, mean_heights(heights)), shares(counts), *chad_level(heights), drier(palette(biomes, colours)))
+    return GreenSahara(*spread(sites, mean_heights(heights)), shares(counts), *chad_level(heights), drier(palette(biomes, colours)),
+                       np.clip(irrigated / WATERED, 0, 1))
 
 
 def drier(colour_of: dict[int, np.ndarray]) -> np.ndarray:

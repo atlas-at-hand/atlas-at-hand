@@ -143,6 +143,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Open a variable with GDAL's `netcdf:<path>:cropland` prefix: 126 bands, north-up. Values are square kilometres per cell, not shares. Time is in days from the year 1 with 365 days a year, so the year is days / 365 + 1. Cells off the land hold -9999.
 - The shares along the Nile and in Mesopotamia stay below a fifth until 1800, far less than was farmed there. `atlas.derivations.farmland` therefore leaves farmland in deserts as it looks today.
 - `rangeland.nc` is not used: much of it is natural grassland that people graze.
+- `total_irrigated.nc` is part of the cropland, so it does not count in the land in use (`hyde.USES`). `atlas.derivations.green_sahara` uses it only to find where today's picture shows watered fields.
 
 ### glomap-2021
 

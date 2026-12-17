@@ -1,6 +1,8 @@
 import io
 from collections import Counter
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 from PIL import Image
@@ -118,7 +120,7 @@ def test_a_date_is_a_blend_of_the_model_and_the_evidence():
     area[100, 300] = 1
     drier = np.ones(3) / np.sqrt(3)
     sahara = green_sahara.GreenSahara(np.full((*shape, 3), 60.0), weight, np.full(shape, 19), weight, area,
-                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, np.full(shape, 325.0), np.arange(720) == np.full(shape, 500), drier)
+                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, np.full(shape, 325.0), np.arange(720) == np.full(shape, 500), drier, np.zeros(shape))
     model, today = np.full((*shape, 3), 8.0), np.full((*shape, 3), 180.0)
     assert sahara.change(6, model, today, today)[100, 400, 0] == -120
     assert sahara.change(4, model, today, today)[100, 400, 0] == -56
@@ -128,6 +130,15 @@ def test_a_date_is_a_blend_of_the_model_and_the_evidence():
     assert sahara.change(6, model, today, today)[100, 300] == pytest.approx([0, 0, 0], abs=1e-9)
     assert sahara.change(0, model, today, today)[100, 300, 0] == 8
     assert sahara.change(6, -model, today, today)[100, 300, 0] == -8
+    # Watered fields count as what the rain grows there, and that is all today's picture counts as elsewhere.
+    fields, rain = np.full((*shape, 3), 120.0), np.full((*shape, 3), 150.0)
+    assert sahara.change(6, model, rain, fields)[100, 300] == pytest.approx([0, 0, 0], abs=1e-9)
+    watered = replace(sahara, watered=area)
+    assert watered.change(6, model, rain, fields)[100, 300] == pytest.approx([8, 8, 8])
+    # Olive over green, towards desert and redder: the hue goes with the drying.
+    olive = np.zeros((*shape, 3))
+    olive[100, 300] = drier * 40 + np.array([1.0, -1.0, 0]) * 10
+    assert np.abs(sahara.change(6, olive, today, today)[100, 300]).max() < 2.5
     assert sahara.lake(8).any() and not sahara.lake(5).any() and not sahara.lake(12).any()
     # A click names the same: grassland at (100, 400), the lake in column 500, and the model's class elsewhere.
     biome = np.full(shape, 7)

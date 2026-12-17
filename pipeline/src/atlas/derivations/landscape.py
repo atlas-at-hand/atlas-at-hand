@@ -31,7 +31,7 @@ from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import mean_blocks
-from atlas.importers import beyer, blue_marble
+from atlas.importers import beyer, blue_marble, hyde
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
 from atlas.surface import write_cog
@@ -486,7 +486,7 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     dry = dry_land(picture, sea)
     index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry, short))
     del picture, short
-    sahara = green_sahara.load(data_dir, now, present, heights)
+    sahara = green_sahara.load(data_dir, now, present, heights, farms.share(farmland.PICTURE_YEAR, hyde.IRRIGATED))
 
     southward = ice_age_desert.load(data_dir)
     steppe = ice_age_steppe.load(data_dir)
