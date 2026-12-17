@@ -46,7 +46,8 @@ METHOD = (
 UNCERTAINTY = (
     "No single house before today's is evidence of a house in that place: their sizes, looks and years are estimates, and the edges of Edo's districts and "
     "of the burned areas can be wrong by several hundred metres. Most streets of the low city still run where Edo's did, but many were straightened after 1923, "
-    "so the rows along them are an assumption. The blocks farther out show where the town was, not its houses. The years of today's buildings are guesses "
+    "so the rows along them are an assumption. Before 1590 the town's houses are low ones with thatched roofs on the same lots, and the castles, "
+    "shell mounds, rice fields and hamlets before Edo are placed and shaped by guess. The blocks farther out show where the town was, not its houses. The years of today's buildings are guesses "
     "that can be wrong by decades. The shores and canals before 1900 can be wrong by a hundred metres or more. The ground is today's, estimated from a model "
     "of roofs, and can be wrong by several metres; the land of the delta has sunk by up to four metres since 1900, which the map does not show."
 )
@@ -126,6 +127,7 @@ def _tokyo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old = landmarks.cleared([*made["shops"], *lords, *halls, *made["wooden"]], [*taken, *squares, *strips])
     shapely.prepare(middle)
     old = until(old, [b for b in standing if shapely.intersects(middle, b.shape)], [])
+    old, outer = fabric.medieval(old, LATER), fabric.medieval(outer, LATER)
     farms = fabric.villages([*geography["villages"], *geography["early"]], water_ages.before(1600).buffer(5))
     farms = landmarks.replaced(landmarks.cleared(farms, [*taken, *strips]), [*old, *outer, *standing])
     # Nothing stands in the water of its time.

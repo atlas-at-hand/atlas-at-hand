@@ -200,7 +200,10 @@ villages:
 early:
   - {name: The Omori shell mound, at: [35.5893, 139.7290], radius: 120, levels: [[-1000, 0.35], [-600, 0.3], [-400, 0]]}
   - {name: The Nakazato shell mound, at: [35.7475, 139.7440], radius: 120, levels: [[-1000, 0.3], [-700, 0.2], [-500, 0]]}
-  - {name: The Yayoi site, at: [35.7168, 139.7620], radius: 140, levels: [[-200, 0], [0, 0.4], [250, 0.4], [350, 0]]}
+  - {name: The Yayoi site, at: [35.7168, 139.7620], radius: 160, levels: [[-200, 0], [0, 0.4], [250, 0.4], [350, 0]]}
+  - {name: The fishing village at Asakusa, at: [35.7128, 139.7988], radius: 140, levels: [[550, 0], [628, 0.3], [1100, 0.35], [1250, 0]]}
+  - {name: Shibasaki, at: [35.6868, 139.7650], radius: 150, levels: [[1100, 0], [1180, 0.3], [1460, 0.3], [1500, 0]]}
+  - {name: Hirakawa, at: [35.6930, 139.7560], radius: 130, levels: [[1100, 0], [1180, 0.3], [1460, 0.3], [1500, 0]]}
   - {name: A village of the Kofun period at Shiba, at: [35.6575, 139.7470], radius: 150, levels: [[300, 0], [450, 0.35], [650, 0.3], [800, 0]]}
 
 # Roads of Edo, from Nihonbashi to the five highways. They take the line of today's streets of these names.
@@ -212,8 +215,17 @@ streets:
   - {name: The road to Asakusa, from: 1000, to: 1601, width: 5, surface: earth, points: [[35.6900, 139.7640], [35.6960, 139.7800], [35.7030, 139.7880], [35.7130, 139.7955]]}
   - {name: The road to Shinagawa, from: 1200, to: 1601, width: 5, surface: earth, points: [[35.6900, 139.7650], [35.6850, 139.7680], [35.6810, 139.7700], [35.6735, 139.7665], [35.6665, 139.7625], [35.6640, 139.7580], [35.6629, 139.7550], [35.6620, 139.7530], [35.6600, 139.7522], [35.6550, 139.7500], [35.6450, 139.7430], [35.6400, 139.7448], [35.6300, 139.7400], [35.6200, 139.7390]]}
 
-# The castle's stone walls hold up the banks of its moats, so they are not drawn as walls that stand on the ground.
-walls: []
+# The castle's stone walls hold up the banks of its moats, so they are not drawn as walls that stand on the ground. The banks
+# of earth before 1590 are placed and shaped by guess: nothing of them has been found under the later castle.
+walls:
+  - {name: Bank of the Edo clan's house, from: 1180, to: 1456, width: 4, height: 2, surface: earth,
+     points: [[35.6876, 139.7549], [35.6876, 139.7563], [35.6864, 139.7563], [35.6864, 139.7549], [35.6876, 139.7549]]}
+  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 6, height: 3, surface: earth,
+     points: [[35.6895, 139.7542], [35.6895, 139.7572], [35.6858, 139.7572], [35.6858, 139.7542], [35.6895, 139.7542]]}
+  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 6, height: 3, surface: earth,
+     points: [[35.6876, 139.7542], [35.6876, 139.7572]]}
+  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 5, height: 2.5, surface: earth,
+     points: [[35.6895, 139.7542], [35.6912, 139.7542], [35.6912, 139.7574], [35.6895, 139.7574]]}
 
 # Bridges that are gone or were built again in another form. Today's bridges of these names take their line from OpenStreetMap.
 bridges:

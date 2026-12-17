@@ -203,6 +203,9 @@ export type Shape =
   | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
   | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
   | { kind: 'spindle'; diameter: number; height: number; decks: [at: number, diameter: number, thick: number][] }
+  /** Low heaps of shells along a bow open to the shore, and wet rice fields of `plots` across and deep between low banks of earth. */
+  | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
+  | { kind: 'tanbo'; width: number; depth: number; plots: [number, number] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

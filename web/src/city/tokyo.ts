@@ -149,3 +149,31 @@ export function spindle(out: Solids, { diameter, height, decks }: Of<'spindle'>)
   }
   out.round(0, 0, shaft, height, r * 0.2, r * 0.06, white, 10);
 }
+
+/** Shells, broken pots and earth in low heaps along a bow, grassed over where they are old. The open side faces the shore. */
+const SHELLS = tone(MATERIAL.sand, [186, 178, 158]);
+export function kaizuka(out: Solids, { width, depth, height, heaps }: Of<'kaizuka'>): void {
+  for (let i = 0; i < heaps; i++) {
+    // From one end of the bow to the other, round its back, which lies at +y.
+    const turn = Math.PI * (0.15 + (0.7 * i) / Math.max(1, heaps - 1));
+    const [x, y] = [-Math.cos(turn) * width * 0.4, Math.sin(turn) * depth * 0.4 - depth * 0.1];
+    const r = Math.min(width, depth) * (0.11 + 0.04 * ((i * 7) % 3));
+    const high = height * (0.7 + 0.15 * ((i * 5) % 3));
+    out.round(x, y, -1, high * 0.5, r, r * 0.7, SHELLS, 16).round(x, y, high * 0.5, high, r * 0.7, r * 0.2, S.grass, 16);
+  }
+}
+
+/** Wet rice fields: plots of young rice standing in water, between banks of earth a little higher. */
+const BANK = tone(MATERIAL.grass, [128, 118, 84]);
+export function tanbo(out: Solids, { width, depth, plots: [across, deep] }: Of<'tanbo'>): void {
+  const [w, d] = [width / across, depth / deep];
+  out.box(0, 0, width, depth, -1.5, 0.1, BANK);
+  for (let i = 0; i < across; i++) {
+    for (let j = 0; j < deep; j++) {
+      // Each plot a little greener or wetter than the next, as the water and the rice in them differ.
+      const k = ((i * 7 + j * 3) % 5) / 4;
+      const rice = tone(MATERIAL.grass, [Math.round(96 + 18 * k), Math.round(124 + 14 * k), Math.round(88 - 10 * k)]);
+      out.box(-width / 2 + (i + 0.5) * w, -depth / 2 + (j + 0.5) * d, w - 0.9, d - 0.9, 0.1, 0.25, rice);
+    }
+  }
+}

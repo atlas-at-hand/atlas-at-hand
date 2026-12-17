@@ -4,10 +4,27 @@
 # New here: halls of temples and shrines under great roofs, pagodas, the keep and turrets of a castle on stone bases,
 # palaces of low halls, shrine gates and a tower of 634 metres.
 
+# Before Edo. The shell mounds and the hamlet of the rice farmers are where their remains were found, but how they looked is a guess.
+- {id: omori-kaizuka, name: Ōmori shell mound, at: [35.58930, 139.72900], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: kaizuka, width: 110, depth: 70, height: 2.5, heaps: 7}, phases: [[1500 BCE, 400 BCE, whole]], built: "about 1500 to 400 BCE",
+   text: "Heaps of shells, broken pots and bones that the people of the Jōmon period left on the edge of the bluff above the shore. Edward S. Morse dug here in 1877, the first scientific excavation in Japan. Their size and shape here are a guess.", wiki: Ōmori_Shell_Mounds}
+- {id: nakazato-kaizuka, name: Nakazato shell mound, at: [35.74750, 139.74400], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: kaizuka, width: 90, depth: 60, height: 2, heaps: 5}, phases: [[1500 BCE, 500 BCE, whole]], built: "about 1500 to 500 BCE",
+   text: "A shell mound of the Jōmon period at the foot of the bluff, where oysters were opened and dried in great numbers. Its size and shape here are a guess.", wiki: Jōmon_period}
+- {id: yayoi-paddies, name: Rice fields below Yayoi, at: [35.71760, 139.76480], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: tanbo, width: 140, depth: 210, plots: [5, 8]}, phases: [[1 BCE, 400, whole]], built: "Yayoi period",
+   text: "Wet fields of rice in the valley below the farmers' hamlet on the bluff. No fields have been dug up here, so their place, size and plots are a guess after those found elsewhere in Japan.", wiki: Yayoi_period}
+
 # Edo Castle and the Imperial Palace
-- {id: dokan-castle, name: Edo Castle of Ōta Dōkan, at: [35.68700, 139.75560], turn: 180, rank: 3, evidence: inferred,
-   shape: {kind: hondo, width: 20, depth: 14, height: 12, eaves: 6, roofs: 2, wall: wood, roof: bark}, phases: [[1457, 1590, whole]], built: "1457",
-   text: "Ōta Dōkan, a retainer of the Uesugi, built the first castle on the bluff above the bay. It was left empty in 1590.", wiki: Edo_Castle}
+- {id: edo-clan-house, name: House of the Edo clan, at: [35.68700, 139.75560], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 60, depth: 45, height: 8, halls: 3, wall: wood, roof: bark}, phases: [[1180, 1456, whole]], built: "late 12th century",
+   text: "The fortified house of the Edo clan, warriors who held the land around the mouth of the Sumida River. Nothing of it has been found. Its place on the hill of the later castle follows tradition, and its halls and bank of earth are a guess.", wiki: Edo_clan}
+- {id: dokan-castle, name: Edo Castle of Ōta Dōkan, at: [35.68700, 139.75560], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 110, depth: 80, height: 10, halls: 5, wall: wood, roof: bark}, phases: [[1457, 1590, whole]], built: "1457",
+   text: "Ōta Dōkan, a retainer of the Uesugi, built the first castle on the bluff above the bay, in three enclosures behind banks of earth and dry moats. It was left half empty by 1590. Its halls and banks here are placed and shaped by guess.", wiki: Edo_Castle}
+- {id: seishoken, name: Seishōken, at: [35.68850, 139.75560], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: hondo, width: 12, depth: 10, height: 14, eaves: 5, roofs: 2, wall: wood, roof: bark}, phases: [[1457, 1590, whole]], built: "1457",
+   text: "Dōkan's hall in the castle, with an upper floor. Poems by monks who visited him describe its view over the bay to Mount Fuji. Its place and shape are a guess.", wiki: Ōta_Dōkan}
 - {id: edo-keep, name: Keep of Edo Castle, osm: w176046314, turn: 180, rank: 1, evidence: standing,
    shape: {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: copper},
    phases: [[1607, 1622, whole, {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: tiles}], [1623, 1637, whole, {kind: tenshu, width: 41, depth: 45, base: 11, height: 51, storeys: 5, wall: white, roof: tiles}],
@@ -205,9 +222,9 @@
 # Asakusa
 - {id: sensoji, name: Sensō-ji, osm: w91008673, turn: 180, rank: 1, evidence: standing,
    shape: {kind: hondo, width: 40, depth: 38, height: 29, eaves: 11, wall: red, roof: tiles},
-   phases: [[942, 1642, whole, {kind: hondo, width: 28, depth: 24, height: 20, eaves: 8, wall: red, roof: bark}], [1649, 1945, whole], [1958, now, whole]],
+   phases: [[645, 941, whole, {kind: hondo, width: 12, depth: 10, height: 9, eaves: 4, wall: wood, roof: bark}], [942, 1642, whole, {kind: hondo, width: 28, depth: 24, height: 20, eaves: 8, wall: red, roof: bark}], [1649, 1945, whole], [1958, now, whole]],
    built: "by legend founded in 628, its main hall rebuilt in 1649 and again from 1951 to 1958",
-   text: "Tokyo's oldest temple. By legend two fishing brothers found its statue of Kannon in the Sumida River in 628. The hall of 1649 burned in the air raid of 10 March 1945.", wiki: Sensō-ji}
+   text: "Tokyo's oldest temple. By legend two fishing brothers found its statue of Kannon in the Sumida River in 628. The size of its first halls is a guess. The hall of 1649 burned in the air raid of 10 March 1945.", wiki: Sensō-ji}
 - {id: sensoji-old-pagoda, name: Five-storey pagoda of Sensō-ji, at: [35.71400, 139.79735], turn: 180, rank: 3, evidence: inferred,
    shape: {kind: gojunoto, side: 10, height: 33, storeys: 5, wall: red}, phases: [[1648, 1945, whole]], built: "1648",
    text: "Rebuilt with the help of the shōgun Tokugawa Iemitsu in 1648, a year before the main hall. It burned in 1945.", wiki: Sensō-ji}

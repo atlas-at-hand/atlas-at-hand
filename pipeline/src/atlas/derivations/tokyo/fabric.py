@@ -313,6 +313,24 @@ def _hut(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np
     return roofed(Building(shapely.geometry.polygon.orient(house), "hut", rng.uniform(2.6, 3.4), start, end, seed=int(rng.integers(1, 32000)), paved=False), 1.1)
 
 
+def medieval(buildings: list[Building], until: int) -> list[Building]:
+    """Before Ieyasu came, the town was of low houses under roofs of thatch or boards, whatever stood there later.
+    A larger outline, or one around a yard, holds one such house in its middle."""
+    out = []
+    for b in buildings:
+        if b.start >= until or b.kind == "hut":
+            out.append(b)
+            continue
+        shape = b.shape
+        if shape.interiors or shape.area > 220:
+            corners = box_around(shape)
+            turn = float(np.degrees(np.arctan2(*(corners[1] - corners[0]))))
+            middle = shape.representative_point() if shape.interiors else shape.centroid
+            shape = shapely.geometry.polygon.orient(place.rectangle(middle.x, middle.y, 12 + b.seed % 6, 8 + b.seed % 3, turn))
+        out.append(roofed(Building(shape, "hut", 2.6 + (b.seed % 9) * 0.1, b.start, b.end, seed=b.seed, paved=False), 1.0))
+    return out
+
+
 def villages(entries: list[dict], closed: BaseGeometry, seed: int = 1300) -> list[Building]:
     """Farming villages, and the settlements before the written record."""
     rng = np.random.default_rng(seed)

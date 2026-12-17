@@ -8,7 +8,7 @@ import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './ca
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
-import { gojunoto, goten, hondo, spindle, tenshu, torii } from './tokyo';
+import { gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
@@ -142,6 +142,8 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'goten': return goten(out, shape, look);
     case 'torii': return torii(out, shape);
     case 'spindle': return spindle(out, shape);
+    case 'kaizuka': return kaizuka(out, shape);
+    case 'tanbo': return tanbo(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
