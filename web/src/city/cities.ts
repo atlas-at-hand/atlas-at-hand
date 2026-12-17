@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi';
 
 export interface City {
   id: CityId;
@@ -131,6 +131,11 @@ export const CITIES: readonly City[] = [
     // From over Riddarfjärden in the west, with the City Hall on the left, the old town in front and Södermalm on the right.
     id: 'stockholm', lat: 59.3265, lon: 18.055, reach: 13_000,
     home: { lat: 59.3245, lon: 18.0570, height: 3_400, tilt: 59, heading: 80 },
+  },
+  {
+    // From over the Red River in the south-east, with Hoàn Kiếm Lake and the old quarter in front, the citadel behind them and West Lake beyond.
+    id: 'hanoi', lat: 21.035, lon: 105.847, reach: 13_000,
+    home: { lat: 21.017, lon: 105.866, height: 4_200, tilt: 58, heading: -40 },
   },
 ];
 

@@ -100,6 +100,10 @@ AMSTERDAM = City("amsterdam", 52.3731, 4.8926, first=1000)
 # Saïss to the south lie on its ground. The valley lies 200 to 450 m up, and Jbel Zalagh to the north-east rises to 900 m.
 FEZ = City("fez", 34.0600, -4.9850, first=750, low=100.0, base=400.0)
 
+# Between the old quarter and the citadel, so that Cổ Loa to the north, West Lake, the Red River with its dikes and the towers
+# of today's west all lie on its ground.
+HANOI = City("hanoi", 21.0350, 105.8470, first=-299)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

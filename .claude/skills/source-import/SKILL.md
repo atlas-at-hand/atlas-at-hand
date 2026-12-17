@@ -301,6 +301,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings.
 
+### openstreetmap-vietnam-2026
+
+- Vietnam from Geofabrik, as it was on 1 January 2026. Its download link redirects to a file with the date in its name, so the importer names that file. Around Hanoi it has fewer than one house in five, so the houses come from Overture.
+- The Red River and the Đuống are areas tagged `water=river`, with sandbanks and fields inside the dikes as holes or as land beside them. The dikes are not mapped as such: streets run on them, so `geography.yaml` traces them through points along those streets. Few features carry `start_date`.
+
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
@@ -353,6 +358,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
 - Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
+- Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 
 ### inegi-mdt-5m-mexico-city
 
