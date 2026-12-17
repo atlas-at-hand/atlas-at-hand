@@ -25,10 +25,12 @@ from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_iraq
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_iraq.SOURCE_ID, modern.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
-# Houses from before the Mongol sack belong to the caliphs' city. What was built later grew into today's.
-LATER = 1260
-# The codes of the older cover start in 600 and have steps of 4 years.
-OLD_YEARS = (600, 4)
+# Houses from before this year pave the ground from the first year to the last of their neighbourhood. What came
+# later grew into today's city. The caliphs' quarters emptied and the old towns lasted until the 20th century.
+LATER = 1900
+# The codes of the older cover have steps of 6 years, so that they reach past 1900. They start in 602, so that 766,
+# when the round city was finished, is a step of its own.
+OLD_YEARS = (602, 6)
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or a description is known, "
@@ -41,7 +43,9 @@ METHOD = (
 UNCERTAINTY = (
     "Little of medieval Baghdad survives above ground and little has been dug, so most of the caliphs' city is an estimate. Where the round city "
     "stood is debated. It is drawn where most historians put it, and it may have lain a kilometre or more away. Its size follows the medieval "
-    "accounts, which do not agree. The canals and the quarters around it are drawn from the same accounts and can be wrong by hundreds of metres. "
+    "accounts, which do not agree. They tell of two rings of houses inside its walls, around an open court with the palace and the mosque, "
+    "but not how wide the rings were. The canals and the quarters around it are drawn from the same accounts and can be wrong by hundreds of "
+    "metres. The widths of the canals are not known, and the smaller ones are left out. "
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are estimates. "
     "The Tigris is drawn in today's bed at all dates, though its banks moved in places. The ground is today's, estimated from a model of roofs, "
     "and can be wrong by several metres. The medieval city lies under metres of later rubble and silt. Lesser mosques have their true place and size but an estimated year and look."

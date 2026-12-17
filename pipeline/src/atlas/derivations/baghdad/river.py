@@ -41,9 +41,21 @@ def moat(geography: dict) -> tuple[BaseGeometry, int, int]:
 def canals(geography: dict) -> list[tuple[BaseGeometry, int, int]]:
     out = []
     for entry in geography["river"]["canals"]:
-        shape = channel([[*p, entry["width"]] for p in entry["points"]])
+        if "along" in entry:
+            # A ditch follows its wall closely, so its line is not smoothed.
+            shape = _outside(geography, entry["along"], entry["away"]).buffer(entry["width"] / 2, cap_style="flat")
+        else:
+            shape = channel([[*p, entry["width"]] for p in entry["points"]])
         out.append((rough(shape, min(4.0, entry["width"] / 6), 160), place.year(entry["from"]), place.year(entry["to"])))
     return out
+
+
+def _outside(geography: dict, name: str, away: float) -> shapely.LineString:
+    """The line of a wall moved `away` metres outwards, away from its middle."""
+    wall = next(w for w in geography["walls"] if w["name"] == name)
+    line = shapely.LineString([place.spot(p) for p in wall["points"]])
+    middle = shapely.Point(place.spot(wall["around"]))
+    return max((line.offset_curve(d, join_style="round") for d in (away, -away)), key=lambda c: c.distance(middle))
 
 
 def dug(geography: dict, whole: BaseGeometry) -> list[tuple[BaseGeometry, int]]:
