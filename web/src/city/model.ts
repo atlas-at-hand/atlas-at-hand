@@ -82,7 +82,7 @@ export type Shape =
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
   /** A tower of iron on four legs. */
-  | { kind: 'lattice'; side: number; height: number }
+  | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }
   /**
    * A Greek temple on steps all around: columns on the front and on the side (corners count twice), `rows` of them around it.
@@ -255,6 +255,30 @@ export type Shape =
   | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
   /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
   | { kind: 'telecom'; diameter: number; height: number; pod: number }
+  // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
+  | { kind: 'hondo'; width: number; depth: number; height: number; eaves: number; roofs?: 1 | 2; wall?: 'red' | 'wood' | 'white' | 'black'; roof?: 'tiles' | 'copper' | 'bark'; gable?: boolean }
+  | { kind: 'gojunoto'; side: number; height: number; storeys: number; wall?: 'red' | 'wood' }
+  | { kind: 'tenshu'; width: number; depth: number; base: number; height: number; storeys: number; wall?: 'white' | 'black'; roof?: 'tiles' | 'copper' }
+  | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
+  | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
+  | { kind: 'spindle'; diameter: number; height: number; decks: [at: number, diameter: number, thick: number][] }
+  /** Low heaps of shells along a bow open to the shore. */
+  | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
+  /** Wet rice fields, each level at its height above the sea, and the stream between them with the ground's height along it. */
+  | { kind: 'tanbo'; width: number; depth: number; fields: [z: number, ring: [number, number][]][]; stream?: [number, number, number][] }
+  /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
+  | {
+      kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
+      cover?: 'tiles' | 'bark' | 'copper' | 'thatch' | 'gold' | 'green' | 'shingle'; walls?: 'red' | 'wood' | 'white' | 'gold' | 'black';
+      colours?: ('red' | 'wood' | 'white' | 'gold' | 'black')[]; base?: number; skirt?: boolean; storeys?: number; gate?: boolean;
+      stage?: [width: number, depth: number, drop: number];
+    }
+  | { kind: 'tou'; side: number; height: number; storeys: number; walls?: 'red' | 'wood'; cover?: 'tiles' | 'bark' | 'copper' }
+  | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
+  | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
+  | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
   | {
       kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
@@ -311,8 +335,10 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound';
+  /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
+  ditch?: [side: 1 | -1, width: number];
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */

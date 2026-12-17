@@ -1,0 +1,39 @@
+id: plateau-tokyo-23-wards-2023
+name: PLATEAU buildings of Tokyo's 23 wards, as converted by Flateau
+version: >-
+  PLATEAU 3D city models of fiscal 2023, building footprints (LOD0) of the 23 wards of Tokyo, as converted to Parquet by
+  Pacific Spatial Solutions (Flateau, files of 5 May 2024)
+reviewed_on: 2026-12-17
+url: https://source.coop/pacificspatial/flateau
+doi:
+  unknown: Neither PLATEAU nor Flateau gives one.
+citation: >-
+  Pacific Spatial Solutions, inc. (2023). Japanese Building Footprint Data (Flateau), CC BY 4.0,
+  https://source.coop/pacificspatial/flateau. Original building data from PROJECT PLATEAU, Ministry of Land,
+  Infrastructure, Transport and Tourism (https://www.mlit.go.jp/plateau/), with the copyright of the Tokyo Metropolitan
+  Government and its wards.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+# Flateau is CC BY 4.0 and asks users to follow PLATEAU's own terms too. PLATEAU's site policy is the Public Data License
+# 1.0, which it calls compatible with CC BY 4.0, and asks that edited data say it was edited and not look like the
+# ministry's own. Its FAQ says no application is needed to use, copy or sell the models.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The 23 wards of Tokyo. Kawasaki, Saitama and Chiba beyond the wards' edges are not in it.
+temporal_coverage: Buildings as surveyed for the city planning survey of about 2021 and measured from the air for fiscal 2023
+time_slices: One. No building in the wards carries a year of construction.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines.
+cell_registration: not_gridded
+horizontal_crs: EPSG:6668 (JGD2011), read as longitude and latitude; it differs from WGS84 by centimetres
+vertical_reference: >-
+  measured_height is metres from the ground to the top of the building, measured by laser or photographs from the air.
+method: >-
+  The outlines come from the city planning basic survey (toshi keikaku kiso chōsa) of the Tokyo Metropolitan Government, with a use,
+  a class of structure and floors from that survey. PLATEAU added the height from aerial surveys. Flateau extracted the
+  footprints and attributes from the CityGML files with FME.
+uncertainty: >-
+  Not stated. About one building in twenty has no measured height, and about one in seven no use or number of floors.
+  Heights are of the highest point, so a house with a pitched roof counts its ridge.

@@ -335,6 +335,51 @@ export const GROUNDS: Record<CityId, Ground> = {
     roofs: [[0.58, 0.42, 0.34], [0.54, 0.45, 0.4]],
     wetland: [160, 162.5, 11_000, 13_000],
   },
+  tokyo: {
+    ages: (year) => {
+      const modern = smooth(1900, 1975, year);
+      return {
+        // Rice in the low land from the Yayoi period on, and fields and woods on the plateau.
+        tilled: smooth(-300, 700, year) * 0.8 + smooth(1600, 1700, year) * 0.2,
+        wild: 1 - smooth(-300, 800, year) * 0.5 - smooth(1600, 1750, year) * 0.3,
+        modern,
+        // Reeds on the delta east of the Sumida, until it was drained for rice and later for houses.
+        marsh: between([[-1000, 1], [700, 0.8], [1600, 0.55], [1700, 0.2], [1900, 0]], year),
+        // Edo's streets were of beaten earth.
+        stone: smooth(1870, 1925, year) * 0.6,
+        asphalt: smooth(1920, 1965, year),
+        quays: smooth(1600, 1700, year) * 0.6 + smooth(1900, 1935, year) * 0.4,
+        fresh: smooth(1950, 2000, year),
+        thin: 0,
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    roofs: [[0.40, 0.41, 0.43], [0.62, 0.61, 0.60]],
+    wetland: [3, 4.5, 11_000, 13_000],
+  },
+  kyoto: {
+    ages: (year) => {
+      const modern = smooth(1950, 2000, year);
+      return {
+        // Rice fields filled the basin from before the city, and woods covered the hills.
+        tilled: smooth(400, 800, year),
+        wild: 1 - smooth(500, 900, year) * 0.7,
+        modern,
+        marsh: 0,
+        stone: 0,
+        asphalt: smooth(1912, 1965, year),
+        quays: smooth(1890, 1940, year) * 0.6,
+        fresh: smooth(1950, 1990, year),
+        // The western capital went back to fields, and the Ōnin war left Kamigyō waste for years.
+        thin: between([[900, 0], [1000, 0.3], [1200, 0.2], [1466, 0.1], [1470, 0.5], [1500, 0.3], [1590, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Boards and bark, then grey tiles.
+    roofs: [[0.44, 0.4, 0.36], [0.4, 0.41, 0.42]],
+  },
   damascus: {
     ages: (year) => {
       const modern = smooth(1925, 1990, year);

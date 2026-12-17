@@ -61,6 +61,11 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
+# Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
+TOKYO = City("tokyo", 35.6850, 139.7600)
+# West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
+# the hills, Mount Hiei and the Byōdō-in at Uji all lie on its ground.
+KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
 # Just west of the Umayyad Mosque, so that Qasioun and Salhiyeh in the north, Mezzeh in the west and the orchards of the Ghouta
 # east and south lie on its ground. It lies about 690 m up, and the hills west of it rise to 1,500 m.
 DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)
