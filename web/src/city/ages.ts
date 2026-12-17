@@ -47,6 +47,11 @@ export interface Ground {
   waysBelow?: number;
   /** Around which middle the yards before our time are fewest, and between which distances from it they come (YARDS_AROUND). */
   yardsAround?: readonly [x: number, y: number, from: number, to: number];
+  /**
+   * Fields of wet rice in squares of strips: the grid's middle in metres, the side of a square, and its turn from north in
+   * degrees. Inside `box` (west, south, east, north) the squares are `inside` metres across instead.
+   */
+  paddies?: { at: readonly [x: number, y: number]; side: number; turn: number; box?: readonly [number, number, number, number]; inside?: number };
 }
 
 /** Around Rome's Tiber. */
@@ -563,5 +568,31 @@ export const GROUNDS: Record<CityId, Ground> = {
     yardsAround: [150, 150, 400, 1000],
     // Quays from Pedrouços to the Expo and along the Almada shore, with no sand at their foot.
     quaysWithin: 8_000,
+  },
+  nara: {
+    ages: (year) => {
+      const modern = smooth(1950, 2000, year);
+      return {
+        // Rice fields filled the basin from the Kofun period, and woods covered the hills, Mount Kasuga's never cut.
+        tilled: smooth(400, 750, year) * 0.85 + 0.1,
+        wild: 1 - smooth(400, 800, year) * 0.7,
+        modern,
+        marsh: 0,
+        stone: 0,
+        // The lanes of the town and the villages were paved later than Kyoto's.
+        asphalt: smooth(1925, 1980, year),
+        quays: smooth(1890, 1940, year) * 0.6,
+        fresh: smooth(1950, 1990, year),
+        // Heijō-kyō emptied after 784 but for the outer capital, and its blocks became fields.
+        thin: between([[790, 0], [850, 0.3], [1000, 0.2], [1180, 0.1], [1182, 0.4], [1200, 0.15], [1600, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Boards and bark, then grey tiles.
+    roofs: [[0.44, 0.4, 0.36], [0.4, 0.41, 0.42]],
+    // The fields lie in squares of strips on the lines of Heijō-kyō: its blocks of 133 m inside the city's bounds, and
+    // squares of 109 m, the old land division of the basin, beyond them (pipeline/src/atlas/derivations/nara/grid.py).
+    paddies: { at: [-1621.1, 736.8], side: 109, turn: 0.46, box: [-3762, -3008, 2119, 2070], inside: 133.125 },
   },
 };

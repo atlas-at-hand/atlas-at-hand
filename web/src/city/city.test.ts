@@ -179,6 +179,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
+  it('builds a keyhole tomb as high as its round mound, and trees on it once it is grown over', () => {
+    const tomb = { kind: 'kofun', length: 207, diameter: 131, width: 87, height: 20, front: 12, tiers: 3 } as const;
+    expect(highest(tomb)).toBeCloseTo(20, 0);
+    expect(highest({ kind: 'kofun', length: 50, diameter: 50, height: 9 })).toBeCloseTo(9, 0);
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 0, shape: tomb, phases: [{ from: 0, to: 1, look: 'grass' }] });
+    const view = new DataView(out.done());
+    const corners = Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    expect(corners.flat().every(Number.isFinite)).toBe(true);
+    // The crowns of the trees stand above the mound, and all lie on its foot.
+    expect(Math.max(...corners.map(([, , z]) => z!)) - 30).toBeGreaterThan(22);
+    expect(corners.every(([x, y]) => Math.abs(x!) < 70 && Math.abs(y!) < 110)).toBe(true);
+  });
+
   it('builds what Athens has, whole and in ruins, with every corner at a place', () => {
     const corners = (shape: CityIndex['landmarks'][number]['shape'], look: 'whole' | 'early' | 'ruin' | 'grass') => {
       const out = new Solids();

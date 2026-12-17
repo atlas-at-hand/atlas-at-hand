@@ -12,6 +12,17 @@ from atlas.derivations.city.lots import box_around
 from atlas.importers.osm import Feature
 
 WIKI = "https://en.wikipedia.org/wiki/"
+
+
+def wiki(title: str) -> str:
+    """The address of an article of the English Wikipedia, or of another one's where the title starts with its code, such as
+    `ja:` for the Japanese, for places that the English one has no article on."""
+    code, _, rest = title.partition(":")
+    if rest and len(code) == 2 and code.islower():
+        return f"https://{code}.wikipedia.org/wiki/{rest}"
+    return WIKI + title
+
+
 # The kinds that web/src/city/model.ts knows.
 KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "circus", "court", "hall", "church", "baths", "palace", "drum",
          "arch", "column", "obelisk", "pyramid", "tower", "block", "rotunda", "colonnade", "monument", "basilica", "statue", "steps", "outline",
@@ -29,7 +40,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle",
          "iwan", "talar", "dovecote", "menar", "bazaar", "umayyad",
          "facade", "domed", "bastions",
-         "belem", "padrao", "cristo"}
+         "belem", "padrao", "cristo",
+         "kofun"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -199,11 +211,28 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x + np.sin(a) * ahead / 2, y + np.cos(a) * ahead / 2, width, depth + ahead, turn)
     if kind in SLIGHT:
         return shapely.Point(x, y).buffer(shape["height"] * 0.12)
+    if kind == "kofun":
+        return keyhole(shape, x, y, turn)
     width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
     if kind == "church" and shape.get("atrium"):
         a = np.radians(turn)
         return place.rectangle(x + np.sin(a) * shape["atrium"] / 2, y + np.cos(a) * shape["atrium"] / 2, width, depth + shape["atrium"], turn)
     return place.rectangle(x, y, width, depth, turn)
+
+
+def keyhole(shape: dict, x: float, y: float, turn: float) -> BaseGeometry:
+    """The foot of a tomb of Japan's Kofun period, `length` long with its front towards `turn`: a round mound
+    `diameter` across at the back, or one with square corners if it is `square`, and a front that widens to `width`.
+    web/src/city/nara.ts draws the same."""
+    length, diameter, width = shape["length"], shape["diameter"], shape.get("width", 0)
+    back = -length / 2 + diameter / 2
+    if shape.get("square"):
+        rear = shapely.box(-diameter / 2, -length / 2, diameter / 2, -length / 2 + diameter)
+    else:
+        rear = shapely.Point(0, back).buffer(diameter / 2, 24)
+    front = shapely.Polygon([(-diameter * 0.3, back), (diameter * 0.3, back), (width / 2, length / 2), (-width / 2, length / 2)]) if width else shapely.Polygon()
+    local = shapely.union_all([rear, front])
+    return shapely.affinity.translate(shapely.affinity.rotate(local, -turn, origin=(0, 0)), x, y)
 
 
 def _ahead(x: float, y: float, turn: float, by: float) -> tuple[float, float]:
@@ -354,7 +383,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(whole), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [WIKI + entry["wiki"]], "evidence": entry["evidence"],
+            "sources": [wiki(entry["wiki"])], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
             name, until = entry["earlier"]

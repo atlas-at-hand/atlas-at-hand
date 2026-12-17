@@ -255,6 +255,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
+- Around Nara it has 716,807 buildings in the 26 km square, so the city needs no Overture. Kofun are areas tagged `historic=archaeological_site`, often with their moats as separate areas of `water=moat`; some outlines take in the moat's bank, so their lengths run longer than published ones. PLATEAU (Flateau) has no files for Nara.
 
 ### plateau-kyoto-2023
 

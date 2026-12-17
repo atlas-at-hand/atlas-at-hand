@@ -161,6 +161,11 @@ uniform float green;
 uniform float dry;
 // 1 where fields climb slopes.
 uniform float slopes;
+// Wet rice in square plots, each in strips: the grid's middle, its side in metres, and its turn from north in degrees.
+// Inside the box the squares are paddyInside metres across instead, as in an old city's plan. A side of 0 leaves them out.
+uniform vec4 paddies;
+uniform vec4 paddyBox;
+uniform float paddyInside;
 // How much sand lies at the banks of the water.
 uniform float banks;
 // How far from the middle quays take the sand from the banks.
@@ -224,11 +229,31 @@ void main() {
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
+  float sown = step(0.35, hash(plot + 7.0));
+  if (paddies.z > 0.0) {
+    // Rice in squares of ten strips, half of them from north to south and half from west to east, with low banks of
+    // earth between the strips and wider ones between the squares.
+    float a = radians(paddies.w);
+    vec2 p = mat2(cos(a), -sin(a), sin(a), cos(a)) * (at.xy - paddies.xy);
+    bool inside = all(greaterThan(at.xy, paddyBox.xy)) && all(lessThan(at.xy, paddyBox.zw));
+    float side = inside && paddyInside > 0.0 ? paddyInside : paddies.z;
+    vec2 square = floor(p / side), part = p / side - square;
+    bool across = hash(square + 3.0) < 0.5;
+    float strip = floor((across ? part.y : part.x) * 10.0);
+    float rice = hash(square * 10.0 + strip);
+    field = rice < 0.4 ? vec3(0.33, 0.45, 0.20) : rice < 0.7 ? vec3(0.38, 0.49, 0.23) : rice < 0.9 ? vec3(0.30, 0.41, 0.24) : vec3(0.34, 0.42, 0.30);
+    field = mix(field, grass, 0.25) * (0.92 + 0.08 * tufts);
+    float levee = abs(fract((across ? part.y : part.x) * 10.0 + 0.5) - 0.5) * side / 10.0;
+    float paths = min(min(part.x, 1.0 - part.x), min(part.y, 1.0 - part.y)) * side;
+    field = mix(field, grass * 1.08, (1.0 - smoothstep(0.25, 0.6, levee)) * fine * 0.6);
+    field = mix(field, grass * 1.1, (1.0 - smoothstep(0.6, 1.4, paths)) * middle * 0.8);
+    sown = step(0.07, hash(square + 7.0));
+  }
   float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
-  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry), fieldsNow, modern));
+  vec3 soil = mix(grass, field, tilled * flat_ * mix(sown * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry + 0.3 * step(0.0, paddies.z - 0.5)), fieldsNow, modern));
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
   float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);

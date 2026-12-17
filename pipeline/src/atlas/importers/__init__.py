@@ -144,6 +144,7 @@ IN_REPOSITORY = {
     "cusco": lambda: REPO / "content" / "cusco",
     "damascus": lambda: REPO / "content" / "damascus",
     "lisbon": lambda: REPO / "content" / "lisbon",
+    "nara": lambda: REPO / "content" / "nara",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

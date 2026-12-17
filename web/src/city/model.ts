@@ -354,6 +354,12 @@ export type Shape =
   | { kind: 'padrao'; width: number; depth: number; height: number }
   /** Cristo Rei: a portal up to its platform at `foot`, and the figure with its arms held out up to `height`. */
   | { kind: 'cristo'; height: number; foot: number }
+  /**
+   * Nara (nara.ts). A tomb of the Kofun period, `length` long: a round mound `diameter` across at the back up to `height`,
+   * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
+   * A round tomb has no `width`.
+   */
+  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
