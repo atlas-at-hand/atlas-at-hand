@@ -19,8 +19,10 @@ LOOKS = {"red": "redbrick", "white": "khedival"}
 # The British pulled down most of the palace after the siege, and built barracks, stores and offices in its place.
 CLEARED = 1858
 BUILT = (1859, 1866)
-# Today's buildings in the fort that are smaller than this are kiosks, offices and sheds of the museums.
-SHED = 600
+# The army stayed in the fort until 2003 and added smaller barracks, stores and quarters. The smallest of today's
+# buildings are kiosks, offices and sheds of the museums.
+LARGE, SHED = 600, 250
+ARMY = (1866, 1946)
 LATER = (1950, 2005)
 
 
@@ -45,10 +47,11 @@ def fort_of(geography: dict) -> shapely.Polygon:
 
 
 def british(buildings: list[Building], geography: dict, seed: int = 1858) -> list[Building]:
-    """Today's buildings inside the fort: the large ones are the barracks and stores of the 1860s, the small ones are later."""
+    """Today's buildings inside the fort: the large ones are the barracks and stores of the 1860s, the smaller ones later."""
     fort = shapely.prepared.prep(fort_of(geography))
     rng = np.random.default_rng(seed)
     for b in buildings:
         if fort.contains(b.shape.centroid):
-            b.start = int(rng.integers(*BUILT)) if b.shape.area >= SHED else int(rng.integers(*LATER))
+            area = b.shape.area
+            b.start = int(rng.integers(*(BUILT if area >= LARGE else ARMY if area >= SHED else LATER)))
     return buildings
