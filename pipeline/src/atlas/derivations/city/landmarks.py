@@ -44,12 +44,14 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "facade", "domed", "bastions",
          "belem", "padrao", "cristo", "jamaa", "riad", "tannery",
          "windmill",
-         "kofun"}
+         "kofun",
+         "ubosot", "chedi", "prang", "prasat", "swing", "wings", "pom"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
          "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
-         "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery"}
+         "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery",
+         "ubosot", "prasat"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -60,7 +62,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4,
           "kondo": 4, "tou": 3, "kairo": 2,
           "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2, "kancha": 2,
-          "domed": 6}
+          "domed": 6,
+          "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -137,6 +140,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
                                   place.rectangle(x + np.sin(a) * ahead, y + np.cos(a) * ahead, wide, deep, turn)])
     if kind == "dagoba":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "chedi":
+        side = shape["mound"][0] if shape.get("mound") else shape["diameter"]
+        return place.rectangle(x, y, side, side, turn)
+    if kind == "prang":
+        return place.rectangle(x, y, shape["side"] * (1.3 if shape.get("satellites") else 1), shape["side"] * (1.3 if shape.get("satellites") else 1), turn)
+    if kind == "swing":
+        return place.rectangle(x, y, shape["width"] + 4, 4, turn)
+    if kind == "wings":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2 + 2)
+    if kind == "pom":
+        return place.rectangle(x, y, shape["side"] + 2, shape["side"] + 2, turn)
+    if kind == "ubosot" and shape.get("porch"):
+        return place.rectangle(x, y, shape["width"] + 2, shape["depth"] + shape["porch"] + 1, turn)
     if kind == "dian" and shape.get("terrace"):
         # The terraces stand out around the hall.
         _, tiers, *margin = shape["terrace"]
@@ -488,6 +504,10 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
                 more["tower"] = entry["tower"]
             if "ditch" in entry:
                 more["ditch"] = [outside(shape, (shape.centroid.x, shape.centroid.y)), entry["ditch"]]
+            if "merlons" in entry:
+                # Merlons this many metres apart along the outer edge of the top.
+                more["merlons"] = entry["merlons"]
+                more.setdefault("towerSide", outside(shape, place.spot(entry["around"]) if "around" in entry else (shape.centroid.x, shape.centroid.y)))
             add("wall", entry, points, base - 1.5, base + entry["height"], **more)
     for entry in geography["aqueducts"]:
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]

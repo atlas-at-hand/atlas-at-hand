@@ -376,6 +376,23 @@ export type Shape =
    * A round tomb has no `width`.
    */
   | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  /**
+   * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
+   * with a gallery of pillars around it and a porch at the front where given.
+   */
+  | { kind: 'ubosot'; width: number; depth: number; height: number; tiers?: number; base?: number; wall?: 'white' | 'marble' | 'ochre' | 'red' | 'gold'; roof?: 'orange' | 'green' | 'blue' | 'gold' | 'grey'; gallery?: boolean; porch?: number }
+  /** A bell-shaped stupa on square terraces, twelve-cornered where `redented`, and on an artificial hill `mound` wide and high. */
+  | { kind: 'chedi'; diameter: number; height: number; surface?: 'white' | 'gold' | 'tiled' | 'brick' | 'grey' | 'green' | 'blue'; redented?: boolean; mound?: [diameter: number, height: number] }
+  /** A tower of Khmer form on stepped terraces, with `satellites` smaller ones at the corners. */
+  | { kind: 'prang'; side: number; height: number; surface?: 'white' | 'gold' | 'tiled' | 'brick' | 'grey'; satellites?: number; terraces?: number }
+  /** A hall under one or more tall spires, as a cross of gabled wings or one body, or a European body with Thai spires on top. */
+  | { kind: 'prasat'; width: number; depth: number; height: number; body: number; cross?: boolean; spires?: number; wall?: 'white' | 'marble' | 'ochre' | 'red' | 'gold'; roof?: 'orange' | 'green' | 'blue' | 'gold' | 'grey'; european?: boolean }
+  /** Two tall red posts with a beam across their tops. */
+  | { kind: 'swing'; width: number; height: number }
+  /** A bastion of whitewashed brick, square or with eight sides, with arrowhead `bastions` at the corners where given, under a parapet of merlons, and with a watch pavilion `tower` high where given. */
+  | { kind: 'pom'; side: number; height: number; sides?: 4 | 8; tower?: number; bastions?: boolean }
+  /** Slabs standing around a turret, as on the Democracy Monument. */
+  | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -435,8 +452,10 @@ export interface Line {
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
   tower?: [deep: number, wide: number, rise: number];
-  /** The side the towers stand out on, going along the points: 1 for the right. */
+  /** The side the towers stand out on, and the merlons stand on, going along the points: 1 for the right. */
   towerSide?: 1 | -1;
+  /** Metres between the merlons along the outer edge of a wall's top. */
+  merlons?: number;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }

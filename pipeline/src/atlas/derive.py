@@ -9,6 +9,7 @@ from atlas.derivations import (
     amsterdam,
     athens,
     baghdad,
+    bangkok,
     beijing,
     cairo,
     constantinople,
@@ -80,4 +81,5 @@ DERIVATIONS = {
     "stockholm": stockholm.STEPS,
     "hanoi": hanoi.STEPS,
     "nara": nara.STEPS,
+    "bangkok": bangkok.STEPS,
 }

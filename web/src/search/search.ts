@@ -136,6 +136,11 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Royal Swedish Opera': 'Kungliga Operan', 'Gustav III\'s Opera': 'Gustav III:s operahus', 'Royal Dramatic Theatre': 'Dramaten', 'Drottningholm Palace': 'Drottningholms slott',
   'Copper Tents': 'Koppartälten Haga', 'Woodland Crematorium': 'Skogskyrkogården Woodland Cemetery', 'Stockholm City Museum': 'Stadsmuseet Södra stadshuset',
   'Holy Spirit House': 'Helgeandshuset', 'Blackfriars convent': 'Svartbrödraklostret Dominicans', 'Convent of Saint Clare': 'Klara kloster',
+  Bangkok: 'City of Bangkok Krung Thep Maha Nakhon Krung Thep กรุงเทพมหานคร Bang Kok Thonburi Rattanakosin', 'Wat Arun': 'Temple of Dawn Wat Chaeng Wat Makok',
+  'Wat Phra Kaew': 'Temple of the Emerald Buddha Grand Palace', 'Wat Pho': 'Wat Phra Chettuphon Temple of the Reclining Buddha', 'Golden Mount': 'Phu Khao Thong Wat Saket',
+  'Loha Prasat': 'Metal Castle Wat Ratchanatdaram', 'Wat Benchamabophit': 'Marble Temple', 'Giant Swing': 'Sao Ching Cha', 'Bangkok Railway Station': 'Hua Lamphong',
+  'Wat Traimit': 'Temple of the Golden Buddha', 'City Pillar Shrine': 'Lak Mueang', 'Sappaya-Sapasathan': 'Parliament House of Thailand', 'King Power MahaNakhon': 'MahaNakhon',
+  'Fort of Bangkok': 'French fort Siege of Bangkok', 'Chakri Maha Prasat': 'Grand Palace throne hall',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

@@ -108,6 +108,10 @@ HANOI = City("hanoi", 21.0350, 105.8470, first=-299)
 # to the south-west and Kuni-kyō by the Kizu 11 km to the north-east all lie on its ground.
 NARA = City("nara", 34.6800, 135.8120, first=400)
 
+# A kilometre east of the Grand Palace, so that the river's old loop through Thonburi, Rattanakosin, Sampheng, Dusit,
+# Sukhumvit and Khlong Toei lie on its ground. The customs town of Bang Kok on the loop is older than its first record.
+BANGKOK = City("bangkok", 13.7500, 100.5000, first=1350)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

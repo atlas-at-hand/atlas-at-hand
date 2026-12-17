@@ -207,6 +207,7 @@ const en = {
   'cityEnterText.seoul': 'See Baekje\'s walls by the Han and Hanyang between its mountains become Seoul, up close.',
   'cityEnterText.lisbon': 'See Lisbon on its hills over the Tagus, from Olisipo to the city rebuilt after the earthquake, up close.',
   'cityEnterText.amsterdam': 'See Amsterdam grow from a dam in the Amstel to a city of canals, up close.',
+  'cityEnterText.bangkok': 'See Bangkok grow among canals and rice fields, from the customs town in the river\'s loop to today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

@@ -132,6 +132,10 @@ const STYLES: Style[] = [
   // falu (wooden houses of Sweden, painted falu red or ochre, under red tiles or dark boards)
   style(MATERIAL.windows, 2.8, 3, some('#8c3b2c', '#7f3428', '#97432f', '#8a3e30', '#c99a4e', '#b98a48', '#8f4232', '#d8cdb8'),
     { tiled: 85, roofs: some('#9a5a44', '#8f5240', '#6a5f56', '#5e5650', '#a2634a', '#77706a'), flats: some('#6f6862', '#7a726b') }),
+  // wat (the lesser halls of Thai temples and palaces: whitewashed walls under steep roofs of glazed orange and green tiles)
+  style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
+    tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
