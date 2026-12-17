@@ -39,7 +39,8 @@ for (const [how, said] of [
   ['host', "a program's own signal handler closes the page"],
   ['exit', 'a program exits with the page still open'],
 ]) {
-  test(`no browser is left when ${said}`, { timeout: 60e3 }, async (t) => {
+  // Longer than openPage's START_TIMEOUT, so that a slow start fails with its own message.
+  test(`no browser is left when ${said}`, { timeout: 120e3 }, async (t) => {
     const r = await run(how);
     if (r.lines[0]?.skip) { t.skip(r.lines[0].skip); return; }
     // A failing case leaves the browser running: the test removes it, so that it does not leak too.
