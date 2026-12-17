@@ -48,6 +48,9 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Gate of Heavenly Peace': 'Tiananmen', 'Meridian Gate': 'Wumen', 'Hall of Prayer for Good Harvests': 'Qiniandian Temple of Heaven Tiantan', 'Circular Mound Altar': 'Huanqiu',
   'Yonghe Temple': 'Lama Temple Yonghegong', Zhengyangmen: 'Qianmen', 'Tower of Buddhist Incense': 'Summer Palace Foxiangge Yiheyuan', 'White Dagoba of Beihai': 'Beihai Park',
   'National Stadium': 'Bird\'s Nest', 'National Aquatics Center': 'Water Cube', 'National Centre for the Performing Arts': 'NCPA Egg Opera House', 'CITIC Tower': 'China Zun',
+  Kyoto: 'City of Kyoto Kyōto Heian-kyō Heiankyo Miyako Kyo Saikyo', Kinkaku: 'Golden Pavilion Kinkaku-ji Rokuon-ji', Ginkaku: 'Silver Pavilion Ginkaku-ji Jisho-ji',
+  'Kiyomizu-dera': 'Kiyomizudera', 'Sanjūsangen-dō': 'Sanjusangendo Rengeō-in', 'Five-storey pagoda of Tō-ji': 'Toji pagoda', 'Phoenix Hall of Byōdō-in': 'Byodoin Hoodo Uji',
+  'Fushimi Inari shrine': 'Fushimi Inari Taisha', Daigokuden: 'Heian palace Daidairi', Rashōmon: 'Rajomon Rashomon', 'Keep of Nijō castle': 'Nijo castle Nijo-jo',
   'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
 };
 

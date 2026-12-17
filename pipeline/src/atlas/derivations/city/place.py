@@ -46,6 +46,9 @@ BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
 # South-west of the Forbidden City, so that the Jin capital Zhongdu, the walls of the Yuan to the north and the Ming outer
 # city all lie on its ground.
 BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
+# West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
+# the hills, Mount Hiei and the Byōdō-in at Uji all lie on its ground.
+KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

@@ -21,21 +21,22 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
          "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
-         "muqarnas", "shaheed", "swords", "shield", "pod"}
+         "muqarnas", "shaheed", "swords", "shield", "pod",
+         "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "kondo", "shinden", "kairo"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
 AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
-          "dian": 4, "roundhall": 6, "gatehouse": 4}
+          "dian": 4, "roundhall": 6, "gatehouse": 4, "kondo": 4, "tou": 3, "kairo": 2}
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
-SLIGHT = {"column", "obelisk", "statue", "skylon"}
+SLIGHT = {"column", "obelisk", "statue", "skylon", "otorii"}
 
 
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
@@ -75,6 +76,14 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "roundhall":
         return shapely.Point(x, y).buffer(max(shape["diameter"], (shape.get("terrace") or [0])[0], (shape.get("ring") or [0])[0]) / 2)
+    if kind == "tou":
+        return place.rectangle(x, y, shape["side"] + 3, shape["side"] + 3, turn)
+    if kind == "kondo" and shape.get("stage"):
+        # The deck on its posts stands out before the front.
+        a, (wide, deep, _) = np.radians(turn), shape["stage"]
+        ahead = (shape["depth"] + deep) / 2 + 1
+        return shapely.union_all([place.rectangle(x, y, shape["width"] + 2, shape["depth"] + 2, turn),
+                                  place.rectangle(x + np.sin(a) * ahead, y + np.cos(a) * ahead, wide, deep, turn)])
     if kind == "dagoba":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "dian" and shape.get("terrace"):

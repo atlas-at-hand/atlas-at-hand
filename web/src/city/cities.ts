@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'kyoto';
 
 export interface City {
   id: CityId;
@@ -51,6 +51,11 @@ export const CITIES: readonly City[] = [
     // From the south along the old axis, with Tiananmen and the Forbidden City in front and the lakes beside them.
     id: 'beijing', lat: 39.912, lon: 116.38, reach: 13_500,
     home: { lat: 39.914, lon: 116.3915, height: 4_400, tilt: 58, heading: 0 },
+  },
+  {
+    // From the south over the station, up the old city towards the palace, with the eastern hills on the right.
+    id: 'kyoto', lat: 35.0, lon: 135.75, reach: 13_000,
+    home: { lat: 34.998, lon: 135.762, height: 4_400, tilt: 58, heading: 0 },
   },
 ];
 

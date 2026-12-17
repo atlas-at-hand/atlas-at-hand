@@ -184,6 +184,19 @@ export type Shape =
   | { kind: 'egg'; width: number; depth: number; height: number }
   | { kind: 'tvtower'; diameter: number; height: number; pod: [low: number, high: number, diameter: number] }
   | { kind: 'nest'; length: number; width: number; height: number; field: [number, number] }
+  /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
+  | {
+      kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
+      cover?: 'tiles' | 'bark' | 'copper' | 'thatch' | 'gold' | 'green' | 'shingle'; walls?: 'red' | 'wood' | 'white' | 'gold' | 'black';
+      colours?: ('red' | 'wood' | 'white' | 'gold' | 'black')[]; base?: number; skirt?: boolean; storeys?: number; gate?: boolean;
+      stage?: [width: number, depth: number, drop: number];
+    }
+  | { kind: 'tou'; side: number; height: number; storeys: number; walls?: 'red' | 'wood'; cover?: 'tiles' | 'bark' | 'copper' }
+  | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
+  | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
+  | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
@@ -235,7 +248,7 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'plaster' | 'mound';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */

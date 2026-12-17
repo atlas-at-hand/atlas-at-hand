@@ -14,14 +14,18 @@ web/src/city/tiles.ts reads them.
 
 from __future__ import annotations
 
+import gc
 import gzip
+import multiprocessing
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import shapely
 
+from atlas.derivations import common
 from atlas.derivations.city.place import HALF
 
 VERSION = 1
@@ -30,7 +34,8 @@ TILE = 1625.0
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
          "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque", "timbered", "plastered", "haussmann", "slab",
          "pavilion", "courtyard", "neoclassical", "polykatoikia", "georgian", "victorian", "semi", "council", "portland",
-         "mudbrick", "bayed", "khedival", "dusty", "redbrick", "baghdadi", "siheyuan", "rammed", "palatial")
+         "mudbrick", "bayed", "khedival", "dusty", "redbrick", "baghdadi", "siheyuan", "rammed", "palatial",
+         "machiya", "yashiki", "mokuzo", "jiin", "jutaku", "itaya", "kayabuki", "shinden")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
@@ -135,36 +140,54 @@ def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) ->
         cells = np.floor((trees[:, :2] + HALF) / TILE).astype(int)
         for cell in np.unique(cells, axis=0):
             planted[tuple(int(c) for c in cell)] = trees[(cells == cell).all(axis=1)]
-    entries = []
-    for tile in sorted(grouped.keys() | planted.keys()):
-        x0, y0 = middle(tile)
-        group = sorted(grouped.get(tile, []), key=lambda b: b.start)
-        numbers: list[int] = [VERSION, len(group) % 32_768, 0, len(group) // 32_768]
-        low, high = np.inf, -np.inf
-        for b in group:
-            rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
-            heights = ground.at(rings[0][:, 0], rings[0][:, 1])
-            foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
-            numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot), _tenths(floor),
-                        _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
-            numbers += [len(r) for r in rings[1:]]
-            for ring in rings:
-                numbers += np.clip(np.rint((ring - (x0, y0)) * 10), -LIMIT, LIMIT).astype(int).ravel().tolist()
-            low, high = min(low, foot), max(high, floor + b.height + b.rise)
-        here = planted.get(tile, np.empty((0, 6)))
-        numbers[2] = len(here)
-        rows = np.column_stack([np.rint((here[:, :2] - (x0, y0)) * 10), np.rint(here[:, 2] * 10), here[:, 3:]]).astype(int)
-        if len(here):
-            base = ground.at(here[:, 0], here[:, 1])
-            low, high = min(low, float(base.min())), max(high, float(base.max()) + 25)
-        data = np.array(numbers + rows.ravel().tolist(), dtype="<i2").tobytes()
-        name = f"{tile[0]}-{tile[1]}.bin"
-        (folder / name).write_bytes(gzip.compress(data, 9, mtime=0))
-        years = [(b.start, b.end) for b in group]
-        entries.append({"path": name, "x": x0, "y": y0, "buildings": len(group),
-                        "from": min((a for a, _ in years), default=0), "to": max((b for _, b in years), default=0),
-                        "low": round(low, 1), "high": round(high, 1)})
-    return entries
+    tiles = sorted(grouped.keys() | planted.keys())
+    _WRITING.update(folder=folder, grouped=grouped, planted=planted, ground=ground)
+    try:
+        # Large cities write their tiles side by side, in workers that share the buildings without copying them.
+        if sum(map(len, grouped.values())) < 200_000:
+            return [_write_tile(tile) for tile in tiles]
+        # Without the freeze, the collector in each worker would copy the memory of all the buildings.
+        gc.freeze()
+        with ProcessPoolExecutor(common.worker_count(), mp_context=multiprocessing.get_context("fork")) as pool:
+            return list(pool.map(_write_tile, tiles, chunksize=1))
+    finally:
+        gc.unfreeze()
+        _WRITING.clear()
+
+
+# What the workers of `write` share.
+_WRITING: dict = {}
+
+
+def _write_tile(tile: tuple[int, int]) -> dict:
+    folder, ground = _WRITING["folder"], _WRITING["ground"]
+    x0, y0 = middle(tile)
+    group = sorted(_WRITING["grouped"].get(tile, []), key=lambda b: b.start)
+    numbers: list[int] = [VERSION, len(group) % 32_768, 0, len(group) // 32_768]
+    low, high = np.inf, -np.inf
+    for b in group:
+        rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
+        heights = ground.at(rings[0][:, 0], rings[0][:, 1])
+        foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
+        numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot), _tenths(floor),
+                    _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
+        numbers += [len(r) for r in rings[1:]]
+        for ring in rings:
+            numbers += np.clip(np.rint((ring - (x0, y0)) * 10), -LIMIT, LIMIT).astype(int).ravel().tolist()
+        low, high = min(low, foot), max(high, floor + b.height + b.rise)
+    here = _WRITING["planted"].get(tile, np.empty((0, 6)))
+    numbers[2] = len(here)
+    rows = np.column_stack([np.rint((here[:, :2] - (x0, y0)) * 10), np.rint(here[:, 2] * 10), here[:, 3:]]).astype(int)
+    if len(here):
+        base = ground.at(here[:, 0], here[:, 1])
+        low, high = min(low, float(base.min())), max(high, float(base.max()) + 25)
+    data = np.array(numbers + rows.ravel().tolist(), dtype="<i2").tobytes()
+    name = f"{tile[0]}-{tile[1]}.bin"
+    (folder / name).write_bytes(gzip.compress(data, 9, mtime=0))
+    years = [(b.start, b.end) for b in group]
+    return {"path": name, "x": x0, "y": y0, "buildings": len(group),
+            "from": min((a for a, _ in years), default=0), "to": max((b for _, b in years), default=0),
+            "low": round(low, 1), "high": round(high, 1)}
 
 
 def _tenths(metres: float) -> int:

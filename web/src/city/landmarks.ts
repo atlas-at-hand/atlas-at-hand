@@ -7,6 +7,7 @@ import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
+import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto';
 import * as london from './london';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
@@ -19,9 +20,13 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
-/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls. */
+/**
+ * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
+ * the pale earthen walls of Kyoto's palaces and temples, and a rampart of earth grown over with grass.
+ */
 const WALLS: Record<string, Surface> = {
   earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
+  plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
 };
 const roofed = (look: Look) => look !== 'ruin';
 
@@ -118,6 +123,13 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'dagoba': return dagoba(out, shape);
     case 'roundhall': return roundhall(out, shape);
     case 'stele': return stele(out, shape);
+    case 'kondo': return kondo(out, shape, look);
+    case 'tou': return tou(out, shape, look);
+    case 'otorii': return otorii(out, shape);
+    case 'tenshukaku': return tenshukaku(out, shape, look);
+    case 'shinden': return shinden(out, shape, look);
+    case 'kairo': return kairo(out, shape, look);
+    case 'candle': return candle(out, shape);
     case 'loop': return loop(out, shape);
     case 'egg': return egg(out, shape);
     case 'nest': return nest(out, shape);
@@ -783,7 +795,7 @@ export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'plaster' ? MATERIAL.plain : line.surface === 'mound' ? MATERIAL.grass : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {

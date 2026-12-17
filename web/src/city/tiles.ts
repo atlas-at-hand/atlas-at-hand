@@ -32,6 +32,8 @@ const LEADS = some('#a29d94', '#938f88', '#aca79c', '#8a8783');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
 /** The grey tiles of Beijing, some darker with age. */
 const GREY_TILES = some('#6c6d6c', '#747574', '#646564', '#7c7b78', '#5e5f60', '#70716f');
+/** The grey fired tiles of Japan. */
+const KAWARA = some('#5f6266', '#6a6d70', '#55585c', '#646668', '#5a5c5e', '#707274');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
   ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
@@ -91,6 +93,18 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.8, 3.3, some('#9b9892', '#8f8c86', '#a6a39b', '#88857f', '#a09a90', '#948f86'), { tiled: 96, roofs: GREY_TILES, flats: some('#8c8b86', '#82817c', '#96948e') }),
   style(MATERIAL.plain, 0, 0, some('#b49c78', '#a88f6c', '#bea783', '#9f8a6a', '#b8a07c'), { tiled: 90, roofs: GREY_TILES, flats: some('#a99678', '#9c8a6e', '#b2a084') }),
   style(MATERIAL.colonnade, 4.2, 4, some('#963a2c', '#8c3528', '#9e4232', '#87382c'), { tiled: 100, roofs: some('#d6a43e', '#cc9a38', '#dcac48', '#c8963a') }),
+  // machiya (the shops and houses of Edo's townspeople), yashiki (the houses of warriors behind their walls), mokuzo (wooden
+  // houses of Tokyo from the 1870s to the 1960s), jiin (halls of the lesser temples), jutaku (today's houses of Tokyo)
+  style(MATERIAL.timber, 1.8, 2.6, some('#6e5a48', '#5d4b3d', '#7a6450', '#4f4a46', '#d9d2c4', '#665446', '#83705c'), { tiled: 96, roofs: KAWARA, flats: KAWARA }),
+  style(MATERIAL.timber, 2.4, 3, some('#e2ddd0', '#d8d1c2', '#cfc6b4', '#e6e1d6', '#bdb4a2'), { tiled: 96, roofs: some('#5f6266', '#6a6d70', '#55585c', '#6d6a64', '#7f7460'), flats: KAWARA }),
+  style(MATERIAL.windows, 3, 2.9, some('#8a7058', '#7d6650', '#b9b2a6', '#a8a196', '#94806a', '#c4bcae', '#6f6052'), { tiled: 85, roofs: some('#5f6266', '#6a6d70', '#8c5a46', '#5d6a78', '#7b7f82', '#77655a'), flats: some('#8f8a80', '#9a948a', '#85817a') }),
+  style(MATERIAL.timber, 2.2, 3.4, some('#7a5c44', '#6a4e3a', '#c9bfae', '#84654b'), { tiled: 100, roofs: some('#4f5257', '#5a5d62', '#55575a', '#6e9684'), flats: KAWARA }),
+  style(MATERIAL.windows, 3.5, 3, some('#e8e4dc', '#ded6c8', '#cfc8bc', '#e6dccb', '#bfb8ad', '#d9cfc0', '#a8a39b', '#c8bfb2'), { tiled: 80, roofs: some('#5b5f66', '#6e6258', '#4e5560', '#7a6f64', '#8a8580', '#3f4a5a', '#6b6f72'), flats: some('#b4b0a8', '#a6a29a', '#c0bcb4', '#9c9890') }),
+  // itaya (medieval town houses of Kyoto under roofs of boards), kayabuki (farmhouses under thick thatch of reed), shinden
+  // (the halls of the Heian court and its mansions, under roofs of cypress bark)
+  style(MATERIAL.timber, 2, 2.8, some('#8a7058', '#7a6250', '#a08466', '#d4c6aa', '#6e5a48', '#94785c'), { tiled: 90, roofs: some('#6f6a60', '#7a7266', '#65605a', '#827a6c', '#5d5853'), flats: some('#7a7266', '#6f6a60') }),
+  style(MATERIAL.plain, 0, 0, some('#a8906c', '#9c8462', '#b49c78', '#8f785a'), { roof: MATERIAL.thatch, tiled: 100, roofs: some('#8c7650', '#7f6a46', '#977f58', '#75623f', '#8a7a5a'), flats: some('#8c7650', '#7f6a46') }),
+  style(MATERIAL.colonnade, 3, 3, some('#8a6a4e', '#7d5f45', '#957557', '#6f5440'), { tiled: 100, roofs: some('#5e4636', '#664c3a', '#574131', '#6b5040'), flats: some('#5e4636', '#664c3a') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */
