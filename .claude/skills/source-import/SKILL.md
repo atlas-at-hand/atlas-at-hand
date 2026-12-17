@@ -237,6 +237,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - One GeoTIFF for all of Austria inside a zip. GDAL reads a window of it without unpacking, but the path needs braces: `/vsizip/{path}/dhm_at_lamb_10m_2018.tif`. Heights are metres above the Adriatic, as measured at Trieste; Wiener Null lies about 157 metres above it.
 
+### openstreetmap-kansai-2026
+
+- The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
+- Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
+
+### plateau-kyoto-2023
+
+- One Parquet file of the city of Kyoto from Flateau, which converted PLATEAU's CityGML. 508,000 outlines with `measured_height`, the height of the highest point from the air, and `class`, the structure: written as a code (3001 ordinary, 3002 solid, 3003 and 3004 roofs without walls) in some wards and as words (普通建物, 堅ろう建物, 普通無壁舎, 堅ろう無壁舎) in others. Nothing has a year, a use or floors.
+- The outlines are longitude first, whatever the CRS says of its axes. Only the city of Kyoto is in it: Uji, Mukō, Ōtsu and the towns to the south come from OpenStreetMap.
+- PLATEAU's terms are the Public Data License 1.0, compatible with CC BY 4.0: say the data were edited and credit the ministry and the City of Kyoto. The finer ground model of the Geospatial Information Authority (5 m) was left out, as copying and publishing what is made from it may need leave under the Survey Act.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
