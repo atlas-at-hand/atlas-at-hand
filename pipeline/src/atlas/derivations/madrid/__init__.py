@@ -128,7 +128,7 @@ def _madrid(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier,
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], now), *roads],
+        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets([{**s, "points": rounded(s["points"])} for s in geography["streets"]], now), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]
@@ -136,6 +136,17 @@ def _madrid(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     print(f"{len(standing):,} houses of today, {len(earlier_houses):,} earlier in the town, {len(before):,} in villages and farms, "
           f"{len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+def rounded(points: list, times: int = 3) -> list:
+    """A hand-drawn road with its bends cut round (Chaikin), so that its pieces meet without gaps."""
+    line = np.array(points, float)
+    for _ in range(times):
+        if len(line) < 3:
+            break
+        a, b = line[:-1], line[1:]
+        line = np.vstack([line[:1], np.column_stack([0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b]).reshape(-1, 2), line[-1:]])
+    return line.tolist()
 
 
 STEPS = {"city": madrid}

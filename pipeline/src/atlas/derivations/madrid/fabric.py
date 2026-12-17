@@ -84,8 +84,51 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, cut: B
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
-    made = laid_out(found, closed, geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=320, block=2400, lasts=(140, 320))
+    made = laid_out(found, closed, geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=320, block=2400, lasts=(140, 320),
+                    ranks=outward(geography, found))
     return [b for b in made if b.end - b.start >= 4]
+
+
+def outward(geography: dict, found: list[Quarter]):
+    """The order in which a quarter's lots fill: the suburbs and the city of the court grow outwards from the older town and
+    along the roads out of it, so that their edge is ragged and their outer lots fill last; patches of gardens and empty
+    lots stay among them. The first quarter, the citadel, fills at random."""
+    roads = shapely.union_all([place.line(s["points"]) for s in geography["streets"] if place.year(s["from"]) < 1600]).buffer(30)
+    shapely.prepare(roads)
+    inner = {}
+    before = shapely.Polygon()
+    for quarter in found:
+        inner[quarter.name] = before
+        before = before.union(quarter.area)
+    field = Field(np.random.default_rng(1625))
+
+    def ranks(quarter: Quarter, pieces: list[shapely.Polygon], rng: np.random.Generator) -> np.ndarray:
+        chance = rng.random(len(pieces))
+        if inner[quarter.name].is_empty or not pieces:
+            return chance
+        at = shapely.points([p.representative_point().coords[0] for p in pieces])
+        outside = shapely.union_all([p.exterior for p in place.polygons(quarter.area.union(inner[quarter.name]))])
+        near = shapely.distance(at, inner[quarter.name])
+        far = shapely.distance(at, outside)
+        out = near / np.maximum(near + far, 1.0)
+        out = np.where(shapely.contains(roads, at), out * 0.3, out)
+        xy = shapely.get_coordinates(at)
+        return np.clip(0.35 * chance + 0.65 * out + 0.25 * (field(xy) - 0.5), 0.0, 0.999)
+
+    return ranks
+
+
+class Field:
+    """A smooth random field between 0 and 1, with patches of about 150 metres."""
+
+    def __init__(self, rng: np.random.Generator, waves: int = 8, size: float = 150.0):
+        self.turns = rng.uniform(0, np.pi, waves)
+        self.lengths = size * rng.uniform(0.7, 1.6, waves)
+        self.shifts = rng.uniform(0, 2 * np.pi, waves)
+
+    def __call__(self, xy: np.ndarray) -> np.ndarray:
+        along = xy[:, :1] * np.cos(self.turns) + xy[:, 1:2] * np.sin(self.turns)
+        return 0.5 + 0.5 * np.sin(2 * np.pi * along / self.lengths + self.shifts).sum(axis=1) / np.sqrt(len(self.turns) * 2)
 
 
 def until(old: list[Building], new: list[Building], cuts: list[tuple[int, BaseGeometry]], seed: int = 1910) -> list[Building]:
@@ -172,10 +215,11 @@ def ruins(b: Building, start: int, end: int, rng: np.random.Generator) -> list[B
     for piece in shapely.get_parts(walls.difference(cuts)):
         if piece.geom_type == "Polygon" and piece.area > 2 and rng.random() < 0.7:
             out.append(Building(shapely.geometry.polygon.orient(piece), "ruin", b.height * rng.uniform(0.3, 0.75), start, clear, seed=b.seed, paved=False))
-    # The fallen floors and roof lie as a low heap inside, so that a ruined block reads as rubble from above.
+    # The fallen floors and roof lie as a low heap inside, so that a ruined block reads as rubble from above. The heap takes
+    # the pale earth and plaster colours of the adobe style, as the ruins' own flat tops are overgrown.
     for piece in place.polygons(inside.buffer(-0.5)):
         if piece.area > 6:
-            out.append(Building(shapely.geometry.polygon.orient(piece), "ruin", rng.uniform(1.2, 2.6), start, clear, seed=b.seed, paved=False))
+            out.append(Building(shapely.geometry.polygon.orient(piece), "adobe", rng.uniform(1.2, 2.6), start, clear, seed=b.seed, paved=False))
     return out
 
 

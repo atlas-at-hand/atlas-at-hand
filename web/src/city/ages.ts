@@ -548,9 +548,9 @@ export const GROUNDS: Record<CityId, Ground> = {
         quays: smooth(1914, 1930, year),
         fresh: smooth(1950, 2000, year),
         // Gardens and empty ground between the houses of Mayrit and the medieval town, which filled once the court came.
-        thin: between([[860, 0.5], [1085, 0.4], [1300, 0.3], [1561, 0.2], [1650, 0.05], [1750, 0]], year),
-        // Orchards and gardens in the yards and behind the houses.
-        yards: between([[860, 0.6], [1561, 0.45], [1700, 0.25], [1870, 0.1], [1950, 0]], year),
+        thin: between([[860, 0.65], [1085, 0.55], [1300, 0.45], [1561, 0.35], [1650, 0.2], [1750, 0.1], [1850, 0]], year),
+        // Kitchen gardens, orchards and vines in the yards and behind the houses, until the 19th century built over them.
+        yards: between([[860, 0.85], [1561, 0.8], [1700, 0.65], [1800, 0.45], [1870, 0.15], [1950, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
@@ -558,5 +558,9 @@ export const GROUNDS: Record<CityId, Ground> = {
     green: 0.45,
     // Red tiles, then tiles, concrete and gravel.
     roofs: [[0.60, 0.45, 0.36], [0.58, 0.50, 0.44]],
+    // The earth roads out of town would show as lines across the fields from higher up.
+    waysBelow: 7_000,
+    // The yards are fewest around the Plaza Mayor and the Puerta del Sol and come within 600 m of them.
+    yardsAround: [80, -110, 90, 600],
   },
 };

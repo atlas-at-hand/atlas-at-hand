@@ -79,18 +79,22 @@ def test_todays_houses_look_their_age(start, floors, use, kind):
 def test_a_house_on_the_front_leaves_broken_walls_until_the_ground_is_cleared():
     house = Building(shapely.box(0, 0, 20, 12), "plastered", 12, 1890, 1937)
     pieces = fabric.ruins(house, 1937, 1960, np.random.default_rng(3))
-    assert pieces and all(p.kind == "ruin" and p.start == 1937 and p.end <= 1951 and p.height < 12 for p in pieces)
-    # Broken walls around a low heap, not a solid block.
-    walls = [p for p in pieces if p.height > 3]
+    assert pieces and all(p.start == 1937 and p.end <= 1951 and p.height < 12 for p in pieces)
+    # Broken walls around a low heap of rubble in earth colours, not a solid block.
+    walls = [p for p in pieces if p.kind == "ruin"]
     assert walls and sum(p.shape.area for p in walls) < 0.4 * house.shape.area
-    assert any(p.height < 3 for p in pieces)
+    assert any(p.kind == "adobe" and p.height < 3 for p in pieces)
 
 
-def test_streams_wind_and_the_river_was_wider_before_its_walls():
+def test_streams_wind_and_the_river_ran_in_narrow_channels_before_its_walls():
     stream = waters.course({"points": [[40.41, -3.72], [40.42, -3.71]], "width": 6})
     assert 8000 < stream.area < 16000
-    river = shapely.box(-50, -2000, 0, 2000)
-    assert waters.wandering(river).area > 1.3 * river.area and waters.wandering(river).contains(river)
+    river, line = shapely.box(-40, -3000, 0, 3000), shapely.LineString([(-20, -3000), (-20, 3000)])
+    old = waters.wandering(river, line)
+    # Narrower than the river held by today's weirs, winding away from its line, and split around bars of sand.
+    assert old.area < 0.5 * river.area
+    assert old.difference(line.buffer(12)).area > 0.2 * old.area
+    assert any(len(p.interiors) for p in shapely.get_parts(old))
 
 
 def test_a_house_outside_the_old_town_has_one_before_it_from_1850_at_the_earliest():
@@ -102,3 +106,15 @@ def test_a_house_outside_the_old_town_has_one_before_it_from_1850_at_the_earlies
     out, inside = (modern.House(n, shapely.box(x, 0, x + 20, 15), 1960, 6, "", {"building": "apartments"}, []) for n, x in (("a", 100), ("b", -100)))
     gone = fabric.before([out, inside], Early(), shapely.Polygon(), town)
     assert gone and all(b.start >= 1850 and b.end <= 1960 and b.shape.intersects(out.shape) for b in gone)
+
+
+def test_the_suburbs_fill_from_the_old_town_outwards_and_along_the_roads():
+    from atlas.derivations.city.quarters import Quarter
+
+    old = shapely.box(-100, -100, 100, 100)
+    suburb = Quarter("suburb", shapely.box(-600, -600, 600, 600).difference(old), np.array([1400, 1600]), np.array([0.1, 0.9]), 300)
+    geography = {"streets": []}
+    ranks = fabric.outward(geography, [Quarter("old", old, np.array([900, 1000]), np.array([0.2, 0.8]), 300), suburb])
+    near, edge = shapely.box(110, -20, 130, 0), shapely.box(570, -20, 590, 0)
+    found = np.mean([ranks(suburb, [near, edge], np.random.default_rng(i)) for i in range(40)], axis=0)
+    assert found[0] < found[1] - 0.3

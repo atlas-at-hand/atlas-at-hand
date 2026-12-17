@@ -11,6 +11,7 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.trees import Planting, scatter
 from atlas.derivations.madrid import waters as rivers
+from atlas.derivations.madrid.fabric import lanes, opened
 from atlas.importers.osm import Feature
 
 # Holm oaks are round and low; the woods of the Casa de Campo and El Pardo have stone pines among them.
@@ -47,6 +48,7 @@ def plant(green: list, features: list[Feature], geography: dict, waters, buildin
             add(x, y, tall, kind, (place.here().first if wild else first + int(rng.integers(0, 15))), place.NOW)
     trees.avenues(avenues)
     banks(trees, waters)
+    gardens(trees, geography, features)
     trees.country(3200, COUNTRY)
     return trees.all()
 
@@ -67,3 +69,26 @@ def banks(trees: Planting, waters) -> None:
             side = rng.choice([-1, 1]) * rng.uniform(4, 12)
             kind = "cypress" if rng.random() < 0.3 else "round"
             trees.add(p.x - dy / norm * side, p.y + dx / norm * side, rng.uniform(9, 18), kind, start + int(rng.integers(0, 30)), min(end, place.NOW))
+
+
+def gardens(trees: Planting, geography: dict, features: list[Feature]) -> None:
+    """Fruit trees, vines on arbours and cypresses in the kitchen gardens and orchards behind the houses of the old town,
+    fewer around the Plaza Mayor and more towards the walls, from the time each quarter was settled until the 19th century,
+    when houses took most of the gardens. Each stands only while no house needs its place."""
+    rng = trees.rng
+    middle = place.spot([40.4155, -3.7074])
+    kinds = {"round": 0.6, "olive": 0.25, "cypress": 0.15}
+    whole = shapely.union_all([place.area(t["area"]) for t in geography["towns"]])
+    streets = lanes(features, whole, shapely.union_all([shape for _, shape in opened(geography)])).buffer(2)
+    taken = shapely.Polygon()
+    for town in geography["towns"]:
+        area = place.area(town["area"]).difference(taken).difference(streets)
+        taken = taken.union(place.area(town["area"]))
+        first = place.year(town["levels"][0][0])
+        for x, y in scatter(area, int(area.area / 160), rng):
+            out = float(np.hypot(x - middle[0], y - middle[1]))
+            if rng.random() > 0.15 + 0.85 * min(1.0, out / 900):
+                continue
+            kind = rng.choice(list(kinds), p=list(kinds.values()))
+            start = first + int(rng.integers(20, 120))
+            trees.add(x, y, rng.uniform(4.5, 8.5) if kind != "cypress" else rng.uniform(8, 12), kind, start, int(rng.integers(1800, 1890)))
