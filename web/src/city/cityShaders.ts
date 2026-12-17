@@ -289,6 +289,8 @@ void main() {
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
       : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
+    // From high up all water takes the landscape's colour for water (LAKE in gl/shaders.ts), so the square's edge does not show.
+    deep = mix(deep, vec3(34.0, 66.0, 88.0) / 255.0, smoothstep(10.0, 40.0, pixel));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;
