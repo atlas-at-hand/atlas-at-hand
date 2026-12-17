@@ -17,13 +17,13 @@ main rule is simple: **bring a source.**
    been corrected.
 
 - **Wrong border, date, name or fact:** open a
-  [correction](https://github.com/matsakelarsson/world-at-war/issues/new?template=correction.yml).
+  [correction](https://github.com/atlas-at-hand/world-at-war/issues/new?template=correction.yml).
   Include a link to the spot on the map (the address bar holds the year or the
   war step), what is wrong, what it should be, and a source a reader can open.
 - **Something on the site is broken:** open a
-  [bug report](https://github.com/matsakelarsson/world-at-war/issues/new?template=bug.yml).
+  [bug report](https://github.com/atlas-at-hand/world-at-war/issues/new?template=bug.yml).
 - **A missing war, a question or an idea:** start a
-  [discussion](https://github.com/matsakelarsson/world-at-war/discussions).
+  [discussion](https://github.com/atlas-at-hand/world-at-war/discussions).
 
 Border corrections are judged against [What the map shows](README.md#what-the-map-shows).
 An issue asking for a disputed territory to be shown against those rules will
@@ -69,7 +69,7 @@ and contributing guide; the code they share is in
 Here you only change which war step opens a battle (`content/battles.yaml`).
 
 Every battle, sea battle and siege on the map can get a site. To build one,
-[claim it](https://github.com/matsakelarsson/world-at-war/issues/new?template=claim-battle.yml):
+[claim it](https://github.com/atlas-at-hand/world-at-war/issues/new?template=claim-battle.yml):
 once the claim is accepted, the battle gets its repository and you get write
 access to it. With Claude Code, the
 [World at War plugin](https://github.com/matsakelarsson/waw-claude-plugin)
@@ -83,7 +83,7 @@ says what is not accepted, what happens, and how to report it.
 ## Security
 
 If you find a way to make the site run code or show content it shouldn't,
-please [report it privately](https://github.com/matsakelarsson/world-at-war/security/advisories/new)
+please [report it privately](https://github.com/atlas-at-hand/world-at-war/security/advisories/new)
 instead of opening an issue. [SECURITY.md](SECURITY.md) says what to report.
 
 ## Licence
