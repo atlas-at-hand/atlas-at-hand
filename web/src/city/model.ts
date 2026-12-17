@@ -313,6 +313,20 @@ export type Shape =
       dome: { diameter: number; top: number }; minarets?: Spire[];
     }
   /**
+   * Fez (fez.ts). A mosque, school or shrine: a prayer hall of `aisles` under green tiled gables at the back, cut by a higher
+   * `nave`, a `court` in front with galleries `gallery` high, a square minaret, and a green pyramid over a tomb.
+   */
+  | {
+      kind: 'jamaa'; width: number; depth: number; height: number; court?: [width: number, depth: number]; aisles?: number; nave?: number;
+      colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; gallery?: number;
+      minaret?: { at: [x: number, y: number]; height: number; side?: number };
+      pyramid?: { at: [x: number, y: number]; side: number; top: number };
+    }
+  /** A palace or great house around a garden `court`, under flat terraces or green tiles, with a long `pool`. */
+  | { kind: 'riad'; width: number; depth: number; height: number; court: [width: number, depth: number]; colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; pool?: boolean }
+  /** A tannery's yard of round dye pits in `rows` and `columns`. */
+  | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
+  /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
    * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
    * spire or a dome is in metres east and north of the landmark's place.
@@ -354,6 +368,14 @@ export type Shape =
   | { kind: 'padrao'; width: number; depth: number; height: number }
   /** Cristo Rei: a portal up to its platform at `foot`, and the figure with its arms held out up to `height`. */
   | { kind: 'cristo'; height: number; foot: number }
+  /** Amsterdam (amsterdam.ts). A windmill of eight sides on a foot of brick `base` high, thatched or of `brick`, with sails `sails` from tip to tip. */
+  | { kind: 'windmill'; diameter: number; height: number; base?: number; sails?: number; brick?: boolean }
+  /**
+   * Nara (nara.ts). A tomb of the Kofun period, `length` long: a round mound `diameter` across at the back up to `height`,
+   * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
+   * A round tomb has no `width`.
+   */
+  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.

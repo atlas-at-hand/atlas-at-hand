@@ -67,6 +67,50 @@ from it follows them. `sources/` holds one record per source with its licence,
 its required citation and what may be redistributed. A source whose record
 shows no permission is not published, and neither is anything derived from it.
 
+The green Sahara of the landscape (`landscape/` in a release) is derived from
+NAMPHORA 0.3 (Solano et al. 2026, doi:10.5281/zenodo.18977151, CC BY 4.0) and
+BIOME 6000 (Harrison 2017, doi:10.17864/1947.99, CC BY 4.0), both changed.
+
+The terrain, coasts, ice and ice thickness of the past (`ice-7g_na-vm7-1deg/`
+in a release) are derived from ICE-7G_NA (VM7) by W. R. Peltier, University of
+Toronto, published on Borealis (doi:10.5683/SP2/ZCDLY1) under CC0 1.0. As the
+files ask, the atlas cites Roy and Peltier (2015, 2017, 2018); `sources/` has
+the full references. The modern terrain under them comes from the GEBCO_2026
+Grid (GEBCO Compilation Group 2026).
+
+The alternative ice sheets, coasts and terrain (`paleomist-1.0/` in a release)
+are derived from PaleoMIST 1.0: Gowan, E. J. et al. (2021), "A new global ice
+sheet reconstruction for the past 80 000 years", Nature Communications 12,
+1199, with the data at doi:10.1594/PANGAEA.905800, licensed under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. The atlas changed them: it
+regridded them, added their change in height to GEBCO's terrain of today, and
+counts ice too thin to rest on the sea floor as floating.
+
+The sea-level records of GAPSLIP (`gapslip-2.1/` and
+`observations/gapslip-2.1.rsl.json` in a release) are adapted from GAPSLIP V2.1,
+the Global Archive of Paleo Sea Level Indicators and Proxies, by Evan J. Gowan,
+doi:10.5281/zenodo.10121689. Its author asks that users cite Gowan, E. J.
+(2023), GEUS Bulletin 53, 8355, doi:10.34194/geusb.v53.8355; Gowan, E. J. et
+al. (2022), Nature Communications, doi:10.1038/s41467-022-33954-x; and Gowan,
+E. J. et al. (2021), Nature Communications 12, 1199,
+doi:10.1038/s41467-021-21469-w. They are available under CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/. The atlas changed them: it
+keeps only local records as old as the reconstructions reach, drops the global proxy
+estimates and the records of Baranskaya et al. 2018 and Mann et al. 2019, which
+were deposited under a non-commercial licence, assumes 1950 as present for ages
+not from radiocarbon, and adds the sea level that each reconstruction gives at
+each record, with the difference. No terms are added to the licence.
+
+The sea-level records of Hibbert et al. (`hibbert-2018/` and
+`observations/hibbert-2018.rsl.json` in a release) are adapted from Hibbert, F.
+D., Williams, F. H., Fallon, S. J. and Rohling, E. J. (2018), "A database of
+biological and geomorphological sea-level markers from the Last Glacial Maximum
+to present", Scientific Data 5, 180088, doi:10.1038/sdata.2018.88, data
+doi:10.6084/m9.figshare.5367880 (CC BY 4.0). The atlas left out the markers the
+authors rejected and those GAPSLIP already holds, kept those as old as the
+reconstructions reach, and added each reconstruction's sea level. They are available under CC
+BY-SA 4.0. The original reference of each marker is in the authors' workbook.
+
 The houses, streets and trees of Rome (`rome/` in a release) are derived from
 OpenStreetMap, © OpenStreetMap contributors, and are available under the Open
 Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/. Their
@@ -141,6 +185,15 @@ houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
 Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/damascus/` are the atlas's own.
+
+The houses, streets, river and trees of Fez (`fez/` in a release) are derived
+from OpenStreetMap and from the buildings of the Overture Maps Foundation, which
+joins data of OpenStreetMap and Microsoft. Both are under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/fez/` are the atlas's own.
 
 The houses, streets, moats and trees of Beijing (`beijing/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
@@ -283,6 +336,15 @@ many from GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/lisbon/` are the atlas's own.
 
+The houses, streets, ponds and trees of Nara (`nara/` in a release) are derived
+from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The years of many of today's houses come from
+GHS-BUILT-S R2023A and their heights from GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/nara/` are the atlas's
+own.
+
 The houses, streets, waters and trees of St Petersburg (`st_petersburg/` in a
 release) are derived from OpenStreetMap, © OpenStreetMap contributors, under the
 Open Database License, and so are these. The heights and years of many of today's
@@ -290,6 +352,24 @@ houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
 Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/st_petersburg/` are the atlas's own.
+
+The houses, streets, canals and trees of Amsterdam (`amsterdam/` in a release)
+are derived from OpenStreetMap, under the Open Database License, whose buildings
+in the Netherlands carry the years of the Basisregistratie Adressen en Gebouwen
+(BAG, Kadaster, CC0). The heights and roofs of the buildings come from the 3D BAG,
+© 3DBAG by tudelft3d and 3DGI (CC BY 4.0, https://3dbag.nl), changed: the atlas
+takes one height and one kind of roof for each building. The heights of the
+ground come from the Actueel Hoogtebestand Nederland, AHN5 (CC0), with its holes
+filled. The texts, landmarks and outlines in `content/amsterdam/` are the
+atlas's own.
+
+The houses, streets, waters and trees of Stockholm (`stockholm/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground and the old shores
+from the same Copernicus WorldDEM-30 as at Constantinople, with the same terms.
+The texts, landmarks and outlines in `content/stockholm/` are the atlas's own.
 
 The houses, streets, lakes and trees of Hanoi (`hanoi/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps

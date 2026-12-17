@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { windmill } from './amsterdam';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -20,9 +21,11 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { kofun } from './nara';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { jamaa, riad, tannery } from './fez';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -148,6 +151,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'shinden': return shinden(out, shape, look);
     case 'kairo': return kairo(out, shape, look);
     case 'candle': return candle(out, shape);
+    case 'windmill': return windmill(out, shape);
     case 'loop': return loop(out, shape);
     case 'egg': return egg(out, shape);
     case 'nest': return nest(out, shape);
@@ -196,12 +200,16 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'jamaa': return jamaa(out, shape, look);
+    case 'riad': return riad(out, shape, look);
+    case 'tannery': return tannery(out, shape);
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'bastions': return petersburg.bastions(out, shape, phase);
     case 'belem': return belem(out, shape);
     case 'padrao': return padrao(out, shape);
     case 'cristo': return cristo(out, shape);
+    case 'kofun': return kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ubosot': return ubosot(out, shape, look);
     case 'chedi': return chedi(out, shape, look);
     case 'prang': return prang(out, shape, look);

@@ -1,0 +1,85 @@
+# The atlas's default reconstruction since 2026-12-17. It replaced ICE-6G_C
+# (VM5a), whose records were removed then because no licence allows publishing it.
+id: ice-7g_na-vm7-1deg
+name: ICE-7G_NA (VM7), Peltier group 1-degree distribution on Borealis
+version: Dataverse version 1.1 of doi:10.5683/SP2/ZCDLY1, released 2020-07-30
+reviewed_on: 2026-12-17
+url: https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP2/ZCDLY1
+doi: 10.5683/SP2/ZCDLY1
+citation: >-
+  Peltier, W. R. (2020). The ICE-7G_NA (VM7) Ice thickness and paleotopography
+  0-26 ka. Borealis, V1. doi:10.5683/SP2/ZCDLY1. Roy, K. and Peltier, W. R.
+  (2015). Glacial isostatic adjustment, relative sea level history and mantle
+  viscosity: reconciling relative sea level model predictions for the US East
+  coast with geological constraints. Geophysical Journal International 201,
+  1156-1181. doi:10.1093/gji/ggv066. Roy, K. and Peltier, W. R. (2017).
+  Space-geodetic and water level gauge constraints on continental uplift and
+  tilting over North America: regional convergence of the ICE-6G_C (VM5a/VM6)
+  models. Geophysical Journal International 210, 1115-1142.
+  doi:10.1093/gji/ggx156. Roy, K. and Peltier, W. R. (2018). Relative sea level
+  in the Western Mediterranean basin: A regional test of the ICE-7G_NA (VM7)
+  model and a constraint on Late Holocene Antarctic deglaciation. Quaternary
+  Science Reviews 183, 76-87. doi:10.1016/j.quascirev.2017.12.021.
+# Evidence, checked 2026-12-17: the Dataverse API
+# (https://borealisdata.ca/api/datasets/:persistentId/?persistentId=doi:10.5683/SP2/ZCDLY1)
+# gives latestVersion.license = {"name": "CC0 1.0", "uri":
+# "http://creativecommons.org/publicdomain/zero/1.0", "rightsIdentifier": "CC0-1.0"},
+# no termsOfUse, no termsOfAccess, and every file unrestricted. CC0 is the
+# Dataverse default, and the Peltier data page
+# (https://www.atmosp.physics.utoronto.ca/~peltier/data.php) states no licence,
+# so the group may not have chosen it actively. A confirmation from the group
+# would remove that doubt (docs/permission-requests.md).
+licence: CC0 1.0 Universal, as the Borealis Dataverse record states
+licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: Global.
+temporal_coverage: 26 ka to 0 ka.
+time_slices: >-
+  48 slices, every 0.5 ka from 0 to 21 ka and every 1 ka from 21 to 26 ka, one
+  netCDF file per slice with no time axis. The age is in the file name. Ages
+  are calendar years before present.
+bp_epoch:
+  assumed: 1950
+  reason: >-
+    No document defines the zero year. The model shares ICE-6G_C's timescale,
+    for which the owner chose 1950 on 2026-11-26, matching its radiocarbon
+    calibration (Reimer et al. 2009).
+grid_spacing: 1 degree, 180 rows by 360 columns.
+cell_registration:
+  unknown: >-
+    Coordinates sit at cell centres (longitude 0.5 to 359.5, latitude ±89.5),
+    but no document states the registration.
+horizontal_crs:
+  unknown: >-
+    The files carry no CRS or datum. The model assumes a spherically symmetric
+    Earth.
+vertical_reference: >-
+  Contemporaneous sea level of each slice, positive up, as in ICE-6G_C. The
+  file documentation does not say whether this is local or eustatic sea level.
+method: >-
+  The successor of ICE-6G_C (VM5a): the North American ice history revised
+  with the VM7 viscosity profile, fitted to relative sea level, GPS and tide
+  gauge records (Roy and Peltier 2015, 2017), and tested on the Western
+  Mediterranean (Roy and Peltier 2018). The files hold ice thickness (stgit),
+  Topo (the ice surface on grounded ice, the sea floor under ocean and
+  floating ice) and Topo_Diff, which here equals Topo minus Topo at 0 ka.
+  Unlike ICE-6G_C they hold no land or ice masks (sftlf, sftgif), no surface
+  altitude (orog) and no 10-arc-minute version. On the model's own grid,
+  land where Topo is above 0, ice where stgit is above 0, and ice where Topo
+  is at or below 0 floating agree with ICE-6G_C's sftlf above 50 percent in
+  98 percent of its 1-degree cells and with sftgif above 50 percent in 99.6
+  percent. The atlas applies these rules after interpolating to 10
+  arc-minutes and rounding with a Gaussian of half a degree, with the ice
+  edge shifted by the relief on land (atlas.ice7g_fine), so the edges shown
+  are interpolated from 1-degree cells. Ice volume stays within 1 percent
+  of the 1-degree volume and ice area within 1 percent. Compared with
+  ICE-6G_C's 1-degree files, checked by the atlas on 2026-12-17: total ice
+  volume is 0.8 percent lower at 21 ka and within 0.2 percent at 0 ka; thickness
+  differs by more than 10 m in most ice cells, also in Antarctica, Greenland
+  and Eurasia; the change in Topo since present differs by a median of 2 m
+  at 21 ka, and by up to a few hundred metres at ice margins.
+uncertainty:
+  unknown: >-
+    No per-cell or quantified uncertainty is published.

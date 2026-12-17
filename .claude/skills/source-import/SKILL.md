@@ -30,9 +30,19 @@ Source rules: `docs/spec.md` sections 4 and 5. Import keeps the data in its **na
 
    Done when the checks pass on the full source, not a sample.
 
+## Retiring a source
+
+When a source has to go, for example because its licence does not allow publishing:
+
+1. Remove its module from `pipeline/src/atlas/importers/` and from `importers/__init__.py`, and remove every derivation step and test that reads it.
+2. `git rm` its `sources/<id>.yaml` and `.lock.json`. Leave the stored file in `data/raw/`, since other checkouts may still need it.
+3. Search the repository for its id and its authors. Remove it from source lists, `ATTRIBUTION` and method texts, `NOTICE.md`, `CLAUDE.md`, the plan and `docs/permission-requests.md`.
+4. Derive the products that used it again, so that no catalogue entry or file in the release still names it.
+5. Leave a line under its successor's heading below saying what it replaced and why, so nobody imports it again.
+
 ## Per-source notes
 
-Add a heading here for each source once it has been reviewed. Note the quirks that its documentation does not make obvious. The full review of the first three sources, with citations, is `reports/Source review GEBCO ICE6GC GLAC1D.md`.
+Add a heading here for each source once it has been reviewed. Note the quirks that its documentation does not make obvious. The full review of GEBCO, GLAC-1D and the ICE-6G_C files the atlas used before ICE-7G_NA, with citations, is `reports/Source review GEBCO ICE6GC GLAC1D.md`.
 
 None of the providers publishes SHA-256 sums. Compute SHA-256 at download and check it against the provider's md5 where one exists.
 
@@ -42,25 +52,27 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - Ice shelves read about +40 m in the ice-surface file, so a 0 m cut marks them as land. Use the sub-ice file and an ice mask.
 - `elevation` has no `_FillValue`. GeoTIFF and ASCII tiles use -32767. TID uses 127, and its `flag_meanings` string is malformed, so take the code table from the PDF documentation.
 - Ignore the vertical CRS attribute EPSG:5831 and the TID file's `GeoTransform`. Read the coordinate arrays.
-
-### ice-6g_c-vm5a-pmip4-10min and ice-6g_c-vm5a-1deg
-
-- The age is only in the file name and a string attribute, never a time axis.
-- Only the 1-degree files have ice thickness (`stgit`). The 10-minute files spell surface altitude `Orog`, the 1-degree files `orog`.
-- `Topo` is the seafloor under ice shelves. `Topo_Diff` is not `Topo(t) - Topo(0)` under ice, so compute the delta from `Topo` directly.
-- In the 10-minute files `sftlf` equals `Topo > 0` in every cell, so the provider land mask is the contemporaneous shoreline.
-- Coordinates are float32. Take grid steps from the grid size (360/n, 180/n), not from coordinate differences. `atlas.surface.to_north_up` places longitude values as cell west edges and latitude values as cell centres.
-- The Peltier site's TLS chain fails verification and publishes no checksums. `atlas.importers.ice6g_c_1deg` downloads Wayback Machine captures of the provider URLs, pinned by capture timestamp. The Wayback Machine refuses bursts of parallel requests, so rerun `atlas fetch` until every file is in the lock. Each run resumes.
 - GEBCO's netCDF files open in GDAL with the `netcdf:<path>:elevation` driver prefix, which gives a north-up grid. Opened without the prefix, GDAL picks the HDF5 driver and returns no georeferencing. The file's origin is 89.99999999999999, not 90.
 
-### glac-1d-pmip4
+### ice-7g_na-vm7-1deg
 
-- All 261 slices are in one 812 MB file of doubles. Read one slice at a time.
-- No variable has a units attribute, and the time axis needs units set by hand.
-- `HDC` is the ice-shelf top and `HDCB` the shelf base. There is no seafloor under shelves and no bedrock variable.
-- `ICEM` is a fraction. `atlas.importers.glac1d.ICE_THRESHOLD` holds the atlas's majority rule. Ice thickness `HGLOBH` is in a separate netCDF-4 file on a 0.5 by 0.25 degree grid with longitudes from 180.25 to 539.75.
-- Read `HGLOBH` with GDAL's `netcdf:<path>:HGLOBH` prefix. GDAL flips the rows north-up and places the grid from -180, and band n is time step n, in the same order as the topography file.
-- The topography longitudes are cell centres (0.5 to 359.5), unlike ICE-6G_C's 10-minute west edges. Subtract half a cell before `atlas.surface.to_north_up`.
+- The default reconstruction since 2026-12-17. It replaced ICE-6G_C (VM5a), which states no licence; its records and importers are in the git history before that date.
+- The age is only in the file name, never a time axis. `stgit` is ice thickness. `Topo` is the ice surface on grounded ice and the sea floor under floating ice and ocean, relative to the slice's own sea level. `Topo_Diff` equals `Topo(t) - Topo(0)`.
+- There are no land or ice masks, no `orog` and no 10-arc-minute files. `atlas.ice7g_fine` interpolates `Topo` and `stgit` to 10 arc-minutes, rounds them with a Gaussian of half a degree and derives the classes there, because the 1-degree cells show as squares and ruled lines on the map. On the model grid the same rules match ICE-6G_C's provider masks in 98 percent (land) and 99.6 percent (ice) of cells.
+- Longitudes are cell centres (0.5 to 359.5), which `atlas.terrain.interpolate_to_grid` takes as they are.
+- Borealis gives each file's md5 in its API, so every file is checked. The licence is the Dataverse default, CC0. Peltier's own data page states none (`docs/permission-requests.md`).
+
+### paleomist-1.0
+
+- PANGAEA serves one zip of 3.7 GB. `atlas.importers.paleomist` asks for the bytes of `global_grid/reconstruction_0.25_degree.nc` (554 MB, deflated) and the readme alone, inflates them and checks the zip's CRC-32. The offsets are pinned from the zip's central directory; a new zip means new offsets.
+- netCDF-4, so xarray's scipy engine cannot read it. Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 33 bands, oldest (80 ka) first, time in years since 1950. Values sit on nodes from -180 to 180, both included, and from 90 to -90.
+- `paleo_topography` is `base_topography` plus `ice_thickness`. `base_topography` is RTopo-2's bed minus `sea_level`, the change in sea level since today, so all heights are above the slice's own sea level and a site's relative sea level is `sea_level` itself.
+- Only grounded ice is modelled. Today's ice shelves, such as the Ross and the Ronne, are open sea with the sea floor as height, and glaciers outside the great ice sheets are missing. Where the smoothed thickness is too thin to rest on the sea floor, `derivations/paleomist.py` counts it as floating. It adds today's shelves from GEBCO today and at slices where the model's grounding line lies at or seaward of today's (`Today`).
+- Files with "a1" in the name are the maximal North American scenario for MIS 3. The atlas uses the default, minimal one.
+
+### glac-1d-pmip4 (replaced)
+
+PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review stays in `reports/Source review GEBCO ICE6GC GLAC1D.md`, and its importer, record and lock are in the git history.
 
 ### gapslip-2.1
 
@@ -75,8 +87,19 @@ Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_c
 - `rsl_upper` and `rsl_lower` are positive offsets from `rsl`, and in some rows the two differ. Records carry no sample elevation, indicative range or reference water level, so RSL cannot be recomputed from GAPSLIP alone.
 - Duplicates: Kikaijima appears six times, once per uplift-rate correction, and Bonaparte Gulf and the Sahul Shelf have alternative interpretations. `sample_code` repeats 362 times and is sometimes a made-up ID with trailing spaces, so it is not a key.
 - Ages reach 439,400 BP. 1,088 geological rows are older than 21,950 BP, the atlas start.
-- `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
+- `LICENSE.txt` is CC BY-SA 4.0, while the Zenodo metadata says CC BY 4.0. The record takes CC BY-SA 4.0. `GIS/coastlines/` bundles GSHHG under LGPL-3.0. Skip that folder.
+- Some regions came from data sets deposited under CC BY-NC 3.0: the Russian Arctic (Baranskaya et al. 2018) and most of Southeast Asia (SEAMIS, Mann et al. 2019). Each such row cites the set's BibTeX key in `references`, so `atlas.importers.gapslip.withheld` finds them by key, not by region. Mendeley Data's API (`data.mendeley.com/public-api/datasets/<id>`) gives a deposit's licence in `data_licence`.
+- `references` holds BibTeX keys separated by commas, resolved in `latex/references.bib`. `scatch_datasets/<Region>/readme.txt` says which compilation each region came from.
 - The GitHub `v2.2` branch has newer data and no DOI, and it stops publishing `data.ods`. Treat it as a new source record if it is ever released.
+
+### hibbert-2018
+
+- One workbook, `Database_PUBLIC_FINAL.xlsx`, read without a spreadsheet library by `atlas.importers.hibbert2018.read_sheet`. The sheet "Field descriptors" names every column of "Database" by its letter; `COLUMNS` in the importer holds the ones the atlas uses.
+- Ages are in ka BP from 1950 for radiocarbon (recalibrated with the 2013 curves) and U-series (recalculated). AAR and OSL ages are copied as published, so their epoch is assumed.
+- An index point has a PRSL (column HN) with 2-sigma-like bounds in HQ and HR. Read the bounds: the offsets in HW and HX are negative in 40 rows. Limiting markers have only IA (sea level below) or IB (sea level above). Go by which of the two holds a number: the "Limiting - intertidal" rows of column CJ have only IA, or a word in both.
+- The authors' own rejections are in IC (age) and IE (sea level), as "yes", "yes?", "no" or "no?". 817 of 2,616 rows are "yes" or "yes?" in one of them.
+- Many of its markers are in GAPSLIP too, under the same lab code (GAPSLIP adds "_1" to repeated rows) or with none. `atlas.derivations.hibbert.duplicates` finds them by code, or by place, age and height.
+- About two thirds of the positions are estimated (column L). Figshare's API returns no licence; DataCite says CC BY 4.0.
 
 ### world-at-war
 
@@ -104,15 +127,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
-- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`, and the open steppe of ice-age Europe and Siberia, which `atlas.derivations.ice_age_steppe` takes from pollen. Do not correct the model by hand anywhere else.
+- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with pollen from the sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`, and the open steppe of ice-age Europe and Siberia, which `atlas.derivations.ice_age_steppe` takes from pollen. Do not correct the model by hand anywhere else.
 
-### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
+### namphora-0.3, biome-6000-1 and north-africa-biome-latitudes-2018
 
-- NOAA states no licence for the first two, so they block publishing until someone answers (`docs/permission-requests.md`). `GREEN_SAHARA = False` in `atlas.derivations.landscape` makes a landscape without all three.
-- `sah_6k.txt` has decimal commas. Its readme calls the shares of sea, lake and wetland percentages, but they run from 0 to 1. Only the plant cover is in percent, and it leaves out lakes and wetlands, so it is 0 where a cell is all lake.
-- The lake database is a text table followed by its references. Read it with `split("\n")`: some sample names hold a byte that `splitlines` takes for the end of a line. It has 1,436 samples, not the 1,688 its description gives. Swamps can live on old groundwater, so only lakes (`L`) count for the timing.
+- These replaced `african-6k-land-surface-1998` (Hoelzmann et al. 1998) and `sahara-sahel-hydrology-2011` (Lézine et al. 2011) in December 2026. NOAA states no licence for those two, so the atlas does not use them.
+- The Zenodo archive of NAMPHORA holds Git LFS pointers, not the CSV files. The importer fetches the files it needs from GitHub's LFS store at the tag `NAMPHORA_v.0.3` and checks each SHA-256 against the pointer's `oid` in the archive (a test does too). Do not fetch the 3.8 GB zip of reference PDFs.
+- The site list in `importers/namphora.py` is fixed: fossil sites from 7.5 to 31.5 N and 19 W to 62 E, published or supplied by their authors, without the three copies. `read` fails if the database's own selection no longer matches it.
+- The harmonised percentages give aquatics and spores as percent of the land sum, so they can pass 100. Ages come from `recal_median_BP` (IntCal20) or the authors' calibrated ages, never from uncalibrated radiocarbon ages.
+- The 44 records "received from authors" come with no terms beyond the database's CC BY 4.0. The paper says contributors gave permission.
+- The phytogeographic affinities follow White (1983). A taxon counts as one of the Sahel or the Sudan when that is its driest zone and it is not `Widespread` or `Cosmopolitan`.
+- Few dated sites lie north of 18 N: at most 10 count at one time, and none older than 12,000 years. The timing is coarse.
+- North-africa-biome-latitudes-2018 (Harrison and Prentice) only checks the result in the tests. The header of its file of today has "Savannah " with a trailing space.
 - The BIOME 6000 file ends its lines with a lone carriage return.
-- Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account.
+- Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account. Biomization by plant functional types from NAMPHORA's affinity classes matched BIOME 6000's modern labels at only 30 to 38 of 101 sites, so the atlas uses modern analogues instead.
 
 ### sahara-sahel-boundary-2013
 
@@ -128,6 +156,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Open a variable with GDAL's `netcdf:<path>:cropland` prefix: 126 bands, north-up. Values are square kilometres per cell, not shares. Time is in days from the year 1 with 365 days a year, so the year is days / 365 + 1. Cells off the land hold -9999.
 - The shares along the Nile and in Mesopotamia stay below a fifth until 1800, far less than was farmed there. `atlas.derivations.farmland` therefore leaves farmland in deserts as it looks today.
 - `rangeland.nc` is not used: much of it is natural grassland that people graze.
+- `total_irrigated.nc` is part of the cropland, so it does not count in the land in use (`hyde.USES`). `atlas.derivations.green_sahara` uses it only to find where today's picture shows watered fields.
 
 ### glomap-2021
 
@@ -223,6 +252,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The Peter and Paul Fortress's grounds are r227969, the edge of its bastions. Most canals are areas named for the canal, and the Neva's arms are `water=river` areas.
 - The city's own register of houses with their years (data.gov.spb.ru, "technical and economic passports of apartment buildings") could not be reached from here and its licence was not checked, so it is not used.
 
+### openstreetmap-sweden-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.79 GB. Reading Stockholm's 26 km square the first time takes about 5 minutes. Of its 201,775 buildings 33,431 have `building:levels`, 3,557 a `start_date` and 410 a `height`. The coast is drawn, so the sea comes from it.
+- Only one of the five Hötorget towers is a building with its levels and height (w121854817); the map has no such building for the other four.
+- Lantmäteriet's ground model of 1 m (STAC collection `dtm-cog`, CC BY 4.0) would show the old shores far better than Copernicus's model of roofs and treetops, but its files need a Geotorget account and a password, so it is not used.
+
 ### openstreetmap-shaanxi-2026
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
@@ -255,12 +290,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
+- Around Nara it has 716,807 buildings in the 26 km square, so the city needs no Overture. Kofun are areas tagged `historic=archaeological_site`, often with their moats as separate areas of `water=moat`; some outlines take in the moat's bank, so their lengths run longer than published ones. PLATEAU (Flateau) has no files for Nara.
 
 ### plateau-kyoto-2023
 
 - One Parquet file of the city of Kyoto from Flateau, which converted PLATEAU's CityGML. 508,000 outlines with `measured_height`, the height of the highest point from the air, and `class`, the structure: written as a code (3001 ordinary, 3002 solid, 3003 and 3004 roofs without walls) in some wards and as words (普通建物, 堅ろう建物, 普通無壁舎, 堅ろう無壁舎) in others. Nothing has a year, a use or floors.
 - The outlines are longitude first, whatever the CRS says of its axes. Only the city of Kyoto is in it: Uji, Mukō, Ōtsu and the towns to the south come from OpenStreetMap.
 - PLATEAU's terms are the Public Data License 1.0, compatible with CC BY 4.0: say the data were edited and credit the ministry and the City of Kyoto. The finer ground model of the Geospatial Information Authority (5 m) was left out, as copying and publishing what is made from it may need leave under the Survey Act.
+
+### openstreetmap-morocco-2026
+
+- Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings.
 
 ### openstreetmap-vietnam-2026
 
@@ -292,6 +332,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
 - The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
 
+### openstreetmap-netherlands-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 1.4 GB. Noord-Holland's extract alone misses the south-east corner of Amsterdam's square, around Abcoude and part of the IJmeer. Reading Amsterdam's square takes about 10 minutes, so the city keeps a cache.
+- Nearly every building was imported from the BAG, with `ref:bag` and its year as `start_date`: 479,000 of 495,000 in the square. A year of 1005 stands for an unknown one. Canals carry their names on `waterway=canal` lines, while their water areas mostly have none. Ditches are mapped both as lines and as narrow areas.
+
+### 3dbag-2025.09.03
+
+- 369 tiles of GeoPackage, gzipped (not zipped), 794 MB for Amsterdam's square. Table `pand` has `identificatie` (`NL.IMBAG.Pand.` and 16 digits), `oorspronkelijkbouwjaar`, `b3_h_maaiveld` and `b3_dak_type`; the heights of each roof part (`b3_h_50p`, `b3_h_70p`, `b3_h_max`) are in `lod12_2d`. Join on `identificatie`, which is OpenStreetMap's `ref:bag` with leading zeros. Python's sqlite3 reads them after gunzipping to a temporary file.
+- The licence is CC BY 4.0 with the credit "© 3DBAG by tudelft3d and 3DGI".
+
+### ahn5-dtm-5m
+
+- 36 sheets of the bare ground at 5 m, float32 GeoTIFFs in EPSG:28992 heights above NAP. Holes under buildings and water hold the largest float32 as nodata, so `importers/ahn.py` masks values above 1e30. CC0.
+
 ### overture-cairo-2026 and other cities from Overture Maps
 
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.
@@ -300,6 +354,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
 - In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it, in Xi'an's 146,239 of 279,502, in Seoul's 206,217, beside 192,465 from OpenStreetMap. Credit the authors by name.
 - In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
+- In Fez (`overture-fez-2026`) 63,217 outlines come from Microsoft and 9,329 from OpenStreetMap. In the medina Microsoft's programs often draw a whole block of houses as one outline, so outlines over 900 square metres without a name are left out there.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
 - Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
