@@ -30,6 +30,16 @@ Source rules: `docs/spec.md` sections 4 and 5. Import keeps the data in its **na
 
    Done when the checks pass on the full source, not a sample.
 
+## Retiring a source
+
+When a source has to go, for example because its licence does not allow publishing:
+
+1. Remove its module from `pipeline/src/atlas/importers/` and from `importers/__init__.py`, and remove every derivation step and test that reads it.
+2. `git rm` its `sources/<id>.yaml` and `.lock.json`. Leave the stored file in `data/raw/`, since other checkouts may still need it.
+3. Search the repository for its id and its authors. Remove it from source lists, `ATTRIBUTION` and method texts, `NOTICE.md`, `CLAUDE.md`, the plan and `docs/permission-requests.md`.
+4. Derive the products that used it again, so that no catalogue entry or file in the release still names it.
+5. Leave a line under its successor's heading below saying what it replaced and why, so nobody imports it again.
+
 ## Per-source notes
 
 Add a heading here for each source once it has been reviewed. Note the quirks that its documentation does not make obvious. The full review of GEBCO, GLAC-1D and the ICE-6G_C files the atlas used before ICE-7G_NA, with citations, is `reports/Source review GEBCO ICE6GC GLAC1D.md`.
@@ -103,15 +113,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 72 bands, oldest first, so the present is band 72. Slices are 1,000 years apart back to 22 ka and 2,000 before that. Rows stop at 60 S, and cells off the land hold a huge fill value.
 - The biome names misspell "Evergreen". The importer corrects them.
-- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with the three sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`, and the open steppe of ice-age Europe and Siberia, which `atlas.derivations.ice_age_steppe` takes from pollen. Do not correct the model by hand anywhere else.
+- The climate model misses the green Sahara of the early Holocene. `atlas.derivations.green_sahara` replaces it there with pollen from the sources below. It also misses the larger Sahara of the ice age, which `atlas.derivations.ice_age_desert` takes from `sahara-sahel-boundary-2013`, and the open steppe of ice-age Europe and Siberia, which `atlas.derivations.ice_age_steppe` takes from pollen. Do not correct the model by hand anywhere else.
 
-### african-6k-land-surface-1998, sahara-sahel-hydrology-2011 and biome-6000-1
+### namphora-0.3, biome-6000-1 and north-africa-biome-latitudes-2018
 
-- NOAA states no licence for the first two, so they block publishing until someone answers (`docs/permission-requests.md`). `GREEN_SAHARA = False` in `atlas.derivations.landscape` makes a landscape without all three.
-- `sah_6k.txt` has decimal commas. Its readme calls the shares of sea, lake and wetland percentages, but they run from 0 to 1. Only the plant cover is in percent, and it leaves out lakes and wetlands, so it is 0 where a cell is all lake.
-- The lake database is a text table followed by its references. Read it with `split("\n")`: some sample names hold a byte that `splitlines` takes for the end of a line. It has 1,436 samples, not the 1,688 its description gives. Swamps can live on old groundwater, so only lakes (`L`) count for the timing.
+- These replaced `african-6k-land-surface-1998` (Hoelzmann et al. 1998) and `sahara-sahel-hydrology-2011` (Lézine et al. 2011) in December 2026. NOAA states no licence for those two, so the atlas does not use them.
+- The Zenodo archive of NAMPHORA holds Git LFS pointers, not the CSV files. The importer fetches the files it needs from GitHub's LFS store at the tag `NAMPHORA_v.0.3` and checks each SHA-256 against the pointer's `oid` in the archive (a test does too). Do not fetch the 3.8 GB zip of reference PDFs.
+- The site list in `importers/namphora.py` is fixed: fossil sites from 7.5 to 31.5 N and 19 W to 62 E, published or supplied by their authors, without the three copies. `read` fails if the database's own selection no longer matches it.
+- The harmonised percentages give aquatics and spores as percent of the land sum, so they can pass 100. Ages come from `recal_median_BP` (IntCal20) or the authors' calibrated ages, never from uncalibrated radiocarbon ages.
+- The 44 records "received from authors" come with no terms beyond the database's CC BY 4.0. The paper says contributors gave permission.
+- The phytogeographic affinities follow White (1983). A taxon counts as one of the Sahel or the Sudan when that is its driest zone and it is not `Widespread` or `Cosmopolitan`.
+- Few dated sites lie north of 18 N: at most 10 count at one time, and none older than 12,000 years. The timing is coarse.
+- North-africa-biome-latitudes-2018 (Harrison and Prentice) only checks the result in the tests. The header of its file of today has "Savannah " with a trailing space.
 - The BIOME 6000 file ends its lines with a lone carriage return.
-- Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account.
+- Checked and not used: the rain of DAMP-21ka (Hancock et al. 2024) is as low in the Sahara as the climate model's, and its lake status would keep the Sahara half green in 2000 BCE. The Bristol model that does turn the Sahara green (Hopcroft and Valdes 2022) states no licence and asks for an account. Biomization by plant functional types from NAMPHORA's affinity classes matched BIOME 6000's modern labels at only 30 to 38 of 101 sites, so the atlas uses modern analogues instead.
 
 ### sahara-sahel-boundary-2013
 
@@ -127,6 +142,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Open a variable with GDAL's `netcdf:<path>:cropland` prefix: 126 bands, north-up. Values are square kilometres per cell, not shares. Time is in days from the year 1 with 365 days a year, so the year is days / 365 + 1. Cells off the land hold -9999.
 - The shares along the Nile and in Mesopotamia stay below a fifth until 1800, far less than was farmed there. `atlas.derivations.farmland` therefore leaves farmland in deserts as it looks today.
 - `rangeland.nc` is not used: much of it is natural grassland that people graze.
+- `total_irrigated.nc` is part of the cropland, so it does not count in the land in use (`hyde.USES`). `atlas.derivations.green_sahara` uses it only to find where today's picture shows watered fields.
 
 ### glomap-2021
 
