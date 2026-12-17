@@ -248,3 +248,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
 - In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it. Credit the authors by name.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
+
+### inegi-mdt-5m-mexico-city
+
+- INEGI's bare-ground models of 1:10,000 charts, 5 m cells, in UTM zone 14 (EPSG:32614). Each chart is a zip at a URL with its product number (UPC), not its name, so `importers/inegi_ground.py` lists both. Inside is a text file of x, y and height, under a path with backslashes.
+- The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
+- INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
+
+### openstreetmap-mexico-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.

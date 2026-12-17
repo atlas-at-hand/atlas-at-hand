@@ -552,7 +552,7 @@ export class CityLayer {
   private drawGround(seen: Seen, haze: number): void {
     const { gl } = this.device;
     const { index, ways, wayCorners } = this.made!;
-    const squares = patches(seen.eye, index.half);
+    const squares = patches(seen.eye, index.half, undefined, index.base ?? 0);
     if (squares.length === 0) return;
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
@@ -612,7 +612,7 @@ export class CityLayer {
     gl.disable(gl.CULL_FACE);
     for (const run of this.made!.runs) {
       if (this.year < run.from || this.year >= run.to) continue;
-      if (culled && !sees(eye, run.x, run.y, 40, run.reach + 90)) continue;
+      if (culled && !sees(eye, run.x, run.y, run.z, run.reach + 90)) continue;
       gl.uniform1f(program.at('glow'), run.landmark !== null && run.landmark === this.lit ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, run.first, run.count);
     }
@@ -624,7 +624,7 @@ export class CityLayer {
     const program = this.programs[name];
     set(program);
     for (const { entry, trees, treeCount } of tiles) {
-      const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2]);
+      const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2] - (this.made?.index.base ?? 0));
       if (treeCount === 0 || away > TREES_WITHIN * (this.small ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
       gl.uniform2f(program.at('tile'), entry.x, entry.y);
       gl.bindVertexArray(trees);
@@ -699,7 +699,7 @@ export class CityLayer {
     gl.uniform2f(air.at('viewport'), width, height);
     gl.uniform3fv(air.at('hazeColour'), HAZE);
     gl.uniform1f(air.at('haze'), haze);
-    gl.uniform1f(air.at('eyeHeight'), Math.max(1, eye.at[2] + (eye.at[0] ** 2 + eye.at[1] ** 2) / 12_742_017.6));
+    gl.uniform1f(air.at('eyeHeight'), Math.max(1, eye.at[2] - (this.made?.index.base ?? 0) + (eye.at[0] ** 2 + eye.at[1] ** 2) / 12_742_017.6));
     gl.uniform1f(air.at('strength'), 1);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

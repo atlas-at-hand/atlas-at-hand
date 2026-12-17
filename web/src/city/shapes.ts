@@ -13,6 +13,7 @@ export interface Run {
   /** Its middle and how far it reaches from there, in metres. */
   x: number;
   y: number;
+  z: number;
   reach: number;
   landmark: string | null;
 }
@@ -66,7 +67,7 @@ export function shapes(index: CityIndex): CityShapes {
     if (count === 0) return;
     const [x0, y0, x1, y1] = out.bounds(first);
     runs.push({
-      first, count, landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, reach: Math.hypot(x1 - x0, y1 - y0) / 2,
+      first, count, landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: out.middle(first), reach: Math.hypot(x1 - x0, y1 - y0) / 2,
       from: Math.min(...spans.map((s) => s.from)), to: Math.max(...spans.map((s) => s.to)),
     });
   };

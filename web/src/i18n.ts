@@ -189,6 +189,7 @@ const en = {
   'cityEnterText.cairo': 'See the pyramids being built and Cairo growing beside the Nile, up close.',
   'cityEnterText.baghdad': 'See Baghdad on the Tigris up close, from the round city of the caliphs to today.',
   'cityEnterText.beijing': 'See Ji become Khanbaliq and Beijing, with its walls and the Forbidden City, up close.',
+  'cityEnterText.mexico_city': 'See Tenochtitlan rise in its lake and become Mexico City, up close.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

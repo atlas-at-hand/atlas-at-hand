@@ -15,11 +15,11 @@ from rasterio.warp import transform
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from atlas.derivations.city.place import HALF, INNER, to_globe
+from atlas.derivations.city.place import HALF, INNER, here, to_globe
 
 # Cells across the whole ground (20 m) and the finer middle (6.3 m, from a 10 m source), and of the covers (13 m).
 CELLS, INNER_CELLS, COVER_CELLS = 1300, 1024, 2048
-# Heights in steps of this many metres above LOW.
+# Heights in steps of this many metres above LOW, or above the city's own `low` (place.py).
 STEP, LOW = 0.02, -20.0
 # Years of the cover in one byte each, as (first, step): the ancient city's and the later one's. web/src/gl/cityLayer.ts has the same.
 OLD_YEARS, NEW_YEARS = (-1010, 10), (890, 5)
@@ -128,7 +128,7 @@ def levelled(ground: Ground, floors: list[tuple], margin: float = 24.0) -> Groun
 
 def write_heights(path: Path, grid: np.ndarray) -> None:
     """16 bits in red (high) and green (low), lossless."""
-    code = np.clip(np.rint((grid - LOW) / STEP), 0, 65535).astype(np.uint16)
+    code = np.clip(np.rint((grid - here().low) / STEP), 0, 65535).astype(np.uint16)
     _save(path, np.dstack([code >> 8, code & 255, np.zeros_like(code)]).astype(np.uint8))
 
 
