@@ -8,7 +8,7 @@ const STATE: MapState = {
   layers: ['ice', 'coastline'],
   mode: 'flat',
   release: '2027.1',
-  reconstruction: 'glac-1d',
+  reconstruction: 'paleomist',
   variants: { terrain: 'bedrock', ice: 'thickness' },
   inspect: { lat: 59.3293, lon: 18.0686 },
   compareYear: 1950,

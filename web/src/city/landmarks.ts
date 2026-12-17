@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { windmill } from './amsterdam';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
@@ -22,6 +23,7 @@ import { belem, cristo, padrao } from './lisbon';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { jamaa, riad, tannery } from './fez';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -147,6 +149,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'shinden': return shinden(out, shape, look);
     case 'kairo': return kairo(out, shape, look);
     case 'candle': return candle(out, shape);
+    case 'windmill': return windmill(out, shape);
     case 'loop': return loop(out, shape);
     case 'egg': return egg(out, shape);
     case 'nest': return nest(out, shape);
@@ -195,6 +198,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'jamaa': return jamaa(out, shape, look);
+    case 'riad': return riad(out, shape, look);
+    case 'tannery': return tannery(out, shape);
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'bastions': return petersburg.bastions(out, shape, phase);
