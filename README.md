@@ -6,7 +6,7 @@ pick a country to read all of its wars in order, or pick a commander, such as
 Alexander the Great or Napoleon, to follow their campaigns and journeys across
 wars.
 
-Live site: https://matsakelarsson.github.io/world-at-war/
+Live site: https://atlas-at-hand.github.io/world-at-war/
 
 ## How it works
 
@@ -104,13 +104,13 @@ The same rules apply to every border and every war:
 
 A correction that applies these rules is welcome as an issue. A case for
 changing a rule itself belongs in
-[Discussions](https://github.com/matsakelarsson/world-at-war/discussions),
+[Discussions](https://github.com/atlas-at-hand/world-at-war/discussions),
 because it changes the map everywhere.
 
 ## Corrections and contributions
 
 Found a wrong border, date or fact? Open a
-[correction](https://github.com/matsakelarsson/world-at-war/issues/new/choose)
+[correction](https://github.com/atlas-at-hand/world-at-war/issues/new/choose)
 with a source. To change the content yourself, see
 [CONTRIBUTING.md](CONTRIBUTING.md): changes come as pull requests, which the
 Check workflow builds and tests before they can be merged. Everyone taking

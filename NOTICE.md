@@ -24,7 +24,7 @@ which keep their own licences (`README.md`, "Licence and data").
    or an app, must keep this author attribution:
 
    > Based on World at War by Mats Larsson,
-   > https://github.com/matsakelarsson/world-at-war
+   > https://github.com/atlas-at-hand/world-at-war
 
    It must be shown where the work's users see it without opening its source,
    such as a footer, a credits screen or an About page, as part of the

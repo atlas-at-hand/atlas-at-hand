@@ -15,12 +15,12 @@ from this site.
 - A compromised dependency or workflow in this repository.
 
 Wrong history, borders or names are not security problems: open a
-[correction](https://github.com/matsakelarsson/world-at-war/issues/new?template=correction.yml)
+[correction](https://github.com/atlas-at-hand/world-at-war/issues/new?template=correction.yml)
 instead.
 
 ## How to report
 
-[Report it privately](https://github.com/matsakelarsson/world-at-war/security/advisories/new),
+[Report it privately](https://github.com/atlas-at-hand/world-at-war/security/advisories/new),
 not as an issue. Say what you did, what happened and on which page.
 
 This is a project maintained in spare time: expect an answer within a week.

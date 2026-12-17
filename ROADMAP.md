@@ -601,6 +601,6 @@ in one go.
 ## Open decisions
 
 - **The name.** Decided 2026-11-27: the project is now "World at War" and the
-  repository is `world-at-war`, at https://matsakelarsson.github.io/world-at-war/.
+  repository is `world-at-war`, at https://atlas-at-hand.github.io/world-at-war/.
   The old `europe-at-war` Pages address no longer works (GitHub Pages does not
   redirect it).

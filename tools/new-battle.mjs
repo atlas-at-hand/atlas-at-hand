@@ -28,7 +28,8 @@ import YAML from 'yaml';
 import { CONTENT, ROOT, listFiles, readYAML } from './lib.mjs';
 import { battleList } from './battle-list.mjs';
 
-const OWNER = 'matsakelarsson', SITE_REPO = 'world-at-war', TEMPLATE = 'waw-battle-template';
+// The battles and their template are Mats's repositories; World at War itself is the organisation's.
+const OWNER = 'matsakelarsson', SITE_OWNER = 'atlas-at-hand', SITE_REPO = 'world-at-war', TEMPLATE = 'waw-battle-template';
 const PLUGIN = 'https://github.com/matsakelarsson/waw-claude-plugin';
 const args = process.argv.slice(2);
 const dry = args.includes('--dry-run');
@@ -45,7 +46,7 @@ const step = async (what, run) => { console.log(`${dry ? 'would ' : ''}${what}`)
 const fail = (message) => { console.error(message); process.exit(1); };
 
 // The claim.
-const claim = JSON.parse(gh('issue', 'view', issue, '--repo', `${OWNER}/${SITE_REPO}`, '--json', 'author,body,labels,state,url'));
+const claim = JSON.parse(gh('issue', 'view', issue, '--repo', `${SITE_OWNER}/${SITE_REPO}`, '--json', 'author,body,labels,state,url'));
 if (claim.state !== 'OPEN') fail(`Issue ${issue} is closed.`);
 if (!claim.labels.some((l) => l.name === 'battle-claim')) fail(`Issue ${issue} is not a battle claim (no battle-claim label).`);
 const field = (label) => claim.body.match(new RegExp(`### ${label}\\s+([^\\n]+)`))?.[1].trim();
@@ -107,13 +108,13 @@ async function startBattle(dir, { id, name, war, step: at }) {
 
 const site = `https://github.com/${OWNER}/${repo}`;
 await step(`answer issue ${issue} and label it building`, () => {
-  gh('issue', 'comment', issue, '--repo', `${OWNER}/${SITE_REPO}`, '--body', `Thank you, ${battle.name} is yours to build: ${site}
+  gh('issue', 'comment', issue, '--repo', `${SITE_OWNER}/${SITE_REPO}`, '--body', `Thank you, ${battle.name} is yours to build: ${site}
 
 1. Accept the invitation to the repository: ${site}/invitations
 2. Its README.md and BATTLES.md say how a battle is made, and CONTENT_GUIDE.md in World at War how it is written. With Claude Code, the World at War plugin guides you through it: ${PLUGIN}
 3. Work on a branch and open pull requests. Each is built, checked and reviewed before it goes live at https://${OWNER}.github.io/${repo}/ (until then it shows the template's sample battle).
 
-When the battle is done, it gets a "Watch the battle" button on [its step of the map](https://${OWNER}.github.io/${SITE_REPO}/#/war/${battle.war}/${battle.step}), and this issue is closed.`);
-  gh('issue', 'edit', issue, '--repo', `${OWNER}/${SITE_REPO}`, '--add-label', 'building');
+When the battle is done, it gets a "Watch the battle" button on [its step of the map](https://${SITE_OWNER}.github.io/${SITE_REPO}/#/war/${battle.war}/${battle.step}), and this issue is closed.`);
+  gh('issue', 'edit', issue, '--repo', `${SITE_OWNER}/${SITE_REPO}`, '--add-label', 'building');
 });
 console.log(dry ? 'Nothing changed.' : 'Done. Commit and push content/battles.yaml; the issue stays open until the battle is live.');
