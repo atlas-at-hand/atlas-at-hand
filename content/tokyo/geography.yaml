@@ -216,16 +216,15 @@ streets:
   - {name: The road to Shinagawa, from: 1200, to: 1601, width: 5, surface: earth, points: [[35.6900, 139.7650], [35.6850, 139.7680], [35.6810, 139.7700], [35.6735, 139.7665], [35.6665, 139.7625], [35.6640, 139.7580], [35.6629, 139.7550], [35.6620, 139.7530], [35.6600, 139.7522], [35.6550, 139.7500], [35.6450, 139.7430], [35.6400, 139.7448], [35.6300, 139.7400], [35.6200, 139.7390]]}
 
 # The castle's stone walls hold up the banks of its moats, so they are not drawn as walls that stand on the ground. The banks
-# of earth before 1590 are placed and shaped by guess: nothing of them has been found under the later castle.
+# of earth before 1590 follow the edge of the hill (`bluff`): the ground above a height around a place, within a reach of
+# it, or only so far from it (`round`). Nothing of them has been found under the later castle, so their lines are a guess.
 walls:
-  - {name: Bank of the Edo clan's house, from: 1180, to: 1456, width: 4, height: 2, surface: earth,
-     points: [[35.6876, 139.7549], [35.6876, 139.7563], [35.6864, 139.7563], [35.6864, 139.7549], [35.6876, 139.7549]]}
-  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 6, height: 3, surface: earth,
-     points: [[35.6895, 139.7542], [35.6895, 139.7572], [35.6858, 139.7572], [35.6858, 139.7542], [35.6895, 139.7542]]}
-  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 6, height: 3, surface: earth,
-     points: [[35.6876, 139.7542], [35.6876, 139.7572]]}
-  - {name: Banks of Ōta Dōkan's castle, from: 1457, to: 1590, width: 5, height: 2.5, surface: earth,
-     points: [[35.6895, 139.7542], [35.6912, 139.7542], [35.6912, 139.7574], [35.6895, 139.7574]]}
+  - {name: Bank of the Edo clan's house, from: 1180, to: 1456, width: 7, height: 2, surface: bank, ditch: 5,
+     bluff: {at: [35.6886, 139.7553], level: 19.5, reach: 200}}
+  - {name: Outer bank of Ōta Dōkan's castle, from: 1457, to: 1590, width: 11, height: 3.5, surface: bank, ditch: 8,
+     bluff: {at: [35.6872, 139.7556], level: 15, reach: 450}}
+  - {name: Inner bank of Ōta Dōkan's castle, from: 1457, to: 1590, width: 9, height: 3, surface: bank, ditch: 6,
+     bluff: {at: [35.6882, 139.7553], level: 18, reach: 300}}
 
 # Bridges that are gone or were built again in another form. Today's bridges of these names take their line from OpenStreetMap.
 bridges:

@@ -22,7 +22,7 @@ from atlas.derivations.city.buildings import Building, write
 from atlas.derivations.city.lots import Growth
 from atlas.derivations.london import _along_names
 from atlas.derivations.paris.fabric import until
-from atlas.derivations.tokyo import fabric, modern, trees, waters
+from atlas.derivations.tokyo import early, fabric, modern, trees, waters
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_kanto, plateau
 from atlas.sources import SourceRecord, get_source
 
@@ -86,6 +86,9 @@ def _tokyo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     sea, water = waters.today(features, inland, heights)
     heights = terrain.bare(surface, water)
     water_ages = waters.waters(features, geography, water)
+    # The banks and rice fields before Edo take their shape from the ground.
+    early.banks(geography["walls"], heights, water_ages.before)
+    early.paddies(entries, heights, water_ages.before(0))
     # The water of each age is written while the rest goes on.
     earlier = waters.write(folder, water_ages)
 

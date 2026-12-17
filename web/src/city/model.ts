@@ -223,9 +223,10 @@ export type Shape =
   | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
   | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
   | { kind: 'spindle'; diameter: number; height: number; decks: [at: number, diameter: number, thick: number][] }
-  /** Low heaps of shells along a bow open to the shore, and wet rice fields of `plots` across and deep between low banks of earth. */
+  /** Low heaps of shells along a bow open to the shore. */
   | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
-  | { kind: 'tanbo'; width: number; depth: number; plots: [number, number] }
+  /** Wet rice fields, each level at its height above the sea, and the stream between them with the ground's height along it. */
+  | { kind: 'tanbo'; width: number; depth: number; fields: [z: number, ring: [number, number][]][]; stream?: [number, number, number][] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -277,8 +278,10 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank';
+  /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
+  ditch?: [side: 1 | -1, width: number];
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */

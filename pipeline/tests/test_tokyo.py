@@ -115,3 +115,44 @@ def test_landmarks_drawn_from_outlines_use_walls_and_roofs_the_page_knows():
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             if shape["kind"] == "outline":
                 assert shape.get("wall", "plaster") in walls and shape.get("roof", "tiles") in roofs, e["id"]
+
+
+class _Hill:
+    """Made-up ground: a round hill 20 metres high at the city's middle on land 4 metres high, and 800 metres east of
+    it a valley 6 metres deep, running down to the south."""
+
+    def at(self, x, y):
+        x, y = np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float))
+        hill = 4 + 16 * np.exp(-(x**2 + y**2) / (2 * 150**2))
+        valley = 12 - 6 * np.exp(-((x - 800) ** 2) / (2 * 80**2)) - y / 400
+        return np.where(x < 400, hill, valley)
+
+
+def test_banks_follow_the_hill_and_keep_out_of_the_water():
+    with place.visit(place.TOKYO):
+        middle = place.spot([35.685, 139.76])
+        bay = shapely.Point(middle[0] + 200, middle[1]).buffer(90)
+        walls = [{"name": "bank", "from": 1457, "width": 10, "bluff": {"at": [35.685, 139.76], "level": 10, "reach": 400}}]
+        from atlas.derivations.tokyo import early
+
+        early.banks(walls, _Hill(), lambda year: bay)
+        line = walls[0]["lines"][0]
+        assert line.is_closed and 800 < line.length < 1500
+        assert line.distance(bay) >= 20
+
+
+def test_rice_fields_lie_on_the_valley_floor_in_many_small_fields():
+    from atlas.derivations.tokyo import early
+
+    with place.visit(place.TOKYO):
+        x, y = place.spot([35.685, 139.76])
+        at = [35.685, 139.76 + 800 / (111_320 * np.cos(np.radians(35.685)))]
+        entry = {"id": "fields", "at": at, "shape": {"kind": "tanbo", "valley": {"level": 8, "reach": 200, "along": 180}}}
+        early.paddies([entry], _Hill(), shapely.Point(0, 0).buffer(1))
+        shape = entry["shape"]
+        assert "valley" not in shape and len(shape["fields"]) > 40
+        hill = _Hill()
+        for z, ring in shape["fields"]:
+            ring = np.array(ring) + place.spot(at)
+            assert shapely.Polygon(ring).area < 800
+            assert z >= hill.at(ring[:, 0], ring[:, 1]).max()
