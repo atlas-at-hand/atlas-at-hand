@@ -481,6 +481,16 @@ A capital of Mats's choice after the ten, from the Neva delta in 1000 CE to toda
 - **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (2.5 to 2.6 ms a frame, 3.5 to 5.3 million triangles) and on a large sharp screen (2.8 to 3.7 ms, 3.8 to 6 million). The town of 1850 to 1910 has the most triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 19 MB on disk for all dates. Deriving takes about 10 minutes.
 
+## The city of Prague (2026-12-17)
+
+The capital of Bohemia on the Vltava, from the Slavs' hamlets of the 6th century to today in 31 stages: the hillforts of Šárka and Levý Hradec, the castle of the Přemyslids, the Judith Bridge, the towns of the 13th century, the New Town of Charles IV, the Hussite wars, Rudolf's court, the Baroque city, Karlín and the railway, the clearing of the Jewish Town, the capital of Czechoslovakia, the occupation, the housing estates and today.
+
+- **What is known:** 95 landmarks stand on their outlines in OpenStreetMap or are placed from published plans, and are sized by published figures where they exist. IPR Praha's open data give the floors and roofs of today's buildings and the oldest map that shows each of them, the land built on from 1840 to 2010, and the old roads. The ground is ČÚZK's DMR 5G. The walls follow today's streets and OpenStreetMap's pieces of them, the bastions of the left bank are OpenStreetMap's, and the old loop of the river at Libeň, the arm of Karlín and the harbours follow the old maps in IPR Praha's archive.
+- **What is estimated:** the year of a building of today within the period of the map that first shows it. The houses of the stable cadastre of 1842 stand from the year their town is thought to have reached their place, with medieval houses before them. The rest of the land of 1840 is laid out by rule, as full as each town is thought to have been in each year, with the fires of 1420 and 1541 on the left bank and of 1689 in the Jewish Town. Houses of 1843 to 1918 that are gone are drawn where a later house stands among older ones, or on land that the maps of 1880 and 1920 show built on. The hamlets and hillforts before the castle and the villages outside the city are round patches by rule. The banks of the river before the embankments are drawn by hand from the maps of 1816 and 1891.
+- **Known flaws:** the ground of a town is paved from its first house to today, so a town that is half empty after a fire shows bare yards. The ground is today's.
+- **Speed** on a Linux computer with a graphics card while the map turns over the Old Town: 60 frames a second at a phone's size, with 2.2 ms a frame and 2.9 million triangles in 1800 and 1.8 ms and 2.4 million today, and on a large sharp screen today (2.6 ms, 3.1 million). It has not been measured on an M1 or a real phone.
+- **Size:** 17 MB on disk for all dates. Deriving takes about 6 minutes, with today's houses made in a forked process.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
