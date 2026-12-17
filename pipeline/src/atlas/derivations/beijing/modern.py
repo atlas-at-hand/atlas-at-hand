@@ -86,18 +86,21 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
     mean = built.heights(data_dir, x, y)
     later = Growth(geography["later"], np.random.default_rng(seed), before=30)
     old = prep(place.area(geography["later"][0]["areas"][0]))
-    halls = [(prep(place.area(h["area"])), place.year(h["year"]), h["style"]) for h in geography["halls"]]
+    halls = [(prep(place.area(h["area"])), place.year(h["year"]), h["style"], h.get("gone")) for h in geography["halls"]]
     out = []
     for row, drawn, usual in zip(rows, seen.tolist(), mean.tolist(), strict=True):
         own = dice(row.name)
-        hall = next(((year, style) for area, year, style in halls if area.contains(row.middle)), None)
+        hall = next(((year, style, gone) for area, year, style, gone in halls if area.contains(row.middle)), None)
         if hall and row.shape.area < 100:
             # Kiosks and toilets of today's parks.
             continue
         if hall:
-            year, style = hall
-            height = number(row.tags.get("height")) or (number(row.tags.get("building:levels")) or 1) * 4 + own.uniform(4, 8)
-            out.append(roofed(Building(row.shape, style, float(np.clip(height, 5, 22)), started(row.tags, own) or year, place.NOW, seed=int(own.integers(1, 32000))), 0.5))
+            year, style, gone = hall
+            height = float(np.clip(number(row.tags.get("height")) or (number(row.tags.get("building:levels")) or 1) * 4 + own.uniform(4, 8), 5, 22))
+            first, seed = started(row.tags, own) or year, int(own.integers(1, 32000))
+            # A precinct that burned and was built again: the same halls before and after.
+            spans = [(first, gone[0]), (max(first, gone[1]), place.NOW)] if gone and first < gone[0] else [(first, place.NOW)]
+            out += [roofed(Building(row.shape, style, height, start, end, seed=seed), 0.5) for start, end in spans]
             continue
         in_old = old.contains(row.middle)
         kind, height = looks(row, usual, own)

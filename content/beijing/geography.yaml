@@ -110,6 +110,8 @@ towns:
     levels: [[1300, 0], [1500, 0.2], [1750, 0.55], [1860, 0.4], [1900, 0.5], [1950, 0.55], [1990, 0.3]]
     area: [[39.9800, 116.3000], [39.9800, 116.3120], [39.9880, 116.3120], [39.9880, 116.3000]]
 
+# Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
+# size and shape. How many there were, and how large, is a guess.
 villages:
   - {name: Weigongcun, at: [39.9560, 116.3240], radius: 200, levels: &old [[1300, 0], [1420, 0.3], [1650, 0.5], [1900, 0.7], [1950, 0.75], [1990, 0.5]]}
   - {name: Baishiqiao, at: [39.9470, 116.3290], radius: 160, levels: *old}
@@ -202,7 +204,8 @@ halls:
   - {name: Island of Beihai, year: 1651, style: palatial, area: [[39.9230, 116.3800], [39.9230, 116.3850], [39.9275, 116.3850], [39.9275, 116.3800]]}
   - {name: Yonghe Temple, year: 1694, style: palatial, area: [[39.9435, 116.4087], [39.9435, 116.4132], [39.9477, 116.4132], [39.9477, 116.4087]]}
   - {name: Temple of Confucius and Imperial Academy, year: 1302, style: palatial, area: [[39.9450, 116.4050], [39.9450, 116.4090], [39.9478, 116.4090], [39.9478, 116.4050]]}
-  - {name: Summer Palace, year: 1888, style: palatial, area: [[39.9960, 116.2620], [39.9960, 116.2760], [40.0011, 116.2760], [40.0011, 116.2620]]}
+  # Finished in 1764, burned in 1860 and built again by 1888 (`gone`).
+  - {name: Summer Palace, year: 1764, gone: [1860, 1888], style: palatial, area: [[39.9960, 116.2620], [39.9960, 116.2760], [40.0011, 116.2760], [40.0011, 116.2620]]}
   - {name: Prince Gong Mansion, year: 1777, style: siheyuan, area: [[39.9355, 116.3778], [39.9355, 116.3820], [39.9385, 116.3820], [39.9385, 116.3778]]}
   - {name: Temple of Earth, year: 1530, style: palatial, area: [[39.9500, 116.4062], [39.9500, 116.4119], [39.9556, 116.4119], [39.9556, 116.4062]]}
 
@@ -217,9 +220,10 @@ walls:
      points: [[39.8770, 116.3300], [39.8770, 116.3680], [39.8995, 116.3680], [39.8995, 116.3300], [39.8770, 116.3300]]}
   - {name: Walls of Zhongdu, from: 1153, to: 1400, width: 18, height: 10, surface: earth, towers: 110, tower: [11, 13, 1], around: [39.8800, 116.3450],
      points: [[39.8610, 116.3160], [39.8610, 116.3740], [39.9005, 116.3740], [39.9005, 116.3160], [39.8610, 116.3160]]}
-  - {name: Walls of Dadu, from: 1267, to: 1419, width: 20, height: 12, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
+  # The rammed earth of Dadu's walls was 24 m thick at the foot and narrower at the top. They are drawn as a block of 16 m.
+  - {name: Walls of Dadu, from: 1267, to: 1419, width: 16, height: 14, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
      points: [[39.9420, 116.3504], [39.9075, 116.3506], [39.9075, 116.4288], [39.9476, 116.4268]]}
-  - {name: Walls of Dadu, from: 1267, to: 1369, width: 20, height: 12, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
+  - {name: Walls of Dadu, from: 1267, to: 1369, width: 16, height: 14, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
      points: [[39.9476, 116.4268], [39.9748, 116.4283], [39.9748, 116.3500], [39.9420, 116.3504]]}
   # The north of Dadu was given up in 1369. Its wall of earth still stands as a long mound.
   - {name: Earth wall of Dadu, from: 1369, to: now, width: 24, height: 5, surface: earth, points: [[39.9748, 116.4100], [39.9748, 116.3500], [39.9590, 116.3501]]}
@@ -243,17 +247,18 @@ bridge_years: {}
 aqueducts: []
 
 # The main streets before today's, which follow most of them.
+# The streets of Dadu show once houses line them.
 streets:
   - {name: Way along the axis, from: 1267, to: now, width: 28, surface: stone, points: [[39.9075, 116.3915], [39.9010, 116.3915]]}
   - {name: Qianmen Street, from: 1420, to: now, width: 24, surface: earth, points: [[39.8985, 116.3916], [39.8900, 116.3920], [39.8820, 116.3925], [39.8720, 116.3932]]}
-  - {name: Dongdan and Dongsi streets, from: 1267, to: now, width: 24, surface: earth, points: [[39.8999, 116.4170], [39.9100, 116.4171], [39.9240, 116.4171], [39.9400, 116.4170], [39.9474, 116.4170]]}
-  - {name: Xidan and Xisi streets, from: 1267, to: now, width: 24, surface: earth, points: [[39.8993, 116.3738], [39.9100, 116.3737], [39.9238, 116.3735], [39.9400, 116.3735], [39.9470, 116.3735]]}
-  - {name: Chaoyangmen street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9240, 116.4171], [39.9243, 116.4286]]}
-  - {name: Fuchengmen street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9238, 116.3506], [39.9238, 116.3735]]}
-  - {name: Dongzhimen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9410, 116.4170], [39.9410, 116.4274]]}
-  - {name: Xizhimen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9405, 116.3504], [39.9405, 116.3735]]}
-  - {name: Gulou street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9322, 116.3952], [39.9360, 116.3951], [39.9395, 116.3950]]}
-  - {name: Andingmen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9322, 116.4083], [39.9475, 116.4083]]}
+  - {name: Dongdan and Dongsi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8999, 116.4170], [39.9100, 116.4171], [39.9240, 116.4171], [39.9400, 116.4170], [39.9474, 116.4170]]}
+  - {name: Xidan and Xisi streets, from: 1285, to: now, width: 24, surface: earth, points: [[39.8993, 116.3738], [39.9100, 116.3737], [39.9238, 116.3735], [39.9400, 116.3735], [39.9470, 116.3735]]}
+  - {name: Chaoyangmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9240, 116.4171], [39.9243, 116.4286]]}
+  - {name: Fuchengmen street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9238, 116.3506], [39.9238, 116.3735]]}
+  - {name: Dongzhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9410, 116.4170], [39.9410, 116.4274]]}
+  - {name: Xizhimen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9405, 116.3504], [39.9405, 116.3735]]}
+  - {name: Gulou street, from: 1285, to: now, width: 18, surface: earth, points: [[39.9322, 116.3952], [39.9360, 116.3951], [39.9395, 116.3950]]}
+  - {name: Andingmen street, from: 1285, to: now, width: 16, surface: earth, points: [[39.9322, 116.4083], [39.9475, 116.4083]]}
   - {name: Street through the outer city, from: 1553, to: now, width: 14, surface: earth, points: [[39.8935, 116.3448], [39.8935, 116.3650], [39.8930, 116.3916], [39.8928, 116.4150], [39.8928, 116.4361]]}
   - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 20, surface: earth, points: [[39.8610, 116.3450], [39.8730, 116.3440]]}
   - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 16, surface: earth, points: [[39.8800, 116.3160], [39.8800, 116.3385]]}

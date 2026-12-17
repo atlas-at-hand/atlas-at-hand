@@ -18,9 +18,9 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
-/** The rammed earth of early walls, the grey brick of Beijing's and the red plaster of its palace walls. */
+/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls. */
 const WALLS: Record<string, Surface> = {
-  earth: { material: MATERIAL.plain, colour: [178, 154, 116] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
+  earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
 };
 const roofed = (look: Look) => look !== 'ruin';
 
@@ -777,7 +777,7 @@ export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'earth' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {

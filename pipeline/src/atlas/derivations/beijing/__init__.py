@@ -48,7 +48,8 @@ UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
     "estimates. The walls of the Ming and the Qing are known to a few metres, and those of the Yuan from their ruins. The walls of "
     "Zhongdu can be wrong by a few hundred metres, those of Youzhou and the Liao by more, and where Ji lay is debated. How full the "
-    "towns were is a guess. The ground is today's, estimated from a model of roofs, and can be wrong by several metres: the hill of "
+    "towns were is a guess. Villages lie where today's place names keep their names, along the nearest road or stream, and "
+    "their number, size and shape are guesses too. The ground is today's, estimated from a model of roofs, and can be wrong by several metres: the hill of "
     "Jingshan and the island in Beihai show before they were piled up. The Yuan canals through the city and the lakes before the "
     "Ming are drawn roughly, from today's lakes."
 )
@@ -97,7 +98,7 @@ def _beijing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     wide = fabric.lanes(features, shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF), fabric.WIDE, 9)
     open_now = shapely.union_all([*(s for s, _ in green), wide, water.today])
-    later = [*fabric.towns(geography, features, closed, open_now), *fabric.villages(geography, closed)]
+    later = [*fabric.towns(geography, features, closed, open_now), *fabric.villages(geography, closed, features)]
     near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in [*geography["ancient"], *geography["towns"]]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"])])
     # The squares hold the old halls of the palace, which today's outlines draw.
