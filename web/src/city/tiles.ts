@@ -32,6 +32,8 @@ const LEADS = some('#a29d94', '#938f88', '#aca79c', '#8a8783');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
 /** The grey tiles of Beijing, some darker with age. */
 const GREY_TILES = some('#6c6d6c', '#747574', '#646564', '#7c7b78', '#5e5f60', '#70716f');
+/** The grey fired tiles of Japan. */
+const KAWARA = some('#5f6266', '#6a6d70', '#55585c', '#646668', '#5a5c5e', '#707274');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
   ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
@@ -101,6 +103,24 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.5, 4.2, some('#e6cc84', '#ead9a6', '#ddb0a0', '#bfcac6', '#c6d2b0', '#ece4d4', '#dca684', '#e2c290'), { tiled: 92, roofs: some('#5f7d60', '#6d8a66', '#8e5040', '#9b5c46', '#86898b', '#577261', '#a0644c'), flats: some('#7f8486', '#8a8f90', '#6f7a72') }),
   style(MATERIAL.windows, 3.1, 3.5, some('#dcc8a2', '#cfb68e', '#d9b9a0', '#c9a27f', '#e3d6bc', '#c4b49c', '#d6b98a'), { tiled: 25, roofs: some('#7a7e80', '#6e7274', '#86898a'), flats: some('#7f8283', '#8b8d8c', '#747778') }),
   style(MATERIAL.flats, 3.2, 2.8, some('#dedcd6', '#d2d0c8', '#e6e2da', '#c9cdcc', '#d8d0c2', '#bfc6c8', '#e0d8cc', '#cdd2cf'), { flats: some('#76746f', '#83817b', '#6c6b67', '#8c8983') }),
+  // gruenderzeit (Vienna's ornate blocks of flats of 1850 to 1918), biedermeier (plastered houses of the 18th and early 19th centuries),
+  // gemeindebau (the city's blocks of flats of the 1920s and 1930s)
+  style(MATERIAL.facade, 2.8, 3.8, some('#e3d3b2', '#d9c49e', '#e8dcc4', '#d2c2a8', '#e2c9a6', '#cfc8ba', '#e6d6b8', '#d8b99a'),
+    { tiled: 70, roofs: some('#a2614a', '#9a5c47', '#ab6a50', '#8e8a86', '#7f7d7b', '#a8735a'), flats: ZINC }),
+  style(MATERIAL.windows, 3.2, 3.4, some('#e8c878', '#e2c27c', '#ecd59c', '#efe2c0', '#dcb57a', '#e6d0a8', '#f0e6cc'), { tiled: 90 }),
+  style(MATERIAL.windows, 3, 3, some('#d9b48e', '#cf9f7c', '#e0c9a6', '#c98a6a', '#d8cfc0', '#bfa58c', '#e4d6bd'), { tiled: 85 }),
+  // machiya (the shops and houses of Edo's townspeople), yashiki (the houses of warriors behind their walls), mokuzo (wooden
+  // houses of Tokyo from the 1870s to the 1960s), jiin (halls of the lesser temples), jutaku (today's houses of Tokyo)
+  style(MATERIAL.timber, 1.8, 2.6, some('#6e5a48', '#5d4b3d', '#7a6450', '#4f4a46', '#d9d2c4', '#665446', '#83705c'), { tiled: 96, roofs: KAWARA, flats: KAWARA }),
+  style(MATERIAL.timber, 2.4, 3, some('#e2ddd0', '#d8d1c2', '#cfc6b4', '#e6e1d6', '#bdb4a2'), { tiled: 96, roofs: some('#5f6266', '#6a6d70', '#55585c', '#6d6a64', '#7f7460'), flats: KAWARA }),
+  style(MATERIAL.windows, 3, 2.9, some('#8a7058', '#7d6650', '#b9b2a6', '#a8a196', '#94806a', '#c4bcae', '#6f6052'), { tiled: 85, roofs: some('#5f6266', '#6a6d70', '#8c5a46', '#5d6a78', '#7b7f82', '#77655a'), flats: some('#8f8a80', '#9a948a', '#85817a') }),
+  style(MATERIAL.timber, 2.2, 3.4, some('#7a5c44', '#6a4e3a', '#c9bfae', '#84654b'), { tiled: 100, roofs: some('#4f5257', '#5a5d62', '#55575a', '#6e9684'), flats: KAWARA }),
+  style(MATERIAL.windows, 3.5, 3, some('#e8e4dc', '#ded6c8', '#cfc8bc', '#e6dccb', '#bfb8ad', '#d9cfc0', '#a8a39b', '#c8bfb2'), { tiled: 80, roofs: some('#5b5f66', '#6e6258', '#4e5560', '#7a6f64', '#8a8580', '#3f4a5a', '#6b6f72'), flats: some('#b4b0a8', '#a6a29a', '#c0bcb4', '#9c9890') }),
+  // itaya (medieval town houses of Kyoto under roofs of boards), kayabuki (farmhouses under thick thatch of reed), shinden
+  // (the halls of the Heian court and its mansions, under roofs of cypress bark)
+  style(MATERIAL.timber, 2, 2.8, some('#8a7058', '#7a6250', '#a08466', '#d4c6aa', '#6e5a48', '#94785c'), { tiled: 90, roofs: some('#6f6a60', '#7a7266', '#65605a', '#827a6c', '#5d5853'), flats: some('#7a7266', '#6f6a60') }),
+  style(MATERIAL.plain, 0, 0, some('#a8906c', '#9c8462', '#b49c78', '#8f785a'), { roof: MATERIAL.thatch, tiled: 100, roofs: some('#8c7650', '#7f6a46', '#977f58', '#75623f', '#8a7a5a'), flats: some('#8c7650', '#7f6a46') }),
+  style(MATERIAL.colonnade, 3, 3, some('#8a6a4e', '#7d5f45', '#957557', '#6f5440'), { tiled: 100, roofs: some('#5e4636', '#664c3a', '#574131', '#6b5040'), flats: some('#5e4636', '#664c3a') }),
   // inca (rooms and walls of fitted grey andesite and limestone in Cusco, with doors and no windows, under steep thatch)
   style(MATERIAL.blocks, 0, 0, some('#9d978b', '#a8a092', '#918c83', '#b0a898', '#978e80', '#a39b8b'), {
     roof: MATERIAL.thatch, roofs: some('#a88f5f', '#9a8452', '#b39b6b', '#9e8657', '#a48a5a'), flats: some('#7f7a71', '#888277', '#77736b'),

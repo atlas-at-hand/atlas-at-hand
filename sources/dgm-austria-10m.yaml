@@ -1,0 +1,27 @@
+id: dgm-austria-10m
+name: Digitales Geländemodell (DGM) Österreich, the bare ground of Austria every 10 metres
+version: The 10-metre grid of the Austrian states (geoland.at), file of 18 June 2019
+reviewed_on: 2026-12-17
+url: https://www.data.gv.at/katalog/datasets/d88a1246-9684-480b-a480-ff63286b35b7
+doi:
+  unknown: The states give none.
+citation: >-
+  geoland.at, the surveying offices of the nine Austrian states (2019). Digitales Geländemodell (DGM) Österreich, 10 m.
+  https://www.data.gv.at.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: Austria. The atlas reads the part around Vienna.
+temporal_coverage: Airborne laser scans of the states, mostly 2006 to 2015
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 10 metres
+cell_registration:
+  unknown: The documentation does not say whether values stand for cell centres or corners. The atlas treats them as cell areas, as GDAL does.
+horizontal_crs: EPSG:31287 (MGI / Austria Lambert)
+vertical_reference: Metres above the Adriatic (Gebrauchshöhen Adria)
+method: Resampled from the states' models of the bare ground, which were made by airborne laser scanning, without buildings and trees.
+uncertainty:
+  unknown: The download states none. Laser scans of bare ground are usually right to a few decimetres, and a 10-metre grid smooths steep slopes and walls.

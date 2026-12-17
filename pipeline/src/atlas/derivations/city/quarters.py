@@ -58,18 +58,27 @@ def streets(geography: dict, until: int) -> BaseGeometry:
 
 
 def laid_out(found: list[Quarter], closed: BaseGeometry, gardens: list[dict], build: Callable[..., Building], *, turns: tuple[int, ...],
-             rng: np.random.Generator, lot: float = LOT, block: float = 3900, lasts: tuple[int, int] = LASTS) -> list[Building]:
+             rng: np.random.Generator, lot: float = LOT, block: float = 3900, lasts: tuple[int, int] = LASTS,
+             rank: Callable[[Quarter, shapely.Polygon, float], float] | None = None,
+             ranks: Callable[[Quarter, list[shapely.Polygon], np.random.Generator], np.ndarray] | None = None) -> list[Building]:
     """Houses on the lots of the quarters. Nothing stands on `closed` land, or in a garden while there was one.
 
     `build` makes a house from its quarter, its lot and its years. The age that a house belongs to ends with it, so no
-    house lasts far beyond one of `turns`.
+    house lasts far beyond one of `turns`. A lot's rank is drawn by chance, unless `ranks` gives those of a quarter's lots
+    at once, between 0 and 1, so that a quarter can fill in the order that it grew. `rank` can then change a lot's rank,
+    for example so that the lots along a lane fill first.
     """
     parks = [(place.year(g["from"]), place.year(g["to"]), prep(place.area(g["area"]))) for g in gardens]
     out: list[Building] = []
     for quarter in found:
-        for shape in lots(quarter.area.difference(closed), block=max(block, quarter.lot * 1.5), lot=quarter.lot, gap=5 if quarter.lot <= lot else 12, rng=rng):
-            rank, at = rng.random(), shape.representative_point()
-            for start, end in quarter.spans(rank, rng):
+        pieces = lots(quarter.area.difference(closed), block=max(block, quarter.lot * 1.5), lot=quarter.lot, gap=5 if quarter.lot <= lot else 12, rng=rng)
+        given = None
+        if ranks is not None:
+            pieces = list(pieces)
+            given = iter(ranks(quarter, pieces, rng).tolist())
+        for shape in pieces:
+            first, at = (rng.random() if given is None else next(given)), shape.representative_point()
+            for start, end in quarter.spans(rank(quarter, shape, first) if rank else first, rng):
                 for garden_from, garden_to, garden in parks:
                     if garden.contains(at):
                         # A garden ends what stood there, and what came before it may stay until then.

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
-import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, stageAt } from './model';
+import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
 import { addLandmark } from './landmarks';
 import { MATERIAL } from './materials';
 import { cityNames } from './names';
@@ -331,6 +331,24 @@ describe('shapes', () => {
     expect(top({ kind: 'hyperboloid', diameter: 40, height: 160, sections: 6 })).toBeCloseTo(160, 0);
     expect(top({ kind: 'stepped', width: 24, depth: 24, height: 12, steps: 5 })).toBeCloseTo(12, 0);
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
+  });
+
+  it('builds the platforms and pagodas of Xi\'an as high as they are', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 400], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 400;
+    };
+    const hall: Shape = { kind: 'tai', width: 80, depth: 45, height: 15.6, tiers: 3, faced: true, hall: [67, 30, 20] };
+    expect(top(hall)).toBeGreaterThan(34);
+    expect(top(hall)).toBeLessThan(38);
+    // A ruin is a worn mound, about half the platform's height.
+    expect(top(hall, 'ruin')).toBeCloseTo(15.6 * 0.55, 0);
+    expect(top({ kind: 'tai', width: 175, depth: 175, height: 29, top: 0.3 })).toBeCloseTo(29, 0);
+    const pagoda = { kind: 'ta', width: 45, depth: 45, height: 64.1, body: 25, storeys: 7, base: 4.2 } as const;
+    expect(top(pagoda)).toBeCloseTo(64.1, 0);
+    expect(top({ kind: 'ta', width: 20, depth: 20, height: 43.4, body: 11.4, storeys: 13, base: 3, style: 'dense', broken: true })).toBeCloseTo(43.4, 0);
   });
 
   it('refuses a tile of another version', () => {

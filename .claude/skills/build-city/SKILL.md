@@ -5,9 +5,8 @@ description: How to build a historic city in 3D, from sources to merged pull req
 
 # Build a city
 
-Mats chose about ten historic capitals "in depth", each at the level of Rome and Constantinople. Paris, London, Athens, Cairo, Baghdad, Beijing, Mexico City, Delhi and Moscow are done. The other capitals stay as names on the map. `content/` shows which cities exist; branches and open pull requests show which are under way. Still to come, with ideas to check, not facts to trust:
+Mats chose about ten historic capitals "in depth", each at the level of Rome and Constantinople. Paris, London, Athens, Cairo, Baghdad, Beijing, Mexico City, Delhi, Moscow, Vienna, Xi'an, Tokyo and Kyoto are done. The other capitals stay as names on the map. `content/` shows which cities exist; branches and open pull requests show which are under way. Still to come, with ideas to check, not facts to trust:
 
-- **Tokyo:** Edo castle and its moats, the districts of warriors and townspeople, the fires of 1657, 1923 and 1945, land won from the bay.
 
 ## Steps
 
