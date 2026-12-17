@@ -11,9 +11,9 @@ export { devices };
 const graphics = { darwin: ['--use-angle=metal'], linux: ['--use-angle=gl-egl'] }[process.platform] ?? [];
 export const launch = () => chromium.launch({ channel: 'chromium', args: [...graphics, '--ignore-gpu-blocklist'] });
 
-/** Opens the map of the app on PORT (5173 if not set) and waits until it has drawn everything. */
+/** Opens the map of the app on PORT (5173 if not set), in the release RELEASE (dev if not set), and waits until it has drawn everything. */
 export async function open(page, query) {
-  await page.goto(`http://localhost:${process.env.PORT ?? 5173}/?r=dev&${query}`);
+  await page.goto(`http://localhost:${process.env.PORT ?? 5173}/?r=${process.env.RELEASE ?? 'dev'}&${query}`);
   await page.waitForFunction(() => {
     const maps = [...(window.atlasMaps ?? [])];
     return maps.length > 0 && maps.every((map) => map.canvas.dataset.idle === 'true');
