@@ -1,0 +1,266 @@
+# The landmarks of Baghdad, with the recipe each one is drawn from (web/src/city/landmarks.ts, cairo.ts and baghdad.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come
+# from OpenStreetMap. A mosque's front looks away from Mecca, which lies to the south-southwest, so its prayer hall is
+# at the back. Nothing of the round city and the caliphs' palaces has been found, so their places and plans are
+# estimates from the medieval descriptions, and so are the sizes of most buildings that are gone.
+# New here: tombs under cones of niches (muqarnas), round brick minarets with tiles (iraqi) or gold (golden), and the
+# monuments of the 1980s: the split dome (shaheed), the crossed swords and the leaning shield.
+
+# The round city of al-Mansur
+- {id: golden-gate, name: Palace of the Golden Gate, at: [33.34900, 44.35000], turn: 45, rank: 1, evidence: inferred,
+   shape: {kind: cairene, width: 180, depth: 180, height: 12, court: [110, 70], colour: brick, domes: [{at: [0, -45], diameter: 20, top: 48, style: green}]},
+   phases: [[766, 941, whole], [941, 1100, ruin]],
+   built: "762 to 766, for the caliph al-Mansur", text: "The caliph's palace in the middle of the round city, under a green dome with a horseman on top. One account gives the dome 48 metres, another less. It fell in a storm in 941. Nothing of the palace has been found, so its place and plan are estimates.", wiki: Palace_of_the_Golden_Gate}
+- {id: mansur-mosque, name: Great Mosque of al-Mansur, at: [33.34811, 44.35106], turn: 45, rank: 2, evidence: inferred,
+   shape: {kind: cairene, width: 91, depth: 91, height: 9, court: [55, 48], colour: brick, minarets: [{at: [30, 40], height: 24, style: iraqi}]},
+   phases: [[766, 809, early, {kind: cairene, width: 91, depth: 91, height: 6, court: [55, 48], colour: brick}], [809, 1401, whole], [1401, 1700, ruin]],
+   built: "766, rebuilt in fired brick from 807 to 809", text: "The first great mosque of Baghdad, built against the palace and turned as the palace was. Harun al-Rashid rebuilt it, and in 893 it was enlarged. It still stood in 1327, and had gone by the 18th century.", wiki: Great_Mosque_of_al-Mansur}
+- {id: khurasan-gate, name: Khurasan Gate, at: [33.35601, 44.35836], turn: 45, rank: 2, evidence: inferred,
+   shape: {kind: bab, width: 24, depth: 30, height: 16, dome: {diameter: 14, top: 27, style: green}}, phases: [[766, 1000, whole]],
+   built: "762 to 766", text: "The northeast gate, towards the river, the bridge of boats and the road to Khurasan. Each of the four gates had a hall under a green dome over the gateway, and doors of iron.", wiki: Round_City_of_Baghdad}
+- {id: syria-gate, name: Syria Gate, at: [33.35601, 44.34164], turn: 315, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 24, depth: 30, height: 16, dome: {diameter: 14, top: 27, style: green}}, phases: [[766, 1000, whole]],
+   built: "762 to 766", text: "The northwest gate, to the road to Syria and to al-Harbiya, the quarter of the caliph's soldiers.", wiki: Round_City_of_Baghdad}
+- {id: kufa-gate, name: Kufa Gate, at: [33.34199, 44.34164], turn: 225, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 24, depth: 30, height: 16, dome: {diameter: 14, top: 27, style: green}}, phases: [[766, 1000, whole]],
+   built: "762 to 766", text: "The southwest gate, to the road to Kufa. In about 942 a flood from the Isa canal broke the arcades beside it.", wiki: Round_City_of_Baghdad}
+- {id: basra-gate, name: Basra Gate, at: [33.34199, 44.35836], turn: 135, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 24, depth: 30, height: 16, dome: {diameter: 14, top: 27, style: green}}, phases: [[766, 1000, whole]],
+   built: "762 to 766", text: "The southeast gate, towards the markets of Karkh. The quarter around it kept its name long after the walls had gone.", wiki: Round_City_of_Baghdad}
+
+# Palaces and mosques of the caliphs
+- {id: khuld, name: Khuld Palace, at: [33.35150, 44.36900], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 160, depth: 110, height: 12, courts: 2, wing: 18, colour: brick, roof: flat},
+   phases: [[775, 813, whole], [813, 979, ruin]],
+   built: "773 to 775, for al-Mansur", text: "The Palace of Eternity, among gardens between the round city and the river. Al-Mansur lived here from 775, and Harun al-Rashid after him. It was ruined in the siege of 813, and its ground was cleared for a hospital in 979.", wiki: Khuld_Palace}
+- {id: adudi, name: Adudi Hospital, at: [33.35350, 44.37500], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 90, depth: 70, height: 9, courts: 1, wing: 12, colour: brick, roof: flat}, phases: [[982, 1258, whole]],
+   built: "about 982, for the Buyid ruler Adud al-Dawla", text: "A hospital on the ground of the Khuld palace, by the river. Its place is known only from descriptions.", wiki: Khuld_Palace}
+- {id: bab-al-taq, name: Bab al-Taq, at: [33.35270, 44.38380], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 18, depth: 14, height: 13}, phases: [[775, 1100, whole]],
+   built: "by about 775", text: "The arched gate at the east end of the main bridge of boats. It opened on the great market street of the east bank.", wiki: History_of_Baghdad}
+- {id: rusafa-mosque, name: Mosque of Rusafa, at: [33.36900, 44.36500], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 100, depth: 100, height: 9, court: [60, 52], colour: brick, minarets: [{at: [30, 42], height: 24, style: iraqi}]},
+   phases: [[776, 1258, whole], [1258, 1400, ruin]],
+   built: "by 776, for al-Mahdi", text: "The great mosque of Rusafa, the town that al-Mansur built on the east bank for his son al-Mahdi. Its exact place is not known.", wiki: History_of_Baghdad}
+- {id: hasani, name: Hasani Palace, at: [33.33650, 44.39350], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 180, depth: 140, height: 12, courts: 3, wing: 18, colour: brick, roof: flat}, phases: [[892, 1258, whole]],
+   built: "begun by Ja'far the Barmakid, walled and made the caliphs' home by al-Mu'tadid after 892", text: "The heart of the House of the Caliphate, which took up nearly a third of the east bank. The caliphs lived here until 1258. The Mustansiriya was built on its ground.", wiki: Hasani_Palace}
+- {id: taj, name: Taj Palace, at: [33.33333, 44.39722], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 150, depth: 110, height: 14, courts: 2, wing: 18, colour: brick, roof: flat},
+   phases: [[902, 1154, whole], [1154, 1178, ruin]],
+   built: "begun by al-Mu'tadid, finished by al-Muktafi after 902", text: "The Crown, a palace of the caliphs on the river below the Hasani. Lightning set it on fire in 1154, and in 1178 its ruins were cleared.", wiki: Taj_Palace}
+- {id: thurayya, name: Thurayya Palace, at: [33.34200, 44.42800], turn: 225, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 150, depth: 110, height: 10, courts: 2, wing: 16, colour: brick, roof: flat}, phases: [[900, 1258, whole]],
+   built: "for al-Mu'tadid, between 892 and 902", text: "The Palace of the Pleiades, about two miles east of the Hasani, where the Musa canal divided. Its place is known only roughly.", wiki: Thurayya_Palace}
+- {id: nizamiyya, name: Nizamiyya, at: [33.34150, 44.39500], turn: 20, rank: 2, evidence: inferred,
+   shape: {kind: cairene, width: 70, depth: 60, height: 10, court: [30, 24], plan: iwans, colour: brick}, phases: [[1067, 1400, whole]],
+   built: "1065 to 1067, for the vizier Nizam al-Mulk", text: "The first of the great colleges that the Seljuk vizier founded across the empire. Al-Ghazali taught here. Where on the east bank it stood is known only roughly.", wiki: Nizamiyya_of_Baghdad}
+
+# Shrines of Kadhimiya and Adhamiya
+- {id: kadhimiya, name: al-Kadhimiya Shrine, at: [33.38003, 44.33811], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 49, depth: 54, height: 16, colour: white, domes: [{at: [-11, 2], diameter: 13, top: 36, style: gold}, {at: [11, 2], diameter: 13, top: 36, style: gold}],
+           minarets: [{at: [-21, 24], height: 60, style: golden}, {at: [21, 24], height: 60, style: golden}, {at: [-21, -24], height: 60, style: golden}, {at: [21, -24], height: 60, style: golden}]},
+   phases: [[834, 1258, early, {kind: cairene, width: 30, depth: 30, height: 9, colour: brick, domes: [{at: [0, 0], diameter: 12, top: 24, style: plain}]}],
+            [1258, 1520, early, {kind: cairene, width: 30, depth: 30, height: 9, colour: brick, domes: [{at: [0, 0], diameter: 12, top: 24, style: tiled}]}], [1520, now, whole]],
+   built: "the tombs of 799 and 834, the shrine of today from 1502 to 1524", text: "The tombs of Musa al-Kadhim and Muhammad al-Jawad, the seventh and ninth imams of the Shia, in the old Quraysh cemetery. The shrine burned in 1258. Its two domes and four minarets are covered with gold.", wiki: Al-Kazimiyya_Mosque}
+- {id: kadhimiya-court, name: Court of al-Kadhimiya, at: [33.38022, 44.33819], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 136, depth: 201, height: 11, court: [118, 183], colour: plaster, portal: 16}, phases: [[1520, now, whole]],
+   built: "16th century, enlarged since", text: "The court of arcades around the shrine, where pilgrims gather.", wiki: Al-Kazimiyya_Mosque}
+- {id: abu-hanifa, name: Abu Hanifa Mosque, at: [33.37202, 44.35856], turn: 20, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 108, depth: 59, height: 13, colour: brick, domes: [{at: [0, -8], diameter: 20, top: 38, style: tiled}], minarets: [{at: [-46, 24], height: 35, style: iraqi}, {at: [46, 24], height: 35, style: iraqi}]},
+   phases: [[986, 1066, early, {kind: cairene, width: 40, depth: 30, height: 7, colour: brick}],
+            [1066, 1508, early, {kind: cairene, width: 60, depth: 40, height: 9, colour: brick, domes: [{at: [0, -5], diameter: 14, top: 26, style: plain}]}],
+            [1534, 1638, early, {kind: cairene, width: 70, depth: 45, height: 10, colour: brick, domes: [{at: [0, -5], diameter: 14, top: 26, style: tiled}]}], [1638, now, whole]],
+   built: "a mosque in 986, the dome over the tomb in 1066, rebuilt in 1534 and 1638", text: "The tomb of Abu Hanifa, founder of the largest of the four Sunni schools of law, who died in 767. The town of Adhamiya grew around it.", wiki: Abu_Hanifa_Mosque}
+- {id: abu-hanifa-clock, name: Clock tower of Abu Hanifa, at: [33.37250, 44.35910], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: clock, side: 7, height: 30}, phases: [[1961, now, whole]],
+   built: "1961", text: "A tower of blue and white mosaic with a large clock, beside the mosque. It was damaged in 2003 and rebuilt.", wiki: Abu_Hanifa_Mosque}
+
+# The east bank of the Abbasids and after
+- {id: bab-al-muadham, name: Bab al-Mu'adham, earlier: [Bab al-Sultan, 1534], at: [33.35417, 44.39083], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: bab, width: 22, depth: 14, height: 14, round: true}, phases: [[1123, 1923, whole]],
+   built: "with the wall, 1095 to 1123", text: "The north gate of the walled east bank. It was pulled down in the 1920s or early 1930s; the sources give 1923, 1925 or 1932. A bridge, a square and a quarter keep its name.", wiki: "Bab_al-Mu'adham"}
+- {id: bab-al-wastani, name: Bab al-Wastani, at: [33.35190, 44.40392], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: bab, width: 30, depth: 30, height: 14.5, round: true}, phases: [[1221, now, whole]],
+   built: "under the caliph al-Nasir, between 1180 and 1225", text: "The Middle Gate, the only gate of the east wall that still stands: a round brick tower 14.5 metres high, with a bridge over the old ditch.", wiki: Bab_al-Wastani}
+- {id: bab-al-talism, name: Bab al-Talism, earlier: [Bab al-Halba, 1221], at: [33.34105, 44.41284], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: bab, width: 26, depth: 26, height: 16, round: true}, phases: [[1221, 1917, whole]],
+   built: "rebuilt in 1221 by the caliph al-Nasir", text: "The Gate of the Talisman. It was walled up after Sultan Murad IV rode in through it in 1638. The Ottoman army blew it up as it left the city on 11 March 1917.", wiki: Bab_al-Talsim}
+- {id: bab-al-sharqi, name: Bab al-Sharqi, earlier: [Bab Kalwadha, 1534], at: [33.33012, 44.41289], turn: 135, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 20, depth: 14, height: 12}, phases: [[1123, 1937, whole]],
+   built: "with the wall, 1095 to 1123", text: "The south gate of the east wall. After 1917 the British used it as a church, and in 1937 it was pulled down. The quarter around Tahrir Square keeps its name.", wiki: Bab_al-Sharqi}
+- {id: mustansiriya, name: Mustansiriya, osm: r1244584, turn: 42, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 106, depth: 51, height: 10, court: [62, 27], plan: iwans, colour: brick, portal: 14}, phases: [[1233, now, whole]],
+   built: "1227 to 1233, for the caliph al-Mustansir", text: "A college for all four Sunni schools of law, with a hospital, baths and a library, beside the Tigris. It is one of the few buildings of the caliphs that still stand.", wiki: Mustansiriyya_Madrasa}
+- {id: abbasid-palace, name: Abbasid Palace, at: [33.34305, 44.38360], turn: 215, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 52, depth: 39, height: 11, court: [24, 14], plan: iwans, colour: brick, portal: 12}, phases: [[1184, now, whole]],
+   built: "about 1180, under the caliph al-Nasir", text: "Brick halls with carved niches around a court with an iwan, by the river in the old citadel. It is called a palace, but it may have been a college, the Sharabiya.", wiki: Abbasid_Palace}
+- {id: khulafa, name: Mosque of the Caliphs, at: [33.33889, 44.39791], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 44, depth: 40, height: 9, colour: brick, domes: [{at: [0, -8], diameter: 14, top: 24, style: plain}], minarets: [{at: [0, 0], height: 34, style: iraqi}]},
+   phases: [[902, 1258, early, {kind: cairene, width: 110, depth: 110, height: 9, court: [70, 60], colour: brick}],
+            [1279, 1960, ruin, {kind: cairene, width: 40, depth: 40, height: 6, colour: brick, minarets: [{at: [0, 0], height: 34, style: iraqi}]}], [1964, now, whole]],
+   built: "902, the minaret 1279, the mosque of today 1960 to 1964", text: "The palace mosque of the caliphs burned in 1258. Its minaret of 1279, called the minaret of Suq al-Ghazl, still stands, and the architect Mohamed Makiya built a new mosque around it.", wiki: Al-Khulafa_Mosque}
+- {id: qamariya, name: Qamariya Mosque, at: [33.33972, 44.38306], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 26, height: 8, colour: brick, domes: [{at: [0, -3], diameter: 10, top: 19, style: tiled}], minarets: [{at: [11, 9], height: 26, style: iraqi}]}, phases: [[1242, now, whole]],
+   built: "1242, rebuilt since", text: "A mosque on the Karkh bank of the river, from the last years of the caliphs.", wiki: Qamariyya_Mosque}
+- {id: zumurrud, name: Tomb of Zumurrud Khatun, at: [33.33168, 44.37299], turn: 20, rank: 1, evidence: standing,
+   shape: {kind: muqarnas, diameter: 13, height: 24, drum: 7}, phases: [[1202, now, whole]],
+   built: "about 1202", text: "A tomb under a tall cone of niches in tiers, in the cemetery of Sheikh Ma'ruf. It is said to be the tomb of Zumurrud Khatun, mother of the caliph al-Nasir. Baghdadis call it the tomb of Sitt Zubayda.", wiki: Zumurrud_Khatun_Mosque_and_Mausoleum}
+- {id: suhrawardi, name: Tomb of Umar al-Suhrawardi, at: [33.35056, 44.40194], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: muqarnas, diameter: 9, height: 18, drum: 5}, phases: [[1335, now, whole]],
+   built: "the cone 1334 to 1335", text: "The tomb of a Sufi teacher who died in 1234, under a cone of niches, beside the cemetery of al-Wardiya near Bab al-Wastani.", wiki: Mausoleum_of_Umar_Suhrawardi}
+
+# Under the Mongols, the Jalayirids and the Ottomans
+- {id: mirjan-mosque, name: Mirjan Mosque, at: [33.33899, 44.39345], turn: 32, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 39, depth: 20, height: 10, colour: brick, domes: [{at: [0, -2], diameter: 8, top: 17, style: plain}], minarets: [{at: [15, 8], height: 30, style: iraqi}]}, phases: [[1357, now, whole]],
+   built: "1356, as a college", text: "Built by Amin al-Din Mirjan, governor of Baghdad for the Jalayirids. Part of it was cut away when al-Rashid Street was widened in 1946.", wiki: Mirjan_Mosque}
+- {id: aqoli, name: Al-Aqoli Mosque, at: [33.34250, 44.39117], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 23, height: 8, colour: brick, domes: [{at: [0, -3], diameter: 9, top: 17, style: tiled}], minarets: [{at: [10, 9], height: 24, style: iraqi}]}, phases: [[1372, now, whole]],
+   built: "about 1372", text: "A small mosque by the tomb of Ibn al-Aquli, a judge and teacher at the Mustansiriya who died in 1327. Its look here is an estimate.", wiki: Ibn_al-Aquli}
+- {id: khan-mirjan, name: Khan Mirjan, osm: w1060090902, turn: 36, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat}, phases: [[1358, now, whole]],
+   built: "1356 to 1358", text: "An inn for merchants, whose rents paid for the Mirjan college. Its hall of two storeys is roofed with great brick arches.", wiki: Khan_Mirjan}
+- {id: citadel, name: Citadel of Baghdad, at: [33.34620, 44.38500], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 10, towers: [[33.3480, 44.3822, 14, 16], [33.3478, 44.3868, 14, 16], [33.3450, 44.3880, 14, 16], [33.3442, 44.3832, 14, 16]]}, phases: [[1430, 1932, whole]],
+   built: "1430, rebuilt by the Ottomans", text: "The fortress in the northwest corner of the walled town, by the river. It held the arsenal and the barracks, and was pulled down in 1932. Its plan is drawn roughly.", wiki: Citadel_of_Baghdad}
+- {id: muradiya, name: Muradiya Mosque, at: [33.34539, 44.38478], turn: 19, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 37, depth: 39, height: 10, colour: brick, domes: [{at: [0, -4], diameter: 14, top: 24, style: tiled}], minarets: [{at: [14, 14], height: 30, style: iraqi}]}, phases: [[1570, now, whole]],
+   built: "1570, for the Ottoman governor Murad Pasha", text: "An Ottoman mosque by Maidan Square, with seven domes.", wiki: Al-Muradiyya_Mosque}
+- {id: sultan-ali, name: Sayyid Sultan Ali Mosque, at: [33.33240, 44.39830], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 28, height: 8, colour: brick, domes: [{at: [0, -3], diameter: 10, top: 19, style: tiled}], minarets: [{at: [12, 10], height: 26, style: iraqi}]}, phases: [[1590, now, whole]],
+   built: "rebuilt in 1590", text: "A mosque around the tomb of a Sufi on the river bank, with seven domes.", wiki: Sayyid_Sultan_Ali_Mosque}
+- {id: wazir, name: al-Wazir Mosque, at: [33.33927, 44.38857], turn: 36, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 23, depth: 18, height: 8, colour: brick, domes: [{at: [0, -2], diameter: 9, top: 18, style: tiled}], minarets: [{at: [8, 7], height: 26, style: iraqi}]},
+   phases: [[1599, 1686, early, {kind: cairene, width: 23, depth: 18, height: 8, colour: brick, minarets: [{at: [8, 7], height: 26, style: iraqi}]}], [1686, now, whole]],
+   built: "about 1599, the dome 1686", text: "Built by an Ottoman vizier beside the Shuhada bridge.", wiki: Al-Wazeer_Mosque}
+- {id: asafiya, name: Asafiya Mosque, at: [33.33897, 44.38925], turn: 41, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 28, depth: 44, height: 9, colour: brick, domes: [{at: [0, -12], diameter: 9, top: 18, style: tiled}, {at: [0, 6], diameter: 7, top: 15, style: tiled}], minarets: [{at: [10, 20], height: 28, style: iraqi}]},
+   phases: [[1608, now, whole]], built: "about 1608", text: "A mosque and school on the river, beside the Mustansiriya.", wiki: Mosque-Madrasa_of_al-Asifyah}
+- {id: uzbek, name: Uzbek Mosque, at: [33.34637, 44.38332], turn: 48, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 21, depth: 13, height: 8, colour: brick, domes: [{at: [0, 0], diameter: 9, top: 17, style: plain}], minarets: [{at: [8, 5], height: 22, style: iraqi}]}, phases: [[1682, now, whole]],
+   built: "1682", text: "A small mosque of the Ottoman time inside the grounds of the old citadel.", wiki: Uzbek_Mosque}
+- {id: khulani, name: Khulani Mosque, at: [33.33350, 44.40529], turn: 21, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 28, depth: 21, height: 9, colour: brick, domes: [{at: [0, -2], diameter: 10, top: 19, style: tiled}], minarets: [{at: [10, 8], height: 28, style: iraqi}]}, phases: [[1726, now, whole]],
+   built: "about 1726", text: "A mosque of the Ottoman time on the square that has its name.", wiki: Al-Khilani_Mosque}
+- {id: ahmadiya, name: Ahmadiya Mosque, at: [33.34359, 44.38582], turn: 40, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 31, depth: 23, height: 9, colour: brick, domes: [{at: [0, -2], diameter: 11, top: 22, style: tiled}], minarets: [{at: [12, 9], height: 30, style: iraqi}]}, phases: [[1796, now, whole]],
+   built: "1796", text: "A mosque and school on Maidan Square, built under the Mamluk pashas. Its dome is 11 metres across.", wiki: Mosque-Madrasa_of_al-Ahmadiyya}
+- {id: haydarkhana, name: Haydarkhana Mosque, at: [33.34254, 44.38942], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 29, depth: 26, height: 10, colour: brick, domes: [{at: [0, -3], diameter: 12, top: 24, style: tiled}], minarets: [{at: [11, 10], height: 30, style: iraqi}]}, phases: [[1827, now, whole]],
+   built: "rebuilt 1819 to 1827 by Dawud Pasha", text: "A mosque of the last Mamluk pasha, on al-Rashid Street, covered with glazed tiles.", wiki: Haydar-Khana_Mosque}
+- {id: sarai-mosque, name: Sarai Mosque, at: [33.34173, 44.38667], turn: 23, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 44, depth: 26, height: 9, colour: brick, domes: [{at: [0, -3], diameter: 10, top: 19, style: tiled}], minarets: [{at: [18, 9], height: 28, style: iraqi}]}, phases: [[1193, now, whole]],
+   built: "by tradition first built in 1193, rebuilt in Ottoman times", text: "The mosque of the governor's palace. The kings of Iraq prayed here, so it is also called the King Ghazi Mosque.", wiki: Al-Sarai_Mosque}
+- {id: gilani, name: Shrine of Abd al-Qadir al-Gilani, at: [33.33657, 44.40795], turn: 37, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 71, depth: 62, height: 12, colour: brick, domes: [{at: [0, -8], diameter: 20, top: 38, style: tiled}, {at: [-22, -8], diameter: 10, top: 22, style: tiled}], minarets: [{at: [28, 26], height: 36, style: iraqi}]},
+   phases: [[1166, 1535, early, {kind: cairene, width: 40, depth: 30, height: 8, colour: brick}], [1535, now, whole]],
+   built: "his college in the 1150s, the mosque and dome 1535", text: "The tomb of the founder of the Qadiri Sufi order, who died in 1166. Pilgrims come from as far as India and Africa. The quarter of Bab al-Sheikh is named after him.", wiki: Hadhrat_al-Qadiriyya}
+- {id: qishla, name: Qishla, osm: w82995057, turn: 52, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: flat}, phases: [[1861, now, whole]],
+   built: "begun in 1861", text: "Barracks and offices of the Ottoman governors by the river, later the seat of the government of the kingdom of Iraq.", wiki: Qushla}
+- {id: qishla-clock, name: Clock tower of the Qishla, at: [33.34030, 44.38660], turn: 52, rank: 2, evidence: standing,
+   shape: {kind: clock, side: 4, height: 30}, phases: [[1871, now, whole]],
+   built: "1861 to 1871", text: "A tower 30 metres high with a clock on each side, finished under Midhat Pasha.", wiki: Qushla_Clock_Tower}
+- {id: latin-cathedral, name: Latin Cathedral of Saint Joseph, at: [33.33881, 44.39653], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 38, height: 13, brick: true, towers: 24}, phases: [[1871, now, whole]],
+   built: "1866 to 1871", text: "The Catholic cathedral of the Latin rite, in the market quarter of Shorja.", wiki: Latin_Cathedral_of_St._Joseph}
+
+# The kingdom and the republic
+- {id: royal-cemetery, name: Royal Cemetery, at: [33.36570, 44.35795], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 30, height: 10, colour: stone, domes: [{at: [0, 0], diameter: 14, top: 26, style: tiled}]}, phases: [[1936, now, whole]],
+   built: "1934 to 1936, by the architect John Brian Cooper", text: "The tomb of the kings of Iraq in Adhamiya, under a blue dome.", wiki: Iraqi_Royal_Cemetery}
+- {id: station, name: Baghdad Central Station, osm: r16327620, turn: 50, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: flat, domes: [{at: [0, 0], diameter: 22, top: 40, surface: stone}]}, phases: [[1953, now, whole]],
+   built: "1948 to 1953", text: "The station of the lines to Basra and the north, under a great dome.", wiki: Baghdad_Central_Station}
+- {id: st-gregory, name: Saint Gregory Armenian Church, at: [33.33020, 44.41436], turn: 55, rank: 4, evidence: standing,
+   shape: {kind: church, width: 22, depth: 46, height: 14, towers: 26}, phases: [[1957, now, whole]],
+   built: "1954 to 1957, with money from Calouste Gulbenkian", text: "The church of Baghdad's Armenians, near Tahrir Square.", wiki: St._Gregory_Armenian_Church}
+- {id: chaldean-cathedral, name: Chaldean Cathedral of Saint Joseph, at: [33.30139, 44.42820], turn: 46, rank: 4, evidence: standing,
+   shape: {kind: church, width: 30, depth: 50, height: 16, towers: 30}, phases: [[1956, now, whole]],
+   built: "1952 to 1956", text: "The cathedral of the Chaldean Catholic Church in Karrada.", wiki: Chaldean_Cathedral_of_St._Joseph}
+- {id: buratha, name: Buratha Mosque, at: [33.35121, 44.36120], turn: 10, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 43, depth: 104, height: 9, court: [33, 58], colour: plaster, domes: [{at: [0, -34], diameter: 14, top: 26, style: tiled}], minarets: [{at: [-18, 50], height: 30, style: iraqi}, {at: [18, 50], height: 30, style: iraqi}]},
+   phases: [[1955, now, whole]], built: "1955, on a site of worship far older than Baghdad", text: "A Shia mosque on the site where, by tradition, Ali prayed on his way back from the battle of Nahrawan.", wiki: Buratha_Mosque}
+- {id: ramadan-mosque, name: 17th of Ramadan Mosque, at: [33.31465, 44.42194], turn: 2, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 39, depth: 32, height: 10, colour: white, domes: [{at: [0, -3], diameter: 14, top: 26, style: tiled}], minarets: [{at: [16, 14], height: 38, style: iraqi}]}, phases: [[1959, now, whole]],
+   built: "1959", text: "A mosque on Firdos Square.", wiki: 17th_of_Ramadan_Mosque}
+- {id: freedom-monument, name: Freedom Monument, at: [33.32825, 44.40922], turn: 233, rank: 1, evidence: standing,
+   shape: {kind: monument, width: 50, depth: 6, height: 10}, phases: [[1961, now, whole]],
+   built: "1958 to 1961, by the sculptor Jawad Saleem and the architect Rifat Chadirji", text: "Fourteen bronze figures on a slab 50 metres long tell the story of the revolution of 14 July 1958.", wiki: "Freedom_Monument_(Baghdad)"}
+- {id: republican-palace, name: Republican Palace, osm: w4082618, turn: 211, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat}, phases: [[1962, now, whole]],
+   built: "for King Faisal II, finished in the early 1960s", text: "Ordered as the home of the young king, who was killed in 1958 before he could live in it. It was the seat of the presidents until 2003, then of the American occupation, and the area around it became the Green Zone.", wiki: "Republican_Palace,_Baghdad"}
+- {id: iraq-museum, name: Iraq Museum, osm: r1242962, turn: 16, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: flat}, phases: [[1966, now, whole]],
+   built: "founded in 1926, in this building since 1966", text: "The great collection of Mesopotamia, from Sumer to the caliphs. It was looted in April 2003, and many of the stolen objects have come back.", wiki: Iraq_Museum}
+- {id: shaab-stadium, name: Al-Shaab Stadium, at: [33.32487, 44.43530], turn: 177, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 170, height: 16, field: [105, 68]}, phases: [[1966, now, whole]],
+   built: "1960 to 1966", text: "The national stadium, opened in 1966.", wiki: Al-Shaab_Stadium}
+- {id: kahramana, name: Kahramana, at: [33.31134, 44.42414], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1971, now, whole]],
+   built: "1971, by Mohammed Ghani Hikmat", text: "A fountain: the servant girl Kahramana pours oil into the jars where the forty thieves hide, from the tale of Ali Baba.", wiki: Kahramana}
+- {id: ibn-bunnieh, name: Ibn Bunnieh Mosque, at: [33.32355, 44.38372], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 30, height: 6, colour: white, domes: [{at: [0, 0], diameter: 25, top: 36, style: plain}], minarets: [{at: [22, 6], height: 55, style: iraqi}]}, phases: [[1973, now, whole]],
+   built: "1973", text: "A single concrete dome, 25 metres across and 36 high, with a minaret of 55 metres.", wiki: Ibn_Bunnieh_Mosque}
+- {id: umm-al-tabul, name: Umm al-Tabul Mosque, at: [33.28695, 44.34438], turn: 9, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 51, depth: 83, height: 10, court: [31, 34], colour: white, domes: [{at: [0, -24], diameter: 16, top: 30, style: tiled}], minarets: [{at: [-20, 36], height: 40, style: iraqi}, {at: [20, 36], height: 40, style: iraqi}]},
+   phases: [[1978, now, whole]], built: "1978", text: "A great mosque of the 1970s, 100 by 50 metres, with two minarets of 40 metres.", wiki: Umm_al-Tabul_Mosque}
+- {id: saadia-omari, name: Saadia al-Omari Mosque, at: [33.32570, 44.33962], turn: 20, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 39, depth: 27, height: 9, colour: white, domes: [{at: [0, 0], diameter: 16, top: 28, style: tiled}], minarets: [{at: [17, 11], height: 35, style: iraqi}]}, phases: [[1976, now, whole]],
+   built: "1976", text: "A mosque of the 1970s in Mansour, under a large dome. Its look here is an estimate.", wiki: List_of_mosques_in_Baghdad}
+- {id: meir-taweig, name: Meir Taweig Synagogue, osm: w828989724, turn: 20, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat}, phases: [[1946, now, whole]],
+   built: "1942 to 1946", text: "The synagogue of Bataween, named after a Jewish merchant of Baghdad. Most of Iraq's Jews left after 1950, and a few people still look after it.", wiki: Meir_Taweig_Synagogue}
+- {id: gymnasium, name: Le Corbusier's gymnasium, at: [33.32639, 44.43778], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 50, height: 16, style: concrete}, phases: [[1980, now, whole]],
+   built: "designed in 1956, built 1978 to 1980", text: "Le Corbusier was asked in 1956 to build a sports city for Baghdad. Only this hall was built, long after his death.", wiki: Baghdad_Gymnasium}
+
+# The monuments of the 1980s and after
+- {id: unknown-soldier, name: Monument to the Unknown Soldier, at: [33.30855, 44.38916], turn: 285, rank: 1, evidence: standing,
+   shape: {kind: shield, width: 150, depth: 150, height: 44}, phases: [[1982, now, whole]],
+   built: "1979 to 1982, after an idea by the sculptor Khaled al-Rahal", text: "A shield 42 metres across, falling from the hands of a dying soldier, over a stepped mound. The Iraqi dead of the war with Iran are remembered here.", wiki: "Monument_to_the_Unknown_Soldier,_Baghdad"}
+- {id: shaheed, name: Al-Shaheed Monument, at: [33.34336, 44.44606], turn: 39, rank: 1, evidence: standing,
+   shape: {kind: shaheed, diameter: 190, height: 43, width: 30, gap: 8}, phases: [[1983, now, whole]],
+   built: "1981 to 1983, by the sculptor Ismail Fatah al-Turk and the architect Saman Kamal", text: "A dome of turquoise tiles, split in two and set apart, over a museum and a lake. It is the monument to the Iraqi soldiers who died in the war with Iran.", wiki: Al-Shaheed_Monument}
+- {id: rasheed-hotel, name: Al-Rasheed Hotel, osm: w4493439, turn: 52, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 60, wall: concrete, roof: flat}, phases: [[1982, now, whole]],
+   built: "1982", text: "The hotel of the state's guests, with 18 floors, in what became the Green Zone.", wiki: Royal_Tulip_Al_Rasheed_Hotel}
+- {id: palestine-hotel, name: Palestine Hotel, osm: w919686821, turn: 61, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 47, wall: concrete, roof: flat}, phases: [[1982, now, whole]],
+   built: "1982", text: "A hotel of 16 floors on Firdos Square, where foreign reporters stayed in the war of 2003.", wiki: Palestine_Hotel}
+- {id: ishtar-hotel, name: Ishtar Hotel, at: [33.31380, 44.41890], turn: 63, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 50, depth: 26, height: 99, form: blade}, phases: [[1982, now, whole]],
+   built: "1982", text: "Built as the Ishtar Sheraton, 99 metres high, beside the Palestine Hotel.", wiki: Ishtar_Hotel}
+- {id: mansour-hotel, name: Al-Mansour Hotel, osm: w914521599, turn: 47, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 58, wall: concrete, roof: flat}, phases: [[1980, now, whole]],
+   built: "about 1980", text: "A hotel of 17 floors on the Karkh bank of the river.", wiki: Al-Mansour_Hotel}
+- {id: babylon-hotel, name: Babylon Hotel, at: [33.29110, 44.39040], turn: 61, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 80, depth: 22, height: 52, form: stepped}, phases: [[1982, now, whole]],
+   built: "about 1982, by the architect Edvard Ravnikar", text: "A hotel of 16 floors in Jadriya, by the river.", wiki: Babylon_Rotana_Baghdad_Hotel}
+- {id: victory-arch-east, name: Victory Arch, at: [33.30526, 44.38645], turn: 96, rank: 1, evidence: standing,
+   shape: {kind: swords, width: 80, depth: 16, height: 40}, phases: [[1989, now, whole]],
+   built: "1986 to 1989, after an idea by Khaled al-Rahal, finished by Mohammed Ghani Hikmat", text: "Two forearms, said to be modelled on Saddam Hussein's own, hold swords that cross 40 metres over the parade ground. Helmets of Iranian soldiers lie in nets at their feet.", wiki: Victory_Arch}
+- {id: victory-arch-west, name: Victory Arch, at: [33.30597, 44.37957], turn: 276, rank: 2, evidence: standing,
+   shape: {kind: swords, width: 80, depth: 16, height: 40}, phases: [[1989, now, whole]],
+   built: "1986 to 1989", text: "The second pair of swords, at the other end of the parade ground.", wiki: Victory_Arch}
+- {id: baghdad-tower, name: Baghdad Tower, earlier: [Saddam Tower, 2003], at: [33.30326, 44.35426], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pod, diameter: 14, height: 204, at: 0.72, floors: 4}, phases: [[1994, now, whole]],
+   built: "1991 to 1994", text: "A television tower 204 metres high with a turning restaurant, in place of one destroyed in the war of 1991.", wiki: Baghdad_Tower}
+- {id: salam-palace, name: Al-Salam Palace, osm: w4235535, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1999, now, whole]],
+   built: "in the 1990s", text: "One of Saddam Hussein's palaces, on the west bank of the river.", wiki: As-Salam_Palace}
+- {id: umm-al-qura, name: Umm al-Qura Mosque, at: [33.33784, 44.29626], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 60, depth: 60, height: 12, colour: white, domes: [{at: [0, 0], diameter: 7.5, top: 24, style: tiled}],
+           minarets: [{at: [-22, 22], height: 37, style: iraqi}, {at: [22, 22], height: 37, style: iraqi}, {at: [-22, -22], height: 37, style: iraqi}, {at: [22, -22], height: 37, style: iraqi},
+                      {at: [-48, 48], height: 43, style: iraqi}, {at: [48, 48], height: 43, style: iraqi}, {at: [-48, -48], height: 43, style: iraqi}, {at: [48, -48], height: 43, style: iraqi}]},
+   phases: [[2001, now, whole]], built: "1998 to 2001", text: "Built for Saddam Hussein and named after his war of 1991. Its inner minarets are said to look like rifle barrels, the outer ones like Scud missiles.", wiki: Umm_al-Qura_Mosque}
+- {id: rahman-mosque, name: Al-Rahman Mosque, at: [33.31222, 44.35167], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 210, depth: 210, height: 22, colour: plaster, domes: [{at: [0, 0], diameter: 45, top: 70, style: plain}, {at: [-62, -62], diameter: 16, top: 40, style: plain}, {at: [62, -62], diameter: 16, top: 40, style: plain}, {at: [-62, 62], diameter: 16, top: 40, style: plain}, {at: [62, 62], diameter: 16, top: 40, style: plain}, {at: [0, -70], diameter: 16, top: 40, style: plain}, {at: [0, 70], diameter: 16, top: 40, style: plain}, {at: [-70, 0], diameter: 16, top: 40, style: plain}, {at: [70, 0], diameter: 16, top: 40, style: plain}]},
+   phases: [[2002, now, whole]], built: "begun in 1998, never finished", text: "Saddam Hussein began it as one of the largest mosques in the world, on the old race course in Mansour. It covers 4.5 hectares, with a great dome among eight smaller ones. Work stopped in 2003, and its concrete domes stand unfinished. Its other sizes here are estimates.", wiki: "Al-Rahman_Mosque,_Baghdad"}
+- {id: firdos-statue, name: Statue of Saddam Hussein, at: [33.31463, 44.42067], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[2002, 2003, whole]],
+   built: "2002", text: "A bronze statue on Firdos Square. American soldiers and Iraqis pulled it down on 9 April 2003, in front of the cameras of the reporters in the hotels around the square.", wiki: Firdos_Square}
+- {id: sayidat-al-nejat, name: Sayidat al-Nejat Cathedral, at: [33.30719, 44.42612], turn: 65, rank: 4, evidence: standing,
+   shape: {kind: church, width: 30, depth: 60, height: 20, towers: 35}, phases: [[1968, now, whole]],
+   built: "1968", text: "The Syriac Catholic cathedral of Our Lady of Salvation in Karrada. Gunmen of the Islamic State of Iraq killed dozens of worshippers here during Mass on 31 October 2010.", wiki: Sayidat_al-Nejat_Cathedral}

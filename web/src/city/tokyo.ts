@@ -73,8 +73,8 @@ export function hondo(out: Solids, { width, depth, height, eaves, roofs = 1, wal
   irimoya(out, 0, 0, width * 0.84, depth * 0.84, eaves, height - eaves, cover, ends, over);
 }
 
-/** A pagoda: storeys growing narrower, each under a wide roof, and a mast of rings on top. */
-export function pagoda(out: Solids, { side, height, storeys, wall }: Of<'pagoda'>): void {
+/** A pagoda of Japan: storeys growing narrower, each under a wide roof, and a mast of rings on top. */
+export function gojunoto(out: Solids, { side, height, storeys, wall }: Of<'gojunoto'>): void {
   const walls = tone(MATERIAL.plain, wallOf(wall, 'red'));
   const mast = height * 0.3;
   const body = height - mast;

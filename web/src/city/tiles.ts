@@ -30,6 +30,8 @@ const ZINC = some('#9fa6aa', '#a8adaf', '#969da2', '#adb0b0', '#8e959a', '#7c838
 const SLATE = some('#74777c', '#7d7f82', '#6b6e74', '#85817d', '#8c6a5a', '#787370');
 const LEADS = some('#a29d94', '#938f88', '#aca79c', '#8a8783');
 const TERRACES = some('#c9bda6', '#bfb5a3', '#c6ab90', '#b9b4aa', '#cdc3b0');
+/** The grey tiles of Beijing, some darker with age. */
+const GREY_TILES = some('#6c6d6c', '#747574', '#646564', '#7c7b78', '#5e5f60', '#70716f');
 /** The grey fired tiles of Japan. */
 const KAWARA = some('#5f6266', '#6a6d70', '#55585c', '#646668', '#5a5c5e', '#707274');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
@@ -78,12 +80,19 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.2, 2.8, some('#d9d2c2', '#b0765a', '#a86a50', '#e2dccd', '#c08e70', '#cfc5b0', '#b98468'), { tiled: 90, roofs: some('#9a5f48', '#8f5a47', '#a66a50', '#7f5a4b', '#86736a', '#95604c') }),
   style(MATERIAL.flats, 3.3, 2.9, some('#a8745a', '#b3846a', '#9c6a53', '#bfa58a', '#c6b49a', '#8f6754', '#d5cdc0'), { tiled: 25, roofs: some('#8c6253', '#77695f', '#94695a'), flats: some('#a9a59d', '#98958f', '#b5b0a6') }),
   style(MATERIAL.windows, 2.9, 3.8, some('#dcd7ca', '#d2ccbd', '#e3dfd4', '#cbc4b4', '#d8cdb8', '#bfb7a6'), { tiled: 30, roofs: SLATE, flats: LEADS }),
-  // mudbrick, bayed (houses of old Cairo), khedival, dusty (blocks of flats in Cairo), redbrick
+  // mudbrick, bayed (houses of old Cairo and Baghdad), khedival, dusty (blocks of flats in Cairo), redbrick
   style(MATERIAL.windows, 4.2, 3.4, some('#a98a64', '#9d7e59', '#b5966e', '#94764f', '#bfa27c'), { flats: some('#b59a70', '#a98d64', '#c0a67e') }),
   style(MATERIAL.bays, 3.4, 3.7, some('#cdb288', '#c2a67c', '#d8c09a', '#b89a70', '#ccb698', '#d2b890'), { flats: some('#c0a67e', '#b59b74', '#cbb38c', '#ab9069') }),
   style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
   style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
   style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
+  // baghdadi (houses of yellow brick in Baghdad)
+  style(MATERIAL.windows, 3.8, 3.4, some('#cdae78', '#c4a26c', '#d6bb88', '#bc9a66', '#d2b483', '#c8ac80', '#dccaa6'), { flats: some('#c2ad8a', '#b6a07c', '#cbb694', '#ad9a7c') }),
+  // siheyuan (houses of grey brick around a court in Beijing, under grey tiles), rammed (walls of earth, before brick was common),
+  // palatial (halls of the palace and the temples, red under yellow tiles)
+  style(MATERIAL.windows, 4.8, 3.3, some('#9b9892', '#8f8c86', '#a6a39b', '#88857f', '#a09a90', '#948f86'), { tiled: 96, roofs: GREY_TILES, flats: some('#8c8b86', '#82817c', '#96948e') }),
+  style(MATERIAL.plain, 0, 0, some('#b49c78', '#a88f6c', '#bea783', '#9f8a6a', '#b8a07c'), { tiled: 90, roofs: GREY_TILES, flats: some('#a99678', '#9c8a6e', '#b2a084') }),
+  style(MATERIAL.colonnade, 4.2, 4, some('#963a2c', '#8c3528', '#9e4232', '#87382c'), { tiled: 100, roofs: some('#d6a43e', '#cc9a38', '#dcac48', '#c8963a') }),
   // machiya (the shops and houses of Edo's townspeople), yashiki (the houses of warriors behind their walls), mokuzo (wooden
   // houses of Tokyo from the 1870s to the 1960s), jiin (halls of the lesser temples), jutaku (today's houses of Tokyo)
   style(MATERIAL.timber, 1.8, 2.6, some('#6e5a48', '#5d4b3d', '#7a6450', '#4f4a46', '#d9d2c4', '#665446', '#83705c'), { tiled: 96, roofs: KAWARA, flats: KAWARA }),

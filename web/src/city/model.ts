@@ -11,11 +11,14 @@ export interface Minaret {
   galleries?: number;
 }
 
-/** A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil. */
+/**
+ * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
+ * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -143,15 +146,47 @@ export type Shape =
   | {
       kind: 'cairene'; width: number; depth: number; height: number; court?: [width: number, depth: number]; plan?: 'arcades' | 'iwans';
       stripes?: boolean; portal?: number; fountain?: boolean; colour?: 'stone' | 'brick' | 'plaster' | 'white';
-      domes?: { at: [x: number, y: number]; diameter: number; top: number; style?: 'plain' | 'carved' | 'ribbed' | 'green' | 'lead' }[];
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; style?: 'plain' | 'carved' | 'ribbed' | 'green' | 'lead' | 'tiled' | 'gold' }[];
       minarets?: Spire[];
     }
-  | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
+  | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[]; dome?: { diameter: number; top: number; style?: 'plain' | 'green' | 'tiled' } }
   | { kind: 'lotus'; diameter: number; height: number }
   | { kind: 'hindu'; width: number; depth: number; height: number; top: number }
+  /** A tomb under a cone of niches in tiers, on an octagon `drum` metres high. */
+  | { kind: 'muqarnas'; diameter: number; height: number; drum: number }
+  /** A dome split in two halves, `width` across and `gap` apart, on a round terrace `diameter` across. */
+  | { kind: 'shaheed'; diameter: number; height: number; width: number; gap: number }
+  /** Two arms with swords that cross over a road `width` wide, at `height`. */
+  | { kind: 'swords'; width: number; depth: number; height: number }
+  /** A round shield leaning on its edge over a stepped hill, on a terrace. */
+  | { kind: 'shield'; width: number; depth: number; height: number }
+  /** A tower with a round house of `floors` floors at the share `at` of its height. */
+  | { kind: 'pod'; diameter: number; height: number; at: number; floors?: number }
+  /** Beijing (beijing.ts). `height` is the top above the ground, terraces included. `terrace` is the height of the terraces, how many there are, and how far each stands out. */
+  | {
+      kind: 'dian'; width: number; depth: number; height: number; roof?: 'hip' | 'gable' | 'pyramid'; eaves?: 1 | 2; storeys?: number;
+      tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black'; terrace?: [height: number, tiers: number, margin?: number]; walls?: 'red' | 'grey' | 'earth';
+    }
+  /** A gate on a wall: its platform `base` high, a hall, an archers' tower or a corner tower on it, and the archers' tower in front with the yard between. */
+  | {
+      kind: 'gatehouse'; width: number; depth: number; height: number; base: number; style?: 'hall' | 'arrows' | 'corner' | 'open';
+      tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black'; walls?: 'red' | 'grey' | 'earth'; upper?: 'red' | 'grey'; arches?: number; eaves?: 1 | 2;
+      hall?: [width: number, depth: number]; arrows?: [ahead: number, width: number, depth: number, height: number]; barbican?: number; wings?: [ahead: number, width: number]; precinct?: [number, number];
+    }
+  | { kind: 'pagoda'; diameter: number; height: number; eaves: number; sides?: number; style?: 'dense' | 'storeys'; surface?: 'grey' | 'white' | 'brick'; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black' }
+  | { kind: 'dagoba'; base: number; diameter: number; height: number }
+  | {
+      kind: 'roundhall'; diameter: number; height: number; roofs: number; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | ('yellow' | 'green' | 'grey' | 'blue')[];
+      terrace?: [diameter: number, height: number, tiers: number]; ring?: [diameter: number, height: number];
+    }
+  | { kind: 'stele'; width: number; depth: number; height: number; terrace?: [width: number, height: number] }
+  | { kind: 'loop'; width: number; depth: number; height: number }
+  | { kind: 'egg'; width: number; depth: number; height: number }
+  | { kind: 'tvtower'; diameter: number; height: number; pod: [low: number, high: number, diameter: number] }
+  | { kind: 'nest'; length: number; width: number; height: number; field: [number, number] }
   // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
   | { kind: 'hondo'; width: number; depth: number; height: number; eaves: number; roofs?: 1 | 2; wall?: 'red' | 'wood' | 'white' | 'black'; roof?: 'tiles' | 'copper' | 'bark'; gable?: boolean }
-  | { kind: 'pagoda'; side: number; height: number; storeys: number; wall?: 'red' | 'wood' }
+  | { kind: 'gojunoto'; side: number; height: number; storeys: number; wall?: 'red' | 'wood' }
   | { kind: 'tenshu'; width: number; depth: number; base: number; height: number; storeys: number; wall?: 'white' | 'black'; roof?: 'tiles' | 'copper' }
   | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
   | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
@@ -207,7 +242,7 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
