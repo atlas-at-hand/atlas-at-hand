@@ -162,10 +162,10 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
 
 def _green_yards(path: Path, houses: list, geography: dict, features: list) -> None:
-    """Takes the old cover off the middles of the blocks of the old plan and of the medieval towns, where no house of before LATER ever stood, so that
-    they show as gardens and fields rather than as trodden ground between the houses on the fronts."""
+    """Takes the old cover off the blocks of the old plan and of the medieval towns where no house of before LATER ever
+    stood near, so that they show as gardens and fields rather than as trodden ground between the houses."""
     yards = ground.mask(fabric.yards(geography, features))
-    built = ground.mask([b.shape.buffer(4) for b in houses if b.start < LATER], touched=True)
+    built = ground.mask([b.shape.buffer(6) for b in houses if b.start < LATER], touched=True)
     pixels = np.array(Image.open(path))
     pixels[yards & ~built, :2] = 0
     Image.fromarray(pixels).save(path, lossless=True, quality=100, method=4, exact=True)

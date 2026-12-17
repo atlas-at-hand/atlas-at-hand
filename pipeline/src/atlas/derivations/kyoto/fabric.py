@@ -54,10 +54,10 @@ WIDENED = 1912
 EDGE = 40 / np.log(3)
 # The chance that a burned house stands again in each year after the fire, until it does.
 REBUILT = 0.55
-# How far into a block of the old plan its yards begin, in metres.
-YARD = 24.0
+# How far from a street of the old plan its blocks' gardens and fields can begin, in metres.
+YARD = 3.0
 # The towns' drawn edges move in and out by about so many metres, over about so many.
-WAVY, WAVE = 110.0, 700.0
+WAVY, WAVE = 140.0, 700.0
 # How far into a town its last lots to fill reach, and the size of the patches in which the wards of the old plan filled
 # and emptied and of the gardens and fields among the later towns, in metres.
 EDGE_DEPTH, PATCH, FIELDS = 250.0, 420.0, 650.0
@@ -143,14 +143,14 @@ def precincts(geography: dict) -> list[tuple[shapely.Polygon, int, int]]:
 
 
 def yards(geography: dict, features: list[Feature]) -> list[BaseGeometry]:
-    """The middles of the blocks of the old plan, and of the medieval towns beyond it, behind the houses on their fronts:
-    gardens and fields, not trodden ground. The palace's and the temples' blocks are left out."""
+    """The blocks of the old plan, and the ground of the medieval towns beyond it, but for their streets: where no house
+    stands, gardens and fields, not trodden ground. The palace's and the temples' blocks are left out."""
     plan = _plan()
     beyond = []
     for entry in geography["medieval"]:
         area = place.area(entry["area"]).difference(plan)
         if lines := _beyond(features, area):
-            beyond.append(area.difference(shapely.union_all(lines).buffer(STREET_HALF + MEDIEVAL_DEEP + 8)))
+            beyond.append(area.difference(shapely.union_all(lines).buffer(STREET_HALF + YARD)))
     kept = set()
     for entry in geography["heian"]:
         if entry.get("style") in ("palace", "precinct"):
@@ -214,7 +214,7 @@ def medieval(geography: dict, closed: BaseGeometry, features: list[Feature], see
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
-    return laid_out(found, closed, geography["gardens"], build, turns=TURNS[:2], rng=rng, lot=120, block=900, lasts=LASTS, ranks=patchy(1339))
+    return laid_out(found, closed, geography["gardens"], build, turns=TURNS[:2], rng=rng, lot=120, block=900, lasts=LASTS, ranks=patchy(1339, weight=0.92))
 
 
 def _plan() -> shapely.Polygon:
