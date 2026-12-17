@@ -7,7 +7,8 @@ from atlas.fetch import Download
 SOURCE_ID = "ghs-built-h-r2023a"
 # The tiles of ghsl_built.py: the one with Cairo, and those of the capitals still to come.
 TILES = ("R6_C21", "R5_C28", "R5_C22", "R5_C23", "R3_C21", "R6_C26", "R7_C9", "R5_C31",
-         "R4_C20", "R6_C23", "R11_C11", "R3_C20", "R3_C19", "R5_C30", "R5_C18")
+         "R4_C20", "R6_C23", "R11_C11", "R3_C20", "R3_C19", "R5_C30", "R5_C18",
+         "R7_C29", "R5_C24", "R8_C28")
 _SET = "GHS_BUILT_H_ANBH_E2018_GLOBE_R2023A_54009_100"
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_GLOBE_R2023A"
 
