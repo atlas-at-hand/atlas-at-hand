@@ -52,6 +52,8 @@ BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
 BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
 # The Zócalo, beside the Templo Mayor, so that Tlatelolco, Chapultepec and Tepeyac lie on its ground. The valley is 2,240 m high.
 MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, base=2230.0)
+# Near India Gate, so that the Qutb and Tughlaqabad in the south and Shahjahanabad and the Ridge in the north lie on its ground.
+DELHI = City("delhi", 28.6100, 77.2200)
 # North-west of the Ming walls, so that Han Chang'an and the Wei to the north-west, the Tang city with the Daming palace and
 # Qujiang to the south-east, and Banpo by the Chan to the east all lie on its ground. The plain lies about 400 m up.
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
