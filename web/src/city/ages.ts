@@ -37,10 +37,14 @@ export interface Ground {
   wetland?: readonly [below: number, until: number, from: number, to: number];
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
   waysBelow?: number;
+  /** Around which middle the yards before our time are fewest, and between which distances from it they come (YARDS_AROUND). */
+  yardsAround?: readonly [x: number, y: number, from: number, to: number];
 }
 
 /** Around Rome's Tiber. */
 export const WETLAND = [13, 19, 2500, 4000] as const;
+/** The yards before our time are fewest in the city's middle and come between 900 m and 2.4 km from it. */
+export const YARDS_AROUND = [0, 0, 900, 2400] as const;
 
 const TILED = [[0.62, 0.46, 0.36], [0.64, 0.53, 0.43]] as const;
 
@@ -401,6 +405,8 @@ export const GROUNDS: Record<CityId, Ground> = {
     green: 0.6,
     dry: 1,
     waysBelow: 7_000,
+    // Bare around the Naqsh-e Jahan, with gardens in the courts from the bazaar on.
+    yardsAround: [160, 280, 450, 1200],
     roofs: [[0.70, 0.60, 0.47], [0.64, 0.59, 0.52]],
   },
 };
