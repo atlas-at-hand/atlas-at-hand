@@ -113,7 +113,8 @@ def expanded(geography: dict, features: list[Feature], water: BaseGeometry) -> d
         for part in shapely.get_parts(water.intersection(near)):
             if part.area > 400:
                 islands.append({**entry, "area": _globe(part.exterior)})
-    return {**geography, "dug": dug, "islands": islands}
+    fills = [_natural(entry) for entry in geography["fills"]]
+    return {**geography, "fills": fills, "dug": dug, "islands": islands}
 
 
 def _named(lines: dict[str, list[BaseGeometry]], entry: dict) -> list[BaseGeometry]:
@@ -127,6 +128,33 @@ def _named(lines: dict[str, list[BaseGeometry]], entry: dict) -> list[BaseGeomet
     if "within" in entry:
         whole = whole.intersection(place.area(entry["within"]))
     return [p for p in shapely.get_parts(shapely.line_merge(whole)) if p.geom_type == "LineString" and p.length > 10]
+
+
+# Waves along a natural shore: their lengths in metres and their share of its `wiggle`.
+WAVES = ((900.0, 1.0), (420.0, 0.6), (190.0, 0.35))
+
+
+def _natural(entry: dict) -> dict:
+    """A lake or a shore drawn as a few points, with a natural edge: moved in and out by up to `wiggle` metres in smooth
+    waves, and its corners rounded by `round` metres. Without these it stays as drawn."""
+    wiggle, radius = entry.get("wiggle", 0.0), entry.get("round", 0.0)
+    if not wiggle and not radius:
+        return entry
+    shape = place.area(entry["area"])
+    if wiggle:
+        ring = np.array(shape.exterior.segmentize(30.0).coords)[:-1]
+        along = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(ring, axis=0).T))])
+        ahead, behind = np.roll(ring, -1, axis=0), np.roll(ring, 1, axis=0)
+        tangent = ahead - behind
+        normal = np.column_stack([tangent[:, 1], -tangent[:, 0]]) / np.maximum(np.hypot(*tangent.T), 1e-6)[:, None]
+        rng = np.random.default_rng(sum(map(ord, entry["name"])))
+        weights = sum(w for _, w in WAVES)
+        offset = sum(w * np.sin(2 * np.pi * along / length + rng.uniform(0, 2 * np.pi)) for length, w in WAVES) / weights * wiggle
+        shape = shapely.make_valid(shapely.Polygon(ring + normal * offset[:, None]))
+    if radius:
+        shape = shape.buffer(radius).buffer(-2 * radius).buffer(radius)
+    largest = max(place.polygons(shape), key=lambda p: p.area)
+    return {**entry, "area": _globe(largest.exterior)}
 
 
 def _globe(line: BaseGeometry) -> list[list[float]]:
