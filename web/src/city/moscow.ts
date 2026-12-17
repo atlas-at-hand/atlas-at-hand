@@ -16,6 +16,7 @@ const WALLS: Record<Face, Surface> = {
   red: { ...S.brick, colour: [164, 70, 52] },
   plaster: { ...S.plaster, colour: [226, 196, 128] },
   green: { ...S.plaster, colour: [150, 178, 150] },
+  blue: { ...S.plaster, colour: [150, 180, 210] },
 };
 /** Domes of gold leaf, of iron painted green or blue (blue ones often with golden stars), of tin, and of dark shingles. */
 const GILT: Record<Gilt, Surface> = {

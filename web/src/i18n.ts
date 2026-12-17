@@ -195,6 +195,7 @@ const en = {
   'cityEnterText.xian': 'See Chang\'an of the Han and the Tang and the walled city of Xi\'an, up close.',
   'cityEnterText.damascus': 'See Damascus and the orchards of the Ghouta up close, from the Aramaean town to today.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
+  'cityEnterText.st_petersburg': 'See St Petersburg rise on the islands of the Neva, from the Swedish fort to today, up close.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
