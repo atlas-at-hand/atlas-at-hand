@@ -112,6 +112,10 @@ NARA = City("nara", 34.6800, 135.8120, first=400)
 # Sukhumvit and Khlong Toei lie on its ground. The customs town of Bang Kok on the loop is older than its first record.
 BANGKOK = City("bangkok", 13.7500, 100.5000, first=1350)
 
+# Werderscher Markt between the palace and Gendarmenmarkt, so that Spandau's citadel in the west, Köpenick in the south-east,
+# Tempelhof and the Grunewald all lie on its ground.
+BERLIN = City("berlin", 52.5160, 13.3950)
+
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.

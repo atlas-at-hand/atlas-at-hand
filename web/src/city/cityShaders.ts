@@ -124,8 +124,10 @@ void main() {
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
   // Lakes on higher ground stay where they are.
   if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(tideBelow - 2.5, tideBelow, at.z)));
-  // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
-  from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
+  // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line. Near the edge
+  // of the square, where the ground fades out, it does so from close by too.
+  bool clear = country < 1.0 || max(abs(spot.x), abs(spot.y)) / halves.x > 0.78;
+  from = placed(at - vec3(0.0, 0.0, clear ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
 }`;
 

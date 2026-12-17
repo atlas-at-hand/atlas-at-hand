@@ -391,3 +391,19 @@ from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
 Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/bangkok/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Berlin (`berlin/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these) and
+from the open data of the State of Berlin, Geoportal Berlin, under the Data
+licence Germany, zero, version 2.0 (dl-de/zero-2-0): Gebäudehöhen (the heights
+and roofs of the 3D building model), Gebäudealter der Wohnbebauung (the age of
+the houses of each block), Berliner Mauer (the Wall of 1989 and its strip),
+Städtebauliche Entwicklung Berlins seit 1650 in Karten (the maps of the
+historic middle from 1650 to 1945, read by their colours), and ATKIS DGM1 (the
+bare ground). They are changed: cut to the city's square, joined to
+OpenStreetMap's outlines, and turned into the houses, walls and water of
+earlier times. The heights of the ground at the corners of the square, which lie
+in Brandenburg, come from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms, and the years of houses outside the city from GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0). The texts,
+landmarks and outlines in `content/berlin/` are the atlas's own.

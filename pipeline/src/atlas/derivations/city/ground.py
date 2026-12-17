@@ -74,8 +74,9 @@ class Raster:
     step: float
 
 
-def heights(rasters: Iterable[Raster]) -> Ground:
-    """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts."""
+def heights(rasters: Iterable[Raster], gaps: bool = False) -> Ground:
+    """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts. With `gaps`,
+    cells that no tile covers stay NaN, for a city that fills them from another source."""
     sizes = ((HALF, CELLS), (INNER, INNER_CELLS))
     grids = [np.full((cells, cells), np.nan) for _, cells in sizes]
     for raster in rasters:
@@ -97,7 +98,7 @@ def heights(rasters: Iterable[Raster]) -> Ground:
             row = to_cell.d * east + to_cell.e * north + to_cell.f
             values = ndimage.map_coordinates(data, [row - 0.5, column - 0.5], order=1, cval=np.nan)
             grids[i] = np.where(np.isnan(grids[i]), values, grids[i])
-    if any(np.isnan(grid).any() for grid in grids):
+    if not gaps and any(np.isnan(grid).any() for grid in grids):
         raise ValueError("the source's tiles do not cover the city")
     return Ground(*grids)
 

@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi' | 'nara' | 'bangkok';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg' | 'lisbon' | 'fez' | 'amsterdam' | 'stockholm' | 'hanoi' | 'nara' | 'bangkok' | 'berlin';
 
 export interface City {
   id: CityId;
@@ -146,6 +146,11 @@ export const CITIES: readonly City[] = [
     // From over the river south of Wat Arun, with the Grand Palace and Wat Pho on the right and the old city behind.
     id: 'bangkok', lat: 13.75, lon: 100.5, reach: 13_000,
     home: { lat: 13.733, lon: 100.4905, height: 3_800, tilt: 59, heading: 10 },
+  },
+  {
+    // From the west over the Brandenburg Gate, with Unter den Linden leading to the palace and the television tower behind.
+    id: 'berlin', lat: 52.516, lon: 13.395, reach: 13_000,
+    home: { lat: 52.5155, lon: 13.3880, height: 3_800, tilt: 60, heading: 80 },
   },
 ];
 
