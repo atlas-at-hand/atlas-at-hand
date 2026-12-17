@@ -192,6 +192,7 @@ const en = {
   'cityEnterText.mexico_city': 'See Tenochtitlan rise in its lake and become Mexico City, up close.',
   'cityEnterText.delhi': 'See the many cities of Delhi rise one after another, up close.',
   'cityEnterText.moscow': 'See Moscow grow from a wooden fort to a city of millions, up close.',
+  'cityEnterText.xian': 'See Chang\'an of the Han and the Tang and the walled city of Xi\'an, up close.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   cityUpClose: 'the whole city, up close',
