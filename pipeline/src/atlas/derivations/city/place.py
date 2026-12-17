@@ -62,6 +62,9 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 # North-west of the Ming walls, so that Han Chang'an and the Wei to the north-west, the Tang city with the Daming palace and
 # Qujiang to the south-east, and Banpo by the Chan to the east all lie on its ground. The plain lies about 400 m up.
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
+# East of Jongmyo, so that Hanyang, Yeouido to the west, and the Baekje walls of Pungnap and Mongchon and the Neolithic
+# village of Amsa to the east lie on its ground, Amsa 11 km out, before the ground fades into the map.
+SEOUL = City("seoul", 37.5690, 127.0060, first=-3999)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
