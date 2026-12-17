@@ -51,9 +51,16 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[t
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
     ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]
-    shapes = place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms
+    shapes = np.array(place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms)
+    # Most outlines far out are too small to keep. Leaving them out before they are cleaned saves a minute.
+    middles = shapely.centroid(shapes)
+    away = np.hypot(shapely.get_x(middles), shapely.get_y(middles))
+    least = np.full(len(shapes), float(SMALLEST))
+    for far, shed in FAR:
+        least[away > far] = shed
+    kept = shapely.area(shapes) >= least
     out = []
-    for house, osm, shape in zip(houses, ids, shapes, strict=True):
+    for house, osm, shape in zip([h for h, k in zip(houses, kept) if k], [i for i, k in zip(ids, kept) if k], shapes[kept], strict=True):
         own = tags.get(osm, {})
         if osm in taken or own.get("building") in today.LEAVE | LEAVE or own.get("historic") == "city_gate" or own.get("barrier") == "city_wall":
             continue

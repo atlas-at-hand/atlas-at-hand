@@ -53,7 +53,8 @@ METHOD = (
 )
 UNCERTAINTY = (
     "No single house before about 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
-    "estimates. The outlines of the city in 1936 and 1958 are drawn roughly from published maps. Sources date the shortcut across the river's loop to 1538 or 1542; how fast the river moved into it, and the widths "
+    "estimates. The outlines of the city in 1936 and 1958 are drawn roughly from published maps, and the city between 1906 and "
+    "1975 is drawn with today's houses that stand where it grew, not with the wooden houses and shophouses of the time. Sources date the shortcut across the river's loop to 1538 or 1542; how fast the river moved into it, and the widths "
     "of the loop and the canals in each age, are guesses. The canals east of the river whose years are not written down appear in 1800, "
     "1825, 1850 or 1875, by chance, which is an assumption. The canals filled for roads are drawn along today's roads, and when "
     "the one along Rama IV Road was filled is a guess. The walls of the towns of Thonburi "
