@@ -151,7 +151,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026 and openstreetmap-india-north-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026 and openstreetmap-kanto-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
@@ -210,6 +210,33 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
 - The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
 
+### openstreetmap-central-russia-2026
+
+- The Central Federal District from Geofabrik, as it was on 1 January 2026, 0.85 GB. Moscow is well mapped. Of the 121,936 buildings around it, 78,243 have `building:levels`, 22,155 a `start_date` and only 1,994 a `height`.
+- The Kremlin wall is a multipolygon of 16 pieces between the towers (r17256358), and other pieces of wall are `building=wall`. Some monasteries' whole grounds are `building=monastery`. Leave both out of the houses (`derivations/moscow/modern.py`).
+- The Vodootvodny Canal is only `waterway` lines inside the river's area, with no area of its own.
+
+### openstreetmap-shaanxi-2026
+
+- The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
+
+### openstreetmap-austria-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 790 MB. Read once, Vienna's 26 km square holds about a million features, which `city.osm` keeps as a pickle. The City of Vienna's border is relation r109166 (`admin_level=4`, name `Wien`); its data cover nothing outside it.
+- The pieces of the fortress that still stand, such as the Mölker Bastei, are `barrier=city_wall` lines, some of them unnamed.
+
+### wien-ogd-2026
+
+- The City of Vienna's open data come from its WFS at data.wien.gv.at, layer by layer as GeoJSON in WGS84. Most are CC BY 4.0 with the credit "Datenquelle: Stadt Wien – data.wien.gv.at", but some are CC BY-NC: check each layer's entry in the catalogue.
+- The large layers need paging (WFS 2.0.0 with `count`, `startIndex` and a `sortBy` on `OBJECTID`), and only the needed fields (`propertyName`), or the server stops answering.
+- In the building periods (`BAUPERIODEDETAILOGD`) the fine period `OBJ_STR` is empty for most buildings. `OBJ_STR2` has the coarse one (30 before 1848, 31 to 1918, 32 to 1945, 33 since), and `BAUTYP` the type of building (1 to 41).
+- The building model (`FMZKBKMOGD`) gives `O_KOTE` and `T_KOTE` above Vienna's zero (Wiener Null), not above the sea, so a height is their difference.
+- The cadastre of 1829 (`FRANZKATOGD`) has every parcel with its use in `TYP`: houses of stone and of wood, churches, gardens, vineyards, water, and the Linienwall.
+
+### dgm-austria-10m
+
+- One GeoTIFF for all of Austria inside a zip. GDAL reads a window of it without unpacking, but the path needs braces: `/vsizip/{path}/dhm_at_lamb_10m_2018.tif`. Heights are metres above the Adriatic, as measured at Trieste; Wiener Null lies about 157 metres above it.
+
 ### openstreetmap-kansai-2026
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
@@ -235,13 +262,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
 
+### plateau-tokyo-23-wards-2023
+
+- PLATEAU's own CityGML is many gigabytes per ward. Pacific Spatial Solutions' Flateau has the footprints and attributes of the fiscal 2023 models as one Parquet file per ward, which is all the atlas needs. Its files sent in parts have no md5 in their ETag, so their lock holds the first download's SHA-256 only.
+- The Parquet's CRS says latitude comes first, but the outlines are longitude first.
+- No building of the wards has a year of construction, a roof type or a structure in `building_detail`. `class` tells concrete and steel (`堅ろう建物`) from wood (`普通建物`), and `無壁舎` are roofs without walls. `measured_height` is to the highest point, a ridge included, and about one building in fifteen has none.
+- The licence is CC BY 4.0, and PLATEAU's own terms (the Public Data License 1.0) ask that edited data say so and not look like the ministry's own. PLATEAU's FAQ says nobody needs to apply to use the models. The Geospatial Information Authority's elevation tiles were left out: they are basic survey results, and whether publishing a model made from them needs the Survey Act's approval was not clear.
+
 ### overture-cairo-2026 and other cities from Overture Maps
 
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.
 - Overture deletes a release after about two months. Pin the newest one for a new city, and leave the other cities on theirs. Once a release is gone, the stored file cannot be fetched again, so keep `data/raw/`.
 - Outlines found by programs join houses that share a wall, so cut the large ones into lots. They carry no use, and almost never a height or a number of floors.
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
-- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it. Credit the authors by name.
+- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it, in Xi'an's 146,239 of 279,502. Credit the authors by name.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
 

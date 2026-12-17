@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'kyoto';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto';
 
 export interface City {
   id: CityId;
@@ -61,6 +61,26 @@ export const CITIES: readonly City[] = [
     // From over Purana Qila, up the river to Shahjahanabad, with New Delhi on the left.
     id: 'delhi', lat: 28.61, lon: 77.22, reach: 13_500,
     home: { lat: 28.6, lon: 77.252, height: 5_200, tilt: 60, heading: -28 },
+  },
+  {
+    // From over the river south of the Kremlin, with Red Square and St Basil's to the right.
+    id: 'moscow', lat: 55.7505, lon: 37.6175, reach: 13_000,
+    home: { lat: 55.7455, lon: 37.6150, height: 3_200, tilt: 60, heading: 20 },
+  },
+  {
+    // From the south along the line of Zhuque Street, with the Ming walls and the Bell Tower in front.
+    id: 'xian', lat: 34.275, lon: 108.93, reach: 13_000,
+    home: { lat: 34.226, lon: 108.9423, height: 4_200, tilt: 58, heading: 0 },
+  },
+  {
+    // From the south-west over the Ring, with St Stephen's in front and the Danube behind.
+    id: 'vienna', lat: 48.2085, lon: 16.3735, reach: 13_000,
+    home: { lat: 48.2085, lon: 16.3735, height: 3_800, tilt: 59, heading: 40 },
+  },
+  {
+    // From over the bay, with the old town of Nihonbashi in front and the castle's moats behind.
+    id: 'tokyo', lat: 35.685, lon: 139.76, reach: 13_000,
+    home: { lat: 35.6745, lon: 139.773, height: 4_200, tilt: 59, heading: -35 },
   },
   {
     // From the south over the station, up the old city towards the palace, with the eastern hills on the right.

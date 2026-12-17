@@ -10,10 +10,13 @@ import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylon
 import { cathedral, lattice } from './gothic';
 import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto';
 import * as london from './london';
+import * as moscow from './moscow';
+import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
+import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -156,6 +159,24 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'pavilion': return pavilion(out, shape, look);
     case 'darwaza': return darwaza(out, shape, look);
     case 'petals': return petals(out, shape);
+    case 'onion': return moscow.onionChurch(out, shape);
+    case 'tented': return moscow.tented(out, shape);
+    case 'kremlin': return moscow.kremlinTower(out, shape);
+    case 'belfry': return moscow.belfry(out, shape);
+    case 'vysotka': return moscow.vysotka(out, shape);
+    case 'hyperboloid': return moscow.hyperboloid(out, shape);
+    case 'stepped': return moscow.stepped(out, shape);
+    case 'telecom': return moscow.telecom(out, shape);
+    case 'tai': return tai(out, shape, look);
+    case 'ta': return ta(out, shape, look);
+    case 'hondo': return hondo(out, shape, look);
+    case 'gojunoto': return gojunoto(out, shape);
+    case 'tenshu': return tenshu(out, shape, look);
+    case 'goten': return goten(out, shape, look);
+    case 'torii': return torii(out, shape);
+    case 'spindle': return spindle(out, shape);
+    case 'kaizuka': return kaizuka(out, shape);
+    case 'tanbo': return tanbo(out, shape, landmark.at[2]);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -811,6 +832,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
+  if (line.surface === 'bank') return bank(out, line);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
   const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'plaster' ? MATERIAL.plain : line.surface === 'mound' ? MATERIAL.grass : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;

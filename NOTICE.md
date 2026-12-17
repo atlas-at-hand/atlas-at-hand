@@ -145,6 +145,18 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/beijing/` are the atlas's own.
 
+The houses, streets, moats and trees of Xi'an (`xian/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap with the building outlines of Shi,
+Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z. and Liu, X. (2023), "A first
+high-quality vector data of buildings in East Asian countries",
+doi:10.5281/zenodo.8174931 (CC BY 4.0). Overture offers them under the Open
+Database License, and so are these. The heights and years of many of today's
+houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/xian/` are the atlas's own.
+
 The houses, streets, lake shores and trees of Mexico City (`mexico_city/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
@@ -168,6 +180,42 @@ and years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
 heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/delhi/` are the atlas's own.
+
+The houses, streets, rivers and trees of Moscow (`moscow/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/moscow/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Vienna (`vienna/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these) and
+from the open data of the City of Vienna, CC BY 4.0, "Datenquelle: Stadt Wien –
+data.wien.gv.at": the building periods and types, the building model with its
+heights, the years of buildings, the Franciscan cadastre of 1829, the old
+courses of the waters, the fortifications, the medieval walls and settlements,
+the Roman settlement areas and roads, and the historic gardens. They are changed:
+cut to the city's square, joined to OpenStreetMap's outlines, and turned into the
+houses of earlier times. The heights of the ground come from the Digitales
+Geländemodell Österreich, 10 m (geoland.at, CC BY 4.0), changed, and the years
+of many houses outside the city's border from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
+outlines in `content/vienna/` are the atlas's own.
+
+The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
+from OpenStreetMap, under the Open Database License, and so are these. The outlines
+and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models
+of the Ministry of Land, Infrastructure, Transport and Tourism (出典：国土交通省
+PLATEAU, https://www.mlit.go.jp/plateau/), whose copyright lies with the Tokyo
+Metropolitan Government and its wards, as converted by Pacific Spatial Solutions,
+inc. (Flateau, https://source.coop/pacificspatial/flateau, CC BY 4.0). The atlas
+edited them: it joins low houses into blocks, gives every building a year by
+rule, and leaves out sheds. They are not the ministry's own. The heights of other
+houses and some years come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/tokyo/` are the atlas's own.
 
 The houses, streets, ponds and trees of Kyoto (`kyoto/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and from the

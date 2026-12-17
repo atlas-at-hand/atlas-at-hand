@@ -24,11 +24,14 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "muqarnas", "shaheed", "swords", "shield", "pod",
          "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
+         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
+         "hondo", "gojunoto", "tenshu", "goten", "torii", "spindle", "kaizuka", "tanbo",
          "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "kondo", "shinden", "kairo"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
+         "kondo", "shinden", "kairo"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -36,14 +39,14 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
           "teocalli": 6, "ballcourt": 4, "baroque": 3,
-          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6,
+          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4,
           "kondo": 4, "tou": 3, "kairo": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
-SLIGHT = {"column", "obelisk", "statue", "skylon", "otorii"}
+SLIGHT = {"column", "obelisk", "statue", "skylon", "torii", "otorii"}
 
 
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
@@ -51,7 +54,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     kind = shape["kind"]
     if kind == "outline":
         return outline
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -75,8 +78,9 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
-    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased"):
-        return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto"):
+        # A gate of two towers stands across the way.
+        return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "teocalli":
         # The stair stands out of the front.
         out = max(0.0, shape["depth"] * (TEOCALLI_TOP[1] / 2 - 0.04) + max(shape["height"] * TEOCALLI_RUN, 4) - shape["depth"] / 2)
@@ -92,7 +96,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, side, side, turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
-    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "muqarnas", "shaheed", "pod"):
+    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "roundhall":
         return shapely.Point(x, y).buffer(max(shape["diameter"], (shape.get("terrace") or [0])[0], (shape.get("ring") or [0])[0]) / 2)
@@ -141,6 +145,25 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, *OWN[kind], turn)
     if kind == "shrine":
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind in ("onion", "tented") and (shape.get("refectory") or shape.get("belfry")):
+        # The hall in front and the bell tower take land of their own.
+        parts = [footprint({k: v for k, v in shape.items() if k not in ("refectory", "belfry")}, look, x, y, turn, outline)]
+        a, front = np.radians(turn), shape.get("depth", shape["width"]) / 2
+        ahead, right = np.array([np.sin(a), np.cos(a)]), np.array([np.cos(a), -np.sin(a)])
+        if hall := shape.get("refectory"):
+            parts.append(place.rectangle(*(np.array([x, y]) + ahead * (front + hall[1] / 2)), hall[0], hall[1], turn))
+        if bell := shape.get("belfry"):
+            parts.append(place.rectangle(*(np.array([x, y]) + right * bell["at"][0] + ahead * bell["at"][1]), bell["side"], bell["side"], turn))
+        return shapely.union_all(parts)
+    if kind == "tented":
+        # The galleries around the foot are a third wider than the church, and the chapels stand around it.
+        a = np.radians(turn)
+        ahead, right = np.array([np.sin(a), np.cos(a)]), np.array([np.cos(a), -np.sin(a)])
+        chapels = [shapely.Point(*(np.array([x, y]) + right * c["at"][0] + ahead * c["at"][1])).buffer(c["diameter"] / 2 + 1) for c in shape.get("chapels", [])]
+        return shapely.union_all([place.rectangle(x, y, shape["width"] * 1.3, shape["width"] * 1.3, turn), *chapels])
+    if kind == "vysotka" and shape.get("wings"):
+        wide, deep, _ = shape["wings"]
+        return place.rectangle(x, y, shape["width"] + 2 * wide, max(shape["depth"], deep), turn)
     if kind == "octagon":
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "cavea":
@@ -374,6 +397,8 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
             more = {"towers": entry["towers"], "towerSide": outside(shape, place.spot(entry["around"]) if "around" in entry else (0, 0))} if entry.get("towers") else {}
             if "tower" in entry:
                 more["tower"] = entry["tower"]
+            if "ditch" in entry:
+                more["ditch"] = [outside(shape, (shape.centroid.x, shape.centroid.y)), entry["ditch"]]
             add("wall", entry, points, base - 1.5, base + entry["height"], **more)
     for entry in geography["aqueducts"]:
         shapes = [shape for name in entry.get("osm", []) for shape in names[name] if not shape.is_closed]

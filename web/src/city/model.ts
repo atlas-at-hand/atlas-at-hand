@@ -81,7 +81,7 @@ export type Shape =
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
   /** A tower of iron on four legs. */
-  | { kind: 'lattice'; side: number; height: number }
+  | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }
   /**
    * A Greek temple on steps all around: columns on the front and on the side (corners count twice), `rows` of them around it.
@@ -191,6 +191,16 @@ export type Shape =
   | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
   /** A court for the ball game, in the shape of an I, with its long side along the front. */
   | { kind: 'ballcourt'; length: number; width: number; height: number }
+  /**
+   * A platform of rammed earth in steps, faced with brick where it is `faced`, with a hall of `hall` width, depth and height on top. A tomb's mound
+   * narrows to `top` of its foot.
+   */
+  | {
+      kind: 'tai'; width: number; depth: number; height: number; tiers?: number; faced?: boolean; hall?: [width: number, depth: number, height: number]; top?: number;
+      roof?: 'hip' | 'gable' | 'pyramid'; eaves?: 1 | 2; tiles?: 'yellow' | 'green' | 'grey' | 'blue' | 'black';
+    }
+  /** A square pagoda of brick: its platform `width` wide and `base` high, a first storey `body` wide, and storeys or dense eaves above. */
+  | { kind: 'ta'; width: number; depth: number; height: number; body: number; storeys: number; base?: number; style?: 'storeys' | 'dense'; broken?: boolean }
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
@@ -216,6 +226,45 @@ export type Shape =
   | { kind: 'darwaza'; width: number; depth: number; height: number; towers?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean }
   /** Rings of petals around a hall, as of a lotus flower. */
   | { kind: 'petals'; diameter: number; height: number }
+  /**
+   * A Russian church: walls up to `height` with apses at the back, and `domes` onions (1, 5, or 9 with four small ones
+   * over the corners). `dome` is the middle drum's diameter, `top` its cross's. `refectory` is a lower hall in front.
+   */
+  | {
+      kind: 'onion'; width: number; depth: number; height: number; top: number; domes?: number; dome?: number;
+      gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black'; wall?: 'white' | 'red' | 'plaster' | 'green'; apses?: number;
+      belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
+      refectory?: [width: number, depth: number, height: number];
+    }
+  /** A church under a tall tent of eight sides up to `top`, with chapels around it under onions. */
+  | {
+      kind: 'tented'; width: number; height: number; top: number; wall?: 'white' | 'red' | 'plaster' | 'green'; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black';
+      chapels?: { at: [x: number, y: number]; diameter: number; top: number; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black' }[];
+      belfry?: { at: [x: number, y: number]; side: number; height: number; tent?: boolean };
+    }
+  /** A tower of a Kremlin or a gate: a square or round foot up to `height`, and `tiers` storeys under a tent up to `top`, if it has one. `pair` is a gate of two such towers this far apart. */
+  | { kind: 'kremlin'; side: number; height: number; top?: number; round?: boolean; tiers?: number; star?: boolean; wall?: 'red' | 'white'; pair?: number }
+  /** A bell tower of `tiers` storeys of eight sides under a gilded helmet. */
+  | { kind: 'belfry'; side: number; height: number; tiers: number; gilt?: 'gold' | 'green' | 'blue' | 'silver' | 'black' }
+  /** A tall tower of Moscow in the 1950s: setbacks over a body `height` high, wings beside it, and a spire up to `top`. */
+  | { kind: 'vysotka'; width: number; depth: number; height: number; top: number; wings?: [width: number, depth: number, height: number]; colour?: 'cream' | 'brick' }
+  /** A tower of steel bars in rings, `sections` of them. */
+  | { kind: 'hyperboloid'; diameter: number; height: number; sections: number }
+  /** A tomb of steps. */
+  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
+  /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
+  | { kind: 'telecom'; diameter: number; height: number; pod: number }
+  // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
+  | { kind: 'hondo'; width: number; depth: number; height: number; eaves: number; roofs?: 1 | 2; wall?: 'red' | 'wood' | 'white' | 'black'; roof?: 'tiles' | 'copper' | 'bark'; gable?: boolean }
+  | { kind: 'gojunoto'; side: number; height: number; storeys: number; wall?: 'red' | 'wood' }
+  | { kind: 'tenshu'; width: number; depth: number; base: number; height: number; storeys: number; wall?: 'white' | 'black'; roof?: 'tiles' | 'copper' }
+  | { kind: 'goten'; width: number; depth: number; height: number; halls: number; wall?: 'white' | 'wood'; roof?: 'tiles' | 'copper' | 'bark' }
+  | { kind: 'torii'; width: number; height: number; wall?: 'red' | 'wood' | 'black' }
+  | { kind: 'spindle'; diameter: number; height: number; decks: [at: number, diameter: number, thick: number][] }
+  /** Low heaps of shells along a bow open to the shore. */
+  | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
+  /** Wet rice fields, each level at its height above the sea, and the stream between them with the ground's height along it. */
+  | { kind: 'tanbo'; width: number; depth: number; fields: [z: number, ring: [number, number][]][]; stream?: [number, number, number][] }
   /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
   | {
       kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
@@ -280,8 +329,10 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'plaster' | 'mound';
+  /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound';
+  /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
+  ditch?: [side: 1 | -1, width: number];
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
