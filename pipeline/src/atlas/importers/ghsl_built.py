@@ -17,16 +17,18 @@ TILES = ("R5_C21",  # Istanbul
          "R6_C26",  # Delhi
          "R7_C9",  # Mexico City
          "R5_C31",  # Tokyo and Kyoto
-         "R4_C20",  # Vienna and Prague
+         "R4_C20",  # Vienna, Prague, Budapest and Kraków
          "R6_C23",  # Isfahan
          "R11_C11",  # Cusco
          "R3_C20",  # St Petersburg, Berlin and Stockholm
          "R3_C19",  # Amsterdam
-         "R5_C30",  # Seoul
+         "R5_C30",  # Seoul and Gyeongju
          "R5_C18",  # Madrid, Lisbon and Fez
          "R7_C29",  # Hanoi
          "R5_C24",  # Samarkand
-         "R8_C28")  # Bangkok
+         "R8_C28",  # Bangkok and Ayutthaya
+         "R4_C21",  # Kyiv
+         "R8_C29")  # Angkor
 SIDE, WEST, NORTH = 1_000_000, -18_041_000, 9_000_000
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A"
 
