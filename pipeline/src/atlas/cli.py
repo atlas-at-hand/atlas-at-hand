@@ -18,6 +18,12 @@ def main(argv: list[str] | None = None) -> int:
     derive.add_argument("source_id")
     derive.add_argument("--release", default="dev")
     derive.add_argument("--step", action="append", help="run only this step (repeatable); default all")
+    release = commands.add_parser("release", help="check a derived release and write its manifest")
+    release.add_argument("release")
+    release.add_argument("--previous", help="the release it follows, for the manifest")
+    publish = commands.add_parser("publish", help="upload a checked release to R2 (needs the token's variables)")
+    publish.add_argument("release")
+    publish.add_argument("--bucket", default="atlas-at-hand")
     args = parser.parse_args(argv)
 
     if args.command == "migrate":
@@ -26,7 +32,45 @@ def main(argv: list[str] | None = None) -> int:
         return _sources()
     if args.command == "fetch":
         return _fetch(args.source_id)
+    if args.command == "release":
+        return _release(args.release, args.previous)
+    if args.command == "publish":
+        return _publish(args.release, args.bucket)
     return _derive(args.source_id, args.release, args.step)
+
+
+def _release(release: str, previous: str | None) -> int:
+    from atlas.paths import data_dir
+    from atlas.release import check, write_manifest
+
+    release_dir = data_dir() / "web" / release
+    problems = check(release_dir)
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    if problems:
+        print(f"{len(problems)} problems: {release} may not be published", file=sys.stderr)
+        return 1
+    manifest = write_manifest(release_dir, previous)
+    size = sum(f["size"] for f in manifest["files"].values())
+    print(f"{release}: {len(manifest['files'])} files, {size / 1e9:.2f} GB, from {len(manifest['sources'])} sources, "
+          f"code {manifest['commit'][:8]}")
+    return 0
+
+
+def _publish(release: str, bucket: str) -> int:
+    from atlas.paths import data_dir
+    from atlas.release import check, publish
+
+    release_dir = data_dir() / "web" / release
+    if problems := check(release_dir):
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+    if not (release_dir / "manifest.json").is_file():
+        print(f"run `atlas release {release}` first", file=sys.stderr)
+        return 2
+    sent = publish(release_dir, bucket)
+    print(f"{release}: {sent / 1e9:.2f} GB sent to {bucket}/releases/{release}/")
+    return 0
 
 
 def _migrate() -> int:

@@ -1,34 +1,24 @@
 ---
 name: release
-description: Release procedure with validation gates, the atomic manifest switch, and rollback. Use when building, validating, publishing or rolling back a release, or changing the release pipeline.
+description: Release procedure with validation gates, the manifest, publishing to R2, the switch and rollback. Use when building, validating, publishing or rolling back a release, or changing the release pipeline.
 ---
 
 # Release
 
-Source rules: `docs/spec.md` sections 5 (Release pipeline) and 6 (Licences). A release is an immutable set of tiles, feature data and metadata. One **manifest** names that set, and one pointer selects the live manifest.
+Source rules: `docs/spec.md` sections 5 (Release pipeline) and 6 (Licences). A release is an immutable set of tiles, feature data and metadata, named by its date (`2026-12-17`). Its manifest names every file with its checksum, the sources with their versions, the code commit and the lock file that stands for the environment. `web/published.json` names the live release and where its data lie, and the Deploy workflow builds the site from it.
 
 ## Steps
 
-1. **Pin the inputs.** List every source asset by checksum, the git commit of the transformation code, and the Docker image digest. A build that depends on anything unpinned stops here.
+1. **Derive** every source from a clean `main` into a new release: `uv run atlas derive <source> --release <name>` for each source and city, and `uv run python -m atlas.terrain_tiles <name>`. The sea-level records and the landscape come after the reconstructions. Parallel derivations each write the catalogue, so rebuild it once at the end with `atlas.catalogue.build_catalogue`. Never derive into a published release.
+2. **Check and write the manifest:** `uv run atlas release <name> --previous <live release>`. `check` in `pipeline/src/atlas/release.py` holds the gates. Done when it prints the file count. It refuses uncommitted code.
+3. **Publish:** with the variables of `~/.config/atlascloudflare` set, run `uv run --group publish atlas publish <name>`. It uploads to the R2 bucket `atlas-at-hand` under `releases/<name>/`, checks each file against the manifest, sends the manifest last, and refuses a release that is already there.
+4. **Look** at it before the switch: `VITE_RELEASE=<name> VITE_DATA_URL=<data address>/releases pnpm dev` in `web/`. Check the globe, the flat map, the text view, both poles, a date between snapshots, cities and a war.
+5. **Switch:** a pull request that changes `release` in `web/published.json`. Once CI passes on `main`, the Deploy workflow sends the site to Cloudflare Pages. Release files are cached for a year, so they need no purge.
 
-2. **Build into a new prefix.** Write all outputs under `releases/<version>/` in object storage. Never write into an existing release prefix.
+## Gates not yet checked by code
 
-3. **Run the validation gates.** All of them must pass:
-   - Dates. Every record has a valid time in astronomical years, intervals have start <= end, and the original chronology fields are present (see the `chronology` skill).
-   - Geometry. Every vector geometry is valid, and every repaired geometry carries its flag.
-   - Coverage. Coverage tables exist for every layer, region and period (see the `uncertainty-display` skill).
-   - Citations. Every record resolves to a source with a licence and citation text.
-   - Publication. The release contains nothing from a source with publication blockers (`atlas sources`). Every catalogue product in it has `publishable: true`. Exports also leave out sources whose licence forbids them. Every product lists the terms of all its inputs, and the site shows the credit `NOTICE.md` requires.
-   - Evidence. Every record has an evidence class and an uncertainty state.
-
-   Done when every gate passes on the full release. A sample is not enough.
-
-4. **Write the manifest.** Include the version, every asset path with its checksum, the source versions, the code commit, the image digest, and the previous release version.
-
-5. **Test in staging.** Point staging at the new manifest. Run Playwright against the globe, flat map and text view, including both poles and one date between snapshots. The site is static, so there is no server to load-test. Check the first-load size budget instead.
-
-6. **Switch.** Update the live pointer to the new manifest in one write. Asset paths contain the version, so the CDN needs no purge. Only the pointer has a short cache lifetime.
+`check` covers publication, citations, product and vector dates, missing and stray files, and links. The data do not yet hold coverage tables, an evidence class per record, or flags for repaired geometry, and the build has no first-load size budget. Check those by eye where you can, and say in the pull request which were not checked.
 
 ## Rollback
 
-Point the live pointer back at the previous manifest. Keep every published release prefix. Share links carry a release version, so old releases stay served for as long as those links should work.
+Revert the pull request that changed `web/published.json`, or roll back to the previous deployment in the Pages dashboard. Keep every published release in the bucket, since links with `r=` ask for one by name.
