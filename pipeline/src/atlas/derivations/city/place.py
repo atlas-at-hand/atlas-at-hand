@@ -66,6 +66,9 @@ TOKYO = City("tokyo", 35.6850, 139.7600)
 # West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
 # the hills, Mount Hiei and the Byōdō-in at Uji all lie on its ground.
 KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
+# South of the Naqsh-e Jahan, so that the old city, Jay at Shahrestan, New Julfa, the fire temple on its hill and Mount Soffeh lie on
+# its ground. The plain is 1,570 m high.
+ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
 # Just west of the Umayyad Mosque, so that Qasioun and Salhiyeh in the north, Mezzeh in the west and the orchards of the Ghouta
 # east and south lie on its ground. It lies about 690 m up, and the hills west of it rise to 1,500 m.
 DAMASCUS = City("damascus", 33.5110, 36.3050, low=400.0, base=690.0)

@@ -240,3 +240,14 @@ GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
 at Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/kyoto/` are the atlas's own.
+
+The houses, streets, walls, river bed and trees of Isfahan (`isfahan/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. Where OpenStreetMap has no houses, the atlas lays them out by rule
+between its streets, with their number, heights and years from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The old city, its walls and gardens are
+drawn after the plans of Pascal Coste (1840) and Seyyed Reza Khan (1924), both
+in the public domain. The texts, landmarks and outlines in `content/isfahan/`
+are the atlas's own.
