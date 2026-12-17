@@ -14,12 +14,15 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+from scipy.special import ndtr
 
 from atlas.derivations import city
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, clean, roofed
 from atlas.derivations.city.lots import Growth
 from atlas.derivations.city.today import HALLS, dice, number, started
+from atlas.derivations.kyoto import noise
+from atlas.derivations.kyoto.fabric import PATCH, WAVE, WAVY
 from atlas.fetch import raw_path
 from atlas.importers import plateau_kyoto
 from atlas.importers.osm import Feature
@@ -105,9 +108,13 @@ def _years(rows, seen, mean, later, old, halls) -> list[Building]:
     first = np.full(len(rows), -1)
     for i, h in zip(found[::-1].tolist(), which[::-1].tolist(), strict=True):
         first[i] = h if first[i] < 0 else min(first[i], h)
-    olds = shapely.contains_xy(old, x, y)
+    # The hand-drawn outlines are straight, and the city's edge was not: a building is judged by a point moved a little.
+    wx, wy = noise.warped(x, y, WAVY, WAVE, seed=1868)
+    olds = shapely.contains_xy(old, wx, wy)
+    soon = noise.field(x, y, PATCH, seed=1869)
     out = []
-    for (row, solid, measured), drawn, usual, h, in_old in zip(rows, seen.tolist(), mean.tolist(), first.tolist(), olds.tolist(), strict=True):
+    for (row, solid, measured), drawn, usual, h, in_old, px, py, early in zip(rows, seen.tolist(), mean.tolist(), first.tolist(), olds.tolist(),
+                                                                          wx.tolist(), wy.tolist(), soon.tolist(), strict=True):
         own = dice(row.name)
         hall = (halls[h][1], halls[h][2], halls[h][3]) if h >= 0 else None
         if hall and row.shape.area < 30:
@@ -128,7 +135,7 @@ def _years(rows, seen, mean, later, old, halls) -> list[Building]:
         elif in_old:
             year = int(own.triangular(1950, 1990, 2020))
         else:
-            year = later.year(row.middle) or drawn
+            year = _grown(later, px, py, early, own) or drawn
         if kind == "machiya" and year >= 1950:
             kind = "jutaku" if year > 1975 else "mokuzo"
         if kind == "mokuzo" and year > 1985:
@@ -138,6 +145,18 @@ def _years(rows, seen, mean, later, old, halls) -> list[Building]:
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         out.append(roofed(building, pitch) if pitch else building)
     return out
+
+
+def _grown(later: Growth, x: float, y: float, early: float, rng: np.random.Generator) -> int | None:
+    """When the city reached a place, between the last outline that leaves it out and the first that holds it: sooner
+    where the field `early` is low, so that it grew in patches and along its roads rather than evenly."""
+    last = later.steps[0][0] - later.before
+    at = shapely.Point(x, y)
+    for year, shape in later.steps:
+        if shape.contains(at):
+            return int(last + (year - last) * min(0.999, float(ndtr(0.8 * early + 0.6 * rng.standard_normal()))))
+        last = year
+    return None
 
 
 def looks(row: today.Outline, solid: bool | None, measured: float | None, usual: float, rng: np.random.Generator) -> tuple[str, float, float]:

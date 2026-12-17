@@ -18,6 +18,9 @@ waters:
     - {name: Kamo canal, osm: [w310960821, w310960824, w310960822], from: 1894}
     - {name: Takaragaike, osm: [w118422660], from: 1763}
     - {name: Kyōko-chi of Kinkaku-ji, osm: [r1407006], from: 1224}
+    # The straight lower course of the Tenjin river is a channel of the river works after the flood of 1935. The year is
+    # an estimate, and the older, winding bed is not drawn.
+    - {name: Tenjin river, osm: [w28616750], from: 1950}
   gone:
     # About 8 square kilometres and 90 cm deep, drained from 1933 to 1941. Its shore is drawn from its size and the
     # villages around it, and can be off by a few hundred metres.
@@ -111,11 +114,11 @@ towns:
     area: [[35.0310, 135.7593], [35.0310, 135.7652], [35.0185, 135.7652], [35.0185, 135.7593]]
   - name: Kamigyō
     style: machiya
-    levels: [[1584, 0.3], [1610, 0.65], [1650, 0.82], [1700, 0.88], [1868, 0.85], [1950, 0.85]]
+    levels: [[1584, 0.3], [1610, 0.6], [1650, 0.75], [1700, 0.8], [1868, 0.78], [1950, 0.82]]
     area: [[35.0420, 135.7426], [35.0420, 135.7690], [35.0175, 135.7690], [35.0175, 135.7426]]
   - name: Shimogyō
     style: machiya
-    levels: [[1584, 0.4], [1610, 0.7], [1650, 0.88], [1700, 0.92], [1868, 0.9], [1950, 0.9]]
+    levels: [[1584, 0.4], [1610, 0.68], [1650, 0.82], [1700, 0.86], [1868, 0.85], [1950, 0.88]]
     area: [[35.0175, 135.7515], [35.0175, 135.7698], [34.9960, 135.7698], [34.9960, 135.7515]]
   - name: West of Horikawa
     style: machiya
@@ -144,10 +147,12 @@ towns:
     lot: 1600
     levels: [[1594, 0], [1597, 0.55], [1600, 0.3], [1602, 0.45], [1623, 0.05], [1630, 0]]
     area: [[34.9440, 135.7700], [34.9440, 135.7820], [34.9330, 135.7820], [34.9330, 135.7700]]
+  # Along the street from the Shakadō of Seiryō-ji south to Tenryū-ji and the river.
   - name: Saga
     style: machiya
-    levels: [[1340, 0.1], [1600, 0.3], [1868, 0.4], [1950, 0.5]]
-    area: [[35.0190, 135.6760], [35.0190, 135.6830], [35.0130, 135.6830], [35.0130, 135.6760]]
+    levels: [[1340, 0.15], [1600, 0.4], [1868, 0.5], [1950, 0.6]]
+    area: [[35.0228, 135.6735], [35.0228, 135.6765], [35.0200, 135.6776], [35.0180, 135.6795], [35.0160, 135.6806], [35.0140, 135.6801],
+           [35.0127, 135.6790], [35.0131, 135.6772], [35.0176, 135.6766], [35.0200, 135.6750], [35.0214, 135.6731]]
   - name: Uji
     style: machiya
     levels: [[1590, 0], [1600, 0.3], [1868, 0.45], [1950, 0.55]]
@@ -158,7 +163,7 @@ towns:
     area: [[35.0120, 135.8540], [35.0120, 135.8700], [34.9980, 135.8700], [34.9980, 135.8540]]
   - name: Sakamoto
     style: machiya
-    levels: [[900, 0.15], [1570, 0.35], [1572, 0.05], [1600, 0.3], [1868, 0.35], [1950, 0.45]]
+    levels: [[900, 0.15], [1570, 0.35], [1868, 0.35], [1950, 0.45]]
     area: [[35.0738, 135.8655], [35.0722, 135.8712], [35.0705, 135.8745], [35.0668, 135.8738], [35.0642, 135.8702], [35.0650, 135.8660], [35.0684, 135.8632], [35.0716, 135.8628]]
   - name: Yodo
     style: machiya
@@ -169,8 +174,8 @@ towns:
     levels: [[1600, 0.15], [1700, 0.35], [1868, 0.4], [1950, 0.5]]
     area: [[34.9480, 135.6960], [34.9480, 135.7010], [34.9400, 135.7010], [34.9400, 135.6960]]
 
-# Fires that burned a large part of the city, with what they burned roughly. The houses in them end that year and are
-# built again over the next few years.
+# Fires that burned a large part of the city, with what they burned roughly. The houses in them end that year, and about
+# half stand again a year later, most after three (fabric.py).
 fires:
   - {name: Burning of Mount Hiei, year: 1571, area: [[35.0745, 135.8650], [35.0728, 135.8718], [35.0708, 135.8752], [35.0662, 135.8745], [35.0634, 135.8704], [35.0644, 135.8652], [35.0682, 135.8622], [35.0720, 135.8618]]}
   - {name: Hōei fire, year: 1708, area: [[35.0310, 135.7560], [35.0310, 135.7690], [35.0180, 135.7690], [35.0180, 135.7560]]}
@@ -285,39 +290,41 @@ gardens:
 
 # Precincts whose buildings of today are old: temples, shrines, palaces and the castle. Outlines inside get the year and
 # the look given here (modern.py). `gone` holds the years in which the precinct burned and when it was built again.
+# `trees` gives the year the precinct was founded and the square metres for each of its trees: from then on it holds
+# no ordinary houses, and its trees stand among the halls. How wooded each one was is a guess.
 halls:
   - {name: Imperial Palace, year: 1855, style: shinden, area: [[35.02729, 135.76097], [35.02323, 135.76100], [35.02323, 135.76374], [35.02727, 135.76367]]}
   - {name: Sentō Palace, year: 1630, gone: [1854, 1867], style: shinden, area: [[35.0232, 135.7640], [35.0232, 135.7670], [35.0195, 135.7670], [35.0195, 135.7640]]}
   - {name: Nijō castle, year: 1603, style: jiin, area: [[35.01238, 135.74536], [35.01202, 135.75155], [35.01564, 135.75166], [35.01595, 135.74574]]}
-  - {name: Tō-ji, year: 1600, style: jiin, osm: w359896810}
-  - {name: Nishi Hongan-ji, year: 1630, style: jiin, osm: w372460724}
-  - {name: Higashi Hongan-ji, year: 1895, style: jiin, osm: w619901207}
-  - {name: Myōshin-ji, year: 1600, style: jiin, osm: w558026803}
-  - {name: Daitoku-ji, year: 1600, style: jiin, area: [[35.0465, 135.7420], [35.0465, 135.7480], [35.0405, 135.7480], [35.0405, 135.7420]]}
-  - {name: Shōkoku-ji, year: 1605, style: jiin, osm: w619901458}
-  - {name: Tōfuku-ji, year: 1600, style: jiin, osm: w768987591}
-  - {name: Nanzen-ji, year: 1600, style: jiin, osm: w352013907}
-  - {name: Chion-in, year: 1640, style: jiin, osm: w456122965}
-  - {name: Kennin-ji, year: 1600, style: jiin, osm: w760889100}
-  - {name: Kiyomizu-dera, year: 1633, style: jiin, osm: w336641107}
-  - {name: Ninna-ji, year: 1644, style: jiin, osm: w98103060}
-  - {name: Daikaku-ji, year: 1630, style: jiin, osm: w1157357955}
-  - {name: Tenryū-ji, year: 1900, style: jiin, osm: w409723494}
+  - {name: Tō-ji, year: 1600, style: jiin, osm: w359896810, trees: [796, 220]}
+  - {name: Nishi Hongan-ji, year: 1630, style: jiin, osm: w372460724, trees: [1591, 320]}
+  - {name: Higashi Hongan-ji, year: 1895, style: jiin, osm: w619901207, trees: [1602, 320]}
+  - {name: Myōshin-ji, year: 1600, style: jiin, osm: w558026803, trees: [1342, 170]}
+  - {name: Daitoku-ji, year: 1600, style: jiin, area: [[35.0465, 135.7420], [35.0465, 135.7480], [35.0405, 135.7480], [35.0405, 135.7420]], trees: [1319, 160]}
+  - {name: Shōkoku-ji, year: 1605, style: jiin, osm: w619901458, trees: [1392, 130]}
+  - {name: Tōfuku-ji, year: 1600, style: jiin, osm: w768987591, trees: [1236, 110]}
+  - {name: Nanzen-ji, year: 1600, style: jiin, osm: w352013907, trees: [1291, 110]}
+  - {name: Chion-in, year: 1640, style: jiin, osm: w456122965, trees: [1234, 120]}
+  - {name: Kennin-ji, year: 1600, style: jiin, osm: w760889100, trees: [1202, 180]}
+  - {name: Kiyomizu-dera, year: 1633, style: jiin, osm: w336641107, trees: [778, 110]}
+  - {name: Ninna-ji, year: 1644, style: jiin, osm: w98103060, trees: [888, 160]}
+  - {name: Daikaku-ji, year: 1630, style: jiin, osm: w1157357955, trees: [876, 150]}
+  - {name: Tenryū-ji, year: 1900, style: jiin, osm: w409723494, trees: [1339, 130]}
   - {name: Kinkaku-ji, year: 1400, style: jiin, osm: w98115917}
   - {name: Ginkaku-ji, year: 1490, style: jiin, osm: w105817561}
   - {name: Ryōan-ji, year: 1600, style: jiin, osm: w98103477}
-  - {name: Kitano Tenmangū, year: 1607, style: jiin, osm: w432120699}
-  - {name: Kamigamo shrine, year: 1628, style: shinden, osm: w98106482}
+  - {name: Kitano Tenmangū, year: 1607, style: jiin, osm: w432120699, trees: [947, 120]}
+  - {name: Kamigamo shrine, year: 1628, style: shinden, osm: w98106482, trees: [678, 110]}
   - {name: Shimogamo shrine, year: 1628, style: shinden, osm: w98106488}
-  - {name: Yasaka shrine, year: 1654, style: jiin, osm: w328903218}
+  - {name: Yasaka shrine, year: 1654, style: jiin, osm: w328903218, trees: [876, 140]}
   - {name: Heian shrine, year: 1895, style: jiin, osm: w619903245}
-  - {name: Kōdai-ji, year: 1606, style: jiin, osm: w759391880}
-  - {name: Chishaku-in, year: 1600, style: jiin, osm: w31845891}
-  - {name: Konkai Kōmyō-ji, year: 1650, style: jiin, osm: w317681824}
-  - {name: Shinnyo-dō, year: 1700, style: jiin, osm: w601342721}
-  - {name: Eikan-dō, year: 1600, style: jiin, osm: w859305371}
-  - {name: Sennyū-ji, year: 1670, style: jiin, osm: w878535619}
-  - {name: Daigo-ji, year: 1600, style: jiin, osm: w218066746}
+  - {name: Kōdai-ji, year: 1606, style: jiin, osm: w759391880, trees: [1606, 120]}
+  - {name: Chishaku-in, year: 1600, style: jiin, osm: w31845891, trees: [1598, 140]}
+  - {name: Konkai Kōmyō-ji, year: 1650, style: jiin, osm: w317681824, trees: [1175, 120]}
+  - {name: Shinnyo-dō, year: 1700, style: jiin, osm: w601342721, trees: [1693, 130]}
+  - {name: Eikan-dō, year: 1600, style: jiin, osm: w859305371, trees: [853, 110]}
+  - {name: Sennyū-ji, year: 1670, style: jiin, osm: w878535619, trees: [1218, 110]}
+  - {name: Daigo-ji, year: 1600, style: jiin, osm: w218066746, trees: [874, 120]}
   - {name: Kami Daigo, year: 1600, style: jiin, osm: w393100065}
   - {name: Enryaku-ji, year: 1640, style: jiin, osm: w403296381}
   - {name: Saitō of Enryaku-ji, year: 1640, style: jiin, osm: w405858914}
@@ -325,9 +332,9 @@ halls:
   - {name: Katsura villa, year: 1620, style: shinden, osm: w1230302126}
   - {name: Byōdō-in, year: 1053, style: jiin, osm: w332883349}
   - {name: Manpuku-ji, year: 1661, style: jiin, osm: w638624925}
-  - {name: Kōryū-ji, year: 1700, style: jiin, osm: w407472704}
-  - {name: Shōren-in, year: 1895, style: jiin, osm: w456124860}
-  - {name: Myōhō-in, year: 1600, style: jiin, osm: w31845858}
+  - {name: Kōryū-ji, year: 1700, style: jiin, osm: w407472704, trees: [603, 160]}
+  - {name: Shōren-in, year: 1895, style: jiin, osm: w456124860, trees: [1150, 120]}
+  - {name: Myōhō-in, year: 1600, style: jiin, osm: w31845858, trees: [1600, 140]}
   - {name: Sanbō-in, year: 1598, style: shinden, osm: w400537118}
 
 # The earthwork that Hideyoshi had raised around the city in 1591, with a moat outside it, drawn from what is left of it and

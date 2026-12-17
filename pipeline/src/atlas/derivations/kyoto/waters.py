@@ -19,7 +19,7 @@ DAMMED = 50_000
 
 
 def waters(features: list[Feature], geography: dict, inland: list[BaseGeometry]) -> shores.Waters:
-    by_id = {f.id: f for f in features if f.tags.get("natural") == "water"}
+    by_id = {f.id: f for f in features if f.tags.get("natural") == "water" and f.shape.geom_type.endswith("Polygon")}
     entries, named = [], set()
     for entry in geography["waters"]["made"]:
         if missing := [i for i in entry["osm"] if i not in by_id]:

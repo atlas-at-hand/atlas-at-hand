@@ -50,15 +50,19 @@ METHOD = (
     "the growth of the built-up ground since. A low house of wood in the old city stands since before 1945 in about one case of three. "
     "Earlier houses are laid out by rule: in Heian-kyō a court family's mansion on a whole block or the houses of commoners along "
     "its streets, in the Middle Ages houses on the fronts of the old blocks and, beyond the old plan, along today's streets, and after "
-    "Hideyoshi the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. The woods of "
-    "the hills are today's, at every date. "
+    "Hideyoshi the houses of the towns between today's lanes, as many in each century as a quarter is thought to have had. A town "
+    "fills from its busy streets out, in patches, and thins out at its edge and along the roads out of it. A street of the old plan "
+    "shows while houses stand beside it, and a few roads across the empty west stay as paths. The precincts of the great temples "
+    "hold trees and no houses from their founding. Burned houses stand again on their lots, about half of them a year after the "
+    "fire. The woods of the hills are today's, at every date. "
     "Beyond 4 km from the middle, small outlines are left out."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years of most houses since then are "
     "estimates. The streets of Heian-kyō in the east are known to a few tens of metres; in the west, where today's streets do not "
     "follow them, the plan is mirrored from the east. Where the palace's halls stood is known from digs and old plans, their look "
-    "is a reconstruction. How full each ward and town was, and which blocks held mansions, is a guess. The Odoi follows what "
+    "is a reconstruction. How full each ward and town was, where its gardens and fields lay, how far it reached along the roads, "
+    "and which blocks held mansions, is a guess, and so is how wooded each precinct was. The Odoi follows what "
     "stands of it and general maps, and can be off by 100 to 200 m. The Ogura pond is drawn from its size and the villages around "
     "it, and the rivers keep today's beds, though the Kamo and the Uji have moved and Hideyoshi turned the Uji away from the pond. "
     "Villages lie where today's place names keep their names, and their number, size and shape are guesses. The ground is today's, "
@@ -91,6 +95,7 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old_water = shapely.union_all([shape for until, shape in water.ages if until < 1950])
     closed = shapely.union_all([old_water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
     cuts = [*fabric.cleared_ways(features, rail=1877), (shapely.union_all([s for s, _ in green]), 1950)]
+    geography = {**geography, "gardens": [*geography["gardens"], *_groves(geography, features)]}
     # Today's houses, those of Heian-kyō and those of the towns take minutes, so forked copies of this process make them
     # beside the rest, the towns one quarter each. They fork before any thread starts, and read what they need from SHARED
     # rather than having it sent.
@@ -128,7 +133,8 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     houses = [*standing, *landmarks.replaced(before, standing)]
     # A palace leaves bare ground behind, not grass.
     palaces = [(shape, start, end) for shape, start, end in taken if start < LATER and end < 1500]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS)
+    # The gardens and fields among the houses of the towns are left unpaved down to about 90 m across.
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS, gaps=7)
     _green_yards(folder / "cover.webp", houses, geography, features)
     ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], fields)
 
@@ -145,7 +151,7 @@ def _kyoto(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     parts = {
         "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines,
-        "ways": [*fabric.streets(geography, features), *city.streets(geography["streets"], every_water), *earthen, *roads],
+        "ways": [*fabric.streets(geography, features, houses), *city.streets(geography["streets"], every_water), *earthen, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     drawing.shutdown()
@@ -163,6 +169,23 @@ def _green_yards(path: Path, houses: list, geography: dict, features: list) -> N
     pixels = np.array(Image.open(path))
     pixels[yards & ~built, :2] = 0
     Image.fromarray(pixels).save(path, lossless=True, quality=100, method=4, exact=True)
+
+
+def _groves(geography: dict, features: list) -> list[dict]:
+    """The precincts of the temples and shrines with their trees, as gardens from the year each was founded."""
+    shapes = {f.id: f.shape for f in features if f.shape.geom_type.endswith("Polygon")}
+    out = []
+    for hall in geography["halls"]:
+        if "trees" not in hall:
+            continue
+        since, spread = hall["trees"]
+        if "area" in hall:
+            area = hall["area"]
+        else:
+            shape = max(shapely.get_parts(shapely.make_valid(shapes[hall["osm"]])), key=lambda part: part.area)
+            area = [[lat, lon] for lon, lat in shape.exterior.coords[:-1]]
+        out.append({"name": hall["name"], "spread": spread, "from": since, "to": "now", "area": area})
+    return out
 
 
 SHARED: dict = {}
