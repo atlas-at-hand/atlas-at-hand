@@ -403,6 +403,15 @@ One of the great capitals, from the village of Banpo in 4800 BCE to today in 32 
 - **Speed** on a Linux desktop with a graphics card while the map turns: 60 frames a second, 1.9 ms a frame at a phone's size with 3.6 million triangles, and 2.0 to 2.3 ms on a large sharp screen with 3.8 to 4.3 million. It has not been measured on an M1 or a real phone.
 - **Size:** 23 MB on disk for all dates. Deriving takes about 9 minutes, most of it today's houses.
 
+## The city of Vienna (2026-12-17)
+
+One of the great capitals, from the villages of the Bronze Age in 1000 BCE to today in 29 stages, through the Roman camp of Vindobona, the town of the Babenbergs, the two Ottoman sieges, the fortress with its glacis, the Ringstrasse, the Gründerzeit and the council housing of Red Vienna.
+
+- **What is known:** 113 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap. The City of Vienna publishes much of its past as open data, and the city draws on it: the period, type and height of each of today's buildings, the cadastre of 1829 with every house, garden and stream, the bastions and outworks before 1858, the medieval walls, the Roman areas and roads, and the dated finds of the archaeologists. The Danube before its regulation is the cadastre's.
+- **What is estimated:** the year of a building of today within its period, for four in five of them. Every house before 1829 is one of the cadastre's houses or is made up: the cadastre's houses stand from the year the town is thought to have reached their place, and outside the walls they burn in the sieges of 1529 and 1683. The Roman camp and town, the suburbs cleared for the glacis and the prehistoric villages are laid out by rule, as full as each is thought to have been. Houses of the 19th century that are gone are drawn only where a later house stands among older ones, and those replaced from 1946 to 1962 end in the bombing of 1944 and 1945. The villages outside the city's border are round patches around their oldest houses. The ground is today's.
+- **Speed** on a Linux machine with a desktop graphics card while the map turns over the old town today: 60 frames a second at a phone's size (3.8 million triangles) and on a large screen (5.0 million). It has not been measured on an M1 or a real phone.
+- **Size:** 19 MB on disk for all dates. Deriving takes about 4 to 5 minutes, with today's houses and the town before 1829 made in forked processes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

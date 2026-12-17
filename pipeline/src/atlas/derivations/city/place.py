@@ -59,6 +59,8 @@ MOSCOW = City("moscow", 55.7505, 37.6175)
 # North-west of the Ming walls, so that Han Chang'an and the Wei to the north-west, the Tang city with the Daming palace and
 # Qujiang to the south-east, and Banpo by the Chan to the east all lie on its ground. The plain lies about 400 m up.
 XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
+# St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
+VIENNA = City("vienna", 48.2085, 16.3735)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
