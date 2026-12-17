@@ -347,6 +347,16 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 21 MB on disk for all dates.
 
+## The city of Baghdad (2026-12-17)
+
+One of the same ten, on both banks of the Tigris. It runs from 750 to today in 30 stages, through the round city of al-Mansur, the caliphs' palaces on the east bank, the Mongol sack of 1258, the Ottoman town and the capital of Iraq.
+
+- **What is known:** 76 landmarks are placed and sized by published figures or by their outlines in OpenStreetMap, and 31 lesser mosques have the place and size they have today. Today's house outlines are those of Overture Maps. Most were drawn by Microsoft's programs, which cut many houses into pieces, and the pieces are joined again. The streets, the river and the lakes are OpenStreetMap's.
+- **What is estimated:** little of the caliphs' city survives and little has been dug, so most of it is drawn from medieval descriptions and the plans that historians made from them. Where the round city stood is debated. It is drawn between the place that the encyclopedias give and the river, and it may have lain a kilometre or more away. The accounts tell of two rings of houses inside its walls, around an open court, but not how wide they were. The canals, the quarters and the palaces of the caliphs can be wrong by hundreds of metres, and the palaces' buildings are plain boxes of a likely size. The widths of the canals are not known. The Isa and the Sarat, which boats used, are drawn wide enough to read as water from far away, and the smaller canals are left out. Every house from before our time is made up. The Tigris is drawn in today's bed at all dates, though its banks moved in places. Most of today's houses take their height and year from satellites. There are fewer landmarks than in the other cities, since few buildings before 1900 are known well enough to draw.
+- **Left out:** the German plan of 1917 to 1918 and the sheets of the Survey of India, whose licences are unclear, and Ctesiphon, 35 kilometres down the river and off the ground.
+- **Speed** on this Linux computer's graphics card while the map turns over today's city: 60 frames a second at a phone's size and on a large sharp screen, with 2.3 milliseconds of drawing a frame and 3 to 4 million triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 26 MB on disk for all dates.
+
 ## The city of Beijing (2026-12-17)
 
 One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages, through Youzhou, the Liao's Yanjing, the Jin's Zhongdu, Kublai Khan's Dadu, and the Beijing of the Ming and the Qing.

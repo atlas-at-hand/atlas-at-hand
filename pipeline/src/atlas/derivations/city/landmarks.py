@@ -20,7 +20,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
          "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
-         "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower"}
+         "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
+         "muqarnas", "shaheed", "swords", "shield", "pod"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -70,7 +71,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
-    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower"):
+    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "muqarnas", "shaheed", "pod"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
     if kind == "roundhall":
         return shapely.Point(x, y).buffer(max(shape["diameter"], (shape.get("terrace") or [0])[0], (shape.get("ring") or [0])[0]) / 2)

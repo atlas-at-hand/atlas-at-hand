@@ -226,6 +226,28 @@ describe('shapes', () => {
     expect(top({ ...mosque, court: [35, 32], domes: [{ at: [0, -62], diameter: 21, top: 52 }] })).toBeGreaterThan(51);
   });
 
+  it('builds the tombs, minarets and monuments of Baghdad as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape']) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+    };
+    expect(top({ kind: 'muqarnas', diameter: 13, height: 24, drum: 7 })).toBeCloseTo(24, 0);
+    expect(top({ kind: 'shaheed', diameter: 190, height: 43, width: 30, gap: 8 })).toBeCloseTo(43, 0);
+    expect(top({ kind: 'swords', width: 80, depth: 16, height: 40 })).toBeGreaterThan(40);
+    expect(top({ kind: 'swords', width: 80, depth: 16, height: 40 })).toBeLessThan(48);
+    expect(top({ kind: 'shield', width: 150, depth: 150, height: 44 })).toBeGreaterThan(38);
+    expect(top({ kind: 'shield', width: 150, depth: 150, height: 44 })).toBeLessThan(50);
+    expect(top({ kind: 'pod', diameter: 14, height: 204, at: 0.72 })).toBeCloseTo(204, 0);
+    for (const style of ['iraqi', 'golden'] as const) {
+      expect(top({ kind: 'cairene', width: 49, depth: 54, height: 16, minarets: [{ at: [-21, 24], height: 60, style }] })).toBeCloseTo(60, 0);
+    }
+    // A dome's finial stands over its top.
+    expect(top({ kind: 'bab', width: 24, depth: 30, height: 16, dome: { diameter: 14, top: 27, style: 'green' } })).toBeGreaterThan(27);
+    expect(top({ kind: 'bab', width: 24, depth: 30, height: 16, dome: { diameter: 14, top: 27, style: 'green' } })).toBeLessThan(30);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

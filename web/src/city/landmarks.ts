@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
+import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -121,6 +122,11 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'egg': return egg(out, shape);
     case 'nest': return nest(out, shape);
     case 'tvtower': return tvtower(out, shape);
+    case 'muqarnas': return muqarnas(out, shape);
+    case 'shaheed': return shaheed(out, shape);
+    case 'swords': return swords(out, shape);
+    case 'shield': return shield(out, shape);
+    case 'pod': return pod(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
