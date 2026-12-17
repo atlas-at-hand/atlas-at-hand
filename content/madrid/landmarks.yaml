@@ -1,0 +1,376 @@
+# The landmarks of Madrid, with the recipe each one is drawn from (web/src/city/landmarks.ts, london.ts and mexico.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from
+# OpenStreetMap; heights are rounded from published figures, or estimated from the number of floors. What is gone is
+# placed from published plans and old maps, to about 20 metres at best, and Mayrit's buildings only by where their
+# remains were found. Towers and domes of an outline are in metres to the right of its middle and in front of it.
+
+# Before Mayrit
+- {id: villa-carabanchel, name: Roman villa of Carabanchel, at: [40.38300, -3.75190], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 40, depth: 45, height: 5, porch: 3, ground: paving}, phases: [[100, 450, whole], [450, 650, ruin]], built: "Roman, lived in until the 4th or 5th century",
+   text: "Remains of Roman farms with villas have been found by the Manzanares. One stood on this hill in Carabanchel. Its plan here is a guess.", wiki: Madrid}
+
+# Mayrit
+- {id: alcazar, name: Alcázar of Madrid, at: [40.41800, -3.71420], turn: 180, rank: 1, evidence: inferred, earlier: [Fortress of Mayrit, 1085],
+   shape: {kind: palace, width: 140, depth: 115, height: 20, courts: 2, wing: 16, colour: plaster, roof: lead},
+   phases: [[870, 1100, whole, {kind: fort, wall: 9, cones: false, town: true, towers: [[40.41830, -3.71460, 9, 14], [40.41830, -3.71380, 9, 14], [40.41770, -3.71380, 9, 14], [40.41770, -3.71460, 9, 14]]}],
+     [1100, 1537, whole, {kind: fort, wall: 12, cones: true, town: true, towers: [[40.41850, -3.71490, 12, 22], [40.41850, -3.71350, 12, 22], [40.41750, -3.71350, 12, 22], [40.41750, -3.71490, 12, 22], [40.41750, -3.71420, 10, 24]]}],
+     [1537, 1734, whole], [1734, 1738, ruin]],
+   built: "a fortress of the emirs from 860 to 880, enlarged as a palace by 1537, its front 1636",
+   text: "Emir Muhammad I of Córdoba had a fortress built on the bluff above the Manzanares between 860 and 880. Castilian kings enlarged it, and it became the main residence of the Habsburg kings after Philip II settled the court in Madrid in 1561. It burned on Christmas Eve 1734.", wiki: Royal_Alcázar_of_Madrid}
+- {id: alcazar-halls, name: Halls of the fortress, at: [40.41800, -3.71420], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 38, depth: 34, height: 7, porch: 3, ground: paving}, phases: [[880, 1537, whole]], built: "9th century, rebuilt by the Castilian kings",
+   text: "The halls of the emirs' governors and later of the Castilian kings stood around courts inside the fortress. Their plan is not known, so they are drawn as one plain court.", wiki: Royal_Alcázar_of_Madrid}
+- {id: santa-maria, name: Santa María de la Almudena, at: [40.41552, -3.71335], turn: 270, rank: 3, evidence: inferred, earlier: [Mosque of Mayrit, 1085],
+   shape: {kind: steeple, width: 16, depth: 34, height: 12, side: 6, top: 26, tip: spire},
+   phases: [[900, 1085, whole, {kind: court, width: 22, depth: 26, height: 6, porch: 3, ground: paving}], [1085, 1868, whole]],
+   built: "probably on the site of Mayrit's main mosque, a church from 1085",
+   text: "The oldest parish church of Madrid, on the street from the Alcázar into the town. It is thought to have taken the place of the town's mosque. It was pulled down in 1868 to widen Calle de Bailén.", wiki: "Almudena_Cathedral"}
+- {id: puerta-vega, name: Puerta de la Vega, at: [40.41395, -3.71480], turn: 225, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 8, height: 10, tower: 7}, phases: [[870, 1708, whole]], built: "9th century, with the Islamic wall",
+   text: "The gate of Mayrit towards the river, at the top of the Cuesta de la Vega. Remains of the wall can be seen beside it.", wiki: Muslim_Walls_of_Madrid}
+- {id: puerta-guadalajara, name: Puerta de Guadalajara, at: [40.41538, -3.70905], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 10, depth: 8, height: 14, tower: 8}, phases: [[1150, 1582, whole]], built: "about 1100 to 1220, with the Christian wall",
+   text: "The main gate of the Christian wall, on what is now Calle Mayor. It burned in 1580 and was pulled down soon after.", wiki: Christian_Walls_of_Madrid}
+- {id: puerta-sol, name: Puerta del Sol, at: [40.41690, -3.70330], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 10, depth: 8, height: 11, tower: 6}, phases: [[1480, 1570, whole]], built: "15th century, a gate of the wall around the suburbs",
+   text: "A gate in the 15th-century wall around the town's eastern suburbs. When the gate was pulled down in the 16th century, the square kept its name.", wiki: Puerta_del_Sol}
+
+# Churches and houses of the medieval town
+- {id: san-nicolas, name: San Nicolás de los Servitas, osm: w247136939, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles, towers: [{at: [-4, -11], side: 6, height: 26}]}, phases: [[1200, now, whole]], built: "its tower 12th century, the church rebuilt in the 15th",
+   text: "Its Mudéjar brick tower is the oldest in Madrid. The church is first mentioned in 1202.", wiki: "St_Nicholas'_Church,_Madrid"}
+- {id: san-pedro, name: San Pedro el Viejo, osm: w259328608, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [8, 6], side: 6, height: 30}]}, phases: [[1354, now, whole]], built: "the tower 14th century, the church rebuilt in the 17th",
+   text: "A parish of the medieval town on Calle del Nuncio. Its Mudéjar tower is the second oldest in Madrid.", wiki: "San_Pedro_el_Real,_Madrid"}
+- {id: san-andres, name: San Andrés, osm: r5781499, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles, domes: [{at: [0, -14], diameter: 14, top: 42, surface: lead}]}, phases: [[1669, now, whole]], built: "the chapel of San Isidro 1657 to 1669",
+   text: "The parish of Saint Isidore, Madrid's patron, with the chapel built from 1657 where his house stood. Much of its decoration was destroyed at the start of the Civil War.", wiki: "Church_of_San_Andrés_(Madrid)"}
+- {id: lujanes, name: Torre de los Lujanes, osm: r5313872, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles, towers: [{at: [6, 4], side: 7, height: 22}]}, phases: [[1470, now, whole]], built: "15th century",
+   text: "A house of the Luján family on the Plaza de la Villa, one of the few civil buildings left from the medieval town. By tradition King Francis I of France was held in its tower after the battle of Pavia in 1525.", wiki: Plaza_de_la_Villa}
+- {id: cisneros, name: Casa de Cisneros, osm: r5313874, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1537, now, whole]], built: "1537",
+   text: "A house built for a nephew of Cardinal Cisneros, with a front in the Plateresque style. The city council uses it.", wiki: Plaza_de_la_Villa}
+- {id: san-jeronimo, name: San Jerónimo el Real, osm: w577853686, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles, towers: [{at: [-9, -26], side: 5, height: 36}, {at: [9, -26], side: 5, height: 36}]}, phases: [[1505, 1859, whole, {kind: outline, height: 20, wall: brick, roof: tiles}], [1859, now, whole]], built: "after 1502, restored with its towers 1848 to 1859 and again 1879 to 1883",
+   text: "The church of a monastery of Hieronymite monks, who left a marshy site by the Manzanares when Isabella I gave them this land in 1502. The heirs to the throne were invested here, and Alfonso XIII married in it in 1906.", wiki: Church_of_Saint_Jerome_the_Royal}
+- {id: ermita-san-isidro, name: Hermitage of San Isidro, osm: w389212958, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, towers: [{at: [5, 12], side: 4, height: 17}]}, phases: [[1725, now, whole]], built: "1725, on an older chapel",
+   text: "A chapel above the west bank, by a spring that, by legend, Saint Isidore made flow for his master. Goya painted the meadow below it on the saint's day.", wiki: Isidore_the_Laborer}
+
+# The court of the Habsburgs
+- {id: descalzas, name: Descalzas Reales, osm: r4726588, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1559, now, whole]], built: "1559, in the palace where Joanna of Austria was born",
+   text: "A convent of Franciscan nuns founded by Joanna of Austria, the sister of Philip II. Noblewomen brought it a large collection of art.", wiki: Convent_of_Las_Descalzas_Reales}
+- {id: siete-chimeneas, name: Casa de las Siete Chimeneas, osm: w179677457, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: lead}, phases: [[1577, now, whole]], built: "16th century",
+   text: "A house of the 16th century named after its seven chimneys. In the 17th century the English envoy Sir Richard Fanshawe lived in it.", wiki: House_of_the_Seven_Chimneys}
+- {id: panaderia, name: Casa de la Panadería, osm: w254145873, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead, towers: [{at: [-19, 8], side: 6, height: 33}, {at: [19, 8], side: 6, height: 33}]}, phases: [[1619, 1672, whole], [1672, 1674, ruin], [1674, now, whole]], built: "1619, by Juan Gómez de Mora, rebuilt by Tomás Román after the fire of 1672",
+   text: "The bakers' house on the north side of the Plaza Mayor, with towers at its sides. A fire destroyed it in 1672, and it was rebuilt in seventeen months. Its front is painted with figures from mythology by Carlos Franco.", wiki: Casa_de_la_Panadería}
+- {id: carniceria, name: Casa de la Carnicería, osm: r3406930, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead, towers: [{at: [-19, 18], side: 6, height: 33}, {at: [19, 18], side: 6, height: 33}]}, phases: [[1619, now, whole]], built: "1617 to 1619, with the square",
+   text: "The butchers' house on the south side of the Plaza Mayor, facing the Panadería.", wiki: "Plaza_Mayor,_Madrid"}
+- {id: encarnacion, name: Monastery of the Incarnation, osm: r2336078, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1616, now, whole]], built: "1611 to 1616",
+   text: "A convent of Augustinian nuns founded by Queen Margaret of Austria, linked to the Alcázar by a covered passage.", wiki: Royal_Monastery_of_La_Encarnación}
+- {id: corral-principe, name: Corral del Príncipe, at: [40.41452, -3.70010], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 18, depth: 32, height: 9, porch: 3, ground: paving}, phases: [[1583, 1745, whole], [1745, now, whole, {kind: block, width: 30, depth: 40, height: 18, style: plaster}]],
+   built: "a theatre in a yard from 1583, roofed in 1745",
+   text: "One of the two open-air theatres of the Golden Age, where plays by Lope de Vega and Calderón were staged. The Teatro Español stands on its site.", wiki: "Teatro_Español_(Madrid)"}
+- {id: trinitarias, name: Convent of the Trinitarias Descalzas, osm: r2336342, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1698, now, whole]], built: "the church 1673 to 1698",
+   text: "Cervantes was buried in this convent in 1616. His bones were identified in its crypt in 2015.", wiki: Convent_of_the_Barefoot_Trinitarians}
+- {id: santa-cruz, name: Palacio de Santa Cruz, osm: r1609614, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: lead, towers: [{at: [-30, 25], side: 7, height: 32}, {at: [30, 25], side: 7, height: 32}]}, phases: [[1636, now, whole]], built: "1629 to 1636",
+   text: "Built as the court's prison, the Cárcel de Corte. It has been the Ministry of Foreign Affairs since 1901.", wiki: "Santa_Cruz_Palace,_Madrid"}
+- {id: casa-villa, name: Casa de la Villa, osm: r5297169, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: lead, towers: [{at: [-21, 20], side: 6, height: 31}, {at: [21, 20], side: 6, height: 31}]}, phases: [[1692, now, whole]], built: "1629 to 1692, begun by Juan Gómez de Mora",
+   text: "The city hall and town prison of Madrid, finished in 1692. The city council moved out to the Palacio de Cibeles, a move finished in 2011.", wiki: "Casa_de_la_Villa_(Madrid)"}
+- {id: buen-retiro, name: Palace of the Buen Retiro, at: [40.41530, -3.69120], turn: 270, rank: 1, evidence: inferred,
+   shape: {kind: palace, width: 140, depth: 110, height: 15, courts: 2, wing: 12, colour: brick, roof: lead}, phases: [[1640, 1812, whole], [1812, 1840, ruin]],
+   built: "1630 to 1640, for Philip IV",
+   text: "A second royal palace by the monastery of San Jerónimo, built by the Count-Duke of Olivares around two squares, with gardens and ponds. French troops used it as barracks from 1808 and left it so damaged that it was pulled down under Isabella II, all but two of its buildings.", wiki: Buen_Retiro_Palace}
+- {id: salon-reinos, name: Hall of Realms, osm: w90884429, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead, towers: [{at: [-44, 0], side: 9, height: 27}, {at: [44, 0], side: 9, height: 27}]}, phases: [[1635, now, whole]], built: "1630 to 1635",
+   text: "The throne room wing of the Buen Retiro, hung with paintings of Spanish victories by Velázquez and Zurbarán. It is one of two parts of the palace still standing.", wiki: Hall_of_Realms}
+- {id: cason, name: Casón del Buen Retiro, osm: w85817355, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: lead}, phases: [[1637, now, whole]], built: "17th century",
+   text: "The ballroom of the Buen Retiro, with a ceiling painted by Luca Giordano about 1694. Picasso's Guernica hung here from 1981 to 1992.", wiki: "Casón_del_Buen_Retiro"}
+- {id: san-isidro, name: Colegiata de San Isidro, osm: w86627568, turn: 290, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: tiles, towers: [{at: [-16, 38], side: 8, height: 44}, {at: [16, 38], side: 8, height: 44}], domes: [{at: [0, 5], diameter: 17, top: 50, surface: lead}]},
+   phases: [[1664, now, whole]], built: "1622 to 1664",
+   text: "The church of the Jesuits' Imperial College, which holds the remains of Saint Isidore. It was the cathedral of Madrid from 1885 until the Almudena was consecrated in 1993.", wiki: "San_Isidro,_Madrid"}
+- {id: san-gines, name: San Ginés, osm: r18316567, turn: 197, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, towers: [{at: [12, 18], side: 6, height: 32}]}, phases: [[1645, now, whole]], built: "rebuilt 1642 to 1645",
+   text: "One of the oldest parishes of Madrid, on Calle del Arenal.", wiki: "San_Ginés,_Madrid"}
+- {id: san-placido, name: San Plácido, osm: r5688491, turn: 220, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1661, now, whole]], built: "1655 to 1661",
+   text: "A convent of Benedictine nuns. Velázquez painted the Christ Crucified now in the Prado for it.", wiki: "Christ_Crucified_(Velázquez)"}
+- {id: calatravas, name: Calatravas, osm: w319031839, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles, domes: [{at: [0, -4], diameter: 11, top: 34, surface: lead}]}, phases: [[1678, now, whole]], built: "1670 to 1678",
+   text: "The church of a convent of noble nuns of the Order of Calatrava on Calle de Alcalá. Only the church is left, with a front of 1866.", wiki: "Church_of_las_Calatravas_(Madrid)"}
+
+# The Bourbons
+- {id: conde-duque, name: Cuartel del Conde-Duque, osm: r73436, turn: 117, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1730, now, whole]], built: "1717 to about 1730, by Pedro de Ribera",
+   text: "The barracks of the royal bodyguard, one of the largest buildings of the city. It is a cultural centre now.", wiki: Cuartel_del_Conde-Duque}
+- {id: hospicio, name: Hospice of San Fernando, osm: r3329299, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1726, now, whole]], built: "1721 to 1726, its gate by Pedro de Ribera",
+   text: "A poorhouse with a carved Baroque doorway. The Museum of the History of Madrid has been in it since 1929.", wiki: Madrid_History_Museum}
+- {id: palacio-real, name: Royal Palace of Madrid, osm: r30399, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 33, wall: travertine, roof: lead}, phases: [[1764, now, whole]], built: "1738 to 1755, lived in from 1764",
+   text: "Philip V had it built on the site of the Alcázar, in stone so that it could not burn. Charles III was the first king to live in it. The king uses it for state ceremonies and lives at the Zarzuela.", wiki: "Royal_Palace_of_Madrid"}
+- {id: san-cayetano, name: San Cayetano, osm: w247136937, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles, domes: [{at: [0, -6], diameter: 13, top: 42, surface: lead}]}, phases: [[1761, now, whole]], built: "1722 to 1761",
+   text: "A church on Calle de Embajadores with a front by Pedro de Ribera. It burned in 1936 and was rebuilt after the war.", wiki: "San_Cayetano_Church,_Madrid"}
+- {id: salesas, name: Salesas Reales, osm: r9190025, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead}, phases: [[1758, now, whole]], built: "1750 to 1758",
+   text: "A convent founded by Queen Barbara of Portugal, who is buried in its church with her husband Ferdinand VI. The Supreme Court sits in it now.", wiki: "Supreme_Court_(Spain)"}
+- {id: san-francisco, name: San Francisco el Grande, osm: w28702618, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, domes: [{at: [0, -6], diameter: 33, top: 58, surface: lead, lantern: 6}], towers: [{at: [-26, 24], side: 7, height: 40}, {at: [26, 24], side: 7, height: 40}]},
+   phases: [[1784, now, whole]], built: "1761 to 1784",
+   text: "A Franciscan church where, by tradition, Saint Francis founded a convent in 1217. Its dome is 33 metres across.", wiki: Royal_Basilica_of_Saint_Francis_the_Great}
+- {id: casa-correos, name: Royal House of the Post Office, osm: r4098953, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead, towers: [{at: [0, 22], side: 5, height: 28}]}, phases: [[1768, now, whole]], built: "from 1766, its clock 1866",
+   text: "Built as the post office. Under Franco it was the Ministry of the Interior, where the police held and tortured opponents of the regime. It is now the office of the President of the Community of Madrid, and its clock rings in the new year.", wiki: Royal_House_of_the_Post_Office}
+- {id: aduana, name: Real Casa de la Aduana, osm: r1609611, turn: 163, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles}, phases: [[1769, now, whole]], built: "1761 to 1769, by Sabatini",
+   text: "The royal customs house on Calle de Alcalá, the Ministry of Finance since 1845.", wiki: Real_Casa_de_la_Aduana}
+- {id: puerta-alcala, name: Puerta de Alcalá, osm: w174805987, turn: 261, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 40, depth: 10, height: 22, openings: 3}, phases: [[1778, now, whole]], built: "1769 to 1778, by Sabatini",
+   text: "A gate of five openings built for Charles III on the road to Alcalá de Henares, where the wall of 1625 ran. It stood at the edge of the city until the 1860s.", wiki: Puerta_de_Alcalá}
+- {id: sabatini, name: General Hospital of Madrid, osm: r1213832, turn: 29, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1788, now, whole]], built: "1756 to 1788, a third of Sabatini's plan",
+   text: "The city's general hospital until 1965. Since 1992 it holds the Reina Sofía museum, where Picasso's Guernica hangs.", wiki: Museo_Nacional_Centro_de_Arte_Reina_Sofía}
+- {id: cibeles-fountain, name: Fountain of Cybele, at: [40.41933, -3.69309], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1782, now, whole]], built: "designed in 1780, moved to face its square in 1895",
+   text: "The goddess Cybele on a chariot drawn by two lions, designed by Ventura Rodríguez. Real Madrid's fans celebrate their trophies around it.", wiki: Fountain_of_Cybele}
+- {id: neptune-fountain, name: Fountain of Neptune, at: [40.41526, -3.69415], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6}, phases: [[1786, now, whole]], built: "1782 to 1786",
+   text: "The second of the fountains of the Paseo del Prado designed by Ventura Rodríguez.", wiki: "Fountain_of_Neptune_(Madrid)"}
+- {id: prado, name: Prado Museum, osm: r13046997, turn: 260, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead}, phases: [[1811, now, whole]], built: "1785 to 1811, by Juan de Villanueva, opened 1819",
+   text: "Built as a museum of natural history, it opened in 1819 as a museum of the royal paintings. Its works were taken to Valencia and then Geneva during the Civil War.", wiki: Museo_del_Prado}
+- {id: observatorio, name: Royal Observatory, osm: w29471325, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 9, top: 22, surface: lead}]}, phases: [[1808, now, whole]], built: "1790 to about 1808, by Villanueva",
+   text: "The astronomical observatory on the hill of the Retiro. French troops damaged it during their occupation.", wiki: Royal_Observatory_of_Madrid}
+- {id: liria, name: Palacio de Liria, osm: w30763731, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead}, phases: [[1785, 1936, whole], [1936, 1956, ruin], [1956, now, whole]], built: "about 1770, rebuilt after the Civil War",
+   text: "The palace of the Dukes of Alba, designed by Ventura Rodríguez. It burned in 1936, in the Civil War, and the family rebuilt it.", wiki: Liria_Palace}
+- {id: buenavista, name: Palacio de Buenavista, osm: r132468, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1777, now, whole]], built: "begun 1777",
+   text: "Begun for the Duchess of Alba on a hill above Cibeles. The army has had its headquarters here since the 19th century.", wiki: Palacio_de_Buenavista}
+- {id: caballero-gracia, name: Oratory of the Caballero de Gracia, osm: r18565266, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1795, now, whole]], built: "1786 to 1795, by Villanueva",
+   text: "A small basilica by Juan de Villanueva. When the Gran Vía was opened, its apse was given a front of its own on the new street.", wiki: Oratory_of_the_Caballero_de_Gracia}
+- {id: san-antonio-florida, name: San Antonio de la Florida, osm: w1002779501, turn: 138, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 9, top: 17, surface: lead}]}, phases: [[1798, now, whole]], built: "1792 to 1798",
+   text: "A chapel by the river whose dome Goya painted in 1798. He has been buried here since 1919.", wiki: Royal_Chapel_of_St._Anthony_of_La_Florida}
+- {id: villahermosa, name: Palacio de Villahermosa, osm: r1869337, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles}, phases: [[1806, now, whole]], built: "1805 to 1806",
+   text: "A palace on the Paseo del Prado that holds the Thyssen-Bornemisza Museum since 1992.", wiki: Thyssen-Bornemisza_Museum}
+- {id: apolo-fountain, name: Fountain of Apollo, at: [40.41721, -3.69390], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6}, phases: [[1803, now, whole]], built: "1780 to 1803",
+   text: "The third fountain of the Paseo del Prado, between Cybele and Neptune.", wiki: Paseo_del_Prado}
+- {id: puerta-toledo, name: Puerta de Toledo, osm: w335232793, turn: 199, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 28, depth: 7, height: 15, openings: 3}, phases: [[1827, now, whole]], built: "1817 to 1827",
+   text: "The last of the city's gates, begun under Joseph Bonaparte's rule and finished for Ferdinand VII. It looks down the road to the bridge of Toledo.", wiki: Puerta_de_Toledo}
+- {id: puerta-san-vicente, name: Puerta de San Vicente, osm: w193326003, turn: 268, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 26, depth: 7, height: 12, openings: 3}, phases: [[1775, 1890, whole], [1995, now, whole]], built: "1775, by Sabatini; rebuilt in 1995",
+   text: "A gate towards the river and the palace's gardens. It was taken down in 1890, and a copy was put up in 1995.", wiki: Puerta_de_San_Vicente}
+
+# The 19th century
+- {id: teatro-real, name: Teatro Real, osm: w4328975, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: lead}, phases: [[1850, now, whole]], built: "1818 to 1850",
+   text: "The opera house facing the Royal Palace. It closed in 1925 after damage from the works of the metro, was a concert hall from 1966, and reopened as an opera in 1997.", wiki: "Teatro_Real"}
+- {id: congreso, name: Palacio de las Cortes, osm: r4545711, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead}, phases: [[1850, now, whole]], built: "1843 to 1850",
+   text: "The seat of the Congress of Deputies. On 23 February 1981 civil guards under Antonio Tejero held the deputies here for a night in a failed coup.", wiki: "Palacio_de_las_Cortes,_Madrid"}
+- {id: senado, name: Palace of the Senate, osm: r4008847, turn: 52, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1590, now, whole]], built: "an Augustinian college of 1590, the Senate's from 1835",
+   text: "The church and college of the Augustinians on the Plaza de la Marina Española, where Spain's upper house has met since 1835.", wiki: Palacio_del_Senado}
+- {id: salamanca-palace, name: Palace of the Marquis of Salamanca, osm: w146498993, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles}, phases: [[1858, now, whole]], built: "1846 to 1858",
+   text: "The palace of the banker who built the first railway to Aranjuez and the quarter that bears his name.", wiki: "José_de_Salamanca,_Marquess_of_Salamanca"}
+- {id: cuartel-montana, name: Cuartel de la Montaña, at: [40.42390, -3.71760], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 200, depth: 90, height: 16, courts: 2, wing: 14, colour: plaster, roof: tiles}, phases: [[1863, 1936, whole], [1936, 1960, ruin]],
+   built: "begun 1860",
+   text: "Army barracks on the Montaña del Príncipe Pío. When the army rose against the Republic in July 1936, the rebels shut themselves in here and were overrun by crowds and loyal troops on 20 July.", wiki: Siege_of_the_Montaña_Barracks}
+- {id: biblioteca, name: National Library and Museums, osm: r4099126, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1892, now, whole]], built: "1866 to 1892",
+   text: "Built for the National Library, the National Archaeological Museum and other museums on the Paseo de Recoletos.", wiki: Biblioteca_Nacional_de_España}
+- {id: palacio-velazquez, name: Palacio de Velázquez, osm: w23595002, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: lead}, phases: [[1883, now, whole]], built: "1881 to 1883, by Ricardo Velázquez Bosco",
+   text: "A hall of brick, iron and glass built for the National Exhibition of Mining in the Retiro.", wiki: "Palacio_de_Velázquez"}
+- {id: palacio-cristal, name: Palacio de Cristal, osm: w23596451, turn: 38, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat, domes: [{at: [0, 0], diameter: 14, top: 24}]}, phases: [[1887, now, whole]], built: "1887",
+   text: "A greenhouse of iron and glass built for the Exhibition of the Philippines in the Retiro, beside a pond made for it.", wiki: Palacio_de_Cristal_del_Retiro}
+- {id: linares, name: Palacio de Linares, osm: r4661214, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead}, phases: [[1900, now, whole]], built: "1877 to 1900",
+   text: "The palace of a banker on the Plaza de Cibeles, now the Casa de América.", wiki: Palace_of_Linares}
+- {id: banco-espana, name: Bank of Spain, osm: r2614014, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, roof: lead}, phases: [[1891, now, whole]], built: "1884 to 1891, enlarged several times to 2006",
+   text: "The seat of the central bank on the corner of Alcalá and the Paseo del Prado. The gold reserves in its vaults were shipped to Moscow in 1936.", wiki: Bank_of_Spain_Building}
+- {id: atocha-shed, name: Atocha station, osm: w307557629, turn: 331, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 50, depth: 152, height: 27, spans: 1, face: brick}, phases: [[1892, now, whole]], built: "1892, by Alberto de Palacio, after a fire in the first station of 1851",
+   text: "The iron and glass hall of the station of the railway to Andalusia. Since 1992 it holds a garden of tropical plants, and trains leave from new halls behind it.", wiki: Madrid_Atocha_railway_station}
+- {id: principe-pio, name: Estación del Norte, osm: w28998678, turn: 136, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1882, now, whole]], built: "1882",
+   text: "The station of the railway to the north, below the Cuartel de la Montaña. Its iron hall now covers a shopping centre and a stop of the metro and suburban trains.", wiki: "Príncipe_Pío_(Madrid_Metro)"}
+- {id: tapices, name: Royal Tapestry Factory, osm: w30759780, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1889, now, whole]], built: "1889; the factory itself was founded in 1721",
+   text: "The royal factory that wove tapestries after cartoons by Goya and others. It moved to this brick building near Atocha in 1889.", wiki: Royal_Tapestry_Factory}
+- {id: academia, name: Royal Spanish Academy, osm: w85518565, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1894, now, whole]], built: "1891 to 1894",
+   text: "The seat of the academy of the Spanish language, on land of the old Buen Retiro.", wiki: Royal_Spanish_Academy}
+- {id: fomento, name: Palacio de Fomento, osm: w28684061, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: lead}, phases: [[1897, now, whole]], built: "1893 to 1897, by Ricardo Velázquez Bosco",
+   text: "Built for the Ministry of Public Works, it holds the Ministry of Agriculture. Sculptures by Agustín Querol crown its front.", wiki: "Ministry_of_Agriculture_(Spain)"}
+- {id: caixaforum, name: CaixaForum Madrid, osm: w286816147, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: lead}, phases: [[1899, 2008, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [2008, now, whole]], built: "a power station of 1899, rebuilt by Herzog & de Meuron 2001 to 2008",
+   text: "The brick walls of the Mediodía power station, lifted off the ground and topped with rusted iron. A garden covers the wall beside it.", wiki: CaixaForum_Madrid}
+- {id: ateneo, name: Ateneo de Madrid, osm: w235504227, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1884, now, whole]], built: "1884",
+   text: "A cultural society with a library and a lecture hall on Calle del Prado.", wiki: Ateneo_de_Madrid}
+
+# The new city of the 20th century
+- {id: metropolis, name: Metrópolis Building, osm: r4655046, turn: 247, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 14], diameter: 12, top: 49, surface: lead}]}, phases: [[1911, now, whole]], built: "1907 to 1911",
+   text: "Built for an insurance company on the corner where the Gran Vía meets Calle de Alcalá. A winged Victory stands on its dome.", wiki: "Metropolis_Building,_Madrid"}
+- {id: casino, name: Casino de Madrid, osm: r19697711, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead}, phases: [[1910, now, whole]], built: "1903 to 1910",
+   text: "A gentlemen's club on Calle de Alcalá.", wiki: Casino_de_Madrid}
+- {id: ritz, name: Hotel Ritz, osm: r3888654, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1910, now, whole]], built: "1908 to 1910",
+   text: "A hotel built at the wish of Alfonso XIII by the Plaza de la Lealtad. During the Civil War it was a hospital, where the anarchist Buenaventura Durruti died in November 1936.", wiki: "Mandarin_Oriental_Ritz,_Madrid"}
+- {id: san-miguel, name: Mercado de San Miguel, osm: w4518846, turn: 166, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: glass, roof: lead}, phases: [[1916, now, whole]], built: "1913 to 1916",
+   text: "An iron market hall on the square of a church that was pulled down in 1809.", wiki: Market_of_San_Miguel}
+- {id: cervantes, name: Edificio de las Cariátides, osm: w4487669, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead}, phases: [[1918, now, whole]], built: "1911 to 1918, by Antonio Palacios",
+   text: "Built for a bank with caryatids on its front. The Instituto Cervantes, which teaches Spanish abroad, has its seat here.", wiki: Instituto_Cervantes}
+- {id: cibeles, name: Palacio de Cibeles, osm: w16322055, turn: 300, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 34, wall: travertine, roof: lead, towers: [{at: [0, 50], side: 13, height: 70}]}, phases: [[1919, now, whole]], built: "1907 to 1919, by Antonio Palacios and Joaquín Otamendi",
+   text: "Built as the Palace of Communications for the post and the telegraph. The city council moved into it in 2007.", wiki: Palacio_de_Cibeles}
+- {id: matadero, name: Matadero, at: [40.39155, -3.69773], turn: 44, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 240, depth: 170, height: 11, count: 12}, phases: [[1925, now, whole]], built: "1911 to 1925, by Luis Bellido",
+   text: "The city's slaughterhouse and cattle market, in brick pavilions by the Manzanares. It closed in 1996 and is an arts centre now.", wiki: Matadero_Madrid}
+- {id: circulo, name: Círculo de Bellas Artes, osm: w4291319, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: travertine, roof: flat, towers: [{at: [0, 0], side: 14, height: 62}]}, phases: [[1926, now, whole]], built: "1919 to 1926, by Antonio Palacios",
+   text: "The building of an arts society on Calle de Alcalá. A bronze Minerva stands on its tower.", wiki: "Círculo_de_Bellas_Artes"}
+- {id: telefonica, name: Telefónica Building, at: [40.42010, -3.70170], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 50, height: 89, form: stepped}, phases: [[1929, now, whole]], built: "1926 to 1929",
+   text: "The tallest building in Europe when it was finished, on the Gran Vía. In the siege the rebels' guns used it as a mark, and people called the street the avenue of howitzers.", wiki: Telefónica_Building}
+- {id: prensa, name: Palacio de la Prensa, osm: w140780178, turn: 141, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 58, wall: brick, roof: flat}, phases: [[1929, now, whole]], built: "1925 to 1929",
+   text: "Built for the press association on the Plaza del Callao, with a cinema below and flats above.", wiki: Palacio_de_la_Prensa}
+- {id: carrion, name: Edificio Carrión, osm: r4292199, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 46, wall: brick, roof: flat, towers: [{at: [-6, 14], side: 12, height: 62}]}, phases: [[1933, now, whole]], built: "1931 to 1933",
+   text: "A building of offices, a hotel and the Capitol cinema on the corner of the Gran Vía and Calle de Jacometrezo, with a curved prow under a neon sign.", wiki: "Edificio_Capitol"}
+- {id: las-ventas, name: Las Ventas, at: [40.43227, -3.66340], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: amphitheatre, length: 115, width: 115, height: 20, arena: [60, 60], storeys: 3}, phases: [[1931, now, whole]], built: "1922 to 1929, the first bullfight 1931",
+   text: "The city's bullring, built in brick and tile in the neo-Mudéjar style.", wiki: Las_Ventas}
+- {id: casa-velazquez, name: Casa de Velázquez, osm: r2027963, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1935, 1936, whole], [1936, 1959, ruin], [1959, now, whole]], built: "1928 to 1935, rebuilt in 1959",
+   text: "The French academy in Madrid, in the University City. It was destroyed in the fighting of November 1936 and built again as it had been.", wiki: "Casa_de_Velázquez"}
+- {id: carcel-modelo, name: Cárcel Modelo, at: [40.43360, -3.71990], turn: 332, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 180, depth: 150, height: 14, courts: 4, wing: 12, colour: brick, roof: tiles}, phases: [[1884, 1939, whole]], built: "1877 to 1884",
+   text: "The city's main prison, with wings around a central hall. In November 1936 Republican militias took prisoners from it and killed them at Paracuellos. It was pulled down after the war.", wiki: Cárcel_Modelo}
+- {id: almudena, name: Almudena Cathedral, osm: r75658, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, towers: [{at: [-17, 44], side: 9, height: 58}, {at: [17, 44], side: 9, height: 58}], domes: [{at: [0, -2], diameter: 21, top: 72, surface: lead, lantern: 6}]},
+   phases: [[1890, 1993, early, {kind: outline, height: 8, wall: travertine, roof: flat}], [1993, now, whole]], built: "begun 1883, left during the Civil War, built 1950 to 1993",
+   text: "The cathedral of Madrid, facing the Royal Palace. It was begun as a neo-Gothic church, finished in a classical style, and consecrated by Pope John Paul II in 1993.", wiki: Almudena_Cathedral}
+
+# The Civil War, the dictatorship and today
+- {id: cerro-angeles, name: Monument to the Sacred Heart, at: [40.30880, -3.68620], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 14, height: 28}, phases: [[1919, 1936, whole], [1936, 1965, ruin], [1965, now, whole]], built: "1919, rebuilt 1944 to 1965",
+   text: "A statue of Christ on the Cerro de los Ángeles, said to be the centre of the Iberian Peninsula. Militiamen shot at it and blew it up in 1936. A new monument was finished beside the ruins in 1965.", wiki: "Cerro_de_los_Ángeles"}
+- {id: air-ministry, name: Air Ministry, osm: r4428624, turn: 152, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: brick, roof: lead}, phases: [[1957, now, whole]], built: "1943 to 1957",
+   text: "Built for the air force on the site of the Cárcel Modelo, in the style of El Escorial, with slate spires.", wiki: General_Headquarters_of_the_Air_and_Space_Force}
+- {id: arco-victoria, name: Arco de la Victoria, osm: w193326001, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 28, depth: 10, height: 49, openings: 1}, phases: [[1956, now, whole]], built: "1950 to 1956",
+   text: "An arch put up by the Franco regime to mark its victory in the Civil War, at the gate of the University City where the front line ran.", wiki: Arco_de_la_Victoria}
+- {id: moncloa, name: Palacio de la Moncloa, osm: r8170494, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1660, 1936, whole], [1936, 1953, ruin], [1953, now, whole]], built: "17th century; rebuilt 1949 to 1953",
+   text: "A country house on the hill west of the city, ruined in the fighting of 1936 and rebuilt. It has been the seat of the head of government since 1977.", wiki: Palace_of_Moncloa}
+- {id: edificio-espana, name: Edificio España, osm: w49031978, turn: 235, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 46, depth: 105, height: 117, form: stepped}, phases: [[1953, now, whole]], built: "1948 to 1953",
+   text: "A tower of flats, offices and a hotel on the Plaza de España. It was rebuilt inside behind its front from 2017 to 2019.", wiki: Edificio_España}
+- {id: torre-madrid, name: Torre de Madrid, osm: r4085065, turn: 238, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 60, height: 142, form: stepped}, phases: [[1957, now, whole]], built: "1954 to 1957",
+   text: "A tower of concrete beside the Edificio España, 142 metres high. It was the tallest building in Spain until Torrespaña rose in 1982.", wiki: Torre_de_Madrid}
+- {id: bernabeu, name: Santiago Bernabéu Stadium, at: [40.45305, -3.68829], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 240, width: 200, height: 45, field: [105, 68], roof: true},
+   phases: [[1947, 2019, whole, {kind: stadium, length: 230, width: 190, height: 32, field: [105, 68]}], [2019, now, whole]], built: "1944 to 1947, rebuilt with a roof 2019 to 2024",
+   text: "Real Madrid's stadium on the Paseo de la Castellana, named after the club's president. It hosted the final of the 1982 World Cup.", wiki: "Bernabéu_(stadium)"}
+- {id: calderon, name: Vicente Calderón Stadium, at: [40.40180, -3.72060], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 220, width: 170, height: 28, field: [105, 68]}, phases: [[1966, 2019, whole]], built: "1961 to 1966, pulled down 2019 to 2020",
+   text: "Atlético Madrid's stadium on the bank of the Manzanares, with one stand over the M-30 ring road. The club left it in 2017.", wiki: Vicente_Calderón_Stadium}
+- {id: metropolitano, name: Metropolitano Stadium, osm: w458731140, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 270, width: 230, height: 46, field: [105, 68], roof: true},
+   phases: [[1994, 2017, whole, {kind: stadium, length: 200, width: 150, height: 25, field: [105, 68]}], [2017, now, whole]], built: "1994 as an athletics stadium, rebuilt 2014 to 2017",
+   text: "Atlético Madrid's stadium since 2017, built around the stand of the old Estadio de la Peineta.", wiki: Metropolitano_Stadium}
+- {id: palacio-deportes, name: Palacio de los Deportes, osm: w15808330, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1960, 2001, whole, {kind: outline, height: 24, wall: concrete, roof: flat}], [2005, now, whole]], built: "1960, rebuilt 2002 to 2005 after a fire",
+   text: "A sports and concert arena in the Salamanca district. The first hall burned in 2001.", wiki: Palacio_de_Deportes_de_la_Comunidad_de_Madrid}
+- {id: torres-blancas, name: Torres Blancas, osm: w316214025, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 71, wall: concrete, roof: flat}, phases: [[1969, now, whole]], built: "designed in 1961 by Francisco Javier Sáenz de Oiza, finished 1969",
+   text: "A tower of flats in rough concrete with round balconies, on the road out to Barajas.", wiki: Torres_Blancas}
+- {id: torrespana, name: Torrespaña, at: [40.42085, -3.66270], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tvtower, diameter: 14, height: 231, pod: [114, 140, 26]}, phases: [[1982, now, whole]], built: "1981 to 1982",
+   text: "The television tower of the state broadcaster, built for the World Cup of 1982. Madrileños call it the Pirulí, a lollipop.", wiki: Torrespaña}
+- {id: torre-bbva, name: Torre BBVA, osm: w11090048, turn: 273, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 107, wall: glass, roof: flat}, phases: [[1981, now, whole]], built: "1971 to 1981, by Sáenz de Oiza",
+   text: "A bank's tower in copper-coloured steel and glass in the business district of AZCA.", wiki: Torre_BBVA}
+- {id: torre-europa, name: Torre Europa, osm: w11089756, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 121, wall: concrete, roof: flat}, phases: [[1985, now, whole]], built: "1974 to 1985",
+   text: "An office tower in AZCA, across the Castellana from the Bernabéu.", wiki: Torre_Europa}
+- {id: torre-picasso, name: Torre Picasso, osm: w11089668, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 157, wall: concrete, roof: flat}, phases: [[1988, now, whole]], built: "1982 to 1988, by Minoru Yamasaki",
+   text: "An office tower by Minoru Yamasaki, the architect of New York's World Trade Center. It was the tallest building in Madrid from 1988 to 2007.", wiki: Torre_Picasso}
+- {id: colon, name: Torres de Colón, osm: w336755231, turn: 107, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 116, wall: glass, roof: flat}, phases: [[1976, now, whole]], built: "1967 to 1976",
+   text: "Two office towers on the Plaza de Colón. Until a renovation from 2020 to 2024 a green crown shaped like a plug joined their tops, and people called them the Plug.", wiki: Torres_de_Colón}
+- {id: kio-east, name: Gate of Europe, east tower, osm: w11103227, turn: 191, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 36, depth: 36, height: 115, form: wedge}, phases: [[1996, now, whole]], built: "1989 to 1996",
+   text: "One of two towers leaning towards each other at 15 degrees over the Plaza de Castilla.", wiki: Gate_of_Europe}
+- {id: kio-west, name: Gate of Europe, west tower, osm: w965429323, turn: 11, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 36, depth: 36, height: 115, form: wedge}, phases: [[1996, now, whole]], built: "1989 to 1996",
+   text: "The western of the two leaning towers on the Plaza de Castilla.", wiki: Gate_of_Europe}
+- {id: faro-moncloa, name: Faro de Moncloa, osm: r4101237, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tvtower, diameter: 8, height: 110, pod: [90, 100, 20]}, phases: [[1992, now, whole]], built: "1992",
+   text: "A lookout tower of steel built when Madrid was European Capital of Culture in 1992.", wiki: Faro_de_Moncloa}
+- {id: mosque-m30, name: Islamic Cultural Centre, osm: r168021, turn: 104, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat, minarets: [{at: [-25, 20], height: 30}]}, phases: [[1992, now, whole]], built: "1988 to 1992",
+   text: "The largest mosque of Madrid, beside the M-30 ring road.", wiki: Madrid_Central_Mosque}
+- {id: debod, name: Temple of Debod, osm: r6432785, turn: 258, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: flat}, phases: [[1972, now, whole]], built: "2nd century BCE in Nubia, rebuilt in Madrid 1970 to 1972",
+   text: "An Egyptian temple given to Spain for its help in saving the monuments of Nubia from the Aswan dam. It stands where the Cuartel de la Montaña stood.", wiki: Temple_of_Debod}
+- {id: torre-moeve, name: Torre Moeve, osm: w188396764, turn: 282, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 248, wall: glass, roof: flat}, phases: [[2008, now, whole]], built: "2004 to 2008, by Norman Foster",
+   text: "The southern of the Four Towers, by Norman Foster, with its top floors left open as a frame. Its name changes with the company that rents it.", wiki: Torre_Moeve}
+- {id: torre-pwc, name: Torre PwC, osm: w98280725, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 236, wall: glass, roof: flat}, phases: [[2008, now, whole]], built: "2004 to 2008",
+   text: "The second of the Four Towers, built for Sacyr, with a hotel on its upper floors.", wiki: Torre_PwC}
+- {id: torre-cristal, name: Torre de Cristal, osm: w979555466, turn: 282, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 249, wall: glass, roof: flat}, phases: [[2008, now, whole]], built: "2004 to 2008, by César Pelli",
+   text: "The tallest building in Spain, with a winter garden at its top.", wiki: Torre_de_Cristal}
+- {id: torre-emperador, name: Torre Emperador Castellana, osm: w98280735, turn: 282, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 230, wall: glass, roof: flat}, phases: [[2008, now, whole]], built: "2004 to 2008, by Pei Cobb Freed",
+   text: "The northern of the Four Towers, designed by Henry N. Cobb. Its plan changes from a square at its foot to two curves at its top. It was called Torre Espacio at first.", wiki: Torre_Emperador}
+- {id: caleido, name: Torre Caleido, osm: w762323937, turn: 282, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat, towers: [{at: [0, 80], side: 30, height: 181}]}, phases: [[2021, now, whole]], built: "2016 to 2021",
+   text: "The fifth tower of the business district on the Castellana, on a low building of shops and a university.", wiki: Cuatro_Torres_Business_Area}
+
+# Royal seats in the country
+- {id: el-pardo, name: Royal Palace of El Pardo, osm: r18324181, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: lead}, phases: [[1558, now, whole]], built: "1547 to 1558, rebuilt after a fire in 1604 and enlarged from 1772",
+   text: "A royal hunting palace in the oak woods north of the city. Franco lived here from the end of the Civil War until his death in 1975.", wiki: Royal_Palace_of_El_Pardo}
+- {id: zarzuela, name: Palacio de la Zarzuela, osm: w663941937, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1634, 1936, whole], [1936, 1958, ruin], [1958, now, whole]], built: "1627 to 1634, rebuilt in 1958",
+   text: "A hunting lodge of Philip IV, whose court plays with song gave their name to the zarzuela. Juan Carlos lived here from 1962 to 2020, as prince and then as king.", wiki: Palace_of_Zarzuela}
+- {id: alfonso-xii, name: Monument to Alfonso XII, at: [40.41733, -3.68307], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: colonnade, length: 86, width: 40, height: 12, deep: 6}, phases: [[1922, now, whole]], built: "1902 to 1922",
+   text: "A colonnade and an equestrian statue of the king on the bank of the great pond of the Retiro.", wiki: Monument_to_Alfonso_XII}

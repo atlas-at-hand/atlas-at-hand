@@ -155,6 +155,8 @@ class ObservationSet(_Strict):
     epoch_assumed: bool
     attribution: str
     citation: str
+    # The terms the GeoJSON is published under, with a link. None in releases made before it was recorded.
+    licence: str | None = None
     publishable: bool
     # GeoJSON FeatureCollection, relative to the release directory.
     path: str
@@ -207,9 +209,9 @@ def write_product(release_dir: Path, product: Product) -> None:
 
 
 # Reconstructions in order of preference. The web app shows the first one that
-# has a layer unless the user picks another. ICE-6G_C is the baseline because
+# has a layer unless the user picks another. ICE-7G_NA is the baseline because
 # it has the most products; unlisted reconstructions come after, by id.
-RECONSTRUCTION_ORDER = ("ice-6g_c", "glac-1d")
+RECONSTRUCTION_ORDER = ("ice-7g_na", "paleomist")
 
 
 def _product_order(product: "Product") -> tuple[int, str]:

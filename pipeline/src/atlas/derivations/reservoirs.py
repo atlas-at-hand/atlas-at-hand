@@ -34,8 +34,13 @@ SMALLEST = 2
 LOW_DAM = 10
 # Countries full of natural lakes with dams, where one without a known height says too little.
 LAKE_LAND = {"Canada", "Finland", "Norway", "Sweden"}
-# Large natural lakes with a higher dam, which the database does not mark.
-NATURAL = {"Arrow", "Cedar", "Hongze", "Kempt", "Kovdozero", "Lac-Walker", "Menihek", "Ondozero", "Preissac"}
+# Large natural lakes with a higher dam or weir that regulates them, which the database does not mark. It marks Lake
+# Victoria (Owen Falls), Ontario, Baikal, Onega, Vänern, Saimaa and Winnipeg, and has no outline for Lake Tana, so they stay
+# anyway. The names from Flathead Lake on were checked among the removed reservoirs of more than 100 km² with dams up to
+# 35 m, and among those named as lakes. Jackson Lake in Wyoming is one too, but the name also belongs to two reservoirs elsewhere in the United States.
+NATURAL = {"Arrow", "Cedar", "Hongze", "Kempt", "Kovdozero", "Lac-Walker", "Menihek", "Ondozero", "Preissac",
+           "Flathead Lake", "Pend Oreille Lake", "Coeur d'Alene Lake", "Lake Chelan", "Lake Kissimmee", "Great Lake",
+           "Red Indian", "Storuman", "Torrojen", "Altevatn", "Pyhajarvi"}
 # Lakes that spilled from reservoirs and are not in the database: west, south, east and north of a box around them, and their
 # year. The Toshka Lakes took the overflow of Lake Nasser, and Aydar that of Chardara.
 SPILLED = (((29.8, 22.6, 31.45, 23.75), 1998), ((65.9, 40.45, 67.9, 41.3), 1969))

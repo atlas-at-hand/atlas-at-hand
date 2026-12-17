@@ -1,0 +1,462 @@
+# The landmarks of Amsterdam, with the recipe each one is drawn from (web/src/city/landmarks.ts, london.ts and
+# amsterdam.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines of what
+# stands come from OpenStreetMap. What is gone is placed from published plans and descriptions, to about 30 metres at
+# best. Heights marked as estimates in the texts are estimates; the rest are those published for the building.
+# New here: windmills, eight-sided on a brick foot or thatched, with four sails.
+
+# The medieval town
+- {id: oude-kerk, name: Oude Kerk, osm: w57857592, turn: 266, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 50, depth: 80, height: 24, side: 10, top: 67, tip: stages, brick: true},
+   phases: [[1306, 1400, whole, {kind: steeple, width: 18, depth: 40, height: 13, side: 7, top: 30, tip: spire, brick: true}],
+     [1400, 1565, whole, {kind: steeple, width: 40, depth: 75, height: 20, side: 9, top: 45, tip: spire, brick: true}], [1565, now, whole]],
+   built: "consecrated in 1306, grown into a hall church until the 1550s, its tower top 1565",
+   text: "The oldest building of the city. A wooden chapel on the dike stood here in the 13th century. The church grew for 250 years, and its tower of about 70 metres was finished in 1565.", wiki: Oude_Kerk,_Amsterdam}
+- {id: nieuwe-kerk, name: Nieuwe Kerk, osm: w220749328, turn: 231, rank: 1, evidence: standing,
+   shape: {kind: church, width: 40, depth: 94, height: 32, transept: 63, brick: true, roof: lead},
+   phases: [[1408, now, whole]], built: "consecrated in 1408, rebuilt after the fires of 1421, 1452 and 1645",
+   text: "The second parish church, on the Dam. Its great tower of the 1640s never rose above its base, so it has only a turret on its roof. Dutch kings and queens are inaugurated here.", wiki: Nieuwe_Kerk_(Amsterdam)}
+- {id: heilige-stede, name: Heilige Stede, at: [52.37023, 4.89186], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 14, depth: 40, height: 16, brick: true},
+   phases: [[1347, 1908, whole]], built: "1347, rebuilt after the fires of 1421 and 1452",
+   text: "A chapel built where the Miracle of Amsterdam was said to have happened in 1345. Pilgrims came to it until the Alteration of 1578. It was demolished in 1908. Its size here is an estimate.", wiki: Heilige_Stede}
+- {id: old-town-hall, name: Old town hall, at: [52.37311, 4.89120], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 32, height: 13, style: brick},
+   phases: [[1395, 1652, whole]], built: "about 1395, enlarged with neighbouring houses",
+   text: "The medieval town hall on the Dam, a group of brick buildings with stepped gables. It burned on 7 July 1652, while the new town hall was going up behind it. Its size and shape here are estimates.", wiki: Royal_Palace_of_Amsterdam}
+- {id: begijnhof-church, name: English Reformed Church, osm: w57858493, turn: 255, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 36, height: 14, side: 5, top: 24, tip: spire, brick: true},
+   phases: [[1419, now, whole]], built: "14th century, rebuilt after 1421",
+   text: "The beguines' church in the Begijnhof, a court of houses behind the Spui. Presbyterians from England and Scotland have used it since 1607.", wiki: English_Reformed_Church,_Amsterdam}
+- {id: houten-huys, name: Het Houten Huys, osm: w266903979, turn: 75, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1528, now, whole]], built: "about 1528",
+   text: "One of two houses in Amsterdam with a wooden front. The city banned fronts of wood after the great fires of the 15th century.", wiki: Begijnhof,_Amsterdam}
+- {id: agnietenkapel, name: Agnietenkapel, osm: w158853695, turn: 105, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 27, height: 15, side: 4, top: 20, tip: spire, brick: true},
+   phases: [[1470, now, whole]], built: "1470",
+   text: "The chapel of the convent of St Agnes. The Athenaeum Illustre, from which the University of Amsterdam grew, taught here from 1632.", wiki: Agnietenkapel}
+- {id: walloon-church, name: Walloon Church, osm: w158206091, turn: 293, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 45, height: 15, side: 5, top: 22, tip: spire, brick: true},
+   phases: [[1496, now, whole]], built: "1490s",
+   text: "The chapel of a friary, given to Protestants who fled from the Southern Netherlands in 1586.", wiki: Walloon_Church,_Amsterdam}
+- {id: olofskapel, name: Sint-Olofskapel, at: [52.37611, 4.90000], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 14, side: 5, top: 22, tip: spire, brick: true},
+   phases: [[1450, now, whole]], built: "1440 to 1450",
+   text: "A chapel built against the Sint Olofspoort, a gate on the Zeedijk that was pulled down in 1618.", wiki: Zeedijk}
+
+# The walls and gates of 1482 to 1494, and what was built on them
+- {id: waag, name: Waag, osm: w57857390, turn: 334, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 13, cones: true, towers: [[52.37292, 4.90022, 7, 25], [52.37290, 4.90047, 6, 22], [52.37278, 4.90055, 5, 19], [52.37264, 4.90046, 6, 22], [52.37263, 4.90019, 6, 22]]},
+   phases: [[1488, now, whole]], built: "begun in 1488 as the Sint Antoniespoort, a weigh house from 1617",
+   text: "A gate of the town wall with round towers, now the oldest building of the city that is not a church. When the wall came down it became the weigh house, and the guild of surgeons dissected bodies in its upper room.", wiki: Waag_(Amsterdam)}
+- {id: schreierstoren, name: Schreierstoren, osm: w57859248, turn: 21, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 20, cap: cone, stone: red},
+   phases: [[1487, now, whole]], built: "about 1487",
+   text: "A tower of the town wall where the IJ met the moat on the east. Henry Hudson sailed from near here in 1609 on the voyage that took him up the river now named after him.", wiki: Schreierstoren}
+- {id: munttoren, name: Munttoren, osm: w57862728, turn: 146, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 8, height: 35, steps: 3},
+   phases: [[1487, 1618, whole, {kind: gate, width: 12, depth: 14, height: 12, tower: 18}], [1620, now, whole]],
+   built: "about 1487 as the Regulierspoort, its spire 1620",
+   text: "What is left of the Regulierspoort, a gate in the town wall that burned in 1618. Hendrick de Keyser gave the tower its open spire. Coins were struck here in 1672 and 1673, when the French held Utrecht.", wiki: Munttoren}
+- {id: montelbaanstoren, name: Montelbaanstoren, osm: w57864086, turn: 9, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 48, cap: cone, stone: red},
+   phases: [[1516, 1606, whole, {kind: spire, diameter: 11, height: 20, cap: none, stone: red}], [1606, now, whole]],
+   built: "1516, its spire 1606",
+   text: "A tower on the Oudeschans, built to guard the Lastage. Hendrick de Keyser added an open wooden spire in 1606 that brings it to 48 metres.", wiki: Montelbaanstoren}
+- {id: haringpakkerstoren, name: Haringpakkerstoren, at: [52.37917, 4.89528], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 9, height: 45, steps: 3},
+   phases: [[1482, 1606, whole, {kind: tower, side: 9, height: 20}], [1606, 1829, whole]], built: "about 1482, its spire 1606",
+   text: "A tower of the town wall where the Singel met the IJ, with a spire added in 1606. It was pulled down in 1829. Its height is an estimate.", wiki: Walls_of_Amsterdam}
+- {id: jan-roodenpoortstoren, name: Jan Roodenpoortstoren, at: [52.37444, 4.88972], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 9, height: 54, steps: 3},
+   phases: [[1482, 1616, whole, {kind: gate, width: 10, depth: 12, height: 12, tower: 18}], [1616, 1829, whole]], built: "about 1482 as a gate, its spire 1616",
+   text: "A gate tower on the Singel. When the town grew past it, it got a spire of almost 55 metres. It was pulled down in 1829.", wiki: Walls_of_Amsterdam}
+- {id: haarlemmerpoort-old, name: Haarlemmerpoort, at: [52.38050, 4.89120], turn: 300, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 14, height: 12, tower: 18},
+   phases: [[1482, 1615, whole]], built: "1482",
+   text: "The gate of the town wall towards Haarlem, where the Haarlemmerstraat crosses the Singel. Its place and size here are estimates.", wiki: Walls_of_Amsterdam}
+- {id: heiligewegspoort, name: Heiligewegspoort, at: [52.36740, 4.88990], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 14, height: 12, tower: 18},
+   phases: [[1482, 1664, whole]], built: "1482, rebuilt in stone in 1637",
+   text: "The gate at the end of the Heiligeweg, the pilgrims' road to the Heilige Stede. It was pulled down in 1664.", wiki: Walls_of_Amsterdam}
+
+# The Golden Age
+- {id: royal-palace, name: Royal Palace, osm: r3580875, turn: 271, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 29, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 11, top: 51, lantern: 6, surface: lead}]},
+   phases: [[1655, now, whole]], built: "1648 to 1665, by Jacob van Campen; opened 1655",
+   text: "The town hall of the Golden Age, built of sandstone on 13,659 wooden piles. Louis Napoleon made it his palace in 1808, and it has belonged to the Crown since. The height of its cupola is an estimate.", earlier: [Town Hall, 1808], wiki: Royal_Palace_of_Amsterdam}
+- {id: zuiderkerk, name: Zuiderkerk, osm: w114120359, turn: 209, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 28, depth: 44, height: 22, side: 9, top: 68, tip: stages, brick: true},
+   phases: [[1611, 1614, whole, {kind: steeple, width: 28, depth: 44, height: 22, side: 9, top: 30, tip: none, brick: true}], [1614, now, whole]],
+   built: "1603 to 1611, its tower 1614, by Hendrick de Keyser",
+   text: "The first church in the city built for Protestant worship. Rembrandt lived around the corner and buried three of his children here.", wiki: Zuiderkerk}
+- {id: westerkerk, name: Westerkerk, osm: w99205257, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 29, depth: 58, height: 22, side: 11, top: 87, tip: stages, brick: true},
+   phases: [[1631, 1638, whole, {kind: steeple, width: 29, depth: 58, height: 22, side: 11, top: 30, tip: none, brick: true}], [1638, now, whole]],
+   built: "1620 to 1631, its tower 1638",
+   text: "The church of the new canal ring, with the tallest tower of the city at 87 metres, crowned with the imperial crown of Maximilian. Rembrandt was buried here in 1669. Anne Frank heard its bells from her hiding place.", wiki: Westerkerk}
+- {id: noorderkerk, name: Noorderkerk, osm: w220961710, turn: 346, rank: 2, evidence: standing,
+   shape: {kind: church, width: 20, depth: 45, height: 22, transept: 42, brick: true},
+   phases: [[1623, now, whole]], built: "1620 to 1623",
+   text: "A church in the shape of a Greek cross for the poor people of the Jordaan, after a design by Hendrick de Keyser.", wiki: Noorderkerk}
+- {id: oosterkerk, name: Oosterkerk, osm: w57862114, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: church, width: 18, depth: 39, height: 20, transept: 36, brick: true},
+   phases: [[1671, now, whole]], built: "1669 to 1671",
+   text: "The church of the islands in the east, where the yards of the Admiralty and the VOC were.", wiki: Oosterkerk,_Amsterdam}
+- {id: amstelkerk, name: Amstelkerk, osm: w57862594, turn: 163, rank: 3, evidence: standing,
+   shape: {kind: block, width: 28, depth: 28, height: 12, style: plaster, roof: hip},
+   phases: [[1670, now, whole]], built: "1668 to 1670",
+   text: "A wooden preaching hall, 100 by 100 feet, meant to stand until a stone church was built. It never was.", wiki: Amstelkerk}
+- {id: ronde-lutherse-kerk, name: Ronde Lutherse Kerk, osm: w22100190, turn: 1, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: lead, domes: [{at: [0, 0], diameter: 30, top: 42, lantern: 6, surface: lead}]},
+   phases: [[1671, now, whole]], built: "1671, by Adriaan Dortsman, rebuilt after a fire in 1822",
+   text: "A round church of the Lutherans under a copper dome, on the Singel.", wiki: Ronde_Lutherse_Kerk}
+- {id: beurs-de-keyser, name: Exchange of Hendrick de Keyser, at: [52.37165, 4.89328], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 35, depth: 60, height: 10, porch: 5, ground: paving},
+   phases: [[1611, 1838, whole]], built: "1608 to 1611",
+   text: "The first building in the city for its exchange, a court with arcades built over the Rokin. It sank on its piles and was pulled down from 1836. Its size here is an estimate.", wiki: Amsterdam_Stock_Exchange}
+- {id: oost-indisch-huis, name: Oost-Indisch Huis, osm: r3584291, turn: 30, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: tiles},
+   phases: [[1606, now, whole]], built: "1606",
+   text: "The head office of the Dutch East India Company, the VOC, founded in 1602. The University of Amsterdam uses it now.", wiki: Oost-Indisch_Huis}
+- {id: west-indisch-huis, name: West-Indisch Huis, osm: r3580649, turn: 23, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles},
+   phases: [[1617, now, whole]], built: "1617",
+   text: "The house of the West India Company, which ran New Netherland and took part in the Atlantic slave trade.", wiki: West-Indisch_Huis}
+- {id: zeemagazijn, name: "'s Lands Zeemagazijn", osm: r3604837, turn: 62, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles},
+   phases: [[1656, now, whole]], built: "1655 to 1656",
+   text: "The store of the Admiralty of Amsterdam for its fleet, on its own island in the Oosterdok. It holds the National Maritime Museum.", wiki: Het_Scheepvaartmuseum}
+- {id: oost-indisch-zeemagazijn, name: Oost-Indisch Zeemagazijn, at: [52.37150, 4.92561], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 25, depth: 215, height: 18, style: brick},
+   phases: [[1663, 1822, whole]], built: "1661 to 1663",
+   text: "The store of the VOC on Oostenburg, about 215 metres long, the largest building of the city when it was built. It collapsed in 1822. Its height is an estimate.", wiki: Oostenburg}
+- {id: voc-yard, name: VOC yard, at: [52.37000, 4.92800], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 60, depth: 80, height: 14, count: 3},
+   phases: [[1661, 1800, whole]], built: "from 1661",
+   text: "The shipyard of the East India Company on Oostenburg, where most of its ships were built. Its sheds and slips here are a guess.", wiki: Oostenburg}
+- {id: admiralty-yard, name: Admiralty yard, at: [52.37330, 4.91800], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 50, depth: 70, height: 14, count: 3},
+   phases: [[1655, 1915, whole]], built: "from 1655",
+   text: "The shipyard of the Admiralty of Amsterdam on Kattenburg, later the navy's yard until 1915. Its sheds and slips here are a guess.", wiki: Rijkswerf_(Amsterdam)}
+- {id: admiralty-ropewalk, name: Ropewalk of the Admiralty, at: [52.36950, 4.92700], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 9, depth: 400, height: 7, style: brick},
+   phases: [[1660, 1900, whole]], built: "1660",
+   text: "A covered walk about 500 metres long in which the ropes of the fleet were laid. Its line and length here are estimates.", wiki: Admiraliteitslijnbaan,_Amsterdam}
+- {id: portuguese-synagogue, name: Portuguese Synagogue, osm: w57861363, turn: 119, rank: 1, evidence: standing,
+   shape: {kind: block, width: 31, depth: 44, height: 20, style: brick},
+   phases: [[1675, now, whole]], built: "1671 to 1675, by Elias Bouman",
+   text: "The synagogue of the Sephardic Jews, whose families had fled Spain and Portugal. It came through the German occupation undamaged and is still lit by candles.", wiki: Portuguese_Synagogue_(Amsterdam)}
+- {id: great-synagogue, name: Great Synagogue, osm: w57857987, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles},
+   phases: [[1671, now, whole]], built: "1671, with synagogues added beside it until 1752",
+   text: "The synagogues of the Ashkenazi Jews, across the square from the Portuguese one. They hold the Jewish Museum.", wiki: Jewish_Museum_(Amsterdam)}
+- {id: trippenhuis, name: Trippenhuis, osm: w267103172, turn: 298, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: tiles},
+   phases: [[1662, now, whole]], built: "1660 to 1662, by Justus Vingboons",
+   text: "Two houses behind one front for the brothers Trip, who traded in guns and iron. The Royal Academy of Sciences meets here.", wiki: Trippenhuis}
+- {id: huis-met-de-hoofden, name: Huis met de Hoofden, osm: w266604553, turn: 299, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles},
+   phases: [[1622, now, whole]], built: "1622",
+   text: "A wide house on the Keizersgracht with six heads of gods on its front.", wiki: Huis_met_de_Hoofden}
+- {id: bartolotti, name: Huis Bartolotti, osm: w174193863, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: tiles},
+   phases: [[1620, now, whole]], built: "about 1620, by Hendrick de Keyser",
+   text: "A house of red brick and stone whose front follows the bend of the Herengracht.", wiki: Huis_Bartolotti}
+- {id: rembrandt-house, name: Rembrandt House, osm: w268782575, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles},
+   phases: [[1607, now, whole]], built: "1606 to 1607",
+   text: "Rembrandt lived and worked here from 1639 until he went bankrupt in 1656.", wiki: Rembrandt_House_Museum}
+- {id: anne-frank-house, name: Anne Frank House, at: [52.37518, 4.88398], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: block, width: 8, depth: 22, height: 13, style: brick},
+   phases: [[1635, now, whole]], built: "1635, its annex about 1740",
+   text: "Anne Frank, her family and four others hid in the annex behind this house from July 1942 until they were betrayed and arrested on 4 August 1944. Anne died in Bergen-Belsen in 1945. Her diary was published in 1947.", wiki: Anne_Frank_House}
+- {id: ons-lieve-heer, name: Our Lord in the Attic, osm: w266941199, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles},
+   phases: [[1630, now, whole]], built: "about 1630, the church in its attic 1661 to 1663",
+   text: "A canal house with a Catholic church hidden in its attic, from the time when Catholics could not worship in public.", wiki: Ons'_Lieve_Heer_op_Solder}
+- {id: theatre-van-campen, name: Schouwburg of Van Campen, at: [52.36929, 4.88422], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 18, depth: 44, height: 15, style: brick},
+   phases: [[1637, 1772, whole]], built: "1637",
+   text: "The first public theatre of the city, on the Keizersgracht. It burned during a play in 1772. Its gateway stands.", wiki: Theatre_of_Van_Campen}
+- {id: amstelhof, name: Amstelhof, at: [52.36500, 4.90250], turn: 250, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 102, depth: 75, height: 16, courts: 1, wing: 14, colour: brick, roof: tiles},
+   phases: [[1683, now, whole]], built: "1681 to 1683",
+   text: "A home for old women with a front of 102 metres on the Amstel. It holds the H'ART Museum.", wiki: H'ART_Museum}
+- {id: magere-brug, name: Magere Brug, osm: w601096321, turn: 73, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: flat},
+   phases: [[1934, now, whole]], built: "1691, rebuilt in 1871 and 1934",
+   text: "A white wooden drawbridge over the Amstel. The first, of 1691, was narrow, which gave it its name, the skinny bridge.", wiki: Magere_Brug}
+- {id: amstelsluizen, name: Amstelsluizen, at: [52.36283, 4.90228], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 78, depth: 7, height: 2.5, style: marble},
+   phases: [[1673, now, whole]], built: "1673",
+   text: "Locks across the Amstel, built when the canal ring was extended east of the river.", wiki: Amstel}
+- {id: beth-haim, name: Beth Haim, at: [52.29528, 4.90417], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: court, width: 90, depth: 120, height: 2, porch: 0, ground: grass, open: true},
+   phases: [[1614, now, whole]], built: "1614",
+   text: "The cemetery of the Portuguese Jews on the Amstel at Ouderkerk, the oldest Jewish cemetery of the Netherlands. Its size here is an estimate.", wiki: Beth_Haim_of_Ouderkerk_aan_de_Amstel}
+
+# The gates of the walls of 1613 and 1658
+- {id: leidsepoort, name: Leidsepoort, at: [52.36343, 4.88240], turn: 230, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 16, depth: 14, height: 12, tower: 20}, phases: [[1664, 1862, whole]], built: "1664",
+   text: "The gate on the road to Leiden, where the Leidseplein is. It was pulled down in 1862. Its size here is an estimate.", wiki: Leidseplein}
+- {id: weesperpoort, name: Weesperpoort, at: [52.36076, 4.90819], turn: 160, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 16, depth: 14, height: 12, tower: 20}, phases: [[1662, 1855, whole]], built: "1661 to 1662",
+   text: "The gate on the road to Weesp, pulled down in 1855. Its size here is an estimate.", wiki: Walls_of_Amsterdam}
+- {id: utrechtsepoort, name: Utrechtsepoort, at: [52.35950, 4.89780], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 16, depth: 14, height: 12, tower: 20}, phases: [[1664, 1858, whole]], built: "1664",
+   text: "The gate at the end of the Utrechtsestraat, pulled down in 1857 and 1858. Its place and size here are estimates.", wiki: Walls_of_Amsterdam}
+- {id: haarlemmerpoort, name: Haarlemmerpoort, osm: w33202039, turn: 313, rank: 2, evidence: standing,
+   shape: {kind: block, width: 35, depth: 20, height: 14, style: columns},
+   phases: [[1615, 1837, whole, {kind: gate, width: 16, depth: 14, height: 12, tower: 20}], [1840, now, whole]], built: "1840, after a gate of 1615",
+   text: "The gate towards Haarlem. Its fourth gate was pulled down in 1837, and this one opened in 1840, when King William II entered the city the day before his inauguration.", earlier: [Willemspoort, 1900], wiki: Haarlemmerpoort}
+- {id: muiderpoort, name: Muiderpoort, osm: w45038672, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: block, width: 24, depth: 18, height: 16, style: columns},
+   phases: [[1663, 1769, whole, {kind: gate, width: 16, depth: 14, height: 12, tower: 20}], [1770, now, whole]], built: "1770, after a gate of about 1663",
+   text: "The gate towards Muiden. Napoleon rode into the city through it on 9 October 1811.", wiki: Muiderpoort}
+
+# Windmills. A mill stood on nearly every bastion of the walls of 1658, most of them corn mills. The places of those
+# without a name here are a guess along the line of the walls.
+- {id: mill-de-kat, name: De Kat, at: [52.37920, 4.87881], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 22, base: 6, brick: true}, phases: [[1700, 1869, whole]], built: "18th century",
+   text: "A corn mill on the bastion Karthuizen, pulled down in 1869.", wiki: Walls_of_Amsterdam}
+- {id: mill-de-liefde, name: De Liefde, at: [52.36440, 4.88063], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 22, base: 6, brick: true}, phases: [[1765, 1866, whole]], built: "about 1765",
+   text: "A corn mill on the bastion Sloten near the Leidsepoort, pulled down when the walls were levelled.", wiki: Walls_of_Amsterdam}
+- {id: mill-hooge-steenen, name: De Hooge Steenen Molen, at: [52.35920, 4.90299], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 26, base: 8, brick: true}, phases: [[1735, 1878, whole]], built: "1735",
+   text: "A stone corn mill on the bastion Westerblokhuis by the Amstel. When it went is not certain.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-1, name: Corn mill, at: [52.38320, 4.88120], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1665, 1870, whole]], built: "after 1658", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-2, name: Corn mill, at: [52.37580, 4.87660], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1625, 1866, whole]], built: "after 1613", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-3, name: Corn mill, at: [52.37050, 4.87620], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1625, 1866, whole]], built: "after 1613", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-4, name: Corn mill, at: [52.36030, 4.88740], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1665, 1866, whole]], built: "after 1658", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-5, name: Corn mill, at: [52.35880, 4.89440], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1665, 1866, whole]], built: "after 1658", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-6, name: Corn mill, at: [52.36000, 4.91050], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1665, 1870, whole]], built: "after 1658", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: mill-bastion-7, name: Corn mill, at: [52.36220, 4.91700], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 21, base: 6, brick: true}, phases: [[1665, 1870, whole]], built: "after 1658", text: "A corn mill on a bastion.", wiki: Walls_of_Amsterdam}
+- {id: de-gooyer, name: De Gooyer, osm: w269052487, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: windmill, diameter: 11, height: 26, base: 9, sails: 26.6, brick: true}, phases: [[1814, now, whole]], built: "1725, moved here in 1814",
+   text: "A corn mill that stood on a bastion further west until 1814. It is the tallest wooden mill in the Netherlands and has a brewery at its foot.", wiki: De_Gooyer,_Amsterdam}
+- {id: de-otter, name: De Otter, osm: w276340032, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 9, height: 17, base: 3, sails: 22}, phases: [[1631, now, whole]], built: "1631",
+   text: "A sawmill on the Kostverlorenvaart, the last of the many that sawed timber for the city's houses and ships west of the walls.", wiki: De_Otter,_Amsterdam}
+- {id: riekermolen, name: Riekermolen, at: [52.32389, 4.89361], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1961, now, whole]], built: "1636, moved here in 1961",
+   text: "A thatched mill that drained the Riekerpolder from 1636. It was moved to the Amstel in 1961, when the polder was dug away for sand.", wiki: Riekermolen}
+- {id: molen-van-sloten, name: Molen van Sloten, osm: w57860670, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 10, height: 22, base: 4, sails: 26}, phases: [[1991, now, whole]], built: "1991",
+   text: "A drainage mill built in 1991 in the old way, by the village of Sloten.", wiki: Sloten,_Amsterdam}
+- {id: oetewalermolen, name: Oetewalermolen, at: [52.36203, 4.95017], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1631, 1880, whole]], built: "1631",
+   text: "A mill that drained the Watergraafsmeer into the IJ, pulled down in 1880.", wiki: Watergraafsmeer}
+- {id: mill-watergraafsmeer-2, name: Drainage mill, at: [52.35300, 4.96000], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1629, 1880, whole]], built: "1629",
+   text: "One of the mills that kept the drained Watergraafsmeer dry. Its place is a guess.", wiki: Watergraafsmeer}
+- {id: mill-buikslotermeer, name: Drainage mill, at: [52.40000, 4.95300], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1627, 1880, whole]], built: "1627",
+   text: "One of the mills that kept the drained Buikslotermeer dry. Its place is a guess.", wiki: Buikslotermeer}
+- {id: mill-bijlmermeer, name: Drainage mill, at: [52.31900, 4.99800], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1626, 1880, whole]], built: "1626",
+   text: "One of the mills that kept the drained Bijlmermeer dry. Its place is a guess.", wiki: Bijlmermeer}
+- {id: mill-slotermeer, name: Drainage mill, at: [52.38200, 4.81200], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1644, 1900, whole]], built: "1644",
+   text: "One of the mills that kept the drained Slootermeer dry. Its place is a guess.", wiki: Slotermeer}
+- {id: zaanse-schans-mills, name: Mills of the Zaanse Schans, at: [52.47450, 4.81880], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 9, height: 20, base: 3, sails: 24}, phases: [[1961, now, whole]], built: "moved here from 1961",
+   text: "Mills and wooden houses of the Zaan brought together on one dike. Hundreds of mills along the Zaan sawed wood and pressed oil in the 17th and 18th centuries.", wiki: Zaanse_Schans}
+
+# Villages and the country around the city
+- {id: ransdorp-tower, name: Tower of Ransdorp, osm: w489622487, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 10, height: 32}, phases: [[1525, now, whole]], built: "1525",
+   text: "A late Gothic tower that was never finished, standing above the meadows of Waterland.", wiki: Ransdorp}
+- {id: buiksloterkerk, name: Buiksloterkerk, osm: w44825314, turn: 266, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 4, top: 22, tip: spire, brick: true}, phases: [[1609, now, whole]], built: "1609",
+   text: "The village church of Buiksloot, behind its dike north of the IJ.", wiki: Buiksloot}
+- {id: sloten-church, name: Sloterkerk, osm: w57854791, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 5, top: 30, tip: spire, brick: true}, phases: [[1861, now, whole]], built: "1860 to 1861, a church here since the 11th century",
+   text: "The church of Sloten, one of the oldest parishes of the area, first named in 1063.", wiki: Sloten,_Amsterdam}
+- {id: nieuwendammerkerk, name: Nieuwendammerkerk, osm: w280804509, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 24, height: 10, side: 4, top: 26, tip: spire, brick: true}, phases: [[1849, now, whole]], built: "1848 to 1849",
+   text: "The church of Nieuwendam, a village of shipbuilders on the dike north of the IJ.", wiki: Nieuwendam}
+- {id: ouderkerk-amstelkerk, name: Amstelkerk of Ouderkerk, osm: w55134893, turn: 169, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 25, height: 11, side: 4, top: 24, tip: lantern, brick: true}, phases: [[1775, now, whole]], built: "1773 to 1775",
+   text: "The church of Ouderkerk aan de Amstel, the mother parish of the area, on the site of a medieval church that a storm wrecked in 1674.", wiki: Ouderkerk_aan_de_Amstel}
+- {id: muiderslot, name: Muiderslot, osm: r3711947, turn: 111, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 12, towers: [[52.33458, 5.07112, 9, 20], [52.33462, 5.07150, 9, 20], [52.33422, 5.07155, 9, 20], [52.33420, 5.07110, 9, 20]]},
+   phases: [[1285, 1296, whole], [1370, now, whole]], built: "about 1285, rebuilt from 1370",
+   text: "A square brick castle where the Vecht meets the IJmeer. Count Floris V, who gave Amsterdam its toll privilege, was taken prisoner here in 1296 and killed nearby. The poet P. C. Hooft lived in it from 1610 to 1647.", wiki: Muiden_Castle}
+- {id: czar-peter-house, name: Czar Peter House, osm: w285724247, turn: 86, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: tiles}, phases: [[1823, now, whole]], built: "1632, under a brick shelter since 1823",
+   text: "A wooden house in Zaandam where Tsar Peter the Great stayed for eight days in 1697 to learn shipbuilding.", wiki: Czar_Peter_House_(Netherlands)}
+
+# The 18th and 19th centuries
+- {id: felix-meritis, name: Felix Meritis, osm: w30044304, turn: 3, rank: 3, evidence: standing,
+   shape: {kind: block, width: 23, depth: 40, height: 20, style: columns}, phases: [[1788, now, whole]], built: "1787 to 1788",
+   text: "The house of a society for the arts and sciences, with a front of tall columns on the Keizersgracht.", wiki: Felix_Meritis}
+- {id: mozes-aaronkerk, name: Mozes en Aäronkerk, osm: w268782532, turn: 303, rank: 3, evidence: standing,
+   shape: {kind: church, width: 26, depth: 45, height: 20, towers: 35}, phases: [[1841, now, whole]], built: "1837 to 1841",
+   text: "A Catholic church on the Waterlooplein, built where a hidden church had stood behind a house called Moses and Aaron.", wiki: Mozes_en_Aäronkerk}
+- {id: beurs-zocher, name: Exchange of Zocher, at: [52.37334, 4.89396], turn: 220, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 70, height: 18, style: columns}, phases: [[1845, 1903, whole]], built: "1841 to 1845",
+   text: "The second exchange, on the Dam, pulled down when Berlage's exchange was ready. The Bijenkorf stands in its place. Its size here is an estimate.", wiki: Beurs_van_Berlage}
+- {id: paleis-volksvlijt, name: Paleis voor Volksvlijt, at: [52.35967, 4.89986], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: crystal, width: 125, depth: 70, height: 30}, phases: [[1864, 1929, whole]], built: "1864",
+   text: "A palace of glass and iron for exhibitions, with a dome of 64 metres, on the Frederiksplein. It burned in 1929. Its size here is an estimate.", wiki: Paleis_voor_Volksvlijt}
+- {id: amstel-hotel, name: Amstel Hotel, osm: w268998398, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1867, now, whole]], built: "1863 to 1867",
+   text: "A grand hotel on the Amstel, built by Samuel Sarphati.", wiki: InterContinental_Amstel_Amsterdam}
+- {id: rijksmuseum, name: Rijksmuseum, osm: w431070185, turn: 219, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: brick, roof: lead, towers: [{at: [-30, 50], side: 12, height: 53}, {at: [30, 50], side: 12, height: 53}]},
+   phases: [[1885, now, whole]], built: "1876 to 1885, by Pierre Cuypers",
+   text: "The national museum, with a road and a cycle path through its middle. It holds Rembrandt's Night Watch.", wiki: Rijksmuseum}
+- {id: centraal-station, name: Amsterdam Centraal, osm: w57856845, turn: 210, rank: 1, evidence: standing,
+   shape: {kind: shed, width: 45, depth: 300, height: 25, spans: 2, face: brick},
+   phases: [[1889, now, whole]], built: "1881 to 1889, by Pierre Cuypers and A. L. van Gendt",
+   text: "The main station, built on three islands in the IJ on about 9,000 wooden piles. It cut the city off from its harbour front.", wiki: Amsterdam_Centraal_station}
+- {id: stadsschouwburg, name: Stadsschouwburg, osm: w57863115, turn: 232, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: lead}, phases: [[1894, now, whole]], built: "1894",
+   text: "The city theatre on the Leidseplein, after the wooden one burned in 1890.", wiki: Stadsschouwburg_(Amsterdam)}
+- {id: concertgebouw, name: Concertgebouw, osm: w46696080, turn: 238, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick, roof: lead}, phases: [[1888, now, whole]], built: "1888, by Dolf van Gendt",
+   text: "The concert hall, on 2,186 wooden piles in what were then meadows. Its main hall is known for its sound.", wiki: Concertgebouw}
+- {id: carre, name: Koninklijk Theater Carré, osm: w269000174, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead}, phases: [[1887, now, whole]], built: "1887",
+   text: "A theatre on the Amstel, built for the circus of Oscar Carré.", wiki: Royal_Theater_Carré}
+- {id: sint-nicolaas, name: Basilica of Saint Nicholas, osm: w174996833, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: church, width: 23, depth: 52, height: 22, towers: 50, dome: {along: -0.25, diameter: 14, top: 58}},
+   phases: [[1887, now, whole]], built: "1884 to 1887",
+   text: "The main Catholic church of the city, facing the station across the Damrak.", wiki: Basilica_of_Saint_Nicholas,_Amsterdam}
+- {id: krijtberg, name: De Krijtberg, osm: w267123478, turn: 51, rank: 3, evidence: standing,
+   shape: {kind: church, width: 18, depth: 50, height: 26, towers: 50, brick: true}, phases: [[1883, now, whole]], built: "1881 to 1883",
+   text: "A tall neo-Gothic Jesuit church fitted into a lot on the Singel.", wiki: De_Krijtberg}
+- {id: vondelkerk, name: Vondelkerk, osm: w57861238, turn: 50, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 27, depth: 44, height: 18, side: 9, top: 50, tip: spire, brick: true}, phases: [[1880, now, whole]], built: "1872 to 1880, by Pierre Cuypers",
+   text: "A church by the Vondelpark. Its tower burned in 1904 and was rebuilt, and burned again on 1 January 2026.", wiki: Vondelkerk}
+- {id: willibrordus, name: Sint-Willibrorduskerk buiten de Veste, at: [52.35528, 4.90472], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: cathedral, width: 40, depth: 100, height: 30, towers: [60, 60]}, phases: [[1871, 1971, whole]], built: "1871 to 1924",
+   text: "The largest neo-Gothic church ever built in the Netherlands, 100 metres long and 60 metres high, pulled down in 1971.", wiki: Pierre_Cuypers}
+- {id: hollandsche-schouwburg, name: Hollandsche Schouwburg, osm: w269009084, turn: 29, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: flat}, phases: [[1892, now, whole]], built: "1892",
+   text: "A theatre that the German occupiers made a Jewish theatre in 1941. In 1942 and 1943 they held Jews here before sending them to the camps. It has been a memorial since 1962.", wiki: Hollandsche_Schouwburg}
+- {id: westergasfabriek, name: Westergasfabriek, osm: w274066572, turn: 88, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1885, now, whole]], built: "1883 to 1885",
+   text: "The gasworks of the west, now a park with halls for events.", wiki: Westergasfabriek}
+- {id: heineken, name: Heineken Brewery, osm: w44451454, turn: 96, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: flat}, phases: [[1886, now, whole]], built: "1867, its buildings of the 1880s",
+   text: "The brewery that Heineken built outside the walls in 1867. Beer was brewed here until 1988.", wiki: Heineken_Experience}
+- {id: stedelijk, name: Stedelijk Museum, osm: w44508819, turn: 246, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles}, phases: [[1895, now, whole]], built: "1891 to 1895, with a white wing of 2012",
+   text: "The city's museum of modern art.", wiki: Stedelijk_Museum_Amsterdam}
+- {id: magna-plaza, name: Magna Plaza, osm: w57861220, turn: 289, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: lead}, phases: [[1899, now, whole]], built: "1899",
+   text: "The main post office, with turrets on its corners, behind the palace.", wiki: Magna_Plaza}
+- {id: pampus, name: Pampus, osm: w172326979, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: grass}, phases: [[1895, now, whole]], built: "1887 to 1895",
+   text: "A fort on an island made in the IJmeer, part of the ring of forts around the city built from 1880 to 1920.", wiki: Pampus}
+- {id: halfweg-pumping, name: Pumping station at Halfweg, osm: w52335377, turn: 101, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1852, now, whole]], built: "1852",
+   text: "A steam pumping station with paddle wheels that drains the Rijnland. It is the oldest of its kind still working.", wiki: Halfweg}
+
+# 1900 to 1945
+- {id: beurs-berlage, name: Beurs van Berlage, osm: w57858502, turn: 307, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [-15, -60], side: 9, height: 40}]},
+   phases: [[1903, now, whole]], built: "1898 to 1903, by H. P. Berlage",
+   text: "The exchange of plain brick that broke with the old styles and led to the Amsterdam School. It holds concerts and meetings.", wiki: Beurs_van_Berlage}
+- {id: bijenkorf, name: De Bijenkorf, osm: w23582490, turn: 220, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: flat}, phases: [[1914, now, whole]], built: "1913 to 1915",
+   text: "A department store on the Dam, where the exchange of Zocher stood.", wiki: De_Bijenkorf}
+- {id: scheepvaarthuis, name: Scheepvaarthuis, osm: w57863677, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick, roof: tiles}, phases: [[1916, now, whole]], built: "1913 to 1916, enlarged 1928",
+   text: "The house of six shipping companies, the first great building of the Amsterdam School.", wiki: Scheepvaarthuis}
+- {id: het-schip, name: Het Schip, osm: w57857095, turn: 334, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 4, height: 25}]}, phases: [[1920, now, whole]], built: "1917 to 1920, by Michel de Klerk",
+   text: "Housing for workers in the shape of a ship, the best known block of the Amsterdam School.", wiki: Het_Schip}
+- {id: tuschinski, name: Tuschinski, osm: w267116768, turn: 202, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat, towers: [{at: [-8, -25], side: 6, height: 38}, {at: [8, -25], side: 6, height: 38}]}, phases: [[1921, now, whole]], built: "1918 to 1921",
+   text: "A cinema built by Abraham Tuschinski, who died in Auschwitz in 1942.", wiki: Tuschinski_Theatre}
+- {id: de-bazel, name: De Bazel, osm: w114542356, turn: 282, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 37, wall: brick, roof: flat}, phases: [[1926, now, whole]], built: "1919 to 1926",
+   text: "The head office of the Netherlands Trading Society, the colonial trading company. The city archives are here now.", wiki: De_Bazel}
+- {id: tropeninstituut, name: Royal Tropical Institute, osm: r3697339, turn: 176, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [0, 40], side: 10, height: 40}]}, phases: [[1926, now, whole]], built: "1915 to 1926",
+   text: "Built as the Colonial Institute. It holds the Wereldmuseum.", wiki: Royal_Tropical_Institute}
+- {id: olympic-stadium, name: Olympic Stadium, osm: w57855651, turn: 168, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 244, width: 172, height: 18, field: [105, 68]}, phases: [[1928, now, whole]], built: "1928, by Jan Wils",
+   text: "The stadium of the Olympic Games of 1928, of brick, with the Marathon Tower beside it.", wiki: Olympic_Stadium_(Amsterdam)}
+- {id: openluchtschool, name: Open Air School, osm: w167610227, turn: 132, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 28, height: 15, style: glass}, phases: [[1930, now, whole]], built: "1930, by Jan Duiker",
+   text: "A school of concrete and glass where children were taught in the open air.", wiki: Open_Air_School_for_the_Healthy_Child}
+- {id: amstel-station, name: Amsterdam Amstel, osm: w26602796, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat}, phases: [[1939, now, whole]], built: "1939",
+   text: "The station of Amstel, opened on 15 October 1939.", wiki: Amsterdam_Amstel_station}
+
+# After 1945
+- {id: national-monument, name: National Monument, osm: w168680619, turn: 256, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 10, depth: 5, height: 22}, phases: [[1956, now, whole]], built: "1956, by J. J. P. Oud",
+   text: "A pillar of travertine on the Dam in memory of the dead of the Second World War. The Remembrance of the Dead is held here on 4 May.", wiki: National_Monument_(Amsterdam)}
+- {id: adam-toren, name: A'DAM Toren, osm: w44824385, turn: 139, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 80, wall: glass, roof: flat}, phases: [[1971, now, whole]], built: "1966 to 1971",
+   text: "The offices of Shell north of the IJ, a tower of about 80 metres with a lookout on top.", wiki: A'DAM_Toren}
+- {id: hilton, name: Hilton Amsterdam, osm: w57856992, turn: 179, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1962, now, whole]], built: "1962",
+   text: "A hotel of 1962. John Lennon and Yoko Ono held their bed-in for peace here in 1969.", wiki: Hilton_Amsterdam}
+- {id: okura, name: Hotel Okura, osm: w44451408, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 78, wall: concrete, roof: flat}, phases: [[1971, now, whole]], built: "1971",
+   text: "A hotel of 23 floors on the edge of the Pijp.", wiki: Hotel_Okura_Amsterdam}
+- {id: kleiburg, name: Kleiburg, osm: w57853005, turn: 241, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1971, now, whole]], built: "1966 to 1971",
+   text: "One of the honeycomb blocks of the Bijlmermeer, with 500 flats behind galleries 450 metres long. Most of the other blocks were pulled down or rebuilt in the renewal that began in 1992.", wiki: Bijlmermeer}
+- {id: maupoleum, name: Maupoleum, at: [52.36926, 4.90286], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 25, depth: 180, height: 22, style: concrete}, phases: [[1971, 1994, whole]], built: "1971",
+   text: "An office block 180 metres long on the Jodenbreestraat, where houses of the old Jewish quarter had been cleared. It was pulled down in 1994.", wiki: Maupoleum}
+- {id: van-gogh-museum, name: Van Gogh Museum, osm: r6577680, turn: 249, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[1973, now, whole]], built: "1973, by Gerrit Rietveld's design, with a wing of 1999",
+   text: "The museum of the works of Vincent van Gogh.", wiki: Van_Gogh_Museum}
+- {id: stopera, name: Stopera, osm: w751591420, turn: 218, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: flat}, phases: [[1986, now, whole]], built: "1982 to 1986",
+   text: "The city hall and the opera house under one roof, built over the old Jewish quarter of Vlooienburg despite protests.", wiki: Stopera}
+- {id: homomonument, name: Homomonument, osm: w37737807, turn: 134, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 10, depth: 10, height: 0.6}, phases: [[1987, now, whole]], built: "1987",
+   text: "Three triangles of pink granite by the Westerkerk, in memory of gay men and women who were persecuted.", wiki: Homomonument}
+- {id: rembrandttoren, name: Rembrandt Tower, osm: w44451577, turn: 159, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 40, height: 150, form: peaked}, phases: [[1994, now, whole]], built: "1991 to 1994",
+   text: "The tallest building of the city, 150 metres to the top of its mast.", wiki: Rembrandt_Tower}
+- {id: johan-cruijff-arena, name: Johan Cruijff ArenA, osm: r1458682, turn: 9, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 228, height: 75, field: [105, 68], roof: true}, phases: [[1996, now, whole]], built: "1996",
+   text: "The stadium of Ajax, with a roof that slides shut.", wiki: Johan_Cruyff_Arena}
+- {id: nemo, name: NEMO, osm: w57856769, turn: 2, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 32, wall: brick, roof: paving}, phases: [[1997, now, whole]], built: "1997, by Renzo Piano",
+   text: "A museum of science shaped like the bow of a ship, over the mouth of the IJ tunnel. Its sloping roof is a square open to all.", wiki: NEMO_(museum)}
+- {id: silodam, name: Silodam, osm: w57864184, turn: 165, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 29, wall: concrete, roof: flat}, phases: [[2002, now, whole]], built: "2002",
+   text: "A block of flats in many colours on a pier in the IJ.", wiki: Silodam}
+- {id: ing-house, name: ING House, osm: w57856367, turn: 85, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 48, wall: glass, roof: flat}, phases: [[2002, now, whole]], built: "2002",
+   text: "Offices of glass on legs beside the motorway, known as the shoe.", wiki: ING_House}
+- {id: muziekgebouw, name: Muziekgebouw aan 't IJ, osm: w277087266, turn: 16, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, roof: flat}, phases: [[2005, now, whole]], built: "2005",
+   text: "A concert hall of glass on the IJ.", wiki: Muziekgebouw_aan_'t_IJ}
+- {id: oba, name: Openbare Bibliotheek Amsterdam, osm: w779659694, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 48, wall: glass, roof: flat}, phases: [[2007, now, whole]], built: "2007",
+   text: "The main public library, on the Oosterdokseiland.", wiki: Openbare_Bibliotheek_Amsterdam}
+- {id: eye, name: Eye Filmmuseum, osm: w127505497, turn: 216, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[2012, now, whole]], built: "2012",
+   text: "The film museum, a white building with sharp angles on the north bank of the IJ.", wiki: Eye_Filmmuseum}
+- {id: ziggo-dome, name: Ziggo Dome, osm: w1445777928, turn: 61, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[2012, now, whole]], built: "2012",
+   text: "A hall for concerts with room for 17,000 people.", wiki: Ziggo_Dome}
+- {id: pontsteiger, name: Pontsteiger, osm: r13123696, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 90, wall: glass, roof: flat}, phases: [[2018, now, whole]], built: "2018",
+   text: "A tower of flats in the shape of an arch on the IJ.", wiki: Houthavens}
+- {id: valley, name: Valley, osm: w896762181, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 100, wall: glass, roof: flat}, phases: [[2022, now, whole]], built: "2022, by MVRDV",
+   text: "Three towers of up to 100 metres with terraces of planted stone at the Zuidas.", wiki: Zuidas}
+- {id: holocaust-names, name: National Holocaust Names Memorial, at: [52.36562, 4.90489], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 20, depth: 80, height: 2.4}, phases: [[2021, now, whole]], built: "2021, by Daniel Libeskind",
+   text: "Walls of bricks with the names of 102,000 Jews, Sinti and Roma from the Netherlands who were murdered in the Holocaust. About 60,000 of them lived in Amsterdam.", wiki: National_Holocaust_Names_Memorial}

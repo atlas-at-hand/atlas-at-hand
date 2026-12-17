@@ -1,0 +1,30 @@
+id: ahn5-dtm-5m
+name: Actueel Hoogtebestand Nederland 5 (AHN5), the bare ground every 5 metres
+version: AHN5 digital terrain model, 5-metre grid, sheets flown in 2023
+reviewed_on: 2026-12-17
+url: https://www.ahn.nl/dataroom
+doi:
+  unknown: AHN gives none.
+citation: >-
+  Het Waterschapshuis, Rijkswaterstaat and the water boards (2023). Actueel Hoogtebestand Nederland 5, DTM 5 m.
+  https://www.ahn.nl.
+licence: CC0 1.0
+licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The Netherlands. The atlas reads the 36 sheets that cover 13 km around the Dam in Amsterdam.
+temporal_coverage: Airborne laser scans of 2023
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 5 metres
+cell_registration: centre
+horizontal_crs: EPSG:28992 (Amersfoort / RD New); the files name the compound EPSG:7415
+vertical_reference: Metres above Normaal Amsterdams Peil (NAP)
+method: >-
+  Each value is the mean of the 0.5-metre grid inside its cell, and stands for the cell's middle. Ground points of an airborne laser scan, averaged on a 0.5-metre grid and then on a 5-metre one. Buildings, water and
+  points above the ground are left out.
+uncertainty:
+  unknown: >-
+    The files state none. AHN gives a systematic error below 5 cm and a random one below 5 cm for single points; cells
+    next to buildings and water hold fewer points.

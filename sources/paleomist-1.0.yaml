@@ -1,0 +1,68 @@
+id: paleomist-1.0
+name: PaleoMIST 1.0, global ice sheet reconstruction for the past 80,000 years
+version: >-
+  PANGAEA data set 905800, zip of 2021-04-19 (Last-Modified header), whose
+  readme dates the latest fix of the geographic grids (Alaska) to that day
+reviewed_on: 2026-12-17
+url: https://doi.pangaea.de/10.1594/PANGAEA.905800
+doi: 10.1594/PANGAEA.905800
+citation: >-
+  Gowan, E. J. (2019). Global ice sheet reconstruction for the past 80000
+  years [dataset]. PANGAEA. doi:10.1594/PANGAEA.905800. Supplement to: Gowan,
+  E. J., Zhang, X., Khosravi, S., Rovere, A., Stocchi, P., Hughes, A. L. C.,
+  Gyllencreutz, R., Mangerud, J., Svendsen, J. I. and Lohmann, G. (2021). A new
+  global ice sheet reconstruction for the past 80 000 years. Nature
+  Communications 12, 1199. doi:10.1038/s41467-021-21469-w.
+licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+licence_url: https://creativecommons.org/licenses/by/4.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  Ice sheets of North America with Greenland and Iceland, Eurasia, Antarctica
+  and Patagonia. Other glaciers, such as those of the Alps, the Himalaya and
+  Alaska's coast ranges, are not modelled. Sea level and the deformed ground
+  are global.
+temporal_coverage: 80 ka to 0 ka before 1950.
+time_slices: >-
+  33 slices every 2.5 ka, oldest first. Only 11 fall in the last 25,000 years,
+  so the deglaciation has a slice every 2,500 years. The atlas uses 0 to 27.5
+  ka.
+bp_epoch: 1950
+grid_spacing: >-
+  0.25 degree in longitude and latitude, 1441 by 721 nodes. The provider made
+  it from 5 km grids in projected coordinates, smoothed with a 25 km Gaussian
+  filter. A 1 degree file, smoothed over 100 km, is in the same zip.
+cell_registration: corner
+horizontal_crs:
+  unknown: >-
+    The files carry no CRS. They are geographic longitude and latitude made
+    with GMT from projected grids. SELEN models a spherical Earth.
+vertical_reference: >-
+  Metres above the sea level of each slice. base_topography is RTopo-2's
+  bedrock (filtered, with three Canadian ice caps removed) minus the
+  modelled change in sea level, sea_level is that change relative to today,
+  and paleo_topography is base_topography plus grounded ice thickness.
+method: >-
+  Ice sheets from the ICESHEET program, which computes a steady-state surface
+  from reconstructed margins and basal shear stress, every 2.5 ka. Margins
+  follow mapped and dated evidence (DATED-1 for Eurasia). Sea level and
+  deformation come from SELEN with the Earth model that fitted best. The
+  reconstruction was built without using far-field sea level or oxygen
+  isotopes, which serve as a test. Only grounded ice is modelled. There are
+  two scenarios for North America in MIS 3; the atlas uses the default,
+  minimal one (files without "a1").
+uncertainty:
+  unknown: >-
+    No per-cell uncertainty is distributed. The paper gives the largest ice
+    volume as 116 m of sea level, and says the 2.5 ka step is too coarse for
+    sea level near the ice in the Holocene. Gowan (2023, GEUS Bulletin 53, 8355) finds that
+    Greenland likely needs more ice before the Holocene, especially in the
+    south. Yokoyama et al. (2022, Nature Communications 13, 6261) argue that
+    its MIS 3 sea level is much higher than most other records and that the
+    GIA uncertainty was not explored. The provider's readme of 2021-02-26 and
+    2021-04-19 records fixes to the Antarctic and Alaskan geographic grids,
+    which were not the grids used to evaluate the model. The atlas adds
+    today's ice shelves from GEBCO where the model's grounding line lies at
+    or seaward of today's. Those shelves keep today's outline and thickness
+    at earlier slices, which is no reconstruction.

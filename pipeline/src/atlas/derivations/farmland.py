@@ -52,7 +52,7 @@ class Farmland:
 
     def share(self, year: float, *names: str) -> np.ndarray:
         """The share of each half-degree cell's land in use, for all uses or for some."""
-        used = sum(mean_blocks(hyde.read(self.files[name], name, year), 6) * 36 for name in names or self.files)
+        used = sum(mean_blocks(hyde.read(self.files[name], name, year), 6) * 36 for name in names or hyde.USES)
         return np.clip(used / (cell_areas()[:, None] * np.maximum(self.land, 0.05)), 0, 1).astype(np.float32)
 
     def since(self, year: float, rain: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

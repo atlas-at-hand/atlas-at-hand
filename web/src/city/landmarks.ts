@@ -2,6 +2,8 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { windmill } from './amsterdam';
+import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
@@ -19,9 +21,11 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { kofun } from './nara';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
@@ -148,6 +152,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'shinden': return shinden(out, shape, look);
     case 'kairo': return kairo(out, shape, look);
     case 'candle': return candle(out, shape);
+    case 'windmill': return windmill(out, shape);
     case 'loop': return loop(out, shape);
     case 'egg': return egg(out, shape);
     case 'nest': return nest(out, shape);
@@ -197,12 +202,23 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'jamaa': return jamaa(out, shape, look);
+    case 'riad': return riad(out, shape, look);
+    case 'tannery': return tannery(out, shape);
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'bastions': return petersburg.bastions(out, shape, phase);
     case 'belem': return belem(out, shape);
     case 'padrao': return padrao(out, shape);
     case 'cristo': return cristo(out, shape);
+    case 'kofun': return kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'ubosot': return ubosot(out, shape, look);
+    case 'chedi': return chedi(out, shape, look);
+    case 'prang': return prang(out, shape, look);
+    case 'prasat': return prasat(out, shape, look);
+    case 'swing': return swing(out, shape);
+    case 'pom': return pom(out, shape, look);
+    case 'wings': return wings(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -879,6 +895,18 @@ export function addLine(out: Solids, line: Line): void {
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
     out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
+    if (line.merlons && line.kind === 'wall') {
+      const side = line.towerSide ?? 1;
+      const turn = (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
+      const off = Math.max(width / 2 - 0.35, 0);
+      for (let m = Math.ceil(along / line.merlons) * line.merlons; m < along + length; m += line.merlons) {
+        const t = (m - along) / length;
+        const top = ha + (hb - ha) * t;
+        out.at({ x: a[0] + (b[0] - a[0]) * t + (nx / width) * 2 * side * off, y: a[1] + (b[1] - a[1]) * t + (ny / width) * 2 * side * off, z: 0, turn });
+        out.box(0, 0, 0.7, 1.1, top, top + 1.1, stone);
+      }
+      out.at({ x: 0, y: 0, z: 0, turn: 0 });
+    }
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;
