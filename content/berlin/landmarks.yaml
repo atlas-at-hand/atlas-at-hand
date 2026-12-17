@@ -1,0 +1,560 @@
+# The landmarks of Berlin, with the recipe each one is drawn from (web/src/city/landmarks.ts, london.ts, gothic.ts, cairo.ts,
+# beijing.ts and baghdad.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and
+# directions of what stands come from OpenStreetMap. What is gone is placed from published plans and old maps, to about 30 metres
+# at best, and its sizes are estimates. A building that bombs or the fighting of 1943 to 1945 burned out is drawn as a ruin until it
+# was rebuilt or cleared. Towers and domes of an outline are in metres to the right of its middle and in front of it.
+
+# Berlin and Cölln in the Middle Ages
+- {id: nikolaikirche, name: St Nicholas' Church, osm: w23813200, turn: 259, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 66, height: 28, towers: [84, 84]},
+   phases: [[1230, 1270, whole, {kind: steeple, width: 18, depth: 40, height: 14, side: 10, top: 30, tip: spire}],
+     [1270, 1876, whole, {kind: steeple, width: 30, depth: 66, height: 28, side: 16, top: 55, tip: spire, brick: true}], [1878, 1944, whole],
+     [1944, 1980, whole, {kind: cathedral, width: 30, depth: 66, height: 20, towers: [38, 38], burned: true}], [1983, now, whole]],
+   built: "begun about 1230, a Gothic hall church by about 1470, its two spires 1876 to 1878, rebuilt 1980 to 1983",
+   text: "The oldest parish church of Berlin, at the heart of the first town. Bombs brought down its spires and roof in 1944. East Germany rebuilt it for the city's 750th anniversary in 1987.", wiki: "St._Nicholas_Church,_Berlin"}
+- {id: marienkirche, name: St Mary's Church, osm: w474111581, turn: 266, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 30, depth: 80, height: 26, side: 15, top: 90, tip: spire, brick: true},
+   phases: [[1270, 1420, whole, {kind: steeple, width: 30, depth: 70, height: 26, side: 12, top: 34, tip: none, brick: true}],
+     [1420, 1666, whole, {kind: steeple, width: 30, depth: 80, height: 26, side: 15, top: 70, tip: spire, brick: true}],
+     [1666, 1790, whole, {kind: steeple, width: 30, depth: 80, height: 26, side: 15, top: 75, tip: lantern, brick: true}], [1790, now, whole]],
+   built: "about 1270, first named in 1292; its tower from the 15th century, its spire 1789 to 1790 by Carl Gotthard Langhans",
+   text: "The parish church of the new town of Berlin. A wall painting of the Dance of Death from about 1485 runs along its tower hall. It survived the war with damage while the streets around it burned.", wiki: "St._Mary's_Church,_Berlin"}
+- {id: petrikirche, name: St Peter's Church, at: [52.51349, 13.40426], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: steeple, width: 36, depth: 75, height: 26, side: 14, top: 111, tip: spire, brick: true},
+   phases: [[1230, 1380, whole, {kind: church, width: 20, depth: 45, height: 14, brick: true}],
+     [1380, 1730, whole, {kind: steeple, width: 24, depth: 52, height: 20, side: 10, top: 50, tip: spire, brick: true}],
+     [1738, 1809, whole, {kind: church, width: 26, depth: 55, height: 18}], [1809, 1846, ruin, {kind: hall, width: 26, depth: 55, height: 14, face: brick}],
+     [1853, 1945, whole], [1945, 1964, ruin, {kind: hall, width: 36, depth: 70, height: 22, face: brick}]],
+   built: "first church about 1200 to 1230, rebuilt in Gothic after 1379, again after a fire in 1730, and in neo-Gothic from 1846 to 1853 by Heinrich Strack",
+   text: "The parish church of Cölln, the twin town across the Spree. Its last building had a tower of 111 metres. Damaged in April 1945, its remains were taken down by 1964. A house of prayer for Jews, Christians and Muslims has been rising on its foundations since 2021.", wiki: House_of_One}
+- {id: franciscan-church, name: Franciscan Friary Church, osm: w24273489, turn: 244, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles}, phases: [[1265, 1945, whole], [1945, now, ruin]],
+   built: "founded in 1250, the church of the late 13th century, renewed about 1500",
+   text: "The church of the Franciscan friars, 52 metres long. After the Reformation a famous school, the Gymnasium zum Grauen Kloster, used the friary. A bomb burned the church out in 1945, and its walls stand as a ruin without a roof.", wiki: Franziskaner-Klosterkirche}
+- {id: heilig-geist-kapelle, name: Chapel of the Holy Spirit, osm: w217530887, turn: 232, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1300, now, whole]], built: "about 1300, its vaults about 1476",
+   text: "The chapel of a hospital at the gate of medieval Berlin. A building of the university has wrapped around it since 1906.", wiki: Spandauer_Vorstadt}
+- {id: berlin-town-hall, name: Town hall of Berlin, at: [52.5187, 13.4079], turn: 320, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 25, depth: 45, height: 14, style: brick, roof: hip}, phases: [[1270, 1865, whole]],
+   built: "about 1270, rebuilt after fires in 1380, 1484 and 1581",
+   text: "The town hall of Berlin stood at the corner of Spandauer Straße and Königstraße. It made way for the Red Town Hall, which rose on its block from 1860.", wiki: Red_Town_Hall}
+- {id: colln-town-hall, name: Town hall of Cölln, at: [52.51415, 13.40535], turn: 300, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 25, height: 18, style: plaster, roof: hip}, phases: [[1723, 1900, whole]],
+   built: "1709 to 1723, after plans by Martin Grünberg",
+   text: "Built when Cölln was about to be joined with Berlin, it housed offices of the city until 1899. It was torn down to widen the street.", wiki: Cölln}
+- {id: castle-colln, name: Castle of Cölln, at: [52.5174, 13.4022], turn: 234, rank: 3, evidence: inferred,
+   shape: {kind: keep, width: 45, depth: 35, height: 16, turret: 7}, phases: [[1451, 1538, whole]],
+   built: "1443 to 1451, for Elector Frederick II",
+   text: "Elector Frederick II built a castle on the Spree in Cölln to hold the two towns, which had resisted him. It was pulled down in 1538 for a new palace.", wiki: Berlin_Palace}
+- {id: dominican-church, name: Old cathedral on the Schlossplatz, at: [52.5160, 13.4020], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 22, depth: 58, height: 20, brick: true, towers: 34},
+   phases: [[1300, 1538, whole, {kind: church, width: 22, depth: 58, height: 20, brick: true}], [1538, 1667, whole],
+     [1667, 1717, whole, {kind: church, width: 22, depth: 58, height: 20, brick: true}], [1717, 1747, whole]],
+   built: "the Dominican friars' church from about 1300, given two towers in 1538 and again in 1717",
+   text: "The church of the Dominican friary south of the palace became the electors' collegiate church in 1536 and their burial place. It was torn down in 1747.", wiki: Berlin_Cathedral}
+- {id: juliusturm, name: Julius Tower, osm: w25867264, turn: 32, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 30}, phases: [[1250, now, whole]], built: "the keep of a castle of the 13th century, its battlements by Karl Friedrich Schinkel in 1838",
+   text: "The oldest building of Spandau. From 1874 to 1919 it held part of the gold that France paid after the war of 1870 to 1871.", wiki: Spandau_Citadel}
+- {id: nikolai-spandau, name: St Nicholas' Church in Spandau, osm: w5105798, turn: 262, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 28, depth: 56, height: 24, side: 13, top: 77, tip: lantern, brick: true},
+   phases: [[1370, 1468, whole, {kind: steeple, width: 28, depth: 50, height: 24, side: 13, top: 35, tip: none, brick: true}], [1468, now, whole]],
+   built: "a Gothic hall church begun in the 1360s, its tower finished in 1468, its cap 1744, again 1989",
+   text: "Elector Joachim II took communion here in the Lutheran way on 1 November 1539, which brought the Reformation to Brandenburg. A bomb set the tower on fire in 1944.", wiki: Spandau}
+- {id: spandau-citadel, name: Spandau Citadel, osm: w4902365, turn: 77, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 10, towers: [[52.54229, 13.21065, 30, 11], [52.54239, 13.21480, 30, 11], [52.53984, 13.21497, 30, 11], [52.53974, 13.21052, 30, 11]]},
+   phases: [[1594, now, whole]], built: "1559 to 1594, by Christoph Römer, Francesco Chiaramella and Rochus zu Lynar",
+   text: "A fortress of four bastions in the Italian manner, around the medieval castle of Spandau. From 1935 an army laboratory in it worked on poison gas.", wiki: Spandau_Citadel}
+- {id: kopenick-palace, name: Köpenick Palace, osm: w137219848, turn: 295, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1240, 1558, whole, {kind: keep, width: 30, depth: 24, height: 14, turret: 6}], [1558, 1677, whole, {kind: block, width: 45, depth: 16, height: 14, style: plaster, roof: slate}], [1690, now, whole]],
+   built: "a castle of the Middle Ages, a hunting lodge of 1558, the baroque palace from 1677",
+   text: "A palace on the island where the Dahme meets the Spree. In 1730 a court-martial here tried Crown Prince Frederick and his friend Hans Hermann von Katte after their attempt to flee. It holds the Museum of Decorative Arts.", wiki: Köpenick_Palace}
+
+# The palace and the Lustgarten
+- {id: palace, name: Humboldt Forum, earlier: [Berlin Palace, 2013], osm: r3007958, turn: 234, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: lead, domes: [{at: [0, 82], diameter: 22, top: 60, surface: lead}]},
+   phases: [[1540, 1700, whole, {kind: palace, width: 120, depth: 90, height: 20, courts: 1, wing: 14, colour: plaster, roof: tiles}],
+     [1700, 1853, whole, {kind: outline, height: 30, wall: plaster, roof: lead}], [1853, 1945, whole], [1945, 1950, ruin], [2020, now, whole]],
+   built: "Renaissance palace from 1538 by Caspar Theiss, baroque from 1698 by Andreas Schlüter and Eosander von Göthe, the dome 1845 to 1853, rebuilt 2013 to 2020",
+   text: "The residence of the electors of Brandenburg, the kings of Prussia and the German emperors. Bombs damaged it, and East Germany blew it up in 1950. Three of its baroque fronts and the dome were rebuilt around the Humboldt Forum, which opened in 2020.", wiki: Berlin_Palace}
+- {id: palast-der-republik, name: Palace of the Republic, at: [52.5176, 13.4018], turn: 234, rank: 1, evidence: inferred,
+   shape: {kind: block, width: 180, depth: 86, height: 32, style: glass}, phases: [[1976, 2006, whole]],
+   built: "1973 to 1976, by Heinz Graffunder",
+   text: "The house of East Germany's parliament, the People's Chamber, with halls for concerts, restaurants and a bowling alley. It closed in 1990 because of asbestos and was torn down from 2006 to 2008.", wiki: "Palace_of_the_Republic,_Berlin"}
+- {id: kaiser-wilhelm-monument, name: National Monument to Emperor William I, at: [52.51655, 13.39985], turn: 234, rank: 3, evidence: excavated,
+   shape: {kind: statue, height: 21}, phases: [[1897, 1950, whole]], built: "1895 to 1897, by Reinhold Begas",
+   text: "An equestrian statue of William I in front of a curved colonnade, on the Spree canal west of the palace. East Germany removed it in 1949 and 1950.", wiki: Berlin_Palace}
+- {id: cathedral, name: Berlin Cathedral, osm: w313670734, turn: 240, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 32, wall: travertine, roof: lead, domes: [{at: [4, -6], diameter: 34, top: 98, surface: lead}],
+     towers: [{at: [-31, 24], side: 9, height: 52}, {at: [36, 26], side: 9, height: 52}, {at: [-34, -36], side: 9, height: 52}, {at: [33, -34], side: 9, height: 52}]},
+   phases: [[1750, 1820, whole, {kind: church, width: 34, depth: 60, height: 20, facade: true, dome: {along: 0.3, diameter: 14, top: 42}}],
+     [1822, 1893, whole, {kind: church, width: 34, depth: 60, height: 20, facade: true, dome: {along: 0, diameter: 16, top: 46}}],
+     [1905, 1944, whole, {kind: outline, height: 32, wall: travertine, roof: lead, domes: [{at: [4, -6], diameter: 34, top: 116, surface: lead}],
+       towers: [{at: [-31, 24], side: 9, height: 52}, {at: [36, 26], side: 9, height: 52}, {at: [-34, -36], side: 9, height: 52}, {at: [33, -34], side: 9, height: 52}]}],
+     [1944, 1993, whole, {kind: outline, height: 32, wall: travertine, roof: lead, domes: [{at: [4, -6], diameter: 34, top: 75, surface: lead}],
+       towers: [{at: [-31, 24], side: 9, height: 52}, {at: [36, 26], side: 9, height: 52}, {at: [-34, -36], side: 9, height: 52}, {at: [33, -34], side: 9, height: 52}]}],
+     [1993, now, whole]],
+   built: "Johann Boumann's cathedral 1747 to 1750, remodelled by Karl Friedrich Schinkel 1820 to 1822; the present one 1894 to 1905 by Julius Raschdorff",
+   text: "The Protestant cathedral and burial church of the Hohenzollerns, on the Lustgarten. A firebomb burned the lantern of its dome in May 1944. The restored church opened again in 1993 with a lower dome.", wiki: Berlin_Cathedral}
+- {id: altes-museum, name: Altes Museum, osm: r3619, turn: 148, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1830, 1945, whole], [1945, 1966, ruin], [1966, now, whole]],
+   built: "1825 to 1830, by Karl Friedrich Schinkel",
+   text: "The first public museum of Prussia, with a front of 18 Ionic columns on the Lustgarten. It burned out in 1945 and was rebuilt from 1951 to 1966.", wiki: Altes_Museum}
+- {id: neues-museum, name: Neues Museum, osm: w18578139, turn: 51, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1855, 1945, whole], [1945, 2009, ruin], [2009, now, whole]],
+   built: "1843 to 1855, by Friedrich August Stüler; restored 1999 to 2009 by David Chipperfield",
+   text: "Bombs wrecked it, and it stood as a ruin for more than 60 years. Its restoration kept the scars of the war. The bust of Nefertiti is shown here.", wiki: Neues_Museum}
+- {id: alte-nationalgalerie, name: Alte Nationalgalerie, osm: w313670733, turn: 142, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: lead}, phases: [[1876, now, whole]],
+   built: "1867 to 1876, after plans by Friedrich August Stüler, by Johann Heinrich Strack",
+   text: "A gallery in the form of a temple on a high base, with a statue of Frederick William IV riding before it. It holds paintings of the 19th century.", wiki: Alte_Nationalgalerie}
+- {id: bode-museum, name: Bode Museum, earlier: [Kaiser-Friedrich-Museum, 1956], osm: r4211594, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead, domes: [{at: [-20, 43], diameter: 24, top: 40, surface: lead}]}, phases: [[1904, now, whole]],
+   built: "1898 to 1904, by Ernst von Ihne",
+   text: "The museum at the northern tip of the Museum Island, rising straight out of the river. It holds sculpture and coins.", wiki: Bode_Museum}
+- {id: pergamon, name: Pergamon Museum, osm: w313659704, turn: 230, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1930, now, whole]],
+   built: "1910 to 1930, by Alfred Messel and Ludwig Hoffmann",
+   text: "Built around whole buildings of antiquity, the Pergamon Altar, the Market Gate of Miletus and the Ishtar Gate of Babylon. The Red Army took much of its collection in 1945, and most came back in 1958.", wiki: Pergamon_Museum}
+- {id: schlossbrucke-zeughaus, name: Zeughaus, osm: w15971186, turn: 174, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead}, phases: [[1706, 1945, whole], [1945, 1965, ruin], [1965, now, whole]],
+   built: "1695 to 1706, by Johann Arnold Nering, Martin Grünberg, Andreas Schlüter and Jean de Bodt",
+   text: "The arsenal of Prussia, and a museum of arms from 1875. In March 1943 an officer tried to blow himself up beside Hitler at an exhibition here. It holds the German Historical Museum.", wiki: Zeughaus}
+- {id: staatsrat, name: State Council Building, osm: w23075450, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1964, now, whole]], built: "1962 to 1964, by Roland Korn and Hans-Erich Bogatzky",
+   text: "The seat of East Germany's head of state. A gate of the blown-up palace is set in its front, the one with the balcony from which Karl Liebknecht proclaimed a socialist republic on 9 November 1918.", wiki: State_Council_Building}
+- {id: neuer-marstall, name: Neuer Marstall, osm: w194079583, turn: 324, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1901, now, whole]], built: "1896 to 1901, by Ernst von Ihne",
+   text: "The royal stables. Revolutionary sailors held it at Christmas 1918, when troops of the government shelled it. A college of music uses it.", wiki: Neuer_Marstall}
+- {id: bauakademie, name: Bauakademie, at: [52.51621, 13.39913], turn: 330, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 46, depth: 46, height: 22, face: brick}, phases: [[1836, 1945, whole], [1945, 1962, ruin]],
+   built: "1832 to 1836, by Karl Friedrich Schinkel",
+   text: "A school of building in red brick, square in plan, often called a forerunner of modern architecture. Damaged in 1945 and partly restored, it was torn down in 1962 for East Germany's foreign ministry, which in turn was torn down in 1995.", wiki: Bauakademie}
+- {id: friedrichswerder-church, name: Friedrichswerder Church, osm: w24044937, turn: 339, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 20, depth: 60, height: 22, towers: [40, 40]},
+   phases: [[1831, 1945, whole], [1945, 1987, whole, {kind: cathedral, width: 20, depth: 60, height: 16, towers: [32, 32], burned: true}], [1987, now, whole]],
+   built: "1824 to 1831, by Karl Friedrich Schinkel",
+   text: "A brick church in Gothic forms by an architect best known for his classical buildings. It burned in 1945 and was restored in the 1980s as a museum of sculpture.", wiki: Friedrichswerder_Church}
+- {id: ephraim-palais, name: Ephraim-Palais, osm: w285972948, turn: 322, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1766, 1936, whole], [1987, now, whole]], built: "1762 to 1766, for Veitel Heine Ephraim; rebuilt 1985 to 1987",
+   text: "The rococo house of the king's mint master on the corner by the Mühlendamm. It was taken down in 1935 and 1936 to widen the street. Its stored front was set up again a few metres away for the city's anniversary in 1987.", wiki: Nikolaiviertel}
+
+# Unter den Linden and the Forum Fridericianum
+- {id: brandenburg-gate, name: Brandenburg Gate, osm: w518071791, turn: 83, rank: 1, evidence: standing,
+   shape: {kind: block, width: 41, depth: 11, height: 20, style: columns}, phases: [[1791, now, whole]],
+   built: "1788 to 1791, by Carl Gotthard Langhans; the Quadriga by Johann Gottfried Schadow 1793",
+   text: "The gate of the customs wall on the road to Brandenburg. Napoleon took its Quadriga to Paris in 1806, and it came back in 1814. From 1961 to 1989 it stood shut in the border strip of the Berlin Wall.", wiki: Brandenburg_Gate}
+- {id: adlon, name: Hotel Adlon, osm: r4582978, turn: 354, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1907, 1945, whole], [1945, 1984, ruin], [1997, now, whole]],
+   built: "1905 to 1907; rebuilt 1995 to 1997",
+   text: "The grand hotel on Pariser Platz. It burned in May 1945, and a back wing that stayed in use was torn down in 1984. The new building copies the old one.", wiki: Hotel_Adlon}
+- {id: state-library-linden, name: State Library on Unter den Linden, osm: r180594, turn: 174, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: lead}, phases: [[1914, now, whole]], built: "1903 to 1914, by Ernst von Ihne",
+   text: "The Royal Library, founded in 1661, moved into this building around a dozen courts. After 1945 its books were split between East and West Berlin.", wiki: Berlin_State_Library}
+- {id: humboldt-university, name: Humboldt University, earlier: [Prince Henry's Palace, 1810], osm: r6647, turn: 174, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1766, 1945, whole], [1945, 1949, ruin], [1949, now, whole]],
+   built: "1748 to 1766, by Johann Boumann for Prince Henry of Prussia; rebuilt 1949 to 1962",
+   text: "The palace of Frederick the Great's brother became the new university of Berlin, which opened in 1810.", wiki: Humboldt_University_of_Berlin}
+- {id: neue-wache, name: Neue Wache, osm: w24240381, turn: 174, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 26, depth: 22, height: 12, columns: 6, porch: [20, 5], colour: white, roof: flat}, phases: [[1818, now, whole]],
+   built: "1816 to 1818, by Karl Friedrich Schinkel",
+   text: "The guardhouse of the royal palace. It became a memorial to the dead of the First World War in 1931. From 1960 it remembered the victims of fascism and militarism, and since 1993 the victims of war and tyranny.", wiki: Neue_Wache}
+- {id: state-opera, name: State Opera, osm: w15976892, turn: 354, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[1743, 1945, whole], [1945, 1955, ruin], [1955, now, whole]],
+   built: "1741 to 1743, by Georg Wenzeslaus von Knobelsdorff; rebuilt after fires in 1843, 1941 and 1945",
+   text: "The court opera of Frederick the Great, the first building of his Forum Fridericianum. Three bombs wrecked it on 3 February 1945, and it opened again in 1955.", wiki: Berlin_State_Opera}
+- {id: st-hedwig, name: St Hedwig's Cathedral, osm: w58608090, turn: 327, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead, domes: [{at: [0, 2], diameter: 34, top: 36, surface: lead}]},
+   phases: [[1773, 1943, whole], [1943, 1963, ruin], [1963, now, whole]],
+   built: "1747 to 1773, after plans by Georg Wenzeslaus von Knobelsdorff; restored 1952 to 1963",
+   text: "The first Catholic church built in Berlin after the Reformation, modelled on the Pantheon in Rome. A canon of the cathedral, Bernhard Lichtenberg, prayed in public for the Jews after November 1938 and died on the way to Dachau. Bombs burned it out on 1 March 1943.", wiki: "St._Hedwig's_Cathedral"}
+- {id: alte-bibliothek, name: Old Library, osm: w24247456, turn: 84, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1780, 1945, whole], [1945, 1969, ruin], [1969, now, whole]],
+   built: "1774 to 1780, by Georg Christian Unger and Georg Friedrich Boumann; rebuilt 1963 to 1969",
+   text: "The royal library, with a curved front copied from a design for the Hofburg in Vienna. Berliners call it the chest of drawers. Students and Nazi officials burned books on the square in front of it on 10 May 1933.", wiki: Alte_Bibliothek}
+- {id: kronprinzenpalais, name: Crown Prince's Palace, osm: r4284350, turn: 355, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead}, phases: [[1663, 1945, whole], [1945, 1968, ruin], [1970, now, whole]],
+   built: "1663, rebuilt 1732 and 1857; again 1968 to 1970",
+   text: "The palace of Prussia's crown princes. The modern art of the National Gallery hung here from 1919 to 1937. The treaty of German reunification was signed in it on 31 August 1990.", wiki: Kronprinzenpalais}
+
+# Gendarmenmarkt and Friedrichstadt
+- {id: konzerthaus, name: Konzerthaus Berlin, earlier: [Schauspielhaus, 1994], osm: w217512230, turn: 84, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: tiles},
+   phases: [[1802, 1817, whole, {kind: block, width: 40, depth: 70, height: 20, style: plaster, roof: hip}], [1821, 1945, whole], [1945, 1984, ruin], [1984, now, whole]],
+   built: "Schinkel's theatre 1818 to 1821, after a fire destroyed the National Theatre of 1802; rebuilt as a concert hall, opened 1984",
+   text: "Weber's opera Der Freischütz had its first performance at the opening in 1821. The Prussian National Assembly met in it in 1848. Burned out in 1945, it reopened in 1984.", wiki: Konzerthaus_Berlin}
+- {id: french-church, name: French Church of Friedrichstadt, osm: w43346292, turn: 354, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1705, 1944, whole], [1944, 1983, ruin], [1983, now, whole]],
+   built: "1701 to 1705, for the Huguenots",
+   text: "The church of the French Protestant refugees who came to Berlin after 1685.", wiki: "French_Cathedral,_Berlin"}
+- {id: french-dome, name: French Dome, osm: w28248283, turn: 84, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 14, top: 70, surface: lead}]},
+   phases: [[1785, 1944, whole], [1944, 1981, ruin], [1981, now, whole]], built: "1780 to 1785, by Carl von Gontard and Georg Christian Unger",
+   text: "A tower with porticos and a dome beside the French church, built for the look of the square. It holds a museum of the Huguenots.", wiki: "French_Cathedral,_Berlin"}
+- {id: german-church, name: German Dome, osm: w43347270, turn: 354, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 13, top: 70, surface: lead}]},
+   phases: [[1708, 1785, whole, {kind: outline, height: 14, wall: plaster, roof: tiles}], [1785, 1943, whole], [1943, 1983, ruin], [1996, now, whole]],
+   built: "church 1701 to 1708, its domed tower 1780 to 1785 by Carl von Gontard; rebuilt 1983 to 1996",
+   text: "The twin of the French Dome across the square. Air raids in November 1943 and January 1945 burned it out. It holds an exhibition of the Bundestag on the history of parliament.", wiki: Gendarmenmarkt}
+- {id: kollegienhaus, name: Kollegienhaus, osm: w24649550, turn: 294, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1735, 1945, whole], [1945, 1969, ruin], [1969, now, whole]],
+   built: "1734 to 1735, by Philipp Gerlach; rebuilt in the 1960s",
+   text: "Built for the Kammergericht, the high court of Prussia. E. T. A. Hoffmann was a judge here. It is the entrance to the Jewish Museum.", wiki: Kammergericht}
+- {id: jewish-museum, name: Jewish Museum, osm: w24649551, turn: 24, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[1999, now, whole]], built: "1993 to 1999, by Daniel Libeskind, opened as a museum in 2001",
+   text: "A building of zinc in the shape of a broken zigzag, entered only underground from the baroque Kollegienhaus. Empty shafts run through it.", wiki: Jewish_Museum_Berlin}
+- {id: checkpoint-charlie, name: Checkpoint Charlie, at: [52.50754, 13.39041], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: block, width: 4, depth: 3, height: 3.5, style: plaster, roof: hip}, phases: [[1961, 1990, whole], [2000, now, whole]],
+   built: "the hut 1961, a copy put up in 2000",
+   text: "The crossing on Friedrichstraße between the American sector and East Berlin, for foreigners and diplomats. In October 1961 American and Soviet tanks faced each other here for 16 hours.", wiki: Checkpoint_Charlie}
+- {id: axel-springer, name: Axel Springer Tower, osm: w32698103, turn: 84, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 78, wall: glass, roof: flat}, phases: [[1966, now, whole]], built: "1959 to 1966",
+   text: "The publisher Axel Springer built his headquarters right beside the line where the Wall went up in 1961, so that it could be seen far into East Berlin.", wiki: Axel_Springer_SE}
+- {id: gestapo, name: Gestapo headquarters, at: [52.5069, 13.3832], turn: 354, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 70, depth: 30, height: 22, face: arches}, phases: [[1905, 1945, whole], [1945, 1956, ruin]],
+   built: "1901 to 1905, as a school of arts and crafts",
+   text: "From 1933 the secret state police had its headquarters and cells in this school on Prinz-Albrecht-Straße. Bombs wrecked it in 1945 and its ruins were cleared. Its cellars were dug up in the 1980s, and the Topography of Terror documents the site.", wiki: Topography_of_Terror}
+- {id: gropius-bau, name: Gropius Bau, osm: r11516702, turn: 354, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: brick, roof: flat}, phases: [[1881, 1945, whole], [1945, 1981, ruin], [1981, now, whole]],
+   built: "1877 to 1881, by Martin Gropius and Heino Schmieden; rebuilt 1978 to 1981",
+   text: "Built as a museum of applied arts. From 1961 the Wall ran along its northern front. It is a hall for exhibitions.", wiki: Martin-Gropius-Bau}
+- {id: abgeordnetenhaus, name: Abgeordnetenhaus, earlier: [Prussian House of Representatives, 1934], osm: r1154556, turn: 354, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1899, now, whole]], built: "1892 to 1899, by Friedrich Schulze",
+   text: "The seat of the Prussian House of Representatives until 1934. The parliament of Berlin has met here since 1993.", wiki: Berlin_House_of_Representatives}
+- {id: air-ministry, name: Detlev-Rohwedder-Haus, earlier: [Reich Air Ministry, 1945], osm: r280070, turn: 252, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1936, now, whole]], built: "1935 to 1936, by Ernst Sagebiel",
+   text: "Göring's air ministry, one of the largest office buildings of its time. It survived the bombing. East Germany ran its ministries from it, and on 16 June 1953 building workers marched here at the start of the uprising. The Federal Ministry of Finance works in it.", wiki: Detlev-Rohwedder-Haus}
+- {id: reich-chancellery, name: New Reich Chancellery, at: [52.5113, 13.3810], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 420, depth: 40, height: 20, face: columns}, phases: [[1939, 1945, whole], [1945, 1949, ruin]],
+   built: "1938 to early 1939, by Albert Speer",
+   text: "Hitler's chancellery took up the whole northern side of Voßstraße. He killed himself in the bunker under its garden on 30 April 1945. Its ruin was torn down after the war.", wiki: Reich_Chancellery}
+
+# Potsdamer Platz and the gates of the customs wall
+- {id: potsdam-gate-north, name: Potsdam Gate, at: [52.5098, 13.3773], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: portico, width: 14, depth: 10, height: 8, columns: 4, porch: [12, 3], colour: white, roof: flat},
+   phases: [[1824, 1945, whole], [1945, 1961, ruin, {kind: hall, width: 14, depth: 10, height: 6}]],
+   built: "1824, by Karl Friedrich Schinkel",
+   text: "Two small houses with four Doric columns each faced each other where the road to Potsdam left the customs wall. The square outside them was named Potsdamer Platz in 1831. Their remains were cleared for the Wall in 1961.", wiki: Potsdamer_Platz}
+- {id: potsdam-gate-south, name: Potsdam Gate, at: [52.5091, 13.3773], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: portico, width: 14, depth: 10, height: 8, columns: 4, porch: [12, 3], colour: white, roof: flat},
+   phases: [[1824, 1945, whole], [1945, 1961, ruin, {kind: hall, width: 14, depth: 10, height: 6}]],
+   built: "1824, by Karl Friedrich Schinkel",
+   text: "The southern of Schinkel's two gatehouses, in front of the Hotel Fürstenhof. Its columns stood after the war until 1961.", wiki: Potsdamer_Platz}
+- {id: halle-gate, name: Halle Gate, at: [52.4977, 13.3915], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 9, depth: 5, height: 7, tower: 4}, phases: [[1737, 1869, whole]], built: "with the customs wall, about 1735",
+   text: "The southern gate of the customs wall, on the road to Halle at the round square of the Friedrichstadt. It went with the wall in the late 1860s.", wiki: Berlin_Customs_Wall}
+- {id: oranienburg-gate, name: Oranienburg Gate, at: [52.5277, 13.3874], turn: 340, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 9, depth: 5, height: 7, tower: 4}, phases: [[1737, 1869, whole]], built: "with the customs wall, about 1735",
+   text: "The gate of the customs wall on the road north to Oranienburg, at the end of Friedrichstraße. It went with the wall in the late 1860s.", wiki: Berlin_Customs_Wall}
+- {id: rosenthal-gate, name: Rosenthal Gate, at: [52.5297, 13.4014], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 9, depth: 5, height: 7, tower: 4}, phases: [[1737, 1869, whole]], built: "with the customs wall, about 1735",
+   text: "The gate of the customs wall on the road to Rosenthal, where Rosenthaler Platz is. It went with the wall in the late 1860s.", wiki: Berlin_Customs_Wall}
+- {id: silesian-gate, name: Silesian Gate, at: [52.5010, 13.4415], turn: 110, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 9, depth: 5, height: 7, tower: 4}, phases: [[1737, 1869, whole]], built: "with the customs wall, about 1735",
+   text: "The south-eastern gate of the customs wall, on the road along the Spree towards Silesia. It went with the wall in the late 1860s.", wiki: Berlin_Customs_Wall}
+- {id: haus-vaterland, name: Haus Vaterland, earlier: [Haus Potsdam, 1928], at: [52.5079, 13.3778], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 40, depth: 100, height: 22, face: arches}, phases: [[1912, 1943, whole], [1943, 1976, ruin]],
+   built: "1911 to 1912 as Haus Potsdam, by Franz Schwechten; Haus Vaterland from 1928",
+   text: "An amusement palace on Potsdamer Platz with a café for 2,500 guests, a cinema and restaurants themed on regions and countries. It burned in 1943, served in part until 1953, stood in the border strip and was torn down in 1976.", wiki: Haus_Vaterland}
+- {id: anhalter-bahnhof, name: Anhalter Bahnhof, at: [52.50298, 13.38203], turn: 23, rank: 2, evidence: excavated,
+   shape: {kind: shed, width: 62, depth: 171, height: 34, spans: 1, face: brick}, phases: [[1880, 1945, whole]],
+   built: "1876 to 1880, by Franz Schwechten",
+   text: "The station for Dresden, Leipzig, Vienna and Rome, then the largest in continental Europe. Bombs wrecked it, trains stopped in 1952, and the hall was blown up in 1960.", wiki: Berlin_Anhalter_Bahnhof}
+- {id: anhalter-portico, name: Portico of the Anhalter Bahnhof, osm: w27695497, turn: 23, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: paving}, phases: [[1945, now, whole]], built: "1880, kept when the rest was blown up in 1960",
+   text: "A piece of the station's front left standing as a memorial.", wiki: Berlin_Anhalter_Bahnhof}
+- {id: kollhoff-tower, name: Kollhoff Tower, osm: w658563176, turn: 53, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 103, wall: brick, roof: flat}, phases: [[1999, now, whole]], built: "1995 to 1999, by Hans Kollhoff",
+   text: "A tower of dark brick on Potsdamer Platz, rebuilt after 1990 on land that had been the border strip.", wiki: Kollhoff-Tower}
+- {id: bahntower, name: Bahntower, osm: w11080117, turn: 83, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 103, wall: glass, roof: flat}, phases: [[2000, now, whole]], built: "1998 to 2000, by Helmut Jahn",
+   text: "The headquarters of Deutsche Bahn, a tower of glass with a curved front at the edge of the Sony Center.", wiki: Bahntower}
+- {id: sony-center, name: Sony Center, osm: r3221, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 100, height: 44}, phases: [[2000, now, whole]], built: "1996 to 2000, by Helmut Jahn",
+   text: "Eight buildings around a forum under a roof of glass and fabric hung like a tent. It took the name Center Potsdamer Platz in 2023.", wiki: The_Center_Potsdamer_Platz}
+
+# Tiergarten and the government quarter
+- {id: reichstag, name: Reichstag, osm: r2201742, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 32, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 40, top: 47, surface: lead}],
+     towers: [{at: [-58, 42], side: 16, height: 46}, {at: [58, 42], side: 16, height: 46}, {at: [-58, -42], side: 16, height: 46}, {at: [58, -42], side: 16, height: 46}]},
+   phases: [[1894, 1945, whole, {kind: outline, height: 32, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 38, top: 75, surface: lead}],
+       towers: [{at: [-58, 42], side: 16, height: 46}, {at: [58, 42], side: 16, height: 46}, {at: [-58, -42], side: 16, height: 46}, {at: [58, -42], side: 16, height: 46}]}],
+     [1945, 1964, ruin],
+     [1964, 1995, whole, {kind: outline, height: 32, wall: travertine, roof: flat,
+       towers: [{at: [-58, 42], side: 16, height: 40}, {at: [58, 42], side: 16, height: 40}, {at: [-58, -42], side: 16, height: 40}, {at: [58, -42], side: 16, height: 40}]}],
+     [1999, now, whole]],
+   built: "1884 to 1894, by Paul Wallot; rebuilt without the dome in the 1960s, and by Norman Foster from 1995 to 1999",
+   text: "The house of the German parliament. A fire on 27 February 1933 gave the Nazis a pretext to suspend basic rights. Soviet soldiers raised their flag on its roof in May 1945. Since 1999 the Bundestag sits under a dome of glass that visitors can climb.", wiki: Reichstag_building}
+- {id: chancellery, name: Federal Chancellery, osm: w157390075, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 36, wall: concrete, roof: flat}, phases: [[2001, now, whole]], built: "1997 to 2001, by Axel Schultes and Charlotte Frank",
+   text: "The office of the federal chancellor, part of a band of government buildings across the bend of the Spree where the Wall once ran.", wiki: Federal_Chancellery_of_Germany}
+- {id: hauptbahnhof, name: Berlin Hauptbahnhof, osm: r3600565, turn: 67, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 23, wall: glass, roof: flat}, phases: [[2006, now, whole]], built: "1995 to 2006, by Meinhard von Gerkan",
+   text: "The main station, where the east-west line on its viaduct crosses a north-south line underground. It stands on the site of the Lehrter Bahnhof, which was torn down in 1957.", wiki: Berlin_Hauptbahnhof}
+- {id: hamburger-bahnhof, name: Hamburger Bahnhof, osm: w175464203, turn: 239, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1847, now, whole]], built: "1846 to 1847; a museum since 1906",
+   text: "The station of the line to Hamburg, closed to trains in 1884. It became a museum of transport and, in 1996, a museum of contemporary art.", wiki: Hamburger_Bahnhof}
+- {id: victory-column-old, name: Victory Column, at: [52.5185, 13.3727], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: column, height: 61, diameter: 7}, phases: [[1873, 1938, whole]], built: "1864 to 1873, by Heinrich Strack",
+   text: "Built for the victory over Denmark in 1864 and finished after the wars against Austria and France. It stood on the Königsplatz in front of the Reichstag until 1938.", wiki: Berlin_Victory_Column}
+- {id: victory-column, name: Victory Column, osm: w718035022, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: column, height: 67, diameter: 7}, phases: [[1939, now, whole]], built: "1873, moved and made 6.5 metres taller in 1938 to 1939",
+   text: "The Nazis moved the column to the Großer Stern for their planned east-west axis. The gilded Victoria on top, 8.3 metres high, is called Goldelse.", wiki: Berlin_Victory_Column}
+- {id: bellevue, name: Bellevue Palace, osm: w1034456118, turn: 127, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1786, 1945, whole], [1945, 1959, ruin], [1959, now, whole]],
+   built: "1786, by Philipp Daniel Boumann for Prince Augustus Ferdinand",
+   text: "A palace on the Spree in the Tiergarten. Bombs and the fighting of 1945 wrecked it. It has been the seat of the Federal President since 1994.", wiki: "Bellevue_Palace,_Germany"}
+- {id: soviet-memorial-tiergarten, name: Soviet War Memorial in the Tiergarten, osm: w41368167, turn: 354, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 16}, phases: [[1945, now, whole]], built: "1945",
+   text: "The Red Army built it in 1945 over graves of its soldiers. It lay in the British sector, and Soviet soldiers guarded it until 1990.", wiki: "Soviet_War_Memorial_(Tiergarten)"}
+- {id: kongresshalle, name: Haus der Kulturen der Welt, earlier: [Kongresshalle, 1989], osm: w1065864180, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[1957, 1980, whole], [1980, 1987, ruin], [1987, now, whole]],
+   built: "1956 to 1957, by Hugh Stubbins; rebuilt by 1987",
+   text: "A gift of the United States for the building exhibition of 1957, with a curved roof that Berliners call the pregnant oyster. The roof fell in on 21 May 1980 and killed a journalist.", wiki: Haus_der_Kulturen_der_Welt}
+- {id: bendlerblock, name: Bendlerblock, osm: r1687694, turn: 216, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1914, now, whole]], built: "1911 to 1914, for the Imperial Navy Office",
+   text: "The headquarters of the army in the Second World War. Claus von Stauffenberg and others planned the attempt on Hitler of 20 July 1944 here and were shot in its courtyard that night.", wiki: Bendlerblock}
+- {id: shell-haus, name: Shell-Haus, osm: r21582, turn: 285, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1932, now, whole]], built: "1930 to 1932, by Emil Fahrenkamp",
+   text: "An office building of steel frame whose front steps up and back in waves along the Landwehr Canal.", wiki: Shell-Haus}
+- {id: philharmonie, name: Philharmonie, osm: r3626485, turn: 12, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[1963, now, whole]], built: "1960 to 1963, by Hans Scharoun",
+   text: "The hall of the Berlin Philharmonic, with terraces of seats rising around the orchestra. It opened on 15 October 1963 with Herbert von Karajan conducting Beethoven's Ninth.", wiki: Berliner_Philharmonie}
+- {id: neue-nationalgalerie, name: Neue Nationalgalerie, osm: w25652321, turn: 18, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8.4, wall: glass, roof: flat}, phases: [[1968, now, whole]], built: "1965 to 1968, by Ludwig Mies van der Rohe",
+   text: "A hall of glass under a square steel roof carried on eight columns, over galleries below ground.", wiki: Neue_Nationalgalerie}
+- {id: state-library-potsdamer, name: State Library on Potsdamer Straße, osm: r9261463, turn: 283, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1978, now, whole]], built: "1967 to 1978, by Hans Scharoun and Edgar Wisniewski",
+   text: "West Berlin's library for the books that had been taken west in the war, facing the Philharmonie.", wiki: Berlin_State_Library}
+- {id: holocaust-memorial, name: Memorial to the Murdered Jews of Europe, osm: w172234733, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: mastabas, width: 150, depth: 125, rows: 36, columns: 75, height: 2.4}, phases: [[2005, now, whole]],
+   built: "2003 to 2004, by Peter Eisenman, opened in 2005",
+   text: "A field of 2,711 grey concrete slabs in rows on sloping ground, from 0.2 to 4.7 metres high. An information centre lies under it.", wiki: Memorial_to_the_Murdered_Jews_of_Europe}
+- {id: soviet-memorial-treptow, name: Soviet War Memorial in Treptower Park, osm: w142701713, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 30}, phases: [[1949, now, whole]], built: "1946 to 1949, by Yakov Belopolsky and Yevgeny Vuchetich",
+   text: "A bronze soldier with a rescued child stands on a mound over a hall of remembrance, at the end of a garden over the graves of Soviet soldiers killed in the battle for Berlin.", wiki: "Soviet_War_Memorial_(Treptower_Park)"}
+
+# Alexanderplatz and the east
+- {id: red-town-hall, name: Red Town Hall, osm: r4211905, turn: 320, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 27, wall: brick, roof: flat, towers: [{at: [2, 32], side: 16, height: 74}]},
+   phases: [[1869, 1945, whole], [1945, 1955, ruin], [1955, now, whole]], built: "1861 to 1869, by Hermann Friedrich Waesemann",
+   text: "The city hall of Berlin, named for its red bricks. A frieze on its front tells the city's history. It was East Berlin's city hall from 1955 and has been the seat of the Governing Mayor since 1991.", wiki: Red_Town_Hall}
+- {id: altes-stadthaus, name: Altes Stadthaus, osm: r23745, turn: 274, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, towers: [{at: [-2, 37], side: 18, height: 80}]}, phases: [[1911, now, whole]],
+   built: "1902 to 1911, by Ludwig Hoffmann",
+   text: "Offices of the city beside the Red Town Hall. It was the seat of East Germany's Council of Ministers, and the city's interior department works in it.", wiki: Ludwig_Hoffmann}
+- {id: parochialkirche, name: Parochial Church, osm: w43000923, turn: 288, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles, towers: [{at: [0, 22], side: 10, height: 66}]},
+   phases: [[1703, 1714, whole, {kind: outline, height: 18, wall: plaster, roof: tiles}], [1714, 1944, whole],
+     [1944, 2016, whole, {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [0, 22], side: 10, height: 30}]}], [2016, now, whole]],
+   built: "1695 to 1703, its tower 1713 to 1714; the spire rebuilt in 2016",
+   text: "A Calvinist church on a plan of four apses. Its spire with a carillon burned in 1944 and was rebuilt in 2016.", wiki: Parochialkirche}
+- {id: maerkisches-museum, name: Märkisches Museum, osm: r1652105, turn: 322, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles}, phases: [[1908, now, whole]], built: "1899 to 1908, by Ludwig Hoffmann",
+   text: "The museum of the city's history, built in forms copied from churches and castles of Brandenburg.", wiki: Märkisches_Museum}
+- {id: fernsehturm, name: Fernsehturm, osm: w556435241, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tvtower, diameter: 16, height: 368, pod: [196, 232, 32]}, phases: [[1969, now, whole]], built: "1965 to 1969",
+   text: "East Germany's television tower, the tallest structure in Germany. Its sphere holds a viewing floor at 203 metres and a turning restaurant.", wiki: Fernsehturm_Berlin}
+- {id: haus-des-lehrers, name: Haus des Lehrers, osm: w24273222, turn: 307, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 54, wall: glass, roof: flat}, phases: [[1964, now, whole]], built: "1962 to 1964, by Hermann Henselmann",
+   text: "An office tower for teachers at Alexanderplatz, wrapped by a band of mosaics on the life of East German society.", wiki: Haus_des_Lehrers}
+- {id: park-inn, name: Park Inn, earlier: [Interhotel Stadt Berlin, 1992], osm: w24045068, turn: 216, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 125, wall: concrete, roof: flat}, phases: [[1970, now, whole]], built: "1967 to 1970",
+   text: "A hotel of 41 floors on Alexanderplatz, built for East Germany's state tourist hotels.", wiki: Park_Inn_by_Radisson_Berlin_Alexanderplatz}
+- {id: garrison-church, name: Garrison Church, at: [52.52182, 13.40350], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 36, depth: 56, height: 18},
+   phases: [[1703, 1720, whole], [1722, 1908, whole], [1909, 1943, whole], [1943, 1962, ruin, {kind: hall, width: 36, depth: 56, height: 14}]],
+   built: "1701 to 1703; rebuilt 1720 to 1722 by Philipp Gerlach after a powder tower exploded; again in 1909 after a fire",
+   text: "The church of the soldiers of Berlin, for 2,700 people. Bombs burned it out on 23 November 1943, and its ruin was torn down in 1962.", wiki: Spandauer_Vorstadt}
+- {id: sophienkirche, name: Sophienkirche, osm: w23816415, turn: 255, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 50, height: 16, side: 9, top: 69, tip: stages},
+   phases: [[1713, 1734, whole, {kind: steeple, width: 22, depth: 44, height: 16, side: 9, top: 20, tip: none}], [1734, now, whole]],
+   built: "1712 to 1713, its tower 1732 to 1734 by Johann Friedrich Grael",
+   text: "The parish church of the Spandau suburb, named after Queen Sophie Louise. Its baroque tower survived the war.", wiki: "Sophienkirche,_Berlin"}
+- {id: new-synagogue, name: New Synagogue, osm: w24054915, turn: 217, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, wall: brick, roof: flat, domes: [{at: [0, 12], diameter: 18, top: 50, surface: gold}]},
+   phases: [[1866, 1943, whole], [1943, 1988, ruin], [1995, now, whole]],
+   built: "1859 to 1866, by Eduard Knoblauch and Friedrich August Stüler; the front rebuilt 1988 to 1995",
+   text: "The largest synagogue of Germany, for 3,000 people. A police officer stopped the fire laid in it in November 1938. Bombs wrecked it in 1943, and the ruin of its hall was blown up in 1958. Its front and gilded dome were rebuilt.", wiki: "New_Synagogue_(Berlin)"}
+- {id: monbijou, name: Monbijou Palace, at: [52.5230, 13.3970], turn: 205, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 60, height: 12, courts: 1, wing: 12, colour: plaster, roof: tiles},
+   phases: [[1706, 1740, whole, {kind: block, width: 25, depth: 16, height: 10, style: plaster, roof: hip}], [1740, 1943, whole], [1943, 1959, ruin]],
+   built: "1703 to 1706, by Eosander von Göthe; wings by Knobelsdorff from 1740",
+   text: "A small palace on the Spree for the queens of Prussia, the Hohenzollern Museum from 1877. It burned in an air raid in November 1943, and East Berlin cleared the ruin in 1959 for a park.", wiki: Monbijou_Palace}
+- {id: tranenpalast, name: Tränenpalast, osm: w43173495, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: glass, roof: flat}, phases: [[1962, now, whole]], built: "1962",
+   text: "The hall at Friedrichstraße station where travellers left East Berlin for the West, and where families parted. Berliners called it the Palace of Tears.", wiki: Tränenpalast}
+- {id: haus-berlin, name: Haus Berlin, osm: w222405403, turn: 293, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 48, wall: plaster, roof: flat}, phases: [[1953, now, whole]], built: "1951 to 1953, by Hermann Henselmann",
+   text: "One of the two towers of 14 floors that frame the start of the Stalinallee at Strausberger Platz. Building workers on this avenue started the uprising of 17 June 1953.", wiki: Karl-Marx-Allee}
+- {id: haus-des-kindes, name: Haus des Kindes, osm: w286744641, turn: 293, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 48, wall: plaster, roof: flat}, phases: [[1954, now, whole]], built: "1951 to 1954, by Hermann Henselmann",
+   text: "The southern of the two towers at Strausberger Platz, built with a department store for children.", wiki: Karl-Marx-Allee}
+- {id: frankfurter-tor-north, name: Frankfurter Tor, osm: w288230369, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 45, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 12, top: 64, surface: lead}]}, phases: [[1956, now, whole]],
+   built: "1953 to 1956, by Hermann Henselmann",
+   text: "Two towers with domes in the manner of Gontard's on the Gendarmenmarkt mark the eastern end of the Stalinallee, renamed Karl-Marx-Allee in 1961.", wiki: Frankfurter_Tor}
+- {id: frankfurter-tor-south, name: Frankfurter Tor, osm: w316933471, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 45, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 12, top: 64, surface: lead}]}, phases: [[1956, now, whole]],
+   built: "1953 to 1956, by Hermann Henselmann", text: "The southern of the two domed towers.", wiki: Frankfurter_Tor}
+- {id: ostbahnhof, name: Ostbahnhof, earlier: [Schlesischer Bahnhof, 1950], osm: r2955258, turn: 305, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 55, depth: 240, height: 22, spans: 1}, phases: [[1869, now, whole]],
+   built: "first opened in 1842, rebuilt 1867 to 1869, renewed several times, last 1999 to 2002",
+   text: "The station of the lines to Frankfurt on the Oder and Silesia. It was East Berlin's main station and was called Berlin Hauptbahnhof from 1987 to 1998.", wiki: Berlin_Ostbahnhof}
+- {id: oberbaum-tower, name: Oberbaum Bridge, osm: w373626464, turn: 128, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 9, height: 34}, phases: [[1896, now, whole]], built: "1894 to 1896, by Otto Stahn",
+   text: "One of the two towers of the brick bridge over the Spree, built like a city gate. From 1961 to 1989 the bridge was a crossing on foot between East and West Berlin.", wiki: Oberbaum_Bridge}
+- {id: watchtower-schlesischer-busch, name: Watchtower in Schlesischer Busch, osm: w24036371, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 4, height: 10}, phases: [[1969, now, whole]], built: "about 1969",
+   text: "A command tower of the East German border troops, one of the few left where the Wall ran along the Landwehr Canal.", wiki: Berlin_Wall}
+- {id: treptowers, name: Treptowers, osm: w23971473, turn: 305, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 125, wall: glass, roof: flat}, phases: [[1998, now, whole]], built: "1995 to 1998",
+   text: "An office tower on the Spree, on the site of an old factory of electrical equipment.", wiki: Treptowers}
+
+# The new west
+- {id: kwg-old, name: Kaiser Wilhelm Memorial Church, at: [52.50478, 13.33556], turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 34, depth: 66, height: 28, tower: {x: 0, y: 24, side: 18, height: 113}}, phases: [[1895, 1943, whole]],
+   built: "1891 to 1895, by Franz Schwechten",
+   text: "William II built it in memory of his grandfather William I, with a spire of 113 metres. An air raid wrecked it on the night of 22 November 1943.", wiki: Kaiser_Wilhelm_Memorial_Church}
+- {id: kwg-tower, name: Old tower of the Memorial Church, osm: w15218373, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 18, height: 71, stone: true}, phases: [[1943, now, whole]], built: "1895, kept as a ruin",
+   text: "The broken tower, 71 metres high, was kept as a reminder of the war after Berliners protested against its demolition. Its entrance hall shows what is left of the mosaics.", wiki: Kaiser_Wilhelm_Memorial_Church}
+- {id: kwg-new, name: New Kaiser Wilhelm Memorial Church, osm: w15218371, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: octagon, diameter: 35, height: 20.5}, phases: [[1961, now, whole]], built: "1959 to 1963, by Egon Eiermann",
+   text: "An octagon whose walls are a grid of blue glass blocks, beside the old tower.", wiki: Kaiser_Wilhelm_Memorial_Church}
+- {id: kwg-belfry, name: Belfry of the Memorial Church, osm: w15218372, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 11, height: 53.5}, phases: [[1961, now, whole]], built: "1959 to 1963, by Egon Eiermann",
+   text: "The new bell tower of six sides in the same blue glass, east of the old tower.", wiki: Kaiser_Wilhelm_Memorial_Church}
+- {id: europa-center, name: Europa-Center, osm: w26408382, turn: 98, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 86, wall: glass, roof: flat}, phases: [[1965, now, whole]], built: "1963 to 1965",
+   text: "West Berlin's first tower of offices and shops, on the site of the Romanisches Café, which burned in 1943. A Mercedes star turns on its roof.", wiki: Europa-Center}
+- {id: kadewe, name: KaDeWe, osm: w60541581, turn: 290, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1907, 1943, whole], [1943, 1950, ruin], [1950, now, whole]],
+   built: "1906 to 1907, by Johann Emil Schaudt",
+   text: "The Kaufhaus des Westens, the largest department store of continental Europe. A bomber crashed into it in November 1943, and it opened again in 1950.", wiki: Kaufhaus_des_Westens}
+- {id: zoo-flak-tower, name: Zoo flak tower, at: [52.5094, 13.3363], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 70, depth: 70, height: 39, style: concrete}, phases: [[1941, 1947, whole]], built: "1941",
+   text: "A tower of concrete with anti-aircraft guns on its roof and shelter for thousands of people inside. The British blew it up in 1947 on the second attempt.", wiki: Flak_tower}
+- {id: humboldthain-flak-tower, name: Humboldthain flak tower, osm: w26763667, turn: 335, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1942, 1948, whole], [1948, now, ruin]], built: "1941 to 1942",
+   text: "One of three pairs of gun towers in Berlin. After the war it was blown up in part and covered with rubble, and its northern side still looks out of the hill.", wiki: Flak_tower}
+- {id: upper-west, name: Upper West, osm: w474901812, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 118, wall: glass, roof: flat}, phases: [[2017, now, whole]], built: "2013 to 2017, by Christoph Langhof",
+   text: "One of two towers of 118 metres beside the Memorial Church, with a hotel and offices.", wiki: Breitscheidplatz}
+- {id: sportpalast, name: Sportpalast, at: [52.4962, 13.3618], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 70, depth: 100, height: 20, face: brick}, phases: [[1910, 1973, whole]],
+   built: "1910",
+   text: "A hall for ice skating, cycling and boxing, and for political rallies. Goebbels called for total war here on 18 February 1943. It was torn down in 1973.", wiki: Berlin_Sportpalast}
+- {id: rathaus-schoneberg, name: Rathaus Schöneberg, osm: r5684271, turn: 79, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: tiles, towers: [{at: [5, 40], side: 14, height: 70}]}, phases: [[1914, now, whole]],
+   built: "1911 to 1914, by Peter Jürgensen and Jürgen Bachmann",
+   text: "The seat of West Berlin's mayor and Senate from 1949 to 1991. John F. Kennedy spoke to the crowd in front of it on 26 June 1963. The Freedom Bell hangs in its tower.", wiki: Schöneberg_Town_Hall}
+- {id: kammergericht, name: Kammergericht, osm: r85531, turn: 92, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: tiles}, phases: [[1913, now, whole]], built: "1909 to 1913",
+   text: "The high court of Berlin in the Kleistpark. The Nazis' People's Court tried the men of 20 July 1944 in its great hall. The Allied Control Council met here after the war.", wiki: Kammergericht}
+- {id: wilmersdorf-mosque, name: Wilmersdorf Mosque, osm: w30098331, turn: 106, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 15, depth: 15, height: 9, dome: 10, top: 24, minarets: [{at: [-8, 6], height: 32}, {at: [8, 6], height: 32}], colour: white}, phases: [[1928, now, whole]],
+   built: "1924 to 1928, by K. A. Herrmann, for the Ahmadiyya community",
+   text: "The oldest mosque in Germany still in use, built in the forms of Mughal India.", wiki: Ahmadiyya_in_Germany}
+- {id: sehitlik-mosque, name: Şehitlik Mosque, osm: w30900412, turn: 140, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 22, depth: 28, height: 12, dome: 16, top: 26, minarets: [{at: [-12, 12], height: 37}, {at: [12, 12], height: 37}], colour: white}, phases: [[2005, now, whole]],
+   built: "1999 to 2005",
+   text: "A mosque in the Ottoman manner on the old Turkish cemetery by the Columbiadamm, the burial ground given for an Ottoman envoy in 1798.", wiki: Şehitlik_Mosque}
+- {id: tempelhof-airport, name: Tempelhof Airport, osm: r10466358, turn: 321, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1941, now, whole]], built: "1936 to 1941, by Ernst Sagebiel, never quite finished",
+   text: "A terminal with hangars under a curved roof 1.2 kilometres long. It was the main airport of the airlift of 1948 to 1949 that supplied West Berlin. Flights ended in 2008, and the field is a park.", wiki: Berlin_Tempelhof_Airport}
+
+# Charlottenburg, Spandau and the west
+- {id: charlottenburg-palace, name: Charlottenburg Palace, osm: w186517395, turn: 174, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles, domes: [{at: [-25, -8], diameter: 12, top: 48, surface: lead}]},
+   phases: [[1699, 1713, whole, {kind: block, width: 60, depth: 25, height: 16, style: plaster, roof: slate}], [1713, 1943, whole], [1943, 1957, ruin], [1957, now, whole]],
+   built: "1695 to 1699 by Johann Arnold Nering, enlarged with the dome by Eosander von Göthe from 1702, the New Wing by Knobelsdorff from 1740",
+   text: "The summer palace that Frederick I built for Sophie Charlotte, named after her when she died in 1705. Bombs badly damaged it in 1943. It was restored after plans to clear it were dropped in 1951.", wiki: Schloss_Charlottenburg}
+- {id: olympic-stadium, name: Olympiastadion, osm: w38862723, turn: 82, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 230, height: 17, field: [175, 110], roof: true},
+   phases: [[1936, 2004, whole, {kind: stadium, length: 300, width: 230, height: 17, field: [175, 110]}], [2004, now, whole]],
+   built: "1934 to 1936, by Werner March; roofed 2000 to 2004",
+   text: "Built for the Olympic Games of 1936, which the Nazi state used for its propaganda and where Jesse Owens won four gold medals. Its bowl is sunk 12 metres into the ground.", wiki: "Olympiastadion_(Berlin)"}
+- {id: olympic-bell-tower, name: Olympic bell tower, osm: w48983459, turn: 262, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8, height: 77, stone: true}, phases: [[1936, 1947, whole], [1962, now, whole]], built: "1936, rebuilt 1960 to 1962",
+   text: "The tower over the Maifeld, west of the stadium. It burned in 1945, the British blew it up in 1947, and it was built again.", wiki: "Olympiastadion_(Berlin)"}
+- {id: funkturm, name: Funkturm, osm: w30926247, turn: 104, rank: 1, evidence: standing,
+   shape: {kind: lattice, side: 20, height: 147}, phases: [[1926, now, whole]], built: "1924 to 1926, by Heinrich Straumer",
+   text: "A radio tower of steel lattice at the fairgrounds, with a restaurant at 55 metres. The first regular television programme in the world went out from it in 1935.", wiki: Berlin_Radio_Tower}
+- {id: icc, name: International Congress Centre, osm: w4706588, turn: 102, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1979, now, whole]], built: "1973 to 1979, by Ralf Schüler and Ursulina Schüler-Witte",
+   text: "A congress hall clad in aluminium, 320 metres long, beside the motorway. It has stood empty since 2014.", wiki: Internationales_Congress_Centrum_Berlin}
+- {id: aeg-turbine-hall, name: AEG turbine factory, osm: w35467228, turn: 269, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, roof: flat}, phases: [[1909, now, whole]], built: "1909, by Peter Behrens",
+   text: "A hall of steel and glass for building turbines, with heavy corners of concrete, often counted among the first modern factory buildings.", wiki: AEG_turbine_factory}
+- {id: tegel-terminal, name: Tegel Airport, osm: r13234, turn: 111, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[1974, now, whole]], built: "1970 to 1974, by Meinhard von Gerkan and Volkwin Marg",
+   text: "A terminal in the shape of a hexagon, so that passengers walked only a few metres from car to plane. The last flight left in November 2020.", wiki: Berlin_Tegel_Airport}
+- {id: borsigturm, name: Borsigturm, osm: w15214627, turn: 266, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 65, wall: brick, roof: flat}, phases: [[1924, now, whole]], built: "1922 to 1924, by Eugen Schmohl",
+   text: "The office tower of the Borsig locomotive works in Tegel, the first high-rise of Berlin.", wiki: August_Borsig}
+- {id: jagdschloss-grunewald, name: Grunewald Hunting Lodge, osm: w1089407347, turn: 141, rank: 3, evidence: standing,
+   shape: {kind: block, width: 32, depth: 16, height: 15, style: plaster, roof: slate}, phases: [[1543, now, whole]], built: "1542 to 1543, for Elector Joachim II, altered about 1700",
+   text: "The oldest palace that still stands in Berlin, by a lake in the forest. It shows paintings of the Cranach family.", wiki: Jagdschloss_Grunewald}
+- {id: schonhausen, name: Schönhausen Palace, osm: w24315051, turn: 251, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1704, now, whole]], built: "a manor of 1662, rebuilt for Frederick I by 1704, enlarged 1763",
+   text: "The summer seat of Queen Elisabeth Christine, wife of Frederick the Great. From 1949 to 1960 it was the office of Wilhelm Pieck, the only President of East Germany, and later a guest house of the state.", wiki: Schönhausen_Palace}
+- {id: kopenick-town-hall, name: Köpenick Town Hall, osm: r57493, turn: 197, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles}, phases: [[1905, now, whole]], built: "1901 to 1905, by Hans Schütte and Hugo Kinzer",
+   text: "On 16 October 1906 the shoemaker Wilhelm Voigt, dressed as a captain, led soldiers into this town hall, arrested the mayor and took the town's cash.", wiki: Wilhelm_Voigt}
+
+# Village churches, most of them of fieldstone from the 13th century
+- {id: church-marienfelde, name: Village church of Marienfelde, osm: w28243239, turn: 274, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 31, height: 12, side: 13, top: 24, tip: none}, phases: [[1240, now, whole]], built: "about 1220 to 1240",
+   text: "Often called the oldest building of Berlin. The Knights Templar held the village when it was built.", wiki: Marienfelde}
+- {id: church-tempelhof, name: Village church of Tempelhof, osm: w48989583, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 28, height: 12, side: 9, top: 22, tip: spire},
+   phases: [[1250, 1944, whole], [1944, 1954, whole, {kind: steeple, width: 16, depth: 28, height: 8, side: 9, top: 12, tip: none, open: true}], [1956, now, whole]],
+   built: "mid-13th century; rebuilt 1954 to 1956", text: "The church of the Templars' village that gave Tempelhof its name. It burned out in the war.", wiki: Tempelhof}
+- {id: church-britz, name: Village church of Britz, osm: w311675657, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 35, height: 11, side: 8, top: 30, tip: spire}, phases: [[1300, now, whole]], built: "about 1300, its tower 1888",
+   text: "A fieldstone church near the manor of Britz.", wiki: Britz}
+- {id: church-buckow, name: Village church of Buckow, osm: w203845346, turn: 267, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 10, depth: 23, height: 10, side: 9, top: 22, tip: none}, phases: [[1250, now, whole]], built: "about 1250, with its west tower",
+   text: "A fieldstone church whose tower was built with it.", wiki: "Buckow_(Berlin)"}
+- {id: church-rudow, name: Village church of Rudow, osm: w129764630, turn: 255, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 29, height: 12, side: 3, top: 20, tip: spire}, phases: [[1300, now, whole]], built: "13th century, its roof turret 1713, repaired 1954",
+   text: "A fieldstone church with a small turret on its roof.", wiki: Rudow}
+- {id: church-lankwitz, name: Village church of Lankwitz, osm: w30432430, turn: 268, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 11, depth: 24, height: 10, side: 3, top: 18, tip: spire},
+   phases: [[1250, 1943, whole], [1943, 1956, whole, {kind: steeple, width: 11, depth: 24, height: 7, side: 3, top: 7, tip: none, open: true}], [1956, now, whole]],
+   built: "about 1240 to 1250; repaired 1956", text: "A small fieldstone church with a wooden turret, burned out in the war.", wiki: Lankwitz}
+- {id: church-lichterfelde, name: Village church of Lichterfelde, osm: w30264177, turn: 276, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 25, height: 10, side: 3, top: 17, tip: spire}, phases: [[1350, now, whole]], built: "mid-14th century, rebuilt after the Thirty Years' War, enlarged 1895 and 1939",
+   text: "The church of the old village of Lichterfelde, around which a garden suburb grew after 1865.", wiki: "Lichterfelde_(Berlin)"}
+- {id: church-zehlendorf, name: Village church of Zehlendorf, osm: w30432465, turn: 179, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 16, height: 12}, phases: [[1768, now, whole]], built: "1768",
+   text: "A baroque church of eight sides, built after the medieval church was ruined in the Seven Years' War.", wiki: "Zehlendorf_(Berlin)"}
+- {id: church-schoneberg, name: Village church of Schöneberg, osm: w30931832, turn: 221, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 29, height: 12, side: 6, top: 28, tip: spire},
+   phases: [[1766, 1943, whole], [1943, 1955, whole, {kind: steeple, width: 12, depth: 29, height: 9, side: 6, top: 12, tip: none, open: true}], [1955, now, whole]],
+   built: "1764 to 1766; rebuilt after the war", text: "A baroque church that replaced the medieval one burned in the Seven Years' War.", wiki: Schöneberg}
+- {id: church-stralau, name: Village church of Stralau, osm: w32702267, turn: 276, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 13, depth: 27, height: 12, side: 7, top: 30, tip: spire, brick: true}, phases: [[1464, now, whole]], built: "1459 to 1464, its tower clad in brick 1823 to 1824",
+   text: "A Gothic church of brick at the tip of the Stralau peninsula in the Spree.", wiki: Friedrichshain}
+- {id: church-rosenthal, name: Village church of Rosenthal, osm: w34307423, turn: 276, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 15, depth: 30, height: 12, side: 8, top: 35, tip: spire},
+   phases: [[1250, 1902, whole, {kind: steeple, width: 15, depth: 26, height: 12, side: 3, top: 18, tip: spire}], [1902, now, whole]],
+   built: "13th century, its neo-Gothic west tower 1902", text: "A fieldstone church on the village green of Rosenthal.", wiki: "Rosenthal_(Berlin)"}
+- {id: church-friedrichsfelde, name: Village church of Friedrichsfelde, osm: w41372545, turn: 261, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 26, height: 10, side: 6, top: 18, tip: spire},
+   phases: [[1250, 1890, whole, {kind: steeple, width: 12, depth: 26, height: 11, side: 10, top: 22, tip: spire}],
+     [1891, 1945, whole, {kind: steeple, width: 16, depth: 30, height: 14, side: 7, top: 40, tip: spire, brick: true}], [1951, now, whole]],
+   built: "a fieldstone church of the Middle Ages, a brick church of 1891, a plain new church of 1951",
+   text: "The church of the village beside Friedrichsfelde Palace. The brick church of 1891 was badly damaged in the war.", wiki: Friedrichsfelde}
+- {id: church-reinickendorf, name: Village church of Reinickendorf, osm: w28763913, turn: 262, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 10, depth: 22, height: 10, side: 6, top: 20, tip: spire}, phases: [[1450, now, whole]], built: "early 15th century, the roof of its tower 1713",
+   text: "A fieldstone church on the green of the old village of Reinickendorf.", wiki: Reinickendorf}
+- {id: church-karow, name: Village church of Karow, osm: w57042813, turn: 255, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 11, side: 8, top: 28, tip: spire},
+   phases: [[1250, 1847, whole, {kind: steeple, width: 12, depth: 24, height: 11, side: 3, top: 16, tip: spire}], [1847, now, whole]],
+   built: "first half of the 13th century, its west tower 1845 to 1847", text: "A fieldstone church in the north of Pankow.", wiki: "Karow_(Berlin)"}
+- {id: church-heiligensee, name: Village church of Heiligensee, osm: w54045825, turn: 267, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 10, depth: 24, height: 10, side: 7, top: 24, tip: spire},
+   phases: [[1450, 1713, whole, {kind: steeple, width: 10, depth: 20, height: 10, side: 3, top: 15, tip: spire}], [1713, now, whole]],
+   built: "15th century, its west tower 1707 to 1713", text: "The church of a village between the Havel and the forest of Spandau.", wiki: Heiligensee}

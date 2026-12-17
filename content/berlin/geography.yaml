@@ -1,0 +1,208 @@
+# What the sources leave open: the first towns and the villages, walls, bridges, canals, squares and old roads. Places
+# are latitude and longitude. The built ground and the water of the middle from 1650 to 1940, the buildings of 1945
+# with their damage, the medieval wall and the fortress come from the State of Berlin's maps (derivations/berlin/maps.py),
+# and the Wall of 1961 to 1989 with its strip from its map of the border.
+
+# Where Berlin and Cölln began, around the Nikolaikirche and the Petrikirche. Houses there stand from before 1237, and
+# those in the rest of the walled town from before 1300.
+cores:
+  - {name: Berlin, at: [52.51690, 13.40770], radius: 190}
+  - {name: Cölln, at: [52.51250, 13.40180], radius: 160}
+
+# Settlements before the towns, laid out by rule around a place, with the share of their lots that were built on in
+# each year. Between two years the share runs straight.
+early:
+  # A village of the late Bronze Age. A well of about 1000 BCE was found here in 1958; where the village lay exactly
+  # is not known.
+  - {name: Bronze Age village at Lichterfelde, at: [52.4424, 13.3218], radius: 70, levels: [[-1200, 0], [-1100, 0.5], [-850, 0.5], [-800, 0]]}
+  # Farmsteads with long houses from the 5th to the 1st century BCE, a few houses from the 3rd to the 5th century, and
+  # Slavic wells from the 7th or 8th, excavated 1976 to 1979 south-east of Alt-Marzahn.
+  - {name: Germanic settlement at Marzahn, at: [52.5392, 13.5642], radius: 95, levels: [[-500, 0], [-450, 0.4], [-50, 0.4], [0, 0], [300, 0.25], [500, 0.25], [550, 0], [700, 0.25], [1200, 0.25], [1230, 0]]}
+  # The castle of the Slavic Sprevane on the palace island, from the 8th or 9th century. The Ascanians took it about 1245.
+  - {name: Slavic castle at Köpenick, at: [52.4439, 13.5728], radius: 130, levels: [[750, 0], [800, 0.5], [1245, 0.5], [1250, 0]]}
+  # A castle stood where the citadel stands from the 11th century, and the town grew north of it in the 12th.
+  - {name: Castle at Spandau, at: [52.5414, 13.2122], radius: 150, levels: [[1000, 0], [1050, 0.4], [1560, 0.4], [1580, 0]]}
+  - {name: Spandau before the town, at: [52.5365, 13.2070], radius: 200, levels: [[1150, 0], [1180, 0.3], [1232, 0.5], [1250, 0]]}
+
+# Towns outside the maps' window, laid out along today's streets inside their area. `from` is when the town began.
+towns:
+  # Spandau has town rights from 1232. Its old town lies on the island east of the Havel, north of the citadel.
+  - name: Spandau
+    from: 1232
+    area: [[52.5402, 13.2018], [52.5396, 13.2098], [52.5378, 13.2122], [52.5346, 13.2128], [52.5326, 13.2098], [52.5328, 13.2040], [52.5352, 13.2002], [52.5380, 13.1998]]
+  # Köpenick is a town by 1232 too, on the island between the Dahme and the Spree north of the castle.
+  - name: Köpenick
+    from: 1232
+    area: [[52.4492, 13.5722], [52.4490, 13.5790], [52.4470, 13.5810], [52.4448, 13.5800], [52.4440, 13.5755], [52.4455, 13.5722]]
+  # Charlottenburg, the town that grew beside the queen's palace from 1705.
+  - name: Charlottenburg
+    from: 1705
+    area: [[52.5212, 13.2990], [52.5218, 13.3060], [52.5170, 13.3082], [52.5152, 13.3060], [52.5150, 13.2995], [52.5180, 13.2975]]
+
+# Villages, each with its church and the streets its farms stood along. Most of them were founded in the 13th century
+# and stand in the land book of 1375. Farms stand along the streets within `reach` metres of the church, on the side
+# away from the green between them.
+villages:
+  - {name: Tempelhof, church: w48989583, streets: [Alt-Tempelhof], from: 1230}
+  - {name: Mariendorf, church: w49964481, streets: [Alt-Mariendorf], from: 1235}
+  - {name: Marienfelde, church: w28243239, streets: [Alt-Marienfelde], from: 1230}
+  - {name: Britz, church: w311675657, streets: [Alt-Britz], from: 1237}
+  - {name: Buckow, church: w203845346, streets: [Alt-Buckow], from: 1230}
+  - {name: Rudow, church: w129764630, streets: [Alt-Rudow], from: 1240}
+  - {name: Lankwitz, church: w30432430, streets: [Alt-Lankwitz], from: 1239}
+  - {name: Lichterfelde, church: w30264177, streets: [Hindenburgdamm], from: 1250, reach: 350}
+  - {name: Giesensdorf, church: w27346768, streets: [Ostpreußendamm], from: 1250, reach: 350}
+  - {name: Zehlendorf, church: w30432465, streets: [Potsdamer Straße, Clayallee, Teltower Damm], from: 1242, reach: 350}
+  - {name: Schöneberg, church: w30931832, streets: [Hauptstraße, Dominicusstraße], from: 1264, reach: 350}
+  - {name: Stralau, church: w32702267, streets: [Alt-Stralau, Tunnelstraße], from: 1240}
+  - {name: Rosenthal, church: w34307423, streets: [Hauptstraße], from: 1250, reach: 350}
+  - {name: Friedrichsfelde, church: w41372545, streets: [Alt-Friedrichsfelde], from: 1265, reach: 400}
+  - {name: Schmargendorf, church: w78579790, streets: [Breite Straße], from: 1275, reach: 350}
+  - {name: Wittenau, church: w83292310, streets: [Alt-Wittenau], from: 1250}
+  - {name: Reinickendorf, church: w28763913, streets: [Alt-Reinickendorf], from: 1250}
+  - {name: Karow, church: w57042813, streets: [Alt-Karow], from: 1250}
+  - {name: Heinersdorf, church: w246286393, streets: [Romain-Rolland-Straße], from: 1250}
+  - {name: Blankenburg, church: w73549794, streets: [Alt-Blankenburg], from: 1250}
+  - {name: Heiligensee, church: w54045825, streets: [Alt-Heiligensee], from: 1250, reach: 380}
+  - {name: Tegel, church: w23367025, streets: [Alt-Tegel], from: 1250}
+  - {name: Marzahn, church: w516666738, streets: [Alt-Marzahn], from: 1250}
+  - {name: Blankenfelde, church: w58699493, streets: [Hauptstraße], from: 1250}
+  - {name: Lübars, church: w41976697, streets: [Alt-Lübars], from: 1247}
+  - {name: Hermsdorf, church: w49177640, streets: [Alt-Hermsdorf], from: 1250}
+  - {name: Schwanebeck, church: w256451466, streets: [Dorfstraße], from: 1250}
+  - {name: Lichtenberg, at: [52.5206, 13.4799], streets: [Loeperplatz, Möllendorffstraße], from: 1250, reach: 300}
+  - {name: Pankow, at: [52.5690, 13.4020], streets: [Breite Straße], from: 1250, reach: 380}
+  - {name: Weißensee, at: [52.5530, 13.4610], streets: [Berliner Allee], from: 1250, reach: 350}
+  - {name: Wilmersdorf, at: [52.4868, 13.3190], streets: [Wilhelmsaue], from: 1250}
+  - {name: Dahlem, at: [52.4580, 13.2880], streets: [Königin-Luise-Straße], from: 1275, reach: 350}
+  - {name: Steglitz, at: [52.4570, 13.3210], streets: [Schloßstraße], from: 1250, reach: 350}
+  - {name: Rixdorf, at: [52.4730, 13.4450], streets: [Richardplatz, Richardstraße, Kirchgasse], from: 1360}
+  - {name: Kaulsdorf, at: [52.5051, 13.5850], streets: [Alt-Kaulsdorf], from: 1250}
+  - {name: Biesdorf, at: [52.5110, 13.5560], streets: [Alt-Biesdorf], from: 1250, reach: 380}
+  - {name: Hohenschönhausen, at: [52.5510, 13.5050], streets: [Hauptstraße], from: 1250, reach: 380}
+  - {name: Niederschönhausen, at: [52.5800, 13.4020], streets: [Dietzgenstraße], from: 1250}
+  - {name: Buchholz, at: [52.6000, 13.4290], streets: [Hauptstraße], from: 1250}
+  - {name: Malchow, at: [52.5800, 13.4830], streets: [Dorfstraße], from: 1250}
+  - {name: Wartenberg, at: [52.5750, 13.5150], streets: [Dorfstraße], from: 1250, reach: 380}
+  - {name: Falkenberg, at: [52.5700, 13.5440], streets: [Dorfstraße], from: 1250}
+  - {name: Lietzow, at: [52.5183, 13.3110], streets: [Alt-Lietzow], from: 1239}
+
+# Open squares, paved from a year on. `osm` takes their outline from OpenStreetMap.
+squares:
+  - {name: Gendarmenmarkt, from: 1690, to: now, osm: w844740667}
+  - {name: Pariser Platz, from: 1734, to: now, osm: w38210407}
+  - {name: Mehringplatz, from: 1734, to: now, osm: w573431900}
+  - {name: Bebelplatz, from: 1745, to: now, osm: w205728152}
+
+# Walls drawn as lines. `map` takes the line from the State of Berlin's map of that year, and `wall` from its map of
+# the Wall of 1989: the front wall facing West Berlin, or the wall on the side of the East.
+walls:
+  # The town wall of Berlin and Cölln, of field stone and brick, with towers and gates. It went with the fortress,
+  # except where houses were built against it. A piece stands in Littenstraße.
+  - {name: Town wall, map: 1650, from: 1260, to: 1700, width: 2.2, height: 7, surface: brick, towers: 30, tower: [5, 5, 3]}
+  - {name: Town wall, osm: [w105742815, w105742816], from: 1260, to: now, width: 2.2, height: 4, surface: brick}
+  # The fortress of the Great Elector, built 1658 to 1683 with 13 bastions around Berlin, Cölln and Friedrichswerder,
+  # and taken down from 1734.
+  - {name: Fortress, map: 1690, from: 1662, to: 1745, width: 9, height: 8, surface: brick}
+  # The customs and excise wall, of wood at first and of stone from the 1730s, with its gates. It kept smugglers and
+  # deserters out and in, and was pulled down in 1867 and 1868.
+  - name: Customs wall
+    from: 1734
+    to: 1867
+    width: 1.2
+    height: 4.2
+    surface: greybrick
+    points: [[52.52219, 13.37650], [52.52845, 13.37708], [52.52715, 13.38710], [52.52880, 13.39650], [52.52961, 13.40144], [52.52877, 13.40964],
+             [52.52718, 13.41568], [52.52824, 13.42376], [52.52812, 13.42497], [52.52322, 13.43361], [52.51856, 13.44060], [52.51769, 13.44095],
+             [52.50274, 13.44693], [52.50124, 13.44164], [52.49887, 13.41859], [52.49878, 13.41195], [52.49820, 13.39160], [52.50449, 13.38232],
+             [52.50944, 13.37728], [52.51627, 13.37770], [52.51777, 13.37690], [52.51990, 13.37630]]
+  - {name: Customs wall, osm: [w31418047, w339477343], from: 1734, to: now, width: 1.2, height: 3, surface: greybrick}
+  # The Wall around West Berlin, 1961 to 1989: concrete slabs 3.6 metres high from the 1970s, and a lower wall on the
+  # side of the East. It came down from 1990.
+  - {name: Berlin Wall, wall: grenzmauer, from: 1961, to: 1990, width: 1.2, height: 3.6, surface: concrete}
+  - {name: Inner wall, wall: hinterlandmauer, from: 1961, to: 1990, width: 0.8, height: 3, surface: concrete}
+
+# Bridges before today's. `like` takes the line of today's bridge of that name.
+bridges:
+  - {name: Lange Brücke, from: 1307, to: 1692, like: Rathausbrücke, width: 8, surface: wood}
+  - {name: Lange Brücke, from: 1692, to: 2009, like: Rathausbrücke, width: 14, surface: sandstone}
+  - {name: Mühlendamm, from: 1250, to: 1968, like: Mühlendamm, width: 18, surface: wood}
+  - {name: Hundebrücke, from: 1540, to: 1822, like: Schloßbrücke, width: 9, surface: wood}
+  - {name: Weidendammer Brücke, from: 1685, to: 1896, like: Weidendammer Brücke, width: 9, surface: wood}
+
+# Today's bridges with the year of the bridge that stands. Other road bridges take the year of their canal.
+bridge_years:
+  Oberbaumbrücke: 1896
+  Schloßbrücke: 1824
+  Jungfernbrücke: 1798
+  Friedrichstraße: 1896  # over the Weidendammer Brücke
+  Moltkebrücke: 1891
+  Kronprinzenbrücke: 1996
+  Mühlendamm: 1968
+  Rathausbrücke: 2012
+  Gertraudenbrücke: 1895
+
+# Canals and harbours with the year they were dug. Today's water around their line counts as theirs.
+canals:
+  - {name: Landwehrkanal, dug: 1850}
+  - {name: Berlin-Spandauer Schifffahrtskanal, dug: 1859}
+  - {name: Alter Berlin-Spandauer Schifffahrtskanal, dug: 1859}
+  - {name: Charlottenburger Verbindungskanal, dug: 1875}
+  - {name: Teltowkanal, dug: 1906}
+  - {name: Britzer Verbindungskanal, dug: 1906}
+  - {name: Zehlendorfer Stichkanal, dug: 1906}
+  - {name: Neuköllner Schifffahrtskanal, dug: 1914}
+  - {name: Westhafen-Verbindungskanal, dug: 1923}
+  - {name: Westhafenkanal, dug: 1956}
+harbours:
+  - {name: Humboldthafen, dug: 1859}
+  - {name: Westhafen I, dug: 1923}
+  - {name: Westhafen II, dug: 1923}
+  - {name: Urbanhafen, dug: 1896}
+  - {name: Tegeler Hafen, dug: 1908}
+  - {name: Hafen Steglitz, dug: 1906}
+  - {name: Hafen Lichterfelde, dug: 1906}
+
+aqueducts: []
+
+# Old roads, before today's roads take over at the end of the 19th century. They take their line from today's streets
+# of their names, as most old roads still run where they did.
+streets:
+  - {name: Road to Spandau, from: 1250, to: 1880, width: 8, surface: earth, names: [Alt-Moabit, Spandauer Damm, Otto-Braun-Straße]}
+  - {name: Road to Köpenick, from: 1250, to: 1880, width: 8, surface: earth, names: [Köpenicker Landstraße, Schnellerstraße, Köpenicker Straße]}
+  - {name: Road to Tempelhof, from: 1250, to: 1880, width: 8, surface: earth, names: [Mehringdamm, Tempelhofer Damm, Mariendorfer Damm, Marienfelder Allee]}
+  - {name: Road to Potsdam, from: 1300, to: 1880, width: 8, surface: earth, names: [Potsdamer Straße, Hauptstraße, Rheinstraße, Schloßstraße, Unter den Eichen]}
+  - {name: Road to Frankfurt, from: 1250, to: 1880, width: 8, surface: earth, names: [Frankfurter Allee, Alt-Friedrichsfelde]}
+  - {name: Road to Bernau, from: 1250, to: 1880, width: 8, surface: earth, names: [Prenzlauer Allee, Greifswalder Straße]}
+  - {name: Road to Oranienburg, from: 1300, to: 1880, width: 8, surface: earth, names: [Chausseestraße, Müllerstraße, Scharnweberstraße]}
+  - {name: Road to Pankow, from: 1300, to: 1880, width: 7, surface: earth, names: [Schönhauser Allee, Brunnenstraße, Badstraße]}
+  - {name: Road to Rixdorf, from: 1360, to: 1880, width: 7, surface: earth, names: [Hermannstraße, Karl-Marx-Straße]}
+  - {name: Unter den Linden, from: 1647, to: now, width: 16, surface: earth, trees: true, names: [Unter den Linden]}
+  - {name: Road through the Tiergarten, from: 1700, to: now, width: 14, surface: earth, trees: true, names: [Straße des 17. Juni]}
+
+# The lesser names on the map close up.
+quarters:
+  - {name: Spree, at: [52.5180, 13.4010], kind: water, from: 1000 BCE, to: now}
+  - {name: Spree, at: [52.4960, 13.4560], kind: water, from: 1000 BCE, to: now}
+  - {name: Havel, at: [52.5250, 13.2050], kind: water, from: 1000 BCE, to: now}
+  - {name: Landwehrkanal, at: [52.4990, 13.3900], kind: water, from: 1850, to: now}
+  - {name: Teltowkanal, at: [52.4440, 13.3900], kind: water, from: 1906, to: now}
+  - {name: Tiergarten, at: [52.5145, 13.3500], kind: quarter, from: 1740, to: now}
+  - {name: Tempelhofer Feld, at: [52.4730, 13.4030], kind: quarter, from: 2010, to: now}
+  - {name: Grunewald, at: [52.4750, 13.2350], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Friedrichstadt, at: [52.5080, 13.3900], kind: quarter, from: 1690, to: now}
+  - {name: Dorotheenstadt, at: [52.5180, 13.3850], kind: quarter, from: 1674, to: now}
+  - {name: Friedrichswerder, at: [52.5140, 13.3980], kind: quarter, from: 1662, to: now}
+  - {name: Spandauer Vorstadt, at: [52.5260, 13.4000], kind: quarter, from: 1700, to: now}
+  - {name: Kreuzberg, at: [52.4970, 13.4100], kind: quarter, from: 1880, to: now}
+  - {name: Prenzlauer Berg, at: [52.5390, 13.4200], kind: quarter, from: 1880, to: now}
+  - {name: Friedrichshain, at: [52.5150, 13.4550], kind: quarter, from: 1880, to: now}
+  - {name: Wedding, at: [52.5480, 13.3600], kind: quarter, from: 1880, to: now}
+  - {name: Moabit, at: [52.5280, 13.3400], kind: quarter, from: 1880, to: now}
+  - {name: Neukölln, at: [52.4810, 13.4350], kind: quarter, from: 1912, to: now}
+  - {name: Schöneberg, at: [52.4880, 13.3530], kind: quarter, from: 1880, to: now}
+  - {name: Charlottenburg, at: [52.5080, 13.3050], kind: quarter, from: 1705, to: now}
+  - {name: Spandau, at: [52.5370, 13.2060], kind: quarter, from: 1232, to: now}
+  - {name: Köpenick, at: [52.4460, 13.5760], kind: quarter, from: 1232, to: now}
+  - {name: Marzahn, at: [52.5450, 13.5450], kind: quarter, from: 1977, to: now}
+  - {name: Hansaviertel, at: [52.5190, 13.3420], kind: quarter, from: 1957, to: now}

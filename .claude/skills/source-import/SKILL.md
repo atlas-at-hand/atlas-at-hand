@@ -277,3 +277,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-mexico-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
+
+### openstreetmap-brandenburg-2026
+
+- Geofabrik's extract of Brandenburg, which holds Berlin too, as it was on 1 January 2026. The extract of Berlin alone would leave the corners of the city's square empty, as they lie in Brandenburg. Reading the 26 km around Werderscher Markt takes a few minutes the first time.
+
+### berlin-geoportal-2026
+
+- Layers of the State of Berlin's map services (gdi.berlin.de), each under dl-de/zero-2-0 in its catalogue. The WFS answers GeoJSON in latitude and longitude; `bbox` in EPSG:4326 must be given as latitude first, with the CRS named after it.
+- `gebaeudehoehen` has 818,475 parts of buildings in the box, fetched in pages of 50,000 sorted by `gisid`. `hoehe` is metres from the ground to the top, and `role_txt` tells whole buildings from parts, which overlap one another. The atlas takes the outlines from OpenStreetMap and the heights from these parts.
+- `gebaeudealter` counts the houses of each block by decade, with everything before 1901 in one class and counts of 1 to 3 as the text "1 - 3". Its `typ` is the block's kind, such as tenements of 1870 to 1918 or estates of the 1960s.
+- The maps of "Städtebauliche Entwicklung Berlins seit 1650 in Karten" come as one PNG per year from the WMS at one metre per pixel over a fixed window. The maps before 1880 colour only the town and the land around it. The town wall and the fortress are magenta lines, and public buildings are filled with magenta too. The map of 1945 shows the buildings of the war years in two blues, destroyed and damaged.
+
+### dgm1-berlin-2025
+
+- The state's bare ground at 1 m, one GeoTIFF per 2 km square named after its south-west corner in UTM zone 33. It covers Berlin and about 250 m beyond, so the corners of the square take Copernicus, moved to meet it. The derivation averages the tiles to 5 m.

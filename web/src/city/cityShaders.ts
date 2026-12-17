@@ -122,8 +122,10 @@ void main() {
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
   // Lakes on higher ground stay where they are.
   if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(7.5, 10.0, at.z)));
-  // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
-  from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
+  // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line. Near the edge
+  // of the square, where the ground fades out, it does so from close by too.
+  bool clear = country < 1.0 || max(abs(spot.x), abs(spot.y)) / halves.x > 0.78;
+  from = placed(at - vec3(0.0, 0.0, clear ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
 }`;
 
@@ -146,6 +148,8 @@ uniform float modern;
 uniform float marsh;
 // Marsh lies below the first height, thins out up to the second, and fades between two distances from the middle.
 uniform vec4 wetland;
+// The colour of shallow river water.
+uniform vec3 shallow;
 uniform float stoned;
 uniform float asphalted;
 uniform float quays;
@@ -266,7 +270,7 @@ void main() {
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
-      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + far * 18.0));
+      : mix(shallow, vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + far * 18.0));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;

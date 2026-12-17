@@ -35,7 +35,12 @@ export interface Ground {
   roofs: readonly [old: readonly [number, number, number], today: readonly [number, number, number]];
   /** Where marsh lies: below which height in metres, up to which one it thins out, and between which distances from the middle it ends. */
   wetland?: readonly [below: number, until: number, from: number, to: number];
+  /** The colour of shallow river water, as shares of red, green and blue: olive for a muddy river. */
+  shallow?: readonly [number, number, number];
 }
+
+/** Olive, as a muddy river such as the Tiber is. */
+export const SHALLOW = [0.40, 0.44, 0.30] as const;
 
 /** Around Rome's Tiber. */
 export const WETLAND = [13, 19, 2500, 4000] as const;
@@ -353,5 +358,30 @@ export const GROUNDS: Record<CityId, Ground> = {
     green: 1,
     roofs: [[0.40, 0.41, 0.43], [0.62, 0.61, 0.60]],
     wetland: [3, 4.5, 11_000, 13_000],
+  },
+  berlin: {
+    ages: (year) => {
+      const modern = smooth(1890, 1970, year);
+      return {
+        // Small Slav fields, then the clearing of the woods by the German settlers of the 13th century.
+        tilled: between([[-1000, 0.2], [200, 0.3], [700, 0.15], [1150, 0.25], [1300, 0.75], [1640, 0.55], [1700, 0.8], [1900, 0.9]], year),
+        wild: 1 - smooth(1150, 1350, year) * 0.55 - smooth(1700, 1850, year) * 0.2,
+        modern,
+        // Wet meadows in the valley of the Spree, drained from the 18th century on.
+        marsh: 1 - smooth(1700, 1880, year),
+        stone: between([[1230, 0], [1400, 0.15], [1680, 0.3], [1800, 0.6], [1880, 1]], year),
+        asphalt: smooth(1890, 1935, year),
+        quays: smooth(1840, 1900, year),
+        fresh: smooth(1700, 1900, year),
+        // Cleared ruins went back to grass after 1945.
+        thin: between([[1944, 0], [1948, 0.35], [1960, 0.2], [1990, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    roofs: [[0.58, 0.42, 0.34], [0.55, 0.48, 0.44]],
+    wetland: [31.6, 32.6, 11_000, 13_000],
+    // The Spree and the canals are narrow and dark: olive would read as grass between their trees.
+    shallow: [0.29, 0.36, 0.35],
   },
 };

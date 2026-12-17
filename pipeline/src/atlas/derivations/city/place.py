@@ -63,6 +63,9 @@ XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 VIENNA = City("vienna", 48.2085, 16.3735)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
 TOKYO = City("tokyo", 35.6850, 139.7600)
+# Werderscher Markt between the palace and Gendarmenmarkt, so that Spandau's citadel in the west, Köpenick in the south-east,
+# Tempelhof and the Grunewald all lie on its ground.
+BERLIN = City("berlin", 52.5160, 13.3950)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
