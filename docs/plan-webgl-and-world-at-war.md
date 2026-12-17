@@ -486,7 +486,8 @@ One of the great capitals, on the Zarafshan's oasis. It runs from 699 BCE to tod
 
 - **What is known:** 76 landmarks are placed from OpenStreetMap and sized by published figures where they exist, and the lesser mosques have the place and size they have today. Afrasiab is OpenStreetMap's outline of the site. Today's house outlines are those of Overture Maps, about half of them drawn by Microsoft's programs, and the streets, the Zarafshan, the Siab, the Dargom and the canals are OpenStreetMap's.
 - **What is estimated:** the walls of Afrasiab follow the plateau's edge, and after 1220 they are bare ramparts of loess. The suburbs below it, the line of Timur's wall, the citadel with Kok Saray, the Russian town and Timur's gardens are drawn by hand from descriptions and today's streets, and the gardens' places are known only roughly. Every house from before our time is made up, as many in each quarter and century as it is thought to have had, with gardens on more of the lots away from the bazaars. The villages of the oasis stand where places of the same name are today, with guessed sizes. Nobody mapped the orchards, so they are laid out by chance on plots inside the watered land, larger and further apart than real ones. The canals are today's at all dates. Many lesser mosques, madrasas and shrines have estimated years, and the places of the small tombs along Shah-i-Zinda's lane can be one building off. The ground is today's.
-- **Size and time:** SIZE on disk for all dates. Deriving takes about 3 minutes.
+- **Speed** on this Linux machine's graphics card while the map turns over the old city: 60 frames a second at a phone's size (2.5 ms a frame, 5.5 million triangles, most of them the trees of the orchards) and on a large sharp screen (3.2 ms, 6.2 million).
+- **Size:** 14 MB on disk for all dates. Deriving takes about 3 minutes.
 
 ## Not decided here
 

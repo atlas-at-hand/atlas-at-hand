@@ -27,15 +27,17 @@ GARDEN = {"round": 0.75, "cypress": 0.25}
 # trees to draw.
 MIDDLE = (-300.0, -1300.0)
 PLOT = (90.0, 65.0)
-RINGS = ((4_500, 0.5, 16.0, 1.5), (7_500, 0.22, 17.0, 1.35), (place.HALF * 1.5, 0.07, 18.0, 1.15))
+RINGS = ((4_500, 0.42, 18.0, 1.65), (7_500, 0.18, 19.0, 1.45), (place.HALF * 1.5, 0.06, 20.0, 1.2))
 # Metres between the poplars of a row, and between the trees along a canal.
-POPLARS, CANAL = 10.0, 14.0
+POPLARS, CANAL = 12.0, 16.0
 # Houses closer than this, in metres, end the orchard trees around them.
 REACH = 30.0
+# The year the Mongols left Afrasiab bare.
+LEFT = 1220
 
 
 def plant(green: list, geography: dict, valley: BaseGeometry, waters, buildings: list[Building],
-          canals: list[BaseGeometry], avenues: list, lost: list[Building]) -> np.ndarray:
+          canals: list[BaseGeometry], avenues: list, lost: list[Building], plateau: BaseGeometry) -> np.ndarray:
     trees = Planting(waters.today, buildings, seed=1404)
     rng = trees.rng
     trees.parks(green, {"round": 0.7, "pine": 0.15, "cypress": 0.15})
@@ -53,8 +55,8 @@ def plant(green: list, geography: dict, valley: BaseGeometry, waters, buildings:
         # Fruit trees, mulberries and poplars on the lots of the town that were gardens.
         for x, y in scatter(lot.shape.buffer(4), int(rng.integers(1, 4)), rng):
             trees.add(x, y, rng.uniform(6, 12), "cypress" if rng.random() < 0.2 else "round", lot.start, lot.end)
-    rows = dry(trees.all(), waters)
-    return np.concatenate([rows, courts(buildings, np.random.default_rng(1220))])
+    rows = np.concatenate([dry(trees.all(), waters), courts(buildings, np.random.default_rng(1220))])
+    return bare(rows, plateau)
 
 
 def boulevards(trees: Planting, geography: dict) -> None:
@@ -84,7 +86,7 @@ def along(trees: Planting, canals: list[BaseGeometry], valley: BaseGeometry, hou
             dx, dy = q.x - p.x, q.y - p.y
             for side in (-1, 1):
                 x, y = p.x - dy * 6 * side, p.y + dx * 6 * side
-                if rng.random() > 0.55 or not shapely.contains_xy(valley, x, y):
+                if rng.random() > 0.45 or not shapely.contains_xy(valley, x, y):
                     continue
                 found = near.query_ball_point((x, y), 12)
                 end = int(min(starts[found])) if found else place.NOW
@@ -146,11 +148,20 @@ def orchards(trees: Planting, valley: BaseGeometry, houses: list[Building]) -> N
                     trees.add(px, py, tall * grow, "round", first, end)
 
 
+def bare(rows: np.ndarray, plateau: BaseGeometry) -> np.ndarray:
+    """Trees on Afrasiab only until the Mongols left it in 1220."""
+    on = shapely.contains_xy(plateau.buffer(-15), rows[:, 0], rows[:, 1])
+    rows = rows[~on | (rows[:, 4] < LEFT - 10)]
+    on = shapely.contains_xy(plateau.buffer(-15), rows[:, 0], rows[:, 1])
+    rows[on, 5] = np.minimum(rows[on, 5], LEFT)
+    return rows
+
+
 def courts(buildings: list[Building], rng: np.random.Generator) -> np.ndarray:
     """A mulberry, an apricot or a vine on a trellis in many a yard of the old houses, while the house stands."""
     rows = []
     for b in buildings:
-        if not b.shape.interiors or b.start > 1930 or rng.random() > 0.55:
+        if not b.shape.interiors or b.start > 1930 or rng.random() > 0.4:
             continue
         court = shapely.Polygon(b.shape.interiors[0])
         if court.area < 30:

@@ -170,7 +170,7 @@ def _samarkand(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
                        water=running.buffer(-3), tolerance=1.5)
     # Trees line the wide streets of the Russian town and of the Soviet city.
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1875) + 10) for r in roads if r["width"] >= 11 and r["from"] < 1970 and np.hypot(*r["points"][0][:2]) < 6000]
-    planted = trees.plant(green, geography, valley, waters, houses + city.taken_land(taken), _canals(features, valley), avenues, lost)
+    planted = trees.plant(green, geography, valley, waters, houses + city.taken_land(taken), _canals(features, valley), avenues, lost, plateau)
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
