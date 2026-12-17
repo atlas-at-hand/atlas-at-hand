@@ -67,6 +67,14 @@ from it follows them. `sources/` holds one record per source with its licence,
 its required citation and what may be redistributed. A source whose record
 shows no permission is not published, and neither is anything derived from it.
 
+The alternative ice sheets, coasts and terrain (`paleomist-1.0/` in a release)
+are derived from PaleoMIST 1.0: Gowan, E. J. et al. (2021), "A new global ice
+sheet reconstruction for the past 80 000 years", Nature Communications 12,
+1199, with the data at doi:10.1594/PANGAEA.905800, licensed under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. The atlas changed them: it
+regridded them, added their change in height to GEBCO's terrain of today, and
+counts ice too thin to rest on the sea floor as floating.
+
 The houses, streets and trees of Rome (`rome/` in a release) are derived from
 OpenStreetMap, © OpenStreetMap contributors, and are available under the Open
 Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/. Their
