@@ -5,8 +5,10 @@ From about 11,500 to 5,000 years ago the Sahara had grass, trees and lakes. Here
 - where: pollen samples of 6,000 years ago (atlas.importers.namphora). Each takes the colour and the plant cover that the
   climate model gives today's places whose pollen is most like it, by the modern analogue technique (Overpeck et al. 1985,
   doi:10.1016/0033-5894(85)90074-2). The sites of BIOME 6000 of that time (atlas.importers.biome6000) add the colour of
-  today's sites of the same biome. Between the sites, an estimate spreads further from east to west than from south to
-  north, since the belts of plant cover in northern Africa run along the latitudes.
+  today's sites of the same biome. Between the sites the colour is a weighted mean of theirs that reaches further from
+  east to west than from south to north, since the belts of plant cover in northern Africa run along the latitudes. It
+  fills the gaps between sites too, but not high mountains, which keep the model's colour.
+- never drier than today: within the area and while the Sahara was greener, a date's colour is at most as dry as today's.
 - when: how many dated pollen sites in the Sahara north of 18 N have pollen of plants that grow no further north than the
   Sahel or the Sudan, in each period, compared with 6,000 years ago.
 
@@ -57,8 +59,21 @@ CLOSE, FAR = 0.25, 0.5
 MOUNTAIN, MOUNTAIN_REACH = 2000, 0.25
 # Records whose pollen came down the Nile from the tropics.
 NILE = frozenset({"Nile_Delta_S2_Egypt", "Nile_Delta_S6_Egypt", "Nile_Delta_S7_Egypt", "Nile_Delta_S8_Egypt", "Saqqara_Egypt"})
-# How far a site's evidence reaches, in degrees, as a standard deviation from south to north and from east to west.
+# How far a site's class reaches, in degrees, as a standard deviation from south to north and from east to west. Its
+# colour reaches WIDE times as far, so that a gap between sites takes a blend of the nearest ones. Within the gap, the
+# weight of each site falls with the fourth power of its distance in these units.
 SPAN_NORTH, SPAN_EAST = 2.0, 6.0
+WIDE = 2.5
+# The evidence is that of Africa and Arabia. It fades out across a line along the Gulf, so that Iran keeps the model's
+# colour: from 30 N at 48 E to 25 N at 57 E, and over a degree.
+GULF = ((48, 30), (57, 25))
+# Mean heights in metres of a half-degree cell between which the evidence fades out, as it leaves out the sites in mountains.
+UPLAND, HIGHLAND = 1500, 2500
+# A share of the timing from which the rule against a drier colour than today's holds in full, and the latitudes in the
+# south across which it begins. The Sahel and the savannas south of it were wetter then too, and the climate model has
+# some of them drier than today, such as the Sudd.
+GUARDED = 0.33
+GUARD_SOUTH, GUARD_WHOLE = 4, 7
 # The evidence fades out between these latitudes in the south and in the north, and holds between them. Further south the
 # model is wetter at 6,000 years ago than today, as the pollen is, while most modern samples lie in the Sahel, so the
 # analogues of sites there would come from drier places to their north.
@@ -229,35 +244,51 @@ def evidence(data: namphora.Namphora, biomes: list[biome6000.Site], analogues: A
                 or not (SOUTH <= s.latitude <= NORTH and WEST <= s.longitude <= EAST)
                 or any(abs(s.latitude - t.latitude) < 0.5 and abs(s.longitude - t.longitude) < 0.5 for t in sites)):
             continue
-        sites.append(Site(s.latitude, s.longitude, colour_of[BIOME_CLASSES[s.biome]], BIOME_CLASSES[s.biome], 1.0))
+        kind = BIOME_CLASSES[s.biome]
+        # Today's desert sites lie at its edges, where it is darker than in the open Sahara. A site that was desert then
+        # takes the colour its own place has today.
+        colour = colours[cells_at(s.latitude, s.longitude)] if kind == BIOME_CLASSES["desert"] else colour_of[kind]
+        sites.append(Site(s.latitude, s.longitude, colour, kind, 1.0))
     return sites
 
 
-def spread(sites: list[Site]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """The colour on the half-degree grid, how much it counts (0 to 1), and the class of the site that counts most there."""
+def spread(sites: list[Site], height: np.ndarray | None = None) -> tuple[np.ndarray, ...]:
+    """On the half-degree grid: the colour, how much it counts (0 to 1), the class of the site that counts most there,
+    how sure that class is (0 to 1), and the area where no date may be drier than today (0 to 1). `height` is the mean height of each cell."""
     rows, columns = beyer.SHAPE
     latitude = 90 - (np.arange(rows) + 0.5) / 2
     longitude = (np.arange(columns) + 0.5) / 2 - 180
-    top, bottom = np.searchsorted(-latitude, [-NORTH - 2 * SPAN_NORTH, -SOUTH + 2 * SPAN_NORTH])
+    top, bottom = np.searchsorted(-latitude, [-NORTH - 2 * SPAN_NORTH, -GUARD_SOUTH + 2 * SPAN_NORTH])
     left, right = np.searchsorted(longitude, [WEST - 2 * SPAN_EAST, EAST + 2 * SPAN_EAST])
     lat, lon = np.meshgrid(latitude[top:bottom], longitude[left:right], indexing="ij")
-    total, colour = np.zeros(lat.shape), np.zeros((*lat.shape, 3))
+    total, wide, reach, colour = np.zeros(lat.shape), np.zeros(lat.shape), np.zeros(lat.shape), np.zeros((*lat.shape, 3))
     best, kind = np.zeros(lat.shape), np.zeros(lat.shape, np.uint8)
     for site in sites:
         north = (lat - site.latitude) / SPAN_NORTH
         east = (lon - site.longitude) * np.cos(np.radians(site.latitude)) / SPAN_EAST
-        near = site.weight * np.exp(-0.5 * (north**2 + east**2))
+        apart = north**2 + east**2
+        near = site.weight * np.exp(-0.5 * apart)
+        far = site.weight / (1 + apart) ** 2
         total += near
-        colour += near[..., None] * site.colour
+        wide += site.weight * np.exp(-0.5 * apart / WIDE**2)
+        reach += far
+        colour += far[..., None] * site.colour
         kind = np.where(near > best, site.kind, kind)
         best = np.maximum(near, best)
-    grid, weight, kinds = np.zeros((rows, columns, 3), np.float32), np.zeros(beyer.SHAPE, np.float32), np.zeros(beyer.SHAPE, np.uint8)
-    grid[top:bottom, left:right] = colour / np.maximum(total, 1e-9)[..., None]
+    (west, north), (east, south) = GULF
+    beyond = lat - (north + (lon - west) * (south - north) / (east - west))
+    africa = ((lon >= WEST) & (lon <= EAST)) * np.clip(0.5 - beyond, 0, 1)
+    area = np.interp(lat, [SOUTH, WHOLE_SOUTH, WHOLE_NORTH, NORTH], [0, 1, 1, 0]) * africa
+    plains = 1.0 if height is None else np.interp(height[top:bottom, left:right], [UPLAND, HIGHLAND], [1, 0])
+    grid, kinds = np.zeros((rows, columns, 3), np.float32), np.zeros(beyer.SHAPE, np.uint8)
+    weight, sure, within = (np.zeros(beyer.SHAPE, np.float32) for _ in range(3))
+    grid[top:bottom, left:right] = colour / np.maximum(reach, 1e-12)[..., None]
+    weight[top:bottom, left:right] = (1 - np.exp(-2 * wide)) * area * plains
     # One site that counts in full gives 86 percent where it lies, and two near each other nearly all.
-    weight[top:bottom, left:right] = (1 - np.exp(-2 * total)) * np.interp(lat, [SOUTH, WHOLE_SOUTH, WHOLE_NORTH, NORTH], [0, 1, 1, 0]) * (
-        (lon >= WEST) & (lon <= EAST))
+    sure[top:bottom, left:right] = (1 - np.exp(-2 * total)) * area * plains
+    within[top:bottom, left:right] = np.interp(lat, [GUARD_SOUTH, GUARD_WHOLE, WHOLE_NORTH, NORTH], [0, 1, 1, 0]) * africa
     kinds[top:bottom, left:right] = kind
-    return grid, weight, kinds
+    return grid, weight, kinds, sure, within
 
 
 def highest(heights: np.ndarray, latitude: float, longitude: float) -> float:
@@ -293,9 +324,14 @@ class GreenSahara:
     colour: np.ndarray
     weight: np.ndarray
     kind: np.ndarray
+    # How sure the class is, and the area where no date may be drier than today.
+    sure: np.ndarray
+    area: np.ndarray
     share: dict[int, float]
     level: np.ndarray
     mostly_lake: np.ndarray
+    # A unit vector in colour from plant cover towards bare desert.
+    drier: np.ndarray
 
     def share_at(self, age_ka: float) -> float:
         ages = sorted(self.share)
@@ -310,14 +346,20 @@ class GreenSahara:
         estimate for today, and `seen` today's picture."""
         part = self.part(age_ka)
         own = seen + (present - seen) * KEPT
-        return change * (1 - part) + (self.colour - own) * part
+        out = change * (1 - part) + (self.colour - own) * part
+        # Every source has the Sahara and the Sahel wetter then than today, so no date may be drier than today's colour.
+        # Today's is the drier of the picture and the estimate, so that neither fields watered today nor bare sand count.
+        guard = self.area * min(1.0, self.share_at(age_ka) / GUARDED)
+        today = np.maximum(seen @ self.drier, present @ self.drier)
+        excess = np.maximum((seen + out) @ self.drier - today, 0) * guard
+        return out - excess[..., None] * self.drier
 
     def lake(self, age_ka: int) -> np.ndarray:
         return self.level if age_ka in CHAD_KA else np.zeros_like(self.level)
 
     def classes(self, age_ka: float, biome: np.ndarray) -> np.ndarray:
         """The model's classes, with those of the evidence where it counts for at least half of the colour."""
-        out = np.where((self.share_at(age_ka) * self.weight >= 0.5) & (biome != beyer.WATER), self.kind, biome)
+        out = np.where((self.share_at(age_ka) * self.sure >= 0.5) & (biome != beyer.WATER), self.kind, biome)
         return np.where(self.mostly_lake, LAKE, out).astype(np.uint8) if age_ka in CHAD_KA else out.astype(np.uint8)
 
 
@@ -343,6 +385,24 @@ def load(data_dir: Path, now: beyer.Slice, natural: np.ndarray, heights: np.ndar
     data, biomes = read(data_dir)
     land = now.biome != beyer.WATER
     analogues = Analogues(data, on_land(natural, land), on_land(now.biome, land))
-    sites = evidence(data, biomes, analogues, on_land(natural, land), lambda latitude, longitude: highest(heights, latitude, longitude))
+    colours = on_land(natural, land)
+    sites = evidence(data, biomes, analogues, colours, lambda latitude, longitude: highest(heights, latitude, longitude))
     counts = dict(zip(beyer.AGES_KA, wet_sites_by_age(data.fossil, data.taxa, beyer.AGES_KA)))
-    return GreenSahara(*spread(sites), shares(counts), *chad_level(heights))
+    return GreenSahara(*spread(sites, mean_heights(heights)), shares(counts), *chad_level(heights), drier(palette(biomes, colours)))
+
+
+def drier(colour_of: dict[int, np.ndarray]) -> np.ndarray:
+    """The direction in colour from today's savanna to today's desert."""
+    towards = colour_of[BIOME_CLASSES["desert"]] - colour_of[BIOME_CLASSES["tropical savanna"]]
+    return towards / np.linalg.norm(towards)
+
+
+def mean_heights(heights: np.ndarray) -> np.ndarray:
+    """The mean height of each half-degree cell between the latitudes and longitudes of the evidence, and 0 elsewhere."""
+    rows, columns = beyer.SHAPE
+    k = heights.shape[0] // rows
+    top, bottom = (int(v) for v in cells_at([NORTH + 5, SOUTH - 5], 0)[0])
+    out = np.zeros(beyer.SHAPE, np.float32)
+    for row in range(top, bottom):
+        out[row] = np.asarray(heights[row * k : (row + 1) * k], np.float32).reshape(k, columns, k).mean(axis=(0, 2))
+    return out

@@ -78,30 +78,56 @@ def test_a_sample_takes_the_colour_and_class_of_the_places_whose_pollen_is_alike
 
 def test_the_evidence_spreads_further_along_the_latitudes_and_fades_at_the_edges():
     sites = [green_sahara.Site(20, 10, np.array([50.0, 60, 30]), 13, 1.0), green_sahara.Site(26, 10, np.array([150.0, 120, 90]), 19, 1.0)]
-    colour, weight, kind = green_sahara.spread(sites)
+    colour, weight, kind, sure, area = green_sahara.spread(sites)
 
     def at(grid, latitude, longitude):
         return grid[tuple(int(v) for v in green_sahara.cells_at(latitude, longitude))]
 
     assert at(colour, 20.2, 10.2)[0] < 55 and at(colour, 26.2, 10.2)[0] > 145
-    assert at(weight, 20.2, 10.2) > 0.85
+    assert at(weight, 20.2, 10.2) > 0.85 and at(sure, 20.2, 10.2) > 0.85
     # Six degrees east reaches further than four degrees south.
-    assert at(weight, 20.2, 16.2) > at(weight, 16.2, 10.2)
+    assert at(sure, 20.2, 16.2) > at(sure, 16.2, 10.2)
     assert at(kind, 20.2, 10.2) == 13 and at(kind, 26.2, 10.2) == 19
     assert at(weight, 36, 10) == at(weight, 20, -40) == at(weight, 20, 80) == 0
+    # Iran is beyond the evidence of Arabia.
+    assert at(area, 25, 45) == at(area, 8, 30) == 1 and at(area, 29, 54) == at(area, 2, 20) == 0
+
+
+def test_a_gap_between_sites_takes_a_blend_of_them_but_mountains_keep_the_model():
+    sites = [green_sahara.Site(18, 0, np.array([100.0, 100, 50]), 13, 1.0), green_sahara.Site(18, 24, np.array([140.0, 120, 80]), 19, 1.0)]
+    height = np.zeros(beyer.SHAPE, np.float32)
+    height[green_sahara.cells_at(18.2, 6.2)] = 3000
+    colour, weight, kind, sure, area = green_sahara.spread(sites, height)
+
+    def at(grid, latitude, longitude):
+        return grid[tuple(int(v) for v in green_sahara.cells_at(latitude, longitude))]
+
+    # Halfway, 12 degrees from each, where the class is not known.
+    assert at(weight, 18.2, 12.2) > 0.9 and at(sure, 18.2, 12.2) < 0.5
+    assert 115 < at(colour, 18.2, 12.2)[0] < 125
+    # Nearer the first, its colour weighs more.
+    assert at(colour, 18.2, 6.7)[0] < at(colour, 18.2, 12.2)[0]
+    assert at(weight, 18.2, 6.2) == 0
 
 
 def test_a_date_is_a_blend_of_the_model_and_the_evidence():
     shape = beyer.SHAPE
     weight = np.zeros(shape)
     weight[100, 400] = 1
-    sahara = green_sahara.GreenSahara(np.full((*shape, 3), 60.0), weight, np.full(shape, 19),
-                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, np.full(shape, 325.0), np.arange(720) == np.full(shape, 500))
+    area = np.zeros(shape)
+    area[100, 300] = 1
+    drier = np.ones(3) / np.sqrt(3)
+    sahara = green_sahara.GreenSahara(np.full((*shape, 3), 60.0), weight, np.full(shape, 19), weight, area,
+                                       {12: 0.4, 6: 1.0, 4: 0.5, 0: 0.0}, np.full(shape, 325.0), np.arange(720) == np.full(shape, 500), drier)
     model, today = np.full((*shape, 3), 8.0), np.full((*shape, 3), 180.0)
     assert sahara.change(6, model, today, today)[100, 400, 0] == -120
     assert sahara.change(4, model, today, today)[100, 400, 0] == -56
     assert sahara.change(0, model, today, today)[100, 400, 0] == 8
-    assert sahara.change(6, model, today, today)[100, 300, 0] == 8
+    assert sahara.change(6, model, today, today)[100, 200, 0] == 8
+    # Within the area no date is drier than today while the Sahara was greener, but a greener model stays.
+    assert sahara.change(6, model, today, today)[100, 300] == pytest.approx([0, 0, 0], abs=1e-9)
+    assert sahara.change(0, model, today, today)[100, 300, 0] == 8
+    assert sahara.change(6, -model, today, today)[100, 300, 0] == -8
     assert sahara.lake(8).any() and not sahara.lake(5).any() and not sahara.lake(12).any()
     # A click names the same: grassland at (100, 400), the lake in column 500, and the model's class elsewhere.
     biome = np.full(shape, 7)
