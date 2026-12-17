@@ -292,6 +292,34 @@ describe('shapes', () => {
     expect(top(quwwat, 'ruin')).toBeLessThan(17);
   });
 
+  it('builds the mosques, palaces, minarets, bazaar and pigeon towers of Isfahan as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 46, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const top = (shape: Parameters<typeof corners>[0], look: 'whole' | 'ruin' = 'whole') => Math.max(...corners(shape, look).map(([, , z]) => z!)) - 30;
+    const all: [Parameters<typeof corners>[0], number, number][] = [
+      [{ kind: 'iwan', width: 100, depth: 126, height: 13, court: [60, 66], iwans: 4, iwan: 33, colour: 'tiled', dome: { diameter: 25, top: 52, glaze: 'blue' },
+         minarets: [{ at: [-16, -28], height: 48 }, { at: [16, -28], height: 48 }] }, 51, 56],
+      [{ kind: 'iwan', width: 26, depth: 26, height: 14, dome: { diameter: 13, top: 32, glaze: 'cream' } }, 31, 35],
+      [{ kind: 'iwan', width: 32, depth: 14, height: 14, portal: [22, 27.5] }, 26, 30],
+      [{ kind: 'talar', width: 28, depth: 36, height: 38, porch: [15, 6], base: 13, colour: 'brick' }, 37, 40],
+      [{ kind: 'talar', width: 30, depth: 30, height: 14, plan: 'octagon', lantern: 7 }, 18, 22],
+      [{ kind: 'menar', diameter: 6.5, height: 54, glaze: 'turquoise' }, 53, 55],
+      [{ kind: 'dovecote', diameter: 12, height: 13, turrets: 8 }, 12, 16],
+      [{ kind: 'bazaar', width: 8, height: 7, path: [[0, 0], [100, 40], [180, 120]] }, 8, 11],
+    ];
+    for (const [shape, low, high] of all) {
+      for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite), `${shape.kind} ${look}`).toBe(true);
+      expect(top(shape), shape.kind).toBeGreaterThan(low);
+      expect(top(shape), shape.kind).toBeLessThan(high);
+    }
+    // A ruined court keeps only broken walls of mud brick.
+    expect(top({ kind: 'iwan', width: 100, depth: 40, height: 6, colour: 'mud' }, 'ruin')).toBeLessThan(6);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

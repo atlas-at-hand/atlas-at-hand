@@ -12,6 +12,7 @@ import * as london from './london';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
+import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
@@ -144,6 +145,11 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'pavilion': return pavilion(out, shape, look);
     case 'darwaza': return darwaza(out, shape, look);
     case 'petals': return petals(out, shape);
+    case 'iwan': return iwan(out, shape, look);
+    case 'talar': return talar(out, shape);
+    case 'dovecote': return dovecote(out, shape);
+    case 'menar': return menar(out, shape, look);
+    case 'bazaar': return bazaar(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

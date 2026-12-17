@@ -32,6 +32,9 @@ export interface Dome {
   surface?: 'lead' | 'stone' | 'gold';
 }
 
+/** The glaze of a dome or a minaret in Isfahan, or bare brick. */
+export type Glaze = 'turquoise' | 'blue' | 'cream' | 'brick' | 'green';
+
 export type Shape =
   | { kind: 'temple'; width: number; depth: number; podium: number; column: number; front: number; around?: boolean; standing?: number }
   | { kind: 'tholos'; diameter: number; height: number; columns: number }
@@ -216,6 +219,25 @@ export type Shape =
   | { kind: 'darwaza'; width: number; depth: number; height: number; towers?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean }
   /** Rings of petals around a hall, as of a lotus flower. */
   | { kind: 'petals'; diameter: number; height: number }
+  /**
+   * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
+   * one towards Mecca, at the back, and a portal on the front. Tops of domes and heights of minarets count from the ground.
+   */
+  | {
+      kind: 'iwan'; width: number; depth: number; height: number; court?: [width: number, depth: number]; iwans?: 0 | 2 | 4; iwan?: number;
+      dome?: { diameter: number; top: number; glaze?: Glaze; at?: [x: number, y: number] }; domes?: { at: [x: number, y: number]; diameter: number; top: number; glaze?: Glaze }[];
+      minarets?: { at: [x: number, y: number]; height: number; glaze?: Glaze; low?: number }[]; portal?: [width: number, height: number];
+      /** Small domes over the roof of the halls, this many metres apart. */
+      vaults?: number; colour?: 'brick' | 'tiled' | 'plaster' | 'mud';
+    }
+  /** A palace hall behind a porch of wooden columns, `porch` deep with so many columns across, on a gatehouse `base` high; or a garden pavilion of eight sides. */
+  | { kind: 'talar'; width: number; depth: number; height: number; porch?: [depth: number, columns: number]; base?: number; plan?: 'square' | 'octagon'; colour?: 'plaster' | 'brick'; lantern?: number }
+  /** A round tower for pigeons with turrets on its top. */
+  | { kind: 'dovecote'; diameter: number; height: number; turrets?: number }
+  /** A minaret that stands alone. */
+  | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
+  /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
+  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

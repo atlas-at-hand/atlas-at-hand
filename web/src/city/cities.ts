@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'isfahan';
 
 export interface City {
   id: CityId;
@@ -61,6 +61,11 @@ export const CITIES: readonly City[] = [
     // From over Purana Qila, up the river to Shahjahanabad, with New Delhi on the left.
     id: 'delhi', lat: 28.61, lon: 77.22, reach: 13_500,
     home: { lat: 28.6, lon: 77.252, height: 5_200, tilt: 60, heading: -28 },
+  },
+  {
+    // From over the Si-o-se-pol, up the Chahar Bagh to the square and the Friday Mosque beyond it.
+    id: 'isfahan', lat: 32.655, lon: 51.676, reach: 13_500,
+    home: { lat: 32.638, lon: 51.664, height: 4_200, tilt: 60, heading: 20 },
   },
 ];
 

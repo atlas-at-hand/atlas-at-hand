@@ -32,6 +32,7 @@ from atlas.importers import (
     osm_beijing,
     osm_egypt,
     osm_idf,
+    osm_iran,
     osm_iraq,
     osm_india,
     osm_london,
@@ -77,6 +78,7 @@ DOWNLOADS = {
     osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
+    osm_iran.SOURCE_ID: osm_iran.DOWNLOADS,
     osm_iraq.SOURCE_ID: osm_iraq.DOWNLOADS,
     osm_india.SOURCE_ID: osm_india.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
@@ -104,6 +106,7 @@ IN_REPOSITORY = {
     "beijing": lambda: REPO / "content" / "beijing",
     "mexico_city": lambda: REPO / "content" / "mexico_city",
     "delhi": lambda: REPO / "content" / "delhi",
+    "isfahan": lambda: REPO / "content" / "isfahan",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
