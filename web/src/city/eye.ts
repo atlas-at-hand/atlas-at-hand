@@ -65,9 +65,10 @@ export function eyeOver(city: Pick<City, 'lat' | 'lon'>, { camera, projection, v
   return { at, axes: own, half, wide: 1, height: camera.height, target };
 }
 
-/** Whether a ball can be on the screen. */
-export function sees({ at, axes, half, wide }: Eye, x: number, y: number, z: number, reach: number): boolean {
+/** Whether a ball can be on the screen. On the flat map it is `wide` times wider, so it counts as that much larger. */
+export function sees({ at, axes, half, wide }: Eye, x: number, y: number, z: number, ball: number): boolean {
   const from: Vector = [x * wide - at[0], y - at[1], z - at[2]];
+  const reach = ball * wide;
   const ahead = -dot(from, axes[2]);
   if (ahead < -reach) return false;
   return [0, 1].every((i) => Math.abs(dot(from, axes[i]!)) - Math.max(ahead, 0) * half[i]! < reach * Math.hypot(1, half[i]!));
