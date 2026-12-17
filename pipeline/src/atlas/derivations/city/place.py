@@ -45,6 +45,8 @@ ATHENS = City("athens", 37.9715, 23.7260)
 LONDON = City("london", 51.5085, -0.1050)
 # Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
+# On the east bank by the Mustansiriya, so that the round city, al-Kadhimiya and today's suburbs lie on its ground.
+BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
 # The Zócalo, beside the Templo Mayor, so that Tlatelolco, Chapultepec and Tepeyac lie on its ground. The valley is 2,240 m high.
 MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, base=2230.0)
 

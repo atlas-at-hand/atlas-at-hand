@@ -30,7 +30,7 @@ TILE = 1625.0
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
          "hall", "church", "ruin", "farm", "glass", "byzantine", "wooden", "block", "mosque", "timbered", "plastered", "haussmann", "slab",
          "pavilion", "courtyard", "neoclassical", "polykatoikia", "georgian", "victorian", "semi", "council", "portland",
-         "mudbrick", "bayed", "khedival", "dusty", "redbrick",
+         "mudbrick", "bayed", "khedival", "dusty", "redbrick", "baghdadi",
          "adobe", "tezontle", "painted")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
