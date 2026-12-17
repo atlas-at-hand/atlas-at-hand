@@ -13,6 +13,7 @@ import { cathedral, lattice } from './gothic';
 import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto';
 import * as london from './london';
 import * as moscow from './moscow';
+import * as petersburg from './petersburg';
 import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
@@ -55,7 +56,8 @@ export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' 
   }
 }
 
-function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
+function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
+  const { look } = phase;
   switch (shape.kind) {
     case 'temple': return temple(out, shape, look);
     case 'tholos': return tholos(out, shape, look);
@@ -194,6 +196,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'facade': return petersburg.facade(out, shape, look, landmark);
+    case 'domed': return petersburg.domed(out, shape, look, landmark);
+    case 'bastions': return petersburg.bastions(out, shape, phase);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

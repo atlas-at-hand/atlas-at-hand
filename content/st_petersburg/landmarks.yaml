@@ -1,0 +1,463 @@
+# The landmarks of St Petersburg, with the recipe each one is drawn from (web/src/city/landmarks.ts and petersburg.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come
+# from OpenStreetMap. What is gone is placed from published plans and old pictures, to about 30 metres at best, and its
+# sizes are estimates. Churches have their front in the west and their altar in the east. New here: plastered buildings
+# in their colours with gilded spires and domes on their outlines of today (facade), and domed churches of the 18th and
+# 19th centuries with porches of columns, corner domes and curved colonnades (domed).
+
+# Before the city
+- {id: landskrona, name: Landskrona, at: [59.94400, 30.40700], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 6, cones: true, towers: [[59.94454, 30.40700, 7, 14], [59.94438, 30.40776, 7, 14], [59.94400, 30.40808, 7, 14], [59.94362, 30.40776, 7, 14],
+                                                    [59.94346, 30.40700, 7, 14], [59.94362, 30.40624, 7, 14], [59.94400, 30.40592, 7, 14], [59.94438, 30.40624, 7, 14]]},
+   phases: [[1300, 1301, whole]], built: "1300, by the Swedish marshal Tyrgils Knutsson",
+   text: "A Swedish fortress of timber with eight towers on the point where the Okhta meets the Neva, built to close the river to Novgorod. The Novgorodians took and burned it in 1301. Its size and the places of its towers are guesses.", wiki: "Nyenschantz"}
+
+- {id: nyenschantz, name: Nyenschantz, at: [59.94440, 30.40700], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: bastions, height: 6, rampart: 11, gorge: 20, parapet: 1.5,
+           trace: [[59.94504, 30.40665], [59.94531, 30.40729], [59.94492, 30.40757], [59.94467, 30.40797], [59.94445, 30.40868], [59.94419, 30.40802], [59.94392, 30.40767],
+                   [59.94352, 30.40747], [59.94375, 30.40679], [59.94384, 30.40617], [59.94381, 30.40534], [59.94421, 30.40557], [59.94453, 30.40553], [59.94491, 30.40522],
+                   [59.94493, 30.40605]]},
+   phases: [[1611, 1704, whole]], built: "1611, by the Swedes; strengthened from the 1670s; taken by Peter the Great in May 1703 and razed",
+   text: "A Swedish fort of five bastions of earth and timber on the point between the Okhta and the Neva, with a moat around it and the town of Nyen across the Okhta. Its trace follows Swedish plans; the houses inside are made up.", wiki: "Nyenschantz"}
+
+# The fortress, the Petrograd side and the Vyborg side
+- {id: peter-cabin, name: Cabin of Peter the Great, at: [59.95330, 30.33085], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 12, depth: 5.5, height: 5, colour: wood, roof: gable},
+   phases: [[1703, 1723, whole], [1723, now, whole, {kind: facade, width: 22, depth: 16, height: 7, colour: brick, roof: iron}]],
+   built: "in three days in May 1703, by soldiers of the Semyonovsky Regiment",
+   text: "Peter the Great's first house in the city, a log cabin with its walls painted to look like brick. Since 1723 it stands inside a case of brick.", wiki: "Cabin_of_Peter_the_Great"}
+- {id: peter-paul-fortress, name: Peter and Paul Fortress, osm: r227969, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 12, rampart: 20, gorge: 45, parapet: 2,
+           faces: [{name: Gosudarev bastion, at: [59.94997, 30.32166], stone: 1732, granite: 1784, toward: 150},
+                   {name: Nevskaya curtain, at: [59.94950, 30.31900], stone: 1730, granite: 1786, toward: 160},
+                   {name: Naryshkin bastion, at: [59.94827, 30.31778], stone: 1728, granite: 1780, toward: 180},
+                   {name: Ekaterininskaya curtain, at: [59.94858, 30.31520], stone: 1730, granite: 1786, toward: 180},
+                   {name: Trubetskoy bastion, at: [59.94803, 30.31270], stone: 1710, granite: 1785, toward: 200},
+                   {name: Vasilievskaya curtain, at: [59.94922, 30.31282], stone: 1710},
+                   {name: Zotov bastion, at: [59.95015, 30.31120], stone: 1710},
+                   {name: Nikolskaya curtain, at: [59.95090, 30.31450], stone: 1729},
+                   {name: Golovkin bastion, at: [59.95204, 30.31557], stone: 1730},
+                   {name: Kronverkskaya curtain, at: [59.95156, 30.31800], stone: 1730},
+                   {name: Menshikov bastion, at: [59.95210, 30.32056], stone: 1708},
+                   {name: Petrovskaya curtain, at: [59.95110, 30.32020], stone: 1717}]},
+   phases: [[1703, now, whole]], built: "1703 in earth, rebuilt in brick bastion by bastion from 1706 to 1740, and faced with granite towards the Neva from 1779 to 1786",
+   text: "The fortress Peter the Great founded on Hare Island in May 1703, with six bastions named after himself and his companions. It never saw a battle and served as a prison. The years of the curtains in brick are partly guesses.", wiki: "Peter_and_Paul_Fortress"}
+- {id: ioannovsky-ravelin, name: Ioannovsky Ravelin, osm: r2594679, at: [59.95110, 30.32215], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 20, parapet: 1.5, faces: [{at: [59.95110, 30.32215], stone: 1731}],
+           trace: [[59.95212, 30.32145], [59.95102, 30.32315], [59.95000, 30.32235], [59.95040, 30.32192], [59.95140, 30.32152]]},
+   phases: [[1731, now, whole]], built: "1731 to 1740, in brick, in front of the Petrovskaya curtain",
+   text: "An outwork before the fortress's eastern gate, named after Tsar Ivan V. The Ioannovsky Bridge, the first bridge of the city, leads to it from the Petrograd side.", wiki: "Peter_and_Paul_Fortress"}
+- {id: alekseevsky-ravelin, name: Alekseevsky Ravelin, osm: r2594690, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 20, parapet: 1.5, faces: [{at: [59.94861, 30.31121], stone: 1733}]},
+   phases: [[1733, now, whole]], built: "1733 to 1740, in brick, on the west side",
+   text: "An outwork on the west side of the fortress, named after Tsar Alexis. Its prison held Dostoevsky in 1849; its moat was filled in 1893.", wiki: "Peter_and_Paul_Fortress"}
+- {id: wooden-peter-paul, name: Wooden Church of Saints Peter and Paul, at: [59.95020, 30.31646], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 12, depth: 24, height: 8, colour: wood, roof: gable, spires: [{at: [59.95013, 30.31612], side: 5, height: 14, top: 30}]},
+   phases: [[1704, 1714, whole]], built: "1703 and 1704, consecrated in April 1704",
+   text: "The first church of the fortress, of timber. The stone cathedral took its place, and its size here is a guess.", wiki: "Saints_Peter_and_Paul_Cathedral,_Saint_Petersburg"}
+- {id: peter-paul-cathedral, name: Peter and Paul Cathedral, osm: r2594681, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 22, colour: sand, roof: iron, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 122.5}],
+           domes: [{at: [59.95030, 30.31680], diameter: 10, top: 43, surface: green}]},
+   phases: [[1714, 1720, whole, {kind: facade, height: 9, colour: sand, roof: flat, spires: [{at: [59.95012, 30.31600], side: 16, height: 30, top: 32}]}],
+            [1720, 1733, whole, {kind: facade, height: 16, colour: sand, roof: flat, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 112}]}],
+            [1733, 1756, whole], [1756, 1776, whole, {kind: facade, height: 22, colour: sand, roof: iron, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 60}],
+           domes: [{at: [59.95030, 30.31680], diameter: 10, top: 43, surface: green}]}], [1776, now, whole]],
+   built: "1712 to 1733, by Domenico Trezzini, the bell tower and its spire first, by 1723; its spire burned after lightning in 1756 and was built again",
+   text: "The first stone church of the city. Almost all the emperors from Peter the Great to Nicholas II lie buried in it, and an angel with a cross stands on its gilded spire.", wiki: "Saints_Peter_and_Paul_Cathedral,_Saint_Petersburg"}
+- {id: commandants-house, name: Commandant's House, osm: r227970, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 11, colour: pink, roof: iron}, phases: [[1704, 1743, whole, {kind: facade, height: 6, colour: wood, roof: gable}], [1746, now, whole]],
+   built: "1743 to 1746, in place of a wooden house",
+   text: "The house of the fortress's commandant. The Decembrists were questioned here after their rising in 1825.", wiki: "Peter_and_Paul_Fortress"}
+- {id: mint, name: Saint Petersburg Mint, osm: r2594680, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron}, phases: [[1806, now, whole]], built: "1798 to 1806, by Antonio Porto",
+   text: "Coins have been struck inside the fortress since 1724, and in this building since 1806. It still makes coins and medals.", wiki: "Saint_Petersburg_Mint"}
+- {id: boat-house, name: Boat House, osm: r8857004, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: yellow, roof: iron}, phases: [[1766, now, whole]], built: "1762 to 1766",
+   text: "A pavilion built to keep the little boat on which Peter the Great learned to sail, called the grandfather of the Russian navy. The boat is now in the Naval Museum.", wiki: "Peter_and_Paul_Fortress"}
+- {id: mosque, name: Saint Petersburg Mosque, osm: w28712430, turn: 335, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 30, depth: 45, height: 20, dome: 18, top: 39, halves: 0, colour: stone, minarets: [{at: [-16, -18], height: 49}, {at: [16, -18], height: 49}]},
+   phases: [[1921, now, whole]], built: "1910 to 1921, by Nikolai Vasilyev, after the tomb of Timur in Samarkand",
+   text: "When it opened in 1913 it was the largest mosque in Europe outside Turkey. The Emir of Bukhara paid for it, and its dome and two minarets are covered in sky blue tiles.", wiki: "Saint_Petersburg_Mosque"}
+- {id: aurora, name: Cruiser Aurora, osm: r3272566, turn: 156, rank: 1, evidence: standing,
+   shape: {kind: ship, width: 16.8, depth: 126.7, height: 30, masts: 3, war: true},
+   phases: [[1948, 1984, whole], [1987, 2014, whole], [2016, now, whole]], built: "launched in 1900, at this berth as a museum since 1948",
+   text: "A cruiser of the Russian navy that fought at Tsushima. A blank shot from it in October 1917 is said to have been the signal to storm the Winter Palace.", wiki: "Russian_cruiser_Aurora"}
+- {id: finland-station, name: Finland Station, osm: r2123616, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 12, colour: sand, roof: flat, spires: [{at: [59.95570, 30.35645], side: 10, height: 30, top: 50}]},
+   phases: [[1870, 1955, whole, {kind: facade, height: 14, colour: yellow, roof: iron}], [1960, now, whole]],
+   built: "1870, and a new building of 1955 to 1960",
+   text: "The station of the railway to Finland. Lenin arrived here from exile in April 1917 and spoke to the crowd from an armoured car.", wiki: "Finland_Station"}
+- {id: lenin-armoured-car, name: Lenin on the Armoured Car, osm: r8850275, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 10}, phases: [[1926, now, whole]], built: "1926, by Sergei Yevseyev",
+   text: "Lenin speaking from an armoured car, as he did on his return in April 1917, in front of the Finland Station.", wiki: "Finland_Station"}
+- {id: kresty, name: Kresty Prison, at: [59.95377, 30.36436], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 180, depth: 100, height: 20, colour: brick, roof: iron, domes: [{at: [59.95377, 30.36436], diameter: 10, top: 28, surface: lead}]},
+   phases: [[1890, now, whole]], built: "1884 to 1890, by Antoni Tomishko",
+   text: "A prison of red brick with two blocks of five storeys shaped like crosses, which gave it its name, and a church between them. Its own prisoners built it.", wiki: "Kresty_Prison"}
+- {id: sampsonievsky, name: Sampsonievsky Cathedral, osm: r9907863, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron, spires: [{at: [59.96833, 30.34217], side: 8, height: 26, top: 37.5}],
+           domes: [{at: [59.96841, 30.34310], diameter: 8, top: 28, surface: green}]},
+   phases: [[1740, now, whole]], built: "1728 to 1740, by Pietro Antonio Trezzini, in place of a wooden church of 1710",
+   text: "Peter the Great founded a church here for his victory over Sweden at Poltava, won on Saint Sampson's day in 1709. Its stone successor is one of the oldest churches in the city.", wiki: "Saint_Sampson's_Cathedral"}
+- {id: prince-vladimir, name: Prince Vladimir Cathedral, at: [59.95170, 30.29550], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 36, depth: 46, height: 16, porticos: 1, dome: {diameter: 12, top: 50, surface: lead}, corners: {diameter: 6, top: 32, surface: lead}, colour: yellow},
+   phases: [[1789, now, whole]], built: "1772 to 1789, by Antonio Rinaldi and Ivan Starov",
+   text: "A cathedral of five domes on the Petrograd side, begun by Antonio Rinaldi and finished by Ivan Starov, with a bell tower in front.", wiki: "St._Vladimir's_Cathedral_(Saint_Petersburg)"}
+- {id: tv-tower, name: Television Tower, osm: w49489011, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 46, height: 326}, phases: [[1962, 2011, whole, {kind: lattice, side: 46, height: 310}], [2011, now, whole]], built: "1962, raised from 310 to 326 metres with a new antenna in 2011",
+   text: "A tower of steel lattice that carries television and radio over the city. It was the tallest structure in the city until the Lakhta Center.", wiki: "Saint_Petersburg_TV_Tower"}
+- {id: kamennoostrovsky, name: Kamennoostrovsky Palace, osm: w28055973, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron}, phases: [[1781, now, whole]], built: "1776 to 1781",
+   text: "A country palace on Kamenny Island built for the heir Paul, later a home of Alexander I.", wiki: "Kamenny_Island_Palace"}
+
+# The Admiralty side, Palace Square and the Summer Garden
+- {id: admiralty, name: Admiralty, osm: r2612859, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron, spires: [{at: [59.93745, 30.30810], side: 22, height: 35, top: 72}]},
+   phases: [[1706, 1732, whole, {kind: sheds, width: 300, depth: 100, height: 8, count: 14}],
+            [1738, 1806, whole, {kind: facade, height: 12, colour: yellow, roof: iron, spires: [{at: [59.93745, 30.30810], side: 16, height: 22, top: 72}]}],
+            [1823, now, whole]],
+   built: "a shipyard from 1704, in stone with its spire by Ivan Korobov in 1738, rebuilt by Andreyan Zakharov from 1806 to 1823",
+   text: "Founded as a shipyard behind ramparts and a moat, where the warships of the Baltic fleet were built. Three avenues meet at its gilded spire with a ship on top.", wiki: "Admiralty,_Saint_Petersburg"}
+- {id: peters-winter-palace, name: Peter the Great's Winter Palace, at: [59.94264, 30.31794], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: facade, width: 60, depth: 30, height: 14, colour: yellow, roof: iron},
+   phases: [[1712, 1720, whole, {kind: facade, width: 30, depth: 16, height: 9, colour: yellow, roof: iron}], [1721, 1783, whole]],
+   built: "1711 and 1712 by Domenico Trezzini, rebuilt larger by Georg Johann Mattarnovi in 1721",
+   text: "Peter the Great's palace on the Winter Canal, where he died in 1725. The Hermitage Theatre was built on its walls, and some of its rooms survive below it.", wiki: "Winter_Palace"}
+- {id: annas-winter-palace, name: Anna's Winter Palace, at: [59.94120, 30.31330], turn: 340, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 140, depth: 45, height: 18, colour: yellow, roof: iron}, phases: [[1735, 1754, whole]],
+   built: "1732 to 1735, by Bartolomeo Rastrelli, around the house of Admiral Fyodor Apraksin",
+   text: "Empress Anna brought the court back from Moscow and had Rastrelli build her a palace of four storeys on the Neva. It was pulled down for the present palace.", wiki: "Winter_Palace"}
+- {id: winter-palace, name: Winter Palace, osm: r69424, turn: 340, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 22, colour: green, roof: iron},
+   phases: [[1762, 1837, whole, {kind: facade, height: 22, colour: yellow, roof: iron}], [1837, 1946, whole, {kind: facade, height: 22, colour: red, roof: iron}], [1946, now, whole]],
+   built: "1754 to 1762 by Bartolomeo Rastrelli, rebuilt inside after the fire of 1837",
+   text: "The main home of the emperors in the city from Catherine the Great on, 215 metres long on the Neva. It was painted straw yellow, then dull red from 1837 and green after the Second World War. It is part of the Hermitage.", wiki: "Winter_Palace"}
+- {id: small-hermitage, name: Small Hermitage, osm: r1067948, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: green, roof: iron}, phases: [[1775, now, whole]], built: "1764 to 1775, by Jean-Baptiste Vallin de la Mothe and Yury Felten",
+   text: "Catherine the Great's retreat beside the Winter Palace, with a hanging garden between its two wings. Her collection of paintings began here.", wiki: "Hermitage_Museum"}
+- {id: old-hermitage, name: Old Hermitage, osm: r270634, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron}, phases: [[1787, now, whole]], built: "1771 to 1787, by Yury Felten",
+   text: "Built along the Neva for Catherine the Great's growing collection of paintings.", wiki: "Hermitage_Museum"}
+- {id: new-hermitage, name: New Hermitage, osm: r1202918, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, roof: iron}, phases: [[1851, now, whole]], built: "1842 to 1851, by Leo von Klenze",
+   text: "The first building in Russia made to be a public museum. Ten granite Atlantes hold up the porch of its old entrance on Millionnaya Street.", wiki: "Hermitage_Museum"}
+- {id: hermitage-theatre, name: Hermitage Theatre, osm: r1084724, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: ochre, roof: iron}, phases: [[1787, now, whole]], built: "1783 to 1787, by Giacomo Quarenghi",
+   text: "Catherine the Great's court theatre, built on the site of Peter the Great's Winter Palace. An arch over the Winter Canal joins it to the Old Hermitage.", wiki: "Hermitage_Theatre"}
+- {id: general-staff, name: General Staff Building, osm: w309796655, turn: 330, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 23, colour: yellow, roof: iron}, phases: [[1829, now, whole]], built: "1819 to 1829, by Carlo Rossi",
+   text: "A long curved building that closes Palace Square opposite the Winter Palace. It held the General Staff of the army and two ministries, and its eastern wing belongs to the Hermitage.", wiki: "General_Staff_Building_(Saint_Petersburg)"}
+- {id: general-staff-arch, name: General Staff Arch, osm: w100016301, turn: 323, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 17, depth: 20, height: 28, openings: 1}, phases: [[1829, now, whole]], built: "1819 to 1829, by Carlo Rossi",
+   text: "The double arch through the middle of the General Staff Building, with the chariot of Victory on top, for the victory over Napoleon.", wiki: "General_Staff_Building_(Saint_Petersburg)"}
+- {id: alexander-column, name: Alexander Column, osm: r2000648, turn: 340, rank: 1, evidence: standing,
+   shape: {kind: column, height: 47.5, diameter: 3.5}, phases: [[1834, now, whole]], built: "1830 to 1834, by Auguste de Montferrand",
+   text: "A single piece of red granite 25.45 metres long from Finland, with an angel holding a cross on top. It marks the victory over Napoleon.", wiki: "Alexander_Column"}
+- {id: bronze-horseman, name: Bronze Horseman, at: [59.93635, 30.30223], turn: 330, rank: 1, evidence: standing,
+   shape: {kind: statue, height: 13}, phases: [[1782, now, whole]], built: "1770 to 1782, by Étienne Falconet",
+   text: "Peter the Great on a rearing horse, on the Thunder Stone, a block of granite of about 1,250 tonnes. Its name comes from Pushkin's poem of 1833.", wiki: "Bronze_Horseman"}
+- {id: early-st-isaacs, name: Church of Saint Isaac by the Neva, at: [59.93690, 30.30260], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 18, depth: 40, height: 12, colour: yellow, roof: iron, spires: [{at: [59.93690, 30.30225], side: 8, height: 22, top: 50}]},
+   phases: [[1707, 1717, whole, {kind: facade, width: 10, depth: 20, height: 7, colour: wood, roof: gable}], [1727, 1735, whole], [1735, 1760, ruin]],
+   built: "of timber in 1707, in stone by Georg Johann Mattarnovi from 1717 to 1727",
+   text: "The first two churches of Saint Isaac, whose feast is Peter the Great's birthday, stood by the Admiralty near the river. Lightning set the stone one on fire in 1735. Their places and sizes here are guesses.", wiki: "Saint_Isaac's_Cathedral"}
+- {id: st-isaacs, name: Saint Isaac's Cathedral, at: [59.93409, 30.30615], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 72, depth: 86, height: 30, porticos: 4, dome: {diameter: 26, top: 101.5, surface: gold, columns: true}, corners: {diameter: 6, top: 43, surface: gold}, colour: grey},
+   phases: [[1802, 1818, whole, {kind: domed, width: 40, depth: 60, height: 20, cross: true, porticos: 0, dome: {diameter: 14, top: 45, surface: lead}, corners: {diameter: 5, top: 30, surface: lead}, colour: grey}],
+            [1858, now, whole]],
+   built: "1818 to 1858, by Auguste de Montferrand, in place of Antonio Rinaldi's church finished by Vincenzo Brenna in 1802",
+   text: "The fourth church of Saint Isaac, the largest of the city, on 25,000 piles driven into the marsh. Its porches stand on columns of single pieces of Finnish granite, and its gilded dome rises 101.5 metres.", wiki: "Saint_Isaac's_Cathedral"}
+- {id: senate, name: Senate, osm: r1374229, turn: 55, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: yellow, roof: iron}, phases: [[1834, now, whole]], built: "1829 to 1834, by Carlo Rossi",
+   text: "Built for the Senate, the highest court of the empire, on the square where the Decembrists rose in 1825. The Constitutional Court of Russia sits here.", wiki: "Senate_and_Synod_Building"}
+- {id: synod, name: Synod, osm: r1604296, turn: 55, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 22, colour: yellow, roof: iron}, phases: [[1834, now, whole]], built: "1829 to 1834, by Carlo Rossi",
+   text: "The seat of the Holy Synod, which ran the Orthodox Church for the emperors. An arch over Galernaya Street joins it to the Senate, and it holds the Presidential Library.", wiki: "Senate_and_Synod_Building"}
+- {id: manege, name: Horse Guards Manege, osm: r11284410, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: iron}, phases: [[1807, now, whole]], built: "1804 to 1807, by Giacomo Quarenghi",
+   text: "A riding hall for the Horse Guards. Today it is a hall for exhibitions.", wiki: "Saint_Petersburg_Manege"}
+- {id: mariinsky-palace, name: Mariinsky Palace, osm: r2001070, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: white, roof: iron}, phases: [[1844, now, whole]], built: "1839 to 1844, by Andrei Stackenschneider",
+   text: "Built for Grand Duchess Maria, a daughter of Nicholas I. It held the State Council of the empire, and the city's Legislative Assembly sits here.", wiki: "Mariinsky_Palace"}
+- {id: nicholas-monument, name: Monument to Nicholas I, at: [59.93245, 30.30815], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 16}, phases: [[1859, now, whole]], built: "1856 to 1859, by Auguste de Montferrand and Peter Clodt",
+   text: "Nicholas I on a horse that stands on its two hind legs only, in the middle of Saint Isaac's Square.", wiki: "Monument_to_Nicholas_I"}
+- {id: summer-palace, name: Summer Palace, osm: w41230751, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 10, colour: yellow, roof: iron}, phases: [[1714, now, whole]], built: "1710 to 1714, by Domenico Trezzini",
+   text: "Peter the Great's summer house, a modest building of two storeys in the corner of the Summer Garden by the Fontanka.", wiki: "Summer_Palace_of_Peter_the_Great"}
+- {id: marble-palace, name: Marble Palace, osm: r969622, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 22, colour: granite, roof: iron}, phases: [[1785, now, whole]], built: "1768 to 1785, by Antonio Rinaldi",
+   text: "Catherine the Great had it built for Grigory Orlov. Its walls are faced with granite and many kinds of marble.", wiki: "Marble_Palace"}
+- {id: mikhailovsky-castle, name: Mikhailovsky Castle, osm: r238571, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 22, colour: red, roof: iron, spires: [{at: [59.94045, 30.33665], side: 9, height: 30, top: 60}]},
+   phases: [[1801, now, whole]], built: "1797 to 1801, by Vincenzo Brenna and Vasily Bazhenov",
+   text: "Emperor Paul built this castle with water on all sides, fearing for his life. He was murdered in his bedroom forty nights after he moved in. A school of military engineers later gave it its other name, the Engineers' Castle.", wiki: "Saint_Michael's_Castle"}
+- {id: peter-castle-monument, name: Monument to Peter the Great at the Castle, at: [59.93925, 30.33770], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1800, now, whole]], built: "modelled by Carlo Bartolomeo Rastrelli, cast in 1747, set up in 1800",
+   text: "Peter the Great on horseback, modelled in his lifetime by the father of the architect Rastrelli. Paul set it up before his castle, inscribed from the great-grandson to the great-grandfather.", wiki: "Saint_Michael's_Castle"}
+- {id: mikhailovsky-palace, name: Mikhailovsky Palace, osm: r1502547, turn: 193, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron, portico: {at: [59.93845, 30.33232], width: 28, columns: 8, turn: 193}},
+   phases: [[1825, now, whole]], built: "1819 to 1825, by Carlo Rossi",
+   text: "Built for Grand Duke Michael, the youngest son of Paul. It has been the Russian Museum since 1898.", wiki: "Mikhailovsky_Palace"}
+- {id: spilled-blood, name: Church of the Saviour on Spilled Blood, osm: w28966446, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 34, depth: 54, height: 25, top: 81, domes: 9, dome: 9, gilt: gold, wall: red, apses: 3},
+   phases: [[1907, now, whole]], built: "1883 to 1907, by Alfred Parland",
+   text: "Built over the place on the canal bank where Alexander II was mortally wounded by a bomb in 1881. Its walls inside are covered with more than 7,000 square metres of mosaics.", wiki: "Church_of_the_Savior_on_Blood"}
+
+# Nevsky Prospekt, from the Admiralty to the Alexander Nevsky Lavra
+- {id: elizabeths-wooden-palace, name: Elizabeth's Wooden Winter Palace, at: [59.93550, 30.31750], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 100, depth: 60, height: 12, colour: wood, roof: iron}, phases: [[1755, 1762, whole]], built: "1755, by Bartolomeo Rastrelli",
+   text: "A palace of wood on Nevsky Prospekt by the Moika, where Empress Elizabeth lived while the stone Winter Palace was built. She died before the new palace was ready, and this one was taken down in 1762.", wiki: "Winter_Palace"}
+- {id: nativity-church, name: Church of the Nativity of the Virgin, at: [59.93465, 30.32300], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: steeple, width: 18, depth: 40, height: 12, side: 8, top: 45, tip: spire}, phases: [[1737, 1811, whole]], built: "1733 to 1737, by Mikhail Zemtsov",
+   text: "The church that kept the icon of Our Lady of Kazan before the cathedral. It was taken down when the cathedral was consecrated in 1811.", wiki: "Kazan_Cathedral,_Saint_Petersburg"}
+- {id: kazan-cathedral, name: Kazan Cathedral, at: [59.93416, 30.32465], turn: 17, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 72, depth: 56, height: 22, cross: true, porticos: 1, dome: {diameter: 18, top: 71.6, surface: lead}, colour: grey, curve: 55},
+   phases: [[1811, now, whole]], built: "1801 to 1811, by Andrey Voronikhin",
+   text: "Its curved colonnade opens towards Nevsky Prospekt, after Saint Peter's in Rome. Field Marshal Kutuzov is buried inside, and keys of cities taken from Napoleon's armies were brought here in 1815.", wiki: "Kazan_Cathedral,_Saint_Petersburg"}
+- {id: singer-house, name: Singer House, osm: w102305449, turn: 13, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 25, colour: granite, roof: flat, domes: [{at: [59.93566, 30.32616], diameter: 8, top: 40, surface: lead}]},
+   phases: [[1904, now, whole]], built: "1902 to 1904, by Pavel Suzor",
+   text: "Built for the Russian branch of the Singer sewing machine company, with a glass globe on its corner tower. The bookshop Dom Knigi is here.", wiki: "Singer_House"}
+- {id: stroganov-palace, name: Stroganov Palace, osm: r1028087, turn: 13, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: pink, roof: iron}, phases: [[1754, now, whole]], built: "1753 and 1754, by Bartolomeo Rastrelli",
+   text: "The palace of the Stroganovs, a family of rich merchants and landowners, at the corner of Nevsky and the Moika. It belongs to the Russian Museum.", wiki: "Stroganov_Palace"}
+- {id: st-peter-lutheran, name: Lutheran Church of Saint Peter, osm: w75374318, turn: 193, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 18, colour: grey, roof: iron, spires: [{at: [59.93664, 30.32368], side: 6, height: 24, top: 36}, {at: [59.93660, 30.32412], side: 6, height: 24, top: 36}]},
+   phases: [[1838, now, whole]], built: "1833 to 1838, by Alexander Bryullov",
+   text: "The main church of the city's Lutherans, set back from Nevsky Prospekt between two houses of its parish. In Soviet years it held a swimming pool.", wiki: "Nevsky_Prospect"}
+- {id: st-catherine-catholic, name: Church of Saint Catherine, osm: r3195434, turn: 193, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: ochre, roof: iron, domes: [{at: [59.93570, 30.32904], diameter: 12, top: 40, surface: green}]},
+   phases: [[1783, now, whole]], built: "1763 to 1783, by Jean-Baptiste Vallin de la Mothe and Antonio Rinaldi",
+   text: "The oldest Catholic church of Russia that still stands. The last king of Poland, Stanisław August, was buried here until 1938.", wiki: "Church_of_St._Catherine_(Saint_Petersburg)"}
+- {id: armenian-church, name: Armenian Church of Saint Catherine, osm: w60203073, turn: 13, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: blue, roof: iron, domes: [{at: [59.93539, 30.33228], diameter: 9, top: 28, surface: green}]},
+   phases: [[1776, now, whole]], built: "1771 to 1776, by Yury Felten, consecrated in 1780",
+   text: "Built for the Armenian community with money from the merchant Ivan Lazarev. Its blue and white front stands back from Nevsky Prospekt.", wiki: "Saint_Catherine's_Armenian_Church"}
+- {id: city-duma, name: City Duma, osm: r16774540, turn: 13, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: pink, roof: iron, spires: [{at: [59.93450, 30.32880], side: 9, height: 32, top: 48}]},
+   phases: [[1804, now, whole]], built: "1799 to 1804, by Giacomo Ferrari",
+   text: "The seat of the city's council. Its tower watched for fires and later carried the optical telegraph to Warsaw.", wiki: "Saint_Petersburg_City_Duma"}
+- {id: gostiny-dvor, name: Gostiny Dvor, osm: r1147588, turn: 13, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 12, colour: yellow, roof: iron}, phases: [[1785, now, whole]], built: "1761 to 1785, by Jean-Baptiste Vallin de la Mothe",
+   text: "The great market of the city, a whole block of shops behind arcades, about a kilometre around.", wiki: "Great_Gostiny_Dvor"}
+- {id: passage, name: Passage, osm: w60203061, turn: 13, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron}, phases: [[1848, now, whole]], built: "1846 to 1848",
+   text: "A gallery of shops under a glass roof from Nevsky Prospekt to Italyanskaya Street.", wiki: "Passage_(department_store)"}
+- {id: catherine-monument, name: Monument to Catherine the Great, osm: w586436085, turn: 13, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 15}, phases: [[1873, now, whole]], built: "1862 to 1873, after a design by Mikhail Mikeshin",
+   text: "Catherine the Great in the square before the Alexandrinsky Theatre, with men and a woman of her reign around her feet.", wiki: "Ostrovsky_Square"}
+- {id: public-library, name: Imperial Public Library, osm: r3801087, turn: 283, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: sand, roof: iron}, phases: [[1801, now, whole]], built: "1796 to 1801, by Yegor Sokolov, enlarged by Carlo Rossi from 1828 to 1834",
+   text: "The library opened to readers in 1814. Voltaire's own library, bought by Catherine the Great, is kept here. It is the National Library of Russia.", wiki: "National_Library_of_Russia"}
+- {id: alexandrinsky, name: Alexandrinsky Theatre, osm: w28893849, turn: 13, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 25, colour: yellow, roof: iron, portico: {at: [59.93205, 30.33630], width: 30, columns: 6, turn: 13}},
+   phases: [[1832, now, whole]], built: "1828 to 1832, by Carlo Rossi",
+   text: "The home of the Imperial troupe of actors founded in 1756, named after Empress Alexandra Feodorovna. Behind it runs Rossi Street, as wide as its houses are high.", wiki: "Alexandrinsky_Theatre"}
+- {id: anichkov-palace, name: Anichkov Palace, osm: r3798383, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: red, roof: iron}, phases: [[1754, now, whole]], built: "1741 to 1754, by Mikhail Zemtsov and Bartolomeo Rastrelli",
+   text: "Empress Elizabeth's gift to her favourite Alexei Razumovsky, on the Fontanka. Since 1934 it has been a palace of clubs for children, first the Young Pioneers'.", wiki: "Anichkov_Palace"}
+- {id: beloselsky-palace, name: Beloselsky-Belozersky Palace, osm: r1588865, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 20, colour: red, roof: iron}, phases: [[1848, now, whole]], built: "1847 and 1848, by Andrei Stackenschneider",
+   text: "A red palace with Atlantes at the corner of Nevsky and the Fontanka, by the Anichkov Bridge.", wiki: "Beloselsky-Belozersky_Palace"}
+- {id: yeliseyev, name: Yeliseyev Emporium, osm: r16655507, turn: 193, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 25, colour: granite, roof: flat}, phases: [[1903, now, whole]], built: "1902 and 1903, by Gavriil Baranovsky",
+   text: "The shop and offices of the Yeliseyev brothers, merchants of fine foods, with tall windows and bronze figures. The food hall below still trades.", wiki: "Eliseyev_Emporium_(Saint_Petersburg)"}
+- {id: moscow-station, name: Moscow Station, osm: r2404499, turn: 279, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 17, colour: sand, roof: iron, spires: [{at: [59.92975, 30.36115], side: 8, height: 25, top: 34}]},
+   phases: [[1851, now, whole]], built: "1844 to 1851, by Konstantin Thon",
+   text: "The terminus of the railway to Moscow, opened in 1851. Its twin by the same architect stands at the other end of the line.", wiki: "Moskovsky_railway_station_(Saint_Petersburg)"}
+- {id: alexander-iii-statue, name: Statue of Alexander III, at: [59.92995, 30.35898], turn: 279, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1909, 1937, whole]], built: "1909, by Paolo Troubetzkoy",
+   text: "A heavy horse and rider in bronze before the Moscow Station. The Soviet government took it away in 1937. After fifty years in store it was set up again in the yard of the Marble Palace.", wiki: "Vosstaniya_Square"}
+- {id: znamenskaya-church, name: Znamenskaya Church, at: [59.93120, 30.36050], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: domed, width: 24, depth: 40, height: 14, porticos: 1, dome: {diameter: 11, top: 30, surface: green}, colour: yellow},
+   phases: [[1804, 1940, whole]], built: "1794 to 1804, by Fyodor Demertsov",
+   text: "The Church of the Sign gave the square its old name. It was pulled down in 1940 to make room for the entrance of the metro station, which opened in 1955.", wiki: "Vosstaniya_Square"}
+- {id: greek-church, name: Greek Church of Saint Demetrius, at: [59.93554, 30.36554], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: crossed, width: 24, depth: 30, height: 12, dome: 10, top: 30}, phases: [[1866, 1962, whole]], built: "1861 to 1866, by Roman Kuzmin",
+   text: "The church of the Greek embassy, in Byzantine style. It was pulled down in 1962, and the Oktyabrsky concert hall was built in its place.", wiki: "Ligovsky_Avenue"}
+- {id: lavra-trinity, name: Trinity Cathedral of the Alexander Nevsky Lavra, osm: w28808840, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron, spires: [{at: [59.92098, 30.38810], side: 8, height: 38, top: 50}, {at: [59.92124, 30.38810], side: 8, height: 38, top: 50}],
+           domes: [{at: [59.92111, 30.38880], diameter: 20, top: 64, surface: green}], portico: {at: [59.92111, 30.38796], width: 20, columns: 6, turn: 270}},
+   phases: [[1790, now, whole]], built: "1778 to 1790, by Ivan Starov",
+   text: "The main church of the Alexander Nevsky Lavra, the monastery Peter the Great founded at the end of Nevsky Prospekt. The relics of Alexander Nevsky lie inside.", wiki: "Holy_Trinity_Cathedral_of_the_Alexander_Nevsky_Lavra"}
+
+# Vasilievsky Island
+- {id: menshikov-palace, name: Menshikov Palace, osm: w216655164, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: ochre, roof: iron}, phases: [[1711, now, whole]], built: "1710 to 1727, by Giovanni Maria Fontana and Gottfried Schädel",
+   text: "The palace of Prince Alexander Menshikov, Peter's closest friend and first governor of the city. It was the grandest house in the city in its time, and is now part of the Hermitage.", wiki: "Menshikov_Palace_(Saint_Petersburg)"}
+- {id: twelve-collegia, name: Twelve Collegia, osm: r3170387, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: red, roof: iron}, phases: [[1744, now, whole]], built: "1722 to 1744, by Domenico Trezzini and Theodor Schwertfeger",
+   text: "Twelve joined buildings 400 metres long, built for Peter the Great's ministries. They are the main building of the university.", wiki: "Twelve_Collegia"}
+- {id: kunstkamera, name: Kunstkamera, osm: r3296328, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: blue, roof: iron, spires: [{at: [59.94152, 30.30422], side: 10, height: 34, top: 42}]},
+   phases: [[1727, now, whole]], built: "1719 to 1727, by Georg Johann Mattarnovi and others",
+   text: "The first museum of Russia, built for Peter the Great's collection of curiosities. A fire in 1747 burned its tower and the great Gottorf Globe inside it.", wiki: "Kunstkamera"}
+- {id: stock-exchange, name: Stock Exchange, osm: r3084726, turn: 60, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 80, depth: 105, step: 3, column: 10.5, front: 10, side: 14, order: doric, stone: marble, inside: [56, 84, 26]},
+   phases: [[1816, now, whole]], built: "1805 to 1816, by Thomas de Thomon",
+   text: "Built like a Greek temple for the city's merchants on the point of Vasilievsky Island. It held the Central Naval Museum from 1939 to 2010.", wiki: "Old_Saint_Petersburg_Stock_Exchange_and_Rostral_Columns"}
+- {id: rostral-north, name: Northern Rostral Column, osm: r19710429, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: column, height: 32, diameter: 4}, phases: [[1811, now, whole]], built: "1805 to 1811, by Thomas de Thomon",
+   text: "One of two columns with the bows of ships on the Spit, made as lighthouses for the port. Gas torches on top are lit on holidays.", wiki: "Old_Saint_Petersburg_Stock_Exchange_and_Rostral_Columns"}
+- {id: rostral-south, name: Southern Rostral Column, osm: r3084697, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: column, height: 32, diameter: 4}, phases: [[1811, now, whole]], built: "1805 to 1811, by Thomas de Thomon",
+   text: "The other column with the bows of ships, on the southern side of the Spit.", wiki: "Old_Saint_Petersburg_Stock_Exchange_and_Rostral_Columns"}
+- {id: academy-of-arts, name: Imperial Academy of Arts, osm: r165182, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: sand, roof: iron, domes: [{at: [59.93736, 30.29038], diameter: 12, top: 32, surface: green}]},
+   phases: [[1788, now, whole]], built: "1764 to 1788, by Jean-Baptiste Vallin de la Mothe and Alexander Kokorinov",
+   text: "The academy where Russia's painters, sculptors and architects were trained, founded in 1757. A statue of Minerva sits on its dome.", wiki: "Imperial_Academy_of_Arts"}
+- {id: sphinx-west, name: Sphinx of Amenhotep III, at: [59.93707, 30.29052], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: sphinx, length: 5.2, height: 4.5}, phases: [[1834, now, whole]], built: "carved in Egypt under Amenhotep III, set up here in 1834",
+   text: "One of two sphinxes brought from Thebes in Egypt, more than 3,000 years old. They face each other on the granite pier before the Academy of Arts.", wiki: "Quay_with_Sphinxes"}
+- {id: sphinx-east, name: Sphinx of Amenhotep III, at: [59.93716, 30.29084], turn: 240, rank: 4, evidence: standing,
+   shape: {kind: sphinx, length: 5.2, height: 4.5}, phases: [[1834, now, whole]], built: "carved in Egypt under Amenhotep III, set up here in 1834",
+   text: "The second of the two sphinxes from Thebes on the pier before the Academy of Arts.", wiki: "Quay_with_Sphinxes"}
+- {id: mining-institute, name: Mining Institute, osm: r2902646, turn: 121, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron, portico: {at: [59.92927, 30.26982], width: 45, columns: 12, turn: 121}},
+   phases: [[1811, now, whole]], built: "1806 to 1811, by Andrey Voronikhin",
+   text: "The oldest school of engineering in Russia, founded by Catherine the Great in 1773. Its front of twelve Doric columns faces the Neva.", wiki: "Saint_Petersburg_Mining_University"}
+- {id: st-catherine-lutheran, name: Lutheran Church of Saint Catherine, osm: w54949806, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron}, phases: [[1771, now, whole]], built: "1768 to 1771, by Yury Felten",
+   text: "The church of the Lutherans of Vasilievsky Island, many of them German, on Bolshoy Prospekt.", wiki: "Vasilyevsky_Island"}
+- {id: pribaltiyskaya, name: Pribaltiyskaya Hotel, at: [59.93881, 30.21448], turn: 246, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 240, depth: 30, height: 55, form: blade}, phases: [[1978, now, whole]], built: "1976 to 1978, by Swedish builders",
+   text: "A long hotel of 16 storeys on land won from the gulf at the western end of Vasilievsky Island, built for foreign visitors.", wiki: "Vasilyevsky_Island"}
+- {id: smolensky-church, name: Smolensk Church, osm: w30351796, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 34, height: 12, porticos: 1, dome: {diameter: 10, top: 30, surface: green}, colour: yellow},
+   phases: [[1790, now, whole]], built: "1786 to 1790, by Alexey Ivanov",
+   text: "The church of the Smolensky Cemetery, where many of the city's people since the 18th century are buried. Xenia of Petersburg, a holy fool, lies in a chapel nearby.", wiki: "Smolensky_Cemetery"}
+
+# Liteyny and Smolny
+- {id: smolny-cathedral, name: Smolny Cathedral, osm: r2864743, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 50, depth: 60, height: 26, top: 93.7, domes: 5, dome: 16, gilt: gold, wall: blue, apses: 1},
+   phases: [[1764, now, whole]], built: "1748 to 1764, by Bartolomeo Rastrelli, its inside finished by Vasily Stasov in 1835",
+   text: "The cathedral of the convent Empress Elizabeth founded, in blue and white. The bell tower Rastrelli planned, which would have been the tallest building in Russia, was never built.", wiki: "Smolny_Convent"}
+- {id: smolny-institute, name: Smolny Institute, at: [59.94640, 30.39580], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 220, depth: 40, height: 18, colour: yellow, roof: iron, portico: {at: [59.94640, 30.39520], width: 40, columns: 8, turn: 270}},
+   phases: [[1808, now, whole]], built: "1806 to 1808, by Giacomo Quarenghi",
+   text: "Built for the Smolny Institute for Noble Maidens, the first school for girls in Russia. Lenin led the Bolshevik rising of October 1917 from here, and the governor of the city works here.", wiki: "Smolny_Institute"}
+- {id: tauride-palace, name: Tauride Palace, osm: r3801092, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 15, colour: yellow, roof: iron, domes: [{at: [59.94770, 30.37598], diameter: 18, top: 28, surface: green}],
+           portico: {at: [59.94795, 30.37598], width: 28, columns: 6, turn: 0}},
+   phases: [[1789, now, whole]], built: "1783 to 1789, by Ivan Starov",
+   text: "Catherine the Great's gift to Grigory Potemkin, who won the Crimea, called Taurida. The State Duma met here from 1906 to 1917.", wiki: "Tauride_Palace"}
+- {id: transfiguration-cathedral, name: Transfiguration Cathedral, osm: r5802451, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 28, depth: 34, height: 16, cross: true, porticos: 4, dome: {diameter: 13, top: 43, surface: gold}, corners: {diameter: 6, top: 30, surface: gold}, colour: yellow},
+   phases: [[1829, now, whole]], built: "1827 to 1829, by Vasily Stasov, in place of a church of 1754",
+   text: "The church of the Preobrazhensky Guards. Its fence is made of captured Turkish cannon.", wiki: "Transfiguration_Cathedral_(Saint_Petersburg)"}
+- {id: sheremetev-palace, name: Sheremetev Palace, osm: r3801088, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: yellow, roof: iron}, phases: [[1755, now, whole]], built: "1750 to 1755",
+   text: "The Fountain House of the Sheremetev counts on the Fontanka. The poet Anna Akhmatova lived in its wings in 1918 to 1920 and 1944 to 1952, and a museum of hers is here.", wiki: "Fountain_House_(Saint_Petersburg)"}
+- {id: bolshoy-dom, name: Bolshoy Dom, osm: r1808453, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 35, colour: grey, roof: flat}, phases: [[1932, now, whole]], built: "1931 and 1932, by Noi Trotsky and others",
+   text: "The Big House, built for the OGPU, the Soviet secret police. It was the city's headquarters of the NKVD in the purges of the 1930s and later of the KGB, and the FSB uses it today.", wiki: "Bolshoy_Dom"}
+- {id: kikin-hall, name: Kikin Hall, osm: w23239550, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: red, roof: iron}, phases: [[1714, now, whole]], built: "1714, for Alexander Kikin",
+   text: "One of the oldest houses of the city, built for Peter's admiral Alexander Kikin, who was executed in 1718. Peter's collection of curiosities was kept here before the Kunstkamera.", wiki: "Kikin_Hall"}
+- {id: vladimir-cathedral, name: Vladimir Cathedral, osm: w38611014, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: iron, spires: [{at: [59.92872, 30.34850], side: 11, height: 45, top: 65}],
+           domes: [{at: [59.92820, 30.34830], diameter: 10, top: 40, surface: gold}, {at: [59.92832, 30.34810], diameter: 5, top: 30, surface: gold},
+                   {at: [59.92832, 30.34850], diameter: 5, top: 30, surface: gold}, {at: [59.92808, 30.34810], diameter: 5, top: 30, surface: gold},
+                   {at: [59.92808, 30.34850], diameter: 5, top: 30, surface: gold}]},
+   phases: [[1769, now, whole]], built: "1761 to 1769, with a bell tower of 1783 by Giacomo Quarenghi",
+   text: "A church of five domes where Dostoevsky prayed in his last years. Its bell tower of four storeys stands apart from it.", wiki: "Cathedral_of_the_Vladimir_Icon_of_the_Mother_of_God"}
+
+# Kolomna and the south
+- {id: mariinsky-theatre, name: Mariinsky Theatre, osm: r1690283, turn: 337, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 24, colour: green, roof: iron}, phases: [[1860, now, whole]], built: "1859 and 1860, by Albert Cavos",
+   text: "The opera and ballet theatre named after Empress Maria Alexandrovna. Many operas and ballets by Tchaikovsky, Mussorgsky and Rimsky-Korsakov were first performed here.", wiki: "Mariinsky_Theatre"}
+- {id: mariinsky-second-stage, name: Mariinsky II, osm: w182876241, turn: 157, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[2013, now, whole]], built: "2007 to 2013, by Diamond Schmitt Architects",
+   text: "The second stage of the Mariinsky, across the Kryukov Canal from the old theatre.", wiki: "Mariinsky_Theatre_Second_Stage"}
+- {id: st-nicholas, name: Saint Nicholas Naval Cathedral, osm: r3290873, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 46, depth: 46, height: 22, top: 46.5, domes: 5, dome: 9, gilt: gold, wall: blue, apses: 1},
+   phases: [[1762, now, whole]], built: "1753 to 1762, by Savva Chevakinsky",
+   text: "The church of the navy, in blue and white with golden domes. Plaques inside remember the crews of lost ships and submarines, among them the Kursk.", wiki: "St._Nicholas_Naval_Cathedral"}
+- {id: st-nicholas-belfry, name: Bell Tower of Saint Nicholas, osm: r3290835, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: belfry, side: 11, height: 60, tiers: 4, gilt: gold}, phases: [[1758, now, whole]], built: "1755 to 1758, by Savva Chevakinsky",
+   text: "A bell tower of four tiers by the canal, apart from the cathedral.", wiki: "St._Nicholas_Naval_Cathedral"}
+- {id: new-holland-arch, name: New Holland Arch, osm: w128981839, turn: 198, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 13, depth: 7, height: 23, openings: 1}, phases: [[1780, now, whole]], built: "1765 to 1780, by Jean-Baptiste Vallin de la Mothe",
+   text: "A tall arch of red brick and granite columns over the canal into the basin of New Holland, where the navy kept its timber.", wiki: "New_Holland_Island"}
+- {id: new-holland-stores, name: New Holland Warehouses, osm: w97821643, turn: 198, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 20, colour: brick, roof: iron}, phases: [[1780, now, whole]], built: "1765 to 1780, by Savva Chevakinsky and Jean-Baptiste Vallin de la Mothe",
+   text: "Stores of red brick for ship timber on a man-made island. It was a closed naval site for most of its history, and is now a park.", wiki: "New_Holland_Island"}
+- {id: yusupov-palace, name: Yusupov Palace, osm: w123243367, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: iron}, phases: [[1776, now, whole]], built: "about 1770 by Jean-Baptiste Vallin de la Mothe, rebuilt for the Yusupovs from 1830",
+   text: "The palace of the rich Yusupov princes on the Moika. Grigori Rasputin was murdered here in December 1916.", wiki: "Moika_Palace"}
+- {id: nikolaevsky-palace, name: Nikolaevsky Palace, osm: r1404109, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron}, phases: [[1861, now, whole]], built: "1853 to 1861, by Andrei Stackenschneider",
+   text: "Built for Grand Duke Nicholas, a son of Nicholas I. After 1917 it was the Palace of Labour of the trade unions.", wiki: "Nicholas_Palace"}
+- {id: choral-synagogue, name: Grand Choral Synagogue, osm: w80424628, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 25, colour: sand, roof: iron, domes: [{at: [59.92473, 30.29170], diameter: 12, top: 47, surface: green}]},
+   phases: [[1893, now, whole]], built: "1880 to 1893, by Ivan Shaposhnikov and Viktor Schröter",
+   text: "The main synagogue of the city, in Moorish style, and one of the largest in Europe.", wiki: "Grand_Choral_Synagogue_(Saint_Petersburg)"}
+- {id: trinity-izmailovsky, name: Trinity-Izmailovsky Cathedral, osm: r16834195, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 50, depth: 50, height: 22, cross: true, porticos: 4, dome: {diameter: 25, top: 80, surface: blue}, corners: {diameter: 10, top: 50, surface: blue}, colour: white},
+   phases: [[1835, now, whole]], built: "1828 to 1835, by Vasily Stasov",
+   text: "The church of the Izmailovsky Guards, whose blue domes are covered with golden stars. Its main dome burned and fell in 2006 and was built again.", wiki: "Trinity_Cathedral,_Saint_Petersburg"}
+- {id: sennaya-church, name: Church of the Saviour on Sennaya, at: [59.92680, 30.31980], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: onion, width: 24, depth: 48, height: 16, top: 42, domes: 5, dome: 8, gilt: gold, wall: plaster, apses: 1},
+   phases: [[1765, 1961, whole]], built: "1753 to 1765",
+   text: "The Church of the Assumption on the hay market of Sennaya Square. It was blown up in 1961, in Khrushchev's campaign against religion. A small chapel marks its place, just south of the metro station's entrance.", wiki: "Saviour_Church_on_Sennaya_Square"}
+- {id: vitebsk-station, name: Vitebsk Station, osm: r13933407, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, roof: iron}, phases: [[1904, now, whole]], built: "1902 to 1904, by Stanislav Brzhozovsky and Sergei Minash",
+   text: "Russia's first railway, to Tsarskoye Selo, left from a station of wood on this place in 1837. The station of 1904 is in Art Nouveau.", wiki: "Vitebsky_railway_station"}
+- {id: baltic-station, name: Baltic Station, osm: r2210356, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: sand, roof: iron}, phases: [[1857, now, whole]], built: "1854 to 1857, by Alexander Krakau",
+   text: "The station of the railway to Peterhof and the Baltic coast, modelled on the Gare de l'Est in Paris.", wiki: "Baltiysky_railway_station"}
+- {id: warsaw-station, name: Warsaw Station, osm: w31018309, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 18, colour: sand, roof: iron}, phases: [[1860, now, whole]], built: "1857 to 1860",
+   text: "The terminus of the railway to Warsaw. Trains stopped here in 2001, and the building is now a shopping centre.", wiki: "Varshavsky_railway_station"}
+- {id: resurrection-obvodny, name: Church of the Resurrection, osm: w28893613, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 24, depth: 40, height: 16, top: 50, domes: 5, dome: 7, gilt: gold, wall: red, apses: 1},
+   phases: [[1908, now, whole]], built: "1904 to 1908",
+   text: "A church of red brick by the Obvodny Canal and the Warsaw Station, built for a temperance society of workers.", wiki: "Obvodny_Canal"}
+
+# The outskirts
+- {id: narva-gate, name: Narva Triumphal Gate, osm: w73174258, turn: 155, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 22, depth: 10, height: 30, openings: 1}, phases: [[1834, now, whole]], built: "1827 to 1834, by Vasily Stasov, in place of a wooden arch of 1814 by Giacomo Quarenghi",
+   text: "A triumphal arch for the Guards coming home from the war against Napoleon, built in stone in place of Quarenghi's arch of 1814. The chariot of Glory stands on top.", wiki: "Narva_Triumphal_Arch"}
+- {id: moscow-gate, name: Moscow Triumphal Gate, osm: w50224296, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 36, depth: 10, height: 24, openings: 3}, phases: [[1838, 1936, whole], [1961, now, whole]], built: "1834 to 1838, by Vasily Stasov, of cast iron",
+   text: "A gate of cast iron columns on the road to Moscow, for the victory over Turkey in 1829. It was the largest work of cast iron in the world when it opened, was taken down in 1936 and put up again in 1961.", wiki: "Moscow_Triumphal_Gate"}
+- {id: chesme-church, name: Chesme Church, osm: w870663628, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 12, colour: pink, roof: flat, spires: [{at: [59.85695, 30.33090], side: 5, height: 18, top: 26},
+           {at: [59.85702, 30.33076], side: 3, height: 13, top: 20}, {at: [59.85702, 30.33104], side: 3, height: 13, top: 20},
+           {at: [59.85688, 30.33076], side: 3, height: 13, top: 20}, {at: [59.85688, 30.33104], side: 3, height: 13, top: 20}]},
+   phases: [[1780, now, whole]], built: "1777 to 1780, by Yury Felten",
+   text: "A small Gothic church in red and white, built for the naval victory over the Turks at Chesma in 1770.", wiki: "Chesme_Church"}
+- {id: chesme-palace, name: Chesme Palace, osm: r3100461, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: red, roof: flat}, phases: [[1777, now, whole]], built: "1774 to 1777, by Yury Felten",
+   text: "A Gothic palace shaped like a triangle, where Catherine the Great stopped on the road to Tsarskoye Selo.", wiki: "Chesme_Church"}
+- {id: house-of-soviets, name: House of Soviets, osm: r5933725, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 34, colour: grey, roof: flat}, phases: [[1941, now, whole]], built: "1936 to 1941, by Noi Trotsky",
+   text: "Built to be the new seat of the city's government on Moskovsky Prospekt, far south of the old centre. The war stopped that plan, and offices took it.", wiki: "House_of_Soviets_(Saint_Petersburg)"}
+- {id: defenders-monument, name: Monument to the Heroic Defenders of Leningrad, at: [59.84306, 30.32192], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 48}, phases: [[1975, now, whole]], built: "1974 and 1975, by Mikhail Anikushin and others",
+   text: "The memorial to the defenders of the city in the siege of 1941 to 1944, near the line of the front. An obelisk of 48 metres stands above a large ring.", wiki: "Victory_Square,_Saint_Petersburg"}
+- {id: kirov-works, name: Kirov Works, at: [59.87800, 30.25600], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: power, width: 90, depth: 160, height: 20, top: 55, chimneys: [[-30, 60], [30, 60]]}, phases: [[1868, now, whole]],
+   built: "a foundry for cannonballs on this site from 1801, the Putilov works from 1868",
+   text: "The Putilov works made rails, guns and locomotives, and were by far the largest factory of the city. The firing of four of its workers in December 1904 began the strikes that led to Bloody Sunday. The halls here stand for the whole works.", wiki: "Kirov_Plant"}
+- {id: kirov-stadium, name: Kirov Stadium, at: [59.97273, 30.22073], turn: 6, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 260, height: 20, field: [105, 68]}, phases: [[1950, 2006, whole]], built: "1932 to 1950, by Alexander Nikolsky",
+   text: "A stadium for 100,000 people on a ring of earth heaped up at the end of Krestovsky Island. It was pulled down in 2006 for the new stadium.", wiki: "Kirov_Stadium"}
+- {id: krestovsky-stadium, name: Krestovsky Stadium, osm: r8841754, turn: 6, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 290, width: 250, height: 75, field: [105, 68], roof: true}, phases: [[2017, now, whole]], built: "2007 to 2017, by Kisho Kurokawa",
+   text: "A stadium with a roof that closes and a field that rolls out. It cost far more and took far longer than planned, and games of the World Cup of 2018 were played here.", wiki: "Krestovsky_Stadium"}
+- {id: lakhta-center, name: Lakhta Center, osm: r18102137, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 60, depth: 60, height: 462, form: spike}, phases: [[2019, now, whole]], built: "2012 to 2019",
+   text: "The headquarters of Gazprom, a tower of glass that twists as it rises. At 462 metres it is the tallest building in Europe.", wiki: "Lakhta_Center"}
+- {id: datsan, name: Datsan Gunzechoinei, osm: w23688060, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 22, colour: granite, roof: flat, domes: [{at: [59.98351, 30.25597], diameter: 4, top: 26, surface: gold}]},
+   phases: [[1915, now, whole]], built: "1909 to 1915",
+   text: "A Buddhist temple built by the Buryat lama Agvan Dorzhiev, the northernmost in Europe. Its lamas were arrested in the 1930s, and it is a temple again since the end of the Soviet years.", wiki: "Datsan_Gunzechoinei"}
+- {id: piskaryovskoye, name: Piskaryovskoye Memorial Cemetery, at: [59.99450, 30.42140], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 10}, phases: [[1960, now, whole]], built: "opened in 1960",
+   text: "About 420,000 people of the city and 50,000 soldiers who died in the siege lie here in 186 mass graves. A statue of the Motherland stands at the end of its path of 480 metres.", wiki: "Piskaryovskoye_Memorial_Cemetery"}
+- {id: yelagin-palace, name: Yelagin Palace, osm: w717881701, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: yellow, roof: iron}, phases: [[1822, now, whole]], built: "1818 to 1822, by Carlo Rossi",
+   text: "A summer palace on Yelagin Island that Alexander I had built for his mother. The island is a park.", wiki: "Yelagin_Palace"}
