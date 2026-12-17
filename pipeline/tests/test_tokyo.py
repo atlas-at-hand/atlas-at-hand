@@ -6,7 +6,7 @@ import pyarrow.parquet as pq
 import pytest
 import shapely
 
-from atlas.derivations.city import built, place
+from atlas.derivations.city import built, place, shores
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.lots import Growth
 from atlas.derivations.tokyo import fabric, modern, waters
@@ -51,6 +51,16 @@ def test_the_water_of_each_age_holds_the_land_not_yet_won(geography):
     assert found.before(made - 5).contains(middle)
     assert not found.before(waters.AGES[-1]).contains(middle) and not found.today.contains(middle)
     assert waters.dry_since(found, np.array([middle.coords[0]]))[0] == max(a for a in waters.AGES if a <= made)
+
+
+def test_nothing_stands_in_the_water_of_its_time():
+    water = shores.Waters(shapely.Polygon(), [(1600, shapely.box(0, 0, 100, 100)), (1700, shapely.Polygon())])
+    later = Building(shapely.box(10, 10, 20, 20), "machiya", 6, 1500, 1800, seed=1)
+    drowned = Building(shapely.box(30, 30, 40, 40), "machiya", 6, 1500, 1590, seed=2)
+    dry = Building(shapely.box(200, 200, 210, 210), "machiya", 6, 1500, 1800, seed=3)
+    assert [(b.seed, b.start) for b in waters.on_land(water, [later, drowned, dry])] == [(1, 1601), (3, 1500)]
+    trees = np.array([[15, 15, 8, 0, 1500, 1800], [35, 35, 8, 0, 1500, 1590], [205, 205, 8, 0, 1500, 1800]], float)
+    assert waters.trees_on_land(water, trees)[:, [0, 4]].tolist() == [[15, 1601], [205, 1500]]
 
 
 def test_a_great_fire_ends_the_houses_in_its_area_and_others_follow():

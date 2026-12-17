@@ -128,7 +128,8 @@ def _tokyo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old = until(old, [b for b in standing if shapely.intersects(middle, b.shape)], [])
     farms = fabric.villages([*geography["villages"], *geography["early"]], water_ages.before(1600).buffer(5))
     farms = landmarks.replaced(landmarks.cleared(farms, [*taken, *strips]), [*old, *outer, *standing])
-    houses = [*standing, *old, *outer, *farms]
+    # Nothing stands in the water of its time.
+    houses = waters.on_land(water_ages, [*standing, *old, *outer, *farms])
     ground.write_cover(folder / "cover.webp", _spread_out(houses), squares, later=LATER)
     ground.write_land(folder / "land.webp", inland, [s for s, _ in green], fields)
 
@@ -142,7 +143,7 @@ def _tokyo(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
         if np.hypot(*r["points"][0]) > modern.FAR and len(r["points"]) > 2:
             r["points"] = [[round(x, 1), round(y, 1)] for x, y in shapely.LineString(r["points"]).simplify(5.0).coords]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1925) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 7000]
-    planted = trees.plant(green, avenues, lords, water.simplify(1.0), houses + city.taken_land(taken))
+    planted = waters.trees_on_land(water_ages, trees.plant(green, avenues, lords, water.simplify(1.0), houses + city.taken_land(taken)))
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {

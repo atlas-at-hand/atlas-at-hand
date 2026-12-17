@@ -19,6 +19,7 @@ from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations import common
 from atlas.derivations.city import ground, place, shores
+from atlas.derivations.city.buildings import Building
 from atlas.importers.osm import Feature
 
 # The pictures of the water until each of these years. After the last one the map draws today's.
@@ -123,6 +124,53 @@ def _winding(shape: BaseGeometry) -> BaseGeometry:
 
 def _round(shape: BaseGeometry) -> BaseGeometry:
     return shape.buffer(4).buffer(-8).buffer(4)
+
+
+def on_land(water: shores.Waters, buildings: list[Building]) -> list[Building]:
+    """The buildings, each from the first year after the last age in which its middle lay in the water. Those left with
+    no years are left out: a house laid out where a canal ran later, or today's on land won after it was built."""
+    if not buildings:
+        return buildings
+    middles = shapely.get_coordinates(shapely.centroid(np.array([b.shape for b in buildings])))
+    wet = _last_wet(water, middles, np.array([b.start for b in buildings]), np.array([b.end for b in buildings]))
+    out = []
+    for b, last in zip(buildings, wet.tolist(), strict=True):
+        if last < b.start:
+            out.append(b)
+        elif last + 1 < b.end:
+            b.start = last + 1
+            out.append(b)
+    return out
+
+
+def trees_on_land(water: shores.Waters, trees: np.ndarray) -> np.ndarray:
+    """As on_land, for the rows of city.trees.Planting: x, y, height, kind, start, end."""
+    if not len(trees):
+        return trees
+    trees = trees.copy()
+    trees[:, 4] = np.maximum(trees[:, 4], _last_wet(water, trees[:, :2], trees[:, 4], trees[:, 5]) + 1)
+    return trees[trees[:, 4] < trees[:, 5]]
+
+
+def _last_wet(water: shores.Waters, spots: np.ndarray, starts: np.ndarray, ends: np.ndarray) -> np.ndarray:
+    """For each place that stands from `starts` until `ends`, the last of the ages in which it lay in the water."""
+    x, y = spots[:, 0], spots[:, 1]
+    wet = np.full(len(spots), -99_999)
+    low = -99_999
+    for until, shape in water.ages:
+        # The years of this age are those after the last age's until and up to its own.
+        alive = np.flatnonzero((starts <= until) & (ends > low + 1))
+        wet[alive[_within(shape, x[alive], y[alive])]] = until
+        low = until
+    return wet
+
+
+def _within(shape: BaseGeometry, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    x0, y0, x1, y1 = shape.bounds
+    near = np.flatnonzero((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1))
+    out = np.zeros(len(x), bool)
+    out[near] = shapely.contains_xy(shape, x[near], y[near])
+    return out
 
 
 def dry_since(water: shores.Waters, spots: np.ndarray) -> np.ndarray:
