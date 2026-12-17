@@ -43,7 +43,9 @@ METHOD = (
     "more common away from the bazaars. Afrasiab is OpenStreetMap's outline of the site, and its ramparts follow the plateau's edge. The walls "
     "of Timur's city, the citadel, the Russian town, Timur's gardens and the villages are drawn by hand. The Zarafshan, the Siab, the Dargom and "
     "the canals are today's, at all dates. The orchards of the oasis are laid out by chance over the watered land, with the trees further apart "
-    "and larger than in a real orchard, so that there are fewer to draw."
+    "and larger than in a real orchard, so that there are fewer to draw. Villages are houses along a few winding lanes, each with a walled garden "
+    "behind it, filling from the middle as the village grows. Each quarter of the old city has a pool with trees around it, placed by rule. "
+    "Afrasiab after 1220 and the hills of Chupan-ata are bare loess with patches of grass and scrub laid out by chance."
 )
 UNCERTAINTY = (
     "Afrasiab's outline is known, but how much of it was built on in each century, where its quarters and gardens lay, and how high its walls "
@@ -54,7 +56,8 @@ UNCERTAINTY = (
     "than two thousand years, but not each of today's canals is old, and the courses of the old ones moved. The Zarafshan's bed of gravel "
     "shifted from flood to flood. No single orchard or ordinary house before 1950 is evidence of one in that place, and the years and heights of "
     "most houses since then are estimates. The ground is today's, estimated from a model of roofs, and can be wrong by several metres. Lesser "
-    "mosques have their true place and size but an estimated year and look."
+    "mosques have their true place and size but an estimated year and look. The pools of the quarters stand where a rule puts them, and when "
+    "each was dug and filled is a guess; here they are filled in the 1920s and 1930s. The ruins of Kok Saray in the 18th century are drawn by rule."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); buildings Overture Maps Foundation (ODbL), with data from OpenStreetMap and Microsoft; heights produced using "
@@ -91,6 +94,30 @@ def _mapped(geography: dict, features: list) -> tuple[shapely.Polygon, shapely.G
             wall["lines"] = [shapely.LineString(plateau.buffer(-8).exterior.simplify(3).coords)]
     hills = shapely.union_all([_outline(features, name) for name in geography["hills"]])
     return plateau, hills
+
+
+def _scrub(area: shapely.Geometry, seed: int, share: float = 0.5, edge: float = 0.9) -> shapely.Geometry:
+    """Patches of grass and scrub on dry loess: about `share` of the ground, and `edge` of it near the edge, so that the
+    bare ground fades into the watered land around it."""
+    if area.is_empty:
+        return shapely.Polygon()
+    rng = np.random.default_rng(seed)
+    step = 13.0
+    x0, y0, x1, y1 = area.bounds
+    x, y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))
+    x, y = x.ravel() + rng.normal(0, 3, x.size), y.ravel() + rng.normal(0, 3, y.size)
+    inside = shapely.contains_xy(area, x, y)
+    x, y = x[inside], y[inside]
+    # A smooth field of chance on a grid of 45 metres, so that the patches come in clumps.
+    grid = rng.random((int((y1 - y0) / 45) + 2, int((x1 - x0) / 45) + 2))
+    fx, fy = (x - x0) / 45, (y - y0) / 45
+    i, j = fx.astype(int), fy.astype(int)
+    u, v = fx - i, fy - j
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+    field = (grid[j, i] * (1 - u) + grid[j, i + 1] * u) * (1 - v) + (grid[j + 1, i] * (1 - u) + grid[j + 1, i + 1] * u) * v
+    near = np.clip(1 - shapely.distance(area.boundary, shapely.points(x, y)) / 250, 0, 1) ** 1.5
+    keep = field + 0.15 * rng.random(x.size) < share + (edge - share) * near
+    return shapely.union_all(shapely.box(x[keep] - step * 0.6, y[keep] - step * 0.6, x[keep] + step * 0.6, y[keep] + step * 0.6))
 
 
 def _heights(data_dir: Path, water: shapely.Geometry) -> ground.Ground:
@@ -157,20 +184,35 @@ def _samarkand(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     towns, lost = fabric.towns(geography, features, dry, closed)
-    villages = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
+    village = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     near = shapely.union_all([*(place.area(t["area"]).buffer(250) for t in geography["towns"]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 250) for v in geography["villages"])])
-    before = landmarks.cleared([*towns, *villages, *fabric.farms(valley, near, dry)], [*taken, *squares, *strips])
+    # The pools of the quarters, each with the ground around it kept open while it was there.
+    free = shapely.union_all([closed, *(shape for shape, _, _ in [*taken, *squares, *strips])])
+    found, beside = fabric.pools(geography, place.area(next(t["area"] for t in geography["towns"] if t["name"] == "Old city")).difference(free))
+    small += [{"at": [round(x, 1), round(y, 1), round(float(heights.at(x, y)[0]), 1)], "turn": 0, "shape": {"kind": "basin", "width": round(side, 1), "depth": round(side, 1), "height": 0.5},
+               "phases": [{"from": first, "to": last, "look": "whole"}]} for x, y, side, first, last in found]
+    open_ = [(place.rectangle(x, y, side + 14, side + 14, 0), first, last) for x, y, side, first, last in found]
+    before = landmarks.cleared([*towns, *village.houses, *village.walls, *fabric.farms(valley, near, dry)], [*taken, *squares, *strips, *open_])
+    before += fabric.ruins(geography, before, dry)
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(valley, water, standing), valley=[valley])
+    # Afrasiab after its houses and the hills of Chupan-ata are bare loess with patches of grass and scrub.
+    first = place.area(next(t["area"] for t in geography["towns"] if t["name"] == "First town"))
+    bare_plateau, bare_hills = _scrub(plateau.buffer(-15), 1220), _scrub(hills.difference(plateau.buffer(-15)), 1405, share=0.4)
+    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(valley, water, standing), valley=[valley, bare_plateau, bare_hills])
+    wild = [(bare_plateau.difference(first), -699, -545), (bare_plateau, 1230, place.NOW), (bare_hills, -699, place.NOW),
+            *((place.area(t["area"]), *t["ruins"]) for t in geography["towns"] if "ruins" in t)]
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1888, old_from=1871, motorways_from=1975,
                        water=running.buffer(-3), tolerance=1.5)
     # Trees line the wide streets of the Russian town and of the Soviet city.
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1875) + 10) for r in roads if r["width"] >= 11 and r["from"] < 1970 and np.hypot(*r["points"][0][:2]) < 6000]
-    planted = trees.plant(green, geography, valley, waters, houses + city.taken_land(taken), _canals(features, valley), avenues, lost, plateau)
+    # The low walls around the village gardens hold trees, so they do not keep the trees out.
+    walls = {id(h) for h in houses if h.kind == "mudbrick" and h.height < fabric.GARDEN_WALL and h.shape.interiors}
+    planted = trees.plant(green, geography, valley, waters, [h for h in houses if id(h) not in walls] + city.taken_land(taken), _canals(features, valley), avenues, lost, plateau, wild,
+                          village.gardens, beside)
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
@@ -180,7 +222,7 @@ def _samarkand(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     }
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Samarkand", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
-    print(f"{len(houses):,} houses ({len(standing):,} of today), {len(planted):,} trees, {len(marks)} landmarks, {len(small)} lesser mosques, {len(tiles)} tiles")
+    print(f"{len(houses):,} houses ({len(standing):,} of today), {len(planted):,} trees, {len(marks)} landmarks, {len(small) - len(found)} lesser mosques, {len(found)} pools, {len(tiles)} tiles")
     return product
 
 

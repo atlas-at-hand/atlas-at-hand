@@ -3,14 +3,16 @@
 Houses of rammed earth and mud brick with flat roofs of earth, around a yard, stand on Afrasiab until 1220, in the
 suburbs below it, and in the city inside Timur's wall, between today's lanes where the city has them. Gardens and
 orchards take more and more of the lots away from the bazaars, so that the town thins out towards its walls. The
-Russian town has houses of brick under iron roofs in gardens along its avenues. Villages and farms lie among the
-orchards of the oasis.
+Russian town has houses of brick under iron roofs in gardens along its avenues. Villages of houses along lanes, each
+with a walled garden, and farms lie among the orchards of the oasis. Each quarter of the old city has its pool, and
+Kok Saray lies half in ruins in the 18th century.
 """
 
 from __future__ import annotations
 
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 
 import numpy as np
 import shapely
@@ -22,6 +24,7 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.city.lots import courtyard
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters
+from atlas.derivations.city.trees import scatter
 from atlas.derivations.common import SHARED, worker_count
 
 # Alexander, the Arabs, the Mongols, Timur, the Shaybanids, the empty years of the 18th century and the Russians:
@@ -34,7 +37,12 @@ WALLED = {"Afrasiab", "Kok Saray", "Old city"}
 SPINES = (((39.6550, 66.9760), (39.6612, 66.9800)), ((39.6745, 66.9850), (39.6640, 66.9880)))
 # Metres between the points of the field that decides where gardens lie, so that they come in patches, and over how many
 # metres from the bazaar more and more lots are gardens, up to the share in the second number.
-PATCH, OPEN = 240.0, (1300.0, 0.55)
+PATCH, OPEN = 240.0, (900.0, 0.55)
+# The pools (hauz) of the quarters of the old city: metres between them, and the years in which the first were dug and
+# the last were filled. Each quarter had one, with trees around it. Their places and years are estimates.
+POOLS, DUG, FILLED = 230.0, (1380, 1600), (1925, 1940)
+# The walls around the village gardens are lower than this, in metres.
+GARDEN_WALL = 2.5
 # Groups of farm houses among the orchards: from and until when, how many groups, and how many houses in each.
 HAMLETS = (((-500, 0, 1220, 1225), 120, (2, 5)), ((700, 1100, 1220, 1260), 140, (2, 6)), ((1300, 1600, 1720, 1960), 180, (2, 7)),
            ((1760, 1880, 1950, 2000), 160, (2, 7)))
@@ -116,7 +124,7 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         return Building(courtyard(shape, 4.5) if throw < 0.45 else shape, "rammed" if rng.random() < 0.55 else "mudbrick", rng.uniform(4.5, 8.5), start, end, seed=seed)
     if style == "palace":
         # Halls and courts of the palace and the household, of fired brick, many faced with tiles.
-        return Building(courtyard(shape, 7) if throw < 0.6 else shape, "baghdadi", rng.uniform(6, 10), start, end, seed=seed, paved=False)
+        return Building(courtyard(shape, 7) if throw < 0.6 else shape, "baghdadi", rng.uniform(6, 10), start, end, seed=seed)
     if style == "russian":
         # A house of one floor, of fired brick under an iron roof, in its garden.
         small = shapely.affinity.scale(shape, 0.62, 0.62)
@@ -129,27 +137,143 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     return Building(courtyard(shape, 4.5) if throw < 0.55 else shape, kind, rng.uniform(3.8, 7), start, end, seed=seed)
 
 
-def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1300) -> list[Building]:
-    """The villages of the oasis, each longer one way than the other and with a ragged edge."""
+@dataclass
+class Village:
+    """The houses of the villages, the low walls of their gardens, and the gardens with their years, for the trees."""
+    houses: list[Building]
+    walls: list[Building]
+    gardens: list[tuple[shapely.Polygon, int, int]]
+
+
+def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1300) -> Village:
+    """The villages of the oasis: houses side by side along a few winding lanes, each with a walled garden behind it.
+
+    A village fills from its middle outwards, as the share of its lots in geography.yaml grows, and empties from its edge.
+    """
     rng = np.random.default_rng(seed)
-    entries = []
+    out = Village([], [], [])
+    shapely.prepare(closed)
     for entry in geography["villages"]:
-        x, y = place.spot(entry["at"])
-        turns = np.linspace(0, 2 * np.pi, 18, endpoint=False)
-        stretch, turn = rng.uniform(0.55, 0.95), rng.uniform(0, np.pi)
-        reach = entry["radius"] * rng.uniform(0.6, 1.15, len(turns))
-        px, py = np.cos(turns) * reach, np.sin(turns) * reach * stretch
-        ring = shapely.Polygon(np.column_stack([x + px * np.cos(turn) - py * np.sin(turn), y + px * np.sin(turn) + py * np.cos(turn)]))
-        ring = rough(ring.buffer(40).buffer(-40), 30, 110)
         years = np.array([place.year(year) for year, _ in entry["levels"]])
         # Each village a little fuller or emptier than the others.
         shares = np.array([share for _, share in entry["levels"]], float) * rng.uniform(0.8, 1.15)
-        entries.append(Quarter(entry["name"], ring, years, shares, 220))
-    build = lambda _, shape, start, end, rng: house("village", shape, start, end, rng)  # noqa: E731
-    return on_land(laid_out(entries, closed, [], build, turns=(712, 1220, 1720), rng=rng, lot=430, block=1500), dry)
+        quarter = Quarter(entry["name"], shapely.Polygon(), years, shares, 0)
+        centre, reach = np.array(place.spot(entry["at"])), entry["radius"]
+        lots = [lot for lane in _lanes(centre, reach, rng) for lot in _plots(lane, centre, reach, rng)]
+        taken: list[shapely.Polygon] = []
+        kept = []
+        for (house_shape, garden), _, _ in sorted(lots, key=lambda lot: lot[2]):
+            whole = house_shape.union(garden)
+            if closed.intersects(whole) or max(np.abs(whole.bounds)) > place.HALF * 0.97:
+                continue
+            # Where two lanes meet, the plot that fills first keeps its place.
+            if taken and shapely.intersects(np.array(taken, dtype=object), whole).any():
+                continue
+            taken.append(whole.buffer(-0.3))
+            kept.append((house_shape, garden))
+        # The plots fill in their order from the middle, so that the village is full at its largest share.
+        for i, (house_shape, garden) in enumerate(kept):
+            rank = ((i + 0.5) / len(kept)) ** 1.4 * shares.max() * 0.98
+            for first, last in quarter.spans(rank, rng):
+                built = house("village", house_shape, first, last, rng)
+                built.paved = True
+                out.houses.append(built)
+                ring = garden.difference(garden.buffer(-0.7))
+                if ring.geom_type == "Polygon":
+                    out.walls.append(Building(ring, "mudbrick", rng.uniform(1.8, GARDEN_WALL - 0.1), first + int(rng.integers(0, 10)), last, seed=int(rng.integers(1, 32000)), paved=False))
+                out.gardens.append((garden.buffer(-2), first + 5, last))
+    out.houses, out.walls = on_land(out.houses, dry), on_land(out.walls, dry)
+    return out
+
+
+def _lanes(centre: np.ndarray, reach: float, rng: np.random.Generator) -> list[shapely.LineString]:
+    """A winding main lane through the village and a few side lanes off it."""
+    turn = rng.uniform(0, np.pi)
+    along = np.array([np.cos(turn), np.sin(turn)])
+    across = np.array([-along[1], along[0]])
+    steps = np.linspace(-0.95, 0.95, 7) * reach
+    main = shapely.LineString([centre + along * t + across * rng.normal(0, 18) for t in steps])
+    lanes = [main]
+    for _ in range(int(rng.integers(3, 7))):
+        at = main.interpolate(rng.uniform(0.15, 0.85), normalized=True)
+        side = rng.choice([-1, 1])
+        bend = np.radians(rng.normal(0, 15))
+        way = across * side * np.cos(bend) + along * np.sin(bend)
+        length = reach * rng.uniform(0.4, 0.8)
+        lanes.append(shapely.LineString([np.array(at.coords[0]) + way * t + along * rng.normal(0, 8) for t in np.linspace(6, length, 4)]))
+    return lanes
+
+
+def _plots(lane: shapely.LineString, centre: np.ndarray, reach: float, rng: np.random.Generator):
+    """Plots on both sides of a lane: a house by the lane and its garden behind, and the plot's rank, lowest in the middle."""
+    at = rng.uniform(2, 10)
+    while at < lane.length - 8:
+        front = rng.uniform(15, 23)
+        p, q = lane.interpolate(at + front / 2), lane.interpolate(min(at + front / 2 + 1, lane.length))
+        d = np.array([q.x - p.x, q.y - p.y])
+        d /= max(np.hypot(*d), 1e-9)
+        facing = np.degrees(np.arctan2(d[0], d[1]))
+        for side in (-1, 1):
+            normal = np.array([d[1], -d[0]]) * side
+            deep, yard = rng.uniform(11, 16), rng.uniform(18, 40)
+            base = np.array([p.x, p.y]) + normal * 5
+            house_at = base + normal * deep / 2
+            garden_at = base + normal * (deep + 0.6 + yard / 2)
+            shape = shapely.geometry.polygon.orient(place.rectangle(*house_at, front - 1.5, deep, facing + 90 * side - 90 + rng.normal(0, 2)))
+            garden = shapely.geometry.polygon.orient(place.rectangle(*garden_at, front - 1, yard, facing + 90 * side - 90))
+            rank = 0.8 * min(1.0, np.hypot(*(house_at - centre)) / reach) + 0.2 * rng.random()
+            yield (shape, garden), front, rank
+        at += front + rng.uniform(0, 3)
 
 
 def farms(valley: BaseGeometry, near: BaseGeometry, dry: Dry, seed: int = 13) -> list[Building]:
     """Small groups of mud houses among the orchards."""
     return hamlets(valley, near, dry, seed, HAMLETS)
 
+
+
+def ruins(geography: dict, houses: list[Building], dry: Dry, seed: int = 1720) -> list[Building]:
+    """Stubs of fallen walls of rammed earth on the ground of a town in its `ruins` years, where no house stands."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for town in geography["towns"]:
+        if "ruins" not in town:
+            continue
+        first, last = town["ruins"]
+        area = place.area(town["area"]).buffer(-12)
+        standing = [h.shape for h in houses if h.start < last and h.end > first and area.intersects(h.shape)]
+        near = shapely.STRtree(standing) if standing else None
+        for x, y in scatter(area, int(area.area / 420), rng):
+            turn = 2 + 90 * int(rng.integers(0, 2)) + rng.normal(0, 4)
+            shape = place.rectangle(x, y, rng.uniform(1.2, 2.2), rng.uniform(5, 22), turn)
+            if rng.random() < 0.35:
+                arm = rng.uniform(4, 12)
+                shape = shape.union(place.rectangle(x + np.cos(np.radians(turn)) * arm / 2, y - np.sin(np.radians(turn)) * arm / 2, arm, 1.6, turn))
+            if near is not None and len(near.query(shape, predicate="intersects")):
+                continue
+            shape = shapely.geometry.polygon.orient(shape.simplify(0.1))
+            if shape.geom_type != "Polygon":
+                continue
+            out.append(Building(shape, "rammed", rng.uniform(0.8, 3.2), first + int(rng.integers(0, 30)), last - int(rng.integers(0, 15)), seed=int(rng.integers(1, 32000))))
+    return on_land(out, dry)
+
+
+def pools(geography: dict, free: BaseGeometry, seed: int = 1404) -> tuple[list[tuple], list[tuple]]:
+    """The pools of the old city's quarters, as (x, y, side, first, last), and the elms and mulberries around them, as trees."""
+    rng = np.random.default_rng(seed)
+    old = place.area(next(t["area"] for t in geography["towns"] if t["name"] == "Old city")).buffer(-40)
+    shapely.prepare(free)
+    x0, y0, x1, y1 = old.bounds
+    found, trees = [], []
+    for gx in np.arange(x0, x1, POOLS):
+        for gy in np.arange(y0, y1, POOLS):
+            x, y = gx + rng.uniform(0, POOLS), gy + rng.uniform(0, POOLS)
+            side = rng.uniform(16, 24)
+            if not old.contains(shapely.Point(x, y)) or not free.contains(shapely.Point(x, y).buffer(side / 2 + 8)):
+                continue
+            first, last = int(rng.integers(*DUG)), int(rng.integers(*FILLED))
+            found.append((x, y, side, first, last))
+            for a in np.linspace(0, 2 * np.pi, int(rng.integers(5, 10)), endpoint=False) + rng.uniform(0, 1):
+                reach = side / 2 + rng.uniform(3, 5)
+                trees.append((x + np.cos(a) * reach, y + np.sin(a) * reach, rng.uniform(11, 17), "round", first + int(rng.integers(5, 30)), last + int(rng.integers(0, 40))))
+    return found, trees

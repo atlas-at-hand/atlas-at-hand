@@ -34,10 +34,13 @@ POPLARS, CANAL = 12.0, 16.0
 REACH = 30.0
 # The year the Mongols left Afrasiab bare.
 LEFT = 1220
+# Square metres of rough ground for each bush.
+BUSH = 320.0
 
 
 def plant(green: list, geography: dict, valley: BaseGeometry, waters, buildings: list[Building],
-          canals: list[BaseGeometry], avenues: list, lost: list[Building], plateau: BaseGeometry) -> np.ndarray:
+          canals: list[BaseGeometry], avenues: list, lost: list[Building], plateau: BaseGeometry, wild: list[tuple],
+          yards: list[tuple], spots: list[tuple]) -> np.ndarray:
     trees = Planting(waters.today, buildings, seed=1404)
     rng = trees.rng
     trees.parks(green, {"round": 0.7, "pine": 0.15, "cypress": 0.15})
@@ -53,10 +56,20 @@ def plant(green: list, geography: dict, valley: BaseGeometry, waters, buildings:
     orchards(trees, valley, buildings)
     for lot in lost:
         # Fruit trees, mulberries and poplars on the lots of the town that were gardens.
-        for x, y in scatter(lot.shape.buffer(4), int(rng.integers(1, 4)), rng):
-            trees.add(x, y, rng.uniform(6, 12), "cypress" if rng.random() < 0.2 else "round", lot.start, lot.end)
+        for x, y in scatter(lot.shape.buffer(4), int(rng.integers(1, 3)), rng):
+            trees.add(x, y, rng.uniform(9, 14), "cypress" if rng.random() < 0.2 else "round", lot.start, lot.end)
+    for shape, first, last in yards:
+        # Apricots, apples, mulberries and vines in the walled gardens behind the village houses.
+        for x, y in scatter(shape, int(np.clip(shape.area / 110, 2, 6)), rng):
+            trees.add(x, y, rng.uniform(5, 9) * 1.3, "cypress" if rng.random() < 0.15 else "round", first + int(rng.integers(0, 10)), last)
+    for x, y, tall, kind, first, last in spots:
+        trees.add(x, y, tall, kind, first, last)
     rows = np.concatenate([dry(trees.all(), waters), courts(buildings, np.random.default_rng(1220))])
-    return bare(rows, plateau)
+    # Bushes on rough ground come after Afrasiab is cleared of trees, since some of them grow there after 1220.
+    trees.rows = []
+    for area, start, end in wild:
+        scrub(trees, area, start, end)
+    return np.concatenate([bare(rows, plateau), trees.all()])
 
 
 def boulevards(trees: Planting, geography: dict) -> None:
@@ -157,15 +170,23 @@ def bare(rows: np.ndarray, plateau: BaseGeometry) -> np.ndarray:
     return rows
 
 
+def scrub(trees: Planting, area: BaseGeometry, start: int, end: int) -> None:
+    """Bushes of tamarisk and wild almond, and a few low trees, on rough ground in the years given."""
+    rng = trees.rng
+    for x, y in scatter(area, int(area.area / BUSH), rng) if not area.is_empty else []:
+        tall = rng.uniform(2.2, 4.5) if rng.random() < 0.85 else rng.uniform(5, 8)
+        trees.add(x, y, tall, "round", start + int(rng.integers(0, 25)), end)
+
+
 def courts(buildings: list[Building], rng: np.random.Generator) -> np.ndarray:
     """A mulberry, an apricot or a vine on a trellis in many a yard of the old houses, while the house stands."""
     rows = []
     for b in buildings:
-        if not b.shape.interiors or b.start > 1930 or rng.random() > 0.4:
+        if not b.shape.interiors or b.start > 1930 or rng.random() > 0.3:
             continue
         court = shapely.Polygon(b.shape.interiors[0])
         if court.area < 30:
             continue
         at = court.representative_point()
-        rows.append((round(at.x, 1), round(at.y, 1), round(float(rng.uniform(4.5, 8)), 1), TREES["round"], b.start + 5, b.end))
+        rows.append((round(at.x, 1), round(at.y, 1), round(float(rng.uniform(6.5, 10)), 1), TREES["round"], b.start + 5, b.end))
     return np.array(rows, float) if rows else np.empty((0, 6))
