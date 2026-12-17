@@ -1,4 +1,4 @@
-"""Heights around Istanbul, Athens, Cairo and the six capitals still to come, every second of arc (Copernicus DEM GLO-30).
+"""Heights around Istanbul, Athens, Cairo and the capitals still to come, every second of arc (Copernicus DEM GLO-30).
 
 It is a model of the surface, with roofs and treetops. Quirks are in the source-import skill.
 """
@@ -17,7 +17,19 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N55_00_E037",  # Moscow
          "N28_00_E077",  # Delhi
          "N19_00_W100", "N19_00_W099",  # Mexico City
-         "N35_00_E139")  # Tokyo
+         "N35_00_E139",  # Tokyo
+         "N48_00_E016",  # Vienna
+         "N34_00_E135", "N35_00_E135",  # Kyoto
+         "N34_00_E108", "N34_00_E109",  # Xi'an
+         "N32_00_E051",  # Isfahan
+         "S14_00_W072", "S14_00_W073",  # Cusco
+         "N59_00_E030", "N60_00_E030",  # St Petersburg
+         "N52_00_E013",  # Berlin
+         "N52_00_E004", "N52_00_E005",  # Amsterdam
+         "N37_00_E126", "N37_00_E127",  # Seoul
+         "N33_00_E036",  # Damascus
+         "N40_00_W004",  # Madrid
+         "N38_00_W009", "N38_00_W010")  # Lisbon
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

@@ -11,12 +11,19 @@ EPOCHS = tuple(range(1975, 2021, 5))
 # Tiles of 1,000 by 1,000 km, counted from the map's north-west corner.
 TILES = ("R5_C21",  # Istanbul
          "R6_C21",  # Cairo
-         "R5_C28",  # Beijing
-         "R5_C22", "R5_C23",  # Baghdad
-         "R3_C21",  # Moscow
+         "R5_C28",  # Beijing and Xi'an
+         "R5_C22", "R5_C23",  # Baghdad and Damascus
+         "R3_C21",  # Moscow and St Petersburg
          "R6_C26",  # Delhi
          "R7_C9",  # Mexico City
-         "R5_C31")  # Tokyo
+         "R5_C31",  # Tokyo and Kyoto
+         "R4_C20",  # Vienna
+         "R6_C23",  # Isfahan
+         "R11_C11",  # Cusco
+         "R3_C20",  # St Petersburg and Berlin
+         "R3_C19",  # Amsterdam
+         "R5_C30",  # Seoul
+         "R5_C18")  # Madrid and Lisbon
 SIDE, WEST, NORTH = 1_000_000, -18_041_000, 9_000_000
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A"
 
