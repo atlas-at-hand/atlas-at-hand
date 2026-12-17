@@ -1,0 +1,295 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# Everything is drawn by hand from general knowledge of published maps and from today's streets and moats, and is
+# approximate. The walls of the Ming and the Qing are known well. Those of the Yuan are known from their ruins and from
+# digs, those of the Jin and the Liao from a few pieces of wall, and those of Ji are a guess. Houses inside the outlines
+# are estimates: the pipeline lays out lots and gives each house its years (pipeline/src/atlas/derivations/beijing/).
+
+# Water of today that came or went, and water that is gone. OpenStreetMap's lakes and moats are named by their ids.
+# `reach` widens them by so many metres, `within` keeps only the part inside an area, and a line with a `width` is a
+# moat that is covered today. Water of today that is not named here shows from `others` on, as most of it is the ponds
+# of parks laid out after 1949.
+waters:
+  others: 1950
+  entries:
+    - {name: Beihai and Zhonghai, osm: [r5451458, r68127], from: 1045 BCE}
+    - {name: Shichahai, osm: [r409777, r11518929, r12746173], from: 1045 BCE}
+    # The lake that the Yuan called Jishuitan was wider, and boats from the Grand Canal moored in it from 1293.
+    - {name: Jishuitan, osm: [r409777, r11518929, r12746173], reach: 70, from: 1045 BCE, to: 1420}
+    - {name: Nanhai, osm: [r3531212], from: 1420}
+    - {name: Moat of the Forbidden City, osm: [w4845030], from: 1420}
+    - {name: Lotus Pond, osm: [r11365098], reach: 60, from: 1045 BCE, to: 1400}
+    - {name: Lotus Pond, osm: [r11365098], from: 1400}
+    - {name: Wengshan Lake, osm: [r2308772], within: [[40.0000, 116.2560], [40.0000, 116.2700], [39.9885, 116.2700], [39.9885, 116.2560]], from: 1045 BCE, to: 1750}
+    - {name: Kunming Lake, osm: [r2308772, r19351549, r68324], from: 1750}
+    - {name: Lakes of the Old Summer Palace, osm: [r18108375, w40724042], from: 1709}
+    - {name: North moat, osm: [w328506002], from: 1372}
+    - {name: Moat of Dadu, osm: [w989032283], from: 1267}
+    - {name: Moats of the outer city, osm: [w205894622, w30888447, w30887681], from: 1553}
+    - {name: Tonghui River, osm: [r14973564], from: 1293}
+    - {name: Yuyuantan, osm: [w29222837], from: 1960}
+    - {name: Olympic lakes, osm: [r1659652, w161301584], from: 2008}
+    - {name: Tuancheng Lake, osm: [r7301343], from: 2014}
+    # Covered from 1965 on, for the first subway and the second ring road.
+    - {name: Moat of the inner city, osm: [w597880426, w597880433], width: 32, from: 1419, to: 1970}
+
+# The towns before the Yuan, with the share of their lots that were built on in each year. Between two years the
+# share runs straight, and a place belongs to the first town that holds it. Their houses end where a later one needs
+# the ground.
+ancient:
+  # The halls of the Jin emperors, on larger lots. Their plan is known only roughly.
+  - name: Palace of the Jin
+    style: palace
+    lot: 1300
+    levels: [[1150, 0], [1153, 0.5], [1214, 0.6], [1216, 0]]
+    area: [[39.8730, 116.3385], [39.8730, 116.3480], [39.8880, 116.3480], [39.8880, 116.3385]]
+  - name: Ji
+    lot: 500
+    levels: [[1045 BCE, 0.08], [1000 BCE, 0.12], [500 BCE, 0.3], [226 BCE, 0.4], [220 BCE, 0.2], [100 BCE, 0.4], [300, 0.35], [600, 0.45], [1150, 0.55], [1215, 0.3], [1300, 0.25], [1450, 0]]
+    area: [[39.8820, 116.3370], [39.8820, 116.3620], [39.8970, 116.3620], [39.8970, 116.3370]]
+  - name: Youzhou
+    lot: 500
+    levels: [[400 BCE, 0], [300, 0.1], [600, 0.3], [700, 0.5], [755, 0.55], [800, 0.4], [938, 0.55], [1100, 0.7], [1153, 0.8], [1215, 0.35], [1300, 0.25], [1450, 0]]
+    area: [[39.8770, 116.3300], [39.8770, 116.3680], [39.8995, 116.3680], [39.8995, 116.3300]]
+  - name: Zhongdu
+    lot: 520
+    levels: [[1150, 0], [1160, 0.35], [1190, 0.65], [1214, 0.7], [1216, 0.25], [1270, 0.2], [1350, 0.12], [1450, 0]]
+    area: [[39.8610, 116.3160], [39.8610, 116.3740], [39.9005, 116.3740], [39.9005, 116.3160]]
+
+# The quarters since the Yuan, in the same way. `style` is how their houses looked (fabric.py).
+towns:
+  - name: Imperial City
+    style: palace
+    lot: 1300
+    levels: [[1179, 0], [1190, 0.08], [1265, 0.1], [1280, 0.4], [1368, 0.4], [1372, 0.1], [1420, 0.55], [1900, 0.6], [1950, 0.55], [2000, 0.45]]
+    area: [[39.9073, 116.3790], [39.9073, 116.4040], [39.9322, 116.4040], [39.9322, 116.3745], [39.9120, 116.3745], [39.9120, 116.3790]]
+  - name: Legation Quarter
+    style: legation
+    levels: [[1270, 0], [1300, 0.2], [1420, 0.7], [1860, 0.75], [1861, 0.75], [1900, 0.7], [1901, 0.3], [1910, 0.6], [1950, 0.6], [2000, 0.5]]
+    area: [[39.8998, 116.3965], [39.8998, 116.4075], [39.9062, 116.4075], [39.9062, 116.3965]]
+  - name: South of the Yuan wall
+    style: hutong
+    levels: [[1267, 0], [1300, 0.25], [1368, 0.2], [1420, 0.7], [1700, 0.85], [1900, 0.88], [2000, 0.8]]
+    area: [[39.8995, 116.3508], [39.8995, 116.4290], [39.9075, 116.4288], [39.9075, 116.3506]]
+  - name: Inner city
+    style: hutong
+    levels: [[1267, 0.08], [1285, 0.4], [1320, 0.65], [1368, 0.6], [1372, 0.4], [1420, 0.7], [1644, 0.72], [1700, 0.85], [1900, 0.9], [2000, 0.85]]
+    area: [[39.9075, 116.3506], [39.9075, 116.4288], [39.9476, 116.4268], [39.9470, 116.3670], [39.9420, 116.3504]]
+  - name: North of the Ming wall
+    style: hutong
+    levels: [[1267, 0], [1285, 0.3], [1320, 0.45], [1368, 0.35], [1372, 0.05], [1420, 0.02], [1900, 0.05], [1950, 0.15], [1975, 0]]
+    area: [[39.9420, 116.3504], [39.9748, 116.3500], [39.9748, 116.4283], [39.9476, 116.4268], [39.9470, 116.3670]]
+  - name: Qianmen
+    style: hutong
+    levels: [[1267, 0], [1300, 0.15], [1420, 0.4], [1553, 0.75], [1700, 0.9], [1900, 0.92], [1990, 0.85], [2005, 0.6]]
+    area: [[39.8995, 116.3800], [39.8995, 116.4150], [39.8930, 116.4150], [39.8880, 116.4142], [39.8868, 116.3945], [39.8860, 116.3800]]
+  - name: Xuannan
+    style: hutong
+    levels: [[1267, 0], [1420, 0.25], [1553, 0.6], [1700, 0.8], [1900, 0.88], [1990, 0.82], [2005, 0.55]]
+    area: [[39.8995, 116.3448], [39.8995, 116.3800], [39.8860, 116.3800], [39.8740, 116.3800], [39.8700, 116.3460], [39.8935, 116.3448]]
+  - name: Chongwen
+    style: hutong
+    levels: [[1420, 0], [1553, 0.4], [1700, 0.65], [1900, 0.8], [1990, 0.75], [2005, 0.5]]
+    area: [[39.8995, 116.4150], [39.9001, 116.4305], [39.8975, 116.4358], [39.8930, 116.4361], [39.8800, 116.4361], [39.8800, 116.4142], [39.8930, 116.4150]]
+  - name: South of the outer city
+    style: hutong
+    levels: [[1553, 0], [1700, 0.15], [1900, 0.25], [1950, 0.3], [1990, 0.2]]
+    area: [[39.8800, 116.4142], [39.8800, 116.4361], [39.8718, 116.4362], [39.8720, 116.4142]]
+  - name: Haidian
+    style: hutong
+    levels: [[1300, 0], [1500, 0.2], [1750, 0.55], [1860, 0.4], [1900, 0.5], [1950, 0.55], [1990, 0.3]]
+    area: [[39.9800, 116.3000], [39.9800, 116.3120], [39.9880, 116.3120], [39.9880, 116.3000]]
+
+villages:
+  - {name: Weigongcun, at: [39.9560, 116.3240], radius: 200, levels: &old [[1300, 0], [1420, 0.3], [1650, 0.5], [1900, 0.7], [1950, 0.75], [1990, 0.5]]}
+  - {name: Baishiqiao, at: [39.9470, 116.3290], radius: 160, levels: *old}
+  - {name: Zizhuyuan, at: [39.9460, 116.3110], radius: 150, levels: *old}
+  - {name: Balizhuang, at: [39.9220, 116.2920], radius: 220, levels: *old}
+  - {name: Gongzhufen, at: [39.9070, 116.3110], radius: 160, levels: *old}
+  - {name: Wanshousi, at: [39.9510, 116.3030], radius: 160, levels: *old}
+  - {name: Zhongguancun, at: [39.9830, 116.3170], radius: 170, levels: *old}
+  - {name: Wudaokou, at: [39.9930, 116.3380], radius: 150, levels: *old}
+  - {name: Chengfu, at: [39.9990, 116.3420], radius: 170, levels: *old}
+  - {name: Madian, at: [39.9690, 116.3740], radius: 170, levels: *old}
+  - {name: Beitaipingzhuang, at: [39.9620, 116.3650], radius: 180, levels: *old}
+  - {name: Xiaoguan, at: [39.9810, 116.4170], radius: 180, levels: *old}
+  - {name: Hepingli, at: [39.9570, 116.4140], radius: 160, levels: *old}
+  - {name: Zuojiazhuang, at: [39.9550, 116.4420], radius: 170, levels: *old}
+  - {name: Taiyanggong, at: [39.9720, 116.4440], radius: 170, levels: *old}
+  - {name: Sanlitun, at: [39.9340, 116.4530], radius: 170, levels: *old}
+  - {name: Hujialou, at: [39.9230, 116.4610], radius: 170, levels: *old}
+  - {name: Bawangfen, at: [39.9050, 116.4740], radius: 160, levels: *old}
+  - {name: Shuangjing, at: [39.8950, 116.4650], radius: 170, levels: *old}
+  - {name: Panjiayuan, at: [39.8740, 116.4570], radius: 170, levels: *old}
+  - {name: Shilihe, at: [39.8650, 116.4600], radius: 170, levels: *old}
+  - {name: Muxiyuan, at: [39.8600, 116.3950], radius: 200, levels: *old}
+  - {name: Dahongmen, at: [39.8420, 116.3960], radius: 200, levels: *old}
+  - {name: Majiapu, at: [39.8500, 116.3680], radius: 170, levels: *old}
+  - {name: Fengtai, at: [39.8580, 116.2880], radius: 230, levels: *old}
+  - {name: Liuliqiao, at: [39.8830, 116.3080], radius: 150, levels: *old}
+  - {name: Guanganmenwai, at: [39.8930, 116.3330], radius: 170, levels: [[1553, 0], [1650, 0.4], [1900, 0.7], [1950, 0.75], [1990, 0.4]]}
+  - {name: Jiuxianqiao, at: [39.9700, 116.4900], radius: 180, levels: *old}
+  - {name: Xiyuan, at: [39.9990, 116.2830], radius: 170, levels: [[1700, 0], [1760, 0.5], [1860, 0.4], [1900, 0.6], [1950, 0.7], [1990, 0.6]]}
+  - {name: Guandongdian, at: [39.9200, 116.4500], radius: 150, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The inner city and the north of the outer city.
+      - [[39.8995, 116.3508], [39.9420, 116.3504], [39.9470, 116.3670], [39.9476, 116.4268], [39.9001, 116.4305], [39.8975, 116.4358], [39.8800, 116.4361], [39.8800, 116.4142], [39.8868, 116.3945], [39.8860, 116.3800], [39.8740, 116.3800], [39.8700, 116.3460], [39.8935, 116.3448]]
+      - [[39.9800, 116.3000], [39.9800, 116.3120], [39.9880, 116.3120], [39.9880, 116.3000]]
+  - year: 1950
+    areas:
+      - [[39.9380, 116.3300], [39.9470, 116.3300], [39.9470, 116.3500], [39.9380, 116.3500]]
+      - [[39.9420, 116.4270], [39.9460, 116.4270], [39.9460, 116.4420], [39.9420, 116.4420]]
+      - [[39.9180, 116.4290], [39.9290, 116.4290], [39.9290, 116.4440], [39.9180, 116.4440]]
+      - [[39.9870, 116.3020], [40.0020, 116.3020], [40.0020, 116.3230], [39.9870, 116.3230]]
+      - [[39.9960, 116.3150], [40.0080, 116.3150], [40.0080, 116.3350], [39.9960, 116.3350]]
+  - year: 1962
+    areas:
+      # The ministries of Sanlihe and Baiwanzhuang, the universities of the north-west, and the first estates of flats.
+      - [[39.9050, 116.3200], [39.9400, 116.3200], [39.9400, 116.3500], [39.9050, 116.3500]]
+      - [[39.9500, 116.3150], [39.9900, 116.3150], [39.9900, 116.3700], [39.9500, 116.3700]]
+      - [[39.9480, 116.3700], [39.9750, 116.3700], [39.9750, 116.4400], [39.9480, 116.4400]]
+      - [[39.9000, 116.4300], [39.9420, 116.4300], [39.9420, 116.4650], [39.9000, 116.4650]]
+      - [[39.8600, 116.3400], [39.8700, 116.3400], [39.8700, 116.4400], [39.8600, 116.4400]]
+      - [[39.8850, 116.3000], [39.9050, 116.3000], [39.9050, 116.3450], [39.8850, 116.3450]]
+  - year: 1980
+    areas:
+      - [[39.8500, 116.2900], [39.9950, 116.2900], [39.9950, 116.4800], [39.8500, 116.4800]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Forbidden City, from: 1420, to: now, area: [[39.920878, 116.386202], [39.9122127, 116.3866043], [39.912531, 116.3953903], [39.9211913, 116.3949763]]}
+  - {name: Way to the palace, from: 1420, to: 1958, area: [[39.9010, 116.3906], [39.9010, 116.3924], [39.9060, 116.3924], [39.9060, 116.3990], [39.9071, 116.3990], [39.9071, 116.3840], [39.9060, 116.3840], [39.9060, 116.3906]]}
+  - {name: Tiananmen Square, from: 1959, to: now, area: [[39.8995, 116.3887], [39.8995, 116.3944], [39.9067, 116.3944], [39.9067, 116.3887]]}
+  - {name: Altar of Land and Grain, from: 1421, to: now, area: [[39.9090, 116.3875], [39.9090, 116.3897], [39.9108, 116.3897], [39.9108, 116.3875]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Temple of Heaven, spread: 110, from: 1420, to: now, area: [[39.8730, 116.3950], [39.8730, 116.4142], [39.8868, 116.4142], [39.8868, 116.3950]]}
+  - {name: Temple of Agriculture, spread: 260, from: 1420, to: now, area: [[39.8730, 116.3835], [39.8730, 116.3925], [39.8830, 116.3925], [39.8830, 116.3835]]}
+  - {name: Jingshan, spread: 90, from: 1420, to: now, area: [[39.9220, 116.3880], [39.9220, 116.3928], [39.9268, 116.3928], [39.9268, 116.3880]]}
+  - {name: Gardens of Beihai, spread: 180, from: 1179, to: now, area: [[39.9205, 116.3765], [39.9205, 116.3870], [39.9320, 116.3870], [39.9320, 116.3765]]}
+  - {name: Gardens of Zhongnanhai, spread: 200, from: 1420, to: now, area: [[39.9060, 116.3750], [39.9060, 116.3850], [39.9205, 116.3850], [39.9205, 116.3750]]}
+  - {name: Altar of the Earth, spread: 150, from: 1530, to: now, area: [[39.9500, 116.4062], [39.9500, 116.4119], [39.9556, 116.4119], [39.9556, 116.4062]]}
+  - {name: Altar of the Sun, spread: 150, from: 1530, to: now, area: [[39.9120, 116.4350], [39.9120, 116.4402], [39.9163, 116.4402], [39.9163, 116.4350]]}
+  - {name: Altar of the Moon, spread: 150, from: 1530, to: now, area: [[39.9136, 116.3444], [39.9136, 116.3473], [39.9168, 116.3473], [39.9168, 116.3444]]}
+  - {name: Ancestral Temple and Altar of Land and Grain, spread: 120, from: 1420, to: now, area: [[39.9070, 116.3860], [39.9070, 116.3970], [39.9112, 116.3970], [39.9112, 116.3860]]}
+  - {name: Old Summer Palace, spread: 240, from: 1709, to: now, area: [[39.9965, 116.2816], [39.9965, 116.3127], [40.0136, 116.3127], [40.0136, 116.2816]]}
+  - {name: Summer Palace, spread: 200, from: 1750, to: now, area: [[39.9900, 116.2600], [39.9900, 116.2771], [40.0011, 116.2771], [40.0011, 116.2600]]}
+  - {name: Willows of Shichahai, spread: 160, from: 1300, to: now, area: [[39.9320, 116.3680], [39.9320, 116.3895], [39.9468, 116.3895], [39.9468, 116.3680]]}
+  - {name: Diaoyutai, spread: 220, from: 1774, to: now, area: [[39.9128, 116.3206], [39.9128, 116.3280], [39.9217, 116.3280], [39.9217, 116.3206]]}
+  - {name: Garden of the Ten Thousand Animals, spread: 260, from: 1747, to: now, area: [[39.9372, 116.3222], [39.9372, 116.3369], [39.9449, 116.3369], [39.9449, 116.3222]]}
+
+# Palaces and temples whose halls of today are old. Outlines inside get the year and the look given here (modern.py).
+halls:
+  - {name: Forbidden City, year: 1420, style: palatial, area: [[39.920878, 116.386202], [39.9122127, 116.3866043], [39.912531, 116.3953903], [39.9211913, 116.3949763]]}
+  - {name: Ancestral Temple and Altar of Land and Grain, year: 1420, style: palatial, area: [[39.9070, 116.3860], [39.9070, 116.3970], [39.9112, 116.3970], [39.9112, 116.3860]]}
+  - {name: Temple of Heaven, year: 1420, style: palatial, area: [[39.8730, 116.3950], [39.8730, 116.4142], [39.8868, 116.4142], [39.8868, 116.3950]]}
+  - {name: Temple of Agriculture, year: 1420, style: siheyuan, area: [[39.8745, 116.3835], [39.8745, 116.3925], [39.8830, 116.3925], [39.8830, 116.3835]]}
+  - {name: Jingshan, year: 1750, style: palatial, area: [[39.9220, 116.3880], [39.9220, 116.3928], [39.9268, 116.3928], [39.9268, 116.3880]]}
+  - {name: Island of Beihai, year: 1651, style: palatial, area: [[39.9230, 116.3800], [39.9230, 116.3850], [39.9275, 116.3850], [39.9275, 116.3800]]}
+  - {name: Yonghe Temple, year: 1694, style: palatial, area: [[39.9435, 116.4087], [39.9435, 116.4132], [39.9477, 116.4132], [39.9477, 116.4087]]}
+  - {name: Temple of Confucius and Imperial Academy, year: 1302, style: palatial, area: [[39.9450, 116.4050], [39.9450, 116.4090], [39.9478, 116.4090], [39.9478, 116.4050]]}
+  - {name: Summer Palace, year: 1888, style: palatial, area: [[39.9960, 116.2620], [39.9960, 116.2760], [40.0011, 116.2760], [40.0011, 116.2620]]}
+  - {name: Prince Gong Mansion, year: 1777, style: siheyuan, area: [[39.9355, 116.3778], [39.9355, 116.3820], [39.9385, 116.3820], [39.9385, 116.3778]]}
+  - {name: Temple of Earth, year: 1530, style: palatial, area: [[39.9500, 116.4062], [39.9500, 116.4119], [39.9556, 116.4119], [39.9556, 116.4062]]}
+
+walls:
+  - {name: Forbidden City wall, osm: [w638176319, w1341826250, w1341826249, w638252480], from: 1420, to: now, width: 8.6, height: 10, surface: red}
+  - {name: Imperial City wall, osm: [w637830346], from: 1420, to: now, width: 2.4, height: 6, surface: red}
+  - {name: Imperial City wall, from: 1420, to: 1927, width: 2.4, height: 6, surface: red, beside: w637830346,
+     points: [[39.9073, 116.3790], [39.9073, 116.4040], [39.9322, 116.4040], [39.9322, 116.3745], [39.9120, 116.3745], [39.9120, 116.3790], [39.9073, 116.3790]]}
+  - {name: Walls of Ji, from: 300 BCE, to: 600, width: 12, height: 7, surface: earth,
+     points: [[39.8820, 116.3370], [39.8820, 116.3620], [39.8970, 116.3620], [39.8970, 116.3370], [39.8820, 116.3370]]}
+  - {name: Walls of Youzhou, from: 600, to: 1151, width: 14, height: 9, surface: earth, towers: 120, tower: [10, 12, 1], around: [39.8880, 116.3490],
+     points: [[39.8770, 116.3300], [39.8770, 116.3680], [39.8995, 116.3680], [39.8995, 116.3300], [39.8770, 116.3300]]}
+  - {name: Walls of Zhongdu, from: 1153, to: 1400, width: 18, height: 10, surface: earth, towers: 110, tower: [11, 13, 1], around: [39.8800, 116.3450],
+     points: [[39.8610, 116.3160], [39.8610, 116.3740], [39.9005, 116.3740], [39.9005, 116.3160], [39.8610, 116.3160]]}
+  - {name: Walls of Dadu, from: 1267, to: 1419, width: 20, height: 12, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
+     points: [[39.9420, 116.3504], [39.9075, 116.3506], [39.9075, 116.4288], [39.9476, 116.4268]]}
+  - {name: Walls of Dadu, from: 1267, to: 1369, width: 20, height: 12, surface: earth, towers: 120, tower: [12, 14, 1], around: [39.9400, 116.3900],
+     points: [[39.9476, 116.4268], [39.9748, 116.4283], [39.9748, 116.3500], [39.9420, 116.3504]]}
+  # The north of Dadu was given up in 1369. Its wall of earth still stands as a long mound.
+  - {name: Earth wall of Dadu, from: 1369, to: now, width: 24, height: 5, surface: earth, points: [[39.9748, 116.4100], [39.9748, 116.3500], [39.9590, 116.3501]]}
+  - {name: Earth wall of Dadu, from: 1369, to: 1950, width: 24, height: 4, surface: earth, points: [[39.9476, 116.4268], [39.9748, 116.4283], [39.9748, 116.4100]]}
+  - {name: Earth wall of Dadu, from: 1369, to: 1950, width: 24, height: 4, surface: earth, points: [[39.9590, 116.3501], [39.9470, 116.3503]]}
+  - {name: Walls of the inner city, from: 1369, to: 1969, width: 16, height: 12, surface: greybrick, towers: 140, tower: [11, 14, 0.5], around: [39.9230, 116.3900],
+     points: [[39.9075, 116.3506], [39.9420, 116.3504], [39.9470, 116.3670], [39.9476, 116.4268], [39.9075, 116.4288]]}
+  - {name: Walls of the inner city, from: 1419, to: 1965, width: 16, height: 12, surface: greybrick, towers: 140, tower: [11, 14, 0.5], around: [39.9230, 116.3900],
+     points: [[39.9075, 116.3506], [39.8992, 116.3508], [39.8992, 116.3916], [39.8996, 116.4136]]}
+  - {name: Walls of the inner city, from: 1419, to: 1969, width: 16, height: 12, surface: greybrick, towers: 140, tower: [11, 14, 0.5], around: [39.9230, 116.3900],
+     points: [[39.9075, 116.4288], [39.9035, 116.4292]]}
+  # What stands of the wall: from Chongwenmen to the south-east corner, and a short piece west of Xuanwumen.
+  - {name: Walls of the inner city, from: 1419, to: now, width: 16, height: 12, surface: greybrick, towers: 140, tower: [11, 14, 0.5], around: [39.9230, 116.3900],
+     points: [[39.8996, 116.4136], [39.8998, 116.4170], [39.9002, 116.4291], [39.9035, 116.4292]]}
+  - {name: Walls of the outer city, from: 1553, to: 1958, width: 12, height: 7, surface: greybrick, towers: 140, tower: [9, 11, 0.5], around: [39.8850, 116.3900],
+     points: [[39.8992, 116.3508], [39.8990, 116.3445], [39.8935, 116.3448], [39.8690, 116.3460], [39.8698, 116.3655], [39.8715, 116.3932], [39.8720, 116.4236], [39.8718, 116.4362], [39.8928, 116.4361], [39.8975, 116.4358], [39.9001, 116.4305]]}
+
+bridges:
+  - {name: Seventeen-Arch Bridge, from: 1750, to: now, at: [39.98949, 116.27147], bearing: 301, length: 150, width: 8, surface: travertine, span: 9}
+bridge_years: {}
+aqueducts: []
+
+# The main streets before today's, which follow most of them.
+streets:
+  - {name: Way along the axis, from: 1267, to: now, width: 28, surface: stone, points: [[39.9075, 116.3915], [39.9010, 116.3915]]}
+  - {name: Qianmen Street, from: 1420, to: now, width: 24, surface: earth, points: [[39.8985, 116.3916], [39.8900, 116.3920], [39.8820, 116.3925], [39.8720, 116.3932]]}
+  - {name: Dongdan and Dongsi streets, from: 1267, to: now, width: 24, surface: earth, points: [[39.8999, 116.4170], [39.9100, 116.4171], [39.9240, 116.4171], [39.9400, 116.4170], [39.9474, 116.4170]]}
+  - {name: Xidan and Xisi streets, from: 1267, to: now, width: 24, surface: earth, points: [[39.8993, 116.3738], [39.9100, 116.3737], [39.9238, 116.3735], [39.9400, 116.3735], [39.9470, 116.3735]]}
+  - {name: Chaoyangmen street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9240, 116.4171], [39.9243, 116.4286]]}
+  - {name: Fuchengmen street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9238, 116.3506], [39.9238, 116.3735]]}
+  - {name: Dongzhimen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9410, 116.4170], [39.9410, 116.4274]]}
+  - {name: Xizhimen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9405, 116.3504], [39.9405, 116.3735]]}
+  - {name: Gulou street, from: 1267, to: now, width: 18, surface: earth, points: [[39.9322, 116.3952], [39.9360, 116.3951], [39.9395, 116.3950]]}
+  - {name: Andingmen street, from: 1267, to: now, width: 16, surface: earth, points: [[39.9322, 116.4083], [39.9475, 116.4083]]}
+  - {name: Street through the outer city, from: 1553, to: now, width: 14, surface: earth, points: [[39.8935, 116.3448], [39.8935, 116.3650], [39.8930, 116.3916], [39.8928, 116.4150], [39.8928, 116.4361]]}
+  - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 20, surface: earth, points: [[39.8610, 116.3450], [39.8730, 116.3440]]}
+  - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 16, surface: earth, points: [[39.8800, 116.3160], [39.8800, 116.3385]]}
+  - {name: Main street of Zhongdu, from: 1153, to: 1420, width: 16, surface: earth, points: [[39.8800, 116.3480], [39.8800, 116.3740]]}
+  - {name: Road to the south-west, from: 1045 BCE, to: 1153, width: 8, surface: earth, points: [[39.8900, 116.3370], [39.8780, 116.3200], [39.8620, 116.3000]]}
+
+# Names on the map.
+quarters:
+  - {name: Beihai, at: [39.9265, 116.3830], kind: water, from: 1045 BCE, to: now}
+  - {name: Zhonghai, at: [39.9160, 116.3815], kind: water, from: 1045 BCE, to: now}
+  - {name: Nanhai, at: [39.9090, 116.3800], kind: water, from: 1420, to: now}
+  - {name: Jishuitan, at: [39.9405, 116.3800], kind: water, from: 1267, to: 1420}
+  - {name: Shichahai, at: [39.9405, 116.3800], kind: water, from: 1420, to: now}
+  - {name: Lotus Pond, at: [39.8907, 116.3095], kind: water, from: 1045 BCE, to: now}
+  - {name: Kunming Lake, at: [39.9900, 116.2670], kind: water, from: 1750, to: now}
+  - {name: Jingshan, at: [39.9245, 116.3905], kind: hill, from: 1420, to: now}
+  - {name: Ji, at: [39.8900, 116.3480], kind: quarter, from: 1045 BCE, to: 600}
+  - {name: Youzhou, at: [39.8880, 116.3490], kind: quarter, from: 600, to: 938}
+  - {name: Nanjing of the Liao, at: [39.8880, 116.3490], kind: quarter, from: 938, to: 1153}
+  - {name: Zhongdu, at: [39.8800, 116.3450], kind: quarter, from: 1153, to: 1267}
+  - {name: Old city of the south, at: [39.8800, 116.3450], kind: quarter, from: 1267, to: 1553}
+  - {name: Dadu, at: [39.9400, 116.3900], kind: quarter, from: 1267, to: 1368}
+  - {name: Forbidden City, at: [39.9165, 116.3908], kind: quarter, from: 1420, to: now}
+  - {name: Imperial City, at: [39.9280, 116.4000], kind: quarter, from: 1420, to: 1927}
+  - {name: Zhongnanhai, at: [39.9135, 116.3775], kind: quarter, from: 1949, to: now}
+  - {name: Inner city, at: [39.9300, 116.3600], kind: quarter, from: 1420, to: 1969}
+  - {name: Outer city, at: [39.8820, 116.3700], kind: quarter, from: 1553, to: 1958}
+  - {name: Qianmen, at: [39.8950, 116.3960], kind: quarter, from: 1420, to: now}
+  - {name: Dashilan, at: [39.8955, 116.3880], kind: quarter, from: 1500, to: now}
+  - {name: Liulichang, at: [39.8945, 116.3810], kind: quarter, from: 1770, to: now}
+  - {name: Legation Quarter, at: [39.9030, 116.4020], kind: quarter, from: 1861, to: 1959}
+  - {name: Wangfujing, at: [39.9140, 116.4110], kind: quarter, from: 1420, to: now}
+  - {name: Xidan, at: [39.9100, 116.3730], kind: quarter, from: 1420, to: now}
+  - {name: Dongsi, at: [39.9300, 116.4180], kind: quarter, from: 1420, to: now}
+  - {name: Xisi, at: [39.9240, 116.3730], kind: quarter, from: 1420, to: now}
+  - {name: Nanluoguxiang, at: [39.9370, 116.4030], kind: quarter, from: 1267, to: now}
+  - {name: Tiananmen Square, at: [39.9030, 116.3915], kind: quarter, from: 1959, to: now}
+  - {name: Financial Street, at: [39.9160, 116.3600], kind: quarter, from: 1995, to: now}
+  - {name: Temple of Heaven, at: [39.8810, 116.4040], kind: quarter, from: 1420, to: now}
+  - {name: Haidian, at: [39.9840, 116.3060], kind: quarter, from: 1500, to: now}
+  - {name: Zhongguancun, at: [39.9830, 116.3170], kind: quarter, from: 1980, to: now}
+  - {name: Old Summer Palace, at: [40.0060, 116.3000], kind: quarter, from: 1709, to: now}
+  - {name: Summer Palace, at: [39.9990, 116.2700], kind: quarter, from: 1750, to: now}
+  - {name: Sanlitun, at: [39.9340, 116.4530], kind: quarter, from: 1970, to: now}
+  - {name: Central Business District, at: [39.9110, 116.4560], kind: quarter, from: 1995, to: now}
+  - {name: Olympic Green, at: [39.9950, 116.3910], kind: quarter, from: 2008, to: now}
+  - {name: Sanlihe, at: [39.9220, 116.3350], kind: quarter, from: 1955, to: now}
+  - {name: Fengtai, at: [39.8580, 116.2880], kind: quarter, from: 1300, to: now}
+  - {name: Chaoyang, at: [39.9230, 116.4700], kind: quarter, from: 1960, to: now}

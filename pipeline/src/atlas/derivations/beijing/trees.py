@@ -1,0 +1,29 @@
+"""Trees of Beijing: willows, locusts and poplars, the cypresses and pines of the altars and temples, and today's parks."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from atlas.derivations.city import place
+from atlas.derivations.city.buildings import Building
+from atlas.derivations.city.trees import Planting, scatter
+
+# Round ones are locusts, willows, elms and poplars. The altars and the palace gardens are planted with cypresses and pines.
+PARKS = {"round": 0.72, "pine": 0.28}
+ALTARS = {"round": 0.35, "pine": 0.65}
+COUNTRY = {"round": 0.9, "pine": 0.1}
+
+
+def plant(green: list, avenues: list, geography: dict, water, buildings: list[Building]) -> np.ndarray:
+    trees = Planting(water, buildings, seed=1420)
+    rng = trees.rng
+    trees.parks(green, PARKS)
+    trees.avenues(avenues)
+    for garden in geography["gardens"]:
+        shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])
+        kinds = ALTARS if "Temple" in garden["name"] or "Altar" in garden["name"] or garden["name"] == "Jingshan" else PARKS
+        for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
+            kind = rng.choice(list(kinds), p=list(kinds.values()))
+            trees.add(x, y, rng.uniform(10, 18) if kind == "pine" else rng.uniform(8, 15), kind, first + int(rng.integers(0, 30)), min(last + int(rng.integers(0, 40)), place.NOW))
+    trees.country(2400, COUNTRY)
+    return trees.all()

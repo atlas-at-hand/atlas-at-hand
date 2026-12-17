@@ -1,0 +1,359 @@
+# The landmarks of Beijing, with the recipe each one is drawn from (web/src/city/landmarks.ts and beijing.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. New here: halls on white terraces under roofs of glazed tiles (dian), gates on walls with their towers
+# (gatehouse), pagodas, white dagobas, round halls, a stele, and a few towers of our time. For the new shapes `height`
+# is the top above the ground, terraces included, and `terrace` is the terraces' height, how many there are, and how
+# far each stands out. The palace and the Temple of Heaven face a little east of south (turn 178), as their axis does.
+# Sizes are published ones where the article gives them, else estimates from photographs and plans.
+
+# The Forbidden City
+- {id: taihedian, name: Hall of Supreme Harmony, osm: w638449347, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 64, depth: 37, height: 35, roof: hip, eaves: 2, tiles: yellow, terrace: [8.1, 0]},
+   phases: [[1420, 1421, whole], [1440, 1557, whole], [1562, 1597, whole], [1627, 1679, whole], [1697, now, whole]],
+   built: "1420, burned and rebuilt several times, the present hall 1695 to 1697. Its name of today is from 1645", text: "The largest hall of the palace, where emperors were enthroned and held the great ceremonies of the year. It stands on three terraces of white marble.", wiki: Hall_of_Supreme_Harmony}
+- {id: zhonghedian, name: Hall of Central Harmony, osm: r8854349, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 24, height: 27, roof: pyramid, tiles: yellow, terrace: [8.1, 0]}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt in 1627", text: "A square hall where the emperor rested and read the speeches before a ceremony.", wiki: Hall_of_Central_Harmony}
+- {id: baohedian, name: Hall of Preserving Harmony, osm: w638473398, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 50, depth: 25, height: 29.5, roof: gable, eaves: 2, tiles: yellow, terrace: [8.1, 0]}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt in 1615", text: "Banquets were held here, and from the 18th century the last of the imperial examinations.", wiki: Hall_of_Preserving_Harmony}
+- {id: dragon-terrace, name: Terrace of the three great halls, at: [39.91648, 116.39079], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 120, depth: 222, height: 8.1, terrace: [8.1, 3, 3]}, phases: [[1420, now, whole]],
+   built: "1420", text: "Three tiers of white marble with carved railings and spouts in the shape of dragon heads, 8 metres high.", wiki: Forbidden_City}
+- {id: taihemen, name: Gate of Supreme Harmony, osm: w638308745, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 52, depth: 24, height: 23.8, roof: gable, eaves: 2, tiles: yellow, terrace: [3.4, 1, 3]}, phases: [[1420, 1888, whole], [1894, now, whole]],
+   built: "1420, rebuilt 1889 to 1894 after a fire", text: "The gate to the outer court, guarded by two bronze lions. The first Qing emperors held court in it.", wiki: Forbidden_City}
+- {id: wumen, name: Meridian Gate, at: [39.91275, 116.39102], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 126, depth: 36, base: 13, height: 38, hall: [60, 25], tiles: yellow, walls: red, arches: 3, wings: [70, 25]}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt 1647 and 1801", text: "The palace's main gate, shaped like a U. Here the emperor announced the calendar of each year and watched the army return.", wiki: Meridian_Gate}
+- {id: shenwumen, name: Gate of Divine Might, osm: w638741722, turn: 358, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 75, depth: 30, base: 10, height: 31, hall: [42, 14], tiles: yellow, walls: red, arches: 3}, phases: [[1420, now, whole]],
+   built: "1420", text: "The palace's back gate. The Palace Museum opened through it in 1925.", wiki: Gate_of_Divine_Prowess}
+- {id: donghuamen, name: East Glorious Gate, osm: w40343947, turn: 88, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 60, depth: 30, base: 10, height: 29, hall: [36, 14], tiles: yellow, walls: red, arches: 3}, phases: [[1420, now, whole]],
+   built: "1420", text: "The palace's east gate. Officials came to the morning audience through it.", wiki: Forbidden_City}
+- {id: xihuamen, name: West Glorious Gate, osm: w40343948, turn: 268, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 60, depth: 30, base: 10, height: 29, hall: [36, 14], tiles: yellow, walls: red, arches: 3}, phases: [[1420, now, whole]],
+   built: "1420", text: "The palace's west gate, towards the lakes.", wiki: Forbidden_City}
+- {id: corner-nw, name: North-west corner tower, at: [39.92082, 116.38627], turn: 313, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, style: corner, width: 13, depth: 13, base: 10, height: 27.5, tiles: yellow, walls: red, arches: 0}, phases: [[1420, now, whole]],
+   built: "1420", text: "One of four towers on the corners of the palace wall, each with 72 ridges on its roofs.", wiki: Forbidden_City}
+- {id: corner-ne, name: North-east corner tower, at: [39.92113, 116.39491], turn: 43, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, style: corner, width: 13, depth: 13, base: 10, height: 27.5, tiles: yellow, walls: red, arches: 0}, phases: [[1420, now, whole]],
+   built: "1420", text: "One of four towers on the corners of the palace wall, each with 72 ridges on its roofs.", wiki: Forbidden_City}
+- {id: corner-sw, name: South-west corner tower, at: [39.91227, 116.38667], turn: 223, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, style: corner, width: 13, depth: 13, base: 10, height: 27.5, tiles: yellow, walls: red, arches: 0}, phases: [[1420, now, whole]],
+   built: "1420", text: "One of four towers on the corners of the palace wall, each with 72 ridges on its roofs.", wiki: Forbidden_City}
+- {id: corner-se, name: South-east corner tower, at: [39.91258, 116.39532], turn: 133, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, style: corner, width: 13, depth: 13, base: 10, height: 27.5, tiles: yellow, walls: red, arches: 0}, phases: [[1420, now, whole]],
+   built: "1420", text: "One of four towers on the corners of the palace wall, each with 72 ridges on its roofs.", wiki: Forbidden_City}
+- {id: qianqinggong, name: Palace of Heavenly Purity, osm: w638981317, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 46, depth: 21, height: 24, roof: hip, eaves: 2, tiles: yellow, terrace: [2.5, 1, 3]}, phases: [[1420, now, whole]],
+   built: "1420, the present hall 1798", text: "The emperors of the Ming slept here. Those of the Qing held audiences, and kept the name of their heir in a box behind the board over the throne.", wiki: Palace_of_Heavenly_Purity}
+- {id: jiaotaidian, name: Hall of Union, osm: w638981229, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 15, height: 18, roof: pyramid, tiles: yellow, terrace: [2.5, 0]}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt in 1798", text: "A small square hall between the emperor's and the empress's palaces, where the imperial seals were kept.", wiki: Hall_of_Union}
+- {id: kunninggong, name: Palace of Earthly Tranquility, osm: w639012193, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 17, height: 21, roof: hip, eaves: 2, tiles: yellow, terrace: [2.5, 1, 3]}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt in 1655", text: "The empresses' palace under the Ming. The Qing made it a shrine of the Manchu faith, and some emperors spent their wedding night here.", wiki: Palace_of_Earthly_Tranquility}
+- {id: yangxindian, name: Hall of Mental Cultivation, osm: w40606461, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 20, height: 14, roof: gable, tiles: yellow, terrace: [1, 1, 2]}, phases: [[1537, now, whole]],
+   built: "1537", text: "From 1723 the emperors lived and worked here. Cixi ruled from behind a screen in its east room.", wiki: Hall_of_Mental_Cultivation}
+- {id: huangjidian, name: Hall of Imperial Supremacy, osm: w40592355, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 24, height: 20, roof: hip, eaves: 2, tiles: yellow, terrace: [2, 1, 3]}, phases: [[1689, now, whole]],
+   built: "1689, rebuilt 1772", text: "Qianlong had this part of the palace rebuilt for his retirement, as a small copy of the inner court.", wiki: Palace_of_Tranquil_Longevity}
+- {id: wuyingdian, name: Hall of Martial Valour, at: [39.91466, 116.38782], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 18, height: 15, roof: gable, tiles: yellow, terrace: [1.5, 1, 2]}, phases: [[1420, now, whole]],
+   built: "1420", text: "Li Zicheng was proclaimed emperor here in 1644, a day before he fled. Under the Qing it held the imperial printing house.", wiki: Forbidden_City}
+- {id: wenhuadian, name: Hall of Literary Glory, at: [39.91466, 116.39468], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 18, height: 15, roof: gable, tiles: yellow, terrace: [1.5, 1, 2]}, phases: [[1420, now, whole]],
+   built: "1420", text: "Scholars lectured the emperor on the classics here every spring and autumn.", wiki: Forbidden_City}
+
+# The Imperial City
+- {id: tiananmen, name: Gate of Heavenly Peace, osm: r8847697, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 118, depth: 40, base: 13, height: 34.7, hall: [60, 27], tiles: yellow, walls: red, arches: 5}, earlier: [Gate of Accepting Heaven, 1651],
+   phases: [[1420, 1457, early, {kind: dian, width: 30, depth: 12, height: 13, roof: gable, tiles: yellow}], [1465, 1644, whole], [1651, 1969, whole], [1970, now, whole]],
+   built: "1420 as a gate of wood, rebuilt in stone and wood in 1465 and in 1651, and once more in 1969 and 1970", text: "The gate of the Imperial City. Mao Zedong proclaimed the People's Republic from its terrace on 1 October 1949, and his portrait hangs on it.", wiki: Tiananmen}
+- {id: duanmen, name: Gate of Uprightness, at: [39.91000, 116.39112], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 110, depth: 36, base: 12, height: 33.7, hall: [55, 24], tiles: yellow, walls: red, arches: 5}, phases: [[1420, now, whole]],
+   built: "1420, rebuilt in 1651", text: "A second gate like Tiananmen, between it and the Meridian Gate. The emperor's ceremonial things were kept in it.", wiki: Duanmen}
+- {id: zhonghuamen, name: Gate of China, at: [39.90070, 116.39155], turn: 178, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 32, depth: 12, height: 13, roof: hip, tiles: yellow}, phases: [[1420, 1954, whole]], earlier: [Great Ming Gate, 1645],
+   built: "1420", text: "The first gate on the way to the palace, called after each dynasty: Great Ming Gate, then Great Qing Gate, and Gate of China from 1912. It was pulled down in 1954, and Mao's tomb stands near its place.", wiki: Gate_of_China}
+- {id: taimiao, name: Imperial Ancestral Temple, at: [39.91050, 116.39370], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 68, depth: 30, height: 32, roof: hip, eaves: 2, tiles: yellow, terrace: [3.5, 3, 3]}, phases: [[1420, 1541, whole], [1545, now, whole]],
+   built: "1420, rebuilt in 1545 after a fire", text: "The emperors honoured their ancestors here. It is the Working People's Cultural Palace since 1950.", wiki: Imperial_Ancestral_Temple}
+- {id: sheji, name: Altar of Land and Grain, at: [39.91062, 116.38862], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 15, height: 1, terrace: [1, 3, 1]}, phases: [[1421, now, whole]],
+   built: "1421", text: "A square altar covered with earth of five colours, one for each direction and the middle. It is in Zhongshan Park since 1914.", wiki: Zhongshan_Park_(Beijing)}
+- {id: zhongshan-hall, name: Hall of Worship, at: [39.91148, 116.38862], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 17, height: 15, roof: hip, tiles: yellow, terrace: [1, 1, 2]}, phases: [[1421, now, whole]],
+   built: "1421", text: "The hall behind the altar, where the emperor sheltered from the rain. Sun Yat-sen's coffin lay here in 1925.", wiki: Zhongshan_Park_(Beijing)}
+- {id: huangshicheng, name: Imperial Archives, osm: w258088839, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 37, depth: 18, height: 14, roof: hip, tiles: yellow, terrace: [1.4, 1, 2], walls: grey}, phases: [[1536, now, whole]],
+   built: "1534 to 1536", text: "A hall of stone without timber, against fire, for the records of the emperors and their family.", wiki: Imperial_City,_Beijing}
+- {id: wanchun, name: Pavilion of Everlasting Spring, osm: w26390235, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 17, height: 17, roof: pyramid, eaves: 2, tiles: yellow}, phases: [[1751, now, whole]],
+   built: "1751", text: "On top of Jingshan, the hill made of the earth from the palace moat. From it one sees the whole palace.", wiki: Jingshan_Park}
+- {id: shouhuang, name: Hall of Imperial Longevity, at: [39.92643, 116.39035], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 47, depth: 20, height: 22, roof: hip, eaves: 2, tiles: yellow, terrace: [2, 1, 3]}, phases: [[1750, now, whole]],
+   built: "1750", text: "The portraits of the emperors hung here. It was a school for children from 1955 to 2013.", wiki: Jingshan_Park}
+- {id: white-dagoba, name: White Dagoba of Beihai, osm: w561193504, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: dagoba, base: 19, diameter: 15, height: 35.9}, phases: [[1651, 1679, whole], [1680, now, whole]],
+   built: "1651, rebuilt after the earthquakes of 1679 and 1731", text: "Built for the visit of the fifth Dalai Lama, on the island where Kublai Khan had his hall.", wiki: Beihai_Park}
+- {id: guanghan, name: Hall of the Moon Palace, at: [39.92442, 116.38302], turn: 178, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 37, depth: 20, height: 19, roof: hip, eaves: 2, tiles: green, terrace: [1.5, 1, 3]}, phases: [[1179, 1215, whole], [1265, 1579, whole]],
+   built: "1179 for the Jin emperors, rebuilt for Kublai Khan about 1265", text: "A hall on top of the island in the lake, where Kublai received his court before his palace was built. It fell down in 1579. Its look is a guess.", wiki: Beihai_Park}
+- {id: tuancheng, name: Round City, osm: w123849167, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 20, height: 20, roof: gable, eaves: 2, tiles: yellow, terrace: [4.6, 1, 22]}, phases: [[1271, 1679, early, {kind: roundhall, diameter: 20, height: 18, roofs: 2, tiles: green, terrace: [64, 4.6, 1]}], [1690, now, whole]],
+   built: "a round terrace of the Yuan, its hall rebuilt in 1690", text: "A round walled terrace beside Beihai. A jade bowl of Kublai Khan stands in it.", wiki: Beihai_Park}
+- {id: xinhuamen, name: Gate of New China, osm: w255625137, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 25, depth: 12, height: 17, roof: gable, eaves: 2, storeys: 2, tiles: yellow}, phases: [[1758, now, whole]], earlier: [Tower of the Precious Moon, 1913],
+   built: "1758, a gate since 1913", text: "Qianlong built the tower for a consort from the far west. It became the gate of the government's grounds at Zhongnanhai.", wiki: Xinhuamen}
+- {id: dianmen, name: Gate of Earthly Peace, at: [39.93215, 116.39527], turn: 358, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 38, depth: 13, height: 14, roof: gable, tiles: yellow}, phases: [[1420, 1954, whole]],
+   built: "1420", text: "The north gate of the Imperial City. It was taken down in 1954 to widen the street.", wiki: Di'anmen}
+- {id: donganmen, name: Gate of Eastern Peace, at: [39.91310, 116.40400], turn: 88, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 36, depth: 13, height: 13, roof: gable, tiles: yellow}, phases: [[1420, 1912, whole]],
+   built: "1420", text: "The east gate of the Imperial City. It burned in 1912, and its last walls were taken down in 1924.", wiki: Imperial_City,_Beijing}
+- {id: xianmen, name: Gate of Western Peace, at: [39.92200, 116.37450], turn: 268, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 36, depth: 13, height: 13, roof: gable, tiles: yellow}, phases: [[1420, 1950, whole]],
+   built: "1420", text: "The west gate of the Imperial City. It burned down in 1950.", wiki: Imperial_City,_Beijing}
+
+# Drum and bell
+- {id: drum-tower, name: Drum Tower, osm: w267371087, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 55, depth: 33, base: 14, height: 46.7, hall: [45, 23], tiles: grey, walls: red, arches: 3}, phases: [[1420, 1800, whole], [1800, now, whole]],
+   built: "1420, rebuilt in 1800", text: "Its drums gave the hours of the night to the whole city until 1924.", wiki: Drum_Tower_and_Bell_Tower_of_Beijing}
+- {id: bell-tower, name: Bell Tower, osm: w425993664, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 31, depth: 31, base: 16, height: 47.9, hall: [24, 24], tiles: black, walls: grey, upper: grey, arches: 1}, phases: [[1420, 1740, early, {kind: gatehouse, width: 31, depth: 31, base: 14, height: 40, hall: [24, 24], tiles: grey, walls: grey, arches: 1}], [1747, now, whole]],
+   built: "1420, rebuilt in brick and stone from 1745 after a fire", text: "A tower of stone with a bronze bell of 63 tonnes, rung at the start and end of the night.", wiki: Drum_Tower_and_Bell_Tower_of_Beijing}
+
+# Gates of the walls, with the archers' towers before them and the yards between
+- {id: zhengyangmen, name: Zhengyangmen, osm: w25109960, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 50, depth: 27, base: 13, height: 43.6, hall: [41, 21], tiles: grey, walls: grey, arches: 1},
+   phases: [[1419, 1439, early, {kind: gatehouse, width: 44, depth: 24, base: 11, height: 32, hall: [34, 16], tiles: grey, walls: earth, arches: 1}], [1439, 1900, whole], [1906, now, whole]], earlier: [Lizhengmen, 1439],
+   built: "1419, the gate tower 1439, burned in 1900 and rebuilt in 1906", text: "The front gate of the inner city, called Qianmen. Only the emperor went through its middle door.", wiki: Zhengyangmen}
+- {id: zhengyangmen-arrows, name: Archers' tower of Zhengyangmen, osm: w439956436, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, style: arrows, width: 62, depth: 32, base: 12, height: 35.4, tiles: grey, walls: grey, arches: 1}, phases: [[1439, 1900, whole], [1906, now, whole]],
+   built: "1439, rebuilt in 1906", text: "Its four sides have 94 windows for archers. In 1915 the yard behind it was opened for the railway, and stairs and balconies were added.", wiki: Zhengyangmen}
+- {id: deshengmen, name: Deshengmen, at: [39.94735, 116.37334], turn: 358, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 42, depth: 24, base: 12, height: 36, hall: [33, 16], tiles: grey, walls: grey, arches: 1}, phases: [[1439, 1921, whole]],
+   built: "1439", text: "The gate to the north, through which the army marched out. Its tower was taken down in 1921.", wiki: Deshengmen}
+- {id: deshengmen-arrows, name: Archers' tower of Deshengmen, osm: w958430463, turn: 358, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, style: arrows, width: 35, depth: 20, base: 12, height: 31.9, tiles: grey, walls: grey, arches: 0}, phases: [[1439, now, whole]],
+   built: "1439", text: "One of the few towers of the old walls that stand. It was saved from the subway works in 1969.", wiki: Deshengmen}
+- {id: chongwenmen, name: Chongwenmen, at: [39.89980, 116.41700], turn: 178, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 35, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76},
+   phases: [[1439, 1950, whole], [1950, 1966, whole, {kind: gatehouse, width: 40, depth: 24, base: 12, height: 35, hall: [32, 15], tiles: grey, walls: grey, arches: 1}]],
+   built: "1439", text: "Wine came into the city through this gate and paid its tax here.", wiki: Chongwenmen}
+- {id: xuanwumen, name: Xuanwumen, at: [39.89930, 116.37450], turn: 178, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 33, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76},
+   phases: [[1439, 1927, whole], [1927, 1965, whole, {kind: gatehouse, width: 40, depth: 24, base: 12, height: 33, hall: [32, 15], tiles: grey, walls: grey, arches: 1}]],
+   built: "1439", text: "Carts with the condemned passed this gate on their way to the place of execution at Caishikou.", wiki: Xuanwumen}
+- {id: chaoyangmen, name: Chaoyangmen, at: [39.92430, 116.42870], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 32, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76}, phases: [[1439, 1956, whole]],
+   built: "1439", text: "Grain from the south came through this gate to the granaries inside the walls.", wiki: Chaoyangmen}
+- {id: dongzhimen, name: Dongzhimen, at: [39.94100, 116.42735], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 34, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76}, phases: [[1439, 1969, whole]],
+   built: "1439", text: "Timber and bricks came into the city through this gate. It was taken down in 1969.", wiki: Dongzhimen}
+- {id: fuchengmen, name: Fuchengmen, at: [39.92380, 116.35060], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 32, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76}, phases: [[1439, 1965, whole]],
+   built: "1439", text: "Coal from the Western Hills came into the city through this gate.", wiki: Beijing_city_fortifications}
+- {id: xizhimen, name: Xizhimen, at: [39.94050, 116.35040], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 33, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76}, phases: [[1439, 1969, whole]],
+   built: "1439", text: "Water for the palace came through this gate from the Jade Spring Hill. When it was taken down in 1969, a gate of the Yuan was found inside it.", wiki: Xizhimen}
+- {id: andingmen, name: Andingmen, at: [39.94745, 116.40830], turn: 358, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 24, base: 12, height: 34, hall: [32, 15], tiles: grey, walls: grey, arches: 1, arrows: [72, 36, 20, 30], barbican: 76}, phases: [[1439, 1969, whole]],
+   built: "1439", text: "The army came home through this gate. It was taken down in 1969 for the subway.", wiki: Andingmen}
+- {id: yongdingmen, name: Yongdingmen, osm: w228041535, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 8.5, height: 26, hall: [31, 14], tiles: grey, walls: grey, arches: 1, arrows: [60, 26, 14, 18], barbican: 60},
+   phases: [[1553, 1957, whole], [2004, now, whole, {kind: gatehouse, width: 40, depth: 20, base: 8.5, height: 26, hall: [31, 14], tiles: grey, walls: grey, arches: 1}]],
+   built: "1553, its tower raised in 1766, taken down in 1957 and built again in 2004", text: "The south gate of the outer city, at the south end of the old city's axis.", wiki: Yongdingmen}
+- {id: guanganmen, name: Guang'anmen, at: [39.89350, 116.34470], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 8, height: 24, hall: [27, 12], tiles: grey, walls: grey, arches: 1, arrows: [52, 24, 13, 16], barbican: 52}, phases: [[1553, 1957, whole]],
+   built: "1553, its tower raised in 1766", text: "The west gate of the outer city, on the road to the south-west.", wiki: Guang'anmen}
+- {id: guangqumen, name: Guangqumen, at: [39.89280, 116.43610], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 18, base: 8, height: 22, hall: [25, 12], tiles: grey, walls: grey, arches: 1, arrows: [50, 22, 12, 15], barbican: 50}, phases: [[1553, 1953, whole]],
+   built: "1553", text: "The east gate of the outer city. British and Indian troops came in through a water gate nearby in 1900.", wiki: Beijing_city_fortifications}
+- {id: zuoanmen, name: Zuo'anmen, at: [39.87200, 116.42360], turn: 178, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 32, depth: 16, base: 7.5, height: 20, hall: [23, 11], tiles: grey, walls: grey, arches: 1, arrows: [46, 20, 11, 13], barbican: 46}, phases: [[1553, 1956, whole]],
+   built: "1553", text: "A gate in the south wall of the outer city, east of Yongdingmen.", wiki: Beijing_city_fortifications}
+- {id: youanmen, name: You'anmen, at: [39.86980, 116.36560], turn: 178, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 32, depth: 16, base: 7.5, height: 20, hall: [23, 11], tiles: grey, walls: grey, arches: 1, arrows: [46, 20, 11, 13], barbican: 46}, phases: [[1553, 1956, whole]],
+   built: "1553", text: "A gate in the south wall of the outer city, west of Yongdingmen.", wiki: Beijing_city_fortifications}
+- {id: dongbianmen, name: South-east corner tower, osm: w488647832, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, style: arrows, width: 39, depth: 35, base: 12, height: 29, tiles: grey, walls: grey, arches: 0}, phases: [[1439, now, whole]],
+   built: "1439", text: "The largest corner tower of the old walls, with 144 windows for archers. A piece of the wall runs west from it to Chongwenmen.", wiki: Beijing_city_fortifications}
+- {id: observatory, name: Ancient Observatory, at: [39.90570, 116.42770], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, style: open, width: 24, depth: 20, base: 14, height: 18, tiles: grey, walls: grey, arches: 0}, phases: [[1442, now, whole]],
+   built: "1442, its bronze instruments from 1673", text: "A tower against the city wall from which court astronomers watched the sky. The Jesuit Ferdinand Verbiest made its instruments for the Kangxi emperor.", wiki: Beijing_Ancient_Observatory}
+
+# The Temple of Heaven and the other altars
+- {id: qiniandian, name: Hall of Prayer for Good Harvests, osm: w43921139, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: roundhall, diameter: 32.7, height: 38, roofs: 3, tiles: blue, terrace: [91, 6, 3]}, earlier: [Hall of Great Offering, 1751],
+   phases: [[1420, 1545, early, {kind: dian, width: 50, depth: 26, height: 30, roof: hip, eaves: 2, tiles: yellow, terrace: [6, 3, 6]}], [1545, 1751, whole, {kind: roundhall, diameter: 32.7, height: 38, roofs: 3, tiles: [blue, yellow, green], terrace: [91, 6, 3]}], [1751, 1889, whole], [1896, now, whole]],
+   built: "1420, round since 1545, burned by lightning in 1889 and rebuilt as before", text: "A round hall of wood without a single nail, under three roofs of blue tiles. The emperor prayed here for good harvests every spring.", wiki: Temple_of_Heaven}
+- {id: huangqiongyu, name: Imperial Vault of Heaven, osm: w43921121, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: roundhall, diameter: 15.6, height: 19.5, roofs: 1, tiles: blue, terrace: [20, 2.9, 1], ring: [65, 3.7]}, phases: [[1530, now, whole]],
+   built: "1530, rebuilt in 1752", text: "The tablets of heaven were kept here. A whisper against the round wall around it can be heard on the other side.", wiki: Temple_of_Heaven}
+- {id: huanqiu, name: Circular Mound Altar, osm: w237696580, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: roundhall, diameter: 23, height: 5.2, roofs: 0, terrace: [55, 5.2, 3]}, phases: [[1530, 1749, early, {kind: roundhall, diameter: 20, height: 5, roofs: 0, terrace: [42, 5, 3]}], [1749, now, whole]],
+   built: "1530, enlarged in 1749", text: "Three round terraces open to the sky, where the emperor made the offering to heaven at the winter solstice.", wiki: Temple_of_Heaven}
+- {id: zhaigong, name: Palace of Abstinence, at: [39.87834, 116.40067], turn: 88, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 33, depth: 18, height: 14, roof: hip, tiles: green, terrace: [1.5, 1, 2]}, phases: [[1420, now, whole]],
+   built: "1420", text: "The emperor fasted here before the great offerings. Its tiles are green, not yellow, as before heaven he was only a son.", wiki: Temple_of_Heaven}
+- {id: taisuidian, name: Hall of Jupiter, osm: w587608666, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 48, depth: 25, height: 17, roof: gable, tiles: black, terrace: [1.5, 1, 2]}, phases: [[1532, now, whole]],
+   built: "1532", text: "In the Temple of Agriculture, where the emperor ploughed a field every spring.", wiki: Temple_of_Agriculture}
+- {id: ditan, name: Altar of the Earth, osm: w78050667, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 20, height: 2.5, terrace: [2.5, 2, 7]}, phases: [[1530, now, whole]],
+   built: "1530", text: "A square altar, as the earth was thought to be square. The emperor made offerings here at the summer solstice.", wiki: Temple_of_Earth}
+- {id: ritan, name: Altar of the Sun, at: [39.91447, 116.43813], turn: 268, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 16, height: 1.9, terrace: [1.9, 1, 1]}, phases: [[1530, now, whole]],
+   built: "1530", text: "The sun was honoured here at the spring equinox, east of the city.", wiki: Sun_temple}
+
+# Temples and churches
+- {id: tianning, name: Pagoda of Tianning Temple, osm: w532863319, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 17, height: 57.8, eaves: 13}, phases: [[1120, now, whole]],
+   built: "1120, under the Liao", text: "The oldest building of the city, from when it was the southern capital of the Liao. Thirteen eaves of brick close together rise from a base with carved guardians.", wiki: Tianning_Temple_(Beijing)}
+- {id: fayuan, name: Fayuan Temple, at: [39.88405, 116.36380], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 15, height: 13, roof: gable, tiles: grey, terrace: [1.2, 1, 2]},
+   phases: [[696, 1442, early, {kind: dian, width: 28, depth: 16, height: 14, roof: hip, tiles: grey, terrace: [1.5, 1, 2]}], [1442, now, whole]], earlier: [Minzhong Temple, 1734],
+   built: "begun in 645 and finished in 696, rebuilt in 1442", text: "Founded by a Tang emperor in memory of the soldiers who fell in Korea. It is the oldest temple of the city still in use, and a school of Buddhism.", wiki: Fayuan_Temple}
+- {id: baiyunguan, name: White Cloud Temple, at: [39.89944, 116.33774], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 14, height: 12, roof: gable, tiles: grey, terrace: [1.2, 1, 2]},
+   phases: [[739, 1215, early, {kind: dian, width: 26, depth: 15, height: 13, roof: hip, tiles: grey, terrace: [1.5, 1, 2]}], [1228, now, whole]], earlier: [Abbey of Heavenly Eternity, 1202],
+   built: "739, rebuilt after 1215 and again under the Ming and Qing", text: "The first temple of the Daoist Quanzhen school. Its master Qiu Chuji, who had met Genghis Khan, is buried here.", wiki: White_Cloud_Temple}
+- {id: miaoying, name: White Dagoba of Miaoying Temple, at: [39.92400, 116.35710], turn: 178, rank: 1, evidence: standing,
+   shape: {kind: dagoba, base: 30, diameter: 19, height: 50.9}, phases: [[1279, now, whole]],
+   built: "1279", text: "Kublai Khan had it built by Araniko, an artist from Nepal. It is the largest dagoba of its kind in China.", wiki: Miaoying_Temple}
+- {id: niujie, name: Niujie Mosque, at: [39.88440, 116.35810], turn: 88, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 40, height: 12, roof: gable, tiles: grey, terrace: [1, 1, 2]}, phases: [[996, 1442, early], [1442, now, whole]],
+   built: "996, rebuilt in 1442 and enlarged in 1696", text: "The oldest mosque of the city, in the halls and courts of a Chinese temple. Its prayer hall looks west, towards Mecca.", wiki: Niujie_Mosque}
+- {id: dongyue, name: Dongyue Temple, at: [39.92360, 116.43770], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 16, roof: hip, tiles: green, terrace: [1.2, 1, 2]}, phases: [[1322, now, whole]],
+   built: "1319 to 1322, rebuilt in 1698", text: "A Daoist temple to the god of Mount Tai, with 76 halls for the departments of the world of the dead.", wiki: Dongyue_Temple}
+- {id: zhihua, name: Zhihua Temple, at: [39.91625, 116.42610], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 15, height: 13, roof: hip, tiles: black, terrace: [1, 1, 2]}, phases: [[1443, now, whole]],
+   built: "1443", text: "Built for a eunuch of the court, with roofs of black tiles. Its monks keep a music of the Ming.", wiki: Zhihua_Temple}
+- {id: yonghegong, name: Yonghe Temple, at: [39.94580, 116.41100], turn: 178, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 15, roof: hip, tiles: yellow, terrace: [1.5, 1, 2]}, phases: [[1694, now, whole]],
+   built: "1694 as a prince's house, a lamasery since 1744", text: "The house where the Yongzheng emperor lived as a prince, later a monastery of Tibetan Buddhism. Monks still live here.", wiki: Yonghe_Temple}
+- {id: wanfuge, name: Pavilion of Ten Thousand Happinesses, at: [39.94775, 116.41100], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 20, height: 25, roof: gable, eaves: 2, storeys: 3, tiles: yellow, terrace: [1.5, 1, 2]}, phases: [[1750, now, whole]],
+   built: "about 1750", text: "Its Buddha is 18 metres tall above the ground, carved from one trunk of white sandalwood.", wiki: Yonghe_Temple}
+- {id: confucius, name: Temple of Confucius, osm: w227782229, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 45, depth: 26, height: 23, roof: hip, eaves: 2, tiles: yellow, terrace: [2, 1, 3]},
+   phases: [[1302, 1906, early, {kind: dian, width: 35, depth: 19, height: 17, roof: hip, tiles: green, terrace: [2, 1, 3]}], [1906, now, whole]],
+   built: "1302, its hall enlarged in 1906", text: "Stones in its courts list the 51,624 men who passed the highest examination from 1313 to 1904.", wiki: Temple_of_Confucius,_Beijing}
+- {id: biyong, name: Hall of the Imperial Academy, osm: w227782231, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 18, height: 18, roof: pyramid, eaves: 2, tiles: yellow, terrace: [1.2, 1, 3]}, phases: [[1784, now, whole]],
+   built: "1784", text: "A square hall in a round pond, where the emperor lectured to the students of the Imperial Academy, founded in 1306.", wiki: Beijing_Guozijian}
+- {id: prince-gong, name: Prince Gong Mansion, at: [39.93730, 116.38000], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 15, height: 12, roof: gable, tiles: green, terrace: [1, 1, 2]}, phases: [[1777, now, whole]],
+   built: "1777 for Heshen, given to Prince Gong in 1851", text: "The largest of the princes' houses that are left, with a garden of rocks and ponds behind it.", wiki: "Prince_Gong's_Mansion"}
+- {id: nantang, name: Cathedral of the Immaculate Conception, osm: w442394489, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 48, height: 19, facade: true}, phases: [[1650, 1900, early, {kind: church, width: 18, depth: 36, height: 15}], [1904, now, whole]],
+   built: "1650 on the place of Matteo Ricci's chapel of 1605, rebuilt in 1904", text: "The oldest Catholic church of the city, called the South Church. It was burned in 1900 by the Boxers.", wiki: Cathedral_of_the_Immaculate_Conception,_Beijing}
+- {id: dongtang, name: Saint Joseph's Church, osm: w85902975, turn: 268, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 52, height: 17, facade: true}, phases: [[1655, 1900, early, {kind: church, width: 16, depth: 34, height: 14}], [1905, now, whole]],
+   built: "1655, rebuilt in 1904", text: "The East Church, on Wangfujing. It stands on the house of the Jesuit Johann Adam Schall.", wiki: "St._Joseph's_Church,_Beijing"}
+- {id: beitang, name: Church of the Saviour, osm: w442393124, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 84, height: 18, towers: [31, 31]}, phases: [[1888, now, whole]],
+   built: "1887 to 1888", text: "The North Church, in Gothic style. In 1900 some 3,400 people held out in it for two months against the Boxers.", wiki: "Church_of_the_Saviour,_Beijing"}
+- {id: huguang, name: Huguang Guild Hall, at: [39.88800, 116.37760], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 22, height: 13, roof: gable, tiles: grey, terrace: [0.6, 1, 1]}, phases: [[1807, now, whole]],
+   built: "1807", text: "A club and inn for people of Hunan and Hubei. Peking opera was played on its stage, and it still is.", wiki: Huguang_Guild_Hall}
+- {id: dazhongsi, name: Great Bell Temple, at: [39.96650, 116.33780], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 17, height: 17, roof: pyramid, eaves: 2, tiles: green, terrace: [2, 1, 3]}, phases: [[1733, now, whole]],
+   built: "1733", text: "Its bell of 46 tonnes, cast in the early 15th century, is covered with Buddhist texts.", wiki: Big_Bell_Temple}
+
+# The gardens of the emperors in the west
+- {id: foxiangge, name: Tower of Buddhist Incense, osm: w43977851, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 22, height: 41, eaves: 4, style: storeys, tiles: yellow}, phases: [[1758, 1860, whole], [1891, now, whole]],
+   built: "about 1758, burned in 1860 and rebuilt in 1891", text: "An eight-sided tower on Longevity Hill, over Kunming Lake. The Empress Dowager Cixi rebuilt the garden with money meant for the navy.", wiki: Summer_Palace}
+- {id: dashuifa, name: Great Fountain of the Old Summer Palace, at: [40.00830, 116.30940], turn: 178, rank: 2, evidence: standing,
+   shape: {kind: church, width: 40, depth: 25, height: 16, facade: true}, phases: [[1759, 1860, whole], [1860, now, ruin]],
+   built: "1759", text: "Jesuits designed palaces and fountains in European style for the Qianlong emperor. British and French troops burned the garden in 1860, and its stones lie where they fell.", wiki: Old_Summer_Palace}
+- {id: zhengda-guangming, name: Hall of Uprightness and Honour, at: [40.00320, 116.29560], turn: 178, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 36, depth: 20, height: 15, roof: gable, tiles: grey, terrace: [1.5, 1, 2]}, phases: [[1725, 1860, whole]],
+   built: "about 1725", text: "The audience hall of the Old Summer Palace, where the emperors of the 18th century spent most of the year.", wiki: Old_Summer_Palace}
+
+# The 20th century
+- {id: qianmen-station, name: Qianmen railway station, osm: w925188503, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [-22, 6], side: 8, height: 32}]}, phases: [[1906, now, whole]],
+   built: "1906", text: "The station of the line to Tianjin, built beside the gate. Trains stopped here until 1959. It is a museum of the railway today.", wiki: Zhengyangmen}
+- {id: red-building, name: Red Building of Peking University, osm: w187204004, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles}, phases: [[1918, now, whole]],
+   built: "1918", text: "The university's library and classrooms. Mao Zedong worked here as an assistant librarian, and students set out from here on 4 May 1919.", wiki: Peking_University}
+- {id: boya, name: Boya Pagoda, osm: w240825562, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 8, height: 37, eaves: 13}, phases: [[1924, now, whole]],
+   built: "1924", text: "A water tower for Yenching University in the shape of a pagoda, beside Weiming Lake. Peking University has used the campus since 1952.", wiki: Peking_University}
+- {id: tsinghua-auditorium, name: Grand Auditorium of Tsinghua University, osm: w33457842, turn: 178, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 26, height: 20, dome: 10, surface: brick}, phases: [[1920, now, whole]],
+   built: "1917 to 1920", text: "Built with money that the United States returned from the indemnity for the Boxer war.", wiki: Tsinghua_University}
+- {id: monument, name: Monument to the People's Heroes, osm: r8847722, turn: 178, rank: 1, evidence: standing,
+   shape: {kind: stele, width: 9, depth: 4.4, height: 37.9, terrace: [52, 4]}, phases: [[1958, now, whole]],
+   built: "1952 to 1958", text: "A stone 38 metres tall in the middle of Tiananmen Square, for those who died in the revolutions of the century before 1949.", wiki: Monument_to_the_People's_Heroes}
+- {id: great-hall, name: Great Hall of the People, osm: r8848388, turn: 88, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 46.5, wall: marble, storey: 9, roof: flat}, phases: [[1959, now, whole]],
+   built: "1958 to 1959, in ten months", text: "The seat of the National People's Congress, on the west side of Tiananmen Square. Its main hall seats 10,000.", wiki: Great_Hall_of_the_People}
+- {id: museum, name: National Museum of China, osm: r8607825, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: travertine, storey: 8, roof: flat}, phases: [[1959, now, whole]],
+   built: "1959, enlarged 2007 to 2011", text: "Facing the Great Hall across the square. It was the Museum of Chinese History and of the Revolution until 2003.", wiki: National_Museum_of_China}
+- {id: mausoleum, name: Mausoleum of Mao Zedong, osm: r8848142, turn: 358, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 33.6, wall: marble, storey: 11, roof: flat}, phases: [[1977, now, whole]],
+   built: "1976 to 1977", text: "Mao's body lies in a crystal coffin in its middle hall, near where the Gate of China stood.", wiki: Chairman_Mao_Memorial_Hall}
+- {id: beijing-station, name: Beijing railway station, osm: r7033336, turn: 358, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 7, roof: flat, towers: [{at: [-32, -12], side: 10, height: 43}, {at: [32, -12], side: 10, height: 43}]}, phases: [[1959, now, whole]],
+   built: "1959", text: "One of the Ten Great Buildings of 1959, with two clock towers under Chinese roofs. It was built in a year.", wiki: Beijing_railway_station}
+- {id: minzu, name: Cultural Palace of Nationalities, osm: w521039212, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 26, height: 67, roof: pyramid, eaves: 2, tiles: green, walls: grey}, phases: [[1959, now, whole]],
+   built: "1959", text: "A tower of 13 floors under a roof of green tiles, for the peoples of China. One of the Ten Great Buildings.", wiki: Cultural_Palace_of_Nationalities}
+- {id: military-museum, name: Military Museum, osm: r963097, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, storey: 6, roof: flat, towers: [{at: [0, 0], side: 20, height: 94.7}]}, phases: [[1959, now, whole]],
+   built: "1959", text: "The museum of the People's Liberation Army, with the army's star on its tower.", wiki: Military_Museum_of_the_Chinese_People's_Revolution}
+- {id: exhibition-center, name: Beijing Exhibition Center, osm: w72725678, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 7, roof: flat, towers: [{at: [0, 40], side: 14, height: 87}]}, phases: [[1954, now, whole]],
+   built: "1954", text: "Built in the Soviet style for an exhibition of the Soviet Union, with a gilded spire and a star.", wiki: Beijing_Exhibition_Center}
+- {id: workers-stadium, name: Workers' Stadium, at: [39.92949, 116.44100], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 282, width: 208, height: 25, field: [180, 120]}, phases: [[1959, 2020, whole], [2023, now, whole, {kind: stadium, length: 290, width: 218, height: 33, field: [168, 112], roof: true}]],
+   built: "1959, rebuilt 2020 to 2023", text: "Built for the tenth year of the People's Republic. It was the main ground of the Asian Games of 1990.", wiki: Workers'_Stadium}
+- {id: national-stadium, name: National Stadium, osm: w152301551, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: nest, length: 333, width: 294, height: 69, field: [190, 130]}, phases: [[2008, now, whole]],
+   built: "2003 to 2008", text: "Called the Bird's Nest for its lattice of steel. The Olympic Games of 2008 and the Winter Games of 2022 began and ended here.", wiki: Beijing_National_Stadium}
+- {id: water-cube, name: National Aquatics Center, osm: w29201257, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: block, width: 177, depth: 177, height: 31, style: glass}, phases: [[2008, now, whole]],
+   built: "2003 to 2008", text: "The Water Cube, clad in cushions of plastic that look like bubbles. Michael Phelps won eight gold medals in it.", wiki: Water_Cube}
+- {id: ncpa, name: National Centre for the Performing Arts, osm: w4974233, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: egg, width: 212, depth: 144, height: 46}, phases: [[2007, now, whole]],
+   built: "2001 to 2007", text: "A dome of titanium and glass in a lake, west of the Great Hall, with an opera, a concert hall and a theatre.", wiki: National_Centre_for_the_Performing_Arts_(China)}
+- {id: cctv, name: CCTV Headquarters, osm: r7820447, turn: 45, rank: 1, evidence: standing,
+   shape: {kind: loop, width: 160, depth: 160, height: 234}, phases: [[2012, now, whole]],
+   built: "2004 to 2012", text: "Two leaning towers joined at the foot and at the top, for China's state television.", wiki: CCTV_Headquarters}
+- {id: cctv-tower, name: Central Radio and TV Tower, osm: w403383764, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tvtower, diameter: 30, height: 405, pod: [221, 257, 40]}, phases: [[1992, now, whole]],
+   built: "1987 to 1992", text: "A tower of 405 metres for radio and television, with a revolving restaurant near its top.", wiki: Central_Radio_and_Television_Tower}
+- {id: citic, name: CITIC Tower, osm: w599547918, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 78, depth: 78, height: 528, form: flared}, phases: [[2018, now, whole]], earlier: [China Zun, 2018],
+   built: "2013 to 2018", text: "The tallest building of the city, shaped like a zun, an old bronze vessel for wine.", wiki: CITIC_Tower}
+- {id: cwtc3, name: China World Trade Center Tower III, at: [39.91195, 116.45490], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 55, depth: 55, height: 330, form: peaked}, phases: [[2010, now, whole]],
+   built: "2005 to 2010", text: "The tallest building of Beijing until 2018.", wiki: China_World_Trade_Center_Tower_III}
+- {id: west-station, name: Beijing West railway station, osm: w30680817, turn: 178, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 120, depth: 50, base: 52, height: 92, hall: [44, 30], tiles: green, walls: grey, upper: red, arches: 1}, phases: [[1996, now, whole]],
+   built: "1993 to 1996", text: "One of the largest stations of Asia, built as a gate with a hall of three roofs on top.", wiki: Beijing_West_railway_station}
+
+# Lost capitals
+- {id: daan, name: Hall of Great Peace, at: [39.87964, 116.34308], turn: 178, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 55, depth: 30, height: 28, roof: hip, eaves: 2, tiles: green, terrace: [3, 2, 4]}, phases: [[1153, 1215, whole]],
+   built: "about 1153", text: "The main hall of the palace of the Jin in Zhongdu, built in the style of the Song palace at Kaifeng. Its size and look are guesses.", wiki: Zhongdu}
+- {id: yingtianmen, name: Gate of Heaven's Answer, at: [39.87300, 116.34300], turn: 178, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 50, depth: 25, base: 9, height: 25, hall: [38, 16], tiles: green, walls: red, arches: 3}, phases: [[1153, 1215, whole]],
+   built: "about 1153", text: "The south gate of the Jin palace. Its place and look are guesses.", wiki: Zhongdu}
+- {id: daming, name: Hall of Great Brilliance, at: [39.91750, 116.39070], turn: 178, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 62, depth: 36, height: 30, roof: hip, eaves: 2, tiles: yellow, terrace: [3, 3, 4]}, phases: [[1274, 1368, whole]],
+   built: "1273 to 1274", text: "The throne hall of Kublai Khan's palace in Khanbaliq, under the Forbidden City of today. Marco Polo wrote of its gold and silver. Its place and look are estimates.", wiki: Dadu_(Beijing)}
+- {id: lizhengmen, name: Lizhengmen of Khanbaliq, at: [39.90760, 116.39120], turn: 178, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 22, base: 11, height: 28, hall: [30, 14], tiles: grey, walls: earth, arches: 3}, phases: [[1270, 1419, whole]],
+   built: "about 1270", text: "The middle gate in the south wall of Khanbaliq, about where Chang'an Avenue runs.", wiki: Dadu_(Beijing)}

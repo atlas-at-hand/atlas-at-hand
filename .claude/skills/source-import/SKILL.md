@@ -200,6 +200,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The whole country from Geofabrik, as it was on 1 January 2026. The western suburbs of Athens have streets but few houses: from Perama to Korydallos about one in ten of those that Overture has, and in Haidari about half. Compare the outlines with the built ground of GHS-BUILT-S per square kilometre before trusting an extract, because the map looks whole from its streets.
 - Ruins and foundations are tagged `building` too, so leave out what lies on a `historic=archaeological_site`, or it becomes a block of flats.
 
+### openstreetmap-beijing-2026
+
+- The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
+- The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -219,4 +224,5 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - For cities where OpenStreetMap has few houses. `atlas.importers.overture` cuts one city's box out of a worldwide release, which takes about 2 minutes, and stores it as one Parquet file. To add a city, give it a line in `AREAS` and a source record. `atlas fetch` prints how many outlines come from which dataset under which licence, and the record must name them all.
 - Overture deletes a release after about two months. Pin the newest one for a new city, and leave the other cities on theirs. Once a release is gone, the stored file cannot be fetched again, so keep `data/raw/`.
 - Outlines found by programs join houses that share a wall, so cut the large ones into lots. They carry no use, and almost never a height or a number of floors.
+- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it. Credit the authors by name.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.

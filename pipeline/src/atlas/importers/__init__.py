@@ -28,6 +28,7 @@ from atlas.importers import (
     legacy_vegetation,
     osm_greece,
     os_terrain50,
+    osm_beijing,
     osm_egypt,
     osm_idf,
     osm_london,
@@ -68,6 +69,7 @@ DOWNLOADS = {
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
+    osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
@@ -90,6 +92,7 @@ IN_REPOSITORY = {
     "athens": lambda: REPO / "content" / "athens",
     "london": lambda: REPO / "content" / "london",
     "cairo": lambda: REPO / "content" / "cairo",
+    "beijing": lambda: REPO / "content" / "beijing",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

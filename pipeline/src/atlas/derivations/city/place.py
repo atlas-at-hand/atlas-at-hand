@@ -41,6 +41,9 @@ ATHENS = City("athens", 37.9715, 23.7260)
 LONDON = City("london", 51.5085, -0.1050)
 # Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
+# South-west of the Forbidden City, so that the Jin capital Zhongdu, the walls of the Yuan to the north and the Ming outer
+# city all lie on its ground.
+BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
