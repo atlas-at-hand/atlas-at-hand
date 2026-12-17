@@ -13,6 +13,8 @@ houses whatever worker takes a block.
 
 from __future__ import annotations
 
+import dataclasses
+
 import gc
 import multiprocessing
 from collections.abc import Iterator
@@ -314,20 +316,24 @@ def _hut(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np
 
 
 def medieval(buildings: list[Building], until: int) -> list[Building]:
-    """Before Ieyasu came, the town was of low houses under roofs of thatch or boards, whatever stood there later.
-    A larger outline, or one around a yard, holds one such house in its middle."""
+    """Before Ieyasu came, the town was of low houses under roofs of thatch or boards, whatever stood there later. They
+    give way to the later house within 50 years of his coming. A larger outline, or one around a yard, holds one such
+    house in its middle."""
     out = []
     for b in buildings:
         if b.start >= until or b.kind == "hut":
             out.append(b)
             continue
+        change = min(b.end, until + b.seed % 50)
         shape = b.shape
         if shape.interiors or shape.area > 220:
             corners = box_around(shape)
             turn = float(np.degrees(np.arctan2(*(corners[1] - corners[0]))))
             middle = shape.representative_point() if shape.interiors else shape.centroid
             shape = shapely.geometry.polygon.orient(place.rectangle(middle.x, middle.y, 12 + b.seed % 6, 8 + b.seed % 3, turn))
-        out.append(roofed(Building(shape, "hut", 2.6 + (b.seed % 9) * 0.1, b.start, b.end, seed=b.seed, paved=False), 1.0))
+        out.append(roofed(Building(shape, "hut", 2.6 + (b.seed % 9) * 0.1, b.start, change, seed=b.seed, paved=False), 1.0))
+        if b.end > change:
+            out.append(dataclasses.replace(b, start=change))
     return out
 
 

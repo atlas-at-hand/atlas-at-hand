@@ -156,3 +156,11 @@ def test_rice_fields_lie_on_the_valley_floor_in_many_small_fields():
             ring = np.array(ring) + place.spot(at)
             assert shapely.Polygon(ring).area < 800
             assert z >= hill.at(ring[:, 0], ring[:, 1]).max()
+
+
+def test_houses_before_1590_are_low_and_give_way_to_the_later_ones():
+    shop = Building(shapely.box(0, 0, 8, 12), "machiya", 7.0, 1400, 1700, seed=1234)
+    hut, later = fabric.medieval([shop], 1590)
+    assert hut.kind == "hut" and hut.height < 4 and hut.start == 1400 and 1590 <= hut.end < 1640
+    assert later.kind == "machiya" and later.start == hut.end and later.end == 1700
+    assert fabric.medieval([Building(shapely.box(0, 0, 8, 12), "machiya", 7.0, 1600, 1700)], 1590)[0].kind == "machiya"
