@@ -24,6 +24,7 @@ from atlas.derivations import city
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.kyoto import fabric as kyoto_fabric
+from atlas.derivations.kyoto import noise as kyoto_noise
 from atlas.derivations.kyoto import waters
 from atlas.derivations.nara import fabric, grid, modern, trees
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_kansai
@@ -33,6 +34,12 @@ INPUTS = (osm_kansai.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, 
 # Houses from before this year belong to the towns that could fall empty again, as the capital did. What was built later
 # grew into today's city: the Edo period's Nara and Kōriyama begin in this year (content/nara/geography.yaml).
 LATER = 1580
+# Temples inside the Edo towns keep houses off their ground from this year (_temples).
+TEMPLES = 1600
+# The fringe of an Edo town: how deep it reaches in, and how far beyond its drawn edge it begins, in metres (_ragged).
+FRINGE = (170.0, 40.0)
+# From how far behind the nearest lane lots of the Edo towns become gardens, to how far all but a few are (_ragged).
+BEHIND = (22.0, 45.0)
 # The codes of the older cover start in 390 and have steps of 7 years.
 OLD_YEARS = (390, 7)
 # Today's streets through the old town were widened and paved from this year. Before it they are of earth.
@@ -63,7 +70,8 @@ UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years of most houses since then are "
     "estimates. The plan of Heijō-kyō is placed to within a few tens of metres; the widths of its lesser streets are rounded. How "
     "full each ward and town was, which blocks held mansions, and how fast the capital emptied after 784 are guesses. Nara lost "
-    "a third of its people between 1700 and 1857, but its houses do not thin out here. The palace's "
+    "a third of its people between 1700 and 1857; which lots fell empty is a guess. The edges of the Edo towns are ragged by rule, "
+    "and the trees in the yards of old houses are placed by rule. The palace's "
     "halls stand where digs and the rebuilt halls put them, but the look of those that are not rebuilt is a reconstruction. "
     "Kuni-kyō is drawn from its hall and a guessed town. The rivers keep today's beds, though the Saho and the Akishino were moved "
     "for the capital and later. The fields' squares follow the old plan everywhere, though outside the capital the fields of the "
@@ -97,7 +105,7 @@ def _nara(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old_water = shapely.union_all([shape for until, shape in water.ages if until < 1950])
     closed = shapely.union_all([old_water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
     cuts = [*kyoto_fabric.cleared_ways(features, rail=RAILWAY), (shapely.union_all([s for s, _ in green]), 1950)]
-    geography = {**geography, "gardens": [*geography["gardens"], *_groves(geography, features)]}
+    geography = {**geography, "gardens": [*geography["gardens"], *_groves(geography, features), *_temples(geography, features)]}
     # Today's houses, those of Heijō-kyō and those of the towns take minutes, so forked copies of this process make them
     # beside the rest, the towns one quarter each.
     SHARED.update(data_dir=data_dir, features=features, geography=geography, closed=closed, cuts=cuts, taken={e["osm"] for e in entries if "osm" in e})
@@ -122,7 +130,7 @@ def _nara(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     # Farmhouses stand in their gardens and fields, not on trodden ground.
     farms = [dataclasses.replace(b, paved=False) for b in kyoto_fabric.villages(geography, closed, features)]
-    later = [*farms, *(b for made in made_towns for b in made.result())]
+    later = [*farms, *_ragged([b for made in made_towns for b in made.result()], geography, features)]
     near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in geography["towns"]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"]),
                               grid.outline().buffer(300)])
@@ -136,7 +144,7 @@ def _nara(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     houses = [*standing, *landmarks.replaced(before, standing)]
     # A palace leaves bare ground behind, not grass, until the fields take it.
     palaces = [(shape, start, end) for shape, start, end in taken if start < LATER and end < 1500]
-    ground.write_cover(folder / "cover.webp", houses, [*paved, *palaces], later=LATER, old_years=OLD_YEARS, gaps=7)
+    ground.write_cover(folder / "cover.webp", houses, [*paved, *palaces], later=LATER, old_years=OLD_YEARS, gaps=5)
     _green_yards(folder / "cover.webp", houses, geography)
     ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], fields)
 
@@ -235,6 +243,45 @@ def _groves(geography: dict, features: list) -> list[dict]:
             area = [[lat, lon] for lon, lat in shape.exterior.coords[:-1]]
         out.append({"name": hall["name"], "spread": spread, "from": since, "to": "now", "area": area})
     return out
+
+
+def _temples(geography: dict, features: list) -> list[dict]:
+    """The grounds of the lesser temples and shrines inside the towns of the Edo period, as gardens from TEMPLES on:
+    the towns kept them free of houses, with trees among their halls."""
+    towns = shapely.prepared.prep(shapely.union_all([place.area(e["area"]) for e in geography["towns"] if e["style"] != "itaya"]))
+    halls = {hall["osm"] for hall in geography["halls"]}
+    out = []
+    for f in features:
+        if f.tags.get("amenity") != "place_of_worship" or f.id in halls or not f.shape.geom_type.endswith("Polygon"):
+            continue
+        shape = place.plane(f.shape)
+        if 300 < shape.area < 30_000 and towns.contains(shape.representative_point()):
+            part = max(shapely.get_parts(shapely.make_valid(f.shape)), key=lambda p: p.area)
+            area = [[lat, lon] for lon, lat in part.exterior.coords[:-1]]
+            out.append({"name": f.tags.get("name", f.id), "spread": 160, "from": TEMPLES, "to": "now", "area": area})
+    return out
+
+
+def _ragged(houses: list, geography: dict, features: list) -> list:
+    """Houses of the Edo period's towns near their drawn edge stand only where a smooth random field allows, so that a town
+    ends in a ragged fringe of houses and gardens rather than on a line. Those along the roads out of a town stay. Deep
+    inside a block, away from the lanes, most lots are gardens and plots of vegetables behind the houses on the street."""
+    edge = shapely.union_all([place.area(e["area"]) for e in geography["towns"] if e["style"] != "itaya"])
+    late = [b for b in houses if b.kind in ("machiya", "yashiki")]
+    if not late:
+        return houses
+    middles = shapely.points(np.array([b.shape.centroid.coords[0] for b in late]))
+    away = shapely.distance(edge.boundary, middles) * np.where(shapely.contains(edge, middles), 1, -1)
+    x, y = shapely.get_coordinates(middles).T
+    keep = (away < -FRINGE[1]) | ((away + FRINGE[1]) / FRINGE[0] + 0.9 * (kyoto_noise.share(x, y, 180, 1631) - 0.5) > 0.2)
+    near = shapely.prepared.prep(edge.buffer(200))
+    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in kyoto_fabric.LANES | kyoto_fabric.WIDE]
+    lanes = shapely.union_all([line for line in lines if near.intersects(line)])
+    behind = shapely.distance(lanes, middles)
+    rng = np.random.default_rng(1700)
+    keep &= rng.random(len(late)) > np.interp(behind, BEHIND, (0.0, 0.85))
+    dropped = {id(b) for b, kept in zip(late, keep, strict=True) if not kept}
+    return [b for b in houses if id(b) not in dropped]
 
 
 SHARED: dict = {}
