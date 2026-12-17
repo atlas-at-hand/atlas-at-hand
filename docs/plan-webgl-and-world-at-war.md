@@ -450,7 +450,7 @@ A capital of Mats's choice after the ten, from the Neva delta in 1000 CE to toda
 - **What is known:** 112 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap, among them the Winter Palace in its three colours, Saint Isaac's, the Kazan Cathedral, Smolny and the Peter and Paul Cathedral with its spire. About 150 lesser churches have their place and size from the map. Today's streets, water and 63,000 house outlines are OpenStreetMap's, and many houses have their floors there.
 - **What is estimated:** every house that is gone. Log houses, and plastered brick ones where and when brick was required, stand along today's streets from the year the town reached a place, which is drawn by hand for eight dates. The fires of 1737 and 1862, the flood of 1824 and the firewood of the siege end some of them. Nyen and the villages are laid out by rule where later maps and names put them. The land won from the Gulf, the canals that were dug and filled and the moats are drawn by hand. Only 3,000 of today's houses have a year in the map, so the rest take one from rules and satellites. The city's register of house years could not be reached and is not used.
 - **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (2.5 to 2.6 ms a frame, 3.5 to 5.3 million triangles) and on a large sharp screen (2.8 to 3.7 ms, 3.8 to 6 million). The town of 1850 to 1910 has the most triangles. It has not been measured on an M1 or a real phone.
-- **Size:** 19 MB on disk for all dates. Deriving takes about 9 minutes.
+- **Size:** 19 MB on disk for all dates. Deriving takes about 10 minutes.
 
 ## Not decided here
 
