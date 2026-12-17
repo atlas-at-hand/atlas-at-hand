@@ -67,6 +67,10 @@ XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 SEOUL = City("seoul", 37.5690, 127.0060, first=-3999)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
+# The Admiralty, from which the three avenues fan out, so that Nyenschantz on the Okhta, the land won from the Gulf west of
+# Vasilievsky Island, Lakhta and the Kirov Works all lie on its ground. The town began in 1703, but Swedes and Novgorodians
+# were in the delta before.
+ST_PETERSBURG = City("st_petersburg", 59.9375, 30.3100, first=1000)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
 TOKYO = City("tokyo", 35.6850, 139.7600)
 # West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of

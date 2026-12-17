@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'st_petersburg';
 
 export interface City {
   id: CityId;
@@ -106,6 +106,11 @@ export const CITIES: readonly City[] = [
     // From over Namsan's south side, with Namsan Tower in front and the old city, the palaces and Bugaksan behind.
     id: 'seoul', lat: 37.569, lon: 127.006, reach: 13_000,
     home: { lat: 37.562, lon: 126.986, height: 4_600, tilt: 58, heading: -8 },
+  },
+  {
+    // From over the Neva west of the Spit, with the Admiralty and the Winter Palace on the right and the fortress on the left.
+    id: 'st_petersburg', lat: 59.9375, lon: 30.31, reach: 13_000,
+    home: { lat: 59.9395, lon: 30.2945, height: 3_600, tilt: 59, heading: 75 },
   },
 ];
 
