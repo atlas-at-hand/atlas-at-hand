@@ -35,14 +35,20 @@ def plant(green: list, avenues: list, geography: dict, valley: BaseGeometry, wat
     rng = trees.rng
     trees.parks(green, {"round": 0.6, "pine": 0.25, "cypress": 0.15})
     trees.avenues(avenues)
+    # The courts of a landmark lie inside its ground, where no tree would stand, so their trees are kept apart.
+    inside = []
     for garden in geography["gardens"]:
         shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 200)), rng):
             kind = "cypress" if rng.random() < 0.25 else "round"
-            trees.add(x, y, rng.uniform(7, 14), kind, first + int(rng.integers(0, 25)), min(last + int(rng.integers(0, 30)), place.NOW))
+            tall, start, end = rng.uniform(7, 14), first + int(rng.integers(0, 25)), min(last + int(rng.integers(0, 30)), place.NOW)
+            if garden.get("court"):
+                inside.append((round(x, 1), round(y, 1), round(float(tall) * 0.6, 1), TREES[kind], start, end))
+            else:
+                trees.add(x, y, tall, kind, start, end)
     orchards(trees, valley, standing)
     rows = dry(trees.all(), waters)
-    return np.concatenate([rows, courts(buildings, np.random.default_rng(1154))])
+    return np.concatenate([rows, courts(buildings, np.random.default_rng(1154)), np.array(inside, float).reshape(-1, 6)])
 
 
 def orchards(trees: Planting, valley: BaseGeometry, standing: list[Building]) -> None:
