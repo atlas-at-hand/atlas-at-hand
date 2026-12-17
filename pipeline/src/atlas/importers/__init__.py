@@ -4,7 +4,7 @@ Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
 from atlas.importers import (
-    africa_6k,
+    africa_biome_latitudes,
     alpage,
     apur_buildings,
     beyer,
@@ -18,16 +18,15 @@ from atlas.importers import (
     gebco,
     ghsl_built,
     ghsl_height,
-    glac1d,
     glacial_pollen,
     glomap,
     hyde,
-    ice6g_c,
-    ice6g_c_1deg,
+    ice7g_na,
     ign_ground,
     inegi_ground,
     istat_2011,
     legacy_vegetation,
+    namphora,
     osm_greece,
     os_terrain50,
     osm_austria,
@@ -52,10 +51,10 @@ from atlas.importers import (
     osm_syria,
     osm_turkey,
     overture,
+    paleomist,
     plateau,
     plateau_kyoto,
     sahara_edge,
-    sahara_hydrology,
     sea_ice_index,
     tinitaly,
     voa_build_period,
@@ -65,7 +64,7 @@ from atlas.importers import (
 from atlas.paths import REPO
 
 DOWNLOADS = {
-    africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
+    africa_biome_latitudes.SOURCE_ID: africa_biome_latitudes.DOWNLOADS,
     alpage.SOURCE_ID: alpage.DOWNLOADS,
     apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
@@ -79,16 +78,16 @@ DOWNLOADS = {
     gebco.SOURCE_ID: gebco.DOWNLOADS,
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
     ghsl_height.SOURCE_ID: ghsl_height.DOWNLOADS,
-    ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
-    ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
+    ice7g_na.SOURCE_ID: ice7g_na.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
     inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
-    glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
+    paleomist.SOURCE_ID: paleomist.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    namphora.SOURCE_ID: namphora.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
     osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
@@ -116,7 +115,6 @@ DOWNLOADS = {
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
-    sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
@@ -149,6 +147,5 @@ IN_REPOSITORY = {
     "fez": lambda: REPO / "content" / "fez",
 }
 
-# Files fetched at the same time, where not the default. The Wayback Machine answers
-# several connections at once with 429.
-WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}
+# Files fetched at the same time, where not the default.
+WORKERS = {apur_buildings.SOURCE_ID: 2}

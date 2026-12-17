@@ -189,6 +189,17 @@ def test_a_grid_switches_to_the_other_surface_under_the_mask():
     np.testing.assert_array_equal(grid.rows(1, 3), [[0] * 8, [1, 1, 0, 0, 0, 0, 1, 1]])
 
 
+def test_ice7g_base_takes_the_sub_ice_grid_only_where_gebco_ice_floats():
+    from atlas.terrain_tiles import ice7g_grid
+
+    # One model cell of floating ice over four GEBCO cells: a shelf 40 m high over 600 m of sea,
+    # grounded ice 300 m high on ground 500 m deep, open sea, and land.
+    surface = np.array([[40, 300], [-200, 100]], np.int16)
+    sub_ice = np.array([[-600, -500], [-200, 100]], np.int16)
+    grid = ice7g_grid(surface, sub_ice, np.array([[True]]))
+    np.testing.assert_array_equal(grid.rows(0, 2), [[-600, 300], [-200, 100]])
+
+
 def test_the_inspector_reads_a_sets_own_raster_first():
     assert base_paths("surface") == ("terrain/surface.tif",)
     assert base_paths("sub-ice") == ("terrain/sub-ice.tif", "terrain/surface.tif")

@@ -49,8 +49,8 @@ def to_north_up(grid: np.ndarray, lat: np.ndarray, lon: np.ndarray) -> tuple[np.
     """Turn a south-to-north, 0-to-360 grid into a north-up grid starting at -180.
 
     Placement follows the coordinate values as written: latitude values are cell
-    centres, and longitude values are cell west edges. That matches ICE-6G_C's
-    10-minute files, whose registration is undocumented.
+    centres, and longitude values are cell west edges. Grids whose longitudes are
+    cell centres pass them half a cell to the west.
     """
     # Steps come from the grid size. Coordinates stored as float32 drift from
     # them by a few millionths of a degree, so they are checked, not used.

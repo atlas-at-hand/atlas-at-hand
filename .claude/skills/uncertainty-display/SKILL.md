@@ -12,7 +12,7 @@ Source rules: `docs/spec.md` sections 3 and 4.
 Every record belongs to exactly one class, and each class has its own legend and symbol:
 
 - **Observation** is mapped or dated evidence, such as a core, a dated shoreline or a surveyed channel. Point observations live in `ObservationSet` in `pipeline/src/atlas/catalogue.py`, not `Product`. Their residuals against a model are derived estimates and stay in each record's `models` field, labelled as the model's value.
-- **Reconstruction** is a published model or map, such as ICE-6G_C or GLAC-1D.
+- **Reconstruction** is a published model or map, such as ICE-7G_NA or PaleoMIST.
 - **Derived estimate** is anything the atlas computes, such as an anomaly-method terrain, a modelled drainage network or a time interpolation. It always names its method. `atlas.derivations.common.product_common` defaults to this class, and a derivation must opt in to `reconstruction`.
 
 ## Uncertainty states
