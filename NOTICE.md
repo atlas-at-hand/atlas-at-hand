@@ -252,3 +252,13 @@ Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/cusco/` are the atlas's
 own.
+
+The houses, streets, canals and trees of Amsterdam (`amsterdam/` in a release)
+are derived from OpenStreetMap, under the Open Database License, whose buildings
+in the Netherlands carry the years of the Basisregistratie Adressen en Gebouwen
+(BAG, Kadaster, CC0). The heights and roofs of the buildings come from the 3D BAG,
+© 3DBAG by tudelft3d and 3DGI (CC BY 4.0, https://3dbag.nl), changed: the atlas
+takes one height and one kind of roof for each building. The heights of the
+ground come from the Actueel Hoogtebestand Nederland, AHN5 (CC0), with its holes
+filled. The texts, landmarks and outlines in `content/amsterdam/` are the
+atlas's own.

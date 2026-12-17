@@ -75,6 +75,9 @@ ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
 # The Plaza de Armas, the Inca Haukaypata, so that Sacsayhuamán, Tambomachay and the valley down to San Jerónimo lie on
 # its ground. The valley floor lies 3,300 to 3,400 m up and the hills reach 4,430 m.
 CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
+# The Dam, so that Zaandam, Schiphol, the Bijlmer, IJburg and the castle of Muiden all lie on its ground. Much of it lies
+# below the sea, down to about 6 metres in the polders, which the default `low` holds.
+AMSTERDAM = City("amsterdam", 52.3731, 4.8926, first=1000)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

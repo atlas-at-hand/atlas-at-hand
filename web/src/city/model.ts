@@ -306,6 +306,8 @@ export type Shape =
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
   /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  /** Amsterdam (amsterdam.ts). A windmill of eight sides on a foot of brick `base` high, thatched or of `brick`, with sails `sails` from tip to tip. */
+  | { kind: 'windmill'; diameter: number; height: number; base?: number; sails?: number; brick?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

@@ -125,6 +125,10 @@ const STYLES: Style[] = [
   style(MATERIAL.blocks, 0, 0, some('#9d978b', '#a8a092', '#918c83', '#b0a898', '#978e80', '#a39b8b'), {
     roof: MATERIAL.thatch, roofs: some('#a88f5f', '#9a8452', '#b39b6b', '#9e8657', '#a48a5a'), flats: some('#7f7a71', '#888277', '#77736b'),
   }),
+  // canal (the narrow houses of Amsterdam: dark brick, a few fronts painted, white window frames close together, roofs of
+  // red and black glazed tiles)
+  style(MATERIAL.windows, 2.1, 3.1, some('#6f3f30', '#7c4836', '#5f3a2e', '#86513c', '#6a4534', '#e9e4d8', '#3f3d3b', '#8d5a43', '#74493a', '#d8d0c0'),
+    { tiled: 92, roofs: some('#8e4a37', '#9c563f', '#3b3836', '#47423e', '#7f4434', '#5a5856'), flats: some('#5e5a55', '#6a645d', '#55524e') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

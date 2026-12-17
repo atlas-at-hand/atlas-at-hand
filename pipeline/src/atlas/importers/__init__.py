@@ -5,6 +5,8 @@ Quirks of each source are in .claude/skills/source-import/SKILL.md.
 
 from atlas.importers import (
     africa_6k,
+    ahn,
+    bag3d,
     alpage,
     apur_buildings,
     beyer,
@@ -41,6 +43,7 @@ from atlas.importers import (
     osm_kanto,
     osm_london,
     osm_mexico,
+    osm_netherlands,
     osm_moscow,
     osm_peru,
     osm_rome,
@@ -61,6 +64,8 @@ from atlas.paths import REPO
 
 DOWNLOADS = {
     africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
+    ahn.SOURCE_ID: ahn.DOWNLOADS,
+    bag3d.SOURCE_ID: bag3d.DOWNLOADS,
     alpage.SOURCE_ID: alpage.DOWNLOADS,
     apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
@@ -97,6 +102,7 @@ DOWNLOADS = {
     osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
+    osm_netherlands.SOURCE_ID: osm_netherlands.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_peru.SOURCE_ID: osm_peru.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
@@ -132,8 +138,9 @@ IN_REPOSITORY = {
     "tokyo": lambda: REPO / "content" / "tokyo",
     "kyoto": lambda: REPO / "content" / "kyoto",
     "cusco": lambda: REPO / "content" / "cusco",
+    "amsterdam": lambda: REPO / "content" / "amsterdam",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
 # several connections at once with 429.
-WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}
+WORKERS = {bag3d.SOURCE_ID: 8, ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}
