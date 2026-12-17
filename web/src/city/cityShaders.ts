@@ -163,6 +163,8 @@ uniform float dry;
 uniform float slopes;
 // How much sand lies at the banks of the water.
 uniform float banks;
+// How far from the middle quays take the sand from the banks.
+uniform float quaysWithin;
 // 1 where narrow water is as dark as deep water and mirrors less.
 uniform float canals;
 // 1 where the fields are wet rice, in small level beds between banks of earth.
@@ -305,13 +307,15 @@ void main() {
   // Seen from far away the banks are thinner than a pixel and narrow water takes the colour of deep water, so a canal
   // stays water and does not become a pale line.
   float far = smoothstep(4.0, 12.0, pixel);
-  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far) * banks;
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), quaysWithin)) * (1.0 - far) * banks;
   result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
       : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
     deep = mix(deep, mix(vec3(0.58, 0.45, 0.32), vec3(0.50, 0.37, 0.26), smoothstep(0.0, 60.0, depth + far * 40.0)), silt);
+    // From high up all water takes the landscape's colour for water (LAKE in gl/shaders.ts), so the square's edge does not show.
+    deep = mix(deep, vec3(34.0, 66.0, 88.0) / 255.0, smoothstep(10.0, 40.0, pixel));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;
