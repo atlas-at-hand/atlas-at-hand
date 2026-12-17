@@ -17,13 +17,14 @@ from dataclasses import dataclass
 
 import numpy as np
 import shapely
+import shapely.affinity
 from scipy.spatial import cKDTree
 from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
 
 from atlas.derivations.city import place
-from atlas.derivations.city.buildings import Building, clean, roofed
-from atlas.derivations.city.lots import courtyard, halves
+from atlas.derivations.city.buildings import FLAT, Building, clean, mansard, roofed
+from atlas.derivations.city.lots import box_around, courtyard, halves
 from atlas.derivations.city.quarters import Quarter, laid_out
 from atlas.derivations.vienna.modern import House
 from atlas.derivations.vienna.ogd import Ogd
@@ -122,12 +123,34 @@ def surveyed(data: Ogd, zones: Zones, closed: BaseGeometry, seed: int = 1829) ->
             spans.append((start, siege))
             start = siege + int(rng.integers(3, 40 if siege == 1529 else 22))
         spans.append((start, FORTRESS if kind == "Militaer" and fortress.intersects(shape) else place.NOW))
+        parts = _wings(outline)
         for first, last in spans:
             while last - first >= 6:
                 end = last if first >= 1700 or last - first < LASTS[1] else first + int(rng.integers(*LASTS))
-                out.append(_house(outline, BUILT[kind], first, min(end, last), inside, crowded, rng))
+                # The parts of one large house are of one height.
+                seed = int(rng.integers(1, 1 << 30))
+                out += [_house(part, BUILT[kind], first, min(end, last), inside, crowded, np.random.default_rng(seed)) for part in parts]
                 first = end
     return out
+
+
+def _wings(outline: shapely.Polygon, cell: float = 28.0) -> list[shapely.Polygon]:
+    """A large house whose outline takes no roof, such as a hospital around several courts, cut into pieces that each
+    take one, along the lines of the rectangle around it."""
+    if outline.area < 600 or roofed(Building(outline, "palazzo", 10, 0, 1), 0.8).roof != FLAT or mansard(Building(outline, "palazzo", 10, 0, 1), 3.0, 4.0).roof != FLAT:
+        return [outline]
+    corners = box_around(outline)
+    turn = float(np.degrees(np.arctan2(*(corners[1] - corners[0])[::-1])))
+    flat = shapely.affinity.rotate(outline, -turn, origin=(0, 0))
+    west, south, east, north = flat.bounds
+    out = []
+    for x in np.arange(west, east, cell):
+        for y in np.arange(south, north, cell):
+            for piece in place.polygons(flat.intersection(shapely.box(x, y, x + cell, y + cell))):
+                piece = clean(shapely.affinity.rotate(piece, turn, origin=(0, 0)), 0.4)
+                if piece is not None and piece.area > 14:
+                    out.append(piece)
+    return out or [outline]
 
 
 def _house(shape: shapely.Polygon, kind: str, start: int, end: int, inside: bool, dense: bool, rng: np.random.Generator) -> Building:
@@ -146,7 +169,9 @@ def _house(shape: shapely.Polygon, kind: str, start: int, end: int, inside: bool
     if shape.area > 900 and kind == "palazzo":
         height = max(height, rng.uniform(12, 17))
     look = "medieval" if old else kind
-    return roofed(Building(shape, look, height, start, end, seed=seed, paved=dense or inside), 1.0 if old else 0.8)
+    building = roofed(Building(shape, look, height, start, end, seed=seed, paved=dense or inside), 1.0 if old else 0.8)
+    # Houses around several courts, or with many corners, have a steep roof along the street and every court.
+    return mansard(building, 3.0, 4.0) if building.roof == FLAT else building
 
 
 def lost(found: list[House], seed: int = 1890) -> list[Building]:
