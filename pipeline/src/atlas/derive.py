@@ -18,6 +18,7 @@ from atlas.derivations import (
     landscape,
     london,
     mexico_city,
+    moscow,
     paris,
     rome,
     sea_ice,
@@ -46,5 +47,6 @@ DERIVATIONS = {
     "beijing": beijing.STEPS,
     "mexico_city": mexico_city.STEPS,
     "delhi": delhi.STEPS,
+    "moscow": moscow.STEPS,
     "vienna": vienna.STEPS,
 }
