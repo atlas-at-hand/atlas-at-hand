@@ -224,3 +224,44 @@ export function bank(out: Solids, { points, width, ditch }: Line): void {
     }
   }
 }
+
+/**
+ * A rampart of the 17th and 18th centuries: a flat top of grass `width` wide and `height` high, a face of brick with a
+ * parapet on the side of its ditch, and a slope of grass down to the town behind it.
+ */
+const FACE = { ...S.brick, material: MATERIAL.blocks };
+export function rampart(out: Solids, { points, width, height, ditch }: Line): void {
+  const [side, wide] = ditch ?? [1, 0];
+  let along = 0;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [a, b] = [points[i]!, points[i + 1]!];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 0.5) continue;
+    const [nx, ny] = [(b[1] - a[1]) / length, -(b[0] - a[0]) / length];
+    // Points carry the ground under them less 1.5 metres, and the top.
+    const ground = [a[2] + 1.5, b[2] + 1.5] as const;
+    const top = [a[3], b[3]] as const;
+    const at = (p: typeof a, off: number, z: number) => [p[0] + nx * off, p[1] + ny * off, z] as const;
+    // A strip between two distances from the line, each at its height over the ground or the top, with its face up or outward.
+    const strip = (o1: number, z1: (k: 0 | 1) => number, o2: number, z2: (k: 0 | 1) => number, surface: Surface, faced = false) => {
+      const [[hi, zh], [lo, zl]] = side * o1 >= side * o2 ? [[o1, z1], [o2, z2]] : [[o2, z2], [o1, z1]];
+      const [ph, pl] = [side * hi, side * lo];
+      const uv = (k: 0 | 1, z: number) => [along + k * length, z - ground[k]] as [number, number];
+      const quad = side === 1
+        ? [at(a, ph, zh(0)), at(b, ph, zh(1)), at(b, pl, zl(1)), at(a, pl, zl(0))]
+        : [at(b, ph, zh(1)), at(a, ph, zh(0)), at(a, pl, zl(0)), at(b, pl, zl(1))];
+      const uvs = side === 1 ? [uv(0, zh(0)), uv(1, zh(1)), uv(1, zl(1)), uv(0, zl(0))] : [uv(1, zh(1)), uv(0, zh(0)), uv(0, zl(0)), uv(1, zl(1))];
+      out.quad(quad[0]!, quad[1]!, quad[2]!, quad[3]!, surface, faced ? (uvs as [[number, number], [number, number], [number, number], [number, number]]) : undefined);
+    };
+    const [foot, low, up, cap] = [(k: 0 | 1) => ground[k] - 1, (k: 0 | 1) => top[k], (k: 0 | 1) => top[k] + 1.3, width / 2 - 1.6];
+    // The brick face, leaning back a little, up to the parapet.
+    strip(width / 2 + height * 0.18, foot, width / 2, up, FACE, true);
+    strip(width / 2, up, cap, up, FACE);
+    strip(cap, up, cap - 0.05, low, FACE);
+    // The grass top and the slope behind it.
+    strip(cap - 0.05, low, -width / 2, low, TURF);
+    strip(-width / 2, low, -width / 2 - height * 1.3, foot, TURF);
+    if (wide) strip(width / 2 + height * 0.18 + wide, (k) => ground[k] + 0.12, width / 2 + height * 0.18, (k) => ground[k] + 0.12, DITCH);
+    along += length;
+  }
+}

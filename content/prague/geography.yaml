@@ -128,22 +128,25 @@ walls:
     towers: 20
     tower: [7, 8, 5]
     points: &newtown [[50.0940, 14.4380], [50.0915, 14.4374], [50.0860, 14.4342], [50.0831, 14.4323], [50.0800, 14.4303], [50.0780, 14.4298], [50.0760, 14.4297], [50.0740, 14.4297], [50.0720, 14.4294], [50.0695, 14.4287], [50.0681, 14.4280], [50.0679, 14.4256], [50.0674, 14.4229], [50.0670, 14.4210], [50.0662, 14.4196]]
-  - {name: New Town bastions, points: *newtown, from: 1655, to: 1875, width: 9, height: 9, surface: brick, ditch: 22}
+  - {name: New Town bastions, points: *newtown, from: 1655, to: 1875, width: 14, height: 9, surface: rampart, ditch: 22, around: [50.0790, 14.4230]}
   - {name: New Town wall, osm: [w34070562, w148461204, w173029029, w173029030, w356240424], from: 1350, to: now, width: 3, height: 8, surface: brick}
   # The Hunger Wall of Charles IV, 1360 to 1362, up Petřín from the Lesser Town.
   - {name: Hunger Wall, osm: [Hladová zeď], from: 1362, to: now, width: 2.2, height: 6, surface: quartzite, towers: 8, tower: [5, 5, 3]}
-  # The Baroque bastions around the Lesser Town and Hradčany, from the 1650s. These pieces still stand.
+  # The Baroque bastions around the Lesser Town and Hradčany, from the 1650s. These pieces still stand. A `rampart` has a brick
+# face on the side of its ditch, away from `around`, and a slope of earth behind.
   - name: Bastions of the left bank
     osm: [w30170359, w33772330, w42743066, w42743067, w105699461, w159477041, w166153263, w182826696, w268756814, w316947995, w429811980, w429811981, w429872823, w483078980, w504255143, w504255144, w504255146, w504255151, w504255153, w504255154, w504255156, w504255157, w504255159, w504255164, w693274661, w1030741615, w1030741616, w1034309004, w1287341426, w1132256492]
     from: 1655
     to: now
-    width: 6
+    width: 12
     height: 9
-    surface: brick
+    surface: rampart
+    ditch: 14
+    around: [50.0885, 14.4000]
   # Vyšehrad: the walls of Charles IV, and the Baroque fortress on their line from the 1650s, which stands.
   - {name: Vyšehrad wall, outline: [w8888301], from: 1350, to: 1655, width: 2.6, height: 8, surface: quartzite, towers: 10, tower: [7, 7, 4]}
-  - {name: Vyšehrad fortress, outline: [w8888301], from: 1655, to: now, width: 6, height: 10, surface: brick}
-  - {name: Vyšehrad fortress, osm: [w8888302, w33878732], from: 1655, to: now, width: 6, height: 10, surface: brick}
+  - {name: Vyšehrad fortress, outline: [w8888301], from: 1655, to: now, width: 12, height: 10, surface: rampart, ditch: 10, around: [50.0645, 14.4185]}
+  - {name: Vyšehrad fortress, osm: [w8888302, w33878732], from: 1655, to: now, width: 12, height: 10, surface: rampart, ditch: 10, around: [50.0645, 14.4185]}
 
 # Bridges by their middle, compass direction and length. `like` takes the line of today's bridge of that name.
 bridges:

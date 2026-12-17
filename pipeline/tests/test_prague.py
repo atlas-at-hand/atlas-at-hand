@@ -76,3 +76,16 @@ def test_a_later_house_on_land_built_by_1880_had_a_house_of_the_suburbs_before_i
     growth = {1840: shapely.Polygon(), 1880: shapely.box(100, -50, 300, 100), 1920: shapely.box(-500, -500, 500, 500)}
     gone = fabric.lost([late], growth)
     assert len(gone) == 1 and gone[0].end == 1960 and 1845 < gone[0].start <= 1880
+
+
+def test_a_ramparts_ditch_lies_away_from_what_it_guards():
+    from atlas.derivations import prague
+    from atlas.derivations.city import landmarks
+    east = place.spot([50.0865, 14.4300])
+    line = {"name": "Bastions", "surface": "rampart", "width": 12, "height": 9, "ditch": [1, 14],
+            "points": [[east[0], -100.0, 0, 9], [east[0], 100.0, 0, 9]]}
+    geography = {"walls": [{"name": "Bastions", "surface": "rampart", "around": [50.0865, 14.4130]}]}
+    (found,) = prague._ramparts(geography, [line])
+    # Going north, the right is east, away from the town in the west.
+    assert found["ditch"] == [1, 14] and landmarks.outside(shapely.LineString([(0, -100), (0, 100)]), (-50, 0)) == 1
+    assert prague._reach(found) > 6 + 3 + 9

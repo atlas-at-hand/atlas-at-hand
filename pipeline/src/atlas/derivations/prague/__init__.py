@@ -32,7 +32,8 @@ from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_czechia.SOURCE_ID, ipr_praha.SOURCE_ID, cuzk_ground.SOURCE_ID, ghsl_built.SOURCE_ID)
-NAMES = [{"name": "Praha", "until": 1000}]
+# Before the castle there was no Prague, only hamlets and hillforts along the river.
+NAMES = [{"name": "The Vltava valley", "until": 885}]
 # Houses from before this year pave the ground from their first year to their last: the hamlets, hillforts and the
 # settlements below the castle.
 LATER = 1000
@@ -146,8 +147,8 @@ def _prague(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     squares = _squares(geography, features)
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
-    lines = landmarks.lines(geography, features, heights, river)
-    strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
+    lines = _ramparts(geography, landmarks.lines(geography, features, heights, river))
+    strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(_reach(w)), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
     found = made_today.result()
     making.shutdown()
@@ -189,6 +190,21 @@ def _prague(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     print(f"{len(standing):,} houses of today, {sum(h.old for h in found):,} of them of 1842, {len(gone):,} gone since 1842, {len(old):,} on the land of 1840, "
           f"{len(before):,} by rule, {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+def _ramparts(geography: dict, lines: list[dict]) -> list[dict]:
+    """The ditch of a rampart lies on the side away from the place it guards (`around`), which a short piece cannot tell."""
+    around = {w["name"]: place.spot(w["around"]) for w in geography["walls"] if w.get("surface") == "rampart" and "around" in w}
+    for line in lines:
+        if line["name"] in around and line["surface"] == "rampart":
+            shape = shapely.LineString([p[:2] for p in line["points"]])
+            line["ditch"] = [landmarks.outside(shape, around[line["name"]]), line.get("ditch", [1, 0])[1]]
+    return lines
+
+
+def _reach(line: dict) -> float:
+    """How far a wall keeps houses away from its line: a rampart's slope runs down behind it."""
+    return line["width"] / 2 + 3 + (line["height"] * 1.3 if line["surface"] == "rampart" else 0)
 
 
 SHARED: dict = {}

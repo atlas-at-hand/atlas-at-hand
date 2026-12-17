@@ -580,10 +580,11 @@ export const GROUNDS: Record<CityId, Ground> = {
         // Stone embankments from the 1840s to the 1930s.
         quays: smooth(1840, 1930, year),
         fresh: smooth(1700, 1900, year),
-        // The hamlets had fields around their huts, and the burned Lesser Town lay half empty after 1420.
-        thin: between([[550, 0.6], [900, 0.45], [1100, 0.2], [1230, 0], [1419, 0], [1422, 0.3], [1480, 0.05], [1500, 0]], year),
-        // Gardens behind the houses of the New Town and the Lesser Town until the 19th century.
-        yards: between([[1350, 0.8], [1800, 0.6], [1880, 0.2], [1930, 0]], year),
+        // The hamlets had fields around their huts, the New Town filled slowly from 1348, and the Lesser Town and Hradčany
+        // lay half empty after the fires of 1420 and 1541.
+        thin: between([[550, 0.6], [900, 0.45], [1100, 0.3], [1230, 0.15], [1348, 0.3], [1419, 0.25], [1422, 0.5], [1480, 0.3], [1541, 0.25], [1543, 0.5], [1570, 0.3], [1650, 0.25], [1800, 0.15], [1880, 0]], year),
+        // Gardens, orchards and courtyards behind the houses, and the palace gardens under the castle, until the 19th century.
+        yards: between([[900, 0.9], [1800, 0.9], [1880, 0.4], [1930, 0]], year),
       };
     },
     paved: [0, 0, -2, -1],
@@ -591,5 +592,8 @@ export const GROUNDS: Record<CityId, Ground> = {
     // Tiles and shingles, then the red tiles of the old towns.
     roofs: [[0.58, 0.44, 0.36], [0.6, 0.45, 0.38]],
     wetland: [181, 183, 11_000, 13_000],
+    // Fewest yards around the Old Town Square, courtyards behind the houses a few streets from it, and gardens from the
+    // edge of the Old Town on.
+    yardsAround: [590, 110, 60, 450],
   },
 };
