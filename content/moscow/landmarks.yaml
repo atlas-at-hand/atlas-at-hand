@@ -1,0 +1,473 @@
+# The landmarks of Moscow, with the recipe each one is drawn from (web/src/city/landmarks.ts and moscow.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come
+# from OpenStreetMap. What is gone is placed from published plans and old photographs, to about 20 metres at best.
+# Churches have their front in the west and their altar in the east. New here: churches with onion domes, churches
+# under tents, the towers of the Kremlin, bell towers, the tall towers of the 1950s, a tower of steel bars, a tomb of
+# steps and a television tower.
+
+# The Kremlin
+- {id: dormition, name: Dormition Cathedral, at: [55.75093, 37.61706], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 25, depth: 33, height: 20, top: 45, domes: 5, dome: 9, gilt: gold, wall: white, apses: 5},
+   phases: [[1327, 1472, whole, {kind: onion, width: 14, depth: 18, height: 11, top: 24, domes: 1, gilt: gold, wall: white}], [1479, now, whole]],
+   built: "1475 to 1479, by Aristotele Fioravanti of Bologna, in place of a church of 1327",
+   text: "The main church of Russia. Its grand princes and tsars were crowned here, and its metropolitans and patriarchs lie buried in it.", wiki: "Dormition_Cathedral,_Moscow"}
+- {id: archangel, name: Archangel Cathedral, at: [55.75017, 37.61780], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 30, height: 20, top: 41, domes: 5, dome: 7, gilt: gold, wall: white, apses: 5},
+   phases: [[1333, 1505, whole, {kind: onion, width: 12, depth: 16, height: 10, top: 20, domes: 1, gilt: gold, wall: white}], [1508, now, whole]],
+   built: "1505 to 1508, by Aloisio the New, in place of a church of 1333",
+   text: "The burial church of the grand princes and tsars until Peter the Great. Its walls carry Italian shells over the windows.", wiki: "Cathedral_of_the_Archangel"}
+- {id: annunciation, name: Annunciation Cathedral, at: [55.75000, 37.61688], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 24, height: 16, top: 30, domes: 9, dome: 5, gilt: gold, wall: white, apses: 3},
+   phases: [[1397, 1484, whole, {kind: onion, width: 12, depth: 14, height: 10, top: 18, domes: 1, gilt: gold, wall: white}], [1489, 1564, whole, {kind: onion, width: 18, depth: 22, height: 15, top: 27, domes: 5, dome: 5, gilt: gold, wall: white}], [1564, now, whole]],
+   built: "1484 to 1489 by masters from Pskov, with four chapels and four more domes in the 1560s",
+   text: "The private church of the grand princes, by their palace. Its icons are by Theophanes the Greek and Andrei Rublev.", wiki: "Cathedral_of_the_Annunciation"}
+- {id: ivan-the-great, name: Ivan the Great Bell Tower, at: [55.75056, 37.61858], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: belfry, side: 21, height: 81, tiers: 3, gilt: gold},
+   phases: [[1508, 1600, whole, {kind: belfry, side: 21, height: 60, tiers: 2, gilt: gold}], [1600, now, whole]],
+   built: "1505 to 1508 by Bon Friazin, raised to 81 metres under Boris Godunov in 1600",
+   text: "For three centuries nothing in Moscow was allowed to stand taller. The French blew up the belfry beside it in 1812, and it stood.", wiki: "Ivan_the_Great_Bell_Tower"}
+- {id: filaret-annex, name: Filaret Annex and the Dormition Belfry, at: [55.75088, 37.61803], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: tented, width: 13, height: 30, top: 48, wall: white, gilt: gold},
+   phases: [[1543, 1812, whole], [1815, now, whole]],
+   built: "the belfry 1532 to 1543, the annex with its tent in 1624, both built again in 1814 and 1815",
+   text: "The bells hang in the belfry beside Ivan the Great. The French blew both up as they left in 1812.", wiki: "Ivan_the_Great_Bell_Tower"}
+- {id: faceted-chamber, name: Palace of Facets, at: [55.75051, 37.61669], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: block, width: 31, depth: 23, height: 19, style: marble, roof: hip},
+   phases: [[1492, now, whole]], built: "1487 to 1492, by Marco Ruffo and Pietro Antonio Solari",
+   text: "The great hall of the tsars' palace, named for the cut stones of its eastern front. It is the oldest secular building in Moscow.", wiki: "Palace_of_Facets"}
+- {id: terem-palace, name: Terem Palace, at: [55.75080, 37.61588], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 26, depth: 22, height: 26, style: plaster, roof: hip},
+   phases: [[1636, now, whole]], built: "1635 and 1636, on the lower floors of a palace of about 1500",
+   text: "The rooms where the tsars lived, painted and tiled. The Grand Kremlin Palace was later built around it.", wiki: "Terem_Palace"}
+- {id: grand-kremlin-palace, name: Grand Kremlin Palace, at: [55.75022, 37.61575], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 125, depth: 85, height: 32, courts: 1, wing: 24, colour: plaster, roof: lead},
+   phases: [[1849, now, whole]], built: "1837 to 1849, by Konstantin Thon",
+   text: "The tsars' palace for their visits to Moscow, facing the river along the Kremlin's southern edge. Its long front hides older palaces behind it.", wiki: "Grand_Kremlin_Palace"}
+- {id: twelve-apostles, name: Patriarch's Palace and the Twelve Apostles, at: [55.75120, 37.61670], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 34, height: 18, top: 32, domes: 5, dome: 4, gilt: gold, wall: white, apses: 1},
+   phases: [[1656, now, whole]], built: "1653 to 1656, for Patriarch Nikon",
+   text: "The house of the patriarchs, with their church on top, north of the Dormition Cathedral.", wiki: "Kremlin"}
+- {id: senate, name: Kremlin Senate, at: [55.75324, 37.61858], turn: 120, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 120, depth: 100, height: 20, courts: 2, wing: 20, colour: plaster, roof: lead},
+   phases: [[1787, now, whole]], built: "1776 to 1787, by Matvey Kazakov",
+   text: "Built for the Senate of the empire. Lenin worked and lived here from 1918, and the president of Russia has his office here.", wiki: "Kremlin_Senate"}
+- {id: arsenal, name: Arsenal, at: [55.75363, 37.61626], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 165, depth: 125, height: 16, courts: 1, wing: 18, colour: plaster, roof: lead},
+   phases: [[1736, 1812, whole], [1828, now, whole]], built: "1702 to 1736, rebuilt from 1816 after the French blew up part of it",
+   text: "Peter the Great had it built as a store for weapons. Captured French guns stand along its southern side.", wiki: "Kremlin_Arsenal"}
+- {id: state-kremlin-palace, name: State Kremlin Palace, at: [55.75142, 37.61551], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 70, height: 29, style: glass},
+   phases: [[1961, now, whole]], built: "1959 to 1961, for congresses of the Communist Party",
+   text: "A hall of glass and white marble for 6,000 people, now a theatre. Older buildings of the Kremlin were taken down for it.", wiki: "State_Kremlin_Palace"}
+- {id: chudov, name: Chudov Monastery, at: [55.75192, 37.61980], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: onion, width: 18, depth: 24, height: 17, top: 33, domes: 5, dome: 5, gilt: gold, wall: white, apses: 3},
+   phases: [[1365, 1501, whole, {kind: onion, width: 12, depth: 15, height: 10, top: 20, domes: 1, gilt: gold, wall: white}], [1503, 1929, whole]],
+   built: "founded in 1358, its cathedral of 1501 to 1503",
+   text: "A monastery inside the Kremlin where tsars' children were baptised. It was torn down in 1929 and 1930, and its cellars were found in 2015.", wiki: "Chudov_Monastery"}
+- {id: ascension-convent, name: Ascension Convent, at: [55.75192, 37.62105], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: onion, width: 16, depth: 22, height: 16, top: 30, domes: 5, dome: 5, gilt: gold, wall: white, apses: 3},
+   phases: [[1407, 1519, whole, {kind: onion, width: 12, depth: 15, height: 10, top: 20, domes: 1, gilt: gold, wall: white}], [1519, 1929, whole]],
+   built: "founded in 1386, its cathedral of 1519 rebuilt more than once",
+   text: "The burial place of the grand princesses and tsaritsas, by the Spassky Gate. It was torn down in 1929 and their tombs moved to the Archangel Cathedral's cellar.", wiki: "Ascension_Convent"}
+- {id: saviour-on-the-bor, name: Church of the Saviour on the Bor, at: [55.74995, 37.61530], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: onion, width: 12, depth: 16, height: 10, top: 22, domes: 1, gilt: gold, wall: white, apses: 1},
+   phases: [[1330, 1933, whole]], built: "1330, rebuilt in 1527",
+   text: "Named for the pine wood that once covered the hill, it was perhaps the oldest church in Moscow. It stood in the yard of the Grand Kremlin Palace until 1933.", wiki: "Kremlin"}
+- {id: tsar-bell, name: Tsar Bell, at: [55.75080, 37.61935], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 6.6, depth: 6.6, height: 6.1}, phases: [[1836, now, whole]], built: "cast 1733 to 1735, set up on its stone in 1836",
+   text: "The largest bell in the world. A piece broke off in the fire of 1737 before it was ever rung.", wiki: "Tsar_Bell"}
+
+# The towers of the Kremlin. Heights are with their tents and stars; the tents were added in the 17th century.
+- {id: spasskaya, name: Spasskaya Tower, at: [55.75253, 37.62139], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: kremlin, side: 13, height: 26, top: 71, tiers: 3, star: true},
+   phases: [[1491, 1625, whole, {kind: kremlin, side: 13, height: 26, top: 34}], [1625, 1935, whole, {kind: kremlin, side: 13, height: 26, top: 67, tiers: 3}], [1935, now, whole]],
+   built: "1491 by Pietro Antonio Solari, its tent and clock in 1624 and 1625",
+   text: "The main gate of the Kremlin, onto Red Square. Its clock chimes the hours, and a ruby star has shone on it since 1937.", wiki: "Spasskaya_Tower"}
+- {id: nikolskaya, name: Nikolskaya Tower, at: [55.75451, 37.61781], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 11, height: 28, top: 70, tiers: 2, star: true},
+   phases: [[1491, 1806, whole, {kind: kremlin, side: 11, height: 28, top: 36}], [1806, 1935, whole, {kind: kremlin, side: 11, height: 28, top: 66, tiers: 2}], [1935, now, whole]],
+   built: "1491, given a Gothic top in 1806, rebuilt after the French blew it up in 1812",
+   text: "The gate at the north end of Red Square. Its top was shelled in the fighting of 1917 and mended in 1918.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: corner-arsenal, name: Corner Arsenal Tower, at: [55.75514, 37.61653], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 16.5, height: 30, top: 60, tiers: 1, round: true},
+   phases: [[1492, 1680, whole, {kind: kremlin, side: 16.5, height: 30, top: 36, round: true}], [1680, now, whole]], built: "1492, its tent of the 1680s",
+   text: "The strongest tower of the Kremlin, with a well inside it. It stands at the corner by Red Square.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: middle-arsenal, name: Middle Arsenal Tower, at: [55.75372, 37.61558], turn: 315, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 9, height: 23, top: 39, tiers: 1},
+   phases: [[1495, 1680, whole, {kind: kremlin, side: 9, height: 23, top: 28}], [1680, now, whole]], built: "1495, its top of the 1680s", text: "A tower along the Alexander Garden, where the Neglinnaya once ran.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: troitskaya, name: Troitskaya Tower, at: [55.75228, 37.61453], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: kremlin, side: 13, height: 40, top: 80, tiers: 3, star: true},
+   phases: [[1499, 1685, whole, {kind: kremlin, side: 13, height: 40, top: 48}], [1685, 1935, whole, {kind: kremlin, side: 13, height: 40, top: 76, tiers: 3}], [1935, now, whole]],
+   built: "1495 to 1499, its top 1685", text: "The tallest tower of the Kremlin, over the gate that visitors use. A bridge leads from it across the Alexander Garden to the Kutafya Tower.", wiki: "Troitskaya_Tower"}
+- {id: kutafya, name: Kutafya Tower, at: [55.75253, 37.61278], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 18, height: 13.5, round: true},
+   phases: [[1516, now, whole]], built: "1516, its open crown of 1685", text: "The only one of the bridge towers before the Kremlin that is left. Water around it once guarded the bridge to the Troitskaya Tower.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: komendantskaya, name: Komendantskaya Tower, at: [55.75061, 37.61359], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8.5, height: 25, top: 41, tiers: 1},
+   phases: [[1495, 1680, whole, {kind: kremlin, side: 8.5, height: 25, top: 30}], [1680, now, whole]], built: "1495, its top of the 1680s", text: "Named for the commandant of the Kremlin, who lived nearby in the 19th century.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: oruzheinaya, name: Armoury Tower, at: [55.74939, 37.61271], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8.5, height: 20, top: 32.6, tiers: 1},
+   phases: [[1495, 1680, whole, {kind: kremlin, side: 8.5, height: 20, top: 26}], [1680, now, whole]], built: "1495, its top of the 1680s", text: "Named for the Armoury Chamber, which stands behind it.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: borovitskaya, name: Borovitskaya Tower, at: [55.74890, 37.61252], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 11, height: 16, top: 54, tiers: 3, star: true},
+   phases: [[1490, 1666, whole, {kind: kremlin, side: 11, height: 16, top: 24}], [1666, 1935, whole, {kind: kremlin, side: 11, height: 16, top: 50, tiers: 3}], [1935, now, whole]],
+   built: "1490, its stepped top of 1666", text: "The gate on the hill where Moscow began, named for the pine wood (bor) that grew there. Cars of the government use it.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: vodovzvodnaya, name: Vodovzvodnaya Tower, at: [55.74808, 37.61361], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 16, height: 27, top: 61, tiers: 1, round: true, star: true},
+   phases: [[1488, 1680, whole, {kind: kremlin, side: 16, height: 27, top: 33, round: true}], [1680, 1812, whole, {kind: kremlin, side: 16, height: 27, top: 57, tiers: 1, round: true}], [1819, 1937, whole, {kind: kremlin, side: 16, height: 27, top: 57, tiers: 1, round: true}], [1937, now, whole]],
+   built: "1488, its tent of the 1680s, rebuilt 1817 to 1819 after the French blew it up", text: "The corner tower by the river. From 1633 a machine in it raised water to the palace gardens, which gave it its name.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: blagoveshchenskaya, name: Annunciation Tower, at: [55.74869, 37.61519], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 20, top: 32.5, tiers: 1},
+   phases: [[1488, 1731, whole, {kind: kremlin, side: 8, height: 20, top: 26}], [1731, now, whole]], built: "1487 or 1488, its tent of the 1730s", text: "A tower on the river side that held a prison in the time of Ivan the Terrible.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: taynitskaya, name: Taynitskaya Tower, at: [55.74934, 37.61786], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 13, height: 20, top: 38.4, tiers: 1},
+   phases: [[1485, 1680, whole, {kind: kremlin, side: 13, height: 20, top: 26}], [1680, 1771, whole], [1771, 1930, whole, {kind: kremlin, side: 13, height: 20, top: 26}], [1930, now, whole]],
+   built: "1485, the first of the brick towers, built again after it was taken down in 1771", text: "The first tower of the brick Kremlin, with a secret well and a passage to the river that gave it its name.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: first-nameless, name: First Nameless Tower, at: [55.74949, 37.61893], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 21, top: 34, tiers: 1},
+   phases: [[1485, 1680, whole, {kind: kremlin, side: 8, height: 21, top: 26}], [1680, now, whole]], built: "1480s, rebuilt after 1812", text: "A tower on the river side that held powder. It blew up in 1547.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: second-nameless, name: Second Nameless Tower, at: [55.74958, 37.62030], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 18, top: 30, tiers: 1},
+   phases: [[1485, 1680, whole, {kind: kremlin, side: 8, height: 18, top: 24}], [1680, now, whole]], built: "1480s", text: "A small tower on the river side, with a gate that was later walled up.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: petrovskaya, name: Petrovskaya Tower, at: [55.74969, 37.62200], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 9, height: 17, top: 27, tiers: 1},
+   phases: [[1485, 1771, whole], [1783, 1812, whole], [1818, now, whole]], built: "1480s, rebuilt in 1783 and after 1812", text: "Named for a church of the metropolitan Peter that stood inside it.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: beklemishevskaya, name: Beklemishevskaya Tower, at: [55.74973, 37.62320], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 13, height: 23, top: 46, tiers: 1, round: true},
+   phases: [[1488, 1680, whole, {kind: kremlin, side: 13, height: 23, top: 30, round: true}], [1680, now, whole]], built: "1487 or 1488 by Marco Ruffo, its tent of 1680",
+   text: "The round corner tower by the river, which met attackers first at the bridge. A boyar named Beklemishev lived by it.", wiki: "Beklemishevskaya_Tower"}
+- {id: konstantino-eleninskaya, name: Konstantino-Eleninskaya Tower, at: [55.75117, 37.62233], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 10, height: 18, top: 36.8, tiers: 1},
+   phases: [[1490, 1680, whole, {kind: kremlin, side: 10, height: 18, top: 26}], [1680, now, whole]], built: "1490", text: "A tower with a gate that Dmitry Donskoy's army is said to have left by for Kulikovo in 1380, when the walls were still white.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: nabatnaya, name: Nabatnaya Tower, at: [55.75181, 37.62185], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 20, top: 38, tiers: 1},
+   phases: [[1495, 1680, whole, {kind: kremlin, side: 8, height: 20, top: 28}], [1680, now, whole]], built: "1495, its top of 1676", text: "The alarm bell hung here, until Catherine the Great had its tongue taken out after the plague riot of 1771.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: tsarskaya, name: Tsarskaya Tower, at: [55.75224, 37.62155], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 4.5, height: 8, top: 16.7}, phases: [[1680, now, whole]], built: "1680", text: "The smallest tower of the Kremlin, a stone tent on the wall. The story goes that Ivan the Terrible watched Red Square from it.", wiki: "List_of_Moscow_Kremlin_towers"}
+- {id: senatskaya, name: Senate Tower, at: [55.75350, 37.61957], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 21, top: 34.3, tiers: 1},
+   phases: [[1491, 1860, whole, {kind: kremlin, side: 8, height: 21, top: 26}], [1860, now, whole]], built: "1491, its tent of 1860", text: "The tower behind Lenin's Mausoleum, named for the Senate inside the wall.", wiki: "List_of_Moscow_Kremlin_towers"}
+
+# Red Square and Kitai-gorod
+- {id: st-basils, name: Saint Basil's Cathedral, at: [55.75249, 37.62309], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: tented, width: 13, height: 20, top: 47.5, wall: red, gilt: gold,
+           chapels: [{at: [0, 17], diameter: 9, top: 33, gilt: green}, {at: [0, -17], diameter: 9, top: 33, gilt: gold}, {at: [17, 0], diameter: 9, top: 33, gilt: blue}, {at: [-17, 0], diameter: 9, top: 33, gilt: green},
+                     {at: [12, 12], diameter: 6.5, top: 26, gilt: blue}, {at: [-12, 12], diameter: 6.5, top: 26, gilt: gold}, {at: [12, -12], diameter: 6.5, top: 26, gilt: green}, {at: [-12, -12], diameter: 6.5, top: 26, gilt: blue}],
+           belfry: {at: [-14, -22], side: 9, height: 27, tent: true}},
+   phases: [[1561, now, whole]], built: "1555 to 1561, for Ivan the Terrible's taking of Kazan, its bell tower of the 1670s",
+   text: "Nine churches on one base, under domes painted in bright colours from the 17th century on. It has been a museum since 1929.", wiki: "Saint_Basil's_Cathedral"}
+- {id: minin-pozharsky, name: Monument to Minin and Pozharsky, at: [55.75275, 37.62262], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8.8}, phases: [[1931, now, whole]], built: "1818, by Ivan Martos, moved here from the middle of the square in 1931",
+   text: "A merchant and a prince who raised the army that drove the Poles out of Moscow in 1612.", wiki: "Monument_to_Minin_and_Pozharsky"}
+- {id: minin-pozharsky-1818, name: Monument to Minin and Pozharsky, at: [55.75440, 37.62110], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8.8}, phases: [[1818, 1931, whole]], built: "1818, by Ivan Martos",
+   text: "It stood in front of the trading rows until 1931, when it was moved so that parades could pass.", wiki: "Monument_to_Minin_and_Pozharsky"}
+- {id: lenin-mausoleum, name: Lenin's Mausoleum, at: [55.75373, 37.61991], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: stepped, width: 24, depth: 24, height: 12, steps: 5},
+   phases: [[1924, 1930, whole, {kind: stepped, width: 18, depth: 18, height: 9, steps: 3, stone: wood}], [1930, now, whole]],
+   built: "of wood in 1924, of red and black stone 1929 and 1930, by Alexey Shchusev",
+   text: "Lenin's embalmed body has lain here since 1924. Stalin's lay beside it from 1953 to 1961. Leaders stood on top to watch parades.", wiki: "Lenin's_Mausoleum"}
+- {id: gum, name: GUM, at: [55.75470, 37.62142], turn: 240, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 242, depth: 88, height: 22, courts: 3, wing: 18, colour: travertine, roof: lead},
+   phases: [[1815, 1888, whole, {kind: palace, width: 242, depth: 88, height: 12, courts: 2, wing: 18, colour: plaster, roof: lead}], [1893, now, whole]],
+   built: "1890 to 1893, by Alexander Pomerantsev, in place of the trading rows of Osip Bove",
+   text: "The Upper Trading Rows: three lanes of shops under roofs of glass. In Soviet times it was the State Department Store.", wiki: "GUM_(department_store)"}
+- {id: historical-museum, name: State Historical Museum, at: [55.75532, 37.61774], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 80, depth: 66, height: 23, courts: 2, wing: 16, colour: brick, roof: lead},
+   phases: [[1881, now, whole]], built: "1875 to 1881, by Vladimir Sherwood, where the first university of Moscow had stood",
+   text: "A museum of Russian history in red brick, with towers like those of the Kremlin across the square.", wiki: "State_Historical_Museum"}
+- {id: kazan-cathedral, name: Kazan Cathedral, at: [55.75547, 37.61920], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 12, depth: 18, height: 11, top: 24, domes: 1, gilt: gold, wall: red, apses: 1},
+   phases: [[1636, 1936, whole], [1993, now, whole]], built: "1636, torn down in 1936, built again 1990 to 1993",
+   text: "A church for the icon that went with the army that freed Moscow in 1612. The one standing is a copy.", wiki: "Kazan_Cathedral,_Moscow"}
+- {id: resurrection-gate, name: Resurrection Gate, at: [55.75567, 37.61804], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 15, top: 32, tiers: 1, pair: 18},
+   phases: [[1680, 1931, whole], [1995, now, whole]], built: "1680, torn down in 1931, built again in 1995",
+   text: "The gate of Kitai-gorod onto Red Square, with the Iberian Chapel between its two arches. It was taken down so that tanks could reach the square for parades.", wiki: "Iberian_Gate_and_Chapel"}
+- {id: lobnoye-mesto, name: Lobnoye Mesto, at: [55.75323, 37.62251], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 13, depth: 13, height: 1.5}, phases: [[1550, now, whole]], built: "first named in 1549, in stone from 1599, its present form of 1786",
+   text: "A round platform of stone where the tsars' decrees were read out.", wiki: "Lobnoye_Mesto"}
+- {id: zaikonospassky, name: Zaikonospassky Monastery, at: [55.75657, 37.62087], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 12, depth: 22, height: 14, top: 38, domes: 1, gilt: gold, wall: red, apses: 1}, phases: [[1661, now, whole]], built: "its church of 1660 and 1661",
+   text: "The first school of higher learning in Moscow, the Slavic Greek Latin Academy, met here from 1687.", wiki: "Monastery_of_the_Holy_Mandylion,_Moscow"}
+- {id: st-barbara, name: Church of Saint Barbara, at: [55.75231, 37.62594], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 28, height: 14, top: 30, domes: 1, gilt: gold, wall: plaster, apses: 1}, phases: [[1804, now, whole]], built: "1796 to 1804, by Rodion Kazakov",
+   text: "The church that gave Varvarka Street its name.", wiki: "Zaryadye"}
+- {id: znamensky, name: Znamensky Monastery, at: [55.75125, 37.62840], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 24, height: 17, top: 34, domes: 5, dome: 5, gilt: green, wall: red, apses: 3}, phases: [[1684, now, whole]], built: "its cathedral 1679 to 1684",
+   text: "A monastery on the land of the Romanovs, whose old house stands beside it.", wiki: "Zaryadye"}
+- {id: hotel-rossiya, name: Hotel Rossiya, at: [55.75085, 37.62815], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 250, depth: 230, height: 40, porch: 0, ground: paving},
+   phases: [[1967, 2006, whole]], built: "1964 to 1967, torn down in 2006",
+   text: "For years the largest hotel in the world, with over 3,000 rooms. Its place is the park of Zaryadye since 2017.", wiki: "Rossiya_Hotel"}
+- {id: lubyanka, name: Lubyanka Building, at: [55.76086, 37.62799], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 105, depth: 90, height: 30, courts: 1, wing: 20, colour: plaster, roof: lead},
+   phases: [[1898, 1947, whole, {kind: palace, width: 60, depth: 80, height: 24, courts: 1, wing: 16, colour: plaster, roof: lead}], [1983, now, whole]],
+   built: "1897 and 1898 for an insurance company, enlarged in the 1940s and to 1983",
+   text: "The seat of the Soviet secret police from 1920, with a prison inside. The Federal Security Service holds it today.", wiki: "Lubyanka_Building"}
+- {id: dzerzhinsky, name: Statue of Felix Dzerzhinsky, at: [55.75966, 37.62537], turn: 225, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 15}, phases: [[1958, 1991, whole]], built: "1958, taken down by the city in August 1991",
+   text: "The founder of the Soviet secret police stood on Lubyanka Square until a crowd gathered after the failed coup of 1991.", wiki: "Iron_Felix"}
+
+# Around the Kremlin
+- {id: bolshoi, name: Bolshoi Theatre, at: [55.76024, 37.61856], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 110, height: 30, columns: 8, porch: [42, 12]},
+   phases: [[1825, 1853, whole], [1856, now, whole]], built: "1825 by Osip Bove, rebuilt 1855 and 1856 by Alberto Cavos after a fire",
+   text: "Home of the opera and ballet of Moscow, with Apollo's chariot over its columns.", wiki: "Bolshoi_Theatre"}
+- {id: hotel-moskva, name: Hotel Moskva, at: [55.75731, 37.61736], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 110, height: 52, style: plaster},
+   phases: [[1935, 2004, whole], [2013, now, whole]], built: "1932 to 1935, by Alexey Shchusev, torn down in 2004 and built again by 2013",
+   text: "Its two halves differ: the story says Stalin signed both drafts and nobody dared ask which he meant.", wiki: "Hotel_Moskva"}
+- {id: manege, name: Manege, at: [55.75346, 37.61233], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 45, depth: 166, height: 15, face: columns},
+   phases: [[1817, 2004, whole], [2005, now, whole]], built: "1817 to 1825 for the riding of soldiers, rebuilt after a fire in 2004",
+   text: "Its roof spans 45 metres without a column. It shows art today.", wiki: "Moscow_Manege"}
+- {id: old-university, name: Moscow University on Mokhovaya, at: [55.75535, 37.61187], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 70, height: 18, courts: 1, wing: 16, colour: plaster, roof: lead},
+   phases: [[1793, 1812, whole], [1819, now, whole]], built: "1782 to 1793 by Matvey Kazakov, rebuilt by Domenico Gilardi after the fire of 1812",
+   text: "The university's home for two centuries, until most of it moved to the Sparrow Hills.", wiki: "Moscow_State_University"}
+- {id: pashkov-house, name: Pashkov House, osm: r5969167, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead, domes: [{at: [0, 0], diameter: 10, top: 34}]},
+   phases: [[1786, now, whole]], built: "1784 to 1786, perhaps by Vasily Bazhenov",
+   text: "A palace on the hill facing the Kremlin across the Neglinnaya. It belongs to the Russian State Library.", wiki: "Pashkov_House"}
+- {id: lenin-library, name: Russian State Library, at: [55.75156, 37.60871], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 60, height: 32, style: columns},
+   phases: [[1941, now, whole]], built: "1928 to 1941, by Vladimir Shchuko and Vladimir Gelfreikh",
+   text: "The national library, named for Lenin from 1925 to 1992. It holds over 40 million items.", wiki: "Russian_State_Library"}
+- {id: christ-the-saviour, name: Cathedral of Christ the Saviour, at: [55.74449, 37.60554], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 80, depth: 80, height: 33, top: 103, domes: 5, dome: 30, gilt: gold, wall: white, apses: 1},
+   phases: [[1860, 1883, whole, {kind: onion, width: 80, depth: 80, height: 33, top: 103, domes: 5, dome: 30, gilt: silver, wall: white, apses: 1}], [1883, 1931, whole], [2000, now, whole]],
+   built: "1839 to 1883 by Konstantin Thon, blown up in 1931, built again 1995 to 2000",
+   text: "Built to thank God for the defeat of Napoleon. It was blown up for a Palace of the Soviets that was never built, and on its site lay an open-air pool until 1994.", wiki: "Cathedral_of_Christ_the_Saviour"}
+- {id: moskva-pool, name: Moskva Pool, at: [55.74449, 37.60554], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: basin, width: 130, depth: 130, height: 1},
+   phases: [[1960, 1994, whole]], built: "1958 to 1960, on the foundations of the Palace of the Soviets",
+   text: "A round open-air pool heated all winter, among the largest in the world.", wiki: "Moskva_Pool"}
+- {id: alekseevsky-convent, name: Alekseevsky Convent, at: [55.74430, 37.60610], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: onion, width: 14, depth: 20, height: 12, top: 26, domes: 5, dome: 4, gilt: gold, wall: white, apses: 1},
+   phases: [[1514, 1837, whole]], built: "moved here in 1514, taken down in 1837 for the Cathedral of Christ the Saviour",
+   text: "A convent on the hill above the river, whose land the cathedral took. Its nuns moved to Krasnoe Selo.", wiki: "Cathedral_of_Christ_the_Saviour"}
+- {id: pushkin-museum, name: Pushkin Museum, at: [55.74725, 37.60523], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 90, height: 20, columns: 6, porch: [30, 8]},
+   phases: [[1912, now, whole]], built: "1898 to 1912, by Roman Klein",
+   text: "A museum of fine arts, built for casts of ancient sculpture and later filled with French paintings.", wiki: "Pushkin_Museum"}
+- {id: house-on-embankment, name: House on the Embankment, at: [55.74420, 37.61252], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 200, depth: 130, height: 38, style: plaster},
+   phases: [[1931, now, whole]], built: "1928 to 1931, by Boris Iofan",
+   text: "Flats for the Soviet elite, with its own shops and cinema. Hundreds of those who lived here were arrested in the purges of the late 1930s.", wiki: "House_on_the_Embankment"}
+- {id: peter-the-great, name: Peter the Great Statue, at: [55.73813, 37.60838], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 98}, phases: [[1997, now, whole]], built: "1997, by Zurab Tsereteli",
+   text: "Peter on the deck of a ship, 98 metres high, on a point in the river. Many Muscovites disliked it when it went up.", wiki: "Peter_the_Great_Statue"}
+- {id: metropol, name: Metropol Hotel, at: [55.75850, 37.62161], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: block, width: 110, depth: 60, height: 28, style: plaster}, phases: [[1905, now, whole]], built: "1899 to 1905",
+   text: "A hotel in the Art Nouveau style, with a ceramic panel by Mikhail Vrubel. The Bolshevik government worked here in 1918.", wiki: "Hotel_Metropol_Moscow"}
+- {id: tsum, name: TsUM, at: [55.76080, 37.61978], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 75, depth: 55, height: 30, style: brick}, phases: [[1908, now, whole]], built: "1908, by Roman Klein, for the firm of Muir and Mirrielees",
+   text: "A department store of a Scottish firm, under Gothic pinnacles.", wiki: "TsUM_(Moscow)"}
+
+# Zamoskvorechye and the river
+- {id: tretyakov, name: Tretyakov Gallery, at: [55.74137, 37.62016], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 90, height: 16, style: brick}, phases: [[1904, now, whole]], built: "its front of 1902 to 1904 by Viktor Vasnetsov",
+   text: "The merchant Pavel Tretyakov gave his collection of Russian art to the city in 1892.", wiki: "Tretyakov_Gallery"}
+- {id: st-clement, name: Church of Saint Clement, at: [55.74071, 37.62720], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 30, depth: 40, height: 22, top: 40, domes: 5, dome: 6, gilt: gold, wall: red, apses: 1}, phases: [[1774, now, whole]], built: "1762 to 1774",
+   text: "A large church in the baroque of Saint Petersburg, among the merchants' houses south of the river.", wiki: "Zamoskvorechye_District"}
+- {id: shukhov-tower, name: Shukhov Tower, at: [55.71732, 37.61160], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: hyperboloid, diameter: 40, height: 160, sections: 6}, phases: [[1922, now, whole]], built: "1920 to 1922, by Vladimir Shukhov",
+   text: "A radio tower of six rings of straight steel bars, built in the hungry years after the civil war with what steel there was.", wiki: "Shukhov_Tower"}
+
+# The monasteries around the town
+- {id: novodevichy, name: Novodevichy Convent, at: [55.72597, 37.55648], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 32, height: 22, top: 45, domes: 5, dome: 7, gilt: gold, wall: white, apses: 3,
+           belfry: {at: [0, -95], side: 14, height: 72, tent: false}},
+   phases: [[1525, 1690, whole, {kind: onion, width: 22, depth: 32, height: 22, top: 45, domes: 5, dome: 7, gilt: gold, wall: white, apses: 3}], [1690, now, whole]],
+   built: "founded in 1524, its cathedral 1524 and 1525, its walls and bell tower of the 1680s",
+   text: "A convent where women of the tsars' families lived, among them Peter the Great's sister Sophia. Chekhov, Gogol and Khrushchev lie in its cemetery.", wiki: "Novodevichy_Convent"}
+- {id: donskoy, name: Donskoy Monastery, at: [55.71453, 37.60208], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 28, depth: 30, height: 22, top: 50, domes: 5, dome: 9, gilt: gold, wall: red, apses: 3}, phases: [[1698, now, whole]],
+   built: "founded in 1591, its great cathedral 1684 to 1698",
+   text: "Founded where the army stood that held off the Crimean Tatars in 1591. The Soviet state used it as a museum of architecture.", wiki: "Donskoy_Monastery"}
+- {id: donskoy-old, name: Old Cathedral of Donskoy Monastery, at: [55.71397, 37.60248], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 10, depth: 12, height: 10, top: 20, domes: 1, gilt: gold, wall: white, apses: 1}, phases: [[1593, now, whole]], built: "1591 to 1593",
+   text: "The first church of the monastery, for the icon of Our Lady of the Don.", wiki: "Donskoy_Monastery"}
+- {id: danilov, name: Danilov Monastery, at: [55.71080, 37.62971], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 28, height: 15, top: 30, domes: 1, dome: 9, gilt: gold, wall: plaster, apses: 3}, phases: [[1838, now, whole]],
+   built: "founded about 1282 by Daniel of Moscow, its Trinity Cathedral of 1833 to 1838",
+   text: "The oldest monastery of Moscow and the seat of the patriarchs since 1983. The Soviet state used it as a home for children.", wiki: "Danilov_Monastery"}
+- {id: novospassky, name: Novospassky Monastery, at: [55.73194, 37.65631], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 26, depth: 34, height: 22, top: 44, domes: 5, dome: 7, gilt: gold, wall: plaster, apses: 3,
+           belfry: {at: [10, -83], side: 15, height: 78, tent: false}},
+   phases: [[1649, 1785, whole, {kind: onion, width: 26, depth: 34, height: 22, top: 44, domes: 5, dome: 7, gilt: gold, wall: plaster, apses: 3}], [1785, now, whole]],
+   built: "moved here from the Kremlin in 1490, its cathedral 1645 to 1649, its bell tower 1759 to 1785",
+   text: "The burial place of the Romanovs before they were tsars. In the 1930s it held a prison and later a police station.", wiki: "Novospassky_Monastery"}
+- {id: simonov, name: Simonov Monastery, at: [55.70913, 37.66672], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: onion, width: 24, depth: 30, height: 20, top: 42, domes: 5, dome: 7, gilt: gold, wall: white, apses: 3,
+           belfry: {at: [0, 75], side: 16, height: 90, tent: false}},
+   phases: [[1405, 1549, whole, {kind: onion, width: 14, depth: 18, height: 12, top: 24, domes: 1, gilt: gold, wall: white}], [1549, 1839, whole, {kind: onion, width: 24, depth: 30, height: 20, top: 42, domes: 5, dome: 7, gilt: gold, wall: white, apses: 3}], [1839, 1930, whole]],
+   built: "founded in 1370, its cathedral of 1549, its bell tower 1835 to 1839 by Konstantin Thon",
+   text: "One of the richest monasteries of Moscow. Most of it was blown up in 1930 for the Palace of Culture of the car works. Parts of its walls and towers stand.", wiki: "Simonov_Monastery"}
+- {id: andronikov, name: Andronikov Monastery, at: [55.74880, 37.67110], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 12, depth: 14, height: 14, top: 25, domes: 1, dome: 4, gilt: silver, wall: white, apses: 3}, phases: [[1427, now, whole]],
+   built: "founded in 1357, its Saviour Cathedral 1420 to 1427",
+   text: "Its small white cathedral is the oldest building of Moscow that stands outside the Kremlin. Andrei Rublev was a monk here and painted its walls.", wiki: "Andronikov_Monastery"}
+- {id: strastnoy, name: Strastnoy Monastery, at: [55.76530, 37.60540], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: onion, width: 18, depth: 24, height: 16, top: 30, domes: 5, dome: 5, gilt: gold, wall: plaster, apses: 3,
+           belfry: {at: [0, 45], side: 10, height: 47, tent: true}},
+   phases: [[1654, 1937, whole]], built: "founded in 1654, its belfry of 1849, torn down in 1937",
+   text: "A convent at the top of Tverskaya Street. The cinema Rossiya and Pushkin Square took its place.", wiki: "Pushkinskaya_Square"}
+- {id: kolomenskoye, name: Church of the Ascension, Kolomenskoye, at: [55.66729, 37.67074], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: tented, width: 11, height: 22, top: 62, wall: white, gilt: gold}, phases: [[1532, now, whole]],
+   built: "1532, for Vasily III, perhaps to thank God for the birth of his son Ivan",
+   text: "The first church of Russia with a tall tent of stone, on the bank above the river by the tsars' summer estate.", wiki: "Kolomenskoye"}
+- {id: kolomenskoye-kazan, name: Kazan Church, Kolomenskoye, at: [55.66867, 37.66779], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 20, height: 14, top: 30, domes: 5, dome: 5, gilt: blue, wall: red, apses: 1}, phases: [[1653, now, whole]], built: "about 1650",
+   text: "The church of the wooden palace of Tsar Alexis, which stood beside it from 1667 until 1768.", wiki: "Kolomenskoye"}
+- {id: izmailovo, name: Intercession Cathedral, Izmailovo, at: [55.79198, 37.76166], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 30, depth: 32, height: 20, top: 40, domes: 5, dome: 8, gilt: gold, wall: white, apses: 3}, phases: [[1679, now, whole]], built: "1671 to 1679",
+   text: "The cathedral of the tsars' estate on an island in the ponds of Izmailovo, where the young Peter the Great sailed his first boat.", wiki: "Izmaylovo_Estate"}
+- {id: fili, name: Church of the Intercession at Fili, at: [55.75070, 37.51016], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: belfry, side: 16, height: 40, tiers: 3, gilt: gold}, phases: [[1694, now, whole]], built: "1689 to 1694, for Lev Naryshkin",
+   text: "A church that rises in tiers of red and white, the finest of the style named for Peter the Great's mother's family.", wiki: "Church_of_the_Intercession_at_Fili"}
+- {id: menshikov-tower, name: Menshikov Tower, at: [55.76320, 37.63894], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: belfry, side: 14, height: 60, tiers: 3, gilt: gold},
+   phases: [[1707, 1723, whole, {kind: belfry, side: 14, height: 81, tiers: 4, gilt: gold}], [1723, 1780, whole, {kind: belfry, side: 14, height: 38, tiers: 2, gilt: gold}], [1780, now, whole]],
+   built: "1704 to 1707, for Peter the Great's friend Alexander Menshikov",
+   text: "For a time taller than Ivan the Great. Lightning set its wooden spire alight in 1723, and the top was rebuilt lower.", wiki: "Menshikov_Tower"}
+- {id: assumption-pokrovka, name: Church of the Assumption on Pokrovka, at: [55.75895, 37.64255], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: onion, width: 20, depth: 34, height: 18, top: 40, domes: 9, dome: 6, gilt: gold, wall: red, apses: 1,
+           belfry: {at: [0, 30], side: 9, height: 40, tent: false}},
+   phases: [[1699, 1936, whole]], built: "1696 to 1699, by Pyotr Potapov, torn down in 1936",
+   text: "A church of red and white with many domes, which Napoleon is said to have ordered guarded in 1812. It was taken down to widen the street.", wiki: "General_Plan_for_the_Reconstruction_of_Moscow"}
+- {id: nikitniki, name: Church of the Trinity in Nikitniki, at: [55.75405, 37.63144], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 24, height: 13, top: 30, domes: 5, dome: 4, gilt: green, wall: red, apses: 1,
+           belfry: {at: [-6, 16], side: 6, height: 26, tent: true}},
+   phases: [[1653, now, whole]], built: "1631 to 1653, for the merchant Grigory Nikitnikov",
+   text: "A merchant's church of red brick with white carving, hidden among the offices of Kitai-gorod.", wiki: "Kitay-gorod"}
+- {id: khamovniki, name: Church of Saint Nicholas in Khamovniki, at: [55.73206, 37.59152], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 28, height: 14, top: 30, domes: 5, dome: 4, gilt: gold, wall: plaster, apses: 1,
+           belfry: {at: [0, 30], side: 8, height: 34, tent: true}},
+   phases: [[1682, now, whole]], built: "1679 to 1682, for the weavers' settlement",
+   text: "The church of the weavers who made linen for the court. Leo Tolstoy lived nearby.", wiki: "Church_of_St._Nicholas_in_Khamovniki"}
+- {id: yelokhovo, name: Epiphany Cathedral in Yelokhovo, at: [55.77261, 37.67471], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 40, depth: 60, height: 22, top: 46, domes: 5, dome: 10, gilt: gold, wall: plaster, apses: 1,
+           belfry: {at: [0, 38], side: 12, height: 50, tent: false}},
+   phases: [[1845, now, whole]], built: "1837 to 1845, by Yevgraf Tyurin",
+   text: "Pushkin was baptised in the church before this one. From 1938 to 1991 it was the patriarchs' cathedral, as the churches of the Kremlin were closed.", wiki: "Yelokhovo_Cathedral"}
+- {id: immaculate-conception, name: Cathedral of the Immaculate Conception, at: [55.76718, 37.57133], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 66, height: 24, towers: [44, 44], spire: 40}, phases: [[1911, now, whole]], built: "1899 to 1911, by Tomasz Bohdanowicz-Dworzecki",
+   text: "The largest Catholic church of Russia, built by the Poles of Moscow. The Soviet state used it as a store and offices, and it was given back in the 1990s.", wiki: "Cathedral_of_the_Immaculate_Conception_(Moscow)"}
+
+# Towers and gates of the old town
+- {id: sukharev-tower, name: Sukharev Tower, at: [55.77198, 37.63238], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: kremlin, side: 16, height: 30, top: 64, tiers: 3, wall: red},
+   phases: [[1695, 1934, whole]], built: "1692 to 1695, torn down in 1934",
+   text: "A gate tower of the Earth City that held a school of navigation under Peter the Great. It was taken down to make room for traffic, against the pleas of architects.", wiki: "Sukharev_Tower"}
+- {id: red-gate, name: Red Gate, at: [55.76881, 37.64845], turn: 160, rank: 3, evidence: inferred,
+   shape: {kind: arch, width: 16, depth: 6, height: 26, openings: 1},
+   phases: [[1757, 1927, whole]], built: "of stone 1753 to 1757, after gates of wood, torn down in 1927",
+   text: "A triumphal arch on the road to the tsars' palaces east of the town, painted red and white.", wiki: "Krasnye_Vorota"}
+- {id: triumphal-arch-1834, name: Triumphal Arch, at: [55.77655, 37.58058], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: arch, width: 26, depth: 9, height: 28, openings: 1},
+   phases: [[1834, 1936, whole]], built: "1829 to 1834 by Osip Bove, taken down in 1936",
+   text: "An arch for the victory of 1812 at the gate to the road to Saint Petersburg.", wiki: "Triumphal_Arch_of_Moscow"}
+- {id: triumphal-arch, name: Triumphal Arch, at: [55.73678, 37.51999], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 26, depth: 9, height: 28, openings: 1},
+   phases: [[1968, now, whole]], built: "1966 to 1968, Bove's arch set up again on another site",
+   text: "The arch for the victory of 1812, built again by Kutuzovsky Avenue.", wiki: "Triumphal_Arch_of_Moscow"}
+
+# The railway stations
+- {id: leningradsky, name: Leningradsky Station, at: [55.77664, 37.65502], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: block, width: 110, depth: 30, height: 18, style: plaster}, phases: [[1851, now, whole]], built: "1844 to 1851, by Konstantin Thon",
+   text: "The oldest station of Moscow, for the railway to Saint Petersburg that opened in 1851.", wiki: "Moscow_Leningradsky_railway_station"}
+- {id: yaroslavsky, name: Yaroslavsky Station, at: [55.77674, 37.65738], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 30, height: 22, style: plaster}, phases: [[1904, now, whole]], built: "1902 to 1904, by Fyodor Schechtel",
+   text: "Trains of the Trans-Siberian Railway leave from here for Vladivostok, 9,289 kilometres away.", wiki: "Moscow_Yaroslavsky_railway_station"}
+- {id: kazansky, name: Kazansky Station, at: [55.77365, 37.65705], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 12, height: 30, top: 73, tiers: 3, wall: white}, phases: [[1926, now, whole]], built: "1913 to 1940, by Alexey Shchusev",
+   text: "Its tower copies the Söyembikä Tower of the Kremlin of Kazan, to which its trains run.", wiki: "Moscow_Kazansky_railway_station"}
+- {id: kievsky, name: Kiyevsky Station, at: [55.74307, 37.56605], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 10, height: 30, top: 51, tiers: 1, wall: white}, phases: [[1918, now, whole]], built: "1914 to 1918, by Ivan Rerberg and Vladimir Shukhov",
+   text: "A station with a clock tower and a hall of glass and steel by Vladimir Shukhov.", wiki: "Moscow_Kiyevsky_railway_station"}
+
+# The tall towers of the 1950s, the Seven Sisters
+- {id: msu, name: Moscow State University, at: [55.70316, 37.53116], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: vysotka, width: 75, depth: 55, height: 120, top: 240, wings: [160, 80, 55]}, phases: [[1953, now, whole]],
+   built: "1949 to 1953, by Lev Rudnev and others, partly by prisoners of the Gulag",
+   text: "The main building of the university on the Sparrow Hills. It was the tallest building in Europe until 1990.", wiki: "Main_building_of_Moscow_State_University"}
+- {id: foreign-ministry, name: Ministry of Foreign Affairs, at: [55.74611, 37.58449], turn: 30, rank: 2, evidence: standing,
+   shape: {kind: vysotka, width: 50, depth: 40, height: 95, top: 172, wings: [40, 45, 40]}, phases: [[1953, now, whole]],
+   built: "1948 to 1953, by Vladimir Gelfreikh and Mikhail Minkus", text: "One of the Seven Sisters, at the corner of the Garden Ring and the Arbat.", wiki: "Ministry_of_Foreign_Affairs_(Russia)"}
+- {id: kotelnicheskaya, name: Kotelnicheskaya Embankment Building, at: [55.74710, 37.64282], turn: 210, rank: 2, evidence: standing,
+   shape: {kind: vysotka, width: 46, depth: 46, height: 100, top: 176, wings: [70, 30, 40]}, phases: [[1952, now, whole]],
+   built: "1947 to 1952, by Dmitry Chechulin and Andrei Rostkovsky", text: "Flats for writers, artists and officials where the Yauza meets the Moskva.", wiki: "Kotelnicheskaya_Embankment_Building"}
+- {id: kudrinskaya, name: Kudrinskaya Square Building, at: [55.75913, 37.58085], turn: 120, rank: 2, evidence: standing,
+   shape: {kind: vysotka, width: 40, depth: 40, height: 95, top: 156, wings: [50, 30, 40]}, phases: [[1954, now, whole]],
+   built: "1950 to 1954, by Mikhail Posokhin and Ashot Mndoyants", text: "A tower of flats on the Garden Ring, one of the Seven Sisters.", wiki: "Kudrinskaya_Square_Building"}
+- {id: hotel-ukraina, name: Hotel Ukraina, at: [55.75147, 37.56556], turn: 120, rank: 2, evidence: standing,
+   shape: {kind: vysotka, width: 45, depth: 40, height: 115, top: 198, wings: [60, 30, 45]}, phases: [[1957, now, whole]],
+   built: "1953 to 1957, by Arkady Mordvinov", text: "A hotel across the river from the White House at the start of Kutuzovsky Avenue.", wiki: "Hotel_Ukraina,_Moscow"}
+- {id: leningradskaya, name: Hilton Moscow Leningradskaya, at: [55.77403, 37.65152], turn: 220, rank: 3, evidence: standing,
+   shape: {kind: vysotka, width: 30, depth: 30, height: 75, top: 136}, phases: [[1954, now, whole]],
+   built: "1949 to 1954, by Leonid Polyakov", text: "The smallest of the Seven Sisters, a hotel over the square of the three stations.", wiki: "Hilton_Moscow_Leningradskaya"}
+- {id: red-gate-building, name: Red Gate Building, at: [55.76977, 37.64945], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: vysotka, width: 40, depth: 35, height: 80, top: 138, wings: [40, 25, 40]}, phases: [[1953, now, whole]],
+   built: "1947 to 1953, by Alexey Dushkin", text: "Offices of the railway ministry and flats, by the place where the Red Gate stood.", wiki: "Red_Gate_Building"}
+- {id: triumph-palace, name: Triumph Palace, at: [55.79805, 37.52065], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: vysotka, width: 60, depth: 50, height: 160, top: 264, wings: [40, 50, 100], colour: brick}, phases: [[2005, now, whole]], built: "2001 to 2005",
+   text: "Flats in the style of the Seven Sisters, built half a century after them.", wiki: "Triumph_Palace"}
+
+# Soviet Moscow
+- {id: vdnkh-pavilion, name: VDNKh Central Pavilion, at: [55.82872, 37.63365], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 30, height: 97, cap: none, stone: white, galleries: 2}, phases: [[1954, now, whole]], built: "1954",
+   text: "The main hall of a great fair of Soviet farming and industry, with a spire and a star.", wiki: "VDNKh"}
+- {id: worker-kolkhoz-woman, name: Worker and Kolkhoz Woman, at: [55.82851, 37.64657], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 60}, phases: [[1939, 2003, whole, {kind: statue, height: 35}], [2009, now, whole]], built: "1937 for the world's fair in Paris, here from 1939, on a higher base since 2009",
+   text: "A worker and a farm woman raise hammer and sickle, in steel, by Vera Mukhina.", wiki: "Worker_and_Kolkhoz_Woman"}
+- {id: space-monument, name: Monument to the Conquerors of Space, at: [55.82266, 37.63966], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 107}, phases: [[1964, now, whole]], built: "1964",
+   text: "A plume of titanium behind a rocket, 107 metres high, over the museum of spaceflight.", wiki: "Monument_to_the_Conquerors_of_Space"}
+- {id: ostankino-tower, name: Ostankino Tower, at: [55.81973, 37.61166], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: telecom, diameter: 60, height: 540, pod: 328}, phases: [[1967, now, whole]], built: "1963 to 1967, by Nikolai Nikitin",
+   text: "A television tower of concrete, the tallest free-standing structure in the world until 1975. A fire in 2000 burned inside it.", wiki: "Ostankino_Tower"}
+- {id: ostankino-palace, name: Ostankino Palace, at: [55.82497, 37.61468], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 90, depth: 60, height: 14, courts: 1, wing: 14, colour: plaster, roof: lead}, phases: [[1798, now, whole]], built: "1792 to 1798, of wood, for Count Nikolai Sheremetev",
+   text: "A count's palace of wood painted to look like stone, with a theatre where his serfs played.", wiki: "Ostankino_Palace"}
+- {id: luzhniki, name: Luzhniki Stadium, at: [55.71573, 37.55378], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 225, height: 40, field: [105, 68], roof: true},
+   phases: [[1956, 1997, whole, {kind: stadium, length: 290, width: 220, height: 30, field: [105, 68]}], [1997, now, whole]],
+   built: "1955 and 1956, roofed in 1997, rebuilt 2013 to 2017", text: "The main stadium of the Olympic Games of 1980 and of the final of the World Cup of 2018.", wiki: "Luzhniki_Stadium"}
+- {id: white-house, name: White House, at: [55.75510, 37.57334], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: block, width: 60, depth: 30, height: 102, style: marble}, phases: [[1981, now, whole]], built: "1965 to 1981",
+   text: "Built for the government of the Russian republic. Tanks shelled it in 1993 in the clash between President Yeltsin and the parliament. The government of Russia has met here since 1994.", wiki: "White_House_(Moscow)"}
+
+# The towers of Moscow City
+- {id: federation-east, name: Federation Tower, at: [55.74989, 37.53777], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 52, depth: 52, height: 374, form: spike}, phases: [[2016, now, whole]], built: "2005 to 2016",
+   text: "The tallest building of Europe when it was finished, a sail of glass with its lower twin to the west.", wiki: "Federation_Tower"}
+- {id: federation-west, name: Federation Tower West, at: [55.74942, 37.53699], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 48, depth: 48, height: 243, form: spike}, phases: [[2008, now, whole]], built: "2005 to 2008",
+   text: "The lower of the two towers of the Federation.", wiki: "Federation_Tower"}
+- {id: mercury-city, name: Mercury City Tower, at: [55.75052, 37.53937], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 45, depth: 45, height: 338, form: wedge}, phases: [[2013, now, whole]], built: "2006 to 2013",
+   text: "A tower of copper-coloured glass that steps back as it rises.", wiki: "Mercury_City_Tower"}
+- {id: oko, name: OKO, at: [55.74937, 37.53409], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 50, depth: 50, height: 354, form: blade}, phases: [[2015, now, whole]], built: "2011 to 2015",
+   text: "Two towers on one base, the taller with flats at the top.", wiki: "OKO"}
+- {id: neva-towers, name: Neva Towers, at: [55.75159, 37.53532], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 45, depth: 45, height: 345, form: blade}, phases: [[2020, now, whole]], built: "2014 to 2020",
+   text: "Two towers of flats, the taller 345 metres.", wiki: "Neva_Towers"}
+- {id: city-of-capitals, name: City of Capitals, at: [55.74776, 37.53898], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 45, depth: 45, height: 302, form: stepped}, phases: [[2010, now, whole]], built: "2005 to 2010",
+   text: "Two towers of stacked boxes named for Moscow and Saint Petersburg.", wiki: "City_of_Capitals"}
+- {id: evolution, name: Evolution Tower, at: [55.74836, 37.54212], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 44, depth: 44, height: 246, form: twisted}, phases: [[2014, now, whole]], built: "2011 to 2014",
+   text: "A tower whose floors turn a little each, so that it twists as it rises.", wiki: "Evolution_Tower"}
+- {id: naberezhnaya, name: Naberezhnaya Tower, at: [55.74706, 37.53665], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 45, depth: 40, height: 268, form: blade}, phases: [[2007, now, whole]], built: "2004 to 2007",
+   text: "The first tall tower of Moscow City.", wiki: "Naberezhnaya_Tower"}
+- {id: imperia, name: Imperia Tower, at: [55.74816, 37.54022], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 50, depth: 40, height: 239, form: vault}, phases: [[2011, now, whole]], built: "2006 to 2011",
+   text: "A tower of offices and flats under a curved top.", wiki: "Imperia_Tower"}
+- {id: eurasia, name: Eurasia, at: [55.74884, 37.53537], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 45, depth: 45, height: 309, form: peaked}, phases: [[2015, now, whole]], built: "2006 to 2015",
+   text: "A tower of glass in a frame of steel.", wiki: "Eurasia_(skyscraper)"}

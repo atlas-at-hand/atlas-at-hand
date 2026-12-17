@@ -559,7 +559,7 @@ export class CityLayer {
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
     const { ages, paved, green, roofs, dry = 0, wetland = WETLAND } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
-    for (const [name, value] of Object.entries({ ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0, tide: index.tide ?? 0 })) gl.uniform1f(ground.at(name), value);
+    for (const [name, value] of Object.entries({ yards: 0, ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, sea: index.sea ? 1 : 0, tide: index.tide ?? 0 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('wetland'), wetland);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);

@@ -1,0 +1,254 @@
+# Where the town was built up and when, its walls, rivers, fires, gardens and bridges. Places are latitude and longitude.
+# The rings of walls take their lines from today's ring roads, which were laid out where they stood. The rest is drawn
+# by hand from general knowledge of published maps and from today's streets, and is approximate.
+
+# The town inside the Garden Ring, where the houses of today are mostly older than outside it (modern.py).
+old: &earth [[55.7731, 37.6090], [55.7734, 37.6262], [55.7712, 37.6405], [55.7675, 37.6511], [55.7648, 37.6551], [55.7614, 37.6573], [55.7578, 37.6576], [55.7452, 37.6550], [55.7372, 37.6510], [55.7310, 37.6359], [55.7299, 37.6253], [55.7305, 37.6100], [55.7369, 37.5906], [55.7387, 37.5863], [55.7470, 37.5826], [55.7580, 37.5846], [55.7635, 37.5880], [55.7660, 37.5910], [55.7705, 37.5986], [55.7721, 37.6035]]
+
+# Places before the town of the 14th century, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it.
+early:
+  # Iron Age hillforts of the Dyakovo culture: one on the point of the Kremlin's hill, one above the river at Kolomenskoye.
+  - name: The hillfort on the Borovitsky Hill
+    lot: 200
+    levels: [[700 BCE, 0], [550 BCE, 0.3], [100, 0.3], [400, 0.15], [600, 0]]
+    area: [[55.7500, 37.6118], [55.7508, 37.6130], [55.7503, 37.6150], [55.7494, 37.6140], [55.7493, 37.6125]]
+  - name: The hillfort at Dyakovo
+    lot: 200
+    levels: [[700 BCE, 0], [600 BCE, 0.35], [200, 0.35], [500, 0.2], [700, 0]]
+    area: [[55.6618, 37.6778], [55.6620, 37.6796], [55.6610, 37.6800], [55.6606, 37.6782]]
+  # Inside today's walls: the settlement of about 1100, the town inside Yury Dolgoruky's fence, burned in 1238 and built
+  # again, and later the wooden houses of the princes' servants, boyars and monks between the churches, until the
+  # palaces, colleges and barracks of stone took their place.
+  - name: The Kremlin
+    lot: 320
+    levels: [[1050, 0], [1100, 0.25], [1156, 0.45], [1237, 0.5], [1238, 0], [1250, 0.3], [1300, 0.5], [1364, 0.6], [1365, 0.15], [1380, 0.55],
+             [1500, 0.6], [1600, 0.6], [1700, 0.4], [1737, 0.15], [1800, 0]]
+    area: [[55.7537, 37.6136], [55.7556, 37.6178], [55.7524, 37.6210], [55.7499, 37.6208], [55.7494, 37.6145], [55.7510, 37.6122]]
+  - name: The suburb east of the fence
+    levels: [[1100, 0], [1156, 0.2], [1237, 0.35], [1238, 0], [1260, 0.2], [1330, 0.5], [1400, 0]]
+    area: [[55.7515, 37.6168], [55.7540, 37.6185], [55.7530, 37.6240], [55.7500, 37.6250], [55.7490, 37.6168]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  - year: 1300
+    areas: [[[55.7480, 37.6130], [55.7495, 37.6108], [55.7555, 37.6170], [55.7551, 37.6239], [55.7542, 37.6267], [55.7522, 37.6278], [55.7504, 37.6260]]]
+  - year: 1400
+    areas: [[[55.7464, 37.6070], [55.7485, 37.6052], [55.7512, 37.6048], [55.7538, 37.6062], [55.7556, 37.6085], [55.7574, 37.6137], [55.7576, 37.6197], [55.7598, 37.6262], [55.7585, 37.6305], [55.7535, 37.6345], [55.7505, 37.6340], [55.7498, 37.6304], [55.7493, 37.6301], [55.7493, 37.6272], [55.7465, 37.6291], [55.7441, 37.6273], [55.7431, 37.6230], [55.7439, 37.6192], [55.7458, 37.6170], [55.7486, 37.6174]]]
+  - year: 1500
+    areas: [&town1500 [[55.7564, 37.5996], [55.7588, 37.6028], [55.7602, 37.6060], [55.7613, 37.6096], [55.7621, 37.6154], [55.7617, 37.6235], [55.7608, 37.6273], [55.7588, 37.6322], [55.7550, 37.6367], [55.7505, 37.6383], [55.7491, 37.6381], [55.7490, 37.6326], [55.7467, 37.6348], [55.7440, 37.6358], [55.7413, 37.6348], [55.7389, 37.6320], [55.7377, 37.6290], [55.7369, 37.6255], [55.7368, 37.6218], [55.7374, 37.6181], [55.7389, 37.6140], [55.7412, 37.6112], [55.7440, 37.6102], [55.7469, 37.6109], [55.7453, 37.6015], [55.7465, 37.6001], [55.7535, 37.6010]]]
+  - year: 1560
+    areas: [&town1560 [[55.7602, 37.5965], [55.7679, 37.6132], [55.7666, 37.6236], [55.7663, 37.6325], [55.7646, 37.6385], [55.7628, 37.6418], [55.7561, 37.6479], [55.7534, 37.6471], [55.7510, 37.6448], [55.7489, 37.6447], [55.7452, 37.6430], [55.7409, 37.6437], [55.7375, 37.6422], [55.7337, 37.6377], [55.7312, 37.6310], [55.7305, 37.6270], [55.7304, 37.6210], [55.7308, 37.6170], [55.7323, 37.6115], [55.7346, 37.6070], [55.7372, 37.6040], [55.7408, 37.5965], [55.7446, 37.5924], [55.7475, 37.5909], [55.7505, 37.5903], [55.7535, 37.5909], [55.7563, 37.5924]]]
+  - year: 1640
+    # The settlements of craftsmen and coachmen along the roads out of the rampart, drawn roughly.
+    areas: [*earth, [[55.7693, 37.5945], [55.7761, 37.5861], [55.7769, 37.5879], [55.7707, 37.5975]], [[55.7741, 37.6311], [55.7851, 37.6333], [55.7849, 37.6357], [55.7739, 37.6349]], [[55.7666, 37.6551], [55.7696, 37.6817], [55.7684, 37.6823], [55.7644, 37.6559]], [[55.7408, 37.6588], [55.7340, 37.6718], [55.7330, 37.6702], [55.7392, 37.6562]], [[55.7295, 37.6260], [55.7195, 37.6247], [55.7195, 37.6223], [55.7295, 37.6220]], [[55.7341, 37.5872], [55.7275, 37.5707], [55.7285, 37.5693], [55.7359, 37.5848]], [[55.7718, 37.6091], [55.7819, 37.6068], [55.7821, 37.6092], [55.7722, 37.6129]]]
+  - year: 1700
+    areas: [[[55.7799, 37.6064], [55.7810, 37.6290], [55.7803, 37.6560], [55.7790, 37.6631], [55.7762, 37.6683], [55.7697, 37.6767], [55.7653, 37.6767], [55.7610, 37.6750], [55.7419, 37.6644], [55.7338, 37.6584], [55.7293, 37.6515], [55.7328, 37.6404], [55.7310, 37.6359], [55.7299, 37.6253], [55.7305, 37.6100], [55.7354, 37.5949], [55.7387, 37.5863], [55.7470, 37.5826], [55.7580, 37.5846], [55.7607, 37.5859], [55.7657, 37.5803], [55.7728, 37.5887], [55.7776, 37.5960], [55.7792, 37.6009]]]
+  - year: 1800
+    areas: [[[55.7880, 37.5958], [55.7930, 37.6725], [55.7918, 37.6837], [55.7783, 37.7031], [55.7715, 37.7015], [55.7596, 37.6938], [55.7330, 37.6714], [55.7230, 37.6615], [55.7203, 37.6564], [55.7153, 37.6308], [55.7155, 37.6043], [55.7185, 37.5847], [55.7201, 37.5783], [55.7272, 37.5605], [55.7307, 37.5565], [55.7663, 37.5689], [55.7695, 37.5711], [55.7786, 37.5811], [55.7858, 37.5895]]]
+  - year: 1860
+    areas: [[[55.7117, 37.6321], [55.7113, 37.6061], [55.7152, 37.5769], [55.7256, 37.5508], [55.7276, 37.5490], [55.7698, 37.5655], [55.7915, 37.5889], [55.7995, 37.6901], [55.7806, 37.7169], [55.7611, 37.7034], [55.7179, 37.6639]]]
+  - year: 1900
+    areas: [[[55.8121, 37.5819], [55.8122, 37.6408], [55.8080, 37.6919], [55.8055, 37.7056], [55.7997, 37.7147], [55.7856, 37.7257], [55.7772, 37.7242], [55.7505, 37.7113], [55.7357, 37.6984], [55.7168, 37.6714], [55.7137, 37.6650], [55.7053, 37.6345], [55.7040, 37.6088], [55.7058, 37.6006], [55.7152, 37.5720], [55.7242, 37.5533], [55.7276, 37.5490], [55.7890, 37.5414], [55.7947, 37.5467], [55.8047, 37.5618], [55.8090, 37.5711]]]
+  - year: 1914
+    areas: [[[55.8324, 37.5701], [55.8293, 37.6473], [55.8174, 37.7040], [55.8134, 37.7184], [55.8070, 37.7292], [55.7982, 37.7343], [55.7891, 37.7366], [55.7643, 37.7332], [55.7504, 37.7290], [55.7328, 37.7140], [55.7281, 37.7068], [55.7102, 37.6695], [55.6990, 37.6369], [55.6965, 37.6175], [55.6967, 37.6075], [55.6999, 37.5984], [55.7140, 37.5704], [55.7240, 37.5528], [55.7279, 37.5481], [55.7740, 37.5237], [55.8036, 37.5124], [55.8117, 37.5194], [55.8243, 37.5416]]]
+
+# The great fires, which end the houses in their areas. Most of a burned area was built again within `until`, and
+# `rebuilt` is the share of lots that were. The areas are estimates.
+fires:
+  - {year: 1365, until: 1372, rebuilt: 1, area: [[55.7464, 37.6070], [55.7512, 37.6048], [55.7556, 37.6085], [55.7576, 37.6197], [55.7598, 37.6262], [55.7535, 37.6345], [55.7493, 37.6301], [55.7441, 37.6273], [55.7458, 37.6170]]}
+  - {year: 1382, until: 1390, rebuilt: 1, area: [[55.7464, 37.6070], [55.7512, 37.6048], [55.7556, 37.6085], [55.7576, 37.6197], [55.7598, 37.6262], [55.7535, 37.6345], [55.7493, 37.6301], [55.7441, 37.6273], [55.7458, 37.6170]]}
+  - {year: 1547, until: 1555, rebuilt: 1, area: *town1500}
+  - {year: 1571, until: 1585, rebuilt: 0.9, area: *town1560}
+  - {year: 1611, until: 1625, rebuilt: 0.9, area: *earth}
+  - {year: 1626, until: 1632, rebuilt: 1, area: [[55.7556, 37.6180], [55.7575, 37.6195], [55.7590, 37.6230], [55.7598, 37.6262], [55.7585, 37.6305], [55.7535, 37.6345], [55.7505, 37.6340], [55.7497, 37.6300], [55.7498, 37.6240], [55.7490, 37.6170], [55.7495, 37.6108], [55.7525, 37.6140]]}
+  - {year: 1648, until: 1656, rebuilt: 1, area: *town1560}
+  - {year: 1737, until: 1745, rebuilt: 1, area: *town1500}
+  - {year: 1812, until: 1830, rebuilt: 0.9, area: [[55.7841, 37.5981], [55.7865, 37.6347], [55.7731, 37.6283], [55.7712, 37.6405], [55.7675, 37.6511], [55.7648, 37.6551], [55.7614, 37.6573], [55.7524, 37.6561], [55.7536, 37.6808], [55.7315, 37.6640], [55.7258, 37.6570], [55.7234, 37.6524], [55.7190, 37.6294], [55.7192, 37.6057], [55.7238, 37.5830], [55.7299, 37.5673], [55.7330, 37.5638], [55.7475, 37.5670], [55.7619, 37.5719], [55.7678, 37.5752], [55.7822, 37.5924]]}
+
+# Where houses of brick and stone stood among the wooden ones from the late 17th century: the Kremlin, Kitai-gorod and
+# the streets nearest to them.
+stone:
+  - [[55.7461, 37.6055], [55.7489, 37.6034], [55.7521, 37.6034], [55.7543, 37.6048], [55.7568, 37.6084], [55.7584, 37.6147], [55.7583, 37.6214], [55.7598, 37.6262], [55.7585, 37.6305], [55.7535, 37.6345], [55.7505, 37.6340], [55.7501, 37.6319], [55.7493, 37.6317], [55.7495, 37.6246], [55.7487, 37.6177]]
+# Villages around the town, with the share of their lots built on in each year, until the city swallowed them.
+villages:
+  - {name: Kolomenskoye, at: [55.6690, 37.6690], radius: 260, levels: &old [[1300, 0], [1450, 0.25], [1600, 0.45], [1800, 0.55], [1900, 0.65], [1950, 0.5], [1975, 0]]}
+  - {name: Dyakovo, at: [55.6605, 37.6830], radius: 200, levels: *old}
+  - {name: Nagatino, at: [55.6830, 37.6440], radius: 220, levels: *old}
+  - {name: Kozhukhovo, at: [55.7050, 37.6800], radius: 200, levels: *old}
+  - {name: Kotly, at: [55.6900, 37.6150], radius: 200, levels: *old}
+  - {name: Zyuzino, at: [55.6560, 37.5920], radius: 200, levels: *old}
+  - {name: Cheryomushki, at: [55.6720, 37.5650], radius: 200, levels: *old}
+  - {name: Vorobyovo, at: [55.7080, 37.5520], radius: 200, levels: *old}
+  - {name: Troparyovo, at: [55.6500, 37.4900], radius: 220, levels: *old}
+  - {name: Konkovo, at: [55.6350, 37.5200], radius: 200, levels: *old}
+  - {name: Fili, at: [55.7470, 37.5110], radius: 230, levels: *old}
+  - {name: Krylatskoye, at: [55.7620, 37.4330], radius: 230, levels: *old}
+  - {name: Mnyovniki, at: [55.7680, 37.4750], radius: 220, levels: *old}
+  - {name: Khoroshevo, at: [55.7760, 37.5000], radius: 220, levels: *old}
+  - {name: Shchukino, at: [55.8050, 37.4800], radius: 220, levels: *old}
+  - {name: Vsekhsvyatskoye, at: [55.7970, 37.5230], radius: 230, levels: *old}
+  - {name: Petrovsko-Razumovskoye, at: [55.8350, 37.5600], radius: 230, levels: *old}
+  - {name: Butyrki, at: [55.7990, 37.5870], radius: 220, levels: *old}
+  - {name: Ostankino, at: [55.8230, 37.6100], radius: 220, levels: *old}
+  - {name: Alekseevskoye, at: [55.8130, 37.6480], radius: 220, levels: *old}
+  - {name: Rostokino, at: [55.8350, 37.6650], radius: 220, levels: *old}
+  - {name: Sviblovo, at: [55.8560, 37.6500], radius: 200, levels: *old}
+  - {name: Bogorodskoye, at: [55.8100, 37.7100], radius: 230, levels: *old}
+  - {name: Cherkizovo, at: [55.8000, 37.7300], radius: 230, levels: *old}
+  - {name: Preobrazhenskoye, at: [55.7960, 37.7130], radius: 260, levels: [[1600, 0], [1680, 0.4], [1720, 0.6], [1800, 0.55], [1900, 0.75], [1960, 0.4], [1975, 0]]}
+  - {name: Semyonovskoye, at: [55.7830, 37.7200], radius: 200, levels: *old}
+  - {name: Izmailovo, at: [55.7930, 37.7600], radius: 240, levels: *old}
+  - {name: Perovo, at: [55.7500, 37.7800], radius: 230, levels: *old}
+  - {name: Karacharovo, at: [55.7380, 37.7500], radius: 200, levels: *old}
+  - {name: Pechatniki, at: [55.6920, 37.7250], radius: 200, levels: *old}
+  - {name: Lyublino, at: [55.6780, 37.7600], radius: 230, levels: *old}
+  - {name: Kuzminki, at: [55.7000, 37.7900], radius: 200, levels: *old}
+  - {name: Kuntsevo, at: [55.7330, 37.4200], radius: 230, levels: *old}
+  - {name: Vladykino, at: [55.8480, 37.5950], radius: 200, levels: *old}
+  - {name: Beskudnikovo, at: [55.8650, 37.5650], radius: 200, levels: *old}
+  - {name: Nikolskoye, at: [55.6230, 37.6050], radius: 200, levels: *old}
+
+# The Neglinnaya and the moat by Red Square in the ages before today's water, as lines of points with a width in
+# metres each. The Neglinnaya was dammed into ponds along the Kremlin's western wall from the early 16th century, and
+# Aleviz dug the moat in 1508 to 1516. Both were filled in, or put in a pipe, from 1817 to 1823. The courses are estimates.
+rivers:
+  channels:
+    neglinnaya: &neglinnaya [[55.7860, 37.6105, 18], [55.7800, 37.6125, 18], [55.7760, 37.6150, 18], [55.7720, 37.6195, 18], [55.7680, 37.6215, 18], [55.7640, 37.6212, 18], [55.7605, 37.6200, 18],
+                 [55.7580, 37.6180, 18], [55.7560, 37.6160, 20], [55.75533, 37.61563, 22], [55.75244, 37.61362, 22], [55.75079, 37.61269, 22], [55.74955, 37.61179, 22], [55.74902, 37.61158, 24],
+                 [55.74862, 37.61170, 26], [55.74776, 37.61284, 30]]
+    ponds: [[55.7860, 37.6105, 20], [55.7800, 37.6125, 24], [55.7760, 37.6150, 24], [55.7720, 37.6195, 22], [55.7680, 37.6215, 22], [55.7640, 37.6212, 22], [55.7605, 37.6200, 22],
+            [55.7580, 37.6180, 26], [55.7560, 37.6160, 40], [55.75533, 37.61563, 60], [55.75244, 37.61362, 66], [55.75079, 37.61269, 66], [55.74955, 37.61179, 60], [55.74902, 37.61158, 50],
+            [55.74862, 37.61170, 40], [55.74776, 37.61284, 36]]
+    moat: [[55.75560, 37.61640, 36], [55.75536, 37.61687, 36], [55.75270, 37.62180, 36], [55.74982, 37.62368, 36], [55.74935, 37.62395, 36]]
+  ponds: {}
+  ages:
+    - {until: 1508, channels: [neglinnaya]}
+    - {until: 1785, channels: [ponds, moat]}
+    - {until: 1819, channels: [ponds, moat]}
+    - {until: now}
+
+# Waters of today that were dug or filled later, with the year from which they held water. The drainage canal is a line
+# in the river's area on the map, as wide as it is.
+dug:
+  - {name: Vodootvodny Canal, from: 1786, lines: [w1304906928, w23629379, w1304906931], width: 34}
+  - {name: The rowing canal at Krylatskoye, from: 1973, osm: [r71894]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Red Square, from: 1495, to: now, area: [[55.75462, 37.61793], [55.75442, 37.61839], [55.75441, 37.61873], [55.75356, 37.62068], [55.75316, 37.62129], [55.75274, 37.62158], [55.75199, 37.62211], [55.75212, 37.62279], [55.75285, 37.62232], [55.75284, 37.62320], [55.75292, 37.62330], [55.75365, 37.62239], [55.75522, 37.61902]]}
+  - {name: Manezhnaya Square, from: 1932, to: now, area: [[55.75433, 37.61222], [55.75411, 37.61345], [55.75448, 37.61333], [55.75502, 37.61387], [55.75557, 37.61525], [55.75528, 37.61610], [55.75533, 37.61665], [55.75598, 37.61762], [55.75635, 37.61673], [55.75694, 37.61551], [55.75643, 37.61450]]}
+  - {name: Teatralnaya Square, from: 1817, to: now, area: [[55.75966, 37.61760], [55.75872, 37.61819], [55.75903, 37.62019], [55.75940, 37.62020], [55.76006, 37.61972], [55.75960, 37.61827]]}
+  # Zaryadye was cleared in the 1930s and 1940s for the eighth of the tall towers, which was never built.
+  - {name: Zaryadye, from: 1947, to: 1964, area: [[55.7522, 37.6250], [55.7528, 37.6290], [55.7518, 37.6335], [55.7500, 37.6335], [55.7497, 37.6300], [55.7498, 37.6250]]}
+  - {name: The grounds of the Palace of the Soviets, from: 1931, to: 1958, area: [[55.7458, 37.6040], [55.7452, 37.6075], [55.7433, 37.6070], [55.7438, 37.6033]]}
+
+# Gardens and open land that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The tsar's garden across the river, spread: 150, from: 1495, to: 1760, area: [[55.7478, 37.6140], [55.7480, 37.6220], [55.7468, 37.6225], [55.7462, 37.6145]]}
+  - {name: Alexander Garden, spread: 180, from: 1823, to: now, area: [[55.74924, 37.61111], [55.74900, 37.61244], [55.74944, 37.61266], [55.75206, 37.61456], [55.75262, 37.61486], [55.75508, 37.61648], [55.75533, 37.61583], [55.75491, 37.61423], [55.75411, 37.61345], [55.75273, 37.61275], [55.75236, 37.61252]]}
+  - {name: Zaryadye Park, spread: 160, from: 2017, to: now, area: [[55.7522, 37.6250], [55.7528, 37.6290], [55.7518, 37.6335], [55.7500, 37.6335], [55.7497, 37.6300], [55.7498, 37.6250]]}
+  - {name: Neskuchny Garden, spread: 240, from: 1760, to: now, area: [[55.7250, 37.5990], [55.7225, 37.6000], [55.7120, 37.5860], [55.7080, 37.5740], [55.7110, 37.5720], [55.7190, 37.5850]]}
+# Gardens and birches in the yards of the wooden town, as single trees and small groups.
+orchards: {area: *earth}
+forests:
+  - {name: The forest north of the town, from: 1000 BCE, to: 1650, area: [[55.8000, 37.5800], [55.8200, 37.6400], [55.8100, 37.7000], [55.7850, 37.6800], [55.7800, 37.6200]]}
+  - {name: Sokolniki and the elk forest, from: 1000 BCE, to: 1880, area: [[55.8100, 37.6600], [55.8250, 37.7000], [55.8000, 37.7200], [55.7900, 37.6800]]}
+  - {name: The forest of the Sparrow Hills, from: 1000 BCE, to: 1900, area: [[55.7140, 37.5650], [55.7080, 37.5600], [55.7010, 37.5450], [55.7060, 37.5400], [55.7130, 37.5520]]}
+  - {name: The forest of Izmailovo, from: 1000 BCE, to: 1950, area: [[55.7900, 37.7700], [55.7950, 37.8200], [55.7650, 37.8300], [55.7600, 37.7800]]}
+  - {name: The forest west of the Neglinnaya, from: 1000 BCE, to: 1300, area: [[55.7700, 37.5800], [55.7700, 37.6100], [55.7550, 37.6100], [55.7500, 37.5850]]}
+
+# The walls. The rings of the White City and the Earth City follow the middle of today's ring roads.
+walls:
+  # Yury Dolgoruky's fence of 1156 enclosed the point of the hill, and was built again after 1238. Its line is debated.
+  - {name: Fence of the first town, from: 1156, to: 1339, width: 2, height: 5, surface: wood,
+     points: [[55.7493, 37.6112], [55.7515, 37.6138], [55.7512, 37.6168], [55.7490, 37.6168], [55.7486, 37.6135], [55.7493, 37.6112]]}
+  - {name: Oak walls of the Kremlin, from: 1339, to: 1367, width: 3, height: 7, surface: wood, outline: [r17256358], aside: -25, towers: 140, tower: [7, 7, 4]}
+  - {name: White walls of the Kremlin, from: 1367, to: 1490, width: 3, height: 9, surface: travertine, outline: [r17256358], aside: -8, towers: 220, tower: [9, 9, 5]}
+  - {name: Kremlin Wall, from: 1490, to: now, width: 4.5, height: 13, surface: brick, outline: [r17256358]}
+  - {name: Wall of Kitai-gorod, from: 1538, to: 1934, width: 6, height: 9, surface: brick, towers: 170, tower: [8, 10, 4], around: [55.7545, 37.6265], beside: Китайгородская стена,
+     points: [[55.7556, 37.6180], [55.7575, 37.6195], [55.7590, 37.6230], [55.7598, 37.6262], [55.7585, 37.6305], [55.7560, 37.6330], [55.7535, 37.6345], [55.7505, 37.6340], [55.7497, 37.6300], [55.7498, 37.6240]]}
+  - {name: Wall of Kitai-gorod, from: 1538, to: now, width: 6, height: 9, surface: brick, osm: [Китайгородская стена]}
+  - {name: Wall of the White City, from: 1593, to: 1782, width: 4.5, height: 10, surface: travertine, towers: 340, tower: [10, 12, 6], around: [55.7550, 37.6150], within: 3000,
+     names: [Гоголевский бульвар, Никитский бульвар, Тверской бульвар, Страстной бульвар, Петровский бульвар, Рождественский бульвар, Сретенский бульвар, Чистопрудный бульвар, Покровский бульвар, Яузский бульвар]}
+  - &rampart {name: Wall of the Earth City, from: 1592, to: 1611, width: 12, height: 8, surface: wood, towers: 300, tower: [8, 9, 6], around: [55.7505, 37.6175], within: 3800,
+     names: [Садовая-Кудринская улица, Садовая-Триумфальная улица, Садовая-Каретная улица, Садовая-Самотёчная улица, Садовая-Сухаревская улица, Садовая-Спасская улица, Садовая-Черногрязская улица,
+             улица Земляной Вал, Таганская площадь, Валовая улица, улица Зацепский Вал, Житная улица, улица Крымский Вал, Зубовский бульвар, Смоленский бульвар, Новинский бульвар, Большая Садовая улица, Садовое кольцо]}
+  - {<<: *rampart, name: Rampart of the Earth City, from: 1630, to: 1820, width: 16, height: 5, surface: tuff, towers: 0}
+  # The walls of the monasteries that guarded the roads, on the edges of their grounds today.
+  - {name: Walls of Novodevichy Convent, from: 1690, to: now, width: 3, height: 10, surface: brick, outline: [r1543094], towers: 95, tower: [7, 7, 9], around: [55.7261, 37.5564]}
+  - {name: Walls of Donskoy Monastery, from: 1711, to: now, width: 3, height: 7, surface: brick, outline: [w25056967], towers: 110, tower: [7, 7, 7], around: [55.7145, 37.6020]}
+  - {name: Walls of Danilov Monastery, from: 1732, to: now, width: 3, height: 7, surface: travertine, outline: [w355669596], towers: 120, tower: [7, 7, 6], around: [55.7110, 37.6296]}
+  - {name: Walls of Novospassky Monastery, from: 1645, to: now, width: 3, height: 8, surface: travertine, outline: [r7295268], towers: 110, tower: [7, 7, 7], around: [55.7318, 37.6567]}
+  - {name: Walls of Andronikov Monastery, from: 1700, to: now, width: 2.5, height: 6, surface: travertine, outline: [r7064791], towers: 110, tower: [6, 6, 5], around: [55.7491, 37.6708]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py).
+bridges:
+  - {name: Moskvoretsky floating bridge, from: 1600, to: 1829, at: [55.7488, 37.6268], bearing: 170, length: 170, width: 8, surface: wood, clear: 1.2}
+  - {name: Moskvoretsky Bridge, from: 1829, to: 1872, at: [55.7488, 37.6268], bearing: 170, length: 170, width: 11, span: 18, surface: wood}
+  - {name: Moskvoretsky Bridge, from: 1872, to: 1938, at: [55.7488, 37.6268], bearing: 170, length: 170, width: 14, span: 45, surface: concrete}
+  - {name: Big Stone Bridge, from: 1692, to: 1859, at: [55.7466, 37.6125], bearing: 165, length: 160, width: 12, span: 15, surface: travertine}
+  - {name: Big Stone Bridge, from: 1859, to: 1938, at: [55.7466, 37.6125], bearing: 165, length: 160, width: 14, span: 45, surface: concrete}
+  - {name: Krymsky Bridge, from: 1873, to: 1936, at: [55.7330, 37.6015], bearing: 125, length: 240, width: 12, span: 60, surface: concrete}
+  - {name: Borodinsky Bridge, from: 1868, to: 1912, at: [55.7490, 37.5717], bearing: 100, length: 200, width: 10, span: 25, surface: wood}
+bridge_years:
+  Большой Каменный мост: 1938
+  Малый Каменный мост: 1938
+  Большой Москворецкий мост: 1938
+  Малый Москворецкий мост: 1938
+  Большой Устьинский мост: 1938
+  Большой Краснохолмский мост: 1938
+  Крымский мост: 1938
+  Бородинский мост: 1912
+  Новоарбатский мост: 1957
+  Новоспасский мост: 1911
+  Дорогомиловский мост: 1910
+  Андреевский мост: 1907
+  Краснолужский мост: 1907
+  Смоленский метромост: 1937
+  Лужнецкий метромост: 1958
+  Чугунный мост: 1890
+
+# Streets drawn by hand. Today's streets are the map's.
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: улица Новый Арбат, year: 1968, width: 60}
+  - {street: Комсомольский проспект, year: 1958, width: 45}
+  - {street: проспект Академика Сахарова, year: 1986, width: 50}
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Moskva, at: [55.7465, 37.6170], kind: water, from: 1000 BCE, to: now}
+  - {name: Moskva, at: [55.7180, 37.5700], kind: water, from: 1000 BCE, to: now}
+  - {name: Yauza, at: [55.7560, 37.6700], kind: water, from: 1000 BCE, to: now}
+  - {name: Neglinnaya, at: [55.7600, 37.6195], kind: water, from: 1000 BCE, to: 1819}
+  - {name: Borovitsky Hill, at: [55.7505, 37.6150], kind: hill, from: 1000 BCE, to: 1339}
+  - {name: Kremlin, at: [55.7515, 37.6175], kind: quarter, from: 1339, to: now}
+  - {name: Kitai-gorod, at: [55.7555, 37.6270], kind: quarter, from: 1538, to: now}
+  - {name: Zaryadye, at: [55.7515, 37.6290], kind: quarter, from: 1400, to: 1936}
+  - {name: White City, at: [55.7620, 37.6060], kind: quarter, from: 1593, to: 1800}
+  - {name: Earth City, at: [55.7700, 37.6400], kind: quarter, from: 1592, to: 1830}
+  - {name: Zamoskvorechye, at: [55.7385, 37.6280], kind: quarter, from: 1400, to: now}
+  - {name: Arbat, at: [55.7500, 37.5930], kind: quarter, from: 1493, to: now}
+  - {name: Tverskaya, at: [55.7630, 37.6080], kind: quarter, from: 1500, to: now}
+  - {name: Myasnitskaya, at: [55.7620, 37.6370], kind: quarter, from: 1500, to: now}
+  - {name: Pokrovka, at: [55.7590, 37.6470], kind: quarter, from: 1500, to: now}
+  - {name: Taganka, at: [55.7400, 37.6550], kind: quarter, from: 1600, to: now}
+  - {name: Khamovniki, at: [55.7300, 37.5800], kind: quarter, from: 1620, to: now}
+  - {name: Presnya, at: [55.7620, 37.5650], kind: quarter, from: 1640, to: now}
+  - {name: Meshchanskaya sloboda, at: [55.7800, 37.6300], kind: quarter, from: 1672, to: 1800}
+  - {name: German Quarter, at: [55.7700, 37.6820], kind: quarter, from: 1652, to: 1800}
+  - {name: Lefortovo, at: [55.7650, 37.6950], kind: quarter, from: 1700, to: now}
+  - {name: Basmanny, at: [55.7720, 37.6600], kind: quarter, from: 1650, to: now}
+  - {name: Sparrow Hills, at: [55.7080, 37.5500], kind: hill, from: 1000 BCE, to: 1935}
+  - {name: Lenin Hills, at: [55.7080, 37.5500], kind: hill, from: 1935, to: 1999}
+  - {name: Sparrow Hills, at: [55.7080, 37.5500], kind: hill, from: 1999, to: now}
+  - {name: Dorogomilovo, at: [55.7450, 37.5550], kind: quarter, from: 1650, to: now}
+  - {name: Khitrovka, at: [55.7530, 37.6430], kind: quarter, from: 1824, to: 1930}
+  - {name: Moscow City, at: [55.7490, 37.5400], kind: quarter, from: 2005, to: now}
+  - {name: Sokolniki, at: [55.7930, 37.6750], kind: quarter, from: 1650, to: now}
+  - {name: Maryina Roshcha, at: [55.7950, 37.6130], kind: quarter, from: 1880, to: now}
+  - {name: Cheryomushki, at: [55.6800, 37.5700], kind: quarter, from: 1958, to: now}
+  - {name: Kolomenskoye, at: [55.6680, 37.6700], kind: quarter, from: 1336, to: now}
