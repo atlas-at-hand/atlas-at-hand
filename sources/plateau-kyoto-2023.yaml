@@ -1,0 +1,40 @@
+id: plateau-kyoto-2023
+name: PLATEAU buildings of the city of Kyoto, as converted by Flateau
+version: >-
+  PLATEAU 3D city models of fiscal 2023, building footprints (LOD0) of the city of Kyoto, as converted to Parquet by
+  Pacific Spatial Solutions (Flateau)
+reviewed_on: 2026-12-17
+url: https://source.coop/pacificspatial/flateau
+doi:
+  unknown: Neither PLATEAU nor Flateau gives one.
+citation: >-
+  Pacific Spatial Solutions, inc. (2023). Japanese Building Footprint Data (Flateau), CC BY 4.0,
+  https://source.coop/pacificspatial/flateau. Original building data from PROJECT PLATEAU, Ministry of Land,
+  Infrastructure, Transport and Tourism (https://www.mlit.go.jp/plateau/), with the copyright of the City of Kyoto.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+# Flateau is CC BY 4.0 and asks users to follow PLATEAU's own terms too. PLATEAU's site policy is the Public Data License
+# 1.0, which it calls compatible with CC BY 4.0, and asks that edited data say it was edited and not look like the
+# ministry's own. The site policy adds that some content may be limited by other laws, and points to its handbooks for
+# the Survey Act; PLATEAU's FAQ says no application is needed to use, copy or sell the models.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  The city of Kyoto. Otsu, Muko, Nagaokakyo, Uji and the other towns around it are not in it.
+temporal_coverage: Buildings as surveyed for the city planning survey and measured from the air for fiscal 2022 and 2023
+time_slices: One. No building carries a year of construction, a use or a number of floors.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines.
+cell_registration: not_gridded
+horizontal_crs: EPSG:6668 (JGD2011), read as longitude and latitude; it differs from WGS84 by centimetres
+vertical_reference: >-
+  measured_height is metres from the ground to the highest point of the building, measured from the air.
+method: >-
+  The outlines come from the city planning basic survey (toshi keikaku kiso chosa) of the City of Kyoto, with a class
+  of structure: ordinary (mostly of wood), solid (concrete or steel), and roofs without walls. PLATEAU added the height
+  from aerial surveys. Flateau extracted the footprints and attributes from the CityGML files with FME.
+uncertainty: >-
+  Not stated. 508,000 buildings, of which 1,700 have no measured height. The class is written as a code in some wards
+  and as words in others. Heights are of the highest point, so a house with a pitched roof counts its ridge.

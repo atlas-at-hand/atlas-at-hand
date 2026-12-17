@@ -268,6 +268,19 @@ export type Shape =
   | { kind: 'kaizuka'; width: number; depth: number; height: number; heaps: number }
   /** Wet rice fields, each level at its height above the sea, and the stream between them with the ground's height along it. */
   | { kind: 'tanbo'; width: number; depth: number; fields: [z: number, ring: [number, number][]][]; stream?: [number, number, number][] }
+  /** Kyoto (kyoto.ts). `height` is the top above the ground, `base` the stone floor's height. `colours` are the walls of each storey from the ground up. */
+  | {
+      kind: 'kondo'; width: number; depth: number; height: number; roof?: 'irimoya' | 'hip' | 'pyramid' | 'gable';
+      cover?: 'tiles' | 'bark' | 'copper' | 'thatch' | 'gold' | 'green' | 'shingle'; walls?: 'red' | 'wood' | 'white' | 'gold' | 'black';
+      colours?: ('red' | 'wood' | 'white' | 'gold' | 'black')[]; base?: number; skirt?: boolean; storeys?: number; gate?: boolean;
+      stage?: [width: number, depth: number, drop: number];
+    }
+  | { kind: 'tou'; side: number; height: number; storeys: number; walls?: 'red' | 'wood'; cover?: 'tiles' | 'bark' | 'copper' }
+  | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
+  | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
+  | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   /**
    * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
    * one towards Mecca, at the back, and a portal on the front. Tops of domes and heights of minarets count from the ground.
@@ -339,7 +352,7 @@ export interface Line {
   width: number;
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;
