@@ -40,7 +40,7 @@ This keeps modern detail and applies the model's change. Record where the method
 
 The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice7g.py` and `atlas/derivations/glac1d.py` hold each choice in their method text:
 
-- ICE-7G_NA `Topo` is the sea floor under floating ice, so its terrain base switches to GEBCO's sub-ice grid where GEBCO's ice floats inside the 1-degree cells of the model's present-day floating ice (`atlas.terrain.afloat`). The whole cells would put bedrock under grounded ice near the grounding line. Bedrock is a second delta, from `Topo` minus `stgit` under grounded ice, added to GEBCO's sub-ice grid.
+- ICE-7G_NA `Topo` is the sea floor under floating ice, so its terrain base switches to GEBCO's sub-ice grid where GEBCO's ice floats inside the model's present-day floating ice (`atlas.terrain.afloat`). The model's cells alone would put bedrock under grounded ice near the grounding line. The model comes at 1 degree, so `atlas.ice7g_fine` interpolates it to 10 arc-minutes before land and ice are told apart. Bedrock is a second delta, from `Topo` minus `stgit` under grounded ice, added to GEBCO's sub-ice grid.
 - GLAC-1D `HDC` is the ice-shelf top, so its terrain base is GEBCO's ice-surface grid everywhere. GLAC-1D has no sea floor under shelves, so it has no bedrock product.
 
 ## Shorelines and ice masks

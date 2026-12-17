@@ -15,17 +15,18 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 
-from atlas import terrain
+from atlas import ice7g_fine, terrain
 from atlas.derivations import glac1d as glac1d_derivation
 from atlas.derivations import ice7g as ice7g_derivation
 from atlas.fetch import load_lock, raw_path
+from atlas.gebco_stream import half_minute_path
+from atlas.ice7g_fine import present_floating
 from atlas.importers import glac1d, ice7g_na
 from atlas.paths import SOURCES_DIR, data_dir
 from atlas.regrid import cell_centres
 from atlas.surface import SurfaceClass
 from atlas.terrain import upsample_nearest
-from atlas.gebco_stream import half_minute_path
-from atlas.terrain_tiles import ice7g_grid, present_floating, reduced
+from atlas.terrain_tiles import ice7g_grid, reduced
 
 # Change since present on the 2 arc-minute grid, and north-up surface classes on the model's grid.
 Read = Callable[[float], tuple[np.ndarray, np.ndarray]]
@@ -80,11 +81,15 @@ def ice7g_base(root: Path, shape: tuple[int, int]) -> np.ndarray:
 def ice7g_reader(root: Path, shape: tuple[int, int]) -> Read:
     files = {ice7g_na.slice_age(f.name): f for f in load_lock(SOURCES_DIR, ice7g_na.SOURCE_ID).files}
     present = ice7g_na.read_slice(raw_path(root, files[0].sha256))
+    relief = ice7g_fine.relief(root, present)
+    lat = cell_centres(ice7g_fine.SHAPE[0], 90, -180 / ice7g_fine.SHAPE[0])[::-1]
+    lon = cell_centres(ice7g_fine.SHAPE[1], 0, 360 / ice7g_fine.SHAPE[1])
 
     def read(age: float) -> tuple[np.ndarray, np.ndarray]:
-        data = ice7g_na.read_slice(raw_path(root, files[age].sha256))
-        delta = terrain.interpolate_to_grid(data.topo - present.topo, data.lat, data.lon, shape)
-        return delta, ice7g_na.north_up(ice7g_na.surface_classes(data), data)[0]
+        fine = ice7g_fine.slice_grids(ice7g_na.read_slice(raw_path(root, files[age].sha256)), present, relief)
+        # The 10 arc-minute change, south to north from 0 degrees east, as the shader interpolates it.
+        delta = np.roll(fine.delta[::-1], ice7g_fine.SHAPE[1] // 2, axis=1)
+        return terrain.interpolate_to_grid(delta, lat, lon, shape), fine.classes
 
     return read
 
@@ -112,7 +117,7 @@ def main() -> None:
         raise SystemExit("no masks: run web/scripts/read-gl-masks.mjs first")
     for model in sorted({path.parent.name for path in masks}):
         if model == ice7g_derivation.RECONSTRUCTION_ID:
-            base, read, floating_is_sea = ice7g_base(root, surface.shape), ice7g_reader(root, surface.shape), False
+            base, read, floating_is_sea = ice7g_base(root, surface.shape), ice7g_reader(root, surface.shape), True
         elif model == glac1d_derivation.RECONSTRUCTION_ID:
             base, read, floating_is_sea = surface, glac1d_reader(root, surface.shape), True
         else:

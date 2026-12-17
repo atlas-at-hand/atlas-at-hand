@@ -55,17 +55,42 @@ def test_glac1d_centre_longitudes_place_cells_from_minus_180():
     assert transform == Affine(180, 0, -180, 0, -90, 90)
 
 
-def test_ice7g_masks_and_bedrock_come_from_topo_and_thickness():
+def test_ice7g_bedrock_subtracts_thickness_only_under_grounded_ice():
     as_grid = lambda v: np.array(v, dtype=np.float64).reshape(1, 4)
     data = ice7g_na.Slice(
         lat=np.array([0.0]), lon=np.array([0.5, 1.5, 2.5, 3.5]),
         topo=as_grid([2000, -600, 50, -40]), stgit=as_grid([1500, 300, 0, 0]),
     )
-    assert ice7g_na.surface_classes(data).tolist() == [[
-        SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE, SurfaceClass.LAND, SurfaceClass.OCEAN,
-    ]]
     # Grounded: surface minus thickness. Floating: Topo is already the sea floor. Ice-free: Topo.
     assert ice7g_na.model_bedrock(data).tolist() == [[500, -600, 50, -40]]
+
+
+def test_despeckle_takes_small_patches_and_holes_and_joins_across_180_degrees():
+    from atlas.ice7g_fine import despeckle
+
+    ice = np.zeros((8, 12), bool)
+    ice[1, 1] = True  # a speck
+    ice[4:8, 0:2] = ice[4:8, 11] = True  # one patch across 180 degrees
+    ice[0:4, 5:10] = True
+    ice[1, 7] = False  # a small hole
+    out = despeckle(ice, cells=3, holes=3)
+    assert not out[1, 1] and out[1, 7] and out[4:8, 11].all() and out[4:8, 0:2].all()
+
+
+def test_ice7g_fine_keeps_a_lone_ice_cell_round_and_near_its_size():
+    from atlas import ice7g_fine
+
+    lat, lon = np.arange(-89.5, 90), np.arange(0.5, 360)
+    stgit = np.zeros((180, 360))
+    stgit[90, 10] = 500  # the cell from 0 to 1 N, 10 to 11 E
+    data = ice7g_na.Slice(lat, lon, np.full((180, 360), 1000.0), stgit)
+    ice = ice7g_fine.ice_mask(data, np.zeros(ice7g_fine.SHAPE))
+    rows, cols = np.nonzero(ice)
+    # Rows 534 to 539 and columns 1140 to 1145 are the model cell on the 10 arc-minute grid.
+    assert 0.7 * 36 < ice.sum() < 1.5 * 36
+    assert abs(rows.mean() - 536.5) < 0.5 and abs(cols.mean() - 1142.5) < 0.5
+    # Rounded: the corners of the cell are not ice.
+    assert not ice[534, 1140] and not ice[539, 1145]
 
 
 def test_bilinear_points_keeps_leading_axes_and_wraps():
@@ -166,7 +191,7 @@ def test_near_ice_counts_only_records_with_a_model_value():
 
 
 def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, monkeypatch):
-    """A made-up 1-degree slice with a block of grounded ice."""
+    """A made-up 1-degree slice with a block of grounded ice, on the 10 arc-minute grid."""
     import rasterio
 
     from atlas.derivations import ice7g
@@ -181,7 +206,7 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     monkeypatch.setattr(ice7g_na, "read_slice", lambda path: data)
     monkeypatch.setitem(SHARED, "data_dir", tmp_path)
     monkeypatch.setitem(SHARED, "present", ice7g_na.Slice(lat, lon, zeros + 100, zeros))
-    monkeypatch.setitem(SHARED, "present_bedrock", zeros + 100)
+    monkeypatch.setitem(SHARED, "relief", np.zeros((1080, 2160)))
     ice7g._slice_grids("a" * 64, "21", tmp_path, {"source_id": "x"})
 
     def at(name, lat, lon):
@@ -192,9 +217,12 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     assert at("surface-change.tif", 60.5, 40.5) == 1200
     assert at("surface-classes.tif", 60.5, 40.5) == SurfaceClass.GROUNDED_ICE
     assert at("surface-classes.tif", 60.5, -40.5) == SurfaceClass.LAND
+    # The edge lies halfway between the centres of the model's cells at 19.5 and 20.5°E.
+    assert at("surface-classes.tif", 60.5, 19.6) == SurfaceClass.LAND
+    assert at("surface-classes.tif", 60.5, 20.4) == SurfaceClass.GROUNDED_ICE
     assert at("bedrock-change.tif", 60.5, 40.5) == -300
     assert at("bedrock-change.tif", 60.5, -40.5) == 0
     assert at("ice-thickness.tif", 60.5, 40.5) == 1500
     assert at("ice-thickness.tif", 60.5, -40.5) is None
     for name in ("surface.webp", "bedrock.webp", "ice-thickness.webp"):
-        assert Image.open(tmp_path / "21ka" / name).size == (360, 180)
+        assert Image.open(tmp_path / "21ka" / name).size == (2160, 1080)

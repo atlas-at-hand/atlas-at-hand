@@ -66,13 +66,17 @@ method: >-
   Topo (the ice surface on grounded ice, the sea floor under ocean and
   floating ice) and Topo_Diff, which here equals Topo minus Topo at 0 ka.
   Unlike ICE-6G_C they hold no land or ice masks (sftlf, sftgif), no surface
-  altitude (orog) and no 10-arc-minute version, so the atlas derives the
-  masks: land where Topo is above 0, ice where stgit is above 0, and ice
-  where Topo is at or below 0 floating. In ICE-6G_C's 1-degree files the
-  same rules agree with sftlf above 50 percent in 98 percent of cells and
-  with sftgif above 50 percent in 99.6 percent. Compared with ICE-6G_C's
-  1-degree files, checked by the atlas on 2026-12-17: total ice volume is
-  0.8 percent lower at 21 ka and within 0.2 percent at 0 ka; thickness
+  altitude (orog) and no 10-arc-minute version. On the model's own grid,
+  land where Topo is above 0, ice where stgit is above 0, and ice where Topo
+  is at or below 0 floating agree with ICE-6G_C's sftlf above 50 percent in
+  98 percent of its 1-degree cells and with sftgif above 50 percent in 99.6
+  percent. The atlas applies these rules after interpolating to 10
+  arc-minutes and rounding with a Gaussian of half a degree, with the ice
+  edge shifted by the relief on land (atlas.ice7g_fine), so the edges shown
+  are interpolated from 1-degree cells. Ice volume stays within 1 percent
+  of the 1-degree volume and ice area within 1 percent. Compared with
+  ICE-6G_C's 1-degree files, checked by the atlas on 2026-12-17: total ice
+  volume is 0.8 percent lower at 21 ka and within 0.2 percent at 0 ka; thickness
   differs by more than 10 m in most ice cells, also in Antarctica, Greenland
   and Eurasia; the change in Topo since present differs by a median of 2 m
   at 21 ka, and by up to a few hundred metres at ice margins.

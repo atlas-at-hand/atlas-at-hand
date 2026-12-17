@@ -2,7 +2,7 @@
 
 One netCDF file per slice. The age is only in the file name. Checksums are the
 md5 sums the Dataverse API gives for each file. The files carry no land or ice
-masks, so `surface_classes` derives them from Topo and stgit.
+masks, so atlas.ice7g_fine derives them from Topo and stgit.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ import numpy as np
 import xarray as xr
 
 from atlas.fetch import Download
-from atlas.surface import classify, to_north_up
 
 SOURCE_ID = "ice-7g_na-vm7-1deg"
 _ACCESS = "https://borealisdata.ca/api/access/datafile/"
@@ -107,24 +106,6 @@ def read_slice(path: Path) -> Slice:
             topo=ds["Topo"].values.astype("float64"),
             stgit=ds["stgit"].values.astype("float64"),
         )
-
-
-def surface_classes(data: Slice) -> np.ndarray:
-    """Ocean, land, grounded and floating ice on the file's grid, south to north from 0 degrees east.
-
-    The files have no masks. Land is where Topo is above sea level and ice where
-    stgit is above 0. Topo is the sea floor under floating ice, so ice at or below
-    sea level floats.
-    """
-    land = np.where(data.topo > 0, 100, 0)
-    ice = np.where(data.stgit > 0, 100, 0)
-    return classify(land, ice)
-
-
-def north_up(grid: np.ndarray, data: Slice):
-    """A grid of the file as a north-up grid from 180 degrees west, with its transform."""
-    # File longitudes are cell centres; to_north_up takes west edges.
-    return to_north_up(grid, data.lat, data.lon - 180 / len(data.lon))
 
 
 def model_bedrock(data: Slice) -> np.ndarray:

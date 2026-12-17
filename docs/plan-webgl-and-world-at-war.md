@@ -184,7 +184,7 @@ Measured on the M1, with the real data:
 
 With World at War's 120 MB that is about 0.86 GB, under the 1 GB limit of GitHub Pages but without much room.
 
-On 2026-12-17 ICE-7G_NA took ICE-6G_C's place, since ICE-6G_C has no licence (`sources/ice-7g_na-vm7-1deg.yaml`). It comes at 1 degree only, so its grids take 6 MB instead of 68 MB and its base tiles 20 MB instead of 25 MB. `atlas.gl_check` passed for it at 21, 12, 5 and 0 ka.
+On 2026-12-17 ICE-7G_NA took ICE-6G_C's place, since ICE-6G_C has no licence (`sources/ice-7g_na-vm7-1deg.yaml`). It comes at 1 degree only. The atlas interpolates it to 10 arc-minutes so no cells show, and its grids take 85 MB, against 68 MB for ICE-6G_C. `atlas.gl_check` passed for it at 21, 12, 5 and 0 ka.
 
 ### Step 4. World at War's map in the renderer
 

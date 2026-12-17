@@ -1,9 +1,9 @@
 """ICE-7G_NA (VM7) products: ice extent, terrain, coastline, bedrock and ice thickness.
 
 Steps run from `atlas derive ice-7g_na-vm7-1deg [--step ...]`. Each slice is a small
-grid on the model's own 1-degree cells. The renderer adds the change since present
-to the modern terrain of atlas.terrain_tiles (the anomaly method, see atlas.terrain).
-The files have no masks, so atlas.importers.ice7g_na derives them from Topo and stgit.
+grid of 10 arc-minutes, interpolated from the model's 1-degree cells (atlas.ice7g_fine).
+The renderer adds the change since present to the modern terrain of atlas.terrain_tiles
+(the anomaly method, see atlas.terrain).
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from atlas import terrain
+from atlas import ice7g_fine, terrain
 from atlas.catalogue import LegendEntry, Product, Snapshot, Values
 from atlas.chronology import bp_to_astronomical
 from atlas.derivations.common import (
@@ -39,71 +39,79 @@ from atlas.derivations.common import (
 from atlas.fetch import SourceLock, raw_path
 from atlas.importers import ice7g_na
 from atlas.sources import SourceRecord, get_source
-from atlas.surface import SurfaceClass, write_cog
+from atlas.surface import write_cog
 from atlas.terrain_tiles import ICE7G, SUB_ICE, base_paths, index_path
 
 RECONSTRUCTION = "ICE-7G_NA (VM7)"
 RECONSTRUCTION_ID = "ice-7g_na"
 ATTRIBUTION = "ICE-7G_NA (VM7): Peltier 2020; Roy and Peltier 2015, 2017, 2018"
 PLACEMENT = (
-    "Coordinates are cell centres on a 1-degree grid. The registration is undocumented, so "
-    "positions are uncertain by up to half a cell (30 arc-minutes)."
+    "The model's coordinates are cell centres on a 1-degree grid. The registration is undocumented, "
+    "so positions are uncertain by up to half a cell (30 arc-minutes)."
 )
 # What the published files lack, compared with the ICE-6G_C files the atlas used before.
 COARSE = (
     "The model is published only at 1 degree, without land or ice fractions and without the "
-    "height of ice-shelf tops."
+    "height of ice-shelf tops, so the edges shown are interpolated from 1-degree cells, not modelled "
+    "at 10 arc-minutes."
 )
 EXTENT_METHOD = (
-    "The files have no masks, so the atlas derives them: ice where the thickness stgit is above 0, "
-    "grounded where Topo is above 0 and floating where it is not, since Topo is the sea floor under "
-    "floating ice. In the earlier ICE-6G_C files the same rules matched the published land and ice "
-    f"fractions in 98 and 99.6 percent of cells. Shown at the native grid. {COARSE} {PLACEMENT}"
+    "The files have no masks, so the atlas derives them on a 10 arc-minute grid. The share of the "
+    "model's ice cells (stgit above 0) is interpolated bilinearly and rounded with a Gaussian of "
+    f"{ice7g_fine.ROUND_CELLS / ice7g_fine.CELLS_PER_DEGREE:g} degrees, so the corners of the 1-degree "
+    "cells do not show. Ice lies where that share reaches half the largest share within a degree, or "
+    "up to two thirds where that largest share is small, so a lone model cell keeps about its area, "
+    "after a shift by the relief on land: where GEBCO's ground lies lower than the model's present-day "
+    "bedrock, as in valleys, the ice reaches further, and where it lies higher, as on ridges, the ice "
+    "draws back, except near the model's present-day ice. The shift is up to half a model cell per "
+    f"{ice7g_fine.RELIEF_SCALE:g} m. Ice where the interpolated Topo is above 0 is grounded, and "
+    "floating where it is not, since Topo is the sea floor under floating ice. Lines of ice one cell "
+    f"wide and patches of ice smaller than {ice7g_fine.SPECK_CELLS} cells are taken away, and holes "
+    f"in the ice smaller than {ice7g_fine.HOLE_CELLS} cells are filled. {COARSE} {PLACEMENT}"
 )
 TERRAIN_METHOD = (
     "Anomaly method: GEBCO_2026 averaged to 30 arc-seconds (2 arc-minutes in the inspector), plus "
-    "ICE-7G_NA's Topo at the slice minus Topo at present, interpolated bilinearly from the 1-degree "
-    "grid. Topo is the ice surface on grounded ice and the sea floor under floating ice, so the base "
-    "is GEBCO's ice-surface grid, except where GEBCO's ice floats inside the 1-degree cells of the "
-    "model's present-day floating ice, where it is GEBCO's sub-ice grid. GEBCO's ice counts as "
-    "floating where its top is lower than grounded ice on its sub-ice ground could be. Heights are relative to the slice's sea level. Ice "
-    "margins and changes smaller than about 100 km are smoothed by the interpolation, and the model "
-    f"grid's undocumented registration leaves up to 30 arc-minutes of positional uncertainty in the "
-    f"change. {COARSE} {DRAWN_METHOD}"
+    "ICE-7G_NA's surface at the slice minus its surface at present, interpolated bilinearly from the "
+    "1-degree grid to 10 arc-minutes and rounded like the ice extent. The surface is Topo where the ice "
+    "extent layer has ice and the model's bedrock beside it, so the ice does not raise the ground "
+    "next to it. Topo is the ice surface on grounded ice and the sea floor under floating "
+    "ice, so the base is GEBCO's ice-surface grid, except where GEBCO's ice floats inside the model's "
+    "present-day floating ice, where it is GEBCO's sub-ice grid. GEBCO's ice counts as floating where "
+    "its top is lower than grounded ice on its sub-ice ground could be. Heights are relative to the "
+    "slice's sea level. Changes smaller than about 100 km are smoothed by the interpolation, and the "
+    "model grid's undocumented registration leaves up to 30 arc-minutes of positional uncertainty in "
+    f"the change. {COARSE} {DRAWN_METHOD}"
 )
 BEDROCK_METHOD = (
     "Anomaly method: GEBCO_2026's sub-ice grid averaged to 30 arc-seconds (2 arc-minutes in the "
     "inspector), plus the change in ICE-7G_NA bedrock since present, interpolated bilinearly from "
-    "the 1-degree grid. Model bedrock is Topo minus ice thickness (stgit) under grounded ice, and "
-    "Topo elsewhere, since Topo is the sea floor under floating ice. Heights are relative to the "
-    f"slice's sea level. {DRAWN_METHOD}"
+    "the 1-degree grid to 10 arc-minutes and rounded like the ice extent. Model bedrock is Topo minus ice thickness (stgit) under "
+    "grounded ice, and Topo elsewhere, since Topo is the sea floor under floating ice. Heights are "
+    f"relative to the slice's sea level. {DRAWN_METHOD}"
 )
 THICKNESS_METHOD = (
-    "ICE-7G_NA ice thickness (stgit) at the native grid, rounded to whole metres, where the ice "
-    f"extent layer has ice. {PLACEMENT}"
+    "ICE-7G_NA ice thickness (stgit), interpolated bilinearly from the 1-degree grid to 10 "
+    "arc-minutes, rounded like the ice extent, and rounded to whole metres, where the ice extent layer has ice. Summed over the "
+    f"globe it stays within 1 percent of the 1-degree volume. {PLACEMENT}"
 )
 
 
 def _slice_grids(sha256: str, label: str, release_dir: Path, tags: dict) -> None:
     data = ice7g_na.read_slice(raw_path(SHARED["data_dir"], sha256))
     out = release_dir / slice_dir(label)
-    classes, transform = ice7g_na.north_up(ice7g_na.surface_classes(data), data)
+    fine = ice7g_fine.slice_grids(data, SHARED["present"], SHARED["relief"])
+    transform = ice7g_fine.TRANSFORM
 
-    delta, _ = ice7g_na.north_up(data.topo - SHARED["present"].topo, data)
-    write_grid(out / "surface.webp", delta, classes)
-    write_change(out / "surface-change.tif", delta, transform, tags)
-    write_cog(out / "surface-classes.tif", classes, transform, tags)
+    write_grid(out / "surface.webp", fine.delta, fine.classes)
+    write_change(out / "surface-change.tif", fine.delta, transform, tags)
+    write_cog(out / "surface-classes.tif", fine.classes, transform, tags)
 
-    bedrock, _ = ice7g_na.north_up(ice7g_na.model_bedrock(data) - SHARED["present_bedrock"], data)
-    write_grid(out / "bedrock.webp", bedrock, np.zeros_like(bedrock))
-    write_change(out / "bedrock-change.tif", bedrock, transform, tags)
+    write_grid(out / "bedrock.webp", fine.bedrock_delta, np.zeros_like(fine.classes))
+    write_change(out / "bedrock-change.tif", fine.bedrock_delta, transform, tags)
 
-    stgit, _ = ice7g_na.north_up(data.stgit, data)
-    ice = np.isin(classes, (SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE))
-    thickness = np.where(ice, np.maximum(stgit, 1.0), 0)
-    write_grid(out / "ice-thickness.webp", thickness, classes)
-    terrain.write_float_cog(out / "ice-thickness.tif", np.where(ice, thickness, np.nan), transform,
-                            tags | {"units": "m"}, "int16")
+    write_grid(out / "ice-thickness.webp", fine.thickness, fine.classes)
+    terrain.write_float_cog(out / "ice-thickness.tif", np.where(fine.thickness > 0, fine.thickness, np.nan),
+                            transform, tags | {"units": "m"}, "int16")
 
 
 def _files(lock: SourceLock) -> dict[float, object]:
@@ -133,7 +141,7 @@ def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
               "astronomical_year": str(bp_to_astronomical(age, epoch=record.conversion_epoch(), unit="ka"))})
             for age, file in sorted(files.items())]
     run_parallel(_slice_grids,
-                 {"data_dir": data_dir, "present": present, "present_bedrock": ice7g_na.model_bedrock(present)},
+                 {"data_dir": data_dir, "present": present, "relief": ice7g_fine.relief(data_dir, present)},
                  jobs, lambda job: f"grids for {job[1]} ka")
 
     ages = sorted(files)
@@ -145,11 +153,14 @@ def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
         "snapshots": _snapshots(record, ages, grid="surface.webp", values="surface-change.tif"),
     }
     return publish(release_root, [
-        Product(id=f"{record.id}.terrain", layer="terrain", variant="surface", method=TERRAIN_METHOD,
-                legend=relief_legend(), ramp=RELIEF_RAMP, **relief),
+        Product(id=f"{record.id}.terrain", layer="terrain", variant="surface",
+                method=f"{TERRAIN_METHOD} Under floating ice the map shows sea floor at least 1 m deep.",
+                legend=relief_legend(), ramp=RELIEF_RAMP, floating_is_sea=True, **relief),
         Product(id=f"{record.id}.coastline", layer="coastline",
-                method=f"Where the terrain layer crosses 0 m, the sea level of the slice. {TERRAIN_METHOD}",
-                legend=(LegendEntry(label="Coastline", colour=COASTLINE_COLOUR),), **relief),
+                method=("Where the terrain layer crosses 0 m, the sea level of the slice, with floating ice "
+                        "counted as sea: under it the model's Topo is the sea floor, but the anomaly method can "
+                        f"lift the sea floor above sea level where GEBCO's is shallower. {TERRAIN_METHOD}"),
+                legend=(LegendEntry(label="Coastline", colour=COASTLINE_COLOUR),), floating_is_sea=True, **relief),
         Product(id=f"{record.id}.ice", layer="ice", variant="extent", method=EXTENT_METHOD, legend=EXTENT_LEGEND,
                 values=Values(quantity="surface_class", classes=SURFACE_CLASSES),
                 snapshots=_snapshots(record, ages, grid="surface.webp", values="surface-classes.tif"),
@@ -176,7 +187,7 @@ def derive_bedrock(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
                 legend=thickness_legend(), ramp=THICKNESS_RAMP,
                 values=Values(quantity="thickness", units="m"),
                 snapshots=_snapshots(record, ages, grid="ice-thickness.webp", values="ice-thickness.tif"),
-                **_common([record], ATTRIBUTION, resolution_m(1.0), "reconstruction")),
+                **_common([record], ATTRIBUTION, resolution_m(1.0))),
     ])
 
 
