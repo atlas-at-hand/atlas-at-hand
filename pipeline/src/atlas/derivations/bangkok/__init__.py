@@ -25,6 +25,11 @@ from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_thailan
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_thailand.SOURCE_ID, modern.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
+# Houses before this year were of wood and came and went, so their ground can fall empty again, as the Chinese town
+# on the east bank did in 1782. What was built later grew into today's city.
+LATER = 1900
+# The codes of the older cover start in 1344 and have steps of 3 years, to reach today.
+OLD_YEARS = (1344, 3)
 # The river lies about this high. Where a canal or the old loop was water, ground lower than `BANKS` metres is drawn at
 # its height while it was.
 TIDE, BANKS = 0.6, 4.0
@@ -85,11 +90,12 @@ def _bangkok(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # No houses of the towns in the grounds of the temples.
     grounds = [place.area(t["area"]) for t in geography["temples"] if t.get("style", "wat") == "wat"]
     closed = shapely.union_all([every_water.buffer(3), streets, *grounds])
-    # Today's houses take minutes, so a forked copy of this process makes them beside the rest. It forks before any thread
-    # starts, and reads what it needs from SHARED rather than having it sent.
-    SHARED.update(data_dir=data_dir, features=features, geography=geography, taken={e["osm"] for e in entries if "osm" in e})
+    # Today's houses take minutes, and so do the houses before them, so forked copies of this process make them beside the
+    # rest. They fork before any thread starts, and read what they need from SHARED rather than having it sent.
+    SHARED.update(data_dir=data_dir, features=features, geography=geography, taken={e["osm"] for e in entries if "osm" in e},
+                  water=water, every_water=every_water, closed=closed)
     making = ProcessPoolExecutor(2, mp_context=multiprocessing.get_context("fork"))
-    jobs = {"today": making.submit(_today)}
+    jobs = {"today": making.submit(_today), "before": making.submit(_before)}
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, water)
 
@@ -102,19 +108,14 @@ def _bangkok(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     lines = landmarks.lines(geography, features, heights, water.today)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
-    towns = fabric.towns(geography, features, closed)
-    near = shapely.union_all([*(place.area(e["area"]).buffer(150) for e in [*geography["towns"], *geography["banks"]]),
-                              *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] * 2 + 150) for v in geography["villages"])])
-    before = [*towns, *fabric.villages(geography, closed, features), *fabric.banks(geography, water, closed),
-              *fabric.farms(features, every_water, near, data_dir)]
-    before = landmarks.cleared(before, [*taken, *squares, *strips])
+    before = landmarks.cleared(jobs["before"].result(), [*taken, *squares, *strips])
     standing = landmarks.cleared(jobs["today"].result(), [*taken, *strips])
     making.shutdown()
     SHARED.clear()
     rafts = fabric.rafts(geography, water)
     houses = [*standing, *landmarks.replaced(before, standing), *rafts]
     palaces = [(shape, start, end) for shape, start, end in taken if end < 1900]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces])
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS)
     ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], fields)
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
@@ -125,7 +126,7 @@ def _bangkok(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": False, "tide": TIDE, "tide_below": BANKS, "shores": earlier.result(),
+        "names": NAMES, "sea": False, "old_years": OLD_YEARS, "tide": TIDE, "tide_below": BANKS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], every_water), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
@@ -156,6 +157,15 @@ def _outlines(features: list, geography: dict) -> None:
 
 
 SHARED: dict = {}
+
+
+def _before() -> list:
+    """The houses before today's: the towns, the villages, the houses on the banks and the farms."""
+    geography, features, closed = SHARED["geography"], SHARED["features"], SHARED["closed"]
+    near = shapely.union_all([*(place.area(e["area"]).buffer(150) for e in [*geography["towns"], *geography["banks"]]),
+                              *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] * 2 + 150) for v in geography["villages"])])
+    return [*fabric.towns(geography, features, closed), *fabric.villages(geography, closed, features),
+            *fabric.banks(geography, SHARED["water"], closed), *fabric.farms(features, SHARED["every_water"], near, SHARED["data_dir"])]
 
 
 def _today() -> list:
