@@ -196,6 +196,8 @@ const en = {
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   'cityEnterText.st_petersburg': 'See St Petersburg rise on the islands of the Neva, from the Swedish fort to today, up close.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
+  'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
+  'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
