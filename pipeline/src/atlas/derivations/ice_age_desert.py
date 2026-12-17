@@ -23,8 +23,9 @@ from atlas.importers import beyer, sahara_edge
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
 
-# The slices that move. From 14,000 years ago on, dated lakes in the Sahara show more water than today, and
-# atlas.derivations.green_sahara takes over, although the dust still has the edge a little south of today's.
+# The slices that move. From 14,000 years ago on, dated lakes in the Sahara show more water than today, so the
+# edge stays where the model has it, although the dust still has it a little south of today's.
+# atlas.derivations.green_sahara turns the Sahara green from 12,000 years ago, when dated pollen shows it.
 AGES_KA = range(15, 23)
 # Years on both sides of a slice, in thousands.
 WINDOW = 0.5

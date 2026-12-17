@@ -16,6 +16,8 @@ export interface Run {
   z: number;
   reach: number;
   landmark: string | null;
+  /** A wall, a bank, a bridge or an aqueduct along a line, which `linesBelow` can hide from high up. */
+  along?: boolean;
 }
 
 export interface CityShapes {
@@ -60,7 +62,7 @@ export function strips(ways: readonly Way[], step = 30): CityShapes['ways'] {
 export function shapes(index: CityIndex): CityShapes {
   const out = new Solids();
   const runs: Run[] = [];
-  const run = (landmark: string | null, spans: { from: number; to: number }[], add: () => void) => {
+  const run = (landmark: string | null, spans: { from: number; to: number }[], add: () => void, along = false) => {
     const first = out.count;
     add();
     const count = out.count - first;
@@ -68,12 +70,12 @@ export function shapes(index: CityIndex): CityShapes {
     const [x0, y0, x1, y1] = out.bounds(first);
     runs.push({
       first, count, landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: out.middle(first), reach: Math.hypot(x1 - x0, y1 - y0) / 2,
-      from: Math.min(...spans.map((s) => s.from)), to: Math.max(...spans.map((s) => s.to)),
+      from: Math.min(...spans.map((s) => s.from)), to: Math.max(...spans.map((s) => s.to)), ...(along ? { along } : {}),
     });
   };
   for (const landmark of index.landmarks) run(landmark.id, landmark.phases, () => addLandmark(out, landmark));
   for (const small of index.minor ?? []) run(null, small.phases, () => addLandmark(out, small));
-  for (const line of index.lines) run(null, [line], () => addLine(out, line));
+  for (const line of index.lines) run(null, [line], () => addLine(out, line), true);
   if (out.count * SOLID_STRIDE > 2 ** 30) throw new Error('the landmarks are too large');
   return { index, solids: out.done(), runs, ways: strips(index.ways) };
 }

@@ -169,6 +169,17 @@ uniform float banks;
 uniform float quaysWithin;
 // 1 where narrow water is as dark as deep water and mirrors less.
 uniform float canals;
+// 1 where the fields are wet rice, in small level beds between banks of earth.
+uniform float paddies;
+// 1 where the land picture's alpha holds a silty river, not strips of polders.
+uniform float siltAlpha;
+// Wet rice in squares of strips: the grid's middle, its side in metres, and its turn from north in degrees. Inside the box
+// the squares are paddyGridInside metres across instead, as in an old city's plan. A side of 0 leaves them out.
+uniform vec4 paddyGrid;
+uniform vec4 paddyBox;
+uniform float paddyGridInside;
+// How much more of the yards is grass.
+uniform float lawns;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -205,7 +216,10 @@ void main() {
   float beside = max(halves.x / 650.0, away * 0.002);
   vec3 normal = normalize(vec3(groundAt(at.xy - vec2(beside, 0.0)) - groundAt(at.xy + vec2(beside, 0.0)),
     groundAt(at.xy - vec2(0.0, beside)) - groundAt(at.xy + vec2(0.0, beside)), 2.0 * beside));
-  vec3 ground = read(land, at.xy).rgb;
+  vec4 landAt = read(land, at.xy);
+  vec3 ground = landAt.rgb;
+  // A river heavy with silt, where the city says so and the picture's alpha is below 1.
+  float silt = siltAlpha * (1.0 - landAt.a);
   float pixel = max(length(fwidth(at.xy)), 0.01);
   // Patterns smaller than a pixel would flicker, so they fade into their mean.
   float fine = 1.0 - smoothstep(0.4, 2.5, pixel), middle = 1.0 - smoothstep(3.0, 20.0, pixel);
@@ -226,11 +240,57 @@ void main() {
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
+  float sown = step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry);
+  if (paddyGrid.z > 0.0) {
+    // Rice in squares of ten strips, half of them from north to south and half from west to east, with low banks of
+    // earth between the strips and wider ones between the squares.
+    float a = radians(paddyGrid.w);
+    vec2 p = mat2(cos(a), -sin(a), sin(a), cos(a)) * (at.xy - paddyGrid.xy);
+    bool inside = all(greaterThan(at.xy, paddyBox.xy)) && all(lessThan(at.xy, paddyBox.zw));
+    float side = inside && paddyGridInside > 0.0 ? paddyGridInside : paddyGrid.z;
+    vec2 square = floor(p / side), part = p / side - square;
+    bool across = hash(square + 3.0) < 0.5;
+    float strip = floor((across ? part.y : part.x) * 10.0);
+    float rice = hash(square * 10.0 + strip);
+    field = rice < 0.4 ? vec3(0.33, 0.45, 0.20) : rice < 0.7 ? vec3(0.38, 0.49, 0.23) : rice < 0.9 ? vec3(0.30, 0.41, 0.24) : vec3(0.34, 0.42, 0.30);
+    field = mix(field, grass, 0.25) * (0.92 + 0.08 * tufts);
+    float levee = abs(fract((across ? part.y : part.x) * 10.0 + 0.5) - 0.5) * side / 10.0;
+    float paths = min(min(part.x, 1.0 - part.x), min(part.y, 1.0 - part.y)) * side;
+    field = mix(field, grass * 1.08, (1.0 - smoothstep(0.25, 0.6, levee)) * fine * 0.6);
+    field = mix(field, grass * 1.1, (1.0 - smoothstep(0.6, 1.4, paths)) * middle * 0.8);
+    sown = step(0.07, hash(square + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry + 0.3);
+  }
+  if (paddies > 0.0) {
+    // Wet rice in beds of a few hundred square metres between low banks of earth. Each is flooded, green with young
+    // rice, grown, or ripe, as its owner planted it, and the beds of a village's land keep pace in patches.
+    // The beds are of one size: a size that changes from place to place would bend their rows into rings far from the
+    // middle. A gentle shift of their lines makes them uneven instead.
+    vec2 size = vec2(34.0, 22.0);
+    vec2 bed = (turned + 24.0 * vec2(noise(at.xy / 470.0), noise(at.yx / 390.0 + 5.0))) / size;
+    // A family's beds lie in a strip of a few along the row, so the rows break into lengths of different shades.
+    float row = floor(bed.x), lengths = 2.0 + floor(4.0 * hash(vec2(row, 17.0)));
+    float own = hash(vec2(row, floor((bed.y + 7.0 * hash(vec2(row, 3.0))) / lengths)) + 31.0);
+    // From far away a bed is smaller than a pixel: its own shade and its banks then give way to their average, or they
+    // would shimmer in rings. Close by, a strip is a little ahead of or behind its neighbours.
+    float near = 1.0 - smoothstep(1.2, 5.0, pixel);
+    float season = clouds(at.xy / 650.0 + 2.0) + 0.14 * (own - 0.5) * (1.0 - smoothstep(4.0, 12.0, pixel)) + 0.3 * (clouds(at.xy / 110.0 + 8.0) - 0.5);
+    vec3 rice = mix(vec3(0.36, 0.43, 0.38), vec3(0.47, 0.57, 0.25), smoothstep(0.28, 0.44, season));
+    rice = mix(rice, vec3(0.31, 0.45, 0.18), smoothstep(0.44, 0.64, season));
+    rice = mix(rice, vec3(0.56, 0.53, 0.28), smoothstep(0.64, 0.80, season));
+    // Standing water shows the sky.
+    rice = mix(rice, hazeColour, 0.18 * (1.0 - smoothstep(0.28, 0.42, season)));
+    rice *= 0.9 + 0.12 * mix(0.5, own, near) + 0.06 * tufts;
+    vec2 inside = (0.5 - abs(fract(bed) - 0.5)) * size;
+    float bank = (1.0 - smoothstep(0.5, 1.3, min(inside.x, inside.y))) * near;
+    rice = mix(rice, vec3(0.47, 0.45, 0.31), bank * 0.75 + (1.0 - near) * 0.06);
+    field = mix(field, rice, paddies);
+    sown = mix(sown, 0.95, paddies);
+  }
   float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
-  vec3 soil = mix(grass, field, tilled * flat_ * mix(step(0.35, hash(plot + 7.0)) * 0.9 * smoothstep(0.38, 0.56, clouds(at.xy / 900.0 + 4.0) + 0.2 * dry), fieldsNow, modern));
+  vec3 soil = mix(grass, field, tilled * flat_ * mix(sown, fieldsNow, modern));
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
   float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
@@ -247,6 +307,15 @@ void main() {
   float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));
   vec3 wet = mix(vec3(0.30, 0.36, 0.20), vec3(0.22, 0.31, 0.29), smoothstep(0.45, 0.6, clouds(at.xy / 34.0)));
   soil = mix(soil, wet, low * 0.9);
+  // Polders cut into long strips by ditches, where the land picture has an alpha (Amsterdam's): each strip a shade of
+  // its own, and the ditches dark with water once the land was drained. Far away they fade into their mean.
+  float drained = (1.0 - marsh) * (1.0 - dry);
+  if (siltAlpha == 0.0 && landAt.a < 0.995 && drained > 0.0) {
+    float ditch = mix(0.12, 1.0 - smoothstep(0.12, 0.38, landAt.a), middle);
+    float shade = mix(0.5, smoothstep(0.4, 0.98, landAt.a), middle);
+    soil *= mix(1.0, 0.86 + 0.24 * shade, drained * (1.0 - ditch));
+    soil = mix(soil, vec3(0.17, 0.23, 0.21), ditch * drained * 0.8);
+  }
 
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);
@@ -262,7 +331,7 @@ void main() {
   paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
   // Kitchen gardens and orchards behind the houses before our time, fewer in the crowded middle.
-  paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42, 0.6, clouds(at.xy / 30.0 + 5.0)));
+  paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42 - 0.3 * lawns, 0.6 - 0.3 * lawns, clouds(at.xy / 30.0 + 5.0)));
   vec3 tiles = mix(oldRoofs, newRoofs, fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
   float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);
@@ -283,6 +352,7 @@ void main() {
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
       : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
+    deep = mix(deep, mix(vec3(0.58, 0.45, 0.32), vec3(0.50, 0.37, 0.26), smoothstep(0.0, 60.0, depth + far * 40.0)), silt);
     // From high up all water takes the landscape's colour for water (LAKE in gl/shaders.ts), so the square's edge does not show.
     deep = mix(deep, vec3(34.0, 66.0, 88.0) / 255.0, smoothstep(10.0, 40.0, pixel));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;

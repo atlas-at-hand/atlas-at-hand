@@ -261,7 +261,7 @@ export type Shape =
   /** A tower of steel bars in rings, `sections` of them. */
   | { kind: 'hyperboloid'; diameter: number; height: number; sections: number }
   /** A tomb of steps. */
-  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' }
+  | { kind: 'stepped'; width: number; depth: number; height: number; steps: number; stone?: 'granite' | 'wood' | 'grey' }
   /** A television tower: a cone, a shaft with rooms at `pod` metres, and a mast. */
   | { kind: 'telecom'; diameter: number; height: number; pod: number }
   // Tokyo. `height` is the top of each, and `eaves` where a hall's roof begins.
@@ -286,7 +286,7 @@ export type Shape =
   | { kind: 'otorii'; width: number; height: number; colour?: 'red' | 'stone' | 'wood' }
   | { kind: 'tenshukaku'; width: number; depth: number; height: number; base: number; storeys: number; walls?: 'white' | 'black'; cover?: 'tiles' | 'copper' }
   | { kind: 'shinden'; width: number; depth: number; height: number; cover?: 'bark' | 'tiles'; pond?: boolean }
-  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green' }
+  | { kind: 'kairo'; width: number; depth: number; height: number; walls?: 'red' | 'wood' | 'white'; cover?: 'tiles' | 'bark' | 'green'; floor?: 'gravel' | 'brick' | 'earth' }
   | { kind: 'candle'; width: number; depth: number; height: number; base: number }
   /**
    * Isfahan (isfahan.ts). A mosque, school or shrine of Iran: a court with a great arch on two or four of its sides, a dome behind the
@@ -312,6 +312,20 @@ export type Shape =
       kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
       dome: { diameter: number; top: number }; minarets?: Spire[];
     }
+  /**
+   * Fez (fez.ts). A mosque, school or shrine: a prayer hall of `aisles` under green tiled gables at the back, cut by a higher
+   * `nave`, a `court` in front with galleries `gallery` high, a square minaret, and a green pyramid over a tomb.
+   */
+  | {
+      kind: 'jamaa'; width: number; depth: number; height: number; court?: [width: number, depth: number]; aisles?: number; nave?: number;
+      colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; gallery?: number;
+      minaret?: { at: [x: number, y: number]; height: number; side?: number };
+      pyramid?: { at: [x: number, y: number]; side: number; top: number };
+    }
+  /** A palace or great house around a garden `court`, under flat terraces or green tiles, with a long `pool`. */
+  | { kind: 'riad'; width: number; depth: number; height: number; court: [width: number, depth: number]; colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; pool?: boolean }
+  /** A tannery's yard of round dye pits in `rows` and `columns`. */
+  | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
   /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
    * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
@@ -354,6 +368,31 @@ export type Shape =
   | { kind: 'padrao'; width: number; depth: number; height: number }
   /** Cristo Rei: a portal up to its platform at `foot`, and the figure with its arms held out up to `height`. */
   | { kind: 'cristo'; height: number; foot: number }
+  /** Amsterdam (amsterdam.ts). A windmill of eight sides on a foot of brick `base` high, thatched or of `brick`, with sails `sails` from tip to tip. */
+  | { kind: 'windmill'; diameter: number; height: number; base?: number; sails?: number; brick?: boolean }
+  /**
+   * Nara (nara.ts). A tomb of the Kofun period, `length` long: a round mound `diameter` across at the back up to `height`,
+   * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
+   * A round tomb has no `width`.
+   */
+  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  /**
+   * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
+   * with a gallery of pillars around it and a porch at the front where given.
+   */
+  | { kind: 'ubosot'; width: number; depth: number; height: number; tiers?: number; base?: number; wall?: 'white' | 'marble' | 'ochre' | 'red' | 'gold'; roof?: 'orange' | 'green' | 'blue' | 'gold' | 'grey'; gallery?: boolean; porch?: number }
+  /** A bell-shaped stupa on square terraces, twelve-cornered where `redented`, and on an artificial hill `mound` wide and high. */
+  | { kind: 'chedi'; diameter: number; height: number; surface?: 'white' | 'gold' | 'tiled' | 'brick' | 'grey' | 'green' | 'blue'; redented?: boolean; mound?: [diameter: number, height: number] }
+  /** A tower of Khmer form on stepped terraces, with `satellites` smaller ones at the corners. */
+  | { kind: 'prang'; side: number; height: number; surface?: 'white' | 'gold' | 'tiled' | 'brick' | 'grey'; satellites?: number; terraces?: number }
+  /** A hall under one or more tall spires, as a cross of gabled wings or one body, or a European body with Thai spires on top. */
+  | { kind: 'prasat'; width: number; depth: number; height: number; body: number; cross?: boolean; spires?: number; wall?: 'white' | 'marble' | 'ochre' | 'red' | 'gold'; roof?: 'orange' | 'green' | 'blue' | 'gold' | 'grey'; european?: boolean }
+  /** Two tall red posts with a beam across their tops. */
+  | { kind: 'swing'; width: number; height: number }
+  /** A bastion of whitewashed brick, square or with eight sides, with arrowhead `bastions` at the corners where given, under a parapet of merlons, and with a watch pavilion `tower` high where given. */
+  | { kind: 'pom'; side: number; height: number; sides?: 4 | 8; tower?: number; bastions?: boolean }
+  /** Slabs standing around a turret, as on the Democracy Monument. */
+  | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -413,8 +452,10 @@ export interface Line {
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
   tower?: [deep: number, wide: number, rise: number];
-  /** The side the towers stand out on, going along the points: 1 for the right. */
+  /** The side the towers stand out on, and the merlons stand on, going along the points: 1 for the right. */
   towerSide?: 1 | -1;
+  /** Metres between the merlons along the outer edge of a wall's top. */
+  merlons?: number;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }

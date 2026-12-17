@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 import rasterio
 
-from atlas.importers.ice6g_c import DOWNLOADS, slice_age
 from atlas.surface import SurfaceClass, classify, read_classes, to_north_up, write_cog
 
 
@@ -66,10 +65,3 @@ def test_cog_round_trip(tmp_path):
         assert dataset.crs.to_epsg() == 4326
         assert dataset.tags()["age"] == "21 ka BP"
 
-
-def test_ice6g_downloads():
-    assert len(DOWNLOADS) == 48
-    assert slice_age("I6_C.VM5a_10min.20.5.nc") == 20.5
-    assert sorted(slice_age(d.name) for d in DOWNLOADS)[-1] == 26
-    with pytest.raises(ValueError):
-        slice_age("I6_C.VM5a_1deg.21.nc")

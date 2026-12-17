@@ -88,3 +88,15 @@ def test_dating_methods_join_on_folder_and_lab_id(tmp_path):
     assert read_dating_methods(path) == {(member, "Lu-3605"): "radiocarbon", (member, "C-1"): "U-Th"}
     # The key matches the member read_calibrated reports for each row.
     assert read_calibrated(path)[0].member == member
+
+
+def test_rows_from_non_commercial_sets_are_withheld(tmp_path):
+    from atlas.importers.gapslip import references, withheld
+
+    seamis = ROW.replace("HjortEtal1997", "ScheffersEtal2012,MannEtal2019")
+    russia = ROW.replace("HjortEtal1997", "BaranskayaEtal2018a,BaranskayaEtal2018")
+    path = make_zip(tmp_path / "g.zip", {"sea_level_data/A/B/calibrated.txt": ROW + seamis + russia})
+    rows = read_calibrated(path)
+    assert references(rows[1]) == ["ScheffersEtal2012", "MannEtal2019"]
+    assert [withheld(r) is None for r in rows] == [True, False, False]
+    assert "SEAMIS" in withheld(rows[1])

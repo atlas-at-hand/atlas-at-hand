@@ -31,15 +31,13 @@ from atlas.derivations.common import product_common, publish, resolution_m
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.gebco_stream import half_minute_path
 from atlas.grids import mean_blocks
-from atlas.importers import beyer, biome6000, blue_marble
+from atlas.importers import beyer, blue_marble, hyde
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
 from atlas.surface import write_cog
 from atlas.terrain_tiles import BORDER, TILE
 
 PRODUCT_ID = "landscape"
-# Two of its sources state no licence. Without it every source of the landscape allows publishing, and the Sahara stays a desert.
-GREEN_SAHARA = True
 INDEX = f"{PRODUCT_ID}/picture.json"
 TRANSFORM = Affine(0.5, 0, -180, 0, -0.5, 90)
 LEVELS = 3
@@ -89,10 +87,9 @@ ATTRIBUTION = (
     "Farmland: Klein Goldewijk 2024 (HYDE 3.3, CC BY 4.0), changed; "
     "Dams: Lehner et al. 2024 (CC BY 4.0), changed; "
     "Ice-age edge of the Sahara: Collins et al. 2013 (CC BY 3.0), changed; "
-    "Ice-age trees: Kern et al. 2025, Herzschuh et al. 2025 and BIOME 6000 (CC BY 4.0), changed"
+    "Ice-age trees: Kern et al. 2025, Herzschuh et al. 2025 and BIOME 6000 (CC BY 4.0), changed; "
+    "Green Sahara: Solano et al. 2026 (NAMPHORA, CC BY 4.0) and BIOME 6000 (CC BY 4.0), changed"
 )
-if GREEN_SAHARA:
-    ATTRIBUTION += "; Green Sahara: Hoelzmann et al. 1998, Lézine et al. 2011 and BIOME 6000 (CC BY 4.0), changed"
 METHOD = (
     "A satellite picture of today's land in summer (July in the north, January in the south, blended across the "
     "tropics) plus the change in colour since the date. The colour of a half-degree cell is estimated from its rain, "
@@ -120,25 +117,23 @@ UNCERTAINTY = (
     "The ice-age edge of the Sahara is known to about 3 degrees of latitude, from West Africa only. Old dunes support it as far east as the Nile. "
     "How many trees ice-age Europe had is debated. The pollen figures used here give about 15 percent of the land, and other methods up to a "
     "third. There are few sites in the east of Europe and hardly any near the Urals. "
+    "The green Sahara rests on 49 pollen sites of 6,000 years ago (26 from NAMPHORA, 23 from BIOME 6000), most of them in the Sahel, the Senegal, the Acacus "
+    "and the Ennedi. Between them the colour is interpolated, across wide gaps with no site: much of Libya, Egypt and Mauritania, "
+    "and Sudan between the Nile and the Ethiopian Highlands. Arabia has the timing of the Sahara. At most 10 dated pollen sites in the Sahara count at one time, so the timing is coarse. None is older than 12,000 years, "
+    "so before then the Sahara is as the model has it. Of the Sahara's lakes only Lake Chad is drawn."
 )
-if GREEN_SAHARA:
-    METHOD += (
-        " The climate model misses the green Sahara, so northern Africa and Arabia (10 N to 31 N, fading out to 35 N) follow "
-        "evidence instead: a published map of the plant cover 6,000 years ago (Hoelzmann et al. 1998). Each kind of cover has the "
-        "colours of today's places whose pollen shows the same cover (BIOME 6000), from drier to wetter in the order of the model's rain. "
-        "Other dates are blends with the model's landscape. The share is the number of places north of 18 N with a dated lake "
-        "(Lézine et al. 2011) compared with 6,000 years ago, and at most that. From 11,500 to 5,500 years ago Lake Chad fills its basin up "
-        "to 325 m, the height that gives the area of that map's lakes there. The lake fell about 5,000 years ago (Armitage et al. 2015, "
-        "doi:10.1073/pnas.1417655112), between two slices."
-    )
-    UNCERTAINTY += (
-        "The green Sahara rests on scattered pollen and lake sites. Much of it lies far from any, and Arabia has the timing of the "
-        "Sahara. It may have been greener 9,000 years ago than shown. Of its lakes only Lake Chad is drawn."
-    )
-else:
-    UNCERTAINTY += (
-        "The model keeps the Sahara a desert 11,000 to 5,000 years ago, when pollen, lakes and archaeology show grassland there."
-    )
+METHOD += (
+    " The climate model misses the green Sahara, so northern Africa and Arabia (14 N to 31 N, fading out to 11 N and 35 N) follow "
+    "pollen instead. Each pollen sample of 6,000 years ago (NAMPHORA, Solano et al. 2026) takes the colour and the plant cover "
+    "of the 8 places today whose pollen is most like it (the modern analogue technique), and counts less when none is close. "
+    "Sites of BIOME 6000 of that time add the colour of today's sites of the same biome, or for desert their own colour today. "
+    "Between the sites the colour is a mean of theirs weighted by distance, which counts three times as far from east to west "
+    "as from south to north. High mountains and Iran keep the model's colour. Other dates are blends with the model's landscape, "
+    "and from 7 N northwards none is drier than today while the Sahara was greener. The share is the number of dated pollen sites in the Sahara north of 18 N whose pollen "
+    "includes plants of the Sahel or the Sudan, compared with 6,000 years ago, and at most that. From 11,500 to 5,500 years "
+    "ago Lake Chad fills its basin up to its highest shore at 325 m (Schuster et al. 2005, Leblanc et al. 2006). The lake fell "
+    "about 5,000 years ago (Armitage et al. 2015, doi:10.1073/pnas.1417655112), between two slices."
+)
 
 
 def is_water(picture: np.ndarray) -> np.ndarray:
@@ -491,13 +486,13 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     dry = dry_land(picture, sea)
     index = write_picture(root, with_dry(without_sea(picture, sea & ~dry, present), dry, short))
     del picture, short
-    sahara = green_sahara.load(data_dir, now, beyer.read_slice(source, green_sahara.MAP_KA), colours, good, heights) if GREEN_SAHARA else None
+    sahara = green_sahara.load(data_dir, now, present, heights, farms.share(farmland.PICTURE_YEAR, hyde.IRRIGATED))
 
     southward = ice_age_desert.load(data_dir)
     steppe = ice_age_steppe.load(data_dir)
     treeless = open_land(now, colours, good & (in_use < farmland.NATURAL))
 
-    names = beyer.biome_names(source) | farmland.CLASSES | (green_sahara.CLASSES if sahara else {})
+    names = beyer.biome_names(source) | farmland.CLASSES | green_sahara.CLASSES
     epoch = record.conversion_epoch()
     slices, natural, grew = {}, {}, {}
     for age in beyer.AGES_KA:
@@ -526,9 +521,8 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
         wild = grew[newer] * (1 - part) + grew[older] * part
         change = change + evened * (present - seen) + grown * (farmed - seen)
         level, classes = None, farms.classes(date.year, slices[nearest].biome)
-        if sahara:
-            gone = gone * (1 - sahara.part(date.age_ka))
-            change, level, classes = sahara.change(date.age_ka, change, present, seen), sahara.lake(nearest), sahara.classes(date.age_ka, classes)
+        gone = gone * (1 - sahara.part(date.age_ka))
+        change, level, classes = sahara.change(date.age_ka, change, present, seen), sahara.lake(nearest), sahara.classes(date.age_ka, classes)
         out = root / PRODUCT_ID / date.folder
         out.mkdir(parents=True, exist_ok=True)
         (out / "change.webp").write_bytes(change_image(change, level))
@@ -538,7 +532,7 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
         snapshots.append(Snapshot(year=date.year, original_date=date.label, original_unit=date.unit,
                                   grid=f"{PRODUCT_ID}/{date.folder}/change.webp",
                                   wild=f"{PRODUCT_ID}/{date.folder}/wild.webp", dams=reservoirs.window(date.year), values=f"{PRODUCT_ID}/{date.folder}/biome.tif"))
-    sources = [record, marble, ice_age_desert.record(), farmland.record(), reservoirs.record(), *ice_age_steppe.records(), *(green_sahara.records() if GREEN_SAHARA else [get_source(biome6000.SOURCE_ID)])]
+    sources = [record, marble, ice_age_desert.record(), farmland.record(), reservoirs.record(), *ice_age_steppe.records(), *green_sahara.records()]
     common = product_common(sources, "Beyer et al. 2020, HYDE 3.3, pollen and Blue Marble", PRODUCT_ID, ATTRIBUTION, resolution_m(0.5))
     return publish(root, [Product(
         id=PRODUCT_ID, layer="biome", method=METHOD, legend=(), picture=index,
