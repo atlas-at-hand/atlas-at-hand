@@ -150,7 +150,7 @@ def waters(river: BaseGeometry, whole: BaseGeometry, river_ages: list[tuple[int,
     for until in AGES:
         course = next((shape for end, shape in river_ages if until <= end), river)
         here = [lake.shape for lake in every if lake.start <= until < lake.end]
-        out.append((until, shapely.union_all([course, *here]).intersection(window).buffer(1).buffer(-1)))
+        out.append((until, shapely.union_all([course, *here]).intersection(window)))
     return Waters(whole, out)
 
 

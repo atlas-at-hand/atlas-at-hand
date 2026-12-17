@@ -9,6 +9,7 @@ lie in their gardens behind hedges of bamboo, each with its pond and its communa
 from __future__ import annotations
 
 import itertools
+import warnings
 from collections.abc import Callable
 
 import numpy as np
@@ -93,13 +94,15 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
     for block in blocks:
         front = block.difference(block.buffer(-rng.uniform(*FRONT), join_style="mitre"))
         back = block.buffer(-BACK, join_style="mitre").difference(block.buffer(-DEEP, join_style="mitre"))
-        edge = block.buffer(-1.5, join_style="mitre").exterior if not block.buffer(-1.5).is_empty else None
-        if edge is None or edge.is_empty:
+        # The lots are cut along the edge of the block, a few metres in from the street.
+        edges = [part.exterior for part in place.polygons(block.buffer(-1.5, join_style="mitre"))]
+        spots = []
+        for edge in edges:
+            steps = np.cumsum(rng.uniform(*WIDE, int(edge.length / WIDE[0]) + 2))
+            spots += [edge.interpolate(d).coords[0] for d in steps[steps < edge.length]]
+        if len(spots) < 3:
             continue
-        steps = np.cumsum(rng.uniform(*WIDE, int(edge.length / WIDE[0]) + 2))
-        points = shapely.points([edge.interpolate(d).coords[0] for d in steps[steps < edge.length]])
-        if len(points) < 3:
-            continue
+        points = shapely.points(spots)
         for cell in shapely.get_parts(shapely.voronoi_polygons(shapely.multipoints(points), extend_to=block)):
             parts = [p for part in (front, back) if (p := _largest(cell.intersection(part))) is not None]
             if parts:
@@ -256,7 +259,12 @@ def reached(today: list[Building]) -> Callable[[np.ndarray, np.ndarray], np.ndar
     def years(x: np.ndarray, y: np.ndarray) -> np.ndarray:
         away, near = tree.query(np.column_stack([x, y]), k=5, distance_upper_bound=40)
         found = np.where(np.isfinite(away), starts[np.minimum(near, len(starts) - 1)], np.nan)
-        return np.nanmedian(np.where(np.isfinite(away), found, np.nan), axis=1) if found.size else np.full(len(x), np.nan)
+        if not found.size:
+            return np.full(len(x), np.nan)
+        with warnings.catch_warnings():
+            # Places with no house of today within reach have no year.
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmedian(np.where(np.isfinite(away), found, np.nan), axis=1)
 
     return years
 
