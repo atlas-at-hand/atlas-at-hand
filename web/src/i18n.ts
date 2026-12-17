@@ -196,6 +196,7 @@ const en = {
   'cityEnterText.damascus': 'See Damascus and the orchards of the Ghouta up close, from the Aramaean town to today.',
   'cityEnterText.fez': 'See Fez up close, from the towns of the Idrisids to the medina, the Marinid royal city and today.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
+  'cityEnterText.st_petersburg': 'See St Petersburg rise on the islands of the Neva, from the Swedish fort to today, up close.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',
