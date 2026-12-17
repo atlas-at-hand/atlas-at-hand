@@ -15,6 +15,8 @@ PARKS = {"round": 0.75, "pine": 0.25}
 COUNTRY = {"round": 0.85, "pine": 0.15}
 # The streets of the Tang city were planted with rows of locust trees, about this many metres apart.
 ROW = 16.0
+# Square metres of the lanes for each tree in their yards.
+YARD = 900.0
 
 
 def plant(green: list, avenues: list, plan: grid.Plan, geography: dict, water: shores.Waters, buildings: list[Building]) -> np.ndarray:
@@ -38,6 +40,13 @@ def plant(green: list, avenues: list, plan: grid.Plan, geography: dict, water: s
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
             kind = rng.choice(list(PARKS), p=list(PARKS.values()))
             trees.add(x, y, rng.uniform(10, 18) if kind == "pine" else rng.uniform(8, 15), kind, first + int(rng.integers(0, 30)), min(last + int(rng.integers(0, 40)), place.NOW))
+    # Locusts and jujubes in the yards of the lanes, until most of the low houses were rebuilt.
+    for entry in geography["towns"]:
+        if entry["style"] not in ("siheyuan", "banner"):
+            continue
+        shape, first = place.area(entry["area"]), place.year(entry["levels"][0][0])
+        for x, y in scatter(shape, int(shape.area / YARD), rng):
+            trees.add(x, y, rng.uniform(6, 11), "round", first + int(rng.integers(10, 60)), 1985 + int(rng.integers(0, 30)))
     # Groves in the country: thick before there were fields, then around farms and graves until the city reached them.
     for i, (x, y) in enumerate(rng.uniform(-place.HALF, place.HALF, (2600, 2))):
         early = i % 3 == 0

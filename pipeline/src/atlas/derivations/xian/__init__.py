@@ -14,13 +14,14 @@ from pathlib import Path
 import numpy as np
 import shapely
 from scipy.spatial import cKDTree
+from shapely.ops import substring
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.beijing.fabric import WIDE, lanes, villages
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
-from atlas.derivations.xian import fabric, grid, modern, trees, waters
+from atlas.derivations.xian import fabric, gaps, grid, modern, trees, waters
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_shaanxi
 from atlas.sources import SourceRecord, get_source
 
@@ -44,13 +45,16 @@ METHOD = (
     "south walls and the south wall of the Daming Palace. Today's buildings are the outlines of Overture Maps, which joins "
     "OpenStreetMap's with those that Shi and others drew from satellite pictures. They take tagged heights, or the mean of their hectare "
     "as satellites measured it in 2018. Their years come from the precinct for the old temples and the mosque, from hand-drawn outlines "
-    "of the growing city before 1980, and from the growth of the built-up ground since 1975. Earlier houses are laid out by rule in the "
+    "of the growing city before 1980, and from the growth of the built-up ground since 1975. Where satellites see more built "
+    "ground than the outlines hold, houses are laid out by rule until a hectare holds about three quarters of what they saw, "
+    "and the ground between the blocks is paved from the year they first saw it built on. Earlier houses are laid out by rule in the "
     "wards and quarters, as many in each century as each is thought to have had. More than 6 km from the middle, outlines under 90 "
     "square metres are left out, and under 150 beyond 9 km. The Ming walls follow OpenStreetMap's outline of them."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
-    "estimates. The Ming walls stand and are known to a few metres. The outer walls of the Tang city are known from digs and from the parks "
+    "estimates. Some of today's houses are made up to fill hectares where the outlines are missing, so they show how much was "
+    "built, not where each house stands. The Ming walls stand and are known to a few metres. The outer walls of the Tang city are known from digs and from the parks "
     "on their line, but its wards and streets are spaced evenly between them, so a ward can be wrong by a hundred metres or more. "
     "The walls of Han Chang'an are drawn roughly from published plans, and its palaces and markets as rectangles, which can be wrong "
     "by a few hundred metres. How full the wards and towns were is a guess, and in a ward that was not full the houses stand along "
@@ -98,6 +102,41 @@ def _from_map(geography: dict, features: list) -> None:
             entry["lines"] = [ring(entry.pop("osm_area")).exterior]
 
 
+def _streets_where_built(geography: dict, near: float = 120.0, piece: float = 100.0) -> None:
+    """A street before 904 shows from when the quarters beside it were built on, so that none runs across empty fields."""
+    quarters = []
+    for entry in geography["ancient"]:
+        years = [place.year(y) for y, share in entry["levels"] if share > 0]
+        if years:
+            quarters.append((place.area(entry["area"]).buffer(near), years[0], place.year(entry["levels"][-1][0])))
+    out = []
+    for street in geography["streets"]:
+        first, last = place.year(street["from"]), place.year(street["to"])
+        if first >= LATER:
+            out.append(street)
+            continue
+        line = place.line(street["points"])
+        count = max(1, round(line.length / piece))
+        runs: list[tuple[int, list]] = []
+        for i in range(count):
+            part = substring(line, line.length * i / count, line.length * (i + 1) / count)
+            starts = [start for area, start, end in quarters if area.intersects(part) and end > first]
+            if not starts:
+                runs.append((last, []))
+                continue
+            start = max(first, min(starts))
+            if runs and runs[-1][0] == start:
+                runs[-1][1].append(part.coords[-1])
+            else:
+                runs.append((start, [part.coords[0], part.coords[-1]]))
+        for start, points in runs:
+            if len(points) < 2 or start >= last:
+                continue
+            lon, lat = place.to_globe(*np.array(points).T)
+            out.append({**street, "from": start, "points": np.column_stack([lat, lon]).round(6).tolist()})
+    geography["streets"] = out
+
+
 def _tang(plan: grid.Plan) -> tuple[list[dict], list[dict], shapely.Geometry]:
     """The walls of the Tang city for the geography, its streets and lanes for the index, and their ground."""
     walls = [{"name": name, "from": start, "to": end, "width": width, "height": height, "surface": "earth", "lines": [getattr(plan, part).exterior]}
@@ -122,6 +161,7 @@ def _xian(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     features = city.osm(data_dir, osm_shaanxi.SOURCE_ID, osm_shaanxi.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
     _from_map(geography, features)
+    _streets_where_built(geography)
     plan = grid.plan(geography["tang"])
     tang_walls, tang_ways, tang_streets = _tang(plan)
     geography["walls"] += tang_walls
@@ -171,7 +211,8 @@ def _xian(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     houses = [*standing, *landmarks.replaced(before, standing)]
     # A palace leaves dust behind, not grass.
     palaces = [(shape, start, end) for shape, start, end in taken if start < LATER and end < 1500]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces], later=LATER, old_years=OLD_YEARS)
+    paved = gaps.paving(data_dir, shapely.union_all([water.today, *(s for s, _ in green)]))
+    ground.write_cover(folder / "cover.webp", houses, [*squares, *palaces, *paved], later=LATER, old_years=OLD_YEARS)
     ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], fields)
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
@@ -198,6 +239,7 @@ SHARED: dict = {}
 
 def _today() -> list:
     rows = modern.outlines(SHARED["data_dir"], SHARED["features"], SHARED["taken"])
+    rows += gaps.filled(rows, SHARED["data_dir"], SHARED["open_now"])
     return modern.buildings(rows, SHARED["data_dir"], SHARED["geography"])
 
 

@@ -95,8 +95,6 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#e7dfcc', '#ddd3bd', '#e2d6bb', '#d3c4a6', '#c9b694', '#ece6d8', '#b59c7a'), { flats: some('#cfc3a9', '#c2b59b', '#d6ccb6', '#b9aa8d') }),
   style(MATERIAL.windows, 4.4, 4.8, some('#8e4e3e', '#9a5a46', '#a46a52', '#d8c3a0', '#c98f6a', '#e0d3bd', '#b47a5e', '#d4b07c'), { flats: some('#b3a690', '#a89a84', '#bdb09a', '#9f927e') }),
   style(MATERIAL.windows, 3.2, 2.9, some('#d9a46a', '#c97b6b', '#e3d3a8', '#9fb5a8', '#d98f52', '#e7e0d0', '#b8c4cc', '#d7b9c9', '#cfc8bc', '#e2c49a'), { flats: some('#a8a6a0', '#b6b3ab', '#9a9890', '#c1bdb4') }),
-  // tang (houses of Han and Tang Chang'an: whitewashed earth with windows onto the court, under dark grey tiles)
-  style(MATERIAL.windows, 4.6, 3.4, some('#e2dccd', '#d9d1bf', '#e8e3d6', '#d2c7b1', '#ddd4c2'), { tiled: 94, roofs: some('#5f6062', '#56585a', '#67686a', '#5b5a58', '#6e6f6f'), flats: some('#a59d8c', '#9a9282', '#b0a896') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

@@ -203,12 +203,12 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "palace":
         # Halls of palaces and offices around their courts, on low platforms. The halls of a palace were large, so its
         # lots are, and a court's sides are rows of halls and galleries.
-        kind = "tang" if start < BRICK else "palatial" if throw >= 0.75 else "siheyuan"
+        kind = "rammed" if start < BRICK else "palatial" if throw >= 0.75 else "siheyuan"
         wing = min(16.0, max(9.0, shape.area**0.5 / 4.5))
         return roofed(Building(courtyard(shape, wing) if throw < 0.75 else shape, kind, rng.uniform(8, 13), start, end, seed=seed), 0.5)
     if style == "shop":
         # Rows of shops and stores in the markets.
-        return roofed(Building(shape, "tang", rng.uniform(3.6, 5.5), start, end, seed=seed), 0.45)
+        return roofed(Building(shape, "rammed", rng.uniform(3.6, 5.5), start, end, seed=seed), 0.45)
     if style == "market":
         return roofed(Building(shape, "rammed", rng.uniform(3.4, 4.8), start, end, seed=seed), 0.42)
     if style == "han":
@@ -217,7 +217,7 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style in ("tang", "town") and start < BRICK:
         # Courtyard houses of whitewashed earth and red timber under grey tiles. The rich had several courts.
         wing = 6 if shape.area > 800 else 5
-        return roofed(Building(courtyard(shape, wing) if throw < 0.7 else shape, "tang", rng.uniform(3.8, 5.4) if throw < 0.92 else rng.uniform(6.5, 9), start, end, seed=seed), 0.45)
+        return roofed(Building(courtyard(shape, wing) if throw < 0.7 else shape, "rammed", rng.uniform(3.8, 5.4) if throw < 0.92 else rng.uniform(6.5, 9), start, end, seed=seed), 0.45)
     if style == "banner":
         # The bannermen's houses were small, each around its yard.
         return roofed(Building(courtyard(shape, 4) if throw < 0.6 else shape, "siheyuan", rng.uniform(3.4, 4.4), start, end, seed=seed), 0.45)
