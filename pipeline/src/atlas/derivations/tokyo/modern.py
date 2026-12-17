@@ -34,15 +34,15 @@ from atlas.importers import ghsl_built, plateau
 from atlas.importers.osm import Feature
 
 # Metres from the middle within which every building stands on its own.
-MIDDLE = 4200.0
+MIDDLE = 3800.0
 # Smaller outlines are sheds and scraps.
 SMALLEST = 20.0
 # Outside the middle, buildings this high, or this large, stand on their own. Lower ones close together become blocks.
 HIGH, LARGE = 18.0, 450.0
 # Houses closer than twice this many metres join into one block, whose outline loses corners smaller than SMOOTH.
 # Beyond FAR, which the map shows only from high up, blocks take in the narrow lanes between them too.
-JOIN, SMOOTH = 2.0, 1.8
-FAR, FAR_JOIN, FAR_SMOOTH = 8000.0, 3.2, 2.8
+JOIN, SMOOTH = 2.0, 2.5
+FAR, FAR_JOIN, FAR_SMOOTH = 8000.0, 4.0, 8.0
 # Each tile of the map is one job, and there are a few hundred of them.
 WORKERS = int(os.environ.get("ATLAS_WORKERS") or min(os.cpu_count() or 1, 64))
 # Japan's height limit of 31 metres held until 1963. Higher than this only came after it.
@@ -163,14 +163,14 @@ def buildings(found: list[Row], data_dir: Path, context: Context, holy: shapely.
     fired = shapely.contains_xy(context.burned, x, y)
     land = np.full(len(found), -9999)
     for made, shape in context.fills:
-        inside = shapely.contains_xy(shape, x, y)
+        inside = _within(shape, x, y)
         land[inside] = np.maximum(land[inside], made)
     # When the town reached each place: between the last outline of the growth that leaves it out and the first that holds it.
     reached = np.full(len(found), 1960)
     open_ = np.ones(len(found), bool)
     last = context.growth.steps[0][0] - context.growth.before
     for year, shape in context.growth.steps:
-        inside = open_ & shapely.contains_xy(shape.context, x, y)
+        inside = open_ & _within(shape.context, x, y)
         reached[inside] = (last + throws[inside] * (year - last)).astype(int)
         open_ &= ~inside
         last = year
@@ -185,6 +185,15 @@ def buildings(found: list[Row], data_dir: Path, context: Context, holy: shapely.
             return [b for group in pool.map(_tile, tiles.values(), chunksize=1) for b in group]
     finally:
         common.SHARED.clear()
+
+
+def _within(shape: shapely.Geometry, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Which places lie inside a shape, looking closely only at those inside its bounds."""
+    x0, y0, x1, y1 = shape.bounds
+    near = np.flatnonzero((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1))
+    out = np.zeros(len(x), bool)
+    out[near] = shapely.contains_xy(shape, x[near], y[near])
+    return out
 
 
 def _seen(shares: np.ndarray, throws: np.ndarray) -> np.ndarray:

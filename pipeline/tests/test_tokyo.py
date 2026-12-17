@@ -42,11 +42,12 @@ def test_plateau_outlines_are_longitude_first(tmp_path):
 
 
 def test_the_water_of_each_age_holds_the_land_not_yet_won(geography):
-    land = place.area(geography["fills"][-2]["area"])
+    fill = next(f for f in geography["fills"] if f["name"] == "Daiba and Aomi")
+    land = place.area(fill["area"]).buffer(-60)
     middle = land.representative_point()
     sea = shapely.Point(middle.x, middle.y).buffer(20_000).difference(land)
     found = waters.waters([], {**geography, "dug": [d for d in geography["dug"] if "points" in d]}, sea)
-    made = place.year(geography["fills"][-2]["year"])
+    made = place.year(fill["year"])
     assert found.before(made - 5).contains(middle)
     assert not found.before(waters.AGES[-1]).contains(middle) and not found.today.contains(middle)
     assert waters.dry_since(found, np.array([middle.coords[0]]))[0] == max(a for a in waters.AGES if a <= made)
@@ -95,3 +96,12 @@ def test_temples_and_shrines_count_as_holy_ground():
     church = Feature("way/2", {"amenity": "place_of_worship", "religion": "christian"}, shapely.box(place.TOKYO.lon + 0.001, place.TOKYO.lat, place.TOKYO.lon + 0.0015, place.TOKYO.lat + 0.0005))
     holy = modern.worship([hall, church])
     assert holy.contains(shapely.Point(20, 20)) and not holy.contains(shapely.Point(110, 20))
+
+
+def test_landmarks_drawn_from_outlines_use_walls_and_roofs_the_page_knows():
+    # web/src/city/landmarks.ts, `outline`: anything else leaves the map without a city.
+    walls, roofs = {"brick", "plaster", "travertine", "marble", "glass", "concrete", "lead"}, {"tiles", "flat", "lead", "paving", "grass"}
+    for e in place.content("landmarks"):
+        for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
+            if shape["kind"] == "outline":
+                assert shape.get("wall", "plaster") in walls and shape.get("roof", "tiles") in roofs, e["id"]

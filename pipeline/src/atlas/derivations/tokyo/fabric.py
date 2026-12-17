@@ -4,8 +4,8 @@ The townspeople's quarters stand as rows of shops and houses along today's stree
 as most streets of the low city still run where Edo's ran. The warriors' estates are lots of a thousand square metres
 and more, each with long houses along its walls and a hall inside. After 1868 the estates were cut up, and wooden houses
 stand in rows along today's streets there too. A great fire ends what stood in its area, and new houses go up a few
-years later. Beyond CORE, the outlines of today's houses, joined and smoothed, stand for the houses before them, from
-the year the town reached them.
+years later. Beyond the core (`core`), the outlines of today's houses, joined and smoothed, stand for the houses
+before them, from the year the town reached them.
 
 The work runs in forked workers, one block of the town at a time, each with dice of its own, so a run gives the same
 houses whatever worker takes a block.
@@ -28,23 +28,30 @@ from atlas.derivations.city.buildings import Building, clean, roofed, tile_of
 from atlas.derivations.city.lots import Growth, box_around, courtyard, halves, lots
 from atlas.derivations.city.quarters import Quarter, laid_out
 from atlas.derivations.london.fabric import rows
-from atlas.derivations.tokyo.modern import WORKERS
+from atlas.derivations.tokyo.modern import FAR, WORKERS
 from atlas.importers.osm import Feature
 
 # Half the width of today's streets that houses line, in metres.
 STREETS = {"trunk": 10, "primary": 9, "secondary": 8, "tertiary": 6.5, "unclassified": 4, "residential": 3.2, "living_street": 2.5, "pedestrian": 3,
            "service": 2}
 # Metres along the street and behind it: a few shops of Edo side by side, and a wooden house of later Tokyo.
-SHOPS, HOUSES = (10.0, 12.0), (13.0, 10.0)
+SHOPS, HOUSES = (13.0, 12.0), (15.0, 11.0)
 # The yards behind the shops filled with tenements.
 YARD = (95, 0.55)
 # The new government took over the estates of the lords and the shogun's men between these years.
 MEIJI = (1868, 1895)
 # Houses that stood through these years were built again on the same ground after about so many years.
 REBUILT = {1657: (1, 6), 1923: (1, 7), 1945: (2, 9)}
-# Metres from the middle within which the houses before today's are laid out one by one. Farther out, today's outlines
-# closer than twice OUTER metres join into one block of older houses.
-CORE, OUTER = 3800.0, 5.0
+# Metres from the middle within which the houses before today's are laid out one by one, and other places with the
+# metres around them: Asakusa and Shiba. Farther out, today's outlines closer than twice OUTER metres join into one
+# block of older houses, and beyond modern.FAR those closer than twice FAR_OUTER.
+CORE, OUTER, FAR_OUTER = 3300.0, 3.0, 6.0
+AROUND = [((35.7140, 139.7960), 1500.0), ((35.6570, 139.7480), 900.0)]
+
+
+def core() -> BaseGeometry:
+    """Where the houses before today's are laid out one by one."""
+    return shapely.union_all([shapely.Point(0, 0).buffer(CORE, 64), *(shapely.Point(place.spot(at)).buffer(r, 32) for at, r in AROUND)])
 
 
 class Fires:
@@ -234,19 +241,22 @@ def _wooden(block: shapely.Polygon, rng: np.random.Generator, growth: Growth, fi
 
 
 def before_blocks(today: list[Building]) -> list[list[Building]]:
-    """Beyond CORE, the houses before today's, in groups for the job `older`: low wooden ones on the same ground,
+    """Beyond the core, the houses before today's, in groups for the job `older`: low wooden ones on the same ground,
     today's outlines joined into blocks. Each group is a quarter of a tile of the map."""
+    inside = prep(core())
     groups: dict[tuple[int, int], list[Building]] = {}
     for b in today:
         at = b.shape.centroid
-        if float(np.hypot(at.x, at.y)) >= CORE and not (b.shape.area > 3000 and b.kind in ("hall", "slab", "glass")):
+        if not inside.contains(at) and not (b.shape.area > 3000 and b.kind in ("hall", "slab", "glass")):
             groups.setdefault(tile_of(at.x * 2, at.y * 2), []).append(b)
     return list(groups.values())
 
 
 def _older(group: list[Building], rng: np.random.Generator, growth: Growth, fires: Fires) -> list[Building]:
     shapes = [b.shape for b in group]
-    whole = shapely.union_all([s.buffer(OUTER, quad_segs=1, join_style="mitre") for s in shapes]).buffer(-OUTER, join_style="mitre")
+    far = float(np.hypot(*shapes[0].centroid.coords[0])) > FAR
+    join, smooth = (FAR_OUTER, 9.0) if far else (OUTER, 4.0)
+    whole = shapely.union_all([s.buffer(join, quad_segs=1, join_style="mitre") for s in shapes]).buffer(-join, join_style="mitre")
     tree = shapely.STRtree(shapely.centroid(np.array(shapes)))
     out = []
     for part in place.polygons(whole):
@@ -257,17 +267,37 @@ def _older(group: list[Building], rng: np.random.Generator, growth: Growth, fire
             continue
         at = part.representative_point()
         first = reached(growth, at, rng)
-        # Today's houses here came after the old ones, which stood until the first of them.
-        last = min(group[i].start for i in inside)
+        # The old houses stand until half of today's have come. The other half come then too (`after_older`).
+        last = int(np.median([group[i].start for i in inside]))
         if first is None or last - first < 12:
             continue
-        shape = clean(part.simplify(3.5), 1.0)
+        shape = clean(part.simplify(smooth), 1.0)
         if shape is None:
             continue
         for start, end in fires.spans(first, last, at, rng):
             kind = "machiya" if start < 1868 else "mokuzo"
-            out.append(Building(shape, kind, rng.uniform(5, 7.5), start, end, seed=int(rng.integers(1, 32000))))
+            out.append(roofed(Building(shape, kind, rng.uniform(4.5, 6.5), start, end, seed=int(rng.integers(1, 32000))), 0.45))
     return out
+
+
+def after_older(today: list[Building], older: list[Building], seed: int = 1926) -> list[Building]:
+    """Today's houses that stand where a block of older ones stood go up when the block ends, or later: a block of
+    older houses joins many of today's, and without this the map would show their ground bare for years."""
+    rng = np.random.default_rng(seed)
+    ends: dict[int, tuple[shapely.Polygon, int]] = {}
+    for b in older:
+        key = id(b.shape)
+        ends[key] = (b.shape, max(b.end, ends.get(key, (None, 0))[1]))
+    shapes = [shape for shape, _ in ends.values()]
+    if not shapes:
+        return today
+    years = np.array([end for _, end in ends.values()])
+    middles = shapely.centroid(np.array([b.shape for b in today]))
+    block, house = shapely.STRtree(middles).query(np.array(shapes), predicate="contains")
+    for i, j in zip(block.tolist(), house.tolist(), strict=True):
+        if today[j].start < years[i]:
+            today[j].start = min(int(years[i] + rng.integers(0, 4)), 2025)
+    return today
 
 
 def _hut(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
