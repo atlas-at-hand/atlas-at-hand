@@ -125,8 +125,10 @@ const STYLES: Style[] = [
   style(MATERIAL.blocks, 0, 0, some('#9d978b', '#a8a092', '#918c83', '#b0a898', '#978e80', '#a39b8b'), {
     roof: MATERIAL.thatch, roofs: some('#a88f5f', '#9a8452', '#b39b6b', '#9e8657', '#a48a5a'), flats: some('#7f7a71', '#888277', '#77736b'),
   }),
-  // canal: Amsterdam's number, which its own branch fills in. Until then it looks like georgian.
-  style(MATERIAL.windows, 2.6, 3.2, some('#a98f6c', '#9c8262', '#b39a76'), { tiled: 50, roofs: SLATE, flats: LEADS }),
+  // canal (the narrow houses of Amsterdam: dark brick, a few fronts painted, white window frames close together, roofs of
+  // red and black glazed tiles)
+  style(MATERIAL.windows, 2.1, 3.1, some('#6f3f30', '#7c4836', '#5f3a2e', '#86513c', '#6a4534', '#e9e4d8', '#3f3d3b', '#8d5a43', '#74493a', '#d8d0c0'),
+    { tiled: 92, roofs: some('#8e4a37', '#9c563f', '#3b3836', '#47423e', '#7f4434', '#5a5856'), flats: some('#5e5a55', '#6a645d', '#55524e') }),
   // falu (wooden houses of Sweden, painted falu red or ochre, under red tiles or dark boards)
   style(MATERIAL.windows, 2.8, 3, some('#8c3b2c', '#7f3428', '#97432f', '#8a3e30', '#c99a4e', '#b98a48', '#8f4232', '#d8cdb8'),
     { tiled: 85, roofs: some('#9a5a44', '#8f5240', '#6a5f56', '#5e5650', '#a2634a', '#77706a'), flats: some('#6f6862', '#7a726b') }),

@@ -21,6 +21,22 @@ def test_natural_lakes_and_old_tanks_stay():
     assert reservoirs.flooded(kept) == []
 
 
+def test_natural_lakes_with_a_regulating_dam_stay():
+    assert reservoirs.flooded([lake(name=name, dam_height=59.0, year=1939) for name in ("Flathead Lake", "Lake Chelan", "Storuman")]) == []
+    assert len(reservoirs.flooded([lake(name="Lake Mead", dam_height=223.0, year=1935)])) == 1
+
+
+@pytest.mark.skipif(load_lock(SOURCES_DIR, dams.SOURCE_ID) is None or not data_dir().exists(), reason="the dams are not fetched")
+def test_the_large_natural_lakes_stay():
+    lock = load_lock(SOURCES_DIR, dams.SOURCE_ID)
+    path = raw_path(data_dir(), lock.get(dams.FILE).sha256)
+    if not path.exists():
+        pytest.skip("the dams are not fetched")
+    found = {r.name for r, _ in reservoirs.flooded(dams.read(path))}
+    assert not found & (reservoirs.NATURAL | {"Lake Victoria", "Ontario", "Baikal", "Lake Onega", "Vanern", "Saimaa", "Lake Winnipeg"})
+    assert {"Lake Nasser", "Kariba", "Volta"} <= found
+
+
 def test_the_opacity_tells_when_a_dam_was_built():
     found = reservoirs.flooded([lake(year=year) for year in (1890, 1932, 1970, None)])
     assert [short for _, short in found] == [1.0, 0.75, 0.5, 0.5]

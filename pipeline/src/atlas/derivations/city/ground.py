@@ -152,18 +152,24 @@ def into(water: shapely.Geometry) -> np.ndarray:
     return np.clip(np.rint(depth * 2 + 128), 0, 255)
 
 
-def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None) -> None:
+def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None, strips: np.ndarray | None = None) -> None:
     """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields.
 
     Around a city in the desert, `valley` is the land that the river waters. There blue is half for the valley and full
     for its fields of today, and nothing for the desert.
+
+    `strips` is an alpha of its own, for land cut into strips by ditches (polders): 0 on a ditch, a shade of each strip
+    from 100 to 250, and 255 where there are none. Without it the picture has no alpha, which the map reads as 255.
     """
     # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
     red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
     if valley is not None:
         soft[1] = (soft[1] + ndimage.gaussian_filter(mask(valley).astype(float), 0.7) * 255) / 2
-    _save(path, np.dstack([red, *(np.rint(s) for s in soft)]).astype(np.uint8))
+    layers = [red, *(np.rint(s) for s in soft)]
+    if strips is not None:
+        layers.append(strips)
+    _save(path, np.dstack(layers).astype(np.uint8))
 
 
 def write_shores(path: Path, waters: list) -> None:

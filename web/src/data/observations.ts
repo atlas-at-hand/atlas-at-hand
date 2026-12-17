@@ -1,4 +1,4 @@
-// Point observations (GAPSLIP sea-level records) and how a reconstruction compares with them.
+// Point observations (sea-level records of GAPSLIP and Hibbert et al.) and how a reconstruction compares with them.
 
 import { useEffect, useState } from 'react';
 import { dataUrl, type ObservationSet } from './catalogue';
@@ -27,6 +27,8 @@ export interface Observation {
   dating_method: string | null;
   /** The CE year age_bp counts from, from the observation set. */
   epoch: number;
+  /** The observation set's credit and licence, such as "GAPSLIP V2.1, Gowan 2023 (CC BY-SA 4.0), changed". */
+  attribution: string;
   /** True when the provider does not document the epoch for this record's dating method. */
   epoch_assumed: boolean;
   /** Astronomical year. */
@@ -67,34 +69,42 @@ export function nearby(observations: readonly Observation[], point: { lat: numbe
 
 interface Feature {
   geometry: { coordinates: [number, number] };
-  properties: Omit<Observation, 'lat' | 'lon' | 'epoch'>;
+  properties: Omit<Observation, 'lat' | 'lon' | 'epoch' | 'attribution'>;
 }
 
-export function parseObservations(geojson: { features: Feature[] }, epoch: number): Observation[] {
+export function parseObservations(geojson: { features: Feature[] }, set: Pick<ObservationSet, 'epoch' | 'attribution'>): Observation[] {
   return geojson.features.map(({ geometry, properties }) => ({
     ...properties,
-    epoch,
+    epoch: set.epoch,
+    attribution: set.attribution,
     lon: geometry.coordinates[0],
     lat: geometry.coordinates[1],
   }));
 }
 
-/** Load an observation set's GeoJSON once per release. */
-export function useObservations(release: string, set: ObservationSet | undefined): Observation[] {
+/** The credits of the sets the listed observations come from, each once. */
+export function sourcesOf(observations: readonly Observation[]): string[] {
+  return [...new Set(observations.map((o) => o.attribution))];
+}
+
+/** Load the GeoJSON of every given observation set once per release, as one list. A set that fails to load is left out. */
+export function useObservations(release: string, sets: readonly ObservationSet[]): Observation[] {
   const [observations, setObservations] = useState<Observation[]>([]);
-  const path = set?.path;
-  const epoch = set?.epoch;
+  const key = sets.map((s) => s.path).join(' ');
   useEffect(() => {
     setObservations([]);
-    if (!path || epoch === undefined) return;
+    if (sets.length === 0) return;
     let live = true;
-    fetch(dataUrl(release, path))
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((geojson) => live && setObservations(parseObservations(geojson, epoch)))
-      .catch(() => live && setObservations([]));
+    Promise.all(sets.map((set) =>
+      fetch(dataUrl(release, set.path))
+        .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+        .then((geojson) => parseObservations(geojson, set))
+        .catch(() => [] as Observation[]),
+    )).then((lists) => live && setObservations(lists.flat()));
     return () => {
       live = false;
     };
-  }, [release, path, epoch]);
+    // The paths stand for the sets, which a new catalogue object repeats.
+  }, [release, key]);
   return observations;
 }
