@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
@@ -110,6 +111,11 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'muqarnas': return muqarnas(out, shape);
+    case 'shaheed': return shaheed(out, shape);
+    case 'swords': return swords(out, shape);
+    case 'shield': return shield(out, shape);
+    case 'pod': return pod(out, shape);
     case 'minar': return minar(out, shape, look);
     case 'mausoleum': return mausoleum(out, shape, look);
     case 'masjid': return masjid(out, shape, look);

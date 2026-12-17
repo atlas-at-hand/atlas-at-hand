@@ -104,12 +104,12 @@ def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1320) 
     return on_land(laid_out(entries, closed, [], build, turns=(641, 1870), rng=rng, lot=430, block=1500), dry)
 
 
-def hamlets(valley: BaseGeometry, near: BaseGeometry, dry: Dry, seed: int = 12) -> list[Building]:
-    """Small groups of huts on higher ground among the fields."""
+def hamlets(valley: BaseGeometry, near: BaseGeometry, dry: Dry, seed: int = 12, ages: tuple = HAMLETS) -> list[Building]:
+    """Small groups of huts on higher ground among the fields, in each of `ages` (as HAMLETS)."""
     rng = np.random.default_rng(seed)
     shapely.prepare([valley, near])
     out = []
-    for (first, last, gone, over), count, size in HAMLETS:
+    for (first, last, gone, over), count, size in ages:
         for x, y in rng.uniform(-place.HALF * 0.97, place.HALF * 0.97, (count * 2, 2)):
             at = shapely.Point(x, y)
             if not valley.contains(at) or near.contains(at):

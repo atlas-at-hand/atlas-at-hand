@@ -1,0 +1,240 @@
+# The canals, the round city, the quarters through time, walls, bridges and streets of Baghdad. Places are latitude and
+# longitude. Little of the caliphs' city survives and almost none of it has been dug, so all of it before 1800 is drawn
+# by hand from the descriptions of medieval writers, as Le Strange (1900) and later historians read them, and is
+# approximate. Today's houses come from Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/baghdad/modern.py).
+
+# The land that the Tigris and the canals water. All of the plain around Baghdad is the river's, so it holds nearly all
+# of the map.
+valley: [[33.465, 44.255], [33.465, 44.530], [33.215, 44.530], [33.215, 44.255]]
+
+river:
+  # Today's lakes and ponds that are not listed under `dug` came after this year.
+  ponds_from: 1960
+  # Canals as lines, with their widths in metres and the years they held water. Their courses are estimates from
+  # the medieval descriptions and can be wrong by hundreds of metres. Their widths are not known. Boats came up the
+  # Isa and the Sarat, and they are drawn wide enough to read as water from far away. Smaller canals, such as the
+  # Karkhaya and the Mu'alla, are left out, because they would be thin lines on the fields.
+  canals:
+    # The Sarat is older than the city. It passed the round city on the south and ran into the Tigris below the Khuld.
+    - {name: Sarat, from: 600, to: 1300, width: 34, points: [[33.3290, 44.2550], [33.3320, 44.2900], [33.3360, 44.3200], [33.3385, 44.3330], [33.3375, 44.3420], [33.3372, 44.3500], [33.3380, 44.3580], [33.3400, 44.3660], [33.3425, 44.3730], [33.3445, 44.3790]]}
+    # The Isa canal brought water and boats from the Euphrates and ran through Karkh to the Tigris.
+    - {name: Isa canal, from: 762, to: 1400, width: 40, points: [[33.3120, 44.2550], [33.3140, 44.2900], [33.3130, 44.3150], [33.3150, 44.3400], [33.3190, 44.3600], [33.3240, 44.3750], [33.3275, 44.3860], [33.3300, 44.3935]]}
+    # The Trench of Tahir ran from the Sarat round the soldiers' quarter of al-Harbiya to the Tigris above the round city.
+    - {name: Trench of Tahir, from: 800, to: 1300, width: 30, points: [[33.3330, 44.2950], [33.3440, 44.3120], [33.3570, 44.3230], [33.3680, 44.3300], [33.3725, 44.3390], [33.3735, 44.3415]]}
+    # The ditch outside the wall of the east bank, which joined the Tigris above and below the town.
+    # It ran just outside the wall, `away` metres from its middle.
+    - {name: Ditch of the east wall, from: 1095, to: 1917, width: 30, along: Wall of the east bank, away: 30}
+  # Lakes and canals of our time, found by a place in each.
+  dug:
+    - {name: Lake of the Martyr's Monument, from: 1983, at: [[33.3413, 44.44647], [33.33411, 44.44452], [33.33619, 44.44171]]}
+    - {name: Lake of Zawraa Park, from: 1972, at: [[33.31498, 44.37907]]}
+    - {name: Army Canal, from: 1961, at: [[33.38232, 44.50873], [33.39689, 44.48637], [33.38853, 44.49716], [33.39198, 44.4931]]}
+    - {name: Lakes of the presidential palaces, from: 1995, at: [[33.29349, 44.38155], [33.2697, 44.37022]]}
+    - {name: Lakes of Radwaniyah, from: 1995, at: [[33.25669, 44.2628], [33.28693, 44.25664], [33.28517, 44.27471]]}
+
+# The round city of al-Mansur: its middle, the radius of its ditch, the ditch's width, and the years it held water.
+# Where it lay is debated. Most historians put it on the west bank between Kadhimiya and Karkh. It is drawn about
+# where the railway yards of al-Shalchiya are, between the place that the encyclopedias give and the river.
+round:
+  at: [33.3490, 44.3500]
+  moat: 1200
+  ditch: 30
+  # The radius of the open court in the middle, inside the rings of buildings.
+  court: 850
+  from: 762
+  ditch_until: 1000
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py). Houses
+# of an `ottoman` quarter from before 1500 look like those of the caliphs' time. `ring` is a quarter between two
+# circles: its middle and the outer and inner radius. All shares before 1900 are estimates.
+towns:
+  # The accounts tell of a ring of houses and markets inside the main wall, and of a second ring inside the first,
+  # around the open court. How wide each ring was is not known.
+  - {name: Inner ring of the round city, style: round, ring: [[33.3490, 44.3500], 955, 860], levels: [[762, 0], [766, 0.8], [812, 0.8], [814, 0.5], [900, 0.4], [945, 0.25], [1000, 0.1], [1100, 0.03], [1258, 0]]}
+  - {name: The round city, style: round, ring: [[33.3490, 44.3500], 1075, 970], levels: [[762, 0], [766, 0.85], [812, 0.85], [814, 0.55], [900, 0.45], [945, 0.3], [1000, 0.12], [1100, 0.05], [1258, 0]]}
+  - {name: Old town on the east bank, style: ottoman, levels: [[870, 0.05], [900, 0.3], [1000, 0.4], [1095, 0.55], [1200, 0.75], [1258, 0.75], [1260, 0.3], [1340, 0.4], [1356, 0.3], [1400, 0.3], [1401, 0.15], [1500, 0.3], [1534, 0.35], [1638, 0.4], [1700, 0.5], [1800, 0.65], [1831, 0.4], [1870, 0.6], [1900, 0.75], [1950, 0.85], [1990, 0.85]],
+     area: [[33.3568, 44.3850], [33.3545, 44.3905], [33.3540, 44.3975], [33.3519, 44.4039], [33.3475, 44.4090], [33.3411, 44.4128], [33.3355, 44.4140], [33.3301, 44.4129], [33.3270, 44.4095], [33.3248, 44.4060], [33.3290, 44.4005], [33.3340, 44.3950], [33.3395, 44.3885], [33.3440, 44.3840], [33.3510, 44.3830]]}
+  - {name: Karkh, style: ottoman, levels: [[773, 0.3], [800, 0.75], [1000, 0.8], [1258, 0.7], [1260, 0.25], [1340, 0.35], [1401, 0.2], [1534, 0.35], [1700, 0.5], [1800, 0.6], [1831, 0.3], [1870, 0.45], [1900, 0.65], [1950, 0.8], [1990, 0.8]],
+     area: [[33.3432, 44.3830], [33.3418, 44.3790], [33.3375, 44.3772], [33.3320, 44.3790], [33.3283, 44.3835], [33.3262, 44.3905], [33.3272, 44.3965], [33.3315, 44.3935], [33.3365, 44.3890], [33.3405, 44.3850]]}
+  - {name: Kadhimiya, style: ottoman, levels: [[800, 0.08], [900, 0.25], [1100, 0.4], [1258, 0.2], [1300, 0.3], [1520, 0.45], [1800, 0.6], [1900, 0.75], [1950, 0.85], [1990, 0.85]],
+     area: [[33.3845, 44.3320], [33.3850, 44.3420], [33.3800, 44.3455], [33.3755, 44.3405], [33.3765, 44.3320]]}
+  - {name: Adhamiya, style: ottoman, levels: [[1066, 0.1], [1258, 0.1], [1534, 0.25], [1800, 0.4], [1900, 0.6], [1950, 0.8], [1990, 0.85]],
+     area: [[33.3755, 44.3545], [33.3750, 44.3625], [33.3700, 44.3650], [33.3672, 44.3595], [33.3690, 44.3540]]}
+  - {name: Karkh of the caliphs, style: abbasid, levels: [[773, 0.2], [800, 0.7], [883, 0.55], [950, 0.75], [1100, 0.65], [1200, 0.55], [1258, 0.45], [1260, 0.08], [1300, 0.04], [1400, 0]],
+     area: [[33.3362, 44.3380], [33.3378, 44.3640], [33.3425, 44.3760], [33.3432, 44.3830], [33.3262, 44.3905], [33.3200, 44.3850], [33.3175, 44.3600], [33.3215, 44.3380]]}
+  - {name: Between the round city and the river, style: abbasid, levels: [[770, 0.2], [800, 0.6], [813, 0.4], [900, 0.5], [1000, 0.45], [1258, 0.35], [1260, 0.05], [1300, 0]],
+     area: [[33.3425, 44.3640], [33.3570, 44.3625], [33.3610, 44.3700], [33.3540, 44.3790], [33.3445, 44.3790], [33.3405, 44.3720]]}
+  - {name: al-Harbiya, style: abbasid, levels: [[770, 0.3], [800, 0.7], [865, 0.55], [1000, 0.45], [1150, 0.4], [1258, 0.3], [1260, 0.05], [1300, 0]],
+     area: [[33.3600, 44.3260], [33.3700, 44.3290], [33.3720, 44.3390], [33.3640, 44.3530], [33.3595, 44.3570], [33.3605, 44.3420]]}
+  - {name: Rusafa, style: abbasid, levels: [[768, 0.2], [776, 0.6], [900, 0.65], [1000, 0.55], [1100, 0.45], [1258, 0.35], [1260, 0.08], [1300, 0.03], [1400, 0]],
+     area: [[33.3650, 44.3560], [33.3770, 44.3530], [33.3820, 44.3640], [33.3770, 44.3760], [33.3660, 44.3790], [33.3625, 44.3700]]}
+  - {name: Shammasiya and Mukharrim, style: abbasid, levels: [[775, 0.2], [850, 0.6], [1000, 0.5], [1095, 0.4], [1258, 0.3], [1260, 0.05], [1300, 0]],
+     area: [[33.3568, 44.3850], [33.3640, 44.3780], [33.3700, 44.3800], [33.3720, 44.3900], [33.3650, 44.3960], [33.3570, 44.4000], [33.3540, 44.3975], [33.3545, 44.3905]]}
+  - {name: Cemetery of Sheikh Ma'ruf, style: tombs, levels: [[820, 0], [1000, 0.15], [1258, 0.25], [1800, 0.3], [1950, 0.5], [2000, 0.55]],
+     area: [[33.3370, 44.3715], [33.3365, 44.3765], [33.3310, 44.3775], [33.3310, 44.3720]]}
+  - {name: Cemetery of al-Wardiya, style: tombs, levels: [[1100, 0], [1300, 0.15], [1800, 0.25], [1950, 0.45], [2000, 0.5]],
+     area: [[33.3540, 44.3985], [33.3530, 44.4040], [33.3490, 44.4055], [33.3500, 44.3990]]}
+  - {name: Bataween and Sa'doun, style: modern, levels: [[1925, 0], [1940, 0.5], [1960, 0.8]],
+     area: [[33.3300, 44.4135], [33.3275, 44.4215], [33.3175, 44.4300], [33.3120, 44.4270], [33.3190, 44.4170], [33.3265, 44.4080]]}
+  - {name: Waziriya, style: modern, levels: [[1920, 0], [1940, 0.5], [1960, 0.75]],
+     area: [[33.3570, 44.3880], [33.3680, 44.3900], [33.3690, 44.3990], [33.3575, 44.3995]]}
+  - {name: Karrada by the river, style: modern, levels: [[1925, 0], [1945, 0.45], [1960, 0.7]],
+     area: [[33.3150, 44.4165], [33.3080, 44.4235], [33.2990, 44.4270], [33.2960, 44.4200], [33.3060, 44.4140], [33.3120, 44.4100]]}
+  - {name: Karkh by the river, style: modern, levels: [[1920, 0], [1940, 0.5], [1960, 0.7]],
+     area: [[33.3262, 44.3905], [33.3215, 44.3985], [33.3160, 44.3960], [33.3190, 44.3880], [33.3240, 44.3840]]}
+
+# Villages among the palms, with the share of their lots built on in each year. The city swallowed them.
+villages:
+  - {name: Kalwadha, at: [33.3080, 44.4200], radius: 300, levels: [[650, 0.3], [900, 0.5], [1258, 0.3], [1400, 0.1], [1500, 0]]}
+  - {name: Baratha, at: [33.3512, 44.3612], radius: 180, levels: [[650, 0.3], [770, 0.4], [1000, 0.3], [1258, 0.2], [1400, 0.05], [1500, 0]]}
+  - {name: Qatrabbul, at: [33.4100, 44.3300], radius: 280, levels: [[650, 0.3], [900, 0.45], [1258, 0.3], [1400, 0.1], [1500, 0]]}
+  - {name: Karrada, at: [33.3020, 44.4260], radius: 330, levels: [[1600, 0], [1750, 0.25], [1900, 0.45], [1940, 0.6], [1990, 0.6]]}
+  - {name: Atifiya, at: [33.3575, 44.3690], radius: 220, levels: [[1700, 0], [1800, 0.25], [1900, 0.45], [1950, 0.6], [1990, 0.6]]}
+  - {name: Sulaikh, at: [33.3860, 44.3720], radius: 220, levels: [[1700, 0], [1800, 0.2], [1900, 0.4], [1950, 0.6], [1990, 0.6]]}
+  - {name: Dora, at: [33.2560, 44.3950], radius: 320, levels: [[1600, 0.1], [1800, 0.3], [1900, 0.45], [1950, 0.6], [1990, 0.6]]}
+  - {name: Jadriya, at: [33.2780, 44.3880], radius: 200, levels: [[1700, 0], [1850, 0.2], [1950, 0.4], [1965, 0]]}
+  - {name: Shawaka, at: [33.3450, 44.3790], radius: 200, levels: [[1700, 0], [1800, 0.3], [1900, 0.55], [1960, 0.7], [1990, 0.7]]}
+  - {name: Hinaidi, at: [33.2880, 44.4780], radius: 230, levels: [[1700, 0], [1850, 0.2], [1920, 0.3], [1990, 0.3]]}
+  - {name: Zafaraniya, at: [33.2550, 44.4950], radius: 280, levels: [[1700, 0], [1850, 0.25], [1950, 0.5], [1990, 0.6]]}
+  - {name: Gherai'at, at: [33.3960, 44.3600], radius: 220, levels: [[1700, 0], [1850, 0.25], [1950, 0.5], [1990, 0.6]]}
+  - {name: Bayaa, at: [33.2780, 44.3350], radius: 220, levels: [[1700, 0], [1850, 0.2], [1950, 0.45], [1970, 0.5]]}
+
+# The ground with houses by each year, for today's buildings. The first is the old towns. Outside them satellites
+# say when the ground was built on.
+later:
+  - year: 1900
+    areas:
+      - [[33.3568, 44.3850], [33.3545, 44.3905], [33.3540, 44.3975], [33.3519, 44.4039], [33.3475, 44.4090], [33.3411, 44.4128], [33.3355, 44.4140], [33.3301, 44.4129], [33.3270, 44.4095], [33.3248, 44.4060], [33.3290, 44.4005], [33.3340, 44.3950], [33.3395, 44.3885], [33.3440, 44.3840], [33.3510, 44.3830]]
+      - [[33.3432, 44.3830], [33.3418, 44.3790], [33.3375, 44.3772], [33.3320, 44.3790], [33.3283, 44.3835], [33.3262, 44.3905], [33.3272, 44.3965], [33.3315, 44.3935], [33.3365, 44.3890], [33.3405, 44.3850]]
+      - [[33.3845, 44.3320], [33.3850, 44.3420], [33.3800, 44.3455], [33.3755, 44.3405], [33.3765, 44.3320]]
+      - [[33.3755, 44.3545], [33.3750, 44.3625], [33.3700, 44.3650], [33.3672, 44.3595], [33.3690, 44.3540]]
+  - year: 1935
+    areas:
+      - [[33.3300, 44.4135], [33.3275, 44.4215], [33.3175, 44.4300], [33.3120, 44.4270], [33.3190, 44.4170], [33.3265, 44.4080]]
+      - [[33.3570, 44.3880], [33.3680, 44.3900], [33.3690, 44.3990], [33.3575, 44.3995]]
+      - [[33.3150, 44.4165], [33.3080, 44.4235], [33.2990, 44.4270], [33.2960, 44.4200], [33.3060, 44.4140], [33.3120, 44.4100]]
+      - [[33.3262, 44.3905], [33.3215, 44.3985], [33.3160, 44.3960], [33.3190, 44.3880], [33.3240, 44.3840]]
+      - [[33.3800, 44.3540], [33.3790, 44.3680], [33.3700, 44.3700], [33.3650, 44.3640], [33.3690, 44.3520]]
+      - [[33.3890, 44.3300], [33.3890, 44.3450], [33.3800, 44.3480], [33.3740, 44.3420], [33.3760, 44.3290]]
+  - year: 1955
+    areas:
+      - [[33.3270, 44.4100], [33.3200, 44.4350], [33.3080, 44.4400], [33.2980, 44.4330], [33.3000, 44.4240], [33.3120, 44.4150]]
+      - [[33.3330, 44.4130], [33.3330, 44.4250], [33.3270, 44.4260], [33.3290, 44.4130]]
+      - [[33.3640, 44.3950], [33.3800, 44.3880], [33.3820, 44.4000], [33.3660, 44.4060]]
+      - [[33.3300, 44.3400], [33.3300, 44.3700], [33.3200, 44.3700], [33.3180, 44.3400]]
+      - [[33.3200, 44.3700], [33.3260, 44.3840], [33.3160, 44.3900], [33.3120, 44.3760]]
+      - [[33.3080, 44.4600], [33.3200, 44.4600], [33.3200, 44.4800], [33.3080, 44.4800]]
+  - year: 1965
+    areas:
+      - [[33.4150, 44.4250], [33.4150, 44.4850], [33.3750, 44.4850], [33.3750, 44.4250]]
+      - [[33.3200, 44.3250], [33.3200, 44.3450], [33.2950, 44.3450], [33.2950, 44.3250]]
+      - [[33.3400, 44.4250], [33.3400, 44.4600], [33.3200, 44.4600], [33.3200, 44.4250]]
+      - [[33.3700, 44.3100], [33.3700, 44.3300], [33.3550, 44.3300], [33.3550, 44.3100]]
+      - [[33.2700, 44.3750], [33.2900, 44.3750], [33.2900, 44.3950], [33.2700, 44.3950]]
+
+# Quarters that people built themselves on small plots, many without a permit. Plastered blocks, two or three storeys.
+crowded:
+  - [[33.4150, 44.4250], [33.4150, 44.4850], [33.3750, 44.4850], [33.3750, 44.4250]]
+  - [[33.4400, 44.4000], [33.4400, 44.4400], [33.4150, 44.4400], [33.4150, 44.4000]]
+  - [[33.2600, 44.3600], [33.2600, 44.4100], [33.2350, 44.4100], [33.2350, 44.3600]]
+  - [[33.3950, 44.3000], [33.3950, 44.3300], [33.3700, 44.3300], [33.3700, 44.3000]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: Grounds of the caliphs' palaces, paved: false, from: 892, to: 1258, area: [[33.3415, 44.3870], [33.3440, 44.3925], [33.3385, 44.3995], [33.3330, 44.4040], [33.3290, 44.4020], [33.3330, 44.3960], [33.3385, 44.3900]]}
+  - {name: Maidan Square, from: 1700, to: now, area: [[33.3447, 44.3843], [33.3452, 44.3862], [33.3438, 44.3866], [33.3434, 44.3847]]}
+  - {name: Tahrir Square, from: 1937, to: now, area: [[33.3303, 44.4086], [33.3302, 44.4115], [33.3283, 44.4116], [33.3284, 44.4087]]}
+  - {name: Grand Festivities Square, from: 1986, to: now, area: [[33.3075, 44.3790], [33.3085, 44.3870], [33.3045, 44.3875], [33.3035, 44.3795]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Gardens of the Khuld, spread: 220, from: 775, to: 900, area: [[33.3560, 44.3700], [33.3560, 44.3770], [33.3490, 44.3790], [33.3480, 44.3720]]}
+  - {name: Gardens of the caliphs' palaces, spread: 110, from: 892, to: 1258, area: [[33.3415, 44.3870], [33.3440, 44.3925], [33.3385, 44.3995], [33.3330, 44.4040], [33.3290, 44.4020], [33.3330, 44.3960], [33.3385, 44.3900]]}
+  - {name: Palm groves of Karrada, spread: 300, from: 1500, to: 1960, area: [[33.3100, 44.4100], [33.2950, 44.4180], [33.2880, 44.4120], [33.2900, 44.4000], [33.3050, 44.4040]]}
+  - {name: Palm groves of Jadriya, spread: 300, from: 1300, to: 1958, area: [[33.2900, 44.3750], [33.2850, 44.3900], [33.2700, 44.3920], [33.2660, 44.3780], [33.2760, 44.3680]]}
+  - {name: Gardens of the Thurayya, spread: 110, from: 900, to: 1258, area: [[33.3445, 44.4245], [33.3445, 44.4320], [33.3395, 44.4320], [33.3395, 44.4245]]}
+  - {name: Zawraa Park, spread: 160, from: 1972, to: now, area: [[33.3200, 44.3700], [33.3190, 44.3820], [33.3110, 44.3880], [33.3080, 44.3800], [33.3120, 44.3700]]}
+
+walls:
+  # The three walls of the round city as circles around its middle, radius in metres. The accounts of their height
+  # and width do not agree. These follow Le Strange's reading of al-Ya'qubi and al-Tabari.
+  - {name: Outer wall of the round city, from: 766, to: 950, circle: 1150, width: 9, height: 18, surface: brick, towers: 55}
+  - {name: Main wall of the round city, from: 766, to: 1100, circle: 1090, width: 14, height: 25, surface: brick, towers: 110, tower: [6, 9, 3]}
+  - {name: Inner wall of the round city, from: 766, to: 1000, circle: 965, width: 4, height: 9, surface: brick}
+  # The wall of the east bank, a half circle with the river along its straight side.
+  - {name: Wall of the east bank, from: 1095, to: 1870, width: 6, height: 11, surface: brick, towers: 80, tower: [6, 8, 2], around: [33.3410, 44.3990],
+     points: [[33.3565, 44.3855], [33.3545, 44.3905], [33.3540, 44.3975], [33.3519, 44.4039], [33.3475, 44.4090], [33.3411, 44.4128], [33.3355, 44.4140], [33.3301, 44.4129], [33.3270, 44.4095], [33.3252, 44.4062]]}
+  # The wall of Karkh that the Mamluk pasha Sulayman built. Karkh had walls in the Middle Ages too, whose line is not known.
+  - {name: Wall of Karkh, from: 1780, to: 1870, width: 4, height: 8, surface: brick, towers: 110, around: [33.3345, 44.3900],
+     points: [[33.3432, 44.3830], [33.3418, 44.3790], [33.3375, 44.3772], [33.3320, 44.3790], [33.3283, 44.3835], [33.3262, 44.3905], [33.3272, 44.3965]]}
+
+bridges:
+  # Bridges of boats. Where each lay is told only roughly.
+  - {name: Main bridge of boats, from: 766, to: 1080, at: [33.3525, 44.3810], bearing: 90, length: 260, width: 8, surface: wood, clear: 1.4}
+  - {name: Upper bridge of boats, from: 790, to: 950, at: [33.3612, 44.3645], bearing: 0, length: 260, width: 6, surface: wood, clear: 1.4}
+  - {name: Lower bridge of boats, from: 774, to: 1000, at: [33.3420, 44.3822], bearing: 45, length: 260, width: 6, surface: wood, clear: 1.4}
+  - {name: Bridge of boats, from: 1080, to: 1918, at: [33.3322, 44.3954], bearing: 50, length: 250, width: 7, surface: wood, clear: 1.4}
+  - {name: Maude Bridge, from: 1918, to: 1941, at: [33.3322, 44.3954], bearing: 50, length: 250, width: 8, surface: wood, clear: 1.6}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened. The bridges of Jadriya and
+# Qadisiyah run side by side. The year of the second is taken to be that of the first.
+bridge_years:
+  جسر المثنى بن حارثة الشيباني: 1979
+  جسر الائمة: 1983
+  جسر جابر بن حيان: 1979
+  جسر الصرافية: 1946
+  جسر باب المعظم: 1977
+  جسر الشهداء: 1939
+  جسر الاحرار: 1941
+  جسر السنك: 1984
+  جسر الجمهورية: 1957
+  جسر 14 تموز: 1964
+  جسر الجادرية: 1982
+  جسر القادسية: 1982
+  الجسر ذو الطابقين: 1992
+
+aqueducts: []
+
+# Streets that are gone. Houses keep off them.
+streets:
+  # Four roads crossed the ring of houses from the gates to the open middle of the round city.
+  - {name: Road from the Khurasan Gate, from: 766, to: 1000, width: 12, surface: earth, points: [[33.3557, 44.3580], [33.3539, 44.3558]]}
+  - {name: Road from the Syria Gate, from: 766, to: 1000, width: 12, surface: earth, points: [[33.3557, 44.3420], [33.3539, 44.3442]]}
+  - {name: Road from the Kufa Gate, from: 766, to: 1000, width: 12, surface: earth, points: [[33.3423, 44.3420], [33.3441, 44.3442]]}
+  - {name: Road from the Basra Gate, from: 766, to: 1000, width: 12, surface: earth, points: [[33.3423, 44.3580], [33.3441, 44.3558]]}
+
+# Names on the map.
+quarters:
+  - {name: Tigris, at: [33.3330, 44.3990], kind: water, from: 600, to: now}
+  - {name: Sarat canal, at: [33.3372, 44.3440], kind: water, from: 600, to: 1300}
+  - {name: Isa canal, at: [33.3170, 44.3500], kind: water, from: 762, to: 1400}
+  - {name: Trench of Tahir, at: [33.3600, 44.3250], kind: water, from: 800, to: 1300}
+  - {name: Army Canal, at: [33.3870, 44.4980], kind: water, from: 1961, to: now}
+  - {name: Round city (its place is debated), at: [33.3490, 44.3500], kind: quarter, from: 762, to: 1000}
+  - {name: Ruins of the round city, at: [33.3490, 44.3500], kind: quarter, from: 1000, to: 1300}
+  - {name: Karkh, at: [33.3320, 44.3700], kind: quarter, from: 773, to: 1300}
+  - {name: Karkh, at: [33.3350, 44.3860], kind: quarter, from: 1300, to: now}
+  - {name: al-Harbiya, at: [33.3650, 44.3370], kind: quarter, from: 770, to: 1258}
+  - {name: Rusafa, at: [33.3720, 44.3640], kind: quarter, from: 768, to: 1258}
+  - {name: Shammasiya, at: [33.3750, 44.3800], kind: quarter, from: 770, to: 1258}
+  - {name: Mukharrim, at: [33.3620, 44.3880], kind: quarter, from: 775, to: 1258}
+  - {name: Palaces of the caliphs, at: [33.3365, 44.3955], kind: quarter, from: 892, to: 1258}
+  - {name: Thurayya Palace, at: [33.3425, 44.4300], kind: quarter, from: 900, to: 1258}
+  - {name: Kadhimiya, at: [33.3810, 44.3390], kind: quarter, from: 800, to: now}
+  - {name: Adhamiya, at: [33.3710, 44.3590], kind: quarter, from: 1066, to: now}
+  - {name: Bab al-Sheikh, at: [33.3380, 44.4060], kind: quarter, from: 1170, to: now}
+  - {name: Shorja, at: [33.3394, 44.3990], kind: quarter, from: 1600, to: now}
+  - {name: Rusafa, at: [33.3410, 44.4020], kind: quarter, from: 1920, to: now}
+  - {name: Bataween, at: [33.3220, 44.4210], kind: quarter, from: 1925, to: now}
+  - {name: Waziriya, at: [33.3620, 44.3940], kind: quarter, from: 1920, to: now}
+  - {name: Karrada, at: [33.3050, 44.4230], kind: quarter, from: 1750, to: now}
+  - {name: Jadriya, at: [33.2760, 44.3820], kind: quarter, from: 1960, to: now}
+  - {name: Mansour, at: [33.3180, 44.3450], kind: quarter, from: 1950, to: now}
+  - {name: Yarmouk, at: [33.3030, 44.3350], kind: quarter, from: 1960, to: now}
+  - {name: Sadr City, at: [33.3950, 44.4550], kind: quarter, from: 1959, to: now}
+  - {name: New Baghdad, at: [33.3150, 44.4700], kind: quarter, from: 1955, to: now}
+  - {name: Dora, at: [33.2550, 44.3900], kind: quarter, from: 1900, to: now}
+  - {name: Shaab, at: [33.4250, 44.4150], kind: quarter, from: 1965, to: now}
+  - {name: Zayouna, at: [33.3300, 44.4550], kind: quarter, from: 1965, to: now}
+  - {name: Hurriya, at: [33.3700, 44.3150], kind: quarter, from: 1960, to: now}
+  - {name: Green Zone, at: [33.3070, 44.3950], kind: quarter, from: 2003, to: now}

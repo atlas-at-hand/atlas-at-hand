@@ -11,11 +11,14 @@ export interface Minaret {
   galleries?: number;
 }
 
-/** A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil. */
+/**
+ * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
+ * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -143,12 +146,22 @@ export type Shape =
   | {
       kind: 'cairene'; width: number; depth: number; height: number; court?: [width: number, depth: number]; plan?: 'arcades' | 'iwans';
       stripes?: boolean; portal?: number; fountain?: boolean; colour?: 'stone' | 'brick' | 'plaster' | 'white';
-      domes?: { at: [x: number, y: number]; diameter: number; top: number; style?: 'plain' | 'carved' | 'ribbed' | 'green' | 'lead' }[];
+      domes?: { at: [x: number, y: number]; diameter: number; top: number; style?: 'plain' | 'carved' | 'ribbed' | 'green' | 'lead' | 'tiled' | 'gold' }[];
       minarets?: Spire[];
     }
-  | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
+  | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[]; dome?: { diameter: number; top: number; style?: 'plain' | 'green' | 'tiled' } }
   | { kind: 'lotus'; diameter: number; height: number }
   | { kind: 'hindu'; width: number; depth: number; height: number; top: number }
+  /** A tomb under a cone of niches in tiers, on an octagon `drum` metres high. */
+  | { kind: 'muqarnas'; diameter: number; height: number; drum: number }
+  /** A dome split in two halves, `width` across and `gap` apart, on a round terrace `diameter` across. */
+  | { kind: 'shaheed'; diameter: number; height: number; width: number; gap: number }
+  /** Two arms with swords that cross over a road `width` wide, at `height`. */
+  | { kind: 'swords'; width: number; depth: number; height: number }
+  /** A round shield leaning on its edge over a stepped hill, on a terrace. */
+  | { kind: 'shield'; width: number; depth: number; height: number }
+  /** A tower with a round house of `floors` floors at the share `at` of its height. */
+  | { kind: 'pod'; diameter: number; height: number; at: number; floors?: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
   /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
