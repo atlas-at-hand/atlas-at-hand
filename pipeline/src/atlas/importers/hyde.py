@@ -13,11 +13,14 @@ import rasterio
 from atlas.fetch import Download
 
 SOURCE_ID = "hyde-3.3"
-CROPLAND, PASTURE, URBAN = "cropland.nc", "pasture.nc", "urban_area.nc"
+CROPLAND, PASTURE, URBAN, IRRIGATED = "cropland.nc", "pasture.nc", "urban_area.nc", "total_irrigated.nc"
+# The uses that together make up the land in use. The irrigated land is part of the cropland.
+USES = (CROPLAND, PASTURE, URBAN)
 DOWNLOADS = [Download(name, f"https://zenodo.org/api/records/23208896/files/{name}/content", md5) for name, md5 in (
     (CROPLAND, "0ed2c2b25fb48776be30bd98a3addc23"),
     (PASTURE, "e832236b93353c67de5c8a1329809e33"),
     (URBAN, "bb882a1b50e80a74b4e98409b6443bec"),
+    (IRRIGATED, "ca92dfc98e521cd67c36d6beb4037f0c"),
 )]
 
 SHAPE = (2160, 4320)

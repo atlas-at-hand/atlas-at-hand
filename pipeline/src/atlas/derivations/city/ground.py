@@ -74,8 +74,9 @@ class Raster:
     step: float
 
 
-def heights(rasters: Iterable[Raster]) -> Ground:
-    """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts."""
+def heights(rasters: Iterable[Raster], gaps: bool = False) -> Ground:
+    """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts. With `gaps`,
+    cells that no tile covers stay NaN, for a city that fills them from another source."""
     sizes = ((HALF, CELLS), (INNER, INNER_CELLS))
     grids = [np.full((cells, cells), np.nan) for _, cells in sizes]
     for raster in rasters:
@@ -97,7 +98,7 @@ def heights(rasters: Iterable[Raster]) -> Ground:
             row = to_cell.d * east + to_cell.e * north + to_cell.f
             values = ndimage.map_coordinates(data, [row - 0.5, column - 0.5], order=1, cval=np.nan)
             grids[i] = np.where(np.isnan(grids[i]), values, grids[i])
-    if any(np.isnan(grid).any() for grid in grids):
+    if not gaps and any(np.isnan(grid).any() for grid in grids):
         raise ValueError("the source's tiles do not cover the city")
     return Ground(*grids)
 
@@ -152,18 +153,31 @@ def into(water: shapely.Geometry) -> np.ndarray:
     return np.clip(np.rint(depth * 2 + 128), 0, 255)
 
 
-def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None) -> None:
+def write_land(path: Path, river: list, green: list, fields: list, valley: list | None = None, strips: np.ndarray | None = None,
+               silt: list | None = None) -> None:
     """Red: distance into the water in half metres, 128 at its bank. Green: parks and woods. Blue: fields.
 
     Around a city in the desert, `valley` is the land that the river waters. There blue is half for the valley and full
     for its fields of today, and nothing for the desert.
+
+    `strips` is an alpha of its own, for land cut into strips by ditches (polders): 0 on a ditch, a shade of each strip
+    from 100 to 250, and 255 where there are none. Without it the picture has no alpha, which the map reads as 255.
+
+    Where a river is heavy with silt, `silt` holds its courses of all ages, and the alpha falls to half there, so that
+    the map draws its water brown. The city must then set `silt` in ages.ts, and cannot have strips too.
     """
     # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
     red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
     if valley is not None:
         soft[1] = (soft[1] + ndimage.gaussian_filter(mask(valley).astype(float), 0.7) * 255) / 2
-    _save(path, np.dstack([red, *(np.rint(s) for s in soft)]).astype(np.uint8))
+    layers = [red, *(np.rint(s) for s in soft)]
+    if strips is not None:
+        layers.append(strips)
+    if silt is not None and strips is None:
+        # Never below half, so that the colours under it keep their precision.
+        layers.append(255 - np.rint(ndimage.gaussian_filter(mask(silt).astype(float), 1.0) * 127))
+    _save(path, np.dstack(layers).astype(np.uint8))
 
 
 def write_shores(path: Path, waters: list) -> None:

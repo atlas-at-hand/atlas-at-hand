@@ -179,6 +179,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
+  it('builds a keyhole tomb as high as its round mound, and trees on it once it is grown over', () => {
+    const tomb = { kind: 'kofun', length: 207, diameter: 131, width: 87, height: 20, front: 12, tiers: 3 } as const;
+    expect(highest(tomb)).toBeCloseTo(20, 0);
+    expect(highest({ kind: 'kofun', length: 50, diameter: 50, height: 9 })).toBeCloseTo(9, 0);
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 0, shape: tomb, phases: [{ from: 0, to: 1, look: 'grass' }] });
+    const view = new DataView(out.done());
+    const corners = Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    expect(corners.flat().every(Number.isFinite)).toBe(true);
+    // The crowns of the trees stand above the mound, and all lie on its foot.
+    expect(Math.max(...corners.map(([, , z]) => z!)) - 30).toBeGreaterThan(22);
+    expect(corners.every(([x, y]) => Math.abs(x!) < 70 && Math.abs(y!) < 110)).toBe(true);
+  });
+
   it('builds what Athens has, whole and in ruins, with every corner at a place', () => {
     const corners = (shape: CityIndex['landmarks'][number]['shape'], look: 'whole' | 'early' | 'ruin' | 'grass') => {
       const out = new Solids();
@@ -367,6 +381,24 @@ describe('shapes', () => {
     expect(top({ kind: 'fort', wall: 9, square: true, towers: [[0, 0, 12, 15], [80, 0, 12, 16], [80, 60, 12, 15]] })).toBeCloseTo(16, 0);
   });
 
+  it('builds the mosques, shrines, riads and tanneries of Fez as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 300], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 300;
+    };
+    const mosque: Shape = { kind: 'jamaa', width: 88, depth: 74, height: 9, court: [46, 20], aisles: 10, nave: 7, minaret: { at: [-26, 28], height: 26.75, side: 5.5 } };
+    // The finial stands a little above the minaret's height.
+    expect(top(mosque)).toBeGreaterThan(26.75);
+    expect(top(mosque)).toBeLessThan(27.8);
+    expect(top({ kind: 'jamaa', width: 38, depth: 34, height: 9, pyramid: { at: [0, -8], side: 12, top: 24 } })).toBeCloseTo(24, 0);
+    expect(top({ kind: 'jamaa', width: 30, depth: 30, height: 8, roofs: 'flat' })).toBeCloseTo(8, 0);
+    expect(top({ ...mosque, minaret: undefined }, 'ruin')).toBeLessThan(9);
+    expect(top({ kind: 'riad', width: 80, depth: 56, height: 9, court: [46, 32] })).toBeCloseTo(9, 0);
+    expect(top({ kind: 'tannery', width: 80, depth: 46, rows: 9, columns: 16 })).toBeLessThan(1);
+  });
+
   it('builds the platforms and pagodas of Xi\'an as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -436,6 +468,24 @@ describe('shapes', () => {
     const middle = (shape: Parameters<typeof corners>[0]) => corners(shape).filter(([, y, z]) => Math.abs(y!) < 20 && z! - 30 > 52).length;
     expect(middle(bridge)).toBeGreaterThan(0);
     expect(middle({ ...bridge, stayed: true })).toBe(0);
+  });
+
+  it('builds the ribbed domes and the observatory of Samarkand as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' | 'floor' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 700], turn: 343, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 700;
+    };
+    const tomb: Shape = { kind: 'iwan', width: 30, depth: 30, height: 15, dome: { diameter: 15, top: 36, ribs: 32 } };
+    // The finial stands a little over the dome's top.
+    expect(top(tomb)).toBeGreaterThan(36);
+    expect(top(tomb)).toBeLessThan(38.5);
+    const observatory: Shape = { kind: 'observatory', diameter: 46, height: 31, arc: 80 };
+    expect(top(observatory)).toBeCloseTo(34.5, 0);
+    // Its foundations, and since 1908 the vault over the arc.
+    expect(top(observatory, 'floor')).toBeLessThan(1.6);
+    expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
   });
 
   it('refuses a tile of another version', () => {
