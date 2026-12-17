@@ -4,6 +4,10 @@ Their outlines come from Overture Maps, which joins OpenStreetMap's with those t
 satellite pictures, with the pieces of one house joined and rows cut into lots (baghdad/modern.py). Hardly any has a
 year or a height. In the medina and the quarters of the protectorate, hand-drawn outlines give the year, and elsewhere
 satellites (city/built.py). Heights are the mean of the houses in each hectare, seen from space.
+
+In the walled medina the programs draw blobs a few metres apart where houses share their walls, so only the outlines
+with a name or a use stand there, and the houses laid out by rule stand until today (fabric.py). In the ville nouvelle
+they draw a whole block of flats as one outline, which is cut into the wings of the block around its court.
 """
 
 from __future__ import annotations
@@ -16,9 +20,9 @@ from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
 
 from atlas.derivations.baghdad import modern as baghdad
-from atlas.derivations.city import built, place, today
-from atlas.derivations.city.buildings import Building
-from atlas.derivations.city.lots import Growth
+from atlas.derivations.city import built, lots, place, today
+from atlas.derivations.city.buildings import Building, clean
+from atlas.derivations.city.lots import Growth, halves
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
 from atlas.importers.osm import Feature
 
@@ -32,12 +36,31 @@ TOWER = 40
 # In the medina the programs make one outline of a whole block of houses that share walls. Larger ones without a name
 # are left out there, so that the old houses laid out by rule stay.
 BLOCK = 900
+# Metres from the edge of a hand-drawn outline of the city within which houses may come before or after its year.
+FRAY = 320.0
+# Outlines of the ville nouvelle larger than this are blocks of flats, cut into wings this deep and about this long.
+FLATS, WING, LENGTH = 1500.0, 12.0, 26.0
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: BaseGeometry) -> list[today.Outline]:
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: BaseGeometry, medina: BaseGeometry) -> list[today.Outline]:
     rows = baghdad.outlines(data_dir, features, taken, SOURCE_ID)
     shapely.prepare(old)
-    return [r for r in rows if not (r.shape.area > BLOCK and set(r.tags) <= {"building"} and old.contains(r.middle))]
+    shapely.prepare(medina)
+    return [r for r in rows if not (set(r.tags) <= {"building"} and (medina.contains(r.middle) or (r.shape.area > BLOCK and old.contains(r.middle))))]
+
+
+def wings(rows: list[today.Outline], area: BaseGeometry) -> list[today.Outline]:
+    """The large outlines without a name or use inside `area` cut into the wings of a block of flats around its court."""
+    shapely.prepare(area)
+    out = []
+    for row in rows:
+        if row.shape.area <= FLATS or not set(row.tags) <= {"building"} or not area.contains(row.middle):
+            out.append(row)
+            continue
+        ring = row.shape.difference(row.shape.buffer(-WING, join_style="mitre"))
+        pieces = [clean(p, 0.5) for part in place.polygons(ring) for p in halves(part, WING * LENGTH, 0.0, dice(row.name))]
+        out += [today.Outline(f"{row.name}-{i}", row.tags, p, p.representative_point()) for i, p in enumerate(q for q in pieces if q is not None and q.area > 60)]
+    return out
 
 
 def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1916) -> list[Building]:
@@ -48,8 +71,11 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
     old = prep(shapely.union_all([place.area(points) for points in geography["later"][0]["areas"]]))
     mellah = prep(shapely.union_all([place.area(t["area"]) for t in geography["towns"] if t["style"] == "mellah"]))
     poor = prep(shapely.union_all([place.area(points) for points in geography["crowded"]]))
+    # How far each house lies inside or outside the edge of each hand-drawn outline of the growing city.
+    steps = lots.outlines(geography["later"])
+    edges = [(year, shapely.contains_xy(shape, x, y), shapely.distance(shape.boundary, shapely.points(x, y))) for year, shape in steps]
     out = []
-    for row, drawn, usual in zip(rows, seen.tolist(), mean.tolist(), strict=True):
+    for i, (row, drawn, usual) in enumerate(zip(rows, seen.tolist(), mean.tolist(), strict=True)):
         own, in_old = dice(row.name), old.contains(row.middle)
         if known := started(row.tags, own):
             year = known
@@ -57,12 +83,26 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
             year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(1600, 1850))
         else:
             year = later.year(row.middle) or drawn
+            year = ragged(year, [(step, inside[i], far[i]) for step, inside, far in edges], own)
             # Many houses of the first years of a quarter made way for larger ones.
             if year < 1960 and own.random() < 0.3:
                 year = max(drawn, int(own.integers(1962, 2012)))
         kind, height = looks(row, year, usual, crowded=poor.contains(row.middle), old=in_old, jewish=mellah.contains(row.middle), rng=own)
         out.append(Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000))))
     return out
+
+
+def ragged(year: int, edges: list[tuple[int, bool, float]], rng: np.random.Generator) -> int:
+    """The year of a house near the edge of a hand-drawn outline of the city, so that the edge is not a line.
+
+    The city did not stop at a line, so some houses inside it near its edge come later than the outline's year, and some
+    outside it come earlier. Fewer the further they lie from it.
+    """
+    for step, inside, far in edges:
+        chance = 0.55 * (1 - far / FRAY)
+        if far < FRAY and rng.random() < chance:
+            return max(year, step + int(rng.integers(3, 20))) if inside else min(year, step - int(rng.integers(0, 15)))
+    return year
 
 
 def looks(row: today.Outline, year: int, usual: float, *, crowded: bool, old: bool, jewish: bool, rng: np.random.Generator) -> tuple[str, float]:

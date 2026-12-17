@@ -1,4 +1,4 @@
-"""Fez: the river and its covered stretches, the walls of the map, the lesser mosques, the trees in the courts and the looks of today's houses."""
+"""Fez: the river and its covered stretches, the walls of the map, the lesser mosques, the trees in the courts, the looks of today's houses, the edges of the growing city, the blocks of the ville nouvelle and the graves."""
 
 import numpy as np
 import pytest
@@ -8,7 +8,7 @@ from atlas.derivations.city import ground, place, today
 from atlas.derivations.city.buildings import TREES, Building
 from atlas.derivations.city.lots import courtyard
 from atlas.derivations.damascus import river as damascus_river
-from atlas.derivations.fez import modern, mosques, river, trees, walls
+from atlas.derivations.fez import fabric, modern, mosques, river, trees, walls
 from atlas.importers.osm import Feature
 
 
@@ -94,3 +94,30 @@ def test_the_landmarks_stand_dry_of_the_channels():
                 if place.year(start) < until and place.year(end) > begins:
                     assert not water.buffer(4).contains(at), f"{entry['id']} stands in a channel before {until}"
             begins = until
+
+
+def test_the_edge_of_a_drawn_outline_of_the_city_is_ragged():
+    rng = np.random.default_rng(5)
+    # Far from every edge, a house keeps its year.
+    assert all(modern.ragged(1950, [(1960, True, 2000.0)], rng) == 1950 for _ in range(50))
+    # Near the edge, some houses inside come after the outline's year and some outside before it.
+    inside = [modern.ragged(1950, [(1960, True, 10.0)], rng) for _ in range(200)]
+    outside = [modern.ragged(1990, [(1960, False, 10.0)], rng) for _ in range(200)]
+    assert any(year > 1960 for year in inside) and any(year == 1950 for year in inside)
+    assert any(year <= 1960 for year in outside) and any(year == 1990 for year in outside)
+
+
+def test_a_large_outline_of_the_ville_nouvelle_is_cut_into_the_wings_of_a_block_around_its_court():
+    block = shapely.box(0, 0, 60, 50)
+    rows = [today.Outline("w1", {"building": "yes"}, block, block.centroid), today.Outline("w2", {"building": "yes"}, shapely.box(200, 0, 220, 20), shapely.Point(210, 10))]
+    wings = modern.wings(rows, shapely.box(-100, -100, 300, 100))
+    cut = [w for w in wings if w.name.startswith("w1-")]
+    assert len(cut) > 4 and any(w.name == "w2" for w in wings)
+    assert not shapely.union_all([w.shape for w in cut]).contains(shapely.Point(30, 25))
+    assert shapely.union_all([w.shape for w in cut]).area == pytest.approx(block.area - 36 * 26, rel=0.05)
+
+
+def test_graves_are_low_and_small():
+    rng = np.random.default_rng(2)
+    graves = [fabric.house("tombs", shapely.box(0, 0, 8, 8), 1500, place.NOW, rng) for _ in range(200)]
+    assert sum(g.height < 1.5 for g in graves) > 180 and all(g.shape.area < 50 for g in graves)
