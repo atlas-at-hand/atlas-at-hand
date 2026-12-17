@@ -15,6 +15,7 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, MUD, menar, talar } from './isfahan';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
+import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -154,6 +155,8 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'hyperboloid': return moscow.hyperboloid(out, shape);
     case 'stepped': return moscow.stepped(out, shape);
     case 'telecom': return moscow.telecom(out, shape);
+    case 'tai': return tai(out, shape, look);
+    case 'ta': return ta(out, shape, look);
     case 'iwan': return iwan(out, shape, look);
     case 'talar': return talar(out, shape);
     case 'dovecote': return dovecote(out, shape);

@@ -24,7 +24,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "muqarnas", "shaheed", "swords", "shield", "pod",
          "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
-         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom",
+         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
          "iwan", "talar", "dovecote", "menar", "bazaar"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -37,7 +37,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
           "teocalli": 6, "ballcourt": 4, "baroque": 3,
-          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6,
+          "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4,
           "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8

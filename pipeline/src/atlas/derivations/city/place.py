@@ -56,6 +56,9 @@ MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, ba
 DELHI = City("delhi", 28.6100, 77.2200)
 # Cathedral Square in the Kremlin.
 MOSCOW = City("moscow", 55.7505, 37.6175)
+# North-west of the Ming walls, so that Han Chang'an and the Wei to the north-west, the Tang city with the Daming palace and
+# Qujiang to the south-east, and Banpo by the Chan to the east all lie on its ground. The plain lies about 400 m up.
+XIAN = City("xian", 34.2750, 108.9300, first=-4799, low=200.0, base=400.0)
 # St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
 VIENNA = City("vienna", 48.2085, 16.3735)
 # South of the Naqsh-e Jahan, so that the old city, Jay at Shahrestan, New Julfa, the fire temple on its hill and Mount Soffeh lie on

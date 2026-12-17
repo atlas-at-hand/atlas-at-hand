@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'isfahan';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'isfahan';
 
 export interface City {
   id: CityId;
@@ -66,6 +66,11 @@ export const CITIES: readonly City[] = [
     // From over the river south of the Kremlin, with Red Square and St Basil's to the right.
     id: 'moscow', lat: 55.7505, lon: 37.6175, reach: 13_000,
     home: { lat: 55.7455, lon: 37.6150, height: 3_200, tilt: 60, heading: 20 },
+  },
+  {
+    // From the south along the line of Zhuque Street, with the Ming walls and the Bell Tower in front.
+    id: 'xian', lat: 34.275, lon: 108.93, reach: 13_000,
+    home: { lat: 34.226, lon: 108.9423, height: 4_200, tilt: 58, heading: 0 },
   },
   {
     // From the south-west over the Ring, with St Stephen's in front and the Danube behind.
