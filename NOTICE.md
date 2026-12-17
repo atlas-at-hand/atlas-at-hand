@@ -67,6 +67,10 @@ from it follows them. `sources/` holds one record per source with its licence,
 its required citation and what may be redistributed. A source whose record
 shows no permission is not published, and neither is anything derived from it.
 
+The green Sahara of the landscape (`landscape/` in a release) is derived from
+NAMPHORA 0.3 (Solano et al. 2026, doi:10.5281/zenodo.18977151, CC BY 4.0) and
+BIOME 6000 (Harrison 2017, doi:10.17864/1947.99, CC BY 4.0), both changed.
+
 The terrain, coasts, ice and ice thickness of the past (`ice-7g_na-vm7-1deg/`
 in a release) are derived from ICE-7G_NA (VM7) by W. R. Peltier, University of
 Toronto, published on Borealis (doi:10.5683/SP2/ZCDLY1) under CC0 1.0. As the

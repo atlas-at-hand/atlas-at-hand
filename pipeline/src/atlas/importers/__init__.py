@@ -4,7 +4,7 @@ Quirks of each source are in .claude/skills/source-import/SKILL.md.
 """
 
 from atlas.importers import (
-    africa_6k,
+    africa_biome_latitudes,
     alpage,
     apur_buildings,
     beyer,
@@ -26,6 +26,7 @@ from atlas.importers import (
     inegi_ground,
     istat_2011,
     legacy_vegetation,
+    namphora,
     osm_greece,
     os_terrain50,
     osm_austria,
@@ -53,7 +54,6 @@ from atlas.importers import (
     plateau,
     plateau_kyoto,
     sahara_edge,
-    sahara_hydrology,
     sea_ice_index,
     tinitaly,
     voa_build_period,
@@ -63,7 +63,7 @@ from atlas.importers import (
 from atlas.paths import REPO
 
 DOWNLOADS = {
-    africa_6k.SOURCE_ID: africa_6k.DOWNLOADS,
+    africa_biome_latitudes.SOURCE_ID: africa_biome_latitudes.DOWNLOADS,
     alpage.SOURCE_ID: alpage.DOWNLOADS,
     apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
@@ -86,6 +86,7 @@ DOWNLOADS = {
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
+    namphora.SOURCE_ID: namphora.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
     osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
@@ -112,7 +113,6 @@ DOWNLOADS = {
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,
-    sahara_hydrology.SOURCE_ID: sahara_hydrology.DOWNLOADS,
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
