@@ -43,6 +43,8 @@ LONDON = City("london", 51.5085, -0.1050)
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
 # On the east bank by the Mustansiriya, so that the round city, al-Kadhimiya and today's suburbs lie on its ground.
 BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
+# St Stephen's, so that the Roman camp, the Ring, Schönbrunn, the Danube and the Kahlenberg lie on its ground.
+VIENNA = City("vienna", 48.2085, 16.3735)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

@@ -13,6 +13,7 @@ from atlas.importers import (
     colouring_london,
     copernicus_dem,
     dams,
+    dgm_austria,
     gapslip,
     gebco,
     ghsl_built,
@@ -28,6 +29,7 @@ from atlas.importers import (
     legacy_vegetation,
     osm_greece,
     os_terrain50,
+    osm_austria,
     osm_egypt,
     osm_idf,
     osm_iraq,
@@ -40,6 +42,7 @@ from atlas.importers import (
     sea_ice_index,
     tinitaly,
     voa_build_period,
+    wien_ogd,
     world_at_war,
 )
 from atlas.paths import REPO
@@ -54,6 +57,7 @@ DOWNLOADS = {
     colouring_london.SOURCE_ID: colouring_london.DOWNLOADS,
     copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
+    dgm_austria.SOURCE_ID: dgm_austria.DOWNLOADS,
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
     gebco.SOURCE_ID: gebco.DOWNLOADS,
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
@@ -69,6 +73,7 @@ DOWNLOADS = {
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
+    osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_iraq.SOURCE_ID: osm_iraq.DOWNLOADS,
@@ -81,6 +86,7 @@ DOWNLOADS = {
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
+    wien_ogd.SOURCE_ID: wien_ogd.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -93,6 +99,7 @@ IN_REPOSITORY = {
     "london": lambda: REPO / "content" / "london",
     "cairo": lambda: REPO / "content" / "cairo",
     "baghdad": lambda: REPO / "content" / "baghdad",
+    "vienna": lambda: REPO / "content" / "vienna",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

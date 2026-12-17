@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'vienna';
 
 export interface City {
   id: CityId;
@@ -46,6 +46,11 @@ export const CITIES: readonly City[] = [
     // Down the Tigris from the north, with the old city on the left bank and al-Karkh on the right.
     id: 'baghdad', lat: 33.34, lon: 44.39, reach: 13_000,
     home: { lat: 33.352, lon: 44.384, height: 4_200, tilt: 59, heading: 160 },
+  },
+  {
+    // From the south-west over the Ring, with St Stephen's in front and the Danube behind.
+    id: 'vienna', lat: 48.2085, lon: 16.3735, reach: 13_000,
+    home: { lat: 48.2085, lon: 16.3735, height: 3_800, tilt: 59, heading: 40 },
   },
 ];
 

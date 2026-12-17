@@ -1,0 +1,142 @@
+# What the city's open data leave open: how full the Roman and early medieval quarters were, villages outside the city,
+# squares, walls, bridges and the old roads. Places are latitude and longitude. The Roman areas, the medieval town and
+# its villages, the bastions, the cadastre of 1829 and the Danube come from the city's data (derivations/vienna).
+# Streets with `names` take their line from today's streets of those names in OpenStreetMap, as most old roads still run
+# where they did.
+
+# Quarters laid out by rule, with the share of their lots that were built on in each year. Between two years the share
+# runs straight. `roman` names an area of the city's archaeologists, and `town` the settlement of the 10th century.
+early:
+  # The camp of the legion, from about 97. The Marcomannic wars of 166 to 180 reached the Danube. In the late 4th century
+  # the people of the civil town moved inside the camp's walls, which held a small town into the 5th century. After that
+  # few lived among the ruins until the town grew again in the 10th century.
+  - name: Legionary camp
+    roman: Legionslager
+    lot: 520
+    levels: [[96, 0], [104, 0.7], [166, 0.75], [171, 0.45], [182, 0.75], [350, 0.7], [380, 0.8], [400, 0.7], [430, 0.3], [480, 0.1], [550, 0.05], [800, 0.04], [900, 0.06], [1000, 0.08], [1150, 0]]
+  - name: Canabae of the legion
+    roman: Lagervorstadt (canabae legionis)
+    levels: [[100, 0], [130, 0.3], [166, 0.42], [171, 0.15], [190, 0.42], [300, 0.38], [370, 0.12], [400, 0.02], [420, 0]]
+  - name: Civil town, the middle
+    roman: Zivilsiedlung (Kernbereich)
+    levels: [[100, 0], [140, 0.35], [166, 0.42], [171, 0.15], [200, 0.5], [300, 0.5], [360, 0.25], [395, 0.03], [410, 0]]
+  - name: Civil town, the edge
+    roman: Zivilsiedlung (Randbereich)
+    lot: 520
+    levels: [[110, 0], [150, 0.15], [166, 0.2], [171, 0.05], [200, 0.25], [300, 0.22], [360, 0.08], [395, 0]]
+  - name: Station on the road to Carnuntum
+    roman: Straßenstation
+    lot: 600
+    levels: [[100, 0], [140, 0.12], [350, 0.12], [400, 0]]
+
+# Villages outside the City of Vienna, where the cadastre has none. The houses stand around today's oldest ones.
+villages:
+  - {name: Klosterneuburg, at: [48.3050, 16.3250], radius: 420, levels: &town [[1050, 0], [1120, 0.3], [1300, 0.6], [1528, 0.65], [1529, 0.35], [1560, 0.6], [1683, 0.7], [1684, 0.4], [1720, 0.75], [1900, 0.85]]}
+  - {name: Langenzersdorf, at: [48.3070, 16.3620], radius: 260, levels: &village [[1050, 0], [1150, 0.25], [1300, 0.45], [1528, 0.5], [1529, 0.2], [1570, 0.45], [1683, 0.5], [1684, 0.2], [1720, 0.5], [1900, 0.65]]}
+  - {name: Gerasdorf, at: [48.2950, 16.4680], radius: 240, levels: *village}
+  - {name: Schwechat, at: [48.1400, 16.4720], radius: 380, levels: *town}
+  - {name: Vösendorf, at: [48.1210, 16.3400], radius: 260, levels: *village}
+  - {name: Hennersdorf, at: [48.1110, 16.3600], radius: 220, levels: *village}
+  - {name: Perchtoldsdorf, at: [48.1195, 16.2650], radius: 380, levels: *town}
+  - {name: Brunn am Gebirge, at: [48.1070, 16.2880], radius: 300, levels: *village}
+  - {name: Leopoldsdorf, at: [48.1150, 16.3920], radius: 220, levels: *village}
+  - {name: Lanzendorf, at: [48.1090, 16.4440], radius: 200, levels: *village}
+  - {name: Rannersdorf, at: [48.1290, 16.4600], radius: 200, levels: *village}
+
+# Open squares in the old town, paved from a year on. `osm` takes their outline from OpenStreetMap.
+squares:
+  - {name: Hoher Markt, from: 1150, to: now, area: [[48.21125, 16.37265], [48.21135, 16.37370], [48.21050, 16.37395], [48.21040, 16.37290]]}
+  - {name: Graben, from: 1200, to: now, area: [[48.20898, 16.36880], [48.20885, 16.37170], [48.20852, 16.37170], [48.20862, 16.36880]]}
+  - {name: Am Hof, from: 1280, to: now, osm: w31519006}
+  - {name: Freyung, from: 1180, to: now, osm: r9273247}
+  - {name: Judenplatz, from: 1300, to: now, osm: r5372196}
+  - {name: Michaelerplatz, from: 1250, to: now, osm: r2979377}
+  - {name: Minoritenplatz, from: 1300, to: now, osm: r4060709}
+  - {name: Josefsplatz, from: 1560, to: now, osm: r8075646}
+  - {name: Stephansplatz, from: 1732, to: now, osm: r152813}
+  - {name: Neuer Markt, from: 1230, to: now, area: [[48.20725, 16.36990], [48.20730, 16.37110], [48.20620, 16.37125], [48.20615, 16.37010]]}
+
+gardens: []
+
+# Walls drawn as lines. `data` takes the line from the city's archaeologists. The bastions and the Linienwall are
+# landmarks, as their outlines are known.
+walls:
+  - {name: Wall of the legionary camp, data: Legionslagermauer, from: 100, to: 430, width: 2.6, height: 8, surface: travertine, towers: 36, tower: [6, 7, 4]}
+  - {name: Old wall of the camp, data: Legionslagermauer, from: 430, to: 1200, width: 2.6, height: 6, surface: travertine, towers: 20, tower: [6, 7, 2]}
+  - {name: Babenberg wall, data: Babenberger Mauer, from: 1200, to: 1560, width: 3, height: 10, surface: travertine, towers: 19, tower: [7, 9, 6]}
+
+# Bridges by their middle, compass direction and length. `like` takes the line of today's bridge of that name.
+bridges:
+  - {name: Schlagbrücke, from: 1300, to: 1819, like: Schwedenbrücke, width: 8, surface: wood}
+  - {name: Ferdinandsbrücke, from: 1819, to: 1945, like: Schwedenbrücke, width: 12, surface: travertine}
+  - {name: Kronprinz-Rudolf-Brücke, from: 1876, to: 1937, like: Reichsbrücke, width: 11, surface: travertine}
+  - {name: Reichsbrücke, from: 1937, to: 1976, like: Reichsbrücke, width: 26, surface: travertine}
+  - {name: Floridsdorfer Brücke, from: 1874, to: 1978, like: Floridsdorfer Brücke, width: 12, surface: travertine}
+  - {name: Franzensbrücke, from: 1803, to: 1945, like: Franzensbrücke, width: 12, surface: travertine}
+  - {name: Aspernbrücke, from: 1864, to: 1945, like: Aspernbrücke, width: 12, surface: travertine}
+
+# Today's bridges over the Danube and its canal, with the year of the bridge that stands.
+bridge_years:
+  Reichsbrücke: 1980
+  Floridsdorfer Brücke: 1978
+  Nordbrücke: 1964
+  Praterbrücke: 1970
+  Brigittenauer Brücke: 1982
+  Schwedenbrücke: 1955
+  Salztorbrücke: 1961
+  Marienbrücke: 1953
+  Augartenbrücke: 1931
+  Friedensbrücke: 1926
+  Aspernbrücke: 1951
+  Franzensbrücke: 1949
+  Rossauer Brücke: 1983
+  Rotundenbrücke: 1955
+  Stadionbrücke: 1961
+
+aqueducts: []
+
+# Old roads, before today's roads take over in the 19th century. The Roman ones come from the city's archaeologists, and
+# the streets inside the medieval wall are today's.
+streets:
+  - {name: Road to the west, from: 1150, to: 1880, width: 9, surface: earth, names: [Mariahilfer Straße, Linzer Straße, Hütteldorfer Straße]}
+  - {name: Road to the south, from: 1150, to: 1880, width: 9, surface: earth, names: [Wiedner Hauptstraße, Triester Straße, Favoritenstraße]}
+  - {name: Road to Hungary, from: 1150, to: 1880, width: 9, surface: earth, names: [Landstraßer Hauptstraße, Rennweg, Simmeringer Hauptstraße]}
+  - {name: Road to the north-west, from: 1150, to: 1880, width: 8, surface: earth, names: [Währinger Straße, Gersthofer Straße, Alser Straße, Hernalser Hauptstraße, Josefstädter Straße, Lerchenfelder Straße, Heiligenstädter Straße, Döblinger Hauptstraße, Grinzinger Straße, Sieveringer Straße]}
+  - {name: Road over the Danube, from: 1440, to: 1880, width: 8, surface: earth, names: [Taborstraße, Praterstraße, Brünner Straße, Prager Straße]}
+  - {name: Roads to the villages, from: 1250, to: 1880, width: 7, surface: earth, names: [Hietzinger Hauptstraße, Ottakringer Straße, Meidlinger Hauptstraße, Laxenburger Straße, Gumpendorfer Straße, Margaretenstraße, Schönbrunner Straße, Neustiftgasse, Burggasse, Thaliastraße, Kaiserstraße]}
+  - {name: Hauptallee, from: 1538, to: now, width: 12, surface: earth, trees: true, names: [Hauptallee]}
+
+# The lesser names on the map close up.
+quarters:
+  - {name: Danube, at: [48.2280, 16.4180], kind: water, from: 1000 BCE, to: now}
+  - {name: Danube Canal, at: [48.2160, 16.3800], kind: water, from: 1600, to: now}
+  - {name: Old Danube, at: [48.2400, 16.4300], kind: water, from: 1875, to: now}
+  - {name: New Danube, at: [48.2380, 16.4050], kind: water, from: 1985, to: now}
+  - {name: Danube Island, at: [48.2320, 16.4080], kind: quarter, from: 1985, to: now}
+  - {name: Wien river, at: [48.1960, 16.3420], kind: water, from: 1000 BCE, to: now}
+  - {name: Kahlenberg, at: [48.2747, 16.3329], kind: hill, from: 1000 BCE, to: now}
+  - {name: Leopoldsberg, at: [48.2785, 16.3480], kind: hill, from: 1000 BCE, to: now}
+  - {name: Hermannskogel, at: [48.2700, 16.2950], kind: hill, from: 1000 BCE, to: now}
+  - {name: Wienerberg, at: [48.1640, 16.3480], kind: hill, from: 1000 BCE, to: now}
+  - {name: Laaer Berg, at: [48.1630, 16.3970], kind: hill, from: 1000 BCE, to: now}
+  - {name: Prater, at: [48.2060, 16.4200], kind: quarter, from: 1560, to: now}
+  - {name: Lobau, at: [48.1900, 16.4900], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Leopoldstadt, at: [48.2170, 16.3870], kind: quarter, from: 1670, to: now}
+  - {name: Unterer Werd, at: [48.2170, 16.3870], kind: quarter, from: 1300, to: 1670}
+  - {name: Landstraße, at: [48.2010, 16.3870], kind: quarter, from: 1300, to: now}
+  - {name: Wieden, at: [48.1940, 16.3680], kind: quarter, from: 1300, to: now}
+  - {name: Mariahilf, at: [48.1960, 16.3500], kind: quarter, from: 1700, to: now}
+  - {name: Josefstadt, at: [48.2100, 16.3480], kind: quarter, from: 1700, to: now}
+  - {name: Alsergrund, at: [48.2230, 16.3570], kind: quarter, from: 1700, to: now}
+  - {name: Favoriten, at: [48.1750, 16.3800], kind: quarter, from: 1874, to: now}
+  - {name: Simmering, at: [48.1700, 16.4200], kind: quarter, from: 1100, to: now}
+  - {name: Ottakring, at: [48.2130, 16.3100], kind: quarter, from: 1100, to: now}
+  - {name: Hietzing, at: [48.1860, 16.3000], kind: quarter, from: 1150, to: now}
+  - {name: Döbling, at: [48.2450, 16.3500], kind: quarter, from: 1150, to: now}
+  - {name: Grinzing, at: [48.2560, 16.3480], kind: quarter, from: 1150, to: now}
+  - {name: Floridsdorf, at: [48.2580, 16.4000], kind: quarter, from: 1786, to: now}
+  - {name: Brigittenau, at: [48.2390, 16.3730], kind: quarter, from: 1900, to: now}
+  - {name: Kagran, at: [48.2450, 16.4430], kind: quarter, from: 1150, to: now}
+  - {name: Aspern, at: [48.2200, 16.4800], kind: quarter, from: 1250, to: now}
+  - {name: Seestadt, at: [48.2250, 16.5060], kind: quarter, from: 2014, to: now}
+  - {name: Liesing, at: [48.1360, 16.2850], kind: quarter, from: 1150, to: now}

@@ -1,0 +1,47 @@
+id: wien-ogd-2026
+name: Open data of the City of Vienna, buildings and history
+version: The layers of the city's map service (data.wien.gv.at) as served in December 2026
+reviewed_on: 2026-12-17
+url: https://www.data.gv.at/katalog/organization/stadt-wien
+doi:
+  unknown: The city gives none.
+citation: >-
+  Stadt Wien (2026). Bauperioden und Bautypologien Wien; Gebäudeinformation Standorte Wien; Baukörpermodell (LOD0.4) aus
+  der Flächen-Mehrzweckkarte; Franziszeischer Kataster (Wien Kulturgut); historische Gewässerverläufe Wienerwald (1780)
+  und Donau (1829); Stadtbefestigung 16.-19. Jahrhundert; Mittelalterliche Stadtbefestigung; Mittelalterliche
+  Siedlungsbereiche; Mittelalterliche Mauerverläufe; Fortifikation; Antike Siedlungsbereiche; Archäologische Straßenzüge;
+  Historische Siedlungsräume; Historische Gärten. Datenquelle: Stadt Wien – data.wien.gv.at.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+# The city's terms (https://data.wien.gv.at/nutzungsbedingungen) put its open data under CC BY 4.0 with the credit
+# "Datenquelle: Stadt Wien – data.wien.gv.at". Some datasets are CC BY-NC 4.0, and none of those is used: the catalogue
+# entry of each layer here says CC BY 4.0.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The area of the City of Vienna. Places of Lower Austria around it are not covered.
+temporal_coverage: >-
+  Buildings as they stand, mapped from about 2000 on and kept up since; the cadastre of 1817 to 1829; the Danube as
+  that cadastre drew it; the Roman camp of the 1st to 5th centuries; the walls of the 13th to 19th centuries; villages
+  and suburbs drawn on a map of 1704 and for the late Middle Ages; historic gardens as they are.
+time_slices: >-
+  One per layer. Each building has one of ten periods of construction (before 1683, 1683 to 1740, 1741 to 1780, 1781 to
+  1848, 1849 to 1859, 1860 to 1883, 1884 to 1918, 1919 to 1945, 1946 to 1976, after 1976). About 58,000 addresses have a
+  year of their own.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines, lines and points.
+cell_registration: not_gridded
+horizontal_crs: EPSG:4326, as the map service is asked for it. The city keeps the data in EPSG:31256 (MGI / Austria GK East).
+vertical_reference: >-
+  The building model gives the top and the ground of each building in metres above Vienna's zero (Wiener Null), which
+  lies 156.68 metres above the Adriatic. Only the difference, the height of a building, is used.
+method: >-
+  Buildings, their heights and periods were surveyed by the city's office for surveying (MA 41) and its office for
+  planning (MA 19). The cadastre of 1829 and the Danube of 1829 were traced from the sheets of the Franciscan cadastre
+  in the city's archive. The walls, the Roman camp and the dated settlements were drawn by the city's archaeologists
+  (Stadtarchäologie Wien) from digs and old plans, some as reconstructions, which the layers mark.
+uncertainty: >-
+  Qualitative. A building's period is that of most of its fabric, judged from the outside. The traced historic layers
+  follow their old sheets, which can be off by some metres. Reconstructions of the Roman camp and of lost walls are
+  marked as such and can be wrong by tens of metres.
