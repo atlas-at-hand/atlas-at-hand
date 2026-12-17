@@ -385,6 +385,16 @@ One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages
 - **Speed** on a Linux machine with a desktop graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 3.1 to 3.4 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 22 MB on disk for all dates. Deriving takes about 4 minutes.
 
+## The city of Xi'an (2026-12-17)
+
+One of the great capitals, from the village of Banpo in 4800 BCE to today in 32 stages, through the Epang Palace of the Qin, Han Chang'an, the Sui and Tang city of Daxing and Chang'an, the small town of 904, the Ming walls of 1370, the Manchu city and the city of today.
+
+- **What is known:** 55 landmarks are placed and sized by published figures, 19 of them on their outlines in OpenStreetMap, among them the two pagodas, the Bell and Drum Towers and the gates of the Ming walls. The Ming walls follow OpenStreetMap's outline of them. The plan of the Sui and Tang city is laid out from its published sizes between the lines that can still be found: Zhuque Street, the south wall of the Imperial City under the Ming wall, the parks on the Tang walls and the walls of the Daming Palace. Today's house outlines are those of Overture Maps, most of them drawn from satellite pictures by Shi and others, and the streets and water are OpenStreetMap's.
+- **What is estimated:** the Tang wards and streets are spaced evenly between those lines, so a ward can be off by a hundred metres or more. The walls of Han Chang'an, its palaces, markets and pools, and the Wei's course in the Han are drawn by hand after published plans and can be off by a few hundred metres. Every house from before our time is made up, as many in each quarter and century as it is thought to have had. In a ward that was not full they stand along its lanes first, and the precincts of the temples around the two pagodas are rectangles of a guessed size. Villages stand where today's place names keep old village names, and their number, size and shape are guesses. Few of today's houses have a known height or year, so most take them from satellites and from hand-drawn outlines of the growing city. The ground is today's, a few metres above the ground of the Tang city.
+- **Known flaws:** the court before the Hanyuan Hall is a large bare square, as it was, but it reads as empty ground. From 10 km up the old ward walls and streets make a sharp grid, as the plan did, while the wards' houses are a guess.
+- **Speed** on a Linux desktop with a graphics card while the map turns: 60 frames a second, 1.9 ms a frame at a phone's size with 3.4 million triangles, and 2.1 to 2.3 ms on a large sharp screen with 3.7 to 4.1 million. It has not been measured on an M1 or a real phone.
+- **Size:** 19 MB on disk for all dates. Deriving takes about 3.5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
