@@ -201,6 +201,7 @@ const en = {
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',
   'cityEnterText.cusco': 'See the Inca capital rise in its valley and become a Spanish and Peruvian city, up close.',
   'cityEnterText.seoul': 'See Baekje\'s walls by the Han and Hanyang between its mountains become Seoul, up close.',
+  'cityEnterText.lisbon': 'See Lisbon on its hills over the Tagus, from Olisipo to the city rebuilt after the earthquake, up close.',
   'cityEnterText.berlin': 'See Berlin grow from two towns on the Spree to a divided and rejoined capital, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

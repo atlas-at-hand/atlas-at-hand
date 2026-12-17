@@ -165,6 +165,8 @@ uniform float dry;
 uniform float slopes;
 // How much sand lies at the banks of the water.
 uniform float banks;
+// How far from the middle quays take the sand from the banks.
+uniform float quaysWithin;
 // 1 where narrow water is as dark as deep water and mirrors less.
 uniform float canals;
 // What roofs look like from far away, in old times and today.
@@ -275,7 +277,7 @@ void main() {
   // Seen from far away the banks are thinner than a pixel and narrow water takes the colour of deep water, so a canal
   // stays water and does not become a pale line.
   float far = smoothstep(4.0, 12.0, pixel);
-  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far) * banks;
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), quaysWithin)) * (1.0 - far) * banks;
   result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
