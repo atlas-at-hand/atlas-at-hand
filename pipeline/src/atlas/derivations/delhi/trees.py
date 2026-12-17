@@ -25,9 +25,28 @@ def plant(green: list, avenues: list, geography: dict, ridge: BaseGeometry, wate
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
             kind = rng.choice(list(GARDEN), p=list(GARDEN.values()))
             trees.add(x, y, rng.uniform(6, 10) if kind == "cypress" else rng.uniform(7, 14), kind, first + int(rng.integers(0, 30)), min(last + int(rng.integers(0, 40)), place.NOW))
+    roadside(trees, geography)
     scrub(trees, ridge, waters)
     country(trees, ridge, waters)
     return trees.all()
+
+
+def roadside(trees: Planting, geography: dict) -> None:
+    """Shade trees along the old high roads, as the sultans and the Mughals had them planted, with gaps where they died."""
+    rng = trees.rng
+    for street in geography["streets"]:
+        if not street.get("trees"):
+            continue
+        line, first, last = place.line(street["points"]), place.year(street["from"]), place.year(street["to"])
+        at = float(rng.uniform(0, 20))
+        while at < line.length:
+            p, q = line.interpolate(at), line.interpolate(min(at + 1, line.length))
+            dx, dy = q.x - p.x, q.y - p.y
+            for side in (-1, 1):
+                if rng.random() < 0.75:
+                    off = street["width"] / 2 + rng.uniform(3, 6)
+                    trees.add(p.x - dy * off * side, p.y + dx * off * side, rng.uniform(8, 14), "round", first + int(rng.integers(5, 40)), last)
+            at += float(rng.uniform(16, 30))
 
 
 def scrub(trees: Planting, ridge: BaseGeometry, waters, count: int = 2400) -> None:

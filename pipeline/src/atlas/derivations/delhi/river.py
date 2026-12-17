@@ -17,7 +17,7 @@ from atlas.derivations.city.shores import Waters
 from atlas.importers.osm import Feature
 
 # How far the beds of the old tanks are smoothed, in metres.
-BED = 60
+BED = 150
 # Smaller water of today is ponds and pools, which the map would draw as specks.
 SMALLEST = 6000
 # Points in the Yamuna. OpenStreetMap calls drains and canals rivers too, and only what touches these is the Yamuna.

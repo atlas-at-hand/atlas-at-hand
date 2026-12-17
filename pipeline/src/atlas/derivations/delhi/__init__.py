@@ -49,9 +49,10 @@ UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are estimates. "
     "No open map of Delhi's old cities was found, so the walls that are lost, the outlines of the towns and how full they were are drawn by hand "
     "and can be wrong by hundreds of metres. That the Yamuna flowed along the walls of Firozabad, Purana Qila and the Red Fort is known, "
-    "but its courses and widths are guesses. The tanks' sizes and the years they dried up are estimates. "
+    "and a map of 1911 still shows its bed below the Red Fort. Its courses before then, and their widths, are guesses. The tanks' sizes and the years they dried up are estimates. "
     "The ground is today's, estimated from a model of roofs, and can be wrong by several metres. "
-    "Lesser mosques have their true place and size but an estimated year and look."
+    "Lesser mosques have their true place and size but an estimated year and look. The villages stand where urban villages of the same "
+    "name are today, but which there were in each century, when each began and how large it was are guesses, and there were more."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); buildings Overture Maps Foundation (ODbL), with data from OpenStreetMap, Microsoft and Google; heights produced using "
