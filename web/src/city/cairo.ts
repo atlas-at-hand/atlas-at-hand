@@ -140,7 +140,11 @@ const CARVED: Surface = { material: MATERIAL.carved, colour: [214, 194, 156], a:
 /** A dome of stone on a drum with windows, higher than it is wide, as the masons of Cairo liked them. */
 export function tomb(out: Solids, x: number, y: number, low: number, { diameter, top, style = 'plain' }: Omit<NonNullable<Of<'cairene'>['domes']>[number], 'at'>): void {
   const r = diameter / 2;
-  const surface = { plain: DUSTY, carved: CARVED, ribbed: { ...CARVED, material: MATERIAL.colonnade, a: 1.2, b: 60 } as Surface, green: tinted(DUSTY, [104, 138, 108]), lead: S.lead }[style];
+  const surface = {
+    plain: DUSTY, carved: CARVED, ribbed: { ...CARVED, material: MATERIAL.colonnade, a: 1.2, b: 60 } as Surface, green: tinted(DUSTY, [104, 138, 108]), lead: S.lead,
+    // Glazed tiles in Iraq, and a gilded dome over a shrine.
+    tiled: { ...CARVED, colour: [74, 156, 166], a: 1.4, b: 1.6 } as Surface, gold: tinted(S.gold, [214, 172, 72]),
+  }[style];
   const rise = Math.min(diameter * 0.72, (top - low) * 0.75);
   const springs = top - rise;
   const drum = Math.max(low, springs - diameter * 0.32);
@@ -160,6 +164,7 @@ export function tomb(out: Solids, x: number, y: number, low: number, { diameter,
 /** A minaret in the manner of its age. */
 export function minaretOf(out: Solids, { at: [x, y], height, style = 'mamluk', low = 0 }: Spire, stone: Surface = STONE): void {
   if (style === 'ottoman') return slim(out, x, y, height, height > 45 ? 2 : 1, tinted(S.plaster, [214, 196, 158]));
+  if (style === 'iraqi' || style === 'golden') return iraqi(out, x, y, height, low, style === 'golden');
   const r = Math.min(3.4, Math.max(1.3, height / 17));
   const gallery = (z: number, inner: number, sides = 12) => {
     out.round(x, y, z - r * 0.9, z, inner, inner * 1.65, stone, sides).disc(x, y, z, inner * 1.65, stone, sides);
@@ -209,6 +214,26 @@ export function minaretOf(out: Solids, { at: [x, y], height, style = 'mamluk', l
     out.round(x + Math.cos(turn) * r * 0.5, y + Math.sin(turn) * r * 0.5, upper, height * 0.91, 0.17, 0.17, S.marble, 4);
   }
   bulb(height * 0.91, height, r * 0.62);
+}
+
+/** A minaret of Iraq: a round shaft of yellow brick with bands of tiles, a balcony on niches, and a small dome on a thinner top. */
+function iraqi(out: Solids, x: number, y: number, height: number, low: number, golden: boolean): void {
+  const r = Math.min(2.8, Math.max(1.2, height / 16));
+  const brick: Surface = { material: MATERIAL.plain, colour: [206, 176, 126] };
+  const tiles: Surface = golden ? tinted(S.gold, [214, 172, 72]) : { ...CARVED, colour: [80, 150, 160], a: 1.2, b: 1.4 };
+  const balcony = height * 0.74;
+  out.round(x, y, low - 3, low + height * 0.12, r * 1.35, r * 1.25, brick, 8);
+  out.round(x, y, low + height * 0.12, balcony - r * 1.1, r * 1.12, r * 0.98, golden ? tiles : brick, 16);
+  out.round(x, y, balcony - r * 1.1, balcony, r * 0.98, r * 1.6, tiles, 16).disc(x, y, balcony, r * 1.6, brick, 16);
+  out.round(x, y, balcony, balcony + 1.1, r * 1.6, r * 1.6, patterned(brick, MATERIAL.arcade, 0.8, 1.1), 16);
+  const neck = height * 0.88;
+  out.round(x, y, balcony, neck, r * 0.8, r * 0.76, tiles, 16);
+  // A small onion over the top, and a finial of bronze.
+  const onion = height * 0.965;
+  for (const [z0, r0, z1, r1] of [[0, 0.8, 0.3, 0.95], [0.3, 0.95, 0.6, 0.7], [0.6, 0.7, 0.9, 0.2], [0.9, 0.2, 1, 0.05]] as const) {
+    out.round(x, y, neck + (onion - neck) * z0, neck + (onion - neck) * z1, r * r0, r * r1, tiles, 12);
+  }
+  out.round(x, y, onion - 0.2, height, 0.12, 0.05, S.bronze, 5);
 }
 
 /** Small steps and gaps along the top of a wall. */
@@ -293,7 +318,7 @@ export function cairene(out: Solids, shape: Of<'cairene'>, look: Look): void {
 }
 
 /** A gate of the Fatimid walls: an arch between two towers, round or square. */
-export function bab(out: Solids, { width, height, round, minarets = [] }: Of<'bab'>): void {
+export function bab(out: Solids, { width, height, round, minarets = [], dome }: Of<'bab'>): void {
   const tower = width * 0.36;
   const stone = tinted(STONE, [206, 184, 146]);
   const deep = tower * 1.5;
@@ -311,6 +336,11 @@ export function bab(out: Solids, { width, height, round, minarets = [] }: Of<'ba
   out.lid([[-gate / 2, -back], [gate / 2, -back], [gate / 2, back * 0.6], [-gate / 2, back * 0.6]], height, ROOF);
   crest(out, rectangle(0, -tower * 0.1, width, deep * 0.9), height, stone, 1.8);
   for (const one of minarets) minaretOf(out, { ...one, low: height }, stone);
+  // A hall for audiences over the gate, under a dome.
+  if (dome) {
+    out.box(0, -tower * 0.1, dome.diameter * 1.1, dome.diameter * 1.1, height, height + dome.diameter * 0.35, stone, ROOF);
+    tomb(out, 0, -tower * 0.1, height + dome.diameter * 0.35, dome);
+  }
 }
 
 /** A tower behind a net of concrete that opens at the top like a lotus flower. */
