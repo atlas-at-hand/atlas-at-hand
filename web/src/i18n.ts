@@ -188,6 +188,7 @@ const en = {
   'cityEnterText.london': 'See Londinium become London, up close.',
   'cityEnterText.cairo': 'See the pyramids being built and Cairo growing beside the Nile, up close.',
   'cityEnterText.baghdad': 'See Baghdad on the Tigris up close, from the round city of the caliphs to today.',
+  'cityEnterText.beijing': 'See Ji become Khanbaliq and Beijing, with its walls and the Forbidden City, up close.',
   'cityEnterText.moscow': 'See Moscow grow from a wooden fort to a city of millions, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

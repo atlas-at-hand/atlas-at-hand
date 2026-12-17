@@ -357,6 +357,15 @@ One of the same ten, on both banks of the Tigris. It runs from 750 to today in 3
 - **Speed** on this Linux computer's graphics card while the map turns over today's city: 60 frames a second at a phone's size and on a large sharp screen, with 2.3 milliseconds of drawing a frame and 3 to 4 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 26 MB on disk for all dates.
 
+## The city of Beijing (2026-12-17)
+
+One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages, through Youzhou, the Liao's Yanjing, the Jin's Zhongdu, Kublai Khan's Dadu, and the Beijing of the Ming and the Qing.
+
+- **What is known:** 108 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap. The walls of the Ming follow today's moats and second ring road, and the moats that are covered today follow their culverts. Today's house outlines are those of Overture Maps, most of them drawn from satellite pictures by Shi and others, and the streets and lakes are OpenStreetMap's.
+- **What is estimated:** every house from before our time is made up, as many in each quarter and century as it is thought to have had, as courtyard houses between today's named lanes. Villages lie where today's place names keep old village names, strung along the nearest road or stream; their number, size and shape are guesses. Far from the middle, small outlines of today are left out to keep the files small. The walls of Ji, Youzhou and Zhongdu are drawn by hand; where Ji lay is debated. Few of today's houses have a known height or year: the halls of the palace and the great temples take the year of their precinct, three in ten low houses of the lanes stand since before 1949, and elsewhere the years come from outlines drawn by hand for 4 dates and from satellites. The ground is today's, so Jingshan and the island of Beihai stand before they were piled up.
+- **Speed** on a Linux machine with a desktop graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 3.1 to 3.4 million triangles. It has not been measured on an M1 or a real phone.
+- **Size:** 22 MB on disk for all dates. Deriving takes about 4 minutes.
+
 ## The city of Moscow (2026-12-17)
 
 One of the same ten, from 1000 BCE to today in 30 stages: the hillfort, the wooden, white and red Kremlins, Kitai-gorod, the White City and the Earth City, the fires of 1571 and 1812, the plan of 1935 and the towers of the 1950s.

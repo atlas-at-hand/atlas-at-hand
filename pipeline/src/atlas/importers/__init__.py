@@ -28,6 +28,7 @@ from atlas.importers import (
     legacy_vegetation,
     osm_greece,
     os_terrain50,
+    osm_beijing,
     osm_egypt,
     osm_idf,
     osm_iraq,
@@ -70,6 +71,7 @@ DOWNLOADS = {
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
+    osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_iraq.SOURCE_ID: osm_iraq.DOWNLOADS,
@@ -95,6 +97,7 @@ IN_REPOSITORY = {
     "london": lambda: REPO / "content" / "london",
     "cairo": lambda: REPO / "content" / "cairo",
     "baghdad": lambda: REPO / "content" / "baghdad",
+    "beijing": lambda: REPO / "content" / "beijing",
     "moscow": lambda: REPO / "content" / "moscow",
 }
 

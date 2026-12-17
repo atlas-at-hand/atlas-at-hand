@@ -43,6 +43,9 @@ LONDON = City("london", 51.5085, -0.1050)
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
 # On the east bank by the Mustansiriya, so that the round city, al-Kadhimiya and today's suburbs lie on its ground.
 BAGHDAD = City("baghdad", 33.3400, 44.3900, first=750)
+# South-west of the Forbidden City, so that the Jin capital Zhongdu, the walls of the Yuan to the north and the Ming outer
+# city all lie on its ground.
+BEIJING = City("beijing", 39.9120, 116.3800, first=-1044)
 # Cathedral Square in the Kremlin.
 MOSCOW = City("moscow", 55.7505, 37.6175)
 

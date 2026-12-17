@@ -20,17 +20,19 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "steeple", "stpauls", "keep", "longhall", "clock", "pinnacled", "playhouse", "crystal", "shed", "power", "tent",
          "skylon", "mast", "ship", "barrier", "mandir", "wheel", "bascule", "skyscraper",
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
+         "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
          "muqarnas", "shaheed", "swords", "shield", "pod",
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
 AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
-          "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6}
+          "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
+          "dian": 4, "roundhall": 6, "gatehouse": 4}
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
@@ -61,7 +63,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "pantheon":
         a = np.radians(turn)
         return shapely.union_all([shapely.Point(x, y).buffer(28), place.rectangle(x + np.sin(a) * 36, y + np.cos(a) * 36, 34, 24, turn)])
-    if kind in ("amphitheatre", "stadium"):
+    if kind in ("amphitheatre", "stadium", "nest"):
         oval = shapely.affinity.scale(shapely.Point(0, 0).buffer(1, 16), shape["width"] / 2, shape["length"] / 2)
         return shapely.affinity.translate(shapely.affinity.rotate(oval, -turn, origin=(0, 0)), x, y)
     if kind in ("circus", "colonnade"):
@@ -71,8 +73,30 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "sphinx":
         return place.rectangle(x, y, shape["length"] * 0.3, shape["length"], turn)
-    if kind in ("spire", "forum", "lotus", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
+    if kind in ("spire", "forum", "lotus", "pagoda", "tvtower", "muqarnas", "shaheed", "pod", "hyperboloid", "telecom"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "roundhall":
+        return shapely.Point(x, y).buffer(max(shape["diameter"], (shape.get("terrace") or [0])[0], (shape.get("ring") or [0])[0]) / 2)
+    if kind == "dagoba":
+        return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "dian" and shape.get("terrace"):
+        # The terraces stand out around the hall.
+        _, tiers, *margin = shape["terrace"]
+        out_ = 2 * tiers * (margin[0] if margin else 5)
+        return place.rectangle(x, y, shape["width"] + out_, shape["depth"] + out_, turn)
+    if kind == "gatehouse" and (shape.get("arrows") or shape.get("wings")):
+        # The gate, the archers' tower before it with the yard between, and the wings of a gate shaped like a U.
+        a, parts = np.radians(turn), [place.rectangle(x, y, shape["width"], shape["depth"], turn)]
+        if shape.get("arrows"):
+            ahead, wide, deep, _ = shape["arrows"]
+            span = shape.get("barbican") or wide
+            parts.append(place.rectangle(x + np.sin(a) * ahead / 2, y + np.cos(a) * ahead / 2, span + 10, ahead + deep / 2, turn))
+        if shape.get("wings"):
+            ahead, _ = shape["wings"]
+            parts.append(place.rectangle(x + np.sin(a) * (shape["depth"] + ahead) / 2, y + np.cos(a) * (shape["depth"] + ahead) / 2, shape["width"], ahead, turn))
+        return shapely.union_all(parts)
+    if kind == "stele" and shape.get("terrace"):
+        return place.rectangle(x, y, shape["terrace"][0], shape["terrace"][0], turn)
     if kind == "fort":
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
