@@ -333,6 +333,25 @@ describe('shapes', () => {
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
   });
 
+  it('builds the Umayyad Mosque, the minarets of Damascus and a fort of square towers as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 690], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 690;
+    };
+    const mosque: Shape = { kind: 'umayyad', width: 157, depth: 100, height: 15, court: [122, 50], hall: 37, dome: { diameter: 16, top: 36 } };
+    expect(top(mosque)).toBeCloseTo(36, 0);
+    // Only the Roman walls and their corner towers stand in a ruin.
+    expect(top(mosque, 'ruin')).toBeCloseTo(18, 0);
+    for (const style of ['syrian', 'needle'] as const) {
+      const spire = { ...mosque, minarets: [{ at: [60, -45] as [number, number], height: 77, style }] };
+      expect(top(spire)).toBeGreaterThan(77);
+      expect(top(spire)).toBeLessThan(79.5);
+    }
+    expect(top({ kind: 'fort', wall: 9, square: true, towers: [[0, 0, 12, 15], [80, 0, 12, 16], [80, 60, 12, 15]] })).toBeCloseTo(16, 0);
+  });
+
   it('builds the platforms and pagodas of Xi\'an as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
