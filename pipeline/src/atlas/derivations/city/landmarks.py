@@ -22,7 +22,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
          "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
          "muqarnas", "shaheed", "swords", "shield", "pod",
-         "teocalli", "ballcourt", "baroque"}
+         "teocalli", "ballcourt", "baroque",
+         "tai", "ta"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -33,7 +34,8 @@ OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5, "arch": 8, "mosque": 12, "sophia": 14, "crossed": 4, "gate": 6,
           "greek": 6, "stoa": 5, "portico": 8, "octagon": 5, "cairene": 3, "bab": 5, "cased": 12, "pylon": 6,
           "dian": 4, "roundhall": 6, "gatehouse": 4,
-          "teocalli": 6, "ballcourt": 4, "baroque": 3}
+          "teocalli": 6, "ballcourt": 4, "baroque": 3,
+          "tai": 4, "ta": 4}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.

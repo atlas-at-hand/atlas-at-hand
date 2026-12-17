@@ -12,6 +12,7 @@ import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
+import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -135,6 +136,8 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'teocalli': return teocalli(out, shape, look);
     case 'ballcourt': return ballcourt(out, shape, look);
     case 'baroque': return baroque(out, shape, look);
+    case 'tai': return tai(out, shape, look);
+    case 'ta': return ta(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

@@ -1,0 +1,370 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# Everything is drawn by hand from general knowledge of published plans and from today's streets, parks and moats, and is
+# approximate. The Ming walls stand. The plan of the Tang city is known from the survey of 1957 to 1962 and from digs,
+# but few of its walls can be seen, so it is laid out from its published sizes (`tang`). The walls of Han Chang'an are
+# known from their remains and are drawn roughly. Houses inside the outlines are estimates: the pipeline lays out lots
+# and gives each house its years (pipeline/src/atlas/derivations/xian/).
+
+# The plan of Sui Daxing and Tang Chang'an (derivations/xian/grid.py) is placed by the line of Zhuque Street (`axis`),
+# the south wall of the Imperial City under the Ming wall (`edge`), the west wall and the wall at Mingde Gate kept as
+# parks, and the south wall of the Daming Palace, which was the city's north wall. `levels` give the share of a ward's
+# lots that were built on in each year, by where the ward lies: beside the palaces, in the middle rows, or in the far
+# south, where the wards held fields and gardens.
+tang:
+  axis: 108.9352
+  edge: 34.2525
+  west: 108.8841
+  east: 108.9880
+  south: 34.2063
+  north: 34.2826
+  levels:
+    north: [[582, 0], [584, 0.2], [590, 0.35], [618, 0.5], [650, 0.7], [700, 0.8], [755, 0.85], [757, 0.7], [790, 0.75], [880, 0.65], [884, 0.4], [900, 0.35], [904, 0]]
+    middle: [[582, 0], [585, 0.12], [590, 0.25], [618, 0.4], [650, 0.6], [700, 0.72], [755, 0.78], [757, 0.6], [790, 0.65], [880, 0.55], [884, 0.3], [900, 0.25], [904, 0]]
+    south: [[582, 0], [590, 0.06], [600, 0.1], [650, 0.25], [700, 0.35], [755, 0.4], [757, 0.3], [790, 0.3], [880, 0.25], [884, 0.12], [904, 0]]
+    far: [[582, 0], [610, 0.04], [700, 0.12], [755, 0.15], [790, 0.12], [880, 0.1], [884, 0.04], [904, 0]]
+    market: [[582, 0], [600, 0.4], [650, 0.8], [755, 0.9], [757, 0.75], [843, 0.6], [880, 0.7], [884, 0.4], [904, 0]]
+
+# Water of today that came or went, and water that is gone. OpenStreetMap's water is named by its ids, and water that
+# is gone is drawn as an `area`. `reach` widens water by so many metres. Water of today that is not named here shows
+# from `others` on, as most of it is the lakes and ponds of parks and housing made since 1950.
+waters:
+  others: 1950
+  entries:
+    - {name: Chan River, osm: [r6791152], from: 4800 BCE}
+    - {name: Ba River, osm: [r7087838, r10608749], from: 4800 BCE}
+    # The Wei is drawn in its course of today from the end of the Tang, and in a course about 3 km farther south
+    # before, which ran close to the north wall of Han Chang'an. When and how fast it moved is not known well.
+    - {name: Wei River, osm: [r3421790], from: 905}
+    - {name: Wei River of the Han, from: 4800 BCE, to: 905, area: [[34.3410, 108.7880], [34.3500, 108.8150], [34.3530, 108.8400], [34.3560, 108.8650], [34.3600, 108.8850], [34.3640, 108.9050], [34.3700, 108.9300], [34.3760, 108.9600], [34.3830, 108.9900], [34.3900, 109.0200], [34.3960, 109.0400], [34.4020, 109.0700], [34.4090, 109.0700], [34.4030, 109.0400], [34.3970, 109.0200], [34.3900, 108.9900], [34.3830, 108.9600], [34.3770, 108.9300], [34.3710, 108.9050], [34.3670, 108.8850], [34.3630, 108.8650], [34.3600, 108.8400], [34.3570, 108.8150], [34.3480, 108.7880]]}
+    - {name: Ba River reservoir, osm: [r7087839], from: 2011}
+    # The Taiye Pool of the Jianzhang Palace, west of the Han city. Its size is that of today's park on its site.
+    - {name: Taiye Pool of the Han, from: 104 BCE, to: 600, area: [[34.3150, 108.8225], [34.3162, 108.8262], [34.3158, 108.8300], [34.3146, 108.8325], [34.3122, 108.8333], [34.3098, 108.8322], [34.3082, 108.8298], [34.3078, 108.8262], [34.3086, 108.8232], [34.3105, 108.8215], [34.3130, 108.8212]]}
+    # The Cang Pool in the Weiyang Palace.
+    - {name: Cang Pool, from: 190 BCE, to: 600, area: [[34.2992, 108.8488], [34.2988, 108.8515], [34.2994, 108.8545], [34.3008, 108.8556], [34.3024, 108.8548], [34.3031, 108.8524], [34.3027, 108.8497], [34.3012, 108.8480]]}
+    - {name: Taiye Pool, osm: [r7155284], reach: 30, from: 662, to: 905}
+    - {name: Taiye Pool, osm: [r7155284], from: 2008}
+    - {name: Dragon Pond of the Xingqing Palace, osm: [r7099838], from: 714, to: 905}
+    - {name: Xingqing Lake, osm: [r7099838], from: 1958}
+    # The Qujiang Pool was larger in the Tang than the lake made again in 2008 on part of its bed.
+    - {name: Qujiang Pool, osm: [r3366810], reach: 110, from: 589, to: 905}
+    - {name: Qujiang Pool, osm: [r3366810], from: 2008}
+    - {name: Lake of the Lotus Garden, osm: [r18399436], from: 2005}
+    - {name: Moat of the Ming walls, osm: [w369790051, w369790052, w369790053, w369790054, w369790055, w369790058, w369790059, w369790060, w369790061, w369790066, w369790067], from: 1370}
+    - {name: Lotus Lake, osm: [w142324651], from: 1370}
+    - {name: Hancheng Lake, osm: [w250710832], from: 1958}
+
+# The towns before the Ming, with the share of their lots that were built on in each year. Between two years the
+# share runs straight, and a place belongs to the first town that holds it. `style` is how their houses looked
+# (fabric.py). The palaces and quarters of Han Chang'an are drawn roughly, after published plans.
+ancient:
+  - name: Banpo
+    style: banpo
+    lot: 260
+    levels: [[4800 BCE, 0.35], [4500 BCE, 0.5], [4300 BCE, 0.45], [4100 BCE, 0.2], [4000 BCE, 0]]
+    area: [[34.27330, 109.04700], [34.27300, 109.04820], [34.27350, 109.04930], [34.27450, 109.04960], [34.27540, 109.04900], [34.27560, 109.04770], [34.27490, 109.04680], [34.27400, 109.04660]]
+  - name: Weiyang Palace
+    style: palace
+    lot: 2600
+    levels: [[200 BCE, 0], [198 BCE, 0.45], [150 BCE, 0.6], [100 BCE, 0.7], [8, 0.72], [23, 0.15], [30, 0.2], [190, 0.35], [196, 0.15], [320, 0.25], [350, 0.35], [500, 0.3], [557, 0.4], [582, 0.15], [600, 0]]
+    area: [[34.2905, 108.8440], [34.2905, 108.8675], [34.3108, 108.8675], [34.3108, 108.8440]]
+  # The Qin palace of Xingle, which the Han rebuilt as the Changle Palace.
+  - name: Changle Palace
+    style: palace
+    lot: 2600
+    levels: [[250 BCE, 0], [240 BCE, 0.4], [210 BCE, 0.5], [206 BCE, 0.25], [202 BCE, 0.3], [200 BCE, 0.5], [150 BCE, 0.6], [8, 0.6], [23, 0.15], [100, 0.1], [300, 0.1], [582, 0]]
+    area: [[34.2965, 108.8735], [34.2965, 108.8995], [34.3170, 108.8995], [34.3170, 108.8735]]
+  - name: Gui Palace
+    style: palace
+    lot: 2200
+    levels: [[101 BCE, 0], [99 BCE, 0.55], [8, 0.6], [23, 0.1], [40, 0]]
+    area: [[34.3140, 108.8470], [34.3140, 108.8565], [34.3305, 108.8565], [34.3305, 108.8470]]
+  - name: North Palace
+    style: palace
+    lot: 2200
+    levels: [[195 BCE, 0], [190 BCE, 0.4], [101 BCE, 0.6], [8, 0.6], [23, 0.1], [40, 0]]
+    area: [[34.3150, 108.8635], [34.3150, 108.8720], [34.3310, 108.8720], [34.3310, 108.8635]]
+  - name: Mingguang Palace
+    style: palace
+    lot: 2200
+    levels: [[101 BCE, 0], [99 BCE, 0.5], [8, 0.55], [23, 0.1], [40, 0]]
+    area: [[34.3205, 108.8790], [34.3205, 108.8985], [34.3340, 108.8985], [34.3340, 108.8790]]
+  - name: Jianzhang Palace
+    style: palace
+    lot: 2600
+    levels: [[104 BCE, 0], [102 BCE, 0.45], [8, 0.45], [23, 0.05], [40, 0]]
+    area: [[34.3010, 108.8180], [34.3010, 108.8380], [34.3260, 108.8380], [34.3260, 108.8180]]
+  - name: Markets of the Han
+    style: market
+    lot: 220
+    levels: [[195 BCE, 0], [189 BCE, 0.4], [100 BCE, 0.75], [8, 0.8], [23, 0.4], [100, 0.4], [196, 0.2], [350, 0.35], [550, 0.3], [582, 0.1], [600, 0]]
+    area: [[34.3345, 108.8560], [34.3345, 108.8790], [34.3420, 108.8790], [34.3400, 108.8560]]
+  # The wards of the people, mostly in the north-east of the city.
+  - name: Wards of Han Chang'an
+    style: han
+    lot: 420
+    levels: [[200 BCE, 0], [190 BCE, 0.3], [150 BCE, 0.55], [50 BCE, 0.7], [8, 0.75], [23, 0.35], [30, 0.3], [100, 0.4], [190, 0.5], [196, 0.2], [300, 0.35], [316, 0.2], [380, 0.4], [420, 0.3], [557, 0.45], [582, 0.2], [600, 0]]
+    area: [[34.3205, 108.8720], [34.3205, 108.8790], [34.3340, 108.8790], [34.3340, 108.8985], [34.3200, 108.8985], [34.3200, 108.9005], [34.3495, 108.9005], [34.3470, 108.8880], [34.3445, 108.8790], [34.3420, 108.8720]]
+  - name: South-east of Han Chang'an
+    style: han
+    lot: 420
+    levels: [[200 BCE, 0], [190 BCE, 0.2], [150 BCE, 0.4], [8, 0.5], [23, 0.2], [100, 0.3], [196, 0.15], [300, 0.25], [557, 0.3], [582, 0.1], [600, 0]]
+    area: [[34.3185, 108.8740], [34.3185, 108.8975], [34.3200, 108.8975], [34.3205, 108.8720], [34.3150, 108.8720], [34.3150, 108.8740]]
+  # The palaces of the Tang outside the wards. The Daming Palace is today's park on its site, which follows its walls.
+  - name: Daming Palace
+    style: palace
+    lot: 2600
+    osm: w152429838
+    levels: [[634, 0], [636, 0.2], [662, 0.3], [663, 0.68], [755, 0.72], [757, 0.55], [880, 0.55], [881, 0.3], [886, 0.25], [896, 0.1], [904, 0]]
+  # The Xingqing Palace took the ward where Xuanzong had lived as a prince, and half of the ward north of it.
+  - name: Xingqing Palace
+    style: palace
+    lot: 2200
+    levels: [[713, 0], [714, 0.45], [728, 0.62], [755, 0.68], [757, 0.45], [880, 0.3], [881, 0.15], [904, 0]]
+    area: [[34.2500, 108.9748], [34.2500, 108.9862], [34.2612, 108.9862], [34.2612, 108.9748]]
+  # The Temple of Great Mercy, which held half of its ward, around the Big Wild Goose Pagoda, and the pagoda court of the
+  # Jianfu Temple around the Small Wild Goose Pagoda. Their outlines are guesses.
+  - name: Temple of Great Mercy
+    style: palace
+    lot: 1400
+    levels: [[647, 0], [648, 0.6], [845, 0.5], [881, 0.35], [904, 0.15], [960, 0]]
+    area: [[34.2170, 108.9565], [34.2170, 108.9625], [34.2225, 108.9625], [34.2225, 108.9565]]
+  - name: Jianfu Temple
+    style: palace
+    lot: 1100
+    levels: [[684, 0], [686, 0.5], [707, 0.6], [845, 0.4], [881, 0.3], [904, 0.15], [950, 0]]
+    area: [[34.2380, 108.9360], [34.2380, 108.9400], [34.2420, 108.9400], [34.2420, 108.9360]]
+  # The town that Han Jian walled in 904, on the ground of the Imperial City, which the Song, the Jin and the Yuan kept.
+  - name: The new city
+    style: town
+    lot: 520
+    levels: [[904, 0.3], [920, 0.4], [1000, 0.5], [1100, 0.6], [1126, 0.45], [1200, 0.5], [1231, 0.3], [1270, 0.45], [1362, 0.55], [1369, 0.55], [1370, 0]]
+    area: [[34.2532, 108.9200], [34.2532, 108.9506], [34.2670, 108.9506], [34.2670, 108.9200]]
+
+# The quarters since the Ming. `style` is how their houses looked (fabric.py). In the lanes of the quarters that `stays`,
+# an older house stands until today where today's map has none.
+towns:
+  - name: Palace of the Prince of Qin
+    style: palace
+    lot: 1500
+    levels: [[1371, 0], [1378, 0.55], [1600, 0.6], [1643, 0.6], [1644, 0.15], [1700, 0.1], [1900, 0.1]]
+    area: [[34.2650, 108.9468], [34.2650, 108.9518], [34.2710, 108.9518], [34.2710, 108.9468]]
+  - name: Manchu city
+    style: banner
+    lot: 420
+    levels: [[1370, 0.3], [1380, 0.55], [1500, 0.75], [1556, 0.55], [1600, 0.8], [1643, 0.8], [1645, 0.55], [1660, 0.82], [1800, 0.88], [1910, 0.85], [1911, 0.1], [1925, 0.4], [1949, 0.65], [1990, 0.6]]
+    area: [[34.2615, 108.9430], [34.2615, 108.9660], [34.2775, 108.9660], [34.2775, 108.9430]]
+  - name: Walled city
+    style: siheyuan
+    stays: true
+    lot: 520
+    levels: [[1370, 0.35], [1380, 0.6], [1500, 0.78], [1556, 0.55], [1600, 0.82], [1643, 0.82], [1645, 0.6], [1700, 0.82], [1850, 0.88], [1926, 0.8], [1927, 0.75], [1950, 0.85], [1990, 0.8]]
+    area: [[34.2532, 108.9208], [34.2532, 108.9662], [34.2772, 108.9662], [34.2772, 108.9208]]
+  - name: East suburb
+    style: siheyuan
+    stays: true
+    lot: 420
+    levels: [[1370, 0], [1450, 0.3], [1600, 0.55], [1850, 0.7], [1926, 0.5], [1950, 0.7], [1990, 0.6]]
+    area: [[34.2585, 108.9685], [34.2560, 108.9720], [34.2575, 108.9790], [34.2600, 108.9830], [34.2640, 108.9825], [34.2670, 108.9770], [34.2660, 108.9700], [34.2640, 108.9685]]
+  - name: North suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1370, 0], [1450, 0.2], [1600, 0.4], [1850, 0.5], [1934, 0.4], [1960, 0.2]]
+    area: [[34.2795, 108.9375], [34.2800, 108.9480], [34.2825, 108.9470], [34.2845, 108.9440], [34.2840, 108.9400], [34.2820, 108.9365]]
+  - name: South suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1370, 0], [1450, 0.2], [1600, 0.45], [1850, 0.55], [1950, 0.5], [1990, 0.3]]
+    area: [[34.2508, 108.9370], [34.2508, 108.9480], [34.2490, 108.9470], [34.2465, 108.9440], [34.2462, 108.9405], [34.2480, 108.9375]]
+  - name: West suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1370, 0], [1450, 0.2], [1600, 0.45], [1850, 0.55], [1950, 0.5], [1990, 0.3]]
+    area: [[34.2595, 108.9180], [34.2630, 108.9180], [34.2640, 108.9130], [34.2625, 108.9085], [34.2600, 108.9080], [34.2585, 108.9120]]
+
+# Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
+# size and shape. How many there were, and how large, is a guess. Places inside the walls of the Tang had no
+# villages: there the villages begin after the city shrank.
+villages:
+  - {name: Gelaomen, at: [34.3064, 108.9030], radius: 170, levels: &old [[1000, 0], [1370, 0.3], [1600, 0.5], [1900, 0.65], [1950, 0.7], [1990, 0.6], [2010, 0.3]]}
+  - {name: Jiangwudian, at: [34.3140, 108.8818], radius: 170, levels: *old}
+  - {name: Xitang, at: [34.3136, 108.8951], radius: 150, levels: *old}
+  - {name: Dongcha, at: [34.3194, 108.8972], radius: 150, levels: *old}
+  - {name: Jiacheng, at: [34.3183, 108.8487], radius: 170, levels: *old}
+  - {name: Nanxuzhai, at: [34.3195, 108.8645], radius: 150, levels: *old}
+  - {name: Xiangjiaxiang, at: [34.3385, 108.8531], radius: 160, levels: *old}
+  - {name: Louge Tai, at: [34.3440, 108.8989], radius: 150, levels: *old}
+  - {name: Xiwang, at: [34.3504, 108.8827], radius: 150, levels: *old}
+  - {name: Liucunbao, at: [34.3358, 108.8480], radius: 180, levels: *old}
+  - {name: Lumen, at: [34.3076, 108.8421], radius: 150, levels: *old}
+  - {name: Yanshi, at: [34.2819, 108.8109], radius: 170, levels: *old}
+  - {name: Epanggong, at: [34.2712, 108.8245], radius: 170, levels: *old}
+  - {name: Yuhuazhai, at: [34.2378, 108.8266], radius: 200, levels: *old}
+  - {name: Yuqizhai, at: [34.1983, 108.8483], radius: 190, levels: *old}
+  - {name: Ganjiazhai, at: [34.2205, 108.8976], radius: 190, levels: *old}
+  - {name: Muta, at: [34.2091, 108.8827], radius: 160, levels: *old}
+  - {name: Xiaozhai, at: [34.2207, 108.9447], radius: 190, levels: *old}
+  - {name: Bali, at: [34.2140, 108.9420], radius: 160, levels: *old}
+  - {name: Luojiazhai, at: [34.2179, 108.9291], radius: 150, levels: *old}
+  - {name: Changyanbao, at: [34.2011, 108.9405], radius: 170, levels: *old}
+  - {name: Yuejiazhai, at: [34.2196, 108.9885], radius: 160, levels: *old}
+  - {name: Miaojiazhai, at: [34.2071, 109.0126], radius: 170, levels: *old}
+  - {name: Lijiacun, at: [34.2452, 108.9571], radius: 160, levels: *old}
+  - {name: Jitai, at: [34.2365, 108.9663], radius: 150, levels: *old}
+  - {name: Bafuzhuang, at: [34.2908, 108.9786], radius: 170, levels: *old}
+  - {name: Longshou, at: [34.2924, 108.9465], radius: 160, levels: *old}
+  - {name: Maqizhai, at: [34.3066, 108.9705], radius: 160, levels: *old}
+  - {name: Xuejiazhai, at: [34.3534, 108.9479], radius: 170, levels: *old}
+  - {name: Caodian, at: [34.3811, 108.9463], radius: 170, levels: *old}
+  - {name: Beichen, at: [34.3671, 108.9939], radius: 170, levels: *old}
+  - {name: Guanting, at: [34.2923, 109.0441], radius: 170, levels: *old}
+  - {name: Niusi, at: [34.3034, 109.0441], radius: 160, levels: *old}
+  - {name: Tianjiawan, at: [34.2503, 109.0346], radius: 160, levels: *old}
+  - {name: Sandian, at: [34.2393, 109.0492], radius: 170, levels: *old}
+  - {name: Wanzi, at: [34.2298, 109.0488], radius: 160, levels: *old}
+  - {name: Xinzhuang, at: [34.2360, 108.8712], radius: 190, levels: *old}
+  - {name: Jianjia, at: [34.2634, 108.8474], radius: 160, levels: *old}
+  - {name: Wangsi, at: [34.2585, 108.7997], radius: 170, levels: *old}
+  - {name: Changli, at: [34.1775, 108.8509], radius: 170, levels: *old}
+  - {name: Diwuqiao, at: [34.1688, 108.8761], radius: 160, levels: *old}
+  - {name: Gaojiabao, at: [34.1849, 108.8900], radius: 160, levels: *old}
+  - {name: Hechizhai, at: [34.1996, 108.8271], radius: 160, levels: *old}
+  - {name: Zhifang, at: [34.2812, 108.9273], radius: 150, levels: *old}
+  - {name: Hansenzhai, at: [34.2620, 109.0000], radius: 180, levels: *old}
+  - {name: Shuangqiao, at: [34.2780, 109.0200], radius: 160, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The walled city and its east suburb.
+      - [[34.2525, 108.9200], [34.2525, 108.9672], [34.2780, 108.9672], [34.2780, 108.9200]]
+      - [[34.2560, 108.9672], [34.2560, 108.9830], [34.2670, 108.9830], [34.2670, 108.9672]]
+  - year: 1949
+    areas:
+      # The station of 1934 and the quarters by the railway, and the first houses outside the south and west gates.
+      - [[34.2780, 108.9300], [34.2780, 108.9700], [34.2850, 108.9700], [34.2850, 108.9300]]
+      - [[34.2440, 108.9350], [34.2525, 108.9350], [34.2525, 108.9550], [34.2440, 108.9550]]
+      - [[34.2560, 108.9050], [34.2680, 108.9050], [34.2680, 108.9200], [34.2560, 108.9200]]
+  - year: 1962
+    areas:
+      # The factories of the east and the west, the universities of the south and the first estates of flats.
+      - [[34.2450, 108.8700], [34.2900, 108.8700], [34.2900, 108.9200], [34.2450, 108.9200]]
+      - [[34.2400, 108.9700], [34.2950, 108.9700], [34.2950, 109.0150], [34.2400, 109.0150]]
+      - [[34.2200, 108.9200], [34.2525, 108.9200], [34.2525, 108.9700], [34.2200, 108.9700]]
+      - [[34.2780, 108.9200], [34.3000, 108.9200], [34.3000, 108.9500], [34.2780, 108.9500]]
+  - year: 1980
+    areas:
+      - [[34.2100, 108.8600], [34.3050, 108.8600], [34.3050, 109.0300], [34.2100, 109.0300]]
+
+# Grounds without ordinary houses, in the years they were kept open: the squares before the palaces.
+squares:
+  - {name: Square before the Taiji Palace, from: 582, to: 904, area: [[34.2671, 108.9200], [34.2671, 108.9505], [34.2690, 108.9505], [34.2690, 108.9200]]}
+  - {name: Court before the Hanyuan Hall, from: 663, to: 904, area: [[34.2836, 108.9575], [34.2836, 108.9615], [34.2872, 108.9615], [34.2872, 108.9575]]}
+  - {name: Bell Tower Square, from: 1998, to: now, area: [[34.2600, 108.9390], [34.2600, 108.9415], [34.2625, 108.9415], [34.2625, 108.9390]]}
+  - {name: North Square of the Big Wild Goose Pagoda, from: 2003, to: now, area: [[34.2205, 108.9575], [34.2205, 108.9612], [34.2245, 108.9612], [34.2245, 108.9575]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Forbidden park of the Tang, spread: 5000, from: 618, to: 904, area: [[34.2830, 108.8400], [34.2830, 108.9500], [34.3400, 108.9500], [34.3400, 108.8400]]}
+  - {name: Furong Garden, spread: 260, from: 600, to: 904, area: [[34.2063, 108.9740], [34.2063, 108.9880], [34.2140, 108.9880], [34.2140, 108.9740]]}
+  - {name: Garden of the Xingqing Palace, spread: 220, from: 714, to: 904, area: [[34.2528, 108.9748], [34.2528, 108.9831], [34.2575, 108.9831], [34.2575, 108.9748]]}
+  - {name: Garden of the Daming Palace, spread: 260, from: 663, to: 904, area: [[34.2930, 108.9517], [34.2930, 108.9660], [34.3050, 108.9660], [34.3050, 108.9517]]}
+  - {name: Trees of the Jianfu Temple, spread: 420, from: 1400, to: now, area: [[34.23850, 108.93700], [34.23850, 108.93900], [34.24250, 108.93900], [34.24250, 108.93700]]}
+  - {name: Trees of the Ci'en Temple, spread: 420, from: 1550, to: now, area: [[34.21850, 108.95850], [34.21850, 108.96040], [34.22050, 108.96040], [34.22050, 108.95850]]}
+  - {name: Shanglin Park, spread: 5000, from: 138 BCE, to: 23, area: [[34.2300, 108.7900], [34.2300, 108.8400], [34.2900, 108.8400], [34.2900, 108.7900]]}
+
+# Palaces, temples and mosques whose halls of today are old. Outlines inside get the year and the look given here (modern.py).
+halls:
+  - {name: Great Mosque, year: 1392, style: siheyuan, area: [[34.26318, 108.93530], [34.26318, 108.93780], [34.26365, 108.93780], [34.26365, 108.93530]]}
+  - {name: Stele Forest, year: 1087, style: siheyuan, area: [[34.25400, 108.94730], [34.25400, 108.94920], [34.25700, 108.94920], [34.25700, 108.94730]]}
+  - {name: Temple of the City God, year: 1432, style: siheyuan, area: [[34.26140, 108.93240], [34.26140, 108.93290], [34.26390, 108.93290], [34.26390, 108.93240]]}
+  - {name: Guangren Temple, year: 1705, style: siheyuan, area: [[34.27530, 108.92090], [34.27530, 108.92155], [34.27700, 108.92155], [34.27700, 108.92090]]}
+  - {name: Temple of the Eight Immortals, year: 1700, style: siheyuan, area: [[34.26560, 108.97470], [34.26560, 108.97560], [34.26760, 108.97560], [34.26760, 108.97470]]}
+  - {name: Jianfu Temple, year: 1400, style: siheyuan, area: [[34.23850, 108.93700], [34.23850, 108.93900], [34.24250, 108.93900], [34.24250, 108.93700]]}
+  - {name: Daxingshan Temple, year: 1400, style: siheyuan, area: [[34.22720, 108.93770], [34.22720, 108.94000], [34.23010, 108.94000], [34.23010, 108.93770]]}
+  - {name: Ci'en Temple, year: 1550, style: siheyuan, area: [[34.21850, 108.95850], [34.21850, 108.96040], [34.22050, 108.96040], [34.22050, 108.95850]]}
+
+# Walls drawn by hand. The walls of the Tang city, its palaces and wards come from grid.py, and the Ming walls from
+# OpenStreetMap (`osm_ring`, along the middle of the wall's outline).
+walls:
+  - {name: Ditch of Banpo, from: 4800 BCE, to: 4000 BCE, width: 6, height: 1.2, surface: earth,
+     points: [[34.27300, 109.04640], [34.27260, 109.04800], [34.27320, 109.04960], [34.27450, 109.05000], [34.27580, 109.04920], [34.27600, 109.04760], [34.27510, 109.04640], [34.27400, 109.04610], [34.27300, 109.04640]]}
+  # Han Chang'an, walled from 194 to 190 BCE. Its east wall was straight, the south and north walls bent around the
+  # palaces and along the Wei. The bends are drawn roughly.
+  - {name: Walls of Han Chang'an, from: 190 BCE, to: 582, width: 16, height: 12, surface: earth,
+     points: [[34.2960, 108.9010], [34.3500, 108.9010], [34.3470, 108.8890], [34.3450, 108.8880], [34.3425, 108.8790], [34.3420, 108.8720], [34.3400, 108.8560], [34.3375, 108.8505], [34.3330, 108.8425], [34.2895, 108.8425], [34.2895, 108.8700], [34.2930, 108.8700], [34.2930, 108.8740], [34.2960, 108.8740], [34.2960, 108.9010]]}
+  # What is left of them: long mounds of earth.
+  - {name: Walls of Han Chang'an, from: 582, to: now, width: 18, height: 4, surface: earth,
+     points: [[34.2960, 108.9010], [34.3500, 108.9010], [34.3470, 108.8890], [34.3450, 108.8880], [34.3425, 108.8790], [34.3420, 108.8720], [34.3400, 108.8560], [34.3375, 108.8505], [34.3330, 108.8425], [34.2895, 108.8425], [34.2895, 108.8700], [34.2930, 108.8700], [34.2930, 108.8740], [34.2960, 108.8740], [34.2960, 108.9010]]}
+  - {name: Walls of the Weiyang Palace, from: 200 BCE, to: 600, width: 14, height: 8, surface: earth,
+     points: [[34.2905, 108.8440], [34.2905, 108.8675], [34.3108, 108.8675], [34.3108, 108.8440], [34.2905, 108.8440]]}
+  - {name: Walls of the Changle Palace, from: 200 BCE, to: 300, width: 14, height: 8, surface: earth,
+     points: [[34.2965, 108.8735], [34.2965, 108.8995], [34.3170, 108.8995], [34.3170, 108.8735], [34.2965, 108.8735]]}
+  - {name: Walls of the Jianzhang Palace, from: 104 BCE, to: 40, width: 10, height: 7, surface: earth,
+     points: [[34.3010, 108.8180], [34.3010, 108.8380], [34.3260, 108.8380], [34.3260, 108.8180], [34.3010, 108.8180]]}
+  # Han Jian's walls of 904 around the Imperial City. The Ming built theirs on the west and south of them.
+  - {name: Walls of the new city, from: 904, to: 1370, width: 14, height: 9, surface: earth, towers: 150, tower: [8, 10, 0.5], around: [34.2600, 108.9353],
+     points: [[34.2530, 108.9505], [34.2672, 108.9505], [34.2672, 108.9200], [34.2530, 108.9200], [34.2530, 108.9505]]}
+  # The inner walls of the palace of the princes of Qin. Pieces of their south and east sides stand.
+  - {name: Walls of the Prince of Qin, from: 1378, to: 1644, width: 8, height: 8, surface: greybrick,
+     points: [[34.2650, 108.9468], [34.2650, 108.9518], [34.2710, 108.9518], [34.2710, 108.9468], [34.2650, 108.9468]]}
+  - {name: Walls of the Daming Palace, from: 634, to: 904, width: 10.5, height: 9, surface: earth, osm_area: w152429838}
+  - {name: Walls of the Xingqing Palace, from: 714, to: 904, width: 8, height: 8, surface: earth,
+     points: [[34.2500, 108.9748], [34.2500, 108.9862], [34.2612, 108.9862], [34.2612, 108.9748], [34.2500, 108.9748]]}
+  - {name: Walls of the Manchu city, from: 1649, to: 1912, width: 6, height: 6, surface: greybrick,
+     points: [[34.2780, 108.9423], [34.2610, 108.9423], [34.2610, 108.9672]]}
+  # The Ming walls: rammed earth at first, faced with brick from 1568. The 98 ramparts stand out about every 140 m.
+  - {name: City wall, from: 1370, to: 1568, width: 15, height: 12, surface: earth, osm_ring: r3450809, towers: 140, tower: [12, 20, 0.5], around: [34.2650, 108.9435]}
+  - {name: City wall, from: 1568, to: now, width: 15, height: 12, surface: greybrick, osm_ring: r3450809, towers: 140, tower: [12, 20, 0.5], around: [34.2650, 108.9435]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# The main streets before today's, which follow some of them. Those of the Tang city come from grid.py.
+streets:
+  # The streets of Han Chang'an between its gates.
+  - {name: Anmen Street, from: 190 BCE, to: 582, width: 45, surface: earth, points: [[34.2930, 108.8720], [34.3420, 108.8720]]}
+  - {name: Street of the Xuanping Gate, from: 190 BCE, to: 582, width: 45, surface: earth, points: [[34.3330, 108.9010], [34.3330, 108.8425]]}
+  - {name: Street of the Qingming Gate, from: 190 BCE, to: 582, width: 45, surface: earth, points: [[34.3195, 108.9010], [34.3195, 108.8740]]}
+  - {name: Street of the Heng Gate, from: 190 BCE, to: 582, width: 45, surface: earth, points: [[34.3415, 108.8640], [34.3120, 108.8640]]}
+  - {name: Street of the Chucheng Gate, from: 190 BCE, to: 582, width: 45, surface: earth, points: [[34.3440, 108.8830], [34.3195, 108.8830]]}
+  # The four great streets of the Ming city, from the Bell Tower to its gates.
+  - {name: North Street, from: 1370, to: now, width: 22, surface: earth, points: [[34.2617, 108.9423], [34.2775, 108.9423]]}
+  - {name: South Street, from: 1370, to: now, width: 22, surface: earth, points: [[34.2604, 108.9423], [34.2532, 108.9423]]}
+  - {name: East Street, from: 1370, to: now, width: 22, surface: earth, points: [[34.2610, 108.9429], [34.2609, 108.9660]]}
+  - {name: West Street, from: 1370, to: now, width: 22, surface: earth, points: [[34.2610, 108.9417], [34.2611, 108.9208]]}
+
+# Names on the map.
+quarters:
+  - {name: Banpo, at: [34.2742, 109.0480], kind: quarter, from: 4800 BCE, to: 4000 BCE}
+  - {name: Wei River, at: [34.3600, 108.8900], kind: water, from: 4800 BCE, to: 904}
+  - {name: Wei River, at: [34.3920, 108.8900], kind: water, from: 905, to: now}
+  - {name: Chan River, at: [34.2600, 109.0300], kind: water, from: 4800 BCE, to: now}
+  - {name: Ba River, at: [34.3300, 109.0150], kind: water, from: 4800 BCE, to: now}
+  - {name: Epang Palace, at: [34.2645, 108.8080], kind: quarter, from: 212 BCE, to: now}
+  - {name: Chang'an of the Han, at: [34.3250, 108.8800], kind: quarter, from: 190 BCE, to: 582}
+  - {name: Weiyang Palace, at: [34.3010, 108.8560], kind: quarter, from: 200 BCE, to: now}
+  - {name: Changle Palace, at: [34.3080, 108.8860], kind: quarter, from: 200 BCE, to: 300}
+  - {name: Jianzhang Palace, at: [34.3135, 108.8280], kind: quarter, from: 104 BCE, to: 40}
+  - {name: Daxing, at: [34.2300, 108.9350], kind: quarter, from: 582, to: 618}
+  - {name: Chang'an, at: [34.2300, 108.9350], kind: quarter, from: 618, to: 904}
+  - {name: Palace City, at: [34.2760, 108.9350], kind: quarter, from: 582, to: 904}
+  - {name: Imperial City, at: [34.2600, 108.9350], kind: quarter, from: 582, to: 904}
+  - {name: West Market, at: [34.2475, 108.9040], kind: quarter, from: 582, to: 904}
+  - {name: East Market, at: [34.2475, 108.9660], kind: quarter, from: 582, to: 904}
+  - {name: Daming Palace, at: [34.2950, 108.9590], kind: quarter, from: 634, to: now}
+  - {name: Xingqing Palace, at: [34.2555, 108.9790], kind: quarter, from: 714, to: 904}
+  - {name: Qujiang Pool, at: [34.2020, 108.9800], kind: water, from: 589, to: 904}
+  - {name: Qujiang Pool, at: [34.2020, 108.9800], kind: water, from: 2008, to: now}
+  - {name: Jingzhao, at: [34.2600, 108.9350], kind: quarter, from: 904, to: 1370}
+  - {name: Xi'an, at: [34.2680, 108.9350], kind: quarter, from: 1370, to: now}
+  - {name: Manchu city, at: [34.2700, 108.9550], kind: quarter, from: 1649, to: 1911}
+  - {name: Muslim Quarter, at: [34.2650, 108.9330], kind: quarter, from: 1600, to: now}
+  - {name: Xincheng, at: [34.2665, 108.9495], kind: quarter, from: 1930, to: now}
+  - {name: Dongguan, at: [34.2615, 108.9760], kind: quarter, from: 1450, to: now}
+  - {name: Qujiang, at: [34.2100, 108.9700], kind: quarter, from: 2000, to: now}
+  - {name: Gaoxin, at: [34.2250, 108.8850], kind: quarter, from: 1995, to: now}
+  - {name: Xiaozhai, at: [34.2230, 108.9410], kind: quarter, from: 1990, to: now}
+  - {name: Tumen, at: [34.2680, 108.8950], kind: quarter, from: 1960, to: now}
+  - {name: Hancheng Lake, at: [34.3036, 108.9018], kind: water, from: 1958, to: now}

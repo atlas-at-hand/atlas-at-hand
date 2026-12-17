@@ -21,6 +21,7 @@ from atlas.derivations import (
     rome,
     sea_ice,
     world_at_war,
+    xian,
 )
 from atlas.importers import beyer, ice6g_c, sea_ice_index
 from atlas.importers import gapslip as gapslip_importer
@@ -43,4 +44,5 @@ DERIVATIONS = {
     "baghdad": baghdad.STEPS,
     "beijing": beijing.STEPS,
     "mexico_city": mexico_city.STEPS,
+    "xian": xian.STEPS,
 }

@@ -209,6 +209,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
 - The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
 
+### openstreetmap-shaanxi-2026
+
+- The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -229,7 +233,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Overture deletes a release after about two months. Pin the newest one for a new city, and leave the other cities on theirs. Once a release is gone, the stored file cannot be fetched again, so keep `data/raw/`.
 - Outlines found by programs join houses that share a wall, so cut the large ones into lots. They carry no use, and almost never a height or a number of floors.
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
-- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it. Credit the authors by name.
+- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it, in Xi'an's 146,239 of 279,502. Credit the authors by name.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 
 ### inegi-mdt-5m-mexico-city

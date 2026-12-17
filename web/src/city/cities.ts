@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'xian';
 
 export interface City {
   id: CityId;
@@ -56,6 +56,11 @@ export const CITIES: readonly City[] = [
     // From the southwest, with the Zócalo and the Templo Mayor in front and the hills of Guadalupe behind.
     id: 'mexico_city', lat: 19.433, lon: -99.133, reach: 13_000,
     home: { lat: 19.4245, lon: -99.1435, height: 3_800, tilt: 60, heading: 35 },
+  },
+  {
+    // From the south along the line of Zhuque Street, with the Ming walls and the Bell Tower in front.
+    id: 'xian', lat: 34.275, lon: 108.93, reach: 13_000,
+    home: { lat: 34.226, lon: 108.9423, height: 4_200, tilt: 58, heading: 0 },
   },
 ];
 

@@ -53,6 +53,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   'Yonghe Temple': 'Lama Temple Yonghegong', Zhengyangmen: 'Qianmen', 'Tower of Buddhist Incense': 'Summer Palace Foxiangge Yiheyuan', 'White Dagoba of Beihai': 'Beihai Park',
   'National Stadium': 'Bird\'s Nest', 'National Aquatics Center': 'Water Cube', 'National Centre for the Performing Arts': 'NCPA Egg Opera House', 'CITIC Tower': 'China Zun',
   'Mausoleum of Mao Zedong': 'Chairman Mao Memorial Hall', 'Great Fountain of the Old Summer Palace': 'Yuanmingyuan Dashuifa', 'Drum Tower': 'Gulou', 'Bell Tower': 'Zhonglou',
+  "Xi'an": "City of Xi'an Xian Sian Chang'an Changan Daxing Jingzhao Fengyuan Xijing", 'Big Wild Goose Pagoda': 'Giant Wild Goose Pagoda Dayanta',
+  'Small Wild Goose Pagoda': 'Xiaoyanta Jianfu Temple', 'Hanyuan Hall': 'Daming Palace', 'Front Hall of the Weiyang Palace': 'Weiyang Palace', 'Front hall of the Epang Palace': 'Afang Palace Epanggong',
+  'Yongning Gate': 'South Gate Nanmen', 'Anding Gate': 'West Gate Ximen', 'Changle Gate': 'East Gate Dongmen', 'Anyuan Gate': 'North Gate Beimen', 'Stele Forest': 'Beilin',
+  'Great Mosque': 'Huajue Lane Mosque', 'Banpo Museum': 'Banpo Neolithic Village',
 };
 
 /** Letters that no accent makes, as a reader without them types them. */

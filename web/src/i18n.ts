@@ -190,6 +190,7 @@ const en = {
   'cityEnterText.baghdad': 'See Baghdad on the Tigris up close, from the round city of the caliphs to today.',
   'cityEnterText.beijing': 'See Ji become Khanbaliq and Beijing, with its walls and the Forbidden City, up close.',
   'cityEnterText.mexico_city': 'See Tenochtitlan rise in its lake and become Mexico City, up close.',
+  'cityEnterText.xian': 'See Chang\'an of the Han and the Tang and the walled city of Xi\'an, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
