@@ -38,7 +38,8 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "adobe", "tezontle", "painted",
          "log", "pastel", "stalinka", "panel",
          "gruenderzeit", "biedermeier", "gemeindebau",
-         "machiya", "yashiki", "mokuzo", "jiin", "jutaku")
+         "machiya", "yashiki", "mokuzo", "jiin", "jutaku",
+         "itaya", "kayabuki", "shinden")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.

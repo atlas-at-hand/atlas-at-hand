@@ -116,6 +116,11 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3, 2.9, some('#8a7058', '#7d6650', '#b9b2a6', '#a8a196', '#94806a', '#c4bcae', '#6f6052'), { tiled: 85, roofs: some('#5f6266', '#6a6d70', '#8c5a46', '#5d6a78', '#7b7f82', '#77655a'), flats: some('#8f8a80', '#9a948a', '#85817a') }),
   style(MATERIAL.timber, 2.2, 3.4, some('#7a5c44', '#6a4e3a', '#c9bfae', '#84654b'), { tiled: 100, roofs: some('#4f5257', '#5a5d62', '#55575a', '#6e9684'), flats: KAWARA }),
   style(MATERIAL.windows, 3.5, 3, some('#e8e4dc', '#ded6c8', '#cfc8bc', '#e6dccb', '#bfb8ad', '#d9cfc0', '#a8a39b', '#c8bfb2'), { tiled: 80, roofs: some('#5b5f66', '#6e6258', '#4e5560', '#7a6f64', '#8a8580', '#3f4a5a', '#6b6f72'), flats: some('#b4b0a8', '#a6a29a', '#c0bcb4', '#9c9890') }),
+  // itaya (medieval town houses of Kyoto under roofs of boards), kayabuki (farmhouses under thick thatch of reed), shinden
+  // (the halls of the Heian court and its mansions, under roofs of cypress bark)
+  style(MATERIAL.timber, 2, 2.8, some('#8a7058', '#7a6250', '#a08466', '#d4c6aa', '#6e5a48', '#94785c'), { tiled: 90, roofs: some('#6f6a60', '#7a7266', '#65605a', '#827a6c', '#5d5853'), flats: some('#7a7266', '#6f6a60') }),
+  style(MATERIAL.plain, 0, 0, some('#a8906c', '#9c8462', '#b49c78', '#8f785a'), { roof: MATERIAL.thatch, tiled: 100, roofs: some('#8c7650', '#7f6a46', '#977f58', '#75623f', '#8a7a5a'), flats: some('#8c7650', '#7f6a46') }),
+  style(MATERIAL.colonnade, 3, 3, some('#8a6a4e', '#7d5f45', '#957557', '#6f5440'), { tiled: 100, roofs: some('#5e4636', '#664c3a', '#574131', '#6b5040'), flats: some('#5e4636', '#664c3a') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

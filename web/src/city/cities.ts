@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'seoul';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'seoul';
 
 export interface City {
   id: CityId;
@@ -81,6 +81,11 @@ export const CITIES: readonly City[] = [
     // From over the bay, with the old town of Nihonbashi in front and the castle's moats behind.
     id: 'tokyo', lat: 35.685, lon: 139.76, reach: 13_000,
     home: { lat: 35.6745, lon: 139.773, height: 4_200, tilt: 59, heading: -35 },
+  },
+  {
+    // From the south over the station, up the old city towards the palace, with the eastern hills on the right.
+    id: 'kyoto', lat: 35.0, lon: 135.75, reach: 13_000,
+    home: { lat: 34.998, lon: 135.762, height: 4_400, tilt: 58, heading: 0 },
   },
   {
     // From over Namsan's south side, with Namsan Tower in front and the old city, the palaces and Bugaksan behind.

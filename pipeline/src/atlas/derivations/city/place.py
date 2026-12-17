@@ -66,6 +66,9 @@ SEOUL = City("seoul", 37.5690, 126.9930, first=-3999)
 VIENNA = City("vienna", 48.2085, 16.3735)
 # Between the castle and Nihonbashi, so that Shinjuku, Asakusa and the new land in the bay all lie on its ground.
 TOKYO = City("tokyo", 35.6850, 139.7600)
+# West of the Kamo, a little south-east of the old palace's site, so that Heian-kyō, Fushimi, Nagaoka-kyō, the temples of
+# the hills, Mount Hiei and the Byōdō-in at Uji all lie on its ground.
+KYOTO = City("kyoto", 35.0000, 135.7500, first=603)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
