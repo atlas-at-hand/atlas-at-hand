@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
@@ -19,8 +20,13 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
-/** The sides of a causeway or a dike in the lake, of stone and stakes, and the trodden earth on top. */
-const EARTHWORK: Surface = { material: MATERIAL.blocks, colour: [118, 108, 94] };
+/** The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls. */
+const WALLS: Record<string, Surface> = {
+  earth: { material: MATERIAL.blocks, colour: [160, 128, 90] }, greybrick: { material: MATERIAL.plain, colour: [138, 136, 130] }, red: { material: MATERIAL.plain, colour: [150, 54, 42] },
+  // The sides of a causeway or a dike in Lake Texcoco, of stone and stakes.
+  causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
+};
+/** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 const roofed = (look: Look) => look !== 'ruin';
 
@@ -111,6 +117,16 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'dian': return dian(out, shape, look);
+    case 'gatehouse': return gatehouse(out, shape, look);
+    case 'pagoda': return pagoda(out, shape, look);
+    case 'dagoba': return dagoba(out, shape);
+    case 'roundhall': return roundhall(out, shape);
+    case 'stele': return stele(out, shape);
+    case 'loop': return loop(out, shape);
+    case 'egg': return egg(out, shape);
+    case 'nest': return nest(out, shape);
+    case 'tvtower': return tvtower(out, shape);
     case 'muqarnas': return muqarnas(out, shape);
     case 'shaheed': return shaheed(out, shape);
     case 'swords': return swords(out, shape);
@@ -774,9 +790,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
-  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded
-    : line.surface === 'wood' ? S.wood : line.surface === 'earth' ? EARTHWORK : S.travertine;
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {
@@ -794,7 +809,7 @@ export function addLine(out: Solids, line: Line): void {
       out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
-    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'earth' ? TRODDEN : stone);
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;

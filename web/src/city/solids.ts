@@ -71,6 +71,15 @@ export class Solids {
     return this;
   }
 
+  /** Moves the axes by so many metres along themselves, until the function it gives back is called. */
+  shift(x: number, y: number, z: number): () => void {
+    const kept = this.origin;
+    this.origin = [kept[0] + x * this.right[0] + y * this.front[0], kept[1] + x * this.right[1] + y * this.front[1], kept[2] + z];
+    return () => {
+      this.origin = kept;
+    };
+  }
+
   private world([x, y, z]: Point): Point {
     return [
       this.origin[0] + x * this.right[0] + y * this.front[0],

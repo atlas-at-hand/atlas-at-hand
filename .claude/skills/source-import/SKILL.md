@@ -204,6 +204,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 87 MB. Around Baghdad it has 77,052 buildings in the 26 km square, against about 430,000 houses in Overture's outlines once their pieces are joined, so the houses come from Overture and the streets, the river, the lakes and the landmarks from here.
 
+### openstreetmap-beijing-2026
+
+- The municipality of Beijing from Geofabrik, as it was on 1 January 2026. It has streets and lakes but few houses in the lanes of the old city, so the houses come from Overture. The walls and gates of the palace are drawn twice: as `barrier=city_wall` lines and as buildings tagged `building=wall`, so leave the buildings out.
+- The moats of the inner city that are covered today are `waterway=river` lines with `tunnel=culvert`, named 护城河（已盖板）.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -224,6 +229,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Overture deletes a release after about two months. Pin the newest one for a new city, and leave the other cities on theirs. Once a release is gone, the stored file cannot be fetched again, so keep `data/raw/`.
 - Outlines found by programs join houses that share a wall, so cut the large ones into lots. They carry no use, and almost never a height or a number of floors.
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
+- In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it. Credit the authors by name.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 
 ### inegi-mdt-5m-mexico-city
