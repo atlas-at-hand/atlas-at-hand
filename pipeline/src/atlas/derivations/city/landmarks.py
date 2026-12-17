@@ -29,12 +29,12 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle",
          "iwan", "talar", "dovecote", "menar", "bazaar", "umayyad",
          "facade", "domed", "bastions",
-         "belem", "padrao", "cristo"}
+         "belem", "padrao", "cristo", "jamaa", "riad", "tannery"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
          "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
-         "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed"}
+         "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -243,6 +243,8 @@ def top(shape: dict) -> float:
     if isinstance(shape.get("domes"), list):
         highs += [d["top"] for d in shape["domes"]]
     highs += [m["height"] for m in shape.get("minarets", [])] if shape["kind"] in ("cairene", "bab", "iwan") else []
+    # One minaret, or a pyramid of tiles over a tomb, as in Fez.
+    highs += [shape[key].get("height", shape[key].get("top", 0)) for key in ("minaret", "pyramid") if isinstance(shape.get(key), dict)]
     # Minarets and towers given by their height only, as in Delhi.
     highs += [shape[key] for key in ("minarets", "towers") if isinstance(shape.get(key), (int, float))]
     if isinstance(shape.get("towers"), list):

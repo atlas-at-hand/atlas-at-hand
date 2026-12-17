@@ -22,6 +22,7 @@ import { belem, cristo, padrao } from './lisbon';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { jamaa, riad, tannery } from './fez';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -195,6 +196,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
       return;
+    case 'jamaa': return jamaa(out, shape, look);
+    case 'riad': return riad(out, shape, look);
+    case 'tannery': return tannery(out, shape);
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
     case 'bastions': return petersburg.bastions(out, shape, phase);

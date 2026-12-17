@@ -313,6 +313,20 @@ export type Shape =
       dome: { diameter: number; top: number }; minarets?: Spire[];
     }
   /**
+   * Fez (fez.ts). A mosque, school or shrine: a prayer hall of `aisles` under green tiled gables at the back, cut by a higher
+   * `nave`, a `court` in front with galleries `gallery` high, a square minaret, and a green pyramid over a tomb.
+   */
+  | {
+      kind: 'jamaa'; width: number; depth: number; height: number; court?: [width: number, depth: number]; aisles?: number; nave?: number;
+      colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; gallery?: number;
+      minaret?: { at: [x: number, y: number]; height: number; side?: number };
+      pyramid?: { at: [x: number, y: number]; side: number; top: number };
+    }
+  /** A palace or great house around a garden `court`, under flat terraces or green tiles, with a long `pool`. */
+  | { kind: 'riad'; width: number; depth: number; height: number; court: [width: number, depth: number]; colour?: 'white' | 'ochre' | 'stone'; roofs?: 'green' | 'flat'; pool?: boolean }
+  /** A tannery's yard of round dye pits in `rows` and `columns`. */
+  | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
+  /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
    * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
    * spire or a dome is in metres east and north of the landmark's place.
