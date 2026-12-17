@@ -4,7 +4,7 @@
 import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
-import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -15,6 +15,7 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
+import { umayyad } from './damascus';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -156,6 +157,10 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'telecom': return moscow.telecom(out, shape);
     case 'tai': return tai(out, shape, look);
     case 'ta': return ta(out, shape, look);
+    case 'umayyad':
+      umayyad(out, shape, look);
+      for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
+      return;
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

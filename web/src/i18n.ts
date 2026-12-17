@@ -193,6 +193,7 @@ const en = {
   'cityEnterText.delhi': 'See the many cities of Delhi rise one after another, up close.',
   'cityEnterText.moscow': 'See Moscow grow from a wooden fort to a city of millions, up close.',
   'cityEnterText.xian': 'See Chang\'an of the Han and the Tang and the walled city of Xi\'an, up close.',
+  'cityEnterText.damascus': 'See Damascus and the orchards of the Ghouta up close, from the Aramaean town to today.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

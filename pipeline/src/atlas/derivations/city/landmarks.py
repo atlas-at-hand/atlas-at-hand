@@ -24,11 +24,11 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "muqarnas", "shaheed", "swords", "shield", "pod",
          "teocalli", "ballcourt", "baroque",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
-         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta"}
+         "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta", "umayyad"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
-         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion"}
+         "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "umayyad"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.

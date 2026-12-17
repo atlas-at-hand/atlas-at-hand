@@ -2,6 +2,7 @@
 // tombs around a court, with the carved domes and the minarets of each age. landmarks.ts calls them. Sizes are those of
 // the recipe in content/cairo/landmarks.yaml.
 
+import { needle, syrian } from './damascus';
 import { minaret as slim } from './domes';
 import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Look, Shape, Spire } from './model';
@@ -165,6 +166,8 @@ export function tomb(out: Solids, x: number, y: number, low: number, { diameter,
 export function minaretOf(out: Solids, { at: [x, y], height, style = 'mamluk', low = 0 }: Spire, stone: Surface = STONE): void {
   if (style === 'ottoman') return slim(out, x, y, height, height > 45 ? 2 : 1, tinted(S.plaster, [214, 196, 158]));
   if (style === 'iraqi' || style === 'golden') return iraqi(out, x, y, height, low, style === 'golden');
+  if (style === 'syrian') return syrian(out, x, y, height, low, stone);
+  if (style === 'needle') return needle(out, x, y, height, low, stone);
   const r = Math.min(3.4, Math.max(1.3, height / 17));
   const gallery = (z: number, inner: number, sides = 12) => {
     out.round(x, y, z - r * 0.9, z, inner, inner * 1.65, stone, sides).disc(x, y, z, inner * 1.65, stone, sides);

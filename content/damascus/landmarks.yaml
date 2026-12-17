@@ -1,0 +1,454 @@
+# The landmarks of Damascus, with the recipe each one is drawn from (web/src/city/landmarks.ts, cairo.ts and domes.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come
+# from OpenStreetMap. A mosque's front looks away from Mecca, which lies to the south-southeast, so its prayer hall is
+# at the back. Inside the walls the buildings follow the Roman grid, which is turned a few degrees from north.
+# Nothing is known of the Aramaean temple above the ground, and the Roman temple, its courts and the church after it
+# are drawn from the walls that still stand, so their plans are estimates. So are the sizes of most buildings that
+# are gone, and the places of the buildings that OpenStreetMap does not draw.
+# New here: the Umayyad Mosque (umayyad), the square stone minarets of Syria (syrian) and the slim top of the Minaret
+# of Jesus (needle).
+
+# The temple, the church and the Umayyad Mosque
+- {id: zeus-temple, name: Temple of Zeus, earlier: [Temple of Hadad, "165 BCE"], at: [33.51157, 36.30666], turn: 85, rank: 2, evidence: inferred,
+   shape: {kind: temple, width: 20, depth: 36, podium: 2, column: 10, front: 6},
+   phases: [["999 BCE", "165 BCE", early, {kind: court, width: 60, depth: 90, height: 6, porch: 4}], ["165 BCE", 14, whole]],
+   built: "Aramaean temple from the early first millennium BCE, made a temple of Zeus in the 2nd century BCE",
+   text: "The Aramaeans worshipped Hadad, the god of storms and rain, here. Under the Seleucid kings he became Zeus. Nothing of the temple has been found, so its plan is an estimate: a walled court with a small shrine.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: jupiter-temple, name: Temple of Jupiter, at: [33.51157, 36.30666], turn: 85, rank: 1, evidence: inferred,
+   shape: {kind: temple, width: 32, depth: 56, podium: 3, column: 15, front: 6, around: true},
+   phases: [[14, 391, whole]], built: "1st century, with works until the 4th century",
+   text: "The Romans rebuilt the old temple for Jupiter, the god of the sky, and it became one of the largest temples of Roman Syria. The shrine stood in the middle of the inner court. Its size and plan are not known.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: temenos, name: Inner court of the Temple of Jupiter, at: [33.51157, 36.30666], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 100, depth: 157, height: 13, porch: 8},
+   phases: [[14, 705, whole]], built: "finished soon after 14",
+   text: "A walled court with porticoes inside and a tower at each corner. Its walls still stand as the outer walls of the Umayyad Mosque.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: peribolos, name: Outer court of the Temple of Jupiter, at: [33.51157, 36.30700], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 9, light: true, square: true, town: true,
+     towers: [[33.50999, 36.30530, 6, 11], [33.50999, 36.30870, 6, 11], [33.51315, 36.30870, 6, 11], [33.51315, 36.30530, 6, 11]]},
+   phases: [[50, 705, whole]], built: "in stages, finished in the middle of the 1st century",
+   text: "A second walled court around the first, with porticoes and a market inside. Parts of its gates and columns stand among the markets around the mosque. A plan of 1921 gives it about 350 by 450 metres. Its line is not known and is drawn between the two gates that stand.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: west-propylaeum, name: Western gate of the Temple of Jupiter, at: [33.51148, 36.30530], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 30, depth: 8, height: 18, openings: 3},
+   phases: [[50, 705, whole], [705, now, ruin, {kind: arch, width: 16, depth: 3, height: 13, openings: 1}]], built: "1st to 3rd century",
+   text: "Columns and an arch of the temple's western gate stand where the Hamidiyya market opens onto the square before the mosque.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: east-propylaeum, name: Eastern gate of the Temple of Jupiter, at: [33.51150, 36.30870], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 34, depth: 10, height: 18, openings: 3},
+   phases: [[50, 705, whole], [705, now, ruin, {kind: arch, width: 12, depth: 3, height: 11, openings: 1}]], built: "middle of the 1st century",
+   text: "The main entrance of the temple was on the east, at the end of a street with columns from the agora. Some of its remains stand on the way to the Qaymariyya quarter. Its place is an estimate.", wiki: "Temple_of_Jupiter,_Damascus"}
+- {id: john-church, name: Church of St John the Baptist, at: [33.51157, 36.30666], turn: 265, rank: 2, evidence: inferred,
+   shape: {kind: church, width: 32, depth: 64, height: 18, atrium: 20},
+   phases: [[391, 705, whole]], built: "about 391, under the emperor Theodosius I",
+   text: "The temple became a church that held a relic said to be the head of John the Baptist. After 634 Muslims prayed in part of the court beside it. Where in the court the church stood is debated.", wiki: Umayyad_Mosque}
+- {id: umayyad-mosque, name: Umayyad Mosque, osm: w315255977, turn: 355, rank: 1, evidence: standing,
+   shape: {kind: umayyad, width: 157, depth: 100, height: 15, court: [122, 50], hall: 37, dome: {diameter: 16, top: 36},
+     minarets: [{at: [75, -46], height: 77, style: needle}, {at: [-75, -46], height: 50, style: mamluk}, {at: [0, 48], height: 45, style: syrian}]},
+   phases: [[715, 831, whole, {kind: umayyad, width: 157, depth: 100, height: 15, court: [122, 50], hall: 37, dome: {diameter: 16, top: 36},
+       minarets: [{at: [75, -46], height: 30, style: syrian}, {at: [-75, -46], height: 30, style: syrian}]}],
+     [831, 1488, whole, {kind: umayyad, width: 157, depth: 100, height: 15, court: [122, 50], hall: 37, dome: {diameter: 16, top: 36},
+       minarets: [{at: [75, -46], height: 60, style: syrian}, {at: [-75, -46], height: 30, style: syrian}, {at: [0, 48], height: 45, style: syrian}]}],
+     [1488, now, whole]],
+   built: "705 to 715, for the caliph al-Walid I",
+   text: "One of the oldest and largest mosques, built inside the walls of the Roman temple court. Its prayer hall has three aisles under a gabled roof, and the Dome of the Eagle over the middle. Fires in 1069, 1401 and 1893 burned much of it, and it was rebuilt each time. The Minaret of the Bride dates from 831, the Minaret of Jesus is where Jesus is to come down at the end of time, and Qaitbay built the third minaret in 1488.", wiki: Umayyad_Mosque}
+- {id: treasury-dome, name: Dome of the Treasury, at: [33.51170, 36.30608], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: tholos, diameter: 6, height: 11, columns: 8},
+   phases: [[789, now, whole]], built: "789, for the Abbasid governor Fadl ibn Salih, by most accounts",
+   text: "A small eight-sided room covered in mosaics, raised on eight Roman columns in the mosque's court. The mosque's money was kept in it.", wiki: Qubbat_al-Khazna}
+- {id: clock-dome, name: Dome of the Clock, at: [33.51170, 36.30724], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: tholos, diameter: 6, height: 10, columns: 8},
+   phases: [[790, now, whole]], built: "perhaps late 8th century",
+   text: "The eight-sided pavilion on the east side of the court, the twin of the Dome of the Treasury.", wiki: Umayyad_Mosque}
+- {id: khadra-palace, name: Khadra Palace, at: [33.51083, 36.30611], turn: 355, rank: 2, evidence: inferred,
+   shape: {kind: cairene, width: 80, depth: 50, height: 11, court: [36, 20], colour: brick, domes: [{at: [0, -12], diameter: 14, top: 30, style: green}]},
+   phases: [[650, 1000, whole]], built: "for Mu'awiya, while he was governor of Syria under the caliph Uthman",
+   text: "The palace of the Umayyad caliphs, behind the mosque's prayer niche, with its stables, mint and prison around it. It had a green dome, walls of baked brick and floors of marble among gardens. It was probably destroyed in the 10th or 11th century, and no trace of it is known, so its plan is an estimate.", wiki: Khadra_Palace}
+- {id: saladin-tomb, name: Mausoleum of Saladin, osm: w1265266352, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 14, depth: 14, height: 9, colour: stone, domes: [{at: [0, 0], diameter: 9, top: 17, style: ribbed}]},
+   phases: [[1196, now, whole]], built: "1196",
+   text: "Saladin, the sultan who took Jerusalem from the crusaders, lies in a small domed tomb in a garden beside the mosque's north wall. Beside his wooden coffin stands a marble one, given by the sultan Abdulhamid II and restored by the German emperor Wilhelm II.", wiki: Mausoleum_of_Saladin}
+
+# The Roman city and its gates
+- {id: bab-sharqi, name: Bab Sharqi, osm: w1419157519, turn: 85, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 22, depth: 5, height: 12, openings: 3}, phases: [[200, now, whole]], built: "about 200",
+   text: "The Eastern Gate, which the Romans gave to the Sun. It is the only Roman gate of the city that still stands, and the only one with its three passages, a wide one for carts and two for people on foot.", wiki: Bab_Sharqi}
+- {id: roman-arch, name: Roman arch on Straight Street, at: [33.50925, 36.31370], turn: 85, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 3, height: 10, openings: 1}, phases: [[200, now, whole]], built: "Roman",
+   text: "An arch of the Roman colonnaded street that runs 1,500 metres across the walled city from Bab al-Jabiya to Bab Sharqi. Its place here is an estimate.", wiki: Straight_Street}
+- {id: midhat-souq, name: Midhat Pasha Souq, at: [33.50867, 36.30508], turn: 85, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 12, depth: 354, height: 9, spans: 1}, phases: [[1878, now, whole]], built: "renewed and named in 1878",
+   text: "The covered western part of Straight Street, the Roman main street. It took the name of the Ottoman governor Midhat Pasha in 1878.", wiki: Midhat_Pasha_Souq}
+- {id: bab-tuma, name: Bab Tuma, osm: w999242810, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 10, height: 12}, phases: [[200, now, whole]], built: "Roman in origin, rebuilt in the Middle Ages",
+   text: "The Gate of Thomas, which the Romans gave to Venus. The Christian quarter inside it takes its name.", wiki: Bab_Tuma}
+- {id: bab-salam, name: Bab al-Salam, at: [33.51417, 36.31028], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 13, depth: 10, height: 11}, phases: [[200, now, whole]], built: "Roman in origin, rebuilt in the Middle Ages",
+   text: "The Gate of Peace on the north wall, which the Romans gave to the Moon.", wiki: Bab_al-Salam}
+- {id: bab-faradis, name: Bab al-Faradis, at: [33.51375, 36.30667], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 13, depth: 10, height: 11}, phases: [[200, now, whole]], built: "Roman in origin, rebuilt in the Middle Ages",
+   text: "The Gate of the Paradises, after the orchards outside it. The Romans gave it to Mercury.", wiki: Bab_al-Faradis}
+- {id: bab-faraj, name: Bab al-Faraj, at: [33.513327, 36.303582], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 12, height: 11}, phases: [[1155, now, whole]], built: "after 1154, for Nur al-Din",
+   text: "The Gate of Deliverance, a double gate over a branch of the Barada along the north wall. It is the only gate of the city built entirely after the Muslim conquest that still stands.", wiki: "Bab_al-Faraj_(Damascus)"}
+- {id: bab-jabiya, name: Bab al-Jabiya, at: [33.508125, 36.30167], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 15, depth: 12, height: 12},
+   phases: [[200, 1172, whole, {kind: gate, width: 24, depth: 10, height: 11, tower: 7}], [1172, now, whole]], built: "Roman, rebuilt in 1171 to 1172",
+   text: "The main gate on the west, which the Romans gave to Mars. The Roman gate had three passages, and Nur al-Din rebuilt it. The Ayyubids and the Mamluks renewed it again.", wiki: Bab_al-Jabiyah}
+- {id: bab-saghir, name: Bab al-Saghir, at: [33.50611, 36.30639], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 13, depth: 10, height: 11},
+   phases: [[200, 1156, whole, {kind: gate, width: 14, depth: 8, height: 10, tower: 6}], [1156, now, whole]], built: "Roman, refortified about 1156",
+   text: "The Small Gate, the main way south in the Middle Ages. The Romans gave it to Jupiter. Nur al-Din made it stronger, and the great cemetery lies outside it.", wiki: Bab_al-Saghir}
+- {id: bab-kisan, name: Bab Kisan, at: [33.50639, 36.31528], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 13, depth: 10, height: 11}, phases: [[200, now, whole]], built: "Roman",
+   text: "The gate on the southeast, which the Romans gave to Saturn. By tradition Paul escaped from Damascus here, let down from the wall in a basket.", wiki: Bab_Kisan}
+
+# The citadel
+- {id: citadel, name: Citadel of Damascus, at: [33.51183, 36.30218], turn: 355, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 13, square: true, light: true, town: true, towers: [[33.51237, 36.30085, 22, 25], [33.51244, 36.30147, 18, 22], [33.51250, 36.30208, 18, 22], [33.51256, 36.30270, 18, 22],
+     [33.51263, 36.30331, 22, 25], [33.51218, 36.30338, 18, 22], [33.51173, 36.30344, 18, 22], [33.51129, 36.30351, 22, 25], [33.51122, 36.30289, 18, 22],
+     [33.51116, 36.30228, 18, 22], [33.51110, 36.30166, 18, 22], [33.51103, 36.30105, 22, 25]]},
+   phases: [[1078, 1203, whole, {kind: fort, wall: 9, square: true, light: true, town: true, towers: [[33.51230, 36.30103, 12, 15], [33.51252, 36.30316, 12, 15], [33.51136, 36.30333, 12, 15], [33.51114, 36.30120, 12, 15]]}],
+     [1216, 1759, whole, {kind: fort, wall: 13, square: true, light: true, town: true, towers: [[33.51237, 36.30085, 22, 25], [33.51244, 36.30147, 18, 22], [33.51250, 36.30208, 18, 22], [33.51256, 36.30270, 18, 22],
+       [33.51263, 36.30331, 22, 25], [33.51218, 36.30338, 18, 22], [33.51173, 36.30344, 18, 22], [33.51129, 36.30351, 22, 25], [33.51122, 36.30289, 18, 22],
+       [33.51116, 36.30228, 18, 22], [33.51110, 36.30166, 18, 22], [33.51103, 36.30105, 22, 25], [33.51148, 36.30098, 18, 20], [33.51193, 36.30092, 18, 20]]}],
+     [1759, now, whole]],
+   built: "1076 to 1078, rebuilt by al-Adil from 1203 to 1216",
+   text: "A castle on flat ground in the northwest corner of the walls, about 230 by 150 metres. The Turkman warlord Atsiz began the first one. Al-Adil, Saladin's brother, pulled it down and built a larger one with square towers 15 to 25 metres high, strong enough for the new trebuchets. Of its 14 towers, the earthquake of 1759 brought down the two on the west. The plan of the first castle is an estimate.", wiki: Citadel_of_Damascus}
+- {id: saladin-statue, name: Statue of Saladin, at: [33.51175, 36.30058], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1993, now, whole]], built: "1993, by the sculptor Abdallah al-Sayed",
+   text: "A large bronze of Saladin on horseback before the citadel, unveiled 800 years after his death.", wiki: Statue_of_Saladin}
+- {id: hamidiyya, name: Al-Hamidiyah Souq, at: [33.51115, 36.30324], turn: 85, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 15, depth: 472, height: 10, spans: 1}, phases: [[1780, now, whole]], built: "about 1780, extended in the late 19th century",
+   text: "The largest market of the city, under a tall iron roof, along the south side of the citadel. It follows the Roman way to the Temple of Jupiter and ends at its columns.", wiki: Al-Hamidiyah_Souq}
+
+# Zengid, Ayyubid and Mamluk buildings in the walls
+- {id: bimaristan-nuri, name: Nur al-Din Bimaristan, osm: w371955797, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 42, height: 9, court: [20, 16], plan: iwans, colour: stone, domes: [{at: [0, 17], diameter: 8, top: 15, style: carved}]},
+   phases: [[1154, now, whole]], built: "1154, enlarged about 1242",
+   text: "A hospital founded by Nur al-Din, where doctors also taught. Its gate has a dome of honeycomb vaulting. It was restored in 1975 and holds a museum of medicine and science.", wiki: Nur_al-Din_Bimaristan}
+- {id: nuriyya, name: Nur al-Din Madrasa, at: [33.50990, 36.30540], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 30, height: 9, court: [12, 10], colour: stone, domes: [{at: [-7, 8], diameter: 7, top: 15, style: carved}, {at: [6, 8], diameter: 5, top: 12, style: carved}]},
+   phases: [[1167, now, whole]], built: "1167",
+   text: "The school where Nur al-Din is buried, under a dome of honeycomb vaulting, the first such tomb and school in Damascus. Its place here is an estimate.", wiki: Nur_al-Din_Madrasa}
+- {id: adiliyya, name: Adiliyya Madrasa, at: [33.51236, 36.30472], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 36, depth: 40, height: 10, court: [20, 18], plan: iwans, colour: stone, domes: [{at: [-10, 12], diameter: 8, top: 16, style: plain}]},
+   phases: [[1215, now, whole]], built: "founded in 1215 by the sultan al-Adil",
+   text: "The school and tomb of al-Adil, Saladin's brother. The first national museum opened in it in 1919, and the Arabic Language Academy has it today.", wiki: Al-Adiliyah_Madrasa}
+- {id: zahiriyya, name: Zahiriyya Library, at: [33.51236, 36.30514], turn: 175, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 34, height: 11, court: [16, 14], portal: 14, colour: stone, domes: [{at: [-8, -10], diameter: 9, top: 18, style: plain}]},
+   phases: [[1277, now, whole]], built: "1277 to 1281",
+   text: "The tomb of the Mamluk sultan Baybars, who drove the Mongols and the crusaders out of Syria. It has a portal of honeycomb vaulting and stones of two colours. The school's library opened to the public in 1876 or 1877.", wiki: Zahiriyya_Library}
+- {id: jaqmaqiyya, name: Jaqmaqiyya Madrasa, osm: w1027519539, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 15, depth: 15, height: 10, stripes: true, colour: stone, domes: [{at: [0, -2], diameter: 8, top: 16, style: plain}]},
+   phases: [[1421, now, whole]], built: "1421",
+   text: "A small Mamluk school and tomb north of the Umayyad Mosque, built for Jaqmaq, governor of Damascus. Today it is a museum of Arabic writing.", wiki: Old_city_of_Damascus}
+- {id: sibaiyya, name: Sibaiyya Madrasa, osm: w1247970672, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 40, height: 11, stripes: true, colour: stone,
+     domes: [{at: [-8, -8], diameter: 8, top: 17, style: plain}], minarets: [{at: [12, 16], height: 34, style: mamluk}]},
+   phases: [[1515, now, whole]], built: "early 16th century",
+   text: "A school, mosque and tomb of the last years of Mamluk rule, also called Jami al-Jawami.", wiki: Al-Sibaiyah_Madrasa}
+- {id: hammam-nur-al-din, name: Hammam Nur al-Din, osm: w318156607, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: flat, vaults: 5}, phases: [[1169, now, whole]], built: "12th century",
+   text: "A public bath named after Nur al-Din, on the market street between the Umayyad Mosque and Straight Street.", wiki: Old_city_of_Damascus}
+- {id: qaymariyya, name: Qaymariyya Madrasa, at: [33.51190, 36.30860], turn: 355, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 28, depth: 30, height: 9, court: [14, 12], colour: stone, domes: [{at: [-8, -8], diameter: 7, top: 14, style: plain}]},
+   phases: [[1250, 1900, whole]], built: "13th century, for the Ayyubid emir al-Qaymari",
+   text: "The great school of the emir al-Qaymari, which gave its name to the quarter east of the mosque. Its place, its plan and when it went are estimates.", wiki: Qaymariyya}
+
+# Outside the walls in the Middle Ages
+- {id: tawba, name: Al-Tawba Mosque, osm: w1127507861, turn: 349, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 38, depth: 62, height: 10, court: [30, 28], colour: stone, minarets: [{at: [15, 28], height: 30, style: syrian}]},
+   phases: [[1235, now, whole]], built: "1231 to 1235, for the Ayyubid al-Ashraf Musa",
+   text: "The Mosque of Repentance, built where an inn of ill fame had stood. It is called the Small Umayyad Mosque for its gabled prayer hall like the great one's.", wiki: "Al-Tawba_Mosque_(Damascus)"}
+- {id: tankiz, name: Tankiz Mosque, at: [33.51194, 36.29750], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 50, height: 10, court: [26, 20], colour: stone, minarets: [{at: [0, 25], height: 36, style: syrian}]},
+   phases: [[1318, now, whole]], built: "1317 to 1318, rebuilt in 1951",
+   text: "Built by Tankiz, the Mamluk governor of Syria, west of the citadel. Ibrahim Pasha of Egypt made it a barracks in 1831, and the French a military school. It was rebuilt in 1951, and only two portals and the northern minaret are old.", wiki: Tankiz_Mosque}
+- {id: yalbugha, name: Yalbugha Mosque, osm: w318160662, turn: 350, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 44, height: 14, colour: white, domes: [{at: [0, -6], diameter: 16, top: 30, style: plain}], minarets: [{at: [16, 18], height: 50, style: ottoman}]},
+   phases: [[1347, 1974, whole, {kind: cairene, width: 42, depth: 40, height: 9, court: [24, 18], colour: stone, minarets: [{at: [15, 18], height: 30, style: syrian}]}],
+     [2014, now, whole]],
+   built: "1264 or 1346 to 1347, a new mosque on the site in 2014",
+   text: "A Mamluk mosque around a court on the Barada, entered by three portals of honeycomb vaulting. Ibrahim Pasha made it a biscuit factory. It was pulled down in 1974, and a new mosque of another plan opened here in 2014.", wiki: Yalbugha_Mosque}
+- {id: jarrah, name: Jarrah Mosque, at: [33.50528, 36.30556], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 36, height: 9, court: [20, 16], colour: stone, minarets: [{at: [12, 17], height: 24, style: syrian}]},
+   phases: [[1182, now, whole]], built: "1182, later rebuilt",
+   text: "A mosque of the cemetery outside Bab al-Saghir, built under Saladin and renewed by Jarrah al-Mudahhi, whose name it keeps.", wiki: Jarrah_Mosque}
+- {id: bab-musalla, name: Bab al-Musalla Mosque, at: [33.50050, 36.30119], turn: 345, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 36, height: 10, court: [24, 16], colour: stone, minarets: [{at: [13, 17], height: 28, style: syrian}]},
+   phases: [[1210, now, whole]], built: "1209 to 1210, for the sultan al-Adil, with a dome added in 1217",
+   text: "Damascus held its prayers of the feast days on this open ground at the edge of the city from the Muslim conquest on. Al-Adil gave it a mosque, at first only walls and a niche without a roof.", wiki: Bab_Musalla_Mosque}
+
+# Salihiyya, on the slope of Qasioun
+- {id: hanabila, name: Hanabila Mosque, at: [33.53139, 36.28944], turn: 345, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 44, height: 9, court: [30, 20], colour: stone, minarets: [{at: [0, 22], height: 26, style: syrian}]},
+   phases: [[1208, now, whole]], built: "in use by 1208, the minaret finished about 1210",
+   text: "The first mosque for Friday prayers outside the walls, founded by Abu Umar ibn Qudama with help from the emir Gökböri. It is built like a small Umayyad Mosque, with a gabled prayer hall.", wiki: Hanabila_Mosque}
+- {id: rukniyya, name: Rukniyya Madrasa, osm: w204085964, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 17, depth: 17, height: 9, colour: stone, domes: [{at: [0, -2], diameter: 8, top: 16, style: ribbed}], minarets: [{at: [6, 6], height: 22, style: syrian}]},
+   phases: [[1224, now, whole]], built: "1224",
+   text: "A school and tomb under a ribbed dome, built for the Ayyubid emir Rukn al-Din Mankuris.", wiki: Al-Rukniyah_Madrasa}
+- {id: qaymari-bimaristan, name: Bimaristan al-Qaymari, at: [33.52960, 36.28990], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 30, height: 9, court: [14, 12], plan: iwans, colour: stone}, phases: [[1256, now, whole]], built: "1248 to 1256",
+   text: "A hospital of the emir al-Qaymari in Salihiyya, around a court with four halls open onto it. Its place here is an estimate.", wiki: Salihiyya}
+- {id: ibn-arabi, name: Mosque of Ibn Arabi, at: [33.52944, 36.28806], turn: 345, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 46, height: 10, court: [26, 18], colour: stone, domes: [{at: [-12, -14], diameter: 9, top: 18, style: green}], minarets: [{at: [14, 20], height: 32, style: syrian}]},
+   phases: [[1518, now, whole]], built: "1518, for the sultan Selim I",
+   text: "Selim I built this mosque and kitchen for the poor over the tomb of the mystic Ibn Arabi on his way back from conquering Egypt. It is the first Ottoman building in Syria, though built in the local manner.", wiki: Salimiyya_Takiyya}
+
+# Ottoman Damascus
+- {id: takiyya, name: Sulaymaniyya Takiyya, osm: w1094781900, turn: 351, rank: 1, evidence: standing,
+   shape: {kind: mosque, width: 30, depth: 22, height: 12, dome: 15, top: 28, court: [60, 45], minarets: [{at: [-17, 12], height: 42, galleries: 1}, {at: [17, 12], height: 42, galleries: 1}]},
+   phases: [[1559, now, whole]], built: "1554 to 1559, to plans by Mimar Sinan",
+   text: "Suleiman the Magnificent's mosque, kitchens and rooms for pilgrims on the way to Mecca, on the bank of the Barada. Mimar Sinan drew it, and local builders built it on the ground of Baybars' palace, which Timur's army had destroyed. Its two slim minarets and lead domes are in the style of Istanbul.", wiki: Sulaymaniyya_Takiyya}
+- {id: selimiyya-madrasa, name: Selimiyya Madrasa, osm: w38350835, turn: 351, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: lead, vaults: 6}, phases: [[1566, now, whole]], built: "1566 to 1567",
+   text: "The school added east of the Takiyya, perhaps on Suleiman's orders just before his death. It took the name of his son Selim II. Its rooms are under small domes around a court.", wiki: Sulaymaniyya_Takiyya}
+- {id: murad-pasha, name: Murad Pasha Mosque, osm: w204370384, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 15, depth: 15, height: 9, dome: 10, top: 17, colour: stone, minarets: [{at: [8, 8], height: 26}]},
+   phases: [[1568, now, whole]], built: "1568",
+   text: "A mosque with a central dome built by the governor Murad Pasha in the Midan. It served the Naqshbandi order of Sufis and is also called the Naqshabandi Mosque.", wiki: Al-Naqshabandi_Mosque}
+- {id: lala-mustafa, name: Lala Mustafa Pasha Mosque, osm: w1238419382, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 22, depth: 20, height: 10, dome: 12, top: 20, colour: stone, minarets: [{at: [12, 10], height: 30}]},
+   phases: [[1570, now, whole]], built: "16th century",
+   text: "Named after Lala Mustafa Pasha, governor of Damascus and later grand vizier, who led the Ottoman conquest of Cyprus.", wiki: Lala_Mustafa_Pasha}
+- {id: darwish-pasha, name: Darwish Pasha Mosque, at: [33.509444, 36.300278], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 20, depth: 20, height: 10, dome: 12, top: 20, court: [22, 16], colour: stone, minarets: [{at: [11, 10], height: 32}]},
+   phases: [[1574, now, whole]], built: "1574",
+   text: "Built by Darwish Pasha, the Ottoman governor of Damascus.", wiki: Darwish_Pasha_Mosque}
+- {id: khan-harir, name: Khan al-Harir, at: [33.51028, 36.30556], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 48, depth: 40, height: 10, courts: 1, wing: 10, colour: travertine, roof: flat}, phases: [[1573, now, whole]], built: "1573",
+   text: "The Silk Khan, an inn and storehouse of the silk merchants around a court.", wiki: "Khan_al-Harir_(Damascus)"}
+- {id: sinan-pasha, name: Sinan Pasha Mosque, osm: w408478747, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 24, depth: 22, height: 11, dome: 14, top: 24, court: [24, 18], colour: stone, minarets: [{at: [13, 11], height: 38}]},
+   phases: [[1590, now, whole]], built: "1590",
+   text: "Built by Sinan Pasha, governor of Damascus and grand vizier, who led the Ottoman conquest of Yemen. It is built in courses of black and white stone, and its round minaret is covered in green glazed brick.", wiki: "Sinan_Pasha_Mosque_(Damascus)"}
+- {id: mawlawiyya, name: Mawlawiyya Takiyya, osm: w318160659, turn: 350, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 20, depth: 20, height: 9, dome: 12, top: 18, colour: stone, minarets: [{at: [11, 10], height: 26}]},
+   phases: [[1585, now, whole]], built: "late 16th century",
+   text: "The lodge of the Mevlevi order, the whirling dervishes, with a domed mosque where they held their turning ceremony.", wiki: Sulaymaniyya_Takiyya}
+- {id: khan-sulayman, name: Khan Sulayman Pasha, at: [33.50840, 36.30569], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 48, depth: 44, height: 13, court: [28, 22], colour: stone, stripes: true},
+   phases: [[1736, now, whole]], built: "1736",
+   text: "An inn for merchants with two floors of rooms around a court. After its restoration in 2025 it became a hotel.", wiki: Khan_Sulayman_Pasha}
+- {id: azm-palace, name: Azm Palace, osm: w102768609, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[1749, now, whole]], built: "1749",
+   text: "The house of As'ad Pasha al-Azm, governor of Damascus, around courts with fountains and orange trees. It held the French Institute under the Mandate, and today it is the Museum of Arts and Popular Traditions.", wiki: Al-Azm_Palace}
+- {id: khan-asad, name: Khan As'ad Pasha, osm: w30806993, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat, storey: 6.5,
+     domes: [{at: [-14, -14], diameter: 11, top: 22}, {at: [0, -14], diameter: 11, top: 22}, {at: [14, -14], diameter: 11, top: 22},
+       {at: [-14, 0], diameter: 11, top: 22}, {at: [0, 0], diameter: 11, top: 22}, {at: [14, 0], diameter: 11, top: 22},
+       {at: [-14, 14], diameter: 11, top: 22}, {at: [0, 14], diameter: 11, top: 22}, {at: [14, 14], diameter: 11, top: 22}]},
+   phases: [[1752, now, whole]], built: "1751 to 1752",
+   text: "The largest inn for caravans in the old city, built by As'ad Pasha al-Azm on the spice market. Nine domes on four piers cover its court, in stripes of black and white stone. Caravans came here from Baghdad, Mosul, Aleppo and Beirut.", wiki: "Khan_As'ad_Pasha"}
+- {id: beit-farhi, name: Bayt Farhi, osm: w1063078415, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat}, phases: [[1750, now, whole]], built: "18th century",
+   text: "The house of the Farhi family, Jewish bankers to the governors of Damascus, in the Jewish quarter.", wiki: Jewish_Quarter_of_Damascus}
+- {id: maktab-anbar, name: Maktab Anbar, osm: w1121082106, turn: 355, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat}, phases: [[1867, now, whole]], built: "mid-19th century",
+   text: "A house around three courts built by a Jewish merchant named Anbar. The Ottoman government took it when he went bankrupt and made it a school. Many of Syria's nationalist leaders were its pupils.", wiki: Maktab_Anbar}
+
+# Churches and the synagogue
+- {id: ananias, name: Chapel of Saint Ananias, at: [33.51139, 36.31750], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: crossed, width: 8, depth: 12, height: 5, dome: 3, top: 8}, phases: [[500, now, whole]], built: "a church of the 5th or 6th century, found in 1921",
+   text: "An underground chapel said to be the house of Ananias, who baptised Paul here. Digging in 1921 found a Byzantine church.", wiki: Saint_Ananias_House}
+- {id: mariamite, name: Mariamite Cathedral, at: [33.50944, 36.31139], turn: 175, rank: 2, evidence: standing,
+   shape: {kind: church, width: 22, depth: 40, height: 14, facade: true, towers: 28}, phases: [[1863, now, whole]], built: "rebuilt in 1863",
+   text: "The seat of the Greek Orthodox Church of Antioch on Straight Street. The caliph al-Walid gave the church back to the Christians in 706 in return for St John's. It was burned with most of the Christian quarter in 1860 and rebuilt three years later.", wiki: Mariamite_Cathedral_of_Damascus}
+- {id: dormition, name: Cathedral of Our Lady of the Dormition, osm: w1419157517, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: church, width: 26, depth: 46, height: 14, towers: 26}, phases: [[1834, now, whole]], built: "1834",
+   text: "The cathedral of the Melkite Greek Catholic Church in Damascus, also called the Olive Church.", wiki: Cathedral_of_Our_Lady_of_the_Dormition}
+- {id: st-paul-chapel, name: Chapel of Saint Paul, osm: w1297164084, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: church, width: 12, depth: 22, height: 10, towers: 18}, phases: [[1939, now, whole]], built: "consecrated in 1939",
+   text: "A chapel built into Bab Kisan, with stones of the old gate, where by tradition Paul was let down from the wall in a basket.", wiki: Chapel_of_Saint_Paul}
+- {id: jobar-synagogue, name: Jobar Synagogue, at: [33.52600, 36.33508], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 30, height: 9, style: plaster},
+   phases: [[1000, 2014, whole], [2014, now, ruin, {kind: block, width: 18, depth: 30, height: 3, style: plaster}]],
+   built: "ancient, already old in the 1490s",
+   text: "A synagogue over a cave where by tradition the prophet Elijah hid, a place of Jewish pilgrimage for centuries. In the civil war it was hit by mortars and looted, and it was in ruins by May 2014. When it was first built is not known.", wiki: Jobar_Synagogue}
+
+# Shrines and cemeteries
+- {id: ruqayya, name: Sayyida Ruqayya Mosque, at: [33.51300, 36.30745], turn: 355, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 50, height: 12, court: [24, 18], colour: white,
+     domes: [{at: [0, -10], diameter: 12, top: 28, style: gold}], minarets: [{at: [-16, 22], height: 40, style: golden}, {at: [16, 22], height: 40, style: golden}]},
+   phases: [[1985, now, whole]], built: "1985",
+   text: "A Shia shrine over the grave of Ruqayya, the young daughter of Husayn, built in the Iranian manner with mirror and gold work. Its place here is an estimate.", wiki: Sayyida_Ruqayya_Mosque}
+- {id: bab-saghir-tombs, name: Tombs of Bab al-Saghir, at: [33.50440, 36.30330], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 12, depth: 12, height: 7, colour: white, domes: [{at: [0, 0], diameter: 8, top: 15, style: plain}]},
+   phases: [[1100, now, whole]], built: "from the 7th century on",
+   text: "The great cemetery south of the walls holds the graves of companions of the Prophet, of Bilal, the first muezzin, and of women of the Prophet's family. Many of them lie under small domes. This one stands for them, and its place is an estimate.", wiki: Bab_al-Saghir_Cemetery}
+- {id: sayyida-zaynab, name: Sayyida Zaynab Mosque, at: [33.44440, 36.34140], turn: 342, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 80, depth: 80, height: 13, court: [60, 50], colour: white,
+     domes: [{at: [0, -15], diameter: 16, top: 38, style: gold}], minarets: [{at: [-12, -2], height: 50, style: golden}, {at: [12, -2], height: 50, style: golden}]},
+   phases: [[1990, now, whole]], built: "1990",
+   text: "Twelver Shia hold that Zaynab, granddaughter of the Prophet, is buried here. Sunnis and Ismailis place her tomb in Cairo. The shrine has a gilded dome, and Iranian craftsmen tiled its two minarets and its court.", wiki: "Sayyida_Zaynab_Mosque,_Syria"}
+
+# The city of the late Ottoman Empire and the Mandate
+- {id: telegraph-column, name: Telegraph Column, at: [33.51275, 36.29798], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: column, height: 14, diameter: 1.2}, phases: [[1907, now, whole]], built: "early 1900s, designed by Raimondo D'Aronco",
+   text: "A column hung with imitation telegraph wires in the middle of Marjeh Square, put up for the telegraph line from Damascus to Mecca and Medina under the sultan Abdul Hamid II.", wiki: "Telegraph_Column_(Damascus)"}
+- {id: interior-ministry, name: Interior Ministry, osm: w35979213, turn: 175, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat, storey: 4.5}, phases: [[1900, now, whole]], built: "late 19th century",
+   text: "The Syrian Interior Ministry has its seat on Marjeh Square, which the Ottomans laid out in the late 19th century.", wiki: Marjeh_Square}
+- {id: abed-building, name: Abed Building, osm: w35979201, turn: 355, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: flat, storey: 4.5}, phases: [[1910, now, whole]], built: "about 1910",
+   text: "An office block on the south side of Marjeh Square, named after the al-Abed family.", wiki: Marjeh_Square}
+- {id: hejaz-station, name: Hejaz railway station, osm: w28843859, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, storey: 6}, phases: [[1913, now, whole]], built: "1913, designed by Fernando de Aranda",
+   text: "The station of the Hejaz Railway, which by 1909 ran to Medina for pilgrims. Its trains no longer leave from here, and its platforms are closed.", wiki: "Hejaz_railway_station,_Damascus"}
+- {id: parliament, name: People's Assembly Building, osm: w302750920, turn: 50, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: flat, storey: 5}, phases: [[1932, now, whole]], built: "1928 to 1932, with a new chamber in 1954",
+   text: "The house of Syria's parliament, built under the French Mandate where a cinema had burned. On 29 May 1945 French troops stormed it and shelled it, and it was left a burned shell. It was repaired and enlarged from 1947.", wiki: "People's_Assembly_Building_(Syria)"}
+- {id: national-museum, name: National Museum of Damascus, at: [33.51254, 36.29002], turn: 355, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 90, depth: 50, height: 12, courts: 1, wing: 14, colour: travertine, roof: flat}, phases: [[1936, now, whole]], built: "1936, opened in 1950, enlarged in 1953 and later",
+   text: "The largest museum of Syria, with finds from Mari, Ebla and Ugarit. Its entrance is the gate of the Umayyad palace of Qasr al-Hayr al-Gharbi, brought here from the desert.", wiki: National_Museum_of_Damascus}
+- {id: university, name: Damascus University, osm: w30805597, turn: 355, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat, storey: 4.5}, phases: [[1923, now, whole]], built: "the university was founded in 1923",
+   text: "The oldest and largest university of Syria, formed from a medical school of 1903 and a law school of 1913. This is its head office.", wiki: Damascus_University}
+
+# Modern Damascus
+- {id: abbasiyyin, name: Abbasiyyin Stadium, osm: w564473106, turn: 79, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 220, width: 165, height: 16, field: [105, 68]},
+   phases: [[1957, 1976, whole, {kind: stadium, length: 180, width: 120, height: 8, field: [105, 68]}], [1976, now, whole]],
+   built: "1957, enlarged in 1976",
+   text: "The home of Syria's national football team, enlarged for the Pan Arab Games of 1976. Pope John Paul II said mass here in 2001. It has been closed since 2013.", wiki: Abbasiyyin_Stadium}
+- {id: tishreen-stadium, name: Tishreen Stadium, osm: w5057870, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 190, width: 140, height: 10, field: [105, 68]}, phases: [[1976, now, whole]], built: "1976",
+   text: "Opened for the Pan Arab Games of 1976, with 12,000 seats.", wiki: Tishreen_Stadium}
+- {id: national-library, name: National Library of Syria, at: [33.51472, 36.27750], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: block, width: 100, depth: 60, height: 22, style: concrete}, phases: [[1983, now, whole]], built: "1978 to 1983",
+   text: "The national library, on Umayyad Square, opened in 1984.", wiki: National_Library_of_Syria}
+- {id: opera, name: Damascus Opera House, at: [33.51222, 36.27861], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: block, width: 120, depth: 90, height: 28, style: concrete}, phases: [[2004, now, whole]], built: "opened on 7 May 2004",
+   text: "The national opera house, on Umayyad Square. Hafez al-Assad planned it early in his rule, but it was built only in the 2000s.", wiki: Damascus_Opera_House}
+- {id: sword, name: Damascene Sword, osm: w289562439, turn: 42, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 22}, phases: [[1960, now, whole]], built: "about 1960",
+   text: "A tall sword of Damascus steel on a stand in the middle of Umayyad Square, a sign of the city.", wiki: Umayyad_Square}
+- {id: four-seasons, name: Four Seasons Hotel, osm: w843657651, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 82, wall: travertine, roof: flat, storey: 3.6}, phases: [[2005, now, whole]], built: "opened on 1 December 2005",
+   text: "A hotel of 297 rooms near the Barada, paid for by the Saudi prince Al-Waleed bin Talal.", wiki: Four_Seasons_Hotel_Damascus}
+- {id: tishreen-palace, name: Tishreen Palace, osm: r71812, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat, storey: 5}, phases: [[1975, now, whole]], built: "before the 1980s",
+   text: "A presidential palace in Rabwa, below Mount Qasioun, where the Assad family lived until the palace on Mount Mezzeh was finished. After the fall of the regime in December 2024 it was looted, and many people came to see it.", wiki: Tishreen_Palace}
+- {id: peoples-palace, name: People's Palace, osm: r71797, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble, roof: flat, storey: 6}, phases: [[1990, now, whole]], built: "planned from 1979, finished in the early 1990s, designed by Kenzo Tange",
+   text: "The president's palace on the plateau of Mount Mezzeh, looking over the city. Opposition fighters entered it on 8 December 2024, and the new government uses it for meetings.", wiki: "People's_Palace_(Syria)"}
+- {id: unknown-soldier, name: Tomb of the Unknown Soldier, osm: w1120153082, turn: 113, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 37, depth: 24, height: 37}, phases: [[1985, now, whole]], built: "1985",
+   text: "A memorial to the Syrian soldiers killed in battle. Until the fall of the Assad regime the president came here each year on Martyrs' Day, 6 May.", wiki: "Tomb_of_the_Unknown_Soldier_(Damascus)"}
+- {id: october-panorama, name: October War Panorama, at: [33.53559, 36.32114], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 50, height: 22, surface: concrete}, phases: [[1998, now, whole]], built: "opened in 1998",
+   text: "A museum of the war of October 1973, from the Syrian point of view, built with help from North Korea. Large paintings show the battles, and tanks and aircraft of the war stand outside.", wiki: October_War_Panorama}
+- {id: qasioun-masts, name: Masts on Qasioun, at: [33.54520, 36.28650], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mast, diameter: 6, height: 110}, phases: [[1960, now, whole]], built: "from the 1960s",
+   text: "Radio and television masts on the top of Mount Qasioun, over the city. Public access to the summit was restricted until December 2024. The masts' place and height here are estimates.", wiki: Mount_Qasioun}
+
+# More schools and mosques of the Middle Ages
+- {id: qilijiyya, name: Qilijiyya Madrasa, at: [33.51000, 36.30660], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 22, depth: 24, height: 9, court: [10, 8], colour: stone, domes: [{at: [-5, -6], diameter: 7, top: 14, style: plain}]},
+   phases: [[1254, now, whole]], built: "1254",
+   text: "An Ayyubid school and tomb between the spice market and the Azm Palace. Its place here is an estimate.", wiki: Al-Qilijiyah_Madrasa}
+- {id: shamiyya, name: Shamiyya Madrasa, at: [33.51514, 36.29977], turn: 345, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 34, height: 9, court: [14, 12], colour: stone, domes: [{at: [-8, -8], diameter: 8, top: 16, style: ribbed}]},
+   phases: [[1190, now, whole]], built: "1190",
+   text: "An Ayyubid school and tomb in Sarouja, north of the walls, also called the Mu'azzamiyya.", wiki: Al-Shamiyah_al-Kubra_Madrasa}
+- {id: aqsab, name: Aqsab Mosque, at: [33.518041, 36.311198], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 30, height: 9, court: [14, 12], colour: stone, minarets: [{at: [9, 13], height: 22, style: syrian}]},
+   phases: [[1234, now, whole]], built: "1234",
+   text: "An Ayyubid mosque outside the north wall with a tomb that an inscription gives to seven companions of the Prophet. It is also called the Sadat Mosque.", wiki: Aqsab_Mosque}
+- {id: daqqaq, name: Daqqaq Mosque, osm: w204164753, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 48, height: 9, court: [24, 18], colour: stone, minarets: [{at: [15, 22], height: 28, style: syrian}]},
+   phases: [[1318, now, whole]], built: "1318",
+   text: "A Mamluk mosque on the long road of the Midan, also called the Karimi Mosque.", wiki: List_of_mosques_in_Damascus}
+- {id: manjak, name: Manjak Mosque, osm: w154057447, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 56, height: 9, court: [24, 20], colour: stone, minarets: [{at: [15, 26], height: 28, style: syrian}]},
+   phases: [[1370, now, whole]], built: "1370",
+   text: "A Mamluk mosque in the Midan, south of the walls.", wiki: List_of_mosques_in_Damascus}
+- {id: tawusiyya, name: Tawusiyya Mosque, osm: w320593406, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 26, height: 9, colour: stone, domes: [{at: [-6, -6], diameter: 7, top: 14, style: plain}]},
+   phases: [[1382, now, whole]], built: "1382",
+   text: "A Mamluk mosque in Sarouja, north of the walls.", wiki: List_of_mosques_in_Damascus}
+- {id: farisiyya, name: Farisiyya Mosque, osm: w318317344, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 32, depth: 58, height: 9, court: [18, 20], colour: stone, minarets: [{at: [12, 26], height: 26, style: syrian}]},
+   phases: [[1406, now, whole]], built: "1406",
+   text: "A Mamluk mosque in the old city, just south of the Umayyad Mosque.", wiki: List_of_mosques_in_Damascus}
+- {id: tawrizi, name: Tawrizi Mosque, osm: w881868080, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 22, depth: 26, height: 9, colour: stone, domes: [{at: [-5, -7], diameter: 7, top: 14, style: plain}], minarets: [{at: [8, 10], height: 26, style: syrian}]},
+   phases: [[1422, now, whole]], built: "1422",
+   text: "A Mamluk mosque and tomb in Qanawat, southwest of the walls, also written Teirouzi.", wiki: List_of_mosques_in_Damascus}
+- {id: hiwatiyya, name: Hiwatiyya Mosque, osm: w408474325, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 14, depth: 16, height: 8, colour: stone, minarets: [{at: [5, 6], height: 22, style: syrian}]},
+   phases: [[1481, now, whole]], built: "1481",
+   text: "A small Mamluk mosque in Shaghour, south of the walls.", wiki: List_of_mosques_in_Damascus}
+
+# The Jewish quarter and the Christian quarter
+- {id: elfrange, name: Elfrange Synagogue, at: [33.50790, 36.31160], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: block, width: 14, depth: 20, height: 8, style: plaster}, phases: [[1800, now, whole]], built: "date not known",
+   text: "A synagogue of the Jewish quarter between the houses of Liniado and Farhi. It is the last synagogue in Syria used by Jews for worship. Its place here is an estimate.", wiki: Elfrange_Synagogue}
+- {id: menarsha, name: Menarsha Synagogue, at: [33.50760, 36.31080], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: block, width: 16, depth: 24, height: 9, style: plaster}, phases: [[1850, now, whole]], built: "19th century",
+   text: "The Great Synagogue of Damascus. A bomb thrown into it during the Sabbath prayers on 5 August 1949 killed 12 people, and it has not been used as a synagogue since. Its place here is an estimate.", wiki: Menarsha_Synagogue}
+- {id: mamlouka, name: Beit al-Mamlouka, at: [33.51257, 36.31361], turn: 355, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 20, depth: 22, height: 9, courts: 1, wing: 6, colour: plaster, roof: flat}, phases: [[1650, now, whole]], built: "17th century, a hotel since 2005",
+   text: "A Damascene house of the 17th century around a court in Bab Tuma, restored as a small hotel.", wiki: Beit_al-Mamlouka_Hotel}
+
+# Shrines of Bab al-Saghir
+- {id: bilal-tomb, name: Tomb of Bilal, at: [33.50360, 36.30380], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 9, depth: 9, height: 6, colour: white, domes: [{at: [0, 0], diameter: 6, top: 12, style: plain}]},
+   phases: [[1100, now, whole]], built: "date not known",
+   text: "The grave of Bilal ibn Rabah, a freed slave who became the first muezzin of Islam, in the cemetery of Bab al-Saghir. Its place here is an estimate.", wiki: Bab_al-Saghir_Cemetery}
+- {id: ruus-shuhada, name: Maqam Ru'us al-Shuhada, at: [33.50420, 36.30280], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 16, depth: 18, height: 7, colour: white, domes: [{at: [0, -2], diameter: 8, top: 15, style: tiled}]},
+   phases: [[1100, now, whole]], built: "date not known",
+   text: "A Shia shrine in the cemetery of Bab al-Saghir where, by tradition, the heads of Husayn's companions killed at Karbala are kept. Its place here is an estimate.", wiki: Bab_al-Saghir_Cemetery}
+
+# The 20th century and after
+- {id: qadam-station, name: Qadam railway station, osm: w607472848, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1908, now, whole]], built: "early 1900s",
+   text: "A station of the Hejaz Railway in Qadam, on the southern edge of the city. After the Ottoman Empire fell it became one of the main stations of Damascus.", wiki: Qadam_railway_station}
+- {id: muhajreen-palace, name: Muhajreen Palace, osm: w1112172692, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: tiles, storey: 5}, phases: [[1904, now, whole]], built: "1902 to 1904, designed by Fernando de Aranda",
+   text: "Built for the governor Nazim Pasha on the slope of Qasioun. King Faisal lived here in 1920, and it became the first presidential palace of Syria, later a guest house of the state.", wiki: Muhajreen_Palace}
+- {id: decarpentry-fountain, name: Seven Fountains, at: [33.52058, 36.29607], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: tholos, diameter: 8, height: 7, columns: 7}, phases: [[1925, 1946, whole]], built: "1925",
+   text: "The French authorities put up a small dome over seven fountains here in memory of Captain Gaston Descarpentries. After independence it was removed, and the square kept the name of the seven fountains. Its shape here is an estimate.", wiki: "Sabaa_Bahrat_Square_(Damascus)"}
+- {id: baira-mosque, name: Baira Mosque, osm: w219102509, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 22, depth: 22, height: 10, dome: 12, top: 20, colour: stone, minarets: [{at: [12, 11], height: 32}]},
+   phases: [[1938, now, whole]], built: "1938, by Rashid Baira",
+   text: "A mosque on the Seven Fountains Square.", wiki: "Sabaa_Bahrat_Square_(Damascus)"}
+- {id: cinema-dimashq, name: Cinema Dimashq, at: [33.51324, 36.29449], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 45, height: 16, style: plaster}, phases: [[1943, now, whole]], built: "1943, by Toufik Chammas",
+   text: "One of the largest single cinemas of the Arab world, with 1,500 seats. It closed in 2005 and reopened in 2009 as Cinema City.", wiki: Cinemacity_Syria}
+- {id: havana-cafe, name: Havana Cafe, at: [33.51461, 36.29508], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 14, depth: 18, height: 7, style: plaster}, phases: [[1945, now, whole]], built: "1945",
+   text: "A cafe where politicians, officers, poets, writers and political refugees met.", wiki: Havana_Cafe}
+- {id: damascus-hospital, name: Damascus Hospital, at: [33.50025, 36.29596], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 120, depth: 40, height: 22, style: concrete}, phases: [[1947, now, whole]], built: "founded in 1947",
+   text: "One of the largest hospitals of Syria, also called al-Mujtahid. It is a teaching hospital of the Ministry of Health.", wiki: Damascus_Hospital}
+- {id: mezzeh-prison, name: Mezzeh prison, at: [33.50944, 36.25139], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 80, depth: 50, height: 9, courts: 1, wing: 12, colour: plaster, roof: flat}, phases: [[1925, 2000, whole]], built: "rebuilt by the French in the 1920s",
+   text: "A prison on the hill of Mezzeh over the city, for military and political prisoners. Torture there has been reported throughout its history. It was closed in September 2000, and about 600 prisoners were set free.", wiki: Mezzeh_prison}
+- {id: central-bank, name: Central Bank of Syria, osm: r11570463, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat, storey: 4}, phases: [[1956, now, whole]], built: "the bank opened in 1956",
+   text: "The central bank of Syria, on the Seven Fountains Square.", wiki: Central_Bank_of_Syria}
+- {id: mouwasat, name: Al-Mouwasat University Hospital, at: [33.51274, 36.26315], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 110, depth: 40, height: 26, style: concrete}, phases: [[1958, now, whole]], built: "founded in 1958",
+   text: "A teaching hospital of Damascus University, with about 1,700 doctors.", wiki: Al_Mouwasat_University_Hospital}
+- {id: fayhaa-stadium, name: Al-Fayhaa Stadium, osm: r16920667, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 130, height: 10, field: [105, 68]}, phases: [[1976, now, whole]], built: "1976",
+   text: "Opened for the Pan Arab Games of 1976. The national football team plays here, with 12,000 seats since 2020.", wiki: "Al-Fayhaa_Stadium_(Damascus)"}
+- {id: jalaa-stadium, name: Al-Jalaa Stadium, osm: r16920636, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 130, height: 10, field: [105, 68]}, phases: [[1976, now, whole]], built: "1976",
+   text: "The Liberation Stadium, home of the clubs al-Wahda and al-Majd, with 10,000 seats since 2020.", wiki: Al-Jalaa_Stadium}
+- {id: iman-mosque, name: Al-Iman Mosque, osm: w204175990, turn: 345, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 30, depth: 30, height: 12, dome: 16, top: 26, colour: white, minarets: [{at: [16, 15], height: 45}]},
+   phases: [[1970, now, whole]], built: "1970",
+   text: "A mosque in Mazraa. A suicide bomber killed at least 42 people here on 21 March 2013, among them the scholar Mohamed Said Ramadan al-Bouti.", wiki: "Al-Iman_Mosque_(Syria)"}
+- {id: far-falastin, name: Palestine Branch, at: [33.491501, 36.319008], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 40, height: 12, style: concrete}, phases: [[1969, now, whole]], built: "set up in 1969",
+   text: "A branch of military intelligence, first set up to deal with Palestinian groups. Former detainees of its prison have described torture and harsh conditions.", wiki: "Far'_Falastin"}
+- {id: barzah, name: Barzah research centre, osm: w1076631727, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 26, height: 12, style: concrete},
+   phases: [[1990, 2018, whole], [2018, now, ruin, {kind: block, width: 40, depth: 26, height: 3, style: concrete}]], built: "date not known, destroyed in April 2018",
+   text: "A centre of the state's Scientific Studies and Research Center. The United States, France and Britain said it was part of a chemical weapons programme and destroyed several of its buildings with missiles in April 2018.", wiki: Barzah_scientific_research_centre}
+- {id: flagpole, name: Flagpole of Tishreen Park, at: [33.51685, 36.26875], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mast, diameter: 2, height: 110}, phases: [[2010, now, whole]], built: "July 2010",
+   text: "A flagpole 110 metres high in the city's largest park. A new Syrian flag was raised on it in 2025. Its place in the park here is an estimate.", wiki: Umayyads_Park}
