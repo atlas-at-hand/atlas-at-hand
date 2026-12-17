@@ -294,3 +294,19 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-peru-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
+
+### openstreetmap-madrid-2026
+
+- The Community of Madrid from Geofabrik, as it was on 1 January 2026, 80 MB. The Manzanares is a `waterway=river` line named Río Manzanares, with `tunnel` where it runs under roads. The Four Towers are mapped by their names of 2026: Torre Cepsa is Torre Moeve.
+
+### catastro-buildings-madrid-2026
+
+- The Spanish cadastre's INSPIRE buildings, one zip per municipality, at a URL with the cadastre's own number and name (28900-MADRID, not INE's 28079). Inside are GML 3.2 files of buildings and building parts in ETRS89 / UTM zone 30 north, encoded as ISO-8859-1. Patios are holes in the outlines.
+- A building has `bu-core2d:beginning`, the year of construction, which for old buildings is often the year of a thorough renovation or a round year: in the old town many say 1900. `derivations/madrid/modern.py` draws a year for those. `bu-ext2d:currentUse` gives its use (1_residential, 3_industrial, 4_1_office and so on).
+- A part's id is its building's id with `_partN` after it, and it has `numberOfFloorsAboveGround`. Parts below the ground have none above it. A few parts meet their building's outline at points that GEOS cannot node; those buildings keep one height.
+- The INSPIRE metadata give CC BY 4.0, credited as "Dirección General del Catastro". The cadastre's older licence of 2016 also allows products made by transforming the data, but not passing on the files, so only the derived buildings are published.
+
+### ign-mdt05-madrid
+
+- IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
+- Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".

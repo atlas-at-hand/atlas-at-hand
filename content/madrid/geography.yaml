@@ -1,0 +1,255 @@
+# The walls, streams, quarters, villages, squares and parks of Madrid through time. Places are latitude and longitude.
+# What is drawn by hand follows published plans (above all Texeira's of 1656), the remains of the walls and today's
+# streets, and is approximate. Today's houses come from the cadastre and OpenStreetMap (pipeline/src/atlas/derivations/madrid/modern.py).
+
+# The streams that ran into the Manzanares, each with the years it lay open. The Arenal ran down today's Calle del
+# Arenal and was filled in the 16th century; the stream of the Prado ran along the Prado and Recoletos until it was
+# covered in the 18th and 19th centuries; the Abroñigal was covered for the M-30 in the 1970s. Their courses follow
+# today's streets and are estimates, and so are their widths.
+rivers:
+  - {name: Arroyo del Arenal, natural: true, from: 1, to: 1560, width: 7,
+     points: [[40.41700, -3.70330], [40.41760, -3.70560], [40.41810, -3.70820], [40.41850, -3.71000], [40.41890, -3.71180], [40.41960, -3.71420], [40.41980, -3.71650], [40.41960, -3.71900], [40.41900, -3.72150]]}
+  - {name: Arroyo de la Castellana, natural: true, from: 1, to: 1780, width: 6,
+     points: [[40.44800, -3.69060], [40.44000, -3.69080], [40.43200, -3.69000], [40.42600, -3.69060], [40.42000, -3.69280], [40.41500, -3.69420], [40.41000, -3.69250], [40.40500, -3.69100], [40.40000, -3.69300], [40.39500, -3.69700], [40.39000, -3.70000]]}
+  - {name: Arroyo de Leganitos, natural: true, from: 1, to: 1700, width: 5,
+     points: [[40.42500, -3.71000], [40.42350, -3.71300], [40.42250, -3.71650], [40.42150, -3.72050]]}
+  - {name: Arroyo Abroñigal, natural: true, from: 1, to: 1974, width: 8,
+     points: [[40.47000, -3.66300], [40.45800, -3.66500], [40.44600, -3.66700], [40.43400, -3.66600], [40.42200, -3.66500], [40.41000, -3.66800], [40.40000, -3.67200], [40.39000, -3.67900], [40.38200, -3.68700], [40.37900, -3.69000]]}
+
+# Lakes that were dug, by OpenStreetMap's outline, with the year they were first filled.
+dug:
+  - {name: Estanque Grande del Retiro, osm: w4088758, from: 1634}
+  - {name: Estanque del Palacio de Cristal, osm: w23594997, from: 1887}
+
+# The town and its quarters, from the first that takes a place. `levels` are the share of the land that was built, by year.
+# `mudayna` is the walled citadel of Mayrit; `villa` the town inside the Christian wall; `arrabal` the suburbs that grew
+# outside it in the late Middle Ages; `corte` the city of the court inside the walls of 1566 and 1625.
+towns:
+  - {name: Almudayna, style: villa, lot: 260,
+     levels: [[860, 0.15], [900, 0.45], [1000, 0.6], [1085, 0.6], [1090, 0.45], [1300, 0.6], [1500, 0.7], [1561, 0.75], [1734, 0.75]],
+     area: [[40.41700, -3.71560], [40.41495, -3.71590], [40.41480, -3.71370], [40.41500, -3.71310], [40.41700, -3.71320]]}
+  - {name: Medina and the Christian town, style: villa, lot: 300,
+     levels: [[880, 0.05], [950, 0.2], [1085, 0.3], [1100, 0.25], [1200, 0.4], [1300, 0.55], [1450, 0.7], [1561, 0.8], [1620, 0.9], [1900, 0.92], [now, 0.92]],
+     area: [[40.41480, -3.71590], [40.41380, -3.71450], [40.41230, -3.71280], [40.41130, -3.71040], [40.41120, -3.70940], [40.41360, -3.70880],
+            [40.41570, -3.70830], [40.41700, -3.70910], [40.41820, -3.70950], [40.41870, -3.71080], [40.41900, -3.71240], [40.41930, -3.71370],
+            [40.41700, -3.71320], [40.41500, -3.71310], [40.41480, -3.71370]]}
+  - {name: Arrabales, style: arrabal, lot: 320,
+     levels: [[1150, 0.03], [1250, 0.15], [1350, 0.3], [1450, 0.5], [1561, 0.65], [1600, 0.85], [1700, 0.9], [1900, 0.92], [now, 0.92]],
+     area: [[40.41950, -3.71450], [40.41300, -3.71550], [40.41050, -3.71400], [40.41000, -3.71050], [40.41050, -3.70650], [40.41400, -3.70350],
+            [40.41700, -3.70300], [40.42000, -3.70550], [40.42050, -3.71000]]}
+  - {name: Villa of 1566, style: corte, lot: 340,
+     levels: [[1450, 0.02], [1540, 0.1], [1561, 0.2], [1580, 0.55], [1600, 0.8], [1625, 0.88], [1800, 0.92], [now, 0.92]],
+     area: [[40.42050, -3.71450], [40.41300, -3.71600], [40.40850, -3.71150], [40.40900, -3.70400], [40.41150, -3.69950], [40.41600, -3.69850],
+            [40.41950, -3.69950], [40.42150, -3.70400], [40.42250, -3.71000]]}
+  - {name: The city of the court, style: corte, lot: 360,
+     levels: [[1561, 0.02], [1600, 0.3], [1625, 0.5], [1656, 0.65], [1700, 0.7], [1750, 0.78], [1800, 0.84], [1868, 0.9], [1900, 0.92], [now, 0.92]],
+     area: [[40.42150, -3.71680], [40.41950, -3.71680], [40.41930, -3.71450], [40.41300, -3.71600], [40.41100, -3.71800], [40.40860, -3.71660],
+            [40.40780, -3.71470], [40.40650, -3.71150], [40.40600, -3.70850], [40.40510, -3.70300], [40.40590, -3.69940], [40.40700, -3.69560],
+            [40.40800, -3.69300], [40.41250, -3.69330], [40.41600, -3.69380], [40.41950, -3.69300], [40.42500, -3.69080], [40.42760, -3.69560],
+            [40.42850, -3.69940], [40.42950, -3.70540], [40.43030, -3.71200], [40.43000, -3.71550], [40.42700, -3.71360], [40.42450, -3.71180],
+            [40.42300, -3.71500]]}
+
+# Villages around the city until it swallowed them. Their middles move to where today's oldest houses stand closest
+# together (paris/fabric.py). Their sizes and the shares of their land that were built are guesses.
+villages:
+  - {name: Carabanchel Alto, at: [40.3712, -3.7490], radius: 280, levels: &village [[1150, 0], [1250, 0.25], [1450, 0.4], [1600, 0.5], [1700, 0.45], [1850, 0.55], [1930, 0.7]]}
+  - {name: Carabanchel Bajo, at: [40.3850, -3.7320], radius: 300, levels: *village}
+  - {name: Chamartín de la Rosa, at: [40.4610, -3.6750], radius: 240, levels: *village}
+  - {name: Fuencarral, at: [40.4950, -3.6900], radius: 300, levels: *village}
+  - {name: Hortaleza, at: [40.4750, -3.6435], radius: 230, levels: *village}
+  - {name: Canillas, at: [40.4630, -3.6400], radius: 200, levels: *village}
+  - {name: Canillejas, at: [40.4420, -3.6100], radius: 220, levels: *village}
+  - {name: Vicálvaro, at: [40.4035, -3.6085], radius: 280, levels: *village}
+  - {name: Vallecas, at: [40.3790, -3.6215], radius: 380, levels: &town [[1150, 0], [1250, 0.3], [1450, 0.5], [1600, 0.6], [1700, 0.55], [1850, 0.65], [1930, 0.8]]}
+  - {name: Villaverde, at: [40.3470, -3.7055], radius: 260, levels: *village}
+  - {name: Aravaca, at: [40.4595, -3.7830], radius: 230, levels: *village}
+  - {name: El Pardo, at: [40.5200, -3.7720], radius: 260, levels: [[1600, 0], [1650, 0.3], [1750, 0.5], [1900, 0.6]]}
+  - {name: Barajas, at: [40.4735, -3.5800], radius: 280, levels: *village}
+  - {name: Getafe, at: [40.3070, -3.7320], radius: 450, levels: *town}
+  - {name: Leganés, at: [40.3280, -3.7645], radius: 420, levels: *town}
+  - {name: Alcorcón, at: [40.3490, -3.8270], radius: 330, levels: *village}
+  - {name: Pozuelo de Alarcón, at: [40.4350, -3.8140], radius: 330, levels: *village}
+  - {name: Coslada, at: [40.4235, -3.5600], radius: 220, levels: *village}
+
+# Where the built city had reached by each year. Today's houses that the cadastre gives a rounded old year were built
+# between the time the city reached their place and that year, and older houses that are gone stood from that time.
+later:
+  - year: 900
+    areas:
+      - [[40.41920, -3.71600], [40.41480, -3.71600], [40.41350, -3.71400], [40.41400, -3.71050], [40.41600, -3.70980], [40.41800, -3.71100], [40.41920, -3.71350]]
+  - year: 1200
+    areas:
+      - [[40.41930, -3.71600], [40.41480, -3.71600], [40.41230, -3.71280], [40.41120, -3.70940], [40.41360, -3.70880], [40.41570, -3.70830], [40.41820, -3.70950], [40.41930, -3.71370]]
+  - year: 1450
+    areas:
+      - [[40.41950, -3.71600], [40.41480, -3.71650], [40.41150, -3.71400], [40.41000, -3.71050], [40.41050, -3.70650], [40.41400, -3.70350], [40.41700, -3.70300], [40.42000, -3.70550], [40.42050, -3.71000]]
+  - year: 1580
+    areas:
+      - [[40.42050, -3.71650], [40.41300, -3.71700], [40.40850, -3.71150], [40.40900, -3.70400], [40.41150, -3.69950], [40.41600, -3.69850], [40.41950, -3.69950], [40.42150, -3.70400], [40.42250, -3.71000]]
+  - year: 1656
+    areas:
+      - [[40.42150, -3.71680], [40.41100, -3.71800], [40.40780, -3.71470], [40.40600, -3.70850], [40.40590, -3.69940], [40.40800, -3.69300], [40.41950, -3.69300], [40.42500, -3.69080], [40.42800, -3.69700], [40.42950, -3.70540], [40.43030, -3.71200], [40.43000, -3.71550], [40.42450, -3.71180]]
+  - year: 1870
+    areas:
+      - [[40.42200, -3.72000], [40.41100, -3.71900], [40.40500, -3.71500], [40.40200, -3.70500], [40.40400, -3.69500], [40.40800, -3.68900], [40.41950, -3.68900], [40.42600, -3.68700], [40.43000, -3.69600], [40.43300, -3.70500], [40.43350, -3.71300], [40.43200, -3.71900]]
+      - [[40.42000, -3.68700], [40.42700, -3.68650], [40.42700, -3.68100], [40.42000, -3.68150]]
+  - year: 1905
+    areas:
+      - [[40.42300, -3.72200], [40.41000, -3.72100], [40.40000, -3.71700], [40.39600, -3.70300], [40.40000, -3.68900], [40.40800, -3.68700], [40.41950, -3.68700], [40.43000, -3.67500], [40.43600, -3.68500], [40.43900, -3.69700], [40.44200, -3.70600], [40.43800, -3.71800], [40.43200, -3.72100]]
+      - [[40.44500, -3.70700], [40.45200, -3.70100], [40.45800, -3.70300], [40.45300, -3.71000]]
+  - year: 1935
+    areas:
+      - [[40.43000, -3.72600], [40.41000, -3.72300], [40.39500, -3.71900], [40.38800, -3.70500], [40.39300, -3.68500], [40.40600, -3.67600], [40.42000, -3.66800], [40.43500, -3.66700], [40.44400, -3.67600], [40.44800, -3.68800], [40.45600, -3.69300], [40.46200, -3.69800], [40.45600, -3.71200], [40.44400, -3.71900]]
+      - [[40.44000, -3.66500], [40.45000, -3.65500], [40.45500, -3.64700], [40.44800, -3.64300], [40.43700, -3.65300]]
+      - [[40.39300, -3.67000], [40.39700, -3.66200], [40.38900, -3.65800], [40.38500, -3.66800]]
+  - year: 1975
+    areas:
+      - [[40.47500, -3.74000], [40.38000, -3.75000], [40.36000, -3.70000], [40.37000, -3.64000], [40.40000, -3.62000], [40.44000, -3.62000], [40.47500, -3.66000], [40.48500, -3.70000]]
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes OpenStreetMap's outline.
+squares:
+  - {name: Plaza de la Villa, from: 1100, to: now, osm: r8096274}
+  - {name: Plaza de la Paja, from: 1100, to: now, osm: w4347788}
+  - {name: Plaza Mayor, from: 1617, to: now, osm: r16657232}
+  - {name: Plaza del Arrabal, from: 1450, to: 1617, area: [[40.41580, -3.70800], [40.41620, -3.70680], [40.41500, -3.70660], [40.41470, -3.70780]]}
+  - {name: Puerta del Sol, from: 1570, to: 1855, area: [[40.41720, -3.70470], [40.41730, -3.70300], [40.41660, -3.70260], [40.41640, -3.70430]]}
+  - {name: Puerta del Sol, from: 1860, to: now, osm: r7424032}
+  - {name: Plaza de la Armería, from: 1553, to: now, osm: w1202333088}
+  - {name: Plaza de Oriente, from: 1844, to: now, osm: r4777936}
+  - {name: Plaza de Isabel II, from: 1817, to: now, osm: w345305595}
+  - {name: Plaza de Santo Domingo, from: 1869, to: now, osm: w4487155}
+  - {name: Plaza de Santa Ana, from: 1810, to: now, osm: w4328786}
+  - {name: Plaza de Tirso de Molina, from: 1840, to: now, osm: r16657189}
+  - {name: Plaza del Dos de Mayo, from: 1869, to: now, osm: w4110831}
+  - {name: Plaza de España, from: 1911, to: now, osm: w1057036687}
+  - {name: Plaza de las Descalzas, from: 1560, to: now, osm: w7971927}
+  - {name: Plaza de Colón, from: 1893, to: now, osm: w699379821}
+  - {name: Plaza de Jacinto Benavente, from: 1880, to: now, osm: w30650267}
+  - {name: Plaza de Lavapiés, from: 1600, to: now, osm: r17301434}
+  - {name: Plaza de Olavide, from: 1935, to: now, osm: w992735167}
+
+gardens: []
+
+# Raised lines. The Islamic wall and the Christian wall are drawn through their remains and the places of their gates;
+# the wall of 1625 follows the rondas and streets that took its line when it fell in 1868.
+walls:
+  - {name: Islamic wall of Mayrit, from: 870, to: 1600, width: 2.6, height: 9, surface: travertine, towers: 20, tower: [6, 6, 3],
+     points: [[40.41720, -3.71585], [40.41495, -3.71595], [40.41482, -3.71460], [40.41492, -3.71330], [40.41560, -3.71300], [40.41700, -3.71300], [40.41760, -3.71310]]}
+  - {name: Christian wall, from: 1150, to: 1570, width: 2.5, height: 10, surface: travertine, towers: 38, tower: [5, 6, 3],
+     points: [[40.41495, -3.71595], [40.41380, -3.71460], [40.41240, -3.71300], [40.41150, -3.71130], [40.41125, -3.71040], [40.41120, -3.70950],
+              [40.41250, -3.70910], [40.41360, -3.70880], [40.41470, -3.70860], [40.41570, -3.70840], [40.41680, -3.70900], [40.41800, -3.70940],
+              [40.41860, -3.71070], [40.41900, -3.71230], [40.41930, -3.71370]]}
+  - {name: Wall of Philip IV, from: 1625, to: 1868, width: 1.8, height: 4.5, surface: brick,
+     parts: [[[40.42150, -3.71740], [40.41960, -3.71700], [40.41720, -3.71680], [40.41391, -3.71688], [40.41130, -3.71815], [40.40863, -3.71664], [40.40782, -3.71473],
+              [40.40653, -3.71106], [40.40598, -3.70839], [40.40514, -3.70317], [40.40512, -3.70244], [40.40595, -3.69939], [40.40696, -3.69576], [40.40798, -3.69299],
+              [40.40900, -3.69050], [40.41200, -3.68960], [40.41475, -3.68897], [40.41664, -3.68905], [40.41801, -3.68894], [40.41990, -3.68870]],
+             [[40.42020, -3.68900], [40.42250, -3.68980], [40.42513, -3.69096], [40.42759, -3.69571], [40.42839, -3.69941], [40.42897, -3.70243],
+              [40.42960, -3.70542], [40.43027, -3.71215], [40.43050, -3.71580], [40.42830, -3.71480], [40.42600, -3.71520], [40.42350, -3.71650], [40.42150, -3.71740]]]}
+
+# Bridges over the Manzanares by their middle, compass direction and length, and the years of today's.
+bridges:
+  - {name: Puente de Segovia, from: 1584, to: 1937, at: [40.41395, -3.72228], bearing: 90, length: 130, width: 10, surface: travertine}
+  - {name: Puente de Toledo, from: 1732, to: now, at: [40.39815, -3.71765], bearing: 160, length: 120, width: 12, surface: travertine}
+  - {name: Puente del Rey, from: 1816, to: now, at: [40.42040, -3.72380], bearing: 95, length: 80, width: 8, surface: travertine}
+  - {name: Puente de los Franceses, from: 1862, to: now, at: [40.42890, -3.73100], bearing: 95, length: 90, width: 9, surface: brick}
+bridge_years:
+  Puente de Segovia: 1943
+  Puente de la Reina Victoria: 1909
+  Puente de San Isidro: 1950
+  Puente de Praga: 1932
+  Puente de la Princesa: 1907
+  Puente de Andalucía: 1962
+  Puente de Ventorro: 1960
+
+aqueducts: []
+
+# Old roads before the city reached them, kept until today's streets took their line.
+streets:
+  - {name: Road to Toledo, from: 900, to: 1700, width: 7, surface: earth, points: [[40.41100, -3.70950], [40.40660, -3.71130], [40.40100, -3.71430], [40.39400, -3.71800], [40.38000, -3.72200], [40.36000, -3.72500], [40.33000, -3.72900], [40.31000, -3.73200]]}
+  - {name: Road to Alcalá, from: 1100, to: 1870, width: 8, surface: earth, points: [[40.41700, -3.70300], [40.41810, -3.69880], [40.41950, -3.69300], [40.42050, -3.68600], [40.42350, -3.67850], [40.42800, -3.66900], [40.43200, -3.65800], [40.43800, -3.63700], [40.44200, -3.62000], [40.45000, -3.59500]]}
+  - {name: Road to Segovia, from: 900, to: 1580, width: 6, surface: earth, points: [[40.41390, -3.71200], [40.41394, -3.71877], [40.41395, -3.72230], [40.41450, -3.72700], [40.41700, -3.73400], [40.42200, -3.74500], [40.43000, -3.76000], [40.44000, -3.78000]]}
+  - {name: Road to Fuencarral, from: 1150, to: 1650, width: 6, surface: earth, points: [[40.42000, -3.70100], [40.42600, -3.70100], [40.43300, -3.70250], [40.44000, -3.70300], [40.45000, -3.70200], [40.46500, -3.69900], [40.48000, -3.69500], [40.49500, -3.69000]]}
+  - {name: Road to Atocha, from: 1150, to: 1600, width: 6, surface: earth, points: [[40.41450, -3.70460], [40.41190, -3.69820], [40.40900, -3.69200], [40.40600, -3.68900]]}
+  - {name: Paseo del Prado, from: 1767, to: now, width: 30, surface: earth, points: [[40.41912, -3.69330], [40.41548, -3.69420], [40.41246, -3.69300], [40.40893, -3.69200]]}
+
+# Streets of today that were cut through old houses, with the year they opened and their width. The Gran Vía was cut in
+# three stretches: from Alcalá to the Red de San Luis (1910 to 1917), on to Callao (1917 to 1922) and to the Plaza de
+# España (1925 to 1929). The lines are drawn along today's street.
+opened:
+  - {name: Gran Vía, first stretch, year: 1910, width: 35, points: [[40.41894, -3.69595], [40.41897, -3.69696], [40.41960, -3.69920], [40.41994, -3.70054], [40.42005, -3.70170]]}
+  - {name: Gran Vía, second stretch, year: 1917, width: 35, points: [[40.42005, -3.70170], [40.42028, -3.70546], [40.42041, -3.70615]]}
+  - {name: Gran Vía, third stretch, year: 1925, width: 35, points: [[40.42041, -3.70615], [40.42180, -3.70840], [40.42330, -3.71069]]}
+  - {name: Calle de Bailén, year: 1780, width: 22, points: [[40.41519, -3.71350], [40.41101, -3.71396]]}
+
+# Parks and woods of today with the year they were planted or opened, by OpenStreetMap's outline. Others take the year of
+# the houses around them. Woods that are older than the city, such as the holm oaks of the Casa de Campo and El Pardo,
+# have `wild: true`.
+parks:
+  - {name: Retiro, osm: r13616929, from: 1632}
+  - {name: Casa de Campo, osm: r1946885, from: 1, wild: true}
+  - {name: Campo del Moro, osm: r1505193, from: 1844}
+  - {name: Jardines de Sabatini, osm: r2061818, from: 1933}
+  - {name: Parque del Oeste, osm: r535694, from: 1905}
+  - {name: Real Jardín Botánico, osm: w15244804, from: 1781}
+  - {name: Madrid Río, osm: w171007753, from: 2011}
+
+# The front line of 1936 to 1939 (Siege of Madrid), from the University City along the Manzanares and the Casa de Campo to
+# Carabanchel and Usera, as a band about 700 metres wide. The houses in it before the war are drawn as ruins until they
+# were cleared. Where the line ran is known to a few hundred metres; how far the damage reached is an estimate.
+front:
+  - [[40.46128, -3.73122], [40.43888, -3.71853], [40.42893, -3.71637], [40.42776, -3.71670], [40.41986, -3.72114], [40.40959, -3.72581],
+     [40.40051, -3.72491], [40.38967, -3.72129], [40.38030, -3.70817], [40.37570, -3.71383], [40.38640, -3.72856], [40.39923, -3.73301],
+     [40.41072, -3.73402], [40.42203, -3.72891], [40.42939, -3.72478], [40.43712, -3.72650], [40.45872, -3.73878]]
+
+# Names on the map.
+quarters:
+  - {name: Manzanares, at: [40.4060, -3.7230], kind: water, from: 1, to: now}
+  - {name: Casa de Campo, at: [40.4200, -3.7550], kind: hill, from: 1, to: now}
+  - {name: Monte de El Pardo, at: [40.5050, -3.7900], kind: hill, from: 1, to: now}
+  - {name: Cerro de los Ángeles, at: [40.3087, -3.6875], kind: hill, from: 1, to: now}
+  - {name: Cerro del Tío Pío, at: [40.3960, -3.6410], kind: hill, from: 1, to: now}
+  - {name: Mayrit, at: [40.4160, -3.7140], kind: quarter, from: 860, to: 1085}
+  - {name: Villa de Madrid, at: [40.4150, -3.7110], kind: quarter, from: 1085, to: 1561}
+  - {name: Palacio, at: [40.4165, -3.7130], kind: quarter, from: 1561, to: now}
+  - {name: Sol, at: [40.4185, -3.7040], kind: quarter, from: 1561, to: now}
+  - {name: Embajadores, at: [40.4090, -3.7050], kind: quarter, from: 1600, to: now}
+  - {name: Lavapiés, at: [40.4080, -3.7000], kind: quarter, from: 1600, to: now}
+  - {name: Huertas, at: [40.4135, -3.6985], kind: quarter, from: 1600, to: now}
+  - {name: Maravillas, at: [40.4255, -3.7045], kind: quarter, from: 1620, to: 1980}
+  - {name: Malasaña, at: [40.4255, -3.7045], kind: quarter, from: 1980, to: now}
+  - {name: Chueca, at: [40.4225, -3.6970], kind: quarter, from: 1900, to: now}
+  - {name: Salamanca, at: [40.4280, -3.6800], kind: quarter, from: 1865, to: now}
+  - {name: Chamberí, at: [40.4345, -3.7030], kind: quarter, from: 1850, to: now}
+  - {name: Argüelles, at: [40.4300, -3.7200], kind: quarter, from: 1860, to: now}
+  - {name: Arganzuela, at: [40.3990, -3.6990], kind: quarter, from: 1870, to: now}
+  - {name: Retiro, at: [40.4100, -3.6760], kind: quarter, from: 1900, to: now}
+  - {name: Tetuán, at: [40.4590, -3.6990], kind: quarter, from: 1870, to: now}
+  - {name: Chamartín, at: [40.4580, -3.6770], kind: quarter, from: 1950, to: now}
+  - {name: Ciudad Lineal, at: [40.4400, -3.6520], kind: quarter, from: 1900, to: now}
+  - {name: Moncloa, at: [40.4350, -3.7190], kind: quarter, from: 1940, to: now}
+  - {name: Ciudad Universitaria, at: [40.4470, -3.7290], kind: quarter, from: 1933, to: now}
+  - {name: Usera, at: [40.3850, -3.7060], kind: quarter, from: 1930, to: now}
+  - {name: Puente de Vallecas, at: [40.3920, -3.6640], kind: quarter, from: 1900, to: now}
+  - {name: Moratalaz, at: [40.4060, -3.6400], kind: quarter, from: 1965, to: now}
+  - {name: San Blas, at: [40.4300, -3.6150], kind: quarter, from: 1960, to: now}
+  - {name: Latina, at: [40.4020, -3.7450], kind: quarter, from: 1950, to: now}
+  - {name: Carabanchel, at: [40.3800, -3.7380], kind: quarter, from: 1950, to: now}
+  - {name: Carabanchel Alto, at: [40.3712, -3.7490], kind: quarter, from: 1200, to: 1948}
+  - {name: Carabanchel Bajo, at: [40.3850, -3.7320], kind: quarter, from: 1200, to: 1948}
+  - {name: Chamartín de la Rosa, at: [40.4610, -3.6750], kind: quarter, from: 1200, to: 1948}
+  - {name: Fuencarral, at: [40.4950, -3.6900], kind: quarter, from: 1200, to: now}
+  - {name: Hortaleza, at: [40.4750, -3.6435], kind: quarter, from: 1200, to: now}
+  - {name: Canillas, at: [40.4630, -3.6400], kind: quarter, from: 1200, to: 1950}
+  - {name: Canillejas, at: [40.4420, -3.6100], kind: quarter, from: 1200, to: 1950}
+  - {name: Vicálvaro, at: [40.4035, -3.6085], kind: quarter, from: 1200, to: now}
+  - {name: Vallecas, at: [40.3790, -3.6215], kind: quarter, from: 1200, to: now}
+  - {name: Villaverde, at: [40.3470, -3.7055], kind: quarter, from: 1200, to: now}
+  - {name: Aravaca, at: [40.4595, -3.7830], kind: quarter, from: 1200, to: now}
+  - {name: El Pardo, at: [40.5200, -3.7720], kind: quarter, from: 1600, to: now}
+  - {name: Barajas, at: [40.4735, -3.5800], kind: quarter, from: 1200, to: now}
+  - {name: Getafe, at: [40.3070, -3.7320], kind: quarter, from: 1200, to: now}
+  - {name: Leganés, at: [40.3280, -3.7645], kind: quarter, from: 1200, to: now}
+  - {name: Alcorcón, at: [40.3490, -3.8270], kind: quarter, from: 1200, to: now}
+  - {name: Pozuelo de Alarcón, at: [40.4350, -3.8140], kind: quarter, from: 1200, to: now}
+  - {name: Airport, at: [40.4800, -3.5700], kind: quarter, from: 1931, to: now}
+  - {name: Castellana, at: [40.4600, -3.6890], kind: quarter, from: 1960, to: now}

@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'madrid';
 
 export interface City {
   id: CityId;
@@ -96,6 +96,11 @@ export const CITIES: readonly City[] = [
     // From the south-east down the valley, with the Plaza de Armas and Coricancha in front and Sacsayhuamán on the hill behind.
     id: 'cusco', lat: -13.5167, lon: -71.9787, reach: 13_000,
     home: { lat: -13.5265, lon: -71.9695, height: 3_000, tilt: 60, heading: -40 },
+  },
+  {
+    // From over the Manzanares in the west, with the Royal Palace and the Almudena on their bluff in front and the old town behind.
+    id: 'madrid', lat: 40.4165, lon: -3.708, reach: 13_000,
+    home: { lat: 40.4140, lon: -3.7330, height: 3_800, tilt: 59, heading: 80 },
   },
 ];
 

@@ -441,4 +441,32 @@ export const GROUNDS: Record<CityId, Ground> = {
     // Thatch, then red tiles.
     roofs: [[0.56, 0.48, 0.37], [0.53, 0.45, 0.39]],
   },
+  madrid: {
+    // Wheat, barley, vines and olives on the dry plateau, holm oak woods where nobody tilled, and the court's orchards and
+    // gardens by the Manzanares.
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        tilled: between([[1, 0.35], [400, 0.3], [700, 0.2], [900, 0.4], [1100, 0.55], [1300, 0.7], [1561, 0.8], [1700, 0.85], [1950, 0.8]], year),
+        wild: 1 - smooth(800, 1300, year) * 0.4 - smooth(1500, 1700, year) * 0.3,
+        modern,
+        marsh: 0,
+        // The streets were of earth until the court paved them with cobbles from the late 16th century.
+        stone: between([[1100, 0.05], [1560, 0.15], [1620, 0.45], [1765, 0.75], [1880, 0.95]], year),
+        asphalt: smooth(1910, 1960, year),
+        // The walls of the Manzanares's channel, from 1914.
+        quays: smooth(1914, 1930, year),
+        fresh: smooth(1950, 2000, year),
+        // Gardens and empty ground between the houses of Mayrit and the medieval town, which filled once the court came.
+        thin: between([[860, 0.5], [1085, 0.4], [1300, 0.3], [1561, 0.2], [1650, 0.05], [1750, 0]], year),
+        // Orchards and gardens in the yards and behind the houses.
+        yards: between([[860, 0.6], [1561, 0.45], [1700, 0.25], [1870, 0.1], [1950, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    // The plateau's grass is dry and pale for most of the summer.
+    green: 0.45,
+    // Red tiles, then tiles, concrete and gravel.
+    roofs: [[0.60, 0.45, 0.36], [0.58, 0.50, 0.44]],
+  },
 };

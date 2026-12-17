@@ -10,6 +10,7 @@ from atlas.importers import (
     beyer,
     biome6000,
     blue_marble,
+    catastro,
     colouring_london,
     copernicus_dem,
     dams,
@@ -25,6 +26,7 @@ from atlas.importers import (
     ice6g_c,
     ice6g_c_1deg,
     ign_ground,
+    ign_mdt,
     inegi_ground,
     istat_2011,
     legacy_vegetation,
@@ -40,6 +42,7 @@ from atlas.importers import (
     osm_kansai,
     osm_kanto,
     osm_london,
+    osm_madrid,
     osm_mexico,
     osm_moscow,
     osm_peru,
@@ -66,6 +69,7 @@ DOWNLOADS = {
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
     blue_marble.SOURCE_ID: blue_marble.DOWNLOADS,
+    catastro.SOURCE_ID: catastro.DOWNLOADS,
     colouring_london.SOURCE_ID: colouring_london.DOWNLOADS,
     copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
@@ -77,6 +81,7 @@ DOWNLOADS = {
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
+    ign_mdt.SOURCE_ID: ign_mdt.DOWNLOADS,
     inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
@@ -96,6 +101,7 @@ DOWNLOADS = {
     osm_kansai.SOURCE_ID: osm_kansai.DOWNLOADS,
     osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
+    osm_madrid.SOURCE_ID: osm_madrid.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_peru.SOURCE_ID: osm_peru.DOWNLOADS,
@@ -132,8 +138,9 @@ IN_REPOSITORY = {
     "tokyo": lambda: REPO / "content" / "tokyo",
     "kyoto": lambda: REPO / "content" / "kyoto",
     "cusco": lambda: REPO / "content" / "cusco",
+    "madrid": lambda: REPO / "content" / "madrid",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers
 # several connections at once with 429.
-WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2}
+WORKERS = {ice6g_c_1deg.SOURCE_ID: 1, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4}

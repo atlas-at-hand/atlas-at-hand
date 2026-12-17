@@ -75,6 +75,9 @@ ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
 # The Plaza de Armas, the Inca Haukaypata, so that Sacsayhuamán, Tambomachay and the valley down to San Jerónimo lie on
 # its ground. The valley floor lies 3,300 to 3,400 m up and the hills reach 4,430 m.
 CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
+# Between the Plaza Mayor and the Royal Palace, so that the Retiro, the Castellana's towers, El Pardo, the airport and the
+# Cerro de los Ángeles lie on its ground. The city lies 550 to 770 m up.
+MADRID = City("madrid", 40.4165, -3.7080, first=100, low=400.0, base=650.0)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0
