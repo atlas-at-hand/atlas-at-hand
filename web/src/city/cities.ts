@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'lisbon';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'baghdad' | 'beijing' | 'mexico_city' | 'delhi' | 'moscow' | 'vienna' | 'xian' | 'tokyo' | 'kyoto' | 'isfahan' | 'cusco' | 'damascus' | 'seoul' | 'lisbon';
 
 export interface City {
   id: CityId;
@@ -73,6 +73,11 @@ export const CITIES: readonly City[] = [
     home: { lat: 34.226, lon: 108.9423, height: 4_200, tilt: 58, heading: 0 },
   },
   {
+    // From the south over the walled city, with the Umayyad Mosque in front and Mount Qasioun behind.
+    id: 'damascus', lat: 33.511, lon: 36.305, reach: 13_000,
+    home: { lat: 33.5095, lon: 36.306, height: 3_600, tilt: 59, heading: 15 },
+  },
+  {
     // From the south-west over the Ring, with St Stephen's in front and the Danube behind.
     id: 'vienna', lat: 48.2085, lon: 16.3735, reach: 13_000,
     home: { lat: 48.2085, lon: 16.3735, height: 3_800, tilt: 59, heading: 40 },
@@ -91,6 +96,16 @@ export const CITIES: readonly City[] = [
     // From over the Si-o-se-pol, up the Chahar Bagh to the square and the Friday Mosque beyond it.
     id: 'isfahan', lat: 32.655, lon: 51.676, reach: 13_500,
     home: { lat: 32.638, lon: 51.664, height: 4_200, tilt: 60, heading: 20 },
+  },
+  {
+    // From the south-east down the valley, with the Plaza de Armas and Coricancha in front and Sacsayhuamán on the hill behind.
+    id: 'cusco', lat: -13.5167, lon: -71.9787, reach: 13_000,
+    home: { lat: -13.5265, lon: -71.9695, height: 3_000, tilt: 60, heading: -40 },
+  },
+  {
+    // From over Namsan's south side, with Namsan Tower in front and the old city, the palaces and Bugaksan behind.
+    id: 'seoul', lat: 37.569, lon: 127.006, reach: 13_000,
+    home: { lat: 37.562, lon: 126.986, height: 4_600, tilt: 58, heading: -8 },
   },
   {
     // From over the Tagus, up the Baixa to the Rossio, with the castle hill on the right and the Bairro Alto on the left.

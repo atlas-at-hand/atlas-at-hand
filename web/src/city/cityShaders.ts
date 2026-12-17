@@ -104,6 +104,8 @@ uniform vec3 shorePart;
 uniform float sea;
 // The height of a river that the tide reaches, or 0. Its old banks were lower than the embankments of today.
 uniform float tide;
+// Ground lower than this many metres lies at the tide's height while it is water. Fill can lie higher than 10 m.
+uniform float tideBelow;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -121,7 +123,7 @@ void main() {
   // Land that was won from the sea lies at the sea's height while it is water.
   if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
   // Lakes on higher ground stay where they are.
-  if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(7.5, 10.0, at.z)));
+  if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(tideBelow - 2.5, tideBelow, at.z)));
   // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line.
   from = placed(at - vec3(0.0, 0.0, country < 1.0 ? 0.0 : corner.z * patchAt.z * 0.06));
   gl_Position = clip(from);
@@ -157,6 +159,12 @@ uniform vec4 yardsAround;
 uniform float green;
 // 1 where only the land that the river waters is green, and desert lies around it.
 uniform float dry;
+// 1 where fields climb slopes.
+uniform float slopes;
+// How much sand lies at the banks of the water.
+uniform float banks;
+// 1 where narrow water is as dark as deep water and mirrors less.
+uniform float canals;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -205,14 +213,16 @@ void main() {
   grass *= 0.86 + 0.16 * blades + 0.14 * tufts;
   // Fields and vineyards, each with its own colour and rows.
   vec2 turned = mat2(0.94, 0.34, -0.34, 0.94) * at.xy + 260.0 * vec2(noise(at.xy / 610.0), noise(at.yx / 540.0 + 3.0));
-  vec2 plot = floor(turned / vec2(95.0, 62.0));
+  vec2 plot = floor(turned / mix(vec2(95.0, 62.0), vec2(52.0, 30.0), slopes));
+  // Where fields climb slopes they lie in strips along the lines of equal height.
+  if (slopes > 0.0 && normal.z < 0.985) plot = vec2(floor(turned.x / 45.0), floor(at.z / 5.0) + 4000.0);
   float kind = hash(plot);
   vec3 field = kind < 0.35 ? vec3(0.58, 0.53, 0.31) : kind < 0.6 ? vec3(0.42, 0.46, 0.25) : kind < 0.8 ? vec3(0.49, 0.40, 0.27) : vec3(0.35, 0.42, 0.21);
   // Seen from the air the plots differ less than their crops do close by.
   field = mix(field, grass, 0.45);
   float rows = kind > 0.55 ? mix(0.5, smoothstep(0.3, 0.7, abs(fract(turned.y / 3.2) - 0.5) * 2.0), fine) : 0.5;
   field *= 0.88 + 0.24 * rows * 0.6 + 0.08 * tufts;
-  float flat_ = smoothstep(0.93, 0.99, normal.z);
+  float flat_ = smoothstep(mix(0.93, 0.74, slopes), mix(0.99, 0.86, slopes), normal.z);
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
@@ -263,16 +273,16 @@ void main() {
   // Seen from far away the banks are thinner than a pixel and narrow water takes the colour of deep water, so a canal
   // stays water and does not become a pale line.
   float far = smoothstep(4.0, 12.0, pixel);
-  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far);
+  float bank = (1.0 - smoothstep(0.0, 9.0, -depth)) * (1.0 - quays * step(length(at.xy), 4500.0)) * (1.0 - far) * banks;
   result = mix(result, lighted(vec3(0.66, 0.58, 0.42), normal, at), bank * 0.7);
   water = smoothstep(-0.5 * pixel, 0.5 * pixel + 0.2, depth);
   if (water > 0.0) {
     vec3 deep = sea > 0.0 ? mix(vec3(0.27, 0.42, 0.42), vec3(0.11, 0.25, 0.33), smoothstep(0.0, 55.0, depth))
-      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + far * 18.0));
+      : mix(vec3(0.40, 0.44, 0.30), vec3(0.25, 0.33, 0.27), smoothstep(0.0, 22.0, depth + max(far, canals) * 18.0));
     vec2 ripple = vec2(noise(at.xy / 3.1) - 0.5, noise(at.yx / 2.7 + 9.0) - 0.5) * 0.12 * fine;
     vec3 up = normalize(vec3(ripple, 1.0));
     vec3 toEye = -from / away;
-    float mirror = 0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0);
+    float mirror = (0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0)) * (1.0 - 0.6 * canals);
     float glint = pow(max(dot(reflect(-sun, up), toEye), 0.0), 90.0) * 0.5;
     vec3 flow = mix(deep * (0.55 + 0.6 * lit(at, vec3(0.0, 0.0, 1.0))), hazeColour, mirror) + glint;
     result = mix(result, flow, water);
@@ -341,8 +351,9 @@ flat out ivec4 made;
 
 /** One wall of a building: an instance per wall, from one corner of the house to the next. */
 export const WALL_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
-// The middle of the tile, in metres.
+// The middle of the tile, in metres, and the height that the tile's heights count from.
 uniform vec2 tile;
+uniform float datum;
 layout(location = 0) in vec4 ends;
 layout(location = 1) in vec2 heights;
 layout(location = 2) in vec2 years;
@@ -352,26 +363,27 @@ void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
   float along = float(gl_VertexID & 1), up = float(gl_VertexID >> 1);
   vec2 a = ends.xy * 0.1, b = ends.zw * 0.1;
-  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 - sunk());
+  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   float length_ = length(b - a);
   facing = vec3((b.y - a.y) / length_, -(b.x - a.x) / length_, 0.0);
   // Floors count from the lowest ground at the house, which lies 1.5 metres above the foot of its walls.
-  pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - 1.5);
+  pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - datum - 1.5);
   tint = colourAndMaterial.rgb;
   made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), ivec3(patternAndSeed.xyz * 255.0 + 0.5));
 }`;
 
 export const ROOF_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
 uniform vec2 tile;
+uniform float datum;
 layout(location = 0) in vec4 spot;
 layout(location = 2) in vec2 years;
 layout(location = 3) in vec4 colourAndMaterial;
 layout(location = 4) in vec4 normalAndSeed;
 void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
-  at = vec3(tile + spot.xy * 0.1, spot.z * 0.1 - sunk());
+  at = vec3(tile + spot.xy * 0.1, spot.z * 0.1 + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   facing = normalize(normalAndSeed.xyz);

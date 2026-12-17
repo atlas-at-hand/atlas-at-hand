@@ -1,0 +1,173 @@
+# The rivers, quarters, villages, squares, walls and terraces of Cusco through time. Places are latitude and longitude.
+# All of it is drawn by hand from general knowledge of published plans, today's streets and the ground, and is
+# approximate. Today's houses come from Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/cusco/modern.py).
+
+# The rivers that framed the Inca city, each with the years it lay open as water. Before the Inca they were streams;
+# the Inca set them in channels of stone (the chroniclers credit Inca Roca or Pachacuti), and in the 20th century they
+# were covered by streets: the Saphy by Calle Saphy, Plateros and Avenida El Sol by about 1930, the Tullumayo by Avenida
+# Tullumayo from 1909 into the 1940s (es.wikipedia: Río Saphy, Río Tullumayo). Their courses follow those streets. The
+# year the Inca channels were built and the Huatanay's covering in 1960 are estimates. Below the city the Huatanay runs
+# open, and until 1944 it wound across the valley floor (rivers.py).
+rivers:
+  - {name: Saphy, natural: true, from: 1000 BCE, to: 1450, width: 6,
+     points: [[-13.50209, -71.99214], [-13.5060, -71.9890], [-13.5096, -71.9864], [-13.5112, -71.9847], [-13.5143, -71.9818], [-13.5153, -71.98087], [-13.51646, -71.97968], [-13.5169, -71.9797], [-13.5178, -71.9789], [-13.5186, -71.97815], [-13.5193, -71.97752], [-13.5206, -71.97644], [-13.5229, -71.97455], [-13.5252, -71.9724]]}
+  - {name: Saphy, from: 1450, to: 1930, width: 4.5,
+     points: [[-13.50209, -71.99214], [-13.5060, -71.9890], [-13.5096, -71.9864], [-13.5112, -71.9847], [-13.5143, -71.9818], [-13.5153, -71.98087], [-13.51646, -71.97968], [-13.5169, -71.9797], [-13.5178, -71.9789], [-13.5186, -71.97815], [-13.5193, -71.97752], [-13.5206, -71.97644], [-13.5229, -71.97455], [-13.5252, -71.9724]]}
+  - {name: Saphy above the city, from: 1930, to: now, width: 4,
+     points: [[-13.50209, -71.99214], [-13.5060, -71.9890], [-13.5096, -71.9864], [-13.5112, -71.9847]]}
+  - {name: Tullumayo, natural: true, from: 1000 BCE, to: 1450, width: 5,
+     points: [[-13.5085, -71.9722], [-13.5105, -71.9733], [-13.5122, -71.9741], [-13.5145, -71.9750], [-13.51633, -71.97527], [-13.51935, -71.97386], [-13.52071, -71.97356], [-13.52226, -71.97316], [-13.52483, -71.97255], [-13.5252, -71.9724]]}
+  - {name: Tullumayo, from: 1450, to: 1940, width: 4,
+     points: [[-13.5085, -71.9722], [-13.5105, -71.9733], [-13.5122, -71.9741], [-13.5145, -71.9750], [-13.51633, -71.97527], [-13.51935, -71.97386], [-13.52071, -71.97356], [-13.52226, -71.97316], [-13.52483, -71.97255], [-13.5252, -71.9724]]}
+  - {name: Huatanay, natural: true, from: 1000 BCE, to: 1450, width: 8,
+     points: [[-13.5252, -71.9724], [-13.5270, -71.97125], [-13.5287, -71.9702], [-13.5305, -71.9693], [-13.5320, -71.9686], [-13.5338, -71.9674], [-13.53411, -71.96629]]}
+  - {name: Huatanay, from: 1450, to: 1960, width: 6,
+     points: [[-13.5252, -71.9724], [-13.5270, -71.97125], [-13.5287, -71.9702], [-13.5305, -71.9693], [-13.5320, -71.9686], [-13.5338, -71.9674], [-13.53411, -71.96629]]}
+
+# The city's quarters, from the first that takes a place. `levels` are the share of the land that was built, by year.
+# `core` is the Inca city between the rivers, of fine stone, which the Spanish took over, and before it the Killke town,
+# whose size is a guess; `bank` the land west of the Saphy, open square under the Inca and the Spanish town's west side;
+# `barrio` the quarters around them, of the Inca's lords and people and later the parishes of the Indians.
+towns:
+  - {name: Hanan and Hurin Cusco, style: core, lot: 1100,
+     levels: [[700, 0.06], [900, 0.2], [1100, 0.35], [1300, 0.45], [1420, 0.5], [1440, 0.45], [1460, 0.6], [1490, 0.85], [1533, 0.9], [1534, 0.9], [1545, 0.6], [1600, 0.82], [1700, 0.9], [1900, 0.95], [2000, 0.95]],
+     area: [[-13.5125, -71.9800], [-13.5134, -71.9773], [-13.5140, -71.9757], [-13.5160, -71.9751], [-13.5193, -71.9736], [-13.5222, -71.9728], [-13.5246, -71.9723], [-13.5249, -71.9729], [-13.5228, -71.9747], [-13.5205, -71.97665], [-13.5191, -71.9778], [-13.5176, -71.9792], [-13.51655, -71.97995], [-13.5152, -71.9812], [-13.5139, -71.9817]]}
+  - {name: West of the Saphy, style: bank, lot: 800,
+     levels: [[1440, 0.05], [1490, 0.25], [1533, 0.3], [1534, 0.3], [1545, 0.2], [1580, 0.6], [1650, 0.8], [1750, 0.88], [1900, 0.93], [2000, 0.95]],
+     area: [[-13.5139, -71.9817], [-13.5152, -71.9812], [-13.51655, -71.97995], [-13.5176, -71.9792], [-13.5191, -71.9778], [-13.5205, -71.97665], [-13.5213, -71.9780], [-13.5207, -71.9815], [-13.5198, -71.9838], [-13.5178, -71.9849], [-13.5157, -71.9843], [-13.5146, -71.9830]]}
+  - {name: Toqokachi and San Blas, style: barrio, lot: 520,
+     levels: [[1000, 0.09], [1200, 0.22], [1300, 0.32], [1440, 0.2], [1480, 0.4], [1533, 0.5], [1534, 0.45], [1545, 0.2], [1600, 0.4], [1800, 0.55], [1900, 0.7], [1960, 0.85], [2000, 0.9]],
+     area: [[-13.5124, -71.9768], [-13.5126, -71.9738], [-13.5138, -71.9718], [-13.5160, -71.9712], [-13.5180, -71.9718], [-13.5193, -71.9736], [-13.5160, -71.9751], [-13.5140, -71.9757], [-13.5134, -71.9773]]}
+  - {name: Colcampata and Carmenca, style: barrio, lot: 520,
+     levels: [[1000, 0.07], [1200, 0.18], [1300, 0.27], [1440, 0.18], [1480, 0.35], [1533, 0.4], [1534, 0.38], [1545, 0.18], [1600, 0.35], [1800, 0.5], [1900, 0.65], [1960, 0.85], [2000, 0.9]],
+     area: [[-13.5113, -71.9800], [-13.5125, -71.9800], [-13.5139, -71.9817], [-13.5146, -71.9830], [-13.5157, -71.9843], [-13.5155, -71.9868], [-13.5140, -71.9882], [-13.5124, -71.9868], [-13.5115, -71.9842], [-13.5108, -71.9818]]}
+  - {name: Cayaucachi and Belén, style: barrio, lot: 520,
+     levels: [[1000, 0.07], [1200, 0.18], [1300, 0.27], [1440, 0.18], [1480, 0.3], [1533, 0.35], [1534, 0.32], [1545, 0.15], [1600, 0.3], [1800, 0.45], [1900, 0.6], [1960, 0.85], [2000, 0.9]],
+     area: [[-13.5207, -71.9815], [-13.5213, -71.9780], [-13.5228, -71.9760], [-13.5250, -71.9745], [-13.5268, -71.9780], [-13.5272, -71.9830], [-13.5250, -71.9858], [-13.5220, -71.9852]]}
+  - {name: Rimacpampa, style: barrio, lot: 520,
+     levels: [[1000, 0.05], [1200, 0.14], [1300, 0.22], [1440, 0.15], [1480, 0.3], [1533, 0.35], [1534, 0.32], [1545, 0.15], [1600, 0.3], [1800, 0.4], [1900, 0.6], [1960, 0.85], [2000, 0.9]],
+     area: [[-13.5193, -71.9736], [-13.5180, -71.9718], [-13.5190, -71.9700], [-13.5215, -71.9692], [-13.5240, -71.9703], [-13.5250, -71.9722], [-13.5246, -71.9723], [-13.5222, -71.9728]]}
+
+# Villages and towns of the valley. `size` is the length and width of the built ground in metres, and `turn` the direction
+# of its length from north. Both are guesses: the larger a place was by the accounts, the larger it is drawn.
+villages:
+  - {name: Marcavalle, at: [-13.5288, -71.9470], size: [380, 260], turn: 110, levels: [[1000 BCE, 0.81], [850 BCE, 0.9], [700 BCE, 0.81], [550 BCE, 0]]}
+  - {name: Chanapata, at: [-13.5128, -71.9862], size: [340, 230], turn: 60, levels: [[800 BCE, 0.54], [500 BCE, 0.9], [250 BCE, 0.63], [50 BCE, 0]]}
+  - {name: Wimpillay, at: [-13.5400, -71.9522], size: [420, 260], turn: 100, levels: [[600, 0.54], [900, 0.63], [1200, 0.72], [1440, 0.45], [1534, 0.2], [1600, 0.12], [1800, 0.15], [1950, 0.15]]}
+  - {name: San Sebastián, at: [-13.5302, -71.9386], size: [620, 380], turn: 105, levels: [[1100, 0.09], [1440, 0.2], [1534, 0.2], [1560, 0.35], [1700, 0.45], [1900, 0.5], [1950, 0.6]]}
+  - {name: San Jerónimo, at: [-13.5440, -71.8840], size: [600, 360], turn: 70, levels: [[1100, 0.09], [1440, 0.15], [1534, 0.15], [1572, 0.35], [1700, 0.4], [1900, 0.45], [1950, 0.55]]}
+  - {name: Larapa, at: [-13.5340, -71.8962], size: [340, 220], turn: 90, levels: [[1100, 0.14], [1440, 0.25], [1534, 0.2], [1600, 0.08], [1800, 0.05]]}
+  - {name: Chocco, at: [-13.5545, -71.9782], size: [300, 200], turn: 20, levels: [[1200, 0.14], [1450, 0.2], [1600, 0.15], [1900, 0.25], [1980, 0.3]]}
+  - {name: Kayra, at: [-13.5560, -71.8760], size: [320, 220], turn: 40, levels: [[1200, 0.11], [1450, 0.18], [1600, 0.12], [1900, 0.2]]}
+  - {name: Poroy, at: [-13.4950, -72.0430], size: [420, 260], turn: 60, levels: [[1450, 0.08], [1600, 0.15], [1800, 0.2], [1928, 0.3], [1980, 0.4]]}
+  - {name: Yuncaypata, at: [-13.4905, -71.9458], size: [300, 200], turn: 30, levels: [[1300, 0.11], [1500, 0.15], [1700, 0.12], [1900, 0.18]]}
+  - {name: Ccorca road hamlets, at: [-13.5375, -72.0050], size: [380, 220], turn: 80, levels: [[1300, 0.09], [1500, 0.12], [1800, 0.1], [1950, 0.15]]}
+  - {name: Huanacaure hamlets, at: [-13.5650, -71.9420], size: [360, 220], turn: 120, levels: [[1300, 0.09], [1500, 0.1], [1800, 0.1], [1950, 0.12]]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first
+# holds the old city and the old towns around it, where many houses are older.
+later:
+  - year: 1600
+    areas:
+      - [[-13.5110, -71.9810], [-13.5122, -71.9740], [-13.5140, -71.9715], [-13.5170, -71.9710], [-13.5195, -71.9695], [-13.5240, -71.9700], [-13.5255, -71.9735], [-13.5272, -71.9790], [-13.5272, -71.9835], [-13.5250, -71.9860], [-13.5200, -71.9858], [-13.5160, -71.9875], [-13.5135, -71.9885], [-13.5112, -71.9850]]
+    circles:
+      - {at: [-13.5302, -71.9386], radius: 260}
+      - {at: [-13.5440, -71.8840], radius: 230}
+  - year: 1910
+    areas:
+      - [[-13.5100, -71.9820], [-13.5115, -71.9735], [-13.5140, -71.9705], [-13.5180, -71.9690], [-13.5225, -71.9650], [-13.5260, -71.9665], [-13.5275, -71.9730], [-13.5285, -71.9800], [-13.5280, -71.9855], [-13.5250, -71.9880], [-13.5190, -71.9880], [-13.5150, -71.9895], [-13.5120, -71.9880]]
+  - year: 1950
+    areas:
+      - [[-13.5095, -71.9830], [-13.5108, -71.9730], [-13.5135, -71.9690], [-13.5180, -71.9660], [-13.5215, -71.9600], [-13.5255, -71.9590], [-13.5285, -71.9660], [-13.5300, -71.9760], [-13.5300, -71.9850], [-13.5270, -71.9895], [-13.5200, -71.9905], [-13.5145, -71.9910], [-13.5112, -71.9890]]
+      - [[-13.5275, -71.9420], [-13.5280, -71.9345], [-13.5325, -71.9340], [-13.5330, -71.9425]]
+      - [[-13.5420, -71.8880], [-13.5420, -71.8800], [-13.5465, -71.8800], [-13.5465, -71.8880]]
+  - year: 1972
+    areas:
+      - [[-13.5090, -71.9840], [-13.5100, -71.9720], [-13.5130, -71.9670], [-13.5175, -71.9610], [-13.5200, -71.9520], [-13.5255, -71.9440], [-13.5300, -71.9440], [-13.5320, -71.9560], [-13.5330, -71.9700], [-13.5330, -71.9800], [-13.5310, -71.9880], [-13.5270, -71.9920], [-13.5190, -71.9930], [-13.5130, -71.9925], [-13.5100, -71.9895]]
+      - [[-13.5265, -71.9440], [-13.5270, -71.9320], [-13.5340, -71.9310], [-13.5350, -71.9440]]
+      - [[-13.5410, -71.8900], [-13.5405, -71.8780], [-13.5475, -71.8780], [-13.5480, -71.8900]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  # Under the Inca one great square lay on both sides of the Saphy: Haukaypata, the square of festivals, and Kusipata.
+  # The Spanish built over its edges and over the river, and left the Plaza de Armas and the Plaza Regocijo.
+  - {name: Haukaypata, from: 1440, to: 1540, area: [[-13.51545, -71.97905], [-13.51640, -71.98000], [-13.51690, -71.97980], [-13.51790, -71.97890], [-13.51705, -71.97775], [-13.51660, -71.97790]]}
+  - {name: Kusipata, from: 1440, to: 1540, area: [[-13.51640, -71.98000], [-13.51655, -71.98070], [-13.51740, -71.98110], [-13.51800, -71.98020], [-13.51790, -71.97890], [-13.51690, -71.97980]]}
+  - {name: Plaza de Armas, from: 1540, to: now, area: [[-13.51580, -71.97888], [-13.51648, -71.97958], [-13.51746, -71.97874], [-13.51688, -71.97792]]}
+  - {name: Plaza Regocijo, from: 1540, to: now, area: [[-13.51660, -71.98040], [-13.51700, -71.98080], [-13.51755, -71.98030], [-13.51715, -71.97990]]}
+  - {name: Plaza San Francisco, from: 1550, to: now, area: [[-13.51800, -71.98115], [-13.51835, -71.98190], [-13.51885, -71.98165], [-13.51855, -71.98095]]}
+  - {name: Intipampa, from: 1440, to: now, area: [[-13.51935, -71.97640], [-13.51970, -71.97680], [-13.52000, -71.97640], [-13.51965, -71.97600]]}
+  - {name: Rimacpampa, from: 1440, to: now, area: [[-13.51915, -71.97480], [-13.51935, -71.97500], [-13.51975, -71.97455], [-13.51950, -71.97435]]}
+  - {name: Plaza San Blas, from: 1560, to: now, area: [[-13.51495, -71.97445], [-13.51520, -71.97455], [-13.51535, -71.97405], [-13.51510, -71.97395]]}
+  - {name: Plazoleta Nazarenas, from: 1600, to: now, area: [[-13.51460, -71.97740], [-13.51480, -71.97760], [-13.51510, -71.97725], [-13.51490, -71.97705]]}
+  - {name: Plaza San Pedro, from: 1600, to: now, area: [[-13.52070, -71.98420], [-13.52095, -71.98460], [-13.52140, -71.98425], [-13.52115, -71.98385]]}
+
+gardens: []
+
+# Raised lines: the three zigzag walls of Sacsayhuamán. The outermost is OpenStreetMap's line of its foot (cusco/__init__.py),
+# and the two above it stand back by a guessed distance.
+walls:
+  - {name: Sacsayhuamán, lowest wall, osm_line: true, from: 1450, to: now, width: 4, height: 6, surface: quartzite}
+  - {name: Sacsayhuamán, middle wall, osm_line: true, aside: -11, from: 1460, to: now, width: 3.5, height: 5, surface: quartzite}
+  - {name: Sacsayhuamán, highest wall, osm_line: true, aside: -21, from: 1470, to: now, width: 3, height: 4, surface: quartzite}
+
+aqueducts: []
+bridges: []
+bridge_years: {}
+# The airport's runway, 3,400 metres long and 45 wide, from OpenStreetMap (way 4818929).
+streets:
+  - {name: Runway, from: 1964, to: now, width: 45, surface: asphalt, points: [[-13.53413, -71.95429], [-13.53728, -71.92325]]}
+
+# The Inca's terraces. Most stand in archaeological zones that OpenStreetMap marks (`osm`). `step` is the height
+# between two terraces in metres, an estimate.
+terraces:
+  - {name: Terraces of Larapa, osm: w585566206, from: 1450, to: now, step: 3}
+  - {name: Terraces of Larapa, osm: w585566207, from: 1450, to: now, step: 3}
+  - {name: Terraces of Patapata, osm: w585571265, from: 1450, to: now, step: 3}
+  - {name: Terraces of Chimaraqay, osm: w585570521, from: 1450, to: now, step: 3}
+  - {name: Terraces of Raq'araq'ayniyoq, osm: w585566208, from: 1450, to: now, step: 3}
+  - {name: Terraces of Wayna Tauqaray, osm: w558980875, from: 1450, to: now, step: 3.5}
+  - {name: Terraces of Wimpillay, osm: w447913434, from: 1450, to: now, step: 3}
+  - {name: Terraces of Qhataq'asapatallaqta, osm: w430265535, from: 1450, to: now, step: 3}
+  - {name: Terraces of Kallachaka, osm: w1185166462, from: 1450, to: now, step: 3}
+  - {name: Terraces of Inkilltambo, osm: w1006449099, from: 1450, to: now, step: 3}
+  - {name: Terraces of Raqayraqayniyuq, osm: w1236672026, from: 1450, to: now, step: 3}
+  - {name: Terraces of Tambomachay, osm: w83145489, from: 1450, to: now, step: 2.5}
+  - {name: Terraces of Puka Pukara, osm: w37082862, from: 1450, to: now, step: 2.5}
+  - {name: Terraces below Sacsayhuamán, from: 1460, to: now, step: 3,
+     area: [[-13.5097, -71.9862], [-13.5096, -71.9840], [-13.5099, -71.9815], [-13.5106, -71.9800], [-13.5112, -71.9805], [-13.5110, -71.9830], [-13.5108, -71.9858]]}
+  - {name: Terraces of Colcampata, from: 1460, to: 1900, step: 3,
+     area: [[-13.5118, -71.9822], [-13.5121, -71.9800], [-13.5130, -71.9790], [-13.5134, -71.9805], [-13.5130, -71.9825]]}
+
+# Names on the map.
+quarters:
+  - {name: Huatanay, at: [-13.5372, -71.9520], kind: water, from: 1000 BCE, to: now}
+  - {name: Sacsayhuamán, at: [-13.5079, -71.9822], kind: hill, from: 1000 BCE, to: now}
+  - {name: Huanacaure, at: [-13.5870, -71.9290], kind: hill, from: 1000 BCE, to: now}
+  - {name: Picchu, at: [-13.5175, -72.0000], kind: hill, from: 1000 BCE, to: now}
+  - {name: Senqa, at: [-13.4900, -72.0300], kind: hill, from: 1000 BCE, to: now}
+  - {name: Marcavalle, at: [-13.5288, -71.9470], kind: quarter, from: 1000 BCE, to: 500 BCE}
+  - {name: Chanapata, at: [-13.5128, -71.9862], kind: quarter, from: 800 BCE, to: 1}
+  - {name: Killke, at: [-13.5175, -71.9775], kind: quarter, from: 900, to: 1440}
+  - {name: Hanan Cusco, at: [-13.5150, -71.9780], kind: quarter, from: 1440, to: 1534}
+  - {name: Hurin Cusco, at: [-13.5205, -71.9745], kind: quarter, from: 1440, to: 1534}
+  - {name: Haukaypata, at: [-13.51670, -71.97880], kind: quarter, from: 1440, to: 1534}
+  - {name: Kusipata, at: [-13.51730, -71.98030], kind: quarter, from: 1440, to: 1534}
+  - {name: Toqokachi, at: [-13.5150, -71.9735], kind: quarter, from: 1440, to: 1560}
+  - {name: Colcampata, at: [-13.5130, -71.9815], kind: quarter, from: 1440, to: 1560}
+  - {name: Carmenca, at: [-13.5143, -71.9858], kind: quarter, from: 1440, to: 1560}
+  - {name: Cayaucachi, at: [-13.5245, -71.9810], kind: quarter, from: 1440, to: 1560}
+  - {name: Plaza de Armas, at: [-13.51670, -71.97880], kind: quarter, from: 1534, to: now}
+  - {name: San Blas, at: [-13.5150, -71.9735], kind: quarter, from: 1560, to: now}
+  - {name: San Cristóbal, at: [-13.5130, -71.9815], kind: quarter, from: 1560, to: now}
+  - {name: Santa Ana, at: [-13.5143, -71.9858], kind: quarter, from: 1560, to: now}
+  - {name: Belén, at: [-13.5245, -71.9810], kind: quarter, from: 1560, to: now}
+  - {name: San Pedro, at: [-13.5210, -71.9845], kind: quarter, from: 1600, to: now}
+  - {name: Wanchaq, at: [-13.5250, -71.9580], kind: quarter, from: 1950, to: now}
+  - {name: Santiago, at: [-13.5300, -71.9830], kind: quarter, from: 1940, to: now}
+  - {name: Mariscal Gamarra, at: [-13.5205, -71.9625], kind: quarter, from: 1960, to: now}
+  - {name: Larapa, at: [-13.5340, -71.8962], kind: quarter, from: 1100, to: now}
+  - {name: San Sebastián, at: [-13.5302, -71.9386], kind: quarter, from: 1560, to: now}
+  - {name: San Jerónimo, at: [-13.5440, -71.8840], kind: quarter, from: 1572, to: now}
+  - {name: Airport, at: [-13.5370, -71.9380], kind: quarter, from: 1964, to: now}
+  - {name: Poroy, at: [-13.4950, -72.0430], kind: quarter, from: 1600, to: now}

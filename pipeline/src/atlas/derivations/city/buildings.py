@@ -8,7 +8,8 @@ A tile is a gzip file of 16-bit numbers, little-endian:
   every point, the outline anticlockwise and the courts clockwise
 - per tree: x, y, height, kind, from, to
 
-Lengths are tenths of a metre, places count from the tile's middle and heights from the sea.
+Lengths are tenths of a metre, places count from the tile's middle and heights from the sea, or from the city's
+`datum` where it lies too high for 16 bits (place.py).
 web/src/city/tiles.ts reads them.
 """
 
@@ -27,6 +28,7 @@ import shapely
 
 from atlas.derivations import common
 from atlas.derivations.city.place import HALF
+from atlas.derivations.city.place import here as visited
 
 VERSION = 1
 TILE = 1625.0
@@ -39,7 +41,8 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "log", "pastel", "stalinka", "panel",
          "gruenderzeit", "biedermeier", "gemeindebau",
          "machiya", "yashiki", "mokuzo", "jiin", "jutaku",
-         "itaya", "kayabuki", "shinden")
+         "itaya", "kayabuki", "shinden",
+         "inca")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
@@ -145,7 +148,7 @@ def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) ->
         for cell in np.unique(cells, axis=0):
             planted[tuple(int(c) for c in cell)] = trees[(cells == cell).all(axis=1)]
     tiles = sorted(grouped.keys() | planted.keys())
-    _WRITING.update(folder=folder, grouped=grouped, planted=planted, ground=ground)
+    _WRITING.update(folder=folder, grouped=grouped, planted=planted, ground=ground, datum=visited().datum)
     try:
         # Large cities write their tiles side by side, in workers that share the buildings without copying them.
         if sum(map(len, grouped.values())) < 200_000:
@@ -164,7 +167,7 @@ _WRITING: dict = {}
 
 
 def _write_tile(tile: tuple[int, int]) -> dict:
-    folder, ground = _WRITING["folder"], _WRITING["ground"]
+    folder, ground, datum = _WRITING["folder"], _WRITING["ground"], _WRITING["datum"]
     x0, y0 = middle(tile)
     group = sorted(_WRITING["grouped"].get(tile, []), key=lambda b: b.start)
     numbers: list[int] = [VERSION, len(group) % 32_768, 0, len(group) // 32_768]
@@ -173,7 +176,7 @@ def _write_tile(tile: tuple[int, int]) -> dict:
         rings = [np.array(b.shape.exterior.coords)[:-1], *(np.array(r.coords)[:-1] for r in b.shape.interiors)]
         heights = ground.at(rings[0][:, 0], rings[0][:, 1])
         foot, floor = float(heights.min()) - 1.5, float(np.median(heights))
-        numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot), _tenths(floor),
+        numbers += [KIND[b.kind] + 256 * b.roof, len(rings[0]), len(rings) - 1, b.seed % 32768, _tenths(foot - datum), _tenths(floor - datum),
                     _tenths(b.height), _tenths(b.rise), _tenths(b.inset), b.start, b.end]
         numbers += [len(r) for r in rings[1:]]
         for ring in rings:

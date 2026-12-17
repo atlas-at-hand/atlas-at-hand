@@ -22,18 +22,18 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cased", "mastabas", "sphinx", "pylon", "cairene", "bab", "lotus", "hindu",
          "dian", "gatehouse", "pagoda", "dagoba", "roundhall", "stele", "loop", "egg", "nest", "tvtower",
          "muqarnas", "shaheed", "swords", "shield", "pod",
-         "teocalli", "ballcourt", "baroque",
+         "teocalli", "ballcourt", "baroque", "kancha", "torreon", "rock",
          "minar", "mausoleum", "masjid", "pavilion", "darwaza", "petals",
          "onion", "tented", "kremlin", "belfry", "vysotka", "hyperboloid", "stepped", "telecom", "tai", "ta",
          "hondo", "gojunoto", "tenshu", "goten", "torii", "spindle", "kaizuka", "tanbo",
          "kondo", "tou", "otorii", "tenshukaku", "shinden", "kairo", "candle",
-         "iwan", "talar", "dovecote", "menar", "bazaar",
+         "iwan", "talar", "dovecote", "menar", "bazaar", "umayyad",
          "belem", "padrao", "cristo"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
          "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
-         "kondo", "shinden", "kairo", "iwan", "talar"}
+         "kondo", "shinden", "kairo", "iwan", "talar", "umayyad"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -43,7 +43,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "teocalli": 6, "ballcourt": 4, "baroque": 3,
           "masjid": 8, "mausoleum": 6, "darwaza": 5, "minar": 6, "tai": 4, "ta": 4,
           "kondo": 4, "tou": 3, "kairo": 2,
-          "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2}
+          "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2, "kancha": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -57,7 +57,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     kind = shape["kind"]
     if kind == "outline":
         return outline
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)

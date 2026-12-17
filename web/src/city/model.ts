@@ -14,11 +14,12 @@ export interface Minaret {
 /**
  * A minaret of Cairo: square, octagonal and round storeys (mamluk), two heads (double), a pepper pot (fatimid), an outer stair (spiral), or a pencil.
  * Or one of Iraq: a round shaft of brick and tiles with one balcony (iraqi), gilded above it at a shrine (golden).
+ * Or one of Damascus: a square shaft of stone with a small lantern (syrian), or an octagonal one with a tall cap on a square base (needle).
  */
 export interface Spire {
   at: readonly [x: number, y: number];
   height: number;
-  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden';
+  style?: 'mamluk' | 'double' | 'fatimid' | 'spiral' | 'ottoman' | 'iraqi' | 'golden' | 'syrian' | 'needle';
   /** Metres above the ground where it begins, on a gate. */
   low?: number;
 }
@@ -77,7 +78,7 @@ export type Shape =
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
@@ -207,8 +208,14 @@ export type Shape =
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
-      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre'; atrium?: number;
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite'; atrium?: number;
     }
+  /** Cusco (cusco.ts). A walled compound of the Inca with `rooms` along each side, or a great `hall` on a square. `curve` closes its back with a round wall, and `fine` is fitted stone rather than field stone. */
+  | { kind: 'kancha'; width: number; depth: number; height: number; rooms?: number; hall?: boolean; curve?: boolean; fine?: boolean }
+  /** A round tower within `rings` of walls, the innermost the tower. */
+  | { kind: 'torreon'; diameter: number; height: number; rings?: number }
+  /** A carved outcrop of rock. */
+  | { kind: 'rock'; width: number; depth: number; height: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
   /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
@@ -300,6 +307,11 @@ export type Shape =
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
   /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
+  | {
+      kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
+      dome: { diameter: number; top: number }; minarets?: Spire[];
+    }
   /** Lisbon (lisbon.ts). The Tower of Belém: a tower `width` square and `height` high at the back of a bastion that stands out into the river. */
   | { kind: 'belem'; width: number; depth: number; height: number; bastion: [width: number, depth: number, height: number] }
   /** The Monument to the Discoveries: a slab with a sword, and the prow of a ship with figures on its ramps. */
@@ -440,6 +452,8 @@ export interface CityIndex {
   low: number;
   /** The height that the ground lies near, where the city lies high above the sea. */
   base?: number;
+  /** Heights in the tiles of houses count from this many metres above the sea, where 16 bits of decimetres would not reach. */
+  datum?: number;
   tile: number;
   tiles: TileEntry[];
   landmarks: Landmark[];
@@ -457,6 +471,8 @@ export interface CityIndex {
   sea?: boolean;
   /** The height of the river where the tide reaches it. Land below its old banks is drawn at it while it is water. */
   tide?: number;
+  /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
+  tide_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */

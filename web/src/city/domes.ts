@@ -194,8 +194,8 @@ export function spire(out: Solids, { diameter, height, cap, tiled, stone, galler
   if (cap !== 'none') finial(out, 0, 0, height - 0.3, Math.max(1.5, height * 0.05));
 }
 
-/** Round towers with walls from each to the next. */
-export function fort(out: Solids, { towers, wall, cones, light }: Of<'fort'>): void {
+/** Round towers, or square ones, with walls from each to the next. */
+export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fort'>): void {
   const stone = patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
   towers.forEach(([x, y, diameter, height], i) => {
     const [nx, ny] = towers[(i + 1) % towers.length]!;
@@ -203,7 +203,8 @@ export function fort(out: Solids, { towers, wall, cones, light }: Of<'fort'>): v
     const [sx, sy] = [(-(ny - y) / length) * 2, ((nx - x) / length) * 2];
     // The ground can rise between two towers, so the walls go down far enough.
     out.prism([[x - sx, y - sy], [nx - sx, ny - sy], [nx + sx, ny + sy], [x + sx, y + sy]], -25, wall, stone);
-    out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
+    if (square) out.box(x, y, diameter, diameter, -25, height, stone, S.paving);
+    else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
     if (cones) out.round(x, y, height, height + diameter * 0.8, diameter * 0.46, 0.1, S.lead, 16);
   });
 }

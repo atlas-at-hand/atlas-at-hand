@@ -4,7 +4,8 @@
 import earcut from 'earcut';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
-import { bab, cairene, cased, hindu, lotus, mastabas, pylon, sphinx } from './cairo';
+import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
+import { kancha, rock, torreon } from './cusco';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -19,6 +20,7 @@ import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
+import { umayyad } from './damascus';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -155,6 +157,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'teocalli': return teocalli(out, shape, look);
     case 'ballcourt': return ballcourt(out, shape, look);
     case 'baroque': return baroque(out, shape, look);
+    case 'kancha': return kancha(out, shape, look);
+    case 'torreon': return torreon(out, shape, look);
+    case 'rock': return rock(out, shape);
     case 'minar': return minar(out, shape, look);
     case 'mausoleum': return mausoleum(out, shape, look);
     case 'masjid': return masjid(out, shape, look);
@@ -184,6 +189,10 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'dovecote': return dovecote(out, shape);
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
+    case 'umayyad':
+      umayyad(out, shape, look);
+      for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
+      return;
     case 'belem': return belem(out, shape);
     case 'padrao': return padrao(out, shape);
     case 'cristo': return cristo(out, shape);
