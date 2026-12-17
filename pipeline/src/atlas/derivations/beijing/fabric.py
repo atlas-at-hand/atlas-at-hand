@@ -18,9 +18,11 @@ from atlas.importers.osm import Feature
 
 # The Mongol conquest, the new city of the Ming, and the 1950s: houses changed with each.
 TURNS = (1215, 1420, 1955)
-LOT = 420
+LOT = 560
 LANES = {"residential", "living_street", "pedestrian", "unclassified", "tertiary", "footway", "path", "service"}
 WIDE = {"secondary", "primary", "trunk"}
+# Paths and ways of courts without a name are mostly those of today's parks, offices and estates, not old lanes.
+PATHS = {"footway", "path", "service", "pedestrian"}
 # Farms among the fields: from and until when, how many, and the length of their sides.
 FARMS = (((-1000, 1100, 1215, 1400), 140, (10, 16)), ((1300, 1800, 1930, 1990), 320, (12, 20)))
 # A courtyard house lasted long: after about this many years another one stands on the lot.
@@ -32,7 +34,8 @@ BRICK = 1100
 def lanes(features: list[Feature], towns: BaseGeometry, kinds: set[str] = LANES, half: float = 2.6) -> BaseGeometry:
     """Today's lanes inside the towns, as ground without houses."""
     shapely.prepare(towns)
-    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in kinds]
+    lines = [place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.tags.get("highway") in kinds
+             and (f.tags["highway"] not in PATHS or "name" in f.tags)]
     return shapely.union_all([line.buffer(half, cap_style="flat", quad_segs=2) for line in lines if towns.intersects(line)])
 
 
@@ -43,19 +46,20 @@ def ancient(geography: dict, closed: BaseGeometry, seed: int = 938) -> list[Buil
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name] or ("rammed" if start < BRICK else "hutong"), shape, start, end, rng)
 
-    return laid_out(quarters(geography["ancient"], lot=500), closed, [], build, turns=TURNS[:1], rng=np.random.default_rng(seed), lot=500, block=4000, lasts=LASTS)
+    return laid_out(quarters(geography["ancient"], lot=560), closed, [], build, turns=TURNS[:1], rng=np.random.default_rng(seed), lot=560, block=4000, lasts=LASTS)
 
 
 def towns(geography: dict, features: list[Feature], closed: BaseGeometry, open_now: BaseGeometry, seed: int = 1267) -> list[Building]:
     """The quarters since the Yuan. `closed` is ground without houses in every age, and `open_now` is today's parks and wide streets."""
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
+    stays = {entry["name"] for entry in geography["towns"] if entry.get("stays")}
     found = quarters(geography["towns"], lot=LOT)
     lanes_ = lanes(features, shapely.union_all([q.area for q in found]))
     shapely.prepare(open_now)
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
-        # Today's outlines miss some small houses of the lanes. Where none is mapped, an older one stays.
-        if styles[quarter.name] == "hutong" and end >= quarter.years[-1] and not open_now.intersects(shape):
+        # Today's outlines miss some small houses of the lanes of the old city. Where none is mapped, an older one stays.
+        if quarter.name in stays and end >= quarter.years[-1] and not open_now.intersects(shape):
             end = place.NOW
         return house(styles[quarter.name], shape, start, end, rng)
 

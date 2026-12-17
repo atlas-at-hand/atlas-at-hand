@@ -17,7 +17,8 @@ COUNTRY = {"round": 0.9, "pine": 0.1}
 def plant(green: list, avenues: list, geography: dict, water, buildings: list[Building]) -> np.ndarray:
     trees = Planting(water, buildings, seed=1420)
     rng = trees.rng
-    trees.parks(green, PARKS)
+    # Fewer trees than the parks have, to keep the files small.
+    trees.parks([(shape, dense * 1.8) for shape, dense in green], PARKS)
     trees.avenues(avenues)
     for garden in geography["gardens"]:
         shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])

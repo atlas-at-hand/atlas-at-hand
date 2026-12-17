@@ -6,6 +6,8 @@ content/beijing. The lakes and moats are in waters.py, the houses before ours in
 
 from __future__ import annotations
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -21,8 +23,9 @@ from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_beijing
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_beijing.SOURCE_ID, modern.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
-# Houses from before this year belong to the towns before Dadu. What was built later grew into today's city.
-LATER = 1260
+# Houses from before this year belong to the towns before the Ming, whose ground can fall empty again, as the north of
+# Dadu did. What was built later grew into today's city.
+LATER = 1373
 # The codes of the older cover start in 1060 BCE and have steps of 12 years.
 OLD_YEARS = (-1060, 12)
 # The names of the city through time, before its name of today.
@@ -69,8 +72,18 @@ def _beijing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     water = waters.waters(features, geography, inland)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     heights = terrain.bare(surface, shapely.Polygon())
-    earlier = shores.write(folder, water)
     every_water = shapely.union_all([water.today, *(shape for _, shape in water.ages)])
+    # No house ever stood in the old lakes and moats. Ponds dug since 1950 take the houses of their place in open_now.
+    old_water = shapely.union_all([shape for until, shape in water.ages if until < 1950])
+    closed = shapely.union_all([old_water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
+    # Today's houses and those before the Yuan take minutes each, so forked copies of this process make them beside the
+    # rest. They fork before any thread starts, and read what they need from SHARED rather than having it sent.
+    SHARED.update(data_dir=data_dir, features=features, geography=geography, closed=closed, taken={e["osm"] for e in entries if "osm" in e})
+    making = ProcessPoolExecutor(2, mp_context=multiprocessing.get_context("fork"))
+    made_today, made_ancient = making.submit(_today), making.submit(_ancient)
+    # The pictures of the earlier waters take a minute, mostly outside Python, so a thread draws them.
+    drawing = ThreadPoolExecutor(1)
+    earlier = drawing.submit(shores.write, folder, water)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
@@ -81,17 +94,16 @@ def _beijing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     lines = landmarks.lines(geography, features, heights, water.today)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
-    rows = modern.outlines(data_dir, features, {e["osm"] for e in entries if "osm" in e})
-    # The squares hold the old halls of the palace, which today's outlines draw.
-    standing = landmarks.cleared(modern.buildings(rows, data_dir, geography), [*taken, *strips])
-
-    closed = shapely.union_all([every_water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
     wide = fabric.lanes(features, shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF), fabric.WIDE, 9)
-    open_now = shapely.union_all([*(s for s, _ in green), wide])
+    open_now = shapely.union_all([*(s for s, _ in green), wide, water.today])
     later = [*fabric.towns(geography, features, closed, open_now), *fabric.villages(geography, closed)]
     near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in [*geography["ancient"], *geography["towns"]]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"])])
-    before = [*landmarks.replaced(fabric.ancient(geography, closed), later), *later, *fabric.country(every_water, near)]
+    # The squares hold the old halls of the palace, which today's outlines draw.
+    standing = landmarks.cleared(made_today.result(), [*taken, *strips])
+    before = [*landmarks.replaced(made_ancient.result(), later), *later, *fabric.country(every_water, near)]
+    making.shutdown()
+    SHARED.clear()
     before = landmarks.cleared(before, [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     # A palace leaves dust behind, not grass.
@@ -107,14 +119,27 @@ def _beijing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier,
+        "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], every_water), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
+    drawing.shutdown()
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Beijing", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
     print(f"{len(houses):,} houses ({len(standing):,} of today), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
+
+
+SHARED: dict = {}
+
+
+def _today() -> list:
+    rows = modern.outlines(SHARED["data_dir"], SHARED["features"], SHARED["taken"])
+    return modern.buildings(rows, SHARED["data_dir"], SHARED["geography"])
+
+
+def _ancient() -> list:
+    return fabric.ancient(SHARED["geography"], SHARED["closed"])
 
 
 STEPS = {"city": beijing}

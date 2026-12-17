@@ -27,8 +27,9 @@ from atlas.importers.osm import Feature
 SOURCE_ID = "overture-beijing-2026"
 # Smaller outlines are sheds, stairs and scraps of larger ones. Larger ones without a name are whole rows of houses.
 SMALLEST, LARGEST, ROW = 30, 900, 260
-# Beyond this distance from the middle, in metres, outlines smaller than SHED are left out, to keep the files small.
-FAR, SHED = 6000, 60
+# Beyond each distance from the middle, in metres, outlines smaller than so many square metres are left out, to keep the
+# files small. Far out they are mostly sheds and the low houses of villages, seen only from high up.
+FAR = ((6000, 90), (9000, 150))
 # Low houses of the lanes: the share that stands since before 1949, and the years of the others.
 KEPT = 0.3
 REBUILT = (1950, 1985, 2015)
@@ -59,7 +60,8 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[t
             own.setdefault("building:levels", str(house.floors))
         for part, piece in enumerate(place.polygons(shape)):
             middle = piece.centroid
-            if piece.area < (SHED if np.hypot(middle.x, middle.y) > FAR else SMALLEST) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
+            away = np.hypot(middle.x, middle.y)
+            if piece.area < max([SMALLEST, *(shed for far, shed in FAR if away > far)]) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
                 continue
             for at, lot in enumerate(_lots(piece, named=bool(own.get("name")), name=f"{house.id}.{part}")):
                 out.append(today.Outline(f"{osm or house.id}.{part}.{at}", own, lot, lot.centroid))
