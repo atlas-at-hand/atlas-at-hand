@@ -6,6 +6,7 @@ import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
 import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
 import { addLandmark } from './landmarks';
+import { pushed } from './petersburg';
 import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { shapes, strips, WAY_STRIDE } from './shapes';
@@ -67,6 +68,14 @@ describe('the eye', () => {
     expect(at).toHaveLength(1);
     expect(at[0]!.size).toBeLessThan(250);
     expect(Math.max(...found.map(({ size }) => size))).toBeGreaterThan(3000);
+  });
+});
+
+describe('ramparts', () => {
+  it('move a ring out or in by the same distance on every side, mitred at the corners', () => {
+    const square: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10]];
+    expect(pushed(square, 2).map(([x, y]) => [x, y].map((v) => Math.round(v * 10) / 10))).toEqual([[-2, -2], [12, -2], [12, 12], [-2, 12]]);
+    expect(pushed(square, -2).map(([x, y]) => [x, y].map((v) => Math.round(v * 10) / 10))).toEqual([[2, 2], [8, 2], [8, 8], [2, 8]]);
   });
 });
 

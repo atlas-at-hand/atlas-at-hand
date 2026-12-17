@@ -49,12 +49,14 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
     growth = Growth(geography["growth"], np.random.default_rng(seed), before=30)
     # Parts of the town where most houses without a year of their own are of some years: the shares of each span.
     eras = [(prep(place.area(e["area"])), [(place.year(a), place.year(b), share) for a, b, share in e["years"]]) for e in geography["eras"]]
+    # Buildings whose year the map lacks but the geography gives.
+    dated = geography.get("dated", {})
     out = []
     for row, drawn, usual, wet in zip(rows, seen.tolist(), mean.tolist(), land.tolist(), strict=True):
         own = dice(row.name)
         tags, use = row.tags, row.tags["building"]
         levels = number(tags.get("building:levels"))
-        year = started(tags, own)
+        year = dated.get(row.name.split(".")[0]) or started(tags, own)
         era = next((spans for area, spans in eras if area.contains(row.middle)), None)
         if year is None:
             reached = growth.year(row.middle)

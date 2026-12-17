@@ -79,3 +79,18 @@ def test_the_spires_of_a_facade_stand_where_their_places_say():
     shape = landmarks.placed({"kind": "facade", "height": 20, "colour": "green", "spires": [{"at": [59.9405, 30.31], "side": 8, "height": 30, "top": 70}]}, x, y)
     assert shape["spires"][0]["at"] == [round(spire[0] - x, 1), round(spire[1] - y, 1)]
     assert landmarks.top(shape) >= 70
+
+
+def test_a_fort_has_solid_bastions_and_an_open_yard():
+    # A square of 200 metres with a bastion of 40 metres on each corner.
+    square = shapely.box(-100, -100, 100, 100)
+    corners = [shapely.box(x - 20, y - 20, x + 20, y + 20) for x in (-110, 110) for y in (-110, 110)]
+    trace = shapely.union_all([square, *corners])
+    lon, lat = place.to_globe(*np.array(trace.exterior.coords).T)
+    shape = landmarks.placed({"kind": "bastions", "height": 8, "rampart": 15, "gorge": 30, "trace": [[b, a] for a, b in zip(lon, lat, strict=True)]}, 0, 0)
+    yards = [shapely.Polygon(ring) for ring in shape["core"]]
+    assert len(yards) == 1 and yards[0].contains(shapely.Point(0, 0))
+    land = landmarks.ramparts(shape, 0, 0)
+    # The bastions are solid, the yard is free for houses, and the slopes into it are not.
+    assert land.contains(shapely.Point(115, 115)) and not land.intersects(shapely.Point(0, 0))
+    assert land.contains(shapely.Point(0, 100 - 15 - 5))

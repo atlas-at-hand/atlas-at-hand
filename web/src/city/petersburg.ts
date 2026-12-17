@@ -4,7 +4,7 @@
 
 import earcut from 'earcut';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
-import type { Landmark, Look, Shape } from './model';
+import type { Landmark, Look, Phase, Shape } from './model';
 import { ragged } from './ruins';
 import { rectangle, type Solids } from './solids';
 
@@ -205,4 +205,92 @@ export function domed(out: Solids, shape: Of<'domed'>, look: Look, { at, turn }:
     const { at: [x, y], side, top } = shape.tower;
     needle(out, x, y, -4, side, top * 0.62, top, colour);
   }
+}
+
+/** Grass on the tops and slopes of ramparts, and the brick and granite their faces were given. */
+const TURF: Surface = { material: MATERIAL.grass, colour: [110, 120, 72] };
+const SLOPE: Surface = { material: MATERIAL.grass, colour: [98, 108, 64] };
+const FACED = {
+  brick: { material: MATERIAL.blocks, colour: [156, 86, 64] },
+  granite: { material: MATERIAL.blocks, colour: [160, 132, 122] },
+} satisfies Record<string, Surface>;
+
+/** The side of a ring that runs anticlockwise looks out to its right. */
+function outward(a: Flat, b: Flat): Flat {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  return [(b[1] - a[1]) / length, -(b[0] - a[0]) / length];
+}
+
+/** A ring that runs anticlockwise, moved out by `by` metres (in where less than nothing), its corners mitred up to three times as far. */
+export function pushed(ring: readonly Flat[], by: number): Flat[] {
+  return ring.map((at, i) => {
+    const [n1, n2] = [outward(ring[(i + ring.length - 1) % ring.length]!, at), outward(at, ring[(i + 1) % ring.length]!)];
+    const length = Math.hypot(n1[0] + n2[0], n1[1] + n2[1]);
+    const [mx, my] = length < 1e-6 ? n1 : [(n1[0] + n2[0]) / length, (n1[1] + n2[1]) / length];
+    const reach = by / Math.max(mx * n1[0] + my * n1[1], 1 / 3);
+    return [at[0] + mx * reach, at[1] + my * reach];
+  });
+}
+
+/** A flat top at `z` over the first ring, with holes where the others are. */
+function lid(out: Solids, parts: readonly (readonly Flat[])[], z: number, surface: Surface): void {
+  const flat = parts.flat();
+  const starts = parts.slice(1).map((_, i) => parts.slice(0, i + 1).reduce((sum, ring) => sum + ring.length, 0));
+  const corners = earcut(flat.flat(), starts);
+  for (let i = 0; i < corners.length; i += 3) {
+    const [a, b, c] = [flat[corners[i]!]!, flat[corners[i + 1]!]!, flat[corners[i + 2]!]!];
+    const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
+    out.triangle([a[0], a[1], z], [...(up ? b : c), z], [...(up ? c : b), z], surface);
+  }
+}
+
+/**
+ * Ramparts along the trace of a fort: a grassed top, slopes down into the yards, and on the outside a face up to a parapet with
+ * a walk behind it. A face is a slope of earth under grass until its bastion was rebuilt in stone, then nearly upright brick,
+ * then granite where it looks towards the river.
+ */
+export function bastions(out: Solids, shape: Of<'bastions'>, { from, to }: Phase): void {
+  const { height, trace, core, faces } = shape;
+  const top = height + (shape.parapet ?? 2);
+  const walk = Math.min(4, shape.rampart * 0.3);
+  out.shown(from, to);
+  lid(out, [trace, ...core], height, TURF);
+  for (const yard of core) {
+    const foot = pushed(yard, -height * 1.3);
+    yard.forEach((a, i) => {
+      const j = (i + 1) % yard.length;
+      const b = yard[j]!;
+      out.quad([foot[j]![0], foot[j]![1], -0.5], [foot[i]![0], foot[i]![1], -0.5], [a[0], a[1], height], [b[0], b[1], height], SLOPE);
+    });
+  }
+  const [earth, upright, inner, back] = [pushed(trace, height * 0.9), pushed(trace, height * 0.12), pushed(trace, -walk), pushed(trace, -walk - 0.6)];
+  let along = 0;
+  trace.forEach((a, i) => {
+    const j = (i + 1) % trace.length;
+    const b = trace[j]!;
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const middle: Flat = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const face = faces.reduce<(typeof faces)[number] | undefined>((best, f) =>
+      !best || Math.hypot(f.at[0] - middle[0], f.at[1] - middle[1]) < Math.hypot(best.at[0] - middle[0], best.at[1] - middle[1]) ? f : best, undefined);
+    const [nx, ny] = outward(a, b);
+    const toward = ((face?.toward ?? 180) * Math.PI) / 180;
+    const stone = face?.stone ?? Infinity;
+    const granite = face?.granite !== undefined && nx * Math.sin(toward) + ny * Math.cos(toward) > 0.17 ? face.granite : Infinity;
+    const spans: [number, number, Surface | null][] = [[from, stone, null], [stone, granite, FACED.brick], [granite, to, FACED.granite]];
+    for (const [start, end, skin] of spans) {
+      const [shown, until] = [Math.max(start, from), Math.min(end, to)];
+      if (shown >= until) continue;
+      out.shown(shown, until);
+      const foot = skin ? upright : earth;
+      const wall: [Flat, Flat, Flat, Flat] = [[along, 0], [along + length, 0], [along + length, top + 2], [along, top + 2]];
+      out.quad([foot[i]![0], foot[i]![1], -2], [foot[j]![0], foot[j]![1], -2], [b[0], b[1], top], [a[0], a[1], top], skin ?? SLOPE, skin ? wall : undefined);
+      // The parapet's top, and its inner face down to the walk.
+      const cap = skin ?? TURF;
+      out.quad([a[0], a[1], top], [b[0], b[1], top], [inner[j]![0], inner[j]![1], top - 0.3], [inner[i]![0], inner[i]![1], top - 0.3], cap);
+      out.quad([back[j]![0], back[j]![1], height], [back[i]![0], back[i]![1], height], [inner[i]![0], inner[i]![1], top - 0.3], [inner[j]![0], inner[j]![1], top - 0.3], cap,
+        [[along + length, 0], [along, 0], [along, top - height], [along + length, top - height]]);
+    }
+    along += length;
+  });
+  out.shown(from, to);
 }

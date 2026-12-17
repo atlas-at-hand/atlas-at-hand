@@ -90,6 +90,14 @@ early:
     lot: 420
     levels: [[1600, 0], [1632, 0.25], [1650, 0.6], [1656, 0.2], [1665, 0.5], [1700, 0.65], [1702, 0.6], [1703, 0]]
     area: [[59.9465, 30.4100], [59.9493, 30.4100], [59.9497, 30.4175], [59.9470, 30.4185], [59.9448, 30.4135]]
+  # The garrison's houses, church and stores inside Nyenschantz. Their number and places are made up.
+  - name: Nyenschantz
+    levels: [[1611, 0.35], [1677, 0.5], [1703, 0]]
+    area: [[59.94470, 30.40620], [59.94470, 30.40740], [59.94410, 30.40760], [59.94400, 30.40600]]
+  # Wooden barracks, stores and officers' houses in the yard of the Peter and Paul Fortress, before the stone ones. Made up.
+  - name: The fortress yard
+    levels: [[1704, 0.5], [1730, 0.4], [1750, 0.2], [1765, 0]]
+    area: [[59.95110, 30.31560], [59.95120, 30.31900], [59.95020, 30.32000], [59.94920, 30.31900], [59.94880, 30.31450], [59.94960, 30.31330], [59.95040, 30.31420]]
 
 # The fires and the flood, which end the houses in their areas. Most of an area was built again within `until`, and
 # `rebuilt` is the share of lots that were. The areas are estimates.
@@ -146,11 +154,27 @@ dug:
   - {name: Griboyedov Canal, from: 1765, osm: [канал Грибоедова]}
   - {name: Obvodny Canal, from: 1833, osm: [Обводный канал, Бассейн Обводного канала]}
   - {name: The rowing canal on Krestovsky Island, from: 1955, osm: [Гребной канал]}
-# Ponds smaller than this many square metres were dug in gardens, parks and pits, from the year given.
-ponds: {from: 1760, smaller: 100000}
+# Years of today's buildings that the map does not give, by their OpenStreetMap id: in the fortress, the flag tower on the
+# Naryshkin bastion, Anna's cavalier, the guardhouse and the Engineering House.
+dated: {w422056236: 1731, r14293056: 1733, w30325199: 1749, r227971: 1749}
+
+# Ponds smaller than this many square metres were dug in gardens, parks and pits, from the year given. The `natural` ones
+# were there before the city: the strait between Hare Island and the Petrograd side.
+ponds: {from: 1760, smaller: 100000, natural: [Кронверкский пролив]}
 
 # Waters that are gone, with a width in metres at every point.
 lost:
+  # Moats of the forts. Landskrona's ran across the point, south of its bank; Nyenschantz's around its bastions and in front of the
+  # outworks of 1677. Their lines are drawn after the traces, and their widths are guesses, wide enough to show from above.
+  - {name: Moat of Landskrona, from: 1300, to: 1301, channels: [[[59.94320, 30.40400, 22], [59.94290, 30.40620, 22], [59.94285, 30.40780, 22], [59.94305, 30.40930, 22], [59.94320, 30.41010, 22]]]}
+  # In two halves, since a stream that closes on itself loses its length.
+  - {name: Moat of Nyenschantz, from: 1611, to: 1704, channels: [[[59.94519, 30.40648, 26], [59.94560, 30.40745, 26], [59.94500, 30.40787, 26], [59.94480, 30.40820, 26], [59.94447, 30.40927, 26], [59.94407, 30.40828, 26], [59.94385, 30.40799, 26], [59.94324, 30.40768, 26], [59.94359, 30.40664, 26]],
+                                                              [[59.94359, 30.40664, 26], [59.94367, 30.40613, 26], [59.94362, 30.40488, 26], [59.94423, 30.40523, 26], [59.94449, 30.40519, 26], [59.94507, 30.40472, 26], [59.94510, 30.40598, 26], [59.94519, 30.40648, 26]]]}
+  - {name: Ditch of the outworks, from: 1677, to: 1704, channels: [[[59.94271, 30.40437, 22], [59.94181, 30.40572, 22], [59.94222, 30.40716, 22], [59.94152, 30.40878, 22], [59.94208, 30.41037, 22]]]}
+  # The water ditches of the Peter and Paul Fortress: on the east before the Petrovskaya curtain, filled for the Troitsky Bridge
+  # from 1889 to 1892, and on the west before the Vasilievskaya curtain, dug with the Alekseevsky Ravelin and filled in 1893.
+  - {name: East ditch of the fortress, from: 1704, to: 1892, channels: [[[59.95225, 30.32088, 24], [59.95145, 30.32090, 26], [59.95080, 30.32095, 26], [59.95040, 30.32140, 24], [59.94985, 30.32195, 22]]]}
+  - {name: West ditch of the fortress, from: 1733, to: 1893, channels: [[[59.95000, 30.31105, 20], [59.94950, 30.31185, 22], [59.94915, 30.31245, 22], [59.94875, 30.31262, 22], [59.94800, 30.31235, 20]]]}
   # The moat south of the Admiralty's ramparts, filled in 1817.
   - {name: The Admiralty moat, from: 1705, to: 1817, channels: [[[59.9399, 30.3010, 22], [59.9375, 30.3008, 22], [59.9356, 30.3025, 26], [59.9351, 30.3090, 26], [59.9356, 30.3150, 26], [59.9378, 30.3168, 22], [59.9399, 30.3164, 22]]]}
   # From the Admiralty to New Holland, filled from 1842 to 1844 for the Horse Guards Boulevard.
@@ -197,23 +221,20 @@ forests:
 
 # The walls and earthworks.
 walls:
-  # Nyenschantz: five bastions of earth and timber on the point between the Okhta and the Neva, and the ring of outworks of 1677.
-  - {name: Nyenschantz, from: 1611, to: 1704, width: 16, height: 6, surface: earth,
-     points: [[59.94504, 30.40665], [59.94531, 30.40729], [59.94492, 30.40757], [59.94467, 30.40797], [59.94445, 30.40868], [59.94419, 30.40802], [59.94392, 30.40767],
-              [59.94352, 30.40747], [59.94375, 30.40679], [59.94384, 30.40617], [59.94381, 30.40534], [59.94421, 30.40557], [59.94453, 30.40553], [59.94491, 30.40522],
-              [59.94493, 30.40605], [59.94504, 30.40665]]}
-  - {name: Outworks of Nyenschantz, from: 1677, to: 1704, width: 12, height: 4, surface: earth,
+  # The forts of Nyenschantz and Peter and Paul are landmarks with ramparts of their own (landmarks.yaml). These are earthworks
+  # grown over with grass, with a ditch on the side away from what they guard.
+  # Landskrona's bank across the point, inside its moat.
+  - {name: Bank of Landskrona, from: 1300, to: 1301, width: 12, height: 3, surface: bank,
+     points: [[59.94345, 30.40420], [59.94318, 30.40620], [59.94313, 30.40780], [59.94332, 30.40930], [59.94345, 30.40990]]}
+  # The ring of outworks of 1677 south of Nyenschantz.
+  - {name: Outworks of Nyenschantz, from: 1677, to: 1704, width: 16, height: 4, surface: bank,
      points: [[59.9428, 30.4046], [59.9420, 30.4058], [59.9424, 30.4072], [59.9417, 30.4088], [59.9422, 30.4102]]}
-  # The Peter and Paul Fortress, on the edge of its grounds today: earth in 1703, then brick from 1706, faced with granite on the river from the 1780s.
-  - {name: Peter and Paul Fortress, from: 1703, to: 1710, width: 14, height: 7, surface: earth, outline: [r227969]}
-  - {name: Peter and Paul Fortress, from: 1710, to: 1785, width: 10, height: 10, surface: brick, outline: [r227969]}
-  - {name: Peter and Paul Fortress, from: 1785, to: now, width: 10, height: 10, surface: travertine, outline: [r227969]}
   # The crownwork across the strait, of earth since 1705, inside its moat.
-  - {name: Kronverk, from: 1706, to: now, width: 18, height: 5, surface: earth,
+  - {name: Kronverk, from: 1706, to: now, width: 22, height: 6, surface: bank,
      points: [[59.9534, 30.3098], [59.9538, 30.3107], [59.9543, 30.3109], [59.9544, 30.3123], [59.9547, 30.3129], [59.9546, 30.3137], [59.9550, 30.3150],
               [59.9547, 30.3160], [59.9548, 30.3168], [59.9535, 30.3170], [59.9535, 30.3181]]}
-  # The ramparts around the Admiralty's shipyard, taken down by 1817.
-  - {name: Admiralty ramparts, from: 1705, to: 1817, width: 14, height: 5, surface: earth,
+  # The ramparts around the Admiralty's shipyard, inside their moat, taken down by 1817.
+  - {name: Admiralty ramparts, from: 1705, to: 1817, width: 18, height: 5, surface: bank,
      points: [[59.9377, 30.3022], [59.9363, 30.3032], [59.9358, 30.3090], [59.9362, 30.3142], [59.9378, 30.3155], [59.9387, 30.3155]]}
 aqueducts: []
 

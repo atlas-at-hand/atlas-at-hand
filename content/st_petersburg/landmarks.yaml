@@ -12,25 +12,61 @@
    phases: [[1300, 1301, whole]], built: "1300, by the Swedish marshal Tyrgils Knutsson",
    text: "A Swedish fortress of timber with eight towers on the point where the Okhta meets the Neva, built to close the river to Novgorod. The Novgorodians took and burned it in 1301. Its size and the places of its towers are guesses.", wiki: "Nyenschantz"}
 
+- {id: nyenschantz, name: Nyenschantz, at: [59.94440, 30.40700], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: bastions, height: 6, rampart: 11, gorge: 20, parapet: 1.5,
+           trace: [[59.94504, 30.40665], [59.94531, 30.40729], [59.94492, 30.40757], [59.94467, 30.40797], [59.94445, 30.40868], [59.94419, 30.40802], [59.94392, 30.40767],
+                   [59.94352, 30.40747], [59.94375, 30.40679], [59.94384, 30.40617], [59.94381, 30.40534], [59.94421, 30.40557], [59.94453, 30.40553], [59.94491, 30.40522],
+                   [59.94493, 30.40605]]},
+   phases: [[1611, 1704, whole]], built: "1611, by the Swedes; strengthened from the 1670s; taken by Peter the Great in May 1703 and razed",
+   text: "A Swedish fort of five bastions of earth and timber on the point between the Okhta and the Neva, with a moat around it and the town of Nyen across the Okhta. Its trace follows Swedish plans; the houses inside are made up.", wiki: "Nyenschantz"}
+
 # The fortress, the Petrograd side and the Vyborg side
 - {id: peter-cabin, name: Cabin of Peter the Great, at: [59.95330, 30.33085], turn: 180, rank: 2, evidence: standing,
    shape: {kind: facade, width: 12, depth: 5.5, height: 5, colour: wood, roof: gable},
    phases: [[1703, 1723, whole], [1723, now, whole, {kind: facade, width: 22, depth: 16, height: 7, colour: brick, roof: iron}]],
    built: "in three days in May 1703, by soldiers of the Semyonovsky Regiment",
    text: "Peter the Great's first house in the city, a log cabin with its walls painted to look like brick. Since 1723 it stands inside a case of brick.", wiki: "Cabin_of_Peter_the_Great"}
+- {id: peter-paul-fortress, name: Peter and Paul Fortress, osm: r227969, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 12, rampart: 20, gorge: 45, parapet: 2,
+           faces: [{name: Gosudarev bastion, at: [59.94997, 30.32166], stone: 1732, granite: 1784, toward: 150},
+                   {name: Nevskaya curtain, at: [59.94950, 30.31900], stone: 1730, granite: 1786, toward: 160},
+                   {name: Naryshkin bastion, at: [59.94827, 30.31778], stone: 1728, granite: 1780, toward: 180},
+                   {name: Ekaterininskaya curtain, at: [59.94858, 30.31520], stone: 1730, granite: 1786, toward: 180},
+                   {name: Trubetskoy bastion, at: [59.94803, 30.31270], stone: 1710, granite: 1785, toward: 200},
+                   {name: Vasilievskaya curtain, at: [59.94922, 30.31282], stone: 1710},
+                   {name: Zotov bastion, at: [59.95015, 30.31120], stone: 1710},
+                   {name: Nikolskaya curtain, at: [59.95090, 30.31450], stone: 1729},
+                   {name: Golovkin bastion, at: [59.95204, 30.31557], stone: 1730},
+                   {name: Kronverkskaya curtain, at: [59.95156, 30.31800], stone: 1730},
+                   {name: Menshikov bastion, at: [59.95210, 30.32056], stone: 1708},
+                   {name: Petrovskaya curtain, at: [59.95110, 30.32020], stone: 1717}]},
+   phases: [[1703, now, whole]], built: "1703 in earth, rebuilt in brick bastion by bastion from 1706 to 1740, and faced with granite towards the Neva from 1779 to 1786",
+   text: "The fortress Peter the Great founded on Hare Island in May 1703, with six bastions named after himself and his companions. It never saw a battle and served as a prison. The years of the curtains in brick are partly guesses.", wiki: "Peter_and_Paul_Fortress"}
+- {id: ioannovsky-ravelin, name: Ioannovsky Ravelin, osm: r2594679, at: [59.95110, 30.32215], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 20, parapet: 1.5, faces: [{at: [59.95110, 30.32215], stone: 1731}],
+           trace: [[59.95212, 30.32145], [59.95102, 30.32315], [59.95000, 30.32235], [59.95040, 30.32192], [59.95140, 30.32152]]},
+   phases: [[1731, now, whole]], built: "1731 to 1740, in brick, in front of the Petrovskaya curtain",
+   text: "An outwork before the fortress's eastern gate, named after Tsar Ivan V. The Ioannovsky Bridge, the first bridge of the city, leads to it from the Petrograd side.", wiki: "Peter_and_Paul_Fortress"}
+- {id: alekseevsky-ravelin, name: Alekseevsky Ravelin, osm: r2594690, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 20, parapet: 1.5, faces: [{at: [59.94861, 30.31121], stone: 1733}]},
+   phases: [[1733, now, whole]], built: "1733 to 1740, in brick, on the west side",
+   text: "An outwork on the west side of the fortress, named after Tsar Alexis. Its prison held Dostoevsky in 1849; its moat was filled in 1893.", wiki: "Peter_and_Paul_Fortress"}
 - {id: wooden-peter-paul, name: Wooden Church of Saints Peter and Paul, at: [59.95020, 30.31646], turn: 250, rank: 3, evidence: inferred,
    shape: {kind: facade, width: 12, depth: 24, height: 8, colour: wood, roof: gable, spires: [{at: [59.95013, 30.31612], side: 5, height: 14, top: 30}]},
-   phases: [[1704, 1712, whole]], built: "1703 and 1704, consecrated in April 1704",
+   phases: [[1704, 1714, whole]], built: "1703 and 1704, consecrated in April 1704",
    text: "The first church of the fortress, of timber. The stone cathedral took its place, and its size here is a guess.", wiki: "Saints_Peter_and_Paul_Cathedral,_Saint_Petersburg"}
 - {id: peter-paul-cathedral, name: Peter and Paul Cathedral, osm: r2594681, turn: 250, rank: 1, evidence: standing,
    shape: {kind: facade, height: 22, colour: sand, roof: iron, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 122.5}],
            domes: [{at: [59.95030, 30.31680], diameter: 10, top: 43, surface: green}]},
-   phases: [[1733, 1756, whole], [1756, 1776, whole, {kind: facade, height: 22, colour: sand, roof: iron, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 60}],
+   phases: [[1714, 1720, whole, {kind: facade, height: 9, colour: sand, roof: flat, spires: [{at: [59.95012, 30.31600], side: 16, height: 30, top: 32}]}],
+            [1720, 1733, whole, {kind: facade, height: 16, colour: sand, roof: flat, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 112}]}],
+            [1733, 1756, whole], [1756, 1776, whole, {kind: facade, height: 22, colour: sand, roof: iron, spires: [{at: [59.95012, 30.31600], side: 16, height: 56, top: 60}],
            domes: [{at: [59.95030, 30.31680], diameter: 10, top: 43, surface: green}]}], [1776, now, whole]],
-   built: "1712 to 1733, by Domenico Trezzini; its spire burned after lightning in 1756 and was built again",
+   built: "1712 to 1733, by Domenico Trezzini, the bell tower and its spire first, by 1723; its spire burned after lightning in 1756 and was built again",
    text: "The first stone church of the city. Almost all the emperors from Peter the Great to Nicholas II lie buried in it, and an angel with a cross stands on its gilded spire.", wiki: "Saints_Peter_and_Paul_Cathedral,_Saint_Petersburg"}
 - {id: commandants-house, name: Commandant's House, osm: r227970, turn: 180, rank: 4, evidence: standing,
-   shape: {kind: facade, height: 11, colour: pink, roof: iron}, phases: [[1746, now, whole]], built: "1743 to 1746",
+   shape: {kind: facade, height: 11, colour: pink, roof: iron}, phases: [[1704, 1743, whole, {kind: facade, height: 6, colour: wood, roof: gable}], [1746, now, whole]],
+   built: "1743 to 1746, in place of a wooden house",
    text: "The house of the fortress's commandant. The Decembrists were questioned here after their rising in 1825.", wiki: "Peter_and_Paul_Fortress"}
 - {id: mint, name: Saint Petersburg Mint, osm: r2594680, turn: 90, rank: 3, evidence: standing,
    shape: {kind: facade, height: 14, colour: yellow, roof: iron}, phases: [[1806, now, whole]], built: "1798 to 1806, by Antonio Porto",

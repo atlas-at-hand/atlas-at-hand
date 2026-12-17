@@ -54,7 +54,8 @@ export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' 
   }
 }
 
-function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
+function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
+  const { look } = phase;
   switch (shape.kind) {
     case 'temple': return temple(out, shape, look);
     case 'tholos': return tholos(out, shape, look);
@@ -190,6 +191,7 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bazaar': return bazaar(out, shape);
     case 'facade': return petersburg.facade(out, shape, look, landmark);
     case 'domed': return petersburg.domed(out, shape, look, landmark);
+    case 'bastions': return petersburg.bastions(out, shape, phase);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

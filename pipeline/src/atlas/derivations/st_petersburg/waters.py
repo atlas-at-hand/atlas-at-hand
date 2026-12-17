@@ -53,7 +53,9 @@ def waters(geography: dict, features: list[Feature], whole: BaseGeometry, inland
     dug = [(place.year(e["from"]), _shapes(e, known)) for e in geography["dug"]]
     # Ponds in gardens, parks and pits, which the bog before the city did not have.
     ponds = geography["ponds"]
-    small = [p for p in inland if SMALLEST < p.area < ponds["smaller"] and p.intersects(whole)]
+    # Small waters that were there before the city, such as the strait behind the fortress, are not ponds.
+    natural = shapely.union_all([s for name in ponds.get("natural", []) for s in known[name]] or [shapely.Polygon()])
+    small = [p for p in inland if SMALLEST < p.area < ponds["smaller"] and p.intersects(whole) and p.intersection(natural).area < p.area / 2]
     dug += [(place.year(ponds["from"]), shapely.union_all(small).buffer(2))] if small else []
     # Water that is gone, from a year until a year.
     lost = [(place.year(e["from"]), place.year(e["to"]), _shapes(e, known)) for e in geography["lost"]]

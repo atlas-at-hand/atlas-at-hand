@@ -320,6 +320,16 @@ export type Shape =
       portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
     }
   /**
+   * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
+   * in metres east and north of its place. Their faces are of earth grown over with grass until the `stone` year of the nearest
+   * of its `faces`, then of brick, and of granite from its `granite` year where they look within 80 degrees of `toward`.
+   */
+  | {
+      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
+      trace: [x: number, y: number][]; core: [x: number, y: number][][];
+      faces: { at: [x: number, y: number]; stone?: number; granite?: number; toward?: number; name?: string }[];
+    }
+  /**
    * A domed church or hall of the 18th and 19th centuries: a body `width` by `depth` up to `height`, a cross where it is `cross`, porches of
    * columns on `porticos` sides (1 the front, 2 front and back, 4 all), a dome on a drum, smaller domes or belfries on the corners, and
    * a curved colonnade in front where it has a `curve` of that radius.
