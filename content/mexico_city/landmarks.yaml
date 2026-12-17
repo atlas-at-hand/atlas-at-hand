@@ -1,0 +1,436 @@
+# The landmarks of Mexico City and Tenochtitlan, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap. New here: the teocalli, a stepped temple platform with its stair on the front and one or two shrines on
+# top (twin for the great temples, round for the wind god); the ballcourt, an I-shaped court between sloping banks; and
+# the baroque church of New Spain, with its bell towers, dome and walled forecourt. Palaces and outlines can be of
+# tezontle, the red volcanic stone of the colonial city. The lost buildings of Tenochtitlan stand where published plans,
+# tied to today's streets, put them. Where a temple was cased in a larger one, each stage is a phase.
+
+# Before Tenochtitlan: the towns of the lake shore
+- {id: tlatilco, name: Tlatilco, at: [19.46540, -99.23660], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 24, depth: 18, height: 2, tiers: 1, twin: false, shrine: 3, round: false, colour: stone},
+   phases: [[1200 BCE, 200 BCE, early]], built: "about 1200 to 200 BCE",
+   text: "One of the first chiefdoms of the valley, a village of farmers on the western shore of the lake. More than 200 burials with pottery and figurines are known from it, but no buildings, so the low mound drawn here is a guess.", wiki: Tlatilco}
+- {id: cerro-estrella, name: Temple of the New Fire, at: [19.34389, -99.08981], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: teocalli, width: 26, depth: 26, height: 8, tiers: 3, twin: false, shrine: 4, round: false, colour: stone},
+   phases: [[1351, 1507, whole, {kind: teocalli, width: 20, depth: 20, height: 6, tiers: 2, twin: false, shrine: 4, round: false, colour: stone}], [1507, 1530, whole], [1530, now, ruin]],
+   built: "used for the New Fire in 1351, 1403, 1455 and 1507",
+   text: "On top of the hill of Huizachtepetl priests lit a new fire at the end of each cycle of 52 years. The last ceremony was in 1507. The platform's size is a guess from its remains.", wiki: Cerro de la Estrella (archaeological site)}
+- {id: tenayuca, name: Pyramid of Tenayuca, at: [19.53209, -99.16850], turn: 287, rank: 2, evidence: standing,
+   shape: {kind: teocalli, width: 62, depth: 50, height: 18, tiers: 4, twin: true, shrine: 6, round: false, colour: white},
+   phases: [[1250, 1299, whole, {kind: teocalli, width: 31, depth: 25, height: 8, tiers: 3, twin: true, shrine: 4, round: false, colour: white}],
+     [1299, 1351, whole, {kind: teocalli, width: 38, depth: 31, height: 10, tiers: 3, twin: true, shrine: 4, round: false, colour: white}],
+     [1351, 1403, whole, {kind: teocalli, width: 44, depth: 36, height: 12, tiers: 4, twin: true, shrine: 5, round: false, colour: white}],
+     [1403, 1455, whole, {kind: teocalli, width: 50, depth: 40, height: 14, tiers: 4, twin: true, shrine: 5, round: false, colour: white}],
+     [1455, 1507, whole, {kind: teocalli, width: 56, depth: 45, height: 16, tiers: 4, twin: true, shrine: 6, round: false, colour: white}],
+     [1507, 1530, whole], [1530, 1925, ruin], [1925, now, whole, {kind: teocalli, width: 62, depth: 50, height: 18, tiers: 4, twin: true, shrine: 0, round: false, colour: stone}]],
+   built: "13th century, cased in a larger temple five times until 1507",
+   text: "The capital of the Chichimec ruler Xolotl, older than Tenochtitlan. Its double temple was enlarged about every 52 years, and the last one measured 62 by 50 metres. Its height and the sizes of the earlier stages are guesses. It has been excavated since 1925.", wiki: Tenayuca}
+- {id: mixcoac, name: Temple of Mixcoac, at: [19.38630, -99.18985], turn: 283, rank: 3, evidence: excavated,
+   shape: {kind: teocalli, width: 34, depth: 30, height: 7, tiers: 3, twin: false, shrine: 4, round: false, colour: stone},
+   phases: [[900, 1350, early, {kind: teocalli, width: 20, depth: 18, height: 4, tiers: 2, twin: false, shrine: 3, round: false, colour: stone}], [1350, 1521, whole], [1521, now, ruin]],
+   built: "about 900, rebuilt under the Mexica",
+   text: "A town on the western shore, lived in from about 900 until 1521 and named after Mixcoatl, god of the hunt. The sizes of its platform are guesses.", wiki: Mixcoac}
+- {id: azcapotzalco-temple, name: Temple of Azcapotzalco, at: [19.48110, -99.18440], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 40, depth: 34, height: 14, tiers: 4, twin: true, shrine: 5, round: false, colour: white},
+   phases: [[1250, 1428, whole], [1428, 1500, ruin]], built: "13th century",
+   text: "Azcapotzalco was the capital of the Tepanecs, who ruled much of the valley and let the Mexica settle on their land. Its power ended in 1428, when Tenochtitlan and its allies defeated it. Where its temple stood, and what it looked like, is not known.", wiki: Azcapotzalco}
+- {id: tlacopan-temple, name: Temple of Tlacopan, at: [19.45830, -99.18800], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 30, depth: 26, height: 11, tiers: 3, twin: false, shrine: 5, round: false, colour: white},
+   phases: [[1300, 1521, whole]], built: "before 1428",
+   text: "Tlacopan, today's Tacuba, joined Tenochtitlan and Texcoco in the Triple Alliance in 1428. Its temple's place and shape are a guess.", wiki: Tlacopan}
+- {id: coyoacan-temple, name: Temple of Coyoacan, at: [19.34960, -99.16300], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 28, depth: 24, height: 10, tiers: 3, twin: false, shrine: 5, round: false, colour: white},
+   phases: [[1300, 1521, whole]], built: "before 1500",
+   text: "A town on the southern shore. Its people sided with the Spanish, and Cortés governed New Spain from Coyoacan from 1521 to 1523. The temple's place and shape are a guess.", wiki: Coyoacán}
+- {id: tepeyac-shrine, name: Shrine of Tonantzin, at: [19.48612, -99.11600], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 14, depth: 12, height: 5, tiers: 2, twin: false, shrine: 4, round: false, colour: white},
+   phases: [[1300, 1521, whole]], built: "before 1521",
+   text: "Tepeyac hill, at the north end of a causeway across the lake, is believed to have had a shrine of the mother goddess Tonantzin. Nothing of it is known, so the drawing is a guess.", wiki: Tepeyac}
+- {id: baths-moctezuma, name: Baths of Moctezuma, at: [19.41763, -99.18144], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 10, depth: 6, height: 1.5}, phases: [[1465, now, whole]], built: "about 1465",
+   text: "The springs of Chapultepec gave Tenochtitlan its fresh water. In 1465 Moctezuma I had his portrait carved in the rock of the hill and an aqueduct built to the island. Pools cut in the rock here are called his baths.", wiki: Chapultepec}
+
+# Tenochtitlan: the sacred precinct
+- {id: templo-mayor, name: Templo Mayor, at: [19.43491, -99.13146], turn: 276, rank: 1, evidence: excavated,
+   shape: {kind: teocalli, width: 100, depth: 80, height: 45, tiers: 4, twin: true, shrine: 15, round: false, colour: white},
+   phases: [[1325, 1375, early, {kind: teocalli, width: 16, depth: 13, height: 6, tiers: 2, twin: true, shrine: 4, round: false, colour: stone}],
+     [1375, 1427, whole, {kind: teocalli, width: 34, depth: 28, height: 15, tiers: 4, twin: true, shrine: 6, round: false, colour: white}],
+     [1427, 1440, whole, {kind: teocalli, width: 46, depth: 38, height: 20, tiers: 4, twin: true, shrine: 7, round: false, colour: white}],
+     [1440, 1481, whole, {kind: teocalli, width: 66, depth: 54, height: 30, tiers: 4, twin: true, shrine: 9, round: false, colour: white}],
+     [1481, 1486, whole, {kind: teocalli, width: 72, depth: 58, height: 32, tiers: 4, twin: true, shrine: 10, round: false, colour: white}],
+     [1486, 1502, whole, {kind: teocalli, width: 86, depth: 70, height: 38, tiers: 4, twin: true, shrine: 12, round: false, colour: white}],
+     [1502, 1521, whole], [1978, now, ruin]],
+   built: "begun after 1325, enlarged six times until 1502",
+   text: "The twin temple of Huitzilopochtli, god of war and the sun, and Tlaloc, god of rain. Each ruler cased it in a larger one, and the last measured about 100 by 80 metres at its base. Spanish forces pulled it down after 1521. Workers found the Coyolxauhqui stone here in 1978, and the excavation began. The sizes of the earlier stages are guesses.", wiki: Templo Mayor}
+- {id: templo-mayor-museum, name: Museo del Templo Mayor, osm: w1421957023, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 5, wall: concrete, roof: flat}, phases: [[1987, now, whole]], built: "1987",
+   text: "The museum of the excavation, beside the ruins, holds what was found in the temple.", wiki: Templo Mayor}
+- {id: ehecatl, name: Temple of Ehecatl-Quetzalcoatl, at: [19.43515, -99.13255], turn: 96, rank: 2, evidence: excavated,
+   shape: {kind: teocalli, width: 30, depth: 32, height: 12, tiers: 3, twin: false, shrine: 7, round: true, colour: white},
+   phases: [[1486, 1521, whole]], built: "late 15th century",
+   text: "The round temple of Ehecatl, the wind god, a form of Quetzalcoatl. It faced the Templo Mayor across the precinct, and parts of it lie under the streets behind the cathedral. Its size is a guess.", wiki: Templo Mayor}
+- {id: ballcourt, name: Sacred ball court, at: [19.43520, -99.13325], turn: 96, rank: 2, evidence: excavated,
+   shape: {kind: ballcourt, length: 50, width: 20, height: 4}, phases: [[1486, 1521, whole]], built: "late 15th century",
+   text: "Players struck a heavy rubber ball with their hips in this court of the precinct, which lay near the foot of the Templo Mayor's stairs. Part of it was found behind the cathedral. Its size is a guess.", wiki: Templo Mayor}
+- {id: tzompantli, name: Huey Tzompantli, at: [19.43505, -99.13215], turn: 96, rank: 3, evidence: excavated,
+   shape: {kind: teocalli, width: 34, depth: 14, height: 4, tiers: 1, twin: false, shrine: 0, round: false, colour: white},
+   phases: [[1486, 1521, whole]], built: "late 15th century",
+   text: "The great rack of the skulls of sacrificed captives, before the Templo Mayor. Chroniclers describe a platform 60 metres long, and archaeologists found part of it, with more than 650 skulls, in 2015. The size drawn is a guess.", wiki: Tzompantli}
+- {id: calmecac, name: Calmecac, at: [19.43551, -99.13293], turn: 188, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 40, depth: 30, height: 5, courts: 1, wing: 8, colour: plaster, roof: flat},
+   phases: [[1480, 1521, whole]], built: "15th century",
+   text: "The school where the sons of nobles were trained as priests and leaders. Seven of its buildings were found in the 2000s under the Spanish Cultural Centre. Its plan is a guess.", wiki: Calmecac}
+- {id: eagles, name: House of the Eagle Warriors, at: [19.43549, -99.13140], turn: 186, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 31, depth: 28, height: 5, courts: 1, wing: 9, colour: plaster, roof: flat},
+   phases: [[1469, 1521, whole], [1982, now, ruin]], built: "about 1469",
+   text: "An L-shaped hall of the eagle warriors of Huitzilopochtli, with benches painted with processions of armed men. It was excavated in 1981 and 1982.", wiki: Templo Mayor}
+- {id: tezcatlipoca, name: Temple of Tezcatlipoca, at: [19.43380, -99.13135], turn: 276, rank: 3, evidence: excavated,
+   shape: {kind: teocalli, width: 32, depth: 30, height: 16, tiers: 4, twin: false, shrine: 6, round: false, colour: white},
+   phases: [[1480, 1521, whole]], built: "15th century",
+   text: "The temple of Tezcatlipoca, god of night and fate, south of the Templo Mayor. The archbishop's palace was built on its base in 1530. Its size is a guess.", wiki: Historic center of Mexico City}
+- {id: moctezuma-palace, name: Palace of Moctezuma II, at: [19.43242, -99.13121], turn: 278, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 200, depth: 200, height: 8, courts: 4, wing: 22, colour: plaster, roof: flat},
+   phases: [[1502, 1521, whole]], built: "after 1502",
+   text: "The New Houses of Moctezuma II, with floors of polished stucco covered in furs and mats. They covered the ground of today's National Palace, which reused their stones. Their plan is a guess.", wiki: National Palace (Mexico)}
+- {id: axayacatl, name: Palace of Axayacatl, at: [19.43437, -99.13452], turn: 98, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 120, depth: 100, height: 7, courts: 2, wing: 14, colour: plaster, roof: flat},
+   phases: [[1479, 1521, whole]], built: "before 1479",
+   text: "The palace of Axayacatl, where his son Moctezuma II lodged Cortés and his men in 1519. Moctezuma died inside it in 1520. Only ruins of it are left, and its plan is a guess.", wiki: Palace of Axayacatl}
+- {id: pino-suarez-ehecatl, name: Shrine of Ehecatl at Pino Suárez, at: [19.42528, -99.13271], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: teocalli, width: 9, depth: 9, height: 3, tiers: 2, twin: false, shrine: 0, round: true, colour: stone},
+   phases: [[1400, 1521, whole], [1969, now, ruin]], built: "before 1521",
+   text: "A small round temple of the wind god, found in 1967 while the Metro was dug. It stands inside the Pino Suárez station.", wiki: Pino Suárez metro station}
+- {id: xoloc, name: Fort of Xoloc, at: [19.41150, -99.13380], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 7, towers: [[19.41132, -99.13388, 8, 9], [19.41168, -99.13388, 8, 9], [19.41168, -99.13372, 8, 9], [19.41132, -99.13372, 8, 9]]},
+   phases: [[1450, 1521, whole]], built: "15th century",
+   text: "Towers and a wall guarded the causeway from Iztapalapa where the causeway from Coyoacan joined it. During the siege of 1521 Cortés made it his camp. Its place and form are guesses.", wiki: Fall of Tenochtitlan}
+
+# Tlatelolco
+- {id: tlatelolco-temple, name: Templo Mayor of Tlatelolco, at: [19.45116, -99.13738], turn: 280, rank: 1, evidence: excavated,
+   shape: {kind: teocalli, width: 64, depth: 52, height: 30, tiers: 4, twin: true, shrine: 10, round: false, colour: white},
+   phases: [[1337, 1376, early, {kind: teocalli, width: 18, depth: 15, height: 6, tiers: 2, twin: true, shrine: 4, round: false, colour: stone}],
+     [1376, 1417, whole, {kind: teocalli, width: 30, depth: 25, height: 11, tiers: 3, twin: true, shrine: 5, round: false, colour: white}],
+     [1417, 1460, whole, {kind: teocalli, width: 42, depth: 34, height: 17, tiers: 4, twin: true, shrine: 7, round: false, colour: white}],
+     [1460, 1473, whole, {kind: teocalli, width: 54, depth: 44, height: 24, tiers: 4, twin: true, shrine: 8, round: false, colour: white}],
+     [1473, 1521, whole], [1964, now, ruin]],
+   built: "1337, enlarged until about 1473",
+   text: "Mexica who broke away from Tenochtitlan founded Tlatelolco in 1337, on the north of the island. Bernal Díaz thought its temple the greatest in Mexico. Tenochtitlan conquered the city in 1473. The sizes of the temple's stages are guesses.", wiki: Tlatelolco (altepetl)}
+- {id: tlatelolco-market, name: Market of Tlatelolco, at: [19.44990, -99.13580], turn: 280, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 180, depth: 160, height: 5, porch: 8, ground: paving},
+   phases: [[1430, 1521, whole]], built: "15th century",
+   text: "The largest market of Mesoamerica. Cortés wrote that 60,000 people came to buy and sell here every day, and Tenochtitlan depended on it. Its place and size are guesses.", wiki: Tlatelolco (altepetl)}
+
+# The main square of New Spain
+- {id: cathedral, name: Metropolitan Cathedral, at: [19.43440, -99.13311], turn: 188, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 59, depth: 128, height: 30, towers: 67, tower: 14, dome: {diameter: 18, top: 58}, colour: stone},
+   phases: [[1573, 1626, whole, {kind: baroque, width: 59, depth: 128, height: 10, colour: stone}],
+     [1626, 1667, whole, {kind: baroque, width: 59, depth: 128, height: 24, colour: stone}],
+     [1667, 1791, whole, {kind: baroque, width: 59, depth: 128, height: 30, towers: 38, tower: 14, dome: {diameter: 16, top: 48}, colour: stone}],
+     [1791, 1813, whole, {kind: baroque, width: 59, depth: 128, height: 30, towers: 67, tower: 14, dome: {diameter: 16, top: 48}, colour: stone}],
+     [1813, now, whole]],
+   built: "1573 to 1813",
+   text: "Built over the sacred precinct in nearly 250 years, so Gothic, Baroque and Neoclassical work meet in it. It is 59 metres wide and 128 long, and its towers, finished in 1791, rise 67 metres. Manuel Tolsá completed its dome and front in 1813. The heights of its unfinished stages are guesses.", wiki: Mexico City Metropolitan Cathedral}
+- {id: old-cathedral, name: First cathedral, at: [19.43355, -99.13330], turn: 278, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 28, depth: 60, height: 14}, phases: [[1532, 1626, whole]], built: "1524 to 1532",
+   text: "The first church of the Spanish city, made a cathedral in 1534. It had three naves, together less than 30 metres wide, and was pulled down in the 1620s once the new cathedral could take its place. Its place in front of the new one is approximate.", wiki: Mexico City Metropolitan Cathedral}
+- {id: sagrario, name: Sagrario Metropolitano, at: [19.43393, -99.13261], turn: 188, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 47, height: 15, transept: 47, dome: {diameter: 12, top: 30}, colour: tezontle},
+   phases: [[1760, now, whole]], built: "1749 to 1760, by Lorenzo Rodríguez",
+   text: "The parish church beside the cathedral, built for the archbishop's archives and vestments. Its two fronts of carved stone, set in red tezontle, are among the richest of the Churrigueresque style.", wiki: Mexico City Metropolitan Cathedral}
+- {id: national-palace, name: National Palace, osm: r6191295, turn: 278, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6.5, wall: tezontle, roof: flat},
+   phases: [[1522, 1692, whole, {kind: palace, width: 200, depth: 200, height: 12, courts: 3, wing: 20, colour: plaster, roof: flat}],
+     [1693, 1926, whole, {kind: palace, width: 200, depth: 200, height: 14, courts: 3, wing: 22, storey: 7, colour: tezontle, roof: flat}], [1929, now, whole]],
+   built: "1522 on Moctezuma's palace, rebuilt after 1692, third floor 1926 to 1929",
+   text: "Cortés rebuilt Moctezuma's palace for himself, and the Spanish crown bought it in 1562 for the viceroys. Rioters burned it in 1692. Its red front fills the east side of the square for more than 200 metres, and Diego Rivera's murals of Mexico's history cover its main stair.", wiki: National Palace (Mexico)}
+- {id: city-hall, name: Old City Hall, osm: r16031597, turn: 8, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6, wall: tezontle, roof: flat},
+   phases: [[1532, 1692, whole, {kind: palace, width: 76, depth: 55, height: 12, courts: 1, wing: 12, colour: plaster, roof: flat}], [1724, now, whole]],
+   built: "1526 to 1532, rebuilt 1720 to 1724",
+   text: "The city council has met on the south side of the main square since 1526. The first town hall burned in the uprising of 1692, and its records were thrown from the windows to save them. The present building was finished in 1724.", wiki: Mexico City administrative buildings}
+- {id: arzobispado, name: Archbishop's Palace, osm: r6704744, turn: 188, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6, wall: tezontle, roof: flat}, phases: [[1530, now, whole]], built: "1530, rebuilt in the 18th century",
+   text: "The archbishops of Mexico lived here from 1530, on the base of the temple of Tezcatlipoca. It is now a museum of the finance ministry.", wiki: Historic center of Mexico City}
+- {id: monte-de-piedad, name: Nacional Monte de Piedad, osm: w526250681, turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6, wall: tezontle, roof: flat}, phases: [[1525, now, whole]], built: "about 1525, rebuilt since",
+   text: "Cortés built his houses here on the ruins of the Palace of Axayacatl, and the first city council met in them. The national pawnshop, founded by the Count of Regla in the 1770s to lend to the poor, has its seat here.", wiki: Nacional Monte de Piedad}
+- {id: portal-mercaderes, name: Portal de Mercaderes, at: [19.43264, -99.13438], turn: 98, rank: 3, evidence: standing,
+   shape: {kind: block, width: 150, depth: 25, height: 16, style: arches}, phases: [[1529, now, whole]], built: "1524 to 1529, rebuilt after 1629",
+   text: "In 1524 the city council let owners on the main square build arcades in front of their houses and rent them to merchants. The arcades on the west side were rebuilt after the great flood of 1629.", wiki: Old Portal de Mercaderes}
+- {id: caballito-zocalo, name: El Caballito in the main square, at: [19.43280, -99.13325], turn: 188, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1803, 1822, whole]], built: "1796 to 1803, by Manuel Tolsá",
+   text: "Tolsá's bronze of King Charles IV on horseback stood in the middle of the main square from 1803. After independence it was covered with a cloth, and in 1822 it was moved to the courtyard of the old university.", wiki: Equestrian statue of Charles IV of Spain}
+
+# The colonial city north and west of the square
+- {id: santo-domingo, name: Santo Domingo, at: [19.43855, -99.13364], turn: 188, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 72, height: 18, towers: 38, single: true, tower: 8, dome: {diameter: 12, top: 34}, colour: tezontle},
+   phases: [[1571, 1716, whole, {kind: baroque, width: 26, depth: 64, height: 15, towers: 28, single: true, tower: 7, colour: stone}], [1736, now, whole]],
+   built: "1717 to 1736",
+   text: "The Dominicans arrived in 1526 and built their monastery here. The present church of pink stone dates from 1717 to 1736. The monastery around it was pulled down in 1861, when church property was taken over.", wiki: Santo Domingo (Mexico City)}
+- {id: inquisition, name: Palace of the Inquisition, osm: r7590464, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, storey: 6.5, wall: tezontle, roof: flat}, phases: [[1736, now, whole]], built: "1732 to 1736, by Pedro de Arrieta",
+   text: "The seat of the Holy Office, which held its courts in New Spain from 1571 until it was abolished in 1820. Its door stands across the corner of the square.", wiki: Palace of the Inquisition}
+- {id: san-ildefonso, name: Colegio de San Ildefonso, osm: r6827573, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 6, wall: tezontle, roof: flat}, phases: [[1749, now, whole]], built: "founded 1588, rebuilt 1712 to 1749",
+   text: "The most important Jesuit college of New Spain. After the Reform War it became the National Preparatory School, and murals by José Clemente Orozco, Fernando Leal, Diego Rivera and others make it the birthplace of Mexican muralism. It closed in 1978 and has been a museum since 1992.", wiki: Colegio de San Ildefonso}
+- {id: sep, name: Secretariat of Public Education, osm: r7590463, turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6, wall: tezontle, roof: flat}, phases: [[1730, now, whole]], built: "colonial buildings of 1530 to 1731",
+   text: "The education ministry's headquarters joins several colonial buildings, among them the old Royal Customs House of 1730 and 1731. Diego Rivera painted murals in its courtyards.", wiki: Secretariat of Public Education}
+- {id: autonomia, name: Palacio de la Autonomía, osm: r17249772, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6, wall: plaster, roof: flat}, phases: [[1910, now, whole]], built: "about 1910",
+   text: "The documents that gave the national university its autonomy from the government were signed in this building in 1929.", wiki: Palacio de la Autonomía}
+- {id: san-carlos-academy, name: Academy of San Carlos, osm: w1421957132, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 6, wall: plaster, roof: flat}, phases: [[1540, now, whole]], built: "1540, as a hospital",
+   text: "The first major art school of the Americas, founded in 1781. It moved into this building, the hospital of the Amor de Dios of 1540, which closed in 1783.", wiki: Academy of San Carlos}
+- {id: la-profesa, name: La Profesa, at: [19.43384, -99.13653], turn: 278, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 31, depth: 49, height: 18, dome: {diameter: 11, top: 32}, colour: tezontle},
+   phases: [[1610, 1629, whole, {kind: baroque, width: 28, depth: 45, height: 14, colour: stone}], [1720, now, whole]],
+   built: "1597 to 1610, rebuilt by Pedro de Arrieta in 1720",
+   text: "The church of the Jesuits' professed house. The great flood of 1629 nearly destroyed the first one. After the Jesuits were expelled in 1767 it passed to the Oratorians of Saint Philip Neri.", wiki: "Church of San Felipe Neri \"La Profesa\""}
+- {id: san-francisco, name: San Francisco, at: [19.43347, -99.14004], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 37, depth: 71, height: 20, dome: {diameter: 12, top: 36}, atrium: 30, colour: tezontle},
+   phases: [[1530, 1710, whole, {kind: baroque, width: 30, depth: 64, height: 14, colour: plaster}], [1716, now, whole]], built: "1710 to 1716",
+   text: "At its height the Franciscan monastery covered four blocks, 3.2 hectares. The church that remains was built from 1710 to 1716, and the carved front of its side chapel, from 1766, faces the forecourt.", wiki: "Convent of San Francisco, Madero Street, Mexico City"}
+- {id: azulejos, name: Casa de los Azulejos, osm: w158032444, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 5.5, wall: plaster, roof: flat},
+   phases: [[1600, 1737, whole, {kind: palace, width: 58, depth: 22, height: 10, courts: 1, wing: 8, colour: plaster, roof: flat}], [1737, now, whole]],
+   built: "16th century, tiled in 1737",
+   text: "The palace of the Counts of the Valle de Orizaba, covered on three sides in 1737 with blue and white tiles from Puebla. It is now the main restaurant of the Sanborns chain.", wiki: Casa de los Azulejos}
+- {id: iturbide, name: Palace of Iturbide, osm: w158032454, turn: 8, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, storey: 6, wall: travertine, roof: flat}, phases: [[1785, now, whole]], built: "1779 to 1785",
+   text: "Built by the Count of San Mateo Valparaíso as a wedding gift for his daughter. Agustín de Iturbide lived here and accepted the crown of Mexico's first empire in it.", wiki: Palace of Iturbide}
+- {id: corpus-christi, name: Corpus Christi, at: [19.43440, -99.14412], turn: 8, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 39, height: 15, colour: stone}, phases: [[1724, now, whole]], built: "1724",
+   text: "The church of a convent founded in 1724 for indigenous noblewomen. It is all that is left of the convent, which the Reform Laws closed.", wiki: "Corpus Christi Church, Mexico City"}
+- {id: mineria, name: Palacio de Minería, osm: r14592228, turn: 8, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 7, wall: travertine, roof: flat}, phases: [[1813, now, whole]], built: "1797 to 1813, by Manuel Tolsá",
+   text: "Tolsá's Neoclassical palace for the Royal College of Mines. Engineers were trained here until 1954, when their school moved to the new university.", wiki: Palacio de Minería}
+- {id: caballito, name: El Caballito, at: [19.43606, -99.13948], turn: 188, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1979, now, whole]], built: "1796 to 1803, by Manuel Tolsá",
+   text: "Tolsá's bronze of Charles IV, the last ruler of New Spain but one, has stood in front of the Palacio de Minería since 1979.", wiki: Equestrian statue of Charles IV of Spain}
+- {id: sor-juana, name: Convent of San Jerónimo, at: [19.42662, -99.13626], turn: 8, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 100, depth: 110, height: 12, courts: 3, wing: 12, colour: plaster, roof: flat}, phases: [[1585, now, whole]], built: "founded 1585",
+   text: "The convent of the Hieronymite nuns, where the poet Sor Juana Inés de la Cruz lived and wrote until her death in 1695. A university named after her holds it now.", wiki: University of the Cloister of Sor Juana}
+- {id: hospital-jesus, name: Hospital de Jesús, at: [19.42875, -99.13340], turn: 278, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 60, height: 12, courts: 2, wing: 10, colour: plaster, roof: flat}, phases: [[1524, now, whole]], built: "founded 1524, its buildings 17th century",
+   text: "Cortés founded this hospital in 1524, by tradition where he first met Moctezuma II in 1519, at the start of the causeway to Iztapalapa. It still treats patients, and Cortés's remains lie in the church beside it.", wiki: Hospital de Jesús Nazareno}
+- {id: museo-ciudad, name: Palace of the Counts of Santiago de Calimaya, osm: w217324707, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6, wall: tezontle, roof: flat}, phases: [[1779, now, whole]], built: "1776 to 1779, by Francisco Antonio de Guerrero y Torres",
+   text: "The counts' family lived in this palace until 1960. It is now the Museum of Mexico City.", wiki: Museum of Mexico City}
+- {id: vizcainas, name: Colegio de las Vizcaínas, osm: r19441831, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6, wall: tezontle, roof: flat}, phases: [[1767, now, whole]], built: "18th century, its main door by Lorenzo Rodríguez from 1771",
+   text: "The Basque brotherhood of Our Lady of Aránzazu founded this school in 1732 to protect and teach orphan girls and widows. It is still a school.", wiki: Colegio de San Ignacio de Loyola Vizcaínas}
+- {id: salto-del-agua, name: Salto del Agua fountain, at: [19.42676, -99.14227], turn: 8, rank: 3, evidence: standing,
+   shape: {kind: block, width: 11, depth: 6, height: 9, style: marble}, phases: [[1779, now, whole]], built: "1779",
+   text: "The aqueduct of Belén brought water from Chapultepec on 904 arches and ended at this baroque fountain.", wiki: Chapultepec aqueduct}
+- {id: ciudadela, name: La Ciudadela, osm: r18814678, turn: 8, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 6, wall: plaster, roof: flat}, phases: [[1807, now, whole]], built: "about 1807, as the royal tobacco factory",
+   text: "Built as a tobacco factory and made a citadel in 1816, where José María Morelos was held. It was a scene of the fighting of the Decena Trágica in 1913. It has been the Library of Mexico since 1944.", wiki: Ciudadela Market}
+- {id: san-carlos, name: Palace of the Count of Buenavista, osm: r17770614, turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 6.5, wall: plaster, roof: flat}, phases: [[1805, now, whole]], built: "1798 to 1805, attributed to Manuel Tolsá",
+   text: "A Neoclassical palace. Since 1968 it has held the European art of the Academy of San Carlos, as the Museo Nacional de San Carlos.", wiki: Museo Nacional de San Carlos}
+
+# Tlatelolco and Guadalupe in New Spain
+- {id: santiago-tlatelolco, name: Santiago Tlatelolco, at: [19.45113, -99.13665], turn: 280, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 66, height: 18, towers: 30, single: true, tower: 8, dome: {diameter: 11, top: 30}, colour: stone},
+   phases: [[1610, now, whole]], built: "early 17th century",
+   text: "The Franciscan church of Tlatelolco, built beside the ruins of the temple. Next to it the Franciscans opened the Colegio de Santa Cruz in 1536, the first European school of higher learning in the Americas, for sons of the indigenous nobility.", wiki: Colegio de Santa Cruz de Tlatelolco}
+- {id: old-basilica, name: Old Basilica of Guadalupe, at: [19.48522, -99.11686], turn: 204, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 38, depth: 63, height: 20, towers: 36, tower: 7, dome: {diameter: 14, top: 40}, colour: stone},
+   phases: [[1709, now, whole]], built: "1695 to 1709, by Pedro de Arrieta",
+   text: "Built for the image of the Virgin of Guadalupe, which by Catholic tradition appeared on Juan Diego's cloak in 1531. The soft ground made it sink, so the image moved to a new basilica in 1976.", wiki: Basilica of Our Lady of Guadalupe}
+- {id: pocito, name: Capilla del Pocito, at: [19.48541, -99.11501], turn: 268, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 27, height: 12, dome: {diameter: 12, top: 26}, colour: tezontle}, phases: [[1791, now, whole]], built: "1777 to 1791, by Francisco Guerrero y Torres",
+   text: "A chapel over a well whose water was held to be miraculous, on the eastern slope of Tepeyac hill.", wiki: Basilica of Our Lady of Guadalupe}
+- {id: cerrito, name: Capilla del Cerrito, at: [19.48619, -99.11600], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 20, height: 9, colour: plaster}, phases: [[1666, now, whole]], built: "1666, rebuilt since",
+   text: "The chapel on top of Tepeyac hill, where the tradition places the miracle of the flowers. A first chapel stood here from 1666.", wiki: Basilica of Our Lady of Guadalupe}
+
+# Chapultepec
+- {id: chapultepec-castle, name: Chapultepec Castle, osm: r17314437, turn: 342, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 6, wall: plaster, roof: flat},
+   phases: [[1787, 1864, whole, {kind: palace, width: 80, depth: 50, height: 12, courts: 1, wing: 12, colour: plaster, roof: flat}], [1864, now, whole]],
+   built: "begun 1785, enlarged for Maximilian from 1864",
+   text: "Viceroy Bernardo de Gálvez began it in 1785 on top of the hill. It became the military academy in 1841, then the palace of Emperor Maximilian and Empress Carlota, and of presidents until 1934. It has been the National Museum of History since 1939.", wiki: Chapultepec Castle}
+- {id: ninos-heroes, name: Monument to the Boy Heroes, at: [19.42151, -99.17929], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 50, depth: 30, height: 25}, phases: [[1952, now, whole]], built: "1952",
+   text: "Six columns of Carrara marble honour six young cadets who died defending Chapultepec against the United States army on 13 September 1847.", wiki: Monumento a los Niños Héroes}
+- {id: anthropology, name: National Museum of Anthropology, at: [19.42608, -99.18652], turn: 9, rank: 1, evidence: standing,
+   shape: {kind: court, width: 160, depth: 200, height: 14, porch: 40, ground: paving}, phases: [[1964, now, whole]], built: "1964",
+   text: "Its two floors of halls stand around a long central courtyard. Opened in 1964, its 23 halls make it the most visited museum in Mexico.", wiki: National Museum of Anthropology (Mexico)}
+- {id: tamayo, name: Museo Tamayo, osm: w55213083, turn: 9, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[1981, now, whole]], built: "1981",
+   text: "The museum of modern art that the painter Rufino Tamayo gave to the nation, in the woods of Chapultepec.", wiki: "Museo Rufino Tamayo, Mexico City"}
+- {id: mam, name: Museo de Arte Moderno, osm: w466794506, turn: 9, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: glass, roof: flat}, phases: [[1964, now, whole]], built: "1964",
+   text: "The museum of Mexican art from the 1930s on, among the trees of Chapultepec. Carmen Barreda was its first director, from 1964 to 1972.", wiki: Museo de Arte Moderno}
+- {id: diana, name: Diana the Huntress Fountain, at: [19.42513, -99.17163], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1942, now, whole]], built: "1942",
+   text: "A bronze archer on a fountain in a roundabout of the Paseo de la Reforma, unveiled in 1942.", wiki: Diana the Huntress Fountain}
+- {id: auditorio, name: Auditorio Nacional, osm: w30373468, turn: 190, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1952, now, whole]], built: "1952, rebuilt 1988 to 1990",
+   text: "Built in 1952 for sports, it held the gymnastics of the 1968 Olympics. Rebuilt from 1988 to 1990, it is a hall for 9,366 people.", wiki: Auditorio Nacional (Mexico)}
+
+# The Paseo de la Reforma and the Alameda
+- {id: caballito-reforma, name: El Caballito on the Paseo de la Reforma, at: [19.43590, -99.14950], turn: 240, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1852, 1979, whole]], built: "1796 to 1803, by Manuel Tolsá",
+   text: "From 1852 Tolsá's statue of Charles IV stood behind a grille where Bucareli Avenue meets the Paseo de la Reforma. It moved to Plaza Tolsá in 1979.", wiki: Equestrian statue of Charles IV of Spain}
+- {id: columbus, name: Monument to Columbus, at: [19.43309, -99.15475], turn: 17, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 16}, phases: [[1877, 2020, whole], [2020, now, whole, {kind: block, width: 9, depth: 9, height: 8, style: marble}]], built: "1877, by Charles Cordier",
+   text: "Antonio Escandón paid for this statue to mark the age of the railway. It stood on its roundabout from 1877 until the city removed it on 10 October 2020, before protests. Its base remains.", wiki: Monument to Christopher Columbus (Charles Cordier)}
+- {id: cuauhtemoc, name: Monument to Cuauhtémoc, at: [19.43108, -99.15902], turn: 35, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 17}, phases: [[1887, now, whole]], built: "1878 to 1887",
+   text: "The last ruler of Tenochtitlan, who led its defence in 1521. Its makers mixed European and Mexica forms in a search for a Mexican style.", wiki: Monument to Cuauhtémoc}
+- {id: angel, name: Angel of Independence, at: [19.42700, -99.16767], turn: 55, rank: 1, evidence: standing,
+   shape: {kind: column, height: 45, diameter: 3.4}, phases: [[1910, now, whole]], built: "1902 to 1910, by Antonio Rivas Mercado",
+   text: "A column of 36 metres under a gilded Victory, built for the centenary of the war of independence. A flame for the heroes of that war has burned in its base since 1929.", wiki: Angel of Independence}
+- {id: hemiciclo, name: Hemiciclo a Juárez, at: [19.43506, -99.14410], turn: 188, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 30, depth: 18, height: 14}, phases: [[1910, now, whole]], built: "1906 to 1910",
+   text: "A half circle of white marble columns around a seated Benito Juárez. It was begun in 1906, a hundred years after his birth, and dedicated in 1910.", wiki: Benito Juárez Hemicycle}
+- {id: palacio-postal, name: Palacio Postal, osm: w157051114, turn: 278, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, storey: 6, wall: travertine, roof: flat}, phases: [[1907, now, whole]], built: "1902 to 1907",
+   text: "The central post office, built on a steel frame made in New York. The earthquake of 1985 damaged it badly.", wiki: Palacio de Correos de México}
+- {id: munal, name: Palace of Communications, osm: r14592229, turn: 188, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, storey: 7, wall: travertine, roof: flat}, phases: [[1911, now, whole]], built: "about 1911",
+   text: "Built for the ministry of communications, with a great curved stair in the middle. It has been the Museo Nacional de Arte since 1982.", wiki: Museo Nacional de Arte}
+- {id: bellas-artes, name: Palacio de Bellas Artes, osm: w157051087, turn: 272, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, storey: 7, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 30, top: 53}]},
+   phases: [[1934, now, whole]], built: "1904 to 1934, by Adamo Boari and Federico Mariscal",
+   text: "Planned as an opera house for the centenary of 1910. The soft ground and the revolution halted it, and it opened only in 1934. Its walls are of white marble and its murals are by Rivera, Orozco, Siqueiros and Tamayo.", wiki: Palacio de Bellas Artes}
+- {id: torre-latino, name: Torre Latinoamericana, at: [19.43387, -99.14061], turn: 8, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 36, depth: 33, height: 200, form: peaked}, phases: [[1956, now, whole]], built: "opened 1956",
+   text: "Mexico's tallest finished building from 1956 to 1982, 166 metres to its roof. It stands on piles in the soft lake bed and came through the earthquake of 1985 without damage.", wiki: Torre Latinoamericana}
+- {id: la-nacional, name: Edificio La Nacional, at: [19.43417, -99.14111], turn: 278, rank: 3, evidence: standing,
+   shape: {kind: block, width: 30, depth: 30, height: 56, style: plaster}, phases: [[1932, now, whole]], built: "1929 to 1932",
+   text: "The first building in Mexico of more than ten floors, 56 metres high. It was the city's tallest until 1937.", wiki: Edificio La Nacional}
+- {id: regis, name: Hotel Regis, at: [19.43557, -99.14669], turn: 188, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 50, depth: 40, height: 30, style: plaster}, phases: [[1910, 1985, whole]], built: "early 20th century",
+   text: "A luxury hotel with its own cabaret and cinema. It collapsed and burned in the earthquake of 19 September 1985, and the Plaza de la Solidaridad was laid out on its ground. Its shape is a guess.", wiki: 1985 Mexico City earthquake}
+- {id: hotel-prado, name: Hotel del Prado, at: [19.43480, -99.14610], turn: 8, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 40, height: 45, style: plaster}, phases: [[1948, 1986, whole]], built: "1940s",
+   text: "A large hotel on Avenida Juárez, which held Diego Rivera's mural of a Sunday afternoon in the Alameda. The earthquake of 1985 damaged it beyond repair, and it was pulled down; the mural was saved. Its shape is a guess.", wiki: 1985 Mexico City earthquake}
+- {id: revolution, name: Monument to the Revolution, at: [19.43617, -99.15462], turn: 100, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 40, depth: 40, height: 67, openings: 1, four: true},
+   phases: [[1912, 1933, whole, {kind: lattice, side: 40, height: 55}], [1938, now, whole]], built: "frame from 1910, the arch finished in 1938",
+   text: "Porfirio Díaz laid the first stone of a palace for the congress here in 1910. The revolution halted it, and its steel dome became this arch, 67 metres high and finished in 1938. Leaders of the revolution are buried in it. The years of the bare frame are approximate.", wiki: Monumento a la Revolución}
+- {id: san-fernando, name: San Fernando, at: [19.43953, -99.14846], turn: 188, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 60, height: 16, towers: 28, single: true, tower: 7, dome: {diameter: 11, top: 30}, atrium: 25, colour: tezontle},
+   phases: [[1755, now, whole]], built: "18th century",
+   text: "The viceroys Matías and Bernardo de Gálvez, father and son, are buried by the main altar of this church. The cemetery beside it, used from 1832 to 1872, is among the finest of 19th-century Mexico.", wiki: Panteón de San Fernando}
+- {id: arena-mexico, name: Arena México, osm: w262616503, turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1956, now, whole]], built: "1956",
+   text: "The largest arena built for professional wrestling, lucha libre. It held the boxing of the 1968 Olympics.", wiki: Arena México}
+- {id: chopo, name: Museo del Chopo, osm: w130819482, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: lead}, phases: [[1905, now, whole]], built: "1902 in Düsseldorf, put up here from 1903",
+   text: "Halls of iron and glass made for a fair in Düsseldorf in 1902, then shipped to Mexico and put up again. As the natural history museum it showed a dinosaur skeleton given in 1926. It is now a museum of the university.", wiki: Museo Universitario del Chopo}
+- {id: lecumberri, name: Lecumberri Palace, osm: w580688392, turn: 272, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 5, wall: travertine, roof: flat}, phases: [[1900, now, whole]], built: "1888 to 1900",
+   text: "A prison with its wings around a central tower, known as the Black Palace. It held prisoners from 1900 to 1976, Pancho Villa among them, and since 1980 it has held the national archive.", wiki: Palacio de Lecumberri}
+- {id: torre-mayor, name: Torre Mayor, osm: w217330156, turn: 64, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 225, wall: glass, roof: flat}, phases: [[2003, now, whole]], built: "1999 to 2003",
+   text: "225 metres high, the tallest building in Latin America from 2003 to 2010. It stands on the old lake bed, and dampers in its frame steady it in earthquakes.", wiki: Torre Mayor}
+- {id: torre-reforma, name: Torre Reforma, osm: w217330154, turn: 64, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 246, wall: concrete, roof: flat}, phases: [[2016, now, whole]], built: "2008 to 2016",
+   text: "246 metres and 57 floors. When it was finished in 2016 it was the tallest building in Mexico City.", wiki: Torre Reforma}
+- {id: torre-bbva, name: Torre BBVA, osm: w427833539, turn: 64, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 235, wall: glass, roof: flat}, phases: [[2015, now, whole]], built: "finished 2015",
+   text: "The headquarters of a bank, 235 metres high, across the avenue from Torre Reforma.", wiki: Torre BBVA México}
+- {id: chapultepec-uno, name: Chapultepec Uno, osm: w508030259, turn: 64, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 241, wall: glass, roof: flat}, phases: [[2020, now, whole]], built: "about 2020",
+   text: "A tower of 241 metres and 58 floors at the gate of Chapultepec, with a hotel in its upper floors.", wiki: Chapultepec Uno R509}
+- {id: estela-de-luz, name: Estela de Luz, at: [19.42294, -99.17585], turn: 64, rank: 3, evidence: standing,
+   shape: {kind: block, width: 9, depth: 4, height: 104, style: glass}, phases: [[2012, now, whole]], built: "2011, opened January 2012",
+   text: "A slab of quartz panels for the bicentenary of independence of 2010. It opened in January 2012.", wiki: Estela de Luz}
+- {id: pemex, name: Torre Ejecutiva Pemex, osm: w181713097, turn: 122, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 211, wall: glass, roof: flat}, phases: [[1984, now, whole]], built: "1979 to 1984",
+   text: "The headquarters of the state oil company, Mexico's tallest building from 1984 to 2003. It rests on 164 piles driven 35 metres into the old lake bed.", wiki: Torre Ejecutiva Pemex}
+- {id: soumaya, name: Museo Soumaya, osm: w158035385, turn: 138, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 46, wall: glass, roof: flat}, phases: [[2011, now, whole]], built: "2011, by Fernando Romero",
+   text: "Carlos Slim's art museum, named after his late wife Soumaya Domit, in a curving building by Fernando Romero.", wiki: Museo Soumaya}
+
+# Modern Tlatelolco and the north
+- {id: insignia, name: Torre Insignia, osm: w217662117, turn: 102, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 127, wall: concrete, roof: flat}, phases: [[1962, now, whole]], built: "1959 to 1962",
+   text: "A triangular tower of 127 metres, the second tallest in Mexico when finished in 1962. It was the seat of the state bank Banobras until the earthquake of 1985.", wiki: Torre Insignia}
+- {id: chihuahua, name: Chihuahua building, osm: w146024214, turn: 193, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, storey: 3, wall: concrete, roof: flat}, phases: [[1964, now, whole]], built: "1964",
+   text: "On 2 October 1968, ten days before the Olympics opened, soldiers and police fired on a student rally in the square below this block of flats. The government gave a low count of the dead; later estimates run to several hundred.", wiki: Tlatelolco massacre}
+- {id: nuevo-leon, name: Nuevo León building, at: [19.45580, -99.14300], turn: 193, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 140, depth: 14, height: 40, style: flats}, phases: [[1964, 1986, whole]], built: "1964",
+   text: "One of the long blocks of the Tlatelolco estate. Part of it fell in the earthquake of 19 September 1985. Its place on the estate is approximate.", wiki: 1985 Mexico City earthquake}
+- {id: raza, name: Monumento a la Raza, at: [19.46443, -99.14249], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: pyramid, side: 30, height: 50}, phases: [[1940, now, whole]], built: "1930 to 1940",
+   text: "A pyramid of concrete with reliefs and an eagle on top, dedicated on Columbus Day 1940 to the indigenous peoples of the Americas and their descendants. Its height is a guess.", wiki: Monumento a la Raza (Mexico City)}
+- {id: new-basilica, name: Basilica of Our Lady of Guadalupe, at: [19.48485, -99.11786], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: tent, diameter: 100, height: 42}, phases: [[1976, now, whole]], built: "1974 to 1976",
+   text: "A round church under a broad tent-like roof, built when the old basilica sank. The image of the Virgin was moved here on 12 October 1976. It is one of the most visited Catholic shrines in the world.", wiki: Basilica of Our Lady of Guadalupe}
+- {id: vasconcelos, name: Biblioteca Vasconcelos, osm: w153883455, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, roof: flat}, phases: [[2006, now, whole]], built: "2006",
+   text: "A library of 38,000 square metres named after José Vasconcelos, opened in May 2006. Gabriel Orozco's sculpture of a whale skeleton is in the middle of its hall.", wiki: Biblioteca Vasconcelos}
+
+# The south and east of the twentieth century
+- {id: estadio-nacional, name: Estadio Nacional, at: [19.40967, -99.15749], turn: 8, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 220, width: 170, height: 18, field: [105, 68]}, phases: [[1924, 1949, whole]], built: "1924",
+   text: "A stadium for sport and for great political rallies. It was pulled down for the Centro Urbano Benito Juárez. Its shape is a guess.", wiki: Centro Urbano Benito Juárez}
+- {id: centro-juarez, name: Centro Urbano Benito Juárez, at: [19.40967, -99.15749], turn: 98, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 120, depth: 14, height: 40, style: flats}, phases: [[1952, 1986, whole]], built: "1952, by Mario Pani",
+   text: "Nineteen blocks of flats of three to nineteen floors, opened in 1952. The earthquake of 1985 and the demolitions after it destroyed most of them. One of its long blocks is drawn.", wiki: Centro Urbano Benito Juárez}
+- {id: palacio-deportes, name: Palacio de los Deportes, at: [19.40528, -99.09976], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 160, height: 40}, phases: [[1968, now, whole]], built: "1966 to 1968",
+   text: "Built for the basketball of the 1968 Olympics, under a dome of square panels 120 metres across.", wiki: Palacio de los Deportes}
+- {id: plaza-mexico, name: Plaza México, at: [19.38298, -99.18010], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 155, width: 155, height: 25, field: [44, 44]}, phases: [[1946, now, whole]], built: "1946",
+   text: "A bullring for 41,262 people, opened on 5 February 1946. Boxing matches have been held here too.", wiki: Plaza de Toros México}
+- {id: estadio-deportes, name: Estadio Ciudad de los Deportes, at: [19.38344, -99.17826], turn: 167, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 160, height: 25, field: [105, 68]}, phases: [[1946, now, whole]], built: "1946",
+   text: "A football stadium built beside the bullring as part of the same sports city.", wiki: Estadio Ciudad de los Deportes}
+- {id: wtc, name: World Trade Center, at: [19.39442, -99.17385], turn: 103, rank: 2, evidence: standing,
+   shape: {kind: block, width: 50, depth: 40, height: 207, style: glass}, phases: [[1972, now, whole]], built: "1966 to 1972, opened 1994",
+   text: "Begun in 1966 as the Hotel de México for the 1968 Olympics, it ran over time and budget. The tower was finished in 1972 but never opened as a hotel, and it became the World Trade Center in 1994.", wiki: World Trade Center Mexico City}
+- {id: polyforum, name: Polyforum Cultural Siqueiros, osm: w227708275, turn: 102, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[1971, now, whole]], built: "1965 to 1971",
+   text: "A twelve-sided hall covered inside and out with murals by David Alfaro Siqueiros, beside the Hotel de México.", wiki: Polyforum Cultural Siqueiros}
+- {id: barragan, name: Casa Luis Barragán, osm: w199693850, turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, storey: 4.5, wall: plaster, roof: flat}, phases: [[1948, now, whole]], built: "1948",
+   text: "The architect Luis Barragán's own house and studio in Tacubaya, where he lived until his death in 1988. It is a World Heritage Site.", wiki: Luis Barragán House and Studio}
+- {id: candelaria, name: La Candelaria, Tacubaya, at: [19.40100, -99.18382], turn: 8, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 56, height: 15, towers: 26, single: true, tower: 6, colour: plaster}, phases: [[1560, now, whole]], built: "16th century",
+   text: "The church of a Dominican convent in the old town of Tacubaya, dedicated to the Purification of the Virgin, whose feast gives it its name. It is more than 450 years old.", wiki: Tacubaya}
+- {id: mitikah, name: Torre Mítikah, osm: w1365350893, turn: 104, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 267, wall: glass, roof: flat}, phases: [[2022, now, whole]], built: "2014 to 2022",
+   text: "With 62 floors and 267 metres, the tallest building in the city. Work stopped in 2014 and began again in 2016.", wiki: Mítikah}
+
+# The university city
+- {id: rectoria, name: Rectorate Tower, at: [19.33214, -99.18825], turn: 264, rank: 2, evidence: standing,
+   shape: {kind: block, width: 70, depth: 25, height: 55, style: concrete}, phases: [[1952, now, whole]], built: "early 1950s",
+   text: "The seat of the university's rector, with murals by David Alfaro Siqueiros. The campus of Ciudad Universitaria, built in the early 1950s, is a World Heritage Site.", wiki: "Ciudad Universitaria, Mexico City"}
+- {id: central-library, name: Central Library, osm: w437171951, turn: 264, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 50, wall: concrete, roof: flat}, phases: [[1956, now, whole]], built: "opened 1956, by Juan O'Gorman",
+   text: "Juan O'Gorman covered its windowless tower of book stacks with a mosaic of Mexico's history in coloured stones, one of the largest murals in the world.", wiki: Central Library (UNAM)}
+- {id: estadio-olimpico, name: Estadio Olímpico Universitario, at: [19.33185, -99.19234], turn: 355, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 330, width: 270, height: 25, field: [180, 110]}, phases: [[1952, now, whole]], built: "1952",
+   text: "The largest stadium in Mexico when it opened in 1952, and the main stadium of the 1968 Olympics. There Tommie Smith and John Carlos raised their fists on the podium of the 200 metres.", wiki: Estadio Olímpico Universitario}
+
+# The towns of the south: Coyoacán, San Ángel, Churubusco
+- {id: coyoacan-church, name: San Juan Bautista, Coyoacán, at: [19.34880, -99.16240], turn: 15, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 80, height: 18, towers: 32, single: true, tower: 7, atrium: 30, colour: stone}, phases: [[1590, now, whole]], built: "late 16th century, rebuilt since",
+   text: "The parish church of Coyoacán. Its forecourt once took in the town's two squares.", wiki: Coyoacán}
+- {id: casa-cortes, name: Casa de Cortés, Coyoacán, osm: r16066455, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, storey: 5, wall: plaster, roof: flat}, phases: [[1750, now, whole]], built: "18th century",
+   text: "The town hall on the north side of the Plaza Hidalgo. It is called the House of Cortés, though it was built two centuries after he governed from Coyoacán.", wiki: Coyoacán}
+- {id: casa-azul, name: Casa Azul, osm: w176482295, turn: 349, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, storey: 4, wall: plaster, roof: flat}, phases: [[1904, now, whole]], built: "1904",
+   text: "Frida Kahlo's family home, the blue house. Diego Rivera gave it to become a museum of her life and work, which opened in 1958.", wiki: Frida Kahlo Museum}
+- {id: trotsky, name: House of Leon Trotsky, osm: w619169949, turn: 78, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, storey: 3.5, wall: plaster, roof: flat}, phases: [[1939, now, whole]], built: "before 1939",
+   text: "Leon Trotsky lived in this walled house from April 1939 until he was murdered here in August 1940. It has been a museum since 1990.", wiki: Leon Trotsky House Museum}
+- {id: el-carmen, name: El Carmen, San Ángel, at: [19.34546, -99.18921], turn: 283, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 37, depth: 45, height: 16, dome: {diameter: 10, top: 28}, colour: plaster}, phases: [[1617, now, whole]], built: "1615 to 1617, by Fray Andrés de San Miguel",
+   text: "The Carmelite college of San Ángel Mártir, which gave the district its name. It is now one of the most visited museums in the city.", wiki: San Ángel}
+- {id: churubusco, name: Convent of Churubusco, osm: r18823186, turn: 228, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 6, wall: plaster, roof: tiles}, phases: [[1680, now, whole]], built: "17th century",
+   text: "On 20 August 1847 Mexican troops and the San Patricio Battalion defended this convent against the United States army.", wiki: Battle of Churubusco}
+- {id: azcapotzalco-church, name: San Felipe y Santiago, Azcapotzalco, at: [19.48053, -99.18521], turn: 278, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 70, height: 16, towers: 30, single: true, tower: 7, atrium: 40, colour: stone}, phases: [[1565, now, whole]], built: "1565",
+   text: "The parish church and former monastery of the old Tepanec capital, beside its central square.", wiki: Azcapotzalco}

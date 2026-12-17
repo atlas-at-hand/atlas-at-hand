@@ -26,6 +26,10 @@ class City:
     lon: float
     # The first year that shows.
     first: int = -999
+    # Heights are stored from this many metres above the sea (ground.py), which a city high above it needs.
+    low: float = -20.0
+    # The height that its ground lies near, from which the map judges how far the eye is from the city.
+    base: float = 0.0
 
     @property
     def content(self) -> Path:
@@ -41,6 +45,8 @@ ATHENS = City("athens", 37.9715, 23.7260)
 LONDON = City("london", 51.5085, -0.1050)
 # Between the Citadel and the river, so that Giza's pyramids and Heliopolis both lie on its ground.
 CAIRO = City("cairo", 30.0340, 31.2430, first=-2699)
+# The Zócalo, beside the Templo Mayor, so that Tlatelolco, Chapultepec and Tepeyac lie on its ground. The valley is 2,240 m high.
+MEXICO_CITY = City("mexico_city", 19.4330, -99.1330, first=-1199, low=2000.0, base=2230.0)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

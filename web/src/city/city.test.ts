@@ -226,6 +226,23 @@ describe('shapes', () => {
     expect(top({ ...mosque, court: [35, 32], domes: [{ at: [0, -62], diameter: 21, top: 52 }] })).toBeGreaterThan(51);
   });
 
+  it('builds the temples, ball courts and churches of Mexico City as high as they are', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 2230], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 2230;
+    };
+    const templo = { kind: 'teocalli', width: 80, depth: 100, height: 30, twin: true } as const;
+    expect(top(templo)).toBeGreaterThan(30);
+    expect(top(templo)).toBeLessThan(40);
+    // Without shrines only the balustrades of the stairs stand higher than the top.
+    expect(top({ ...templo, shrine: 0 })).toBeCloseTo(30.9, 0);
+    expect(top(templo, 'ruin')).toBeLessThan(6);
+    expect(top({ kind: 'ballcourt', length: 60, width: 30, height: 5 })).toBeCloseTo(5, 0);
+    expect(top({ kind: 'baroque', width: 50, depth: 110, height: 25, towers: 67 })).toBeGreaterThan(66);
+  });
+
   it('refuses a tile of another version', () => {
     expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
   });

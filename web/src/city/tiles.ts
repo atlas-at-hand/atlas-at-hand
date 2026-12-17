@@ -82,6 +82,10 @@ const STYLES: Style[] = [
   style(MATERIAL.facade, 3, 4, some('#d6c4a2', '#cbb893', '#decfb3', '#c2ab85', '#d2bd9c', '#c9b7a0'), { flats: some('#b9aa90', '#ac9d85', '#c4b69c', '#a59781') }),
   style(MATERIAL.flats, 3.4, 3, some('#cfc0a6', '#c2b196', '#d9ccb6', '#b8a78d', '#c7b59c', '#bcae9c', '#d3c3aa', '#ada08e'), { flats: some('#b5a68e', '#a89a84', '#c0b29a', '#9f927f') }),
   style(MATERIAL.infill, 3.8, 3, some('#a5674a', '#b07354', '#99603f', '#ad7a5c', '#a06c50'), { flats: some('#a89a86', '#9b8d79', '#b3a58f', '#a3886f') }),
+  // adobe (houses of Tenochtitlan, whitewashed, with doors and no windows), tezontle (of New Spain, of red stone and plaster), painted (concrete of today's Mexico City)
+  style(MATERIAL.plain, 0, 0, some('#e7dfcc', '#ddd3bd', '#e2d6bb', '#d3c4a6', '#c9b694', '#ece6d8', '#b59c7a'), { flats: some('#cfc3a9', '#c2b59b', '#d6ccb6', '#b9aa8d') }),
+  style(MATERIAL.windows, 4.4, 4.8, some('#8e4e3e', '#9a5a46', '#a46a52', '#d8c3a0', '#c98f6a', '#e0d3bd', '#b47a5e', '#d4b07c'), { flats: some('#b3a690', '#a89a84', '#bdb09a', '#9f927e') }),
+  style(MATERIAL.windows, 3.2, 2.9, some('#d9a46a', '#c97b6b', '#e3d3a8', '#9fb5a8', '#d98f52', '#e7e0d0', '#b8c4cc', '#d7b9c9', '#cfc8bc', '#e2c49a'), { flats: some('#a8a6a0', '#b6b3ab', '#9a9890', '#c1bdb4') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, and of a tree. */

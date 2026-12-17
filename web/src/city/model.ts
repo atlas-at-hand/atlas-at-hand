@@ -45,7 +45,7 @@ export type Shape =
       tower?: { x: number; y: number; side: number; height: number };
     }
   | { kind: 'baths'; width: number; depth: number; height: number; precinct?: [number, number] }
-  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble'; roof?: 'tiles' | 'flat' | 'lead' }
+  | { kind: 'palace'; width: number; depth: number; height: number; courts: number; wing: number; storey?: number; colour?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'tezontle'; roof?: 'tiles' | 'flat' | 'lead' }
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
@@ -149,9 +149,21 @@ export type Shape =
   | { kind: 'bab'; width: number; depth: number; height: number; round?: boolean; minarets?: Spire[] }
   | { kind: 'lotus'; diameter: number; height: number }
   | { kind: 'hindu'; width: number; depth: number; height: number; top: number }
+  /**
+   * A temple of Tenochtitlan on stepped tiers, with its stair on the front: two stairs and two shrines where it is `twin`, a round body and a cone of thatch
+   * where it is `round`. `shrine` is the height of the shrines on top, 0 for none.
+   */
+  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
+  /** A court for the ball game, in the shape of an I, with its long side along the front. */
+  | { kind: 'ballcourt'; length: number; width: number; height: number }
+  /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
+  | {
+      kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre'; atrium?: number;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
-      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete';
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
@@ -200,7 +212,8 @@ export interface Line {
   to: number;
   width: number;
   height: number;
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood';
+  /** `earth` is a causeway or a dike: stone sides and an earth top. */
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth';
   span?: number;
   towers?: number;
   /** Its towers where they are not small ones: how far they stand out, how wide they are, and how far they rise over the wall. */
@@ -278,6 +291,8 @@ export interface CityIndex {
   /** Heights are stored in steps of this many metres above `low`. */
   step: number;
   low: number;
+  /** The height that the ground lies near, where the city lies high above the sea. */
+  base?: number;
   tile: number;
   tiles: TileEntry[];
   landmarks: Landmark[];

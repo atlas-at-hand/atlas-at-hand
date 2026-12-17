@@ -9,6 +9,7 @@ import * as london from './london';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
+import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -17,6 +18,9 @@ import { circle, dice, oval, rectangle, Solids } from './solids';
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
+/** The sides of a causeway or a dike in the lake, of stone and stakes, and the trodden earth on top. */
+const EARTHWORK: Surface = { material: MATERIAL.blocks, colour: [118, 108, 94] };
+const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 const roofed = (look: Look) => look !== 'ruin';
 
 /** Add everything a landmark was, each phase with its years. */
@@ -106,6 +110,9 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'bab': return bab(out, shape);
     case 'lotus': return lotus(out, shape);
     case 'hindu': return hindu(out, shape);
+    case 'teocalli': return teocalli(out, shape, look);
+    case 'ballcourt': return ballcourt(out, shape, look);
+    case 'baroque': return baroque(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -492,7 +499,7 @@ function baths(out: Solids, { width, depth, height, precinct }: Of<'baths'>, loo
 
 /** Wings around one or more courts. */
 function palace(out: Solids, { width, depth, height, courts, wing, storey, colour, roof }: Of<'palace'>, look: Look): void {
-  const face = { brick: S.brick, plaster: S.plaster, travertine: S.travertine, marble: MARBLE }[colour ?? 'plaster'];
+  const face = { brick: S.brick, plaster: S.plaster, travertine: S.travertine, marble: MARBLE, tezontle: TEZONTLE }[colour ?? 'plaster'];
   const wall = patterned(face, MATERIAL.windows, 4.2, storey ?? 6);
   if (look === 'ruin') {
     for (let i = 0; i < courts; i++) {
@@ -724,7 +731,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    ruin: S.brick, lead: S.lead,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
   const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
@@ -761,7 +768,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
-  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : S.travertine;
+  const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded
+    : line.surface === 'wood' ? S.wood : line.surface === 'earth' ? EARTHWORK : S.travertine;
   const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
@@ -780,7 +788,7 @@ export function addLine(out: Solids, line: Line): void {
       out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
-    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : stone);
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'earth' ? TRODDEN : stone);
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;

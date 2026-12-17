@@ -40,6 +40,10 @@ const OTHER_LANDMARK_NAMES: Record<string, string> = {
   Cairo: 'City of Cairo al-Qahira Fustat Misr Babylon Giza pyramids', 'Great Pyramid of Khufu': 'Pyramid of Cheops Giza', 'Pyramid of Khafre': 'Chephren', 'Pyramid of Menkaure': 'Mykerinos Mycerinus',
   'Great Sphinx': 'Sphinx of Giza', 'Grand Egyptian Museum': 'GEM', 'Obelisk of Senusret I': 'Heliopolis Matariya Al-Masalla', Citadel: 'Citadel of Cairo Saladin Salah al-Din', 'Mosque of Muhammad Ali': 'Alabaster Mosque Mehmet Ali',
   'Khan al-Khalili': 'Khan el-Khalili bazaar', 'Egyptian Museum': 'Tahrir Square', 'Hanging Church': 'Coptic Cairo al-Muallaqa', 'al-Husayn Mosque': 'Hussein', 'Ramses Station': 'Cairo railway station',
+  'Mexico City': 'Ciudad de México CDMX México Tenochtitlan Mexico-Tenochtitlan Tlatelolco Distrito Federal',
+  'Templo Mayor': 'Great Temple Huey Teocalli', 'Metropolitan Cathedral': 'Catedral Metropolitana', 'National Palace': 'Palacio Nacional', 'Angel of Independence': 'El Ángel de la Independencia',
+  'Palacio de Bellas Artes': 'Palace of Fine Arts', 'Chapultepec Castle': 'Castillo de Chapultepec', 'Basilica of Our Lady of Guadalupe': 'Basílica de Guadalupe', 'Casa Azul': 'Frida Kahlo Museum',
+  'National Museum of Anthropology': 'Museo Nacional de Antropología', 'Monument to the Revolution': 'Monumento a la Revolución', 'Palace of Communications': 'MUNAL Museo Nacional de Arte',
   'Little Hagia Sophia': 'Küçük Ayasofya', 'Palace of the Porphyrogenitus': 'Tekfur Sarayı',
 };
 

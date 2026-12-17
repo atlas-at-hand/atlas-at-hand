@@ -1,6 +1,6 @@
 // The cities the atlas shows close up, as they looked at each date.
 
-export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo';
+export type CityId = 'rome' | 'constantinople' | 'paris' | 'athens' | 'london' | 'cairo' | 'mexico_city';
 
 export interface City {
   id: CityId;
@@ -41,6 +41,11 @@ export const CITIES: readonly City[] = [
     // From over the river, with the Citadel on its hill behind the old city.
     id: 'cairo', lat: 30.034, lon: 31.243, reach: 13_500,
     home: { lat: 30.041, lon: 31.255, height: 3_600, tilt: 59, heading: 125 },
+  },
+  {
+    // From the southwest, with the Zócalo and the Templo Mayor in front and the hills of Guadalupe behind.
+    id: 'mexico_city', lat: 19.433, lon: -99.133, reach: 13_000,
+    home: { lat: 19.4245, lon: -99.1435, height: 3_800, tilt: 60, heading: 35 },
   },
 ];
 

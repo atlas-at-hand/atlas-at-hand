@@ -24,6 +24,7 @@ from atlas.importers import (
     ice6g_c,
     ice6g_c_1deg,
     ign_ground,
+    inegi_ground,
     istat_2011,
     legacy_vegetation,
     osm_greece,
@@ -31,6 +32,7 @@ from atlas.importers import (
     osm_egypt,
     osm_idf,
     osm_london,
+    osm_mexico,
     osm_rome,
     osm_turkey,
     overture,
@@ -60,6 +62,7 @@ DOWNLOADS = {
     ice6g_c.SOURCE_ID: ice6g_c.DOWNLOADS,
     ice6g_c_1deg.SOURCE_ID: ice6g_c_1deg.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
+    inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
     glac1d.SOURCE_ID: glac1d.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
@@ -71,6 +74,7 @@ DOWNLOADS = {
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
+    osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
@@ -90,6 +94,7 @@ IN_REPOSITORY = {
     "athens": lambda: REPO / "content" / "athens",
     "london": lambda: REPO / "content" / "london",
     "cairo": lambda: REPO / "content" / "cairo",
+    "mexico_city": lambda: REPO / "content" / "mexico_city",
 }
 
 # Files fetched at the same time, where not the default. The Wayback Machine answers

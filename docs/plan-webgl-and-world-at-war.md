@@ -347,6 +347,15 @@ One of the same ten, with the pyramids of Giza and ancient Heliopolis. It runs f
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 38 on a large sharp screen. It has not been measured on a real phone.
 - **Size:** 21 MB on disk for all dates.
 
+## The city of Mexico City (2026-12-17)
+
+One of the same ten, with Tenochtitlan and Tlatelolco on their islands in Lake Texcoco. It runs from 1200 BCE to today in 27 stages, through the founding in 1325, the city of 1519, the siege of 1521, the colonial city, the flood of 1629, the draining of the valley and the growth of the 20th century.
+
+- **What is known:** 113 landmarks are placed and sized by published figures, 44 of them by their OpenStreetMap outlines. Today's house outlines are those of Overture Maps, and the streets and today's water are OpenStreetMap's. The ground is INEGI's model of the bare ground at 5 metres.
+- **What is estimated:** the lake's shore in each of 24 ages, the islands, the chinampas with their ditches, the causeways and the dikes are drawn by hand after published maps and can be wrong by hundreds of metres. The lake at its largest is where INEGI's ground lies below 2,237 metres, but the old bed has sunk by up to about 9 metres since 1900, so it is drawn level at 2,230 metres. Every house from before our time is made up, as many in each quarter and century as it is thought to have had, and the Spanish grid stands where the Mexica one did. Most of today's houses take their height and year from satellites, as in Cairo. How many people lived in Tenochtitlan in 1519 is unknown; estimates run from 100,000 to 400,000.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, with 1.8 ms of drawing a frame at a phone's size and 3.4 ms on a large sharp screen, about 3 million triangles. Cairo there takes 2.0 and 2.4 ms. It has not been measured on an M1 or a real phone.
+- **Size:** 27 MB on disk for all dates, most of it the 709,000 houses of today.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
