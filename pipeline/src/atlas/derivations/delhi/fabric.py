@@ -22,7 +22,7 @@ from atlas.importers.osm import Feature
 TURNS = (1192, 1320, 1526, 1639, 1857)
 LOT = 240
 # The walls keep these to their own ground.
-WALLED = {"The Red Fort", "Tughlaqabad"}
+WALLED = {"The Red Fort", "The women's palaces", "Tughlaqabad"}
 # Towns outside walls, whose edges frayed into the fields and gardens around them.
 OPEN = {"Paharganj", "Sadar Bazaar and Kishanganj", "Sabzi Mandi", "Nizamuddin", "Mehrauli"}
 
@@ -56,6 +56,9 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "sultanate":
         # Rubble and mud, mostly of one floor, and some houses of stone with two.
         return Building(courtyard(shape, 4.5) if throw < 0.35 else shape, "mudbrick" if rng.random() < 0.65 else "bayed", rng.uniform(3.5, 7.5), start, end, seed=seed)
+    if style == "palace":
+        # The courts of the women's palaces in the Red Fort, of white plaster and marble, of one or two floors.
+        return Building(courtyard(shape, 7) if throw < 0.7 else shape, "khedival", rng.uniform(5, 9), start, end, seed=seed)
     # The houses of the Mughal city: of brick and plaster around a court, with balconies over the lanes, of two to four floors.
     tall = 1.25 if start > 1850 else 1.0
     return Building(courtyard(shape, 5) if throw < 0.45 else shape, "bayed" if rng.random() < 0.8 else "mudbrick", rng.uniform(6, 12) * tall, start, end, seed=seed)

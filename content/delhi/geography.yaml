@@ -45,8 +45,12 @@ ridge:
 # Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
 # straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py).
 towns:
-  - {name: The Red Fort, style: mughal, lot: 900, levels: [[1639, 0], [1648, 0.5], [1739, 0.55], [1857, 0.55], [1858, 0.12], [1947, 0.1]],
-     area: [[28.6526, 77.2432], [28.6560, 77.2435], [28.6585, 77.2437], [28.6593, 77.2429], [28.6604, 77.2411], [28.6596, 77.2399], [28.6589, 77.2390], [28.6562, 77.2389], [28.6538, 77.2393], [28.6527, 77.2412]]}
+  # The palace in the Red Fort, after the plan of 1911 (see `palace`): the courts of the women in the south, and the
+  # household's quarters, workshops and the princes' houses in the north and west. The British pulled them down after 1857.
+  - {name: The women's palaces, style: palace, lot: 1400, levels: [[1639, 0], [1648, 0.75], [1857, 0.75], [1858, 0]],
+     area: [[28.65497, 77.24041], [28.65519, 77.24351], [28.65346, 77.24343], [28.65323, 77.24314], [28.65270, 77.24228], [28.65236, 77.24037]]}
+  - {name: The Red Fort, style: mughal, lot: 500, levels: [[1639, 0], [1648, 0.8], [1739, 0.85], [1857, 0.9], [1858, 0]],
+     area: [[28.65247, 77.24337], [28.65231, 77.24062], [28.65275, 77.23965], [28.65402, 77.23887], [28.65612, 77.23870], [28.65882, 77.23894], [28.65958, 77.23984], [28.66044, 77.24031], [28.66035, 77.24048], [28.66053, 77.24112], [28.65937, 77.24297], [28.65863, 77.24370], [28.65842, 77.24377]]}
   - {name: Shahjahanabad, style: mughal, levels: [[1639, 0], [1648, 0.5], [1660, 0.85], [1739, 0.85], [1760, 0.7], [1803, 0.65], [1850, 0.85], [1857, 0.85], [1859, 0.72], [1900, 0.9], [1947, 0.95]],
      area: [[28.6665, 77.2292], [28.6645, 77.2255], [28.6612, 77.2228], [28.6578, 77.2203], [28.6540, 77.2198], [28.6500, 77.2210], [28.6466, 77.2240], [28.6492, 77.2280], [28.6503, 77.2370], [28.6530, 77.2378], [28.6600, 77.2382], [28.6625, 77.2370], [28.6645, 77.2340]]}
   # The south of Shahjahanabad stands on part of Firozabad.
@@ -190,13 +194,29 @@ later:
 
 # Grounds without ordinary houses, in the years they were kept open.
 squares:
-  - {name: The courts of the Red Fort, from: 1639, to: now, area: [[28.6597, 77.2400], [28.6596, 77.2430], [28.6560, 77.2434], [28.6527, 77.2431], [28.6526, 77.2408], [28.6541, 77.2392], [28.6561, 77.2390], [28.6590, 77.2392]]}
+  # The courts and streets of the palace in the Red Fort until 1857 (see `palace`).
+  - {name: The outer court of the palace, from: 1648, to: 1858, area: [[28.65654, 77.23986], [28.65649, 77.24097], [28.65524, 77.24102], [28.65518, 77.23988]]}
+  - {name: The court of the Diwan-i-Am, from: 1648, to: 1858, area: [[28.65648, 77.24106], [28.65638, 77.24232], [28.65532, 77.24244], [28.65525, 77.24112]]}
+  - {name: The court of the Diwan-i-Khas, from: 1648, to: 1858, area: [[28.65672, 77.24261], [28.65678, 77.24326], [28.65614, 77.24340], [28.65613, 77.24272]]}
+  - {name: The streets of the palace, from: 1648, to: 1858, area: [[28.65511, 77.24017], [28.65512, 77.24040], [28.65236, 77.24036], [28.65233, 77.24014]]}
+  - {name: The streets of the palace, from: 1648, to: 1858, area: [[28.65511, 77.24017], [28.65526, 77.24270], [28.65514, 77.24269], [28.65497, 77.24017]]}
+  - {name: The streets of the palace, from: 1648, to: 1858, area: [[28.65860, 77.24044], [28.65859, 77.24073], [28.65659, 77.24067], [28.65661, 77.24037]]}
+  - {name: The streets of the palace, from: 1648, to: 1858, area: [[28.65872, 77.24046], [28.65855, 77.24375], [28.65843, 77.24368], [28.65859, 77.24044]]}
+  - {name: The streets of the palace, from: 1648, to: 1858, area: [[28.65721, 77.24066], [28.65700, 77.24227], [28.65691, 77.24226], [28.65712, 77.24066]]}
   - {name: The maidan between the fort and the Jama Masjid, from: 1859, to: now, area: [[28.6528, 77.2352], [28.6530, 77.2380], [28.6505, 77.2385], [28.6502, 77.2355]]}
 
 # Gardens, with trees in them. `spread` is the square metres for each tree.
 gardens:
   - {name: Garden of Humayun’s Tomb, spread: 150, from: 1569, to: now, area: [[28.5949, 77.2489], [28.5949, 77.2525], [28.5917, 77.2525], [28.5917, 77.2489]]}
-  - {name: Hayat Bakhsh Bagh, spread: 130, from: 1648, to: 1858, area: [[28.6585, 77.2405], [28.6585, 77.2425], [28.6568, 77.2428], [28.6568, 77.2405]]}
+  - {name: Hayat Bakhsh Bagh, spread: 110, from: 1648, to: 1858, area: [[28.65858, 77.24191], [28.65842, 77.24367], [28.65706, 77.24330], [28.65706, 77.24186]]}
+  - {name: Mahtab Bagh, spread: 120, from: 1648, to: 1858, area: [[28.65841, 77.24076], [28.65840, 77.24187], [28.65707, 77.24185], [28.65722, 77.24071]]}
+  - {name: Garden of the Rang Mahal, spread: 220, from: 1648, to: 1858, area: [[28.65600, 77.24247], [28.65599, 77.24338], [28.65532, 77.24341], [28.65529, 77.24252]]}
+  - {name: Garden of the women's palace, spread: 160, from: 1648, to: 1858, area: [[28.65364, 77.24115], [28.65377, 77.24200], [28.65318, 77.24197], [28.65303, 77.24112]]}
+  - {name: Court of fountains, spread: 260, from: 1648, to: 1858, area: [[28.65512, 77.24264], [28.65517, 77.24335], [28.65485, 77.24334], [28.65477, 77.24262]]}
+  # Lord Curzon, Viceroy until 1905, had the gardens laid out again. Their outlines are OpenStreetMap's.
+  - {name: Hayat Bakhsh Bagh, spread: 240, from: 1905, to: now, area: [[28.65697, 77.24225], [28.65692, 77.24352], [28.65855, 77.24363], [28.65859, 77.24235]]}
+  - {name: Lawns of the Red Fort, spread: 600, from: 1905, to: now, area: [[28.6555, 77.24114], [28.65546, 77.24206], [28.656, 77.2421], [28.65605, 77.24117]]}
+  - {name: Lawns of the Red Fort, spread: 450, from: 1905, to: now, area: [[28.6554, 77.24251], [28.65521, 77.24278], [28.655, 77.24294], [28.65482, 77.24301], [28.65456, 77.243], [28.65455, 77.24328], [28.65664, 77.24342], [28.65664, 77.24322], [28.65674, 77.24322], [28.65676, 77.2426]]}
   - {name: Sahibabad, Jahanara’s garden, spread: 160, from: 1650, to: now, area: [[28.6605, 77.2262], [28.6605, 77.2322], [28.6572, 77.2322], [28.6572, 77.2262]]}
   - {name: Roshanara Bagh, spread: 200, from: 1650, to: now, area: [[28.6765, 77.1970], [28.6765, 77.2032], [28.6722, 77.2032], [28.6722, 77.1970]]}
   - {name: Qudsia Bagh, spread: 180, from: 1748, to: now, area: [[28.6728, 77.2270], [28.6722, 77.2318], [28.6690, 77.2312], [28.6694, 77.2262]]}
@@ -204,6 +224,27 @@ gardens:
   - {name: Lawns before the Red Fort, spread: 450, from: 1859, to: now, area: [[28.6598, 77.2368], [28.6600, 77.2386], [28.6560, 77.2386], [28.6530, 77.2395], [28.6510, 77.2420], [28.6504, 77.2390], [28.6530, 77.2370], [28.6560, 77.2362]]}
   - {name: Shalimar of Shahdara, spread: 300, from: 1650, to: 1800, area: [[28.6720, 77.2760], [28.6720, 77.2810], [28.6690, 77.2810], [28.6690, 77.2760]]}
   - {name: Lodi Gardens, spread: 160, from: 1936, to: now, area: [[28.5965, 77.2175], [28.5965, 77.2240], [28.5900, 77.2240], [28.5900, 77.2175]]}
+
+# The palace in the Red Fort before 1857, traced from "Plan of the Palace of Delhi before 1857" in Murray's Handbook for
+# Travellers in India (1911, public domain, Wikimedia Commons "Handbooktravelle00john 0356.jpg"). The plan was fitted to
+# the halls that stand and to the walls, and is right to about 15 metres. These are the ranges of rooms along the
+# courts: `red` arcades of sandstone and `white` rooms of plaster and marble, until 1858 unless `to` says otherwise.
+# The rest of the palace is the two towns above, and its courts and gardens are among `squares` and `gardens`.
+palace:
+  - {name: Arcades of the outer court, look: red, height: 7, area: [[28.65663, 77.23986], [28.65658, 77.24096], [28.65649, 77.24097], [28.65654, 77.23986]]}
+  - {name: Arcades of the outer court, look: red, height: 7, area: [[28.65520, 77.24028], [28.65524, 77.24102], [28.65516, 77.24102], [28.65511, 77.24028]]}
+  - {name: Arcades of the outer court, look: red, height: 8, area: [[28.65649, 77.24097], [28.65648, 77.24106], [28.65593, 77.24109], [28.65593, 77.24098]]}
+  - {name: Arcades of the outer court, look: red, height: 8, area: [[28.65565, 77.24100], [28.65565, 77.24110], [28.65525, 77.24112], [28.65524, 77.24102]]}
+  - {name: Offices of the outer court, look: white, height: 7, area: [[28.65563, 77.23987], [28.65564, 77.24027], [28.65520, 77.24028], [28.65518, 77.23988]]}
+  - {name: Arcades of the Diwan-i-Am, look: red, height: 7, area: [[28.65657, 77.24106], [28.65646, 77.24231], [28.65638, 77.24232], [28.65648, 77.24106]]}
+  - {name: Arcades of the Diwan-i-Am, look: red, height: 7, area: [[28.65525, 77.24112], [28.65532, 77.24244], [28.65525, 77.24244], [28.65517, 77.24112]]}
+  - {name: Arcades of the Diwan-i-Am, look: red, height: 7, area: [[28.65638, 77.24232], [28.65638, 77.24238], [28.65601, 77.24245], [28.65602, 77.24239]]}
+  - {name: Arcades of the Diwan-i-Am, look: red, height: 7, area: [[28.65540, 77.24245], [28.65540, 77.24252], [28.65525, 77.24251], [28.65525, 77.24244]]}
+  - {name: Pavilions of the Mahtab Bagh, look: white, height: 6, area: [[28.65857, 77.24086], [28.65858, 77.24187], [28.65842, 77.24185], [28.65842, 77.24084]]}
+  - {name: Rooms around the Diwan-i-Khas, look: white, height: 6, area: [[28.65679, 77.24259], [28.65686, 77.24317], [28.65678, 77.24319], [28.65672, 77.24259]]}
+  - {name: Rooms around the Diwan-i-Khas, look: white, height: 6, area: [[28.65679, 77.24253], [28.65679, 77.24261], [28.65607, 77.24273], [28.65608, 77.24264]]}
+  - {name: Rooms around the Diwan-i-Khas, look: white, height: 6, area: [[28.65613, 77.24272], [28.65614, 77.24340], [28.65608, 77.24341], [28.65607, 77.24273]]}
+  - {name: Rooms of the Rang Mahal's garden, look: white, height: 6, area: [[28.65528, 77.24252], [28.65532, 77.24341], [28.65527, 77.24341], [28.65522, 77.24252]]}
 
 walls:
   # Lal Kot and Qila Rai Pithora: rubble walls, in ruins for centuries.

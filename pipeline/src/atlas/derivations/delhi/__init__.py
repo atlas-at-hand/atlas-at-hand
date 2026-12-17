@@ -1,7 +1,8 @@
 """The cities of Delhi, from the first settlement at Indraprastha to today, for the map close up (atlas/derivations/city).
 
 The landmarks' dates and sizes, the Yamuna's old courses, the tanks and the quarters through time are written by hand
-in content/delhi. The river is in river.py, the houses before ours in fabric.py, and today's in modern.py.
+in content/delhi. The river is in river.py, the houses before ours in fabric.py, the palace in the Red Fort in
+palace.py, and today's houses in modern.py.
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ from atlas.derivations.city import (
     today,
 )
 from atlas.derivations.city.buildings import write
-from atlas.derivations.delhi import fabric, modern, mosques, river, trees
+from atlas.derivations.delhi import fabric, modern, mosques, palace, river, trees
 from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_india
 from atlas.sources import SourceRecord, get_source
 
@@ -50,6 +51,8 @@ UNCERTAINTY = (
     "No open map of Delhi's old cities was found, so the walls that are lost, the outlines of the towns and how full they were are drawn by hand "
     "and can be wrong by hundreds of metres. That the Yamuna flowed along the walls of Firozabad, Purana Qila and the Red Fort is known, "
     "and a map of 1911 still shows its bed below the Red Fort. Its courses before then, and their widths, are guesses. The tanks' sizes and the years they dried up are estimates. "
+    "The palace in the Red Fort before 1857 follows a plan of the palace in a handbook of 1911, fitted to the halls that stand, so its "
+    "courts, gardens and channels can be wrong by about 15 metres. The rooms around its courts and the houses of the household are laid out by rule. "
     "The ground is today's, estimated from a model of roofs, and can be wrong by several metres. "
     "Lesser mosques have their true place and size but an estimated year and look. The villages stand where urban villages of the same "
     "name are today, but which there were in each century, when each began and how large it was are guesses, and there were more."
@@ -92,17 +95,20 @@ def _delhi(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     sites = shapely.union_all([shape for shape, _, end in taken if end > 2020])
     small, drawn, small_land = mosques.minor(rows, heights, old, sites)
     taken += small_land
-    standing = landmarks.cleared(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography), [*taken, *squares, *strips])
+    built = palace.british(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography), geography)
+    standing = landmarks.cleared(built, [*taken, *squares, *strips])
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     towns = fabric.towns(geography, features, dry, closed)
     villages = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
-    before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips])
-    houses = [*standing, *landmarks.replaced(before, standing)]
+    before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips, *palace.land(geography)])
+    rooms = landmarks.cleared(palace.ranges(geography), [*taken, *strips])
+    houses = [*standing, *landmarks.replaced([*before, *rooms], standing)]
     ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     ridge = shapely.union_all([place.area(points) for points in geography["ridge"]])
-    plain = window.difference(ridge)
+    # The British cleared the palace for a parade ground, not for fields.
+    plain = window.difference(ridge).difference(palace.fort_of(geography))
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(plain, water, standing))
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
