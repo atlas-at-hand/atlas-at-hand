@@ -9,7 +9,7 @@ Source rules: `docs/spec.md` sections 2 and 4. Every operation here reads native
 
 ## One reconstruction per derivation
 
-Terrain, shoreline and ice for one date all come from the same reconstruction run. ICE-6G_C ice never pairs with GLAC-1D topography. Each reconstruction yields its own set of derived layers, and the atlas shows them as **alternatives**.
+Terrain, shoreline and ice for one date all come from the same reconstruction run. ICE-6G_C ice never pairs with PaleoMIST topography. Each reconstruction yields its own set of derived layers, and the atlas shows them as **alternatives**.
 
 ## Horizontal
 
@@ -38,10 +38,10 @@ When the reconstruction supports it, build paleo-terrain with the **anomaly meth
 
 This keeps modern detail and applies the model's change. Record where the method does not apply, for example where an ice sheet or a large sediment change makes modern detail meaningless.
 
-The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice6g.py` and `atlas/derivations/glac1d.py` hold each choice in their method text:
+The base and the model field must describe the same surface, and the reconstructions differ. `atlas/derivations/ice6g.py` and `atlas/derivations/paleomist.py` hold each choice in their method text:
 
 - ICE-6G_C `Topo` is the sea floor under floating ice, so its terrain base switches to GEBCO's sub-ice grid under the model's present-day floating ice. Bedrock is a second delta, from `Topo` minus `stgit` under grounded ice, added to GEBCO's sub-ice grid.
-- GLAC-1D `HDC` is the ice-shelf top, so its terrain base is GEBCO's ice-surface grid everywhere. GLAC-1D has no sea floor under shelves, so it has no bedrock product.
+- PaleoMIST `paleo_topography` is the ice surface where it has ice and the sea floor elsewhere, as under today's ice shelves, which it lacks. Its terrain base is GEBCO's ice-surface grid where PaleoMIST has ice today and the sub-ice grid where it has none (terrain set `paleomist`). Its bedrock is `base_topography` on GEBCO's sub-ice grid.
 
 ## Shorelines and ice masks
 

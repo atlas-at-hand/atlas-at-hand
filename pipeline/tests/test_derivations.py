@@ -5,9 +5,9 @@ from affine import Affine
 from PIL import Image
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, Values
-from atlas.derivations.glac1d import classify, north_up
+from atlas.derivations import paleomist as paleomist_derivation
 from atlas.derivations.ice6g import _model_bedrock
-from atlas.importers import glac1d, ice6g_c_1deg
+from atlas.importers import ice6g_c_1deg, paleomist
 from atlas.surface import SurfaceClass
 
 
@@ -33,27 +33,36 @@ def test_products_must_use_a_variant_of_their_layer():
         product(layer="coastline", variant="bedrock")
 
 
-def glac_slice(hdc, hdcb, icem):
-    lat = np.array([-45.0, 45.0])
-    lon = np.array([90.0, 270.0])
-    as_grid = lambda v: np.array(v, dtype=np.float32).reshape(2, 2)
-    return glac1d.Slice(age_ka=0, lat=lat, lon=lon, hdc=as_grid(hdc), hdcb=as_grid(hdcb), icem=as_grid(icem))
+def paleomist_slice(paleo, base, ice):
+    as_grid = lambda v: np.array(v, dtype=np.float32).reshape(1, len(v))
+    return paleomist.Slice(age_ka=0, paleo_topography=as_grid(paleo), base_topography=as_grid(base),
+                           ice_thickness=as_grid(ice), sea_level=as_grid([0] * len(paleo)))
 
 
-def test_glac1d_classes_use_hdcb_for_land_and_a_majority_ice_rule():
-    data = glac_slice(hdc=[-100, 50, 900, 300], hdcb=[-100, -400, 900, 300], icem=[0, 1, 0.6, 0.4])
-    assert classify(data).tolist() == [
-        [SurfaceClass.OCEAN, SurfaceClass.FLOATING_ICE],
-        [SurfaceClass.GROUNDED_ICE, SurfaceClass.LAND],
-    ]
+def test_paleomist_classes_float_thin_ice_on_deep_sea_floor():
+    # Sea, land, ice resting on the ground, ice too thin to rest on 600 m of water, and a smoothing tail.
+    data = paleomist_slice(paleo=[-100, 50, 1500, -300, -99.5], base=[-100, 50, 500, -600, -100],
+                           ice=[0, 0, 1000, 300, 0.5])
+    assert paleomist_derivation.classify(data).tolist() == [[
+        SurfaceClass.OCEAN, SurfaceClass.LAND, SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE, SurfaceClass.OCEAN]]
+    surface = paleomist_derivation.surface(data, paleomist_derivation.classify(data))
+    # Floating ice shows the part above water; the rest keeps paleo_topography.
+    assert surface[0, 3] == pytest.approx(300 * (1 - 910 / 1028))
+    assert surface[0, [0, 1, 2]].tolist() == [-100, 50, 1500]
 
 
-def test_glac1d_centre_longitudes_place_cells_from_minus_180():
-    data = glac_slice(hdc=[1, 2, 3, 4], hdcb=[1, 2, 3, 4], icem=[0, 0, 0, 0])
-    grid, transform = north_up(data.hdc, data)
-    # The cell centred on 270 E (-90) comes first, and north is up.
-    assert grid.tolist() == [[4, 3], [2, 1]]
-    assert transform == Affine(180, 0, -180, 0, -90, 90)
+def test_paleomist_nodes_reach_cells_by_nearest_node_and_bilinearly():
+    # Nodes every 90 degrees: rows at 90, 0 and -90, columns at -180, -90, 0 and 90 east.
+    nodes = np.array([[0, 0, 0, 0], [0, 10, 20, 30], [0, 0, 0, 0]], dtype=np.float32)
+    # Cells of 45 degrees: the first row's centres lie at 67.5 N, the second's at 22.5 N.
+    near = paleomist_derivation.nearest(nodes, (4, 8))
+    assert near[1].tolist() == [0, 10, 10, 20, 20, 30, 30, 0]
+    assert near[0].tolist() == [0] * 8
+    smooth = paleomist_derivation.bilinear(nodes, (4, 8))
+    # Centre at 22.5 N and -67.5 E: a quarter of the way from the node row at 0 to the pole, between -90 and 0 east.
+    assert smooth[1, 2] == pytest.approx(0.75 * (0.75 * 10 + 0.25 * 20))
+    # Longitudes wrap: the centre at 157.5 E lies between 90 E (30) and -180 (0).
+    assert smooth[1, 7] == pytest.approx(0.75 * (0.25 * 30))
 
 
 def test_ice6g_bedrock_subtracts_thickness_only_under_grounded_ice():
@@ -119,9 +128,9 @@ def test_catalogue_lists_the_baseline_reconstruction_first(tmp_path):
     # Any valid product will do; the web fixture has one.
     fixture = Path(__file__).parents[2] / "web" / "e2e" / "fixtures" / "catalogue.json"
     base = json.loads(fixture.read_text())["products"][0]
-    for pid, rid in (("a.ice", "glac-1d"), ("b.ice", "ice-6g_c"), ("c.ice", "other")):
+    for pid, rid in (("a.ice", "paleomist"), ("b.ice", "ice-6g_c"), ("c.ice", "other")):
         (tmp_path / "products" / f"{pid}.json").write_text(json.dumps({**base, "id": pid, "reconstruction_id": rid}))
-    assert [p.reconstruction_id for p in build_catalogue(tmp_path).products] == ["ice-6g_c", "glac-1d", "other"]
+    assert [p.reconstruction_id for p in build_catalogue(tmp_path).products] == ["ice-6g_c", "paleomist", "other"]
 
 
 def test_worker_count_respects_memory_and_override(monkeypatch):

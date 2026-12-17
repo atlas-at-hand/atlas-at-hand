@@ -53,14 +53,17 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - The Peltier site's TLS chain fails verification and publishes no checksums. `atlas.importers.ice6g_c_1deg` downloads Wayback Machine captures of the provider URLs, pinned by capture timestamp. The Wayback Machine refuses bursts of parallel requests, so rerun `atlas fetch` until every file is in the lock. Each run resumes.
 - GEBCO's netCDF files open in GDAL with the `netcdf:<path>:elevation` driver prefix, which gives a north-up grid. Opened without the prefix, GDAL picks the HDF5 driver and returns no georeferencing. The file's origin is 89.99999999999999, not 90.
 
-### glac-1d-pmip4
+### paleomist-1.0
 
-- All 261 slices are in one 812 MB file of doubles. Read one slice at a time.
-- No variable has a units attribute, and the time axis needs units set by hand.
-- `HDC` is the ice-shelf top and `HDCB` the shelf base. There is no seafloor under shelves and no bedrock variable.
-- `ICEM` is a fraction. `atlas.importers.glac1d.ICE_THRESHOLD` holds the atlas's majority rule. Ice thickness `HGLOBH` is in a separate netCDF-4 file on a 0.5 by 0.25 degree grid with longitudes from 180.25 to 539.75.
-- Read `HGLOBH` with GDAL's `netcdf:<path>:HGLOBH` prefix. GDAL flips the rows north-up and places the grid from -180, and band n is time step n, in the same order as the topography file.
-- The topography longitudes are cell centres (0.5 to 359.5), unlike ICE-6G_C's 10-minute west edges. Subtract half a cell before `atlas.surface.to_north_up`.
+- PANGAEA serves one zip of 3.7 GB. `atlas.importers.paleomist` asks for the bytes of `global_grid/reconstruction_0.25_degree.nc` (554 MB, deflated) and the readme alone, inflates them and checks the zip's CRC-32. The offsets are pinned from the zip's central directory; a new zip means new offsets.
+- netCDF-4, so xarray's scipy engine cannot read it. Open a variable with GDAL's `netcdf:<path>:<name>` prefix: 33 bands, oldest (80 ka) first, time in years since 1950. Values sit on nodes from -180 to 180, both included, and from 90 to -90.
+- `paleo_topography` is `base_topography` plus `ice_thickness`. `base_topography` is RTopo-2's bed minus `sea_level`, the change in sea level since today, so all heights are above the slice's own sea level and a site's relative sea level is `sea_level` itself.
+- Only grounded ice is modelled. Today's ice shelves, such as the Ross and the Ronne, are open sea with the sea floor as height, and glaciers outside the great ice sheets are missing. Where the smoothed thickness is too thin to rest on the sea floor, `derivations/paleomist.py` counts it as floating.
+- Files with "a1" in the name are the maximal North American scenario for MIS 3. The atlas uses the default, minimal one.
+
+### glac-1d-pmip4 (replaced)
+
+PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review stays in `reports/Source review GEBCO ICE6GC GLAC1D.md`, and its importer, record and lock are in the git history.
 
 ### gapslip-2.1
 

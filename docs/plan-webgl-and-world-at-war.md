@@ -76,7 +76,7 @@ Licensing has three layers, chosen separately:
 
 1. **Code.** Answer (2026-12-14): GPL-3.0 for all code, with World at War's section 7 attribution terms. This replaces the MIT planned for the atlas; the permission emails in `docs/permission-requests.md` say MIT and must be changed before they are sent.
 2. **Content the owner writes** (wars, corrected borders, commanders, labels, notes, derived products where the sources allow). Answer (2026-12-14): CC BY-SA 4.0. It keeps changed versions open, like the GPL chosen for the code, and Creative Commons declares CC BY-SA 4.0 one-way compatible with GPL-3.0, so this content can be combined into GPL-3.0 works.
-3. **Other people's data** keeps its source's terms, and products derived from it follow them. GEBCO and Natural Earth are public domain (GEBCO asks for attribution and no implied endorsement). ICE-6G_C and GLAC-1D have no licence and wait on permission. GAPSLIP is CC BY 4.0 or CC BY-SA 4.0 (its documents disagree). Borders drafted from historical-basemaps stay GPL-3.0. The source records already hold these terms, and every product carries the terms of all its inputs.
+3. **Other people's data** keeps its source's terms, and products derived from it follow them. GEBCO and Natural Earth are public domain (GEBCO asks for attribution and no implied endorsement). ICE-6G_C has no licence and waits on permission. GLAC-1D had none either, and PaleoMIST 1.0 (CC BY 4.0) replaced it on 2026-12-17. GAPSLIP is CC BY 4.0 or CC BY-SA 4.0 (its documents disagree). Borders drafted from historical-basemaps stay GPL-3.0. The source records already hold these terms, and every product carries the terms of all its inputs.
 
 ## Keeping size and cost down
 
@@ -183,6 +183,8 @@ Measured on the M1, with the real data:
 | Total | 741 MB |
 
 With World at War's 120 MB that is about 0.86 GB, under the 1 GB limit of GitHub Pages but without much room.
+
+On 2026-12-17 PaleoMIST 1.0 replaced GLAC-1D, which has no licence. Its 12 slices from 0 to 27.5 ka, with bedrock and thickness, take 28 MB instead of 77 MB, and the terrain base it needs, GEBCO's sub-ice grid where it has no ice today, adds 55 MB of tiles and 2 MB for the inspector.
 
 ### Step 4. World at War's map in the renderer
 

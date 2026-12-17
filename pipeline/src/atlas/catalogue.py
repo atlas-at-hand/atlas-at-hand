@@ -209,7 +209,7 @@ def write_product(release_dir: Path, product: Product) -> None:
 # Reconstructions in order of preference. The web app shows the first one that
 # has a layer unless the user picks another. ICE-6G_C is the baseline because
 # it has the most products; unlisted reconstructions come after, by id.
-RECONSTRUCTION_ORDER = ("ice-6g_c", "glac-1d")
+RECONSTRUCTION_ORDER = ("ice-6g_c", "paleomist")
 
 
 def _product_order(product: "Product") -> tuple[int, str]:
