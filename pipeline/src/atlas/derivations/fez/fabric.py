@@ -140,7 +140,7 @@ def villages(geography: dict, dry: Dry, closed: BaseGeometry, seed: int = 1250) 
         ring = rough(ring.buffer(30).buffer(-30), 25, 100)
         years = np.array([place.year(year) for year, _ in entry["levels"]])
         entries.append(Quarter(entry["name"], ring, years, np.array([share for _, share in entry["levels"]], float), 220))
-    build = lambda _, shape, start, end, rng: house("mud", shape, start, end, rng)  # noqa: E731
+    build = lambda _, shape, start, end, rng: house("mud", shape, start, end, rng)
     return on_land(laid_out(entries, closed, [], build, turns=(1145, 1554, 1912), rng=rng, lot=430, block=1500), dry)
 
 

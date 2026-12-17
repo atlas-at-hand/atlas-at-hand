@@ -17,7 +17,15 @@ from scipy.spatial import cKDTree
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.cairo.river import Dry
-from atlas.derivations.city import ground, landmarks, lots, place, shores, terrain, today
+from atlas.derivations.city import (
+    ground,
+    landmarks,
+    lots,
+    place,
+    shores,
+    terrain,
+    today,
+)
 from atlas.derivations.city.buildings import write
 from atlas.derivations.damascus import river as damascus_river
 from atlas.derivations.fez import fabric, modern, mosques, river, trees
