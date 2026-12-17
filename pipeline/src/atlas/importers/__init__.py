@@ -13,6 +13,7 @@ from atlas.importers import (
     colouring_london,
     copernicus_dem,
     dams,
+    dgm_austria,
     gapslip,
     gebco,
     ghsl_built,
@@ -29,6 +30,7 @@ from atlas.importers import (
     legacy_vegetation,
     osm_greece,
     os_terrain50,
+    osm_austria,
     osm_beijing,
     osm_egypt,
     osm_idf,
@@ -37,6 +39,7 @@ from atlas.importers import (
     osm_kanto,
     osm_london,
     osm_mexico,
+    osm_moscow,
     osm_rome,
     osm_turkey,
     overture,
@@ -46,6 +49,7 @@ from atlas.importers import (
     sea_ice_index,
     tinitaly,
     voa_build_period,
+    wien_ogd,
     world_at_war,
 )
 from atlas.paths import REPO
@@ -60,6 +64,7 @@ DOWNLOADS = {
     colouring_london.SOURCE_ID: colouring_london.DOWNLOADS,
     copernicus_dem.SOURCE_ID: copernicus_dem.DOWNLOADS,
     dams.SOURCE_ID: dams.DOWNLOADS,
+    dgm_austria.SOURCE_ID: dgm_austria.DOWNLOADS,
     gapslip.SOURCE_ID: gapslip.DOWNLOADS,
     gebco.SOURCE_ID: gebco.DOWNLOADS,
     ghsl_built.SOURCE_ID: ghsl_built.DOWNLOADS,
@@ -76,6 +81,7 @@ DOWNLOADS = {
     legacy_vegetation.SOURCE_ID: legacy_vegetation.DOWNLOADS,
     osm_greece.SOURCE_ID: osm_greece.DOWNLOADS,
     os_terrain50.SOURCE_ID: os_terrain50.DOWNLOADS,
+    osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
     osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
@@ -84,6 +90,7 @@ DOWNLOADS = {
     osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
+    osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_rome.SOURCE_ID: osm_rome.DOWNLOADS,
     osm_turkey.SOURCE_ID: osm_turkey.DOWNLOADS,
     **overture.DOWNLOADS,
@@ -93,6 +100,7 @@ DOWNLOADS = {
     sea_ice_index.SOURCE_ID: sea_ice_index.DOWNLOADS,
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
+    wien_ogd.SOURCE_ID: wien_ogd.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -108,6 +116,8 @@ IN_REPOSITORY = {
     "beijing": lambda: REPO / "content" / "beijing",
     "mexico_city": lambda: REPO / "content" / "mexico_city",
     "delhi": lambda: REPO / "content" / "delhi",
+    "moscow": lambda: REPO / "content" / "moscow",
+    "vienna": lambda: REPO / "content" / "vienna",
     "tokyo": lambda: REPO / "content" / "tokyo",
 }
 

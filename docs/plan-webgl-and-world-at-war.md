@@ -385,6 +385,24 @@ One of the great capitals, from the town of Ji in 1045 BCE to today in 29 stages
 - **Speed** on a Linux machine with a desktop graphics card while the map turns: 60 frames a second at a phone's size and on a large sharp screen, with 3.1 to 3.4 million triangles. It has not been measured on an M1 or a real phone.
 - **Size:** 22 MB on disk for all dates. Deriving takes about 4 minutes.
 
+## The city of Moscow (2026-12-17)
+
+One of the same ten, from 1000 BCE to today in 30 stages: the hillfort, the wooden, white and red Kremlins, Kitai-gorod, the White City and the Earth City, the fires of 1571 and 1812, the plan of 1935 and the towers of the 1950s.
+
+- **What is known:** 119 landmarks are placed from OpenStreetMap and sized by published figures, among them the Kremlin's 20 towers, Saint Basil's, the Seven Sisters, Shukhov's tower and the television tower. 412 lesser churches have their place and size from the map. Today's streets and 85,000 house outlines are OpenStreetMap's, and two thirds of the houses have their floors there.
+- **What is estimated:** every house that is gone. Log houses, and from 1700 plastered ones, stand along today's streets from the year the town reached a place, which is drawn by hand for ten dates, and the great fires end them. Large blocks of today are crossed by made-up lanes, and sheds and gardens with trees fill the yards behind the houses. The rings of walls follow today's ring roads, and the earlier walls of the Kremlin stand 8 and 25 metres inside today's, which is a guess. The Neglinnaya, its ponds and the moat are drawn by hand. Most of today's houses have no year in the map and take one from rules and satellites.
+- **Speed** on a Linux computer with a graphics card while the map turns: 60 frames a second, the most the screen shows, at a phone's size and on a large sharp screen, with 3.5 to 4 ms of work a frame. The towns of 1800 and 1900 have 8 to 9 million triangles in view, more than twice today's. It has not been measured on an M1 or a real phone.
+- **Size:** 29 MB on disk for all dates, as much as Paris.
+
+## The city of Vienna (2026-12-17)
+
+One of the great capitals, from the villages of the Bronze Age in 1000 BCE to today in 29 stages, through the Roman camp of Vindobona, the town of the Babenbergs, the two Ottoman sieges, the fortress with its glacis, the Ringstrasse, the Gründerzeit and the council housing of Red Vienna.
+
+- **What is known:** 113 landmarks are placed and sized by published figures, most of them on their outlines in OpenStreetMap. The City of Vienna publishes much of its past as open data, and the city draws on it: the period, type and height of each of today's buildings, the cadastre of 1829 with every house, garden and stream, the bastions and outworks before 1858, the medieval walls, the Roman areas and roads, and the dated finds of the archaeologists. The Danube before its regulation is the cadastre's.
+- **What is estimated:** the year of a building of today within its period, for four in five of them. Every house before 1829 is one of the cadastre's houses or is made up: the cadastre's houses stand from the year the town is thought to have reached their place, and outside the walls they burn in the sieges of 1529 and 1683. The Roman camp and town, the suburbs cleared for the glacis and the prehistoric villages are laid out by rule, as full as each is thought to have been. Houses of the 19th century that are gone are drawn only where a later house stands among older ones, and those replaced from 1946 to 1962 end in the bombing of 1944 and 1945. The villages outside the city's border are round patches around their oldest houses. The ground is today's.
+- **Speed** on a Linux machine with a desktop graphics card while the map turns over the old town today: 60 frames a second at a phone's size (3.8 million triangles) and on a large screen (5.0 million). It has not been measured on an M1 or a real phone.
+- **Size:** 19 MB on disk for all dates. Deriving takes about 4 to 5 minutes, with today's houses and the town before 1829 made in forked processes.
+
 ## The city of Tokyo (2026-12-17)
 
 One of the same ten, with Edo before it. It runs from 1000 BCE to today in 28 stages, from the shell mounds of the Jōmon to the castle town of the Tokugawa shoguns and the city of today.

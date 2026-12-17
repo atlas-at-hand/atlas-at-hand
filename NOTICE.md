@@ -169,6 +169,28 @@ heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/delhi/` are the atlas's own.
 
+The houses, streets, rivers and trees of Moscow (`moscow/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/moscow/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Vienna (`vienna/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these) and
+from the open data of the City of Vienna, CC BY 4.0, "Datenquelle: Stadt Wien –
+data.wien.gv.at": the building periods and types, the building model with its
+heights, the years of buildings, the Franciscan cadastre of 1829, the old
+courses of the waters, the fortifications, the medieval walls and settlements,
+the Roman settlement areas and roads, and the historic gardens. They are changed:
+cut to the city's square, joined to OpenStreetMap's outlines, and turned into the
+houses of earlier times. The heights of the ground come from the Digitales
+Geländemodell Österreich, 10 m (geoland.at, CC BY 4.0), changed, and the years
+of many houses outside the city's border from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
+outlines in `content/vienna/` are the atlas's own.
+
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
 and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models

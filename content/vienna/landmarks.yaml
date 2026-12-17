@@ -1,0 +1,380 @@
+# The landmarks of Vienna, with the recipe each one is drawn from (web/src/city/landmarks.ts, gothic.ts, london.ts and
+# baghdad.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines, directions
+# and most heights of what stands come from OpenStreetMap, whose heights in Vienna come from the city's survey. What is
+# gone is placed from published plans, to about 20 metres at best. Old churches have their front in the west, but in the
+# walled city many face the square they stand on. Towers and domes of an outline are in metres to the right of its middle
+# and in front of it.
+
+# Vindobona
+- {id: principia, name: Headquarters of the legion, at: [48.2109, 16.3706], turn: 10, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 70, depth: 90, height: 9, porch: 6, ground: paving}, phases: [[97, 450, whole]], built: "with the stone camp, about 97",
+   text: "The offices of the legion and the shrine of its standards stood near the middle of the camp, south of its main street. Only parts of its plan have been found under later houses.", wiki: Vindobona}
+- {id: tribunes, name: Houses of the tribunes, at: [48.2114, 16.3729], turn: 190, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 40, depth: 50, height: 7, porch: 4, ground: paving}, phases: [[100, 400, whole]], built: "about 100, rebuilt later",
+   text: "The senior officers lived in houses around courts behind the camp's east gate. Their heated floors can be seen in the Roman Museum on Hoher Markt.", wiki: Vindobona}
+- {id: canabae, name: Roman houses on Michaelerplatz, at: [48.20798, 16.36655], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 25, depth: 15, height: 6, face: brick}, phases: [[100, 400, whole], [1991, now, floor]], built: "in the 2nd century",
+   text: "The town of traders and soldiers' families grew outside the camp's walls. Its houses were dug up in 1990 and 1991 and left open in the middle of the square.", wiki: Michaelerplatz}
+
+# St Stephen's
+- {id: st-stephens, name: St Stephen's Cathedral, osm: w212496461, turn: 305, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 40, depth: 107, height: 60, towers: [65, 65]},
+   phases: [[1147, 1258, whole, {kind: cathedral, width: 22, depth: 65, height: 26, towers: [0, 0]}], [1263, 1440, whole, {kind: cathedral, width: 34, depth: 100, height: 42, towers: [65, 65]}],
+     [1440, 1945, whole], [1945, 1952, whole, {kind: cathedral, width: 40, depth: 107, height: 60, towers: [65, 65], burned: true}], [1952, now, whole]],
+   built: "consecrated in 1147, rebuilt after a fire of 1258, in Gothic from 1304 to 1474",
+   text: "The cathedral of Vienna, with a roof of 230,000 glazed tiles. In April 1945 a fire spread from shops nearby and burned its roof. It opened again in 1952.", wiki: "St._Stephen's_Cathedral,_Vienna"}
+- {id: south-tower, name: South tower of St Stephen's, at: [48.20826, 16.37306], turn: 305, rank: 1, evidence: standing,
+   shape: {kind: pinnacled, side: 16, height: 136}, phases: [[1433, now, whole]], built: "1368 to 1433",
+   text: "The Viennese call it Steffl. It was the main lookout and command post of the city's defence in the sieges of 1529 and 1683.", wiki: "St._Stephen's_Cathedral,_Vienna"}
+- {id: north-tower, name: North tower of St Stephen's, at: [48.20862, 16.37344], turn: 305, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 14, height: 68, stone: true}, phases: [[1511, now, whole]], built: "begun in 1450, left unfinished in 1511, its cap 1578",
+   text: "Work stopped at half the height of the south tower. Since 1957 it holds the Pummerin, the great bell cast again after the fire of 1945.", wiki: "St._Stephen's_Cathedral,_Vienna"}
+
+# Churches and courts of the Middle Ages
+- {id: ruprechtskirche, name: St Rupert's Church, osm: r11846800, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 28, height: 13, side: 7, top: 25, tip: spire}, phases: [[1130, now, whole]], built: "nave and lower tower probably 12th century, altered after a fire in 1276",
+   text: "By tradition the oldest church in Vienna. It stands at the edge of the Roman camp, above the old bank of the Danube.", wiki: "St._Rupert's_Church,_Vienna"}
+- {id: maria-am-gestade, name: Maria am Gestade, osm: w79614060, turn: 281, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: tiles, towers: [{at: [-7, 4], side: 8, height: 56}]},
+   phases: [[1414, 1428, whole, {kind: outline, height: 22, wall: travertine, roof: tiles}], [1428, now, whole]], built: "choir from about 1330, nave 1394 to 1414, tower 1419 to 1428",
+   text: "A Gothic church on the old bank of an arm of the Danube, long used by the river's sailors. Its tower of 56 metres ends in a cap of open stonework.", wiki: Maria_am_Gestade}
+- {id: michaelerkirche, name: St Michael's Church, osm: w107974071, turn: 288, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 36, depth: 68, height: 19, side: 7, top: 77, tip: spire}, phases: [[1240, now, whole]], built: "about 1220 to 1240, its front 1792",
+   text: "The old parish church of the imperial court, across the square from the Hofburg. The coffins of noble families fill its crypt.", wiki: "Church_of_Saint_Michael,_Vienna"}
+- {id: minoritenkirche, name: Minoritenkirche, osm: w305823756, turn: 293, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: tiles, towers: [{at: [5, -19], side: 9, height: 59}]}, phases: [[1350, now, whole]], built: "1276 to 1350",
+   text: "The church of the Franciscan friars, given to the Italian community in 1784. Its tower lost its spire in the siege of 1683 and has had a flat top since 1761.", wiki: Minoritenkirche_(Vienna)}
+- {id: augustinerkirche, name: Augustinian Church, osm: w116758234, turn: 345, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: tiles, towers: [{at: [7, -34], side: 6, height: 66}]}, phases: [[1349, now, whole]], built: "1330 to 1339, consecrated 1349",
+   text: "The parish church of the court, where Habsburg weddings took place. The hearts of 54 members of the family rest in urns in one of its chapels.", wiki: "Augustinian_Church,_Vienna"}
+- {id: schottenkirche, name: Schottenkirche, osm: w29469492, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: church, width: 28, depth: 56, height: 30, facade: true, towers: 35},
+   phases: [[1200, 1638, whole, {kind: church, width: 26, depth: 70, height: 24}], [1648, now, whole]], built: "begun in 1160, consecrated 1200, rebuilt 1638 to 1648",
+   text: "Duke Henry II founded the abbey in 1155 for Irish monks, then called Scots. The church was rebuilt after lightning brought down its tower in 1638.", wiki: Schottenstift}
+- {id: babenberg-court, name: Court of the Babenbergs, at: [48.2105, 16.3682], turn: 297, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 45, depth: 40, height: 12, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[1156, 1280, whole]], built: "1155 or 1156, for Duke Henry II",
+   text: "The dukes moved their court here from Klosterneuburg and gave the square Am Hof its name. They left for the new castle, now the Hofburg, about 1275.", wiki: Henry_II_of_Austria}
+- {id: kirche-am-hof, name: Church of the Nine Choirs of Angels, osm: w107885641, turn: 297, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: tiles, towers: [{at: [5, -37], side: 5, height: 40}]}, phases: [[1403, now, whole]], built: "Gothic, finished 1403, its front 1662",
+   text: "The church of the Carmelites and later the Jesuits on the square Am Hof. From its balcony a herald announced the end of the Holy Roman Empire in August 1806.", wiki: Dissolution_of_the_Holy_Roman_Empire}
+- {id: old-town-hall, name: Old City Hall, osm: r150982, turn: 32, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: tiles}, phases: [[1316, now, whole]], built: "the city's hall from 1316, rebuilt several times",
+   text: "The city council met here from 1316 until the new city hall on the Ring opened in 1883.", wiki: "Altes_Rathaus,_Vienna"}
+- {id: or-sarua, name: Synagogue of the Jewish quarter, osm: w669084652, turn: 302, rank: 3, evidence: excavated,
+   shape: {kind: outline, height: 11, wall: travertine, roof: tiles}, phases: [[1200, 1421, whole]], built: "about 1200, enlarged later",
+   text: "The synagogue of the medieval Jewish quarter around Judenplatz. It was destroyed in 1421, when the duke had the community expelled or killed. Its foundations lie under the square.", wiki: Judenplatz}
+- {id: spinnerin, name: Spinnerin am Kreuz, at: [48.17111, 16.35056], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pinnacled, side: 3, height: 16}, phases: [[1452, now, whole]], built: "1452, by Hans Puchsbaum",
+   text: "A Gothic wayside shrine on the old road to the south, near the gallows of the city.", wiki: Spinnerin_am_Kreuz}
+- {id: klosterneuburg, name: Klosterneuburg Abbey, at: [48.30706, 16.32624], turn: 317, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 25, depth: 80, height: 30, towers: [76, 76]}, phases: [[1136, 1887, whole, {kind: cathedral, width: 25, depth: 80, height: 30, towers: [50, 50]}], [1887, now, whole]],
+   built: "1114 to 1136, its two neo-Gothic towers from 1879. Their height before and the year they were done are guesses",
+   text: "Margrave Leopold III founded the abbey of canons beside his residence above the Danube. Charles VI began a palace here in 1730 to rival the Escorial, and only a part was built.", wiki: Klosterneuburg_Abbey}
+
+# The Hofburg
+- {id: schweizertrakt, name: Swiss Wing of the Hofburg, osm: w293340846, turn: 313, rank: 1, evidence: standing, earlier: [The castle of Vienna, 1552],
+   shape: {kind: outline, height: 27, wall: plaster, roof: lead},
+   phases: [[1275, 1547, whole, {kind: fort, wall: 15, cones: true, light: true, towers: [[48.20650, 16.36591, 10, 30], [48.20703, 16.36665, 10, 30], [48.20738, 16.36609, 10, 30], [48.20685, 16.36535, 10, 30]]}], [1552, now, whole]],
+   built: "a castle with four towers by about 1275, rebuilt as a palace from 1547 to 1552",
+   text: "The oldest part of the Hofburg, around the court of the medieval castle. Its red and black Swiss Gate dates from 1552.", wiki: Hofburg}
+- {id: amalienburg, name: Amalienburg, osm: r3898173, turn: 138, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: lead, towers: [{at: [3, 12], side: 5, height: 39}]}, phases: [[1611, now, whole]], built: "1575 to 1611",
+   text: "Built for Rudolf II and named after Empress Wilhelmine Amalie, who lived here after 1711. Empress Elisabeth later had her rooms here.", wiki: Hofburg}
+- {id: leopoldine-wing, name: Leopoldine Wing, osm: w293340843, turn: 49, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: lead}, phases: [[1666, 1668, whole], [1680, now, whole]], built: "1660 to 1666, rebuilt by 1680 after a fire in 1668",
+   text: "The wing of Leopold I, which joined the old castle to the Amalienburg. The offices of the Federal President are in it.", wiki: Hofburg}
+- {id: stallburg, name: Stallburg, osm: r1360517, turn: 68, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: tiles}, phases: [[1565, now, whole]], built: "1558 to 1565, for Maximilian II",
+   text: "A Renaissance palace around an arcaded court, built for the son of Ferdinand I. The Lipizzaner horses of the riding school are stabled in it.", wiki: Stallburg}
+- {id: reichskanzlei, name: Imperial Chancellery Wing, osm: r3898178, turn: 229, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: lead}, phases: [[1730, now, whole]], built: "1723 to 1730, by Hildebrandt and Joseph Emanuel Fischer von Erlach",
+   text: "Built for the chancellery of the Holy Roman Empire. Franz Joseph lived and worked in its rooms.", wiki: Hofburg}
+- {id: winter-riding-school, name: Winter Riding School, osm: w293340852, turn: 67, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: lead}, phases: [[1735, now, whole]], built: "1729 to 1735, by Joseph Emanuel Fischer von Erlach",
+   text: "The white hall of the Spanish Riding School, where Lipizzaner stallions perform. The first Austrian parliament met in it in 1848.", wiki: Spanish_Riding_School}
+- {id: prunksaal, name: State Hall of the National Library, osm: w293340836, turn: 51, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 31, wall: plaster, roof: lead, domes: [{at: [8, 0], diameter: 20, top: 42, surface: lead}]}, phases: [[1726, now, whole]], built: "1721 to 1726, begun by Johann Bernhard Fischer von Erlach and finished by his son Joseph Emanuel",
+   text: "The library of the court, a hall about 80 metres long under a painted dome. Its front closes the square Josefsplatz.", wiki: Austrian_National_Library}
+- {id: michaelertrakt, name: St Michael's Wing, osm: r3898176, turn: 53, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: lead, domes: [{at: [8, -14], diameter: 26, top: 49, surface: lead}]}, phases: [[1893, now, whole]], built: "1889 to 1893, after plans of the 1720s",
+   text: "Its dome over the gate closed the Hofburg towards the city at last. The old court theatre was torn down to make room for it.", wiki: Michaelerplatz}
+- {id: neue-burg, name: Neue Burg, osm: r3898177, turn: 318, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 35, wall: travertine, roof: lead}, phases: [[1913, now, whole]], built: "1881 to 1913, by Gottfried Semper and Carl von Hasenauer",
+   text: "Planned as one half of an imperial forum that was never finished. On 15 March 1938 Hitler announced the annexation of Austria from its balcony.", wiki: Hofburg}
+- {id: burgtor, name: Outer Castle Gate, osm: w26587369, turn: 318, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: paving}, phases: [[1824, now, whole]], built: "1821 to 1824, by Peter von Nobile",
+   text: "It stands where Napoleon's troops blew up a bastion in 1809. Since 1934 it has been a memorial to the dead of the wars.", wiki: Heldenplatz}
+- {id: theseus-temple, name: Theseus Temple, osm: w9245795, turn: 349, rank: 4, evidence: standing,
+   shape: {kind: temple, width: 15, depth: 25, podium: 1.5, column: 6, front: 6, around: true}, phases: [[1823, now, whole]], built: "1819 to 1823, by Peter von Nobile",
+   text: "A small copy of the temple of Hephaestus in Athens, built to house a statue by Antonio Canova in the Volksgarten.", wiki: "Volksgarten,_Vienna"}
+
+# The Counter-Reformation and the Baroque
+- {id: franziskanerkirche, name: Franciscan Church, osm: w117743036, turn: 304, rank: 3, evidence: standing,
+   shape: {kind: church, width: 25, depth: 67, height: 28, tower: {x: -4, y: -28, side: 6, height: 55}}, phases: [[1607, now, whole]], built: "1603 to 1607",
+   text: "A church with a Renaissance front and a tall gable, unusual in Vienna. Its organ of 1642 is the oldest in the city.", wiki: "Franciscan_Church,_Vienna"}
+- {id: jesuitenkirche, name: Jesuit Church, osm: w116761151, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: church, width: 27, depth: 56, height: 34, facade: true, towers: 55},
+   phases: [[1627, 1705, whole, {kind: church, width: 27, depth: 56, height: 34, facade: true}], [1705, now, whole]], built: "1623 to 1627, its towers and front by Andrea Pozzo from 1703",
+   text: "The church of the university, beside its old buildings. Pozzo painted a dome on its flat ceiling.", wiki: "Jesuit_Church,_Vienna"}
+- {id: kapuzinerkirche, name: Capuchin Church, osm: w108670400, turn: 114, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1632, now, whole]], built: "1622 to 1632",
+   text: "A plain church of the Capuchin friars on Neuer Markt. In the Imperial Crypt below it, members of the House of Habsburg have been buried since 1633.", wiki: "Capuchin_Church,_Vienna"}
+- {id: dominikanerkirche, name: Dominican Church, osm: w108985519, turn: 130, rank: 4, evidence: standing,
+   shape: {kind: church, width: 26, depth: 60, height: 33, facade: true, towers: 39}, phases: [[1634, now, whole]], built: "1631 to 1634",
+   text: "The Dominicans came to Vienna in 1226. This church, their third on the site, has one of the first Baroque fronts in the city.", wiki: "Dominican_Church,_Vienna"}
+- {id: kahlenberg-church, name: St Joseph on the Kahlenberg, osm: w26531578, turn: 293, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1639, 1683, whole], [1734, now, whole]], built: "1629 to 1639, rebuilt by 1734 after the siege of 1683",
+   text: "The church of the Camaldolese hermits on the hill. The Ottoman army burned it in July 1683, and the relief army gathered on these hills in September.", wiki: Kahlenberg}
+- {id: leopoldsberg-church, name: St Leopold on the Leopoldsberg, osm: w98728056, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1693, now, whole]], built: "1679 to 1693, enlarged about 1720",
+   text: "Leopold I vowed this church during the plague of 1679. It stands inside the ruined castle on the hill above the Danube.", wiki: Leopoldsberg_church}
+- {id: peterskirche, name: St Peter's Church, osm: w23329490, turn: 231, rank: 2, evidence: standing,
+   shape: {kind: church, width: 30, depth: 54, height: 24, facade: true, towers: 39, dome: {along: 0, diameter: 20, top: 56}}, phases: [[1722, now, whole]], built: "begun about 1701, mostly finished by 1722, consecrated 1733",
+   text: "The first domed church of Baroque Vienna, on a small square off the Graben. It replaced a church that stood here since the Middle Ages.", wiki: "Peterskirche,_Vienna"}
+- {id: karlskirche, name: Karlskirche, osm: w8097149, turn: 334, rank: 1, evidence: standing,
+   shape: {kind: church, width: 60, depth: 60, height: 22, facade: true, dome: {along: 0, diameter: 25, top: 72}}, phases: [[1737, now, whole]], built: "1716 to 1737, by Johann Bernhard Fischer von Erlach and his son",
+   text: "Charles VI vowed this church to Saint Charles Borromeo in 1713, after a plague. Its dome rises over a temple front and two great columns.", wiki: Karlskirche}
+- {id: karlskirche-west-column, name: Column of the Karlskirche, at: [48.19841, 16.37152], turn: 334, rank: 3, evidence: standing,
+   shape: {kind: column, height: 47, diameter: 5}, phases: [[1737, now, whole]], built: "by 1737",
+   text: "Reliefs from the life of Charles Borromeo wind up it, after Trajan's Column in Rome.", wiki: Karlskirche}
+- {id: karlskirche-east-column, name: Column of the Karlskirche, at: [48.19855, 16.37194], turn: 334, rank: 4, evidence: standing,
+   shape: {kind: column, height: 47, diameter: 5}, phases: [[1737, now, whole]], built: "by 1737",
+   text: "The two columns recall the pillars before the Temple in Jerusalem and the Pillars of Hercules.", wiki: Karlskirche}
+- {id: piaristenkirche, name: Maria Treu, osm: w96408927, turn: 82, rank: 3, evidence: standing,
+   shape: {kind: church, width: 37, depth: 58, height: 30, facade: true, towers: 61},
+   phases: [[1753, 1860, whole, {kind: church, width: 37, depth: 58, height: 30, facade: true}], [1860, now, whole]], built: "1716 to 1753, its towers finished in 1860",
+   text: "The church of the Piarist teaching order in Josefstadt. Anton Bruckner took his organ examination here in 1861.", wiki: "Piarist_Church,_Vienna"}
+- {id: mariahilfer-kirche, name: Mariahilfer Kirche, osm: w36986127, turn: 326, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 55, height: 27, facade: true, towers: 48}, phases: [[1715, now, whole]], built: "from 1686, after the siege of 1683",
+   text: "A pilgrims' church that gave its name to the district and to Mariahilfer Straße.", wiki: Church_of_Mariahilf}
+- {id: leopoldstadt-temple, name: Leopoldstadt Temple, at: [48.2139, 16.3850], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: church, width: 28, depth: 50, height: 20, towers: 28}, phases: [[1858, 1938, whole]], built: "1858, by Ludwig Förster",
+   text: "The largest synagogue of Vienna, in the Moorish style, in the district where most Jews of the city lived. It was destroyed in the pogrom of November 1938.", wiki: Leopoldstädter_Tempel}
+- {id: stadttempel, name: Stadttempel, osm: w104189007, turn: 296, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[1826, now, whole]], built: "1824 to 1826, by Joseph Kornhäusel",
+   text: "The law then required it to be hidden behind houses, which saved it from being burned in November 1938. It is the only synagogue of the city that survived the Nazi years.", wiki: Stadttempel}
+
+# Palaces and gardens
+- {id: schonbrunn, name: Schönbrunn Palace, osm: w8756754, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: tiles, storey: 6}, phases: [[1700, now, whole]], built: "begun in 1696 by Johann Bernhard Fischer von Erlach, rebuilt from 1743 to 1763",
+   text: "The summer residence of the Habsburgs, rebuilt for Maria Theresa. In 1762 the six-year-old Mozart played for her court.", wiki: Schönbrunn_Palace}
+- {id: gloriette, name: Gloriette, osm: w22893165, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: block, width: 131, depth: 21, height: 19, style: columns}, phases: [[1775, now, whole]], built: "1775, by Johann Ferdinand Hetzendorf von Hohenberg",
+   text: "A long hall of columns on the hill above the palace garden. Bombs hit it in 1945, and it was restored.", wiki: Gloriette}
+- {id: palmenhaus, name: Palm House of Schönbrunn, osm: w22893606, turn: 110, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 111, depth: 29, height: 25}, phases: [[1882, now, whole]], built: "1881 to 1882",
+   text: "A house of iron and glass for tropical plants, with three halls kept at different climates.", wiki: Palmenhaus_Schönbrunn}
+- {id: lower-belvedere, name: Lower Belvedere, osm: w31313338, turn: 352, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1716, now, whole]], built: "1712 to 1716, by Johann Lukas von Hildebrandt",
+   text: "The summer palace of Prince Eugene of Savoy, at the foot of his garden.", wiki: "Belvedere,_Vienna"}
+- {id: upper-belvedere, name: Upper Belvedere, osm: w5887599, turn: 352, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1723, now, whole]], built: "1717 to 1723, by Johann Lukas von Hildebrandt",
+   text: "The palace for feasts at the top of Prince Eugene's garden, now a gallery of Austrian art. The Austrian State Treaty was signed here on 15 May 1955.", wiki: "Belvedere,_Vienna"}
+- {id: liechtenstein, name: Liechtenstein Garden Palace, osm: w158249818, turn: 165, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: tiles}, phases: [[1711, now, whole]], built: "about 1691 to 1711",
+   text: "The summer palace of the princes of Liechtenstein in Rossau. Their collection of paintings hangs in it.", wiki: Gartenpalais_Liechtenstein}
+- {id: schwarzenberg, name: Palais Schwarzenberg, osm: r5541555, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1728, now, whole]], built: "1697 to 1728, by Hildebrandt and the Fischers von Erlach",
+   text: "A garden palace begun for Count Mansfeld-Fondi and finished for the Schwarzenberg family, who still own it.", wiki: Palais_Schwarzenberg}
+- {id: augarten-palace, name: Augarten Palace, osm: w23329567, turn: 204, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1700, now, whole]], built: "about 1700",
+   text: "A palace in the old imperial park, which Joseph II opened to everyone in 1775. Since 1948 the Vienna Boys' Choir has lived and gone to school here.", wiki: Augarten}
+- {id: academy, name: Academy of Sciences, osm: r1549891, turn: 32, rank: 3, evidence: standing, earlier: [New Hall of the University, 1857],
+   shape: {kind: outline, height: 26, wall: plaster, roof: tiles}, phases: [[1755, now, whole]], built: "1753 to 1755, by Jean-Nicolas Jadot",
+   text: "Built for the university beside the Jesuit Church. Students of the revolution of 1848 met here. The Academy has used it since 1857.", wiki: Austrian_Academy_of_Sciences}
+- {id: narrenturm, name: Narrenturm, osm: r58548, turn: 4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1784, now, whole]], built: "1784, under Joseph II",
+   text: "A round tower of cells for the mentally ill, one of the first buildings made for them. It now holds a museum of pathology.", wiki: Narrenturm}
+- {id: lusthaus, name: Lusthaus, osm: w98105904, turn: 309, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 20, height: 15}, phases: [[1783, now, whole]], built: "1782 to 1783, by Isidore Canevale",
+   text: "A pavilion at the end of the Prater's main avenue, once used by the court on hunts and rides.", wiki: "Lusthaus_(Vienna)"}
+- {id: theater-an-der-wien, name: Theater an der Wien, osm: r1581063, turn: 52, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1801, now, whole]], built: "1801, for Emanuel Schikaneder",
+   text: "The writer of The Magic Flute opened it in 1801. Beethoven's Fidelio was first performed here in 1805.", wiki: Theater_an_der_Wien}
+- {id: neugebaude, name: Schloss Neugebäude, osm: w28352659, turn: 15, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: paving}, phases: [[1576, now, whole]], built: "from 1568, for Maximilian II",
+   text: "A Renaissance pleasure palace in Simmering, left unfinished when the emperor died in 1576. Later it stored gunpowder.", wiki: Schloss_Neugebäude}
+- {id: hermesvilla, name: Hermesvilla, osm: w26385157, turn: 132, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1886, now, whole]], built: "1882 to 1886, by Carl von Hasenauer",
+   text: "Franz Joseph had this villa built for Empress Elisabeth in his walled hunting park.", wiki: Hermesvilla}
+
+# The Ringstrasse
+- {id: votivkirche, name: Votivkirche, osm: w9858714, turn: 122, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 32, depth: 89, height: 40, transept: 56, towers: [99, 99], spire: 75}, phases: [[1879, now, whole]], built: "1856 to 1879, by Heinrich von Ferstel",
+   text: "Built in thanks after a man tried to stab the young Franz Joseph in 1853. Its two towers of 99 metres face the university.", wiki: "Votivkirche,_Vienna"}
+- {id: opera, name: State Opera, osm: w8097595, turn: 19, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead}, phases: [[1869, 1945, whole], [1945, 1955, ruin], [1955, now, whole]], built: "1861 to 1869, by August Sicard von Sicardsburg and Eduard van der Nüll",
+   text: "The first great building on the Ringstrasse. Bombs set it on fire on 12 March 1945, and it opened again in November 1955.", wiki: Vienna_State_Opera}
+- {id: burgtheater, name: Burgtheater, osm: w8083399, turn: 101, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead}, phases: [[1888, 1945, whole], [1945, 1955, ruin], [1955, now, whole]], built: "1874 to 1888, by Gottfried Semper and Carl von Hasenauer",
+   text: "The court theatre moved here from Michaelerplatz in 1888. It burned in April 1945 and opened again in 1955.", wiki: Burgtheater}
+- {id: parliament, name: Parliament, osm: r54286, turn: 101, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: flat}, phases: [[1883, now, whole]], built: "1874 to 1883, by Theophil Hansen",
+   text: "Built for the parliament of the Austrian half of the empire, in the forms of ancient Greece. Bombs damaged it in 1945.", wiki: Austrian_Parliament_Building}
+- {id: rathaus, name: City Hall, osm: r11101, turn: 101, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: tiles, towers: [{at: [1, 68], side: 7, height: 98}]}, phases: [[1883, now, whole]], built: "1872 to 1883, by Friedrich von Schmidt",
+   text: "The seat of the mayor and the city council. An iron knight, the Rathausmann, stands on its tower of 98 metres.", wiki: Vienna_City_Hall}
+- {id: university, name: University of Vienna, osm: r1441683, turn: 101, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: tiles}, phases: [[1884, now, whole]], built: "1877 to 1884, by Heinrich von Ferstel",
+   text: "The main building of the university, founded in 1365. Its arcaded court holds busts of its scholars.", wiki: University_of_Vienna}
+- {id: kunsthistorisches, name: Kunsthistorisches Museum, osm: r20165, turn: 318, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 20], diameter: 18, top: 60, surface: lead}]}, phases: [[1891, now, whole]], built: "1871 to 1891, by Gottfried Semper and Carl von Hasenauer",
+   text: "The museum of the imperial art collections, facing its twin across a square.", wiki: Kunsthistorisches_Museum}
+- {id: naturhistorisches, name: Natural History Museum, osm: r11187, turn: 138, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 20], diameter: 18, top: 60, surface: lead}]}, phases: [[1881, now, whole]], built: "1871 to 1881, by Gottfried Semper and Carl von Hasenauer, opened in 1889",
+   text: "The museum of the imperial natural history collections. It shows the Venus of Willendorf, a figure about 30,000 years old.", wiki: "Natural_History_Museum,_Vienna"}
+- {id: maria-theresa, name: Maria Theresa Monument, osm: w93891798, turn: 318, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 19}, phases: [[1888, now, whole]], built: "1888, by Caspar von Zumbusch",
+   text: "The empress sits high above her generals and advisers, between the two museums.", wiki: Maria_Theresa_Monument}
+- {id: borse, name: Stock Exchange, osm: r29871, turn: 59, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles}, phases: [[1877, now, whole]], built: "1874 to 1877, by Theophil Hansen",
+   text: "Built for the Vienna Stock Exchange, which traded here until 2001. A fire in 1956 destroyed its great hall.", wiki: Wiener_Börse}
+- {id: musikverein, name: Musikverein, osm: w25577405, turn: 289, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[1870, now, whole]], built: "1867 to 1870, by Theophil Hansen",
+   text: "Its Golden Hall is the home of the Vienna Philharmonic and of their New Year's Concert.", wiki: Musikverein}
+- {id: kursalon, name: Kursalon, osm: w13394396, turn: 35, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat}, phases: [[1867, now, whole]], built: "1865 to 1867, by Johann Garben",
+   text: "A hall for concerts and dances in the Stadtpark, where Johann Strauss II often conducted.", wiki: "Stadtpark,_Vienna"}
+- {id: michaelerplatz-theatre, name: Old Burgtheater, at: [48.20775, 16.36640], turn: 53, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 25, depth: 50, height: 18, style: plaster, roof: hip}, phases: [[1741, 1888, whole]], built: "1741, in a hall for ball games",
+   text: "The court theatre beside the Hofburg, where operas by Mozart were first performed. It was torn down in 1888 for St Michael's Wing.", wiki: Burgtheater}
+- {id: justizpalast, name: Palace of Justice, osm: r11132, turn: 228, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 31, wall: plaster, roof: lead}, phases: [[1881, now, whole]], built: "1875 to 1881, by Alexander Wielemans",
+   text: "Protesters set it on fire on 15 July 1927, after a jury acquitted men who had shot two people in Schattendorf. The police fired into the crowd and killed 89 protesters, and five policemen died.", wiki: "Palace_of_Justice,_Vienna"}
+- {id: postsparkasse, name: Postal Savings Bank, osm: r2324980, turn: 272, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 27, wall: marble, roof: flat}, phases: [[1912, now, whole]], built: "1904 to 1906, enlarged 1910 to 1912, by Otto Wagner",
+   text: "Otto Wagner covered its front with plates of marble set with rows of aluminium rivets. Its banking hall has a roof of glass.", wiki: Austrian_Postal_Savings_Bank}
+- {id: konzerthaus, name: Konzerthaus, osm: w13430616, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: tiles}, phases: [[1913, now, whole]], built: "1911 to 1913, by Fellner and Helmer",
+   text: "A house with three concert halls, opened by Franz Joseph in 1913.", wiki: Konzerthaus}
+
+# Army, trade and transport
+- {id: arsenal, name: Arsenal, osm: r4465113, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, domes: [{at: [5, -33], diameter: 20, top: 37, surface: lead}]}, phases: [[1856, now, whole]], built: "1850 to 1856, by Theophil Hansen and Ludwig Förster",
+   text: "The army built a walled town of barracks and workshops on the hill after the revolution of 1848. Its main building is the Museum of Military History.", wiki: "Museum_of_Military_History,_Vienna"}
+- {id: rossauer-kaserne, name: Rossauer Kaserne, osm: r11154, turn: 325, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [132, -14], side: 7, height: 34}, {at: [132, 13], side: 7, height: 34}, {at: [35, 69], side: 7, height: 34},
+     {at: [-37, 70], side: 7, height: 34}, {at: [34, -69], side: 8, height: 34}, {at: [-38, -70], side: 7, height: 34}, {at: [-135, -13], side: 7, height: 34}, {at: [-135, 15], side: 7, height: 34}]},
+   phases: [[1869, now, whole]], built: "1865 to 1869",
+   text: "Barracks of red brick, built to keep troops close to the centre after the revolution of 1848. The Ministry of Defence works in it.", wiki: Rossauer_Barracks}
+- {id: westbahnhof, name: Westbahnhof, osm: w9881798, turn: 76, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: glass, roof: flat}, phases: [[1858, 1945, whole, {kind: block, width: 98, depth: 49, height: 18, style: plaster, roof: hip}], [1952, now, whole]], built: "1858, again from 1949 to 1952",
+   text: "The station of the line to Linz and Salzburg. Bombs and fire wrecked the first building in April 1945, and the new hall opened in 1952.", wiki: Wien_Westbahnhof_railway_station}
+- {id: hauptbahnhof, name: Hauptbahnhof, osm: w423692233, turn: 12, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: glass, roof: flat}, phases: [[2014, now, whole]], built: "2009 to 2014, in full use from 2015",
+   text: "The main station, through which trains run in every direction. It replaced the South and East stations, which stood at right angles to each other on this site.", wiki: Wien_Hauptbahnhof}
+- {id: gasometer-a, name: Gasometer A, osm: w9824199, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 65, height: 62, dome: 8, surface: brick}, phases: [[1899, now, whole]], built: "1896 to 1899, turned into flats 1999 to 2001",
+   text: "One of four brick walls around the gas tanks of the city's gasworks. In 2001 they were filled with flats, offices and shops, this one to plans by Jean Nouvel.", wiki: Vienna_Gasometers}
+- {id: gasometer-b, name: Gasometer B, osm: w120460837, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 65, height: 62, dome: 8, surface: brick}, phases: [[1899, now, whole]], built: "1896 to 1899, turned into flats 1999 to 2001",
+   text: "Coop Himmelb(l)au rebuilt it and set a leaning block of flats like a shield beside it.", wiki: Vienna_Gasometers}
+- {id: gasometer-c, name: Gasometer C, osm: w23854480, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 65, height: 62, dome: 8, surface: brick}, phases: [[1899, now, whole]], built: "1896 to 1899, turned into flats 1999 to 2001",
+   text: "Rebuilt by Manfred Wehdorn around a court with trees.", wiki: Vienna_Gasometers}
+- {id: gasometer-d, name: Gasometer D, osm: w23854481, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 65, height: 62, dome: 8, surface: brick}, phases: [[1899, now, whole]], built: "1896 to 1899, turned into flats 1999 to 2001",
+   text: "Rebuilt by Wilhelm Holzbauer, with flats around a garden.", wiki: Vienna_Gasometers}
+- {id: favoriten-water-tower, name: Favoriten Water Tower, osm: w27501807, turn: 50, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 14, height: 67, steps: 2}, phases: [[1899, now, whole]], built: "1898 to 1899",
+   text: "A tower of brick that held water for the higher streets of Favoriten. It now shows exhibitions.", wiki: Favoriten}
+
+# The Prater
+- {id: rotunde, name: Rotunde, at: [48.21222, 16.40944], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: rotunda, diameter: 108, height: 24, dome: 60, roof: lead}, phases: [[1873, 1937, whole]], built: "1873, for the World's Fair",
+   text: "The great hall of the World's Fair of 1873, under a dome 108 metres wide. It was used for fairs until it burned down in 1937.", wiki: Rotunde}
+- {id: riesenrad, name: Riesenrad, osm: w97979331, turn: 96, rank: 1, evidence: standing,
+   shape: {kind: wheel, diameter: 61, height: 65}, phases: [[1897, 1945, whole], [1947, now, whole]], built: "1897, by Walter Basset",
+   text: "The great wheel at the entrance to the Prater, built for the emperor's jubilee. It burned in 1945 and turned again from 1947 with half as many cabins.", wiki: Wiener_Riesenrad}
+- {id: prater-stadium, name: Ernst-Happel-Stadion, osm: w8078899, turn: 21, rank: 2, evidence: standing, earlier: [Prater Stadium, 1992],
+   shape: {kind: stadium, length: 280, width: 235, height: 30, field: [105, 68], roof: true},
+   phases: [[1931, 1986, whole, {kind: stadium, length: 280, width: 235, height: 22, field: [105, 68]}], [1986, now, whole]], built: "1929 to 1931, its roof 1986",
+   text: "The largest stadium of Austria, built for the workers' Olympics of 1931. It took the name of the football coach Ernst Happel in 1992.", wiki: Ernst-Happel-Stadion}
+
+# Around 1900
+- {id: secession, name: Secession, osm: w25371168, turn: 137, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat, domes: [{at: [1, 11], diameter: 9, top: 18, surface: gold}]}, phases: [[1898, now, whole]], built: "1897 to 1898, by Joseph Maria Olbrich",
+   text: "The exhibition house of the artists who broke away from the old artists' society with Gustav Klimt in 1897. Its dome is a ball of gilded laurel leaves.", wiki: Secession_Building}
+- {id: steinhof, name: Church of St Leopold at Steinhof, osm: w95595330, turn: 163, rank: 2, evidence: standing,
+   shape: {kind: church, width: 33, depth: 48, height: 22, dome: {along: 0, diameter: 16, top: 46, surface: gold}}, phases: [[1907, now, whole]], built: "1904 to 1907, by Otto Wagner",
+   text: "The church of the city's mental hospital on the hill of Steinhof, under a dome of gilded copper. Otto Wagner shaped it for the patients, with rounded corners and a floor that slopes towards the altar.", wiki: Kirche_am_Steinhof}
+- {id: palmenhaus-burggarten, name: Palm House of the Burggarten, osm: w28798683, turn: 55, rank: 4, evidence: standing,
+   shape: {kind: crystal, width: 150, depth: 20, height: 12}, phases: [[1906, now, whole]], built: "1901 to 1906, by Friedrich Ohmann",
+   text: "A glass house in the style of the Secession in the emperor's private garden. A house of butterflies is in one of its wings.", wiki: Burggarten}
+- {id: looshaus, name: Looshaus, osm: w107222887, turn: 322, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 29, wall: plaster, roof: tiles}, phases: [[1912, now, whole]], built: "1909 to 1912, by Adolf Loos",
+   text: "A tailor's house across from the Hofburg. Its plain upper front without window frames caused a scandal in 1910, and Loos added window boxes of flowers.", wiki: Looshaus}
+- {id: urania, name: Urania, osm: w9703218, turn: 277, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat, domes: [{at: [6, -22], diameter: 8, top: 36, surface: lead}]}, phases: [[1910, now, whole]], built: "1909 to 1910, by Max Fabiani",
+   text: "A house of popular learning where the Danube Canal meets the Wien River, with an observatory in its tower.", wiki: "Urania,_Vienna"}
+
+# Red Vienna, the war and after
+- {id: karl-marx-hof, name: Karl-Marx-Hof, osm: r64435, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: flat}, phases: [[1930, now, whole]], built: "1927 to 1930, by Karl Ehn",
+   text: "A block of about 1,400 council flats, 1,100 metres long, built by the Social Democratic city government. The army shelled it in the civil war of February 1934.", wiki: Karl-Marx-Hof}
+- {id: hochhaus-herrengasse, name: Hochhaus Herrengasse, osm: r2474079, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat, towers: [{at: [19, 2], side: 12, height: 52}]}, phases: [[1932, now, whole]], built: "1930 to 1932",
+   text: "The first high-rise of Vienna, a block of flats that steps up to 16 floors in the old town.", wiki: List_of_tallest_buildings_in_Vienna}
+- {id: flak-arenberg-g, name: Flak tower in Arenbergpark, osm: w9654915, turn: 74, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 42, wall: concrete, roof: flat}, phases: [[1943, now, whole]], built: "1943",
+   text: "A gun tower of the German air defence, built with forced labour. The Museum of Applied Arts keeps its stores in it.", wiki: Flak_tower}
+- {id: flak-arenberg-l, name: Fire control tower in Arenbergpark, osm: w12617589, turn: 79, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 41, wall: concrete, roof: flat}, phases: [[1943, now, whole]], built: "1943",
+   text: "The radar and command tower that aimed the guns of its twin across the park.", wiki: Flak_tower}
+- {id: flak-stiftskaserne, name: Flak tower at the Stiftskaserne, osm: w9245393, turn: 26, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 45, wall: concrete, roof: flat}, phases: [[1944, now, whole]], built: "1943 to 1944",
+   text: "A gun tower in the court of a barracks of the 18th century. The army still uses it.", wiki: Flak_tower}
+- {id: flak-esterhazy, name: Haus des Meeres, osm: r19950570, turn: 94, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 47, wall: concrete, roof: flat}, phases: [[1944, now, whole]], built: "1943 to 1944, an aquarium since 1957",
+   text: "A fire control tower of the air defence. Since 1957 it has held an aquarium, and climbers use its outer wall.", wiki: Flak_tower}
+- {id: flak-augarten-g, name: Flak tower in the Augarten, osm: w263795490, turn: 31, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 55, wall: concrete, roof: flat}, phases: [[1945, now, whole]], built: "1944 to 1945",
+   text: "The last and tallest gun tower of Vienna. An explosion inside it in 1946 cracked its walls, and it has stood empty since.", wiki: Flak_tower}
+- {id: flak-augarten-l, name: Fire control tower in the Augarten, osm: w23329573, turn: 33, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 51, wall: concrete, roof: flat}, phases: [[1944, now, whole]], built: "1944",
+   text: "The radar and command tower of the pair in the Augarten.", wiki: Flak_tower}
+- {id: ringturm, name: Ringturm, osm: w160760218, turn: 56, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 73, wall: concrete, roof: flat}, phases: [[1955, now, whole]], built: "1953 to 1955, by Erich Boltenstern",
+   text: "An office tower of an insurance company at the end of the Ring. A beacon on its roof shows the next day's weather forecast in coloured lights.", wiki: Ringturm}
+- {id: donauturm, name: Donauturm, osm: w46965660, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pod, diameter: 10, height: 252, at: 0.6, floors: 4}, phases: [[1964, now, whole]], built: "1962 to 1964",
+   text: "Built for the international garden show of 1964 in today's Donaupark. Its two restaurants turn around the tower.", wiki: Donauturm}
+- {id: wotruba-church, name: Wotruba Church, osm: w67146203, turn: 277, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[1976, now, whole]], built: "1974 to 1976, after a model by Fritz Wotruba",
+   text: "A church on the edge of the Vienna Woods made of 152 blocks of concrete set at odd angles.", wiki: Wotruba_Church}
+- {id: islamic-centre, name: Vienna Islamic Centre, osm: w51069936, turn: 312, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat, domes: [{at: [2, -9], diameter: 20, top: 16}], minarets: [{at: [-9, 0], height: 32}]}, phases: [[1979, now, whole]], built: "1977 to 1979",
+   text: "The first purpose-built mosque of Vienna, beside the Old Danube in Floridsdorf, with a minaret of 32 metres.", wiki: Vienna_Islamic_Centre}
+- {id: vic, name: Vienna International Centre, osm: w236781457, turn: 21, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 116, wall: glass, roof: flat}, phases: [[1979, now, whole]], built: "1973 to 1979, by Johann Staber",
+   text: "Offices of the United Nations, among them the International Atomic Energy Agency. Its six Y-shaped towers stand around a round conference building.", wiki: Vienna_International_Centre}
+- {id: austria-center, name: Austria Center Vienna, osm: r12582763, turn: 51, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat}, phases: [[1987, now, whole]], built: "1987",
+   text: "The largest conference centre of Austria, beside the UN towers.", wiki: Vienna_International_Centre}
+- {id: spittelau, name: Spittelau incinerator, osm: w389461258, turn: 345, rank: 2, evidence: standing,
+   shape: {kind: power, width: 70, depth: 110, height: 30, top: 126, chimneys: [[-13, 21]]}, phases: [[1971, now, whole]], built: "1971, its front by Friedensreich Hundertwasser 1989 to 1992",
+   text: "A plant that burns rubbish and heats homes. After a fire in 1987 the painter Hundertwasser gave it a colourful front and a golden ball on the chimney.", wiki: List_of_buildings_by_Friedensreich_Hundertwasser}
+- {id: hundertwasserhaus, name: Hundertwasserhaus, osm: w134545546, turn: 345, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: grass}, phases: [[1985, now, whole]], built: "1983 to 1985, by Friedensreich Hundertwasser and Joseph Krawina",
+   text: "Council flats with uneven floors, bright colours and trees growing out of the roof and the windows.", wiki: Hundertwasserhaus}
+- {id: haas-haus, name: Haas-Haus, osm: w110548902, turn: 156, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[1990, now, whole]], built: "1985 to 1990, by Hans Hollein",
+   text: "A house of glass and stone opposite St Stephen's, whose new forms divided opinion when it opened.", wiki: Haas_House}
+- {id: holocaust-memorial, name: Judenplatz Holocaust Memorial, osm: w332340413, turn: 302, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 3.8, wall: concrete, roof: flat}, phases: [[2000, now, whole]], built: "2000, by Rachel Whiteread",
+   text: "A library cast in concrete, with its books turned inward. It names the places where 65,000 Austrian Jews were murdered.", wiki: Judenplatz_Holocaust_Memorial}
+- {id: millennium-tower, name: Millennium Tower, osm: w105310525, turn: 9, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 171, wall: glass, roof: flat}, phases: [[1999, now, whole]], built: "1997 to 1999, by Gustav Peichl, Boris Podrecca and Rudolf Weber",
+   text: "An office tower on the Danube in Brigittenau. It was the tallest building in Austria until DC Tower 1 was finished.", wiki: "Millennium_Tower_(Vienna)"}
+- {id: twin-tower-a, name: Vienna Twin Tower, osm: w28802179, turn: 23, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 138, wall: glass, roof: flat}, phases: [[2001, now, whole]], built: "2001, by Massimiliano Fuksas",
+   text: "Two towers of glass on the Wienerberg, joined at their foot, of 138 and 127 metres.", wiki: Vienna_Twin_Tower}
+- {id: twin-tower-b, name: Vienna Twin Tower, osm: w28802192, turn: 23, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 127, wall: glass, roof: flat}, phases: [[2001, now, whole]], built: "2001, by Massimiliano Fuksas",
+   text: "The lower of the two towers on the Wienerberg.", wiki: Vienna_Twin_Tower}
+- {id: uniqa-tower, name: Uniqa Tower, osm: w259349878, turn: 82, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 75, wall: glass, roof: flat}, phases: [[2004, now, whole]], built: "2004",
+   text: "An office tower on the Danube Canal whose glass skin carries lights that show moving pictures at night.", wiki: Uniqa_Tower}
+- {id: dc-tower, name: DC Tower 1, osm: w151149202, turn: 141, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 220, wall: glass, roof: flat}, phases: [[2014, now, whole]], built: "2010 to 2014, by Dominique Perrault",
+   text: "The tallest building in Austria, with a glass front set in waves, in the Donau City beside the UN.", wiki: DC_Towers}
