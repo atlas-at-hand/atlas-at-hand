@@ -183,13 +183,16 @@ void main() {
   colour = vec4(mix(vec3(0.114, 0.165, 0.212), vec3(0.541, 0.627, 0.706), line * 0.5), p.cover);
 }`;
 
-export const RELIEF_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}
+export const RELIEF_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${CLASSES}
 uniform sampler2D ramp;
+// Under floating ice the ground is sea floor, even where the anomaly method lifts it above sea level.
+uniform bool floatingIsSea;
 out vec4 colour;
 void main() {
   Place p = place();
   if (p.cover == 0.0) discard;
   float z = elevation(p.uv, p.dx, p.dy);
+  if (floatingIsSea && surfaceClass(grid, vec2(fract(p.uv.x), p.uv.y)) == FLOATING) z = min(z, -1.0);
   // Sea colours fill the left half of the ramp and land the right half.
   float reach = sqrt(min(abs(z), 8000.0) / 8000.0) * 0.498;
   vec3 sea = texture(ramp, vec2(0.499 - reach, 0.5)).rgb;
@@ -297,11 +300,17 @@ void main() {
   float z = groundHeight(p);
   float land = landAt(z);
   float now = iced ? edge(textureGrad(shares, p.uv, p.dx, p.dy).r, 0.5) : 0.0;
-  float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) : 0.0;
   if (p.cover == 0.0) discard;
   float light = shade(p);
   vec4 picture = satellite(p.uv, p.dx, p.dy);
   vec3 seen = picture.rgb;
+  // Ice shelves count as sea in some terrain, but the picture shows them white.
+  float white = smoothstep(0.45, 0.65, min(seen.r, min(seen.g, seen.b)));
+  // The model's ice of today reaches past the real coast in places, as along East Antarctica with its
+  // 1-degree cells. Where the ground of the date differs from today's, as under a thicker ice sheet or
+  // a lower sea, its ice only still lies today where the picture shows ice too.
+  float changed = smoothstep(30.0, 80.0, abs(elevation(p.uv, p.dx, p.dy) - modern(p.uv, p.dx, p.dy)));
+  float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) * max(white, 1.0 - changed) : 0.0;
   land = max(land, dryAt(picture));
   vec4 stored = textureGrad(change, p.uv, p.dx, p.dy);
   vec3 since = stored.rgb - 128.0 / 255.0;
@@ -321,8 +330,6 @@ void main() {
   // The picture is dark, as the Earth is from space.
   ground = pow(ground, vec3(0.8)) * light;
   vec3 sea = mix(SHALLOW, DEEP, sqrt(clamp(-z / 6000.0, 0.0, 1.0))) * mix(1.0, light, 0.3);
-  // Ice shelves count as sea in some terrain, but the picture shows them white.
-  float white = smoothstep(0.45, 0.65, min(seen.r, min(seen.g, seen.b)));
   vec3 surface = mix(sea, ground, max(land, now * still * white));
   surface = mix(surface, mix(SHALLOW, DEEP, sqrt(clamp((level - z) / 600.0, 0.0, 1.0))) * mix(1.0, light, 0.3), lake);
   colour = vec4(mix(surface, ICE * mix(1.0, light, 0.7), now * (1.0 - still)), p.cover);

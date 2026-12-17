@@ -256,7 +256,9 @@ export function gridLayers(release: string, active: readonly ActiveLayer[], grou
     if (landscape && layer === 'ice' && product.variant === 'extent') return [];
     const grid = dataUrl(release, snapshot.grid);
     const terrain = product.terrain ? dataUrl(release, product.terrain) : null;
-    if (layer === 'terrain' && terrain) return [{ kind: 'relief', grid, terrain, ramp: product.ramp ?? [] }];
+    if (layer === 'terrain' && terrain) {
+      return [{ kind: 'relief', grid, terrain, ramp: product.ramp ?? [], floatingIsSea: product.floating_is_sea ?? false }];
+    }
     if (layer === 'coastline' && terrain) {
       const colour = product.legend[0]?.colour ?? '#000000';
       return [{ kind: 'coast', grid, terrain, colour, floatingIsSea: product.floating_is_sea ?? false }];
