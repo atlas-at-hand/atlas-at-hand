@@ -166,6 +166,8 @@ def write_land(path: Path, river: list, green: list, fields: list, valley: list 
     Where a river is heavy with silt, `silt` holds its courses of all ages, and the alpha falls to half there, so that
     the map draws its water brown. The city must then set `silt` in ages.ts, and cannot have strips too.
     """
+    if strips is not None and silt is not None:
+        raise ValueError("strips and silt share the alpha of the land picture; a city can have one of them")
     # The map cuts the river at bridges and at its own tiles, and those cuts are no banks.
     red = into(shapely.union_all(river).buffer(3).buffer(-3))
     soft = [ndimage.gaussian_filter(mask(s).astype(float), 0.7) * 255 for s in (green, fields)]
@@ -174,7 +176,7 @@ def write_land(path: Path, river: list, green: list, fields: list, valley: list 
     layers = [red, *(np.rint(s) for s in soft)]
     if strips is not None:
         layers.append(strips)
-    if silt is not None and strips is None:
+    if silt is not None:
         # Never below half, so that the colours under it keep their precision.
         layers.append(255 - np.rint(ndimage.gaussian_filter(mask(silt).astype(float), 1.0) * 127))
     _save(path, np.dstack(layers).astype(np.uint8))

@@ -1,0 +1,3 @@
+# Athens with Piraeus
+
+The city of Athens with Piraeus: `uv run atlas derive athens` (3 minutes), after fetching `openstreetmap-greece-2026`, `overture-athens-2026`, `copernicus-dem-glo-30` and `ghs-built-s-r2023a`. `content/athens/` is like Constantinople's, with the `rock` of the Acropolis (its edge and spot heights), bare `hills`, and the `grid` of ancient Piraeus. In `derivations/athens/`, `rock.py` shapes the rock, `fabric.py` makes the houses before 1834, `modern.py` today's and the ones before them on the same lots, and `gaps.py` takes from Overture what OpenStreetMap lacks. The Greek temples, the theatres on slopes and the porticoes of the 19th century are in `web/src/city/greek.ts`, `seats.ts` and `portico.ts`.
