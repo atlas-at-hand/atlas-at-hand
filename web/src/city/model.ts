@@ -80,7 +80,7 @@ export type Shape =
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
-  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean }
+  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
@@ -362,6 +362,12 @@ export type Shape =
       /** A bell tower at metres right and ahead of the middle. */
       curve?: number; tower?: { at: [x: number, y: number]; side: number; top: number };
     }
+  /** Lisbon (lisbon.ts). The Tower of Belém: a tower `width` square and `height` high at the back of a bastion that stands out into the river. */
+  | { kind: 'belem'; width: number; depth: number; height: number; bastion: [width: number, depth: number, height: number] }
+  /** The Monument to the Discoveries: a slab with a sword, and the prow of a ship with figures on its ramps. */
+  | { kind: 'padrao'; width: number; depth: number; height: number }
+  /** Cristo Rei: a portal up to its platform at `foot`, and the figure with its arms held out up to `height`. */
+  | { kind: 'cristo'; height: number; foot: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
