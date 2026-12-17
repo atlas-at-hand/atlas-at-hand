@@ -238,6 +238,21 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - One GeoTIFF for all of Austria inside a zip. GDAL reads a window of it without unpacking, but the path needs braces: `/vsizip/{path}/dhm_at_lamb_10m_2018.tif`. Heights are metres above the Adriatic, as measured at Trieste; Wiener Null lies about 157 metres above it.
 
+### openstreetmap-czech-republic-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 914 MB. Prague's 26 km square holds about 820,000 features, which `city.osm` keeps as a pickle. Its cadastral areas are relations with `admin_level=10` (Staré Město r428812, Nové Město r431323 and so on), and the Baroque bastions on the left bank are `barrier=city_wall` lines, most without a name.
+
+### ipr-praha-2026
+
+- IPR Praha's layers come from the ArcGIS open-data hub as GeoJSON in WGS84, CC BY 4.0, credit "datový podklad © IPR Praha". The hub builds the file on request and sometimes answers with a JSON message instead of features; the reader stops on that.
+- The age of buildings (`Stáří zástavby`) is the period of the oldest map on which an outline shows (`obdobi`, 11 for the stable cadastre of 1842, down to 0 for 2011 to 2020), not a year of building. A house rebuilt on its old outline keeps the old period. "9+" and the like are only known to be older than the end of a period.
+- The floors (`Podlažnosti`) cut a building into parts with their own floors to the cornice and in all, and a roof shape (`strecha`: 1 sloped, 3 flat, 4 mixed, 5 domed). The parts do not match OpenStreetMap's outlines, so the atlas takes the part that covers most of an outline.
+- The built-up land of 1840 to 2010 covers only the city of Prague.
+
+### cuzk-dmr5g-prague
+
+- ČÚZK's terrain model DMR 5G, CC BY 4.0, from its ImageServer (`exportImage`) in S-JTSK (EPSG:5514), whose coordinates are negative. Asking for more than about ten million cells at once gives HTTP 500, so the city's square comes in two halves that meet edge to edge. Read them as one grid: two rasters that only touch leave a seam of missing cells between them.
+
 ### openstreetmap-kansai-2026
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.

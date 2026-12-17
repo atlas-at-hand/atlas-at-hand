@@ -75,6 +75,9 @@ ISFAHAN = City("isfahan", 32.6550, 51.6760, first=300, low=1400.0, base=1570.0)
 # The Plaza de Armas, the Inca Haukaypata, so that Sacsayhuamán, Tambomachay and the valley down to San Jerónimo lie on
 # its ground. The valley floor lies 3,300 to 3,400 m up and the hills reach 4,430 m.
 CUSCO = City("cusco", -13.5167, -71.9787, low=3120.0, base=3400.0, datum=3400.0)
+# The Old Town end of Charles Bridge, so that the castle, Vyšehrad, the hillforts of Šárka and Levý Hradec, White Mountain,
+# Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
+PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
 # Half the side of the ground, and of the finer ground in the middle, in metres.
 HALF, INNER = 13_000.0, 3_200.0

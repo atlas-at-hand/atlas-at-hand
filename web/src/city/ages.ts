@@ -441,4 +441,32 @@ export const GROUNDS: Record<CityId, Ground> = {
     // Thatch, then red tiles.
     roofs: [[0.56, 0.48, 0.37], [0.53, 0.45, 0.39]],
   },
+  prague: {
+    ages: (year) => {
+      const modern = smooth(1900, 1980, year);
+      return {
+        // Fields from the Slavs on, more of them once the towns grew, and vineyards on the slopes from Charles IV.
+        tilled: between([[550, 0.25], [900, 0.45], [1200, 0.7], [1420, 0.6], [1480, 0.7], [1620, 0.6], [1700, 0.8], [1900, 0.85]], year),
+        wild: 1 - smooth(600, 1100, year) * 0.45 - smooth(1200, 1400, year) * 0.25,
+        modern,
+        // Wet meadows on the river's flats at Holešovice, Libeň and below Karlín until they were built on.
+        marsh: 1 - smooth(1820, 1900, year),
+        // Stone houses in the market town from the 12th century, cobbles in the towns' streets later.
+        stone: between([[900, 0], [1100, 0.2], [1250, 0.45], [1400, 0.65], [1700, 0.8], [1850, 1]], year),
+        asphalt: smooth(1910, 1950, year),
+        // Stone embankments from the 1840s to the 1930s.
+        quays: smooth(1840, 1930, year),
+        fresh: smooth(1700, 1900, year),
+        // The hamlets had fields around their huts, and the burned Lesser Town lay half empty after 1420.
+        thin: between([[550, 0.6], [900, 0.45], [1100, 0.2], [1230, 0], [1419, 0], [1422, 0.3], [1480, 0.05], [1500, 0]], year),
+        // Gardens behind the houses of the New Town and the Lesser Town until the 19th century.
+        yards: between([[1350, 0.8], [1800, 0.6], [1880, 0.2], [1930, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Tiles and shingles, then the red tiles of the old towns.
+    roofs: [[0.58, 0.44, 0.36], [0.6, 0.45, 0.38]],
+    wetland: [181, 183, 11_000, 13_000],
+  },
 };

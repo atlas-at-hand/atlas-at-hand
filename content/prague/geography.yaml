@@ -1,0 +1,242 @@
+# What the open data of IPR Praha leave open: the towns and how full they were in each century, the hamlets and
+# hillforts before them, villages outside the city, squares, gardens, walls, bridges and the river's old courses. Places
+# are latitude and longitude. Areas with `osm` take their outline from that area in OpenStreetMap.
+
+# The towns of Prague by their cadastral areas, with the share of their built-up land of 1840 that was built on in each
+# year. Between two years the share runs straight. The first town that holds a place is its town. The shares are
+# estimates from the towns' histories: the fires of 1419 to 1420 and 1541 on the left bank, the Hussite wars, and the
+# fire of 1689 in the Jewish Town.
+towns:
+  - name: Prague Castle
+    osm: r3312247
+    lot: 320
+    levels: [[870, 0], [900, 0.3], [1000, 0.5], [1135, 0.6], [1300, 0.75], [1541, 0.8], [1542, 0.45], [1570, 0.8], [1842, 0.85]]
+  - name: Vyšehrad
+    osm: r428823
+    lot: 320
+    levels: [[930, 0], [970, 0.25], [1070, 0.45], [1140, 0.3], [1350, 0.45], [1419, 0.45], [1420, 0.08], [1500, 0.12], [1660, 0.35], [1842, 0.55]]
+  - name: Jewish Town
+    osm: r428844
+    lot: 180
+    levels: [[1100, 0], [1200, 0.2], [1300, 0.5], [1500, 0.8], [1600, 0.95], [1689, 0.95], [1690, 0.3], [1710, 0.95], [1842, 1]]
+  - name: Old Town
+    osm: r428812
+    lot: 240
+    levels: [[920, 0], [1000, 0.15], [1100, 0.3], [1230, 0.5], [1300, 0.75], [1400, 0.85], [1600, 0.9], [1842, 0.95]]
+  - name: Lesser Town
+    osm: r433401
+    lot: 260
+    levels: [[880, 0], [950, 0.15], [1100, 0.25], [1257, 0.4], [1300, 0.6], [1419, 0.65], [1420, 0.2], [1440, 0.4], [1541, 0.75], [1542, 0.25], [1560, 0.6], [1620, 0.75], [1700, 0.85], [1842, 0.9]]
+  - name: Hradčany
+    osm: r429456
+    lot: 300
+    levels: [[1300, 0], [1330, 0.35], [1419, 0.55], [1420, 0.15], [1460, 0.45], [1541, 0.65], [1542, 0.2], [1570, 0.6], [1700, 0.8], [1842, 0.85]]
+  - name: New Town
+    osm: r431323
+    lot: 300
+    levels: [[1100, 0], [1200, 0.05], [1348, 0.08], [1360, 0.35], [1400, 0.55], [1420, 0.5], [1600, 0.65], [1700, 0.75], [1842, 0.9]]
+  # Karlín is laid out from 1817 on the meadows east of the New Town.
+  - name: Karlín
+    osm: r435856
+    lot: 360
+    levels: [[1817, 0], [1822, 0.25], [1842, 0.9]]
+
+# The villages of the built-up land of 1840 outside the towns: Smíchov, Holešovice, Libeň, Nusle and the rest.
+village: [[900, 0], [1100, 0.2], [1300, 0.45], [1420, 0.4], [1600, 0.45], [1620, 0.3], [1650, 0.25], [1750, 0.55], [1842, 0.75]]
+
+# Before the towns. Roztoky and the hillforts are known places. The hamlets inside today's city stand at old village
+# sites by streams and are an illustration: how many there were and where is not known.
+early:
+  # The largest known settlement of the 6th century in Bohemia, on the left bank at Roztoky.
+  - {name: Roztoky, at: [50.1575, 14.3990], radius: 330, lot: 600, levels: [[540, 0], [570, 0.35], [650, 0.3], [700, 0.05], [720, 0]]}
+  - {name: Hamlet at Bubeneč, at: [50.1050, 14.4040], radius: 130, levels: &hamlet [[550, 0], [600, 0.2], [800, 0.25], [900, 0.15], [1000, 0]]}
+  - {name: Hamlet at Troja, at: [50.1160, 14.4180], radius: 120, levels: *hamlet}
+  - {name: Hamlet at Libeň, at: [50.1080, 14.4720], radius: 130, levels: *hamlet}
+  - {name: Hamlet at Michle, at: [50.0540, 14.4560], radius: 120, levels: *hamlet}
+  - {name: Hamlet at Hlubočepy, at: [50.0390, 14.3920], radius: 120, levels: *hamlet}
+  - {name: Hamlet at Břevnov, at: [50.0840, 14.3620], radius: 130, levels: *hamlet}
+  - {name: Hamlet at Podskalí, at: [50.0700, 14.4150], radius: 120, levels: [[550, 0], [600, 0.2], [900, 0.25], [1100, 0.3], [1348, 0]]}
+  # The hillfort of Šárka, 25 hectares on the plateau above the Džbán valley, from the 8th century to the 10th.
+  - {name: Šárka hillfort, at: [50.0958, 14.3208], radius: 280, lot: 700, levels: [[720, 0], [780, 0.15], [850, 0.3], [890, 0.2], [950, 0.05], [1000, 0]]}
+  # Levý Hradec, the seat of Bořivoj before he moved to Prague, later a village by the church of St Clement.
+  - {name: Levý Hradec, at: [50.1655, 14.3545], radius: 220, lot: 600, levels: [[850, 0], [870, 0.3], [900, 0.35], [1000, 0.25], [1100, 0.2], [1842, 0.2]]}
+
+# Villages outside the city of today, where IPR's map of 1840 has none. The houses stand around today's oldest ones.
+villages:
+  - {name: Roztoky, at: [50.1590, 14.3960], radius: 300, levels: &village [[1100, 0], [1200, 0.25], [1350, 0.45], [1420, 0.4], [1600, 0.45], [1620, 0.3], [1650, 0.25], [1750, 0.5], [1900, 0.65]]}
+  - {name: Klecany, at: [50.1760, 14.4140], radius: 280, levels: *village}
+  - {name: Husinec, at: [50.1740, 14.3790], radius: 200, levels: *village}
+  - {name: Zdiby, at: [50.1660, 14.4520], radius: 220, levels: *village}
+  - {name: Horoměřice, at: [50.1310, 14.3380], radius: 260, levels: *village}
+  - {name: Únětice, at: [50.1500, 14.3560], radius: 220, levels: *village}
+  - {name: Statenice, at: [50.1420, 14.3180], radius: 200, levels: *village}
+  - {name: Hostivice, at: [50.0810, 14.2590], radius: 300, levels: *village}
+  - {name: Jinočany, at: [50.0330, 14.2680], radius: 220, levels: *village}
+  - {name: Dolní Břežany, at: [49.9630, 14.4580], radius: 260, levels: *village}
+  - {name: Jesenice, at: [49.9680, 14.5130], radius: 240, levels: *village}
+  - {name: Vestec, at: [49.9810, 14.5050], radius: 200, levels: *village}
+  - {name: Průhonice, at: [50.0000, 14.5500], radius: 240, levels: *village}
+  - {name: Čestlice, at: [50.0030, 14.5740], radius: 200, levels: *village}
+  - {name: Líbeznice, at: [50.1910, 14.4940], radius: 260, levels: *village}
+  - {name: Přezletice, at: [50.1550, 14.5750], radius: 200, levels: *village}
+
+# Open squares, paved from a year on.
+squares:
+  - {name: Old Town Square, from: 1100, to: now, osm: r2362716}
+  - {name: Malé náměstí, from: 1150, to: now, osm: w4690360}
+  - {name: Ovocný trh, from: 1230, to: now, osm: w927256660}
+  - {name: Uhelný trh, from: 1230, to: now, osm: w250686854}
+  - {name: Lesser Town Square, from: 1257, to: now, osm: r6750981}
+  - {name: Hradčany Square, from: 1320, to: now, osm: r4270084}
+  - {name: Wenceslas Square, from: 1348, to: now, osm: r3366641}
+  # The Cattle Market, laid out as a park in 1843.
+  - {name: Charles Square, from: 1348, to: 1843, osm: r2052491}
+  - {name: Senovážné náměstí, from: 1400, to: now, osm: r7351687}
+  - {name: Betlémské náměstí, from: 1400, to: now, osm: r3366563}
+  - {name: Loretánské náměstí, from: 1626, to: now, osm: w83134378}
+  - {name: Křižovnické náměstí, from: 1660, to: now, osm: w27589421}
+
+# Gardens with trees from a year on: the castle's, the palaces', the orchards on Petřín and the royal game park.
+gardens:
+  - {name: Royal Game Park (Stromovka), from: 1268, to: now, spread: 300, area: [[50.1060, 14.4120], [50.1078, 14.4200], [50.1072, 14.4320], [50.1047, 14.4300], [50.1046, 14.4140]]}
+  - {name: Orchards of Petřín, from: 1400, to: now, spread: 240, area: [[50.0852, 14.3955], [50.0856, 14.4015], [50.0822, 14.4028], [50.0812, 14.3985]]}
+  - {name: Royal Garden, from: 1534, to: now, spread: 220, area: [[50.0928, 14.3985], [50.0941, 14.3990], [50.0947, 14.4050], [50.0936, 14.4052]]}
+  - {name: Wallenstein Garden, from: 1630, to: now, spread: 200, area: [[50.0895, 14.4050], [50.0905, 14.4058], [50.0897, 14.4085], [50.0887, 14.4075]]}
+  - {name: Troja garden, from: 1690, to: now, spread: 220, area: [[50.1155, 14.4105], [50.1160, 14.4140], [50.1145, 14.4145], [50.1140, 14.4110]]}
+  - {name: Charles Square park, from: 1843, to: now, spread: 160, area: [[50.0770, 14.4180], [50.0770, 14.4205], [50.0745, 14.4200], [50.0745, 14.4180]]}
+
+# Walls drawn as lines. `names` takes the line from today's streets of those names that ring a place (`around`, within
+# `within` metres of the middle), `outline` from the edge of an area, `osm` from the walls of today's map, and `points`
+# from a line traced on Jüttner's plan of 1816.
+walls:
+  # The ramparts of earth and timber of the hillforts, as ovals of their published area. Their exact line is not drawn here.
+  - {name: Rampart of Šárka, points: [[50.09681, 14.32514], [50.09724, 14.32478], [50.09759, 14.32421], [50.09786, 14.32348], [50.09802, 14.32261], [50.09807, 14.32165], [50.098, 14.32065], [50.09783, 14.31965], [50.09755, 14.31871], [50.09719, 14.31788], [50.09675, 14.31719], [50.09627, 14.31669], [50.09577, 14.31639], [50.09526, 14.31631], [50.09479, 14.31646], [50.09436, 14.31682], [50.09401, 14.31739], [50.09374, 14.31812], [50.09358, 14.31899], [50.09353, 14.31995], [50.0936, 14.32095], [50.09377, 14.32195], [50.09405, 14.32289], [50.09441, 14.32372], [50.09485, 14.32441], [50.09533, 14.32491], [50.09583, 14.32521], [50.09634, 14.32529], [50.09681, 14.32514]], from: 750, to: 950, width: 22, height: 5, surface: bank}
+  - {name: Rampart of Levý Hradec, points: [[50.16442, 14.35741], [50.16474, 14.35761], [50.1651, 14.35764], [50.16548, 14.35752], [50.16586, 14.35725], [50.16622, 14.35684], [50.16655, 14.35631], [50.16682, 14.35569], [50.16703, 14.35501], [50.16716, 14.35431], [50.16721, 14.35361], [50.16717, 14.35296], [50.16705, 14.35239], [50.16685, 14.35192], [50.16658, 14.35159], [50.16626, 14.35139], [50.1659, 14.35136], [50.16552, 14.35148], [50.16514, 14.35175], [50.16478, 14.35216], [50.16445, 14.35269], [50.16418, 14.35331], [50.16397, 14.35399], [50.16384, 14.35469], [50.16379, 14.35539], [50.16383, 14.35604], [50.16395, 14.35661], [50.16415, 14.35708], [50.16442, 14.35741]], from: 870, to: 1100, width: 20, height: 5, surface: bank}
+  - {name: Rampart of the castle, outline: [r3312247], from: 885, to: 1135, width: 12, height: 5, surface: bank}
+  # Soběslav I rebuilds the castle in stone from 1135. Its south side gives way to the palace's front in the 1750s.
+  - {name: Castle wall, outline: [r3312247], from: 1135, to: 1760, width: 2.6, height: 9, surface: quartzite, towers: 9, tower: [7, 7, 5]}
+  # The Old Town wall of the 1230s ran where Národní, Na Příkopě and Revoluční run now, with a moat outside. It was
+  # pulled down in pieces in the 18th and 19th centuries.
+  - {name: Old Town wall, names: [Národní, Na Příkopě, Revoluční, 28. října], around: [50.0875, 14.4210], within: 1500, from: 1235, to: 1800, width: 2.6, height: 9, surface: quartzite, towers: 24, tower: [7, 8, 5], ditch: 18}
+  # Charles IV's wall from Vyšehrad to the Vltava at Těšnov, from 1348, with bastions from the 1650s. Torn down from 1874.
+  - name: New Town wall
+    from: 1350
+    to: 1655
+    width: 2.6
+    height: 9
+    surface: quartzite
+    towers: 20
+    tower: [7, 8, 5]
+    points: &newtown [[50.0940, 14.4380], [50.0915, 14.4374], [50.0860, 14.4342], [50.0831, 14.4323], [50.0800, 14.4303], [50.0780, 14.4298], [50.0760, 14.4297], [50.0740, 14.4297], [50.0720, 14.4294], [50.0695, 14.4287], [50.0681, 14.4280], [50.0679, 14.4256], [50.0674, 14.4229], [50.0670, 14.4210], [50.0662, 14.4196]]
+  - {name: New Town bastions, points: *newtown, from: 1655, to: 1875, width: 9, height: 9, surface: brick, ditch: 22}
+  - {name: New Town wall, osm: [w34070562, w148461204, w173029029, w173029030, w356240424], from: 1350, to: now, width: 3, height: 8, surface: brick}
+  # The Hunger Wall of Charles IV, 1360 to 1362, up Petřín from the Lesser Town.
+  - {name: Hunger Wall, osm: [Hladová zeď], from: 1362, to: now, width: 2.2, height: 6, surface: quartzite, towers: 8, tower: [5, 5, 3]}
+  # The Baroque bastions around the Lesser Town and Hradčany, from the 1650s. These pieces still stand.
+  - name: Bastions of the left bank
+    osm: [w30170359, w33772330, w42743066, w42743067, w105699461, w159477041, w166153263, w182826696, w268756814, w316947995, w429811980, w429811981, w429872823, w483078980, w504255143, w504255144, w504255146, w504255151, w504255153, w504255154, w504255156, w504255157, w504255159, w504255164, w693274661, w1030741615, w1030741616, w1034309004, w1287341426, w1132256492]
+    from: 1655
+    to: now
+    width: 6
+    height: 9
+    surface: brick
+  # Vyšehrad: the walls of Charles IV, and the Baroque fortress on their line from the 1650s, which stands.
+  - {name: Vyšehrad wall, outline: [w8888301], from: 1350, to: 1655, width: 2.6, height: 8, surface: quartzite, towers: 10, tower: [7, 7, 4]}
+  - {name: Vyšehrad fortress, outline: [w8888301], from: 1655, to: now, width: 6, height: 10, surface: brick}
+  - {name: Vyšehrad fortress, osm: [w8888302, w33878732], from: 1655, to: now, width: 6, height: 10, surface: brick}
+
+# Bridges by their middle, compass direction and length. `like` takes the line of today's bridge of that name.
+bridges:
+  # The Judith Bridge ran a little north of Charles Bridge. A flood brought it down in 1342.
+  - {name: Judith Bridge, from: 1172, to: 1342, at: [50.08670, 14.41100], bearing: 95, length: 500, width: 7, surface: quartzite, span: 20}
+  - {name: Charles Bridge, from: 1402, to: now, like: Karlův most, width: 10, surface: quartzite, span: 25}
+  - {name: Chain bridge of Emperor Francis, from: 1841, to: 1898, like: most Legií, width: 9, surface: brick, span: 130}
+  - {name: Chain bridge of Francis Joseph, from: 1868, to: 1947, like: Štefánikův most, width: 9, surface: brick, span: 140}
+  - {name: Palacký Bridge, from: 1878, to: now, like: Palackého most, width: 17, surface: quartzite, span: 40}
+
+# Today's bridges over the Vltava, with the year of the bridge that stands.
+bridge_years:
+  most Legií: 1901
+  Štefánikův most: 1951
+  Čechův most: 1908
+  Mánesův most: 1916
+  Jiráskův most: 1933
+  Hlávkův most: 1912
+  Libeňský most: 1928
+  most Barikádníků: 1928
+  Trojský most: 2014
+  Barrandovský most: 1988
+  Nuselský most: 1973
+  Lahovický most: 1972
+
+aqueducts: []
+
+# The old roads come from IPR Praha (derivations/prague).
+streets: []
+
+# The lesser names on the map close up.
+quarters:
+  - {name: Vltava, at: [50.0960, 14.4200], kind: water, from: 550, to: now}
+  - {name: Botič, at: [50.0640, 14.4290], kind: water, from: 550, to: now}
+  - {name: Petřín, at: [50.0830, 14.3950], kind: hill, from: 550, to: now}
+  - {name: Letná, at: [50.0975, 14.4200], kind: hill, from: 550, to: now}
+  - {name: Vítkov, at: [50.0890, 14.4520], kind: hill, from: 550, to: now}
+  - {name: White Mountain, at: [50.0780, 14.3220], kind: hill, from: 550, to: now}
+  - {name: Hradčany, at: [50.0885, 14.3930], kind: quarter, from: 1320, to: now}
+  - {name: Lesser Town, at: [50.0870, 14.4040], kind: quarter, from: 1257, to: now}
+  - {name: Old Town, at: [50.0860, 14.4190], kind: quarter, from: 1230, to: now}
+  - {name: Jewish Town, at: [50.0900, 14.4185], kind: quarter, from: 1200, to: 1850}
+  - {name: Josefov, at: [50.0900, 14.4185], kind: quarter, from: 1850, to: now}
+  - {name: New Town, at: [50.0770, 14.4240], kind: quarter, from: 1348, to: now}
+  - {name: Kampa, at: [50.0840, 14.4080], kind: quarter, from: 1300, to: now}
+  - {name: Karlín, at: [50.0925, 14.4500], kind: quarter, from: 1817, to: now}
+  - {name: Smíchov, at: [50.0700, 14.4040], kind: quarter, from: 1300, to: now}
+  - {name: Holešovice, at: [50.1020, 14.4400], kind: quarter, from: 1300, to: now}
+  - {name: Libeň, at: [50.1080, 14.4760], kind: quarter, from: 1300, to: now}
+  - {name: Vinohrady, at: [50.0760, 14.4450], kind: quarter, from: 1867, to: now}
+  - {name: Žižkov, at: [50.0850, 14.4560], kind: quarter, from: 1875, to: now}
+  - {name: Nusle, at: [50.0600, 14.4400], kind: quarter, from: 1300, to: now}
+  - {name: Dejvice, at: [50.1040, 14.3920], kind: quarter, from: 1300, to: now}
+  - {name: Břevnov, at: [50.0840, 14.3570], kind: quarter, from: 993, to: now}
+  - {name: Štvanice, at: [50.0960, 14.4370], kind: quarter, from: 1550, to: now}
+  - {name: Střelecký ostrov, at: [50.0815, 14.4100], kind: quarter, from: 1500, to: now}
+
+# The Vltava before the embankments and the works of the 19th and 20th centuries. Channels are lines of points with
+# their width in metres, traced roughly on Jüttner's plan of 1816 and the plans of 1891 and 1909 to 1914.
+rivers:
+  channels:
+    # Before 1928 the river swung east past the islands of Libeň. The new bed was cut straight across Holešovice in
+    # 1927 and 1928, and the old one partly filled. The harbour of Libeň is a piece of it.
+    old loop at Libeň: [[50.0977, 14.4470, 170], [50.0972, 14.4530, 190], [50.0972, 14.4580, 190], [50.0976, 14.4615, 180], [50.0988, 14.4640, 170], [50.1010, 14.4648, 150], [50.1030, 14.4645, 140], [50.1050, 14.4640, 130], [50.1070, 14.4632, 140], [50.1090, 14.4620, 150], [50.1110, 14.4600, 150], [50.1125, 14.4578, 140], [50.1133, 14.4555, 130]]
+    # The arm behind Rohanský ostrov, the harbour of Karlín, cut off in the 1920s and filled.
+    arm of Karlín: [[50.0948, 14.4420, 35], [50.0950, 14.4460, 40], [50.0955, 14.4500, 40], [50.0960, 14.4540, 40], [50.0965, 14.4580, 40], [50.0972, 14.4615, 40], [50.0976, 14.4640, 45]]
+    # The Old Town's bank before the embankment of 1841 to 1845 lay about 50 metres further east.
+    Old Town bank: [[50.0805, 14.41355, 60], [50.0820, 14.41330, 60], [50.0840, 14.41365, 60], [50.0855, 14.41330, 60], [50.0862, 14.41360, 50]]
+  ponds: {}
+  ages:
+    - {until: 1169, channels: [old loop at Libeň, Old Town bank]}
+    - {until: 1549, channels: [old loop at Libeň, Old Town bank]}
+    - {until: 1841, channels: [old loop at Libeň, arm of Karlín, Old Town bank]}
+    - {until: 1892, channels: [old loop at Libeň, arm of Karlín]}
+    - {until: 1902, channels: [old loop at Libeň, arm of Karlín]}
+    - {until: 1926, channels: [old loop at Libeň, arm of Karlín]}
+    - {until: 1927, channels: [old loop at Libeň]}
+    - {until: 1963}
+    - {until: 1970}
+    - {until: now}
+
+# Waters of today that were dug later, each with the year it was first filled.
+dug:
+  # Čertovka, the mill race that makes Kampa an island, probably dug by the Knights of St John in the 12th century.
+  - {name: Čertovka, from: 1170, lines: [w26756336], width: 10}
+  - name: Holešovice harbour
+    from: 1893
+    area: [[50.1060, 14.4565], [50.1075, 14.4557], [50.1095, 14.4540], [50.1115, 14.4522], [50.1125, 14.4496], [50.1131, 14.4496], [50.1129, 14.4516], [50.1115, 14.4539], [50.1095, 14.4561], [50.1075, 14.4578], [50.1062, 14.4584]]
+  - name: Smíchov harbour
+    from: 1903
+    area: [[50.0524, 14.4100], [50.0650, 14.4110], [50.0650, 14.4127], [50.0640, 14.41295], [50.0620, 14.4132], [50.0590, 14.41325], [50.0575, 14.4131], [50.0555, 14.41265], [50.0540, 14.4121], [50.0524, 14.4115]]
+  - name: New bed at Holešovice
+    from: 1928
+    area: [[50.0982, 14.4470], [50.0985, 14.4492], [50.0995, 14.4527], [50.1005, 14.4552], [50.1015, 14.4569], [50.1025, 14.4580], [50.1035, 14.4587], [50.1045, 14.4592], [50.1058, 14.4594], [50.1058, 14.4620], [50.1045, 14.4617], [50.1035, 14.4613], [50.1025, 14.4608], [50.1015, 14.4600], [50.1005, 14.4589], [50.0995, 14.4573], [50.0985, 14.4550], [50.0975, 14.4520]]
+  - {name: Hostivař reservoir, from: 1964, osm: [r19593582]}
+  - {name: Džbán, from: 1971, osm: [w51200502]}

@@ -203,6 +203,18 @@ of many houses outside the city's border from GHS-BUILT-S R2023A (European
 Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
 outlines in `content/vienna/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Prague (`prague/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these) and
+from the open data of IPR Praha, CC BY 4.0, "datový podklad © IPR Praha": the
+age of buildings by the oldest map that shows them, the floors and roofs of
+buildings, the development of built-up land from 1840 to 2010 and the historic
+roads. They are changed: joined to OpenStreetMap's outlines, given years by rule
+and turned into the houses of earlier times. The heights of the ground come from
+the digital terrain model DMR 5G of ČÚZK (CC BY 4.0), changed, and the years of
+houses outside the city's border from GHS-BUILT-S R2023A (European Commission,
+Joint Research Centre, CC BY 4.0). The texts, landmarks and outlines in
+`content/prague/` are the atlas's own.
+
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
 and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models
