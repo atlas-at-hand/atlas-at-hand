@@ -26,7 +26,7 @@ which keeps its own licences.
    or an app, must keep this author attribution:
 
    > Based on Atlas at hand by Mats Larsson,
-   > https://github.com/matsakelarsson/atlas-at-hand
+   > https://github.com/atlas-at-hand/atlas-at-hand
 
    It must be shown where the work's users see it without opening its source,
    such as a footer, a credits screen or an About page, as part of the
@@ -53,7 +53,7 @@ Larsson", with a link to the repository, and say if you changed them.
 
 That folder is the project World at War by Mats Larsson and contributors, with
 its own `LICENSE` and `NOTICE.md`: GPL-3.0 or later, with the attribution "Based
-on World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war".
+on World at War by Mats Larsson, https://github.com/atlas-at-hand/world-at-war".
 Those terms go with the folder and with everything built from it.
 
 The content Mats Larsson wrote there is also available under CC BY-SA 4.0, where
