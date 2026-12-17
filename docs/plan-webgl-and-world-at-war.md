@@ -76,7 +76,7 @@ Licensing has three layers, chosen separately:
 
 1. **Code.** Answer (2026-12-14): GPL-3.0 for all code, with World at War's section 7 attribution terms. This replaces the MIT planned for the atlas; the permission emails in `docs/permission-requests.md` say MIT and must be changed before they are sent.
 2. **Content the owner writes** (wars, corrected borders, commanders, labels, notes, derived products where the sources allow). Answer (2026-12-14): CC BY-SA 4.0. It keeps changed versions open, like the GPL chosen for the code, and Creative Commons declares CC BY-SA 4.0 one-way compatible with GPL-3.0, so this content can be combined into GPL-3.0 works.
-3. **Other people's data** keeps its source's terms, and products derived from it follow them. GEBCO and Natural Earth are public domain (GEBCO asks for attribution and no implied endorsement). ICE-6G_C and GLAC-1D have no licence and wait on permission. GAPSLIP is CC BY 4.0 or CC BY-SA 4.0 (its documents disagree). Borders drafted from historical-basemaps stay GPL-3.0. The source records already hold these terms, and every product carries the terms of all its inputs.
+3. **Other people's data** keeps its source's terms, and products derived from it follow them. GEBCO and Natural Earth are public domain (GEBCO asks for attribution and no implied endorsement). ICE-7G_NA is CC0 and replaced ICE-6G_C on 2026-12-17, since ICE-6G_C has no licence. GLAC-1D has no licence and waits on permission. GAPSLIP is CC BY 4.0 or CC BY-SA 4.0 (its documents disagree). Borders drafted from historical-basemaps stay GPL-3.0. The source records already hold these terms, and every product carries the terms of all its inputs.
 
 ## Keeping size and cost down
 
@@ -183,6 +183,8 @@ Measured on the M1, with the real data:
 | Total | 741 MB |
 
 With World at War's 120 MB that is about 0.86 GB, under the 1 GB limit of GitHub Pages but without much room.
+
+On 2026-12-17 ICE-7G_NA took ICE-6G_C's place, since ICE-6G_C has no licence (`sources/ice-7g_na-vm7-1deg.yaml`). It comes at 1 degree only, so its grids take 6 MB instead of 68 MB and its base tiles 20 MB instead of 25 MB. `atlas.gl_check` passed for it at 21, 12, 5 and 0 ka.
 
 ### Step 4. World at War's map in the renderer
 
