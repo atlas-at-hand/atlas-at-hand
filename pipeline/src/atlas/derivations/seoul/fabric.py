@@ -48,9 +48,9 @@ def ancient(geography: dict, closed: BaseGeometry, seed: int = 475) -> list[Buil
     return [*made, *huts]
 
 
-def towns(geography: dict, features: list[Feature], closed: BaseGeometry, open_now: BaseGeometry, seed: int = 1394) -> list[Building]:
-    """The quarters of Hanyang and the towns by the river since 1394. `open_now` is today's parks and wide streets."""
-    styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
+def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1394) -> list[Building]:
+    """The quarters of Hanyang and the towns outside its gates since 1394."""
+    styles = {entry["name"]: entry.get("style", "hanok") for entry in geography["towns"]}
     tiles = {entry["name"]: np.array([[place.year(y), share] for y, share in entry["tiles"]], float) for entry in geography["towns"]}
     found = built(quarters(geography["towns"], lot=LOT))
     lanes_ = lanes(features, shapely.union_all([q.area for q in found]), half=2.2)
@@ -74,8 +74,8 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         wing = min(12.0, max(7.0, shape.area**0.5 / 5))
         return roofed(Building(courtyard(shape, wing) if throw < 0.7 else shape, "siheyuan", rng.uniform(6, 9), start, end, seed=seed), 0.5)
     if style == "japanese" and start >= 1885:
-        # Wooden houses and shops of the settlers, of two storeys along the street.
-        return roofed(Building(shape.buffer(-1.0, join_style="mitre") if shape.area > 120 else shape, "wooden", rng.uniform(6.5, 8.5), start, end, seed=seed), 0.5)
+        # Wooden houses and shops of the settlers, of two storeys along the street, as Tokyo's of the same years.
+        return roofed(Building(_inset(shape, 1.0) if shape.area > 120 else shape, "mokuzo", rng.uniform(6.5, 8.5), start, end, seed=seed), 0.5)
     if style == "shacks" and start >= 1950:
         # Shacks of refugees on the hills, of blocks and boards under slate and tin.
         return roofed(Building(_shrunk(shape, rng, 0.6, 0.7), "mudbrick", rng.uniform(2.6, 3.4), start, end, seed=seed, paved=False), 0.25)
@@ -94,6 +94,12 @@ def cottage(shape: shapely.Polygon, start: int, end: int, rng: np.random.Generat
     """A thatched house along the back of its lot, as long as most of it and a room deep."""
     form = _shrunk(shape, rng, rng.uniform(0.6, 0.8), deep)
     return roofed(Building(form, "hut", high or rng.uniform(2.5, 3.1), start, end, seed=int(rng.integers(1, 32000)), paved=False), 0.62)
+
+
+def _inset(shape: shapely.Polygon, by: float) -> shapely.Polygon:
+    """The lot `by` metres in from its edges, or its largest piece where that splits it, or the lot where nothing is left."""
+    pieces = [p for p in shapely.get_parts(shape.buffer(-by, join_style="mitre")) if p.area > 12]
+    return max(pieces, key=lambda p: p.area) if pieces else shape
 
 
 def _shrunk(shape: shapely.Polygon, rng: np.random.Generator, long: float, deep: float | None) -> shapely.Polygon:

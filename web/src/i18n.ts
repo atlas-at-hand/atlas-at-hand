@@ -195,6 +195,7 @@ const en = {
   'cityEnterText.xian': 'See Chang\'an of the Han and the Tang and the walled city of Xi\'an, up close.',
   'cityEnterText.vienna': 'See Vienna by the Danube up close, from the Roman camp to today.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
+  'cityEnterText.seoul': 'See Baekje\'s walls by the Han and Hanyang between its mountains become Seoul, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

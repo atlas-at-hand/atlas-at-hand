@@ -27,6 +27,8 @@ def plant(green: list, avenues: list, geography: dict, water: shores.Waters, bui
     trees = Planting(water.today, buildings, seed=1394)
     rng = trees.rng
     kept = shapely.prepared.prep(shapely.union_all([place.area(a) for a in geography["protected"]]))
+    # Parks made on ground without trees: their trees come in the park's year, give or take a few.
+    parks = [(shapely.prepared.prep(place.area(p["area"])), place.year(p["from"])) for p in geography["parks"]]
     for shape, dense in green:
         near = float(np.hypot(*shape.centroid.coords[0])) < 6000
         wood = dense <= 230
@@ -35,7 +37,10 @@ def plant(green: list, avenues: list, geography: dict, water: shores.Waters, bui
         for x, y in scatter(shape, int(shape.area / (dense * (1.8 if near else 3.6))), rng):
             kind = rng.choice(list(kinds), p=list(kinds.values()))
             tall = rng.uniform(10, 17) if kind == "pine" else rng.uniform(8, 15)
-            if not wood:
+            made = next((year for park, year in parks if park.contains(shapely.Point(x, y))), None)
+            if made is not None:
+                trees.add(x, y, tall, kind, made + int(rng.integers(0, 4)), place.NOW)
+            elif not wood:
                 trees.add(x, y, tall, kind, 1960 + int(rng.integers(0, 40)), place.NOW)
             elif kept.contains(shapely.Point(x, y)):
                 trees.add(x, y, tall, kind, place.here().first, place.NOW)

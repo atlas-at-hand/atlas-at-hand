@@ -1,0 +1,374 @@
+# The landmarks of Seoul, with the recipe each one is drawn from (web/src/city/landmarks.ts, beijing.ts and tokyo.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. The halls of the palaces are Beijing's `dian` and gates its `gatehouse`, under grey tiles: in Korea
+# the roofs are curved more, which the shapes do not show. Their `height` is the top above the ground, terraces
+# included. Sizes are published ones where the article gives them, else estimates from photographs and plans. The
+# palace halls face a little west of south (turn 182) as their axes do.
+
+# Before Hanyang
+- {id: seokchon-3, name: Seokchon-dong tomb 3, osm: w1108083866, turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: stepped, width: 50, depth: 48, height: 5, steps: 3, stone: granite},
+   phases: [[300, 1987, ruin, {kind: stepped, width: 50, depth: 48, height: 2.5, steps: 2, stone: granite}], [1987, now, whole]],
+   built: "the 4th century, its steps set up again from 1987", text: "A tomb of stacked stones in steps, about 50 metres square, like those of Goguryeo in the north. It is thought to be the tomb of a king of Baekje, perhaps Geunchogo.", wiki: Seokchon-dong}
+- {id: seokchon-4, name: Seokchon-dong tomb 4, osm: w1108083868, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: stepped, width: 17, depth: 17, height: 3, steps: 3, stone: granite}, phases: [[350, 1987, ruin, {kind: stepped, width: 17, depth: 17, height: 1.5, steps: 2, stone: granite}], [1987, now, whole]],
+   built: "the 4th century", text: "A smaller tomb of three steps of stone over a core of earth.", wiki: Seokchon-dong}
+- {id: bangi-tombs, name: Bangi-dong tombs, at: [37.50780, 127.11868], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: tai, width: 16, depth: 16, height: 3, top: 0.3}, phases: [[500, now, whole]],
+   built: "about the 6th century", text: "Mounds of earth over stone chambers. Whether Baekje or Silla made them is debated.", wiki: Bangi-dong}
+- {id: pungnap-hall, name: Great building of Pungnap, at: [37.5345, 127.1185], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 18, depth: 16, height: 8, roof: hip, tiles: grey, walls: earth, terrace: [0.6, 1, 1]}, phases: [[200, 475, whole]],
+   built: "the 3rd century", text: "A building in a pit shaped like the Chinese character for convex, about 18 metres across, found in 1999 and taken for a shrine or a hall of state. Its look above the ground is a guess.", wiki: P%27ungnapt%27osŏng}
+- {id: jinheung-stele, name: Bukhansan stele of King Jinheung, at: [37.61585, 126.95500], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stele, width: 0.7, depth: 0.2, height: 1.5}, phases: [[555, 1972, whole], [2006, now, whole]],
+   built: "555, a copy since 2006", text: "King Jinheung of Silla set it on the peak of Bibong after taking the Han valley. The stone is in the National Museum since 1972.", wiki: Bukhansan}
+- {id: samjeondo-stele, name: Samjeondo stele, at: [37.51055, 127.10330], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stele, width: 1.4, depth: 0.4, height: 5.7, terrace: [3.5, 0.5]}, phases: [[1639, now, whole]],
+   built: "1639, moved several times, here since 2010", text: "The stone that the Qing made Korea set up at the ferry of Samjeondo, where King Injo bowed to their emperor in 1637.", wiki: Samjeondo_Monument}
+- {id: namgyeong-hall, name: Hall of the Southern Capital, at: [37.58650, 126.97500], turn: 182, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 26, depth: 14, height: 14, roof: gable, tiles: grey, walls: red, terrace: [1.5, 1, 2]}, phases: [[1104, 1392, whole]],
+   built: "1104", text: "Goryeo built a palace for its southern capital, Namgyeong, at the foot of Bugaksan. Tiles of the time were found behind Gyeongbokgung. Where it stood and how it looked is not known.", wiki: Names_of_Seoul}
+
+# Gyeongbokgung
+- {id: geunjeongjeon, name: Geunjeongjeon, osm: w170199428, turn: 182, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 21, height: 24, roof: gable, eaves: 2, tiles: grey, walls: red, terrace: [3, 2, 4]},
+   phases: [[1395, 1592, whole], [1867, now, whole]],
+   built: "1395, burned in 1592, rebuilt in 1867", text: "The throne hall of Gyeongbokgung, where kings were crowned and received officials and envoys. It stands on two tiers of stone in a court paved with granite.", wiki: Geunjeongjeon}
+- {id: geunjeongmun, name: Geunjeongmun, osm: w279958876, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 10, height: 12, roof: gable, storeys: 2, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1395, 1592, whole], [1867, now, whole]],
+   built: "1395, rebuilt in 1867", text: "The gate to the court of the throne hall.", wiki: Gyeongbokgung}
+- {id: heungnyemun, name: Heungnyemun, osm: w1203368739, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 19, depth: 10, height: 11.5, roof: gable, storeys: 2, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1395, 1592, whole], [1867, 1916, whole], [2001, now, whole]],
+   built: "1395, rebuilt 1867, taken down in 1916 for the Government-General Building, built again in 2001", text: "The second gate of the palace.", wiki: Gyeongbokgung}
+- {id: gwanghwamun, name: Gwanghwamun, osm: w170199440, turn: 182, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 35, depth: 14, base: 7, height: 19, hall: [20, 9], tiles: grey, walls: red, upper: red, arches: 3, eaves: 2},
+   phases: [[1395, 1592, whole], [1865, 1927, whole], [1968, 2006, whole], [2010, now, whole]],
+   built: "1395, rebuilt 1865, moved aside in 1927 and burned in 1950, rebuilt in concrete in 1968 and in wood in 2010", text: "The main gate of Gyeongbokgung, three arches in a base of stone under a hall of two storeys.", wiki: Gwanghwamun}
+- {id: sajeongjeon, name: Sajeongjeon, osm: w170199423, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 11, height: 12, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 1]}, phases: [[1395, 1592, whole], [1867, now, whole]],
+   built: "1395, rebuilt in 1867", text: "The hall where the king worked with his ministers every day.", wiki: Gyeongbokgung}
+- {id: gangnyeongjeon, name: Gangnyeongjeon, osm: w170199477, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 33, depth: 14, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1.5, 1, 2]}, phases: [[1395, 1592, whole], [1867, 1917, whole], [1995, now, whole]],
+   built: "1395, rebuilt 1867, taken to Changdeokgung in 1917, built again in 1995", text: "The king's sleeping quarters. Its roof has no ridge.", wiki: Gyeongbokgung}
+- {id: gyotaejeon, name: Gyotaejeon, osm: w279961704, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 28, depth: 14, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1440, 1592, whole], [1867, 1917, whole], [1995, now, whole]],
+   built: "about 1440, rebuilt 1867, taken to Changdeokgung in 1917, built again in 1995", text: "The queen's quarters, with a garden of terraces and chimneys behind it.", wiki: Gyeongbokgung}
+- {id: gyeonghoeru, name: Gyeonghoeru, osm: w170199469, turn: 92, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 34, depth: 28, height: 20, roof: gable, storeys: 2, tiles: grey, walls: red}, phases: [[1412, 1592, whole], [1867, now, whole]],
+   built: "1412, rebuilt in 1867", text: "A pavilion for banquets on 48 stone pillars in a square pond, where kings received envoys.", wiki: Gyeonghoeru}
+- {id: sujeongjeon, name: Sujeongjeon, osm: w170199467, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 13, height: 9, roof: gable, tiles: grey, walls: red, terrace: [1.2, 1, 3]}, phases: [[1867, now, whole]],
+   built: "1867", text: "The office of the scholars who served the king. Under Sejong it was the Hall of Worthies, where the Korean alphabet was worked out.", wiki: Gyeongbokgung}
+- {id: jagyeongjeon, name: Jagyeongjeon, osm: w170199400, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 14, height: 9, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1867, 1876, whole], [1888, now, whole]],
+   built: "1867, burned in 1876, rebuilt in 1888", text: "Quarters built for Queen Sinjeong, the regent's ally. Its wall of patterned brick and its chimney are well known.", wiki: List_of_landmarks_in_Gyeongbokgung}
+- {id: hyangwonjeong, name: Hyangwonjeong, osm: w842192001, turn: 182, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 7, depth: 7, height: 10, roof: pyramid, storeys: 2, tiles: grey, walls: red}, phases: [[1873, now, whole]],
+   built: "1873", text: "A pavilion of six sides and two storeys on an island in a pond, reached by a wooden bridge.", wiki: Hyangwonjeong}
+- {id: jibokjae, name: Jibokjae, osm: w224707447, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 13, height: 11, roof: gable, tiles: grey, walls: grey, terrace: [0.8, 1, 1]}, phases: [[1891, now, whole]],
+   built: "1891", text: "King Gojong's library, with walls of brick in the Chinese way.", wiki: Gyeongbokgung}
+- {id: sinmumun, name: Sinmumun, osm: w279963625, turn: 2, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 10, base: 5, height: 10, hall: [10, 6], tiles: grey, walls: red, arches: 1}, phases: [[1433, 1592, whole], [1865, now, whole]],
+   built: "1433, rebuilt 1865", text: "The north gate of the palace.", wiki: Gyeongbokgung}
+- {id: geonchunmun, name: Geonchunmun, osm: w279963624, turn: 92, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 10, base: 5, height: 10, hall: [10, 6], tiles: grey, walls: red, arches: 1}, phases: [[1395, 1592, whole], [1867, now, whole]],
+   built: "1395, rebuilt 1867", text: "The east gate of the palace.", wiki: Gyeongbokgung}
+- {id: yeongchumun, name: Yeongchumun, osm: r18542359, turn: 272, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 10, base: 5, height: 10, hall: [10, 6], tiles: grey, walls: red, arches: 1}, phases: [[1395, 1592, whole], [1867, 1926, whole], [1975, now, whole]],
+   built: "1395, rebuilt 1867, pulled down in 1926 for a tram, built again in 1975", text: "The west gate of the palace, used by its officials.", wiki: Gyeongbokgung}
+- {id: gwanghwamun-east, name: Gwanghwamun, at: [37.57960, 126.97985], turn: 92, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 35, depth: 14, base: 7, height: 19, hall: [20, 9], tiles: grey, walls: red, upper: red, arches: 3, eaves: 2}, phases: [[1927, 1950, whole]],
+   built: "moved here in 1927, its wooden hall burned in 1950", text: "The Japanese moved the gate to the palace's east wall, as it stood in the way of the Government-General Building.", wiki: Gwanghwamun}
+- {id: dongsipjagak, name: Dongsipjagak, osm: w236942291, turn: 137, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, style: corner, width: 10, depth: 10, base: 5, height: 13, tiles: grey, walls: red, arches: 0}, phases: [[1867, now, whole]],
+   built: "1867", text: "The palace's south-east watchtower. The walls on both sides were taken down in 1929 for a road, so it stands alone.", wiki: Gyeongbokgung}
+- {id: government-general, name: Government-General Building, at: [37.57710, 126.97690], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 128, depth: 72, height: 23, courts: 2, wing: 17, storey: 5.5, colour: travertine, roof: flat}, phases: [[1926, 1996, whole]],
+   earlier: [Government-General of Chōsen Building, 1946],
+   built: "1916 to 1926, taken down in 1995 and 1996", text: "The seat of the Japanese colonial government, built in front of the throne hall to hide it. It housed the government of the Republic until 1983 and then the National Museum, and was taken down to restore the palace.", wiki: Government-General_of_Chōsen_Building}
+- {id: government-general-dome, name: Dome of the Government-General Building, at: [37.57700, 126.97690], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 20, height: 42, dome: 12, surface: concrete, roof: lead}, phases: [[1926, 1996, whole]],
+   built: "1926", text: "The tower and dome over the middle of the building, 55 metres above the ground.", wiki: Government-General_of_Chōsen_Building}
+- {id: cheongwadae, name: Cheong Wa Dae, at: [37.58660, 126.97495], turn: 182, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 60, depth: 26, height: 22, roof: gable, tiles: blue, walls: grey, terrace: [1.5, 1, 3]}, phases: [[1991, now, whole]],
+   built: "1991", text: "The president's office until 2022, called the Blue House after its roof of 150,000 blue tiles. It is open to visitors since then.", wiki: Cheong_Wa_Dae}
+- {id: governors-residence, name: Gyeongmudae, at: [37.58720, 126.97520], turn: 182, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 38, depth: 22, height: 11, style: plaster, roof: hip}, phases: [[1939, 1993, whole]],
+   earlier: [Residence of the Governor-General, 1948],
+   built: "1939, taken down in 1993", text: "The Japanese governors' residence, which became the home and office of Korea's presidents, called Cheong Wa Dae from 1960.", wiki: Cheong_Wa_Dae}
+
+# Changdeokgung and Changgyeonggung
+- {id: donhwamun, name: Donhwamun, osm: w170199455, turn: 168, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 28, depth: 12, height: 16, roof: gable, storeys: 2, tiles: grey, walls: red, terrace: [1, 1, 1]}, phases: [[1412, 1592, whole], [1609, now, whole]],
+   built: "1412, rebuilt in 1609", text: "The main gate of Changdeokgung, the oldest palace gate standing in Seoul.", wiki: Changdeokgung}
+- {id: injeongmun, name: Injeongmun, osm: w894448260, turn: 174, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 19, depth: 10, height: 11, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1405, 1592, whole], [1610, now, whole]],
+   built: "1405, rebuilt 1610 and after fires", text: "The gate to the court of the throne hall of Changdeokgung.", wiki: Changdeokgung}
+- {id: injeongjeon, name: Injeongjeon, osm: w380863259, turn: 174, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 16, height: 22, roof: gable, eaves: 2, tiles: grey, walls: red, terrace: [2.5, 2, 3]}, phases: [[1405, 1592, whole], [1610, 1803, whole], [1804, now, whole]],
+   built: "1405, rebuilt in 1610 and in 1804 after a fire", text: "The throne hall of Changdeokgung, where most kings of the later Joseon held court, as the palace was their home from 1610 to 1867.", wiki: Changdeokgung}
+- {id: seonjeongjeon, name: Seonjeongjeon, osm: w787987125, turn: 175, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 12, height: 11, roof: gable, tiles: blue, walls: red, terrace: [1, 1, 1]}, phases: [[1461, 1592, whole], [1647, now, whole]],
+   built: "1461, rebuilt in 1647", text: "The king's office, the only hall of the palaces under blue glazed tiles.", wiki: Changdeokgung}
+- {id: huijeongdang, name: Huijeongdang, osm: w612979907, turn: 193, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 16, height: 11, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 1]}, phases: [[1496, 1592, whole], [1610, 1917, whole], [1920, now, whole]],
+   built: "burned in 1917, rebuilt in 1920 with the timbers of Gangnyeongjeon", text: "The king's quarters and office. Inside it is furnished in the Western way of 1920, with a porch for cars.", wiki: Changdeokgung}
+- {id: daejojeon, name: Daejojeon, osm: w612979921, turn: 194, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 14, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1405, 1592, whole], [1610, 1917, whole], [1920, now, whole]],
+   built: "burned in 1917, rebuilt in 1920 with the timbers of Gyotaejeon", text: "The queen's quarters. The last Korean emperor, Sunjong, died here in 1926.", wiki: Changdeokgung}
+- {id: nakseonjae, name: Nakseonjae, osm: w612979926, turn: 201, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 11, height: 7, roof: gable, tiles: grey, walls: earth, terrace: [0.6, 1, 1]}, phases: [[1847, now, whole]],
+   built: "1847", text: "Quarters of plain unpainted wood built by King Heonjong. The last of the royal family lived here until 1989.", wiki: Changdeokgung}
+- {id: yeongyeongdang, name: Yeongyeongdang, osm: w614403299, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 10, height: 7, roof: gable, tiles: grey, walls: earth}, phases: [[1828, now, whole]],
+   built: "1828", text: "A house in the palace garden built like a scholar's house, without paint.", wiki: Changdeokgung}
+- {id: juhamnu, name: Juhamnu, osm: w170403801, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 12, height: 14, roof: gable, storeys: 2, tiles: grey, walls: red}, phases: [[1776, now, whole]],
+   built: "1776", text: "A pavilion of two storeys over the lotus pond of the garden. The royal library, Gyujanggak, was on its lower floor.", wiki: Changdeokgung}
+- {id: buyongjeong, name: Buyongjeong, osm: w787987137, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 8, height: 7, roof: gable, tiles: grey, walls: red}, phases: [[1707, now, whole]],
+   built: "1707, rebuilt in 1792", text: "A pavilion in the shape of a cross, with two of its feet in the square lotus pond.", wiki: Changdeokgung}
+- {id: honghwamun, name: Honghwamun, osm: w380863258, turn: 85, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 9, height: 13, roof: gable, storeys: 2, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1484, 1592, whole], [1616, now, whole]],
+   built: "1484, rebuilt in 1616", text: "The main gate of Changgyeonggung, which faces east.", wiki: Changgyeonggung}
+- {id: myeongjeongjeon, name: Myeongjeongjeon, osm: w380863260, turn: 87, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 14, roof: gable, tiles: grey, walls: red, terrace: [2, 2, 2]}, phases: [[1484, 1592, whole], [1616, now, whole]],
+   built: "1484, rebuilt in 1616", text: "The throne hall of Changgyeonggung, the oldest throne hall of the Joseon palaces still standing.", wiki: Changgyeonggung}
+- {id: tongmyeongjeon, name: Tongmyeongjeon, osm: w170199436, turn: 172, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 14, height: 11, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1484, 1592, whole], [1616, 1830, whole], [1834, now, whole]],
+   built: "1484, rebuilt in 1616 and 1834", text: "The queen's hall of Changgyeonggung, with a pond fed by a spring beside it.", wiki: Changgyeonggung}
+- {id: daeonsil, name: Daeonsil greenhouse, osm: w170403825, turn: 165, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 34, depth: 15, height: 10}, phases: [[1909, now, whole]],
+   built: "1909", text: "A greenhouse of iron and glass built when the Japanese made the palace into a zoo and a garden, called Changgyeongwon until 1983.", wiki: Changgyeonggung}
+
+# Jongmyo and Sajikdan
+- {id: jongmyo-jeongjeon, name: Jeongjeon of Jongmyo, osm: w170403802, turn: 203, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 92, depth: 18, height: 14, roof: gable, tiles: grey, walls: red, terrace: [1.2, 1, 3]}, phases: [[1395, 1592, whole], [1608, now, whole]],
+   built: "1395, rebuilt in 1608 and lengthened in 1726 and 1836", text: "The shrine of the kings and queens of Joseon, one of the longest wooden buildings of East Asia. The rites to them are still held each May.", wiki: Jongmyo}
+- {id: yeongnyeongjeon, name: Yeongnyeongjeon, osm: w170403828, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 58, depth: 15, height: 12, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1421, 1592, whole], [1608, now, whole]],
+   built: "1421, rebuilt in 1608", text: "The second shrine of Jongmyo, for kings who reigned briefly and for the ancestors of the first king.", wiki: Jongmyo}
+- {id: jongmyo-gate, name: Main gate of Jongmyo, osm: w170403782, turn: 167, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 9, height: 9, roof: gable, tiles: grey, walls: red}, phases: [[1395, 1592, whole], [1608, now, whole]],
+   built: "1395, rebuilt in 1608", text: "The gate of the shrine, facing Jongno.", wiki: Jongmyo}
+- {id: sajikdan, name: Sajikdan, at: [37.57560, 126.96770], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 7, height: 1, terrace: [1, 1, 1]}, phases: [[1395, now, whole]],
+   built: "1395", text: "Two square altars, to the spirits of the land and of grain, where kings prayed for the harvest.", wiki: Sajikdan}
+
+# Deoksugung, Gyeonghuigung and Unhyeongung
+- {id: daehanmun, name: Daehanmun, osm: w377289797, turn: 101, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 7, height: 10, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1899, now, whole]],
+   earlier: [Daeanmun, 1906],
+   built: "about 1899, renamed in 1906, moved 33 metres back in 1970", text: "The east gate of Deoksugung, where the guard is changed in the costumes of Joseon.", wiki: Deoksugung}
+- {id: junghwajeon, name: Junghwajeon, osm: w181574577, turn: 192, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 15, roof: gable, tiles: grey, walls: red, terrace: [2, 2, 2]},
+   phases: [[1902, 1904, whole, {kind: dian, width: 26, depth: 16, height: 19, roof: gable, eaves: 2, tiles: grey, walls: red, terrace: [2, 2, 2]}], [1906, now, whole]],
+   built: "1902 under two roofs, burned in 1904, rebuilt under one in 1906", text: "The throne hall of the Korean Empire, which Gojong proclaimed in 1897.", wiki: Deoksugung}
+- {id: junghwamun, name: Junghwamun, osm: w181574580, turn: 194, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 11, height: 10, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1902, 1904, whole], [1906, now, whole]],
+   built: "1902, rebuilt in 1906", text: "The gate to the court of the throne hall of Deoksugung.", wiki: Deoksugung}
+- {id: seokjojeon, name: Seokjojeon, osm: r19357693, turn: 184, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 54, depth: 31, height: 17, columns: 8, porch: [30, 5], colour: white, roof: flat, storey: 5}, phases: [[1910, now, whole]],
+   built: "1900 to 1910", text: "A palace of stone in the Western manner, with Ionic columns, planned by British architects for the Korean Empire. It is a museum of the Empire today.", wiki: Seokjojeon}
+- {id: jeonggwanheon, name: Jeonggwanheon, osm: w381755268, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: tiles}, phases: [[1900, now, whole]],
+   built: "about 1900", text: "A pavilion of brick with a verandah, where Gojong is said to have drunk coffee.", wiki: Deoksugung}
+- {id: jungmyeongjeon, name: Jungmyeongjeon, osm: w646147127, turn: 182, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1901, now, whole]],
+   built: "1901, rebuilt after a fire in 1925", text: "A library of red brick. Here the treaty of 1905 that made Korea a Japanese protectorate was signed.", wiki: Deoksugung}
+- {id: sungjeongjeon, name: Sungjeongjeon, osm: w196072052, turn: 148, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 14, roof: gable, tiles: grey, walls: red, terrace: [2, 2, 2]}, phases: [[1620, 1926, whole], [1994, now, whole]],
+   built: "1620, moved to a Buddhist college in 1926, built again here in 1994", text: "The throne hall of Gyeonghuigung, the western palace. The Japanese took the palace down for a school for their children.", wiki: Gyeonghuigung}
+- {id: heunghwamun, name: Heunghwamun, osm: w196071778, turn: 145, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 9, height: 11, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1620, 1932, whole], [1988, now, whole]],
+   built: "1620, moved in 1932 to a shrine for Itō Hirobumi, brought back in 1988", text: "The main gate of Gyeonghuigung.", wiki: Gyeonghuigung}
+
+# Gates of the walls
+- {id: sungnyemun, name: Sungnyemun, osm: r10647050, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 30, depth: 13, base: 8, height: 22, hall: [20, 9], tiles: grey, walls: red, upper: red, arches: 1, eaves: 2},
+   phases: [[1398, 2008, whole], [2013, now, whole]], earlier: [Namdaemun, 1996],
+   built: "1398, rebuilt in 1448 and 1479, burned by an arsonist in 2008, rebuilt by 2013", text: "The south gate, the oldest wooden building of Seoul until the fire. The walls on both sides were taken down in 1907 and 1908.", wiki: Namdaemun}
+- {id: heunginjimun, name: Heunginjimun, osm: w765957003, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 26, depth: 13, base: 7, height: 20, hall: [19, 9], tiles: grey, walls: red, upper: red, arches: 1, eaves: 2, barbican: 30},
+   phases: [[1398, 1868, whole], [1869, now, whole]], earlier: [Dongdaemun, 1996],
+   built: "1398, rebuilt in 1453 and in 1869", text: "The east gate, the only one with a half-round wall in front of it, as the ground to the east was low.", wiki: Dongdaemun}
+- {id: donuimun, name: Donuimun, at: [37.56870, 126.96700], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 24, depth: 11, base: 6, height: 15, hall: [15, 8], tiles: grey, walls: red, arches: 1}, phases: [[1422, 1915, whole]],
+   built: "1396, moved here in 1422, sold and taken down in 1915", text: "The west gate, on the road to China. It is the only one of the four great gates that is gone.", wiki: Seodaemun}
+- {id: sukjeongmun, name: Sukjeongmun, osm: w607913396, turn: 352, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 14, depth: 8, base: 5, height: 11, hall: [9, 6], tiles: grey, walls: red, arches: 1}, phases: [[1396, 1976, ruin, {kind: gatehouse, width: 14, depth: 8, base: 5, height: 6, tiles: grey, walls: red, arches: 1, style: open}], [1976, now, whole]],
+   built: "1396, moved a little east in 1504, its tower built in 1976", text: "The north gate on the ridge of Bugaksan, kept closed most of the time.", wiki: Sukjeongmun}
+- {id: hyehwamun, name: Hyehwamun, osm: w348885649, turn: 71, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 14, depth: 8, base: 5, height: 11, hall: [9, 6], tiles: grey, walls: red, arches: 1}, phases: [[1396, 1938, whole], [1992, now, whole]],
+   built: "1396, taken down in 1938 for a tram, built again nearby in 1992", text: "The small north-east gate, through which people went to the country north of the city.", wiki: Hyehwamun}
+- {id: gwanghuimun, name: Gwanghuimun, osm: r10756462, turn: 102, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 14, depth: 8, base: 5, height: 11, hall: [9, 6], tiles: grey, walls: red, arches: 1}, phases: [[1396, 1915, whole], [1975, now, whole]],
+   built: "1396, its tower lost about 1915, built again in 1975", text: "The south-east gate, through which the dead were carried out of the city.", wiki: Gwanghuimun}
+- {id: changuimun, name: Changuimun, osm: w382251765, turn: 287, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 13, depth: 7, base: 5, height: 10, hall: [8, 5], tiles: grey, walls: red, arches: 1}, phases: [[1396, 1741, ruin, {kind: gatehouse, width: 13, depth: 7, base: 5, height: 5, tiles: grey, walls: red, arches: 1, style: open}], [1741, now, whole]],
+   built: "1396, its tower built in 1741", text: "The small north-west gate. Its tower of 1741 is the only one of the small gates that was never pulled down.", wiki: Changuimun}
+- {id: sowimun, name: Sowimun, at: [37.56170, 126.97070], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 14, depth: 8, base: 5, height: 11, hall: [9, 6], tiles: grey, walls: red, arches: 1}, phases: [[1396, 1914, whole]],
+   built: "1396, taken down in 1914", text: "The south-west gate, through which the dead and condemned left the city. Its exact place is not known.", wiki: Seoul_City_Wall}
+- {id: hongjimun, name: Hongjimun, osm: w334288429, turn: 42, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 13, depth: 7, base: 5, height: 10, hall: [8, 5], tiles: grey, walls: red, arches: 1}, phases: [[1719, 1921, whole], [1977, now, whole]],
+   built: "1719, washed away in 1921, built again in 1977", text: "The gate of the wall of Tangchundae, which joined the walls of Hanyang to the fortress of Bukhansan.", wiki: Seoul_City_Wall}
+
+# Jongno and the old city
+- {id: bosingak, name: Bosingak, at: [37.56975, 126.98354], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 12, height: 14, roof: gable, storeys: 2, tiles: grey, walls: red, terrace: [2, 1, 1]},
+   phases: [[1396, 1592, whole, {kind: dian, width: 14, depth: 10, height: 10, roof: gable, tiles: grey, walls: red}], [1619, 1950, whole, {kind: dian, width: 14, depth: 10, height: 10, roof: gable, tiles: grey, walls: red}], [1953, 1979, whole, {kind: dian, width: 14, depth: 10, height: 10, roof: gable, tiles: grey, walls: red}], [1979, now, whole]],
+   earlier: [Jonggak, 1895],
+   built: "1396, rebuilt after fires and the war, in two storeys since 1979", text: "The pavilion of the great bell, which opened and closed the city's gates. It is rung at the New Year.", wiki: Bosingak}
+- {id: namsan-beacons, name: Beacon fires of Namsan, at: [37.55105, 126.98870], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 22, depth: 5, height: 3, top: 0.8}, phases: [[1394, 1895, whole], [1993, now, whole]],
+   built: "1394, rebuilt in 1993", text: "Five chimneys for fires and smoke that brought news from the provinces each evening, one for each road of beacons.", wiki: Namsan}
+- {id: ujeong-chongguk, name: Ujeong Chongguk, osm: w471352768, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 9, height: 7, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 1]}, phases: [[1884, now, whole]],
+   built: "before 1884", text: "The first post office of Korea. Reformers began the Gapsin coup at the banquet for its opening in 1884.", wiki: Kapsin_Coup}
+- {id: cheondogyo, name: Central Temple of Cheondogyo, osm: w320793333, turn: 175, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 7, height: 22}]}, phases: [[1921, now, whole]],
+   built: "1921", text: "The hall of the Cheondogyo faith, whose leaders were among the signers of the declaration of independence of 1919.", wiki: Cheondoism}
+- {id: unhyeongung-yanggwan, name: Western house of Unhyeongung, osm: w414771660, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1912, now, whole]],
+   built: "1912", text: "A house in the French manner built for a grandson of the regent Heungseon.", wiki: Unhyeongung}
+- {id: wongaksa-pagoda, name: Wongaksa pagoda, osm: w320791143, turn: 158, rank: 2, evidence: standing,
+   shape: {kind: pagoda, diameter: 4.5, height: 12, eaves: 10, sides: 4, style: storeys, surface: white}, phases: [[1467, now, whole]],
+   built: "1467", text: "A pagoda of ten storeys in marble, carved with figures of the Buddha. It is all that is left of the temple of Wongaksa, closed in 1504, and stands in a glass case in Tapgol Park.", wiki: Wongaksa_Pagoda}
+- {id: sungkyunkwan-daeseongjeon, name: Daeseongjeon of Sungkyunkwan, osm: w415700718, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 25, depth: 15, height: 12, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1398, 1592, whole], [1601, now, whole]],
+   built: "1398, rebuilt in 1601", text: "The shrine to Confucius at the royal academy, where the rites to him are still held each spring and autumn.", wiki: Sŏnggyun%27gwan}
+- {id: myeongnyundang, name: Myeongnyundang, osm: w415700719, turn: 167, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 12, height: 10, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1398, 1592, whole], [1606, now, whole]],
+   built: "1398, rebuilt in 1606", text: "The lecture hall of Sungkyunkwan, where the sons of officials studied for the state examinations.", wiki: Sŏnggyun%27gwan}
+- {id: dongmyo, name: Dongmyo, osm: w336933496, turn: 158, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 17, height: 11, roof: gable, tiles: grey, walls: grey, terrace: [1, 1, 1]}, phases: [[1601, now, whole]],
+   built: "1601", text: "A shrine to the Chinese general Guan Yu, built at the wish of the Ming after their army helped Korea in the Imjin War.", wiki: Dongmyo}
+- {id: jogyesa, name: Daeungjeon of Jogyesa, osm: w432721256, turn: 177, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 17, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1938, now, whole]],
+   built: "1938", text: "The main hall of the head temple of the Jogye order, the largest school of Korean Buddhism.", wiki: Jogyesa}
+- {id: bongeunsa-panjeon, name: Panjeon of Bongeunsa, osm: w338324442, turn: 139, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 12, height: 10, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]}, phases: [[1856, now, whole]],
+   built: "1856", text: "The hall that keeps the woodblocks of the Avatamsaka Sutra cut in 1855. Its board is said to be Kim Jeong-hui's last writing.", wiki: Bongeunsa}
+- {id: yeongeunmun, name: Yeongeunmun, at: [37.57233, 126.95962], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 9, depth: 3, height: 9, roof: gable, tiles: blue, walls: red}, phases: [[1537, 1895, whole]],
+   built: "1537, taken down in 1895", text: "The gate where kings met the envoys of China. Two stone feet of its pillars stand before Dongnimmun.", wiki: Yŏngŭnmun}
+- {id: dongnimmun, name: Dongnimmun, osm: r10776430, turn: 139, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 11.5, depth: 8.5, height: 14.3, openings: 1}, phases: [[1897, now, whole]],
+   built: "1896 to 1897, moved 70 metres in 1979 for a road", text: "The Independence Gate, built where Yeongeunmun stood to mark Korea's break from China.", wiki: Independence_Gate}
+- {id: hwanggungu, name: Hwanggungu, osm: w487584156, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 12, height: 13, roof: pyramid, storeys: 3, tiles: grey, walls: red, terrace: [1.5, 1, 2]}, phases: [[1899, now, whole]],
+   built: "1899", text: "A shrine of eight sides for the tablets of heaven. The round altar of Hwangudan beside it, where Gojong was proclaimed emperor in 1897, was pulled down in 1913 for a hotel.", wiki: Hwangudan}
+- {id: hwangudan, name: Hwangudan, at: [37.56455, 126.98025], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: roundhall, diameter: 14, height: 9, roofs: 2, tiles: yellow, terrace: [36, 3, 3]}, phases: [[1897, 1913, whole]],
+   built: "1897, pulled down in 1913", text: "The altar of heaven where Gojong was made emperor of the Korean Empire. A Japanese railway hotel took its place.", wiki: Hwangudan}
+
+# The colonial city and churches
+- {id: myeongdong-cathedral, name: Myeongdong Cathedral, at: [37.56333, 126.98732], turn: 165, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 29, depth: 69, height: 23, side: 9, top: 45, tip: spire, brick: true}, phases: [[1898, now, whole]],
+   built: "1892 to 1898", text: "The Catholic cathedral, of red and grey brick in the Gothic manner, on a hill above the city. In the 1970s and 1980s it sheltered protesters against military rule.", wiki: Myeongdong_Cathedral}
+- {id: yakhyeon, name: Yakhyeon Catholic Church, at: [37.55920, 126.96750], turn: 113, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 32, height: 12, side: 6, top: 26, tip: spire, brick: true}, phases: [[1892, now, whole]],
+   built: "1892, rebuilt after a fire in 1998", text: "The first church in the Western manner in Korea, near where Catholics were executed in the 19th century.", wiki: Yakhyeon_Catholic_Church}
+- {id: anglican-cathedral, name: Anglican Cathedral, osm: w223418691, turn: 203, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1926, now, whole]],
+   built: "1922 to 1926, finished as planned in 1996", text: "The Anglican cathedral, in a Romanesque manner under a Korean roof of tiles.", wiki: Seoul_Anglican_Cathedral}
+- {id: bank-of-chosen, name: Bank of Chōsen, osm: w348489095, turn: 327, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: flat, towers: [{at: [0, 0], side: 9, height: 22}]}, phases: [[1912, now, whole]],
+   built: "1907 to 1912", text: "The central bank of the colony, of granite, planned by Tatsuno Kingo. It was the Bank of Korea until 1987 and is its museum of money now.", wiki: Bank_of_Korea_Money_Museum}
+- {id: keijo-station, name: Seoul Station, osm: w759569673, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 13, top: 30, surface: lead}]}, phases: [[1925, now, whole]],
+   earlier: [Keijō Station, 1946],
+   built: "1925", text: "The station of red brick under a dome, on the line from Busan to Manchuria. A new station replaced it in 2004, and it is a place for exhibitions now.", wiki: Seoul_Station}
+- {id: keijo-city-hall, name: Seoul City Hall, osm: r10757525, turn: 92, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat, towers: [{at: [0, 0], side: 10, height: 27}]}, phases: [[1926, now, whole]],
+   earlier: [Keijō City Hall, 1946],
+   built: "1926", text: "The colonial city hall, the city's own until 2012. It holds the Seoul Library today.", wiki: Seoul_Metropolitan_Library}
+- {id: new-city-hall, name: New Seoul City Hall, osm: w198561926, turn: 182, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 48, wall: glass, roof: flat}, phases: [[2012, now, whole]],
+   built: "2008 to 2012", text: "The new city hall of glass, whose front curves over the old one like a wave.", wiki: Seoul_City_Hall}
+- {id: chosen-jingu, name: Chōsen Jingū, at: [37.55330, 126.97900], turn: 225, rank: 2, evidence: excavated,
+   shape: {kind: hondo, width: 20, depth: 15, height: 14, eaves: 6, wall: wood, roof: copper, gable: true}, phases: [[1925, 1945, whole]],
+   built: "1920 to 1925, taken down in 1945", text: "The main Shinto shrine of the colony, on the slope of Namsan, where Koreans were made to worship from the late 1930s. The Japanese took it down themselves after the surrender.", wiki: Chōsen_Shrine}
+- {id: chosen-jingu-torii, name: Torii of Chōsen Jingū, at: [37.55450, 126.97680], turn: 225, rank: 4, evidence: excavated,
+   shape: {kind: torii, width: 12, height: 13, wall: wood}, phases: [[1925, 1945, whole]],
+   built: "1925", text: "The gate at the foot of the stairs up to the shrine.", wiki: Chōsen_Shrine}
+- {id: seodaemun-prison, name: Seodaemun Prison, at: [37.57440, 126.95620], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 15, height: 9, style: brick}, phases: [[1908, now, whole]],
+   built: "1908, its halls of brick from 1923", text: "The prison where the Japanese held and killed fighters for independence, and the military governments their opponents until 1987. It is a museum today.", wiki: Seodaemun_Prison}
+- {id: dongdaemun-stadium, name: Dongdaemun Stadium, at: [37.56680, 127.00980], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: stadium, length: 210, width: 150, height: 12, field: [105, 68]}, phases: [[1925, 2008, whole]],
+   earlier: [Keijō Stadium, 1946],
+   built: "1925, pulled down in 2008", text: "The first great stadium of Korea, built on the walls of the city. Dongdaemun Design Plaza stands in its place.", wiki: Dongdaemun_Stadium}
+
+- {id: myeongdong-theater, name: Myeongdong Theater, osm: w355626334, turn: 315, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat}, phases: [[1936, now, whole]],
+   earlier: [Meijiza, 1946],
+   built: "1936", text: "A theatre and cinema of the Japanese quarter, later the national theatre and a bank, and a theatre again since 2009.", wiki: Myeong-dong}
+- {id: supreme-court, name: Seoul Museum of Art, osm: w626112515, turn: 92, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1928, now, whole]],
+   earlier: [Supreme Court, 1995],
+   built: "1928, all but its front rebuilt in 2002", text: "The colonial court of law and then the Supreme Court of Korea, an art museum since 2002.", wiki: Seoul_Museum_of_Art}
+- {id: paichai-hall, name: Appenzeller Hall of Paichai, osm: w776579152, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1916, now, whole]],
+   built: "1916", text: "A hall of the Methodist school Paichai, founded in 1885 by Henry Appenzeller.", wiki: Pai_Chai_University}
+- {id: dilkusha, name: Dilkusha, osm: w1168305923, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat}, phases: [[1923, now, whole]],
+   built: "1923", text: "The house of the American journalist Albert Taylor, who reported the independence movement of 1919 to the world.", wiki: Dilkusha}
+- {id: gyeonggyojang, name: Gyeonggyojang, osm: w463189325, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1938, now, whole]],
+   built: "1938", text: "The house where Kim Ku, the leader of the government in exile, lived after 1945 and was shot in 1949.", wiki: Gyeonggyojang}
+- {id: chosen-hotel, name: Chōsen Hotel, at: [37.56455, 126.98025], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 48, depth: 20, height: 16, style: brick, roof: hip}, phases: [[1914, 1967, whole]],
+   built: "1914, pulled down in 1967", text: "The railway hotel built in place of the altar of Hwangudan. The Westin Chosun replaced it in 1970.", wiki: Hwangudan}
+
+# The city of today
+- {id: folk-museum, name: National Folk Museum of Korea, osm: r5501521, turn: 182, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: tiles, towers: [{at: [0, 0], side: 12, height: 40}]}, phases: [[1972, now, whole]],
+   built: "1972", text: "A museum in Gyeongbokgung whose concrete tower copies the wooden pagodas of Korean temples.", wiki: National_Folk_Museum_of_Korea}
+- {id: full-gospel, name: Yoido Full Gospel Church, osm: w682325405, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1973, now, whole]],
+   built: "1973", text: "A Pentecostal church that counts hundreds of thousands of members, among the largest congregations in the world.", wiki: Yoido_Full_Gospel_Church}
+- {id: opera-house, name: Seoul Arts Center, osm: r8439129, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1993, now, whole]],
+   built: "1988 to 1993", text: "The halls for opera, music and art at the foot of Umyeonsan. The opera house's round roof is shaped like a Korean hat of horsehair.", wiki: Seoul_Arts_Center}
+- {id: namsan-tower, name: N Seoul Tower, at: [37.55124, 126.98821], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tvtower, diameter: 10, height: 237, pod: [130, 150, 22]}, phases: [[1971, now, whole]],
+   built: "1969 to 1971 as a mast for television, open to visitors since 1980", text: "The tower on top of Namsan, whose top stands 480 metres above the sea.", wiki: Namsan_Seoul_Tower}
+- {id: building-63, name: 63 Building, osm: w64989671, turn: 232, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 249, wall: glass, roof: flat}, phases: [[1985, now, whole]],
+   built: "1980 to 1985", text: "A tower of golden glass on Yeouido, the tallest building of Asia outside Japan when it was finished.", wiki: 63_Building}
+- {id: lotte-world-tower, name: Lotte World Tower, at: [37.51257, 127.10250], turn: 300, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 69, depth: 69, height: 555, form: spike}, phases: [[2017, now, whole]],
+   built: "2011 to 2017", text: "The tallest building of Korea, 555 metres high, tapering to a cleft top, as Korean porcelain and brushes do.", wiki: Lotte_World_Tower}
+- {id: trade-tower, name: Trade Tower, osm: w74056379, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 228, wall: glass, roof: flat}, phases: [[1988, now, whole]],
+   built: "1988", text: "The tower of the World Trade Center by the COEX halls in Gangnam.", wiki: Trade_Tower}
+- {id: national-assembly, name: National Assembly Proceeding Hall, osm: w270596342, turn: 322, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 32, wall: travertine, roof: flat, domes: [{at: [0, 0], diameter: 64, top: 70, surface: lead}]}, phases: [[1975, now, whole]],
+   built: "1969 to 1975", text: "The parliament on Yeouido, ringed with 24 columns for the provinces of Korea under a green dome.", wiki: National_Assembly_Building_(South_Korea)}
+- {id: ddp, name: Dongdaemun Design Plaza, osm: r10647068, turn: 75, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 29, wall: concrete, roof: flat}, phases: [[2014, now, whole]],
+   built: "2009 to 2014", text: "A long curved hall of 45,000 panels of aluminium by Zaha Hadid, where the stadium stood. Pieces of the city wall found in the digging are kept in its park.", wiki: Dongdaemun_Design_Plaza}
+- {id: world-cup-stadium, name: Seoul World Cup Stadium, osm: w168102974, turn: 41, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 250, height: 49, field: [105, 68], roof: true}, phases: [[2001, now, whole]],
+   built: "1998 to 2001", text: "Built for the World Cup of 2002, with a roof like a kite of Korea.", wiki: Seoul_World_Cup_Stadium}
+- {id: olympic-stadium, name: Seoul Olympic Stadium, at: [37.51580, 127.07280], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 290, width: 230, height: 45, field: [105, 68], roof: true}, phases: [[1984, now, whole]],
+   built: "1977 to 1984", text: "The main stadium of the Olympic Games of 1988, its roof curved like a vase of the Joseon.", wiki: Seoul_Olympic_Stadium}
+- {id: jamsil-baseball, name: Jamsil Baseball Stadium, osm: r6114542, turn: 45, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 190, height: 26, field: [120, 120]}, phases: [[1982, now, whole]],
+   built: "1982", text: "The home of two baseball teams, built for the Asian Games and the Olympics.", wiki: Jamsil_Baseball_Stadium}
+- {id: national-museum, name: National Museum of Korea, osm: w168364800, turn: 183, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[2005, now, whole]],
+   built: "2005", text: "The national museum, 404 metres long, on ground given back by the American army at Yongsan.", wiki: National_Museum_of_Korea}
+- {id: sejong-center, name: Sejong Center, osm: w543729863, turn: 89, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete, roof: flat}, phases: [[1978, now, whole]],
+   built: "1978", text: "The city's hall for concerts and theatre, on Sejong-daero.", wiki: Sejong_Center}
+- {id: sejong-statue, name: Statue of King Sejong, at: [37.57284, 126.97688], turn: 182, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 10}, phases: [[2009, now, whole]],
+   built: "2009", text: "A seated statue in gilt bronze of the king who made the Korean alphabet in 1443.", wiki: Gwanghwamun_Square}
+- {id: yi-sun-sin-statue, name: Statue of Admiral Yi Sun-sin, at: [37.57090, 126.97690], turn: 182, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 17}, phases: [[1968, now, whole]],
+   built: "1968", text: "The admiral who defeated the Japanese fleets in the Imjin War, in bronze on a tall pedestal.", wiki: Statue_of_Admiral_Yi_Sun-sin}

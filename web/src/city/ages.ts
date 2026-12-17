@@ -354,4 +354,30 @@ export const GROUNDS: Record<CityId, Ground> = {
     roofs: [[0.40, 0.41, 0.43], [0.62, 0.61, 0.60]],
     wetland: [3, 4.5, 11_000, 13_000],
   },
+  seoul: {
+    ages: (year) => {
+      const modern = smooth(1920, 1985, year);
+      return {
+        // Fields and rice in the valleys from the Bronze Age on, most of the low land tilled under the Joseon.
+        tilled: between([[-4000, 0.05], [-1000, 0.25], [300, 0.5], [1400, 0.75], [1900, 0.85]], year),
+        wild: 1 - smooth(-1500, 500, year) * 0.5 - smooth(1400, 1700, year) * 0.3,
+        modern,
+        // Reeds and sand on the Han's banks and islands, until the embankments of 1967 to 1986.
+        marsh: between([[-4000, 0.7], [1900, 0.5], [1965, 0.4], [1986, 0]], year),
+        // Hanyang's streets were of beaten earth.
+        stone: smooth(1900, 1940, year) * 0.4,
+        asphalt: smooth(1930, 1975, year),
+        quays: smooth(1967, 1986, year),
+        fresh: smooth(1960, 2000, year),
+        thin: 0,
+        // The kitchen gardens of the thatched houses.
+        yards: between([[1400, 0.5], [1900, 0.55], [1950, 0]], year),
+      };
+    },
+    paved: [0, 0, -2, -1],
+    green: 1,
+    // Grey tiles and brown thatch, and today's concrete.
+    roofs: [[0.49, 0.47, 0.43], [0.56, 0.55, 0.53]],
+    wetland: [5, 8, 11_000, 13_000],
+  },
 };

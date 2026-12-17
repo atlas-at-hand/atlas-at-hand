@@ -17,7 +17,6 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
-from atlas.derivations.beijing.fabric import WIDE, lanes
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.seoul import fabric, modern, trees, waters
@@ -113,18 +112,16 @@ def _seoul(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     heights = terrain.bare(surface, shapely.Polygon())
     every_water = shapely.union_all([water.today, *(shape for _, shape in water.ages)])
-    # No house stood in the water of its time: the towns before 1394 keep out of that of their age, the later ones out of
-    # the river and streams since. Ponds dug since 1950 take the houses of their place in open_now.
+    # No house stood in the water of its time: the towns before 1394 keep out of that of their age, the later ones out of the
+    # river and streams of every time since, so the shacks of the 1950s keep out of the Cheonggyecheon before it was covered.
     early_water = shapely.union_all([shape for until, shape in water.ages if until < LATER])
-    late_water = shapely.union_all([shape for until, shape in water.ages if LATER <= until < 1950])
+    late_water = shapely.union_all([shape for until, shape in water.ages if until >= LATER])
     streets = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     closed_early = shapely.union_all([early_water.buffer(4), streets])
     closed_late = shapely.union_all([late_water.buffer(4), streets])
-    wide = lanes(features, shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF), WIDE, 9)
-    open_now = shapely.union_all([*(s for s, _ in green), wide, water.today])
     # The houses of each age take minutes each, so forked copies of this process make them beside the rest. They fork
     # before any thread starts, and read what they need from SHARED rather than having it sent.
-    SHARED.update(data_dir=data_dir, features=features, geography=geography, open_now=open_now, closed_early=closed_early,
+    SHARED.update(data_dir=data_dir, features=features, geography=geography, closed_early=closed_early,
                   closed_late=closed_late, taken={e["osm"] for e in entries if "osm" in e})
     making = ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork"))
     jobs = {name: making.submit(job) for name, job in (("today", _today), ("ancient", _ancient), ("towns", _towns), ("villages", _villages))}
@@ -187,7 +184,7 @@ def _ancient() -> list:
 
 
 def _towns() -> list:
-    return fabric.towns(SHARED["geography"], SHARED["features"], SHARED["closed_late"], SHARED["open_now"])
+    return fabric.towns(SHARED["geography"], SHARED["features"], SHARED["closed_late"])
 
 
 def _villages() -> list:

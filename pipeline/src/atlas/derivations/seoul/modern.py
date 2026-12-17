@@ -119,6 +119,8 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
             year = int(own.triangular(1953, 1985, 2018))
         else:
             year = later.year(row.middle) or drawn
+        # Seoul was built again since the 1970s: blocks of flats and towers stand where the city reached long before.
+        year = max(year, _not_before(kind, height, own))
         if kind == "panel" and year < 1962:
             kind = "council"
         if kind in ("glass", "slab") and year < 1965:
@@ -126,6 +128,19 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
         out.append(roofed(building, 0.5) if kind == "siheyuan" else building)
     return out
+
+
+def _not_before(kind: str, height: float, rng: np.random.Generator) -> int:
+    """The earliest likely year of a building of this kind and height. Few towers or blocks of flats are older than the 1970s."""
+    if height > 90:
+        return int(rng.triangular(1995, 2010, 2024))
+    if kind in ("glass", "slab") and height > TOWER:
+        return int(rng.triangular(1978, 2000, 2024))
+    if kind == "panel":
+        return int(rng.triangular(1971, 1992, 2022))
+    if kind == "redbrick":
+        return int(rng.triangular(1978, 1993, 2020))
+    return 0
 
 
 def looks(row: today.Outline, usual: float, rng: np.random.Generator, hanok: bool) -> tuple[str, float]:
@@ -151,6 +166,9 @@ def looks(row: today.Outline, usual: float, rng: np.random.Generator, hanok: boo
         return ("panel" if height > 20 else "council"), height
     if height > TOWER:
         return ("glass" if rng.random() < 0.5 else "slab"), height
+    if height < 8 and area < 220 and rng.random() < 0.6:
+        # Houses of one or two floors for one family, of the 1960s to 1980s.
+        return "jutaku", height
     if height < 17 and area < 400:
         # Houses of three to five floors for several families, most of red brick.
         return ("redbrick" if rng.random() < 0.65 else "flats"), height
