@@ -10,6 +10,7 @@ import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylon
 import { cathedral, lattice } from './gothic';
 import * as london from './london';
 import * as moscow from './moscow';
+import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
@@ -30,11 +31,7 @@ const WALLS: Record<string, Surface> = {
   // The sides of a causeway or a dike in Lake Texcoco, of stone and stakes.
   causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
   sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
-  // A rampart of earth under grass, such as Baekje's in Seoul, whose sides slope up to a narrow top.
-  rampart: { material: MATERIAL.plain, colour: [118, 120, 80] },
 };
-/** How wide the top of a rampart is, as a share of its foot. */
-const RAMPART_TOP = 0.2;
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 const roofed = (look: Look) => look !== 'ruin';
@@ -160,6 +157,14 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'telecom': return moscow.telecom(out, shape);
     case 'tai': return tai(out, shape, look);
     case 'ta': return ta(out, shape, look);
+    case 'hondo': return hondo(out, shape, look);
+    case 'gojunoto': return gojunoto(out, shape);
+    case 'tenshu': return tenshu(out, shape, look);
+    case 'goten': return goten(out, shape, look);
+    case 'torii': return torii(out, shape);
+    case 'spindle': return spindle(out, shape);
+    case 'kaizuka': return kaizuka(out, shape);
+    case 'tanbo': return tanbo(out, shape, landmark.at[2]);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -815,8 +820,9 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 export function addLine(out: Solids, line: Line): void {
   const { points, width } = line;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
+  if (line.surface === 'bank') return bank(out, line);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'rampart' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' ? MATERIAL.plain : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {
@@ -824,18 +830,17 @@ export function addLine(out: Solids, line: Line): void {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (length < 0.5) continue;
     const [nx, ny] = [((b[1] - a[1]) / length) * (width / 2), (-(b[0] - a[0]) / length) * (width / 2)];
-    const corner = (p: typeof a, side: number, z: number, share = 1) => [p[0] + nx * side * share, p[1] + ny * side * share, z] as const;
+    const corner = (p: typeof a, side: number, z: number) => [p[0] + nx * side, p[1] + ny * side, z] as const;
     // Points of a wall and of a bridge carry the ground or the water under them, and the top above it.
     const [la, lb, ha, hb] = [a[2], b[2], a[3], b[3]];
-    const top = line.surface === 'rampart' ? RAMPART_TOP : 1;
     for (const side of [1, -1]) {
       const [p, q] = side === 1 ? [a, b] : [b, a];
       const [lp, lq, hp, hq] = side === 1 ? [la, lb, ha, hb] : [lb, la, hb, ha];
       const [s, e] = side === 1 ? [along, along + length] : [along + length, along];
-      out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq, top), corner(p, side, hp, top), sides,
+      out.quad(corner(p, side, lp), corner(q, side, lq), corner(q, side, hq), corner(p, side, hp), sides,
         [[s, line.height - (hp - lp)], [e, line.height - (hq - lq)], [e, line.height], [s, line.height]]);
     }
-    out.quad(corner(a, 1, ha, top), corner(b, 1, hb, top), corner(b, -1, hb, top), corner(a, -1, ha, top), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
+    out.quad(corner(a, 1, ha), corner(b, 1, hb), corner(b, -1, hb), corner(a, -1, ha), line.kind === 'bridge' ? S.paving : line.surface === 'causeway' ? TRODDEN : stone);
     if (line.towers) {
       for (; next < along + length; next += line.towers) {
         const t = (next - along) / length;
