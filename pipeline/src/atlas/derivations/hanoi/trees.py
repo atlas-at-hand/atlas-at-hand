@@ -17,6 +17,8 @@ PARKS = {"round": 0.85, "palm": 0.15}
 # Far from the middle the parks get fewer trees, to keep the files small.
 THIN = ((4000, 1.6), (7000, 3.0), (10000, 5.0))
 
+# Trees among the halls of the court are planted again every this many years.
+GROVE_AGE = 80
 
 def plant(green: list, avenues: list, geography: dict, water: BaseGeometry, buildings: list[Building], villages: list[tuple[dict, BaseGeometry]]) -> np.ndarray:
     trees = Planting(water, buildings, seed=1010)
@@ -28,6 +30,13 @@ def plant(green: list, avenues: list, geography: dict, water: BaseGeometry, buil
             kind = rng.choice(list(PARKS), p=list(PARKS.values()))
             trees.add(x, y, rng.uniform(8, 16), kind, 1958, place.NOW)
     trees.avenues(avenues)
+    for grove in geography["groves"]:
+        # Halls came and went among them, so each tree is planted again in each age, and stands while no hall needs its place.
+        shape, first, last = place.area(grove["area"]), place.year(grove["from"]), place.year(grove["to"])
+        for x, y in scatter(shape, int(shape.area / grove["spread"]), rng):
+            height = rng.uniform(8, 18)
+            for start in range(first, last, GROVE_AGE):
+                trees.add(x, y, height, "round", start + int(rng.integers(0, 15)), min(start + GROVE_AGE, last))
     for garden in geography["gardens"]:
         shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 200)), rng):

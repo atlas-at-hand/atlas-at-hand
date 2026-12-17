@@ -151,7 +151,7 @@ towns:
   # Tống Bình and then the town of Đại La, by the river east of the governors' seat.
   - name: Tống Bình
     style: early
-    levels: [[454, 0], [500, 0.12], [603, 0.2], [700, 0.28], [767, 0.35], [866, 0.42], [939, 0.25], [1000, 0.2], [1010, 0]]
+    levels: [[400, 0], [440, 0.1], [500, 0.15], [603, 0.2], [700, 0.28], [767, 0.35], [866, 0.42], [939, 0.25], [1000, 0.2], [1010, 0]]
     area: [[21.0415, 105.8455], [21.0425, 105.8515], [21.0375, 105.8545], [21.0330, 105.8530], [21.0318, 105.8470], [21.0360, 105.8455]]
   # The merchants' streets between the citadel, the river and the lake: the 36 streets, each of one trade. The Mongols
   # burned the city three times and the Ming took it in 1407, and it emptied in the wars of the 1780s.
@@ -170,13 +170,13 @@ towns:
   - name: Imperial city
     style: court
     lot: 1500
-    levels: [[1010, 0.25], [1100, 0.45], [1250, 0.5], [1259, 0.25], [1300, 0.45], [1400, 0.35], [1410, 0.15], [1430, 0.4], [1500, 0.55], [1600, 0.45], [1700, 0.4], [1789, 0.15], [1805, 0]]
+    levels: [[1010, 0.22], [1100, 0.28], [1250, 0.3], [1259, 0.15], [1300, 0.28], [1400, 0.25], [1410, 0.1], [1430, 0.25], [1500, 0.32], [1600, 0.28], [1700, 0.25], [1789, 0.15], [1805, 0]]
     area: [[21.0305, 105.8295], [21.0413, 105.8295], [21.0413, 105.8450], [21.0305, 105.8450]]
   # The governor's offices and the barracks in the Nguyễn citadel, until the French cleared it.
   - name: Nguyễn citadel
     style: court
     lot: 1200
-    levels: [[1805, 0.3], [1850, 0.4], [1882, 0.3], [1895, 0]]
+    levels: [[1805, 0.5], [1850, 0.6], [1882, 0.45], [1895, 0]]
     area: [[21.0392, 105.8362], [21.0393, 105.8455], [21.0305, 105.8438], [21.0313, 105.8345]]
   # The palace of the Trịnh lords, between today's Bà Triệu and Quang Trung, which Lê Chiêu Thống had burned in 1787.
   - name: Palace of the lords
@@ -184,12 +184,6 @@ towns:
     lot: 1100
     levels: [[1599, 0], [1610, 0.4], [1700, 0.55], [1786, 0.5], [1787, 0]]
     area: [[21.0255, 105.8468], [21.0255, 105.8508], [21.0195, 105.8508], [21.0195, 105.8468]]
-  # Cổ Loa inside its middle rampart, the seat of An Dương Vương and again of Ngô Quyền.
-  - name: Cổ Loa
-    style: early
-    lot: 700
-    levels: [[-299, 0.25], [-250, 0.35], [-179, 0.2], [0, 0.12], [939, 0.3], [944, 0.3], [960, 0.12], [1900, 0.15]]
-    area: [[21.1255, 105.8660], [21.1160, 105.8640], [21.1120, 105.8710], [21.1135, 105.8790], [21.1175, 105.8826], [21.1245, 105.8805], [21.1255, 105.8730]]
 
 # Great destructions: houses inside an area end in its year, and others stand on their lots from soon after.
 fires:
@@ -204,6 +198,11 @@ fires:
 # of the city the fields gave way to houses after 1950, and today's buildings take their places as they come.
 villages:
   - {name: Cổ Loa, at: [21.1205, 105.8733], radius: 190, levels: &ancient [[-299, 0.2], [0, 0.3], [600, 0.35], [1000, 0.45], [1500, 0.55], [1800, 0.62], [1950, 0.7], [2025, 0.7]]}
+  # Hamlets inside the middle rampart, crowded while a court sat at Cổ Loa.
+  - {name: Cổ Loa east, at: [21.1155, 105.8790], radius: 150, levels: &court [[-299, 0.3], [-256, 0.5], [-179, 0.3], [0, 0.25], [939, 0.45], [966, 0.3], [1950, 0.6], [2025, 0.6]]}
+  - {name: Cổ Loa north, at: [21.1240, 105.8800], radius: 140, levels: *court}
+  - {name: Cổ Loa south, at: [21.1135, 105.8665], radius: 130, levels: *court}
+  - {name: Cổ Loa west, at: [21.1180, 105.8655], radius: 140, levels: *court}
   - {name: Mạch Tràng, at: [21.1105, 105.8810], radius: 130, levels: *ancient}
   - {name: Uy Nỗ, at: [21.1381, 105.8553], radius: 180, levels: *ancient}
   - {name: Dục Tú, at: [21.1153, 105.8976], radius: 170, levels: *ancient}
@@ -389,6 +388,12 @@ gardens:
   - {name: Temple of Literature, spread: 80, from: 1076, to: now, area: [[21.0302, 105.8352], [21.0302, 105.8370], [21.0262, 105.8367], [21.0262, 105.8350]]}
   - {name: Thống Nhất Park, spread: 120, from: 1962, to: now, area: [[21.0150, 105.8410], [21.0150, 105.8465], [21.0085, 105.8465], [21.0085, 105.8410]]}
   - {name: Đống Đa mound, spread: 70, from: 1989, to: now, area: [[21.0130, 105.8235], [21.0130, 105.8255], [21.0112, 105.8255], [21.0112, 105.8235]]}
+
+# Trees between the buildings, which unlike gardens keep no houses off: in the yards of the court, and in the grounds of
+# the citadel and of the French barracks after it. `spread` is the square metres for each tree.
+groves:
+  - {name: Yards of the imperial city, spread: 650, from: 1010, to: 1805, area: [[21.0305, 105.8295], [21.0413, 105.8295], [21.0413, 105.8450], [21.0305, 105.8450]]}
+  - {name: Yards of the citadel, spread: 650, from: 1780, to: 1960, area: [[21.0392, 105.8362], [21.0393, 105.8455], [21.0305, 105.8438], [21.0313, 105.8345]]}
 
 # Old roads, which houses keep off. Today's streets take over from the year they end.
 streets:

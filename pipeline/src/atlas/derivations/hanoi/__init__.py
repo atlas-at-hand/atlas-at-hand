@@ -42,7 +42,7 @@ METHOD = (
 )
 UNCERTAINTY = (
     "The lines of the walls of Đại La and of the imperial city before 1805 are estimates, drawn as a rectangle of the size the sources give "
-    "around the hall of Kính Thiên. The rampart of La Thành follows the streets named after it and can be off by some tens of metres. "
+    "around the hall of Kính Thiên. The ramparts of Cổ Loa follow rises in today's ground, and the palace there stands by the temple, as tradition has it. The rampart of La Thành follows the streets named after it and can be off by some tens of metres. "
     "The river's banks before 1900 are an estimate, as are the sandbanks in it: the Red River moved its bed many times. The heights of the "
     "dikes in each age are guesses. Which lakes were dug and when is known for some; the ponds filled as the city grew are placed by rule. "
     "Where the Trịnh lords' palace stood is debated. The towns, their edges and the share of their lots built on in each century are "

@@ -11,6 +11,7 @@ from __future__ import annotations
 import itertools
 import warnings
 from collections.abc import Callable
+from dataclasses import replace
 
 import numpy as np
 import shapely
@@ -29,12 +30,16 @@ from atlas.importers.osm import Feature
 
 # The Mongols, the Ming, the Tây Sơn and the French: houses changed with each.
 TURNS = (1259, 1410, 1789, 1885)
+# In the merchants' streets the houses were rebuilt after the wars of the 1780s and in the French manner.
+TUBE_TURNS = (1789, 1885)
 # A house of wood and brick lasted a few generations. Longer spans keep the files small.
 LASTS = (150, 320)
 # How deep a tube house's lot reaches from the street, how deep its front house is, and where its back house begins.
 DEEP, FRONT, BACK = 26.0, (8.0, 12.0), 15.0
+# In large blocks the lots reach further back, with a third house behind a second yard: from, to, and how often.
+REAR = (DEEP + 3.0, (9.0, 15.0), 0.6)
 # How wide the lots on a street are, in metres.
-WIDE = (3.2, 5.5)
+WIDE = (3.8, 6.0)
 # How far into a town its last lots to fill reach, and the size of its patches.
 EDGE_DEPTH, PATCH = 180.0, 380.0
 LANES = {"residential", "living_street", "pedestrian", "unclassified", "tertiary", "secondary", "primary", "service"}
@@ -59,7 +64,7 @@ def _ranks(seed: int) -> Callable[[Quarter, list[shapely.Polygon], np.random.Gen
 def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010) -> list[Building]:
     rng = np.random.default_rng(seed)
     styles = {entry["name"]: entry["style"] for entry in geography["towns"]}
-    found = quarters(geography["towns"])
+    found = _claimed(geography["towns"])
     out: list[Building] = []
     for i, quarter in enumerate(found):
         style = styles[quarter.name]
@@ -78,6 +83,26 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
     return burned(out, geography["fires"], np.random.default_rng(seed + 1))
 
 
+def _claimed(entries: list[dict]) -> list[Quarter]:
+    """The towns with their land. What two of them hold at the same time belongs to the first, but a town that came
+    after another on the same ground has it all: Tống Bình's ground became the old quarter, and the Lê's imperial
+    city the Nguyễn citadel."""
+    out = []
+    for i, entry in enumerate(entries):
+        first, last = _lived(entry)
+        earlier = [quarters([other])[0].area for other in entries[:i] if _lived(other)[0] < last and first < _lived(other)[1]]
+        quarter = quarters([entry])[0]
+        out.append(replace(quarter, area=quarter.area.difference(shapely.union_all(earlier))) if earlier else quarter)
+    return out
+
+
+def _lived(entry: dict) -> tuple[int, int]:
+    """The years in which a town had houses."""
+    years = [place.year(y) for y, share in entry["levels"] if share > 0]
+    last = place.year(entry["levels"][-1][0])
+    return min(years), last if entry["levels"][-1][1] == 0 else place.NOW
+
+
 def lanes(features: list[Feature], area: BaseGeometry) -> list[shapely.LineString]:
     """Today's streets and lanes inside an area, which there follow the old ones."""
     shapely.prepare(area)
@@ -94,6 +119,8 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
     for block in blocks:
         front = block.difference(block.buffer(-rng.uniform(*FRONT), join_style="mitre"))
         back = block.buffer(-BACK, join_style="mitre").difference(block.buffer(-DEEP, join_style="mitre"))
+        inside = block.buffer(-REAR[0], join_style="mitre")
+        rear = inside.difference(inside.buffer(-rng.uniform(*REAR[1]), join_style="mitre"))
         # The lots are cut along the edge of the block, a few metres in from the street.
         edges = [part.exterior for part in place.polygons(block.buffer(-1.5, join_style="mitre"))]
         spots = []
@@ -104,26 +131,28 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
             continue
         points = shapely.points(spots)
         for cell in shapely.get_parts(shapely.voronoi_polygons(shapely.multipoints(points), extend_to=block)):
-            parts = [p for part in (front, back) if (p := _largest(cell.intersection(part))) is not None]
-            if parts:
+            parts = [_largest(cell.intersection(part)) if not part.is_empty else None for part in (front, back, rear)]
+            if parts[0] is not None:
                 houses.append((parts[0], parts))
     if not houses:
         return []
     ranks = _ranks(seed)(quarter, [shape for shape, _ in houses], rng)
     out = []
     for (_, parts), rank in zip(houses, ranks.tolist(), strict=True):
-        behind = rng.random() < 0.6
+        behind = [True, rng.random() < 0.45, rng.random() < REAR[2]]
         for start, end in quarter.spans(rank, rng):
             if end >= quarter.years[-1] and quarter.shares[-1] > 0:
                 end = place.NOW
-            while end - start >= 12:
-                until = end if end - start < LASTS[1] else start + int(rng.integers(*LASTS))
-                for turn in TURNS:
+            # Rebuilt now and then until the quarter's last year; the house then standing stays as long as its span.
+            last = min(end, int(quarter.years[-1]))
+            while last - start >= 12:
+                until = last if last - start < LASTS[1] else start + int(rng.integers(*LASTS))
+                for turn in TUBE_TURNS:
                     if start < turn - 30 < until:
                         until = turn + int(rng.integers(-25, 40))
-                until = min(until, end)
+                until = end if until >= last else until
                 for k, shape in enumerate(parts):
-                    if k == 0 or behind:
+                    if shape is not None and behind[k]:
                         out.append(house("tube", shape, start + 3 * k, until, rng))
                 start = until
     return out
@@ -146,9 +175,10 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         # Shophouses of two or three storeys with plastered fronts.
         return roofed(Building(shape, "plastered", rng.uniform(6.6, 10.4), start, end, seed=seed), 0.42)
     if style == "court":
-        # Halls of the court and of the offices of state, under tiles, around their yards.
-        hall = courtyard(shape, 8) if throw < 0.5 else inner(shape, 0.45, long=1.8)
-        return roofed(Building(hall, "palatial", rng.uniform(6, 9), start, end, seed=seed), 0.55)
+        # Halls of the court under glazed tiles, and the offices of state under grey ones, around their yards.
+        hall = courtyard(shape, 8) if throw < 0.25 else inner(shape, 0.45, long=1.8)
+        kind = "palatial" if rng.random() < 0.15 else "jiin"
+        return roofed(Building(hall, kind, rng.uniform(6, 9), start, end, seed=seed), 0.55)
     # Houses of wood under thatch, in their gardens.
     return roofed(Building(inner(shape, 0.28, long=1.8), "kayabuki", rng.uniform(3, 4), start, end, seed=seed, paved=False), 0.8)
 

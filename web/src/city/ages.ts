@@ -558,6 +558,13 @@ export const GROUNDS: Record<CityId, Ground> = {
     paved: [0, 0, -2, -1],
     green: 1,
     paddies: 1,
+    // The streams and ponds of the delta have banks of mud and grass, and narrow water keeps its dark colour.
+    banks: 0.3,
+    canals: 1,
+    // Reeds and pools only in the lowest ground.
+    wetland: [6, 8, 9_000, 13_000],
+    // Fewest gardens behind the houses in the old quarter, the most from 700 m around it.
+    yardsAround: [360, 110, 60, 450],
     // Thatch and brown tiles, then concrete and red and grey roofs.
     roofs: [[0.50, 0.42, 0.34], [0.60, 0.57, 0.54]],
   },

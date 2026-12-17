@@ -231,19 +231,26 @@ void main() {
   if (paddies > 0.0) {
     // Wet rice in beds of a few hundred square metres between low banks of earth. Each is flooded, green with young
     // rice, grown, or ripe, as its owner planted it, and the beds of a village's land keep pace in patches.
-    vec2 size = vec2(34.0, 22.0) + 10.0 * vec2(noise(at.xy / 470.0), noise(at.yx / 390.0 + 5.0));
-    vec2 bed = turned / size;
-    float own = hash(floor(bed) + 31.0);
-    float season = clouds(at.xy / 650.0 + 2.0) + 0.3 * (own - 0.5);
-    vec3 rice = mix(vec3(0.38, 0.44, 0.42), vec3(0.50, 0.60, 0.25), smoothstep(0.30, 0.40, season));
-    rice = mix(rice, vec3(0.31, 0.45, 0.18), smoothstep(0.46, 0.60, season));
-    rice = mix(rice, vec3(0.60, 0.55, 0.29), smoothstep(0.64, 0.76, season));
+    // The beds are of one size: a size that changes from place to place would bend their rows into rings far from the
+    // middle. A gentle shift of their lines makes them uneven instead.
+    vec2 size = vec2(34.0, 22.0);
+    vec2 bed = (turned + 24.0 * vec2(noise(at.xy / 470.0), noise(at.yx / 390.0 + 5.0))) / size;
+    // A family's beds lie in a strip of a few along the row, so the rows break into lengths of different shades.
+    float row = floor(bed.x), lengths = 2.0 + floor(4.0 * hash(vec2(row, 17.0)));
+    float own = hash(vec2(row, floor((bed.y + 7.0 * hash(vec2(row, 3.0))) / lengths)) + 31.0);
+    // From far away a bed is smaller than a pixel: its own shade and its banks then give way to their average, or they
+    // would shimmer in rings. Close by, a strip is a little ahead of or behind its neighbours.
+    float near = 1.0 - smoothstep(1.2, 5.0, pixel);
+    float season = clouds(at.xy / 650.0 + 2.0) + 0.14 * (own - 0.5) * (1.0 - smoothstep(4.0, 12.0, pixel)) + 0.3 * (clouds(at.xy / 110.0 + 8.0) - 0.5);
+    vec3 rice = mix(vec3(0.36, 0.43, 0.38), vec3(0.47, 0.57, 0.25), smoothstep(0.28, 0.44, season));
+    rice = mix(rice, vec3(0.31, 0.45, 0.18), smoothstep(0.44, 0.64, season));
+    rice = mix(rice, vec3(0.56, 0.53, 0.28), smoothstep(0.64, 0.80, season));
     // Standing water shows the sky.
-    rice = mix(rice, hazeColour, 0.3 * (1.0 - smoothstep(0.30, 0.42, season)));
-    rice *= 0.9 + 0.12 * own + 0.06 * tufts;
+    rice = mix(rice, hazeColour, 0.18 * (1.0 - smoothstep(0.28, 0.42, season)));
+    rice *= 0.9 + 0.12 * mix(0.5, own, near) + 0.06 * tufts;
     vec2 inside = (0.5 - abs(fract(bed) - 0.5)) * size;
-    float bank = (1.0 - smoothstep(0.5, 1.3, min(inside.x, inside.y))) * middle;
-    rice = mix(rice, vec3(0.47, 0.45, 0.31), bank * 0.75);
+    float bank = (1.0 - smoothstep(0.5, 1.3, min(inside.x, inside.y))) * near;
+    rice = mix(rice, vec3(0.47, 0.45, 0.31), bank * 0.75 + (1.0 - near) * 0.06);
     field = mix(field, rice, paddies);
     sown = mix(sown, 0.95, paddies);
   }

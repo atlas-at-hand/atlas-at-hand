@@ -87,10 +87,15 @@ def _tile(indices: list[int]) -> list[Building]:
             if known := started(row.tags, own):
                 year = known
             elif old.contains(row.middle):
-                year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(1850, 1890))
+                kept = own.random() < KEPT and row.shape.area < 400
+                year = int(own.integers(1850, 1890)) if kept else int(own.triangular(*REBUILT))
+                if row.shape.area > 800:
+                    # Large outlines there are rows of houses joined by the programs, or blocks of our time.
+                    year = max(year, int(own.integers(1990, 2016)))
             else:
                 drawn = int(shared["seen"][i])
-                year = later.year(row.middle) or drawn
+                # Outside the old quarter nothing of today stands from before the French city.
+                year = max(later.year(row.middle) or drawn, int(own.integers(1890, 1900)))
                 # Most houses of before Đổi Mới made way for higher ones after it.
                 if year < 1986 and own.random() < (0.35 if french.contains(row.middle) else 0.6):
                     year = max(drawn, int(own.integers(1988, 2022)))
@@ -133,7 +138,7 @@ def looks(row: today.Outline, year: int, usual: float, *, french: bool, rng: np.
         height = tagged
     if use in CHURCHES:
         return "church", min(7 + area**0.5 * 0.35, 22), 0.0
-    if use in HALLS or (area > 2500 and height < 16):
+    if use in HALLS or (area > 2500 and height < 16 and year >= 1955):
         return "hall", min(height, rng.uniform(7, 13)), 0.0
     if year < 1890:
         # A tube house of brick under tiles, one or two storeys.
