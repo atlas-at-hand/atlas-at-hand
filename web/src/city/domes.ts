@@ -222,8 +222,8 @@ export function basin(out: Solids, { width, depth, height, dry }: Of<'basin'>): 
 }
 
 /** A bridge that hangs from two towers. Its front looks along it, and heights count from the water. */
-export function hanging(out: Solids, { length, side, width, deck, height, leaning }: Of<'hanging'>): void {
-  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: [176, 182, 186] };
+export function hanging(out: Solids, { length, side, width, deck, height, leaning, red, stayed }: Of<'hanging'>): void {
+  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : [176, 182, 186] };
   const road = { ...S.paving, colour: [112, 112, 114] } as Surface;
   out.box(0, 0, width, length + side * 2, deck - 3, deck, steel, road);
   for (const end of [-1, 1]) {
@@ -240,6 +240,21 @@ export function hanging(out: Solids, { length, side, width, deck, height, leanin
       out.quad([x - dx, a[0], a[1] - dz], [x + dx, a[0], a[1] + dz], [x + dx, b[0], b[1] + dz], [x - dx, b[0], b[1] - dz], steel);
     }
   };
+  if (stayed) {
+    // Cable-stayed: from high on each tower, straight cables in fans down to the deck over the main span and the side span.
+    const fan = 12;
+    for (const end of [-1, 1]) {
+      const y = (end * length) / 2;
+      for (const x of [-width / 2 - 1, width / 2 + 1]) {
+        for (let k = 1; k <= fan; k++) {
+          const top = height - 4 - (fan - k) * 2.4;
+          cable(x, [y, top], [y - end * (k / fan) * (length / 2 - 8), deck], 0.6);
+          cable(x, [y, top], [y + end * (k / fan) * (side - 8), deck], 0.6);
+        }
+      }
+    }
+    return;
+  }
   const sag = (y: number) => deck + 4 + (height - deck - 5) * (y / (length / 2)) ** 2;
   for (const x of [-width / 2 - 1, width / 2 + 1]) {
     const steps = 24;
