@@ -151,12 +151,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `YEAR_DAM` and `PRE_YEAR` are -99 where unknown. `PRE_YEAR` means built before that year.
 - The Toshka Lakes and Aydar are not in it, since no dam made them. `reservoirs.SPILLED` holds them.
 
-### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026 and openstreetmap-kanto-2026
+### openstreetmap-centro-2026, openstreetmap-turkey-2026, openstreetmap-egypt-2026, openstreetmap-india-north-2026, openstreetmap-kanto-2026 and openstreetmap-iran-2026
 
 - Geofabrik keeps only the extracts of 1 January for years, so the records name those. Open them with `osmium.io.File(path, "pbf")`, since the stored names have no ending osmium knows.
 - The ODbL's share-alike goes with everything derived from them (`NOTICE.md`).
 - The sea lies to the right of a coastline's direction. Many `start_date` values are centuries such as "C16" (`atlas.derivations.city.today.started`).
 - India's northern zone tags drains and canals as `water=river` too, such as the Najafgarh drain. `derivations/delhi/river.py` keeps only what touches points in the Yamuna.
+- Around Isfahan it has about 13,000 building outlines, a small part of what stands, but nearly every street and lane. Overture Maps adds nothing there, and Microsoft's outlines leave Iran out, so `derivations/isfahan/modern.py` lays out houses between the streets. The Zayandeh Rud is `water=river` with `intermittent=yes` in some stretches and only a middle line in others (`derivations/isfahan/river.py`).
 
 ### istat-census-2011-lazio and tinitaly-1.1
 

@@ -152,6 +152,8 @@ uniform float quays;
 uniform float fresh;
 uniform float thin;
 uniform float yards;
+// The middle with fewest yards, and between which distances from it they come.
+uniform vec4 yardsAround;
 uniform float green;
 // 1 where only the land that the river waters is green, and desert lies around it.
 uniform float dry;
@@ -250,7 +252,7 @@ void main() {
   paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
   // Kitchen gardens and orchards behind the houses before our time, fewer in the crowded middle.
-  paved = mix(paved, grass * 0.92, yards * smoothstep(900.0, 2400.0, length(at.xy)) * smoothstep(0.42, 0.6, clouds(at.xy / 30.0 + 5.0)));
+  paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42, 0.6, clouds(at.xy / 30.0 + 5.0)));
   vec3 tiles = mix(oldRoofs, newRoofs, fresh);
   paved = mix(paved, tiles * (0.86 + 0.28 * noise(at.xy / 37.0)), roofs * 0.8);
   float streets = smoothstep(0.15, 0.75, town + (tufts - 0.5) * 0.35);

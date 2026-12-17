@@ -16,6 +16,7 @@ from atlas.derivations import (
     gapslip,
     glac1d,
     ice6g,
+    isfahan,
     kyoto,
     landscape,
     london,
@@ -56,5 +57,6 @@ DERIVATIONS = {
     "vienna": vienna.STEPS,
     "tokyo": tokyo.STEPS,
     "kyoto": kyoto.STEPS,
+    "isfahan": isfahan.STEPS,
     "cusco": cusco.STEPS,
 }

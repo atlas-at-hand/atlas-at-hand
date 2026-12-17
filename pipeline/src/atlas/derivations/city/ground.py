@@ -174,13 +174,15 @@ def write_shores(path: Path, waters: list) -> None:
 
 
 def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 900, old_years: tuple[int, int] = OLD_YEARS, gaps: int = 11,
-                fields: list = ()) -> None:
+                neighbours: int = CROWD * 4, fields: list = ()) -> None:
     """From when the ground around a cell was built on, until when, and from when again: red, green, blue as codes of years.
 
     The first pair is the ancient city's, and the last the one that grew after it and still stands, which is what began
     in the year `later` or after it. `squares` are paved too, each an area with its years. A city that is older than
     OLD_YEARS reach gives its own, and tells the map so in its index. Gaps between the later houses narrower than `gaps`
-    cells are paved too. `fields`, such as terraces, stay unbuilt in the older city up to their edge.
+    cells are paved too. A house counts the `neighbours` nearest houses of its age, which in a city of many ages on the
+    same lots must be more, since most of them are its own lot's. `fields`, such as terraces, stay unbuilt in the older
+    city up to their edge.
     """
     step = 2 * HALF / COVER_CELLS
     grids = {"old": np.full((COVER_CELLS, COVER_CELLS), np.inf), "end": np.full((COVER_CELLS, COVER_CELLS), -np.inf),
@@ -195,7 +197,7 @@ def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 
         if not age.any():
             continue
         tree = cKDTree(middles[age])
-        away, near = tree.query(middles[age], k=min(CROWD * 4, int(age.sum())))
+        away, near = tree.query(middles[age], k=min(neighbours, int(age.sum())))
         first = np.where(away <= 45, starts[age][near], np.inf)
         last = np.where(away <= 45, ends[age][near], -np.inf)
         crowded[age] = np.column_stack([np.sort(first, axis=1)[:, CROWD - 1], -np.sort(-last, axis=1)[:, CROWD - 1]])

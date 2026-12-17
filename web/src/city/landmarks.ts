@@ -16,6 +16,7 @@ import { bank, gojunoto, goten, hondo, kaizuka, spindle, tanbo, tenshu, torii } 
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
+import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { octagon, portico, sheds, shrine } from './portico';
@@ -181,6 +182,11 @@ function draw(out: Solids, shape: Shape, { look }: Phase, landmark: Pick<Landmar
     case 'spindle': return spindle(out, shape);
     case 'kaizuka': return kaizuka(out, shape);
     case 'tanbo': return tanbo(out, shape, landmark.at[2]);
+    case 'iwan': return iwan(out, shape, look);
+    case 'talar': return talar(out, shape);
+    case 'dovecote': return dovecote(out, shape);
+    case 'menar': return menar(out, shape, look);
+    case 'bazaar': return bazaar(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
