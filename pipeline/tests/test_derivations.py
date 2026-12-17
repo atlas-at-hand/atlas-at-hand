@@ -6,8 +6,7 @@ from PIL import Image
 
 from atlas.catalogue import Product, Snapshot, Uncertainty, Values
 from atlas.derivations.glac1d import classify, north_up
-from atlas.derivations.ice6g import _model_bedrock
-from atlas.importers import glac1d, ice6g_c_1deg
+from atlas.importers import glac1d, ice7g_na
 from atlas.surface import SurfaceClass
 
 
@@ -56,15 +55,42 @@ def test_glac1d_centre_longitudes_place_cells_from_minus_180():
     assert transform == Affine(180, 0, -180, 0, -90, 90)
 
 
-def test_ice6g_bedrock_subtracts_thickness_only_under_grounded_ice():
-    as_grid = lambda v: np.array(v, dtype=np.float64).reshape(1, 3)
-    data = ice6g_c_1deg.Slice(
-        lat=np.array([0.0]), lon=np.array([0.0, 1.0, 2.0]),
-        topo=as_grid([2000, -600, 50]), stgit=as_grid([1500, 300, 0]),
-        sftlf=as_grid([100, 0, 100]), sftgif=as_grid([100, 100, 0]),
+def test_ice7g_bedrock_subtracts_thickness_only_under_grounded_ice():
+    as_grid = lambda v: np.array(v, dtype=np.float64).reshape(1, 4)
+    data = ice7g_na.Slice(
+        lat=np.array([0.0]), lon=np.array([0.5, 1.5, 2.5, 3.5]),
+        topo=as_grid([2000, -600, 50, -40]), stgit=as_grid([1500, 300, 0, 0]),
     )
     # Grounded: surface minus thickness. Floating: Topo is already the sea floor. Ice-free: Topo.
-    assert _model_bedrock(data).tolist() == [[500, -600, 50]]
+    assert ice7g_na.model_bedrock(data).tolist() == [[500, -600, 50, -40]]
+
+
+def test_despeckle_takes_small_patches_and_holes_and_joins_across_180_degrees():
+    from atlas.ice7g_fine import despeckle
+
+    ice = np.zeros((8, 12), bool)
+    ice[1, 1] = True  # a speck
+    ice[4:8, 0:2] = ice[4:8, 11] = True  # one patch across 180 degrees
+    ice[0:4, 5:10] = True
+    ice[1, 7] = False  # a small hole
+    out = despeckle(ice, cells=3, holes=3)
+    assert not out[1, 1] and out[1, 7] and out[4:8, 11].all() and out[4:8, 0:2].all()
+
+
+def test_ice7g_fine_keeps_a_lone_ice_cell_round_and_near_its_size():
+    from atlas import ice7g_fine
+
+    lat, lon = np.arange(-89.5, 90), np.arange(0.5, 360)
+    stgit = np.zeros((180, 360))
+    stgit[90, 10] = 500  # the cell from 0 to 1 N, 10 to 11 E
+    data = ice7g_na.Slice(lat, lon, np.full((180, 360), 1000.0), stgit)
+    ice = ice7g_fine.ice_mask(data, np.zeros(ice7g_fine.SHAPE))
+    rows, cols = np.nonzero(ice)
+    # Rows 534 to 539 and columns 1140 to 1145 are the model cell on the 10 arc-minute grid.
+    assert 0.7 * 36 < ice.sum() < 1.5 * 36
+    assert abs(rows.mean() - 536.5) < 0.5 and abs(cols.mean() - 1142.5) < 0.5
+    # Rounded: the corners of the cell are not ice.
+    assert not ice[534, 1140] and not ice[539, 1145]
 
 
 def test_bilinear_points_keeps_leading_axes_and_wraps():
@@ -119,9 +145,9 @@ def test_catalogue_lists_the_baseline_reconstruction_first(tmp_path):
     # Any valid product will do; the web fixture has one.
     fixture = Path(__file__).parents[2] / "web" / "e2e" / "fixtures" / "catalogue.json"
     base = json.loads(fixture.read_text())["products"][0]
-    for pid, rid in (("a.ice", "glac-1d"), ("b.ice", "ice-6g_c"), ("c.ice", "other")):
+    for pid, rid in (("a.ice", "glac-1d"), ("b.ice", "ice-7g_na"), ("c.ice", "other")):
         (tmp_path / "products" / f"{pid}.json").write_text(json.dumps({**base, "id": pid, "reconstruction_id": rid}))
-    assert [p.reconstruction_id for p in build_catalogue(tmp_path).products] == ["ice-6g_c", "glac-1d", "other"]
+    assert [p.reconstruction_id for p in build_catalogue(tmp_path).products] == ["ice-7g_na", "glac-1d", "other"]
 
 
 def test_worker_count_respects_memory_and_override(monkeypatch):
@@ -164,40 +190,39 @@ def test_near_ice_counts_only_records_with_a_model_value():
     assert summary.index_points == 1
 
 
-def test_bedrock_grids_hold_the_change_and_the_thickness_under_the_ice_mask(tmp_path, monkeypatch):
-    """Made-up 1-degree slices, since the real files come from a slow archive."""
+def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, monkeypatch):
+    """A made-up 1-degree slice with a block of grounded ice, on the 10 arc-minute grid."""
     import rasterio
 
-    from atlas.derivations import ice6g
+    from atlas.derivations import ice7g
     from atlas.derivations.common import SHARED
-    from atlas.importers import ice6g_c
 
     lat, lon = np.arange(180) - 89.5, np.arange(360) + 0.5
     zeros = np.zeros((180, 360))
     # A block of grounded ice, 1500 m thick, from 20 to 60°E and 50 to 70°N, on ground 300 m lower than at present.
     block = np.zeros((180, 360), bool)
     block[140:160, 20:60] = True
-    one = ice6g_c_1deg.Slice(lat, lon, np.where(block, 1300.0, 100.0), np.where(block, 1500.0, 0.0),
-                             zeros + 100, np.where(block, 100.0, 0.0))
-    fine_lat, fine_lon = -90 + (np.arange(1080) + 0.5) / 6, np.arange(2160) / 6
-    fine = np.repeat(np.repeat(block, 6, axis=0), 6, axis=1)
-    ten = ice6g_c.Slice(**{f: None for f in ice6g_c.Slice.__dataclass_fields__}
-                        | {"lat": fine_lat, "lon": fine_lon, "topo": fine * 1.0,
-                           "sftlf": np.full(fine.shape, 100), "sftgif": fine * 100})
-    monkeypatch.setattr(ice6g_c_1deg, "read_slice", lambda path: one)
-    monkeypatch.setattr(ice6g_c, "read_slice", lambda path: ten)
+    data = ice7g_na.Slice(lat, lon, np.where(block, 1300.0, 100.0), np.where(block, 1500.0, 0.0))
+    monkeypatch.setattr(ice7g_na, "read_slice", lambda path: data)
     monkeypatch.setitem(SHARED, "data_dir", tmp_path)
-    monkeypatch.setitem(SHARED, "present_bedrock", zeros + 100)
-    ice6g._bedrock_grids("a" * 64, "b" * 64, "21", tmp_path, {"source_id": "x"})
+    monkeypatch.setitem(SHARED, "present", ice7g_na.Slice(lat, lon, zeros + 100, zeros))
+    monkeypatch.setitem(SHARED, "relief", np.zeros((1080, 2160)))
+    ice7g._slice_grids("a" * 64, "21", tmp_path, {"source_id": "x"})
 
     def at(name, lat, lon):
         with rasterio.open(tmp_path / "21ka" / name) as dataset:
             value = next(dataset.sample([(lon, lat)]))[0]
             return None if value == dataset.nodata else int(value)
 
+    assert at("surface-change.tif", 60.5, 40.5) == 1200
+    assert at("surface-classes.tif", 60.5, 40.5) == SurfaceClass.GROUNDED_ICE
+    assert at("surface-classes.tif", 60.5, -40.5) == SurfaceClass.LAND
+    # The edge lies halfway between the centres of the model's cells at 19.5 and 20.5°E.
+    assert at("surface-classes.tif", 60.5, 19.6) == SurfaceClass.LAND
+    assert at("surface-classes.tif", 60.5, 20.4) == SurfaceClass.GROUNDED_ICE
     assert at("bedrock-change.tif", 60.5, 40.5) == -300
     assert at("bedrock-change.tif", 60.5, -40.5) == 0
     assert at("ice-thickness.tif", 60.5, 40.5) == 1500
     assert at("ice-thickness.tif", 60.5, -40.5) is None
-    for name, shape in (("bedrock.webp", (360, 180)), ("ice-thickness.webp", (2160, 1080))):
-        assert Image.open(tmp_path / "21ka" / name).size == shape
+    for name in ("surface.webp", "bedrock.webp", "ice-thickness.webp"):
+        assert Image.open(tmp_path / "21ka" / name).size == (2160, 1080)

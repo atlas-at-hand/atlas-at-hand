@@ -18,8 +18,11 @@ from atlas.chronology import bp_to_astronomical
 from atlas.derivations.common import (
     COASTLINE_COLOUR,
     DRAWN_METHOD,
+    EXTENT_LEGEND,
+    GEBCO_ATTRIBUTION,
     RELIEF_RAMP,
     SHARED,
+    SURFACE_CLASSES,
     THICKNESS_RAMP,
     ka_snapshot,
     product_common,
@@ -33,7 +36,6 @@ from atlas.derivations.common import (
     write_change,
     write_grid,
 )
-from atlas.derivations.ice6g import EXTENT_LEGEND, GEBCO_ATTRIBUTION, SURFACE_CLASSES
 from atlas.fetch import SourceLock, raw_path
 from atlas.importers import glac1d
 from atlas.sources import SourceRecord, get_source
@@ -121,7 +123,7 @@ def _slice_grids(index: int, label: str, release_dir: Path, tags: dict) -> None:
 
 
 def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[Product]:
-    """Terrain, coastline, ice extent and ice thickness, as in ice6g."""
+    """Terrain, coastline, ice extent and ice thickness, as in ice7g."""
     gebco = get_source(terrain.GEBCO_SOURCE_ID)
     topo = raw_path(data_dir, lock.get(glac1d.TOPO_FILE).sha256)
     thickness = raw_path(data_dir, lock.get(glac1d.THICKNESS_FILE).sha256)

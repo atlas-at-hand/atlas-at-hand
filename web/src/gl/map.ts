@@ -19,7 +19,7 @@ import {
 
 /** A layer at one date. URLs are complete. */
 export type GridLayer = { grid: string } & (
-  | { kind: 'relief'; terrain: string; ramp: ColourStop[] }
+  | { kind: 'relief'; terrain: string; ramp: ColourStop[]; floatingIsSea: boolean }
   /** `grid` is the change in height. `present` is the same model's grid for today. `change` is the change in colour,
    *  `wild` what grew where the picture shows later farmland, and `dams` how far the picture's opacity falls short
    *  of full where the date's reservoirs begin and where they are whole, or zeros for none. */
@@ -67,7 +67,7 @@ const FRAGMENTS = {
 };
 type Pass = keyof typeof FRAGMENTS;
 
-/** Grids kept on the GPU, about 12 MB each for ICE-6G_C, so going back to a date is instant. */
+/** Grids kept on the GPU, so going back to a date is instant. */
 const GRIDS = 15;
 /** Pixel ratios above 2 cost time and show little. */
 const MAX_PIXEL_RATIO = 2;
@@ -559,6 +559,7 @@ export class GlobeMap {
     switch (layer.kind) {
       case 'relief':
         device.bind('ramp', this.ramp(gpu, layer.ramp, reliefPixels));
+        gl.uniform1i(pass.at('floatingIsSea'), layer.floatingIsSea ? 1 : 0);
         break;
       case 'landscape': {
         this.bindPicture(gpu, pass, layer.picture);

@@ -32,7 +32,7 @@ Source rules: `docs/spec.md` sections 4 and 5. Import keeps the data in its **na
 
 ## Per-source notes
 
-Add a heading here for each source once it has been reviewed. Note the quirks that its documentation does not make obvious. The full review of the first three sources, with citations, is `reports/Source review GEBCO ICE6GC GLAC1D.md`.
+Add a heading here for each source once it has been reviewed. Note the quirks that its documentation does not make obvious. The full review of GEBCO, GLAC-1D and the ICE-6G_C files the atlas used before ICE-7G_NA, with citations, is `reports/Source review GEBCO ICE6GC GLAC1D.md`.
 
 None of the providers publishes SHA-256 sums. Compute SHA-256 at download and check it against the provider's md5 where one exists.
 
@@ -42,16 +42,15 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - Ice shelves read about +40 m in the ice-surface file, so a 0 m cut marks them as land. Use the sub-ice file and an ice mask.
 - `elevation` has no `_FillValue`. GeoTIFF and ASCII tiles use -32767. TID uses 127, and its `flag_meanings` string is malformed, so take the code table from the PDF documentation.
 - Ignore the vertical CRS attribute EPSG:5831 and the TID file's `GeoTransform`. Read the coordinate arrays.
-
-### ice-6g_c-vm5a-pmip4-10min and ice-6g_c-vm5a-1deg
-
-- The age is only in the file name and a string attribute, never a time axis.
-- Only the 1-degree files have ice thickness (`stgit`). The 10-minute files spell surface altitude `Orog`, the 1-degree files `orog`.
-- `Topo` is the seafloor under ice shelves. `Topo_Diff` is not `Topo(t) - Topo(0)` under ice, so compute the delta from `Topo` directly.
-- In the 10-minute files `sftlf` equals `Topo > 0` in every cell, so the provider land mask is the contemporaneous shoreline.
-- Coordinates are float32. Take grid steps from the grid size (360/n, 180/n), not from coordinate differences. `atlas.surface.to_north_up` places longitude values as cell west edges and latitude values as cell centres.
-- The Peltier site's TLS chain fails verification and publishes no checksums. `atlas.importers.ice6g_c_1deg` downloads Wayback Machine captures of the provider URLs, pinned by capture timestamp. The Wayback Machine refuses bursts of parallel requests, so rerun `atlas fetch` until every file is in the lock. Each run resumes.
 - GEBCO's netCDF files open in GDAL with the `netcdf:<path>:elevation` driver prefix, which gives a north-up grid. Opened without the prefix, GDAL picks the HDF5 driver and returns no georeferencing. The file's origin is 89.99999999999999, not 90.
+
+### ice-7g_na-vm7-1deg
+
+- The default reconstruction since 2026-12-17. It replaced ICE-6G_C (VM5a), which states no licence; its records and importers are in the git history before that date.
+- The age is only in the file name, never a time axis. `stgit` is ice thickness. `Topo` is the ice surface on grounded ice and the sea floor under floating ice and ocean, relative to the slice's own sea level. `Topo_Diff` equals `Topo(t) - Topo(0)`.
+- There are no land or ice masks, no `orog` and no 10-arc-minute files. `atlas.ice7g_fine` interpolates `Topo` and `stgit` to 10 arc-minutes, rounds them with a Gaussian of half a degree and derives the classes there, because the 1-degree cells show as squares and ruled lines on the map. On the model grid the same rules match ICE-6G_C's provider masks in 98 percent (land) and 99.6 percent (ice) of cells.
+- Longitudes are cell centres (0.5 to 359.5), which `atlas.terrain.interpolate_to_grid` takes as they are.
+- Borealis gives each file's md5 in its API, so every file is checked. The licence is the Dataverse default, CC0. Peltier's own data page states none (`docs/permission-requests.md`).
 
 ### glac-1d-pmip4
 
@@ -60,7 +59,7 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - `HDC` is the ice-shelf top and `HDCB` the shelf base. There is no seafloor under shelves and no bedrock variable.
 - `ICEM` is a fraction. `atlas.importers.glac1d.ICE_THRESHOLD` holds the atlas's majority rule. Ice thickness `HGLOBH` is in a separate netCDF-4 file on a 0.5 by 0.25 degree grid with longitudes from 180.25 to 539.75.
 - Read `HGLOBH` with GDAL's `netcdf:<path>:HGLOBH` prefix. GDAL flips the rows north-up and places the grid from -180, and band n is time step n, in the same order as the topography file.
-- The topography longitudes are cell centres (0.5 to 359.5), unlike ICE-6G_C's 10-minute west edges. Subtract half a cell before `atlas.surface.to_north_up`.
+- The topography longitudes are cell centres (0.5 to 359.5). Subtract half a cell before `atlas.surface.to_north_up`.
 
 ### gapslip-2.1
 
