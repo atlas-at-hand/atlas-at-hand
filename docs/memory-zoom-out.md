@@ -1,6 +1,6 @@
 # Spec: memory that grows when the map zooms out
 
-Written 2026-12-18. Part 1 is built; part 2 is not. It adds to `memory.md`, which says where the memory goes and what has been done.
+Written 2026-12-18. Part 1 is built; part 2 has a likely cause and a change, not yet measured in WebKit. It adds to `memory.md`, which says where the memory goes and what has been done.
 
 ## The problem
 
@@ -53,6 +53,21 @@ On the way from Rome to London, the GPU process and the page together held about
 - ANGLE may rewrite the index buffer of the areas and keep both.
 
 **Done when** the cause is written down here, and the layer takes less than 80 MB in the GPU process, or this file says why that cannot be reached. The map's pixels stay the same.
+
+**Likely cause, from ANGLE's source.** WebGL takes a triangle's `flat` values from its last corner, and Metal from its first. When a program has any `flat` varying, ANGLE's Metal backend rewrites the indices of every draw to make up the difference (`requiresIndexRewrite` in `ContextMtl.mm`).
+- For `drawElements` it keeps the rewritten copy on the index buffer, one for each `(mode, type, first, count)` that was drawn (`getProvokingVertexConversionBuffer` in `VertexArrayMtl.mm`). It frees them only when the buffer goes.
+- The areas draw several ranges of an 8 MB index buffer of 32-bit numbers. Houses draw many ranges, which change as the view moves.
+- For `drawArrays`, which the instanced lines use, it builds an index buffer every frame from a pool. That fits the memory that comes while the map moves and goes at rest.
+- The app's own count never sees any of these copies.
+
+Both of the note's guesses are ruled out by the same source: ANGLE converts neither our vertex attributes at these offsets nor 16- and 32-bit indices.
+
+**Built.** `Device` asks for `WEBGL_provoking_vertex` with `FIRST_VERTEX_CONVENTION_WEBGL`, which WebKit offers (`WebGLProvokingVertex.cpp`). Then ANGLE rewrites nothing. It changes no pixel only if every triangle and strip has the same `flat` values at all its corners, and it does:
+- areas, lakes and marshes give each polygon its own corners with one shape number;
+- lines, dashes, strokes, moves and walls take their `flat` values from per-instance data;
+- roofs, blocks and landmarks give each face its own corners with one normal, colour and material;
+- each street has one kind.
+Tests in `regions.test.ts` and `city.test.ts` check this for areas, roofs and blocks. Chromium and Firefox on Linux do not offer the extension, so the size of the saving has not been measured. It needs `footprint` on a Mac, before and after.
 
 ## Not now: memory while the map moves
 
