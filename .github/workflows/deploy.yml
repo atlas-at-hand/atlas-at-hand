@@ -76,7 +76,7 @@ jobs:
           for i in 1 2 3 4 5 6; do curl -sf -o /dev/null "$SITE/" && break; sleep 10; done
           curl -sfI "$SITE/" | grep -i '^content-security-policy:'
           # World at War, with its own policy only.
-          test "$(curl -sfI "$SITE/world-at-war/" | grep -ci '^content-security-policy:.*fonts.googleapis.com')" = 1
+          test "$(curl -sfI "$SITE/world-at-war/" | grep -ci "^content-security-policy:.*style-src 'self' 'unsafe-inline'")" = 1
           test "$(curl -sfI "$SITE/world-at-war/" | grep -ci '^content-security-policy:')" = 1
           if [ "$BRANCH" = main ] && jq -e .analytics published.json > /dev/null; then
             curl -sf "$SITE/" | grep -q 'static.cloudflareinsights.com/beacon.min.js'

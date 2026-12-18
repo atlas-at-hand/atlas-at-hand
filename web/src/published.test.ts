@@ -37,7 +37,7 @@ describe('the headers of a published build', () => {
     const [, own] = both.split('/world-at-war/*\n');
     expect(own).toMatch(/^ {2}! Content-Security-Policy\n {2}Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-/);
     expect(own).toContain(`'sha256-${hash}'`);
-    expect(own).toContain('https://fonts.gstatic.com');
+    expect(own).toContain("style-src 'self' 'unsafe-inline';");
     expect(own).not.toContain('data.example.org');
   });
 });
