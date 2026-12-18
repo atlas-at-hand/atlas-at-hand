@@ -28,16 +28,16 @@ export function policy(dataOrigin: string, scriptHashes: string[], counted = fal
 }
 
 /**
- * World at War's own site, served at /world-at-war/. Its fonts come from Google Fonts, and it writes inline styles into
- * the HTML it builds, so it needs a policy of its own. It reads only its own files.
+ * World at War's own site, served at /world-at-war/. It writes inline styles into the HTML it builds, so it needs a
+ * policy of its own. It reads only its own files.
  */
 export function worldAtWarPolicy(scriptHashes: string[]): string {
   return [
     "default-src 'self'",
     ["script-src 'self'", ...scriptHashes.map((hash) => `'sha256-${hash}'`)].join(' '),
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
-    "font-src 'self' https://fonts.gstatic.com",
+    "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "frame-ancestors 'none'",

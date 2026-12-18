@@ -5,7 +5,7 @@ const url = new URL(location.href);
 const preferenceKey = 'europe-at-war.language';
 // The credit NOTICE.md requires every copy to show, and where corrections go.
 const author = 'Mats Larsson';
-export const correctionForm = 'https://github.com/atlas-at-hand/world-at-war/issues/new?template=correction.yml';
+export const correctionForm = 'https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=war-correction.yml';
 let preferred;
 try { preferred = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
 export const locale = matchLocale(url.searchParams.get('lang')) || matchLocale(preferred) ||

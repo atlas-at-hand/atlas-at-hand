@@ -11,6 +11,12 @@ it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
 of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See `LICENSE` for the
 GNU General Public License.
 
+## Fonts
+
+`site/fonts/` holds IBM Plex Sans (Copyright 2017 IBM Corp.) and Spectral
+(Copyright 2017 The Spectral Project Authors), as Google Fonts serves them.
+Both are under the SIL Open Font License 1.1, whose text is beside them.
+
 ## Additional terms (GPL version 3, section 7)
 
 These terms apply to the material Mats Larsson and the project's contributors
