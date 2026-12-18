@@ -175,7 +175,7 @@ export class GroundLayer {
     gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
     pointVertex(gl, 0, 0, VERTEX_FLOATS * FLOAT);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, Uint32Array.from(lists.flat()), gl.STATIC_DRAW);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(lists.flat()), gl.STATIC_DRAW);
     gl.bindVertexArray(null);
     let start = 0;
     const runs = lists.map((list): Run => {

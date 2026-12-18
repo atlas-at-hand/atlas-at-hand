@@ -124,7 +124,7 @@ export class Timeline {
     const { base, entries } = await this.file(file);
     let owners = this.known.get(change);
     if (!owners) {
-      owners = Int16Array.from(base);
+      owners = new Int16Array(base);
       const { start } = this.index.changes[file]!;
       for (const { owners: changes } of entries.slice(0, change - start + 1)) {
         for (let n = 0; n < changes.length; n += 2) owners[changes[n]!] = changes[n + 1]!;

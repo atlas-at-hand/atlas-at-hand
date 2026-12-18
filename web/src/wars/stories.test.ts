@@ -1,12 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import type { RegionIndex } from '../regions/timeline';
 import { chaptersOf, commanderStops, countryStops, type StepLine } from './stories';
 import type { Commander, WarEntry } from './wars';
 
 // The made-up world of the pipeline's tests (pipeline/tests/made_up_world.py).
 const read = <T>(path: string) => JSON.parse(readFileSync(new URL(`../../../shared/gl-case/made-up-world/${path}`, import.meta.url), 'utf8')) as T;
-const index = read<RegionIndex>('index.json');
 const [wars, steps] = [read<WarEntry[]>('wars.json'), read<StepLine[][]>('steps.json')];
 const { trips } = read<Commander>('commanders/general-rust.json');
 
