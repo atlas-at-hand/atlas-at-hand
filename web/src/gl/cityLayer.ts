@@ -150,9 +150,12 @@ interface HeldShore extends Kept {
   texture: WebGLTexture;
 }
 
+/** Heights as stored: a code a cell, so that a cell's metres are `code * step + low`. Two bytes a cell, not four. */
 interface Heights {
   cells: number;
-  metres: Float32Array;
+  codes: Uint16Array;
+  step: number;
+  low: number;
 }
 
 interface Target {
@@ -459,7 +462,7 @@ export class CityLayer {
       this.shoreFiles = new Map(shores.map((path, i) => [path, earlier[i]!]));
       const heights = { all: await this.opened(ground!, (image) => decode(image, index)), inner: await this.opened(inner!, (image) => decode(image, index)) };
       const { gl } = this.device;
-      const [all, middle] = [halfFloats(heights.all.metres), halfFloats(heights.inner.metres)];
+      const [all, middle] = [halfFloats(metresOf(heights.all)), halfFloats(metresOf(heights.inner))];
       const made = {
         ground: kept(await this.inFrame(() => this.numbers(heights.all.cells, all))),
         innerGround: kept(await this.inFrame(() => this.numbers(heights.inner.cells, middle))),
@@ -1223,15 +1226,20 @@ function decode(image: ImageBitmap, { step, low }: CityIndex): Heights {
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
   context.drawImage(image, 0, 0);
   const { data } = context.getImageData(0, 0, image.width, image.height);
-  const metres = new Float32Array(image.width * image.height);
-  for (let i = 0; i < metres.length; i++) metres[i] = (data[i * 4]! * 256 + data[i * 4 + 1]!) * step + low;
-  return { cells: image.width, metres };
+  const codes = new Uint16Array(image.width * image.height);
+  for (let i = 0; i < codes.length; i++) codes[i] = data[i * 4]! * 256 + data[i * 4 + 1]!;
+  return { cells: image.width, codes, step, low };
 }
 
-function sample({ cells, metres }: Heights, half: number, x: number, y: number): number {
+/** The heights in metres, for the GPU, which keeps them as half floats. */
+function metresOf({ codes, step, low }: Heights): Float32Array {
+  return Float32Array.from(codes, (code) => code * step + low);
+}
+
+function sample({ cells, codes, step, low }: Heights, half: number, x: number, y: number): number {
   const [u, v] = [((x + half) / (2 * half)) * cells - 0.5, ((half - y) / (2 * half)) * cells - 0.5].map((c) => Math.min(cells - 1.001, Math.max(0, c))) as [number, number];
   const [i, j] = [Math.floor(u), Math.floor(v)];
-  const at = (a: number, b: number) => metres[b * cells + a]!;
+  const at = (a: number, b: number) => codes[b * cells + a]! * step + low;
   const [p, q] = [u - i, v - j];
   return (at(i, j) * (1 - p) + at(i + 1, j) * p) * (1 - q) + (at(i, j + 1) * (1 - p) + at(i + 1, j + 1) * p) * q;
 }

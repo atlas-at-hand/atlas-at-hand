@@ -46,11 +46,11 @@ export class Solids {
     return box;
   }
 
-  /** The middle of the heights of everything from a corner on. */
-  middle(first: number): number {
+  /** The lowest and highest point of everything from a corner on. */
+  heights(first: number): [number, number] {
     let [low, high] = [Infinity, -Infinity];
     for (let at = (first * SOLID_STRIDE) / 4 + 2; at < this.used / 4; at += SOLID_STRIDE / 4) [low, high] = [Math.min(low, this.floats[at]!), Math.max(high, this.floats[at]!)];
-    return (low + high) / 2;
+    return [low, high];
   }
 
   done(): ArrayBuffer {

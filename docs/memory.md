@@ -77,6 +77,14 @@ The city's landmarks and pictures, measured the same way on a release that has n
 
 On the phone the total fell from 255 to 218 MB in Rome, from 281 to 214 MB in Paris and from 355 to 271 MB in Constantinople. With compressed satellite tiles it would be about 20 MB less in each. In the 1400 × 900 window it fell from 418 to 406 MB in Rome, from 445 to 402 MB in Paris and from 525 to 479 MB in Constantinople. There the pictures are the same as before: in the same nine views no pixel differs by more than 1 code.
 
+Memory outside the GPU, which the measuring script does not count, all devices:
+
+- **The city worker kept every landmark corner.** The functions that `CitySolids` keeps to make a part again were made inside its constructor, so they kept the constructor's scope alive, and with it the buffer of all corners. They are now made by `phaseAdders` and `lineAdder` outside it. The worker held 17 MB in Paris and Rome and 67 MB in Constantinople; it now holds 0.4 MB.
+- **No doubling buffer while a city loads.** `CitySolids` makes each part in a scratch buffer and copies it out at its own size. Constantinople's landmarks took one buffer of 64 MB, and 96 MB while it grew; they now take their 45 MB.
+- **City heights as stored.** `CityLayer` keeps each cell's 16-bit code instead of a 32-bit float, and makes the floats only for the upload. That is 5.5 MB less in Paris. Heights read on the CPU are the same, and the GPU gets the same half floats.
+
+In Chromium as an iPhone 13 the page's process held 312 MB in Constantinople instead of 366. The pictures are the same pixel for pixel.
+
 ## To do
 
 The aim was about 300 MB in a city and 150 MB on the world view on a phone, to leave room for WebKit's own copies and for older iPhones. The measuring script now shows at most 271 MB in a city and 132 on the world view, or about 20 MB less in each with compressed tiles. The next check is a real iPhone: the preview of a pull request in a city, moving the date, and a `JetsamEvent` report if it still reloads.

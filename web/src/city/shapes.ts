@@ -110,6 +110,13 @@ export function strips(ways: readonly Way[], step = 30, most = MOST_CORNERS): Ci
 const AGE_SHARE = 0.01;
 const TRIANGLE = SOLID_STRIDE * 3;
 
+// The adders that CitySolids keeps are made out here. Made inside its constructor, they would keep the constructor's
+// scope alive, and with it every corner of the city.
+const phaseAdders = (landmark: Parameters<typeof addLandmark>[1]) =>
+  landmark.phases.map((phase) => (o: Solids) => addLandmark(o, { ...landmark, phases: [phase] }));
+const lineAdder = (line: Parameters<typeof addLine>[1]) => (o: Solids) => addLine(o, line);
+const yearsOf = (bytes: Uint8Array) => new Int16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2);
+
 /**
  * The landmarks, lesser buildings and lines of a city as triangles in groups by age. It makes them all once, and again
  * those parts that a group asks for, so that nothing holds all of them for long. Each part, a phase of a landmark or a
@@ -121,44 +128,54 @@ export class CitySolids {
   private readonly parts: { run: number; add: (out: Solids) => void; keys: Set<number> }[] = [];
   private readonly keys = new Map<number, number>();
   private readonly ages: number[];
-  /** All the corners as made at first, until the first groups are taken from them. */
-  private first: { out: Solids; spans: [first: number, count: number][] } | null;
+  /** Each part's corners as made at first, in buffers of their own, until the first groups are taken from them. */
+  private first: Uint8Array[] | null;
 
   constructor(index: CityIndex) {
-    const out = new Solids();
-    const spans: [number, number][] = [];
+    // Each part is made in a scratch buffer and copied out at its own size, so that the city never sits in one buffer
+    // that doubles as it grows.
+    const scratch = new Solids();
+    const first: Uint8Array[] = [];
+    let bytes = 0;
     const run = (landmark: string | null, years: { from: number; to: number }[], adds: ((out: Solids) => void)[], along = false) => {
-      const start = out.count;
+      const box = [Infinity, Infinity, -Infinity, -Infinity];
+      let [low, high] = [Infinity, -Infinity];
       for (const add of adds) {
-        const first = out.count;
-        add(out);
-        if (out.count === first) continue;
+        add(scratch.clear());
+        if (!scratch.count) continue;
         this.parts.push({ run: this.runs.length, add, keys: new Set() });
-        spans.push([first, out.count - first]);
+        first.push(scratch.gathered.slice());
+        bytes += scratch.gathered.byteLength;
+        const [x0, y0, x1, y1] = scratch.bounds(0);
+        [box[0], box[1], box[2], box[3]] = [Math.min(box[0]!, x0), Math.min(box[1]!, y0), Math.max(box[2]!, x1), Math.max(box[3]!, y1)];
+        const [l, h] = scratch.heights(0);
+        [low, high] = [Math.min(low, l), Math.max(high, h)];
       }
-      if (out.count === start) return;
-      const [x0, y0, x1, y1] = out.bounds(start);
+      if (low > high) return;
+      const [x0, y0, x1, y1] = box as [number, number, number, number];
       this.runs.push({
-        landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: out.middle(start), reach: Math.hypot(x1 - x0, y1 - y0) / 2,
+        landmark, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (low + high) / 2, reach: Math.hypot(x1 - x0, y1 - y0) / 2,
         from: Math.min(...years.map((s) => s.from)), to: Math.max(...years.map((s) => s.to)), ...(along ? { along } : {}),
       });
     };
-    const phases = (landmark: Parameters<typeof addLandmark>[1]) => landmark.phases.map((phase) => (o: Solids) => addLandmark(o, { ...landmark, phases: [phase] }));
-    for (const landmark of index.landmarks) run(landmark.id, landmark.phases, phases(landmark));
-    for (const small of index.minor ?? []) run(null, small.phases, phases(small));
-    for (const line of index.lines) run(null, [line], [(o) => addLine(o, line)], true);
-    if (out.count * SOLID_STRIDE > 2 ** 30) throw new Error('the landmarks are too large');
+    for (const landmark of index.landmarks) run(landmark.id, landmark.phases, phaseAdders(landmark));
+    for (const small of index.minor ?? []) run(null, small.phases, phaseAdders(small));
+    for (const line of index.lines) run(null, [line], [lineAdder(line)], true);
+    if (bytes > 2 ** 30) throw new Error('the landmarks are too large');
 
-    const years = new Int16Array(out.gathered.buffer, 0, (out.count * SOLID_STRIDE) / 2);
     const events = new Map<number, number>();
-    for (let corner = 0; corner < out.count; corner += 3) {
-      for (const year of [years[(corner * SOLID_STRIDE + 32) / 2]!, years[(corner * SOLID_STRIDE + 34) / 2]!]) events.set(year, (events.get(year) ?? 0) + 3);
+    for (const part of first) {
+      const years = yearsOf(part);
+      for (let corner = 0; corner < part.byteLength / SOLID_STRIDE; corner += 3) {
+        for (const year of [years[(corner * SOLID_STRIDE + 32) / 2]!, years[(corner * SOLID_STRIDE + 34) / 2]!]) events.set(year, (events.get(year) ?? 0) + 3);
+      }
     }
-    this.ages = [...events].filter(([, corners]) => corners >= out.count * AGE_SHARE).map(([year]) => year).sort((a, b) => a - b);
+    const corners = bytes / SOLID_STRIDE;
+    this.ages = [...events].filter(([, count]) => count >= corners * AGE_SHARE).map(([year]) => year).sort((a, b) => a - b);
     const groups = new Map<number, SolidGroup>();
     this.parts.forEach((part, i) => {
-      const [first, count] = spans[i]!;
-      for (let corner = first; corner < first + count; corner += 3) {
+      const years = yearsOf(first[i]!);
+      for (let corner = 0; corner < first[i]!.byteLength / SOLID_STRIDE; corner += 3) {
         const [from, to] = [years[(corner * SOLID_STRIDE + 32) / 2]!, years[(corner * SOLID_STRIDE + 34) / 2]!];
         const key = this.key(from, to);
         part.keys.add(key);
@@ -170,7 +187,7 @@ export class CitySolids {
       }
     });
     this.groups = [...groups.values()].sort((a, b) => a.key - b.key);
-    this.first = { out, spans };
+    this.first = first;
   }
 
   /** The groups of these keys, with their corners, in the order of `groups`. */
@@ -184,10 +201,9 @@ export class CitySolids {
     this.parts.forEach((part, i) => {
       if (![...part.keys].some((key) => wanted.has(key))) return;
       if (!first) part.add(scratch.clear());
-      const [start, count] = first ? first.spans[i]! : [0, scratch.count];
-      const bytes = (first?.out ?? scratch).gathered;
-      const years = new Int16Array(bytes.buffer, 0, bytes.byteLength / 2);
-      for (let corner = start; corner < start + count; corner += 3) {
+      const bytes = first ? first[i]! : scratch.gathered;
+      const years = yearsOf(bytes);
+      for (let corner = 0; corner < bytes.byteLength / SOLID_STRIDE; corner += 3) {
         const [from, to] = [years[(corner * SOLID_STRIDE + 32) / 2]!, years[(corner * SOLID_STRIDE + 34) / 2]!];
         const group = wanted.get(this.key(from, to));
         if (!group) continue;
