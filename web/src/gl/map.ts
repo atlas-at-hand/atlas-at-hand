@@ -718,6 +718,9 @@ export class GlobeMap {
       return a && b ? { spread: Math.hypot(a.x - b.x, a.y - b.y), angle: Math.atan2(b.y - a.y, b.x - a.x), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : null;
     };
     canvas.addEventListener('pointerdown', (event) => {
+      // A first finger means no other is down. Phones sometimes lose the end of a touch, and a finger kept by mistake
+      // would turn every drag into a pinch around it.
+      if (event.isPrimary) pointers.clear();
       canvas.setPointerCapture(event.pointerId);
       this.flight = null;
       if (pointers.size === 0) travelled = 0;
@@ -737,11 +740,13 @@ export class GlobeMap {
       if (before && after) {
         if (two?.kind === 'unknown') {
           const [a, b] = [...pointers.values()].map((p, i) => ({ x: p.x - two!.from[i]!.x, y: p.y - two!.from[i]!.y })) as [{ x: number; y: number }, { x: number; y: number }];
-          if (Math.max(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)) < 2 * CLICK_DISTANCE) return;
-          // One finger reports before the other, so the second may not have moved yet.
+          const [least, most] = [Math.min(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)), Math.max(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y))];
+          if (most < 2 * CLICK_DISTANCE) return;
           const level = Math.abs(Math.sin(after.angle)) < 0.6;
           const along = [a, b].every((p) => Math.abs(p.y) >= Math.abs(p.x)) && a.y * b.y > 0;
-          if (!along && level && Math.min(Math.hypot(a.x, a.y), Math.hypot(b.x, b.y)) < 2) return;
+          // One finger reports before the other, so the second may not have moved yet. A finger held still never
+          // moves, though, so the wait ends once the other has gone far.
+          if (!along && level && least < 2 && most < 6 * CLICK_DISTANCE) return;
           two.kind = level && along ? 'lean' : 'pinch';
         }
         if (two?.kind === 'lean') {
@@ -765,6 +770,7 @@ export class GlobeMap {
       if (place) this.events.onPick(place, (this.city && this.gpu?.city?.landmarkAt(this.view, x, y)) || null);
     }, { signal });
     canvas.addEventListener('pointercancel', (event) => pointers.delete(event.pointerId), { signal });
+    canvas.addEventListener('lostpointercapture', (event) => pointers.delete(event.pointerId), { signal });
     canvas.addEventListener('wheel', (event) => {
       event.preventDefault();
       // Firefox counts lines, other browsers pixels.
