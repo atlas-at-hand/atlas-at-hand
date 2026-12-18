@@ -16,7 +16,6 @@ const stoneOf = (colour: Stone = 'red', material: number = MATERIAL.blocks): Sur
 const tinted = (base: Surface, colour: Colour): Surface => ({ ...base, colour });
 const MARBLE: Surface = { material: MATERIAL.plain, colour: COLOURS.white };
 const TERRACE: Surface = { ...S.paving, colour: [206, 190, 166] };
-const SHADE: Surface = { material: MATERIAL.plain, colour: [96, 70, 58] };
 
 /** Points of a ring with `sides` corners, the first one at the back left like `rectangle`'s. */
 function ring(sides: number, r: number, x = 0, y = 0): Flat[] {

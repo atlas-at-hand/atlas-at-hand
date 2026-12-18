@@ -408,7 +408,7 @@ export class RegionLayer {
     const areaVertices = buffer(gl.ARRAY_BUFFER, mesh.fill.vertices);
     pointVertex(gl, 0, 0, VERTEX_FLOATS * FLOAT);
     // Four bytes each: ANGLE would copy attributes of two bytes into four anyway, and keep both.
-    buffer(gl.ARRAY_BUFFER, Uint32Array.from(mesh.fill.shapes));
+    buffer(gl.ARRAY_BUFFER, new Uint32Array(mesh.fill.shapes));
     gl.enableVertexAttribArray(1);
     gl.vertexAttribIPointer(1, 1, gl.UNSIGNED_INT, 0, 0);
     buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.fill.indices);

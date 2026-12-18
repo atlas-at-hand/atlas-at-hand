@@ -423,7 +423,8 @@ function block(out: { sloped: Bytes; flat: Bytes }, rings: Flat[][], house: Hous
   // The direction in steps of a 256th of a right angle, since a rectangle turned by a right angle is the same one.
   const turn = Math.atan2(box.along[1], box.along[0]) / (Math.PI / 2);
   let steps = Math.round((turn - Math.floor(turn)) * 256);
-  const swap = (Math.floor(turn) & 1) !== 0 !== (steps === 256);
+  const [odd, whole] = [(Math.floor(turn) & 1) !== 0, steps === 256];
+  const swap = odd !== whole;
   if (swap) halves = [halves[1], halves[0]];
   steps %= 256;
   const { roof, foot, low, rise, slope, from, to } = house;

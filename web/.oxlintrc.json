@@ -1,0 +1,77 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "unicorn/no-useless-spread": "off",
+    "eslint/no-restricted-properties": [
+      "error",
+      {
+        "object": "Int8Array",
+        "property": "from",
+        "message": "Use new Int8Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Uint8Array",
+        "property": "from",
+        "message": "Use new Uint8Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Uint8ClampedArray",
+        "property": "from",
+        "message": "Use new Uint8ClampedArray(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Int16Array",
+        "property": "from",
+        "message": "Use new Int16Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Uint16Array",
+        "property": "from",
+        "message": "Use new Uint16Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Int32Array",
+        "property": "from",
+        "message": "Use new Int32Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Uint32Array",
+        "property": "from",
+        "message": "Use new Uint32Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Float16Array",
+        "property": "from",
+        "message": "Use new Float16Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Float32Array",
+        "property": "from",
+        "message": "Use new Float32Array(source), or fill it in a loop: from with a function is many times slower."
+      },
+      {
+        "object": "Float64Array",
+        "property": "from",
+        "message": "Use new Float64Array(source), or fill it in a loop: from with a function is many times slower."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.ts",
+        "e2e/**"
+      ],
+      "rules": {
+        "eslint/no-restricted-properties": "off"
+      }
+    }
+  ]
+}
