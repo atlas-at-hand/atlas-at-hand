@@ -4,6 +4,7 @@
 import { CITIES } from '../city/cities';
 import type { Camera } from '../state/mapState';
 import { CityLayer, presence } from './cityLayer';
+import { PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
@@ -67,8 +68,8 @@ const FRAGMENTS = {
 };
 type Pass = keyof typeof FRAGMENTS;
 
-/** Grids kept on the GPU, so going back to a date is instant. */
-const GRIDS = 15;
+/** Grids kept on the GPU, so going back to a date is instant. Each takes up to 12 MB. */
+const GRIDS = PHONE ? 6 : 15;
 /** Pixel ratios above 2 cost time and show little. */
 const MAX_PIXEL_RATIO = 2;
 /** A press that moves less than this, in CSS pixels, is a click. */

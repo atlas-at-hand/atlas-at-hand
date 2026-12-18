@@ -3,6 +3,7 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
+import { PHONE } from './phone';
 import { WETLAND, YARDS_AROUND } from '../city/ages';
 import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
@@ -15,7 +16,7 @@ import { type CityIndex, shownIn, type TileEntry } from '../city/model';
 import { type CityShapes, type Run, WAY_STRIDE } from '../city/shapes';
 import { SOLID_STRIDE } from '../city/solids';
 import { ROOF_STRIDE, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
-import { compile, type Device, loadImage, type Program } from './device';
+import { compile, type Device, decodeImage, loadBlob, type Program } from './device';
 import { FULL_VERTEX } from './shaders';
 import { unproject, type View } from './view';
 
@@ -29,7 +30,9 @@ const TREES_WITHIN = 5_000;
 /** Between these heights the atlas's own landscape takes over from the country around the city. */
 const COUNTRY_GOES = [9_000, 26_000] as const;
 const COVER_ROWS = 24;
-const SHADE_CELLS = 2048;
+const SHADE_CELLS = PHONE ? 1024 : 2048;
+/** Thrown when the layer is gone or the GPU lost while pictures load. */
+const GONE = new Error('gone');
 const SAMPLES = 4;
 /** While the map moves the city's picture has at most this many pixels, and once it rests as many as the canvas. */
 const MOVING_PIXELS = 2.0e6;
@@ -37,6 +40,8 @@ const MOVING_PIXELS = 2.0e6;
 const REST = 130;
 /** Files asked for at the same time. */
 const AT_ONCE = 4;
+/** Loaded houses may take this much more than the room for houses still to load. */
+const KEEP = 1.2;
 /** From the west-south-west, as on a late afternoon in summer. */
 const SUN: Vector = (() => {
   const [azimuth, altitude] = [(248 * Math.PI) / 180, (41 * Math.PI) / 180];
@@ -146,7 +151,6 @@ export class CityLayer {
   private lit: string | null = null;
   private started = false;
   private gone = false;
-  private readonly small = matchMedia('(pointer: coarse)').matches;
 
   static async create(device: Device, city: City, url: string, files: (path: string) => string, changed: () => void, failed: (error: unknown) => void): Promise<CityLayer> {
     const names = Object.keys(PROGRAMS) as Name[];
@@ -353,36 +357,57 @@ export class CityLayer {
   }
 
   private async load(): Promise<void> {
+    const made: WebGLTexture[] = [];
     try {
       const shapes = await this.client.index(this.indexUrl);
       const { index } = shapes;
       const before = [...new Set((index.shores ?? []).map(({ path }) => path))];
-      const [ground, inner, cover, land, ...earlier] = await Promise.all([index.ground, index.inner_ground, index.cover, index.land, ...before].map((path) => loadImage(this.files(path))));
-      if (this.gone || this.device.gl.isContextLost()) return;
-      this.made = this.upload(shapes, ground!, inner!, cover!, land!, new Map(before.map((path, i) => [path, earlier[i]!])));
+      const [ground, inner, cover, land, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, index.cover, index.land, ...before].map((path) => loadBlob(this.files(path))),
+      );
+      // Decoded one at a time, each closed once it is used, so that a phone never holds all the decoded pictures at once.
+      const open = async <T>(blob: Blob, use: (image: ImageBitmap) => T): Promise<T> => {
+        const image = await decodeImage(blob);
+        try {
+          if (this.gone || this.device.gl.isContextLost()) throw GONE;
+          return use(image);
+        } finally {
+          image.close();
+        }
+      };
+      const picture = (filter: number) => (image: ImageBitmap) => {
+        const { gl } = this.device;
+        made.push(this.stored(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image), filter));
+        return made.at(-1)!;
+      };
+      const heights = { all: await open(ground!, (image) => decode(image, index)), inner: await open(inner!, (image) => decode(image, index)) };
+      const { gl } = this.device;
+      const pictures = { cover: await open(cover!, picture(gl.NEAREST)), land: await open(land!, picture(gl.LINEAR)) };
+      const shores = new Map<string, WebGLTexture>();
+      for (const [i, path] of before.entries()) shores.set(path, await open(earlier[i]!, picture(gl.LINEAR)));
+      this.made = this.upload(shapes, heights, pictures, (index.shores ?? []).map(({ path }) => shores.get(path)!));
     } catch (error) {
-      if (!this.gone) this.failed(error);
+      if (!this.device.gl.isContextLost()) for (const texture of made) this.device.gl.deleteTexture(texture);
+      if (!this.gone && error !== GONE) this.failed(error);
     }
     this.changed();
   }
 
-  private upload({ index, solids, runs, ways }: CityShapes, ground: ImageBitmap, inner: ImageBitmap, cover: ImageBitmap, land: ImageBitmap, earlier: ReadonlyMap<string, ImageBitmap>): Made {
+  /** A texture made by `make`, with its filter, clamped at its edges. */
+  private stored(make: () => void, filter: number): WebGLTexture {
     const { gl } = this.device;
-    const heights = { all: decode(ground, index), inner: decode(inner, index) };
-    const texture = (make: () => void, filter: number) => {
-      const made = gl.createTexture();
-      this.device.bind('stored', made);
-      make();
-      for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, filter);
-      for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-      return made;
-    };
-    const numbers = ({ cells, metres }: Heights) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cells, cells, 0, gl.RED, gl.FLOAT, metres), gl.LINEAR);
-    const picture = (image: ImageBitmap, filter: number) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image), filter);
-    const textures = { ground: numbers(heights.all), innerGround: numbers(heights.inner), cover: picture(cover, gl.NEAREST), land: picture(land, gl.LINEAR) };
-    const pictures = new Map([...earlier].map(([path, image]) => [path, picture(image, gl.LINEAR)]));
-    const shores = (index.shores ?? []).map(({ path }) => pictures.get(path)!);
-    for (const image of [ground, inner, cover, land, ...earlier.values()]) image.close();
+    const texture = gl.createTexture();
+    this.device.bind('stored', texture);
+    make();
+    for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, filter);
+    for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
+    return texture;
+  }
+
+  private upload({ index, solids, runs, ways }: CityShapes, heights: Made['heights'], pictures: Record<'cover' | 'land', WebGLTexture>, shores: WebGLTexture[]): Made {
+    const { gl } = this.device;
+    const numbers = ({ cells, metres }: Heights) => this.stored(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cells, cells, 0, gl.RED, gl.FLOAT, metres), gl.LINEAR);
+    const textures = { ground: numbers(heights.all), innerGround: numbers(heights.inner), ...pictures };
 
     const buffers: WebGLBuffer[] = [];
     const buffer = () => {
@@ -429,14 +454,22 @@ export class CityLayer {
   private wantTiles(eye: Eye): Tile[] {
     if (eye.height > HOUSES_BELOW * 1.3) return [];
     const { index } = this.made!;
-    const far = Math.min(this.small ? 7_500 : 14_000, Math.max(3_500, eye.height * 3.2));
+    const far = Math.min(PHONE ? 7_500 : 14_000, Math.max(3_500, eye.height * 3.2));
     const wanted = index.tiles
       .map((entry) => ({ entry, away: Math.max(0, Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], (entry.low + entry.high) / 2 - eye.at[2]) - index.tile * 0.7) }))
       .filter(({ entry, away }) => away < Math.max(far, eye.height) && sees(eye, entry.x, entry.y, (entry.low + entry.high) / 2, index.tile * 0.75 + (entry.high - entry.low) / 2))
       .sort((a, b) => a.away - b.away);
+    // The nearest tiles that fit in the room, those not yet loaded by the size of tiles loaded so far. A loaded tile
+    // keeps a little more room, so that one larger than expected is not dropped and asked for again.
+    const room = (PHONE ? 96 : 420) * 2 ** 20;
+    const loaded = [...this.tiles.values()];
+    const perBuilding = loaded.reduce((sum, t) => sum + t.bytes, 0) / Math.max(1, loaded.reduce((sum, t) => sum + t.entry.buildings, 0));
     const out: Tile[] = [];
+    let held = 0;
     for (const { entry } of wanted) {
       const tile = this.tiles.get(entry.path);
+      held += tile?.bytes ?? entry.buildings * perBuilding;
+      if (held > (tile ? room * KEEP : room)) break;
       if (tile) {
         tile.used = this.frame;
         out.push(tile);
@@ -444,10 +477,9 @@ export class CityLayer {
         void this.fetchTile(entry);
       }
     }
-    const room = (this.small ? 130 : 420) * 2 ** 20;
     let total = [...this.tiles.values()].reduce((sum, tile) => sum + tile.bytes, 0);
     for (const tile of [...this.tiles.values()].sort((a, b) => a.used - b.used)) {
-      if (total <= room || tile.used === this.frame) break;
+      if (total <= room * KEEP || tile.used === this.frame) break;
       total -= tile.bytes;
       this.dropTile(tile);
     }
@@ -633,7 +665,7 @@ export class CityLayer {
     set(program);
     for (const { entry, trees, treeCount } of tiles) {
       const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2] - (this.made?.index.base ?? 0));
-      if (treeCount === 0 || away > TREES_WITHIN * (this.small ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
+      if (treeCount === 0 || away > TREES_WITHIN * (PHONE ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
       gl.uniform2f(program.at('tile'), entry.x, entry.y);
       gl.bindVertexArray(trees);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, this.crown.corners, treeCount);

@@ -271,7 +271,15 @@ export async function compile(gl: WebGL2RenderingContext, vertex: string, fragme
 
 /** Fetch an image of numbers and decode it off the main thread, keeping its bytes exactly as stored. */
 export async function loadImage(url: string): Promise<ImageBitmap> {
+  return decodeImage(await loadBlob(url));
+}
+
+export async function loadBlob(url: string): Promise<Blob> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
-  return createImageBitmap(await response.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  return response.blob();
+}
+
+export function decodeImage(blob: Blob): Promise<ImageBitmap> {
+  return createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 }
