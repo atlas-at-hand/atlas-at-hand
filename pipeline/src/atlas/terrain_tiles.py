@@ -45,7 +45,9 @@ from atlas.paths import SOURCES_DIR, data_dir
 from atlas.terrain import GEBCO_SOURCE_ID, afloat, gebco_bases, upsample_nearest, write_float_cog
 
 TILE = 450
+# Enough for the mipmap levels a tile has on the GPU: MIPMAPS in web/src/gl/terrain.ts.
 BORDER = 3
+MIPMAPS = 3
 LEVELS = 4
 # Cells of the 30 arc-second grid per cell of each overview, coarse first: 20 and 10 arc-minutes.
 OVERVIEWS = (40, 20)
