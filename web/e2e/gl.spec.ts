@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
     const path = new URL(route.request().url()).pathname.replace('/data/gl-case/', '');
     if (!existsSync(file(path))) return route.fulfill({ status: 404 });
     return route.fulfill({
-      contentType: path.endsWith('.json') ? 'application/json' : 'image/webp',
+      contentType: path.endsWith('.json') ? 'application/json' : path.endsWith('.gz') ? 'application/gzip' : 'image/webp',
       body: readFileSync(file(path)),
     });
   });
@@ -250,6 +250,10 @@ function area(land: '0' | '1', classes: string, rows: [number, number], columns:
 }
 
 test('the landscape shows ground, sea and ice of the date', async ({ page }) => {
+  await expectLandscape(page);
+});
+
+async function expectLandscape(page: Page): Promise<void> {
   test.slow();
   const at = async ([lat, lon]: [number, number], layers: string) => {
     await open(page, `&t=-19999&lat=${lat}&lon=${lon}&h=4000000&mode=flat&layers=${layers}`);
@@ -276,7 +280,7 @@ test('the landscape shows ground, sea and ice of the date', async ({ page }) => 
   // Without the ice layer, what would be there without ice.
   const bare = await at(glacier, 'biome');
   expect(Math.min(bare.red, bare.green, bare.blue)).toBeLessThan(100);
-});
+}
 
 test('a lake of the date covers the land below its level, and only then', async ({ page }) => {
   // Land in the corner that has a lake at 21 ka (write_case in test_terrain_tiles.py), away from the edges of its cells.
@@ -295,7 +299,7 @@ test('a lake of the date covers the land below its level, and only then', async 
   expect(await blue(wet, 1950)).toBe(false);
 });
 
-test('a reservoir shows only on dates after its dam', async ({ page }) => {
+async function expectReservoirAfterItsDam(page: Page): Promise<void> {
   const [lat, lon] = area('1', '1', [0, 27], [15, 37]);
   const blue = async (year: number) => {
     await open(page, `&t=${year}&lat=${lat}&lon=${lon}&h=3000000&mode=flat&layers=biome`);
@@ -305,6 +309,22 @@ test('a reservoir shows only on dates after its dam', async ({ page }) => {
   };
   expect(await blue(-19999)).toBe(false);
   expect(await blue(1950)).toBe(true);
+}
+
+test('a reservoir shows only on dates after its dam', async ({ page }) => {
+  await expectReservoirAfterItsDam(page);
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true });
+
+  test('the satellite picture stays compressed, with its dry land and the years of dams', async ({ page }) => {
+    const compressed: string[] = [];
+    page.on('request', (request) => void (request.url().endsWith('.astc.gz') && compressed.push(request.url())));
+    await expectLandscape(page);
+    await expectReservoirAfterItsDam(page);
+    expect(compressed.length).toBeGreaterThan(0);
+  });
 });
 
 test('sea ice covers the sea of the date and stops at its coast', async ({ page }) => {

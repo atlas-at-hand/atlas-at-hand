@@ -1,5 +1,6 @@
 // WebGL2 helpers: the context, shader programs, and textures that hold numbers.
 
+import { PHONE } from './phone';
 import { DECODE_FRAGMENT, FULL_VERTEX, ICE_SHARE_FRAGMENT } from './shaders';
 
 /** Pixels copied to the GPU in one go. Larger images go up over several frames, so none takes 50 ms. */
@@ -9,7 +10,7 @@ const UPLOAD_PIXELS = 1_200_000;
 export const UNITS = {
   overview: 0, tiles: 1, pages: 2, grid: 3, ice: 4, ramp: 5, stored: 6, colours: 7, holders: 8, drawn: 9, marks: 10,
   marksBefore: 11, pictureOverview: 12, pictureTiles: 13, picturePages: 14, change: 15, present: 16, shares: 17, wild: 18,
-  ground: 19, innerGround: 20, cover: 21, land: 22, shade: 23, picture: 24, shore: 25,
+  ground: 19, innerGround: 20, cover: 21, land: 22, shade: 23, picture: 24, shore: 25, pictureOpacity: 26,
 } as const;
 export type Sampler = keyof typeof UNITS;
 
@@ -34,9 +35,22 @@ const ICE_ROWS = 600;
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
+/**
+ * What an array of tiles holds: heights, colours, or the colours and the opacity of compressed tiles
+ * (pipeline/src/atlas/compressed.py). Those are ASTC 6 x 6, 16 bytes per block of 6 x 6 pixels
+ * (WEBGL_compressed_texture_astc), and EAC R11, 8 bytes per block of 4 x 4 (WEBGL_compressed_texture_etc).
+ */
+export type TileFormat = 'heights' | 'colours' | 'astc' | 'opacity';
+export const COMPRESSED = {
+  astc: { format: 0x93b4, block: 6, bytes: 16 },
+  opacity: { format: 0x9270, block: 4, bytes: 8 },
+} as const;
+
 export class Device {
   readonly nothing: WebGLVertexArrayObject;
   private readonly anisotropy: { name: number; value: number } | null;
+  /** Whether tiles of colour can stay compressed on the GPU, at 0.94 bytes a pixel instead of 4. */
+  readonly compressed: boolean;
 
   static async create(gl: WebGL2RenderingContext): Promise<Device> {
     // Half-float targets let the GPU decode heights and build their mipmaps.
@@ -53,6 +67,9 @@ export class Device {
       value: Math.min(8, gl.getParameter(filter.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number),
     };
     this.nothing = gl.createVertexArray();
+    // Computers have the memory, and their tiles in WebP are several times smaller to download.
+    this.compressed = PHONE && typeof DecompressionStream === 'function'
+      && gl.getExtension('WEBGL_compressed_texture_astc') !== null && gl.getExtension('WEBGL_compressed_texture_etc') !== null;
   }
 
   bind(unit: Sampler, texture: WebGLTexture, target: number = this.gl.TEXTURE_2D): void {
@@ -145,12 +162,13 @@ export class Device {
     return { texture, width, height };
   }
 
-  /** An empty array of square tiles of heights or colours, with `levels` mipmap levels each. */
-  tileArray(size: number, layers: number, levels: number, colours: boolean): WebGLTexture {
+  /** An empty array of square tiles, with `levels` mipmap levels each. */
+  tileArray(size: number, layers: number, levels: number, kind: TileFormat): WebGLTexture {
     const { gl } = this;
     const texture = gl.createTexture();
     this.bind('tiles', texture, gl.TEXTURE_2D_ARRAY);
-    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, colours ? gl.RGBA8 : gl.R16F, size, size, layers);
+    const format = kind === 'heights' ? gl.R16F : kind === 'colours' ? gl.RGBA8 : COMPRESSED[kind].format;
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, levels, format, size, size, layers);
     this.filter(gl.TEXTURE_2D_ARRAY, gl.CLAMP_TO_EDGE);
     return texture;
   }
@@ -186,6 +204,21 @@ export class Device {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(from);
     gl.deleteFramebuffer(to);
+  }
+
+  /** Copy a compressed tile into a layer: its colours' mipmap levels, then its opacity's, one after the other in `data`. */
+  compressedTile(data: Uint8Array, colours: WebGLTexture, opacity: WebGLTexture, layer: number, size: number, levels: number): void {
+    const { gl } = this;
+    let offset = 0;
+    for (const [array, kind] of [[colours, 'astc'], [opacity, 'opacity']] as const) {
+      this.bind('tiles', array, gl.TEXTURE_2D_ARRAY);
+      for (let level = 0; level < levels; level++) {
+        const side = size >> level;
+        const length = Math.ceil(side / COMPRESSED[kind].block) ** 2 * COMPRESSED[kind].bytes;
+        gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, level, 0, 0, layer, side, side, 1, COMPRESSED[kind].format, data, offset, length);
+        offset += length;
+      }
+    }
   }
 
   /** A one-row colour texture. */
@@ -278,6 +311,16 @@ export async function loadBlob(url: string): Promise<Blob> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
   return response.blob();
+}
+
+/** Fetch a compressed tile, which the pipeline gzips, and unpack it. A server may have unpacked it already. */
+export async function loadCompressed(url: string): Promise<Uint8Array> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes;
+  const unpacked = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(unpacked).arrayBuffer());
 }
 
 export function decodeImage(blob: Blob): Promise<ImageBitmap> {

@@ -15,8 +15,11 @@ const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle
 const context = await browser.newContext({ ...devices['iPhone 13'] });
 
 await context.addInitScript(() => {
-  /** Bytes a texel or sample takes, by internal format. */
-  const SIZE = { 0x8058: 4, 0x822f: 4, 0x822d: 2, 0x881a: 8, 0x81a6: 4, 0x8232: 2, 0x8238: 2, 0x8229: 1, 0x822b: 2, 0x8d48: 1, 0x88f0: 4 };
+  /** Bytes a texel or sample takes, by internal format. ASTC 6 x 6 takes 16 bytes per block of 6 x 6, EAC R11 8 per 4 x 4. */
+  const SIZE = {
+    0x8058: 4, 0x822f: 4, 0x822d: 2, 0x881a: 8, 0x81a6: 4, 0x8232: 2, 0x8238: 2, 0x8229: 1, 0x822b: 2, 0x8d48: 1, 0x88f0: 4,
+    0x93b4: 16 / 36, 0x9270: 0.5,
+  };
   const held = { texture: new Map(), buffer: new Map(), renderbuffer: new Map() };
   window.__held = held;
   const ids = new WeakMap();

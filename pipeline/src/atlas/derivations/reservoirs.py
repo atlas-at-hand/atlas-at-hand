@@ -23,7 +23,9 @@ from atlas.sources import SourceRecord, get_source
 
 # The dates of the landscape that can have reservoirs, and how far the picture's opacity falls short of full, from 0 to 1,
 # where a dam was built by then but not by the date before. Earlier dams fall shorter, so each date shows all above a threshold.
-SHORT = {1900: 1.0, 1950: 0.75, 2004: 0.5}
+# The opacities 0, 83 and 158, with full (255) and landscape.DRY (128), are levels of one block of EAC R11 (base 128,
+# table 13, multiplier 15 in atlas.compressed), so the compressed tiles hold them side by side to within 0.4 of a step.
+SHORT = {1900: 1.0, 1950: 172 / 255, 2004: 97 / 255}
 # Where a date's water begins, for the latest of them. For the others it is where the next date's is whole.
 FIRST = 0.1
 # Dams before this year stay, such as the old tanks of Sri Lanka.

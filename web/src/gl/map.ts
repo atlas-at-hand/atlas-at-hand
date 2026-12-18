@@ -444,7 +444,7 @@ export class GlobeMap {
     // On a phone the satellite picture's finer overview, 12 MB, gives way to its tiles, which have their room already.
     if (picture && PHONE) index.overviews = index.overviews.slice(0, 1);
     const store = (gpu[picture ? 'pictures' : 'store'] ??=
-      new TileStore(gpu.device, index.tile, index.border, () => this.redraw(), picture ? PICTURE : HEIGHTS));
+      new TileStore(gpu.device, index.tile, index.border, () => this.redraw(), picture ? PICTURE : HEIGHTS, !!index.compressed_tiles));
     if (store.tile !== index.tile || store.border !== index.border) {
       throw new Error('terrain sets must use tiles of one size');
     }
@@ -633,6 +633,7 @@ export class GlobeMap {
     gl.uniform1f(pass.at('pictureCells'), picture.index.tile);
     gl.uniform1f(pass.at('pictureBorder'), picture.index.border);
     gl.uniform1f(pass.at('pictureRows'), picture.index.rows);
+    gl.uniform1i(pass.at('pictureApart'), picture.compressed ? 1 : 0);
   }
 
   /** Start a program and tell it which place each pixel shows. */
