@@ -20,6 +20,7 @@ export function About() {
         </li>
         <li><a href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer">{t('aboutContribute')}</a></li>
         <li><a href={REPOSITORY} target="_blank" rel="noreferrer">{t('aboutSource')}</a></li>
+        <li><a href={`${REPOSITORY}/blob/main/PRIVACY.md`} target="_blank" rel="noreferrer">{t('aboutPrivacy')}</a></li>
       </ul>
       <p className="credit">{t('aboutCredit')} {t('aboutLicence')}</p>
     </details>

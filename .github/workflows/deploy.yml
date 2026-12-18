@@ -50,6 +50,8 @@ jobs:
       - name: Build for the published release
         run: |
           export VITE_RELEASE="$(jq -r .release published.json)" VITE_DATA_URL="$(jq -r .data published.json)"
+          # Visits are counted on atlasathand.com only, not on previews.
+          if [ "$BRANCH" = main ]; then export ATLAS_ANALYTICS="$(jq -r '.analytics // empty' published.json)"; fi
           pnpm build
           test -s dist/_headers
       - id: deploy
@@ -67,6 +69,9 @@ jobs:
           # The page, with its security headers, and the release's catalogue, readable from the site.
           for i in 1 2 3 4 5 6; do curl -sf -o /dev/null "$SITE/" && break; sleep 10; done
           curl -sfI "$SITE/" | grep -i '^content-security-policy:'
+          if [ "$BRANCH" = main ] && jq -e .analytics published.json > /dev/null; then
+            curl -sf "$SITE/" | grep -q 'static.cloudflareinsights.com/beacon.min.js'
+          fi
           data="$(jq -r .data published.json)/$(jq -r .release published.json)/catalogue.json"
           curl -sf -o /dev/null -H "Origin: https://atlasathand.com" -D - "$data" | grep -i '^access-control-allow-origin: https://atlasathand.com'
       - name: Give the preview's address on the pull request

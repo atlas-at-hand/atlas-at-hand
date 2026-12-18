@@ -1,18 +1,22 @@
-// What a published build adds for Cloudflare Pages: the headers of every page, and hints that let the browser reach the
-// data sooner. Only a build with VITE_DATA_URL is published (.github/workflows/deploy.yml); the dev server needs none.
+// What a published build adds for Cloudflare Pages: the headers of every page, hints that let the browser reach the
+// data sooner, and on atlasathand.com Cloudflare's visit counter. Only a build with VITE_DATA_URL is published
+// (.github/workflows/deploy.yml); the dev server needs none.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
+/** Cloudflare Web Analytics, which counts visits without cookies. It reports to cloudflareinsights.com. */
+export const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
+
 /** The content security policy: scripts only from the site, data only from the data address, no frames. */
-export function policy(dataOrigin: string, scriptHashes: string[]): string {
+export function policy(dataOrigin: string, scriptHashes: string[], counted = false): string {
   return [
     "default-src 'self'",
-    `script-src 'self' ${scriptHashes.map((hash) => `'sha256-${hash}'`).join(' ')}`,
+    ["script-src 'self'", ...scriptHashes.map((hash) => `'sha256-${hash}'`), ...(counted ? [BEACON] : [])].join(' '),
     "style-src 'self'",
     `img-src 'self' data: blob: ${dataOrigin}`,
-    `connect-src 'self' ${dataOrigin}`,
+    ["connect-src 'self'", dataOrigin, ...(counted ? ['https://cloudflareinsights.com'] : [])].join(' '),
     "worker-src 'self' blob:",
     "font-src 'self'",
     "object-src 'none'",
@@ -28,10 +32,10 @@ export function inlineScriptHashes(html: string): string[] {
   return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, body]) => createHash('sha256').update(body!).digest('base64'));
 }
 
-/** Cloudflare Pages' _headers file. */
+/** Cloudflare Pages' _headers file. The policy allows the counter only on a page that loads it. */
 export function headers(dataOrigin: string, html: string): string {
   return `/*
-  Content-Security-Policy: ${policy(dataOrigin, inlineScriptHashes(html))}
+  Content-Security-Policy: ${policy(dataOrigin, inlineScriptHashes(html), html.includes(BEACON))}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()
@@ -47,6 +51,8 @@ export function headers(dataOrigin: string, html: string): string {
 export function published(): Plugin {
   const data = process.env.VITE_DATA_URL;
   const release = process.env.VITE_RELEASE;
+  // The site's token in Web Analytics, given only when building for atlasathand.com.
+  const analytics = process.env.ATLAS_ANALYTICS;
   let outDir = 'dist';
   return {
     name: 'atlas-published',
@@ -60,6 +66,9 @@ export function published(): Plugin {
         return [
           { tag: 'link', attrs: { rel: 'preconnect', href: new URL(data).origin, crossorigin: '' }, injectTo: 'head' },
           { tag: 'link', attrs: { rel: 'preload', href: `${data.replace(/\/$/, '')}/${release}/catalogue.json`, as: 'fetch', crossorigin: '' }, injectTo: 'head' },
+          ...(analytics
+            ? [{ tag: 'script', attrs: { defer: true, src: BEACON, 'data-cf-beacon': JSON.stringify({ token: analytics }) }, injectTo: 'body' as const }]
+            : []),
         ];
       },
     },

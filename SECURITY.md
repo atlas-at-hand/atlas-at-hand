@@ -1,6 +1,6 @@
 # Security
 
-Atlas at hand is a static site on Cloudflare Pages, with its data in Cloudflare R2. It has no server, accounts or cookies of its own. It keeps a few settings in the browser's local storage.
+Atlas at hand is a static site on Cloudflare Pages, with its data in Cloudflare R2. It has no server, accounts or cookies of its own. It keeps a few settings in the browser's local storage. [PRIVACY.md](PRIVACY.md) says what Cloudflare sees.
 
 ## What to report
 

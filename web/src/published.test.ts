@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { headers, inlineScriptHashes } from '../published';
+import { BEACON, headers, inlineScriptHashes } from '../published';
 
 describe('the headers of a published build', () => {
   const html = '<head><script>document.documentElement.dataset.theme = "dark";</script><script type="module" src="/assets/a.js"></script></head>';
@@ -16,6 +16,14 @@ describe('the headers of a published build', () => {
   it('loads data only from the data address, and is never framed', () => {
     expect(text).toContain("connect-src 'self' https://data.example.org;");
     expect(text).toContain("frame-ancestors 'none'");
+  });
+
+  it('allows the visit counter only on a page that loads it', () => {
+    expect(text).not.toContain('cloudflareinsights');
+    const counted = headers('https://data.example.org', `${html}<script defer src="${BEACON}" data-cf-beacon="{}"></script>`);
+    expect(counted).toContain(`script-src 'self' 'sha256-`);
+    expect(counted).toMatch(/script-src [^;]* https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js;/);
+    expect(counted).toContain("connect-src 'self' https://data.example.org https://cloudflareinsights.com;");
   });
 
   it('keeps the app’s files for a year, since their names change with them', () => {
