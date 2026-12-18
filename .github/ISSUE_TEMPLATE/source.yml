@@ -1,0 +1,35 @@
+name: Data source
+description: Suggest an open data set the atlas should use
+title: "Source: "
+labels: [source]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The atlas publishes what it makes from its sources, so their licence must allow that: public domain, CC0, CC BY, CC BY-SA, ODbL or OGL. Data that are non-commercial (NC) or have no stated licence cannot be used.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the data
+      description: The archive or download page, ideally with a DOI.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it holds
+      description: What it covers, where and when, and what the atlas could show with it.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: As the archive states it, with a link if it is on another page.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: How it was made, how certain it is, or papers that describe it.

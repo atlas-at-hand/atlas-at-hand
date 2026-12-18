@@ -49,6 +49,7 @@ import { CameraLink, GlView } from './views/GlView';
 import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
 import { TextView } from './views/TextView';
+import { About } from './views/About';
 import { ThemeButton } from './views/ThemeButton';
 import { StoryPanel, WarList } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
@@ -384,6 +385,7 @@ export function App() {
           <h2>{t('measuring')}</h2>
           {MEASURING.map(layerRow)}
         </details>
+        <About />
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (

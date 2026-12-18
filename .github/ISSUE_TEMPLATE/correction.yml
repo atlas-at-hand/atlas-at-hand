@@ -1,0 +1,35 @@
+name: Correction
+description: A wrong coast, ice sheet, landscape, city, text or figure
+title: "Correction: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. States, borders, peoples, wars and place names come from World at War, so correct those [there](https://github.com/atlas-at-hand/world-at-war/issues/new?template=correction.yml).
+  - type: input
+    id: where
+    attributes:
+      label: Link to the map
+      description: Copy the address bar at the place and date, or use Suggest a correction on the site, which fills this in.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should be
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: At least one source a reader can open, such as a paper, a book with page numbers, a museum or archive site, or a Wikipedia article with the section.
+    validations:
+      required: true
