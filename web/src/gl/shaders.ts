@@ -5,6 +5,9 @@
 //
 // uv runs over the world: u from 180°W to 180°E, v from north to south.
 
+// No shader uses `flat`. WebGL takes a triangle's flat values from its last corner, and Metal and Direct3D from their
+// first, so ANGLE rewrites and keeps the indices of every such draw on Apple devices, and adds a geometry shader on
+// Windows. Every triangle has the same values at all its corners instead, which interpolate to themselves.
 export const HEADER = `#version 300 es
 precision highp float;
 precision highp int;

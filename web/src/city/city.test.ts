@@ -197,8 +197,8 @@ describe('shapes', () => {
     expect(all.reduce((sum, tile) => sum + tile.trees.byteLength / TREE_STRIDE, 0)).toBe(1);
   });
 
-  it('gives the three corners of every roof triangle the same flat values: seed, colour, material and normal', () => {
-    // The shaders read them as flat values, which may come from any corner (WEBGL_provoking_vertex in device.ts).
+  it('gives the three corners of every roof triangle the same values: seed, colour, material and normal', () => {
+    // The shaders interpolate them, so they must not differ between corners (HEADER in gl/shaders.ts).
     const flat = (roofs: ArrayBuffer, corner: number) => {
       const bytes = new Uint8Array(roofs, corner * ROOF_STRIDE, ROOF_STRIDE);
       return [bytes[6], bytes[7], ...bytes.subarray(12, 19)].join();
@@ -587,7 +587,7 @@ describe('shapes', () => {
     const { corners, triangles, flat } = blockShape();
     expect([corners.length / 4, flat, triangles.length]).toEqual([28, 18, 42]);
     expect(Math.max(...triangles.subarray(0, flat))).toBe(11);
-    // The face is a flat value, so the three corners of a triangle must agree on it (WEBGL_provoking_vertex in device.ts).
+    // The shaders interpolate the face, so the three corners of a triangle must agree on it (HEADER in gl/shaders.ts).
     for (let i = 0; i < triangles.length; i += 3) expect(new Set([0, 1, 2].map((k) => corners[triangles[i + k]! * 4 + 3])).size).toBe(1);
   });
 

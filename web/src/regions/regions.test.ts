@@ -152,7 +152,7 @@ describe('mesh', () => {
       .toEqual([0, marshes[0]!.run[0], lakes[0], indices.length]);
   });
 
-  it('gives the three corners of every triangle the same shape, so its flat colour is the same from any corner', () => {
+  it('gives the three corners of every triangle the same shape, so its colour is the same all over', () => {
     for (const level of LEVELS.keys()) {
       const { indices, shapes } = buildMesh(WORLD, level).fill;
       for (let i = 0; i < indices.length; i += 3) {

@@ -1,6 +1,6 @@
 # Spec: memory that grows when the map zooms out
 
-Written 2026-12-18. Part 1 is built; part 2 has a likely cause and a change, not yet measured in WebKit. It adds to `memory.md`, which says where the memory goes and what has been done.
+Written 2026-12-18. Both parts are built. Part 2 has a likely cause and a change, not yet measured in WebKit. It adds to `memory.md`, which says where the memory goes and what has been done.
 
 ## The problem
 
@@ -62,12 +62,17 @@ On the way from Rome to London, the GPU process and the page together held about
 
 Both of the note's guesses are ruled out by the same source: ANGLE converts neither our vertex attributes at these offsets nor 16- and 32-bit indices.
 
-**Built.** `Device` asks for `WEBGL_provoking_vertex` with `FIRST_VERTEX_CONVENTION_WEBGL`, which WebKit offers (`WebGLProvokingVertex.cpp`). Then ANGLE rewrites nothing. It changes no pixel only if every triangle and strip has the same `flat` values at all its corners, and it does:
+**Built.** No shader has a `flat` value any more, so ANGLE has nothing to rewrite, whatever the browser offers. Each triangle has the same values at all its corners, and a value that is the same at all three interpolates to itself. Whole numbers, such as a street's kind or a surface's material and seed, pass as floats and are rounded back. This holds because:
 - areas, lakes and marshes give each polygon its own corners with one shape number;
-- lines, dashes, strokes, moves and walls take their `flat` values from per-instance data;
+- lines, dashes, strokes, moves and walls take these values from per-instance data;
 - roofs, blocks and landmarks give each face its own corners with one normal, colour and material;
 - each street has one kind.
-Tests in `regions.test.ts` and `city.test.ts` check this for areas, roofs and blocks. Chromium and Firefox on Linux do not offer the extension, so the size of the saving has not been measured. It needs `footprint` on a Mac, before and after.
+
+Tests in `regions.test.ts` and `city.test.ts` check this for areas, roofs and blocks, and `shaders.test.ts` fails if a shader uses `flat` again.
+
+A first version asked for `WEBGL_provoking_vertex` instead. That helps only where the browser offers it. ANGLE's source shows the same cost elsewhere: on Windows, where Chrome, Edge and Firefox draw through Direct3D, a program with `flat` values gets a geometry shader on every draw (`usesGeometryShader` in `ProgramExecutableD3D.cpp`). Chrome on a Mac uses Metal as Safari does. Android's Vulkan has the last-vertex convention itself and costs nothing either way.
+
+The size of the saving has not been measured. It needs `footprint` on a Mac, before and after.
 
 ## Not now: memory while the map moves
 

@@ -67,11 +67,6 @@ export class Device {
       value: Math.min(8, gl.getParameter(filter.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number),
     };
     this.nothing = gl.createVertexArray();
-    // WebGL takes a triangle's flat values from its last corner, Metal from its first. Without this, ANGLE on Apple
-    // devices rewrites the indices of every draw with flat values, and keeps a copy for every range of an index buffer
-    // it has drawn. Every triangle and strip here has the same flat values at all its corners, so nothing drawn changes.
-    const provoking = gl.getExtension('WEBGL_provoking_vertex') as { FIRST_VERTEX_CONVENTION_WEBGL: number; provokingVertexWEBGL(mode: number): void } | null;
-    provoking?.provokingVertexWEBGL(provoking.FIRST_VERTEX_CONVENTION_WEBGL);
     // Computers have the memory, and their tiles in WebP are several times smaller to download.
     this.compressed = PHONE && typeof DecompressionStream === 'function'
       && gl.getExtension('WEBGL_compressed_texture_astc') !== null && gl.getExtension('WEBGL_compressed_texture_etc') !== null;
