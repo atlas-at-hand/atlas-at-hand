@@ -14,6 +14,12 @@ uniform mat3 look;
 // The flat map repeats past 180 degrees, so it is drawn twice, a whole turn apart.
 uniform float turn;
 
+/** The point on the unit sphere at a longitude and latitude in radians, as unit() in topology.ts. */
+vec3 sphere(vec2 lonLat) {
+  float across = cos(lonLat.y);
+  return vec3(across * cos(lonLat.x), across * sin(lonLat.x), sin(lonLat.y));
+}
+
 /** From the camera: right and up, and how far in front. On the flat map everything is at the camera's height. */
 vec3 seen(vec3 at, vec2 lonLat) {
   if (flatMap) return vec3(lonLat.x - centre.x + turn, lonLat.y - centre.y, height);
@@ -31,9 +37,8 @@ ivec2 entry(uint shape) { return ivec2(int(shape & 255u), int(shape >> 8u)); }
 `;
 
 export const AREA_VERTEX = `${HEADER}${PROJECT}${TABLES}
-layout(location = 0) in vec3 at;
-layout(location = 1) in vec2 lonLat;
-layout(location = 2) in uint shape;
+layout(location = 0) in vec2 lonLat;
+layout(location = 1) in uint shape;
 // Premultiplied colours: the rows before the change, then as many after it.
 uniform sampler2D colours;
 uniform float fade;
@@ -43,6 +48,7 @@ void main() {
   ivec2 from = entry(shape);
   ivec2 to = from + ivec2(0, textureSize(colours, 0).y / 2);
   tint = mix(texelFetch(colours, from, 0), texelFetch(colours, to, 0), fade);
+  vec3 at = sphere(lonLat);
   near = nearSide(at);
   vec3 eye = seen(at, lonLat);
   gl_Position = tint.a == 0.0 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(eye.xy * focal / (viewport * 0.5), 0.0, eye.z);
@@ -79,7 +85,8 @@ void main() {
 
 /** The ends of a segment in pixels from the middle of the view, cut where the globe turns away. */
 const SEGMENT = `
-bool segment(vec3 a, vec2 aLonLat, vec3 b, vec2 bLonLat, out vec2 from, out vec2 to, out vec2 parts) {
+bool segment(vec2 aLonLat, vec2 bLonLat, out vec2 from, out vec2 to, out vec2 parts) {
+  vec3 a = sphere(aLonLat), b = sphere(bLonLat);
   float aNear = nearSide(a), bNear = nearSide(b);
   parts = vec2(0.0, 1.0);
   if (aNear < 0.0 && bNear < 0.0) return false;
@@ -98,11 +105,9 @@ bool segment(vec3 a, vec2 aLonLat, vec3 b, vec2 bLonLat, out vec2 from, out vec2
  * different values: two owners, an owner and none, or a river that is there.
  */
 export const LINE_VERTEX = `${HEADER}${PROJECT}${TABLES}${SEGMENT}
-layout(location = 0) in vec3 a;
-layout(location = 1) in vec2 aLonLat;
-layout(location = 2) in vec3 b;
-layout(location = 3) in vec2 bLonLat;
-layout(location = 4) in uvec2 sides;
+layout(location = 0) in vec2 aLonLat;
+layout(location = 1) in vec2 bLonLat;
+layout(location = 2) in uvec2 sides;
 uniform highp isampler2D holders;
 uniform float lineWidth;
 flat out vec4 ends;
@@ -110,7 +115,7 @@ void main() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   if (texelFetch(holders, entry(sides.x), 0).r == texelFetch(holders, entry(sides.y), 0).r) return;
   vec2 from, to, parts;
-  if (!segment(a, aLonLat, b, bLonLat, from, to, parts)) return;
+  if (!segment(aLonLat, bLonLat, from, to, parts)) return;
   ends = vec4(from, to);
   vec2 along = to - from;
   float len = length(along);
@@ -156,14 +161,12 @@ void main() {
 
 /** Dashes that change between the inks of the two sides, so they read as something other than a border. */
 export const DASH_VERTEX = `${HEADER}${PROJECT}${SEGMENT}
-layout(location = 0) in vec3 a;
-layout(location = 1) in vec2 aLonLat;
-layout(location = 2) in vec3 b;
-layout(location = 3) in vec2 bLonLat;
+layout(location = 0) in vec2 aLonLat;
+layout(location = 1) in vec2 bLonLat;
 // Radians from the start of the line to both ends.
-layout(location = 4) in vec2 distances;
-layout(location = 5) in vec3 firstInk;
-layout(location = 6) in vec3 secondInk;
+layout(location = 2) in vec2 distances;
+layout(location = 3) in vec3 firstInk;
+layout(location = 4) in vec3 secondInk;
 uniform float lineWidth;
 flat out vec3 one;
 flat out vec3 two;
@@ -177,7 +180,7 @@ void main() {
   two = secondInk;
   perRadian = 1.0;
   vec2 from, to, parts;
-  if (!segment(a, aLonLat, b, bLonLat, from, to, parts)) return;
+  if (!segment(aLonLat, bLonLat, from, to, parts)) return;
   bool first = (gl_VertexID & 1) == 0;
   float side = (gl_VertexID & 2) == 0 ? -1.0 : 1.0;
   vec2 direction = to - from;
@@ -324,10 +327,10 @@ void main() {
 
 /** Ground a war's step marks, drawn into one channel each. */
 export const GROUND_VERTEX = `${HEADER}${PROJECT}
-layout(location = 0) in vec3 at;
-layout(location = 1) in vec2 lonLat;
+layout(location = 0) in vec2 lonLat;
 out float near;
 void main() {
+  vec3 at = sphere(lonLat);
   near = nearSide(at);
   vec3 eye = seen(at, lonLat);
   gl_Position = vec4(eye.xy * focal / (viewport * 0.5), 0.0, eye.z);
@@ -379,15 +382,13 @@ void main() {
 
 /** Lines with a width and dashes of their own, with round ends, so that corners are round. */
 export const STROKE_VERTEX = `${HEADER}${PROJECT}${SEGMENT}
-layout(location = 0) in vec3 a;
-layout(location = 1) in vec2 aLonLat;
-layout(location = 2) in vec3 b;
-layout(location = 3) in vec2 bLonLat;
+layout(location = 0) in vec2 aLonLat;
+layout(location = 1) in vec2 bLonLat;
 // Radians from the start of the line to both ends.
-layout(location = 4) in vec2 distances;
-layout(location = 5) in vec3 ink;
+layout(location = 2) in vec2 distances;
+layout(location = 3) in vec3 ink;
 // Its width, and the length of a dash and of the gap after it, in CSS pixels. No gap makes a solid line.
-layout(location = 6) in vec3 stroke;
+layout(location = 4) in vec3 stroke;
 uniform float pixelRatio;
 flat out vec3 tint;
 flat out vec3 drawnAs;
@@ -399,7 +400,7 @@ void main() {
   tint = ink;
   drawnAs = stroke * pixelRatio;
   vec2 from, to, parts;
-  if (!segment(a, aLonLat, b, bLonLat, from, to, parts)) return;
+  if (!segment(aLonLat, bLonLat, from, to, parts)) return;
   ends = vec4(from, to);
   vec2 way = to - from;
   float len = length(way);

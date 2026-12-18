@@ -21,12 +21,10 @@ export function turns(gl: WebGL2RenderingContext, view: View, program: Program, 
   }
 }
 
-/** A vertex's point and its longitude and latitude, at two locations in turn. */
+/** A vertex's longitude and latitude. */
 export function pointVertex(gl: WebGL2RenderingContext, location: number, offset: number, stride: number): void {
   gl.enableVertexAttribArray(location);
-  gl.vertexAttribPointer(location, 3, gl.FLOAT, false, stride, offset);
-  gl.enableVertexAttribArray(location + 1);
-  gl.vertexAttribPointer(location + 1, 2, gl.FLOAT, false, stride, offset + 3 * FLOAT);
+  gl.vertexAttribPointer(location, VERTEX_FLOATS, gl.FLOAT, false, stride, offset);
 }
 
 export class Strips {
@@ -40,14 +38,14 @@ export class Strips {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
     const stride = SEGMENT_FLOATS * FLOAT;
     pointVertex(gl, 0, 0, stride);
-    pointVertex(gl, 2, VERTEX_FLOATS * FLOAT, stride);
+    pointVertex(gl, 1, VERTEX_FLOATS * FLOAT, stride);
     let offset = 2 * VERTEX_FLOATS * FLOAT;
-    for (const [location, size] of [[4, 2], [5, 3], [6, 3]] as const) {
+    for (const [location, size] of [[2, 2], [3, 3], [4, 3]] as const) {
       gl.enableVertexAttribArray(location);
       gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride, offset);
       offset += size * FLOAT;
     }
-    for (let location = 0; location <= 6; location++) gl.vertexAttribDivisor(location, 1);
+    for (let location = 0; location <= 4; location++) gl.vertexAttribDivisor(location, 1);
     gl.bindVertexArray(null);
   }
 
@@ -80,7 +78,7 @@ export function segments(line: readonly (readonly [number, number])[], numbers: 
     const next = distance + Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
     // The flat map shows longitudes from -180 to 180, and a turn more on one side.
     const turn = Math.floor((a[0] + 180) / 360) * 360;
-    out.push(...u, (a[0] - turn) * RAD, a[1] * RAD, ...v, (b[0] - turn) * RAD, b[1] * RAD, distance, next, ...numbers);
+    out.push((a[0] - turn) * RAD, a[1] * RAD, (b[0] - turn) * RAD, b[1] * RAD, distance, next, ...numbers);
     distance = next;
   }
   return out;

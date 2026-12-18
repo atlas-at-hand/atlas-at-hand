@@ -104,7 +104,7 @@ describe('topology', () => {
 /** The area of every shape's triangles in square degrees, on the flat map. */
 function areas({ fill }: Mesh): Map<number, number> {
   const sums = new Map<number, number>();
-  const at = (i: number) => [fill.vertices[i * VERTEX_FLOATS + 3]! / RAD, fill.vertices[i * VERTEX_FLOATS + 4]! / RAD] as const;
+  const at = (i: number) => [fill.vertices[i * VERTEX_FLOATS]! / RAD, fill.vertices[i * VERTEX_FLOATS + 1]! / RAD] as const;
   for (let i = 0; i < fill.indices.length; i += 3) {
     const [a, b, c] = [at(fill.indices[i]!), at(fill.indices[i + 1]!), at(fill.indices[i + 2]!)];
     const double = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
@@ -129,7 +129,7 @@ describe('mesh', () => {
     expect(found.get(numbers.marshes)).toBeCloseTo(10 * 8, 2);
 
     const { vertices, shapes, indices } = mesh.fill;
-    const point = (i: number) => vertices.subarray(i * VERTEX_FLOATS, i * VERTEX_FLOATS + 3);
+    const point = (i: number) => unit(vertices[i * VERTEX_FLOATS]! / RAD, vertices[i * VERTEX_FLOATS + 1]! / RAD);
     let longest = 0;
     for (let i = 0; i < indices.length; i++) {
       const [a, b] = [point(indices[i]!), point(indices[i % 3 === 2 ? i - 2 : i + 1]!)];
@@ -236,10 +236,11 @@ describe('dashed treaty lines', () => {
     const size = 2 * VERTEX_FLOATS + 8;
     expect(numbers.length / size).toBe(15);
     const segment = (i: number) => [...numbers.slice(i * size, (i + 1) * size)];
-    for (let i = 1; i < 15; i++) expect(segment(i)[10]).toBeCloseTo(segment(i - 1)[11]!, 6);
-    expect((segment(14)[11]! * EARTH_RADIUS_M) / 1000).toBeCloseTo(1668, 0);
+    const [from, to] = [2 * VERTEX_FLOATS, 2 * VERTEX_FLOATS + 1];
+    for (let i = 1; i < 15; i++) expect(segment(i)[from]).toBeCloseTo(segment(i - 1)[to]!, 6);
+    expect((segment(14)[to]! * EARTH_RADIUS_M) / 1000).toBeCloseTo(1668, 0);
     expect(segment(0).slice(-6)).toEqual([1, 0, 0, 0, 0, 1]);
-    unit(10, 5).forEach((v, i) => expect(segment(14)[5 + i]).toBeCloseTo(v, 6));
+    [10, 5].forEach((degrees, i) => expect(segment(14)[VERTEX_FLOATS + i]! / RAD).toBeCloseTo(degrees, 6));
   });
 });
 
@@ -286,7 +287,7 @@ describe('peoples', () => {
     const numbers = moveSegments([{ people: PEOPLES[0]!, path: [[170, 0], [-170, 0]] }]);
     const size = 2 * VERTEX_FLOATS + 8;
     for (let i = 0; i < numbers.length; i += size) {
-      const [from, to] = [numbers[i + 3]! / RAD, numbers[i + VERTEX_FLOATS + 3]! / RAD];
+      const [from, to] = [numbers[i]! / RAD, numbers[i + VERTEX_FLOATS]! / RAD];
       expect(from).toBeGreaterThanOrEqual(-180.001);
       expect(from).toBeLessThanOrEqual(180.001);
       expect(to - from).toBeCloseTo(1, 3);

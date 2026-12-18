@@ -13,6 +13,7 @@ import { compile, type Device, type Program } from './device';
 import { ease, FADE } from './fade';
 import { GroundLayer, type StepGround } from './groundLayer';
 import { MarkLayer } from './markLayer';
+import { PHONE } from './phone';
 import { rgb } from './ramp';
 import {
   AREA_FRAGMENT, AREA_OVERLAY_FRAGMENT, AREA_VERTEX, BLUR_FRAGMENT, DASH_FRAGMENT, DASH_VERTEX, GROUND_FRAGMENT,
@@ -64,7 +65,8 @@ const DARK_VEIL = { ...VEIL, strength: 0.6, marks: 1.2 };
 const DASH = { width: 1.9, length: 6, gap: 3 };
 /** Chevrons of migrations: the strip they fit in, and about how far apart they are. */
 const MOVE = { width: 14, gap: 15 };
-const SAMPLES = 4;
+/** Samples per pixel for smooth edges. Their buffer is allocated in full, so a phone takes fewer. */
+const SAMPLES = PHONE ? 2 : 4;
 const FLOAT = 4;
 
 interface GpuMesh {
@@ -73,6 +75,8 @@ interface GpuMesh {
   lines: WebGLVertexArrayObject;
   vertices: WebGLBuffer;
   sides: WebGLBuffer;
+  /** Every buffer, for dropping the mesh. */
+  buffers: WebGLBuffer[];
   /** The numbers it was made from, which the release's regions keep anyway. */
   mesh: Mesh;
 }
@@ -279,6 +283,15 @@ export class RegionLayer {
     }
     const mesh = this.meshes.get(level) ?? [...this.meshes.values()][0];
     if (!mesh) return null;
+    // Once the level in use is there, the others go. The release's regions keep their numbers, so going back is quick.
+    if (this.meshes.has(level) && this.meshes.size > 1) {
+      for (const [other, unused] of this.meshes) {
+        if (other === level) continue;
+        this.dropMesh(unused);
+        this.meshes.delete(other);
+        this.requested.delete(other);
+      }
+    }
     const tier = waterTier(metres);
     if (this.table?.tier !== tier) this.fillTables(tier, false);
     const [width, height] = [this.device.gl.drawingBufferWidth, this.device.gl.drawingBufferHeight];
@@ -382,30 +395,40 @@ export class RegionLayer {
 
   private upload(mesh: Mesh): GpuMesh {
     const { gl } = this.device;
+    const buffers: WebGLBuffer[] = [];
     const buffer = (target: number, data: ArrayBufferView) => {
       const made = gl.createBuffer();
       gl.bindBuffer(target, made);
       gl.bufferData(target, data, gl.STATIC_DRAW);
+      buffers.push(made);
       return made;
     };
     const areas = gl.createVertexArray();
     gl.bindVertexArray(areas);
     const areaVertices = buffer(gl.ARRAY_BUFFER, mesh.fill.vertices);
     pointVertex(gl, 0, 0, VERTEX_FLOATS * FLOAT);
-    buffer(gl.ARRAY_BUFFER, mesh.fill.shapes);
-    gl.enableVertexAttribArray(2);
-    gl.vertexAttribIPointer(2, 1, gl.UNSIGNED_SHORT, 0, 0);
+    // Four bytes each: ANGLE would copy attributes of two bytes into four anyway, and keep both.
+    buffer(gl.ARRAY_BUFFER, Uint32Array.from(mesh.fill.shapes));
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribIPointer(1, 1, gl.UNSIGNED_INT, 0, 0);
     buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.fill.indices);
     const lines = gl.createVertexArray();
     gl.bindVertexArray(lines);
-    for (const location of [0, 1, 2, 3, 4]) {
+    for (const location of [0, 1, 2]) {
       gl.enableVertexAttribArray(location);
       gl.vertexAttribDivisor(location, 1);
     }
     const vertices = buffer(gl.ARRAY_BUFFER, mesh.lines.vertices);
     const sides = buffer(gl.ARRAY_BUFFER, mesh.lines.sides);
     gl.bindVertexArray(null);
-    return { areas, areaVertices, lines, vertices, sides, mesh };
+    return { areas, areaVertices, lines, vertices, sides, buffers, mesh };
+  }
+
+  private dropMesh({ areas, lines, buffers }: GpuMesh): void {
+    const { gl } = this.device;
+    gl.deleteVertexArray(areas);
+    gl.deleteVertexArray(lines);
+    for (const buffer of buffers) gl.deleteBuffer(buffer);
   }
 
   /** Segments run from each vertex to the next, so both ends read the same buffer, one vertex apart. */
@@ -414,9 +437,9 @@ export class RegionLayer {
     const stride = VERTEX_FLOATS * FLOAT;
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vertices);
     pointVertex(gl, 0, start * stride, stride);
-    pointVertex(gl, 2, (start + 1) * stride, stride);
+    pointVertex(gl, 1, (start + 1) * stride, stride);
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.sides);
-    gl.vertexAttribIPointer(4, 2, gl.UNSIGNED_SHORT, 0, start * 4);
+    gl.vertexAttribIPointer(2, 2, gl.UNSIGNED_SHORT, 0, start * 4);
   }
 
   private target(width: number, height: number, sampled: boolean): Target {

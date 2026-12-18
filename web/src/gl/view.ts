@@ -49,6 +49,14 @@ export interface View {
 
 type Vector = [number, number, number];
 
+/** Pixel ratios above 2 cost time and memory and show little. */
+const MAX_PIXEL_RATIO = 2;
+
+/** Device pixels per CSS pixel on the map and the names over it. */
+export function pixelRatio(): number {
+  return Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio);
+}
+
 export function focal({ width, height }: Viewport): number {
   return Math.min(width, height) * FOCAL;
 }

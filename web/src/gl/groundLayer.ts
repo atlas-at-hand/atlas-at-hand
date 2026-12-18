@@ -36,8 +36,8 @@ interface Pieces {
 export class GroundLayer {
   private ground: StepGround | null = null;
   private since = -Infinity;
-  /** What was made for the ground, and from which mesh. */
-  private made: { ground: StepGround; mesh: Mesh; regions: Pieces; rings: Pieces } | null = null;
+  /** What was made for the ground, and from which mesh and its buffer of vertices. */
+  private made: { ground: StepGround; mesh: Mesh; source: WebGLBuffer; regions: Pieces; rings: Pieces } | null = null;
   private readonly strokes: Strips;
   private readonly still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -76,7 +76,7 @@ export class GroundLayer {
   ): void {
     const { ground } = this;
     if (!ground || ground.grounds.length === 0) return;
-    if (this.made?.ground !== ground || this.made.mesh !== mesh) this.make(ground, mesh, vertices);
+    if (this.made?.ground !== ground || this.made.mesh !== mesh || this.made.source !== vertices) this.make(ground, mesh, vertices);
     const { gl } = this.device;
     const { ground: shape, pattern, stroke } = this.programs;
     const { regions, rings } = this.made!;
@@ -146,6 +146,7 @@ export class GroundLayer {
     this.made = {
       ground,
       mesh,
+      source: vertices,
       regions: this.pieces(vertices, sets.map((set) => (set.size > 0 ? trianglesOf(mesh, set) : []))),
       rings: this.ringPieces(own),
     };
