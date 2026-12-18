@@ -29,4 +29,15 @@ describe('the headers of a published build', () => {
   it('keeps the app’s files for a year, since their names change with them', () => {
     expect(text).toMatch(/\/assets\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
   });
+
+  it('gives World at War its own policy, in place of the atlas’s', () => {
+    expect(text).not.toContain('/world-at-war/');
+    const both = headers('https://data.example.org', html, '<script>let theme = 1;</script><script src="app.js" type="module"></script>');
+    const hash = createHash('sha256').update('let theme = 1;').digest('base64');
+    const [, own] = both.split('/world-at-war/*\n');
+    expect(own).toMatch(/^ {2}! Content-Security-Policy\n {2}Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-/);
+    expect(own).toContain(`'sha256-${hash}'`);
+    expect(own).toContain('https://fonts.gstatic.com');
+    expect(own).not.toContain('data.example.org');
+  });
 });

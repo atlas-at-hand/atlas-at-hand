@@ -12,7 +12,7 @@ It has no accounts or adverts. Every layer names its source and how certain it i
 - **Know a good open data set**, such as old city plans, sea-level records or pollen? [Suggest it](https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=source.yml).
 - **Want to change the code or the content?** [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
-States, borders, peoples and wars come from [World at War](https://github.com/atlas-at-hand/world-at-war), a project of its own that the atlas takes in. Correct them there.
+States, borders, peoples and wars come from World at War, in `world-at-war/`, which is also a site of its own at [atlasathand.com/world-at-war](https://atlasathand.com/world-at-war/).
 
 ## What is in this repository
 
@@ -20,7 +20,7 @@ States, borders, peoples and wars come from [World at War](https://github.com/at
 - `web/` is the site, with its own WebGL renderer (TypeScript and React).
 - `sources/` holds one reviewed record per data source, with its licence.
 - `content/` holds what is written by hand, one folder per city.
-- `world-at-war/` is World at War, with its history.
+- `world-at-war/` is World at War, with its history and its own site.
 - `docs/spec.md` is the specification.
 
 The data are built from the sources and published separately, so they are not in the repository.

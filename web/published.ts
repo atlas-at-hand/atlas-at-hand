@@ -2,7 +2,7 @@
 // data sooner, and on atlasathand.com Cloudflare's visit counter. Only a build with VITE_DATA_URL is published
 // (.github/workflows/deploy.yml); the dev server needs none.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
@@ -27,13 +27,41 @@ export function policy(dataOrigin: string, scriptHashes: string[], counted = fal
   ].join('; ');
 }
 
+/**
+ * World at War's own site, served at /world-at-war/. Its fonts come from Google Fonts, and it writes inline styles into
+ * the HTML it builds, so it needs a policy of its own. It reads only its own files.
+ */
+export function worldAtWarPolicy(scriptHashes: string[]): string {
+  return [
+    "default-src 'self'",
+    ["script-src 'self'", ...scriptHashes.map((hash) => `'sha256-${hash}'`)].join(' '),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "img-src 'self' data: blob:",
+    "font-src 'self' https://fonts.gstatic.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+}
+
 /** The SHA-256 of each inline script, as a content security policy names them. */
 export function inlineScriptHashes(html: string): string[] {
   return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, body]) => createHash('sha256').update(body!).digest('base64'));
 }
 
-/** Cloudflare Pages' _headers file. The policy allows the counter only on a page that loads it. */
-export function headers(dataOrigin: string, html: string): string {
+/**
+ * Cloudflare Pages' _headers file. The policy allows the counter only on a page that loads it. With World at War's page,
+ * its folder drops the atlas's policy (the "!" line) and takes its own.
+ */
+export function headers(dataOrigin: string, html: string, worldAtWarHtml?: string): string {
+  const worldAtWar = worldAtWarHtml
+    ? `
+/world-at-war/*
+  ! Content-Security-Policy
+  Content-Security-Policy: ${worldAtWarPolicy(inlineScriptHashes(worldAtWarHtml))}
+`
+    : '';
   return `/*
   Content-Security-Policy: ${policy(dataOrigin, inlineScriptHashes(html), html.includes(BEACON))}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -45,7 +73,7 @@ export function headers(dataOrigin: string, html: string): string {
 # Their names change with their contents, so a file never changes under its name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-`;
+${worldAtWar}`;
 }
 
 export function published(): Plugin {
@@ -53,6 +81,8 @@ export function published(): Plugin {
   const release = process.env.VITE_RELEASE;
   // The site's token in Web Analytics, given only when building for atlasathand.com.
   const analytics = process.env.ATLAS_ANALYTICS;
+  // World at War's built site (its dist/), which goes into /world-at-war/ of a published build.
+  const worldAtWar = process.env.ATLAS_WORLD_AT_WAR;
   let outDir = 'dist';
   return {
     name: 'atlas-published',
@@ -76,7 +106,9 @@ export function published(): Plugin {
     closeBundle() {
       if (!data) return;
       const html = readFileSync(path.join(outDir, 'index.html'), 'utf8');
-      writeFileSync(path.join(outDir, '_headers'), headers(new URL(data).origin, html));
+      if (worldAtWar) cpSync(worldAtWar, path.join(outDir, 'world-at-war'), { recursive: true });
+      const worldAtWarHtml = worldAtWar ? readFileSync(path.join(worldAtWar, 'index.html'), 'utf8') : undefined;
+      writeFileSync(path.join(outDir, '_headers'), headers(new URL(data).origin, html, worldAtWarHtml));
     },
   };
 }

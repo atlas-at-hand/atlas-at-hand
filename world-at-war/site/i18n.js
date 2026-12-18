@@ -108,7 +108,7 @@ export function applyLocale() {
   });
   document.getElementById('footerProject').innerHTML = rich('footerProject', {
     sweden: link('https://matsakelarsson.github.io/sweden-at-war/', t('footerSweden')),
-    source: link('https://github.com/atlas-at-hand/world-at-war', t('footerSource')),
+    source: link('https://github.com/atlas-at-hand/atlas-at-hand/tree/main/world-at-war', t('footerSource')),
   });
   // The correction form opens in a new tab; app.js fills in the place on the map.
   const correction = `<a class="correction" href="${correctionForm}" target="_blank" rel="noopener">${esc(t('suggestCorrection'))}</a>`;
