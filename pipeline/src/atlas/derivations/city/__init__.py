@@ -8,6 +8,8 @@ Each city is a package of its own beside this one, with its hand-written files i
 - ground.webp and inner.webp: heights (ground.py)
 - cover.webp: from when until when the ground was built on
 - land.webp: the water, and today's parks and fields
+- shores-<n>.webp: the water of earlier ages, three to a file (shores.py)
+- cover-half.webp, land-half.webp and shores-<n>-half.webp: the same with half the cells, for phones (ground.write_half)
 - tiles/<column>-<row>.bin: houses and trees with their years (buildings.py)
 """
 
@@ -115,6 +117,12 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
         "method": method, "uncertainty": uncertainty, "attribution": attribution,
         "sources": [{"name": r.name, "licence": str(r.licence), "url": r.url} for r in records],
     }
+    # Phones load the pictures of codes and distances at half size.
+    index["cover_half"] = ground.write_half(root, index["cover"], "codes")
+    index["land_half"] = ground.write_half(root, index["land"], "land")
+    if "shores" in index:
+        halves = {path: ground.write_half(root, path, "distances") for path in sorted({s["path"] for s in index["shores"]})}
+        index["shores"] = [{**s, "half": halves[s["path"]]} for s in index["shores"]]
     (root / city.id / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     product = VectorSet(
         id=city.id, layer="cities", title=title, source_id=city.id, evidence_class="derived_estimate", method=method,

@@ -1,12 +1,15 @@
 // Makes the city's shapes away from the page's own thread.
 
 import type { CityIndex } from './model';
-import { type CityShapes, shapes } from './shapes';
+import { type CityShapes, CitySolids, type MadeGroup, standsIn, strips } from './shapes';
 import { readBlocks, readTile, type TileBlocks, type TileMesh } from './tiles';
 
-/** A tile's houses as they are, or as blocks for a tile far away. */
-export type Request = { id: number; url: string; kind: 'tile' | 'blocks' | 'index' };
-export type Reply = { id: number } & ({ answer: TileMesh | TileBlocks | CityShapes } | { error: string });
+/** A tile's houses as they are, or as blocks for a tile far away; the index with the landmarks of a year; or landmarks of other years. */
+export type Request = { id: number; url: string } & ({ kind: 'tile' } | { kind: 'blocks' } | { kind: 'index'; year: number } | { kind: 'solids'; keys: number[] });
+export type Reply = { id: number } & ({ answer: TileMesh | TileBlocks | CityShapes | MadeGroup[] } | { error: string });
+
+/** The city's landmarks, kept to make the groups of other years. */
+let city: { url: string; solids: CitySolids } | null = null;
 
 async function unpacked(url: string): Promise<ArrayBuffer> {
   const response = await fetch(url);
@@ -21,7 +24,14 @@ async function unpacked(url: string): Promise<ArrayBuffer> {
 addEventListener('message', async ({ data }: MessageEvent<Request>) => {
   // The lib for pages types postMessage for windows.
   const post = postMessage as (reply: Reply, transfer?: Transferable[]) => void;
+  const moved = (groups: MadeGroup[]) => groups.map(({ solids }) => solids);
   try {
+    if (data.kind === 'solids') {
+      if (city?.url !== data.url) throw new Error(`${data.url} is not the city loaded`);
+      const made = city.solids.make(data.keys);
+      post({ id: data.id, answer: made }, moved(made));
+      return;
+    }
     const file = await unpacked(data.url);
     if (data.kind === 'tile') {
       const mesh = readTile(file);
@@ -30,8 +40,12 @@ addEventListener('message', async ({ data }: MessageEvent<Request>) => {
       const far = readBlocks(file);
       post({ id: data.id, answer: far }, [...far.groups.map((g) => g.blocks), ...far.kept.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
     } else {
-      const made = shapes(JSON.parse(new TextDecoder().decode(file)) as CityIndex);
-      post({ id: data.id, answer: made }, [made.solids, made.ways.corners, made.ways.triangles.buffer]);
+      const index = JSON.parse(new TextDecoder().decode(file)) as CityIndex;
+      const solids = new CitySolids(index);
+      city = { url: data.url, solids };
+      const made = solids.make(solids.groups.filter((group) => standsIn(data.year, group)).map(({ key }) => key));
+      const shapes: CityShapes = { index, runs: solids.runs, groups: solids.groups, made, ways: strips(index.ways) };
+      post({ id: data.id, answer: shapes }, [...moved(made), shapes.ways.corners, shapes.ways.triangles.buffer]);
     }
   } catch (error) {
     post({ id: data.id, error: error instanceof Error ? error.message : String(error) });

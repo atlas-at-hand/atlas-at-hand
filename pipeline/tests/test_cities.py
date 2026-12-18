@@ -216,6 +216,32 @@ def test_the_cover_holds_the_years_of_a_town_and_leaves_out_a_farm(tmp_path):
     assert cell(6000, 0) == cell(0, 3000) == cell(1000, 1000) == [0, 0, 0]
 
 
+def test_the_pictures_at_half_size_pick_codes_and_keep_banks_and_canals(tmp_path):
+    a, b, c, d = [10, 20, 30], [40, 50, 60], [70, 80, 90], [1, 2, 3]
+    cover = np.array([[a, a, b, c], [b, c, d, c], [a, b, d, b], [a, a, c, a]], np.uint8)
+    ground._save(tmp_path / "cover.webp", cover)
+    half = np.asarray(Image.open(tmp_path / ground.write_half(tmp_path, "cover.webp", "codes")))
+    # The codes most of the four share, the first where none do, and never a mix.
+    assert half.tolist() == [[a, c], [a, d]]
+    # Red: a bank at x = 40.5 cells, sloping two half metres a cell, and a canal one cell wide at x = 20. Alpha: strips.
+    x = np.arange(64, dtype=float)
+    red = np.clip(128 + 2 * (x - 40.5), 0, 255)
+    red[20] = 140
+    land = np.zeros((64, 64, 4), np.uint8)
+    land[..., 0] = np.rint(red)
+    land[..., 1] = np.rint(x * 2)
+    land[..., 3] = np.where(x % 8 < 1, 0, 100 + 10 * (x // 8))
+    ground._save(tmp_path / "land.webp", land)
+    small = np.asarray(Image.open(tmp_path / ground.write_half(tmp_path, "land.webp", "land"))).astype(float)
+    row = small[5, :, 0]
+    # Linear sampling crosses 128 where the picture did: at x = 40.5, which is the middle of the copy's cell 20.
+    crossing = next(i + (128 - row[i]) / (row[i + 1] - row[i]) for i in range(11, 31) if row[i] <= 128 < row[i + 1])
+    assert crossing == pytest.approx(20, abs=0.05)
+    assert row[10] > 128
+    assert small[5, :, 1].tolist() == np.rint(x.reshape(32, 2).mean(axis=1) * 2).tolist()
+    assert set(small[..., 3].ravel().tolist()) <= set(land[..., 3].ravel().tolist())
+
+
 def test_a_tile_holds_its_houses_and_trees(tmp_path):
     write_city(tmp_path)
     index = json.loads((tmp_path / "rome/index.json").read_text())

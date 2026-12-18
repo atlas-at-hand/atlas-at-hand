@@ -57,6 +57,17 @@ export class Solids {
     return this.buffer.slice(0, this.used);
   }
 
+  /** The bytes gathered so far, without copying them. */
+  get gathered(): Uint8Array {
+    return this.bytes.subarray(0, this.used);
+  }
+
+  /** Start again, keeping the room already taken. */
+  clear(): this {
+    this.used = 0;
+    return this;
+  }
+
   shown(from: number, to: number): this {
     this.years = [from, to];
     return this;

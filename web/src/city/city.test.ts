@@ -1,6 +1,7 @@
 import { gunzipSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { halfFloats } from '../gl/half';
 import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
@@ -10,7 +11,7 @@ import { addLandmark } from './landmarks';
 import { pushed } from './petersburg';
 import { MATERIAL } from './materials';
 import { cityNames } from './names';
-import { shapes, strips, WAY_STRIDE } from './shapes';
+import { CitySolids, standsIn, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE, Solids } from './solids';
 import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
@@ -118,15 +119,52 @@ describe('a city by the sea', () => {
   });
 
   it('draws a mosque under its dome, its minarets higher, and lesser ones without a name', () => {
-    const { runs, solids } = shapes(port);
-    expect(runs.map(({ landmark, from }) => [landmark, from])).toEqual([['mosque', 1470], [null, 1600]]);
-    const heights = (run: (typeof runs)[number]) => {
-      const view = new DataView(solids);
-      return Array.from({ length: run.count }, (_, i) => view.getFloat32((run.first + i) * SOLID_STRIDE + 8, true));
+    const city = new CitySolids(port);
+    expect(city.runs.map(({ landmark, from }) => [landmark, from])).toEqual([['mosque', 1470], [null, 1600]]);
+    const made = city.make(city.groups.map(({ key }) => key));
+    const heights = (run: number) => made.flatMap(({ solids, pieces }) => pieces.filter((piece) => piece.run === run)
+      .flatMap((piece) => Array.from({ length: piece.count }, (_, i) => new DataView(solids).getFloat32((piece.first + i) * SOLID_STRIDE + 8, true))));
+    expect(Math.max(...heights(0))).toBeGreaterThan(10 + 70);
+    expect(Math.max(...heights(0))).toBeLessThan(10 + 74);
+    expect(Math.max(...heights(1))).toBeLessThan(10 + 31);
+  });
+
+  it('keeps the landmarks in groups by age, and makes a group again as it was', () => {
+    const both: CityIndex = { ...port, landmarks: [...port.landmarks, ...index.landmarks] };
+    const city = new CitySolids(both);
+    const keys = city.groups.map(({ key }) => key);
+    const once = city.make(keys);
+    // Made again from the index, since the first making is let go.
+    const again = city.make([...keys].reverse());
+    expect(again.map(({ key, solids }) => [key, new Uint8Array(solids)])).toEqual(once.map(({ key, solids }) => [key, new Uint8Array(solids)]));
+    const corners = once.flatMap((group) => Array.from({ length: group.solids.byteLength / SOLID_STRIDE }, (_, i) => {
+      const view = new DataView(group.solids, i * SOLID_STRIDE + 32);
+      return { group, from: view.getInt16(0, true), to: view.getInt16(2, true) };
+    }));
+    expect(corners.every(({ group, from, to }) => from >= group.from && to <= group.to)).toBe(true);
+    // The arena whole and as a ruin lie in groups of their own, and the mosque in another.
+    const groupOf = (year: number) => new Set(corners.filter((corner) => standsIn(year, corner)).map(({ group }) => group.key));
+    expect(groupOf(100).size).toBe(1);
+    expect([...groupOf(100)].some((key) => groupOf(1500).has(key))).toBe(false);
+    for (const year of [100, 1400, 1500, 1700]) {
+      const standing = corners.filter((corner) => standsIn(year, corner));
+      expect(standing.length).toBeGreaterThan(0);
+      // What stands in a year lies in the groups of that year.
+      expect(standing.every(({ group }) => standsIn(year, group))).toBe(true);
+    }
+  });
+
+  it('rounds heights to half floats as the GPU does', () => {
+    const round = (Math as { f16round?: (value: number) => number }).f16round;
+    const values = [0, -0, 1, -2.5, 0.1, 65504, 65520, 70000, 1e-5, 6.1e-5, 5.96e-8, 2e-8, 3000.7, -12.34, ...Array.from({ length: 2000 }, (_, i) => Math.sin(i) * 4000)];
+    const halves = halfFloats(new Float32Array(values));
+    const back = (h: number) => {
+      const [sign, exponent, mantissa] = [h & 0x8000 ? -1 : 1, (h >> 10) & 31, h & 1023];
+      if (exponent === 31) return mantissa ? NaN : sign * Infinity;
+      return sign * (exponent === 0 ? mantissa * 2 ** -24 : (1 + mantissa / 1024) * 2 ** (exponent - 15));
     };
-    expect(Math.max(...heights(runs[0]!))).toBeGreaterThan(10 + 70);
-    expect(Math.max(...heights(runs[0]!))).toBeLessThan(10 + 74);
-    expect(Math.max(...heights(runs[1]!))).toBeLessThan(10 + 31);
+    expect([...halves.slice(0, 6)].map(back)).toEqual([0, -0, 1, -2.5, expect.closeTo(0.1, 4), 65504]);
+    if (round) expect([...halves].map(back)).toEqual(values.map((value) => round(Math.fround(value))));
   });
 
   it('reads the number of houses of a tile beyond what one number holds', () => {
@@ -559,10 +597,12 @@ describe('shapes', () => {
   });
 
   it('builds the landmarks, as large as they are', () => {
-    const { runs, solids } = shapes(index);
+    const city = new CitySolids(index);
+    const { runs } = city;
     expect(runs).toHaveLength(1);
     expect(runs[0]).toMatchObject({ landmark: 'arena', from: 80, to: 9999 });
-    expect(runs[0]!.count * SOLID_STRIDE).toBe(solids.byteLength);
+    const made = city.make(city.groups.map(({ key }) => key));
+    expect(made.flatMap(({ pieces }) => pieces).reduce((sum, { count }) => sum + count, 0) * SOLID_STRIDE).toBe(made.reduce((sum, { bytes }) => sum + bytes, 0));
     expect(runs[0]!.reach).toBeGreaterThan(110);
     expect(runs[0]!.reach).toBeLessThan(135);
   });

@@ -23,6 +23,9 @@ CELLS, INNER_CELLS, COVER_CELLS = 1300, 1024, 2048
 STEP, LOW = 0.02, -20.0
 # Years of the cover in one byte each, as (first, step): the ancient city's and the later one's. web/src/gl/cityLayer.ts has the same.
 OLD_YEARS, NEW_YEARS = (-1010, 10), (890, 5)
+# In the copies at half size, a distance into the water may stay this many half metres below the deepest of its four
+# cells (write_half).
+KEEP_NARROW = 8
 # Ground counts as paved where this many houses stand close together.
 CROWD = 5
 
@@ -248,6 +251,43 @@ def write_cover(path: Path, buildings: list, squares: list[tuple], later: int = 
         old[inside], end[inside] = np.inf, -np.inf
     codes = [np.where(np.isfinite(g), year_code(np.where(np.isfinite(g), g, 0), scale), 0) for g, scale in ((old, old_years), (end, old_years), (new, NEW_YEARS))]
     _save(path, np.dstack(codes).astype(np.uint8))
+
+
+def write_half(root: Path, path: str, kind: str) -> str:
+    """A copy of a picture with half its cells each way, for phones, beside it as `<name>-half.webp`. Gives its path.
+
+    Each cell of the copy covers four of the picture's. Codes are picked, never averaged: a cell of `cover` takes the
+    codes that most of its four share, or the first in reading order where they are even. Soft masks are averaged. A
+    distance into the water is the average too, which is its value at the middle of the copy's cell, so a straight bank
+    stays where it was; but where the deepest of the four less KEEP_NARROW is more, it takes that, so that a canal
+    narrower than two cells stays whole instead of breaking into dashes. The alpha of `land` holds the strips of polders
+    as codes, and is picked.
+    """
+    if kind not in ("codes", "land", "distances"):
+        raise ValueError(f"no way to halve a picture of {kind}")
+    pixels = np.asarray(Image.open(root / path))
+    rows, columns, channels = pixels.shape
+    blocks = pixels.reshape(rows // 2, 2, columns // 2, 2, channels).transpose(0, 2, 1, 3, 4).reshape(rows // 2, columns // 2, 4, channels)
+
+    def picked(parts: np.ndarray) -> np.ndarray:
+        votes = (parts[:, :, :, None, :] == parts[:, :, None, :, :]).all(axis=-1).sum(axis=-1)
+        return np.take_along_axis(parts, votes.argmax(axis=-1)[:, :, None, None], axis=2)[:, :, 0]
+
+    def averaged(parts: np.ndarray) -> np.ndarray:
+        return np.rint(parts.astype(float).mean(axis=2))
+
+    def distances(parts: np.ndarray) -> np.ndarray:
+        return np.maximum(averaged(parts), parts.max(axis=2).astype(float) - KEEP_NARROW)
+
+    if kind == "codes":
+        half = picked(blocks)
+    elif kind == "land":
+        half = np.dstack([distances(blocks[..., :1]), averaged(blocks[..., 1:3]), *([picked(blocks[..., 3:])] if channels == 4 else [])])
+    else:
+        half = distances(blocks)
+    named = path.removesuffix(".webp") + "-half.webp"
+    _save(root / named, half.astype(np.uint8))
+    return named
 
 
 def _closed(grid: np.ndarray, size: int) -> np.ndarray:
