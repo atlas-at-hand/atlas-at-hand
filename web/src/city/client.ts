@@ -1,7 +1,7 @@
 // Asks the worker for a city's shapes.
 
 import type { CityShapes } from './shapes';
-import type { TileMesh } from './tiles';
+import type { TileBlocks, TileMesh } from './tiles';
 import type { Reply, Request } from './worker';
 
 export class CityClient {
@@ -15,6 +15,10 @@ export class CityClient {
 
   tile(url: string): Promise<TileMesh> {
     return this.ask('tile', url);
+  }
+
+  blocks(url: string): Promise<TileBlocks> {
+    return this.ask('blocks', url);
   }
 
   stop(): void {
