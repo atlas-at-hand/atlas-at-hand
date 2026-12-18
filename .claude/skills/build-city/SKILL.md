@@ -22,7 +22,7 @@ Mats chose historic capitals "in depth", each at the level of Rome and Constanti
 ## Limits
 
 - 20 MB for a city's folder, 30 at most: simplify suburbs, leave out sheds, thin the points of roads. Deriving takes 5 minutes or less.
-- The other cities come out as before. After changing shared Python, derive them into a release of their own and compare checksums with `data/web/dev/`. After changing shared web code, look at them.
+- The other cities come out as before. After changing shared Python, derive them into a release of their own and compare checksums with `data/web/dev/`. After changing shared web code, run `node web/scripts/compare-builds.mjs` with views of them, and look at any that differ.
 - Texts are short, plain and even-handed, in the present tense. Estimates are named as such in METHOD, UNCERTAINTY and the notes. Names of authors for the credits are copied from the source itself.
 - Shapely's `minimum_rotated_rectangle` is unreliable here: use `lots.box_around`.
 

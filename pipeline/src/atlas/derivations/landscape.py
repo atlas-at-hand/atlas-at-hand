@@ -6,6 +6,10 @@ tiles) and a small grid per date that the renderer adds to it. The change is the
 difference between two estimated colours, one from the climate and vegetation of the
 date and one from today's, so the detail of the picture stays. Where farmland and towns came
 later than the date, a second grid holds what grew there instead (atlas.derivations.farmland).
+
+Other derivations change the picture by place and time, each with its sources in its own docstring: the green Sahara
+(atlas.derivations.green_sahara), the ice-age desert and steppe (atlas.derivations.ice_age_desert and ice_age_steppe),
+reservoirs before their dams (atlas.derivations.reservoirs) and farmland (atlas.derivations.farmland).
 """
 
 from __future__ import annotations
