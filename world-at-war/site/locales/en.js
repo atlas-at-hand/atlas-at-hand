@@ -117,6 +117,7 @@ export default {
   footerProject: 'Part of the same project as {sweden}. {source} (GPL-3.0).',
   footerSweden: 'Sweden at War, c. 1150–1814',
   footerSource: 'Source code and data',
+  footerPrivacy: 'Privacy',
   footerCredit: 'World at War by {author}. Found a wrong border, date or name? {correction} (a short form on GitHub, which asks for a free account the first time).',
   storyCorrection: 'Found a mistake in this step? {correction}',
   suggestCorrection: 'Suggest a correction',
