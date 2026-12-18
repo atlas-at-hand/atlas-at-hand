@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { outlineOf, trianglesOf } from './ground';
-import { buildMesh } from './mesh';
+import { buildMesh, VERTEX_FLOATS } from './mesh';
 import { decode, type RegionFile } from './topology';
 
 // Two squares that share a border, 10 to 20 and 20 to 30 degrees east.
@@ -19,7 +19,7 @@ const mesh = buildMesh(decode(FILE), 0);
 const degrees = (line: [number, number][]) => line.map(([lon, lat]) => [lon, lat].map((v) => Math.round((v * 180) / Math.PI)));
 
 it('finds the triangles of the atoms asked for', () => {
-  const lons = trianglesOf(mesh, new Set([1])).map((i) => (mesh.fill.vertices[i * 5 + 3]! * 180) / Math.PI);
+  const lons = trianglesOf(mesh, new Set([1])).map((i) => (mesh.fill.vertices[i * VERTEX_FLOATS]! * 180) / Math.PI);
   expect(Math.min(...lons)).toBeCloseTo(20);
   expect(Math.max(...lons)).toBeCloseTo(30);
   expect(trianglesOf(mesh, new Set([0])).length + lons.length).toBe(mesh.fill.atoms[1]);

@@ -4,7 +4,7 @@
 import { CITIES } from '../city/cities';
 import type { Camera } from '../state/mapState';
 import { CityLayer, presence } from './cityLayer';
-import { PHONE } from './phone';
+import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
@@ -15,7 +15,7 @@ import {
 import { ease } from './fade';
 import { HEIGHTS, levelFor, PICTURE, Terrain, type TerrainIndex, TileStore } from './terrain';
 import {
-  basis, between, EARTH_RADIUS_M, floorAt, focal, limitCamera, look, metresPerPixel, MIN_VIEW_HEIGHT, orbit, pan, type Place, type Projection, unproject, type View, zoom,
+  basis, between, EARTH_RADIUS_M, floorAt, focal, limitCamera, look, metresPerPixel, MIN_VIEW_HEIGHT, orbit, pan, pixelRatio, type Place, type Projection, unproject, type View, zoom,
 } from './view';
 
 /** A layer at one date. URLs are complete. */
@@ -69,9 +69,7 @@ const FRAGMENTS = {
 type Pass = keyof typeof FRAGMENTS;
 
 /** Grids kept on the GPU, so going back to a date is instant. Each takes up to 12 MB. */
-const GRIDS = PHONE ? 6 : 15;
-/** Pixel ratios above 2 cost time and show little. */
-const MAX_PIXEL_RATIO = 2;
+const GRIDS = LIGHT ? 4 : PHONE ? 6 : 15;
 /** A press that moves less than this, in CSS pixels, is a click. */
 const CLICK_DISTANCE = 5;
 const COAST_WIDTH = 1.3;
@@ -152,6 +150,7 @@ export class GlobeMap {
   destroy(): void {
     this.destroyed = true;
     this.gpu?.city?.destroy();
+    holdCity(this, false);
     this.release.abort();
     this.resized.disconnect();
     cancelAnimationFrame(this.frame);
@@ -231,7 +230,9 @@ export class GlobeMap {
       this.gpu.city.destroy();
       this.gpu.city = null;
       this.cityMade = null;
+      holdCity(this, false);
     }
+    if (!city) holdCity(this, false);
     if (city) this.gpu?.city?.show(city.year, city.landmark);
     this.redraw();
   }
@@ -375,6 +376,7 @@ export class GlobeMap {
     const city = scene && CITIES.find(({ id }) => id === scene.id);
     if (!city || gpu.city || (this.cityMade?.gpu === gpu && this.cityMade.id === city.id) || view.camera.height > CITY_NEAR || floorAt(view.camera) === MIN_VIEW_HEIGHT) return;
     const made = (this.cityMade = { gpu, id: city.id });
+    holdCity(this, true);
     const fail = (error: unknown) => {
       if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
     };
@@ -439,6 +441,8 @@ export class GlobeMap {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url} failed with ${response.status}`);
     const index = (await response.json()) as TerrainIndex;
+    // On a phone the satellite picture's finer overview, 12 MB, gives way to its tiles, which have their room already.
+    if (picture && PHONE) index.overviews = index.overviews.slice(0, 1);
     const store = (gpu[picture ? 'pictures' : 'store'] ??=
       new TileStore(gpu.device, index.tile, index.border, () => this.redraw(), picture ? PICTURE : HEIGHTS));
     if (store.tile !== index.tile || store.border !== index.border) {
@@ -466,7 +470,7 @@ export class GlobeMap {
   private draw(): void {
     const { gl, gpu, canvas, shown } = this;
     if (!gpu || gl.isContextLost()) return;
-    const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio);
+    const ratio = pixelRatio();
     const [width, height] = [Math.round(canvas.clientWidth * ratio), Math.round(canvas.clientHeight * ratio)];
     if (width === 0 || height === 0) return;
     if (canvas.width !== width || canvas.height !== height) {

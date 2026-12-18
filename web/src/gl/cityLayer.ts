@@ -3,7 +3,7 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
-import { PHONE } from './phone';
+import { LIGHT, PHONE } from './phone';
 import { WETLAND, YARDS_AROUND } from '../city/ages';
 import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
@@ -33,7 +33,8 @@ const COVER_ROWS = 24;
 const SHADE_CELLS = PHONE ? 1024 : 2048;
 /** Thrown when the layer is gone or the GPU lost while pictures load. */
 const GONE = new Error('gone');
-const SAMPLES = 4;
+/** Samples per pixel. Their buffers are allocated in full, so a phone takes fewer: 10 MB instead of 20. */
+const SAMPLES = PHONE ? 2 : 4;
 /** While the map moves the city's picture has at most this many pixels, and once it rests as many as the canvas. */
 const MOVING_PIXELS = 2.0e6;
 /** The map rests after this many milliseconds. */
@@ -509,7 +510,7 @@ export class CityLayer {
     // The nearest tiles that fit in the room, those not yet loaded by the size of tiles loaded so far. A loaded tile
     // keeps a little more room, so that one larger than expected is not dropped and asked for again. Once houses no
     // longer fit, the tiles further away have blocks.
-    const room = (PHONE ? 96 : 420) * 2 ** 20;
+    const room = (LIGHT ? 48 : PHONE ? 96 : 420) * 2 ** 20;
     const loaded = [...this.tiles.values()];
     const perBuilding = loaded.reduce((sum, t) => sum + t.bytes, 0) / Math.max(1, loaded.reduce((sum, t) => sum + t.entry.buildings, 0));
     const ask = (entry: TileEntry, far: boolean) => {

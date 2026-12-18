@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { dataUrl } from '../data/catalogue';
 import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
+import { CLOSED_IN_CITY } from '../gl/phone';
 import type { RegionScene } from '../gl/regionLayer';
 import type { Projection, View } from '../gl/view';
 import type { CityName } from '../city/names';
@@ -68,6 +69,8 @@ interface Props {
   story?: { war: War; step: Step; marker: number | null; onMarker: (marker: number | null) => void } | null;
   /** Shown in a corner, such as the date in a compare view. */
   label?: string;
+  /** Whether this map tells the reader about the page itself. Of two maps, one does. */
+  notes?: boolean;
   testId?: string;
 }
 
@@ -76,7 +79,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, names, city, cityNames, waiting, link, marker, credits, story, label, testId } = props;
+  const { release, mode, camera, layers, regions, names, city, cityNames, waiting, link, marker, credits, story, label, notes, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
@@ -176,8 +179,27 @@ export function GlView(props: Props) {
           {t('mapError', { reason: error })}
         </p>
       )}
+      {notes && CLOSED_IN_CITY && <ClosedNote />}
       {credits.length > 0 && <Credits credits={credits} />}
     </div>
+  );
+}
+
+/** How long the note that the page was closed stays, in milliseconds. */
+const NOTE_FOR = 12_000;
+
+/** Says that the browser closed the page in a city and the map now keeps less. A tap or time hides it. */
+function ClosedNote() {
+  const [shown, setShown] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShown(false), NOTE_FOR);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!shown) return null;
+  return (
+    <p className="map-error map-note" role="status" onClick={() => setShown(false)}>
+      {t('closedInCity')}
+    </p>
   );
 }
 
