@@ -1,0 +1,24 @@
+import { createHash } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { headers, inlineScriptHashes } from '../published';
+
+describe('the headers of a published build', () => {
+  const html = '<head><script>document.documentElement.dataset.theme = "dark";</script><script type="module" src="/assets/a.js"></script></head>';
+  const text = headers('https://data.example.org', html);
+
+  it('lets the inline script run by its hash, and no other', () => {
+    const hash = createHash('sha256').update('document.documentElement.dataset.theme = "dark";').digest('base64');
+    expect(inlineScriptHashes(html)).toEqual([hash]);
+    expect(text).toContain(`script-src 'self' 'sha256-${hash}';`);
+    expect(text).not.toContain('unsafe-inline');
+  });
+
+  it('loads data only from the data address, and is never framed', () => {
+    expect(text).toContain("connect-src 'self' https://data.example.org;");
+    expect(text).toContain("frame-ancestors 'none'");
+  });
+
+  it('keeps the app’s files for a year, since their names change with them', () => {
+    expect(text).toMatch(/\/assets\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
+  });
+});

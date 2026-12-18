@@ -31,6 +31,7 @@ Write in your own words. Don't copy text from books, websites or Wikipedia; summ
 
 - CI runs the pipeline's tests, the site's tests in a browser, and World at War's checks. A pull request can be merged only once they pass.
 - The maintainer reviews the sources first, then the code and the pictures. Expect questions about sources; that is the review, not a judgement of you.
+- A pull request from a branch of this repository gets a preview address, in a comment, once CI passes. Pull requests from forks get none, since building them would hand them the deploy token.
 - Once merged, a change to the site goes live within minutes. A change to the data goes live with the next release of the data.
 
 ## Conduct
