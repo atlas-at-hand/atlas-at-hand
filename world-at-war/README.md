@@ -6,7 +6,10 @@ pick a country to read all of its wars in order, or pick a commander, such as
 Alexander the Great or Napoleon, to follow their campaigns and journeys across
 wars.
 
-Live site: https://atlas-at-hand.github.io/world-at-war/
+Live site: https://atlasathand.com/world-at-war/
+
+World at War is part of [Atlas at hand](https://github.com/atlas-at-hand/atlas-at-hand), in its folder `world-at-war/`,
+which is where it is changed and from where it is deployed.
 
 ## How it works
 

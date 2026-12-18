@@ -1,7 +1,8 @@
 name: Deploy
 
-# After CI passes, builds the site and sends it to Cloudflare Pages: from main to atlasathand.com, and from a pull
-# request's branch in this repository to a preview address, which a comment on the pull request gives.
+# After CI passes, builds the site, with World at War's in /world-at-war/, and sends it to Cloudflare Pages: from main
+# to atlasathand.com, and from a pull request's branch in this repository to a preview address, which a comment on the
+# pull request gives.
 # web/published.json names the live release and where its data lie, so changing that file is how a release goes live,
 # and reverting it is the rollback. The data are uploaded beforehand with `atlas release` and `atlas publish`.
 on:
@@ -47,13 +48,18 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # World at War's own site, which the atlas's build puts in /world-at-war/ (web/published.ts).
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: world-at-war
       - name: Build for the published release
         run: |
           export VITE_RELEASE="$(jq -r .release published.json)" VITE_DATA_URL="$(jq -r .data published.json)"
+          export ATLAS_WORLD_AT_WAR=../world-at-war/dist
           # Visits are counted on atlasathand.com only, not on previews.
           if [ "$BRANCH" = main ]; then export ATLAS_ANALYTICS="$(jq -r '.analytics // empty' published.json)"; fi
           pnpm build
           test -s dist/_headers
+          test -s dist/world-at-war/index.html
       - id: deploy
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -69,6 +75,9 @@ jobs:
           # The page, with its security headers, and the release's catalogue, readable from the site.
           for i in 1 2 3 4 5 6; do curl -sf -o /dev/null "$SITE/" && break; sleep 10; done
           curl -sfI "$SITE/" | grep -i '^content-security-policy:'
+          # World at War, with its own policy only.
+          test "$(curl -sfI "$SITE/world-at-war/" | grep -ci '^content-security-policy:.*fonts.googleapis.com')" = 1
+          test "$(curl -sfI "$SITE/world-at-war/" | grep -ci '^content-security-policy:')" = 1
           if [ "$BRANCH" = main ] && jq -e .analytics published.json > /dev/null; then
             curl -sf "$SITE/" | grep -q 'static.cloudflareinsights.com/beacon.min.js'
           fi
