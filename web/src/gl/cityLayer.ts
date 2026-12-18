@@ -1231,9 +1231,11 @@ function decode(image: ImageBitmap, { step, low }: CityIndex): Heights {
   return { cells: image.width, codes, step, low };
 }
 
-/** The heights in metres, for the GPU, which keeps them as half floats. */
+/** The heights in metres, for the GPU, which keeps them as half floats. A plain loop is many times faster than `Float32Array.from` with a function. */
 function metresOf({ codes, step, low }: Heights): Float32Array {
-  return Float32Array.from(codes, (code) => code * step + low);
+  const metres = new Float32Array(codes.length);
+  for (let i = 0; i < codes.length; i++) metres[i] = codes[i]! * step + low;
+  return metres;
 }
 
 function sample({ cells, codes, step, low }: Heights, half: number, x: number, y: number): number {

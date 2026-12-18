@@ -152,6 +152,15 @@ describe('mesh', () => {
       .toEqual([0, marshes[0]!.run[0], lakes[0], indices.length]);
   });
 
+  it('gives the three corners of every triangle the same shape, so its colour is the same all over', () => {
+    for (const level of LEVELS.keys()) {
+      const { indices, shapes } = buildMesh(WORLD, level).fill;
+      for (let i = 0; i < indices.length; i += 3) {
+        expect(new Set([shapes[indices[i]!], shapes[indices[i + 1]!], shapes[indices[i + 2]!]]).size).toBe(1);
+      }
+    }
+  });
+
   it('draws borders between areas, coasts at the sea, and rivers by length', () => {
     const { lines } = buildMesh(WORLD, 0);
     const pairs = (group: keyof Mesh['lines']['groups']) => {

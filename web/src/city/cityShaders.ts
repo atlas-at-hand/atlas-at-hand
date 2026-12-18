@@ -387,22 +387,23 @@ layout(location = 3) in vec2 kindAndWidth;
 out vec3 at;
 out vec3 from;
 out vec2 side;
-flat out int kind;
+out float wayKind;
 void main() {
   at = vec3(spot, groundAt(spot) + 0.25);
   from = placed(at);
   gl_Position = there(years) ? clip(from * 0.9985) : NOWHERE;
   side = vec2(across.x, across.y);
-  kind = int(kindAndWidth.x);
+  wayKind = kindAndWidth.x;
 }`;
 
 export const WAY_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
 in vec3 at;
 in vec3 from;
 in vec2 side;
-flat in int kind;
+in float wayKind;
 out vec4 colour;
 void main() {
+  int kind = int(round(wayKind));
   float away = length(from);
   float pixel = max(length(fwidth(at.xy)), 0.01);
   float fine = 1.0 - smoothstep(0.3, 2.0, pixel);
@@ -415,14 +416,17 @@ void main() {
   colour = vec4(hazed(lighted(surface, vec3(0.0, 0.0, 1.0), at), away), 1.0) * edge;
 }`;
 
-/** The material of a surface, its pattern and its place, shared by walls, roofs and landmarks. */
+/**
+ * The material of a surface, its pattern and its place, shared by walls, roofs and landmarks. The material and seed are
+ * whole numbers, passed as floats because no shader here uses `flat` (see HEADER).
+ */
 const SURFACE_OUT = `
 out vec3 at;
 out vec3 from;
 out vec2 pattern;
-flat out vec3 facing;
-flat out vec3 tint;
-flat out ivec4 made;
+out vec3 facing;
+out vec3 tint;
+out vec4 madeAs;
 `;
 
 /** One wall of a building: an instance per wall, from one corner of the house to the next. */
@@ -447,7 +451,7 @@ void main() {
   // Floors count from the lowest ground at the house, which lies 1.5 metres above the foot of its walls.
   pattern = vec2((along - 0.5) * length_, at.z + sunk() - heights.x * 0.1 - datum - 1.5);
   tint = colourAndMaterial.rgb;
-  made = ivec4(int(colourAndMaterial.a * 255.0 + 0.5), ivec3(patternAndSeed.xyz * 255.0 + 0.5));
+  madeAs = vec4(ivec4(int(colourAndMaterial.a * 255.0 + 0.5), ivec3(patternAndSeed.xyz * 255.0 + 0.5)));
 }`;
 
 export const ROOF_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
@@ -469,7 +473,7 @@ void main() {
   int made_ = int(colourAndMaterial.a * 255.0 + 0.5);
   pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), made_ == ${MATERIAL.zinc} ? normalAndSeed.w * 12.7 : dot(at.xy, down));
   tint = colourAndMaterial.rgb;
-  made = ivec4(made_, 0, 0, int(spot.w));
+  madeAs = vec4(ivec4(made_, 0, 0, int(spot.w)));
 }`;
 
 /**
@@ -513,7 +517,7 @@ void main() {
     // As in WALL_VERTEX: along the wall, and up from 1.5 metres above its foot.
     pattern = vec2(face % 2 == 0 ? flat_.y : flat_.x, z - foot - 1.5);
     tint = wallColour.rgb;
-    made = ivec4(int(wallColour.a * 255.0 + 0.5), ivec3(patternAndTurn.xyz * 255.0 + 0.5));
+    madeAs = vec4(ivec4(int(wallColour.a * 255.0 + 0.5), ivec3(patternAndTurn.xyz * 255.0 + 0.5)));
     return;
   }
   float steep = length(vec2(rise, slope));
@@ -523,7 +527,7 @@ void main() {
   int made_ = int(roofColour.a * 255.0 + 0.5);
   pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), made_ == ${MATERIAL.zinc} ? z - eaves : dot(at.xy, down));
   tint = roofColour.rgb;
-  made = ivec4(made_, 0, 0, int(patternAndTurn.z * 255.0 + 0.5));
+  madeAs = vec4(ivec4(made_, 0, 0, int(patternAndTurn.z * 255.0 + 0.5)));
 }`;
 
 export const SOLID_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
@@ -541,7 +545,7 @@ void main() {
   facing = normalize(normal.xyz);
   pattern = uv;
   tint = fill.rgb;
-  made = ivec4(patternBytes * 255.0 + 0.5);
+  madeAs = vec4(ivec4(patternBytes * 255.0 + 0.5));
 }`;
 
 const steps = PATTERN_STEPS.toFixed(1);
@@ -549,9 +553,9 @@ export const SURFACE_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
 in vec3 at;
 in vec3 from;
 in vec2 pattern;
-flat in vec3 facing;
-flat in vec3 tint;
-flat in ivec4 made;
+in vec3 facing;
+in vec3 tint;
+in vec4 madeAs;
 // The landmark under the pointer stands out.
 uniform float glow;
 out vec4 colour;
@@ -567,6 +571,7 @@ void main() {
   float away = length(from);
   vec3 toEye = -from / away;
   // Banks and arches are single sheets that show from both sides.
+  ivec4 made = ivec4(round(madeAs));
   vec3 normal = dot(facing, toEye) < 0.0 ? -facing : facing;
   vec3 surface = tint;
   float pixel = max(length(fwidth(pattern)), 0.005);

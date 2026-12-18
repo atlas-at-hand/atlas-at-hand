@@ -42,7 +42,7 @@ layout(location = 1) in uint shape;
 // Premultiplied colours: the rows before the change, then as many after it.
 uniform sampler2D colours;
 uniform float fade;
-flat out vec4 tint;
+out vec4 tint;
 out float near;
 void main() {
   ivec2 from = entry(shape);
@@ -55,7 +55,7 @@ void main() {
 }`;
 
 export const AREA_FRAGMENT = `${HEADER}
-flat in vec4 tint;
+in vec4 tint;
 in float near;
 uniform float strength;
 out vec4 colour;
@@ -110,7 +110,7 @@ layout(location = 1) in vec2 bLonLat;
 layout(location = 2) in uvec2 sides;
 uniform highp isampler2D holders;
 uniform float lineWidth;
-flat out vec4 ends;
+out vec4 ends;
 void main() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   if (texelFetch(holders, entry(sides.x), 0).r == texelFetch(holders, entry(sides.y), 0).r) return;
@@ -134,7 +134,7 @@ void main() {
 export const LINE_FRAGMENT = `${HEADER}
 uniform vec2 viewport;
 uniform float lineWidth;
-flat in vec4 ends;
+in vec4 ends;
 out vec4 share;
 void main() {
   vec2 at = gl_FragCoord.xy - viewport * 0.5 - ends.xy;
@@ -168,10 +168,10 @@ layout(location = 2) in vec2 distances;
 layout(location = 3) in vec3 firstInk;
 layout(location = 4) in vec3 secondInk;
 uniform float lineWidth;
-flat out vec3 one;
-flat out vec3 two;
+out vec3 one;
+out vec3 two;
 // Pixels per radian here, which shrink towards the edge of the globe.
-flat out float perRadian;
+out float perRadian;
 out float along;
 out float across;
 void main() {
@@ -197,8 +197,8 @@ uniform float lineWidth;
 // Pixels per radian, and the length of a dash and of a gap in pixels.
 uniform float scale;
 uniform vec2 pattern;
-flat in vec3 one;
-flat in vec3 two;
+in vec3 one;
+in vec3 two;
 in float along;
 in float across;
 out vec4 colour;
@@ -267,13 +267,13 @@ void main() {
 
 /** Marshes and deltas are areas with a pattern in screen pixels, which hangs on a spot on the ground. */
 export const MARSH_VERTEX = AREA_VERTEX
-  .replace('uniform float fade;', 'uniform float fade;\nuniform vec3 anchorAt;\nuniform vec2 anchorLonLat;\nflat out vec2 origin;')
+  .replace('uniform float fade;', 'uniform float fade;\nuniform vec3 anchorAt;\nuniform vec2 anchorLonLat;\nout vec2 origin;')
   .replace('near = nearSide(at);', 'near = nearSide(at);\n  vec3 anchor = seen(anchorAt, anchorLonLat);\n  origin = floor(anchor.xy * focal / anchor.z + viewport * 0.5);');
 
 /** Tufts of reeds for a marsh, fine dots for a delta, as in World at War's marshTile. */
 export const MARSH_FRAGMENT = `${HEADER}
-flat in vec4 tint;
-flat in vec2 origin;
+in vec4 tint;
+in vec2 origin;
 in float near;
 uniform float pixelRatio;
 uniform bool delta;
@@ -306,8 +306,8 @@ export const MOVE_FRAGMENT = `${HEADER}
 uniform float steps;
 uniform float pixelRatio;
 uniform vec3 edgeInk;
-flat in float perRadian;
-flat in vec3 one;
+in float perRadian;
+in vec3 one;
 in float along;
 in float across;
 out vec4 colour;
@@ -390,9 +390,9 @@ layout(location = 3) in vec3 ink;
 // Its width, and the length of a dash and of the gap after it, in CSS pixels. No gap makes a solid line.
 layout(location = 4) in vec3 stroke;
 uniform float pixelRatio;
-flat out vec3 tint;
-flat out vec3 drawnAs;
-flat out vec4 ends;
+out vec3 tint;
+out vec3 drawnAs;
+out vec4 ends;
 // Radians from the start of the line.
 out float along;
 void main() {
@@ -420,9 +420,9 @@ export const STROKE_FRAGMENT = `${HEADER}
 uniform vec2 viewport;
 uniform float scale;
 uniform float appear;
-flat in vec3 tint;
-flat in vec3 drawnAs;
-flat in vec4 ends;
+in vec3 tint;
+in vec3 drawnAs;
+in vec4 ends;
 in float along;
 out vec4 colour;
 void main() {

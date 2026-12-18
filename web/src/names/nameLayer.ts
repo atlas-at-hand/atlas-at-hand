@@ -12,7 +12,7 @@ import type { Regions } from '../regions/regions';
 import { type Polity, polityName } from '../regions/timeline';
 import type { Rooms } from '../regions/worker';
 import { besides, type Box, boxAt, capitalBudget, Space } from './arrange';
-import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, landmarkLook, linesOf, type Look, type NameImage, nameImage, onDarkGround, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
+import { CAPITAL_LOOK, IMAGE_MARGIN, labelLook, landmarkLook, linesOf, type Look, measureName, type NameImage, onDarkGround, paintName, peopleLook, stateLook, SYMBOL_EDGE } from './nameImage';
 import { type Capital, type Label, zoomOf } from './names';
 
 export interface NameScene {
@@ -54,8 +54,10 @@ interface Shown {
 const REST = 140;
 /** Dates that follow each other faster than this, in milliseconds, belong to one run of the slider. */
 const RUNNING = 250;
-/** Pictures of names kept, since the same ones come back after a move or a step. */
+/** Pictures of names kept, since the same ones come back after a move or a step. The least recently shown go first. */
 const KEPT = 250;
+/** Measured names kept. They are small, but far out each placement measures thousands. */
+const MEASURED = 5000;
 /** How far in front of the horizon a name must lie, of the way to the middle of the globe. */
 const HORIZON = 0.12;
 /** Capitals this many pixels from a click take it. */
@@ -69,7 +71,11 @@ const NOTHING: Rooms = { states: [], peoples: [] };
 export class NameLayer {
   private readonly context: CanvasRenderingContext2D;
   private readonly stop: () => void;
+  /** Names measured, by look and text. Only those shown have pictures. */
   private readonly images = new Map<string, NameImage>();
+  /** The names with pictures, and when each was last shown. */
+  private readonly painted = new Map<NameImage, number>();
+  private puts = 0;
   private scene: NameScene | null = null;
   /** The names of the city under the camera, which take the place of the others. */
   private city: readonly CityName[] | null = null;
@@ -185,9 +191,22 @@ export class NameLayer {
 
   private put(shown: Shown[]): void {
     this.shown = shown;
-    if (this.images.size > KEPT) {
-      const used = new Set(shown.map(({ image }) => image));
-      for (const [key, image] of this.images) if (!used.has(image)) this.images.delete(key);
+    const now = ++this.puts;
+    for (const { image } of shown) {
+      image.picture ??= paintName(image);
+      this.painted.set(image, now);
+    }
+    if (this.painted.size > KEPT) {
+      const oldest = [...this.painted].filter(([, last]) => last < now).sort((a, b) => a[1] - b[1]);
+      for (const [image] of oldest.slice(0, this.painted.size - KEPT)) {
+        // A canvas holds its memory until it is collected, unless it is made empty.
+        image.picture!.width = image.picture!.height = 0;
+        image.picture = null;
+        this.painted.delete(image);
+      }
+    }
+    if (this.images.size > MEASURED) {
+      for (const [key, image] of this.images) if (!image.picture) this.images.delete(key);
     }
     // For the browser tests.
     this.canvas.dataset.names = JSON.stringify(shown.map(({ text }) => text));
@@ -301,7 +320,7 @@ export class NameLayer {
     const ratio = pixelRatio();
     const key = [ratio, look.font, look.ink, symbol, ...lines].join('|');
     let image = this.images.get(key);
-    if (!image) this.images.set(key, (image = nameImage(lines, look, ratio, symbol)));
+    if (!image) this.images.set(key, (image = measureName(lines, look, ratio, symbol)));
     return image;
   }
 
@@ -332,6 +351,7 @@ export class NameLayer {
       const spot = perPixel <= name.furthest && (name.close || visible(name.out)) ? at(name.at) : null;
       if (!spot) continue;
       const { picture, width, height } = name.image;
+      if (!picture) continue;
       // Whole pixels of the screen keep the letters sharp.
       const left = Math.round((spot.x + name.x - width / 2 - IMAGE_MARGIN) * ratio);
       const top = Math.round((spot.y + name.y - height / 2 - IMAGE_MARGIN) * ratio);
