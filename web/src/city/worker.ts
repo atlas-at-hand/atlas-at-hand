@@ -2,10 +2,11 @@
 
 import type { CityIndex } from './model';
 import { type CityShapes, shapes } from './shapes';
-import { readTile, type TileMesh } from './tiles';
+import { readBlocks, readTile, type TileBlocks, type TileMesh } from './tiles';
 
-export type Request = { id: number; url: string; kind: 'tile' | 'index' };
-export type Reply = { id: number } & ({ answer: TileMesh | CityShapes } | { error: string });
+/** A tile's houses as they are, or as blocks for a tile far away. */
+export type Request = { id: number; url: string; kind: 'tile' | 'blocks' | 'index' };
+export type Reply = { id: number } & ({ answer: TileMesh | TileBlocks | CityShapes } | { error: string });
 
 async function unpacked(url: string): Promise<ArrayBuffer> {
   const response = await fetch(url);
@@ -25,6 +26,9 @@ addEventListener('message', async ({ data }: MessageEvent<Request>) => {
     if (data.kind === 'tile') {
       const mesh = readTile(file);
       post({ id: data.id, answer: mesh }, [mesh.trees, ...mesh.groups.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
+    } else if (data.kind === 'blocks') {
+      const far = readBlocks(file);
+      post({ id: data.id, answer: far }, [...far.groups.map((g) => g.blocks), ...far.kept.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
     } else {
       const made = shapes(JSON.parse(new TextDecoder().decode(file)) as CityIndex);
       post({ id: data.id, answer: made }, [made.solids, made.ways.corners, made.ways.triangles.buffer]);

@@ -472,6 +472,60 @@ void main() {
   made = ivec4(made_, 0, 0, int(spot.w));
 }`;
 
+/**
+ * A house far away as a block: an instance per house, from the corners of blockShape() in tiles.ts, turned and
+ * stretched to the house's rectangle, with walls and a roof in the house's own materials and colours.
+ */
+export const BLOCK_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
+uniform vec2 tile;
+uniform float datum;
+layout(location = 0) in vec4 corner;
+layout(location = 1) in vec4 middleAndHalves;
+layout(location = 2) in vec4 heights;
+layout(location = 3) in vec2 years;
+layout(location = 4) in vec4 wallColour;
+layout(location = 5) in vec4 patternAndTurn;
+layout(location = 6) in vec4 roofColour;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  float turn = patternAndTurn.w * (255.0 / 256.0) * PI * 0.5;
+  vec2 along = vec2(cos(turn), sin(turn)), across = vec2(-along.y, along.x);
+  vec2 halves = middleAndHalves.zw * 0.1;
+  float foot = heights.x * 0.1, eaves = heights.y * 0.1, rise = heights.z * 0.1, slope = heights.w * 0.1;
+  // Slopes deeper than the narrower half meet in a ridge, at the height the slope reaches there.
+  float inset = min(slope, min(halves.x, halves.y));
+  float z = corner.z < 0.5 ? foot : corner.z < 1.5 ? eaves : eaves + (slope > 0.0 ? rise * inset / slope : 0.0);
+  vec2 middle = tile + middleAndHalves.xy * 0.1;
+  int face = int(corner.w + 0.5);
+  vec2 spot = corner.xy;
+  // Each of the two walls is the one of its pair that faces the camera, or the sun while drawing shadows.
+  if (face < 2 && dot(eye.xy / vec2(wide, 1.0) - middle, face == 0 ? along : across) < 0.0) {
+    face += 2;
+    spot = -spot;
+  }
+  vec2 flat_ = spot * (halves - (corner.z > 1.5 ? inset : 0.0));
+  at = vec3(middle + along * flat_.x + across * flat_.y, z + datum - sunk());
+  from = placed(at);
+  gl_Position = clip(from);
+  vec2 out_ = face % 4 == 0 ? along : face % 4 == 1 ? across : face % 4 == 2 ? -along : -across;
+  if (face < 4) {
+    facing = vec3(out_, 0.0);
+    // As in WALL_VERTEX: along the wall, and up from 1.5 metres above its foot.
+    pattern = vec2(face % 2 == 0 ? flat_.y : flat_.x, z - foot - 1.5);
+    tint = wallColour.rgb;
+    made = ivec4(int(wallColour.a * 255.0 + 0.5), ivec3(patternAndTurn.xyz * 255.0 + 0.5));
+    return;
+  }
+  float steep = length(vec2(rise, slope));
+  facing = face == 8 || steep == 0.0 ? vec3(0.0, 0.0, 1.0) : vec3(out_ * rise / steep, slope / steep);
+  // As in ROOF_VERTEX.
+  vec2 down = length(facing.xy) > 0.05 ? normalize(facing.xy) : vec2(0.0, 1.0);
+  int made_ = int(roofColour.a * 255.0 + 0.5);
+  pattern = vec2(dot(at.xy, vec2(-down.y, down.x)), made_ == ${MATERIAL.zinc} ? z - eaves : dot(at.xy, down));
+  tint = roofColour.rgb;
+  made = ivec4(made_, 0, 0, int(patternAndTurn.z * 255.0 + 0.5));
+}`;
+
 export const SOLID_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
 layout(location = 0) in vec3 spot;
 layout(location = 1) in vec2 uv;

@@ -138,10 +138,13 @@ const STYLES: Style[] = [
   }),
 ];
 
-/** Bytes of a wall, of a corner of a roof, and of a tree. */
+/** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
 export const WALL_STRIDE = 24;
 export const ROOF_STRIDE = 20;
 export const TREE_STRIDE = 12;
+export const BLOCK_STRIDE = 32;
+/** Roof corners that 16-bit indices reach. A group with more is cut into parts. */
+export const MOST_CORNERS = 65_536;
 
 /** Houses of one age: those whose years end early, or the others. */
 export interface Houses {
@@ -149,12 +152,22 @@ export interface Houses {
   to: number;
   walls: ArrayBuffer;
   roofs: ArrayBuffer;
-  corners: Uint32Array<ArrayBuffer>;
+  corners: Uint16Array<ArrayBuffer>;
 }
 
 export interface TileMesh {
   groups: Houses[];
   trees: ArrayBuffer;
+}
+
+/**
+ * The houses of a tile far away, each as one block of BLOCK_STRIDE bytes, by age as in TileMesh. The first `sloped`
+ * blocks of a group have roofs that slope, and the others flat ones, which need fewer corners.
+ */
+export interface TileBlocks {
+  groups: { from: number; to: number; blocks: ArrayBuffer; sloped: number }[];
+  /** Houses with large yards or bends, which keep their shapes. */
+  kept: Houses[];
 }
 
 /** Houses that were gone by this year go in a group of their own, so that a date draws few that it does not show. */
@@ -194,12 +207,11 @@ export function inset(ring: readonly Flat[], by: number): Flat[] {
   });
 }
 
-/** `file` is the unpacked file. */
-export function readTile(file: ArrayBuffer): TileMesh {
+/** Each house of the unpacked file, with its rings and the number of its age in AGES. Returns the file's trees. */
+function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age: number) => void): ArrayBuffer {
   const data = new Int16Array(file);
   if (data[0] !== VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION}`);
   const [houses, trees] = [data[1]! + 32_768 * data[3]!, data[2]!];
-  const groups = AGES.map(() => ({ from: Infinity, to: -Infinity, walls: new Bytes(), roofs: new Bytes(), corners: [] as number[] }));
   let at = 4;
   for (let i = 0; i < houses; i++) {
     const [first, points, courts, seed, foot, ground, eaves, rise, slope, from, to] = data.subarray(at, at + 11) as unknown as number[];
@@ -207,14 +219,74 @@ export function readTile(file: ArrayBuffer): TileMesh {
     const lengths = [points!, ...data.subarray(at, at + courts!)];
     at += courts!;
     const rings = lengths.map((count) => Array.from({ length: count }, (): Flat => [data[at++]!, data[at++]!]));
-    const group = groups[AGES.findIndex((end) => to! <= end)] ?? groups.at(-1)!;
-    group.from = Math.min(group.from, from!);
-    group.to = Math.max(group.to, to!);
-    house(group, rings, { style: STYLES[first! & 255]!, roof: first! >> 8, seed: seed!, foot: foot!, low: ground! + eaves!, rise: rise!, slope: slope!, from: from!, to: to! });
+    const age = AGES.findIndex((end) => to! <= end);
+    visit(rings, { style: STYLES[first! & 255]!, roof: first! >> 8, seed: seed!, foot: foot!, low: ground! + eaves!, rise: rise!, slope: slope!, from: from!, to: to! }, age < 0 ? AGES.length - 1 : age);
   }
+  return file.slice(at * 2, at * 2 + trees * TREE_STRIDE);
+}
+
+/** Houses by age, as walls, roofs and their corners. A group whose roofs would have more than MOST_CORNERS corners goes on in another one of the same age. */
+function shapesByAge() {
+  const made = () => ({ from: Infinity, to: -Infinity, walls: new Bytes(), roofs: new Bytes(), corners: [] as number[] });
+  const all: ReturnType<typeof made>[] = [];
+  const open = AGES.map(() => {
+    all.push(made());
+    return all.at(-1)!;
+  });
   return {
-    groups: groups.filter((g) => g.walls.used > 0).map(({ from, to, walls, roofs, corners }) => ({ from, to, walls: walls.done(), roofs: roofs.done(), corners: new Uint32Array(corners) })),
-    trees: file.slice(at * 2, at * 2 + trees * TREE_STRIDE),
+    add(rings: Flat[][], house: House, age: number): void {
+      let group = open[age]!;
+      const before = [group.walls.used, group.roofs.used, group.corners.length] as const;
+      houseShape(group, rings, house);
+      if (group.roofs.used / ROOF_STRIDE > MOST_CORNERS) {
+        [group.walls.used, group.roofs.used, group.corners.length] = before;
+        all.splice(all.indexOf(group) + 1, 0, (group = open[age] = made()));
+        houseShape(group, rings, house);
+        if (group.roofs.used / ROOF_STRIDE > MOST_CORNERS) throw new Error('a house in a city tile has too many corners');
+      }
+      group.from = Math.min(group.from, house.from);
+      group.to = Math.max(group.to, house.to);
+    },
+    done: (): Houses[] => all.filter((g) => g.walls.used > 0).map(({ from, to, walls, roofs, corners }) => ({ from, to, walls: walls.done(), roofs: roofs.done(), corners: new Uint16Array(corners) })),
+  };
+}
+
+/** `file` is the unpacked file. */
+export function readTile(file: ArrayBuffer): TileMesh {
+  const groups = shapesByAge();
+  const trees = eachHouse(file, (rings, house, age) => groups.add(rings, house, age));
+  return { groups: groups.done(), trees };
+}
+
+/**
+ * Square decimetres of its rectangle that a house may leave empty and still be drawn as a block far away: 400 square
+ * metres, 2% of the houses of the middle of Paris, with 7% of their corners. Larger yards and bends would show.
+ */
+const LEAVES_EMPTY = 40_000;
+
+/** The houses of the unpacked file as blocks, for tiles far away, but for those that a block would not fit. */
+export function readBlocks(file: ArrayBuffer): TileBlocks {
+  const groups = AGES.map(() => ({ from: Infinity, to: -Infinity, sloped: new Bytes(), flat: new Bytes() }));
+  const kept = shapesByAge();
+  eachHouse(file, (rings, house, age) => {
+    const box = boxAround(rings[0]!);
+    if (!box) return;
+    const area = (Math.abs(twiceArea(rings[0]!)) - rings.slice(1).reduce((sum, ring) => sum + Math.abs(twiceArea(ring)), 0)) / 2;
+    // Kept houses are few, so they share one group of all ages, which saves draw calls.
+    if (4 * box.halves[0] * box.halves[1] - area > LEAVES_EMPTY) return kept.add(rings, house, 0);
+    const group = groups[age]!;
+    block(group, rings, house, box, area);
+    group.from = Math.min(group.from, house.from);
+    group.to = Math.max(group.to, house.to);
+  });
+  return {
+    groups: groups.filter((g) => g.sloped.used + g.flat.used > 0).map(({ from, to, sloped, flat }) => {
+      const blocks = new Uint8Array(sloped.used + flat.used);
+      blocks.set(new Uint8Array(sloped.done()));
+      blocks.set(new Uint8Array(flat.done()), sloped.used);
+      return { from, to, blocks: blocks.buffer, sloped: sloped.used / BLOCK_STRIDE };
+    }),
+    kept: kept.done(),
   };
 }
 
@@ -231,22 +303,34 @@ interface House {
   to: number;
 }
 
-function house(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Flat[][], { style, roof, seed, foot, low, rise, slope, from, to }: House): void {
+/** A house's colours, which its shape and its block share. No two houses have quite the same colour. */
+function paint({ style, roof, seed }: House) {
   const pick = (list: Colour[], salt: number): Colour => list[(seed * salt) % list.length]!;
-  // No two houses have quite the same colour.
   const shade = 0.93 + ((seed * 7) % 13) / 90;
   const tone = (c: Colour) => c.map((v) => Math.min(255, Math.round(v * shade)));
-  const wall = [...tone(pick(style.walls, 1)), style.wall, Math.round(style.a * PATTERN_STEPS), Math.round(style.b * PATTERN_STEPS), seed & 255, 0];
+  const zinc = roof === MANSARD;
+  return {
+    wall: [...tone(pick(style.walls, 1)), style.wall, Math.round(style.a * PATTERN_STEPS), Math.round(style.b * PATTERN_STEPS), seed & 255],
+    /** The colour and material of a roof's slopes, or of a flat roof. */
+    roof: (flat: boolean) => [...tone(pick(zinc ? ZINC : flat ? style.flats : style.roofs, 3)), zinc ? MATERIAL.zinc : flat ? MATERIAL.terrace : style.roof],
+    /** Whether a house without slopes has a flat roof, and not one of tiles. */
+    flat: (seed * 37) % 100 >= style.tiled,
+  };
+}
+
+function houseShape(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Flat[][], house: House): void {
+  const { roof, seed, foot, low, rise, slope, from, to } = house;
+  const paints = paint(house);
+  const wall = [...paints.wall, 0];
   for (const ring of rings) {
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length]!;
       if (a[0] !== b[0] || a[1] !== b[1]) out.walls.row(WALL_STRIDE, [...a, ...b, foot, low, from, to], wall);
     });
   }
-  const zinc = roof === MANSARD;
   const face = (points: readonly (readonly [number, number, number])[], triangles: readonly number[], normal: readonly number[], flat: boolean) => {
     const first = out.roofs.used / ROOF_STRIDE;
-    const look = [...tone(pick(zinc ? ZINC : flat ? style.flats : style.roofs, 3)), zinc ? MATERIAL.zinc : flat ? MATERIAL.terrace : style.roof, ...normal.map((n) => Math.round(n * 127))];
+    const look = [...paints.roof(flat), ...normal.map((n) => Math.round(n * 127))];
     // Last comes the height above the eaves in decimetres, by which dormer windows stand in a row.
     for (const [x, y, z] of points) out.roofs.row(ROOF_STRIDE, [Math.round(x), Math.round(y), Math.round(z), seed, from, to], [...look, Math.min(127, Math.max(0, Math.round(z - low)))]);
     for (const corner of triangles) out.corners.push(first + corner);
@@ -280,6 +364,101 @@ function house(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Fl
     rings.forEach((ring, i) => slopes(ring, upper[i]!));
     lid(upper, low + rise, true);
   } else {
-    lid(rings, low, (seed * 37) % 100 >= style.tiled);
+    lid(rings, low, paints.flat);
   }
+}
+
+
+/** Twice the area of a ring, positive when it turns anticlockwise. */
+const twiceArea = (ring: readonly Flat[]) => ring.reduce((sum, [x, y], i) => sum + x * ring[(i + 1) % ring.length]![1] - ring[(i + 1) % ring.length]![0] * y, 0);
+
+/** The corners of the smallest convex ring around the points, anticlockwise. */
+export function hull(points: readonly Flat[]): Flat[] {
+  const sorted = [...points].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const turn = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list: Flat[]) => {
+    const out: Flat[] = [];
+    for (const p of list) {
+      while (out.length >= 2 && turn(out.at(-2)!, out.at(-1)!, p) <= 0) out.pop();
+      out.push(p);
+    }
+    out.pop();
+    return out;
+  };
+  return [...half(sorted), ...half(sorted.reverse())];
+}
+
+/**
+ * The rectangle around a ring, turned along the side of its hull that makes it smallest, as `lots.box_around` in the
+ * pipeline does: its middle, its half sides along and across, and the direction of the first.
+ */
+export function boxAround(ring: readonly Flat[]): { middle: Flat; halves: Flat; along: Flat } | null {
+  const corners = hull(ring);
+  let best: { area: number; middle: Flat; halves: Flat; along: Flat } | null = null;
+  for (let i = 0; i < corners.length; i++) {
+    const [p, q] = [corners[i]!, corners[(i + 1) % corners.length]!];
+    const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (length < 1e-6) continue;
+    const [ax, ay] = [(q[0] - p[0]) / length, (q[1] - p[1]) / length];
+    let [u0, u1, v0, v1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const [x, y] of corners) {
+      const [u, v] = [x * ax + y * ay, y * ax - x * ay];
+      [u0, u1, v0, v1] = [Math.min(u0, u), Math.max(u1, u), Math.min(v0, v), Math.max(v1, v)];
+    }
+    const area = (u1 - u0) * (v1 - v0);
+    if (best && area >= best.area) continue;
+    const [mu, mv] = [(u0 + u1) / 2, (v0 + v1) / 2];
+    best = { area, along: [ax, ay], middle: [mu * ax - mv * ay, mu * ay + mv * ax], halves: [(u1 - u0) / 2, (v1 - v0) / 2] };
+  }
+  return best;
+}
+
+/**
+ * A house far away as one block: the rectangle around its outline, shrunk to the area of its outline without its
+ * yards, with walls as high as its own and a roof that slopes as its own does, in its own colours.
+ */
+function block(out: { sloped: Bytes; flat: Bytes }, rings: Flat[][], house: House, box: NonNullable<ReturnType<typeof boxAround>>, area: number): void {
+  const shrink = Math.sqrt(Math.min(1, Math.max(0.25, area / (4 * box.halves[0] * box.halves[1]))));
+  let halves = box.halves.map((h) => Math.max(1, Math.round(h * shrink))) as Flat;
+  // The direction in steps of a 256th of a right angle, since a rectangle turned by a right angle is the same one.
+  const turn = Math.atan2(box.along[1], box.along[0]) / (Math.PI / 2);
+  let steps = Math.round((turn - Math.floor(turn)) * 256);
+  const swap = (Math.floor(turn) & 1) !== 0 !== (steps === 256);
+  if (swap) halves = [halves[1], halves[0]];
+  steps %= 256;
+  const { roof, foot, low, rise, slope, from, to } = house;
+  const pitched = roof === HIP || roof === MANSARD || (roof === RING && rings.length > 1);
+  const sloped = pitched && rise > 0 && slope > 0;
+  const paints = paint(house);
+  (sloped ? out.sloped : out.flat).row(
+    BLOCK_STRIDE,
+    [Math.round(box.middle[0]), Math.round(box.middle[1]), ...halves, foot, low, sloped ? rise : 0, sloped ? slope : 0, from, to],
+    [...paints.wall, steps, ...paints.roof(pitched ? roof === MANSARD : paints.flat)],
+  );
+}
+
+/**
+ * The block that every house far away is drawn from, in the halves of its rectangle: each corner's place along and
+ * across, its height (0 at the foot, 1 at the eaves, 2 at the top of the roof), and its face. Of the four walls only
+ * the two that face the camera can be seen, so there are two, 0 along and 1 across, which the shader turns towards it.
+ * Then come the top (8) and the slopes (4 to 7). A flat roof needs the first FLAT_CORNERS triangle corners only.
+ * Bottoms are never seen.
+ */
+export function blockShape(): { corners: Int8Array<ArrayBuffer>; triangles: Uint16Array<ArrayBuffer>; flat: number } {
+  const ring: Flat[] = [[1, -1], [1, 1], [-1, 1], [-1, -1]];
+  const corners: number[] = [];
+  const triangles: number[] = [];
+  const face = (points: number[][], kind: number) => {
+    const first = corners.length / 4;
+    for (const p of points) corners.push(...p, kind);
+    triangles.push(first, first + 1, first + 2, first, first + 2, first + 3);
+  };
+  ring.slice(0, 2).forEach((p, i) => face([[...p, 0], [...ring[i + 1]!, 0], [...ring[i + 1]!, 1], [...p, 1]], i));
+  face(ring.map((p) => [...p, 2]), 8);
+  const flat = triangles.length;
+  ring.forEach((p, i) => {
+    const q = ring[(i + 1) % 4]!;
+    face([[...p, 1], [...q, 1], [...q, 2], [...p, 2]], 4 + i);
+  });
+  return { corners: new Int8Array(corners), triangles: new Uint16Array(triangles), flat };
 }

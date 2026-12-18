@@ -12,7 +12,7 @@ import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { shapes, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE, Solids } from './solids';
-import { inset, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
+import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
 const file = (path: string) => readFileSync(new URL(`../../../shared/gl-case/${path}`, import.meta.url));
@@ -132,7 +132,11 @@ describe('a city by the sea', () => {
   it('reads the number of houses of a tile beyond what one number holds', () => {
     const house = [1, 3, 0, 5, 0, 10, 50, 0, 0, 100, 500, 0, 0, 100, 0, 0, 100];
     const many = new Int16Array([1, 1, 0, 1, ...Array.from({ length: 32_769 }, () => house).flat()]);
-    expect(readTile(many.buffer).groups[0]!.walls.byteLength / WALL_STRIDE).toBe(32_769 * 3);
+    const { groups } = readTile(many.buffer);
+    expect(groups.reduce((sum, g) => sum + g.walls.byteLength / WALL_STRIDE, 0)).toBe(32_769 * 3);
+    // Three roof corners a house: more than 16-bit indices reach, so in two groups of the same age.
+    expect(groups.map((g) => [g.roofs.byteLength / ROOF_STRIDE, g.from, g.to])).toEqual([[MOST_CORNERS - 1, 100, 500], [32_769 * 3 - MOST_CORNERS + 1, 100, 500]]);
+    expect(readBlocks(many.buffer).groups[0]!.blocks.byteLength / BLOCK_STRIDE).toBe(32_769);
   });
 });
 
@@ -491,6 +495,63 @@ describe('shapes', () => {
     // Its foundations, and since 1908 the vault over the arc.
     expect(top(observatory, 'floor')).toBeLessThan(1.6);
     expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
+  });
+
+  it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
+    // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
+    const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
+    const ring = [[-100, -50], [100, -50], [100, 50], [-100, 50]].flatMap(([x, y]) => [Math.round(300 + x! * c - y! * s), Math.round(-200 + x! * s + y! * c)]);
+    const tile = new Int16Array([1, 1, 0, 0, 3 + (1 << 8), 4, 0, 7, -15, 20, 90, 30, 40, 1650, 1900, ...ring]);
+    const view = new DataView(readBlocks(tile.buffer).groups[0]!.blocks);
+    const shorts = Array.from({ length: 10 }, (_, i) => view.getInt16(i * 2, true));
+    expect(shorts.slice(0, 2)).toEqual([300, -200]);
+    expect(shorts.slice(4)).toEqual([-15, 110, 30, 40, 1650, 1900]);
+    // The turn in 256ths of a right angle, with the halves along and across it.
+    const turn = (view.getUint8(27) / 256) * 90;
+    const halves = shorts.slice(2, 4);
+    expect(turn === 30 || halves[0]! > halves[1]! ? [turn, halves] : [turn + 90, halves.reverse()]).toEqual([expect.closeTo(30, 0), [100, 50]]);
+  });
+
+  it('shrinks the block of a house with a yard or a bend to the house’s own area', () => {
+    // An L of 20 by 20 metres without a corner of 10 by 10 has three quarters of its box's area.
+    const ell = [0, 0, 200, 0, 200, 100, 100, 100, 100, 200, 0, 200];
+    const tile = new Int16Array([1, 1, 0, 0, 3, 6, 0, 7, 0, 0, 90, 0, 0, 0, 9999, ...ell]);
+    const view = new DataView(readBlocks(tile.buffer).groups[0]!.blocks);
+    expect([view.getInt16(4, true), view.getInt16(6, true)]).toEqual([87, 87]);
+    expect(boxAround([[0, 0], [4, 0], [4, 2], [0, 2], [2, 1]])).toMatchObject({ middle: [2, 1], halves: [2, 1] });
+  });
+
+  it('keeps the shape of a house far away whose block would fill a large yard', () => {
+    // 40 by 40 metres around a yard of 30 by 30.
+    const ring = (low: number, high: number) => [low, low, high, low, high, high, low, high];
+    const tile = new Int16Array([1, 1, 0, 0, 3, 4, 1, 7, 0, 0, 90, 0, 0, 0, 9999, 4, ...ring(-200, 200), ...[-150, -150, -150, 150, 150, 150, 150, -150]]);
+    const { groups, kept } = readBlocks(tile.buffer);
+    expect(groups).toHaveLength(0);
+    expect(kept[0]!.walls.byteLength / WALL_STRIDE).toBe(8);
+  });
+
+  it('builds the block far houses are drawn from: the two walls one sees and a top, then four slopes', () => {
+    const { corners, triangles, flat } = blockShape();
+    expect([corners.length / 4, flat, triangles.length]).toEqual([28, 18, 42]);
+    expect(Math.max(...triangles.subarray(0, flat))).toBe(11);
+  });
+
+  it('puts the blocks with sloping roofs first', () => {
+    const square = [0, 0, 100, 0, 100, 100, 0, 100];
+    const house = (roof: number, rise: number, slope: number) => [3 + (roof << 8), 4, 0, 7, 0, 0, 90, rise, slope, 0, 9999, ...square];
+    const tile = new Int16Array([1, 3, 0, 0, ...house(0, 0, 0), ...house(1, 30, 40), ...house(1, 0, 40)]);
+    const [group] = readBlocks(tile.buffer).groups;
+    expect(group!.sloped).toBe(1);
+    expect(new DataView(group!.blocks).getInt16(12, true)).toBe(30);
+  });
+
+  it('cuts the streets into parts that 16-bit indices reach', () => {
+    const ways = Array.from({ length: 5 }, (_, i) => ({ from: 0, to: 10, width: 6, surface: 'stone' as const, points: [[i * 10, 0], [i * 10, 90]] as [number, number][] }));
+    const { corners, triangles, parts } = strips(ways, 30, 20);
+    // Each street has eight corners, so two fit in a part of at most 20.
+    expect(parts).toEqual([{ first: 0, start: 0, count: 36 }, { first: 16, start: 36, count: 36 }, { first: 32, start: 72, count: 18 }]);
+    expect(corners.byteLength / WAY_STRIDE).toBe(40);
+    for (const { first, start, count } of parts) expect(Math.max(...triangles.subarray(start, start + count)) + first).toBeLessThan(40);
   });
 
   it('refuses a tile of another version', () => {
