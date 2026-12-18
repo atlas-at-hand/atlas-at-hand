@@ -148,6 +148,9 @@ export function projector({ camera, projection, viewport, lift = 0 }: View): (pl
   };
 }
 
+/** The farthest from the middle of a box, in radians, that fitting it on the globe brings into view. */
+const HORIZON = 80 * RAD;
+
 /** The camera that shows a box around a place, given in kilometres on the ground, above the lowest `covered` pixels. */
 export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }: Place, width: number, height: number, covered = 0): Camera {
   // The flat map widens everything away from the equator.
@@ -155,9 +158,10 @@ export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }:
   const perPixel = Math.max(across / viewport.width, height / Math.max(1, viewport.height - covered)) * 1000;
   const south = ((covered / 2) * perPixel) / EARTH_RADIUS_M / RAD;
   // From close by, the horizon of the globe hides the sides of a box nearly as wide as half the Earth, such as a war
-  // fought on several continents: go up until the horizon takes in the whole box, or as high as the camera goes.
-  const reach = (Math.max(width, height) * 1000) / 2 / EARTH_RADIUS_M;
-  const horizon = projection === 'flat' ? 0 : reach >= Math.PI / 2 ? MAX_VIEW_HEIGHT : EARTH_RADIUS_M * (1 / Math.cos(reach) - 1);
+  // fought on several continents: go up until the horizon takes in the whole box. Beyond 80 degrees from the middle the
+  // globe's edge is too steep to read, and going higher would only make the globe smaller.
+  const reach = Math.min((Math.max(width, height) * 1000) / 2 / EARTH_RADIUS_M, HORIZON);
+  const horizon = projection === 'flat' ? 0 : EARTH_RADIUS_M * (1 / Math.cos(reach) - 1);
   return limitCamera({ lon, lat: lat - south, height: Math.max(perPixel * focal(viewport), horizon) });
 }
 
