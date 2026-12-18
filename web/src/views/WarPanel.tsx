@@ -2,7 +2,7 @@
 
 import { type CSSProperties, type ReactNode, useEffect, useMemo } from 'react';
 import { formatSpan, formatYear } from '../chronology';
-import type { Told } from '../data/wars';
+import { showsPage, type Told } from '../data/wars';
 import { countryName, eraLabels, locale, t } from '../i18n';
 import type { CommanderEntry, Polity } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -66,11 +66,10 @@ const WORDS: LegendWords = {
 /** The panel of a story: its step, or the page of a country or a commander. */
 export function StoryPanel(props: StoryProps) {
   const { story, told, commanders, onOpen, onClose } = props;
-  const { lens, war, step, at, total, inWar } = told;
+  const { war, step, at, total, inWar } = told;
   const name = story.kind === 'country' ? countryName(story.id)
     : story.kind === 'commander' ? (commanders.find(({ id }) => id === story.id)?.name ?? '') : null;
-  // A link may name a step of a country that has none, when all its wars are told only in short: it shows the page.
-  const page = story.step === null || (lens !== null && total === 0);
+  const page = showsPage(story, told);
 
   useEffect(() => {
     if (page || total === 0) return;
