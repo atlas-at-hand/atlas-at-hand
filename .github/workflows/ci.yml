@@ -51,9 +51,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
-      # Firefox draws WebGL through EGL, and without a GPU only Mesa's software drivers give it one.
+      # Without a GPU, Firefox gets WebGL only from Mesa's software drivers, and only with a display to draw for.
       - run: sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
-      - run: pnpm e2e
+      - run: xvfb-run -a pnpm e2e
       # Open one with `pnpm exec playwright show-trace <trace.zip>`.
       - if: failure()
         uses: actions/upload-artifact@v7
