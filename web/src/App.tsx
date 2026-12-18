@@ -234,11 +234,12 @@ export function App() {
   }, [index, state.release, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
   useEffect(() => {
-    const place = step?.view ?? (story?.kind === 'country' && story.step === null ? index?.countries[story.id] : null);
+    const page = story?.step === null || (told.lens !== null && told.total === 0);
+    const place = step?.view ?? (story?.kind === 'country' && page ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
     placeless.current = false;
     flyTo(place);
-  }, [step, story, index, flyTo]);
+  }, [step, story, told.lens, told.total, index, flyTo]);
 
   const panel = useRef<HTMLElement>(null);
   const opened = story && `${story.kind} ${story.id} ${story.step === null}`;

@@ -154,7 +154,11 @@ export function fitBox(viewport: Viewport, projection: Projection, { lat, lon }:
   const across = projection === 'flat' ? width / Math.max(0.1, Math.cos(lat * RAD)) : width;
   const perPixel = Math.max(across / viewport.width, height / Math.max(1, viewport.height - covered)) * 1000;
   const south = ((covered / 2) * perPixel) / EARTH_RADIUS_M / RAD;
-  return limitCamera({ lon, lat: lat - south, height: perPixel * focal(viewport) });
+  // From close by, the horizon of the globe hides the sides of a box nearly as wide as half the Earth, such as a war
+  // fought on several continents: go up until the horizon takes in the whole box, or as high as the camera goes.
+  const reach = (Math.max(width, height) * 1000) / 2 / EARTH_RADIUS_M;
+  const horizon = projection === 'flat' ? 0 : reach >= Math.PI / 2 ? MAX_VIEW_HEIGHT : EARTH_RADIUS_M * (1 / Math.cos(reach) - 1);
+  return limitCamera({ lon, lat: lat - south, height: Math.max(perPixel * focal(viewport), horizon) });
 }
 
 /** A camera part of the way from one to another, turning the shorter way. Heights change by a factor, as zooming does. */

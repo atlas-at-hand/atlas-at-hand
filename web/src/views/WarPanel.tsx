@@ -69,7 +69,8 @@ export function StoryPanel(props: StoryProps) {
   const { lens, war, step, at, total, inWar } = told;
   const name = story.kind === 'country' ? countryName(story.id)
     : story.kind === 'commander' ? (commanders.find(({ id }) => id === story.id)?.name ?? '') : null;
-  const page = story.step === null;
+  // A link may name a step of a country that has none, when all its wars are told only in short: it shows the page.
+  const page = story.step === null || (lens !== null && total === 0);
 
   useEffect(() => {
     if (page || total === 0) return;
@@ -129,7 +130,6 @@ export function StoryPanel(props: StoryProps) {
           )}
         </>
       )}
-      {!page && lens && total === 0 && <p className="hint">{t('warNoStory')}</p>}
     </section>
   );
 }
