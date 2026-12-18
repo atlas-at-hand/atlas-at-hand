@@ -27,7 +27,11 @@ test.beforeEach(async ({ page, browserName }) => {
 });
 
 const canvas = (page: Page) => page.getByTestId('gl-view').locator('canvas').first();
-const camera = (page: Page) => Object.fromEntries(['h', 'turn', 'lat'].map((key) => [key, Number(new URL(page.url()).searchParams.get(key) ?? 0)]));
+/** The camera from the page's link, read in the page: Playwright's page.url() may miss a change made without navigating. */
+const camera = (page: Page) => page.evaluate(() => {
+  const link = new URLSearchParams(location.search);
+  return Object.fromEntries(['h', 'turn', 'lat'].map((key) => [key, Number(link.get(key) ?? 0)]));
+});
 
 /** Fingers at these points, one list per step, from the first touch until all lift. */
 async function touches(page: Page, steps: [number, number][][]): Promise<void> {
@@ -57,7 +61,7 @@ test('two fingers pinch near a city while one of them stays still', async ({ pag
   await open(page);
   const still: [number, number] = [-60, 0];
   await touches(page, [[still], [still, [20, 0]], ...moving([20, 0], [5, 0]).map((p) => [still, p])]);
-  await expect.poll(() => camera(page).h).toBeLessThan(800);
+  await expect.poll(async () => (await camera(page)).h).toBeLessThan(800);
 });
 
 test('a drag after a touch whose end was lost moves the map without zooming or turning', async ({ page }) => {
@@ -66,8 +70,8 @@ test('a drag after a touch whose end was lost moves the map without zooming or t
   await page.evaluate(() => { (window as { loseTouches?: boolean }).loseTouches = true; });
   await touches(page, [[[80, -80]]]);
   await page.evaluate(() => { (window as { loseTouches?: boolean }).loseTouches = false; });
-  const before = camera(page);
+  const before = await camera(page);
   await touches(page, [[[0, 0]], ...moving([0, 0], [-3, 5]).map((p) => [p])]);
-  await expect.poll(() => camera(page).lat).not.toBe(before.lat);
-  expect(camera(page)).toMatchObject({ h: before.h, turn: before.turn });
+  await expect.poll(async () => (await camera(page)).lat).not.toBe(before.lat);
+  expect(await camera(page)).toMatchObject({ h: before.h, turn: before.turn });
 });
