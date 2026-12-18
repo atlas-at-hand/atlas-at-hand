@@ -529,6 +529,9 @@ export interface CityIndex {
   inner_ground: string;
   cover: string;
   land: string;
+  /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */
+  cover_half?: string;
+  land_half?: string;
   /** Heights are stored in steps of this many metres above `low`. */
   step: number;
   low: number;
@@ -556,7 +559,7 @@ export interface CityIndex {
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
   tide_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
-  shores?: { until: number; path: string; channel: 0 | 1 | 2 }[];
+  shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
   minor?: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases'>[];
   method: string;
