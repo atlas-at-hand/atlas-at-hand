@@ -19,11 +19,8 @@ export function detailFor(metresPerPixel: number): number {
   return LEVELS.filter(({ from }) => metresPerPixel >= from).length - 1;
 }
 
-/**
- * Numbers per vertex: the point on the unit sphere, then longitude and latitude in radians.
- * Both, because the globe needs the first and the flat map the second.
- */
-export const VERTEX_FLOATS = 5;
+/** Numbers per vertex: longitude and latitude in radians. The shaders work out the point on the globe from them. */
+export const VERTEX_FLOATS = 2;
 
 /**
  * What a vertex belongs to is a number into the tables the map keeps for the date:
@@ -108,16 +105,7 @@ export function buildMesh(topology: Topology, level: number): Mesh {
 
 type ArcSource = (arc: number) => number[];
 
-const toVertices = (degrees: number[]): Float32Array => {
-  const out = new Float32Array((degrees.length / 2) * VERTEX_FLOATS);
-  for (let i = 0; i * 2 < degrees.length; i++) {
-    const [lon, lat] = [degrees[i * 2]!, degrees[i * 2 + 1]!];
-    out.set(unit(lon, lat), i * VERTEX_FLOATS);
-    out[i * VERTEX_FLOATS + 3] = lon * RAD;
-    out[i * VERTEX_FLOATS + 4] = lat * RAD;
-  }
-  return out;
-};
+const toVertices = (degrees: number[]): Float32Array => Float32Array.from(degrees, (value) => value * RAD);
 
 /** Polygons cut to triangles with short edges, all turning the same way. */
 class Triangles {

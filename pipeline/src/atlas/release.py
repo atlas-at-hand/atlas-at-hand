@@ -24,7 +24,9 @@ PARTS = {"products", "observations", "vectors"}
 # Years outside this span are a mistake, not a date: the atlas begins 26,000 years ago.
 YEARS = (-30_000, 2_100)
 CONTENT_TYPES = {".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".tif": "image/tiff",
-                 ".geojson": "application/geo+json", ".bin": "application/octet-stream"}
+                 ".geojson": "application/geo+json", ".bin": "application/octet-stream",
+                 # Compressed tiles for the GPU (atlas.compressed), gzipped by the pipeline, not by the server.
+                 ".gz": "application/gzip"}
 
 
 def referenced(catalogue: Catalogue) -> set[str]:

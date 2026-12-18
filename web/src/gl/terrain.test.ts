@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { levelFor, type TerrainIndex, tilesInView } from './terrain';
+import { compressedBytes, levelFor, type TerrainIndex, tilesInView } from './terrain';
 import type { Projection, View } from './view';
 
 const INDEX: TerrainIndex = {
@@ -41,4 +41,9 @@ test('a view of the pole asks for every column around it, within the store', () 
 test('the flat map asks for tiles up to its edges only', () => {
   const tiles = tilesInView(INDEX, 0, view(0, 0, 45_000_000, 'flat'));
   expect(tiles.length).toBe(72);
+});
+
+test('a compressed tile holds three levels of colours, then three of opacity', () => {
+  // 456, 228 and 114 pixels: 76, 38 and 19 blocks of 6 x 6 of 16 bytes, then 114, 57 and 29 of 4 x 4 of 8 bytes (atlas.compressed).
+  expect(compressedBytes(456)).toBe((76 ** 2 + 38 ** 2 + 19 ** 2) * 16 + (114 ** 2 + 57 ** 2 + 29 ** 2) * 8);
 });

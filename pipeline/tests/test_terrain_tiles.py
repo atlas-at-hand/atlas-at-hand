@@ -20,6 +20,7 @@ from PIL import Image
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values, build_catalogue, write_product
 from atlas.derivations.common import RELIEF_RAMP, THICKNESS_RAMP, write_grid
+from atlas.derivations import reservoirs
 from atlas.derivations.landscape import change_image, wild_image, with_dry, write_picture
 from atlas.derivations.sea_ice import SEA_ICE_COLOUR
 from atlas.grids import compand, expand
@@ -68,7 +69,7 @@ def write_case(out: Path) -> None:
     ground = np.where(west[..., None], (40, 80, 30), (150, 120, 80)).astype(np.uint8)
     # A reservoir in the west, whose dam is there today but not at 21 ka.
     short = np.zeros(SHAPE, np.uint8)
-    short[:28, 14:38] = 128
+    short[:28, 14:38] = round(reservoirs.SHORT[2004] * 255)
     picture = with_dry(ground, np.broadcast_to(np.arange(80) >= 60, SHAPE), short)
     write_picture(out, picture, tile=TILE, border=BORDER, levels=2, overviews=(4, 2), quality=None)
     # A lake up to 600 m in the south-west at 21 ka.
@@ -90,7 +91,7 @@ def write_case(out: Path) -> None:
             snapshots=tuple(Snapshot(year=1950 - age * 1000, original_date=str(age), original_unit="ka BP",
                                      grid=f"model/{age}ka/{grid}.webp",
                                      wild=f"model/{age}ka/wild.webp" if layer == "biome" else None,
-                                     dams=(0.1, 0.5) if layer == "biome" and age == 0 else None) for age in (21, 0)),
+                                     dams=reservoirs.window(2004) if layer == "biome" and age == 0 else None) for age in (21, 0)),
             **fields)
 
     labels = ("Ocean", "Land", "Grounded ice", "Floating ice")
@@ -145,7 +146,7 @@ def test_the_shared_renderer_case_is_what_the_pipeline_writes(tmp_path, monkeypa
             # Encoders may pack the same numbers into different bytes.
             a, b = (np.asarray(Image.open(root / name).convert("RGBA")) for root in (made, CASE))
             np.testing.assert_array_equal(a, b)
-        elif name.endswith(".bin"):
+        elif name.endswith((".bin", ".gz")):
             a, b = (gzip.decompress((root / name).read_bytes()) for root in (made, CASE))
             assert a == b, name
         else:

@@ -13,8 +13,10 @@ from __future__ import annotations
 import io
 import json
 import math
-from concurrent.futures import ThreadPoolExecutor
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from itertools import repeat
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +26,7 @@ from scipy.fft import irfft, rfft
 from scipy.ndimage import binary_dilation, binary_opening, distance_transform_edt, gaussian_filter1d, label
 from scipy.spatial import cKDTree
 
+from atlas import compressed
 from atlas.catalogue import Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
 from atlas.derivations import farmland, green_sahara, ice_age_desert, ice_age_steppe, reservoirs
@@ -35,7 +38,7 @@ from atlas.importers import beyer, blue_marble, hyde
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
 from atlas.surface import write_cog
-from atlas.terrain_tiles import BORDER, TILE
+from atlas.terrain_tiles import BORDER, MIPMAPS, TILE
 
 PRODUCT_ID = "landscape"
 INDEX = f"{PRODUCT_ID}/picture.json"
@@ -54,6 +57,8 @@ BLACK = 42
 SNOWY = 115
 # The opacity that marks dry land below sea level, which the terrain alone would draw as sea.
 DRY = 128
+# Every opacity of the picture: full, dry land, and reservoirs by the date of their dam.
+OPACITIES = (255, DRY, *(255 - round(short * 255) for short in reservoirs.SHORT.values()))
 # Ground behind dikes that the heights join to the ocean: the North Sea coast from Flanders to Jutland, and the Po delta.
 # Longitude and latitude along the dikes, closed over higher ground.
 DIKED = (
@@ -391,7 +396,8 @@ def webp(picture: np.ndarray, **options) -> bytes:
 def write_picture(release_dir: Path, picture: np.ndarray, *, tile: int = TILE, border: int = BORDER, levels: int = LEVELS,
                   overviews: tuple[int, ...] = OVERVIEWS, quality: int | None = QUALITY, name: str = PRODUCT_ID) -> str:
     """Overviews, tiles and index of a picture, laid out as atlas.terrain_tiles does. Without a quality they
-    are lossless. Returns the index's path."""
+    are lossless. Each tile is also written as ASTC and EAC with its mipmap levels, for phones that keep it
+    compressed (atlas.compressed). Returns the index's path."""
     folder = f"{name}/picture"
     options = {"lossless": True} if quality is None else {"quality": quality}
 
@@ -405,22 +411,31 @@ def write_picture(release_dir: Path, picture: np.ndarray, *, tile: int = TILE, b
         path = f"{folder}/overview-{view.shape[0]}.webp"
         save(path, webp(view, **options))
         views.append({"path": path, "width": view.shape[1], "height": view.shape[0]})
-    for level in range(levels):
-        here = reduce(picture, 2 ** (levels - 1 - level))
-        height, width = here.shape[:2]
-        for row in range(height // tile):
-            rows = np.clip(np.arange(row * tile - border, (row + 1) * tile + border), 0, height - 1)
-            strip = here[rows[0] : rows[-1] + 1][rows - rows[0]]
+    # The compressed tiles' encoders hold Python's lock, so they run in processes, started without fork, which threads
+    # make unsafe.
+    with ProcessPoolExecutor(mp_context=multiprocessing.get_context("forkserver")) as squeeze:
+        for level in range(levels):
+            here = reduce(picture, 2 ** (levels - 1 - level))
+            height, width = here.shape[:2]
+            for row in range(height // tile):
+                rows = np.clip(np.arange(row * tile - border, (row + 1) * tile + border), 0, height - 1)
+                strip = here[rows[0] : rows[-1] + 1][rows - rows[0]]
 
-            def write(column: int) -> None:
-                columns = np.arange(column * tile - border, (column + 1) * tile + border) % width
-                save(f"{folder}/{level}/{row}/{column}.webp", webp(strip[:, columns], **options))
+                def write(column: int) -> np.ndarray:
+                    columns = np.arange(column * tile - border, (column + 1) * tile + border) % width
+                    cells = strip[:, columns]
+                    save(f"{folder}/{level}/{row}/{column}.webp", webp(cells, **options))
+                    return cells
 
-            # Nearly all the time goes to compression, which runs outside Python's lock.
-            with ThreadPoolExecutor() as pool:
-                list(pool.map(write, range(width // tile)))
+                # Nearly all the time goes to compression, which runs outside Python's lock.
+                with ThreadPoolExecutor() as pool:
+                    cells = list(pool.map(write, range(width // tile)))
+                squeezed = squeeze.map(compressed.picture_tile, cells, repeat(MIPMAPS), repeat(OPACITIES))
+                for column, body in enumerate(squeezed):
+                    save(f"{folder}/{level}/{row}/{column}.astc.gz", body)
     index = {"tile": tile, "border": border, "rows": picture.shape[0] // 2 ** (levels - 1) // tile, "levels": levels,
-             "overviews": views, "tiles": f"{folder}/{{z}}/{{y}}/{{x}}.webp", "own_tiles": None, "own": []}
+             "overviews": views, "tiles": f"{folder}/{{z}}/{{y}}/{{x}}.webp", "own_tiles": None, "own": [],
+             "compressed_tiles": f"{folder}/{{z}}/{{y}}/{{x}}.astc.gz"}
     save(f"{name}/picture.json", (json.dumps(index, separators=(",", ":")) + "\n").encode())
     return f"{name}/picture.json"
 

@@ -273,6 +273,7 @@ export function App() {
         credits={[...credits]}
         story={!second && war && step ? { war, step, marker, onMarker: setMarker } : null}
         label={label}
+        notes={!second}
         testId={second ? 'gl-view-compare' : 'gl-view'}
       />
     );

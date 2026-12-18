@@ -206,6 +206,9 @@ void main() {
 export const SATELLITE = `
 uniform sampler2D pictureOverview;
 uniform sampler2DArray pictureTiles;
+// The opacity of compressed tiles, which keep it apart from their colours (pipeline/src/atlas/compressed.py).
+uniform sampler2DArray pictureOpacity;
+uniform bool pictureApart;
 uniform usampler2D picturePages;
 uniform float pictureCells;
 uniform float pictureBorder;
@@ -220,7 +223,10 @@ vec4 satellite(vec2 uv, vec2 dx, vec2 dy) {
   float stored = pictureCells + 2.0 * pictureBorder;
   vec2 inside = (fract(uv * count) * pictureCells + pictureBorder) / stored;
   vec2 scale = count * pictureCells / stored;
-  return textureGrad(pictureTiles, vec3(inside, float(found.x - 1u)), dx * scale, dy * scale);
+  vec3 at = vec3(inside, float(found.x - 1u));
+  vec4 seen = textureGrad(pictureTiles, at, dx * scale, dy * scale);
+  if (pictureApart) seen.a = textureGrad(pictureOpacity, at, dx * scale, dy * scale).r;
+  return seen;
 }
 float dryAt(vec4 seen) { return smoothstep(0.35, 0.65, (1.0 - seen.a) * 2.0); }
 `;

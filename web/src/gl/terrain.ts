@@ -5,7 +5,8 @@
 // each tile position of the finest level, which layer to read there. So the
 // shader draws whatever has loaded, coarser until the finer tile arrives.
 
-import { type Device, type Heights, loadImage, type Sampler } from './device';
+import { COMPRESSED, type Device, type Heights, loadCompressed, loadImage, type Sampler } from './device';
+import { LIGHT, PHONE } from './phone';
 import { EARTH_RADIUS_M, metresPerPixel, unproject, type View } from './view';
 
 export interface TerrainIndex {
@@ -21,6 +22,8 @@ export interface TerrainIndex {
   /** The set's own tiles, for the positions in `own` (z/y/x). */
   own_tiles: string | null;
   own: string[];
+  /** The same tiles as ASTC and EAC with their mipmap levels, gzipped, for devices that keep them compressed (Device.compressed). */
+  compressed_tiles?: string;
 }
 
 export interface TilePosition {
@@ -35,12 +38,20 @@ interface TileKind {
   overview: Sampler;
   tiles: Sampler;
   pages: Sampler;
+  /** Where compressed colours have their opacity, in an array of its own. */
+  opacity?: Sampler;
   layers: number;
 }
-/** Each layer takes about half a megabyte of GPU memory. */
-export const HEIGHTS: TileKind = { colours: false, overview: 'overview', tiles: 'tiles', pages: 'pages', layers: 96 };
+/**
+ * Each layer takes about half a megabyte of GPU memory. A phone's small screen needs fewer tiles: 32 to 44 away from
+ * the poles, and more near them, where the furthest then stay coarser. After the browser closed the page, fewer still.
+ */
+export const HEIGHTS: TileKind = { colours: false, overview: 'overview', tiles: 'tiles', pages: 'pages', layers: LIGHT ? 32 : PHONE ? 48 : 96 };
 /** Each layer takes about a megabyte. The picture is coarser than the terrain, so a view needs fewer tiles. */
-export const PICTURE: TileKind = { colours: true, overview: 'pictureOverview', tiles: 'pictureTiles', pages: 'picturePages', layers: 48 };
+export const PICTURE: TileKind = {
+  colours: true, overview: 'pictureOverview', tiles: 'pictureTiles', pages: 'picturePages', opacity: 'pictureOpacity',
+  layers: LIGHT ? 16 : PHONE ? 24 : 48,
+};
 /** The most tiles a view asks for. */
 const LAYERS = HEIGHTS.layers;
 /** The border of a tile allows this many mipmap levels. */
@@ -88,14 +99,27 @@ export function tilesInView(index: TerrainIndex, level: number, view: View): Til
     .map(({ distance: _, ...tile }) => tile);
 }
 
+/** Bytes of a compressed tile of `size` pixels with its mipmap levels, colours and opacity (Device.compressedTile). */
+export function compressedBytes(size: number): number {
+  let bytes = 0;
+  for (const { block, bytes: each } of Object.values(COMPRESSED)) {
+    for (let level = 0; level < MIPMAPS; level++) bytes += Math.ceil((size >> level) / block) ** 2 * each;
+  }
+  return bytes;
+}
+
 /** Loaded tiles by URL. Terrain sets share most tiles, so they share one store. */
 export class TileStore {
   private readonly layers = new Map<string, number>();
   private readonly free: number[];
   private readonly requests = new Set<string>();
-  private readonly arrived = new Map<string, ImageBitmap>();
+  private readonly arrived = new Map<string, ImageBitmap | Uint8Array>();
   private readonly failed = new Set<string>();
   private readonly array: WebGLTexture;
+  /** Whether tiles come as ASTC and EAC and stay compressed on the GPU. Only colours do. */
+  readonly compressed: boolean;
+  /** The opacity of compressed colours. */
+  private readonly opacity: WebGLTexture | null;
   private wanted: string[] = [];
   /** Counts changes to the loaded tiles, so page textures know when to update. */
   version = 0;
@@ -106,9 +130,14 @@ export class TileStore {
     readonly border: number,
     private readonly onArrival: () => void,
     readonly kind: TileKind = HEIGHTS,
+    /** Whether the release has compressed tiles (TerrainIndex.compressed_tiles). */
+    compressed = false,
   ) {
     this.free = Array.from({ length: kind.layers }, (_, i) => kind.layers - 1 - i);
-    this.array = device.tileArray(tile + 2 * border, kind.layers, MIPMAPS, kind.colours);
+    this.compressed = kind.colours && device.compressed && compressed;
+    const size = tile + 2 * border;
+    this.array = device.tileArray(size, kind.layers, MIPMAPS, this.compressed ? 'astc' : kind.colours ? 'colours' : 'heights');
+    this.opacity = this.compressed ? device.tileArray(size, kind.layers, MIPMAPS, 'opacity') : null;
   }
 
   /** The tiles on screen, most important first. Tiles no longer wanted stay until their layer is needed. */
@@ -145,19 +174,32 @@ export class TileStore {
       this.arrived.delete(url);
       const layer = this.wanted.includes(url) ? this.claim() : undefined;
       if (layer !== undefined) {
-        if (this.kind.colours) this.device.pictureTile(image, this.array, layer, MIPMAPS);
+        if (image instanceof Uint8Array) {
+          this.device.compressedTile(image, this.array, this.opacity!, layer, this.tile + 2 * this.border, MIPMAPS);
+        }
+        else if (this.kind.colours) this.device.pictureTile(image, this.array, layer, MIPMAPS);
         else this.device.tile(image, this.array, layer, MIPMAPS);
         this.layers.set(url, layer);
         this.version++;
         left--;
       }
-      image.close();
+      if (image instanceof ImageBitmap) image.close();
     }
     return false;
   }
 
   bind(): void {
-    this.device.bind(this.kind.tiles, this.array, this.device.gl.TEXTURE_2D_ARRAY);
+    const { gl } = this.device;
+    this.device.bind(this.kind.tiles, this.array, gl.TEXTURE_2D_ARRAY);
+    // Without compression the opacity is in the colours, and the shader does not read this. Binding them keeps the unit filled.
+    if (this.kind.opacity) this.device.bind(this.kind.opacity, this.opacity ?? this.array, gl.TEXTURE_2D_ARRAY);
+  }
+
+  /** A compressed tile with all its levels, or an error. */
+  private checked(bytes: Uint8Array): Uint8Array {
+    const size = this.tile + 2 * this.border;
+    if (bytes.length !== compressedBytes(size)) throw new Error(`a compressed tile of ${size} pixels has ${bytes.length} bytes`);
+    return bytes;
   }
 
   private claim(): number | undefined {
@@ -177,7 +219,7 @@ export class TileStore {
       if (this.requests.size >= REQUESTS) return;
       if (this.layers.has(url) || this.requests.has(url) || this.arrived.has(url) || this.failed.has(url)) continue;
       this.requests.add(url);
-      loadImage(url)
+      (this.compressed ? loadCompressed(url).then((bytes) => this.checked(bytes)) : loadImage(url))
         .then(
           (image) => this.arrived.set(url, image),
           // The coarser terrain stays on screen. Not asking again avoids a loop of failures.
@@ -251,9 +293,15 @@ export class Terrain {
     return this.overview !== null;
   }
 
+  /** Whether the tiles' opacity lies in an array of its own (TileStore.compressed). */
+  get compressed(): boolean {
+    return this.store.compressed;
+  }
+
   tileUrl(tile: TilePosition): string {
     const own = this.index.own_tiles !== null && this.own.has(`${tile.level}/${tile.row}/${tile.column}`);
-    return this.url(tileUrl(own ? this.index.own_tiles! : this.index.tiles, tile));
+    const shared = this.store.compressed && this.index.compressed_tiles ? this.index.compressed_tiles : this.index.tiles;
+    return this.url(tileUrl(own ? this.index.own_tiles! : shared, tile));
   }
 
   /** URLs of the tiles a view needs. */

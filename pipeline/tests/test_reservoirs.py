@@ -39,15 +39,16 @@ def test_the_large_natural_lakes_stay():
 
 def test_the_opacity_tells_when_a_dam_was_built():
     found = reservoirs.flooded([lake(year=year) for year in (1890, 1932, 1970, None)])
-    assert [short for _, short in found] == [1.0, 0.75, 0.5, 0.5]
+    assert [short for _, short in found] == [reservoirs.SHORT[year] for year in (1900, 1950, 2004, 2004)]
 
 
 def test_each_date_shows_the_dams_built_by_then():
     assert reservoirs.window(1850) is None and reservoirs.window(-3000) is None
-    for year, shown in ((1900, {1.0}), (1950, {1.0, 0.75}), (2004, {1.0, 0.75, 0.5})):
+    short = reservoirs.SHORT
+    for year, shown in ((1900, {short[1900]}), (1950, {short[1900], short[1950]}), (2004, set(short.values()))):
         none, whole = reservoirs.window(year)
-        assert {short for short in reservoirs.SHORT.values() if short >= whole} == shown
-        assert not any(none < short < whole for short in reservoirs.SHORT.values())
+        assert {s for s in short.values() if s >= whole} == shown
+        assert not any(none < s < whole for s in short.values())
 
 
 def test_land_takes_the_place_of_a_reservoir_and_other_water_stays():
@@ -60,7 +61,7 @@ def test_land_takes_the_place_of_a_reservoir_and_other_water_stays():
     out, short = reservoirs.take_out(picture, is_water, reservoirs.flooded([lake()]))
     np.testing.assert_allclose(out[row, column], sand, atol=2)
     # All of the outline is water, also where the picture shows mud. The outline has 20 pixels a side.
-    assert short[row, column] == 128 and (short > 0).sum() == 20 * 20
+    assert short[row, column] == round(reservoirs.SHORT[2004] * 255) and (short > 0).sum() == 20 * 20
     assert tuple(out[105, 105]) == water and short[105, 105] == 0
 
 

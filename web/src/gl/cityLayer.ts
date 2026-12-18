@@ -3,19 +3,21 @@
 // the GPU, and the shaders leave out those that do not stand in the year shown, so a new date needs no new files.
 
 import type { City } from '../city/cities';
+import { LIGHT, PHONE } from './phone';
 import { WETLAND, YARDS_AROUND } from '../city/ages';
 import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
 import {
-  AIR_FRAGMENT, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
+  AIR_FRAGMENT, BLOCK_VERTEX, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
   TREE_VERTEX, WALL_VERTEX, WAY_FRAGMENT, WAY_VERTEX,
 } from '../city/cityShaders';
 import { type Eye, eyeOver, patches, sees, toPlane, type Vector } from '../city/eye';
 import { type CityIndex, shownIn, type TileEntry } from '../city/model';
-import { type CityShapes, type Run, WAY_STRIDE } from '../city/shapes';
+import { type CityShapes, type MadeGroup, type Piece, type Run, type SolidGroup, standsIn, WAY_STRIDE } from '../city/shapes';
 import { SOLID_STRIDE } from '../city/solids';
-import { ROOF_STRIDE, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
-import { compile, type Device, loadImage, type Program } from './device';
+import { BLOCK_STRIDE, blockShape, type Houses, ROOF_STRIDE, type TileBlocks, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
+import { compile, type Device, decodeImage, loadBlob, type Program } from './device';
+import { halfFloats } from './half';
 import { FULL_VERTEX } from './shaders';
 import { unproject, type View } from './view';
 
@@ -29,14 +31,29 @@ const TREES_WITHIN = 5_000;
 /** Between these heights the atlas's own landscape takes over from the country around the city. */
 const COUNTRY_GOES = [9_000, 26_000] as const;
 const COVER_ROWS = 24;
-const SHADE_CELLS = 2048;
-const SAMPLES = 4;
+const SHADE_CELLS = PHONE ? 1024 : 2048;
+/** Thrown when the layer is gone or the GPU lost while pictures load. */
+const GONE = new Error('gone');
+/** Samples per pixel. Their buffers are allocated in full, so a phone takes fewer: 10 MB instead of 20. */
+const SAMPLES = PHONE ? 2 : 4;
 /** While the map moves the city's picture has at most this many pixels, and once it rests as many as the canvas. */
 const MOVING_PIXELS = 2.0e6;
 /** The map rests after this many milliseconds. */
 const REST = 130;
 /** Files asked for at the same time. */
 const AT_ONCE = 4;
+/** Loaded houses may take this much more than the room for houses still to load. */
+const KEEP = 1.2;
+/** Landmarks and shores of other years go after this many milliseconds, and sooner where they take more than the room kept for them. */
+const LINGER = 5_000;
+/** Bytes of landmarks of other years kept on the GPU, so that a date going back and forth does not load them again and again. */
+const SPARE_SOLIDS = (PHONE ? 6 : 24) * 2 ** 20;
+/**
+ * Metres per pixel from which a tile's houses are drawn as blocks. A block lies within a few metres of the house, so
+ * from there on the change is about a pixel. A tile changes back only 25% further away, so that a camera that moves
+ * a little does not change it back and forth.
+ */
+const BLOCKS_FROM = 4;
 /** From the west-south-west, as on a late afternoon in summer. */
 const SUN: Vector = (() => {
   const [azimuth, altitude] = [(248 * Math.PI) / 180, (41 * Math.PI) / 180];
@@ -46,16 +63,20 @@ const HAZE = [0.80, 0.86, 0.91] as const;
 const PATCH_CELLS = 32;
 /** The years of the ground's cover, as atlas/derivations/city/ground.py writes them: for the ancient city, and for the later one. */
 const yearCodes = (year: number, [first, step]: readonly [number, number] = [-1010, 10]) => [(year - first) / step, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
+/** On phones a picture with half the cells each way, where the release has one. */
+const sized = (full: string, half?: string): string => (PHONE && half) || full;
 
 const PROGRAMS = {
   ground: [GROUND_VERTEX, GROUND_FRAGMENT],
   way: [WAY_VERTEX, WAY_FRAGMENT],
   wall: [WALL_VERTEX, SURFACE_FRAGMENT],
   roof: [ROOF_VERTEX, SURFACE_FRAGMENT],
+  block: [BLOCK_VERTEX, SURFACE_FRAGMENT],
   solid: [SOLID_VERTEX, SURFACE_FRAGMENT],
   tree: [TREE_VERTEX, TREE_FRAGMENT],
   wallDepth: [WALL_VERTEX, DEPTH_FRAGMENT],
   roofDepth: [ROOF_VERTEX, DEPTH_FRAGMENT],
+  blockDepth: [BLOCK_VERTEX, DEPTH_FRAGMENT],
   solidDepth: [SOLID_VERTEX, DEPTH_FRAGMENT],
   treeDepth: [TREE_VERTEX, DEPTH_FRAGMENT],
   over: [FULL_VERTEX, OVER_FRAGMENT],
@@ -82,18 +103,51 @@ interface Tile {
   used: number;
 }
 
+/** The houses of a tile far away, as blocks: for each group, an array for those with sloping roofs and one for the others, and the triangle corners each needs. */
+interface Blocks {
+  entry: TileEntry;
+  groups: { from: number; to: number; array: WebGLVertexArrayObject; count: number; corners: number }[];
+  /** Houses that keep their shapes, since a block would not fit them. */
+  kept: Group[];
+  bytes: number;
+  buffers: WebGLBuffer[];
+  used: number;
+}
+
+/** The tiles drawn in a frame: those with their houses, and those with blocks. */
+interface Drawn {
+  near: Tile[];
+  far: Blocks[];
+}
+
 interface Made {
   index: CityIndex;
   textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture>;
-  /** The picture of each of the index's earlier shores. */
-  shores: WebGLTexture[];
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
-  solids: WebGLVertexArrayObject;
   runs: Run[];
-  ways: WebGLVertexArrayObject;
-  wayCorners: number;
+  /** The groups of landmarks of all years, of which the layer holds those of the year shown. */
+  groups: SolidGroup[];
+  /** The streets in parts that 16-bit indices reach: an array each, and its triangle corners in the shared index buffer. */
+  ways: { array: WebGLVertexArrayObject; start: number; count: number }[];
   buffers: WebGLBuffer[];
+}
+
+/** Something on the GPU that stays while it is shown and a while after: its bytes, and when it was last needed. */
+interface Kept {
+  bytes: number;
+  seen: number;
+}
+
+interface HeldSolids extends Kept {
+  group: SolidGroup;
+  pieces: Piece[];
+  array: WebGLVertexArrayObject;
+  buffer: WebGLBuffer;
+}
+
+interface HeldShore extends Kept {
+  texture: WebGLTexture;
 }
 
 interface Heights {
@@ -129,6 +183,9 @@ export class CityLayer {
   private made: Made | null = null;
   private readonly client = new CityClient();
   private readonly tiles = new Map<string, Tile>();
+  private readonly blocks = new Map<string, Blocks>();
+  /** The paths of the tiles last drawn with their houses, so that shadows are drawn again when one changes. */
+  private nearPaths = '';
   private readonly asked = new Set<string>();
   private readonly failedTiles = new Set<string>();
   private readonly targets = new Map<'still' | 'moving', Target>();
@@ -138,6 +195,7 @@ export class CityLayer {
   private rest = 0;
   private readonly patch: { array: WebGLVertexArrayObject; instances: WebGLBuffer; buffers: WebGLBuffer[]; corners: number };
   private readonly crown: { shape: WebGLBuffer; corners: number };
+  private readonly box: { shape: WebGLBuffer; order: WebGLBuffer; corners: number; flat: number };
   private readonly shadow: { texture: WebGLTexture; framebuffer: WebGLFramebuffer };
   private shade: { key: string; matrix: Float32Array; cell: number } | null = null;
   private frame = 0;
@@ -146,7 +204,20 @@ export class CityLayer {
   private lit: string | null = null;
   private started = false;
   private gone = false;
-  private readonly small = matchMedia('(pointer: coarse)').matches;
+  /** The groups of landmarks on the GPU, by key. */
+  private readonly solids = new Map<number, HeldSolids>();
+  /** Groups asked of the worker, or waiting for a frame to be uploaded in. */
+  private readonly solidsComing = new Set<number>();
+  private solidsAsked = false;
+  private solidsFailed = false;
+  /** The pictures of earlier shores on the GPU, and the files of all of them, which are small. */
+  private readonly shores = new Map<string, HeldShore>();
+  private shoreFiles = new Map<string, Blob>();
+  private shoreLoading: string | null = null;
+  private readonly shoresFailed = new Set<string>();
+  /** Uploads waiting for a frame, one to each, so that loading makes no peak of memory. */
+  private readonly jobs: { run: () => void; fail: (error: unknown) => void }[] = [];
+  private tidyLater = 0;
 
   static async create(device: Device, city: City, url: string, files: (path: string) => string, changed: () => void, failed: (error: unknown) => void): Promise<CityLayer> {
     const names = Object.keys(PROGRAMS) as Name[];
@@ -165,25 +236,34 @@ export class CityLayer {
   ) {
     this.patch = this.makePatch();
     this.crown = this.makeCrown();
+    this.box = this.makeBox();
     this.shadow = this.makeShadow();
   }
 
   /** Stop, and give back what it holds on the GPU. */
   destroy(): void {
     window.clearTimeout(this.rest);
+    window.clearTimeout(this.tidyLater);
     this.client.stop();
     this.gone = true;
+    for (const job of this.jobs.splice(0)) job.fail(GONE);
     const { gl } = this.device;
-    for (const tile of [...this.tiles.values()]) this.dropTile(tile);
+    for (const tile of [...this.tiles.values(), ...this.blocks.values()]) this.dropTile(tile);
     for (const target of this.targets.values()) this.dropTarget(target);
     this.targets.clear();
-    for (const texture of [...Object.values(this.made?.textures ?? {}), ...(this.made?.shores ?? [])]) gl.deleteTexture(texture);
+    for (const texture of [...Object.values(this.made?.textures ?? {}), ...[...this.shores.values()].map((shore) => shore.texture)]) gl.deleteTexture(texture);
+    this.shores.clear();
+    for (const { array, buffer } of this.solids.values()) {
+      gl.deleteVertexArray(array);
+      gl.deleteBuffer(buffer);
+    }
+    this.solids.clear();
     for (const buffer of this.made?.buffers ?? []) gl.deleteBuffer(buffer);
-    for (const array of this.made ? [this.made.solids, this.made.ways] : []) gl.deleteVertexArray(array);
+    for (const { array } of this.made?.ways ?? []) gl.deleteVertexArray(array);
     this.made = null;
     gl.deleteTexture(this.shadow.texture);
     gl.deleteFramebuffer(this.shadow.framebuffer);
-    for (const buffer of [...this.patch.buffers, this.crown.shape]) gl.deleteBuffer(buffer);
+    for (const buffer of [...this.patch.buffers, this.crown.shape, this.box.shape, this.box.order]) gl.deleteBuffer(buffer);
     gl.deleteVertexArray(this.patch.array);
     for (const { program } of Object.values(this.programs)) gl.deleteProgram(program);
   }
@@ -200,7 +280,7 @@ export class CityLayer {
 
   /** True while something that the view needs is on its way. */
   get busy(): boolean {
-    return this.coarse || (this.started && (this.made === null || this.asked.size > 0));
+    return this.coarse || (this.started && (this.made === null || this.asked.size > 0 || this.solidsAsked || this.shoreLoading !== null || this.jobs.length > 0));
   }
 
   /** Metres above the sea at a place in the city's metres. */
@@ -229,6 +309,11 @@ export class CityLayer {
 
   /** Draw the city over the canvas. `flat` is true for the flat map, which has no horizon. */
   draw(view: View, width: number, height: number): void {
+    const job = this.jobs.shift();
+    if (job) {
+      job.run();
+      if (this.jobs.length > 0) this.changed();
+    }
     const strength = presence(view.camera.height);
     if (strength === 0) return;
     const eye = eyeOver(this.city, view);
@@ -245,9 +330,12 @@ export class CityLayer {
     this.drawAir(view, eye, haze, width, height);
     if (!this.made || !sees(eye, 0, 0, 0, reach * Math.SQRT2)) return;
     this.frame++;
+    const now = performance.now();
+    this.wantSolids(now);
+    this.wantShore(now);
     const far = Math.max(view.camera.height * 1.6, 1.2 * Math.hypot(eye.at[0] / eye.wide, eye.at[1], eye.at[2]) + reach * 1.5);
     const seen: Seen = { eye, scale: [1 / eye.half[0], 1 / eye.half[1]], nearFar: [Math.max(1, eye.height * 0.012), far] };
-    const drawn = this.wantTiles(eye);
+    const drawn = this.wantTiles(eye, height / 2 / eye.half[1]);
     const grow = 1 - smooth(Math.log(11_000), Math.log(HOUSES_BELOW), Math.log(eye.height));
     const shaded = eye.height < SHADOWS_BELOW && grow > 0;
     if (shaded) this.drawShadows(eye);
@@ -273,9 +361,10 @@ export class CityLayer {
         gl.uniform1f(program.at('grow'), grow);
       };
       gl.enable(gl.CULL_FACE);
-      this.drawHouses(drawn, set, 'wall', 'roof');
+      this.drawHouses([...drawn.near, ...drawn.far.map(({ entry, kept }) => ({ entry, groups: kept }))], set, 'wall', 'roof');
+      this.drawBlocks(drawn.far, set, 'block');
       this.drawSolids(eye, set, 'solid', true);
-      this.drawTrees(drawn, eye, set, 'tree');
+      this.drawTrees(drawn.near, eye, set, 'tree');
       gl.disable(gl.CULL_FACE);
     }
     // After the houses, which hide most of it. It lies a little behind its place, since from far away its coarse
@@ -353,177 +442,435 @@ export class CityLayer {
   }
 
   private async load(): Promise<void> {
+    const textures: WebGLTexture[] = [];
+    const buffers: WebGLBuffer[] = [];
+    const kept = (texture: WebGLTexture) => {
+      textures.push(texture);
+      return texture;
+    };
     try {
-      const shapes = await this.client.index(this.indexUrl);
+      const shapes = await this.client.index(this.indexUrl, this.year);
       const { index } = shapes;
-      const before = [...new Set((index.shores ?? []).map(({ path }) => path))];
-      const [ground, inner, cover, land, ...earlier] = await Promise.all([index.ground, index.inner_ground, index.cover, index.land, ...before].map((path) => loadImage(this.files(path))));
-      if (this.gone || this.device.gl.isContextLost()) return;
-      this.made = this.upload(shapes, ground!, inner!, cover!, land!, new Map(before.map((path, i) => [path, earlier[i]!])));
+      const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
+      const [ground, inner, cover, land, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), ...shores].map((path) => loadBlob(this.files(path))),
+      );
+      // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
+      this.shoreFiles = new Map(shores.map((path, i) => [path, earlier[i]!]));
+      const heights = { all: await this.opened(ground!, (image) => decode(image, index)), inner: await this.opened(inner!, (image) => decode(image, index)) };
+      const { gl } = this.device;
+      const [all, middle] = [halfFloats(heights.all.metres), halfFloats(heights.inner.metres)];
+      const made = {
+        ground: kept(await this.inFrame(() => this.numbers(heights.all.cells, all))),
+        innerGround: kept(await this.inFrame(() => this.numbers(heights.inner.cells, middle))),
+        cover: kept(await this.opened(cover!, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))),
+        land: kept(await this.opened(land!, (image) => this.inFrame(() => this.picture(image, gl.LINEAR)))),
+      };
+      const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
+      for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
+      const shore = this.shoreShown(index);
+      if (shore !== null) await this.loadShore(shore);
+      this.made = { index, textures: made, heights, runs: shapes.runs, groups: shapes.groups, ways, buffers };
     } catch (error) {
-      if (!this.gone) this.failed(error);
+      if (!this.device.gl.isContextLost()) {
+        for (const texture of textures) this.device.gl.deleteTexture(texture);
+        for (const buffer of buffers) this.device.gl.deleteBuffer(buffer);
+      }
+      if (!this.gone && error !== GONE) this.failed(error);
     }
     this.changed();
   }
 
-  private upload({ index, solids, runs, ways }: CityShapes, ground: ImageBitmap, inner: ImageBitmap, cover: ImageBitmap, land: ImageBitmap, earlier: ReadonlyMap<string, ImageBitmap>): Made {
-    const { gl } = this.device;
-    const heights = { all: decode(ground, index), inner: decode(inner, index) };
-    const texture = (make: () => void, filter: number) => {
-      const made = gl.createTexture();
-      this.device.bind('stored', made);
-      make();
-      for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, filter);
-      for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-      return made;
-    };
-    const numbers = ({ cells, metres }: Heights) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, cells, cells, 0, gl.RED, gl.FLOAT, metres), gl.LINEAR);
-    const picture = (image: ImageBitmap, filter: number) => texture(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image), filter);
-    const textures = { ground: numbers(heights.all), innerGround: numbers(heights.inner), cover: picture(cover, gl.NEAREST), land: picture(land, gl.LINEAR) };
-    const pictures = new Map([...earlier].map(([path, image]) => [path, picture(image, gl.LINEAR)]));
-    const shores = (index.shores ?? []).map(({ path }) => pictures.get(path)!);
-    for (const image of [ground, inner, cover, land, ...earlier.values()]) image.close();
-
-    const buffers: WebGLBuffer[] = [];
-    const buffer = () => {
-      buffers.push(gl.createBuffer());
-      return buffers.at(-1)!;
-    };
-    const array = (data: ArrayBuffer, set: () => void, corners?: Uint32Array<ArrayBuffer>) => {
-      const made = gl.createVertexArray();
-      gl.bindVertexArray(made);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer());
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      set();
-      if (corners) {
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer());
-        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
-      }
-      gl.bindVertexArray(null);
-      return made;
-    };
-    const part = (at: number, size: number, type: number, normalized: boolean, stride: number, offset: number) => {
-      gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
-    };
-    return {
-      index, textures, shores, heights, runs, buffers, wayCorners: ways.triangles.length,
-      solids: array(solids, () => {
-        part(0, 3, gl.FLOAT, false, SOLID_STRIDE, 0);
-        part(1, 2, gl.FLOAT, false, SOLID_STRIDE, 12);
-        part(2, 4, gl.BYTE, true, SOLID_STRIDE, 20);
-        part(3, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 24);
-        part(4, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 28);
-        part(5, 2, gl.SHORT, false, SOLID_STRIDE, 32);
-      }),
-      ways: array(ways.corners, () => {
-        part(0, 2, gl.FLOAT, false, WAY_STRIDE, 0);
-        part(1, 2, gl.FLOAT, false, WAY_STRIDE, 8);
-        part(2, 2, gl.SHORT, false, WAY_STRIDE, 16);
-        part(3, 2, gl.SHORT, false, WAY_STRIDE, 20);
-      }, ways.triangles),
-    };
+  /** Runs `work` in a later frame, one such work to a frame, so that uploads to the GPU do not pile up into one peak of memory. */
+  private inFrame<T>(work: () => T): Promise<T> {
+    return new Promise<T>((done, fail) => {
+      this.jobs.push({
+        run: () => {
+          try {
+            if (this.gone || this.device.gl.isContextLost()) throw GONE;
+            done(work());
+          } catch (error) {
+            fail(error);
+          }
+        },
+        fail,
+      });
+      this.changed();
+    });
   }
 
-  /** The tiles to draw, nearest first, after asking for those that are missing and dropping what is long unused. */
-  private wantTiles(eye: Eye): Tile[] {
-    if (eye.height > HOUSES_BELOW * 1.3) return [];
-    const { index } = this.made!;
-    const far = Math.min(this.small ? 7_500 : 14_000, Math.max(3_500, eye.height * 3.2));
-    const wanted = index.tiles
-      .map((entry) => ({ entry, away: Math.max(0, Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], (entry.low + entry.high) / 2 - eye.at[2]) - index.tile * 0.7) }))
-      .filter(({ entry, away }) => away < Math.max(far, eye.height) && sees(eye, entry.x, entry.y, (entry.low + entry.high) / 2, index.tile * 0.75 + (entry.high - entry.low) / 2))
-      .sort((a, b) => a.away - b.away);
-    const out: Tile[] = [];
-    for (const { entry } of wanted) {
-      const tile = this.tiles.get(entry.path);
-      if (tile) {
-        tile.used = this.frame;
-        out.push(tile);
-      } else if (this.asked.size < AT_ONCE && !this.asked.has(entry.path) && !this.failedTiles.has(entry.path)) {
-        void this.fetchTile(entry);
+  /** Decodes a picture for `use` and closes it after, so that a phone holds one decoded picture at a time. */
+  private async opened<T>(blob: Blob, use: (image: ImageBitmap) => T | Promise<T>): Promise<T> {
+    const image = await decodeImage(blob);
+    try {
+      if (this.gone || this.device.gl.isContextLost()) throw GONE;
+      return await use(image);
+    } finally {
+      image.close();
+    }
+  }
+
+  /**
+   * A texture with its filter, clamped at its edges. Its room is made at once and then filled, since ANGLE may build a
+   * texture of texImage2D level by level and copy it, which on an iPhone briefly takes twice its size.
+   */
+  private stored(width: number, height: number, format: number, filter: number, fill: () => void): WebGLTexture {
+    const { gl } = this.device;
+    const texture = gl.createTexture();
+    this.device.bind('stored', texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, format, width, height);
+    fill();
+    for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, filter);
+    for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
+    return texture;
+  }
+
+  private picture(image: ImageBitmap, filter: number): WebGLTexture {
+    const { gl } = this.device;
+    return this.stored(image.width, image.height, gl.RGBA8, filter, () => gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, image));
+  }
+
+  /** Heights as half floats, which is what the texture holds: sent as floats, they would cross to the GPU process at twice the size. */
+  private numbers(cells: number, halves: Uint16Array<ArrayBuffer>): WebGLTexture {
+    const { gl } = this.device;
+    return this.stored(cells, cells, gl.R16F, gl.LINEAR, () => {
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cells, cells, gl.RED, gl.HALF_FLOAT, halves);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    });
+  }
+
+  /** One buffer of corners and one of triangles for all streets, and an array for each part that starts at its first corner. */
+  private uploadWays(ways: CityShapes['ways'], buffers: WebGLBuffer[]): Made['ways'] {
+    const { gl } = this.device;
+    const [corners, triangles] = [gl.createBuffer(), gl.createBuffer()];
+    buffers.push(corners, triangles);
+    // Another layer's array may still be bound, and would take the triangles.
+    gl.bindVertexArray(null);
+    gl.bindBuffer(gl.ARRAY_BUFFER, corners);
+    gl.bufferData(gl.ARRAY_BUFFER, ways.corners, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, triangles);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ways.triangles, gl.STATIC_DRAW);
+    return ways.parts.map(({ first, start, count }) => {
+      const array = gl.createVertexArray();
+      gl.bindVertexArray(array);
+      gl.bindBuffer(gl.ARRAY_BUFFER, corners);
+      const at = first * WAY_STRIDE;
+      attribute(gl, 0, 2, gl.FLOAT, false, WAY_STRIDE, at);
+      attribute(gl, 1, 2, gl.FLOAT, false, WAY_STRIDE, at + 8);
+      attribute(gl, 2, 2, gl.SHORT, false, WAY_STRIDE, at + 16);
+      attribute(gl, 3, 2, gl.SHORT, false, WAY_STRIDE, at + 20);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, triangles);
+      gl.bindVertexArray(null);
+      return { array, start, count };
+    });
+  }
+
+  private uploadSolids({ solids, pieces, ...group }: MadeGroup): void {
+    if (this.solids.has(group.key)) return;
+    const { gl } = this.device;
+    const array = gl.createVertexArray();
+    gl.bindVertexArray(array);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, solids, gl.STATIC_DRAW);
+    attribute(gl, 0, 3, gl.FLOAT, false, SOLID_STRIDE, 0);
+    attribute(gl, 1, 2, gl.FLOAT, false, SOLID_STRIDE, 12);
+    attribute(gl, 2, 4, gl.BYTE, true, SOLID_STRIDE, 20);
+    attribute(gl, 3, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 24);
+    attribute(gl, 4, 4, gl.UNSIGNED_BYTE, true, SOLID_STRIDE, 28);
+    attribute(gl, 5, 2, gl.SHORT, false, SOLID_STRIDE, 32);
+    gl.bindVertexArray(null);
+    this.solids.set(group.key, { group, pieces, array, buffer, bytes: solids.byteLength, seen: performance.now() });
+    this.shade = null;
+  }
+
+  /** Asks for the groups of landmarks of the year shown that are missing, and drops those of other years after a while. */
+  private wantSolids(now: number): void {
+    const missing: number[] = [];
+    for (const group of this.made!.groups) {
+      if (!standsIn(this.year, group)) continue;
+      const held = this.solids.get(group.key);
+      if (held) held.seen = now;
+      else if (!this.solidsComing.has(group.key)) missing.push(group.key);
+    }
+    // One question at a time: while the date runs, the worker answers for the latest year it was asked about.
+    if (missing.length > 0 && !this.solidsAsked && !this.solidsFailed) void this.fetchSolids(missing);
+    this.tidy(this.solids, now, SPARE_SOLIDS, (key, { array, buffer }) => {
+      this.device.gl.deleteVertexArray(array);
+      this.device.gl.deleteBuffer(buffer);
+      this.solids.delete(key);
+      this.shade = null;
+    });
+  }
+
+  private async fetchSolids(keys: number[]): Promise<void> {
+    this.solidsAsked = true;
+    for (const key of keys) this.solidsComing.add(key);
+    try {
+      const made = await this.client.solids(this.indexUrl, keys);
+      // A group that the date has left meanwhile is not sent to the GPU.
+      await Promise.all(made.map((group) => this.inFrame(() => standsIn(this.year, group) && this.uploadSolids(group))));
+    } catch (error) {
+      if (!this.gone && error !== GONE) {
+        // Asking again for every frame would not help.
+        this.solidsFailed = true;
+        this.failed(error);
+      }
+    } finally {
+      for (const key of keys) this.solidsComing.delete(key);
+      this.solidsAsked = false;
+      this.changed();
+    }
+  }
+
+  /** The picture of the earlier shore of the year shown, if the water then was not today's. */
+  private shoreShown({ shores }: CityIndex): string | null {
+    const entry = shores?.find(({ until }) => this.year < until);
+    return entry ? sized(entry.path, entry.half) : null;
+  }
+
+  private wantShore(now: number): void {
+    const path = this.shoreShown(this.made!.index);
+    const held = path === null ? undefined : this.shores.get(path);
+    if (held) held.seen = now;
+    else if (path !== null && this.shoreLoading === null && !this.shoresFailed.has(path)) {
+      this.loadShore(path).catch((error: unknown) => {
+        if (this.gone || error === GONE) return;
+        this.shoresFailed.add(path);
+        this.failed(error);
+      });
+    }
+    // Besides the one shown, at most one other: a date going back and forth over the change of two shores keeps both.
+    this.tidy(this.shores, now, Math.max(0, ...[...this.shores.values()].map((shore) => shore.bytes)), (key, { texture }) => {
+      this.device.gl.deleteTexture(texture);
+      this.shores.delete(key);
+    });
+  }
+
+  private async loadShore(path: string): Promise<void> {
+    const file = this.shoreFiles.get(path);
+    if (!file) return;
+    this.shoreLoading = path;
+    try {
+      await this.opened(file, async (image) => {
+        // The date may have moved on while it was decoded.
+        if (this.made && this.shoreShown(this.made.index) !== path) return;
+        const texture = await this.inFrame(() => this.picture(image, this.device.gl.LINEAR));
+        this.shores.set(path, { texture, bytes: image.width * image.height * 4, seen: performance.now() });
+      });
+    } finally {
+      this.shoreLoading = null;
+      this.changed();
+    }
+  }
+
+  /**
+   * Drops what was not needed in this frame once LINGER has passed, and at once where it would take more than `spare`
+   * bytes together with what was needed more lately.
+   */
+  private tidy<K, T extends Kept>(held: Map<K, T>, now: number, spare: number, drop: (key: K, item: T) => void): void {
+    let kept = 0;
+    for (const [key, item] of [...held].filter(([, item]) => item.seen < now).sort(([, a], [, b]) => b.seen - a.seen)) {
+      kept += item.bytes;
+      if (kept > spare || now - item.seen > LINGER) drop(key, item);
+      else if (!this.tidyLater) {
+        this.tidyLater = window.setTimeout(() => {
+          this.tidyLater = 0;
+          this.changed();
+        }, LINGER + 100);
       }
     }
-    const room = (this.small ? 130 : 420) * 2 ** 20;
-    let total = [...this.tiles.values()].reduce((sum, tile) => sum + tile.bytes, 0);
-    for (const tile of [...this.tiles.values()].sort((a, b) => a.used - b.used)) {
-      if (total <= room || tile.used === this.frame) break;
+  }
+
+  /**
+   * The tiles to draw, nearest first, after asking for those that are missing and dropping what is long unused. Tiles
+   * nearer than BLOCKS_FROM metres per pixel have their houses, and the others blocks. `pixels` is the canvas's focal
+   * length in pixels.
+   */
+  private wantTiles(eye: Eye, pixels: number): Drawn {
+    const drawn: Drawn = { near: [], far: [] };
+    if (eye.height > HOUSES_BELOW * 1.3) return drawn;
+    const { index } = this.made!;
+    const reach = Math.max(3_500, eye.height * 3.2);
+    const wanted = index.tiles
+      .map((entry) => ({ entry, away: Math.max(0, Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], (entry.low + entry.high) / 2 - eye.at[2]) - index.tile * 0.7) }))
+      .filter(({ entry, away }) => away < reach && sees(eye, entry.x, entry.y, (entry.low + entry.high) / 2, index.tile * 0.75 + (entry.high - entry.low) / 2))
+      .sort((a, b) => a.away - b.away);
+    // The nearest tiles that fit in the room, those not yet loaded by the size of tiles loaded so far. A loaded tile
+    // keeps a little more room, so that one larger than expected is not dropped and asked for again. Once houses no
+    // longer fit, the tiles further away have blocks.
+    const room = (LIGHT ? 48 : PHONE ? 96 : 420) * 2 ** 20;
+    const loaded = [...this.tiles.values()];
+    const perBuilding = loaded.reduce((sum, t) => sum + t.bytes, 0) / Math.max(1, loaded.reduce((sum, t) => sum + t.entry.buildings, 0));
+    const ask = (entry: TileEntry, far: boolean) => {
+      if (this.asked.size < AT_ONCE && !this.asked.has(entry.path) && !this.failedTiles.has(entry.path)) void this.fetchTile(entry, far);
+    };
+    const use = <T extends { used: number }>(list: T[], tile: T) => {
+      tile.used = this.frame;
+      list.push(tile);
+    };
+    // Trees stand only on tiles with their houses, so those reach as far as trees are drawn.
+    const switchAt = Math.max(BLOCKS_FROM * pixels, TREES_WITHIN * (PHONE ? 0.6 : 1));
+    let held = 0;
+    let houses = true;
+    for (const { entry, away } of wanted) {
+      const [tile, blocks] = [this.tiles.get(entry.path), this.blocks.get(entry.path)];
+      const near = away < switchAt * (tile && tile.used >= this.frame - 1 ? 1.25 : 1);
+      if (near && houses) {
+        const size = tile?.bytes ?? entry.buildings * perBuilding;
+        if (held + size <= (tile ? room * KEEP : room)) {
+          held += size;
+          if (tile) use(drawn.near, tile);
+          else {
+            ask(entry, false);
+            // Until its houses come.
+            if (blocks) use(drawn.far, blocks);
+          }
+          continue;
+        }
+        houses = false;
+      }
+      held += blocks?.bytes ?? entry.buildings * BLOCK_STRIDE;
+      if (held > (blocks ? room * KEEP : room)) break;
+      if (blocks) use(drawn.far, blocks);
+      else {
+        ask(entry, true);
+        // Until its blocks come.
+        if (tile) use(drawn.near, tile);
+      }
+    }
+    const all = [...this.tiles.values(), ...this.blocks.values()];
+    let total = all.reduce((sum, tile) => sum + tile.bytes, 0);
+    for (const tile of all.sort((a, b) => a.used - b.used)) {
+      if (total <= room * KEEP || tile.used === this.frame) break;
       total -= tile.bytes;
       this.dropTile(tile);
     }
-    return out;
+    const paths = drawn.near.map((t) => t.entry.path).sort().join();
+    if (paths !== this.nearPaths) this.shade = null;
+    this.nearPaths = paths;
+    return drawn;
   }
 
-  private async fetchTile(entry: TileEntry): Promise<void> {
+  private async fetchTile(entry: TileEntry, far: boolean): Promise<void> {
     this.asked.add(entry.path);
     try {
-      const mesh = await this.client.tile(this.files(entry.path));
-      if (this.gone) return;
-      if (!this.device.gl.isContextLost()) this.tiles.set(entry.path, this.uploadTile(entry, mesh));
+      const url = this.files(entry.path);
+      if (far) {
+        const blocks = await this.client.blocks(url);
+        if (this.gone) return;
+        this.blocks.set(entry.path, await this.inFrame(() => this.uploadBlocks(entry, blocks)));
+      } else {
+        const mesh = await this.client.tile(url);
+        if (this.gone) return;
+        this.tiles.set(entry.path, await this.inFrame(() => this.uploadTile(entry, mesh)));
+      }
       this.shade = null;
     } catch (error) {
       if (this.gone) return;
-      // Asking again for every frame would not help.
-      this.failedTiles.add(entry.path);
-      this.failed(error);
+      if (error !== GONE) {
+        // Asking again for every frame would not help.
+        this.failedTiles.add(entry.path);
+        this.failed(error);
+      }
     }
     this.asked.delete(entry.path);
     this.changed();
   }
 
-  private uploadTile(entry: TileEntry, { groups, trees }: TileMesh): Tile {
+  /** Each group's blocks as instances of the shared block. */
+  private uploadBlocks(entry: TileEntry, { groups, kept }: TileBlocks): Blocks {
     const { gl } = this.device;
     const buffers: WebGLBuffer[] = [];
     let bytes = 0;
-    const fill = (kind: number, data: ArrayBuffer | Uint32Array<ArrayBuffer>) => {
+    const shapes = this.houseArrays(kept, buffers);
+    const made = groups.flatMap(({ from, to, blocks, sloped }) => {
+      const buffer = gl.createBuffer();
+      gl.bindVertexArray(null);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, blocks, gl.STATIC_DRAW);
+      buffers.push(buffer);
+      bytes += blocks.byteLength;
+      const all = blocks.byteLength / BLOCK_STRIDE;
+      return [[0, sloped, this.box.corners], [sloped, all - sloped, this.box.flat]].filter(([, count]) => count! > 0).map(([first, count, corners]) => {
+        const array = gl.createVertexArray();
+        gl.bindVertexArray(array);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.box.shape);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 4, gl.BYTE, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.box.order);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        ([[1, 4, gl.SHORT, false, 0], [2, 4, gl.SHORT, false, 8], [3, 2, gl.SHORT, false, 16], [4, 4, gl.UNSIGNED_BYTE, true, 20], [5, 4, gl.UNSIGNED_BYTE, true, 24], [6, 4, gl.UNSIGNED_BYTE, true, 28]] as const)
+          .forEach(([at, size, type, normalized, offset]) => attribute(gl, at, size, type, normalized, BLOCK_STRIDE, first! * BLOCK_STRIDE + offset, 1));
+        return { from, to, array, count: count!, corners: corners! };
+      });
+    });
+    gl.bindVertexArray(null);
+    return { entry, groups: made, kept: shapes.groups, bytes: bytes + shapes.bytes, buffers, used: this.frame };
+  }
+
+  /** Arrays for the walls and roofs of each group of houses, with their buffers added to `buffers`. */
+  private houseArrays(houses: Houses[], buffers: WebGLBuffer[]): { groups: Group[]; bytes: number } {
+    const { gl } = this.device;
+    let bytes = 0;
+    const fill = (kind: number, data: ArrayBuffer | Uint16Array<ArrayBuffer>) => {
       const buffer = gl.createBuffer();
       gl.bindBuffer(kind, buffer);
       gl.bufferData(kind, data, gl.STATIC_DRAW);
       buffers.push(buffer);
       bytes += data.byteLength;
     };
-    const part = (at: number, size: number, type: number, normalized: boolean, stride: number, offset: number, each: number) => {
-      gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
-      gl.vertexAttribDivisor(at, each);
-    };
-    const tile: Tile = {
-      entry, used: this.frame, buffers, bytes: 0, treeCount: trees.byteLength / TREE_STRIDE, trees: gl.createVertexArray(),
-      groups: groups.map(({ from, to, walls, roofs, corners }) => {
-        const group = { from, to, walls: gl.createVertexArray(), wallCount: walls.byteLength / WALL_STRIDE, roofs: gl.createVertexArray(), corners: corners.length };
-        gl.bindVertexArray(group.walls);
-        fill(gl.ARRAY_BUFFER, walls);
-        part(0, 4, gl.SHORT, false, WALL_STRIDE, 0, 1);
-        part(1, 2, gl.SHORT, false, WALL_STRIDE, 8, 1);
-        part(2, 2, gl.SHORT, false, WALL_STRIDE, 12, 1);
-        part(3, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 16, 1);
-        part(4, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 20, 1);
-        gl.bindVertexArray(group.roofs);
-        fill(gl.ARRAY_BUFFER, roofs);
-        part(0, 4, gl.SHORT, false, ROOF_STRIDE, 0, 0);
-        part(2, 2, gl.SHORT, false, ROOF_STRIDE, 8, 0);
-        part(3, 4, gl.UNSIGNED_BYTE, true, ROOF_STRIDE, 12, 0);
-        part(4, 4, gl.BYTE, true, ROOF_STRIDE, 16, 0);
-        fill(gl.ELEMENT_ARRAY_BUFFER, corners);
-        return group;
-      }),
-    };
+    const groups = houses.map(({ from, to, walls, roofs, corners }) => {
+      const group = { from, to, walls: gl.createVertexArray(), wallCount: walls.byteLength / WALL_STRIDE, roofs: gl.createVertexArray(), corners: corners.length };
+      gl.bindVertexArray(group.walls);
+      fill(gl.ARRAY_BUFFER, walls);
+      attribute(gl, 0, 4, gl.SHORT, false, WALL_STRIDE, 0, 1);
+      attribute(gl, 1, 2, gl.SHORT, false, WALL_STRIDE, 8, 1);
+      attribute(gl, 2, 2, gl.SHORT, false, WALL_STRIDE, 12, 1);
+      attribute(gl, 3, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 16, 1);
+      attribute(gl, 4, 4, gl.UNSIGNED_BYTE, true, WALL_STRIDE, 20, 1);
+      gl.bindVertexArray(group.roofs);
+      fill(gl.ARRAY_BUFFER, roofs);
+      attribute(gl, 0, 4, gl.SHORT, false, ROOF_STRIDE, 0, 0);
+      attribute(gl, 2, 2, gl.SHORT, false, ROOF_STRIDE, 8, 0);
+      attribute(gl, 3, 4, gl.UNSIGNED_BYTE, true, ROOF_STRIDE, 12, 0);
+      attribute(gl, 4, 4, gl.BYTE, true, ROOF_STRIDE, 16, 0);
+      fill(gl.ELEMENT_ARRAY_BUFFER, corners);
+      return group;
+    });
+    gl.bindVertexArray(null);
+    return { groups, bytes };
+  }
+
+  private uploadTile(entry: TileEntry, { groups, trees }: TileMesh): Tile {
+    const { gl } = this.device;
+    const buffers: WebGLBuffer[] = [];
+    const houses = this.houseArrays(groups, buffers);
+    const tile: Tile = { entry, used: this.frame, buffers, bytes: houses.bytes + trees.byteLength, treeCount: trees.byteLength / TREE_STRIDE, trees: gl.createVertexArray(), groups: houses.groups };
     gl.bindVertexArray(tile.trees);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.crown.shape);
-    part(0, 4, gl.FLOAT, false, 16, 0, 0);
-    fill(gl.ARRAY_BUFFER, trees);
-    part(1, 4, gl.SHORT, false, TREE_STRIDE, 0, 1);
-    part(2, 2, gl.SHORT, false, TREE_STRIDE, 8, 1);
+    attribute(gl, 0, 4, gl.FLOAT, false, 16, 0, 0);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, trees, gl.STATIC_DRAW);
+    buffers.push(buffer);
+    attribute(gl, 1, 4, gl.SHORT, false, TREE_STRIDE, 0, 1);
+    attribute(gl, 2, 2, gl.SHORT, false, TREE_STRIDE, 8, 1);
     gl.bindVertexArray(null);
-    tile.bytes = bytes;
     return tile;
   }
 
-  private dropTile(tile: Tile): void {
+  private dropTile(tile: Tile | Blocks): void {
     const { gl } = this.device;
     for (const buffer of tile.buffers) gl.deleteBuffer(buffer);
-    for (const array of [tile.trees, ...tile.groups.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
-    this.tiles.delete(tile.entry.path);
+    if ('trees' in tile) {
+      for (const array of [tile.trees, ...tile.groups.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
+      this.tiles.delete(tile.entry.path);
+    } else {
+      for (const array of [...tile.groups.map((g) => g.array), ...tile.kept.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
+      this.blocks.delete(tile.entry.path);
+    }
   }
 
   private bindGround(): void {
@@ -552,7 +899,7 @@ export class CityLayer {
 
   private drawGround(seen: Seen, haze: number): void {
     const { gl } = this.device;
-    const { index, ways, wayCorners } = this.made!;
+    const { index, ways } = this.made!;
     const squares = patches(seen.eye, index.half, undefined, index.base ?? 0);
     if (squares.length === 0) return;
     const { ground, way } = this.programs;
@@ -569,9 +916,11 @@ export class CityLayer {
     gl.uniform1f(ground.at('paddyGridInside'), paddyGrid?.inside ?? 0);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
     gl.uniform3fv(ground.at('newRoofs'), roofs[1]);
-    const before = index.shores?.findIndex(({ until }) => this.year < until) ?? -1;
-    const channel = before < 0 ? 0 : index.shores![before]!.channel;
-    this.device.bind('shore', before < 0 ? this.made!.textures.land : this.made!.shores[before]!);
+    const entry = index.shores?.find(({ until }) => this.year < until);
+    const shore = entry && this.shores.get(sized(entry.path, entry.half));
+    // Until the picture of an earlier shore has loaded, today's stands in for it.
+    const channel = entry && shore ? entry.channel : 0;
+    this.device.bind('shore', shore?.texture ?? this.made!.textures.land);
     gl.uniform3fv(ground.at('shorePart'), [0, 1, 2].map((i) => (i === channel ? 1 : 0)));
     gl.uniform1f(ground.at('country'), 1 - 0.85 * smooth(Math.log(COUNTRY_GOES[0]), Math.log(COUNTRY_GOES[1]), Math.log(seen.eye.height)));
     gl.uniform1f(ground.at('roofs'), smooth(Math.log(11_000), Math.log(HOUSES_BELOW), Math.log(seen.eye.height)));
@@ -585,13 +934,15 @@ export class CityLayer {
     gl.drawElementsInstanced(gl.TRIANGLES, this.patch.corners, gl.UNSIGNED_SHORT, 0, squares.length);
     if (seen.eye.height > Math.min(waysBelow, HOUSES_BELOW)) return;
     this.use(way, seen, haze);
-    gl.bindVertexArray(ways);
     gl.depthMask(false);
-    gl.drawElements(gl.TRIANGLES, wayCorners, gl.UNSIGNED_INT, 0);
+    for (const { array, start, count } of ways) {
+      gl.bindVertexArray(array);
+      gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, start * 2);
+    }
     gl.depthMask(true);
   }
 
-  private drawHouses(tiles: readonly Tile[], set: (program: Program) => void, wall: 'wall' | 'wallDepth', roof: 'roof' | 'roofDepth'): void {
+  private drawHouses(tiles: readonly Pick<Tile, 'entry' | 'groups'>[], set: (program: Program) => void, wall: 'wall' | 'wallDepth', roof: 'roof' | 'roofDepth'): void {
     const { gl } = this.device;
     for (const name of [wall, roof]) {
       const program = this.programs[name];
@@ -603,8 +954,23 @@ export class CityLayer {
           if (this.year < group.from || this.year >= group.to) continue;
           gl.bindVertexArray(name === wall ? group.walls : group.roofs);
           if (name === wall) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, group.wallCount);
-          else gl.drawElements(gl.TRIANGLES, group.corners, gl.UNSIGNED_INT, 0);
+          else gl.drawElements(gl.TRIANGLES, group.corners, gl.UNSIGNED_SHORT, 0);
         }
+      }
+    }
+  }
+
+  private drawBlocks(tiles: readonly Blocks[], set: (program: Program) => void, name: 'block' | 'blockDepth'): void {
+    const { gl } = this.device;
+    const program = this.programs[name];
+    set(program);
+    gl.uniform1f(program.at('datum'), this.made?.index.datum ?? 0);
+    for (const { entry, groups } of tiles) {
+      gl.uniform2f(program.at('tile'), entry.x, entry.y);
+      for (const group of groups) {
+        if (this.year < group.from || this.year >= group.to) continue;
+        gl.bindVertexArray(group.array);
+        gl.drawElementsInstanced(gl.TRIANGLES, group.corners, gl.UNSIGNED_SHORT, 0, group.count);
       }
     }
   }
@@ -613,16 +979,21 @@ export class CityLayer {
     const { gl } = this.device;
     const program = this.programs[name];
     set(program);
-    gl.bindVertexArray(this.made!.solids);
     // Arches one can look through show their far side.
     gl.disable(gl.CULL_FACE);
     const linesBelow = GROUNDS[this.city.id].linesBelow ?? Infinity;
-    for (const run of this.made!.runs) {
-      if (this.year < run.from || this.year >= run.to) continue;
-      if (run.along && eye.height > linesBelow) continue;
-      if (culled && !sees(eye, run.x, run.y, run.z, run.reach + 90)) continue;
-      gl.uniform1f(program.at('glow'), run.landmark !== null && run.landmark === this.lit ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, run.first, run.count);
+    const { runs } = this.made!;
+    for (const { group, array, pieces } of this.solids.values()) {
+      if (!standsIn(this.year, group)) continue;
+      gl.bindVertexArray(array);
+      for (const piece of pieces) {
+        const run = runs[piece.run]!;
+        if (!standsIn(this.year, piece)) continue;
+        if (run.along && eye.height > linesBelow) continue;
+        if (culled && !sees(eye, run.x, run.y, run.z, run.reach + 90)) continue;
+        gl.uniform1f(program.at('glow'), run.landmark !== null && run.landmark === this.lit ? 1 : 0);
+        gl.drawArrays(gl.TRIANGLES, piece.first, piece.count);
+      }
     }
     gl.enable(gl.CULL_FACE);
   }
@@ -633,7 +1004,7 @@ export class CityLayer {
     set(program);
     for (const { entry, trees, treeCount } of tiles) {
       const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2] - (this.made?.index.base ?? 0));
-      if (treeCount === 0 || away > TREES_WITHIN * (this.small ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
+      if (treeCount === 0 || away > TREES_WITHIN * (PHONE ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
       gl.uniform2f(program.at('tile'), entry.x, entry.y);
       gl.bindVertexArray(trees);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, this.crown.corners, treeCount);
@@ -672,7 +1043,12 @@ export class CityLayer {
     gl.polygonOffset(1.5, 3);
     this.bindGroundHeights();
     const reach = half * Math.SQRT2 + this.made!.index.tile;
-    const near = [...this.tiles.values()].filter(({ entry }) => Math.hypot(entry.x - cx, entry.y - cy) < reach);
+    const inside = ({ entry }: Tile | Blocks) => Math.hypot(entry.x - cx, entry.y - cy) < reach;
+    // Each tile as it is drawn: with its houses if it was last drawn so, else with its blocks if it has them.
+    const shown = new Set(this.nearPaths.split(','));
+    const near = [...this.tiles.values()].filter((tile) => inside(tile) && (shown.has(tile.entry.path) || !this.blocks.has(tile.entry.path)));
+    const withHouses = new Set(near.map((tile) => tile.entry.path));
+    const far = [...this.blocks.values()].filter((tile) => inside(tile) && !withHouses.has(tile.entry.path));
     const set = (program: Program) => {
       gl.useProgram(program.program);
       gl.uniform1i(program.at('fromSun'), 1);
@@ -681,8 +1057,11 @@ export class CityLayer {
       gl.uniform1f(program.at('wide'), 1);
       gl.uniform1f(program.at('grow'), 1);
       gl.uniform2f(program.at('halves'), this.made!.index.half, this.made!.index.inner);
+      // Blocks turn their walls towards the eye, here the sun. The shaders take it out again from where they place things.
+      gl.uniform3fv(program.at('eye'), [cx + SUN[0] * 20_000, cy + SUN[1] * 20_000, cz + SUN[2] * 20_000]);
     };
-    this.drawHouses(near, set, 'wallDepth', 'roofDepth');
+    this.drawHouses([...near, ...far.map(({ entry, kept }) => ({ entry, groups: kept }))], set, 'wallDepth', 'roofDepth');
+    this.drawBlocks(far, set, 'blockDepth');
     this.drawSolids(eye, set, 'solidDepth', false);
     gl.disable(gl.CULL_FACE);
     if (eye.height < TREES_WITHIN) this.drawTrees(near, { ...eye, at: [cx, cy, 0], wide: 1 }, set, 'treeDepth');
@@ -800,6 +1179,19 @@ export class CityLayer {
     return { array, instances, buffers: [shape, order, instances], corners: corners.length };
   }
 
+  /** The shared block that the houses of tiles far away are drawn from. */
+  private makeBox(): CityLayer['box'] {
+    const { gl } = this.device;
+    const { corners, triangles, flat } = blockShape();
+    const [shape, order] = [gl.createBuffer(), gl.createBuffer()];
+    gl.bindBuffer(gl.ARRAY_BUFFER, shape);
+    gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, triangles, gl.STATIC_DRAW);
+    return { shape, order, corners: triangles.length, flat };
+  }
+
   /** A crown as a ball with few corners, and a trunk with three sides. The fourth number is 1 for the crown. */
   private makeCrown(): CityLayer['crown'] {
     const { gl } = this.device;
@@ -842,4 +1234,10 @@ function sample({ cells, metres }: Heights, half: number, x: number, y: number):
   const at = (a: number, b: number) => metres[b * cells + a]!;
   const [p, q] = [u - i, v - j];
   return (at(i, j) * (1 - p) + at(i + 1, j) * p) * (1 - q) + (at(i, j + 1) * (1 - p) + at(i + 1, j + 1) * p) * q;
+}
+
+function attribute(gl: WebGL2RenderingContext, at: number, size: number, type: number, normalized: boolean, stride: number, offset: number, each = 0): void {
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, size, type, normalized, stride, offset);
+  gl.vertexAttribDivisor(at, each);
 }

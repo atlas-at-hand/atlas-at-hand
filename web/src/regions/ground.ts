@@ -17,7 +17,7 @@ export function trianglesOf({ fill }: Pick<Mesh, 'fill'>, atoms: ReadonlySet<num
 /** The line around these atoms without the borders between them, in radians, joined up as far as it goes. */
 export function outlineOf({ lines }: Pick<Mesh, 'lines'>, atoms: ReadonlySet<number>): [lon: number, lat: number][][] {
   const pieces: [number, number][][] = [];
-  const point = (i: number): [number, number] => [lines.vertices[i * VERTEX_FLOATS + 3]!, lines.vertices[i * VERTEX_FLOATS + 4]!];
+  const point = (i: number): [number, number] => [lines.vertices[i * VERTEX_FLOATS]!, lines.vertices[i * VERTEX_FLOATS + 1]!];
   for (const group of ['borders', 'coasts'] as const) {
     const [start, count] = lines.groups[group];
     let piece: [number, number][] | null = null;
