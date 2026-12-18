@@ -60,7 +60,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  # World at War's own checks and tests, and the atlas's map of every year against its code.
+  # World at War's own checks, tests and base map, and the atlas's map of every year against its code.
   world-at-war:
     runs-on: ubuntu-latest
     steps:
@@ -78,6 +78,16 @@ jobs:
         working-directory: world-at-war
       - run: npm test
         working-directory: world-at-war
+      # Rebuild the base map from Natural Earth and fail if it differs from the committed site-data/ and
+      # content/borders/atoms.json. This covers the tools only build-geo uses (mapshaper, polygon-clipping).
+      - uses: actions/cache@v4
+        with:
+          path: world-at-war/.cache/ne
+          key: natural-earth-${{ hashFiles('world-at-war/tools/fetch-data.mjs') }}
+      - run: node tools/fetch-data.mjs ne && npm run geo
+        working-directory: world-at-war
+      - name: The base map matches the committed files
+        run: git diff --exit-code --stat -- world-at-war
       - run: uv sync --locked
         working-directory: pipeline
       - run: uv run atlas derive world-at-war

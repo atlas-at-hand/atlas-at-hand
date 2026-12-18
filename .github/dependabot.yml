@@ -1,0 +1,10 @@
+# Keep World at War's npm build tools up to date, in one grouped pull request a month, which CI builds and tests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /world-at-war
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
