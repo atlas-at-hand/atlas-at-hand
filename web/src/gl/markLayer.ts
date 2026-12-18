@@ -4,12 +4,16 @@
 import { MARK_HEIGHT, MARK_WIDTH, type Mark, paintMarks } from '../regions/peoples';
 import type { Device, Program } from './device';
 import { ease, FADE } from './fade';
+import { PHONE } from './phone';
 import { EARTH_RADIUS_M } from './view';
 
 /** The spread of the edges on the ground. World at War's three box passes of 30 km each way come to the same. */
 const SPREAD_KM = 60 * Math.sqrt(2 / 3);
-/** The blurred picture is finer than the painted one, which the browser uploads while the date slides. */
-const [WIDTH, HEIGHT] = [MARK_WIDTH * 2, MARK_HEIGHT * 2];
+/**
+ * The blurred picture is finer than the painted one, which the browser uploads while the date slides.
+ * On a phone it is as coarse, which a small screen hardly shows: 4 MB instead of 14.
+ */
+const [WIDTH, HEIGHT] = PHONE ? [MARK_WIDTH, MARK_HEIGHT] : [MARK_WIDTH * 2, MARK_HEIGHT * 2];
 const cellKm = (rows: number) => ((Math.PI / rows) * EARTH_RADIUS_M) / 1000;
 /** Painting in cells and reading between them already spread an edge by half a cell. The blur does the rest. */
 const BLUR_KM = Math.sqrt(SPREAD_KM ** 2 - cellKm(MARK_HEIGHT) ** 2 / 4);

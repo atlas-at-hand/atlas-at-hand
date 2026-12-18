@@ -6,7 +6,7 @@
 // shader draws whatever has loaded, coarser until the finer tile arrives.
 
 import { type Device, type Heights, loadImage, type Sampler } from './device';
-import { PHONE } from './phone';
+import { LIGHT, PHONE } from './phone';
 import { EARTH_RADIUS_M, metresPerPixel, unproject, type View } from './view';
 
 export interface TerrainIndex {
@@ -38,10 +38,13 @@ interface TileKind {
   pages: Sampler;
   layers: number;
 }
-/** Each layer takes about half a megabyte of GPU memory. A phone's small screen needs fewer tiles. */
-export const HEIGHTS: TileKind = { colours: false, overview: 'overview', tiles: 'tiles', pages: 'pages', layers: PHONE ? 48 : 96 };
+/**
+ * Each layer takes about half a megabyte of GPU memory. A phone's small screen needs fewer tiles: 32 to 44 away from
+ * the poles, and more near them, where the furthest then stay coarser. After the browser closed the page, fewer still.
+ */
+export const HEIGHTS: TileKind = { colours: false, overview: 'overview', tiles: 'tiles', pages: 'pages', layers: LIGHT ? 32 : PHONE ? 48 : 96 };
 /** Each layer takes about a megabyte. The picture is coarser than the terrain, so a view needs fewer tiles. */
-export const PICTURE: TileKind = { colours: true, overview: 'pictureOverview', tiles: 'pictureTiles', pages: 'picturePages', layers: PHONE ? 24 : 48 };
+export const PICTURE: TileKind = { colours: true, overview: 'pictureOverview', tiles: 'pictureTiles', pages: 'picturePages', layers: LIGHT ? 16 : PHONE ? 24 : 48 };
 /** The most tiles a view asks for. */
 const LAYERS = HEIGHTS.layers;
 /** The border of a tile allows this many mipmap levels. */

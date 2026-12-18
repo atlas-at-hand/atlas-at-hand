@@ -5,7 +5,7 @@ import { cityUnder } from '../city/cities';
 import { eyeOver, toPlane } from '../city/eye';
 import type { CityName } from '../city/names';
 import type { GlobeMap } from '../gl/map';
-import { basis, EARTH_RADIUS_M, focal, metresPerPixel, type Place, projector, unproject, type View } from '../gl/view';
+import { basis, EARTH_RADIUS_M, focal, metresPerPixel, pixelRatio, type Place, projector, unproject, type View } from '../gl/view';
 import type { Mark } from '../regions/peoples';
 import { unwrap } from '../regions/peoples';
 import type { Regions } from '../regions/regions';
@@ -298,7 +298,7 @@ export class NameLayer {
 
   private image(lines: string[], plain: Look, symbol?: Label['symbol'], dark = this.scene?.onDark): NameImage {
     const look = dark ? onDarkGround(plain) : plain;
-    const ratio = window.devicePixelRatio;
+    const ratio = pixelRatio();
     const key = [ratio, look.font, look.ink, symbol, ...lines].join('|');
     let image = this.images.get(key);
     if (!image) this.images.set(key, (image = nameImage(lines, look, ratio, symbol)));
@@ -323,7 +323,7 @@ export class NameLayer {
     const { canvas, context, view } = this;
     if (!view) return;
     this.dirty = false;
-    const ratio = window.devicePixelRatio;
+    const ratio = pixelRatio();
     const [width, height] = [Math.round(view.viewport.width * ratio), Math.round(view.viewport.height * ratio)];
     if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
     else context.clearRect(0, 0, width, height);

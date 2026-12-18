@@ -189,6 +189,7 @@ const en = {
   'layer.names': 'Names and capitals',
   'layer.cities': 'Cities close up',
   cityEnter: 'Go to {city}',
+  closedInCity: 'The browser reloaded the page to free memory, so the map now loads fewer houses for a while.',
   'cityEnterText.rome': 'See Rome up close, from the first huts to today.',
   'cityEnterText.constantinople': 'See Byzantium become Constantinople and Istanbul, up close.',
   'cityEnterText.paris': 'See Roman Lutetia become Paris, up close.',
