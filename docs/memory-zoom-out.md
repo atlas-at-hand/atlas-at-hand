@@ -1,6 +1,6 @@
 # Spec: memory that grows when the map zooms out
 
-Written 2026-12-18. Nothing here is built yet. It adds to `memory.md`, which says where the memory goes and what has been done.
+Written 2026-12-18. Part 1 is built; part 2 is not. It adds to `memory.md`, which says where the memory goes and what has been done.
 
 ## The problem
 
@@ -40,6 +40,8 @@ On the way from Rome to London, the GPU process and the page together held about
 - the run above makes a few hundred pictures at most, and a second round makes almost none;
 - the number of IOSurfaces stays level from round to round;
 - the same names stand in the same places as before, and look the same.
+
+**Built.** `measureName` in `nameImage.ts` measures a name, and `paintName` draws its picture only when `put` shows it. `NameLayer` keeps at most 250 pictures (`KEPT`), drops the least recently shown first and sets a dropped canvas to 0 × 0. Measured names without pictures are kept up to 5,000 (`MEASURED`). In Chromium as an iPhone 13, zooming London from 2.3 km to 690 km and back twice made 172,751 canvases before, holding up to 101 MB until garbage collection, and 30 after, holding 1.8 MB. The second round made none. The same names stood in the same places, and London at both heights, Europe in 1500 and 1200, the world in 1900 and Rome were the same pixel for pixel. Not yet measured in WebKit with `footprint`.
 
 ## 2. Rivers, borders and states: find the extra memory
 

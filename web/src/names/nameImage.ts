@@ -24,10 +24,22 @@ export function onDarkGround(look: Look): Look {
 }
 
 export interface NameImage {
-  picture: OffscreenCanvas;
   /** Of the name itself, in CSS pixels. The picture has a margin around it. */
   width: number;
   height: number;
+  /** Made by `paintName` once the name is shown. Each is a canvas that holds memory on the GPU. */
+  picture: OffscreenCanvas | null;
+  /** What `paintName` needs. */
+  readonly recipe: Recipe;
+}
+
+interface Recipe {
+  look: Look;
+  ratio: number;
+  symbol: Label['symbol'] | undefined;
+  rows: { placed: { text: string; at: number }[]; width: number }[];
+  before: number;
+  wide: number;
 }
 
 const DARK = '#1c232b';
@@ -96,7 +108,8 @@ const letters = (text: string) => Array.from(new Intl.Segmenter(undefined, { gra
 
 let ruler: OffscreenCanvasRenderingContext2D | null = null;
 
-export function nameImage(lines: readonly string[], look: Look, ratio: number, symbol?: Label['symbol']): NameImage {
+/** A name measured, without its picture. */
+export function measureName(lines: readonly string[], look: Look, ratio: number, symbol?: Label['symbol']): NameImage {
   const { spacing = 0 } = look;
   ruler ??= new OffscreenCanvas(1, 1).getContext('2d')!;
   ruler.font = look.font;
@@ -113,7 +126,11 @@ export function nameImage(lines: readonly string[], look: Look, ratio: number, s
   });
   const before = symbol ? SYMBOL_EDGE + SYMBOL_GAP : 0;
   const wide = Math.max(...rows.map(({ width }) => width));
-  const [width, height] = [before + wide, look.size * LINE * lines.length];
+  return { width: before + wide, height: look.size * LINE * lines.length, picture: null, recipe: { look, ratio, symbol, rows, before, wide } };
+}
+
+/** Draw a measured name's picture. */
+export function paintName({ width, height, recipe: { look, ratio, symbol, rows, before, wide } }: NameImage): OffscreenCanvas {
   const picture = new OffscreenCanvas(Math.ceil((width + MARGIN * 2) * ratio), Math.ceil((height + MARGIN * 2) * ratio));
   const context = picture.getContext('2d')!;
   context.scale(ratio, ratio);
@@ -142,7 +159,7 @@ export function nameImage(lines: readonly string[], look: Look, ratio: number, s
   context.fillStyle = look.ink;
   write('fillText');
   drawSign(1.5, look.ink);
-  return { picture, width, height };
+  return picture;
 }
 
 export const IMAGE_MARGIN = MARGIN;
