@@ -303,6 +303,11 @@ export const CITIES = [
     home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
   },
   {
+    // From over the Plaza Mayor looking southwest, with the old city and the Rímac in front and the coast and Callao behind.
+    id: 'lima', lat: -12.052, lon: -77.045, reach: 13_000,
+    home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
+  },
+  {
     // From over the Caretaker's hut, down the ridge to the citadel with Huayna Picchu behind it.
     id: 'machu_picchu', lat: -13.1632, lon: -72.5452, reach: 13_000,
     home: { lat: -13.1668, lon: -72.5441, height: 1_100, tilt: 60, heading: 335 },
