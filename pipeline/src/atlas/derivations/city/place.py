@@ -198,6 +198,11 @@ TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 # ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
 TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
 # At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.

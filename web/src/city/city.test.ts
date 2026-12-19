@@ -603,6 +603,27 @@ describe('shapes', () => {
     expect(top({ kind: 'hekhal', width: 52, depth: 52, height: 50, body: [36, 46] })).toBeCloseTo(53.6, 0);
   });
 
+  it('builds the temples, stupas and stone towers of Kathmandu as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 1300], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 1300;
+    };
+    const nyatapola: Shape = { kind: 'degah', width: 26, depth: 26, height: 30, roofs: 5, plinth: [9, 5], body: 9 };
+    expect(top(nyatapola)).toBeCloseTo(30, 0);
+    expect(top({ kind: 'degah', width: 18.7, depth: 18.7, height: 17.3, roofs: 3, plinth: [1, 1], body: 18, open: true })).toBeCloseTo(17.3, 0);
+    expect(top({ kind: 'degah', width: 10, depth: 10, height: 15, roofs: 3, plinth: [1.2, 2], body: 6, sides: 8, gilt: 3 })).toBeCloseTo(15, 0);
+    // A fallen temple is its plinth and a heap of bricks on it.
+    expect(top(nyatapola, 'ruin')).toBeLessThan(13);
+    const boudha: Shape = { kind: 'stupa', diameter: 37, height: 36, base: [82, 6, 3] };
+    expect(top(boudha)).toBeCloseTo(36, 0);
+    expect(top({ kind: 'stupa', diameter: 18, height: 8, grass: true })).toBeCloseTo(8, 0);
+    expect(top({ kind: 'shikhara', width: 13, depth: 13, height: 21, storeys: 3 })).toBeCloseTo(21, 0);
+    expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true })).toBeCloseTo(20, 0);
+    expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true }, 'ruin')).toBeLessThan(4);
+  });
+
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
     // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
     const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];

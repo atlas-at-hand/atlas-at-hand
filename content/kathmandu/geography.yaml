@@ -1,0 +1,169 @@
+# The Kathmandu valley through time, drawn by hand on today's map (derivations/kathmandu). Places are [latitude,
+# longitude]. Years are astronomical, `now` is today. What comes from OpenStreetMap is named by its id. Everything here
+# is an estimate unless a note says where it comes from.
+
+# The ponds of each time (seoul/waters.py). The Bagmati, the Bishnumati, the Manohara and the other rivers keep today's
+# beds at every date. Ponds not named here stand from `others`: most of the valley's ponds (pokhari, pukhu) are old, but
+# when each was dug is not known.
+waters:
+  others: 1500
+  entries:
+    # Dug by Pratap Malla in 1670 for his queen, after the death of their son.
+    - {name: Rani Pokhari, osm: [w21565774], from: 1670}
+    # By tradition dug under the Malla kings; a pond of today's park.
+    - {name: Kamal Pokhari, osm: [w28598477], from: 1600}
+    # Siddha Pokhari at the western gate of Bhaktapur, dug under Yaksha Malla in the 15th century.
+    - {name: Siddha Pokhari, osm: [w38605233], from: 1450}
+    # The pond of the Rana garden that became the zoo in 1932.
+    - {name: Central Zoo Pond, osm: [w52768050], from: 1932}
+    # Taudaha, the lake of the legend of the serpents left behind when Manjushri drained the valley, and Nag Daha in Lalitpur.
+    - {name: Taudaha, osm: [r18077383], from: -299}
+    - {name: Nag Daha, osm: [w195047405], from: -299}
+
+# The towns, laid out by rule between today's lanes (kathmandu/fabric.py). `levels` is the share of the ground built on in
+# each year. What two towns hold belongs to the first. Kathmandu grew from two towns, Yambu in the north and Yengal in
+# the south, and Patan is Yala in Newar; the Licchavi names of the others are uncertain. Their extent in each century is
+# a guess from the places of their monuments.
+towns:
+  # Kathmandu's old city, from the Bishnumati to Kantipath and from Thahiti to Teku. The earthquake of 1255 is said to
+  # have killed a third of the valley's people.
+  - name: Kantipur
+    area: [[27.7135, 85.3045], [27.7140, 85.3105], [27.7110, 85.3145], [27.7045, 85.3148], [27.6995, 85.3118], [27.6985, 85.3062], [27.7020, 85.3035], [27.7080, 85.3028]]
+    levels: [[100, 0], [400, 0.08], [600, 0.22], [880, 0.3], [1100, 0.42], [1255, 0.42], [1256, 0.3], [1300, 0.38], [1480, 0.62], [1650, 0.86], [1768, 0.86], [1900, 0.94], [1950, 0.97]]
+  - name: Lalitpur
+    area: [[27.6785, 85.3195], [27.6792, 85.3272], [27.6762, 85.3318], [27.6712, 85.3322], [27.6662, 85.3288], [27.6664, 85.3218], [27.6720, 85.3190]]
+    levels: [[200, 0], [400, 0.06], [600, 0.2], [900, 0.32], [1255, 0.4], [1256, 0.3], [1300, 0.36], [1600, 0.78], [1700, 0.9], [1950, 0.95]]
+  - name: Bhaktapur
+    area: [[27.6745, 85.4180], [27.6772, 85.4300], [27.6782, 85.4400], [27.6745, 85.4425], [27.6700, 85.4360], [27.6688, 85.4250], [27.6705, 85.4180]]
+    levels: [[500, 0], [700, 0.05], [900, 0.18], [1200, 0.4], [1255, 0.4], [1256, 0.3], [1300, 0.38], [1450, 0.7], [1700, 0.9], [1950, 0.95]]
+  # Kirtipur on its hill, which held out against the Gorkhalis twice before it fell in 1767.
+  - name: Kirtipur
+    area: [[27.6810, 85.2735], [27.6815, 85.2800], [27.6772, 85.2832], [27.6745, 85.2790], [27.6755, 85.2740]]
+    levels: [[900, 0], [1100, 0.1], [1400, 0.45], [1700, 0.85], [1767, 0.85], [1768, 0.65], [1820, 0.75], [1950, 0.9]]
+  - name: Thimi
+    area: [[27.6840, 85.3835], [27.6845, 85.3900], [27.6795, 85.3915], [27.6780, 85.3850]]
+    levels: [[900, 0], [1100, 0.1], [1500, 0.6], [1950, 0.9]]
+  # Deopatan around Pashupati, a town of the Licchavis, smaller under the Mallas.
+  - name: Deopatan
+    area: [[27.7120, 85.3445], [27.7125, 85.3490], [27.7090, 85.3500], [27.7060, 85.3470], [27.7075, 85.3440]]
+    levels: [[300, 0], [400, 0.12], [600, 0.38], [800, 0.42], [1000, 0.3], [1400, 0.38], [1950, 0.6]]
+  # Hadigaon, where the palace of Amshuverma, Kailashkut, is thought to have stood, and Chabahil by the Licchavi stupa.
+  - name: Hadigaon
+    area: [[27.7205, 85.3290], [27.7210, 85.3345], [27.7165, 85.3355], [27.7155, 85.3300]]
+    levels: [[400, 0], [500, 0.1], [610, 0.42], [880, 0.35], [1000, 0.15], [1500, 0.25], [1950, 0.4]]
+  - name: Chabahil
+    area: [[27.7195, 85.3440], [27.7195, 85.3480], [27.7160, 85.3485], [27.7155, 85.3445]]
+    levels: [[400, 0], [500, 0.06], [650, 0.3], [1000, 0.2], [1600, 0.3], [1950, 0.45]]
+
+# Villages at the places that keep their names, strung along the nearest road or stream (kathmandu/fabric.py), each of
+# its own size and shape. The Newar villages are small towns of brick houses; the others farmhouses.
+villages:
+  - {name: Bungamati, at: [27.6247, 85.3030], radius: 170, style: newar, levels: [[800, 0], [1000, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Khokana, at: [27.6326, 85.2950], radius: 160, style: newar, levels: [[800, 0], [1000, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Chobhar, at: [27.6655, 85.2930], radius: 110, style: newar, levels: [[900, 0], [1100, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Panga, at: [27.6655, 85.2735], radius: 140, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Thecho, at: [27.6190, 85.3215], radius: 150, style: newar, levels: [[900, 0], [1100, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Harisiddhi, at: [27.6400, 85.3415], radius: 130, style: newar, levels: [[900, 0], [1100, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Sunakothi, at: [27.6320, 85.3290], radius: 110, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Lubhu, at: [27.6435, 85.3790], radius: 140, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Bode, at: [27.6930, 85.3990], radius: 130, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Nagadesh, at: [27.6880, 85.3930], radius: 100, style: newar, levels: [[1100, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Tokha, at: [27.7700, 85.3270], radius: 160, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Pharping, at: [27.6125, 85.2630], radius: 170, style: newar, levels: [[800, 0], [1000, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Chapagaun, at: [27.6000, 85.3270], radius: 150, style: newar, levels: [[900, 0], [1100, 0.3], [1600, 0.7], [1950, 0.85]]}
+  - {name: Satungal, at: [27.6950, 85.2490], radius: 120, style: newar, levels: [[1100, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Balambu, at: [27.7110, 85.2380], radius: 120, style: newar, levels: [[1000, 0], [1200, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Machhegaun, at: [27.6560, 85.2490], radius: 90, levels: [[1300, 0], [1500, 0.3], [1950, 0.6]]}
+  - {name: Changu, at: [27.7150, 85.4265], radius: 110, style: newar, levels: [[500, 0], [700, 0.2], [1600, 0.6], [1950, 0.8]]}
+  - {name: Gokarna, at: [27.7380, 85.3900], radius: 110, style: newar, levels: [[1000, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Budhanilkantha, at: [27.7760, 85.3620], radius: 100, levels: [[1300, 0], [1500, 0.3], [1950, 0.7]]}
+  - {name: Pashupati's ghats, at: [27.7100, 85.3490], radius: 60, style: newar, levels: [[600, 0], [800, 0.3], [1950, 0.6]]}
+  - {name: Swayambhu, at: [27.7145, 85.2885], radius: 90, style: newar, levels: [[500, 0], [700, 0.2], [1400, 0.5], [1950, 0.8]]}
+  - {name: Boudha, at: [27.7212, 85.3612], radius: 110, style: newar, levels: [[600, 0], [800, 0.15], [1500, 0.3], [1960, 0.4]]}
+  - {name: Bhaisepati, at: [27.6510, 85.3020], radius: 100, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Sainbu, at: [27.6420, 85.3100], radius: 110, style: newar, levels: [[1100, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Dhapakhel, at: [27.6390, 85.3330], radius: 90, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Imadol, at: [27.6620, 85.3450], radius: 100, levels: [[1200, 0], [1500, 0.3], [1950, 0.6]]}
+  - {name: Sanagaun, at: [27.6505, 85.3530], radius: 100, style: newar, levels: [[1100, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Siddhipur, at: [27.6390, 85.3610], radius: 120, style: newar, levels: [[1100, 0], [1300, 0.3], [1600, 0.6], [1950, 0.8]]}
+  - {name: Ichangu, at: [27.7320, 85.2680], radius: 90, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Sitapaila, at: [27.7090, 85.2750], radius: 90, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Dhapasi, at: [27.7470, 85.3300], radius: 100, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Kapan, at: [27.7390, 85.3600], radius: 100, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Jorpati, at: [27.7240, 85.3800], radius: 90, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Mulpani, at: [27.7300, 85.4050], radius: 90, levels: [[1300, 0], [1600, 0.3], [1950, 0.6]]}
+  - {name: Dhumbarahi, at: [27.7310, 85.3400], radius: 80, style: newar, levels: [[500, 0], [700, 0.2], [1000, 0.1], [1600, 0.3], [1950, 0.6]]}
+  - {name: Pyangaun, at: [27.6220, 85.3470], radius: 70, style: newar, levels: [[1300, 0], [1500, 0.3], [1950, 0.7]]}
+
+# The ground built on by each year, for the years of today's houses (kathmandu/modern.py). The first holds the old towns
+# as they were about 1900.
+later:
+  - year: 1900
+    areas:
+      - [[27.7135, 85.3045], [27.7140, 85.3105], [27.7110, 85.3145], [27.7045, 85.3148], [27.6995, 85.3118], [27.6985, 85.3062], [27.7020, 85.3035], [27.7080, 85.3028]]
+      - [[27.6785, 85.3195], [27.6792, 85.3272], [27.6762, 85.3318], [27.6712, 85.3322], [27.6662, 85.3288], [27.6664, 85.3218], [27.6720, 85.3190]]
+      - [[27.6745, 85.4180], [27.6772, 85.4300], [27.6782, 85.4400], [27.6745, 85.4425], [27.6700, 85.4360], [27.6688, 85.4250], [27.6705, 85.4180]]
+      - [[27.6810, 85.2735], [27.6815, 85.2800], [27.6772, 85.2832], [27.6745, 85.2790], [27.6755, 85.2740]]
+      - [[27.6840, 85.3835], [27.6845, 85.3900], [27.6795, 85.3915], [27.6780, 85.3850]]
+  # Kathmandu with the Rana palaces at Lazimpat, Durbar Marg, Thapathali and Tripureshwor and the quarters of Dillibazar.
+  - year: 1950
+    areas:
+      - [[27.7230, 85.3040], [27.7230, 85.3230], [27.7150, 85.3320], [27.7020, 85.3320], [27.6930, 85.3220], [27.6935, 85.3060], [27.7050, 85.2995]]
+      - [[27.6815, 85.3150], [27.6825, 85.3290], [27.6660, 85.3330], [27.6645, 85.3185]]
+  - year: 1975
+    areas:
+      - [[27.7380, 85.3000], [27.7385, 85.3380], [27.7220, 85.3500], [27.6960, 85.3480], [27.6750, 85.3420], [27.6600, 85.3330], [27.6610, 85.3110], [27.6850, 85.2960], [27.7150, 85.2930]]
+      - [[27.6760, 85.4160], [27.6800, 85.4440], [27.6700, 85.4450], [27.6680, 85.4160]]
+
+# Courts and squares, paved and kept free of houses in their years.
+squares:
+  - {name: Basantapur and Hanuman Dhoka, from: 1500, to: now, area: [[27.70470, 85.30690], [27.70510, 85.30760], [27.70420, 85.30830], [27.70345, 85.30790], [27.70360, 85.30700], [27.70400, 85.30560], [27.70440, 85.30580]]}
+  - {name: Patan Durbar Square, from: 1550, to: now, area: [[27.67400, 85.32470], [27.67400, 85.32505], [27.67270, 85.32510], [27.67270, 85.32450], [27.67330, 85.32440]]}
+  - {name: Bhaktapur Durbar Square, from: 1450, to: now, area: [[27.67260, 85.42740], [27.67270, 85.42920], [27.67190, 85.42920], [27.67180, 85.42740]]}
+  - {name: Taumadhi, from: 1600, to: now, area: [[27.67175, 85.42900], [27.67175, 85.42980], [27.67095, 85.42985], [27.67095, 85.42905]]}
+  - {name: Court of Swayambhu, from: 500, to: now, area: [[27.71540, 85.28995], [27.71545, 85.29075], [27.71470, 85.29080], [27.71465, 85.29000]]}
+  - {name: Court of Pashupati, from: 500, to: now, area: [[27.71075, 85.34830], [27.71080, 85.34900], [27.71015, 85.34905], [27.71010, 85.34835]]}
+
+# Woods and gardens, with the square metres for each tree, and parks made on ground without trees (seoul/trees.py).
+gardens:
+  - {name: Mrigasthali, spread: 60, from: -299, to: now, area: [[27.7130, 85.3500], [27.7135, 85.3555], [27.7095, 85.3560], [27.7085, 85.3505]]}
+  - {name: Garden of Dreams, spread: 160, from: 1920, to: now, area: [[27.71420, 85.31410], [27.71425, 85.31500], [27.71350, 85.31505], [27.71345, 85.31415]]}
+  - {name: Garden of Narayanhiti, spread: 180, from: 1850, to: now, area: [[27.7185, 85.3175], [27.7190, 85.3225], [27.7125, 85.3230], [27.7120, 85.3180]]}
+parks:
+  - {name: Tundikhel, from: 1850, area: [[27.70850, 85.31480], [27.70880, 85.31680], [27.69850, 85.31700], [27.69820, 85.31500]]}
+  - {name: Ratna Park, from: 1960, area: [[27.70640, 85.31430], [27.70660, 85.31500], [27.70480, 85.31510], [27.70470, 85.31440]]}
+# Woods kept at every date: the forest of Pashupati, the hill of Swayambhu, Nagarjun, Gokarna and Shivapuri.
+protected:
+  - [[27.7130, 85.3500], [27.7135, 85.3555], [27.7095, 85.3560], [27.7085, 85.3505]]
+  - [[27.7175, 85.2860], [27.7180, 85.2930], [27.7130, 85.2935], [27.7125, 85.2865]]
+  - [[27.7650, 85.2300], [27.7650, 85.2900], [27.7350, 85.2900], [27.7300, 85.2500], [27.7400, 85.2300]]
+  - [[27.7450, 85.3850], [27.7450, 85.4000], [27.7340, 85.4000], [27.7340, 85.3850]]
+  - [[27.8150, 85.3100], [27.8150, 85.4300], [27.7850, 85.4300], [27.7850, 85.3100]]
+
+walls: []
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# Streets of the old towns, before today's roads: the old trade route across Kathmandu from the Bishnumati past
+# Kasthamandap, Indra Chowk and Asan to the north-east, and the main street of Patan.
+streets:
+  - {name: Old route through Kantipur, from: 600, to: 1960, width: 6, surface: stone, points: [[27.70340, 85.30470], [27.70390, 85.30570], [27.70540, 85.30840], [27.70630, 85.30960], [27.70760, 85.31070], [27.70870, 85.31200]]}
+  - {name: Main street of Lalitpur, from: 600, to: 1960, width: 6, surface: stone, points: [[27.67780, 85.32480], [27.67550, 85.32480], [27.67330, 85.32480], [27.67150, 85.32470], [27.66700, 85.32400]]}
+
+quarters:
+  - {name: Kantipur, at: [27.7055, 85.3090], kind: quarter, from: 400, to: 1768}
+  - {name: Kathmandu, at: [27.7055, 85.3090], kind: quarter, from: 1768, to: now}
+  - {name: Lalitpur, at: [27.6735, 85.3250], kind: quarter, from: 400, to: now}
+  - {name: Bhaktapur, at: [27.6725, 85.4290], kind: quarter, from: 700, to: now}
+  - {name: Kirtipur, at: [27.6785, 85.2780], kind: quarter, from: 1100, to: now}
+  - {name: Thimi, at: [27.6815, 85.3870], kind: quarter, from: 1100, to: now}
+  - {name: Deopatan, at: [27.7095, 85.3470], kind: quarter, from: 400, to: now}
+  - {name: Thamel, at: [27.7150, 85.3110], kind: quarter, from: 1970, to: now}
+  - {name: Baneshwor, at: [27.6905, 85.3420], kind: quarter, from: 1980, to: now}
+  - {name: Lazimpat, at: [27.7220, 85.3200], kind: quarter, from: 1900, to: now}
+  - {name: Bagmati, at: [27.6920, 85.3160], kind: water, from: -299, to: now}
+  - {name: Bishnumati, at: [27.7080, 85.2990], kind: water, from: -299, to: now}
+  - {name: Chobhar Gorge, at: [27.6622, 85.2960], kind: hill, from: -299, to: now}
+  - {name: Nagarjun, at: [27.7500, 85.2550], kind: hill, from: -299, to: now}
+  - {name: Shivapuri, at: [27.8000, 85.3800], kind: hill, from: -299, to: now}

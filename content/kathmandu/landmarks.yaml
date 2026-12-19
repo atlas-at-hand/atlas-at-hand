@@ -1,0 +1,422 @@
+# The landmarks of the Kathmandu valley, with the recipe each one is drawn from (web/src/city/landmarks.ts and kathmandu.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. New here: the Newar temples under tiered roofs on stepped plinths (degah), the stupas with their white
+# domes, gilded cubes with painted eyes and spires of thirteen rings (stupa, or a mound of grass for the stupas of Patan
+# that tradition gives to Ashoka), and the stone towers of the shikhara temples (shikhara). Sizes are published ones
+# where a source gives them, else estimates from plans and photographs, and `built` says which. Temples that the
+# earthquakes of 1934 and 2015 brought down are ruins until the year they stood again, and the look before a rebuilding
+# is taken to be that of today.
+
+# Kathmandu's Durbar Square: Hanuman Dhoka and Basantapur
+- {id: taleju-kathmandu, name: Taleju Temple, osm: w1414600808, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: degah, width: 32, depth: 32, height: 35, roofs: 3, plinth: [12, 12], body: 12, gilt: 3},
+   phases: [[1564, now, whole]], built: "1564, under Mahendra Malla. Its height of about 35 m is from guidebooks, its width an estimate",
+   text: "The temple of the goddess Taleju, the royal family's own, on a plinth of twelve tiers. It is the highest temple of the square, and the public may enter it only once a year, at Dashain.", wiki: "Taleju_Temple,_Kathmandu"}
+- {id: hanuman-dhoka, name: Hanuman Dhoka, osm: r12339739, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 3.2, wall: brick, roof: tiles},
+   phases: [[1550, now, whole]], built: "its oldest wing from the middle of the 16th century, enlarged under Mahendra Malla and Pratap Malla and by the Shah and Rana rulers. Its north wing is OpenStreetMap's outline, and the other wings are drawn as old houses",
+   text: "The palace of the Malla kings of Kantipur and then of the Shah kings until 1886, around ten courts. It is named for the statue of Hanuman at its gate, set up in 1672.", wiki: Hanuman_Dhoka}
+- {id: basantapur-tower, name: Basantapur Tower, at: [27.70384, 85.30762], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 14, height: 30, roofs: 4, plinth: [0.5, 1], body: 12},
+   phases: [[1770, 2015, whole], [2015, 2024, whole, {kind: degah, width: 14, depth: 14, height: 20, roofs: 2, plinth: [0.5, 1], body: 12}], [2024, now, whole]],
+   built: "about 1770, under Prithvi Narayan Shah. Its top three storeys fell in 2015 and were rebuilt with Chinese money by 2024. Its size is an estimate",
+   text: "Nautalle Durbar, the tower of nine storeys at the south-west corner of Lohan Chok, the largest of the four towers that the Gorkha king built around this court after his conquest.", wiki: Nautalle_Durbar}
+- {id: kasthamandap, name: Kasthamandap, osm: w183558418, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: degah, width: 18.7, depth: 18.7, height: 17.3, roofs: 3, plinth: [1, 1], body: 18, open: true},
+   phases: [[650, 2015, whole], [2015, 2022, ruin], [2022, now, whole]],
+   built: "the digs of Durham University and the Department of Archaeology in 2015 dated its foundations to the 7th century. Its plinth of 18.73 m and height of 16.3 m above it are from a survey. Fell in 2015 and reopened in 2022",
+   text: "A rest house of wood in three open storeys on four posts, at the crossing of the old trade routes, which gave Kathmandu its name. It fell in the earthquake of 2015, and a committee of the city's people rebuilt it in the old way.", wiki: Kasthamandap}
+- {id: maju-dega, name: Maju Dega, osm: w183562980, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 22, depth: 22, height: 23, roofs: 3, plinth: [7, 9], body: 9},
+   phases: [[1692, 2015, whole], [2015, 2024, ruin], [2024, now, whole]], built: "1692, by Queen Riddhi Lakshmi, mother of Bhupalendra Malla. Fell in 2015; rebuilt from 2018 and finished by about 2024, a year not confirmed",
+   text: "A temple of Shiva on nine tiers, from whose steps one watches the square. It fell in the earthquake of 2015.", wiki: Maju_Dega}
+- {id: trailokya-mohan, name: Trailokya Mohan Narayan, osm: w1414593331, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 13, depth: 13, height: 18, roofs: 3, plinth: [4, 5], body: 6.5},
+   phases: [[1680, 1934, whole], [1934, 1935, ruin], [1935, 2015, whole], [2015, 2022, ruin], [2022, now, whole]],
+   built: "1680, by Parthivendra Malla in memory of his brother Nripendra. Rebuilt from its own parts after 1934; fell in 2015 and rebuilt by 2022",
+   text: "A temple of Narayan on five tiers, with a stone Garuda kneeling in front, added in 1690. Only the Garuda stood after the earthquake of 2015.", wiki: Kathmandu_Durbar_Square}
+- {id: shiva-parvati, name: Shiva-Parvati Temple, osm: w185882281, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 16, depth: 10, height: 11, roofs: 1, plinth: [1.4, 2], body: 14},
+   phases: [[1790, now, whole]], built: "late 18th century, under the regent Bahadur Shah. It stood through 2015 with cracked walls. Its size is an estimate",
+   text: "A house-like temple where figures of Shiva and Parvati look out of the window over the square.", wiki: Shiva_Parvati_Temple}
+- {id: kumari-ghar, name: Kumari Ghar, osm: r2688997, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 21, depth: 21, height: 11, courts: 1, wing: 6, storey: 3, colour: brick, roof: tiles},
+   phases: [[1757, now, whole]], built: "1757, under Jaya Prakash Malla, in the form of a Buddhist monastery. Its size is an estimate",
+   text: "The house of the Kumari, the girl worshipped as the living goddess, in three storeys around a court of carved windows.", wiki: Kumari_(goddess)}
+- {id: jagannath, name: Jagannath Temple, osm: w169429518, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 14, height: 15, roofs: 2, plinth: [2.4, 3], body: 8},
+   phases: [[1563, now, whole]], built: "1563, under Mahendra Malla. It lost part of its upper roof in 1934 and was rebuilt in 1936 from its own wood and bricks. Its size is an estimate",
+   text: "One of the oldest temples of the square, known for the 48 carved struts under its roofs.", wiki: Kathmandu_Durbar_Square}
+- {id: krishna-octagonal-kathmandu, name: Krishna Temple, at: [27.70452, 85.30690], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 15, roofs: 3, plinth: [1.2, 2], body: 6, sides: 8},
+   phases: [[1649, now, whole]], built: "1648 or 1649, under Pratap Malla. Its size is an estimate",
+   text: "An octagonal temple, said to have been built by Pratap Malla in memory of his two wives.", wiki: Kathmandu_Durbar_Square}
+- {id: kakeshwar, name: Kakeshwar Temple, osm: w169429525, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 10, depth: 10, height: 16, storeys: 1, white: true},
+   phases: [[1681, 1934, whole, {kind: degah, width: 10, depth: 10, height: 16, roofs: 2, plinth: [2, 2], body: 6.5}], [1934, 1935, ruin], [1935, 2015, whole], [2015, 2018, ruin], [2018, now, whole]],
+   built: "1681 by guidebooks, about 1711 by Slusser. Rebuilt after 1934 with a white tower; fell in 2015 and was probably the temple rebuilt with American money by 2018. Its size is an estimate",
+   text: "A temple of Shiva whose top fell in 1934 and was rebuilt as a white tower in the Indian way on its Newar lower storey.", wiki: Kathmandu_Durbar_Square}
+- {id: gaddi-baithak, name: Gaddi Baithak, osm: w247501389, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 44, depth: 20, height: 15, columns: 8, porch: [30, 4], storey: 5, colour: white, roof: flat},
+   phases: [[1908, now, whole]], built: "1908, under Chandra Shumsher. Its south front fell in 2015 and it was restored by 2018. Its size is an estimate",
+   text: "A white hall in the European manner, set against the old palace by the Rana prime minister, for state receptions.", wiki: Gaddi_Baithak}
+- {id: mahendreshwar, name: Mahendreshwar Temple, at: [27.70525, 85.30755], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 15, roofs: 2, plinth: [2, 3], body: 7},
+   phases: [[1562, now, whole]], built: "1561 or 1562, under Mahendra Malla. Its size is an estimate",
+   text: "A temple of Shiva in the north of the square, much visited.", wiki: Kathmandu_Durbar_Square}
+- {id: kal-bhairav, name: Kal Bhairav, osm: w196261745, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 3.6}, phases: [[1670, now, whole]], built: "a single carved stone of unknown age, set up here under Pratap Malla by legend. About 3.6 m high by guidebooks",
+   text: "A large carved figure of Bhairav, the fierce form of Shiva, painted in many colours. It stood through both earthquakes.", wiki: "Kaal_Bhairav,_Kathmandu"}
+
+# The old city of Kathmandu
+- {id: kathesimbhu, name: Kathesimbhu, at: [27.70885, 85.31000], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stupa, diameter: 10, height: 13, base: [13, 1, 1]}, phases: [[1650, now, whole]], built: "usually dated about 1650; an inscription of 1552 records a gilded top. Its size is an estimate",
+   text: "A small copy of Swayambhu in a court of the old city, for those who cannot climb the hill.", wiki: Kaathe_Swyambhu}
+- {id: seto-machhindranath, name: Seto Machhindranath, osm: w1027358114, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 14, roofs: 2, plinth: [1, 1], body: 7, gilt: 2},
+   phases: [[1600, now, whole]], built: "on the site of an older monastery; its date is uncertain and the year here an estimate. Damaged in 2015 and strengthened from 2021. Its size is an estimate",
+   text: "The temple of Jana Baha, whose god is pulled through the city in a chariot each spring.", wiki: Seto_Machindranath}
+- {id: rani-pokhari-temple, name: Balgopaleshwar, osm: w112448570, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: shikhara, width: 9, depth: 9, height: 12},
+   phases: [[1670, 1934, whole], [1934, 1935, ruin], [1935, 2015, whole, {kind: shikhara, width: 9, depth: 9, height: 11, white: true}], [2015, 2020, ruin], [2020, now, whole]],
+   built: "1670, with the pond, by its inscription. The Ranas rebuilt it with a white dome after 1934, and after 2015 it was rebuilt as a tower of stone, judged its first form, which opened in 2020. Its size is an estimate",
+   text: "The temple on an island in Rani Pokhari, the pond Pratap Malla dug for his queen after their son died, reached by a causeway. It opens one day a year.", wiki: Rani_Pokhari}
+- {id: ghanta-ghar, name: Ghanta Ghar, osm: w194744621, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: clock, side: 5, height: 20}, phases: [[1894, 1934, whole, {kind: clock, side: 6, height: 30}], [1934, now, whole]],
+   built: "1894, under Bir Shumsher, about 30 m and five storeys by one source. Mostly destroyed in 1934 and rebuilt smaller, in a year not found. The heights are estimates",
+   text: "The clock tower of Kathmandu at the Tri-Chandra College, beside Rani Pokhari, first built after the model of Big Ben.", wiki: Ghanta_Ghar_(Kathmandu)}
+- {id: dharahara-old, name: Dharahara, at: [27.70040, 85.31195], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: minar, diameter: 9, height: 61.88, top: 4.5, storeys: 9, cupola: 4.5},
+   phases: [[1832, 1934, whole], [1934, 1937, whole, {kind: minar, diameter: 9, height: 12, top: 7, storeys: 2}], [1937, 2015, whole], [2015, 2016, ruin]],
+   built: "1832, by Bhimsen Thapa for Queen Lalit Tripurasundari; 61.88 m and 213 steps. Only two storeys stood after 1934, and Juddha Shumsher restored it by a year estimated here. Fell in 2015",
+   text: "A white tower with a stair inside, built by the prime minister Bhimsen Thapa. It fell in the earthquake of 2015 and killed about 180 people inside and around it.", wiki: Dharahara}
+- {id: dharahara-new, name: Dharahara, osm: w341772537, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: minar, diameter: 12, height: 72, top: 6, storeys: 22, cupola: 6}, phases: [[2021, now, whole]], built: "2021, beside the stump of the old tower",
+   text: "The new tower of 22 storeys, opened in 2021 beside what is left of the old one.", wiki: Dharahara}
+- {id: bhimsen-first-tower, name: Bhimsen Thapa's first tower, at: [27.70100, 85.31160], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: minar, diameter: 8, height: 60, top: 4, storeys: 11, cupola: 4}, phases: [[1824, 1934, whole], [1934, 1936, ruin]],
+   built: "1824, of eleven storeys; damaged in 1834 and destroyed in 1934. Its place and height are estimates",
+   text: "The first of Bhimsen Thapa's two towers, damaged by the earthquake of 1834 and brought down by that of 1934.", wiki: Dharahara}
+- {id: bhadrakali, name: Bhadrakali Temple, osm: w193705372, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 13, roofs: 2, plinth: [1, 1], body: 7, gilt: 1},
+   phases: [[1817, now, whole]], built: "1817 by the English Wikipedia; damaged in 2015 and rebuilt from 2024. Its size is an estimate",
+   text: "The temple of Bhadrakali, one of the eight mother goddesses who guard the city and the patron of the army, at the south-east corner of the parade ground.", wiki: "Bhadrakali_Temple,_Kathmandu"}
+- {id: bir-hospital, name: Bir Hospital, osm: w186144935, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 70, depth: 38, height: 12, style: plaster}, phases: [[1889, now, whole]], built: "1889, under Bir Shumsher, with 30 beds; its buildings later rebuilt, the last after 2015. Its size is an estimate",
+   text: "The first modern hospital of Nepal, by the parade ground.", wiki: Bir_Hospital}
+- {id: durbar-high-school, name: Durbar High School, at: [27.70660, 85.31370], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 50, depth: 25, height: 12, columns: 6, porch: [16, 4], storey: 4.5, colour: white, roof: flat},
+   phases: [[1891, now, whole]], built: "founded in 1854 by Jung Bahadur Rana; its building of 1891 by Bir Shumsher, partly destroyed in 2015 and rebuilt with Chinese money by 2020. Its size is an estimate",
+   text: "The oldest modern school of Nepal, at first for the Rana families only.", wiki: Durbar_High_School}
+
+# The Rana palaces and the government
+- {id: singha-durbar, name: Singha Durbar, at: [27.69785, 85.32490], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 175, depth: 90, height: 20, columns: 12, porch: [40, 10], wings: [30, 80, 18], storey: 5, colour: white, roof: flat, court: 40},
+   phases: [[1903, 1973, whole], [1973, now, whole, {kind: portico, width: 110, depth: 40, height: 20, columns: 12, porch: [40, 10], storey: 5, colour: white, roof: flat}]],
+   built: "1903 in most sources, 1908 in the English Wikipedia, for Chandra Shumsher. The fire of 9 July 1973 destroyed all but the front wing. Its size is an estimate",
+   text: "The palace of the Rana prime ministers, of about 1,700 rooms around courts, and the seat of the government after them. It burned again in the protests of September 2025.", wiki: Singha_Durbar}
+- {id: narayanhiti, name: Narayanhiti Palace, osm: w206868352, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: block, width: 110, depth: 60, height: 15, style: concrete, roof: hip},
+   phases: [[1969, now, whole]], built: "1963 to 1969, after plans by the American architect Benjamin Polk; a museum since 2008. Its size is an estimate",
+   text: "The palace of the Shah kings, where the royal family was shot in 2001. After the end of the monarchy in 2008 it became a museum.", wiki: Narayanhiti_Palace_Museum}
+- {id: narayanhiti-old, name: Old Narayanhiti Palace, at: [27.71540, 85.32000], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: portico, width: 90, depth: 50, height: 16, columns: 8, porch: [24, 6], storey: 5, colour: white, roof: flat},
+   phases: [[1886, 1963, whole]], built: "rebuilt in 1886 by Bir Shumsher, when the royal family moved here from Hanuman Dhoka; pulled down for the new palace. Its size is an estimate",
+   text: "The older palace on the same ground, where the kings lived under the Ranas. Two infant daughters of King Tribhuvan died here in the earthquake of 1934.", wiki: Narayanhiti_Palace_Museum}
+- {id: kaiser-mahal, name: Kaiser Mahal, at: [27.71400, 85.31350], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 40, height: 16, columns: 8, porch: [20, 5], storey: 5, colour: white, roof: flat},
+   phases: [[1895, now, whole]], built: "1895 by the English Wikipedia, a year in doubt; its Garden of Dreams laid out from 1920. Its size is an estimate",
+   text: "A Rana palace whose garden in the European manner, the Garden of Dreams, was restored and opened to the public in 2007.", wiki: Kaiser_Mahal}
+- {id: babar-mahal, name: Babar Mahal, at: [27.69660, 85.32050], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 90, depth: 60, height: 15, columns: 10, porch: [24, 6], storey: 5, colour: white, roof: flat, court: 30},
+   phases: [[1913, now, whole]], built: "about 1913, for Babar Shumsher, son of Chandra Shumsher. Its size is an estimate",
+   text: "A Rana palace south of Singha Durbar, now offices of the government.", wiki: Babar_Mahal}
+- {id: shital-niwas, name: Shital Niwas, at: [27.72560, 85.32050], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 35, height: 15, columns: 8, porch: [20, 5], storey: 5, colour: white, roof: flat},
+   phases: [[1924, now, whole]], built: "1923 or 1924, for Krishna Shumsher; the home of the president since 2008. Its size is an estimate",
+   text: "A Rana palace at Maharajgunj, the seat of the president of Nepal.", wiki: "Rashtrapati_Bhavan,_Kathmandu"}
+- {id: bagh-durbar, name: Bagh Durbar, at: [27.70100, 85.30960], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 30, height: 14, columns: 8, porch: [20, 5], storey: 4.5, colour: white, roof: flat},
+   phases: [[1805, 1934, whole, {kind: palace, width: 60, depth: 45, height: 14, courts: 1, wing: 12, storey: 4.5, colour: brick, roof: tiles}], [1934, 1935, ruin, {kind: palace, width: 60, depth: 45, height: 14, courts: 1, wing: 12, storey: 4.5, colour: brick, roof: tiles}], [1935, now, whole]],
+   built: "1805, for Bhimsen Thapa; destroyed in 1934 and rebuilt about 1935 in the European manner; rebuilt behind its front since 2018. Its size is an estimate",
+   text: "The palace of Bhimsen Thapa, prime minister from 1806 to 1837, now the offices of the city.", wiki: Bagh_Durbar}
+- {id: dasarath, name: Dasarath Rangasala, at: [27.69460, 85.31430], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 195, width: 150, height: 14, field: [105, 68]}, phases: [[1956, now, whole]], built: "1956 on a former pond, opened 1958; repaired after 2015. Its size is an estimate",
+   text: "The national stadium at Tripureshwor, with 13,000 seats.", wiki: Dasharath_Rangasala}
+- {id: bicc, name: Birendra International Convention Centre, at: [27.68955, 85.33370], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 120, depth: 70, height: 20, style: concrete}, phases: [[1993, now, whole]], built: "1993, with help from China. Its size is an estimate",
+   text: "A hall for conferences at New Baneshwor, where the Constituent Assembly met from 2008 and then the parliament until September 2025.", wiki: "International_Convention_Centre,_Nepal"}
+
+# Swayambhu
+- {id: swayambhu, name: Swayambhunath, at: [27.71493, 85.29039], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: stupa, diameter: 22, height: 36, base: [27, 1.5, 1], round: true},
+   phases: [[410, now, whole]], built: "a chronicle gives it to King Vrsadeva, about 400 to 425. Sacked in 1349, repaired in 1504 and 1918 to 1921, gilded again 2008 to 2010. About 36 m high by travel guides; its width is an estimate",
+   text: "The stupa on its hill west of the city, which in the legend rose from the lotus of the lake. The eyes of the Buddha look out from its gilded cube on all four sides.", wiki: Swayambhunath}
+- {id: pratapur, name: Pratapur, osm: w115376623, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 6.5, depth: 6.5, height: 17, white: true},
+   phases: [[1646, now, whole]], built: "1646, under Pratap Malla; badly damaged in 2015 and repaired by 2018",
+   text: "One of the two white towers beside the stupa, which Pratap Malla built.", wiki: Swayambhunath}
+- {id: anantapur, name: Anantapur, osm: w255752871, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 6.5, depth: 6.5, height: 17, white: true}, phases: [[1646, 2015, whole], [2015, 2018, ruin], [2018, now, whole]],
+   built: "1646, under Pratap Malla; fell in 2015 and was rebuilt by 2018",
+   text: "The southern of the two towers beside the stupa, named for Pratap Malla's queen Anantapriya.", wiki: Swayambhunath}
+- {id: harati, name: Harati Temple, osm: w257581957, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 7, depth: 7, height: 10, roofs: 2, plinth: [0.6, 1], body: 5, gilt: 2},
+   phases: [[1700, now, whole]], built: "its year is not known and the one here an estimate. It stood in 2015 when the monastery beside it fell. Its size is an estimate",
+   text: "The temple of Harati, goddess of children and smallpox, beside the stupa.", wiki: Swayambhunath}
+
+# Pashupati, Boudha and the north-east
+- {id: pashupatinath, name: Pashupatinath, osm: w913170315, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: degah, width: 20, depth: 20, height: 23.6, roofs: 2, plinth: [1.5, 1], body: 15, gilt: 2},
+   phases: [[1692, now, whole]], built: "an old shrine; a pillar in its court is dated 459. The temple that stands is of 1692, 23.7 m high. Its width is an estimate",
+   text: "The temple of Shiva as Lord of the Animals on the Bagmati, the holiest of Nepal, with two roofs of gilded copper. The dead are burned on its ghats.", wiki: Pashupatinath_Temple}
+- {id: guhyeshwari, name: Guhyeshwari, osm: w112664308, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 12, roofs: 1, plinth: [1, 1], body: 9, gilt: 1},
+   phases: [[1654, now, whole]], built: "renewed under Pratap Malla in the 17th century, by one source in 1654. Its size is an estimate",
+   text: "The temple of the goddess upstream of Pashupati, with four gilded snakes holding up its open top.", wiki: Guhyeshwari_Temple}
+- {id: boudhanath, name: Boudhanath, osm: w56688295, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: stupa, diameter: 37, height: 36, base: [82, 6, 3]},
+   phases: [[600, now, whole]], built: "chronicles give it to a Licchavi king; the stupa that stands is probably of the 14th century. 36 m high by the Department of Archaeology. Its spire was taken down after 2015 and rebuilt by November 2016. Its width is an estimate",
+   text: "One of the largest stupas in the world, on three terraces, on the old road to Tibet. Tibetans who came after 1959 built monasteries around it.", wiki: Boudha_Stupa}
+- {id: chabahil, name: Charumati Stupa, osm: w112144558, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stupa, diameter: 12, height: 12, base: [15, 1, 1]}, phases: [[400, now, whole]], built: "by tradition the Licchavi period or older",
+   text: "A stupa at Chabahil, which tradition ties to Charumati, a daughter of Ashoka.", wiki: Chabahil}
+- {id: changu-narayan, name: Changu Narayan, osm: w186264410, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 11, height: 16, roofs: 2, plinth: [1.5, 2], body: 9, gilt: 1},
+   phases: [[464, 1702, whole], [1702, 1708, ruin], [1708, now, whole]], built: "a shrine since at least 464, the year of its pillar. It burned in 1702 and was rebuilt by 1708; badly damaged in 2015 and restored by 2017. Its size is an estimate",
+   text: "A temple of Vishnu on a ridge east of the valley. A stone pillar in its court bears an inscription of King Manadeva of 464, long held to be the oldest dated one of Nepal.", wiki: Changu_Narayan_Temple}
+- {id: budhanilkantha, name: Budhanilkantha, osm: w85552443, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 13, depth: 13, height: 0.6}, phases: [[650, now, whole]], built: "the stone figure from the 7th century by tradition, with no inscription. About 5 m long, in a pool of 13 m",
+   text: "A great stone figure of Vishnu lying on the coils of a serpent in a pool, at the foot of Shivapuri.", wiki: Budhanilkantha_Temple}
+
+# Kirtipur, Chobhar and the south-west
+- {id: bagh-bhairab, name: Bagh Bhairab, osm: w317754743, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 16, depth: 11, height: 15, roofs: 3, plinth: [1, 1], body: 12},
+   phases: [[1550, now, whole]], built: "probably 16th century, a year estimated here. Its size is an estimate",
+   text: "The temple of Bhairav as a tiger in Kirtipur. Swords and shields of the battles against the Gorkhalis hang on its walls.", wiki: Bagh_Bhairab_Temple}
+- {id: chilancho, name: Chilancho Stupa, osm: w1074769018, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stupa, diameter: 9, height: 12, base: [12, 1, 1]}, phases: [[1515, now, whole]], built: "1515, by its inscription; damaged in 1934 and 2015. Its size is an estimate",
+   text: "A stupa on the highest point of Kirtipur, with four smaller ones around it.", wiki: Kirtipur}
+- {id: uma-maheshwar-kirtipur, name: Uma Maheshwar, osm: w323644532, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 16, roofs: 3, plinth: [2.4, 3], body: 8},
+   phases: [[1655, 1934, whole, {kind: degah, width: 12, depth: 12, height: 20, roofs: 4, plinth: [2.4, 3], body: 8}], [1934, now, whole]],
+   built: "1655 by the English Wikipedia, 1663 or 1673 by others. Four roofs before 1934 and three since. Its size is an estimate",
+   text: "A temple of Shiva and Parvati on the top of Kirtipur, with a view over the valley.", wiki: Kirtipur}
+- {id: adinath, name: Adinath Lokeshwar, at: [27.66545, 85.29440], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 11, depth: 11, height: 14, roofs: 3, plinth: [1, 1], body: 8, gilt: 1},
+   phases: [[1640, now, whole]], built: "15th century, rebuilt in 1640. Its size is an estimate",
+   text: "A Buddhist temple on the hill of Chobhar, its walls hung with pots and pans given by newly married couples.", wiki: Adinath_Lokeshwar}
+- {id: jal-binayak, name: Jal Binayak, osm: w136446703, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 12, roofs: 3, plinth: [1, 1], body: 7},
+   phases: [[1602, now, whole]], built: "1602, under Shiva Singh Malla; the temple of today rebuilt about 1750. Its size is an estimate",
+   text: "A temple of Ganesh at the mouth of the gorge, where the Bagmati leaves the valley.", wiki: Jal_Binayak_Temple}
+
+# Patan's Durbar Square
+- {id: patan-palace, name: Patan Durbar, at: [27.67315, 85.32545], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 140, depth: 45, height: 12, courts: 3, wing: 11, storey: 3, colour: brick, roof: tiles},
+   phases: [[1627, now, whole]], built: "the courts of the 17th century, Mul Chok of 1666, in its present form about 1734. Its east wing fell in 1934 and parts of Sundari Chok in 2015, and both were rebuilt. Its outline is simplified to three courts",
+   text: "The palace of the Malla kings of Lalitpur, around its courts: Mul Chok, Sundari Chok with its bath, and Keshav Narayan Chok, which holds the Patan Museum.", wiki: Patan_Durbar_Square}
+- {id: krishna-mandir, name: Krishna Mandir, osm: w120443307, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: shikhara, width: 13, depth: 13, height: 21, storeys: 3},
+   phases: [[1637, now, whole]], built: "1637, under Siddhi Narasimha Malla; it stood in 2015, out of plumb, and was repaired by 2018. Its height is an estimate",
+   text: "A temple of stone in the Indian manner, with storeys of open pavilions under 21 small towers. Scenes of the Mahabharata and the Ramayana are carved along its friezes.", wiki: "Krishna_Mandir,_Patan"}
+- {id: taleju-patan, name: Taleju Temple of Patan, osm: w120443289, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 14, height: 31, roofs: 3, plinth: [10, 1], body: 10, gilt: 3},
+   phases: [[1640, 1934, whole], [1934, 1936, ruin], [1936, now, whole]], built: "1640, under Siddhi Narasimha; rebuilt in 1667 after a fire, and again after 1934. Its size is an estimate",
+   text: "The three-roofed temple of Taleju on top of the palace's north wing.", wiki: Patan_Durbar_Square}
+- {id: bhimsen-patan, name: Bhimsen Temple, osm: w326472980, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 13, depth: 10, height: 17, roofs: 3, plinth: [1, 1], body: 12, gilt: 1},
+   phases: [[1680, now, whole]], built: "1680, under Srinivasa Malla, rebuilt in 1682 after a fire; restored after 1934 and 2015. Its size is an estimate",
+   text: "The temple of Bhimsen, god of traders, at the north end of the square, its front of white marble.", wiki: Patan_Durbar_Square}
+- {id: vishwanath, name: Vishwanath Temple, osm: w328903213, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 16, roofs: 2, plinth: [1.8, 2], body: 8},
+   phases: [[1627, 2015, whole], [2015, 2018, ruin], [2018, now, whole]], built: "1627; its walls fell in 2015 and it was rebuilt on a frame of steel, by a year estimated here. Its size is an estimate",
+   text: "A temple of Shiva with two stone elephants guarding its steps.", wiki: Patan_Durbar_Square}
+- {id: char-narayan, name: Char Narayan Temple, osm: w326482604, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 11, depth: 11, height: 17, roofs: 2, plinth: [3, 6], body: 7},
+   phases: [[1563, 2015, whole], [2015, 2020, ruin], [2020, now, whole]], built: "1563, often called the oldest temple of the square; fell in 2015 and was rebuilt with American money by January 2020. Its size is an estimate",
+   text: "A temple of Narayan on a plinth of six tiers, also called Jagannarayan.", wiki: Patan_Durbar_Square}
+- {id: hari-shankar, name: Hari Shankar Temple, osm: w120443315, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 18, roofs: 3, plinth: [2.4, 3], body: 6},
+   phases: [[1706, 2015, whole], [2015, 2019, ruin], [2019, now, whole]], built: "1706; it stood through 1809, 1833 and 1934, fell in 2015, and was rebuilt by 2019 with nine tenths of its old wood and bricks. Its size is an estimate",
+   text: "A temple of Hari Shankar, half Vishnu and half Shiva, built by the daughter of Srinivasa Malla.", wiki: Patan_Durbar_Square}
+- {id: chyasin-deval, name: Chyasin Dewal, osm: w326385650, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: shikhara, width: 9, depth: 9, height: 14, storeys: 1},
+   phases: [[1723, now, whole]], built: "1723, in stone. Its height is an estimate",
+   text: "An octagonal temple of Krishna in stone at the south end of the square, built for the eight wives who died with King Yoganarendra.", wiki: Patan_Durbar_Square}
+- {id: bhai-dega, name: Bhai Dega, osm: w330216628, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 11, depth: 11, height: 13, white: true}, phases: [[1678, now, whole]], built: "17th century, rebuilt after 1934. Its size is an estimate",
+   text: "A temple of Shiva west of the square, rebuilt with a tower after 1934.", wiki: Patan_Durbar_Square}
+- {id: yoganarendra-column, name: Pillar of Yoganarendra Malla, at: [27.67330, 85.32505], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: column, height: 7.9, diameter: 0.9}, phases: [[1693, now, whole]], built: "1693, about 7.9 m high. Its figure fell in 2015 and was put back in 2017",
+   text: "A stone pillar with a gilded figure of King Yoganarendra Malla kneeling on top, facing the Taleju temple.", wiki: Patan_Durbar_Square}
+
+# Patan around the square
+- {id: golden-temple, name: Golden Temple, osm: r4624856, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 14, roofs: 3, plinth: [0.8, 1], body: 7, gilt: 3},
+   phases: [[1409, now, whole]], built: "founded in the 12th century; the temple of today from 1409. Its size is an estimate",
+   text: "Hiranya Varna Mahavihar, a Buddhist monastery around a court, with a temple of three gilded roofs.", wiki: Hiranya_Varna_Mahavihar}
+- {id: kumbheshwar, name: Kumbheshwar Temple, osm: w1304872782, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 30, roofs: 5, plinth: [1.2, 2], body: 9, gilt: 1},
+   phases: [[1392, 2015, whole], [2015, 2022, whole, {kind: degah, width: 12, depth: 12, height: 25, roofs: 4, plinth: [1.2, 2], body: 9, gilt: 1}], [2022, now, whole]],
+   built: "about 1392, under Jayasthiti Malla. Its top roof fell in 2015 and was rebuilt by about 2022. Its size is an estimate",
+   text: "A temple of Shiva of five roofs, one of only two in the valley that stand alone. The spring in its court is said to come from the lake of Gosainkunda.", wiki: Kumbheshwar_Temple}
+- {id: mahabouddha, name: Mahabouddha, at: [27.66935, 85.32815], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: shikhara, width: 9, depth: 9, height: 20, brick: true},
+   phases: [[1585, 1934, whole], [1934, 1938, ruin], [1938, now, whole]], built: "1585 by the English Wikipedia, others give 1564 to 1610. Levelled in 1934 and rebuilt in a different form, by a year estimated here. Its size is an estimate",
+   text: "A tower of terracotta tiles, each with a figure of the Buddha, after the temple at Bodh Gaya.", wiki: Mahabouddha_Temple}
+- {id: rato-machhindranath, name: Rato Machhindranath, at: [27.67032, 85.32289], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 15, depth: 15, height: 20, roofs: 3, plinth: [2, 3], body: 10, gilt: 3},
+   phases: [[1673, now, whole]], built: "1673 by a travel guide, on an older shrine. Its size is an estimate",
+   text: "The temple of the god of rain at Ta Bahal. Each year his chariot, the tallest in the valley, is pulled through Patan.", wiki: Matsyendranatha}
+- {id: ashoka-stupa-south, name: Lagankhel Stupa, osm: w124177646, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stupa, diameter: 22, height: 9, grass: true}, phases: [[300, now, whole]], built: "tradition gives it to the 3rd century BCE; it may be of the Licchavis. Its size is an estimate",
+   text: "The southern of the four mounds at the edges of Patan that tradition says Ashoka set up.", wiki: Patan,_Nepal}
+- {id: ashoka-stupa-west, name: Pulchowk Stupa, osm: w134727441, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stupa, diameter: 18, height: 8, grass: true}, phases: [[300, now, whole]], built: "tradition gives it to Ashoka. Its size is an estimate",
+   text: "The western of Patan's four stupas, at Pulchowk.", wiki: Patan,_Nepal}
+- {id: ashoka-stupa-north, name: Ibahi Stupa, osm: w185748284, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stupa, diameter: 18, height: 8, grass: true}, phases: [[300, now, whole]], built: "tradition gives it to Ashoka. Its size is an estimate",
+   text: "The northern of Patan's four stupas.", wiki: Patan,_Nepal}
+- {id: ashoka-stupa-east, name: Teta Stupa, osm: w184396679, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stupa, diameter: 16, height: 7, grass: true}, phases: [[300, now, whole]], built: "tradition gives it to Ashoka. Its size is an estimate",
+   text: "The eastern of Patan's four stupas.", wiki: Patan,_Nepal}
+- {id: bungamati, name: Rato Machhindranath of Bungamati, osm: w363529870, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: shikhara, width: 10, depth: 10, height: 18, white: true},
+   phases: [[1593, 2015, whole], [2015, now, ruin]], built: "said to be of 1593; fell in 2015, and its rebuilding was not finished in 2025. Its size is an estimate",
+   text: "The god of rain spends half of each year in this white temple in the village of Bungamati and half in Patan.", wiki: Bungamati}
+
+# Bhaktapur
+- {id: nyatapola, name: Nyatapola, osm: w85470341, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: degah, width: 26, depth: 26, height: 30, roofs: 5, plinth: [9, 5], body: 9},
+   phases: [[1702, now, whole]], built: "1702, under Bhupatindra Malla, between January and June. About 30 m high; its plinth width is an estimate",
+   text: "The highest temple of the valley, of five roofs on a plinth of five tiers, with pairs of guardians on each tier of its stair. It stood through the earthquakes of 1934 and 2015.", wiki: Nyatapola_Temple}
+- {id: bhairavnath, name: Bhairavnath Temple, osm: w185746728, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 18, depth: 12, height: 20, roofs: 3, plinth: [1.5, 2], body: 16, gilt: 1},
+   phases: [[1717, 1934, whole], [1934, 1936, ruin], [1936, now, whole]], built: "raised in 1717 by Bhupatindra Malla on an older temple of one storey; it fell in 1934 and was rebuilt. Its size is an estimate",
+   text: "A temple of Bhairav on the square of Taumadhi, beside Nyatapola.", wiki: Bhaktapur_Durbar_Square}
+- {id: fifty-five-windows, name: Palace of 55 Windows, at: [27.67245, 85.42815], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 18, height: 13, courts: 1, wing: 9, storey: 3, colour: brick, roof: tiles},
+   phases: [[1708, now, whole]], built: "finished in 1708 by Bhupatindra Malla after the earthquake of 1681. Its top storey was rebuilt badly after 1934 and restored in 2006. Its size is an estimate",
+   text: "The palace of the kings of Bhaktapur, its upper storey a row of 55 carved windows of black wood. The Golden Gate of 1754 leads into its courts.", wiki: Bhaktapur_Durbar_Square}
+- {id: vatsala-durga, name: Vatsala Durga, osm: w211082585, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: shikhara, width: 8, depth: 8, height: 17}, phases: [[1715, 2015, whole], [2015, 2021, ruin], [2021, now, whole]],
+   built: "begun about 1715 by Bhupatindra Malla, though some give 1696; fell in 2015 and was rebuilt from 2017 to 2021. Its size is an estimate",
+   text: "A temple of stone in front of the palace, with the bell of barking dogs beside it.", wiki: Bhaktapur_Durbar_Square}
+- {id: fasidega, name: Fasidega, osm: w185750794, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: shikhara, width: 12, depth: 12, height: 20}, phases: [[1700, 1934, whole], [1934, 2015, whole, {kind: stupa, diameter: 8, height: 10, base: [12, 4, 5]}], [2015, 2022, ruin], [2022, now, whole]],
+   built: "about the 17th century, once the highest temple of the square. After 1934 a small white dome took its place; it fell in 2015 and was rebuilt as a tower, its form before 1934, by about 2022. Its sizes are estimates",
+   text: "A temple of Shiva on a base of five tiers, guarded by stone animals.", wiki: Bhaktapur_Durbar_Square}
+- {id: chyasilin-mandap, name: Chyasilin Mandap, osm: w495632745, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 9, depth: 9, height: 10, roofs: 2, plinth: [1.2, 2], body: 7, sides: 8, open: true},
+   phases: [[1680, 1934, whole], [1934, 1987, ruin], [1987, now, whole]], built: "later 17th century; fell in 1934 and was rebuilt in 1987 on a frame of steel by the German Bhaktapur Development Project. Its size is an estimate",
+   text: "An octagonal pavilion in the square. Its rebuilding with a hidden frame of steel let it stand through the earthquake of 2015.", wiki: Bhaktapur_Durbar_Square}
+- {id: dattatreya, name: Dattatreya Temple, at: [27.67375, 85.43525], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 10, height: 19, roofs: 3, plinth: [2, 3], body: 12},
+   phases: [[1427, now, whole]], built: "1427, under Yaksha Malla, by tradition from the wood of one tree. Its size is an estimate",
+   text: "The temple of Dattatreya on Tachupal Square, the oldest square of Bhaktapur.", wiki: Bhaktapur}
+- {id: thimi-balkumari, name: Balkumari Temple, at: [27.67950, 85.38750], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 14, roofs: 2, plinth: [1, 1], body: 9, gilt: 1}, phases: [[1625, now, whole]], built: "17th century, under King Jagajjyoti Malla; badly damaged in 2015 and restored by its people. Its size is an estimate",
+   text: "The temple of Thimi, where the festival of Bisket Jatra gathers 32 chariots at the new year.", wiki: "Balkumari_temple,_Bhaktapur"}
+
+# More of Kathmandu's Durbar Square and the old city
+- {id: lohan-chok-kirtipur, name: Kirtipur Tower, at: [27.70409, 85.30762], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 9, depth: 9, height: 17, roofs: 2, plinth: [0.5, 1], body: 11},
+   phases: [[1770, now, whole]], built: "about 1770, with the other towers of Lohan Chok, at the corners of its outline in OpenStreetMap. Its size is an estimate",
+   text: "The north-west of the four towers around Lohan Chok, each named for one of the towns that Prithvi Narayan Shah took.", wiki: Nautalle_Durbar}
+- {id: lohan-chok-bhaktapur, name: Lakshmi Bilas, at: [27.70409, 85.30794], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 22, roofs: 2, plinth: [0.5, 1], body: 15},
+   phases: [[1770, 2015, whole], [2015, 2024, whole, {kind: degah, width: 10, depth: 10, height: 17, roofs: 1, plinth: [0.5, 1], body: 15}], [2024, now, whole]],
+   built: "about 1770. Its sixth storey fell in 2015 and was rebuilt with Chinese money by 2024. Its place and size are estimates",
+   text: "The north-east tower of Lohan Chok, named for Bhaktapur.", wiki: Nautalle_Durbar}
+- {id: lohan-chok-lalitpur, name: Lalitpur Tower, at: [27.70384, 85.30794], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 9, depth: 9, height: 17, roofs: 2, plinth: [0.5, 1], body: 11},
+   phases: [[1770, now, whole]], built: "about 1770. Its place and size are estimates",
+   text: "The south-east tower of Lohan Chok, named for Patan.", wiki: Nautalle_Durbar}
+- {id: panch-mukhi-hanuman, name: Panch Mukhi Hanuman, osm: w199296907, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 7, depth: 7, height: 16, roofs: 5, plinth: [1, 2], body: 4, sides: 8},
+   phases: [[1655, now, whole]], built: "17th century, under Pratap Malla by tradition, a year estimated here. Its size is an estimate",
+   text: "A temple of Hanuman with five faces under five round roofs, at the north-east corner of Nasal Chok, the court where the kings were crowned.", wiki: Hanuman_Dhoka}
+- {id: hanuman-statue, name: Statue of Hanuman, at: [27.70452, 85.30738], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 2.5}, phases: [[1672, now, whole]], built: "1672, under Pratap Malla",
+   text: "The figure of Hanuman under a red cloth and an umbrella at the palace gate, which gave the palace its name, Hanuman's Gate.", wiki: Hanuman_Dhoka}
+- {id: pratap-malla-column, name: Pillar of Pratap Malla, at: [27.70474, 85.30712], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: column, height: 9, diameter: 0.8}, phases: [[1670, now, whole]], built: "1670. Its place and height are estimates",
+   text: "A stone pillar with Pratap Malla, his queens and sons kneeling on top, facing the shrine of Taleju.", wiki: Pratap_Malla}
+- {id: taleju-bell-kathmandu, name: Taleju Bell, osm: w183563646, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 6, depth: 4, height: 6, roofs: 1, plinth: [1, 2], body: 4, open: true},
+   phases: [[1797, now, whole]], built: "1797, under Rana Bahadur Shah, by guidebooks. Its size is an estimate",
+   text: "The great bell of the square in its open pavilion, rung at the daily worship of Taleju.", wiki: Kathmandu_Durbar_Square}
+- {id: ashok-binayak, name: Ashok Binayak, at: [27.70411, 85.30560], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 6, depth: 6, height: 7, roofs: 1, plinth: [0.5, 1], body: 4, gilt: 1},
+   phases: [[1850, now, whole]], built: "of unknown age, altered around 1850. Its size is an estimate",
+   text: "A small temple of Ganesh under a gilded roof behind Kasthamandap, one of the four chief shrines of Ganesh in the valley.", wiki: Ashok_Binayak_Temple}
+- {id: jaisi-deval, name: Jaisi Deval, osm: w903765128, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 14, height: 18, roofs: 3, plinth: [5, 7], body: 6},
+   phases: [[1688, now, whole]], built: "1688 by guidebooks. Its size is an estimate",
+   text: "A temple of Shiva on seven tiers in the south of the old city, on the route of the chariot festivals.", wiki: Kathmandu}
+- {id: akash-bhairab, name: Akash Bhairab, osm: w136526480, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 12, height: 13, roofs: 1, plinth: [0.3, 1], body: 10, gilt: 1},
+   phases: [[1700, now, whole]], built: "its year is not known and the one here an estimate. Its size is an estimate",
+   text: "A temple on the upper floor of a house at Indra Chowk, whose great mask of Bhairav is shown in the square at the festival of Indra Jatra.", wiki: Kathmandu}
+- {id: tri-chandra, name: Tri-Chandra College, at: [27.70842, 85.31638], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 70, depth: 18, height: 12, columns: 8, porch: [16, 4], storey: 4.5, colour: white, roof: flat},
+   phases: [[1918, now, whole]], built: "1918, under Chandra Shumsher. Its size is an estimate",
+   text: "The first college of Nepal, founded by the Rana prime minister Chandra Shumsher, with the Ghanta Ghar in its grounds.", wiki: Tri-Chandra_Multiple_Campus}
+- {id: kal-mochan, name: Kal Mochan Temple, at: [27.69132, 85.31589], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 12, depth: 12, height: 20, white: true},
+   phases: [[1873, now, whole]], built: "1873 for Jung Bahadur Rana, a year not checked. Its size is an estimate",
+   text: "A white temple in the Mughal manner on the Bagmati at Thapathali, built by the first Rana prime minister.", wiki: Jung_Bahadur_Rana}
+- {id: kathmandu-guest-house, name: Kathmandu Guest House, osm: w206617809, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 20, depth: 11, height: 14, style: plaster}, phases: [[1968, now, whole]], built: "1968, a year not checked. Its size is an estimate",
+   text: "The first guest house of Thamel, where the quarter of hotels and shops for travellers began.", wiki: Thamel}
+- {id: national-museum, name: National Museum, at: [27.70544, 85.28915], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 25, height: 12, columns: 8, porch: [18, 4], storey: 4.5, colour: white, roof: flat},
+   phases: [[1928, now, whole]], built: "1928, as a museum of arms under Chandra Shumsher, open to all from 1938. Its size is an estimate",
+   text: "The national museum at Chhauni, below Swayambhu. It holds the statue of Jayavarma, found in 1992, whose inscription may be of 185.", wiki: National_Museum_of_Nepal}
+- {id: airport-terminal, name: Tribhuvan International Airport, osm: w327224048, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: flat}, phases: [[1990, now, whole]], built: "the terminal opened on 18 February 1990",
+   text: "The airport on the pasture of Gauchar, where the first aircraft landed in 1949 and the first scheduled flights began in 1950. Its runway is 3,350 m long.", wiki: Tribhuvan_International_Airport}
+
+# More of the valley
+- {id: gokarneshwar, name: Gokarneshwar Mahadev, osm: w342842416, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: degah, width: 14, depth: 14, height: 15, roofs: 3, plinth: [1, 1], body: 10},
+   phases: [[1582, now, whole]], built: "1582, a year not checked. Its size is an estimate",
+   text: "A temple of Shiva on the Bagmati at Gokarna, at the north-east edge of the valley, where sons honour their dead fathers.", wiki: Gokarneshwor}
+- {id: ichangu-narayan, name: Ichangu Narayan, osm: w341747782, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 10, depth: 10, height: 11, roofs: 2, plinth: [1, 2], body: 7},
+   phases: [[1700, now, whole]], built: "one of the four temples of Narayan that guard the valley; its year is an estimate. Its size is an estimate",
+   text: "A temple of Vishnu in the hills west of Swayambhu, the western of the valley's four Narayans.", wiki: Kathmandu_Valley}
+- {id: shechen, name: Shechen Monastery, osm: w112563248, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 20, depth: 18, height: 18, roofs: 2, plinth: [1, 2], body: 14, gilt: 2, walls: white},
+   phases: [[1980, now, whole]], built: "founded in 1980 by Dilgo Khyentse Rinpoche, a year not checked. Its size is an estimate",
+   text: "One of the Tibetan monasteries built around Boudha after 1959, the Nepalese seat of a monastery of Kham.", wiki: Boudha_Stupa}
+- {id: kopan, name: Kopan Monastery, osm: w206085866, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 26, depth: 22, height: 16, roofs: 2, plinth: [1, 2], body: 12, gilt: 2, walls: white},
+   phases: [[1971, now, whole]], built: "on land bought in 1969; its first course for Westerners was held in 1971. Its size is an estimate",
+   text: "A Tibetan monastery on a hill north of Boudha, known for teaching Buddhism to travellers from the West.", wiki: Kopan_Monastery}
+
+# More of Patan and Bhaktapur
+- {id: uku-bahal, name: Uku Bahal, at: [27.66822, 85.32725], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 24, depth: 24, height: 10, courts: 1, wing: 6, storey: 3, colour: brick, roof: tiles},
+   phases: [[1680, now, whole]], built: "founded by King Shivadeva by tradition; its gateway of 1680. Badly damaged in 1934 and repaired with Juddha Shumsher's money. Its size is an estimate",
+   text: "Rudra Varna Mahavihar, a Buddhist monastery of Patan around a court full of statues, among them one of Juddha Shumsher.", wiki: List_of_Mahaviharas_of_Newar_Buddhism}
+- {id: minnath, name: Minnath, at: [27.67002, 85.32436], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 9, depth: 9, height: 12, roofs: 2, plinth: [0.6, 1], body: 6, gilt: 2},
+   phases: [[1600, now, whole]], built: "its year is not known and the one here an estimate. Its size is an estimate",
+   text: "A temple of Minnath, whose small chariot goes ahead of Rato Machhindranath's in the spring festival of Patan.", wiki: "Lalitpur,_Nepal"}
+- {id: taleju-bell-patan, name: Taleju Bell of Patan, osm: w199775523, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 8, depth: 4, height: 6, roofs: 1, plinth: [1, 2], body: 4, open: true},
+   phases: [[1736, now, whole]], built: "1736, under Vishnu Malla, by guidebooks. Its size is an estimate",
+   text: "The great bell of Patan's square in its open pavilion, opposite the palace.", wiki: Patan_Durbar_Square}
+- {id: siddhi-laxmi, name: Siddhi Lakshmi Temple, osm: w211082584, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: shikhara, width: 6, depth: 6, height: 14}, phases: [[1690, now, whole]], built: "late 17th century; its year and size are estimates",
+   text: "A temple of stone in Bhaktapur's square, its stair guarded by pairs of men, horses, rhinoceroses and lions.", wiki: Bhaktapur_Durbar_Square}
+- {id: pujari-math, name: Pujari Math, at: [27.67352, 85.43548], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 24, depth: 20, height: 11, courts: 1, wing: 6, storey: 3, colour: brick, roof: tiles},
+   phases: [[1763, now, whole]], built: "rebuilt in 1763, by guidebooks, on an older house of priests. Its place and size are estimates",
+   text: "A house of priests on Tachupal Square, famous for its peacock window, now a museum of woodcarving.", wiki: Bhaktapur}
+- {id: yaksheshwar, name: Pashupatinath of Bhaktapur, osm: w1160157268, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: degah, width: 12, depth: 12, height: 14, roofs: 2, plinth: [1.2, 3], body: 9},
+   phases: [[1480, now, whole]], built: "late 15th century by tradition, a year estimated here; its place from an unnamed outline. Its size is an estimate",
+   text: "Yaksheshwar, a temple of Shiva as Pashupati behind Vatsala Durga, after the temple of Pashupati on the Bagmati.", wiki: Bhaktapur_Durbar_Square}
