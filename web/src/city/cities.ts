@@ -166,6 +166,11 @@ export const CITIES = [
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
   {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
     // From over the Guadalquivir south of the Roman bridge, looking north at the Great Mosque and the old town.
     id: 'cordoba', lat: 37.884, lon: -4.8, reach: 13_000,
     home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },

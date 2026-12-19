@@ -129,6 +129,11 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
+# finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
+# river lies about 100 m up and János Hill to the west rises to 527 m.
+BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
+
 # West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
 # the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
 # today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
