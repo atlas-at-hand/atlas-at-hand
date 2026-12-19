@@ -4,6 +4,7 @@
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
+import { khmer } from './angkor';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -22,6 +23,7 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { pharos, tilted } from './alexandria';
 import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
@@ -40,7 +42,7 @@ type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
 /**
- * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
+ * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls, the weathered laterite of Angkor,
  * the red sandstone of the Mughals' walls in Delhi and the grey quartzite of the sultans', the pale earthen walls of Kyoto's
  * palaces and temples, and a rampart of earth grown over with grass.
  */
@@ -50,6 +52,8 @@ const WALLS: Record<string, Surface> = {
   causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
   sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
+  // The laterite of Angkor's walls, weathered dark red-brown and grey with lichen.
+  laterite: { material: MATERIAL.blocks, colour: [112, 98, 88] },
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
@@ -201,6 +205,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
     case 'observatory': return observatory(out, shape, look);
+    case 'pharos': return pharos(out, shape, look);
+    case 'tilted': return tilted(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
@@ -231,6 +237,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'campanario': return campanario(out, shape);
     case 'noria': return noria(out, shape);
     case 'campanile': return campanile(out, shape);
+    case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

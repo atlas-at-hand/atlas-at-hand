@@ -197,6 +197,16 @@ export const CITIES = [
     home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },
   },
   {
+    // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
+    id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
+    home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
+  },
+  {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
+  {
     // From over the lake shore east of the medina of Tunis, with the Zaytuna, the souks and the Kasbah on its hill behind.
     // The middle lies over the lake, halfway to the Byrsa of Carthage.
     id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
