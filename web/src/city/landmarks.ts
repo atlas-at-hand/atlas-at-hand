@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
+import { khmer } from './angkor';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -218,6 +219,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'swing': return swing(out, shape);
     case 'pom': return pom(out, shape, look);
     case 'wings': return wings(out, shape);
+    case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

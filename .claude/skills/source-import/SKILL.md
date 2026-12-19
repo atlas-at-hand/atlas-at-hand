@@ -382,6 +382,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
+- Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -432,3 +433,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-cambodia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.

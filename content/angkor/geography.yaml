@@ -1,0 +1,160 @@
+# The ground of Angkor through time, drawn by hand from the sources in sources/angkor.yaml. Places are [lat, lon].
+
+# The barays, moats and ponds (angkor/waters.py). `osm` takes the areas of OpenStreetMap with these ids, made smaller by
+# `inset` metres where the area holds the banks too, and `area` is an outline drawn by hand. `river` is the year from
+# which the Siem Reap river and today's canals count, `ponds` the year of today's small ponds and moats that no entry
+# names, most of which are old, and `others` that of today's other water, most of it dug for fish or earth.
+waters:
+  river: 800
+  ponds: 900
+  others: 1960
+  entries:
+    # Indravarman I's baray at Hariharalaya, dug about 877, 3.8 by 0.8 km, with Lolei on its island from 893. Dry today.
+    - {name: Indratataka, osm: [w987938418], inset: 70, from: 880, to: 1300}
+    # Yasovarman I's baray, 7.5 by 1.8 km, dug about 900, with the East Mebon on its island from 953. Dry today, and the
+    # banks are those that the ground shows.
+    - {name: East Baray, area: [[13.4555, 103.8892], [13.4555, 103.9532], [13.4405, 103.9532], [13.4405, 103.8892]], from: 900, to: 1300}
+    # Srah Srang, first dug in the middle of the 10th century and given its landing stage by Jayavarman VII.
+    - {name: Srah Srang, osm: [r10930121], from: 950}
+    # The West Baray, 8 by 2.1 km, dug in the 11th century, whole until its eastern part silted up. Today's water is the rest.
+    - {name: West Baray, osm: [w447815034], inset: 110, from: 1050, to: 1650}
+    - {name: West Baray, osm: [w995153069, r6983650], from: 1650}
+    # The moat of Angkor Wat, about 200 m wide, dug with the temple in the first half of the 12th century.
+    - {name: Moat of Angkor Wat, osm: [r10930344, w160675481], from: 1120}
+    - {name: Pools of Angkor Wat, osm: [w39842237, w39842238], from: 1150}
+    # Jayavarman VII's city of Angkor Thom and the temple of Preah Khan, and his baray, the Jayatataka, with Neak Pean in it.
+    - {name: Moat of Angkor Thom, osm: [w19727850, w28408928, w19835348, w476329229, w476329227], from: 1190}
+    - {name: Moat of Preah Khan, osm: [w228014869, w253036805, w228014870, w253036804], from: 1190}
+    - {name: Jayatataka, osm: [r13337382], from: 1190, to: 1450}
+    - {name: Jayatataka, osm: [r13337382], from: 2008}
+    # The moats of Bakong, dug about 881.
+    - {name: Moat of Bakong, osm: [r10947569, r10947568], from: 880}
+    # The islands of the temples in the middle of the barays.
+    - {name: Island of Lolei, land: true, area: [[13.35310, 103.97337], [13.35310, 103.97437], [13.35212, 103.97437], [13.35212, 103.97337]], from: 800}
+    - {name: Island of the East Mebon, land: true, area: [[13.44731, 103.91946], [13.44731, 103.92090], [13.44591, 103.92090], [13.44591, 103.91946]], from: 800}
+
+# Hills, where the forest is taken off but the ground's own height stays (angkor/relief.py).
+hills:
+  - {name: Phnom Bakheng, area: [[13.4272, 103.8526], [13.4272, 103.8596], [13.4202, 103.8596], [13.4202, 103.8526]]}
+  - {name: Phnom Bok, area: [[13.4740, 103.9740], [13.4740, 103.9905], [13.4595, 103.9905], [13.4595, 103.9740]]}
+
+# The zones of the medieval city (angkor/fabric.py), the first holding what two of them share. `grid` lays the mounds and
+# ponds on blocks of `block` metres, turned by `turn` degrees, with so many `mounds` in each; `scatter` puts `groups` of
+# houses around a pond in each square kilometre. `levels` say what share of the mounds was lived on in each year, and
+# `tiled` what share of the houses had roofs of tiles. All of it is an estimate.
+settled:
+  # Lidar shows blocks of about 100 m inside the outer wall, most with four mounds and a pond, lived on from the 12th to
+  # the 13th century and again from the late 14th to the 17th or 18th (Evans and Fletcher 2015, Carter and others 2019).
+  - name: Angkor Wat
+    pattern: grid
+    block: 100
+    mounds: [4, 5]
+    area: [[13.4160, 103.8620], [13.4160, 103.8711], [13.4089, 103.8711], [13.4089, 103.8620]]
+    levels: [[1120, 0], [1150, 0.7], [1280, 0.8], [1320, 0.1], [1380, 0.1], [1420, 0.5], [1600, 0.4], [1700, 0.2], [1780, 0]]
+    tiled: 0.15
+  # Inside Angkor Thom, Gaucher counted 2,895 ponds in 9 square kilometres, and lidar confirms about 2,000, between
+  # channels running mostly east to west (Shimoda and others 2016): about one pond to every 60 m by 60 m.
+  - name: Angkor Thom
+    pattern: grid
+    block: 60
+    mounds: [2, 4]
+    area: [[13.4548, 103.8450], [13.4548, 103.8729], [13.4277, 103.8729], [13.4277, 103.8450]]
+    levels: [[900, 0], [950, 0.15], [1050, 0.35], [1177, 0.4], [1181, 0.1], [1200, 0.75], [1300, 0.85], [1400, 0.6], [1431, 0.4], [1480, 0.12], [1550, 0.03], [1650, 0]]
+    tiled: 0.2
+  # The enclosures of Jayavarman VII's temples held the houses of those who served them, on grids of their own.
+  - name: Ta Prohm
+    pattern: grid
+    block: 80
+    mounds: [2, 4]
+    area: [[13.43790, 103.88540], [13.43790, 103.89480], [13.43170, 103.89480], [13.43170, 103.88540]]
+    levels: [[1180, 0], [1190, 0.7], [1300, 0.7], [1400, 0.4], [1450, 0.1], [1500, 0]]
+    tiled: 0.05
+  - name: Preah Khan
+    pattern: grid
+    block: 80
+    mounds: [2, 4]
+    area: [[13.46485, 103.86855], [13.46485, 103.87630], [13.45885, 103.87630], [13.45885, 103.86855]]
+    levels: [[1185, 0], [1195, 0.7], [1300, 0.7], [1400, 0.4], [1450, 0.1], [1500, 0]]
+    tiled: 0.05
+  - name: Hariharalaya
+    pattern: scatter
+    groups: 30
+    area: [[13.3700, 103.9450], [13.3700, 103.9980], [13.3220, 103.9980], [13.3220, 103.9450]]
+    levels: [[800, 0.05], [870, 0.4], [893, 0.6], [910, 0.25], [1000, 0.2], [1200, 0.25], [1400, 0.15], [1500, 0.05], [1700, 0]]
+  - name: Yasodharapura
+    pattern: scatter
+    groups: 45
+    area: [[13.4450, 103.8300], [13.4450, 103.8830], [13.3980, 103.8830], [13.3980, 103.8300]]
+    levels: [[880, 0], [900, 0.3], [930, 0.5], [1000, 0.6], [1150, 0.7], [1300, 0.7], [1431, 0.45], [1500, 0.12], [1600, 0.03], [1700, 0]]
+  - name: The urban core
+    pattern: scatter
+    groups: 28
+    area: [[13.4800, 103.8000], [13.4800, 103.9650], [13.3850, 103.9650], [13.3850, 103.8000]]
+    levels: [[880, 0], [950, 0.25], [1050, 0.45], [1150, 0.6], [1250, 0.7], [1350, 0.55], [1431, 0.35], [1500, 0.08], [1600, 0.02], [1700, 0]]
+  - name: The plain
+    pattern: scatter
+    groups: 7
+    area: [[13.5220, 103.7450], [13.5220, 103.9850], [13.2880, 103.9850], [13.2880, 103.7450]]
+    levels: [[800, 0.15], [900, 0.3], [1000, 0.45], [1200, 0.6], [1350, 0.5], [1450, 0.25], [1550, 0.08], [1700, 0]]
+
+# Places that monks and villagers kept clear after the court left, and until when, before the forest came back
+# (angkor/trees.py). Angkor Wat was never abandoned, and its enclosure was lived in until the 17th or 18th century.
+kept:
+  - {name: Angkor Wat, until: 1800, area: [[13.4160, 103.8620], [13.4160, 103.8711], [13.4089, 103.8711], [13.4089, 103.8620]]}
+
+# Siem Reap, the town by the river south of the temples, through time: the land it had reached by each year
+# (city/lots.py). Its houses take a year between the outline that leaves them out and the first that holds them.
+town:
+  - year: 1800
+    areas: [[[13.3600, 103.8530], [13.3600, 103.8625], [13.3495, 103.8625], [13.3495, 103.8530]]]
+  - year: 1935
+    areas: [[[13.3720, 103.8490], [13.3720, 103.8660], [13.3440, 103.8660], [13.3440, 103.8490]]]
+  - year: 1970
+    areas: [[[13.3830, 103.8410], [13.3830, 103.8730], [13.3390, 103.8730], [13.3390, 103.8410]]]
+  - year: 1995
+    areas: [[[13.3920, 103.8290], [13.3920, 103.8820], [13.3330, 103.8820], [13.3330, 103.8290]]]
+
+# Buddhist monasteries of today whose halls take a year from them (angkor/modern.py). The others' come by rule.
+wats: []
+
+# Walls without roofs along lines (city/landmarks.py). `osm` takes OpenStreetMap's lines with these ids.
+walls:
+  # The laterite wall of Angkor Thom, 3 km on each side and 8 m high, with an earth bank behind it.
+  - {name: Wall of Angkor Thom, from: 1190, to: now, width: 3, height: 8, surface: red, osm: [w476283316, w476283317, w476283318, w476283313, w476283315, w476283319]}
+  # The outer wall of Angkor Wat, of laterite, 1,024 by 802 m and 4.5 m high.
+  - {name: Outer wall of Angkor Wat, from: 1130, to: now, width: 1.5, height: 4.5, surface: red, osm: [w513679283, w513679284, w513679286, w513679288]}
+  # The wall of the royal palace of Angkor Thom, of laterite, 5 m high.
+  - {name: Wall of the royal palace, from: 1000, to: now, width: 2, height: 5, surface: red, osm: [w513951135, w785651887, w785616839, w194606855]}
+  # The outer walls of Jayavarman VII's temples.
+  - {name: Outer wall of Preah Khan, from: 1191, to: now, width: 1.5, height: 4, surface: red, osm: [w447536478, w447536482, w447536485, w447536488]}
+  - {name: Outer wall of Ta Prohm, from: 1186, to: now, width: 1.5, height: 4, surface: red, osm: [w205583457, w447853604, w447853828, w651418495, w651418496]}
+  - {name: Outer wall of Banteay Kdei, from: 1200, to: now, width: 1.5, height: 4, surface: red, osm: [w447854692, w447854693, w447854694]}
+  - {name: Wall of the East Mebon, from: 953, to: now, width: 1.5, height: 3.5, surface: red, osm: [w447813434]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# Causeways and embankment roads drawn by hand (city/__init__.py). Their surface is earth unless it says stone.
+streets:
+  - {name: Western causeway of Angkor Wat, from: 1140, to: now, width: 9, surface: stone, points: [[13.41252, 103.85960], [13.41252, 103.86570]]}
+  - {name: Eastern causeway of Angkor Wat, from: 1140, to: now, width: 12, surface: earth, points: [[13.41252, 103.86740], [13.41252, 103.87380]]}
+  - {name: Avenue of the south gate, from: 1190, to: now, width: 12, surface: earth, points: [[13.42500, 103.85950], [13.42760, 103.85950], [13.43950, 103.85905]]}
+  - {name: Avenue of the north gate, from: 1190, to: now, width: 12, surface: earth, points: [[13.44300, 103.85900], [13.45480, 103.85900], [13.45750, 103.85900]]}
+  - {name: Avenue of the west gate, from: 1190, to: now, width: 12, surface: earth, points: [[13.44110, 103.84200], [13.44110, 103.85750]]}
+  - {name: Gate of the Dead avenue, from: 1190, to: now, width: 12, surface: earth, points: [[13.44125, 103.86050], [13.44145, 103.87310], [13.44160, 103.87700]]}
+  - {name: Victory Way, from: 1190, to: now, width: 14, surface: earth, points: [[13.44600, 103.86080], [13.44605, 103.87310], [13.44610, 103.87800]]}
+  - {name: Road from Angkor Wat to Angkor Thom, from: 1190, to: now, width: 10, surface: earth, points: [[13.40450, 103.85960], [13.42500, 103.85950]]}
+
+# Names on the map in the city's years (city/__init__.py).
+quarters:
+  - {name: Hariharalaya, at: [13.3460, 103.9690], kind: quarter, from: 800, to: 1000}
+  - {name: Yasodharapura, at: [13.4300, 103.8500], kind: quarter, from: 900, to: 1432}
+  - {name: Angkor Thom, at: [13.4480, 103.8530], kind: quarter, from: 1190, to: now}
+  - {name: Siem Reap, at: [13.3560, 103.8590], kind: quarter, from: 1800, to: now}
+  - {name: Roluos, at: [13.3460, 103.9690], kind: quarter, from: 1800, to: now}
+  - {name: East Baray, at: [13.4520, 103.9400], kind: water, from: 900, to: 1300}
+  - {name: West Baray, at: [13.4360, 103.7820], kind: water, from: 1050, to: now}
+  - {name: Jayatataka, at: [13.4650, 103.9000], kind: water, from: 1191, to: 1450}
+  - {name: Phnom Bakheng, at: [13.4238, 103.8561], kind: hill, from: 800, to: now}
+  - {name: Phnom Bok, at: [13.4668, 103.9820], kind: hill, from: 800, to: now}

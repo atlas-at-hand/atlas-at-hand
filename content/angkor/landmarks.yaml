@@ -1,0 +1,344 @@
+# The landmarks of Angkor, with the recipe each one is drawn from (web/src/city/landmarks.ts and angkor.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places come from OpenStreetMap's outlines.
+# New here: the Khmer temple (khmer), with terraces in steps (`tiers`: width, depth and the height of each top), galleries
+# around courts (`galleries`: width, depth, the height they stand on, the height of their walls and how wide they are),
+# towers (`towers`: x, y, side and top), walls, halls and rows of small towers. Heights count from the ground. Most
+# temples face east (turn 90), so their width runs north to south. `overgrown` temples have the forest's trees in them.
+
+# Hariharalaya, the capital before Angkor, at Roluos
+- {id: preah-ko, name: Preah Ko, at: [13.34441, 103.97221], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 34, height: 16, stone: brick, tiers: [[32, 26, 1.2]],
+           towers: [[-9, 5, 6.5, 13], [0, 5, 7, 16], [9, 5, 6.5, 13], [-9, -6, 6, 11], [0, -6, 6.5, 12], [9, -6, 6, 11]]},
+   phases: [[879, now, whole]],
+   built: "879, under Indravarman I",
+   text: "Six brick towers on one platform, for the king's ancestors: the front row for the men and the back row for the women. Its name means the sacred bull, after the three statues of Nandi in front of it.", wiki: Preah_Ko}
+- {id: bakong, name: Bakong, at: [13.33530, 103.97390], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: khmer, width: 67, depth: 65, height: 34, tiers: [[67, 65, 2.8], [58, 56, 5.6], [48, 46, 8.4], [38, 36, 11.2], [28, 26, 14]],
+           towers: [[0, 0, 10, 34], [-38, -38, 6, 12], [38, -38, 6, 12], [-38, 38, 6, 12], [38, 38, 6, 12]]},
+   phases: [[881, 1150, whole, {kind: khmer, width: 67, depth: 65, height: 24, tiers: [[67, 65, 2.8], [58, 56, 5.6], [48, 46, 8.4], [38, 36, 11.2], [28, 26, 14]], towers: [[0, 0, 9, 24], [-38, -38, 6, 12], [38, -38, 6, 12], [-38, 38, 6, 12], [38, 38, 6, 12]]}], [1150, now, whole]],
+   built: "dedicated in 881 by Indravarman I, its tower rebuilt in the 12th century",
+   text: "The first great temple-mountain of sandstone, a pyramid of five terraces for the god Shiva, inside two moats. Its tower on top is of the 12th century; what stood there before is not known.", wiki: Bakong}
+- {id: lolei, name: Lolei, at: [13.35261, 103.97387], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 34, depth: 34, height: 15, stone: brick, tiers: [[34, 34, 2.5]],
+           towers: [[-5.5, 5.5, 7, 15], [5.5, 5.5, 7, 15], [-5.5, -5.5, 6.5, 13], [5.5, -5.5, 6.5, 13]]},
+   phases: [[893, 1500, whole], [1500, now, ruin]],
+   built: "893, under Yasovarman I",
+   text: "Four brick towers on an island in the middle of the Indratataka, Indravarman's baray, built by his son for his parents before he moved the capital north-west to Yasodharapura. A Buddhist monastery stands beside it today.", wiki: Lolei}
+- {id: prei-monti, name: Prei Monti, at: [13.32782, 103.97107], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 26, depth: 12, height: 10, stone: brick, towers: [[-7, 0, 5.5, 10], [0, 0, 6, 10], [7, 0, 5.5, 10]]},
+   phases: [[890, 1500, whole], [1500, now, ruin]],
+   built: "late 9th century",
+   text: "Three small brick towers in a large enclosure south of Bakong. It may have been the temple of Indravarman's palace; the place of the palace of Hariharalaya is not known for sure.", wiki: Roluos_(temples)}
+
+# Before the capital, and Yasovarman I's city
+- {id: ak-yum, name: Ak Yum, at: [13.42467, 103.77680], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: khmer, width: 42, depth: 42, height: 17, stone: brick, tiers: [[42, 42, 2.2], [32, 32, 4.5], [22, 22, 7]], towers: [[0, 0, 8, 17]]},
+   phases: [[800, 1050, whole], [1050, now, ruin, {kind: khmer, width: 42, depth: 42, height: 5, stone: brick, tiers: [[42, 42, 1.5], [32, 32, 3]], towers: [[0, 0, 7, 5]]}]],
+   built: "7th to early 9th century",
+   text: "The oldest known temple-mountain of the region, a brick pyramid of three terraces, half buried by the southern bank of the West Baray in the 11th century. It was dug out in the 1930s.", wiki: Ak_Yum}
+- {id: prei-khmeng, name: Prasat Prei Khmeng, at: [13.42802, 103.75751], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 10, depth: 10, height: 10, stone: brick, towers: [[0, 0, 6, 10]]},
+   phases: [[800, now, ruin]], built: "7th century",
+   text: "A ruined brick tower of the time before Angkor, south of the West Baray, which gave its name to a style of the 7th century.", wiki: Khmer_architecture}
+- {id: phnom-bakheng, name: Phnom Bakheng, at: [13.42377, 103.85615], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: khmer, width: 76, depth: 76, height: 27, tiers: [[76, 76, 2.6], [64, 64, 5.2], [52, 52, 7.8], [40, 40, 10.4], [31, 31, 13]],
+           towers: [[0, 0, 9, 27], [-9, -9, 6, 22], [9, -9, 6, 22], [9, 9, 6, 22], [-9, 9, 6, 22]], small: [3.2, 5, 9]},
+   phases: [[907, 1500, whole], [1500, now, ruin]],
+   built: "about 900 to 907, under Yasovarman I",
+   text: "The temple at the middle of Yasodharapura, the first city at Angkor, on a hill 65 metres high. Five towers stand on a pyramid of five terraces, with 104 smaller towers around them, 108 in all. A large seated Buddha was built from its stones in the 16th century.", wiki: Phnom_Bakheng}
+- {id: phnom-bok, name: Phnom Bok, at: [13.46617, 103.98331], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 16, height: 16, tiers: [[40, 16, 1.2]], towers: [[-12, 0, 9, 14], [0, 0, 10, 16], [12, 0, 9, 14]]},
+   phases: [[900, 1500, whole], [1500, now, ruin]],
+   built: "late 9th or early 10th century, under Yasovarman I",
+   text: "Three towers for Shiva, Vishnu and Brahma on the top of a hill 221 metres high, one of the three hills on which Yasovarman built temples. A huge stone linga lies on the hill.", wiki: Phnom_Bok}
+- {id: prasat-bei, name: Prasat Bei, at: [13.42618, 103.85654], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 26, depth: 10, height: 11, tiers: [[26, 10, 1.5]], towers: [[-8, 0, 6, 11], [0, 0, 6.5, 11], [8, 0, 6, 7]]},
+   phases: [[920, now, ruin]], built: "early 10th century",
+   text: "Three towers on one platform below Phnom Bakheng, the third never finished.", wiki: Prasat_Bei}
+- {id: thma-bay-kaek, name: Prasat Thma Bay Kaek, at: [13.42621, 103.85893], turn: 90, rank: 5, evidence: excavated,
+   shape: {kind: khmer, width: 10, depth: 10, height: 4, stone: brick, tiers: [[10, 10, 1]], towers: [[0, 0, 6, 4]]},
+   phases: [[920, now, ruin]], built: "10th century",
+   text: "The base of a brick tower near the south gate of Angkor Thom. A sacred deposit of gold leaves was found under it.", wiki: Angkor_Thom}
+
+# The 10th century
+- {id: prasat-kravan, name: Prasat Kravan, at: [13.41969, 103.89988], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 46, depth: 12, height: 14, stone: brick, tiers: [[46, 12, 1.2]],
+           towers: [[-16, 0, 6, 11], [-8, 0, 6, 12], [0, 0, 7, 14], [8, 0, 6, 12], [16, 0, 6, 11]]},
+   phases: [[921, 1500, whole], [1500, 1968, ruin], [1968, now, whole]],
+   built: "921, rebuilt by the French from 1962 to 1966",
+   text: "Five brick towers in a row for Vishnu, built by nobles in the reign of Harshavarman I. Inside, figures of Vishnu and Lakshmi are carved into the brick of the walls.", wiki: Prasat_Kravan}
+- {id: baksei-chamkrong, name: Baksei Chamkrong, at: [13.42528, 103.85824], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 27, depth: 27, height: 21, stone: laterite, tiers: [[27, 27, 3], [23, 23, 6], [19, 19, 9], [15, 15, 12]], towers: [[0, 0, 8, 21]]},
+   phases: [[947, now, whole]],
+   built: "begun under Harshavarman I, finished in 947 by Rajendravarman II",
+   text: "A small temple-mountain of laterite with one brick tower on top, at the foot of Phnom Bakheng. Its name means the bird that shelters under its wings, after a legend of a king saved by a great bird.", wiki: Baksei_Chamkrong}
+- {id: east-mebon, name: East Mebon, at: [13.44661, 103.92018], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 104, depth: 110, height: 22, stone: laterite, tiers: [[104, 110, 3], [64, 64, 5.5], [32, 32, 8]],
+           towers: [[0, 0, 8, 22], [-10, -10, 6, 17], [10, -10, 6, 17], [10, 10, 6, 17], [-10, 10, 6, 17]]},
+   phases: [[953, now, whole]],
+   built: "953, under Rajendravarman II",
+   text: "A temple on an island in the middle of the East Baray, reached by boat while the baray held water. Five brick towers stand on its upper terrace, and stone elephants guard the corners of the terraces.", wiki: East_Mebon}
+- {id: bat-chum, name: Bat Chum, at: [13.42490, 103.90778], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 24, depth: 10, height: 11, stone: brick, tiers: [[24, 10, 1.2]], towers: [[-7, 0, 6, 10], [0, 0, 6.5, 11], [7, 0, 6, 10]]},
+   phases: [[960, 1500, whole], [1500, now, ruin]], built: "about 960",
+   text: "Three brick towers built by Kavindrarimathana, the Buddhist minister of Rajendravarman, who also worked on the East Mebon and Pre Rup.", wiki: Bat_Chum}
+- {id: pre-rup, name: Pre Rup, at: [13.43498, 103.92062], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 116, depth: 127, height: 26, stone: laterite, walls: [[116, 127, 3], [77, 87, 3]], tiers: [[50, 50, 4], [41, 41, 8], [35, 35, 12]],
+           towers: [[0, 0, 9, 26], [-11, -11, 7, 21], [11, -11, 7, 21], [11, 11, 7, 21], [-11, 11, 7, 21]]},
+   phases: [[961, now, whole]],
+   built: "961 or 962, under Rajendravarman II",
+   text: "The state temple of Rajendravarman, a pyramid of laterite with five brick towers, just south of the East Baray. Its name, turning the body, comes from the belief that cremations were held here.", wiki: Pre_Rup}
+- {id: srah-srang-terrace, name: Srah Srang, at: [13.43034, 103.90326], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 30, depth: 24, height: 2.5, stone: laterite, tiers: [[30, 24, 2.5]]},
+   phases: [[1200, now, whole]], built: "the pond about 950, its landing stage about 1200",
+   text: "The landing stage on the western shore of Srah Srang, the royal bathing pond, with lions and serpents along its steps.", wiki: Srah_Srang}
+- {id: phimeanakas, name: Phimeanakas, at: [13.44568, 103.85619], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 28, depth: 35, height: 24, stone: laterite, tiers: [[28, 35, 4], [24, 31, 8], [20, 27, 12]], galleries: [[18, 25, 12, 15, 2]], towers: [[0, 0, 6, 24]]},
+   phases: [[1000, 1500, whole], [1500, now, ruin]],
+   built: "late 10th century, finished under Suryavarman I",
+   text: "The temple inside the walls of the royal palace, a pyramid of laterite with a gallery and a tower on top, now gone. Zhou Daguan was told that the king slept with a serpent spirit in its tower every night.", wiki: Phimeanakas}
+- {id: north-khleang, name: North Khleang, at: [13.44726, 103.86087], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 46, depth: 6, height: 8, halls: [[0, 0, 46, 6, 6]], towers: [[0, 0, 6, 9]]},
+   phases: [[990, now, whole]], built: "late 10th century, under Jayavarman V",
+   text: "One of two long sandstone buildings on the east side of the Royal Plaza. What they were for is not known; khleang means storehouse.", wiki: Khleangs}
+- {id: south-khleang, name: South Khleang, at: [13.44430, 103.86100], turn: 270, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 44, depth: 6, height: 8, halls: [[0, 0, 44, 6, 6]], towers: [[0, 0, 6, 9]]},
+   phases: [[1010, now, whole]], built: "early 11th century, under Suryavarman I",
+   text: "The southern of the two Khleangs on the Royal Plaza, a little later than the northern one.", wiki: Khleangs}
+- {id: ta-keo, name: Ta Keo, at: [13.44472, 103.88241], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 103, depth: 122, height: 45, tiers: [[103, 122, 5], [80, 94, 10], [60, 60, 14], [47, 47, 18], [37, 37, 22]],
+           galleries: [[80, 94, 10, 13, 2.5]], towers: [[0, 0, 11, 45], [-12, -12, 8, 36], [12, -12, 8, 36], [12, 12, 8, 36], [-12, 12, 8, 36]]},
+   phases: [[1000, now, whole]],
+   built: "begun about 1000 under Jayavarman V, never finished",
+   text: "The first temple-mountain built wholly of sandstone. Its towers were raised but never carved: an inscription blames lightning, a bad omen, and the king died before it was done.", wiki: Ta_Keo}
+
+# The 11th century
+- {id: royal-palace, name: Royal palace, at: [13.44590, 103.85760], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: ubosot, width: 20, depth: 44, height: 17, tiers: 2, roof: grey, wall: ochre, gallery: true},
+   phases: [[1010, 1431, whole]],
+   built: "the enclosure under Suryavarman I, early 11th century; its halls rebuilt many times",
+   text: "The halls of the royal palace were of wood and are gone. Zhou Daguan saw the main hall roofed with lead and the others with yellow tiles. This hall is a guess at their size and form.", wiki: Phimeanakas}
+- {id: west-mebon, name: West Mebon, at: [13.43422, 103.80034], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: khmer, width: 100, depth: 100, height: 9, walls: [[100, 100, 3.5]], towers: [[-50, 0, 6, 9], [50, 0, 6, 9], [0, -50, 6, 9], [0, 50, 6, 9], [-50, -50, 5, 8], [50, -50, 5, 8], [50, 50, 5, 8], [-50, 50, 5, 8]], tiers: [[12, 12, 2]]},
+   phases: [[1060, 1500, whole], [1500, now, ruin]],
+   built: "about 1060, under Udayadityavarman II",
+   text: "A temple on an island in the middle of the West Baray, a square wall with towers around a pool. A huge bronze Vishnu lying on his side was found here in 1936; its head and shoulders are in the National Museum in Phnom Penh.", wiki: West_Mebon}
+- {id: baphuon, name: Baphuon, at: [13.44378, 103.85620], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: khmer, width: 100, depth: 120, height: 50, tiers: [[100, 120, 8], [78, 96, 16], [56, 72, 24], [36, 44, 34]],
+           galleries: [[78, 96, 16, 19.5, 3], [56, 72, 24, 27.5, 3]], towers: [[0, 0, 14, 50]]},
+   phases: [[1060, 1440, whole],
+            [1440, 2011, ruin, {kind: khmer, width: 100, depth: 120, height: 34, tiers: [[100, 120, 8], [78, 96, 16], [56, 72, 24], [36, 44, 34]], galleries: [[78, 96, 16, 19.5, 3], [56, 72, 24, 27.5, 3]]}],
+            [2011, now, whole, {kind: khmer, width: 100, depth: 120, height: 34, tiers: [[100, 120, 8], [78, 96, 16], [56, 72, 24], [36, 44, 34]], galleries: [[78, 96, 16, 19.5, 3], [56, 72, 24, 27.5, 3]]}]],
+   built: "about 1060, under Udayadityavarman II; taken apart and rebuilt by the French from 1960 and from 1995 to 2011",
+   text: "A temple-mountain of three terraces for Shiva, its tower once covered in bronze. Zhou Daguan called it a tower of copper. In the 15th century, probably while Ayutthaya held Angkor in the 1430s, its western side was rebuilt as a reclining Buddha 70 metres long, with stones from the tower.", wiki: Baphuon}
+
+# Suryavarman II and Angkor Wat
+- {id: angkor-wat, name: Angkor Wat, at: [13.41247, 103.86690], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: khmer, width: 215, depth: 187, height: 65, tiers: [[215, 187, 3.5], [115, 100, 10.5], [66, 66, 23]],
+           galleries: [[215, 187, 3.5, 9, 10], [115, 100, 10.5, 16, 6], [60, 60, 23, 28.5, 5]],
+           towers: [[0, 0, 16, 65], [-25, -25, 10, 54], [25, -25, 10, 54], [25, 25, 10, 54], [-25, 25, 10, 54]]},
+   phases: [[1130, 1150, early], [1150, now, whole]],
+   built: "first half of the 12th century, under Suryavarman II",
+   text: "The largest religious monument in the world, built for Vishnu and facing west. Its five towers stand for the peaks of Mount Meru, and the reliefs of its outer gallery run for 800 metres. It became a Buddhist temple and was never abandoned.", wiki: Angkor_Wat}
+- {id: angkor-wat-gate, name: Western entrance of Angkor Wat, at: [13.41252, 103.86181], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 230, depth: 10, height: 24, halls: [[0, 0, 230, 8, 7]], towers: [[0, 0, 12, 24], [-28, 0, 9, 19], [28, 0, 9, 19]]},
+   phases: [[1140, now, whole]], built: "first half of the 12th century",
+   text: "The gallery of the western wall, 230 metres long, with three towers over its middle gates and an entrance for elephants at each end.", wiki: Angkor_Wat}
+- {id: angkor-wat-library-north, name: Northern library of Angkor Wat, at: [13.41277, 103.86353], turn: 180, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 20, depth: 30, height: 10, tiers: [[24, 34, 1.5]], halls: [[0, 0, 16, 26, 7]]},
+   phases: [[1140, now, whole]], built: "first half of the 12th century",
+   text: "One of two buildings on either side of the causeway, on a cross-shaped platform with stairs on all four sides.", wiki: Angkor_Wat}
+- {id: angkor-wat-library-south, name: Southern library of Angkor Wat, at: [13.41220, 103.86352], turn: 0, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 20, depth: 30, height: 10, tiers: [[24, 34, 1.5]], halls: [[0, 0, 16, 26, 7]]},
+   phases: [[1140, now, whole]], built: "first half of the 12th century",
+   text: "The southern of the two libraries beside the causeway of Angkor Wat.", wiki: Angkor_Wat}
+- {id: terrace-of-honour, name: Terrace of Honour, at: [13.41250, 103.86460], turn: 270, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 40, height: 1.8, tiers: [[40, 14, 1.8], [14, 40, 1.8]]},
+   phases: [[1150, now, whole]], built: "first half of the 12th century",
+   text: "A cross-shaped terrace with lions and serpents in front of the main entrance of Angkor Wat, perhaps for dances or for the king to watch from.", wiki: Angkor_Wat}
+- {id: thommanon, name: Thommanon, at: [13.44727, 103.87755], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 45, height: 16, walls: [[40, 45, 3]], halls: [[0, 7, 7, 10, 6]], towers: [[0, 0, 7, 16]]},
+   phases: [[1120, 1500, whole], [1500, 1965, ruin], [1965, now, whole]],
+   built: "late 11th or early 12th century, rebuilt by the French in the 1960s",
+   text: "A small temple for Vishnu and Shiva east of Angkor Thom, in the style of Angkor Wat.", wiki: Thommanon}
+- {id: chau-say-tevoda, name: Chau Say Tevoda, at: [13.44536, 103.87757], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 50, height: 15, walls: [[40, 50, 3]], halls: [[0, 8, 7, 12, 6]], towers: [[0, 0, 7, 15]]},
+   phases: [[1150, 1500, whole], [1500, 2009, ruin], [2009, now, whole]],
+   built: "middle of the 12th century, rebuilt with Chinese help from 2000 to 2009",
+   text: "The twin of Thommanon across the road, a little later and in worse repair until it was rebuilt.", wiki: Chau_Say_Tevoda}
+- {id: banteay-samre, name: Banteay Samré, at: [13.44216, 103.95913], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 77, depth: 83, height: 21, galleries: [[77, 83, 0, 4.5, 3.5], [38, 44, 0, 4.5, 3]], towers: [[0, 0, 8, 21]]},
+   phases: [[1150, 1500, whole], [1500, 1944, ruin], [1944, now, whole]],
+   built: "middle of the 12th century, rebuilt by the French from 1936 to 1944",
+   text: "A temple in the style of Angkor Wat east of the East Baray, with a raised walk inside its inner gallery. It is named after the Samré, a people of the hills.", wiki: Banteay_Samré}
+- {id: preah-pithu-t, name: Preah Pithu, at: [13.44880, 103.86210], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 40, depth: 40, height: 18, tiers: [[40, 40, 2], [24, 24, 6]], towers: [[0, 0, 8, 18]]},
+   phases: [[1150, 1500, whole], [1500, now, ruin]], built: "12th century",
+   text: "One of five temples in a group north of the Khleangs, on a terrace of their own with moats.", wiki: Preah_Pithu}
+- {id: preah-pithu-x, name: Preah Pithu X, at: [13.44867, 103.86209], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 20, depth: 20, height: 12, tiers: [[20, 20, 2]], towers: [[0, 0, 7, 12]]},
+   phases: [[1200, now, ruin]], built: "12th or 13th century",
+   text: "A Buddhist temple of the Preah Pithu group, its walls carved with seated Buddhas.", wiki: Preah_Pithu}
+- {id: wat-athvea, name: Wat Athvea, at: [13.32360, 103.84101], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 36, depth: 36, height: 20, galleries: [[36, 36, 0, 4, 2.5]], towers: [[0, 0, 8, 20]]},
+   phases: [[1140, 1500, whole], [1500, now, ruin]], built: "first half of the 12th century",
+   text: "A temple in the style of Angkor Wat south of Siem Reap, facing west like it, never finished. A Buddhist monastery stands beside it.", wiki: Wat_Athvea}
+
+# Jayavarman VII
+- {id: ta-prohm, name: Ta Prohm, at: [13.43483, 103.88941], turn: 90, rank: 1, evidence: standing, overgrown: true,
+   shape: {kind: khmer, width: 108, depth: 127, height: 14, galleries: [[108, 127, 0, 4.5, 4], [64, 70, 0, 4.5, 3.5], [30, 30, 0, 5, 3]], towers: [[0, 0, 8, 14]]},
+   phases: [[1186, 1450, whole], [1450, now, ruin]],
+   built: "1186, under Jayavarman VII",
+   text: "A Buddhist monastery dedicated to the king's mother. Its inscription counts 12,640 people living in it and 79,365 in the villages that served it. The French left it to the forest, so silk-cotton trees and strangler figs grow out of its galleries.", wiki: Ta_Prohm}
+- {id: preah-khan, name: Preah Khan, at: [13.46188, 103.87244], turn: 90, rank: 1, evidence: standing, overgrown: true,
+   shape: {kind: khmer, width: 175, depth: 200, height: 15, galleries: [[175, 200, 0, 4.5, 4], [76, 85, 0, 4.5, 3.5], [55, 62, 0, 4.5, 3]],
+           halls: [[0, 55, 30, 14, 6]], towers: [[0, 0, 8, 15]]},
+   phases: [[1191, 1450, whole], [1450, now, ruin]],
+   built: "1191, under Jayavarman VII",
+   text: "A Buddhist temple for the king's father and a city of its own: its inscription counts 97,840 people who served it. It may have been the king's home while Angkor Thom was built. Part of it is left to the forest.", wiki: Preah_Khan}
+- {id: neak-pean, name: Neak Pean, at: [13.46324, 103.89485], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 14, tiers: [[14, 14, 1.8]], towers: [[0, 0, 7, 14]]},
+   phases: [[1191, 1500, whole], [1500, now, ruin]],
+   built: "late 12th century, under Jayavarman VII",
+   text: "A tower on a round island in a square pool, in the middle of the Jayatataka, with four smaller pools around it. Pilgrims came to bathe in its water, which was thought to heal.", wiki: Neak_Pean}
+- {id: ta-som, name: Ta Som, at: [13.46413, 103.91322], turn: 90, rank: 3, evidence: standing, overgrown: true,
+   shape: {kind: khmer, width: 30, depth: 30, height: 12, faces: true, galleries: [[30, 30, 0, 3.5, 2.5]], towers: [[0, 0, 6, 12]]},
+   phases: [[1200, 1450, whole], [1450, now, ruin]],
+   built: "late 12th century, under Jayavarman VII",
+   text: "A small temple east of the Jayatataka, with faces on its gates. A sacred fig has grown down through the stones of its eastern gate.", wiki: Ta_Som}
+- {id: banteay-kdei, name: Banteay Kdei, at: [13.42996, 103.89864], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 58, depth: 63, height: 13, faces: true, galleries: [[58, 63, 0, 4, 3], [30, 33, 0, 4, 2.5]], towers: [[0, 0, 7, 13]]},
+   phases: [[1200, 1450, whole], [1450, now, ruin]],
+   built: "late 12th or early 13th century, under Jayavarman VII",
+   text: "A Buddhist monastery facing Srah Srang. Digging in 2001 found 274 Buddha statues buried in its grounds, broken in the 13th century.", wiki: Banteay_Kdei}
+- {id: ta-nei, name: Ta Nei, at: [13.45242, 103.88550], turn: 90, rank: 4, evidence: standing, overgrown: true,
+   shape: {kind: khmer, width: 35, depth: 46, height: 11, galleries: [[35, 46, 0, 3.5, 2.5]], towers: [[0, 0, 6, 11]]},
+   phases: [[1200, 1450, whole], [1450, now, ruin]], built: "late 12th century",
+   text: "A small Buddhist temple in the forest near the north-west corner of the East Baray.", wiki: Ta_Nei}
+- {id: krol-ko, name: Krol Ko, at: [13.46823, 103.89547], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 25, depth: 30, height: 10, walls: [[25, 30, 2.5]], towers: [[0, 0, 6, 10]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "A small temple north of Neak Pean. Its name means the ox park.", wiki: Krol_Ko}
+- {id: banteay-prei, name: Banteay Prei, at: [13.46939, 103.87669], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 30, depth: 36, height: 10, galleries: [[30, 36, 0, 3, 2]], towers: [[0, 0, 6, 10]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "A small temple in the forest north of Preah Khan, with its neighbour Prasat Prei.", wiki: Preah_Khan}
+- {id: prasat-prei, name: Prasat Prei, at: [13.46791, 103.87713], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 11, tiers: [[14, 14, 1.2]], towers: [[0, 0, 7, 11]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "A tower in the forest near Banteay Prei.", wiki: Preah_Khan}
+- {id: ta-prohm-kel, name: Ta Prohm Kel, at: [13.41570, 103.85861], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 10, depth: 10, height: 9, towers: [[0, 0, 5.5, 9]]},
+   phases: [[1190, now, ruin]], built: "late 12th century",
+   text: "The chapel of one of the 102 hospitals that Jayavarman VII founded across his empire, west of Angkor Wat.", wiki: Ta_Prohm_Kel}
+
+# Angkor Thom
+- {id: bayon, name: Bayon, at: [13.44122, 103.85892], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: khmer, width: 141, depth: 156, height: 43, stone: grey, faces: true, tiers: [[141, 156, 1.5], [70, 80, 4.5], [45, 45, 9]],
+           galleries: [[141, 156, 1.5, 6.5, 5], [70, 80, 4.5, 9.5, 4]],
+           towers: [[0, 0, 25, 43], [-20, -20, 7, 27], [20, -20, 7, 27], [20, 20, 7, 27], [-20, 20, 7, 27], [0, -22, 7, 29], [0, 22, 7, 29], [-22, 0, 7, 29], [22, 0, 7, 29],
+                    [-35, -40, 6, 22], [35, -40, 6, 22], [35, 40, 6, 22], [-35, 40, 6, 22], [0, -40, 6, 23], [0, 40, 6, 23], [-35, 0, 6, 23], [35, 0, 6, 23]]},
+   phases: [[1200, now, whole]],
+   built: "late 12th and early 13th century, under Jayavarman VII and his successors",
+   text: "The state temple at the middle of Angkor Thom, a crowd of towers with more than 200 great stone faces looking out in all directions. The reliefs of its outer gallery show the wars with the Cham, and markets, cooking and cockfights.", wiki: Bayon}
+- {id: south-gate, name: South gate of Angkor Thom, at: [13.42757, 103.85951], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 32, depth: 12, height: 23, faces: true, halls: [[0, 0, 32, 9, 8]], towers: [[0, 0, 9, 23], [-10, 0, 6, 17], [10, 0, 6, 17]]},
+   phases: [[1190, now, whole]], built: "late 12th century, under Jayavarman VII",
+   text: "The best kept of the five gates, with faces on its tower. Its causeway over the moat is lined with 54 gods on one side and 54 demons on the other, pulling on two serpents.", wiki: Angkor_Thom}
+- {id: north-gate, name: North gate of Angkor Thom, at: [13.45484, 103.85899], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 32, depth: 12, height: 23, faces: true, halls: [[0, 0, 32, 9, 8]], towers: [[0, 0, 9, 23], [-10, 0, 6, 17], [10, 0, 6, 17]]},
+   phases: [[1190, now, whole]], built: "late 12th century",
+   text: "The gate on the road to Preah Khan.", wiki: Angkor_Thom}
+- {id: west-gate, name: West gate of Angkor Thom, at: [13.44101, 103.84483], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 32, depth: 12, height: 23, faces: true, halls: [[0, 0, 32, 9, 8]], towers: [[0, 0, 9, 23], [-10, 0, 6, 17], [10, 0, 6, 17]]},
+   phases: [[1190, now, whole]], built: "late 12th century",
+   text: "The gate towards the West Baray.", wiki: Angkor_Thom}
+- {id: victory-gate, name: Victory Gate, at: [13.44606, 103.87308], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 32, depth: 12, height: 23, faces: true, halls: [[0, 0, 32, 9, 8]], towers: [[0, 0, 9, 23], [-10, 0, 6, 17], [10, 0, 6, 17]]},
+   phases: [[1190, now, whole]], built: "late 12th century",
+   text: "The eastern gate on the road from the royal palace, through which armies left the city.", wiki: Angkor_Thom}
+- {id: gate-of-the-dead, name: Gate of the Dead, at: [13.44144, 103.87314], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 32, depth: 12, height: 23, faces: true, halls: [[0, 0, 32, 9, 8]], towers: [[0, 0, 9, 23], [-10, 0, 6, 17], [10, 0, 6, 17]]},
+   phases: [[1190, now, whole]], built: "late 12th century",
+   text: "The eastern gate on the axis of the Bayon, on the road to Ta Prohm.", wiki: Angkor_Thom}
+- {id: elephant-terrace, name: Terrace of the Elephants, at: [13.44582, 103.85882], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: khmer, width: 300, depth: 14, height: 3.5, stone: grey, tiers: [[300, 14, 3.5]]},
+   phases: [[1190, now, whole]], built: "late 12th century, under Jayavarman VII, enlarged later",
+   text: "A terrace 300 metres long along the Royal Plaza, from which the king watched parades and games. Elephants and their riders are carved along its wall.", wiki: Terrace_of_the_Elephants}
+- {id: leper-king-terrace, name: Terrace of the Leper King, at: [13.44765, 103.85886], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: khmer, width: 25, depth: 25, height: 6, stone: grey, tiers: [[25, 25, 6]]},
+   phases: [[1200, now, whole]], built: "late 12th or 13th century",
+   text: "A terrace carved with rows of gods and demons, named after the statue found on top of it, perhaps of Yama, the god of death. It may have been a place of cremation.", wiki: Terrace_of_the_Leper_King}
+- {id: suor-prat, name: Prasat Suor Prat, at: [13.44594, 103.86076], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 330, depth: 10, height: 14, stone: laterite,
+           towers: [[-160, 0, 8, 14], [-130, 0, 8, 14], [-100, 0, 8, 14], [-70, 0, 8, 14], [-40, 0, 8, 14], [-18, 0, 8, 14], [18, 0, 8, 14], [40, 0, 8, 14], [70, 0, 8, 14], [100, 0, 8, 14], [130, 0, 8, 14], [160, 0, 8, 14]]},
+   phases: [[1200, now, whole]], built: "late 12th or early 13th century",
+   text: "Twelve laterite towers in a row along the east side of the Royal Plaza. Their name means the towers of the rope dancers; Zhou Daguan says that people in a quarrel were made to sit in them until the guilty one fell ill.", wiki: Prasat_Suor_Prat}
+- {id: preah-palilay, name: Preah Palilay, at: [13.44903, 103.85526], turn: 90, rank: 4, evidence: standing, overgrown: true,
+   shape: {kind: khmer, width: 50, depth: 50, height: 19, walls: [[50, 50, 3]], tiers: [[14, 14, 3]], towers: [[0, 0, 6, 19]]},
+   phases: [[1220, now, ruin]], built: "late 12th or 13th century",
+   text: "A Buddhist temple in the forest north of the royal palace, its tower without a top.", wiki: Preah_Palilay}
+- {id: tep-pranam, name: Tep Pranam, at: [13.44844, 103.85764], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 20, depth: 50, height: 2, tiers: [[20, 50, 1.5]]},
+   phases: [[1200, now, whole]], built: "late 12th century, its seated Buddha of the 16th century or later",
+   text: "A Buddhist terrace with a large seated Buddha put together from older stones, still worshipped today.", wiki: Tep_Pranam}
+- {id: mangalartha, name: Mangalartha, at: [13.44362, 103.86790], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 12, depth: 12, height: 10, tiers: [[12, 12, 1.5]], towers: [[0, 0, 6, 10]]},
+   phases: [[1295, now, ruin]], built: "1295, under Jayavarman VIII",
+   text: "The last dated temple of Angkor, a small tower for Shiva east of the Bayon, rebuilt from its stones by archaeologists.", wiki: Mangalartha}
+- {id: chrung-se, name: Prasat Chrung, at: [13.42787, 103.87326], turn: 270, rank: 5, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 14, tiers: [[14, 14, 1.5]], towers: [[0, 0, 7, 14]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "One of four small temples on the corners of the wall of Angkor Thom, each with a stone telling of the city's founding.", wiki: Prasat_Chrung}
+- {id: chrung-sw, name: Prasat Chrung, at: [13.42733, 103.84535], turn: 90, rank: 6, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 14, tiers: [[14, 14, 1.5]], towers: [[0, 0, 7, 14]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "The temple on the south-west corner of the wall of Angkor Thom.", wiki: Prasat_Chrung}
+- {id: chrung-ne, name: Prasat Chrung, at: [13.45513, 103.87281], turn: 270, rank: 6, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 14, tiers: [[14, 14, 1.5]], towers: [[0, 0, 7, 14]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "The temple on the north-east corner of the wall of Angkor Thom.", wiki: Prasat_Chrung}
+- {id: chrung-nw, name: Prasat Chrung, at: [13.45455, 103.84453], turn: 90, rank: 6, evidence: standing,
+   shape: {kind: khmer, width: 14, depth: 14, height: 14, tiers: [[14, 14, 1.5]], towers: [[0, 0, 7, 14]]},
+   phases: [[1200, now, ruin]], built: "late 12th century",
+   text: "The temple on the north-west corner of the wall of Angkor Thom.", wiki: Prasat_Chrung}
+
+# After the court left
+- {id: chey-non, name: Chedei Chey Non, at: [13.41257, 103.86793], turn: 0, rank: 6, evidence: standing,
+   shape: {kind: chedi, diameter: 6, height: 9, surface: grey}, phases: [[1701, now, whole]], built: "1701",
+   text: "A stupa in the courtyard of Angkor Wat, from the centuries when the temple was a Buddhist pilgrimage site.", wiki: Angkor_Wat}
+- {id: angkor-wat-pagoda, name: Monastery of Angkor Wat, at: [13.41060, 103.86634], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 24, height: 13, tiers: 2, roof: orange}, phases: [[1950, now, whole]],
+   built: "20th century; monks have lived at Angkor Wat since the 16th century or before",
+   text: "One of the two Buddhist monasteries inside the outer wall of Angkor Wat, whose monks kept the temple through the centuries after the court left.", wiki: Angkor_Wat}
+- {id: inkosei, name: Prasat Inkosei, at: [13.37201, 103.86649], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: khmer, width: 20, depth: 10, height: 12, stone: brick, towers: [[-5, 0, 6, 12], [5, 0, 6, 12]]},
+   phases: [[968, now, ruin]], built: "968",
+   text: "Two brick towers of the 10th century in the grounds of a Buddhist monastery in Siem Reap.", wiki: Siem_Reap}
+- {id: wat-bo, name: Wat Bo, at: [13.35639, 103.86260], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 14, depth: 28, height: 15, tiers: 2, roof: orange}, phases: [[1800, now, whole]],
+   built: "18th century, its hall rebuilt since",
+   text: "One of the oldest Buddhist monasteries of Siem Reap, on the east bank of the river. The paintings in its hall of the 19th century show scenes of the Reamker, the Khmer Ramayana.", wiki: Siem_Reap}
+- {id: wat-damnak, name: Wat Damnak, at: [13.35176, 103.85682], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: ubosot, width: 14, depth: 30, height: 15, tiers: 2, roof: orange}, phases: [[1910, now, whole]],
+   built: "early 20th century",
+   text: "A monastery on the site of a palace of King Sisowath; damnak means palace.", wiki: Siem_Reap}
+
+# The town of Siem Reap
+- {id: grand-hotel, name: Grand Hotel d'Angkor, at: [13.36205, 103.85702], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 22, height: 15, style: plaster, roof: hip}, phases: [[1929, now, whole]],
+   built: "1929",
+   text: "The hotel built for travellers to the temples in the years of French rule, which reopened in 1997 after the wars.", wiki: Siem_Reap}
+- {id: royal-residence, name: Royal Residence, at: [13.36015, 103.85640], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 20, height: 12, style: plaster, roof: hip}, phases: [[1960, now, whole]],
+   built: "20th century", text: "The king's residence in Siem Reap, beside the Royal Gardens.", wiki: Siem_Reap}
+- {id: old-market, name: Old Market, at: [13.35460, 103.85370], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 50, depth: 70, height: 9}, phases: [[1930, now, whole]],
+   built: "French years", text: "Phsar Chas, the market at the heart of the old town by the river.", wiki: Siem_Reap}
+- {id: national-museum, name: Angkor National Museum, at: [13.36700, 103.85960], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 120, depth: 70, height: 10, style: plaster, roof: hip}, phases: [[2007, now, whole]],
+   built: "2007", text: "A museum of the Khmer empire, with a gallery of a thousand Buddhas.", wiki: Angkor_National_Museum}
+- {id: wat-thmei, name: Wat Thmei, at: [13.38288, 103.85997], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: ubosot, width: 14, depth: 26, height: 14, tiers: 2, roof: orange}, phases: [[1950, now, whole]],
+   built: "20th century",
+   text: "A monastery north of the town, with a memorial to the people killed here by the Khmer Rouge, whose bones are kept in a glass stupa.", wiki: Siem_Reap}
