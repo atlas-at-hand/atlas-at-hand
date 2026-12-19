@@ -18,7 +18,7 @@ from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.trees import Planting, scatter
 
 # Square metres of forest for each tree, near the middle and far from it.
-FOREST, FAR_FOREST = 110.0, 260.0
+FOREST, FAR_FOREST = 150.0, 320.0
 # The years between which the forest came back.
 REGROWTH = (1460, 1520, 1700)
 # The kinds of the trees around the medieval houses.

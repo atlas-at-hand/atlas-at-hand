@@ -86,13 +86,15 @@ def waters(features: list[Feature], geography: dict, inland: list[BaseGeometry],
     entries.append((place.year(config["river"]), place.NOW, False, shapely.union_all(running)))
     entries.append((place.year(config["ponds"]), place.NOW, False, shapely.union_all(old)))
     entries.append((place.year(config["others"]), place.NOW, False, shapely.union_all(new)))
+    # Close the slivers between the pieces of each water once; the ponds of the houses are plain rectangles.
+    entries = [(start, end, land, shape.buffer(2).buffer(-2)) for start, end, land, shape in entries]
     entries += [(start, end, False, shape) for shape, start, end in ponds]
     edges = sorted({year for start, end, _, _ in entries for year in (start, end) if place.here().first < year < place.NOW})
     ages = []
     for until in [year - 1 for year in edges]:
         wet = shapely.union_all([s for start, end, land, s in entries if start <= until < end and not land])
         dry = shapely.union_all([s for start, end, land, s in entries if start <= until < end and land])
-        ages.append((until, wet.difference(dry).intersection(window).buffer(2).buffer(-2)))
+        ages.append((until, wet.difference(dry).intersection(window)))
     today = shapely.union_all([*(s for s in inland if s.area >= SMALLEST), *(s for start, end, land, s in entries if end == place.NOW and not land)])
     today = today.difference(shapely.union_all([s for start, end, land, s in entries if end == place.NOW and land])).intersection(window)
     return shores.Waters(today, ages)

@@ -8,6 +8,8 @@ ours in fabric.py, today's in modern.py, and the trees in trees.py.
 
 from __future__ import annotations
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -87,7 +89,7 @@ def _angkor(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     hills = [place.area(h["area"]) for h in geography["hills"]]
     levels = [water.today, *(shape for _, shape in water.ages)]
     heights, canopy = relief.bare(surface, terrain.bare(surface, shapely.Polygon()), hills, levels)
-    earlier = shores.write(folder, water)
+    earlier = _shores(folder, water)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
@@ -131,6 +133,16 @@ class _Flat:
 
     def at(self, x, y):
         return np.zeros(np.size(x))
+
+
+def _shores(folder: Path, water: shores.Waters) -> list[dict]:
+    """shores.write, with the pictures of each three ages made side by side, as there are many ages here."""
+    years = water.years
+    groups = [years[first:first + 3] for first in range(0, len(years), 3)]
+    with ProcessPoolExecutor(min(len(groups), 8), mp_context=multiprocessing.get_context("fork")) as pool:
+        for done in [pool.submit(ground.write_shores, folder / f"shores-{i}.webp", [water.before(year) for year in group]) for i, group in enumerate(groups)]:
+            done.result()
+    return [{"until": year, "path": f"{folder.name}/shores-{i}.webp", "channel": k} for i, group in enumerate(groups) for k, year in enumerate(group)]
 
 
 def _phase_marks(marks: list[dict]) -> list[str]:
