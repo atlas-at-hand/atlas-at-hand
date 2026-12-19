@@ -293,6 +293,18 @@ MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, 
 # 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
 HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
 
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
+
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
+
 # Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
 # with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
 # the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in

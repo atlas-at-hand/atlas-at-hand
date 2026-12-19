@@ -597,6 +597,35 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The province of Henan from Geofabrik, as it was on 1 January 2026. Around Luoyang it has about 20,000 buildings, an eighth of Overture's, so the houses come from Overture (`overture-luoyang-2026`). The Luo has outlines through the city but only a middle line east of 112.586 (`w144529870`), and so has the Yi below Longmen (`w144529803`): `derivations/luoyang/waters.py` draws them as strips. The Han and Wei city's palace (`w1060279199`), Jinyong (`w1198845652`) and the precinct of Yongning Temple (`w1198845649`) are areas of `historic=archaeological_site`; its west wall is a line (`w1198845647`).
 
+### openstreetmap-new-york-new-jersey-2026
+
+- Geofabrik's extracts of New York and of New Jersey as they were on 1 January 2026, under `north-america/us/<state>/`. The city's square crosses the Hudson, so both are read. Each extract holds the ways a little beyond its state line, so the derivation keeps the first copy of each feature by its id, and drops the buildings of New Jersey whose middle lies in a building of the city's register.
+
+### nyc-building-footprints-2026
+
+- The city's Building Footprints (NYC Open Data, dataset 5zhs-2jue), about 1.09 million outlines. The old `rows.csv` export no longer answers; the importer asks `/resource/5zhs-2jue.csv` for pages of 50,000 sorted by `objectid`, 22 files in all. The terms say there are no restrictions on the use of open data.
+- `construction_year` comes from the tax roll. Before about 2002 most years are round: 1920, 1925, 1930 and 1910 hold far more houses than the years around them, and 1899, 1900 and 1901 stand for "old" in Manhattan and Brooklyn. `modern._spread` spreads both. About one outline in 125 has no year.
+- `height_roof` and `ground_elevation` are in feet. `feature_code` 2100 is a building, 5100 one under construction and 1006 a garage or a shed; the importer keeps those three and leaves out the rest.
+
+### usgs-3dep-13-new-york-2026
+
+- The 1/3 arc-second (about 10 m) seamless model of the 3D Elevation Program, in the public domain. Two tiles of one degree, `n41w075` and `n41w074`, cover the square. They are in NAD83 (EPSG:4269) with heights in NAVD88, and each is 10,812 pixels square with an overlap of six pixels; the derivation reads only the window of the city and merges it.
+
+### openstreetmap-dc-maryland-virginia-2026
+
+- Three extracts from Geofabrik, as they were on 1 January 2026: the District, Maryland and Virginia, since the 26 km square around the Mall reaches into both states. A closed way that lies in two extracts comes in both, and in each it can come twice, as a line and as an area with the same id, so `features_of` in `derivations/washington/__init__.py` keeps one of each id and kind of shape.
+- OpenStreetMap tags the Potomac, Rock Creek and parts of the C&O Canal all as `water=river`. `derivations/washington/waters.py` keeps the river areas that touch points in the Potomac, the Washington Channel and the Anacostia.
+
+### dc-historic-buildings-2017
+
+- The Hub's download link stores a short JSON page that says the file is being generated, so `importers/dc_historic_buildings.py` asks the FeatureServer for 65 pages of 2,000 features as GeoJSON in WGS84, ordered by OBJECTID. The field names come in mixed case, so it reads them upper-cased.
+- 126,809 outlines, nearly all with a year (`MAPYEAR`), most from building permits of 1877 to 1949. `PERMITSSOURCE` names the source: permits, or a map or directory (Hopkins 1887, Boschke 1857, Faetz and Pratt 1874, Baist, Sanborn, the Assessment of Georgetown). A year from a map is the first map that shows a building, so it is a latest year. Buildings older than the permits are few: 364 from 1840 to 1860 and 2,261 from 1860 to 1877.
+- The outlines are the District's own of about 2017, not OpenStreetMap's, so `derivations/washington/modern.py` takes for each OSM outline the record that overlaps it most, if it covers half of either.
+
+### usgs-3dep-13-2026
+
+- Four tiles of 1 by 1 degree at 1/3 arc-second (about 10 metres), in NAD83 geographic coordinates and NAVD88 heights. They are in the public domain. Each tile has 6 cells of overlap with its neighbours on every side, so they are merged with rasterio's `merge`, which takes the first value it finds.
+
 ### openstreetmap-southern-california-2026
 
 - Southern California from Geofabrik (`socal`), as it was on 1 January 2026, 0.65 GB. Its buildings in Los Angeles County were imported in 2016 and 2017 from the county's LARIAC outlines: 789,000 in the 26 km square around downtown, 93 percent with the assessor's `start_date` and 89 percent with a `height` from the county's laser scans. The assessor's year is that of the main building on a parcel, which may be a rebuilding, and years before 1870 are placeholders, so `derivations/los_angeles/modern.py` trusts none before then. Tall buildings without a year are kept from standing before their time by their height. Reading the square takes about 2.5 minutes the first time; the features are then kept in `data/derived/los_angeles-osm-*.pickle`, 794 MB.

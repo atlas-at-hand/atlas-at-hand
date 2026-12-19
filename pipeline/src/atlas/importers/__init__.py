@@ -112,6 +112,12 @@ from atlas.importers import (
     osm_ireland,
     niah,
     osm_ecuador,
+    osm_new_york,
+    nyc_buildings,
+    usgs_3dep_new_york,
+    osm_washington,
+    usgs_3dep,
+    dc_historic_buildings,
     osm_socal,
     usgs_3dep_los_angeles,
 )
@@ -223,6 +229,12 @@ DOWNLOADS = {
     osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
     niah.SOURCE_ID: niah.DOWNLOADS,
     osm_ecuador.SOURCE_ID: osm_ecuador.DOWNLOADS,
+    osm_new_york.SOURCE_ID: osm_new_york.DOWNLOADS,
+    nyc_buildings.SOURCE_ID: nyc_buildings.DOWNLOADS,
+    usgs_3dep_new_york.SOURCE_ID: usgs_3dep_new_york.DOWNLOADS,
+    osm_washington.SOURCE_ID: osm_washington.DOWNLOADS,
+    usgs_3dep.SOURCE_ID: usgs_3dep.DOWNLOADS,
+    dc_historic_buildings.SOURCE_ID: dc_historic_buildings.DOWNLOADS,
     osm_socal.SOURCE_ID: osm_socal.DOWNLOADS,
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
 }
@@ -237,4 +249,5 @@ IN_REPOSITORY = {
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
            gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
-           gugik_nmt_warsaw.SOURCE_ID: 24}
+           gugik_nmt_warsaw.SOURCE_ID: 24, nyc_buildings.SOURCE_ID: 4,
+           dc_historic_buildings.SOURCE_ID: 4}

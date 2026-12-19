@@ -56,7 +56,8 @@ export type Shape =
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
-  | { kind: 'obelisk'; height: number }
+  /** `base: false` is of white marble and stands on the ground without a pedestal, as the Washington Monument does. */
+  | { kind: 'obelisk'; height: number; base?: boolean }
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
@@ -80,7 +81,7 @@ export type Shape =
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
-  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean }
+  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
@@ -508,6 +509,20 @@ export type Shape =
   | { kind: 'niche'; width: number; depth: number; height: number; figure?: number }
   /** A bronze pillar `diameter` thick on a mountain of iron `width` by `depth` and `base` high, with a canopy at its top. */
   | { kind: 'tianshu'; width: number; depth: number; height: number; base: number; diameter: number }
+  /**
+   * New York (newyork.ts). A tower in setbacks: `tiers` are the width, depth and top of each block from the ground up, centred
+   * on its middle, or one block `width` by `depth` up to `height` where there are none. Its `crown` goes up to `top`: a
+   * mast, a needle, a pyramid, a gothic crown of pinnacles, arches in rising rings under a needle (the Chrysler), a dome, or a
+   * taper that turns its square by an eighth up to `height` (One World Trade Center), from a cube of a seventh of the height
+   * where there are no tiers. `face` is the stone or skin of its walls.
+   */
+  | {
+      kind: 'setback'; width: number; depth: number; height: number; tiers?: [width: number, depth: number, top: number][];
+      crown?: 'none' | 'mast' | 'needle' | 'pyramid' | 'gothic' | 'arched' | 'dome' | 'taper'; top?: number;
+      face?: 'limestone' | 'brick' | 'terracotta' | 'granite' | 'steel' | 'glass';
+    }
+  /** The Statue of Liberty: the walls of a star fort `star` metres across, a pedestal of granite up to `pedestal`, and the copper figure up to the torch at `height`. */
+  | { kind: 'liberty'; height: number; pedestal: number; star: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

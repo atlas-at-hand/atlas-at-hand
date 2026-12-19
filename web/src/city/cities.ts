@@ -328,6 +328,16 @@ export const CITIES = [
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
   },
   {
+    // From over the Upper Bay, with the Battery and Lower Manhattan in front, Brooklyn Heights on the right and Midtown behind.
+    id: 'new_york', lat: 40.725, lon: -73.999, reach: 13_000,
+    home: { lat: 40.6880, lon: -74.0230, height: 4_200, tilt: 60, heading: 28 },
+  },
+  {
+    // From over the Lincoln Memorial, along the Mall to the Monument and the Capitol.
+    id: 'washington', lat: 38.8915, lon: -77.03, reach: 13_000,
+    home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
+  },
+  {
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
     home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
   },
