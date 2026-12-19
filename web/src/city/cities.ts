@@ -207,6 +207,10 @@ export const CITIES = [
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
   {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
     // centre behind.
     id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,

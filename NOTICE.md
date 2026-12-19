@@ -310,6 +310,18 @@ Archaeology Lidar Consortium and the Cambodian Archaeological Lidar Initiative;
 none of their data are used. The texts, landmarks and outlines in
 `content/angkor/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Kraków (`krakow/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these). They
+are changed: given years by rule and turned into the houses of earlier times.
+The heights of the ground come from the numerical terrain model NMT of Główny
+Urząd Geodezji i Kartografii (CC BY 4.0), averaged to 5 metres and changed, and
+at the edges of the city's square from the Copernicus DEM GLO-30. Opracowano na
+podstawie materiałów państwowego zasobu geodezyjnego i kartograficznego (made
+from materials of the state geodetic and cartographic resource of Poland). The
+years of houses outside the city of 1939 come from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
+outlines in `content/krakow/` are the atlas's own.
+
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
 and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models

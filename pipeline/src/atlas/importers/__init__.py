@@ -27,6 +27,7 @@ from atlas.importers import (
     ghsl_height,
     glacial_pollen,
     glomap,
+    gugik_nmt,
     hibbert2018,
     hyde,
     ice7g_na,
@@ -72,6 +73,7 @@ from atlas.importers import (
     osm_uzbekistan,
     osm_hungary,
     osm_cambodia,
+    osm_malopolska,
     osm_mazowieckie,
     gugik_nmt_warsaw,
     overture,
@@ -118,6 +120,7 @@ DOWNLOADS = {
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     paleomist.SOURCE_ID: paleomist.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
+    gugik_nmt.SOURCE_ID: gugik_nmt.DOWNLOADS,
     hibbert2018.SOURCE_ID: hibbert2018.DOWNLOADS,
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
@@ -158,6 +161,7 @@ DOWNLOADS = {
     osm_hungary.SOURCE_ID: osm_hungary.DOWNLOADS,
     osm_israel_palestine.SOURCE_ID: osm_israel_palestine.DOWNLOADS,
     osm_cambodia.SOURCE_ID: osm_cambodia.DOWNLOADS,
+    osm_malopolska.SOURCE_ID: osm_malopolska.DOWNLOADS,
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     **overture.DOWNLOADS,
@@ -181,4 +185,6 @@ IN_REPOSITORY = {
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4, gugik_nmt_warsaw.SOURCE_ID: 24}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
+           gugik_nmt.SOURCE_ID: 24,
+           gugik_nmt_warsaw.SOURCE_ID: 24}

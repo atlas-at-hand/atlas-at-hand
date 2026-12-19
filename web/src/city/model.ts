@@ -381,6 +381,8 @@ export type Shape =
       kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
       /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
       dome?: boolean; kerb?: number;
+      /** A round one grown over with grass but no trees, like the mounds of Kraków (nara.ts). */
+      bare?: boolean;
     }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,

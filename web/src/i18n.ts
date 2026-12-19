@@ -270,6 +270,7 @@ const en = {
   'cityEnterText.cordoba': 'See Córdoba up close, from Roman Corduba to the caliphs\' capital and today.',
   'cityEnterText.alexandria': 'See Alexandria up close, from the lighthouse and the Library to the city on the harbour today.',
   'cityEnterText.angkor': 'See Angkor\'s temples, barays and houses on mounds rise and the forest take them back, up close.',
+  'cityEnterText.krakow': 'See Kraków grow from Wawel hill and the Main Square of 1257 to Nowa Huta and today, up close.',
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
