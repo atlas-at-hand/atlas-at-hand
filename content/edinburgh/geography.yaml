@@ -1,0 +1,399 @@
+# Where Edinburgh, the Canongate and Leith were built up and when, their walls, the lochs that were drained, the land
+# won from the Firth of Forth, squares, gardens, bridges and the villages around them. Places are latitude and
+# longitude. Everything here is drawn by hand from general knowledge of published maps and from today's streets, and is
+# approximate.
+
+# Parts of the city where today's buildings without a year of their own take one by rule (modern.py), in this order.
+zones:
+  castle: [[55.94944, -3.20191], [55.94922, -3.20090], [55.94901, -3.19983], [55.94883, -3.19939], [55.94874, -3.19848], [55.94827, -3.19844], [55.94811, -3.19912],
+           [55.94797, -3.19916], [55.94803, -3.20045], [55.94797, -3.20124], [55.94852, -3.20218], [55.94890, -3.20254]]
+  # The ridge from the castle to Holyrood, inside the Flodden Wall and the Canongate, with the Grassmarket and the Cowgate.
+  oldtown: &oldtown [[55.94905, -3.19800], [55.94990, -3.19700], [55.95080, -3.19300], [55.95130, -3.18900], [55.95150, -3.18600], [55.95260, -3.18000], [55.95330, -3.17500],
+                     [55.95250, -3.17350], [55.95140, -3.17700], [55.95020, -3.18100], [55.94930, -3.18300], [55.94860, -3.18400], [55.94700, -3.18750], [55.94650, -3.19000],
+                     [55.94620, -3.19400], [55.94620, -3.19700], [55.94690, -3.19950], [55.94780, -3.19950]]
+  # Princes Street to Queen Street, St Andrew Square to Charlotte Square: James Craig's plan of 1767.
+  firstnewtown: &firstnewtown [[55.95170, -3.20830], [55.95340, -3.19100], [55.95560, -3.19190], [55.95680, -3.19180], [55.95510, -3.20890], [55.95300, -3.21010]]
+  # North of Queen Street Gardens to Fettes Row, and the Moray estate to the west: from 1802.
+  secondnewtown: [[55.95560, -3.20900], [55.95700, -3.19190], [55.95750, -3.18700], [55.96000, -3.18900], [55.96080, -3.19400], [55.96020, -3.20300], [55.95820, -3.21000],
+                  [55.95600, -3.21250]]
+  # The western New Town around Melville Street and the crescents, from about 1814.
+  westend: [[55.95300, -3.21010], [55.95170, -3.20830], [55.94920, -3.21100], [55.94780, -3.21700], [55.94960, -3.22100], [55.95300, -3.21800], [55.95600, -3.21250]]
+  # The streets south of the Flodden Wall to the Meadows, from George Square of 1766 to Nicolson Street.
+  southside: [[55.94650, -3.19000], [55.94700, -3.18750], [55.94860, -3.18400], [55.94930, -3.18300], [55.94850, -3.17900], [55.94400, -3.17900], [55.94200, -3.18100],
+              [55.94280, -3.19200], [55.94450, -3.19400]]
+  # The old town of Leith on both sides of the Water of Leith.
+  leith: &leith [[55.97800, -3.18200], [55.97820, -3.17200], [55.97600, -3.16400], [55.97300, -3.16400], [55.96950, -3.16900], [55.96950, -3.17500], [55.97250, -3.17900],
+                 [55.97450, -3.18300]]
+
+# Places before the burgh and outside the later town, with the share of their lots built on in each year. A place
+# belongs to the first quarter that holds it.
+early:
+  # Huts on the Castle Rock from the Bronze Age, and Din Eidyn of the Gododdin.
+  - name: Huts on the Castle Rock
+    lot: 220
+    levels: [[1000 BCE, 0.2], [500 BCE, 0.25], [100, 0.3], [500, 0.4], [640, 0.35], [900, 0.4], [1100, 0]]
+    area: [[55.94930, -3.20180], [55.94910, -3.20000], [55.94880, -3.19900], [55.94820, -3.19900], [55.94810, -3.20050], [55.94860, -3.20200]]
+  # Round houses inside the forts on Arthur's Seat.
+  - name: The forts on Arthur's Seat
+    lot: 240
+    levels: [[1000 BCE, 0.1], [600 BCE, 0.2], [100 BCE, 0.25], [100, 0.2], [400, 0]]
+    area: [[55.94520, -3.15420], [55.94600, -3.15250], [55.94520, -3.15150], [55.94430, -3.15300]]
+  - name: The fort on Salisbury Crags
+    lot: 240
+    levels: [[800 BCE, 0], [500 BCE, 0.15], [100 BCE, 0.2], [100, 0.1], [300, 0]]
+    area: [[55.94820, -3.16700], [55.94780, -3.16500], [55.94700, -3.16540], [55.94730, -3.16740]]
+  # The Roman forts at the mouth of the Almond and on the hill above the Esk, with their barracks and the traders outside.
+  - name: The fort at Cramond
+    lot: 420
+    levels: [[140, 0], [142, 0.55], [165, 0.2], [180, 0], [207, 0], [208, 0.5], [215, 0.1], [230, 0]]
+    area: [[55.97900, -3.30080], [55.97890, -3.29860], [55.97710, -3.29870], [55.97720, -3.30090]]
+  - name: The village outside Cramond fort
+    lot: 340
+    levels: [[142, 0], [160, 0.3], [180, 0.15], [208, 0.25], [215, 0.1], [240, 0]]
+    area: [[55.97940, -3.30000], [55.97960, -3.29750], [55.97880, -3.29700], [55.97870, -3.29850]]
+  - name: The fort at Inveresk
+    lot: 420
+    levels: [[140, 0], [143, 0.55], [155, 0.3], [162, 0]]
+    area: [[55.93780, -3.04920], [55.93790, -3.04700], [55.93620, -3.04690], [55.93610, -3.04910]]
+  - name: The town outside Inveresk fort
+    lot: 380
+    levels: [[143, 0], [150, 0.3], [160, 0.15], [170, 0]]
+    area: [[55.93650, -3.05150], [55.93680, -3.04930], [55.93500, -3.04900], [55.93480, -3.05120]]
+
+# The ground with houses by each year. Houses stand along today's streets and closes inside it from then on (fabric.py),
+# and today's houses inside it without a year of their own are older than those outside.
+growth:
+  - year: 1125
+    areas: [[[55.94985, -3.19650], [55.95010, -3.19300], [55.95020, -3.18950], [55.94920, -3.18950], [55.94905, -3.19300], [55.94895, -3.19650]],
+            [[55.95270, -3.17680], [55.95290, -3.17500], [55.95210, -3.17480], [55.95190, -3.17660]],
+            [[55.97680, -3.17200], [55.97660, -3.16950], [55.97520, -3.16950], [55.97540, -3.17220]]]
+  - year: 1330
+    areas: [[[55.95000, -3.19700], [55.95040, -3.19300], [55.95080, -3.18800], [55.95080, -3.18480], [55.94980, -3.18430], [55.94900, -3.18800], [55.94870, -3.19300],
+             [55.94880, -3.19700]],
+            [[55.95100, -3.18470], [55.95200, -3.18000], [55.95300, -3.17550], [55.95230, -3.17520], [55.95120, -3.17950], [55.95020, -3.18420]],
+            [[55.97720, -3.17350], [55.97700, -3.16900], [55.97450, -3.16850], [55.97300, -3.17000], [55.97350, -3.17250], [55.97550, -3.17350]],
+            [[55.97800, -3.17700], [55.97810, -3.17400], [55.97730, -3.17380], [55.97720, -3.17700]]]
+  - year: 1500
+    areas: [[[55.94920, -3.19850], [55.94880, -3.19580], [55.94820, -3.19300], [55.94800, -3.18900], [55.94860, -3.18450], [55.94920, -3.18380], [55.94880, -3.19200],
+             [55.94850, -3.19700]],
+            [[55.94830, -3.19900], [55.94800, -3.19550], [55.94700, -3.19500], [55.94690, -3.19850]],
+            [[55.95150, -3.18500], [55.95280, -3.18000], [55.95360, -3.17550], [55.95200, -3.17400], [55.95060, -3.17950], [55.94980, -3.18400]],
+            [[55.97750, -3.17500], [55.97750, -3.16700], [55.97400, -3.16600], [55.97150, -3.16900], [55.97200, -3.17400], [55.97500, -3.17550]],
+            [[55.97850, -3.18000], [55.97850, -3.17350], [55.97720, -3.17300], [55.97700, -3.18000]]]
+  - year: 1650
+    areas: [[[55.94700, -3.19950], [55.94650, -3.19700], [55.94600, -3.19700], [55.94620, -3.20050]],
+            [[55.94600, -3.18950], [55.94650, -3.18650], [55.94550, -3.18550], [55.94450, -3.18850]],
+            [[55.94920, -3.18250], [55.94930, -3.17950], [55.94700, -3.17900], [55.94650, -3.18200]],
+            [[55.95420, -3.18200], [55.95450, -3.17800], [55.95350, -3.17700], [55.95300, -3.18150]],
+            [[55.97000, -3.17300], [55.97050, -3.16900], [55.96900, -3.16900], [55.96880, -3.17300]]]
+  - year: 1765
+    areas: [[[55.94550, -3.19400], [55.94600, -3.18650], [55.94350, -3.18300], [55.94200, -3.18450], [55.94250, -3.19100]],
+            [[55.94650, -3.18450], [55.94800, -3.18000], [55.94500, -3.17900], [55.94350, -3.18200]],
+            [[55.95700, -3.18700], [55.95720, -3.18400], [55.95500, -3.18300], [55.95480, -3.18650]],
+            [[55.96950, -3.17800], [55.97000, -3.17400], [55.96600, -3.17400], [55.96600, -3.17800]],
+            [[55.95700, -3.17400], [55.95750, -3.16800], [55.95550, -3.16700], [55.95450, -3.17300]]]
+  - year: 1800
+    areas: [*firstnewtown,
+            [[55.94300, -3.18500], [55.94350, -3.17800], [55.94000, -3.17700], [55.93950, -3.18300]],
+            [[55.96000, -3.20900], [55.96050, -3.20500], [55.95850, -3.20450], [55.95800, -3.20900]],
+            [[55.97000, -3.18200], [55.97050, -3.17800], [55.96500, -3.17700], [55.96450, -3.18100]],
+            [[55.96000, -3.19100], [55.96050, -3.18700], [55.95800, -3.18600], [55.95780, -3.19000]]]
+  - year: 1850
+    areas: [[[55.95500, -3.21300], [55.96100, -3.20900], [55.96150, -3.19500], [55.96100, -3.18700], [55.95700, -3.18300], [55.95300, -3.18500], [55.95170, -3.20830],
+             [55.94800, -3.21700], [55.95000, -3.22200]],
+            [[55.96600, -3.20300], [55.96650, -3.19500], [55.96200, -3.19400], [55.96150, -3.20300]],
+            [[55.97200, -3.18600], [55.97300, -3.17600], [55.96500, -3.17300], [55.95900, -3.18000], [55.95800, -3.18500], [55.96500, -3.18500]],
+            [[55.94300, -3.19500], [55.94400, -3.17600], [55.93500, -3.17500], [55.93400, -3.18200], [55.94000, -3.18500]],
+            [[55.94700, -3.21000], [55.94600, -3.20000], [55.94000, -3.20200], [55.94100, -3.21000]],
+            [[55.95700, -3.17200], [55.95800, -3.16500], [55.95400, -3.16400], [55.95300, -3.17200]],
+            [[55.98150, -3.19900], [55.98150, -3.19300], [55.97950, -3.19300], [55.97950, -3.19900]],
+            [[55.95500, -3.11800], [55.95600, -3.10600], [55.95100, -3.10200], [55.94900, -3.11400]],
+            [[55.93100, -3.21400], [55.93150, -3.20800], [55.92600, -3.20800], [55.92550, -3.21300]],
+            [[55.98000, -3.17800], [55.98000, -3.16400], [55.97000, -3.15900], [55.96900, -3.17000]]]
+  - year: 1880
+    areas: [[[55.94800, -3.23000], [55.95000, -3.22200], [55.94600, -3.20800], [55.94000, -3.21500], [55.94100, -3.22800]],
+            [[55.94100, -3.20200], [55.94200, -3.19200], [55.93500, -3.19000], [55.93400, -3.20200]],
+            [[55.93600, -3.19000], [55.93700, -3.17500], [55.92800, -3.17400], [55.92700, -3.18800]],
+            [[55.97200, -3.20500], [55.97300, -3.19400], [55.96600, -3.19300], [55.96500, -3.20300]],
+            [[55.96400, -3.17800], [55.96500, -3.16500], [55.95800, -3.16300], [55.95700, -3.17500]],
+            [[55.97700, -3.21000], [55.97800, -3.20200], [55.97300, -3.20100], [55.97200, -3.20900]],
+            [[55.95500, -3.24300], [55.95600, -3.22700], [55.95000, -3.22500], [55.94800, -3.24000]],
+            [[55.93300, -3.22000], [55.93500, -3.20800], [55.92800, -3.20700], [55.92700, -3.21800]]]
+  - year: 1914
+    areas: [[[55.94200, -3.24500], [55.94700, -3.23000], [55.94000, -3.21800], [55.93200, -3.22300], [55.93000, -3.24000], [55.93600, -3.24800]],
+            [[55.93500, -3.21000], [55.93600, -3.17600], [55.92200, -3.17000], [55.91900, -3.19000], [55.92100, -3.21500], [55.92800, -3.22300]],
+            [[55.96200, -3.23200], [55.96300, -3.21200], [55.95700, -3.21500], [55.95600, -3.23000]],
+            [[55.96600, -3.16800], [55.96800, -3.15000], [55.96100, -3.14800], [55.95600, -3.15400], [55.95700, -3.16500]],
+            [[55.98200, -3.23500], [55.98200, -3.21500], [55.97300, -3.21200], [55.97200, -3.23200]],
+            [[55.95600, -3.12000], [55.95700, -3.10000], [55.94800, -3.08500], [55.94400, -3.09000], [55.94800, -3.11000]],
+            [[55.93600, -3.17400], [55.93700, -3.16200], [55.92600, -3.16000], [55.92500, -3.17200]]]
+  - year: 1939
+    areas: [[[55.96500, -3.16000], [55.96600, -3.13000], [55.95400, -3.12500], [55.95300, -3.14500], [55.95800, -3.15500]],
+            [[55.93900, -3.14500], [55.94000, -3.11500], [55.92800, -3.11000], [55.92600, -3.13500], [55.93300, -3.15000]],
+            [[55.97600, -3.25000], [55.97700, -3.22500], [55.96500, -3.22500], [55.96300, -3.25000]],
+            [[55.93800, -3.28000], [55.93900, -3.24500], [55.92800, -3.24500], [55.92600, -3.27500]],
+            [[55.96200, -3.27500], [55.96300, -3.24500], [55.95200, -3.24300], [55.95100, -3.27000]],
+            [[55.92000, -3.23500], [55.92200, -3.19000], [55.90800, -3.19500], [55.90800, -3.23000]],
+            [[55.92400, -3.17000], [55.92500, -3.14500], [55.91000, -3.14500], [55.91000, -3.17000]],
+            [[55.94800, -3.30500], [55.95000, -3.28000], [55.93500, -3.28000], [55.93300, -3.30500]],
+            # Corstorphine, a village until the station of 1902, grew into a suburb between the wars.
+            [[55.94400, -3.29000], [55.94500, -3.27000], [55.93800, -3.26800], [55.93700, -3.28800]]]
+  - year: 1965
+    areas: [[[55.98200, -3.28000], [55.98000, -3.24500], [55.96800, -3.24500], [55.96600, -3.28000]],
+            [[55.96800, -3.30000], [55.96600, -3.27500], [55.95200, -3.27500], [55.95000, -3.30000]],
+            [[55.93200, -3.32000], [55.93300, -3.27500], [55.91600, -3.27000], [55.91400, -3.31500]],
+            [[55.91500, -3.25500], [55.91600, -3.20000], [55.90000, -3.20500], [55.90000, -3.25500]],
+            [[55.91600, -3.15500], [55.91700, -3.12000], [55.90200, -3.12000], [55.90100, -3.15500]],
+            [[55.93300, -3.12000], [55.93400, -3.09500], [55.92200, -3.09500], [55.92100, -3.12000]]]
+
+# Areas where a fire or a war ended most houses at once. Most of an area was built again within `until`, and `rebuilt`
+# is the share of lots that were. The English burned the town in 1385 and for days in May 1544. The Great Fire of
+# 1700 burned the lands around Parliament Close, and the Great Fire of November 1824 the south side of the High Street
+# from Parliament Square to the Tron. The areas are estimates.
+fires:
+  - {year: 1385, until: 1400, rebuilt: 0.9, area: *oldtown}
+  - {year: 1544, until: 1556, rebuilt: 0.95, area: *oldtown}
+  - {year: 1544, until: 1556, rebuilt: 0.9, area: *leith}
+  - {year: 1700, until: 1710, rebuilt: 0.9, area: [[55.94930, -3.19150], [55.94920, -3.18950], [55.94830, -3.18950], [55.94840, -3.19150]]}
+  - {year: 1824, until: 1830, rebuilt: 0.85, area: [[55.94945, -3.19050], [55.94975, -3.18780], [55.94900, -3.18760], [55.94860, -3.19020]]}
+
+# Villages around the town, with the share of their lots built on in each year, until the city swallowed them.
+villages:
+  - {name: Dean Village, at: [55.95200, -3.21750], radius: 120, levels: &mill [[1150, 0], [1300, 0.3], [1700, 0.45], [1850, 0.55], [1900, 0]]}
+  - {name: Stockbridge, at: [55.95930, -3.20800], radius: 160, levels: [[1600, 0], [1700, 0.25], [1780, 0.45], [1830, 0]]}
+  - {name: Canonmills, at: [55.96280, -3.19800], radius: 140, levels: *mill}
+  - {name: Silvermills, at: [55.95850, -3.20450], radius: 110, levels: [[1500, 0], [1600, 0.3], [1800, 0.4], [1830, 0]]}
+  - {name: Broughton, at: [55.95880, -3.18950], radius: 150, levels: [[1150, 0], [1300, 0.25], [1600, 0.35], [1780, 0.4], [1810, 0]]}
+  - {name: Calton, at: [55.95420, -3.17950], radius: 120, levels: [[1450, 0], [1550, 0.3], [1700, 0.45], [1800, 0]]}
+  - {name: Restalrig, at: [55.96080, -3.15720], radius: 150, levels: [[1150, 0], [1300, 0.3], [1560, 0.35], [1600, 0.2], [1900, 0.3], [1930, 0]]}
+  - {name: Duddingston, at: [55.94170, -3.14650], radius: 150, levels: [[1150, 0], [1300, 0.3], [1750, 0.4], [1900, 0.45], [1950, 0]]}
+  - {name: Newhaven, at: [55.98050, -3.19550], radius: 150, levels: [[1500, 0], [1510, 0.3], [1700, 0.45], [1850, 0]]}
+  - {name: Portobello, at: [55.95300, -3.11000], radius: 200, levels: [[1750, 0], [1790, 0.2], [1830, 0.4], [1880, 0]]}
+  - {name: Musselburgh, at: [55.94200, -3.05400], radius: 380, levels: [[1100, 0], [1250, 0.3], [1544, 0.4], [1550, 0.2], [1650, 0.45], [1850, 0.55], [1900, 0.6], [1950, 0]]}
+  - {name: Fisherrow, at: [55.94600, -3.06500], radius: 200, levels: [[1300, 0], [1500, 0.3], [1800, 0.45], [1900, 0]]}
+  - {name: Inveresk, at: [55.93700, -3.05000], radius: 160, levels: [[1100, 0], [1300, 0.3], [1700, 0.4], [1950, 0]]}
+  - {name: Dalkeith, at: [55.89350, -3.06800], radius: 380, levels: [[1150, 0], [1300, 0.3], [1600, 0.45], [1800, 0.55], [1900, 0.6], [1950, 0]]}
+  - {name: Lasswade, at: [55.88500, -3.12300], radius: 200, levels: [[1200, 0], [1400, 0.3], [1800, 0.4], [1950, 0]]}
+  - {name: Loanhead, at: [55.87700, -3.15000], radius: 220, levels: [[1600, 0], [1700, 0.25], [1850, 0.45], [1950, 0]]}
+  - {name: Liberton, at: [55.91350, -3.15900], radius: 160, levels: [[1150, 0], [1300, 0.3], [1800, 0.35], [1950, 0]]}
+  - {name: Gilmerton, at: [55.90500, -3.13200], radius: 180, levels: [[1300, 0], [1500, 0.3], [1800, 0.4], [1950, 0]]}
+  - {name: Colinton, at: [55.90950, -3.25500], radius: 160, levels: [[1150, 0], [1300, 0.3], [1800, 0.35], [1950, 0]]}
+  - {name: Slateford, at: [55.92600, -3.24300], radius: 130, levels: [[1500, 0], [1700, 0.3], [1850, 0.4], [1930, 0]]}
+  - {name: Morningside, at: [55.92800, -3.21000], radius: 130, levels: [[1650, 0], [1750, 0.25], [1850, 0]]}
+  - {name: Corstorphine, at: [55.94100, -3.28100], radius: 220, levels: [[1150, 0], [1300, 0.3], [1500, 0.4], [1800, 0.45], [1914, 0]]}
+  - {name: Gogar, at: [55.94300, -3.33500], radius: 130, levels: [[1150, 0], [1300, 0.3], [1700, 0.3], [1900, 0.2], [2000, 0]]}
+  - {name: Cramond, at: [55.97850, -3.29950], radius: 160, levels: [[1150, 0], [1300, 0.3], [1700, 0.4], [1800, 0.45], [1950, 0]]}
+  - {name: Davidson's Mains, at: [55.96500, -3.27200], radius: 150, levels: [[1700, 0], [1800, 0.3], [1900, 0.4], [1939, 0]]}
+  - {name: Granton, at: [55.98050, -3.22300], radius: 150, levels: [[1838, 0], [1850, 0.3], [1914, 0]]}
+  - {name: South Queensferry, at: [55.99000, -3.39500], radius: 220, levels: [[1150, 0], [1350, 0.3], [1700, 0.45], [1900, 0.5], [1960, 0]]}
+  - {name: Burntisland, at: [56.06000, -3.23500], radius: 320, levels: [[1150, 0], [1550, 0.3], [1700, 0.45], [1900, 0.55], [1960, 0.6], [2024, 0.6]]}
+  - {name: Kinghorn, at: [56.07000, -3.17500], radius: 260, levels: [[1150, 0], [1300, 0.3], [1700, 0.4], [1900, 0.5], [2024, 0.55]]}
+  - {name: Aberdour, at: [56.05500, -3.29800], radius: 220, levels: [[1150, 0], [1300, 0.3], [1700, 0.4], [1900, 0.5], [2024, 0.55]]}
+  - {name: Prestonpans, at: [55.95800, -2.98300], radius: 260, levels: [[1300, 0], [1500, 0.3], [1700, 0.45], [1900, 0.5], [1960, 0]]}
+  - {name: Bonnyrigg, at: [55.87300, -3.10500], radius: 200, levels: [[1700, 0], [1800, 0.3], [1900, 0.45], [1960, 0]]}
+
+# Waters of earlier ages. Each piece of land in `fills` was water until its year: the lochs that were drained and the
+# land won from the Firth of Forth for the docks of Leith and Granton. `dug` are waters of today that were dug or
+# dammed later, with the year from which they held water. The areas are estimates.
+fills:
+  # The Nor' Loch in the valley north of the Castle Rock, dammed as a defence about 1460 and drained from 1759; its west
+  # end stayed a marsh until the gardens were laid out from 1816.
+  - {name: Nor' Loch (east), year: 1763, from: 1460, area: [[55.95130, -3.19700], [55.95230, -3.19200], [55.95270, -3.18850], [55.95220, -3.18800], [55.95140, -3.19050], [55.95050, -3.19500],
+                                                             [55.95030, -3.19700]]}
+  - {name: Nor' Loch (west), year: 1817, from: 1460, area: [[55.95080, -3.20650], [55.95140, -3.20200], [55.95130, -3.19700], [55.95030, -3.19700], [55.94990, -3.20000], [55.94980, -3.20350],
+                                                             [55.95000, -3.20600]]}
+  # The Burgh Loch, which Thomas Hope drained from 1722 to make the Meadows.
+  - {name: Burgh Loch, year: 1740, flat: true, area: [[55.94330, -3.19900], [55.94420, -3.19300], [55.94370, -3.18500], [55.94220, -3.18300], [55.94080, -3.18700], [55.94080, -3.19500], [55.94180, -3.19950]]}
+  # The docks and the land won from the sea at Granton, Newhaven and Leith: what is land today north of the shore of
+  # about 1800, in strips by the year each part was land. The old shore and the years are estimates.
+  - {name: Granton Harbour, year: 1845, area: [[55.9785, -3.25], [55.97888, -3.2424], [55.97935, -3.2348], [55.97985, -3.2272], [55.98027, -3.2196], [55.98065, -3.212], [56.0, -3.212], [56.0, -3.25]]}
+  - {name: The shore of Wardie and Trinity, year: 1960, area: [[55.98065, -3.212], [55.98079, -3.2092], [55.98093, -3.2064], [55.98103, -3.2036], [55.98108, -3.2008], [55.98114, -3.198], [56.0, -3.198], [56.0, -3.212]]}
+  - {name: Western Harbour and its breakwaters, year: 1995, area: [[55.98114, -3.198], [55.9812, -3.1951], [55.98086, -3.1922], [55.98052, -3.1893], [55.98017, -3.1864], [55.97996, -3.1835], [56.0, -3.1835], [56.0, -3.198]]}
+  - {name: East and West Old Docks, paved: true, year: 1817, area: [[55.97996, -3.1835], [55.9799, -3.1815], [55.97984, -3.1795], [55.97975, -3.1775], [55.97955, -3.1755], [55.97935, -3.1735], [56.0, -3.1735], [56.0, -3.1835]]}
+  - {name: Victoria and Albert Docks, paved: true, year: 1869, area: [[55.97935, -3.1735], [55.97918, -3.1718], [55.97901, -3.1701], [55.97871, -3.1684], [55.97841, -3.1667], [55.9781, -3.165], [56.0, -3.165], [56.0, -3.1735]]}
+  - {name: Edinburgh Dock, paved: true, year: 1881, area: [[55.9781, -3.165], [55.97774, -3.163], [55.97738, -3.161], [55.97703, -3.159], [55.97669, -3.157], [55.97635, -3.155], [56.0, -3.155], [56.0, -3.165]]}
+  - {name: The east sands of Leith, year: 1940, area: [[55.97635, -3.155], [55.97567, -3.151], [55.9749, -3.147], [55.9741, -3.143], [55.97315, -3.139], [55.97175, -3.135], [56.0, -3.135], [56.0, -3.155]]}
+  - {name: Seafield, year: 1975, area: [[55.97175, -3.135], [55.97014, -3.1304], [55.9679, -3.1258], [55.9656, -3.1212], [55.96288, -3.1166], [55.96, -3.112], [56.0, -3.112], [56.0, -3.135]]}
+  - {name: Imperial Dock, paved: true, year: 1898, area: [[55.98350, -3.17350], [55.98350, -3.15500], [56.00000, -3.15500], [56.00000, -3.17350]]}
+dug:
+  - {name: St Margaret's Loch, from: 1857, osm: [w4943978]}
+  - {name: Dunsapie Loch, from: 1844, osm: [w4943956]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The Castle Esplanade, from: 1753, to: now, area: [[55.94900, -3.19840], [55.94920, -3.19600], [55.94870, -3.19590], [55.94850, -3.19830]]}
+  - {name: Parliament Square, from: 1640, to: now, area: [[55.94935, -3.19120], [55.94930, -3.19020], [55.94895, -3.19020], [55.94900, -3.19120]]}
+  - {name: The Grassmarket, from: 1477, to: now, area: [[55.94770, -3.19780], [55.94790, -3.19460], [55.94750, -3.19440], [55.94725, -3.19770]]}
+  - {name: St Andrew Square, from: 1772, to: now, area: [[55.95460, -3.19410], [55.95480, -3.19250], [55.95390, -3.19220], [55.95370, -3.19380]]}
+  - {name: Charlotte Square, from: 1800, to: now, area: [[55.95210, -3.20830], [55.95240, -3.20660], [55.95140, -3.20620], [55.95120, -3.20790]]}
+  - {name: George Square, from: 1766, to: now, area: [[55.94370, -3.18960], [55.94390, -3.18760], [55.94280, -3.18740], [55.94260, -3.18940]]}
+
+# Grass and rock where nobody built houses, in the years they were kept open: the king's park around Arthur's Seat,
+# walled by James V, and Calton Hill. Unlike squares, they are not paved.
+open:
+  - {name: Holyrood Park, from: 1541, to: now, area: [[55.95350, -3.16900], [55.95000, -3.16200], [55.94500, -3.15000], [55.93800, -3.15300], [55.93700, -3.16200], [55.94200, -3.17000],
+                                                         [55.94900, -3.17200]]}
+  - {name: Calton Hill, from: 1720, to: now, area: [[55.95600, -3.18300], [55.95550, -3.18000], [55.95420, -3.17950], [55.95380, -3.18250], [55.95450, -3.18400]]}
+
+# Parks of today without the trees of a park: Holyrood Park around Arthur's Seat.
+bare: [w41663265]
+
+# Gardens and open land that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The gardens of Holyrood Abbey, spread: 220, from: 1200, to: 1570, area: [[55.95400, -3.17200], [55.95420, -3.16900], [55.95320, -3.16850], [55.95300, -3.17150]]}
+  - {name: The palace gardens of Holyrood, spread: 240, from: 1570, to: now, area: [[55.95400, -3.17150], [55.95420, -3.16800], [55.95300, -3.16750], [55.95250, -3.17000]]}
+  - {name: The Physic Garden, spread: 160, from: 1675, to: 1820, area: [[55.95220, -3.18950], [55.95250, -3.18800], [55.95200, -3.18780], [55.95180, -3.18930]]}
+  - {name: The gardens of George Heriot's, spread: 220, from: 1660, to: now, area: [[55.94560, -3.19650], [55.94540, -3.19300], [55.94470, -3.19300], [55.94480, -3.19650]]}
+  - {name: Queen Street Gardens, spread: 200, from: 1820, to: now, area: [[55.95620, -3.20600], [55.95720, -3.19400], [55.95650, -3.19380], [55.95560, -3.20580]]}
+  - {name: The Royal Botanic Garden, spread: 160, from: 1823, to: now, area: [[55.96720, -3.21300], [55.96780, -3.20400], [55.96350, -3.20300], [55.96300, -3.21200]]}
+# Trees in the yards and kailyards behind the houses of the old town, and in the orchards and parks of its edges.
+orchards: [[55.95300, -3.21000], [55.95500, -3.17000], [55.94300, -3.17500], [55.94200, -3.20500]]
+forests:
+  - {name: The woods of Corstorphine Hill, from: 1000 BCE, to: now, area: [[55.95800, -3.27700], [55.95700, -3.26800], [55.94700, -3.26600], [55.94600, -3.27500]]}
+  - {name: The woods of Craiglockhart, from: 1000 BCE, to: now, area: [[55.92700, -3.24000], [55.92600, -3.23200], [55.92100, -3.23300], [55.92200, -3.24100]]}
+  - {name: The woods of the Braid Hills, from: 1000 BCE, to: 1600, area: [[55.92000, -3.20500], [55.91800, -3.18000], [55.91000, -3.18000], [55.91200, -3.20500]]}
+  - {name: The forest of Drumselch, from: 1000 BCE, to: 1400, area: [[55.94000, -3.20000], [55.94000, -3.16500], [55.92500, -3.16500], [55.92500, -3.20000]]}
+
+# Walls and ramparts. `points` are lines drawn by hand; `osm` takes the lines of pieces that stand from the map.
+walls:
+  # Ramparts of earth and stone around the Iron Age forts on Arthur's Seat.
+  - {name: Rampart of the fort on Arthur's Seat, from: 600 BCE, to: now, width: 8, height: 2.5, surface: bank,
+     points: [[55.94560, -3.15480], [55.94650, -3.15280], [55.94560, -3.15080], [55.94410, -3.15200], [55.94420, -3.15420], [55.94560, -3.15480]]}
+  - {name: Rampart of Dunsapie fort, from: 600 BCE, to: now, width: 6, height: 2, surface: bank,
+     points: [[55.94740, -3.15350], [55.94780, -3.15200], [55.94720, -3.15120], [55.94660, -3.15230], [55.94740, -3.15350]]}
+  - {name: Rampart of Din Eidyn, from: 400, to: 1100, width: 6, height: 3, surface: bank,
+     points: [[55.94935, -3.20190], [55.94915, -3.20020], [55.94885, -3.19920], [55.94825, -3.19900], [55.94805, -3.20050], [55.94855, -3.20215], [55.94935, -3.20190]]}
+  # The walls of the castle along the edge of the rock, of timber at first and of stone from the 14th century.
+  - {name: Walls of Edinburgh Castle, from: 1100, to: 1360, width: 3, height: 4, surface: wood,
+     points: [[55.94944, -3.20191], [55.94922, -3.20090], [55.94901, -3.19983], [55.94883, -3.19939], [55.94874, -3.19848], [55.94827, -3.19844], [55.94811, -3.19912],
+              [55.94797, -3.19916], [55.94803, -3.20045], [55.94797, -3.20124], [55.94852, -3.20218], [55.94890, -3.20254], [55.94944, -3.20191]]}
+  - {name: Walls of Edinburgh Castle, from: 1360, to: now, width: 3, height: 9, surface: quartzite, towers: 60, tower: [4, 7, 2], around: [55.94860, -3.20050],
+     points: [[55.94944, -3.20191], [55.94922, -3.20090], [55.94901, -3.19983], [55.94883, -3.19939], [55.94874, -3.19848], [55.94827, -3.19844], [55.94811, -3.19912],
+              [55.94797, -3.19916], [55.94803, -3.20045], [55.94797, -3.20124], [55.94852, -3.20218], [55.94890, -3.20254], [55.94944, -3.20191]]}
+  # The King's Wall of about 1450 south of the High Street, and the Flodden Wall begun after the battle of 1513,
+  # finished about 1560, with the Telfer Wall added from 1628 to take in Heriot's ground.
+  - {name: King's Wall, from: 1450, to: 1560, width: 2, height: 6, surface: quartzite, towers: 90, tower: [4, 5, 2], around: [55.94950, -3.19100],
+     points: [[55.94830, -3.19830], [55.94860, -3.19500], [55.94870, -3.19200], [55.94880, -3.18900], [55.94930, -3.18500], [55.95000, -3.18450]]}
+  - {name: Flodden Wall, from: 1514, to: 1770, width: 1.5, height: 7, surface: quartzite, towers: 90, tower: [4, 5, 2], around: [55.94850, -3.19100], beside: Flodden Wall,
+     points: [[55.94800, -3.19900], [55.94771, -3.19809], [55.94730, -3.19785], [55.94620, -3.19700], [55.94600, -3.19450], [55.94601, -3.19276], [55.94590, -3.18950],
+              [55.94640, -3.18700], [55.94760, -3.18450], [55.94814, -3.18302], [55.94903, -3.18311], [55.94927, -3.18398], [55.94996, -3.18442], [55.95050, -3.18440],
+              [55.95150, -3.18550], [55.95220, -3.18750]]}
+  - {name: Flodden Wall, from: 1514, to: now, width: 2, height: 5, surface: quartzite, osm: [w28920775, w60613192, w60712800, w285907899, w292183376, w292183377]}
+  - {name: Telfer Wall, from: 1636, to: now, width: 2, height: 5, surface: quartzite, osm: [w60612100, w60613191]}
+  # Leith's walls of earth with eight bastions, raised by the French in 1548 and slighted after the siege of 1560.
+  - {name: Fortifications of Leith, from: 1548, to: 1561, width: 16, height: 6, surface: rampart, ditch: 14, around: [55.97300, -3.17000],
+     points: [[55.97600, -3.17950], [55.97300, -3.17800], [55.97000, -3.17550], [55.96880, -3.17150], [55.97000, -3.16550], [55.97300, -3.16300], [55.97550, -3.16400],
+              [55.97700, -3.16700], [55.97650, -3.17100]]}
+  # The Roman forts' walls of turf and then stone.
+  - {name: Walls of Cramond fort, from: 142, to: 230, width: 3, height: 4.5, surface: quartzite, towers: 40, tower: [4, 4, 2], around: [55.97805, -3.29975],
+     points: [[55.97900, -3.30080], [55.97890, -3.29860], [55.97710, -3.29870], [55.97720, -3.30090], [55.97900, -3.30080]]}
+  - {name: Walls of Inveresk fort, from: 142, to: 162, width: 5, height: 3.5, surface: bank,
+     points: [[55.93780, -3.04920], [55.93790, -3.04700], [55.93620, -3.04690], [55.93610, -3.04910], [55.93780, -3.04920]]}
+aqueducts: []
+
+# Bridges over the valleys. Those that stand come from the map by name, with their years; `rebuilt` gives a second span.
+valley_bridges:
+  - {name: North Bridge, osm_name: North Bridge, from: 1772, to: now, width: 22, span: 25, rebuilt: 1897}
+  - {name: South Bridge, osm_name: South Bridge, from: 1788, to: now, width: 18, span: 9}
+  - {name: Regent Bridge, osm_name: Waterloo Place, from: 1819, to: now, width: 18, span: 15}
+  - {name: George IV Bridge, osm_name: George IV Bridge, from: 1836, to: now, width: 15, span: 12}
+  - {name: Waverley Bridge, osm_name: Waverley Bridge, from: 1873, to: now, width: 20, span: 20}
+  - {name: Dean Bridge, osm_name: Queensferry Road, from: 1831, to: now, width: 12, span: 30, near: [55.95300, -3.21430]}
+# Bridges that are gone, by their middle, compass direction and length.
+bridges: []
+bridge_years: {}
+
+# Streets drawn by hand. Today's streets are the map's.
+streets:
+  - {name: The Roman road to Cramond, from: 142, to: 450, width: 6, surface: earth,
+     points: [[55.97800, -3.29970], [55.97300, -3.29000], [55.96500, -3.27500], [55.95500, -3.25000], [55.94500, -3.22500], [55.93800, -3.19500], [55.93500, -3.16500], [55.93700, -3.12000],
+              [55.93700, -3.04800]]}
+  - {name: The High Street and the Canongate, from: 1130, to: 1880, width: 12, surface: earth,
+     points: [[55.94885, -3.19800], [55.94920, -3.19500], [55.94955, -3.19150], [55.95000, -3.18800], [55.95040, -3.18460], [55.95120, -3.18100], [55.95200, -3.17750], [55.95270, -3.17380]]}
+  - {name: The Easter Road to Leith, from: 1300, to: 1800, width: 7, surface: earth,
+     points: [[55.95450, -3.17300], [55.95800, -3.16700], [55.96300, -3.16500], [55.96800, -3.16700], [55.97200, -3.17000]]}
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: North Bridge, year: 1772, width: 22}
+  - {street: South Bridge, year: 1788, width: 20}
+  - {street: George IV Bridge, year: 1836, width: 18}
+  - {street: Victoria Street, year: 1834, width: 14}
+  - {street: Johnston Terrace, year: 1830, width: 14}
+  - {street: Cockburn Street, year: 1859, width: 14}
+  - {street: Chambers Street, year: 1871, width: 25}
+  - {street: Jeffrey Street, year: 1872, width: 16}
+  - {street: St Mary's Street, year: 1869, width: 16}
+  - {street: Blackfriars Street, year: 1871, width: 14}
+  - {street: Market Street, year: 1870, width: 14}
+  - {street: Holyrood Road, year: 1860, width: 16}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Firth of Forth, at: [55.99500, -3.20000], kind: water, from: 1000 BCE, to: now}
+  - {name: Firth of Forth, at: [56.01500, -3.32000], kind: water, from: 1000 BCE, to: now}
+  - {name: Nor' Loch, at: [55.95100, -3.19700], kind: water, from: 1460, to: 1763}
+  - {name: Burgh Loch, at: [55.94250, -3.19100], kind: water, from: 1000 BCE, to: 1740}
+  - {name: Duddingston Loch, at: [55.94050, -3.15500], kind: water, from: 1000 BCE, to: now}
+  - {name: Castle Rock, at: [55.94860, -3.20060], kind: hill, from: 1000 BCE, to: 1100}
+  - {name: Arthur's Seat, at: [55.94410, -3.16180], kind: hill, from: 1000 BCE, to: now}
+  - {name: Salisbury Crags, at: [55.94750, -3.16600], kind: hill, from: 1000 BCE, to: now}
+  - {name: Calton Hill, at: [55.95520, -3.18200], kind: hill, from: 1000 BCE, to: now}
+  - {name: Blackford Hill, at: [55.92400, -3.19400], kind: hill, from: 1000 BCE, to: now}
+  - {name: Corstorphine Hill, at: [55.95200, -3.27200], kind: hill, from: 1000 BCE, to: now}
+  - {name: Braid Hills, at: [55.91400, -3.20000], kind: hill, from: 1000 BCE, to: now}
+  - {name: Pentland Hills, at: [55.87800, -3.23000], kind: hill, from: 1000 BCE, to: now}
+  - {name: Craiglockhart Hill, at: [55.92400, -3.23700], kind: hill, from: 1000 BCE, to: now}
+  - {name: Cramond Island, at: [55.99800, -3.29700], kind: hill, from: 1000 BCE, to: now}
+  - {name: Inchkeith, at: [56.03300, -3.13500], kind: hill, from: 1000 BCE, to: now}
+  - {name: Din Eidyn, at: [55.94860, -3.20060], kind: quarter, from: 500, to: 950}
+  - {name: Cramond, at: [55.97800, -3.29900], kind: quarter, from: 142, to: now}
+  - {name: Old Town, at: [55.94980, -3.18900], kind: quarter, from: 1767, to: now}
+  - {name: Edinburgh, at: [55.94980, -3.18900], kind: quarter, from: 1130, to: 1767}
+  - {name: Canongate, at: [55.95200, -3.17800], kind: quarter, from: 1140, to: now}
+  - {name: Grassmarket, at: [55.94750, -3.19600], kind: quarter, from: 1477, to: now}
+  - {name: Cowgate, at: [55.94860, -3.18700], kind: quarter, from: 1400, to: now}
+  - {name: New Town, at: [55.95420, -3.20000], kind: quarter, from: 1770, to: now}
+  - {name: Stockbridge, at: [55.95930, -3.20800], kind: quarter, from: 1700, to: now}
+  - {name: Dean Village, at: [55.95200, -3.21750], kind: quarter, from: 1150, to: now}
+  - {name: West End, at: [55.94950, -3.21300], kind: quarter, from: 1820, to: now}
+  - {name: Southside, at: [55.94450, -3.18400], kind: quarter, from: 1770, to: now}
+  - {name: Tollcross, at: [55.94300, -3.20400], kind: quarter, from: 1800, to: now}
+  - {name: Bruntsfield, at: [55.93800, -3.20500], kind: quarter, from: 1850, to: now}
+  - {name: Marchmont, at: [55.93500, -3.19500], kind: quarter, from: 1876, to: now}
+  - {name: Morningside, at: [55.92800, -3.21000], kind: quarter, from: 1700, to: now}
+  - {name: Newington, at: [55.93700, -3.17800], kind: quarter, from: 1820, to: now}
+  - {name: Grange, at: [55.93300, -3.18500], kind: quarter, from: 1850, to: now}
+  - {name: Dalry, at: [55.94200, -3.22000], kind: quarter, from: 1860, to: now}
+  - {name: Gorgie, at: [55.93700, -3.23300], kind: quarter, from: 1870, to: now}
+  - {name: Fountainbridge, at: [55.94300, -3.20800], kind: quarter, from: 1820, to: now}
+  - {name: Abbeyhill, at: [55.95600, -3.17000], kind: quarter, from: 1700, to: now}
+  - {name: Broughton, at: [55.95880, -3.18950], kind: quarter, from: 1150, to: now}
+  - {name: Canonmills, at: [55.96280, -3.19800], kind: quarter, from: 1150, to: now}
+  - {name: Inverleith, at: [55.96600, -3.21300], kind: quarter, from: 1700, to: now}
+  - {name: Comely Bank, at: [55.96000, -3.22000], kind: quarter, from: 1880, to: now}
+  - {name: Leith, at: [55.97300, -3.17000], kind: quarter, from: 1140, to: now}
+  - {name: North Leith, at: [55.97800, -3.18000], kind: quarter, from: 1300, to: now}
+  - {name: Newhaven, at: [55.98050, -3.19550], kind: quarter, from: 1505, to: now}
+  - {name: Trinity, at: [55.97600, -3.20500], kind: quarter, from: 1850, to: now}
+  - {name: Granton, at: [55.98000, -3.22300], kind: quarter, from: 1838, to: now}
+  - {name: Pilton, at: [55.97200, -3.23500], kind: quarter, from: 1930, to: now}
+  - {name: Muirhouse, at: [55.97500, -3.26000], kind: quarter, from: 1955, to: now}
+  - {name: Davidson's Mains, at: [55.96500, -3.27200], kind: quarter, from: 1700, to: now}
+  - {name: Murrayfield, at: [55.94700, -3.24000], kind: quarter, from: 1860, to: now}
+  - {name: Corstorphine, at: [55.94100, -3.28100], kind: quarter, from: 1150, to: now}
+  - {name: Sighthill, at: [55.92300, -3.29000], kind: quarter, from: 1950, to: now}
+  - {name: Wester Hailes, at: [55.91500, -3.28500], kind: quarter, from: 1970, to: now}
+  - {name: Colinton, at: [55.90950, -3.25500], kind: quarter, from: 1150, to: now}
+  - {name: Oxgangs, at: [55.90800, -3.22300], kind: quarter, from: 1955, to: now}
+  - {name: Liberton, at: [55.91350, -3.15900], kind: quarter, from: 1150, to: now}
+  - {name: Craigmillar, at: [55.93200, -3.12800], kind: quarter, from: 1930, to: now}
+  - {name: Duddingston, at: [55.94170, -3.14650], kind: quarter, from: 1150, to: now}
+  - {name: Portobello, at: [55.95300, -3.11000], kind: quarter, from: 1760, to: now}
+  - {name: Restalrig, at: [55.96080, -3.15720], kind: quarter, from: 1150, to: now}
+  - {name: Lochend, at: [55.96200, -3.16300], kind: quarter, from: 1930, to: now}
+  - {name: Musselburgh, at: [55.94200, -3.05400], kind: quarter, from: 1150, to: now}
+  - {name: Inveresk, at: [55.93700, -3.04900], kind: quarter, from: 142, to: now}
+  - {name: Dalkeith, at: [55.89350, -3.06800], kind: quarter, from: 1150, to: now}
+  - {name: South Queensferry, at: [55.99000, -3.39000], kind: quarter, from: 1150, to: now}
+  - {name: Burntisland, at: [56.06000, -3.23500], kind: quarter, from: 1150, to: now}
+  - {name: Kinghorn, at: [56.07000, -3.17500], kind: quarter, from: 1150, to: now}

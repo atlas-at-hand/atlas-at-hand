@@ -624,6 +624,23 @@ describe('shapes', () => {
     expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true }, 'ruin')).toBeLessThan(4);
   });
 
+  it('builds the mosques and tombs of banco of Timbuktu as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 260], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 260;
+    };
+    const sankore: Shape = { kind: 'sahel', width: 30, depth: 30, height: 6, court: [12, 12], towers: [{ at: [0, -9], side: 7, height: 15 }] };
+    expect(top(sankore)).toBeCloseTo(15, 0);
+    // Without a tower the pinnacles of the buttresses stand a little above the walls.
+    const tomb: Shape = { kind: 'sahel', width: 6, depth: 6, height: 3.5, tomb: true };
+    expect(top(tomb)).toBeGreaterThan(3.5);
+    expect(top(tomb)).toBeLessThan(5.5);
+    // A tomb pulled down is a ring of low walls.
+    expect(top(tomb, 'ruin')).toBeLessThan(2.5);
+  });
+
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
     // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
     const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
