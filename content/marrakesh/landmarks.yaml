@@ -1,0 +1,384 @@
+# The landmarks of Marrakesh, with the recipe each one is drawn from (web/src/city/landmarks.ts and fez.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap, and places without one are read from the map to within some tens of metres. A mosque's front looks away
+# from Mecca. The Almohad mosques face south, as the Koutoubia does, so their fronts look north; mosques of the 19th
+# century face east. Sizes are published ones where the articles give them, or those of today's outline. The plans of
+# the Almoravid buildings, of most buildings that are gone and of the royal palace, which nobody may enter, are estimates.
+# The mosques, schools and shrines use Fez's kinds (jamaa, riad, tannery), in the ochre of Marrakesh.
+
+# The Almoravid town
+- {id: ksar-el-hajar, name: Ksar el-Hajar, at: [31.62555, -7.99380], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 8, square: true, towers: [[31.62625, -7.99460, 10, 10], [31.62625, -7.99300, 10, 10], [31.62490, -7.99300, 10, 10], [31.62490, -7.99460, 10, 10]]},
+   phases: [[1070, 1150, whole]], built: "1070",
+   text: "The fortress of stone that Abu Bakr ibn Umar built to hold the treasury when he founded the city. Part of its wall has been dug up north of the Koutoubia. Its size is an estimate.", wiki: Fortifications_of_Marrakesh}
+- {id: ali-palace, name: Palace of Ali ibn Yusuf, at: [31.62560, -7.99200], turn: 340, rank: 3, evidence: inferred,
+   shape: {kind: riad, width: 80, depth: 60, height: 9, court: [40, 28], colour: ochre, roofs: flat, pool: true},
+   phases: [[1126, 1147, whole], [1147, 1160, ruin]], built: "finished in 1126",
+   text: "The palace that Ali ibn Yusuf built next to the Ksar el-Hajar, in the style of al-Andalus. The Almohads pulled it down to build the Koutoubia. Its plan is an estimate.", wiki: Koutoubia_Mosque}
+- {id: ben-youssef-mosque, name: Ben Youssef Mosque, osm: r1770462, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 64, depth: 64, height: 9, court: [40, 30], aisles: 3, colour: ochre, minaret: {at: [-28, 28], height: 40, side: 8}},
+   phases: [[1132, 1147, whole, {kind: jamaa, width: 120, depth: 80, height: 10, court: [50, 30], aisles: 9, colour: ochre, minaret: {at: [-50, 30], height: 35, side: 7}}],
+     [1147, 1565, ruin, {kind: jamaa, width: 120, depth: 80, height: 10, colour: ochre}],
+     [1565, 1819, whole, {kind: jamaa, width: 70, depth: 60, height: 9, court: [34, 24], colour: ochre, minaret: {at: [-28, 26], height: 30, side: 7}}], [1820, now, whole]],
+   built: "Almoravid, finished between 1120 and 1132, rebuilt in the 1560s and from about 1815 to 1820",
+   text: "Ali ibn Yusuf's great mosque, 120 by 80 metres, the largest of the Almoravid empire, around which the city grew. Abandoned under the Almohads, it was rebuilt by Abdallah al-Ghalib and again under Moulay Slimane, facing east this time. Its plan before 1820 is an estimate.", wiki: Ben_Youssef_Mosque}
+- {id: qubba, name: Almoravid Qubba, osm: w614070192, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 7.3, depth: 5.5, height: 6, colour: brick, domes: [{at: [0, 0], diameter: 5.5, top: 12, style: ribbed}]},
+   phases: [[1125, now, whole]], built: "under Ali ibn Yusuf, who ruled from 1106 to 1142",
+   text: "A domed pavilion over a basin, most likely part of the ablutions of the Almoravid mosque. It is one of the few Almoravid buildings left. Over half of it lay buried under 7 to 8 metres of later ground until it was dug out.", wiki: Almoravid_Qubba}
+
+# The Almohad capital
+- {id: koutoubia, name: Koutoubia Mosque, osm: r12255861, turn: 339, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 90, depth: 62, height: 11, court: [45, 23], aisles: 6, nave: 8, colour: ochre, minaret: {at: [40, 31], height: 77, side: 12.8}},
+   phases: [[1158, 1195, whole, {kind: jamaa, width: 90, depth: 62, height: 11, court: [45, 23], aisles: 6, nave: 8, colour: ochre, minaret: {at: [40, 31], height: 62, side: 12.8}}], [1195, now, whole]],
+   built: "1158, its minaret finished about 1195",
+   text: "The second Almohad mosque of Abd al-Mu'min, built beside the first, which faced a little wrong. Its prayer hall has 17 aisles under green tiled roofs. The minaret of stone, 77 metres to its finial, is the tallest in the city and the model of the Giralda in Seville and the Hassan Tower in Rabat.", wiki: Koutoubia_Mosque}
+- {id: koutoubia-first, name: First Koutoubia Mosque, at: [31.62448, -7.99375], turn: 335, rank: 4, evidence: excavated,
+   shape: {kind: jamaa, width: 90, depth: 60, height: 11, court: [45, 22], aisles: 6, nave: 8, colour: ochre},
+   phases: [[1157, 1200, whole], [1200, now, ruin]], built: "begun in 1147, in use by 1157",
+   text: "The first mosque of the Almohads, on the ruins of the Almoravid palace. When it was left is debated, and its foundations have been dug up north of the mosque that stands.", wiki: Koutoubia_Mosque}
+- {id: kasbah-mosque, name: Kasbah Mosque, osm: r3241532, turn: 350, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 70, depth: 70, height: 9, court: [46, 40], aisles: 3, colour: ochre, minaret: {at: [-30, 30], height: 37, side: 8.8}},
+   phases: [[1190, now, whole]], built: "1185 to 1190, repaired after an explosion between 1562 and 1574",
+   text: "The mosque of Ya'qub al-Mansur's Kasbah, where the caliph prayed. Its court takes up most of it, split into five. The carved panels of its minaret became the model for later minarets in the Maghreb.", wiki: Kasbah_Mosque_(Marrakesh)}
+- {id: bab-agnaou, name: Bab Agnaou, at: [31.61835, -7.98935], turn: 350, rank: 1, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 10, height: 10}, phases: [[1190, now, whole]], built: "about 1188 or 1190",
+   text: "The ceremonial gate of the Kasbah, of carved blue stone, rare in a city of earth. Its two towers and vaulted passage are gone.", wiki: Bab_Agnaou}
+- {id: menara-pavilion, name: Menara Pavilion, osm: w126609154, turn: 210, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 13, depth: 13, height: 9, colour: ochre, roofs: flat, pyramid: {at: [0, 0], side: 13, top: 16}},
+   phases: [[1580, 1700, whole, {kind: jamaa, width: 12, depth: 12, height: 8, colour: ochre, roofs: flat, pyramid: {at: [0, 0], side: 12, top: 14}}], [1700, 1870, ruin], [1870, now, whole]],
+   built: "1870, on the ruins of a Saadian one",
+   text: "A pavilion of two storeys under a green pyramid roof beside the basin of the Menara, which Muhammad IV built in 1870. With the Atlas behind it, it is one of the best-known views of Marrakesh.", wiki: Menara_gardens}
+- {id: dar-al-hana, name: Dar al-Hana, at: [31.59125, -7.97690], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: riad, width: 36, depth: 24, height: 7, court: [16, 10], colour: ochre, roofs: flat},
+   phases: [[1580, 1710, whole, {kind: riad, width: 80, depth: 60, height: 9, court: [44, 30], colour: ochre, roofs: flat, pool: true}], [1710, 1860, ruin, {kind: riad, width: 80, depth: 60, height: 9, court: [44, 30], colour: ochre}],
+     [1860, 1975, ruin], [1975, now, whole]],
+   built: "Saadian, rebuilt in the mid-19th century and again in the 1970s or 1980s",
+   text: "The pleasure palace on the south side of the great basin of the Agdal. Ahmad al-Mansur's palace around a long pool was plundered by Moulay Ismail. Its sizes are estimates.", wiki: Agdal_Gardens}
+
+# The Marinids and the Saadians
+- {id: ben-salah, name: Ben Salah Mosque, at: [31.62930, -7.98275], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 42, height: 8, court: [18, 14], aisles: 4, colour: ochre, minaret: {at: [-15, 17], height: 25, side: 5}},
+   phases: [[1321, now, whole]], built: "1318 to 1321",
+   text: "One of the few Marinid buildings of the city, built while Fez was the capital. Its minaret is covered in green tiles.", wiki: Ben_Salah_Mosque}
+- {id: jazuli, name: Zawiya of al-Jazuli, osm: w44013496, turn: 350, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 46, depth: 40, height: 8, court: [18, 12], colour: ochre, pyramid: {at: [12, -10], side: 12, top: 18}, minaret: {at: [-18, 15], height: 22, side: 4}},
+   phases: [[1524, now, whole]], built: "about 1523 and 1524, restored under Muhammad ibn Abdallah",
+   text: "The shrine of the Sufi al-Jazuli, one of the Seven Saints of Marrakesh, whose body the Saadian Ahmad al-'Araj brought from Afoughal.", wiki: Zawiya_of_al-Jazuli}
+- {id: bab-doukkala-mosque, name: Bab Doukkala Mosque, osm: w131426764, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 56, depth: 52, height: 9, court: [29, 30], aisles: 4, nave: 6, colour: ochre, minaret: {at: [24, 22], height: 28, side: 6}},
+   phases: [[1571, now, whole]], built: "1557 or 1558 to about 1571",
+   text: "The mosque of Lalla Mas'uda, mother of Ahmad al-Mansur, for a new quarter on the ground the Jews left for the Mellah.", wiki: Bab_Doukkala_Mosque}
+- {id: mouassine, name: Mouassine Mosque, osm: r1770466, turn: 350, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 46, depth: 42, height: 9, court: [22, 18], aisles: 4, nave: 6, colour: ochre, minaret: {at: [-20, 18], height: 19, side: 5}},
+   phases: [[1572, now, whole]], built: "1562 or 1563 to 1572 or 1573",
+   text: "A Friday mosque of Abdallah al-Ghalib, with a library, a bath and a school, for the new quarter of Mouassine. Its minaret is short and plain.", wiki: Mouassine_Mosque}
+- {id: mouassine-fountain, name: Mouassine Fountain, at: [31.62985, -7.98975], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 14, depth: 5, height: 6, style: arches}, phases: [[1572, now, whole]], built: "with the mosque, 1562 to 1573",
+   text: "A street fountain of three basins under carved cedar, for people and for animals.", wiki: Mouassine_Fountain}
+- {id: shrob-ou-shouf, name: Shrob ou Shouf Fountain, at: [31.63350, -7.98770], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 8, depth: 3, height: 6, style: arches}, phases: [[1590, now, whole]], built: "attributed to the reign of Ahmad al-Mansur",
+   text: "\"Drink and look\": a fountain under a carved cedar canopy north of the Ben Youssef Mosque.", wiki: Shrob_ou_Shouf_Fountain}
+- {id: ben-youssef-madrasa, name: Ben Youssef Madrasa, osm: r1770461, turn: 268, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 43, height: 11, court: [17, 21], aisles: 1, colour: ochre, roofs: green},
+   phases: [[1345, 1560, whole, {kind: jamaa, width: 26, depth: 26, height: 9, court: [12, 10], aisles: 1, colour: ochre, roofs: green}], [1565, now, whole]], built: "1564 or 1565, on the site of a Marinid madrasa of Abu al-Hasan",
+   text: "The school of Abdallah al-Ghalib beside the Ben Youssef Mosque, the largest in the Maghreb in its time. Students lived in small rooms around its court of carved cedar, plaster and tiles, with a long pool in the middle. The Marinid school before it is an estimate.", wiki: Ben_Youssef_Madrasa}
+- {id: saadian-tombs, name: Saadian Tombs, osm: r15662474, turn: 350, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 20, height: 8, colour: ochre, roofs: green, pyramid: {at: [-6, 0], side: 10, top: 14}},
+   phases: [[1574, 1600, whole, {kind: jamaa, width: 14, depth: 12, height: 7, colour: ochre, roofs: green, pyramid: {at: [0, 0], side: 8, top: 12}}], [1600, now, whole]],
+   built: "the eastern tomb 1557 to 1574, the western from the 1590s",
+   text: "The burial ground of the Saadian sultans behind the Kasbah Mosque. Ahmad al-Mansur lies in the Chamber of the Twelve Columns. Moulay Ismail walled it off, and it was opened again in 1917.", wiki: Saadian_Tombs}
+- {id: mellah-synagogue, name: Lazama Synagogue, at: [31.61950, -7.98105], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 22, depth: 18, height: 8, court: [8, 6], colour: white, roofs: flat}, phases: [[1560, now, whole]],
+   built: "traditionally 1492, which is not confirmed; the Mellah dates from 1558",
+   text: "The synagogue of the Jews expelled from Spain, around a court with a tiled fountain. Its present form comes from a restoration.", wiki: Lazama_Synagogue}
+- {id: el-badi, name: El Badi Palace, osm: r3241554, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: riad, width: 150, depth: 128, height: 9, court: [135, 110], colour: ochre, roofs: flat},
+   phases: [[1593, 1700, whole, {kind: riad, width: 150, depth: 128, height: 12, court: [135, 110], colour: ochre, roofs: green}], [1700, now, ruin]],
+   built: "1578 to the 1590s, stripped by Moulay Ismail around 1707 and 1708",
+   text: "\"The Incomparable\", the palace of Ahmad al-Mansur, paid for with the ransom after the Battle of the Three Kings. Around a court of 135 by 110 metres lay a pool of 90 metres and four sunken gardens. Moulay Ismail carried its marble and tiles to Meknes, and its walls of earth stand bare.", wiki: El_Badi_Palace}
+- {id: el-badi-pool, name: Pool of El Badi, at: [31.61820, -7.98560], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: basin, width: 90, depth: 20, height: 1}, phases: [[1593, 1710, whole], [1710, 1960, whole, {kind: basin, width: 90, depth: 20, height: 1, dry: true}], [1960, now, whole]],
+   built: "with the palace",
+   text: "The great pool in the middle of the court of El Badi. When it was dry and filled again is an estimate.", wiki: El_Badi_Palace}
+- {id: royal-palace, name: Arsat an-Nil, at: [31.61500, -7.98450], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: riad, width: 100, depth: 150, height: 9, court: [70, 130], colour: white, roofs: green},
+   phases: [[1190, 1269, whole, {kind: riad, width: 110, depth: 90, height: 10, court: [60, 44], colour: ochre, roofs: green, pool: true}], [1269, 1560, ruin, {kind: riad, width: 110, depth: 90, height: 10, court: [60, 44], colour: ochre}],
+     [1560, 1765, whole, {kind: riad, width: 110, depth: 90, height: 10, court: [60, 44], colour: ochre, roofs: green, pool: true}], [1765, now, whole]],
+   built: "the palace founded by the Almohads, rebuilt by the Saadians and under Muhammad ibn Abdallah, finished in the 1760s",
+   text: "The largest riad garden of Marrakesh, about 130 by 70 metres, in the middle of the royal palace, the Dar al-Makhzen. The palace is a residence of the king and closed, so its halls, and all of it before the 1760s, are an estimate.", wiki: Royal_Palace_of_Marrakesh}
+- {id: green-palace, name: Green Palace, at: [31.61670, -7.98390], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: riad, width: 90, depth: 56, height: 9, court: [36, 22], colour: white, roofs: green}, phases: [[1765, now, whole]],
+   built: "under Muhammad ibn Abdallah, finished in the 1760s",
+   text: "Al-Qasr al-Akhdar, the halls of the palace north of the Arsat an-Nil around two courts with white walls, south-east of El Badi. Its plan here is an estimate.", wiki: Royal_Palace_of_Marrakesh}
+- {id: dar-kebira, name: Dar al-Kebira, at: [31.61380, -7.98460], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: riad, width: 100, depth: 60, height: 9, court: [50, 30], colour: white, roofs: green, pool: true}, phases: [[1765, now, whole]],
+   built: "under Muhammad ibn Abdallah, finished in the 1760s",
+   text: "The Great House south of the Arsat an-Nil, one great court with three smaller ones, once with a pool of six sides. Its plan here is an estimate.", wiki: Royal_Palace_of_Marrakesh}
+- {id: qubbat-suwayra, name: Qubbat as-Suwayra, at: [31.60820, -7.98560], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 14, depth: 14, height: 10, colour: ochre, roofs: flat, pyramid: {at: [0, 0], side: 14, top: 17}}, phases: [[1765, now, whole]],
+   built: "most likely the 1760s",
+   text: "A pavilion over the wall at the southern end of the Grand Mechouar, under a green pyramid roof, from which the sultan watched ceremonies on one side and the gardens on the other. Its place here is approximate.", wiki: Royal_Palace_of_Marrakesh}
+- {id: berrima, name: Berrima Mosque, osm: w253094440, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 38, depth: 52, height: 8, court: [35, 30], aisles: 3, colour: ochre, minaret: {at: [16, 24], height: 24, side: 5}},
+   phases: [[1780, now, whole]], built: "under Muhammad ibn Abdallah, who ruled from 1757 to 1790",
+   text: "A royal mosque between the palace and the Mellah. Its court served as a square for the sultan. A grenade was thrown at Mohammed Ben Aarafa here in 1954.", wiki: Berrima_Mosque}
+- {id: sidi-bel-abbes, name: Zawiya of Sidi Bel Abbes, at: [31.64060, -7.98920], turn: 350, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 60, depth: 50, height: 9, court: [26, 16], colour: ochre, pyramid: {at: [14, -12], side: 14, top: 22}, minaret: {at: [-24, 20], height: 26, side: 5}},
+   phases: [[1210, 1605, whole, {kind: jamaa, width: 20, depth: 20, height: 7, colour: ochre, pyramid: {at: [0, 0], side: 10, top: 14}}], [1605, now, whole]],
+   built: "around the tomb of 1204, its oldest parts early 17th century, rebuilt in 1720 and 1756",
+   text: "The shrine of the city's patron saint, Abu al-Abbas al-Sabti, who taught charity and died in 1204. It lay outside the northern gate until Muhammad ibn Abdallah walled in its quarter.", wiki: Zawiya_of_Sidi_Bel_Abbes}
+- {id: qadi-ayyad, name: Tomb of Qadi Ayyad, osm: r3393948, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 36, height: 8, court: [12, 10], colour: ochre, pyramid: {at: [6, -8], side: 9, top: 15}}, phases: [[1700, now, whole]],
+   built: "for a scholar who died in 1149; the shrine's date is a guess",
+   text: "The shrine of Qadi Ayyad of Ceuta, judge and writer, one of the Seven Saints, near Bab Aylan.", wiki: Seven_Saints_of_Marrakesh}
+- {id: souhaili, name: Tomb of al-Suhayli, osm: w759444138, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 12, depth: 12, height: 6, colour: white, roofs: flat, pyramid: {at: [0, 0], side: 9, top: 13}}, phases: [[1700, now, whole]],
+   built: "for a scholar who died in 1185; the shrine's date is a guess",
+   text: "The tomb of Imam al-Suhayli, the last of the Seven Saints that pilgrims visit, by Bab er-Robb.", wiki: Seven_Saints_of_Marrakesh}
+
+# Gates of the medina and the Kasbah
+- {id: bab-doukkala, name: Bab Doukkala, osm: w126153361, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 20, depth: 16, height: 10}, phases: [[1127, now, whole]], built: "about 1126",
+   text: "The north-western gate of the Almoravid walls, between two massive towers, with its bent passage unchanged.", wiki: Bab_Doukkala}
+- {id: bab-el-khemis, name: Bab el-Khemis, at: [31.64010, -7.98395], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 12, height: 9}, phases: [[1127, now, whole]], built: "Almoravid",
+   text: "The north-eastern gate, first called Bab Fes, named after the Thursday market held outside it.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-debbagh, name: Bab Debbagh, at: [31.63300, -7.97525], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 14, height: 10}, phases: [[1127, now, whole]], built: "about 1126",
+   text: "The Gate of the Tanners, with the most winding passage of all the gates, beside the tanneries.", wiki: Bab_Debbagh}
+- {id: bab-aylan, name: Bab Aylan, at: [31.62760, -7.97185], turn: 80, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 12, height: 9}, phases: [[1127, now, whole]], built: "Almoravid",
+   text: "The southern of the two eastern gates, where the Almoravids beat off the Almohads in the battle of al-Buhayra in 1130.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-aghmat, name: Bab Aghmat, at: [31.61970, -7.97265], turn: 110, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 12, height: 9}, phases: [[1127, now, whole]], built: "about 1126",
+   text: "The south-eastern gate, named after Aghmat, the earlier capital of the Almoravids, which lay this way.", wiki: Bab_Aghmat}
+- {id: bab-er-robb, name: Bab er-Robb, at: [31.61775, -7.99055], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 12, height: 9}, phases: [[1190, now, whole]], built: "Almohad, or later by another account",
+   text: "The only gate in a corner of the walls, beside Bab Agnaou, where the road to the mountains leaves the city.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-makhzen, name: Bab el-Makhzen, at: [31.62420, -8.00010], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 10, height: 9}, phases: [[1127, now, whole]], built: "Almoravid",
+   text: "A western gate between octagonal towers, named after the Almoravid palace that lay inside it.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-larissa, name: Bab Larissa, osm: w126153255, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 12, depth: 10, height: 9}, phases: [[1127, now, whole]], built: "Almoravid",
+   text: "The Gate of the Bride, once Bab ar-Raha, the other western gate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-taghzout, name: Bab Taghzout, at: [31.63790, -7.99080], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 6, height: 8}, phases: [[1127, 1780, whole, {kind: bab, width: 18, depth: 14, height: 9}], [1780, now, whole]], built: "Almoravid",
+   text: "The northern gate of the city between two square towers, until Muhammad ibn Abdallah walled in the quarter of Sidi Bel Abbes beyond it. Only an archway over the street is left. Its place here is approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-berrima, name: Bab Berrima, at: [31.61895, -7.98395], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 8, height: 8}, phases: [[1580, now, whole]], built: "Saadian",
+   text: "The gate between the medina and the Kasbah at the south end of the Place des Ferblantiers.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-ksiba, name: Bab Ksiba, at: [31.61270, -7.98885], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 8, height: 8}, phases: [[1765, now, whole]], built: "Alaouite, a guess",
+   text: "A small western gate of the Kasbah, once the gate of a little kasbah that guarded the Grand Mechouar. Its date and place here are approximate.", wiki: Bab_Ksiba}
+- {id: bab-ahmar, name: Bab Ahmar, osm: w1447124273, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 16, depth: 12, height: 10}, phases: [[1780, now, whole]], built: "under Muhammad ibn Abdallah",
+   text: "The Red Gate, the eastern way into the mechouars before the palace, with a guardhouse and a terrace for light guns.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-jdid, name: Bab Jdid, osm: w126302969, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 8, height: 8}, phases: [[1925, now, whole]], built: "in the 20th century",
+   text: "The New Gate by the Mamounia, a recent opening in the western walls for a road.", wiki: Fortifications_of_Marrakesh}
+
+- {id: bab-nkob, name: Bab Nkob, osm: w126153254, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 8, depth: 8, height: 9}, phases: [[1930, now, whole]], built: "under the protectorate, between 1912 and 1956",
+   text: "A gap cut in the walls under the French to join the medina to Guéliz, between two towers.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-qchich, name: Bab Qchich, at: [31.63690, -7.97920], turn: 30, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 8, depth: 6, height: 7}, phases: [[1930, now, whole]], built: "recent, a guess",
+   text: "A modest arch for a road between Bab el-Khemis and Bab Debbagh, named after the man who owned the garden nearby. Its date and place are approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-sharia, name: Bab ash-Shari'a, at: [31.61770, -7.99285], turn: 220, rank: 4, evidence: inferred,
+   shape: {kind: bab, width: 14, depth: 12, height: 9}, phases: [[1183, 1700, whole], [1700, now, ruin]], built: "1183",
+   text: "The Gate of Justice, the main south-western gate, moved here in August and September 1183 when Ya'qub al-Mansur pushed the wall south. The mausoleum of al-Suhayli blocks it today. Outside it lay the open prayer ground and a hippodrome.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-shkiru, name: Bab Shkiru, at: [31.61720, -7.98260], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 8, height: 8}, phases: [[1885, now, whole]], built: "under Moulay Hassan, who ruled from 1873 to 1894",
+   text: "A gate at the north-eastern corner of the royal palace, named after the qadi who built it. Its place here is approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-akhdar, name: Bab al-Akhdar, osm: w1447124276, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 12, depth: 8, height: 10}, phases: [[1765, now, whole]], built: "under Muhammad ibn Abdallah, a guess",
+   text: "The Green Gate, the main entrance of the royal palace from the Inner Mechouar. That this outline is it is a guess.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-tla-ou-habet, name: Bab Tla ou Habet, at: [31.61170, -7.98420], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 14, depth: 10, height: 11}, phases: [[1765, now, whole]], built: "under Muhammad ibn Abdallah, repaired under Moulay Hassan",
+   text: "\"Climb and descend\": a gate on the west side of the Inner Mechouar with a passage on top of the wall from the palace to the Agdal. Its place here is approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-ighli, name: Bab Ighli, at: [31.60950, -7.99080], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 10, depth: 8, height: 8}, phases: [[1765, now, whole]], built: "a guess",
+   text: "A gate west of the Grand Mechouar, named after the mason who built the first one, with the cemetery of Sidi Amara to the south. Its date and place are approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: chtouka-minaret, name: Minaret of Derb Chtouka, at: [31.60990, -7.98820], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 8, depth: 8, height: 4, colour: ochre, roofs: flat, minaret: {at: [0, 0], height: 20, side: 5}}, phases: [[1770, now, whole]],
+   built: "18th century, under Muhammad ibn Abdallah",
+   text: "The minaret of a mosque that is gone, with a green pyramid roof and a small wooden balcony, beside a gate on the edge of the Grand Mechouar. Its place here is approximate.", wiki: Fortifications_of_Marrakesh}
+- {id: bab-moussoufa, name: Bab Moussoufa, at: [31.63690, -7.99640], turn: 320, rank: 4, evidence: inferred,
+   shape: {kind: bab, width: 12, depth: 10, height: 8}, phases: [[1127, 1700, whole]], built: "Almoravid",
+   text: "An Almoravid gate named after a Berber tribe, thought to have stood in the north-western corner of the city. Where and how long it stood are unknown.", wiki: Fortifications_of_Marrakesh}
+- {id: dar-bayda, name: Dar al-Bayda, at: [31.60250, -7.98100], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 60, depth: 110, height: 9, court: [36, 36], colour: white, roofs: green, pool: true}, phases: [[1780, now, whole]],
+   built: "18th century, enlarged by Moulay Hassan in the late 19th",
+   text: "The main palace of the Agdal, three courts in a row from north to south within its own wall. Two pavilion towers with green pyramid roofs and an eight-sided kiosk, the Dome of the Spoils, rise in the middle court. Its place here is approximate.", wiki: Agdal_Gardens}
+
+# Palaces and houses of the 19th and 20th centuries
+- {id: dar-moulay-ali, name: Dar Moulay Ali, at: [31.62445, -7.99460], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 34, depth: 30, height: 9, court: [14, 12], colour: ochre, roofs: green}, phases: [[1825, now, whole]], built: "the 1820s",
+   text: "A house built for a qaid of the Chiadma beside the Koutoubia, which Muhammad IV gave to his brother Moulay Ali. It holds the French consulate.", wiki: Dar_Moulay_Ali}
+- {id: bahia, name: Bahia Palace, osm: r7117612, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: riad, width: 110, depth: 80, height: 9, court: [50, 30], colour: ochre, roofs: flat, pool: true},
+   phases: [[1867, 1896, whole, {kind: riad, width: 60, depth: 50, height: 8, court: [34, 26], colour: ochre, roofs: flat, pool: true}], [1897, now, whole]],
+   built: "begun in the 1860s by Si Musa, enlarged from 1894 to 1900 by Ba Ahmed",
+   text: "The palace of two grand viziers, about 150 rooms on almost 2 hectares. Its Grand Courtyard of 50 by 30 metres is paved in Carrara marble. Lyautey lived here from 1912.", wiki: Bahia_Palace}
+- {id: bahia-garden, name: Bahia Palace, at: [31.62190, -7.98310], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 60, depth: 50, height: 8, court: [44, 36], colour: ochre, roofs: green}, phases: [[1867, now, whole]], built: "1866 and 1867",
+   text: "The oldest part of the palace of Si Musa, a garden riad between two great halls.", wiki: Bahia_Palace}
+- {id: dar-si-said, name: Dar Si Said, osm: w42839736, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 56, depth: 48, height: 9, court: [28, 22], colour: ochre, roofs: flat, pool: true}, phases: [[1900, now, whole]], built: "1894 to 1900",
+   text: "The palace of Si Sa'id, brother of Ba Ahmed, a museum since 1930 or 1932 and of weaving and carpets since 2018.", wiki: Dar_Si_Said}
+- {id: marrakech-museum, name: Marrakech Museum, osm: r4627685, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 44, depth: 40, height: 10, court: [24, 20], colour: ochre, roofs: flat}, phases: [[1905, now, whole]],
+   built: "late 19th or early 20th century",
+   text: "Dar Menebhi, the palace of Mehdi al-Mnebhi, minister of war from 1900 to 1908, a museum since 1997.", wiki: Marrakech_Museum}
+- {id: dar-el-bacha, name: Dar el Bacha, at: [31.63000, -7.99270], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 64, depth: 50, height: 9, court: [30, 24], colour: ochre, roofs: green, pool: true}, phases: [[1910, now, whole]], built: "about 1910",
+   text: "The palace of Thami El Glaoui, pasha of Marrakesh for almost the whole protectorate, where he held lavish receptions for his foreign guests.", wiki: Thami_El_Glaoui}
+- {id: tanneries, name: Tanneries of Bab Debbagh, at: [31.63360, -7.97850], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tannery, width: 60, depth: 30, rows: 6, columns: 14}, phases: [[1130, now, whole]], built: "here since the Almoravids",
+   text: "The tanneries by the eastern walls, whose goatskins tanned with sumac became the \"Moroccan leather\" of Europe. Their size is today's.", wiki: Bab_Debbagh}
+
+# The protectorate and today
+- {id: mamounia, name: La Mamounia, osm: w126306410, turn: 340, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 30, height: 17, courts: 1, wing: 14, storey: 3.4, colour: plaster, roof: flat}, phases: [[1929, now, whole]],
+   built: "planned in 1923, opened in 1929",
+   text: "The hotel of Henri Prost and Antoine Marchisio in the 18th-century garden of Moulay Mamoun, a mix of Art Deco and Marrakshi design. Churchill painted in its gardens.", wiki: La_Mamounia}
+- {id: majorelle, name: Majorelle Villa, osm: w131716196, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: block, width: 20, depth: 12, height: 9, style: plaster}, phases: [[1931, now, whole]], built: "1931",
+   text: "The Cubist villa that Paul Sinoir designed for the painter Jacques Majorelle, in the garden he planted from 1923. Yves Saint Laurent and Pierre Bergé saved it in the 1980s, and it holds the Berber Museum.", wiki: Majorelle_Garden}
+- {id: ysl-museum, name: Yves Saint Laurent Museum, osm: w672043449, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 44, depth: 36, height: 8, style: brick}, phases: [[2017, now, whole]], built: "2017",
+   text: "The museum of the fashion designer next to the Majorelle Garden, opened in 2017.", wiki: Majorelle_Garden}
+- {id: old-station, name: Old railway station, at: [31.63030, -8.01650], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 14, height: 9, style: plaster}, phases: [[1923, now, whole]], built: "1923",
+   text: "The terminus of the protectorate's railway on the Avenue Hassan II.", wiki: Marrakesh_railway_station}
+- {id: station, name: Marrakesh railway station, osm: w320961247, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 110, depth: 50, height: 16, style: arches}, phases: [[2008, now, whole]], built: "2008",
+   text: "The new station beside the old one, opened in 2008, with a great hall under a Moroccan gateway.", wiki: Marrakesh_railway_station}
+- {id: harti, name: Stade El Harti, osm: w126302986, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 170, width: 120, height: 10, field: [105, 68]}, phases: [[1950, now, whole]], built: "a guess",
+   text: "The old stadium of the city for football and athletics, for 10,000 people. The article on it gives no date.", wiki: Stade_El_Harti}
+- {id: grand-stade, name: Grand Stade de Marrakech, osm: w387508076, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 290, width: 240, height: 34, field: [105, 68], roof: true}, phases: [[2011, now, whole]], built: "opened in January 2011",
+   text: "The stadium of 45,240 seats north of the city, where matches of the 2014 Club World Cup and the 2025 Africa Cup of Nations were played.", wiki: Grand_Stade_de_Marrakech}
+
+# Shrines and the Seven Saints
+- {id: lalla-zahra, name: Tomb of Lalla Zahra, osm: w328777817, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 5, colour: white, domes: [{at: [0, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1600, now, whole]],
+   built: "a guess",
+   text: "The small domed tomb of a holy woman beside the Koutoubia. Its date is a guess.", wiki: Koutoubia_Mosque}
+- {id: sidi-youssef, name: Zawiya of Sidi Youssef Ben Ali, at: [31.61610, -7.96790], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 30, height: 7, court: [12, 10], colour: white, roofs: flat, pyramid: {at: [6, -6], side: 9, top: 14}}, phases: [[1700, now, whole]],
+   built: "for a saint who died in 1196; the shrine's date is a guess",
+   text: "The shrine of Yusuf ibn Ali, a leper who lived in a cave outside Bab Aghmat and became the first of the Seven Saints that pilgrims visit. Its place and date here are approximate.", wiki: Seven_Saints_of_Marrakesh}
+- {id: sidi-abdelaziz, name: Zawiya of Sidi Abdelaziz, osm: w758439830, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 8, depth: 6, height: 7, colour: ochre, roofs: green, pyramid: {at: [0, 0], side: 6, top: 11}}, phases: [[1550, now, whole]],
+   built: "for a saint who died in 1508; the shrine's date is a guess",
+   text: "The shrine of Abd al-Aziz al-Tabba'a, a disciple of al-Jazuli, north of the Mouassine Mosque. Its date is an estimate.", wiki: Seven_Saints_of_Marrakesh}
+- {id: ghazwani, name: Zawiya of Sidi el-Ghazwani, at: [31.62720, -7.99060], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 26, depth: 24, height: 7, court: [10, 8], colour: ochre, roofs: green, pyramid: {at: [4, -5], side: 9, top: 14}, minaret: {at: [-9, 8], height: 18, side: 4}}, phases: [[1560, now, whole]],
+   built: "for a saint who died in 1528; the shrine's date is a guess",
+   text: "The shrine of Abdallah al-Ghazwani, called Moulay el-Ksour, just north-west of Jemaa el-Fnaa. Its size and date are estimates.", wiki: Seven_Saints_of_Marrakesh}
+- {id: sidi-jabr, name: Tomb of Sidi Jabr, osm: w755654849, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 5, colour: white, domes: [{at: [0, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A small saint's tomb near Bab Debbagh, one of many in the medina. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: sidi-amara, name: Tomb of Sidi Amara, osm: w759444136, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 10, depth: 11, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A saint's tomb by the road south of the Kasbah. Its date is a guess.", wiki: Kasbah_of_Marrakesh}
+- {id: lalla-fatima, name: Tomb of Lalla Fatima al-Nasiriya, osm: w759444137, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 7, depth: 7, height: 5, colour: white, domes: [{at: [0, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "The tomb of a holy woman west of the Kasbah. Its date is a guess.", wiki: Kasbah_of_Marrakesh}
+- {id: sidi-bou-amar, name: Tomb of Sidi Bou Amar, osm: w758755656, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 7, depth: 6, height: 5, colour: white, domes: [{at: [0, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A small saint's tomb in the north-west of the medina. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: sidi-barbouchi, name: Tomb of Sidi Barbouchi, osm: w755946162, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 5, colour: white, domes: [{at: [0, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A small saint's tomb near Bab el-Khemis. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: sidi-ali, name: Tomb of Sidi Ali Bel Kasim, osm: w1349808882, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 9, depth: 9, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A saint's tomb west of the Koutoubia. Its date is a guess.", wiki: Koutoubia_Mosque}
+
+# More of the medina, the Mellah and the Kasbah
+- {id: kharbouch, name: Kharbouch Mosque, at: [31.62610, -7.98935], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 20, depth: 18, height: 7, colour: ochre, roofs: flat, minaret: {at: [-7, 6], height: 18, side: 4}}, phases: [[1800, 2023, whole], [2023, now, ruin]],
+   built: "a guess",
+   text: "The small mosque whose minaret looked over Jemaa el-Fnaa until it fell in the earthquake of September 2023. Its date and size are estimates.", wiki: Jemaa_el-Fnaa}
+- {id: dar-cherifa, name: Dar Cherifa, at: [31.63050, -7.98920], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 16, depth: 16, height: 9, court: [7, 7], colour: ochre, roofs: flat}, phases: [[1570, now, whole]],
+   built: "second half of the 16th century",
+   text: "One of the few houses of the Saadian period left in Marrakesh, with carved plaster and cedar like that of the Ben Youssef Madrasa. Its place here is approximate.", wiki: Dar_Cherifa}
+- {id: jardin-secret, name: Le Jardin Secret, osm: w448190360, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 60, depth: 56, height: 9, court: [48, 44], colour: ochre, roofs: green}, phases: [[1880, now, whole]],
+   built: "rebuilt in the late 19th century on a Saadian plot, restored and opened in 2016",
+   text: "A great house of the 19th century around two gardens, one Islamic and one exotic, in the Mouassine quarter. Its date is approximate.", wiki: Medina_of_Marrakesh}
+- {id: miaara-gate, name: Miâara Jewish Cemetery, at: [31.62110, -7.97990], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 10, depth: 6, height: 5, style: plaster}, phases: [[1560, now, whole]],
+   built: "the cemetery since the 16th century",
+   text: "The Jewish cemetery east of the Mellah, the largest in Morocco, with whitewashed tombs in rows.", wiki: Mellah_of_Marrakesh}
+- {id: rahba-kedima, name: Rahba Kedima, at: [31.62890, -7.98710], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 10, depth: 6, height: 4, style: arches}, phases: [[1560, now, whole]], built: "a market square since the Saadians, a guess",
+   text: "The old market square north of Jemaa el-Fnaa, where spices, wool and baskets are sold. Its age is a guess.", wiki: Medina_of_Marrakesh}
+- {id: palais-moulay-idriss, name: Palais Moulay Idriss, osm: r3241514, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 90, depth: 90, height: 9, court: [40, 36], colour: ochre, roofs: flat}, phases: [[1880, now, whole]], built: "a guess",
+   text: "A great house of the late 19th century north of the Bahia. Its age is a guess.", wiki: Medina_of_Marrakesh}
+- {id: dar-bellarj, name: Dar Bellarj, at: [31.63240, -7.98590], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 20, depth: 18, height: 8, court: [9, 8], colour: ochre, roofs: flat}, phases: [[1930, now, whole]], built: "a guess",
+   text: "A former mansion next to the Ben Youssef Mosque, now a centre for the arts. Its name means House of the Storks. Its date and place are approximate.", wiki: Marrakesh}
+
+# Guéliz, Hivernage and the modern city
+- {id: saints-martyrs, name: Church of the Holy Martyrs, osm: w169660994, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 46, height: 12, towers: 1}, phases: [[1930, now, whole]], built: "in the late 1920s, a guess",
+   text: "The Catholic church of Guéliz, of the French town. Its date is not checked.", wiki: Marrakesh}
+- {id: theatre-royal, name: Théâtre Royal, osm: w325334612, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 60, height: 16, style: arches}, phases: [[2001, now, whole]], built: "about 2001, a guess",
+   text: "The theatre under a dome on the Avenue Mohammed VI. Its date is not checked.", wiki: Marrakesh}
+- {id: palais-des-congres, name: Palais des Congrès, osm: w126303014, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 90, depth: 90, height: 12, style: arches}, phases: [[1989, now, whole]], built: "a guess",
+   text: "The conference centre of Hivernage. Its date is a guess.", wiki: Hivernage}
+- {id: ensemble-artisanal, name: Ensemble Artisanal, osm: r7501122, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 60, depth: 60, height: 7, court: [30, 30], colour: ochre, roofs: flat}, phases: [[1960, now, whole]], built: "a guess",
+   text: "The state market of crafts on the Avenue Mohammed V between the medina and Guéliz. Its date is a guess.", wiki: Marrakesh}
+- {id: airport-t1, name: Marrakesh Menara Airport, osm: w126453868, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 200, depth: 140, height: 14, style: glass}, phases: [[1991, now, whole]], built: "rebuilt in 1991, a guess",
+   text: "The first terminal of the airport south-west of the city. The airport reopened in 1991 after its runway was extended and its buildings refurbished.", wiki: Marrakesh_Menara_Airport}
+- {id: airport-t2, name: Marrakesh Menara Airport, osm: w126453986, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 200, depth: 200, height: 14, style: glass}, phases: [[2005, now, whole]], built: "2005",
+   text: "Terminal 2 of the airport, opened in 2005. With Terminal 1 it has room for nine million passengers a year.", wiki: Marrakesh_Menara_Airport}
+- {id: sidi-chiffaj, name: Tomb of Sidi Ech Chiffaj, osm: w755946163, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 5, depth: 4, height: 4, colour: white, domes: [{at: [0, 0], diameter: 4, top: 7, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A small saint's tomb near the tanneries. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: sidi-ahmed, name: Tomb of Sidi Ahmed Bin Mohammed, osm: w758439829, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 9, depth: 9, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A saint's tomb beside that of Sidi Abdelaziz. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: sidi-sfej, name: Tomb of Sidi Sfej, osm: w572370684, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 8, depth: 8, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]}, phases: [[1700, now, whole]], built: "a guess",
+   text: "A saint's tomb outside the eastern walls. Its date is a guess.", wiki: Medina_of_Marrakesh}
+- {id: bab-doukkala-fountain, name: Fountain of Bab Doukkala, at: [31.63150, -7.99560], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 14, depth: 5, height: 6, style: arches}, phases: [[1571, now, whole]], built: "with the mosque, about 1557 to 1571",
+   text: "The arched fountain and drinking trough on the street north of the Bab Doukkala Mosque, part of its complex with a hammam, a school and a library. Its place here is approximate.", wiki: Bab_Doukkala_Mosque}
+- {id: bab-doukkala-hammam, name: Hammam of Bab Doukkala, at: [31.63140, -7.99520], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 22, depth: 16, height: 6, colour: plaster, domes: [{at: [-4, 0], diameter: 6, top: 9, style: plain}, {at: [5, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1571, now, whole]],
+   built: "with the mosque, about 1557 to 1571",
+   text: "The public bath of the Bab Doukkala Mosque, east of its ablutions house. Its size and place are estimates.", wiki: Bab_Doukkala_Mosque}
+- {id: mouassine-hammam, name: Hammam of Mouassine, at: [31.62960, -7.98990], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 16, height: 6, colour: plaster, domes: [{at: [-4, 0], diameter: 6, top: 9, style: plain}, {at: [5, 0], diameter: 5, top: 8, style: plain}]}, phases: [[1572, now, whole]],
+   built: "with the mosque, 1562 to 1573",
+   text: "The public bath of the Mouassine Mosque's complex. Its size and place are estimates.", wiki: Mouassine_Mosque}
+- {id: daoudiate, name: Great Mosque of Daoudiate, osm: w382539944, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 46, depth: 46, height: 9, court: [18, 14], aisles: 5, colour: white, roofs: green, minaret: {at: [-18, 18], height: 32, side: 5}}, phases: [[1985, now, whole]],
+   built: "a guess, from when its quarter was built",
+   text: "The great mosque of the quarter of Daoudiate north of the medina. Its date is a guess.", wiki: Marrakesh}
+- {id: belbekar, name: Belbekar Mosque, osm: w382539945, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 38, depth: 38, height: 9, court: [14, 12], aisles: 4, colour: white, roofs: green, minaret: {at: [-15, 15], height: 28, side: 5}}, phases: [[1995, now, whole]],
+   built: "a guess, from when its quarter was built",
+   text: "A mosque of the northern quarters. Its date is a guess.", wiki: Marrakesh}
+- {id: ben-qaddour, name: Ben Qaddour Mosque, osm: w240367948, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 26, depth: 28, height: 8, court: [10, 8], aisles: 3, colour: ochre, roofs: flat, minaret: {at: [-10, 11], height: 22, side: 4}}, phases: [[1960, now, whole]],
+   built: "a guess",
+   text: "A mosque of Sidi Youssef Ben Ali, east of the walls. Its date is a guess.", wiki: Sidi_Youssef_Ben_Ali}
+- {id: hotel-de-ville, name: Town hall annex, osm: w288220062, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 56, depth: 56, height: 10, style: arches}, phases: [[1950, now, whole]], built: "a guess",
+   text: "An office of the town hall on the Avenue Mohammed V in Guéliz. Its date is a guess.", wiki: Marrakesh}
+- {id: anouar, name: Anouar Mosque, osm: w127128016, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 56, depth: 56, height: 9, court: [20, 16], aisles: 5, colour: white, roofs: green, minaret: {at: [-22, 22], height: 34, side: 6}}, phases: [[2000, now, whole]],
+   built: "a guess, from when its quarter was built",
+   text: "A large mosque of the northern quarters. Its date is a guess.", wiki: Marrakesh}

@@ -1,0 +1,218 @@
+# The walls, quarters, gardens, basins, palm grove and villages of Marrakesh through time. Places are latitude and
+# longitude. An entry with `osm` takes its outline from that OpenStreetMap feature instead of `area`. The walls that stand
+# are OpenStreetMap's, and the stretches it lacks and the lost walls are drawn by hand and can be wrong by a hundred
+# metres or more. The quarters outside the walls, the groves and the villages are drawn by hand and are approximate.
+# Today's houses come from Overture Maps (pipeline/src/atlas/derivations/marrakesh/modern.py).
+
+river:
+  # The Tensift north of the city and the Issil, which runs past the eastern walls to it, and their branches with a name,
+  # in these widths in metres. Both are dry for much of the year. They are drawn wider than their water, so that they
+  # read as water. Unnamed channels and streams are left out: they are too narrow to show.
+  rivers:
+    - {names: ["Tensift ⵜⴰⵏⵙⵉⴼⵜ تانسيفت", "Río Tensift تانسيفت", "Tensift تانسيفت"], width: 34}
+    - {names: [Oued Issyl, "Oued Issyl ⴰⵙⵉⴼ ⵏ ⵉⵙⵉⵍ"], width: 14}
+    - {names: ["Oued Defla ⴰⵙⵉⴼ ⵏ ⴷⴼⵍⴰ", Oued Rheraya, "Oued Ghmat ⴰⵙⵉⴼ ⵏ ⵖⵯⵎⴰⵜ", "Oued Zat ⴰⵙⵉⴼ ⵏ ⵥⴰⵜ"], width: 14}
+  # Today's ponds and reservoirs that are not basins below came after this year.
+  ponds_from: 1975
+  # The great basins of the gardens, which today's map draws as water, with the years they held it.
+  basins:
+    # The basin of the Menara, 195 by 160 metres, of Abd al-Mu'min in 1157.
+    - {name: Basin of the Menara, osm: w26724094, from: 1157, to: now}
+    # The great basin of the Agdal, now called after the Dar al-Hana, of the Almohads under Abu Ya'qub Yusuf.
+    - {name: Basin of Dar al-Hana, osm: w347995395, from: 1170, to: now}
+    # The second great basin of the Agdal, al-Gharsiyya. Scholars differ on whether it is Almohad or Alaouite. It is
+    # drawn from the restoration of the Agdal in the 19th century.
+    - {name: Basin of al-Gharsiyya, osm: w347995394, from: 1840, to: now}
+    - {name: Basins of the Agdal, osm: w1317853467, from: 1850, to: now}
+    - {name: Basins of the Agdal, osm: w1317853471, from: 1850, to: now}
+
+walls:
+  # The walls of the medina, of rammed earth, which Ali ibn Yusuf built in about 1126 and 1127. A line of the map goes to
+  # the first wall whose `within` holds it. The northern tip around the shrine of Sidi Bel Abbes came under Muhammad
+  # ibn Abdallah in the late 18th century, so it comes first.
+  - {name: Walls of the quarter of Sidi Bel Abbes, from: 1780, to: now, width: 3, height: 7, surface: earth, towers: 14, tower: [4, 8, 2], around: [31.6410, -7.9910],
+     within: [[31.6460, -7.9950], [31.6460, -7.9880], [31.6380, -7.9850], [31.6375, -7.9975]],
+     parts: [[[31.6433, -7.9901], [31.6425, -7.9885], [31.6412, -7.9870], [31.6395, -7.9858]]]}
+  # The old northern line of the walls before that, drawn by hand from the extent of the later quarter. Where it ran is an
+  # estimate.
+  - {name: Old northern wall, from: 1127, to: 1780, width: 3, height: 6, surface: earth, towers: 6, around: [31.6375, -7.9920],
+     points: [[31.6372, -7.9968], [31.6378, -7.9935], [31.6383, -7.9900], [31.6388, -7.9870], [31.6395, -7.9858]]}
+  # The walls of the Kasbah of Ya'qub al-Mansur, of 1185 to 1190, with the palace and the Mechouars to its south.
+  - {name: Walls of the Kasbah, from: 1185, to: now, width: 3, height: 8, surface: earth, towers: 30, tower: [4, 8, 2], around: [31.6150, -7.9870],
+     within: [[31.6195, -7.9925], [31.6195, -7.9850], [31.6128, -7.9835], [31.6100, -7.9840], [31.6065, -7.9860], [31.6065, -7.9900], [31.6110, -7.9915]]}
+  # The walls of the Mellah of 1558, and the palace's along the Agdal, which Muhammad ibn Abdallah extended southwards.
+  - {name: Walls of the Mellah and the palace, from: 1558, to: now, width: 3, height: 7, surface: earth, towers: 12, tower: [4, 7, 2], around: [31.6150, -7.9800],
+     within: [[31.6175, -7.9850], [31.6175, -7.9750], [31.6120, -7.9740], [31.6085, -7.9800], [31.6085, -7.9845], [31.6110, -7.9850]]}
+  # The walls around a graveyard south of the medina, outside Bab er-Robb, of unknown age.
+  - {name: Walls of the cemetery of Bab er-Robb, from: 1700, to: now, width: 2, height: 4, surface: earth, towers: 0, around: [31.6160, -7.9945],
+     within: [[31.6177, -7.9975], [31.6177, -7.9915], [31.6125, -7.9945]]}
+  # The walls of the medina that stand, mended under every dynasty. `parts` fill the gaps of the map.
+  - {name: Walls of the medina, from: 1127, to: now, width: 3, height: 8, surface: earth, towers: 120, tower: [4, 8, 2], around: [31.6300, -7.9860],
+     within: [[31.6440, -7.9940], [31.6410, -7.9820], [31.6330, -7.9720], [31.6250, -7.9690], [31.6180, -7.9720], [31.6140, -7.9760], [31.6180, -7.9900],
+              [31.6175, -7.9985], [31.6270, -8.0060], [31.6320, -8.0030], [31.6380, -7.9990]],
+     parts: [[[31.6286, -8.0006], [31.6292, -7.9996]], [[31.6246, -7.9718], [31.6195, -7.9727], [31.6160, -7.9745], [31.6146, -7.9763]],
+       [[31.6181, -7.9969], [31.6180, -7.9975]]]}
+  # The walls of the Agdal, about 9 km long. Their line is the gardens' outline today, which Muhammad IV completed in the
+  # 1860s. Before that the gardens were smaller and their walls ran inside it, so the outline is too large before then.
+  - {name: Walls of the Agdal, from: 1170, to: now, width: 2.5, height: 6, surface: earth, towers: 40, tower: [3, 6, 2], around: [31.5974, -7.9774], ring: w25487476}
+
+aqueducts: []
+bridges: []
+bridge_years: {}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py), and
+# `walled` keeps them to their walls. All shares before 1912 are estimates, and so are the outlines outside the walls.
+towns:
+  # The camp of the Almoravids and the first town between the Ksar el-Hajar and the mosque of Ali ibn Yusuf, around the
+  # markets. Listed first, so that it wins over the rest of the medina.
+  - {name: Core of Marrakesh, style: old, walled: true,
+     levels: [[1065, 0], [1070, 0.25], [1100, 0.55], [1126, 0.8], [1147, 0.6], [1200, 0.92], [1269, 0.8], [1400, 0.62], [1520, 0.55], [1600, 0.88], [1610, 0.65], [1700, 0.72], [1770, 0.88], [1800, 0.78], [1900, 0.9], [2000, 0.95]],
+     area: [[31.6345, -7.9900], [31.6340, -7.9845], [31.6300, -7.9825], [31.6268, -7.9840], [31.6250, -7.9880], [31.6258, -7.9930], [31.6300, -7.9935]]}
+  # The Kasbah of Ya'qub al-Mansur: palaces, barracks and the houses of the court and its soldiers.
+  - {name: Kasbah, style: kasbah, walled: true,
+     levels: [[1184, 0], [1190, 0.45], [1269, 0.35], [1400, 0.25], [1560, 0.6], [1700, 0.45], [1800, 0.6], [1900, 0.7], [2000, 0.88]],
+     area: [[31.6188, -7.9906], [31.6186, -7.9870], [31.6150, -7.9868], [31.6125, -7.9862], [31.6113, -7.9885], [31.6150, -7.9896]]}
+  # The Mellah, the Jewish quarter beside the palace from 1558. Its outline is approximate.
+  - {name: Mellah, style: mellah, walled: true,
+     levels: [[1557, 0], [1560, 0.5], [1600, 0.85], [1700, 0.92], [1900, 0.97], [2000, 0.9]],
+     area: [[31.6215, -7.9842], [31.6218, -7.9812], [31.6195, -7.9800], [31.6165, -7.9800], [31.6148, -7.9806], [31.6150, -7.9838], [31.6180, -7.9843]]}
+  # The quarter around the shrine of Sidi Bel Abbes, outside the walls until Muhammad ibn Abdallah walled it in.
+  - {name: Sidi Bel Abbes, style: old, walled: true,
+     levels: [[1205, 0], [1210, 0.1], [1600, 0.25], [1780, 0.4], [1800, 0.62], [1950, 0.85], [2000, 0.95]],
+     area: [[31.6438, -7.9928], [31.6440, -7.9902], [31.6412, -7.9870], [31.6395, -7.9858], [31.6385, -7.9890], [31.6378, -7.9945], [31.6390, -7.9958], [31.6420, -7.9930]]}
+  # The rest of the medina inside the Almoravid walls, with large gardens towards the walls.
+  - {name: Medina, style: old, walled: true,
+     levels: [[1065, 0], [1100, 0.1], [1126, 0.28], [1147, 0.22], [1200, 0.58], [1269, 0.5], [1400, 0.35], [1520, 0.3], [1600, 0.65], [1610, 0.45], [1700, 0.5], [1790, 0.72], [1800, 0.6], [1912, 0.75], [1960, 0.9], [2000, 0.95]],
+     area: [[31.6372, -7.9968], [31.6383, -7.9900], [31.6395, -7.9858], [31.6403, -7.9838], [31.6385, -7.9818], [31.6365, -7.9810], [31.6347, -7.9790], [31.6330, -7.9755], [31.6290, -7.9728], [31.6246, -7.9718],
+            [31.6236, -7.9746], [31.6222, -7.9790], [31.6215, -7.9842], [31.6188, -7.9860], [31.6188, -7.9906], [31.6181, -7.9969], [31.6215, -7.9985], [31.6277, -8.0020], [31.6286, -8.0006], [31.6311, -8.0006], [31.6340, -7.9990]]}
+  # Graves outside the gates and inside the walls, with whitewashed tombs among them.
+  - {name: Jewish cemetery, style: tombs, lot: 60, levels: [[1558, 0.04], [1700, 0.25], [1900, 0.45], [2000, 0.55]], osm: w46584518}
+  - {name: Cemetery of Bab er-Robb, style: tombs, lot: 60, levels: [[1200, 0.04], [1500, 0.2], [1800, 0.4], [2000, 0.55]],
+     area: [[31.6176, -7.9970], [31.6178, -7.9915], [31.6132, -7.9947]]}
+  - {name: Cemetery of Bab Aghmat, style: tombs, lot: 60, levels: [[1150, 0.04], [1500, 0.2], [1800, 0.4], [2000, 0.55]],
+     area: [[31.6215, -7.9705], [31.6205, -7.9680], [31.6175, -7.9690], [31.6170, -7.9715], [31.6195, -7.9722]]}
+  - {name: Cemetery of Bab Doukkala, style: tombs, lot: 60, levels: [[1150, 0.04], [1500, 0.2], [1800, 0.35], [1950, 0.45]],
+     area: [[31.6360, -8.0012], [31.6348, -7.9998], [31.6330, -8.0008], [31.6335, -8.0030], [31.6350, -8.0035]]}
+  # Houses and gardens along the roads out of the gates of Doukkala, el-Khemis and Aghmat.
+  - {name: Road from Bab el-Khemis, style: road, levels: [[1300, 0], [1550, 0.15], [1900, 0.3], [1950, 0.4]],
+     area: [[31.6420, -7.9835], [31.6440, -7.9840], [31.6480, -7.9830], [31.6482, -7.9815], [31.6440, -7.9822], [31.6418, -7.9822]]}
+  - {name: Sidi Youssef Ben Ali, style: road, levels: [[1200, 0], [1300, 0.1], [1600, 0.2], [1900, 0.3], [1940, 0.45]],
+     area: [[31.6170, -7.9690], [31.6180, -7.9640], [31.6150, -7.9610], [31.6125, -7.9640], [31.6140, -7.9690]]}
+  # Guéliz, the ville nouvelle of Henri Prost north-west of the medina from 1913, and the Hivernage of villas and hotels
+  # from 1928, south of it.
+  - {name: Guéliz, style: modern, levels: [[1913, 0], [1920, 0.15], [1935, 0.45], [1950, 0.65], [1960, 0.72]],
+     area: [[31.6440, -8.0150], [31.6430, -8.0050], [31.6340, -8.0030], [31.6290, -8.0070], [31.6300, -8.0190], [31.6370, -8.0220]]}
+  - {name: Hivernage, style: modern, levels: [[1928, 0], [1935, 0.2], [1950, 0.4], [1960, 0.5]],
+     area: [[31.6290, -8.0070], [31.6270, -8.0030], [31.6195, -8.0010], [31.6170, -8.0080], [31.6230, -8.0180], [31.6290, -8.0150]]}
+
+# Villages around Marrakesh, with the share of their lots built on in each year. Their places, sizes and shares are
+# guesses. The city reached most of them in the 20th century.
+villages:
+  - {name: Douar of the palm grove, at: [31.6720, -7.9620], radius: 220, levels: [[1150, 0], [1300, 0.1], [1900, 0.25], [1960, 0.35]]}
+  - {name: Douar Tounsi, at: [31.6480, -7.9500], radius: 200, levels: [[1300, 0.05], [1600, 0.15], [1900, 0.25], [1960, 0.35]]}
+  - {name: Azzouzia, at: [31.6800, -8.0420], radius: 240, levels: [[1300, 0.05], [1600, 0.12], [1900, 0.22], [1960, 0.35]]}
+  - {name: Tassoultante, at: [31.5850, -7.9400], radius: 260, levels: [[1300, 0.05], [1600, 0.12], [1900, 0.25], [1960, 0.4]]}
+  - {name: Sidi Ghanem, at: [31.6750, -8.0700], radius: 200, levels: [[1300, 0.05], [1600, 0.12], [1900, 0.22], [1960, 0.3]]}
+  - {name: Douar Lahna, at: [31.5900, -8.0300], radius: 200, levels: [[1300, 0.05], [1600, 0.12], [1900, 0.22], [1960, 0.35]]}
+
+# The ground with houses by each year, for today's buildings. The first is the medina, the Kasbah and the Mellah inside
+# their walls. Outside them satellites say when the ground was built on. The outlines of 1935 and 1960 are drawn by hand
+# from the growth of the city that historians describe, and are approximate.
+later:
+  - year: 1912
+    areas:
+      - [[31.6439, -7.9925], [31.6439, -7.9907], [31.6395, -7.9858], [31.6385, -7.9818], [31.6347, -7.9790], [31.6330, -7.9755], [31.6290, -7.9728], [31.6246, -7.9718], [31.6195, -7.9727], [31.6146, -7.9763],
+         [31.6122, -7.9840], [31.6113, -7.9885], [31.6187, -7.9907], [31.6181, -7.9969], [31.6215, -7.9985], [31.6277, -8.0020], [31.6311, -8.0006], [31.6340, -7.9990], [31.6390, -7.9949]]
+  - year: 1935
+    areas:
+      - [[31.6440, -8.0150], [31.6430, -8.0050], [31.6340, -8.0030], [31.6290, -8.0070], [31.6300, -8.0190], [31.6370, -8.0220]]
+      - [[31.6290, -8.0070], [31.6270, -8.0030], [31.6195, -8.0010], [31.6170, -8.0080], [31.6230, -8.0180], [31.6290, -8.0150]]
+      - [[31.6170, -7.9690], [31.6180, -7.9640], [31.6150, -7.9610], [31.6125, -7.9640], [31.6140, -7.9690]]
+  - year: 1960
+    areas:
+      - [[31.6500, -8.0200], [31.6440, -8.0050], [31.6370, -8.0250], [31.6440, -8.0300]]
+      - [[31.6530, -7.9990], [31.6530, -7.9870], [31.6450, -7.9860], [31.6450, -7.9990]]
+      - [[31.6220, -7.9680], [31.6220, -7.9580], [31.6100, -7.9560], [31.6090, -7.9680]]
+
+# Quarters that people built themselves from the 1960s on, many without a permit: houses of concrete and cinder block of
+# two to four storeys.
+crowded:
+  - [[31.6250, -7.9680], [31.6250, -7.9500], [31.6050, -7.9480], [31.6050, -7.9680]]
+  - [[31.6650, -8.0100], [31.6650, -7.9900], [31.6520, -7.9880], [31.6520, -8.0100]]
+  - [[31.6400, -8.0700], [31.6400, -8.0450], [31.6200, -8.0450], [31.6200, -8.0700]]
+  - [[31.5950, -8.0600], [31.5950, -8.0300], [31.5700, -8.0300], [31.5700, -8.0600]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The market square before the Ksar el-Hajar, which has been open since the city began. Its outline is today's.
+  - {name: Jemaa el-Fnaa, from: 1075, to: now, osm: w1132585098}
+  - {name: Rahba Kedima, from: 1560, to: now, osm: w15164098}
+  # The palace of the Kasbah, with its courts, halls and gardens. Its outline is today's. It is not paved.
+  - {name: Dar al-Makhzen, paved: false, from: 1185, to: now, osm: r4557745}
+  # The parade grounds between the palace and the Agdal, of Muhammad ibn Abdallah.
+  - {name: Grand Mechouar, from: 1760, to: now, area: [[31.6118, -7.9860], [31.6105, -7.9820], [31.6080, -7.9828], [31.6085, -7.9870]]}
+  - {name: Place des Ferblantiers, from: 1960, to: now, area: [[31.6200, -7.9845], [31.6200, -7.9835], [31.6190, -7.9835], [31.6190, -7.9847]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree, and `rows` lays them out in rows. Gardens that
+# were neglected and replanted have one entry for each time they stood.
+gardens:
+  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, palms: 0.03, from: 1175, to: 1290, osm: w25487476}
+  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, palms: 0.03, from: 1565, to: 1660, osm: w25487476}
+  - {name: Agdal, rows: {apart: 12, angle: 2, paths: 14}, palms: 0.03, from: 1845, to: now, osm: w25487476}
+  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, palms: 0.0, from: 1160, to: 1290, osm: w26724062}
+  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, palms: 0.0, from: 1580, to: 1660, osm: w26724062}
+  - {name: Menara, rows: {apart: 11, angle: 37, paths: 12}, palms: 0.0, from: 1850, to: now, osm: w26724062}
+  # Gardens of the 18th and 19th centuries inside the walls, the arsat.
+  - {name: Arsat Moulay Abdeslam, spread: 110, palms: 0.25, from: 1765, to: now, osm: w126302813}
+  - {name: Arset el-Bilk, spread: 140, palms: 0.3, from: 1800, to: 1990, osm: w28250312}
+  - {name: Gardens of the Mamounia, spread: 90, palms: 0.2, from: 1770, to: now, osm: w126306407}
+  - {name: Dar el Bacha, spread: 120, palms: 0.15, from: 1910, to: now, osm: w102739972}
+  - {name: Jardin Secret, spread: 60, palms: 0.15, court: true, from: 1880, to: now, osm: w448190360}
+  - {name: Majorelle Garden, spread: 25, palms: 0.45, from: 1926, to: now, osm: w41922120}
+  - {name: Jnane el-Harti, spread: 140, palms: 0.35, from: 1940, to: now, osm: w58120142}
+  - {name: Garden of Bab el-Khemis, spread: 160, palms: 0.4, from: 1990, to: now, osm: w46719501}
+  - {name: Parc Lalla Hasna, spread: 150, palms: 0.3, from: 2010, to: now, osm: w364290838}
+  # The four sunken gardens of El Badi, planted with orange trees, which were dug out and planted again in the 20th century.
+  - {name: Gardens of El Badi, spread: 40, palms: 0.0, court: true, from: 1593, to: 1710, area: [[31.61875, -7.98620], [31.61875, -7.98500], [31.61765, -7.98500], [31.61765, -7.98620]]}
+  - {name: Gardens of El Badi, spread: 40, palms: 0.0, court: true, from: 1960, to: now, area: [[31.61875, -7.98620], [31.61875, -7.98500], [31.61765, -7.98500], [31.61765, -7.98620]]}
+
+# The palm grove: date palms that the Almoravids planted around their camp, north and east of the city between it and the
+# Tensift. Its extent through time is a guess, drawn around today's.
+palms:
+  - [[31.6470, -7.9830], [31.6560, -7.9920], [31.6700, -8.0000], [31.6880, -8.0050], [31.6990, -7.9950], [31.7000, -7.9600], [31.6960, -7.9200], [31.6850, -7.8900],
+     [31.6650, -7.8800], [31.6480, -7.8950], [31.6380, -7.9250], [31.6330, -7.9500], [31.6380, -7.9680], [31.6430, -7.9760]]
+
+# Olive groves and orchards around the city, watered by the khettaras: west of the walls and towards the Menara, and the
+# gardens east of the Issil where the battle of al-Buhayra was fought in 1130. Drawn by hand; where each grove lay is not known.
+olives:
+  - [[31.6420, -8.0060], [31.6350, -8.0300], [31.6150, -8.0500], [31.5950, -8.0400], [31.5980, -8.0120], [31.6120, -8.0020], [31.6280, -8.0050]]
+  - [[31.6300, -7.9680], [31.6150, -7.9640], [31.6000, -7.9500], [31.5900, -7.9620], [31.6020, -7.9700], [31.6120, -7.9720]]
+  - [[31.5900, -8.0100], [31.5900, -7.9900], [31.5700, -7.9800], [31.5600, -8.0050], [31.5750, -8.0200]]
+
+# Streets that are gone. Houses keep off them.
+streets: []
+
+# Names on the map.
+quarters:
+  - {name: Tensift, at: [31.6960, -8.0200], kind: water, from: 1000, to: now}
+  - {name: Oued Issil, at: [31.6420, -7.9760], kind: water, from: 1000, to: now}
+  - {name: Medina, at: [31.6310, -7.9880], kind: quarter, from: 1127, to: now}
+  - {name: Kasbah, at: [31.6160, -7.9880], kind: quarter, from: 1185, to: now}
+  - {name: Mellah, at: [31.6185, -7.9822], kind: quarter, from: 1558, to: now}
+  - {name: Sidi Bel Abbes, at: [31.6410, -7.9900], kind: quarter, from: 1210, to: now}
+  - {name: Mouassine, at: [31.6290, -7.9920], kind: quarter, from: 1565, to: now}
+  - {name: Riad Zitoun, at: [31.6215, -7.9865], kind: quarter, from: 1600, to: now}
+  - {name: Bab Doukkala, at: [31.6325, -7.9965], kind: quarter, from: 1127, to: now}
+  - {name: Agdal, at: [31.5980, -7.9790], kind: garden, from: 1175, to: now}
+  - {name: Menara, at: [31.6150, -8.0230], kind: garden, from: 1157, to: now}
+  - {name: Palmeraie, at: [31.6700, -7.9500], kind: garden, from: 1100, to: now}
+  - {name: Guéliz, at: [31.6370, -8.0120], kind: quarter, from: 1913, to: now}
+  - {name: Hivernage, at: [31.6230, -8.0110], kind: quarter, from: 1928, to: now}
+  - {name: Sidi Youssef Ben Ali, at: [31.6150, -7.9640], kind: quarter, from: 1200, to: now}
+  - {name: Daoudiate, at: [31.6500, -7.9930], kind: quarter, from: 1950, to: now}
+  - {name: Massira, at: [31.6330, -8.0550], kind: quarter, from: 1980, to: now}
+  - {name: M'hamid, at: [31.5800, -8.0450], kind: quarter, from: 1985, to: now}
+  - {name: Sidi Ghanem, at: [31.6750, -8.0700], kind: quarter, from: 1300, to: now}
+  - {name: Azzouzia, at: [31.6800, -8.0420], kind: quarter, from: 1300, to: now}
+  - {name: Haouz plain, at: [31.5500, -7.9500], kind: hill, from: 1000, to: 1960}
