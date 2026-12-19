@@ -1,0 +1,454 @@
+# The landmarks of Quito, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. Outlines and places of what stands come from OpenStreetMap.
+# Nothing new is drawn here: the churches are the baroque churches of Mexico City (mexico.ts) in plaster or stone, the
+# Inca compounds and the carved rocks are Cusco's (cusco.ts), and the Basílica is the Gothic cathedral of Paris's kind.
+# Almost nothing of the Inca town survived the fire of 1534, so its buildings are `inferred` and their shapes are guesses.
+
+# Before the Inca
+- {id: cotocollao, name: Cotocollao, at: [-0.11250, -78.49650], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: kancha, width: 26, depth: 18, height: 2.5, fine: false},
+   phases: [[1500 BCE, 400 BCE, whole], [400 BCE, 1977, grass], [1977, now, ruin]], built: "about 1500 BCE",
+   text: "A village of farmers in the north of the valley, beside a lake that has gone. Children found its pottery in 1977, and the burials and house floors dug up since are among the oldest of the region. It is drawn as a fenced yard; its houses are those of the village around it.", wiki: Cotocollao culture}
+- {id: rumipamba, name: Rumipamba, at: [-0.18000, -78.50020], turn: 60, rank: 2, evidence: excavated,
+   shape: {kind: kancha, width: 40, depth: 26, height: 2, fine: false},
+   phases: [[1500 BCE, 1500, whole], [1500, 2000, grass], [2000, now, ruin]], built: "lived on from about 1500 BCE to 1500 CE, with breaks",
+   text: "A settlement on the slope of Pichincha, lived on again and again, and left each time ash from the volcanoes buried it. Its terraces, walls and house floors are shown in an archaeological park.", wiki: es:Parque Arqueológico y Ecológico Rumipamba}
+- {id: la-florida, name: La Florida, at: [-0.14689, -78.50728], turn: 70, rank: 2, evidence: excavated,
+   shape: {kind: rock, width: 30, depth: 20, height: 1.5},
+   phases: [[100, 600, whole], [600, 1985, grass], [1985, now, whole]], built: "about 100 to 600",
+   text: "A burial ground of deep shaft tombs, some more than 15 metres down, where lords of the Quitu were buried with shell, metal and cloth. A site museum stands over it. It is drawn as a low mound.", wiki: es:Necrópolis de La Florida}
+
+# The Inca town
+- {id: inca-palace, name: Palace of Huayna Cápac, at: [-0.22000, -78.51540], turn: 125, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 90, depth: 70, height: 4.5, rooms: 3},
+   phases: [[1495, 1534, whole], [1534, 1537, ruin]], built: "about 1500, by tradition under Huayna Cápac",
+   text: "By tradition the Inca's houses stood where the convent of San Francisco was built. Rumiñahui burned them in 1534. Their place and shape are guesses.", wiki: Huayna Capac}
+- {id: inca-hall, name: Great hall of the Inca town, at: [-0.22030, -78.51180], turn: 125, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 70, depth: 16, height: 5, hall: true},
+   phases: [[1495, 1534, whole], [1534, 1535, ruin]], built: "about 1500",
+   text: "Inca towns had great halls (kallanka) on their square. That one stood where the Spanish laid out the Plaza Grande is a guess.", wiki: Kallanka}
+- {id: yavirac, name: Yavirac, at: [-0.22950, -78.51850], turn: 30, rank: 2, evidence: inferred,
+   shape: {kind: kancha, width: 34, depth: 30, height: 4, curve: true},
+   phases: [[1495, 1534, whole], [1534, 1560, ruin]], built: "about 1500",
+   text: "The hill that the Spanish called the Panecillo, the little loaf, was Yavirac to the people of Quito. Chroniclers tell of a temple of the Sun on top. Nothing of it is known, and its shape is a guess.", wiki: El Panecillo}
+- {id: inca-north, name: Inca compound of Iñaquito, at: [-0.17200, -78.48700], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 60, depth: 44, height: 4, rooms: 2, fine: false},
+   phases: [[1495, 1534, whole], [1534, 1560, ruin]], built: "about 1500",
+   text: "The plain of Iñaquito north of the town held Inca storehouses and houses. Their place here is a guess.", wiki: Iñaquito}
+
+# The Plaza Grande
+- {id: cathedral, name: Quito Cathedral, osm: w253234080, turn: 305, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 72, height: 17, towers: 30, single: true, tower: 7, dome: {diameter: 11, top: 29}, colour: plaster},
+   phases: [[1535, 1562, early, {kind: baroque, width: 14, depth: 34, height: 9, colour: plaster}], [1562, 1567, early], [1567, now, whole]],
+   built: "a church of adobe from 1535, the cathedral 1562 to 1567, often repaired after earthquakes",
+   text: "The cathedral on the south side of the Plaza Grande, the oldest in South America by some counts. Its domes are covered in green glazed tiles. Mariscal Sucre is buried in it.", wiki: Quito Metropolitan Cathedral}
+- {id: sagrario, name: El Sagrario, osm: w159408376, turn: 305, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 52, height: 15, dome: {diameter: 10, top: 26}, colour: stone},
+   phases: [[1617, 1706, early], [1706, now, whole]], built: "1617 to 1706",
+   text: "The parish church beside the cathedral, with a front of carved stone and a screen by Bernardo de Legarda.", wiki: "Iglesia de El Sagrario, Quito"}
+- {id: carondelet, name: Carondelet Palace, osm: w381053952, turn: 125, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 6.5, roof: tiles, arcades: 6},
+   phases: [[1612, 1799, whole, {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles}], [1801, now, whole]],
+   built: "the royal houses of the Audiencia from about 1612; the palace of 1801 by Baron Carondelet",
+   text: "The seat of the government on the west side of the Plaza Grande. The presidents of the Audiencia governed from here, and its front of columns is from the time of Baron Carondelet, who gave it his name.", wiki: Palacio de Carondelet}
+- {id: archbishop, name: Archbishop's Palace, osm: w424993603, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles, arcades: 5},
+   phases: [[1600, now, whole]], built: "17th century, rebuilt in the 19th",
+   text: "The archbishops' house on the north side of the square, around patios, with shops behind its arcade today.", wiki: Plaza de la Independencia}
+- {id: cabildo, name: Town hall, osm: w31141956, turn: 305, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, storey: 4, roof: flat},
+   phases: [[1973, now, whole]], built: "1973, on the site of the cabildo of 1535",
+   text: "The city council has met on the east side of the square since the town was founded. Its building of today, in concrete behind a portico, is from 1973.", wiki: Plaza de la Independencia}
+- {id: old-cabildo, name: Cabildo, at: [-0.22060, -78.51145], turn: 305, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 50, depth: 34, height: 9, courts: 1, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1540, 1965, whole]], built: "16th century, rebuilt several times",
+   text: "The older houses of the city council on the east side of the square, pulled down for today's town hall. Their shape is a guess.", wiki: Plaza de la Independencia}
+- {id: independence-monument, name: Monument to the Heroes of Independence, at: [-0.22010, -78.51210], turn: 305, rank: 2, evidence: standing,
+   shape: {kind: column, height: 22, diameter: 2.2},
+   phases: [[1906, now, whole]], built: "1906",
+   text: "A column with a figure of Liberty on top and a condor at its foot, unveiled in 1906 for the heroes of 10 August 1809.", wiki: Plaza de la Independencia}
+
+# The Jesuits
+- {id: compania, name: La Compañía, osm: w673869411, turn: 305, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 27, depth: 58, height: 18, dome: {diameter: 12, top: 30}, colour: stone},
+   phases: [[1605, 1722, early], [1722, 1765, whole, {kind: baroque, width: 27, depth: 58, height: 18, dome: {diameter: 12, top: 30}, colour: plaster}], [1765, now, whole]],
+   built: "1605 to 1765, its front of stone from 1722",
+   text: "The church of the Jesuits, whose inside is covered in gilded carving. Its front of carved andesite took more than forty years. The Jesuits were expelled in 1767, two years after it was finished. A fire in 1996 damaged the altars, and they were restored.", wiki: "Church of La Compañía, Quito"}
+- {id: jesuit-college, name: Jesuit college, osm: w31134646, turn: 305, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 70, height: 11, courts: 2, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1622, now, whole]], built: "from 1597, the building mostly 17th and 18th century",
+   text: "The college and university of San Gregorio of the Jesuits, later a barracks and the royal prison, where the leaders of 1809 were killed on 2 August 1810. It is the Centro Cultural Metropolitano today.", wiki: es:Centro Cultural Metropolitano}
+
+# San Francisco
+- {id: san-francisco, name: San Francisco, osm: w673212786, turn: 125, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 64, height: 18, towers: 34, tower: 7, colour: stone, atrium: 14},
+   phases: [[1537, 1550, early, {kind: baroque, width: 14, depth: 34, height: 9, colour: plaster}], [1550, 1680, early], [1680, now, whole]],
+   built: "a first church from 1537, the church of today 1550 to about 1680",
+   text: "The church of the Franciscans, begun by the Flemish friar Jodoco Ricke soon after the town was founded on the place of the Inca's houses. With its cloisters it covers more than three hectares, the largest group of colonial buildings in the Americas. Its stair curves out onto the square.", wiki: "Basilica and Convent of San Francisco, Quito"}
+- {id: san-francisco-cloister, name: Convent of San Francisco, at: [-0.21985, -78.51490], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 64, depth: 64, height: 11, courts: 1, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1573, now, whole]], built: "16th and 17th century",
+   text: "The main cloister, with two storeys of arches around a garden. It holds a museum of colonial painting and sculpture.", wiki: "Basilica and Convent of San Francisco, Quito"}
+- {id: san-francisco-cloister-2, name: Second cloister of San Francisco, at: [-0.21960, -78.51560], turn: 125, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 50, depth: 46, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "17th century",
+   text: "One of the six cloisters of the convent, behind the church.", wiki: "Basilica and Convent of San Francisco, Quito"}
+- {id: cantuna, name: Chapel of Cantuña, at: [-0.22060, -78.51575], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 36, height: 12, colour: plaster},
+   phases: [[1669, now, whole]], built: "17th century",
+   text: "A chapel on the south side of San Francisco's atrium. The legend tells that the builder Cantuña sold his soul to the devil to finish the atrium in time, and saved it because one stone was missing.", wiki: "Basilica and Convent of San Francisco, Quito"}
+- {id: san-buenaventura, name: Chapel of San Buenaventura, at: [-0.22000, -78.51525], turn: 125, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 30, height: 11, colour: plaster},
+   phases: [[1650, now, whole]], built: "17th century",
+   text: "The third church of the Franciscans' front, north of the main church.", wiki: "Basilica and Convent of San Francisco, Quito"}
+
+# The other great convents
+- {id: santo-domingo, name: Santo Domingo, osm: w673325435, turn: 320, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 66, height: 17, towers: 34, single: true, tower: 7, colour: plaster},
+   phases: [[1541, 1581, early, {kind: baroque, width: 16, depth: 40, height: 10, colour: plaster}], [1581, 1650, early], [1650, now, whole]],
+   built: "Dominicans here from 1541; the church 1581 to about 1650",
+   text: "The church of the Dominicans on the square of the same name, at the south of the old town. The Capilla del Rosario reaches over the street on an arch beside it.", wiki: Quito}
+- {id: santo-domingo-convent, name: Convent of Santo Domingo, osm: w705289513, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 80, depth: 80, height: 10, courts: 1, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "16th and 17th century",
+   text: "The cloister of the Dominicans behind the church, with a museum of colonial art.", wiki: Quito}
+- {id: arco-rosario, name: Arch of Santo Domingo, at: [-0.22445, -78.51205], turn: 50, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 8, height: 10, openings: 1},
+   phases: [[1690, now, whole]], built: "late 17th century",
+   text: "The chapel of the Rosary stands on an arch over Calle Rocafuerte, so that the street passes under it.", wiki: Quito}
+- {id: merced, name: La Merced, osm: w715095007, turn: 35, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 62, height: 18, towers: 47, single: true, tower: 8, dome: {diameter: 11, top: 30}, colour: plaster},
+   phases: [[1537, 1701, whole, {kind: baroque, width: 18, depth: 46, height: 12, colour: plaster}], [1701, 1737, early], [1737, now, whole]],
+   built: "Mercedarians from 1537; the church of today 1701 to 1737",
+   text: "The church of the Mercedarians, rebuilt from 1701 and consecrated in 1737. Its square tower was finished in 1736, and Bernardo de Legarda carved its high altar.", wiki: "Basilica of La Merced, Quito"}
+- {id: merced-convent, name: Convent of La Merced, osm: w764656333, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 60, height: 10, courts: 1, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "17th and 18th century",
+   text: "The great cloister of the Mercedarians, with a fountain of Neptune in its garden.", wiki: "Basilica of La Merced, Quito"}
+- {id: san-agustin, name: San Agustín, osm: w704063034, turn: 305, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 60, height: 16, towers: 34, single: true, tower: 7, colour: plaster},
+   phases: [[1573, 1617, early], [1617, now, whole]], built: "convent from 1573, the church 1606 to 1617",
+   text: "The church of the Augustinians. In its chapter hall the leaders of 1809 signed the act of independence on 10 August, and some of them are buried there.", wiki: "Church and convent of San Agustín, Quito"}
+- {id: san-agustin-convent, name: Convent of San Agustín, osm: w704063033, turn: 305, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 56, depth: 52, height: 10, courts: 1, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1617, now, whole]], built: "17th century",
+   text: "The cloister of the Augustinians, hung with paintings of the life of Saint Augustine by Miguel de Santiago.", wiki: "Church and convent of San Agustín, Quito"}
+
+# Convents of nuns
+- {id: concepcion, name: La Concepción, osm: w673869425, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 13, colour: plaster},
+   phases: [[1577, now, whole]], built: "convent founded 1577",
+   text: "The first convent of nuns in Quito, a block north of the Plaza Grande.", wiki: es:Monasterio de la Inmaculada Concepción (Quito)}
+- {id: concepcion-convent, name: Convent of La Concepción, at: [-0.21880, -78.51180], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 50, height: 8, courts: 2, wing: 8, colour: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "17th century",
+   text: "The nuns' enclosure fills most of its block, with its cloisters and gardens.", wiki: es:Monasterio de la Inmaculada Concepción (Quito)}
+- {id: santa-clara, name: Santa Clara, osm: w750168351, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 46, height: 14, dome: {diameter: 9, top: 24}, colour: plaster},
+   phases: [[1596, 1657, early], [1657, now, whole]], built: "convent founded 1596, the church 17th century",
+   text: "The church of the Poor Clares at the west of the old town, with a large dome.", wiki: es:Monasterio de Santa Clara (Quito)}
+- {id: santa-clara-convent, name: Convent of Santa Clara, osm: w750168350, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1600, now, whole]], built: "17th century",
+   text: "The enclosure of the Poor Clares.", wiki: es:Monasterio de Santa Clara (Quito)}
+- {id: santa-catalina, name: Santa Catalina, osm: w698121556, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 42, height: 13, towers: 22, single: true, tower: 5, colour: plaster},
+   phases: [[1613, now, whole]], built: "convent from 1592, church 17th century",
+   text: "The church of the Dominican nuns of Saint Catherine of Siena, on Calle Flores.", wiki: es:Monasterio de Santa Catalina de Siena (Quito)}
+- {id: santa-catalina-convent, name: Convent of Santa Catalina, osm: w698121557, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1613, now, whole]], built: "17th century",
+   text: "The nuns' cloisters, part of them a museum today.", wiki: es:Monasterio de Santa Catalina de Siena (Quito)}
+- {id: carmen-alto, name: Carmen Alto, osm: w750193966, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 13, towers: 24, single: true, tower: 5, colour: plaster},
+   phases: [[1661, now, whole]], built: "Carmelites here from 1653",
+   text: "The church of the Carmelite nuns, on the house where Mariana de Jesús lived and died in 1645. She was made a saint in 1950, the first of Ecuador.", wiki: Mariana de Jesús de Paredes}
+- {id: carmen-alto-convent, name: Convent of Carmen Alto, osm: w750193967, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1653, now, whole]], built: "17th century",
+   text: "The nuns still bake and sell sweets through a turning hatch.", wiki: Mariana de Jesús de Paredes}
+- {id: carmen-bajo, name: Carmen Bajo, osm: w727113265, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 12, colour: plaster},
+   phases: [[1745, now, whole]], built: "18th century",
+   text: "The church of the second convent of Carmelite nuns, in the north of the old town.", wiki: es:Iglesia del Carmen Bajo}
+- {id: agustinas, name: Convent of the Augustinian nuns, osm: w748788275, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1700, now, whole]], built: "18th century",
+   text: "A convent of nuns at the north edge of the old town, near the Basílica.", wiki: Quito}
+
+# Parish churches and chapels of the old town
+- {id: santa-barbara, name: Santa Bárbara, osm: w747418448, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 12, towers: 22, single: true, tower: 5, colour: plaster},
+   phases: [[1550, 1700, early], [1700, now, whole]], built: "parish founded in the 16th century",
+   text: "One of the first parishes of the Spanish town, north of the Plaza Grande.", wiki: Quito}
+- {id: san-blas, name: San Blas, osm: w721293007, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 42, height: 12, towers: 22, single: true, tower: 5, colour: plaster},
+   phases: [[1568, 1700, early], [1700, now, whole]], built: "parish of Indians founded in 1568",
+   text: "The parish church of San Blas, at the northern way out of the old town, founded for the Indians who served the Spanish town.", wiki: Quito}
+- {id: san-sebastian, name: San Sebastián, osm: w713215880, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 12, towers: 22, single: true, tower: 5, colour: plaster},
+   phases: [[1568, 1700, early], [1700, now, whole]], built: "parish of Indians founded in 1568",
+   text: "The parish church at the south of the old town, below the Panecillo, on the road to the south.", wiki: Quito}
+- {id: san-roque, name: San Roque, at: [-0.22010, -78.51830], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 12, towers: 22, single: true, tower: 5, colour: plaster},
+   phases: [[1597, now, whole]], built: "parish founded in the late 16th century",
+   text: "The parish church of San Roque, the quarter of craftsmen and markets west of San Francisco.", wiki: Quito}
+- {id: san-marcos, name: San Marcos, osm: w698373658, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 32, height: 11, towers: 18, single: true, tower: 4, colour: plaster},
+   phases: [[1600, now, whole]], built: "17th century",
+   text: "The church of the quarter of San Marcos, at the east of the old town above the Machángara.", wiki: Quito}
+- {id: el-robo, name: Chapel of El Robo, osm: w750179045, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 10, depth: 30, height: 10, colour: plaster},
+   phases: [[1650, now, whole]], built: "about 1650",
+   text: "A chapel built where thieves are said to have dropped the hosts they stole from the church of Santa Clara in 1649.", wiki: Quito}
+- {id: tejar, name: El Tejar, osm: w555827084, turn: 125, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 44, height: 13, towers: 24, single: true, tower: 5, colour: plaster},
+   phases: [[1760, now, whole]], built: "18th century",
+   text: "A house of retreat of the Mercedarians on the slope above the old town, where the ravine of El Tejar begins, with its own cemetery.", wiki: es:Iglesia de El Tejar}
+- {id: san-diego, name: San Diego, at: [-0.22369, -78.52264], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 50, height: 9, courts: 1, wing: 9, colour: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "Franciscan retreat founded 1597",
+   text: "A convent of the Franciscans on the slope west of the town, kept as it was, with a museum of colonial art.", wiki: es:Convento de San Diego (Quito)}
+- {id: san-diego-cemetery, name: Cemetery of San Diego, at: [-0.22556, -78.52264], turn: 125, rank: 3, evidence: standing,
+   shape: {kind: court, width: 160, depth: 300, height: 3, porch: 0, ground: grass, open: true},
+   phases: [[1872, now, whole]], built: "1872",
+   text: "The old general cemetery of the city, below the Panecillo, with the tombs of many families of Quito.", wiki: Quito}
+- {id: recoleta, name: La Recoleta, osm: w711870467, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1600, now, whole]], built: "17th century",
+   text: "A retreat of the Dominicans south of the Machángara, later a house of the Good Shepherd nuns, and a museum today.", wiki: Quito}
+
+# Hospitals, houses and streets of the colonial town
+- {id: san-juan-de-dios, name: Hospital of San Juan de Dios, osm: w31281502, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles},
+   phases: [[1565, now, whole]], built: "founded 1565",
+   text: "The hospital of the city from 1565 until 1974, the oldest in South America by some counts. It is the city museum today.", wiki: es:Museo de la Ciudad (Quito)}
+- {id: casa-sucre, name: House of Sucre, osm: w31149837, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1714, now, whole]], built: "18th century",
+   text: "A colonial house of two storeys around a patio, where Antonio José de Sucre lived with his wife Mariana Carcelén in the late 1820s. It is a museum of him today.", wiki: Antonio José de Sucre}
+- {id: casa-alabado, name: Casa del Alabado, osm: w765826789, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, storey: 4, roof: tiles},
+   phases: [[1671, now, whole]], built: "1671",
+   text: "A colonial house near San Francisco, with the words in praise of the sacrament carved over its door that gave it its name. It holds a museum of art from before the conquest.", wiki: es:Casa del Alabado}
+- {id: casa-villacis, name: House of Villacís, osm: w31281334, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1650, now, whole]], built: "17th century",
+   text: "A colonial house that holds the museum of colonial art, with works of the Quito school.", wiki: Quito school}
+- {id: casa-urrutia, name: House of María Augusta Urrutia, osm: w425131641, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1850, now, whole]], built: "19th century, on colonial walls",
+   text: "The house of a wealthy family of the 20th century, kept with its furniture as a museum.", wiki: Quito}
+- {id: arco-reina, name: Arch of the Queen, at: [-0.22155, -78.51420], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 6, height: 11, openings: 1},
+   phases: [[1726, now, whole]], built: "1726, rebuilt in the 1930s",
+   text: "An arch over Calle García Moreno that joined the old hospital to its chapel. It was built to shelter the people coming to see an image of the Virgin.", wiki: Quito}
+- {id: gangotena, name: Gangotena House, osm: w425584867, turn: 125, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.3, roof: flat},
+   phases: [[1928, now, whole]], built: "rebuilt about 1928",
+   text: "A large house on the Plaza de San Francisco, built for the Gangotena family in a style of the 1920s on an older lot, and a hotel today.", wiki: Quito}
+- {id: pasaje-amador, name: Pasaje Amador, osm: w415521310, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 3.6, roof: flat},
+   phases: [[1931, now, whole]], built: "about 1931",
+   text: "A building of five floors with a covered passage of shops, among the first tall buildings of the old town.", wiki: Quito}
+
+# The republic in the old town
+- {id: teatro-sucre, name: Teatro Sucre, osm: w31150008, turn: 215, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 30, depth: 60, height: 18, columns: 6, porch: [22, 5], colour: white, roof: tiles},
+   phases: [[1886, now, whole]], built: "1879 to 1886",
+   text: "The city's theatre, on the ground of an old slaughterhouse. Its front has columns and reliefs of the Muses.", wiki: es:Teatro Nacional Sucre}
+- {id: teatro-bolivar, name: Teatro Bolívar, osm: w31153413, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 6, roof: flat},
+   phases: [[1933, now, whole]], built: "1933",
+   text: "A theatre and cinema of 1933. A fire in 1999 damaged it badly, and it has been repaired slowly since.", wiki: es:Teatro Bolívar (Quito)}
+- {id: vicepresidencia, name: Vice-President's Palace, osm: w31150031, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.3, roof: flat},
+   phases: [[1922, now, whole]], built: "1922",
+   text: "A house of the 1920s on Calle García Moreno, the office of the vice-president of Ecuador.", wiki: Quito}
+- {id: panoptico, name: García Moreno prison, osm: w31276490, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 3.5, roof: tiles},
+   phases: [[1874, now, whole]], built: "1869 to 1874",
+   text: "A prison built under President García Moreno to a plan with wings around a watching centre, at the foot of Pichincha west of San Roque. It held prisoners until 2014.", wiki: es:Penal García Moreno}
+- {id: sucre-monument, name: Monument to Sucre, at: [-0.22375, -78.51280], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9},
+   phases: [[1892, now, whole]], built: "1892",
+   text: "A statue of Antonio José de Sucre in the square of Santo Domingo, pointing to the slopes of Pichincha, where he won the battle of 1822.", wiki: Battle of Pichincha}
+- {id: cumanda, name: Terminal Cumandá, at: [-0.22950, -78.51040], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 40, height: 12, style: concrete},
+   phases: [[1986, 2009, whole], [2009, now, whole, {kind: block, width: 80, depth: 40, height: 10, style: plaster}]],
+   built: "1986, a park and sports centre since 2009",
+   text: "The bus station of the city on the filled lower ravine of Jerusalén, until it moved to the edges of the city. Its building became a park of culture and sport.", wiki: Quito}
+
+# La Alameda and the north edge of the old town
+- {id: basilica, name: Basílica del Voto Nacional, osm: w107938444, turn: 215, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 35, depth: 140, height: 30, transept: 62, towers: [115, 115], spire: 0, crossing: 0},
+   phases: [[1892, 1926, early, {kind: cathedral, width: 35, depth: 40, height: 10, towers: [0, 0]}], [1926, 1988, early], [1988, now, whole]],
+   built: "first stone 1892, consecrated 1988, still not quite finished",
+   text: "The largest neo-Gothic church of the Americas, vowed by the nation to the Sacred Heart in the 1880s. Its two towers rise 115 metres, and turtles, iguanas and other animals of Ecuador take the place of gargoyles. Building went on for most of the 20th century.", wiki: Basílica del Voto Nacional}
+- {id: alameda-observatory, name: Astronomical Observatory, osm: w31152452, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 22, height: 9, cross: true, dome: {diameter: 6, top: 17, surface: lead}, colour: white},
+   phases: [[1887, now, whole]], built: "founded by García Moreno in 1873, built until 1887",
+   text: "The national observatory in the park of La Alameda, one of the oldest of South America, with its telescope under a turning dome.", wiki: Quito Astronomical Observatory}
+- {id: bolivar-monument, name: Monument to Bolívar, at: [-0.21580, -78.50385], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: drum, diameter: 14, height: 9, top: statue},
+   phases: [[1935, now, whole]], built: "1935",
+   text: "Simón Bolívar on horseback on a tall base, at the south end of La Alameda.", wiki: Simón Bolívar}
+- {id: belen, name: El Belén, at: [-0.21330, -78.50190], turn: 215, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 10, depth: 28, height: 10, colour: plaster},
+   phases: [[1612, now, whole]], built: "chapel rebuilt in the 17th century",
+   text: "A small chapel at the north end of La Alameda, where by tradition the first Mass of the Spanish town was said in 1534.", wiki: Quito}
+- {id: legislative-palace, name: Legislative Palace, osm: w1216386107, turn: 125, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, storey: 4, roof: flat},
+   phases: [[1960, now, whole]], built: "1956 to 1960",
+   text: "The seat of the national assembly, built for an Inter-American conference planned for 1960 that never met. A long relief on its north wall tells the history of Ecuador.", wiki: National Assembly (Ecuador)}
+- {id: banco-central, name: Central Bank, osm: w797089702, turn: 125, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 3.5, roof: flat},
+   phases: [[1960, now, whole]], built: "20th century",
+   text: "The national bank at the south end of La Alameda.", wiki: Central Bank of Ecuador}
+- {id: mejia, name: Colegio Mejía, at: [-0.21345, -78.50557], turn: 125, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 90, depth: 70, height: 12, courts: 2, wing: 10, colour: plaster, roof: tiles},
+   phases: [[1920, now, whole]], built: "school founded 1897",
+   text: "A state school founded under Eloy Alfaro in 1897, one of the best known of the country, beside La Alameda.", wiki: es:Instituto Nacional Mejía}
+- {id: espejo-hospital, name: Eugenio Espejo Hospital, osm: w717440315, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 32, wall: concrete, storey: 3.2, roof: flat},
+   phases: [[1933, 1990, whole, {kind: outline, height: 12, wall: plaster, storey: 4, roof: tiles}], [1990, now, whole]],
+   built: "opened 1933, its tower of today later",
+   text: "The great public hospital east of La Alameda, named after the doctor and writer of the 18th century Eugenio Espejo.", wiki: Eugenio Espejo}
+- {id: iess-alameda, name: IESS building, osm: w31246017, turn: 125, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 48, wall: concrete, storey: 3.2, roof: flat},
+   phases: [[1970, now, whole]], built: "about 1970",
+   text: "The tower of the social security institute between La Alameda and El Ejido, one of the first high towers of the city.", wiki: Quito}
+- {id: casa-cultura, name: Casa de la Cultura, osm: w31281127, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: glass, storey: 4, roof: flat},
+   phases: [[1947, now, whole]], built: "founded 1944",
+   text: "The house of culture of Ecuador, founded in 1944, with museums, a library and halls beside El Ejido. Its round building of glass is from the 1990s.", wiki: Casa de la Cultura Ecuatoriana}
+
+# Itchimbía, the Panecillo and the slopes
+- {id: palacio-cristal, name: Palacio de Cristal, osm: w31144711, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: crystal, width: 26, depth: 64, height: 14},
+   phases: [[1889, 2004, whole, {kind: crystal, width: 26, depth: 64, height: 12}], [2004, now, whole]],
+   built: "made of iron in Europe; the market of Santa Clara until 2004, then raised on the Itchimbía",
+   text: "A hall of iron and glass, bought in Europe for the market of Santa Clara in the old town, and moved to the top of the Itchimbía as a cultural centre in 2004. It is drawn on the hill in every year.", wiki: es:Palacio de Cristal (Quito)}
+- {id: panecillo-fort, name: Fort of the Panecillo, at: [-0.22900, -78.51820], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: kancha, width: 30, depth: 30, height: 3, fine: false},
+   phases: [[1812, 1830, whole], [1830, 1900, ruin]], built: "1812",
+   text: "Royalist troops raised earthworks on the Panecillo in the fighting of 1812. Their shape is a guess.", wiki: El Panecillo}
+- {id: virgen, name: Virgin of the Panecillo, osm: w302694122, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: cristo, height: 41, foot: 12},
+   phases: [[1975, now, whole]], built: "finished on 28 March 1975",
+   text: "A winged Virgin standing on the globe and on a serpent, of 7,400 pieces of aluminium, after a figure by Bernardo de Legarda of the 18th century. The Spanish sculptor Agustín de la Herrán Matorras made it. With its base it is about 41 metres high.", wiki: Virgin of El Panecillo}
+- {id: virgen-base, name: Base of the Virgin, at: [-0.22885, -78.51858], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 18, depth: 18, height: 12, style: concrete},
+   phases: [[1975, now, whole]], built: "1975",
+   text: "The base of the Virgin of the Panecillo, with a small museum and a terrace inside. The Virgin is drawn with her wings as arms held out.", wiki: Virgin of El Panecillo}
+- {id: cima-libertad, name: Cima de la Libertad, at: [-0.21870, -78.52750], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: block, width: 70, depth: 30, height: 7, style: concrete},
+   phases: [[1982, now, whole]], built: "1975 to 1982, by Milton Barragán",
+   text: "A museum of the battle of Pichincha, half sunk into the slope where Sucre's army fought on 24 May 1822, with concrete frames along the hill and a mural by Eduardo Kingman.", wiki: Battle of Pichincha}
+- {id: teleferico, name: TelefériQo, osm: w204810206, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 50, depth: 40, height: 10, style: glass},
+   phases: [[2005, now, whole]], built: "2005",
+   text: "The lower station of a cable car that climbs the slope of Pichincha to Cruz Loma, about 4,000 metres up.", wiki: TelefériQo}
+- {id: cruz-loma, name: Cruz Loma, at: [-0.18640, -78.53780], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 30, depth: 20, height: 8, style: glass},
+   phases: [[2005, now, whole]], built: "2005",
+   text: "The upper station of the cable car, at about 3,950 metres. On the map the ground here lies too low (quito/__init__.py).", wiki: TelefériQo}
+
+# Guápulo and the villages
+- {id: guapulo, name: Guápulo, osm: w31135592, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 52, height: 15, towers: 28, tower: 6, dome: {diameter: 11, top: 27}, colour: plaster},
+   phases: [[1600, 1644, early, {kind: baroque, width: 12, depth: 30, height: 9, colour: plaster}], [1644, 1693, early], [1693, now, whole]],
+   built: "1644 to 1693",
+   text: "A sanctuary of the Virgin on the steep slope down to the valley east of the city, long a place of pilgrimage. Its pulpit is by Juan Bautista Menacho.", wiki: es:Santuario de Guápulo}
+- {id: cotocollao-church, name: San Juan Bautista de Cotocollao, osm: w356091867, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 12, towers: 20, single: true, tower: 5, colour: plaster},
+   phases: [[1650, now, whole]], built: "colonial; the year is not known",
+   text: "The church of the old village of Cotocollao, on its square. It is drawn from 1650, which is a guess.", wiki: Cotocollao}
+- {id: magdalena-church, name: La Magdalena, at: [-0.24200, -78.52900], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 12, towers: 20, single: true, tower: 5, colour: plaster},
+   phases: [[1650, now, whole]], built: "colonial; the year is not known",
+   text: "The church of the old village of La Magdalena south of the city, swallowed by the city in the 20th century. It is drawn from 1650, which is a guess.", wiki: es:La Magdalena (Quito)}
+- {id: chillogallo-church, name: Santiago de Chillogallo, osm: w189139647, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 12, towers: 20, single: true, tower: 5, colour: plaster},
+   phases: [[1650, now, whole]], built: "colonial; the year is not known",
+   text: "The church of Chillogallo, a village of the southern plain of Turubamba. It is drawn from 1650, which is a guess.", wiki: es:Chillogallo}
+- {id: cumbaya-church, name: San Pedro de Cumbayá, osm: w308191042, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 11, towers: 18, single: true, tower: 5, colour: plaster},
+   phases: [[1700, now, whole]], built: "colonial; the year is not known",
+   text: "The church of Cumbayá in the valley east of Quito, where the city's well-off have moved since the 1980s. It is drawn from 1700, which is a guess.", wiki: Cumbayá}
+- {id: tumbaco-church, name: Tumbaco church, osm: w425357008, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 11, towers: 18, single: true, tower: 5, colour: plaster},
+   phases: [[1700, now, whole]], built: "colonial; the year is not known",
+   text: "The church of Tumbaco, at the eastern edge of the map. It is drawn from 1700, which is a guess.", wiki: es:Tumbaco}
+- {id: zambiza-church, name: San Miguel de Zámbiza, osm: w342745386, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 34, height: 11, towers: 18, single: true, tower: 5, colour: plaster},
+   phases: [[1700, now, whole]], built: "colonial; the year is not known",
+   text: "The church of Zámbiza, an old village of the Indians on the edge of the valley north-east of the city. It is drawn from 1700, which is a guess.", wiki: es:Zámbiza}
+- {id: lumbisi-church, name: San Bartolomé de Lumbisí, osm: w303710839, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 32, height: 10, towers: 16, single: true, tower: 4, colour: plaster},
+   phases: [[1700, now, whole]], built: "colonial; the year is not known",
+   text: "The church of the indigenous community of Lumbisí, which still holds its land in common. It is drawn from 1700, which is a guess.", wiki: Cumbayá}
+- {id: conocoto-church, name: San Pedro de Conocoto, osm: w268717781, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 11, towers: 20, single: true, tower: 5, colour: plaster},
+   phases: [[1700, now, whole]], built: "colonial; the year is not known",
+   text: "The church of Conocoto in the valley of Los Chillos south-east of the city. It is drawn from 1700, which is a guess.", wiki: es:Conocoto}
+
+# The railway and the 20th century in the south
+- {id: chimbacalle, name: Chimbacalle station, osm: w31232569, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles},
+   phases: [[1908, now, whole]], built: "the railway arrived on 25 June 1908",
+   text: "The station of the railway from Guayaquil, which Eloy Alfaro pushed through the Andes. The first train reached Quito here in 1908. The station building of today is from somewhat later.", wiki: Empresa de Ferrocarriles Ecuatorianos}
+- {id: recoleta-palace, name: Palacio de La Recoleta, osm: w31150860, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 4.5, roof: tiles},
+   phases: [[1909, now, whole]], built: "built for the national exhibition of 1909",
+   text: "The hall of the national exhibition for the centenary of independence in 1909, on the south bank of the Machángara. It is the Ministry of Defence today.", wiki: es:Exposición Nacional de 1909}
+
+# The north
+- {id: universidad-central, name: Central University, osm: w31960311, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, storey: 4, roof: flat},
+   phases: [[1950, now, whole]], built: "campus from the 1940s",
+   text: "The state university, which traces its roots to the colonial universities of Quito, on its campus north-west of El Ejido since the 1940s.", wiki: Central University of Ecuador}
+- {id: hotel-quito, name: Hotel Quito, osm: w797070566, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete, storey: 3.2, roof: flat},
+   phases: [[1960, now, whole]], built: "1960",
+   text: "A modern hotel on the edge above Guápulo, built for the Inter-American conference planned for 1960.", wiki: Quito}
+- {id: atahualpa-stadium, name: Estadio Olímpico Atahualpa, osm: w24611185, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 240, width: 170, height: 18, field: [105, 68]},
+   phases: [[1951, now, whole]], built: "1951",
+   text: "The national stadium, where Ecuador's football team plays, high enough to tire visiting teams.", wiki: Atahualpa Olympic Stadium}
+- {id: bullring, name: Plaza de Toros Quito, osm: w306755178, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: amphitheatre, length: 90, width: 90, height: 14, arena: [48, 48], storeys: 1},
+   phases: [[1960, now, whole]], built: "1960",
+   text: "The bullring of Quito. After a vote in 2011 bulls are no longer killed in it, and the fights have stopped.", wiki: Plaza de toros de Quito}
+- {id: old-airport, name: Mariscal Sucre airport, at: [-0.14150, -78.48700], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: block, width: 120, depth: 40, height: 12, style: concrete},
+   phases: [[1960, 2013, whole]], built: "1960",
+   text: "The airport inside the city, one of the hardest in the world to land at, between mountains and houses. It closed when the new airport at Tababela opened in February 2013, and its ground became the Parque Bicentenario.", wiki: Old Mariscal Sucre International Airport}
+- {id: carolina-plane, name: Plane of La Carolina, osm: w665390748, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 30, height: 8, style: concrete},
+   phases: [[1980, now, whole]], built: "a Douglas DC-6 set up in the park",
+   text: "An old Douglas DC-6 airliner set up in the park of La Carolina, where children play in it.", wiki: La Carolina Park}
+- {id: yoo, name: YOO Quito, osm: w673493552, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 30, depth: 28, height: 94, form: blade},
+   phases: [[2018, now, whole]], built: "2018",
+   text: "A tower of flats of 94 metres beside the Parque El Ejido.", wiki: Quito}
+- {id: iqon, name: IQON, osm: w1285817826, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 34, depth: 34, height: 133, form: stepped},
+   phases: [[2023, now, whole]], built: "about 2023",
+   text: "A tower of flats of 32 floors and 133 metres by the Danish firm of Bjarke Ingels, beside the park of La Carolina, the tallest building of Ecuador.", wiki: Bjarke Ingels Group}
+- {id: bicentenario-cross, name: Cross of Pope Francis, at: [-0.14519, -78.48666], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: column, height: 14, diameter: 1.2},
+   phases: [[2015, now, whole]], built: "2015",
+   text: "A cross on the ground of the old airport, where Pope Francis said Mass for about a million people in July 2015.", wiki: Old Mariscal Sucre International Airport}
+- {id: capilla-hombre, name: Capilla del Hombre, osm: w31152844, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, storey: 6, roof: flat},
+   phases: [[2002, now, whole]], built: "opened 2002",
+   text: "A museum in stone and concrete planned by the painter Oswaldo Guayasamín, on the hill of Bellavista above the north of the city, and opened after his death in 1999.", wiki: Oswaldo Guayasamín}
+- {id: mercado-central, name: Mercado Central, osm: w335664092, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: concrete, storey: 4, roof: flat},
+   phases: [[1950, now, whole]], built: "mid 20th century; the year is a guess",
+   text: "The main market hall east of the old town, known for its fruit, juices and fried fish. It is drawn from 1950, which is a guess.", wiki: Quito}
+- {id: hospital-militar, name: Military Hospital, osm: r6318058, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, storey: 3.3, roof: flat},
+   phases: [[1977, now, whole]], built: "late 20th century; the year is a guess",
+   text: "The hospital of the armed forces, a block of nine floors on the slope above La Alameda. It is drawn from 1977, which is a guess.", wiki: Quito}

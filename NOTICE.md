@@ -731,6 +731,24 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/lima/` are the atlas's own.
 
+The houses, streets, river and trees of Quito (`quito/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both are
+under the Open Database License, and so are these. The heights and years of many
+of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/quito/` are the
+atlas's own.
+
+The houses, walls, ways and trees of Machu Picchu (`machu_picchu/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The years and heights of today's houses come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/machu_picchu/` are the atlas's own.
+
 The houses, streets, old shores, filled land and trees of New York
 (`new_york/` in a release) are derived from OpenStreetMap, under the Open
 Database License, and so are these. The outlines, years and heights of the

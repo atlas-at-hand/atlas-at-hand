@@ -33,6 +33,9 @@ class City:
     # Heights in the tiles of houses count from this many metres above the sea (buildings.py), since 16 bits of
     # decimetres reach only 3,276 m.
     datum: float = 0.0
+    # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
+    # among high mountains keep its peaks.
+    step: float = 0.02
 
     @property
     def content(self) -> Path:
@@ -267,6 +270,19 @@ LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
 # cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
 # plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
 LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
+
+# Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
+# the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in
+# the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
+# up, but the ground spans 2,060 to 4,760 m, more than the 1,310 m that heights can span, so the eastern valleys below 2,600 m
+# rise softly and the mountain above 3,450 m is pressed down softly (quito/__init__.py).
+QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, datum=2800.0)
+
+# On the ridge between the main square and the Sacred Plaza, so that Huayna Picchu, Machu Picchu mountain, the Urubamba
+# gorge and Aguas Calientes lie on the finer ground in the middle, and the Inca trail to Wiñay Wayna, Llactapata and the
+# hydroelectric plant on the rest. The ridge lies about 2,430 m up, the river 1,250 to 2,100 m, and the peaks around reach
+# 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
+MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
 
 # Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
 # to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
