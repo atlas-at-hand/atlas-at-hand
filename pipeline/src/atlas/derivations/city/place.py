@@ -177,6 +177,10 @@ ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 # Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
 ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+# Between the walled city and the Mall, so that the fort and the Badshahi Mosque, Shahdara with Jahangir's tomb across the
+# Ravi, the Shalimar Gardens in the east, the cantonment and Model Town in the south all lie on its ground. The plain
+# lies about 210 m up.
+LAHORE = City("lahore", 31.5750, 74.3200, first=1000, base=210.0)
 
 # Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
 # the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
@@ -217,6 +221,11 @@ MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+
+# At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
+# with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
+# on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
+EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 
 # Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
 # the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in

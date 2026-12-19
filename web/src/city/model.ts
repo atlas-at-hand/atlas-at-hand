@@ -229,6 +229,8 @@ export type Shape =
       kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
       domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
       minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+      /** The height of four minarets at the outer corners of the court, as at Lahore. */
+      corners?: number;
     }
   /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
   | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }
@@ -637,6 +639,8 @@ export interface CityIndex {
   tide?: number;
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
   tide_below?: number;
+  /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
+  sea_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
