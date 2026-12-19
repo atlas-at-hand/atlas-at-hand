@@ -305,6 +305,12 @@ NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
 # sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
 WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
 
+# Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
+# with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
+# the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
+# the Santa Monica Mountains rises to 520 m.
+LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
+
 # Jackson Square in the French Quarter, a little towards the river's bend, so that the Quarter, the Faubourg Marigny, the
 # American sector above Canal Street and Bayou St. John lie on the finer ground in the middle, and the lakefront, the
 # Garden District, Audubon Park, Metairie, Algiers across the river and the battlefield at Chalmette on the rest. The

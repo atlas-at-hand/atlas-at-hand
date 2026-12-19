@@ -118,6 +118,8 @@ from atlas.importers import (
     osm_washington,
     usgs_3dep,
     dc_historic_buildings,
+    osm_socal,
+    usgs_3dep_los_angeles,
     osm_louisiana,
     usgs_3dep_new_orleans,
 )
@@ -235,6 +237,8 @@ DOWNLOADS = {
     osm_washington.SOURCE_ID: osm_washington.DOWNLOADS,
     usgs_3dep.SOURCE_ID: usgs_3dep.DOWNLOADS,
     dc_historic_buildings.SOURCE_ID: dc_historic_buildings.DOWNLOADS,
+    osm_socal.SOURCE_ID: osm_socal.DOWNLOADS,
+    usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
     osm_louisiana.SOURCE_ID: osm_louisiana.DOWNLOADS,
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
 }

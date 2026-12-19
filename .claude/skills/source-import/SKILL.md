@@ -626,6 +626,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Four tiles of 1 by 1 degree at 1/3 arc-second (about 10 metres), in NAD83 geographic coordinates and NAVD88 heights. They are in the public domain. Each tile has 6 cells of overlap with its neighbours on every side, so they are merged with rasterio's `merge`, which takes the first value it finds.
 
+### openstreetmap-southern-california-2026
+
+- Southern California from Geofabrik (`socal`), as it was on 1 January 2026, 0.65 GB. Its buildings in Los Angeles County were imported in 2016 and 2017 from the county's LARIAC outlines: 789,000 in the 26 km square around downtown, 93 percent with the assessor's `start_date` and 89 percent with a `height` from the county's laser scans. The assessor's year is that of the main building on a parcel, which may be a rebuilding, and years before 1870 are placeholders, so `derivations/los_angeles/modern.py` trusts none before then. Tall buildings without a year are kept from standing before their time by their height. Reading the square takes about 2.5 minutes the first time; the features are then kept in `data/derived/los_angeles-osm-*.pickle`, 794 MB.
+
+### usgs-3dep-13-los-angeles-2026
+
+- Two tiles of the third-of-an-arc-second 3DEP grid, `n35w119` and `n34w119`, as GeoTIFFs in NAD83 with heights in metres above NAVD88. They join at 34 degrees north, inside the city's square, so `derivations/los_angeles/__init__.py` merges them with rasterio before cutting the square.
+
 ### openstreetmap-louisiana-2026
 
 - Louisiana from Geofabrik (`north-america/us/louisiana/`; the old path answers 301), as it was on 1 January 2026. In the square of New Orleans it has about 551,000 building outlines, most of them the city's own footprints, imported in 2013 under CC0, with many sheds and garages. Few have `start_date`. Lake Pontchartrain and the Mississippi are `natural=water` areas, and there is no coastline in the square. The city's own footprints (data.nola.gov) have no years, so they add nothing.

@@ -296,6 +296,7 @@ const en = {
   'cityEnterText.kaifeng': 'See the Song capital and the cities that the Yellow River buried one on top of another, up close.',
   'cityEnterText.new_york': 'See New York grow from Mannahatta of the Lenape and Dutch New Amsterdam to the city of towers, up close.',
   'cityEnterText.washington': 'See Washington grow from the villages of the Nacotchtank and L\'Enfant\'s plan to the capital of today, up close.',
+  'cityEnterText.los_angeles': 'See Los Angeles grow from the Tongva village and the pueblo by the river into a city of freeways and towers, up close.',
   'cityEnterText.new_orleans': 'See New Orleans grow from the French town on the levee of the Mississippi into the drained swamp below the river and the lake, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
