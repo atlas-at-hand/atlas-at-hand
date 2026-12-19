@@ -1,0 +1,441 @@
+# The landmarks of Kraków, with the recipe each one is drawn from (web/src/city/landmarks.ts, gothic.ts, moscow.ts and
+# london.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places
+# of what stands come from OpenStreetMap. What is gone is placed from published plans, to about 20 metres at best. Old
+# churches have their front in the west. Heights are those published, rounded, and where none is published, estimates.
+# `flatten` takes a mound of that radius out of today's ground (krakow/__init__.py), so that it shows from its year.
+
+# Mounds
+- {id: krakus-mound, name: Krakus Mound, at: [50.03808, 19.95833], flatten: 32, turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: kofun, length: 57, diameter: 57, height: 16, tiers: 1, bare: true, front: 10},
+   phases: [[700, now, grass]], built: "its date is debated: perhaps Celtic, of the 2nd century BCE, while finds in it are of the 8th to 10th centuries",
+   text: "A mound of earth 16 metres high on the hill of Lasota, named after Krakus, the legendary founder of the city. Excavations in the 1930s found no grave in it.", wiki: Krakus_Mound}
+- {id: wanda-mound, name: Wanda Mound, at: [50.07006, 20.06817], flatten: 28, turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: kofun, length: 50, diameter: 50, height: 14, tiers: 1, bare: true, front: 8},
+   phases: [[700, now, grass]], built: "its date is unknown; it is first written of in the 13th century",
+   text: "A mound 14 metres high by the abbey of Mogiła, named after Wanda, the legendary daughter of Krakus who would not marry a German prince.", wiki: Wanda_Mound}
+- {id: kosciuszko-mound, name: Kościuszko Mound, at: [50.05490, 19.89320], flatten: 45, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: kofun, length: 80, diameter: 80, height: 34, tiers: 1, bare: true, front: 20},
+   phases: [[1823, now, grass]], built: "1820 to 1823, raised by the people of Kraków",
+   text: "A mound 34 metres high on the hill of Sikornik, raised in memory of Tadeusz Kościuszko, who led the uprising of 1794. Earth from his battlefields lies in it. The Austrians built a fort around it in the 1850s.", wiki: Kościuszko_Mound}
+- {id: pilsudski-mound, name: Piłsudski Mound, at: [50.06003, 19.84721], flatten: 58, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 111, diameter: 111, height: 35, tiers: 1, bare: true, front: 21},
+   phases: [[1937, now, grass]], built: "1934 to 1937",
+   text: "The largest of the mounds, 35 metres high in the Wolski Forest, raised for the independence of Poland and named after Józef Piłsudski.", wiki: Piłsudski_Mound}
+
+# Wawel
+- {id: wawel-cathedral, name: Wawel Cathedral, osm: w85151350, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 85, height: 24, towers: [70, 56], crossing: 0},
+   phases: [[1000, 1090, whole, {kind: church, width: 16, depth: 40, height: 12}], [1142, 1305, whole, {kind: church, width: 24, depth: 70, height: 16, towers: 40}],
+     [1364, now, whole]],
+   built: "a first cathedral about 1000, a Romanesque one consecrated in 1142, the Gothic cathedral of the 14th century, consecrated in 1364",
+   text: "The cathedral of Kraków, where the kings of Poland were crowned and are buried, beside national heroes and poets. The Sigismund Bell, installed in 1521, hangs in its northern tower.", wiki: Wawel_Cathedral}
+- {id: sigismund-chapel, name: Sigismund Chapel, osm: w398524483, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 11, depth: 11, height: 14, dome: {diameter: 9, top: 28, surface: gold}},
+   phases: [[1533, now, whole]], built: "1519 to 1533, by Bartolomeo Berrecci for Sigismund I",
+   text: "A chapel of the Italian Renaissance on the cathedral's south side, under a dome covered with gilded plates. Sigismund I and Sigismund II Augustus are buried in it.", wiki: Sigismund's_Chapel}
+- {id: wawel-castle, name: Wawel Royal Castle, osm: r2270819, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, roof: tiles},
+   phases: [[1050, 1300, whole, {kind: outline, height: 10, wall: travertine, roof: tiles}], [1300, 1507, whole, {kind: outline, height: 15, wall: brick, roof: tiles}], [1507, now, whole]],
+   built: "a Romanesque and then a Gothic castle, rebuilt in the Renaissance from 1507 to 1536",
+   text: "The castle of the kings of Poland until the court moved to Warsaw in 1596. Its arcaded courtyard is of the Italian Renaissance. After the partition of 1795 the Austrians used it as barracks.", wiki: Wawel_Castle}
+- {id: rotunda-felix, name: Rotunda of Saints Felix and Adauctus, at: [50.05442, 19.93565], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: rotunda, diameter: 9, height: 8, dome: 4},
+   phases: [[1000, 1530, whole]], built: "in the 10th or 11th century",
+   text: "A small round church of stone on Wawel. Its walls stand in the cellars of the castle.", wiki: Wawel_Castle}
+- {id: sandomierska, name: Sandomierska Tower, osm: w25516318, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 13, height: 26, top: 34, round: true, tiers: 1, wall: red},
+   phases: [[1460, now, whole]], built: "about 1460, under Casimir IV",
+   text: "A tower for cannon on the south side of Wawel, guarding the way from Sandomierz. Its upper storeys were remade in the Renaissance.", wiki: Wawel}
+- {id: senatorska, name: Senatorska Tower, osm: w85151348, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: kremlin, side: 15, height: 28, top: 39, round: true, tiers: 1, wall: red},
+   phases: [[1460, now, whole]], built: "in the second half of the 15th century",
+   text: "Also called Lubranka, the tallest tower of Wawel's walls, on the side towards the town.", wiki: Wawel}
+- {id: zlodziejska, name: Thieves' Tower, osm: w104374967, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 10, height: 18, top: 26, tiers: 1, wall: red},
+   phases: [[1460, now, whole]], built: "in the 15th century",
+   text: "A tower of Wawel's walls above the Vistula, once a prison for thieves.", wiki: Wawel}
+- {id: kurza-stopka, name: Hen's Foot Tower, osm: w399465390, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 10, height: 20, stone: true},
+   phases: [[1370, now, whole]], built: "in the 14th century, under Władysław Jagiełło and Jadwiga",
+   text: "A Gothic tower of the castle above the Vistula.", wiki: Wawel_Castle}
+- {id: dragon-statue, name: Wawel Dragon, at: [50.05332, 19.93311], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6},
+   phases: [[1972, now, whole]], built: "1972, by Bronisław Chromy",
+   text: "A dragon of bronze before the cave below Wawel where, the legend says, the dragon lived that Krakus or the shoemaker Skuba killed. It breathes fire every few minutes.", wiki: Wawel_Dragon}
+
+# Below Wawel
+- {id: st-andrew, name: Church of St Andrew, osm: w29271073, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 32, height: 14, side: 6, top: 39, tip: lantern},
+   phases: [[1098, 1639, whole, {kind: steeple, width: 14, depth: 32, height: 14, side: 6, top: 30, tip: spire}], [1639, now, whole]],
+   built: "1079 to 1098, its towers given Baroque caps in 1639",
+   text: "A Romanesque church built like a fort, with two octagonal towers and small windows high up. People sheltered in it when the Mongols burned the town in 1241.", wiki: "St._Andrew's_Church,_Kraków"}
+- {id: sts-peter-paul, name: Church of Saints Peter and Paul, osm: w104374972, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 65, height: 22, towers: 0, dome: {diameter: 16, top: 47}, colour: stone},
+   phases: [[1619, now, whole]], built: "1597 to 1619, finished by Giovanni Trevano",
+   text: "The first Baroque church of Kraków, built for the Jesuits whom Sigismund III favoured. Statues of the apostles stand on the fence before its front.", wiki: "Church_of_Saints_Peter_and_Paul,_Kraków"}
+- {id: st-giles, name: Church of St Giles, osm: w201589921, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 10, depth: 28, height: 11, brick: true},
+   phases: [[1350, now, whole]], built: "a church of the 11th century, rebuilt in Gothic in the 14th",
+   text: "A small Gothic church at the foot of Wawel, served by Dominicans.", wiki: "St._Giles'_Church,_Kraków"}
+- {id: bernardine, name: Bernardine Church, osm: w39407996, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 55, height: 20, towers: 40, tower: 7, colour: plaster},
+   phases: [[1454, 1655, whole, {kind: church, width: 18, depth: 50, height: 18, brick: true}], [1680, now, whole]],
+   built: "founded in 1453, destroyed in the Swedish wars, rebuilt from 1659 to 1680",
+   text: "The church of the Bernardine friars below Wawel. Its Gothic predecessor was destroyed during the Swedish wars.", wiki: "Church_of_St._Bernardino_of_Siena,_Kraków"}
+- {id: bishops-palace, name: Bishop's Palace, osm: w263169972, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1650, now, whole]], built: "rebuilt in the 17th century on medieval houses, after fires in 1462 and 1641",
+   text: "The seat of the bishops and archbishops of Kraków. Karol Wojtyła spoke to the crowds from its window as Pope John Paul II.", wiki: "Bishop's_Palace,_Kraków"}
+
+# Main Square
+- {id: st-mary, name: St Mary's Basilica, osm: w26195267, turn: 255, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 80, height: 28, towers: [81, 69]},
+   phases: [[1222, 1241, whole, {kind: church, width: 16, depth: 36, height: 12}], [1300, 1478, whole, {kind: cathedral, width: 30, depth: 70, height: 26, towers: [60, 55]}],
+     [1478, now, whole]],
+   built: "a first church in 1221 and 1222, the Gothic church from about 1290, its taller tower capped in 1478",
+   text: "The church of the townspeople on the Main Square, with Veit Stoss's altar of carved limewood, finished in 1489. Every hour a trumpeter plays the hejnał from its taller tower and breaks off in the middle.", wiki: "St._Mary's_Basilica,_Kraków"}
+- {id: cloth-hall, name: Cloth Hall, osm: w23256528, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles},
+   phases: [[1260, 1358, whole, {kind: hall, width: 15, depth: 100, height: 6}], [1358, 1555, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [1560, now, whole]],
+   built: "rows of stalls after 1257, a Gothic hall by about 1358, rebuilt after a fire of 1555 with its Renaissance attic, the arcades 1875 to 1879",
+   text: "The market hall in the middle of the Main Square, where cloth, lead and salt were traded. Its upper floor has held a gallery of Polish painting since 1879.", wiki: Kraków_Cloth_Hall}
+- {id: town-hall-tower, name: Town Hall Tower, osm: w25122842, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: kremlin, side: 11, height: 50, top: 70, tiers: 1, wall: red},
+   phases: [[1383, now, whole]], built: "at the end of the 14th century; its Baroque helmet of 1686 after a fire in 1680",
+   text: "The tower of the town hall that the city pulled down in 1820. It leans by about 55 centimetres.", wiki: Town_Hall_Tower,_Kraków}
+- {id: town-hall, name: Town Hall, at: [50.06124, 19.93630], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 25, depth: 36, height: 15, style: brick, roof: hip},
+   phases: [[1316, 1820, whole]], built: "from about 1316, pulled down in 1820",
+   text: "The seat of the town council on the Main Square, with its court and a prison in the cellars. Only its tower was kept.", wiki: Town_Hall_Tower,_Kraków}
+- {id: st-adalbert, name: Church of St Adalbert, osm: w29271113, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 10, depth: 16, height: 9, dome: {diameter: 7, top: 20, along: 0.4}},
+   phases: [[1100, 1618, whole, {kind: church, width: 10, depth: 16, height: 9}], [1618, now, whole]],
+   built: "a stone church of the 11th century, rebuilt in the Baroque from 1611 to 1618",
+   text: "A small church on the Main Square, older than the square around it. A legend says that Saint Adalbert consecrated it in 997.", wiki: "Church_of_St._Adalbert,_Kraków"}
+- {id: mickiewicz, name: Adam Mickiewicz Monument, osm: w374515883, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 12},
+   phases: [[1898, 1940, whole], [1955, now, whole]], built: "1898, by Teodor Rygier; destroyed by the Germans in 1940 and set up again in 1955",
+   text: "The poet of Pan Tadeusz above four figures for the homeland, learning, poetry and courage. It is a meeting place on the Main Square.", wiki: "Adam_Mickiewicz_Monument,_Kraków"}
+- {id: st-barbara, name: Church of St Barbara, osm: w138365337, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 12, depth: 30, height: 14, brick: true},
+   phases: [[1402, now, whole]], built: "Gothic, of the 14th century",
+   text: "A small Gothic church beside St Mary's.", wiki: "Church_of_St._Barbara,_Kraków"}
+- {id: pod-baranami, name: Palace Under the Rams, osm: r1207312, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1600, now, whole]], built: "joined from Gothic houses in the 16th century",
+   text: "A palace on the Main Square, named after the rams on its sign. Its Gothic cellar holds a cabaret of 1956.", wiki: Pod_Baranami_Palace}
+- {id: krzysztofory, name: Krzysztofory Palace, osm: w39357572, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, roof: tiles},
+   phases: [[1650, now, whole]], built: "in the 17th century from medieval houses",
+   text: "A palace on the north side of the square. The Museum of Kraków is in it.", wiki: Krzysztofory_Palace}
+
+# The University and the west of the Old Town
+- {id: collegium-maius, name: Collegium Maius, osm: r214263, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles},
+   phases: [[1400, 1492, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [1492, now, whole]],
+   built: "a house given to the university in 1400, rebuilt around its court in the late 15th century",
+   text: "The oldest building of the Jagiellonian University, founded by Casimir the Great in 1364. Nicolaus Copernicus studied here in the 1490s.", wiki: Collegium_Maius}
+- {id: collegium-novum, name: Collegium Novum, osm: r214262, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles},
+   phases: [[1887, now, whole]], built: "1873 to 1887, by Feliks Księżarski",
+   text: "The university's main building of red brick on the Planty. On 6 November 1939 the Germans arrested 184 professors and staff here, in the Sonderaktion Krakau.", wiki: Collegium_Novum}
+- {id: st-anne, name: St Anne's Church, osm: w39357541, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 60, height: 20, towers: 40, tower: 6, dome: {diameter: 14, top: 44}, colour: plaster},
+   phases: [[1407, 1689, whole, {kind: church, width: 18, depth: 40, height: 16, brick: true}], [1705, now, whole]],
+   built: "the university's church, rebuilt from 1689 to 1705 by Tylman van Gameren",
+   text: "The church of the university, one of the finest Baroque churches in Poland, with its dome over the crossing and two towers on its front.", wiki: "Church_of_St._Anne,_Kraków"}
+- {id: franciscan, name: Franciscan Church, osm: w200358351, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 22, depth: 70, height: 22, brick: true, transept: 40},
+   phases: [[1269, 1850, whole], [1850, 1855, ruin], [1855, now, whole]],
+   built: "of the 13th century, burned in 1850 and restored",
+   text: "The church of the Franciscans, among the first brick buildings of Kraków. Stanisław Wyspiański painted its walls from 1895 and its windows from 1899 to 1904.", wiki: "Basilica_of_St._Francis_of_Assisi,_Kraków"}
+- {id: wielopolski, name: Wielopolski Palace, osm: r8027535, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1560, now, whole]], built: "a palace of the 16th century, the city's hall since 1864",
+   text: "The seat of the mayor and the council of Kraków, on the square named after Wiosna Ludów.", wiki: Wielopolski_Palace}
+- {id: philharmonic, name: Kraków Philharmonic, osm: w39393950, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1931, now, whole]], built: "1931, as a house of the Catholic Association",
+   text: "The concert hall of the Kraków Philharmonic, outside the Planty on Zwierzyniecka street.", wiki: Karol_Szymanowski_Philharmonic_in_Kraków}
+
+# The east of the Old Town
+- {id: dominican, name: Dominican Church, osm: w243432610, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 80, height: 22, brick: true},
+   phases: [[1250, 1850, whole], [1850, 1872, ruin], [1872, now, whole]],
+   built: "Gothic, of the 13th century, burned in 1850 and rebuilt",
+   text: "The church of the Dominicans, whose history in Kraków begins in 1223. The great fire of 1850 burned its roof and furnishings.", wiki: "Church_of_the_Holy_Trinity,_Kraków_(Old_Town)"}
+- {id: florian-gate, name: St Florian's Gate, osm: w39357538, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: kremlin, side: 11, height: 26, top: 34, tiers: 1, wall: red},
+   phases: [[1307, 1660, whole, {kind: kremlin, side: 11, height: 26, top: 28, tiers: 0, wall: red}], [1660, now, whole]],
+   built: "of the 14th century, first mentioned in 1307, its Baroque helmet of 1660",
+   text: "The main gate of the town on the road from the north, where the Royal Road began. The wall beside it and three towers were kept when the rest was pulled down.", wiki: "St._Florian's_Gate"}
+- {id: barbican, name: Barbican, osm: r13562708, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 11, cones: true,
+           towers: [[50.06540, 19.94150, 3.5, 17], [50.06549, 19.94143, 3.5, 17], [50.06559, 19.94148, 3.5, 17], [50.06563, 19.94163, 3.5, 17],
+                    [50.06559, 19.94178, 3.5, 17], [50.06549, 19.94183, 3.5, 17], [50.06540, 19.94176, 3.5, 17]]},
+   phases: [[1499, now, whole]], built: "about 1498",
+   text: "A round outwork of brick before St Florian's Gate, with seven turrets and walls three metres thick, before St Florian's Gate. It is one of the few barbicans left in Europe.", wiki: Kraków_Barbican}
+- {id: pasamonikow, name: Haberdashers' Tower, osm: w200814803, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 14, top: 20, tiers: 1, wall: red},
+   phases: [[1450, now, whole]], built: "in the 15th century",
+   text: "One of the towers that each guild of the town built, manned and kept. Three of them stand by St Florian's Gate.", wiki: "Kraków_Old_Town"}
+- {id: stolarska, name: Carpenters' Tower, osm: w200499486, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 14, top: 20, tiers: 1, wall: red},
+   phases: [[1450, now, whole]], built: "in the 15th century",
+   text: "A tower of the joiners' guild in the stretch of wall that stands.", wiki: "Kraków_Old_Town"}
+- {id: ciesielska, name: Joiners' Tower, osm: w200499485, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 12, top: 18, tiers: 1, wall: red},
+   phases: [[1450, now, whole]], built: "in the 15th century",
+   text: "The westernmost of the three towers by St Florian's Gate.", wiki: "Kraków_Old_Town"}
+- {id: arsenal, name: City Arsenal, osm: w200499484, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles},
+   phases: [[1565, now, whole]], built: "in the 16th century, rebuilt for the Czartoryski Museum in the 1880s",
+   text: "The town's arsenal by the wall, now a part of the Czartoryski Museum.", wiki: Czartoryski_Museum}
+- {id: czartoryski, name: Czartoryski Museum, osm: r2066313, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1878, now, whole]], built: "opened in Kraków in 1878",
+   text: "The collection that Princess Izabela Czartoryska began at Puławy in 1796. Leonardo da Vinci's Lady with an Ermine is its best-known painting.", wiki: Czartoryski_Museum}
+- {id: holy-cross, name: Church of the Holy Cross, osm: w138025140, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 13, side: 7, top: 30, tip: spire, brick: true},
+   phases: [[1450, now, whole]], built: "Gothic, of the 14th and 15th centuries",
+   text: "A small brick church whose nave is vaulted from a single pillar like a palm tree.", wiki: "pl:Kościół_Świętego_Krzyża_w_Krakowie"}
+- {id: piarist, name: Piarist Church, osm: w153033978, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 45, height: 20, towers: 0, colour: plaster},
+   phases: [[1728, now, whole]], built: "1718 to 1728",
+   text: "The Baroque church of the Piarists at the north end of St John's street, with a high front facing down it.", wiki: "Church_of_the_Transfiguration,_Kraków"}
+- {id: slowacki-theatre, name: Juliusz Słowacki Theatre, osm: w153942974, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead},
+   phases: [[1893, now, whole]], built: "opened in 1893, by Jan Zawiejski",
+   text: "A theatre modelled on the Palais Garnier in Paris, built where the church and monastery of the Holy Ghost stood until 1892.", wiki: Juliusz_Słowacki_Theatre}
+- {id: holy-ghost, name: Church of the Holy Ghost, at: [50.06367, 19.94180], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 14, depth: 40, height: 14, brick: true},
+   phases: [[1250, 1892, whole]], built: "of the 14th century, taken down in 1892",
+   text: "The church and monastery of the Order of the Holy Ghost, taken down to make room for the new theatre.", wiki: Juliusz_Słowacki_Theatre}
+
+# Kleparz and the railway
+- {id: st-florian, name: Church of St Florian, osm: w29246492, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 50, height: 18, towers: 40, tower: 7, colour: plaster},
+   phases: [[1185, 1655, whole, {kind: church, width: 14, depth: 36, height: 12}], [1684, now, whole]],
+   built: "built from about 1185 to 1216 for the relics of Saint Florian, rebuilt after the Swedish wars",
+   text: "The church of Kleparz, the town that grew up outside St Florian's Gate. Karol Wojtyła was its vicar from 1949 to 1951.", wiki: "St._Florian's_Church,_Kraków"}
+- {id: grunwald, name: Grunwald Monument, at: [50.06672, 19.94222], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 22, height: 18},
+   phases: [[1910, 1939, whole], [1976, now, whole]], built: "1910, by Antoni Wiwulski, paid for by Ignacy Jan Paderewski; pulled down by the Germans and rebuilt in 1976",
+   text: "King Władysław Jagiełło on horseback over the body of the Grand Master of the Teutonic Order, set up for the 500th anniversary of the battle of Grunwald.", wiki: Grunwald_Monument}
+- {id: main-station, name: Kraków Main Station, osm: w51790158, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1847, now, whole]], built: "1844 to 1847, by Piotr Rosenbaum; enlarged in 1871",
+   text: "The station of the railway from Kraków to Upper Silesia, opened in 1847.", wiki: Kraków_Główny_railway_station}
+
+# Kazimierz
+- {id: corpus-christi, name: Corpus Christi Basilica, osm: w33291029, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 70, height: 26, side: 10, top: 70, tip: lantern, brick: true},
+   phases: [[1405, now, whole]], built: "from 1340 to the middle of the 15th century",
+   text: "The parish church of Kazimierz, the town that Casimir the Great founded in 1335. Canons Regular of the Lateran have served it since 1404.", wiki: "Corpus_Christi_Church,_Kraków"}
+- {id: st-catherine, name: St Catherine's Church, osm: w39243627, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 80, height: 28, brick: true},
+   phases: [[1400, now, whole]], built: "for the Augustinian friars, consecrated in 1378",
+   text: "A tall Gothic church of brick, among the largest churches of Kraków.", wiki: "Church_of_St._Catherine_of_Alexandria_and_St._Margaret,_Kraków"}
+- {id: skalka, name: Skałka, osm: w33291026, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 50, height: 20, towers: 38, tower: 7, colour: plaster},
+   phases: [[1050, 1472, whole, {kind: rotunda, diameter: 10, height: 9, dome: 4}], [1472, 1733, whole, {kind: church, width: 16, depth: 40, height: 16, brick: true}], [1751, now, whole]],
+   built: "a Romanesque church of the 11th century, then a Gothic one, given to the Pauline Fathers in 1472, the Baroque church 1733 to 1751",
+   text: "The church on the rock where King Bolesław II had Bishop Stanisław killed in 1079. Its crypt holds the graves of Poles of merit, many of them writers and artists.", wiki: Skałka}
+- {id: kazimierz-town-hall, name: Kazimierz Town Hall, osm: w39243490, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1414, now, whole]], built: "in the 14th and 15th centuries on Wolnica, rebuilt in the 16th and in 1875",
+   text: "The town hall of Kazimierz, which was a town of its own until 1800. The Ethnographic Museum is in it.", wiki: Kazimierz}
+- {id: old-synagogue, name: Old Synagogue, osm: w152104775, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1500, 1570, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [1570, 1940, whole], [1940, 1959, ruin], [1959, now, whole]],
+   built: "in the 15th century, rebuilt by Matteo Gucci in 1570; wrecked in the war and restored from 1956 to 1959",
+   text: "The oldest synagogue that stands in Poland, at the south end of Szeroka street. It holds the Jewish department of the Museum of Kraków.", wiki: "Old_Synagogue_(Kraków)"}
+- {id: remuh, name: Remuh Synagogue, osm: w33291034, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1557, now, whole]], built: "1553, rebuilt after a fire of 1557",
+   text: "A small synagogue that is still used for prayer, named after Rabbi Moses Isserles, the Remuh, whose father by tradition founded it. Its cemetery dates from 1535.", wiki: Remuh_Synagogue}
+- {id: high-synagogue, name: High Synagogue, osm: w39405490, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1563, now, whole]], built: "1556 to 1563",
+   text: "A synagogue with its prayer hall on the upper floor, over shops on the street.", wiki: "High_Synagogue_(Kraków)"}
+- {id: isaac, name: Isaac Synagogue, osm: w39405483, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1644, now, whole]], built: "1638 to 1644, for Isaac Jakubowicz",
+   text: "Founded by a wealthy banker of the Jewish town, it is the most important synagogue of Kazimierz for its building.", wiki: "Izaak_Synagogue"}
+- {id: kupa, name: Kupa Synagogue, osm: w39405481, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1643, now, whole]], built: "1643",
+   text: "A synagogue built against the wall of the Jewish town, with paintings of the zodiac over the women's gallery.", wiki: Kupa_Synagogue}
+- {id: popper, name: Popper Synagogue, osm: w152104744, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1620, now, whole]], built: "1620, for the merchant Wolf Popper",
+   text: "A synagogue on Szeroka street whose interior the Germans destroyed in the war.", wiki: Wolf_Popper_Synagogue}
+- {id: tempel, name: Tempel Synagogue, osm: w39405479, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1862, now, whole]], built: "1860 to 1862",
+   text: "The synagogue of the progressive Jews of Kraków, with a Moorish ceiling and walls painted in many colours.", wiki: "Tempel_Synagogue,_Kraków"}
+
+# Podgórze
+- {id: st-joseph, name: St Joseph's Church, osm: w262186756, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 60, height: 22, side: 9, top: 80, tip: spire, brick: true},
+   phases: [[1909, now, whole]], built: "1905 to 1909, by Jan Sas-Zubrzycki",
+   text: "The neo-Gothic parish church of Podgórze, at the top of its market square, with a tower 80 metres high.", wiki: "Church_of_St._Joseph,_Kraków_(Podgórze)"}
+- {id: podgorze-town-hall, name: Podgórze Town Hall, osm: r4140068, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1854, now, whole]], built: "1854",
+   text: "The town hall of Podgórze, a town of its own from 1784 until it joined Kraków in 1915.", wiki: Podgórze}
+- {id: schindler-factory, name: Oskar Schindler's Factory, osm: w136648568, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: flat},
+   phases: [[1937, now, whole]], built: "a factory of enamel pots of 1937, which Oskar Schindler took over in 1939",
+   text: "Schindler employed Jews from the ghetto and the Płaszów camp here, and saved about 1,100 of them by taking them to a new factory at Brünnlitz in 1944. It is a museum of Kraków under the German occupation.", wiki: "Oskar_Schindler's_Enamel_Factory"}
+- {id: plaszow-camp, name: Płaszów concentration camp, at: [50.03190, 19.96200], turn: 30, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 260, depth: 120, height: 4, count: 24},
+   phases: [[1942, 1945, whole]], built: "from late 1942 on two Jewish cemeteries, enlarged until 1944; the Germans burned and levelled it before they left",
+   text: "A camp of forced labour and from 1943 a concentration camp under Amon Göth, where the Germans held tens of thousands of people and killed thousands. Its barracks are drawn here only roughly.", wiki: Kraków-Płaszów_concentration_camp}
+- {id: plaszow-monument, name: Monument to the Victims of Fascism, at: [50.03135, 19.96095], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 30, depth: 6, height: 8},
+   phases: [[1964, now, whole]], built: "1964",
+   text: "A great block of stone with bowed figures, on the hill of the Płaszów camp.", wiki: Kraków-Płaszów_concentration_camp}
+- {id: fort-benedykt, name: Fort St Benedict, osm: r19375790, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 24, height: 12, round: true, wall: red},
+   phases: [[1856, now, whole]], built: "1853 to 1856, for the Austrian fortress of Kraków",
+   text: "A round tower for cannon on Lasota hill, one of the forts with which Austria ringed the city.", wiki: Kraków_Fortress}
+
+# The north and the city of the 20th century
+- {id: agh, name: AGH Main Building, osm: r3111004, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles},
+   phases: [[1935, now, whole]], built: "1923 to 1935, by Sławomir Odrzywolski and Wacław Krzyżanowski",
+   text: "The main building of the Academy of Mining, which opened in 1919. The German government of the occupation had its offices in it.", wiki: AGH_University_of_Krakow}
+- {id: jagiellonian-library, name: Jagiellonian Library, osm: w256406931, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat},
+   phases: [[1939, now, whole]], built: "1931 to 1939, enlarged in 1960 and 2001",
+   text: "The library of the university, which holds the manuscript of Copernicus's On the Revolutions.", wiki: Jagiellonian_Library}
+- {id: national-museum, name: National Museum, osm: w1284375894, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat},
+   phases: [[1939, now, whole]], built: "begun in 1934, used by the Germans in the war, finished after it",
+   text: "The main building of the National Museum in Kraków, founded in 1879, on Aleje Trzech Wieszczów.", wiki: National_Museum,_Kraków}
+- {id: cracovia, name: Hotel Cracovia, osm: w233092298, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: concrete, roof: flat},
+   phases: [[1965, now, whole]], built: "1959 to 1965, by Witold Cęckiewicz",
+   text: "A modernist hotel of the People's Republic beside the Błonia, now a part of the National Museum.", wiki: Hotel_Cracovia}
+- {id: rakowicki, name: Rakowicki Cemetery Chapel, osm: w131317666, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: church, width: 10, depth: 20, height: 10},
+   phases: [[1861, now, whole]], built: "the cemetery opened in 1803, its chapel in 1861",
+   text: "The great cemetery of Kraków, opened when the Austrians forbade burials inside the town. Jan Matejko and Helena Modrzejewska lie in it.", wiki: Rakowicki_Cemetery}
+- {id: unity-tower, name: Unity Tower, osm: w672306446, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 28, depth: 40, height: 102, form: blade},
+   phases: [[1979, 2019, whole, {kind: block, width: 28, depth: 40, height: 92, style: concrete}], [2020, now, whole]],
+   built: "begun in 1975 as an office tower, left as a bare frame in 1979, finished in 2020",
+   text: "For forty years the frame of an unfinished office tower stood here, known as the Skeleton. It is now the second-tallest building of Kraków.", wiki: Unity_Tower}
+- {id: tauron-arena, name: Tauron Arena, osm: w292867512, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: glass, roof: flat},
+   phases: [[2014, now, whole]], built: "2010 to 2014",
+   text: "The largest indoor arena of Poland, for sport and concerts.", wiki: Tauron_Arena_Kraków}
+- {id: ice-krakow, name: ICE Kraków, osm: w301936204, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, roof: flat},
+   phases: [[2014, now, whole]], built: "2011 to 2014",
+   text: "The congress centre of Kraków on the bank of the Vistula, facing Wawel.", wiki: ICE_Kraków}
+- {id: manggha, name: Manggha, osm: w233371578, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat},
+   phases: [[1994, now, whole]], built: "1994, by Arata Isozaki, founded by Andrzej Wajda with his Kyoto Prize",
+   text: "A museum of Japanese art and technology across the Vistula from Wawel, under a roof like the sea in old Japanese paintings.", wiki: Manggha}
+- {id: mocak, name: MOCAK, osm: w153173384, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat},
+   phases: [[2010, now, whole]], built: "2010, in halls of Schindler's factory",
+   text: "The Museum of Contemporary Art in Kraków, under saw-tooth roofs beside the factory.", wiki: Museum_of_Contemporary_Art_in_Kraków}
+- {id: cricoteka, name: Cricoteka, osm: w294258929, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[2014, now, whole]], built: "2014",
+   text: "A museum of Tadeusz Kantor's theatre, raised above an old power station on the Vistula.", wiki: Cricoteka}
+- {id: forum-hotel, name: Hotel Forum, osm: r14456565, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: concrete, roof: flat},
+   phases: [[1988, now, whole]], built: "1978 to 1988; the hotel closed in 2002",
+   text: "A hotel of the late People's Republic on the bank of the Vistula below Wawel, later known for the huge advertisements hung on it.", wiki: Hotel_Forum_(Kraków)}
+- {id: divine-mercy, name: Divine Mercy Sanctuary, osm: w123144540, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat, towers: [{at: [30, 20], side: 9, height: 77}]},
+   phases: [[2002, now, whole]], built: "1999 to 2002",
+   text: "The basilica of Łagiewniki beside the convent where Sister Faustina Kowalska lived. John Paul II dedicated it in 2002.", wiki: "Divine_Mercy_Sanctuary,_Kraków"}
+
+# Zwierzyniec and the west
+- {id: norbertine, name: Norbertine Convent, osm: r3112648, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [-25, 10], side: 8, height: 30}]},
+   phases: [[1181, 1587, whole, {kind: outline, height: 12, wall: travertine, roof: tiles}], [1600, now, whole]],
+   built: "probably consecrated in 1181, burned many times and last in the siege of 1587, then rebuilt",
+   text: "A convent of Norbertine nuns on the Vistula at Zwierzyniec, by the road to the west.", wiki: Zwierzyniec,_Kraków}
+- {id: salwator, name: Holy Saviour Church, osm: w231922142, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 9, depth: 22, height: 9},
+   phases: [[1148, now, whole]], built: "consecrated in 1148, rebuilt later",
+   text: "One of the oldest churches of Kraków, on the hill of Salwator above Zwierzyniec.", wiki: Zwierzyniec,_Kraków}
+- {id: bronislawa, name: Chapel of Blessed Bronisława, osm: w231922023, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 8, depth: 16, height: 8, side: 4, top: 18, tip: spire},
+   phases: [[1861, now, whole]], built: "1856 to 1861, in the Austrian fort",
+   text: "A neo-Gothic chapel at the foot of the Kościuszko Mound, on the place of an earlier one.", wiki: Kościuszko_Mound}
+- {id: villa-decius, name: Villa Decius, osm: w232081937, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1540, now, whole]], built: "1530 to 1540 for Justus Ludwik Decius, given towers and a loggia in the 1620s",
+   text: "A villa of the Renaissance with arcaded loggias, built for the secretary of Sigismund I in Wola Justowska.", wiki: "pl:Willa_Decjusza"}
+- {id: camaldolese, name: Camaldolese Hermitage, osm: w232081251, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 60, height: 22, towers: 50, tower: 8, colour: stone},
+   phases: [[1630, now, whole]], built: "1609 to 1630, by Andrea Spezza and Valentin von Säbisch",
+   text: "A hermitage of Camaldolese monks on the Silver Mountain at Bielany, with a white church. The monks live in small houses in its garden.", wiki: "Camaldolese_Priory,_Kraków"}
+- {id: tyniec, name: Tyniec Abbey, osm: w233371572, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 60, height: 20, towers: 38, tower: 7, colour: plaster},
+   phases: [[1070, 1470, whole, {kind: church, width: 18, depth: 45, height: 14, towers: 24}], [1470, 1622, whole, {kind: church, width: 20, depth: 55, height: 18, brick: true}], [1622, now, whole]],
+   built: "its founding date is unknown, perhaps about 1040; a Romanesque basilica, rebuilt in Gothic and in the Baroque",
+   text: "A Benedictine abbey on a white rock above the Vistula. The Bar Confederates made it a fortress. The abbey was dissolved in 1816, and monks came back in 1939.", wiki: Tyniec_Abbey}
+- {id: przegorzaly, name: Przegorzały Castle, osm: w232081252, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1929, now, whole]], built: "1924 to 1929, by Adolf Szyszko-Bohusz for himself",
+   text: "A villa built like a small castle on the rock above the Vistula. The German occupiers took it in 1940 and built a sanatorium beside it.", wiki: Przegorzały}
+
+# Nowa Huta and the east
+- {id: mogila, name: Mogiła Abbey, osm: w338218580, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 75, height: 20, towers: 0, colour: plaster},
+   phases: [[1266, 1780, whole, {kind: church, width: 24, depth: 75, height: 20, brick: true}], [1780, now, whole]],
+   built: "Cistercians from Silesia came in 1222; the church was consecrated in 1266 and given its Baroque front in 1779 and 1780",
+   text: "An abbey of Cistercian monks by the Vistula, beside the Wanda Mound. Its church holds a crucifix of the 16th century that the people of Nowa Huta revere.", wiki: Mogiła_Abbey}
+- {id: lenin-statue, name: Lenin Monument, at: [50.07450, 20.03810], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: statue, height: 7},
+   phases: [[1973, 1989, whole]], built: "1973, by Marian Konieczny; taken down in December 1989",
+   text: "A bronze Lenin on the Avenue of Roses in Nowa Huta, placed here only roughly along the avenue. People tried to blow it up in 1979, and it was taken away soon after the fall of communism.", wiki: Nowa_Huta}
+- {id: arka-pana, name: Lord's Ark Church, osm: w39449011, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat, towers: [{at: [0, 30], side: 2, height: 70}]},
+   phases: [[1977, now, whole]], built: "1967 to 1977, by Wojciech Pietrzyk, built by the people of the parish",
+   text: "The first church of Nowa Huta, which the communist state had planned without one. People fought for it from 1960, and Karol Wojtyła consecrated it in 1977. Its shape is that of Noah's ark.", wiki: Lord's_Ark_Church}
+- {id: steelworks-centre, name: Administrative Centre of the Steelworks, osm: r1558814, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1955, now, whole]], built: "1952 to 1955, by Janusz Ingarden and his team",
+   text: "Two buildings at the gate of the steelworks, built in the style of socialist realism with attics like a Renaissance palace, which people call the Doge's Palace.", wiki: Nowa_Huta}
+
+# Wieliczka
+- {id: saltworks-castle, name: Saltworks Castle, osm: w148464900, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1300, now, whole]], built: "from the late 13th century",
+   text: "The seat of the managers of the royal salt mines of Wieliczka and Bochnia, which gave the Polish kings a third of their income.", wiki: Wieliczka_Salt_Mine}
+- {id: regis-shaft, name: Regis Shaft, osm: w149731604, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1360, now, whole]], built: "sunk in the 14th century",
+   text: "One of the oldest shafts of the salt mine, in the middle of Wieliczka. Miners dug salt here from the 13th century until 1996.", wiki: Wieliczka_Salt_Mine}
+
+# Added after the first look
+- {id: st-mark, name: Church of St Mark, osm: w39357528, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 36, height: 14, side: 6, top: 32, tip: spire, brick: true},
+   phases: [[1263, now, whole]], built: "from 1263, for Augustinian canons that Bolesław V the Chaste brought from Prague; rebuilt after fires",
+   text: "A Gothic church of brick on St Mark's street in the north of the Old Town.", wiki: "pl:Kościół_św._Marka_w_Krakowie"}
+- {id: st-nicholas, name: Church of St Nicholas, osm: w39394969, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 34, height: 14, towers: 0, colour: plaster},
+   phases: [[1229, 1677, whole, {kind: church, width: 10, depth: 26, height: 10}], [1684, now, whole]],
+   built: "a Romanesque church named in 1229, rebuilt in the Baroque from 1677 to 1684",
+   text: "One of the oldest churches outside the walls, on the road east to Mogiła.", wiki: "pl:Kościół_św._Mikołaja_w_Krakowie"}
+- {id: sacred-heart, name: Basilica of the Sacred Heart, osm: w152330075, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 22, side: 9, top: 68, tip: none, brick: true},
+   phases: [[1912, now, whole]], built: "1909 to 1921, by Franciszek Mączyński",
+   text: "The church of the Jesuits on Kopernika street, with a tower 68 metres high.", wiki: "pl:Bazylika_Najświętszego_Serca_Pana_Jezusa_w_Krakowie"}
+- {id: teatr-ludowy, name: People's Theatre, osm: w39449007, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1955, now, whole]], built: "opened on 3 December 1955",
+   text: "The theatre of Nowa Huta, built for the steelworkers' new town.", wiki: "pl:Teatr_Ludowy_w_Krakowie"}
+- {id: opera, name: Kraków Opera, osm: w128130589, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat},
+   phases: [[2008, now, whole]], built: "2008, by Romuald Loegler",
+   text: "The house of the Kraków Opera, under a red tower for its stage.", wiki: Kraków_Opera}

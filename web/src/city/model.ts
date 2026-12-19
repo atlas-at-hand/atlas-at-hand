@@ -375,9 +375,9 @@ export type Shape =
   /**
    * Nara (nara.ts). A tomb of the Kofun period, `length` long: a round mound `diameter` across at the back up to `height`,
    * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
-   * A round tomb has no `width`.
+   * A round tomb has no `width`. A `bare` one is grown over with grass but no trees, like the mounds of Kraków.
    */
-  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number; bare?: boolean }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.

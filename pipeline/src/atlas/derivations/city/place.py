@@ -129,6 +129,11 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
+# the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
+# the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
+KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
