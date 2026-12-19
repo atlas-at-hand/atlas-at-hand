@@ -52,7 +52,7 @@ UNCERTAINTY = (
     "and the town of the Sui and the Tang only roughly. How full the quarters were is a guess. Villages lie where today's place names "
     "keep their names, and their number, size and shape are guesses too. The bay that covered the plain before the town, the "
     "lagoon that became West Lake, and the bank of the Qiantang before it was walled and filled are drawn from general accounts and "
-    "can be wrong by a kilometre or more. The lake's shores are today's, apart from the causeways, the islands and the western waters. "
+    "can be wrong by a kilometre or more. The south bank is today's, and tidal flats that were dry at low tide are drawn as land. The lake's shores are today's, apart from the causeways, the islands and the western waters. "
     "The ground is today's, estimated from a model of roofs and treetops, and can be wrong by several metres."
 )
 ATTRIBUTION = (
