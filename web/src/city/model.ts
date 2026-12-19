@@ -44,7 +44,7 @@ export type Shape =
   | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number; /** The height of one arch over it. */ arch?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
-  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
+  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean; stone?: boolean }
   | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
   | {
       kind: 'church'; width: number; depth: number; height: number; brick?: boolean; roof?: 'lead'; facade?: boolean; transept?: number; atrium?: number; towers?: number;

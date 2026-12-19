@@ -13,8 +13,9 @@ const STONE: Surface = { material: MATERIAL.blocks, colour: [222, 208, 178] };
 const MARBLE: Surface = { material: MATERIAL.plain, colour: [226, 222, 212] };
 const TILES: Surface = { material: MATERIAL.arcade, colour: [62, 104, 150], a: 3.2, b: 4 };
 const DRUM: Surface = { material: MATERIAL.arcade, colour: [58, 98, 142], a: 2.6, b: 3.4 };
-const WHITE: Surface = { material: MATERIAL.blocks, colour: [236, 230, 214] };
-const DOOR: Surface = { material: MATERIAL.plain, colour: [150, 118, 62] };
+const WHITE: Surface = { material: MATERIAL.blocks, colour: [244, 240, 228] };
+const ROOF: Surface = { material: MATERIAL.blocks, colour: [184, 172, 150] };
+const DOOR: Surface = { material: MATERIAL.plain, colour: [72, 58, 42] };
 
 /** A ring of eight corners whose flat sides face the four directions, `across` from one side to the other. */
 function eight(across: number): [number, number][] {
@@ -80,8 +81,16 @@ export function sepulchre(out: Solids, shape: Of<'sepulchre'>, look: Look): void
   }
   const body = depth - rotunda;
   const cy = ry - R - body / 2 + 1;
-  // The crusaders' church is lower than the rotunda, of plain stone with few windows.
-  out.box(0, cy, width, body, -2, height * 0.7, patterned(STONE, MATERIAL.windows, 9, 9), S.paving);
+  // The crusaders' church is lower than the rotunda, of plain stone with few windows: a nave under vaults of stone,
+  // and lower chapels and aisles on both sides under flat roofs, grey with age.
+  const plain = patterned(STONE, MATERIAL.windows, 14, 10);
+  out.box(0, cy, width * 0.42, body, -2, height * 0.7, plain, ROOF);
+  for (const side of [-1, 1]) out.box(side * width * 0.355, cy, width * 0.29, body * 0.92, -2, height * 0.45, plain, ROOF);
+  // The two doors of the south front onto the court, one of them walled up since 1187.
+  const south = -width / 2 - 0.05;
+  for (const [y, surface] of [[cy + body * 0.46 - 5, DOOR], [cy + body * 0.46 - 11, ROOF]] as const) {
+    out.wall([south, y + 2], [south, y - 2], 0, 7, surface);
+  }
   // The apse at the east end, and the dome over the crossing on its drum.
   out.round(0, R - depth + 6, -2, height * 0.8, 10, 10, STONE, 12, [180, 360]);
   if (dome) {
@@ -98,7 +107,8 @@ export function sepulchre(out: Solids, shape: Of<'sepulchre'>, look: Look): void
 
 /**
  * The Temple: a tall porch `width` wide and `height` high in front, the house behind it narrower and lower (`body`),
- * of white stone on a platform, with the doors in the porch and a gilded edge along its top.
+ * of white stone on a platform. Josephus says gold plates covered the front, around an opening 70 cubits high, and a
+ * gilded edge ran along the tops.
  */
 export function hekhal(out: Solids, shape: Of<'hekhal'>, look: Look): void {
   const { width, depth, height, body: [bw, bh] } = shape;
@@ -106,10 +116,17 @@ export function hekhal(out: Solids, shape: Of<'hekhal'>, look: Look): void {
   if (look === 'ruin') return;
   const porch = Math.max(5, depth * 0.2);
   const py = depth / 2 - porch / 2;
+  const by = py - porch / 2 - (depth - porch) / 2;
   out.box(0, py, width, porch, 3, 3 + height, WHITE);
-  out.box(0, py - porch / 2 - (depth - porch) / 2, bw, depth - porch, 3, 3 + bh, WHITE);
-  // The doorway, and the gilded edge along the tops.
-  out.quad([-width * 0.12, depth / 2 + 0.05, 3], [width * 0.12, depth / 2 + 0.05, 3], [width * 0.12, depth / 2 + 0.05, 3 + height * 0.55], [-width * 0.12, depth / 2 + 0.05, 3 + height * 0.55], DOOR);
-  out.box(0, py, width + 0.3, porch + 0.3, 3 + height - 0.8, 3 + height + 0.6, S.gold, S.gold);
-  out.box(0, py - porch / 2 - (depth - porch) / 2, bw + 0.3, depth - porch + 0.3, 3 + bh - 0.6, 3 + bh + 0.5, S.gold, S.gold);
+  out.box(0, by, bw, depth - porch, 3, 3 + bh, WHITE);
+  // The gold of the front, and the opening in it.
+  const front = depth / 2 + 0.05;
+  const face = (half: number, top: number, surface: Surface, lift: number): void => {
+    out.quad([-half, front + lift, 3], [half, front + lift, 3], [half, front + lift, 3 + top], [-half, front + lift, 3 + top], surface);
+  };
+  face(width * 0.3, height * 0.85, S.gold, 0);
+  face(width * 0.1, height * 0.7, DOOR, 0.1);
+  // The gilded edge along the tops, under roofs of white stone.
+  out.box(0, py, width + 0.3, porch + 0.3, 3 + height - 0.8, 3 + height + 0.6, S.gold, WHITE);
+  out.box(0, by, bw + 0.3, depth - porch + 0.3, 3 + bh - 0.6, 3 + bh + 0.5, S.gold, WHITE);
 }
