@@ -191,7 +191,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### istat-census-2011-lazio and tinitaly-1.1
 
 - The census counts residential buildings per period and section, not per house. The first period has no start.
-- TINITALY is bare ground in tiles that overlap by 50 m, named after their north-west corner.
+- TINITALY is bare ground in tiles of 50 km that overlap by 50 m, named after their south-west corner in UTM 32 (`w50070` starts at 5,000 km north and 700 km east). It has no heights over the water and over most of the lagoon's salt marshes (`derivations/venice/__init__.py` fills them).
+
+### openstreetmap-nord-est-2026
+
+- Geofabrik's extract of north-eastern Italy, for Venice. Its coastline follows only the outer edge of the lagoon's islands, so the Grand Canal and the canals inside them are `natural=water` areas (`water=canal`), and the lagoon also has areas of `water=lagoon`. The salt marshes (barene) are `natural=wetland` with `wetland=saltmarsh`, inside the sea; Venice's derivation makes them land.
+- Most bridges in Venice are several short ways of `highway=steps` and `footway` with one name, which join into one line.
+- The city's own open data (dati.venezia.it), with the building ages of the old city, sits behind a bot wall that answers scripts with an error page, so the atlas does not use it.
 
 ### copernicus-dem-glo-30
 
@@ -338,6 +344,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Hungary from Geofabrik, as it was on 1 January 2026 (`hungary-260101.osm.pbf`, 306 MB). In the square of Budapest it has about 328,000 building outlines, all of the city, but only about 3,500 with `start_date` and 31,000 with `building:levels`. Around the city the Danube is six `water=river` areas, most without a name, with the islands as holes. The boulevards change their names at every square, so the rings in `geography.yaml` list each name and close the gaps with `close` lines. Bridges are `bridge=yes` ways with the bridge's name, apart from some railway bridges without one. The legion's fortress of Aquincum is `w373297159` and the Walls of Buda are `historic=city_wall` lines.
 
+### openstreetmap-israel-and-palestine-2026
+
+- Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
+- Israel's own open data (the Survey of Israel, the municipality's GIS) and the Survey of Palestine maps of the Mandate were not used. Their terms for publishing what is derived were not checked.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -381,6 +392,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Baghdad, Microsoft's programs cut many houses into pieces of about 50 square metres, 1.3 million of them in the box. `derivations/baghdad/modern.py` joins pieces less than a metre apart, in parallel, which takes about 40 seconds on 128 cores.
 - In East Asia most outlines are those of Shi and others (2023), drawn from satellite pictures and offered under CC BY 4.0, which Overture names in each outline's `sources`. In Beijing's box 294,456 of 362,013 come from it, in Xi'an's 146,239 of 279,502, in Seoul's 206,217, beside 192,465 from OpenStreetMap. Credit the authors by name.
 - In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
+- Around Jerusalem (`overture-jerusalem-2026`) 30,803 outlines come from Microsoft and 116,901 from OpenStreetMap. In the Old City Microsoft's programs join whole blocks of houses, so outlines over 1,200 square metres without a name are left out there.
 - In Fez (`overture-fez-2026`) 63,217 outlines come from Microsoft and 9,329 from OpenStreetMap. In the medina Microsoft's programs often draw a whole block of houses as one outline, so outlines over 900 square metres without a name are left out there.
 
 - Around Samarkand (`overture-samarkand-2026`) 122,241 outlines come from Microsoft and 112,711 from OpenStreetMap. Microsoft's fill the villages of the oasis that OpenStreetMap lacks.
@@ -442,3 +454,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-andalucia-2026
+
+- Andalusia from Geofabrik, as it was on 1 January 2026, 165 MB, for Córdoba. The Great Mosque is the relation of the Mezquita-Catedral, and the excavated part of Madinat al-Zahra is a relation of 11 ha, much less than the walled city of 112 ha.
+
+### catastro-buildings-cordoba-2026
+
+- Read like Madrid's: one zip at `14/14900-CORDOBA`, where 14 is the province and 14900 the cadastre's own number for the municipality, not INE's 14021. The municipality reaches from the Sierra Morena to the campiña and covers most of the city's ground.
+
+### ign-mdt05-cordoba
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 327500, 4180500 in UTM zone 30 north (`importers/ign_mdt.py` makes the squares of any corner).
