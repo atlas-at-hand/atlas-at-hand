@@ -136,6 +136,18 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
     tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
   }),
+  // stupa (the lesser stupas and towers of Thai temples: a whitewashed foot under a tall point of plaster, grey with age)
+  style(MATERIAL.plain, 0, 0, some('#e4ddcc', '#d8d0bd', '#ebe5d6', '#cfc6b2'), {
+    tiled: 100, roofs: some('#e2dccd', '#d6cfbe', '#ddd6c6', '#c9c1ae', '#d8c79a'), flats: some('#d6cfbe', '#c9c1ae'),
+  }),
+  // whitewashed (the houses of Córdoba and Andalusia: limewashed walls, a few doors and barred windows, some trims of ochre, under curved red tiles)
+  style(MATERIAL.windows, 4.4, 3.6, some('#f2efe8', '#ece8de', '#f5f3ee', '#e9e3d6', '#efe9dc', '#e6dfcf', '#ecd8a4', '#f0ede6'), {
+    tiled: 90, roofs: some('#b0674a', '#a65f45', '#ba7352', '#9e5c44', '#b57d5e', '#a86e55', '#c08260'), flats: some('#d9d4ca', '#cfc9bd', '#e2ddd3', '#c8bfae'),
+  }),
+  // venetian (houses of Venice: brick plastered in Venetian red, ochre, pink and cream, with many windows close together under
+  // roofs of curved tiles)
+  style(MATERIAL.windows, 2.6, 3.3, some('#b4573f', '#a64d3a', '#c86f52', '#d9a35f', '#e0b48c', '#d99a86', '#e8d9bd', '#c98a6e', '#b9785c', '#ecdcc8'),
+    { tiled: 92, roofs: some('#b06a4c', '#a65f45', '#bb7656', '#9c5c46', '#b88262', '#a8705a'), flats: some('#b5a48c', '#a8977f', '#c0ae94') }),
   // harled, ashlar (the tall lands of Edinburgh's Old Town, rubble under lime harl of pale buff and grey, under slate and
   // red pantiles; and the grey-buff sandstone of its New Town, tenements and villas, under slate)
   style(MATERIAL.windows, 2.4, 2.9, some('#cfc6b2', '#c4baa4', '#d8d0bf', '#b9ae98', '#ccb994', '#a89f90', '#d6c9ab'),

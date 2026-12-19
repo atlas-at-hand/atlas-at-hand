@@ -166,9 +166,40 @@ export const CITIES = [
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
   {
+    // From over the Namcheon in the south-west, with Wolseong and Cheomseongdae in front, the tombs of Daereungwon on the left
+    // and Hwangnyongsa behind.
+    id: 'gyeongju', lat: 35.831, lon: 129.233, reach: 13_000,
+    home: { lat: 35.8335, lon: 129.2215, height: 3_200, tilt: 58, heading: 25 },
+  },
+  {
+    // From over the Bacino di San Marco in the south, with the Doge's Palace, San Marco and its campanile in front and the city behind.
+    id: 'venice', lat: 45.45, lon: 12.34, reach: 13_000,
+    home: { lat: 45.4230, lon: 12.3420, height: 3_600, tilt: 58, heading: -10 },
+  },
+  {
     // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
+    // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
+    id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
+    home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
+  },
+  {
+    // From over the Chao Phraya south-west of the island, with Wat Chaiwatthanaram in front and the palace and its temples behind.
+    id: 'ayutthaya', lat: 14.348, lon: 100.566, reach: 13_000,
+    home: { lat: 14.326, lon: 100.540, height: 3_800, tilt: 59, heading: 40 },
+  },
+  {
+    // From over the Guadalquivir south of the Roman bridge, looking north at the Great Mosque and the old town.
+    id: 'cordoba', lat: 37.884, lon: -4.8, reach: 13_000,
+    home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },
+  },
+  {
+    // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
+    id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
+    home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
   },
   {
     // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.

@@ -46,6 +46,7 @@ from atlas.importers import (
     osm_egypt,
     osm_idf,
     osm_india,
+    osm_israel_palestine,
     osm_iran,
     osm_iraq,
     osm_kansai,
@@ -55,6 +56,7 @@ from atlas.importers import (
     osm_mexico,
     osm_morocco,
     osm_netherlands,
+    osm_nord_est,
     osm_moscow,
     osm_peru,
     osm_portugal,
@@ -81,6 +83,9 @@ from atlas.importers import (
     voa_build_period,
     wien_ogd,
     world_at_war,
+    osm_andalucia,
+    catastro_cordoba,
+    ign_mdt_cordoba,
 )
 
 DOWNLOADS = {
@@ -135,6 +140,7 @@ DOWNLOADS = {
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_morocco.SOURCE_ID: osm_morocco.DOWNLOADS,
     osm_netherlands.SOURCE_ID: osm_netherlands.DOWNLOADS,
+    osm_nord_est.SOURCE_ID: osm_nord_est.DOWNLOADS,
     osm_moscow.SOURCE_ID: osm_moscow.DOWNLOADS,
     osm_peru.SOURCE_ID: osm_peru.DOWNLOADS,
     osm_portugal.SOURCE_ID: osm_portugal.DOWNLOADS,
@@ -149,6 +155,7 @@ DOWNLOADS = {
     osm_vietnam.SOURCE_ID: osm_vietnam.DOWNLOADS,
     osm_uzbekistan.SOURCE_ID: osm_uzbekistan.DOWNLOADS,
     osm_hungary.SOURCE_ID: osm_hungary.DOWNLOADS,
+    osm_israel_palestine.SOURCE_ID: osm_israel_palestine.DOWNLOADS,
     osm_scotland.SOURCE_ID: osm_scotland.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
@@ -159,6 +166,9 @@ DOWNLOADS = {
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
     wien_ogd.SOURCE_ID: wien_ogd.DOWNLOADS,
+    osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
+    catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
+    ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -169,4 +179,4 @@ IN_REPOSITORY = {
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4}
