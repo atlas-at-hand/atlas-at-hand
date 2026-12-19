@@ -14,13 +14,13 @@ FIRST = 1860
 WIDTH, PAVED, FOOT = 3.0, 18.0, -1.5
 
 
-def quays(geography: dict, water, ground) -> tuple[list[dict], list[tuple]]:
-    """Walls along the water in the land won since FIRST, and the paved strips behind them with their years."""
+def quays(geography: dict, water, ground, first: int = FIRST) -> tuple[list[dict], list[tuple]]:
+    """Walls along the water in the land won since `first`, and the paved strips behind them with their years."""
     walls, paved = [], []
     edge = water.boundary
     for fill in geography["fills"]:
         year = place.year(fill["year"])
-        if year < FIRST:
+        if year < first:
             continue
         area = place.area(fill["area"])
         land = area.difference(water)

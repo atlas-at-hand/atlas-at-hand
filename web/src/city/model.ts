@@ -193,7 +193,7 @@ export type Shape =
    * A temple of Tenochtitlan on stepped tiers, with its stair on the front: two stairs and two shrines where it is `twin`, a round body and a cone of thatch
    * where it is `round`. `shrine` is the height of the shrines on top, 0 for none.
    */
-  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
+  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' | 'adobe' }
   /** A court for the ball game, in the shape of an I, with its long side along the front. */
   | { kind: 'ballcourt'; length: number; width: number; height: number }
   /**
@@ -219,11 +219,11 @@ export type Shape =
   | { kind: 'rock'; width: number; depth: number; height: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
-  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
+  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners, `minarets` the height of minarets at the corners of its platform. Heights of tops count from the ground. */
   | {
       kind: 'mausoleum'; side: number; height: number; plan?: 'square' | 'octagon' | 'chamfered';
       dome?: { diameter: number; top: number; bulb?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
-      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean;
+      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean; minarets?: number;
     }
   /** A mosque of the sultans and the Mughals: a court with cloisters and gates, and the prayer hall at the back, towards Mecca. `keep` draws the hall of a ruin. The tops of domes and minarets count from the ground, the rest from the platform. */
   | {
@@ -477,6 +477,22 @@ export type Shape =
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
   | { kind: 'rainbow'; width: number; depth: number; height: number }
+  /**
+   * Timbuktu (timbuktu.ts). A mosque or tomb of banco: walls `height` high that lean in a little, with buttresses every `step`
+   * metres that rise above the parapet as pinnacles; a prayer hall under a flat roof at the back and an open `court` in front;
+   * `towers` that narrow to their tops with wooden stakes standing out of them. A `tomb` is a small closed room.
+   */
+  | {
+      kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
+      towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
+    }
+  /**
+   * Luoyang (luoyang.ts). A cave temple cut into a cliff that faces the front, `width` wide, `height` high and `depth` deep,
+   * with a seated Buddha `figure` high at its back.
+   */
+  | { kind: 'niche'; width: number; depth: number; height: number; figure?: number }
+  /** A bronze pillar `diameter` thick on a mountain of iron `width` by `depth` and `base` high, with a canopy at its top. */
+  | { kind: 'tianshu'; width: number; depth: number; height: number; base: number; diameter: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -640,6 +656,8 @@ export interface CityIndex {
   tide?: number;
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
   tide_below?: number;
+  /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
+  sea_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
