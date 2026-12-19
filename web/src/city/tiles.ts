@@ -136,6 +136,10 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
     tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
   }),
+  // stupa (the lesser stupas and towers of Thai temples: a whitewashed foot under a tall point of plaster, grey with age)
+  style(MATERIAL.plain, 0, 0, some('#e4ddcc', '#d8d0bd', '#ebe5d6', '#cfc6b2'), {
+    tiled: 100, roofs: some('#e2dccd', '#d6cfbe', '#ddd6c6', '#c9c1ae', '#d8c79a'), flats: some('#d6cfbe', '#c9c1ae'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

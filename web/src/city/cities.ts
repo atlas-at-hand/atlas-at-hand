@@ -165,6 +165,11 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From over the Chao Phraya south-west of the island, with Wat Chaiwatthanaram in front and the palace and its temples behind.
+    id: 'ayutthaya', lat: 14.348, lon: 100.566, reach: 13_000,
+    home: { lat: 14.326, lon: 100.540, height: 3_800, tilt: 59, heading: 40 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

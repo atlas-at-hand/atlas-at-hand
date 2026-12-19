@@ -129,6 +129,11 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
