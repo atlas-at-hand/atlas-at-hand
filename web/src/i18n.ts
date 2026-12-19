@@ -263,6 +263,7 @@ const en = {
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
   'cityEnterText.prague': 'See Prague grow around its castle and bridge on the Vltava, up close.',
   'cityEnterText.budapest': 'See Aquincum, Buda and Pest grow on both banks of the Danube, up close.',
+  'cityEnterText.toledo': 'See Toledo on its rock in the gorge of the Tagus, from Toletum to the city of three faiths and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

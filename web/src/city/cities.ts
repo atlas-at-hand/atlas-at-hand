@@ -170,6 +170,11 @@ export const CITIES = [
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
+  {
+    // From the hills of the cigarrales across the gorge of the Tagus, with the Alcázar and the cathedral on the rock.
+    id: 'toledo', lat: 39.859, lon: -4.026, reach: 13_000,
+    home: { lat: 39.8535, lon: -4.0230, height: 2_800, tilt: 59, heading: -15 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

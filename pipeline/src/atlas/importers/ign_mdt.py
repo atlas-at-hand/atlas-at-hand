@@ -22,10 +22,17 @@ STEP = 5.0
 WEST, SOUTH, SIDE, COUNT = 426_000, 4_460_500, 7_000, 4
 _URL = ("https://servicios.idee.es/wcs-inspire/mdt?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&CoverageId=Elevacion25830_5"
         "&SUBSET=x({w},{e})&SUBSET=y({s},{n})&FORMAT=application/asc")
-DOWNLOADS = [
-    Download(f"mdt05-{column}-{row}.asc", _URL.format(w=WEST + column * SIDE, e=WEST + (column + 1) * SIDE, s=SOUTH + row * SIDE, n=SOUTH + (row + 1) * SIDE), None)
-    for row in range(COUNT) for column in range(COUNT)
-]
+
+
+def squares(west: int, south: int) -> list[Download]:
+    """The squares of a city's ground, from the corner at `west` and `south`."""
+    return [
+        Download(f"mdt05-{column}-{row}.asc", _URL.format(w=west + column * SIDE, e=west + (column + 1) * SIDE, s=south + row * SIDE, n=south + (row + 1) * SIDE), None)
+        for row in range(COUNT) for column in range(COUNT)
+    ]
+
+
+DOWNLOADS = squares(WEST, SOUTH)
 
 
 def read(path: Path) -> tuple[np.ndarray, Affine]:
