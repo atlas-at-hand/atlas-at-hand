@@ -177,6 +177,11 @@ export const CITIES = [
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
   {
+    // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
+    id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
+    home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
+  },
+  {
     // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
     id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },

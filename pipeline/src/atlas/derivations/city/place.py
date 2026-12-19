@@ -139,6 +139,12 @@ GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 
+# South of the Holy Sepulchre, between the Cardo and the Temple Mount, so that the City of David, the Mount of Olives,
+# Mount Scopus, the Knesset, Ein Karem in the west, Nabi Samwil in the north and Bethlehem in the south lie on its ground.
+# The town over the Gihon spring was walled by about 1800 BCE. The ridge lies 700 to 830 m up, and the land falls to
+# 10 m towards the desert in the east, so the default `low` holds it.
+JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
+
 # At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
 # Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.

@@ -29,6 +29,7 @@ import { ta, tai } from './xian';
 import { umayyad } from './damascus';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
+import { hekhal, qubba, sepulchre } from './jerusalem';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -224,6 +225,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'wings': return wings(out, shape);
     case 'seoktap': return seoktap(out, shape, look);
     case 'cheomseong': return cheomseong(out, shape);
+    case 'qubba': return qubba(out, shape, look);
+    case 'sepulchre': return sepulchre(out, shape, look);
+    case 'hekhal': return hekhal(out, shape, look);
     case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
@@ -466,7 +470,7 @@ function circus(out: Solids, { length, width, height, obelisks }: Of<'circus'>, 
 }
 
 /** A square or a garden with halls of columns around it. */
-function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'court'>, look: Look): void {
+function court(out: Solids, { width, depth, height, porch, ground, open, stone }: Of<'court'>, look: Look): void {
   const floor = { paving: S.paving, marble: MARBLE, grass: S.grass, water: S.water }[ground ?? 'paving'];
   const [w, d] = [width - 2 * porch, depth - 2 * porch];
   out.lid(rectangle(0, 0, w + 0.2, d + 0.2), 0.35, floor);
@@ -484,8 +488,10 @@ function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'c
   ];
   for (const [x, y, across, deep, inside] of halls) {
     const ring = rectangle(x, y, across, deep);
-    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : S.plaster));
-    if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
+    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : stone ? S.travertine : S.plaster));
+    // Courts of stone have flat roofs.
+    if (stone) out.lid(ring, height, S.travertine);
+    else if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
     else out.gable(x, y, across, deep, height, across * 0.2, S.tiles, S.plaster);
   }
 }
