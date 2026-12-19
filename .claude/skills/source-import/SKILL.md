@@ -633,3 +633,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### usgs-3dep-13-los-angeles-2026
 
 - Two tiles of the third-of-an-arc-second 3DEP grid, `n35w119` and `n34w119`, as GeoTIFFs in NAD83 with heights in metres above NAVD88. They join at 34 degrees north, inside the city's square, so `derivations/los_angeles/__init__.py` merges them with rasterio before cutting the square.
+
+### openstreetmap-louisiana-2026
+
+- Louisiana from Geofabrik (`north-america/us/louisiana/`; the old path answers 301), as it was on 1 January 2026. In the square of New Orleans it has about 551,000 building outlines, most of them the city's own footprints, imported in 2013 under CC0, with many sheds and garages. Few have `start_date`. Lake Pontchartrain and the Mississippi are `natural=water` areas, and there is no coastline in the square. The city's own footprints (data.nola.gov) have no years, so they add nothing.
+
+### usgs-3dep-13-new-orleans-2026
+
+- Four tiles of one degree from the USGS's public bucket (`prd-tnm`), NAD83 longitude and latitude, metres above NAVD88. The tiles have no published md5, so the lock holds the first download's SHA-256 only. Most of the city lies below 0, down to about -3 m in Lakeview and New Orleans East, and the levees and floodwalls of today stand out. Lake Pontchartrain lies flat at -0.6 m, and the river has no single level, so the map draws all water at 0.

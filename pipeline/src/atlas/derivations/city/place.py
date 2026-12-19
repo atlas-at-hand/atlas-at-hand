@@ -311,6 +311,12 @@ WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
 # the Santa Monica Mountains rises to 520 m.
 LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
 
+# Jackson Square in the French Quarter, a little towards the river's bend, so that the Quarter, the Faubourg Marigny, the
+# American sector above Canal Street and Bayou St. John lie on the finer ground in the middle, and the lakefront, the
+# Garden District, Audubon Park, Metairie, Algiers across the river and the battlefield at Chalmette on the rest. The
+# natural levee by the river lies 2 to 4 m above the sea, and the drained back swamp behind it down to 3 m below.
+NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

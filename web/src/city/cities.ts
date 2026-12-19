@@ -341,6 +341,11 @@ export const CITIES = [
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
     home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
   },
+  {
+    // From over the river by Algiers Point, across Jackson Square to the Quarter and the Central Business District.
+    id: 'new_orleans', lat: 29.96, lon: -90.06, reach: 13_000,
+    home: { lat: 29.9500, lon: -90.0560, height: 2_800, tilt: 58, heading: 315 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -523,6 +523,8 @@ export type Shape =
     }
   /** The Statue of Liberty: the walls of a star fort `star` metres across, a pedestal of granite up to `pedestal`, and the copper figure up to the torch at `height`. */
   | { kind: 'liberty'; height: number; pedestal: number; star: number }
+  /** New Orleans (neworleans.ts). A cantilever bridge of steel trusses over a river. */
+  | { kind: 'cantilever'; length: number; span: number; width: number; deck: number; height: number; pair?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

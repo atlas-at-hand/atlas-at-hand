@@ -806,3 +806,12 @@ the U.S. Geological Survey, in the public domain. The years and heights of house
 without a year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
 outlines in `content/los_angeles/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of New Orleans (`new_orleans/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the 1/3 arc-second digital
+elevation model of the U.S. Geological Survey's 3D Elevation Program, which is in
+the public domain. The years and heights of houses built after 1975 come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/new_orleans/`
+are the atlas's own.
