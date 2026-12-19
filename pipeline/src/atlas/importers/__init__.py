@@ -74,6 +74,11 @@ from atlas.importers import (
     osm_hungary,
     osm_cambodia,
     osm_malopolska,
+    osm_ukraine,
+    osm_denmark,
+    osm_sud,
+    istat_2011_campania,
+    osm_tunisia,
     osm_mazowieckie,
     gugik_nmt_warsaw,
     overture,
@@ -89,6 +94,9 @@ from atlas.importers import (
     osm_andalucia,
     catastro_cordoba,
     ign_mdt_cordoba,
+    osm_castilla_la_mancha,
+    catastro_toledo,
+    ign_mdt_toledo,
 )
 
 DOWNLOADS = {
@@ -162,6 +170,11 @@ DOWNLOADS = {
     osm_israel_palestine.SOURCE_ID: osm_israel_palestine.DOWNLOADS,
     osm_cambodia.SOURCE_ID: osm_cambodia.DOWNLOADS,
     osm_malopolska.SOURCE_ID: osm_malopolska.DOWNLOADS,
+    osm_ukraine.SOURCE_ID: osm_ukraine.DOWNLOADS,
+    osm_denmark.SOURCE_ID: osm_denmark.DOWNLOADS,
+    osm_sud.SOURCE_ID: osm_sud.DOWNLOADS,
+    istat_2011_campania.SOURCE_ID: istat_2011_campania.DOWNLOADS,
+    osm_tunisia.SOURCE_ID: osm_tunisia.DOWNLOADS,
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     **overture.DOWNLOADS,
@@ -175,6 +188,9 @@ DOWNLOADS = {
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
     ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
+    osm_castilla_la_mancha.SOURCE_ID: osm_castilla_la_mancha.DOWNLOADS,
+    catastro_toledo.SOURCE_ID: catastro_toledo.DOWNLOADS,
+    ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -186,5 +202,5 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24,
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4,
            gugik_nmt_warsaw.SOURCE_ID: 24}
