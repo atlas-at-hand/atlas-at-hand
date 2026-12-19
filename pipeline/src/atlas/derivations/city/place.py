@@ -232,7 +232,7 @@ EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 # the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
 # up, but the ground spans 2,060 to 4,760 m, more than the 1,310 m that heights can span, so the eastern valleys below 2,600 m
 # rise softly and the mountain above 3,450 m is pressed down softly (quito/__init__.py).
-QUITO = City("quito", -0.2150, -78.5100, first=-1500, low=2450.0, base=2850.0, datum=2800.0)
+QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, datum=2800.0)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
