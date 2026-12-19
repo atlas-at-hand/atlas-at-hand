@@ -58,3 +58,5 @@ Before blending regional data into the global baseline, write down:
 - the polygon where the regional method applies
 - how the two meet at the boundary (blend width and method, or a hard edge)
 - what happens where they disagree beyond stated uncertainty. By default, keep both as alternatives rather than averaging them.
+
+`atlas.ice_margins` does this for the ice margins of NADI-1, DATED-1 and PaleoGrIS 1.0 over ICE-7G_NA. Its docstring names each source's domain, how the edge meets the model's and which ages it covers, and the method text of `derivations/ice7g.py` repeats it for the catalogue.

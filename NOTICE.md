@@ -78,6 +78,23 @@ files ask, the atlas cites Roy and Peltier (2015, 2017, 2018); `sources/` has
 the full references. The modern terrain under them comes from the GEBCO_2026
 Grid (GEBCO Compilation Group 2026).
 
+The edges of the ice sheets of the northern hemisphere in the same products,
+from 25,000 to 500 years ago, are taken from three mapped reconstructions, all
+changed: the atlas rasterized their polygons, moved the margins evenly between
+their ages and kept ICE-7G_NA's surface and thickness. They are NADI-1: Dalton,
+A. S. et al. (2023), "Deglacial history of the North American Ice Sheet
+Complex: a summary of new and existing reconstructions", Quaternary Science
+Reviews 321, 108345, with the
+data at doi:10.5281/zenodo.8161764 under CC BY 4.0; DATED-1: Hughes, A. L. C. et
+al. (2016), "The last Eurasian ice sheets - a chronological database and
+time-slice reconstruction, DATED-1", Boreas 45, 1-45, with the data (Hughes,
+A. L. C. et al. 2015) at doi:10.1594/PANGAEA.848117 under CC BY 3.0,
+https://creativecommons.org/licenses/by/3.0/; and PaleoGrIS 1.0: Leger, T. P. M.
+et al. (2024), "A Greenland-wide empirical reconstruction of paleo ice sheet
+retreat informed by ice extent markers: PaleoGrIS version 1.0", Climate of the
+Past 20, 701-755, with the data at doi:10.17632/nh57cz4gys.1 under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/.
+
 The alternative ice sheets, coasts and terrain (`paleomist-1.0/` in a release)
 are derived from PaleoMIST 1.0: Gowan, E. J. et al. (2021), "A new global ice
 sheet reconstruction for the past 80 000 years", Nature Communications 12,

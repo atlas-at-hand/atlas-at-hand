@@ -18,7 +18,10 @@ so no corners of model cells show. Then land and ice are told apart:
   the change is taken against the present surface made the same way;
 - grounded where that surface is above sea level, floating where it is not;
 - patches of ice smaller than SPECK_CELLS cells are taken away, and holes in it smaller
-  than HOLE_CELLS cells are filled.
+  than HOLE_CELLS cells are filled;
+- where a mapped margin covers the slice (atlas.ice_margins: NADI-1, DATED-1, PaleoGrIS 1.0),
+  its ice takes the place of the model's, beyond the model's ice of today. The model's Topo and
+  thickness stay as they are, so ice that only the evidence has lies flat on the ground.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ import numpy as np
 from affine import Affine
 from scipy import ndimage
 
+from atlas import ice_margins
 from atlas.fetch import load_lock, raw_path
 from atlas.grids import mean_blocks, round_on_globe
 from atlas.importers import ice7g_na
@@ -87,12 +91,15 @@ class Relief:
     present: ice7g_na.Slice
     ground: np.ndarray  # GEBCO's sub-ice ground, metres above today's sea
     bedrock: np.ndarray  # the model's present-day bedrock, interpolated
+    margins: ice_margins.Margins | None = None  # mapped margins that take the place of the model's
 
 
-def relief(data_dir: Path, present: ice7g_na.Slice) -> Relief:
+def relief(data_dir: Path, present: ice7g_na.Slice, evidence: bool = True) -> Relief:
+    """The relief, and with `evidence` the mapped margins of atlas.ice_margins, whose sources must be fetched."""
     sub_ice, _ = gebco_bases(load_lock(SOURCES_DIR, GEBCO_SOURCE_ID), data_dir)["sub_ice"]
     ground = mean_blocks(sub_ice, sub_ice.shape[0] // SHAPE[0])
-    return Relief(present, ground, interpolate(ice7g_na.model_bedrock(present), present))
+    margins = ice_margins.Margins.on(ice_margins.load(data_dir), SHAPE) if evidence else None
+    return Relief(present, ground, interpolate(ice7g_na.model_bedrock(present), present), margins)
 
 
 def level_relief(present: ice7g_na.Slice, height: float) -> Relief:
@@ -152,13 +159,17 @@ def surface(data: ice7g_na.Slice, ice: np.ndarray) -> np.ndarray:
     return np.where(ice, interpolate(data.topo, data), interpolate(ice7g_na.model_bedrock(data), data))
 
 
-def slice_grids(data: ice7g_na.Slice, present: ice7g_na.Slice, relief: Relief) -> Fine:
+def slice_grids(data: ice7g_na.Slice, present: ice7g_na.Slice, relief: Relief, age_ka: float | None = None) -> Fine:
+    """The grids of a slice. Given its age in ka, mapped margins that cover it take the place of the model's."""
+    today = ice_mask(present, relief)
     ice = ice_mask(data, relief)
+    if relief.margins is not None and age_ka:
+        ice = despeckle(relief.margins.apply(ice, age_ka, today), SPECK_CELLS, HOLE_CELLS)
     topo = surface(data, ice)
     classes = classify(np.where(topo > 0, 100, 0), np.where(ice, 100, 0))
     stgit = interpolate(data.stgit, data)
     return Fine(
-        delta=topo - surface(present, ice_mask(present, relief)),
+        delta=topo - surface(present, today),
         classes=classes,
         bedrock_delta=interpolate(ice7g_na.model_bedrock(data) - ice7g_na.model_bedrock(present), data),
         thickness=np.where(ice, np.maximum(stgit, 1.0), 0.0),
@@ -172,5 +183,5 @@ def present_floating(data_dir: Path) -> np.ndarray:
         raise RuntimeError(f"run atlas fetch {ice7g_na.SOURCE_ID} first")
     files = {ice7g_na.slice_age(f.name): f for f in lock.files}
     present = ice7g_na.read_slice(raw_path(data_dir, files[0].sha256))
-    fine = slice_grids(present, present, relief(data_dir, present))
+    fine = slice_grids(present, present, relief(data_dir, present, evidence=False))
     return fine.classes == SurfaceClass.FLOATING_ICE
