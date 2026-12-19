@@ -78,9 +78,11 @@ def test_lesser_mosques_turn_their_backs_to_mecca():
 def test_a_grove_ends_when_a_house_of_today_comes():
     hills = shapely.box(-400, -400, 400, 400)
     house = Building(shapely.box(-10, -10, 10, 10), "polykatoikia", 12, 1985, place.NOW)
-    planting = Planting(shapely.Polygon(), [house], seed=4)
-    trees.groves(planting, hills, [house])
-    rows = planting.all()
+    # Groves are laid out by chance, so several plantings together have trees near the house.
+    plantings = [Planting(shapely.Polygon(), [house], seed=seed) for seed in range(12)]
+    for planting in plantings:
+        trees.groves(planting, hills, [house])
+    rows = np.concatenate([planting.all() for planting in plantings])
     assert len(rows) > 50
     near = np.hypot(rows[:, 0], rows[:, 1]) < trees.REACH - 1
     assert near.any() and (rows[near, 5] <= 1985).all()
