@@ -262,6 +262,7 @@ const en = {
   'cityEnterText.madrid': 'See Mayrit grow from a fortress above the Manzanares into the capital of Spain, up close.',
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
   'cityEnterText.prague': 'See Prague grow around its castle and bridge on the Vltava, up close.',
+  'cityEnterText.gyeongju': 'See Seorabeol grow among its royal tombs into the capital of Silla, its temples and pagodas rise on a grid of blocks, and the city shrink to a walled town, up close.',
   'cityEnterText.budapest': 'See Aquincum, Buda and Pest grow on both banks of the Danube, up close.',
   'cityEnterText.alexandria': 'See Alexandria up close, from the lighthouse and the Library to the city on the harbour today.',
   cityUpClose: 'the whole city, up close',
