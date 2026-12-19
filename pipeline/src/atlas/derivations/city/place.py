@@ -159,6 +159,10 @@ AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
 # the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
 # today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
 CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+# Between the Royal Palace and the old centre, so that Pizzofalcone, the Greek grid, Castel Sant'Elmo and Capodimonte lie on
+# the finer ground in the middle, and Pozzuoli 11 km to the west, Posillipo, Nisida and Portici on the rest. Vesuvius rises
+# just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
+NAPLES = City("naples", 40.8450, 14.2520)
 
 # On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
@@ -173,6 +177,41 @@ ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 # the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
 # the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
 KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
+
+# European Square, between the Upper Town, Podil and the Lavra, so that the hills of the right bank from Obolon to Kytaiv,
+# Babyn Yar and Sviatoshyn in the west, and the islands and the estates of the left bank lie on its ground.
+KYIV = City("kyiv", 50.4480, 30.5300)
+
+# Over the harbour between Slotsholmen and Holmen, so that the medieval town, Christianshavn, Frederiksstaden, the Kastellet
+# and the lakes lie on the finer ground in the middle, and the bridge quarters, Amager with the airport, Nordhavn and the
+# Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
+COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
+
+# Between the cathedral and the Puerta de Bisagra, so that the rock in the Tagus loop, the Vega Baja with the Roman circus
+# and the Visigothic basilicas, the Cigarrales across the gorge, the arms factory and the suburbs to Bargas and Olías lie on
+# its ground. The Tagus runs about 450 m up below the rock, which rises to 548 m, and the hills to the south reach 700 m.
+TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
+
+# Over the Lake of Tunis, halfway between the medina of Tunis and the Byrsa hill of Carthage, which lie 15 km apart, so
+# that both lie 7.5 km from the middle, with the Bardo in the west, Sidi Bou Said and Gammarth in the north-east and
+# Radès in the south on the same ground. The finer ground in the middle lies over the lake, which costs little, since the
+# ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
+TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
+
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
+# Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
+# in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
+MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+
+# West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
+# Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
+# the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
+# rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
+GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 
 # On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
 # city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount

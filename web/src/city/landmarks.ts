@@ -34,6 +34,8 @@ import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
+import { motherland, rainbow } from './kyiv';
+import { degah, shikhara, stupa } from './kathmandu';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -208,6 +210,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'observatory': return observatory(out, shape, look);
     case 'pharos': return pharos(out, shape, look);
     case 'tilted': return tilted(out, shape);
+    case 'motherland': return motherland(out, shape);
+    case 'rainbow': return rainbow(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
@@ -239,6 +243,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'noria': return noria(out, shape);
     case 'campanile': return campanile(out, shape);
     case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'degah': return degah(out, shape, look);
+    case 'stupa': return stupa(out, shape, look);
+    case 'shikhara': return shikhara(out, shape, look);
     case 'niche': return niche(out, shape, look);
     case 'tianshu': return tianshu(out, shape);
     case 'outline': return outline(out, shape, look, landmark);

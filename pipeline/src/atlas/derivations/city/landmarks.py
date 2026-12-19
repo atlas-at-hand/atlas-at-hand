@@ -53,6 +53,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "campanile",
          "pharos", "tilted",
          "khmer",
+         "motherland", "rainbow",
+         "degah", "stupa", "shikhara",
          "niche", "tianshu"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -73,7 +75,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2, "kancha": 2,
           "domed": 6,
           "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4,
-          "khmer": 6}
+          "khmer": 6,
+          "degah": 3, "stupa": 4, "shikhara": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -247,6 +250,9 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "cheomseong":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "stupa":
+        side = (shape.get("base") or [shape["diameter"]])[0]
+        return shapely.Point(x, y).buffer(side / 2) if shape.get("round") else place.rectangle(x, y, side, side, turn)
     if kind == "sepulchre":
         # The rotunda stands at the landmark's place, and the church runs back from it.
         a, back = np.radians(turn), shape["depth"] / 2 - shape["rotunda"] / 2

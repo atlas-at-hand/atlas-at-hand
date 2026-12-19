@@ -332,7 +332,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 ### openstreetmap-morocco-2026
 
-- Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings.
+- Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings. Around Marrakesh it has 141,578 buildings, most of the medina's among them, but also draws blocks of houses as one. Its 34 `barrier=city_wall` lines (17.6 km) miss stretches in the east and south-east and run past the 18th-century quarter of Sidi Bel Abbes, so `derivations/marrakesh/` clips them by area. The Tensift and the streams from the Atlas are `river` and `stream` lines under several names, some with Tifinagh and Arabic in one `name` (`Tensift ⵜⴰⵏⵙⵉⴼⵜ تانسيفت`, `Río Tensift تانسيفت`). The basins of the Menara and the Agdal are `natural=water` outlines, and the Agdal and the Menara are `leisure=park` outlines.
 
 ### openstreetmap-vietnam-2026
 
@@ -355,6 +355,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
 - Israel's own open data (the Survey of Israel, the municipality's GIS) and the Survey of Palestine maps of the Mandate were not used. Their terms for publishing what is derived were not checked.
+### openstreetmap-tunisia-2026
+
+- Tunisia from Geofabrik, as it was on 1 January 2026 (`tunisia-260101.osm.pbf`, 83 MB); its download link redirects to the file with the date in its name. Around Tunis it has about 122,000 building outlines and none in the medina, so the houses come from Overture. The Lake of Tunis is the relation `r8031768`, and the two lagoons of the Punic harbours lie inside the coastline. The medina is one area (`w95197171`), and of its walls only a stretch by Bab el Khadra is mapped as `barrier=city_wall`. The Zaghouan aqueduct is a few short pieces at La Malga and by Bab Saadoun.
+
+### openstreetmap-denmark-2026
+
+- Denmark from Geofabrik, as it was on 1 January 2026 (`denmark-260101.osm.pbf`, 480 MB). Within about 13 km of Copenhagen's harbour it has 520,109 building outlines, all of the city, with 52,973 carrying `building:levels` and 26,975 `start_date`. About 38,000 are `allotment_house` huts and 17,000 sheds, which `copenhagen/modern.py` leaves out. The inner harbour lies inside the coastline, so `shores.sea` gives it. The lakes are `Peblinge Sø`, `Sankt Jørgens Sø` and `Sortedams Sø`, and Vestvolden is `r7540831`.
+- The Danish height model (DHM) and building register (BBR) on Dataforsyningen have open terms that allow this use, but each download needs a login and a token, so they were left out.
 
 ### colouring-london-2026
 
@@ -401,6 +409,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
 - Around Jerusalem (`overture-jerusalem-2026`) 30,803 outlines come from Microsoft and 116,901 from OpenStreetMap. In the Old City Microsoft's programs join whole blocks of houses, so outlines over 1,200 square metres without a name are left out there.
 - In Fez (`overture-fez-2026`) 63,217 outlines come from Microsoft and 9,329 from OpenStreetMap. In the medina Microsoft's programs often draw a whole block of houses as one outline, so outlines over 900 square metres without a name are left out there.
+- Around Marrakesh (`overture-marrakesh-2026`) 141,450 outlines come from OpenStreetMap and 35,758 from Microsoft. As in Fez, inside the walls only the outlines with a name or a use are kept.
 
 - Around Samarkand (`overture-samarkand-2026`) 122,241 outlines come from Microsoft and 112,711 from OpenStreetMap. Microsoft's fill the villages of the oasis that OpenStreetMap lacks.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
@@ -413,6 +422,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
+- Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -479,6 +489,41 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-cambodia-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.
+
+### openstreetmap-ukraine-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
+- Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.
+
+### openstreetmap-castilla-la-mancha-2026
+
+- Castilla–La Mancha from Geofabrik, as it was on 1 January 2026, 100 MB. Its address redirects to the folder `castilla-la-mancha/` under `spain/`, so the source record names that one. The Tagus is a `waterway=river` line named Río Tajo. The walls of Toledo are `barrier=city_wall` lines, and the gates and bridge towers are buildings with `historic=city_gate`.
+
+### catastro-buildings-toledo-2026
+
+- The same INSPIRE buildings of the cadastre as `catastro-buildings-madrid-2026`, for Toledo (45900-TOLEDO by the cadastre's own number) and the six municipalities around it, read by the same code. As in Madrid, many old buildings say 1900.
+
+### ign-mdt05-toledo
+
+- The same MDT05 coverage as `ign-mdt05-madrid`, as 16 squares of 7 km from 398,200 east and 4,398,600 north in UTM zone 30 (`importers/ign_mdt_toledo.py`).
+
+### openstreetmap-sud-2026 and istat-census-2011-campania
+
+- Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
+- The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
+
+### openstreetmap-nepal-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
+- The features of the 26 km square are kept in `data/derived/kathmandu-osm-*.pickle` after the first reading, 186 MB.
+
+### catastro-buildings-granada-2026
+
+- Read like Madrid's: one zip at `18/18900-GRANADA` and one for each of 22 municipalities around it, from Albolote to La Zubia, so that the Vega's towns have the cadastre's buildings too. The numbers are the cadastre's own (18900 for Granada), not INE's (18087); `importers/catastro_granada.py` lists them.
+
+### ign-mdt05-granada
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
 
 ### openstreetmap-henan-2026
 

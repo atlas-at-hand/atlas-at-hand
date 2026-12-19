@@ -1,0 +1,432 @@
+# The landmarks of Granada, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The
+# keys are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from OpenStreetMap;
+# heights are rounded from published figures, or estimated from the number of floors. What is gone is placed from
+# published plans and descriptions, to about 30 metres at best; the places of Madinat Ilbira's buildings and of the
+# Roman forum are estimates.
+
+# Iliberri and Florentia
+- {id: forum, name: Forum of Florentia Iliberritana, at: [37.18120, -3.59500], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 40, depth: 60, height: 8, porch: 4, ground: paving}, phases: [[30, 450, whole]],
+   built: "1st century, under the early emperors",
+   text: "The Roman town on the Albaicín hill was a municipium, Florentia Iliberritana. Inscriptions and remains of a public square were found near today's Plaza de San Nicolás in the 18th century, when Juan de Flores also forged many finds, so the forum's plan is not known. It is drawn as a plain square with porticoes.", wiki: "Granada"}
+- {id: kilns, name: Roman potteries of Cartuja, osm: w1082011318, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 30, depth: 20, height: 4, style: brick}, phases: [[20, 300, whole], [1990, now, ruin]],
+   built: "1st century",
+   text: "Kilns that fired tiles, bricks and tableware for the Roman town, found on the campus of Cartuja north of the Albaicín. They are among the largest Roman potteries excavated in Spain.", wiki: "es:Alfar_romano_de_Cartuja"}
+- {id: vergeles, name: Roman villa of Los Vergeles, osm: w862954678, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: palace, width: 40, depth: 30, height: 5, courts: 1, wing: 8, colour: plaster, roof: tiles}, phases: [[50, 400, whole], [400, 500, ruin], [2000, now, ruin]],
+   built: "1st century, used to the 4th",
+   text: "A farming villa in the plain south of the Genil, with baths and floors of mosaic, found when the Zaidín was built over. It shows the estates of the Vega in Roman times.", wiki: "es:Villa_romana_de_Los_Vergeles"}
+
+# Madinat Ilbira
+- {id: ilbira-mosque, name: Great Mosque of Ilbira, at: [37.23200, -3.68550], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: jamaa, width: 40, depth: 45, height: 8, court: [24, 14], aisles: 9, minaret: {at: [-14, 20], height: 18, side: 4.5}},
+   phases: [[864, 1013, whole], [1013, 1100, ruin]], built: "864, for the emir Muhammad I",
+   text: "The main mosque of Madinat Ilbira, the capital of the province of Elvira under the emirs and caliphs of Córdoba. An inscription names Muhammad I as its builder in 864. Manuel Gómez-Moreno dug its remains in the 1870s. Its place here is approximate.", wiki: "Madinat_Ilbira"}
+- {id: ilbira-alcazaba, name: Alcazaba of Ilbira, at: [37.23680, -3.68900], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: fort, wall: 7, cones: false, square: true, towers: [[37.23720, -3.68960, 6, 9], [37.23730, -3.68840, 6, 9], [37.23640, -3.68830, 6, 9], [37.23630, -3.68950, 6, 9]]},
+   phases: [[870, 1013, whole], [1013, 1100, ruin]], built: "9th century",
+   text: "The citadel of Madinat Ilbira on the hill now called Cerro del Sombrerete, above the town. Excavations since 2005 found its walls and houses. Its towers here are a plain reconstruction.", wiki: "Madinat_Ilbira"}
+
+# The first fortress on the Sabika
+- {id: sawwar, name: Red castle, at: [37.17710, -3.59180], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 8, cones: false, square: true, towers: [[37.17705, -3.59232, 8, 12], [37.17730, -3.59200, 7, 11], [37.17742, -3.59125, 8, 12], [37.17690, -3.59135, 7, 11]]},
+   phases: [[889, 1238, whole]], built: "9th century",
+   text: "A fortress stood on the Sabika hill in the 9th century. During the fighting between Arabs and Muladíes under the emir Abdallah (888 to 912), the chronicles first name it the red castle, Qal'at al-Hamra, and describe it as small. Its plan is not known; it is drawn in the place of the later Alcazaba.", wiki: "Alhambra"}
+
+# The Zirid city
+- {id: zirid-palace, name: Palace of the Zirids, at: [37.18110, -3.59560], turn: 160, rank: 2, evidence: inferred,
+   shape: {kind: riad, width: 40, depth: 34, height: 8, court: [18, 14], colour: ochre, roofs: flat, pool: true}, phases: [[1013, 1300, whole]],
+   built: "11th century",
+   text: "The Zirid kings lived in the citadel on the Albaicín hill. Their palace lay near today's Dar al-Horra and the Aljibe del Rey, and its plan is not known.", wiki: "Taifa_of_Granada"}
+- {id: monaita, name: Puerta Monaita, osm: w880120842, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 10, height: 11, tower: 7}, phases: [[1013, now, whole]], built: "11th century",
+   text: "A gate of the Zirid citadel, Bab al-Unaydar, with a bent passage that turns twice inside its tower.", wiki: "es:Puerta_de_Monaita"}
+- {id: pesas, name: Arco de las Pesas, osm: w880120858, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 9, height: 10, tower: 6}, phases: [[1013, now, whole]], built: "11th century",
+   text: "A Zirid gate of the citadel opening onto Plaza Larga. After 1492 the false weights seized from traders were hung on it, which gave it its name.", wiki: "es:Arco_de_las_Pesas"}
+- {id: elvira, name: Puerta de Elvira, osm: w877866023, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 14, height: 15, tower: 10}, phases: [[1013, now, whole]], built: "11th century, rebuilt in the 14th",
+   text: "The main gate of the medina towards the road to Elvira and Córdoba, Bab Ilbira. Its great arch stands, without the towers and walls that were around it.", wiki: "Gate_of_Elvira"}
+- {id: banuelo, name: El Bañuelo, osm: w182781541, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: baths, width: 22, depth: 18, height: 5}, phases: [[1060, now, whole]], built: "11th century",
+   text: "Public baths by the Darro, with vaulted rooms lit by star-shaped openings in the roof. They are among the oldest and most complete Islamic baths in Spain.", wiki: "El_Bañuelo"}
+- {id: cadi, name: Puente del Cadí, at: [37.17840, -3.59325], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 10, stone: true}, phases: [[1060, 1600, whole], [1600, now, ruin]], built: "11th century",
+   text: "A bridge with a gate over the Darro below the Alhambra. Only the base of one tower stands on the bank.", wiki: "es:Puente_del_Cadí"}
+- {id: aljibe-rey, name: Aljibe del Rey, osm: w879752967, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 14, depth: 8, height: 4, style: plaster}, phases: [[1060, now, whole]], built: "11th century",
+   text: "The largest cistern of the Albaicín, under the Zirid citadel. Water came to the Albaicín's cisterns from the spring of Alfacar by the Aynadamar channel.", wiki: "es:Aljibe_del_Rey"}
+- {id: aljama, name: Great Mosque of the medina, at: [37.17600, -3.59900], turn: 160, rank: 1, evidence: inferred,
+   shape: {kind: jamaa, width: 50, depth: 60, height: 9, court: [36, 18], aisles: 11, minaret: {at: [-18, 26], height: 25, side: 5}},
+   phases: [[1060, 1704, whole]], built: "11th century, used as a church from 1492",
+   text: "The main mosque of the medina stood where the Sagrario stands, beside today's cathedral, with eleven aisles. It served as the cathedral after 1492 and was pulled down from 1704 for the Sagrario.", wiki: "es:Mezquita_Mayor_de_Granada"}
+- {id: bermejas, name: Torres Bermejas, osm: w42675279, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 10, cones: false, square: true, towers: [[37.17562, -3.59350, 11, 16], [37.17540, -3.59335, 10, 15], [37.17530, -3.59360, 8, 13]]},
+   phases: [[1100, now, whole]], built: "a fort is recorded from the 9th century, the towers mostly from the 13th",
+   text: "Red towers on the Mauror hill, joined to the Alhambra by a wall across the valley. They guarded the medina's southern side.", wiki: "es:Torres_Bermejas"}
+
+# The Almoravids and the Almohads
+- {id: genil, name: Alcázar Genil, osm: w121794615, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: qubba, width: 14, depth: 14, height: 8, drum: [10, 11], dome: {diameter: 9, top: 14}}, phases: [[1218, now, whole]],
+   built: "1218 for the Almohad prince Abu Ishaq, rebuilt by the Nasrids",
+   text: "A garden palace south of the city by the Genil. A hall under a wooden dome and a large pool remain; the pool was filled in when the quarter was built.", wiki: "Alcázar_Genil"}
+- {id: cuarto-real, name: Cuarto Real de Santo Domingo, osm: w43658892, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: qubba, width: 16, depth: 16, height: 10, drum: [12, 14], dome: {diameter: 11, top: 18}}, phases: [[1250, now, whole]],
+   built: "13th century",
+   text: "The hall of a Nasrid palace in a large orchard at the southern edge of the Realejo, decorated with plaster and tiles. The Dominicans kept it from 1492, and the city bought it in 1990.", wiki: "Cuarto_Real_de_Santo_Domingo"}
+- {id: san-sebastian, name: Ermita de San Sebastián, osm: w163693524, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: qubba, width: 8, depth: 8, height: 6, drum: [6, 7], dome: {diameter: 5, top: 9}}, phases: [[1220, now, whole]], built: "13th century",
+   text: "A small domed shrine (rabita) by the Genil, a chapel since 1492. By tradition Boabdil met Ferdinand here on 2 January 1492 after he gave up the city.", wiki: "es:Ermita_de_San_Sebastián_(Granada)"}
+
+# The Alhambra
+- {id: alcazaba, name: Alcazaba, osm: w26935518, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 12, cones: false, square: true, towers: [[37.17719, -3.59245, 7, 13], [37.17728, -3.59201, 9, 18], [37.17751, -3.59115, 12, 18],
+     [37.17739, -3.59123, 12, 26], [37.17715, -3.59126, 10, 18], [37.17690, -3.59131, 8, 15], [37.17690, -3.59199, 6, 12], [37.17681, -3.59223, 6, 10], [37.17703, -3.59231, 16, 25]]},
+   phases: [[1240, now, whole]], built: "from 1238, for Muhammad I",
+   text: "The fortress at the western tip of the Sabika, where the first Nasrid sultan settled. Its watchtower, the Torre de la Vela, is 25 metres high. The Castilian flag was raised on it on 2 January 1492, and its bell rang to tell the farmers of the Vega when to water their fields.", wiki: "Alcazaba_of_the_Alhambra"}
+- {id: justicia, name: Puerta de la Justicia, osm: w92528709, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 16, height: 17, tower: 14}, phases: [[1348, now, whole]], built: "1348, for Yusuf I",
+   text: "The main gate of the Alhambra, a tower with a bent passage. A hand is carved on the outer arch and a key on the inner one.", wiki: "es:Puerta_de_la_Justicia_(Alhambra)"}
+- {id: vino, name: Puerta del Vino, osm: w283661651, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 8, height: 12, tower: 7}, phases: [[1305, now, whole]], built: "early 14th century",
+   text: "The gate between the Alcazaba and the palace city's main street.", wiki: "Alhambra"}
+- {id: mexuar, name: Mexuar, osm: w197859965, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1320, now, whole]], built: "14th century, turned into a chapel after 1492",
+   text: "The oldest part of the Nasrid palaces, where the sultan's council met and heard petitions.", wiki: "Mexuar"}
+- {id: comares-court, name: Court of the Myrtles, at: [37.17725, -3.58968], turn: 175, rank: 1, evidence: standing, earlier: [Comares Palace, 1492],
+   shape: {kind: court, width: 24, depth: 37, height: 8, porch: 3, ground: water}, phases: [[1340, now, whole]],
+   built: "begun by Ismail I in the early 14th century, enlarged by Yusuf I and Muhammad V",
+   text: "The court of the Comares Palace, the sultan's official residence, with a long pool between hedges of myrtle. At its northern end the Comares Tower holds the Hall of the Ambassadors, the throne room, under a wooden ceiling of stars.", wiki: "Court_of_the_Myrtles"}
+- {id: comares, name: Comares Tower, osm: w196481141, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 16, height: 45}, phases: [[1340, now, whole]], built: "for Yusuf I",
+   text: "The tallest tower of the Alhambra, 16 metres wide and 45 metres high from its foot on the slope above the Darro, with walls 2 to 3 metres thick.", wiki: "Court_of_the_Myrtles"}
+- {id: banos-reales, name: Royal Baths, osm: w197859963, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: baths, width: 16, depth: 14, height: 6}, phases: [[1340, now, whole]], built: "for Yusuf I",
+   text: "The baths of the Comares Palace, with a hall of repose painted in bright colours and vaulted rooms lit by star-shaped openings.", wiki: "Alhambra"}
+- {id: lions, name: Court of the Lions, at: [37.17709, -3.58927], turn: 85, rank: 1, evidence: standing, earlier: [Palace of the Lions, 1492],
+   shape: {kind: riad, width: 52, depth: 36, height: 9, court: [29, 16], colour: stone, roofs: flat}, phases: [[1380, now, whole]],
+   built: "for Muhammad V, during his second reign of 1362 to 1391",
+   text: "The court of Muhammad V's private palace, 29 by 16 metres, surrounded by a portico of slender marble columns, single and in groups of two or three. A fountain of twelve lions stands in its middle, and four channels lead its water to the halls around it: the Hall of the Abencerrajes, the Hall of the Kings and the Hall of the Two Sisters, under domes of muqarnas.", wiki: "Court_of_the_Lions"}
+- {id: partal, name: Partal, osm: w51683602, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: court, width: 22, depth: 30, height: 4, porch: 0, ground: water}, phases: [[1305, now, whole]],
+   built: "for Muhammad III, early 14th century",
+   text: "The oldest palace of the Alhambra still standing: a portico and the Tower of the Ladies before a large pool, on the walls above the Darro.", wiki: "Partal_Palace"}
+- {id: damas, name: Tower of the Ladies, osm: w196500564, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 7, height: 14}, phases: [[1305, now, whole]], built: "early 14th century",
+   text: "The tower of the Partal, with a portico of five arches that faces the pool.", wiki: "Partal_Palace"}
+- {id: picos, name: Torre de los Picos, osm: w92528764, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8, height: 16}, phases: [[1280, now, whole]], built: "late 13th century",
+   text: "A tower on the north wall named after the pointed merlons on its top. It guarded a gate towards the Generalife.", wiki: "Alhambra"}
+- {id: cautiva, name: Tower of the Captive, osm: w92528800, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 10, height: 14}, phases: [[1340, now, whole]], built: "for Yusuf I",
+   text: "A small palace in a tower of the north wall, decorated with tiles and plaster.", wiki: "Alhambra"}
+- {id: infantas, name: Tower of the Princesses, osm: w92528687, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 11, height: 15}, phases: [[1395, now, whole]], built: "late 14th century, for Muhammad VII",
+   text: "The last palace tower built in the Alhambra, a small house around a central hall.", wiki: "Alhambra"}
+- {id: siete-suelos, name: Puerta de los Siete Suelos, osm: w92528634, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 16, height: 14, tower: 14}, phases: [[1340, 1812, whole], [1812, 1970, ruin], [1970, now, whole]],
+   built: "14th century, rebuilt after 1812",
+   text: "A gate in the south wall. Napoleon's troops blew it up when they left in 1812, and it was rebuilt from old drawings in the 20th century.", wiki: "Alhambra"}
+- {id: agua, name: Torre del Agua, osm: w92528702, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 10, height: 14}, phases: [[1300, 1812, whole], [1812, now, ruin]], built: "early 14th century",
+   text: "The tower at the eastern tip of the Alhambra, where the Royal Channel brings water from the Darro across an aqueduct.", wiki: "Alhambra"}
+- {id: cabezas, name: Torre de las Cabezas, osm: w92528662, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 15, height: 14}, phases: [[1290, now, whole]], built: "late 13th century",
+   text: "A large tower on the south wall, rebuilt as a bastion for guns after 1492.", wiki: "Alhambra"}
+- {id: mosque-alhambra, name: Great Mosque of the Alhambra, at: [37.17640, -3.58920], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: jamaa, width: 26, depth: 30, height: 8, court: [14, 9], aisles: 3, minaret: {at: [10, 13], height: 18, side: 4}},
+   phases: [[1305, 1576, whole]], built: "1305, for Muhammad III",
+   text: "The main mosque of the palace city, with three aisles. It was used as a church after 1492 and pulled down in 1576.", wiki: "es:Iglesia_de_Santa_María_de_la_Alhambra"}
+- {id: bano-mezquita, name: Baths of the Mosque, osm: w196485675, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: baths, width: 22, depth: 18, height: 5}, phases: [[1305, now, whole]], built: "for Muhammad III",
+   text: "Public baths beside the Alhambra's mosque, paid for by the mosque's dues.", wiki: "Alhambra"}
+- {id: santa-maria, name: Santa María de la Alhambra, osm: w117369758, turn: 245, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [-10, 8], side: 5, height: 20}]}, phases: [[1618, now, whole]],
+   built: "1581 to 1618, by Juan de Herrera and Ambrosio de Vico",
+   text: "The parish church of the Alhambra, built on the site of its mosque.", wiki: "es:Iglesia_de_Santa_María_de_la_Alhambra"}
+- {id: rauda, name: Rauda, at: [37.17690, -3.58900], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: qubba, width: 10, depth: 10, height: 6, drum: [7, 7], dome: {diameter: 6, top: 10}}, phases: [[1320, 1574, whole], [1574, now, ruin]],
+   built: "for Ismail I, early 14th century",
+   text: "The burial ground of the Nasrid sultans, south of the Palace of the Lions. Boabdil took the remains of his ancestors with him when he left in 1492.", wiki: "Alhambra"}
+- {id: abencerrajes-palace, name: Palace of the Abencerrajes, osm: w196500578, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: riad, width: 40, depth: 36, height: 8, court: [16, 12], colour: ochre, roofs: flat}, phases: [[1300, 1812, whole], [1812, now, ruin]],
+   built: "late 13th or early 14th century",
+   text: "The house of a leading family of the palace city, blown up with the south wall in 1812. Its foundations are laid open.", wiki: "Alhambra"}
+- {id: yusuf-iii, name: Palace of Yusuf III, osm: w1070349177, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: riad, width: 30, depth: 28, height: 8, court: [14, 12], colour: ochre, roofs: flat, pool: true}, phases: [[1410, 1600, whole], [1600, now, ruin]],
+   built: "early 15th century",
+   text: "A palace on the terraces above the Partal, given to the Count of Tendilla after 1492. It fell into ruin and was dug again in the 20th century; its gardens and pool are kept.", wiki: "Alhambra"}
+- {id: san-francisco, name: Convent of San Francisco, osm: r2640382, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1495, now, whole]],
+   built: "founded in 1494 in a Nasrid palace, a parador since 1945",
+   text: "The first Franciscan house of Granada, in a palace of the Nasrid princes. The Catholic Monarchs were buried here until their tomb in the Royal Chapel was ready in 1521. It is a hotel (parador) since 1945.", wiki: "Palace_of_the_Convent_of_San_Francisco"}
+- {id: carlos-v, name: Palace of Charles V, osm: r2640220, turn: 279, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles}, phases: [[1560, 1958, whole, {kind: outline, height: 15, wall: travertine, roof: paving}], [1958, now, whole]],
+   built: "begun in 1527 by Pedro Machuca, left unfinished after 1637 and completed in the 20th century",
+   text: "A Renaissance palace 63 metres square with a round courtyard of two storeys of columns, which Charles V had built beside the Nasrid palaces after his visit of 1526. Work stopped after 1637, and it stood unfinished until the 20th century. It holds the Fine Arts Museum since 1958 and the Museum of the Alhambra since 1994.", wiki: "Palace_of_Charles_V"}
+- {id: granadas, name: Puerta de las Granadas, at: [37.17490, -3.59250], turn: 250, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 4, height: 11, openings: 3}, phases: [[1536, now, whole]], built: "1536, by Pedro Machuca",
+   text: "A Renaissance gate at the foot of the Alhambra's woods, crowned by three stone pomegranates, the emblem of the city.", wiki: "es:Puerta_de_las_Granadas"}
+- {id: orejas-alhambra, name: Puerta de Bib-Rambla, osm: w223073527, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 8, height: 11, tower: 7}, phases: [[1935, now, whole]], built: "rebuilt here in 1935",
+   text: "The gate of the Bib-Rambla square, put up again in the Alhambra's woods with its old stones after it was pulled down in 1884.", wiki: "es:Arco_de_las_Orejas"}
+
+# The Generalife
+- {id: generalife, name: Generalife, osm: r14361006, turn: 175, rank: 1, evidence: standing,
+   shape: {kind: riad, width: 22, depth: 64, height: 8, court: [13, 49], colour: white, roofs: flat, pool: true}, phases: [[1300, now, whole]],
+   built: "for Muhammad II or Muhammad III about 1300, redecorated by Ismail I in 1319",
+   text: "The summer palace of the Nasrid sultans among orchards on the Hill of the Sun, east of the Alhambra. Its Court of the Channel has a long pool and jets of water between flower beds, and its gardens fill three terraces of about 35 by 250 metres.", wiki: "Generalife"}
+- {id: silla, name: Silla del Moro, osm: w223074706, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: fort, wall: 6, cones: false, square: true, towers: [[37.17845, -3.58405, 6, 8], [37.17840, -3.58360, 6, 8], [37.17820, -3.58365, 6, 8], [37.17825, -3.58410, 6, 8]]},
+   phases: [[1300, now, whole]], built: "13th or 14th century",
+   text: "A small fort on the hill above the Generalife that guarded the Royal Channel, which brought water from the Darro to the Alhambra.", wiki: "es:Silla_del_Moro"}
+
+- {id: peinador, name: Queen's Dressing Room, osm: w196481148, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 18}, phases: [[1330, now, whole]], built: "a Nasrid tower of the early 14th century, its upper room of the 1530s",
+   text: "A tower on the north wall above the Darro, given an open gallery and painted rooms for the empress Isabella after 1526. Washington Irving lived in rooms beside it for some months.", wiki: "Alhambra"}
+- {id: teatro-generalife, name: Teatro del Generalife, osm: w632575350, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: theatre, diameter: 50, height: 5, storeys: 1}, phases: [[1954, now, whole]], built: "1954",
+   text: "An open-air theatre among cypresses below the Generalife, built for the city's festival of music and dance.", wiki: "Generalife"}
+
+# The Nasrid city
+- {id: madraza, name: Madrasa of Granada, osm: w124074945, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: riad, width: 24, depth: 28, height: 10, court: [10, 12], colour: white, roofs: flat, pool: true}, phases: [[1349, now, whole]],
+   built: "1349, for Yusuf I; its front rebuilt in the 18th century",
+   text: "The college that Yusuf I founded opposite the Great Mosque. Its prayer hall under a dome remains inside the building that the city council put up on it after 1500.", wiki: "Madrasa_of_Granada"}
+- {id: corral, name: Corral del Carbón, osm: r2788286, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: court, width: 28, depth: 28, height: 12, porch: 3, ground: paving}, phases: [[1336, now, whole]],
+   built: "early 14th century",
+   text: "An inn and warehouse for merchants (funduq), the only one of the Nasrid period standing in Spain, with rooms on several floors around a court of about 17 by 16 metres. After 1492 it held plays and later the coal trade, from which it takes its name.", wiki: "Corral_del_Carbón"}
+- {id: alcaiceria, name: Alcaicería, at: [37.17570, -3.59900], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bazaar, width: 6, height: 6, path: [[37.17620, -3.59950], [37.17585, -3.59905], [37.17545, -3.59860]]},
+   phases: [[1300, 1843, whole], [1850, now, whole]], built: "14th century, rebuilt after a fire in 1843",
+   text: "The silk market of the medina beside the Great Mosque, with up to 152 shops along narrow lanes. It burned in 1843 and was rebuilt much smaller, in a Neo-Moorish style.", wiki: "Alcaicería_of_Granada"}
+- {id: maristan, name: Maristán, osm: w880551373, turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: riad, width: 40, depth: 30, height: 9, court: [24, 16], colour: white, roofs: flat, pool: true}, phases: [[1367, 1843, whole], [1984, now, ruin]],
+   built: "1365 to 1367, for Muhammad V",
+   text: "A hospital around a court with a long pool, by the Darro in the Albaicín. Most of it was pulled down in 1843 and more in 1984. Work to restore its remains began in 2020.", wiki: "Maristan_of_Granada"}
+- {id: dar-horra, name: Dar al-Horra, osm: w100269813, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 22, depth: 26, height: 9, court: [10, 12], colour: white, roofs: flat, pool: true}, phases: [[1450, now, whole]],
+   built: "15th century",
+   text: "A Nasrid palace on the site of the Zirid citadel, the house of Aixa, mother of Boabdil. It became part of the convent of Santa Isabel la Real.", wiki: "Dar_al-Horra"}
+- {id: zafra, name: Casa de Zafra, osm: r5734549, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 20, depth: 22, height: 9, court: [9, 11], colour: white, roofs: flat, pool: true}, phases: [[1350, now, whole]],
+   built: "14th century",
+   text: "A Nasrid house by the Darro with a court and pool, given after 1492 to Hernando de Zafra, the secretary of the Catholic Monarchs.", wiki: "es:Casa_de_Zafra"}
+- {id: fajalauza, name: Puerta de Fajalauza, osm: w484270192, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 10, height: 9, tower: 7}, phases: [[1340, now, whole]], built: "14th century",
+   text: "The gate of the Alberzana wall towards the road to Alfacar, Bab Fajj al-Lawza, the gate of the almond pass.", wiki: "es:Puerta_de_Fajalauza"}
+- {id: orejas, name: Puerta de Bib-Rambla, at: [37.17470, -3.59990], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 4, depth: 8, height: 11, tower: 7}, phases: [[1300, 1884, whole]], built: "Nasrid",
+   text: "The gate from the medina to the open sand by the Darro, later the Bib-Rambla square. It was also called the Arch of the Ears. The city pulled it down in 1884.", wiki: "es:Arco_de_las_Orejas"}
+- {id: bibataubin, name: Castillo de Bibataubín, osm: w156970799, turn: 200, rank: 4, evidence: standing, earlier: [Bab al-Tawwabin, 1752],
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1300, 1752, whole, {kind: gate, width: 6, depth: 12, height: 12, tower: 9}], [1752, now, whole]],
+   built: "a Nasrid gate, rebuilt as a castle in 1752",
+   text: "A gate of the southern wall, made into a castle with round towers in the 18th century and later into barracks and offices.", wiki: "es:Palacio_de_Bibataubín"}
+- {id: salvador-mosque, name: Great Mosque of the Albaicín, at: [37.18222, -3.59129], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: jamaa, width: 34, depth: 36, height: 8, court: [24, 11], aisles: 9, minaret: {at: [-12, 16], height: 18, side: 4}},
+   phases: [[1100, 1501, whole]], built: "11th century or later",
+   text: "The main mosque of the Albaicín, larger than any other in the city but the Great Mosque of the medina. Its court of ablutions remains in the church of El Salvador, which replaced it.", wiki: "Church_of_San_Salvador_(Granada)"}
+- {id: murabitin, name: Mosque of the Murabitin, at: [37.17862, -3.59619], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: jamaa, width: 18, depth: 20, height: 6, court: [10, 6], aisles: 3, minaret: {at: [6, 9], height: 14, side: 3.6}},
+   phases: [[1000, 1525, whole]], built: "10th or 11th century",
+   text: "A mosque on the slope of the Albaicín whose minaret, one of the oldest in Spain, is now the bell tower of the church of San José.", wiki: "es:Iglesia_de_San_José_(Granada)"}
+- {id: tabbanin, name: Mosque of the Converts, at: [37.17993, -3.59184], turn: 160, rank: 4, evidence: excavated,
+   shape: {kind: jamaa, width: 18, depth: 20, height: 6, court: [10, 6], aisles: 3, minaret: {at: [6, 9], height: 16, side: 4}},
+   phases: [[1250, 1520, whole]], built: "13th century",
+   text: "A mosque of the Albaicín whose Almohad minaret, decorated with brick lattices, is now the tower of San Juan de los Reyes, the first church built after 1492.", wiki: "es:Iglesia_de_San_Juan_de_los_Reyes_(Granada)"}
+
+# Castilian Granada
+- {id: capilla-real, name: Royal Chapel, osm: w152363088, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1517, now, whole]],
+   built: "1505 to 1517, by Enrique Egas",
+   text: "The late Gothic chapel where the Catholic Monarchs, Isabella and Ferdinand, are buried, with their daughter Joanna and her husband Philip. Their tombs of Carrara marble are by Domenico Fancelli and Bartolomé Ordóñez.", wiki: "Royal_Chapel_of_Granada"}
+- {id: lonja, name: Lonja, at: [37.17595, -3.59850], turn: 340, rank: 4, evidence: standing,
+   shape: {kind: block, width: 18, depth: 12, height: 12, style: arches}, phases: [[1522, now, whole]], built: "1518 to 1522, by Juan García de Pradas",
+   text: "The silk exchange of the city, beside the Royal Chapel.", wiki: "es:Lonja_de_Granada"}
+- {id: cathedral, name: Granada Cathedral, osm: w124069145, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, towers: [{at: [-46, 30], side: 14, height: 57}], domes: [{at: [40, 0], diameter: 22, top: 47}]},
+   phases: [[1561, now, whole]],
+   built: "1518 to 1704, by Enrique Egas, Diego de Siloé and Alonso Cano",
+   text: "Begun as a Gothic cathedral, then built in the Renaissance style to Diego de Siloé's plans, with a round chapel of the altar 22.5 metres across, opened in 1560. Alonso Cano redesigned the main front from 1667. Two towers of 81 metres were planned; only one was begun, and it stayed lower.", wiki: "Granada_Cathedral"}
+- {id: sagrario, name: Sagrario, osm: w124069121, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 28}]}, phases: [[1759, now, whole]],
+   built: "1705 to 1759, by Francisco Hurtado Izquierdo and José de Bada",
+   text: "The parish church of the cathedral, built where the Great Mosque stood.", wiki: "es:Iglesia_del_Sagrario_(Granada)"}
+- {id: chancilleria, name: Royal Chancellery, at: [37.17710, -3.59725], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 48, depth: 52, height: 16, courts: 1, wing: 12, colour: travertine, roof: tiles}, phases: [[1587, now, whole]],
+   built: "1531 to 1587",
+   text: "The seat of the high court for Spain south of the Tagus, moved to Granada in 1505. Its stone front faces Plaza Nueva, which was laid out over the Darro. The high court of Andalusia sits in it.", wiki: "Royal_Chancellery_of_Granada"}
+- {id: santa-ana, name: Iglesia de Santa Ana, osm: w182781569, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles, towers: [{at: [12, -8], side: 5, height: 24}]}, phases: [[1563, now, whole]],
+   built: "1537 to 1563, by Diego de Siloé and Sebastián de Alcántara",
+   text: "A brick church at the end of Plaza Nueva, on the site of a mosque. Its tower is a minaret rebuilt in the Mudéjar style.", wiki: "es:Iglesia_de_Santa_Ana_(Granada)"}
+- {id: tiros, name: Casa de los Tiros, at: [37.17455, -3.59600], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 22, depth: 24, height: 15, courts: 1, wing: 7, colour: travertine, roof: tiles}, phases: [[1540, now, whole]],
+   built: "about 1530 to 1540",
+   text: "A fortified house of the Granada Venegas family, descendants of a Nasrid prince, named after the guns (tiros) on its battlements. It holds the city's history museum.", wiki: "es:Casa_de_los_Tiros"}
+- {id: hospital-real, name: Royal Hospital, osm: r9977657, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: tiles}, phases: [[1536, now, whole]],
+   built: "1511 to 1536, by Enrique Egas",
+   text: "A hospital that the Catholic Monarchs founded, built as a cross of wards around four courts. It is the seat of the rector of the University of Granada.", wiki: "es:Hospital_Real_(Granada)"}
+- {id: san-jeronimo, name: Monastery of San Jerónimo, osm: r10371110, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, towers: [{at: [-20, 18], side: 8, height: 32}]}, phases: [[1547, now, whole]],
+   built: "1504 to 1547, its church by Diego de Siloé",
+   text: "A Hieronymite monastery whose church was built as the tomb of Gonzalo Fernández de Córdoba, the Great Captain. French troops used it as barracks in 1810 to 1812.", wiki: "Monasterio_de_San_Jerónimo,_Granada"}
+- {id: cartuja, name: Charterhouse of Granada, osm: r5429567, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [-18, 10], side: 6, height: 24}]}, phases: [[1600, now, whole]],
+   built: "from 1516, its sacristy 1727 to 1764",
+   text: "A Carthusian monastery on the hill north of the city. Its Baroque sacristy, covered in marble and stucco, is among the most elaborate in Spain.", wiki: "Granada_Charterhouse"}
+- {id: santo-domingo, name: Iglesia de Santo Domingo, osm: w155265056, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: tiles, towers: [{at: [-14, 10], side: 6, height: 26}]}, phases: [[1532, now, whole]],
+   built: "1512 to 1532",
+   text: "The church of the Dominican convent of Santa Cruz la Real, founded by the Catholic Monarchs in 1492 in the Realejo.", wiki: "es:Iglesia_de_Santo_Domingo_(Granada)"}
+- {id: santa-isabel, name: Santa Isabel la Real, osm: r3978079, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [12, 14], side: 6, height: 22}]}, phases: [[1507, now, whole]],
+   built: "founded in 1501 by Isabella",
+   text: "A convent of Poor Clares founded by Queen Isabella on the site of the Zirid palace, around the Nasrid Dar al-Horra.", wiki: "es:Monasterio_de_Santa_Isabel_la_Real"}
+- {id: salvador, name: Iglesia del Salvador, osm: r8603767, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [-12, 10], side: 6, height: 22}]}, phases: [[1530, now, whole]],
+   built: "16th century, burned in 1936 and rebuilt",
+   text: "The church built on the Great Mosque of the Albaicín, whose court of ablutions with its lemon trees is the church's cloister.", wiki: "Church_of_San_Salvador_(Granada)"}
+- {id: san-nicolas, name: Iglesia de San Nicolás, osm: w100271171, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [10, 6], side: 5, height: 20}]}, phases: [[1525, now, whole]],
+   built: "1525, burned in 1932 and rebuilt",
+   text: "A church on the top of the Albaicín. The square before it is the best-known view of the Alhambra and the Sierra Nevada.", wiki: "es:Iglesia_de_San_Nicolás_(Granada)"}
+- {id: san-jose, name: Iglesia de San José, osm: w100266591, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [8, 8], side: 4, height: 16}]}, phases: [[1525, now, whole]],
+   built: "1517 to 1525",
+   text: "A church built on the Mosque of the Murabitin, whose minaret it kept as its bell tower.", wiki: "es:Iglesia_de_San_José_(Granada)"}
+- {id: san-juan-reyes, name: San Juan de los Reyes, osm: w197139174, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles, towers: [{at: [8, 8], side: 5, height: 18}]}, phases: [[1520, now, whole]],
+   built: "begun in 1501, on a mosque",
+   text: "The first parish church founded after 1492, in a mosque of the Albaicín; its tower is the mosque's minaret of the 13th century.", wiki: "es:Iglesia_de_San_Juan_de_los_Reyes_(Granada)"}
+- {id: san-pedro, name: San Pedro y San Pablo, osm: w120444476, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, towers: [{at: [10, -10], side: 5, height: 22}]}, phases: [[1567, now, whole]],
+   built: "1559 to 1567, by Juan de Maeda",
+   text: "A church on the Carrera del Darro, below the Comares Tower across the river.", wiki: "es:Iglesia_de_San_Pedro_y_San_Pablo_(Granada)"}
+- {id: santiago, name: Iglesia de Santiago, osm: w1118064763, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1501, now, whole]], built: "1501, on a mosque",
+   text: "One of the first parishes of the medina after 1492.", wiki: "Granada"}
+- {id: san-matias, name: Iglesia de San Matías, osm: w118183617, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [10, 10], side: 5, height: 20}]}, phases: [[1550, now, whole]], built: "16th century",
+   text: "The parish church of the lower Realejo.", wiki: "Granada"}
+- {id: san-cristobal, name: Iglesia de San Cristóbal, osm: w423971605, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles, towers: [{at: [8, 6], side: 4, height: 16}]}, phases: [[1530, now, whole]], built: "16th century",
+   text: "A church on the upper Albaicín beside the Alberzana wall, with a view over the Vega.", wiki: "Albaicín"}
+- {id: san-miguel-bajo, name: Iglesia de San Miguel Bajo, osm: w100268334, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles, towers: [{at: [8, 6], side: 4, height: 16}]}, phases: [[1528, now, whole]], built: "16th century, on a mosque",
+   text: "A church on the square of the old Zirid citadel, built on the site of its mosque.", wiki: "Albaicín"}
+- {id: san-luis, name: Iglesia de San Luis, osm: w158515199, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1526, 1933, whole], [1933, now, ruin]], built: "1526",
+   text: "A church of the upper Albaicín, burned in 1933 and left in ruins.", wiki: "Albaicín"}
+- {id: san-ildefonso, name: Iglesia de San Ildefonso, osm: w118249688, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [10, 10], side: 5, height: 20}]}, phases: [[1555, now, whole]], built: "16th century",
+   text: "The parish church by the Puerta de Elvira, outside the old walls.", wiki: "Granada"}
+- {id: angustias, name: Basílica de las Angustias, osm: w51730866, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: tiles, towers: [{at: [-16, 12], side: 6, height: 30}, {at: [-16, -12], side: 6, height: 30}]},
+   phases: [[1671, now, whole]], built: "1664 to 1671",
+   text: "The church of the patron of Granada, Our Lady of Sorrows, on the Carrera del Genil.", wiki: "es:Basílica_de_Nuestra_Señora_de_las_Angustias_(Granada)"}
+- {id: justo-pastor, name: Santos Justo y Pastor, osm: r14940720, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, domes: [{at: [0, 6], diameter: 12, top: 26}]}, phases: [[1621, now, whole]],
+   built: "1575 to 1621, for the Jesuits",
+   text: "The church of the Jesuit college, whose buildings became the university after the order was expelled in 1767.", wiki: "es:Iglesia_de_los_Santos_Justo_y_Pastor_(Granada)"}
+- {id: san-juan-dios, name: Basílica de San Juan de Dios, osm: w124079505, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: tiles, towers: [{at: [-22, 12], side: 6, height: 38}, {at: [-22, -12], side: 6, height: 38}], domes: [{at: [10, 0], diameter: 16, top: 45}]},
+   phases: [[1759, now, whole]], built: "1737 to 1759",
+   text: "A Baroque church beside the hospital of the Brothers Hospitallers, holding the remains of their founder, John of God, who died in Granada in 1550.", wiki: "es:Basílica_de_San_Juan_de_Dios_(Granada)"}
+- {id: hospital-juan-dios, name: Hospital of San Juan de Dios, osm: w218338738, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 60, height: 12, courts: 2, wing: 12, colour: plaster, roof: tiles}, phases: [[1560, now, whole]],
+   built: "from 1552",
+   text: "The hospital of the order that John of God founded in Granada.", wiki: "es:Hospital_de_San_Juan_de_Dios_(Granada)"}
+- {id: sacromonte, name: Abbey of Sacromonte, at: [37.18316, -3.57724], turn: 230, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 60, height: 14, courts: 2, wing: 12, colour: plaster, roof: tiles}, phases: [[1610, now, whole]],
+   built: "1600 to 1610, for Archbishop Pedro de Castro",
+   text: "An abbey on the hill of Valparaíso, built over the caves where the Lead Books were found from 1595 to 1606. They claimed that Saint Caecilius and his companions were martyred here; Rome declared them forgeries in 1682.", wiki: "es:Abadía_del_Sacromonte"}
+- {id: san-miguel-alto, name: Ermita de San Miguel Alto, osm: w102792504, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, towers: [{at: [6, 8], side: 4, height: 14}]}, phases: [[1828, now, whole]],
+   built: "rebuilt 1815 to 1828",
+   text: "A chapel on the top of the hill above the Albaicín, beside a tower of the Alberzana wall.", wiki: "Albaicín"}
+- {id: chapiz, name: Casa del Chapiz, osm: r11753470, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 26, depth: 30, height: 8, court: [11, 12], colour: white, roofs: flat}, phases: [[1500, now, whole]],
+   built: "late 15th or early 16th century",
+   text: "Two Morisco houses at the foot of the Albaicín, with courts and an orchard. The School of Arabic Studies works in them.", wiki: "es:Casa_del_Chapiz"}
+- {id: carmen-martires, name: Carmen de los Mártires, at: [37.17280, -3.58660], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 28, depth: 20, height: 11, courts: 0, wing: 10, colour: plaster, roof: tiles}, phases: [[1890, now, whole]],
+   built: "late 19th century",
+   text: "A mansion with terraced gardens on the Mauror hill, on the site of a convent of the Discalced Carmelites of 1573 where Saint John of the Cross was prior. The convent was pulled down in 1842.", wiki: "es:Carmen_de_los_Mártires"}
+- {id: martires-convent, name: Convent of the Martyrs, at: [37.17280, -3.58660], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 40, depth: 30, height: 11, courts: 1, wing: 9, colour: plaster, roof: tiles}, phases: [[1573, 1842, whole]],
+   built: "1573",
+   text: "A convent of the Discalced Carmelites, where John of the Cross was prior from 1582 to 1588.", wiki: "es:Carmen_de_los_Mártires"}
+- {id: zafra-convent, name: Santa Catalina de Zafra, osm: r5734550, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1540, now, whole]], built: "founded in 1520",
+   text: "A convent of Dominican nuns on the Carrera del Darro, founded by the widow of Hernando de Zafra around his Nasrid house.", wiki: "es:Casa_de_Zafra"}
+- {id: san-bartolome, name: Iglesia de San Bartolomé, osm: w98866733, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles, towers: [{at: [8, 6], side: 4, height: 16}]}, phases: [[1540, now, whole]], built: "16th century, on a mosque",
+   text: "A church of the upper Albaicín whose tower stands on the base of a minaret.", wiki: "Albaicín"}
+- {id: arzobispal, name: Archbishop's Palace, osm: r14255927, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1600, now, whole]], built: "16th century, rebuilt later",
+   text: "The palace of the archbishops of Granada on Plaza Bib-Rambla, beside the cathedral.", wiki: "Granada_Cathedral"}
+- {id: colegio-bartolome, name: Colegio de San Bartolomé y Santiago, osm: r11731824, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles}, phases: [[1621, now, whole]], built: "founded in 1621",
+   text: "A college for students of the university, with a stone front of the early 17th century.", wiki: "es:Colegio_Mayor_San_Bartolomé_y_Santiago"}
+- {id: triunfo, name: Triumph of the Immaculate, at: [37.18424, -3.60153], turn: 210, rank: 4, evidence: standing,
+   shape: {kind: column, height: 15, diameter: 1.5}, phases: [[1631, now, whole]], built: "1631, by Alonso de Mena",
+   text: "A column with a statue of the Virgin in the garden before the Royal Hospital.", wiki: "Granada"}
+- {id: plaza-toros, name: Plaza de toros, osm: w28238899, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1928, now, whole]], built: "1928",
+   text: "The bullring, opened in 1928 in a Neo-Mudéjar style of brick.", wiki: "es:Plaza_de_toros_de_Granada"}
+
+# The 19th and 20th centuries
+- {id: station, name: Granada station, osm: w79641006, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1874, now, whole]], built: "1874",
+   text: "The station of the line to Bobadilla and Málaga, opened in 1874. The high-speed line from Madrid arrived in 2019.", wiki: "Granada_railway_station"}
+- {id: columbus, name: Monument to Isabella and Columbus, at: [37.17470, -3.59770], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1892, now, whole]], built: "1892, by Mariano Benlliure",
+   text: "A bronze of Columbus before Queen Isabella, made for the fourth centenary of the agreements of Santa Fe of 1492 that sent him across the Atlantic.", wiki: "es:Monumento_a_Isabel_la_Católica_y_Colón_(Granada)"}
+- {id: alhambra-palace, name: Alhambra Palace Hotel, osm: w118170994, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat, towers: [{at: [-14, 0], side: 9, height: 32}]}, phases: [[1910, now, whole]],
+   built: "1910",
+   text: "A hotel in the Neo-Moorish style below the Alhambra's woods, built for the first wave of tourists.", wiki: "es:Hotel_Alhambra_Palace"}
+- {id: huerta-vicente, name: Huerta de San Vicente, osm: w120728821, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1880, now, whole]], built: "19th century",
+   text: "The summer house of the family of Federico García Lorca from 1926 to 1936, then among the orchards of the Vega, where he wrote much of his work. It is a museum since 1995.", wiki: "es:Huerta_de_San_Vicente"}
+- {id: quinta-alegre, name: Palacio de Quinta Alegre, osm: w157072936, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles, towers: [{at: [6, 6], side: 5, height: 18}]}, phases: [[1920, now, whole]], built: "about 1920",
+   text: "A villa in a regional style among gardens on the slope south of the Genil.", wiki: "es:Palacio_de_Quinta_Alegre"}
+- {id: bus-station, name: Bus station, osm: w120715331, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: concrete, roof: flat}, phases: [[1995, now, whole]], built: "1995",
+   text: "The city's bus station on the road to Jaén.", wiki: "Granada"}
+- {id: congresos, name: Palacio de Congresos, osm: w24456976, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "The conference and exhibition centre by the Genil.", wiki: "es:Palacio_de_Exposiciones_y_Congresos_de_Granada"}
+- {id: ciencias, name: Parque de las Ciencias, at: [37.16290, -3.60580], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 70, height: 16, style: glass}, phases: [[1995, now, whole]], built: "opened in 1995, enlarged in 2008",
+   text: "A science museum with a planetarium and gardens south of the Genil.", wiki: "Parque_de_las_Ciencias"}
+- {id: ciencias-tower, name: Tower of the Parque de las Ciencias, at: [37.16330, -3.60500], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 9, height: 50}, phases: [[2008, now, whole]], built: "2008",
+   text: "A viewing tower 50 metres high, from which the whole Vega and the Sierra Nevada can be seen.", wiki: "Parque_de_las_Ciencias"}
+- {id: carmenes, name: Nuevo Los Cármenes, osm: w123567646, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 210, width: 165, height: 22, field: [105, 68]}, phases: [[1995, now, whole]], built: "1995",
+   text: "The football stadium of Granada CF in the Zaidín.", wiki: "Nuevo_Estadio_de_Los_Cármenes"}
+- {id: mezquita-mayor, name: Great Mosque of Granada, at: [37.18140, -3.59201], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 22, depth: 24, height: 8, court: [10, 10], aisles: 3, minaret: {at: [8, 9], height: 18, side: 3.5}}, phases: [[2003, now, whole]],
+   built: "2003",
+   text: "The first mosque built in Granada since 1492, beside the Plaza de San Nicolás, with a garden that looks across to the Alhambra.", wiki: "Granada_Mosque"}
+- {id: virgen-nieves, name: Hospital Virgen de las Nieves, osm: w210585693, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1953, now, whole]], built: "1953",
+   text: "The main hospital of the city, north of the centre.", wiki: "es:Hospital_Universitario_Virgen_de_las_Nieves"}
+
+# Santa Fe and the Vega
+- {id: santa-fe-church, name: Iglesia de la Encarnación, osm: w28237982, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [-18, 10], side: 6, height: 30}]}, phases: [[1491, 1785, whole, {kind: church, width: 16, depth: 36, height: 12}], [1785, now, whole]],
+   built: "rebuilt in the 18th century on the church of the camp",
+   text: "The church in the middle of Santa Fe, the camp of the Catholic Monarchs that became a town. The agreements with Columbus were signed in Santa Fe on 17 April 1492.", wiki: "Santa_Fe,_Granada"}
+- {id: pinos-bridge, name: Puente de Pinos, osm: w616644119, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 5, height: 9, stone: true}, phases: [[950, now, whole]], built: "about the 10th century",
+   text: "The old bridge over the Cubillas at Pinos Puente, on the road to Córdoba. By tradition a royal messenger overtook Columbus here in 1492 and called him back to Santa Fe.", wiki: "es:Puente_de_Pinos_Puente"}
+- {id: albolote, name: Torreón de Albolote, osm: w388293241, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 6, height: 10}, phases: [[1300, now, whole]], built: "13th or 14th century",
+   text: "A Nasrid watchtower of the Vega, one of a chain of towers that signalled to the city.", wiki: "es:Albolote"}
