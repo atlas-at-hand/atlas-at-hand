@@ -303,6 +303,11 @@ export const CITIES = [
     home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
   },
   {
+    // From over the Plaza Mayor looking southwest, with the old city and the Rímac in front and the coast and Callao behind.
+    id: 'lima', lat: -12.052, lon: -77.045, reach: 13_000,
+    home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
+  },
+  {
     // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
     id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
     home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },
