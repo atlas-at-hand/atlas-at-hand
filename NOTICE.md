@@ -295,6 +295,33 @@ houses outside the city's border from GHS-BUILT-S R2023A (European Commission,
 Joint Research Centre, CC BY 4.0). The texts, landmarks and outlines in
 `content/prague/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Angkor (`angkor/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Microsoft and Google. Many of its
+outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W. et al.
+(2021), "Continental-scale building detection from high resolution satellite
+imagery", arXiv:2107.12283). Overture offers them under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground and of the forest from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+medieval houses follow published descriptions of the lidar surveys of the Khmer
+Archaeology Lidar Consortium and the Cambodian Archaeological Lidar Initiative;
+none of their data are used. The texts, landmarks and outlines in
+`content/angkor/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Kraków (`krakow/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these). They
+are changed: given years by rule and turned into the houses of earlier times.
+The heights of the ground come from the numerical terrain model NMT of Główny
+Urząd Geodezji i Kartografii (CC BY 4.0), averaged to 5 metres and changed, and
+at the edges of the city's square from the Copernicus DEM GLO-30. Opracowano na
+podstawie materiałów państwowego zasobu geodezyjnego i kartograficznego (made
+from materials of the state geodetic and cartographic resource of Poland). The
+years of houses outside the city of 1939 come from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
+outlines in `content/krakow/` are the atlas's own.
+
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
 and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models
@@ -512,6 +539,51 @@ GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/alexandria/` are the atlas's own.
+
+The houses, streets, rivers and trees of Kyiv (`kyiv/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/kyiv/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Copenhagen (`copenhagen/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/copenhagen/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Toledo (`toledo/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The outlines, years and floors of today's buildings in Toledo and six
+municipalities around it come from the Spanish cadastre: "Dirección General del
+Catastro", CC BY 4.0, changed. The heights of the ground come from the terrain
+model MDT05 of the Instituto Geográfico Nacional: "MDT05 CC BY 4.0 scne.es",
+changed. The years and heights of the houses beyond the cadastre's
+municipalities come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/toledo/` are the atlas's own.
+
+The houses, streets, shores, walls and trees of Naples (`naples/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), the
+ages of many of today's houses from Istat's census of 2011 (CC BY 4.0), and the
+heights of houses built after 1975 from GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and
+outlines in `content/naples/` are the atlas's own.
+
+The houses, streets, shores and trees of Tunis and Carthage (`tunis/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/tunis/` are the atlas's
+own.
 
 The houses, streets, waters, walls and trees of Edinburgh (`edinburgh/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and

@@ -685,3 +685,25 @@ describe('shapes', () => {
     expect([at.getFloat32(0, true), at.getFloat32(WAY_STRIDE, true)].sort()).toEqual([-3, 3]);
   });
 });
+
+describe('khmer temples', () => {
+  const highest = (shape: Shape, look: 'whole' | 'ruin' | 'early' = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+  const wat: Shape = {
+    kind: 'khmer', width: 215, depth: 187, height: 65, tiers: [[215, 187, 3.5], [115, 100, 10.5], [66, 66, 23]],
+    galleries: [[215, 187, 3.5, 9, 10], [115, 100, 10.5, 16, 6]], towers: [[0, 0, 16, 65], [-25, -25, 10, 54]],
+  };
+
+  it('builds terraces, galleries and towers up to the top of the highest tower', () => {
+    expect(highest(wat)).toBeCloseTo(65, 0);
+  });
+
+  it('leaves a ruin lower and draws no towers on a temple still being built', () => {
+    expect(highest(wat, 'ruin')).toBeLessThan(55);
+    expect(highest(wat, 'early')).toBeLessThan(30);
+  });
+});

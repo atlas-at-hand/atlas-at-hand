@@ -22,19 +22,24 @@ FRONT = 270.0
 GILT = (("gold", 0.45), ("green", 0.2), ("silver", 0.15), ("blue", 0.12), ("black", 0.08))
 
 
-def is_church(row: Outline) -> bool:
+# The churches under onions, by the denomination OpenStreetMap gives them.
+ORTHODOX = ("russian_orthodox", "orthodox", "old_believers")
+
+
+def is_church(row: Outline, faiths: tuple[str, ...] = ORTHODOX) -> bool:
     tags = row.tags
     if tags.get("building") not in ("church", "chapel", "cathedral", "yes", "temple"):
         return False
-    return tags.get("religion") == "christian" and tags.get("denomination", "russian_orthodox") in ("russian_orthodox", "orthodox", "old_believers")
+    return tags.get("religion") == "christian" and tags.get("denomination", faiths[0]) in faiths
 
 
-def minor(rows: list[Outline], heights: Ground, old: BaseGeometry, taken: BaseGeometry) -> tuple[list[dict], set[str], list[tuple]]:
+def minor(rows: list[Outline], heights: Ground, old: BaseGeometry, taken: BaseGeometry,
+          faiths: tuple[str, ...] = ORTHODOX) -> tuple[list[dict], set[str], list[tuple]]:
     """The churches for the index, the names of their outlines, and their land with its years."""
     out, names, land = [], set(), []
     shapely.prepare([old, taken])
     for row in rows:
-        if not is_church(row) or not SMALLEST <= row.shape.area <= LARGEST or taken.contains(row.middle):
+        if not is_church(row, faiths) or not SMALLEST <= row.shape.area <= LARGEST or taken.contains(row.middle):
             continue
         rng = dice(row.name)
         corners = box_around(row.shape)

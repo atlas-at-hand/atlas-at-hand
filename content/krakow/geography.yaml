@@ -1,0 +1,364 @@
+# What OpenStreetMap and the terrain model leave open: the edge of the towns through time, the settlements before
+# them, villages, squares, gardens, walls, bridges and the Vistula's old arm. Places are latitude and longitude. Areas
+# with `osm` take their outline from that area in OpenStreetMap. Outlines drawn by hand follow today's streets and are
+# accurate to some tens of metres; their years are estimates from the towns' histories.
+
+# The walled towns, the Old Town and Kazimierz, keep their own outlines; the rest are tested at points moved by about
+# 70 m, so that their straight edges do not show.
+old: [[50.0662, 19.9310], [50.0668, 19.9440], [50.0620, 19.9470], [50.0520, 19.9520], [50.0460, 19.9470], [50.0470, 19.9350], [50.0560, 19.9320]]
+
+# Parts of the town where most of today's houses without a year of their own are of some years: the shares of each
+# span, from the houses that stand in each quarter.
+eras:
+  # The Old Town inside the Planty: medieval cellars and walls under houses of the Renaissance, the Baroque and the
+  # 19th century.
+  - area: &oldtown [[50.05582, 19.93585], [50.05797, 19.93507], [50.05969, 19.93449], [50.0606, 19.93285], [50.0617, 19.93265], [50.06295, 19.93347],
+           [50.06418, 19.93533], [50.06530, 19.93611], [50.06552, 19.93793], [50.06521, 19.93973], [50.06502, 19.94149], [50.06433, 19.94293],
+           [50.06360, 19.94395], [50.06261, 19.94397], [50.06087, 19.94340], [50.06052, 19.94210], [50.06000, 19.94094], [50.05887, 19.94016],
+           [50.05731, 19.93993], [50.05588, 19.93923]]
+    years: [[1350, 1600, 0.12], [1600, 1800, 0.25], [1800, 1870, 0.25], [1870, 1914, 0.3], [1914, 1939, 0.06]]
+  # Kazimierz: houses of the 16th to 19th centuries around the synagogues and Wolnica, and tenements of about 1900.
+  - area: &kazimierz [[50.0512, 19.9384], [50.0521, 19.9417], [50.0536, 19.9440], [50.0550, 19.9458], [50.0541, 19.9495], [50.0519, 19.9507],
+           [50.0491, 19.9490], [50.0471, 19.9461], [50.0466, 19.9436], [50.0478, 19.9400], [50.0491, 19.9378]]
+    years: [[1450, 1650, 0.1], [1650, 1850, 0.2], [1850, 1914, 0.5], [1914, 1939, 0.12]]
+  # Stradom and Okół, between the Old Town, Wawel and the old arm.
+  - area: [[50.0558, 19.9359], [50.0559, 19.9392], [50.0566, 19.9420], [50.0559, 19.9455], [50.0540, 19.9437], [50.0526, 19.9418],
+           [50.0525, 19.9388], [50.0540, 19.9372]]
+    years: [[1500, 1800, 0.15], [1800, 1870, 0.25], [1870, 1914, 0.45], [1914, 1939, 0.1]]
+  # The suburbs around the Planty, built up as streets of tenements from the 1870s to 1914: Kleparz, Piasek, Wesoła,
+  # Nowy Świat and the near part of Podgórze.
+  - area: [[50.0700, 19.9230], [50.0720, 19.9380], [50.0700, 19.9530], [50.0640, 19.9600], [50.0580, 19.9560], [50.0500, 19.9560],
+           [50.0420, 19.9620], [50.0400, 19.9500], [50.0440, 19.9430], [50.0540, 19.9300], [50.0610, 19.9230]]
+    years: [[1800, 1870, 0.15], [1870, 1914, 0.55], [1914, 1939, 0.2], [1945, 1990, 0.1]]
+  # The ring of the Second Republic: Krowodrza, Salwator, Dębniki, Ludwinów, Grzegórzki and Podgórze to Krzemionki.
+  - area: [[50.0820, 19.9050], [50.0830, 19.9450], [50.0780, 19.9750], [50.0600, 19.9800], [50.0430, 19.9750], [50.0360, 19.9550],
+           [50.0380, 19.9180], [50.0480, 19.9020], [50.0620, 19.8980]]
+    years: [[1880, 1914, 0.25], [1918, 1939, 0.45], [1945, 1990, 0.3]]
+
+# Nowa Huta's first quarters around the Central Square and the Avenue of Roses, built in the style of socialist realism.
+stalinist: [[50.0712, 20.0280], [50.0790, 20.0258], [50.0855, 20.0300], [50.0870, 20.0400], [50.0820, 20.0480], [50.0740, 20.0485],
+            [50.0700, 20.0420]]
+
+# The ground of the towns by each year, every one holding those before it. Inside them houses stand along today's
+# streets from some time after the outline before (krakow/fabric.py).
+growth:
+  # The town of the charter of 1257: the grid around the Main Square inside the line of the later walls.
+  - year: 1260
+    areas: [*oldtown]
+  # Kazimierz on its island from its charter of 1335, Okół and Stradom below Wawel.
+  - year: 1345
+    areas:
+      - [[50.0512, 19.9384], [50.0521, 19.9417], [50.0530, 19.9432], [50.0505, 19.9460], [50.0480, 19.9448], [50.0478, 19.9400], [50.0491, 19.9378]]
+      - [[50.0558, 19.9359], [50.0559, 19.9392], [50.0566, 19.9420], [50.0545, 19.9440], [50.0526, 19.9418], [50.0525, 19.9388], [50.0540, 19.9372]]
+  # Kleparz from its charter of 1366, the rest of Kazimierz, and the first streets outside the gates.
+  - year: 1400
+    areas:
+      - *kazimierz
+      - [[50.0662, 19.9390], [50.0690, 19.9370], [50.0712, 19.9395], [50.0705, 19.9440], [50.0675, 19.9450], [50.0660, 19.9425]]
+      - [[50.0655, 19.9345], [50.0668, 19.9360], [50.0660, 19.9395], [50.0650, 19.9385]]
+  # The suburbs along the roads: Garbary and Piasek to the west, Biskupie and Wesoła to the east, Stradom full.
+  - year: 1550
+    areas:
+      - [[50.0640, 19.9265], [50.0662, 19.9310], [50.0655, 19.9345], [50.0625, 19.9330], [50.0610, 19.9290]]
+      - [[50.0655, 19.9440], [50.0660, 19.9480], [50.0630, 19.9500], [50.0615, 19.9450]]
+      - [[50.0566, 19.9420], [50.0575, 19.9450], [50.0559, 19.9462], [50.0550, 19.9450]]
+  - year: 1650
+    areas:
+      - [[50.0612, 19.9240], [50.0650, 19.9240], [50.0690, 19.9300], [50.0715, 19.9360], [50.0720, 19.9450], [50.0690, 19.9500], [50.0640, 19.9530],
+         [50.0600, 19.9500], [50.0610, 19.9450], [50.0640, 19.9420], [50.0640, 19.9300]]
+  # Podgórze, founded across the Vistula in 1784, and the suburbs that the walls no longer held.
+  - year: 1800
+    areas:
+      - [[50.0470, 19.9470], [50.0465, 19.9530], [50.0440, 19.9560], [50.0420, 19.9520], [50.0430, 19.9470], [50.0450, 19.9455]]
+      - [[50.0590, 19.9220], [50.0650, 19.9200], [50.0700, 19.9260], [50.0730, 19.9380], [50.0720, 19.9480], [50.0680, 19.9540], [50.0620, 19.9570],
+         [50.0580, 19.9510], [50.0600, 19.9450]]
+  # The town of 1870, before the tenements.
+  - year: 1870
+    areas:
+      - [[50.0560, 19.9300], [50.0620, 19.9180], [50.0690, 19.9200], [50.0740, 19.9300], [50.0750, 19.9420], [50.0730, 19.9530], [50.0670, 19.9600],
+         [50.0610, 19.9600], [50.0570, 19.9500]]
+      - [[50.0480, 19.9450], [50.0475, 19.9580], [50.0430, 19.9610], [50.0405, 19.9540], [50.0415, 19.9470]]
+  # The tenements of the 1880s to 1914 inside the railway ring, and the old arm filled from 1878 to 1880.
+  - year: 1910
+    areas:
+      - [[50.0540, 19.9230], [50.0600, 19.9120], [50.0700, 19.9120], [50.0780, 19.9250], [50.0790, 19.9420], [50.0760, 19.9560], [50.0690, 19.9650],
+         [50.0600, 19.9660], [50.0540, 19.9580], [50.0520, 19.9500]]
+      - [[50.0490, 19.9450], [50.0495, 19.9600], [50.0440, 19.9660], [50.0395, 19.9600], [50.0400, 19.9480], [50.0440, 19.9420]]
+      - [[50.0480, 19.9180], [50.0490, 19.9300], [50.0450, 19.9330], [50.0420, 19.9250], [50.0440, 19.9170]]
+  # Greater Kraków of the Second Republic.
+  - year: 1939
+    areas:
+      - [[50.0520, 19.9050], [50.0620, 19.8980], [50.0760, 19.9000], [50.0840, 19.9200], [50.0850, 19.9450], [50.0800, 19.9650], [50.0700, 19.9780],
+         [50.0600, 19.9780], [50.0530, 19.9620]]
+      - [[50.0500, 19.9450], [50.0500, 19.9700], [50.0420, 19.9760], [50.0360, 19.9650], [50.0370, 19.9480], [50.0420, 19.9400]]
+      - [[50.0500, 19.9050], [50.0490, 19.9330], [50.0410, 19.9340], [50.0370, 19.9200], [50.0420, 19.9050]]
+
+# From when houses were of brick or stone rather than timber, in parts of the town, and `share`, how many of them were
+# of brick in the two centuries before. Elsewhere from 1890.
+stone:
+  - {from: 1380, share: 0.35, area: *oldtown}
+  - {from: 1480, share: 0.3, area: *kazimierz}
+  - {from: 1600, share: 0.3, area: [[50.0558, 19.9359], [50.0559, 19.9392], [50.0566, 19.9420], [50.0559, 19.9455], [50.0540, 19.9437], [50.0525, 19.9388], [50.0540, 19.9372]]}
+  - {from: 1790, share: 0.2, area: [[50.0662, 19.9390], [50.0690, 19.9370], [50.0712, 19.9395], [50.0705, 19.9440], [50.0675, 19.9450], [50.0660, 19.9425]]}
+  - {from: 1820, share: 0.2, area: [[50.0470, 19.9470], [50.0465, 19.9530], [50.0440, 19.9560], [50.0420, 19.9520], [50.0430, 19.9470], [50.0450, 19.9455]]}
+  - {from: 1850, share: 0.2, area: [[50.0590, 19.9220], [50.0650, 19.9200], [50.0700, 19.9260], [50.0730, 19.9380], [50.0720, 19.9480], [50.0680, 19.9540], [50.0620, 19.9570], [50.0580, 19.9510], [50.0600, 19.9450]]}
+
+# Fires that ended what stood in their areas, with the share of houses rebuilt by `until`.
+fires:
+  # The Mongols burned the town in 1241.
+  - {year: 1241, until: 1257, rebuilt: 0.5, area: [[50.0650, 19.9330], [50.0650, 19.9440], [50.0560, 19.9440], [50.0555, 19.9350]]}
+  # The Swedes and the defenders burned the suburbs in the siege of 1655.
+  - {year: 1655, until: 1680, rebuilt: 0.6, area: [[50.0720, 19.9250], [50.0730, 19.9500], [50.0640, 19.9560], [50.0660, 19.9450], [50.0662, 19.9310], [50.0620, 19.9240]]}
+  # The fire of 1850 burned the south-west of the Old Town, the Franciscans and the Dominicans.
+  - {year: 1850, until: 1856, rebuilt: 0.9, area: [[50.0610, 19.9330], [50.0612, 19.9390], [50.0600, 19.9420], [50.0575, 19.9400], [50.0575, 19.9355]]}
+
+# Streets of today that were cut later through what stood, with the year.
+opened:
+  # Dietla street on the filled arm of the Vistula.
+  - {street: Józefa Dietla, year: 1880, width: 40}
+
+# The settlements before the charter and the towns, laid out by rule. The farmers' villages of Nowa Huta are known
+# places; how large each was is an estimate.
+early:
+  # The long houses of the first farmers on the loess of Nowa Huta, from about 5300 BCE.
+  - {name: Pleszów, area: [[50.0590, 20.1120], [50.0600, 20.1200], [50.0560, 20.1220], [50.0548, 20.1140]], lot: 2500,
+     levels: [[5450 BCE, 0], [5300 BCE, 0.35], [5200 BCE, 0.4], [4900 BCE, 0.5], [4500 BCE, 0.2], [4300 BCE, 0]]}
+  - {name: Mogiła, area: [[50.0700, 20.0560], [50.0712, 20.0640], [50.0680, 20.0660], [50.0668, 20.0580]], lot: 2500,
+     levels: [[5450 BCE, 0], [5300 BCE, 0.3], [4800 BCE, 0.4], [4400 BCE, 0]]}
+  - {name: Wyciąże, area: [[50.0650, 20.0980], [50.0662, 20.1060], [50.0630, 20.1075], [50.0620, 20.1000]], lot: 2500,
+     levels: [[4900 BCE, 0], [4700 BCE, 0.4], [4300 BCE, 0.3], [4000 BCE, 0]]}
+  # Huts of later farmers and of the Lusatian culture on the same loess, and on the hills of Krzemionki and Wawel.
+  - {name: Nowa Huta in the Bronze Age, area: [[50.0720, 20.0300], [50.0740, 20.0450], [50.0680, 20.0480], [50.0660, 20.0330]], lot: 1200,
+     levels: [[1300 BCE, 0], [1100 BCE, 0.25], [700 BCE, 0.3], [450 BCE, 0]]}
+  # The villages of the Przeworsk culture in the Roman centuries, with their iron furnaces and potters' kilns.
+  - {name: Nowa Huta in the Roman centuries, area: [[50.0690, 20.0200], [50.0710, 20.0360], [50.0650, 20.0380], [50.0640, 20.0230]], lot: 1000,
+     levels: [[50, 0], [150, 0.35], [350, 0.35], [420, 0]]}
+  # The stronghold on Wawel from the 9th century, and the palace and churches of the dukes.
+  - {name: Wawel, area: [[50.0558, 19.9343], [50.0556, 19.9370], [50.0540, 19.9385], [50.0525, 19.9370], [50.0525, 19.9345], [50.0540, 19.9333]], lot: 520,
+     levels: [[800, 0], [880, 0.3], [1000, 0.5], [1100, 0.55], [1300, 0.4], [1500, 0.1], [1540, 0]]}
+  # Okół, the settlement at the foot of Wawel along today's Grodzka and Kanonicza.
+  - {name: Okół, area: [[50.0590, 19.9360], [50.0592, 19.9395], [50.0560, 19.9400], [50.0545, 19.9390], [50.0550, 19.9360]], lot: 450,
+     levels: [[900, 0], [1000, 0.3], [1100, 0.45], [1241, 0.5], [1243, 0.2], [1257, 0.3], [1300, 0]]}
+  # The market settlement before the charter, around St Adalbert's and the first St Mary's.
+  - {name: Market settlement, area: [[50.0630, 19.9350], [50.0632, 19.9410], [50.0600, 19.9415], [50.0598, 19.9355]], lot: 450,
+     levels: [[1000, 0], [1100, 0.25], [1200, 0.4], [1241, 0.45], [1243, 0.15], [1257, 0.25], [1270, 0]]}
+  # Small open settlements by the Vistula and the Rudawa before the town.
+  - {name: Hamlet at Zwierzyniec, at: [50.0525, 19.9140], radius: 140, levels: &hamlet [[700, 0], [800, 0.25], [1000, 0.3], [1100, 0.2], [1200, 0]]}
+  - {name: Hamlet at Kazimierz, at: [50.0500, 19.9420], radius: 120, levels: *hamlet}
+  - {name: Hamlet at Rybaki, at: [50.0565, 19.9320], radius: 110, levels: *hamlet}
+
+# Villages that the city later swallowed. The houses stand in a patch around the middle.
+villages:
+  - {name: Czarna Wieś, at: [50.0646, 19.9137], radius: 220, levels: &village [[1200, 0], [1300, 0.3], [1500, 0.45], [1655, 0.45], [1656, 0.25], [1700, 0.4], [1850, 0.55]]}
+  - {name: Łobzów, at: [50.0751, 19.9113], radius: 220, levels: *village}
+  - {name: Krowodrza, at: [50.0771, 19.9308], radius: 230, levels: *village}
+  - {name: Nowa Wieś, at: [50.0714, 19.9221], radius: 200, levels: *village}
+  - {name: Prądnik Biały, at: [50.0972, 19.9306], radius: 260, levels: *village}
+  - {name: Prądnik Czerwony, at: [50.0949, 19.9760], radius: 260, levels: *village}
+  - {name: Olsza, at: [50.0817, 19.9601], radius: 200, levels: *village}
+  - {name: Rakowice, at: [50.0768, 19.9791], radius: 220, levels: *village}
+  - {name: Grzegórzki, at: [50.0586, 19.9666], radius: 220, levels: *village}
+  - {name: Dąbie, at: [50.0614, 19.9802], radius: 200, levels: *village}
+  - {name: Czyżyny, at: [50.0762, 20.0051], radius: 240, levels: *village}
+  - {name: Łęg, at: [50.0571, 20.0162], radius: 220, levels: *village}
+  - {name: Mogiła, at: [50.0646, 20.0624], radius: 250, levels: *village}
+  - {name: Pleszów, at: [50.0564, 20.1221], radius: 230, levels: *village}
+  - {name: Krzesławice, at: [50.0846, 20.0606], radius: 220, levels: *village}
+  - {name: Bieńczyce, at: [50.0860, 20.0280], radius: 230, levels: *village}
+  - {name: Mistrzejowice, at: [50.0974, 20.0096], radius: 220, levels: *village}
+  - {name: Grębałów, at: [50.0999, 20.0779], radius: 200, levels: *village}
+  - {name: Zesławice, at: [50.1034, 20.0480], radius: 200, levels: *village}
+  - {name: Bronowice Małe, at: [50.0908, 19.8723], radius: 230, levels: *village}
+  - {name: Bronowice Wielkie, at: [50.0992, 19.8844], radius: 250, levels: *village}
+  - {name: Mydlniki, at: [50.0835, 19.8534], radius: 230, levels: *village}
+  - {name: Tonie, at: [50.1096, 19.8944], radius: 200, levels: *village}
+  - {name: Wola Justowska, at: [50.0635, 19.8717], radius: 200, levels: *village}
+  - {name: Przegorzały, at: [50.0478, 19.8818], radius: 180, levels: *village}
+  - {name: Bielany, at: [50.0412, 19.8280], radius: 200, levels: *village}
+  - {name: Olszanica, at: [50.0734, 19.8254], radius: 200, levels: *village}
+  - {name: Kostrze, at: [50.0299, 19.8439], radius: 200, levels: *village}
+  - {name: Tyniec, at: [50.0155, 19.8115], radius: 260, levels: [[1050, 0], [1150, 0.3], [1300, 0.45], [1655, 0.45], [1656, 0.25], [1700, 0.4], [1850, 0.55]]}
+  - {name: Skotniki, at: [50.0150, 19.8790], radius: 200, levels: *village}
+  - {name: Dębniki, at: [50.0441, 19.9091], radius: 220, levels: *village}
+  - {name: Zakrzówek, at: [50.0376, 19.9168], radius: 180, levels: *village}
+  - {name: Borek Fałęcki, at: [50.0169, 19.9233], radius: 220, levels: *village}
+  - {name: Łagiewniki, at: [50.0230, 19.9370], radius: 200, levels: *village}
+  - {name: Wola Duchacka, at: [50.0226, 19.9614], radius: 230, levels: *village}
+  - {name: Kurdwanów, at: [50.0073, 19.9561], radius: 200, levels: *village}
+  - {name: Płaszów, at: [50.0380, 19.9750], radius: 230, levels: *village}
+  - {name: Prokocim, at: [50.0168, 20.0024], radius: 230, levels: *village}
+  - {name: Bieżanów, at: [50.0180, 20.0300], radius: 250, levels: *village}
+  - {name: Rybitwy, at: [50.0387, 20.0356], radius: 200, levels: *village}
+  - {name: Przewóz, at: [50.0423, 20.0687], radius: 200, levels: *village}
+  - {name: Piaski Wielkie, at: [50.0079, 19.9820], radius: 200, levels: *village}
+  - {name: Swoszowice, at: [49.9930, 19.9330], radius: 230, levels: *village}
+  - {name: Jugowice, at: [50.0003, 19.9269], radius: 180, levels: *village}
+  - {name: Kosocice, at: [49.9881, 20.0025], radius: 200, levels: *village}
+  - {name: Rajsko, at: [49.9855, 19.9703], radius: 180, levels: *village}
+  - {name: Opatkowice, at: [49.9876, 19.9122], radius: 200, levels: *village}
+  - {name: Sidzina, at: [49.9903, 19.8694], radius: 200, levels: *village}
+  - {name: Górka Narodowa, at: [50.1032, 19.9671], radius: 180, levels: *village}
+  - {name: Batowice, at: [50.1108, 20.0192], radius: 180, levels: *village}
+  - {name: Modlnica, at: [50.1254, 19.8699], radius: 200, levels: *village}
+  - {name: Rząska, at: [50.0978, 19.8458], radius: 200, levels: *village}
+  - {name: Bibice, at: [50.1310, 19.9539], radius: 200, levels: *village}
+  # Wieliczka, a town of the salt mine since the 13th century.
+  - {name: Wieliczka, at: [49.9860, 20.0610], radius: 500, levels: [[1100, 0], [1290, 0.35], [1400, 0.55], [1655, 0.55], [1656, 0.35], [1750, 0.55], [1900, 0.75]]}
+
+# Open squares, paved from a year on.
+squares:
+  - {name: Main Square, from: 1257, to: now, osm: w201133718}
+  - {name: Small Market, from: 1257, to: now, osm: w238530360}
+  # The churchyard of St Mary's, a square since its cemetery closed in the 1790s.
+  - {name: Plac Mariacki, from: 1796, to: now, osm: w122519148}
+  - {name: Wolnica, from: 1335, to: now, osm: w25526694}
+  - {name: Plac Marii Magdaleny, from: 1810, to: now, osm: w25128175}
+  - {name: Rynek Podgórski, from: 1784, to: now, osm: w137273921}
+  - {name: Plac Bohaterów Getta, from: 1840, to: now, osm: r4097302}
+  - {name: Central Square of Nowa Huta, from: 1952, to: now, area: [[50.0727, 20.0340], [50.0727, 20.0390], [50.0712, 20.0402], [50.0702, 20.0380], [50.0702, 20.0350]]}
+
+# Gardens with trees from a year on: the botanical garden, the parks of the 19th century, and the gardens of the
+# hermitage, a villa and Nowa Huta. Today's parks, the Planty among them, come from OpenStreetMap.
+gardens:
+  - {name: Botanical Garden, from: 1783, to: now, spread: 160, area: [[50.0640, 19.9550], [50.0645, 19.9600], [50.0625, 19.9605], [50.0620, 19.9555]]}
+  - {name: Park Krakowski, from: 1885, to: now, spread: 180, area: [[50.0705, 19.9220], [50.0712, 19.9255], [50.0697, 19.9262], [50.0692, 19.9228]]}
+  - {name: Park Jordana, from: 1889, to: now, spread: 200, area: [[50.0625, 19.9120], [50.0640, 19.9190], [50.0605, 19.9200], [50.0595, 19.9140]]}
+  - {name: Bednarski Park, from: 1896, to: now, spread: 200, area: [[50.0430, 19.9470], [50.0430, 19.9520], [50.0405, 19.9525], [50.0405, 19.9470]]}
+  - {name: Garden of the Camaldolese hermitage, from: 1610, to: now, spread: 200, area: [[50.0475, 19.8390], [50.0475, 19.8440], [50.0440, 19.8440], [50.0440, 19.8390]]}
+  - {name: Garden of Villa Decius, from: 1535, to: now, spread: 220, area: [[50.0625, 19.8725], [50.0628, 19.8765], [50.0605, 19.8768], [50.0602, 19.8728]]}
+  - {name: Nowa Huta meadows park, from: 1955, to: now, spread: 260, area: [[50.0710, 20.0250], [50.0712, 20.0330], [50.0680, 20.0340], [50.0675, 20.0250]]}
+
+# Walls drawn as lines. `osm` takes the line from the walls of today's map and `outline` from the edge of an area;
+# `points` are traced by hand. `moat` digs a moat of that width outside the wall, which waters.py adds to the water.
+walls:
+  # The earth and timber rampart of the stronghold on Wawel, from the 10th century.
+  - {name: Rampart of Wawel, outline: [w785550415], from: 900, to: 1300, width: 12, height: 5, surface: bank}
+  # Brick walls of Casimir the Great and the Jagiellonians around the castle; the Austrians added bastions in the 19th century.
+  - {name: Walls of Wawel, outline: [w785550415], from: 1300, to: now, width: 3, height: 9, surface: brick, towers: 10, tower: [8, 8, 5]}
+  # The Old Town wall, begun after 1285 on the line of an earlier rampart, with 47 towers and 8 gates by the 16th century.
+  # The Austrians pulled it down from 1810 to 1814, all but the stretch by St Florian's Gate. The Planty took its place.
+  - name: Old Town wall
+    from: 1300
+    to: 1812
+    width: 2.6
+    height: 9
+    surface: brick
+    towers: 47
+    tower: [7, 8, 5]
+    moat: 24
+    points: &wall [[50.05582, 19.93585], [50.05711, 19.93539], [50.05771, 19.93528], [50.05797, 19.93507], [50.05969, 19.93449], [50.06002, 19.93407], [50.0606, 19.93285],
+                   [50.06091, 19.9327], [50.0617, 19.93265], [50.06244, 19.93301], [50.06295, 19.93347], [50.06365, 19.93426], [50.06418, 19.93533], [50.06488, 19.9354],
+                   [50.06506, 19.9356], [50.0653, 19.93611], [50.06544, 19.93669], [50.06552, 19.93793], [50.06546, 19.93854], [50.06521, 19.93973], [50.0653, 19.94016],
+                   [50.06505, 19.94109], [50.06502, 19.94149], [50.06479, 19.94211], [50.06433, 19.94293], [50.06404, 19.94361], [50.0636, 19.94395], [50.06335, 19.94398],
+                   [50.06283, 19.94389], [50.06261, 19.94397], [50.06191, 19.94355], [50.06087, 19.9434], [50.06069, 19.94316], [50.06063, 19.94244], [50.06052, 19.9421],
+                   [50.06046, 19.94164], [50.06032, 19.94151], [50.06026, 19.94119], [50.06, 19.94094], [50.05887, 19.94016], [50.05731, 19.93993], [50.05629, 19.93956],
+                   [50.05588, 19.93923], [50.05582, 19.93875]]
+  # An earth rampart with a palisade on the same line before the brick wall.
+  - {name: Rampart of the town, points: *wall, from: 1260, to: 1300, width: 10, height: 4, surface: bank}
+  - {name: Old Town wall, osm: [w25247417, w200499482], from: 1300, to: now, width: 2.6, height: 9, surface: brick}
+  # The walls of Kazimierz from the 1340s, along the old arm and the river. Pieces stand by Corpus Christi and on
+  # Podgórska street. The line is drawn roughly along today's streets.
+  - {name: Kazimierz wall, points: [[50.0512, 19.9384], [50.0521, 19.9417], [50.0536, 19.9440], [50.0550, 19.9458], [50.0541, 19.9495], [50.0519, 19.9507],
+                                    [50.0491, 19.9490], [50.0471, 19.9461], [50.0466, 19.9436], [50.0478, 19.9400], [50.0491, 19.9378], [50.0512, 19.9384]],
+     from: 1362, to: 1822, width: 2.4, height: 8, surface: brick, towers: 20, tower: [6, 7, 4]}
+  # The wall of the Jewish town in Kazimierz, from the 1550s along today's Józefa street, with gates to the Christian town.
+  - {name: Wall of the Jewish town, points: [[50.0509, 19.9445], [50.0514, 19.9482], [50.0520, 19.9505]], from: 1555, to: 1820, width: 1.8, height: 5, surface: brick}
+  # The wall of the ghetto that the German authorities closed in Podgórze in March 1941, shaped like a row of tombstones.
+  # Two pieces stand, on Lwowska and on Limanowskiego street. The line is drawn roughly along the ghetto's edge.
+  - {name: Ghetto wall, points: [[50.0478, 19.9500], [50.0470, 19.9560], [50.0455, 19.9600], [50.0430, 19.9600], [50.0420, 19.9560], [50.0425, 19.9510],
+                                 [50.0445, 19.9480], [50.0465, 19.9470], [50.0478, 19.9500]], from: 1941, to: 1943, width: 0.6, height: 3, surface: brick}
+  # The walls of Tyniec Abbey on its rock above the Vistula.
+  - {name: Walls of Tyniec Abbey, osm: [w167052944, w167052937, w167052946, w167052947, w167052933], from: 1470, to: now, width: 2, height: 7, surface: quartzite}
+
+# Bridges by their middle, compass direction and length. `like` takes the line of today's bridge of that name.
+bridges:
+  # Bridges of timber over the Vistula between Kazimierz and the far bank, rebuilt many times; the place is approximate.
+  - {name: Bridge of Kazimierz, from: 1400, to: 1844, at: [50.0459, 19.9449], bearing: 160, length: 170, width: 7, surface: timber, span: 15}
+  # The Stradom or Royal bridge on the road from Kraków to Kazimierz over the old arm, burned in 1657 and rebuilt, and a
+  # second one at Starowiślna street from 1828, both taken down when the arm was filled in 1878 to 1880.
+  - {name: Stradom Bridge, from: 1340, to: 1880, at: [50.0518, 19.9426], bearing: 150, length: 60, width: 7, surface: timber, span: 12}
+  - {name: Bridge at Starowiślna, from: 1828, to: 1880, at: [50.0546, 19.9466], bearing: 145, length: 60, width: 7, surface: timber, span: 12}
+  - {name: Podgórze Bridge, from: 1850, to: 1925, like: Most Marszałka Józefa Piłsudskiego, width: 9, surface: brick, span: 40}
+  - {name: Krakus Bridge, from: 1913, to: 1968, like: Most Powstańców Śląskich, width: 10, surface: brick, span: 50}
+
+# Today's bridges over the Vistula, with the year of the bridge that stands (pl.wikipedia.org/wiki/Mosty_w_Krakowie).
+bridge_years:
+  Most Dębnicki: 1888
+  Most Grunwaldzki: 1972
+  Most Marszałka Józefa Piłsudskiego: 1933
+  Most Powstańców Śląskich: 1971
+  Most Kotlarski: 2001
+  Most Zwierzyniecki: 2001
+  Kładka Ojca Bernatka: 2010
+  Most Wandy: 2002
+  Most Nowohucki: 1951
+
+aqueducts: []
+
+# Hand-drawn streets, each with its years: the roads before the towns that today's streets do not hold.
+streets:
+  # The salt road from Wieliczka to the town, and the road west to Silesia, before the suburbs lined them.
+  - {from: 1100, to: 1890, width: 6, surface: earth, points: [[49.9880, 20.0560], [50.0050, 20.0300], [50.0250, 19.9950], [50.0420, 19.9620], [50.0455, 19.9500]]}
+  - {from: 1100, to: 1890, width: 6, surface: earth, points: [[50.0640, 19.9330], [50.0700, 19.9100], [50.0780, 19.8800], [50.0840, 19.8500]]}
+  - {from: 1100, to: 1890, width: 6, surface: earth, points: [[50.0660, 19.9430], [50.0760, 19.9600], [50.0850, 19.9900], [50.0920, 20.0200]]}
+
+# The lesser names on the map close up.
+quarters:
+  - {name: Vistula, at: [50.0490, 19.9300], kind: water, from: -5300, to: now}
+  - {name: Rudawa, at: [50.0580, 19.8900], kind: water, from: -5300, to: now}
+  - {name: Old arm of the Vistula, at: [50.0545, 19.9448], kind: water, from: -5300, to: 1879}
+  - {name: Dłubnia, at: [50.0750, 20.0560], kind: water, from: -5300, to: now}
+  - {name: Wawel, at: [50.0541, 19.9355], kind: hill, from: -5300, to: now}
+  - {name: Krzemionki, at: [50.0410, 19.9560], kind: hill, from: -5300, to: now}
+  - {name: Lasota Hill, at: [50.0405, 19.9620], kind: hill, from: -5300, to: now}
+  - {name: Sikornik, at: [50.0540, 19.8920], kind: hill, from: -5300, to: now}
+  - {name: Wolski Forest, at: [50.0560, 19.8500], kind: hill, from: -5300, to: now}
+  - {name: Old Town, at: [50.0610, 19.9380], kind: quarter, from: 1257, to: now}
+  - {name: Okół, at: [50.0570, 19.9375], kind: quarter, from: 1000, to: 1800}
+  - {name: Stradom, at: [50.0548, 19.9415], kind: quarter, from: 1300, to: now}
+  - {name: Kazimierz, at: [50.0510, 19.9445], kind: quarter, from: 1335, to: now}
+  - {name: Jewish town, at: [50.0518, 19.9480], kind: quarter, from: 1495, to: 1941}
+  - {name: Kleparz, at: [50.0685, 19.9410], kind: quarter, from: 1366, to: now}
+  - {name: Garbary, at: [50.0635, 19.9285], kind: quarter, from: 1400, to: 1800}
+  - {name: Piasek, at: [50.0655, 19.9300], kind: quarter, from: 1800, to: now}
+  - {name: Wesoła, at: [50.0640, 19.9530], kind: quarter, from: 1600, to: now}
+  - {name: Podgórze, at: [50.0440, 19.9530], kind: quarter, from: 1784, to: now}
+  - {name: Ghetto, at: [50.0450, 19.9540], kind: quarter, from: 1941, to: 1943}
+  - {name: Zabłocie, at: [50.0485, 19.9620], kind: quarter, from: 1850, to: now}
+  - {name: Dębniki, at: [50.0460, 19.9200], kind: quarter, from: 1300, to: now}
+  - {name: Zwierzyniec, at: [50.0540, 19.9120], kind: quarter, from: 1162, to: now}
+  - {name: Krowodrza, at: [50.0760, 19.9280], kind: quarter, from: 1300, to: now}
+  - {name: Grzegórzki, at: [50.0590, 19.9660], kind: quarter, from: 1300, to: now}
+  - {name: Nowa Huta, at: [50.0740, 20.0390], kind: quarter, from: 1949, to: now}
+  - {name: Lenin Steelworks, at: [50.0750, 20.0900], kind: quarter, from: 1954, to: 1990}
+  - {name: Sendzimir Steelworks, at: [50.0750, 20.0900], kind: quarter, from: 1990, to: now}
+  - {name: Płaszów, at: [50.0360, 19.9800], kind: quarter, from: 1300, to: now}
+  - {name: Tyniec, at: [50.0170, 19.8100], kind: quarter, from: 1044, to: now}
+  - {name: Wieliczka, at: [49.9860, 20.0610], kind: quarter, from: 1290, to: now}
+  - {name: Błonia, at: [50.0600, 19.9100], kind: quarter, from: 1366, to: now}
+
+# The Vistula before the 19th century. Channels are lines of points with their width in metres.
+rivers:
+  channels:
+    # The arm that parted Kazimierz from Stradom, filled from 1878 to 1880. Dietla street runs on it.
+    old arm: [[50.0499, 19.9354, 45], [50.0505, 19.9385, 45], [50.0510, 19.9408, 45], [50.0517, 19.9418, 45], [50.0530, 19.9432, 45], [50.0555, 19.9452, 45],
+              [50.0582, 19.9468, 45], [50.0580, 19.9500, 45], [50.0568, 19.9533, 45], [50.0550, 19.9563, 45], [50.0532, 19.9590, 50]]
+  ponds: {}
+  ages:
+    # The town's moat from the wall of about 1300 until the wall came down.
+    - {until: 1290, channels: [old arm]}
+    - {until: 1812, channels: [old arm], moats: true}
+    - {until: 1879, channels: [old arm]}
+    - {until: 1925}
+    - {until: 1956}
+    - {until: 1991}
+    - {until: now}
+
+# Waters of today that were dug later, each with the year it was first filled.
+dug:
+  # A gravel pit dug for the railway at Płaszów, flooded in the 1920s.
+  - {name: Bagry, from: 1925, osm: [r19860793]}
+  - {name: Zalew Nowohucki, from: 1955, osm: [r2162642]}
+  - {name: Port Płaszów, from: 1955, osm: [w25029326]}
+  # The limestone quarry of Zakrzówek, flooded after the work stopped in 1990.
+  - {name: Zakrzówek, from: 1991, osm: [w136775300]}
