@@ -177,6 +177,10 @@ ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 # Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
 ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+# Between the walled city and the Mall, so that the fort and the Badshahi Mosque, Shahdara with Jahangir's tomb across the
+# Ravi, the Shalimar Gardens in the east, the cantonment and Model Town in the south all lie on its ground. The plain
+# lies about 210 m up.
+LAHORE = City("lahore", 31.5750, 74.3200, first=1000, base=210.0)
 
 # Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
 # the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
