@@ -227,6 +227,11 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 
+# Between the Great Temple and Büyükkale, so that the Lower City, the Upper City with the Sphinx Gate, Büyükkaya, the rock
+# sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
+# 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
+HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

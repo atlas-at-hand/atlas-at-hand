@@ -449,6 +449,12 @@ export type Shape =
   | { kind: 'stupa'; diameter: number; height: number; base?: [side: number, height: number, tiers: number]; round?: boolean; grass?: boolean }
   /** A stone tower that curves in to its top, with `storeys` floors of open pavilions around its foot, of terracotta where `brick`, plastered where `white`. */
   | { kind: 'shikhara'; width: number; depth: number; height: number; storeys?: number; brick?: boolean; white?: boolean }
+  /**
+   * Hattusa (hattusa.ts). A building of mud brick on a footing of stone `socle` high, under a flat roof of earth: rooms around a
+   * `court`, a `cella` at the back that stands higher (width, depth and height), rows of storerooms across its depth (`rows`),
+   * or a `gate` of two towers with the way between them.
+   */
+  | { kind: 'hittite'; width: number; depth: number; height: number; court?: [width: number, depth: number]; cella?: [width: number, depth: number, height: number]; rows?: number; gate?: boolean; socle?: number }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
