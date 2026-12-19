@@ -267,6 +267,37 @@ export const CITIES = [
     home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
   },
   {
+    // From over the airport's side in the south, with the old town and its three mosques in front and the dunes behind.
+    id: 'timbuktu', lat: 16.755, lon: -3.003, reach: 13_000,
+    home: { lat: 16.7625, lon: -3.0075, height: 2_600, tilt: 58, heading: 0 },
+  },
+  {
+    // From the south-west over Agra Fort, with the Yamuna bending past it and the Taj Mahal to the right.
+    id: 'agra', lat: 27.184, lon: 78.03, reach: 13_000,
+    home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
+  },
+  {
+    // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
+    id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
+    home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
+  },
+  {
+    // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
+    // the hills of Lingyin behind.
+    id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
+    home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
+  },
+  {
+    // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
+    // centre behind.
+    id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
+    home: { lat: 52.2480, lon: 21.0240, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
+    id: 'vilnius', lat: 54.684, lon: 25.284, reach: 13_000,
+    home: { lat: 54.6820, lon: 25.2870, height: 3_000, tilt: 58, heading: 10 },
+  },
+  {
     // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
     id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
     home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },
