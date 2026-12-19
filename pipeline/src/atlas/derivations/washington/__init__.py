@@ -30,6 +30,8 @@ from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_washington.SOURCE_ID, dc_historic_buildings.SOURCE_ID, usgs_3dep.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
 NAMES = [{"name": "Nacotchtank", "until": 1700}, {"name": "Georgetown and Alexandria", "until": 1791}]
+# The widest gap in cells between houses that is paved too, below the default, so that gardens stay green.
+GAPS = 5
 # Plantations and their farmhouses: the years they began and ended, how many, and the length of their sides.
 FARMS = (((1680, 1740, 1800, 1880), 90, (10, 16)), ((1740, 1800, 1860, 1920), 120, (9, 15)))
 
@@ -38,7 +40,8 @@ METHOD = (
     "plain reconstruction. Today's buildings have their outlines from OpenStreetMap. Inside the District most have the year they were built from the "
     "DC Historic Preservation Office's records, mostly building permits of 1877 to 1949; buildings of the old city without a record are taken to be "
     "older than the permits. In Virginia and Maryland the year comes from the growth of the suburbs drawn by hand and from satellites since 1975. "
-    "Houses before today's stand in rows along today's streets from the year that the town reached a place, drawn by hand for twelve dates. The villages, "
+    "Houses before today's stand in rows along today's streets from the year that the town reached a place, drawn by hand for twelve dates. "
+    "They stand farther apart towards the town's edge and along the roads out of it. The villages, "
     "the towns of the Nacotchtank and the farms are laid out by rule. The rivers are today's, with the flats and canals drawn by hand for each age, "
     "and the forts of the Civil War are drawn as banks of earth around their places."
 )
@@ -126,7 +129,7 @@ def _washington(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     countryside = quarters.farms(first, town, FARMS)
     before = landmarks.replaced(landmarks.cleared([*towns, *countryside], [*taken, *squares, *strips]), [*old, *standing])
     houses = [*standing, *old, *before]
-    ground.write_cover(folder / "cover.webp", houses, squares, later=1700)
+    ground.write_cover(folder / "cover.webp", fabric.paving(houses), squares, later=1700, gaps=GAPS)
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])

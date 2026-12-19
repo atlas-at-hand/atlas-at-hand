@@ -1,10 +1,11 @@
-"""Washington: the canal and the flats of each age, the landmarks beside them, the forts and the villages."""
+"""Washington: the canal and the flats of each age, the landmarks beside them, the forts, the villages and the town's edge."""
 
+import numpy as np
 import pytest
 import shapely
 
 from atlas.derivations.city import place
-from atlas.derivations.washington import forts, waters
+from atlas.derivations.washington import fabric, forts, waters
 
 
 @pytest.fixture(autouse=True)
@@ -67,3 +68,16 @@ def test_the_nacotchtank_live_on_the_branch_when_the_story_begins():
     first, share = villages["Nacotchtank"]["levels"][0]
     assert first == place.WASHINGTON.first and share > 0
     assert villages["Nacotchtank"]["levels"][-1][1] == 0
+
+
+def test_the_town_reaches_its_middle_first_and_its_edge_last_and_the_roads_out_before_the_fields():
+    reach = fabric.Reach(place.content("geography")["growth"], place.content("geography")["ribbons"])
+    # Around the President's House, inside the city of 1820 and 1840, and in the fields north of the boundary.
+    angles = np.linspace(0, 2 * np.pi, 400, endpoint=False)
+    middle = np.array(place.spot([38.8990, -77.0300]))
+    rings = [reach.years(middle + radius * np.column_stack([np.cos(angles), np.sin(angles)]))[0] for radius in (150, 600, 1100)]
+    assert np.nanmean(rings[0]) < np.nanmean(rings[1]) < np.nanmean(rings[2])
+    seventh_street, fields = place.spot([38.9465, -77.0267]), place.spot([38.9465, -77.0400])
+    years, roadside = reach.years(np.array([seventh_street, fields]))
+    assert 1835 < years[0] < 1885 and roadside[0]
+    assert np.isnan(years[1])

@@ -29,7 +29,6 @@ growth:
     areas:
       - [[38.8932, -77.0160], [38.9012, -77.0160], [38.9022, -77.0430], [38.8962, -77.0442], [38.8945, -77.0380], [38.8928, -77.0260]]
       - [[38.8925, -77.0070], [38.8915, -76.9988], [38.8790, -76.9928], [38.8760, -76.9990], [38.8830, -77.0060]]
-      - [[38.8835, -77.0230], [38.8840, -77.0140], [38.8722, -77.0150], [38.8722, -77.0200]]
       - [[38.9030, -77.0540], [38.9030, -77.0470], [38.8972, -77.0470], [38.8972, -77.0540]]
       - [[38.8132, -77.0398], [38.8132, -77.0525], [38.7975, -77.0525], [38.7975, -77.0398]]
   - year: 1840
@@ -59,6 +58,25 @@ growth:
       - [[38.9100, -77.0092], [38.9160, -77.0200], [38.9196, -77.0360], [38.9146, -77.0460], [38.9100, -77.0512], [38.9020, -77.0562], [38.8950, -77.0520], [38.8925, -77.0400]]
       - [[38.8720, -76.9920], [38.8720, -76.9800], [38.8580, -76.9800], [38.8580, -76.9920]]
       - [[38.8180, -77.0390], [38.8180, -77.0600], [38.7950, -77.0600], [38.7950, -77.0390]]
+
+# The roads out of town, along which houses stood far apart before the town reached them (washington/fabric.py). A
+# house beside one came from the year at its start to the year at its end, along it.
+ribbons:
+  # Seventh Street, the market street of the city, and the turnpike north out of it from the boundary.
+  - name: Seventh Street
+    from: 1835
+    to: 1875
+    points: [[38.9040, -77.0219], [38.9163, -77.0219], [38.9200, -77.0219], [38.9319, -77.0236], [38.9386, -77.0247], [38.9465, -77.0267], [38.9578, -77.0282]]
+  # Maryland Avenue from the Capitol and the road to Bladensburg beyond the boundary.
+  - name: The Bladensburg road
+    from: 1825
+    to: 1880
+    points: [[38.8936, -77.0000], [38.9001, -76.9836], [38.9094, -76.9775], [38.9128, -76.9762], [38.9174, -76.9724], [38.9197, -76.9706], [38.9234, -76.9672], [38.9281, -76.9615], [38.9307, -76.9578]]
+  # Pennsylvania Avenue from the President's House to the bridge over Rock Creek into Georgetown.
+  - name: The road to Georgetown
+    from: 1795
+    to: 1820
+    points: [[38.8991, -77.0395], [38.9008, -77.0445], [38.9024, -77.0503], [38.9040, -77.0545], [38.9051, -77.0568]]
 
 # The suburbs, for the years of today's buildings outside the District's records (washington/modern.py). A building
 # in one of them takes a year between the step before and its own, unless satellites saw it built after 1975.

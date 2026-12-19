@@ -22,6 +22,7 @@ from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.lots import Growth
 from atlas.derivations.london import modern as london
+from atlas.derivations.washington import fabric
 from atlas.importers import dc_historic_buildings
 from atlas.importers.osm import Feature
 
@@ -107,6 +108,7 @@ def houses(features: list[Feature], taken: set[str], geography: dict, data_dir: 
     district = shapely.union_all([place.plane(f.shape) for f in features if f.id == DISTRICT and f.shape.geom_type.endswith("Polygon")])
     inside = shapely.contains_xy(district, *spots.T)
     rng = np.random.default_rng(seed)
+    reached_at, _ = fabric.Reach(geography["growth"], geography["ribbons"]).years(spots)
     growth = Growth(geography["growth"], rng, before=30)
     later = Growth(geography["later"], rng, before=20)
     seen = built.years(built.shares(data_dir, *spots.T), np.array([today.dice(o.name).random() for o in found]))
@@ -122,13 +124,13 @@ def houses(features: list[Feature], taken: set[str], geography: dict, data_dir: 
             year = stated + int(own.integers(0, 2))
         elif year is None and stated < 0:
             # The first map that shows it: some time before, but not before the city reached the place.
-            reached = growth.year(outline.middle) or later.year(outline.middle) or -stated - 30
+            reached = int(reached_at[i]) if np.isfinite(reached_at[i]) else later.year(outline.middle) or -stated - 30
             year = int(own.integers(min(max(reached, -stated - 45), -stated - 1), -stated + 1))
         elif year is None and inside[i] and old.contains(outline.middle) and (outline.shape.area > FEDERAL[0] or (today.number(outline.tags.get("height")) or 0) >= FEDERAL[1]):
             # A large building of the old city without a record is most often the government's, which needed no permit.
             year = int(seen[i]) if seen[i] > SATELLITES else int(own.integers(*FEDERAL[2]))
         elif year is None and inside[i] and old.contains(outline.middle):
-            reached = growth.year(outline.middle) or 1850
+            reached = int(reached_at[i]) if np.isfinite(reached_at[i]) else 1850
             year = int(own.integers(min(reached, PERMITS - 2), PERMITS - 1))
         elif year is None and seen[i] > SATELLITES:
             year = int(seen[i])
