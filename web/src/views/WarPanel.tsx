@@ -10,32 +10,23 @@ import { useTheme } from '../state/theme';
 import { darkPattern, inkStyle, journeyPaths, MARKERS, type Pattern } from '../wars/looks';
 import type { Chapter } from '../wars/stories';
 import { inkOf, type LegendLine, legendOf, type LegendWords, type Step, type StepLink, type War, type WarEntry, warsIn } from '../wars/wars';
+import { Picker, type PickerOption } from './Picker';
 import { stepCount, warYears, written } from './words';
 
 type OnOpen = (story: Story) => void;
 
-function WarRow({ war, steps, onClick }: { war: WarEntry; steps: number; onClick: () => void }) {
-  return (
-    <li>
-      <button type="button" onClick={onClick}>
-        {war.name}
-        <span className="meta">{warYears(war)}, {stepCount(steps)}</span>
-      </button>
-    </li>
-  );
-}
+const warDetail = (war: WarEntry, steps: number) => `${warYears(war)}, ${stepCount(steps)}`;
 
 export function WarList({ wars, year, onOpen }: { wars: readonly WarEntry[] | null; year: number; onOpen: OnOpen }) {
   const now = useMemo(() => (wars ? warsIn(wars, year) : []), [wars, year]);
+  const options = useMemo(() => now.map((war): PickerOption => ({ key: war.id, text: war.name, detail: warDetail(war, war.steps) })), [now]);
+  const label = t('warsInYear', { year: formatYear(year, locale, eraLabels) });
   return (
     <section className="wars" data-testid="war-list">
-      <h2>{t('warsInYear', { year: formatYear(year, locale, eraLabels) })}</h2>
-      {wars === null && <p className="hint">{t('warsLoading')}</p>}
-      {wars !== null && now.length === 0 && <p className="hint">{t('warsNone')}</p>}
+      {wars === null && <><h2>{label}</h2><p className="hint">{t('warsLoading')}</p></>}
+      {wars !== null && now.length === 0 && <><h2>{label}</h2><p className="hint">{t('warsNone')}</p></>}
       {now.length > 0 && (
-        <ul>
-          {now.map((war) => <WarRow key={war.id} war={war} steps={war.steps} onClick={() => onOpen({ kind: 'war', id: war.id, step: 0 })} />)}
-        </ul>
+        <Picker label={label} placeholder={t('warPickPlaceholder')} options={options} onPick={({ key }) => onOpen({ kind: 'war', id: key, step: 0 })} />
       )}
     </section>
   );
@@ -155,18 +146,15 @@ function LensPage({ story, told: { lens }, commanders, onOpen, name }: StoryProp
             </button>
           )}
           <div className="wars">
-            <ul>
-              {lens.chapters.map((chapter, i) => ('war' in chapter
-                ? <WarRow key={i} war={chapter.war} steps={chapter.steps} onClick={() => open(chapter)} />
-                : (
-                  <li key={i}>
-                    <button type="button" onClick={() => open(chapter)}>
-                      {chapter.trip.title}
-                      <span className="meta">{written(chapter.trip.date)}, {t('trip').toLowerCase()}</span>
-                    </button>
-                  </li>
-                )))}
-            </ul>
+            <Picker
+              label={t(lens.chapters.some((chapter) => !('war' in chapter)) ? 'storyChapters' : 'storyWars')}
+              placeholder={t('storyPickPlaceholder')}
+              testId="story-picker"
+              options={lens.chapters.map((chapter, i): PickerOption => ('war' in chapter
+                ? { key: String(i), text: chapter.war.name, detail: warDetail(chapter.war, chapter.steps) }
+                : { key: String(i), text: chapter.trip.title, detail: `${written(chapter.trip.date)}, ${t('trip').toLowerCase()}` }))}
+              onPick={({ key }) => open(lens.chapters[Number(key)]!)}
+            />
           </div>
           {lens.commander && (
             <details>

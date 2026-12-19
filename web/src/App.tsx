@@ -50,6 +50,7 @@ import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
 import { TextView } from './views/TextView';
 import { About } from './views/About';
+import { Picker, type PickerOption } from './views/Picker';
 import { ThemeButton } from './views/ThemeButton';
 import { StoryPanel, WarList } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
@@ -123,6 +124,8 @@ export function App() {
   const natural = layers.some((layer) => layer.kind === 'landscape');
   const coasts = !state.layers.includes('coastline') && !natural;
   const citySets = useMemo(() => (state.layers.includes('cities') ? catalogue?.vectors?.filter((set) => set.layer === 'cities') ?? [] : []), [catalogue, state.layers]);
+  const cityChoices = useMemo(() => CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id)
+    .map(({ id, title }): PickerOption => ({ key: id, text: title, detail: t(`cityEnterText.${city.id}`) }))), [citySets]);
   const under = cityUnder(state.camera);
   const citySet = citySets.find(({ id }) => id === under?.id);
   const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
@@ -337,12 +340,15 @@ export function App() {
             onYear={store.setYear} onStage={showStage} onWhole={() => showWhole(under)} onLandmark={(found) => showLandmark(under.id, found)}
           />
         )}
-        {!citySet && !story && CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id).map(({ id, title }) => (
-          <p key={id} className="enter">
-            <button type="button" onClick={() => showWhole(city)}>{t('cityEnter', { city: title })}</button>
-            <span>{t(`cityEnterText.${city.id}`)}</span>
-          </p>
-        )))}
+        {!citySet && !story && cityChoices.length > 0 && (
+          <Picker
+            label={t('cityPick')}
+            placeholder={t('cityPickPlaceholder')}
+            testId="city-picker"
+            options={cityChoices}
+            onPick={({ key }) => showWhole(CITIES.find(({ id }) => id === key)!)}
+          />
+        )}
         {!story && !inCity && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
           <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
