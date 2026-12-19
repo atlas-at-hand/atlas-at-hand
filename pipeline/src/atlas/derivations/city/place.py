@@ -174,6 +174,12 @@ ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 # the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
 KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
 
+# On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
+# city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount
+# Mang in the north and the Longmen gorge in the south lie on its ground. Erlitou lies 15 km east, just beyond it. Its
+# story begins with the Zhou town of Luoyi. The plain lies about 120 to 150 m up, and the hills by Longmen rise to 300 m.
+LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

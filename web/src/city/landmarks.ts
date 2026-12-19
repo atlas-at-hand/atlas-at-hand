@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { khmer } from './angkor';
+import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -238,6 +239,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'noria': return noria(out, shape);
     case 'campanile': return campanile(out, shape);
     case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'niche': return niche(out, shape, look);
+    case 'tianshu': return tianshu(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

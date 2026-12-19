@@ -210,6 +210,11 @@ export const CITIES = [
     id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
     home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
   },
+  {
+    // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
+    id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
+    home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
