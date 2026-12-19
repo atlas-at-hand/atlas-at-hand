@@ -18,7 +18,7 @@ const PANES = patterned({ ...S.glass, colour: [134, 162, 174] }, MATERIAL.glass,
 const GLASS = patterned(S.glass, MATERIAL.glass, 3, 3.6);
 
 /** A straight bar of four sides between two points anywhere. */
-function bar(out: Solids, a: Point, b: Point, thick: number, surface: Surface): void {
+export function bar(out: Solids, a: Point, b: Point, thick: number, surface: Surface): void {
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   const long = Math.hypot(d[0]!, d[1]!, d[2]!);
   const [x, y, z] = d.map((n) => n / long) as [number, number, number];
@@ -34,7 +34,7 @@ function bar(out: Solids, a: Point, b: Point, thick: number, surface: Surface): 
 }
 
 /** Walls between rings of the same number of corners, one above the other, with a lid on the last. */
-function loft(out: Solids, rings: readonly (readonly [z: number, ring: Ring])[], sides: Surface, top: Surface = sides): void {
+export function loft(out: Solids, rings: readonly (readonly [z: number, ring: Ring])[], sides: Surface, top: Surface = sides): void {
   rings.slice(1).forEach(([high, above], k) => {
     const [low, below] = rings[k]!;
     let along = 0;

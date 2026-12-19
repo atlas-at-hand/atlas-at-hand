@@ -33,6 +33,9 @@ class City:
     # Heights in the tiles of houses count from this many metres above the sea (buildings.py), since 16 bits of
     # decimetres reach only 3,276 m.
     datum: float = 0.0
+    # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
+    # among high mountains keep its peaks.
+    step: float = 0.02
 
     @property
     def content(self) -> Path:
@@ -215,17 +218,92 @@ KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=132
 # Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
 # in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
 MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+# On the Yamuna between Agra Fort and the Taj Mahal, so that the fort, the Taj, Itimad-ud-Daulah and the gardens of the east
+# bank lie on the finer ground in the middle, and Akbar's tomb at Sikandra 8 km to the west, the cantonment in the south and
+# Dayal Bagh in the north on the rest. Fatehpur Sikri lies 36 km to the west, beyond it. The plain lies about 170 m up.
+AGRA = City("agra", 27.1840, 78.0300, base=170.0)
 
 # West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
 # Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+# In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
+# Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
+# ground. The plain lies about 70 m up and the river's bed a few metres above it.
+KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
 
 # At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
+# South of the old town, so that its mosques lie on the finer ground 1.5 to 3 km north of the middle, the port of Kabara
+# on its channel 5.5 km to the south, and the Niger at Korioumé 10 km to the south. The town began as a camp of the
+# Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
+TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
+
+# On the Liffey between Dublin Castle and O'Connell Bridge, so that the Norse and medieval town, the Georgian squares,
+# the docks and the Bull Walls, Kilmainham and the Phoenix Park in the west, Glasnevin in the north, Dún Laoghaire's
+# harbour in the south-east and North Bull Island in the bay lie on its ground.
+DUBLIN = City("dublin", 53.3455, -6.2620)
+
+# Between West Lake and the old city, so that the lake with its hills and Lingyin, the Southern Song palace on Phoenix
+# Hill, the Grand Canal at Gongchen Bridge in the north, the Six Harmonies Pagoda on the Qiantang and the Neolithic
+# village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
+HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
+
+# Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
+# Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
+# Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
+WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
+
+# Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
+# and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
+# Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills
+# around it rise to 230 m.
+VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
+
+# On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
+# city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount
+# Mang in the north and the Longmen gorge in the south lie on its ground. Erlitou lies 15 km east, just beyond it. Its
+# story begins with the Zhou town of Luoyi. The plain lies about 120 to 150 m up, and the hills by Longmen rise to 300 m.
+LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
+
+# Between the Plaza Mayor and Mateo Salado, so that the walled city, the Rímac, Cerro San Cristóbal, Huaca Pucllana and the
+# cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
+# plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
+LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
+
+# Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
+# the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in
+# the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
+# up, but the ground spans 2,060 to 4,760 m, more than the 1,310 m that heights can span, so the eastern valleys below 2,600 m
+# rise softly and the mountain above 3,450 m is pressed down softly (quito/__init__.py).
+QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, datum=2800.0)
+
+# On the ridge between the main square and the Sacred Plaza, so that Huayna Picchu, Machu Picchu mountain, the Urubamba
+# gorge and Aguas Calientes lie on the finer ground in the middle, and the Inca trail to Wiñay Wayna, Llactapata and the
+# hydroelectric plant on the rest. The ridge lies about 2,430 m up, the river 1,250 to 2,100 m, and the peaks around reach
+# 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
+MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
+
+# Between the Great Temple and Büyükkale, so that the Lower City, the Upper City with the Sphinx Gate, Büyükkaya, the rock
+# sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
+# 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
+HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
+
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
+
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
 
 # Jackson Square in the French Quarter, a little towards the river's bend, so that the Quarter, the Faubourg Marigny, the
 # American sector above Canal Street and Bayou St. John lie on the finer ground in the middle, and the lakefront, the

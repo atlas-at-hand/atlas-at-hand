@@ -55,6 +55,11 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "khmer",
          "motherland", "rainbow",
          "degah", "stupa", "shikhara",
+         "sahel",
+         "niche", "tianshu",
+         "wasi",
+         "hittite",
+         "setback", "liberty",
          "cantilever"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -62,7 +67,9 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
          "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery",
          "ubosot", "prasat", "mezquita",
-         "khmer"}
+         "khmer",
+         "sahel",
+         "hittite"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -76,7 +83,9 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "domed": 6,
           "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4,
           "khmer": 6,
-          "degah": 3, "stupa": 4, "shikhara": 3}
+          "degah": 3, "stupa": 4, "shikhara": 3,
+          "sahel": 4,
+          "hittite": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -253,6 +262,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "stupa":
         side = (shape.get("base") or [shape["diameter"]])[0]
         return shapely.Point(x, y).buffer(side / 2) if shape.get("round") else place.rectangle(x, y, side, side, turn)
+    if kind == "liberty":
+        return shapely.Point(x, y).buffer(shape["star"] / 2)
     if kind == "sepulchre":
         # The rotunda stands at the landmark's place, and the church runs back from it.
         a, back = np.radians(turn), shape["depth"] / 2 - shape["rotunda"] / 2

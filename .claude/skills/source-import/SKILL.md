@@ -204,6 +204,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - It is a model of the surface, with roofs and treetops. `atlas.derivations.city.terrain` estimates the bare ground from it.
 - Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
 - Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
+- It cuts the tops off narrow peaks: Huayna Picchu, 2,693 m high, is 2,550 m in it. `peaked` in `derivations/machu_picchu/` puts such a peak back. Around Peru no finer open model of the ground was found; the Instituto Geográfico Nacional publishes contours of 1:100,000 and map services only.
 
 ### ghs-built-s-r2023a
 
@@ -368,6 +369,19 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Denmark from Geofabrik, as it was on 1 January 2026 (`denmark-260101.osm.pbf`, 480 MB). Within about 13 km of Copenhagen's harbour it has 520,109 building outlines, all of the city, with 52,973 carrying `building:levels` and 26,975 `start_date`. About 38,000 are `allotment_house` huts and 17,000 sheds, which `copenhagen/modern.py` leaves out. The inner harbour lies inside the coastline, so `shores.sea` gives it. The lakes are `Peblinge Sø`, `Sankt Jørgens Sø` and `Sortedams Sø`, and Vestvolden is `r7540831`.
 - The Danish height model (DHM) and building register (BBR) on Dataforsyningen have open terms that allow this use, but each download needs a login and a token, so they were left out.
 
+### openstreetmap-zhejiang-2026
+
+- The province of Zhejiang from Geofabrik, as it was on 1 January 2026, 86 MB; its address is under `asia/china/zhejiang/`. Around Hangzhou it has about 35,000 building outlines, a fifth of Overture's, so the houses come from Overture. West Lake is one relation (`r2308774`), its islands holes and its causeways the gaps between its parts. The Grand Canal is `r7338285` with pieces, and the bridges over the Qiantang are highway ways that carry the bridge's name, so `bridge_years` finds them. Of the walls only the Fengshan Water Gate and one short piece are `barrier=city_wall`.
+- OpenStreetMap in China is drawn over satellite pictures in WGS 84, but coordinates in Chinese web maps and some articles are in the shifted GCJ-02 system, off by several hundred metres. Take places from OpenStreetMap, not from such maps.
+
+### openstreetmap-mazowieckie-2026
+
+- The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
+
+### gugik-nmt-warsaw
+
+- GUGiK serves NMT as one file per sheet of the 1:5000 grid, an ASCII grid of 1 metre in EPSG:2180, and no single file for a city. The sheet index is a WFS of the geoportal (`NumerycznyModelTerenuEVRF2007/WFS/Skorowidze`). `importers/gugik_nmt_warsaw.py` lists the newest laser sheet of each place, found there, and averages each to 5 metres while fetching, so the store keeps small GeoTIFFs instead of the ASCII grids. Some sheets give `xllcenter` and others `xllcorner`. The north-east corner of Warsaw's square has no laser sheet of that grid, so Copernicus fills it.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -430,6 +444,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
 - Around Delhi more than half of the outlines come from Google Open Buildings (`overture-delhi-2026`), and the rest from OpenStreetMap and Microsoft. In the old city they often join a whole block of houses.
 - Around Cusco (`overture-cusco-2026`) 119,364 outlines come from OpenStreetMap, 89,088 from Google and 22,785 from Microsoft.
+- Around Quito (`overture-quito-2026`) 321,487 outlines come from Google, 159,266 from Microsoft and 158,021 from OpenStreetMap.
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
@@ -439,12 +454,20 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
+- Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
+
+- Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
+- Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 
 ### inegi-mdt-5m-mexico-city
 
 - INEGI's bare-ground models of 1:10,000 charts, 5 m cells, in UTM zone 14 (EPSG:32614). Each chart is a zip at a URL with its product number (UPC), not its name, so `importers/inegi_ground.py` lists both. Inside is a text file of x, y and height, under a path with backslashes.
 - The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
 - INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
+
+### openstreetmap-mali-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Timbuktu the canal from Kabara is relation 15764188 with its banks as `waterway=canal` lines, and the floodplain of the Niger is areas of `natural=wetland` and `landuse=farmland`. The three great mosques are relation 6859531 (Djinguereber), relation 7500203 (Sankore) and way 308864956 (Sidi Yahya). Few buildings have a name, a use or a year.
 
 ### openstreetmap-mexico-2026
 
@@ -453,6 +476,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-peru-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
+- Around Lima the Rímac is a `water=river` area. Most huacas are `historic=archaeological_site` areas that cover the whole site, not the mound, so `content/lima/landmarks.yaml` gives some of them a place of their own. The canals of the valley (Surco, Huatica) are only partly mapped, as `waterway=canal` or `ditch` lines.
+
+### openstreetmap-ecuador-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. The Machángara is a `waterway=river` line named Río Machángara, with `tunnel` where it runs under the south of the city; the ravines of the old town were filled long ago and have no lines. Way 1384196346, a path up the hill of El Auqui, is tagged `natural=water` by mistake (`NOT_WATER` in `derivations/quito/waters.py`).
+- Ecuador's own geodata is not open enough to use. The IGM's base maps at 1:50,000 may not be passed on, its thematic maps of Quito at 1:25,000 are CC BY-NC 4.0, and the city's cadastre is sold.
 
 ### openstreetmap-thailand-2026
 
@@ -544,6 +573,58 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-granada
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
+
+### openstreetmap-india-central-2026
+
+- India's central zone from Geofabrik, as it was on 1 January 2026, for Agra. The northern zone stops short of Agra, though both hold Uttar Pradesh in part, so check which zone holds a city's whole square. Around Agra it has only about 2,800 building outlines against about 410,000 in Overture, nearly all of them Google's and Microsoft's, so the houses come from Overture. The Agra Fort is one outline, `w310318567`, tagged `historic=monument`; its halls are buildings without names, and the coordinates in the Wikipedia list of the Archaeological Survey's monuments name them. The bridges over the Yamuna have no names.
+
+### openstreetmap-ireland-2026
+
+- Geofabrik's extract of Ireland and Northern Ireland, as it was on 1 January 2026. Its old address answers with a redirect to `europe/ireland-and-northern-ireland/`, so the record names the new one. Dublin's 26 km square holds about 1.5 million features, and reading them the first time takes about 4 minutes. Of its buildings about a third have `building:levels`, a few hundred a `start_date` and about a thousand a `height`. The coastline comes up the Liffey to the East Link, and the river above it is a `water=river` area.
+- The Grand Canal's pieces have no name; the Royal Canal's mostly do. The remains of the city wall are `historic=citywalls` lines.
+
+### niah-buildings-2023
+
+- The National Inventory of Architectural Heritage, CC BY 4.0, from the department's ArcGIS FeatureServer (`NIAHBuildingsOpenData`), not the hub's download, which answered that the file was still being made. The atlas asks for a box around Dublin in pages of 2,000 records as GeoJSON in WGS84, with only the fields it needs. Pages overlap at their edges, so the reader keeps each `REG_NO` once.
+- `DATEFROM` and `DATETO` are the span in which a building was built, often 20 to 40 years wide. The inventory lists buildings of interest, mostly from 1700 to 1900; a building it does not list is not known to be later.
+
+### openstreetmap-lithuania-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 207 MB. Vilnius's 26 km square holds 150,923 buildings, many of them sheds and summer houses of the garden plots around the city. Only 32 have a `start_date` and 7,483 `building:levels`, so the years of today's houses come from the eras of `content/vilnius/geography.yaml` and from GHS-BUILT-S. The town wall is not mapped as a line; the Bastion is an area of `historic=fort`.
+- Lithuania's terrain model from airborne laser scanning (geoportal.lt) is given out only on order, without an open licence, so Vilnius takes its ground from the Copernicus DEM.
+
+### openstreetmap-henan-2026
+
+- The province of Henan from Geofabrik, as it was on 1 January 2026. Around Luoyang it has about 20,000 buildings, an eighth of Overture's, so the houses come from Overture (`overture-luoyang-2026`). The Luo has outlines through the city but only a middle line east of 112.586 (`w144529870`), and so has the Yi below Longmen (`w144529803`): `derivations/luoyang/waters.py` draws them as strips. The Han and Wei city's palace (`w1060279199`), Jinyong (`w1198845652`) and the precinct of Yongning Temple (`w1198845649`) are areas of `historic=archaeological_site`; its west wall is a line (`w1198845647`).
+
+### openstreetmap-new-york-new-jersey-2026
+
+- Geofabrik's extracts of New York and of New Jersey as they were on 1 January 2026, under `north-america/us/<state>/`. The city's square crosses the Hudson, so both are read. Each extract holds the ways a little beyond its state line, so the derivation keeps the first copy of each feature by its id, and drops the buildings of New Jersey whose middle lies in a building of the city's register.
+
+### nyc-building-footprints-2026
+
+- The city's Building Footprints (NYC Open Data, dataset 5zhs-2jue), about 1.09 million outlines. The old `rows.csv` export no longer answers; the importer asks `/resource/5zhs-2jue.csv` for pages of 50,000 sorted by `objectid`, 22 files in all. The terms say there are no restrictions on the use of open data.
+- `construction_year` comes from the tax roll. Before about 2002 most years are round: 1920, 1925, 1930 and 1910 hold far more houses than the years around them, and 1899, 1900 and 1901 stand for "old" in Manhattan and Brooklyn. `modern._spread` spreads both. About one outline in 125 has no year.
+- `height_roof` and `ground_elevation` are in feet. `feature_code` 2100 is a building, 5100 one under construction and 1006 a garage or a shed; the importer keeps those three and leaves out the rest.
+
+### usgs-3dep-13-new-york-2026
+
+- The 1/3 arc-second (about 10 m) seamless model of the 3D Elevation Program, in the public domain. Two tiles of one degree, `n41w075` and `n41w074`, cover the square. They are in NAD83 (EPSG:4269) with heights in NAVD88, and each is 10,812 pixels square with an overlap of six pixels; the derivation reads only the window of the city and merges it.
+
+### openstreetmap-dc-maryland-virginia-2026
+
+- Three extracts from Geofabrik, as they were on 1 January 2026: the District, Maryland and Virginia, since the 26 km square around the Mall reaches into both states. A closed way that lies in two extracts comes in both, and in each it can come twice, as a line and as an area with the same id, so `features_of` in `derivations/washington/__init__.py` keeps one of each id and kind of shape.
+- OpenStreetMap tags the Potomac, Rock Creek and parts of the C&O Canal all as `water=river`. `derivations/washington/waters.py` keeps the river areas that touch points in the Potomac, the Washington Channel and the Anacostia.
+
+### dc-historic-buildings-2017
+
+- The Hub's download link stores a short JSON page that says the file is being generated, so `importers/dc_historic_buildings.py` asks the FeatureServer for 65 pages of 2,000 features as GeoJSON in WGS84, ordered by OBJECTID. The field names come in mixed case, so it reads them upper-cased.
+- 126,809 outlines, nearly all with a year (`MAPYEAR`), most from building permits of 1877 to 1949. `PERMITSSOURCE` names the source: permits, or a map or directory (Hopkins 1887, Boschke 1857, Faetz and Pratt 1874, Baist, Sanborn, the Assessment of Georgetown). A year from a map is the first map that shows a building, so it is a latest year. Buildings older than the permits are few: 364 from 1840 to 1860 and 2,261 from 1860 to 1877.
+- The outlines are the District's own of about 2017, not OpenStreetMap's, so `derivations/washington/modern.py` takes for each OSM outline the record that overlaps it most, if it covers half of either.
+
+### usgs-3dep-13-2026
+
+- Four tiles of 1 by 1 degree at 1/3 arc-second (about 10 metres), in NAD83 geographic coordinates and NAVD88 heights. They are in the public domain. Each tile has 6 cells of overlap with its neighbours on every side, so they are merged with rasterio's `merge`, which takes the first value it finds.
 
 ### openstreetmap-louisiana-2026
 

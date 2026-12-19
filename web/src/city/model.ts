@@ -56,7 +56,8 @@ export type Shape =
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
-  | { kind: 'obelisk'; height: number }
+  /** `base: false` is of white marble and stands on the ground without a pedestal, as the Washington Monument does. */
+  | { kind: 'obelisk'; height: number; base?: boolean }
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
@@ -80,7 +81,7 @@ export type Shape =
   /** `towers` are x, y, diameter and height, in the order of the walls between them. */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
-  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean }
+  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
   | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
@@ -192,7 +193,7 @@ export type Shape =
    * A temple of Tenochtitlan on stepped tiers, with its stair on the front: two stairs and two shrines where it is `twin`, a round body and a cone of thatch
    * where it is `round`. `shrine` is the height of the shrines on top, 0 for none.
    */
-  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
+  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' | 'adobe' }
   /** A court for the ball game, in the shape of an I, with its long side along the front. */
   | { kind: 'ballcourt'; length: number; width: number; height: number }
   /**
@@ -218,11 +219,11 @@ export type Shape =
   | { kind: 'rock'; width: number; depth: number; height: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
-  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
+  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners, `minarets` the height of minarets at the corners of its platform. Heights of tops count from the ground. */
   | {
       kind: 'mausoleum'; side: number; height: number; plan?: 'square' | 'octagon' | 'chamfered';
       dome?: { diameter: number; top: number; bulb?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
-      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean;
+      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean; minarets?: number;
     }
   /** A mosque of the sultans and the Mughals: a court with cloisters and gates, and the prayer hall at the back, towards Mecca. `keep` draws the hall of a ruin. The tops of domes and minarets count from the ground, the rest from the platform. */
   | {
@@ -449,6 +450,12 @@ export type Shape =
   | { kind: 'stupa'; diameter: number; height: number; base?: [side: number, height: number, tiers: number]; round?: boolean; grass?: boolean }
   /** A stone tower that curves in to its top, with `storeys` floors of open pavilions around its foot, of terracotta where `brick`, plastered where `white`. */
   | { kind: 'shikhara'; width: number; depth: number; height: number; storeys?: number; brick?: boolean; white?: boolean }
+  /**
+   * Hattusa (hattusa.ts). A building of mud brick on a footing of stone `socle` high, under a flat roof of earth: rooms around a
+   * `court`, a `cella` at the back that stands higher (width, depth and height), rows of storerooms across its depth (`rows`),
+   * or a `gate` of two towers with the way between them.
+   */
+  | { kind: 'hittite'; width: number; depth: number; height: number; court?: [width: number, depth: number]; cella?: [width: number, depth: number, height: number]; rows?: number; gate?: boolean; socle?: number }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
@@ -472,10 +479,50 @@ export type Shape =
       halls?: [x: number, y: number, width: number, depth: number, high: number][];
       small?: [side: number, high: number, gap: number];
     }
+  /**
+   * Machu Picchu (machu.ts). A building of granite, `width` along its front: rooms side by side under one ridge with
+   * gables of stone, `open` without a front wall, `curve` with a half-round back, `windows` in its back wall, a walled
+   * `yard` without a roof, a `gate` (with `open`, a gap with logs across it), or a `fountain`. `fine` is stone cut to
+   * fit, and `plinth` a platform under it.
+   */
+  | {
+      kind: 'wasi'; width: number; depth: number; height: number; rooms?: number; open?: boolean; curve?: boolean; windows?: number;
+      yard?: boolean; gate?: boolean; fountain?: boolean; fine?: boolean; plinth?: number;
+    }
   /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
   | { kind: 'rainbow'; width: number; depth: number; height: number }
+  /**
+   * Timbuktu (timbuktu.ts). A mosque or tomb of banco: walls `height` high that lean in a little, with buttresses every `step`
+   * metres that rise above the parapet as pinnacles; a prayer hall under a flat roof at the back and an open `court` in front;
+   * `towers` that narrow to their tops with wooden stakes standing out of them. A `tomb` is a small closed room.
+   */
+  | {
+      kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
+      towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
+    }
+  /**
+   * Luoyang (luoyang.ts). A cave temple cut into a cliff that faces the front, `width` wide, `height` high and `depth` deep,
+   * with a seated Buddha `figure` high at its back.
+   */
+  | { kind: 'niche'; width: number; depth: number; height: number; figure?: number }
+  /** A bronze pillar `diameter` thick on a mountain of iron `width` by `depth` and `base` high, with a canopy at its top. */
+  | { kind: 'tianshu'; width: number; depth: number; height: number; base: number; diameter: number }
+  /**
+   * New York (newyork.ts). A tower in setbacks: `tiers` are the width, depth and top of each block from the ground up, centred
+   * on its middle, or one block `width` by `depth` up to `height` where there are none. Its `crown` goes up to `top`: a
+   * mast, a needle, a pyramid, a gothic crown of pinnacles, arches in rising rings under a needle (the Chrysler), a dome, or a
+   * taper that turns its square by an eighth up to `height` (One World Trade Center), from a cube of a seventh of the height
+   * where there are no tiers. `face` is the stone or skin of its walls.
+   */
+  | {
+      kind: 'setback'; width: number; depth: number; height: number; tiers?: [width: number, depth: number, top: number][];
+      crown?: 'none' | 'mast' | 'needle' | 'pyramid' | 'gothic' | 'arched' | 'dome' | 'taper'; top?: number;
+      face?: 'limestone' | 'brick' | 'terracotta' | 'granite' | 'steel' | 'glass';
+    }
+  /** The Statue of Liberty: the walls of a star fort `star` metres across, a pedestal of granite up to `pedestal`, and the copper figure up to the torch at `height`. */
+  | { kind: 'liberty'; height: number; pedestal: number; star: number }
   /** New Orleans (neworleans.ts). A cantilever bridge of steel trusses over a river. */
   | { kind: 'cantilever'; length: number; span: number; width: number; deck: number; height: number; pair?: number }
   | {

@@ -5,11 +5,13 @@ import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { khmer } from './angkor';
+import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
 import { kancha, rock, torreon } from './cusco';
+import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -36,9 +38,12 @@ import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
 import { degah, shikhara, stupa } from './kathmandu';
+import { sahel } from './timbuktu';
+import { hittite } from './hattusa';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
+import { liberty, setback } from './newyork';
 import { circle, dice, oval, rectangle, Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
@@ -247,6 +252,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'degah': return degah(out, shape, look);
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
+    case 'sahel': return sahel(out, shape, look);
+    case 'niche': return niche(out, shape, look);
+    case 'tianshu': return tianshu(out, shape);
+    case 'wasi': return wasi(out, shape, look);
+    case 'hittite': return hittite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'setback': return setback(out, shape);
+    case 'liberty': return liberty(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -733,17 +745,18 @@ function column(out: Solids, { height, diameter }: Of<'column'>): void {
   out.round(0, 0, height * 0.89, height * 0.92, r * 0.5, r * 0.5, MARBLE, 8).round(0, 0, height * 0.92, height, 0.7, 0.3, S.bronze, 6);
 }
 
-function needle(out: Solids, x: number, y: number, low: number, high: number): void {
+function needle(out: Solids, x: number, y: number, low: number, high: number, stone: Surface = S.granite): void {
   const [a, b] = [high * 0.05, high * 0.034];
   const [foot, head] = [rectangle(x, y, 2 * a, 2 * a), rectangle(x, y, 2 * b, 2 * b)];
   foot.forEach((from, i) => {
     const j = (i + 1) % 4;
-    out.quad([...from, low], [...foot[j]!, low], [...head[j]!, low + high * 0.92], [...head[i]!, low + high * 0.92], S.granite);
-    out.triangle([...head[i]!, low + high * 0.92], [...head[j]!, low + high * 0.92], [x, y, low + high], S.granite);
+    out.quad([...from, low], [...foot[j]!, low], [...head[j]!, low + high * 0.92], [...head[i]!, low + high * 0.92], stone);
+    out.triangle([...head[i]!, low + high * 0.92], [...head[j]!, low + high * 0.92], [x, y, low + high], stone);
   });
 }
 
-function obelisk(out: Solids, { height }: Of<'obelisk'>): void {
+function obelisk(out: Solids, { height, base = true }: Of<'obelisk'>): void {
+  if (!base) return needle(out, 0, 0, -1, height + 1, MARBLE);
   out.box(0, 0, height * 0.2, height * 0.2, -1, height * 0.16, S.travertine);
   needle(out, 0, 0, height * 0.16, height * 0.84);
 }
