@@ -47,7 +47,9 @@ METHOD = (
     "Today's buildings are the outlines of Overture Maps, which joins OpenStreetMap's with those that computers drew from satellite "
     "pictures. They take their height from the mean of their hectare, as satellites measured it in 2018, and their year from the growth "
     "of the built-up ground since 1975, or from hand-drawn outlines of the older city. Earlier houses are laid out by rule between "
-    "today's lanes, as many in each century as a quarter is thought to have had. The fuller Yamuna before 1874 is drawn by rule from today's."
+    "today's lanes, as many in each century as a quarter is thought to have had. Each town reaches beyond its drawn outline along the "
+    "roads and the river bank and thins out towards its edge, with gardens, tanks and fields between its quarters. "
+    "The fuller Yamuna before 1874 is drawn by rule from today's."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are estimates. "
@@ -101,11 +103,12 @@ def _agra(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     sites = shapely.union_all([shape for shape, _, end in taken if end > 2020])
     small, drawn, small_land = mosques.minor(rows, heights, old, sites)
     taken += small_land
-    built = fort.british(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography), geography)
+    roads = fabric.ways(features, geography)
+    built = fort.british(modern.buildings([r for r in rows if r.name not in drawn], data_dir, geography, roads), geography)
     standing = landmarks.cleared(built, [*taken, *squares, *strips])
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
-    towns = fabric.towns(geography, features, dry, closed)
+    towns = fabric.towns(geography, features, roads, dry, closed)
     villages = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]

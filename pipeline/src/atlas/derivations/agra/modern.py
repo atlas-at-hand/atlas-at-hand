@@ -13,10 +13,11 @@ import numpy as np
 import shapely
 from shapely.prepared import prep
 
+from atlas.derivations.agra.fabric import ragged
 from atlas.derivations.cairo import modern as cairo
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building
-from atlas.derivations.city.lots import Growth
+from atlas.derivations.city.lots import outlines as grown_by
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
 from atlas.importers.osm import Feature
 
@@ -37,11 +38,26 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[t
     return cairo.outlines(data_dir, features, taken | sites, SOURCE_ID)
 
 
-def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1874) -> list[Building]:
+class Growth:
+    """When the city reached a place: some time in the 20 years before the first hand-drawn outline that holds it. The
+    outlines are made ragged along the roads, as in fabric.py, so that the edge of each year is not a drawn line."""
+
+    def __init__(self, entries: list[dict], roads, rng: np.random.Generator, before: int = 20):
+        self.steps = [(year, prep(ragged(shape, roads, shapely.Polygon(), rng))) for year, shape in grown_by(entries)]
+        self.rng, self.before = rng, before
+
+    def year(self, at: shapely.Point) -> int | None:
+        for year, shape in self.steps:
+            if shape.contains(at):
+                return int(self.rng.integers(year - self.before, year))
+        return None
+
+
+def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, roads, seed: int = 1874) -> list[Building]:
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
     mean = built.heights(data_dir, x, y)
-    later = Growth(geography["later"], np.random.default_rng(seed), before=20)
+    later = Growth(geography["later"], roads, np.random.default_rng(seed))
     old = prep(shapely.union_all([place.area(points) for points in geography["later"][0]["areas"]]))
     lines = prep(shapely.union_all([place.area(points) for points in geography["later"][1]["areas"][1:3]]))
     out = []
