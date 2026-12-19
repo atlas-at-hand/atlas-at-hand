@@ -469,3 +469,15 @@ WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
 landmarks and outlines in `content/budapest/` are the atlas's own.
+
+The houses, streets, waters and trees of Ayutthaya (`ayutthaya/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google and Microsoft. More than
+half of its outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W.
+et al. (2021), "Continental-scale building detection from high resolution
+satellite imagery", arXiv:2107.12283). Overture offers them under the Open
+Database License, and so are these. The heights and years of many of today's
+houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/ayutthaya/` are the atlas's own.

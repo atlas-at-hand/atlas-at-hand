@@ -145,6 +145,11 @@ BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 # 10 m towards the desert in the east, so the default `low` holds it.
 JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
