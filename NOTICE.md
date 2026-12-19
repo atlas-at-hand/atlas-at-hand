@@ -502,3 +502,14 @@ heights of the houses beyond the municipality come from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/cordoba/` are the
 atlas's own.
+
+The houses, streets, river and trees of Granada (`granada/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines, years and floors of today's buildings in the municipality of
+Granada and the 22 around it come from the Spanish cadastre: "Dirección General
+del Catastro", CC BY 4.0, changed. The heights of the ground come from the
+terrain model MDT05 of the Instituto Geográfico Nacional: "MDT05 CC BY 4.0
+scne.es", changed. The years and heights of the houses beyond those
+municipalities come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks
+and outlines in `content/granada/` are the atlas's own.

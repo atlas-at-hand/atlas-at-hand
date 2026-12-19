@@ -461,3 +461,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-cordoba
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 327500, 4180500 in UTM zone 30 north (`importers/ign_mdt.py` makes the squares of any corner).
+
+### catastro-buildings-granada-2026
+
+- Read like Madrid's: one zip at `18/18900-GRANADA` and one for each of 22 municipalities around it, from Albolote to La Zubia, so that the Vega's towns have the cadastre's buildings too. The numbers are the cadastre's own (18900 for Granada), not INE's (18087); `importers/catastro_granada.py` lists them.
+
+### ign-mdt05-granada
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
