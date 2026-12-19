@@ -8,7 +8,7 @@ export default {
   ages: (year) => {
     const modern = smooth(1930, 1990, year);
     return {
-      tilled: between([[-1800, 0.35], [200, 0.55], [1100, 0.7], [1470, 0.8], [1560, 0.6], [1700, 0.8], [1900, 0.85]], year),
+      tilled: between([[-1800, 0.5], [200, 0.65], [1100, 0.8], [1470, 0.9], [1560, 0.7], [1700, 0.85], [1900, 0.9]], year),
       wild: 0.1,
       modern,
       marsh: 0,

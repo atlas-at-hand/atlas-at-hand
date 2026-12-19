@@ -19,6 +19,9 @@ const THATCH: Surface = { material: MATERIAL.thatch, colour: [168, 140, 92] };
 /** The huacas of the coast of Peru (content/lima): adobe and mud plaster, and the bare, worn adobe of their ruins. */
 const ADOBE: Surface = { material: MATERIAL.blocks, colour: [198, 172, 134] };
 const WORN_ADOBE: Surface = { material: MATERIAL.plain, colour: [170, 148, 116] };
+/** The floors of their terraces, paler than the faces, so that each step shows from above. */
+const ADOBE_FLOOR: Surface = { material: MATERIAL.plain, colour: [218, 198, 160] };
+const WORN_FLOOR: Surface = { material: MATERIAL.plain, colour: [192, 172, 140] };
 /** The red volcanic stone of the colonial city, its grey chiluca, plaster and ochre. */
 export const TEZONTLE: Surface = { material: MATERIAL.blocks, colour: [134, 72, 58] };
 const CHILUCA: Surface = { material: MATERIAL.blocks, colour: [196, 188, 172] };
@@ -90,14 +93,18 @@ export function teocalli(out: Solids, { width, depth, height, tiers = 4, twin, s
       out.round(0, back * b, low, up, wa / 2, wa / 2 - lean, face, 32);
       out.disc(0, back * b, up, wa / 2 - lean, face, 32);
     } else {
-      frustum(out, 0, back * b, [wa, da], low, [Math.max(wb, wa - 2 * lean), Math.max(db, da - 2 * lean)], up, face);
+      const [w, d] = [Math.max(wb, wa - 2 * lean), Math.max(db, da - 2 * lean)];
+      frustum(out, 0, back * b, [wa, da], low, [w, d], up, face, adobe ? (ruin ? WORN_FLOOR : ADOBE_FLOOR) : face);
+      // A huaca in use has low mud walls along the edge of each terrace, and walls that part its top into courts.
+      if (adobe && !ruin) courts(out, back * b, w, d, up, i === count - 1, face);
     }
   }
   const front = depth / 2;
   const reach = ruin ? front : topD / 2 + back;
   const run = Math.max(high * RUN, 4);
   const lanes = twin ? [-width * 0.2, width * 0.2] : [0];
-  const wide = twin ? width * 0.3 : Math.min(width * 0.4, Math.max(4, width * 0.3));
+  // The huacas were climbed by narrow ramps, the temples of Mexico by broad stairs.
+  const wide = twin ? width * 0.3 : adobe ? Math.min(8, width * 0.1) : Math.min(width * 0.4, Math.max(4, width * 0.3));
   // The stair stands out of the front, and the wall beside it closes the side under the slope.
   // Rain and diggers have worn the ramps of a ruined huaca away.
   for (const x of ruin && adobe ? [] : lanes) {
@@ -125,6 +132,18 @@ export function teocalli(out: Solids, { width, depth, height, tiers = 4, twin, s
     return;
   }
   shrine(out, 0, y, topW * 0.5, topD * 0.5, high, tall, STUCCO, colour === 'red' ? STUCCO : OCHRE_RED);
+}
+
+/** Low walls along the edge of a terrace, and on the top one walls across it that part it into courts about as long as it is deep. */
+function courts(out: Solids, y: number, w: number, d: number, z: number, top: boolean, walls: Surface): void {
+  const [x0, x1, y0, y1, thick, high] = [-w / 2, w / 2, y - d / 2, y + d / 2, 0.7, 1.4];
+  out.box(0, y0 + thick / 2, w, thick, z, z + high, walls).box(0, y1 - thick / 2, w, thick, z, z + high, walls);
+  out.box(x0 + thick / 2, y, thick, d, z, z + high, walls).box(x1 - thick / 2, y, thick, d, z, z + high, walls);
+  if (!top) return;
+  const parts = Math.max(1, Math.round(w / Math.max(d, 10)));
+  for (let k = 1; k < parts; k++) out.box(x0 + (w * k) / parts, y, thick, d, z, z + high * 1.6, walls);
+  // A wall along the middle of a long top, with gaps where it meets the cross walls.
+  if (d > 25) out.box(0, y, w * 0.6, thick, z, z + high * 1.6, walls);
 }
 
 /** A court for the ball game: a long alley between two sloping banks, closed at its ends, in the shape of an I. */

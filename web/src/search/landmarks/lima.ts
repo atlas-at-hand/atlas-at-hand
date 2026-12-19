@@ -13,4 +13,6 @@ export default {
   'Monument of the Dos de Mayo': 'Plaza Dos de Mayo', 'Monument to San Martín': 'Plaza San Martín', 'Estadio Nacional': 'National Stadium',
   'Estadio Alejandro Villanueva': 'Matute Alianza Lima', 'Estadio Monumental': 'Monumental de Ate Universitario', 'Casona of San Marcos': 'Casona de San Marcos Parque Universitario',
   'Hospital of San Andrés': 'Hospital Real de San Andrés', 'Iglesia Matriz of Callao': 'Catedral del Callao', 'Museo Larco': 'Museo Arqueológico Rafael Larco Herrera',
+  'Fountain of the Plaza Mayor': 'Pileta de la Plaza Mayor Plaza de Armas', 'Terminal of Jorge Chávez airport': 'Aeropuerto Internacional Jorge Chávez LIM',
+  'Old terminal of Jorge Chávez airport': 'Aeropuerto Internacional Jorge Chávez', 'Gran Teatro Nacional': 'Gran Teatro Nacional del Perú Grand National Theatre',
 } satisfies Record<string, string>;
