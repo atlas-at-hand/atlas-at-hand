@@ -94,7 +94,7 @@ def _lahore(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     towns = fabric.towns(geography, features, dry, closed)
-    villages = delhi_fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
+    villages = delhi_fabric.villages(geography, dry, shapely.union_all([closed, *(fabric.land(t) for t in geography["towns"])]))
     before = landmarks.cleared([*towns, *villages], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, old_years=OLD_YEARS)

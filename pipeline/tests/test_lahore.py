@@ -58,4 +58,13 @@ def test_akbars_city_is_open_ground_before_his_walls():
     first_year, first_share = towns["Akbar's city"]["levels"][0]
     assert first_year == 1584 and first_share == 0
     assert towns["The old city"]["levels"][0][0] == place.LAHORE.first
-    assert fabric.MUGHAL < 1584 and set(fabric.OPEN) <= set(towns)
+    assert fabric.MUGHAL < 1584
+
+
+def test_suburbs_follow_their_roads():
+    """The Mughal suburbs are ribbons along roads with fields between them, not round patches."""
+    with place.visit(place.LAHORE):
+        for town in place.content("geography")["towns"]:
+            if len(town.get("roads", [])) > 1 and "area" not in town:
+                land = fabric.land(town)
+                assert land.area < 0.6 * land.convex_hull.area, town["name"]

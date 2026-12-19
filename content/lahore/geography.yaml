@@ -54,24 +54,40 @@ towns:
   - {name: Akbar's city, style: mughal, levels: [[1584, 0], [1600, 0.5], [1650, 0.85], [1740, 0.8], [1780, 0.65], [1799, 0.7], [1849, 0.8], [1900, 0.93], [1947, 0.95], [2030, 0.9]],
      area: [[31.58609, 74.31600], [31.58330, 74.31860], [31.57580, 74.31680], [31.57620, 74.31800], [31.57660, 74.32000], [31.57760, 74.32300], [31.57990, 74.32580], [31.58209, 74.32633], [31.58430, 74.32760], [31.58600, 74.32480], [31.58720, 74.32120], [31.58800, 74.31830], [31.58880, 74.31760], [31.58608, 74.31656]]}
   # The town across the Ravi by the Mughal gardens, on the road to Kabul.
-  - {name: Shahdara, style: mughal, levels: [[1600, 0], [1640, 0.3], [1760, 0.25], [1850, 0.3], [1900, 0.5], [1950, 0.85]],
-     area: [[31.6440, 74.2810], [31.6440, 74.2920], [31.6330, 74.2930], [31.6310, 74.2830]]}
+  - {name: Shahdara, style: mughal, levels: [[1600, 0], [1640, 0.35], [1760, 0.3], [1850, 0.35], [1900, 0.55], [1950, 0.85]],
+     roads: [{width: 200, points: [[31.6290, 74.2985], [31.6340, 74.2905], [31.6390, 74.2860], [31.6445, 74.2815]]}],
+     clusters: [{at: [31.6385, 74.2870], radius: 240}]}
   # The bungalows of the British in their compounds along the Mall, and the cantonment at Mian Mir.
   - {name: Civil station, style: colonial, lot: 2600, levels: [[1849, 0], [1870, 0.3], [1900, 0.45], [1935, 0.5]],
      area: [[31.5680, 74.3170], [31.5630, 74.3300], [31.5580, 74.3420], [31.5500, 74.3490], [31.5440, 74.3420], [31.5520, 74.3260], [31.5590, 74.3140]]}
   - {name: Mian Mir Cantonment, style: colonial, lot: 2400, levels: [[1852, 0], [1870, 0.3], [1930, 0.4]],
      area: [[31.5440, 74.3600], [31.5450, 74.3950], [31.5250, 74.4000], [31.5150, 74.3700], [31.5300, 74.3580]]}
-  # The suburbs of the Mughal city, where six times as many people lived as inside the walls under Shah Jahan. They were
-  # left in the 18th century. North of the Mall, Anarkali and its streets grew again as bazaars under the British.
-  - {name: Anarkali, style: mughal, levels: [[1584, 0], [1600, 0.25], [1640, 0.45], [1700, 0.4], [1740, 0.3], [1765, 0.1], [1800, 0.03], [1830, 0], [1849, 0.02], [1870, 0.35], [1900, 0.7], [1947, 0.85]],
-     area: [[31.5765, 74.3030], [31.5760, 74.3150], [31.5735, 74.3250], [31.5700, 74.3300], [31.5670, 74.3200], [31.5675, 74.3130], [31.5690, 74.3080], [31.5700, 74.3030], [31.5710, 74.2995]]}
+  # The suburbs of the Mughal city, where six times as many people lived as inside the walls under Shah Jahan. They grew
+  # along the roads from the gates to the shrines, gardens and tombs outside, with fields and orchards between them, and
+  # were left in the 18th century. `roads` are the lines they grew along, with how far they reached on each side in
+  # metres, and `clusters` the places they gathered around. Lots far from a road fill last and empty first
+  # (lahore/fabric.py). Which roads and how far are guesses after the gates, the monuments of the time and today's roads.
+  # North of the Mall, Anarkali and its streets grew again as bazaars under the British. `area` keeps it there.
+  - {name: Anarkali, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.25], [1800, 0.18], [1849, 0.2], [1870, 0.45], [1900, 0.75], [1947, 0.9]],
+     area: [[31.5765, 74.3030], [31.5760, 74.3150], [31.5735, 74.3250], [31.5700, 74.3300], [31.5670, 74.3200], [31.5675, 74.3130], [31.5690, 74.3080], [31.5700, 74.3030], [31.5710, 74.2995]],
+     roads: [{width: 220, points: [[31.5773, 74.3134], [31.5722, 74.3121], [31.5682, 74.3100], [31.5676, 74.3020]]},
+             {width: 170, points: [[31.5789, 74.3089], [31.5789, 74.3045], [31.5745, 74.3030], [31.5705, 74.3000]]},
+             {width: 200, points: [[31.5762, 74.3180], [31.5735, 74.3215], [31.5708, 74.3262], [31.5695, 74.3300]]}]}
   # South of the Mall the British laid out offices, gardens and bungalows instead.
-  - {name: Southern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.25], [1640, 0.45], [1700, 0.4], [1740, 0.3], [1765, 0.1], [1800, 0.03], [1830, 0]],
-     area: [[31.5765, 74.3030], [31.5760, 74.3150], [31.5735, 74.3250], [31.5700, 74.3300], [31.5660, 74.3200], [31.5630, 74.3100], [31.5640, 74.3020], [31.5700, 74.2990]]}
-  - {name: Eastern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.25], [1640, 0.45], [1700, 0.4], [1740, 0.3], [1765, 0.1], [1800, 0.03], [1830, 0]],
-     area: [[31.5880, 74.3290], [31.5830, 74.3420], [31.5760, 74.3450], [31.5700, 74.3400], [31.5740, 74.3310], [31.5790, 74.3280]]}
-  - {name: Mozang suburbs, style: mughal, levels: [[1600, 0], [1640, 0.3], [1700, 0.3], [1760, 0.1], [1800, 0.02], [1830, 0]],
-     area: [[31.5620, 74.3060], [31.5600, 74.3200], [31.5520, 74.3220], [31.5480, 74.3100], [31.5540, 74.3030]]}
+  - {name: Southern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.22], [1800, 0.15], [1849, 0.15], [1870, 0]],
+     roads: [{width: 160, points: [[31.5676, 74.3020], [31.5610, 74.3040], [31.5545, 74.3048]]},
+             {width: 140, points: [[31.5695, 74.3300], [31.5625, 74.3385], [31.5560, 74.3480], [31.5500, 74.3570]]}],
+     clusters: [{at: [31.5677, 74.3077], radius: 180}, {at: [31.5484, 74.3601], radius: 260}]}
+  - {name: Eastern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.22], [1800, 0.16], [1849, 0.16], [1880, 0]],
+     roads: [{width: 220, points: [[31.5820, 74.3275], [31.58175, 74.33257], [31.57994, 74.33508], [31.57946, 74.33822], [31.57936, 74.34153], [31.5785, 74.34456], [31.57659, 74.34701], [31.57573, 74.34942], [31.57606, 74.35211]]},
+             {width: 160, points: [[31.57606, 74.35211], [31.57685, 74.35747], [31.57777, 74.36281], [31.57875, 74.36813], [31.58052, 74.37313], [31.58293, 74.37778]]},
+             {width: 140, points: [[31.5843, 74.3276], [31.5868, 74.3360], [31.5885, 74.3440], [31.5899, 74.3520]]},
+             {width: 120, points: [[31.5799, 74.3258], [31.5770, 74.3320], [31.5749, 74.3391]]}],
+     clusters: [{at: [31.5790, 74.3630], radius: 320}, {at: [31.5850, 74.3755], radius: 280}, {at: [31.5762, 74.3559], radius: 170}]}
+  - {name: Mozang suburbs, style: mughal, levels: [[1600, 0], [1640, 0.4], [1700, 0.4], [1760, 0.25], [1800, 0.2], [1849, 0.2], [1880, 0.3], [1905, 0.5], [1947, 0.6]],
+     roads: [{width: 200, points: [[31.5650, 74.3110], [31.5585, 74.3118], [31.5530, 74.3128], [31.5470, 74.3150]]},
+             {width: 130, points: [[31.5470, 74.3150], [31.5400, 74.3150], [31.5335, 74.3140]]}],
+     clusters: [{at: [31.5545, 74.3110], radius: 250}, {at: [31.5335, 74.3140], radius: 210}]}
 
 # Villages, with the share of their lots built on in each year. Most are on the map of 1911 and keep their names in
 # today's city. Which villages there were in each century, when each began and how large it was are guesses.
