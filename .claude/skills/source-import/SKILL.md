@@ -578,3 +578,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The National Inventory of Architectural Heritage, CC BY 4.0, from the department's ArcGIS FeatureServer (`NIAHBuildingsOpenData`), not the hub's download, which answered that the file was still being made. The atlas asks for a box around Dublin in pages of 2,000 records as GeoJSON in WGS84, with only the fields it needs. Pages overlap at their edges, so the reader keeps each `REG_NO` once.
 - `DATEFROM` and `DATETO` are the span in which a building was built, often 20 to 40 years wide. The inventory lists buildings of interest, mostly from 1700 to 1900; a building it does not list is not known to be later.
+
+### openstreetmap-lithuania-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 207 MB. Vilnius's 26 km square holds 150,923 buildings, many of them sheds and summer houses of the garden plots around the city. Only 32 have a `start_date` and 7,483 `building:levels`, so the years of today's houses come from the eras of `content/vilnius/geography.yaml` and from GHS-BUILT-S. The town wall is not mapped as a line; the Bastion is an area of `historic=fort`.
+- Lithuania's terrain model from airborne laser scanning (geoportal.lt) is given out only on order, without an open licence, so Vilnius takes its ground from the Copernicus DEM.

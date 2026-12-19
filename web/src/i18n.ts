@@ -287,6 +287,7 @@ const en = {
   'cityEnterText.dublin': 'See Dublin up close, from the Viking town by the black pool to the Georgian squares and the docks today.',
   'cityEnterText.hangzhou': 'See Hangzhou grow between West Lake and the Qiantang, from Kuahuqiao to Lin\'an of the Southern Song and today, up close.',
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',
+  'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

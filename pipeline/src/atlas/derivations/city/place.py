@@ -251,6 +251,12 @@ HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
 # Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
 WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
 
+# Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
+# and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
+# Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills
+# around it rise to 230 m.
+VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
