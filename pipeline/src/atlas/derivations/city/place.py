@@ -227,6 +227,12 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 
+# Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
+# with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
+# the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
+# the Santa Monica Mountains rises to 520 m.
+LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
