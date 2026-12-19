@@ -38,6 +38,8 @@ NAMES = [{"name": "The crags above the Firth of Forth", "until": 400}, {"name": 
 FINE, SHORE = 2.0, 0.4
 # Land won from the sea since this year ends in quays.
 QUAYS = 1800
+# Metres around a drained loch whose ground lies level with it, so that no slope shows through its water's edge.
+LEVEL = 20
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, the rest is "
@@ -87,7 +89,7 @@ def _heights(data_dir: Path, sea: BaseGeometry, flat: list[BaseGeometry]) -> gro
         wet = shapely.contains_xy(sea, x.ravel(), y.ravel()).reshape(x.shape)
         out = np.where(wet, 0.0, np.maximum(np.nan_to_num(grid), SHORE))
         for loch in flat:
-            inside = shapely.contains_xy(loch, x.ravel(), y.ravel()).reshape(x.shape)
+            inside = shapely.contains_xy(loch.buffer(LEVEL), x.ravel(), y.ravel()).reshape(x.shape)
             if inside.any():
                 out[inside] = np.percentile(out[inside], 20)
         grids.append(out)
