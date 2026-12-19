@@ -145,6 +145,11 @@ BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 # 10 m towards the desert in the east, so the default `low` holds it.
 JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
 # At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
 # Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
