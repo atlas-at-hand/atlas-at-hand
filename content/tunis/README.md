@@ -1,12 +1,12 @@
 # Tunis and Carthage
 
-Carthage and Tunis: `uv run atlas derive tunis` (TIME), after fetching `openstreetmap-tunisia-2026`, `overture-tunis-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 850 BCE, before Carthage, and the medina of Tunis has been lived in since 698, so the older cover has codes up to today (`OLD_YEARS`).
+Carthage and Tunis: `uv run atlas derive tunis` (3 minutes), after fetching `openstreetmap-tunisia-2026`, `overture-tunis-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 850 BCE, before Carthage, and the medina of Tunis has been lived in since 698, so the older cover has codes up to today (`OLD_YEARS`).
 
 The two cities lie 15 km apart, on either side of the Lake of Tunis. The middle lies over the lake, halfway between the Zaytuna and the Byrsa, so that both lie 7.5 km from it, with the Bardo in the west and Sidi Bou Said, La Marsa and Gammarth in the north-east inside the 13 km. Neither city wins: the finer ground in the middle falls on the lake, which costs little, since the ground model has cells of 30 m.
 
 `content/tunis/geography.yaml` has:
 
-- `fills`, land won from the water, which was water until its year: the bay of Ariana that the Medjerda's silt closed (an estimate), the Marine quarter, the port of Tunis, the banks of the canal across the lake, Les Berges du Lac and the quays of La Goulette.
+- `fills`, land won from the water, which was water until its year: the bay of Ariana that the Medjerda's silt closed (an estimate), the Marine quarter, the port of Tunis, the banks of the canal across the lake, a dike in the north lake, Les Berges du Lac and the quays of La Goulette. Where an entry has `widen`, the land won is a strip that wide along today's shore.
 - `dug`, water that was land until its year: the two harbours of Carthage, dug about 200 BCE.
 - `grid`, the streets of Roman Carthage from 29 BCE to 698, drawn from their crossing on the Byrsa, their turn and the size of the blocks.
 - `walls` and `aqueducts`, drawn by hand where they are gone, and OpenStreetMap's where they stand.
