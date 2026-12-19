@@ -207,6 +207,11 @@ KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=132
 # in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
 MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
 
+# Between the Plaza Mayor and Mateo Salado, so that the walled city, the Rímac, Cerro San Cristóbal, Huaca Pucllana and the
+# cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
+# plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
+LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

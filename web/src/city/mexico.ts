@@ -16,6 +16,9 @@ const OCHRE_RED: Surface = { material: MATERIAL.plain, colour: [168, 84, 62] };
 const BASALT: Surface = { material: MATERIAL.blocks, colour: [128, 118, 106] };
 const STEPS: Surface = { material: MATERIAL.seats, colour: [214, 204, 186], a: 0, b: 0 };
 const THATCH: Surface = { material: MATERIAL.thatch, colour: [168, 140, 92] };
+/** The huacas of the coast of Peru (content/lima): adobe and mud plaster, and the bare, worn adobe of their ruins. */
+const ADOBE: Surface = { material: MATERIAL.blocks, colour: [198, 172, 134] };
+const WORN_ADOBE: Surface = { material: MATERIAL.plain, colour: [170, 148, 116] };
 /** The red volcanic stone of the colonial city, its grey chiluca, plaster and ochre. */
 export const TEZONTLE: Surface = { material: MATERIAL.blocks, colour: [134, 72, 58] };
 const CHILUCA: Surface = { material: MATERIAL.blocks, colour: [196, 188, 172] };
@@ -68,11 +71,12 @@ const [TOP, RUN] = [[0.4, 0.46] as const, 0.8];
 /** A temple on a platform of stepped tiers, with its stair on the front. Two stairs and two shrines on the great temples. */
 export function teocalli(out: Solids, { width, depth, height, tiers = 4, twin, shrine: tall = height * 0.25, round, colour = 'white' }: Of<'teocalli'>, look: Look): void {
   const ruin = look === 'ruin';
-  const face = ruin || colour === 'stone' ? BASALT : colour === 'red' ? OCHRE_RED : STUCCO;
-  const steps = ruin ? tinted(STEPS, [150, 140, 126]) : STEPS;
-  // What is left of a temple that was taken apart is its lowest few metres.
-  const high = ruin ? Math.min(height, 2.5 + height * 0.08) : height;
-  const count = ruin ? Math.max(1, Math.min(2, tiers)) : tiers;
+  const adobe = colour === 'adobe';
+  const face = adobe ? (ruin ? WORN_ADOBE : ADOBE) : ruin || colour === 'stone' ? BASALT : colour === 'red' ? OCHRE_RED : STUCCO;
+  const steps = ruin ? tinted(STEPS, [150, 140, 126]) : adobe ? tinted(STEPS, [204, 182, 146]) : STEPS;
+  // What is left of a temple that was taken apart is its lowest few metres. A mound of adobe wears down but keeps most of its height.
+  const high = ruin ? (adobe ? height * 0.85 : Math.min(height, 2.5 + height * 0.08)) : height;
+  const count = ruin && !adobe ? Math.max(1, Math.min(2, tiers)) : tiers;
   const [topW, topD] = [width * TOP[0], depth * TOP[1]];
   const back = -depth * 0.04;
   for (let i = 0; i < count; i++) {
@@ -95,7 +99,8 @@ export function teocalli(out: Solids, { width, depth, height, tiers = 4, twin, s
   const lanes = twin ? [-width * 0.2, width * 0.2] : [0];
   const wide = twin ? width * 0.3 : Math.min(width * 0.4, Math.max(4, width * 0.3));
   // The stair stands out of the front, and the wall beside it closes the side under the slope.
-  for (const x of lanes) {
+  // Rain and diggers have worn the ramps of a ruined huaca away.
+  for (const x of ruin && adobe ? [] : lanes) {
     const start = Math.max(front, reach + run);
     stair(out, x, wide, start, reach, high, face, steps);
     for (const side of [-1, 1]) {

@@ -1,0 +1,254 @@
+# The land won from the sea, the quarters, villages, farms, squares, gardens, walls, canals and the watered valley of
+# Lima through time. Places are latitude and longitude. All of it is drawn by hand from general knowledge of published
+# plans, today's streets and the ground, and is approximate. Today's houses come from Overture Maps and OpenStreetMap
+# (pipeline/src/atlas/derivations/lima/modern.py), and today's coast and river from OpenStreetMap (water.py).
+
+# Land won from the sea, with the year by which it was land. `band` keeps only what lies within that many metres of
+# today's sea. The piers and terminals of Callao lie west of a shore guessed from the bases of the piers; the port works
+# of 1928 to 1934 built most of them. The beaches below the cliffs of the Costa Verde were widened with rubble from the
+# 1960s on, and the road along them followed; the year is an estimate for the whole coast.
+fills:
+  - {name: Port of Callao, year: 1934,
+     area: [[-12.0270, -77.1445], [-12.0330, -77.1420], [-12.0385, -77.1404], [-12.0440, -77.1408], [-12.0485, -77.1422], [-12.0530, -77.1445], [-12.0562, -77.1464], [-12.0585, -77.1485], [-12.0600, -77.1620], [-12.0270, -77.1620]]}
+  - {name: Costa Verde, year: 1985, band: 110,
+     area: [[-12.0700, -77.1340], [-12.0780, -77.1180], [-12.0900, -77.0930], [-12.1030, -77.0690], [-12.1140, -77.0520], [-12.1220, -77.0450], [-12.1300, -77.0350], [-12.1400, -77.0280], [-12.1480, -77.0245],
+            [-12.1500, -77.0300], [-12.1350, -77.0400], [-12.1200, -77.0550], [-12.1050, -77.0750], [-12.0900, -77.1020], [-12.0760, -77.1300]]}
+
+# The quarters of the Spanish city, from the first that takes a place. `levels` are the share of the land that was built,
+# by year. `core` is the grid that Pizarro laid out in 1535 between the river and today's Jirón Cuzco, where Taulichusco's
+# village stood before; `town` the quarters around it inside the wall of 1687 and across the river in San Lázaro;
+# `port` the town of Callao. The earthquakes of 1687 and 1746 threw down most houses, and the city filled again within
+# a few decades. Orchards (gardens) filled much of the land inside the wall until the 19th century.
+towns:
+  - {name: Damero, style: core, lot: 520,
+     levels: [[1100, 0.04], [1450, 0.1], [1534, 0.12], [1535, 0.03], [1545, 0.3], [1580, 0.6], [1620, 0.82], [1686, 0.88], [1688, 0.7], [1720, 0.86], [1746, 0.88], [1747, 0.35], [1775, 0.85], [1820, 0.9], [1900, 0.93], [1950, 0.93]],
+     area: [[-12.0436, -77.0398], [-12.0437, -77.0335], [-12.0441, -77.0290], [-12.0443, -77.0245], [-12.0470, -77.0238], [-12.0505, -77.0240], [-12.0530, -77.0315], [-12.0528, -77.0398]]}
+  - {name: Barrios Altos and the Cercado, style: town, lot: 380,
+     levels: [[1100, 0.03], [1450, 0.06], [1534, 0.06], [1540, 0.02], [1570, 0.15], [1600, 0.3], [1650, 0.42], [1686, 0.5], [1688, 0.35], [1720, 0.5], [1746, 0.55], [1747, 0.25], [1780, 0.55], [1850, 0.65], [1880, 0.8], [1920, 0.9], [1950, 0.9]],
+     area: [[-12.0443, -77.0245], [-12.0447, -77.0190], [-12.0446, -77.0150], [-12.0446, -77.0128], [-12.0480, -77.0102], [-12.0510, -77.0095], [-12.0540, -77.0108], [-12.0563, -77.0140], [-12.0572, -77.0195], [-12.0505, -77.0240]]}
+  - {name: Inside the wall, style: town, lot: 400,
+     levels: [[1540, 0.02], [1580, 0.12], [1620, 0.25], [1686, 0.38], [1688, 0.28], [1720, 0.4], [1746, 0.45], [1747, 0.2], [1780, 0.45], [1850, 0.55], [1872, 0.7], [1900, 0.85], [1940, 0.92]],
+     area: [[-12.0410, -77.0437], [-12.0436, -77.0398], [-12.0528, -77.0398], [-12.0530, -77.0315], [-12.0505, -77.0240], [-12.0572, -77.0195], [-12.0582, -77.0240], [-12.0591, -77.0300], [-12.0597, -77.0358],
+            [-12.0601, -77.0392], [-12.0603, -77.0416], [-12.0560, -77.0420], [-12.0510, -77.0424], [-12.0464, -77.0428], [-12.0430, -77.0433]]}
+  - {name: San Lázaro, style: town, lot: 380,
+     levels: [[1550, 0.02], [1580, 0.1], [1610, 0.25], [1686, 0.4], [1688, 0.3], [1746, 0.45], [1747, 0.22], [1780, 0.45], [1850, 0.55], [1900, 0.8], [1950, 0.9]],
+     area: [[-12.0383, -77.0440], [-12.0389, -77.0390], [-12.0408, -77.0345], [-12.0422, -77.0305], [-12.0427, -77.0262], [-12.0431, -77.0222], [-12.0420, -77.0195], [-12.0385, -77.0205], [-12.0352, -77.0238],
+            [-12.0340, -77.0300], [-12.0348, -77.0380], [-12.0362, -77.0440]]}
+  # The old port lay on the point by the sea, north-west of the later Real Felipe. The tsunami of 1746 swept it away, and
+  # Callao grew again on the same ground in the 19th century.
+  - {name: Callao, style: port, lot: 340,
+     levels: [[1537, 0.03], [1570, 0.2], [1620, 0.4], [1680, 0.55], [1746, 0.6], [1747, 0], [1790, 0.02], [1820, 0.15], [1850, 0.35], [1870, 0.55], [1900, 0.75], [1950, 0.85]],
+     area: [[-12.0545, -77.1530], [-12.0525, -77.1470], [-12.0540, -77.1415], [-12.0580, -77.1400], [-12.0610, -77.1440], [-12.0605, -77.1500], [-12.0585, -77.1540]]}
+
+# Villages and towns of the valley. `size` is the length and width of the built ground in metres, and `turn` the direction
+# of its length from north. Both are guesses: the larger a place was by the accounts or the remains, the larger it is
+# drawn. Before the Spanish they gather around the huacas; after them come the towns where the Spanish settled the
+# Indians of the valley (Magdalena in 1557), the towns by the sea and Bellavista, laid out after 1746.
+villages:
+  - {name: La Florida, at: [-12.0215, -77.0330], size: [420, 300], turn: 40, levels: [[-1800, 0.45], [-1500, 0.6], [-1200, 0.35], [-1000, 0]]}
+  - {name: Garagay, at: [-12.0050, -77.0850], size: [480, 320], turn: 60, levels: [[-1600, 0.3], [-1400, 0.55], [-1000, 0.5], [-700, 0.2], [-500, 0]]}
+  - {name: Huallamarca, at: [-12.0985, -77.0420], size: [380, 280], turn: 30, levels: [[-200, 0.3], [0, 0.5], [200, 0.3], [500, 0.1], [900, 0.2], [1300, 0.25], [1450, 0.4], [1535, 0.35], [1560, 0]]}
+  - {name: Maranga, at: [-12.0650, -77.0820], size: [1100, 700], turn: 70, levels: [[100, 0.2], [300, 0.55], [500, 0.75], [650, 0.6], [800, 0.25], [1000, 0.3], [1100, 0.5], [1450, 0.6], [1535, 0.5], [1560, 0.1], [1600, 0]]}
+  - {name: Pucllana, at: [-12.1100, -77.0350], size: [520, 360], turn: 60, levels: [[200, 0.3], [400, 0.55], [600, 0.65], [700, 0.3], [800, 0.1], [950, 0.12], [1100, 0]]}
+  - {name: Mateo Salado, at: [-12.0640, -77.0620], size: [700, 450], turn: 80, levels: [[1100, 0.3], [1300, 0.55], [1450, 0.65], [1535, 0.5], [1560, 0.1], [1580, 0]]}
+  - {name: Huatica, at: [-12.0860, -77.0200], size: [500, 350], turn: 20, levels: [[1000, 0.25], [1300, 0.4], [1450, 0.5], [1535, 0.4], [1570, 0.1], [1600, 0]]}
+  - {name: Limatambo, at: [-12.0950, -77.0050], size: [450, 320], turn: 50, levels: [[1100, 0.2], [1450, 0.4], [1535, 0.3], [1570, 0]]}
+  - {name: Mangomarca, at: [-12.0150, -76.9810], size: [500, 360], turn: 30, levels: [[1100, 0.25], [1450, 0.45], [1535, 0.3], [1570, 0]]}
+  - {name: Puruchuco, at: [-12.0480, -76.9360], size: [480, 340], turn: 10, levels: [[1300, 0.2], [1470, 0.5], [1535, 0.4], [1570, 0]]}
+  - {name: Cerro Culebras and the coast of Maranga, at: [-12.0560, -77.1050], size: [500, 300], turn: 120, levels: [[100, 0.15], [400, 0.3], [700, 0.15], [1000, 0.1], [1450, 0.2], [1535, 0.15], [1570, 0]]}
+  - {name: Magdalena, at: [-12.0770, -77.0625], size: [520, 420], turn: 20, levels: [[1557, 0.1], [1600, 0.3], [1700, 0.35], [1800, 0.4], [1880, 0.5], [1920, 0.6]]}
+  - {name: Miraflores, at: [-12.1205, -77.0300], size: [460, 360], turn: 30, levels: [[1560, 0.05], [1700, 0.15], [1800, 0.2], [1857, 0.3], [1880, 0.3], [1881, 0.1], [1890, 0.3], [1910, 0.5]]}
+  - {name: Barranco, at: [-12.1490, -77.0215], size: [620, 400], turn: 10, levels: [[1800, 0.05], [1874, 0.2], [1880, 0.4], [1881, 0.12], [1890, 0.4], [1910, 0.6]]}
+  - {name: Chorrillos, at: [-12.1650, -77.0250], size: [500, 360], turn: 30, levels: [[1600, 0.05], [1700, 0.1], [1800, 0.2], [1850, 0.4], [1880, 0.5], [1881, 0.08], [1890, 0.4], [1910, 0.6]]}
+  - {name: Surco, at: [-12.1465, -77.0095], size: [420, 300], turn: 60, levels: [[1571, 0.1], [1700, 0.2], [1880, 0.3], [1910, 0.4]]}
+  - {name: Bellavista, at: [-12.0610, -77.1100], size: [460, 460], turn: 45, levels: [[1748, 0.05], [1760, 0.3], [1800, 0.4], [1850, 0.45], [1900, 0.6]]}
+  - {name: La Legua, at: [-12.0430, -77.0930], size: [260, 200], turn: 80, levels: [[1600, 0.1], [1800, 0.2], [1900, 0.3]]}
+
+# Farms scattered over the watered valley outside the towns: compounds of adobe before the Spanish, and after them the
+# houses of the haciendas and the smallholdings (chacras). How many there were is a guess.
+farms:
+  - {kind: compound, start: [1800 BCE, 1000], end: [500 BCE, 1600], count: 700}
+  - {kind: compound, start: [200, 1450], end: [1450, 1600], count: 1100}
+  - {kind: hacienda, start: [1560, 1800], end: [1900, 1990], count: 260, size: [24, 48]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first
+# holds the walled city, San Lázaro and old Callao, where many houses are older.
+later:
+  - year: 1600
+    areas:
+      - [[-12.0383, -77.0440], [-12.0350, -77.0380], [-12.0340, -77.0280], [-12.0360, -77.0225], [-12.0420, -77.0190], [-12.0446, -77.0128], [-12.0480, -77.0100], [-12.0510, -77.0092], [-12.0545, -77.0108],
+         [-12.0566, -77.0140], [-12.0576, -77.0190], [-12.0586, -77.0240], [-12.0594, -77.0300], [-12.0600, -77.0360], [-12.0605, -77.0418], [-12.0510, -77.0426], [-12.0430, -77.0436]]
+      - [[-12.0545, -77.1530], [-12.0525, -77.1470], [-12.0540, -77.1415], [-12.0580, -77.1400], [-12.0610, -77.1440], [-12.0605, -77.1500], [-12.0585, -77.1540]]
+  - year: 1880
+    areas:
+      - [[-12.0365, -77.0460], [-12.0330, -77.0380], [-12.0320, -77.0260], [-12.0350, -77.0200], [-12.0420, -77.0150], [-12.0440, -77.0080], [-12.0500, -77.0060], [-12.0560, -77.0090], [-12.0590, -77.0180],
+         [-12.0610, -77.0300], [-12.0615, -77.0420], [-12.0510, -77.0450], [-12.0420, -77.0465]]
+      - [[-12.0520, -77.1540], [-12.0510, -77.1450], [-12.0540, -77.1390], [-12.0590, -77.1380], [-12.0640, -77.1440], [-12.0625, -77.1520]]
+    circles:
+      - {at: [-12.0610, -77.1100], radius: 300}
+      - {at: [-12.0770, -77.0625], radius: 280}
+      - {at: [-12.1205, -77.0300], radius: 260}
+      - {at: [-12.1490, -77.0215], radius: 320}
+      - {at: [-12.1650, -77.0250], radius: 300}
+      - {at: [-12.1465, -77.0095], radius: 200}
+  - year: 1920
+    areas:
+      - [[-12.0300, -77.0450], [-12.0330, -77.0200], [-12.0400, -77.0080], [-12.0550, -77.0050], [-12.0680, -77.0200], [-12.0750, -77.0350], [-12.0720, -77.0500], [-12.0620, -77.0580], [-12.0480, -77.0550], [-12.0400, -77.0500]]
+      - [[-12.0500, -77.1520], [-12.0500, -77.1350], [-12.0580, -77.1050], [-12.0680, -77.1050], [-12.0720, -77.1300], [-12.0640, -77.1520]]
+      - [[-12.1120, -77.0400], [-12.1100, -77.0250], [-12.1400, -77.0150], [-12.1650, -77.0200], [-12.1680, -77.0300], [-12.1500, -77.0280], [-12.1300, -77.0350]]
+    circles:
+      - {at: [-12.0770, -77.0625], radius: 500}
+      - {at: [-12.0920, -77.0700], radius: 400}
+  - year: 1940
+    areas:
+      - [[-12.0250, -77.0500], [-12.0280, -77.0200], [-12.0350, -77.0000], [-12.0550, -76.9980], [-12.0750, -77.0100], [-12.0950, -77.0250], [-12.1000, -77.0450], [-12.0880, -77.0620], [-12.0800, -77.0750], [-12.0680, -77.0750],
+         [-12.0520, -77.0680], [-12.0400, -77.0600]]
+      - [[-12.0450, -77.1520], [-12.0450, -77.1300], [-12.0550, -77.1000], [-12.0720, -77.1000], [-12.0750, -77.1280], [-12.0660, -77.1550]]
+      - [[-12.1000, -77.0450], [-12.0950, -77.0250], [-12.1100, -77.0120], [-12.1400, -77.0100], [-12.1680, -77.0150], [-12.1680, -77.0320], [-12.1500, -77.0280], [-12.1280, -77.0380], [-12.1130, -77.0500]]
+      - [[-12.0850, -77.0750], [-12.0950, -77.0620], [-12.1020, -77.0680], [-12.0900, -77.0850]]
+  - year: 1961
+    areas:
+      - [[-11.9900, -77.0900], [-11.9850, -77.0600], [-12.0100, -77.0400], [-12.0250, -77.0200], [-12.0200, -77.0000], [-12.0350, -76.9850], [-12.0600, -76.9850], [-12.0850, -76.9950], [-12.1100, -76.9950],
+         [-12.1400, -76.9950], [-12.1680, -77.0000], [-12.1680, -77.0320], [-12.1280, -77.0400], [-12.1050, -77.0650], [-12.0750, -77.1250], [-12.0720, -77.1600], [-12.0500, -77.1520], [-12.0400, -77.1350],
+         [-12.0350, -77.1150], [-12.0100, -77.1000]]
+      - [[-11.9350, -77.0650], [-11.9350, -77.0400], [-11.9550, -77.0350], [-11.9600, -77.0550]]
+    circles:
+      - {at: [-12.1550, -76.9650], radius: 700}
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes the outline of an area of OpenStreetMap.
+squares:
+  - {name: Plaza Mayor, from: 1535, to: now, osm: w172097116}
+  - {name: Plaza de la Inquisición, from: 1570, to: now, osm: w75223316}
+  - {name: Plazuela de Santo Domingo, from: 1550, to: now, osm: w198985052}
+  - {name: Plaza de la Merced, from: 1550, to: now, osm: w126587266}
+  - {name: Plazuela de San Pedro, from: 1640, to: now, osm: w198984714}
+  - {name: Plaza Santa Ana, from: 1560, to: now, osm: w160072706}
+  - {name: Plaza de Armas del Rímac, from: 1610, to: now, osm: w293642352}
+  - {name: Plaza Dos de Mayo, from: 1874, to: now, osm: w676915917}
+  - {name: Plaza Bolognesi, from: 1905, to: now, osm: w194875166}
+  - {name: Plaza Grau, from: 1898, to: now, osm: w156138437}
+  - {name: Plaza San Martín, from: 1921, to: now, osm: w44364378}
+  - {name: Parque Universitario, from: 1921, to: now, osm: w172243636}
+
+# Gardens and orchards: `trees` is their kind, and `spread` the square metres for each tree. Nothing stands in them while
+# they last. The orchards inside the walls are drawn where plans of the 17th and 18th centuries show large walled
+# gardens, roughly.
+gardens:
+  - {name: El Olivar, from: 1560, to: now, osm: r3570374, trees: olive, spread: 60}
+  - {name: Orchards of Santa Clara and Barrios Altos, from: 1600, to: 1880, spread: 90,
+     area: [[-12.0470, -77.0175], [-12.0475, -77.0130], [-12.0510, -77.0115], [-12.0535, -77.0135], [-12.0520, -77.0175]]}
+  - {name: Orchards of the south side, from: 1580, to: 1890, spread: 90,
+     area: [[-12.0545, -77.0330], [-12.0550, -77.0270], [-12.0575, -77.0250], [-12.0590, -77.0310], [-12.0592, -77.0360]]}
+  - {name: Orchards of Guadalupe and Santa Catalina, from: 1580, to: 1858, spread: 90,
+     area: [[-12.0540, -77.0410], [-12.0545, -77.0370], [-12.0590, -77.0375], [-12.0598, -77.0412]]}
+  - {name: Orchards of the Encarnación, from: 1580, to: 1860, spread: 90,
+     area: [[-12.0500, -77.0395], [-12.0505, -77.0365], [-12.0525, -77.0360], [-12.0526, -77.0395]]}
+  - {name: Exposition park, from: 1872, to: now, osm: w39413088, spread: 140}
+  - {name: Parque de la Reserva, from: 1929, to: now, osm: r12175742, spread: 160}
+
+# Raised lines. The wall of 1684 to 1687 was about 11.7 km long with 34 bastions and 10 gates (es.wikipedia: Muralla de
+# Lima); its height and width here are estimates, and its trace follows the avenues that replaced it, roughly. It was
+# pulled down from 1868 (en.wikipedia: Walls of Lima). Along the river below San Francisco ran a wall against the floods,
+# the tajamar, whose years here are estimates.
+walls:
+  - {name: Wall of Lima, from: 1687, to: 1870, width: 6, height: 6, surface: earth,
+     points: [[-12.0402, -77.0437], [-12.0430, -77.0433], [-12.0464, -77.0428], [-12.0510, -77.0424], [-12.0560, -77.0420], [-12.0603, -77.0417], [-12.0601, -77.0392], [-12.0597, -77.0358], [-12.0591, -77.0300],
+              [-12.0583, -77.0240], [-12.0573, -77.0187], [-12.0564, -77.0141], [-12.0542, -77.0107], [-12.0510, -77.0093], [-12.0479, -77.0098], [-12.0449, -77.0123], [-12.0441, -77.0133]]}
+  - {name: Tajamar of San Francisco, from: 1610, to: 1900, width: 2.5, height: 3, surface: earth,
+     points: [[-12.0438, -77.0285], [-12.0439, -77.0268], [-12.0441, -77.0250], [-12.0443, -77.0232]]}
+
+aqueducts: []
+
+# The stone bridge of 1610, which replaced the viceroy Cañete's bridge that a flood of the Rímac carried away in 1607
+# (es.wikipedia: Puente de Piedra), and that bridge before it. The year of the first bridge is an estimate.
+bridges:
+  - {name: Bridge of the marquis of Cañete, at: [-12.04326, -77.02970], bearing: 350, length: 70, width: 6, from: 1558, to: 1607, surface: wood}
+  - {name: Puente de Piedra, at: [-12.04326, -77.02970], bearing: 350, length: 80, width: 9, from: 1610, to: now, span: 16}
+bridge_years: {}
+
+# Roads drawn by hand, and the runways of the airport (OpenStreetMap). The road to Callao followed today's Avenida
+# Colonial, and the road south to Miraflores and Chorrillos ran near today's Avenida Arequipa and Avenida Grau of
+# Barranco; both are drawn roughly. The airport opened in 1960 and its second runway in 2023.
+streets:
+  - {name: Road to Callao, from: 1540, to: 1900, width: 8, surface: earth,
+     points: [[-12.0436, -77.0440], [-12.0455, -77.0600], [-12.0485, -77.0800], [-12.0515, -77.1000], [-12.0550, -77.1200], [-12.0565, -77.1390]]}
+  - {name: Road to Chorrillos, from: 1560, to: 1910, width: 7, surface: earth,
+     points: [[-12.0600, -77.0365], [-12.0800, -77.0320], [-12.1000, -77.0300], [-12.1190, -77.0300], [-12.1350, -77.0250], [-12.1480, -77.0220], [-12.1620, -77.0240]]}
+  - {name: Runway, from: 1960, to: now, width: 45, surface: asphalt, points: [[-12.00769, -77.12130], [-12.03612, -77.10729]]}
+  - {name: Second runway, from: 2023, to: now, width: 45, surface: asphalt, points: [[-12.03499, -77.11977], [-12.00674, -77.13370]]}
+
+# Canals of the valley, which are older than the city: willows and molles grow along them (trees.py). The Surco follows
+# OpenStreetMap; the Huatica, the Magdalena and the Bocanegra are drawn roughly from descriptions of their courses.
+canals:
+  - {name: Surco, from: 500, points: [[-12.0221, -76.9329], [-12.0249, -76.9526], [-12.0408, -76.9626], [-12.0437, -76.9695], [-12.0681, -76.9670], [-12.0847, -76.9829], [-12.1286, -77.0039], [-12.1321, -77.0027], [-12.1402, -77.0087], [-12.1569, -77.0134], [-12.1593, -77.0089], [-12.1637, -77.0121]]}
+  - {name: Huatica, from: 400, points: [[-12.0400, -77.0060], [-12.0520, -77.0120], [-12.0640, -77.0190], [-12.0760, -77.0260], [-12.0870, -77.0330], [-12.0980, -77.0410], [-12.1080, -77.0390], [-12.1170, -77.0360]]}
+  - {name: Magdalena, from: 300, points: [[-12.0390, -77.0520], [-12.0480, -77.0620], [-12.0590, -77.0720], [-12.0660, -77.0800], [-12.0780, -77.0760], [-12.0900, -77.0700]]}
+  - {name: Bocanegra, from: 600, points: [[-12.0330, -77.0620], [-12.0290, -77.0800], [-12.0270, -77.1000], [-12.0300, -77.1200], [-12.0330, -77.1350]]}
+
+# Rows of trees along walks and avenues: the Alameda de los Descalzos (1611), the Paseo de Aguas (about 1770), the Paseo
+# Colón (1898) and Avenida Leguía, today's Arequipa (1921).
+avenues:
+  - {name: Alameda de los Descalzos, from: 1611, points: [[-12.0383, -77.0270], [-12.0340, -77.0249]]}
+  - {name: Paseo de Aguas, from: 1772, points: [[-12.0378, -77.0262], [-12.0372, -77.0238]]}
+  - {name: Paseo Colón, from: 1898, points: [[-12.0601, -77.0410], [-12.0598, -77.0362]]}
+  - {name: Avenida Leguía, from: 1921, points: [[-12.0700, -77.0352], [-12.0900, -77.0345], [-12.1060, -77.0320], [-12.1170, -77.0302]]}
+
+# The land the canals watered: inside this area, flatter than `limits[1]` degrees and lower than `limits[0]` metres.
+# North of the Rímac the pampa of Amancaes and the hills toward Comas were desert, and so were the pampas and hills of
+# today's San Juan de Miraflores in the south-east.
+valley:
+  limits: [450, 6]
+  area: [[-11.9300, -77.1700], [-11.9300, -77.0750], [-11.9600, -77.0600], [-11.9850, -77.0550], [-12.0050, -77.0450], [-12.0200, -77.0300], [-12.0250, -77.0150], [-12.0200, -77.0000], [-12.0000, -76.9950],
+         [-11.9900, -76.9750], [-12.0050, -76.9600], [-12.0100, -76.9200], [-12.1100, -76.9200], [-12.1200, -76.9600], [-12.1350, -76.9850], [-12.1550, -76.9950], [-12.1750, -77.0000], [-12.1750, -77.1700]]
+
+# Names on the map.
+quarters:
+  - {name: Rímac, at: [-12.0355, -77.0580], kind: water, from: 1800 BCE, to: now}
+  - {name: Pacific Ocean, at: [-12.1050, -77.1200], kind: water, from: 1800 BCE, to: now}
+  - {name: Cerro San Cristóbal, at: [-12.0345, -77.0180], kind: hill, from: 1800 BCE, to: now}
+  - {name: Cerro El Agustino, at: [-12.0420, -76.9950], kind: hill, from: 1800 BCE, to: now}
+  - {name: Cerro El Pino, at: [-12.0650, -77.0050], kind: hill, from: 1800 BCE, to: now}
+  - {name: Amancaes, at: [-12.0150, -77.0300], kind: hill, from: 1800 BCE, to: now}
+  - {name: La Florida, at: [-12.0215, -77.0330], kind: quarter, from: 1800 BCE, to: 1000 BCE}
+  - {name: Garagay, at: [-12.0035, -77.0880], kind: quarter, from: 1600 BCE, to: 500 BCE}
+  - {name: Maranga, at: [-12.0650, -77.0820], kind: quarter, from: 100, to: 1600}
+  - {name: Pucllana, at: [-12.1110, -77.0340], kind: quarter, from: 200, to: 900}
+  - {name: Huallamarca, at: [-12.0975, -77.0420], kind: quarter, from: 1 BCE, to: 1535}
+  - {name: Limaq, at: [-12.0460, -77.0300], kind: quarter, from: 1100, to: 1535}
+  - {name: Huatica, at: [-12.0860, -77.0200], kind: quarter, from: 1100, to: 1600}
+  - {name: Sulco, at: [-12.1450, -77.0080], kind: quarter, from: 1100, to: 1571}
+  - {name: Callao, at: [-12.0560, -77.1460], kind: quarter, from: 1537, to: now}
+  - {name: Cercado, at: [-12.0500, -77.0300], kind: quarter, from: 1535, to: now}
+  - {name: Barrios Altos, at: [-12.0490, -77.0170], kind: quarter, from: 1600, to: now}
+  - {name: San Lázaro, at: [-12.0390, -77.0310], kind: quarter, from: 1560, to: 1900}
+  - {name: Rímac, at: [-12.0350, -77.0330], kind: quarter, from: 1900, to: now}
+  - {name: Magdalena, at: [-12.0770, -77.0625], kind: quarter, from: 1557, to: 1940}
+  - {name: Pueblo Libre, at: [-12.0770, -77.0625], kind: quarter, from: 1940, to: now}
+  - {name: Miraflores, at: [-12.1205, -77.0300], kind: quarter, from: 1560, to: now}
+  - {name: Barranco, at: [-12.1470, -77.0210], kind: quarter, from: 1870, to: now}
+  - {name: Chorrillos, at: [-12.1640, -77.0250], kind: quarter, from: 1700, to: now}
+  - {name: Surco, at: [-12.1450, -77.0080], kind: quarter, from: 1571, to: now}
+  - {name: Bellavista, at: [-12.0610, -77.1100], kind: quarter, from: 1748, to: now}
+  - {name: La Perla, at: [-12.0700, -77.1180], kind: quarter, from: 1920, to: now}
+  - {name: La Punta, at: [-12.0710, -77.1630], kind: quarter, from: 1880, to: now}
+  - {name: Magdalena del Mar, at: [-12.0930, -77.0700], kind: quarter, from: 1920, to: now}
+  - {name: San Miguel, at: [-12.0780, -77.0920], kind: quarter, from: 1920, to: now}
+  - {name: Jesús María, at: [-12.0750, -77.0470], kind: quarter, from: 1920, to: now}
+  - {name: Lince, at: [-12.0860, -77.0350], kind: quarter, from: 1930, to: now}
+  - {name: San Isidro, at: [-12.0980, -77.0330], kind: quarter, from: 1931, to: now}
+  - {name: La Victoria, at: [-12.0680, -77.0180], kind: quarter, from: 1920, to: now}
+  - {name: Breña, at: [-12.0590, -77.0500], kind: quarter, from: 1930, to: now}
+  - {name: Surquillo, at: [-12.1130, -77.0130], kind: quarter, from: 1949, to: now}
+  - {name: San Borja, at: [-12.0980, -76.9950], kind: quarter, from: 1975, to: now}
+  - {name: San Luis, at: [-12.0740, -76.9970], kind: quarter, from: 1960, to: now}
+  - {name: El Agustino, at: [-12.0400, -76.9880], kind: quarter, from: 1950, to: now}
+  - {name: San Juan de Lurigancho, at: [-11.9900, -77.0000], kind: quarter, from: 1967, to: now}
+  - {name: San Martín de Porres, at: [-12.0050, -77.0800], kind: quarter, from: 1950, to: now}
+  - {name: Los Olivos, at: [-11.9750, -77.0700], kind: quarter, from: 1975, to: now}
+  - {name: Independencia, at: [-11.9900, -77.0480], kind: quarter, from: 1960, to: now}
+  - {name: Comas, at: [-11.9450, -77.0500], kind: quarter, from: 1958, to: now}
+  - {name: Santa Anita, at: [-12.0430, -76.9630], kind: quarter, from: 1975, to: now}
+  - {name: Ate, at: [-12.0300, -76.9300], kind: quarter, from: 1960, to: now}
+  - {name: La Molina, at: [-12.0850, -76.9350], kind: quarter, from: 1970, to: now}
+  - {name: Santiago de Surco, at: [-12.1250, -76.9900], kind: quarter, from: 1975, to: now}
+  - {name: Airport, at: [-12.0220, -77.1140], kind: quarter, from: 1960, to: now}
