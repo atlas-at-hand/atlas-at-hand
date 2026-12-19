@@ -1,6 +1,6 @@
 # Kaifeng
 
-The city of Kaifeng, with Daliang of the Wei, the Northern Song capital and the cities that the Yellow River buried: `uv run atlas derive kaifeng` (DERIVE_TIME), after fetching `openstreetmap-henan-2026`, `overture-kaifeng-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 750 BCE, so its codes for old years have steps of 10 years (`OLD_YEARS`), and the old cover holds everything before the flood of 1642.
+The city of Kaifeng, with Daliang of the Wei, the Northern Song capital and the cities that the Yellow River buried: `uv run atlas derive kaifeng` (about 4.5 minutes), after fetching `openstreetmap-henan-2026`, `overture-kaifeng-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 750 BCE, so its codes for old years have steps of 10 years (`OLD_YEARS`), and the old cover holds everything before the flood of 1642.
 
 The middle lies in the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walled city lies on the finer ground, and the outer wall of the Song, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north on the rest.
 
