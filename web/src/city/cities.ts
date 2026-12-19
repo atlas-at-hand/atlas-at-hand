@@ -242,6 +242,21 @@ export const CITIES = [
     home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
   },
   {
+    // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
+    id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
+    home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
+  },
+  {
+    // From over the Realejo in the south-west, with the Alhambra on its hill to the right, the Albaicín ahead and the cathedral below.
+    id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
+    home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
+  },
+  {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
+  {
     // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
     // the hills of Lingyin behind.
     id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
