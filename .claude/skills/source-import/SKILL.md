@@ -553,3 +553,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-india-central-2026
 
 - India's central zone from Geofabrik, as it was on 1 January 2026, for Agra. The northern zone stops short of Agra, though both hold Uttar Pradesh in part, so check which zone holds a city's whole square. Around Agra it has only about 2,800 building outlines against about 410,000 in Overture, nearly all of them Google's and Microsoft's, so the houses come from Overture. The Agra Fort is one outline, `w310318567`, tagged `historic=monument`; its halls are buildings without names, and the coordinates in the Wikipedia list of the Archaeological Survey's monuments name them. The bridges over the Yamuna have no names.
+
+### openstreetmap-ireland-2026
+
+- Geofabrik's extract of Ireland and Northern Ireland, as it was on 1 January 2026. Its old address answers with a redirect to `europe/ireland-and-northern-ireland/`, so the record names the new one. Dublin's 26 km square holds about 1.5 million features, and reading them the first time takes about 4 minutes. Of its buildings about a third have `building:levels`, a few hundred a `start_date` and about a thousand a `height`. The coastline comes up the Liffey to the East Link, and the river above it is a `water=river` area.
+- The Grand Canal's pieces have no name; the Royal Canal's mostly do. The remains of the city wall are `historic=citywalls` lines.
+
+### niah-buildings-2023
+
+- The National Inventory of Architectural Heritage, CC BY 4.0, from the department's ArcGIS FeatureServer (`NIAHBuildingsOpenData`), not the hub's download, which answered that the file was still being made. The atlas asks for a box around Dublin in pages of 2,000 records as GeoJSON in WGS84, with only the fields it needs. Pages overlap at their edges, so the reader keeps each `REG_NO` once.
+- `DATEFROM` and `DATETO` are the span in which a building was built, often 20 to 40 years wide. The inventory lists buildings of interest, mostly from 1700 to 1900; a building it does not list is not known to be later.

@@ -236,6 +236,11 @@ EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 # Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
 TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
 
+# On the Liffey between Dublin Castle and O'Connell Bridge, so that the Norse and medieval town, the Georgian squares,
+# the docks and the Bull Walls, Kilmainham and the Phoenix Park in the west, Glasnevin in the north, Dún Laoghaire's
+# harbour in the south-east and North Bull Island in the bay lie on its ground.
+DUBLIN = City("dublin", 53.3455, -6.2620)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

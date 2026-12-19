@@ -284,6 +284,7 @@ const en = {
   'cityEnterText.edinburgh': 'See Edinburgh grow from the Castle Rock down the Royal Mile, and the New Town and Leith beside it, up close.',
   'cityEnterText.timbuktu': 'See the camp by a well on the edge of the Sahara grow into a town of mud-brick mosques and scholars, up close.',
   'cityEnterText.agra': 'See Agra grow from the Lodis\' town to the Mughal capital of Agra Fort and the Taj Mahal, up close.',
+  'cityEnterText.dublin': 'See Dublin up close, from the Viking town by the black pool to the Georgian squares and the docks today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
