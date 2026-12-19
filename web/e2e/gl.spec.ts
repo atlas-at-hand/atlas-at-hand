@@ -556,9 +556,16 @@ test('the outcome shows the land that changed hands, on the day of the step', as
 test('a war opens from the list and is followed step by step, and the link keeps it', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 600 });
   await open(page, '&t=1648&layers=states,wars&mode=flat');
-  const list = page.getByTestId('war-list');
-  await expect(list).toContainText('Old feud');
-  await list.getByRole('button', { name: /Island War/ }).click();
+  const list = page.getByTestId('war-picker');
+  const wars = list.getByRole('combobox', { name: 'War' });
+  await expect(wars).toHaveAttribute('placeholder', '2 wars in 1648 CE');
+  await wars.click();
+  // The year's wars are listed. The others are found by typing.
+  await expect(list.getByRole('group', { name: 'In 1648 CE' }).getByRole('option')).toHaveText([/^Island War/, /^Old feud/]);
+  // Typing filters the list, and Enter takes the first that is left.
+  await wars.fill('isl');
+  await expect(list.getByRole('option')).toHaveText([/^Island War/]);
+  await wars.press('Enter');
   const story = page.getByTestId('war-story');
   await expect(story).toContainText('Red crosses the river.');
   await expect(story).toContainText('General Rust');
@@ -576,6 +583,15 @@ test('a war opens from the list and is followed step by step, and the link keeps
 
   await story.getByRole('button', { name: 'Next' }).click();
   await expect(story).toContainText('Blue sails');
+  // The list of steps names the one shown, and jumps to another.
+  const steps = story.getByTestId('step-picker').getByRole('combobox', { name: 'Jump to a step' });
+  await expect(steps).toHaveValue(/^2\. Blue sails/);
+  await steps.click();
+  await expect(story.getByTestId('step-picker').getByRole('option')).toHaveCount(3);
+  await story.getByTestId('step-picker').getByRole('option', { name: /^1\./ }).click();
+  await expect(story).toContainText('Red crosses the river.');
+  await story.getByRole('button', { name: 'Next' }).click();
+  await expect(story).toContainText('Blue sails');
   await expect(story.getByRole('link', { name: /landing/i })).toHaveAttribute('href', 'https://example.org/landing');
   await expect.poll(() => Number(params(page).get('lon'))).toBe(110);
   await page.reload();
@@ -591,9 +607,14 @@ test('a war opens from the list and is followed step by step, and the link keeps
   expect(params(page).has('war')).toBe(false);
 
   // A war without steps has its summary only.
-  await list.getByRole('button', { name: /Old feud/ }).click();
+  await wars.click();
+  await list.getByRole('option', { name: /Old feud/ }).click();
   await expect(story).toContainText('They never liked each other.');
   await expect(overlay).toHaveCount(0);
+  // The field names the war on the map, and leaves it.
+  await expect(wars).toHaveValue('Old feud');
+  await list.getByRole('button', { name: 'Leave Old feud' }).click();
+  await expect(story).toHaveCount(0);
 });
 
 test('the search opens a country, and the back button leaves its story', async ({ page }) => {
@@ -610,7 +631,10 @@ test('the search opens a country, and the back button leaves its story', async (
   await search.press('Enter');
   const story = page.getByTestId('war-story');
   await expect(story.getByRole('heading', { name: 'Sweden' })).toBeVisible();
-  await expect(story.getByRole('listitem')).toHaveText([/^Old feud.*summary only/, /^Island War.*2 steps/]);
+  const chapters = story.getByTestId('story-picker');
+  await chapters.getByRole('combobox', { name: 'Wars' }).click();
+  await expect(chapters.getByRole('option')).toHaveText([/^Old feud.*summary only/, /^Island War.*2 steps/]);
+  await page.keyboard.press('Escape');
   await expect.poll(() => Number(params(page).get('lon'))).toBe(20);
   expect([params(page).get('country'), params(page).get('t'), params(page).has('step')]).toEqual(['se', '-9999', false]);
 
@@ -651,7 +675,12 @@ test('a link to a commander finds its place, and shows a journey between wars', 
 
   await story.getByRole('button', { name: '‹ General Rust' }).click();
   await expect(story).toContainText('Rust led the Reds.');
-  await expect(story.getByRole('listitem')).toHaveText([/^Island War.*2 steps/, /^The way home.*journey between wars/]);
+  const chapters = story.getByTestId('story-picker');
+  await chapters.getByRole('combobox', { name: 'Wars and journeys' }).click();
+  await expect(chapters.getByRole('option')).toHaveText([/^Island War.*2 steps/, /^The way home.*journey between wars/]);
+  // A journey opens from the list too.
+  await chapters.getByRole('option', { name: /^The way home/ }).click();
+  await expect(story).toContainText('The way home');
 });
 
 test('the search finds a step of a war, and says when there is nothing', async ({ page }) => {
@@ -666,9 +695,29 @@ test('the search finds a step of a war, and says when there is nothing', async (
   await expect(page.getByTestId('war-story')).toContainText('Step 2 of 3');
 });
 
+test('the country and commander lists are there before the first war, and load when opened', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  // Long before the timeline begins, so that nothing has loaded its index yet.
+  await open(page, '&t=-9999&layers=states,wars&mode=flat');
+  const countryList = page.getByTestId('country-picker');
+  const countries = countryList.getByRole('combobox', { name: 'Country' });
+  await expect(countries).toHaveAttribute('placeholder', 'All countries');
+  await countries.click();
+  await expect(countryList.getByRole('group', { name: 'Europe' }).getByRole('option')).toHaveText([/^Norway/, /^Sweden/, /^Vatican City/]);
+  await expect(countries).toHaveAttribute('placeholder', 'All 3 countries');
+  await page.keyboard.press('Escape');
+
+  const commanderList = page.getByTestId('commander-picker');
+  const commanders = commanderList.getByRole('combobox', { name: 'Commander' });
+  await commanders.click();
+  await commanderList.getByRole('option', { name: /General Rust/ }).click();
+  await expect(page.getByTestId('war-story').getByRole('heading', { name: 'General Rust' })).toBeVisible();
+  await expect(commanders).toHaveValue('General Rust');
+});
+
 test('a link to a story that is not there opens the map without it', async ({ page }) => {
   await open(page, '&t=1648&layers=wars&mode=flat&country=xx');
-  await expect(page.getByTestId('war-list')).toBeVisible();
+  await expect(page.getByTestId('war-picker')).toBeVisible();
   await expect.poll(() => params(page).has('country')).toBe(false);
 });
 
@@ -677,7 +726,9 @@ test('a link to a step of a country whose wars are told only in short opens its 
   await open(page, '&t=1648&mode=flat&country=va&step=1');
   const story = page.getByTestId('war-story');
   await expect(story.getByRole('heading', { name: 'Vatican City' })).toBeVisible();
-  await expect(story.getByRole('listitem')).toHaveText([/^Old feud.*summary only/]);
+  const chapters = story.getByTestId('story-picker');
+  await chapters.getByRole('combobox', { name: 'Wars' }).click();
+  await expect(chapters.getByRole('option')).toHaveText([/^Old feud.*summary only/]);
   await expect(story).not.toContainText('Loading the war');
 });
 
