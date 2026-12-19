@@ -229,6 +229,8 @@ export type Shape =
       kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
       domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
       minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+      /** The height of four minarets at the outer corners of the court, as at Lahore. */
+      corners?: number;
     }
   /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
   | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }

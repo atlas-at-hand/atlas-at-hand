@@ -1,0 +1,363 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# Everything is drawn by hand from general knowledge of published maps and from today's streets, walls and water, and is
+# approximate. The Ming walls are known well, and OpenStreetMap draws their whole ring. The walls of the Southern Tang
+# are known where the Ming kept them, and those of Jiankang, Stone City and Yuecheng only from a few digs and from texts.
+# Houses inside the outlines are estimates: the pipeline lays out lots and gives each house its years
+# (pipeline/src/atlas/derivations/nanjing/).
+
+# The water of each age. Today's lakes and moats are OpenStreetMap's, named by their ids; `along` takes every water of
+# today within `reach` metres of the lines named, and `area` is water drawn by hand, which `land` takes away again. Water
+# of today that no entry names shows from `others` on. `reach` on an entry with `osm` widens the water by that much.
+waters:
+  others: 4000 BCE
+  entries:
+    # The lake was larger in the Six Dynasties. Wang Anshi had it drained for fields in 1075, and the Yuan dug it again.
+    - {name: Xuanwu Lake, osm: [r2138994], reach: 160, from: 4000 BCE, to: 1075}
+    - {name: Xuanwu Lake, osm: [r2138994], from: 1290}
+    # The first Ming emperor built his palace on ground won from Yanque Lake. Its shore is a guess.
+    - name: Yanque Lake
+      from: 4000 BCE
+      to: 1366
+      area: [[32.0505, 118.8070], [32.0512, 118.8180], [32.0480, 118.8268], [32.0420, 118.8295], [32.0360, 118.8255], [32.0335, 118.8170], [32.0352, 118.8085], [32.0420, 118.8045]]
+    # The moats of the Ming walls. The lakes east of the palace are left of Yanque Lake.
+    - {name: Moats of the Ming walls, osm: [w189559172, w189549549, r2146809, w687713436, w995772004, w1096474713, w313029982, w61857785, w62700582, w62700589, w95763694, w89782443], from: 1366}
+    # The moat of the Southern Tang along the south and west walls, the outer Qinhuai of today, dug about 920.
+    - {name: Outer Qinhuai, osm: [w189563648, w189563646, w189544570, w189559179, w189559175], from: 920}
+    # The lake is a piece of the river's old bed, cut off as the bank moved west.
+    - {name: Mochou Lake, osm: [r18231223], from: 900}
+    # The docks of the Longjiang shipyard, silted up after the voyages and dug out again for a park in 2004.
+    - {name: Docks of the Longjiang shipyard, osm: [w320367524, w320367525, r7100863], from: 1405, to: 1500}
+    - {name: Docks of the Longjiang shipyard, osm: [w320367524, w320367525, r7100863], from: 2004}
+    - {name: Qinhuai New River, along: [w161322461, w159871800], reach: 120, from: 1980}
+    # The Yangtze ran along the foot of Stone City and Lion Hill. Its banks moved west as the river laid down sand, and
+    # Jiangxinzhou grew out of sandbanks. The banks of each age are estimates.
+    - name: Yangtze before 900
+      from: 4000 BCE
+      to: 900
+      area: [[32.1135, 118.7440], [32.1050, 118.7420], [32.0990, 118.7365], [32.0935, 118.7360], [32.0880, 118.7395], [32.0820, 118.7405], [32.0760, 118.7385],
+             [32.0700, 118.7410], [32.0640, 118.7440], [32.0570, 118.7455], [32.0510, 118.7465], [32.0460, 118.7495], [32.0420, 118.7520], [32.0380, 118.7525],
+             [32.0330, 118.7560], [32.0280, 118.7575], [32.0200, 118.7580], [32.0120, 118.7570], [32.0030, 118.7540], [31.9940, 118.7490], [31.9850, 118.7330],
+             [31.9760, 118.7120], [31.9680, 118.6850], [31.9640, 118.6600], [31.9750, 118.6560], [32.0000, 118.6560], [32.0400, 118.6780], [32.0700, 118.7000],
+             [32.0900, 118.7150], [32.1050, 118.7280], [32.1135, 118.7380]]
+    # Li Bai's White Egret Islet, which split the river in two.
+    - {name: White Egret Islet, land: true, from: 4000 BCE, to: 900, area: [[32.0420, 118.7330], [32.0380, 118.7400], [32.0300, 118.7420], [32.0240, 118.7380], [32.0280, 118.7310], [32.0360, 118.7290]]}
+    - name: Yangtze before 1400
+      from: 900
+      to: 1400
+      area: [[32.1135, 118.7430], [32.1040, 118.7370], [32.0960, 118.7330], [32.0900, 118.7310], [32.0840, 118.7320], [32.0780, 118.7330], [32.0700, 118.7350],
+             [32.0600, 118.7365], [32.0500, 118.7380], [32.0400, 118.7395], [32.0300, 118.7400], [32.0200, 118.7390], [32.0100, 118.7370], [32.0000, 118.7320],
+             [31.9900, 118.7220], [31.9800, 118.7080], [31.9720, 118.6900], [31.9680, 118.6700], [31.9640, 118.6600], [31.9750, 118.6560], [32.0000, 118.6560],
+             [32.0400, 118.6780], [32.0700, 118.7000], [32.0900, 118.7150], [32.1050, 118.7280], [32.1135, 118.7380]]
+    - {name: Sandbanks of Jiangxinzhou, land: true, from: 900, to: 1400, area: [[32.0300, 118.6850], [32.0350, 118.6950], [32.0250, 118.7020], [32.0100, 118.6980], [32.0050, 118.6880], [32.0150, 118.6830]]}
+    - {name: Sandbanks of Jiangxinzhou, land: true, from: 900, to: 1400, area: [[32.0550, 118.6950], [32.0600, 118.7050], [32.0500, 118.7080], [32.0450, 118.7000]]}
+    - name: Yangtze before 1800
+      from: 1400
+      to: 1800
+      area: [[32.1135, 118.7425], [32.1000, 118.7340], [32.0920, 118.7300], [32.0850, 118.7280], [32.0750, 118.7260], [32.0650, 118.7230], [32.0550, 118.7225],
+             [32.0450, 118.7220], [32.0350, 118.7190], [32.0250, 118.7160], [32.0150, 118.7120], [32.0050, 118.7070], [31.9950, 118.7000], [31.9850, 118.6880],
+             [31.9760, 118.6750], [31.9680, 118.6640], [31.9640, 118.6600], [31.9750, 118.6560], [32.0000, 118.6560], [32.0400, 118.6780], [32.0700, 118.7000],
+             [32.0900, 118.7150], [32.1050, 118.7280], [32.1135, 118.7380]]
+    - name: Islands of Jiangxinzhou
+      land: true
+      from: 1400
+      to: 1800
+      area: [[32.0600, 118.6950], [32.0650, 118.7080], [32.0550, 118.7130], [32.0450, 118.7080], [32.0350, 118.7050], [32.0200, 118.7020], [32.0000, 118.6950],
+             [31.9900, 118.6800], [31.9920, 118.6700], [32.0100, 118.6750], [32.0300, 118.6850], [32.0450, 118.6900]]
+
+# The towns before the Ming, with the share of their lots that were built on in each year. Between two years the share
+# runs straight, and a place belongs to the first town that holds it. `style` is how their houses looked (fabric.py).
+ancient:
+  - name: Beiyinyangying
+    style: hut
+    lot: 160
+    levels: [[4000 BCE, 0.35], [3500 BCE, 0.45], [3000 BCE, 0.3], [2950 BCE, 0]]
+    area: [[32.0585, 118.7695], [32.0585, 118.7718], [32.0601, 118.7718], [32.0601, 118.7695]]
+  # The fort that Fan Li built for Yue by tradition in 472 BCE, outside today's Zhonghua Gate.
+  - name: Yuecheng
+    lot: 300
+    levels: [[472 BCE, 0.25], [333 BCE, 0.35], [221 BCE, 0.3], [212, 0.25], [400, 0.15], [589, 0.1], [600, 0]]
+    area: [[32.0090, 118.7712], [32.0090, 118.7740], [32.0110, 118.7740], [32.0110, 118.7712]]
+  # The palace city of Jiankang. Where it lay is debated; this is the place most digs point to.
+  - name: Palace of Jiankang
+    style: palace
+    lot: 1300
+    levels: [[229, 0], [240, 0.3], [280, 0.2], [330, 0.55], [548, 0.55], [550, 0.15], [557, 0.45], [589, 0.45], [590, 0], [920, 0], [940, 0.35], [1129, 0.3], [1140, 0.35], [1368, 0.35]]
+    area: [[32.0400, 118.7890], [32.0400, 118.8000], [32.0500, 118.8000], [32.0500, 118.7890]]
+  - name: Stone City
+    levels: [[333 BCE, 0.1], [212, 0.3], [280, 0.35], [589, 0.35], [600, 0.3], [700, 0.15], [920, 0.05], [1000, 0]]
+    area: [[32.0500, 118.7480], [32.0500, 118.7590], [32.0605, 118.7590], [32.0605, 118.7480]]
+  - name: Qinhuai
+    levels: [[300 BCE, 0.03], [212, 0.12], [280, 0.3], [317, 0.45], [420, 0.6], [540, 0.7], [548, 0.3], [557, 0.5], [589, 0.35], [600, 0.2], [750, 0.3], [920, 0.55],
+             [975, 0.6], [1129, 0.4], [1140, 0.6], [1356, 0.55], [1368, 0.55]]
+    area: [[32.0160, 118.7650], [32.0160, 118.7970], [32.0340, 118.7970], [32.0340, 118.7650]]
+  - name: Jiankang
+    levels: [[229, 0.05], [260, 0.3], [280, 0.2], [317, 0.45], [420, 0.6], [540, 0.7], [548, 0.3], [557, 0.5], [589, 0.5], [592, 0.03], [920, 0.05], [940, 0.35],
+             [1129, 0.3], [1140, 0.4], [1368, 0.4]]
+    area: [[32.0340, 118.7810], [32.0340, 118.8050], [32.0580, 118.8050], [32.0580, 118.7810]]
+  - name: West of the Southern Tang city
+    levels: [[212, 0.05], [317, 0.2], [540, 0.35], [589, 0.1], [700, 0.1], [920, 0.4], [1100, 0.5], [1368, 0.5]]
+    area: [[32.0340, 118.7650], [32.0340, 118.7810], [32.0520, 118.7810], [32.0520, 118.7650]]
+  - name: Changgan
+    levels: [[400 BCE, 0.05], [212, 0.2], [317, 0.5], [500, 0.6], [548, 0.3], [560, 0.45], [589, 0.2], [700, 0.3], [937, 0.5], [1100, 0.55], [1368, 0.45]]
+    area: [[32.0040, 118.7680], [32.0040, 118.7900], [32.0150, 118.7900], [32.0150, 118.7680]]
+
+  # Houses along the roads and rivers outside the walls. The edge that they thin out towards is that of the towns above.
+  - name: Suburbs of Jiankang
+    suburbs: true
+    levels: [[212, 0], [280, 0.02], [420, 0.04], [540, 0.055], [548, 0.02], [589, 0.025], [600, 0.005], [920, 0.02], [975, 0.035], [1129, 0.02], [1140, 0.03],
+             [1368, 0.025]]
+    area: [[31.9900, 118.7400], [31.9900, 118.8250], [32.0800, 118.8250], [32.0800, 118.7400]]
+# The quarters since the Ming, in the same way. In the lanes of the quarters that `stays`, an older house stands until
+# today where today's map has none. The Taiping war emptied much of the city from 1853 to 1864, and the Japanese army
+# burned about a third of it in December 1937.
+towns:
+  - name: Imperial city of the Ming
+    style: palace
+    lot: 1300
+    levels: [[1366, 0], [1370, 0.45], [1421, 0.4], [1645, 0.3], [1853, 0.35], [1864, 0.05], [1930, 0.15], [1950, 0.2], [2000, 0.2]]
+    area: [[32.0300, 118.8000], [32.0300, 118.8250], [32.0510, 118.8250], [32.0510, 118.8000]]
+  - name: Yihe Road
+    style: legation
+    lot: 900
+    levels: [[1929, 0], [1933, 0.25], [1937, 0.35], [2000, 0.3]]
+    area: [[32.0600, 118.7560], [32.0600, 118.7720], [32.0700, 118.7720], [32.0700, 118.7560]]
+  # All the rest within the Ming walls. Its houses crowd the south around the Qinhuai (`core`, how strongly) and thin out
+  # towards the north, whose fields and ponds lasted until the 1930s. In the lanes of `stays` an older house stands
+  # until today where today's map has none.
+  - name: Walled city
+    within: ming
+    core: 0.45
+    stays: [[32.0140, 118.7620], [32.0140, 118.8000], [32.0400, 118.8000], [32.0400, 118.7620]]
+    levels: [[1368, 0.3], [1421, 0.42], [1640, 0.48], [1645, 0.42], [1700, 0.5], [1853, 0.52], [1854, 0.25], [1864, 0.15], [1880, 0.26], [1900, 0.34],
+             [1927, 0.4], [1937, 0.52], [1938, 0.36], [1950, 0.5], [1990, 0.45], [2010, 0.3]]
+    area: [[32.0000, 118.7300], [32.0000, 118.8300], [32.1100, 118.8300], [32.1100, 118.7300]]
+  - name: Xiaguan
+    outside: 40
+    levels: [[1800, 0.05], [1858, 0.1], [1899, 0.3], [1910, 0.55], [1937, 0.55], [1938, 0.2], [1950, 0.55], [1990, 0.45]]
+    area: [[32.0850, 118.7240], [32.0850, 118.7420], [32.1080, 118.7420], [32.1080, 118.7240]]
+  - name: Outside Zhonghua Gate
+    outside: 40
+    stays: true
+    levels: [[1368, 0.4], [1853, 0.5], [1856, 0.1], [1880, 0.3], [1937, 0.5], [1990, 0.5]]
+    area: [[32.0000, 118.7650], [32.0000, 118.7950], [32.0160, 118.7950], [32.0160, 118.7650]]
+  - name: Outside Shuixi Gate
+    outside: 40
+    levels: [[1500, 0.05], [1700, 0.2], [1853, 0.25], [1864, 0.1], [1900, 0.3], [1980, 0.2]]
+    area: [[32.0200, 118.7440], [32.0200, 118.7650], [32.0420, 118.7650], [32.0420, 118.7440]]
+  # Houses along the roads out of the gates and the river, more of them in the south.
+  - name: Suburbs of the Ming
+    suburbs: true
+    core: 0.6
+    outside: 40
+    levels: [[1368, 0.02], [1421, 0.03], [1853, 0.035], [1864, 0.012], [1900, 0.025], [1937, 0.045], [1950, 0.05], [1990, 0.03]]
+    area: [[31.9950, 118.7250], [31.9950, 118.8400], [32.1100, 118.8400], [32.1100, 118.7250]]
+
+# The hills inside and around the walls, on which nobody built before today: OpenStreetMap's parks on them, or circles.
+hills:
+  - {name: Qingliang Hill, osm: w62114524}
+  - {name: Wutai Hill, at: [32.0505, 118.7672], radius: 200}
+  - {name: Jilong Hill, osm: w91828655}
+  - {name: Jiuhua Hill, osm: w91828656}
+  - {name: Fugui Hill, at: [32.0580, 118.8130], radius: 220}
+  - {name: Gulin, osm: w89638712}
+  - {name: Lion Hill, at: [32.0965, 118.7440], radius: 280}
+  - {name: Ma'an Hill, at: [32.0700, 118.7560], radius: 150}
+
+# The heart of the city in every age since Jiankang: the inner Qinhuai from the east water gate to the west, and the
+# streets north of it to Sanshan Street and Chengxian Street. Houses grew out from here.
+core:
+  - [[32.0222, 118.7990], [32.0215, 118.7930], [32.0212, 118.7860], [32.0190, 118.7820], [32.0170, 118.7780], [32.0180, 118.7720], [32.0210, 118.7670],
+     [32.0260, 118.7640]]
+  - [[32.0212, 118.7860], [32.0280, 118.7850], [32.0350, 118.7840]]
+  - [[32.0180, 118.7720], [32.0260, 118.7740], [32.0330, 118.7760]]
+
+# Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
+# size and shape. How many there were, and how large, is a guess.
+villages:
+  - {name: Xiaolingwei, at: [32.0350, 118.8570], radius: 220, levels: [[1383, 0], [1390, 0.5], [1853, 0.6], [1864, 0.3], [1900, 0.5], [1950, 0.7], [1990, 0.4]]}
+  - {name: Jiangdongmen, at: [32.0370, 118.7460], radius: 180, levels: &old [[900, 0], [1100, 0.2], [1368, 0.35], [1853, 0.5], [1864, 0.3], [1900, 0.5], [1950, 0.6], [1990, 0.4]]}
+  - {name: Shangxinhe, at: [32.0300, 118.7230], radius: 220, levels: [[1500, 0], [1600, 0.3], [1853, 0.6], [1864, 0.3], [1900, 0.5], [1950, 0.6], [1990, 0.4]]}
+  - {name: Sanchahe, at: [32.0760, 118.7360], radius: 180, levels: *old}
+  - {name: Andemen, at: [31.9840, 118.7620], radius: 180, levels: *old}
+  - {name: Huashenmiao, at: [31.9860, 118.7720], radius: 160, levels: *old}
+  - {name: Tiexinqiao, at: [31.9720, 118.7700], radius: 170, levels: *old}
+  - {name: Xishanqiao, at: [31.9630, 118.7400], radius: 170, levels: *old}
+  - {name: Shangfangmen, at: [31.9930, 118.8450], radius: 180, levels: *old}
+  - {name: Gaoqiaomen, at: [32.0040, 118.8620], radius: 160, levels: *old}
+  - {name: Majiajie, at: [32.0150, 118.8380], radius: 160, levels: *old}
+  - {name: Hongshan, at: [32.0890, 118.8030], radius: 170, levels: *old}
+  - {name: Suojincun, at: [32.0800, 118.8150], radius: 170, levels: *old}
+  - {name: Maigaoqiao, at: [32.1080, 118.8100], radius: 180, levels: *old}
+  - {name: Mufu, at: [32.1150, 118.7720], radius: 170, levels: *old}
+  - {name: Baota Bridge, at: [32.1050, 118.7600], radius: 150, levels: *old}
+  - {name: Maqun, at: [32.0600, 118.8900], radius: 200, levels: *old}
+  - {name: Ximazhuang, at: [32.0950, 118.8700], radius: 160, levels: *old}
+  - {name: Yingtianxiang, at: [32.0050, 118.8150], radius: 150, levels: *old}
+  - {name: Qiqiaoweng, at: [32.0200, 118.8150], radius: 140, levels: *old}
+  - {name: Yuhuacun, at: [31.9960, 118.7900], radius: 160, levels: *old}
+  - {name: Pukou, at: [32.0960, 118.6920], radius: 220, levels: [[1400, 0], [1600, 0.2], [1853, 0.4], [1864, 0.2], [1911, 0.6], [1950, 0.7], [1990, 0.5]]}
+  - {name: Taishan, at: [32.1300, 118.7050], radius: 180, levels: *old}
+  - {name: Hexi farms, at: [32.0150, 118.7350], radius: 160, levels: [[1500, 0], [1650, 0.25], [1853, 0.4], [1864, 0.2], [1900, 0.4], [1950, 0.5], [1995, 0]]}
+  - {name: Jiangxinzhou, at: [32.0250, 118.6880], radius: 200, levels: [[1820, 0], [1880, 0.3], [1950, 0.5], [1995, 0.4]]}
+  - {name: Lingyuan, at: [32.0430, 118.8580], radius: 140, levels: *old}
+  - {name: Taipingmen, at: [32.0660, 118.8140], radius: 140, levels: [[1400, 0], [1500, 0.3], [1853, 0.4], [1864, 0.15], [1950, 0.4], [1990, 0.2]]}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The old city of the south and the quarter outside Zhonghua Gate.
+      - [[32.0000, 118.7650], [32.0000, 118.7950], [32.0140, 118.7950], [32.0250, 118.7990], [32.0525, 118.8000], [32.0525, 118.7620], [32.0140, 118.7620]]
+      - [[32.0850, 118.7240], [32.0850, 118.7400], [32.1080, 118.7400], [32.1080, 118.7240]]
+  - year: 1949
+    areas:
+      - [[32.0525, 118.7550], [32.0525, 118.8000], [32.0700, 118.8000], [32.0700, 118.7550]]
+      - [[32.0300, 118.8000], [32.0300, 118.8250], [32.0510, 118.8250], [32.0510, 118.8000]]
+      - [[32.0700, 118.7400], [32.0700, 118.7800], [32.0950, 118.7800], [32.0950, 118.7400]]
+  - year: 1965
+    areas:
+      - [[32.0200, 118.7400], [32.0200, 118.7620], [32.0600, 118.7620], [32.0600, 118.7400]]
+      - [[32.0850, 118.7700], [32.0850, 118.8050], [32.1100, 118.8050], [32.1100, 118.7700]]
+      - [[31.9900, 118.7600], [31.9900, 118.8000], [32.0000, 118.8000], [32.0000, 118.7600]]
+  - year: 1980
+    areas:
+      - [[31.9900, 118.7350], [32.1100, 118.7350], [32.1100, 118.8300], [31.9900, 118.8300]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  # The palace's courts, inside its walls as palace.py draws them.
+  - {name: Courts of the Ming palace, from: 1368, to: 1645, palace: true}
+  - {name: Way to the Ming palace, from: 1368, to: 1645, area: [[32.0250, 118.8115], [32.0250, 118.8133], [32.0388, 118.8133], [32.0388, 118.8115]]}
+  - {name: Court of the palace of Jiankang, from: 330, to: 589, area: [[32.0440, 118.7925], [32.0440, 118.7960], [32.0500, 118.7960], [32.0500, 118.7925]]}
+  - {name: Xinjiekou, from: 1930, to: now, area: [[32.0425, 118.7825], [32.0425, 118.7850], [32.0445, 118.7850], [32.0445, 118.7825]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Ming Xiaoling, spread: 140, from: 1383, to: now, area: [[32.0470, 118.8280], [32.0470, 118.8440], [32.0680, 118.8440], [32.0680, 118.8280]]}
+  - {name: Sun Yat-sen Mausoleum, spread: 120, from: 1929, to: now, area: [[32.0540, 118.8450], [32.0540, 118.8520], [32.0660, 118.8520], [32.0660, 118.8450]]}
+  - {name: Linggu Temple, spread: 120, from: 1381, to: now, area: [[32.0550, 118.8560], [32.0550, 118.8680], [32.0640, 118.8680], [32.0640, 118.8560]]}
+  - {name: Zhan Garden, spread: 160, from: 1370, to: now, area: [[32.0222, 118.7788], [32.0222, 118.7810], [32.0238, 118.7810], [32.0238, 118.7788]]}
+  - {name: Islands of Xuanwu Lake, spread: 180, from: 1909, to: now, area: [[32.0680, 118.7850], [32.0680, 118.8000], [32.0820, 118.8000], [32.0820, 118.7850]]}
+  - {name: Garden of Mochou Lake, spread: 200, from: 1871, to: now, area: [[32.0340, 118.7540], [32.0340, 118.7620], [32.0420, 118.7620], [32.0420, 118.7540]]}
+  - {name: Yuhuatai, spread: 150, from: 1950, to: now, area: [[31.9940, 118.7700], [31.9940, 118.7820], [32.0060, 118.7820], [32.0060, 118.7700]]}
+  - {name: Garden of Bao'en Temple, spread: 220, from: 1412, to: 1856, area: [[32.0090, 118.7760], [32.0090, 118.7805], [32.0130, 118.7805], [32.0130, 118.7760]]}
+  - {name: Hualin Garden of the Liang, spread: 240, from: 450, to: 589, area: [[32.0520, 118.7900], [32.0520, 118.7990], [32.0580, 118.7990], [32.0580, 118.7900]]}
+
+# Palaces and temples whose halls of today are old or built in the old way. Outlines inside get the year and the look
+# given here (modern.py).
+halls:
+  - {name: Presidential Palace, year: 1870, style: siheyuan, area: [[32.0445, 118.7905], [32.0445, 118.7945], [32.0485, 118.7945], [32.0485, 118.7905]]}
+  - {name: Chaotian Palace, year: 1866, style: siheyuan, area: [[32.0352, 118.7685], [32.0352, 118.7718], [32.0388, 118.7718], [32.0388, 118.7685]]}
+  - {name: Confucius Temple, year: 1986, style: siheyuan, area: [[32.0215, 118.7825], [32.0215, 118.7855], [32.0235, 118.7855], [32.0235, 118.7825]]}
+  - {name: Zhan Garden, year: 1866, style: siheyuan, area: [[32.0222, 118.7788], [32.0222, 118.7810], [32.0238, 118.7810], [32.0238, 118.7788]]}
+  - {name: Jiming Temple, year: 1983, style: siheyuan, area: [[32.0620, 118.7890], [32.0620, 118.7915], [32.0640, 118.7915], [32.0640, 118.7890]]}
+  - {name: Linggu Temple, year: 1867, style: siheyuan, area: [[32.0570, 118.8610], [32.0570, 118.8650], [32.0600, 118.8650], [32.0600, 118.8610]]}
+  - {name: Ming Xiaoling, year: 1873, style: palatial, area: [[32.0560, 118.8330], [32.0560, 118.8365], [32.0600, 118.8365], [32.0600, 118.8330]]}
+  - {name: Sun Yat-sen Mausoleum, year: 1929, style: siheyuan, area: [[32.0540, 118.8470], [32.0540, 118.8500], [32.0650, 118.8500], [32.0650, 118.8470]]}
+  - {name: Ginling College, year: 1923, style: siheyuan, area: [[32.0540, 118.7615], [32.0540, 118.7665], [32.0575, 118.7665], [32.0575, 118.7615]]}
+  - {name: Jinghai Temple, year: 1988, style: siheyuan, area: [[32.0935, 118.7385], [32.0935, 118.7405], [32.0950, 118.7405], [32.0950, 118.7385]]}
+  - {name: Lanes of Fuzimiao, year: 1986, style: siheyuan, area: [[32.0190, 118.7800], [32.0190, 118.7890], [32.0250, 118.7890], [32.0250, 118.7800]]}
+
+walls:
+  # The Ming walls are made in nanjing/__init__.py from OpenStreetMap's line of their whole ring: what stands of them
+  # from `from` until now, and what was pulled down until `gone`. They were 14 to 21 metres high.
+  - {name: Ming city walls, ming: true, from: 1386, gone: 1956, width: 14, height: 18, surface: greybrick, merlons: 3}
+  # The yards behind Zhonghua Gate, with two gates between them.
+  - {name: Yards of Zhonghua Gate, from: 1386, to: now, width: 10, height: 20, surface: greybrick,
+     points: [[32.01460, 118.77587], [32.01530, 118.77587], [32.01530, 118.77713], [32.01460, 118.77713]]}
+  - {name: Yards of Zhonghua Gate, from: 1386, to: now, width: 8, height: 18, surface: greybrick, points: [[32.01487, 118.77587], [32.01487, 118.77713]]}
+  - {name: Yards of Zhonghua Gate, from: 1386, to: now, width: 8, height: 18, surface: greybrick, points: [[32.01510, 118.77587], [32.01510, 118.77713]]}
+  # Drawn after the plan of Beijing's palace, which copied it (palace.py).
+  - {name: Walls of the Ming palace, from: 1368, to: 1700, width: 6, height: 9, surface: red, palace: true}
+  - {name: Walls of the imperial city, from: 1370, to: 1912, width: 5, height: 7, surface: red,
+     points: [[32.0300, 118.8000], [32.0300, 118.8250], [32.0510, 118.8250], [32.0510, 118.8000], [32.0300, 118.8000]]}
+  # The ramparts of earth around the outer city, about 60 km long, of which only the gates were of brick. Their line is a guess.
+  - {name: Outer walls of the Ming, from: 1390, to: 1900, width: 22, height: 7, surface: bank,
+     points: [[32.1250, 118.7700], [32.1230, 118.8000], [32.1200, 118.8300], [32.1170, 118.8550], [32.1100, 118.8800], [32.1000, 118.9050], [32.0750, 118.9200],
+              [32.0500, 118.9050], [32.0250, 118.8850], [32.0000, 118.8650], [31.9850, 118.8400], [31.9780, 118.8100], [31.9760, 118.7800], [31.9820, 118.7600],
+              [31.9950, 118.7450], [32.0150, 118.7350], [32.0380, 118.7330]]}
+  - {name: Outer walls of the Ming, from: 1900, to: now, width: 24, height: 3, surface: bank,
+     points: [[32.1200, 118.8300], [32.1170, 118.8550], [32.1100, 118.8800], [32.1000, 118.9050]]}
+  # The ring wall around the mound of the Xiaoling, about a kilometre round.
+  - {name: Treasure Wall of the Xiaoling, from: 1383, to: now, width: 4, height: 6, surface: greybrick,
+     points: [[32.0612, 118.8346], [32.0617, 118.8328], [32.0630, 118.8315], [32.0648, 118.8311], [32.0665, 118.8318], [32.0676, 118.8334], [32.0679, 118.8353],
+              [32.0672, 118.8372], [32.0658, 118.8384], [32.0640, 118.8388], [32.0623, 118.8381], [32.0614, 118.8366], [32.0612, 118.8346]]}
+  # The walls of the Southern Tang of about 920, which the Song and the Yuan kept. The Ming built theirs on the south and
+  # west walls, and pulled down the rest.
+  - {name: Walls of Jinling, from: 920, to: 1386, width: 12, height: 9, surface: greybrick,
+     points: [[32.0252, 118.7942], [32.0215, 118.7905], [32.0175, 118.7860], [32.0150, 118.7800], [32.0144, 118.7765], [32.0150, 118.7700], [32.0170, 118.7650],
+              [32.0200, 118.7625], [32.0275, 118.7630], [32.0350, 118.7640], [32.0410, 118.7626]]}
+  - {name: Walls of Jinling, from: 920, to: 1366, width: 12, height: 9, surface: greybrick,
+     points: [[32.0410, 118.7626], [32.0470, 118.7640], [32.0525, 118.7680], [32.0530, 118.7750], [32.0528, 118.7850], [32.0525, 118.7970], [32.0450, 118.7985],
+              [32.0380, 118.7990], [32.0310, 118.7975], [32.0252, 118.7942]]}
+  # Jiankang had fences of bamboo at first, walls of earth under the Eastern Jin and of brick from 480. Their line is a guess.
+  - {name: Walls of Jiankang, from: 330, to: 480, width: 10, height: 7, surface: earth,
+     points: [[32.0340, 118.7810], [32.0340, 118.8050], [32.0580, 118.8050], [32.0580, 118.7810], [32.0340, 118.7810]]}
+  - {name: Walls of Jiankang, from: 480, to: 589, width: 10, height: 9, surface: greybrick,
+     points: [[32.0340, 118.7810], [32.0340, 118.8050], [32.0580, 118.8050], [32.0580, 118.7810], [32.0340, 118.7810]]}
+  - {name: Walls of the palace of Jiankang, from: 330, to: 589, width: 8, height: 9, surface: red,
+     points: [[32.0400, 118.7890], [32.0400, 118.8000], [32.0500, 118.8000], [32.0500, 118.7890], [32.0400, 118.7890]]}
+  - {name: Stone City, from: 212, to: 900, width: 12, height: 8, surface: earth,
+     points: [[32.0500, 118.7480], [32.0500, 118.7590], [32.0605, 118.7590], [32.0605, 118.7480], [32.0500, 118.7480]]}
+  - {name: Ruins of Stone City, from: 900, to: 1386, width: 16, height: 3, surface: bank,
+     points: [[32.0500, 118.7590], [32.0605, 118.7590], [32.0605, 118.7480]]}
+  - {name: Yuecheng, from: 472 BCE, to: 300, width: 8, height: 5, surface: earth,
+     points: [[32.0088, 118.7710], [32.0088, 118.7742], [32.0112, 118.7742], [32.0112, 118.7710], [32.0088, 118.7710]]}
+
+bridges: []
+# The bridges over the Yangtze, named as OpenStreetMap names their roads, and the years they opened.
+bridge_years: {南京长江大桥: 1968, 南京江心洲长江大桥: 2020}
+aqueducts: []
+
+# The main streets before today's, which follow most of them.
+streets:
+  - {name: Imperial way of Jiankang, from: 330, to: 589, width: 20, surface: earth, points: [[32.0420, 118.7943], [32.0360, 118.7925], [32.0305, 118.7900], [32.0285, 118.7890]]}
+  - {name: Imperial way of the Southern Tang, from: 937, to: now, width: 18, surface: stone, points: [[32.0355, 118.7835], [32.0300, 118.7815], [32.0230, 118.7790], [32.0160, 118.7768]]}
+  - {name: Road to Changgan, from: 212, to: now, width: 8, surface: earth, points: [[32.0141, 118.7765], [32.0090, 118.7762], [32.0040, 118.7758], [31.9980, 118.7745]]}
+  - {name: Imperial way of the Ming, from: 1368, to: now, width: 22, surface: stone, points: [[32.0385, 118.8124], [32.0330, 118.8122], [32.0280, 118.8116], [32.0245, 118.8105]]}
+  - {name: Sacred Way of the Xiaoling, from: 1383, to: now, width: 6, surface: stone,
+     points: [[32.0437, 118.8415], [32.0481, 118.8380], [32.0488, 118.8382], [32.0500, 118.8352], [32.0510, 118.8325], [32.0525, 118.8308], [32.0540, 118.8320],
+              [32.0552, 118.8340], [32.0570, 118.8346], [32.0582, 118.8346], [32.0606, 118.8346]]}
+  - {name: Way to the Sun Yat-sen Mausoleum, from: 1929, to: now, width: 24, surface: stone, points: [[32.0544, 118.8487], [32.0585, 118.8486], [32.0622, 118.8484], [32.0644, 118.8483]]}
+  - {name: Zhongshan Road, from: 1929, to: now, width: 30, surface: stone,
+     points: [[32.0895, 118.7295], [32.0887, 118.7417], [32.0800, 118.7560], [32.0700, 118.7690], [32.0605, 118.7790], [32.0500, 118.7830], [32.0430, 118.7840]]}
+  - {name: Zhongshan East Road, from: 1931, to: now, width: 30, surface: stone, points: [[32.0430, 118.7840], [32.0425, 118.7960], [32.0415, 118.8100], [32.0408, 118.8221]]}
+  - {name: Road to the river, from: 1400, to: 1929, width: 8, surface: earth, points: [[32.0937, 118.7424], [32.0940, 118.7380], [32.0945, 118.7320]]}
+  - {name: Main street of the Ming north, from: 1368, to: now, width: 12, surface: earth, points: [[32.0605, 118.7790], [32.0525, 118.7810], [32.0430, 118.7840], [32.0355, 118.7835]]}
+
+# Names on the map.
+quarters:
+  - {name: Yangtze, at: [32.0700, 118.7080], kind: water, from: 4000 BCE, to: now}
+  - {name: Xuanwu Lake, at: [32.0760, 118.7960], kind: water, from: 4000 BCE, to: 1075}
+  - {name: Xuanwu Lake, at: [32.0760, 118.7960], kind: water, from: 1290, to: now}
+  - {name: Yanque Lake, at: [32.0420, 118.8170], kind: water, from: 4000 BCE, to: 1366}
+  - {name: Mochou Lake, at: [32.0378, 118.7574], kind: water, from: 900, to: now}
+  - {name: Qinhuai, at: [32.0225, 118.7840], kind: water, from: 4000 BCE, to: now}
+  - {name: Purple Mountain, at: [32.0700, 118.8600], kind: hill, from: 4000 BCE, to: now}
+  - {name: Qingliang Hill, at: [32.0545, 118.7560], kind: hill, from: 4000 BCE, to: now}
+  - {name: Lion Hill, at: [32.0960, 118.7430], kind: hill, from: 4000 BCE, to: now}
+  - {name: Yuhuatai, at: [32.0000, 118.7770], kind: hill, from: 4000 BCE, to: now}
+  - {name: Jilong Hill, at: [32.0610, 118.7860], kind: hill, from: 4000 BCE, to: now}
+  - {name: Mufu Mountain, at: [32.1250, 118.7920], kind: hill, from: 4000 BCE, to: now}
+  - {name: White Egret Islet, at: [32.0330, 118.7360], kind: water, from: 4000 BCE, to: 900}
+  - {name: Jiangxinzhou, at: [32.0220, 118.6900], kind: quarter, from: 1800, to: now}
+  - {name: Yuecheng, at: [32.0100, 118.7726], kind: quarter, from: 472 BCE, to: 300}
+  - {name: Stone City, at: [32.0553, 118.7535], kind: quarter, from: 212, to: 1000}
+  - {name: Jianye, at: [32.0460, 118.7930], kind: quarter, from: 229, to: 313}
+  - {name: Jiankang, at: [32.0460, 118.7930], kind: quarter, from: 313, to: 589}
+  - {name: Changgan, at: [32.0090, 118.7800], kind: quarter, from: 300, to: now}
+  - {name: Wuyi Lane, at: [32.0213, 118.7856], kind: quarter, from: 317, to: now}
+  - {name: Jinling, at: [32.0330, 118.7800], kind: quarter, from: 920, to: 1368}
+  - {name: Palace city, at: [32.0430, 118.8124], kind: quarter, from: 1368, to: 1645}
+  - {name: Manchu city, at: [32.0400, 118.8200], kind: quarter, from: 1645, to: 1911}
+  - {name: Minggugong, at: [32.0400, 118.8150], kind: quarter, from: 1911, to: now}
+  - {name: Fuzimiao, at: [32.0215, 118.7830], kind: quarter, from: 1034, to: now}
+  - {name: Xinjiekou, at: [32.0425, 118.7840], kind: quarter, from: 1930, to: now}
+  - {name: Gulou, at: [32.0600, 118.7790], kind: quarter, from: 1382, to: now}
+  - {name: Xiaguan, at: [32.0950, 118.7310], kind: quarter, from: 1800, to: now}
+  - {name: Yihe Road, at: [32.0650, 118.7640], kind: quarter, from: 1933, to: now}
+  - {name: Hexi, at: [32.0150, 118.7250], kind: quarter, from: 2000, to: now}
+  - {name: Pukou, at: [32.0960, 118.6920], kind: quarter, from: 1600, to: now}
+  - {name: Xiaolingwei, at: [32.0350, 118.8570], kind: quarter, from: 1390, to: now}
+  - {name: Nanjing South, at: [31.9700, 118.7930], kind: quarter, from: 2011, to: now}
+  - {name: Jiangdongmen, at: [32.0370, 118.7460], kind: quarter, from: 1100, to: now}

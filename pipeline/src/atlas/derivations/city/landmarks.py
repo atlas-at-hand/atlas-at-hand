@@ -321,7 +321,7 @@ def top(shape: dict) -> float:
     # One minaret, or a pyramid of tiles over a tomb, as in Fez.
     highs += [shape[key].get("height", shape[key].get("top", 0)) for key in ("minaret", "pyramid") if isinstance(shape.get(key), dict)]
     # Minarets and towers given by their height only, as in Delhi.
-    highs += [shape[key] for key in ("minarets", "towers") if isinstance(shape.get(key), (int, float))]
+    highs += [shape[key] for key in ("minarets", "towers", "corners") if isinstance(shape.get(key), (int, float))]
     if isinstance(shape.get("towers"), list):
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
