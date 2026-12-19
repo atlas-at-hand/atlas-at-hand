@@ -53,6 +53,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "campanile",
          "pharos", "tilted",
          "khmer",
+         "motherland", "rainbow",
          "degah", "stupa", "shikhara"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.

@@ -307,7 +307,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - ČÚZK's terrain model DMR 5G, CC BY 4.0, from its ImageServer (`exportImage`) in S-JTSK (EPSG:5514), whose coordinates are negative. Asking for more than about ten million cells at once gives HTTP 500, so the city's square comes in two halves that meet edge to edge. Read them as one grid: two rasters that only touch leave a seam of missing cells between them.
 
-### openstreetmap-kansai-2026
+### openstreetmap-malopolskie-2026
+
+- The Lesser Poland Voivodeship from Geofabrik, as it was on 1 January 2026. Kraków's 26 km square holds the whole city with Wieliczka. Most outlines were traced from GUGiK's orthophotos and building layer, so nearly every house is there, but few have a year or floors. Its quarters are relations with `admin_level=11` (Przegorzały r3229676 and so on), and the Planty are one park shaped like a C, with no hole for the Old Town.
+
+### gugik-nmt-krakow
+
+- GUGiK's terrain model NMT, CC BY 4.0 on dane.gov.pl (dataset 2027). Publications must say "Opracowano na podstawie materiałów państwowego zasobu geodezyjnego i kartograficznego".
+- The coverage service (WCS `DTM_PL-KRON86-NH_TIFF`) had gaps over about 70 percent of Kraków in December 2026. The atlas takes the sheets instead: the WFS sheet index (`.../NumerycznyModelTerenuEVRF2007/WFS/Skorowidze`, a layer per year `SkorowidzNMT2018` to `SkorowidzNMT2026`) gives each sheet's year, source and `url_do_pobrania` on opendata.geoportal.gov.pl.
+- The index mixes two sheet names for the same ground: `7.xxx` sheets of the old local grid and `M-34-...` sheets of the 1:5000 grid of PL-1992. Only the M-34 sheets cover the whole city; take the newest laser-scanned one of each.
+- The sheets are ARC/INFO ASCII grids of 1 metre, each about 2.5 km square and several million cells as text. Their cell corners lie on half metres (x 553000.5 and so on), so a 5 metre average must start half a metre in, or two sheets meet with a seam. `importers/gugik_nmt.py` averages each sheet while fetching and keeps a GeoTIFF of 5 metres.
+
+
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
@@ -468,6 +479,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-cambodia-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.
+
+### openstreetmap-ukraine-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
+- Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.
 
 ### openstreetmap-nepal-2026
 
