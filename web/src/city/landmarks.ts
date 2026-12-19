@@ -35,6 +35,7 @@ import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
 import { degah, shikhara, stupa } from './kathmandu';
+import { sahel } from './timbuktu';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -245,6 +246,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'degah': return degah(out, shape, look);
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
+    case 'sahel': return sahel(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
