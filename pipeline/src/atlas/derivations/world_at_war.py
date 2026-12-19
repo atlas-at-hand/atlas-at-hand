@@ -339,6 +339,8 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         "states": f"{record.id}/states.json",
         # By ISO code: the middle of the country's land, and its width and height in km.
         "countries": {code: place[1:] if len(place) == 5 else None for code, place in borders["countries"].items()},
+        # By ISO code: the world region World at War lists the country under, such as "europe".
+        "country_regions": {code: place[0] for code, place in borders["countries"].items()},
         "commanders": [
             {"id": c["id"], "name": c["name"], "born": source.key_year(c["b"]), "died": source.key_year(c["d"])}
             for c in borders["commanders"]

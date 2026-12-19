@@ -589,6 +589,73 @@ html {
   margin: 8px 0;
 }
 
+/* The ways in, as World at War's filters: named by small labels above, two to a line where the panel is wide. */
+.explore {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+
+.explore .picker {
+  margin: 0;
+}
+
+.explore .picker label,
+.picker.quiet label {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.picker.quiet label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.picker-field input {
+  text-overflow: ellipsis;
+}
+
+.picker-field .clear {
+  width: 28px;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-right: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.picker-field .clear:hover,
+.picker-field .open:hover {
+  color: var(--text);
+}
+
+.found mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.found [role='group'] + [role='group'],
+.found [role='option'] + [role='group'] {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
 .picker-field {
   display: flex;
 }
@@ -600,7 +667,7 @@ html {
   border-bottom-right-radius: 0;
 }
 
-.picker-field button {
+.picker-field .open {
   width: 34px;
   border: 1px solid var(--border);
   border-left: 0;
@@ -610,7 +677,7 @@ html {
   cursor: pointer;
 }
 
-.picker-field button::before {
+.picker-field .open::before {
   content: '';
   display: inline-block;
   width: 7px;
@@ -620,11 +687,12 @@ html {
   transform: translateY(-2px) rotate(45deg);
 }
 
-.picker-field button[aria-expanded='true']::before {
+.picker-field .open[aria-expanded='true']::before {
   transform: translateY(2px) rotate(-135deg);
 }
 
 .found [aria-current='true'] {
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -644,10 +712,13 @@ html {
   box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
 }
 
-.found h3 {
+.found h3,
+.war .found h3 {
   margin: 8px 10px 2px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .found .hint {
