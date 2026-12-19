@@ -550,6 +550,23 @@ describe('shapes', () => {
     expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
   });
 
+  it('builds the stone pagodas and Cheomseongdae of Gyeongju as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 40], turn: 180, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 40;
+    };
+    const seokgatap: Shape = { kind: 'seoktap', base: 4.4, height: 10.75, storeys: 3 };
+    expect(top(seokgatap)).toBeCloseTo(10.75, 0);
+    // Bunhwangsa keeps three of its storeys, without the finial.
+    const bunhwangsa: Shape = { kind: 'seoktap', base: 13, height: 9.3, storeys: 9, brick: true, standing: 3 };
+    expect(top(bunhwangsa)).toBeLessThan(9.4);
+    expect(top(bunhwangsa)).toBeGreaterThan(6);
+    const cheomseongdae: Shape = { kind: 'cheomseong', base: 5.35, diameter: 4.93, top: 2.85, height: 9.17 };
+    expect(top(cheomseongdae)).toBeCloseTo(9.17, 0);
+  });
+
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
     // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
     const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
