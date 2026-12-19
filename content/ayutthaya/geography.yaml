@@ -1,0 +1,251 @@
+# The ground of Ayutthaya through time, drawn by hand from the sources in sources/ayutthaya.yaml. Places are [lat, lon].
+# Where an entry gives `osm` instead of an `area`, the area is that of OpenStreetMap (bangkok/__init__.py reads it).
+
+# The rivers and canals (ayutthaya/waters.py). Today's canals that no entry names are as old as the city, but for the
+# canals of the irrigation works, which come in the year of `irrigation`. `osm` takes the waters of OpenStreetMap with
+# these ids, `channel` is a lost course with a width at each point, and `land` is ground that was dry in its years, with
+# a `cut` through it. Before 1767 the water ring round the island was the Lopburi river; the Chao Phraya ran about 7 km
+# to the west and the Pa Sak to the east (Ayutthaya Historical Research, "The quest for the holy water", 2010; Sternstein
+# 1965). Widths of the old courses are guesses.
+waters:
+  # Most ponds of today were dug for earth or for fish in the 20th century.
+  others: 1950
+  irrigation: 1960
+  entries:
+    - {name: Bueng Phra Ram, names: [Bueng Phra Ram], from: 1300}
+    # Until 1857 the Chao Phraya flowed down what is now Khlong Bang Ban, west of the city.
+    - name: Old course of the Chao Phraya
+      width: 160
+      from: 1300
+      to: 1857
+      trees: false
+      osm: &bangban [w791080554, w791080569, w791080570, w791080573, w791080575, w791080604, w794371315, w1197464907, w1197464908, w1197464909, w1197464911, w1197708142]
+    - {name: Khlong Bang Ban, from: 1857, osm: *bangban}
+    # In 1857 a channel was dug that led the Chao Phraya down to the city (Van Beek, The Chao Phya, 1994). Before, the
+    # reach north-west of the island was a narrow stream; it widened over the next decades. Where the 5 km of the new
+    # channel ran on this reach is not known to us, so all of it is drawn narrow.
+    - name: Ground of the Ban Mai channel
+      land: true
+      from: 1300
+      to: 1857
+      area: &banmai [[14.4279, 100.4688], [14.4270, 100.4715], [14.4272, 100.4729], [14.4276, 100.4740], [14.4283, 100.4747], [14.4292, 100.4751], [14.4301, 100.4765], [14.4308, 100.4799], [14.4307, 100.4810], [14.4301, 100.4826], [14.4274, 100.4841], [14.4266, 100.4848], [14.4259, 100.4871], [14.4252, 100.4881], [14.4224, 100.4902], [14.4220, 100.4910], [14.4222, 100.4919], [14.4218, 100.4925], [14.4188, 100.4950], [14.4186, 100.4965], [14.4179, 100.4973], [14.4156, 100.4975], [14.4145, 100.4986], [14.4117, 100.5007], [14.4056, 100.5034], [14.4035, 100.5054], [14.4030, 100.5067], [14.4026, 100.5071], [14.4011, 100.5074], [14.4000, 100.5080], [14.3984, 100.5100], [14.3951, 100.5124], [14.3938, 100.5142], [14.3923, 100.5177], [14.3916, 100.5184], [14.3908, 100.5186], [14.3894, 100.5183], [14.3889, 100.5184], [14.3882, 100.5198], [14.3870, 100.5207], [14.3821, 100.5222], [14.3766, 100.5256], [14.3745, 100.5260], [14.3716, 100.5260], [14.3709, 100.5264], [14.3701, 100.5276], [14.3689, 100.5309], [14.3654, 100.5343], [14.3639, 100.5364], [14.3607, 100.5427], [14.3591, 100.5447], [14.3583, 100.5447], [14.3582, 100.5435], [14.3602, 100.5406], [14.3627, 100.5358], [14.3648, 100.5330], [14.3674, 100.5304], [14.3686, 100.5281], [14.3689, 100.5271], [14.3704, 100.5251], [14.3715, 100.5248], [14.3751, 100.5247], [14.3764, 100.5243], [14.3824, 100.5206], [14.3853, 100.5198], [14.3859, 100.5190], [14.3876, 100.5181], [14.3886, 100.5171], [14.3900, 100.5169], [14.3903, 100.5173], [14.3909, 100.5173], [14.3935, 100.5123], [14.3944, 100.5113], [14.3972, 100.5094], [14.3985, 100.5075], [14.3995, 100.5068], [14.4017, 100.5061], [14.4021, 100.5057], [14.4025, 100.5046], [14.4051, 100.5023], [14.4108, 100.4996], [14.4142, 100.4973], [14.4148, 100.4963], [14.4152, 100.4960], [14.4169, 100.4960], [14.4183, 100.4938], [14.4207, 100.4919], [14.4208, 100.4914], [14.4206, 100.4907], [14.4209, 100.4896], [14.4243, 100.4873], [14.4250, 100.4859], [14.4256, 100.4838], [14.4284, 100.4819], [14.4291, 100.4807], [14.4292, 100.4795], [14.4288, 100.4773], [14.4282, 100.4761], [14.4271, 100.4753], [14.4266, 100.4747], [14.4262, 100.4740], [14.4257, 100.4717], [14.4261, 100.4696], [14.4270, 100.4678], [14.4284, 100.4678], [14.4285, 100.4681]]
+      cut: [[14.4268, 100.4700, 30], [14.4267, 100.4739, 30], [14.4292, 100.4764, 30], [14.4299, 100.4809, 30], [14.4262, 100.4841, 30], [14.4251, 100.4873, 30], [14.4215, 100.4901, 30], [14.4185, 100.4945, 30], [14.4153, 100.4969, 30], [14.4113, 100.5002, 30], [14.4063, 100.5023, 30], [14.4021, 100.5066, 30], [14.3989, 100.5080, 30], [14.3949, 100.5117, 30], [14.3914, 100.5178, 30], [14.3887, 100.5178, 30], [14.3851, 100.5207, 30], [14.3822, 100.5214, 30], [14.3765, 100.5250, 30], [14.3726, 100.5254, 30], [14.3707, 100.5257, 30], [14.3691, 100.5285, 30], [14.3675, 100.5313, 30], [14.3655, 100.5333, 30], [14.3637, 100.5356, 30], [14.3610, 100.5406, 30], [14.3599, 100.5425, 30], [14.3585, 100.5445, 30], [14.3574, 100.5456, 30]]
+    - name: Banks of the Ban Mai channel
+      land: true
+      from: 1857
+      to: 1900
+      area: *banmai
+      cut: [[14.4268, 100.4700, 100], [14.4267, 100.4739, 100], [14.4292, 100.4764, 100], [14.4299, 100.4809, 100], [14.4262, 100.4841, 100], [14.4251, 100.4873, 100], [14.4215, 100.4901, 100], [14.4185, 100.4945, 100], [14.4153, 100.4969, 100], [14.4113, 100.5002, 100], [14.4063, 100.5023, 100], [14.4021, 100.5066, 100], [14.3989, 100.5080, 100], [14.3949, 100.5117, 100], [14.3914, 100.5178, 100], [14.3887, 100.5178, 100], [14.3851, 100.5207, 100], [14.3822, 100.5214, 100], [14.3765, 100.5250, 100], [14.3726, 100.5254, 100], [14.3707, 100.5257, 100], [14.3691, 100.5285, 100], [14.3675, 100.5313, 100], [14.3655, 100.5333, 100], [14.3637, 100.5356, 100], [14.3610, 100.5406, 100], [14.3599, 100.5425, 100], [14.3585, 100.5445, 100], [14.3574, 100.5456, 100]]
+    # The Pa Sak of today along the east of the island is the moat Khu Khue Na. King Maha Chakkraphat had a moat dug
+    # here in 1568, it was dug 20 m wide in the 1570s and wider in 1584, so that water ringed the city. Before that the
+    # Pa Sak ran further east, down Khlong Om and Khlong Hantra. Phraya Boran Ratchathanin led most of it into the
+    # moat around 1920 (Ayutthaya Historical Research, Khu Khue Na and Pa Sak).
+    - name: Ground east of the island
+      land: true
+      from: 1300
+      to: 1568
+      area: &khuekhuena [[14.3640, 100.5797], [14.3640, 100.5822], [14.3560, 100.5822], [14.3490, 100.5830], [14.3478, 100.5833], [14.3478, 100.5806], [14.3560, 100.5803], [14.3610, 100.5800]]
+    - name: Banks of Khu Khue Na
+      land: true
+      from: 1568
+      to: 1584
+      area: *khuekhuena
+      cut: [[14.3645, 100.5805, 20], [14.3625, 100.5804, 20], [14.3594, 100.5809, 20], [14.3546, 100.5812, 20], [14.3482, 100.5819, 20], [14.3470, 100.5819, 20]]
+    - name: Banks of Khu Khue Na
+      land: true
+      from: 1584
+      to: 1920
+      area: *khuekhuena
+      cut: [[14.3645, 100.5805, 45], [14.3625, 100.5804, 45], [14.3594, 100.5809, 45], [14.3546, 100.5812, 45], [14.3482, 100.5819, 45], [14.3470, 100.5819, 45]]
+    - {name: Old course of the Pa Sak, width: 90, from: 1300, to: 1920, trees: false, osm: &hantra [w121791139, w781577757, w781577759, w798337406, w798337407, w798337415, w798337416]}
+    - {name: Khlong Hantra, from: 1920, osm: *hantra}
+    # A cut across the bend of Khlong Om shortened the Pa Sak between 1584 and 1685.
+    - {name: Bend of the Pa Sak, width: 90, from: 1300, to: 1650, trees: false, osm: &om [w121793174, w797928231]}
+    - {name: Khlong Om, from: 1650, osm: *om}
+    # A canal across the island from the water gate of Khao Pluak in the north to the Chinese gate in the south, perhaps the
+    # first eastern moat. It was filled early in the 20th century but for a stretch in the north.
+    - name: Khlong Pratu Khao Pluak and Khlong Pratu Chin
+      from: 1351
+      to: 1910
+      channel: [[14.3634, 100.5685, 22], [14.3605, 100.5688, 22], [14.3580, 100.5690, 22], [14.3528, 100.5691, 22], [14.3490, 100.5698, 22], [14.3476, 100.5700, 22]]
+
+# The market town of the 19th and 20th centuries on the island's east, where most of today's houses that are not temples
+# are shophouses of 1900 to 1975.
+old: [[14.3672, 100.5712], [14.3628, 100.5790], [14.3560, 100.5805], [14.3490, 100.5812], [14.3478, 100.5770], [14.3545, 100.5745], [14.3610, 100.5722]]
+
+# When the town reached a place: some time in the 30 years before the year of the first outline that holds it, for
+# houses that satellites saw by 1975. The outlines are a guess after the town's growth along its roads.
+later:
+  - year: 1936
+    areas:
+      - [[14.3690, 100.5690], [14.3700, 100.5850], [14.3560, 100.5880], [14.3460, 100.5850], [14.3450, 100.5760], [14.3560, 100.5720], [14.3640, 100.5690]]
+  - year: 1958
+    areas:
+      - [[14.3720, 100.5600], [14.3740, 100.5920], [14.3520, 100.5960], [14.3400, 100.5900], [14.3380, 100.5720], [14.3460, 100.5650], [14.3560, 100.5600], [14.3640, 100.5590]]
+
+# Temples and palaces whose halls of today take their year (ayutthaya/modern.py), and which give their year to the ruins
+# inside them (ayutthaya/ruins.py). `standing: false` for those that are only ruins. A temple inside a palace comes first.
+temples:
+  - {name: Wat Phra Si Sanphet, osm: w37447698, year: 1448, standing: false}
+  - {name: Wat Mahathat, osm: w197512482, year: 1374, standing: false}
+  - {name: Wat Ratchaburana, osm: w79265224, year: 1424, standing: false}
+  - {name: Wat Phra Ram, osm: w392335241, year: 1369, standing: false}
+  - {name: Wat Lokayasutharam, osm: w242227119, year: 1452, standing: false}
+  - {name: Wat Worachettharam, osm: w242227122, year: 1593, standing: false}
+  - {name: Wat Worapho, osm: w737820113, year: 1500, standing: false}
+  - {name: Wat Chaiwatthanaram, osm: w40152529, year: 1630, standing: false}
+  - {name: Wat Kudi Dao, osm: w570490957, year: 1711, standing: false}
+  - {name: Wat Maheyong, osm: w581444537, year: 1438, standing: false}
+  - {name: Wat Chang, osm: w581444541, year: 1500, standing: false}
+  - {name: Wat Thammikarat, osm: w722877919, year: 1400}
+  - {name: Wat Na Phra Men, osm: w734477377, year: 1503}
+  - {name: Wat Phutthaisawan, osm: w743359345, year: 1353}
+  - {name: Wat Phanan Choeng, osm: r11117964, year: 1324}
+  - {name: Wat Yai Chai Mongkhon, osm: w737820372, year: 1357}
+  - {name: Wat Phu Khao Thong, osm: w743359279, year: 1387}
+  - {name: Wat Suwan Dararam, osm: w724591830, year: 1785}
+  - {name: Wat Kasattrathirat, osm: w727049431, year: 1600}
+  - {name: Wat Senasanaram, osm: w727049468, year: 1863}
+  - {name: Chan Kasem Palace, osm: w271051391, year: 1851, style: palace}
+
+# Quarters laid out by rule between today's lanes (bangkok/fabric.py). `styles` say from which year houses are of which
+# kind: palace, nobles, chinese, shophouse (from 1860), wooden (from 1880), and otherwise houses on posts. `levels` are
+# the share of the lots built on in each year. Where two quarters overlap, the first holds the ground. Visitors of the
+# 1680s found much of the island inside the walls empty, and its people mostly in the south-east (Sternstein 1965), so
+# the walled island is thinly built.
+towns:
+  - name: Grand Palace
+    styles: [[1448, palace]]
+    lot: 600
+    levels: [[1447, 0], [1450, 0.3], [1600, 0.45], [1767, 0.45], [1768, 0]]
+    osm: w738897331
+  - name: Front Palace
+    styles: [[1577, palace]]
+    lot: 600
+    levels: [[1576, 0], [1580, 0.35], [1767, 0.35], [1768, 0], [1850, 0], [1856, 0.3], [1940, 0.2], [2000, 0.1]]
+    osm: w271051391
+  - name: Chinese quarter
+    styles: [[1500, chinese]]
+    lot: 180
+    levels: [[1500, 0], [1550, 0.3], [1650, 0.55], [1767, 0.55], [1768, 0]]
+    area: [[14.3505, 100.5705], [14.3520, 100.5800], [14.3470, 100.5808], [14.3458, 100.5760], [14.3478, 100.5722]]
+  - name: Market town
+    styles: [[1775, stilt], [1900, shophouse]]
+    lot: 220
+    levels: [[1775, 0], [1800, 0.1], [1850, 0.2], [1900, 0.3], [1960, 0.4], [1985, 0.2], [2000, 0]]
+    area: [[14.3672, 100.5712], [14.3628, 100.5790], [14.3560, 100.5805], [14.3490, 100.5812], [14.3478, 100.5770], [14.3545, 100.5745], [14.3610, 100.5722]]
+  - name: Inside the walls
+    styles: [[1351, stilt], [1550, nobles]]
+    levels: [[1351, 0], [1360, 0.04], [1450, 0.07], [1600, 0.1], [1700, 0.12], [1767, 0.12], [1768, 0]]
+    area: &island [[14.34676, 100.54399], [14.35400, 100.54781], [14.35541, 100.54804], [14.35644, 100.54757], [14.35706, 100.54776], [14.35887, 100.54896], [14.35983, 100.55001],
+                   [14.36016, 100.55069], [14.36074, 100.55248], [14.36106, 100.55602], [14.36064, 100.55848], [14.36057, 100.56063], [14.36094, 100.56410], [14.36214, 100.56665],
+                   [14.36320, 100.56804], [14.36771, 100.57252], [14.36749, 100.57290], [14.36683, 100.57313], [14.36500, 100.57241], [14.36283, 100.57256], [14.36272, 100.57552],
+                   [14.36220, 100.57809], [14.36228, 100.57985], [14.36209, 100.57993], [14.36102, 100.58024], [14.35670, 100.58044], [14.34904, 100.58129], [14.34622, 100.58109],
+                   [14.34578, 100.58091], [14.34545, 100.58044], [14.34568, 100.57920], [14.34598, 100.57878], [14.34572, 100.57724], [14.34787, 100.57420], [14.34834, 100.57276],
+                   [14.34831, 100.57120], [14.34651, 100.56731], [14.34251, 100.56122], [14.34076, 100.55730], [14.34012, 100.55505], [14.33992, 100.55332], [14.34007, 100.54777],
+                   [14.34060, 100.54600], [14.34192, 100.54464], [14.34282, 100.54415], [14.34471, 100.54361]]
+  - name: Portuguese quarter
+    styles: [[1540, stilt]]
+    lot: 300
+    levels: [[1535, 0], [1545, 0.2], [1650, 0.35], [1767, 0.3], [1768, 0]]
+    area: [[14.3375, 100.5700], [14.3375, 100.5760], [14.3300, 100.5760], [14.3300, 100.5700]]
+  - name: Japanese quarter
+    styles: [[1600, stilt]]
+    lot: 280
+    levels: [[1600, 0], [1610, 0.3], [1629, 0.35], [1630, 0.02], [1633, 0.15], [1700, 0.1], [1767, 0.05], [1768, 0]]
+    area: [[14.3375, 100.5768], [14.3375, 100.5800], [14.3285, 100.5800], [14.3285, 100.5768]]
+  - name: Dutch lodge
+    styles: [[1608, nobles]]
+    lot: 400
+    levels: [[1607, 0], [1610, 0.3], [1767, 0.35], [1768, 0]]
+    area: [[14.3416, 100.5764], [14.3416, 100.5786], [14.3397, 100.5786], [14.3397, 100.5764]]
+  - name: Chinese by Wat Phanan Choeng
+    styles: [[1400, chinese]]
+    lot: 200
+    levels: [[1400, 0], [1450, 0.15], [1650, 0.4], [1767, 0.4], [1768, 0.05], [1850, 0.2], [1950, 0.3], [1980, 0.1], [2000, 0]]
+    area: [[14.3470, 100.5792], [14.3455, 100.5850], [14.3422, 100.5842], [14.3427, 100.5792]]
+  - name: Muslim quarter
+    styles: [[1600, stilt]]
+    lot: 300
+    levels: [[1580, 0], [1610, 0.25], [1767, 0.35], [1768, 0.05], [1850, 0.2], [1950, 0.3], [1980, 0.1], [2000, 0]]
+    area: [[14.3272, 100.5640], [14.3272, 100.5712], [14.3210, 100.5712], [14.3210, 100.5640]]
+  - name: Vietnamese and French quarter
+    styles: [[1662, stilt]]
+    lot: 300
+    levels: [[1662, 0], [1670, 0.2], [1767, 0.25], [1768, 0]]
+    area: [[14.3402, 100.5488], [14.3402, 100.5522], [14.3374, 100.5522], [14.3374, 100.5488]]
+
+# Houses on posts along the water, outside the towns (bangkok/fabric.py). `water` is the year whose water they line.
+# How many there were is a guess after travellers' accounts of the 17th century.
+banks:
+  - name: Rivers around the island
+    water: 1700
+    tiled: 0.1
+    levels: [[1300, 0.1], [1351, 0.2], [1500, 0.4], [1650, 0.55], [1767, 0.55], [1768, 0.05], [1800, 0.15], [1900, 0.3], [1960, 0.3], [1990, 0.1], [2005, 0]]
+    area: [[14.3800, 100.5300], [14.3800, 100.6050], [14.3180, 100.6050], [14.3180, 100.5300]]
+  - name: Rivers of the north
+    water: 1700
+    tiled: 0.05
+    levels: &country [[1300, 0.05], [1600, 0.12], [1767, 0.15], [1768, 0.04], [1850, 0.1], [1950, 0.2], [1990, 0.08], [2010, 0]]
+    area: [[14.4650, 100.4400], [14.4650, 100.6900], [14.3800, 100.6900], [14.3800, 100.4400]]
+  - {name: Rivers of the south, water: 1700, tiled: 0.05, levels: *country, area: [[14.3180, 100.4400], [14.3180, 100.6900], [14.2300, 100.6900], [14.2300, 100.4400]]}
+  - {name: Rivers of the west, water: 1700, tiled: 0.05, levels: *country, area: [[14.3800, 100.4400], [14.3800, 100.5300], [14.3180, 100.5300], [14.3180, 100.4400]]}
+  - {name: Rivers of the east, water: 1700, tiled: 0.05, levels: *country, area: [[14.3800, 100.6050], [14.3800, 100.6900], [14.3180, 100.6900], [14.3180, 100.6050]]}
+
+# Houses on rafts and boats moored along the banks.
+rafts:
+  - name: Boats around the island
+    water: 1700
+    levels: [[1450, 0], [1550, 0.3], [1650, 0.5], [1767, 0.5], [1768, 0]]
+    area: [[14.3720, 100.5380], [14.3720, 100.5920], [14.3350, 100.5920], [14.3350, 100.5380]]
+  - name: Floating market of the Pa Sak
+    water: 1800
+    levels: [[1775, 0], [1800, 0.3], [1880, 0.6], [1920, 0.4], [1960, 0.1], [1975, 0]]
+    area: [[14.3720, 100.5700], [14.3720, 100.5900], [14.3400, 100.5900], [14.3400, 100.5760]]
+
+# Villages at places that keep their names, strung along the nearest canal (bangkok/fabric.py). Sizes are guesses.
+# Beyond 4.2 km from the middle, a village gathers around each temple of today (ayutthaya/__init__.py).
+village_levels: [[1300, 0.1], [1500, 0.2], [1767, 0.3], [1768, 0.08], [1800, 0.15], [1900, 0.35], [1960, 0.45], [1990, 0.2], [2005, 0]]
+villages: []
+
+squares: []
+gardens: []
+parks: []
+orchards: []
+
+walls:
+  # The moat and earth bank of the first city, along the banks of the island.
+  - {name: Rampart of Ayutthaya, from: 1351, to: 1550, width: 8, height: 3, surface: bank, points: *island}
+  # The brick walls of King Maha Chakkraphat after the siege of 1548, about 6 m high to the parapet. They are drawn on the
+  # banks all round, though the east wall stood further west until about 1580. Most of the bricks went to Bangkok under
+  # King Rama I, and the last foundations went under the road round the island in 1895.
+  - {name: Walls of Ayutthaya, from: 1550, to: 1790, width: 4, height: 6, surface: brick, merlons: 3, points: *island}
+
+bridges: []
+# Today's bridges over the rivers, by the name OpenStreetMap gives the way across them, with the year they opened.
+bridge_years:
+  สะพานปรีดี–ธำรง: 1943
+  สะพานสมเด็จพระเอกาทศรถ: 1994
+  สะพานสมเด็จพระนเรศวรมหาราช: 1996
+  ถนนอยุธยา-สุพรรณบุรี: 2004
+aqueducts: []
+
+# The main streets before today's.
+streets: []
+
+# Names on the map.
+quarters:
+  - {name: Ayodhya, at: [14.3600, 100.5900], kind: quarter, from: 1300, to: 1351}
+  - {name: Ban Portuget, at: [14.3337, 100.5747], kind: quarter, from: 1540, to: 1767}
+  - {name: Ban Yipun, at: [14.3328, 100.5785], kind: quarter, from: 1600, to: 1767}
+  - {name: Chao Phraya, at: [14.3420, 100.5650], kind: water, from: 1857, to: now}
+  - {name: Lopburi, at: [14.3420, 100.5650], kind: water, from: 1300, to: 1857}
+  - {name: Pa Sak, at: [14.3560, 100.5830], kind: water, from: 1300, to: now}
+  - {name: Lopburi, at: [14.3640, 100.5500], kind: water, from: 1300, to: 1857}
+  - {name: Chao Phraya, at: [14.3640, 100.5500], kind: water, from: 1857, to: now}
+  - {name: Khlong Mueang, at: [14.3655, 100.5620], kind: water, from: 1857, to: now}
+  - {name: Hua Ro, at: [14.3670, 100.5745], kind: quarter, from: 1600, to: now}
+  - {name: Hua Laem, at: [14.3585, 100.5505], kind: quarter, from: 1600, to: now}
+  - {name: Bang Kaja, at: [14.3430, 100.5830], kind: quarter, from: 1400, to: now}
+  - {name: Ban Pla Het, at: [14.3392, 100.5510], kind: quarter, from: 1660, to: 1767}
+  - {name: Khu Cham, at: [14.3350, 100.5640], kind: quarter, from: 1450, to: 1767}

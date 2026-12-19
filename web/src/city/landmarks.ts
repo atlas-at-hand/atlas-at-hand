@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
+import { campanile } from './venice';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -21,13 +22,16 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { pharos, tilted } from './alexandria';
 import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
+import { hekhal, qubba, sepulchre } from './jerusalem';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -198,6 +202,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
     case 'observatory': return observatory(out, shape, look);
+    case 'pharos': return pharos(out, shape, look);
+    case 'tilted': return tilted(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
@@ -221,6 +227,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'wings': return wings(out, shape);
     case 'seoktap': return seoktap(out, shape, look);
     case 'cheomseong': return cheomseong(out, shape);
+    case 'qubba': return qubba(out, shape, look);
+    case 'sepulchre': return sepulchre(out, shape, look);
+    case 'hekhal': return hekhal(out, shape, look);
+    case 'mezquita': return mezquita(out, shape, look);
+    case 'campanario': return campanario(out, shape);
+    case 'noria': return noria(out, shape);
+    case 'campanile': return campanile(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -462,7 +475,7 @@ function circus(out: Solids, { length, width, height, obelisks }: Of<'circus'>, 
 }
 
 /** A square or a garden with halls of columns around it. */
-function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'court'>, look: Look): void {
+function court(out: Solids, { width, depth, height, porch, ground, open, stone }: Of<'court'>, look: Look): void {
   const floor = { paving: S.paving, marble: MARBLE, grass: S.grass, water: S.water }[ground ?? 'paving'];
   const [w, d] = [width - 2 * porch, depth - 2 * porch];
   out.lid(rectangle(0, 0, w + 0.2, d + 0.2), 0.35, floor);
@@ -480,8 +493,10 @@ function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'c
   ];
   for (const [x, y, across, deep, inside] of halls) {
     const ring = rectangle(x, y, across, deep);
-    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : S.plaster));
-    if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
+    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : stone ? S.travertine : S.plaster));
+    // Courts of stone have flat roofs.
+    if (stone) out.lid(ring, height, S.travertine);
+    else if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
     else out.gable(x, y, across, deep, height, across * 0.2, S.tiles, S.plaster);
   }
 }
@@ -853,7 +868,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       let along = 0;
       ring.forEach((from, i) => {
         const to = ring[(i + 1) % ring.length]!;
-        out.wall(from, to, -4, height, face, along);
+        if (shape.arcades) {
+          // Arcades along the foot, as on the Doge's Palace and the Procuratie.
+          out.wall(from, to, -4, shape.arcades, { ...face, material: MATERIAL.arcade, a: 4.2, b: shape.arcades / 2 }, along);
+          out.wall(from, to, shape.arcades, height, face, along);
+        } else out.wall(from, to, -4, height, face, along);
         along += Math.hypot(to[0] - from[0], to[1] - from[1]);
       });
     }

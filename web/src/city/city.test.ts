@@ -424,6 +424,23 @@ describe('shapes', () => {
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
   });
 
+  it('builds the lighthouse of Alexandria, whole and in ruins, and the tilted roof of its library, as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 20, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const top = (shape: Parameters<typeof corners>[0], look: 'whole' | 'ruin') => Math.max(...corners(shape, look).map(([, , z]) => z!)) - 30;
+    const pharos = { kind: 'pharos', width: 30, depth: 30, height: 103 } as const;
+    const tilted = { kind: 'tilted', width: 160, depth: 160, height: 32, low: 2 } as const;
+    for (const shape of [pharos, tilted]) for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite)).toBe(true);
+    expect(top(pharos, 'whole')).toBeGreaterThan(100);
+    expect(top(pharos, 'whole')).toBeLessThan(106);
+    expect(top(pharos, 'ruin')).toBeLessThan(35);
+    expect(top(tilted, 'whole')).toBeCloseTo(32, 0);
+  });
+
   it('builds the Umayyad Mosque, the minarets of Damascus and a fort of square towers as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -565,6 +582,25 @@ describe('shapes', () => {
     expect(top(bunhwangsa)).toBeGreaterThan(6);
     const cheomseongdae: Shape = { kind: 'cheomseong', base: 5.35, diameter: 4.93, top: 2.85, height: 9.17 };
     expect(top(cheomseongdae)).toBeCloseTo(9.17, 0);
+  });
+
+  it('builds the Dome of the Rock, the Holy Sepulchre and the Temple of Jerusalem as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 740], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 740;
+    };
+    const dome: Shape = { kind: 'qubba', width: 44, depth: 44, height: 11.5, drum: [23.5, 22.5], dome: { diameter: 23, top: 35.5 } };
+    // The crescent's finial stands a little over the dome.
+    expect(top(dome)).toBeGreaterThan(35.5);
+    expect(top(dome)).toBeLessThan(38);
+    expect(top({ ...dome, dome: { diameter: 23, top: 35.5, surface: 'lead' } })).toBeLessThan(38);
+    expect(top(dome, 'ruin')).toBeCloseTo(12.5, 0);
+    const church: Shape = { kind: 'sepulchre', width: 40, depth: 95, height: 22, rotunda: 36, top: 36, dome: { diameter: 12, top: 32 }, tower: { at: [-24, -4], side: 9, height: 32 } };
+    expect(top(church)).toBeCloseTo(36, 0);
+    expect(top({ kind: 'sepulchre', width: 40, depth: 150, height: 18, rotunda: 34, top: 30, basilica: [40, 58, 20], atrium: 26 })).toBeCloseTo(30, 0);
+    expect(top({ kind: 'hekhal', width: 52, depth: 52, height: 50, body: [36, 46] })).toBeCloseTo(53.6, 0);
   });
 
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {

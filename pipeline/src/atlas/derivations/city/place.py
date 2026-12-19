@@ -134,10 +134,35 @@ PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 # of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
 GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
 
+# North of the Rialto in the lagoon, so that the city on its islands, Murano, the Lido and its inlet, Torcello and Burano,
+# Mestre and Porto Marghera on the mainland, and the Roman town of Altinum 11 km to the north all lie on its ground. The
+# story begins with Altinum, before anyone lived on the islands.
+VENICE = City("venice", 45.4500, 12.3400, first=-99)
+
 # On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
 # finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
+
+# South of the Holy Sepulchre, between the Cardo and the Temple Mount, so that the City of David, the Mount of Olives,
+# Mount Scopus, the Knesset, Ein Karem in the west, Nabi Samwil in the north and Bethlehem in the south lie on its ground.
+# The town over the Gihon spring was walled by about 1800 BCE. The ridge lies 700 to 830 m up, and the land falls to
+# 10 m towards the desert in the east, so the default `low` holds it.
+JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
+
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
+# West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
+# the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
+# today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
+CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+
+# On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
+# the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
+ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 
 # Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
 # Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
