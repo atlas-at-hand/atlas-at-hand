@@ -171,6 +171,11 @@ export const CITIES = [
     id: 'gyeongju', lat: 35.831, lon: 129.233, reach: 13_000,
     home: { lat: 35.8335, lon: 129.2215, height: 3_200, tilt: 58, heading: 25 },
   },
+  {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
