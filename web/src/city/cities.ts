@@ -206,6 +206,11 @@ export const CITIES = [
     id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
+  {
+    // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
+    id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
+    home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

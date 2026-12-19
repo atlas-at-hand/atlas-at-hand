@@ -37,9 +37,13 @@ walls:
   # estimate.
   - {name: Old northern wall, from: 1127, to: 1780, width: 3, height: 6, surface: earth, towers: 6, around: [31.6375, -7.9920],
      points: [[31.6372, -7.9968], [31.6378, -7.9935], [31.6383, -7.9900], [31.6388, -7.9870], [31.6395, -7.9858]]}
+  # The walls between the mechouars, the great squares that Muhammad ibn Abdallah laid out between the palace and the
+  # Agdal in the 1760s.
+  - {name: Walls of the mechouars, from: 1765, to: now, width: 2.5, height: 7, surface: earth, towers: 10, tower: [4, 7, 2], around: [31.6100, -7.9840],
+     within: [[31.6138, -7.9885], [31.6138, -7.9800], [31.6060, -7.9800], [31.6060, -7.9885]]}
   # The walls of the Kasbah of Ya'qub al-Mansur, of 1185 to 1190, with the palace and the Mechouars to its south.
   - {name: Walls of the Kasbah, from: 1185, to: now, width: 3, height: 8, surface: earth, towers: 30, tower: [4, 8, 2], around: [31.6150, -7.9870],
-     within: [[31.6195, -7.9925], [31.6195, -7.9850], [31.6128, -7.9835], [31.6100, -7.9840], [31.6065, -7.9860], [31.6065, -7.9900], [31.6110, -7.9915]]}
+     within: [[31.6228, -7.9925], [31.6228, -7.9880], [31.6195, -7.9880], [31.6195, -7.9850], [31.6128, -7.9835], [31.6100, -7.9840], [31.6065, -7.9860], [31.6065, -7.9900], [31.6110, -7.9915]]}
   # The walls of the Mellah of 1558, and the palace's along the Agdal, which Muhammad ibn Abdallah extended southwards.
   - {name: Walls of the Mellah and the palace, from: 1558, to: now, width: 3, height: 7, surface: earth, towers: 12, tower: [4, 7, 2], around: [31.6150, -7.9800],
      within: [[31.6175, -7.9850], [31.6175, -7.9750], [31.6120, -7.9740], [31.6085, -7.9800], [31.6085, -7.9845], [31.6110, -7.9850]]}
@@ -66,7 +70,7 @@ bridge_years: {}
 towns:
   # The camp of the Almoravids and the first town between the Ksar el-Hajar and the mosque of Ali ibn Yusuf, around the
   # markets. Listed first, so that it wins over the rest of the medina.
-  - {name: Core of Marrakesh, style: old, walled: true,
+  - {name: Core of Medina, style: old, walled: true,
      levels: [[1065, 0], [1070, 0.25], [1100, 0.55], [1126, 0.8], [1147, 0.6], [1200, 0.92], [1269, 0.8], [1400, 0.62], [1520, 0.55], [1600, 0.88], [1610, 0.65], [1700, 0.72], [1770, 0.88], [1800, 0.78], [1900, 0.9], [2000, 0.95]],
      area: [[31.6345, -7.9900], [31.6340, -7.9845], [31.6300, -7.9825], [31.6268, -7.9840], [31.6250, -7.9880], [31.6258, -7.9930], [31.6300, -7.9935]]}
   # The Kasbah of Ya'qub al-Mansur: palaces, barracks and the houses of the court and its soldiers.
@@ -75,7 +79,7 @@ towns:
      area: [[31.6188, -7.9906], [31.6186, -7.9870], [31.6150, -7.9868], [31.6125, -7.9862], [31.6113, -7.9885], [31.6150, -7.9896]]}
   # The Mellah, the Jewish quarter beside the palace from 1558. Its outline is approximate.
   - {name: Mellah, style: mellah, walled: true,
-     levels: [[1557, 0], [1560, 0.5], [1600, 0.85], [1700, 0.92], [1900, 0.97], [2000, 0.9]],
+     levels: [[1557, 0], [1558, 0.45], [1563, 0.8], [1600, 0.88], [1700, 0.92], [1900, 0.97], [2000, 0.9]],
      area: [[31.6215, -7.9842], [31.6218, -7.9812], [31.6195, -7.9800], [31.6165, -7.9800], [31.6148, -7.9806], [31.6150, -7.9838], [31.6180, -7.9843]]}
   # The quarter around the shrine of Sidi Bel Abbes, outside the walls until Muhammad ibn Abdallah walled it in.
   - {name: Sidi Bel Abbes, style: old, walled: true,
@@ -154,22 +158,24 @@ squares:
   - {name: Grand Mechouar, from: 1760, to: now, area: [[31.6118, -7.9860], [31.6105, -7.9820], [31.6080, -7.9828], [31.6085, -7.9870]]}
   - {name: Place des Ferblantiers, from: 1960, to: now, area: [[31.6200, -7.9845], [31.6200, -7.9835], [31.6190, -7.9835], [31.6190, -7.9847]]}
 
-# Gardens, with trees in them. `spread` is the square metres for each tree, and `rows` lays them out in rows. Gardens that
-# were neglected and replanted have one entry for each time they stood.
+# Gardens, with trees in them. `spread` is the square metres for each tree, and `rows` lays them out in rows. `olives` and
+# `palms` are the shares of olive trees and date palms; the rest are oranges, pomegranates, figs and cypresses. Gardens
+# that were neglected and replanted have one entry for each time they stood. In 1916 the Agdal held 50,795 trees, 29,227
+# of them olives.
 gardens:
-  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, palms: 0.03, from: 1175, to: 1290, osm: w25487476}
-  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, palms: 0.03, from: 1565, to: 1660, osm: w25487476}
-  - {name: Agdal, rows: {apart: 12, angle: 2, paths: 14}, palms: 0.03, from: 1845, to: now, osm: w25487476}
-  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, palms: 0.0, from: 1160, to: 1290, osm: w26724062}
-  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, palms: 0.0, from: 1580, to: 1660, osm: w26724062}
-  - {name: Menara, rows: {apart: 11, angle: 37, paths: 12}, palms: 0.0, from: 1850, to: now, osm: w26724062}
+  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, olives: 0.55, palms: 0.03, from: 1175, to: 1290, osm: w25487476}
+  - {name: Agdal, rows: {apart: 13, angle: 2, paths: 14}, olives: 0.55, palms: 0.03, from: 1565, to: 1660, osm: w25487476}
+  - {name: Agdal, rows: {apart: 12, angle: 2, paths: 14}, olives: 0.55, palms: 0.03, from: 1845, to: now, osm: w25487476}
+  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, olives: 0.9, palms: 0.0, from: 1160, to: 1290, osm: w26724062}
+  - {name: Menara, rows: {apart: 12, angle: 37, paths: 12}, olives: 0.9, palms: 0.0, from: 1580, to: 1660, osm: w26724062}
+  - {name: Menara, rows: {apart: 11, angle: 37, paths: 12}, olives: 0.9, palms: 0.0, from: 1850, to: now, osm: w26724062}
   # Gardens of the 18th and 19th centuries inside the walls, the arsat.
   - {name: Arsat Moulay Abdeslam, spread: 110, palms: 0.25, from: 1765, to: now, osm: w126302813}
   - {name: Arset el-Bilk, spread: 140, palms: 0.3, from: 1800, to: 1990, osm: w28250312}
   - {name: Gardens of the Mamounia, spread: 90, palms: 0.2, from: 1770, to: now, osm: w126306407}
   - {name: Dar el Bacha, spread: 120, palms: 0.15, from: 1910, to: now, osm: w102739972}
   - {name: Jardin Secret, spread: 60, palms: 0.15, court: true, from: 1880, to: now, osm: w448190360}
-  - {name: Majorelle Garden, spread: 25, palms: 0.45, from: 1926, to: now, osm: w41922120}
+  - {name: Majorelle Garden, spread: 25, palms: 0.45, from: 1923, to: now, osm: w41922120}
   - {name: Jnane el-Harti, spread: 140, palms: 0.35, from: 1940, to: now, osm: w58120142}
   - {name: Garden of Bab el-Khemis, spread: 160, palms: 0.4, from: 1990, to: now, osm: w46719501}
   - {name: Parc Lalla Hasna, spread: 150, palms: 0.3, from: 2010, to: now, osm: w364290838}
@@ -204,9 +210,9 @@ quarters:
   - {name: Mouassine, at: [31.6290, -7.9920], kind: quarter, from: 1565, to: now}
   - {name: Riad Zitoun, at: [31.6215, -7.9865], kind: quarter, from: 1600, to: now}
   - {name: Bab Doukkala, at: [31.6325, -7.9965], kind: quarter, from: 1127, to: now}
-  - {name: Agdal, at: [31.5980, -7.9790], kind: garden, from: 1175, to: now}
-  - {name: Menara, at: [31.6150, -8.0230], kind: garden, from: 1157, to: now}
-  - {name: Palmeraie, at: [31.6700, -7.9500], kind: garden, from: 1100, to: now}
+  - {name: Agdal, at: [31.5980, -7.9790], kind: quarter, from: 1175, to: now}
+  - {name: Menara, at: [31.6150, -8.0230], kind: quarter, from: 1157, to: now}
+  - {name: Palmeraie, at: [31.6700, -7.9500], kind: quarter, from: 1100, to: now}
   - {name: Guéliz, at: [31.6370, -8.0120], kind: quarter, from: 1913, to: now}
   - {name: Hivernage, at: [31.6230, -8.0110], kind: quarter, from: 1928, to: now}
   - {name: Sidi Youssef Ben Ali, at: [31.6150, -7.9640], kind: quarter, from: 1200, to: now}
