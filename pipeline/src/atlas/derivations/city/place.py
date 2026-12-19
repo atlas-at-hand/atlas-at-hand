@@ -222,6 +222,11 @@ MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 
+# At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
+# with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
+# on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
+EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
 # Between the Plaza Mayor and Mateo Salado, so that the walled city, the Rímac, Cerro San Cristóbal, Huaca Pucllana and the
 # cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
 # plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.

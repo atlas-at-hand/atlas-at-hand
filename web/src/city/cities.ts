@@ -262,6 +262,11 @@ export const CITIES = [
     home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
   },
   {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
     // From over the Plaza Mayor looking southwest, with the old city and the Rímac in front and the coast and Callao behind.
     id: 'lima', lat: -12.052, lon: -77.045, reach: 13_000,
     home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
