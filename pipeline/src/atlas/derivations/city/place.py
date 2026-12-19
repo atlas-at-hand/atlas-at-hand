@@ -129,10 +129,31 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# Between Wolseong and Hwangnyongsa, so that the tombs of Daereungwon, the grid of the Silla city, Namsan in the south,
+# Bomun lake in the east, Bulguksa and Seokguram on Tohamsan 9 to 11 km to the south-east and the tombs of the kings west
+# of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
+GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
+
 # On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
 # finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
+
+# South of the Holy Sepulchre, between the Cardo and the Temple Mount, so that the City of David, the Mount of Olives,
+# Mount Scopus, the Knesset, Ein Karem in the west, Nabi Samwil in the north and Bethlehem in the south lie on its ground.
+# The town over the Gihon spring was walled by about 1800 BCE. The ridge lies 700 to 830 m up, and the land falls to
+# 10 m towards the desert in the east, so the default `low` holds it.
+JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
+
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
+# West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
+# the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
+# today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
+CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 
 # Between the cathedral and the Puerta de Bisagra, so that the rock in the Tagus loop, the Vega Baja with the Roman circus
 # and the Visigothic basilicas, the Cigarrales across the gorge, the arms factory and the suburbs to Bargas and Olías lie on

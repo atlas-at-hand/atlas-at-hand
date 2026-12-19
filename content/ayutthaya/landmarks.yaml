@@ -1,0 +1,514 @@
+# The landmarks of Ayutthaya, with the recipe each one is drawn from (web/src/city/landmarks.ts and bangkok.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come
+# from OpenStreetMap. Most heights are not published: those of the great prangs and chedis are, and the rest are guesses
+# after their width. What is gone is placed from descriptions and old maps, to about 50 metres at best.
+# The Thai kinds are Bangkok's: halls under stacked roofs (ubosot), bell-shaped stupas (chedi), towers of Khmer form
+# (prang), halls under a spire (prasat) and forts (pom). Before 1767 the brick was whitewashed or plastered; after the fall
+# it is bare. Ayutthaya Historical Research (ayutthaya-history.com) has a page for most temples that Wikipedia lacks.
+
+# The palace and its temple
+- {id: wpss-east, name: Eastern chedi of Wat Phra Si Sanphet, osm: w799767016, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 17, height: 40, surface: grey},
+   phases: [[1492, 1767, whole, {kind: chedi, diameter: 17, height: 40, surface: white}], [1767, now, whole]],
+   built: "1492, by King Ramathibodi II; restored in 1956",
+   text: "The first of the three great stupas of the royal temple, built for the ashes of King Borommatrailokkanat.", wiki: Wat_Phra_Si_Sanphet}
+- {id: wpss-middle, name: Middle chedi of Wat Phra Si Sanphet, osm: w799767017, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 17, height: 40, surface: grey},
+   phases: [[1492, 1767, whole, {kind: chedi, diameter: 17, height: 40, surface: white}], [1767, now, whole]],
+   built: "1492, by King Ramathibodi II; restored in 1956",
+   text: "The middle stupa holds the ashes of King Borommarachathirat III, Ramathibodi's elder brother.", wiki: Wat_Phra_Si_Sanphet}
+- {id: wpss-west, name: Western chedi of Wat Phra Si Sanphet, osm: w799767018, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 17, height: 40, surface: grey},
+   phases: [[1530, 1767, whole, {kind: chedi, diameter: 17, height: 40, surface: white}], [1767, now, whole]],
+   built: "about 1530, by King Borommarachathirat IV; restored in 1956",
+   text: "The western stupa holds the ashes of King Ramathibodi II, built by his son.", wiki: Wat_Phra_Si_Sanphet}
+- {id: wpss-wihan, name: Wihan Luang of Wat Phra Si Sanphet, osm: w566024231, turn: 86, rank: 2, evidence: excavated,
+   shape: {kind: ubosot, width: 22, depth: 75, height: 24, tiers: 3, gallery: true},
+   phases: [[1499, 1767, whole], [1767, now, ruin]],
+   built: "1499; its standing Buddha cast in 1500",
+   text: "The great hall in front of the stupas, built for a standing Buddha 16 metres high covered in gold. The Burmese melted the gold off in 1767 and burned the hall.", wiki: Wat_Phra_Si_Sanphet}
+- {id: wpss-cross, name: Cross-shaped wihan of Wat Phra Si Sanphet, osm: w799767021, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: prasat, width: 30, depth: 30, height: 24, body: 9, cross: true, spires: 1, roof: orange},
+   phases: [[1660, 1767, whole], [1767, now, ruin]],
+   built: "in the reign of King Narai (1656 to 1688)",
+   text: "A hall on a cross plan west of the three stupas. Only its base and the stumps of its walls stand.", wiki: Wat_Phra_Si_Sanphet}
+- {id: mongkhon-bophit, name: Wihan Phra Mongkhon Bophit, osm: w724700779, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: ubosot, width: 28, depth: 50, height: 26, tiers: 3, roof: orange},
+   phases: [[1610, 1767, whole], [1767, 1956, ruin], [1956, now, whole]],
+   built: "the Buddha cast in 1538; King Songtham built a hall over it; the hall rebuilt after 1956",
+   text: "The hall of a bronze Buddha 12.5 metres high, one of the largest in Thailand. Its roof burned in 1767 and the image stood in the open until the hall was rebuilt with a gift from Burma.", wiki: Wihan_Phra_Mongkhon_Bophit}
+- {id: sanphet-prasat, name: Sanphet Prasat Throne Hall, osm: w752933726, turn: 85, rank: 2, evidence: excavated,
+   shape: {kind: prasat, width: 40, depth: 40, height: 40, body: 12, cross: true, spires: 1, roof: orange},
+   phases: [[1448, 1767, whole], [1767, now, ruin]],
+   built: "after 1448, by King Borommatrailokkanat; first of wood, later of brick",
+   text: "The main throne hall of the royal palace, where kings received foreign envoys. King Borommakot had it gilded. Only its base and some walls stand.", wiki: "th:พระที่นั่งสรรเพชญปราสาท"}
+- {id: wihan-somdet, name: Wihan Somdet Throne Hall, osm: w752933729, turn: 84, rank: 3, evidence: excavated,
+   shape: {kind: prasat, width: 40, depth: 40, height: 38, body: 11, cross: true, spires: 1, roof: orange},
+   phases: [[1643, 1767, whole], [1767, now, ruin]],
+   built: "1643, by King Prasat Thong, where a burned hall stood",
+   text: "A throne hall on a cross plan under a tall spire in the palace. Only its foundations remain.", wiki: "https://qrcode.finearts.go.th/index.php/th/historicalpark/phranakhonsriayutthaya/ayutthaya-02/ayutthaya-02-002/item/320-ayutthaya02-042"}
+- {id: suriyat-amarin, name: Suriyat Amarin Throne Hall, osm: w752933721, turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: prasat, width: 14, depth: 22, height: 26, body: 9, cross: false, spires: 1, roof: orange},
+   phases: [[1680, 1767, whole], [1767, now, ruin]],
+   built: "17th century, by King Prasat Thong or King Narai; the sources disagree",
+   text: "A throne hall on the palace wall by the old Lopburi river, from which kings watched processions of boats.", wiki: "https://qrcode.finearts.go.th/index.php/th/historicalpark/phranakhonsriayutthaya/ayutthaya-02/ayutthaya-02-002/item/320-ayutthaya02-042"}
+- {id: chakkrawat, name: Chakkrawat Phaichayon Throne Hall, osm: w566023223, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: prasat, width: 26, depth: 26, height: 26, body: 9, cross: true, spires: 1, roof: orange},
+   phases: [[1632, 1767, whole], [1767, now, ruin]],
+   built: "1632, by King Prasat Thong",
+   text: "A throne hall on the palace's east wall, from which the king watched drills and processions.", wiki: "https://qrcode.finearts.go.th/index.php/th/historicalpark/phranakhonsriayutthaya/ayutthaya-02/ayutthaya-02-002/item/320-ayutthaya02-042"}
+- {id: banyong, name: Banyong Rattanat Throne Hall, osm: w380375188, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 16, depth: 26, height: 18, tiers: 2},
+   phases: [[1688, 1767, whole], [1767, now, ruin]],
+   built: "1688, by King Phetracha by one account, by King Narai by another",
+   text: "A hall on an island in a pond in the inner palace.", wiki: "https://qrcode.finearts.go.th/index.php/th/historicalpark/phranakhonsriayutthaya/ayutthaya-02/ayutthaya-02-002/item/320-ayutthaya02-042"}
+- {id: trimuk, name: Tri Muk Throne Hall, osm: w752933728, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 22, height: 11, tiers: 1, roof: grey},
+   phases: [[1908, now, whole]],
+   built: "1908, by King Chulalongkorn, on the base of a hall that burned in 1441",
+   text: "A small wooden hall built on the ruins of the palace for ceremonies to the kings of Ayutthaya.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_GrandPalace.html"}
+- {id: old-palace, name: Palace of King Uthong, at: [14.35590, 100.55860], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: prasat, width: 30, depth: 30, height: 30, body: 10, cross: true, spires: 1, roof: grey},
+   phases: [[1351, 1448, whole]],
+   built: "1350 to 1351, by King Ramathibodi I",
+   text: "The first palace stood where Wat Phra Si Sanphet stands now, until King Borommatrailokkanat moved the palace north in 1448 and gave its ground to the royal temple. Its halls were of wood, and their shape here is a guess.", wiki: Wat_Phra_Si_Sanphet}
+- {id: maha-prasat, name: Ayutthaya Maha Prasat, osm: w739583636, turn: 173, rank: 4, evidence: standing,
+   shape: {kind: prasat, width: 7, depth: 12, height: 14, body: 5, cross: false, spires: 1, roof: orange},
+   phases: [[1970, now, whole]],
+   built: "1968 to 1970",
+   text: "A small hall under a spire on an islet in the pond of Bueng Phra Ram, a shrine to King Uthong.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_MahaPrasat.html"}
+- {id: phra-kan, name: San Phra Kan, osm: w744115897, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 3, wall: brick},
+   phases: [[1351, 1767, whole, {kind: outline, height: 6, wall: plaster}], [1767, now, ruin]],
+   built: "possibly 1351; dug up by Silpakorn University in 1969",
+   text: "The base of a Brahmin shrine south of the palace.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_SanPhraKan.html"}
+- {id: thi-nang-yen, name: Wihan Phra Thi Nang Yen, osm: w744115928, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster}, phases: [[1956, now, whole]],
+   built: "about 1956", text: "A small hall on the bank of Bueng Phra Ram.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_PhraThinangYen.html"}
+
+# The great temples of the island
+- {id: wat-mahathat-prang, name: Wat Mahathat, osm: w800426776, turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: prang, side: 28, height: 50, surface: brick, terraces: 3},
+   phases: [[1374, 1631, whole, {kind: prang, side: 28, height: 46, surface: white, terraces: 3}], [1631, 1633, ruin],
+            [1633, 1767, whole, {kind: prang, side: 28, height: 50, surface: white, terraces: 3}], [1767, 1911, whole], [1911, now, ruin]],
+   built: "1374, by King Borommarachathirat I; the prang collapsed in 1631, was rebuilt by 1633 and collapsed again in 1911",
+   text: "The temple of the Great Relic, the seat of the head of the monks. Its central prang, 50 metres high with its finial after the rebuilding, stood over the relic chamber; only its base stands now. A Buddha's head held in the roots of a fig tree is in its grounds.", wiki: Wat_Mahathat_(Ayutthaya)}
+- {id: wat-mahathat-wihan, name: Royal wihan of Wat Mahathat, osm: w242169831, turn: 84, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 20, depth: 70, height: 22, tiers: 3},
+   phases: [[1380, 1767, whole], [1767, now, ruin]],
+   built: "14th century, rebuilt later", text: "The great sermon hall in front of the prang.", wiki: Wat_Mahathat_(Ayutthaya)}
+- {id: wat-mahathat-ubosot, name: Ordination hall of Wat Mahathat, osm: w242169832, turn: 84, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 17, depth: 48, height: 18, tiers: 2},
+   phases: [[1380, 1767, whole], [1767, now, ruin]],
+   built: "14th century, rebuilt later", text: "The hall where monks were ordained, west of the prang.", wiki: Wat_Mahathat_(Ayutthaya)}
+- {id: wat-ratchaburana, name: Wat Ratchaburana, osm: w242169849, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: prang, side: 30, height: 40, surface: brick, satellites: 4, terraces: 3},
+   phases: [[1424, 1767, whole, {kind: prang, side: 30, height: 40, surface: white, satellites: 4, terraces: 3}], [1767, now, whole]],
+   built: "1424, by King Borommarachathirat II; restored in 2011 to 2013",
+   text: "Built where the king's two elder brothers were cremated, after both died fighting each other on elephants for the throne. Looters dug into its crypt in 1957, and the gold left in it is in the Chao Sam Phraya Museum.", wiki: "Wat_Ratchaburana,_Ayutthaya"}
+- {id: wat-ratchaburana-wihan, name: Great wihan of Wat Ratchaburana, osm: w242169838, turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 20, depth: 62, height: 22, tiers: 3},
+   phases: [[1424, 1767, whole], [1767, now, ruin]],
+   built: "1424", text: "The great hall in front of the prang.", wiki: "Wat_Ratchaburana,_Ayutthaya"}
+- {id: wat-phra-ram, name: Wat Phra Ram, osm: w755390948, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: prang, side: 22, height: 30, surface: brick, terraces: 3},
+   phases: [[1369, 1767, whole, {kind: prang, side: 22, height: 30, surface: white, terraces: 3}], [1767, now, whole]],
+   built: "1369, by King Ramesuan, probably finished by King Borommarachathirat I; restored in 1741",
+   text: "Built where King Uthong, the founder, was cremated. Its prang looks over the swamp that became the pond of Bueng Phra Ram.", wiki: Wat_Phra_Ram}
+- {id: wat-thammikarat-chedi, name: Wat Thammikarat, osm: w809958601, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 11, height: 20, surface: brick},
+   phases: [[1400, 1767, whole, {kind: chedi, diameter: 11, height: 22, surface: white}], [1767, now, ruin]],
+   built: "probably older than the city; restored late in Ayutthaya times",
+   text: "A temple north of the palace whose broken stupa stands on a base ringed by lions. Monks live here again.", wiki: Wat_Thammikarat}
+- {id: wat-thammikarat-wihan, name: Wihan of Wat Thammikarat, osm: w809958600, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 19, depth: 53, height: 20, tiers: 3},
+   phases: [[1400, 1767, whole], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "The sermon hall of Wat Thammikarat, 19 by 53 metres, of which walls and pillars stand.", wiki: Wat_Thammikarat}
+- {id: wat-lokaya-buddha, name: Reclining Buddha of Wat Lokayasutharam, osm: w242227127, turn: 84, rank: 2, evidence: standing,
+   shape: {kind: block, width: 37, depth: 8, height: 8, style: plaster},
+   phases: [[1600, 1767, whole], [1767, 1954, ruin], [1954, now, whole]],
+   built: "date unknown; restored in 1954 and 1956",
+   text: "A reclining Buddha 37 metres long and 8 metres high, of brick under plaster. Its hall burned in 1767 and it lies in the open.", wiki: Wat_Lokayasutharam}
+- {id: wat-lokaya-prang, name: Prang of Wat Lokayasutharam, osm: w799766788, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: prang, side: 18, height: 30, surface: brick, terraces: 2},
+   phases: [[1650, 1767, whole, {kind: prang, side: 18, height: 30, surface: white, terraces: 2}], [1767, now, ruin]],
+   built: "late in Ayutthaya times", text: "The tower behind the reclining Buddha, once about 30 metres high.", wiki: Wat_Lokayasutharam}
+- {id: wat-worachet, name: Wat Worachettharam, osm: w242227131, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 30, surface: brick},
+   phases: [[1605, 1767, whole, {kind: chedi, diameter: 16, height: 30, surface: white}], [1767, now, whole]],
+   built: "1605 by a plaque of the Fine Arts Department, by King Ekathotsarot; the date is disputed",
+   text: "Said to hold the ashes of King Naresuan, built by his brother and successor.", wiki: Wat_Worachettharam}
+- {id: wat-worapho, name: Wat Worapho, osm: w755390939, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 16, height: 26, surface: brick},
+   phases: [[1610, 1767, whole, {kind: chedi, diameter: 16, height: 26, surface: white}], [1767, now, ruin]],
+   built: "linked to King Songtham (1610 to 1628); named Worapho under King Borommakot",
+   text: "A temple north of Wat Lokayasutharam, of which the base of its stupa stands.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Worapho.html"}
+- {id: wat-tuek, name: Wat Tuek, at: [14.35821, 100.55099], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1705, now, whole]],
+   built: "linked to King Sua (1703 to 1709)", text: "A living temple by the river on the north-west of the island.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Tuek.html"}
+- {id: wat-khun-saen, name: Wat Khun Saen, osm: w799766704, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 18, height: 26, surface: brick},
+   phases: [[1584, 1767, whole, {kind: chedi, diameter: 18, height: 28, surface: white}], [1767, now, ruin]],
+   built: "by 1584; restored, and its stupa enlarged, under King Mongkut",
+   text: "A temple on the north of the island by the old Lopburi river, where Mon people settled around 1584.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_KhunSaen.html"}
+- {id: wat-phong, name: Wat Phong, osm: w738897240, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 15, depth: 38, height: 16, tiers: 2},
+   phases: [[1584, 1767, whole], [1767, now, ruin]],
+   built: "by about 1584; restored in 1995",
+   text: "A temple east of Wat Mahathat, near which the family of a Mon monk settled around 1584.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Phong.html"}
+- {id: wat-nok, name: Wat Nok, at: [14.35610, 100.56670], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 9, height: 12, surface: brick},
+   phases: [[1584, 1767, whole, {kind: chedi, diameter: 9, height: 16, surface: white}], [1767, now, ruin]],
+   built: "date unknown; a Mon monk lived here around 1584", text: "A small temple beside Wat Mahathat, now a restored ruin.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_NokI.html"}
+- {id: wat-langkha-dam, name: Wat Langkha Dam, at: [14.35600, 100.56480], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 8, height: 10, surface: brick},
+   phases: [[1500, 1767, whole, {kind: chedi, diameter: 8, height: 14, surface: white}], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "A small temple north of Wat Mahathat, of which three structures are restored.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_LangkhaDam.html"}
+- {id: wat-racha-praditsathan, name: Wat Racha Praditsathan, at: [14.36260, 100.56840], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 14, tiers: 2, roof: orange},
+   phases: [[1540, now, whole]],
+   built: "before 1548, when Prince Chakkraphat was a monk here",
+   text: "A living temple on the north of the island; the ruin of Wat Tha Sai is now part of it.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Rachapraditsathan.html"}
+- {id: wat-senasanaram, name: Wat Senasanaram, at: [14.36350, 100.57360], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 16, depth: 36, height: 18, tiers: 3, roof: orange},
+   phases: [[1600, 1767, whole], [1767, 1863, ruin], [1863, now, whole]],
+   built: "Ayutthaya times; rebuilt and renamed by King Mongkut in 1863",
+   text: "A royal temple behind the Front Palace, in ruins after 1767 until King Mongkut rebuilt it.", wiki: Wat_Senasanaram}
+- {id: wat-suwan-dararam, name: Wat Suwan Dararam, osm: w724591798, turn: 84, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 14, depth: 44, height: 18, tiers: 2, roof: orange},
+   phases: [[1660, 1767, whole], [1767, 1785, ruin], [1785, now, whole]],
+   built: "a temple stands here on a map of about 1660; the kings of Bangkok rebuilt it after 1782",
+   text: "A temple in the island's south-east corner. Its ordination hall is painted inside, among others with King Naresuan's duel on elephants; the murals were last renewed by 1931.", wiki: Wat_Suwan_Dararam}
+- {id: wat-rattanachai, name: Wat Rattanachai, at: [14.34719, 100.58077], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 10, height: 18, surface: white},
+   phases: [[1600, now, whole]],
+   built: "Ayutthaya times", text: "A living temple by Phet Fort, also called Wat Chin, with a white stupa.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Ratanachai.html"}
+- {id: chedi-suriyothai, name: Chedi Si Suriyothai, osm: w725133422, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 18, height: 40, surface: white, redented: true},
+   phases: [[1550, 1767, whole], [1767, 1990, whole, {kind: chedi, diameter: 18, height: 40, surface: grey, redented: true}], [1990, now, whole]],
+   built: "by tradition after 1548; one historian dates it after 1765; restored in 1990",
+   text: "A white stupa held to honour Queen Suriyothai, who rode into battle on an elephant beside her husband in the siege of 1548 and was killed.", wiki: Suriyothai}
+
+# The palaces of the princes, the forts and the walls
+- {id: chan-kasem, name: Chan Kasem Palace, osm: w738897325, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: prasat, width: 25, depth: 25, height: 22, body: 8, cross: true, spires: 1, roof: orange},
+   phases: [[1577, 1767, whole], [1767, 1851, ruin], [1851, now, whole, {kind: ubosot, width: 22, depth: 25, height: 14, tiers: 2, roof: grey}]],
+   built: "about 1577, by King Maha Thammaracha for Prince Naresuan; rebuilt after a fire in 1744; rebuilt by King Mongkut from 1851",
+   text: "The Front Palace of the heirs to the throne, on the north-east corner of the island. It was the seat of the province from 1896 and is a national museum since 1936.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_ChanKasemPalace.html"}
+- {id: phisai-sanlak, name: Phisai Sanlak Tower, osm: w738897321, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 11, height: 22}, phases: [[1856, now, whole]],
+   built: "under King Mongkut", text: "A tower of four floors, 22 metres high, in the Front Palace.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_ChanKasemPalace.html"}
+- {id: chaturamuk, name: Chaturamuk Pavilion, osm: w738897328, turn: 106, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 19, depth: 31, height: 13, tiers: 2, roof: grey}, phases: [[1856, now, whole]],
+   built: "under King Mongkut", text: "King Mongkut's residence in the Front Palace. The first collection of the museum was shown in it from 1904.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_ChanKasemPalace.html"}
+- {id: royal-stable, name: Royal stable of the Front Palace, osm: w738897318, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster}, phases: [[1856, now, whole]],
+   built: "under King Mongkut", text: "A long low stable in the Front Palace.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_ChanKasemPalace.html"}
+- {id: rear-palace, name: Rear Palace, at: [14.35180, 100.54820], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: prasat, width: 18, depth: 24, height: 20, body: 7, cross: false, spires: 1, roof: orange},
+   phases: [[1560, 1767, whole]],
+   built: "first named under King Maha Chakkraphat; rebuilt larger about 1577",
+   text: "The smallest of the three palaces, on the west of the island by the old Lopburi. Barracks, then a distillery and now the office of the Fine Arts Department stand on its ground. Its halls here are a guess.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_RearPalace.html"}
+- {id: phet-fort, name: Phet Fort, osm: w311268149, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: pom, side: 36, height: 6.5, sides: 8}, phases: [[1550, now, whole]],
+   built: "after 1549, under King Maha Chakkraphat; rebuilt from 1663 and from 1685",
+   text: "The fort at the island's south-east corner, where the Pa Sak meets the Chao Phraya and ships from the sea came in. With eight openings for guns, it is one of the two forts of the walls that stand.", wiki: Pom_Phet}
+- {id: pom-khao-pluak, name: Pom Pratu Khao Pluak, at: [14.36340, 100.56870], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pom, side: 20, height: 6.5, sides: 4}, phases: [[1550, now, whole]],
+   built: "Ayutthaya times; restored", text: "A fort of the north wall by the water gate of Khao Pluak, the other fort of the walls that stands.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_FortKhaoPluak.html"}
+- {id: pom-maha-chai, name: Pom Maha Chai, at: [14.36740, 100.57220], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: pom, side: 30, height: 7, sides: 8}, phases: [[1550, 1785, whole], [2008, now, ruin]],
+   built: "named in 1563; taken down after 1782; its foundations dug up in 2008",
+   text: "The fort at the north-east corner of the island, at Hua Ro, where the Burmese broke through the walls on 7 April 1767.", wiki: "https://www.ayutthaya-history.com/pom-maha-chai.html"}
+- {id: pom-sat-kop, name: Pom Sat Kop, at: [14.35930, 100.54930], turn: 315, rank: 4, evidence: inferred,
+   shape: {kind: pom, side: 26, height: 7, sides: 8}, phases: [[1550, 1785, whole]],
+   built: "after 1549, under King Maha Chakkraphat", text: "The fort at the north-west corner of the island, at Hua Laem. Nothing of it is left.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_FortSatKop.html"}
+- {id: chong-kut-gate, name: Chong Kut Gate, osm: w744115898, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick}, phases: [[1580, now, whole]],
+   built: "Ayutthaya times", text: "A small gate through the city wall by Phet Fort, through which the dead were carried out of the city.", wiki: "https://www.ayutthaya-history.com/city-gates.html"}
+- {id: city-wall-east, name: City wall by the Pa Sak, osm: w725133418, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick}, phases: [[1580, now, whole]],
+   built: "about 1580, when the east wall was moved to the river; restored", text: "A stretch of the brick city wall along the Pa Sak.", wiki: "https://www.ayutthaya-history.com/city-walls.html"}
+- {id: city-wall-north, name: City wall opposite Wat Thammikarat, osm: w725133417, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick}, phases: [[1550, now, whole]],
+   built: "after 1549; restored", text: "A stretch of the north wall along U Thong Road.", wiki: "https://www.ayutthaya-history.com/city-walls.html"}
+- {id: city-wall-hua-ro, name: City wall at Hua Ro, osm: w744402597, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick}, phases: [[1550, now, whole]],
+   built: "after 1549; restored", text: "A stretch of the wall at the north-east corner of the island.", wiki: "https://www.ayutthaya-history.com/city-walls.html"}
+
+# North of the island
+- {id: wat-na-phra-men, name: Wat Na Phra Men, osm: w734477371, turn: 175, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 16, depth: 50, height: 20, tiers: 3, roof: orange, gallery: true},
+   phases: [[1503, now, whole]],
+   built: "1503; restored under King Borommakot and again in 1835 to 1838",
+   text: "Across the old Lopburi river from the palace, one of the few temples not burned in 1767. Its ordination hall of Ayutthaya times, 50 metres long, holds a gilt Buddha 6 metres high in royal dress.", wiki: Wat_Na_Phra_Men}
+- {id: wat-choeng-tha, name: Wat Choeng Tha, at: [14.36195, 100.55566], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: prang, side: 12, height: 22, surface: grey, terraces: 2},
+   phases: [[1600, now, whole]],
+   built: "date unknown; restored by Kosa Pan under King Narai and again under King Borommakot",
+   text: "A temple on the north bank of the old Lopburi, with an old prang. A dock for the royal barges was dug up here in 2020.", wiki: "Wat_Choeng_Tha,_Phra_Nakhon_Si_Ayutthaya"}
+- {id: wat-hatsadawat, name: Wat Hatsadawat, osm: w744402565, turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 14, depth: 34, height: 16, tiers: 2},
+   phases: [[1500, 1767, whole], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "A ruin north of the old Lopburi, rebuilt in part.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Hatdawat.html"}
+- {id: wat-takrai, name: Wat Takrai, osm: w744402564, turn: 87, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2},
+   phases: [[1400, 1767, whole], [1767, now, ruin]],
+   built: "early in Ayutthaya times", text: "A temple whose ordination hall, wihan and walls of 58 by 35 metres are restored.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Takrai.html"}
+- {id: wat-phrom-niwat, name: Wat Phrom Niwat, at: [14.35951, 100.54839], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1564, now, whole]],
+   built: "1564, as Wat Khun Yuan", text: "A living temple across the river from the north-west corner of the island.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Phromniwat.html"}
+- {id: wat-kudi-thong, name: Wat Kudi Thong, at: [14.36196, 100.56164], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1570, now, whole]],
+   built: "named in 1570", text: "A living temple with ruins north of the old Lopburi.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_KutiThong.html"}
+- {id: wat-wong-khong, name: Wat Wong Khong, at: [14.36360, 100.56688], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1570, now, whole]],
+   built: "named in 1570", text: "A living temple north of the old Lopburi.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_WongKhong.html"}
+- {id: wat-intharam, name: Wat Intharam, at: [14.36537, 100.56796], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1600, 1767, whole], [1767, 1800, ruin], [1800, now, whole]],
+   built: "Ayutthaya times; most buildings of today are of Bangkok times", text: "A living temple north of the old Lopburi.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Intharam.html"}
+- {id: wat-khae, name: Wat Khae, at: [14.36857, 100.57691], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1700, now, whole]],
+   built: "on the map of 1926", text: "A living temple north of Hua Ro.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Khae2.html"}
+- {id: wat-sam-wihan, name: Wat Sam Wihan, at: [14.37004, 100.57275], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1700, now, whole]],
+   built: "Ayutthaya times", text: "A living temple north of Hua Ro. The Burmese had a stockade here in 1767.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_SamViharn.html"}
+- {id: wat-phra-ngam, name: Wat Phra Ngam, osm: w744402568, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 10, height: 12, surface: brick},
+   phases: [[1400, 1767, whole, {kind: chedi, diameter: 10, height: 18, surface: white}], [1767, now, ruin]],
+   built: "early in Ayutthaya times; probably left in 1767",
+   text: "A ruin by Khlong Sa Bua, whose gate stands in the roots of a fig tree, listed as a heritage tree in 2019.", wiki: Wat_Phra_Ngam}
+- {id: wat-prasat-north, name: Wat Prasat, osm: w744402561, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 12, height: 10, surface: brick},
+   phases: [[1500, 1767, whole, {kind: chedi, diameter: 12, height: 18, surface: white}], [1767, now, ruin]],
+   built: "Ayutthaya times; dug up by the Fine Arts Department in 2016", text: "A temple north of the city, on a site of about 140 by 100 metres.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_PrasatIV.html"}
+- {id: wat-phraya-maen, name: Wat Phraya Maen, osm: w744402589, turn: 111, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 14, depth: 34, height: 16, tiers: 2},
+   phases: [[1694, 1767, whole], [1767, now, ruin]],
+   built: "made a royal temple by King Phetracha in 1694",
+   text: "A temple north of the city, left after 1767 and restored by the Fine Arts Department.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_PhrayaMaen.html"}
+- {id: wat-phu-khao-thong, name: Chedi Phu Khao Thong, osm: w743359302, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 32, height: 50, surface: white, redented: true},
+   phases: [[1387, 1569, whole, {kind: chedi, diameter: 16, height: 24, surface: white}], [1569, 1587, whole, {kind: chedi, diameter: 32, height: 36, surface: white}],
+            [1587, 1767, whole], [1767, 1960, whole, {kind: chedi, diameter: 32, height: 50, surface: grey, redented: true}], [1960, now, whole]],
+   built: "the temple founded in 1387 or 1395 by King Ramesuan; the base built by the Burmese king Bayinnaung in 1569, the Thai top in 1587, rebuilt in 1744 by King Borommakot",
+   text: "The Golden Mount, a great stupa about 50 metres high standing alone in the rice fields north-west of the city. Its stepped base is of the Burmese king's stupa, its top of the Thai rebuilding.", wiki: Chedi_Phukhao_Thong}
+- {id: naresuan-monument, name: King Naresuan Monument, at: [14.36850, 100.54060], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1999, now, whole]],
+   built: "finished in 1999", text: "A statue of King Naresuan on horseback in the fields by Chedi Phu Khao Thong, ringed by statues of fighting cocks that people bring to it.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_MemorialNaresuan.html"}
+- {id: wat-khok-phrayaram, name: Wat Khok Phraya, osm: w744402563, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 10, height: 10, surface: brick},
+   phases: [[1500, 1767, whole, {kind: chedi, diameter: 10, height: 16, surface: white}], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "A restored ruin near Chedi Phu Khao Thong.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_KhokPhrayaram.html"}
+- {id: elephant-kraal, name: Elephant Kraal, osm: r10286560, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 3, wall: brick, roof: grass}, phases: [[1580, 1767, whole], [1767, 1898, ruin], [1898, now, whole]],
+   built: "moved here in the 16th century; restored in 1898, in 1957 and in 2007",
+   text: "A stockade of teak logs inside an earth wall, where wild elephants were driven in and caught for the king. The last round-ups were around 1900. In 2007 all 980 logs were replaced.", wiki: "Elephant_Kraal,_Ayutthaya"}
+- {id: tamnak-phaniat, name: Tamnak Phaniat, osm: w744402576, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster}, phases: [[1890, now, whole]],
+   built: "under King Chulalongkorn, on the base of an older pavilion; restored in 1999",
+   text: "A house of two floors by the elephant kraal, from which the king watched the round-ups.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_PhaniatPalace.html"}
+- {id: wat-chang-yai, name: Wat Chang Yai, at: [14.40114, 100.53560], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1450, now, whole]],
+   built: "its ordination hall early in Ayutthaya times", text: "A living temple north of the city, with a modern statue of King Naresuan.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_ChangYai.html"}
+- {id: suriyothai-monument, name: Queen Suriyothai Monument, osm: w729521205, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[1995, now, whole]],
+   built: "unveiled in 1995", text: "A statue of the queen on her elephant in a park on the field of Thung Makham Yong, north-west of the city.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_MemorialSuriyothai.html"}
+
+# West of the island
+- {id: wat-chaiwatthanaram, name: Wat Chaiwatthanaram, osm: w803322818, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: prang, side: 34, height: 35, surface: brick, satellites: 4, terraces: 3},
+   phases: [[1630, 1767, whole, {kind: prang, side: 34, height: 35, surface: white, satellites: 4, terraces: 3}], [1767, now, whole]],
+   built: "from 1630, by King Prasat Thong; restored from 1987",
+   text: "A temple on the bank of the river, built on the plan of Angkor's temples, with a central prang 35 metres high on a high terrace, four smaller ones at its corners, and eight chapels like towers around a gallery. In 2011 it stood in 2 metres of water.", wiki: Wat_Chaiwatthanaram}
+- {id: wat-chaiwatthanaram-ubosot, name: Ordination hall of Wat Chaiwatthanaram, osm: w803322797, turn: 70, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 19, depth: 45, height: 20, tiers: 2},
+   phases: [[1630, 1767, whole], [1767, now, ruin]],
+   built: "1630s", text: "The hall between the river and the prang, about 45 by 19 metres.", wiki: Wat_Chaiwatthanaram}
+- {id: wat-kasattrathirat, name: Wat Kasattrathirat, at: [14.35150, 100.54470], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: prang, side: 18, height: 28, surface: white, terraces: 2},
+   phases: [[1500, 1767, whole], [1767, 1790, whole, {kind: prang, side: 18, height: 28, surface: grey, terraces: 2}], [1790, now, whole]],
+   built: "middle of Ayutthaya times; renovated under King Rama I",
+   text: "A temple on the west bank opposite the island, whose prang faces the city across the river.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Kasatrathirat.html"}
+- {id: wat-thammaram, name: Wat Thammaram, at: [14.35428, 100.54549], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1560, now, whole]],
+   built: "Ayutthaya times; its buildings modern", text: "A temple on the west bank where a Thai stockade stood in 1569.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Thammaram.html"}
+- {id: wat-tha-ka-rong, name: Wat Tha Ka Rong, at: [14.35792, 100.54310], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 14, depth: 34, height: 17, tiers: 2, roof: orange},
+   phases: [[1732, now, whole]],
+   built: "Wat Tha founded in 1732; joined with Wat Ka Rong under King Mongkut", text: "A temple on the west bank with a floating market.", wiki: Wat_Tha_Ka_Rong}
+- {id: wat-ka-rong, name: Wat Ka Rong, osm: w744995901, turn: 134, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 7, depth: 11, height: 9, tiers: 1, roof: orange},
+   phases: [[1600, now, whole]],
+   built: "Ayutthaya times", text: "The old temple that was joined with Wat Tha to make Wat Tha Ka Rong.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_KaRong.html"}
+- {id: wat-worachet-west, name: Wat Worachet, osm: w221705670, turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 14, height: 18, surface: brick},
+   phases: [[1600, 1767, whole, {kind: chedi, diameter: 14, height: 24, surface: white}], [1767, now, ruin]],
+   built: "Ayutthaya times; a new hall and a shrine to King Naresuan built in 2009",
+   text: "A restored ruin west of the island, often mixed up with Wat Worachettharam on it.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Worachet.html"}
+- {id: wat-khanon, name: Wat Khanon, at: [14.36915, 100.52469], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1600, now, whole]],
+   built: "Ayutthaya times", text: "A living temple by the river north-west of the city.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Khanon.html"}
+- {id: wat-maha-saman, name: Wat Maha Saman, osm: w744115900, turn: 75, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 13, depth: 30, height: 15, tiers: 2},
+   phases: [[1600, 1767, whole], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "A temple whose ordination hall is restored, by the river west of the island.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_MahaSaman.html"}
+- {id: wat-sanam-chai, name: Wat Sanam Chai, at: [14.34084, 100.54304], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1600, now, whole]],
+   built: "Ayutthaya times", text: "A living temple by Wat Chaiwatthanaram, near which Mon people lived in 1691.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_SanamChai.html"}
+- {id: st-joseph, name: "St Joseph's Church", osm: w243717138, turn: 18, rank: 2, evidence: standing,
+   shape: {kind: church, width: 15, depth: 32, height: 12, towers: 1},
+   phases: [[1666, 1685, whole, {kind: church, width: 10, depth: 22, height: 8}], [1685, 1767, whole, {kind: church, width: 12, depth: 26, height: 9}],
+            [1767, 1891, ruin, {kind: church, width: 12, depth: 26, height: 9}], [1891, now, whole]],
+   built: "first of wood in 1666, of brick from 1685; burned in 1767; the present church first used in 1891",
+   text: "The church of the French mission on the land King Narai gave it west of the island, among Vietnamese settlers. Its seminary stood beside it.", wiki: "St_Joseph's_Church,_Ayutthaya"}
+- {id: seminary, name: Seminary of the Holy Angels, at: [14.37100, 100.49470], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 14, depth: 30, height: 8, style: brick, roof: hip},
+   phases: [[1680, 1765, whole]],
+   built: "moved here in 1680; left in the war of 1765 to 1767",
+   text: "The French seminary on Khlong Maha Phram, west of the city. Its shape here is a guess.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_SeminaryHolyAngels.html"}
+
+# South of the island
+- {id: wat-phutthaisawan, name: Wat Phutthaisawan, osm: w743359399, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: prang, side: 20, height: 30, surface: white, terraces: 2},
+   phases: [[1353, now, whole]],
+   built: "1353, by King Ramathibodi I; the prang renovated around 1898; it survived 1767",
+   text: "A temple south of the island on the ground where the founder first camped. Its white prang still stands, and so do galleries of Buddhas.", wiki: Wat_Phutthaisawan}
+- {id: wat-phanan-choeng, name: Wat Phanan Choeng, at: [14.34420, 100.57903], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: ubosot, width: 30, depth: 46, height: 34, tiers: 3, roof: orange},
+   phases: [[1324, 1767, whole, {kind: ubosot, width: 26, depth: 40, height: 28, tiers: 2}], [1767, 1854, whole, {kind: ubosot, width: 26, depth: 40, height: 28, tiers: 2, roof: grey}], [1854, now, whole]],
+   built: "before the city; its seated Buddha is dated to 1324 by a chronicle; restored and renamed in 1854",
+   text: "A temple older than the capital, at the mouth of the Pa Sak, much visited by the Chinese. Zheng He is said to have come here in 1407. Its tall hall holds a seated Buddha 19 metres high.", wiki: Wat_Phanan_Choeng}
+- {id: wat-nang-kui, name: Wat Nang Kui, at: [14.34666, 100.57350], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1587, now, whole]],
+   built: "1587; a wihan added in 2000", text: "A living temple across the river from Phet Fort.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_NangKui.html"}
+- {id: wat-song-kuson, name: Wat Song Kuson, at: [14.32723, 100.57581], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1790, now, whole]],
+   built: "after 1767", text: "A living temple south of the Japanese Village.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_SongKuson.html"}
+- {id: portuguese-church, name: Church of the Dominicans, osm: w823505081, turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: outline, height: 10, wall: plaster},
+   phases: [[1580, 1767, whole], [1767, now, ruin]],
+   built: "the last quarter of the 16th century; some date it to 1540",
+   text: "The church of São Pedro in the Portuguese settlement, 50 by 40 metres on a base 1.6 metres high. Its foundations and the graves of its people were dug up in 1984 to 1995.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_DominicanChurch.html"}
+- {id: dutch-lodge, name: Dutch lodge, at: [14.34070, 100.57740], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 12.5, depth: 45, height: 9, style: brick, roof: hip},
+   phases: [[1634, 1767, whole], [1767, 1800, ruin]],
+   built: "1634 to 1636, of brick, for the Dutch East India Company",
+   text: "The trading house of the Dutch East India Company on the bank of the river, given by King Prasat Thong. Its main building was 12.5 by 45 metres. It burned in 1767.", wiki: Baan_Hollanda}
+- {id: baan-hollanda, name: Baan Hollanda, osm: w311245682, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster}, phases: [[2013, now, whole]],
+   built: "after digs in 2004, 2005 and 2008", text: "A house of the Dutch in Siam on the site of their lodge.", wiki: Baan_Hollanda}
+- {id: japanese-village, name: Japanese Village, osm: w823505087, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster}, phases: [[2015, now, whole]],
+   built: "a memorial park since 1987; its hall opened in 2015",
+   text: "The site of the Japanese quarter of 1,000 to 1,500 people, soldiers and traders, led from 1617 to 1630 by Yamada Nagamasa. It was burned in 1630 and settled again in 1633.", wiki: "Japanese_Village_(Ayutthaya)"}
+- {id: kudi-chofa, name: Kudi Chofa Mosque, osm: w846875781, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster}, phases: [[1900, now, whole]],
+   built: "said to stand on the site of a mosque of Ayutthaya times", text: "A mosque of the Muslims who live south of the island.", wiki: Islam_in_Thailand}
+- {id: sheikh-ahmad, name: Tomb of Sheikh Ahmad Qomi, osm: w751017311, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster}, phases: [[1631, now, whole]],
+   built: "1631", text: "The tomb of a Persian merchant who served King Songtham and founded the line of the heads of the Muslims of Siam.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_TombQomi.html"}
+- {id: chula-ratchamontri, name: Tomb of Phraya Chula Ratchamontri, osm: w751099412, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4, wall: plaster}, phases: [[1750, now, whole]],
+   built: "18th century", text: "A tomb in the cemetery of Khu Cham, of a head of the Muslims of Siam.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_CemeteryKhuCham.html"}
+- {id: phaulkon-house, name: House of Constantine Phaulkon, at: [14.34850, 100.56950], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 16, depth: 24, height: 9, style: brick, roof: hip},
+   phases: [[1682, 1767, whole]],
+   built: "1680s", text: "The house of the Greek adviser of King Narai, executed in 1688. Maps of the Fine Arts Department place it differently, and its shape here is a guess.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_BanChaoPhrayaWichayen.html"}
+
+# East of the island
+- {id: wat-yai-chai-mongkhon, name: Wat Yai Chai Mongkhon, osm: w737820393, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 32, height: 60, surface: grey},
+   phases: [[1357, 1592, whole, {kind: chedi, diameter: 20, height: 30, surface: white}], [1592, 1767, whole, {kind: chedi, diameter: 32, height: 60, surface: white}], [1767, now, whole]],
+   built: "founded in 1357 by King Ramathibodi I; the great stupa built in 1592 by King Naresuan",
+   text: "A temple of forest monks east of the city. King Naresuan is said to have built its great stupa, about 60 metres high, after he killed the Burmese crown prince in a duel on elephants at Nong Sarai.", wiki: Wat_Yai_Chai_Mongkhon}
+- {id: wat-yai-chai-mongkhon-buddha, name: Reclining Buddha of Wat Yai Chai Mongkhon, osm: w737820303, turn: 83, rank: 4, evidence: standing,
+   shape: {kind: block, width: 22, depth: 7, height: 5, style: plaster},
+   phases: [[1600, 1767, whole], [1767, 1965, ruin], [1965, now, whole]],
+   built: "Ayutthaya times; restored in 1965", text: "A reclining Buddha in the open beside the gallery.", wiki: Wat_Yai_Chai_Mongkhon}
+- {id: wat-yai-chai-mongkhon-wihan, name: Great wihan of Wat Yai Chai Mongkhon, osm: w737820270, turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 16, depth: 44, height: 18, tiers: 2},
+   phases: [[1592, 1767, whole], [1767, now, ruin]],
+   built: "Ayutthaya times", text: "A hall of 16 by 44 metres in front of the great stupa.", wiki: Wat_Yai_Chai_Mongkhon}
+- {id: wat-yai-chai-mongkhon-ubosot, name: Ordination hall of Wat Yai Chai Mongkhon, osm: w737820413, turn: 83, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 15, depth: 38, height: 18, tiers: 3, roof: orange},
+   phases: [[1979, now, whole]],
+   built: "1979", text: "The new ordination hall of the temple.", wiki: Wat_Yai_Chai_Mongkhon}
+- {id: wat-kudi-dao, name: Wat Kudi Dao, osm: w755390942, turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: chedi, diameter: 20, height: 30, surface: brick},
+   phases: [[1711, 1767, whole, {kind: chedi, diameter: 20, height: 30, surface: white}], [1767, now, ruin]],
+   built: "restored in 1711 to 1715 under King Thai Sa by the prince who became King Borommakot",
+   text: "A temple east of the Pa Sak within walls of 63 by 256 metres.", wiki: Wat_Kudi_Dao}
+- {id: wat-kudi-dao-ubosot, name: Ordination hall of Wat Kudi Dao, osm: w570491049, turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: ubosot, width: 15.4, depth: 27.8, height: 16, tiers: 2},
+   phases: [[1711, 1767, whole], [1767, now, ruin]],
+   built: "1711 to 1715", text: "Its walls stand high, with the slots of its windows.", wiki: Wat_Kudi_Dao}
+- {id: wat-maheyong, name: Wat Maheyong, osm: w570491042, turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: ubosot, width: 17, depth: 35, height: 16, tiers: 2},
+   phases: [[1438, 1767, whole], [1767, now, ruin]],
+   built: "1438, by King Borommarachathirat II; restored in 1709 to 1713 by King Thai Sa",
+   text: "A temple east of the city whose stupa stands on a base ringed by elephants. Monks meditate here again today.", wiki: Wat_Maheyong}
+- {id: wat-maheyong-chedi, name: Stupa of Wat Maheyong, at: [14.36395, 100.59520], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: chedi, diameter: 30, height: 24, surface: brick},
+   phases: [[1438, 1767, whole, {kind: chedi, diameter: 30, height: 36, surface: white}], [1767, now, ruin]],
+   built: "15th century", text: "The stupa on its base of elephants, 32 metres square, its top long fallen.", wiki: Wat_Maheyong}
+- {id: wat-ayothaya, name: Wat Ayothaya, at: [14.36811, 100.58958], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 14, height: 24, surface: brick},
+   phases: [[1300, 1767, whole, {kind: chedi, diameter: 14, height: 30, surface: white}], [1767, now, ruin]],
+   built: "older than the capital, by tradition; the stupa of late Ayutthaya times",
+   text: "A temple east of the Pa Sak, said to stand where the town of Ayodhya stood before the island was settled. Its stupa, once about 30 metres high, is broken.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Ayodhya.html"}
+- {id: wat-samana-kottharam, name: Wat Samana Kottharam, at: [14.36125, 100.59036], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 28, height: 15, tiers: 2, roof: orange},
+   phases: [[1600, now, whole]],
+   built: "Ayutthaya times; restored after King Narai", text: "A living temple east of the Pa Sak.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_Samanakottharam.html"}
+- {id: wat-sam-pluem, name: Chedi of Wat Sam Pluem, osm: w729123487, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 13, height: 20, surface: brick},
+   phases: [[1740, 1767, whole, {kind: chedi, diameter: 13, height: 22, surface: white}], [1767, now, whole]],
+   built: "perhaps in the reign of King Borommakot, or older",
+   text: "A stupa that now stands alone in a roundabout on Rojana Road.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_SamPlum.html"}
+- {id: wat-phichai-songkhram, name: Wat Phichai Songkhram, at: [14.35394, 100.58214], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1760, now, whole]],
+   built: "shortly before 1765, by a copper plate", text: "A living temple on the east bank of the Pa Sak.", wiki: "https://www.ayutthaya-history.com/Temples_Ruins_PhichaiSongkhram.html"}
+
+# The town of today
+- {id: railway-station, name: Ayutthaya Railway Station, osm: w313956674, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster}, phases: [[1896, 1921, whole, {kind: outline, height: 6, wall: plaster}], [1921, now, whole]],
+   built: "opened in 1896 as Krung Kao; rebuilt in concrete in 1921", text: "The station east of the Pa Sak on the first railway of Siam, from Bangkok.", wiki: Ayutthaya_railway_station}
+- {id: sala-klang, name: Old Provincial Hall, osm: w722877883, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster}, phases: [[1941, now, whole]],
+   built: "1941", text: "The hall of three floors where the province was governed until 1996, now a centre for visitors.", wiki: "https://revolutionaryobjects.org/en/object/old-city-hall-of-ayutthaya"}
+- {id: chao-sam-phraya-museum, name: Chao Sam Phraya National Museum, osm: w722877934, turn: 84, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 22, depth: 51, height: 16, tiers: 2, roof: orange}, phases: [[1961, now, whole]],
+   built: "opened on 26 December 1961", text: "The museum of the gold found in the crypts of Wat Ratchaburana and Wat Mahathat.", wiki: Chao_Sam_Phraya_National_Museum}
+- {id: study-centre, name: Ayutthaya Historical Study Centre, osm: w723827716, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster}, phases: [[1989, now, whole]],
+   built: "1989, with a grant from Japan", text: "A museum and research centre on the history of the city.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_AHSC.html"}
+- {id: city-pillar, name: City Pillar Shrine, osm: w724700837, turn: 85, rank: 4, evidence: standing,
+   shape: {kind: prasat, width: 18, depth: 18, height: 22, body: 7, cross: true, spires: 1, roof: green}, phases: [[1984, now, whole]],
+   built: "1982 to 1984", text: "The shrine of the city pillar, beside the old palace.", wiki: "https://www.ayutthaya-history.com/Historical_Sites_LakMuang.html"}
+- {id: chao-phrom-market, name: Chao Phrom Market, osm: w132679412, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster}, phases: [[1960, now, whole]],
+   built: "20th century", text: "The market on the island's east bank, by the ferry to the station.", wiki: Chao_Phrom_Market}
+- {id: hua-ro-market, name: Hua Ro Market, osm: w725133395, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster}, phases: [[1960, now, whole]],
+   built: "20th century", text: "The market at the north-east corner of the island.", wiki: "Hua_Ro,_Phra_Nakhon_Si_Ayutthaya"}
+- {id: city-park, name: Ayutthaya City Park, osm: w722877870, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster}, phases: [[1998, now, whole]],
+   built: "1998; enlarged about 2014", text: "A shopping centre east of the town.", wiki: "https://www.kaohooninternational.com/markets/595399"}
+- {id: central-ayutthaya, name: Central Ayutthaya, osm: w947325870, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster}, phases: [[2021, now, whole]],
+   built: "2021", text: "A shopping centre east of the town.", wiki: Central_Ayutthaya}
