@@ -308,6 +308,16 @@ export const CITIES = [
     home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
   },
   {
+    // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
+    id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
+    home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },
+  },
+  {
+    // From over the Caretaker's hut, down the ridge to the citadel with Huayna Picchu behind it.
+    id: 'machu_picchu', lat: -13.1632, lon: -72.5452, reach: 13_000,
+    home: { lat: -13.1668, lon: -72.5441, height: 1_100, tilt: 60, heading: 335 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },

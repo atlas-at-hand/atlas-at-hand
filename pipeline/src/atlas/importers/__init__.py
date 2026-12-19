@@ -111,6 +111,7 @@ from atlas.importers import (
     osm_mali,
     osm_ireland,
     niah,
+    osm_ecuador,
 )
 
 DOWNLOADS = {
@@ -219,6 +220,7 @@ DOWNLOADS = {
     osm_mali.SOURCE_ID: osm_mali.DOWNLOADS,
     osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
     niah.SOURCE_ID: niah.DOWNLOADS,
+    osm_ecuador.SOURCE_ID: osm_ecuador.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
