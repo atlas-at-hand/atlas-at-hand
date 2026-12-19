@@ -483,3 +483,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-cambodia-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.
+
+### openstreetmap-ukraine-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
+- Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.

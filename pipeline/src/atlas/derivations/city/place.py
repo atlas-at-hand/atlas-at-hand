@@ -178,6 +178,10 @@ LAHORE = City("lahore", 31.5750, 74.3200, first=1000, base=210.0)
 # the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
 KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
 
+# European Square, between the Upper Town, Podil and the Lavra, so that the hills of the right bank from Obolon to Kytaiv,
+# Babyn Yar and Sviatoshyn in the west, and the islands and the estates of the left bank lie on its ground.
+KYIV = City("kyiv", 50.4480, 30.5300)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
