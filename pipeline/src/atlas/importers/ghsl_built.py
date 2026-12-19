@@ -14,22 +14,28 @@ TILES = ("R5_C21",  # Istanbul
          "R5_C28",  # Beijing and Xi'an
          "R5_C22", "R5_C23",  # Baghdad and Damascus
          "R3_C21",  # Moscow and St Petersburg
-         "R6_C26",  # Delhi
+         "R6_C26",  # Delhi and Kathmandu
          "R7_C9",  # Mexico City
          "R5_C31",  # Tokyo and Kyoto
          "R4_C20",  # Vienna, Prague, Budapest, Kraków and Venice
          "R6_C23",  # Isfahan
          "R11_C11",  # Cusco
-         "R3_C20",  # St Petersburg, Berlin and Stockholm
-         "R3_C19",  # Amsterdam
+         "R3_C20",  # St Petersburg, Berlin, Stockholm and Warsaw
+         "R3_C19",  # Amsterdam and Copenhagen
          "R5_C30",  # Seoul and Gyeongju
-         "R5_C18",  # Madrid, Lisbon, Fez and Córdoba
+         "R5_C18",  # Madrid, Lisbon, Fez, Córdoba and Toledo
          "R7_C29",  # Hanoi
          "R5_C24",  # Samarkand
          "R8_C28",  # Bangkok and Ayutthaya
          "R4_C21",  # Kyiv
          "R8_C29",  # Angkor
-         "R6_C22")  # Jerusalem
+         "R6_C22",  # Jerusalem
+         "R5_C19",  # Tunis
+         "R5_C20",  # Naples
+         "R3_C18",  # Edinburgh
+         "R6_C29",  # Nanjing
+         "R6_C30",  # Hangzhou
+         "R6_C25")  # Lahore
 SIDE, WEST, NORTH = 1_000_000, -18_041_000, 9_000_000
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A"
 
