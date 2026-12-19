@@ -50,13 +50,17 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "seoktap", "cheomseong",
          "qubba", "sepulchre", "hekhal",
          "mezquita", "campanario", "noria",
-         "campanile"}
+         "campanile",
+         "pharos", "tilted",
+         "khmer",
+         "motherland", "rainbow"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
          "greek", "stoa", "stade", "portico", "cased", "dian", "roundhall", "masjid", "mausoleum", "pavilion", "hondo", "goten",
          "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery",
-         "ubosot", "prasat", "mezquita"}
+         "ubosot", "prasat", "mezquita",
+         "khmer"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -68,7 +72,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "kondo": 4, "tou": 3, "kairo": 2,
           "iwan": 6, "talar": 4, "dovecote": 3, "menar": 4, "bazaar": 2, "kancha": 2,
           "domed": 6,
-          "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4}
+          "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4,
+          "khmer": 6}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -310,7 +315,7 @@ def top(shape: dict) -> float:
     # Minarets and towers given by their height only, as in Delhi.
     highs += [shape[key] for key in ("minarets", "towers") if isinstance(shape.get(key), (int, float))]
     if isinstance(shape.get("towers"), list):
-        highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] == "fort" else t["height"] for t in shape["towers"]]
+        highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
     if shape["kind"] == "teocalli":

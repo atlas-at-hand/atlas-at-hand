@@ -381,6 +381,8 @@ export type Shape =
       kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
       /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
       dome?: boolean; kerb?: number;
+      /** A round one grown over with grass but no trees, like the mounds of Kraków (nara.ts). */
+      bare?: boolean;
     }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
@@ -436,6 +438,29 @@ export type Shape =
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
   | { kind: 'campanile'; side: number; height: number; top: number; belfry?: number; attic?: number; spire?: 'pyramid' | 'cone' | 'onion' | 'flat'; stone?: boolean; copper?: boolean }
+  /** Alexandria (alexandria.ts). The lighthouse on Pharos in its square, octagonal and round storeys, `width` by `depth` at its foot. */
+  | { kind: 'pharos'; width: number; depth: number; height: number }
+  /** Alexandria. A round hall under a roof that tilts down to its front, from `height` at the back to `low`. */
+  | { kind: 'tilted'; width: number; depth: number; height: number; low: number }
+  /**
+   * Angkor (angkor.ts). A Khmer temple: terraces in steps from the ground (width, depth and the height of each top), covered
+   * galleries around courts (width, depth, the height they stand on, the height of their walls and how wide they are),
+   * towers (x, y, side and top, standing on the highest terrace under them), walls without a roof, long vaulted halls
+   * (x, y, width, depth, height), small towers along the terraces' edges (side, height, metres apart), and faces on the towers.
+   */
+  | {
+      kind: 'khmer'; width: number; depth: number; height: number; stone?: 'sandstone' | 'laterite' | 'brick' | 'grey'; faces?: boolean;
+      tiers?: [width: number, depth: number, top: number][];
+      galleries?: ([width: number, depth: number, low: number, high: number] | [width: number, depth: number, low: number, high: number, thick: number])[];
+      towers?: [x: number, y: number, side: number, top: number][];
+      walls?: [width: number, depth: number, high: number][];
+      halls?: [x: number, y: number, width: number, depth: number, high: number][];
+      small?: [side: number, high: number, gap: number];
+    }
+  /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
+  | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
+  /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
+  | { kind: 'rainbow'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
@@ -491,7 +516,7 @@ export interface Line {
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one.
    * `rampart` is a rampart of bastions: a brick face with a parapet on the ditch's side, a flat grass top and a grass slope behind. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart' | 'laterite';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;

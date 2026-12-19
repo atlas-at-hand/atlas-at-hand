@@ -307,7 +307,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - ČÚZK's terrain model DMR 5G, CC BY 4.0, from its ImageServer (`exportImage`) in S-JTSK (EPSG:5514), whose coordinates are negative. Asking for more than about ten million cells at once gives HTTP 500, so the city's square comes in two halves that meet edge to edge. Read them as one grid: two rasters that only touch leave a seam of missing cells between them.
 
-### openstreetmap-kansai-2026
+### openstreetmap-malopolskie-2026
+
+- The Lesser Poland Voivodeship from Geofabrik, as it was on 1 January 2026. Kraków's 26 km square holds the whole city with Wieliczka. Most outlines were traced from GUGiK's orthophotos and building layer, so nearly every house is there, but few have a year or floors. Its quarters are relations with `admin_level=11` (Przegorzały r3229676 and so on), and the Planty are one park shaped like a C, with no hole for the Old Town.
+
+### gugik-nmt-krakow
+
+- GUGiK's terrain model NMT, CC BY 4.0 on dane.gov.pl (dataset 2027). Publications must say "Opracowano na podstawie materiałów państwowego zasobu geodezyjnego i kartograficznego".
+- The coverage service (WCS `DTM_PL-KRON86-NH_TIFF`) had gaps over about 70 percent of Kraków in December 2026. The atlas takes the sheets instead: the WFS sheet index (`.../NumerycznyModelTerenuEVRF2007/WFS/Skorowidze`, a layer per year `SkorowidzNMT2018` to `SkorowidzNMT2026`) gives each sheet's year, source and `url_do_pobrania` on opendata.geoportal.gov.pl.
+- The index mixes two sheet names for the same ground: `7.xxx` sheets of the old local grid and `M-34-...` sheets of the 1:5000 grid of PL-1992. Only the M-34 sheets cover the whole city; take the newest laser-scanned one of each.
+- The sheets are ARC/INFO ASCII grids of 1 metre, each about 2.5 km square and several million cells as text. Their cell corners lie on half metres (x 553000.5 and so on), so a 5 metre average must start half a metre in, or two sheets meet with a seam. `importers/gugik_nmt.py` averages each sheet while fetching and keeps a GeoTIFF of 5 metres.
+
+
 
 - The region of Kansai from Geofabrik, as it was on 1 January 2026, 337 MB. Japan's outlines were mostly traced from the maps of the Geospatial Information Authority, so nearly every house is there: 691,602 buildings in Kyoto's 26 km square. Reading it takes about 4 minutes, so the city keeps a cache in `data/derived/`.
 - Rivers and Lake Biwa are areas tagged `water=river` and `water=lake`. Small reservoirs (`water=reservoir`) are mostly old ponds for the fields, not dams.
@@ -344,6 +355,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
 - Israel's own open data (the Survey of Israel, the municipality's GIS) and the Survey of Palestine maps of the Mandate were not used. Their terms for publishing what is derived were not checked.
+### openstreetmap-tunisia-2026
+
+- Tunisia from Geofabrik, as it was on 1 January 2026 (`tunisia-260101.osm.pbf`, 83 MB); its download link redirects to the file with the date in its name. Around Tunis it has about 122,000 building outlines and none in the medina, so the houses come from Overture. The Lake of Tunis is the relation `r8031768`, and the two lagoons of the Punic harbours lie inside the coastline. The medina is one area (`w95197171`), and of its walls only a stretch by Bab el Khadra is mapped as `barrier=city_wall`. The Zaghouan aqueduct is a few short pieces at La Malga and by Bab Saadoun.
+
+### openstreetmap-denmark-2026
+
+- Denmark from Geofabrik, as it was on 1 January 2026 (`denmark-260101.osm.pbf`, 480 MB). Within about 13 km of Copenhagen's harbour it has 520,109 building outlines, all of the city, with 52,973 carrying `building:levels` and 26,975 `start_date`. About 38,000 are `allotment_house` huts and 17,000 sheds, which `copenhagen/modern.py` leaves out. The inner harbour lies inside the coastline, so `shores.sea` gives it. The lakes are `Peblinge Sø`, `Sankt Jørgens Sø` and `Sortedams Sø`, and Vestvolden is `r7540831`.
+- The Danish height model (DHM) and building register (BBR) on Dataforsyningen have open terms that allow this use, but each download needs a login and a token, so they were left out.
 
 ### colouring-london-2026
 
@@ -399,6 +418,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 - Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
+- Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
+
+- Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
+- Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -461,6 +484,32 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-cordoba
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 327500, 4180500 in UTM zone 30 north (`importers/ign_mdt.py` makes the squares of any corner).
+
+### openstreetmap-cambodia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.
+
+### openstreetmap-ukraine-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
+- Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.
+
+### openstreetmap-castilla-la-mancha-2026
+
+- Castilla–La Mancha from Geofabrik, as it was on 1 January 2026, 100 MB. Its address redirects to the folder `castilla-la-mancha/` under `spain/`, so the source record names that one. The Tagus is a `waterway=river` line named Río Tajo. The walls of Toledo are `barrier=city_wall` lines, and the gates and bridge towers are buildings with `historic=city_gate`.
+
+### catastro-buildings-toledo-2026
+
+- The same INSPIRE buildings of the cadastre as `catastro-buildings-madrid-2026`, for Toledo (45900-TOLEDO by the cadastre's own number) and the six municipalities around it, read by the same code. As in Madrid, many old buildings say 1900.
+
+### ign-mdt05-toledo
+
+- The same MDT05 coverage as `ign-mdt05-madrid`, as 16 squares of 7 km from 398,200 east and 4,398,600 north in UTM zone 30 (`importers/ign_mdt_toledo.py`).
+
+### openstreetmap-sud-2026 and istat-census-2011-campania
+
+- Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
+- The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
 
 ### catastro-buildings-granada-2026
 
