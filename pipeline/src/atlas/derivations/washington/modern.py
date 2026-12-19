@@ -27,6 +27,9 @@ from atlas.importers.osm import Feature
 
 # Sheds, garages and kiosks are left out, and so is anything smaller than this many square metres.
 SMALLEST = 26
+# Beyond so many metres from the middle, where untagged garages fill the suburbs' yards, outlines smaller than so many
+# square metres are left out too, to keep the folder small.
+OUTER = (6000, 45)
 # Years from maps and directories stand for the first one that shows a building.
 FROM_MAPS = ("Hopkins", "Faetz", "Boschke", "Baist", "Sanborn", "Assessment of Georgetown", "IPS")
 # The permits begin in this year, so a building of the old city without one is older.
@@ -96,7 +99,8 @@ def _records(data_dir: Path, shapes: np.ndarray) -> Known:
 
 def houses(features: list[Feature], taken: set[str], geography: dict, data_dir: Path, fixed: dict[str, int], seed: int = 1791) -> tuple[list[london.House], list[dict]]:
     """Today's buildings with their years and heights, and what the records say of their kind."""
-    found = [o for o in today.outlines(features, taken) if o.tags["building"] not in today.SMALL and o.shape.area >= SMALLEST]
+    found = [o for o in today.outlines(features, taken) if o.tags["building"] not in today.SMALL
+             and o.shape.area >= (SMALLEST if np.hypot(*o.middle.coords[0]) < OUTER[0] else OUTER[1])]
     shapes = np.array([o.shape for o in found], dtype=object)
     spots = shapely.get_coordinates(shapely.centroid(shapes))
     known = _records(data_dir, shapes)

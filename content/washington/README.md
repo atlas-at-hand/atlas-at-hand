@@ -6,7 +6,7 @@ The city of Washington with Georgetown, Alexandria and Bladensburg: `uv run atla
 
 In `derivations/washington/`:
 
-- `waters.py` finds today's Potomac and Anacostia among OpenStreetMap's rivers and makes the water of each age by London's rules (`london/waters.py`), with the canal as a basin as wide as it was.
+- `waters.py` finds today's Potomac and Anacostia among OpenStreetMap's rivers and makes the water of each age by London's rules (`london/waters.py`), with the canal as a basin as wide as it was. It also counts the Reflecting Pool and the other large basins as water, which `city.land` leaves out, and lays the ground under the rivers flat at the tide's height, measuring each cell's distance to them on a finer grid, since London's levelling took minutes on the Potomac's banks.
 - `modern.py` gives today's buildings their years. Inside the District most have one from the DC Historic Preservation Office's records, which `importers/dc_historic_buildings.py` reads: a permit year, or the year of the first map that shows a building, which it spreads over the years before. A building of the old city without a record is older than the permits of 1877, unless it is large, when it is the government's of 1900 to 1966. In Virginia and Maryland the year comes from `later` or from satellites after 1980.
 - `fabric.py` lays out the rows of houses before today's along today's streets inside `growth`, of wood first and then of brick, as London's are. It ends houses in the corridors of 1968 and lays out the villages and the towns of the Nacotchtank.
 - `forts.py` draws each fort as a bank of earth with a ditch, around a trace with its corners pushed out. The traces are estimates.
