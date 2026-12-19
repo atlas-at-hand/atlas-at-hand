@@ -247,6 +247,26 @@ export const CITIES = [
     home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
   },
   {
+    // From over the Realejo in the south-west, with the Alhambra on its hill to the right, the Albaicín ahead and the cathedral below.
+    id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
+    home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
+  },
+  {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
+  {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
     id: 'vilnius', lat: 54.684, lon: 25.284, reach: 13_000,
     home: { lat: 54.6820, lon: 25.2870, height: 3_000, tilt: 58, heading: 10 },
   },
