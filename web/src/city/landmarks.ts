@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
+import { campanile } from './venice';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -27,6 +28,7 @@ import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
@@ -228,6 +230,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'qubba': return qubba(out, shape, look);
     case 'sepulchre': return sepulchre(out, shape, look);
     case 'hekhal': return hekhal(out, shape, look);
+    case 'mezquita': return mezquita(out, shape, look);
+    case 'campanario': return campanario(out, shape);
+    case 'noria': return noria(out, shape);
+    case 'campanile': return campanile(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -862,7 +868,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       let along = 0;
       ring.forEach((from, i) => {
         const to = ring[(i + 1) % ring.length]!;
-        out.wall(from, to, -4, height, face, along);
+        if (shape.arcades) {
+          // Arcades along the foot, as on the Doge's Palace and the Procuratie.
+          out.wall(from, to, -4, shape.arcades, { ...face, material: MATERIAL.arcade, a: 4.2, b: shape.arcades / 2 }, along);
+          out.wall(from, to, shape.arcades, height, face, along);
+        } else out.wall(from, to, -4, height, face, along);
         along += Math.hypot(to[0] - from[0], to[1] - from[1]);
       });
     }

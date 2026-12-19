@@ -191,7 +191,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### istat-census-2011-lazio and tinitaly-1.1
 
 - The census counts residential buildings per period and section, not per house. The first period has no start.
-- TINITALY is bare ground in tiles that overlap by 50 m, named after their north-west corner.
+- TINITALY is bare ground in tiles of 50 km that overlap by 50 m, named after their south-west corner in UTM 32 (`w50070` starts at 5,000 km north and 700 km east). It has no heights over the water and over most of the lagoon's salt marshes (`derivations/venice/__init__.py` fills them).
+
+### openstreetmap-nord-est-2026
+
+- Geofabrik's extract of north-eastern Italy, for Venice. Its coastline follows only the outer edge of the lagoon's islands, so the Grand Canal and the canals inside them are `natural=water` areas (`water=canal`), and the lagoon also has areas of `water=lagoon`. The salt marshes (barene) are `natural=wetland` with `wetland=saltmarsh`, inside the sea; Venice's derivation makes them land.
+- Most bridges in Venice are several short ways of `highway=steps` and `footway` with one name, which join into one line.
+- The city's own open data (dati.venezia.it), with the building ages of the old city, sits behind a bot wall that answers scripts with an error page, so the atlas does not use it.
 
 ### copernicus-dem-glo-30
 
@@ -444,3 +450,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-andalucia-2026
+
+- Andalusia from Geofabrik, as it was on 1 January 2026, 165 MB, for Córdoba. The Great Mosque is the relation of the Mezquita-Catedral, and the excavated part of Madinat al-Zahra is a relation of 11 ha, much less than the walled city of 112 ha.
+
+### catastro-buildings-cordoba-2026
+
+- Read like Madrid's: one zip at `14/14900-CORDOBA`, where 14 is the province and 14900 the cadastre's own number for the municipality, not INE's 14021. The municipality reaches from the Sierra Morena to the campiña and covers most of the city's ground.
+
+### ign-mdt05-cordoba
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 327500, 4180500 in UTM zone 30 north (`importers/ign_mdt.py` makes the squares of any corner).

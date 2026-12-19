@@ -134,6 +134,11 @@ PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 # of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
 GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
 
+# North of the Rialto in the lagoon, so that the city on its islands, Murano, the Lido and its inlet, Torcello and Burano,
+# Mestre and Porto Marghera on the mainland, and the Roman town of Altinum 11 km to the north all lie on its ground. The
+# story begins with Altinum, before anyone lived on the islands.
+VENICE = City("venice", 45.4500, 12.3400, first=-99)
+
 # On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
 # finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
 # river lies about 100 m up and János Hill to the west rises to 527 m.
@@ -149,6 +154,11 @@ JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 # foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
 # finer ground. The capital was founded in 1351, on ground where an older town stood.
 AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
+# West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
+# the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
+# today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
+CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 
 # On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.

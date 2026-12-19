@@ -1,0 +1,219 @@
+# The land, the water and the houses of Venice and its lagoon through time, read by derivations/venice. Places are
+# latitude and longitude. An `osm` id takes an area from OpenStreetMap. Years before the common era are negative or
+# written "100 BCE".
+
+# The islands of the city, whose land grew out of the lagoon as the town reached it (`growth`). Before that the
+# lagoon covered whatever of today's land in this area lies outside the growth of a year, except the land made later
+# (`fills`), which has its own year.
+core: [[45.4490, 12.3120], [45.4475, 12.3330], [45.4425, 12.3500], [45.4330, 12.3640], [45.4230, 12.3640], [45.4230, 12.3100],
+       [45.4330, 12.3080], [45.4440, 12.3080]]
+
+# Where the town stood by each year. Houses before today's stand from some year between one outline and the next.
+# The first islands were settled around their churches, which give the circles; by 1500 the city covered its islands.
+growth:
+  - year: 700
+    circles:
+      - {name: Olivolo, at: [45.4343, 12.3597], radius: 170}
+      - {name: San Marco, at: [45.4343, 12.3390], radius: 180}
+      - {name: Rivo Alto, at: [45.4380, 12.3359], radius: 190}
+      - {name: San Nicolò dei Mendicoli, at: [45.4325, 12.3158], radius: 130}
+      - {name: San Gregorio, at: [45.4310, 12.3350], radius: 110}
+      - {name: San Zaccaria, at: [45.4345, 12.3430], radius: 110}
+      - {name: San Polo, at: [45.4377, 12.3292], radius: 120}
+      - {name: Spinalunga, at: [45.4268, 12.3290], radius: 110}
+  - year: 900
+    circles:
+      - {name: Rivo Alto, at: [45.4380, 12.3359], radius: 270}
+      - {name: San Marco, at: [45.4343, 12.3390], radius: 230}
+      - {name: Santa Maria Formosa, at: [45.4371, 12.3410], radius: 160}
+      - {name: San Silvestro, at: [45.4373, 12.3338], radius: 140}
+      - {name: Santi Apostoli, at: [45.4404, 12.3369], radius: 150}
+      - {name: San Cassiano, at: [45.4395, 12.3330], radius: 130}
+      - {name: San Pantalon, at: [45.4345, 12.3245], radius: 130}
+      - {name: San Barnaba, at: [45.4335, 12.3260], radius: 120}
+      - {name: Santo Stefano, at: [45.4335, 12.3315], radius: 130}
+      - {name: San Giovanni in Bragora, at: [45.4352, 12.3445], radius: 130}
+      - {name: San Geremia, at: [45.4428, 12.3253], radius: 130}
+      - {name: Santa Croce, at: [45.4400, 12.3230], radius: 140}
+      - {name: San Trovaso, at: [45.4310, 12.3270], radius: 120}
+      - {name: San Giorgio, at: [45.4290, 12.3435], radius: 100}
+      - {name: Olivolo, at: [45.4343, 12.3597], radius: 220}
+      - {name: Murano, at: [45.4570, 12.3530], radius: 300}
+      - {name: Burano, at: [45.4855, 12.4172], radius: 180}
+  - year: 1100
+    circles:
+      - {at: [45.4380, 12.3340], radius: 330}
+      - {at: [45.4350, 12.3400], radius: 300}
+      - {at: [45.4400, 12.3290], radius: 300}
+      - {at: [45.4340, 12.3260], radius: 300}
+      - {at: [45.4370, 12.3470], radius: 280}
+      - {at: [45.4420, 12.3390], radius: 280}
+      - {at: [45.4430, 12.3300], radius: 260}
+      - {at: [45.4350, 12.3550], radius: 260}
+      - {at: [45.4320, 12.3190], radius: 260}
+      - {at: [45.4275, 12.3240], radius: 200}
+      - {at: [45.4270, 12.3340], radius: 160}
+      - {name: Malamocco, at: [45.3720, 12.3383], radius: 160}
+  - year: 1300
+    circles:
+      - {at: [45.4410, 12.3260], radius: 420}
+      - {at: [45.4445, 12.3330], radius: 400}
+      - {at: [45.4400, 12.3400], radius: 420}
+      - {at: [45.4370, 12.3480], radius: 400}
+      - {at: [45.4365, 12.3560], radius: 380}
+      - {at: [45.4335, 12.3610], radius: 300}
+      - {at: [45.4330, 12.3200], radius: 400}
+      - {at: [45.4300, 12.3230], radius: 380}
+      - {at: [45.4265, 12.3200], radius: 260}
+      - {at: [45.4260, 12.3300], radius: 260}
+      - {at: [45.4250, 12.3380], radius: 220}
+      - {name: Murano, at: [45.4570, 12.3530], radius: 650}
+      - {name: Burano, at: [45.4855, 12.4172], radius: 300}
+    # By 1300 the town covered its islands but for their edges, which were reclaimed from the lagoon in the next centuries.
+    areas:
+      - [[45.4300, 12.3175], [45.4335, 12.3160], [45.4370, 12.3175], [45.4400, 12.3185], [45.4425, 12.3205], [45.4440, 12.3240], [45.4455, 12.3290],
+         [45.4455, 12.3340], [45.4440, 12.3375], [45.4420, 12.3420], [45.4400, 12.3465], [45.4385, 12.3500], [45.4370, 12.3540], [45.4360, 12.3575],
+         [45.4345, 12.3610], [45.4325, 12.3600], [45.4330, 12.3550], [45.4335, 12.3480], [45.4325, 12.3400], [45.4305, 12.3345], [45.4290, 12.3300],
+         [45.4295, 12.3220]]
+  - year: 1500
+    areas:
+      - [[45.4490, 12.3120], [45.4475, 12.3330], [45.4425, 12.3500], [45.4330, 12.3640], [45.4230, 12.3640], [45.4230, 12.3100], [45.4330, 12.3080], [45.4440, 12.3080]]
+
+# Land made in the lagoon, each water until its year.
+fills:
+  - {name: Fondamente Nove, year: 1589, area: [[45.4454, 12.3370], [45.4429, 12.3409], [45.4406, 12.3448], [45.4401, 12.3463], [45.4397, 12.3455], [45.4400, 12.3440], [45.4423, 12.3400], [45.4448, 12.3362]]}
+  - {name: The railway station, year: 1860, area: [[45.4448, 12.3125], [45.4440, 12.3180], [45.4418, 12.3180], [45.4408, 12.3150], [45.4415, 12.3125]]}
+  - {name: Stazione Marittima, year: 1880, osm: w306834563}
+  - {name: Sant'Elena, year: 1925, osm: r4817102, keep: {at: [45.42713, 12.36566], radius: 120}}
+  - {name: Piazzale Roma, year: 1933, area: [[45.4405, 12.3120], [45.4400, 12.3175], [45.4375, 12.3180], [45.4360, 12.3150], [45.4375, 12.3120]]}
+  - {name: Sacca Fisola, year: 1960, osm: w216882427}
+  - {name: Tronchetto, year: 1961, osm: w171875325}
+  - {name: The first industrial zone of Porto Marghera, year: 1925, osm: [w42958444, w42958615, w21641801, w1238424388, r19301393]}
+  - {name: The second industrial zone of Porto Marghera, year: 1960, osm: [w21402586, w244931645, w1133937584]}
+  - {name: Isola dei Petroli, year: 1950, osm: w107637324}
+  - {name: Isola Nuova delle Tresse, year: 1965, osm: w107637330}
+  - {name: Cassa di colmata A, year: 1965, osm: w228656247}
+
+# The parts of the city where most of today's houses without a year of their own were built in some years: the share
+# of each span. The first area that holds a house counts. Elsewhere the years come from satellites and rules.
+eras:
+  - {name: Sant'Elena, osm: r4817102, years: [[1925, 1940, 0.8], [1945, 1990, 0.2]]}
+  - {name: Sacca Fisola, osm: w216882427, years: [[1960, 1990, 1]]}
+  - {name: Tronchetto, osm: w171875325, years: [[1965, 2010, 1]]}
+  - {name: Stazione Marittima, osm: w306834563, years: [[1880, 1930, 0.5], [1930, 1995, 0.5]]}
+  - {name: Santa Marta, osm: w306837098, years: [[1880, 1930, 0.6], [1930, 1990, 0.4]]}
+  - {name: The mill end of the Giudecca, circles: [{at: [45.4280, 12.3160], radius: 300}], years: [[1880, 1950, 0.7], [1950, 2000, 0.3]]}
+  - {name: The historic city, area: [[45.4490, 12.3120], [45.4475, 12.3330], [45.4425, 12.3500], [45.4330, 12.3640], [45.4230, 12.3640], [45.4230, 12.3100], [45.4330, 12.3080], [45.4440, 12.3080]],
+     years: [[1350, 1500, 0.15], [1500, 1600, 0.22], [1600, 1700, 0.2], [1700, 1800, 0.15], [1800, 1900, 0.15], [1900, 1960, 0.08], [1960, 2015, 0.05]]}
+  - {name: Murano, circles: [{at: [45.4570, 12.3530], radius: 800}], years: [[1500, 1700, 0.25], [1700, 1900, 0.35], [1900, 1960, 0.2], [1960, 2010, 0.2]]}
+  - {name: Burano and Mazzorbo, circles: [{at: [45.4855, 12.4172], radius: 350}, {at: [45.4865, 12.4085], radius: 250}], years: [[1650, 1800, 0.3], [1800, 1950, 0.5], [1950, 2010, 0.2]]}
+  - {name: Malamocco, circles: [{at: [45.3720, 12.3383], radius: 250}], years: [[1500, 1800, 0.4], [1800, 1950, 0.4], [1950, 2005, 0.2]]}
+  - {name: The Lido, osm: r2681475, years: [[1880, 1915, 0.25], [1915, 1940, 0.3], [1945, 1975, 0.35], [1975, 2010, 0.1]]}
+  - {name: Mestre, circles: [{at: [45.4935, 12.2425], radius: 450}], years: [[1600, 1850, 0.15], [1850, 1920, 0.15], [1920, 1945, 0.15], [1945, 1975, 0.45], [1975, 2015, 0.1]]}
+  - {name: The garden city of Marghera, circles: [{at: [45.4765, 12.2240], radius: 650}], years: [[1922, 1940, 0.45], [1945, 1970, 0.45], [1970, 2010, 0.1]]}
+  - {name: Porto Marghera, osm: [w42958444, w42958615, w21641801, w1238424388, r19301393, w30953698], years: [[1920, 1940, 0.35], [1945, 1975, 0.5], [1975, 2015, 0.15]]}
+  - {name: The second zone, osm: [w21402586, w244931645, w1133937584, w597307941], years: [[1952, 1975, 0.8], [1975, 2015, 0.2]]}
+
+# Fires that ended the houses in their areas.
+burned:
+  - {name: The revolt against Pietro IV Candiano, year: 976, circles: [{at: [45.4343, 12.3395], radius: 200}]}
+  - {name: The fire of the Rialto, year: 1514, circles: [{at: [45.4385, 12.3350], radius: 170}]}
+
+# Quarters that are gone without later houses on the same ground, each with the share of its lots built on in a year.
+# `kind` says how its houses looked.
+lost:
+  # The Roman town, whose plan pictures from the air showed in 2007 under the fields. It was left in the 7th century.
+  - {name: Altinum, kind: roman, area: [[45.5500, 12.3925], [45.5510, 12.4010], [45.5470, 12.4075], [45.5420, 12.4060], [45.5410, 12.3970], [45.5450, 12.3915]],
+     levels: [[-99, 0.35], [0, 0.65], [200, 0.7], [350, 0.5], [452, 0.25], [500, 0.3], [640, 0.05], [700, 0]]}
+  # Torcello was the busiest island of the lagoon before Venice, with perhaps ten thousand people or more. Malaria and
+  # the silting of its channels emptied it from the 14th century.
+  - {name: Torcello, kind: lagoon, osm: w57402446,
+     lot: 220, levels: [[450, 0], [568, 0.1], [639, 0.22], [800, 0.32], [1000, 0.35], [1200, 0.28], [1350, 0.15], [1500, 0.06], [1700, 0.02], [1800, 0]]}
+  - {name: Mazzorbo, kind: lagoon, osm: r19474680, lot: 220, levels: [[600, 0], [700, 0.15], [900, 0.25], [1200, 0.3], [1400, 0.18], [1600, 0.08], [1800, 0.02]]}
+  # Metamauco on the Lido, the seat of the doge from 742 to 811, which storms and the sea destroyed in the early 12th century.
+  - {name: Metamauco, kind: lagoon, area: [[45.3790, 12.3418], [45.3782, 12.3448], [45.3762, 12.3468], [45.3735, 12.3462], [45.3705, 12.3443], [45.3698, 12.3415], [45.3712, 12.3390], [45.3745, 12.3392], [45.3772, 12.3400]],
+     levels: [[500, 0], [600, 0.15], [742, 0.45], [811, 0.4], [1000, 0.3], [1105, 0.2], [1108, 0]]}
+  # Castello where Napoleon's gardens are: houses, three convents and their churches, pulled down from 1808.
+  - {name: The gardens of Castello, kind: lagoon, osm: r16842872, levels: [[1200, 0], [1300, 0.4], [1500, 0.55], [1807, 0.55], [1808, 0]]}
+
+# The villages and small towns around the lagoon until the city reached them, each with the share of its ground built
+# on in each year.
+villages:
+  - {name: Mestre, at: [45.4935, 12.2425], radius: 380, levels: &town [[900, 0], [1000, 0.25], [1300, 0.45], [1600, 0.55], [1850, 0.6]]}
+  - {name: Campalto, at: [45.4800, 12.2900], radius: 220, levels: &village [[900, 0], [1100, 0.2], [1400, 0.3], [1700, 0.35], [1900, 0.4]]}
+  - {name: Favaro Veneto, at: [45.5050, 12.2820], radius: 240, levels: *village}
+  - {name: Tessera, at: [45.5040, 12.3150], radius: 180, levels: *village}
+  - {name: Carpenedo, at: [45.5010, 12.2520], radius: 200, levels: *village}
+  - {name: Zelarino, at: [45.5150, 12.2050], radius: 200, levels: *village}
+  - {name: Chirignago, at: [45.4790, 12.1960], radius: 200, levels: *village}
+  - {name: Altino, at: [45.5440, 12.3960], radius: 160, levels: [[700, 0], [900, 0.15], [1500, 0.2], [1900, 0.25]]}
+  - {name: Burano, at: [45.4855, 12.4172], radius: 220, levels: [[600, 0], [700, 0.2], [900, 0.35], [1300, 0.45], [1650, 0.5]]}
+  - {name: Murano, at: [45.4570, 12.3530], radius: 380, levels: [[600, 0], [700, 0.15], [900, 0.3], [1291, 0.45], [1500, 0.55]]}
+  - {name: Malamocco, at: [45.3720, 12.3383], radius: 180, levels: [[1107, 0], [1110, 0.3], [1300, 0.4], [1500, 0.45]]}
+  - {name: San Nicolò, at: [45.4280, 12.3800], radius: 120, levels: [[1000, 0], [1050, 0.2], [1500, 0.25], [1880, 0.3]]}
+
+# Walls along lines.
+walls:
+  # The brick walls with battlements around the Arsenale, as they ran from the 16th century.
+  - {name: The walls of the Arsenale, from: 1540, to: now, width: 2.5, height: 9, surface: brick, merlons: 3, around: [45.4365, 12.3540],
+     points: [[45.43510, 12.34985], [45.43740, 12.34975], [45.43890, 12.35150], [45.43965, 12.35420], [45.43955, 12.35800], [45.43840, 12.35870]]}
+  - {name: The walls of the Arsenale, from: 1540, to: now, width: 2.5, height: 9, surface: brick, merlons: 3, around: [45.4365, 12.3540],
+     points: [[45.43490, 12.35010], [45.43440, 12.35180], [45.43425, 12.35420]]}
+
+# Bridges drawn by hand. Today's bridges over the water that shows come from OpenStreetMap (bridge_years).
+bridges:
+  - {name: Ponte di Rialto, from: 1181, to: 1255, width: 5, surface: wood, clear: 1.0, at: [45.43806, 12.33590], bearing: 325, length: 48}
+  - {name: Ponte di Rialto, from: 1255, to: 1588, width: 6, surface: wood, at: [45.43806, 12.33590], bearing: 325, length: 48}
+  - {name: Ponte dell'Accademia, from: 1854, to: 1933, width: 7, surface: concrete, at: [45.43170, 12.32897], bearing: 29, length: 50}
+  - {name: Ponte degli Scalzi, from: 1858, to: 1934, width: 7, surface: concrete, at: [45.44114, 12.32273], bearing: 329, length: 45}
+  - {name: The railway bridge, from: 1846, to: now, width: 10, surface: brick, clear: 4.0, span: 16, points: [[45.46425, 12.28040], [45.46033, 12.28738], [45.44909, 12.30733], [45.44680, 12.31050], [45.44480, 12.31260]]}
+  - {name: Ponte della Libertà, from: 1933, to: now, width: 20, surface: concrete, clear: 4.5, span: 20, osm: [w21637465, w52132731]}
+# The years of today's bridges that the map draws with their own names. Others stand from the year the water under them
+# shows with land at both ends, or from 1400.
+bridge_years:
+  Ponte di Rialto: 1591
+  Ponte dell'Accademia: 1933
+  Ponte degli Scalzi: 1934
+  Ponte della Costituzione: 2008
+  Ponte dei Tre Archi: 1688
+  Ponte delle Guglie: 1580
+  Ponte della Paglia: 1360
+
+squares:
+  - {name: Piazza San Marco, from: 1177, to: now, osm: w172349507}
+  - {name: Piazzetta, from: 1177, to: now, area: [[45.43400, 12.33925], [45.43398, 12.33975], [45.43330, 12.34000], [45.43320, 12.33950]]}
+
+# Gardens and open grounds where no house stood while they lasted.
+gardens:
+  - {name: Giardini Napoleonici, from: 1808, to: now, osm: r16842872}
+  - {name: Parco delle Rimembranze, from: 1925, to: now, osm: w4715918}
+aqueducts: []
+streets: []
+
+# Names on the map.
+quarters:
+  - {name: San Marco, at: [45.4345, 12.3365], kind: quarter, from: 811, to: now}
+  - {name: Castello, at: [45.4360, 12.3500], kind: quarter, from: 811, to: now}
+  - {name: Cannaregio, at: [45.4445, 12.3290], kind: quarter, from: 1000, to: now}
+  - {name: San Polo, at: [45.4375, 12.3280], kind: quarter, from: 900, to: now}
+  - {name: Santa Croce, at: [45.4395, 12.3215], kind: quarter, from: 900, to: now}
+  - {name: Dorsoduro, at: [45.4310, 12.3235], kind: quarter, from: 811, to: now}
+  - {name: Giudecca, at: [45.4262, 12.3255], kind: quarter, from: 900, to: now}
+  - {name: Murano, at: [45.4585, 12.3530], kind: quarter, from: 600, to: now}
+  - {name: Burano, at: [45.4855, 12.4172], kind: quarter, from: 600, to: now}
+  - {name: Torcello, at: [45.4975, 12.4185], kind: quarter, from: 452, to: now}
+  - {name: Mazzorbo, at: [45.4868, 12.4085], kind: quarter, from: 700, to: now}
+  - {name: Lido, at: [45.4100, 12.3640], kind: quarter, from: 1880, to: now}
+  - {name: Malamocco, at: [45.3722, 12.3383], kind: quarter, from: 600, to: now}
+  - {name: Sant'Erasmo, at: [45.4580, 12.4080], kind: quarter, from: 1000, to: now}
+  - {name: Mestre, at: [45.4935, 12.2410], kind: quarter, from: 950, to: now}
+  - {name: Marghera, at: [45.4765, 12.2240], kind: quarter, from: 1922, to: now}
+  - {name: Porto Marghera, at: [45.4560, 12.2500], kind: quarter, from: 1925, to: now}
+  - {name: Altinum, at: [45.5465, 12.3990], kind: quarter, from: -99, to: 700}
+  - {name: Altino, at: [45.5440, 12.3960], kind: quarter, from: 700, to: now}
+  - {name: Grand Canal, at: [45.4352, 12.3280], kind: water, from: 811, to: now}
+  - {name: Bacino di San Marco, at: [45.4310, 12.3420], kind: water, from: 811, to: now}
+  - {name: Canale della Giudecca, at: [45.4285, 12.3215], kind: water, from: 900, to: now}
+  - {name: Venetian Lagoon, at: [45.4720, 12.3250], kind: water, from: -999, to: now}
+  - {name: Adriatic Sea, at: [45.3950, 12.4250], kind: water, from: -999, to: now}
+  - {name: Porto di Lido, at: [45.4210, 12.4230], kind: water, from: -999, to: now}
