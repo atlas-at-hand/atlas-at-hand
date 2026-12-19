@@ -290,6 +290,7 @@ const en = {
   'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
   'cityEnterText.luoyang': 'See the capitals of Luoyang on the Luo, from the Zhou and the Han to the Tang city of Wu Zetian and today, up close.',
   'cityEnterText.lima': 'See the temples of the Rímac valley, the City of the Kings and its port of Callao, and Lima today, up close.',
+  'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
