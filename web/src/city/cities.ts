@@ -261,6 +261,11 @@ export const CITIES = [
     id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
     home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
   },
+  {
+    // From over the Lincoln Memorial, along the Mall to the Monument and the Capitol.
+    id: 'washington', lat: 38.8915, lon: -77.03, reach: 13_000,
+    home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

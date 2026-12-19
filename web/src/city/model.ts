@@ -56,7 +56,8 @@ export type Shape =
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
-  | { kind: 'obelisk'; height: number }
+  /** `base: false` is of white marble and stands on the ground without a pedestal, as the Washington Monument does. */
+  | { kind: 'obelisk'; height: number; base?: boolean }
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }

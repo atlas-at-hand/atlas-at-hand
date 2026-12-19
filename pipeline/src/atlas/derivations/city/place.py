@@ -222,6 +222,12 @@ MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

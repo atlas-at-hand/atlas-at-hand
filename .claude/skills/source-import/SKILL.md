@@ -533,3 +533,18 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-granada
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
+
+### openstreetmap-dc-maryland-virginia-2026
+
+- Three extracts from Geofabrik, as they were on 1 January 2026: the District, Maryland and Virginia, since the 26 km square around the Mall reaches into both states. A closed way that lies in two extracts comes in both, and in each it can come twice, as a line and as an area with the same id, so `features_of` in `derivations/washington/__init__.py` keeps one of each id and kind of shape.
+- OpenStreetMap tags the Potomac, Rock Creek and parts of the C&O Canal all as `water=river`. `derivations/washington/waters.py` keeps the river areas that touch points in the Potomac, the Washington Channel and the Anacostia.
+
+### dc-historic-buildings-2017
+
+- The Hub's download link stores a short JSON page that says the file is being generated, so `importers/dc_historic_buildings.py` asks the FeatureServer for 65 pages of 2,000 features as GeoJSON in WGS84, ordered by OBJECTID. The field names come in mixed case, so it reads them upper-cased.
+- 126,809 outlines, nearly all with a year (`MAPYEAR`), most from building permits of 1877 to 1949. `PERMITSSOURCE` names the source: permits, or a map or directory (Hopkins 1887, Boschke 1857, Faetz and Pratt 1874, Baist, Sanborn, the Assessment of Georgetown). A year from a map is the first map that shows a building, so it is a latest year. Buildings older than the permits are few: 364 from 1840 to 1860 and 2,261 from 1860 to 1877.
+- The outlines are the District's own of about 2017, not OpenStreetMap's, so `derivations/washington/modern.py` takes for each OSM outline the record that overlaps it most, if it covers half of either.
+
+### usgs-3dep-13-2026
+
+- Four tiles of 1 by 1 degree at 1/3 arc-second (about 10 metres), in NAD83 geographic coordinates and NAVD88 heights. They are in the public domain. Each tile has 6 cells of overlap with its neighbours on every side, so they are merged with rasterio's `merge`, which takes the first value it finds.
