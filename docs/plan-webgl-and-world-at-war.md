@@ -806,7 +806,7 @@ From Mannahatta of the Lenape in 1500 to today in 29 stages: Henry Hudson, New A
 - **Known flaws:** the ground is today's, so the hills of Lower Manhattan that were cut down are missing. Parks on today's ground keep their green ground in every year, and the piers of the Hudson show it before their parks. The old World Trade Center's low buildings and its plaza are not drawn. Small houses more than 7 km out that touch are joined into rows.
 - **Left out:** outlines traced from old maps. The shores and the edges of the town are drawn by hand from published histories instead.
 - **Speed** on a Linux computer with a graphics card while the map turns over Lower Manhattan: 60 frames a second at a phone's size (1.4 ms and 1.7 million triangles in 1700, 2.3 ms and 3.1 million in 1900, 1.7 ms and 2.3 million today) and on a large sharp screen today (2.8 ms, 3.7 million). It has not been measured on an M1 or a real phone.
-- **Size:** SIZE_MB MB on disk for all dates, above the 20 MB aimed at because of the 418,000 buildings of today; small houses far out are joined into rows and the earlier houses there are fewer. Deriving takes about 4 minutes.
+- **Size:** 26 MB on disk for all dates, above the 20 MB aimed at because of the 418,000 buildings of today; small houses far out are joined into rows and the earlier houses there are fewer. Deriving takes about 4 minutes.
 
 ## Not decided here
 
