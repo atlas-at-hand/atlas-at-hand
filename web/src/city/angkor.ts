@@ -15,7 +15,7 @@ const tone = (material: (typeof MATERIAL)[keyof typeof MATERIAL], colour: readon
 /** Sandstone darkened by lichen, as most of Angkor reads from above, laterite, brick and the paler grey sandstone of the Bayon. */
 const STONES: Record<string, Surface> = {
   sandstone: tone(MATERIAL.blocks, [150, 140, 120]),
-  laterite: tone(MATERIAL.blocks, [146, 98, 74]),
+  laterite: tone(MATERIAL.blocks, [120, 100, 86]),
   brick: tone(MATERIAL.blocks, [164, 102, 76]),
   grey: tone(MATERIAL.blocks, [138, 134, 124]),
 };
