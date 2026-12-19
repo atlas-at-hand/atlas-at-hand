@@ -257,6 +257,16 @@ export const CITIES = [
     home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
   },
   {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
+  {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
     // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
     // the hills of Lingyin behind.
     id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
