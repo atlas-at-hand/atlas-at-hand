@@ -202,6 +202,11 @@ export const CITIES = [
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
   },
   {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
+  {
     // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
     id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
     home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
