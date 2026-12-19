@@ -222,6 +222,12 @@ MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

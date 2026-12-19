@@ -635,3 +635,16 @@ GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
 at Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/lahore/` are the atlas's own.
+
+The houses, streets, old shores, filled land and trees of New York
+(`new_york/` in a release) are derived from OpenStreetMap, under the Open
+Database License, and so are these. The outlines, years and heights of the
+buildings of the five boroughs come from the Building Footprints of the City of
+New York, Office of Technology and Innovation (NYC Open Data), whose terms put
+no restrictions on their use. The atlas edited them: it spreads round years,
+joins small houses far from the middle into rows, and leaves out sheds. The
+years and heights of houses across the Hudson come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the 3D Elevation Program of the
+U.S. Geological Survey, in the public domain. The texts, landmarks and outlines
+in `content/new_york/` are the atlas's own.

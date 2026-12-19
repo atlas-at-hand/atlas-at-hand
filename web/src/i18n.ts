@@ -281,6 +281,7 @@ const en = {
   'cityEnterText.granada': 'See Granada up close, from Iberian Iliberri to the Alhambra of the Nasrid sultans and today.',
   'cityEnterText.nanjing': 'See Nanjing from Jiankang to the Ming capital and its walls, up close.',
   'cityEnterText.lahore': 'See Lahore grow by the Ravi, from a walled town of temples and markets to the Mughal fort and mosques and today, up close.',
+  'cityEnterText.new_york': 'See New York grow from Mannahatta of the Lenape and Dutch New Amsterdam to the city of towers, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

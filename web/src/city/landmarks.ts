@@ -38,6 +38,7 @@ import { degah, shikhara, stupa } from './kathmandu';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
+import { liberty, setback } from './newyork';
 import { circle, dice, oval, rectangle, Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
@@ -245,6 +246,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'degah': return degah(out, shape, look);
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
+    case 'setback': return setback(out, shape);
+    case 'liberty': return liberty(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

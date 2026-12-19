@@ -4,6 +4,7 @@
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Shape } from './model';
 import { circle, rectangle, type Solids } from './solids';
+import { loft } from './london';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
@@ -222,14 +223,24 @@ export function basin(out: Solids, { width, depth, height, dry }: Of<'basin'>): 
 }
 
 /** A bridge that hangs from two towers. Its front looks along it, and heights count from the water. */
-export function hanging(out: Solids, { length, side, width, deck, height, leaning, red, stayed }: Of<'hanging'>): void {
-  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : [176, 182, 186] };
+export function hanging(out: Solids, { length, side, width, deck, height, leaning, red, stayed, stone }: Of<'hanging'>): void {
+  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : stone ? [190, 182, 164] : [176, 182, 186] };
   const road = { ...S.paving, colour: [112, 112, 114] } as Surface;
   out.box(0, 0, width, length + side * 2, deck - 3, deck, steel, road);
   for (const end of [-1, 1]) {
     const y = (end * length) / 2;
-    for (const x of [-1, 1]) out.box(x * (width / 2 + 2), y, 5, 6, -8, height, steel);
-    for (const z of [deck - 8, deck + (height - deck) * 0.5, height - 6]) out.box(0, y, width + 4, 4.5, z, z + 5, steel);
+    if (stone) {
+      // Three piers of granite carry the top of the tower over two pointed arches.
+      const granite = patterned({ ...S.granite, colour: [184, 170, 150] }, MATERIAL.blocks, 0, 0);
+      const spring = deck + (height - deck) * 0.45;
+      const arch = deck + (height - deck) * 0.7;
+      for (const x of [-1, 0, 1]) out.box(x * (width / 2 + 1), y, x ? 8 : 6, 18, -8, arch, granite);
+      for (const x of [-1, 1]) loft(out, [[spring, rectangle(x * width * 0.25, y, width / 2 - 4, 18)], [arch, rectangle(x * width * 0.25, y, 1, 18)]], granite);
+      out.box(0, y, width + 10, 18, arch, height, granite, S.paving);
+    } else {
+      for (const x of [-1, 1]) out.box(x * (width / 2 + 2), y, 5, 6, -8, height, steel);
+      for (const z of [deck - 8, deck + (height - deck) * 0.5, height - 6]) out.box(0, y, width + 4, 4.5, z, z + 5, steel);
+    }
     // Piers under the ends of the road.
     for (let i = 1; i <= Math.floor(side / 55); i++) out.box(0, end * (length / 2 + i * 50), width * 0.6, 3, -8, deck - 3, steel);
   }
