@@ -529,7 +529,8 @@ Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/alexandria/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Nanjing (`nanjing/` in a
-release) are derived from OpenStreetMap and from the buildings of the Overture
+release) are derived from OpenStreetMap, whose map of Beijing's Forbidden City
+gives the halls of the Ming palace, and from the buildings of the Overture
 Maps Foundation, release 2026-12-16.0, which joins data of OpenStreetMap with
 the building outlines of Shi, Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z.
 and Liu, X. (2023), "A first high-quality vector data of buildings in East

@@ -22,16 +22,16 @@ from atlas.derivations.beijing import trees
 from atlas.derivations.beijing.fabric import WIDE, lanes, villages
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import Building, write
-from atlas.derivations.nanjing import fabric, waters
+from atlas.derivations.nanjing import fabric, palace, waters
 from atlas.derivations.seoul import modern as seoul
 from atlas.derivations.xian import gaps
 from atlas.derivations.xian import modern as xian
-from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_jiangsu
+from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_beijing, osm_jiangsu
 from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
 
 SOURCE_ID = "overture-nanjing-2026"
-INPUTS = (osm_jiangsu.SOURCE_ID, SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
+INPUTS = (osm_jiangsu.SOURCE_ID, SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID, osm_beijing.SOURCE_ID)
 # Houses from before this year belong to the towns before the Ming. The first Ming emperor walled a new city around
 # them and built his palace on Yanque Lake, and what was built later grew into today's city.
 LATER = 1368
@@ -53,15 +53,18 @@ METHOD = (
     "2018. Their years come from the precinct for the old palaces and temples, from hand-drawn outlines of the growing city before "
     "1980, and from the growth of the built-up ground since 1975. Where satellites see more built ground than the outlines hold, "
     "houses are laid out by rule, and the ground between the blocks is paved from the year they first saw it built on. Earlier houses "
-    "are laid out by rule in the towns and quarters, as many in each century as each is thought to have had. The Yangtze of each age "
-    "is drawn by hand from published maps of its banks."
+    "are laid out by rule in the towns and quarters, as many in each century as each is thought to have had, first along today's main "
+    "streets and rivers and last near a town's edge. Inside the Ming walls they fill the south around the Qinhuai first, and the hills "
+    "stay open. The Ming palace's halls, gates and walls follow the plan of Beijing's Forbidden City, which copied it, as OpenStreetMap "
+    "draws it. The Yangtze of each age is drawn by hand from published maps of its banks."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
     "estimates. Some of today's houses are made up to fill hectares where the outlines are missing, so they show how much was "
     "built, not where each house stands. The Ming walls stand or are known to a few metres. The walls of the Southern Tang are known "
     "where the Ming built on them, and elsewhere to a hundred metres or so. Where Jiankang and its palace lay is debated, and its "
-    "walls are drawn as rectangles that can be wrong by several hundred metres, as can those of Stone City and Yuecheng. How full the "
+    "walls are drawn as rectangles that can be wrong by several hundred metres, as can those of Stone City and Yuecheng. Only the "
+    "Meridian Gate, the East Glorious Gate and stone bases are left of the Ming palace, so its side halls are Beijing's. How full the "
     "towns were is a guess, and so is how much of the city the Taiping war and the Japanese army destroyed in each quarter. The banks of "
     "the Yangtze before 1800, its islands and the shores of Xuanwu and Yanque lakes are known only roughly. Villages lie where today's "
     "place names keep their names, along the nearest road or stream, and their number, size and shape are guesses too. The ground is "
@@ -81,7 +84,9 @@ TALLER = ((14, 1950, 1975, 2015), (32, 1983, 2000, 2022), (90, 1995, 2010, 2024)
 BLOCKS = {"council", "dusty", "flats", "glass", "slab"}
 # Beyond each distance from the middle, in metres, outlines smaller than so many square metres are left out, to keep the
 # files small. Far out they are mostly sheds and the low houses of villages, seen only from high up.
-FAR = ((5000, 100), (8000, 160))
+FAR = ((3000, 100), (5000, 200), (8000, 400), (10000, 600))
+# How many times sparser than Beijing's the trees of the parks and woods stand.
+SPARSER = 1.5
 
 
 def nanjing(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
@@ -111,11 +116,37 @@ def ming_walls(geography: dict, features: list[Feature], near: float = 75.0) -> 
     geography["walls"] = walls
 
 
+def inside(features: list[Feature], gap: float = 250.0, wall: float = 7.0) -> shapely.Polygon:
+    """The ground within the Ming walls. OpenStreetMap's ring has gaps of up to about 200 metres, which a buffer of `gap`
+    closes. The hole it leaves, grown back by as much less half the wall's width, is the ground inside."""
+    ring = shapely.union_all([place.plane(f.shape) for f in features if f.shape.geom_type == "LineString" and f.id not in NOT_MING
+                              and (f.tags.get("historic") == "citywalls" or f.tags.get("barrier") == "city_wall")])
+    hole = max((shapely.Polygon(r) for p in shapely.get_parts(ring.buffer(gap)) for r in p.interiors), key=lambda p: p.area)
+    return hole.buffer(gap - wall, join_style="mitre")
+
+
+def shaped(geography: dict, ming: shapely.Polygon) -> None:
+    """Quarters `within` the Ming walls or `outside` them take that part of their area, and the palace its plan (palace.py)."""
+    for entry in [*geography["ancient"], *geography["towns"]]:
+        if "within" in entry or "outside" in entry:
+            shape = place.area(entry["area"])
+            entry["shape"] = shape.intersection(ming) if entry.pop("within", None) else shape.difference(ming.buffer(entry.pop("outside")))
+    walls = palace.walls()
+    for entry in geography["squares"]:
+        if entry.pop("palace", False):
+            entry["area"] = walls
+    for entry in geography["walls"]:
+        if entry.pop("palace", False):
+            entry["points"] = [*walls, walls[0]]
+
+
 def _nanjing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_jiangsu.SOURCE_ID, osm_jiangsu.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
+    ming = inside(features)
     ming_walls(geography, features)
+    shaped(geography, ming)
     inland, green, fields = city.land(features)
     water = waters.waters(features, geography, inland)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
@@ -128,13 +159,15 @@ def _nanjing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     streets = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     wide = lanes(features, shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF), WIDE, 9)
     open_now = shapely.union_all([*(s for s, _ in green), wide, water.today])
+    # The palace's own halls stand on its ground (palace.py), and after it fell nobody built there until the airfield of 1927.
+    grounds = place.area(palace.walls())
     # The houses of each age take minutes each, so forked copies of this process make them beside the rest. They fork
     # before any thread starts, and read what they need from SHARED rather than having it sent.
     SHARED.update(data_dir=data_dir, features=features, geography=geography, open_now=open_now,
-                  closed_early=shapely.union_all([early_water.buffer(4), streets]), closed_late=shapely.union_all([late_water.buffer(4), streets]),
-                  taken={e["osm"] for e in entries if "osm" in e})
-    making = ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("fork"))
-    jobs = {name: making.submit(job) for name, job in (("today", _today), ("ancient", _ancient), ("towns", _towns), ("villages", _villages))}
+                  closed_early=shapely.union_all([early_water.buffer(4), streets]), closed_late=shapely.union_all([late_water.buffer(4), streets, grounds]),
+                  taken={e["osm"] for e in entries if "osm" in e}, inside=ming)
+    making = ProcessPoolExecutor(5, mp_context=multiprocessing.get_context("fork"))
+    jobs = {name: making.submit(job) for name, job in (("today", _today), ("ancient", _ancient), ("towns", _towns), ("villages", _villages), ("palace", _palace))}
     # The pictures of the earlier waters take a minute, mostly outside Python, so a thread draws them.
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, water)
@@ -149,14 +182,16 @@ def _nanjing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
 
     later = [*jobs["towns"].result(), *jobs["villages"].result()]
-    near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in [*geography["ancient"], *geography["towns"]]),
+    near = shapely.union_all([*(place.area(e["area"]).buffer(200) for e in [*geography["ancient"], *geography["towns"]] if not e.get("suburbs")),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"])])
     standing = landmarks.cleared(jobs["today"].result(), [*taken, *strips])
     before = [*landmarks.replaced(jobs["ancient"].result(), later), *later, *fabric.country(every_water, near)]
     making.shutdown()
     SHARED.clear()
     before = landmarks.cleared(before, [*taken, *squares, *strips])
-    houses = [*standing, *landmarks.replaced(before, standing)]
+    # The palace's courts are paved squares, so only its great halls and walls clear its own halls.
+    halls = landmarks.cleared(jobs["palace"].result(), [*taken, *strips])
+    houses = [*standing, *landmarks.replaced([*before, *halls], standing)]
     # A palace leaves dust behind, not grass.
     palaces = [(shape, start, end) for shape, start, end in taken if start < LATER and end < 1500]
     paved = gaps.paving(data_dir, shapely.union_all([water.today, *(s for s, _ in green)]))
@@ -165,9 +200,13 @@ def _nanjing(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     old_town = shapely.prepared.prep(place.area(geography["later"][0]["areas"][0]))
-    roads = today.ways(features, old_town, cKDTree(middles), starts, rail_from=1908, old_from=1929, motorways_from=1990, water=water.today.buffer(-3), tolerance=1.5)
+    roads = today.ways(features, old_town, cKDTree(middles), starts, rail_from=1908, old_from=1929, motorways_from=1990, water=water.today.buffer(-3), tolerance=2.5)
+    # To the metre, which is finer than the roads are drawn (`tolerance`), to keep the index small.
+    for road in roads:
+        road["points"] = np.round(road["points"]).astype(int).tolist()
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1930) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 9000]
-    planted = trees.plant(green, avenues, geography, every_water, houses + city.taken_land(taken))
+    # The forests of Purple Mountain and the parks hold most trees: fewer of them keep the files small (SPARSER).
+    planted = trees.plant([(shape, dense * SPARSER) for shape, dense in green], avenues, geography, every_water, houses + city.taken_land(taken))
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
@@ -204,11 +243,15 @@ def newer(houses: list[Building]) -> list[Building]:
 
 
 def _ancient() -> list:
-    return fabric.ancient(SHARED["geography"], SHARED["closed_early"])
+    return fabric.ancient(SHARED["geography"], SHARED["features"], SHARED["closed_early"])
 
 
 def _towns() -> list:
-    return fabric.towns(SHARED["geography"], SHARED["features"], SHARED["closed_late"], SHARED["open_now"])
+    return fabric.towns(SHARED["geography"], SHARED["features"], SHARED["closed_late"], SHARED["open_now"], SHARED["inside"])
+
+
+def _palace() -> list:
+    return palace.halls(SHARED["data_dir"])
 
 
 def _villages() -> list:

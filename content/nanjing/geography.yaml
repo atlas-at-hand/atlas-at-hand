@@ -101,46 +101,75 @@ ancient:
     levels: [[400 BCE, 0.05], [212, 0.2], [317, 0.5], [500, 0.6], [548, 0.3], [560, 0.45], [589, 0.2], [700, 0.3], [937, 0.5], [1100, 0.55], [1368, 0.45]]
     area: [[32.0040, 118.7680], [32.0040, 118.7900], [32.0150, 118.7900], [32.0150, 118.7680]]
 
+  # Houses along the roads and rivers outside the walls. The edge that they thin out towards is that of the towns above.
+  - name: Suburbs of Jiankang
+    suburbs: true
+    levels: [[212, 0], [280, 0.02], [420, 0.04], [540, 0.055], [548, 0.02], [589, 0.025], [600, 0.005], [920, 0.02], [975, 0.035], [1129, 0.02], [1140, 0.03],
+             [1368, 0.025]]
+    area: [[31.9900, 118.7400], [31.9900, 118.8250], [32.0800, 118.8250], [32.0800, 118.7400]]
 # The quarters since the Ming, in the same way. In the lanes of the quarters that `stays`, an older house stands until
 # today where today's map has none. The Taiping war emptied much of the city from 1853 to 1864, and the Japanese army
 # burned about a third of it in December 1937.
 towns:
-  - name: Palace city of the Ming
-    style: palace
-    lot: 1300
-    levels: [[1366, 0], [1370, 0.55], [1449, 0.4], [1645, 0.05], [1660, 0]]
-    area: [[32.0385, 118.8080], [32.0385, 118.8168], [32.0475, 118.8168], [32.0475, 118.8080]]
   - name: Imperial city of the Ming
     style: palace
     lot: 1300
     levels: [[1366, 0], [1370, 0.45], [1421, 0.4], [1645, 0.3], [1853, 0.35], [1864, 0.05], [1930, 0.15], [1950, 0.2], [2000, 0.2]]
     area: [[32.0300, 118.8000], [32.0300, 118.8250], [32.0510, 118.8250], [32.0510, 118.8000]]
-  - name: Old city of the south
-    stays: true
-    levels: [[1368, 0.65], [1421, 0.75], [1640, 0.8], [1645, 0.7], [1700, 0.85], [1853, 0.85], [1854, 0.4], [1864, 0.25], [1880, 0.5], [1900, 0.7], [1937, 0.78],
-             [1938, 0.5], [1950, 0.7], [1990, 0.6], [2010, 0.4]]
-    area: [[32.0140, 118.7620], [32.0140, 118.8000], [32.0525, 118.8000], [32.0525, 118.7620]]
   - name: Yihe Road
     style: legation
     lot: 900
     levels: [[1929, 0], [1933, 0.25], [1937, 0.35], [2000, 0.3]]
     area: [[32.0600, 118.7560], [32.0600, 118.7720], [32.0700, 118.7720], [32.0700, 118.7560]]
-  - name: North of the old city
-    levels: [[1368, 0.18], [1421, 0.22], [1640, 0.28], [1853, 0.3], [1864, 0.05], [1900, 0.12], [1927, 0.3], [1937, 0.5], [1950, 0.6], [1980, 0.5]]
-    area: [[32.0525, 118.7550], [32.0525, 118.8000], [32.0700, 118.8000], [32.0700, 118.7550]]
-  - name: North-west of the walled city
-    levels: [[1368, 0.04], [1853, 0.08], [1864, 0.02], [1900, 0.05], [1930, 0.25], [1950, 0.4], [1980, 0.3]]
-    area: [[32.0600, 118.7400], [32.0600, 118.7800], [32.0950, 118.7800], [32.0950, 118.7400]]
+  # All the rest within the Ming walls. Its houses crowd the south around the Qinhuai (`core`, how strongly) and thin out
+  # towards the north, whose fields and ponds lasted until the 1930s. In the lanes of `stays` an older house stands
+  # until today where today's map has none.
+  - name: Walled city
+    within: ming
+    core: 0.45
+    stays: [[32.0140, 118.7620], [32.0140, 118.8000], [32.0400, 118.8000], [32.0400, 118.7620]]
+    levels: [[1368, 0.3], [1421, 0.42], [1640, 0.48], [1645, 0.42], [1700, 0.5], [1853, 0.52], [1854, 0.25], [1864, 0.15], [1880, 0.26], [1900, 0.34],
+             [1927, 0.4], [1937, 0.52], [1938, 0.36], [1950, 0.5], [1990, 0.45], [2010, 0.3]]
+    area: [[32.0000, 118.7300], [32.0000, 118.8300], [32.1100, 118.8300], [32.1100, 118.7300]]
   - name: Xiaguan
-    levels: [[1800, 0.05], [1858, 0.1], [1899, 0.3], [1910, 0.6], [1937, 0.6], [1938, 0.2], [1950, 0.6], [1990, 0.5]]
-    area: [[32.0850, 118.7240], [32.0850, 118.7400], [32.1080, 118.7400], [32.1080, 118.7240]]
+    outside: 40
+    levels: [[1800, 0.05], [1858, 0.1], [1899, 0.3], [1910, 0.55], [1937, 0.55], [1938, 0.2], [1950, 0.55], [1990, 0.45]]
+    area: [[32.0850, 118.7240], [32.0850, 118.7420], [32.1080, 118.7420], [32.1080, 118.7240]]
   - name: Outside Zhonghua Gate
+    outside: 40
     stays: true
     levels: [[1368, 0.4], [1853, 0.5], [1856, 0.1], [1880, 0.3], [1937, 0.5], [1990, 0.5]]
-    area: [[32.0000, 118.7650], [32.0000, 118.7950], [32.0140, 118.7950], [32.0140, 118.7650]]
+    area: [[32.0000, 118.7650], [32.0000, 118.7950], [32.0160, 118.7950], [32.0160, 118.7650]]
   - name: Outside Shuixi Gate
+    outside: 40
     levels: [[1500, 0.05], [1700, 0.2], [1853, 0.25], [1864, 0.1], [1900, 0.3], [1980, 0.2]]
-    area: [[32.0200, 118.7440], [32.0200, 118.7600], [32.0420, 118.7600], [32.0420, 118.7440]]
+    area: [[32.0200, 118.7440], [32.0200, 118.7650], [32.0420, 118.7650], [32.0420, 118.7440]]
+  # Houses along the roads out of the gates and the river, more of them in the south.
+  - name: Suburbs of the Ming
+    suburbs: true
+    core: 0.6
+    outside: 40
+    levels: [[1368, 0.02], [1421, 0.03], [1853, 0.035], [1864, 0.012], [1900, 0.025], [1937, 0.045], [1950, 0.05], [1990, 0.03]]
+    area: [[31.9950, 118.7250], [31.9950, 118.8400], [32.1100, 118.8400], [32.1100, 118.7250]]
+
+# The hills inside and around the walls, on which nobody built before today: OpenStreetMap's parks on them, or circles.
+hills:
+  - {name: Qingliang Hill, osm: w62114524}
+  - {name: Wutai Hill, at: [32.0505, 118.7672], radius: 200}
+  - {name: Jilong Hill, osm: w91828655}
+  - {name: Jiuhua Hill, osm: w91828656}
+  - {name: Fugui Hill, at: [32.0580, 118.8130], radius: 220}
+  - {name: Gulin, osm: w89638712}
+  - {name: Lion Hill, at: [32.0965, 118.7440], radius: 280}
+  - {name: Ma'an Hill, at: [32.0700, 118.7560], radius: 150}
+
+# The heart of the city in every age since Jiankang: the inner Qinhuai from the east water gate to the west, and the
+# streets north of it to Sanshan Street and Chengxian Street. Houses grew out from here.
+core:
+  - [[32.0222, 118.7990], [32.0215, 118.7930], [32.0212, 118.7860], [32.0190, 118.7820], [32.0170, 118.7780], [32.0180, 118.7720], [32.0210, 118.7670],
+     [32.0260, 118.7640]]
+  - [[32.0212, 118.7860], [32.0280, 118.7850], [32.0350, 118.7840]]
+  - [[32.0180, 118.7720], [32.0260, 118.7740], [32.0330, 118.7760]]
 
 # Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
 # size and shape. How many there were, and how large, is a guess.
@@ -196,7 +225,8 @@ later:
 
 # Grounds without ordinary houses, in the years they were kept open.
 squares:
-  - {name: Courts of the Ming palace, from: 1368, to: 1645, area: [[32.0390, 118.8100], [32.0390, 118.8148], [32.0470, 118.8148], [32.0470, 118.8100]]}
+  # The palace's courts, inside its walls as palace.py draws them.
+  - {name: Courts of the Ming palace, from: 1368, to: 1645, palace: true}
   - {name: Way to the Ming palace, from: 1368, to: 1645, area: [[32.0250, 118.8115], [32.0250, 118.8133], [32.0388, 118.8133], [32.0388, 118.8115]]}
   - {name: Court of the palace of Jiankang, from: 330, to: 589, area: [[32.0440, 118.7925], [32.0440, 118.7960], [32.0500, 118.7960], [32.0500, 118.7925]]}
   - {name: Xinjiekou, from: 1930, to: now, area: [[32.0425, 118.7825], [32.0425, 118.7850], [32.0445, 118.7850], [32.0445, 118.7825]]}
@@ -237,8 +267,8 @@ walls:
      points: [[32.01460, 118.77587], [32.01530, 118.77587], [32.01530, 118.77713], [32.01460, 118.77713]]}
   - {name: Yards of Zhonghua Gate, from: 1386, to: now, width: 8, height: 18, surface: greybrick, points: [[32.01487, 118.77587], [32.01487, 118.77713]]}
   - {name: Yards of Zhonghua Gate, from: 1386, to: now, width: 8, height: 18, surface: greybrick, points: [[32.01510, 118.77587], [32.01510, 118.77713]]}
-  - {name: Walls of the Ming palace, from: 1368, to: 1700, width: 6, height: 9, surface: red,
-     points: [[32.0385, 118.8080], [32.0385, 118.8168], [32.0475, 118.8168], [32.0475, 118.8080], [32.0385, 118.8080]]}
+  # Drawn after the plan of Beijing's palace, which copied it (palace.py).
+  - {name: Walls of the Ming palace, from: 1368, to: 1700, width: 6, height: 9, surface: red, palace: true}
   - {name: Walls of the imperial city, from: 1370, to: 1912, width: 5, height: 7, surface: red,
      points: [[32.0300, 118.8000], [32.0300, 118.8250], [32.0510, 118.8250], [32.0510, 118.8000], [32.0300, 118.8000]]}
   # The ramparts of earth around the outer city, about 60 km long, of which only the gates were of brick. Their line is a guess.
