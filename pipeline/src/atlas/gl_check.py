@@ -92,7 +92,7 @@ def ice7g_reader(root: Path, shape: tuple[int, int]) -> Read:
     lon = cell_centres(ice7g_fine.SHAPE[1], 0, 360 / ice7g_fine.SHAPE[1])
 
     def read(age: float) -> tuple[np.ndarray, np.ndarray]:
-        fine = ice7g_fine.slice_grids(ice7g_na.read_slice(raw_path(root, files[age].sha256)), present, relief)
+        fine = ice7g_fine.slice_grids(ice7g_na.read_slice(raw_path(root, files[age].sha256)), present, relief, age)
         # The 10 arc-minute change, south to north from 0 degrees east, as the shader interpolates it.
         delta = np.roll(fine.delta[::-1], ice7g_fine.SHAPE[1] // 2, axis=1)
         return terrain.interpolate_to_grid(delta, lat, lon, shape), fine.classes

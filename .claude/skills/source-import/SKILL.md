@@ -62,6 +62,15 @@ None of the providers publishes SHA-256 sums. Compute SHA-256 at download and ch
 - Longitudes are cell centres (0.5 to 359.5), which `atlas.terrain.interpolate_to_grid` takes as they are.
 - Borealis gives each file's md5 in its API, so every file is checked. The licence is the Dataverse default, CC0. Peltier's own data page states none (`docs/permission-requests.md`).
 
+### nadi-1, dated-1 and paleogris-1.0
+
+Mapped ice margins that take the place of ICE-7G_NA's edges where they cover a slice (`atlas.ice_margins`). All three are polygon shapefiles, read by `atlas.shapefile` because the pipeline has no GDAL vector drivers.
+
+- NADI-1 is one Zenodo zip with a folder whose name has spaces. Each age has `{age}ka_cal_{OPTIMAL|MIN|MAX}_...`; the atlas uses OPTIMAL. Geographic WGS 84. A slice has hundreds of records, one per ice mass.
+- DATED-1's zip and readme come from `store.pangaea.de`, whose directory listing is closed; `?format=textfile` on the data set lists the files. Slices are `TS{age}_{mc|min|max}`, every 1 ka from 25 ka; the atlas uses `mc`, most credible. The projection is DATED-1's own north polar Lambert azimuthal on WGS 84, which `atlas.ice_margins` works in. Some slices have `.CPG` and others `.cpg`.
+- PaleoGrIS 1.0 is a Mendeley zip of 2 GB. The importer takes 61 entries by their bytes, as for PaleoMIST: the isochrone polygons, the two LGM polygons and the readme. Window names are irregular (`11.5-11.0` but `9.5-9`), so `WINDOWS` lists them. EPSG:3413. From 10.5-10 ka on, the polygons are maximum extents joined with today's ice, and the young ones have hundreds of rings. There is nothing before 14 ka except the LGM minimum and maximum.
+- GLACIMONTIS, the mountain glaciers of the Alps, Pyrenees, Caucasus and New Zealand, stays out because the licence of some of its outlines is unclear.
+
 ### paleomist-1.0
 
 - PANGAEA serves one zip of 3.7 GB. `atlas.importers.paleomist` asks for the bytes of `global_grid/reconstruction_0.25_degree.nc` (554 MB, deflated) and the readme alone, inflates them and checks the zip's CRC-32. The offsets are pinned from the zip's central directory; a new zip means new offsets.

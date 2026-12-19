@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from atlas import ice7g_fine, terrain
+from atlas import ice7g_fine, ice_margins, terrain
 from atlas.catalogue import LegendEntry, Product, Snapshot, Values
 from atlas.chronology import bp_to_astronomical
 from atlas.derivations.common import (
@@ -72,6 +72,18 @@ EXTENT_METHOD = (
     f"wide and patches of ice smaller than {ice7g_fine.SPECK_CELLS} cells are taken away, and holes "
     f"in the ice smaller than {ice7g_fine.HOLE_CELLS} cells are filled. {COARSE} {PLACEMENT}"
 )
+MARGIN_METHOD = (
+    "Where mapped margins cover a slice, they take the place of the model's edges beyond the model's "
+    "present-day ice: NADI-1's optimal margins for North America (25 to 1 ka), DATED-1's most-credible "
+    "margins for the Eurasian ice sheets (25 to 10 ka) and PaleoGrIS 1.0's isochrones for Greenland "
+    "(14 to 6.5 ka). Each speaks for the land and sea within "
+    f"{ice_margins.DOMAIN_KM:g} km of any ice it ever shows. Between two mapped ages the margin moves "
+    "evenly from one to the other. PaleoGrIS's isochrones count as the middle of their windows, its "
+    "extent at the Last Glacial Maximum, halfway between the least and the most of its review, holds "
+    "from 25 to 19 ka, and its last extent holds down to 0.5 ka. The model's ice surface and thickness "
+    "are kept, so ice that only the margins show lies flat on the ground and is 1 m thick in the "
+    "thickness layer. Iceland, Antarctica, Patagonia and the mountains keep the model's edges."
+)
 TERRAIN_METHOD = (
     "Anomaly method: GEBCO_2026 averaged to 30 arc-seconds (2 arc-minutes in the inspector), plus "
     "ICE-7G_NA's surface at the slice minus its surface at present, interpolated bilinearly from the "
@@ -102,7 +114,7 @@ THICKNESS_METHOD = (
 def _slice_grids(sha256: str, label: str, release_dir: Path, tags: dict) -> None:
     data = ice7g_na.read_slice(raw_path(SHARED["data_dir"], sha256))
     out = release_dir / slice_dir(label)
-    fine = ice7g_fine.slice_grids(data, SHARED["present"], SHARED["relief"])
+    fine = ice7g_fine.slice_grids(data, SHARED["present"], SHARED["relief"], float(label))
     transform = ice7g_fine.TRANSFORM
 
     write_grid(out / "surface.webp", fine.delta, fine.classes)
@@ -133,6 +145,11 @@ def _common(records: list[SourceRecord], attribution: str, resolution: int, evid
     return product_common(records, RECONSTRUCTION, RECONSTRUCTION_ID, attribution, resolution, evidence_class)
 
 
+def _margins() -> tuple[list[SourceRecord], str]:
+    """The records and credit of the mapped margins, for the products whose ice they shape."""
+    return [get_source(i) for i in ice_margins.SOURCE_IDS], f"; {ice_margins.ATTRIBUTION}"
+
+
 def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[Product]:
     """Every slice's grids, and the terrain, coastline and ice extent products."""
     files = _files(lock)
@@ -149,7 +166,8 @@ def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
 
     ages = sorted(files)
     gebco = get_source(terrain.GEBCO_SOURCE_ID)
-    relief = _common([record, gebco], f"{GEBCO_ATTRIBUTION}; {ATTRIBUTION}", resolution_m(1 / 120))
+    margins, credit = _margins()
+    relief = _common([record, gebco, *margins], f"{GEBCO_ATTRIBUTION}; {ATTRIBUTION}{credit}", resolution_m(1 / 120))
     relief |= {
         "terrain": index_path(ICE7G),
         "values": Values(quantity="elevation", units="m", base=base_paths(ICE7G), change=True),
@@ -157,17 +175,17 @@ def derive_surface(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
     }
     return publish(release_root, [
         Product(id=f"{record.id}.terrain", layer="terrain", variant="surface",
-                method=f"{TERRAIN_METHOD} Under floating ice the map shows sea floor at least 1 m deep.",
+                method=f"{TERRAIN_METHOD} {MARGIN_METHOD} Under floating ice the map shows sea floor at least 1 m deep.",
                 legend=relief_legend(), ramp=RELIEF_RAMP, floating_is_sea=True, **relief),
         Product(id=f"{record.id}.coastline", layer="coastline",
                 method=("Where the terrain layer crosses 0 m, the sea level of the slice, with floating ice "
                         "counted as sea: under it the model's Topo is the sea floor, but the anomaly method can "
-                        f"lift the sea floor above sea level where GEBCO's is shallower. {TERRAIN_METHOD}"),
+                        f"lift the sea floor above sea level where GEBCO's is shallower. {TERRAIN_METHOD} {MARGIN_METHOD}"),
                 legend=(LegendEntry(label="Coastline", colour=COASTLINE_COLOUR),), floating_is_sea=True, **relief),
-        Product(id=f"{record.id}.ice", layer="ice", variant="extent", method=EXTENT_METHOD, legend=EXTENT_LEGEND,
-                values=Values(quantity="surface_class", classes=SURFACE_CLASSES),
+        Product(id=f"{record.id}.ice", layer="ice", variant="extent", method=f"{EXTENT_METHOD} {MARGIN_METHOD}",
+                legend=EXTENT_LEGEND, values=Values(quantity="surface_class", classes=SURFACE_CLASSES),
                 snapshots=_snapshots(record, ages, grid="surface.webp", values="surface-classes.tif"),
-                **_common([record], ATTRIBUTION, resolution_m(1.0))),
+                **_common([record, *margins], ATTRIBUTION + credit, resolution_m(1.0))),
     ])
 
 
@@ -180,17 +198,18 @@ def derive_bedrock(record: SourceRecord, lock: SourceLock, data_dir: Path, relea
     if missing:
         raise RuntimeError(f"run the surface step first: no bedrock grids for {missing}")
     gebco = get_source(terrain.GEBCO_SOURCE_ID)
+    margins, credit = _margins()
     return publish(release_root, [
         Product(id=f"{record.id}.bedrock", layer="terrain", variant="bedrock", method=BEDROCK_METHOD,
                 legend=relief_legend(), ramp=RELIEF_RAMP, terrain=index_path(SUB_ICE),
                 values=Values(quantity="elevation", units="m", base=base_paths(SUB_ICE), change=True),
                 snapshots=_snapshots(record, ages, grid="bedrock.webp", values="bedrock-change.tif"),
                 **_common([record, gebco], f"{GEBCO_ATTRIBUTION}; {ATTRIBUTION}", resolution_m(1 / 120))),
-        Product(id=f"{record.id}.ice-thickness", layer="ice", variant="thickness", method=THICKNESS_METHOD,
+        Product(id=f"{record.id}.ice-thickness", layer="ice", variant="thickness", method=f"{THICKNESS_METHOD} {MARGIN_METHOD}",
                 legend=thickness_legend(), ramp=THICKNESS_RAMP,
                 values=Values(quantity="thickness", units="m"),
                 snapshots=_snapshots(record, ages, grid="ice-thickness.webp", values="ice-thickness.tif"),
-                **_common([record], ATTRIBUTION, resolution_m(1.0))),
+                **_common([record, *margins], ATTRIBUTION + credit, resolution_m(1.0))),
     ])
 
 
