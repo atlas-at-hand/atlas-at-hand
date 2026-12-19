@@ -278,6 +278,8 @@ const en = {
   'cityEnterText.tunis': 'See Phoenician and Roman Carthage, and Tunis growing beside its lake, up close.',
   'cityEnterText.kathmandu': 'See the towns of the Kathmandu valley grow from the Licchavis to the three Malla cities, their temples rise in tiered roofs, and the city fill the valley, up close.',
   'cityEnterText.marrakesh': 'See Marrakesh up close, from the Almoravid camp to the Koutoubia, the Saadian palaces, the gardens and today.',
+  'cityEnterText.granada': 'See Granada up close, from Iberian Iliberri to the Alhambra of the Nasrid sultans and today.',
+  'cityEnterText.nanjing': 'See Nanjing from Jiankang to the Ming capital and its walls, up close.',
   'cityEnterText.lahore': 'See Lahore grow by the Ravi, from a walled town of temples and markets to the Mughal fort and mosques and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
