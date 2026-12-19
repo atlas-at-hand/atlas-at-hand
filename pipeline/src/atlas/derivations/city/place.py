@@ -228,6 +228,10 @@ AGRA = City("agra", 27.1840, 78.0300, base=170.0)
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+# In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
+# Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
+# ground. The plain lies about 70 m up and the river's bed a few metres above it.
+KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
 
 # At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
@@ -288,6 +292,12 @@ MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, 
 # sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
 # 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
 HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
+
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
 
 # On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
 # Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
