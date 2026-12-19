@@ -268,6 +268,13 @@ LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
 # plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
 LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
 
+# Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
+# the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in
+# the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
+# up, but the ground spans 2,060 to 4,760 m, more than the 1,310 m that heights can span, so the eastern valleys below 2,600 m
+# rise softly and the mountain above 3,450 m is pressed down softly (quito/__init__.py).
+QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, datum=2800.0)
+
 # Between the Great Temple and Büyükkale, so that the Lower City, the Upper City with the Sphinx Gate, Büyükkaya, the rock
 # sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
 # 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.

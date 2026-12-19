@@ -308,6 +308,11 @@ export const CITIES = [
     home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
   },
   {
+    // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
+    id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
+    home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },
+  },
+  {
     // From the north-west over the Lower City and the Great Temple, up to Büyükkale and the Upper City with Yerkapı on its crest.
     id: 'hattusa', lat: 40.017, lon: 34.618, reach: 13_000,
     home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
