@@ -1,0 +1,380 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# Everything is drawn by hand from general knowledge of published plans and from today's streets, parks and canals, and
+# is approximate. Little stands above the ground before the Ming: the walls of the Han and Wei city are long mounds,
+# and the Sui and Tang city is known from digs under today's streets. Houses inside the outlines are estimates: the
+# pipeline lays out lots and gives each house its years (pipeline/src/atlas/derivations/luoyang/).
+
+# The plan of the Sui and Tang city (derivations/luoyang/grid.py) is laid out in metres from Dingding Gate (`origin`),
+# along its south wall and its axis, which run 6.4 degrees anticlockwise from east and north, as the remains of the
+# south wall and the line from Dingding Gate to the Yingtian Gate show. `levels` give the share of a ward's lots that
+# were built on in each year, by where the ward lies: by the river and the canals, in the middle, or in the south and
+# the far east, where the wards held gardens and fields.
+tang:
+  origin: [34.63296, 112.46064]
+  turn: 6.4
+  levels:
+    near: [[605, 0], [606, 0.3], [618, 0.45], [619, 0.3], [621, 0.25], [657, 0.45], [690, 0.72], [740, 0.78], [755, 0.78], [757, 0.5], [762, 0.35], [800, 0.55], [880, 0.5], [886, 0.15], [904, 0.25], [923, 0.4], [936, 0.35], [960, 0.38], [1050, 0.45], [1126, 0.4], [1127, 0]]
+    middle: [[605, 0], [606, 0.2], [618, 0.35], [619, 0.22], [621, 0.18], [657, 0.35], [690, 0.6], [755, 0.66], [757, 0.4], [762, 0.28], [800, 0.45], [880, 0.4], [886, 0.1], [904, 0.18], [923, 0.3], [960, 0.3], [1050, 0.38], [1126, 0.32], [1127, 0]]
+    south: [[605, 0], [610, 0.08], [618, 0.12], [621, 0.06], [657, 0.15], [690, 0.3], [755, 0.35], [757, 0.2], [800, 0.25], [880, 0.22], [886, 0.05], [904, 0.08], [960, 0.12], [1050, 0.2], [1126, 0.15], [1127, 0]]
+    market: [[605, 0], [607, 0.5], [618, 0.6], [621, 0.4], [657, 0.6], [690, 0.85], [755, 0.88], [757, 0.6], [800, 0.7], [880, 0.65], [886, 0.2], [904, 0.3], [960, 0.4], [1126, 0.35], [1127, 0]]
+
+# The outer wards of the Northern Wei city around the walled city of the Han and Wei, in metres from its south-west
+# corner (`origin`), east and north. Yang Xuanzhi counts 220 wards of 300 paces a side. Where each lay is known only for
+# a few, so they are spaced evenly in the suburbs he describes: west to the Zhangfang gully, east beyond the map, and
+# south of the Luo along the imperial road. The farther out, the more of them were fields.
+wei:
+  origin: [34.70750, 112.61220]
+  # A ward this many metres from the walls is barely built, and the share of its lots falls evenly on the way out.
+  thins: 4000
+  levels:
+    ward: [[493, 0], [495, 0.2], [500, 0.45], [510, 0.65], [520, 0.72], [528, 0.62], [533, 0.6], [534, 0.45], [535, 0.08], [538, 0.04], [547, 0.02], [560, 0]]
+    market: [[493, 0], [496, 0.4], [505, 0.7], [520, 0.85], [528, 0.7], [534, 0.6], [535, 0.05], [550, 0]]
+
+# Water of today that came or went, and water that is gone. OpenStreetMap's water is named by its ids, and water that
+# is gone is drawn as an `area`. `line` takes a river of OpenStreetMap that has no outline, as a strip of `width`
+# metres. `reach` widens water by so many metres. Water of today that is not named here shows from `others` on, as most
+# of it is the lakes and ponds of parks and housing made since 1950.
+waters:
+  others: 1950
+  entries:
+    - {name: Luo River above the city, osm: [r12165914, r3082109, r3082111], from: 1123 BCE}
+    # Today's Luo through the city, held in lakes by rubber dams since the 2000s. It is drawn in this bed from 1300, when
+    # the town lay on its north bank. Before, it ran about 300 metres farther north through the Sui and Tang city, past
+    # the line of the Tianjin Bridge; that course is drawn from today's, moved north, and is an estimate.
+    - {name: Luo River, osm: [r3082110, w749659021, w749659020, r3082167, w229774043, r3082152, w229824144], from: 1300}
+    - {name: Luo River of the Tang, from: 1123 BCE, to: 1300, area: [[34.64313, 112.42035], [34.65808, 112.43868], [34.66619, 112.45078], [34.67180, 112.46063], [34.67297, 112.46606], [34.67326, 112.47137], [34.67269, 112.48747], [34.67294, 112.48845], [34.67509, 112.49133], [34.67590, 112.49380], [34.67529, 112.49936], [34.67565, 112.50358], [34.67735, 112.50766], [34.68136, 112.51317], [34.68424, 112.52343], [34.68633, 112.52961], [34.68475, 112.53040], [34.68263, 112.52413], [34.67983, 112.51414], [34.67596, 112.50888], [34.67400, 112.50417], [34.67358, 112.49932], [34.67418, 112.49411], [34.67363, 112.49245], [34.67145, 112.48950], [34.67098, 112.48774], [34.67155, 112.47145], [34.67128, 112.46639], [34.67024, 112.46150], [34.66484, 112.45206], [34.65678, 112.44003], [34.64212, 112.42203], [34.63356, 112.41525], [34.63449, 112.41351], [34.64313, 112.42035]]}
+    # East of the Tang city today's Luo has only a line in OpenStreetMap. It runs where the south wall of the Han and Wei
+    # city stood. Yang Xuanzhi puts the river four li, about 1.8 km, south of the city's south gate, so before 1000 it is
+    # drawn that far south; when it moved north is not known.
+    - {name: Luo River below the city, line: w144529870, width: 190, east_of: 112.583, from: 1000}
+    # Between the Tang city and the Han and Wei city the Luo is drawn in today's bed, from its line.
+    - {name: Luo River between the cities, line: w144529870, width: 190, east_of: 112.524, west_of: 112.584, from: 1123 BCE}
+    - {name: Luo River of the Han, from: 1123 BCE, to: 1000, area: [[34.71087, 112.58282], [34.70700, 112.59100], [34.70100, 112.60000], [34.69500, 112.60800], [34.69250, 112.61500], [34.69200, 112.62100], [34.69270, 112.62700], [34.69200, 112.63200], [34.69150, 112.63700], [34.69200, 112.64200], [34.69350, 112.65000], [34.69700, 112.65800], [34.70000, 112.66500], [34.70246, 112.66925], [34.70326, 112.67728], [34.70165, 112.67751], [34.70084, 112.66925], [34.69850, 112.66600], [34.69550, 112.65900], [34.69180, 112.65050], [34.69020, 112.64200], [34.68970, 112.63700], [34.69020, 112.63200], [34.69090, 112.62700], [34.69030, 112.62100], [34.69080, 112.61450], [34.69350, 112.60700], [34.69960, 112.59850], [34.70560, 112.58950], [34.70929, 112.58229], [34.71054, 112.57917], [34.71199, 112.58005], [34.71087, 112.58282]]}
+    - {name: Yi River, osm: [r6228772, w1004237195, w1004239244, w1076820552], from: 1123 BCE}
+    - {name: Yi River below Longmen, line: w144529803, width: 150, from: 1123 BCE}
+    - {name: Jian River, line: w199096756, width: 30, from: 1123 BCE}
+    - {name: Chan River, osm: [w424080497], reach: 6, from: 1123 BCE}
+    - {name: Chan River above the town, line: w261127167, width: 24, from: 1123 BCE}
+    # The moat west and north of the walled town, of the Jin and the Ming.
+    - {name: Moat of the walled town, osm: [w422770190], reach: 8, from: 1153}
+    # The Jiuzhou Pond of the Sui and Tang palace, dug out again as a park.
+    - {name: Jiuzhou Pond, osm: [r13296437], reach: 40, from: 606, to: 960}
+    - {name: Jiuzhou Pond, osm: [r13296437], from: 2018}
+
+# The cities and quarters before 1127, with the share of their lots that were built on in each year. Between two years
+# the share runs straight, and a place belongs to the first quarter that holds it. `style` is how their houses looked
+# (xian/fabric.py). The walls of the Eastern Zhou royal city and of the Han and Wei city are known from digs and drawn
+# roughly; their palaces, markets and wards are drawn as rectangles after published plans, and can be wrong by a few
+# hundred metres.
+ancient:
+  # The Western Zhou town by the Chan, where the bronze foundry of Beiyao and the graves of the Zhou were dug up. Many
+  # take it for Luoyi or Chengzhou, which the Duke of Zhou founded; others put Chengzhou under the Han and Wei city. Its
+  # walls have not been found, and its outline is a guess.
+  - name: Zhou town by the Chan
+    style: han
+    lot: 520
+    levels: [[1120 BCE, 0], [1036 BCE, 0.25], [1000 BCE, 0.4], [900 BCE, 0.4], [800 BCE, 0.35], [771 BCE, 0.3], [700 BCE, 0.15], [600 BCE, 0]]
+    area: [[34.69450, 112.47700], [34.69350, 112.48900], [34.70200, 112.49500], [34.70900, 112.49300], [34.71050, 112.48200], [34.70400, 112.47600]]
+  # The town of Henan county of the Qin and Han, inside the south of the royal city.
+  - name: Henan town
+    style: han
+    lot: 480
+    levels: [[260 BCE, 0], [250 BCE, 0.3], [100 BCE, 0.45], [25, 0.5], [190, 0.4], [196, 0.2], [300, 0.3], [311, 0.15], [500, 0.15], [534, 0.1], [600, 0]]
+    area: [[34.66600, 112.41700], [34.66600, 112.43100], [34.67700, 112.43100], [34.67700, 112.41700]]
+  - name: Royal city
+    style: han
+    lot: 520
+    levels: [[1036 BCE, 0], [1030 BCE, 0.12], [800 BCE, 0.2], [771 BCE, 0.3], [765 BCE, 0.4], [700 BCE, 0.45], [600 BCE, 0.45], [520 BCE, 0.3], [516 BCE, 0.15], [400 BCE, 0.25], [314 BCE, 0.35], [256 BCE, 0.2], [249 BCE, 0.1], [200 BCE, 0.05], [100 BCE, 0]]
+    area: [[34.66300, 112.41000], [34.66300, 112.44100], [34.69200, 112.44100], [34.69200, 112.41000]]
+  # The palaces of the Han and the Wei. The Northern Palace of the Han lay where the palace of the Cao Wei, the Jin and
+  # the Northern Wei stood after it, whose walls are known from digs.
+  - name: Northern Palace
+    style: palace
+    lot: 2600
+    levels: [[60, 0], [65, 0.65], [189, 0.7], [190, 0.05], [220, 0.15], [235, 0.7], [300, 0.75], [311, 0.12], [400, 0.06], [493, 0.1], [500, 0.7], [534, 0.7], [535, 0.1], [550, 0]]
+    area: [[34.72618, 112.62059], [34.72614, 112.62738], [34.73777, 112.62750], [34.73790, 112.62079]]
+  # The Southern Palace, the seat of the Han court from 25 and of offices later. Its start under the Western Han is a guess.
+  - name: Southern Palace
+    style: palace
+    lot: 2600
+    levels: [[205 BCE, 0], [200 BCE, 0.3], [25, 0.6], [60, 0.7], [189, 0.7], [190, 0.05], [220, 0.2], [260, 0.35], [311, 0.06], [493, 0.1], [500, 0.5], [534, 0.5], [535, 0.05], [560, 0]]
+    area: [[34.70950, 112.62350], [34.70950, 112.63400], [34.72000, 112.63400], [34.72000, 112.62350]]
+  - name: Jinyong
+    style: palace
+    lot: 1800
+    levels: [[227, 0], [233, 0.45], [311, 0.3], [400, 0.25], [493, 0.3], [534, 0.4], [535, 0.15], [600, 0]]
+    area: [[34.73986, 112.61276], [34.73970, 112.61462], [34.73972, 112.61519], [34.74312, 112.61585], [34.74533, 112.61594], [34.74529, 112.61642], [34.74916, 112.61689], [34.74940, 112.61446], [34.74552, 112.61392], [34.74233, 112.61316]]
+  # The Golden Market of the Han and Jin inside the west of the city, and the Horse Market outside the east gate.
+  - name: Golden Market
+    style: market
+    lot: 220
+    levels: [[25, 0], [40, 0.5], [150, 0.75], [189, 0.7], [190, 0.1], [220, 0.3], [280, 0.7], [311, 0.15], [330, 0]]
+    area: [[34.72050, 112.61350], [34.72050, 112.62050], [34.72550, 112.62050], [34.72550, 112.61350]]
+  - name: Horse Market
+    style: market
+    lot: 220
+    levels: [[25, 0], [40, 0.4], [150, 0.6], [190, 0.1], [220, 0.3], [280, 0.55], [311, 0.1], [330, 0]]
+    area: [[34.72300, 112.64400], [34.72300, 112.65100], [34.72900, 112.65100], [34.72900, 112.64400]]
+  # The Imperial University, the Lingtai, the Mingtang and the Biyong between the south wall and the Luo. Their courts
+  # and halls are drawn as a block of palace courts after published plans, and can be wrong by a few hundred metres.
+  - name: Imperial University
+    style: palace
+    lot: 1800
+    levels: [[28, 0], [29, 0.35], [56, 0.45], [150, 0.55], [189, 0.55], [190, 0.1], [230, 0.3], [300, 0.35], [311, 0.05], [330, 0]]
+    area: [[34.69720, 112.63620], [34.69720, 112.64150], [34.70450, 112.64150], [34.70450, 112.63620]]
+  # Yongning Temple, whose walled precinct the digs found south of the palace, west of the imperial road.
+  - name: Yongning Temple
+    style: palace
+    lot: 1400
+    levels: [[515, 0], [516, 0.55], [534, 0.5], [535, 0.1], [550, 0]]
+    area: [[34.72018, 112.61628], [34.71654, 112.61631], [34.71653, 112.61971], [34.72067, 112.61972]]
+  # The rest of the walled city: the town of the Eastern Zhou that the kings called Chengzhou, then the wards and offices
+  # of the Han, the Wei and the Jin, empty after 311 but for garrisons, and full again under the Northern Wei.
+  - name: Walled city west
+    style: han
+    lot: 450
+    levels: [[520 BCE, 0], [510 BCE, 0.25], [400 BCE, 0.3], [256 BCE, 0.25], [200 BCE, 0.3], [25, 0.45], [100, 0.65], [189, 0.65], [190, 0.08], [196, 0.06], [220, 0.3], [250, 0.55], [300, 0.65], [311, 0.15], [330, 0.08], [400, 0.06], [493, 0.1], [500, 0.6], [520, 0.75], [534, 0.6], [535, 0.1], [547, 0.04], [600, 0]]
+    area: [[34.70800, 112.61270], [34.70800, 112.62250], [34.74900, 112.62250], [34.74900, 112.61500], [34.73350, 112.61200]]
+  - name: Walled city east
+    style: han
+    lot: 450
+    levels: [[520 BCE, 0], [510 BCE, 0.25], [400 BCE, 0.3], [256 BCE, 0.25], [200 BCE, 0.3], [25, 0.45], [100, 0.65], [189, 0.65], [190, 0.08], [196, 0.06], [220, 0.3], [250, 0.55], [300, 0.65], [311, 0.15], [330, 0.08], [400, 0.06], [493, 0.1], [500, 0.6], [520, 0.75], [534, 0.6], [535, 0.1], [547, 0.04], [600, 0]]
+    area: [[34.70800, 112.62250], [34.70800, 112.64020], [34.74820, 112.64050], [34.74900, 112.62250]]
+  # Suburbs of the Han and the Jin outside the west and east walls, along the roads out of the gates (`roads`): their
+  # houses stand within about 200 metres of a road and thin out until none stand 2 km from the gates. The Northern Wei
+  # laid wards over them (`wei`).
+  - name: West suburb of the Han
+    style: han
+    lot: 480
+    levels: [[25, 0], [60, 0.3], [150, 0.55], [189, 0.55], [190, 0.04], [230, 0.2], [290, 0.5], [311, 0.06], [330, 0]]
+    reach: 300
+    thins: 2000
+    roads: [[[34.72250, 112.61228], [34.72250, 112.59300]], [[34.73500, 112.61270], [34.73500, 112.59300]], [[34.71300, 112.61265], [34.71300, 112.59300]]]
+    area: [[34.70950, 112.59300], [34.70950, 112.60950], [34.74000, 112.60950], [34.74000, 112.59300]]
+  - name: East suburb of the Han
+    style: han
+    lot: 480
+    levels: [[25, 0], [60, 0.3], [150, 0.5], [189, 0.5], [190, 0.04], [230, 0.2], [290, 0.45], [311, 0.06], [330, 0]]
+    reach: 300
+    thins: 2000
+    roads: [[[34.72400, 112.64020], [34.72400, 112.66500]], [[34.71500, 112.64020], [34.71500, 112.66500]], [[34.73600, 112.64030], [34.73600, 112.66500]]]
+    area: [[34.70950, 112.64400], [34.70950, 112.66500], [34.74200, 112.66500], [34.74200, 112.64400]]
+  # The Sui and Tang palaces outside the wards (grid.py), and Shangyang Palace on the Luo west of the Imperial City.
+  - name: Shangyang Palace
+    style: palace
+    lot: 2200
+    levels: [[675, 0], [676, 0.45], [755, 0.45], [757, 0.15], [790, 0.05], [800, 0]]
+    area: [[34.65600, 112.42800], [34.65600, 112.43700], [34.66500, 112.43700], [34.66500, 112.42800]]
+
+# The quarters since 1127. `style` is how their houses looked (xian/fabric.py). In the lanes of the quarters that
+# `stays`, an older house stands until today where today's map has none.
+towns:
+  # The palace of the Ming princes of Fu in the north of the walled town, burned by Li Zicheng's army in 1641, its
+  # ground later filled with lanes (`until` a year the quarter's houses have their `style`, then `after`). Its place
+  # and size are estimates.
+  - name: Palace of the Prince of Fu
+    style: palace
+    until: 1700
+    after: siheyuan
+    stays: true
+    lot: 1500
+    levels: [[1600, 0], [1614, 0.55], [1640, 0.6], [1641, 0.1], [1700, 0.15], [1850, 0.6], [1938, 0.65], [1944, 0.55], [1950, 0.65], [1990, 0.6]]
+    area: [[34.68700, 112.46950], [34.68700, 112.47650], [34.69100, 112.47650], [34.69100, 112.46950]]
+  # The town of Henan prefecture, walled by the Jin and again by the Ming in 1373, in the north-east corner of the Tang city.
+  - name: Walled town
+    style: siheyuan
+    stays: true
+    lot: 480
+    levels: [[1127, 0.3], [1153, 0.4], [1230, 0.35], [1232, 0.2], [1280, 0.35], [1373, 0.45], [1500, 0.65], [1600, 0.75], [1641, 0.7], [1642, 0.4], [1700, 0.65], [1850, 0.78], [1938, 0.75], [1944, 0.65], [1950, 0.75], [1990, 0.7]]
+    area: [[34.67890, 112.46650], [34.68990, 112.46630], [34.69170, 112.47200], [34.69210, 112.48140], [34.67910, 112.48170]]
+  - name: East suburb
+    style: siheyuan
+    stays: true
+    lot: 420
+    levels: [[1127, 0], [1300, 0.15], [1500, 0.35], [1700, 0.5], [1850, 0.6], [1944, 0.5], [1950, 0.6], [1990, 0.5]]
+    area: [[34.67900, 112.48250], [34.67800, 112.49000], [34.68800, 112.49200], [34.69300, 112.48800], [34.69300, 112.48300]]
+  # Nanguan, between the walls and the Luo, with the guild halls of the merchants of the Qing.
+  - name: South suburb
+    style: siheyuan
+    stays: true
+    lot: 420
+    levels: [[1300, 0], [1400, 0.15], [1600, 0.4], [1750, 0.55], [1850, 0.6], [1944, 0.5], [1950, 0.55], [1990, 0.45]]
+    area: [[34.67450, 112.46800], [34.67450, 112.48400], [34.67850, 112.48400], [34.67850, 112.46800]]
+  - name: West suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1300, 0], [1450, 0.15], [1600, 0.35], [1850, 0.5], [1944, 0.4], [1950, 0.45], [1980, 0.2]]
+    area: [[34.67900, 112.46000], [34.67900, 112.46600], [34.68700, 112.46600], [34.68700, 112.46000]]
+  # The barracks west of the town, which gave Xigong, the west barracks, its name. Their extent and years are estimates.
+  - name: Barracks of Xigong
+    style: banner
+    lot: 900
+    levels: [[1914, 0], [1916, 0.3], [1923, 0.55], [1937, 0.5], [1944, 0.3], [1950, 0.35], [1965, 0.1], [1975, 0]]
+    area: [[34.66800, 112.42700], [34.66800, 112.44200], [34.67700, 112.44200], [34.67700, 112.42700]]
+
+# Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
+# size and shape. How many there were, and how large, is a guess. Villages inside the Tang walls begin after the city
+# shrank in 1127.
+villages:
+  - {name: Sunqitun, at: [34.6480, 112.3784], radius: 190, levels: &old [[1127, 0], [1400, 0.3], [1600, 0.5], [1900, 0.65], [1950, 0.7], [1990, 0.55], [2010, 0.3]]}
+  - {name: Fujiatun, at: [34.6801, 112.3905], radius: 180, levels: *old}
+  - {name: Tonglezhai, at: [34.6818, 112.3985], radius: 170, levels: *old}
+  - {name: Lijiacun, at: [34.6615, 112.3820], radius: 150, levels: *old}
+  - {name: Liangtun, at: [34.5764, 112.4037], radius: 180, levels: *old}
+  - {name: Xiaoying, at: [34.5691, 112.3839], radius: 180, levels: *old}
+  - {name: Qujiatun, at: [34.6531, 112.4137], radius: 170, levels: *old}
+  - {name: Dongjiangou, at: [34.6875, 112.4047], radius: 160, levels: *old}
+  - {name: Jinguyuan, at: [34.6835, 112.4251], radius: 170, levels: *old}
+  - {name: Niewan, at: [34.6486, 112.4469], radius: 160, levels: *old}
+  - {name: Wangzhuang, at: [34.6523, 112.4618], radius: 170, levels: *old}
+  - {name: Anle, at: [34.6612, 112.4623], radius: 160, levels: *old}
+  - {name: Longmen Shangtun, at: [34.5969, 112.4437], radius: 160, levels: *old}
+  - {name: Guozhai, at: [34.5419, 112.4632], radius: 150, levels: *old}
+  - {name: Juntun, at: [34.6523, 112.4968], radius: 190, levels: *old}
+  - {name: Shiziqiao, at: [34.6450, 112.4989], radius: 160, levels: *old}
+  - {name: Yangcun, at: [34.6573, 112.5077], radius: 170, levels: *old}
+  - {name: Dongcun, at: [34.6521, 112.5085], radius: 170, levels: *old}
+  - {name: Loucun, at: [34.6591, 112.5117], radius: 170, levels: *old}
+  - {name: Kongzhai, at: [34.7208, 112.5403], radius: 180, levels: *old}
+  - {name: Yangwan, at: [34.7021, 112.5427], radius: 160, levels: *old}
+  - {name: Bangedian, at: [34.7050, 112.5500], radius: 150, levels: *old}
+  - {name: Zhoucun, at: [34.7323, 112.5624], radius: 170, levels: *old}
+  - {name: Heiwang, at: [34.7161, 112.5643], radius: 170, levels: *old}
+  - {name: Baiwang, at: [34.7175, 112.5694], radius: 170, levels: *old}
+  - {name: Zaoyuan, at: [34.7130, 112.5884], radius: 180, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The walled town and its suburbs.
+      - [[34.67450, 112.46000], [34.67450, 112.49200], [34.69300, 112.49200], [34.69300, 112.46000]]
+  - year: 1949
+    areas:
+      # The barracks of Xigong and the streets between them and the town, and the station of the Longhai railway.
+      - [[34.66500, 112.42500], [34.66500, 112.46000], [34.68000, 112.46000], [34.68000, 112.42500]]
+      - [[34.69300, 112.47000], [34.69300, 112.48800], [34.70000, 112.48800], [34.70000, 112.47000]]
+  - year: 1962
+    areas:
+      # The works and estates of the First Five-Year Plan west of the Jian, and the new streets of Xigong.
+      - [[34.64500, 112.37800], [34.64500, 112.41500], [34.69000, 112.41500], [34.69000, 112.37800]]
+      - [[34.65500, 112.41500], [34.65500, 112.46000], [34.69000, 112.46000], [34.69000, 112.41500]]
+  - year: 1980
+    areas:
+      - [[34.64000, 112.37800], [34.70500, 112.37800], [34.70500, 112.50000], [34.64000, 112.50000]]
+
+# Grounds without ordinary houses, in the years they were kept open: the squares before the palaces, and today's.
+squares:
+  - {name: Square before the Yingtian Gate, from: 606, to: 960, area: [[34.67480, 112.45000], [34.67480, 112.45950], [34.67670, 112.45950], [34.67670, 112.45000]]}
+  - {name: Court of the Mingtang, from: 688, to: 740, area: [[34.67990, 112.45230], [34.67990, 112.45590], [34.68280, 112.45590], [34.68280, 112.45230]]}
+  - {name: Square of the Mingtang, from: 2010, to: now, area: [[34.67900, 112.45100], [34.67900, 112.45700], [34.68350, 112.45700], [34.68350, 112.45100]]}
+  - {name: Zhouwangcheng Square, from: 2005, to: now, area: [[34.67110, 112.43700], [34.67110, 112.43950], [34.67380, 112.43950], [34.67380, 112.43700]]}
+  - {name: Square of the White Horse Temple, from: 2010, to: now, area: [[34.71300, 112.59900], [34.71300, 112.60020], [34.72250, 112.60020], [34.72250, 112.59900]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # The Western Garden of the Sui, west of the city, whose woods and lakes reached far beyond this map. Its eastern edge
+  # is an estimate.
+  - {name: Western Garden, spread: 3000, from: 606, to: 904, area: [[34.64500, 112.37800], [34.64500, 112.43500], [34.70500, 112.43500], [34.70500, 112.37800]]}
+  # The gardens of the Song in the wards south of the Luo, of which Li Gefei described nineteen in 1095.
+  - {name: Gardens of the Song, spread: 420, from: 960, to: 1127, area: [[34.64600, 112.46800], [34.64600, 112.49800], [34.66700, 112.49800], [34.66700, 112.46800]]}
+  - {name: Garden of the Han palaces, spread: 1500, from: 60, to: 190, area: [[34.73800, 112.62000], [34.73800, 112.63500], [34.74800, 112.63500], [34.74800, 112.62000]]}
+  - {name: Hualin Garden, spread: 900, from: 235, to: 534, area: [[34.73800, 112.62750], [34.73800, 112.63900], [34.74750, 112.63900], [34.74750, 112.62750]]}
+  - {name: Trees of the White Horse Temple, spread: 400, from: 1555, to: now, area: [[34.72268, 112.59575], [34.72268, 112.60041], [34.72505, 112.60041], [34.72505, 112.59575]]}
+  - {name: Grove of Guanlin, spread: 300, from: 1592, to: now, area: [[34.60780, 112.47640], [34.60780, 112.47830], [34.61060, 112.47830], [34.61060, 112.47640]]}
+  - {name: Woods of Longmen, spread: 500, from: 1123 BCE, to: now, area: [[34.54700, 112.47250], [34.54700, 112.48100], [34.56400, 112.48100], [34.56400, 112.47250]]}
+
+# Temples, guild halls and palaces whose halls of today are old. Outlines inside get the year and the look given here
+# (xian/modern.py).
+halls:
+  - {name: White Horse Temple, year: 1555, style: siheyuan, area: [[34.72268, 112.59575], [34.72268, 112.60041], [34.72505, 112.60041], [34.72505, 112.59575]]}
+  - {name: Guanlin, year: 1592, style: siheyuan, area: [[34.60780, 112.47640], [34.60780, 112.47830], [34.61060, 112.47830], [34.61060, 112.47640]]}
+  - {name: Temple of the Duke of Zhou, year: 1606, style: siheyuan, area: [[34.67660, 112.45570], [34.67660, 112.45650], [34.67850, 112.45650], [34.67850, 112.45570]]}
+  - {name: Confucian temple of Henan, year: 1600, style: siheyuan, area: [[34.68210, 112.47600], [34.68210, 112.47670], [34.68330, 112.47670], [34.68330, 112.47600]]}
+  - {name: Xiangshan Temple, year: 1707, style: siheyuan, area: [[34.55540, 112.47360], [34.55540, 112.47430], [34.55620, 112.47430], [34.55620, 112.47360]]}
+  - {name: Qiyun Pagoda court, year: 1175, style: siheyuan, area: [[34.72155, 112.60370], [34.72155, 112.60450], [34.72220, 112.60450], [34.72220, 112.60370]]}
+
+# Walls drawn by hand. The walls of the Sui and Tang city and of its palaces come from grid.py.
+walls:
+  # The Eastern Zhou royal city, its walls found by digs from 1954. Their line is drawn roughly.
+  - {name: Walls of the royal city, from: 770 BCE, to: 250 BCE, width: 12, height: 8, surface: earth,
+     points: [[34.66300, 112.41000], [34.69200, 112.41000], [34.69200, 112.44100], [34.66300, 112.44100], [34.66300, 112.41000]]}
+  - {name: Walls of Henan town, from: 250 BCE, to: 534, width: 10, height: 7, surface: earth,
+     points: [[34.66600, 112.41700], [34.67700, 112.41700], [34.67700, 112.43100], [34.66600, 112.43100], [34.66600, 112.41700]]}
+  # The walled city of the Han and Wei: rammed earth, 14 metres wide and more, on the walls of the Eastern Zhou town.
+  # The west and north walls follow their remains, and the south wall was washed away by the Luo.
+  - {name: Walls of Luoyang, from: 510 BCE, to: 560, width: 18, height: 10, surface: earth,
+     points: [[34.70750, 112.61220], [34.71310, 112.61243], [34.72387, 112.61221], [34.73363, 112.61171], [34.73786, 112.61242], [34.74233, 112.61316], [34.74552, 112.61392], [34.74940, 112.61446], [34.75010, 112.62500], [34.74900, 112.63300], [34.74850, 112.64050], [34.70750, 112.64020], [34.70750, 112.61220]]}
+  - {name: Ruins of the walls of Luoyang, from: 560, to: now, width: 20, height: 4, surface: earth,
+     points: [[34.70950, 112.61228], [34.71310, 112.61243], [34.72387, 112.61221], [34.73363, 112.61171], [34.73786, 112.61242], [34.74233, 112.61316], [34.74552, 112.61392], [34.74940, 112.61446], [34.75010, 112.62500], [34.74900, 112.63300], [34.74850, 112.64050], [34.70950, 112.64025]]}
+  - {name: Walls of Jinyong, from: 233, to: 560, width: 14, height: 10, surface: earth, osm_area: w1198845652}
+  - {name: Walls of the palace, from: 235, to: 311, width: 12, height: 9, surface: earth, osm_area: w1060279199}
+  - {name: Walls of the palace, from: 495, to: 534, width: 12, height: 9, surface: earth, osm_area: w1060279199}
+  - {name: Walls of Yongning Temple, from: 516, to: 534, width: 4, height: 5, surface: red, osm_area: w1198845649}
+  # The walls of the walled town, of earth under the Jin from a year that is a guess, rebuilt in brick under the Ming in
+  # 1373, pulled down in the 20th century.
+  - {name: Walls of the walled town, from: 1153, to: 1373, width: 10, height: 8, surface: earth, towers: 120, tower: [8, 10, 0.5], around: [34.6855, 112.4740],
+     points: [[34.67880, 112.46640], [34.68990, 112.46620], [34.69180, 112.47200], [34.69220, 112.48150], [34.67900, 112.48180], [34.67880, 112.46640]]}
+  - {name: Walls of the walled town, from: 1373, to: 1948, width: 12, height: 10, surface: greybrick, towers: 120, tower: [10, 12, 0.5], around: [34.6855, 112.4740],
+     points: [[34.67880, 112.46640], [34.68990, 112.46620], [34.69180, 112.47200], [34.69220, 112.48150], [34.67900, 112.48180], [34.67880, 112.46640]]}
+
+# The Tianjin Bridge on the axis of the Tang city, of boats under the Sui and of stone from the Tang, over the course of
+# the Luo of its time, and the Yongqiao of floats on the imperial road south of the Northern Wei city.
+bridges:
+  - {name: Tianjin Bridge, from: 606, to: 1127, width: 18, clear: 4, span: 25, surface: travertine, points: [[34.66665, 112.45602], [34.66942, 112.45564]]}
+  - {name: Yongqiao, from: 495, to: 534, width: 12, clear: 0.8, surface: wood, points: [[34.69300, 112.62270], [34.69000, 112.62280]]}
+bridge_years: {}
+aqueducts: []
+
+# The main streets before today's. Those of the Tang city and of the Northern Wei wards come from grid.py.
+streets:
+  # The imperial road of the Han and Wei, Tongtuo Street, from the palace gate south to the Xuanyang Gate and the river.
+  - {name: Tongtuo Street, from: 25, to: 534, width: 40, surface: earth, points: [[34.72600, 112.62240], [34.70800, 112.62250]]}
+  - {name: Imperial road, from: 495, to: 534, width: 40, surface: earth, points: [[34.70750, 112.62250], [34.69300, 112.62270]]}
+  - {name: Street of the Ximing Gate, from: 25, to: 534, width: 30, surface: earth, points: [[34.73000, 112.61240], [34.73000, 112.62050]]}
+  - {name: Street of the Dongyang Gate, from: 25, to: 534, width: 30, surface: earth, points: [[34.72400, 112.62760], [34.72400, 112.64020]]}
+  - {name: Street of the Xiyang Gate, from: 25, to: 534, width: 30, surface: earth, points: [[34.72250, 112.61230], [34.72250, 112.62250]]}
+  # The streets of the walled town, which today's follow.
+  - {name: West Street, from: 1153, to: now, width: 12, surface: earth, points: [[34.68270, 112.46650], [34.68300, 112.47300]]}
+  - {name: East Street, from: 1153, to: now, width: 12, surface: earth, points: [[34.68300, 112.47300], [34.68390, 112.48160]]}
+  - {name: South Street, from: 1153, to: now, width: 12, surface: earth, points: [[34.67900, 112.47320], [34.68300, 112.47300]]}
+  - {name: North Street, from: 1153, to: now, width: 12, surface: earth, points: [[34.68300, 112.47300], [34.69200, 112.47250]]}
+
+# Names on the map.
+quarters:
+  - {name: Luoyi, at: [34.7020, 112.4860], kind: quarter, from: 1036 BCE, to: 771 BCE}
+  - {name: Wangcheng, at: [34.6780, 112.4250], kind: quarter, from: 770 BCE, to: 250 BCE}
+  - {name: Chengzhou, at: [34.7280, 112.6270], kind: quarter, from: 516 BCE, to: 250 BCE}
+  - {name: Luoyang, at: [34.7280, 112.6270], kind: quarter, from: 250 BCE, to: 560}
+  - {name: Henan, at: [34.6715, 112.4240], kind: quarter, from: 250 BCE, to: 534}
+  - {name: Southern Palace, at: [34.7148, 112.6288], kind: quarter, from: 25, to: 311}
+  - {name: Northern Palace, at: [34.7320, 112.6240], kind: quarter, from: 65, to: 190}
+  - {name: Palace City, at: [34.7320, 112.6240], kind: quarter, from: 235, to: 534}
+  - {name: Jinyong, at: [34.7445, 112.6150], kind: quarter, from: 233, to: 534}
+  - {name: Great Market, at: [34.7179, 112.5909], kind: quarter, from: 495, to: 534}
+  - {name: Four Lodges of the Foreigners, at: [34.6830, 112.6225], kind: quarter, from: 495, to: 534}
+  - {name: Luo River, at: [34.6955, 112.6050], kind: water, from: 1123 BCE, to: 1000}
+  - {name: Luo River, at: [34.7095, 112.5950], kind: water, from: 1000, to: now}
+  - {name: Luo River, at: [34.6620, 112.4450], kind: water, from: 1300, to: now}
+  - {name: Luo River, at: [34.6700, 112.4500], kind: water, from: 1123 BCE, to: 1300}
+  - {name: Yi River, at: [34.5800, 112.4860], kind: water, from: 1123 BCE, to: now}
+  - {name: Jian River, at: [34.6820, 112.4010], kind: water, from: 1123 BCE, to: now}
+  - {name: Chan River, at: [34.6980, 112.4840], kind: water, from: 1123 BCE, to: now}
+  - {name: Eastern Capital, at: [34.6400, 112.4800], kind: quarter, from: 606, to: 690}
+  - {name: Divine Capital, at: [34.6400, 112.4800], kind: quarter, from: 690, to: 705}
+  - {name: Eastern Capital, at: [34.6400, 112.4800], kind: quarter, from: 705, to: 960}
+  - {name: Western Capital, at: [34.6400, 112.4800], kind: quarter, from: 960, to: 1127}
+  - {name: Palace City, at: [34.6820, 112.4520], kind: quarter, from: 606, to: 960}
+  - {name: Imperial City, at: [34.6730, 112.4430], kind: quarter, from: 606, to: 960}
+  - {name: South Market, at: [34.6640, 112.4880], kind: quarter, from: 606, to: 960}
+  - {name: Hanjia Granary, at: [34.6950, 112.4680], kind: quarter, from: 606, to: 960}
+  - {name: Western Garden, at: [34.6650, 112.3950], kind: quarter, from: 606, to: 904}
+  - {name: Longmen, at: [34.5580, 112.4760], kind: quarter, from: 493, to: now}
+  - {name: Henan, at: [34.6855, 112.4740], kind: quarter, from: 1127, to: 1913}
+  - {name: Laocheng, at: [34.6855, 112.4740], kind: quarter, from: 1913, to: now}
+  - {name: Dongguan, at: [34.6860, 112.4880], kind: quarter, from: 1400, to: now}
+  - {name: Nanguan, at: [34.6765, 112.4760], kind: quarter, from: 1600, to: now}
+  - {name: Xigong, at: [34.6720, 112.4350], kind: quarter, from: 1916, to: now}
+  - {name: Jianxi, at: [34.6650, 112.3950], kind: quarter, from: 1955, to: now}
+  - {name: Luolong, at: [34.6230, 112.4600], kind: quarter, from: 2000, to: now}
+  - {name: Mount Mang, at: [34.7650, 112.5300], kind: quarter, from: 1123 BCE, to: now}

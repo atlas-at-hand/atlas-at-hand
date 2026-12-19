@@ -1,0 +1,345 @@
+# The landmarks of Luoyang, with the recipe each one is drawn from (web/src/city/landmarks.ts, beijing.ts, xian.ts,
+# kyoto.ts, gyeongju.ts and luoyang.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml,
+# and those of the Chinese halls, gates, platforms and pagodas at the top of content/beijing/landmarks.yaml and
+# content/xian/landmarks.yaml. Places of what stands come from OpenStreetMap. New here: the cave temples of Longmen as
+# niches cut into the cliff with a seated figure (niche), and Empress Wu's Axis of Heaven (tianshu). The gates and halls of
+# the Sui and Tang city face 6.4 degrees east of south (turn 174), along the line from Dingding Gate to the Yingtian Gate.
+# Little of the cities before the Ming stands: sizes are those of the digs where the article gives them, else estimates
+# from photographs and plans, and the halls on the platforms are reconstructions.
+
+# The Zhou
+- {id: six-horse-chariot, name: Museum of the Six-Horse Chariot, osm: w326759925, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, storey: 6, wall: concrete, roof: flat}, phases: [[2003, now, whole]],
+   built: "2003, over the pits where they were found",
+   text: "A museum built over graves and two pits of chariots and horses in the east of the Eastern Zhou royal city. One chariot was drawn by six horses, the team the old books give to the Son of Heaven.", wiki: "zh:洛阳周王城天子驾六博物馆"}
+
+# The Han and Wei city
+- {id: xuanyang-gate, name: Xuanyang Gate, at: [34.70760, 112.62250], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han, rebuilt by the Wei and the Northern Wei. The Luo later washed its place away", text: "The middle gate of the south wall, at the end of the imperial road to the Luo.", wiki: "zh:汉魏洛阳故城"}
+- {id: xiyang-gate, name: Xiyang Gate, at: [34.72250, 112.61228], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han", text: "A gate in the west wall. The White Horse Temple lay outside it, by the road to the west.", wiki: "zh:汉魏洛阳故城"}
+- {id: dongyang-gate, name: Dongyang Gate, at: [34.72400, 112.64022], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han", text: "A gate in the east wall, towards the Horse Market of the Han.", wiki: "zh:汉魏洛阳故城"}
+- {id: quefei-hall, name: Quefei Hall of the Southern Palace, at: [34.71480, 112.62880], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tai, width: 70, depth: 40, height: 5, tiers: 2, hall: [50, 22, 18]}, phases: [[25, 190, whole], [190, 300, ruin]],
+   built: "Eastern Han. Its place, size and years are estimates", text: "The throne hall of the Southern Palace of the Eastern Han. The palace burned in 189.", wiki: Luoyang}
+- {id: deyang-hall, name: Deyang Hall of the Northern Palace, at: [34.73420, 112.62400], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tai, width: 90, depth: 50, height: 6, tiers: 2, hall: [70, 30, 22]}, phases: [[65, 190, whole], [190, 230, ruin]],
+   built: "Eastern Han. Its place, size and years are estimates", text: "The great hall of the Northern Palace of the Eastern Han. Dong Zhuo's soldiers razed the city in 190.", wiki: Luoyang}
+- {id: changhe-gate, name: Changhe Gate, at: [34.72618, 112.62240], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 45, depth: 24, base: 8, height: 24, walls: earth, tiles: grey, arches: 3, wings: [30, 18]}, phases: [[235, 311, whole], [495, 534, whole], [534, now, ruin]],
+   built: "Cao Wei, rebuilt by the Northern Wei after 493", text: "The main gate of the palace of the Wei, the Jin and the Northern Wei, found by digs. Tongtuo Street, named after its bronze camels, ran south from it.", wiki: "zh:汉魏洛阳故城"}
+- {id: taiji-hall, name: Taiji Hall, at: [34.73150, 112.62240], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: tai, width: 100, depth: 60, height: 4, faced: true, hall: [64, 26, 24], eaves: 2}, phases: [[235, 311, whole], [495, 534, whole], [534, now, ruin]],
+   built: "Cao Wei, rebuilt by the Northern Wei", text: "The throne hall of the Wei, the Jin and the Northern Wei. Digs found its platform of rammed earth. The hall on it is a reconstruction, and its size is an estimate.", wiki: "zh:汉魏洛阳故城"}
+- {id: lingtai, name: Lingtai, at: [34.69950, 112.63000], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tai, width: 50, depth: 50, height: 8, tiers: 2, hall: [20, 20, 6], roof: pyramid}, phases: [[56, 311, whole], [311, now, ruin]],
+   built: "56", text: "The Spiritual Terrace, the observatory of the Han, on a platform of rammed earth south of the city. Its place here is approximate.", wiki: Luoyang}
+- {id: han-mingtang, name: Mingtang of the Han, at: [34.70000, 112.62450], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: roundhall, diameter: 34, height: 18, roofs: 2, tiles: grey, terrace: [62, 3, 1]}, phases: [[56, 311, whole], [516, 534, whole], [534, 700, ruin]],
+   built: "Eastern Han, rebuilt on the same ground by the Northern Wei. Its year here is an estimate", text: "The Hall of Light, where the emperors made offerings to Heaven and to their forebears, south of the city beside the Lingtai and the Biyong. Digs found its site. Its place here is approximate.", wiki: "zh:汉魏洛阳故城"}
+- {id: biyong, name: Biyong, at: [34.69980, 112.63450], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: roundhall, diameter: 28, height: 12, roofs: 1, tiles: grey, terrace: [44, 2, 1]}, phases: [[56, 311, whole], [311, 600, ruin]],
+   built: "Eastern Han. Its year here is an estimate", text: "The hall of the rites of learning, ringed by water, beside the Imperial University. Digs found its site. Its place here is approximate.", wiki: "zh:汉魏洛阳故城"}
+- {id: stone-classics, name: Xiping Stone Classics, at: [34.69800, 112.63900], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: stele, width: 30, depth: 3, height: 3.6, terrace: [36, 0.6]}, phases: [[183, 546, whole]],
+   built: "175 to 183", text: "Forty-six steles with the seven classics cut in stone, 200,000 characters, set up at the Imperial Academy so that no one could change the texts. Fragments survive.", wiki: Xiping_Stone_Classics}
+- {id: yongning-pagoda, name: Pagoda of Yongning Temple, at: [34.71860, 112.61800], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: tou, side: 38, height: 137, storeys: 9, walls: red, cover: tiles},
+   phases: [[516, 534, whole], [534, now, whole, {kind: tai, width: 50, depth: 50, height: 5, top: 0.45}]],
+   built: "516; struck by lightning and burned in 534", text: "A wooden pagoda of nine storeys on a core of rammed earth 38.2 metres square, among the tallest buildings in the world in its time. Its height is given from about 100 to 147 metres. Its platform is a mound today.", wiki: Yongning_Pagoda}
+- {id: yaoguang-pagoda, name: Pagoda of Yaoguang Temple, at: [34.74100, 112.61800], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: tou, side: 14, height: 45, storeys: 5, walls: red, cover: tiles}, phases: [[505, 534, whole]],
+   built: "Northern Wei. Its place, size and years are estimates", text: "The pagoda of a convent of nuns by Jinyong, where women of the court took vows.", wiki: Yang_Xuanzhi}
+- {id: jingming-pagoda, name: Pagoda of Jingming Temple, at: [34.70350, 112.63150], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: tou, side: 16, height: 55, storeys: 7, walls: red, cover: tiles}, phases: [[520, 534, whole]],
+   built: "Northern Wei. Its place, size and years are estimates", text: "The pagoda of a great temple south of the city.", wiki: Yang_Xuanzhi}
+
+- {id: daxia-gate, name: Daxia Gate, at: [34.74256, 112.61986], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole], [534, now, ruin]],
+   built: "Eastern Han, named Daxia by the Wei. Its size is an estimate", text: "The western of the two gates in the north wall, whose remains the digs found.", wiki: "zh:汉魏洛阳故城"}
+- {id: guangmo-gate, name: Guangmo Gate, at: [34.74880, 112.63000], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han, named Guangmo by the Wei. Its place and size are estimates", text: "The eastern of the two gates in the north wall.", wiki: "zh:汉魏洛阳故城"}
+- {id: kaiyang-gate, name: Kaiyang Gate, at: [34.70800, 112.63500], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han. Its place and size are estimates", text: "The easternmost of the four gates in the south wall, on the road to the Lingtai and the Imperial University. The Luo later washed its place away.", wiki: "zh:汉魏洛阳故城"}
+- {id: pingchang-gate, name: Pingchang Gate, at: [34.70800, 112.62900], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han. Its place and size are estimates", text: "A gate in the south wall, between the Xuanyang Gate and the Kaiyang Gate. The Luo later washed its place away.", wiki: "zh:汉魏洛阳故城"}
+- {id: jinyang-gate, name: Jinyang Gate, at: [34.70800, 112.61600], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han. Its place and size are estimates", text: "The westernmost of the four gates in the south wall. The Luo later washed its place away.", wiki: "zh:汉魏洛阳故城"}
+- {id: ximing-gate, name: Ximing Gate, at: [34.71300, 112.61265], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han, named Ximing by the Wei. Its place and size are estimates", text: "The southern gate in the west wall.", wiki: "zh:汉魏洛阳故城"}
+- {id: qingyang-gate, name: Qingyang Gate, at: [34.71500, 112.64020], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 16, base: 8, height: 17, walls: earth, tiles: grey, arches: 3}, phases: [[25, 190, whole], [220, 311, whole], [495, 534, whole]],
+   built: "Eastern Han, named Qingyang by the Wei. Its place and size are estimates", text: "The southern gate in the east wall.", wiki: "zh:汉魏洛阳故城"}
+- {id: lingyun-terrace, name: Lingyun Terrace, at: [34.73200, 112.61880], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tai, width: 30, depth: 30, height: 12, tiers: 2, hall: [14, 14, 22], roof: pyramid, eaves: 2}, phases: [[221, 239, whole]],
+   built: "221. When it fell and its place and size are estimates", text: "A tower that Cao Pi built in 221 in the west of the palace. The Shishuo Xinyu says its builders weighed every piece so that it swayed in the wind but stood, and that it fell after Emperor Ming had a pillar added to steady it.", wiki: "zh:凌云台"}
+- {id: taixue, name: Imperial University, at: [34.70150, 112.63880], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: tai, width: 44, depth: 30, height: 2, hall: [32, 14, 11], roof: hip}, phases: [[29, 190, whole], [230, 311, whole], [311, 400, ruin]],
+   built: "Eastern Han. Its year, place and size are estimates", text: "The Taixue, the school of the empire for the classics, south of the city. In the 2nd century it held 30,000 students and teachers.", wiki: Taixue}
+
+# Tombs
+- {id: jingling, name: Jingling, at: [34.73390, 112.40820], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 105, diameter: 105, height: 24, dome: true}, phases: [[516, now, whole]],
+   built: "516", text: "The tomb mound of Emperor Xuanwu of the Northern Wei on Mount Mang, part of the Luoyang Ancient Tombs Museum since 1987.", wiki: Luoyang_Ancient_Tombs_Museum}
+- {id: erhanzhong, name: Erhanzhong, at: [34.76636, 112.58457], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: kofun, length: 120, diameter: 120, height: 18, dome: true}, phases: [[100, now, whole]],
+   built: "Eastern Han. Whose tomb it is, is debated", text: "One of the great tomb mounds of the Eastern Han emperors on Mount Mang north of their city. Its height is an estimate.", wiki: "zh:邙山"}
+- {id: sanhanzhong, name: Sanhanzhong, at: [34.76170, 112.58543], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: kofun, length: 64, diameter: 64, height: 12, dome: true}, phases: [[100, now, whole]],
+   built: "Eastern Han. Whose tomb it is, is debated", text: "A tomb mound of the Eastern Han on Mount Mang. Its height is an estimate.", wiki: "zh:邙山"}
+- {id: di-renjie-tomb, name: Tomb of Di Renjie, at: [34.72163, 112.60206], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: kofun, length: 30, diameter: 30, height: 6, dome: true}, phases: [[700, now, whole]],
+   built: "700. Its size is an estimate", text: "The grave of Di Renjie, chancellor of Wu Zetian, by the White Horse Temple, its stone naming him the famous chancellor of the Great Tang.", wiki: Di_Renjie}
+
+- {id: changling, name: Changling, at: [34.76610, 112.41860], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 111, diameter: 111, height: 35, dome: true}, phases: [[499, now, whole]],
+   built: "499", text: "The tomb of Emperor Xiaowen of the Northern Wei, who moved the capital to Luoyang in 493, on Mount Mang. The mound is 35 metres high and 350 metres round.", wiki: "zh:北魏长陵"}
+- {id: empress-gao-tomb, name: Tomb of Empress Gao, at: [34.76675, 112.41780], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 50, diameter: 50, height: 14, dome: true}, phases: [[500, now, whole]],
+   built: "Northern Wei. Its year and size are estimates", text: "The tomb of Gao Zhaorong, mother of Emperor Xuanwu, made empress after her death, 100 metres north-west of Changling.", wiki: "zh:北魏长陵"}
+
+# The White Horse Temple
+- {id: baima-gate, name: Gate of the White Horse Temple, at: [34.72290, 112.59810], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 9, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1555, now, whole]],
+   built: "Ming and Qing", text: "The gate of the temple. The two stone horses outside, by tradition those that carried the books, came from a Song tomb in 1935. Inside the gate lie the round graves of the two Indian monks, with stones of 1634.", wiki: "zh:白马寺"}
+- {id: baima-tianwang, name: Hall of the Heavenly Kings, at: [34.72345, 112.59810], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 12, height: 12, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1555, now, whole]],
+   built: "1555, rebuilt in 1713", text: "The first hall of the White Horse Temple.", wiki: White_Horse_Temple}
+- {id: baima-dafo, name: Great Buddha Hall, at: [34.72390, 112.59810], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 14, height: 13, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1555, now, whole]],
+   built: "1555, rebuilt in 1713", text: "The second hall of the White Horse Temple.", wiki: White_Horse_Temple}
+- {id: baima-daxiong, name: Mahavira Hall of the White Horse Temple, at: [34.72430, 112.59810], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 15, roof: hip, tiles: grey, walls: red, terrace: [1.5, 1, 3]},
+   phases: [[68, 685, early, {kind: dian, width: 18, depth: 12, height: 10, roof: hip, tiles: grey, walls: red}], [685, 1555, early, {kind: dian, width: 30, depth: 18, height: 16, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [2, 1, 3]}], [1555, now, whole]],
+   built: "68 by tradition, enlarged in 685, the hall of today from 1555 and 1713", text: "By tradition the first Buddhist temple of China, founded under Emperor Ming. The halls before the Ming are reconstructions of unknown look.", wiki: White_Horse_Temple}
+- {id: baima-jieyin, name: Jieyin Hall, at: [34.72462, 112.59810], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 11, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1713, now, whole]],
+   built: "Qing", text: "The hall of Amitabha who receives the dead, behind the main hall.", wiki: White_Horse_Temple}
+- {id: qingliang-terrace, name: Qingliang Terrace, at: [34.72488, 112.59810], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tai, width: 43, depth: 33, height: 6, faced: true, hall: [16, 12, 10], eaves: 2}, phases: [[1555, now, whole]],
+   built: "The Pilu pavilion on it rebuilt early in the 20th century", text: "A terrace of brick at the back of the temple, where by tradition the Indian monks translated the first Buddhist books into Chinese, with the Pilu Pavilion on it.", wiki: "zh:白马寺"}
+- {id: qiyun-pagoda, name: Qiyun Pagoda, osm: w693918310, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: ta, width: 9, depth: 9, height: 35, body: 7.8, storeys: 13, base: 1.2, style: storeys}, phases: [[1175, now, whole]],
+   built: "1175, after a wooden pagoda of 69 burned at the end of the Northern Song", text: "A square pagoda of brick of thirteen storeys, 35 metres high, 250 metres east of the White Horse Temple, the oldest building standing in Luoyang.", wiki: "zh:齐云塔"}
+
+# Longmen
+- {id: guyang-cave, name: Guyang Cave, at: [34.55300, 112.46980], turn: 90, rank: 3, evidence: standing, base: low,
+   shape: {kind: niche, width: 7, depth: 13, height: 11, figure: 6}, phases: [[493, now, whole]],
+   built: "Begun in 493", text: "The oldest cave of Longmen, credited to Emperor Xiaowen, its walls crowded with niches that the nobles of the Northern Wei paid for, with most of the inscriptions known as the Twenty Pieces of Longmen. The size of its Buddha is an estimate.", wiki: Longmen_Grottoes}
+- {id: lianhua-cave, name: Lotus Cave, at: [34.55420, 112.46995], turn: 90, rank: 4, evidence: standing, base: low,
+   shape: {kind: niche, width: 6, depth: 9.8, height: 6, figure: 5}, phases: [[527, now, whole]],
+   built: "Begun in the 520s", text: "A cave of the Northern Wei, shaped like a horseshoe, named after the great lotus carved on its ceiling.", wiki: Longmen_Grottoes}
+- {id: fengxian-temple, name: Fengxian Temple, at: [34.55570, 112.47030], turn: 90, rank: 1, evidence: standing, base: low,
+   shape: {kind: niche, width: 36, depth: 41, height: 30, figure: 17}, phases: [[675, now, whole]],
+   built: "672 to 675", text: "The largest group of figures at Longmen, open to the sky: the Vairocana Buddha, 17.14 metres high, with disciples, bodhisattvas and guardians. By tradition its face is that of Wu Zetian. The Pure Land master Shandao oversaw the work.", wiki: Longmen_Grottoes}
+- {id: wanfo-cave, name: Cave of Ten Thousand Buddhas, at: [34.55840, 112.47075], turn: 90, rank: 3, evidence: standing, base: low,
+   shape: {kind: niche, width: 6, depth: 6, height: 6, figure: 5.6}, phases: [[680, now, whole]],
+   built: "680", text: "A cave that Gaozong and Wu Zetian had made, whose walls hold 15,000 small Buddhas, the smallest 2 centimetres high.", wiki: Longmen_Grottoes}
+- {id: binyang-caves, name: Binyang Caves, at: [34.56030, 112.47110], turn: 90, rank: 2, evidence: standing, base: low,
+   shape: {kind: niche, width: 11, depth: 10, height: 9.3, figure: 8.4}, phases: [[529, now, whole]],
+   built: "Begun in 505 and worked on for 24 years", text: "Three caves begun under Emperor Xuanwu, one in memory of his father Emperor Xiaowen and one of his mother. The middle one keeps its Northern Wei Buddha.", wiki: Longmen_Grottoes}
+- {id: qianxi-temple, name: Qianxi Temple, at: [34.56190, 112.47160], turn: 90, rank: 3, evidence: standing, base: low,
+   shape: {kind: niche, width: 9.5, depth: 6.7, height: 9.7, figure: 7.4}, phases: [[650, now, whole]],
+   built: "Begun in the 650s", text: "The northernmost great cave of the west hill, with a seated Buddha of the early Tang.", wiki: Longmen_Grottoes}
+- {id: kanjing-temple, name: Kanjing Temple, at: [34.55250, 112.47335], turn: 270, rank: 4, evidence: standing, base: low,
+   shape: {kind: niche, width: 11, depth: 12, height: 8, figure: 0}, phases: [[690, now, whole]],
+   built: "Begun in 684", text: "The largest cave of the east hill, begun under Wu Zetian.", wiki: Longmen_Grottoes}
+- {id: xiangshan-temple, name: Xiangshan Temple, osm: w419697527, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 13, height: 12, roof: hip, tiles: grey, walls: red, terrace: [2, 1, 3]},
+   phases: [[516, 1127, early, {kind: dian, width: 16, depth: 10, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1.5, 1, 2]}], [1707, now, whole]],
+   built: "Founded 516, partly repaired by Bai Juyi in 832, rebuilt in 1707. The size of the hall before 1707 is an estimate", text: "The temple on the east hill across from the caves, where Bai Juyi lived as the Hermit of Xiangshan and died.", wiki: "zh:香山寺 (洛阳)"}
+- {id: bai-juyi-tomb, name: Tomb of Bai Juyi, at: [34.55920, 112.47620], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 16, diameter: 16, height: 4, dome: true}, phases: [[846, now, whole]],
+   built: "846", text: "The poet Bai Juyi lived in Luoyang from 824 and died at the Xiangshan Temple. He was buried on the east hill at Longmen, in a round mound 4 metres high.", wiki: Bai_Juyi}
+
+- {id: yaofang-cave, name: Prescription Cave, at: [34.55360, 112.46985], turn: 90, rank: 4, evidence: standing, base: low,
+   shape: {kind: niche, width: 4, depth: 4.5, height: 4.5, figure: 3}, phases: [[520, now, whole]],
+   built: "Late Northern Wei to the early Tang. Its size is an estimate", text: "A cave named for the 140 medical prescriptions carved on the walls of its entrance, for illnesses from colds to madness.", wiki: Longmen_Grottoes}
+- {id: huangfu-cave, name: Huangfu Gong Cave, at: [34.55200, 112.46960], turn: 90, rank: 4, evidence: standing, base: low,
+   shape: {kind: niche, width: 5, depth: 6, height: 5.5, figure: 4}, phases: [[527, now, whole]],
+   built: "527. Its size is an estimate", text: "A cave with a niche in each of its three walls, which Huangfu Du, uncle of the Empress Dowager Hu, had cut in the south of the west hill.", wiki: Longmen_Grottoes}
+- {id: leigutai-caves, name: Leigutai Caves, at: [34.55070, 112.47380], turn: 270, rank: 4, evidence: standing, base: low,
+   shape: {kind: niche, width: 6, depth: 6, height: 6, figure: 4.5}, phases: [[684, now, whole]],
+   built: "Begun in 684. Its size is an estimate", text: "Caves of the east hill begun under Wu Zetian, below the ruins of a temple whose remains are shown today.", wiki: Longmen_Grottoes}
+
+# The Sui and Tang city
+- {id: dingding-gate, name: Dingding Gate, osm: w387176568, turn: 174, rank: 1, evidence: excavated,
+   shape: {kind: gatehouse, width: 60, depth: 22, base: 9, height: 22, walls: earth, tiles: grey, arches: 3, wings: [8, 40]},
+   phases: [[606, 1127, whole], [2009, now, whole]], earlier: [Jianguo Gate, 618],
+   built: "605 to 606, used until the end of the Northern Song; a hall in its shape over its remains since 2009", text: "The main south gate of the outer city, in use for 530 years by the Sui, the Tang, the Five Dynasties and the Song. Its base with the towers on both sides is 143 metres long.", wiki: "zh:定鼎门"}
+- {id: houzai-gate, name: Houzai Gate, at: [34.63165, 112.44652], turn: 174, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The western gate of the south wall.", wiki: Luoyang}
+- {id: changxia-gate, name: Changxia Gate, at: [34.63544, 112.48736], turn: 174, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606", text: "The eastern gate of the south wall.", wiki: Luoyang}
+- {id: yongtong-gate, name: Yongtong Gate, at: [34.64770, 112.51428], turn: 84, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The southern gate of the east wall.", wiki: Luoyang}
+- {id: jianchun-gate, name: Jianchun Gate, at: [34.65735, 112.51297], turn: 84, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The middle gate of the east wall, south of the Luo, on the road to the east.", wiki: Luoyang}
+- {id: shangdong-gate, name: Shangdong Gate, at: [34.68970, 112.50855], turn: 84, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The gate of the east wall north of the Luo.", wiki: Luoyang}
+- {id: anxi-gate, name: Anxi Gate, at: [34.70175, 112.48885], turn: 354, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The eastern gate of the north wall, towards Mount Mang.", wiki: Luoyang}
+- {id: huian-gate, name: Hui'an Gate, at: [34.70062, 112.47668], turn: 354, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 8, height: 18, walls: earth, tiles: grey, arches: 3}, phases: [[606, 1127, whole]],
+   built: "605 to 606. Its place is an estimate", text: "The western gate of the north wall, by the Hanjia Granary.", wiki: Luoyang}
+- {id: duanmen, name: Duanmen, at: [34.67183, 112.45531], turn: 174, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 60, depth: 20, base: 9, height: 24, walls: earth, tiles: grey, arches: 3}, phases: [[606, 960, whole]],
+   built: "605 to 606", text: "The south gate of the Imperial City, facing the Tianjin Bridge across the Luo.", wiki: Luoyang}
+- {id: tianshu, name: Axis of Heaven, at: [34.67040, 112.45551], turn: 174, rank: 2, evidence: inferred,
+   shape: {kind: tianshu, width: 20, depth: 20, base: 6, diameter: 3.6, height: 31}, phases: [[695, 714, whole]],
+   built: "694 to 695, melted down in 714", text: "A bronze pillar of eight sides, 105 feet high by the old measure, on a mountain of iron ringed with bronze dragons, with a canopy of clouds on which four dragons held up a pearl. The chiefs of foreign peoples paid for it to praise Wu Zetian's Zhou, and Emperor Xuanzong had it melted down. Its look is a reconstruction.", wiki: "zh:大周万国颂德天枢"}
+- {id: yingtian-gate, name: Yingtian Gate, osm: w865951589, turn: 174, rank: 1, evidence: excavated,
+   shape: {kind: gatehouse, width: 70, depth: 25, base: 9.2, height: 35, hall: [50, 20], walls: earth, tiles: grey, upper: red, arches: 3, eaves: 2, wings: [50, 25]},
+   phases: [[606, 1000, whole], [2016, now, whole]], earlier: [Zetian Gate, 705],
+   built: "605, destroyed under the Northern Song, rebuilt on its site in 2016", text: "The main gate of the palace, where emperors proclaimed new reigns and amnesties and received envoys, among them those of Japan. Wu Zetian proclaimed her Zhou dynasty here in 690. Today's gate is 35 metres high on a base 137 metres long.", wiki: Yingtian_Gate}
+- {id: mingtang, name: Mingtang, osm: w389370519, turn: 174, rank: 1, evidence: excavated,
+   shape: {kind: dian, width: 88, depth: 88, height: 34, roof: pyramid, eaves: 2, tiles: grey, walls: red, terrace: [3, 1, 4]},
+   phases: [[688, 695, whole, {kind: dian, width: 88, depth: 88, height: 88, roof: pyramid, eaves: 2, storeys: 3, tiles: black, walls: red, terrace: [3, 1, 4]}],
+            [696, 739, whole, {kind: dian, width: 88, depth: 88, height: 88, roof: pyramid, eaves: 2, storeys: 3, tiles: black, walls: red, terrace: [3, 1, 4]}],
+            [739, 762, whole, {kind: dian, width: 88, depth: 88, height: 60, roof: hip, eaves: 2, storeys: 2, tiles: grey, walls: red, terrace: [3, 1, 4]}],
+            [2011, now, whole]],
+   built: "688, burned in 695 and rebuilt in 696, made lower in 739; a hall over its site since 2011", text: "Wu Zetian's Hall of Light, by some counts among the largest buildings of wood ever raised, about 91 metres high and 88 square by the old measure. Its square foot and the pit of its great middle pillar were dug up from 1986. The hall of 2011 over them is 33.5 metres high.", wiki: "zh:明堂 (洛阳)"}
+- {id: tiantang, name: Tiantang, osm: w389370423, turn: 174, rank: 2, evidence: excavated,
+   shape: {kind: pagoda, diameter: 55, height: 86, eaves: 5, sides: 16, style: storeys, tiles: grey},
+   phases: [[688, 695, whole, {kind: pagoda, diameter: 55, height: 100, eaves: 5, sides: 16, style: storeys, tiles: black}], [2015, now, whole]],
+   built: "About 688, burned with the Mingtang in 695; a smaller copy over its site since about 2015", text: "The Heavenly Hall behind the Mingtang, the highest building of the palace. It burned seven years after it was built. Its height then and now, and the year of today's copy, are estimates.", wiki: "zh:天堂 (洛阳)"}
+- {id: xuanwu-gate, name: Xuanwu Gate, osm: w1447130746, turn: 354, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 45, depth: 18, base: 9, height: 20, walls: earth, tiles: grey, arches: 3}, phases: [[606, 960, whole]],
+   built: "605 to 606", text: "The north gate of the palace.", wiki: Luoyang}
+
+- {id: zhenguan-hall, name: Zhenguan Hall, at: [34.68300, 112.45378], turn: 174, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 50, depth: 26, height: 24, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [3, 1, 4]}, phases: [[606, 1127, whole]],
+   built: "Sui, as the Daye Hall. Its place and size are estimates", text: "The second of the three great halls on the axis of the palace, behind the Qianyuan Hall and, from 688, the Mingtang.", wiki: "zh:紫微宫 (洛阳)"}
+- {id: huiyou-hall, name: Huiyou Hall, at: [34.68479, 112.45353], turn: 174, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 42, depth: 22, height: 20, roof: hip, tiles: grey, walls: red, terrace: [2, 1, 3]}, phases: [[606, 1127, whole]],
+   built: "Sui. Its place and size are estimates", text: "The third of the three great halls on the axis of the palace.", wiki: "zh:紫微宫 (洛阳)"}
+- {id: guanfeng-hall, name: Guanfeng Hall, at: [34.66050, 112.43250], turn: 174, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 40, depth: 22, height: 20, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [2.5, 1, 3]}, phases: [[675, 757, whole], [757, 790, ruin]],
+   built: "Begun in 667 on Gaozong's order. Its place and size are estimates", text: "The main hall of the Shangyang Palace on the Luo, where Gaozong held court in his last years. Wu Zetian lived in the palace after she gave up the throne in 705 and died in its Xianju Hall that year. The An Lushan rebellion wrecked it, and it was given up under Dezong.", wiki: "zh:上阳宫"}
+- {id: south-market, name: South Market, at: [34.66263, 112.49079], turn: 174, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 24, depth: 12, height: 11, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[606, 960, whole]],
+   built: "606 as the Fengdu Market. The office hall in its middle is an estimate", text: "The largest of the three markets of the eastern capital, by the canals south of the Luo. The Sui called it the Fengdu Market and the Tang the South Market.", wiki: "zh:隋唐洛阳城"}
+- {id: north-market, name: North Market, at: [34.68550, 112.48799], turn: 174, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 22, depth: 12, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[606, 960, whole]],
+   built: "606 as the Tongyuan Market. The office hall in its middle is an estimate", text: "The market north of the Luo, by the wharves of the canal boats. The Sui called it the Tongyuan Market.", wiki: "zh:隋唐洛阳城"}
+- {id: west-market, name: West Market, at: [34.63818, 112.43796], turn: 174, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 22, depth: 12, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[606, 760, whole]],
+   built: "606 as the Datong Market. The office hall in its middle is an estimate", text: "The market in the south-west corner of the city. The Sui called it the Datong Market.", wiki: "zh:隋唐洛阳城"}
+- {id: hanjia-granary, name: Hanjia Granary, at: [34.69402, 112.46716], turn: 174, rank: 3, evidence: excavated,
+   shape: {kind: kofun, length: 18, diameter: 18, height: 3, dome: true}, phases: [[605, 960, whole]],
+   built: "605", text: "The walled granary of the eastern capital, 612 by 710 metres, with 287 pits for grain under the ground. In 749 it held 5,833,400 shi of grain, nearly half of what all the great granaries held. Pit 160, dug in 1972, still held grain. A pit is drawn as a low mound over its roof; its size is an estimate.", wiki: "zh:含嘉仓"}
+
+# The walled town and the temples of the Ming and the Qing
+- {id: lijing-gate, name: Lijing Gate, at: [34.68270, 112.46625], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 11, height: 27, hall: [26, 14], walls: grey, tiles: grey, arches: 1, eaves: 2},
+   phases: [[1373, 1948, whole], [2002, now, whole]],
+   built: "1373, pulled down with the walls in the 20th century and rebuilt on its place. The year it was rebuilt is an estimate", text: "The west gate of the walled town, the only one standing again, at the end of West Street.", wiki: Luoyang}
+- {id: south-gate-town, name: South gate of the walled town, at: [34.67885, 112.47320], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 10, height: 24, hall: [24, 12], walls: grey, tiles: grey, arches: 1}, phases: [[1373, 1948, whole]],
+   built: "1373", text: "The south gate of the walled town, towards Nanguan and the river.", wiki: Luoyang}
+- {id: east-gate-town, name: East gate of the walled town, at: [34.68390, 112.48165], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 10, height: 24, hall: [24, 12], walls: grey, tiles: grey, arches: 1}, phases: [[1373, 1948, whole]],
+   built: "1373", text: "The east gate of the walled town, over the Chan towards Dongguan.", wiki: Luoyang}
+- {id: north-gate-town, name: North gate of the walled town, at: [34.69200, 112.47250], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 10, height: 24, hall: [24, 12], walls: grey, tiles: grey, arches: 1}, phases: [[1373, 1948, whole]],
+   built: "1373", text: "The north gate of the walled town.", wiki: Luoyang}
+- {id: wenfeng-pagoda, name: Wenfeng Pagoda, at: [34.68150, 112.47970], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: ta, width: 8, depth: 8, height: 30, body: 6.5, storeys: 9, base: 1}, phases: [[1650, now, whole]],
+   built: "Qing. Its year and height are estimates", text: "A square pagoda of brick of nine storeys in the south-east corner of the walled town.", wiki: Luoyang}
+- {id: confucian-temple, name: Confucian temple of Henan, osm: w488696707, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 14, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [1.5, 1, 3]}, phases: [[1651, now, whole]],
+   built: "Jin or Yuan, enlarged in 1651 and 1657", text: "The temple of Confucius and the school of Henan prefecture, in the east of the walled town.", wiki: "zh:河南府文庙"}
+- {id: zhougong-temple, name: Temple of the Duke of Zhou, osm: w389644721, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 12, roof: hip, tiles: grey, walls: red, terrace: [1.2, 1, 2]}, phases: [[1529, now, whole]],
+   built: "Ming", text: "The temple of the Duke of Zhou, who founded the first town here. Li Zicheng had the Prince of Fu executed in front of it in 1641.", wiki: Zhu_Changxun}
+- {id: guanlin-gate, name: Gate of Guanlin, at: [34.60800, 112.47732], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 10, height: 11, roof: hip, tiles: green, walls: red, terrace: [1, 1, 2]}, phases: [[1592, now, whole]],
+   built: "1592", text: "The great gate of the temple of Guan Yu.", wiki: "zh:关林"}
+- {id: guanlin-hall, name: Hall of Guanlin, at: [34.60900, 112.47732], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 20, height: 16, roof: hip, eaves: 2, tiles: green, walls: red, terrace: [1.8, 1, 4]}, phases: [[1592, now, whole]],
+   built: "1592, much restored under the Qing", text: "The main hall of the temple of Guan Yu, the general of the Three Kingdoms worshipped as a god of loyalty and of trade.", wiki: Guan_Yu}
+- {id: guanlin-spring-autumn, name: Spring and Autumn Hall, at: [34.60970, 112.47732], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 12, roof: hip, tiles: green, walls: red, terrace: [1.2, 1, 2]}, phases: [[1592, now, whole]],
+   built: "1592", text: "The hall behind the main hall, with a figure of Guan Yu reading the Spring and Autumn Annals.", wiki: "zh:关林"}
+- {id: guan-yu-tomb, name: Tomb of Guan Yu's head, at: [34.61040, 112.47732], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: kofun, length: 34, diameter: 34, height: 10, dome: true}, phases: [[220, now, whole]],
+   built: "By tradition 220. Its size is an estimate", text: "By tradition the head of Guan Yu, the general of the Three Kingdoms, lies under this mound.", wiki: "zh:关林"}
+
+- {id: city-god-temple, name: City God Temple of Henan, at: [34.68412, 112.46621], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 12, height: 11, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1510, now, whole]],
+   built: "No later than the Ming, rebuilt in 1510", text: "The temple of the god of the walls of Henan prefecture, on West Street. Zhongzhou Road cut it in two in 1959; its main hall, the Weiling Hall, has five bays.", wiki: "zh:河南府城隍庙"}
+- {id: zushi-temple, name: Zushi Temple, at: [34.69130, 112.47210], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 10, height: 10, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1368, now, whole]],
+   built: "End of the Yuan or start of the Ming. Its first year is an estimate", text: "A Taoist temple of Laozi by the north gate of the walled town, later of the Perfected Warrior. It holds the Laozi Memorial Hall since 2012.", wiki: "zh:祖师庙 (洛阳)"}
+- {id: drum-tower, name: Drum Tower, at: [34.68383, 112.47699], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 20, depth: 14, base: 8, height: 18, walls: grey, tiles: grey, arches: 1}, phases: [[1400, now, whole]],
+   built: "Ming, rebuilt since. Its first year and its size are estimates", text: "The drum tower over East Street in the walled town.", wiki: Luoyang}
+- {id: shanshan-guild-hall, name: Shanxi-Shaanxi Guild Hall, at: [34.67712, 112.47557], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 14, height: 13, roof: hip, eaves: 2, tiles: green, walls: red, terrace: [1.2, 1, 2]}, phases: [[1716, now, whole]],
+   built: "1711 to 1721", text: "The guild hall of the merchants of Shanxi and Shaanxi in the south suburb, by the old wharf on the Luo, with a stage, a hall of worship and a main hall to Guan Yu. It holds the Tea Road Museum since 2023.", wiki: "zh:洛阳山陕会馆"}
+- {id: luze-guild-hall, name: Luze Guild Hall, at: [34.68028, 112.48378], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 15, height: 15, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [1.5, 1, 3]}, phases: [[1744, now, whole]],
+   built: "1744 to 1759", text: "The guild hall of the merchants of Lu'an and Zezhou in Shanxi, by the Chan east of the walled town, begun as a temple of Guan Yu. It holds the Luoyang Folk Museum since 1988.", wiki: "zh:洛阳民俗博物馆"}
+- {id: dongguan-mosque, name: Dongguan Mosque, at: [34.68509, 112.48663], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 24, height: 11, roof: hip, tiles: grey, walls: grey, terrace: [1, 1, 2]}, phases: [[1500, now, whole]],
+   built: "Ming, rebuilt under the Qing. Its first year is an estimate", text: "The mosque of the Hui of the east suburb, built in the Chinese way.", wiki: "zh:洛阳东关清真寺"}
+
+# Today
+- {id: luoyang-station, name: Luoyang Railway Station, osm: w295444524, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 6, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 8, height: 63}]},
+   phases: [[1912, 1992, whole, {kind: block, width: 50, depth: 14, height: 8, style: brick, roof: hip}], [1992, now, whole]],
+   built: "1912 as Jinguyuan Station, the building of today 1992", text: "The station of the Longhai railway, with a clock tower 63 metres high.", wiki: Luoyang_railway_station}
+- {id: eighth-route-army, name: Office of the Eighth Route Army, osm: w992176688, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 24, depth: 14, height: 7, style: brick, roof: hip}, phases: [[1938, now, whole]],
+   built: "Used as the office from the end of 1938", text: "A house in the walled town where the Communist army kept an office during the war with Japan, a museum today.", wiki: "zh:八路军驻洛办事处纪念馆"}
+- {id: luoyang-museum, name: Luoyang Museum, osm: w295599891, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, storey: 6, wall: concrete, roof: flat}, phases: [[2011, now, whole]],
+   built: "2011", text: "The city's museum, founded at Guanlin in 1958, moved in 2011 to this building south of the Luo, shaped like a square bronze vessel, a ding.", wiki: "zh:洛阳博物馆"}
+- {id: tv-tower, name: Luoyang TV Tower, osm: w242832661, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tvtower, diameter: 14, height: 278, pod: [170, 200, 26]}, phases: [[1994, now, whole]],
+   built: "1990s. Its year is an estimate", text: "A tower of concrete for radio and television in Xigong, the tallest structure of the city.", wiki: Luoyang}
+- {id: longmen-station, name: Luoyang Longmen Station, at: [34.59460, 112.45010], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 200, depth: 60, height: 28, style: glass}, phases: [[2010, now, whole]],
+   built: "2008 to 2010", text: "The station of the fast trains between Zhengzhou and Xi'an, opened in February 2010.", wiki: Luoyang_Longmen_railway_station}
+- {id: library, name: Luoyang Library, osm: w911698669, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, storey: 5, wall: glass, roof: flat}, phases: [[2012, now, whole]],
+   built: "2010s. Its year is an estimate", text: "The library of the city in the new district south of the Luo.", wiki: Luoyang}
+- {id: planning-hall, name: Planning Exhibition Hall, osm: w658705595, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, storey: 5, wall: glass, roof: flat}, phases: [[2010, now, whole]],
+   built: "2010s. Its year is an estimate", text: "A hall that shows the plans of the city, beside the museum.", wiki: Luoyang}
+- {id: science-museum, name: Luoyang Science and Technology Museum, osm: w326326891, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, storey: 5, wall: concrete, roof: flat}, phases: [[2005, now, whole]],
+   built: "2000s. Its year is an estimate", text: "The science museum of the city, in Jianxi.", wiki: Luoyang}
+- {id: xigong-barracks, name: Xigong barracks, at: [34.67082, 112.43171], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 16, height: 8, style: brick, roof: hip}, phases: [[1916, now, whole]],
+   built: "1914 to 1916", text: "Barracks for a division that Yuan Shikai had built on the fields west of the town, which gave Xigong, the western works, its name. Wu Peifu enlarged them after 1920. Their headquarters hold the War of Resistance Memorial Hall since 2021.", wiki: "zh:洛阳西工兵营"}
+- {id: tractor-works, name: First Tractor Works, at: [34.68000, 112.38150], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: block, width: 160, depth: 70, height: 16, style: concrete}, phases: [[1958, now, whole]],
+   built: "Founded on 1 October 1955, at work from 1 November 1959. The hall's size is an estimate", text: "The East Is Red tractor works, one of the 156 great projects of the first five-year plan, laid out with the district around it after the tractor works of Kharkiv. It made China's first tractor.", wiki: "zh:中国一拖"}
+- {id: bearing-works, name: Luoyang Bearing Works, at: [34.67249, 112.39316], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 140, depth: 60, height: 14, style: concrete}, phases: [[1958, now, whole]],
+   built: "Founded in 1954. The hall's size and first year are estimates", text: "One of the 156 great projects of the first five-year plan, and the largest maker of bearings in China.", wiki: "zh:洛阳轴承厂"}
+- {id: copper-works, name: Luoyang Copper Works, at: [34.66965, 112.40466], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 150, depth: 60, height: 15, style: concrete}, phases: [[1960, now, whole]],
+   built: "Its rolling mill begun on 5 January 1959. The hall's size is an estimate", text: "A works of the first five-year plan, moved here from Lanzhou on Soviet advice in 1954. It cast China's first bronze ingot in 1960 and rolled the copper plate of the sign of the Military Museum in Beijing in 1962.", wiki: "zh:洛阳铜加工厂"}
+- {id: tombs-museum, name: Luoyang Ancient Tombs Museum, at: [34.73206, 112.41543], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 30, height: 9, style: brick, roof: hip}, phases: [[1987, now, whole]],
+   built: "1984 to 1987", text: "The first museum of ancient tombs, with 25 tombs from the Western Han to the Song and Jin moved here and rebuilt, and the tomb of Emperor Xuanwu.", wiki: "zh:洛阳古墓博物馆"}
+- {id: han-wei-museum, name: Han and Wei City Site Museum, osm: r19387154, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, storey: 6, wall: concrete, roof: flat}, phases: [[2025, now, whole]],
+   built: "2023 to 2025, open since July 2025", text: "A museum beside the walled city of the Han and the Wei, with 1,300 finds from its digs.", wiki: "zh:汉魏洛阳故城遗址博物馆"}

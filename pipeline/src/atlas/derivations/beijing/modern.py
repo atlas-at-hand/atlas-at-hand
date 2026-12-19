@@ -41,9 +41,9 @@ TOWER = 45
 LEAVE = {"wall", "gate", "city_gate"}
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane."""
-    path = raw_path(data_dir, city.lock(SOURCE_ID).get(overture.FILE).sha256)
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane, from Overture's file of `source_id`."""
+    path = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
     ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]
