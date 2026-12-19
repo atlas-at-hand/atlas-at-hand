@@ -170,6 +170,11 @@ export const CITIES = [
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
+  {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

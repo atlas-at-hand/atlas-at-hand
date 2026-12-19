@@ -347,6 +347,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
+- Edinburgh reads the squares NT16 to NT38 (`mosaic(..., square="nt")`). There the sea lies at 0 and the LiDAR of Scotland fills the middle.
+
+### openstreetmap-scotland-2026
+
+- Scotland from Geofabrik, as it was on 1 January 2026. In the square of Edinburgh it has about 435,000 building outlines, the Fife shore included, but only about 500 with `start_date` and 107,000 with `building:levels`. Every closed way comes as a line and an area with the same id. The Flodden and Telfer Walls are `barrier=city_wall` lines, the bridges over the valleys are `bridge=yes` ways of only their open spans (South Bridge has 19 m over the Cowgate), and the Dean Bridge is part of Queensferry Road. Reading the square takes about 2.5 minutes, so the city keeps a cache.
+
+### scottish-lidar-phase-5-dtm
+
+- The Scottish Government's bare ground at 50 cm, one cloud-optimised GeoTIFF per 5 km square in British National Grid, on a public Amazon bucket (`srsp-open-data`). The four of NT27 are 1.43 GB. Files sent in parts have no md5, so the lock holds the first download's SHA-256 only. Reading them with rasterio's decimated read at 2 m takes seconds, from the overviews.
+- The sea is nodata: NT27NW is 36% and NT27NE 29% empty, and OS Terrain 50 fills those cells.
+- Licence Open Government Licence v3.0, credited as "Crown copyright Scottish Government and Fugro (2021)". Phase 5 was flown in 2020 and 2021 by Fugro for Scottish Power Energy Networks.
 
 ### plateau-tokyo-23-wards-2023
 

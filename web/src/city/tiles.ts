@@ -136,6 +136,12 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
     tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
   }),
+  // harled, ashlar (the tall lands of Edinburgh's Old Town, rubble under lime harl of pale buff and grey, under slate and
+  // red pantiles; and the grey-buff sandstone of its New Town, tenements and villas, under slate)
+  style(MATERIAL.windows, 2.4, 2.9, some('#cfc6b2', '#c4baa4', '#d8d0bf', '#b9ae98', '#ccb994', '#a89f90', '#d6c9ab'),
+    { tiled: 80, roofs: some('#5f6368', '#686c70', '#575b60', '#9c5a42', '#a8644a', '#72706c'), flats: LEADS }),
+  style(MATERIAL.windows, 2.8, 3.5, some('#b3a58c', '#a79a82', '#bcaf96', '#9d9079', '#c4b79c', '#8f8572', '#ab9b7e'),
+    { tiled: 85, roofs: some('#5c6066', '#666a6f', '#53575d', '#70726f', '#5f625f'), flats: LEADS }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
