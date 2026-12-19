@@ -198,6 +198,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - It is a model of the surface, with roofs and treetops. `atlas.derivations.city.terrain` estimates the bare ground from it.
 - Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
 - Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
+- The stored source has no tile N31_E030, east of 30 degrees east, so Alexandria east of Sidi Bishr takes the heights of the tile's western edge (`derivations/alexandria/waters.py`, `filled`).
 
 ### ghs-built-s-r2023a
 
@@ -382,6 +383,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
+- Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
 
 ### inegi-mdt-5m-mexico-city
 

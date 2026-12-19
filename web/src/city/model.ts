@@ -397,6 +397,10 @@ export type Shape =
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /** Alexandria (alexandria.ts). The lighthouse on Pharos in its square, octagonal and round storeys, `width` by `depth` at its foot. */
+  | { kind: 'pharos'; width: number; depth: number; height: number }
+  /** Alexandria. A round hall under a roof that tilts down to its front, from `height` at the back to `low`. */
+  | { kind: 'tilted'; width: number; depth: number; height: number; low: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

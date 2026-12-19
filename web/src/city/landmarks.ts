@@ -21,6 +21,7 @@ import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { pharos, tilted } from './alexandria';
 import { kofun } from './nara';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
@@ -197,6 +198,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
     case 'observatory': return observatory(out, shape, look);
+    case 'pharos': return pharos(out, shape, look);
+    case 'tilted': return tilted(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
