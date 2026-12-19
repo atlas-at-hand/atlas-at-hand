@@ -11,6 +11,7 @@ from __future__ import annotations
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from atlas.derivations.cairo.river import rough
 from atlas.derivations.city import ground, place, shores
 from atlas.derivations.city.shores import Waters
 from atlas.importers.osm import Feature
@@ -30,7 +31,7 @@ def today(features: list[Feature], inland: list, surface: ground.Ground) -> tupl
 def ages(geography: dict, whole: BaseGeometry) -> Waters:
     """Today's water, and the water until each year in which land was won from it or a harbour was dug."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
-    fills = [(place.year(e["year"]), _shape(e).difference(whole)) for e in geography["fills"]]
+    fills = [(place.year(e["year"]), _shape(e, whole).difference(whole)) for e in geography["fills"]]
     dug = [(place.year(e["year"]), place.area(e["area"]).intersection(whole)) for e in geography["dug"]]
     turns = sorted({year for year, _ in [*fills, *dug]})
     out = []
@@ -49,8 +50,14 @@ def harbours(geography: dict, whole: BaseGeometry) -> list[tuple[BaseGeometry, i
     return [(place.area(e["area"]).intersection(whole).buffer(4), place.year(e["year"]), place.NOW) for e in geography["dug"]]
 
 
-def _shape(entry: dict) -> BaseGeometry:
-    """An area of won land, or a dike along a line, `width` metres wide."""
+def _shape(entry: dict, whole: BaseGeometry) -> BaseGeometry:
+    """An area of won land, or a dike along a line, `width` metres wide. Where the shore before is not known, the land
+    won is the strip `widen` metres wide along today's water, inside the area, so that the old shore follows today's."""
     if "line" in entry:
         return place.line(entry["line"]).buffer(entry["width"] / 2)
-    return place.area(entry["area"])
+    area = rough(place.area(entry["area"]), 40, 300)
+    if "widen" not in entry:
+        return area
+    # Only the lake and the sea, not the ponds beside them.
+    large = shapely.union_all([p for p in shapely.get_parts(whole) if p.area > 1e6])
+    return area.intersection(rough(large.buffer(entry["widen"], quad_segs=4), 40, 300))

@@ -4,27 +4,28 @@
 # descriptions and general knowledge of old maps, and can be wrong by a hundred metres or more. Today's houses come from
 # Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/tunis/modern.py).
 
-# Land won from the water, which was water until `year`. Today's water is OpenStreetMap's.
+# Land won from the water, which was water until `year`. Today's water is OpenStreetMap's. Where an entry has `widen`,
+# the land won is the strip that wide along today's shore inside its area, since the shore before is not known.
 fills:
   # The lagoon of Ariana, a bay of the sea north of Carthage in Punic and Roman times, which the silt of the Medjerda,
   # carried south along the coast, closed off and filled into a salt flat. Its open water and the year it closed are
   # estimates: the coast north of it grew by kilometres between antiquity and the Middle Ages.
   - {name: Bay of Ariana, year: 900, area: [[36.9440, 10.1750], [36.9440, 10.3000], [36.9330, 10.2960], [36.9220, 10.2820], [36.9120, 10.2720], [36.9040, 10.2560], [36.8990, 10.2330], [36.9010, 10.2050], [36.9120, 10.1850], [36.9280, 10.1750]]}
   # The marshy shore of the lake east of Bab el Bhar, filled for the Marine quarter and its avenue from the 1860s.
-  - {name: Shore of the Marine quarter, year: 1870, area: [[36.8065, 10.1845], [36.8060, 10.1905], [36.7880, 10.1905], [36.7880, 10.1850], [36.7960, 10.1840], [36.8010, 10.1838]]}
+  - {name: Shore of the Marine quarter, year: 1870, widen: 300, area: [[36.8065, 10.1845], [36.8060, 10.1905], [36.7880, 10.1905], [36.7880, 10.1850], [36.7960, 10.1840], [36.8010, 10.1838]]}
   # The port of Tunis with its quays and basins, at the head of the canal across the lake, opened in 1893.
-  - {name: Port of Tunis, year: 1893, area: [[36.8150, 10.1900], [36.8150, 10.2030], [36.8040, 10.2060], [36.7980, 10.2060], [36.7860, 10.2000], [36.7860, 10.1900]]}
+  - {name: Port of Tunis, year: 1893, widen: 400, area: [[36.8150, 10.1900], [36.8150, 10.2030], [36.8040, 10.2060], [36.7980, 10.2060], [36.7860, 10.2000], [36.7860, 10.1900]]}
   # The banks of the ship canal across the lake, opened in 1893, which carry the road and the TGM railway to La Goulette.
-  - {name: Banks of the canal, year: 1893, area: [[36.8048, 10.2030], [36.8085, 10.2400], [36.8120, 10.2700], [36.8160, 10.2960], [36.8110, 10.2960], [36.8060, 10.2700], [36.8030, 10.2400], [36.7995, 10.2030]]}
+  - {name: Banks of the canal, year: 1893, widen: 120, area: [[36.8048, 10.2030], [36.8085, 10.2400], [36.8120, 10.2700], [36.8160, 10.2960], [36.8110, 10.2960], [36.8060, 10.2700], [36.8030, 10.2400], [36.7995, 10.2030]]}
   # The north shore of the lake, raised with the mud dredged from it, for Les Berges du Lac: the first part from the
   # late 1980s and the second, Lac 2, from about 2000.
-  - {name: Les Berges du Lac, year: 1990, area: [[36.8460, 10.2350], [36.8470, 10.2600], [36.8430, 10.2800], [36.8360, 10.2930], [36.8290, 10.2910], [36.8300, 10.2700], [36.8310, 10.2500], [36.8320, 10.2350]]}
-  - {name: Lac 2, year: 2003, area: [[36.8480, 10.2120], [36.8470, 10.2350], [36.8320, 10.2350], [36.8280, 10.2250], [36.8200, 10.2120], [36.8150, 10.2050], [36.8250, 10.2060], [36.8400, 10.2080]]}
+  - {name: Les Berges du Lac, year: 1990, widen: 450, area: [[36.8460, 10.2350], [36.8470, 10.2600], [36.8430, 10.2800], [36.8360, 10.2930], [36.8290, 10.2910], [36.8300, 10.2700], [36.8310, 10.2500], [36.8320, 10.2350]]}
+  - {name: Lac 2, year: 2003, widen: 450, area: [[36.8480, 10.2120], [36.8470, 10.2350], [36.8320, 10.2350], [36.8280, 10.2250], [36.8200, 10.2120], [36.8150, 10.2050], [36.8250, 10.2060], [36.8400, 10.2080]]}
   # A dike of dredged earth along the north lake, from the cleaning of the lake in the 1980s; its year is an estimate.
   # The island of Chikly at its western end is old.
   - {name: Dike in the north lake, year: 1988, width: 60, line: [[36.8174, 10.2196], [36.8309, 10.2720], [36.8311, 10.2769], [36.8306, 10.2798], [36.8290, 10.2839], [36.8268, 10.2879], [36.8258, 10.2919], [36.8257, 10.2967], [36.8266, 10.3037], [36.8265, 10.3080]]}
   # The quays of the port of La Goulette, widened in the 20th century.
-  - {name: Port of La Goulette, year: 1960, area: [[36.8170, 10.3050], [36.8150, 10.3120], [36.8060, 10.3120], [36.8040, 10.3040], [36.8100, 10.3020]]}
+  - {name: Port of La Goulette, year: 1960, widen: 150, area: [[36.8170, 10.3050], [36.8150, 10.3120], [36.8060, 10.3120], [36.8040, 10.3040], [36.8100, 10.3020]]}
 
 # Water dug later, which was land until `year`. The two harbours of Carthage, the rectangular one for merchant ships and
 # the round one for the fleet, dug in the 2nd century BCE by the present reading of their excavations. Today they are two
