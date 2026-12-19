@@ -177,6 +177,16 @@ export const CITIES = [
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
   {
+    // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
+    id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
+    home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
+  },
+  {
+    // From over the Chao Phraya south-west of the island, with Wat Chaiwatthanaram in front and the palace and its temples behind.
+    id: 'ayutthaya', lat: 14.348, lon: 100.566, reach: 13_000,
+    home: { lat: 14.326, lon: 100.540, height: 3_800, tilt: 59, heading: 40 },
+  },
+  {
     // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
     id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
