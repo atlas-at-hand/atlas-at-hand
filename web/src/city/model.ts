@@ -397,6 +397,18 @@ export type Shape =
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /** Jerusalem (jerusalem.ts). The Dome of the Rock: an octagon `width` across the flats, a `drum` across and up to its top, and its dome. */
+  | { kind: 'qubba'; width: number; depth: number; height: number; drum: [across: number, top: number]; dome: { diameter: number; top: number; surface?: 'gold' | 'lead' } }
+  /**
+   * The Holy Sepulchre, its front to the west: the round Anastasis `rotunda` across and up to `top`, and behind it a church with a dome and a
+   * bell tower, or Constantine's court, `basilica` and `atrium`.
+   */
+  | {
+      kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
+      tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
+    }
+  /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
+  | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

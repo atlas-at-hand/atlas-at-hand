@@ -550,6 +550,25 @@ describe('shapes', () => {
     expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
   });
 
+  it('builds the Dome of the Rock, the Holy Sepulchre and the Temple of Jerusalem as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 740], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 740;
+    };
+    const dome: Shape = { kind: 'qubba', width: 44, depth: 44, height: 11.5, drum: [23.5, 22.5], dome: { diameter: 23, top: 35.5 } };
+    // The crescent's finial stands a little over the dome.
+    expect(top(dome)).toBeGreaterThan(35.5);
+    expect(top(dome)).toBeLessThan(38);
+    expect(top({ ...dome, dome: { diameter: 23, top: 35.5, surface: 'lead' } })).toBeLessThan(38);
+    expect(top(dome, 'ruin')).toBeCloseTo(12.5, 0);
+    const church: Shape = { kind: 'sepulchre', width: 40, depth: 95, height: 22, rotunda: 36, top: 36, dome: { diameter: 12, top: 32 }, tower: { at: [-24, -4], side: 9, height: 32 } };
+    expect(top(church)).toBeCloseTo(36, 0);
+    expect(top({ kind: 'sepulchre', width: 40, depth: 150, height: 18, rotunda: 34, top: 30, basilica: [40, 58, 20], atrium: 26 })).toBeCloseTo(30, 0);
+    expect(top({ kind: 'hekhal', width: 52, depth: 52, height: 50, body: [36, 46] })).toBeCloseTo(53.6, 0);
+  });
+
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
     // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
     const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];

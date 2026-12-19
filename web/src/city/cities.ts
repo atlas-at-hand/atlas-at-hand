@@ -165,6 +165,11 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
+    id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
+    home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
