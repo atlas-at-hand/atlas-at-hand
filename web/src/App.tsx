@@ -50,9 +50,9 @@ import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
 import { TextView } from './views/TextView';
 import { About } from './views/About';
-import { Picker, type PickerOption } from './views/Picker';
+import { type CityChoice, Explore } from './views/Explore';
 import { ThemeButton } from './views/ThemeButton';
-import { StoryPanel, WarList } from './views/WarPanel';
+import { StoryPanel } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
 import type { WarEntry } from './wars/wars';
 
@@ -87,6 +87,9 @@ function comparedReconstruction(catalogue: Catalogue | null, state: MapState, ac
     null
   );
 }
+
+/** How high the camera goes when the reader leaves a city from its list: well above where cities show. */
+const LEFT_CITY = 400_000;
 
 export function App() {
   const state = useMapState();
@@ -125,7 +128,7 @@ export function App() {
   const coasts = !state.layers.includes('coastline') && !natural;
   const citySets = useMemo(() => (state.layers.includes('cities') ? catalogue?.vectors?.filter((set) => set.layer === 'cities') ?? [] : []), [catalogue, state.layers]);
   const cityChoices = useMemo(() => CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id)
-    .map(({ id, title }): PickerOption => ({ key: id, text: title, detail: t(`cityEnterText.${city.id}`) }))), [citySets]);
+    .map(({ id, title }): CityChoice => ({ id, name: title, about: t(`cityEnterText.${city.id}`) }))), [citySets]);
   const under = cityUnder(state.camera);
   const citySet = citySets.find(({ id }) => id === under?.id);
   const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
@@ -334,23 +337,27 @@ export function App() {
         />
         <DateControl id="date" label={t('date')} year={state.year} wars={wars} onChange={store.setYear} />
         <CompareControl compareYear={state.compareYear} wars={wars} />
+        <Explore
+          cities={cityChoices}
+          city={citySet?.id ?? null}
+          onCity={(id) => showWhole(CITIES.find((city) => city.id === id)!)}
+          onLeaveCity={() => store.setCamera({ ...state.camera, height: Math.max(state.camera.height, LEFT_CITY), tilt: 0, heading: 0 })}
+          wars={warSet ? wars : null}
+          onWantWars={() => setSearching(true)}
+          year={state.year}
+          countries={warSet && index ? Object.keys(index.countries) : null}
+          regions={index?.country_regions}
+          commanders={warSet ? (index?.commanders ?? null) : null}
+          hasWars={warSet !== undefined}
+          story={story}
+          onOpen={openStory}
+          onClose={() => store.setStory(null)}
+        />
         {inCity && under && (
           <CityPanel
             index={inCity} year={state.year} last={MAX_YEAR} landmark={inCity.landmarks.find(({ id }) => id === landmark) ?? null}
             onYear={store.setYear} onStage={showStage} onWhole={() => showWhole(under)} onLandmark={(found) => showLandmark(under.id, found)}
           />
-        )}
-        {!citySet && !story && cityChoices.length > 0 && (
-          <Picker
-            label={t('cityPick')}
-            placeholder={t('cityPickPlaceholder')}
-            testId="city-picker"
-            options={cityChoices}
-            onPick={({ key }) => showWhole(CITIES.find(({ id }) => id === key)!)}
-          />
-        )}
-        {!story && !inCity && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
-          <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
         {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
         {status === 'error' && <p className="error">{t('catalogueError')}</p>}

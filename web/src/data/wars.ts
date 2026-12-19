@@ -13,9 +13,18 @@ import type { Moment } from './vectors';
 const warPath = (index: RegionIndex, id: string) => index.wars.replace(/\.json$/, `/${id}.json`);
 const commanderPath = (index: RegionIndex, id: string) => index.wars.replace(/wars\.json$/, `commanders/${id}.json`);
 
+/** A stop of a story as its list of steps names it: under its war, or under the commander for a trip. */
+export interface StopName {
+  group: string;
+  title: string;
+  /** As the source writes it. */
+  date: string;
+}
+
 /** A story of a country or a commander, with what its page shows. */
 export interface Lens {
   stops: Stop[];
+  names: StopName[];
   chapters: Chapter[];
   commander: Commander | null;
 }
@@ -24,7 +33,12 @@ function lensOf({ kind, id }: Pick<Story, 'kind' | 'id'>, wars: WarEntry[], line
   const trips = commander?.trips ?? [];
   const stops = kind === 'country' ? countryStops(wars, lines, id) : commanderStops(wars, lines, id, trips);
   const belongs = (war: WarEntry) => (kind === 'country' ? war.countries : (war.commanders ?? [])).includes(id);
-  return { stops, chapters: chaptersOf(wars, belongs, stops, trips), commander };
+  const names = stops.map((stop): StopName => {
+    if ('trip' in stop) return { group: commander!.name, title: trips[stop.trip]!.title, date: trips[stop.trip]!.date };
+    const [title, date] = lines[stop.war]![stop.step]!;
+    return { group: wars[stop.war]!.name, title, date };
+  });
+  return { stops, names, chapters: chaptersOf(wars, belongs, stops, trips), commander };
 }
 
 /** The stop a story is at. A link may name one that is not there. */

@@ -135,6 +135,7 @@ def test_the_stories_of_countries_and_commanders_have_their_steps(tmp_path, monk
     write_world(out, tmp_path / "work")
     index = json.loads((out / NAME / "index.json").read_text())
     assert index["countries"] == {"se": [20, 22, 4000, 3000], "no": [110, -20, 900, 900], "va": None}
+    assert index["country_regions"] == {"se": "europe", "no": "europe", "va": "europe"}
     assert index["commanders"] == [{"id": "general-rust", "name": "General Rust", "born": 1600, "died": 1660}]
     assert json.loads((out / index["steps"]).read_text()) == [
         [["Red marches", "March 1648", 1648.03, None, ["general-rust"]], ["Blue sails", "June 1648", 1648.06, ["no"], None],

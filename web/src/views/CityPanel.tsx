@@ -93,7 +93,8 @@ export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhol
         label={t('cityStages')}
         placeholder={t('cityStagePlaceholder')}
         testId="stage-picker"
-        options={stages.map((entry, i): PickerOption => ({ key: String(i), text: entry.title, detail: dated(entry.year), current: i === at }))}
+        groups={[{ options: stages.map((entry, i): PickerOption => ({ key: String(i), text: entry.title, detail: dated(entry.year) })) }]}
+        value={at < 0 ? null : String(at)}
         onPick={({ key }) => onStage(stages[Number(key)]!)}
       />
       {standing.length > 0 && (
@@ -101,7 +102,9 @@ export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhol
           label={t('cityStands', { date: dated(year) })}
           placeholder={t('cityLandmarkPlaceholder')}
           testId="landmark-picker"
-          options={standing.map((mark): PickerOption => ({ key: mark.id, text: nameIn(mark, year), current: mark.id === landmark?.id }))}
+          groups={[{ options: standing.map((mark): PickerOption => ({ key: mark.id, text: nameIn(mark, year) })) }]}
+          value={landmark?.id ?? null}
+          onClear={() => onLandmark(null)}
           onPick={({ key }) => onLandmark(standing.find(({ id }) => id === key)!)}
         />
       )}
