@@ -1,0 +1,39 @@
+id: nyc-building-footprints-2026
+name: BUILDING, the building footprints of New York City
+version: The dataset 5zhs-2jue on NYC Open Data as served in December 2026, records 1 to 1,092,667
+reviewed_on: 2026-12-19
+url: https://data.cityofnewyork.us/d/5zhs-2jue
+doi:
+  unknown: The city gives none.
+citation: >-
+  City of New York, Office of Technology and Innovation (2026). BUILDING (building footprints). NYC Open Data,
+  https://data.cityofnewyork.us/d/5zhs-2jue. Documentation:
+  https://github.com/CityOfNewYork/nyc-geo-metadata/blob/master/Metadata/Metadata_BuildingFootprints.md.
+licence: NYC Open Data Terms of Use, without restrictions on use
+licence_url: https://www.nyc.gov/html/data/terms.html
+# The city's FAQ answers "Are there restrictions on how I can use Open Data?" with "There are no restrictions on the use
+# of Open Data" (https://www.nyc.gov/opendata/get-started/FAQs), and its replies on the portal say that public datasets
+# are not subject to copyright. The terms add no warranty.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: The five boroughs of New York City. The atlas reads the part around Lower Manhattan.
+temporal_coverage: Buildings that stand today, the oldest from the 17th century, the newest from 2026
+time_slices: >-
+  One. 1,072,789 of the 1,082,841 outlines carry the year their building was finished, and all a roof height, which is
+  0 where it is unknown.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines.
+cell_registration: not_gridded
+horizontal_crs: EPSG:2263, served in EPSG:4326
+vertical_reference: >-
+  The roof's height is feet above the ground beside the building. The ground's height is feet above NAVD88.
+method: >-
+  Outlines from aerial pictures, kept up to date weekly from building permits. Years of buildings finished before 2002
+  come from the Department of Finance's property records, later ones from permits and pictures. Roof heights come from
+  plans, oblique aerial pictures and street-level pictures.
+uncertainty: >-
+  The documentation says the years before 2002 are "accurate to within a decade, at best", and many end in 0 or 5. Old
+  houses often carry a guessed year such as 1899 or 1900. Outlines are right to about 60 centimetres where they were
+  measured from stereo pictures.

@@ -327,6 +327,11 @@ export const CITIES = [
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
   },
+  {
+    // From over the Upper Bay, with the Battery and Lower Manhattan in front, Brooklyn Heights on the right and Midtown behind.
+    id: 'new_york', lat: 40.725, lon: -73.999, reach: 13_000,
+    home: { lat: 40.6880, lon: -74.0230, height: 4_200, tilt: 60, heading: 28 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

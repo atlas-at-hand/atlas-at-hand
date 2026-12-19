@@ -293,6 +293,12 @@ MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, 
 # 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
 HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
 
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

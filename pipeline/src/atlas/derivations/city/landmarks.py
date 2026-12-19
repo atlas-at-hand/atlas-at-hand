@@ -58,7 +58,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "sahel",
          "niche", "tianshu",
          "wasi",
-         "hittite"}
+         "hittite",
+         "setback", "liberty"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -260,6 +261,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "stupa":
         side = (shape.get("base") or [shape["diameter"]])[0]
         return shapely.Point(x, y).buffer(side / 2) if shape.get("round") else place.rectangle(x, y, side, side, turn)
+    if kind == "liberty":
+        return shapely.Point(x, y).buffer(shape["star"] / 2)
     if kind == "sepulchre":
         # The rotunda stands at the landmark's place, and the church runs back from it.
         a, back = np.radians(turn), shape["depth"] / 2 - shape["rotunda"] / 2

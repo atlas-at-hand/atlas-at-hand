@@ -596,3 +596,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-henan-2026
 
 - The province of Henan from Geofabrik, as it was on 1 January 2026. Around Luoyang it has about 20,000 buildings, an eighth of Overture's, so the houses come from Overture (`overture-luoyang-2026`). The Luo has outlines through the city but only a middle line east of 112.586 (`w144529870`), and so has the Yi below Longmen (`w144529803`): `derivations/luoyang/waters.py` draws them as strips. The Han and Wei city's palace (`w1060279199`), Jinyong (`w1198845652`) and the precinct of Yongning Temple (`w1198845649`) are areas of `historic=archaeological_site`; its west wall is a line (`w1198845647`).
+
+### openstreetmap-new-york-new-jersey-2026
+
+- Geofabrik's extracts of New York and of New Jersey as they were on 1 January 2026, under `north-america/us/<state>/`. The city's square crosses the Hudson, so both are read. Each extract holds the ways a little beyond its state line, so the derivation keeps the first copy of each feature by its id, and drops the buildings of New Jersey whose middle lies in a building of the city's register.
+
+### nyc-building-footprints-2026
+
+- The city's Building Footprints (NYC Open Data, dataset 5zhs-2jue), about 1.09 million outlines. The old `rows.csv` export no longer answers; the importer asks `/resource/5zhs-2jue.csv` for pages of 50,000 sorted by `objectid`, 22 files in all. The terms say there are no restrictions on the use of open data.
+- `construction_year` comes from the tax roll. Before about 2002 most years are round: 1920, 1925, 1930 and 1910 hold far more houses than the years around them, and 1899, 1900 and 1901 stand for "old" in Manhattan and Brooklyn. `modern._spread` spreads both. About one outline in 125 has no year.
+- `height_roof` and `ground_elevation` are in feet. `feature_code` 2100 is a building, 5100 one under construction and 1006 a garage or a shed; the importer keeps those three and leaves out the rest.
+
+### usgs-3dep-13-new-york-2026
+
+- The 1/3 arc-second (about 10 m) seamless model of the 3D Elevation Program, in the public domain. Two tiles of one degree, `n41w075` and `n41w074`, cover the square. They are in NAD83 (EPSG:4269) with heights in NAVD88, and each is 10,812 pixels square with an overlap of six pixels; the derivation reads only the window of the city and merges it.
