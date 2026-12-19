@@ -229,6 +229,8 @@ export type Shape =
       kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
       domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
       minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+      /** The height of four minarets at the outer corners of the court, as at Lahore. */
+      corners?: number;
     }
   /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
   | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }
@@ -381,6 +383,8 @@ export type Shape =
       kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
       /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
       dome?: boolean; kerb?: number;
+      /** A round one grown over with grass but no trees, like the mounds of Kraków (nara.ts). */
+      bare?: boolean;
     }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
@@ -432,6 +436,19 @@ export type Shape =
       kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
       tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
     }
+  /**
+   * Kathmandu (kathmandu.ts). A Newar temple of `roofs` tiered roofs over a body of brick or white plaster, on a plinth `plinth` high in
+   * so many tiers; the top `gilt` roofs are of gilded copper, and an `open` one stands on posts at the ground. `body` is the side of
+   * its lowest storey, and `sides` 8 makes it octagonal.
+   */
+  | {
+      kind: 'degah'; width: number; depth: number; height: number; roofs: number; plinth?: [height: number, tiers: number]; body?: number;
+      gilt?: number; open?: boolean; sides?: 4 | 8; walls?: 'brick' | 'white';
+    }
+  /** A stupa: a white dome `diameter` across on terraces `base` wide and high, the gilded cube with painted eyes, and a spire up to `height`; or a mound of `grass`. */
+  | { kind: 'stupa'; diameter: number; height: number; base?: [side: number, height: number, tiers: number]; round?: boolean; grass?: boolean }
+  /** A stone tower that curves in to its top, with `storeys` floors of open pavilions around its foot, of terracotta where `brick`, plastered where `white`. */
+  | { kind: 'shikhara'; width: number; depth: number; height: number; storeys?: number; brick?: boolean; white?: boolean }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
@@ -455,6 +472,10 @@ export type Shape =
       halls?: [x: number, y: number, width: number, depth: number, high: number][];
       small?: [side: number, high: number, gap: number];
     }
+  /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
+  | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
+  /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
+  | { kind: 'rainbow'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

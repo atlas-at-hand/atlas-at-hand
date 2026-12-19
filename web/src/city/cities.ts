@@ -207,6 +207,59 @@ export const CITIES = [
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
   {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Dnieper in the east, with the Lavra on the left, Saint Michael's and Saint Sophia on the hills ahead and Podil on the right.
+    id: 'kyiv', lat: 50.448, lon: 30.53, reach: 13_000,
+    home: { lat: 50.4500, lon: 30.5480, height: 3_800, tilt: 59, heading: 260 },
+  },
+  {
+    // From over the harbour south of Slotsholmen, looking north-north-west over the medieval town towards the lakes.
+    id: 'copenhagen', lat: 55.68, lon: 12.585, reach: 13_000,
+    home: { lat: 55.6770, lon: 12.5850, height: 3_400, tilt: 58, heading: -30 },
+  },
+  {
+    // From the hills of the cigarrales across the gorge of the Tagus, with the Alcázar and the cathedral on the rock.
+    id: 'toledo', lat: 39.859, lon: -4.026, reach: 13_000,
+    home: { lat: 39.8535, lon: -4.0230, height: 2_800, tilt: 59, heading: -15 },
+  },
+  {
+    // From over the bay, north to the Royal Palace and Castel Nuovo, with the old centre behind and Castel Sant'Elmo on its hill to the left.
+    id: 'naples', lat: 40.845, lon: 14.252, reach: 13_000,
+    home: { lat: 40.8400, lon: 14.2530, height: 4_000, tilt: 60, heading: 10 },
+  },
+  {
+    // From over the lake shore east of the medina of Tunis, with the Zaytuna, the souks and the Kasbah on its hill behind.
+    // The middle lies over the lake, halfway to the Byrsa of Carthage.
+    id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
+    home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
+  },
+  {
+    // From over the Bagmati south of the old city, with Kathmandu's Durbar Square in front, Patan behind on the right and Swayambhu on the left.
+    id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
+    home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
+  },
+  {
+    // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
+    id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
+    home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
+  },
+  {
+    // From over the Realejo in the south-west, with the Alhambra on its hill to the right, the Albaicín ahead and the cathedral below.
+    id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
+    home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
+  },
+  {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
     id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
     home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
   },

@@ -42,10 +42,11 @@ STONE_LASTS = (120, 260)
 TURNS = (1238, 1612, 1812)
 
 
-def early(geography: dict, closed: BaseGeometry, dry: Dry, seed: int = 1147) -> list[Building]:
-    """The hillforts, the first town on the hill and its suburb, until the town of the 14th century took their place."""
+def early(geography: dict, closed: BaseGeometry, dry: Dry, seed: int = 1147, turns: tuple[int, ...] = TURNS[:1]) -> list[Building]:
+    """The hillforts, the first town on the hill and its suburb, until the town of the 14th century took their place.
+    Houses change in the years of `turns`: in Moscow the Mongols' of 1238."""
     ground = shapely.union_all([streets(geography, until=1400), closed])
-    houses = laid_out(quarters(geography["early"], lot=300), ground, [], _early, turns=TURNS[:1], rng=np.random.default_rng(seed), lot=300, block=2600, lasts=(30, 90))
+    houses = laid_out(quarters(geography["early"], lot=300), ground, [], _early, turns=turns, rng=np.random.default_rng(seed), lot=300, block=2600, lasts=(30, 90))
     return on_land(houses, dry)
 
 
@@ -185,7 +186,7 @@ def _house(shape: shapely.Polygon, start: int, end: int, away: float, stony: boo
     return roofed(Building(shape, "pastel" if rng.random() < 0.4 else "umbertine", height, start, end, seed=seed), 0.3)
 
 
-def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 1300) -> list[Building]:
+def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 1300, turns: tuple[int, ...] = TURNS) -> list[Building]:
     """The villages and the monks' and craftsmen's settlements around the town, until the city swallowed them."""
     from atlas.derivations.paris.fabric import _patch
 
@@ -200,7 +201,7 @@ def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 13
         middle, whole = (_patch(x, y, r * share, rng) for share in (0.6, 1.05))
         for share, shape in ((1.0, middle), (0.5, whole.difference(middle))):
             found.append(Quarter(entry["name"], shape, years, shares * share, 520))
-    return on_land(laid_out(found, closed, [], _village, turns=TURNS, rng=rng, lot=520, lasts=LOG_LASTS), dry)
+    return on_land(laid_out(found, closed, [], _village, turns=turns, rng=rng, lot=520, lasts=LOG_LASTS), dry)
 
 
 def _village(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:

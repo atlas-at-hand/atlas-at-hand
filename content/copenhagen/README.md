@@ -1,0 +1,13 @@
+# Copenhagen
+
+The city of Copenhagen: `uv run atlas derive copenhagen`, after fetching `openstreetmap-denmark-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It begins in 1000, before the town, and its middle lies over the harbour between Slotsholmen and Holmen.
+
+`content/copenhagen/geography.yaml` holds what changed. The land won from the harbour and the Sound is in `fills`, each area water until its year: the beach before the first town, Slotsholmen around Absalon's islet, Christianshavn, Holmen, Frederiksholm, the quays of the free port and Nordhavn. The lakes, Nyhavn and the ponds are `dug`, and Holmens Kanal and the moats of the western and eastern ramparts are `lost`. The parts of the town where houses were of brick are in `stone`, with the share of brick houses before it was required. The fires of 1728 and 1795 and the bombardment of 1807 are in `fires`, and the villages from the 11th century on are in `villages`. The town wall, the ramparts and Vestvolden are in `walls`, and the lost bridges are in `bridges`, with today's bridges' years in `bridge_years`.
+
+What each file of `pipeline/src/atlas/derivations/copenhagen/` makes:
+
+- `__init__.py` runs the steps. Today's water and the water of each earlier year come from St Petersburg's `waters.py`, which takes the fills, the dug and lost waters and the ponds from the geography. Its bridges, trees and `facade` for the palaces are St Petersburg's too, and the lanes of the medieval town are Stockholm's. Before 1890 it turns the breakwaters and piers narrower than 50 metres that touch the sea into water (`without_slivers`), and it keeps the harbour's basins that touch the sea out of the ponds (`inland`).
+- `fabric.py` lays out the houses before today's along today's streets, from the year the town reached each place (`growth`). They are half-timbered (`timbered`) until brick was usual or required, then of brick with gables (`canal`) until about 1730, then plastered in yellow and ochre (`biedermeier`), and from 1860 the blocks of flats of the bridge quarters (`gruenderzeit`). It also lays out the villages.
+- `modern.py` gives today's houses their years: from OpenStreetMap, from the town's `eras`, from rules for their floors and use, or from GHSL after 1975. It leaves out sheds, garages, carports and the huts of the allotment gardens, which would add almost 40,000 small outlines.
+
+The Danish height model (DHM) and building register (BBR) have open terms, but their downloads need a login, so the ground is Copernicus at 30 metres and the years of houses come from OpenStreetMap and rules.

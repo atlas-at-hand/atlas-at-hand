@@ -166,7 +166,7 @@ def courts(buildings: list[Building], rng: np.random.Generator) -> np.ndarray:
     """Orange, lemon and fig trees in the courts of many houses before our time, the riads with a garden, while the house stands."""
     rows = []
     for b in buildings:
-        if not b.shape.interiors or b.start > 1930 or b.kind not in ("adobe", "mudbrick", "bayed") or rng.random() > 0.45:
+        if not b.shape.interiors or b.start > 1930 or b.kind not in ("adobe", "mudbrick", "bayed", "marrakshi") or rng.random() > 0.45:
             continue
         court = shapely.Polygon(b.shape.interiors[0])
         if court.area < 25:
