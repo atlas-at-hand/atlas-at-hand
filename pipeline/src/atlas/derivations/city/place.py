@@ -145,6 +145,11 @@ BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 # 10 m towards the desert in the east, so the default `low` holds it.
 JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 
+# Between the walled city and the Mall, so that the fort and the Badshahi Mosque, Shahdara with Jahangir's tomb across the
+# Ravi, the Shalimar Gardens in the east, the cantonment and Model Town in the south all lie on its ground. The plain
+# lies about 210 m up.
+LAHORE = City("lahore", 31.5750, 74.3200, first=1000, base=210.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

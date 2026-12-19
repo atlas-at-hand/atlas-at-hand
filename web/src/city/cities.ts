@@ -181,6 +181,11 @@ export const CITIES = [
     id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
     home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
   },
+  {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

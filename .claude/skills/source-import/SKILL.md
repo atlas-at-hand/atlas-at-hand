@@ -413,6 +413,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.31 GB. Geofabrik's server stalled on it several times, and once a proxy answered with a page of HTML that ended up inside the file, so osmium could not read it ("failed to uncompress data"). Fetch it in pieces that can be resumed, look for `<html` in each piece, and fetch again those that have it. The server did not answer for the md5 file, so its lock says `md5_verified: false`.
 - It has about a fifth of the outlines that Overture has around Bangkok, so the houses come from Overture. The Chao Phraya's middle line is a `waterway=river` named แม่น้ำเจ้าพระยา. Most canals are lines only, with few widths, and many have pieces under roads with `tunnel=culvert`. The Grand Palace's walls are its outline, tagged `barrier=city_wall`.
 
+### openstreetmap-pakistan-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.15 GB. Its extracts are in `asia/pakistan/`, not beside the page `asia/pakistan.html` as for other countries, so `asia/pakistan-260101.osm.pbf` does not exist. Around Lahore Overture has about 760,000 outlines, of which 25,193 come from OpenStreetMap, so the houses come from `overture-lahore-2026` and the streets, the Ravi, the walls and the landmarks from here. Names of the motorways and the Metrobus are in Urdu only (`bridge_years` in `content/lahore/geography.yaml`).
+
 ### openstreetmap-brandenburg-2026
 
 - Geofabrik's extract of Brandenburg, which holds Berlin too, as it was on 1 January 2026. The extract of Berlin alone would leave the corners of the city's square empty, as they lie in Brandenburg. Reading the 26 km around Werderscher Markt takes a few minutes the first time.
