@@ -164,6 +164,11 @@ CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
 ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 
+# At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
+# Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
+# its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
+ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

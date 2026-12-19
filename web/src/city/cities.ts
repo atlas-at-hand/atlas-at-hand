@@ -201,6 +201,11 @@ export const CITIES = [
     id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
   },
+  {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
