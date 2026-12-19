@@ -198,8 +198,13 @@ TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 # ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
 TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
 # West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
-# Madinat Ilbira below the Sierra Elvira 8 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
+# Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
