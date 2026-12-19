@@ -165,6 +165,12 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From over the Namcheon in the south-west, with Wolseong and Cheomseongdae in front, the tombs of Daereungwon on the left
+    // and Hwangnyongsa behind.
+    id: 'gyeongju', lat: 35.831, lon: 129.233, reach: 13_000,
+    home: { lat: 35.8335, lon: 129.2215, height: 3_200, tilt: 58, heading: 25 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

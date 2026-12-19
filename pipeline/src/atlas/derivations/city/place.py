@@ -129,6 +129,11 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# Between Wolseong and Hwangnyongsa, so that the tombs of Daereungwon, the grid of the Silla city, Namsan in the south,
+# Bomun lake in the east, Bulguksa and Seokguram on Tohamsan 9 to 11 km to the south-east and the tombs of the kings west
+# of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
+GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-100)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
