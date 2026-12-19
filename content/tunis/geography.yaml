@@ -1,0 +1,246 @@
+# The shores, walls, aqueduct, quarters, gardens and villages of Carthage and Tunis through time. Places are latitude and
+# longitude. Walls that stand are OpenStreetMap's. The lines of the lost walls, the edges of the quarters, the shores
+# before the land was won from the lake and the sea, the gardens, groves and villages are drawn by hand from
+# descriptions and general knowledge of old maps, and can be wrong by a hundred metres or more. Today's houses come from
+# Overture Maps and OpenStreetMap (pipeline/src/atlas/derivations/tunis/modern.py).
+
+# Land won from the water, which was water until `year`. Today's water is OpenStreetMap's.
+fills:
+  # The lagoon of Ariana, a bay of the sea north of Carthage in Punic and Roman times, which the silt of the Medjerda,
+  # carried south along the coast, closed off and filled into a salt flat. Its open water and the year it closed are
+  # estimates: the coast north of it grew by kilometres between antiquity and the Middle Ages.
+  - {name: Bay of Ariana, year: 900, area: [[36.9440, 10.1750], [36.9440, 10.3000], [36.9330, 10.2960], [36.9220, 10.2820], [36.9120, 10.2720], [36.9040, 10.2560], [36.8990, 10.2330], [36.9010, 10.2050], [36.9120, 10.1850], [36.9280, 10.1750]]}
+  # The marshy shore of the lake east of Bab el Bhar, filled for the Marine quarter and its avenue from the 1860s.
+  - {name: Shore of the Marine quarter, year: 1870, area: [[36.8065, 10.1845], [36.8060, 10.1905], [36.7880, 10.1905], [36.7880, 10.1850], [36.7960, 10.1840], [36.8010, 10.1838]]}
+  # The port of Tunis with its quays and basins, at the head of the canal across the lake, opened in 1893.
+  - {name: Port of Tunis, year: 1893, area: [[36.8150, 10.1900], [36.8150, 10.2030], [36.8040, 10.2060], [36.7980, 10.2060], [36.7860, 10.2000], [36.7860, 10.1900]]}
+  # The banks of the ship canal across the lake, opened in 1893, which carry the road and the TGM railway to La Goulette.
+  - {name: Banks of the canal, year: 1893, area: [[36.8048, 10.2030], [36.8085, 10.2400], [36.8120, 10.2700], [36.8160, 10.2960], [36.8110, 10.2960], [36.8060, 10.2700], [36.8030, 10.2400], [36.7995, 10.2030]]}
+  # The north shore of the lake, raised with the mud dredged from it, for Les Berges du Lac: the first part from the
+  # late 1980s and the second, Lac 2, from about 2000.
+  - {name: Les Berges du Lac, year: 1990, area: [[36.8460, 10.2350], [36.8470, 10.2600], [36.8430, 10.2800], [36.8360, 10.2930], [36.8290, 10.2910], [36.8300, 10.2700], [36.8310, 10.2500], [36.8320, 10.2350]]}
+  - {name: Lac 2, year: 2003, area: [[36.8480, 10.2120], [36.8470, 10.2350], [36.8320, 10.2350], [36.8280, 10.2250], [36.8200, 10.2120], [36.8150, 10.2050], [36.8250, 10.2060], [36.8400, 10.2080]]}
+  # A dike of dredged earth along the north lake, from the cleaning of the lake in the 1980s; its year is an estimate.
+  # The island of Chikly at its western end is old.
+  - {name: Dike in the north lake, year: 1988, width: 60, line: [[36.8174, 10.2196], [36.8309, 10.2720], [36.8311, 10.2769], [36.8306, 10.2798], [36.8290, 10.2839], [36.8268, 10.2879], [36.8258, 10.2919], [36.8257, 10.2967], [36.8266, 10.3037], [36.8265, 10.3080]]}
+  # The quays of the port of La Goulette, widened in the 20th century.
+  - {name: Port of La Goulette, year: 1960, area: [[36.8170, 10.3050], [36.8150, 10.3120], [36.8060, 10.3120], [36.8040, 10.3040], [36.8100, 10.3020]]}
+
+# Water dug later, which was land until `year`. The two harbours of Carthage, the rectangular one for merchant ships and
+# the round one for the fleet, dug in the 2nd century BCE by the present reading of their excavations. Today they are two
+# lagoons of the same shape.
+dug:
+  - {name: Harbours of Carthage, year: 200 BCE, area: [[36.8478, 10.3226], [36.8478, 10.3262], [36.8462, 10.3274], [36.8440, 10.3272], [36.8425, 10.3270], [36.8414, 10.3272], [36.8398, 10.3272], [36.8390, 10.3258], [36.8391, 10.3230], [36.8420, 10.3226], [36.8445, 10.3222]]}
+
+# The streets of Roman Carthage, laid out under Augustus: cardines along `turn` from the crossing of the main streets on
+# the Byrsa, `insula` metres apart, and decumani across them, the blocks 35 by 141 metres (120 by 480 Roman feet).
+# The turn is read from today's streets and the railway, which follow the grid in places, and is approximate.
+grid:
+  at: [36.8528, 10.3233]
+  turn: 31
+  insula: [35.5, 141.9]
+  street: 6
+  from: 29 BCE
+  to: 698
+  area: [[36.8385, 10.3150], [36.8460, 10.3085], [36.8560, 10.3085], [36.8640, 10.3150], [36.8695, 10.3260], [36.8680, 10.3390], [36.8590, 10.3420], [36.8500, 10.3345], [36.8430, 10.3300], [36.8375, 10.3245]]
+
+walls:
+  # The walls of Punic Carthage: three walls one behind the other across the isthmus between the lake and the bay of
+  # Ariana, and a single wall along the sea. Ancient authors give the circuit as more than 30 km; where the land wall ran is
+  # debated, and this line is a guess.
+  - {name: Triple wall of the isthmus, from: 400 BCE, to: 146 BCE, width: 9, height: 13, surface: stone, towers: 30, tower: [8, 18, 3], around: [36.855, 10.320],
+     points: [[36.8345, 10.2905], [36.8500, 10.2885], [36.8650, 10.2870], [36.8800, 10.2860], [36.8960, 10.2900]]}
+  - {name: Sea wall of Carthage, from: 400 BCE, to: 146 BCE, width: 4, height: 10, surface: stone, towers: 30, around: [36.855, 10.320],
+     points: [[36.8345, 10.3080], [36.8370, 10.3190], [36.8395, 10.3272], [36.8480, 10.3285], [36.8535, 10.3330], [36.8570, 10.3380], [36.8625, 10.3412], [36.8680, 10.3445], [36.8710, 10.3485], [36.8770, 10.3450], [36.8830, 10.3360], [36.8900, 10.3290], [36.9000, 10.3170], [36.9080, 10.3030], [36.8960, 10.2900]]}
+  # The wall of the Byrsa, the citadel of Punic Carthage, where the last defenders gave up in 146 BCE.
+  - {name: Wall of the Byrsa, from: 400 BCE, to: 146 BCE, width: 4, height: 11, surface: stone, towers: 10, around: [36.8528, 10.3233],
+     points: [[36.8552, 10.3215], [36.8550, 10.3248], [36.8535, 10.3266], [36.8512, 10.3262], [36.8500, 10.3240], [36.8505, 10.3212], [36.8525, 10.3200], [36.8552, 10.3215]]}
+  # The wall that Theodosius II had built around Roman Carthage in 425 against the Vandals, who took the city in 439.
+  # Its line is known only in parts and is drawn around the grid.
+  - {name: Theodosian wall, from: 425, to: 698, width: 3, height: 9, surface: stone, towers: 40, around: [36.8528, 10.3233],
+     points: [[36.8360, 10.3150], [36.8430, 10.3060], [36.8530, 10.3045], [36.8630, 10.3100], [36.8700, 10.3200], [36.8725, 10.3330], [36.8700, 10.3440]]}
+  # The wall of the medina of Tunis, along today's edge of the old town, and the outer wall around the two faubourgs of
+  # Bab Souika and Bab Jazira and the Kasbah, built under the Hafsids. Most of both was pulled down from the 1860s to
+  # the 1930s; a stretch of the outer wall by Bab el Khadhra stands.
+  - {name: Wall of the medina, from: 945, to: 1890, width: 3, height: 9, surface: stone, towers: 20, tower: [5, 10, 2], around: [36.7980, 10.1715],
+     points: [[36.80236, 10.16544], [36.80112, 10.16601], [36.79815, 10.16829], [36.79656, 10.16806], [36.79573, 10.16862], [36.79514, 10.16952], [36.79393, 10.17015], [36.79281, 10.17045], [36.79237, 10.17121], [36.79191, 10.17320], [36.79216, 10.17522], [36.79300, 10.17669], [36.79704, 10.17541], [36.79909, 10.17567], [36.80120, 10.17620], [36.80217, 10.17511], [36.80272, 10.17366], [36.80375, 10.17264], [36.80441, 10.17152], [36.80529, 10.16936], [36.80520, 10.16826], [36.80377, 10.16652], [36.80236, 10.16544]]}
+  - {name: Outer wall of Tunis, from: 1350, to: 1890, width: 3, height: 9, surface: stone, towers: 30, tower: [5, 10, 2], around: [36.7990, 10.1710],
+     points: [[36.8118, 10.1625], [36.8125, 10.1680], [36.8110, 10.1722], [36.8092, 10.1740], [36.8065, 10.1762], [36.8030, 10.1765], [36.7970, 10.1768], [36.7935, 10.1775], [36.7915, 10.1792], [36.7890, 10.1802], [36.7865, 10.1800], [36.7852, 10.1780], [36.7855, 10.1745], [36.7865, 10.1705], [36.7885, 10.1665], [36.7920, 10.1640], [36.7960, 10.1630], [36.8000, 10.1628], [36.8050, 10.1622], [36.8090, 10.1615], [36.8118, 10.1625]]}
+  - {name: Wall by Bab el Khadhra, from: 1350, to: now, width: 3, height: 9, surface: stone, osm: [w1231362494, w1231362495, w1231362496, w1231362497]}
+
+aqueducts:
+  # The aqueduct from the springs of Zaghouan to the cisterns of La Malga, about 132 km long, of the 2nd century. Most
+  # of its course ran on the ground or under it, on arches only across low land. Its line inside the map is drawn by
+  # hand along its known direction and is approximate. Its water was cut in 698.
+  - {name: Aqueduct of Zaghouan, from: 160, to: 698, width: 4, height: 7, span: 6, surface: stone,
+     points: [[36.7130, 10.1080], [36.7600, 10.1030], [36.8000, 10.1180], [36.8150, 10.1450], [36.8350, 10.1750], [36.8500, 10.2050], [36.8580, 10.2400], [36.8615, 10.2750], [36.8610, 10.3000], [36.8595, 10.3180]]}
+  # The Hafsids restored the aqueduct in the 13th century and led its water to their palaces and gardens. Two stretches
+  # of arches stand near Bab Saadoun; the line here, from them towards the Bardo, is approximate.
+  - {name: Hafsid aqueduct, from: 1267, to: 1900, width: 3.5, height: 9, span: 5, surface: stone,
+     points: [[36.8000, 10.1180], [36.8139, 10.1475], [36.8101, 10.1508], [36.8070, 10.1610]]}
+
+bridges: []
+bridge_years: {}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. `layer` keeps Punic Carthage, Roman Carthage and Tunis apart, since they lay on the same ground in turn; in
+# each layer a place belongs to the first quarter that holds it. `style` is how the houses looked (fabric.py). All
+# shares are estimates, and so are the outlines but the medina's, which is OpenStreetMap's.
+towns:
+  # The first town on the coastal plain between the Byrsa and the sea, of the 8th century BCE.
+  - {name: Core of Punic Carthage, layer: punic, style: punic, levels: [[815 BCE, 0], [814 BCE, 0.25], [700 BCE, 0.6], [500 BCE, 0.8], [147 BCE, 0.9], [146 BCE, 0]],
+     area: [[36.8555, 10.3255], [36.8545, 10.3300], [36.8500, 10.3305], [36.8470, 10.3285], [36.8478, 10.3245], [36.8520, 10.3238]]}
+  - {name: Punic Carthage, layer: punic, style: punic, levels: [[760 BCE, 0], [650 BCE, 0.2], [500 BCE, 0.45], [300 BCE, 0.65], [200 BCE, 0.8], [147 BCE, 0.8], [146 BCE, 0]],
+     area: [[36.8380, 10.3170], [36.8470, 10.3150], [36.8560, 10.3160], [36.8620, 10.3230], [36.8640, 10.3330], [36.8610, 10.3405], [36.8540, 10.3355], [36.8480, 10.3300], [36.8420, 10.3285], [36.8380, 10.3240]]}
+  # The Megara, the suburb of gardens and villas inside the walls north of the city.
+  - {name: Megara, layer: punic, style: suburb, lot: 900, levels: [[500 BCE, 0], [400 BCE, 0.06], [250 BCE, 0.12], [147 BCE, 0.12], [146 BCE, 0]],
+     area: [[36.8620, 10.3100], [36.8750, 10.3000], [36.8900, 10.3050], [36.8950, 10.3200], [36.8800, 10.3380], [36.8710, 10.3470], [36.8650, 10.3420], [36.8640, 10.3250]]}
+  # Roman Carthage on its grid, from Caesar's colony to the Arab conquest. After the Vandals and the wars of the 6th
+  # century it shrank.
+  - {name: Roman Carthage, layer: roman, style: roman, lot: 330, levels: [[45 BCE, 0], [29 BCE, 0.15], [1, 0.45], [100, 0.7], [200, 0.85], [300, 0.85], [400, 0.8], [439, 0.7], [533, 0.55], [600, 0.5], [697, 0.4], [698, 0]],
+     area: [[36.8385, 10.3150], [36.8460, 10.3085], [36.8560, 10.3085], [36.8640, 10.3150], [36.8695, 10.3260], [36.8680, 10.3390], [36.8590, 10.3420], [36.8500, 10.3345], [36.8430, 10.3300], [36.8375, 10.3245]]}
+  - {name: Suburbs of Roman Carthage, layer: roman, style: suburb, lot: 700, levels: [[1, 0], [150, 0.1], [400, 0.1], [439, 0.05], [697, 0.03], [698, 0]],
+     area: [[36.8330, 10.3000], [36.8500, 10.2950], [36.8720, 10.3080], [36.8800, 10.3350], [36.8720, 10.3480], [36.8640, 10.3440], [36.8700, 10.3270], [36.8620, 10.3120], [36.8460, 10.3060], [36.8360, 10.3140]]}
+  # Tunis. The Hara, the Jewish quarter, listed first, so that it wins over the rest of the medina. The Hafsia, its
+  # western part, was cleared and rebuilt from the 1930s to the 1970s.
+  - {name: Hara, layer: tunis, style: hara, levels: [[1100, 0], [1150, 0.5], [1300, 0.85], [1900, 0.95], [1935, 0.75], [1960, 0.55], [2000, 0.7]],
+     area: [[36.8040, 10.1690], [36.8042, 10.1720], [36.8030, 10.1738], [36.8015, 10.1740], [36.8008, 10.1720], [36.8012, 10.1695], [36.8025, 10.1685]]}
+  - {name: Core of Madina, layer: tunis, style: medina, levels: [[697, 0], [698, 0.3], [732, 0.6], [900, 0.85], [1100, 0.9], [2000, 0.92]],
+     area: [[36.7990, 10.1695], [36.7992, 10.1730], [36.7975, 10.1745], [36.7955, 10.1735], [36.7952, 10.1705], [36.7970, 10.1690]]}
+  - {name: Madina, layer: tunis, style: medina, levels: [[697, 0], [698, 0.08], [732, 0.2], [800, 0.4], [900, 0.55], [1100, 0.68], [1229, 0.8], [1300, 0.9], [1534, 0.85], [1574, 0.7], [1650, 0.85], [1850, 0.95], [2000, 0.92]],
+     area: [[36.80236, 10.16544], [36.80112, 10.16601], [36.79815, 10.16829], [36.79732, 10.16849], [36.79728, 10.16810], [36.79656, 10.16806], [36.79573, 10.16862], [36.79514, 10.16952], [36.79393, 10.17015], [36.79281, 10.17045], [36.79237, 10.17121], [36.79191, 10.17320], [36.79216, 10.17522], [36.79268, 10.17630], [36.79300, 10.17669], [36.79704, 10.17541], [36.79909, 10.17567], [36.80012, 10.17622], [36.80120, 10.17620], [36.80162, 10.17592], [36.80217, 10.17511], [36.80272, 10.17366], [36.80375, 10.17264], [36.80441, 10.17152], [36.80529, 10.16936], [36.80520, 10.16826], [36.80458, 10.16770], [36.80377, 10.16652], [36.80349, 10.16567]]}
+  # The Kasbah, the citadel on the hill west of the medina, the seat of the Almohad governors and the Hafsid sultans.
+  # Its barracks and palaces were pulled down in the 19th and 20th centuries, and ministries stand there today.
+  - {name: Kasbah, layer: tunis, style: kasbah, levels: [[1150, 0], [1160, 0.3], [1229, 0.6], [1600, 0.5], [1880, 0.4], [1890, 0]],
+     area: [[36.8005, 10.1638], [36.8010, 10.1655], [36.7985, 10.1675], [36.7965, 10.1680], [36.7950, 10.1676], [36.7946, 10.1660], [36.7960, 10.1642], [36.7985, 10.1634]]}
+  # The two faubourgs, Rbat Bab Souika in the north and Rbat Bab Jazira in the south, which grew outside the gates from
+  # the 13th century and were walled under the Hafsids.
+  - {name: Bab Souika, layer: tunis, style: medina, levels: [[1150, 0], [1250, 0.15], [1350, 0.4], [1500, 0.6], [1574, 0.5], [1700, 0.8], [1880, 0.9], [2000, 0.9]],
+     area: [[36.8118, 10.1625], [36.8125, 10.1680], [36.8110, 10.1722], [36.8092, 10.1742], [36.8065, 10.1762], [36.8040, 10.1765], [36.8027, 10.1757], [36.8033, 10.1740], [36.8044, 10.1715], [36.8053, 10.1693], [36.8050, 10.1680], [36.8038, 10.1662], [36.8035, 10.1650], [36.8048, 10.1630], [36.8090, 10.1615]]}
+  - {name: Bab Jazira, layer: tunis, style: medina, levels: [[1150, 0], [1250, 0.15], [1350, 0.4], [1500, 0.6], [1574, 0.5], [1700, 0.8], [1880, 0.9], [2000, 0.9]],
+     area: [[36.7925, 10.1695], [36.7920, 10.1718], [36.7918, 10.1745], [36.7925, 10.1768], [36.7915, 10.1790], [36.7892, 10.1800], [36.7868, 10.1800], [36.7853, 10.1782], [36.7855, 10.1750], [36.7864, 10.1712], [36.7880, 10.1675], [36.7902, 10.1655], [36.7925, 10.1648], [36.7940, 10.1668]]}
+  # The Jellaz, the great cemetery of Tunis on the hill south-east of the medina, with whitewashed graves and the shrine
+  # of Sidi Belhassen on its top. Its outline is today's.
+  - {name: Jellaz, layer: tunis, style: tombs, lot: 60, levels: [[1100, 0.05], [1400, 0.25], [1700, 0.4], [1900, 0.55], [2000, 0.7]],
+     area: [[36.78518, 10.18032], [36.78227, 10.18121], [36.78230, 10.18261], [36.78361, 10.18179], [36.78464, 10.18239], [36.78546, 10.18357], [36.78469, 10.18404], [36.78403, 10.18520], [36.78390, 10.18627], [36.78174, 10.18644], [36.78147, 10.18742], [36.78302, 10.18861], [36.78437, 10.18906], [36.78391, 10.19018], [36.78419, 10.19071], [36.78576, 10.19009], [36.78729, 10.18830], [36.78761, 10.18695], [36.78712, 10.18415], [36.78839, 10.18231], [36.78774, 10.18085]]}
+
+# Villages around Tunis and Carthage, with the share of their lots built on in each year. Their places are today's old
+# cores and their sizes and shares are guesses. The city reached most of them in the 20th century.
+villages:
+  - {name: Sidi Bou Said, at: [36.8705, 10.3470], radius: 200, levels: [[1230, 0], [1300, 0.1], [1600, 0.3], [1800, 0.5], [1950, 0.7]]}
+  - {name: La Marsa, at: [36.8800, 10.3270], radius: 320, levels: [[1300, 0], [1500, 0.08], [1700, 0.2], [1850, 0.4], [1930, 0.55]]}
+  - {name: La Goulette, at: [36.8185, 10.3050], radius: 230, levels: [[1535, 0], [1600, 0.1], [1700, 0.25], [1850, 0.5], [1900, 0.6]]}
+  - {name: Le Bardo, at: [36.8090, 10.1350], radius: 280, levels: [[1400, 0], [1500, 0.08], [1700, 0.2], [1850, 0.35], [1920, 0.45]]}
+  - {name: Ariana, at: [36.8610, 10.1945], radius: 330, levels: [[900, 0], [1100, 0.1], [1400, 0.2], [1700, 0.3], [1900, 0.45]]}
+  - {name: Radès, at: [36.7690, 10.2770], radius: 260, levels: [[900, 0], [1100, 0.08], [1500, 0.15], [1800, 0.25], [1930, 0.4]]}
+  - {name: La Manouba, at: [36.8090, 10.1040], radius: 230, levels: [[1500, 0], [1700, 0.1], [1850, 0.25], [1930, 0.35]]}
+  - {name: La Malga, at: [36.8605, 10.3180], radius: 140, levels: [[900, 0], [1100, 0.1], [1600, 0.15], [1900, 0.2]]}
+  - {name: Tunes, at: [36.7975, 10.1712], radius: 220, levels: [[600 BCE, 0], [400 BCE, 0.1], [146 BCE, 0.15], [1, 0.2], [400, 0.25], [697, 0.2], [698, 0]]}
+  - {name: Maxula, at: [36.7700, 10.2780], radius: 220, levels: [[100 BCE, 0], [100, 0.12], [400, 0.15], [700, 0.05], [800, 0]]}
+
+# The ground with houses by each year, for today's buildings. The first is the medina, its faubourgs and the old cores
+# of the villages, whose houses of today are mostly old. The outlines of 1900 to 1956 are drawn by hand from the growth of
+# the city that historians describe, and are approximate. Outside them satellites say when the ground was built on.
+later:
+  - year: 1881
+    areas:
+      - [[36.8118, 10.1625], [36.8125, 10.1680], [36.8092, 10.1742], [36.8040, 10.1765], [36.7970, 10.1768], [36.7915, 10.1792], [36.7868, 10.1800], [36.7853, 10.1782], [36.7864, 10.1712], [36.7902, 10.1655], [36.7960, 10.1632], [36.8048, 10.1622], [36.8090, 10.1615]]
+      - [[36.8730, 10.3440], [36.8735, 10.3500], [36.8690, 10.3510], [36.8680, 10.3450]]
+    circles:
+      - {at: [36.8800, 10.3270], radius: 220}
+      - {at: [36.8185, 10.3050], radius: 160}
+      - {at: [36.8610, 10.1945], radius: 220}
+      - {at: [36.7690, 10.2770], radius: 160}
+  - year: 1910
+    areas:
+      - [[36.8060, 10.1765], [36.8075, 10.1840], [36.8040, 10.1900], [36.7950, 10.1910], [36.7900, 10.1860], [36.7915, 10.1792], [36.7990, 10.1768]]
+    circles:
+      - {at: [36.8800, 10.3270], radius: 450}
+      - {at: [36.8185, 10.3050], radius: 380}
+      - {at: [36.8090, 10.1350], radius: 300}
+  - year: 1935
+    areas:
+      - [[36.8220, 10.1700], [36.8230, 10.1800], [36.8180, 10.1900], [36.8060, 10.1960], [36.7880, 10.1920], [36.7810, 10.1800], [36.7830, 10.1680], [36.7900, 10.1600], [36.8050, 10.1580], [36.8150, 10.1600]]
+      - [[36.8420, 10.3080], [36.8440, 10.3200], [36.8370, 10.3230], [36.8340, 10.3110]]
+    circles:
+      - {at: [36.8800, 10.3270], radius: 700}
+      - {at: [36.8610, 10.1945], radius: 450}
+      - {at: [36.7690, 10.2770], radius: 400}
+  - year: 1956
+    areas:
+      - [[36.8400, 10.1500], [36.8430, 10.1850], [36.8300, 10.1980], [36.8100, 10.1990], [36.7750, 10.1950], [36.7700, 10.1700], [36.7800, 10.1450], [36.8050, 10.1250], [36.8250, 10.1300]]
+      - [[36.8350, 10.3020], [36.8550, 10.3120], [36.8600, 10.3300], [36.8450, 10.3300], [36.8320, 10.3150]]
+
+# The ville nouvelle of the protectorate between the medina and the lake, where large outlines are blocks of flats
+# around a court.
+ville:
+  - [[36.8100, 10.1765], [36.8110, 10.1870], [36.8060, 10.1940], [36.7950, 10.1940], [36.7880, 10.1880], [36.7915, 10.1792], [36.7990, 10.1768]]
+
+# Suburbs of villas in gardens along the coast north of Carthage.
+villas:
+  - [[36.8400, 10.3050], [36.8650, 10.3300], [36.8740, 10.3550], [36.9000, 10.3350], [36.9200, 10.3080], [36.9150, 10.2850], [36.8900, 10.2900], [36.8600, 10.2980]]
+
+# Quarters that people built themselves, many without a permit, from the 1960s on: houses of bare brick and concrete.
+crowded:
+  - [[36.8550, 10.0950], [36.8550, 10.1250], [36.8300, 10.1250], [36.8250, 10.0950]]
+  - [[36.8300, 10.1450], [36.8300, 10.1620], [36.8180, 10.1620], [36.8180, 10.1450]]
+  - [[36.8020, 10.1380], [36.8020, 10.1560], [36.7880, 10.1560], [36.7880, 10.1380]]
+  - [[36.7800, 10.1030], [36.7800, 10.1300], [36.7550, 10.1300], [36.7550, 10.1030]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: Place de la Kasbah, from: 1890, to: now, area: [[36.7985, 10.1655], [36.7980, 10.1675], [36.7963, 10.1678], [36.7965, 10.1655]]}
+  - {name: Place Halfaouine, from: 1800, to: now, area: [[36.8085, 10.1670], [36.8085, 10.1680], [36.8078, 10.1680], [36.8078, 10.1670]]}
+  # The archaeological parks of Carthage, which are kept open.
+  - {name: Park of the Roman villas, paved: false, from: 1950, to: now, area: [[36.8595, 10.3300], [36.8590, 10.3330], [36.8565, 10.3330], [36.8565, 10.3300]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Gardens of the Bardo, spread: 120, palms: 0.2, from: 1420, to: now, area: [[36.8125, 10.1300], [36.8125, 10.1360], [36.8100, 10.1370], [36.8085, 10.1320]]}
+  - {name: Gardens of La Marsa, spread: 150, palms: 0.25, from: 1500, to: now, area: [[36.8830, 10.3220], [36.8830, 10.3300], [36.8780, 10.3300], [36.8780, 10.3220]]}
+
+# Orchards and gardens of the plain: the gardens of Ariana, La Manouba and La Soukra, and those of Radès. Drawn by hand.
+orchards:
+  - [[36.8750, 10.1700], [36.8800, 10.2100], [36.8650, 10.2250], [36.8480, 10.2050], [36.8520, 10.1700]]
+  - [[36.8300, 10.1050], [36.8350, 10.1400], [36.8180, 10.1480], [36.8000, 10.1120]]
+  - [[36.8900, 10.2600], [36.8950, 10.3000], [36.8780, 10.3150], [36.8650, 10.2900], [36.8700, 10.2600]]
+  - [[36.7850, 10.2200], [36.7900, 10.2550], [36.7650, 10.2800], [36.7550, 10.2400], [36.7700, 10.2150]]
+
+# Olive groves on the plain and the low hills around the city. Where each grove lay is not known.
+olives:
+  - [[36.8600, 10.1100], [36.9000, 10.1500], [36.9000, 10.2500], [36.8700, 10.2700], [36.8400, 10.2500], [36.8300, 10.2000], [36.8400, 10.1300]]
+  - [[36.7600, 10.1900], [36.7700, 10.3000], [36.7200, 10.3200], [36.7120, 10.2000]]
+  - [[36.7850, 10.1030], [36.8300, 10.1030], [36.8300, 10.1300], [36.7850, 10.1300]]
+
+# Streets that are gone. Houses keep off them.
+streets: []
+
+# Names on the map.
+quarters:
+  - {name: Gulf of Tunis, at: [36.8600, 10.3700], kind: water, from: 850 BCE, to: now}
+  - {name: Lake of Tunis, at: [36.8200, 10.2400], kind: water, from: 850 BCE, to: now}
+  - {name: Sebkha Séjoumi, at: [36.7600, 10.1500], kind: water, from: 850 BCE, to: now}
+  - {name: Sebkhet Ariana, at: [36.9150, 10.2300], kind: water, from: 900, to: now}
+  - {name: Byrsa, at: [36.8528, 10.3233], kind: hill, from: 850 BCE, to: now}
+  - {name: Megara, at: [36.8750, 10.3200], kind: quarter, from: 400 BCE, to: 146 BCE}
+  - {name: Carthage, at: [36.8560, 10.3300], kind: quarter, from: 698, to: now}
+  - {name: Salammbô, at: [36.8400, 10.3200], kind: quarter, from: 1900, to: now}
+  - {name: Le Kram, at: [36.8330, 10.3150], kind: quarter, from: 1900, to: now}
+  - {name: La Goulette, at: [36.8185, 10.3050], kind: quarter, from: 1535, to: now}
+  - {name: Sidi Bou Said, at: [36.8705, 10.3470], kind: quarter, from: 1230, to: now}
+  - {name: La Marsa, at: [36.8800, 10.3270], kind: quarter, from: 1500, to: now}
+  - {name: Gammarth, at: [36.9100, 10.2900], kind: quarter, from: 1930, to: now}
+  - {name: Medina, at: [36.7985, 10.1710], kind: quarter, from: 698, to: now}
+  - {name: Bab Souika, at: [36.8085, 10.1690], kind: quarter, from: 1250, to: now}
+  - {name: Bab Jazira, at: [36.7895, 10.1740], kind: quarter, from: 1250, to: now}
+  - {name: Hafsia, at: [36.8025, 10.1712], kind: quarter, from: 1150, to: now}
+  - {name: Ville nouvelle, at: [36.7995, 10.1850], kind: quarter, from: 1881, to: now}
+  - {name: Lafayette, at: [36.8130, 10.1820], kind: quarter, from: 1920, to: now}
+  - {name: Belvédère, at: [36.8250, 10.1700], kind: hill, from: 850 BCE, to: now}
+  - {name: El Menzah, at: [36.8420, 10.1750], kind: quarter, from: 1960, to: now}
+  - {name: Ariana, at: [36.8610, 10.1945], kind: quarter, from: 900, to: now}
+  - {name: Le Bardo, at: [36.8090, 10.1350], kind: quarter, from: 1420, to: now}
+  - {name: Les Berges du Lac, at: [36.8380, 10.2550], kind: quarter, from: 1990, to: now}
+  - {name: Radès, at: [36.7690, 10.2770], kind: quarter, from: 900, to: now}
+  - {name: Ben Arous, at: [36.7530, 10.2280], kind: quarter, from: 1950, to: now}
+  - {name: Bou Kornine, at: [36.7230, 10.3400], kind: hill, from: 850 BCE, to: now}

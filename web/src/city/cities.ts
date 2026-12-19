@@ -170,6 +170,12 @@ export const CITIES = [
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
+  {
+    // From over the lake shore east of the medina of Tunis, with the Zaytuna, the souks and the Kasbah on its hill behind.
+    // The middle lies over the lake, halfway to the Byrsa of Carthage.
+    id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
+    home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
