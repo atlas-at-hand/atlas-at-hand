@@ -631,6 +631,23 @@ describe('shapes', () => {
     expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true }, 'ruin')).toBeLessThan(4);
   });
 
+  it('builds the mosques and tombs of banco of Timbuktu as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 260], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 260;
+    };
+    const sankore: Shape = { kind: 'sahel', width: 30, depth: 30, height: 6, court: [12, 12], towers: [{ at: [0, -9], side: 7, height: 15 }] };
+    expect(top(sankore)).toBeCloseTo(15, 0);
+    // Without a tower the pinnacles of the buttresses stand a little above the walls.
+    const tomb: Shape = { kind: 'sahel', width: 6, depth: 6, height: 3.5, tomb: true };
+    expect(top(tomb)).toBeGreaterThan(3.5);
+    expect(top(tomb)).toBeLessThan(5.5);
+    // A tomb pulled down is a ring of low walls.
+    expect(top(tomb, 'ruin')).toBeLessThan(2.5);
+  });
+
   it('builds the houses, gates and fountains of Machu Picchu with gables that stand when the thatch is gone', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -750,5 +767,23 @@ describe('khmer temples', () => {
   it('leaves a ruin lower and draws no towers on a temple still being built', () => {
     expect(highest(wat, 'ruin')).toBeLessThan(55);
     expect(highest(wat, 'early')).toBeLessThan(30);
+  });
+});
+
+describe('the caves of Longmen and the Axis of Heaven', () => {
+  const highest = (shape: Shape) => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+
+  it('frames a niche in rock that rises above it, and seats its Buddha inside it', () => {
+    expect(highest({ kind: 'niche', width: 36, depth: 39, height: 30, figure: 17 })).toBeCloseTo(32.5, 0);
+    expect(highest({ kind: 'niche', width: 11, depth: 12, height: 8, figure: 0 })).toBeCloseTo(10.5, 0);
+  });
+
+  it('raises the pillar on its mountain of iron to its full height', () => {
+    expect(highest({ kind: 'tianshu', width: 20, depth: 20, base: 6, diameter: 3.6, height: 31 })).toBeCloseTo(31, 0);
   });
 });

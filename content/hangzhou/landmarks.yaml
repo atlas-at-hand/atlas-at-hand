@@ -1,0 +1,369 @@
+# The landmarks of Hangzhou, with the recipe each one is drawn from (web/src/city/landmarks.ts and beijing.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml, and those of the Chinese halls, gates and
+# pagodas at the top of content/beijing/landmarks.yaml. Places of what stands come from OpenStreetMap. Halls, gates and
+# pavilions face south (turn 180) unless they face the lake or a street. Sizes are published ones where the article gives
+# them, else estimates from photographs and plans. The halls and gates of the Southern Song palace are known from a few
+# digs and from written descriptions, so their look is a reconstruction.
+
+# Kuahuqiao
+- {id: kuahuqiao-museum, name: Kuahuqiao Site Museum, osm: w154508907, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[2009, now, whole]],
+   built: "2009", text: "A museum built over the dig at Kuahuqiao, where wooden houses on stilts stood by a lake from about 6000 BCE until the sea flooded them some centuries later. Its dugout canoe is the oldest found in China.", wiki: Kuahuqiao_site}
+
+# The pagodas of the Wuyue
+- {id: leifeng, name: Leifeng Pagoda, osm: w229726934, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 22, height: 71.7, eaves: 5, style: storeys, tiles: yellow},
+   phases: [[977, 1555, whole, {kind: pagoda, diameter: 20, height: 52, eaves: 5, style: storeys, surface: brick, tiles: grey}],
+            [1555, 1924, ruin, {kind: pagoda, diameter: 16, height: 36, eaves: 4, style: dense, surface: brick, tiles: grey}], [2002, now, whole]],
+   built: "975 to 977 by King Qian Chu, burned in 1555, fell in 1924, built again over the ruins in 2002",
+   text: "An eight-sided pagoda of brick with eaves of wood on Sunset Hill, south of the lake. Pirates burned its woodwork in 1555, and for almost four centuries the bare brick core stood alone, until it collapsed in 1924. The new pagoda stands over the remains.", wiki: Leifeng_Pagoda}
+- {id: baochu, name: Baochu Pagoda, at: [30.26196, 120.14486], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 5.5, height: 45.3, eaves: 7, sides: 6, style: dense, surface: brick, tiles: grey},
+   phases: [[963, 1933, whole, {kind: pagoda, diameter: 6, height: 50, eaves: 9, sides: 6, style: dense, surface: brick, tiles: grey}], [1933, now, whole]],
+   built: "963 with nine storeys, rebuilt many times, the present tower of seven in 1933",
+   text: "A slender tower of solid brick on Baoshi Hill, north of the lake. Its name means protecting Chu, for the last Wuyue king.", wiki: Baochu_Pagoda}
+- {id: liuhe, name: Six Harmonies Pagoda, osm: w159184108, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 24, height: 59.89, eaves: 13, style: storeys, tiles: grey},
+   phases: [[970, 1121, whole, {kind: pagoda, diameter: 22, height: 50, eaves: 9, style: storeys, tiles: grey}], [1165, now, whole]],
+   built: "970, burned in 1121, rebuilt 1156 to 1165, its wooden eaves of 1900",
+   text: "Built on Yuelun Hill over the Qiantang to calm the tidal bore, and as a mark for the boats on the river. Seven storeys of brick inside wear thirteen eaves of wood outside.", wiki: Liuhe_Pagoda}
+- {id: white-pagoda, name: White Pagoda, at: [30.20280, 120.14038], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 3.2, height: 14.4, eaves: 9, style: dense, surface: white, tiles: grey}, phases: [[960, now, whole]],
+   built: "Late in the Wuyue kingdom, about 960",
+   text: "A small pagoda of white stone, carved to look like one of wood, by the old ferry at Zhakou where the canal met the river.", wiki: White_Pagoda_Park}
+- {id: fantian-east, name: Stone pillars of Fantian Temple, at: [30.21970, 120.16160], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 1.8, height: 15.7, eaves: 7, style: dense, surface: grey, tiles: grey}, phases: [[967, now, whole]],
+   built: "967", text: "Two eight-sided pillars of stone carved with sutras, set up by King Qian Chu before the Fantian Temple.", wiki: Wuyue}
+- {id: fantian-west, name: Stone pillars of Fantian Temple, at: [30.21962, 120.16196], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 1.8, height: 15.7, eaves: 7, style: dense, surface: grey, tiles: grey}, phases: [[967, now, whole]],
+   built: "967", text: "The second of the two pillars of stone carved with sutras.", wiki: Wuyue}
+- {id: chaotian, name: Drum Tower, osm: w450603874, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 40, depth: 22, base: 9, height: 22, hall: [28, 14], tiles: grey, walls: grey, arches: 1},
+   phases: [[910, 1861, early, {kind: gatehouse, width: 36, depth: 20, base: 8, height: 19, hall: [24, 12], tiles: grey, walls: earth, arches: 1}], [2002, now, whole]], earlier: [Chaotian Gate, 1400],
+   built: "910 as a gate of the Wuyue city, burned in the Taiping war, built again in 2002",
+   text: "The gate that led from the inner town of the Wuyue kings to the rest of the city. Later it held the drums that gave the hours of the night.", wiki: Wuyue}
+
+# Lingyin and the western hills
+- {id: lingyin-hall, name: Hall of the Great Hero of Lingyin Temple, osm: w434365024, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 46, depth: 32, height: 33.6, roof: hip, eaves: 2, tiles: black, terrace: [1.5, 1, 3]},
+   phases: [[328, 1860, whole, {kind: dian, width: 40, depth: 26, height: 26, roof: hip, eaves: 2, tiles: black}], [1910, 1949, whole], [1953, now, whole]],
+   built: "The temple 328, the hall rebuilt after the Taiping war in 1910 and again in 1953",
+   text: "The main hall of Lingyin, the Temple of the Soul's Retreat, founded by the monk Huili from India. Inside sits a Buddha carved of camphor wood in 1956, 24.6 metres high with its throne.", wiki: Lingyin_Temple}
+- {id: lingyin-kings, name: Hall of the Heavenly Kings of Lingyin Temple, osm: w434365023, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 18, height: 18, roof: hip, eaves: 2, tiles: black, terrace: [1, 1, 2]},
+   phases: [[328, 1860, whole], [1910, now, whole]],
+   built: "Rebuilt after the Taiping war, about 1910", text: "The first hall of Lingyin, with the four Heavenly Kings and the laughing Maitreya.", wiki: Lingyin_Temple}
+- {id: ligong, name: Pagoda of Master Li, at: [30.24170, 120.09790], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 3, height: 8.4, eaves: 6, sides: 6, style: dense, surface: grey, tiles: grey}, phases: [[1590, now, whole]],
+   built: "1590", text: "A small pagoda of stone at the foot of Feilai Feng, over the grave of Huili, the founder of Lingyin.", wiki: Lingyin_Temple}
+- {id: taoguang, name: Taoguang Temple, osm: w1104396359, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 12, height: 10, roof: gable, tiles: black}, phases: [[825, now, whole]],
+   built: "Founded in the 820s, rebuilt many times", text: "A temple high on the hill above Lingyin, founded by the monk Taoguang, a friend of the poet Bai Juyi.", wiki: Lingyin_Temple}
+- {id: yongfu, name: Yongfu Temple, osm: w1104396361, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 12, roof: hip, tiles: black}, phases: [[328, 1860, whole], [2006, now, whole]],
+   built: "Founded in 328, rebuilt in 2006", text: "A temple on the slope west of Lingyin, founded in the same year.", wiki: Lingyin_Temple}
+- {id: lower-tianzhu, name: Lower Tianzhu Temple, at: [30.24050, 120.09880], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 16, height: 14, roof: hip, tiles: black}, phases: [[330, now, whole]],
+   built: "Founded in the 4th century, rebuilt many times", text: "The lowest of the three Tianzhu temples in the valley south of Lingyin, on the pilgrims' way.", wiki: West_Lake}
+- {id: middle-tianzhu, name: Middle Tianzhu Temple, osm: w664092579, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 16, height: 14, roof: hip, tiles: black}, phases: [[597, now, whole]],
+   built: "Founded in 597, rebuilt many times", text: "The middle one of the three Tianzhu temples, called Fajing.", wiki: West_Lake}
+- {id: upper-tianzhu, name: Upper Tianzhu Temple, osm: w1104396360, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 20, height: 18, roof: hip, eaves: 2, tiles: black, terrace: [1, 1, 2]}, phases: [[939, now, whole]],
+   built: "Founded in 939, rebuilt many times", text: "The highest of the three Tianzhu temples, devoted to Guanyin. Pilgrims came to it by boat on the canal from the north every spring.", wiki: West_Lake}
+- {id: shuangfeng, name: Twin Peaks Piercing the Clouds, at: [30.25190, 120.11780], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 7, depth: 7, height: 8, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699", text: "One of the Ten Scenes of West Lake, a view of the two peaks above the hills. The Kangxi emperor wrote its name on a stele here.", wiki: West_Lake}
+- {id: longjing, name: Hu Gong Temple at Longjing, at: [30.22330, 120.11470], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 10, height: 8, roof: gable, tiles: black}, phases: [[1762, now, whole]],
+   built: "The temple is older, its tea bushes known since the Qianlong emperor's visit of 1762",
+   text: "A temple among the tea gardens of Longjing, the Dragon Well, whose green tea is the best known of China. Eighteen of its bushes are said to be the emperor's.", wiki: Longjing_tea}
+
+# The north shore and Solitary Hill
+- {id: yue-fei, name: Yue Fei Temple, at: [30.25470, 120.12960], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 20, height: 16, roof: hip, eaves: 2, tiles: black, walls: red, terrace: [1, 1, 2]},
+   phases: [[1221, 1860, whole], [1923, now, whole]], built: "Founded in 1221, the present hall 1923",
+   text: "A temple for the general Yue Fei, who fought the Jin and was put to death in 1142 on the orders of his own court. He was cleared twenty years later and became a symbol of loyalty.", wiki: Yue_Fei_Temple}
+- {id: yue-fei-tomb, name: Tomb of Yue Fei, at: [30.25490, 120.12895], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 10, diameter: 10, height: 3.5, dome: true, kerb: 0.8}, phases: [[1163, now, whole]],
+   built: "1163", text: "A round mound on a ring of stone, where Yue Fei was buried again with honour. Iron figures of the four who betrayed him kneel before it.", wiki: Yue_Fei_Temple}
+- {id: baopu, name: Baopu Taoist Temple, osm: w975870012, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 12, height: 9, roof: gable, tiles: black, walls: earth}, phases: [[1350, now, whole]],
+   built: "On the site where Ge Hong is said to have made his elixirs in the 4th century, the halls of the Qing",
+   text: "A Taoist temple on Geling Hill, with yellow walls that wind along the slope like a dragon.", wiki: Ge_Hong}
+- {id: duanqiao-stele, name: Lingering Snow on the Broken Bridge, at: [30.26120, 120.14740], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 6, depth: 6, height: 7, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699", text: "One of the Ten Scenes of West Lake, at the east end of the Bai Causeway. In the legend of the White Snake, Bai Suzhen and Xu Xian meet on the bridge.", wiki: Broken_Bridge_(Hangzhou)}
+- {id: pinghu, name: Autumn Moon over the Calm Lake, at: [30.25475, 120.14125], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 10, height: 8, roof: gable, tiles: black}, phases: [[1699, now, whole]],
+   built: "1699", text: "One of the Ten Scenes of West Lake: a terrace over the water at the end of the Bai Causeway, for watching the moon.", wiki: West_Lake}
+- {id: travel-palace, name: Travelling palace on Solitary Hill, at: [30.25410, 120.13900], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 30, depth: 18, height: 13, roof: hip, tiles: yellow, walls: red, terrace: [1.5, 1, 3]}, phases: [[1705, 1861, whole]],
+   built: "1705 for the Kangxi emperor", text: "The palace where the Kangxi and Qianlong emperors stayed on their journeys to the south. It was gone by the end of the Qing, and its grounds are now Zhongshan Park.", wiki: West_Lake}
+- {id: wenlan, name: Wenlan Pavilion, at: [30.25330, 120.14020], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 13, roof: hip, storeys: 2, tiles: black}, phases: [[1783, 1861, whole], [1880, now, whole]],
+   built: "1782 to 1783, rebuilt 1880", text: "One of seven libraries built for the Complete Library of the Four Treasuries. The Taiping war scattered its books, and scholars of the city bought and copied them back.", wiki: Wenlan_Pavilion}
+- {id: xiling, name: Xiling Seal Art Society, at: [30.25560, 120.13600], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 10, height: 9, roof: gable, storeys: 2, tiles: black}, phases: [[1904, now, whole]],
+   built: "1904", text: "A society of seal carvers founded on the western end of Solitary Hill, with its pavilions and a small stone pagoda on the top.", wiki: Xiling_Seal_Engravers'_Society}
+- {id: huagang, name: Viewing Fish at Flower Harbour, at: [30.23240, 120.13540], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 7, depth: 7, height: 7, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699, the park 1952", text: "One of the Ten Scenes of West Lake, a garden of ponds with red carp at the south end of the Su Causeway.", wiki: West_Lake}
+- {id: sudi-stele, name: Spring Dawn at Su Causeway, at: [30.23125, 120.13955], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 6, depth: 6, height: 7, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699", text: "One of the Ten Scenes of West Lake, at the south end of the causeway that Su Shi built in 1090 from the mud dug out of the lake. Willows and peach trees line its 2.8 km.", wiki: West_Lake}
+- {id: quyuan, name: Lotus in the Breeze at Quyuan Garden, at: [30.25330, 120.13030], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 7, depth: 7, height: 7, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699", text: "One of the Ten Scenes of West Lake, where the Song court had a brewery whose yard grew lotus.", wiki: West_Lake}
+- {id: liulang, name: Orioles Singing in the Willows, at: [30.24320, 120.15470], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 7, depth: 7, height: 7, roof: pyramid, tiles: black}, phases: [[1699, now, whole]],
+   built: "The stele pavilion after 1699", text: "One of the Ten Scenes of West Lake, on the east shore where an imperial garden of the Song stood.", wiki: West_Lake}
+- {id: huxinting, name: Mid-Lake Pavilion, osm: w30086285, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 12, height: 11, roof: hip, storeys: 2, tiles: yellow}, phases: [[1552, now, whole]],
+   built: "1552, rebuilt several times", text: "A pavilion on an island in the middle of the lake, the oldest of its three islands.", wiki: West_Lake}
+- {id: santan, name: Three Pools Mirroring the Moon, at: [30.24100, 120.14070], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 8, height: 7, roof: gable, tiles: black}, phases: [[1607, now, whole]],
+   built: "The island 1607, the three stone lanterns in the lake 1621", text: "One of the Ten Scenes of West Lake: an island with a pond inside it, made from the mud of the lake, and three small stone pagodas standing in the water off its south side.", wiki: West_Lake}
+- {id: santan-lantern-1, name: Stone lantern of the Three Pools, at: [30.23930, 120.14080], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 1.4, height: 2.5, eaves: 1, style: dense, surface: grey, tiles: grey}, phases: [[1621, now, whole]],
+   built: "1621", text: "One of three small stone pagodas, hollow with five round holes, in which candles are lit at the mid-autumn festival.", wiki: West_Lake}
+- {id: santan-lantern-2, name: Stone lantern of the Three Pools, at: [30.23950, 120.14160], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 1.4, height: 2.5, eaves: 1, style: dense, surface: grey, tiles: grey}, phases: [[1621, now, whole]],
+   built: "1621", text: "One of three small stone pagodas in the water south of the island.", wiki: West_Lake}
+- {id: santan-lantern-3, name: Stone lantern of the Three Pools, at: [30.23920, 120.14000], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 1.4, height: 2.5, eaves: 1, style: dense, surface: grey, tiles: grey}, phases: [[1621, now, whole]],
+   built: "1621", text: "One of three small stone pagodas in the water south of the island.", wiki: West_Lake}
+- {id: zhejiang-library-gushan, name: Zhejiang Library on Solitary Hill, at: [30.25380, 120.14170], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 16, height: 12, style: brick, roof: hip}, phases: [[1912, now, whole]],
+   built: "1909 to 1912", text: "A library of red brick in the western style beside the Wenlan Pavilion, built to keep its books.", wiki: Zhejiang_Library}
+
+# The south shore
+- {id: jingci, name: Jingci Temple, osm: w445291616, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 26, height: 22, roof: hip, eaves: 2, tiles: black, walls: earth, terrace: [1.5, 1, 2]},
+   phases: [[954, 1860, whole], [1985, now, whole]], built: "954 by King Qian Chu, its halls rebuilt after 1980",
+   text: "A temple at the foot of Nanping Hill, facing the lake. Its evening bell, heard across the water, is one of the Ten Scenes of West Lake.", wiki: Jingci_Temple}
+- {id: nanping-bell, name: Bell tower of Jingci Temple, at: [30.23040, 120.14480], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 12, height: 15, roof: hip, storeys: 2, tiles: black, walls: earth}, phases: [[1986, now, whole]],
+   built: "1986, for a new bronze bell of ten tonnes", text: "It holds the bell of the Evening Bell at Nanping Hill.", wiki: Jingci_Temple}
+- {id: wansong, name: Wansong Academy, osm: w520937302, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 12, height: 10, roof: gable, tiles: black}, phases: [[1498, now, whole]],
+   built: "1498 in a former temple, rebuilt in 2000", text: "An academy on Wansong Ridge where the philosopher Wang Yangming taught. It is also said to be where Liang Shanbo and Zhu Yingtai met, the lovers of the butterfly legend.", wiki: West_Lake}
+- {id: guan-kiln, name: Guan kiln of the Southern Song at Jiaotanxia, osm: w518483126, turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: shed, width: 80, depth: 14, height: 5, spans: 8, face: brick}, phases: [[1150, 1276, whole], [1992, now, whole]],
+   built: "The kiln about 1150, the museum over it 1992", text: "A dragon kiln on the slope below Wuyun Hill that made the pale green porcelain of the court. A museum stands over its remains.", wiki: Guan_ware}
+- {id: bagua, name: Eight Trigram Field, at: [30.21330, 120.14770], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 6, depth: 6, height: 6, roof: pyramid, tiles: black}, phases: [[1140, now, whole]],
+   built: "In the Southern Song", text: "A field of eight sides around a round mound, where the emperor ploughed the first furrow each spring. The pavilion stands at its middle.", wiki: Song_dynasty}
+- {id: hupao, name: Hupao Spring, at: [30.20900, 120.12700], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 12, height: 10, roof: gable, tiles: black}, phases: [[819, now, whole]],
+   built: "The temple 819, its halls rebuilt in the Qing", text: "The spring of the Running Tiger, said to have been dug by two tigers for a monk. Its water, with Longjing tea, was thought the best in the land.", wiki: Hupao_Spring}
+
+# The Southern Song city
+- {id: hening, name: Hening Gate, at: [30.22920, 120.16620], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: gatehouse, width: 60, depth: 26, base: 10, height: 24, hall: [40, 16], tiles: black, walls: red, arches: 3}, phases: [[1138, 1287, whole]],
+   built: "In the Southern Song", text: "The north gate of the palace, from which the Imperial Way led north through the city. Officials entered the palace by it each morning.", wiki: Lin'an_Prefecture}
+- {id: lizheng, name: Lizheng Gate, at: [30.21720, 120.16620], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 70, depth: 28, base: 10, height: 26, hall: [46, 18], tiles: black, walls: red, arches: 3}, phases: [[1138, 1287, whole]],
+   built: "In the Southern Song", text: "The south gate of the palace, towards the river, through which the emperor went out to the great ceremonies.", wiki: Lin'an_Prefecture}
+- {id: daqing, name: Hall of Great Celebration, at: [30.22220, 120.16550], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 50, depth: 28, height: 24, roof: hip, eaves: 2, tiles: black, walls: red, terrace: [3, 2, 3]}, phases: [[1143, 1287, whole]],
+   built: "1143", text: "The great hall of the palace, where the court gathered on new year's day and for the emperor's birthday. One hall served under several names, as the ceremony needed.", wiki: Lin'an_Prefecture}
+- {id: chuigong, name: Hall of Hanging Robes, at: [30.22480, 120.16450], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 34, depth: 20, height: 18, roof: hip, tiles: black, walls: red, terrace: [2, 1, 3]}, phases: [[1138, 1287, whole]],
+   built: "1138", text: "The hall where the emperor held his daily audiences.", wiki: Lin'an_Prefecture}
+- {id: palace-houhua, name: Rear garden of the palace, at: [30.22000, 120.16050], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 14, depth: 10, height: 9, roof: pyramid, storeys: 2, tiles: green}, phases: [[1140, 1287, whole]],
+   built: "In the Southern Song", text: "Pavilions in the palace garden on the slope of Phoenix Hill, with a view over the river.", wiki: Lin'an_Prefecture}
+- {id: taimiao, name: Imperial Ancestral Temple, osm: w61232062, turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: dian, width: 60, depth: 22, height: 18, roof: hip, tiles: black, walls: red, terrace: [1.5, 1, 3]}, phases: [[1134, 1277, whole]],
+   built: "1134, enlarged several times", text: "Where the emperors of the Song made offerings to their ancestors. Its foundations were dug up in 1995 and are kept in a park.", wiki: Lin'an_Prefecture}
+- {id: deshou, name: Deshou Palace, at: [30.24780, 120.17270], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: dian, width: 36, depth: 20, height: 16, roof: hip, tiles: black, walls: red, terrace: [1.5, 1, 3]},
+   phases: [[1162, 1277, whole], [2022, now, whole, {kind: dian, width: 60, depth: 40, height: 12, roof: hip, tiles: black, walls: red}]],
+   built: "1162 for the retired emperor Gaozong, a museum over its remains in 2022",
+   text: "The palace of the retired emperors Gaozong and Xiaozong, the north palace of the city. Its remains are under a museum since 2022.", wiki: Lin'an_Prefecture}
+- {id: jingling, name: Jingling Palace, at: [30.27250, 120.16050], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 40, depth: 22, height: 18, roof: hip, eaves: 2, tiles: black, walls: red, terrace: [1.5, 1, 3]}, phases: [[1143, 1277, whole]],
+   built: "1143", text: "The shrine of the portraits of the Song emperors at the north end of the Imperial Way, where the court came four times a year.", wiki: Lin'an_Prefecture}
+- {id: taixue, name: Imperial Academy, at: [30.26280, 120.15880], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 30, depth: 16, height: 13, roof: hip, tiles: black, terrace: [1, 1, 2]}, phases: [[1142, 1277, whole]],
+   built: "1142", text: "The university of the state, founded again in the new capital, by Qiantang Gate. It took 300 students at first and 1,000 by 1148.", wiki: Taixue}
+- {id: prefecture, name: Office of Lin'an Prefecture, at: [30.24250, 120.15520], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 26, depth: 16, height: 12, roof: hip, tiles: black, terrace: [1, 1, 2]}, phases: [[1138, 1277, whole]],
+   built: "1138", text: "The seat of the prefect who governed the capital and its nine counties, near Qingbo Gate. Its foundations were found in 2000.", wiki: Lin'an_Prefecture}
+- {id: ministries, name: Three Departments and Six Ministries, at: [30.23400, 120.16620], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 40, depth: 20, height: 13, roof: hip, tiles: black, terrace: [1, 1, 2]}, phases: [[1138, 1277, whole]],
+   built: "In the Southern Song", text: "The offices of the government, just north of the palace along the Imperial Way.", wiki: Lin'an_Prefecture}
+- {id: qiantang-gate-song, name: Qiantang Gate, at: [30.26150, 120.15330], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 19, hall: [22, 12], tiles: black, walls: grey, arches: 1}, phases: [[1138, 1359, whole], [1359, 1913, whole]],
+   built: "In the Southern Song, kept by the Ming", text: "The north-west gate of the city, through which pilgrims went out to Lingyin and the Tianzhu temples. Its remains were found by the lake in 2008.", wiki: Hangzhou_City_Wall}
+- {id: yuhang-gate, name: Yuhang Gate, at: [30.27680, 120.16020], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 20, base: 9, height: 19, hall: [24, 12], tiles: black, walls: grey, arches: 1}, phases: [[1138, 1359, whole], [1359, 1913, whole]], earlier: [Yuhang Gate, 1359],
+   built: "In the Southern Song, called Wulin Gate from the Ming", text: "The north gate of the city, where the canal from the north came in. Fish from the canal came into the city by it.", wiki: Hangzhou_City_Wall}
+- {id: jiahui-gate, name: Jiahui Gate, at: [30.21580, 120.16900], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 18, hall: [22, 12], tiles: black, walls: grey, arches: 1}, phases: [[1158, 1359, whole]],
+   built: "1158", text: "The south gate of Lin'an, by the river below the palace.", wiki: Hangzhou_City_Wall}
+- {id: zhonghe-qiao, name: Wangxian Bridge, at: [30.24600, 120.16900], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 6, depth: 6, height: 6, roof: pyramid, tiles: black}, phases: [[1200, 1860, whole]],
+   built: "In the Southern Song", text: "A pavilion by the Salt Bridge Canal, the main waterway of the city, today's Zhonghe.", wiki: Lin'an_Prefecture}
+
+# The walled city of the Ming and the Qing
+- {id: city-god, name: City God Pavilion, osm: w399030896, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 30, height: 41.6, roof: hip, eaves: 2, storeys: 4, tiles: black, walls: red}, phases: [[2000, now, whole]],
+   built: "1998 to 2000", text: "A tower of seven storeys of eaves on Wushan, beside the old temple of the city god, from which one sees the lake on one side and the city on the other.", wiki: Hangzhou}
+- {id: city-god-temple, name: City God Temple, osm: w450602846, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 16, height: 12, roof: hip, tiles: black, walls: red}, phases: [[1380, 1861, whole], [2002, now, whole]],
+   built: "Early in the Ming, rebuilt in 2002", text: "The temple of Zhou Xin, an honest judge of the Ming, whom the city took as its god.", wiki: Hangzhou}
+- {id: confucius, name: Temple of Confucius, osm: w1034363571, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 15, roof: hip, eaves: 2, tiles: black, walls: red, terrace: [1.2, 1, 2]}, phases: [[1131, 1861, whole], [1870, now, whole]],
+   built: "The school of the prefecture since 1131, the Dacheng hall of the Qing", text: "The temple and school of the prefecture. It keeps steles of the Song with the classics in the hand of Gaozong.", wiki: Southern_Song_Stone_Classics}
+- {id: phoenix-mosque, name: Phoenix Mosque, osm: w515407401, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 13, roof: hip, tiles: black, walls: earth}, phases: [[1281, now, whole]],
+   built: "Founded in the Tang or the Song, the prayer hall rebuilt in 1281", text: "One of the oldest mosques of China, built for Muslim merchants. Its prayer hall of the Yuan has three brick domes under Chinese roofs.", wiki: Phoenix_Mosque}
+- {id: hu-qing-yu-tang, name: Hu Qing Yu Tang, osm: w516415152, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 30, height: 12, roof: gable, storeys: 2, tiles: black, walls: grey}, phases: [[1878, now, whole]],
+   built: "1874 to 1878", text: "The pharmacy of the banker Hu Xueyan at the foot of Wushan, behind a fire wall 60 metres long. It still sells medicine.", wiki: Hu_Qing_Yu_Tang}
+- {id: hu-xueyan, name: Former Residence of Hu Xueyan, osm: w489075428, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 20, height: 9, roof: gable, storeys: 2, tiles: black, walls: grey}, phases: [[1872, now, whole]],
+   built: "1872, restored in 2001", text: "The house and garden of Hu Xueyan, the richest merchant of his time, who went bankrupt in 1883.", wiki: Hu_Xueyan}
+- {id: governor, name: Office of the Governor of Zhejiang, at: [30.23690, 120.16890], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 26, depth: 14, height: 11, roof: hip, tiles: black, terrace: [1, 1, 2]}, phases: [[1370, 1912, whole]],
+   built: "Early in the Ming", text: "The seat of the governor of the province.", wiki: Zhejiang}
+- {id: fengshan-gate, name: Fengshan Water Gate, osm: w519606391, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, style: open, width: 24, depth: 14, base: 7, height: 8, tiles: grey, walls: grey, arches: 1}, phases: [[1359, now, whole]],
+   built: "1359", text: "The water gate that let the Zhonghe canal through the south wall. It is all that stands of the city walls.", wiki: Hangzhou_City_Wall}
+- {id: fengshan-land, name: Fengshan Gate, at: [30.22800, 120.16600], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 18, hall: [22, 12], tiles: grey, walls: grey, arches: 1}, phases: [[1359, 1930, whole]],
+   built: "1359 on the site of the palace's north gate", text: "The south gate of the city, called Zhengyang. People rode out of it to Phoenix Hill in spring.", wiki: Hangzhou_City_Wall}
+- {id: qingbo-gate, name: Qingbo Gate, at: [30.23820, 120.15440], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 32, depth: 18, base: 9, height: 17, hall: [20, 11], tiles: grey, walls: grey, arches: 1}, phases: [[1138, 1913, whole]],
+   built: "In the Southern Song", text: "The south-west gate, through which firewood and charcoal came into the city.", wiki: Hangzhou_City_Wall}
+- {id: yongjin-gate, name: Yongjin Gate, at: [30.25270, 120.15850], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 18, hall: [22, 12], tiles: grey, walls: grey, arches: 1}, phases: [[1138, 1913, whole]], earlier: [Fengyu Gate, 1359],
+   built: "In the Southern Song", text: "The west gate on the lake, where the boats for the lake waited.", wiki: Hangzhou_City_Wall}
+- {id: genshan-gate, name: Genshan Gate, at: [30.27820, 120.18150], turn: 45, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 18, hall: [22, 12], tiles: grey, walls: grey, arches: 1}, phases: [[1359, 1955, whole]],
+   built: "1359", text: "The north-east gate, by which silk came in for the weavers of the quarter inside.", wiki: Hangzhou_City_Wall}
+- {id: qingchun-gate, name: Qingchun Gate, at: [30.26020, 120.18300], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 36, depth: 20, base: 9, height: 19, hall: [24, 12], tiles: grey, walls: grey, arches: 1}, phases: [[1359, 1955, whole], [2008, now, whole]],
+   built: "1359, built again in 2008", text: "An east gate of the city. The new gate and a piece of wall hold a museum of the city walls.", wiki: Hangzhou_City_Wall}
+- {id: qingtai-gate, name: Qingtai Gate, at: [30.24700, 120.18200], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 32, depth: 18, base: 9, height: 17, hall: [20, 11], tiles: grey, walls: grey, arches: 1}, phases: [[1359, 1907, whole]],
+   built: "1359", text: "The east gate by which salt came in from the coast. The wall around it was taken down for the railway station.", wiki: Hangzhou_City_Wall}
+- {id: wangjiang-gate, name: Wangjiang Gate, at: [30.23800, 120.18050], turn: 120, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 32, depth: 18, base: 9, height: 17, hall: [20, 11], tiles: grey, walls: grey, arches: 1}, phases: [[1359, 1955, whole]],
+   built: "1359", text: "The south-east gate, through which vegetables came in from the fields outside.", wiki: Hangzhou_City_Wall}
+- {id: houchao-gate, name: Houchao Gate, at: [30.22900, 120.17260], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 34, depth: 20, base: 9, height: 18, hall: [22, 12], tiles: grey, walls: grey, arches: 1}, phases: [[1158, 1955, whole]],
+   built: "1158", text: "The gate for watching the tide, by which wine from Shaoxing came in after crossing the river.", wiki: Hangzhou_City_Wall}
+
+# The canal and the north
+- {id: fuyi, name: Fuyi Granary, osm: w514216466, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 70, depth: 50, height: 7, spans: 7, face: brick}, phases: [[1880, now, whole]],
+   built: "1880", text: "A granary by the canal that stored the rice brought in by boat. It is one of the sites of the Grand Canal on the World Heritage list.", wiki: Grand_Canal_(China)}
+- {id: xiangji, name: Xiangji Temple, osm: w514208336, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 18, height: 15, roof: hip, eaves: 2, tiles: black}, phases: [[978, 1861, whole], [2009, now, whole]],
+   built: "978, rebuilt in 2009", text: "A temple by the canal where boatmen and pilgrims from the north stopped on their way to the lake.", wiki: Grand_Canal_(China)}
+- {id: canal-museum, name: Beijing–Hangzhou Grand Canal Museum, osm: w424289940, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[2006, now, whole]],
+   built: "2006", text: "A museum of the canal by Gongchen Bridge, at its southern end.", wiki: Grand_Canal_(China)}
+
+# Today's city
+- {id: railway-station, name: Hangzhou railway station, osm: w306361951, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat},
+   phases: [[1907, 1997, early, {kind: hall, width: 60, depth: 20, height: 12, face: brick}], [1999, now, whole]],
+   built: "1907, rebuilt 1997 to 1999", text: "The station of the railway to Shanghai, inside the east wall at Qingtai Gate. People still call it the city station.", wiki: Hangzhou_railway_station}
+- {id: exhibition-hall, name: Zhejiang Exhibition Hall, osm: w27752370, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1970, now, whole]],
+   built: "1968 to 1970", text: "A hall built for exhibitions of Mao Zedong Thought, with a tower over its middle, on the north side of Wulin Square.", wiki: Wulin_Square}
+- {id: grand-theatre, name: Hangzhou Grand Theatre, osm: w626838819, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2004, now, whole]],
+   built: "2004", text: "An opera house of glass by the river, in the new city on the old flats.", wiki: Qianjiang_New_City}
+- {id: conference-center, name: Hangzhou International Conference Center, osm: w626838544, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: egg, width: 85, depth: 85, height: 85}, phases: [[2008, now, whole]],
+   built: "2008", text: "A golden ball 85 metres high on the river bank, with a hotel and halls for meetings.", wiki: Qianjiang_New_City}
+- {id: citizen-center, name: Hangzhou Citizen Center, osm: r4762996, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 85, wall: glass, roof: flat}, phases: [[2010, now, whole]],
+   built: "2010", text: "Six towers on a ring, joined at the top, with the city's government and library.", wiki: Qianjiang_New_City}
+- {id: raffles-north, name: Raffles City Hangzhou, at: [30.25180, 120.20820], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 34, height: 250, form: twisted}, phases: [[2016, now, whole]],
+   built: "2016", text: "Two twisted towers of 250 metres on the river front, joined by a base of shops.", wiki: Raffles_City_Hangzhou}
+- {id: raffles-south, name: Raffles City Hangzhou, at: [30.25060, 120.20900], turn: 315, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 40, depth: 34, height: 250, form: twisted}, phases: [[2016, now, whole]],
+   built: "2016", text: "The second of the two towers.", wiki: Raffles_City_Hangzhou}
+- {id: olympic-stadium, name: Hangzhou Olympic Sports Centre Stadium, osm: r8718531, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: nest, length: 330, width: 285, height: 60, field: [105, 68]}, phases: [[2018, now, whole]],
+   built: "2018", text: "A stadium of 80,000 seats under a roof of steel petals, called the Big Lotus. It held the Asian Games of 2023.", wiki: Hangzhou_Olympic_Expo_Center}
+- {id: expo-center, name: Hangzhou International Expo Center, osm: w582242842, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat}, phases: [[2016, now, whole]],
+   built: "2016", text: "The halls where the G20 summit met in 2016, with a garden on the roof.", wiki: 2016_G20_Hangzhou_summit}
+- {id: east-station, name: Hangzhou East railway station, osm: w533803773, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: glass, roof: flat}, phases: [[2013, now, whole]],
+   built: "2013", text: "The station of the fast trains, one of the largest of Asia.", wiki: Hangzhou_East_railway_station}
+- {id: zhijiang-campus, name: Hangchow University, at: [30.19470, 120.11980], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 16, height: 14, style: brick, roof: hip}, phases: [[1911, now, whole]],
+   built: "1911", text: "A college of American Presbyterian missions on the hills over the river, with halls of red brick. It is now a campus of Zhejiang University.", wiki: Hangchow_University}
+- {id: national-library, name: Zhejiang Library at Daxue Road, osm: w547363670, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1931, now, whole]],
+   built: "1931", text: "The provincial library of the Republic, in the western style.", wiki: Zhejiang_Library}
+- {id: sicheng, name: Sicheng Church, osm: w547406836, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1927, now, whole]],
+   built: "1927", text: "A Protestant church of grey brick near the lake shore.", wiki: Christianity_in_China}
+- {id: martyrs, name: Zhejiang Revolutionary Martyrs Memorial, osm: w484949590, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 12, depth: 6, height: 30}, phases: [[1990, now, whole]],
+   built: "1990", text: "A memorial to those who died in the revolutions and wars of the province, on the slope of Wushan.", wiki: Zhejiang}
+- {id: art-museum, name: Zhejiang Art Museum, osm: w420546406, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: tiles}, phases: [[2009, now, whole]],
+   built: "2009", text: "A museum of art under sloping roofs of glass and steel, at the foot of Yuhuang Hill by the lake.", wiki: Hangzhou}
+- {id: silk-museum, name: China National Silk Museum, osm: r8281187, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: tiles}, phases: [[1992, now, whole]],
+   built: "1992", text: "A museum of silk, which Hangzhou has woven since the Tang.", wiki: China_National_Silk_Museum}
+- {id: tea-museum, name: China National Tea Museum, osm: w161455677, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1991, now, whole]],
+   built: "1991", text: "A museum of tea among the tea gardens of Shuangfeng.", wiki: China_National_Tea_Museum}
+
+# Added after the first pass: shrines, tombs, inns and towers
+- {id: qianwang, name: Shrine of the Qian Kings, at: [30.24532, 120.15326], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 13, roof: hip, tiles: black, walls: red, terrace: [1, 1, 2]}, phases: [[1077, 1966, whole], [2003, now, whole]],
+   built: "1077, destroyed in the Cultural Revolution, built again in 2003",
+   text: "A shrine on the east shore of the lake to Qian Liu and the other kings of Wuyue, first called Biaozhong Guan.", wiki: Qian_Liu}
+- {id: qiu-jin, name: Tomb of Qiu Jin, at: [30.25361, 120.13417], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 4, depth: 4, height: 7}, phases: [[1981, now, whole]],
+   built: "1981, after her coffin had been moved twelve times since 1907",
+   text: "The grave of the writer and revolutionary Qiu Jin, beheaded by the Qing in 1907, at the south end of Xiling Bridge, with her statue on top.", wiki: Qiu_Jin}
+- {id: yu-qian, name: Tomb of Yu Qian, at: [30.23330, 120.12960], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 9, diameter: 9, height: 3, dome: true, kerb: 0.6}, phases: [[1459, now, whole]],
+   built: "1459, a shrine beside it in 1489, the tomb restored in 1982",
+   text: "The grave of the minister Yu Qian, a man of Qiantang who saved Beijing from the Mongols in 1449 and was put to death in 1457, at the foot of Santai Hill.", wiki: Yu_Qian}
+- {id: louwailou, name: Louwailou, at: [30.25425, 120.13840], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 16, height: 11, roof: hip, storeys: 2, tiles: black}, phases: [[1848, 1980, whole, {kind: dian, width: 16, depth: 10, height: 8, roof: gable, tiles: black}], [1980, now, whole]],
+   built: "1848, the present house in the 1980s",
+   text: "A restaurant on Solitary Hill by the lake, known for West Lake fish in vinegar.", wiki: Lou_Wai_Lou}
+- {id: hangzhou-museum, name: Hangzhou Museum, osm: w61232073, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[2001, now, whole]],
+   built: "2001", text: "The museum of the city's history, at the foot of Wushan.", wiki: Hangzhou}
+- {id: west-lake-museum, name: West Lake Museum, at: [30.24432, 120.15271], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 30, height: 6, style: concrete}, phases: [[2005, now, whole]],
+   built: "2005", text: "A museum of the lake, most of it under the ground, beside the Shrine of the Qian Kings.", wiki: West_Lake}
+- {id: fortune-west, name: Zhejiang Fortune Finance Center, osm: w626835682, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 258, wall: glass, roof: flat}, phases: [[2011, now, whole]],
+   built: "2007 to 2011, to a design by John Portman", text: "The west tower, 258 metres high, the tallest building of the city until 2017.", wiki: Qianjiang_New_City}
+- {id: fortune-east, name: Zhejiang Fortune Finance Center, osm: w626835683, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 188, wall: glass, roof: flat}, phases: [[2011, now, whole]],
+   built: "2007 to 2011", text: "The east tower, 188 metres high.", wiki: Qianjiang_New_City}
+- {id: huanglong, name: Yellow Dragon Sports Center, osm: r57180, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 36, wall: concrete, roof: flat}, phases: [[2000, now, whole]],
+   built: "1997 to 2000", text: "A stadium of 51,000 seats, its roof hung from two towers.", wiki: Huanglong_Sports_Center}
+- {id: gongyuan, name: Hangzhou High School, at: [30.26900, 120.16760], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 16, height: 12, style: brick, roof: hip}, phases: [[1908, now, whole]],
+   built: "1908", text: "A school built on the ground of the old examination hall of the province.", wiki: Hangzhou_High_School}
+- {id: xinxin, name: Xinxin Hotel, at: [30.25840, 120.14560], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 34, depth: 14, height: 16, style: brick, roof: hip}, phases: [[1913, now, whole]],
+   built: "1896 as the villa of He Baolin, an inn from 1909, named Xinxin in 1913",
+   text: "One of the first hotels of the western kind in Hangzhou, on Beishan Road by the lake.", wiki: Hangzhou}
+- {id: hangzhou-hotel, name: Hangzhou Hotel, at: [30.25930, 120.14100], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 90, depth: 18, height: 20, style: plaster, roof: hip}, phases: [[1956, now, whole]],
+   built: "1956", text: "A hotel for state guests on the north shore of the lake, today the Shangri-La.", wiki: Hangzhou}
+- {id: provincial-museum, name: Zhejiang Provincial Museum at Zhijiang, osm: w1393054074, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[2023, now, whole]],
+   built: "2023", text: "The new hall of the provincial museum in the hills by the Qiantang, under long tiled roofs.", wiki: Zhejiang_Provincial_Museum}
