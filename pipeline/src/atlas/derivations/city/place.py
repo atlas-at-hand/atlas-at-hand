@@ -207,6 +207,12 @@ KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=132
 # in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
 MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
 
+# West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
+# Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
+# the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
+# rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
+GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

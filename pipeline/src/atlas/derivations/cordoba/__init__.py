@@ -63,9 +63,9 @@ def cordoba(record: SourceRecord, _files, data_dir: Path, release: str) -> list[
         return [_cordoba(record, data_dir, data_dir / "web" / release)]
 
 
-def _heights(data_dir: Path) -> ground.Ground:
-    """IGN's squares stitched into one grid, since squares that only touch leave a seam half a cell wide between them."""
-    mdt = ign_mdt_cordoba
+def _heights(data_dir: Path, mdt=ign_mdt_cordoba) -> ground.Ground:
+    """IGN's squares stitched into one grid, since squares that only touch leave a seam half a cell wide between them.
+    `mdt` is the importer of a city's squares (Granada's reads its own)."""
     lock = city.lock(mdt.SOURCE_ID)
     cells = round(mdt.SIDE / mdt.STEP)
     whole = np.full((cells * mdt.COUNT, cells * mdt.COUNT), np.nan)
