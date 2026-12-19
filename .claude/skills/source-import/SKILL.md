@@ -443,3 +443,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-nepal-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
+- The features of the 26 km square are kept in `data/derived/kathmandu-osm-*.pickle` after the first reading, 186 MB.

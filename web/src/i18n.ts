@@ -265,6 +265,7 @@ const en = {
   'cityEnterText.gyeongju': 'See Seorabeol grow among its royal tombs into the capital of Silla, its temples and pagodas rise on a grid of blocks, and the city shrink to a walled town, up close.',
   'cityEnterText.budapest': 'See Aquincum, Buda and Pest grow on both banks of the Danube, up close.',
   'cityEnterText.jerusalem': 'See Jerusalem up close, from the town over the Gihon spring to the Old City and today.',
+  'cityEnterText.kathmandu': 'See the towns of the Kathmandu valley grow from the Licchavis to the three Malla cities, their temples rise in tiered roofs, and the city fill the valley, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

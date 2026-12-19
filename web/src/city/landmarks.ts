@@ -29,6 +29,7 @@ import { umayyad } from './damascus';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
+import { degah, shikhara, stupa } from './kathmandu';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -225,6 +226,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'qubba': return qubba(out, shape, look);
     case 'sepulchre': return sepulchre(out, shape, look);
     case 'hekhal': return hekhal(out, shape, look);
+    case 'degah': return degah(out, shape, look);
+    case 'stupa': return stupa(out, shape, look);
+    case 'shikhara': return shikhara(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

@@ -418,6 +418,19 @@ export type Shape =
       kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
       tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
     }
+  /**
+   * Kathmandu (kathmandu.ts). A Newar temple of `roofs` tiered roofs over a body of brick or white plaster, on a plinth `plinth` high in
+   * so many tiers; the top `gilt` roofs are of gilded copper, and an `open` one stands on posts at the ground. `body` is the side of
+   * its lowest storey, and `sides` 8 makes it octagonal.
+   */
+  | {
+      kind: 'degah'; width: number; depth: number; height: number; roofs: number; plinth?: [height: number, tiers: number]; body?: number;
+      gilt?: number; open?: boolean; sides?: 4 | 8; walls?: 'brick' | 'white';
+    }
+  /** A stupa: a white dome `diameter` across on terraces `base` wide and high, the gilded cube with painted eyes, and a spire up to `height`; or a mound of `grass`. */
+  | { kind: 'stupa'; diameter: number; height: number; base?: [side: number, height: number, tiers: number]; round?: boolean; grass?: boolean }
+  /** A stone tower that curves in to its top, with `storeys` floors of open pavilions around its foot, of terracotta where `brick`, plastered where `white`. */
+  | { kind: 'shikhara'; width: number; depth: number; height: number; storeys?: number; brick?: boolean; white?: boolean }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   | {
