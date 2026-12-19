@@ -334,6 +334,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Hungary from Geofabrik, as it was on 1 January 2026 (`hungary-260101.osm.pbf`, 306 MB). In the square of Budapest it has about 328,000 building outlines, all of the city, but only about 3,500 with `start_date` and 31,000 with `building:levels`. Around the city the Danube is six `water=river` areas, most without a name, with the islands as holes. The boulevards change their names at every square, so the rings in `geography.yaml` list each name and close the gaps with `close` lines. Bridges are `bridge=yes` ways with the bridge's name, apart from some railway bridges without one. The legion's fortress of Aquincum is `w373297159` and the Walls of Buda are `historic=city_wall` lines.
 
+
+### openstreetmap-denmark-2026
+
+- Denmark from Geofabrik, as it was on 1 January 2026 (`denmark-260101.osm.pbf`, 480 MB). Within about 13 km of Copenhagen's harbour it has 520,109 building outlines, all of the city, with 52,973 carrying `building:levels` and 26,975 `start_date`. About 38,000 are `allotment_house` huts and 17,000 sheds, which `copenhagen/modern.py` leaves out. The inner harbour lies inside the coastline, so `shores.sea` gives it. The lakes are `Peblinge Sø`, `Sankt Jørgens Sø` and `Sortedams Sø`, and Vestvolden is `r7540831`.
+- The Danish height model (DHM) and building register (BBR) on Dataforsyningen have open terms that allow this use, but each download needs a login and a token, so they were left out.
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.

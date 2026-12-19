@@ -170,6 +170,10 @@ export const CITIES = [
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
+  {
+    id: 'copenhagen', lat: 55.68, lon: 12.585, reach: 13_000,
+    home: { lat: 55.6770, lon: 12.5850, height: 3_400, tilt: 58, heading: -30 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

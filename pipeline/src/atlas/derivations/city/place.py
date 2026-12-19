@@ -134,6 +134,11 @@ PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 
+# Over the harbour between Slotsholmen and Holmen, so that the medieval town, Christianshavn, Frederiksstaden, the Kastellet
+# and the lakes lie on the finer ground in the middle, and the bridge quarters, Amager with the airport, Nordhavn and the
+# Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
+COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
