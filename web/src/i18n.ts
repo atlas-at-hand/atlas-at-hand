@@ -263,6 +263,7 @@ const en = {
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
   'cityEnterText.prague': 'See Prague grow around its castle and bridge on the Vltava, up close.',
   'cityEnterText.gyeongju': 'See Seorabeol grow among its royal tombs into the capital of Silla, its temples and pagodas rise on a grid of blocks, and the city shrink to a walled town, up close.',
+  'cityEnterText.venice': 'See Venice rise from the islands of its lagoon, from Roman Altinum to today, up close.',
   'cityEnterText.budapest': 'See Aquincum, Buda and Pest grow on both banks of the Danube, up close.',
   'cityEnterText.jerusalem': 'See Jerusalem up close, from the town over the Gihon spring to the Old City and today.',
   'cityEnterText.ayutthaya': 'See Ayutthaya up close, the island capital of Siam among its rivers and canals, before and after its fall in 1767.',
