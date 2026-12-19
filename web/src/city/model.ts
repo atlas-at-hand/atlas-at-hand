@@ -434,12 +434,16 @@ export type Shape =
     }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
+  /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
+  | { kind: 'campanile'; side: number; height: number; top: number; belfry?: number; attic?: number; spire?: 'pyramid' | 'cone' | 'onion' | 'flat'; stone?: boolean; copper?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
+      /** The height of the arcades along its foot. */
+      arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];

@@ -191,7 +191,13 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### istat-census-2011-lazio and tinitaly-1.1
 
 - The census counts residential buildings per period and section, not per house. The first period has no start.
-- TINITALY is bare ground in tiles that overlap by 50 m, named after their north-west corner.
+- TINITALY is bare ground in tiles of 50 km that overlap by 50 m, named after their south-west corner in UTM 32 (`w50070` starts at 5,000 km north and 700 km east). It has no heights over the water and over most of the lagoon's salt marshes (`derivations/venice/__init__.py` fills them).
+
+### openstreetmap-nord-est-2026
+
+- Geofabrik's extract of north-eastern Italy, for Venice. Its coastline follows only the outer edge of the lagoon's islands, so the Grand Canal and the canals inside them are `natural=water` areas (`water=canal`), and the lagoon also has areas of `water=lagoon`. The salt marshes (barene) are `natural=wetland` with `wetland=saltmarsh`, inside the sea; Venice's derivation makes them land.
+- Most bridges in Venice are several short ways of `highway=steps` and `footway` with one name, which join into one line.
+- The city's own open data (dati.venezia.it), with the building ages of the old city, sits behind a bot wall that answers scripts with an error page, so the atlas does not use it.
 
 ### copernicus-dem-glo-30
 

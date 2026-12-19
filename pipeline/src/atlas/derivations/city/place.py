@@ -134,6 +134,11 @@ PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 # of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
 GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
 
+# North of the Rialto in the lagoon, so that the city on its islands, Murano, the Lido and its inlet, Torcello and Burano,
+# Mestre and Porto Marghera on the mainland, and the Roman town of Altinum 11 km to the north all lie on its ground. The
+# story begins with Altinum, before anyone lived on the islands.
+VENICE = City("venice", 45.4500, 12.3400, first=-99)
+
 # On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
 # finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
 # river lies about 100 m up and János Hill to the west rises to 527 m.
