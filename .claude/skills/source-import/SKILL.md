@@ -533,6 +533,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-granada
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
+
 ### openstreetmap-ireland-2026
 
 - Geofabrik's extract of Ireland and Northern Ireland, as it was on 1 January 2026. Its old address answers with a redirect to `europe/ireland-and-northern-ireland/`, so the record names the new one. Dublin's 26 km square holds about 1.5 million features, and reading them the first time takes about 4 minutes. Of its buildings about a third have `building:levels`, a few hundred a `start_date` and about a thousand a `height`. The coastline comes up the Liffey to the East Link, and the river above it is a `water=river` area.

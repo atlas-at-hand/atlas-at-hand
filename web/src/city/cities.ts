@@ -260,6 +260,9 @@ export const CITIES = [
     // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
     id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
     home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
+  {
+    // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
     id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
     home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
   },

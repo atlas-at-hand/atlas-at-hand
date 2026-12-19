@@ -796,6 +796,7 @@ From the mud-walled town on the Ravi in 1000 to today in 31 stages: Anandapala o
 - **Left out:** old plans of the city, because no open map of them as lines or areas was found.
 - **Speed** on a Linux computer with a graphics card while the map turns over the walled city: 60 frames a second at a phone's size (1.5 ms and 1.5 million triangles in 1700, 2.3 ms and 2.3 million today) and on a large sharp screen (1.9 ms and 1.9 million in 1700, 2.4 ms and 3.1 million today). It has not been measured on an M1 or a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 3.5 minutes.
+
 ## The city of Dublin (2026-12-19)
 
 The capital of Ireland on the Liffey, from the river mouth in 1000 BCE to today in 31 stages: the ford of Áth Cliath, the monastery by the black pool, the longphort of 841, the expulsion of 902 and the return of 917, the Norse trading town and Clontarf, Christ Church, Strongbow, the castle, the walls on the quays, the Black Death, Silken Thomas, Trinity College, Cromwell, Ormond's city, the Royal Hospital, the Parliament House, the Wide Streets Commission, the Custom House, the Act of Union, the railway to Kingstown, the Famine, the townships, the Lockout, the Easter Rising, independence and civil war, the new skyline of the 1960s, Wood Quay and the docks, and today.
