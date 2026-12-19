@@ -55,6 +55,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "khmer",
          "motherland", "rainbow",
          "degah", "stupa", "shikhara",
+         "sahel",
+         "niche", "tianshu",
          "hittite"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -63,6 +65,7 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "kondo", "shinden", "kairo", "iwan", "talar", "umayyad", "domed", "jamaa", "riad", "tannery",
          "ubosot", "prasat", "mezquita",
          "khmer",
+         "sahel",
          "hittite"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
@@ -78,6 +81,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "ubosot": 4, "chedi": 3, "prang": 4, "prasat": 4,
           "khmer": 6,
           "degah": 3, "stupa": 4, "shikhara": 3,
+          "sahel": 4,
           "hittite": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
