@@ -749,14 +749,26 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
 at Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/machu_picchu/` are the atlas's own.
 
+The houses, streets, ponds, walls and trees of Hattusa (`hattusa/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The lines of the city walls and the
+places of the buildings of Büyükkale follow plans by Klaus-Peter Simon on
+Wikimedia Commons ("Hattusa Plan 01.jpg" to "Hattusa Plan 04.jpg" and
+"Büyükkale Plan.jpg"), CC BY-SA 3.0, changed: traced and set on the ground. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the years of today's houses from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/hattusa/`
+are the atlas's own, under CC BY-SA 4.0.
+
 The houses, streets, rivers, canal, forts and trees of Washington (`washington/`
 in a release) are derived from OpenStreetMap, under the Open Database License,
 and so are these. The years and storeys of today's buildings in the District of
 Columbia come from "Historic Data on DC Buildings" of the DC Office of Planning,
 Historic Preservation Office, collected by Brian Kraft, from Open Data DC (CC BY
-4.0), changed. The
-heights of the ground come from the 3D Elevation Program of the U.S. Geological
-Survey, which is in the public domain. The years and heights of the houses
+4.0), changed. The heights of the ground come from the 3D Elevation Program of
+the U.S. Geological Survey, which is in the public domain. The years and heights of the houses
 beyond the District come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
 outlines in `content/washington/` are the atlas's own.
