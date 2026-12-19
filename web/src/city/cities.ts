@@ -207,6 +207,15 @@ export const CITIES = [
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
   {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Dnieper in the east, with the Lavra on the left, Saint Michael's and Saint Sophia on the hills ahead and Podil on the right.
+    id: 'kyiv', lat: 50.448, lon: 30.53, reach: 13_000,
+    home: { lat: 50.4500, lon: 30.5480, height: 3_800, tilt: 59, heading: 260 },
+  },
+  {
     // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
     // the hills of Lingyin behind.
     id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
