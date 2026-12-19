@@ -318,6 +318,11 @@ export const CITIES = [
     home: { lat: -13.1668, lon: -72.5441, height: 1_100, tilt: 60, heading: 335 },
   },
   {
+    // From the north-west over the Lower City and the Great Temple, up to Büyükkale and the Upper City with Yerkapı on its crest.
+    id: 'hattusa', lat: 40.017, lon: 34.618, reach: 13_000,
+    home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
+  },
+  {
     // From over the Upper Bay, with the Battery and Lower Manhattan in front, Brooklyn Heights on the right and Midtown behind.
     id: 'new_york', lat: 40.725, lon: -73.999, reach: 13_000,
     home: { lat: 40.6880, lon: -74.0230, height: 4_200, tilt: 60, heading: 28 },

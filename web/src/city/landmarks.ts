@@ -38,6 +38,7 @@ import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { hittite } from './hattusa';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -253,6 +254,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'niche': return niche(out, shape, look);
     case 'tianshu': return tianshu(out, shape);
     case 'wasi': return wasi(out, shape, look);
+    case 'hittite': return hittite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'setback': return setback(out, shape);
     case 'liberty': return liberty(out, shape);
     case 'outline': return outline(out, shape, look, landmark);

@@ -284,6 +284,11 @@ QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, d
 # 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
 MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
 
+# Between the Great Temple and Büyükkale, so that the Lower City, the Upper City with the Sphinx Gate, Büyükkaya, the rock
+# sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
+# 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
+HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
+
 # Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
 # to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
 # the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
