@@ -268,6 +268,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
 
+### openstreetmap-jiangsu-2026
+
+- The province of Jiangsu from Geofabrik, as it was on 1 January 2026. It draws the whole ring of Nanjing's Ming walls as `historic=citywalls` lines without `barrier`, and the parts that stand as `barrier=city_wall` lines, so what was pulled down is the ring less what stands (`ming_walls` in `derivations/nanjing/__init__.py`). The `barrier=city_wall` at Pukou across the river (`w161968059`) is a modern copy. The Yangtze is two relations of riverbank (`r2538928` upstream and `r2562596` downstream).
+
 ### openstreetmap-south-korea-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.27 GB. It has fewer than half of the houses in Seoul's box, so the houses come from Overture.
@@ -420,6 +424,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 - Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
 - Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
+- Around Nanjing (`overture-nanjing-2026`) 180,480 outlines come from Shi and others (2023) and 51,751 from OpenStreetMap.
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.

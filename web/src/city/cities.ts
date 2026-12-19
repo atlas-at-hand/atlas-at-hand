@@ -251,6 +251,11 @@ export const CITIES = [
     id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
     home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
   },
+  {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
