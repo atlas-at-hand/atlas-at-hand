@@ -1,0 +1,11 @@
+# Córdoba
+
+The city of Córdoba: `uv run atlas derive cordoba`, after fetching `openstreetmap-andalucia-2026`, `catastro-buildings-cordoba-2026`, `ign-mdt05-cordoba`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. The middle lies 1.8 km west of the Great Mosque, so that the 13 km around it hold the old town, the suburbs of the caliphate, Madinat al-Zahra and the foot of the Sierra Morena.
+
+Today's buildings in the municipality are the Spanish cadastre's, with the year it gives each and the floors of their parts, read by `derivations/madrid/modern.py` as for Madrid. Beyond the municipality they come from OpenStreetMap, with years and heights from GHSL. The ground is IGN's MDT05, stitched from 5 km squares like Madrid's (`importers/ign_mdt_cordoba.py`).
+
+`content/cordoba/geography.yaml` has the walled `towns` of the medina and the Axerquía, the suburbs of the 9th and 10th centuries with the years they lasted, the town of Madinat al-Zahra, the `villages`, the extent of the city in `later` years, the squares, the `gardens` of the mosque's court, the palaces and Madinat al-Zahra, the `huertas` by the river, the `olives`, the woods of the `sierra`, the walls, the bridges and the old roads. `landmarks.yaml` places the parts of the Great Mosque in today's outline from the lengths of each enlargement.
+
+In `derivations/cordoba/`, `__init__.py` runs the steps and reads the ground, `modern.py` gives today's buildings their looks (whitewashed houses with a patio, brick blocks of the 1950s to 1970s, later flats), `fabric.py` makes the houses before ours, and `trees.py` the orange trees of the courts and patios, the orchards, the olive groves, the holm oaks of the sierra and the trees along the river. The prayer halls of the mosque, its minaret and bell tower, and the water wheel of the Albolafia are drawn by `web/src/city/cordoba.ts`.
+
+What is estimated: the extent of the suburbs and their years, the line of the walls away from their remains, the Umayyad Alcázar, the circus and the forum, the plans of the buildings of Madinat al-Zahra other than the Salón Rico and their places to about 30 metres, the orientation of the cathedral's nave, the gardens and orchards, and every house before the 20th century.

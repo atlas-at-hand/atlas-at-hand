@@ -1,0 +1,7 @@
+# Angkor
+
+The city of Angkor, with Hariharalaya before it and Siem Reap after it: `uv run atlas derive angkor`, after fetching `openstreetmap-cambodia-2026`, `overture-angkor-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`.
+
+`content/angkor/geography.yaml` has the barays, moats and ponds with the years they held water (`osm` areas, smaller by `inset` where OpenStreetMap's area holds the banks, or an `area` drawn by hand), the `hills` whose height stays when the forest is taken off, the zones of the medieval city (`settled`, with mounds on a `grid` of blocks or in `scatter`ed groups, and the share lived on in each year), Siem Reap's outlines through time (`town`), the laterite walls, and the causeways and avenues. `landmarks.yaml` draws the temples with the kind `khmer` (`web/src/city/angkor.ts`): terraces in steps, galleries, towers, walls, halls and rows of small towers, and `overgrown: true` puts the forest's great trees into a temple.
+
+In `derivations/angkor/`, `waters.py` makes the water of each time, `relief.py` the bare ground from Copernicus's model of the surface, whose forest stands 20 to 40 m high and which `terrain.bare` does not remove, `fabric.py` the houses on mounds before ours and the villages after the court left, `modern.py` today's from Overture, most of them Google's, and `trees.py` the forest that grew back, the sugar palms and the trees of the gardens.
