@@ -237,6 +237,11 @@ export const CITIES = [
     home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
   },
   {
+    // From over the Bagmati south of the old city, with Kathmandu's Durbar Square in front, Patan behind on the right and Swayambhu on the left.
+    id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
+    home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
+  },
+  {
     // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
     id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
     home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
