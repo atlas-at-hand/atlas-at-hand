@@ -203,6 +203,11 @@ TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 # lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
 KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
 
+# South of the old town, so that its mosques lie on the finer ground 1.5 to 3 km north of the middle, the port of Kabara
+# on its channel 5.5 km to the south, and the Niger at Korioumé 10 km to the south. The town began as a camp of the
+# Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
+TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

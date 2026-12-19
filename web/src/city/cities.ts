@@ -241,6 +241,11 @@ export const CITIES = [
     id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
     home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
   },
+  {
+    // From over the airport's side in the south, with the old town and its three mosques in front and the dunes behind.
+    id: 'timbuktu', lat: 16.755, lon: -3.003, reach: 13_000,
+    home: { lat: 16.7625, lon: -3.0075, height: 2_600, tilt: 58, heading: 0 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
