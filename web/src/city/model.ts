@@ -457,6 +457,10 @@ export type Shape =
       halls?: [x: number, y: number, width: number, depth: number, high: number][];
       small?: [side: number, high: number, gap: number];
     }
+  /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
+  | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
+  /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
+  | { kind: 'rainbow'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
