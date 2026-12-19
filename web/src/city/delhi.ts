@@ -134,7 +134,7 @@ export function minar(out: Solids, { diameter, height, top, storeys, marble = 0,
 
 /** A tomb under a dome on a platform: square, octagonal or a square with its corners cut, with arched portals, kiosks and corner towers. */
 export function mausoleum(out: Solids, shape: Of<'mausoleum'>, look: Look): void {
-  const { side, height, plan = 'square', dome: cap, plinth, chhatris = 0, verandah, colour = 'red', towers, sloped } = shape;
+  const { side, height, plan = 'square', dome: cap, plinth, chhatris = 0, verandah, colour = 'red', towers, sloped, minarets } = shape;
   const ruin = look === 'ruin';
   const base = stoneOf(colour, MATERIAL.blocks);
   const stone = ruin ? tinted(base, [Math.min(255, base.colour[0] - 14), base.colour[1] - 10, base.colour[2] - 6]) : base;
@@ -172,6 +172,11 @@ export function mausoleum(out: Solids, shape: Of<'mausoleum'>, look: Look): void
       out.round(x, y, floor - 2, towers, 2.6, 2.3, patterned(stone, MATERIAL.recessed, 2.2, 5), 8);
       if (!ruin) chhatri(out, x, y, towers, 3.6, stone);
     }
+  }
+  if (minarets && plinth && !ruin) {
+    // Minarets that stand apart from the tomb, at the corners of its platform, as at the Taj Mahal.
+    const inset = plinth[0] / 2 - 4;
+    for (const [x, y] of rectangle(0, 0, inset * 2, inset * 2)) tower(out, x, y, floor, minarets, stone);
   }
 }
 
