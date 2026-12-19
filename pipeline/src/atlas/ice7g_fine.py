@@ -31,7 +31,7 @@ from affine import Affine
 from scipy import ndimage
 
 from atlas.fetch import load_lock, raw_path
-from atlas.grids import mean_blocks
+from atlas.grids import mean_blocks, round_on_globe
 from atlas.importers import ice7g_na
 from atlas.masks import despeckle
 from atlas.paths import SOURCES_DIR
@@ -76,9 +76,8 @@ class Fine:
 
 
 def interpolate(field: np.ndarray, data: ice7g_na.Slice) -> np.ndarray:
-    """Bilinear from the model's cell centres, then rounded with a Gaussian, across 180 degrees too."""
-    fine = interpolate_to_grid(field, data.lat, data.lon, SHAPE)
-    return ndimage.gaussian_filter(fine, ROUND_CELLS, mode=("nearest", "wrap"))
+    """Bilinear from the model's cell centres, then rounded with a Gaussian as wide east to west as north to south."""
+    return round_on_globe(interpolate_to_grid(field, data.lat, data.lon, SHAPE), ROUND_CELLS)
 
 
 @dataclass(frozen=True)

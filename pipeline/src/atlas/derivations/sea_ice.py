@@ -14,13 +14,13 @@ from pathlib import Path
 import numpy as np
 from affine import Affine
 from rasterio.warp import Resampling, reproject
-from scipy import ndimage
 from scipy.ndimage import distance_transform_edt, label
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values
 from atlas.chronology import bp_to_astronomical
 from atlas.derivations.common import product_common, publish, resolution_m, write_grid
 from atlas.fetch import SourceLock, load_lock, raw_path
+from atlas.grids import round_on_globe
 from atlas.importers import glomap, sea_ice_index
 from atlas.paths import SOURCES_DIR
 from atlas.sources import SourceRecord, get_source
@@ -108,18 +108,7 @@ def glacial_share(path: Path) -> tuple[np.ndarray, np.ndarray]:
     upper = north.lat[:, None] > 0
     share = interpolate_to_grid(np.where(upper, north.fraction, south.fraction), north.lat, north.lon, SHAPE)
     land = np.roll(~np.where(upper, north.sea, south.sea)[::-1], 180, axis=1)
-    return round_cells(share), np.kron(land, np.ones((4, 4), bool))
-
-
-def round_cells(share: np.ndarray) -> np.ndarray:
-    """Round GLOMAP's cells: bilinear alone leaves their edges as steps where the fraction goes from none to all in one cell.
-
-    The Gaussian is as wide in kilometres east to west as north to south, so it reaches across more cells near the poles.
-    """
-    share = ndimage.gaussian_filter1d(share, ROUND_CELLS, axis=0, mode="nearest")
-    lat = 90 - (np.arange(SHAPE[0]) + 0.5) * 180 / SHAPE[0]
-    across = np.minimum(ROUND_CELLS / np.cos(np.radians(lat)), SHAPE[1] / 8)
-    return np.stack([ndimage.gaussian_filter1d(row, sigma, mode="wrap") for row, sigma in zip(share, across, strict=True)])
+    return round_on_globe(share, ROUND_CELLS), np.kron(land, np.ones((4, 4), bool))
 
 
 def write_snapshot(out: Path, name: str, share: np.ndarray, land: np.ndarray, tags: dict[str, str]) -> dict[str, str]:

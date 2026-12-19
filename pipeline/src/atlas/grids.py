@@ -49,3 +49,17 @@ def mean_blocks(grid: np.ndarray, factor: int) -> np.ndarray:
     rows, cols = grid.shape
     blocks = grid.reshape(rows // factor, factor, cols // factor, factor)
     return blocks.mean(axis=(1, 3), dtype=np.float64).astype(np.float32)
+
+
+def round_on_globe(grid: np.ndarray, sigma: float) -> np.ndarray:
+    """A Gaussian of `sigma` cells north to south, and as many kilometres east to west, on a grid north up from 180°W.
+
+    Near the poles the east-to-west Gaussian reaches across more cells, up to an eighth of the globe, so a model's
+    1-degree cells, which are tall and thin there, are rounded alike both ways.
+    """
+    from scipy import ndimage
+
+    rounded = ndimage.gaussian_filter1d(grid, sigma, axis=0, mode="nearest")
+    lat = 90 - (np.arange(grid.shape[0]) + 0.5) * 180 / grid.shape[0]
+    across = np.minimum(sigma / np.cos(np.radians(lat)), grid.shape[1] / 8)
+    return np.stack([ndimage.gaussian_filter1d(row, s, mode="wrap") for row, s in zip(rounded, across, strict=True)])
