@@ -42,6 +42,8 @@ QUAYS = 1800
 # Metres around a drained loch whose ground lies level with it, so that no slope shows through its water's edge, and
 # the metres beyond over which the bank rises smoothly to today's ground.
 LEVEL, BANK = 20, 80
+# Metres above the sea above which water is a loch that lies at its own height: the Nor' Loch and the Burgh Loch.
+LOCHS = 20
 # Metres beyond the drawn outlines of the town that a street block it reached may reach.
 SPILL = 150
 
@@ -110,6 +112,18 @@ def levelled(grid: np.ndarray, half: float, lochs: list[BaseGeometry]) -> np.nda
         rise = np.clip(ndimage.distance_transform_edt(~inside) * step / BANK, 0, 1)
         out = level + (out - level) * rise * rise * (3 - 2 * rise)
     return out
+
+
+def trees_on_land(planted: np.ndarray, dry: moscow_waters.Dry) -> np.ndarray:
+    """Trees, as rows of x, y, height, kind, first and last year, that wait until the loch or the sea over their ground
+    is gone."""
+    since = np.full(len(planted), -100_000)
+    for until, shape in dry.ages:
+        wet = shapely.contains_xy(shape, planted[:, 0], planted[:, 1])
+        since = np.where(wet, np.maximum(since, until), since)
+    out = planted.copy()
+    out[:, 4] = np.maximum(out[:, 4], since + 5)
+    return out[out[:, 5] - out[:, 4] >= 6]
 
 
 def valley_bridges(geography: dict, features: list[Feature]) -> list[dict]:
@@ -202,11 +216,11 @@ def _edinburgh(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # Arthur's Seat and the crags are grass, gorse and rock, without the trees of a park.
     bare = shapely.union_all([place.plane(f.shape) for f in features if f.id in geography["bare"] and f.shape.geom_type.endswith("Polygon")])
     wooded = [(piece, dense) for shape, dense in green for piece in place.polygons(shape.difference(bare)) if piece.area > 300]
-    planted = trees.plant(wooded, avenues, geography, water, houses + city.taken_land(taken), yards)
+    planted = trees_on_land(trees.plant(wooded, avenues, geography, water, houses + city.taken_land(taken), yards), dry)
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": True, "shores": earlier,
+        "names": NAMES, "sea": True, "sea_below": LOCHS, "shores": earlier,
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], first_sea.buffer(4)), *new, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }

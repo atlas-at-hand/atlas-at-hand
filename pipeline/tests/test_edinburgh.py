@@ -116,3 +116,11 @@ def test_the_town_reaches_a_street_block_whole():
     assert inside == outside and 1850 <= inside < 1880
     assert modern.reached_years(rows, growth, [])[1] is None
     assert fabric.in_town([block, shapely.box(300, 0, 400, 50)], place.area(area(-200, -100, 20, 100))) == [block]
+
+
+def test_trees_wait_until_the_loch_over_them_is_gone():
+    geography = {"fills": [{"name": "Loch", "from": 1460, "year": 1740, "area": area(-300, -200, 300, 0)}]}
+    dry = edinburgh.moscow_waters.Dry(waters.waters(geography, SEA, []))
+    planted = np.array([[0, -100, 10, 0, 1000, 1950], [0, 500, 10, 0, 1000, 1950], [0, -100, 10, 0, 1000, 1742]], float)
+    out = edinburgh.trees_on_land(planted, dry)
+    assert out[:, 4].tolist() == [1745, 1000] and len(out) == 2
