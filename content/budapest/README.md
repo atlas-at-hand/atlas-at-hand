@@ -1,0 +1,7 @@
+# Budapest
+
+The city of Budapest: `uv run atlas derive budapest` (about 5 minutes), after fetching `openstreetmap-hungary-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. OpenStreetMap gives today's houses, streets, parks and the Danube, the Copernicus model of roofs gives the ground, and GHSL gives the years and mean heights of each hectare built after 1975.
+
+`content/budapest/geography.yaml` has the three `rings` that today's boulevards close with the Danube (the Inner City, the Grand Boulevard and the Hungária ring; `close` fills a gap between two streets), the `growth` of the towns by year in those rings and in drawn areas, the Roman and medieval settlements in `early`, the villages around, the Danube's old `channels`, the `banks` where the river was wider before its quays, the waters `dug` later, the walls of the legion, Buda and Pest, and the years of each bridge in `bridge_years`, with two spans for the bridges blown up in 1944 and 1945.
+
+In `derivations/budapest/`, `modern.py` gives today's houses their years by ring, floors and GHSL, and their looks. `fabric.py` lays out the Roman, medieval and Ottoman houses of `early`, the houses along today's streets before the tenements, and the villages. `waters.py` widens the river before its quays, `bridges.py` takes today's bridges from OpenStreetMap, and `trees.py` plants the parks, woods, gardens and orchards. The Chain Bridge and the Elisabeth Bridge are landmarks with their towers and chains.

@@ -170,6 +170,11 @@ export const CITIES = [
     id: 'venice', lat: 45.45, lon: 12.34, reach: 13_000,
     home: { lat: 45.4230, lon: 12.3420, height: 3_600, tilt: 58, heading: -10 },
   },
+  {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
