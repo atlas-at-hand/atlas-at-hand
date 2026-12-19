@@ -4,7 +4,8 @@
 
 import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Look, Shape } from './model';
-import { rectangle, type Solids } from './solids';
+import { ragged } from './ruins';
+import { dice, rectangle, type Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 type Flat = readonly [number, number];
@@ -55,7 +56,20 @@ export function ubosot(out: Solids, { width, depth, height, tiers = 2, base = 1.
   const walls = wallOf(wall);
   out.box(0, 0, width + (gallery ? 2 : 1), depth + porch + 1, -1.5, base, BASE);
   if (look === 'ruin') {
-    out.box(0, -porch / 2, width * 0.8, depth * 0.8, base, base + 2.5, S.brick, null);
+    // What fire and brick robbers leave of a hall: its walls broken to between a fifth and two thirds of the eaves, and the
+    // stumps of the pillars that carried the roof in two rows inside, on the platform.
+    const [w, d] = [width * 0.86, depth * 0.92];
+    const top = base + Math.max(3.5, (height - base) * 0.38);
+    ragged(out, rectangle(0, -porch / 2, w, d), base, base + (top - base) * 0.65, S.brick, 1.2, Math.round(width * 7 + depth));
+    const random = dice(Math.round(width * 13 + depth * 3));
+    const rows = Math.max(3, Math.round(d / 4.5));
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < rows; k++) {
+        if (random() < 0.15) continue;
+        const y = -porch / 2 - d / 2 + (d * (k + 0.5)) / rows;
+        out.round((side * w) / 4, y, base, base + (top - base) * (0.25 + random() * 0.75), 0.55, 0.5, S.brick, 8);
+      }
+    }
     return;
   }
   // The body is narrower where a gallery runs around it, and its eaves lie at about two fifths of the height.
