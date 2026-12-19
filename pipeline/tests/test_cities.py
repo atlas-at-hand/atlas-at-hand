@@ -32,6 +32,7 @@ from atlas.derivations.cairo import mosques as cairo_mosques
 from atlas.derivations.cairo import river
 from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
+from atlas.derivations.agra import river as agra_river
 from atlas.derivations.delhi import mosques as delhi_mosques
 from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.isfahan import fabric as isfahan_fabric
@@ -633,3 +634,14 @@ def test_a_city_with_silt_in_its_land_picture_draws_it():
         passes = any("silt=" in f.read_text() for f in (REPO / "pipeline/src/atlas/derivations" / city.id).rglob("*.py"))
         sets = re.search(r"^\s*silt:\s*1\b", (REPO / "web/src/city/grounds" / f"{city.id}.ts").read_text(), re.M) is not None
         assert passes == sets, city.id
+
+
+def test_the_fuller_yamuna_of_agra_stops_at_the_walls_on_its_bank():
+    with place.visit(place.AGRA):
+        geography = {"river": {"wider": 30, "until": 1874, "banks": []}}
+        water = shapely.box(-100, -2000, 100, 2000)
+        fort = shapely.box(100, -50, 300, 50)
+        waters = agra_river.waters(geography, water, water, fort)
+        (until, old), (later, now) = waters.ages
+        assert until == 1874 and later > until and now.equals(water)
+        assert old.contains(shapely.Point(115, 500)) and not old.intersects(fort)
