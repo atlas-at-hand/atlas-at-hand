@@ -166,6 +166,11 @@ export const CITIES = [
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
   {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
     // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
     id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
