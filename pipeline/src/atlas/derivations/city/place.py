@@ -203,6 +203,10 @@ TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 # lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
 KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
 
+# Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
+# in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
+MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+
 # At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.

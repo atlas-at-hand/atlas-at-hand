@@ -148,6 +148,10 @@ const STYLES: Style[] = [
   // roofs of curved tiles)
   style(MATERIAL.windows, 2.6, 3.3, some('#b4573f', '#a64d3a', '#c86f52', '#d9a35f', '#e0b48c', '#d99a86', '#e8d9bd', '#c98a6e', '#b9785c', '#ecdcc8'),
     { tiled: 92, roofs: some('#b06a4c', '#a65f45', '#bb7656', '#9c5c46', '#b88262', '#a8705a'), flats: some('#b5a48c', '#a8977f', '#c0ae94') }),
+  // marrakshi (the houses of Marrakesh: rammed earth and brick under lime plaster in the city's red ochre and pink, blind to
+  // the lane but for a door and a few small windows, under flat terraces)
+  style(MATERIAL.windows, 4.8, 3.5, some('#c47e62', '#bb7459', '#cd8b6e', '#d29a7c', '#b96f55', '#c8866a', '#d8a68a', '#ae6a52'),
+    { flats: some('#c09078', '#b4856e', '#ca9c84', '#a87c66') }),
   // harled, ashlar (the tall lands of Edinburgh's Old Town, rubble under lime harl of pale buff and grey, under slate and
   // red pantiles; and the grey-buff sandstone of its New Town, tenements and villas, under slate)
   style(MATERIAL.windows, 2.4, 2.9, some('#cfc6b2', '#c4baa4', '#d8d0bf', '#b9ae98', '#ccb994', '#a89f90', '#d6c9ab'),
