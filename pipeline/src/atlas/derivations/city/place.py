@@ -174,6 +174,11 @@ ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 # the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
 KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
 
+# On the Yamuna between Agra Fort and the Taj Mahal, so that the fort, the Taj, Itimad-ud-Daulah and the gardens of the east
+# bank lie on the finer ground in the middle, and Akbar's tomb at Sikandra 8 km to the west, the cantonment in the south and
+# Dayal Bagh in the north on the rest. Fatehpur Sikri lies 36 km to the west, beyond it. The plain lies about 170 m up.
+AGRA = City("agra", 27.1840, 78.0300, base=170.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

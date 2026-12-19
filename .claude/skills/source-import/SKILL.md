@@ -479,3 +479,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-cambodia-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Angkor the moats, the West Baray and most ponds are areas; the dry barays are areas of `historic=archaeological_site` that hold their banks too, so `content/angkor/geography.yaml` makes them smaller by an `inset`. The walls of Angkor Thom, the royal palace, Angkor Wat and the temples of Jayavarman VII are lines with `historic=citywalls` or `barrier=city_wall`, named by their numbers there. The forest of the park is barely mapped, so the trees come from the model of the surface.
+
+### openstreetmap-india-central-2026
+
+- India's central zone from Geofabrik, as it was on 1 January 2026, for Agra. The northern zone stops short of Agra, though both hold Uttar Pradesh in part, so check which zone holds a city's whole square. Around Agra it has only about 2,800 building outlines against about 410,000 in Overture, nearly all of them Google's and Microsoft's, so the houses come from Overture. The Agra Fort is one outline, `w310318567`, tagged `historic=monument`; its halls are buildings without names, and the coordinates in the Wikipedia list of the Archaeological Survey's monuments name them. The bridges over the Yamuna have no names.

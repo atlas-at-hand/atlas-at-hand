@@ -210,6 +210,11 @@ export const CITIES = [
     id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
     home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
   },
+  {
+    // From the south-west over Agra Fort, with the Yamuna bending past it and the Taj Mahal to the right.
+    id: 'agra', lat: 27.184, lon: 78.03, reach: 13_000,
+    home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

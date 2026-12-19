@@ -1,0 +1,315 @@
+# Where the Yamuna ran, where the land was built on and when, the walls of Agra Fort and the gardens, streets and
+# bridges of the city. Places are latitude and longitude. Walls that stand come from OpenStreetMap's outlines. The
+# extent of the city and the cantonment in 1914 follows the map of Agra in Baedeker's handbook "Indien" of 1914
+# (Wikimedia Commons, "Agra (Baedeker, 1914).jpg", public domain). Everything else is drawn by hand from general
+# knowledge of published maps and from what stands today, and is approximate. Today's houses come from Overture Maps
+# and OpenStreetMap (pipeline/src/atlas/derivations/agra/modern.py).
+
+# The river. Today's banks are OpenStreetMap's. Before the Agra Canal began to take water from the Yamuna at Okhla in
+# 1874, and the barrages upstream after it, the river ran fuller, and the map of 1914 still shows it close under the
+# fort's walls. Until `until` the river is today's, `wider` metres wider on each side, except where a landmark stands,
+# and with the `banks` that are land today. The widths are estimates.
+river:
+  wider: 30
+  until: 1874
+  banks:
+    # The strip below the fort's river wall, where the Strand road runs today.
+    - {name: Below the fort, area: [[27.18380, 78.02520], [27.18380, 78.02640], [27.18000, 78.02700], [27.17700, 78.02900], [27.17600, 78.03050], [27.17560, 78.02980], [27.17680, 78.02620], [27.17800, 78.02500], [27.18100, 78.02490]]}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (delhi/fabric.py).
+towns:
+  # The riverfront of the Mughal nobles: mansions and gardens along the west bank, which Jahangir and travellers
+  # describe. Most were gone by 1850.
+  - {name: Riverfront north of the fort, style: palace, lot: 1600, levels: [[1560, 0], [1600, 0.4], [1640, 0.55], [1700, 0.35], [1760, 0.2], [1803, 0.15], [1857, 0.25], [1900, 0.45], [1947, 0.7]],
+     area: [[27.18380, 78.02480], [27.19000, 78.02700], [27.19600, 78.02820], [27.20300, 78.02950], [27.21200, 78.03050], [27.21900, 78.03080], [27.21900, 78.02800], [27.21200, 78.02780], [27.20300, 78.02700], [27.19600, 78.02580], [27.19000, 78.02460], [27.18420, 78.02300]]}
+  - {name: Riverfront south of the fort, style: palace, lot: 1600, levels: [[1600, 0], [1630, 0.35], [1660, 0.3], [1720, 0.15], [1800, 0.05], [1830, 0]],
+     area: [[27.17640, 78.02560], [27.17560, 78.03000], [27.17520, 78.03500], [27.17470, 78.03950], [27.17330, 78.03950], [27.17380, 78.03500], [27.17430, 78.03000], [27.17500, 78.02560]]}
+  # The fort: first Badalgarh of brick, then Akbar's fort with the palaces and courts of the household, workshops,
+  # stores and stables. The British cleared them for barracks between 1803 and 1862.
+  - {name: Agra Fort, style: mughal, lot: 500, levels: [[1000, 0], [1070, 0.25], [1300, 0.2], [1475, 0.35], [1505, 0.55], [1526, 0.6], [1540, 0.5], [1558, 0.4], [1565, 0.1], [1573, 0.75], [1640, 0.7], [1700, 0.65], [1761, 0.55], [1803, 0.5], [1830, 0.3], [1862, 0]],
+     area: [[27.17677, 78.02423], [27.17774, 78.02427], [27.17774, 78.02388], [27.17791, 78.02378], [27.17892, 78.02373], [27.17908, 78.02380], [27.17918, 78.02415], [27.17927, 78.02408], [27.17923, 78.02389], [27.17983, 78.02383], [27.17990, 78.02373], [27.18089, 78.02344], [27.18095, 78.02349], [27.18098, 78.02342], [27.18211, 78.02334], [27.18256, 78.02322], [27.18304, 78.02325], [27.18299, 78.02280], [27.18317, 78.02284], [27.18330, 78.02270], [27.18320, 78.02250], [27.18340, 78.02143], [27.18324, 78.02127], [27.18285, 78.02034], [27.18288, 78.02014], [27.18270, 78.02008], [27.18226, 78.01939], [27.18224, 78.01915], [27.18205, 78.01917], [27.18154, 78.01867], [27.18150, 78.01844], [27.18072, 78.01847], [27.18073, 78.01825], [27.18085, 78.01824], [27.18092, 78.01812], [27.18075, 78.01784], [27.18053, 78.01791], [27.17982, 78.01782], [27.17978, 78.01835], [27.17909, 78.01822], [27.17902, 78.01844], [27.17838, 78.01899], [27.17818, 78.01899], [27.17814, 78.01925], [27.17775, 78.02010], [27.17750, 78.02024], [27.17736, 78.02080], [27.17721, 78.02086], [27.17723, 78.02103], [27.17626, 78.02208], [27.17638, 78.02268], [27.17633, 78.02287], [27.17649, 78.02295], [27.17652, 78.02315], [27.17655, 78.02356], [27.17647, 78.02379], [27.17656, 78.02389], [27.17671, 78.02387], [27.17668, 78.02426], [27.17677, 78.02423]]}
+  # Old Agra on the east bank, a village and then the town of the Lodis and of Babur.
+  - {name: Agra on the east bank, style: sultanate, levels: [[1000 BCE, 0.04], [1000, 0.1], [1100, 0.15], [1504, 0.2], [1510, 0.5], [1526, 0.6], [1540, 0.45], [1558, 0.35], [1610, 0.4], [1650, 0.35], [1700, 0.25], [1800, 0.2], [1900, 0.3], [1947, 0.6]],
+     area: [[27.21000, 78.03900], [27.20900, 78.04600], [27.20200, 78.04700], [27.19500, 78.04500], [27.19000, 78.04100], [27.18700, 78.03700], [27.19000, 78.03250], [27.19600, 78.03400], [27.20300, 78.03550], [27.20800, 78.03650]]}
+  # Taj Ganj, the town of the caravanserais and bazaars south of the Taj, first called Mumtazabad.
+  - {name: Taj Ganj, style: mughal, lot: 300, levels: [[1632, 0], [1645, 0.55], [1660, 0.6], [1700, 0.5], [1800, 0.4], [1900, 0.55], [1947, 0.8]],
+     area: [[27.17000, 78.03650], [27.17010, 78.04700], [27.16500, 78.04900], [27.16100, 78.04750], [27.16150, 78.03800], [27.16600, 78.03600]]}
+  # The cantonment's bazaar, and the civil station north-west of the city, with their bungalows in large compounds.
+  - {name: Sadar Bazaar, style: mughal, lot: 260, levels: [[1810, 0], [1830, 0.4], [1857, 0.5], [1900, 0.7], [1947, 0.85]],
+     area: [[27.15900, 77.99700], [27.15900, 78.00700], [27.15400, 78.00700], [27.15350, 77.99700]]}
+  - {name: Civil Lines, style: colonial, lot: 2600, levels: [[1830, 0], [1857, 0.3], [1858, 0.2], [1880, 0.35], [1912, 0.45], [1947, 0.5]],
+     area: [[27.20400, 77.99900], [27.20500, 78.01100], [27.19950, 78.01200], [27.19850, 77.99900]]}
+  - {name: Agra Cantonment, style: colonial, lot: 2800, levels: [[1805, 0], [1815, 0.25], [1857, 0.35], [1858, 0.3], [1900, 0.4], [1947, 0.45]],
+     area: [[27.17000, 77.99600], [27.17200, 78.01400], [27.16800, 78.03000], [27.15000, 78.03200], [27.14700, 78.01500], [27.14900, 77.99600]]}
+  # Akbarabad: the walled-in lanes and bazaars of the Mughal city between the fort, Belanganj and Raja ki Mandi, which
+  # Akbar began on the west bank in 1558. It emptied after the court left for Delhi, and filled again under the British.
+  - {name: Akbarabad, style: mughal, levels: [[1558, 0], [1565, 0.35], [1580, 0.55], [1600, 0.8], [1640, 0.85], [1660, 0.7], [1707, 0.6], [1761, 0.5], [1803, 0.5], [1857, 0.65], [1900, 0.8], [1947, 0.9]],
+     area: [[27.19800, 78.00500], [27.19850, 78.01400], [27.19700, 78.02000], [27.19200, 78.02550], [27.18600, 78.02450], [27.18350, 78.02280], [27.18300, 78.01950], [27.18050, 78.01700], [27.17800, 78.01600], [27.17550, 78.01200], [27.17550, 78.00600], [27.18200, 78.00350], [27.19100, 78.00400]]}
+  # The outer Mughal city to the west: Lohamandi, Raja ki Mandi, Katkar and Shahganj, larger in Akbar's time than in 1900.
+  - {name: Outer Akbarabad, style: mughal, levels: [[1570, 0], [1600, 0.45], [1640, 0.55], [1660, 0.35], [1720, 0.2], [1800, 0.2], [1857, 0.3], [1900, 0.5], [1947, 0.8]],
+     area: [[27.19950, 77.99100], [27.19800, 78.00500], [27.19100, 78.00400], [27.18200, 78.00350], [27.17550, 78.00600], [27.17200, 77.99300], [27.17700, 77.98300], [27.18700, 77.98200], [27.19500, 77.98500]]}
+  # Sikandra, the village of Sikandar Lodi south of Akbar's tomb.
+  - {name: Sikandra, style: village, lot: 300, levels: [[1490, 0], [1500, 0.25], [1610, 0.35], [1700, 0.3], [1900, 0.4], [1960, 0.7]],
+     area: [[27.21700, 77.93900], [27.21720, 77.94600], [27.21550, 77.95700], [27.21150, 77.95800], [27.21000, 77.94800], [27.21200, 77.94000]]}
+
+# Villages of the plain, at the places of today's villages in OpenStreetMap, outside the city. Which there were in
+# each century, when each began and how large it was are guesses. Those near the river are the oldest (agra/fabric.py).
+villages:
+  - {name: Kachhpura, at: [27.18300, 78.03800], radius: 140}
+  - {name: Bodla, at: [27.18760, 77.96150], radius: 180}
+  - {name: Kheria, at: [27.15200, 77.96200], radius: 150}
+  - {at: [27.2974, 78.1543], radius: 150}
+  - {at: [27.2950, 77.9999], radius: 150}
+  - {at: [27.2945, 78.0197], radius: 150}
+  - {at: [27.2920, 77.9707], radius: 150}
+  - {at: [27.2899, 78.1415], radius: 150}
+  - {at: [27.2898, 78.0567], radius: 150}
+  - {at: [27.2897, 78.1246], radius: 150}
+  - {name: Nera, at: [27.2889, 77.9133], radius: 150}
+  - {at: [27.2886, 78.0176], radius: 150}
+  - {at: [27.2869, 78.0307], radius: 150}
+  - {at: [27.2858, 78.0893], radius: 150}
+  - {at: [27.2814, 78.0443], radius: 150}
+  - {at: [27.2801, 78.0329], radius: 150}
+  - {at: [27.2792, 78.1307], radius: 150}
+  - {at: [27.2764, 78.0397], radius: 150}
+  - {at: [27.2763, 78.0487], radius: 150}
+  - {name: Nadu, at: [27.2744, 78.0700], radius: 150}
+  - {at: [27.2736, 78.0590], radius: 150}
+  - {at: [27.2713, 77.9744], radius: 150}
+  - {at: [27.2692, 77.9450], radius: 150}
+  - {at: [27.2672, 78.0527], radius: 150}
+  - {at: [27.2652, 78.0457], radius: 150}
+  - {at: [27.2628, 77.9756], radius: 150}
+  - {at: [27.2601, 78.0024], radius: 150}
+  - {at: [27.2557, 78.0327], radius: 150}
+  - {at: [27.2513, 77.9025], radius: 150}
+  - {at: [27.2424, 78.1042], radius: 150}
+  - {at: [27.2353, 78.1122], radius: 150}
+  - {at: [27.2274, 77.9098], radius: 150}
+  - {at: [27.2223, 78.1006], radius: 150}
+  - {at: [27.2205, 78.1427], radius: 150}
+  - {at: [27.2170, 78.1169], radius: 150}
+  - {at: [27.2133, 78.1354], radius: 150}
+  - {at: [27.2114, 78.1404], radius: 150}
+  - {at: [27.2095, 78.1223], radius: 150}
+  - {at: [27.2074, 77.9066], radius: 150}
+  - {at: [27.2000, 78.1496], radius: 150}
+  - {at: [27.2000, 77.9033], radius: 150}
+  - {at: [27.1963, 78.0829], radius: 150}
+  - {at: [27.1962, 78.1535], radius: 150}
+  - {at: [27.1921, 78.1139], radius: 150}
+  - {at: [27.1916, 77.9178], radius: 150}
+  - {at: [27.1856, 77.9238], radius: 150}
+  - {at: [27.1809, 77.9097], radius: 150}
+  - {at: [27.1786, 77.9357], radius: 150}
+  - {at: [27.1785, 77.9177], radius: 150}
+  - {at: [27.1768, 78.0970], radius: 150}
+  - {at: [27.1766, 78.1337], radius: 150}
+  - {at: [27.1745, 78.1169], radius: 150}
+  - {at: [27.1736, 78.1142], radius: 150}
+  - {at: [27.1717, 77.9135], radius: 150}
+  - {at: [27.1699, 78.1487], radius: 150}
+  - {at: [27.1696, 77.9347], radius: 150}
+  - {at: [27.1690, 78.1355], radius: 150}
+  - {at: [27.1646, 77.9031], radius: 150}
+  - {at: [27.1637, 78.1341], radius: 150}
+  - {at: [27.1592, 77.9343], radius: 150}
+  - {at: [27.1586, 78.1209], radius: 150}
+  - {at: [27.1568, 78.0853], radius: 150}
+  - {at: [27.1566, 78.1351], radius: 150}
+  - {at: [27.1537, 78.1058], radius: 150}
+  - {at: [27.1532, 77.9191], radius: 150}
+  - {at: [27.1528, 78.1453], radius: 150}
+  - {at: [27.1510, 78.1359], radius: 150}
+  - {at: [27.1475, 78.1555], radius: 150}
+  - {at: [27.1463, 78.1220], radius: 150}
+  - {name: Kheria, at: [27.1462, 78.0759], radius: 150}
+  - {at: [27.1454, 77.9364], radius: 150}
+  - {at: [27.1401, 77.9229], radius: 150}
+  - {at: [27.1399, 78.0880], radius: 150}
+  - {at: [27.1396, 78.1297], radius: 150}
+  - {at: [27.1343, 78.1416], radius: 150}
+  - {at: [27.1343, 77.9313], radius: 150}
+  - {at: [27.1335, 77.9580], radius: 150}
+  - {at: [27.1302, 78.1511], radius: 150}
+  - {at: [27.1296, 77.9776], radius: 150}
+  - {at: [27.1269, 78.0800], radius: 150}
+  - {at: [27.1254, 78.0889], radius: 150}
+  - {at: [27.1250, 77.9309], radius: 150}
+  - {at: [27.1246, 78.1076], radius: 150}
+  - {at: [27.1222, 78.1277], radius: 150}
+  - {at: [27.1204, 77.9125], radius: 150}
+  - {at: [27.1183, 77.9753], radius: 150}
+  - {at: [27.1172, 78.1296], radius: 150}
+  - {at: [27.1165, 77.9604], radius: 150}
+  - {at: [27.1137, 78.0748], radius: 150}
+  - {at: [27.1135, 78.1415], radius: 150}
+  - {at: [27.1085, 78.0417], radius: 150}
+  - {at: [27.1084, 78.0776], radius: 150}
+  - {at: [27.1064, 77.9619], radius: 150}
+  - {at: [27.1043, 78.0227], radius: 150}
+  - {at: [27.1043, 77.9202], radius: 150}
+  - {at: [27.1037, 78.0577], radius: 150}
+  - {at: [27.1027, 78.0060], radius: 150}
+  - {at: [27.1027, 78.0861], radius: 150}
+  - {at: [27.1023, 78.1371], radius: 150}
+  - {at: [27.1004, 78.0171], radius: 150}
+  - {at: [27.1002, 78.1275], radius: 150}
+  - {at: [27.0996, 77.9923], radius: 150}
+  - {at: [27.0982, 77.9071], radius: 150}
+  - {at: [27.0972, 78.1409], radius: 150}
+  - {at: [27.0971, 78.0697], radius: 150}
+  - {at: [27.0956, 77.9357], radius: 150}
+  - {at: [27.0944, 78.1099], radius: 150}
+  - {at: [27.0943, 77.9459], radius: 150}
+  - {at: [27.0935, 77.9544], radius: 150}
+  - {at: [27.0929, 78.1532], radius: 150}
+  - {at: [27.0928, 78.0168], radius: 150}
+  - {at: [27.0914, 78.0535], radius: 150}
+  - {at: [27.0909, 78.1203], radius: 150}
+  - {at: [27.0899, 78.0423], radius: 150}
+  - {at: [27.0892, 77.9803], radius: 150}
+  - {at: [27.0888, 78.0140], radius: 150}
+  - {at: [27.0881, 77.9041], radius: 150}
+  - {at: [27.0879, 77.9182], radius: 150}
+  - {at: [27.0857, 77.9241], radius: 150}
+  - {at: [27.0851, 78.0004], radius: 150}
+  - {at: [27.0842, 78.1258], radius: 150}
+  - {at: [27.0840, 78.0602], radius: 150}
+  - {at: [27.0837, 78.1450], radius: 150}
+  - {at: [27.0837, 78.1111], radius: 150}
+  - {at: [27.0828, 78.0145], radius: 150}
+  - {at: [27.0816, 78.1492], radius: 150}
+  - {at: [27.0814, 77.9666], radius: 150}
+  - {at: [27.0810, 78.0376], radius: 150}
+  - {at: [27.0809, 77.9506], radius: 150}
+  - {at: [27.0801, 78.0543], radius: 150}
+  - {at: [27.0774, 78.1431], radius: 150}
+  - {name: Digner, at: [27.0752, 78.0902], radius: 150}
+  - {at: [27.0752, 78.0011], radius: 150}
+  - {at: [27.0747, 77.9846], radius: 150}
+  - {at: [27.0733, 78.0123], radius: 150}
+  - {at: [27.0722, 78.0600], radius: 150}
+  - {at: [27.0715, 78.1164], radius: 150}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+# The first is the old city, where a few of today's houses are older than 1857.
+later:
+  - year: 1857
+    areas:
+      # Akbarabad, Taj Ganj and the core of Sikandra.
+      - [[27.19800, 78.00500], [27.19850, 78.01400], [27.19700, 78.02000], [27.19200, 78.02550], [27.18600, 78.02450], [27.18350, 78.02280], [27.18300, 78.01950], [27.18050, 78.01700], [27.17800, 78.01600], [27.17550, 78.01200], [27.17550, 78.00600], [27.18200, 78.00350], [27.19100, 78.00400]]
+      - [[27.17000, 78.03650], [27.17010, 78.04700], [27.16500, 78.04900], [27.16100, 78.04750], [27.16150, 78.03800], [27.16600, 78.03600]]
+  - year: 1914
+    areas:
+      # Raja ki Mandi, Lohamandi, the civil station, the cantonment and Sadar Bazaar, as the map of 1914 shows them.
+      - [[27.19950, 77.99100], [27.19800, 78.00500], [27.19100, 78.00400], [27.18200, 78.00350], [27.17550, 78.00600], [27.17200, 77.99300], [27.17700, 77.98300], [27.18700, 77.98200], [27.19500, 77.98500]]
+      - [[27.20400, 77.99900], [27.20500, 78.01100], [27.19950, 78.01200], [27.19850, 77.99900]]
+      - [[27.17000, 77.99600], [27.17150, 78.00500], [27.17250, 78.01400], [27.17000, 78.02200], [27.16800, 78.03000], [27.16100, 78.03300], [27.15000, 78.03200], [27.14650, 78.02300], [27.14700, 78.01500], [27.14500, 78.00600], [27.14900, 77.99600], [27.16000, 77.99200]]
+      # The east bank around Itimad-ud-Daulah.
+      - [[27.20500, 78.03800], [27.20300, 78.04500], [27.19500, 78.04400], [27.19000, 78.04000], [27.18800, 78.03600], [27.19200, 78.03300], [27.20000, 78.03500]]
+  - year: 1947
+    areas:
+      # Dayal Bagh, begun in 1915, Belanganj and Balkeshwar.
+      - [[27.23300, 78.00300], [27.23300, 78.01800], [27.21800, 78.01800], [27.21800, 78.00300]]
+      - [[27.21800, 78.02000], [27.21800, 78.03000], [27.19800, 78.02800], [27.19800, 78.02000]]
+      # The ground between the old city, the cantonment and the Taj, and the roads out to the west.
+      - [[27.18000, 77.97800], [27.18100, 78.00000], [27.17700, 78.02000], [27.17500, 78.03000], [27.17100, 78.03800], [27.16500, 78.03500], [27.17000, 78.02200], [27.17100, 78.00500], [27.16800, 77.98500], [27.17300, 77.97500]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  # The Tripolia, the square that Shah Jahan laid out between the Jama Masjid and the fort's Delhi Gate. The railway
+  # took it in the 1870s.
+  - {name: Tripolia, from: 1643, to: 1875, area: [[27.18180, 78.01690], [27.18190, 78.01820], [27.18060, 78.01830], [27.18050, 78.01700]]}
+  # The great court before the Diwan-i-Am.
+  - {name: Court of the Diwan-i-Am, from: 1628, to: now, area: [[27.18010, 78.02150], [27.18000, 78.02280], [27.17860, 78.02290], [27.17840, 78.02140]]}
+  # The forecourt of the Taj, between its great gate and the bazaars.
+  - {name: Forecourt of the Taj, from: 1643, to: now, area: [[27.17180, 78.04060], [27.17180, 78.04370], [27.17040, 78.04370], [27.17040, 78.04060]]}
+  # The parade grounds of the cantonment.
+  - {name: Parade ground, from: 1810, to: now, area: [[27.15700, 78.00000], [27.15700, 78.00700], [27.15350, 78.00700], [27.15350, 78.00000]]}
+  - {name: Grand Parade Ground, from: 1830, to: now, area: [[27.15350, 78.01200], [27.15350, 78.02200], [27.14900, 78.02200], [27.14900, 78.01200]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree. The Mughal gardens are charbaghs, with
+# paths and channels between four beds.
+gardens:
+  - {name: Aram Bagh, spread: 160, from: 1526, to: now, area: [[27.20510, 78.03626], [27.20356, 78.03944], [27.20582, 78.04063], [27.20720, 78.03745]]}
+  - {name: Zahara Bagh, spread: 200, from: 1530, to: 1800, area: [[27.20260, 78.03700], [27.20140, 78.03960], [27.19990, 78.03880], [27.20110, 78.03620]]}
+  - {name: Mehtab Bagh, spread: 180, from: 1530, to: 1760, area: [[27.18063, 78.04068], [27.18063, 78.04351], [27.17811, 78.04351], [27.17810, 78.04068]]}
+  - {name: Mehtab Bagh, spread: 260, from: 1996, to: now, area: [[27.18063, 78.04068], [27.18063, 78.04351], [27.17811, 78.04351], [27.17810, 78.04068]]}
+  - {name: Garden of Itimad-ud-Daulah's tomb, spread: 170, from: 1628, to: now, area: [[27.19241, 78.02994], [27.19185, 78.03225], [27.19307, 78.03293], [27.19377, 78.03040]]}
+  - {name: Garden of the Chini ka Rauza, spread: 220, from: 1635, to: 1800, area: [[27.20140, 78.03350], [27.20120, 78.03470], [27.20020, 78.03460], [27.20040, 78.03340]]}
+  - {name: Garden of the Taj Mahal, spread: 170, from: 1648, to: now, area: [[27.17410, 78.04060], [27.17410, 78.04365], [27.17190, 78.04365], [27.17190, 78.04060]]}
+  - {name: Garden of Akbar's tomb, spread: 260, from: 1613, to: now, area: [[27.22370, 77.94680], [27.22370, 77.95400], [27.21770, 77.95400], [27.21770, 77.94680]]}
+  - {name: Anguri Bagh, spread: 140, from: 1637, to: now, area: [[27.17870, 78.02290], [27.17870, 78.02335], [27.17815, 78.02335], [27.17815, 78.02290]]}
+  - {name: Garden of Mariam-uz-Zamani's tomb, spread: 260, from: 1623, to: now, area: [[27.21650, 77.94150], [27.21650, 77.94400], [27.21420, 77.94400], [27.21420, 77.94150]]}
+  - {name: Cantonment Garden, spread: 220, from: 1840, to: now, area: [[27.16050, 78.01700], [27.16050, 78.02150], [27.15750, 78.02150], [27.15750, 78.01700]]}
+  - {name: Government Garden, spread: 220, from: 1850, to: now, area: [[27.17650, 77.99700], [27.17650, 78.00100], [27.17400, 78.00100], [27.17400, 77.99700]]}
+  # MacDonnell Park between the fort and the Taj, today Shah Jahan Park, and the woods of the Taj Nature Walk.
+  - {name: MacDonnell Park, spread: 300, from: 1880, to: now, area: [[27.17600, 78.02700], [27.17450, 78.03300], [27.17300, 78.03950], [27.17050, 78.03950], [27.17150, 78.03300], [27.17350, 78.02650]]}
+  - {name: Hewett Park, spread: 260, from: 1910, to: now, area: [[27.20330, 78.01250], [27.20330, 78.01650], [27.19950, 78.01650], [27.19950, 78.01250]]}
+
+walls:
+  # Badalgarh, of brick, on the line of Akbar's walls.
+  - {name: Walls of Badalgarh, from: 1070, to: 1565, width: 6, height: 10, surface: brick, towers: 60, tower: [9, 12, 2], around: [27.17990, 78.02130],
+     points: [[27.17677, 78.02423], [27.17774, 78.02427], [27.17774, 78.02388], [27.17791, 78.02378], [27.17892, 78.02373], [27.17908, 78.02380], [27.17918, 78.02415], [27.17927, 78.02408], [27.17923, 78.02389], [27.17983, 78.02383], [27.17990, 78.02373], [27.18089, 78.02344], [27.18095, 78.02349], [27.18098, 78.02342], [27.18211, 78.02334], [27.18256, 78.02322], [27.18304, 78.02325], [27.18299, 78.02280], [27.18317, 78.02284], [27.18330, 78.02270], [27.18320, 78.02250], [27.18340, 78.02143], [27.18324, 78.02127], [27.18285, 78.02034], [27.18288, 78.02014], [27.18270, 78.02008], [27.18226, 78.01939], [27.18224, 78.01915], [27.18205, 78.01917], [27.18154, 78.01867], [27.18150, 78.01844], [27.18072, 78.01847], [27.18073, 78.01825], [27.18085, 78.01824], [27.18092, 78.01812], [27.18075, 78.01784], [27.18053, 78.01791], [27.17982, 78.01782], [27.17978, 78.01835], [27.17909, 78.01822], [27.17902, 78.01844], [27.17838, 78.01899], [27.17818, 78.01899], [27.17814, 78.01925], [27.17775, 78.02010], [27.17750, 78.02024], [27.17736, 78.02080], [27.17721, 78.02086], [27.17723, 78.02103], [27.17626, 78.02208], [27.17638, 78.02268], [27.17633, 78.02287], [27.17649, 78.02295], [27.17652, 78.02315], [27.17655, 78.02356], [27.17647, 78.02379], [27.17656, 78.02389], [27.17671, 78.02387], [27.17668, 78.02426], [27.17677, 78.02423]]}
+  - {name: Walls of Agra Fort, from: 1573, to: now, width: 10, height: 21, surface: sandstone, towers: 70, tower: [14, 17, 3], around: [27.17990, 78.02130], ditch: 12,
+     points: [[27.17677, 78.02423], [27.17774, 78.02427], [27.17774, 78.02388], [27.17791, 78.02378], [27.17892, 78.02373], [27.17908, 78.02380], [27.17918, 78.02415], [27.17927, 78.02408], [27.17923, 78.02389], [27.17983, 78.02383], [27.17990, 78.02373], [27.18089, 78.02344], [27.18095, 78.02349], [27.18098, 78.02342], [27.18211, 78.02334], [27.18256, 78.02322], [27.18304, 78.02325], [27.18299, 78.02280], [27.18317, 78.02284], [27.18330, 78.02270], [27.18320, 78.02250], [27.18340, 78.02143], [27.18324, 78.02127], [27.18285, 78.02034], [27.18288, 78.02014], [27.18270, 78.02008], [27.18226, 78.01939], [27.18224, 78.01915], [27.18205, 78.01917], [27.18154, 78.01867], [27.18150, 78.01844], [27.18072, 78.01847], [27.18073, 78.01825], [27.18085, 78.01824], [27.18092, 78.01812], [27.18075, 78.01784], [27.18053, 78.01791], [27.17982, 78.01782], [27.17978, 78.01835], [27.17909, 78.01822], [27.17902, 78.01844], [27.17838, 78.01899], [27.17818, 78.01899], [27.17814, 78.01925], [27.17775, 78.02010], [27.17750, 78.02024], [27.17736, 78.02080], [27.17721, 78.02086], [27.17723, 78.02103], [27.17626, 78.02208], [27.17638, 78.02268], [27.17633, 78.02287], [27.17649, 78.02295], [27.17652, 78.02315], [27.17655, 78.02356], [27.17647, 78.02379], [27.17656, 78.02389], [27.17671, 78.02387], [27.17668, 78.02426], [27.17677, 78.02423]]}
+  - {name: Walls of the Taj Mahal, from: 1648, to: now, width: 3, height: 7, surface: sandstone, around: [27.17300, 78.04210],
+     points: [[27.17650, 78.04050], [27.17040, 78.04057], [27.17040, 78.04372], [27.17650, 78.04368]]}
+  - {name: Walls of the forecourt of the Taj, from: 1648, to: now, width: 2.5, height: 6, surface: sandstone, around: [27.17100, 78.04210],
+     points: [[27.17040, 78.04057], [27.16980, 78.04057], [27.16980, 78.04372], [27.17040, 78.04372]]}
+  - {name: Walls of Mehtab Bagh, from: 1530, to: now, width: 2.5, height: 5, surface: sandstone, around: [27.17940, 78.04210],
+     points: [[27.17811, 78.04351], [27.18063, 78.04351], [27.18063, 78.04068], [27.17810, 78.04068], [27.17811, 78.04351]]}
+  - {name: Walls of the garden of Itimad-ud-Daulah, from: 1628, to: now, width: 2.5, height: 6, surface: sandstone, around: [27.19280, 78.03140],
+     points: [[27.19241, 78.02994], [27.19185, 78.03225], [27.19307, 78.03293], [27.19377, 78.03040], [27.19241, 78.02994]]}
+  - {name: Walls of Aram Bagh, from: 1526, to: now, width: 2.5, height: 5, surface: sandstone, around: [27.20540, 78.03845],
+     points: [[27.20510, 78.03626], [27.20356, 78.03944], [27.20582, 78.04063], [27.20720, 78.03745], [27.20510, 78.03626]]}
+  - {name: Walls of the garden of Akbar's tomb, from: 1613, to: now, width: 3, height: 7, surface: sandstone, around: [27.22040, 77.95040],
+     points: [[27.22370, 77.94680], [27.22370, 77.95400], [27.21770, 77.95400], [27.21770, 77.94680], [27.22370, 77.94680]]}
+
+bridges:
+  - {name: Yamuna railway bridge, from: 1875, to: now, at: [27.18426, 78.02675], bearing: 85, length: 700, width: 10, surface: concrete, span: 46}
+  - {name: Strachey Bridge, from: 1908, to: now, at: [27.19040, 78.02725], bearing: 113, length: 600, width: 12, surface: concrete, span: 46}
+  # The road bridges of the Delhi road, and those beyond the city. Their years are estimates.
+  - {name: Bridge of the Delhi road, from: 1960, to: now, at: [27.20520, 78.03475], bearing: 110, length: 500, width: 22, surface: concrete}
+  - {name: New bridge of the Delhi road, from: 2015, to: now, at: [27.20545, 78.03420], bearing: 110, length: 400, width: 18, surface: concrete}
+  - {name: Bridge at Poiya Ghat, from: 2010, to: now, at: [27.23715, 77.93267], bearing: 148, length: 320, width: 12, surface: concrete}
+  - {name: Bridge of the expressway, from: 2012, to: now, at: [27.18110, 78.11958], bearing: 90, length: 480, width: 30, surface: concrete}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened. Those of Agra have no names.
+bridge_years: {}
+
+aqueducts: []
+
+streets:
+  - {name: The road to Delhi and Lahore, from: 1560, to: 1930, width: 12, surface: earth, trees: true, points: [[27.18040, 78.01750], [27.18600, 78.00800], [27.19100, 78.00000], [27.19800, 77.98800], [27.20600, 77.97500], [27.21300, 77.96200], [27.21650, 77.95000], [27.21900, 77.93500], [27.22400, 77.91500], [27.23000, 77.90000]]}
+  - {name: The road to Fatehpur Sikri, from: 1570, to: 1930, width: 12, surface: earth, trees: true, points: [[27.17800, 78.01500], [27.17700, 78.00500], [27.17600, 77.99000], [27.17300, 77.97000], [27.16900, 77.95000], [27.16400, 77.92500], [27.16000, 77.90000]]}
+  - {name: The road along the river to the Taj, from: 1640, to: 1900, width: 10, surface: earth, trees: true, points: [[27.17680, 78.02250], [27.17500, 78.02800], [27.17350, 78.03400], [27.17200, 78.03900], [27.17110, 78.04050]]}
+  - {name: Kinari Bazaar, from: 1600, to: now, width: 8, surface: stone, points: [[27.18250, 78.01600], [27.18450, 78.01580], [27.18700, 78.01560], [27.18950, 78.01540]]}
+
+# Names on the map.
+quarters:
+  - {name: Yamuna, at: [27.18800, 78.02950], kind: water, from: 1000 BCE, to: now}
+  - {name: Agra, at: [27.19900, 78.03900], kind: quarter, from: 1000 BCE, to: 1558}
+  - {name: Akbarabad, at: [27.18900, 78.01300], kind: quarter, from: 1558, to: 1803}
+  - {name: Old City, at: [27.18900, 78.01300], kind: quarter, from: 1803, to: now}
+  - {name: Sikandra, at: [27.21300, 77.95000], kind: quarter, from: 1500, to: now}
+  - {name: Taj Ganj, at: [27.16710, 78.04350], kind: quarter, from: 1640, to: now}
+  - {name: Kinari Bazaar, at: [27.18600, 78.01450], kind: quarter, from: 1600, to: now}
+  - {name: Rawatpara, at: [27.18420, 78.01700], kind: quarter, from: 1650, to: now}
+  - {name: Belanganj, at: [27.19500, 78.02250], kind: quarter, from: 1750, to: now}
+  - {name: Lohamandi, at: [27.19000, 77.99800], kind: quarter, from: 1650, to: now}
+  - {name: Raja ki Mandi, at: [27.19500, 77.99600], kind: quarter, from: 1700, to: now}
+  - {name: Shahganj, at: [27.17730, 77.98930], kind: quarter, from: 1650, to: now}
+  - {name: Civil Lines, at: [27.19940, 78.00590], kind: quarter, from: 1830, to: now}
+  - {name: Agra Cantonment, at: [27.15480, 78.00820], kind: quarter, from: 1805, to: now}
+  - {name: Sadar Bazaar, at: [27.15600, 78.00120], kind: quarter, from: 1810, to: now}
+  - {name: Balkeshwar, at: [27.20880, 78.02860], kind: quarter, from: 1700, to: now}
+  - {name: Dayal Bagh, at: [27.22420, 78.01330], kind: quarter, from: 1915, to: now}
+  - {name: Kamla Nagar, at: [27.21500, 78.02100], kind: quarter, from: 1960, to: now}
+  - {name: Bodla, at: [27.18760, 77.96150], kind: quarter, from: 1960, to: now}
+  - {name: Trans-Yamuna, at: [27.21400, 78.05000], kind: quarter, from: 1975, to: now}
+  - {name: Shastripuram, at: [27.21600, 77.92300], kind: quarter, from: 1985, to: now}
+  - {name: Taj Nagri, at: [27.14800, 78.05600], kind: quarter, from: 1990, to: now}
+  - {name: Kheria, at: [27.15200, 77.96200], kind: quarter, from: 1942, to: now}

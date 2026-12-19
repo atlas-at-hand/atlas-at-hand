@@ -694,6 +694,16 @@ The royal city on the Vistula, from the first farmers on the loess of Nowa Huta 
 - **Speed** on a Linux computer with a graphics card while the map turns over the Main Square: 60 frames a second at a phone's size, with 2.0 ms a frame and 4.3 million triangles in 1750 and 1.9 ms and 3.7 million today, and on a large sharp screen today (2.8 ms, 5.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 4 minutes, with today's houses made in a forked process.
 
+## The city of Agra (2026-12-19)
+
+The Mughal capital on the Yamuna, from villages by the river in 1000 BCE to today in 28 stages: the fort of brick that a prince of Ghazni took, Sikandar Lodi's pavilion and capital, Babur's gardens, the Suris, Akbar's capital and fort, Fatehpur Sikri, Akbar's tomb, Itimad-ud-Daulah, Shah Jahan's marble palaces, the Jama Masjid and the court's move to Delhi, the Taj Mahal, the captive emperor, the Jats and Suraj Mal, the Marathas, the British, the provincial capital, 1857, the railway, Curzon's repairs, Dayal Bagh, independence, world heritage, the Taj Trapezium and today.
+
+- **What is known:** 74 landmarks stand on their outlines in OpenStreetMap or at the coordinates of the Archaeological Survey's list of monuments on Wikipedia, sized by published figures where they exist and by today's outline otherwise. The fort's walls are OpenStreetMap's outline. The Taj Mahal's minarets stand at the corners of its platform (`minarets` of a `mausoleum`, which the gate of Akbar's tomb uses too). The extent of the city, the civil station and the cantonment in 1914 follows Baedeker's map of that year.
+- **What is estimated:** the years of most of today's houses, from the satellites' built-up land since 1975 and hand-drawn areas for 1857, 1914 and 1947. Overture has about 410,000 outlines here and OpenStreetMap about 2,800, so nearly every house of today is one that Google or Microsoft drew. The towns of each age, the mansions of the riverfront, the fort's household before 1803 and the villages are laid out by rule. The Yamuna before 1874 is today's river made 30 metres wider on each side, which is a guess, held back from the walls, gardens and platforms on its bank. Lesser monuments have their true place but estimated years and sizes.
+- **Known flaws:** the river narrows at once in 1874. OpenStreetMap's river takes in the sandbanks, so the river of every age has their shape. The hand-drawn areas of 1914 show as patches with straight edges around 1950. The landmarks of the cantonment and the colleges are placed roughly. Fatehpur Sikri lies 36 km away, outside the square.
+- **Speed** on a Linux computer with a graphics card while the map turns over the fort and the river: 60 frames a second at a phone's size, with 1.7 ms a frame and 2.1 million triangles in 1650 and 1.7 ms and 1.8 million today, and on a large sharp screen today (2.7 ms, 2.6 million). It has not been measured on an M1 or a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes a little under 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

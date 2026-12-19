@@ -322,6 +322,18 @@ years of houses outside the city of 1939 come from GHS-BUILT-S R2023A (European
 Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
 outlines in `content/krakow/` are the atlas's own.
 
+The houses, streets, walls, the fuller Yamuna before 1874 and the trees of Agra
+(`agra/` in a release) are derived from OpenStreetMap and from the buildings of
+the Overture Maps Foundation, which joins data of OpenStreetMap, Microsoft and
+Google. Both are under the Open Database License, and so are these. The heights
+and years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The extent of the city in 1914 follows the
+map of Agra in Baedeker's handbook "Indien" of 1914, which is in the public
+domain. The texts, landmarks and outlines in `content/agra/` are the atlas's
+own.
+
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
 and heights of the buildings of the 23 wards come from PLATEAU, the 3D city models
