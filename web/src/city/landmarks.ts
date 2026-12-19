@@ -27,6 +27,7 @@ import { ta, tai } from './xian';
 import { umayyad } from './damascus';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
+import { motherland, rainbow } from './kyiv';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -197,6 +198,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
     case 'observatory': return observatory(out, shape, look);
+    case 'motherland': return motherland(out, shape);
+    case 'rainbow': return rainbow(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);

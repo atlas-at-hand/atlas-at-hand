@@ -165,6 +165,11 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From over the Dnieper in the east, with the Lavra on the left, Saint Michael's and Saint Sophia on the hills ahead and Podil on the right.
+    id: 'kyiv', lat: 50.448, lon: 30.53, reach: 13_000,
+    home: { lat: 50.4500, lon: 30.5480, height: 3_800, tilt: 59, heading: 260 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

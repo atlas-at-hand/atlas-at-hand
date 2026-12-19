@@ -432,3 +432,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-ukraine-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
+- Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.
