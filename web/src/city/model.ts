@@ -397,12 +397,16 @@ export type Shape =
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
+  | { kind: 'campanile'; side: number; height: number; top: number; belfry?: number; attic?: number; spire?: 'pyramid' | 'cone' | 'onion' | 'flat'; stone?: boolean; copper?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
+      /** The height of the arcades along its foot. */
+      arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];

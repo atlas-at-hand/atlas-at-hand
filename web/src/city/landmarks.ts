@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
+import { campanile } from './venice';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -218,6 +219,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'swing': return swing(out, shape);
     case 'pom': return pom(out, shape, look);
     case 'wings': return wings(out, shape);
+    case 'campanile': return campanile(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -850,7 +852,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       let along = 0;
       ring.forEach((from, i) => {
         const to = ring[(i + 1) % ring.length]!;
-        out.wall(from, to, -4, height, face, along);
+        if (shape.arcades) {
+          // Arcades along the foot, as on the Doge's Palace and the Procuratie.
+          out.wall(from, to, -4, shape.arcades, { ...face, material: MATERIAL.arcade, a: 4.2, b: shape.arcades / 2 }, along);
+          out.wall(from, to, shape.arcades, height, face, along);
+        } else out.wall(from, to, -4, height, face, along);
         along += Math.hypot(to[0] - from[0], to[1] - from[1]);
       });
     }

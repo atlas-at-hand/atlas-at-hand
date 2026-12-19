@@ -165,6 +165,11 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From over the Bacino di San Marco in the south, with the Doge's Palace, San Marco and its campanile in front and the city behind.
+    id: 'venice', lat: 45.45, lon: 12.34, reach: 13_000,
+    home: { lat: 45.4230, lon: 12.3420, height: 3_600, tilt: 58, heading: -10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

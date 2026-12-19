@@ -129,6 +129,11 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# North of the Rialto in the lagoon, so that the city on its islands, Murano, the Lido and its inlet, Torcello and Burano,
+# Mestre and Porto Marghera on the mainland, and the Roman town of Altinum 11 km to the north all lie on its ground. The
+# story begins with Altinum, before anyone lived on the islands.
+VENICE = City("venice", 45.4500, 12.3400, first=-99)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
