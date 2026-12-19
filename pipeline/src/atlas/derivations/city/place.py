@@ -164,6 +164,10 @@ CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 # and Yuhuatai to the south all lie on its ground. Its story begins with the village of Beiyinyangying.
 NANJING = City("nanjing", 32.0320, 118.7900, first=-3999)
 
+# On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
+# the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
+ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -268,6 +268,7 @@ const en = {
   'cityEnterText.jerusalem': 'See Jerusalem up close, from the town over the Gihon spring to the Old City and today.',
   'cityEnterText.ayutthaya': 'See Ayutthaya up close, the island capital of Siam among its rivers and canals, before and after its fall in 1767.',
   'cityEnterText.cordoba': 'See Córdoba up close, from Roman Corduba to the caliphs\' capital and today.',
+  'cityEnterText.alexandria': 'See Alexandria up close, from the lighthouse and the Library to the city on the harbour today.',
   'cityEnterText.nanjing': 'See Nanjing from Jiankang to the Ming capital and its walls, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

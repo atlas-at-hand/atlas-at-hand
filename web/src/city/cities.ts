@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },
   },
   {
+    // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
+    id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
+    home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
+  },
+  {
     // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
     id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
     home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
