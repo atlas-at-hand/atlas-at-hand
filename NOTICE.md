@@ -785,3 +785,14 @@ GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the 3D Elevation Program of the
 U.S. Geological Survey, in the public domain. The texts, landmarks and outlines
 in `content/new_york/` are the atlas's own.
+
+The houses, streets, rivers, canal, forts and trees of Washington (`washington/`
+in a release) are derived from OpenStreetMap, under the Open Database License,
+and so are these. The years and storeys of today's buildings in the District of
+Columbia come from "Historic Data on DC Buildings" of the DC Office of Planning,
+Historic Preservation Office, collected by Brian Kraft, from Open Data DC (CC BY
+4.0), changed. The heights of the ground come from the 3D Elevation Program of
+the U.S. Geological Survey, which is in the public domain. The years and heights
+of the houses beyond the District come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/washington/` are the atlas's own.

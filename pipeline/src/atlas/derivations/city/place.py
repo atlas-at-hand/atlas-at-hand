@@ -299,6 +299,12 @@ HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
 # 80 m in the north. Its story begins with the Lenape on Mannahatta.
 NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
 
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
