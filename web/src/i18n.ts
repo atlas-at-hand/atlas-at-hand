@@ -280,6 +280,7 @@ const en = {
   'cityEnterText.marrakesh': 'See Marrakesh up close, from the Almoravid camp to the Koutoubia, the Saadian palaces, the gardens and today.',
   'cityEnterText.granada': 'See Granada up close, from Iberian Iliberri to the Alhambra of the Nasrid sultans and today.',
   'cityEnterText.nanjing': 'See Nanjing from Jiankang to the Ming capital and its walls, up close.',
+  'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
