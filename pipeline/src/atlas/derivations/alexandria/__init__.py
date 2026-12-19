@@ -49,7 +49,6 @@ UNCERTAINTY = (
     "2 metres above the sea of their time, and their sinking in 365. The coast more likely sank over centuries. How fast the causeway to Pharos "
     "silted up into today's isthmus, and the shores of Lake Mareotis in each age, are drawn from a few dated points. The ground is otherwise "
     "today's, from a model of roofs, and can be wrong by several metres: the ancient city lies up to 10 metres under the modern one. "
-    "Copernicus has no heights east of 30 degrees east in the files the atlas holds, so that strip takes the heights of its western edge. "
     "Lesser mosques have their true place and size but an estimated year and look."
 )
 ATTRIBUTION = (
@@ -68,7 +67,7 @@ def _alexandria(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_egypt.SOURCE_ID, osm_egypt.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
-    surface = waters.filled(ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID), gaps=True))
+    surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     inland, green, fields = city.land(features)
     sea = shores.sea(features, inland, surface)
     lakes, water = waters.today(features, inland, sea)

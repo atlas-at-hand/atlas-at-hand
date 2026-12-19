@@ -94,19 +94,6 @@ def today(features: list[Feature], inland: list, sea: BaseGeometry) -> tuple[lis
     return lakes, shapely.union_all([sea, *lakes]).buffer(2).buffer(-2)
 
 
-def filled(surface: ground.Ground) -> ground.Ground:
-    """Heights where the source has none, from the nearest cell that has one. Copernicus's tile east of 30 E is not in
-    the shared source, and that strip lies where the ground fades into the map."""
-    grids = []
-    for grid in (surface.all, surface.inner):
-        missing = np.isnan(grid)
-        if missing.any():
-            _, (rows, columns) = ndimage.distance_transform_edt(missing, return_indices=True)
-            grid = grid[rows, columns]
-        grids.append(grid)
-    return ground.Ground(*grids)
-
-
 def raised(heights: ground.Ground, sunk: BaseGeometry) -> ground.Ground:
     """The same ground with the land that sank at SUNK_GROUND, which the map draws at the sea's height while it is water."""
     grids = []

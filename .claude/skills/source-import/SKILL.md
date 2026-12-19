@@ -198,7 +198,6 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - It is a model of the surface, with roofs and treetops. `atlas.derivations.city.terrain` estimates the bare ground from it.
 - Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
 - Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
-- The stored source has no tile N31_E030, east of 30 degrees east, so Alexandria east of Sidi Bishr takes the heights of the tile's western edge (`derivations/alexandria/waters.py`, `filled`).
 
 ### ghs-built-s-r2023a
 
