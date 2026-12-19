@@ -796,3 +796,13 @@ the U.S. Geological Survey, which is in the public domain. The years and heights
 of the houses beyond the District come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
 outlines in `content/washington/` are the atlas's own.
+
+The houses, streets, waters and trees of Los Angeles (`los_angeles/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. Many of its building outlines, heights and years were imported
+into OpenStreetMap from Los Angeles County's LARIAC outlines and the county
+assessor's roll. The heights of the ground come from the 3D Elevation Program of
+the U.S. Geological Survey, in the public domain. The years and heights of houses
+without a year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/los_angeles/` are the atlas's own.

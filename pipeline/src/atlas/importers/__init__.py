@@ -118,6 +118,8 @@ from atlas.importers import (
     osm_washington,
     usgs_3dep,
     dc_historic_buildings,
+    osm_socal,
+    usgs_3dep_los_angeles,
 )
 
 DOWNLOADS = {
@@ -233,6 +235,8 @@ DOWNLOADS = {
     osm_washington.SOURCE_ID: osm_washington.DOWNLOADS,
     usgs_3dep.SOURCE_ID: usgs_3dep.DOWNLOADS,
     dc_historic_buildings.SOURCE_ID: dc_historic_buildings.DOWNLOADS,
+    osm_socal.SOURCE_ID: osm_socal.DOWNLOADS,
+    usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
