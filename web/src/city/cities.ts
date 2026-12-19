@@ -176,6 +176,12 @@ export const CITIES = [
     id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
     home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
   },
+  {
+    // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
+    // centre behind.
+    id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
+    home: { lat: 52.2480, lon: 21.0240, height: 3_600, tilt: 59, heading: -80 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

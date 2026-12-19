@@ -69,6 +69,8 @@ from atlas.importers import (
     osm_vietnam,
     osm_uzbekistan,
     osm_hungary,
+    osm_mazowieckie,
+    gugik_nmt_warsaw,
     overture,
     paleomist,
     plateau,
@@ -147,6 +149,8 @@ DOWNLOADS = {
     osm_vietnam.SOURCE_ID: osm_vietnam.DOWNLOADS,
     osm_uzbekistan.SOURCE_ID: osm_uzbekistan.DOWNLOADS,
     osm_hungary.SOURCE_ID: osm_hungary.DOWNLOADS,
+    osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
+    gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -165,4 +169,4 @@ IN_REPOSITORY = {
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, gugik_nmt_warsaw.SOURCE_ID: 24}

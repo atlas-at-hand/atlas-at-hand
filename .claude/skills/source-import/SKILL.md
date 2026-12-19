@@ -334,6 +334,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Hungary from Geofabrik, as it was on 1 January 2026 (`hungary-260101.osm.pbf`, 306 MB). In the square of Budapest it has about 328,000 building outlines, all of the city, but only about 3,500 with `start_date` and 31,000 with `building:levels`. Around the city the Danube is six `water=river` areas, most without a name, with the islands as holes. The boulevards change their names at every square, so the rings in `geography.yaml` list each name and close the gaps with `close` lines. Bridges are `bridge=yes` ways with the bridge's name, apart from some railway bridges without one. The legion's fortress of Aquincum is `w373297159` and the Walls of Buda are `historic=city_wall` lines.
 
+### openstreetmap-mazowieckie-2026
+
+- The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
+
+### gugik-nmt-warsaw
+
+- GUGiK serves NMT as one file per sheet of the 1:5000 grid, an ASCII grid of 1 metre in EPSG:2180, and no single file for a city. The sheet index is a WFS of the geoportal (`NumerycznyModelTerenuEVRF2007/WFS/Skorowidze`). `importers/gugik_nmt_warsaw.py` lists the newest laser sheet of each place, found there, and averages each to 5 metres while fetching, so the store keeps small GeoTIFFs instead of the ASCII grids. Some sheets give `xllcenter` and others `xllcorner`. The north-east corner of Warsaw's square has no laser sheet of that grid, so Copernicus fills it.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
