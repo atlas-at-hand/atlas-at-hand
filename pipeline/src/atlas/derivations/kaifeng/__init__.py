@@ -48,7 +48,8 @@ METHOD = (
     "the old temples, from hand-drawn outlines of the growing city before 1980, and from the growth of the built-up ground since "
     "1975. Where satellites see more built ground than the outlines hold, houses are laid out by rule until a hectare holds about "
     "three quarters of what they saw. Earlier houses are laid out by rule in the quarters, as many in each century as each is "
-    "thought to have had. More than 6 km from the middle, outlines under 90 square metres are left out, and under 150 beyond 9 km."
+    "thought to have had, more of them near the streets, canals and gates, and in suburbs along the roads out of the gates and all round the outer wall of the Song. "
+    "More than 6 km from the middle, outlines under 90 square metres are left out, and under 150 beyond 9 km."
 )
 UNCERTAINTY = (
     "No single ordinary house before 1950 is evidence of a house in that place, and the years and heights of most houses since then are "
@@ -59,7 +60,7 @@ UNCERTAINTY = (
     "markets of the Song are drawn from the texts and can be wrong by a few hundred metres. Where Daliang of the Wei lay is not "
     "known well, and its outline is a guess. The courses of the Bian and the other canals are drawn roughly. The Yellow River runs "
     "in today's bed from about 1400; its earlier courses near the city changed often and are not drawn. How far the floods of 225 "
-    "BCE, 1642 and 1841 spread is drawn roughly. How full the quarters were is a guess. Villages lie where today's place names keep "
+    "BCE, 1642 and 1841 spread is drawn roughly. How full the quarters were, and how far the suburbs reached along the roads, is a guess. Villages lie where today's place names keep "
     "their names, and their number, size and shape are guesses too. The ground is today's, estimated from a model of roofs: the "
     "ground of the Song city lies about 10 metres below it, that of the Ming about 5."
 )
