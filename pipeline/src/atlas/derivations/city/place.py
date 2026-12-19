@@ -293,6 +293,12 @@ MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, 
 # 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
 HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
 
+# Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
+# with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
+# the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
+# the Santa Monica Mountains rises to 520 m.
+LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
