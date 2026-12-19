@@ -5,11 +5,13 @@ import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { khmer } from './angkor';
+import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
 import { kancha, rock, torreon } from './cusco';
+import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -35,6 +37,8 @@ import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
 import { degah, shikhara, stupa } from './kathmandu';
+import { sahel } from './timbuktu';
+import { hittite } from './hattusa';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -245,6 +249,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'degah': return degah(out, shape, look);
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
+    case 'sahel': return sahel(out, shape, look);
+    case 'niche': return niche(out, shape, look);
+    case 'tianshu': return tianshu(out, shape);
+    case 'wasi': return wasi(out, shape, look);
+    case 'hittite': return hittite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

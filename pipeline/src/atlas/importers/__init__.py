@@ -47,6 +47,7 @@ from atlas.importers import (
     osm_egypt,
     osm_idf,
     osm_india,
+    osm_india_central,
     osm_israel_palestine,
     osm_iran,
     osm_iraq,
@@ -83,6 +84,11 @@ from atlas.importers import (
     osm_jiangsu,
     osm_pakistan,
     osm_scotland,
+    osm_zhejiang,
+    osm_mazowieckie,
+    gugik_nmt_warsaw,
+    osm_lithuania,
+    osm_henan,
     overture,
     paleomist,
     plateau,
@@ -102,6 +108,10 @@ from atlas.importers import (
     ign_mdt_toledo,
     catastro_granada,
     ign_mdt_granada,
+    osm_mali,
+    osm_ireland,
+    niah,
+    osm_ecuador,
     osm_socal,
     usgs_3dep_los_angeles,
 )
@@ -186,6 +196,12 @@ DOWNLOADS = {
     osm_jiangsu.SOURCE_ID: osm_jiangsu.DOWNLOADS,
     osm_pakistan.SOURCE_ID: osm_pakistan.DOWNLOADS,
     osm_scotland.SOURCE_ID: osm_scotland.DOWNLOADS,
+    osm_india_central.SOURCE_ID: osm_india_central.DOWNLOADS,
+    osm_zhejiang.SOURCE_ID: osm_zhejiang.DOWNLOADS,
+    osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
+    gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
+    osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
+    osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -203,6 +219,10 @@ DOWNLOADS = {
     ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
     catastro_granada.SOURCE_ID: catastro_granada.DOWNLOADS,
     ign_mdt_granada.SOURCE_ID: ign_mdt_granada.DOWNLOADS,
+    osm_mali.SOURCE_ID: osm_mali.DOWNLOADS,
+    osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
+    niah.SOURCE_ID: niah.DOWNLOADS,
+    osm_ecuador.SOURCE_ID: osm_ecuador.DOWNLOADS,
     osm_socal.SOURCE_ID: osm_socal.DOWNLOADS,
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
 }
@@ -216,4 +236,5 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4}
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
+           gugik_nmt_warsaw.SOURCE_ID: 24}
