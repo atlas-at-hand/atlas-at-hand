@@ -1,0 +1,432 @@
+# The landmarks of Hattusa, with the recipe each one is drawn from (web/src/city/landmarks.ts and hattusa.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Most places are those of the footings that
+# OpenStreetMap's mappers drew, the rest come from the sources the README names and can be wrong by 20 to 50 metres.
+# New here: the Hittite building (hittite), rooms of mud brick on a socle of stone under flat roofs, around a `court`,
+# with a `cella` at the back, in `rows` of storerooms, or a `gate` of two towers. Its looks: `whole`, `ruin` for what
+# the fire left, `grass` for the mound it became, and `floor` for the footings the excavators cleared. Sizes are the
+# published ones where the README's sources give them, else those of the mapped footings, rounded; heights are
+# estimates. Most dates of the Hittite buildings are known only to a century or two, and the year each was dug is the
+# season named in the sources or, where none is named, an estimate from the years its excavator worked there.
+
+# The Lower City and the Great Temple
+- {id: great-temple, name: Great Temple, at: [40.02, 34.6155], turn: 218, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 42, depth: 65, height: 9, court: [27, 20], cella: [30, 14, 12], socle: 1.5},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "no later than the early 16th century BCE; abandoned in the early 12th century BCE",
+   text: "Temple 1, the largest temple of the city, probably for the Storm God of Hatti and the Sun Goddess of Arinna. Around a court of 27 by 20 metres stood rooms of mud brick on a socle of stone; the two holy rooms at the back stood on plinths of green gabbro. It stands on a terrace up to 8 metres high, and the whole precinct is about 200 by 130 metres.", wiki: Hattusa}
+# The storerooms in four wings around the temple, with the temple street of 8 metres between. Their places are those of
+# the mapped footings, their heights an estimate for two or three storeys.
+- {id: storerooms-north, name: Northern storerooms of the Great Temple, at: [40.0204, 34.6159], turn: 218, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 118, depth: 16, height: 8, rows: 12, socle: 1.2},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "with the temple, no later than the early 16th century BCE",
+   text: "Long rooms on two or more floors for the temple's goods, in large jars set into the floors. Nearly every room shows traces of the fire.", wiki: Hattusa}
+- {id: storerooms-east, name: Eastern storerooms of the Great Temple, at: [40.0197, 34.6161], turn: 308, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 96, depth: 16, height: 8, rows: 12, socle: 1.2},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "with the temple, no later than the early 16th century BCE",
+   text: "Long rooms on two or more floors, where jars of up to 2,000 litres held grain, oil and wine. Several thousand clay tablets lay in the storerooms, and nearly every room shows traces of the fire.", wiki: Hattusa}
+- {id: storerooms-south, name: Southern storerooms of the Great Temple, at: [40.0193, 34.6148], turn: 38, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 110, depth: 16, height: 8, rows: 12, socle: 1.2},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "with the temple, no later than the early 16th century BCE",
+   text: "Long rooms on two or more floors for the temple's goods, in large jars set into the floors. Nearly every room shows traces of the fire.", wiki: Hattusa}
+- {id: storerooms-west, name: Western storerooms of the Great Temple, at: [40.0202, 34.6148], turn: 128, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 140, depth: 16, height: 8, rows: 12, socle: 1.2},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "with the temple, no later than the early 16th century BCE",
+   text: "Long rooms on two or more floors for the temple's goods, in large jars set into the floors. Nearly every room shows traces of the fire.", wiki: Hattusa}
+- {id: temple-entrance, name: Main entrance of the temple precinct, at: [40.0193, 34.6156], turn: 218, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 14, depth: 12, height: 9, gate: true, socle: 2},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1907, grass], [1907, now, floor]], built: "with the temple",
+   text: "The gate in the south-east side of the precinct, through which the temple street led in.", wiki: Hattusa}
+- {id: lion-basin, name: Lion basin, at: [40.0189, 34.6157], turn: 218, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 5.5, depth: 1.6, height: 1.2, dry: true},
+   phases: [[-1550, 100, whole], [2017, now, whole]], built: "Hittite; broken in Roman times and put together again in 2017",
+   text: "A basin of limestone at least 5.5 metres long, with a lion at each corner, about 40 metres south of the temple's entrance.", wiki: Hattusa}
+- {id: green-stone, name: Green stone, at: [40.0193, 34.6151], turn: 218, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 1, depth: 1, height: 0.7},
+   phases: [[1907, now, whole]], built: "unknown; where it first stood is not known",
+   text: "A cube of green stone of about 70 centimetres, weighing about a tonne, which visitors touch for luck.", wiki: Hattusa_Green_Stone}
+- {id: south-area, name: South area of the temple, at: [40.0192, 34.615], turn: 218, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 80, depth: 62, height: 7, court: [30, 16], socle: 1},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1960, grass], [1960, now, floor]], built: "with the temple; what it was for is not known for sure",
+   text: "A walled area of about 5,000 square metres south of the temple, with nearly a hundred rooms in sixteen groups around a court of 30 by 16 metres, perhaps for the temple's workers.", wiki: Hattusa}
+- {id: complex-2, name: Complex 2, at: [40.0188, 34.615], turn: 183, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 31, depth: 19, height: 6, socle: 1},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1960, grass], [1960, now, floor]], built: "with the temple",
+   text: "A building of 31 by 19 metres south of the south area.", wiki: Hattusa}
+- {id: house-on-the-slope, name: House on the Slope, at: [40.0188, 34.6167], turn: 225, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 32, depth: 36, height: 10, socle: 1.5},
+   phases: [[-1350, -1200, whole], [-1200, -1100, ruin], [-1100, 1936, grass], [1936, now, floor]], built: "unknown; burned at the end of the 13th century BCE and never rebuilt",
+   text: "A building of two storeys of 32 by 36 metres above the temple, perhaps with a hall of 13 by 17 metres upstairs. About 2,000 tablets and fragments were found in it, so it may have held an office of scribes.", wiki: Hattusa}
+- {id: north-terrace-building, name: Merchants' building on the North Terrace, at: [40.0213, 34.6159], turn: 218, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 20, height: 6, socle: 1},
+   phases: [[-1900, -1700, whole], [-1700, -1650, ruin], [-1650, 1960, grass], [1960, now, floor]], built: "early 2nd millennium BCE; burned about 1700 BCE",
+   text: "A building of the time of the Assyrian merchants, with more than 160 storage jars, bronze ingots and letters in Old Assyrian, among them one from Piyusti, king of Hattush. Its size is an estimate.", wiki: Hattusa}
+- {id: silo, name: Great silo, at: [40.0163, 34.6163], turn: 305, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 118, depth: 36, height: 7, rows: 16, socle: 1.5},
+   phases: [[-1600, -1530, whole], [-1530, -1450, ruin], [-1450, now, grass]], built: "with the postern wall, late 17th or early 16th century BCE; found in 1999",
+   text: "A granary of 118 by 36 to 40 metres behind the postern wall, with 32 sealed chambers for 5,500 to 7,100 tonnes of grain, enough to feed 20,000 to 30,000 people for a year. A fire in the early 16th century BCE destroyed twelve chambers. It was dug in part and covered again.", wiki: Hattusa}
+- {id: kesikkaya, name: Kesikkaya, at: [40.0181, 34.6142], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 30, depth: 16, height: 7},
+   phases: [[-5500, now, whole]], built: "a rock, cut through by a trench 8 metres deep",
+   text: "The \"cut rock\" in the Lower City, split by a trench from north-west to south-east, with the postern wall on its west side.", wiki: Hattusa}
+- {id: kesikkaya-building, name: Hittite building at Kesikkaya, at: [40.0182, 34.6145], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 16, height: 7, socle: 2},
+   phases: [[-1580, -1180, whole], [-1180, -1050, ruin], [-1050, 2010, grass], [2010, now, floor]], built: "early 16th century BCE; dug from 2010",
+   text: "A monumental building on a triangular plan with stone slabs up to 60 centimetres high, on a terrace at least 4 metres wide.", wiki: Hattusa}
+- {id: kesikkaya-iron-age, name: Iron Age building at Kesikkaya, at: [40.0179, 34.6141], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 18, depth: 14, height: 5, socle: 1},
+   phases: [[-780, -550, whole], [-550, -450, ruin], [-450, 2010, grass], [2010, now, floor]], built: "from about the 8th century BCE",
+   text: "Buildings of the Iron Age, probably official ones and at times fortified.", wiki: Hattusa}
+- {id: kesikkaya-galatian, name: Galatian building at Kesikkaya, at: [40.0178, 34.6143], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 14, depth: 12, height: 5, socle: 1.5},
+   phases: [[-250, -50, whole], [-50, 50, ruin], [50, 2010, grass], [2010, now, floor]], built: "about the 3rd century BCE; the excavators date it from the 4th century BCE, before the Galatians came",
+   text: "A small fort or hall, called Galatian, from whose main room comes an iron spear about 2,200 years old.", wiki: Hattusa}
+- {id: kizlarkaya, name: Kızlarkayası, at: [40.0171, 34.6136], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 29, depth: 32, height: 7},
+   phases: [[-5500, now, whole]], built: "a rock, smoothed and cut in Hittite times",
+   text: "The \"maiden's rock\", 29 by 32 metres and up to 8 metres high, with niches, a corridor and two bases of pillars cut into it. It was probably a place of worship of the Sun Goddess of Arinna.", wiki: Hattusa}
+- {id: ambarlikaya, name: Ambarlıkaya, at: [40.0183, 34.6191], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 40, depth: 28, height: 9},
+   phases: [[-5500, now, whole]], built: "a rock whose top was cut for a large building",
+   text: "A rock above the gorge, its top cut for a large building. A tablet in Kalašma, a language not known before, was found at its foot in 2023.", wiki: Hattusa}
+- {id: mihraplikaya, name: Mihraplıkaya, at: [40.0226, 34.6176], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 16, depth: 12, height: 5},
+   phases: [[-5500, now, whole]], built: "a rock with a niche",
+   text: "A rock with a half-round niche, once taken for the apse of a Byzantine church. The walls of the Lower City met here.", wiki: Hattusa}
+- {id: roman-camp, name: Roman camp, at: [40.0237, 34.6166], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 110, depth: 90, height: 4, porch: 4, ground: grass, open: true},
+   phases: [[50, 150, whole], [150, 300, ruin]], built: "about the middle of the 1st century CE",
+   text: "A Roman military camp in the north of the Lower City, known from its size and its regular plan. Its size here is an estimate; its northern wall was dug in 2022.", wiki: Hattusa}
+- {id: roman-villa, name: Roman farm with its basin, at: [40.023, 34.618], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 45, depth: 35, height: 5, porch: 3, ground: paving},
+   phases: [[150, 400, whole], [400, 500, ruin]], built: "2nd century CE, used until the 4th",
+   text: "A large Roman house with farm buildings, probably a villa, which took the camp's place. Its basin of about 45 by 20 metres lies by Mihraplıkaya.", wiki: Hattusa}
+- {id: roman-basin, name: Roman basin at Mihraplıkaya, at: [40.0224, 34.618], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 45, depth: 20, height: 1.2},
+   phases: [[150, 400, whole]], built: "2nd century CE",
+   text: "A water basin of about 45 by 20 metres beside the Roman farm.", wiki: Hattusa}
+
+# Gates of the Lower City
+- {id: postern-gate-west, name: Gate of the postern wall west of Kesikkaya, at: [40.0186, 34.6135], turn: 225, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 14, height: 11, gate: true, socle: 3},
+   phases: [[-1600, -1180, whole], [-1180, -1050, ruin], [-1050, 2009, grass], [2009, now, floor]], built: "late 17th or early 16th century BCE; dug in 2009",
+   text: "A gate of two towers in the oldest wall of the city, dug in 2009 with 46 metres of the wall.", wiki: Hattusa}
+- {id: section-wall-gate, name: Gate of the section wall, at: [40.0203, 34.6131], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: hittite, width: 24, depth: 14, height: 10, gate: true, socle: 2.5},
+   phases: [[-1450, -1180, whole], [-1180, -1050, ruin], [-1050, now, grass]], built: "15th or 14th century BCE",
+   text: "One of the two ways through the wall that divided the Lower City, north and west of the Great Temple. Its place is an estimate.", wiki: Hattusa}
+
+# Büyükkale, the royal citadel. Places from Klaus-Peter Simon's plan (CC BY-SA 3.0) set on the mapped footings.
+# The buildings drawn are those of the 13th century BCE. Before them stood the palace of the early kings, whose plan
+# is not known, and before that the Hattian town.
+- {id: old-palace, name: Palace of the early kings, at: [40.016, 34.6198], turn: 134, rank: 2, evidence: inferred,
+   shape: {kind: hittite, width: 70, depth: 50, height: 9, court: [34, 22], socle: 1.5},
+   phases: [[-1650, -1265, whole]], built: "from about 1650 BCE, rebuilt several times",
+   text: "The palace of the Hittite kings from Hattusili I, who made the city his capital about 1650 BCE. Its rooms lie under the later ones, and its shape here is only a placeholder.", wiki: Büyükkale}
+- {id: karum-building-buyukkale, name: Merchants' time building on Büyükkale, at: [40.0158, 34.6202], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 23, depth: 21, height: 6, socle: 1},
+   phases: [[-1900, -1700, whole], [-1700, -1660, ruin]], built: "19th century BCE; destroyed about 1700 BCE",
+   text: "A building of at least twelve rooms of the town of the Hattians, under the later palace.", wiki: Büyükkale}
+- {id: building-a, name: Building A, at: [40.0155, 34.6201], turn: 314, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 36, depth: 34, height: 9, rows: 6, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "about the 13th century BCE",
+   text: "Storerooms and an archive, where about 4,000 tablet fragments were found.", wiki: Büyükkale}
+- {id: building-b, name: Building B, at: [40.0159, 34.6197], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 15, height: 9, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "about the 13th century BCE",
+   text: "Ten rooms on several levels.", wiki: Büyükkale}
+- {id: building-c, name: Building C, at: [40.016, 34.6195], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 20, height: 8, court: [8, 8], socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "about the 13th century BCE",
+   text: "Six rooms around a sunken middle room with a water basin, probably a place of worship.", wiki: Büyükkale}
+- {id: building-d, name: Building D, the audience hall, at: [40.0161, 34.6199], turn: 134, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 48, depth: 39, height: 11, socle: 2},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "The largest building of the citadel, 39 by 48 metres. Under it lay a basement with five rows of five pillars; the hall above is thought to have been the king's audience hall.", wiki: Büyükkale}
+- {id: building-e, name: Building E, at: [40.0165, 34.6201], turn: 134, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 27, depth: 22, height: 10, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A building of thirteen rooms on two storeys, with an archive. With Building F it may have held the rooms of the king and the queen.", wiki: Büyükkale}
+- {id: building-f, name: Building F, at: [40.0167, 34.6205], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 33, depth: 29, height: 9, court: [14, 12], socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A building of 33 by 29 metres at the north end of the citadel, poorly kept.", wiki: Büyükkale}
+- {id: building-g, name: Building G, at: [40.0152, 34.6195], turn: 314, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 18, height: 8, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "The house of a high official.", wiki: Büyükkale}
+- {id: building-h, name: Building H, at: [40.0158, 34.6193], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 24, height: 8, rows: 4, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "Storerooms in four long rooms on two floors.", wiki: Büyükkale}
+- {id: building-j, name: Building J, at: [40.0151, 34.6198], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 8, height: 8, rows: 2, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "Ten small rooms in the southern wall of the citadel.", wiki: Büyükkale}
+- {id: building-k, name: Building K, at: [40.0151, 34.6202], turn: 314, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 28, depth: 23, height: 9, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A building of three rooms with eleven more added later, where more than 200 tablet fragments were found. Some of the tablets of the treaty with Egypt came from the citadel's archives.", wiki: Büyükkale}
+- {id: building-l, name: Building L, at: [40.016, 34.6208], turn: 314, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 12, height: 7, socle: 1},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A hall of pillars before the step of rock of the upper court.", wiki: Büyükkale}
+- {id: building-m, name: Building M, at: [40.0155, 34.6189], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 18, height: 8, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "The house of an official, planned like Building G.", wiki: Büyükkale}
+- {id: building-n, name: Building N, at: [40.0156, 34.6191], turn: 134, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 12, depth: 9, height: 8, gate: true, socle: 1.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A small gatehouse between Buildings M and H.", wiki: Büyükkale}
+- {id: south-gate, name: South Gate of Büyükkale, at: [40.0151, 34.6182], turn: 225, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 14, height: 13, gate: true, socle: 3},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "The main way into the citadel, up a bridge from the south-west through a gate between towers of 12 and 8 metres, with lions at its sides.", wiki: Büyükkale}
+- {id: southwest-gate, name: South-west Gate of Büyükkale, at: [40.0154, 34.6182], turn: 300, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 12, height: 11, gate: true, socle: 2.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A gate to the Lower City, destroyed when a well was dug in it in Phrygian times.", wiki: Büyükkale}
+- {id: lower-court-gate, name: Gate of the lower court, at: [40.0156, 34.6197], turn: 225, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 16, height: 12, gate: true, socle: 2.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "attributed to Tudhaliya IV, about 1236 to 1215 BCE",
+   text: "A gate building of several storeys and twelve rooms with lions, between the lower and the middle court.", wiki: Büyükkale}
+- {id: east-gate, name: East Gate of Büyükkale, at: [40.015, 34.6204], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 18, depth: 12, height: 11, gate: true, socle: 2.5},
+   phases: [[-1265, -1180, whole], [-1180, -1050, ruin], [-1050, 1955, grass], [1955, now, floor]], built: "13th century BCE",
+   text: "A gate between Building K and the citadel wall.", wiki: Büyükkale}
+- {id: citadel-basin, name: Basin of Büyükkale, at: [40.0151, 34.6198], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 24, depth: 4, height: 1.2, dry: true},
+   phases: [[-1250, -1180, whole], [1955, now, whole]], built: "13th century BCE",
+   text: "A basin of 24 metres in the southern court, narrowing from 5 to 1.5 metres, where votive vessels were found.", wiki: Büyükkale}
+- {id: phrygian-palace, name: Phrygian palace, at: [40.0163, 34.6204], turn: 134, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 20, height: 6, cella: [11, 8, 7], socle: 1},
+   phases: [[-750, -550, whole], [-550, -450, ruin]], built: "7th century BCE",
+   text: "A building on a trapeze plan of about 30 by 20 metres with a middle room of 8 by 11 metres, from the time the citadel was walled again. Its stones were taken away as the excavators dug down to the Hittite levels.", wiki: Büyükkale}
+- {id: phrygian-gate, name: Phrygian gate with the statue of Kybele, at: [40.015, 34.6204], turn: 135, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 16, depth: 10, height: 8, gate: true, socle: 2},
+   phases: [[-750, -500, whole], [-500, -400, ruin]], built: "7th or 6th century BCE",
+   text: "The south-east gate of the Phrygian fort, with a niche that held a statue of the goddess Kybele, now in the Museum of Anatolian Civilizations in Ankara.", wiki: Büyükkale}
+
+# Büyükkaya
+- {id: buyukkaya-building, name: Old Hittite building on Büyükkaya, at: [40.024, 34.6215], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 24, height: 7, socle: 1.5},
+   phases: [[-1650, -1400, whole], [-1400, -1300, ruin], [-1300, 1995, grass], [1995, now, floor]], built: "17th century BCE",
+   text: "A large building on the top of Büyükkaya, from soon after the city became the capital. A wall was built around the hill soon after it. Its size here is an estimate.", wiki: Hattusa}
+- {id: grain-pit-1, name: Great grain pit on Büyükkaya, at: [40.0228, 34.6214], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 18, depth: 12, height: 0.6, dry: true},
+   phases: [[-1350, -1180, whole], [1995, now, whole]], built: "14th century BCE",
+   text: "The largest of eleven pits for grain inside the wall of Büyükkaya, 12 by 18 metres and more than 2 metres deep, which held at least 260 tonnes.", wiki: Hattusa}
+- {id: grain-pit-2, name: Grain pit on Büyükkaya, at: [40.0225, 34.6211], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 12, depth: 10, height: 0.6, dry: true},
+   phases: [[-1350, -1180, whole], [1995, now, whole]], built: "14th century BCE",
+   text: "One of eleven pits for grain on Büyükkaya, sealed with earth. Its place is an estimate.", wiki: Hattusa}
+- {id: grain-pit-3, name: Grain pit on Büyükkaya, at: [40.0231, 34.6217], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: basin, width: 12, depth: 9, height: 0.6, dry: true},
+   phases: [[-1350, -1180, whole], [1995, now, whole]], built: "14th century BCE",
+   text: "One of eleven pits for grain on Büyükkaya, sealed with earth. Its place is an estimate.", wiki: Hattusa}
+
+# Gates of the Upper City
+- {id: lion-gate, name: Lion Gate, at: [40.0101, 34.6101], turn: 255, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 34, depth: 15, height: 12, gate: true, socle: 4.6},
+   phases: [[-1350, -1180, whole], [-1180, -1100, ruin], [-1100, now, floor]], built: "late 14th or 13th century BCE; restored in 1965 and 2009 to 2011",
+   text: "The south-western gate, between two towers of about 10 by 15 metres, with a lion carved from each stone jamb of the outer arch. The passages were about 3 metres wide and 5 metres high, under pointed arches.", wiki: Hattusa}
+- {id: kings-gate, name: King's Gate, at: [40.0093, 34.6227], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 27, depth: 15, height: 12, gate: true, socle: 4.5},
+   phases: [[-1350, -1180, whole], [-1180, -1100, ruin], [-1100, 1907, grass], [1907, now, floor]], built: "late 14th or 13th century BCE; found in 1907",
+   text: "The eastern gate, named after the figure on its inner jamb, which is a warrior god, not a king. The relief of 2.25 metres is in Ankara; a copy stands at the gate.", wiki: King's_Gate_(Hattusa)}
+- {id: sphinx-gate, name: Sphinx Gate, at: [40.0063, 34.6167], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 14, depth: 16, height: 14, gate: true, socle: 3},
+   phases: [[-1550, -1180, whole], [-1180, -1100, ruin], [-1100, 1907, grass], [1907, now, floor]], built: "with the Yerkapı rampart, 16th or 15th century BCE",
+   text: "A gate through a tower at the highest point of the city, on the Yerkapı rampart, guarded by four sphinxes. The two outer ones went to Istanbul and Berlin; both came back to the museum of Boğazkale in 2011, and copies stand at the gate.", wiki: Hattusa}
+- {id: yerkapi-postern, name: Yerkapı postern, at: [40.0058, 34.6165], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 6, depth: 20, height: 4, gate: true, socle: 4},
+   phases: [[-1550, now, floor]], built: "16th or 15th century BCE",
+   text: "A tunnel of 71 metres under the rampart, just over 3 metres high, with a roof of stones laid ever closer. In 2022 249 painted hieroglyphs were found on its walls.", wiki: Hattusa}
+- {id: lower-west-gate, name: Lower West Gate, at: [40.018, 34.6122], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 24, depth: 14, height: 11, gate: true, socle: 3},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 1990, grass], [1990, now, floor]], built: "with the wall of the Upper City",
+   text: "A gate of two towers, north-west of Kızlarkayası, without reliefs.", wiki: Hattusa}
+- {id: upper-west-gate, name: Upper West Gate, at: [40.017, 34.6114], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 24, depth: 14, height: 11, gate: true, socle: 3},
+   phases: [[-1550, -1180, whole], [-1180, -1050, ruin], [-1050, 2024, grass], [2024, now, floor]], built: "with the wall of the Upper City",
+   text: "A gate of two towers west of Kızlarkayası. A cemetery of cremations, most older than the wall, was found beside it from 2024.", wiki: Hattusa}
+
+# Temples of the Upper City. 31 temples are known, 24 of them in the temple quarter in the middle of the Upper City.
+# The excavators numbered them; the numbers of those named here come from the site's own sign. Sizes are those of the
+# mapped footings, rounded. Most temples date from the 16th century BCE on, and many were given up before the end.
+- {id: temple-2, name: Temple 2, at: [40.0083, 34.6191], turn: 183, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 28, height: 8, court: [12, 10], cella: [15, 7, 11], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "A temple near the King's Gate. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: temple-3, name: Temple 3, at: [40.0077, 34.6178], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 26, height: 8, court: [12, 10], cella: [15, 6.5, 11], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "A temple near the King's Gate whose lions of its court are in the museum of Boğazkale.", wiki: Hattusa}
+- {id: temple-4, name: Temple 4, at: [40.0084, 34.616], turn: 185, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 36, depth: 30, height: 8, court: [14, 12], cella: [18, 7.5, 11], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "A temple in its own walled precinct. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: temple-5, name: Temple 5, at: [40.0087, 34.6212], turn: 219, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 58, depth: 48, height: 8, court: [24, 18], cella: [29, 12, 11], socle: 1.2},
+   phases: [[-1450, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "The largest temple of the Upper City, by the King's Gate, with two holy rooms for two gods and an altar in its court.", wiki: Hattusa}
+- {id: temple-7, name: Temple 7, at: [40.0125, 34.616], turn: 233, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 38, height: 8, court: [12, 14], cella: [15, 9.5, 11], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "A temple on the east slope of Sarıkale, used again in the early Iron Age.", wiki: Hattusa}
+- {id: temple-30, name: Temple 30, at: [40.0094, 34.6114], turn: 187, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 22, height: 8, court: [12, 8], cella: [15, 5.5, 11], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "A temple about 120 metres south-east of the Lion Gate, of which only the footings are left.", wiki: Hattusa}
+- {id: temple-31, name: Temple 31, at: [40.0138, 34.6191], turn: 216, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 25, depth: 20, height: 8, court: [10, 8], cella: [12.5, 5, 11], socle: 1.2},
+   phases: [[-1250, -1180, whole], [-1180, -1050, ruin], [-1050, 1985, grass], [1985, now, floor]], built: "late 13th century BCE",
+   text: "A temple on the plateau of the Südburg, which with the stone chambers and the ponds made a holy quarter of the late 13th century BCE.", wiki: Hattusa}
+# The temples of the temple quarter whose numbers the sources do not give.
+- {id: quarter-temple-1, name: Temple, at: [40.0108, 34.6164], turn: 122, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 22, height: 7, court: [10, 8], cella: [13, 6, 9], socle: 1},
+   phases: [[-1500, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: quarter-temple-2, name: Temple, at: [40.0107, 34.6174], turn: 176, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 26, height: 7, court: [9, 9], cella: [11, 6, 9], socle: 1},
+   phases: [[-1490, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-3, name: Temple, at: [40.0106, 34.6168], turn: 125, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 24, depth: 24, height: 7, court: [10, 8], cella: [12, 6, 9], socle: 1},
+   phases: [[-1480, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-4, name: Temple, at: [40.0104, 34.6166], turn: 127, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 14, height: 7, court: [9, 5], cella: [11, 4, 9], socle: 1},
+   phases: [[-1470, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: quarter-temple-5, name: Temple, at: [40.0103, 34.6163], turn: 122, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 34, depth: 30, height: 7, court: [14, 10], cella: [17, 8, 9], socle: 1},
+   phases: [[-1460, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-6, name: Temple, at: [40.0103, 34.6178], turn: 175, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 36, depth: 44, height: 7, court: [14, 15], cella: [18, 11, 9], socle: 1},
+   phases: [[-1500, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-7, name: Temple, at: [40.0102, 34.6172], turn: 150, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 22, height: 7, court: [8, 8], cella: [10, 6, 9], socle: 1},
+   phases: [[-1490, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: quarter-temple-8, name: Temple, at: [40.0099, 34.616], turn: 139, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 16, depth: 30, height: 7, court: [6, 10], cella: [8, 8, 9], socle: 1},
+   phases: [[-1480, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-9, name: Temple, at: [40.0099, 34.6169], turn: 123, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 26, height: 7, court: [9, 9], cella: [11, 6, 9], socle: 1},
+   phases: [[-1470, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-10, name: Temple, at: [40.0095, 34.618], turn: 170, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 26, height: 7, court: [9, 9], cella: [11, 6, 9], socle: 1},
+   phases: [[-1460, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: quarter-temple-11, name: Temple, at: [40.0094, 34.6185], turn: 153, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 24, height: 7, court: [12, 8], cella: [15, 6, 9], socle: 1},
+   phases: [[-1500, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-12, name: Temple, at: [40.0093, 34.6161], turn: 141, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 40, depth: 30, height: 7, court: [16, 10], cella: [20, 8, 9], socle: 1},
+   phases: [[-1490, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-13, name: Temple, at: [40.0091, 34.6168], turn: 142, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 20, height: 7, court: [10, 7], cella: [13, 5, 9], socle: 1},
+   phases: [[-1480, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: quarter-temple-14, name: Temple, at: [40.0091, 34.6182], turn: 181, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 26, height: 7, court: [12, 9], cella: [15, 6, 9], socle: 1},
+   phases: [[-1470, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-15, name: Temple, at: [40.0089, 34.6173], turn: 157, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 36, depth: 28, height: 7, court: [14, 10], cella: [18, 7, 9], socle: 1},
+   phases: [[-1460, -1180, whole], [-1180, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone.", wiki: Hattusa}
+- {id: quarter-temple-16, name: Temple, at: [40.0087, 34.6197], turn: 186, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 28, depth: 18, height: 7, court: [11, 6], cella: [14, 4, 9], socle: 1},
+   phases: [[-1500, -1250, whole], [-1250, -1100, ruin], [-1100, 1985, grass], [1985, now, floor]], built: "16th to 13th century BCE",
+   text: "One of the 24 temples of the temple quarter. A temple of a court with rooms around it and a holy room at the back, of mud brick on a socle of stone. It was given up before the end, and houses and workshops were built over parts of the quarter.", wiki: Hattusa}
+- {id: temple-16, name: Temple 16, at: [40.011, 34.6166], turn: 116, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 28, height: 8, court: [12, 10], cella: [15, 7, 10], socle: 1.2},
+   phases: [[-1500, -1180, whole], [-1180, -1100, ruin], [-1100, 950, grass]], built: "16th to 13th century BCE",
+   text: "A temple at the north edge of the temple quarter, under the later Byzantine church.", wiki: Hattusa}
+- {id: byzantine-church, name: Byzantine church, at: [40.011, 34.6166], turn: 116, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 12, depth: 24, height: 7},
+   phases: [[950, 1080, whole], [1983, now, floor, {kind: hittite, width: 12, depth: 24, height: 2, socle: 0.8}]], built: "second half of the 10th century",
+   text: "The church of a monastery of the Byzantine village, built over Temple 16. A stele of Tudhaliya IV was built into it; it is now in Çorum.", wiki: Hattusa}
+
+# The rest of the Upper City
+- {id: nordbau, name: North Building of Nişantepe, at: [40.014, 34.6173], turn: 206, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 40, depth: 46, height: 9, socle: 1.5},
+   phases: [[-1300, -1180, whole], [-1180, -1050, ruin], [-1050, 1990, grass], [1990, now, floor]], built: "13th century BCE",
+   text: "A large building north of the rock of Nişantaş.", wiki: Hattusa}
+- {id: westbau, name: West Building of Nişantepe, at: [40.0139, 34.6167], turn: 206, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 16, height: 7, socle: 1.2},
+   phases: [[-1300, -1180, whole], [-1180, -1050, ruin], [-1050, 1991, grass], [1991, now, floor]], built: "13th century BCE",
+   text: "Here about 3,400 sealed lumps of clay were found in 1990 and 1991, from the documents of the kings' officials, which were on wood or leather and burned.", wiki: Hattusa}
+- {id: nisantas, name: Nişantaş, at: [40.0132, 34.6174], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 22, depth: 14, height: 6},
+   phases: [[-5500, now, whole]], built: "inscription of Suppiluliuma II, about 1200 BCE",
+   text: "A rock with a face of 9 by 2.4 metres, into which the last known Hittite king, Suppiluliuma II, had an inscription of eleven lines in Luwian hieroglyphs cut. It is too worn to read in full.", wiki: Hattusa}
+- {id: hieroglyph-chamber, name: Hieroglyph chamber of the Südburg, at: [40.013, 34.6191], turn: 135, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 6, depth: 8, height: 4, socle: 4},
+   phases: [[-1200, -1180, whole], [-1180, 1988, grass], [1988, now, whole]], built: "about 1200 BCE, under Suppiluliuma II; found in 1988",
+   text: "A small vaulted chamber of stone at the corner of a pond, with reliefs of the Sun God and of the king and an inscription of six lines in Luwian that speaks of a \"divine earth road\", perhaps a way into the underworld. Its vault was rebuilt.", wiki: Hattusa}
+- {id: chamber-1, name: North chamber of the Südburg, at: [40.0132, 34.619], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 5, depth: 6, height: 3, socle: 3},
+   phases: [[-1200, -1180, whole], [-1180, 1988, grass], [1988, now, floor]], built: "about 1200 BCE",
+   text: "A second stone chamber, 3 metres high and 4 metres deep, poorly kept.", wiki: Hattusa}
+- {id: sudburg-gate, name: Gate of the Phrygian fort on the Südburg, at: [40.0133, 34.6187], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 12, height: 8, gate: true, socle: 2.5},
+   phases: [[-650, -550, whole], [-550, -450, ruin], [-450, 1990, grass], [1990, now, floor]], built: "7th century BCE",
+   text: "The gate of two towers of a fort of the Iron Age, whose footings were 4 metres thick.", wiki: Hattusa}
+- {id: sarikale, name: Sarıkale, at: [40.0129, 34.615], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 45, depth: 30, height: 12},
+   phases: [[-5500, now, whole]], built: "a rock 60 metres above the valley",
+   text: "A rock in the west of the Upper City, crowned with a Hittite building and later with a Byzantine fort.", wiki: Hattusa}
+- {id: sarikale-building, name: Building on Sarıkale, at: [40.0125, 34.6154], turn: 9, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 14, height: 7, socle: 2},
+   phases: [[-1300, -1180, whole], [-1180, -1050, ruin], [-1050, 1990, grass], [1990, now, floor]], built: "about 1300 BCE",
+   text: "A building with a fortification and a cistern on the top of Sarıkale, perhaps to guard the temples below.", wiki: Hattusa}
+- {id: sarikale-byzantine, name: Byzantine fort on Sarıkale, at: [40.013, 34.6149], turn: 9, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 14, height: 6, socle: 2},
+   phases: [[950, 1080, whole], [1080, 1150, ruin], [1150, 1990, grass], [1990, now, floor]], built: "10th or 11th century",
+   text: "Walls of the Byzantine village's time over the Hittite building.", wiki: Hattusa}
+- {id: yenicekale, name: Yenicekale, at: [40.0106, 34.6124], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 30, depth: 28, height: 9},
+   phases: [[-5500, now, whole]], built: "a rock levelled and built up with blocks of limestone in Hittite times",
+   text: "A rock whose top was cut into a plateau of 25 by 28 metres and built out with blocks of limestone. What stood on it is not known.", wiki: Hattusa}
+- {id: square-house-1, name: Square house, at: [40.0129, 34.6142], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 20, height: 8, court: [7, 7], socle: 1.5},
+   phases: [[-1550, -1400, whole], [-1400, -1300, ruin], [-1300, 2008, grass], [2008, now, floor]], built: "middle of the 16th century BCE",
+   text: "One of the square houses west of Sarıkale. The walls seen today are rebuilt on the old ones, which lie 2 to 3 metres lower. Their places are estimates.", wiki: Hattusa}
+- {id: square-house-2, name: Square house, at: [40.0125, 34.614], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 20, depth: 20, height: 8, court: [7, 7], socle: 1.5},
+   phases: [[-1550, -1400, whole], [-1400, -1300, ruin], [-1300, 2008, grass], [2008, now, floor]], built: "middle of the 16th century BCE",
+   text: "One of the square houses west of Sarıkale. The walls seen today are rebuilt on the old ones, which lie 2 to 3 metres lower. Their places are estimates.", wiki: Hattusa}
+- {id: meschedi-house, name: House of the chief of the bodyguard, at: [40.0122, 34.6131], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 24, height: 7, court: [10, 8], socle: 1.2},
+   phases: [[-1300, -1180, whole], [-1180, -1050, ruin], [-1050, 2009, grass], [2009, now, floor]], built: "13th century BCE",
+   text: "A house in the west of the Upper City, known from a letter found in 2009 to have belonged to the chief of the meshedi, the king's guards. Its pots were for feeding many guests. Its place is an estimate.", wiki: Hattusa}
+
+# Yazılıkaya and the town
+- {id: yazilikaya-west, name: Yazılıkaya, at: [40.0253, 34.6324], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: rock, width: 50, depth: 60, height: 16},
+   phases: [[-5500, now, whole]], built: "reliefs of the 13th century BCE",
+   text: "The rock sanctuary of the city, 1.5 kilometres north-east of it. In the great open room between the rocks, Chamber A, 64 gods and goddesses walk towards each other, with Tudhaliya IV, the largest figure, at more than 2 metres.", wiki: Yazılıkaya}
+- {id: yazilikaya-east, name: Rocks of Yazılıkaya, at: [40.0254, 34.6331], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 48, depth: 62, height: 18},
+   phases: [[-5500, now, whole]], built: "a rock",
+   text: "The eastern rocks of Yazılıkaya.", wiki: Yazılıkaya}
+- {id: yazilikaya-chamber-b, name: Chamber B of Yazılıkaya, at: [40.0257, 34.6329], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 40, depth: 26, height: 14},
+   phases: [[-5500, now, whole]], built: "reliefs of about 1250 to 1220 BCE",
+   text: "A narrow gap in the rock, 18 metres long and 2 to 4 metres wide, with reliefs of the sword god and of the god Sharruma embracing Tudhaliya IV, perhaps the place where the king was remembered after his death.", wiki: Yazılıkaya}
+- {id: yazilikaya-gate, name: Gate buildings of Yazılıkaya, at: [40.0249, 34.6327], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 32, depth: 22, height: 8, court: [14, 9], socle: 1.5},
+   phases: [[-1250, -1180, whole], [-1180, -1050, ruin], [-1050, 1967, grass], [1967, now, floor]], built: "13th century BCE",
+   text: "A gate building, a court with storerooms and an altar, which closed the front of the sanctuary. Its size is an estimate.", wiki: Yazılıkaya}
+- {id: museum, name: Boğazköy Museum, at: [40.0252, 34.6082], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 22, height: 6, style: plaster},
+   phases: [[1966, now, whole]], built: "opened on 12 September 1966, rearranged in 2011",
+   text: "The museum of the finds of Hattusa, with the two sphinxes of the Sphinx Gate since 2011.", wiki: Boğazkale}
