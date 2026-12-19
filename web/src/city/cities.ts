@@ -257,6 +257,11 @@ export const CITIES = [
     home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
   },
   {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
+  {
     // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
     id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
     home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
