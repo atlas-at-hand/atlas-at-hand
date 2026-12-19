@@ -44,7 +44,7 @@ export type Shape =
   | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number; /** The height of one arch over it. */ arch?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
-  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
+  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean; stone?: boolean }
   | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
   | {
       kind: 'church'; width: number; depth: number; height: number; brick?: boolean; roof?: 'lead'; facade?: boolean; transept?: number; atrium?: number; towers?: number;
@@ -377,7 +377,11 @@ export type Shape =
    * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
    * A round tomb has no `width`.
    */
-  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  | {
+      kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
+      /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
+      dome?: boolean; kerb?: number;
+    }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.
@@ -397,6 +401,25 @@ export type Shape =
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /**
+   * Gyeongju (gyeongju.ts). A stone pagoda of Silla with a base of two tiers and `storeys` bodies under thin roofs, `base`
+   * wide at its foot, or of dark stone cut like bricks where it is `brick`. `standing` storeys are left of a broken one, `height` high.
+   * Cheomseongdae: a round body that narrows from `diameter` to `top` on a square base, under a frame of beams.
+   */
+  | { kind: 'seoktap'; base: number; height: number; storeys: number; brick?: boolean; standing?: number }
+  | { kind: 'cheomseong'; base: number; diameter: number; top: number; height: number }
+  /** Jerusalem (jerusalem.ts). The Dome of the Rock: an octagon `width` across the flats, a `drum` across and up to its top, and its dome. */
+  | { kind: 'qubba'; width: number; depth: number; height: number; drum: [across: number, top: number]; dome: { diameter: number; top: number; surface?: 'gold' | 'lead' } }
+  /**
+   * The Holy Sepulchre, its front to the west: the round Anastasis `rotunda` across and up to `top`, and behind it a church with a dome and a
+   * bell tower, or Constantine's court, `basilica` and `atrium`.
+   */
+  | {
+      kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
+      tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
+    }
+  /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
+  | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
