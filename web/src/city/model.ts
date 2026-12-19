@@ -377,7 +377,11 @@ export type Shape =
    * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
    * A round tomb has no `width`.
    */
-  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  | {
+      kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
+      /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
+      dome?: boolean; kerb?: number;
+    }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.
@@ -397,6 +401,13 @@ export type Shape =
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /**
+   * Gyeongju (gyeongju.ts). A stone pagoda of Silla with a base of two tiers and `storeys` bodies under thin roofs, `base`
+   * wide at its foot, or of dark stone cut like bricks where it is `brick`. `standing` storeys are left of a broken one, `height` high.
+   * Cheomseongdae: a round body that narrows from `diameter` to `top` on a square base, under a frame of beams.
+   */
+  | { kind: 'seoktap'; base: number; height: number; storeys: number; brick?: boolean; standing?: number }
+  | { kind: 'cheomseong'; base: number; diameter: number; top: number; height: number }
   /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */

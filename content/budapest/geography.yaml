@@ -1,0 +1,310 @@
+# Where Buda, Pest and Óbuda were built up and when, their walls, the Danube's banks before the quays, squares,
+# gardens, bridges and the villages around them. Places are latitude and longitude. The rings of Pest take their lines
+# from today's boulevards (`rings`). The rest is drawn by hand from general knowledge of published maps and from
+# today's streets, and is approximate.
+
+# Areas enclosed by today's streets of these names and the Danube, used by `growth` and by the years of today's
+# houses (modern.py). `at` is a place inside, and `close` are lines that join streets of different names.
+rings:
+  belvaros: {at: [47.4930, 19.0550], names: [Károly körút, Múzeum körút, Vámház körút, József Attila utca, Deák Ferenc tér, Széchenyi István tér, Fővám tér, Kálvin tér, Szabadság híd, Széchenyi lánchíd]}
+  nagykorut: {at: [47.4990, 19.0600], names: [Szent István körút, Teréz körút, Erzsébet körút, József körút, Ferenc körút, Boráros tér, Oktogon, Nyugati tér, Jászai Mari tér, Margit híd, Petőfi híd]}
+  hungaria: {at: [47.5000, 19.0750], names: [Róbert Károly körút, Hungária körút, Könyves Kálmán körút, Árpád híd, Rákóczi híd],
+             close: [[[47.4688, 19.0705], [47.4686, 19.0760]], [[47.5362, 19.0585], [47.5362, 19.0608]]]}
+
+# The towns on Castle Hill, where today's houses without a year of their own are of the 18th century, on medieval cellars.
+castle: &castle [[47.5070, 19.0285], [47.5060, 19.0310], [47.5032, 19.0345], [47.5005, 19.0362], [47.4975, 19.0383], [47.4948, 19.0410], [47.4935, 19.0408],
+                 [47.4945, 19.0383], [47.4970, 19.0352], [47.5000, 19.0325], [47.5030, 19.0300], [47.5055, 19.0275]]
+
+# Places before the towns of the 18th century, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it. `osm` takes the area from the map.
+early:
+  # Villages of the Bronze Age on the terraces above the floodplain.
+  - name: The Bronze Age village at Békásmegyer
+    lot: 260
+    levels: [[1100 BCE, 0.3], [900 BCE, 0.35], [750 BCE, 0]]
+    area: [[47.5980, 19.0440], [47.5985, 19.0490], [47.5955, 19.0495], [47.5950, 19.0445]]
+  - name: The Bronze Age village at Csepel
+    lot: 260
+    levels: [[1100 BCE, 0.3], [900 BCE, 0.3], [750 BCE, 0]]
+    area: [[47.4300, 19.0660], [47.4305, 19.0710], [47.4275, 19.0715], [47.4270, 19.0665]]
+  - name: The Bronze Age village at Albertfalva
+    lot: 260
+    levels: [[1100 BCE, 0.25], [850 BCE, 0.3], [750 BCE, 0]]
+    area: [[47.4480, 19.0330], [47.4482, 19.0380], [47.4455, 19.0385], [47.4452, 19.0335]]
+  # The oppidum of the Eravisci on Gellért Hill, and their settlement by the springs at its foot.
+  - name: The oppidum on Gellért Hill
+    lot: 240
+    levels: [[150 BCE, 0], [100 BCE, 0.35], [20 BCE, 0.5], [40, 0.3], [100, 0]]
+    area: [[47.4885, 19.0430], [47.4888, 19.0465], [47.4878, 19.0492], [47.4862, 19.0495], [47.4855, 19.0470], [47.4862, 19.0438]]
+  - name: The Eravisci by the springs
+    lot: 260
+    levels: [[150 BCE, 0], [80 BCE, 0.3], [40, 0.35], [120, 0]]
+    area: [[47.4920, 19.0420], [47.4922, 19.0445], [47.4895, 19.0460], [47.4888, 19.0440]]
+  # The legion's fortress, its stone barracks and halls inside the walls.
+  - name: The legionary fortress
+    lot: 520
+    osm: w373297159
+    levels: [[88, 0], [89, 0.45], [95, 0.6], [150, 0.75], [260, 0.7], [300, 0.5], [340, 0.3], [400, 0.15], [440, 0]]
+  # The military town around the fortress, and the civil town 2 km to the north.
+  - name: The military town
+    lot: 380
+    levels: [[90, 0], [140, 0.4], [200, 0.6], [260, 0.55], [300, 0.3], [380, 0]]
+    area: [[47.5510, 19.0330], [47.5500, 19.0460], [47.5450, 19.0500], [47.5370, 19.0480], [47.5330, 19.0420], [47.5340, 19.0350], [47.5400, 19.0320]]
+  - name: The civil town
+    lot: 420
+    levels: [[100, 0], [124, 0.35], [194, 0.65], [260, 0.6], [300, 0.3], [370, 0]]
+    area: [[47.5695, 19.0445], [47.5700, 19.0500], [47.5640, 19.0525], [47.5610, 19.0505], [47.5615, 19.0450], [47.5650, 19.0435]]
+  - name: The village by Contra Aquincum
+    lot: 380
+    levels: [[100, 0], [200, 0.25], [330, 0.3], [400, 0]]
+    area: [[47.4945, 19.0505], [47.4945, 19.0545], [47.4915, 19.0550], [47.4910, 19.0520]]
+  # The Magyar and medieval towns, burned by the Mongols in 1241, taken by the Ottomans in 1541 and left in ruins by the
+  # siege of 1686.
+  - name: Óbuda
+    lot: 420
+    levels: [[950, 0], [1050, 0.25], [1150, 0.4], [1240, 0.45], [1241, 0.05], [1260, 0.35], [1400, 0.5], [1500, 0.5], [1526, 0.35], [1541, 0.2], [1600, 0.15],
+             [1686, 0.05], [1700, 0.2], [1730, 0]]
+    area: [[47.5455, 19.0390], [47.5460, 19.0470], [47.5400, 19.0490], [47.5360, 19.0450], [47.5370, 19.0390], [47.5420, 19.0370]]
+  - name: Pest
+    lot: 300
+    levels: [[1000, 0], [1100, 0.25], [1200, 0.45], [1240, 0.55], [1241, 0], [1255, 0.2], [1350, 0.55], [1450, 0.75], [1490, 0.85], [1526, 0.6], [1541, 0.4],
+             [1600, 0.35], [1686, 0.05], [1700, 0.2], [1725, 0]]
+    area: [[47.4968, 19.0482], [47.4972, 19.0520], [47.4972, 19.0548], [47.4955, 19.0577], [47.4935, 19.0608], [47.4912, 19.0620], [47.4893, 19.0612],
+           [47.4882, 19.0598], [47.4868, 19.0578], [47.4900, 19.0532], [47.4935, 19.0500]]
+  - name: Buda on Castle Hill
+    lot: 300
+    levels: [[1245, 0], [1260, 0.45], [1350, 0.75], [1480, 0.9], [1526, 0.75], [1541, 0.6], [1600, 0.55], [1686, 0.1], [1700, 0.35], [1725, 0]]
+    area: *castle
+  - name: The Water Town
+    lot: 340
+    levels: [[1250, 0], [1300, 0.35], [1480, 0.55], [1541, 0.45], [1600, 0.45], [1686, 0.05], [1700, 0.25], [1725, 0]]
+    area: [[47.5130, 19.0370], [47.5120, 19.0415], [47.5040, 19.0410], [47.4985, 19.0408], [47.4990, 19.0380], [47.5035, 19.0350], [47.5080, 19.0335], [47.5120, 19.0340]]
+  - name: Tabán
+    lot: 320
+    levels: [[1300, 0], [1400, 0.3], [1541, 0.3], [1600, 0.5], [1686, 0.1], [1700, 0.4], [1725, 0]]
+    area: [[47.4955, 19.0380], [47.4950, 19.0420], [47.4920, 19.0435], [47.4900, 19.0440], [47.4905, 19.0400], [47.4930, 19.0375]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside. `rings` adds their areas.
+growth:
+  - year: 1725
+    rings: [belvaros]
+    areas: [*castle,
+            [[47.5130, 19.0370], [47.5120, 19.0415], [47.5040, 19.0410], [47.4985, 19.0408], [47.4990, 19.0380], [47.5035, 19.0350], [47.5080, 19.0335], [47.5120, 19.0340]],
+            [[47.4955, 19.0380], [47.4950, 19.0420], [47.4920, 19.0435], [47.4900, 19.0440], [47.4905, 19.0400], [47.4930, 19.0375]],
+            [[47.5440, 19.0400], [47.5440, 19.0465], [47.5395, 19.0475], [47.5385, 19.0410]]]
+  - year: 1790
+    areas: [[[47.4840, 19.0610], [47.4855, 19.0655], [47.4890, 19.0670], [47.4935, 19.0665], [47.4965, 19.0625], [47.4995, 19.0578], [47.5010, 19.0530], [47.4995, 19.0480],
+             [47.4968, 19.0482], [47.4935, 19.0500], [47.4868, 19.0578]],
+            [[47.4975, 19.0385], [47.4980, 19.0330], [47.4960, 19.0310], [47.4945, 19.0350]],
+            [[47.5470, 19.0380], [47.5470, 19.0480], [47.5370, 19.0500], [47.5355, 19.0420]]]
+  - year: 1840
+    areas: [[[47.4800, 19.0640], [47.4830, 19.0700], [47.4875, 19.0715], [47.4935, 19.0710], [47.4975, 19.0690], [47.5030, 19.0645], [47.5075, 19.0600], [47.5105, 19.0555],
+             [47.5075, 19.0490], [47.5010, 19.0470], [47.4968, 19.0482], [47.4868, 19.0578], [47.4820, 19.0610]],
+            [[47.5175, 19.0360], [47.5165, 19.0400], [47.5135, 19.0420], [47.5130, 19.0370], [47.5150, 19.0340]],
+            [[47.4985, 19.0300], [47.4990, 19.0245], [47.4955, 19.0255], [47.4935, 19.0320], [47.4950, 19.0360]],
+            [[47.5280, 19.0350], [47.5260, 19.0400], [47.5175, 19.0400], [47.5180, 19.0350]]]
+  - year: 1880
+    rings: [nagykorut]
+    areas: [[[47.5140, 19.0480], [47.5145, 19.0560], [47.5110, 19.0640], [47.5070, 19.0700], [47.5010, 19.0760], [47.4950, 19.0790], [47.4880, 19.0790], [47.4820, 19.0760],
+             [47.4770, 19.0690], [47.4780, 19.0640], [47.5000, 19.0600]],
+            [[47.4990, 19.0240], [47.5010, 19.0180], [47.4960, 19.0170], [47.4925, 19.0240], [47.4915, 19.0350], [47.4945, 19.0400]],
+            [[47.5300, 19.0330], [47.5290, 19.0410], [47.5130, 19.0420], [47.5135, 19.0320]]]
+  - year: 1905
+    areas: [[[47.5200, 19.0590], [47.5170, 19.0700], [47.5100, 19.0790], [47.5050, 19.0860], [47.4970, 19.0900], [47.4880, 19.0900], [47.4800, 19.0870], [47.4740, 19.0800],
+             [47.4730, 19.0700], [47.4770, 19.0650], [47.5000, 19.0600], [47.5140, 19.0490]],
+            [[47.5050, 19.0280], [47.5070, 19.0180], [47.5020, 19.0120], [47.4950, 19.0140], [47.4880, 19.0230], [47.4860, 19.0320], [47.4880, 19.0400]],
+            [[47.4860, 19.0430], [47.4850, 19.0520], [47.4800, 19.0540], [47.4790, 19.0460]]]
+  - year: 1914
+    rings: [hungaria]
+    areas: [[[47.5350, 19.0300], [47.5330, 19.0400], [47.5200, 19.0410], [47.5150, 19.0280], [47.5060, 19.0200], [47.5090, 19.0120], [47.5200, 19.0180]],
+            [[47.4800, 19.0300], [47.4790, 19.0470], [47.4740, 19.0500], [47.4720, 19.0380]]]
+  - year: 1940
+    areas: [[[47.5320, 19.0560], [47.5300, 19.0650], [47.5230, 19.0700], [47.5150, 19.0560]],
+            [[47.4780, 19.0280], [47.4760, 19.0450], [47.4700, 19.0520], [47.4650, 19.0480], [47.4660, 19.0300], [47.4720, 19.0220]],
+            [[47.5150, 19.0950], [47.5140, 19.1100], [47.5040, 19.1150], [47.4980, 19.1050], [47.5050, 19.0950]]]
+
+# Areas where a flood or a war ended most houses at once. Most of an area was built again within `until`, and `rebuilt`
+# is the share of lots that were. The great flood of March 1838 drowned the low parts of Pest; the siege of 1849 burned
+# houses on Castle Hill and in the Water Town. The areas are estimates.
+fires:
+  - {year: 1838, until: 1846, rebuilt: 0.95, area: [[47.4810, 19.0620], [47.4840, 19.0700], [47.4900, 19.0730], [47.4980, 19.0700], [47.5060, 19.0640], [47.5100, 19.0560], [47.5060, 19.0480],
+                                                     [47.4970, 19.0480], [47.4868, 19.0578]]}
+  - {year: 1849, until: 1856, rebuilt: 1, area: *castle}
+
+# Villages around the towns, with the share of their lots built on in each year, until the city swallowed them.
+villages:
+  - {name: Békásmegyer, at: [47.5985, 19.0430], radius: 240, levels: &village [[1250, 0], [1400, 0.3], [1526, 0.3], [1600, 0.1], [1700, 0.05], [1730, 0.3], [1850, 0.5], [1930, 0.6], [1975, 0]]}
+  - {name: Csillaghegy, at: [47.5880, 19.0380], radius: 200, levels: [[1880, 0], [1910, 0.3], [1940, 0.55], [1980, 0]]}
+  - {name: Üröm, at: [47.5965, 19.0150], radius: 250, levels: *village}
+  - {name: Pesthidegkút, at: [47.5600, 18.9620], radius: 250, levels: *village}
+  - {name: Budakeszi, at: [47.5120, 18.9300], radius: 320, levels: [[1250, 0], [1400, 0.3], [1526, 0.3], [1600, 0.1], [1700, 0.05], [1730, 0.35], [1850, 0.55], [1930, 0.65], [2024, 0.7]]}
+  - {name: Budaörs, at: [47.4615, 18.9580], radius: 330, levels: [[1250, 0], [1400, 0.3], [1526, 0.3], [1600, 0.1], [1700, 0.05], [1730, 0.35], [1850, 0.55], [1930, 0.65], [2024, 0.7]]}
+  - {name: Promontor, at: [47.4305, 19.0385], radius: 300, levels: *village}
+  - {name: Nagytétény, at: [47.3930, 18.9850], radius: 280, levels: *village}
+  - {name: Csepel, at: [47.4270, 19.0720], radius: 300, levels: [[1250, 0], [1400, 0.3], [1526, 0.3], [1600, 0.1], [1700, 0.05], [1730, 0.3], [1850, 0.5], [1900, 0.6], [1940, 0]]}
+  - {name: Soroksár, at: [47.3990, 19.1170], radius: 300, levels: *village}
+  - {name: Rákospalota, at: [47.5640, 19.1300], radius: 280, levels: *village}
+  - {name: Palota's vineyards, at: [47.5560, 19.1450], radius: 220, levels: [[1750, 0], [1800, 0.2], [1900, 0.35], [1950, 0]]}
+  - {name: Újpest, at: [47.5610, 19.0880], radius: 320, levels: [[1838, 0], [1850, 0.3], [1880, 0.6], [1910, 0]]}
+  - {name: Kőbánya, at: [47.4840, 19.1400], radius: 300, levels: [[1820, 0], [1860, 0.3], [1890, 0.55], [1930, 0]]}
+  - {name: Kispest, at: [47.4530, 19.1420], radius: 320, levels: [[1870, 0], [1890, 0.35], [1910, 0.55], [1940, 0]]}
+  - {name: Pesterzsébet, at: [47.4340, 19.1130], radius: 320, levels: [[1870, 0], [1895, 0.35], [1915, 0.55], [1945, 0]]}
+  - {name: Pestszentlőrinc, at: [47.4300, 19.1800], radius: 300, levels: [[1880, 0], [1905, 0.3], [1930, 0.55], [1960, 0]]}
+  - {name: Rákosszentmihály, at: [47.5300, 19.1830], radius: 300, levels: [[1880, 0], [1905, 0.3], [1930, 0.55], [1960, 0]]}
+  - {name: Zugló's villas, at: [47.5150, 19.1050], radius: 300, levels: [[1870, 0], [1890, 0.25], [1920, 0]]}
+  - {name: Kelenföld, at: [47.4650, 19.0280], radius: 260, levels: [[1300, 0], [1450, 0.2], [1526, 0.2], [1600, 0], [1800, 0], [1850, 0.2], [1900, 0.3], [1930, 0]]}
+  - {name: Budafok's cellars, at: [47.4370, 19.0350], radius: 220, levels: [[1730, 0], [1800, 0.3], [1900, 0.5], [1960, 0]]}
+
+# The Danube in the ages before today's water, as lines of points with a width in metres each, and areas. Before the
+# regulation of the 1870s Margaret Island was three islands, and the Lágymányos lake lay on the Buda floodplain until
+# it was filled from the 1890s to the 1930s. The courses are estimates.
+rivers:
+  channels:
+    margaret-south: [[47.5172, 19.0435, 34], [47.5168, 19.0472, 34], [47.5164, 19.0510, 34]]
+    margaret-north: [[47.5348, 19.0420, 40], [47.5345, 19.0470, 40], [47.5345, 19.0520, 40]]
+  ponds:
+    lagymanyos: [[47.4790, 19.0530], [47.4785, 19.0580], [47.4740, 19.0620], [47.4690, 19.0640], [47.4660, 19.0600], [47.4700, 19.0550], [47.4750, 19.0525]]
+  # Before the quays the river was wider: today's water grown by `by` metres inside each area, until `until`.
+  banks:
+    - {until: 1880, by: 30, area: [[47.5150, 19.0430], [47.5150, 19.0560], [47.4840, 19.0650], [47.4820, 19.0560], [47.5000, 19.0420]]}
+    - {until: 1880, by: 25, area: [[47.5220, 19.0350], [47.5220, 19.0430], [47.4880, 19.0490], [47.4880, 19.0420], [47.5000, 19.0370]]}
+  ages:
+    - {until: 1819, channels: [margaret-south, margaret-north], ponds: [lagymanyos]}
+    - {until: 1872, channels: [margaret-south, margaret-north], ponds: [lagymanyos]}
+    - {until: 1880, ponds: [lagymanyos]}
+    - {until: 1900, ponds: [lagymanyos]}
+    - {until: now}
+
+# Waters of today that were dug or dammed later, with the year from which they held water.
+dug:
+  - {name: The lake of the City Park, from: 1820, osm: [r390317]}
+  - {name: The Feneketlen Lake, from: 1877, osm: [w20828643]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Kossuth Square, from: 1880, to: now, area: [[47.5092, 19.0448], [47.5095, 19.0475], [47.5060, 19.0490], [47.5040, 19.0478], [47.5048, 19.0455], [47.5080, 19.0445]]}
+  - {name: Liberty Square, from: 1898, to: now, area: [[47.5045, 19.0490], [47.5048, 19.0515], [47.5020, 19.0520], [47.5005, 19.0510], [47.5008, 19.0495], [47.5030, 19.0485]]}
+  - {name: Heroes' Square, from: 1896, to: now, area: [[47.5160, 19.0755], [47.5165, 19.0790], [47.5145, 19.0800], [47.5138, 19.0765]]}
+  - {name: Vörösmarty Square, from: 1812, to: now, area: [[47.4972, 19.0495], [47.4975, 19.0515], [47.4962, 19.0518], [47.4960, 19.0498]]}
+  - {name: Széchenyi Square, from: 1850, to: now, area: [[47.5005, 19.0455], [47.5010, 19.0480], [47.4990, 19.0485], [47.4987, 19.0460]]}
+  - {name: Saint George's Square, from: 1890, to: now, area: [[47.4985, 19.0375], [47.4990, 19.0392], [47.4975, 19.0400], [47.4972, 19.0385]]}
+  - {name: The parade ground of the Neugebäude, from: 1786, to: 1898, area: [[47.5060, 19.0470], [47.5065, 19.0500], [47.5045, 19.0505], [47.5040, 19.0478]]}
+
+# Gardens and open land that the towns kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The palace gardens of Matthias, spread: 140, from: 1470, to: 1541, area: [[47.4945, 19.0372], [47.4945, 19.0395], [47.4925, 19.0400], [47.4925, 19.0378]]}
+  - {name: The Palatine's garden on Margaret Island, spread: 180, from: 1796, to: now, area: [[47.5300, 19.0460], [47.5300, 19.0510], [47.5200, 19.0510], [47.5200, 19.0460]]}
+  - {name: Városmajor, spread: 220, from: 1785, to: now, area: [[47.5075, 19.0185], [47.5080, 19.0230], [47.5050, 19.0240], [47.5040, 19.0195]]}
+  - {name: Orczy Garden, spread: 220, from: 1794, to: now, area: [[47.4890, 19.0880], [47.4885, 19.0940], [47.4845, 19.0935], [47.4850, 19.0880]]}
+  - {name: The Botanical Garden, spread: 140, from: 1847, to: now, area: [[47.4855, 19.0820], [47.4855, 19.0855], [47.4830, 19.0855], [47.4830, 19.0820]]}
+  - {name: The gardens of the Ottoman pashas, spread: 160, from: 1550, to: 1686, area: [[47.5165, 19.0330], [47.5165, 19.0365], [47.5140, 19.0370], [47.5140, 19.0335]]}
+# Trees in the yards of the towns and suburbs before the tenements.
+orchards: [[47.5200, 19.0300], [47.5200, 19.0700], [47.4800, 19.0750], [47.4800, 19.0300]]
+forests:
+  - {name: The woods of the Buda hills, from: 1000 BCE, to: 1730, area: [[47.5350, 18.9900], [47.5350, 19.0250], [47.5050, 19.0250], [47.4950, 19.0100], [47.4950, 18.9700], [47.5200, 18.9600]]}
+  - {name: The woods of the Pest plain, from: 1000 BCE, to: 1700, area: [[47.5300, 19.0800], [47.5300, 19.1300], [47.4900, 19.1300], [47.4900, 19.0900]]}
+  - {name: The trees planted in the City Park, from: 1751, to: 1820, area: [[47.5200, 19.0780], [47.5200, 19.0900], [47.5130, 19.0920], [47.5120, 19.0800]]}
+  - {name: The woods of Margaret Island, from: 1000 BCE, to: 1796, area: [[47.5390, 19.0480], [47.5300, 19.0500], [47.5160, 19.0470], [47.5180, 19.0440], [47.5300, 19.0450]]}
+
+# The walls. `osm` takes the lines of the walls that stand from the map; `outline` the edge of an area of the map.
+walls:
+  - {name: Rampart of the Eravisci, from: 100 BCE, to: 50, width: 8, height: 4, surface: bank,
+     points: [[47.4887, 19.0428], [47.4891, 19.0465], [47.4880, 19.0494], [47.4860, 19.0498], [47.4852, 19.0470], [47.4860, 19.0435], [47.4887, 19.0428]]}
+  - {name: Walls of the legionary fortress, from: 89, to: 160, width: 5, height: 5, surface: wood, outline: [w373297159]}
+  - {name: Walls of the legionary fortress, from: 160, to: 450, width: 3, height: 7, surface: travertine, outline: [w373297159], towers: 60, tower: [6, 8, 4]}
+  - {name: Walls of the civil town, from: 200, to: 450, width: 2.5, height: 5, surface: travertine, towers: 90, tower: [5, 6, 3], around: [47.5650, 19.0480],
+     points: [[47.5695, 19.0445], [47.5700, 19.0500], [47.5640, 19.0525], [47.5610, 19.0505], [47.5615, 19.0450], [47.5650, 19.0435], [47.5695, 19.0445]]}
+  - {name: Walls of Buda, from: 1255, to: now, width: 3, height: 9, surface: travertine, around: [47.5000, 19.0350],
+     osm: [w202167862, w33300717, w503929154, w207241305, w202164572, w33300718, w202162622, w592850909, w33300716, w429676477, w418388107, w991671496, w1342688078,
+           w222572104, w33300719, w202164703, w202164202, w207241303, w37135096, w234250243, w33300729, w184350309, w222572102, w1346070343, w1346070344, w620290544,
+           w295433378, w184350311, w184351935, w1308611888, w578035205, w335266218, w459401488, w762859366, w295433223, w1275268450, w358053647]}
+  - {name: Walls of the Water Town, from: 1290, to: 1700, width: 2.5, height: 6, surface: travertine, towers: 80, tower: [5, 6, 3], around: [47.5060, 19.0380],
+     points: [[47.5040, 19.0300], [47.5090, 19.0280], [47.5125, 19.0335], [47.5130, 19.0400]]}
+  - {name: Walls of Pest, from: 1450, to: 1800, width: 3, height: 8, surface: brick, towers: 80, tower: [6, 7, 3], around: [47.4930, 19.0550],
+     points: [[47.4866, 19.0572], [47.4882, 19.0598], [47.4893, 19.0612], [47.4912, 19.0620], [47.4935, 19.0608], [47.4955, 19.0577], [47.4972, 19.0548], [47.4975, 19.0520],
+              [47.4972, 19.0500], [47.4970, 19.0480]]}
+  - {name: Walls of Pest, from: 1800, to: now, width: 2.5, height: 6, surface: brick, osm: [w309966911, w309966912, w309664801, w309966909, w463400630, w309966910, w309664471, w309664295, w309664296]}
+
+# The Roman water channel from the springs at Rómaifürdő to the fortress, on arches beside today's Szentendrei út.
+aqueducts:
+  - {name: Aqueduct of Aquincum, from: 120, to: 400, width: 2, height: 4, span: 3.5, osm: [w558497760, w1214490578, w495704069, w558497759]}
+  - {name: Aqueduct of Aquincum, from: 400, to: now, width: 2, height: 1.2, span: 3.5, osm: [w495704069]}
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py), with
+# the years of each in `bridge_years`: a year for one that stands since then, or spans for one that was blown up and
+# built again. Those drawn as landmarks, such as the Chain Bridge, are left out there.
+bridges:
+  - {name: Roman pontoon bridge, from: 300, to: 380, at: [47.53852, 19.05667], bearing: 95, length: 310, width: 6, surface: wood, clear: 1.2}
+  - {name: Pontoon bridge of Buda and Pest, from: 1566, to: 1686, at: [47.49094, 19.04914], bearing: 63, length: 385, width: 6, surface: wood, clear: 1.2}
+  - {name: Pontoon bridge of Buda and Pest, from: 1767, to: 1849, at: [47.49899, 19.04371], bearing: 74, length: 455, width: 8, surface: wood, clear: 1.2}
+bridge_years:
+  Margit híd: [[1876, 1944], [1948, now]]
+  Szabadság híd: [[1896, 1945], [1946, now]]
+  Petőfi híd: [[1937, 1945], [1952, now]]
+  Árpád híd: 1950
+  Rákóczi híd: 1995
+  Megyeri híd: 2008
+  Összekötő vasúti híd: [[1877, 1945], [1948, now]]
+  Újpesti vasúti híd: [[1896, 1944], [1955, now]]
+  K-híd: 1955
+  Hajógyári híd: 1955
+  Kvassay híd: 1951
+  Gubacsi híd: 1924
+
+# Streets drawn by hand. Today's streets are the map's.
+streets:
+  - {name: The road of the limes, from: 50, to: 450, width: 6, surface: earth,
+     points: [[47.5760, 19.0500], [47.5700, 19.0485], [47.5620, 19.0470], [47.5520, 19.0440], [47.5430, 19.0410], [47.5300, 19.0370], [47.5200, 19.0350], [47.5100, 19.0370],
+              [47.5000, 19.0400], [47.4930, 19.0415], [47.4860, 19.0445], [47.4750, 19.0480], [47.4600, 19.0440], [47.4450, 19.0390]]}
+  - {name: The road from the fortress to the civil town, from: 100, to: 450, width: 7, surface: stone,
+     points: [[47.5460, 19.0420], [47.5520, 19.0445], [47.5600, 19.0470], [47.5650, 19.0478]]}
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Andrássy út, year: 1876, width: 45}
+  - {street: Szabad sajtó út, year: 1903, width: 40}
+  - {street: Teréz körút, year: 1880, width: 40}
+  - {street: Erzsébet körút, year: 1880, width: 40}
+  - {street: József körút, year: 1880, width: 40}
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Danube, at: [47.5000, 19.0445], kind: water, from: 1000 BCE, to: now}
+  - {name: Danube, at: [47.4600, 19.0600], kind: water, from: 1000 BCE, to: now}
+  - {name: Danube, at: [47.5700, 19.0600], kind: water, from: 1000 BCE, to: now}
+  - {name: Gellért Hill, at: [47.4870, 19.0460], kind: hill, from: 1050, to: now}
+  - {name: Castle Hill, at: [47.5000, 19.0340], kind: hill, from: 1000 BCE, to: now}
+  - {name: Rose Hill, at: [47.5200, 19.0280], kind: hill, from: 1550, to: now}
+  - {name: János Hill, at: [47.5180, 18.9590], kind: hill, from: 1000 BCE, to: now}
+  - {name: Margaret Island, at: [47.5265, 19.0478], kind: quarter, from: 1270, to: now}
+  - {name: Óbuda Island, at: [47.5520, 19.0530], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Csepel Island, at: [47.4300, 19.0650], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Aquincum, at: [47.5420, 19.0410], kind: quarter, from: 89, to: 450}
+  - {name: Aquincum, at: [47.5650, 19.0480], kind: quarter, from: 124, to: 450}
+  - {name: Contra Aquincum, at: [47.4925, 19.0517], kind: quarter, from: 294, to: 430}
+  - {name: Óbuda, at: [47.5410, 19.0430], kind: quarter, from: 900, to: now}
+  - {name: Pest, at: [47.4930, 19.0550], kind: quarter, from: 1100, to: 1873}
+  - {name: Buda, at: [47.5020, 19.0330], kind: quarter, from: 1247, to: 1873}
+  - {name: Castle District, at: [47.5020, 19.0330], kind: quarter, from: 1873, to: now}
+  - {name: Inner City, at: [47.4930, 19.0550], kind: quarter, from: 1873, to: now}
+  - {name: Water Town, at: [47.5070, 19.0375], kind: quarter, from: 1300, to: now}
+  - {name: Tabán, at: [47.4930, 19.0410], kind: quarter, from: 1600, to: now}
+  - {name: Leopold Town, at: [47.5050, 19.0500], kind: quarter, from: 1790, to: now}
+  - {name: Theresa Town, at: [47.5040, 19.0620], kind: quarter, from: 1777, to: now}
+  - {name: Elizabeth Town, at: [47.4990, 19.0650], kind: quarter, from: 1882, to: now}
+  - {name: Joseph Town, at: [47.4900, 19.0700], kind: quarter, from: 1777, to: now}
+  - {name: Francis Town, at: [47.4820, 19.0700], kind: quarter, from: 1792, to: now}
+  - {name: Christina Town, at: [47.4970, 19.0260], kind: quarter, from: 1770, to: now}
+  - {name: Angyalföld, at: [47.5300, 19.0700], kind: quarter, from: 1880, to: now}
+  - {name: Újlipótváros, at: [47.5210, 19.0530], kind: quarter, from: 1930, to: now}
+  - {name: Zugló, at: [47.5150, 19.1050], kind: quarter, from: 1870, to: now}
+  - {name: Kőbánya, at: [47.4840, 19.1400], kind: quarter, from: 1820, to: now}
+  - {name: Újpest, at: [47.5610, 19.0880], kind: quarter, from: 1838, to: now}
+  - {name: Kispest, at: [47.4530, 19.1420], kind: quarter, from: 1870, to: now}
+  - {name: Csepel, at: [47.4270, 19.0720], kind: quarter, from: 1250, to: now}
+  - {name: Budafok, at: [47.4305, 19.0385], kind: quarter, from: 1886, to: now}
+  - {name: Promontor, at: [47.4305, 19.0385], kind: quarter, from: 1730, to: 1886}
+  - {name: Lágymányos, at: [47.4740, 19.0480], kind: quarter, from: 1900, to: now}
+  - {name: Kelenföld, at: [47.4650, 19.0280], kind: quarter, from: 1300, to: now}
+  - {name: Békásmegyer, at: [47.5985, 19.0430], kind: quarter, from: 1250, to: now}
+  - {name: Rákospalota, at: [47.5640, 19.1300], kind: quarter, from: 1250, to: now}
+  - {name: Városliget, at: [47.5160, 19.0840], kind: quarter, from: 1820, to: now}

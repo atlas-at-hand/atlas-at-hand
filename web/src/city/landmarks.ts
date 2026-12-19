@@ -22,6 +22,7 @@ import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
 import { kofun } from './nara';
+import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
@@ -213,7 +214,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'belem': return belem(out, shape);
     case 'padrao': return padrao(out, shape);
     case 'cristo': return cristo(out, shape);
-    case 'kofun': return kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kofun': return shape.dome ? mound(out, shape, look) : kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ubosot': return ubosot(out, shape, look);
     case 'chedi': return chedi(out, shape, look);
     case 'prang': return prang(out, shape, look);
@@ -221,6 +222,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'swing': return swing(out, shape);
     case 'pom': return pom(out, shape, look);
     case 'wings': return wings(out, shape);
+    case 'seoktap': return seoktap(out, shape, look);
+    case 'cheomseong': return cheomseong(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
