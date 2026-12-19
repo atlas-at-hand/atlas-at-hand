@@ -106,6 +106,8 @@ uniform float sea;
 uniform float tide;
 // Ground lower than this many metres lies at the tide's height while it is water. Fill can lie higher than 10 m.
 uniform float tideBelow;
+// Ground higher than this lies at its own height while it is water, as a loch above the sea does.
+uniform float seaBelow;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -121,7 +123,7 @@ void main() {
   vec2 spot = patchAt.xy + corner.xy * patchAt.z;
   at = vec3(spot, groundAt(spot));
   // Land that was won from the sea lies at the sea's height while it is water.
-  if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
+  if (sea > 0.0) at.z *= mix(smoothstep(0.0, -14.0, shoreAt(spot)), 1.0, smoothstep(seaBelow - 2.5, seaBelow, at.z));
   // Lakes on higher ground stay where they are.
   if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(tideBelow - 2.5, tideBelow, at.z)));
   // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line. Near the edge

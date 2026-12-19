@@ -1,0 +1,385 @@
+# The landmarks of Edinburgh and Leith, with the recipe each one is drawn from (web/src/city/landmarks.ts, gothic.ts,
+# greek.ts and london.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines
+# and directions of what stands come from OpenStreetMap. What is gone is placed from published plans and descriptions, to
+# about 20 metres at best. Old churches have their front in the west.
+
+# The Castle Rock
+- {id: mynyddog-hall, name: Hall of Din Eidyn, at: [55.94858, -3.20040], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: longhall, width: 9, depth: 26, height: 7}, phases: [[550, 640, whole]], built: "the 6th century, as the poem tells it",
+   text: "The poem Y Gododdin tells of a war band feasting for a year in the hall of Mynyddog at Din Eidyn before riding south to die at Catraeth. Where on the rock the hall stood is not known.", wiki: "Eidyn"}
+- {id: st-margarets-chapel, name: St Margaret's Chapel, osm: w41299985, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: lead}, phases: [[1130, now, whole]], built: "in the 12th century, by David I",
+   text: "The oldest building in Edinburgh, built by David I in memory of his mother Margaret. It served as a powder store for centuries until it was recognised again in 1845.", wiki: "St_Margaret's_Chapel,_Edinburgh"}
+- {id: davids-tower, name: David's Tower, at: [55.94838, -3.19920], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: keep, width: 16, depth: 13, height: 30, turret: 4}, phases: [[1377, 1573, whole]], built: "from about 1367, by David II, finished by Robert II",
+   text: "A great tower house on the east face of the rock and the royal lodging of the castle. The guns of the Lang Siege brought it down in 1573, and its stump lies inside the Half Moon Battery.", wiki: "Edinburgh_Castle"}
+- {id: half-moon-battery, name: Half Moon Battery, at: [55.94838, -3.19905], turn: 80, rank: 2, evidence: standing,
+   shape: {kind: torreon, diameter: 42, height: 12, rings: 1}, phases: [[1588, now, whole]], built: "1573 to 1588, over the ruins of David's Tower",
+   text: "A curved wall for guns that faces the town and gives the castle its look from the Royal Mile.", wiki: "Edinburgh_Castle"}
+- {id: great-hall, name: Great Hall, osm: w467503846, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: longhall, width: 13, depth: 29, height: 14}, phases: [[1511, now, whole]], built: "about 1511, for James IV",
+   text: "The hall of state on Crown Square, under a roof of oak beams. Cromwell's soldiers made it a barracks, and it was restored in the 1880s.", wiki: "Edinburgh_Castle"}
+- {id: royal-palace, name: Royal Palace, osm: w290611982, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead, towers: [{at: [12, 2], side: 7, height: 26}]}, phases: [[1434, now, whole]], built: "from the 1430s, rebuilt for James VI in 1617",
+   text: "The royal lodgings on Crown Square. Mary, Queen of Scots, gave birth to James VI here in 1566, and the crown jewels of Scotland are kept in it.", wiki: "Edinburgh_Castle"}
+- {id: war-memorial, name: Scottish National War Memorial, osm: w511343921, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1927, now, whole]], built: "opened in 1927, by Robert Lorimer, in a former barrack block",
+   text: "A shrine for the Scots who died in the First World War, and since in later wars.", wiki: "Scottish_National_War_Memorial"}
+- {id: new-barracks, name: New Barracks, osm: w41294347, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: flat}, phases: [[1799, now, whole]], built: "1796 to 1799",
+   text: "A tall block for a battalion of soldiers on the western edge of the rock.", wiki: "Edinburgh_Castle"}
+- {id: governors-house, name: Governor's House, osm: w41299983, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: lead}, phases: [[1742, now, whole]], built: "1742",
+   text: "A house in the Dutch style for the governor of the castle and his officers.", wiki: "Edinburgh_Castle"}
+- {id: portcullis-gate, name: Portcullis Gate, osm: w41299987, turn: 80, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1577, now, whole]], built: "in the 1570s, rebuilt above in 1886 and 1887",
+   text: "The inner gate on the road up the rock, built after the Lang Siege.", wiki: "Edinburgh_Castle"}
+
+# The High Street and St Giles
+- {id: st-giles, name: St Giles' Cathedral, osm: w42407060, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 60, height: 18, transept: 38, towers: [0, 0], crossing: 52},
+   phases: [[1130, 1385, whole, {kind: church, roof: lead, width: 12, depth: 32, height: 11}], [1385, 1490, whole, {kind: cathedral, width: 26, depth: 52, height: 16, transept: 34, towers: [0, 0], crossing: 32}], [1490, now, whole]],
+   built: "founded by David I about 1124, rebuilt after the English burned it in 1385, its crown steeple late in the 15th century",
+   text: "The town's parish church on the High Street. John Knox preached here after the Reformation of 1560. It has been called a cathedral since bishops held it in the 17th century.", wiki: "St_Giles'_Cathedral"}
+- {id: old-tolbooth, name: Old Tolbooth, at: [55.94937, -3.19142], turn: 290, rank: 2, evidence: excavated, earlier: [Tolbooth, 1600],
+   shape: {kind: block, width: 11, depth: 30, height: 18, style: plaster, roof: slate}, phases: [[1386, 1817, whole]], built: "first written of in 1386, rebuilt in the 1560s",
+   text: "The town council, the courts, the parliament for a time and the prison were in this house at the west end of St Giles. Walter Scott called it The Heart of Midlothian, and a heart in the paving marks its door.", wiki: "Old_Tolbooth,_Edinburgh"}
+- {id: luckenbooths, name: Luckenbooths, at: [55.94965, -3.19100], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 9, depth: 70, height: 22, style: plaster, roof: slate}, phases: [[1440, 1817, whole]], built: "in the 15th century",
+   text: "A row of tall lands with locked shops below, built down the middle of the High Street beside St Giles. They were cleared with the Tolbooth in 1817.", wiki: "Luckenbooths"}
+- {id: mercat-cross, name: Mercat Cross, osm: w164545444, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: column, height: 12, diameter: 1.5}, phases: [[1365, now, whole]], built: "first written of in 1365, rebuilt in 1885",
+   text: "Where proclamations were read and criminals punished. A new accession to the throne is still proclaimed here.", wiki: "Mercat_Cross,_Edinburgh"}
+- {id: parliament-house, name: Parliament House, osm: r9376435, turn: 330, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead}, phases: [[1639, now, whole]], built: "1632 to 1639, given a new front in the 19th century",
+   text: "The Parliament of Scotland met here until the union of 1707. The Court of Session has sat in it since.", wiki: "Parliament_House,_Edinburgh"}
+- {id: city-chambers, name: City Chambers, osm: r1013995, turn: 330, rank: 3, evidence: standing, earlier: [Royal Exchange, 1811],
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead}, phases: [[1761, now, whole]], built: "from 1753, as the Royal Exchange",
+   text: "Built for the merchants, who preferred to meet in the street, it became the seat of the town council in 1811. Its back drops eleven storeys to Cockburn Street.", wiki: "Edinburgh_City_Chambers"}
+- {id: tron-kirk, name: Tron Kirk, osm: w42400728, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 28, height: 15, side: 7, top: 48, tip: spire},
+   phases: [[1647, 1824, whole, {kind: steeple, width: 18, depth: 28, height: 15, side: 7, top: 40, tip: spire}], [1828, now, whole]],
+   built: "1637 to 1647, its stone spire in 1828",
+   text: "A church named after the public weighing beam that stood outside it. Its wooden spire burned in the fire of 1824. It stopped being a church in 1952.", wiki: "Tron_Kirk"}
+- {id: hub, name: The Hub, osm: w42997989, turn: 0, rank: 2, evidence: standing, earlier: [Tolbooth Kirk, 1999],
+   shape: {kind: steeple, width: 20, depth: 40, height: 16, side: 9, top: 72, tip: spire}, phases: [[1845, now, whole]], built: "1842 to 1845, for the General Assembly of the Church of Scotland",
+   text: "Its spire, 72 metres high, is the tallest point of the city's skyline. Since 1999 it has been the home of the Edinburgh International Festival.", wiki: "The_Hub,_Edinburgh"}
+- {id: gladstones-land, name: Gladstone's Land, osm: w43367244, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1617, now, whole]], built: "in the 16th century, raised to six storeys by Thomas Gledstanes from 1617",
+   text: "A merchant's tenement on the Lawnmarket, with shops in arcades below and flats above, as most of the High Street once was.", wiki: "Gladstone's_Land"}
+- {id: new-college, name: New College, osm: r306239, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, towers: [{at: [-12, 16], side: 6, height: 37}, {at: [12, 16], side: 6, height: 37}]},
+   phases: [[1850, now, whole]], built: "1846 to 1850, by William Henry Playfair",
+   text: "The college of the Free Church that split from the Church of Scotland in 1843. Its twin towers frame the view up the Mound.", wiki: "New_College,_Edinburgh"}
+- {id: bank-of-scotland, name: Bank of Scotland, osm: w26564169, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, domes: [{at: [0, 6], diameter: 12, top: 44, surface: lead}]},
+   phases: [[1806, 1870, whole, {kind: outline, height: 20, wall: travertine, roof: lead, domes: [{at: [0, 6], diameter: 8, top: 30, surface: lead}]}], [1870, now, whole]],
+   built: "1801 to 1806, by Richard Crichton and Robert Reid, altered by David Bryce from 1863",
+   text: "The head office of the bank founded in 1695, high on the Mound above Princes Street Gardens.", wiki: "Museum_on_the_Mound"}
+- {id: john-knox-house, name: John Knox House, at: [55.95063, -3.18555], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 9, depth: 12, height: 16, style: plaster, roof: slate}, phases: [[1490, now, whole]], built: "from 1470",
+   text: "One of the oldest houses on the High Street, with wooden galleries on its front. Its link with the reformer John Knox is uncertain.", wiki: "John_Knox_House"}
+- {id: st-cecilias-hall, name: St Cecilia's Hall, osm: w42261848, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: lead}, phases: [[1763, now, whole]], built: "1763",
+   text: "The oldest hall built for concerts in Scotland, in the Cowgate. It holds a collection of old instruments.", wiki: "St_Cecilia's_Hall"}
+- {id: magdalen-chapel, name: Magdalen Chapel, osm: w42934938, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: lead}, phases: [[1544, now, whole]], built: "1541 to 1544",
+   text: "A chapel and almshouse in the Cowgate, with the only stained glass in Scotland from before the Reformation that is still where it was made for.", wiki: "Magdalen_Chapel,_Edinburgh"}
+- {id: netherbow-port, name: Netherbow Port, at: [55.95040, -3.18458], turn: 80, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 10, height: 15, tower: 9}, phases: [[1514, 1606, whole], [1606, 1764, whole, {kind: gate, width: 14, depth: 10, height: 16, tower: 11}]],
+   built: "with the Flodden Wall, rebuilt with a spire in the early 17th century",
+   text: "The gate between Edinburgh and the Canongate, at the foot of the High Street. It was taken down in 1764 to widen the road, and brass stones in the street mark where it stood.", wiki: "Edinburgh_town_walls"}
+- {id: west-port, name: West Port, at: [55.94735, -3.19830], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 9, height: 12, tower: 7}, phases: [[1514, 1786, whole]], built: "with the Flodden Wall",
+   text: "The gate at the west end of the Grassmarket, on the road to Linlithgow and Glasgow.", wiki: "Edinburgh_town_walls"}
+- {id: cowgate-port, name: Cowgate Port, at: [55.94920, -3.18370], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 8, height: 11, tower: 6}, phases: [[1514, 1786, whole]], built: "with the Flodden Wall",
+   text: "The gate at the east end of the Cowgate, the lane in the valley below the High Street.", wiki: "Edinburgh_town_walls"}
+- {id: bristo-port, name: Bristo Port, at: [55.94635, -3.18905], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 8, height: 11, tower: 6}, phases: [[1514, 1786, whole]], built: "with the Flodden Wall",
+   text: "The gate on the south side of the town, on the road to Dalkeith and the south.", wiki: "Edinburgh_town_walls"}
+
+# Churches and friaries of the medieval town
+- {id: blackfriars, name: Blackfriars, at: [55.94860, -3.18560], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: cathedral, width: 18, depth: 58, height: 18, towers: [0, 0]}, phases: [[1230, 1559, whole]], built: "in the 13th century",
+   text: "The friary of the Dominicans on the slope south of the Cowgate. Reformers sacked it in 1559, and its ground became the site of the Royal High School and the first Infirmary.", wiki: "List_of_monastic_houses_in_Scotland"}
+- {id: greyfriars-friary, name: Greyfriars Friary, at: [55.94705, -3.19380], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: cathedral, width: 16, depth: 50, height: 16, towers: [0, 0]}, phases: [[1460, 1559, whole]], built: "in the mid-15th century",
+   text: "The friary of the Franciscans above the Grassmarket, sacked in 1559. Its garden became the town's burial ground in 1562.", wiki: "Greyfriars_Kirkyard"}
+- {id: kirk-o-field, name: Kirk o' Field, at: [55.94735, -3.18700], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: cathedral, width: 14, depth: 36, height: 16, towers: [0, 0]}, phases: [[1275, 1567, whole]], built: "in the 13th century, a collegiate church from 1511",
+   text: "The church of St Mary in the Fields stood where Old College stands. Lord Darnley, the husband of Mary, Queen of Scots, was killed in a house beside it in February 1567.", wiki: "Kirk_o'_Field"}
+- {id: trinity-college-kirk, name: Trinity College Kirk, at: [55.95210, -3.18690], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: cathedral, width: 20, depth: 40, height: 20, transept: 32, towers: [0, 0], crossing: 30}, phases: [[1460, 1848, whole]], built: "founded by Mary of Guelders in 1460",
+   text: "A collegiate church in the valley below Calton Hill. The railway took its site in 1848, and some of its stones were built up again in Chalmers Close.", wiki: "Trinity_College_Kirk"}
+- {id: greyfriars-kirk, name: Greyfriars Kirk, osm: w287130390, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1620, now, whole]], built: "1602 to 1620",
+   text: "The first church built in Edinburgh after the Reformation. The National Covenant was signed here in 1638, and the dog Greyfriars Bobby kept watch in its kirkyard.", wiki: "Greyfriars_Kirk"}
+- {id: canongate-kirk, name: Canongate Kirk, osm: w4330157, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1691, now, whole]], built: "1688 to 1691",
+   text: "Built for the parish of the Canongate when James VII took the nave of Holyrood Abbey for the Order of the Thistle. Adam Smith is buried in its kirkyard.", wiki: "Canongate_Kirk"}
+- {id: canongate-tolbooth, name: Canongate Tolbooth, at: [55.95155, -3.17895], turn: 340, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 10, depth: 18, height: 11, side: 6, top: 22, tip: spire}, phases: [[1591, now, whole]], built: "1591",
+   text: "The town house, court and jail of the Canongate, a burgh of its own until 1856.", wiki: "Canongate_Tolbooth"}
+
+# Holyrood
+- {id: holyrood-abbey, name: Holyrood Abbey, osm: r16769451, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 20, depth: 82, height: 20, transept: 40, towers: [32, 32], crossing: 40},
+   phases: [[1128, 1220, whole, {kind: church, roof: lead, width: 14, depth: 50, height: 13}], [1220, 1570, whole],
+     [1570, 1768, whole, {kind: cathedral, width: 20, depth: 46, height: 20, towers: [32, 32]}], [1768, now, ruin, {kind: cathedral, width: 20, depth: 46, height: 20, towers: [32, 0]}]],
+   built: "founded by David I in 1128, rebuilt from about 1195 to 1230",
+   text: "An abbey of Augustinian canons below Arthur's Seat. The English burned it in 1544 and 1547, its choir was pulled down in 1570, and the roof of the nave fell in 1768.", wiki: "Holyrood_Abbey"}
+- {id: holyrood-palace, name: Palace of Holyroodhouse, osm: r16769442, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead, towers: [{at: [-30, 28], side: 16, height: 24}, {at: [-30, -28], side: 16, height: 24}]},
+   phases: [[1505, 1671, whole, {kind: palace, width: 60, depth: 62, height: 13, courts: 1, wing: 12, colour: travertine, roof: lead}], [1679, now, whole]],
+   built: "begun by James IV about 1501, James V's tower 1528 to 1532, rebuilt for Charles II from 1671 to 1679",
+   text: "The royal palace at the foot of the Royal Mile. Mary, Queen of Scots, lived here, and her secretary David Rizzio was murdered in her rooms in 1566. The monarch stays here each summer.", wiki: "Holyrood_Palace"}
+- {id: queensberry-house, name: Queensberry House, osm: w38868767, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: lead}, phases: [[1681, now, whole]], built: "1681",
+   text: "A nobleman's town house in the Canongate, later a barracks and a hospital, and now part of the Parliament.", wiki: "Queensberry_House"}
+- {id: moray-house, name: Moray House, osm: w41969360, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1625, now, whole]], built: "about 1625",
+   text: "A mansion in the Canongate where Cromwell stayed in 1648. It belongs to the University of Edinburgh.", wiki: "Moray_House_School_of_Education_and_Sport"}
+- {id: scottish-parliament, name: Scottish Parliament Building, osm: w938084558, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: grass}, phases: [[2004, now, whole]], built: "1999 to 2004, by Enric Miralles",
+   text: "The parliament that Scotland voted for in 1997 met first in 1999 and moved into this building in 2004.", wiki: "Scottish_Parliament_Building"}
+- {id: dynamic-earth, name: Dynamic Earth, osm: w25946269, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tent, diameter: 50, height: 18, masts: 8}, phases: [[1999, now, whole]], built: "1999, by Michael Hopkins",
+   text: "A museum of the Earth's history under a white tented roof, at the foot of Salisbury Crags, where James Hutton found the rocks that taught him how old the Earth was.", wiki: "Dynamic_Earth_(Edinburgh)"}
+- {id: st-anthonys-chapel, name: St Anthony's Chapel, osm: w239893682, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 6, depth: 13, height: 8, roof: lead}, phases: [[1426, 1600, whole], [1600, now, ruin]], built: "first written of in 1426",
+   text: "A small chapel on a ledge of Arthur's Seat above St Margaret's Loch, in ruins since the Reformation.", wiki: "Holyrood_Park"}
+
+# The university and the Southside
+- {id: old-college, name: Old College, osm: r33710, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, domes: [{at: [0, 30], diameter: 10, top: 46, surface: lead}]},
+   phases: [[1827, 1887, whole, {kind: outline, height: 18, wall: travertine, roof: lead}], [1887, now, whole]],
+   built: "1789 to 1827, by Robert Adam and William Playfair, its dome in 1887",
+   text: "The university was founded by the town council in 1582. This building replaced its older houses, and the gilded Golden Boy stands on its dome.", wiki: "Old_College,_University_of_Edinburgh"}
+- {id: heriots, name: George Heriot's Hospital, osm: r4716, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead, towers: [{at: [-26, 26], side: 9, height: 22}, {at: [26, 26], side: 9, height: 22}, {at: [-26, -26], side: 9, height: 22}, {at: [26, -26], side: 9, height: 22}, {at: [0, 28], side: 6, height: 32}]},
+   phases: [[1650, now, whole]], built: "1628 to 1650, from the fortune of George Heriot, goldsmith to James VI",
+   text: "A hospital for poor boys around a square court with towers at its corners. Cromwell used it for his wounded in 1650, and it is a school today.", wiki: "George_Heriot's_School"}
+- {id: royal-infirmary-old, name: Royal Infirmary, at: [55.94885, -3.18410], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 64, depth: 40, height: 16, courts: 1, wing: 12, colour: travertine, roof: lead}, phases: [[1741, 1884, whole]], built: "1738 to 1741, by William Adam",
+   text: "The town's hospital for the sick poor, on the site of the Blackfriars. It moved to Lauriston Place in 1879.", wiki: "Royal_Infirmary_of_Edinburgh"}
+- {id: royal-infirmary-lauriston, name: Royal Infirmary, at: [55.94420, -3.19650], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 120, depth: 190, height: 16, courts: 2, wing: 14, colour: travertine, roof: lead}, phases: [[1879, now, whole]], built: "1870 to 1879, by David Bryce",
+   text: "Pavilions for the sick on long corridors, beside the Meadows. The hospital moved to Little France in 2003, and the old wards became flats and a museum.", wiki: "Royal_Infirmary_of_Edinburgh"}
+- {id: surgeons-hall, name: Surgeons' Hall, osm: w26564879, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1832, now, whole]], built: "1832, by William Henry Playfair",
+   text: "The hall of the Royal College of Surgeons, with a portico of columns on Nicolson Street.", wiki: "Surgeons'_Hall"}
+- {id: national-museum, name: National Museum of Scotland, osm: w467226683, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1866, now, whole]], built: "1861 to 1866, by Francis Fowke, with the Museum of Scotland added in 1998",
+   text: "A great hall of glass and iron inside a Venetian front, with a newer building in golden sandstone on its western corner.", wiki: "National_Museum_of_Scotland"}
+- {id: mcewan-hall, name: McEwan Hall, osm: r15748434, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead, domes: [{at: [0, 4], diameter: 24, top: 40, surface: lead}]}, phases: [[1897, now, whole]], built: "1888 to 1897, by Robert Rowand Anderson",
+   text: "The graduation hall of the university, a half circle under a dome, paid for by the brewer William McEwan.", wiki: "McEwan_Hall"}
+
+# The New Town
+- {id: register-house, name: General Register House, osm: r963741, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 15, top: 30, surface: lead}]}, phases: [[1788, now, whole]], built: "1774 to 1788, by Robert Adam",
+   text: "Built to keep the records of Scotland, at the north end of the North Bridge. It was one of the first public buildings in the world made for an archive.", wiki: "General_Register_House"}
+- {id: st-andrews-church, name: St Andrew's and St George's, at: [55.95405, -3.19615], turn: 180, rank: 3, evidence: standing, earlier: [St Andrew's Church, 2010],
+   shape: {kind: steeple, width: 22, depth: 28, height: 15, side: 7, top: 51, tip: spire, portico: true}, phases: [[1784, 1789, whole, {kind: steeple, width: 22, depth: 28, height: 15, side: 7, top: 22, tip: none, portico: true}], [1789, now, whole]],
+   built: "1784, its spire in 1789",
+   text: "An oval church on George Street. In 1843 more than 400 ministers walked out of the General Assembly here to found the Free Church.", wiki: "Edinburgh:_New_Town_Church"}
+- {id: dundas-house, name: Dundas House, at: [55.95418, -3.19220], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 26, depth: 18, height: 17, style: columns, roof: hip}, phases: [[1774, now, whole]], built: "1771 to 1774, by William Chambers",
+   text: "A country house in the town on the east side of St Andrew Square, built for Sir Lawrence Dundas. It has been the Royal Bank of Scotland since 1825.", wiki: "Dundas_House"}
+- {id: melville-monument, name: Melville Monument, osm: w314597265, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: column, height: 41, diameter: 3.5}, phases: [[1823, now, whole]], built: "1821 to 1823, its statue in 1828",
+   text: "A column in the middle of St Andrew Square with a statue of Henry Dundas, Viscount Melville, who ran Scottish politics for decades.", wiki: "Melville_Monument"}
+- {id: assembly-rooms, name: Assembly Rooms, osm: w88210696, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1787, now, whole]], built: "1787",
+   text: "Rooms for balls and meetings on George Street, paid for by subscription.", wiki: "Assembly_Rooms_(Edinburgh)"}
+- {id: west-register-house, name: West Register House, osm: w62065010, turn: 90, rank: 3, evidence: standing, earlier: [St George's Church, 1964],
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 14, top: 48, surface: lead}]}, phases: [[1814, now, whole]], built: "1811 to 1814, by Robert Reid",
+   text: "The church that closes the west end of George Street on Charlotte Square, with a green dome. It has held records since 1964.", wiki: "West_Register_House"}
+- {id: royal-scottish-academy, name: Royal Scottish Academy, osm: w5182745, turn: 0, rank: 3, evidence: standing, earlier: [Royal Institution, 1911],
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1826, now, whole]], built: "1822 to 1826, by William Henry Playfair, enlarged in the 1830s",
+   text: "A Greek temple of the arts at the foot of the Mound.", wiki: "Royal_Scottish_Academy_Building"}
+- {id: national-gallery, name: Scottish National Gallery, osm: w5182746, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1859, now, whole]], built: "1850 to 1859, by William Henry Playfair",
+   text: "The national collection of paintings, behind the Royal Scottish Academy on the Mound.", wiki: "Scottish_National_Gallery"}
+- {id: scott-monument, name: Scott Monument, at: [55.95240, -3.19328], turn: 330, rank: 1, evidence: standing,
+   shape: {kind: pinnacled, side: 17, height: 61}, phases: [[1846, now, whole]], built: "1840 to 1846, by George Meikle Kemp",
+   text: "A Gothic spire over a statue of the novelist Walter Scott, 61 metres high, one of the largest monuments to a writer anywhere. Its stone has been blackened by the smoke of the town.", wiki: "Scott_Monument"}
+- {id: waverley-station, name: Waverley Station, at: [55.95215, -3.18880], turn: 75, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 160, depth: 330, height: 14, spans: 9, face: stone},
+   phases: [[1846, 1868, whole, {kind: shed, width: 50, depth: 160, height: 10, spans: 2, face: stone}], [1868, 1900, whole, {kind: shed, width: 90, depth: 250, height: 12, spans: 4, face: stone}], [1900, now, whole]],
+   built: "first in 1846, rebuilt larger from 1892 to 1902",
+   text: "The station in the valley between the Old and New Towns, on the ground of the drained Nor' Loch. It is named after Scott's Waverley novels.", wiki: "Edinburgh_Waverley_railway_station"}
+- {id: balmoral-hotel, name: Balmoral Hotel, osm: r14213049, turn: 0, rank: 2, evidence: standing, earlier: [North British Hotel, 1991],
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, towers: [{at: [16, 14], side: 11, height: 58}]}, phases: [[1902, now, whole]], built: "1895 to 1902, for the North British Railway",
+   text: "The railway's hotel above Waverley Station. Its clock is kept three minutes fast so that travellers do not miss their trains.", wiki: "Balmoral_Hotel"}
+- {id: caledonian-hotel, name: Caledonian Hotel, osm: w130148044, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: brick, roof: lead}, phases: [[1903, now, whole]], built: "1899 to 1903, for the Caledonian Railway, beside its Princes Street station",
+   text: "The red sandstone hotel at the west end of Princes Street. The station behind it closed in 1965.", wiki: "The_Caledonian_Edinburgh_Hotel"}
+- {id: st-marys-episcopal, name: St Mary's Episcopal Cathedral, osm: w225470834, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 30, depth: 82, height: 24, transept: 40, towers: [60, 60], spire: 90},
+   phases: [[1879, 1917, whole, {kind: cathedral, width: 30, depth: 82, height: 24, transept: 40, towers: [0, 0], spire: 90}], [1917, now, whole]],
+   built: "1874 to 1879, by George Gilbert Scott, its western spires in 1917",
+   text: "Its three spires rise over the West End. The middle one, 90 metres high, is the tallest in Edinburgh.", wiki: "St_Mary's_Cathedral,_Edinburgh_(Episcopal)"}
+- {id: st-marys-rc, name: St Mary's Cathedral, osm: w233934113, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1814, now, whole]], built: "1814, a cathedral since 1878",
+   text: "The Roman Catholic cathedral at the top of Leith Walk.", wiki: "St_Mary's_Metropolitan_Cathedral,_Edinburgh"}
+- {id: st-cuthberts, name: St Cuthbert's, osm: w62061368, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 52, height: 16, side: 7, top: 50, tip: spire}, phases: [[1894, now, whole]], built: "1892 to 1894, with the steeple of 1790",
+   text: "A church below the Castle Rock on a site used for worship since the early Middle Ages. Its kirkyard has a watchtower against body snatchers.", wiki: "St_Cuthbert's_Church,_Edinburgh"}
+- {id: st-johns, name: St John's Church, osm: w62061248, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead, towers: [{at: [0, 22], side: 8, height: 37}]}, phases: [[1818, now, whole]], built: "1816 to 1818, by William Burn",
+   text: "An Episcopal church in the Gothic style at the west end of Princes Street.", wiki: "St_John's,_Edinburgh"}
+- {id: st-stephens, name: St Stephen's Church, osm: w465223757, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, towers: [{at: [0, -16], side: 10, height: 49}]}, phases: [[1828, now, whole]], built: "1827 to 1828, by William Henry Playfair",
+   text: "A church set on the corner of the slope down to Stockbridge, with a tower 49 metres high that closes the view down Howe Street.", wiki: "Saint_Stephen's_Theatre,_Edinburgh"}
+- {id: usher-hall, name: Usher Hall, osm: w230567157, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 30, top: 32, surface: lead}]}, phases: [[1914, now, whole]], built: "1910 to 1914",
+   text: "The city's great concert hall, paid for by the brewer Andrew Usher.", wiki: "Usher_Hall"}
+- {id: donaldsons, name: Donaldson's Hospital, osm: r74779, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead, towers: [{at: [-40, 30], side: 8, height: 24}, {at: [40, 30], side: 8, height: 24}, {at: [-40, -30], side: 8, height: 24}, {at: [40, -30], side: 8, height: 24}, {at: [0, 34], side: 10, height: 36}]},
+   phases: [[1851, now, whole]], built: "1842 to 1851, by William Henry Playfair",
+   text: "A school for deaf children in a palace of towers and pinnacles by the road to Glasgow. Queen Victoria is said to have admired it more than Holyroodhouse.", wiki: "Donaldson's_School"}
+- {id: fettes, name: Fettes College, at: [55.96490, -3.22680], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 30, depth: 70, height: 20, side: 12, top: 60, tip: spire}, phases: [[1870, now, whole]], built: "1864 to 1870, by David Bryce",
+   text: "A boarding school in a castle of towers and spires in its own grounds north of the New Town.", wiki: "Fettes_College"}
+- {id: palm-house, name: Temperate Palm House, osm: w99554908, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: crystal, width: 30, depth: 30, height: 22}, phases: [[1858, now, whole]], built: "1858",
+   text: "The tallest glasshouse of the Royal Botanic Garden, which moved here to Inverleith in the 1820s.", wiki: "Royal_Botanic_Garden_Edinburgh"}
+
+# Calton Hill
+- {id: national-monument, name: National Monument of Scotland, at: [55.95480, -3.18190], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 31, depth: 70, step: 3, column: 10, front: 8, side: 17, order: doric}, phases: [[1829, now, ruin, {kind: greek, width: 31, depth: 70, step: 3, column: 10, front: 8, side: 17, order: doric, standing: 12}]],
+   built: "1826 to 1829, by Charles Cockerell and William Henry Playfair",
+   text: "Meant as a copy of the Parthenon for the Scots who died in the Napoleonic Wars. The money ran out after twelve columns, and it has stood unfinished since.", wiki: "National_Monument_of_Scotland"}
+- {id: nelson-monument, name: Nelson Monument, at: [55.95435, -3.18263], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 8, height: 32, cap: none, stone: stone}, phases: [[1816, now, whole]], built: "1807 to 1816",
+   text: "A tower shaped like an upturned telescope, for Nelson and Trafalgar. A time ball on its top drops at one o'clock for the ships at Leith.", wiki: "Nelson_Monument,_Edinburgh"}
+- {id: dugald-stewart, name: Dugald Stewart Monument, osm: w320974678, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: tholos, diameter: 7, height: 12, columns: 9}, phases: [[1831, now, whole]], built: "1831, by William Henry Playfair",
+   text: "A small round temple for the philosopher Dugald Stewart, with the best-known view of the Old Town and the castle.", wiki: "Dugald_Stewart_Monument"}
+- {id: city-observatory, name: City Observatory, osm: w22411749, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 6, top: 13, surface: lead}]}, phases: [[1818, now, whole]], built: "1818, by William Henry Playfair",
+   text: "An observatory in the form of a cross, on the top of Calton Hill. The smoke of the town drove the astronomers to Blackford Hill in 1896.", wiki: "City_Observatory"}
+- {id: burns-monument, name: Burns Monument, osm: w321129859, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tholos, diameter: 8, height: 16, columns: 12}, phases: [[1831, now, whole]], built: "1831, by Thomas Hamilton",
+   text: "A round temple for the poet Robert Burns on the slope of Calton Hill above the Canongate.", wiki: "Calton_Hill"}
+- {id: old-royal-high-school, name: Old Royal High School, osm: w40009469, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1829, now, whole]], built: "1826 to 1829, by Thomas Hamilton",
+   text: "The town's grammar school in a Greek temple on the side of Calton Hill. It was made ready for a Scottish assembly in the 1970s that did not come.", wiki: "Old_Royal_High_School"}
+- {id: calton-jail, name: Calton Jail, at: [55.95335, -3.18420], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 70, height: 15, courts: 2, wing: 12, colour: travertine, roof: lead}, phases: [[1817, 1930, whole]], built: "1815 to 1817",
+   text: "The town's prison, a castle of battlements above the valley. Only the governor's house was left when it was cleared for St Andrew's House.", wiki: "Governor's_House,_Edinburgh"}
+- {id: st-andrews-house, name: St Andrew's House, osm: w40006574, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: travertine, roof: flat}, phases: [[1939, now, whole]], built: "1935 to 1939, by Thomas Tait",
+   text: "The offices of the government of Scotland, on the site of Calton Jail.", wiki: "St_Andrew's_House"}
+
+# Leith
+- {id: south-leith-church, name: South Leith Parish Church, osm: w42448043, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 40, height: 14, side: 7, top: 40, tip: spire},
+   phases: [[1490, 1848, whole, {kind: steeple, width: 22, depth: 44, height: 13, side: 7, top: 30, tip: none}], [1848, now, whole]], built: "about 1483, rebuilt in 1848",
+   text: "The church of St Mary in the Kirkgate, the parish church of South Leith since the Reformation.", wiki: "South_Leith_Parish_Church"}
+- {id: lambs-house, name: Lamb's House, osm: w306711504, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1610, now, whole]], built: "about 1610",
+   text: "A merchant's house and warehouse near the Shore, with crow-stepped gables and red pantiles.", wiki: "Lamb's_House"}
+- {id: trinity-house, name: Trinity House, osm: w90710096, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: lead}, phases: [[1818, now, whole]], built: "1816 to 1818, on the site of an older house of the guild",
+   text: "The hall of the guild of Leith's shipmasters, who cared for poor seamen from the 14th century.", wiki: "Trinity_House_of_Leith"}
+- {id: custom-house, name: Custom House, osm: w332194832, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1812, now, whole]], built: "1812, by Robert Reid",
+   text: "Where the duties on goods coming into the port were paid.", wiki: "Leith"}
+- {id: signal-tower, name: Signal Tower, at: [55.97685, -3.17020], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 16, stone: true}, phases: [[1686, now, whole]], built: "1686, as a windmill",
+   text: "A windmill on the Shore that lost its sails and from 1805 sent signals to ships about the tide.", wiki: "Leith"}
+- {id: leith-citadel, name: Citadel of Leith, at: [55.97705, -3.17530], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: bastions, height: 6, rampart: 14, gorge: 25, parapet: 1.5, faces: [{at: [55.97705, -3.17530]}],
+           trace: [[55.97810, -3.17560], [55.97770, -3.17330], [55.97640, -3.17390], [55.97620, -3.17640], [55.97730, -3.17740]],
+           core: [[[55.97770, -3.17560], [55.97745, -3.17420], [55.97670, -3.17450], [55.97660, -3.17610], [55.97725, -3.17660]]]},
+   phases: [[1656, 1700, whole]], built: "1656, by Cromwell's army",
+   text: "A fort of five bastions in North Leith, built to hold the port for the Commonwealth. Only the arch of its gate is left.", wiki: "Leith"}
+- {id: martello-tower, name: Martello Tower, osm: w1211574351, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: torreon, diameter: 16, height: 10, rings: 1}, phases: [[1809, now, whole]], built: "1809",
+   text: "A round gun tower built on a rock off Leith against a French landing. The docks have since filled in the sea around it.", wiki: "Tally_Toor"}
+- {id: britannia, name: Royal Yacht Britannia, osm: w99889822, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: ship, width: 17, depth: 126, height: 40, masts: 3}, phases: [[1998, now, whole]], built: "1953, moored at Leith since 1998",
+   text: "The royal family's yacht for 44 years. It sailed more than a million miles and is now a museum at Ocean Terminal.", wiki: "HMY_Britannia"}
+- {id: ocean-terminal, name: Ocean Terminal, osm: w4943901, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: flat}, phases: [[2001, now, whole]], built: "2001, by Terence Conran",
+   text: "A shopping centre on land won from the sea in the Western Harbour.", wiki: "Ocean_Terminal,_Edinburgh"}
+
+# Castles, churches and great houses around the city
+- {id: craigmillar-castle, name: Craigmillar Castle, at: [55.92580, -3.14075], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: keep, width: 17, depth: 14, height: 18, turret: 4}, phases: [[1400, 1775, whole], [1775, now, ruin]], built: "a tower house of about 1400, with walls around it in the 15th and 16th centuries",
+   text: "The castle of the Preston family on a ridge south-east of the town. Mary, Queen of Scots, stayed here in 1566, when her lords plotted to be rid of Darnley.", wiki: "Craigmillar_Castle"}
+- {id: merchiston-tower, name: Merchiston Tower, osm: w324049962, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: keep, width: 13, depth: 10, height: 18, turret: 3}, phases: [[1460, now, whole]], built: "in the 15th century",
+   text: "The tower house where John Napier, who invented logarithms, was born in 1550. It is part of Napier University.", wiki: "Merchiston_Tower"}
+- {id: lauriston-castle, name: Lauriston Castle, osm: r1669488, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1593, now, whole]], built: "a tower house of 1593, enlarged in 1827",
+   text: "A tower house above the Forth, enlarged into a country house. It was left to the nation with its furniture in 1926.", wiki: "Lauriston_Castle"}
+- {id: cramond-tower, name: Cramond Tower, osm: w130113202, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: keep, width: 9, depth: 8, height: 17, turret: 2}, phases: [[1450, now, whole]], built: "in the 15th century",
+   text: "A tall tower of the bishops of Dunkeld, who held land at Cramond.", wiki: "Cramond_Tower"}
+- {id: craigcrook-castle, name: Craigcrook Castle, osm: w199274535, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1545, now, whole]], built: "in the 16th century",
+   text: "A tower house below Corstorphine Hill. The critic Francis Jeffrey lived here from 1815.", wiki: "Craigcrook_Castle"}
+- {id: duddingston-kirk, name: Duddingston Kirk, osm: w29209468, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 9, depth: 24, height: 9, side: 5, top: 16, tip: none}, phases: [[1124, now, whole]], built: "in the 12th century",
+   text: "A village church on the shore of Duddingston Loch, with a Norman doorway and a tower on its west end.", wiki: "Duddingston_Kirk"}
+- {id: corstorphine-church, name: Corstorphine Old Parish Church, osm: w176162828, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 34, height: 9, side: 6, top: 25, tip: spire}, phases: [[1429, now, whole]], built: "1429, as a collegiate church",
+   text: "A church of the 15th century with a short stone spire. A lamp in its tower once guided travellers across the marshy loch beside the village.", wiki: "Corstorphine_Old_Parish_Church"}
+- {id: cramond-kirk, name: Cramond Kirk, osm: w33040858, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 6, top: 20, tip: none}, phases: [[1656, now, whole]], built: "1656, with a tower of the 15th century",
+   text: "The parish church of Cramond, standing on the ground of the Roman fort.", wiki: "Cramond_Kirk"}
+- {id: dalmeny-kirk, name: Dalmeny Kirk, osm: w226557117, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 8, depth: 26, height: 9, side: 5, top: 16, tip: none}, phases: [[1150, now, whole]], built: "about 1130 to 1150",
+   text: "One of the most complete Norman parish churches in Scotland, with a carved south doorway.", wiki: "Dalmeny"}
+- {id: dalmeny-house, name: Dalmeny House, osm: w87456580, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1817, now, whole]], built: "1817, by William Wilkins",
+   text: "The house of the Earls of Rosebery on the shore of the Forth, in the Tudor Gothic style.", wiki: "Dalmeny_House"}
+- {id: rosslyn-chapel, name: Rosslyn Chapel, osm: w245945607, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 13, depth: 21, height: 13, towers: [0, 0]}, phases: [[1484, now, whole]], built: "from 1446 to the 1480s, for William Sinclair",
+   text: "The choir of a church that was never finished, covered inside with carving. Novels have made it famous.", wiki: "Rosslyn_Chapel"}
+- {id: dalkeith-palace, name: Dalkeith Palace, osm: w35200607, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead}, phases: [[1711, now, whole]], built: "1702 to 1711, by James Smith, on an older castle",
+   text: "The house of the Dukes of Buccleuch, where George IV stayed on his visit to Scotland in 1822.", wiki: "Dalkeith_Palace"}
+- {id: royal-observatory, name: Royal Observatory, at: [55.92310, -3.18760], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 14, depth: 56, height: 12, dome: {diameter: 8, top: 24, surface: green}, corners: {diameter: 7, top: 20, surface: green}, colour: grey}, phases: [[1896, now, whole]], built: "1896",
+   text: "The astronomers moved here to Blackford Hill from Calton Hill, away from the smoke. Its two towers have copper domes.", wiki: "Royal_Observatory,_Edinburgh"}
+- {id: corstorphine-hill-tower, name: Corstorphine Hill Tower, osm: w30886822, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 5, height: 16, stone: true}, phases: [[1871, now, whole]], built: "1871, for the hundredth birthday of Walter Scott",
+   text: "A tower above the woods of Corstorphine Hill.", wiki: "Corstorphine_Hill"}
+
+# Stadiums, halls and today
+- {id: murrayfield, name: Murrayfield Stadium, at: [55.94220, -3.24110], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 180, height: 30, field: [100, 70], roof: true},
+   phases: [[1925, 1994, whole, {kind: stadium, length: 220, width: 170, height: 12, field: [100, 70]}], [1994, now, whole]], built: "1925, rebuilt from 1992 to 1994",
+   text: "The home of Scottish rugby, the largest stadium in Scotland.", wiki: "Murrayfield_Stadium"}
+- {id: easter-road, name: Easter Road, at: [55.96170, -3.16520], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 170, width: 140, height: 18, field: [100, 66], roof: true}, phases: [[1893, 1995, whole, {kind: stadium, length: 160, width: 130, height: 8, field: [100, 66]}], [1995, now, whole]],
+   built: "1893, rebuilt from 1995 to 2010",
+   text: "The ground of Hibernian, the football club of Leith and the east of the city.", wiki: "Easter_Road"}
+- {id: tynecastle, name: Tynecastle Park, at: [55.93900, -3.23210], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 160, width: 130, height: 18, field: [100, 66], roof: true}, phases: [[1886, 1994, whole, {kind: stadium, length: 150, width: 120, height: 8, field: [100, 66]}], [1994, now, whole]],
+   built: "1886, rebuilt from 1994",
+   text: "The ground of Heart of Midlothian, the football club of the west of the city.", wiki: "Tynecastle_Park"}
+- {id: commonwealth-pool, name: Royal Commonwealth Pool, osm: w4943952, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[1970, now, whole]], built: "1970, for the Commonwealth Games",
+   text: "Built for the British Commonwealth Games of 1970, the first held in Scotland.", wiki: "Royal_Commonwealth_Pool"}
+- {id: st-james-quarter, name: St James Quarter, at: [55.95500, -3.18750], turn: 0, rank: 4, evidence: standing, earlier: [St James Centre, 2021],
+   shape: {kind: block, width: 120, depth: 150, height: 22, style: concrete, roof: slate},
+   phases: [[1970, 2017, whole, {kind: block, width: 120, depth: 140, height: 25, style: concrete}], [2021, now, whole, {kind: block, width: 120, depth: 150, height: 22, style: glass}]],
+   built: "the St James Centre in 1970, rebuilt from 2017 to 2021",
+   text: "A shopping centre at the east end of the New Town. The concrete block of 1970, which took the place of St James Square of the 1770s, was pulled down in 2017.", wiki: "Westfield_St_James_Quarter"}
+
+# Before the burgh
+- {id: cramond-bathhouse, name: Roman bath house at Cramond, at: [55.97905, -3.29990], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 22, depth: 14, height: 6}, phases: [[142, 215, whole]], built: "in the 2nd century",
+   text: "The bath house of the Roman fort, found by the River Almond in 1975.", wiki: "Cramond_Roman_Fort"}
+- {id: cramond-principia, name: Headquarters of Cramond fort, at: [55.97790, -3.29970], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 36, height: 7, porch: 4, ground: paving}, phases: [[142, 215, whole]], built: "about 142, used again from about 208",
+   text: "The middle of the fort at the mouth of the Almond, where the soldiers' standards were kept.", wiki: "Cramond_Roman_Fort"}
+- {id: inveresk-principia, name: Headquarters of Inveresk fort, at: [55.93700, -3.04800], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 36, height: 7, porch: 4, ground: paving}, phases: [[142, 160, whole]], built: "about 142",
+   text: "A Roman fort on the hill above the Esk, with a town of traders around it.", wiki: "Inveresk_Roman_Fort"}

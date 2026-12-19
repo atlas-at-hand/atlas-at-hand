@@ -262,6 +262,11 @@ export const CITIES = [
     home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
   },
   {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },

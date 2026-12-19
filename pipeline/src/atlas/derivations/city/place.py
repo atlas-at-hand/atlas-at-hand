@@ -226,6 +226,11 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # ground. The plain lies about 70 m up and the river's bed a few metres above it.
 KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
 
+# At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
+# with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
+# on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
+EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
