@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
@@ -38,8 +39,11 @@ NAMES = [{"name": "The crags above the Firth of Forth", "until": 400}, {"name": 
 FINE, SHORE = 2.0, 0.4
 # Land won from the sea since this year ends in quays.
 QUAYS = 1800
-# Metres around a drained loch whose ground lies level with it, so that no slope shows through its water's edge.
-LEVEL = 20
+# Metres around a drained loch whose ground lies level with it, so that no slope shows through its water's edge, and
+# the metres beyond over which the bank rises smoothly to today's ground.
+LEVEL, BANK = 20, 80
+# Metres beyond the drawn outlines of the town that a street block it reached may reach.
+SPILL = 150
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, the rest is "
@@ -88,12 +92,24 @@ def _heights(data_dir: Path, sea: BaseGeometry, flat: list[BaseGeometry]) -> gro
         x, y = ground.centres(half, grid.shape[0])
         wet = shapely.contains_xy(sea, x.ravel(), y.ravel()).reshape(x.shape)
         out = np.where(wet, 0.0, np.maximum(np.nan_to_num(grid), SHORE))
-        for loch in flat:
-            inside = shapely.contains_xy(loch.buffer(LEVEL), x.ravel(), y.ravel()).reshape(x.shape)
-            if inside.any():
-                out[inside] = np.percentile(out[inside], 20)
-        grids.append(out)
+        grids.append(levelled(out, half, flat))
     return ground.Ground(*grids)
+
+
+def levelled(grid: np.ndarray, half: float, lochs: list[BaseGeometry]) -> np.ndarray:
+    """The ground of each drained loch at one level, low in today's ground there, rising smoothly to today's ground over
+    BANK metres around it, so that the old water's edge shows no step."""
+    x, y = ground.centres(half, grid.shape[0])
+    step = 2 * half / grid.shape[0]
+    out = grid.copy()
+    for loch in lochs:
+        inside = shapely.contains_xy(loch.buffer(LEVEL), x.ravel(), y.ravel()).reshape(x.shape)
+        if not inside.any():
+            continue
+        level = np.percentile(out[inside], 20)
+        rise = np.clip(ndimage.distance_transform_edt(~inside) * step / BANK, 0, 1)
+        out = level + (out - level) * rise * rise * (3 - 2 * rise)
+    return out
 
 
 def valley_bridges(geography: dict, features: list[Feature]) -> list[dict]:
@@ -151,15 +167,18 @@ def _edinburgh(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     town_1914 = shapely.union_all([place.area(a) for g in growth if place.year(g["year"]) <= 1914 for a in g["areas"]])
     rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e}, town_1914)
     last = place.year(growth[-1]["year"])
-    standing = landmarks.cleared(modern.buildings(rows, data_dir, prepared, Growth(growth, np.random.default_rng(1767), before=30), last), [*taken, *squares_and_open, *strips])
-
     closed = shapely.union_all([water.buffer(4), *(place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"])])
+    town = shapely.union_all([place.area(a) for g in growth for a in g["areas"]])
+    # The land between today's streets in and around the town of 1965: the town reached each block whole.
+    found = fabric.street_blocks(features, geography, town.buffer(SPILL), closed, zones)
+    standing = modern.buildings(rows, data_dir, prepared, Growth(growth, np.random.default_rng(1767), before=30), last, found)
+    standing = landmarks.cleared(standing, [*taken, *squares_and_open, *strips])
+
     cut = new_streets(geography["opened"], features)
     open_ = shapely.union_all([s for s, _ in green if s.area > 15_000])
-    old_houses, yards = fabric.lined(features, geography, growth, closed, open_, dry, zones)
+    old_houses, yards = fabric.lined(found, geography, growth, open_, dry, zones)
     old_houses = until(old_houses, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut])
     old_houses = landmarks.cleared(old_houses, [*taken, *squares_and_open, *strips])
-    town = shapely.union_all([place.area(a) for g in growth for a in g["areas"]])
     early = fabric.early(geography, water.buffer(4), dry)
     around = fabric.villages(geography["villages"], shapely.union_all([closed, town]), dry)
     first_sea = ages.before(-1000)

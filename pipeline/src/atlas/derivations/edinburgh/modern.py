@@ -78,19 +78,28 @@ def _by_floors(levels: float | None, use: str, rng: np.random.Generator) -> int:
     return int(rng.triangular(1960, 1985, 2022))
 
 
-def buildings(rows: list[Outline], data_dir: Path, zones: dict, growth: Growth, last: int) -> list[Building]:
+def reached_years(rows: list[Outline], growth: Growth, blocks: list[shapely.Polygon]) -> list[int | None]:
+    """The year the town reached each building: the year it reached the middle of its street block, so that the edges
+    of the town follow its streets, or of its own place outside every block."""
+    within = dict(zip(*shapely.STRtree(blocks).query([r.middle for r in rows], predicate="within").tolist(), strict=True)) if blocks else {}
+    years = {j: growth.year(blocks[j].representative_point()) for j in sorted(set(within.values()))}
+    return [years[within[i]] if i in within else growth.year(row.middle) for i, row in enumerate(rows)]
+
+
+def buildings(rows: list[Outline], data_dir: Path, zones: dict, growth: Growth, last: int, blocks: list[shapely.Polygon] = ()) -> list[Building]:
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
+    towns = reached_years(rows, growth, list(blocks))
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
     mean = built.heights(data_dir, x, y)
     out = []
-    for row, drawn, usual in zip(rows, seen.tolist(), mean.tolist(), strict=True):
+    for row, drawn, usual, town in zip(rows, seen.tolist(), mean.tolist(), towns, strict=True):
         own = dice(row.name)
         tags, use = row.tags, row.tags["building"]
         levels = number(tags.get("building:levels"))
         zone = _in_zone(zones, row.middle)
         year = started(tags, own)
         if year is None:
-            reached = growth.year(row.middle)
+            reached = town
             if use in HALLS or use in LATE or row.shape.area > 2500 or (zone is None and row.shape.area > 1500):
                 # Halls, shops, works and large blocks: mostly of the last century wherever they stand.
                 year = drawn if drawn > SEEN else int(own.triangular(1880, 1965, 2022))

@@ -72,7 +72,19 @@ def _early(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: 
 
 def blocks(features: list[Feature], geography: dict, grown: BaseGeometry, closed: BaseGeometry, zones: dict) -> list[shapely.Polygon]:
     """The land between today's streets inside the town of 1965, without the streets cut later, and in the Old Town
-    between its closes."""
+    between its closes, cut by lanes."""
+    return lanes_in(street_blocks(features, geography, grown, closed, zones), zones)
+
+
+def lanes_in(found: list[shapely.Polygon], zones: dict) -> list[shapely.Polygon]:
+    """Blocks cut by lanes, closer together in the Old Town and old Leith."""
+    old = prep(shapely.union_all([zones["oldtown"], zones["leith"]]))
+    return [q for p in found for q in (lanes(p, apart=50) if old.contains(p.representative_point()) else lanes(p, apart=90)) if q.area > SMALLEST]
+
+
+def street_blocks(features: list[Feature], geography: dict, area: BaseGeometry, closed: BaseGeometry, zones: dict) -> list[shapely.Polygon]:
+    """The land between today's streets in `area`, without the streets cut later, and in the Old Town between its
+    closes."""
     later = {entry["street"] for entry in geography["opened"]}
     old = prep(shapely.union_all([zones["oldtown"], zones["leith"]]))
     strips = []
@@ -92,14 +104,20 @@ def blocks(features: list[Feature], geography: dict, grown: BaseGeometry, closed
         if line.length > 6:
             strips.append(line.buffer(half, quad_segs=2))
     ground = shapely.union_all([streets(geography, until=1900), closed, *strips])
-    found = [p for p in place.polygons(grown.difference(ground)) if p.area > SMALLEST]
-    return [q for p in found for q in (lanes(p, apart=50) if old.contains(p.representative_point()) else lanes(p, apart=90)) if q.area > SMALLEST]
+    return [p for p in place.polygons(area.difference(ground)) if p.area > SMALLEST]
 
 
-def lined(features: list[Feature], geography: dict, growth_entries: list[dict], closed: BaseGeometry, green: BaseGeometry, dry: Dry, zones: dict,
+def in_town(found: list[shapely.Polygon], grown: BaseGeometry) -> list[shapely.Polygon]:
+    """The street blocks whose middle the town reached, whole, so that its edge follows the streets."""
+    reached = prep(grown)
+    return [block for block in found if reached.contains(block.representative_point())]
+
+
+def lined(found: list[shapely.Polygon], geography: dict, growth_entries: list[dict], green: BaseGeometry, dry: Dry, zones: dict,
           seed: int = 1128) -> tuple[list[Building], list[tuple[shapely.Polygon, int]]]:
     """The houses of the town from the 12th century on, until something later needs their ground, and the gardens
-    behind them with the year they began."""
+    behind them with the year they began. `found` are the street blocks; each the town reached is built on whole, from
+    the year it reached the block's middle."""
     rng = np.random.default_rng(seed)
     growth = Growth(growth_entries, rng, before=30)
     last = place.year(growth_entries[-1]["year"])
@@ -111,8 +129,9 @@ def lined(features: list[Feature], geography: dict, growth_entries: list[dict], 
     out: list[Building] = []
     yards: list[tuple[shapely.Polygon, int]] = []
 
-    def begins(at: shapely.Point, first: int) -> int:
-        start = max(growth.year(at) or last, first - 30)
+    def begins(at: shapely.Point, first: int, crowded: bool) -> int:
+        # In the old burghs the town's outlines are drawn lot by lot; elsewhere a block was built up within a few years.
+        start = max(growth.year(at) or first, first - 30) if crowded else first + int(rng.integers(0, 15))
         for opened, gone, garden in gardens:
             if opened < start + 60 and gone > start and garden.contains(at):
                 start = gone + int(rng.integers(0, 30))
@@ -124,15 +143,20 @@ def lined(features: list[Feature], geography: dict, growth_entries: list[dict], 
                 return name
         return "out"
 
-    for block in blocks(features, geography, grown, closed, zones):
+    pieces = []
+    for whole in in_town(found, grown):
+        reached = growth.year(whole.representative_point()) or last
+        pieces += [(piece, reached) for piece in lanes_in([whole], zones)]
+    for block, reached in pieces:
         middle = block.representative_point()
-        first = growth.year(middle) or last
         zone = where(middle)
-        size = CROWDED if zone in CROWDED_ZONES else NEAR if zone in NEAR_ZONES else FAR
+        crowded = zone in CROWDED_ZONES
+        first = (growth.year(middle) or reached) if crowded else reached
+        size = CROWDED if crowded else NEAR if zone in NEAR_ZONES else FAR
         for shape in rows(block, *size, rng):
             at = shape.centroid
             if not parks.contains(at):
-                out += _lot(shape, at, begins(at, first), fires, zone, rng)
+                out += _lot(shape, at, begins(at, first, crowded), fires, zone, rng)
         sheds = []
         if zone in CROWDED_ZONES:
             # Backlands: more houses down the closes behind the street front.
@@ -140,12 +164,12 @@ def lined(features: list[Feature], geography: dict, growth_entries: list[dict], 
                 for shape in rows(yard, *BACK, rng):
                     at = shape.centroid
                     if rng.random() < 0.7 and not parks.contains(at):
-                        out += _lot(shape, at, begins(at, first) + int(rng.integers(10, 80)), fires, zone, rng, back=True)
+                        out += _lot(shape, at, begins(at, first, crowded) + int(rng.integers(10, 80)), fires, zone, rng, back=True)
                         sheds.append(shape)
         behind = block.buffer(-(size[1] + 2), join_style="mitre").difference(shapely.union_all(sheds).buffer(2, quad_segs=1))
         for garden in place.polygons(behind):
             if garden.area > 60 and not parks.contains(garden.representative_point()):
-                yards.append((garden, begins(garden.representative_point(), first)))
+                yards.append((garden, begins(garden.representative_point(), first, crowded)))
     return on_land(out, dry), yards
 
 

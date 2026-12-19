@@ -88,3 +88,31 @@ def test_the_closes_of_the_old_town_split_its_blocks():
     assert len(found) == 2
     outside = {"oldtown": shapely.box(1000, 1000, 1100, 1100), "leith": zones["leith"]}
     assert len(fabric.blocks([close], {"opened": [], "streets": []}, grown, shapely.Polygon(), outside)) == 1
+
+
+def test_a_drained_loch_lies_level_and_its_bank_rises_without_a_step():
+    cells, half = 200, 1000.0
+    x, _ = np.meshgrid(np.arange(cells), np.arange(cells))
+    slope = x * 0.5  # 5 m a cell of 10 m: a steep bank
+    loch = shapely.box(-200, -200, 200, 200)
+    out = edinburgh.levelled(slope.astype(float), half, [loch])
+    row = out[cells // 2]
+    inside = row[(cells // 2 - 15):(cells // 2 + 15)]
+    assert np.ptp(inside) == 0
+    # Without the bank the ground would step from the level to today's at the edge of LEVEL.
+    edge = cells // 2 + int((200 + edinburgh.LEVEL) / 10) + 1
+    assert np.abs(np.diff(row)).max() < (slope[0, edge] - inside[0]) / 3
+    assert row[-1] == slope[cells // 2, -1] and row[0] == slope[cells // 2, 0]
+
+
+def test_the_town_reaches_a_street_block_whole():
+    from atlas.derivations.city.lots import Growth
+
+    # The drawn outline of 1880 cuts the block from x = -100 to 100 in two; the block's middle lies inside it.
+    growth = Growth([{"year": 1880, "areas": [area(-200, -100, 20, 100)]}], np.random.default_rng(1), before=30)
+    block = shapely.box(-100, -50, 100, 50)
+    rows = [Outline(f"w{i}", {"building": "yes"}, shapely.box(x - 5, -5, x + 5, 5), shapely.Point(x, 0)) for i, x in enumerate((-80, 80))]
+    inside, outside = modern.reached_years(rows, growth, [block])
+    assert inside == outside and 1850 <= inside < 1880
+    assert modern.reached_years(rows, growth, [])[1] is None
+    assert fabric.in_town([block, shapely.box(300, 0, 400, 50)], place.area(area(-200, -100, 20, 100))) == [block]
