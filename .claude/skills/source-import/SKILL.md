@@ -336,7 +336,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 ### openstreetmap-morocco-2026
 
-- Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings.
+- Morocco from Geofabrik, as it was on 1 January 2026, 240 MB. Around Fez it has 13,370 buildings, far fewer than the city has, so the houses come from Overture. It has most of the walls of Fes el-Bali and Fes el-Jdid as 56 `barrier=city_wall` lines in pieces, outlines of the great mosques, schools, gates and forts, and the Mellah as an area. The Wadi Fes is `stream` and `river` lines under several names (`Oued Fes واد فاس`, `Oued Boukrareb`, `Oued Jawahir واد الجواهر`); through the medina it is `tunnel=culvert`, `tunnel=yes` or a `canal` under a road. The royal palace is one outline of 10.7 hectares without its buildings. Around Marrakesh it has 141,578 buildings, most of the medina's among them, but also draws blocks of houses as one. Its 34 `barrier=city_wall` lines (17.6 km) miss stretches in the east and south-east and run past the 18th-century quarter of Sidi Bel Abbes, so `derivations/marrakesh/` clips them by area. The Tensift and the streams from the Atlas are `river` and `stream` lines under several names, some with Tifinagh and Arabic in one `name` (`Tensift ⵜⴰⵏⵙⵉⴼⵜ تانسيفت`, `Río Tensift تانسيفت`). The basins of the Menara and the Agdal are `natural=water` outlines, and the Agdal and the Menara are `leisure=park` outlines.
 
 ### openstreetmap-vietnam-2026
 
@@ -413,6 +413,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - In Damascus 135,570 of the box's outlines come from Microsoft and 95,179 from OpenStreetMap. Many of Microsoft's are pieces of one house, joined as in Baghdad.
 - Around Jerusalem (`overture-jerusalem-2026`) 30,803 outlines come from Microsoft and 116,901 from OpenStreetMap. In the Old City Microsoft's programs join whole blocks of houses, so outlines over 1,200 square metres without a name are left out there.
 - In Fez (`overture-fez-2026`) 63,217 outlines come from Microsoft and 9,329 from OpenStreetMap. In the medina Microsoft's programs often draw a whole block of houses as one outline, so outlines over 900 square metres without a name are left out there.
+- Around Marrakesh (`overture-marrakesh-2026`) 141,450 outlines come from OpenStreetMap and 35,758 from Microsoft. As in Fez, inside the walls only the outlines with a name or a use are kept.
 
 - Around Samarkand (`overture-samarkand-2026`) 122,241 outlines come from Microsoft and 112,711 from OpenStreetMap. Microsoft's fill the villages of the oasis that OpenStreetMap lacks.
 - `record` of an outline from OpenStreetMap is its number and version there, such as `w12@3`. It is the same building as the feature `w12` of an extract.
@@ -515,3 +516,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
 - The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
+
+### openstreetmap-nepal-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
+- The features of the 26 km square are kept in `data/derived/kathmandu-osm-*.pickle` after the first reading, 186 MB.
