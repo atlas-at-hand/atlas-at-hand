@@ -159,6 +159,10 @@ AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
 # the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
 # today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
 CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+# Between the Royal Palace and the old centre, so that Pizzofalcone, the Greek grid, Castel Sant'Elmo and Capodimonte lie on
+# the finer ground in the middle, and Pozzuoli 11 km to the west, Posillipo, Nisida and Portici on the rest. Vesuvius rises
+# just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
+NAPLES = City("naples", 40.8450, 14.2520)
 
 # On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.

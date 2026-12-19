@@ -225,6 +225,11 @@ export const CITIES = [
     id: 'toledo', lat: 39.859, lon: -4.026, reach: 13_000,
     home: { lat: 39.8535, lon: -4.0230, height: 2_800, tilt: 59, heading: -15 },
   },
+  {
+    // From over the bay, north to the Royal Palace and Castel Nuovo, with the old centre behind and Castel Sant'Elmo on its hill to the left.
+    id: 'naples', lat: 40.845, lon: 14.252, reach: 13_000,
+    home: { lat: 40.8400, lon: 14.2530, height: 4_000, tilt: 60, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
