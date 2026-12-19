@@ -2,7 +2,7 @@
 
 import { type CSSProperties, type ReactNode, useEffect, useMemo } from 'react';
 import { formatSpan } from '../chronology';
-import type { Told } from '../data/wars';
+import { showsPage, type Told } from '../data/wars';
 import { countryName, eraLabels, locale, t } from '../i18n';
 import type { CommanderEntry, Polity } from '../regions/timeline';
 import type { Story } from '../state/mapState';
@@ -45,7 +45,7 @@ export function StoryPanel(props: StoryProps) {
   const { lens, war, step, at, total, inWar } = told;
   const name = story.kind === 'country' ? countryName(story.id)
     : story.kind === 'commander' ? (commanders.find(({ id }) => id === story.id)?.name ?? '') : null;
-  const page = story.step === null;
+  const page = showsPage(story, told);
 
   useEffect(() => {
     if (page || total === 0) return;
@@ -125,7 +125,6 @@ export function StoryPanel(props: StoryProps) {
           )}
         </>
       )}
-      {!page && lens && total === 0 && <p className="hint">{t('warNoStory')}</p>}
     </section>
   );
 }

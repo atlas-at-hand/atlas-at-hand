@@ -721,6 +721,17 @@ test('a link to a story that is not there opens the map without it', async ({ pa
   await expect.poll(() => params(page).has('country')).toBe(false);
 });
 
+test('a link to a step of a country whose wars are told only in short opens its page', async ({ page }) => {
+  // Vatican City's only war has no steps, so the country has none either.
+  await open(page, '&t=1648&mode=flat&country=va&step=1');
+  const story = page.getByTestId('war-story');
+  await expect(story.getByRole('heading', { name: 'Vatican City' })).toBeVisible();
+  const chapters = story.getByTestId('story-picker');
+  await chapters.getByRole('combobox', { name: 'Wars' }).click();
+  await expect(chapters.getByRole('option')).toHaveText([/^Old feud.*summary only/]);
+  await expect(story).not.toContainText('Loading the war');
+});
+
 test('a phone shows the credits behind a button', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 600 });
   await open(page, '&layers=ice&mode=flat');

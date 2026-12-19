@@ -19,7 +19,7 @@ import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
-import { loadStep, useMoment, useStory } from './data/wars';
+import { loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
 import { type Peoples } from './regions/peoples';
@@ -155,6 +155,7 @@ export function App() {
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
+  const onPage = story !== null && showsPage(story, told);
   const moment = useMoment(state.year, war, step);
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
   const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, dark, failed);
@@ -240,11 +241,11 @@ export function App() {
   }, [index, state.release, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
   useEffect(() => {
-    const place = step?.view ?? (story?.kind === 'country' && story.step === null ? index?.countries[story.id] : null);
+    const place = step?.view ?? (story?.kind === 'country' && onPage ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
     placeless.current = false;
     flyTo(place);
-  }, [step, story, index, flyTo]);
+  }, [step, story, onPage, index, flyTo]);
 
   const panel = useRef<HTMLElement>(null);
   const opened = story && `${story.kind} ${story.id} ${story.step === null}`;
@@ -268,7 +269,7 @@ export function App() {
         names={second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
-        waiting={status === 'loading' || ((loading || (story !== null && story.step !== null && war === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || (story !== null && !onPage && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}

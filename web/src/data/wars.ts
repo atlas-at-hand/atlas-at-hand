@@ -96,6 +96,12 @@ export function useStory(release: string, index: RegionIndex | null, story: Stor
   return { lens, war, step: war?.steps[inWar] ?? null, inWar, at, total };
 }
 
+/**
+ * Whether a story shows the page of its country or commander rather than a step. A link may name a step of a country
+ * that has none, when all its wars are told only in short, and then the page shows.
+ */
+export const showsPage = (story: Story, { lens, total }: Told) => story.step === null || (lens !== null && total === 0);
+
 /** What the map shows for a date, or for a step: the borders it names, with the war's sides in focus. */
 export function useMoment(year: number, war: War | null, step: Step | null): Moment {
   return useMemo(() => {

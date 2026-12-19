@@ -657,6 +657,11 @@ function buildStep(s, sw, { tier, start, sideIds, ctx, commanderTags = null, fra
   for (const ll of frame) if (isLL(ll)) pts.push(project(ll));
   // View box (tools/step-view.mjs)
   let view = stepView(s.view, pts, markers, project);
+  // A view written by hand must still show every marker of the step.
+  if (view && s.view) for (const m of markers) {
+    const [x, y] = project(m.ll);
+    if (x < view[0] || x > view[0] + view[2] || y < view[1] || y > view[1] + view[3]) warn(`${sw}: marker ${m.name} lies outside the step's view; widen the view or leave it out`);
+  }
   if (view) view = view.map(r1);
   for (const a of arrows) if (a.auto && view) { const off = Math.max(view[2], view[3]) * 0.025; a.lxy = [r1(a.lxy[0] + a.auto[0] * off), r1(a.lxy[1] + a.auto[1] * off)]; }
   for (const a of arrows) { if (a.lxy) a.lab = toLL(a.lxy); delete a.lxy; delete a.auto; }
