@@ -741,6 +741,14 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms, changed. The texts, landmarks and outlines in `content/quito/` are the
 atlas's own.
 
+The houses, walls, ways and trees of Machu Picchu (`machu_picchu/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The years and heights of today's houses come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/machu_picchu/` are the atlas's own.
+
 The houses, streets, ponds, walls and trees of Hattusa (`hattusa/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
