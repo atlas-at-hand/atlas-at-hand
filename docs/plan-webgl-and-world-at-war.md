@@ -816,7 +816,7 @@ The capital of Lithuania where the Vilnia meets the Neris, from the herders and 
 - **Left out:** Lithuania's terrain model from laser scanning, which geoportal.lt gives out only on order and without an open licence. The ground is the Copernicus DEM, made bare by `city/terrain.py`, and the castle hill keeps the model's height (`_with_hill` in `derivations/vilnius/__init__.py`), as the method takes it for trees.
 - **Known flaws:** the ground has cells of 30 metres, so the banks of the Neris and the slopes of the Hill of Three Crosses are smooth. The rivers keep today's course in every age, and the Vingria brook and the moat of the town wall are not drawn. Many churches are plain solids, and the Gate of Dawn is a white block.
 - **Speed** on a Linux computer with a graphics card while the map turns over the Old Town: 60 frames a second at a phone's size (2.2 ms and 4.4 million triangles in 1750, 2.2 ms and 4.0 million today) and on a large sharp screen (3.1 ms and 6.1 million in 1750, 2.8 ms and 5.9 million today). It has not been measured on an M1 or a real phone.
-- **Size:** 15 MB on disk for all dates. Deriving takes about 2.5 minutes, with today's houses made in a forked process.
+- **Size:** 14 MB on disk for all dates. Deriving takes about 2.5 minutes, with today's houses made in a forked process.
 
 ## Not decided here
 
