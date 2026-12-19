@@ -262,6 +262,7 @@ const en = {
   'cityEnterText.madrid': 'See Mayrit grow from a fortress above the Manzanares into the capital of Spain, up close.',
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
   'cityEnterText.prague': 'See Prague grow around its castle and bridge on the Vltava, up close.',
+  'cityEnterText.budapest': 'See Aquincum, Buda and Pest grow on both banks of the Danube, up close.',
   'cityEnterText.angkor': 'See Angkor\'s temples, barays and houses on mounds rise and the forest take them back, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
