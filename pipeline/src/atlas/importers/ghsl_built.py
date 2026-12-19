@@ -42,7 +42,14 @@ TILES = ("R5_C21",  # Istanbul
          "R10_C11",  # Quito
          "R4_C19",  # Florence and Bruges
          "R7_C28",  # Mandalay
-         "R7_C11")  # Havana
+         "R7_C11",  # Havana
+         "R5_C12",  # Washington and New York
+         "R5_C8",  # Los Angeles
+         "R6_C10",  # New Orleans
+         "R6_C11",  # Miami
+         "R7_C10",  # Tikal
+         "R12_C22",  # Great Zimbabwe
+         "R5_C11")  # Cahokia
 SIDE, WEST, NORTH = 1_000_000, -18_041_000, 9_000_000
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A"
 

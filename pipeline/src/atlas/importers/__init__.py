@@ -80,6 +80,8 @@ from atlas.importers import (
     istat_2011_campania,
     osm_tunisia,
     osm_nepal,
+    osm_jiangsu,
+    osm_pakistan,
     overture,
     paleomist,
     plateau,
@@ -96,6 +98,8 @@ from atlas.importers import (
     osm_castilla_la_mancha,
     catastro_toledo,
     ign_mdt_toledo,
+    catastro_granada,
+    ign_mdt_granada,
 )
 
 DOWNLOADS = {
@@ -175,6 +179,8 @@ DOWNLOADS = {
     istat_2011_campania.SOURCE_ID: istat_2011_campania.DOWNLOADS,
     osm_tunisia.SOURCE_ID: osm_tunisia.DOWNLOADS,
     osm_nepal.SOURCE_ID: osm_nepal.DOWNLOADS,
+    osm_jiangsu.SOURCE_ID: osm_jiangsu.DOWNLOADS,
+    osm_pakistan.SOURCE_ID: osm_pakistan.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -189,6 +195,8 @@ DOWNLOADS = {
     osm_castilla_la_mancha.SOURCE_ID: osm_castilla_la_mancha.DOWNLOADS,
     catastro_toledo.SOURCE_ID: catastro_toledo.DOWNLOADS,
     ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
+    catastro_granada.SOURCE_ID: catastro_granada.DOWNLOADS,
+    ign_mdt_granada.SOURCE_ID: ign_mdt_granada.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -200,4 +208,4 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4}
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4}
