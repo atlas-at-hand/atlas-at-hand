@@ -202,6 +202,11 @@ export const CITIES = [
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
   },
   {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
+  {
     // From over the Bagmati south of the old city, with Kathmandu's Durbar Square in front, Patan behind on the right and Swayambhu on the left.
     id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
     home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },

@@ -164,6 +164,11 @@ CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
 ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 
+# At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
+# Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
+# its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
+ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+
 # Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
 # the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
 # lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
