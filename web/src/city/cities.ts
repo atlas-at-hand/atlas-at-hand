@@ -287,6 +287,12 @@ export const CITIES = [
     id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
+  {
+    // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
+    // centre behind.
+    id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
+    home: { lat: 52.2480, lon: 21.0240, height: 3_600, tilt: 59, heading: -80 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

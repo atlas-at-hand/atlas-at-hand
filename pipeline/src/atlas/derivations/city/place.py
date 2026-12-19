@@ -246,6 +246,11 @@ DUBLIN = City("dublin", 53.3455, -6.2620)
 # village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
 HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
 
+# Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
+# Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
+# Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
+WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

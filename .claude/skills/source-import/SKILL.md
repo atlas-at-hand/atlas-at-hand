@@ -373,6 +373,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The province of Zhejiang from Geofabrik, as it was on 1 January 2026, 86 MB; its address is under `asia/china/zhejiang/`. Around Hangzhou it has about 35,000 building outlines, a fifth of Overture's, so the houses come from Overture. West Lake is one relation (`r2308774`), its islands holes and its causeways the gaps between its parts. The Grand Canal is `r7338285` with pieces, and the bridges over the Qiantang are highway ways that carry the bridge's name, so `bridge_years` finds them. Of the walls only the Fengshan Water Gate and one short piece are `barrier=city_wall`.
 - OpenStreetMap in China is drawn over satellite pictures in WGS 84, but coordinates in Chinese web maps and some articles are in the shifted GCJ-02 system, off by several hundred metres. Take places from OpenStreetMap, not from such maps.
 
+### openstreetmap-mazowieckie-2026
+
+- The Masovian voivodeship from Geofabrik, as it was on 1 January 2026 (`mazowieckie-260101.osm.pbf`, 288 MB). In the square of Warsaw it has about 285,000 building outlines, with `building:levels` on 86 percent of them but `start_date` on only about 360, so the years come from rules. The Vistula is many unnamed `water=river` areas. The Old Town walls are `barrier=city_wall` lines, listed by id in `geography.yaml`.
+
+### gugik-nmt-warsaw
+
+- GUGiK serves NMT as one file per sheet of the 1:5000 grid, an ASCII grid of 1 metre in EPSG:2180, and no single file for a city. The sheet index is a WFS of the geoportal (`NumerycznyModelTerenuEVRF2007/WFS/Skorowidze`). `importers/gugik_nmt_warsaw.py` lists the newest laser sheet of each place, found there, and averages each to 5 metres while fetching, so the store keeps small GeoTIFFs instead of the ASCII grids. Some sheets give `xllcenter` and others `xllcorner`. The north-east corner of Warsaw's square has no laser sheet of that grid, so Copernicus fills it.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.

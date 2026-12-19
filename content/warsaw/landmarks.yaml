@@ -1,0 +1,584 @@
+# The landmarks of Warsaw, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from OpenStreetMap.
+# What is gone is placed from published plans and photographs, to about 30 metres at best. Many buildings were destroyed in
+# 1939 and 1944 and rebuilt in their old forms after the war; their phases say when each stood as a ruin.
+
+# The castle and the Old Town
+- {id: royal-castle, name: Royal Castle, osm: r64436, turn: 260, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead, towers: [{at: [-50, -9], side: 11, height: 60}]},
+   phases: [[1350, 1411, whole, {kind: tower, side: 12, height: 22}],
+            [1411, 1619, whole, {kind: palace, width: 60, depth: 30, height: 16, courts: 1, wing: 14, colour: brick, roof: tiles}],
+            [1619, 1939, whole], [1939, 1974, ruin], [1974, now, whole]],
+   built: "a tower of brick in the middle of the 14th century, the Great Court of Duke Janusz I from 1407 to 1410, enlarged for Sigismund III Vasa from 1598 to 1619; burned in 1939, blown up in 1944, rebuilt from 1971 to 1984",
+   text: "The seat of the dukes of Mazovia and, from the end of the 16th century, of the kings of Poland, around a court of five sides on the escarpment above the Vistula. The Sejm met here, and passed the Constitution of 3 May 1791 in its Senate hall. German shells set it on fire on 17 September 1939, and the Germans blew it up in September 1944. It was rebuilt with money from donations and is a museum.",
+   wiki: "Royal_Castle,_Warsaw"}
+- {id: sigismund-column, name: Sigismund's Column, at: [52.24725, 21.01338], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: column, height: 22, diameter: 2.4}, phases: [[1644, 1944, whole], [1949, now, whole]],
+   built: "1643 and 1644, for King Władysław IV; raised again on a new shaft in 1949",
+   text: "A column with a bronze statue of King Sigismund III Vasa, who moved the royal seat from Kraków to Warsaw, holding a cross and a sword. It stands on Castle Square in front of the castle. The Germans brought it down in September 1944, and the statue, damaged, was put on a new column after the war.",
+   wiki: "Sigismund's_Column"}
+- {id: st-john, name: St John's Archcathedral, osm: w404052334, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: tiles},
+   phases: [[1390, 1944, whole], [1944, 1956, ruin], [1956, now, whole]],
+   built: "a Gothic parish church of the 14th century, a collegiate church from 1406 and a cathedral from 1798; blown up in 1944 and rebuilt in brick Gothic from 1948 to 1956",
+   text: "The oldest church of the Old Town, where the dukes of Mazovia were buried. King Stanisław August Poniatowski was crowned here in 1764, and the Constitution of 3 May was sworn in it in 1791. The Germans blew it up during the Uprising of 1944, after fighting inside it.",
+   wiki: "St._John's_Archcathedral,_Warsaw"}
+- {id: jesuit-church, name: Jesuit Church, osm: w196756143, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1626, 1944, whole], [1944, 1973, ruin], [1973, now, whole]],
+   built: "1609 to 1626, for the Jesuits; blown up in 1944 and rebuilt after the war",
+   text: "The church of the Jesuits beside the cathedral, built in the years when the royal court settled in Warsaw. It holds the image of Our Lady of Grace, a patron of the city.",
+   wiki: "Jesuit_Church,_Warsaw"}
+- {id: old-town-hall, name: Old Town Hall, at: [52.24979, 21.01218], turn: 210, rank: 3, evidence: excavated,
+   shape: {kind: steeple, width: 22, depth: 30, height: 13, side: 7, top: 36, tip: spire},
+   phases: [[1429, 1817, whole]],
+   built: "first recorded in 1429, rebuilt several times; pulled down in 1817",
+   text: "The town hall of Old Warsaw stood in the middle of the market place. The Russian-ruled city pulled it down in 1817, and the square has been open since. Its foundations are marked in the paving.",
+   wiki: "Old_Town_Market_Square"}
+- {id: krakow-gate, name: Kraków Gate, at: [52.24760, 21.01335], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 12, depth: 12, height: 14, tower: 6}, phases: [[1350, 1818, whole]],
+   built: "14th century, rebuilt and strengthened in the 16th; pulled down in 1818",
+   text: "The southern gate of the Old Town walls, towards Krakowskie Przedmieście and the road to Kraków. It stood beside the castle until Castle Square was cleared.",
+   wiki: "Castle_Square,_Warsaw"}
+- {id: barbican, name: Barbican, osm: w249395313, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles},
+   phases: [[1548, 1800, whole], [1954, now, whole]],
+   built: "1540, rebuilt in 1548 by Giovanni Battista the Venetian; mostly pulled down in the 19th century and built again from 1952 to 1954",
+   text: "A semicircular outwork of brick in front of the New Gate of the walls, between the Old Town and the New Town. Guns had soon made it of little use, and houses were built into it. It was rebuilt from old drawings after the war.",
+   wiki: "Warsaw_Barbican"}
+- {id: st-martin, name: St Martin's Church, osm: w128808348, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1356, 1944, whole], [1944, 1959, ruin], [1959, now, whole]],
+   built: "founded with the Augustinian friary in the 1350s, given a Baroque front in the 18th century; rebuilt after 1944",
+   text: "The church of the Augustinian friars on Piwna Street. Only part of its tower stood after the fighting in the Old Town in August 1944.",
+   wiki: "St._Martin's_Church,_Warsaw"}
+- {id: copper-roof-palace, name: Palace Under the Copper Roof, osm: w249210394, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1720, 1944, whole], [1944, 1949, ruin], [1949, now, whole]],
+   built: "late 17th century, rebuilt in the 1720s under a roof of copper sheet; rebuilt after 1944",
+   text: "A palace below the castle, named after its copper roof, which was rare in Warsaw. Prince Józef Poniatowski lived here. It belongs to the castle's museum.",
+   wiki: "Copper-Roof_Palace"}
+- {id: st-anne, name: St Anne's Church, osm: w25865144, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1454, now, whole]],
+   built: "1454, for the Bernardine friars, rebuilt in the 17th and 18th centuries; its classical front dates from 1788",
+   text: "The church of the Bernardines at the start of Krakowskie Przedmieście, founded by Duchess Anna of Mazovia. It survived the war, and its bell tower looks over Castle Square.",
+   wiki: "St._Anne's_Church,_Warsaw"}
+- {id: mermaid, name: Mermaid of the Old Town, at: [52.24985, 21.01228], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 5}, phases: [[1855, now, whole]], built: "1855, by Konstanty Hegel",
+   text: "The mermaid with a sword and shield is the city's emblem. This statue has stood in the market place for most of its life; the original is in the Museum of Warsaw.",
+   wiki: "Mermaid_of_Warsaw"}
+
+# The New Town
+- {id: visitation-church, name: Church of the Visitation of the Virgin Mary, osm: w136396035, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles},
+   phases: [[1411, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "founded in 1409 by Duchess Anna, wife of Janusz I; rebuilt after 1944",
+   text: "The oldest church of the New Town, of red brick on the edge of the escarpment above the Vistula, with a free-standing bell tower.",
+   wiki: "Church_of_the_Visitation_of_the_Blessed_Virgin_Mary,_Warsaw"}
+- {id: st-casimir, name: St Casimir's Church, at: [52.25320, 21.00881], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 22, height: 12, cross: true, porticos: 0, dome: {diameter: 11, top: 31, surface: lead}, colour: white},
+   phases: [[1692, 1944, whole], [1944, 1953, ruin], [1953, now, whole]],
+   built: "1688 to 1692, by Tylman van Gameren, for the Benedictine nuns of the Holy Sacrament",
+   text: "Queen Marie Casimire founded the church and convent in thanks for her husband John III Sobieski's victory at Vienna in 1683. More than a thousand people sheltering in its crypt were killed when German bombs fell on it on 31 August 1944.",
+   wiki: "St._Casimir's_Church,_Warsaw"}
+- {id: st-hyacinth, name: St Hyacinth's Church, osm: w30064563, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1639, 1944, whole], [1944, 1959, ruin], [1959, now, whole]],
+   built: "1603 to 1639, for the Dominican friars; rebuilt after 1944",
+   text: "The church of the Dominicans on Freta Street. In August 1944 it served as a hospital of the insurgents, and was bombed.",
+   wiki: "St._Hyacinth's_Church,_Warsaw"}
+- {id: holy-spirit, name: Church of the Holy Spirit, osm: w135770017, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles},
+   phases: [[1717, 1944, whole], [1944, 1956, ruin], [1956, now, whole]],
+   built: "1707 to 1717, for the Pauline fathers; rebuilt after 1944",
+   text: "The Paulines' church at the end of Freta Street, from which the walking pilgrimage to Częstochowa sets out each August.",
+   wiki: "Church_of_the_Holy_Spirit,_Warsaw"}
+- {id: sapieha-palace, name: Sapieha Palace, osm: w374167283, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1746, 1944, whole], [1944, 1956, ruin], [1956, now, whole]],
+   built: "1731 to 1746, for Jan Fryderyk Sapieha; rebuilt after 1944",
+   text: "A Baroque palace on Zakroczymska Street, used as barracks from the 19th century and as a school since its rebuilding.",
+   wiki: "Sapieha_Palace,_Warsaw"}
+
+# Krakowskie Przedmieście and Nowy Świat
+- {id: presidential-palace, name: Presidential Palace, osm: w855256739, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: lead},
+   phases: [[1643, 1819, whole, {kind: outline, height: 16, wall: plaster, roof: tiles}], [1819, now, whole]],
+   built: "1643, for Hetman Stanisław Koniecpolski; rebuilt in classical form by Chrystian Piotr Aigner in 1818 and 1819",
+   text: "A palace of the Koniecpolskis and the Radziwiłłs, later of the Russian governors. The Warsaw Pact was signed here in 1955 and the Round Table met here in 1989. It has been the seat of the president of Poland since 1994.",
+   wiki: "Presidential_Palace,_Warsaw"}
+- {id: hotel-europejski, name: Hotel Europejski, osm: r11759263, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead},
+   phases: [[1877, 1944, whole], [1944, 1951, ruin], [1951, now, whole]],
+   built: "1855 to 1877, by Enrico Marconi; rebuilt after 1944",
+   text: "One of the first grand hotels of Warsaw, across from the Saxon Garden.",
+   wiki: "Hotel_Europejski"}
+- {id: hotel-bristol, name: Hotel Bristol, osm: r1831089, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead},
+   phases: [[1901, now, whole]],
+   built: "1899 to 1901, by Władysław Marconi; Ignacy Jan Paderewski was one of its owners",
+   text: "The hotel beside the Presidential Palace. It was damaged but not destroyed in 1944.",
+   wiki: "Hotel_Bristol,_Warsaw"}
+- {id: visitationist-church, name: Church of St Joseph of the Visitationists, osm: w320592658, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1761, now, whole]],
+   built: "1728 to 1761, its front by Efraim Szreger",
+   text: "One of the few churches of the centre that came through the Second World War almost unharmed. Frédéric Chopin played its organ as a schoolboy.",
+   wiki: "Visitationist_Church"}
+- {id: mickiewicz-monument, name: Adam Mickiewicz Monument, at: [52.24372, 21.01481], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 10}, phases: [[1898, 1942, whole], [1950, now, whole]],
+   built: "1898, by Cyprian Godebski; destroyed by the Germans in 1942 and set up again in 1950",
+   text: "The poet's monument, unveiled on the hundredth anniversary of his birth.",
+   wiki: "Statue_of_Adam_Mickiewicz_(Warsaw)"}
+- {id: kazimierz-palace, name: Kazimierz Palace, osm: w24881927, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1641, 1944, whole], [1944, 1954, ruin], [1954, now, whole]],
+   built: "a royal villa of 1637 to 1641, rebuilt for King John II Casimir in 1660; rebuilt after 1944",
+   text: "The palace on the escarpment behind the gate of the University of Warsaw, its seat since the university was founded in 1816. The Chopin family lived in a building beside it from 1817.",
+   wiki: "Casimir_Palace"}
+- {id: czapski-palace, name: Czapski Palace, osm: w24881924, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1712, 1944, whole], [1944, 1959, ruin], [1959, now, whole]],
+   built: "late 17th and early 18th century; rebuilt after 1944",
+   text: "A palace across from the university, the Academy of Fine Arts since the war. Chopin lived in its side wing from 1827 until he left Warsaw in 1830.",
+   wiki: "Czapski_Palace"}
+- {id: holy-cross, name: Holy Cross Church, osm: w28092628, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, towers: [{at: [-27, -9], side: 7, height: 48}, {at: [-27, 9], side: 7, height: 48}]},
+   phases: [[1696, 1756, whole, {kind: outline, height: 22, wall: plaster, roof: tiles}], [1756, 1944, whole], [1944, 1953, ruin], [1953, now, whole]],
+   built: "1679 to 1696, by Józef Szymon Bellotti, for the Missionaries; its towers 1754 to 1756; rebuilt after 1944",
+   text: "The church on Krakowskie Przedmieście in which Chopin's heart is kept, in a pillar of the nave. Its front was blown up in the fighting of 1944, and the figure of Christ carrying the cross from its steps lay in the street.",
+   wiki: "Holy_Cross_Church,_Warsaw"}
+- {id: staszic-palace, name: Staszic Palace, osm: r11634086, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: lead},
+   phases: [[1823, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "1820 to 1823, by Antonio Corazzi, for the Society of Friends of Learning; given a Russian front in 1892 and its old form again in 1924 to 1926; rebuilt after 1944",
+   text: "The house of learning that Stanisław Staszic paid for, at the end of Krakowskie Przedmieście. The Polish Academy of Sciences has it today.",
+   wiki: "Staszic_Palace"}
+- {id: copernicus-monument, name: Nicolaus Copernicus Monument, at: [52.23816, 21.01797], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1830, 1944, whole], [1949, now, whole]],
+   built: "1830, by Bertel Thorvaldsen; taken away by the Germans in 1944, brought back in 1945 and set up again in 1949",
+   text: "The astronomer seated with a globe, in front of Staszic Palace.",
+   wiki: "Nicolaus_Copernicus_Monument,_Warsaw"}
+- {id: ostrogski-castle, name: Ostrogski Castle, osm: w188250947, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1685, 1944, whole], [1944, 1954, ruin], [1954, now, whole]],
+   built: "1681 to 1685, by Tylman van Gameren, for Jan Gniński; rebuilt after 1944",
+   text: "A palace on the escarpment above Powiśle. The Fryderyk Chopin Institute and its museum are here.",
+   wiki: "Ostrogski_Palace"}
+- {id: st-alexander, name: St Alexander's Church, osm: w238713516, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 26, height: 13, porticos: 2, dome: {diameter: 18, top: 30, surface: lead}, colour: white},
+   phases: [[1826, 1886, whole], [1895, 1944, whole, {kind: domed, width: 34, depth: 50, height: 18, porticos: 1, dome: {diameter: 20, top: 42, surface: lead}, corners: {diameter: 6, top: 40, surface: lead}, colour: white}],
+            [1944, 1952, ruin], [1952, now, whole]],
+   built: "1818 to 1826, by Chrystian Piotr Aigner, as a rotunda on Three Crosses Square; enlarged with towers in 1886 to 1895; rebuilt after 1944 in its first form",
+   text: "A round classical church, first planned as a triumphal arch for Tsar Alexander I. It was much enlarged in the 1890s, burned in 1944, and rebuilt as the smaller rotunda it was at first.",
+   wiki: "St._Alexander's_Church,_Warsaw"}
+
+# The Saxon Axis, Theatre Square and Bank Square
+- {id: saxon-palace, name: Saxon Palace, at: [52.24110, 21.01120], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 170, depth: 22, height: 19, style: columns, roof: hip},
+   phases: [[1713, 1839, whole, {kind: palace, width: 110, depth: 70, height: 16, courts: 1, wing: 14, colour: plaster, roof: tiles}], [1842, 1944, whole]],
+   built: "the Morsztyn palace of the 1660s, rebuilt for King Augustus II from 1713; rebuilt from 1839 to 1842 with a colonnade in its middle; blown up in 1944",
+   text: "The palace of the Saxon kings at the head of the Saxon Axis. Between the wars it held the general staff of the Polish army, where the Cipher Bureau first broke the German Enigma machine in 1932. The Germans blew it up in December 1944; the arcades of the colonnade that stood hold the Tomb of the Unknown Soldier.",
+   wiki: "Saxon_Palace"}
+- {id: unknown-soldier, name: Tomb of the Unknown Soldier, osm: w72833763, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 22, depth: 8, height: 12, openings: 3}, phases: [[1944, now, whole]],
+   built: "1925, under the colonnade of the Saxon Palace; the three arcades that stood after 1944",
+   text: "The grave of an unknown soldier from the battle for Lwów of 1918 to 1919, laid under the palace's colonnade in 1925. It survived when the palace was blown up, and a guard stands at it.",
+   wiki: "Tomb_of_the_Unknown_Soldier,_Warsaw"}
+- {id: bruhl-palace, name: Brühl Palace, at: [52.24180, 21.00960], turn: 135, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 60, depth: 45, height: 17, courts: 1, wing: 14, colour: plaster, roof: tiles},
+   phases: [[1759, 1944, whole]],
+   built: "the Ossoliński palace of the 1640s, rebuilt for Heinrich von Brühl, minister of Augustus III, from 1754 to 1759; blown up in 1944",
+   text: "A palace beside the Saxon Palace. Between the wars it was the ministry of foreign affairs, and in the occupation the seat of the German governor of the district of Warsaw. The Germans blew it up in December 1944.",
+   wiki: "Brühl_Palace,_Warsaw"}
+- {id: alexander-nevsky-cathedral, name: Alexander Nevsky Cathedral, at: [52.24130, 21.01270], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: onion, width: 50, depth: 70, height: 28, top: 60, domes: 5, dome: 14, gilt: gold, wall: plaster, apses: 3,
+           belfry: {at: [0, 50], side: 12, height: 70, tent: true}},
+   phases: [[1912, 1924, whole], [1924, 1926, ruin]],
+   built: "1894 to 1912, by Leon Benois; pulled down from 1924 to 1926",
+   text: "The Orthodox cathedral that the Russian empire built in the middle of Saxon Square, with a bell tower of about 70 metres, then the tallest building in Warsaw. Poles saw it as a sign of Russian rule, and the restored Polish state pulled it down.",
+   wiki: "St._Alexander_Nevsky_Cathedral,_Warsaw"}
+- {id: grand-theatre, name: Grand Theatre, osm: r14107848, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: lead},
+   phases: [[1833, 1939, whole], [1939, 1965, ruin], [1965, now, whole]],
+   built: "1825 to 1833, by Antonio Corazzi; burned in the siege of 1939 and rebuilt from 1951 to 1965",
+   text: "The house of the national opera and ballet on Theatre Square, one of the largest theatres in Europe. Its front with columns was kept and the rest rebuilt behind it.",
+   wiki: "Grand_Theatre,_Warsaw"}
+- {id: jablonowski-palace, name: Jabłonowski Palace, osm: r6408563, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: lead, towers: [{at: [0, -12], side: 7, height: 36}]},
+   phases: [[1785, 1939, whole], [1939, 1952, ruin], [1997, now, whole]],
+   built: "1773 to 1785, by Jakub Fontana and Dominik Merlini; the town hall from 1817; burned in 1939, pulled down in 1952 and rebuilt in 1995 to 1997",
+   text: "The palace on Theatre Square that was Warsaw's town hall from 1817 to 1939, with a tower over its front. Mayor Stefan Starzyński led the city's defence from here in September 1939. A bank has the rebuilt palace.",
+   wiki: "Jabłonowski_Palace"}
+- {id: arsenal, name: Arsenal, osm: r2916781, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles},
+   phases: [[1643, 1944, whole], [1944, 1953, ruin], [1953, now, whole]],
+   built: "1638 to 1643, for King Władysław IV; rebuilt after 1944",
+   text: "The royal arsenal on Długa Street, later a prison. In March 1943 scouts of the Home Army freed prisoners from a Gestapo lorry beside it, an action named after the building. It holds the State Archaeological Museum.",
+   wiki: "Royal_Arsenal_(Warsaw)"}
+- {id: krasinski-palace, name: Krasiński Palace, osm: w34614532, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: lead},
+   phases: [[1683, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "1677 to 1683, by Tylman van Gameren, for Jan Dobrogost Krasiński; burned in 1944 and rebuilt",
+   text: "One of the finest Baroque palaces of Warsaw, with a garden behind it that has been a public park since 1768. It holds the old prints and manuscripts of the National Library.",
+   wiki: "Krasiński_Palace"}
+- {id: field-cathedral, name: Field Cathedral of the Polish Army, osm: w135770016, turn: 225, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1701, 1944, whole], [1944, 1960, ruin], [1960, now, whole]],
+   built: "1660 to 1701, for the Piarists; rebuilt after 1944",
+   text: "The church of the Piarist fathers on Długa Street. After it was rebuilt from 1923 to 1927 it became the seat of the field bishop of the Polish army.",
+   wiki: "Field_Cathedral_of_the_Polish_Army"}
+- {id: uprising-monument, name: Warsaw Uprising Monument, osm: w1327606552, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 30, depth: 12, height: 10}, phases: [[1989, now, whole]],
+   built: "1989, by Wincenty Kućma and Jacek Budyn",
+   text: "Bronze insurgents rise from under a falling wall and go down into a manhole of the sewers. It was unveiled on 1 August 1989, the 45th anniversary of the Uprising, after decades in which the communist state had not allowed it to be honoured.",
+   wiki: "Warsaw_Uprising_Monument"}
+- {id: holy-trinity-lutheran, name: Holy Trinity Lutheran Church, at: [52.23860, 21.01150], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 34, depth: 34, height: 15, porticos: 1, dome: {diameter: 30, top: 58, surface: lead}, colour: white},
+   phases: [[1781, 1939, whole], [1939, 1958, ruin], [1958, now, whole]],
+   built: "1777 to 1781, by Szymon Bogumił Zug; burned in 1939 and rebuilt after the war",
+   text: "A round Lutheran church under a dome on Małachowski Square. The young Chopin played in a concert here in 1825.",
+   wiki: "Holy_Trinity_Church,_Warsaw"}
+- {id: zacheta, name: Zachęta, osm: w28894938, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: lead}, phases: [[1900, now, whole]],
+   built: "1898 to 1900, by Stefan Szyller, for the Society for the Encouragement of Fine Arts",
+   text: "A gallery of art on Małachowski Square. Gabriel Narutowicz, the first president of Poland, was shot here on 16 December 1922, five days after taking office.",
+   wiki: "Zachęta_–_National_Gallery_of_Art"}
+- {id: philharmonic, name: National Philharmonic, osm: w29090530, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat},
+   phases: [[1901, 1944, whole, {kind: outline, height: 22, wall: plaster, roof: lead}], [1944, 1955, ruin], [1955, now, whole]],
+   built: "1900 and 1901, by Karol Kozłowski; destroyed in 1944 and rebuilt in a plainer form in 1955",
+   text: "The concert hall where the International Chopin Piano Competition is held every five years.",
+   wiki: "National_Philharmonic_Orchestra_in_Warsaw"}
+
+# Jewish Warsaw, the ghetto and its memory
+- {id: great-synagogue, name: Great Synagogue, at: [52.24390, 21.00260], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: domed, width: 34, depth: 56, height: 18, porticos: 1, dome: {diameter: 16, top: 42, surface: lead}, colour: grey},
+   phases: [[1878, 1943, whole]],
+   built: "1875 to 1878, by Leandro Marconi; blown up in 1943",
+   text: "One of the largest synagogues in the world, on Tłomackie Street. When the Germans had crushed the ghetto uprising, SS-General Jürgen Stroop had it blown up on 16 May 1943 to mark the end of the Jewish quarter. The Blue Tower stands on its site today.",
+   wiki: "Great_Synagogue_(Warsaw)"}
+- {id: nozyk-synagogue, name: Nożyk Synagogue, osm: w32792753, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1902, now, whole]],
+   built: "1898 to 1902, for Zalman and Rywka Nożyk",
+   text: "The only one of Warsaw's synagogues from before the war that survived it. Inside the ghetto, the Germans used it as a stable. It was restored from 1977 to 1983.",
+   wiki: "Nożyk_Synagogue"}
+- {id: pawiak, name: Pawiak, at: [52.24647, 20.99080], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 70, depth: 32, height: 15, style: brick, roof: hip}, phases: [[1835, 1944, whole], [1944, 1965, ruin]],
+   built: "1829 to 1835, as a prison; blown up by the Germans in August 1944",
+   text: "A prison of the Russian empire, and from 1939 the main prison of the German security police in Warsaw. About 100,000 people passed through it; tens of thousands were shot or sent on to the camps. Its foundations are a museum.",
+   wiki: "Pawiak"}
+- {id: gesiowka, name: Gęsiówka, at: [52.24730, 20.98820], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 90, depth: 50, height: 9, style: brick, roof: hip}, phases: [[1943, 1945, whole]],
+   built: "a military prison on Gęsia Street, made into the German concentration camp Warschau in 1943",
+   text: "The Germans set up a concentration camp on the ruins of the ghetto, whose prisoners had to clear the rubble. On 5 August 1944 the Zośka battalion of the Home Army took it and freed 348 Jewish prisoners.",
+   wiki: "Warsaw_concentration_camp"}
+- {id: umschlagplatz, name: Umschlagplatz, osm: w243189987, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 18, depth: 10, height: 5}, phases: [[1988, now, whole]],
+   built: "the memorial, 1988, by Hanna Szmalenberg and Władysław Klamerus",
+   text: "The square by the railway siding on Stawki Street from which the Germans sent the Jews of the ghetto to the gas chambers of Treblinka. In the summer of 1942 alone, more than a quarter of a million people were taken from here. A wall of white marble marks the place.",
+   wiki: "Umschlagplatz"}
+- {id: ghetto-heroes, name: Monument to the Ghetto Heroes, osm: w231919035, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: monument, width: 18, depth: 6, height: 11}, phases: [[1948, now, whole]],
+   built: "1948, by Nathan Rapoport and Marek Suzin",
+   text: "A wall of stone with the fighters of the ghetto uprising in bronze, put up five years after it on the ruins of the ghetto. West German Chancellor Willy Brandt knelt before it in 1970.",
+   wiki: "Monument_to_the_Ghetto_Heroes"}
+- {id: polin, name: POLIN Museum of the History of Polish Jews, osm: w186141946, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 21, wall: glass, roof: flat}, phases: [[2013, now, whole]],
+   built: "2009 to 2013, by Rainer Mahlamäki and Ilmari Lahdelma",
+   text: "A museum of a thousand years of Jewish life in Poland, across from the Monument to the Ghetto Heroes, in the middle of what was the ghetto.",
+   wiki: "POLIN_Museum_of_the_History_of_Polish_Jews"}
+- {id: all-saints, name: All Saints Church, osm: w27569981, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: tiles},
+   phases: [[1892, now, whole]],
+   built: "1861 to 1892, by Enrico Marconi",
+   text: "The largest church of Warsaw, on Grzybowski Square. It stood inside the ghetto, where its parish priest Marceli Godlewski helped Jews in hiding.",
+   wiki: "All_Saints_Church,_Warsaw"}
+- {id: mirow-halls, name: Mirów Halls, osm: w25748462, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: lead},
+   phases: [[1901, 1944, whole], [1944, 1962, ruin], [1962, now, whole]],
+   built: "1899 to 1901, two market halls; burned in 1944 and rebuilt in the 1960s",
+   text: "Covered markets on the edge of the small ghetto. In the first days of the Uprising, German forces shot hundreds of civilians against their walls.",
+   wiki: "Mier_Halls"}
+
+# The Citadel, Praga and the river
+- {id: citadel, name: Warsaw Citadel, osm: w31102888, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 8, rampart: 18, gorge: 45, parapet: 1.5, faces: [{at: [52.26410, 21.00016], stone: 1834}]},
+   phases: [[1834, now, whole]],
+   built: "1832 to 1834, for Tsar Nicholas I, after the November Uprising",
+   text: "A fortress of brick and earth north of the New Town, built to hold the city down after the uprising of 1830 and 1831, with its guns turned on it. Political prisoners were held in its Tenth Pavilion and hanged or shot at its slopes, among them Romuald Traugutt, leader of the January Uprising, in 1864. The Polish History Museum and the Polish Army Museum are inside.",
+   wiki: "Warsaw_Citadel"}
+- {id: st-florian, name: St Florian's Cathedral, osm: w80428517, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: brick, roof: tiles, towers: [{at: [-30, -10], side: 9, height: 75}, {at: [-30, 10], side: 9, height: 75}]},
+   phases: [[1904, 1944, whole], [1944, 1972, whole, {kind: outline, height: 28, wall: brick, roof: tiles}], [1972, now, whole]],
+   built: "1888 to 1904, by Józef Pius Dziekoński; its towers blown up in 1944 and rebuilt by 1972",
+   text: "A church of red brick in Gothic forms, built in Praga across from the Orthodox church, to be seen from the left bank. The Germans blew up its towers as they withdrew in September 1944.",
+   wiki: "St._Florian's_Cathedral"}
+- {id: st-mary-magdalene, name: St Mary Magdalene Cathedral, osm: w26174631, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 32, height: 14, top: 38, domes: 5, dome: 8, gilt: gold, wall: plaster, apses: 3}, phases: [[1869, now, whole]],
+   built: "1867 to 1869, by Nikolai Sychev",
+   text: "An Orthodox church with five domes near the railway station for Saint Petersburg, the cathedral of the Polish Orthodox Church.",
+   wiki: "Cathedral_of_St._Mary_Magdalene,_Warsaw"}
+- {id: national-stadium, name: National Stadium, at: [52.23946, 21.04585], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 280, width: 250, height: 65, field: [105, 68], roof: true},
+   phases: [[1955, 2008, whole, {kind: stadium, length: 300, width: 250, height: 22, field: [105, 68]}], [2011, now, whole]],
+   built: "the 10th-Anniversary Stadium of 1955, raised from the rubble of the city; the National Stadium of 2008 to 2011 inside its banks",
+   text: "The stadium for Euro 2012, inside the old embankment of the stadium of 1955. Between 1989 and 2007 the old stadium held one of the largest open-air markets of Europe.",
+   wiki: "Stadion_Narodowy"}
+- {id: copernicus-centre, name: Copernicus Science Centre, osm: w504034835, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: grass}, phases: [[2010, now, whole]],
+   built: "2008 to 2010, by RAr-2", text: "A museum of science on the Vistula, under a roof planted with grass.",
+   wiki: "Copernicus_Science_Centre"}
+- {id: university-library, name: Warsaw University Library, osm: r6414970, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: grass}, phases: [[1999, now, whole]],
+   built: "1995 to 1999, by Marek Budzyński and Zbigniew Badowski",
+   text: "The university's library in Powiśle, with a garden on its roof that looks over the Vistula.",
+   wiki: "University_of_Warsaw_Library"}
+- {id: powisle-power-station, name: Powiśle Power Station, osm: w753586996, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat}, phases: [[1904, now, whole]],
+   built: "1904, the city's first power station",
+   text: "The power station that lit Warsaw from 1904. Its workers held it through the first weeks of the Uprising of 1944 and kept the electricity running.",
+   wiki: "pl:Elektrownia Powiśle"}
+
+# Ujazdów, Łazienki and Wilanów
+- {id: ujazdow-castle, name: Ujazdów Castle, osm: w28363553, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1624, 1944, whole], [1944, 1954, ruin], [1983, now, whole]],
+   built: "about 1619 to 1624, for King Sigismund III Vasa; burned in 1944, pulled down in 1954 and built again from 1975 to 1983",
+   text: "A royal castle on the escarpment near where the dukes' fort of Jazdów stood before 1262. It is a centre of contemporary art.",
+   wiki: "Ujazdów_Castle"}
+- {id: lazienki-palace, name: Palace on the Isle, osm: w1325609735, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1689, 1772, whole, {kind: block, width: 28, depth: 18, height: 8, style: plaster, roof: hip}], [1795, 1944, whole], [1944, 1965, ruin], [1965, now, whole]],
+   built: "a bath house of Stanisław Herakliusz Lubomirski of the 1680s, rebuilt for King Stanisław August Poniatowski by Domenico Merlini from 1772 to 1795",
+   text: "The king's summer palace on an island in the lake of the Łazienki park. The Germans burned it in December 1944 and drilled its walls to blow it up, which they did not do.",
+   wiki: "Palace_on_the_Isle"}
+- {id: myslewicki-palace, name: Myślewicki Palace, osm: w25748436, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1779, now, whole]],
+   built: "1775 to 1779, by Domenico Merlini",
+   text: "A curved palace in the Łazienki park, given by the king to his nephew Prince Józef Poniatowski.",
+   wiki: "Myślewice_Palace"}
+- {id: chopin-monument, name: Chopin Monument, at: [52.21470, 21.02810], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1926, 1940, whole], [1958, now, whole]],
+   built: "designed in 1907 by Wacław Szymanowski, unveiled in 1926; blown up by the Germans in 1940 and cast again in 1958",
+   text: "Chopin under a willow bent by the wind, in the Łazienki park. Concerts of his music are played beside it on summer Sundays.",
+   wiki: "Statue_of_Frédéric_Chopin_(Warsaw)"}
+- {id: belweder, name: Belweder, osm: w25748432, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: flat}, phases: [[1822, now, whole]],
+   built: "1819 to 1822, by Jakub Kubicki, for Grand Duke Constantine",
+   text: "A classical palace above the Łazienki park. Cadets attacked it on 29 November 1830, at the start of the November Uprising. Józef Piłsudski lived here, and presidents of Poland after him.",
+   wiki: "Belweder"}
+- {id: wilanow-palace, name: Wilanów Palace, osm: w8106732, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, towers: [{at: [6, -30], side: 9, height: 26}, {at: [6, 30], side: 9, height: 26}]},
+   phases: [[1696, now, whole]],
+   built: "1677 to 1696, for King John III Sobieski, by Augustyn Locci; enlarged in the 18th century",
+   text: "The summer palace of the king who defeated the Ottomans at Vienna in 1683, between a court in front and a garden that falls to a lake. It survived the war, and its museum, opened in 1805, is one of the first in Poland.",
+   wiki: "Wilanów_Palace"}
+- {id: krolikarnia, name: Królikarnia, osm: w23498836, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: lead}, phases: [[1786, 1944, whole], [1944, 1965, ruin], [1965, now, whole]],
+   built: "1782 to 1786, by Domenico Merlini; burned in 1944 and rebuilt",
+   text: "A classical villa on the escarpment in Mokotów, named after the royal rabbit warren that was here before. It holds the sculptures of Xawery Dunikowski.",
+   wiki: "Królikarnia"}
+- {id: temple-providence, name: Temple of Divine Providence, osm: w62343341, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 70, depth: 70, height: 40, porticos: 0, dome: {diameter: 40, top: 75, surface: lead}, colour: white},
+   phases: [[2016, now, whole]],
+   built: "2002 to 2016, by Marek Budzyński and Wojciech Szymborski",
+   text: "A church in Wilanów that fulfils a vow of the Sejm of 1791, in thanks for the Constitution of 3 May, more than two centuries late.",
+   wiki: "Temple_of_Divine_Providence"}
+
+# The 19th and early 20th centuries
+- {id: polytechnic, name: Main Building of the Warsaw University of Technology, osm: r17862580, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[1901, now, whole]],
+   built: "1899 to 1901, by Stefan Szyller",
+   text: "The main building of the polytechnic, around a court under a roof of glass.",
+   wiki: "Warsaw_University_of_Technology"}
+- {id: koszyki, name: Koszyki Hall, osm: w459521303, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: lead}, phases: [[1909, now, whole]],
+   built: "1906 to 1908, by Juliusz Dzierżanowski; rebuilt around its old front in 2016",
+   text: "A market hall in Art Nouveau forms, now a hall of food stalls.", wiki: "Koszyki_Hall"}
+- {id: holy-saviour, name: Church of the Holy Saviour, osm: w30241250, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: tiles, towers: [{at: [-14, 22], side: 8, height: 72}, {at: [4, 30], side: 8, height: 72}]},
+   phases: [[1927, now, whole]],
+   built: "1901 to 1927, by Józef Pius Dziekoński and Karol Kozłowski",
+   text: "A church with two tall towers on Saviour Square, where the avenues of the 19th-century city meet.",
+   wiki: "Church_of_the_Most_Holy_Saviour,_Warsaw"}
+- {id: sejm, name: Sejm, osm: w964367457, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat}, phases: [[1928, 1944, whole], [1944, 1948, ruin], [1948, now, whole]],
+   built: "the semicircular hall of 1925 to 1928, by Kazimierz Skórewicz; rebuilt after 1944",
+   text: "The hall of the Polish parliament, on Wiejska Street. The first freely elected Senate since the war and the partly free Sejm met here from 1989.",
+   wiki: "Sejm"}
+- {id: past, name: PAST Building, osm: w27568865, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 51, wall: brick, roof: flat}, phases: [[1910, now, whole]],
+   built: "1906 to 1910, for the telephone company; its spire was lost in 1944",
+   text: "The telephone exchange on Zielna Street, one of the first tall buildings of Warsaw. The Germans held it as a fortress in 1944 until the insurgents took it on 20 August.",
+   wiki: "PAST_(Poland)"}
+- {id: prudential, name: Prudential, osm: w697649358, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 66, wall: plaster, roof: flat}, phases: [[1933, now, whole]],
+   built: "1931 to 1933, by Marcin Weinfeld, for the insurer Prudential; rebuilt as a hotel after the war and again in 2018",
+   text: "The tallest building in Warsaw before the war, 66 metres high, on Napoleon Square. A German mortar shell of two tonnes hit it on 28 August 1944, and the photograph of the moment became famous; it was damaged but stood.",
+   wiki: "Prudential_House"}
+- {id: tram-power-station, name: Warsaw Uprising Museum, osm: w167109420, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1908, now, whole]],
+   built: "the tram power station of 1904 to 1908; the museum opened on 31 July 2004",
+   text: "A museum of the Uprising of 1944, in the brick halls of the old power station of the trams in Wola.",
+   wiki: "Warsaw_Rising_Museum"}
+- {id: st-stanislaus-kostka, name: St Stanislaus Kostka Church, osm: w173062160, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: tiles}, phases: [[1963, now, whole]],
+   built: "1930 to 1963, by Łukasz Wolski", text: "The church in Żoliborz where Father Jerzy Popiełuszko held masses for the homeland under martial law. The secret police murdered him in 1984, and he is buried beside it.",
+   wiki: "St._Stanislaus_Kostka_Church,_Warsaw"}
+
+# After the war
+- {id: palace-of-culture, name: Palace of Culture and Science, at: [52.23180, 21.00600], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: vysotka, width: 80, depth: 60, height: 125, top: 237, wings: [170, 110, 30], colour: cream},
+   phases: [[1955, now, whole]],
+   built: "1952 to 1955, by Lev Rudnev, a gift of the Soviet Union",
+   text: "A tower of 237 metres with its spire, in the style of Moscow's Seven Sisters, built on the cleared ground of a whole quarter of the pre-war city. It was the tallest building in Poland until 2022 and holds theatres, cinemas, a congress hall and offices.",
+   wiki: "Palace_of_Culture_and_Science"}
+- {id: party-house, name: Party House, osm: r63666, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: flat}, phases: [[1952, now, whole]],
+   built: "1948 to 1952, by Wacław Kłyszewski, Jerzy Mokrzyński and Eugeniusz Wierzbicki",
+   text: "The headquarters of the ruling communist party, built with money that people were told to give. The Warsaw Stock Exchange met here from 1991 to 2000.",
+   wiki: "pl:Dom Partii"}
+- {id: central-station, name: Warszawa Centralna, osm: w367491792, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat}, phases: [[1975, now, whole]],
+   built: "1972 to 1975, by Arseniusz Romanowicz", text: "The main railway station, opened in December 1975, with its platforms in the cross-city tunnel under it.",
+   wiki: "Warszawa_Centralna_railway_station"}
+- {id: lim-centre, name: Marriott Hotel, osm: w25742823, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 140, wall: glass, roof: flat}, phases: [[1989, now, whole]],
+   built: "1974 to 1989", text: "A tower of 140 metres across from the central station, long the tallest building of Warsaw after the Palace of Culture.",
+   wiki: "LIM_Center"}
+- {id: warsaw-trade-tower, name: Warsaw Trade Tower, osm: w239006640, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 208, wall: glass, roof: flat}, phases: [[1999, now, whole]],
+   built: "1997 to 1999", text: "An office tower of 208 metres with its mast, in Wola.", wiki: "Warsaw_Trade_Tower"}
+- {id: intercontinental, name: InterContinental Warsaw, osm: w30611691, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 164, wall: glass, roof: flat}, phases: [[2003, now, whole]],
+   built: "1999 to 2003, by Tadeusz Spychała", text: "A hotel tower of 164 metres with an opening through its lower floors.", wiki: "InterContinental_Warsaw"}
+- {id: rondo-1, name: Rondo 1, osm: w30621990, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 192, wall: glass, roof: flat}, phases: [[2006, now, whole]],
+   built: "2003 to 2006, by Skidmore, Owings & Merrill", text: "An office tower of 192 metres on the roundabout of the ONZ.", wiki: "Rondo_1"}
+- {id: zlota-44, name: Złota 44, osm: w33068248, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 192, wall: glass, roof: flat}, phases: [[2017, now, whole]],
+   built: "2008 to 2017, by Daniel Libeskind", text: "A tower of flats in the form of a sail, 192 metres high, beside the Palace of Culture.", wiki: "Złota_44"}
+- {id: warsaw-spire, name: Warsaw Spire, osm: w256332339, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 220, wall: glass, roof: flat}, phases: [[2016, now, whole]],
+   built: "2011 to 2016, by Jaspers-Eyers & Partners", text: "An office tower of 220 metres with its spire, on Europe Square in Wola.", wiki: "Warsaw_Spire"}
+- {id: q22, name: Q22, osm: w389796182, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 195, wall: glass, roof: flat}, phases: [[2016, now, whole]],
+   built: "2014 to 2016, by Kuryłowicz & Associates", text: "An office tower of 195 metres at the corner of Aleja Jana Pawła II and Grzybowska Street.", wiki: "Q22_(building)"}
+- {id: warsaw-unit, name: Warsaw Unit, osm: w773852220, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 202, wall: glass, roof: flat}, phases: [[2021, now, whole]],
+   built: "2017 to 2021, by Projekt Polska", text: "An office tower of 202 metres on Daszyński Roundabout.", wiki: "Warsaw_Unit"}
+- {id: varso, name: Varso Tower, at: [52.22883, 21.00006], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 42, depth: 60, height: 310, form: spike}, phases: [[2022, now, whole]],
+   built: "2016 to 2022, by Foster + Partners",
+   text: "The tallest building in the European Union, 310 metres with its spire, beside the central station.",
+   wiki: "Varso"}
+
+# More of the palaces, churches and monuments of the centre
+- {id: carmelite-church, name: Carmelite Church, osm: w30908038, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1701, now, whole]],
+   built: "1672 to 1701; its classical front by Efraim Szreger, 1761 to 1782",
+   text: "The church of the Discalced Carmelites on Krakowskie Przedmieście, whose front is one of the first classical ones in Poland. It came through the war with little damage.",
+   wiki: "Carmelite_Church,_Warsaw"}
+- {id: tyszkiewicz-palace, name: Tyszkiewicz Palace, osm: w24881939, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: lead},
+   phases: [[1792, 1944, whole], [1944, 1960, ruin], [1960, now, whole]],
+   built: "1785 to 1792, by Stanisław Zawadzki and Jan Chrystian Kamsetzer; burned in 1944 and rebuilt",
+   text: "A classical palace with a balcony carried by four atlantes, on Krakowskie Przedmieście. It belongs to the University of Warsaw.",
+   wiki: "Tyszkiewicz_Palace"}
+- {id: potocki-palace, name: Potocki Palace, osm: w28906706, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1765, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "late 17th century, rebuilt in the 1760s; burned in 1944 and rebuilt",
+   text: "A palace behind a court and a gate across from the Presidential Palace. The Ministry of Culture has it.",
+   wiki: "Potocki_Palace,_Warsaw"}
+- {id: pac-palace, name: Pac Palace, osm: r5659047, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1828, 1944, whole], [1944, 1951, ruin], [1951, now, whole]],
+   built: "a palace of the 17th century, rebuilt by Enrico Marconi for Ludwik Pac from 1824 to 1828",
+   text: "A palace on Miodowa Street with a gate in the form of a triumphal arch. The Ministry of Health has it.",
+   wiki: "Pac_Palace"}
+- {id: primate-palace, name: Primate's Palace, osm: w32820932, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: lead},
+   phases: [[1783, 1944, whole], [1944, 1951, ruin], [1951, now, whole]],
+   built: "rebuilt in classical form by Efraim Szreger from 1777 to 1783, for Primate Antoni Ostrowski",
+   text: "The Warsaw palace of the primates of Poland, on Senatorska Street, around a court with curved wings.",
+   wiki: "Primate's_Palace,_Warsaw"}
+- {id: blue-palace, name: Blue Palace, osm: w30060803, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1726, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "rebuilt in 1726 for Anna Orzelska, daughter of King Augustus II; burned in 1944 and rebuilt",
+   text: "A palace on Senatorska Street, named after its blue roof. The Zamoyski family kept their library here from 1811.",
+   wiki: "pl:Pałac Błękitny w Warszawie"}
+- {id: mostowski-palace, name: Mostowski Palace, osm: r1371716, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead},
+   phases: [[1825, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "1762 to 1765, rebuilt with a classical front by Antonio Corazzi from 1823 to 1825; burned in 1944 and rebuilt",
+   text: "A palace on Nowolipki Street, the headquarters of the city's police since the war.",
+   wiki: "Mostowski_Palace"}
+- {id: franciscan-church, name: Franciscan Church, osm: w136396023, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1733, now, whole]],
+   built: "1679 to 1733, for the Franciscan friars",
+   text: "A Baroque church of the New Town on Zakroczymska Street, with a front between two towers.",
+   wiki: "Church_of_St._Francis,_Warsaw"}
+- {id: evangelical-reformed-church, name: Evangelical Reformed Church, osm: w128808347, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles, towers: [{at: [0, 22], side: 8, height: 65}]}, phases: [[1880, now, whole]],
+   built: "1866 to 1880, by Adolf Loewe",
+   text: "A church of the Calvinists in Gothic forms on Leszno Street, with a tower of about 65 metres. It stood just outside the ghetto and survived the war.",
+   wiki: "Evangelical_Reformed_Parish,_Warsaw"}
+- {id: st-augustine, name: St Augustine's Church, osm: w91942135, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [0, -30], side: 9, height: 70}]}, phases: [[1896, now, whole]],
+   built: "1891 to 1896, by Edward Cichocki and Józef Huss",
+   text: "A church of red brick on Nowolipki Street. It stood inside the ghetto, and the Germans used it to store what they took from the Jews, then as a stable. When they had burned and demolished the ghetto around it in 1943, its tower of 70 metres stood alone over the rubble.",
+   wiki: "St._Augustine's_Church,_Warsaw"}
+- {id: kilinski-monument, name: Jan Kiliński Monument, at: [52.24822, 21.01086], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1959, now, whole]],
+   built: "1936, by Stanisław Jackowski; hidden by the Germans in 1942, set up again in 1946, and moved here in 1959",
+   text: "The shoemaker who led the people of Warsaw in the Kościuszko Uprising of 1794, with his sabre raised. It stood on Krasiński Square until 1959.",
+   wiki: "Statue_of_Jan_Kiliński"}
+- {id: little-insurgent, name: Little Insurgent Monument, at: [52.24972, 21.00944], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 2.5}, phases: [[1983, now, whole]],
+   built: "1983, by Jerzy Jarnuszkiewicz",
+   text: "A boy in a helmet too large for him, with a gun, by the walls of the Old Town. It remembers the children who fought in the Uprising of 1944, as messengers and soldiers.",
+   wiki: "The_Little_Insurrectionist"}
+- {id: saxon-water-tower, name: Water Tower in the Saxon Garden, osm: w35009306, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tholos, diameter: 12, height: 12, columns: 12}, phases: [[1854, now, whole]],
+   built: "1852 to 1854, by Enrico Marconi",
+   text: "A water tank in the form of a round temple, the first of the city's waterworks, in the Saxon Garden.",
+   wiki: "Saxon_Garden"}
+- {id: hotel-polonia, name: Hotel Polonia, osm: w28252464, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 33, wall: plaster, roof: lead}, phases: [[1913, now, whole]],
+   built: "1913, by Juliusz Nagórski, for Count Konstanty Przedziecki",
+   text: "A hotel on Aleje Jerozolimskie that came through 1944 standing. In the first years after the war it housed the embassies of many countries, because the city had few other rooms.",
+   wiki: "Hotel_Polonia_Palace"}
+- {id: jablkowski-store, name: Jabłkowski Brothers Department Store, osm: w28823842, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1914, now, whole]],
+   built: "1914",
+   text: "The first large department store of the Jabłkowski brothers, on Bracka Street.",
+   wiki: "Jabłkowski_Brothers"}
+- {id: teatr-polski, name: Teatr Polski, osm: w61052514, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead}, phases: [[1913, now, whole]],
+   built: "1912 and 1913, by Czesław Przybylski, for Arnold Szyfman",
+   text: "A theatre on Karasia Street, founded by the director Arnold Szyfman.",
+   wiki: "Arnold_Szyfman_Polish_Theatre"}
+- {id: bialy-domek, name: Biały Domek, osm: w25748418, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: lead}, phases: [[1777, now, whole]],
+   built: "1774 to 1777, by Domenico Merlini",
+   text: "A small pavilion in the Łazienki park. The future King Louis XVIII of France lived here in exile from 1801 to 1804.",
+   wiki: "White_House,_Warsaw"}
+- {id: st-charles-borromeo, name: St Charles Borromeo Church, osm: w193973771, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1849, now, whole]],
+   built: "a church of 1792, enlarged by Enrico Marconi in 1849",
+   text: "The church of the Powązki cemetery, where many people of note of Warsaw lie.",
+   wiki: "Powązki_Cemetery"}
+- {id: rotunda-pko, name: PKO Rotunda, osm: w743253236, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat}, phases: [[1966, now, whole]],
+   built: "1966, by Jerzy Jakubowski; rebuilt after a gas explosion in 1979 and again in 2018",
+   text: "A round bank hall at the corner of Marszałkowska Street and Aleje Jerozolimskie, a place where people of Warsaw meet.",
+   wiki: "PKO_Rotunda"}
+- {id: blue-tower, name: Blue Tower, osm: w238869552, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 100, wall: glass, roof: flat}, phases: [[1991, now, whole]],
+   built: "begun in 1966 and finished in 1991",
+   text: "An office tower of blue glass on the site of the Great Synagogue, which the Germans blew up in 1943. Building it took 25 years.",
+   wiki: "Błękitny_Wieżowiec"}
