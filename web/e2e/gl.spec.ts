@@ -695,6 +695,26 @@ test('the search finds a step of a war, and says when there is nothing', async (
   await expect(page.getByTestId('war-story')).toContainText('Step 2 of 3');
 });
 
+test('the country and commander lists are there before the first war, and load when opened', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  // Long before the timeline begins, so that nothing has loaded its index yet.
+  await open(page, '&t=-9999&layers=states,wars&mode=flat');
+  const countryList = page.getByTestId('country-picker');
+  const countries = countryList.getByRole('combobox', { name: 'Country' });
+  await expect(countries).toHaveAttribute('placeholder', 'All countries');
+  await countries.click();
+  await expect(countryList.getByRole('group', { name: 'Europe' }).getByRole('option')).toHaveText([/^Norway/, /^Sweden/, /^Vatican City/]);
+  await expect(countries).toHaveAttribute('placeholder', 'All 3 countries');
+  await page.keyboard.press('Escape');
+
+  const commanderList = page.getByTestId('commander-picker');
+  const commanders = commanderList.getByRole('combobox', { name: 'Commander' });
+  await commanders.click();
+  await commanderList.getByRole('option', { name: /General Rust/ }).click();
+  await expect(page.getByTestId('war-story').getByRole('heading', { name: 'General Rust' })).toBeVisible();
+  await expect(commanders).toHaveValue('General Rust');
+});
+
 test('a link to a story that is not there opens the map without it', async ({ page }) => {
   await open(page, '&t=1648&layers=wars&mode=flat&country=xx');
   await expect(page.getByTestId('war-picker')).toBeVisible();

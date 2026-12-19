@@ -26,9 +26,12 @@ interface ExploreProps {
   wars: readonly WarEntry[] | null;
   onWantWars: () => void;
   year: number;
-  countries: readonly string[];
+  /** Null until the timeline's index has loaded, which opening the list asks for, or with no wars in the release. */
+  countries: readonly string[] | null;
   regions: Record<string, string> | undefined;
-  commanders: readonly CommanderEntry[];
+  commanders: readonly CommanderEntry[] | null;
+  /** Whether the release has wars, and so countries and commanders to follow. */
+  hasWars: boolean;
   story: Story | null;
   onOpen: (story: Story) => void;
   onClose: () => void;
@@ -38,7 +41,7 @@ const count = (n: number) => n.toLocaleString(locale);
 const REGIONS = ['europe', 'westernAsia', 'centralAsia', 'southernAsia', 'easternAsia', 'southeastAsia', 'northernAfrica', 'subSaharanAfrica', 'northernAmerica', 'latinAmerica', 'oceania'];
 
 export function Explore(props: ExploreProps) {
-  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, story, onOpen, onClose } = props;
+  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, hasWars, story, onOpen, onClose } = props;
   const chosen = (kind: Story['kind']) => (story?.kind === kind ? story.id : null);
 
   const cityGroups = useMemo((): PickerGroup[] => [{ options: cities.map(({ id, name, about }) => ({ key: id, text: name, detail: about })) }], [cities]);
@@ -60,6 +63,7 @@ export function Explore(props: ExploreProps) {
   }, [wars, now, year, war]);
 
   const countryGroups = useMemo((): PickerGroup[] => {
+    if (!countries) return [];
     const many = new Map<string, number>();
     for (const war of wars ?? []) for (const code of war.countries) many.set(code, (many.get(code) ?? 0) + 1);
     const option = (code: string): PickerOption => {
@@ -75,11 +79,11 @@ export function Explore(props: ExploreProps) {
       .filter(({ options }) => options.length > 0);
   }, [countries, regions, wars]);
 
-  const commanderGroups = useMemo((): PickerGroup[] => [{
+  const commanderGroups = useMemo((): PickerGroup[] => (!commanders ? [] : [{
     options: [...commanders].sort((a, b) => a.born - b.born).map(({ id, name, born, died }) => ({
       key: id, text: name, detail: formatSpan(born, died, { locale, eraLabels, today: '', circa: String }),
     })),
-  }], [commanders]);
+  }]), [commanders]);
 
   const leave = () => onClose();
   return (
@@ -107,26 +111,29 @@ export function Explore(props: ExploreProps) {
         hint={!wars ? t('warsLoading') : now.length === 0 ? `${t('warsNone')} ${t('exploreTypeWar', { count: count(wars.length) })}` : t('exploreTypeWar', { count: count(wars.length) })}
         testId="war-picker"
       />
-      {countries.length > 0 && (
+      {hasWars && (
         <Picker
           label={t('exploreCountry')}
-          placeholder={t('exploreAllCountries', { count: count(countries.length) })}
+          placeholder={countries ? t('exploreAllCountries', { count: count(countries.length) }) : t('exploreCountries')}
           groups={countryGroups}
           value={chosen('country')}
           onPick={({ key }) => onOpen({ kind: 'country', id: key, step: null })}
           onClear={leave}
           onOpen={onWantWars}
+          hint={countries ? undefined : t('exploreLoading')}
           testId="country-picker"
         />
       )}
-      {commanders.length > 0 && (
+      {hasWars && (
         <Picker
           label={t('exploreCommander')}
-          placeholder={t('exploreAllCommanders', { count: count(commanders.length) })}
+          placeholder={commanders ? t('exploreAllCommanders', { count: count(commanders.length) }) : t('exploreCommanders')}
           groups={commanderGroups}
           value={chosen('commander')}
           onPick={({ key }) => onOpen({ kind: 'commander', id: key, step: null })}
           onClear={leave}
+          onOpen={onWantWars}
+          hint={commanders ? undefined : t('exploreLoading')}
           testId="commander-picker"
         />
       )}

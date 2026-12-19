@@ -167,7 +167,8 @@ export function Picker({ label, placeholder, groups, value = null, onPick, onCle
       {open && (
         // Pressing on the list leaves the field in focus, so that the list stays until the click.
         <div ref={list} id={listId} role="listbox" aria-label={label} className="found" onMouseDown={(event) => event.preventDefault()}>
-          {options.length === 0 && <p className="hint">{t('pickerNothing')}</p>}
+          {/* With no options at all the list is still loading, which the hint says. */}
+          {options.length === 0 && (query?.trim() || !hint) && <p className="hint">{t('pickerNothing')}</p>}
           {found.map((group, g) => {
             const first = number;
             const listed = group.options.slice(0, Math.max(0, SHOWN - first));

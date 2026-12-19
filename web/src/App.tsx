@@ -345,9 +345,10 @@ export function App() {
           wars={warSet ? wars : null}
           onWantWars={() => setSearching(true)}
           year={state.year}
-          countries={warSet && index ? Object.keys(index.countries) : []}
+          countries={warSet && index ? Object.keys(index.countries) : null}
           regions={index?.country_regions}
-          commanders={warSet ? (index?.commanders ?? []) : []}
+          commanders={warSet ? (index?.commanders ?? null) : null}
+          hasWars={warSet !== undefined}
           story={story}
           onOpen={openStory}
           onClose={() => store.setStory(null)}
