@@ -633,3 +633,26 @@ def test_a_city_with_silt_in_its_land_picture_draws_it():
         passes = any("silt=" in f.read_text() for f in (REPO / "pipeline/src/atlas/derivations" / city.id).rglob("*.py"))
         sets = re.search(r"^\s*silt:\s*1\b", (REPO / "web/src/city/grounds" / f"{city.id}.ts").read_text(), re.M) is not None
         assert passes == sets, city.id
+
+
+def test_heights_of_a_city_among_high_peaks_keep_its_river_and_its_peaks():
+    """Machu Picchu's ground spans 1,260 to 5,100 metres, more than 16 bits of 2 cm hold, so it stores steps of 6 cm."""
+    city = place.MACHU_PICCHU
+    with place.visit(city), tempfile.TemporaryDirectory() as folder:
+        grid = np.array([[1261.33, 2430.0], [4210.5, 5124.07]])
+        ground.write_heights(Path(folder) / "ground.webp", grid)
+        pixels = np.asarray(Image.open(Path(folder) / "ground.webp")).astype(int)
+        code = pixels[..., 0] * 256 + pixels[..., 1]
+        assert code * city.step + city.low == pytest.approx(grid, abs=city.step)
+
+
+def test_a_peak_rises_to_its_height_and_leaves_the_ground_around_it():
+    from atlas.derivations import machu_picchu
+
+    with place.visit(place.MACHU_PICCHU):
+        low = ground.Ground(np.full((ground.CELLS,) * 2, 2400.0), np.full((ground.INNER_CELLS,) * 2, 2400.0))
+        spot = place.to_globe(100.0, 200.0)
+        peak = {"at": [spot[1], spot[0]], "height": 2693, "slope": 1.2}
+        raised = machu_picchu.peaked(low, [peak])
+        assert raised.at([100.0], [200.0])[0] == pytest.approx(2693, abs=10)
+        assert raised.at([100.0, 1000.0], [600.0, 200.0]) == pytest.approx([2400, 2400])

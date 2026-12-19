@@ -33,6 +33,9 @@ class City:
     # Heights in the tiles of houses count from this many metres above the sea (buildings.py), since 16 bits of
     # decimetres reach only 3,276 m.
     datum: float = 0.0
+    # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
+    # among high mountains keep its peaks.
+    step: float = 0.02
 
     @property
     def content(self) -> Path:
@@ -226,6 +229,12 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
+# On the ridge between the main square and the Sacred Plaza, so that Huayna Picchu, Machu Picchu mountain, the Urubamba
+# gorge and Aguas Calientes lie on the finer ground in the middle, and the Inca trail to Wiñay Wayna, Llactapata and the
+# hydroelectric plant on the rest. The ridge lies about 2,430 m up, the river 1,250 to 2,100 m, and the peaks around reach
+# 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
+MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

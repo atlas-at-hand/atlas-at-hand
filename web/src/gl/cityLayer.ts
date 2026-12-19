@@ -903,7 +903,7 @@ export class CityLayer {
   private drawGround(seen: Seen, haze: number): void {
     const { gl } = this.device;
     const { index, ways } = this.made!;
-    const squares = patches(seen.eye, index.half, undefined, index.base ?? 0);
+    const squares = patches(seen.eye, index.half, undefined, index.base ?? 0, (x, y) => this.heightAt(x, y));
     if (squares.length === 0) return;
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);

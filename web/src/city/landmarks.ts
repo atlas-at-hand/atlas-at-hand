@@ -10,6 +10,7 @@ import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvt
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
 import { kancha, rock, torreon } from './cusco';
+import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -245,6 +246,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'degah': return degah(out, shape, look);
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
+    case 'wasi': return wasi(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

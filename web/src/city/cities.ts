@@ -266,6 +266,11 @@ export const CITIES = [
     id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
     home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
   },
+  {
+    // From over the Caretaker's hut, down the ridge to the citadel with Huayna Picchu behind it.
+    id: 'machu_picchu', lat: -13.1632, lon: -72.5452, reach: 13_000,
+    home: { lat: -13.1668, lon: -72.5441, height: 1_100, tilt: 60, heading: 335 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
