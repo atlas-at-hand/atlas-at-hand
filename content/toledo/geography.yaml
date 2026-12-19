@@ -1,0 +1,219 @@
+# The walls, bridges, quarters, villages, squares, cigarrales and orchards of Toledo through time. Places are latitude and
+# longitude. What is drawn by hand follows the remains of the walls, today's streets and published plans, and is
+# approximate. Today's houses come from the cadastre and OpenStreetMap (pipeline/src/atlas/derivations/madrid/modern.py).
+
+# Reservoirs, by OpenStreetMap's outline, with the year they were first filled.
+dug:
+  - {name: Embalse de Guajaraz, osm: r3374623, from: 1972}
+
+# The town and its quarters, from the first that takes a place. `levels` are the share of the land that was built, by year.
+# The upper town is the high eastern part of the rock, where the Carpetani lived and the Alcázar and the cathedral stand;
+# the lower town the rest of the rock inside the walls, with the Jewish quarter in the south-west; the Arrabal the slope
+# between the inner and the outer wall in the north; Covachuelas the suburb outside the Puerta de Bisagra; the Vega Baja
+# the plain north-west of the rock, with the Roman circus, the villas of late antiquity and the Visigoths' churches and
+# palace, which emptied after the 8th century. Toledo lost half its people after the court left in 1561, and many houses
+# fell or became the gardens of convents; it grew again only in the 20th century. The shares are estimates.
+towns:
+  - {name: Upper town, style: medina, lot: 240,
+     levels: [[-600, 0.05], [-400, 0.2], [-190, 0.3], [1, 0.4], [200, 0.5], [450, 0.4], [600, 0.5], [711, 0.5], [900, 0.6], [1050, 0.75], [1085, 0.7],
+              [1200, 0.8], [1500, 0.9], [1600, 0.9], [1700, 0.75], [1800, 0.75], [1900, 0.85], [now, 0.88]],
+     area: [[39.86100, -4.02400], [39.86120, -4.02200], [39.86100, -4.01960], [39.86040, -4.01840], [39.85900, -4.01810], [39.85730, -4.01870],
+            [39.85600, -4.01920], [39.85520, -4.02020], [39.85560, -4.02250], [39.85620, -4.02430], [39.85760, -4.02560], [39.85900, -4.02560],
+            [39.86030, -4.02500]]}
+  - {name: Lower town, style: medina, lot: 250,
+     levels: [[-300, 0], [-190, 0.08], [1, 0.25], [200, 0.35], [450, 0.3], [600, 0.35], [711, 0.4], [900, 0.5], [1050, 0.7], [1085, 0.65],
+              [1200, 0.75], [1350, 0.85], [1500, 0.9], [1600, 0.9], [1650, 0.75], [1750, 0.7], [1850, 0.78], [1950, 0.85], [now, 0.85]],
+     area: [[39.85926, -4.03241], [39.86007, -4.03037], [39.86101, -4.02978], [39.86152, -4.02755], [39.86222, -4.02623], [39.86100, -4.02400],
+            [39.86030, -4.02500], [39.85900, -4.02560], [39.85760, -4.02560], [39.85620, -4.02430], [39.85560, -4.02250], [39.85520, -4.02020],
+            [39.85462, -4.02019], [39.85378, -4.02033], [39.85330, -4.02272], [39.85280, -4.02360], [39.85300, -4.02560], [39.85320, -4.02780],
+            [39.85380, -4.02910], [39.85470, -4.03020], [39.85600, -4.03180], [39.85719, -4.03349], [39.85774, -4.03382], [39.85860, -4.03400]]}
+  - {name: Arrabal, style: arrabal, lot: 280,
+     levels: [[900, 0], [1000, 0.15], [1085, 0.25], [1200, 0.45], [1400, 0.6], [1550, 0.75], [1650, 0.55], [1800, 0.55], [1900, 0.7], [now, 0.75]],
+     area: [[39.86222, -4.02623], [39.86250, -4.02531], [39.86272, -4.02485], [39.86331, -4.02385], [39.86346, -4.02270], [39.86316, -4.02169],
+            [39.86233, -4.02133], [39.86184, -4.02118], [39.86154, -4.02107], [39.86136, -4.01987], [39.86112, -4.01893], [39.86064, -4.01825],
+            [39.86100, -4.01960], [39.86120, -4.02200], [39.86100, -4.02400]]}
+  - {name: Covachuelas, style: arrabal, lot: 300, outward: 0.5,
+     levels: [[1450, 0], [1500, 0.15], [1560, 0.45], [1650, 0.3], [1800, 0.3], [1900, 0.5], [now, 0.6]],
+     area: [[39.86272, -4.02485], [39.86380, -4.02560], [39.86520, -4.02520], [39.86700, -4.02420], [39.86720, -4.02280], [39.86600, -4.02200],
+            [39.86450, -4.02200], [39.86346, -4.02270], [39.86331, -4.02385]]}
+  - {name: Vega Baja, style: vega, lot: 600, outward: 0.3,
+     levels: [[-50, 0], [50, 0.06], [200, 0.12], [350, 0.18], [450, 0.12], [550, 0.18], [650, 0.22], [711, 0.15], [800, 0.05], [900, 0]],
+     area: [[39.86020, -4.03100], [39.86120, -4.03000], [39.86200, -4.02850], [39.86380, -4.02820], [39.86600, -4.02900], [39.86800, -4.03100],
+            [39.87050, -4.03500], [39.87150, -4.03950], [39.86900, -4.04150], [39.86600, -4.04100], [39.86300, -4.03800], [39.86120, -4.03500]]}
+
+gardens: []
+
+# Villages around the city. Their middles move to where today's oldest houses stand closest together (paris/fabric.py).
+# Their sizes and the shares of their land that were built are guesses.
+villages:
+  - {name: Bargas, at: [39.9400, -4.0210], radius: 380, levels: &town [[1100, 0], [1250, 0.3], [1450, 0.5], [1600, 0.6], [1700, 0.5], [1850, 0.6], [1950, 0.75]]}
+  - {name: Olías del Rey, at: [39.9455, -3.9860], radius: 330, levels: *town}
+  - {name: Nambroca, at: [39.7980, -3.9440], radius: 260, levels: &village [[1150, 0], [1250, 0.25], [1450, 0.4], [1600, 0.5], [1700, 0.45], [1850, 0.55], [1950, 0.7]]}
+  - {name: Burguillos de Toledo, at: [39.7965, -3.9925], radius: 220, levels: *village}
+  - {name: Cobisa, at: [39.8040, -4.0250], radius: 170, levels: *village}
+  - {name: Argés, at: [39.8070, -4.0640], radius: 220, levels: *village}
+  - {name: Guadamur, at: [39.8113, -4.1480], radius: 260, levels: *village}
+  - {name: Polán, at: [39.7890, -4.1680], radius: 300, levels: *town}
+  - {name: Mocejón, at: [39.9390, -3.9180], radius: 300, levels: *town}
+  - {name: Magán, at: [39.9614, -3.9314], radius: 220, levels: *village}
+  - {name: Azucaica, at: [39.8830, -3.9710], radius: 150, levels: [[1200, 0], [1300, 0.3], [1600, 0.4], [1950, 0.5]]}
+
+# Where the built city had reached by each year. Today's houses that the cadastre gives a rounded old year were built
+# between the time the city reached their place and that year, and older houses that are gone stood from that time.
+later:
+  - year: 900
+    areas:
+      - [[39.85926, -4.03241], [39.86007, -4.03037], [39.86152, -4.02755], [39.86222, -4.02623], [39.86120, -4.02200], [39.86064, -4.01825],
+         [39.85730, -4.01870], [39.85462, -4.02019], [39.85280, -4.02360], [39.85320, -4.02780], [39.85600, -4.03180], [39.85774, -4.03382]]
+  - year: 1200
+    areas:
+      - [[39.85926, -4.03241], [39.86007, -4.03037], [39.86152, -4.02755], [39.86222, -4.02623], [39.86331, -4.02385], [39.86346, -4.02270],
+         [39.86233, -4.02133], [39.86064, -4.01825], [39.85730, -4.01870], [39.85462, -4.02019], [39.85280, -4.02360], [39.85320, -4.02780],
+         [39.85600, -4.03180], [39.85774, -4.03382]]
+  - year: 1580
+    areas:
+      - [[39.85926, -4.03241], [39.86007, -4.03037], [39.86152, -4.02755], [39.86222, -4.02623], [39.86380, -4.02560], [39.86700, -4.02420],
+         [39.86720, -4.02280], [39.86450, -4.02200], [39.86233, -4.02133], [39.86064, -4.01825], [39.85730, -4.01870], [39.85462, -4.02019],
+         [39.85280, -4.02360], [39.85320, -4.02780], [39.85600, -4.03180], [39.85774, -4.03382]]
+  - year: 1900
+    areas:
+      - [[39.85926, -4.03241], [39.86100, -4.03100], [39.86300, -4.02800], [39.86700, -4.02600], [39.86900, -4.02350], [39.86720, -4.02150],
+         [39.86233, -4.02133], [39.86064, -4.01825], [39.85730, -4.01870], [39.85462, -4.02019], [39.85280, -4.02360], [39.85320, -4.02780],
+         [39.85600, -4.03180], [39.85774, -4.03382]]
+      # Santa Bárbara, which grew by the station after the railway came in 1858, and the arms factory in the Vega.
+      - [[39.86300, -4.01200], [39.86300, -4.00200], [39.85900, -3.99900], [39.85700, -4.00400], [39.86000, -4.01100]]
+      - [[39.86700, -4.04400], [39.86750, -4.04000], [39.86450, -4.03850], [39.86400, -4.04300]]
+  - year: 1960
+    areas:
+      - [[39.85926, -4.03241], [39.86100, -4.03400], [39.86600, -4.03600], [39.87100, -4.03400], [39.87500, -4.02800], [39.87300, -4.02000],
+         [39.86720, -4.02000], [39.86233, -4.02133], [39.86064, -4.01825], [39.85730, -4.01870], [39.85462, -4.02019], [39.85280, -4.02360],
+         [39.85320, -4.02780], [39.85600, -4.03180], [39.85774, -4.03382]]
+      - [[39.86400, -4.01300], [39.86400, -3.99800], [39.85700, -3.99600], [39.85500, -4.00400], [39.86000, -4.01200]]
+  - year: 1990
+    areas:
+      - [[39.86000, -4.04800], [39.87200, -4.05200], [39.88600, -4.04600], [39.88700, -4.02500], [39.87800, -4.01500], [39.86600, -4.01500],
+         [39.85700, -4.01700], [39.85000, -4.02200], [39.85100, -4.03600]]
+      - [[39.86500, -4.01500], [39.86500, -3.99500], [39.85500, -3.99300], [39.85300, -4.00600]]
+      # Santa María de Benquerencia, the Polígono, from the 1960s.
+      - [[39.87000, -3.97500], [39.88300, -3.95500], [39.88700, -3.92800], [39.87600, -3.92600], [39.86600, -3.94800], [39.86500, -3.97000]]
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes OpenStreetMap's outline. The square before
+# the cathedral was widened over the centuries; Padilla's square is where the house of Juan de Padilla stood until it was
+# razed in 1522.
+squares:
+  - {name: Zocodover, from: 1000, to: now, area: [[39.85948, -4.02270], [39.85958, -4.02165], [39.85905, -4.02150], [39.85872, -4.02262]]}
+  - {name: Plaza del Ayuntamiento, from: 1500, to: now, osm: r7846861}
+  - {name: Plaza Mayor, from: 1500, to: now, osm: w194447880}
+  - {name: Plaza de San Román, from: 1300, to: now, osm: r6860178}
+  - {name: Plaza de Padilla, from: 1522, to: now, osm: r9183984}
+  - {name: Plaza de la Magdalena, from: 1300, to: now, osm: w418256319}
+  - {name: Plaza de San Justo, from: 1300, to: now, osm: w115604024}
+  - {name: Plaza de Valdecaleros, from: 1500, to: now, osm: w503184250}
+  - {name: Plaza de Amador de los Ríos, from: 1500, to: now, osm: w150691821}
+  - {name: Plaza de San Juan de los Reyes, from: 1500, to: now, osm: w114022115}
+  - {name: Plaza de Juan de Mariana, from: 1600, to: now, osm: r6860202}
+  - {name: Plaza de San Cipriano, from: 1300, to: now, osm: r2031347}
+  - {name: Paseo del Miradero, from: 1860, to: now, osm: w111210880}
+
+# Raised lines. The walls of the rock are OpenStreetMap's where they stand, and drawn by hand along the edge of the gorge
+# where they are gone. Their line is older than what stands: Roman Toletum had walls, which the Visigoths and the emirs
+# renewed, but where the earlier walls ran is not known, so the line of the medieval walls is drawn from Roman times.
+# The outer wall around the Arrabal is from the 11th or 12th century.
+walls:
+  - {name: Walls of the rock, from: 1, to: now, width: 2.8, height: 10, surface: stone, towers: 30, tower: [6, 6, 3],
+     osm: [w302971800, w252384084, w302769049, w150567579, w150564220, w368030014, w368030008, w724156565, w257842123, w370458662,
+           w390105126, w390105131, w390107407, w257932780, w257932768, w257932779, w257932773, w418256325]}
+  - {name: Walls along the gorge, from: 1, to: 1850, width: 2.4, height: 7, surface: stone,
+     parts: [[[39.85719, -4.03349], [39.85620, -4.03220], [39.85520, -4.03090], [39.85440, -4.02960], [39.85420, -4.02895]],
+             [[39.85355, -4.02891], [39.85310, -4.02760], [39.85290, -4.02620], [39.85324, -4.02535]],
+             [[39.85385, -4.02136], [39.85330, -4.02272]]]}
+  - {name: Wall of the Arrabal, from: 1100, to: now, width: 2.6, height: 9, surface: stone, towers: 14, tower: [6, 6, 3],
+     osm: [w302769054, w302774046, w252384086, w1444331774, w1444326508, w724156562, w724159802]}
+
+# Bridges over the Tagus by their middle, compass direction and length. The Alcántara bridge is Roman, rebuilt in the
+# 10th century and under Alfonso X. A bridge at San Martín stood from the 13th century until it was broken in 1368;
+# today's was built by Archbishop Pedro Tenorio about 1390. Today's other bridges come from OpenStreetMap, with their years.
+bridges:
+  - {name: Puente de Alcántara, from: 50, to: now, at: [39.86038, -4.01742], bearing: 82, length: 110, width: 8, surface: stone, span: 28}
+  - {name: Puente de San Martín, from: 1250, to: 1368, at: [39.85668, -4.03413], bearing: 223, length: 150, width: 7, surface: stone}
+bridge_years:
+  Puente de San Martín: 1390
+  Nuevo Puente de Alcántara: 1933
+  Puente de Azarquiel: 1971
+  Puente de la Cava: 1993
+  Pasarela de Polvorines: 2005
+  Puente de la Peraleda: 2001
+
+# The Roman aqueduct came from a dam in the Montes de Toledo to the south and crossed the gorge beside the Alcántara
+# bridge onto the rock below the Alcázar. Only the crossing is drawn, and its height is an estimate.
+aqueducts:
+  - {name: Roman aqueduct, from: 50, to: 711, width: 4, height: 22, span: 9, surface: stone,
+     points: [[39.85450, -4.01230], [39.85620, -4.01560], [39.85770, -4.01745], [39.85830, -4.01930]]}
+
+# Old roads before the city reached them, kept until today's roads took their line.
+streets:
+  - {name: Road to Madrid, from: 1085, to: 1950, width: 7, surface: earth,
+     points: [[39.86250, -4.02531], [39.86600, -4.02400], [39.87200, -4.02150], [39.88000, -4.01500], [39.89000, -4.00800], [39.90500, -3.99900],
+              [39.92500, -3.99200], [39.94500, -3.98600], [39.96500, -3.97800]]}
+  - {name: Road to Talavera, from: -100, to: 1950, width: 6, surface: earth,
+     points: [[39.85926, -4.03241], [39.86200, -4.03600], [39.86600, -4.04500], [39.87000, -4.06000], [39.87400, -4.08000], [39.87800, -4.11000], [39.88000, -4.15000]]}
+  - {name: Road to Ocaña, from: -100, to: 1950, width: 6, surface: earth,
+     points: [[39.86050, -4.01680], [39.86200, -4.01200], [39.86400, -4.00000], [39.86800, -3.98000], [39.87300, -3.95000], [39.88000, -3.92000]]}
+  - {name: Road to the Montes, from: 1300, to: 1950, width: 5, surface: earth,
+     points: [[39.85620, -4.03470], [39.85300, -4.03800], [39.84500, -4.04000], [39.83000, -4.04000], [39.81500, -4.03500], [39.80400, -4.02600]]}
+
+opened: []
+
+# Country houses in the orchards of the hills south of the gorge, the cigarrales, from the 16th century, and their trees.
+cigarrales:
+  - {name: Cigarrales, from: 1550, count: 70,
+     area: [[39.85550, -4.05000], [39.85500, -4.04200], [39.85300, -4.03800], [39.85050, -4.03200], [39.84950, -4.02500], [39.84980, -4.01800],
+            [39.84500, -4.01400], [39.84000, -4.02200], [39.84100, -4.03800], [39.84600, -4.05000]]}
+orchards:
+  - {name: Cigarrales, from: 1550, spacing: 70,
+     area: [[39.85550, -4.05000], [39.85500, -4.04200], [39.85300, -4.03800], [39.85050, -4.03200], [39.84950, -4.02500], [39.84980, -4.01800],
+            [39.84500, -4.01400], [39.84000, -4.02200], [39.84100, -4.03800], [39.84600, -4.05000]]}
+  - {name: Huerta del Rey, from: 1050, to: 1960, spacing: 90,
+     area: [[39.86600, -4.01200], [39.87000, -4.00700], [39.87000, -3.99800], [39.86500, -3.99900], [39.86300, -4.00800]]}
+  - {name: Vega Baja, from: 900, to: 1950, spacing: 110,
+     area: [[39.86400, -4.03300], [39.86800, -4.03300], [39.87100, -4.03800], [39.86900, -4.04300], [39.86500, -4.04200]]}
+
+# Parks and woods of today with the year they were planted or opened, by OpenStreetMap's outline. Others take the year of
+# the houses around them.
+parks: []
+
+# The siege of the Alcázar, from 21 July to 27 September 1936: the houses around the fortress were shelled and burnt.
+# How far the damage reached is an estimate.
+front:
+  - [[39.86050, -4.02280], [39.86030, -4.01850], [39.85850, -4.01800], [39.85680, -4.01880], [39.85650, -4.02150], [39.85800, -4.02280]]
+
+# Names on the map.
+quarters:
+  - {name: Tagus, at: [39.8520, -4.0300], kind: water, from: -1500, to: now}
+  - {name: Cerro del Bú, at: [39.8527, -4.0188], kind: hill, from: -1500, to: now}
+  - {name: Cigarrales, at: [39.8470, -4.0350], kind: hill, from: 1550, to: now}
+  - {name: Montes de Toledo, at: [39.7600, -4.0500], kind: hill, from: -1500, to: now}
+  - {name: Vega Baja, at: [39.8670, -4.0370], kind: quarter, from: 1, to: now}
+  - {name: Huerta del Rey, at: [39.8670, -4.0050], kind: quarter, from: 1050, to: now}
+  - {name: Alficén, at: [39.8595, -4.0200], kind: quarter, from: 900, to: 1500}
+  - {name: Judería, at: [39.8560, -4.0300], kind: quarter, from: 1000, to: 1492}
+  - {name: Arrabal, at: [39.8620, -4.0240], kind: quarter, from: 1000, to: now}
+  - {name: Antequeruela, at: [39.8625, -4.0220], kind: quarter, from: 1410, to: now}
+  - {name: Covachuelas, at: [39.8650, -4.0235], kind: quarter, from: 1500, to: now}
+  - {name: Santa Bárbara, at: [39.8600, -4.0040], kind: quarter, from: 1880, to: now}
+  - {name: San Antón, at: [39.8690, -4.0210], kind: quarter, from: 1950, to: now}
+  - {name: Palomarejos, at: [39.8700, -4.0310], kind: quarter, from: 1960, to: now}
+  - {name: Santa Teresa, at: [39.8720, -4.0250], kind: quarter, from: 1955, to: now}
+  - {name: Buenavista, at: [39.8780, -4.0380], kind: quarter, from: 1970, to: now}
+  - {name: Santa María de Benquerencia, at: [39.8760, -3.9500], kind: quarter, from: 1965, to: now}
+  - {name: Azucaica, at: [39.8830, -3.9710], kind: quarter, from: 1200, to: now}
+  - {name: Bargas, at: [39.9400, -4.0210], kind: quarter, from: 1100, to: now}
+  - {name: Olías del Rey, at: [39.9455, -3.9860], kind: quarter, from: 1100, to: now}
+  - {name: Nambroca, at: [39.7980, -3.9440], kind: quarter, from: 1150, to: now}
+  - {name: Burguillos de Toledo, at: [39.7965, -3.9925], kind: quarter, from: 1150, to: now}
+  - {name: Cobisa, at: [39.8040, -4.0250], kind: quarter, from: 1150, to: now}
+  - {name: Argés, at: [39.8070, -4.0640], kind: quarter, from: 1150, to: now}
+  - {name: Guadamur, at: [39.8113, -4.1480], kind: quarter, from: 1150, to: now}
+  - {name: Polán, at: [39.7890, -4.1680], kind: quarter, from: 1100, to: now}
+  - {name: Mocejón, at: [39.9390, -3.9180], kind: quarter, from: 1100, to: now}
+  - {name: Magán, at: [39.9614, -3.9314], kind: quarter, from: 1150, to: now}

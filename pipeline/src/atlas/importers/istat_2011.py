@@ -36,13 +36,13 @@ class Section:
     built: tuple[int, ...]
 
 
-def read(counts: Path, bounds: Path, commune: int) -> list[Section]:
-    """The sections of a commune, by its Istat number."""
+def read(counts: Path, bounds: Path, commune: int | None, region: int = 12) -> list[Section]:
+    """The sections of a commune by its Istat number, or of the whole region, Lazio (12) unless another is named."""
     with zipfile.ZipFile(counts) as archive:
-        text = archive.read("Sezioni di Censimento/R12_indicatori_2011_sezioni.csv").decode("latin-1")
+        text = archive.read(f"Sezioni di Censimento/R{region:02d}_indicatori_2011_sezioni.csv").decode("latin-1")
     built = {int(row["SEZ2011"]): tuple(int(row[c] or 0) for c in PERIODS)
-             for row in csv.DictReader(io.StringIO(text), delimiter=";") if int(row["PROCOM"]) == commune}
-    layer = "R12_11_WGS84/R12_11_WGS84"
+             for row in csv.DictReader(io.StringIO(text), delimiter=";") if commune is None or int(row["PROCOM"]) == commune}
+    layer = f"R{region:02d}_11_WGS84/R{region:02d}_11_WGS84"
     with zipfile.ZipFile(bounds) as archive:
         rows, rings = table(archive.read(f"{layer}.dbf")), shapes(archive.read(f"{layer}.shp"))
     out = []
