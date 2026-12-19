@@ -207,6 +207,10 @@ export const CITIES = [
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
   {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
     // From over the harbour south of Slotsholmen, looking north-north-west over the medieval town towards the lakes.
     id: 'copenhagen', lat: 55.68, lon: 12.585, reach: 13_000,
     home: { lat: 55.6770, lon: 12.5850, height: 3_400, tilt: 58, heading: -30 },

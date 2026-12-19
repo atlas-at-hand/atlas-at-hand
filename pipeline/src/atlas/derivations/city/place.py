@@ -169,6 +169,11 @@ ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
 ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 
+# Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
+# the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
+# the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
+KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
+
 # Over the harbour between Slotsholmen and Holmen, so that the medieval town, Christianshavn, Frederiksstaden, the Kastellet
 # and the lakes lie on the finer ground in the middle, and the bridge quarters, Amager with the airport, Nordhavn and the
 # Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
