@@ -252,6 +252,11 @@ export const CITIES = [
     home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
   },
   {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
+  {
     // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
     id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
     home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
