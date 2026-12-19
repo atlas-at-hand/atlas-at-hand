@@ -34,6 +34,7 @@ import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
+import { degah, shikhara, stupa } from './kathmandu';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -241,6 +242,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'noria': return noria(out, shape);
     case 'campanile': return campanile(out, shape);
     case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'degah': return degah(out, shape, look);
+    case 'stupa': return stupa(out, shape, look);
+    case 'shikhara': return shikhara(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
