@@ -544,3 +544,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-granada
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
+
+### openstreetmap-louisiana-2026
+
+- Louisiana from Geofabrik (`north-america/us/louisiana/`; the old path answers 301), as it was on 1 January 2026. In the square of New Orleans it has about 551,000 building outlines, most of them the city's own footprints, imported in 2013 under CC0, with many sheds and garages. Few have `start_date`. Lake Pontchartrain and the Mississippi are `natural=water` areas, and there is no coastline in the square. The city's own footprints (data.nola.gov) have no years, so they add nothing.
+
+### usgs-3dep-13-new-orleans-2026
+
+- Four tiles of one degree from the USGS's public bucket (`prd-tnm`), NAD83 longitude and latitude, metres above NAVD88. The tiles have no published md5, so the lock holds the first download's SHA-256 only. Most of the city lies below 0, down to about -3 m in Lakeview and New Orleans East, and the levees and floodwalls of today stand out. Lake Pontchartrain lies flat at -0.6 m, and the river has no single level, so the map draws all water at 0.

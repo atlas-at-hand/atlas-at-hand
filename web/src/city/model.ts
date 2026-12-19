@@ -476,6 +476,8 @@ export type Shape =
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
   | { kind: 'rainbow'; width: number; depth: number; height: number }
+  /** New Orleans (neworleans.ts). A cantilever bridge of steel trusses over a river. */
+  | { kind: 'cantilever'; length: number; span: number; width: number; deck: number; height: number; pair?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

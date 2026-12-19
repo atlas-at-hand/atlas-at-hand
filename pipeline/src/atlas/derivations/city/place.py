@@ -227,6 +227,12 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
 
+# Jackson Square in the French Quarter, a little towards the river's bend, so that the Quarter, the Faubourg Marigny, the
+# American sector above Canal Street and Bayou St. John lie on the finer ground in the middle, and the lakefront, the
+# Garden District, Audubon Park, Metairie, Algiers across the river and the battlefield at Chalmette on the rest. The
+# natural levee by the river lies 2 to 4 m above the sea, and the drained back swamp behind it down to 3 m below.
+NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
