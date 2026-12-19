@@ -13,8 +13,8 @@ import shapely
 
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
-from atlas.derivations.city.lots import Growth
 from atlas.derivations.city.trees import Planting, scatter
+from atlas.derivations.new_york.growth import Growth
 from atlas.derivations.tokyo import waters as tokyo_waters
 
 MIXED = {"round": 0.85, "pine": 0.15}

@@ -28,7 +28,8 @@ from scipy.spatial import cKDTree
 from atlas.derivations import city, common
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, clean, roofed
-from atlas.derivations.city.lots import Growth, box_around
+from atlas.derivations.city.lots import box_around
+from atlas.derivations.new_york.growth import Growth
 from atlas.importers import nyc_buildings
 from atlas.importers.osm import Feature
 
@@ -83,9 +84,12 @@ def registered(data_dir: Path) -> list[nyc_buildings.Row]:
 def _spread(year: int, rng: np.random.Generator, reached: int | None) -> int:
     """A year of the tax roll, spread over those it may stand for."""
     if 1899 <= year <= 1901:
-        # The roll's word for an old house. Most such houses of Manhattan and Brooklyn went up after 1850.
+        # The roll's word for an old house whose year is not known. Most such houses of Manhattan and Brooklyn went up
+        # after 1850, and where the town came later they went up with it.
+        if reached is not None and reached >= 1895:
+            return reached + int(rng.integers(0, 10))
         first = max(reached or 1840, 1840)
-        return int(first + (1901 - first) * rng.beta(2.2, 1.2)) if first < 1900 else year
+        return int(first + (1901 - first) * rng.beta(2.2, 1.2))
     if year < 2002 and year % 5 == 0:
         return year + int(rng.integers(-4, 5))
     return year

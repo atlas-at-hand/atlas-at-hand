@@ -21,9 +21,9 @@ from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.city import ground, landmarks, place, today
 from atlas.derivations.city.buildings import write
-from atlas.derivations.city.lots import Growth
 from atlas.derivations.city.quarters import farms
 from atlas.derivations.new_york import fabric, ground_3dep, modern, trees
+from atlas.derivations.new_york.growth import Growth
 from atlas.derivations.tokyo import waters
 from atlas.importers import ghsl_built, ghsl_height, nyc_buildings, osm_new_york, usgs_3dep_new_york
 from atlas.sources import SourceRecord, get_source
@@ -43,15 +43,16 @@ METHOD = (
     "a plain reconstruction. Today's buildings in the five boroughs have the city's own outlines, with the year each was finished and the height of "
     "its roof; across the Hudson they are OpenStreetMap's, with their year from the growth of the towns or from satellites. Houses before today's "
     "stand on today's outlines, cut into lots where a later building took several, from the year the town reached the place, which is drawn by hand "
-    "for 13 dates. Each lot is rebuilt every 50 to 110 years in the style of its time, and the fires of 1776, 1835 and 1845 end the houses in their "
-    "areas. The villages, the Lenape's settlements, the farms and the quarters that were cleared are laid out by rule. The shores, the land won from "
+    "for 13 dates. Between two dates the town reached a place first along the old roads and avenues, and later towards its new edge and in blocks "
+    "that stayed open for a while (growth.py). Each lot is rebuilt every 50 to 110 years in the style of its time, and the fires of 1776, 1835 "
+    "and 1845 end the houses in their areas. The villages, the Lenape's settlements, the farms and the quarters that were cleared are laid out by rule. The shores, the land won from "
     "the water, the ponds and the canals are drawn by hand for each year in which they changed. The ground is USGS 3DEP's."
 )
 UNCERTAINTY = (
     "No house before today's is evidence of a house in that place: their sizes, looks and years are estimates, and the edges of the town before 1850 "
     "can be wrong by a hundred metres. The city's years for buildings before 2002 come from the tax roll and are accurate to a decade at best; many "
-    "are round, and old houses often carry 1899 or 1900, which the map spreads over the decades before. The shores before 1850 can be wrong by fifty "
-    "to a few hundred metres, and the villages, the Lenape's settlements and the forest are placed and sized by guess. The ground is today's: the "
+    "are round, and old houses often carry 1899 or 1900, which the map spreads over the decades before, or over the years after the town reached "
+    "the place where it came after 1895. The shores before 1850 can be wrong by fifty to a few hundred metres, and the villages, the Lenape's settlements and the forest are placed and sized by guess. The ground is today's: the "
     "hills of Lower Manhattan were cut down and its valleys filled from the 18th century on."
 )
 ATTRIBUTION = (
@@ -139,7 +140,7 @@ def _new_york(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     strips += [(place.area(k["area"]), place.year(k["from"]), place.year(k["to"])) for k in geography["kept"]]
 
     # The first houses of New Amsterdam went up in 1624 and 1625.
-    growth = Growth(geography["growth"], np.random.default_rng(1626), before=2)
+    growth = Growth(geography["growth"], geography["streets"], features, before=2)
     found = modern.houses(data_dir, _across(jersey, modern.registered(data_dir)), growth)
     standing = landmarks.cleared(modern.buildings(found), [*taken, *squares])
     _outlined(geography["lost"], features)
@@ -157,7 +158,8 @@ def _new_york(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.replaced(landmarks.cleared(country, [*taken, *squares, *strips]), [*old, *standing])
     # Nothing stands in the water of its time.
     houses = waters.on_land(water_ages, [*standing, *old, *before])
-    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER)
+    # Only narrow gaps are paved, so that the ground between the scattered houses at the edge of the town stays green.
+    ground.write_cover(folder / "cover.webp", houses, squares, later=LATER, gaps=6)
     ground.write_land(folder / "land.webp", inland, [s for s, _ in green], fields)
 
     middles = shapely.get_coordinates(shapely.centroid([b.shape for b in standing]))

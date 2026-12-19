@@ -5,8 +5,8 @@ import pytest
 import shapely
 
 from atlas.derivations.city import landmarks, place
-from atlas.derivations.city.lots import Growth
 from atlas.derivations.new_york import fabric, modern
+from atlas.derivations.new_york.growth import Growth
 
 
 @pytest.fixture(autouse=True)
@@ -20,8 +20,9 @@ def test_the_rolls_old_houses_spread_over_the_years_since_the_town_came():
     years = [modern._spread(1900, rng, 1830) for _ in range(2000)]
     assert min(years) >= 1840 and max(years) <= 1901
     assert np.mean(years) > 1870
-    # Where the town came only after 1900, the year stays.
-    assert modern._spread(1900, rng, 1905) == 1900
+    # Where the town came after 1895, the house went up with it.
+    late = [modern._spread(1900, rng, 1912) for _ in range(200)]
+    assert min(late) >= 1912 and max(late) < 1922
 
 
 def test_round_years_spread_and_exact_ones_stay():
@@ -53,12 +54,21 @@ def test_the_fire_of_1776_ends_the_houses_until_the_british_leave():
         assert not after or after[0].start >= fabric.RUINS[1776][0]
 
 
-def test_the_town_grows_from_the_fort_to_the_north():
-    growth = Growth(place.content("geography")["growth"], np.random.default_rng(5), before=30)
+def test_the_town_grows_from_the_fort_to_the_north_and_first_along_the_roads():
+    geography = place.content("geography")
+    growth = Growth(geography["growth"], geography["streets"], [], before=2)
     fort = shapely.Point(place.spot([40.7040, -74.0130]))
     harlem = shapely.Point(place.spot([40.8080, -73.9460]))
-    assert growth.year(fort) <= 1626
+    assert growth.year(fort) <= 1640
+    first = np.isfinite(growth.years) & (growth.years <= 1626)
+    assert 0 < first.sum() * 400 < 60_000
     assert growth.year(harlem) > 1850
+    road = shapely.LineString([place.spot(p) for p in next(s for s in geography["streets"] if s["name"] == "The Bloomingdale Road")["points"]])
+    along = [road.interpolate(d) for d in np.linspace(0, road.length, 60)]
+    beside = [shapely.Point(p.x + 300, p.y) for p in along]
+    years = [[growth.year(p) for p in points] for points in (along, beside)]
+    assert all(y is not None for y in years[0] + years[1])
+    assert np.mean(years[0]) < np.mean(years[1]) - 5
 
 
 def test_the_liberty_stands_in_its_star():

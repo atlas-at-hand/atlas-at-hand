@@ -21,8 +21,9 @@ from shapely.prepared import prep
 from atlas.derivations.amsterdam.fabric import Fires
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, clean, roofed
-from atlas.derivations.city.lots import Growth, halves
+from atlas.derivations.city.lots import halves
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters
+from atlas.derivations.new_york.growth import Growth
 from atlas.derivations.new_york.modern import MIDDLE, House
 
 # Outlines larger than this, in square metres, stood on several old lots of about LOT square metres, 25 by 100 feet.
