@@ -1,6 +1,6 @@
 # Washington
 
-The city of Washington with Georgetown, Alexandria and Bladensburg: `uv run atlas derive washington` (TIME), after fetching `openstreetmap-dc-maryland-virginia-2026`, `dc-historic-buildings-2017`, `usgs-3dep-13-2026`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. Its story begins in 1500 with the villages of the Nacotchtank on the Anacostia.
+The city of Washington with Georgetown, Alexandria and Bladensburg: `uv run atlas derive washington` (7 minutes), after fetching `openstreetmap-dc-maryland-virginia-2026`, `dc-historic-buildings-2017`, `usgs-3dep-13-2026`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. Its story begins in 1500 with the villages of the Nacotchtank on the Anacostia.
 
 `content/washington/geography.yaml` has the built-up towns for 8 dates from 1765 to 1900 (`growth`) and the suburbs for 4 more to 1970 (`later`). It also has the Potomac flats, Hains Point, the Anacostia flats, Columbia Island and Gravelly Point as water until they were filled (`river`), the Washington City Canal as a line with its width (`canals`), the basins, pools and reservoirs (`dug`), the quarters cleared for Union Station, the Federal Triangle, Foggy Bottom and Southwest (`lost`), the corridors burned in 1968 (`burned`), 23 forts of the Civil War (`forts`), the villages and the bridges that are gone.
 
