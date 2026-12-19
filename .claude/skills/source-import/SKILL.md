@@ -381,6 +381,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - A zip with one zip of ASCII grids per 10 km square. The river lies at -2.3 m and its walls are smoothed over 50 m, so `waters.py` sets the river level and the shader lowers the old banks.
 - The Environment Agency's finer LIDAR refused every request on 2026-12-16 (429).
+- Edinburgh reads the squares NT16 to NT38 (`mosaic(..., square="nt")`). There the sea lies at 0 and the LiDAR of Scotland fills the middle.
+
+### openstreetmap-scotland-2026
+
+- Scotland from Geofabrik, as it was on 1 January 2026. In the square of Edinburgh it has about 435,000 building outlines, the Fife shore included, but only about 500 with `start_date` and 107,000 with `building:levels`. Every closed way comes as a line and an area with the same id. The Flodden and Telfer Walls are `barrier=city_wall` lines, the bridges over the valleys are `bridge=yes` ways of only their open spans (South Bridge has 19 m over the Cowgate), and the Dean Bridge is part of Queensferry Road. Reading the square takes about 2.5 minutes, so the city keeps a cache.
+
+### scottish-lidar-phase-5-dtm
+
+- The Scottish Government's bare ground at 50 cm, one cloud-optimised GeoTIFF per 5 km square in British National Grid, on a public Amazon bucket (`srsp-open-data`). The four of NT27 are 1.43 GB. Files sent in parts have no md5, so the lock holds the first download's SHA-256 only. Reading them with rasterio's decimated read at 2 m takes seconds, from the overviews.
+- The sea is nodata: NT27NW is 36% and NT27NE 29% empty, and OS Terrain 50 fills those cells.
+- Licence Open Government Licence v3.0, credited as "Crown copyright Scottish Government and Fugro (2021)". Phase 5 was flown in 2020 and 2021 by Fugro for Scottish Power Energy Networks.
 
 ### plateau-tokyo-23-wards-2023
 
@@ -428,12 +439,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
+- Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
 
 ### inegi-mdt-5m-mexico-city
 
 - INEGI's bare-ground models of 1:10,000 charts, 5 m cells, in UTM zone 14 (EPSG:32614). Each chart is a zip at a URL with its product number (UPC), not its name, so `importers/inegi_ground.py` lists both. Inside is a text file of x, y and height, under a path with backslashes.
 - The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
 - INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
+
+### openstreetmap-mali-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Timbuktu the canal from Kabara is relation 15764188 with its banks as `waterway=canal` lines, and the floodplain of the Niger is areas of `natural=wetland` and `landuse=farmland`. The three great mosques are relation 6859531 (Djinguereber), relation 7500203 (Sankore) and way 308864956 (Sidi Yahya). Few buildings have a name, a use or a year.
 
 ### openstreetmap-mexico-2026
 

@@ -477,6 +477,15 @@ export type Shape =
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
   | { kind: 'rainbow'; width: number; depth: number; height: number }
   /**
+   * Timbuktu (timbuktu.ts). A mosque or tomb of banco: walls `height` high that lean in a little, with buttresses every `step`
+   * metres that rise above the parapet as pinnacles; a prayer hall under a flat roof at the back and an open `court` in front;
+   * `towers` that narrow to their tops with wooden stakes standing out of them. A `tomb` is a small closed room.
+   */
+  | {
+      kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
+      towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
+    }
+  /**
    * Luoyang (luoyang.ts). A cave temple cut into a cliff that faces the front, `width` wide, `height` high and `depth` deep,
    * with a seated Buddha `figure` high at its back.
    */
@@ -646,6 +655,8 @@ export interface CityIndex {
   tide?: number;
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
   tide_below?: number;
+  /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
+  sea_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */
