@@ -381,6 +381,8 @@ export type Shape =
       kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
       /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
       dome?: boolean; kerb?: number;
+      /** A round one grown over with grass but no trees, like the mounds of Kraków (nara.ts). */
+      bare?: boolean;
     }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
@@ -455,6 +457,10 @@ export type Shape =
       halls?: [x: number, y: number, width: number, depth: number, high: number][];
       small?: [side: number, high: number, gap: number];
     }
+  /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
+  | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
+  /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
+  | { kind: 'rainbow'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

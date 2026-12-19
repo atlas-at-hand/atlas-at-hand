@@ -207,6 +207,36 @@ export const CITIES = [
     home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
   },
   {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Dnieper in the east, with the Lavra on the left, Saint Michael's and Saint Sophia on the hills ahead and Podil on the right.
+    id: 'kyiv', lat: 50.448, lon: 30.53, reach: 13_000,
+    home: { lat: 50.4500, lon: 30.5480, height: 3_800, tilt: 59, heading: 260 },
+  },
+  {
+    // From over the harbour south of Slotsholmen, looking north-north-west over the medieval town towards the lakes.
+    id: 'copenhagen', lat: 55.68, lon: 12.585, reach: 13_000,
+    home: { lat: 55.6770, lon: 12.5850, height: 3_400, tilt: 58, heading: -30 },
+  },
+  {
+    // From the hills of the cigarrales across the gorge of the Tagus, with the Alcázar and the cathedral on the rock.
+    id: 'toledo', lat: 39.859, lon: -4.026, reach: 13_000,
+    home: { lat: 39.8535, lon: -4.0230, height: 2_800, tilt: 59, heading: -15 },
+  },
+  {
+    // From over the bay, north to the Royal Palace and Castel Nuovo, with the old centre behind and Castel Sant'Elmo on its hill to the left.
+    id: 'naples', lat: 40.845, lon: 14.252, reach: 13_000,
+    home: { lat: 40.8400, lon: 14.2530, height: 4_000, tilt: 60, heading: 10 },
+  },
+  {
+    // From over the lake shore east of the medina of Tunis, with the Zaytuna, the souks and the Kasbah on its hill behind.
+    // The middle lies over the lake, halfway to the Byrsa of Carthage.
+    id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
+    home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
+  },
+  {
     // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
     id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
     home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },

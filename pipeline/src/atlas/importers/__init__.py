@@ -27,6 +27,7 @@ from atlas.importers import (
     ghsl_height,
     glacial_pollen,
     glomap,
+    gugik_nmt,
     hibbert2018,
     hyde,
     ice7g_na,
@@ -72,6 +73,12 @@ from atlas.importers import (
     osm_uzbekistan,
     osm_hungary,
     osm_cambodia,
+    osm_malopolska,
+    osm_ukraine,
+    osm_denmark,
+    osm_sud,
+    istat_2011_campania,
+    osm_tunisia,
     overture,
     paleomist,
     plateau,
@@ -85,6 +92,9 @@ from atlas.importers import (
     osm_andalucia,
     catastro_cordoba,
     ign_mdt_cordoba,
+    osm_castilla_la_mancha,
+    catastro_toledo,
+    ign_mdt_toledo,
 )
 
 DOWNLOADS = {
@@ -116,6 +126,7 @@ DOWNLOADS = {
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     paleomist.SOURCE_ID: paleomist.DOWNLOADS,
     glomap.SOURCE_ID: glomap.DOWNLOADS,
+    gugik_nmt.SOURCE_ID: gugik_nmt.DOWNLOADS,
     hibbert2018.SOURCE_ID: hibbert2018.DOWNLOADS,
     hyde.SOURCE_ID: hyde.DOWNLOADS,
     istat_2011.SOURCE_ID: istat_2011.DOWNLOADS,
@@ -156,6 +167,12 @@ DOWNLOADS = {
     osm_hungary.SOURCE_ID: osm_hungary.DOWNLOADS,
     osm_israel_palestine.SOURCE_ID: osm_israel_palestine.DOWNLOADS,
     osm_cambodia.SOURCE_ID: osm_cambodia.DOWNLOADS,
+    osm_malopolska.SOURCE_ID: osm_malopolska.DOWNLOADS,
+    osm_ukraine.SOURCE_ID: osm_ukraine.DOWNLOADS,
+    osm_denmark.SOURCE_ID: osm_denmark.DOWNLOADS,
+    osm_sud.SOURCE_ID: osm_sud.DOWNLOADS,
+    istat_2011_campania.SOURCE_ID: istat_2011_campania.DOWNLOADS,
+    osm_tunisia.SOURCE_ID: osm_tunisia.DOWNLOADS,
     **overture.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
@@ -167,6 +184,9 @@ DOWNLOADS = {
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
     ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
+    osm_castilla_la_mancha.SOURCE_ID: osm_castilla_la_mancha.DOWNLOADS,
+    catastro_toledo.SOURCE_ID: catastro_toledo.DOWNLOADS,
+    ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -177,4 +197,5 @@ IN_REPOSITORY = {
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4}
