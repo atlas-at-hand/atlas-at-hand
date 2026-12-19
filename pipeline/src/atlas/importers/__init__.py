@@ -112,6 +112,9 @@ from atlas.importers import (
     osm_ireland,
     niah,
     osm_ecuador,
+    osm_washington,
+    usgs_3dep,
+    dc_historic_buildings,
 )
 
 DOWNLOADS = {
@@ -221,6 +224,9 @@ DOWNLOADS = {
     osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
     niah.SOURCE_ID: niah.DOWNLOADS,
     osm_ecuador.SOURCE_ID: osm_ecuador.DOWNLOADS,
+    osm_washington.SOURCE_ID: osm_washington.DOWNLOADS,
+    usgs_3dep.SOURCE_ID: usgs_3dep.DOWNLOADS,
+    dc_historic_buildings.SOURCE_ID: dc_historic_buildings.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -233,4 +239,4 @@ IN_REPOSITORY = {
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
            gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
-           gugik_nmt_warsaw.SOURCE_ID: 24}
+           gugik_nmt_warsaw.SOURCE_ID: 24, dc_historic_buildings.SOURCE_ID: 4}

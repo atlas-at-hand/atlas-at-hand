@@ -1,0 +1,339 @@
+# The landmarks of Washington, Georgetown and Alexandria, with the recipe each one is drawn from (web/src/city/landmarks.ts
+# knows the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and directions of what
+# stands come from OpenStreetMap. What is gone is placed from Boschke's maps of 1857 and 1861 and from the articles, to
+# about 30 metres at best. Heights of buildings of today are those published, or estimates from photographs, rounded.
+
+# The Capitol and the Mall
+- {id: capitol, name: United States Capitol, osm: w66418809, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: lead, domes: [{at: [0, 0], diameter: 32, top: 88, lantern: 18, rise: 20, surface: stone}]},
+   phases: [[1800, 1814, whole, {kind: block, width: 100, depth: 40, height: 20, style: marble}], [1814, 1819, ruin, {kind: block, width: 100, depth: 40, height: 14, style: marble}],
+     [1819, 1826, whole, {kind: block, width: 100, depth: 40, height: 20, style: marble}],
+     [1826, 1856, whole, {kind: domed, width: 107, depth: 70, height: 22, porticos: 1, dome: {diameter: 28, top: 43, surface: lead}, colour: white}],
+     [1856, 1866, whole, {kind: outline, height: 25, wall: marble, roof: lead}], [1866, now, whole]],
+   built: "1793 to 1826, with its wings and the iron dome from 1851 to 1868",
+   text: "The seat of Congress on what was Jenkins Hill. British soldiers burned it in 1814. The dome of cast iron was finished during the Civil War, and the statue of Freedom stands on top.", wiki: "United_States_Capitol"}
+- {id: monument, name: Washington Monument, osm: w766761337, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 169, base: false},
+   phases: [[1849, 1854, whole, {kind: block, width: 17, depth: 17, height: 25, style: marble}], [1854, 1879, whole, {kind: block, width: 17, depth: 17, height: 46, style: marble}],
+     [1879, 1884, whole, {kind: block, width: 17, depth: 17, height: 110, style: marble}], [1884, now, whole]],
+   built: "1848 to 1854, and 1879 to 1884",
+   text: "A plain obelisk of marble, granite and gneiss for George Washington. Work stopped for 25 years at 46 metres, and the stone above that line has another colour. It was the tallest building in the world until 1889.", wiki: "Washington_Monument"}
+- {id: lincoln-memorial, name: Lincoln Memorial, osm: w398769543, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 58, depth: 36, step: 5, column: 13.4, front: 12, side: 8, order: doric, stone: marble, inside: [48, 26, 26]}, phases: [[1922, now, whole]], built: "1914 to 1922, by Henry Bacon",
+   text: "A Greek temple for Abraham Lincoln at the west end of the Mall, on land made from the Potomac. Marian Anderson sang on its steps in 1939, and Martin Luther King gave his speech \"I Have a Dream\" here in 1963.", wiki: "Lincoln_Memorial"}
+- {id: jefferson-memorial, name: Jefferson Memorial, osm: w248460669, turn: 350, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 36, top: 39, lantern: 0.5, rise: 12, surface: stone}]}, phases: [[1943, now, whole]], built: "1939 to 1943, by John Russell Pope",
+   text: "A round, open temple for Thomas Jefferson by the Tidal Basin, in the style of the Pantheon in Rome. It looks across the water to the White House.", wiki: "Jefferson_Memorial"}
+- {id: castle, name: Smithsonian Institution Building, osm: r7393969, turn: 0, rank: 1, evidence: standing, earlier: [Smithsonian Institution, 1900],
+   shape: {kind: outline, height: 16, wall: brick, roof: lead, towers: [{at: [6, 10], side: 9, height: 44}, {at: [-30, 4], side: 6, height: 33}]}, phases: [[1855, now, whole]], built: "1847 to 1855, by James Renwick",
+   text: "The Castle, of red sandstone from Maryland. It was the first building of the Smithsonian, founded with the money of James Smithson, an English chemist who never came to America.", wiki: "Smithsonian_Institution_Building"}
+- {id: arts-industries, name: Arts and Industries Building, osm: w42341486, turn: 0, rank: 3, evidence: standing, earlier: [National Museum, 1910],
+   shape: {kind: outline, height: 14, wall: brick, roof: lead, towers: [{at: [0, 0], side: 14, height: 26}]}, phases: [[1881, now, whole]], built: "1879 to 1881",
+   text: "The Smithsonian's second building, of red brick, put up for the things sent from the Centennial Exhibition of 1876.", wiki: "Arts_and_Industries_Building"}
+- {id: natural-history, name: National Museum of Natural History, osm: w66418787, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 26, top: 38, lantern: 1, surface: lead}]}, phases: [[1910, now, whole]], built: "1904 to 1910",
+   text: "The first building on the north side of the Mall after the McMillan Plan. It holds the Hope Diamond.", wiki: "National_Museum_of_Natural_History"}
+- {id: american-history, name: National Museum of American History, osm: w445808462, turn: 0, rank: 3, evidence: standing, earlier: [Museum of History and Technology, 1980],
+   shape: {kind: outline, height: 21, wall: marble, roof: flat}, phases: [[1964, now, whole]], built: "1964",
+   text: "A plain block of marble. It holds the flag that flew over Fort McHenry in 1814 and gave the anthem its name.", wiki: "National_Museum_of_American_History"}
+- {id: archives, name: National Archives Building, osm: w66418953, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 35, wall: marble, roof: flat}, phases: [[1935, now, whole]], built: "1931 to 1935, by John Russell Pope",
+   text: "Built where Center Market stood. It keeps the Declaration of Independence, the Constitution and the Bill of Rights.", wiki: "National_Archives_Building"}
+- {id: nga-west, name: National Gallery of Art, osm: w66418944, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 30, top: 40, lantern: 1, surface: stone}]}, phases: [[1941, now, whole]], built: "1937 to 1941, by John Russell Pope",
+   text: "Andrew Mellon gave the building and his paintings to the nation. It is of pink marble from Tennessee, on the site of the railway station where President Garfield was shot.", wiki: "National_Gallery_of_Art"}
+- {id: nga-east, name: East Building of the National Gallery, osm: w66418590, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 33, wall: marble, roof: flat}, phases: [[1978, now, whole]], built: "1971 to 1978, by I. M. Pei",
+   text: "Two triangles on a plot shaped like a trapezoid, of the same pink marble as the older building.", wiki: "National_Gallery_of_Art"}
+- {id: hirshhorn, name: Hirshhorn Museum, osm: r3374667, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 70, height: 25, surface: concrete}, phases: [[1974, now, whole]], built: "1969 to 1974, by Gordon Bunshaft",
+   text: "A ring of concrete on four legs, for modern art.", wiki: "Hirshhorn_Museum_and_Sculpture_Garden"}
+- {id: air-space, name: National Air and Space Museum, osm: r16159112, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: flat}, phases: [[1976, now, whole]], built: "1972 to 1976",
+   text: "Opened for the 200th birthday of the country. It holds the Wright Flyer and the capsule of Apollo 11.", wiki: "National_Air_and_Space_Museum"}
+- {id: nmai, name: National Museum of the American Indian, osm: w66418605, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, roof: flat}, phases: [[2004, now, whole]], built: "2004",
+   text: "Curved walls of golden limestone from Minnesota, as if worn by wind and water.", wiki: "National_Museum_of_the_American_Indian"}
+- {id: nmaahc, name: National Museum of African American History and Culture, osm: w398810868, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: brick, roof: flat}, phases: [[2016, now, whole]], built: "2012 to 2016, by David Adjaye",
+   text: "Three tiers of bronze-coloured metal lattice, wider at the top, after a crown of the Yoruba.", wiki: "National_Museum_of_African_American_History_and_Culture"}
+- {id: holocaust-museum, name: United States Holocaust Memorial Museum, osm: w66418706, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: flat}, phases: [[1993, now, whole]], built: "1993", text: "A museum of brick and steel beside the Bureau of Engraving.", wiki: "United_States_Holocaust_Memorial_Museum"}
+- {id: freer, name: Freer Gallery of Art, osm: r1029355, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1923, now, whole]], built: "1916 to 1923", text: "Charles Lang Freer's Asian art and paintings by Whistler, in a palace of granite around a garden court.", wiki: "Freer_Gallery_of_Art"}
+- {id: grant-memorial, name: Ulysses S. Grant Memorial, at: [38.88985, -77.01280], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 13}, phases: [[1922, now, whole]], built: "1902 to 1922", text: "Grant on his horse, with artillery and cavalry beside him, at the foot of Capitol Hill.", wiki: "Ulysses_S._Grant_Memorial"}
+- {id: wwii-memorial, name: National World War II Memorial, osm: w66418767, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: court, width: 100, depth: 120, height: 6, porch: 3, ground: water, open: true}, phases: [[2004, now, whole]], built: "2001 to 2004",
+   text: "Fifty-six pillars and two arches around a pool and its fountains, at the east end of the Reflecting Pool.", wiki: "World_War_II_Memorial"}
+- {id: mlk-memorial, name: Martin Luther King Jr. Memorial, osm: w398822975, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[2011, now, whole]], built: "2011", text: "King carved out of a block of granite, the Stone of Hope, by the Tidal Basin.", wiki: "Martin_Luther_King_Jr._Memorial"}
+- {id: lockkeeper, name: Lockkeeper's House, at: [38.89190, -77.03970], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 9, depth: 6, height: 7, style: plaster}, phases: [[1837, now, whole]], built: "about 1835",
+   text: "The house of the keeper of the lock where the canal from Georgetown met the Washington City Canal. It is the last trace of the canal on the Mall.", wiki: "Lockkeeper's_House,_C_%26_O_Canal_Extension"}
+- {id: armory, name: Washington Armory, at: [38.88820, -77.02050], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 60, height: 15, style: brick}, phases: [[1855, 1964, whole]], built: "1855",
+   text: "An armory on the Mall, a hospital in the Civil War and later a theatre and offices. The Air and Space Museum stands on its site.", wiki: "Armory_Square_Hospital"}
+- {id: bp-station, name: Baltimore and Potomac Railroad Station, at: [38.89200, -77.01980], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: shed, width: 40, depth: 120, height: 18, spans: 1, face: brick}, phases: [[1873, 1908, whole]], built: "1873, by Joseph M. Wilson",
+   text: "A railway station on the Mall, with its tracks across it. President Garfield was shot in its waiting room in 1881. It came down after Union Station opened.", wiki: "Baltimore_and_Potomac_Railroad_Station"}
+- {id: center-market, name: Center Market, at: [38.89320, -77.02250], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 230, depth: 60, height: 16, face: brick}, phases: [[1872, 1931, whole]], built: "1871 to 1872, by Adolf Cluss",
+   text: "The city's great market on Pennsylvania Avenue, with stalls for hundreds of sellers. It was pulled down for the National Archives.", wiki: "Center_Market,_Washington,_D.C."}
+- {id: burnes-cottage, name: David Burnes's cottage, at: [38.89250, -77.04000], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 10, depth: 6, height: 6, style: plaster}, phases: [[1750, 1894, whole]], built: "in the middle of the 18th century",
+   text: "The farmhouse of David Burnes, who owned the land of the White House and the Mall and sold it to the government with the other landowners in 1791.", wiki: "David_Burnes"}
+
+# The White House and Lafayette Square
+- {id: white-house, name: White House, osm: r19761182, turn: 0, rank: 1, evidence: standing, earlier: [President's House, 1901],
+   shape: {kind: outline, height: 21, wall: marble, roof: flat}, phases: [[1800, 1814, whole], [1814, 1817, ruin], [1817, now, whole]], built: "1792 to 1800, by James Hoban, and again 1815 to 1817",
+   text: "The home of every president since John Adams. British soldiers burned it in 1814, and it was rebuilt inside its walls. It was gutted and rebuilt again from 1949 to 1952.", wiki: "White_House"}
+- {id: treasury, name: Treasury Building, osm: r286293, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1842, now, whole]], built: "1836 to 1869, by Robert Mills and others",
+   text: "The oldest building of a department in the city. It stands in the line of Pennsylvania Avenue and blocks the view between the Capitol and the White House that L'Enfant planned.", wiki: "Treasury_Building_(Washington,_D.C.)"}
+- {id: eeob, name: Eisenhower Executive Office Building, osm: r4043910, turn: 90, rank: 2, evidence: standing, earlier: ["State, War, and Navy Building", 1999],
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead}, phases: [[1888, now, whole]], built: "1871 to 1888, by Alfred B. Mullett",
+   text: "Built for three departments, in the French style of the Second Empire, with high roofs and rows of columns. Many thought it ugly, and it was nearly pulled down more than once.", wiki: "Eisenhower_Executive_Office_Building"}
+- {id: st-johns, name: St. John's Church, osm: w48077340, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 25, height: 10, side: 5, top: 28, tip: lantern, portico: true}, phases: [[1816, now, whole]], built: "1816, by Benjamin Latrobe",
+   text: "The Church of the Presidents, across Lafayette Square from the White House. Every president since Madison has prayed here.", wiki: "St._John's_Episcopal_Church_(Lafayette_Square)"}
+- {id: decatur-house, name: Decatur House, osm: w1341584665, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1818, now, whole]], built: "1818, by Benjamin Latrobe",
+   text: "Built for the naval hero Stephen Decatur, who was killed in a duel two years later. Enslaved people lived in its back wing.", wiki: "Decatur_House"}
+- {id: renwick, name: Renwick Gallery, osm: w66420114, turn: 180, rank: 3, evidence: standing, earlier: [Corcoran Gallery of Art, 1897],
+   shape: {kind: outline, height: 16, wall: brick, roof: lead}, phases: [[1861, now, whole]], built: "1859 to 1874, by James Renwick",
+   text: "Built as the first art museum of the city, for William Wilson Corcoran's paintings. The Army took it over in the Civil War, and it opened only in 1874.", wiki: "Renwick_Gallery"}
+- {id: octagon, name: The Octagon House, osm: w65780799, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1801, now, whole]], built: "1799 to 1801, by William Thornton",
+   text: "A town house on a corner, which has six sides, not eight. President Madison lived here after the White House burned, and signed the Treaty of Ghent here in 1815.", wiki: "The_Octagon_House"}
+- {id: willard, name: Willard Hotel, at: [38.89680, -77.03275], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 40, height: 48, style: plaster, roof: slate}, phases: [[1850, 1901, whole, {kind: block, width: 40, depth: 30, height: 18, style: brick}], [1901, now, whole]], built: "1901, on the site of the hotel of 1850",
+   text: "Lincoln stayed in the older hotel before his inauguration. Julia Ward Howe wrote the Battle Hymn of the Republic in it in 1861.", wiki: "Willard_InterContinental_Washington"}
+- {id: eccles, name: Eccles Building, osm: w66418834, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: marble, roof: flat}, phases: [[1937, now, whole]], built: "1935 to 1937, by Paul Cret", text: "The seat of the Federal Reserve.", wiki: "Eccles_Building"}
+- {id: dar, name: DAR Constitution Hall, osm: w65780645, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: marble, roof: flat}, phases: [[1929, now, whole]], built: "1929, by John Russell Pope",
+   text: "In 1939 the Daughters of the American Revolution would not let Marian Anderson sing in their hall, because she was Black. She sang at the Lincoln Memorial instead.", wiki: "DAR_Constitution_Hall"}
+- {id: oas, name: Pan American Union Building, osm: w65780588, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: marble, roof: tiles}, phases: [[1910, now, whole]], built: "1908 to 1910", text: "The seat of the Organization of American States, on the site of David Burnes's cottage.", wiki: "Organization_of_American_States"}
+
+# Downtown and Pennsylvania Avenue
+- {id: old-post-office, name: Old Post Office, osm: w66418840, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, towers: [{at: [0, 20], side: 12, height: 96}]}, phases: [[1899, now, whole]], built: "1892 to 1899",
+   text: "A post office of granite with a clock tower, one of the tallest in the city. Plans for the Federal Triangle would have pulled it down, and it was saved more than once.", wiki: "Old_Post_Office_(Washington,_D.C.)"}
+- {id: patent-office, name: Patent Office Building, osm: w48041275, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[1840, 1867, whole, {kind: block, width: 80, depth: 30, height: 20, style: columns}], [1867, now, whole]], built: "1836 to 1867, by Robert Mills and Thomas U. Walter",
+   text: "A temple for patents and their models, with porticos after the Parthenon. Walt Whitman nursed soldiers here in the Civil War. Today it holds two museums of the Smithsonian.", wiki: "Old_Patent_Office_Building"}
+- {id: building-museum, name: National Building Museum, osm: w48040795, turn: 180, rank: 3, evidence: standing, earlier: [Pension Building, 1980],
+   shape: {kind: outline, height: 25, wall: brick, roof: lead}, phases: [[1887, now, whole]], built: "1882 to 1887, by Montgomery C. Meigs",
+   text: "Built of 15 million bricks for the offices of the pensions of the Civil War, around one of the largest halls in America.", wiki: "National_Building_Museum"}
+- {id: fords-theatre, name: Ford's Theatre, osm: w152132898, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles}, phases: [[1863, now, whole]], built: "1863",
+   text: "John Wilkes Booth shot Abraham Lincoln here on 14 April 1865. The theatre closed, and opened again only in 1968.", wiki: "Ford's_Theatre"}
+- {id: blodgetts-hotel, name: Blodgett's Hotel, at: [38.89650, -77.02250], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 36, depth: 25, height: 15, style: brick}, phases: [[1793, 1836, whole]], built: "from 1793, never finished as a hotel",
+   text: "Built as the prize of a lottery, it housed the Patent Office and the Post Office. It was the only government building the British spared in 1814. It burned in 1836.", wiki: "Burning_of_Washington"}
+- {id: wilson-building, name: John A. Wilson Building, osm: w66418778, turn: 180, rank: 4, evidence: standing, earlier: [District Building, 1994],
+   shape: {kind: outline, height: 18, wall: marble, roof: flat}, phases: [[1908, now, whole]], built: "1904 to 1908", text: "The city hall of the District.", wiki: "John_A._Wilson_Building"}
+- {id: commerce, name: Herbert C. Hoover Building, osm: r1029373, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1932, now, whole]], built: "1927 to 1932",
+   text: "The Department of Commerce, the first building of the Federal Triangle and for a time the largest office building in the world.", wiki: "Herbert_C._Hoover_Building"}
+- {id: reagan-building, name: Ronald Reagan Building, osm: w66418949, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: travertine, roof: flat}, phases: [[1998, now, whole]], built: "1998", text: "The last part of the Federal Triangle, on ground that stood empty as a car park for decades.", wiki: "Ronald_Reagan_Building_and_International_Trade_Center"}
+- {id: fbi, name: J. Edgar Hoover Building, osm: r380771, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 50, wall: concrete, roof: flat}, phases: [[1975, now, whole]], built: "1965 to 1975", text: "The seat of the FBI, of bare concrete.", wiki: "J._Edgar_Hoover_Building"}
+- {id: capital-one-arena, name: Capital One Arena, osm: w48041466, turn: 180, rank: 4, evidence: standing, earlier: [MCI Center, 2006],
+   shape: {kind: outline, height: 35, wall: brick, roof: flat}, phases: [[1997, now, whole]], built: "1997", text: "An arena that brought crowds back to the old Chinatown.", wiki: "Capital_One_Arena"}
+- {id: sixth-and-i, name: Sixth and I Synagogue, osm: w48041352, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 8, top: 24, lantern: 1}]}, phases: [[1908, now, whole]], built: "1908", text: "Built for the Adas Israel congregation. A church for decades, then a synagogue again from 2004.", wiki: "Sixth_%26_I_Historic_Synagogue"}
+- {id: st-matthews, name: Cathedral of St. Matthew the Apostle, osm: w55327016, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 17, top: 58, lantern: 5, surface: lead}]}, phases: [[1913, now, whole]], built: "1893 to 1913",
+   text: "The seat of the Catholic archbishop. The funeral Mass of John F. Kennedy was held here in 1963.", wiki: "Cathedral_of_St._Matthew_the_Apostle"}
+- {id: mayflower, name: Mayflower Hotel, osm: w55326955, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 36, wall: travertine, roof: flat}, phases: [[1925, now, whole]], built: "1925", text: "A hotel on Connecticut Avenue, where Franklin Roosevelt wrote his first inaugural speech.", wiki: "Mayflower_Hotel"}
+- {id: cairo, name: The Cairo, osm: w67079924, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 50, wall: brick, roof: flat}, phases: [[1894, now, whole]], built: "1894",
+   text: "A block of flats of 12 storeys, which frightened the city. Congress limited the height of buildings in 1899 and 1910, so the city has no towers.", wiki: "The_Cairo"}
+
+# Capitol Hill
+- {id: library-of-congress, name: Library of Congress, osm: r1029374, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 30, top: 59, lantern: 8, surface: gold}]}, phases: [[1897, now, whole]], built: "1890 to 1897",
+   text: "The library of Congress, first kept in the Capitol, where the British burned it. Thomas Jefferson sold his books to start it again. The building's dome was covered with gold leaf.", wiki: "Thomas_Jefferson_Building"}
+- {id: supreme-court, name: Supreme Court Building, osm: r286501, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: marble, roof: flat}, phases: [[1935, now, whole]], built: "1932 to 1935, by Cass Gilbert",
+   text: "The court sat in the Capitol until 1935. Its temple of white marble stands where the Old Brick Capitol stood.", wiki: "United_States_Supreme_Court_Building"}
+- {id: old-brick-capitol, name: Old Brick Capitol, at: [38.89060, -77.00440], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 25, height: 15, style: brick}, phases: [[1815, 1929, whole]], built: "1815",
+   text: "Congress met here while the Capitol was rebuilt. In the Civil War it was a prison for Confederates and spies.", wiki: "Old_Brick_Capitol"}
+- {id: duddington, name: Duddington, at: [38.88290, -77.00500], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 20, depth: 15, height: 10, style: brick, roof: hip}, phases: [[1793, 1886, whole]], built: "1793",
+   text: "The house of Daniel Carroll, who owned much of Capitol Hill. L'Enfant had its first walls pulled down because they stood in New Jersey Avenue, and lost his post over it.", wiki: "Capitol_Hill"}
+- {id: union-station, name: Union Station, osm: w67100178, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 29, wall: marble, roof: lead}, phases: [[1907, now, whole]], built: "1903 to 1908, by Daniel Burnham",
+   text: "One station for all the railways, which took their tracks off the Mall. Its hall was modelled on the Baths of Diocletian in Rome.", wiki: "Washington_Union_Station"}
+- {id: bo-station, name: Baltimore and Ohio Railroad Station, at: [38.89600, -77.01100], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 80, height: 14, style: brick}, phases: [[1851, 1907, whole]], built: "1851",
+   text: "The station of the first railway to reach the city. Lincoln arrived here in secret in 1861.", wiki: "Washington_Union_Station"}
+- {id: postal-museum, name: City Post Office, osm: w67100670, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: flat}, phases: [[1914, now, whole]], built: "1914, by Daniel Burnham", text: "The post office beside Union Station, by the same architect. It holds the National Postal Museum.", wiki: "National_Postal_Museum"}
+- {id: cannon, name: Cannon House Office Building, osm: r286503, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble, roof: flat}, phases: [[1908, now, whole]], built: "1908", text: "The first office building of Congress.", wiki: "Cannon_House_Office_Building"}
+- {id: russell, name: Russell Senate Office Building, osm: r1029367, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble, roof: flat}, phases: [[1909, now, whole]], built: "1909", text: "The first office building of the Senate, the twin of the Cannon Building.", wiki: "Russell_Senate_Office_Building"}
+- {id: hart, name: Hart Senate Office Building, osm: w66733226, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: marble, roof: flat}, phases: [[1982, now, whole]], built: "1982", text: "A modern block of marble around a high atrium.", wiki: "Hart_Senate_Office_Building"}
+- {id: folger, name: Folger Shakespeare Library, osm: w67460587, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: marble, roof: flat}, phases: [[1932, now, whole]], built: "1932, by Paul Cret", text: "The largest collection of Shakespeare's printed works.", wiki: "Folger_Shakespeare_Library"}
+- {id: eastern-market, name: Eastern Market, osm: w67460471, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1873, now, whole]], built: "1873, by Adolf Cluss", text: "A market hall of brick on Capitol Hill, still open.", wiki: "Eastern_Market,_Washington,_D.C."}
+- {id: christ-church-hill, name: Christ Church, Washington Parish, osm: w55332523, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles, towers: [{at: [0, 9], side: 5, height: 20}]}, phases: [[1807, now, whole]], built: "1806 to 1807", text: "One of the oldest churches of the federal city, near the Navy Yard.", wiki: "Christ_Church,_Washington_Parish"}
+- {id: emancipation, name: Emancipation Memorial, at: [38.88975, -76.99020], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6}, phases: [[1876, now, whole]], built: "1876",
+   text: "Lincoln with a freed man kneeling before him, paid for by freed people. Frederick Douglass spoke when it was unveiled.", wiki: "Emancipation_Memorial"}
+
+# The Navy Yard, Southwest and Anacostia
+- {id: latrobe-gate, name: Latrobe Gate, osm: w67260197, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1806, now, whole]], built: "1806, by Benjamin Latrobe",
+   text: "The gate of the Navy Yard, founded in 1799. Its men burned the yard themselves in 1814 so that the British could not take it.", wiki: "Washington_Navy_Yard"}
+- {id: war-college, name: National War College, osm: w67254524, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead, domes: [{at: [0, 0], diameter: 12, top: 30, lantern: 2}]}, phases: [[1907, now, whole]], built: "1903 to 1907, by McKim, Mead and White",
+   text: "At the point of Fort McNair, once the Arsenal. Four of those condemned for Lincoln's murder were hanged at the Arsenal in 1865.", wiki: "Fort_Lesley_J._McNair"}
+- {id: notley-young, name: Notley Young's house, at: [38.88100, -77.02450], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 22, depth: 14, height: 10, style: brick, roof: hip}, phases: [[1756, 1856, whole]], built: "in the middle of the 18th century",
+   text: "The house of one of the largest landowners of the new city, above the Potomac where Southwest grew. Notley Young held many people in slavery.", wiki: "Southwest_(Washington,_D.C.)"}
+- {id: nationals-park, name: Nationals Park, osm: w67260011, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 260, width: 230, height: 30, field: [120, 120]}, phases: [[2008, now, whole]], built: "2008", text: "The ballpark of the Washington Nationals, on the old industrial shore of the Anacostia.", wiki: "Nationals_Park"}
+- {id: audi-field, name: Audi Field, osm: w910656537, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 160, width: 125, height: 22, field: [105, 68]}, phases: [[2018, now, whole]], built: "2018", text: "A stadium for football at Buzzard Point.", wiki: "Audi_Field"}
+- {id: douglass-house, name: Cedar Hill, osm: w295276504, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1859, now, whole]], built: "about 1859",
+   text: "Frederick Douglass, who escaped from slavery and became the best-known speaker against it, lived on this hill in Anacostia from 1877 until his death in 1895.", wiki: "Frederick_Douglass_National_Historic_Site"}
+
+# Foggy Bottom and the river
+- {id: kennedy-center, name: Kennedy Center, osm: w66418634, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 32, wall: marble, roof: flat}, phases: [[1971, now, whole]], built: "1964 to 1971, by Edward Durell Stone",
+   text: "The national theatre, named for John F. Kennedy after his death, in a long box of white marble from Carrara above the Potomac.", wiki: "Kennedy_Center"}
+- {id: watergate, name: Watergate complex, osm: w66417587, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1967, now, whole]], built: "1963 to 1971",
+   text: "Curved blocks of flats, offices and a hotel. A break-in at the Democrats' office here in 1972 led to the fall of President Nixon.", wiki: "Watergate_complex"}
+
+# Georgetown
+- {id: old-stone-house, name: Old Stone House, osm: w66693149, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: tiles}, phases: [[1765, now, whole]], built: "1765",
+   text: "The oldest building in the city still on its first foundations, the house and shop of a cabinet maker on the main street of Georgetown.", wiki: "Old_Stone_House_(Washington,_D.C.)"}
+- {id: suters-tavern, name: Suter's Tavern, at: [38.90360, -77.06140], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 12, depth: 10, height: 8, style: brick}, phases: [[1783, 1830, whole]], built: "before 1783",
+   text: "George Washington met the landowners here in March 1791 and agreed with them on the land of the federal city. Where it stood is not known exactly.", wiki: "Suter's_Tavern"}
+- {id: healy-hall, name: Healy Hall, osm: w444583709, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: lead, towers: [{at: [0, 10], side: 10, height: 61}]}, phases: [[1879, now, whole]], built: "1877 to 1879",
+   text: "The great hall of Georgetown University, founded in 1789 as the oldest Catholic university in the country. The hall is named for its president Patrick Healy, the son of an enslaved mother.", wiki: "Healy_Hall"}
+- {id: dumbarton-oaks, name: Dumbarton Oaks, osm: w66691700, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1801, now, whole]], built: "1801",
+   text: "A house with famous gardens above Georgetown. Diplomats met here in 1944 to plan the United Nations.", wiki: "Dumbarton_Oaks"}
+- {id: tudor-place, name: Tudor Place, osm: w66692177, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1816, now, whole]], built: "1816, by William Thornton", text: "The house of Martha Washington's granddaughter, from where the family watched the Capitol burn in 1814.", wiki: "Tudor_Place"}
+- {id: christ-church-georgetown, name: Christ Church, Georgetown, osm: w66692307, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles, towers: [{at: [0, 12], side: 6, height: 30}]}, phases: [[1886, now, whole]], built: "1885 to 1886", text: "A Gothic church of red brick.", wiki: "Christ_Church_(Georgetown,_Washington,_D.C.)"}
+- {id: analostan, name: Mason's house on Analostan Island, at: [38.89620, -77.06580], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 18, depth: 12, height: 9, style: brick, roof: hip}, phases: [[1796, 1833, whole], [1833, 1906, ruin]], built: "about 1796",
+   text: "John Mason's house and gardens on the island, which is Theodore Roosevelt Island today. The family left in the 1830s, and only its foundations remain.", wiki: "Theodore_Roosevelt_Island"}
+
+# Northwest and uptown
+- {id: cathedral, name: Washington National Cathedral, osm: r2682714, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 40, depth: 160, height: 34, transept: 82, towers: [71, 71], crossing: 92},
+   phases: [[1912, 1932, whole, {kind: church, width: 20, depth: 40, height: 20}], [1932, 1964, whole, {kind: cathedral, width: 40, depth: 80, height: 34, transept: 82, towers: [0, 0]}],
+     [1964, 1976, whole, {kind: cathedral, width: 40, depth: 110, height: 34, transept: 82, towers: [0, 0], crossing: 92}],
+     [1976, 1990, whole, {kind: cathedral, width: 40, depth: 160, height: 34, transept: 82, towers: [0, 0], crossing: 92}], [1990, now, whole]],
+   built: "1907 to 1990",
+   text: "A Gothic cathedral built over 83 years on Mount St. Alban, one of the highest points of the city. Its central tower is the highest point in Washington.", wiki: "Washington_National_Cathedral"}
+- {id: basilica, name: Basilica of the National Shrine of the Immaculate Conception, osm: w297739340, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 73, depth: 140, height: 30, porticos: 1, dome: {diameter: 33, top: 72, surface: blue}, colour: white, tower: {at: [30, 75], side: 10, top: 100}},
+   phases: [[1925, 1959, whole, {kind: block, width: 73, depth: 100, height: 10, style: marble}], [1959, now, whole]], built: "1920 to 1959, the crypt first",
+   text: "The largest Catholic church in North America, with a dome of blue and gold tiles and a bell tower of 100 metres.", wiki: "Basilica_of_the_National_Shrine_of_the_Immaculate_Conception"}
+- {id: peirce-mill, name: Peirce Mill, osm: w91804909, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1829, now, whole]], built: "about 1829", text: "A mill of stone on Rock Creek, which ground grain until 1897.", wiki: "Peirce_Mill"}
+- {id: naval-observatory, name: Old Naval Observatory, osm: w66419055, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 7, top: 19, lantern: 0.5}]}, phases: [[1844, now, whole]], built: "1844",
+   text: "The Navy's observatory in Foggy Bottom. Asaph Hall found the two moons of Mars with its telescope in 1877.", wiki: "Old_Naval_Observatory"}
+- {id: lincoln-cottage, name: President Lincoln's Cottage, osm: w297762403, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1842, now, whole]], built: "1842",
+   text: "The cottage of the Soldiers' Home, where Lincoln lived in the summers of 1862 to 1864 and worked on the Emancipation Proclamation.", wiki: "President_Lincoln's_Cottage_at_the_Soldiers'_Home"}
+- {id: howard-theatre, name: Howard Theatre, osm: w67231795, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1910, now, whole]], built: "1910",
+   text: "One of the first large theatres in the country for Black audiences. Duke Ellington, who grew up nearby, played here.", wiki: "Howard_Theatre"}
+- {id: lincoln-theatre, name: Lincoln Theatre, osm: w67133481, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: flat}, phases: [[1922, now, whole]], built: "1922", text: "A theatre on U Street, when the street was called Black Broadway.", wiki: "Lincoln_Theatre_(Washington,_D.C.)"}
+- {id: founders-library, name: Founders Library, osm: w226022474, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles, towers: [{at: [0, 15], side: 8, height: 45}]}, phases: [[1939, now, whole]], built: "1939",
+   text: "The library of Howard University, founded in 1867 for freed people, with a clock tower after Independence Hall. The tower's height is an estimate.", wiki: "Founders_Library"}
+- {id: gallaudet, name: College Hall, osm: w296967398, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: lead, towers: [{at: [0, 12], side: 8, height: 40}]}, phases: [[1877, now, whole]], built: "1877",
+   text: "The main hall of Gallaudet University, the first college for deaf people in the world. Lincoln signed its charter in 1864.", wiki: "Gallaudet_University"}
+- {id: uline-arena, name: Uline Arena, osm: w66796720, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: flat}, phases: [[1941, now, whole]], built: "1941", text: "The Beatles played their first concert in America here in February 1964.", wiki: "Uline_Arena"}
+- {id: griffith-stadium, name: Griffith Stadium, at: [38.91700, -77.02030], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 200, width: 170, height: 18, field: [120, 100]}, phases: [[1911, 1965, whole]], built: "1911",
+   text: "The ballpark of the Washington Senators. Howard University's hospital stands on its site.", wiki: "Griffith_Stadium"}
+- {id: wilson-house, name: Woodrow Wilson House, osm: w66790013, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1915, now, whole]], built: "1915", text: "The house where Woodrow Wilson lived after the White House, from 1921 until his death in 1924.", wiki: "Woodrow_Wilson_House_(Washington,_D.C.)"}
+- {id: anderson-house, name: Anderson House, osm: w66646611, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1905, now, whole]], built: "1905", text: "One of the great houses of Massachusetts Avenue, the street of embassies.", wiki: "Larz_Anderson_House"}
+
+# East of the Anacostia
+- {id: rfk-stadium, name: Robert F. Kennedy Memorial Stadium, at: [38.88980, -76.97190], turn: 0, rank: 3, evidence: standing, earlier: [D.C. Stadium, 1969],
+   shape: {kind: stadium, length: 260, width: 220, height: 30, field: [110, 70]}, phases: [[1961, 2025, whole]], built: "1961",
+   text: "A round stadium for football and baseball by the Anacostia. It was pulled down in 2025.", wiki: "Robert_F._Kennedy_Memorial_Stadium"}
+
+# Virginia
+- {id: pentagon, name: The Pentagon, osm: r89605, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 23, wall: concrete, roof: flat}, phases: [[1943, now, whole]], built: "1941 to 1943",
+   text: "The seat of the Department of Defense, one of the largest office buildings in the world, built in 16 months. A plane hijacked by terrorists struck its west side on 11 September 2001.", wiki: "The_Pentagon"}
+- {id: arlington-house, name: Arlington House, osm: w41279883, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1818, now, whole]], built: "1803 to 1818",
+   text: "Built by George Washington Parke Custis on the hill above the river. Robert E. Lee lived here until 1861. The Army made its grounds a cemetery for the Union dead in 1864.", wiki: "Arlington_House,_The_Robert_E._Lee_Memorial"}
+- {id: amphitheater, name: Memorial Amphitheater, osm: r15311889, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: marble, roof: flat}, phases: [[1920, now, whole]], built: "1915 to 1920",
+   text: "An amphitheatre of marble in Arlington National Cemetery. The Tomb of the Unknown Soldier stands at its east side.", wiki: "Arlington_Memorial_Amphitheater"}
+- {id: marine-memorial, name: Marine Corps War Memorial, osm: w45297440, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 24}, phases: [[1954, now, whole]], built: "1954",
+   text: "Six men raising the flag on Iwo Jima in 1945, cast in bronze from the photograph by Joe Rosenthal.", wiki: "Marine_Corps_War_Memorial"}
+- {id: carillon, name: Netherlands Carillon, osm: w41273627, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 39}, phases: [[1960, now, whole]], built: "1960", text: "A tower of bells, a gift of the Netherlands for American help in the Second World War.", wiki: "Netherlands_Carillon"}
+- {id: airport-terminal, name: Terminal of Washington National Airport, osm: w55970540, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat}, phases: [[1941, now, whole]], built: "1941",
+   text: "The airport was built on mud dredged from the Potomac. Franklin Roosevelt laid its cornerstone and chose its place.", wiki: "Ronald_Reagan_Washington_National_Airport"}
+- {id: national-hall, name: National Hall, osm: w472272250, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: flat, vaults: 15}, phases: [[1997, now, whole]], built: "1997, by César Pelli", text: "The airport's newer terminal, under rows of small domes.", wiki: "Ronald_Reagan_Washington_National_Airport"}
+- {id: abingdon, name: Abingdon, at: [38.85250, -77.04400], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 15, depth: 10, height: 8, style: plaster}, phases: [[1746, 1930, whole], [1930, now, ruin]], built: "about 1746",
+   text: "A plantation house where Nelly Custis, Martha Washington's granddaughter, was born. It burned in 1930, and its ruins lie by the airport.", wiki: "Abingdon_(plantation)"}
+
+# Alexandria
+- {id: carlyle-house, name: Carlyle House, osm: w205321339, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: tiles}, phases: [[1753, now, whole]], built: "1753",
+   text: "The stone house of the merchant John Carlyle, one of the founders of Alexandria. British generals met here in 1755 to plan the war against the French.", wiki: "Carlyle_House"}
+- {id: christ-church-alexandria, name: Christ Church, Alexandria, at: [38.80630, -77.04730], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 25, height: 10, side: 6, top: 30, tip: stages, brick: true}, phases: [[1773, now, whole]], built: "1767 to 1773",
+   text: "George Washington and Robert E. Lee both had pews in this church of brick.", wiki: "Christ_Church_(Alexandria,_Virginia)"}
+- {id: old-presbyterian, name: Old Presbyterian Meeting House, osm: w219320702, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1775, now, whole]], built: "1774 to 1775, again after a fire in 1835", text: "The church of Alexandria's Scottish merchants.", wiki: "Old_Presbyterian_Meeting_House"}
+- {id: gadsbys, name: Gadsby's Tavern, osm: w205317817, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1785, now, whole]], built: "1785 and 1792",
+   text: "A tavern and a hotel, where the town held its political dinners and balls. George Washington was a guest.", wiki: "Gadsby's_Tavern"}
+- {id: torpedo-factory, name: Torpedo Factory, osm: w204586371, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1919, now, whole]], built: "1918 to 1919", text: "The Navy made torpedoes here in both world wars. Since 1974 it holds artists' studios.", wiki: "Torpedo_Factory_Art_Center"}
+- {id: masonic-memorial, name: George Washington Masonic National Memorial, osm: w160819595, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: pharos, width: 50, depth: 75, height: 101}, phases: [[1932, now, whole]], built: "1922 to 1932",
+   text: "A tower on Shooter's Hill built by the Freemasons for Washington, who was one of them. Its shape follows the lighthouse of ancient Alexandria.", wiki: "George_Washington_Masonic_National_Memorial"}
+- {id: jones-point, name: Jones Point Lighthouse, osm: w496345065, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1856, now, whole]], built: "1856",
+   text: "A small lighthouse on the river. The south corner stone of the District, set in 1791, lies in its sea wall.", wiki: "Jones_Point_Light"}
+- {id: alexandria-city-hall, name: Alexandria City Hall, osm: r8877934, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: lead, towers: [{at: [0, 20], side: 6, height: 40}]}, phases: [[1873, now, whole]], built: "1871 to 1873, by Adolf Cluss", text: "The town hall on Market Square.", wiki: "Alexandria_City_Hall"}
+- {id: alexandria-station, name: Alexandria Union Station, osm: w232951762, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: tiles}, phases: [[1905, now, whole]], built: "1905", text: "The railway station of Alexandria, below the Masonic Memorial.", wiki: "Alexandria_Union_Station"}
+
+# Maryland
+- {id: bostwick, name: Bostwick, osm: w416670359, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1746, now, whole]], built: "1746", text: "The house of a merchant of Bladensburg, then a port for tobacco on the Anacostia. The British beat the Americans near here in 1814 before they burned Washington.", wiki: "Bostwick_(Bladensburg,_Maryland)"}

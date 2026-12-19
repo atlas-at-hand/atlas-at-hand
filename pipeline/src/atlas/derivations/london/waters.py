@@ -54,7 +54,8 @@ def docks(features: list[Feature]) -> list[BaseGeometry]:
     return [p for f, shape in parts if shape.area > DOCK or "Dock" in f.tags.get("name", "") for p in place.polygons(shape)]
 
 
-def waters(features: list[Feature], geography: dict, river: BaseGeometry, inland: list[BaseGeometry]) -> shores.Waters:
+def waters(features: list[Feature], geography: dict, river: BaseGeometry, inland: list[BaseGeometry], ages: tuple[int, ...] = AGES, others: int = OTHERS) -> shores.Waters:
+    """The water of each of `ages`. Washington has its own ages."""
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
         if _is_water(f):
@@ -70,17 +71,17 @@ def waters(features: list[Feature], geography: dict, river: BaseGeometry, inland
         shapes += [place.area(entry["area"])] if "area" in entry else []
         dug.append((place.year(entry["from"]), place.year(entry.get("to", "now")), shapely.union_all(shapes)))
     rest = shapely.union_all(inland).difference(shapely.union_all(named).buffer(2))
-    dug.append((OTHERS, place.NOW, rest))
+    dug.append((others, place.NOW, rest))
     wider = []
     for entry in geography["river"]:
         ground = place.area(entry["area"])
         until = place.year(entry["until"])
         wider.append((until, _wild(river.buffer(entry["reach"]).intersection(ground) if "reach" in entry else ground) if until <= WILD else river.buffer(entry["reach"]).intersection(ground) if "reach" in entry else ground))
-    ages = []
-    for until in AGES:
+    pictures = []
+    for until in ages:
         whole = shapely.union_all([river, *(s for last, s in wider if last >= until), *(s for start, end, s in dug if start < until <= end)])
-        ages.append((until, whole.buffer(6).buffer(-12).buffer(6).union(river)))
-    return shores.Waters(shapely.union_all(inland), ages)
+        pictures.append((until, whole.buffer(6).buffer(-12).buffer(6).union(river)))
+    return shores.Waters(shapely.union_all(inland), pictures)
 
 
 def lowland(river: BaseGeometry) -> list[tuple[BaseGeometry, float]]:

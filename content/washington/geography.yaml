@@ -1,0 +1,293 @@
+# The ground of Washington's story, drawn by hand from the cited articles, L'Enfant's plan of 1791, Ellicott's plan of
+# 1792 and Boschke's maps of 1857 and 1861 (Library of Congress, public domain), with today's streets of OpenStreetMap as
+# the frame. Places are [latitude, longitude]. Lines and outlines that are gone are estimates, to about 50 to 100 metres.
+
+# The built-up ground of Washington City, Georgetown, Alexandria and Bladensburg by each year, every one holding those
+# before it (city/lots.py). Houses before today's stand along today's streets inside them (washington/fabric.py).
+growth:
+  # Georgetown, laid out in 1751, and Alexandria, laid out in 1749, with Bladensburg's port of 1742.
+  - year: 1765
+    areas:
+      - [[38.9030, -77.0590], [38.9066, -77.0590], [38.9070, -77.0635], [38.9060, -77.0668], [38.9033, -77.0668]]
+      - [[38.8100, -77.0408], [38.8100, -77.0442], [38.8025, -77.0442], [38.8025, -77.0408]]
+    circles:
+      - {at: [38.9390, -76.9372], radius: 170}
+  # The first years of the federal city: the President's House, the Capitol, the Navy Yard and Greenleaf Point.
+  - year: 1800
+    areas:
+      - [[38.9025, -77.0578], [38.9098, -77.0578], [38.9112, -77.0640], [38.9095, -77.0698], [38.9040, -77.0700]]
+      - [[38.8112, -77.0402], [38.8112, -77.0472], [38.7985, -77.0472], [38.7985, -77.0402]]
+      - [[38.8995, -77.0440], [38.9010, -77.0330], [38.8965, -77.0310], [38.8955, -77.0440]]
+      - [[38.8915, -77.0062], [38.8915, -77.0008], [38.8855, -77.0008], [38.8855, -77.0062]]
+      - [[38.8800, -76.9990], [38.8800, -76.9930], [38.8762, -76.9930], [38.8762, -76.9990]]
+    circles:
+      - {at: [38.9012, -77.0482], radius: 170}
+      - {at: [38.8735, -77.0172], radius: 190}
+      - {at: [38.8957, -77.0228], radius: 210}
+      - {at: [38.9390, -76.9372], radius: 240}
+  - year: 1820
+    areas:
+      - [[38.8932, -77.0160], [38.9012, -77.0160], [38.9022, -77.0430], [38.8962, -77.0442], [38.8945, -77.0380], [38.8928, -77.0260]]
+      - [[38.8925, -77.0070], [38.8915, -76.9988], [38.8790, -76.9928], [38.8760, -76.9990], [38.8830, -77.0060]]
+      - [[38.8835, -77.0230], [38.8840, -77.0140], [38.8722, -77.0150], [38.8722, -77.0200]]
+      - [[38.9030, -77.0540], [38.9030, -77.0470], [38.8972, -77.0470], [38.8972, -77.0540]]
+      - [[38.8132, -77.0398], [38.8132, -77.0525], [38.7975, -77.0525], [38.7975, -77.0398]]
+  - year: 1840
+    areas:
+      - [[38.8926, -77.0120], [38.9046, -77.0120], [38.9050, -77.0482], [38.8962, -77.0482], [38.8930, -77.0400]]
+      - [[38.8935, -77.0080], [38.8926, -76.9900], [38.8782, -76.9900], [38.8760, -77.0020], [38.8840, -77.0080]]
+      - [[38.8850, -77.0280], [38.8855, -77.0130], [38.8692, -77.0140], [38.8702, -77.0250]]
+  # Boschke's map of the city on the eve of the Civil War.
+  - year: 1861
+    areas:
+      - [[38.8925, -77.0110], [38.9070, -77.0120], [38.9120, -77.0200], [38.9110, -77.0250], [38.9072, -77.0300], [38.9076, -77.0430], [38.9050, -77.0500], [38.8982, -77.0532], [38.8950, -77.0482], [38.8925, -77.0400]]
+      - [[38.8960, -77.0120], [38.9032, -77.0120], [38.9032, -77.0020], [38.8960, -77.0030]]
+      - [[38.8942, -77.0062], [38.8936, -76.9870], [38.8790, -76.9870], [38.8762, -77.0030], [38.8850, -77.0070]]
+      - [[38.8860, -77.0300], [38.8862, -77.0120], [38.8666, -77.0140], [38.8710, -77.0280]]
+      - [[38.9020, -77.0570], [38.9140, -77.0570], [38.9152, -77.0650], [38.9122, -77.0722], [38.9040, -77.0730]]
+      - [[38.8682, -76.9892], [38.8682, -76.9840], [38.8620, -76.9840], [38.8620, -76.9892]]
+      - [[38.8152, -77.0395], [38.8152, -77.0532], [38.7960, -77.0532], [38.7960, -77.0395]]
+  # Under Alexander Shepherd's Board of Public Works the city filled out towards its boundary.
+  - year: 1877
+    areas:
+      - [[38.8925, -77.0100], [38.9100, -77.0090], [38.9160, -77.0200], [38.9196, -77.0360], [38.9146, -77.0460], [38.9100, -77.0512], [38.9020, -77.0562], [38.8950, -77.0520], [38.8925, -77.0400]]
+      - [[38.8990, -77.0080], [38.8990, -76.9840], [38.8800, -76.9840], [38.8762, -77.0030], [38.8862, -77.0080]]
+  # The whole city inside Florida Avenue, Anacostia and Alexandria to its railway.
+  - year: 1900
+    areas:
+      - [[38.8925, -77.0100], [38.9100, -77.0092], [38.9072, -77.0000], [38.9006, -76.9835], [38.8962, -76.9780], [38.8790, -76.9780], [38.8740, -77.0050], [38.8662, -77.0145], [38.8740, -77.0300], [38.8862, -77.0322], [38.8925, -77.0400]]
+      - [[38.9100, -77.0092], [38.9160, -77.0200], [38.9196, -77.0360], [38.9146, -77.0460], [38.9100, -77.0512], [38.9020, -77.0562], [38.8950, -77.0520], [38.8925, -77.0400]]
+      - [[38.8720, -76.9920], [38.8720, -76.9800], [38.8580, -76.9800], [38.8580, -76.9920]]
+      - [[38.8180, -77.0390], [38.8180, -77.0600], [38.7950, -77.0600], [38.7950, -77.0390]]
+
+# The suburbs, for the years of today's buildings outside the District's records (washington/modern.py). A building
+# in one of them takes a year between the step before and its own, unless satellites saw it built after 1975.
+later:
+  - year: 1905
+    circles:
+      - {at: [38.9780, -77.0070], radius: 900}
+      - {at: [38.9555, -76.9450], radius: 700}
+      - {at: [38.9690, -77.0770], radius: 700}
+      - {at: [38.8260, -77.0570], radius: 650}
+      - {at: [38.8870, -77.0950], radius: 450}
+      - {at: [38.9410, -76.9640], radius: 600}
+      - {at: [38.8850, -76.9160], radius: 450}
+  - year: 1930
+    areas:
+      # Arlington along Wilson Boulevard and the trolleys, Aurora Hills and Del Ray.
+      - [[38.9000, -77.0980], [38.8990, -77.0760], [38.8870, -77.0760], [38.8760, -77.0900], [38.8780, -77.1150], [38.8880, -77.1150]]
+      - [[38.8600, -77.0620], [38.8600, -77.0520], [38.8380, -77.0500], [38.8180, -77.0560], [38.8180, -77.0660], [38.8380, -77.0650]]
+      # Chevy Chase, Bethesda, Silver Spring and Takoma Park.
+      - [[38.9900, -77.1000], [38.9900, -77.0700], [38.9680, -77.0700], [38.9680, -77.1000]]
+      - [[39.0050, -77.0450], [39.0050, -76.9950], [38.9700, -76.9950], [38.9700, -77.0450]]
+      # Hyattsville, Mount Rainier, Brentwood and Cottage City.
+      - [[38.9650, -76.9700], [38.9650, -76.9300], [38.9300, -76.9300], [38.9300, -76.9700]]
+  - year: 1950
+    areas:
+      - [[38.9150, -77.1450], [38.9150, -77.0700], [38.8700, -77.0650], [38.8350, -77.0450], [38.8000, -77.0450], [38.8000, -77.1000], [38.8400, -77.1400], [38.8800, -77.1500]]
+      - [[39.0080, -77.1200], [39.0080, -76.9600], [38.9200, -76.9200], [38.8800, -76.9000], [38.8500, -76.9300], [38.8300, -76.9800], [38.9000, -76.9800], [38.9600, -77.0300], [38.9700, -77.1200]]
+  - year: 1970
+    areas:
+      - [[39.0200, -77.2000], [39.0200, -76.8600], [38.7600, -76.8600], [38.7600, -77.2000]]
+
+# Quarters cleared as a whole, where streets by rule stand for the lost ones (london/fabric.py `lost`): Southwest,
+# cleared from 1954; the Federal Triangle, from 1928; Swampoodle, for Union Station from 1903; Foggy Bottom by the river.
+lost:
+  areas:
+    - [[38.8832, -77.0300], [38.8836, -77.0092], [38.8712, -77.0092], [38.8682, -77.0142], [38.8742, -77.0240], [38.8812, -77.0300]]
+    - [[38.8946, -77.0330], [38.8962, -77.0212], [38.8926, -77.0196], [38.8921, -77.0330]]
+    - [[38.8992, -77.0082], [38.9042, -77.0082], [38.9042, -77.0022], [38.8992, -77.0022]]
+    - [[38.9010, -77.0572], [38.9010, -77.0482], [38.8935, -77.0482], [38.8935, -77.0560]]
+
+# Ground that became parks and grounds without buildings, and the year their houses went.
+cleared:
+  - {name: The plaza of Union Station, year: 1905, area: [[38.8975, -77.0100], [38.8990, -77.0100], [38.8990, -77.0030], [38.8958, -77.0030], [38.8958, -77.0075]]}
+  - {name: The Capitol's grounds, year: 1874, area: [[38.8928, -77.0140], [38.8928, -77.0060], [38.8870, -77.0060], [38.8870, -77.0140]]}
+  - {name: The Senate's park, year: 1931, area: [[38.8958, -77.0120], [38.8958, -77.0060], [38.8928, -77.0060], [38.8928, -77.0120]]}
+  - {name: The Mall west of the Capitol, year: 1901, area: [[38.8928, -77.0220], [38.8928, -77.0140], [38.8870, -77.0140], [38.8870, -77.0220]]}
+
+# The corridors where shops and houses burned after Martin Luther King was killed in April 1968. Many lots stood empty
+# for decades.
+burned:
+  - {name: 14th Street, year: 1968, share: 0.45, area: [[38.9270, -77.0345], [38.9270, -77.0310], [38.9060, -77.0305], [38.9060, -77.0340]]}
+  - {name: 7th Street, year: 1968, share: 0.45, area: [[38.9170, -77.0240], [38.9170, -77.0200], [38.9020, -77.0200], [38.9020, -77.0240]]}
+  - {name: H Street NE, year: 1968, share: 0.45, area: [[38.9012, -77.0020], [38.9012, -76.9840], [38.8994, -76.9840], [38.8994, -77.0020]]}
+
+# Villages and hamlets laid out by rule: the towns of the Nacotchtank and the places around the city before it reached
+# them. `levels` is the share of their lots built on in each year.
+villages:
+  - {name: Nacotchtank, kind: native, at: [38.8628, -76.9990], radius: 120, lot: 900, levels: [[1500, 0.55], [1608, 0.7], [1650, 0.5], [1668, 0.25], [1680, 0]]}
+  - {name: A hamlet of the Nacotchtank upriver, kind: native, at: [38.9080, -76.9560], radius: 80, lot: 900, levels: [[1500, 0.4], [1640, 0.3], [1668, 0]]}
+  - {name: The Nacotchtank on Analostan Island, kind: native, at: [38.8975, -77.0650], radius: 70, lot: 900, levels: [[1660, 0], [1668, 0.6], [1680, 0.4], [1697, 0]]}
+  - {name: Hamburg, at: [38.8978, -77.0505], radius: 120, lot: 900, levels: [[1768, 0], [1772, 0.2], [1800, 0.35], [1819, 0.35], [1820, 0]]}
+  - {name: Carrollsburg, at: [38.8688, -77.0108], radius: 150, lot: 900, levels: [[1770, 0], [1775, 0.08], [1800, 0.15], [1819, 0.1], [1820, 0]]}
+  - {name: Tenleytown, at: [38.9475, -77.0800], radius: 260, lot: 1200, levels: [[1790, 0], [1800, 0.2], [1880, 0.45], [1910, 0.45], [1925, 0]]}
+  - {name: Brightwood, at: [38.9625, -77.0275], radius: 260, lot: 1200, levels: [[1830, 0], [1860, 0.3], [1900, 0.4], [1925, 0]]}
+  - {name: Freedmen's Village, at: [38.8668, -77.0688], radius: 230, lot: 700, levels: [[1863, 0], [1864, 0.7], [1890, 0.55], [1899, 0.3], [1900, 0]]}
+  - {name: Barry Farm, at: [38.8585, -76.9925], radius: 260, lot: 800, levels: [[1867, 0], [1870, 0.5], [1900, 0.6], [1940, 0.45], [1943, 0]]}
+  - {name: Rosslyn, at: [38.8975, -77.0735], radius: 200, lot: 900, levels: [[1860, 0], [1870, 0.2], [1900, 0.4], [1930, 0.3], [1950, 0]]}
+
+# Water that was wider before land was made of it, until a year (london/waters.py).
+river:
+  - {name: The Potomac flats below the Monument, until: 1889, area: [[38.8945, -77.0548], [38.8935, -77.0505], [38.8926, -77.0450], [38.8921, -77.0402], [38.8899, -77.0392], [38.8876, -77.0368], [38.8856, -77.0337], [38.8836, -77.0320], [38.8811, -77.0282], [38.8790, -77.0242], [38.8740, -77.0206], [38.8690, -77.0186], [38.8640, -77.0176], [38.8590, -77.0176], [38.8560, -77.0240], [38.8650, -77.0390], [38.8780, -77.0480], [38.8880, -77.0570]]}
+  - {name: Hains Point, until: 1904, area: [[38.8745, -77.0300], [38.8690, -77.0250], [38.8590, -77.0200], [38.8518, -77.0232], [38.8600, -77.0352], [38.8700, -77.0365]]}
+  - {name: The mouth of Tiber Creek, until: 1871, area: [[38.8930, -77.0389], [38.8930, -77.0352], [38.8916, -77.0332], [38.8904, -77.0362], [38.8904, -77.0389]]}
+  - {name: The Anacostia flats, until: 1916, area: [[38.8736, -76.9870], [38.8790, -76.9750], [38.8840, -76.9680], [38.8900, -76.9622], [38.8960, -76.9592], [38.9010, -76.9582], [38.9022, -76.9652], [38.8960, -76.9702], [38.8890, -76.9710], [38.8830, -76.9740], [38.8790, -76.9800], [38.8760, -76.9860]]}
+  - {name: Columbia Island, until: 1916, area: [[38.8840, -77.0565], [38.8835, -77.0485], [38.8705, -77.0425], [38.8682, -77.0462], [38.8780, -77.0545]]}
+  - {name: Gravelly Point, until: 1938, area: [[38.8650, -77.0452], [38.8628, -77.0372], [38.8550, -77.0330], [38.8420, -77.0310], [38.8370, -77.0382], [38.8450, -77.0420], [38.8560, -77.0425], [38.8610, -77.0450]]}
+  - {name: Alexandria's shore before its banks were filled, until: 1790, area: [[38.8110, -77.0410], [38.8110, -77.0372], [38.8010, -77.0382], [38.8010, -77.0410]]}
+
+# Canals as lines with their width in metres, which washington/waters.py turns into areas.
+canals:
+  - {name: Washington City Canal, from: 1815, to: 1871, width: 30, points: [[38.8923, -77.0386], [38.8922, -77.0300], [38.8921, -77.0200], [38.8920, -77.0152], [38.8890, -77.0135], [38.8860, -77.0110], [38.8840, -77.0080], [38.8835, -77.0040], [38.8790, -77.0035], [38.8760, -77.0030], [38.8732, -77.0030]]}
+
+# Basins, pools and reservoirs with the years they held water. What is not named shows from 1900 (washington/waters.py).
+dug:
+  - {name: Tidal Basin, from: 1882, osm: [w26755238]}
+  - {name: Lincoln Memorial Reflecting Pool, from: 1923, osm: [w990979896]}
+  - {name: Constitution Gardens Pond, from: 1976, osm: [r359559]}
+  - {name: Capitol Reflecting Pool, from: 1971, osm: [w24238580]}
+  - {name: Kingman Lake, from: 1916, osm: [r1870168]}
+  - {name: McMillan Reservoir, from: 1902, osm: [w27873767]}
+  - {name: Georgetown Reservoir, from: 1859, osm: [r383766]}
+  - {name: Dalecarlia Reservoir, from: 1895, osm: [w42004025]}
+
+squares:
+  - {name: Market Square in Alexandria, from: 1749, to: now, area: [[38.8054, -77.0437], [38.8055, -77.0428], [38.8047, -77.0427], [38.8046, -77.0436]]}
+  - {name: Freedom Plaza, from: 1980, to: now, area: [[38.8963, -77.0322], [38.8963, -77.0300], [38.8957, -77.0300], [38.8957, -77.0322]]}
+
+# Gardens and groves with the square metres per tree.
+gardens:
+  - {name: The President's Park, spread: 320, from: 1801, to: now, area: [[38.8995, -77.0390], [38.8995, -77.0345], [38.8930, -77.0345], [38.8930, -77.0390]]}
+  - {name: Downing's grounds of the Smithsonian, spread: 220, from: 1852, to: 1935, area: [[38.8905, -77.0300], [38.8905, -77.0220], [38.8875, -77.0220], [38.8875, -77.0300]]}
+  - {name: The Capitol's grounds of Olmsted, spread: 200, from: 1875, to: now, area: [[38.8925, -77.0130], [38.8925, -77.0065], [38.8875, -77.0065], [38.8875, -77.0130]]}
+  - {name: The cherry trees by the Tidal Basin, spread: 90, heights: [4, 8], from: 1912, to: now, area: [[38.8862, -77.0420], [38.8862, -77.0340], [38.8800, -77.0340], [38.8800, -77.0420]]}
+  - {name: Lafayette Square, spread: 180, from: 1824, to: now, area: [[38.9005, -77.0375], [38.9005, -77.0353], [38.8988, -77.0353], [38.8988, -77.0375]]}
+  - {name: The woods of Arlington House, spread: 300, from: 1802, to: now, area: [[38.8850, -77.0790], [38.8850, -77.0680], [38.8720, -77.0680], [38.8720, -77.0790]]}
+  - {name: Congressional Cemetery, spread: 260, from: 1807, to: now, area: [[38.8830, -76.9800], [38.8830, -76.9760], [38.8800, -76.9760], [38.8800, -76.9800]]}
+  - {name: Oak Hill Cemetery, spread: 220, from: 1849, to: now, area: [[38.9135, -77.0580], [38.9135, -77.0545], [38.9112, -77.0545], [38.9112, -77.0580]]}
+  - {name: Dumbarton Oaks, spread: 240, from: 1801, to: now, area: [[38.9160, -77.0650], [38.9160, -77.0610], [38.9130, -77.0610], [38.9130, -77.0650]]}
+  - {name: The grounds of the Soldiers' Home, spread: 400, from: 1851, to: now, area: [[38.9410, -77.0160], [38.9410, -77.0080], [38.9300, -77.0080], [38.9300, -77.0160]]}
+
+# The elms of the Mall, planted after the McMillan Plan, as rows along each side.
+avenues:
+  - {name: The elms north of the Mall, from: 1935, points: [[38.8905, -77.0225], [38.8905, -77.0138]]}
+  - {name: The elms north of the Mall, from: 1935, points: [[38.8910, -77.0318], [38.8910, -77.0230]]}
+  - {name: The elms south of the Mall, from: 1935, points: [[38.8878, -77.0225], [38.8878, -77.0138]]}
+  - {name: The elms south of the Mall, from: 1935, points: [[38.8874, -77.0318], [38.8874, -77.0232]]}
+
+# The forest of oak, hickory and tulip trees that covered the hills before the plantations cleared them.
+forests:
+  - {name: The forest before the plantations, spread: 8000, from: 1500, to: 1720, area: [[39.0100, -77.1820], [39.0100, -76.8770], [38.7720, -76.8770], [38.7720, -77.1820]]}
+  - {name: The woods of the Rock Creek valley, spread: 700, from: 1500, to: 1890, area: [[38.9900, -77.0560], [38.9900, -77.0420], [38.9300, -77.0450], [38.9150, -77.0540], [38.9150, -77.0590], [38.9300, -77.0560]]}
+
+walls: []
+aqueducts: []
+
+# The forts of the Civil War, as banks of earth around their places (washington/forts.py). Their outlines are estimates.
+forts:
+  - {name: Fort Stevens, at: [38.9640, -77.0287], across: 120, sides: 5, turn: 10}
+  - {name: Fort Totten, at: [38.9488, -77.0042], across: 120, sides: 5}
+  - {name: Fort Slocum, at: [38.9580, -77.0150], across: 110, sides: 5}
+  - {name: Fort DeRussy, at: [38.9610, -77.0530], across: 90, sides: 4}
+  - {name: Fort Reno, at: [38.9520, -77.0770], across: 140, sides: 6}
+  - {name: Battery Kemble, at: [38.9305, -77.1035], across: 70, sides: 4}
+  - {name: Fort Bunker Hill, at: [38.9395, -76.9825], across: 100, sides: 5}
+  - {name: Fort Lincoln, at: [38.9230, -76.9520], across: 140, sides: 5}
+  - {name: Fort Mahan, at: [38.8960, -76.9410], across: 130, sides: 5}
+  - {name: Fort Dupont, at: [38.8740, -76.9480], across: 120, sides: 5}
+  - {name: Fort Davis, at: [38.8680, -76.9590], across: 90, sides: 4}
+  - {name: Fort Stanton, at: [38.8580, -76.9770], across: 120, sides: 5}
+  - {name: Fort Carroll, at: [38.8430, -76.9930], across: 110, sides: 5}
+  - {name: Fort Greble, at: [38.8270, -77.0110], across: 120, sides: 5}
+  - {name: Fort Runyon, at: [38.8650, -77.0560], across: 350, sides: 5, to: 1865}
+  - {name: Fort Corcoran, at: [38.8990, -77.0820], across: 130, sides: 5}
+  - {name: Fort Ethan Allen, at: [38.9190, -77.1160], across: 160, sides: 6, from: 1862}
+  - {name: Fort Marcy, at: [38.9280, -77.1110], across: 110, sides: 5, from: 1862}
+  - {name: Fort Albany, at: [38.8600, -77.0680], across: 120, sides: 5}
+  - {name: Fort Scott, at: [38.8460, -77.0610], across: 90, sides: 5}
+  - {name: Fort Ward, at: [38.8295, -77.1035], across: 150, sides: 5}
+  - {name: Fort Whipple, at: [38.8800, -77.0800], across: 120, sides: 5, from: 1863}
+  - {name: Fort C. F. Smith, at: [38.8960, -77.0950], across: 130, sides: 5, from: 1863}
+
+# Bridges that are gone. A bridge is drawn through its place over the water of its time (city/landmarks.py).
+bridges:
+  - {name: Long Bridge, from: 1809, to: 1906, at: [38.8745, -77.0398], bearing: 208, length: 1500, width: 9, span: 18, surface: wood}
+  - {name: Aqueduct Bridge, from: 1843, to: 1923, at: [38.9018, -77.0727], bearing: 195, length: 430, width: 10, span: 40, surface: travertine}
+  - {name: Chain Bridge of the 19th century, from: 1810, to: 1939, at: [38.9296, -77.1163], bearing: 130, length: 400, width: 8, span: 50, surface: wood}
+  - {name: Navy Yard Bridge, from: 1820, to: 1907, at: [38.8705, -76.9890], bearing: 150, length: 500, width: 9, span: 22, surface: wood}
+  - {name: Benning Bridge, from: 1805, to: 1892, at: [38.8975, -76.9640], bearing: 110, length: 300, width: 7, span: 20, surface: wood}
+  - {name: Woodrow Wilson Bridge of 1961, from: 1961, to: 2006, at: [38.7935, -77.0300], bearing: 100, length: 1800, width: 22, span: 60, surface: concrete}
+
+# Today's bridges in OpenStreetMap with the year they opened.
+bridge_years:
+  Francis Scott Key Bridge: 1923
+  Arlington Memorial Bridge: 1932
+  Theodore Roosevelt Memorial Bridge: 1964
+  Chain Bridge: 1939
+  George Mason Memorial Bridge: 1962
+  Rochambeau Bridge: 1972
+  Arland D. Williams Junior Memorial Bridge: 1950
+  Francis Case Memorial Bridge: 1962
+  Frederick Douglass Memorial Bridge: 2021
+  John Philip Sousa Bridge: 1941
+  Whitney Young Memorial Bridge: 1965
+  Woodrow Wilson Bridge: 2006
+
+# Years of buildings of today that the sources give wrongly.
+building_years: {}
+
+# Roads before the city, drawn by hand.
+streets:
+  - {name: The road from Georgetown to Bladensburg, from: 1720, to: 1800, width: 6, surface: earth, points: [[38.9095, -77.0560], [38.9150, -77.0450], [38.9190, -77.0360], [38.9160, -77.0220], [38.9100, -77.0090], [38.9000, -76.9830], [38.9200, -76.9580], [38.9370, -76.9400]]}
+  - {name: The road from Alexandria to the ferry at Georgetown, from: 1740, to: 1800, width: 6, surface: earth, points: [[38.8090, -77.0470], [38.8300, -77.0520], [38.8600, -77.0620], [38.8800, -77.0680], [38.8985, -77.0700]]}
+
+opened: []
+
+# Names on the map.
+quarters:
+  - {name: Potomac River, at: [38.8700, -77.0450], kind: water, from: 1500, to: now}
+  - {name: Potomac River, at: [38.8150, -77.0330], kind: water, from: 1500, to: now}
+  - {name: Anacostia River, at: [38.8700, -76.9930], kind: water, from: 1500, to: now}
+  - {name: Tiber Creek, at: [38.8930, -77.0370], kind: water, from: 1500, to: 1871}
+  - {name: Washington City Canal, at: [38.8921, -77.0250], kind: water, from: 1815, to: 1871}
+  - {name: Rock Creek, at: [38.9200, -77.0530], kind: water, from: 1500, to: now}
+  - {name: Tidal Basin, at: [38.8835, -77.0390], kind: water, from: 1897, to: now}
+  - {name: Nacotchtank, at: [38.8630, -76.9990], kind: quarter, from: 1500, to: 1700}
+  - {name: Analostan Island, at: [38.8975, -77.0650], kind: quarter, from: 1500, to: 1932}
+  - {name: Theodore Roosevelt Island, at: [38.8975, -77.0650], kind: quarter, from: 1932, to: now}
+  - {name: Jenkins Hill, at: [38.8899, -77.0090], kind: hill, from: 1500, to: 1793}
+  - {name: Capitol Hill, at: [38.8870, -76.9980], kind: quarter, from: 1800, to: now}
+  - {name: Georgetown, at: [38.9065, -77.0640], kind: quarter, from: 1751, to: now}
+  - {name: Alexandria, at: [38.8060, -77.0435], kind: quarter, from: 1749, to: now}
+  - {name: Bladensburg, at: [38.9390, -76.9372], kind: quarter, from: 1742, to: now}
+  - {name: Hamburg, at: [38.8978, -77.0505], kind: quarter, from: 1768, to: 1820}
+  - {name: Foggy Bottom, at: [38.8990, -77.0500], kind: quarter, from: 1820, to: now}
+  - {name: Carrollsburg, at: [38.8688, -77.0108], kind: quarter, from: 1770, to: 1820}
+  - {name: Navy Yard, at: [38.8750, -76.9950], kind: quarter, from: 1799, to: now}
+  - {name: Southwest, at: [38.8780, -77.0180], kind: quarter, from: 1800, to: now}
+  - {name: The Island, at: [38.8810, -77.0200], kind: quarter, from: 1815, to: 1871}
+  - {name: Swampoodle, at: [38.9000, -77.0060], kind: quarter, from: 1850, to: 1907}
+  - {name: Murder Bay, at: [38.8945, -77.0290], kind: quarter, from: 1862, to: 1930}
+  - {name: Federal Triangle, at: [38.8935, -77.0280], kind: quarter, from: 1938, to: now}
+  - {name: Uniontown, at: [38.8650, -76.9865], kind: quarter, from: 1854, to: 1886}
+  - {name: Anacostia, at: [38.8650, -76.9865], kind: quarter, from: 1886, to: now}
+  - {name: Barry Farm, at: [38.8585, -76.9925], kind: quarter, from: 1867, to: now}
+  - {name: Freedmen's Village, at: [38.8668, -77.0688], kind: quarter, from: 1863, to: 1900}
+  - {name: Dupont Circle, at: [38.9096, -77.0434], kind: quarter, from: 1880, to: now}
+  - {name: Logan Circle, at: [38.9096, -77.0297], kind: quarter, from: 1880, to: now}
+  - {name: Shaw, at: [38.9120, -77.0220], kind: quarter, from: 1870, to: now}
+  - {name: U Street, at: [38.9170, -77.0290], kind: quarter, from: 1900, to: now}
+  - {name: Columbia Heights, at: [38.9280, -77.0330], kind: quarter, from: 1900, to: now}
+  - {name: Brookland, at: [38.9330, -76.9930], kind: quarter, from: 1890, to: now}
+  - {name: Tenleytown, at: [38.9475, -77.0800], kind: quarter, from: 1790, to: now}
+  - {name: Brightwood, at: [38.9625, -77.0275], kind: quarter, from: 1830, to: now}
+  - {name: Cleveland Park, at: [38.9350, -77.0600], kind: quarter, from: 1895, to: now}
+  - {name: Rosslyn, at: [38.8960, -77.0720], kind: quarter, from: 1860, to: now}
+  - {name: Arlington, at: [38.8800, -77.1000], kind: quarter, from: 1920, to: now}
+  - {name: Takoma Park, at: [38.9780, -77.0070], kind: quarter, from: 1883, to: now}
+  - {name: Silver Spring, at: [38.9940, -77.0280], kind: quarter, from: 1900, to: now}
+  - {name: Hyattsville, at: [38.9555, -76.9450], kind: quarter, from: 1873, to: now}
+  - {name: Deanwood, at: [38.9050, -76.9350], kind: quarter, from: 1890, to: now}
+  - {name: Del Ray, at: [38.8260, -77.0570], kind: quarter, from: 1894, to: now}
+  - {name: The Wharf, at: [38.8790, -77.0240], kind: quarter, from: 2017, to: now}

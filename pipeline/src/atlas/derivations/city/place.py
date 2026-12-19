@@ -284,6 +284,12 @@ QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, d
 # 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
 MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
 
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
