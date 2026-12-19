@@ -186,6 +186,15 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/damascus/` are the atlas's own.
 
+The houses, streets, pools, walls and trees of Jerusalem (`jerusalem/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed, and the heights of the ground from the
+same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/jerusalem/` are the atlas's own.
+
 The houses, streets, river and trees of Fez (`fez/` in a release) are derived
 from OpenStreetMap and from the buildings of the Overture Maps Foundation, which
 joins data of OpenStreetMap and Microsoft. Both are under the Open Database
@@ -285,6 +294,21 @@ the digital terrain model DMR 5G of ČÚZK (CC BY 4.0), changed, and the years o
 houses outside the city's border from GHS-BUILT-S R2023A (European Commission,
 Joint Research Centre, CC BY 4.0). The texts, landmarks and outlines in
 `content/prague/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Angkor (`angkor/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Microsoft and Google. Many of its
+outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W. et al.
+(2021), "Continental-scale building detection from high resolution satellite
+imagery", arXiv:2107.12283). Overture offers them under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground and of the forest from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+medieval houses follow published descriptions of the lidar surveys of the Khmer
+Archaeology Lidar Consortium and the Cambodian Archaeological Lidar Initiative;
+none of their data are used. The texts, landmarks and outlines in
+`content/angkor/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Kraków (`krakow/` in a release)
 are derived from OpenStreetMap (Open Database License, and so are these). They
@@ -465,6 +489,16 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/gyeongju/` are the atlas's
 own.
 
+The houses, streets, waters, marshes and trees of Venice (`venice/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. Their heights above the sea come from TINITALY 1.1 (Tarquini, S., Isola,
+I., Favalli, M., Battistini, A. and Dotta, G., INGV, doi:10.13127/tinitaly/1.1,
+CC BY 4.0), changed: the atlas filled the cells it leaves empty over the
+water and the salt marshes. The years of many of today's houses on the mainland
+come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY
+4.0), changed. The texts, landmarks and outlines in `content/venice/` are the
+atlas's own.
+
 The houses, streets, waters, walls and trees of Budapest (`budapest/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and
 so are these. The heights of the ground come from the same Copernicus
@@ -472,3 +506,36 @@ WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
 landmarks and outlines in `content/budapest/` are the atlas's own.
+
+The houses, streets, waters and trees of Ayutthaya (`ayutthaya/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google and Microsoft. More than
+half of its outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W.
+et al. (2021), "Continental-scale building detection from high resolution
+satellite imagery", arXiv:2107.12283). Overture offers them under the Open
+Database License, and so are these. The heights and years of many of today's
+houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/ayutthaya/` are the atlas's own.
+
+The houses, streets, river and trees of Córdoba (`cordoba/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines, years and floors of today's buildings in the municipality of
+Córdoba come from the Spanish cadastre: "Dirección General del Catastro", CC BY
+4.0, changed. The heights of the ground come from the terrain model MDT05 of the
+Instituto Geográfico Nacional: "MDT05 CC BY 4.0 scne.es", changed. The years and
+heights of the houses beyond the municipality come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/cordoba/` are the
+atlas's own.
+
+The houses, streets, harbours, lakes, canals and trees of Alexandria
+(`alexandria/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation, which joins data of OpenStreetMap,
+Microsoft and Google. Both are under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/alexandria/` are the atlas's own.
