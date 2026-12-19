@@ -583,3 +583,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 207 MB. Vilnius's 26 km square holds 150,923 buildings, many of them sheds and summer houses of the garden plots around the city. Only 32 have a `start_date` and 7,483 `building:levels`, so the years of today's houses come from the eras of `content/vilnius/geography.yaml` and from GHS-BUILT-S. The town wall is not mapped as a line; the Bastion is an area of `historic=fort`.
 - Lithuania's terrain model from airborne laser scanning (geoportal.lt) is given out only on order, without an open licence, so Vilnius takes its ground from the Copernicus DEM.
+
+### openstreetmap-henan-2026
+
+- The province of Henan from Geofabrik, as it was on 1 January 2026. Around Luoyang it has about 20,000 buildings, an eighth of Overture's, so the houses come from Overture (`overture-luoyang-2026`). The Luo has outlines through the city but only a middle line east of 112.586 (`w144529870`), and so has the Yi below Longmen (`w144529803`): `derivations/luoyang/waters.py` draws them as strips. The Han and Wei city's palace (`w1060279199`), Jinyong (`w1198845652`) and the precinct of Yongning Temple (`w1198845649`) are areas of `historic=archaeological_site`; its west wall is a line (`w1198845647`).

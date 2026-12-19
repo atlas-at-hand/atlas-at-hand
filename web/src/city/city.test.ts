@@ -745,3 +745,21 @@ describe('khmer temples', () => {
     expect(highest(wat, 'early')).toBeLessThan(30);
   });
 });
+
+describe('the caves of Longmen and the Axis of Heaven', () => {
+  const highest = (shape: Shape) => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+
+  it('frames a niche in rock that rises above it, and seats its Buddha inside it', () => {
+    expect(highest({ kind: 'niche', width: 36, depth: 39, height: 30, figure: 17 })).toBeCloseTo(32.5, 0);
+    expect(highest({ kind: 'niche', width: 11, depth: 12, height: 8, figure: 0 })).toBeCloseTo(10.5, 0);
+  });
+
+  it('raises the pillar on its mountain of iron to its full height', () => {
+    expect(highest({ kind: 'tianshu', width: 20, depth: 20, base: 6, diameter: 3.6, height: 31 })).toBeCloseTo(31, 0);
+  });
+});
