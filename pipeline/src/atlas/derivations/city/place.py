@@ -145,6 +145,11 @@ BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 # 10 m towards the desert in the east, so the default `low` holds it.
 JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 
+# Between West Lake and the old city, so that the lake with its hills and Lingyin, the Southern Song palace on Phoenix
+# Hill, the Grand Canal at Gongchen Bridge in the north, the Six Harmonies Pagoda on the Qiantang and the Neolithic
+# village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
+HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -181,6 +181,12 @@ export const CITIES = [
     id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
     home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
   },
+  {
+    // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
+    // the hills of Lingyin behind.
+    id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
+    home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

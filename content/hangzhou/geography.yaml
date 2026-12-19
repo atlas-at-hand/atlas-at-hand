@@ -1,0 +1,296 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# Everything is drawn by hand from general knowledge of published maps and from today's streets, lake and river, and is
+# approximate. The walls of the Ming and the Qing follow today's ring roads, the lake shore and Wansong ridge, which the
+# written records name. Those of the Song and the Wuyue are known from a few digs and from their gates and canals, and
+# the town of the Sui and the Tang only roughly. Houses inside the outlines are estimates: the pipeline lays out lots and
+# gives each house its years (pipeline/src/atlas/derivations/hangzhou/).
+
+# Water that came or went (seoul/waters.py reads this). OpenStreetMap's waters are named by their ids. `area` is water
+# drawn by hand, `channel` a course of [latitude, longitude, width in metres], `land` land in the water of its years, and
+# `within` keeps only the part of a water inside an area. Ponds and lakes not named here show from `others` on; rivers and
+# streams of today show at every date.
+waters:
+  others: 1600
+  entries:
+    # Before the city the tides of the Qiantang reached the foot of the hills, and the plain east of the lake was a bay of
+    # sand and mud. Its edges are a guess.
+    - {name: Bay of the Qiantang, from: 6000 BCE, to: 300 BCE,
+       area: [[30.2600, 120.1470], [30.2680, 120.1500], [30.2850, 120.1460], [30.3000, 120.1600], [30.2980, 120.1850], [30.2750, 120.2050],
+              [30.2500, 120.2150], [30.2300, 120.1950], [30.2210, 120.1760], [30.2260, 120.1700], [30.2340, 120.1690], [30.2420, 120.1660],
+              [30.2450, 120.1610], [30.2470, 120.1560], [30.2550, 120.1530]]}
+    # Silt closed the bay into a lagoon, whose eastern shore lay farther east than today's until the town was built on it.
+    - {name: Lagoon east of the lake, from: 300 BCE, to: 591,
+       area: [[30.2450, 120.1560], [30.2470, 120.1650], [30.2560, 120.1680], [30.2700, 120.1650], [30.2720, 120.1540], [30.2640, 120.1490], [30.2560, 120.1530]]}
+    - {name: West Lake, osm: [r2308774], from: 6000 BCE}
+    # The causeways and the islands of the lake were water until they were made.
+    - {name: Before the Bai causeway, from: 6000 BCE, to: 800, channel: [[30.2612, 120.1473, 45], [30.2590, 120.1453, 45], [30.2572, 120.1437, 45], [30.2552, 120.1418, 40]]}
+    - {name: Before the Su causeway, from: 6000 BCE, to: 1090,
+       channel: [[30.2538, 120.1309, 50], [30.2510, 120.1318, 50], [30.2480, 120.1328, 50], [30.2440, 120.1341, 50], [30.2400, 120.1353, 50], [30.2360, 120.1368, 50], [30.2330, 120.1385, 50], [30.2310, 120.1396, 50]]}
+    - {name: Before Huxinting, from: 6000 BCE, to: 1552, area: [[30.2484, 120.1391], [30.2489, 120.1393], [30.2490, 120.1401], [30.2483, 120.1403], [30.2481, 120.1395]]}
+    - {name: Before Xiaoyingzhou, from: 6000 BCE, to: 1607,
+       area: [[30.2406, 120.13884], [30.2404, 120.13904], [30.23985, 120.14061], [30.23975, 120.14163], [30.24003, 120.14201], [30.24035, 120.1421],
+              [30.2407, 120.14218], [30.24202, 120.14202], [30.24258, 120.14119], [30.24272, 120.14023], [30.24172, 120.13925]]}
+    - {name: Before Ruangongdun, from: 6000 BCE, to: 1800, area: [[30.24868, 120.13631], [30.249, 120.13637], [30.24922, 120.13673], [30.24915, 120.13709], [30.24878, 120.13728], [30.24845, 120.13706], [30.24838, 120.13668]]}
+    # The western waters silted up and became fields and villages in the Qing, and were dug out again in 2003.
+    - {name: Fields of the western waters, land: true, from: 1800, to: 2003,
+       area: [[30.2570, 120.1150], [30.2570, 120.1285], [30.2440, 120.1290], [30.2300, 120.1330], [30.2260, 120.1330], [30.2260, 120.1150]]}
+    # The north bank of the Qiantang before the seawall of 910, and before the flats east of the city were walled and
+    # filled. Both are estimates from the line of the Wuyue seawall under Jiangcheng Road and of the later seawall that
+    # Qiutao Road follows.
+    - {name: Qiantang before the Wuyue seawall, from: 6000 BCE, to: 910,
+       area: [[30.2120, 120.1600], [30.2230, 120.1650], [30.2296, 120.1680], [30.2347, 120.1694], [30.2442, 120.1752], [30.2540, 120.1840],
+              [30.2700, 120.1900], [30.2850, 120.1930], [30.2900, 120.2350], [30.2960, 120.2600], [30.3040, 120.2960],
+              [30.2900, 120.2960], [30.2790, 120.2600], [30.2600, 120.2250], [30.2300, 120.2050], [30.2100, 120.1800], [30.2050, 120.1650]]}
+    - {name: Qiantang before the flats were filled, from: 910, to: 1750,
+       area: [[30.2140, 120.1640], [30.2202, 120.1710], [30.2230, 120.1724], [30.2343, 120.1813], [30.2410, 120.1885], [30.2445, 120.1940],
+              [30.2532, 120.1964], [30.2698, 120.1958], [30.2824, 120.1950], [30.2900, 120.2350], [30.2960, 120.2600], [30.3040, 120.2960],
+              [30.2900, 120.2960], [30.2790, 120.2600], [30.2600, 120.2250], [30.2300, 120.2050], [30.2100, 120.1800], [30.2050, 120.1650]]}
+    # The Grand Canal, dug from Zhenjiang to Hangzhou in 610, and its link to the Qiantang at Sanbao, opened in 1988.
+    - {name: Grand Canal, osm: [r7338285, w265720548, r9010615], from: 610}
+    - {name: Canal to the Qiantang at Sanbao, osm: [r8924449, w265374423, w519531793], from: 1988}
+    # Xianghu, dammed in 1112 for the fields of Xiaoshan.
+    - {name: Xianghu, osm: [r8450950], from: 1112}
+    # The moat outside the east wall of 1359, called Tiesha River.
+    - {name: Tiesha River, osm: [w512754927, w512754928, w512754929, w512754930], from: 1359}
+
+# The towns before the Ming, with the share of their lots that were built on in each year. Between two years the share
+# runs straight, and a place belongs to the first town that holds it. Their houses end where a later one needs the ground.
+ancient:
+  # The palace of the Song on the east side of Phoenix Hill, before it the seat of the Wuyue kings and of the prefects.
+  - name: Palace
+    style: palace
+    lot: 1200
+    levels: [[591, 0], [600, 0.1], [893, 0.15], [910, 0.45], [978, 0.4], [990, 0.2], [1129, 0.25], [1138, 0.45], [1160, 0.6], [1276, 0.6], [1278, 0.3], [1286, 0.3], [1288, 0.05], [1300, 0]]
+    area: [[30.2297, 120.1610], [30.2297, 120.1690], [30.2245, 120.1722], [30.2175, 120.1712], [30.2168, 120.1640], [30.2215, 120.1625], [30.2260, 120.1600]]
+  # The houses on posts of Kuahuqiao, on the shore of a lake by the estuary.
+  - name: Kuahuqiao
+    style: hut
+    lot: 220
+    levels: [[6000 BCE, 0.15], [5800 BCE, 0.25], [5620 BCE, 0.2], [5600 BCE, 0]]
+    area: [[30.1430, 120.2170], [30.1430, 120.2195], [30.1452, 120.2195], [30.1452, 120.2170]]
+  # The county town of Qiantang under the Qin and the Han, in the hills west of the lagoon, where most accounts place it.
+  - name: Qiantang county
+    style: early
+    lot: 380
+    levels: [[230 BCE, 0], [222 BCE, 0.2], [200 BCE, 0.25], [100, 0.35], [400, 0.4], [591, 0.3], [650, 0]]
+    area: [[30.2445, 120.1080], [30.2445, 120.1135], [30.2490, 120.1135], [30.2490, 120.1080]]
+  # The prefectural town of the Sui and the Tang between Phoenix Hill and the lagoon, which grew into the Wuyue capital
+  # and Lin'an. The Jin army burned it in 1130.
+  - name: Hangzhou of the Sui and the Tang
+    lot: 340
+    levels: [[589, 0], [591, 0.25], [600, 0.3], [700, 0.35], [781, 0.45], [893, 0.55], [1000, 0.7], [1129, 0.7], [1130, 0.3], [1138, 0.6], [1170, 0.85], [1276, 0.85], [1290, 0.65], [1368, 0.6], [1420, 0.5], [1450, 0]]
+    area: [[30.2300, 120.1600], [30.2420, 120.1560], [30.2560, 120.1590], [30.2560, 120.1680], [30.2420, 120.1700], [30.2300, 120.1690]]
+  # The Wuyue city inside its outer wall, and Lin'an, which kept to the same ground.
+  - name: Lin'an
+    lot: 300
+    levels: [[893, 0], [900, 0.2], [950, 0.4], [1000, 0.5], [1129, 0.55], [1130, 0.25], [1138, 0.5], [1170, 0.8], [1250, 0.9], [1276, 0.85], [1290, 0.6], [1368, 0.55], [1420, 0.45], [1450, 0]]
+    area: [[30.2770, 120.1560], [30.2775, 120.1735], [30.2617, 120.1752], [30.2483, 120.1738], [30.2420, 120.1712], [30.2330, 120.1745], [30.2250, 120.1760],
+           [30.2200, 120.1735], [30.2297, 120.1690], [30.2297, 120.1610], [30.2390, 120.1545], [30.2541, 120.1581], [30.2615, 120.1528], [30.2700, 120.1520]]
+  # The Wuyue city reached farther north, to the wall whose name the lane Jiacheng keeps.
+  - name: North of Lin'an
+    lot: 340
+    levels: [[893, 0], [910, 0.2], [978, 0.3], [1129, 0.3], [1138, 0.4], [1250, 0.6], [1276, 0.55], [1368, 0.4], [1420, 0.35], [1450, 0]]
+    area: [[30.2775, 120.1480], [30.2920, 120.1470], [30.2920, 120.1600], [30.2775, 120.1735]]
+  # The suburb along the canal outside the north gate, and the ferry suburb on the river below Phoenix Hill.
+  - name: Hushu of the Song
+    lot: 300
+    levels: [[978, 0], [1100, 0.2], [1170, 0.45], [1276, 0.5], [1368, 0.35], [1420, 0.3], [1450, 0]]
+    area: [[30.2920, 120.1400], [30.3050, 120.1380], [30.3050, 120.1470], [30.2920, 120.1520]]
+  - name: Riverside of the Song
+    lot: 300
+    levels: [[910, 0], [1000, 0.15], [1170, 0.45], [1276, 0.45], [1368, 0.25], [1450, 0]]
+    area: [[30.2200, 120.1735], [30.2250, 120.1760], [30.2330, 120.1745], [30.2410, 120.1800], [30.2343, 120.1813], [30.2230, 120.1724], [30.2160, 120.1680]]
+
+# The quarters since 1359, in the same way. In the lanes of the quarters that `stays`, an older house stands until
+# today where today's map has none.
+towns:
+  # The Manchu garrison of 1650 inside the west wall, and the New Market laid out on its ground in 1913.
+  - name: Banner garrison and New Market
+    levels: [[1359, 0.5], [1649, 0.65], [1650, 0.45], [1700, 0.7], [1860, 0.7], [1862, 0.1], [1880, 0.45], [1912, 0.55], [1914, 0.15], [1925, 0.7], [1950, 0.75], [1990, 0.5]]
+    area: [[30.2520, 120.1585], [30.2615, 120.1535], [30.2640, 120.1550], [30.2640, 120.1655], [30.2520, 120.1660]]
+  - name: Walled city
+    stays: true
+    levels: [[1359, 0.45], [1400, 0.6], [1500, 0.75], [1600, 0.85], [1860, 0.85], [1862, 0.4], [1864, 0.3], [1880, 0.55], [1910, 0.75], [1950, 0.85], [1990, 0.7]]
+    area: [[30.2755, 120.1500], [30.2778, 120.1812], [30.2717, 120.1829], [30.2544, 120.1825], [30.2470, 120.1820], [30.2380, 120.1800], [30.2290, 120.1726],
+           [30.2280, 120.1658], [30.2305, 120.1560], [30.2358, 120.1512], [30.2390, 120.1545], [30.2541, 120.1581], [30.2615, 120.1528], [30.2628, 120.1533]]
+  - name: Hushu
+    stays: true
+    levels: [[1359, 0.3], [1500, 0.45], [1700, 0.6], [1860, 0.6], [1862, 0.2], [1900, 0.45], [1950, 0.6], [1990, 0.35]]
+    area: [[30.2778, 120.1470], [30.2920, 120.1430], [30.3050, 120.1380], [30.3060, 120.1470], [30.2920, 120.1520], [30.2800, 120.1600]]
+  - name: Gongchen
+    levels: [[1631, 0], [1700, 0.25], [1860, 0.3], [1862, 0.1], [1896, 0.3], [1930, 0.5], [1990, 0.4]]
+    area: [[30.3150, 120.1350], [30.3260, 120.1350], [30.3260, 120.1440], [30.3150, 120.1440]]
+  - name: Outside the east gates
+    levels: [[1359, 0.1], [1600, 0.3], [1860, 0.35], [1862, 0.1], [1907, 0.35], [1950, 0.55], [1990, 0.4]]
+    area: [[30.2440, 120.1830], [30.2700, 120.1838], [30.2700, 120.1945], [30.2532, 120.1955], [30.2445, 120.1930]]
+  - name: Riverside
+    levels: [[1359, 0.25], [1600, 0.45], [1860, 0.45], [1862, 0.15], [1907, 0.45], [1950, 0.6], [1990, 0.45]]
+    area: [[30.2160, 120.1660], [30.2280, 120.1700], [30.2380, 120.1810], [30.2440, 120.1885], [30.2343, 120.1813], [30.2202, 120.1712]]
+
+# Villages at places that keep their names today. fabric.py strings each along the nearest road or stream and varies its
+# size and shape. How many there were, and how large, is a guess.
+villages:
+  - {name: Longjing, at: [30.2240, 120.1150], radius: 150, levels: &old [[1000, 0], [1200, 0.3], [1600, 0.5], [1860, 0.5], [1862, 0.2], [1900, 0.5], [1950, 0.6], [1990, 0.5]]}
+  - {name: Manjuelong, at: [30.2180, 120.1330], radius: 130, levels: *old}
+  - {name: Maojiawu, at: [30.2370, 120.1180], radius: 130, levels: *old}
+  - {name: Meijiawu, at: [30.2010, 120.0880], radius: 150, levels: *old}
+  - {name: Wengjiashan, at: [30.2050, 120.1050], radius: 130, levels: *old}
+  - {name: Yangjiaping, at: [30.2240, 120.0870], radius: 120, levels: *old}
+  - {name: Xixing, at: [30.1920, 120.2280], radius: 260, levels: [[300, 0], [600, 0.3], [1000, 0.5], [1600, 0.6], [1950, 0.7], [1990, 0.5]]}
+  - {name: Changhe, at: [30.1820, 120.2000], radius: 200, levels: *old}
+  - {name: Wenyan, at: [30.1570, 120.1690], radius: 180, levels: *old}
+  - {name: Pengbu, at: [30.2900, 120.2200], radius: 200, levels: [[1750, 0], [1800, 0.4], [1900, 0.6], [1950, 0.7], [1990, 0.4]]}
+  - {name: Qiaosi, at: [30.3400, 120.2600], radius: 220, levels: *old}
+  - {name: Jianqiao, at: [30.3300, 120.2150], radius: 200, levels: *old}
+  - {name: Shiqiao, at: [30.3250, 120.1920], radius: 180, levels: *old}
+  - {name: Banshan, at: [30.3500, 120.1700], radius: 180, levels: *old}
+  - {name: Xiangji, at: [30.3000, 120.1430], radius: 150, levels: *old}
+  - {name: Gudang, at: [30.2900, 120.1150], radius: 200, levels: *old}
+  - {name: Wenjiao, at: [30.2950, 120.1300], radius: 150, levels: *old}
+  - {name: Xixi, at: [30.2700, 120.0700], radius: 200, levels: *old}
+  - {name: Jiangcun, at: [30.2800, 120.0500], radius: 200, levels: *old}
+  - {name: Liuxia, at: [30.2450, 120.0600], radius: 200, levels: *old}
+  - {name: Zhuantang, at: [30.1650, 120.0950], radius: 220, levels: *old}
+  - {name: Zhakou, at: [30.2080, 120.1530], radius: 160, levels: [[910, 0], [1000, 0.3], [1600, 0.5], [1860, 0.5], [1862, 0.2], [1907, 0.6], [1950, 0.7], [1990, 0.4]]}
+  - {name: Chenjiamu, at: [30.3080, 120.1150], radius: 150, levels: *old}
+  - {name: Dingqiao, at: [30.3300, 120.2350], radius: 180, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The walled city.
+      - [[30.2755, 120.1500], [30.2778, 120.1812], [30.2717, 120.1829], [30.2544, 120.1825], [30.2470, 120.1820], [30.2380, 120.1800], [30.2290, 120.1726],
+         [30.2280, 120.1658], [30.2305, 120.1560], [30.2358, 120.1512], [30.2390, 120.1545], [30.2541, 120.1581], [30.2615, 120.1528], [30.2628, 120.1533]]
+      - [[30.2778, 120.1470], [30.2920, 120.1430], [30.3050, 120.1380], [30.3060, 120.1470], [30.2920, 120.1520], [30.2800, 120.1600]]
+  - year: 1950
+    areas:
+      - [[30.3150, 120.1350], [30.3260, 120.1350], [30.3260, 120.1440], [30.3150, 120.1440]]
+      - [[30.2440, 120.1830], [30.2700, 120.1838], [30.2700, 120.1945], [30.2532, 120.1955], [30.2445, 120.1930]]
+      - [[30.2160, 120.1660], [30.2280, 120.1700], [30.2380, 120.1810], [30.2440, 120.1885], [30.2343, 120.1813], [30.2202, 120.1712]]
+  - year: 1965
+    areas:
+      - [[30.2700, 120.1200], [30.2900, 120.1200], [30.2900, 120.1500], [30.2700, 120.1500]]
+      - [[30.2780, 120.1500], [30.2950, 120.1500], [30.2950, 120.1800], [30.2780, 120.1800]]
+  - year: 1985
+    areas:
+      - [[30.2050, 120.1100], [30.3200, 120.1100], [30.3200, 120.2000], [30.2050, 120.2000]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Wulin Square, from: 1969, to: now, area: [[30.2723, 120.1608], [30.2723, 120.1635], [30.2748, 120.1635], [30.2748, 120.1608]]}
+  - {name: Courts of the Song palace, from: 1138, to: 1287, area: [[30.2212, 120.1638], [30.2212, 120.1676], [30.2288, 120.1676], [30.2288, 120.1638]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Rear garden of the Song palace, spread: 150, from: 1140, to: 1287, area: [[30.2170, 120.1590], [30.2170, 120.1636], [30.2232, 120.1636], [30.2232, 120.1600]]}
+  - {name: Solitary Hill, spread: 120, from: 1000, to: now, area: [[30.2522, 120.1355], [30.2530, 120.1440], [30.2555, 120.1445], [30.2570, 120.1395], [30.2550, 120.1350]]}
+  - {name: Su Causeway, spread: 80, from: 1090, to: now, area: [[30.2538, 120.1305], [30.2538, 120.1313], [30.2310, 120.1400], [30.2307, 120.1393]]}
+  - {name: Bai Causeway, spread: 90, from: 800, to: now, area: [[30.2612, 120.1468], [30.2614, 120.1475], [30.2552, 120.1421], [30.2550, 120.1414]]}
+  - {name: Orioles Singing in the Willows, spread: 120, from: 1700, to: now, area: [[30.2370, 120.1505], [30.2370, 120.1540], [30.2450, 120.1560], [30.2455, 120.1530]]}
+  - {name: Viewing Fish at Flower Harbour, spread: 120, from: 1700, to: now, area: [[30.2290, 120.1310], [30.2290, 120.1370], [30.2345, 120.1375], [30.2345, 120.1320]]}
+  - {name: Phoenix Hill, spread: 160, from: 1290, to: now, area: [[30.2297, 120.1580], [30.2290, 120.1650], [30.2200, 120.1700], [30.2165, 120.1640], [30.2200, 120.1560]]}
+  - {name: Wushan, spread: 150, from: 600, to: now, area: [[30.2375, 120.1545], [30.2380, 120.1610], [30.2400, 120.1630], [30.2430, 120.1600], [30.2420, 120.1550]]}
+  - {name: Grounds of the Yue Fei Temple, spread: 150, from: 1221, to: now, area: [[30.2538, 120.1288], [30.2538, 120.1310], [30.2556, 120.1310], [30.2556, 120.1288]]}
+  - {name: Hangzhou Botanical Garden, spread: 200, from: 1956, to: now, area: [[30.2560, 120.1140], [30.2560, 120.1240], [30.2650, 120.1240], [30.2650, 120.1140]]}
+  - {name: Hangzhou Zoo, spread: 200, from: 1975, to: now, area: [[30.2110, 120.1250], [30.2110, 120.1320], [30.2190, 120.1320], [30.2190, 120.1250]]}
+
+# Temples, museums and old houses whose halls of today are old. Outlines inside get the year and the look given here (modern.py).
+halls:
+  - {name: Lingyin Temple, year: 1910, style: siheyuan, area: [[30.2410, 120.0955], [30.2410, 120.0985], [30.2450, 120.0985], [30.2450, 120.0955]]}
+  - {name: Jingci Temple, year: 1985, style: siheyuan, area: [[30.2295, 120.1425], [30.2295, 120.1458], [30.2325, 120.1458], [30.2325, 120.1425]]}
+  - {name: Yue Fei Temple, year: 1923, style: siheyuan, area: [[30.2538, 120.1288], [30.2538, 120.1310], [30.2556, 120.1310], [30.2556, 120.1288]]}
+  - {name: Former Residence of Hu Xueyan, year: 1872, style: siheyuan, area: [[30.2390, 120.1675], [30.2390, 120.1690], [30.2403, 120.1690], [30.2403, 120.1675]]}
+  - {name: Hefang Street, year: 1880, style: siheyuan, area: [[30.2410, 120.1620], [30.2410, 120.1700], [30.2432, 120.1700], [30.2432, 120.1620]]}
+  - {name: Xiaohe Street, year: 1900, style: siheyuan, area: [[30.3060, 120.1300], [30.3060, 120.1335], [30.3130, 120.1335], [30.3130, 120.1300]]}
+  - {name: Dadou Road, year: 1900, style: siheyuan, area: [[30.2990, 120.1390], [30.2990, 120.1415], [30.3070, 120.1415], [30.3070, 120.1390]]}
+  - {name: Upper, Middle and Lower Tianzhu, year: 1900, style: siheyuan, area: [[30.2285, 120.0880], [30.2285, 120.0990], [30.2400, 120.0990], [30.2400, 120.0880]]}
+
+# The walls. `towers` is the number of towers along the whole wall, `tower` their width, depth and how far they stand out.
+walls:
+  # The outer wall that Qian Liu built in 893, its east side along today's Zhonghe until 910, then along the Donghe. It
+  # was shaped like a waist drum, wider at both ends.
+  - {name: Outer wall of the Wuyue, from: 893, to: 1129, width: 14, height: 8, surface: earth, towers: 80, tower: [10, 12, 1], around: [30.2600, 120.1650],
+     points: [[30.2297, 120.1610], [30.2390, 120.1545], [30.2541, 120.1581], [30.2615, 120.1528], [30.2700, 120.1500], [30.2775, 120.1480], [30.2920, 120.1470],
+              [30.2920, 120.1600], [30.2775, 120.1735], [30.2617, 120.1752], [30.2483, 120.1738], [30.2420, 120.1712], [30.2330, 120.1745], [30.2250, 120.1760],
+              [30.2160, 120.1700], [30.2150, 120.1610], [30.2200, 120.1560], [30.2297, 120.1610]]}
+  # The wall of Lin'an, raised again from 1129 and pushed out to the south-east in 1158. The Yuan let it fall.
+  - {name: Walls of Lin'an, from: 1129, to: 1359, width: 12, height: 9, surface: greybrick, towers: 90, tower: [10, 12, 1], around: [30.2500, 120.1650],
+     points: [[30.2297, 120.1610], [30.2390, 120.1545], [30.2541, 120.1581], [30.2615, 120.1528], [30.2700, 120.1500], [30.2760, 120.1520], [30.2770, 120.1600],
+              [30.2775, 120.1735], [30.2617, 120.1752], [30.2483, 120.1738], [30.2420, 120.1712], [30.2330, 120.1745], [30.2250, 120.1760], [30.2160, 120.1700],
+              [30.2150, 120.1610], [30.2200, 120.1560], [30.2297, 120.1610]]}
+  # Zhang Shicheng's wall of 1359, which left Phoenix Hill outside and took in the ground to the Tiesha River. The west
+  # wall along the lake came down in 1913, the rest in the 1950s.
+  - {name: Walls of Hangzhou, from: 1359, to: 1913, width: 10, height: 9, surface: greybrick, towers: 70, tower: [9, 11, 1], around: [30.2550, 120.1680],
+     points: [[30.2755, 120.1500], [30.2628, 120.1533], [30.2615, 120.1528], [30.2541, 120.1581], [30.2390, 120.1545], [30.2358, 120.1512]]}
+  - {name: Walls of Hangzhou, from: 1359, to: 1930, width: 10, height: 9, surface: greybrick, towers: 70, tower: [9, 11, 1], around: [30.2550, 120.1680],
+     points: [[30.2358, 120.1512], [30.2339, 120.1547], [30.2320, 120.1549], [30.2305, 120.1560], [30.2282, 120.1624], [30.2278, 120.1658], [30.2290, 120.1726]]}
+  - {name: Walls of Hangzhou, from: 1359, to: 1955, width: 10, height: 9, surface: greybrick, towers: 70, tower: [9, 11, 1], around: [30.2550, 120.1680],
+     points: [[30.2290, 120.1726], [30.2380, 120.1800], [30.2470, 120.1818], [30.2544, 120.1822], [30.2680, 120.1831], [30.2717, 120.1826], [30.2778, 120.1812],
+              [30.2776, 120.1700], [30.2760, 120.1601], [30.2755, 120.1500]]}
+  # Qian Liu's seawall of 910, of bamboo cages filled with stones behind rows of posts, found under Jiangcheng Road.
+  - {name: Seawall of Qian Liu, from: 910, to: 1750, width: 18, height: 4, surface: bank,
+     points: [[30.2140, 120.1640], [30.2230, 120.1658], [30.2296, 120.1680], [30.2347, 120.1694], [30.2442, 120.1752], [30.2540, 120.1840]]}
+  # The seawall of the Song to the Qing along the flats, whose line Qiutao Road follows.
+  - {name: Seawall of the Qiantang, from: 1200, to: 1950, width: 16, height: 4, surface: bank,
+     points: [[30.2162, 120.1659], [30.2202, 120.1710], [30.2230, 120.1724], [30.2343, 120.1813], [30.2410, 120.1885], [30.2445, 120.1940], [30.2532, 120.1964],
+              [30.2698, 120.1958], [30.2824, 120.1950]]}
+
+# Bridges drawn by hand, and today's bridges over the Qiantang by their names in OpenStreetMap with the year each opened.
+bridges:
+  - {name: Kuahong Bridge, from: 1090, to: now, at: [30.25278, 120.13127], bearing: 165, length: 24, width: 6, surface: travertine, span: 8}
+  - {name: Dongpu Bridge, from: 1090, to: now, at: [30.25061, 120.13192], bearing: 165, length: 26, width: 6, surface: travertine, span: 8}
+  - {name: Yadi Bridge, from: 1090, to: now, at: [30.24635, 120.13336], bearing: 166, length: 24, width: 6, surface: travertine, span: 8}
+  - {name: Wangshan Bridge, from: 1090, to: now, at: [30.24140, 120.13480], bearing: 165, length: 30, width: 6, surface: travertine, span: 10}
+  - {name: Suolan Bridge, from: 1090, to: now, at: [30.23692, 120.13636], bearing: 158, length: 30, width: 6, surface: travertine, span: 10}
+  - {name: Yingbo Bridge, from: 1090, to: now, at: [30.23296, 120.13868], bearing: 159, length: 24, width: 6, surface: travertine, span: 8}
+  - {name: Broken Bridge, from: 800, to: now, at: [30.26094, 120.14707], bearing: 36, length: 40, width: 8, surface: travertine, span: 14}
+  - {name: Jindai Bridge, from: 800, to: now, at: [30.25699, 120.14366], bearing: 37, length: 34, width: 7, surface: travertine, span: 12}
+  - {name: Xiling Bridge, from: 1200, to: now, at: [30.25405, 120.13395], bearing: 137, length: 30, width: 7, surface: travertine, span: 10}
+  - {name: Gongchen Bridge, from: 1631, to: now, at: [30.32052, 120.13443], bearing: 95, length: 92, width: 6, surface: travertine, span: 16}
+bridge_years: {钱塘江大桥: 1937, 彭埠大桥: 1991, 西兴大桥: 1997, 复兴大桥: 2004, 九堡大桥: 2012, 之江大桥: 2013}
+aqueducts: []
+
+# The main streets before today's, which follow most of them.
+streets:
+  # The Imperial Way from the palace's north gate to the Jingling Palace, 4.5 km, which Zhongshan Road follows.
+  - {name: Imperial Way, from: 1138, to: now, width: 18, surface: stone,
+     points: [[30.2290, 120.1660], [30.2322, 120.1657], [30.2400, 120.1666], [30.2481, 120.1659], [30.2566, 120.1653], [30.2670, 120.1643], [30.2725, 120.1621]]}
+  - {name: Street of the Sui and Tang town, from: 600, to: 1138, width: 10, surface: earth, points: [[30.2300, 120.1655], [30.2400, 120.1662], [30.2500, 120.1650]]}
+  - {name: Street to Qingbo Gate, from: 1359, to: now, width: 8, surface: earth, points: [[30.2423, 120.1621], [30.2424, 120.1691], [30.2409, 120.1736]]}
+  - {name: Street to Qingchun Gate, from: 1359, to: now, width: 8, surface: earth, points: [[30.2603, 120.1600], [30.2601, 120.1829]]}
+  - {name: Road around the lake, from: 1300, to: now, width: 6, surface: earth, points: [[30.2624, 120.1498], [30.2616, 120.1478], [30.2581, 120.1393], [30.2545, 120.1334], [30.2550, 120.1257]]}
+  - {name: Road to Lingyin, from: 600, to: now, width: 5, surface: earth, points: [[30.2550, 120.1257], [30.2539, 120.1221], [30.2495, 120.1179], [30.2465, 120.1109], [30.2440, 120.1000]]}
+
+# Names on the map.
+quarters:
+  - {name: West Lake, at: [30.2440, 120.1430], kind: water, from: 300 BCE, to: now}
+  - {name: Bay of the Qiantang, at: [30.2600, 120.1750], kind: water, from: 6000 BCE, to: 300 BCE}
+  - {name: Qiantang River, at: [30.2020, 120.1800], kind: water, from: 6000 BCE, to: now}
+  - {name: Grand Canal, at: [30.3080, 120.1360], kind: water, from: 610, to: now}
+  - {name: Xianghu, at: [30.1520, 120.2240], kind: water, from: 1112, to: now}
+  - {name: Solitary Hill, at: [30.2545, 120.1385], kind: hill, from: 6000 BCE, to: now}
+  - {name: Phoenix Hill, at: [30.2210, 120.1580], kind: hill, from: 6000 BCE, to: now}
+  - {name: Wushan, at: [30.2400, 120.1590], kind: hill, from: 6000 BCE, to: now}
+  - {name: Baoshi Hill, at: [30.2625, 120.1400], kind: hill, from: 6000 BCE, to: now}
+  - {name: Su Causeway, at: [30.2440, 120.1345], kind: quarter, from: 1090, to: now}
+  - {name: Bai Causeway, at: [30.2585, 120.1450], kind: quarter, from: 800, to: now}
+  - {name: Kuahuqiao, at: [30.1442, 120.2183], kind: quarter, from: 6000 BCE, to: 5000 BCE}
+  - {name: Qiantang, at: [30.2470, 120.1110], kind: quarter, from: 222 BCE, to: 591}
+  - {name: Hangzhou, at: [30.2350, 120.1650], kind: quarter, from: 591, to: 893}
+  - {name: Palace of the Song, at: [30.2240, 120.1660], kind: quarter, from: 1138, to: 1276}
+  - {name: Lin'an, at: [30.2550, 120.1680], kind: quarter, from: 1138, to: 1276}
+  - {name: Banner garrison, at: [30.2580, 120.1600], kind: quarter, from: 1650, to: 1913}
+  - {name: Hubin, at: [30.2580, 120.1600], kind: quarter, from: 1913, to: now}
+  - {name: Hefang Street, at: [30.2422, 120.1660], kind: quarter, from: 1600, to: now}
+  - {name: Wulin, at: [30.2735, 120.1620], kind: quarter, from: 1359, to: now}
+  - {name: Hushu, at: [30.2950, 120.1450], kind: quarter, from: 1000, to: now}
+  - {name: Gongchen, at: [30.3210, 120.1390], kind: quarter, from: 1631, to: now}
+  - {name: Jianggan, at: [30.2600, 120.1950], kind: quarter, from: 1750, to: now}
+  - {name: Zhakou, at: [30.2100, 120.1560], kind: quarter, from: 910, to: now}
+  - {name: Longjing, at: [30.2240, 120.1150], kind: quarter, from: 1000, to: now}
+  - {name: Lingyin, at: [30.2420, 120.0970], kind: quarter, from: 328, to: now}
+  - {name: Qianjiang New City, at: [30.2490, 120.2120], kind: quarter, from: 2001, to: now}
+  - {name: Binjiang, at: [30.2080, 120.2050], kind: quarter, from: 1996, to: now}
+  - {name: Xixing, at: [30.1920, 120.2280], kind: quarter, from: 600, to: now}
+  - {name: Xiaoshan, at: [30.1650, 120.2650], kind: quarter, from: 600, to: now}

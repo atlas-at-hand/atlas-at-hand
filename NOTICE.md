@@ -469,3 +469,16 @@ WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
 landmarks and outlines in `content/budapest/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Hangzhou (`hangzhou/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, release 2026-12-16.0, which joins data of OpenStreetMap with the
+building outlines of Shi, Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z. and
+Liu, X. (2023), "A first high-quality vector data of buildings in East Asian
+countries", doi:10.5281/zenodo.8174931 (CC BY 4.0). Overture offers them under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/hangzhou/` are the atlas's
+own.
