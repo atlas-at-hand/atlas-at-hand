@@ -110,7 +110,7 @@ def fullness(wards: list[grid.Ward], geography: dict) -> dict[str, float]:
 def walled(wards: list[grid.Ward], geography: dict) -> list[grid.Ward]:
     """The wards of the Northern Wei full enough to have had walls of their own."""
     full = fullness(wards, geography)
-    return [w for w in wards if full[w.name] >= 0.45]
+    return [w for w in wards if full[w.name] >= 0.6]
 
 
 def wei(wards: list[grid.Ward], geography: dict, closed: BaseGeometry, seed: int = 495) -> list[Building]:
