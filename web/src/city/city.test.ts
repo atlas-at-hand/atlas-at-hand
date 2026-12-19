@@ -75,6 +75,13 @@ describe('the eye', () => {
     expect(at[0]!.size).toBeLessThan(250);
     expect(Math.max(...found.map(({ size }) => size))).toBeGreaterThan(3000);
   });
+
+  it('sees the ground of a gorge far below the height the city lies near', () => {
+    const eye = eyeOver(rome, view({ height: 300, tilt: 0 }));
+    const under = (found: { x: number; y: number; size: number }[]) => found.some(({ x, y, size }) => x <= 0 && 0 < x + size && y <= 0 && 0 < y + size);
+    expect(under(patches(eye, index.half, 200, 1200))).toBe(false);
+    expect(under(patches(eye, index.half, 200, 1200, () => 0))).toBe(true);
+  });
 });
 
 describe('ramparts', () => {
@@ -639,6 +646,23 @@ describe('shapes', () => {
     expect(top(tomb)).toBeLessThan(5.5);
     // A tomb pulled down is a ring of low walls.
     expect(top(tomb, 'ruin')).toBeLessThan(2.5);
+  });
+
+  it('builds the houses, gates and fountains of Machu Picchu with gables that stand when the thatch is gone', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 2430], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 2430;
+    };
+    const house: Shape = { kind: 'wasi', width: 8, depth: 5, height: 3, rooms: 2 };
+    // The gables rise 1.2 m for each metre in from the eaves, and the thatch a little higher.
+    expect(top(house, 'ruin')).toBeCloseTo(3 + 2.5 * 1.2 * (1 - 0.75 / 5), 1);
+    expect(top(house)).toBeGreaterThan(top(house, 'ruin'));
+    expect(top({ kind: 'wasi', width: 14, depth: 4, height: 3.6, gate: true })).toBeCloseTo(3.6, 1);
+    expect(top({ kind: 'wasi', width: 14, depth: 1.8, height: 6, gate: true, open: true })).toBeCloseTo(6, 1);
+    expect(top({ kind: 'wasi', width: 2, depth: 1.5, height: 1.2, fountain: true })).toBeCloseTo(1.2, 1);
+    expect(top({ kind: 'wasi', width: 10, depth: 8, height: 4, curve: true, plinth: 2.5 }, 'ruin')).toBeCloseTo(6.5, 1);
   });
 
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {

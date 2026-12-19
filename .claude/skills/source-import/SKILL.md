@@ -204,6 +204,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - It is a model of the surface, with roofs and treetops. `atlas.derivations.city.terrain` estimates the bare ground from it.
 - Tiles of one degree meet with half a cell missing between them, so merge them before reading across a seam.
 - Its terms ask for a credit and a sentence about liability, both in `NOTICE.md`.
+- It cuts the tops off narrow peaks: Huayna Picchu, 2,693 m high, is 2,550 m in it. `peaked` in `derivations/machu_picchu/` puts such a peak back. Around Peru no finer open model of the ground was found; the Instituto Geográfico Nacional publishes contours of 1:100,000 and map services only.
 
 ### ghs-built-s-r2023a
 
