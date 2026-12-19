@@ -485,6 +485,13 @@ export type Shape =
       kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
       towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
     }
+  /**
+   * Luoyang (luoyang.ts). A cave temple cut into a cliff that faces the front, `width` wide, `height` high and `depth` deep,
+   * with a seated Buddha `figure` high at its back.
+   */
+  | { kind: 'niche'; width: number; depth: number; height: number; figure?: number }
+  /** A bronze pillar `diameter` thick on a mountain of iron `width` by `depth` and `base` high, with a canopy at its top. */
+  | { kind: 'tianshu'; width: number; depth: number; height: number; base: number; diameter: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
