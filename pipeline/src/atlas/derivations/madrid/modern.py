@@ -80,10 +80,11 @@ def _one(args: tuple[str, Path, tuple[float, float]]) -> list[Record]:
         return out
 
 
-def records(data_dir: Path) -> list[Record]:
-    """The cadastre's buildings on the city's ground. Reading the files takes minutes, so they are kept in data/derived."""
-    lock = city.lock(catastro.SOURCE_ID)
-    files = [(d.name, raw_path(data_dir, lock.get(d.name).sha256)) for d in catastro.DOWNLOADS]
+def records(data_dir: Path, source=catastro) -> list[Record]:
+    """The cadastre's buildings on the city's ground. Reading the files takes minutes, so they are kept in data/derived.
+    `source` is the importer of a city's files of the cadastre, which all read alike."""
+    lock = city.lock(source.SOURCE_ID)
+    files = [(d.name, raw_path(data_dir, lock.get(d.name).sha256)) for d in source.DOWNLOADS]
     key = "".join(lock.get(name).sha256[:4] for name, _ in files)
     kept = data_dir / "derived" / f"{place.here().id}-catastro-{key}.pickle"
     if kept.exists():
@@ -159,9 +160,9 @@ def _opened(shape: shapely.Geometry) -> shapely.Geometry:
     return shape.buffer(-0.4, join_style="mitre").buffer(0.4, join_style="mitre")
 
 
-def houses(features: list[Feature], taken: set[str], data_dir: Path, growth: Growth) -> list[House]:
+def houses(features: list[Feature], taken: set[str], data_dir: Path, growth: Growth, source=catastro) -> list[House]:
     """Today's houses: the cadastre's, and OpenStreetMap's where the cadastre has none."""
-    found = records(data_dir)
+    found = records(data_dir, source)
     osm = [o for o in today.outlines(features, taken)]
     osm_shapes = np.array([o.shape for o in osm], dtype=object)
     tree = shapely.STRtree(osm_shapes)

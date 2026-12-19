@@ -1,0 +1,226 @@
+# The walls, quarters, suburbs, gardens and groves of Córdoba through time. Places are latitude and longitude. What is
+# drawn by hand follows the remains of the walls, the places of the gates, today's streets and the published outline of
+# the suburbs of the caliphate from excavations, and is approximate. Today's houses come from the cadastre and
+# OpenStreetMap (pipeline/src/atlas/derivations/madrid/modern.py).
+
+# The town and its quarters, from the first that takes a place. `levels` are the share of the land that was built, by
+# year. `walled` quarters keep today's streets as lanes, since the crooked streets inside the walls are mostly those of
+# the Islamic town. The Roman town of the Republic held the upper town only; Augustus's colony reached the river. The
+# suburbs (arrabales) grew outwards from the medina and along the roads (`outward`) from the 9th century, were laid out
+# densely under Abd al-Rahman III and al-Hakam II, and emptied in the civil war of 1009 to 1031. How far they reached
+# is known from excavations in patches, and their shares are estimates.
+towns:
+  - {name: Upper town, style: medina, lot: 300, walled: true,
+     levels: [[-169, 0.08], [-100, 0.35], [-45, 0.45], [-20, 0.55], [50, 0.75], [200, 0.75], [300, 0.55], [450, 0.45], [600, 0.5], [712, 0.5],
+              [800, 0.7], [950, 0.85], [1013, 0.8], [1100, 0.72], [1236, 0.6], [1300, 0.7], [1500, 0.8], [1600, 0.82], [1800, 0.8], [1900, 0.88], [now, 0.88]],
+     area: [[37.88180, -4.78475], [37.88360, -4.78535], [37.88620, -4.78430], [37.88680, -4.78100], [37.88790, -4.77800], [37.88850, -4.77640],
+            [37.88620, -4.77550], [37.88330, -4.77520], [37.88180, -4.77510]]}
+  - {name: Lower town, style: medina, lot: 300, walled: true,
+     levels: [[-30, 0.05], [0, 0.35], [50, 0.65], [200, 0.7], [300, 0.5], [450, 0.4], [600, 0.45], [712, 0.5],
+              [800, 0.7], [950, 0.85], [1013, 0.8], [1100, 0.72], [1236, 0.6], [1300, 0.7], [1500, 0.8], [1600, 0.82], [1800, 0.8], [1900, 0.88], [now, 0.88]],
+     area: [[37.88180, -4.78475], [37.88110, -4.78460], [37.87770, -4.78350], [37.87700, -4.78250], [37.87720, -4.78120], [37.87770, -4.77920],
+            [37.87800, -4.77750], [37.87900, -4.77520], [37.88180, -4.77510]]}
+  - {name: Axerquía, style: axerquia, lot: 320, walled: true, outward: 0.5,
+     levels: [[-50, 0.03], [100, 0.15], [300, 0.08], [600, 0.04], [800, 0.2], [950, 0.6], [1013, 0.5], [1100, 0.45], [1236, 0.42], [1300, 0.55],
+              [1530, 0.75], [1600, 0.78], [1800, 0.72], [1900, 0.82], [now, 0.85]],
+     area: [[37.88850, -4.77640], [37.89150, -4.77740], [37.89180, -4.77450], [37.89120, -4.77150], [37.89050, -4.76850], [37.88930, -4.76640],
+            [37.88700, -4.76600], [37.88450, -4.76630], [37.88180, -4.76700], [37.88060, -4.76900], [37.88000, -4.77150], [37.87950, -4.77350],
+            [37.87900, -4.77520], [37.88180, -4.77510], [37.88330, -4.77520], [37.88620, -4.77550]]}
+  # Roman tombs and villas lay along the roads outside the walls; the suburbs of the emirate and the caliphate came
+  # closest to the walls and lasted longest there.
+  - {name: Suburbs by the walls, style: arrabal, lot: 330, outward: 0.6,
+     levels: [[-20, 0], [50, 0.12], [150, 0.2], [250, 0.15], [350, 0.04], [450, 0.01], [750, 0.04], [850, 0.3], [950, 0.72], [1009, 0.72],
+              [1013, 0.3], [1031, 0.1], [1100, 0.04], [1300, 0.04], [1600, 0.07], [1850, 0.08], [1900, 0]],
+     area: [[37.87700, -4.78800], [37.88400, -4.79050], [37.89100, -4.78700], [37.89450, -4.78000], [37.89500, -4.77200], [37.89400, -4.76600],
+            [37.89000, -4.76200], [37.88400, -4.76250], [37.87950, -4.76500], [37.88060, -4.76900], [37.88000, -4.77150], [37.87900, -4.77520],
+            [37.87700, -4.78250], [37.87770, -4.78350], [37.88110, -4.78460]]}
+  - {name: Western suburbs, style: arrabal, lot: 340, outward: 0.75,
+     levels: [[800, 0], [880, 0.06], [930, 0.3], [975, 0.66], [1009, 0.66], [1013, 0.2], [1031, 0.04], [1060, 0]],
+     area: [[37.87500, -4.78900], [37.87300, -4.80000], [37.87500, -4.81500], [37.88000, -4.82300], [37.88700, -4.82300], [37.89300, -4.81400],
+            [37.89500, -4.80200], [37.89200, -4.79200], [37.89100, -4.78700], [37.88400, -4.79050], [37.87700, -4.78800]]}
+  - {name: Northern suburbs, style: arrabal, lot: 340, outward: 0.75,
+     levels: [[820, 0], [880, 0.06], [940, 0.25], [975, 0.5], [1009, 0.5], [1013, 0.15], [1031, 0.03], [1060, 0]],
+     area: [[37.89200, -4.79200], [37.89500, -4.80200], [37.90200, -4.80400], [37.90700, -4.79600], [37.90500, -4.78000], [37.90000, -4.76800],
+            [37.89400, -4.76600], [37.89500, -4.77200], [37.89450, -4.78000], [37.89100, -4.78700]]}
+  - {name: Eastern suburbs, style: arrabal, lot: 340, outward: 0.75,
+     levels: [[850, 0], [930, 0.12], [980, 0.42], [1009, 0.42], [1013, 0.15], [1031, 0.03], [1060, 0]],
+     area: [[37.89400, -4.76600], [37.90000, -4.76800], [37.89900, -4.75800], [37.89300, -4.75000], [37.88500, -4.74900], [37.87900, -4.75500],
+            [37.87700, -4.76300], [37.87950, -4.76500], [37.88400, -4.76250], [37.89000, -4.76200]]}
+  # The southern suburb across the bridge, Saqunda, which al-Hakam I had razed after the revolt of 818. It was never
+  # built on again until the 20th century.
+  - {name: Saqunda, style: arrabal, lot: 320, outward: 0.6,
+     levels: [[740, 0], [770, 0.15], [800, 0.42], [817, 0.45], [818, 0.45], [819, 0]],
+     area: [[37.87500, -4.77700], [37.87400, -4.77300], [37.87200, -4.77100], [37.86800, -4.77200], [37.86600, -4.77700], [37.86700, -4.78200],
+            [37.87000, -4.78400], [37.87250, -4.78150]]}
+  # The town inside the walls of Madinat al-Zahra, below the palace's terraces, which the landmarks keep for themselves.
+  - {name: Madinat al-Zahra, style: zahra, lot: 520, outward: 0.3,
+     levels: [[936, 0], [945, 0.5], [960, 0.7], [1009, 0.7], [1010, 0.3], [1013, 0.04], [1020, 0]],
+     area: [[37.88525, -4.87608], [37.88934, -4.85979], [37.88291, -4.85720], [37.87882, -4.87349]]}
+
+# Villages around the city until it reached them. Their middles move to where today's oldest houses stand closest
+# together (paris/fabric.py). Their sizes and shares are guesses.
+villages:
+  - {name: Alcolea, at: [37.9330, -4.6735], radius: 260, levels: [[1250, 0], [1350, 0.2], [1500, 0.35], [1792, 0.45], [1900, 0.55], [1950, 0.6]]}
+  - {name: Santa María de Trassierra, at: [37.9268, -4.8975], radius: 200, levels: [[1250, 0], [1350, 0.2], [1600, 0.3], [1850, 0.35], [1950, 0.45]]}
+
+# Where the built city of today had reached by each year: the walled town until the railway came, then the station,
+# the Campo de la Verdad, Ciudad Jardín, the Sector Sur, the Fuensanta and Levante, and the suburbs of the sierra's foot.
+later:
+  - year: 1300
+    areas:
+      - [[37.88180, -4.78475], [37.88620, -4.78430], [37.88850, -4.77640], [37.89160, -4.77680], [37.89120, -4.77150], [37.88930, -4.76640],
+         [37.88450, -4.76630], [37.88060, -4.76900], [37.87800, -4.77750], [37.87700, -4.78250], [37.88110, -4.78460]]
+  - year: 1900
+    areas:
+      - [[37.88180, -4.78550], [37.88700, -4.78700], [37.89100, -4.78900], [37.89250, -4.78000], [37.89250, -4.77300], [37.89150, -4.76600],
+         [37.88450, -4.76500], [37.87950, -4.76800], [37.87700, -4.77700], [37.87600, -4.78300], [37.87900, -4.78600]]
+      - [[37.87550, -4.77750], [37.87500, -4.77350], [37.87250, -4.77300], [37.87250, -4.77800]]
+  - year: 1935
+    areas:
+      - [[37.87900, -4.79000], [37.88700, -4.79200], [37.89300, -4.79100], [37.89450, -4.78000], [37.89450, -4.77000], [37.89200, -4.76300],
+         [37.88500, -4.76000], [37.87900, -4.76500], [37.87600, -4.77700], [37.87550, -4.78500]]
+      - [[37.87550, -4.77900], [37.87500, -4.77200], [37.87100, -4.77100], [37.87100, -4.77900]]
+  - year: 1965
+    areas:
+      - [[37.87300, -4.80000], [37.88300, -4.80300], [37.89400, -4.80000], [37.90200, -4.79000], [37.90000, -4.77000], [37.89600, -4.75800],
+         [37.88600, -4.75300], [37.87700, -4.76000], [37.87500, -4.77500], [37.87100, -4.79000]]
+      - [[37.87600, -4.78400], [37.87500, -4.77000], [37.86800, -4.76800], [37.86400, -4.77600], [37.86600, -4.78500]]
+  - year: 1990
+    areas:
+      - [[37.86800, -4.81500], [37.88600, -4.82000], [37.90200, -4.81000], [37.91000, -4.79500], [37.90800, -4.76500], [37.90000, -4.74300],
+         [37.88500, -4.74200], [37.87500, -4.75500], [37.86200, -4.76500], [37.85600, -4.78300], [37.86000, -4.80000]]
+  - year: 2015
+    areas:
+      - [[37.86000, -4.83500], [37.88800, -4.84000], [37.91500, -4.82000], [37.92000, -4.79000], [37.91500, -4.74500], [37.90500, -4.71000],
+         [37.88500, -4.72000], [37.87000, -4.74000], [37.85000, -4.76500], [37.84500, -4.80000]]
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes OpenStreetMap's outline.
+squares:
+  - {name: Plaza de la Corredera, from: 1683, to: now, osm: w35061457}
+  - {name: Plaza de las Tendillas, from: 1927, to: now, area: [[37.88478, -4.77995], [37.88482, -4.77920], [37.88420, -4.77912], [37.88415, -4.77990]]}
+  - {name: Plaza del Potro, from: 1577, to: now, area: [[37.88115, -4.77530], [37.88112, -4.77490], [37.88070, -4.77488], [37.88072, -4.77528]]}
+  - {name: Campo Santo de los Mártires, from: 1400, to: now, area: [[37.87765, -4.78200], [37.87790, -4.78110], [37.87745, -4.78090], [37.87720, -4.78180]]}
+
+# Orchards and gardens with their trees. `rows` plants them in rows `apart` metres apart; `court` keeps them inside a
+# landmark's court. The orange trees of the mosque's court are first recorded in the 15th century, its palms earlier.
+gardens:
+  - {name: Patio de los Naranjos, from: 1400, to: now, court: true, palms: 0.12, cypresses: 0.08, rows: {apart: 8, angle: 29.3, paths: 6},
+     area: [[37.87943, -4.78061], [37.87995, -4.77942], [37.87956, -4.77914], [37.87904, -4.78033]]}
+  - {name: Gardens of the Alcázar of the Christian kings, from: 1955, to: now, palms: 0.12, cypresses: 0.25, rows: {apart: 7, angle: 50, paths: 10},
+     area: [[37.87640, -4.78230], [37.87430, -4.78330], [37.87330, -4.78390], [37.87390, -4.78290], [37.87600, -4.78090]]}
+  - {name: Orchard of the Alcázar, from: 1328, to: 1955, palms: 0.05, cypresses: 0.05, spread: 120,
+     area: [[37.87640, -4.78230], [37.87430, -4.78330], [37.87330, -4.78390], [37.87390, -4.78290], [37.87600, -4.78090]]}
+  - {name: Gardens of the Umayyad Alcázar, from: 760, to: 1236, palms: 0.25, cypresses: 0.1, spread: 110,
+     area: [[37.87680, -4.78320], [37.87720, -4.78150], [37.87650, -4.78100], [37.87570, -4.78250]]}
+  - {name: Upper garden of Madinat al-Zahra, from: 955, to: 1010, palms: 0.15, cypresses: 0.2, rows: {apart: 7, angle: 17.6, paths: 8},
+     area: [[37.88573, -4.86799], [37.88612, -4.86647], [37.88500, -4.86602], [37.88462, -4.86754]]}
+  - {name: Lower garden of Madinat al-Zahra, from: 950, to: 1010, palms: 0.1, cypresses: 0.15, rows: {apart: 8, angle: 17.6, paths: 8},
+     area: [[37.88522, -4.87003], [37.88557, -4.86867], [37.88402, -4.86805], [37.88368, -4.86941]]}
+  - {name: Orchards of the Arruzafa, from: 777, to: 1013, palms: 0.2, cypresses: 0.08, spread: 140,
+     area: [[37.90450, -4.80350], [37.90800, -4.80200], [37.90750, -4.79650], [37.90400, -4.79700]]}
+
+# Tracts of orchards and vegetable gardens (huertas) by the river and around the walls, laid out as plots of trees
+# (fez/trees.py), from Roman times until houses reach them. Where they lay is from old maps in general, not traced.
+huertas:
+  - [[37.87650, -4.78450], [37.87300, -4.79300], [37.87000, -4.80500], [37.87300, -4.81000], [37.87700, -4.80000], [37.88000, -4.79000]]
+  - [[37.87950, -4.76500], [37.88300, -4.75700], [37.88500, -4.74800], [37.88100, -4.74300], [37.87700, -4.75200], [37.87650, -4.76200]]
+  - [[37.87150, -4.77200], [37.86600, -4.76500], [37.86000, -4.77200], [37.86200, -4.78800], [37.86800, -4.78900], [37.87100, -4.78200]]
+  - [[37.89100, -4.79000], [37.89800, -4.80500], [37.90400, -4.80000], [37.90000, -4.78500], [37.89400, -4.78200]]
+
+# Olive groves on the sierra's foot north of the city, around Madinat al-Zahra, and on the hills of the campiña.
+olives:
+  - [[37.89600, -4.92000], [37.90800, -4.92000], [37.91600, -4.85000], [37.91800, -4.80500], [37.91500, -4.76000], [37.91000, -4.72000],
+     [37.90000, -4.70000], [37.89500, -4.74000], [37.90200, -4.77500], [37.90000, -4.81500], [37.89000, -4.85000], [37.89000, -4.89000]]
+  - [[37.85000, -4.76000], [37.84500, -4.72000], [37.83000, -4.68000], [37.78500, -4.68000], [37.78000, -4.74000], [37.80000, -4.78000], [37.82500, -4.77500]]
+  - [[37.83500, -4.86000], [37.82000, -4.83000], [37.79000, -4.84000], [37.78500, -4.90000], [37.80500, -4.93000], [37.83000, -4.92000]]
+
+# The holm oaks, cork oaks and pines of the Sierra Morena.
+sierra:
+  - [[37.91600, -4.95000], [38.00000, -4.95000], [38.00000, -4.66000], [37.93500, -4.66000], [37.92500, -4.72000], [37.92300, -4.78000], [37.92000, -4.84000], [37.91000, -4.90000]]
+
+# Raised lines. The wall of Corduba and the medina follows the remains on the west side and the rondas and streets that
+# took its line elsewhere; the wall of the Axerquía, of rammed earth, the Ronda del Marrubial and the Puerta de Baeza.
+# Most of both came down in the late 19th and early 20th centuries. Madinat al-Zahra's walls are drawn as the rectangle
+# of about 1,500 by 750 metres that excavations found.
+walls:
+  - {name: Wall of the Republican town, from: -150, to: -20, width: 3, height: 8, surface: travertine, towers: 14, tower: [5, 6, 3],
+     points: [[37.88180, -4.78475], [37.88360, -4.78535], [37.88620, -4.78430], [37.88680, -4.78100], [37.88790, -4.77800], [37.88850, -4.77640],
+              [37.88620, -4.77550], [37.88330, -4.77520], [37.88180, -4.77510], [37.88185, -4.77900], [37.88180, -4.78475]]}
+  - {name: Wall of Corduba and the medina, from: -20, to: 1890, width: 3, height: 10, surface: travertine, towers: 60, tower: [5, 6, 3],
+     points: [[37.88110, -4.78460], [37.88360, -4.78535], [37.88620, -4.78430], [37.88680, -4.78100], [37.88790, -4.77800], [37.88850, -4.77640],
+              [37.88620, -4.77550], [37.88330, -4.77520], [37.88180, -4.77510], [37.87900, -4.77520], [37.87800, -4.77750], [37.87770, -4.77920],
+              [37.87720, -4.78120], [37.87700, -4.78250]]}
+  - {name: Wall of the medina, from: -20, to: now, width: 3, height: 10, surface: travertine, towers: 9, tower: [6, 7, 3],
+     points: [[37.87700, -4.78250], [37.87770, -4.78350], [37.88110, -4.78460]]}
+  - {name: Wall of the Axerquía, from: 1100, to: 1905, width: 2.6, height: 9, surface: earth, towers: 50, tower: [5, 6, 3],
+     points: [[37.88850, -4.77640], [37.89150, -4.77740], [37.89180, -4.77450], [37.89120, -4.77150], [37.89050, -4.76850], [37.88930, -4.76640],
+              [37.88700, -4.76600], [37.88450, -4.76630], [37.88180, -4.76700], [37.88060, -4.76900], [37.88000, -4.77150], [37.87950, -4.77350], [37.87900, -4.77520]]}
+  - {name: Wall of the Axerquía, from: 1100, to: now, width: 2.6, height: 9, surface: earth, towers: 3, tower: [5, 6, 3],
+     points: [[37.88880, -4.76720], [37.88940, -4.76655]]}
+  - {name: Walls of the castle of the Jewish quarter, from: 1340, to: now, width: 2.6, height: 9, surface: travertine, towers: 6, tower: [5, 6, 3],
+     points: [[37.87700, -4.78250], [37.87640, -4.78335], [37.87700, -4.78420], [37.87780, -4.78360]]}
+  - {name: Wall of the orchard of the Alcázar, from: 1330, to: now, width: 2.6, height: 8, surface: earth, towers: 10, tower: [5, 6, 2.5],
+     osm: ["Muralla de la Huerta del Alcázar y San Basilio - Lienzo Sur"]}
+  - {name: Walls of Madinat al-Zahra, from: 940, to: 1013, width: 2.6, height: 8, surface: travertine, towers: 80, tower: [4, 5, 2],
+     points: [[37.88525, -4.87608], [37.88934, -4.85979], [37.88291, -4.85720], [37.87882, -4.87349], [37.88525, -4.87608]]}
+  - {name: Walls of Madinat al-Zahra, from: 1013, to: now, width: 2.6, height: 2, surface: travertine,
+     points: [[37.88525, -4.87608], [37.88934, -4.85979], [37.88291, -4.85720], [37.87882, -4.87349], [37.88525, -4.87608]]}
+
+# Bridges by their middle, compass direction and length. The Roman bridge was rebuilt in the 8th century and many times
+# since; Wikipedia gives 247 metres and 16 arches after the Islamic rebuilding. The years of today's bridges are those of
+# their opening; those of the Arenal and of the motorways are estimates.
+bridges:
+  - {name: Roman bridge, from: -80, to: now, at: [37.87666, -4.77795], bearing: 136, length: 250, width: 9, span: 15.5, surface: travertine}
+  - {name: Bridge of Alcolea, from: 1792, to: now, at: [37.93676, -4.66196], bearing: 112, length: 335, width: 8, span: 16, surface: travertine}
+  - {name: Railway bridge of the line to Málaga, from: 1865, to: now, at: [37.85177, -4.82398], bearing: 177, length: 225, width: 8, span: 30, surface: brick}
+  - {name: San Rafael Bridge, from: 1953, to: now, at: [37.87190, -4.78232], bearing: 125, length: 249, width: 18, span: 25, surface: concrete}
+  - {name: Bridge of the Autovía del Sur, from: 1992, to: now, at: [37.86737, -4.76552], bearing: 29, length: 231, width: 24, surface: concrete}
+  - {name: Bridge of the Autovía del Sur, from: 1992, to: now, at: [37.89074, -4.69832], bearing: 70, length: 245, width: 24, surface: concrete}
+  - {name: Puente del Arenal, from: 1994, to: now, at: [37.87452, -4.77009], bearing: 96, length: 230, width: 22, surface: concrete}
+  - {name: Miraflores Bridge, from: 2003, to: now, at: [37.87897, -4.77465], bearing: 145, length: 182, width: 18, surface: concrete}
+  - {name: Andalusia Bridge, from: 2004, to: now, at: [37.86050, -4.79190], bearing: 136, length: 415, width: 26, surface: concrete}
+  - {name: Abbas Ibn Firnas Bridge, from: 2011, to: now, at: [37.84767, -4.80502], bearing: 147, length: 370, width: 26, surface: concrete}
+bridge_years: {}
+
+aqueducts: []
+
+# Old roads before the city reached them, kept until today's streets took their line: the Via Augusta to the east and
+# west, the road up to Madinat al-Zahra that Abd al-Rahman III had paved in 946, and the road over the bridge south.
+streets:
+  - {name: Via Augusta east, from: -20, to: 1900, width: 7, surface: earth,
+     points: [[37.88850, -4.77640], [37.89100, -4.77100], [37.89300, -4.76300], [37.89600, -4.75000], [37.90200, -4.73000], [37.91000, -4.70500], [37.92300, -4.68000], [37.93200, -4.66500]]}
+  - {name: Via Augusta west, from: -20, to: 1950, width: 7, surface: earth,
+     points: [[37.88110, -4.78460], [37.88050, -4.79300], [37.87900, -4.80500], [37.87700, -4.82000], [37.87500, -4.84000], [37.87300, -4.86000], [37.87100, -4.88500], [37.86800, -4.91000]]}
+  - {name: Road to Madinat al-Zahra, from: 946, to: 1013, width: 8, surface: stone,
+     points: [[37.88110, -4.78460], [37.88200, -4.79500], [37.88300, -4.81000], [37.88400, -4.82500], [37.88450, -4.84000], [37.88380, -4.85200], [37.88300, -4.85750]]}
+  - {name: Road to the south, from: -20, to: 1950, width: 7, surface: earth,
+     points: [[37.87562, -4.77661], [37.87300, -4.77400], [37.86800, -4.77000], [37.86000, -4.76500], [37.84500, -4.76000], [37.82000, -4.75200], [37.79000, -4.74500]]}
+  - {name: Road to the sierra, from: -20, to: 1950, width: 6, surface: earth,
+     points: [[37.88620, -4.78430], [37.89300, -4.78900], [37.90000, -4.79500], [37.90800, -4.80000], [37.91600, -4.81000], [37.92700, -4.82000]]}
+
+# Names on the map.
+quarters:
+  - {name: Guadalquivir, at: [37.8690, -4.8000], kind: water, from: -199, to: now}
+  - {name: Sierra Morena, at: [37.9450, -4.8300], kind: hill, from: -199, to: now}
+  - {name: Las Ermitas, at: [37.9170, -4.8250], kind: hill, from: 1700, to: now}
+  - {name: Campiña, at: [37.8150, -4.7600], kind: hill, from: -199, to: now}
+  - {name: Medina, at: [37.8815, -4.7810], kind: quarter, from: 712, to: 1236}
+  - {name: Villa, at: [37.8830, -4.7800], kind: quarter, from: 1236, to: now}
+  - {name: Axerquía, at: [37.8855, -4.7710], kind: quarter, from: 950, to: now}
+  - {name: Judería, at: [37.8800, -4.7820], kind: quarter, from: 1236, to: now}
+  - {name: Saqunda, at: [37.8705, -4.7760], kind: quarter, from: 750, to: 818}
+  - {name: Rusafa, at: [37.9040, -4.7990], kind: quarter, from: 777, to: 1013}
+  - {name: Madinat al-Zahra, at: [37.8830, -4.8640], kind: quarter, from: 940, to: now}
+  - {name: Campo de la Verdad, at: [37.8705, -4.7760], kind: quarter, from: 1850, to: now}
+  - {name: Santa Marina, at: [37.8895, -4.7745], kind: quarter, from: 1236, to: now}
+  - {name: San Lorenzo, at: [37.8875, -4.7690], kind: quarter, from: 1236, to: now}
+  - {name: Ciudad Jardín, at: [37.8830, -4.7920], kind: quarter, from: 1940, to: now}
+  - {name: Sector Sur, at: [37.8650, -4.7800], kind: quarter, from: 1960, to: now}
+  - {name: Fuensanta, at: [37.8810, -4.7590], kind: quarter, from: 1955, to: now}
+  - {name: Levante, at: [37.8920, -4.7550], kind: quarter, from: 1970, to: now}
+  - {name: Santa Rosa, at: [37.8980, -4.7850], kind: quarter, from: 1960, to: now}
+  - {name: El Brillante, at: [37.9100, -4.7900], kind: quarter, from: 1960, to: now}
+  - {name: Poniente, at: [37.8790, -4.8080], kind: quarter, from: 1985, to: now}
+  - {name: Alcolea, at: [37.9330, -4.6735], kind: quarter, from: 1300, to: now}
+  - {name: Santa María de Trassierra, at: [37.9268, -4.8975], kind: quarter, from: 1300, to: now}
+  - {name: Airport, at: [37.8430, -4.8480], kind: quarter, from: 1958, to: now}
