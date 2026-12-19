@@ -174,6 +174,12 @@ ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 # the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
 KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
 
+# Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
+# and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
+# Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills
+# around it rise to 230 m.
+VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -1,0 +1,340 @@
+# The landmarks of Vilnius, with the recipe each one is drawn from (web/src/city/landmarks.ts, gothic.ts, moscow.ts and
+# petersburg.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and
+# places of what stands come from OpenStreetMap. What is gone is placed from published plans and old maps, to about
+# 20 metres at best. Heights are those published, rounded, and where none is published, estimates.
+
+# The castles
+- {id: sanctuary, name: Sanctuary of Perkūnas, at: [54.68575, 25.28770], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 18, depth: 26, height: 1.5, porch: 0, ground: grass, open: true, stone: true},
+   phases: [[1263, 1387, grass]], built: "its place and form are debated; it is known from late writers and from finds under the cathedral",
+   text: "Lithuanians were the last pagans of Europe. Chroniclers of the 16th century wrote of a sanctuary of the thunder god Perkūnas with an eternal fire where the cathedral stands. Excavations under the cathedral found an altar-like platform, which some read as the sanctuary and others as part of the first church.", wiki: Vilnius_Cathedral}
+- {id: cathedral, name: Vilnius Cathedral, osm: w4870323, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 56, depth: 66, height: 22, columns: 6, porch: [34, 8], colour: white},
+   phases: [[1251, 1263, whole, {kind: church, width: 20, depth: 40, height: 12, brick: true}], [1387, 1419, whole, {kind: church, width: 30, depth: 60, height: 16, brick: true}],
+     [1430, 1783, whole, {kind: cathedral, width: 40, depth: 66, height: 20, towers: [28, 28]}], [1792, now, whole]],
+   built: "a first cathedral for Mindaugas about 1251, a Gothic one from 1387, rebuilt after fires in 1419, 1530 and 1610, the classical cathedral by Laurynas Gucevičius from 1783 to 1792",
+   text: "The cathedral of the city, built where the pagan sanctuary is thought to have stood. The grand dukes were crowned and buried here, and Saint Casimir lies in the Baroque chapel of 1636. The Soviet authorities closed it and made it a warehouse and then a picture gallery. It became a church again in 1989.", wiki: Vilnius_Cathedral}
+- {id: bell-tower, name: Cathedral Bell Tower, osm: w81304730, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: belfry, side: 11, height: 57, tiers: 3, gilt: gold},
+   phases: [[1400, 1522, whole, {kind: kremlin, side: 11, height: 20, round: true, wall: red}], [1522, now, whole]],
+   built: "a round tower of the Lower Castle wall, made a bell tower by 1522 and raised several times since",
+   text: "The free-standing bell tower before the cathedral, 57 metres high with its cross. Its foot is a defence tower of the Lower Castle.", wiki: Vilnius_Cathedral}
+- {id: palace, name: Palace of the Grand Dukes, osm: w52710382, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles},
+   phases: [[1430, 1520, whole, {kind: outline, height: 14, wall: brick, roof: tiles}], [1520, 1661, whole], [1661, 1801, ruin], [2009, now, whole]],
+   built: "a Gothic palace after the fire of 1419, rebuilt in the Renaissance under Sigismund I and Sigismund II Augustus, ruined in the war of 1655 to 1661 and pulled down by 1801, built again from 2002 and finished in 2018",
+   text: "The seat of the grand dukes of Lithuania in the Lower Castle. The first opera in Lithuania was staged here in 1634. What stands is a reconstruction on the excavated foundations, with a museum of them below.", wiki: Palace_of_the_Grand_Dukes_of_Lithuania}
+- {id: gediminas-tower, name: Gediminas Tower, osm: w24569542, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: kremlin, side: 10, height: 20, wall: red},
+   phases: [[1409, 1661, whole, {kind: kremlin, side: 10, height: 20, top: 30, tiers: 1, wall: red}], [1661, 1933, whole, {kind: kremlin, side: 10, height: 15, wall: red}], [1933, now, whole]],
+   built: "the west tower of the brick Upper Castle, of about 1409; its top floor rebuilt in 1933 by Jan Borowski",
+   text: "The tower on Castle Hill that is the sign of the city. The flag of Lithuania was raised on it again on 7 October 1988. A museum of the castles is inside.", wiki: "Gediminas's_Tower"}
+- {id: upper-palace, name: Palace of the Upper Castle, osm: r59508, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 4, wall: brick, roof: grass},
+   phases: [[1422, 1661, whole, {kind: outline, height: 16, wall: brick, roof: tiles}], [1661, now, ruin]],
+   built: "rebuilt by Vytautas after the fire of 1419 and finished in 1422; left in ruins after 1661",
+   text: "The palace of the brick castle on the hilltop. Its walls stand to a few metres.", wiki: Vilnius_Castle_Complex}
+- {id: southern-tower, name: Southern Tower of the Upper Castle, osm: w29495546, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: kremlin, side: 8, height: 5, wall: red},
+   phases: [[1409, 1661, whole, {kind: kremlin, side: 8, height: 16, wall: red}], [1661, now, ruin]],
+   built: "in the early 15th century", text: "The ruin of the castle's tower above the Vilnia.", wiki: Vilnius_Castle_Complex}
+- {id: old-arsenal, name: Old Arsenal, osm: w52710379, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1550, now, whole]], built: "in the 16th century, rebuilt in the 1980s",
+   text: "The arsenal of the Lower Castle at the foot of the hill. The Museum of Applied Arts is in it.", wiki: Vilnius_Castle_Complex}
+- {id: gediminas-monument, name: Monument to Gediminas, at: [54.68533, 25.28859], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9},
+   phases: [[1996, now, whole]], built: "1996, by Vytautas Kašuba",
+   text: "The grand duke who first wrote of Vilnius in his letters of 1323, with his horse beside him, on Cathedral Square.", wiki: "Cathedral_Square,_Vilnius"}
+- {id: three-crosses, name: Three Crosses, at: [54.68674, 25.29755], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 10, depth: 3, height: 13},
+   phases: [[1649, 1869, whole, {kind: monument, width: 8, depth: 2, height: 10}], [1916, 1950, whole], [1989, now, whole]],
+   built: "wooden crosses from before 1649, fallen in 1869; crosses of concrete by Antoni Wiwulski in 1916, blown up by the Soviets on 30 May 1950; rebuilt in 1989",
+   text: "Three white crosses on the hill across the Vilnia, where a legend says that seven Franciscan friars were killed. The broken pieces of the crosses of 1916 lie below the new ones.", wiki: Three_Crosses}
+
+# The Old Town
+- {id: st-anne, name: Church of St Anne, osm: w387669997, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 12, depth: 28, height: 14, towers: [22, 22]},
+   phases: [[1500, now, whole]], built: "about 1495 to 1500",
+   text: "A small church of red brick in the Flamboyant Gothic. A legend says that Napoleon wished he could carry it to Paris in his hand.", wiki: "Church_of_St._Anne,_Vilnius"}
+- {id: bernardine, name: Church of St Francis and St Bernard, osm: w29491058, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 22, depth: 60, height: 22, brick: true},
+   phases: [[1469, 1475, whole, {kind: church, width: 16, depth: 40, height: 12}], [1520, now, whole]],
+   built: "a wooden church after 1468, burned in 1475; the brick church finished about 1512 and consecrated in 1520",
+   text: "The Gothic church of the Bernardine friars beside St Anne's, one of the largest Gothic churches of Lithuania. Its walls were part of the town's defences.", wiki: "Church_of_St._Francis_and_St._Bernardino,_Vilnius"}
+- {id: st-johns, name: Church of St Johns, osm: w24570013, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 60, height: 22, colour: plaster},
+   phases: [[1426, 1737, whole, {kind: church, width: 26, depth: 58, height: 18, brick: true}], [1749, now, whole]],
+   built: "a Gothic church from 1387 to 1426, given to the Jesuits in 1571; its Baroque front by Johann Christoph Glaubitz after the fire of 1737",
+   text: "The church of Vilnius University, with the courtyards of the university around it.", wiki: "Church_of_St._Johns,_Vilnius"}
+- {id: st-johns-tower, name: Bell Tower of St Johns, at: [54.68234, 25.28812], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: belfry, side: 10, height: 68, tiers: 4, gilt: gold},
+   phases: [[1610, 1737, whole, {kind: belfry, side: 10, height: 50, tiers: 3, gilt: gold}], [1740, now, whole]],
+   built: "1600 to 1610, raised after the fire of 1737",
+   text: "At 68 metres the tallest building of the Old Town. Visitors can climb to its top.", wiki: "Church_of_St._Johns,_Vilnius"}
+- {id: university, name: Vilnius University, osm: w531738991, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1579, now, whole]], built: "the Jesuit college of 1570, made an academy by Stephen Báthory in 1579, around courtyards built from the 16th to the 18th century",
+   text: "One of the oldest universities of Central and Eastern Europe. The Russian authorities closed it in 1832, and it opened again as Stefan Batory University in 1919. Adam Mickiewicz studied here.", wiki: Vilnius_University}
+- {id: observatory, name: Astronomical Observatory, osm: w532202141, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1753, now, whole]], built: "founded in 1753",
+   text: "One of the oldest observatories in Europe, in the courtyards of the university.", wiki: Vilnius_University}
+- {id: presidential-palace, name: Presidential Palace, osm: w24569579, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat},
+   phases: [[1400, 1748, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [1750, 1824, whole, {kind: outline, height: 14, wall: plaster, roof: tiles}], [1832, now, whole]],
+   built: "the bishops' residence from the late 14th century, rebuilt after the fires of 1737 and 1748, its classical form by Vasily Stasov from 1824 to 1832",
+   text: "The house of the bishops of Vilnius, then of the governors-general of the Russian Empire. Napoleon and later Tsar Alexander I stayed here in 1812. The president of Lithuania has worked here since 1997.", wiki: "Presidential_Palace,_Vilnius"}
+- {id: st-casimir, name: Church of St Casimir, osm: w29503660, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 52, height: 20, towers: 38, tower: 6, dome: {diameter: 12, top: 42}, colour: plaster},
+   phases: [[1616, now, whole]], built: "1604 to 1616, for the Jesuits",
+   text: "The first Baroque church of Vilnius. The Russians made it an Orthodox church in 1841, the German army a Lutheran church in the First World War, and the Soviets a museum of atheism in 1963.", wiki: "Church_of_St._Casimir,_Vilnius"}
+- {id: town-hall, name: Town Hall, osm: w111866535, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 30, depth: 50, height: 18, columns: 6, porch: [22, 6], colour: white},
+   phases: [[1432, 1781, whole, {kind: outline, height: 15, wall: brick, roof: tiles}], [1799, now, whole]],
+   built: "first mentioned in 1432, rebuilt in the classical style by Laurynas Gucevičius by 1799",
+   text: "The town hall of a town with Magdeburg rights from 1387, on the square at the south end of Didžioji street.", wiki: "Town_Hall,_Vilnius"}
+- {id: gate-of-dawn, name: Gate of Dawn, osm: w112746030, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 18, colour: white, roof: flat},
+   phases: [[1514, now, whole]], built: "1503 to 1514; the chapel above the gate of wood in 1671, of brick after the fire of 1711",
+   text: "The only gate of the town wall that stands. The chapel over it holds a painting of the Virgin Mary, the goal of pilgrims from Lithuania and Poland.", wiki: Gate_of_Dawn}
+- {id: rudninkai-gate, name: Rūdninkai Gate, at: [54.67560, 25.28310], turn: 225, rank: 4, evidence: inferred,
+   shape: {kind: kremlin, side: 10, height: 14, top: 20, tiers: 1, wall: red},
+   phases: [[1522, 1800, whole]], built: "about 1522, pulled down in 1800", text: "The gate of the road to Rūdninkai and Grodno.", wiki: Wall_of_Vilnius}
+- {id: trakai-gate, name: Trakai Gate, at: [54.67917, 25.27826], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: kremlin, side: 10, height: 14, top: 20, tiers: 1, wall: red},
+   phases: [[1522, 1804, whole]], built: "about 1522, pulled down in 1804", text: "The gate of the road to Trakai, the old capital.", wiki: Wall_of_Vilnius}
+- {id: subacius-gate, name: Subačius Gate, at: [54.67783, 25.29211], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: kremlin, side: 10, height: 14, top: 20, tiers: 1, wall: red},
+   phases: [[1522, 1801, whole]], built: "about 1522, pulled down in 1801", text: "The gate of the road east to Subačius, beside the Bastion.", wiki: Wall_of_Vilnius}
+- {id: bastion, name: Bastion of the City Wall, osm: w1386286056, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, roof: grass},
+   phases: [[1650, now, whole]], built: "in the 17th century against artillery; restored from 1966 to 1987",
+   text: "A fort for cannon on the hill outside the Subačius gate, joined to the wall by a tunnel.", wiki: Wall_of_Vilnius}
+- {id: sts-peter-paul, name: Church of St Peter and St Paul, osm: w88534413, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 60, height: 22, towers: 36, tower: 7, dome: {diameter: 14, top: 46}, colour: plaster},
+   phases: [[1616, 1655, whole, {kind: church, width: 16, depth: 34, height: 12}], [1676, now, whole]],
+   built: "a wooden church of 1609 to 1616 burned in the war of 1655; the church that stands from 1668 to 1676, by Jan Zaor and Giovanni Battista Frediani",
+   text: "The church of Antakalnis, founded by the hetman Michał Kazimierz Pac. Its white interior holds about 2,000 figures of stucco by Pietro Perti and Giovanni Maria Galli. Pac asked to be buried under its threshold.", wiki: "Church_of_Sts._Peter_and_Paul,_Vilnius"}
+- {id: st-nicholas, name: Church of St Nicholas, osm: w55447268, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 12, depth: 28, height: 12, brick: true},
+   phases: [[1387, now, whole]], built: "in the 14th century, first written of in 1387",
+   text: "The oldest church of Vilnius that stands, built for the German merchants before the baptism of Lithuania. Its services were in Lithuanian from 1901 to 1939.", wiki: "Church_of_Saint_Nicholas,_Vilnius"}
+- {id: st-michael, name: Church of St Michael, osm: r1447676, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 18, depth: 40, height: 16, facade: true},
+   phases: [[1604, now, whole]], built: "from 1594, for Lew Sapieha; rebuilt after its roof fell in 1627 and after the war of 1655 to 1661",
+   text: "A church of the Renaissance beside St Anne's, the burial church of the Sapiehas. It held the Museum of Architecture from 1972 to 2006.", wiki: "Church_of_St._Michael,_Vilnius"}
+- {id: st-catherine, name: Church of St Catherine, osm: w112386499, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 40, height: 18, towers: 34, tower: 5, colour: plaster},
+   phases: [[1632, 1661, whole, {kind: church, width: 18, depth: 38, height: 16}], [1703, now, whole]],
+   built: "founded in 1618 for the Benedictine nuns, burned in the 1660s, rebuilt from 1670 to 1694 and after the fire of 1737",
+   text: "A church of the Benedictine nuns, its two towers in the late Baroque of Vilnius.", wiki: "Church_of_St._Catherine,_Vilnius"}
+- {id: st-theresa, name: Church of St Theresa, osm: w61978296, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 45, height: 18, colour: plaster},
+   phases: [[1650, now, whole]], built: "1633 to 1650, for the Discalced Carmelites with money from the Pac family",
+   text: "The church beside the Gate of Dawn, its front of stone in the early Baroque.", wiki: "Church_of_St._Theresa,_Vilnius"}
+- {id: holy-spirit-orthodox, name: Orthodox Church of the Holy Spirit, osm: w48954340, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 40, height: 16, top: 34, domes: 1, dome: 9, gilt: green, wall: white},
+   phases: [[1640, now, whole]], built: "in the 17th century, rebuilt after the fire of 1749 and given its domes in the 19th century",
+   text: "The main Orthodox church of Lithuania. The relics of the three martyrs of Vilnius, Anthony, John and Eustathius, lie in it.", wiki: "Church_of_the_Holy_Spirit,_Vilnius"}
+- {id: holy-spirit-dominican, name: Church of the Holy Spirit, osm: w81434371, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 50, height: 18, dome: {diameter: 10, top: 34}, colour: plaster},
+   phases: [[1501, 1749, whole, {kind: church, width: 18, depth: 45, height: 15, brick: true}], [1770, now, whole]],
+   built: "Gothic, for the Dominicans; its rococo interior after the fire of 1749",
+   text: "The church of the Dominicans, with crypts below it.", wiki: "Vilnius_Old_Town"}
+- {id: holy-trinity, name: Basilian Gate and Church of the Holy Trinity, osm: w112746080, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: church, width: 14, depth: 30, height: 14},
+   phases: [[1514, now, whole]], built: "a Gothic church of about 1514, Uniate from 1608; the gate by Glaubitz in 1761",
+   text: "The church of the Basilian monks of the Uniate church. Adam Mickiewicz was imprisoned in the monastery in 1823.", wiki: "Vilnius_Old_Town"}
+- {id: all-saints, name: Church of All Saints, osm: w55443728, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 42, height: 16, colour: plaster},
+   phases: [[1631, now, whole]], built: "1620 to 1631, its bell tower in 1743",
+   text: "The church of the Carmelites at the edge of the Old Town. In the Soviet years it was a store and then a museum of folk art.", wiki: "Church_of_All_Saints,_Vilnius"}
+- {id: st-paraskeva, name: Church of St Paraskeva, osm: w60774388, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 12, depth: 22, height: 10, top: 22, domes: 1, dome: 5, gilt: green, wall: white},
+   phases: [[1345, 1748, whole, {kind: church, width: 12, depth: 22, height: 10}], [1795, now, whole]],
+   built: "first built in 1345 for Maria, the wife of Algirdas; burned in 1557, 1611 and 1748 and rebuilt each time",
+   text: "An Orthodox church on Didžioji street. Peter the Great prayed here in 1705 for victory in the Great Northern War.", wiki: "Church_of_St._Paraskeva,_Vilnius"}
+- {id: st-nicholas-orthodox, name: Orthodox Church of St Nicholas, osm: w61979743, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 26, height: 12, top: 26, domes: 1, dome: 6, gilt: green, wall: white},
+   phases: [[1514, now, whole]], built: "Gothic, built by Konstanty Ostrogski about 1514, rebuilt in the 1860s",
+   text: "One of the oldest Orthodox churches of Vilnius.", wiki: Vilnius_Old_Town}
+- {id: theotokos, name: Cathedral of the Theotokos, osm: w343751993, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 24, depth: 34, height: 16, top: 32, domes: 1, dome: 10, gilt: green, wall: white},
+   phases: [[1346, 1611, whole, {kind: church, width: 20, depth: 30, height: 14, brick: true}], [1868, now, whole]],
+   built: "founded by Juliana, the wife of Algirdas, in the 1340s; ruined over the centuries and rebuilt from 1865 to 1868",
+   text: "The Orthodox cathedral by the Vilnia, at the edge of Užupis.", wiki: "Cathedral_of_the_Theotokos,_Vilnius"}
+- {id: radvila, name: Radvila Palace, osm: w29493645, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1653, 1655, whole], [1655, 1985, ruin], [1985, now, whole]],
+   built: "1635 to 1653, for Janusz Radziwiłł, ruined after 1655 and restored in part in the 1980s",
+   text: "The palace of the Radziwiłłs, the richest family of the Grand Duchy. A museum of art is in it.", wiki: Radvila_Palace}
+- {id: pacai, name: Pacai Palace, osm: r571156, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1633, now, whole]], built: "rebuilt by the Pac family before 1633, after the fires of 1655 and 1748",
+   text: "The palace of the Pac family on Didžioji street. The Polish embassy is in it.", wiki: Pac_Palace}
+- {id: slushko, name: Slushko Palace, osm: w110022866, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles},
+   phases: [[1700, now, whole]], built: "1690 to 1700, for Dominik Michał Słuszka",
+   text: "A Baroque palace by the Neris. Peter the Great stayed here in 1705 and 1709. It was a military prison from 1872. The Lithuanian Academy of Music and Theatre is in it today.", wiki: Slushko_Palace}
+- {id: great-synagogue, name: Great Synagogue, at: [54.67989, 25.28450], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 26, depth: 30, height: 18, style: plaster, roof: hip},
+   phases: [[1572, 1630, whole, {kind: block, width: 20, depth: 26, height: 12, style: plaster}], [1633, 1941, whole], [1941, 1947, ruin], [2016, now, floor]],
+   built: "on the place of a synagogue of 1572, finished in 1633; devastated by the Germans in 1941, blown up in 1947, its ruins cleared by 1957",
+   text: "The heart of the Jewish town of Vilnius, the Jerusalem of the North, with the court of prayer houses, the library of Mattityahu Strashun and the kloyz of the Vilna Gaon around it. A school was built on its place. Excavations from 2016 found its floors and its ritual baths.", wiki: Great_Synagogue_of_Vilna}
+- {id: vilna-gaon, name: Bust of the Vilna Gaon, at: [54.68020, 25.28509], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 3},
+   phases: [[1997, now, whole]], built: "1997, for his 200th year of death",
+   text: "Rabbi Elijah ben Solomon Zalman, the Gaon of Vilna, the greatest Talmud scholar of his age, who lived near the Great Synagogue and died in 1797.", wiki: Great_Synagogue_of_Vilna}
+- {id: choral-synagogue, name: Choral Synagogue, osm: w29503299, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat},
+   phases: [[1903, now, whole]], built: "1903",
+   text: "The only synagogue of Vilnius that still holds services.", wiki: "Choral_Synagogue_(Vilnius)"}
+- {id: philharmonic, name: National Philharmonic, osm: w112746040, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles},
+   phases: [[1902, now, whole]], built: "1902, as the hall of the city",
+   text: "The concert hall on Aušros Vartų street. Lithuania's Great Seimas met here in December 1905 and asked for self-rule.", wiki: Lithuanian_National_Philharmonic_Society}
+- {id: academy-of-arts, name: Bernardine Monastery, osm: w111765516, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1520, now, whole]], built: "the monastery of the Bernardines from the 16th century",
+   text: "The old monastery beside the Bernardine church. The Vilnius Academy of Arts is in it.", wiki: "Church_of_St._Francis_and_St._Bernardino,_Vilnius"}
+- {id: mickiewicz, name: Monument to Adam Mickiewicz, at: [54.68276, 25.29321], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8},
+   phases: [[1984, now, whole]], built: "1984, by Gediminas Jokūbonis",
+   text: "The poet who studied at the university of Vilnius and began Pan Tadeusz with 'Lithuania, my homeland', between St Anne's and the Vilnia.", wiki: Adam_Mickiewicz}
+
+# Užupis and the Vilnia
+- {id: uzupis-angel, name: Angel of Užupis, at: [54.68063, 25.29543], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: column, height: 12, diameter: 1.2},
+   phases: [[2002, now, whole]], built: "2002, by Romas Vilčiauskas",
+   text: "A bronze angel blowing a trumpet on a column in the square of Užupis, the quarter across the Vilnia that declared itself a republic on 1 April 1997.", wiki: Užupis}
+- {id: st-bartholomew, name: Church of St Bartholomew, osm: w81426541, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 14, depth: 30, height: 12},
+   phases: [[1824, now, whole]], built: "1824",
+   text: "The church of Užupis.", wiki: "Church_of_St._Bartholomew,_Vilnius"}
+- {id: bernardine-cemetery, name: Bernardine Cemetery, at: [54.67825, 25.30480], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 4, depth: 4, height: 5},
+   phases: [[1810, now, whole]], built: "1810, by the Bernardine monks",
+   text: "One of the oldest cemeteries of Vilnius, on the steep bank of the Vilnia in Užupis.", wiki: Bernardine_Cemetery}
+- {id: rasos, name: Rasos Cemetery, at: [54.67000, 25.30100], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 6, depth: 6, height: 7},
+   phases: [[1801, now, whole]], built: "consecrated in 1801",
+   text: "The old cemetery on the hills of Rasos. The heart of Józef Piłsudski lies here with his mother, and many Lithuanian and Polish writers and artists are buried here.", wiki: Rasos_Cemetery}
+
+# Antakalnis
+- {id: sapieha-palace, name: Sapieha Palace, osm: w51998637, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1691, now, whole]], built: "for Kazimierz Jan Sapieha, who bought the land in 1682; the ensemble finished about 1717",
+   text: "A Baroque summer palace with gardens in Antakalnis. The Russians made it a military hospital in 1843.", wiki: "Sapieha_Palace,_Vilnius"}
+- {id: antakalnis-cemetery, name: Antakalnis Cemetery, at: [54.69800, 25.32100], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 8, depth: 4, height: 6},
+   phases: [[1809, now, whole]], built: "1809",
+   text: "The cemetery in the pine woods of Antakalnis, where 12 of the 14 people killed on 13 January 1991 are buried.", wiki: Antakalnis_Cemetery}
+- {id: tuskulenai, name: Tuskulėnai Manor, osm: w109190230, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1825, now, whole]], built: "1825",
+   text: "A manor by the Neris. From 1944 to 1947 the Soviet secret police shot 767 people in the cellars of its prison in Vilnius and buried them secretly in the grounds of this manor. Excavations from 1994 to 1996 found 706 of them.", wiki: Tuskulėnai_Manor}
+
+# Lukiškės and the new town
+- {id: lukiskes-prison, name: Lukiškės Prison, osm: w51081580, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles},
+   phases: [[1905, now, whole]], built: "1901 to 1905",
+   text: "The prison of the Russian Empire, then of Poland, the Germans and the Soviets, used until 2019. Menachem Begin was held in it in 1940.", wiki: Lukiškės_Prison}
+- {id: kgb, name: Museum of Occupations and Freedom Fights, at: [54.68806, 25.27111], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 40, height: 18, style: plaster, roof: hip},
+   phases: [[1890, now, whole]], built: "1890, as the court of the Vilna Governorate",
+   text: "A court and then the seat of the Gestapo and of the NKVD and the KGB, with the prison cells in the cellar where the Soviet security held and shot prisoners. A museum since 1992.", wiki: Museum_of_Occupations_and_Freedom_Fights}
+- {id: lenin, name: Statue of Lenin, at: [54.68917, 25.27083], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9},
+   phases: [[1953, 1991, whole]], built: "1953, taken down in 1991",
+   text: "Lenin in the middle of Lukiškės Square, then called Lenin Square, facing the KGB. It was the largest statue of Lenin in Lithuania, and it stands in Grūtas Park today.", wiki: Lukiškės_Square}
+- {id: st-philip-james, name: Church of St Philip and St James, osm: w40221014, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 40, height: 16, towers: 30, tower: 5, colour: plaster},
+   phases: [[1727, now, whole]], built: "1690 to 1727, for the Dominicans",
+   text: "The late Baroque church on Lukiškės Square.", wiki: "Lukiškės_Square"}
+- {id: constantine-michael, name: Church of St Constantine and St Michael, osm: w52461050, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 28, height: 16, top: 40, domes: 5, dome: 8, gilt: gold, wall: white},
+   phases: [[1913, now, whole]], built: "1913, for the 300 years of the Romanovs",
+   text: "An Orthodox church in the style of old Muscovy, among the houses of the new town.", wiki: Vilnius}
+- {id: st-george, name: Church of St George, osm: w81299633, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 36, height: 16, towers: 30, tower: 5, colour: plaster},
+   phases: [[1765, now, whole]], built: "consecrated in 1765, for the Carmelites",
+   text: "A church of the Carmelites on Gediminas Avenue.", wiki: "Church_of_St._George,_Vilnius"}
+- {id: st-raphael, name: Church of St Raphael, osm: w62045041, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 36, height: 16, towers: 30, tower: 5, colour: plaster},
+   phases: [[1709, now, whole]], built: "about 1710, for the Jesuits, during the plague of the Great Northern War",
+   text: "The Baroque church of Šnipiškės across the Neris.", wiki: "Church_of_St._Raphael_the_Archangel,_Vilnius"}
+- {id: kenesa, name: Kenesa, osm: w55450403, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat},
+   phases: [[1923, now, whole]], built: "finished in 1923, by Mikhail Prozorov",
+   text: "The prayer house of the Karaim, a Turkic people that Vytautas brought to Lithuania from Crimea.", wiki: Vilnius_Kenesa}
+- {id: ascension, name: Church of the Ascension, osm: w26282675, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 44, height: 18, towers: 38, tower: 6, colour: plaster},
+   phases: [[1730, now, whole]], built: "1695 to 1730, for the Vincentian Missionaries; its towers raised by Glaubitz",
+   text: "A Baroque church on a hill above the Old Town, with the monastery of the Missionaries around it.", wiki: "Church_of_the_Ascension,_Vilnius"}
+- {id: halles, name: Halės Market, osm: w26282639, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles},
+   phases: [[1906, now, whole]], built: "1906",
+   text: "The covered market of iron and brick near the Gate of Dawn.", wiki: Vilnius_Old_Town}
+- {id: railway-station, name: Railway Station, osm: w4871081, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles},
+   phases: [[1862, 1944, whole, {kind: outline, height: 12, wall: brick, roof: tiles}], [1950, now, whole]],
+   built: "a station of the line from Saint Petersburg to Warsaw, its building opened in 1869; destroyed in the war and rebuilt in 1950",
+   text: "The station of Vilnius. The first train came from Daugavpils on 4 September 1860.", wiki: Vilnius_railway_station}
+- {id: cathedral-st-mary-sign, name: Church of Our Lady of the Sign, osm: w36242889, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 30, height: 16, top: 34, domes: 5, dome: 8, gilt: blue, wall: white},
+   phases: [[1903, now, whole]], built: "1899 to 1903",
+   text: "An Orthodox church of red and white brick in Žvėrynas, the garden suburb across the Neris.", wiki: Žvėrynas}
+
+# The capital of the Soviet republic and of Lithuania
+- {id: opera, name: Opera and Ballet Theatre, osm: w24569635, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[1974, now, whole]], built: "1974, by Nijolė Bučiūtė",
+   text: "The opera house by the Neris, with a cascade of white steps in front.", wiki: Lithuanian_National_Opera_and_Ballet_Theatre}
+- {id: drama-theatre, name: National Drama Theatre, osm: w112045115, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat},
+   phases: [[1981, now, whole]], built: "its company founded in 1940; the year of its building is an estimate",
+   text: "Three black muses by Stanislovas Kuzma stand over its door.", wiki: Lithuanian_National_Drama_Theatre}
+- {id: concert-sports, name: Palace of Concerts and Sports, osm: w24571600, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[1971, now, whole]], built: "1971, under a roof that hangs like a wave",
+   text: "The hall by the Neris where the victims of 13 January 1991 lay in state. It has stood empty since 2004.", wiki: "Vilnius_Palace_of_Concerts_and_Sports"}
+- {id: seimas, name: Seimas Palace, osm: r1321376, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat},
+   phases: [[1980, now, whole]], built: "1976 to 1980, for the Supreme Soviet of the Lithuanian SSR",
+   text: "The parliament of Lithuania. Here its Supreme Council declared independence again on 11 March 1990, and thousands of people guarded it behind barricades in January 1991.", wiki: Seimas_Palace}
+- {id: tv-tower, name: Vilnius TV Tower, at: [54.68722, 25.21472], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tvtower, diameter: 14, height: 326, pod: [160, 172, 38]},
+   phases: [[1980, now, whole]], built: "31 May 1974 to 30 December 1980",
+   text: "The tallest building in Lithuania, 326.5 metres, with a turning café at 165 metres. On the night of 13 January 1991 Soviet troops and tanks took it, and fourteen unarmed people who stood around it were killed.", wiki: Vilnius_TV_Tower}
+- {id: europa-tower, name: Europa Tower, osm: w90827111, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 30, depth: 30, height: 148, form: wedge},
+   phases: [[2004, now, whole]], built: "2004",
+   text: "The tallest building of the Baltic states, opened on 1 May 2004 when Lithuania joined the European Union, in the business district across the Neris.", wiki: Europa_Tower}
+- {id: mindaugas, name: Monument to King Mindaugas, osm: w89501116, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 7},
+   phases: [[2003, now, whole]], built: "2003, by Regimantas Midvikis",
+   text: "The only crowned king of Lithuania, crowned in 1253, outside the National Museum.", wiki: Mindaugas}
+- {id: january-memorial, name: Memorial of 13 January, osm: w110022877, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 6, depth: 3, height: 4},
+   phases: [[1991, now, whole]], built: "1991",
+   text: "Pieces of the barricades of January 1991 kept by the Seimas.", wiki: January_Events}
+
+# Around the town
+- {id: calvary-church, name: Church of the Holy Cross of Calvary, osm: w53550055, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 46, height: 18, towers: 36, tower: 6, colour: plaster},
+   phases: [[1772, now, whole]], built: "a wooden church of 1664, the church of brick 1755 to 1772",
+   text: "The church of the Way of the Cross of Verkiai, laid out from 1662 to 1669 with chapels along a path through the woods. The Soviets destroyed all but four of the chapels in 1962, and they were rebuilt from 1990 to 2002.", wiki: Verkiai_Calvary}
+- {id: trinapolis, name: Trinapolis, osm: w24663110, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 34, height: 16, dome: {diameter: 10, top: 30}, colour: plaster},
+   phases: [[1712, now, whole]], built: "1704 to 1712, for the Trinitarians",
+   text: "A Baroque church and monastery above the Neris near Verkiai.", wiki: Verkiai_Calvary}
+- {id: verkiai, name: Verkiai Palace, osm: w60113496, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1801, now, whole]], built: "from 1780, for Bishop Ignacy Massalski and his heirs",
+   text: "The summer palace of the bishops of Vilnius, on land given to them by Jogaila in 1387. Its main house was pulled down after 1839, and the wings that stand belong to a research centre.", wiki: Verkiai_Palace}
+- {id: paneriai, name: Paneriai Memorial, osm: w225924068, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 5, wall: concrete, roof: flat},
+   phases: [[1948, now, whole]],
+   built: "the first monument put up by Jews of Vilnius in 1948, replaced by the Soviets with an obelisk to the victims of fascism; a memorial to the Jews murdered here in 1991, and a small museum",
+   text: "In the forest of Paneriai, from July 1941 to August 1944, German police and SS units and Lithuanian collaborators shot up to 100,000 people in pits dug for oil tanks. About 70,000 were Jews of Vilnius and the towns around, and the others mostly Poles and Soviet prisoners of war. In 1943 and 1944 prisoners were made to burn the bodies to hide the killings. On 19 April 1944, 80 of them escaped through a tunnel they had dug with spoons, and 11 survived the war.", wiki: Ponary_massacre}
