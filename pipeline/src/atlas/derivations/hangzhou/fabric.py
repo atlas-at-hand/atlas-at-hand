@@ -14,10 +14,10 @@ from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.beijing import fabric as beijing
 from atlas.derivations.beijing.fabric import lanes
-from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.city.lots import courtyard
 from atlas.derivations.city.quarters import Quarter, farms, laid_out, quarters
+from atlas.derivations.madrid.fabric import outward
 from atlas.derivations.xian.fabric import built
 from atlas.importers.osm import Feature
 
@@ -60,17 +60,25 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
     """The quarters since the Yuan, between today's lanes."""
     found = quarters(geography["towns"], lot=LOT)
     lanes_ = lanes(features, shapely.union_all([q.area for q in found]), half=2.2)
-    return _laid(geography["towns"], shapely.union_all([closed, lanes_]), geography["gardens"], TURNS[1:], seed)
+    return _laid(geography["towns"], shapely.union_all([closed, lanes_]), geography["gardens"], TURNS[1:], seed, geography)
 
 
-def _laid(entries: list[dict], closed: BaseGeometry, gardens: list[dict], turns: tuple[int, ...], seed: int) -> list[Building]:
+def _laid(entries: list[dict], closed: BaseGeometry, gardens: list[dict], turns: tuple[int, ...], seed: int, geography: dict | None = None) -> list[Building]:
+    """The houses of the quarters. A quarter with `outward` fills from the quarters before it and along the hand-drawn roads,
+    so that its edge is ragged and thins into the fields (madrid/fabric.py); the others fill at random."""
     styles = {entry["name"]: entry.get("style", "town") for entry in entries}
     found = built(quarters(entries, lot=LOT))
+    suburbs = {entry["name"] for entry in entries if "outward" in entry}
+    grow = outward(geography, found) if geography is not None and suburbs else None
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
-    return laid_out(found, closed, gardens, build, turns=turns, rng=np.random.default_rng(seed), lot=LOT, block=2600, lasts=LASTS)
+    def ranks(quarter: Quarter, pieces: list[shapely.Polygon], rng: np.random.Generator) -> np.ndarray:
+        return grow(quarter, pieces, rng) if quarter.name in suburbs else rng.random(len(pieces))
+
+    return laid_out(found, closed, gardens, build, turns=turns, rng=np.random.default_rng(seed), lot=LOT, block=2600, lasts=LASTS,
+                    ranks=ranks if grow is not None else None)
 
 
 def villages(geography: dict, closed: BaseGeometry, features: list[Feature], seed: int = 1420) -> list[Building]:

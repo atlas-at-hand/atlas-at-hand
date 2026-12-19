@@ -124,9 +124,13 @@ towns:
   - name: Gongchen
     levels: [[1631, 0], [1700, 0.25], [1860, 0.3], [1862, 0.1], [1896, 0.3], [1930, 0.5], [1990, 0.4]]
     area: [[30.3150, 120.1350], [30.3260, 120.1350], [30.3260, 120.1440], [30.3150, 120.1440]]
+  # Jianggan outside the east wall: it grew out from the moat and along the roads from the gates, and thinned into the
+  # fields (`outward`, as in Madrid's fabric.py).
   - name: Outside the east gates
-    levels: [[1359, 0.1], [1600, 0.3], [1860, 0.35], [1862, 0.1], [1907, 0.35], [1950, 0.55], [1990, 0.4]]
-    area: [[30.2440, 120.1830], [30.2700, 120.1838], [30.2700, 120.1945], [30.2532, 120.1955], [30.2445, 120.1930]]
+    outward: 0.8
+    levels: [[1359, 0.06], [1600, 0.18], [1860, 0.22], [1862, 0.06], [1907, 0.24], [1950, 0.45], [1990, 0.35]]
+    area: [[30.2440, 120.1830], [30.2700, 120.1838], [30.2735, 120.1905], [30.2690, 120.1990], [30.2670, 120.2150], [30.2610, 120.2150],
+           [30.2590, 120.2080], [30.2555, 120.2040], [30.2530, 120.1990], [30.2480, 120.1950], [30.2445, 120.1930]]
   - name: Riverside
     levels: [[1359, 0.25], [1600, 0.45], [1860, 0.45], [1862, 0.15], [1907, 0.45], [1950, 0.6], [1990, 0.45]]
     area: [[30.2160, 120.1660], [30.2280, 120.1700], [30.2380, 120.1810], [30.2440, 120.1885], [30.2343, 120.1813], [30.2202, 120.1712]]
@@ -263,6 +267,10 @@ streets:
   - {name: Street of the Sui and Tang town, from: 600, to: 1138, width: 10, surface: earth, points: [[30.2300, 120.1655], [30.2400, 120.1662], [30.2500, 120.1650]]}
   - {name: Street to Qingbo Gate, from: 1359, to: now, width: 8, surface: earth, points: [[30.2423, 120.1621], [30.2424, 120.1691], [30.2409, 120.1736]]}
   - {name: Street to Qingchun Gate, from: 1359, to: now, width: 8, surface: earth, points: [[30.2603, 120.1600], [30.2601, 120.1829]]}
+  # The roads out of the eastern gates into the fields, which Taipingmen Zhijie, Qingchun East Road and Hanghai Road follow.
+  - {name: Street out of Qingchun Gate, from: 1359, to: now, width: 6, surface: earth, points: [[30.2620, 120.1842], [30.2621, 120.1859], [30.2635, 120.2103], [30.2641, 120.2121]]}
+  - {name: Road east from Qingchun Gate, from: 1359, to: now, width: 6, surface: earth, points: [[30.2601, 120.1842], [30.2601, 120.2037], [30.2596, 120.2065]]}
+  - {name: Road to Haining, from: 1359, to: now, width: 6, surface: earth, points: [[30.2470, 120.1838], [30.2480, 120.1866], [30.2491, 120.1896], [30.2531, 120.1960], [30.2556, 120.2010]]}
   - {name: Road around the lake, from: 1300, to: now, width: 6, surface: earth, points: [[30.2624, 120.1498], [30.2616, 120.1478], [30.2581, 120.1393], [30.2545, 120.1334], [30.2550, 120.1257]]}
   - {name: Road to Lingyin, from: 600, to: now, width: 5, surface: earth, points: [[30.2550, 120.1257], [30.2539, 120.1221], [30.2495, 120.1179], [30.2465, 120.1109], [30.2440, 120.1000]]}
 
