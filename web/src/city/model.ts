@@ -473,6 +473,16 @@ export type Shape =
       halls?: [x: number, y: number, width: number, depth: number, high: number][];
       small?: [side: number, high: number, gap: number];
     }
+  /**
+   * Machu Picchu (machu.ts). A building of granite, `width` along its front: rooms side by side under one ridge with
+   * gables of stone, `open` without a front wall, `curve` with a half-round back, `windows` in its back wall, a walled
+   * `yard` without a roof, a `gate` (with `open`, a gap with logs across it), or a `fountain`. `fine` is stone cut to
+   * fit, and `plinth` a platform under it.
+   */
+  | {
+      kind: 'wasi'; width: number; depth: number; height: number; rooms?: number; open?: boolean; curve?: boolean; windows?: number;
+      yard?: boolean; gate?: boolean; fountain?: boolean; fine?: boolean; plinth?: number;
+    }
   /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
