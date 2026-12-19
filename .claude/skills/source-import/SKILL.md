@@ -268,6 +268,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The province of Shaanxi from Geofabrik, as it was on 1 January 2026. It draws the Ming walls of Xi'an as one relation (`r3450809`) with `building=yes` and `barrier=city_wall`, its outer edge the wall's outer face and its inner face a hole, so the line along the wall's middle is its outer ring moved inwards by half the wall's width. The parks on the line of the Tang walls and the Daming Palace's park follow those walls. Han Chang'an's walls are not mapped.
 
+### openstreetmap-jiangsu-2026
+
+- The province of Jiangsu from Geofabrik, as it was on 1 January 2026. It draws the whole ring of Nanjing's Ming walls as `historic=citywalls` lines without `barrier`, and the parts that stand as `barrier=city_wall` lines, so what was pulled down is the ring less what stands (`ming_walls` in `derivations/nanjing/__init__.py`). The `barrier=city_wall` at Pukou across the river (`w161968059`) is a modern copy. The Yangtze is two relations of riverbank (`r2538928` upstream and `r2562596` downstream).
+
 ### openstreetmap-south-korea-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.27 GB. It has fewer than half of the houses in Seoul's box, so the houses come from Overture.
@@ -420,6 +424,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 - Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
 - Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
+- Around Nanjing (`overture-nanjing-2026`) 180,480 outlines come from Shi and others (2023) and 51,751 from OpenStreetMap.
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
@@ -442,6 +447,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.31 GB. Geofabrik's server stalled on it several times, and once a proxy answered with a page of HTML that ended up inside the file, so osmium could not read it ("failed to uncompress data"). Fetch it in pieces that can be resumed, look for `<html` in each piece, and fetch again those that have it. The server did not answer for the md5 file, so its lock says `md5_verified: false`.
 - It has about a fifth of the outlines that Overture has around Bangkok, so the houses come from Overture. The Chao Phraya's middle line is a `waterway=river` named แม่น้ำเจ้าพระยา. Most canals are lines only, with few widths, and many have pieces under roads with `tunnel=culvert`. The Grand Palace's walls are its outline, tagged `barrier=city_wall`.
+
+### openstreetmap-pakistan-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026, 0.15 GB. Its extracts are in `asia/pakistan/`, not beside the page `asia/pakistan.html` as for other countries, so `asia/pakistan-260101.osm.pbf` does not exist. Around Lahore Overture has about 760,000 outlines, of which 25,193 come from OpenStreetMap, so the houses come from `overture-lahore-2026` and the streets, the Ravi, the walls and the landmarks from here. Names of the motorways and the Metrobus are in Urdu only (`bridge_years` in `content/lahore/geography.yaml`).
 
 ### openstreetmap-brandenburg-2026
 
@@ -516,6 +525,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
 - The features of the 26 km square are kept in `data/derived/kathmandu-osm-*.pickle` after the first reading, 186 MB.
+
+### catastro-buildings-granada-2026
+
+- Read like Madrid's: one zip at `18/18900-GRANADA` and one for each of 22 municipalities around it, from Albolote to La Zubia, so that the Vega's towns have the cadastre's buildings too. The numbers are the cadastre's own (18900 for Granada), not INE's (18087); `importers/catastro_granada.py` lists them.
+
+### ign-mdt05-granada
+
+- Read like Madrid's, as 16 squares of 7 km from the corner 431500, 4101000 in UTM zone 30 north. The southeast corner reaches the Sierra Nevada at about 2090 metres.
+
 ### openstreetmap-india-central-2026
 
 - India's central zone from Geofabrik, as it was on 1 January 2026, for Agra. The northern zone stops short of Agra, though both hold Uttar Pradesh in part, so check which zone holds a city's whole square. Around Agra it has only about 2,800 building outlines against about 410,000 in Overture, nearly all of them Google's and Microsoft's, so the houses come from Overture. The Agra Fort is one outline, `w310318567`, tagged `historic=monument`; its halls are buildings without names, and the coordinates in the Wikipedia list of the Archaeological Survey's monuments name them. The bridges over the Yamuna have no names.

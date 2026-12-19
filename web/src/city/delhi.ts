@@ -196,7 +196,7 @@ function tower(out: Solids, x: number, y: number, low: number, high: number, sto
 
 /** A mosque with its prayer hall at the back, towards Mecca, behind a court with cloisters and gates, on a platform. */
 export function masjid(out: Solids, shape: Of<'masjid'>, look: Look): void {
-  const { width, depth, height, plinth = 0, hall: [hw, hd, hh], domes = 0, dome: cap, minarets, gates, colour = 'red', court = true, screen } = shape;
+  const { width, depth, height, plinth = 0, hall: [hw, hd, hh], domes = 0, dome: cap, minarets, gates, colour = 'red', court = true, screen, corners } = shape;
   const stone = stoneOf(colour, MATERIAL.blocks);
   const ruin = look === 'ruin';
   const back = -depth / 2 + hd / 2;
@@ -234,7 +234,8 @@ export function masjid(out: Solids, shape: Of<'masjid'>, look: Look): void {
           for (const side of [-1, 1]) chhatri(out, across ? x : x + side * wide * 0.42, across ? y + side * wide * 0.42 : y, z + gates, 2.6, stone, MARBLE);
         }
       }
-      for (const [x, y] of rectangle(0, 0, width - 2, depth - 2)) if (y > 0 || !minarets) chhatri(out, x, y, z + height, 3.4, stone, MARBLE);
+      for (const [x, y] of rectangle(0, 0, width - 2, depth - 2)) if (!corners && (y > 0 || !minarets)) chhatri(out, x, y, z + height, 3.4, stone, MARBLE);
+      if (corners) for (const [x, y] of rectangle(0, 0, width - 1, depth - 1)) tower(out, x, y, z, corners, stone);
     }
   }
   if (screen && court) {
