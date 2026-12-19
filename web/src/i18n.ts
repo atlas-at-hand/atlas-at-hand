@@ -292,6 +292,7 @@ const en = {
   'cityEnterText.lima': 'See the temples of the Rímac valley, the City of the Kings and its port of Callao, and Lima today, up close.',
   'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   'cityEnterText.machu_picchu': 'See the Inca build Machu Picchu on its ridge, the forest take it, and its ruins cleared again, up close.',
+  'cityEnterText.hattusa': 'See Hattusa, the Hittite capital, rise, burn and come out of the ground again, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
