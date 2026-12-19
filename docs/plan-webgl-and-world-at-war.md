@@ -302,7 +302,7 @@ Added after the plan, at Mats's request. Zooming in on Rome, or "Go to Rome" in 
 - **What is known:** 172 landmarks are placed and sized by published figures, and each says whether it stands, is known from excavation, or is debated. Today's streets and house outlines are OpenStreetMap's, the ground is TINITALY's, and the census of 2011 says how old the homes of each small area are.
 - **What is estimated:** every ordinary house of the ancient city is made up, inside outlines of the city drawn by hand for 14 dates. Today's houses outside the old centre have years that are right for their area and not for the single house. The ground is today's at all dates, except that it is levelled under large landmarks, so the ancient city stands some metres too high in the valleys. The panel says so under "What is known and what is estimated".
 - **Speed** on an M1 while the map turns: 56 frames a second at a phone's size, and 43 on a large sharp screen. While the map moves, the city has fewer pixels on large screens. It has not been measured on a real phone.
-- **Size:** 14 MB on disk for all dates, of which a view loads only the tiles it sees.
+- **Size:** 13 MB on disk for all dates, of which a view loads only the tiles it sees.
 - **Licence:** the houses, streets and trees follow OpenStreetMap's ODbL (`NOTICE.md`).
 
 ## The city of Constantinople (2026-12-16)
@@ -484,7 +484,7 @@ One of the great capitals, from the hill over the Tagus in 1000 BCE to today in 
 - **Left out:** the City of Lisbon's CC0 footprints, which have 14% more outlines than OpenStreetMap but no years or heights, its georeferenced historic plans (free to use, but only as tiles to fetch one by one), the census periods of INE per subsection, and DGT's LiDAR, which needs an account.
 - **Known flaws:** the Moorish town and the Baixa before 1755 are laid out on lots of one size, so from close by they are more regular than real lanes. The quays are one plain stone wall wherever land won since the 1860s meets the water, and the viaducts of the Vasco da Gama Bridge have arches where the real ones stand on piers.
 - **Speed** on a Linux desktop with a graphics card while the map turns: 60 frames a second at a phone's size (1.4 to 5.3 ms, 1.3 to 2 million triangles) and on a large sharp screen (1.7 to 2.1 ms, 1.7 to 2.4 million). It has not been measured on an M1 or a real phone.
-- **Size:** 14 MB on disk for all dates. Deriving takes about 5 minutes.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 5 minutes.
 
 ## The city of St Petersburg (2026-12-17)
 
@@ -570,7 +570,7 @@ A capital of Mats's choice after the ten, from the Saki tombs in 400 to today in
 - **Left out:** PLATEAU, which has no files for Nara, and the 5 m elevation model of the Geospatial Information Authority, which needs leave to publish.
 - **Known flaws:** the palace courts and the markets are packed earth, large bare squares from close by. Kōriyama castle has its moats and keep but no stone walls. The streets of Heijō-kyō draw a tan grid from 10 km up.
 - **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (1.6 to 2.1 ms a frame, 2.9 to 3.3 million triangles) and on a large sharp screen (2.3 to 2.4 ms, 3.8 to 4 million). It has not been measured on an M1 or a real phone.
-- **Size:** 14 MB on disk for all dates. Deriving takes about 2 minutes.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 2 minutes.
 
 ## The city of Berlin (2026-12-17)
 
@@ -641,7 +641,7 @@ The Khmer capital, from the plain north of the Tonle Sap in 800 to Siem Reap tod
 - **The ground:** Copernicus's model of the surface measures the treetops, and the forest of Angkor stands 20 to 40 m high over kilometres. `derivations/angkor/relief.py` takes the plain from the lowest cells within 3 km and removes what stands over it across more than 300 m. That forest is today's forest on the map, and its trees take their heights from it. The ground can be wrong by a few metres under the forest.
 - **Known flaws:** the temples of Roluos lie 11 to 12 km from the middle, where the ground fades into the map, so they stand on its olive landscape. The temples are simple solids, without the reliefs and the inner galleries' detail. Phnom Krom and the Tonle Sap lie outside the 13 km. The water of the medieval ponds changes only every century.
 - **Speed** on this Linux machine's graphics card while the map turns over Angkor Wat: 60 frames a second at a phone's size (2.5 to 2.7 ms a frame, 6.5 to 6.6 million triangles in 1250, 1600 and today) and on a large sharp screen (3.4 to 3.5 ms, 9.1 to 9.5 million), most of them the trees of the forest. It has not been measured on an M1 or a real phone.
-- **Size:** 14 MB on disk for all dates. Deriving takes about 3 minutes, with the pictures of the old water made in parallel.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 3 minutes, with the pictures of the old water made in parallel.
 
 ## The city of Jerusalem (2026-12-19)
 
@@ -772,7 +772,7 @@ The Mughal capital on the Yamuna, from villages by the river in 1000 BCE to toda
 - **What is estimated:** the years of most of today's houses, from the satellites' built-up land since 1975 and hand-drawn areas for 1857, 1914 and 1947. Overture has about 410,000 outlines here and OpenStreetMap about 2,800, so nearly every house of today is one that Google or Microsoft drew. The towns of each age, the mansions of the riverfront, the fort's household before 1803 and the villages are laid out by rule. Each town reaches along the roads and the river bank beyond its drawn outline and thins out towards its edge, with open ground between its quarters (`ragged` and `thinned` in `derivations/agra/fabric.py`); the areas of 1857, 1914 and 1947 take the same edges. The Yamuna before 1874 is today's river made 30 metres wider on each side, which is a guess, held back from the walls, gardens and platforms on its bank. Lesser monuments have their true place but estimated years and sizes.
 - **Known flaws:** the river narrows at once in 1874. OpenStreetMap's river takes in the sandbanks, so the river of every age has their shape. The landmarks of the cantonment and the colleges are placed roughly. Fatehpur Sikri lies 36 km away, outside the square.
 - **Speed** on a Linux computer with a graphics card while the map turns over the fort and the river: 60 frames a second at a phone's size, with 1.7 ms a frame and 2.1 million triangles in 1650 and 1.7 ms and 1.8 million today, and on a large sharp screen today (2.7 ms, 2.6 million). It has not been measured on an M1 or a real phone.
-- **Size:** 14 MB on disk for all dates. Deriving takes a little under 3 minutes.
+- **Size:** 13 MB on disk for all dates. Deriving takes a little under 3 minutes.
 
 ## Not decided here
 

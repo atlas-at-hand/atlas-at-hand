@@ -110,7 +110,7 @@ def levels(near_river: bool, rng: np.random.Generator) -> list[tuple[int, float]
     """
     if near_river:
         growing = int(rng.integers(-900, 0))
-        return [(-1000, 0.15), (growing, 0.25), (500, 0.3), (1500, 0.4), (1800, 0.45), (1975, 0.5), (1990, 0.0)]
+        return [(-1000, 0.35), (growing, 0.4), (500, 0.4), (1500, 0.45), (1800, 0.5), (1975, 0.5), (1990, 0.0)]
     first = int(rng.integers(300, 1750))
     return [(first, 0.0), (first + 40, 0.3), (max(first + 80, 1800), 0.4), (1975, 0.5), (1990, 0.0)]
 
