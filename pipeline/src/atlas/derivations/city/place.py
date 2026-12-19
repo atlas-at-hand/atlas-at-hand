@@ -198,6 +198,11 @@ TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 # ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
 TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

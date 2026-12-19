@@ -236,6 +236,11 @@ export const CITIES = [
     id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
     home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
   },
+  {
+    // From over the Bagmati south of the old city, with Kathmandu's Durbar Square in front, Patan behind on the right and Swayambhu on the left.
+    id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
+    home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

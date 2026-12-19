@@ -584,3 +584,11 @@ Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/tunis/` are the atlas's
 own.
+
+The houses, streets, ponds and trees of the Kathmandu valley (`kathmandu/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/kathmandu/` are the atlas's own.
