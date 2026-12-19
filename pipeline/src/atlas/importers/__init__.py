@@ -80,6 +80,9 @@ from atlas.importers import (
     voa_build_period,
     wien_ogd,
     world_at_war,
+    osm_andalucia,
+    catastro_cordoba,
+    ign_mdt_cordoba,
 )
 
 DOWNLOADS = {
@@ -157,6 +160,9 @@ DOWNLOADS = {
     tinitaly.SOURCE_ID: tinitaly.DOWNLOADS,
     voa_build_period.SOURCE_ID: voa_build_period.DOWNLOADS,
     wien_ogd.SOURCE_ID: wien_ogd.DOWNLOADS,
+    osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
+    catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
+    ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -167,4 +173,4 @@ IN_REPOSITORY = {
 }
 
 # Files fetched at the same time, where not the default.
-WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4}
+WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4}

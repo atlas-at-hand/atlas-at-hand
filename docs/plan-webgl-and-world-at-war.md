@@ -643,6 +643,16 @@ The island capital of Siam, from the town of Ayodhya in 1300 to today in 28 stag
 - **Speed** on this Linux machine's graphics card while the map turns over the island: 60 frames a second at a phone's size (1.7 to 2.1 ms a frame, 1.7 to 2.3 million triangles; 1700 has the most) and on a large sharp screen today (2.1 ms, 2.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 8.6 MB on disk for all dates. Deriving takes about 2 minutes.
 
+## The city of Córdoba (2026-12-19)
+
+Roman Corduba, the capital of the Umayyads of al-Andalus and the Castilian city on the Guadalquivir, from the Roman town of 150 BCE to today in 31 stages: Colonia Patricia, the capital of Baetica, the palace of Cercadilla, the Visigoths, the emirate, the Great Mosque and its three enlargements, the caliphate, Madinat al-Zahra and its sack, the taifas and the Almohads, Ferdinand III, the Alcázar of Alfonso XI, the cathedral inside the mosque, the Corredera, the railway, the Civil War, the second bridge, the high-speed train and today.
+
+- **What is known:** 100 landmarks stand on their outlines in OpenStreetMap or are placed from published plans, and are sized by published figures where they exist. The parts of the Great Mosque are placed in today's outline from the lengths of each enlargement and drawn with a new kind, `mezquita`: a hall of naves under rows of tiled gables. In the municipality, today's buildings are the Spanish cadastre's with their years and floors, read by Madrid's code. The ground is IGN's MDT05 at 5 metres.
+- **What is estimated:** the suburbs of the 9th and 10th centuries, their extent and how full they were, which follow Ibn Bashkuwal's count of 21 but not any plan, and which empty after the sack of 1013; the line of the walls away from their remains; the Umayyad Alcázar, drawn as a walled palace between the mosque and the river; the forum and the circus; the plans of Madinat al-Zahra's buildings other than the Salón Rico, placed by where their remains lie to about 30 metres; the cathedral's nave, whose length and height are guesses; the gardens, orchards and olive groves; and every house before the 20th century.
+- **Known flaws:** the water wheel of the Albolafia stands on the bank, since the shore masks do not show its narrow channel. The ground is today's.
+- **Speed** on a Linux computer with a graphics card while the map turns over the old town: 60 frames a second at a phone's size, with 2.0 ms a frame and 4.0 million triangles in 1000, 1.8 ms and 4.0 million in 1700, and 2.0 ms and 4.4 million today, and on a large sharp screen today (2.6 ms, 6.3 million). It has not been measured on an M1 or a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes about 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

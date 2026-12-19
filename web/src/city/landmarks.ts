@@ -26,6 +26,7 @@ import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
@@ -225,6 +226,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'qubba': return qubba(out, shape, look);
     case 'sepulchre': return sepulchre(out, shape, look);
     case 'hekhal': return hekhal(out, shape, look);
+    case 'mezquita': return mezquita(out, shape, look);
+    case 'campanario': return campanario(out, shape);
+    case 'noria': return noria(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

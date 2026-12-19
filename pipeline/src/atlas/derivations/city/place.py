@@ -150,6 +150,11 @@ JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
 # finer ground. The capital was founded in 1351, on ground where an older town stood.
 AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
 
+# West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
+# the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
+# today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
+CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
