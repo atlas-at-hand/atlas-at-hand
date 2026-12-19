@@ -160,6 +160,15 @@ AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
 # today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
 CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 
+# On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
+# the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
+ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
+
+# At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
+# Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
+# its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
+ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+
 # Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
 # in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
 MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)

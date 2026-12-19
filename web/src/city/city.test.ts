@@ -424,6 +424,23 @@ describe('shapes', () => {
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
   });
 
+  it('builds the lighthouse of Alexandria, whole and in ruins, and the tilted roof of its library, as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 20, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const top = (shape: Parameters<typeof corners>[0], look: 'whole' | 'ruin') => Math.max(...corners(shape, look).map(([, , z]) => z!)) - 30;
+    const pharos = { kind: 'pharos', width: 30, depth: 30, height: 103 } as const;
+    const tilted = { kind: 'tilted', width: 160, depth: 160, height: 32, low: 2 } as const;
+    for (const shape of [pharos, tilted]) for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite)).toBe(true);
+    expect(top(pharos, 'whole')).toBeGreaterThan(100);
+    expect(top(pharos, 'whole')).toBeLessThan(106);
+    expect(top(pharos, 'ruin')).toBeLessThan(35);
+    expect(top(tilted, 'whole')).toBeCloseTo(32, 0);
+  });
+
   it('builds the Umayyad Mosque, the minarets of Damascus and a fort of square towers as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -666,5 +683,27 @@ describe('shapes', () => {
     expect(triangles).toHaveLength(18);
     const at = new DataView(corners);
     expect([at.getFloat32(0, true), at.getFloat32(WAY_STRIDE, true)].sort()).toEqual([-3, 3]);
+  });
+});
+
+describe('khmer temples', () => {
+  const highest = (shape: Shape, look: 'whole' | 'ruin' | 'early' = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+  const wat: Shape = {
+    kind: 'khmer', width: 215, depth: 187, height: 65, tiers: [[215, 187, 3.5], [115, 100, 10.5], [66, 66, 23]],
+    galleries: [[215, 187, 3.5, 9, 10], [115, 100, 10.5, 16, 6]], towers: [[0, 0, 16, 65], [-25, -25, 10, 54]],
+  };
+
+  it('builds terraces, galleries and towers up to the top of the highest tower', () => {
+    expect(highest(wat)).toBeCloseTo(65, 0);
+  });
+
+  it('leaves a ruin lower and draws no towers on a temple still being built', () => {
+    expect(highest(wat, 'ruin')).toBeLessThan(55);
+    expect(highest(wat, 'early')).toBeLessThan(30);
   });
 });
