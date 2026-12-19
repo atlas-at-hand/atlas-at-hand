@@ -1,0 +1,7 @@
+# Nanjing
+
+The city of Nanjing, from Beiyinyangying and Jiankang to the Ming capital and today: `uv run atlas derive nanjing`, after fetching `openstreetmap-jiangsu-2026`, `overture-nanjing-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 4000 BCE, so its codes for old years have steps of 22 years, and houses before 1368 belong to the towns before the Ming.
+
+`content/nanjing/geography.yaml` has the waters of each age: today's lakes and moats by their OpenStreetMap ids, the Qinhuai New River by the water `along` its lines, and the Yangtze of each age as an `area`, with its islands and sandbanks as areas of `land`. Its `walls` hold one entry with `ming: true`, which `ming_walls` in `derivations/nanjing/__init__.py` turns into what stands of the Ming walls (OpenStreetMap's barrier=city_wall) and what was pulled down (the rest of the ring drawn with historic=citywalls), so the gone parts stand until 1956. `ancient` holds the towns before 1368, and `towns` the quarters since.
+
+In `derivations/nanjing/`, `waters.py` makes the water of each age, and `fabric.py` the houses before ours by Xi'an's rules, with Beiyinyangying as a village of huts like Banpo and the villas of Yihe Road like Beijing's legations. Today's houses are Overture's outlines, read by `seoul/modern.py` and given their years and looks by `xian/modern.py`, with `xian/gaps.py` filling hectares that the outlines miss.

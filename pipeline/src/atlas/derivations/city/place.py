@@ -139,6 +139,11 @@ GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 
+# Between the Presidential Palace and the Confucius Temple, so that the Ming walls with Zhonghua Gate, the palace of the
+# Ming, Xuanwu Lake, Purple Mountain with the Ming and Sun Yat-sen mausoleums, the Yangtze with its bridge and islands,
+# and Yuhuatai to the south all lie on its ground. Its story begins with the village of Beiyinyangying.
+NANJING = City("nanjing", 32.0320, 118.7900, first=-3999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
