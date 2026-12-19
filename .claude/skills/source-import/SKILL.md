@@ -330,6 +330,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Uzbekistan from Geofabrik, as it was on 1 January 2026; its address is under `asia/uzbekistan/`. In Samarkand it has about 111,000 building outlines, most of the city, and the outline of Afrasiab (`w110296439`, a national park of ruins), the hills of Chupan-ata (`w631559749`) and the Registan's madrasas as relations. The Zarafshan, the Siab, the Dargom and the canals are `waterway` lines; the river's wide gravel bed is `water` areas.
 
+### openstreetmap-hungary-2026
+
+- Hungary from Geofabrik, as it was on 1 January 2026 (`hungary-260101.osm.pbf`, 306 MB). In the square of Budapest it has about 328,000 building outlines, all of the city, but only about 3,500 with `start_date` and 31,000 with `building:levels`. Around the city the Danube is six `water=river` areas, most without a name, with the islands as holes. The boulevards change their names at every square, so the rings in `geography.yaml` list each name and close the gaps with `close` lines. Bridges are `bridge=yes` ways with the bridge's name, apart from some railway bridges without one. The legion's fortress of Aquincum is `w373297159` and the Walls of Buda are `historic=city_wall` lines.
+
 ### openstreetmap-israel-and-palestine-2026
 
 - Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
@@ -388,6 +392,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
+- Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
 
 ### inegi-mdt-5m-mexico-city
 

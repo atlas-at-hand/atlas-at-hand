@@ -129,6 +129,16 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 
+# Between Wolseong and Hwangnyongsa, so that the tombs of Daereungwon, the grid of the Silla city, Namsan in the south,
+# Bomun lake in the east, Bulguksa and Seokguram on Tohamsan 9 to 11 km to the south-east and the tombs of the kings west
+# of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
+GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
+
+# On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
+# finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
+# river lies about 100 m up and János Hill to the west rises to 527 m.
+BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
+
 # South of the Holy Sepulchre, between the Cardo and the Temple Mount, so that the City of David, the Mount of Olives,
 # Mount Scopus, the Knesset, Ein Karem in the west, Nabi Samwil in the north and Bethlehem in the south lie on its ground.
 # The town over the Gihon spring was walled by about 1800 BCE. The ridge lies 700 to 830 m up, and the land falls to

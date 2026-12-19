@@ -166,6 +166,17 @@ export const CITIES = [
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
   {
+    // From over the Namcheon in the south-west, with Wolseong and Cheomseongdae in front, the tombs of Daereungwon on the left
+    // and Hwangnyongsa behind.
+    id: 'gyeongju', lat: 35.831, lon: 129.233, reach: 13_000,
+    home: { lat: 35.8335, lon: 129.2215, height: 3_200, tilt: 58, heading: 25 },
+  },
+  {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
     // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
     id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
     home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
