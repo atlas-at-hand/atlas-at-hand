@@ -159,6 +159,11 @@ AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
 # the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
 # today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
 CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+# Between the Royal Palace and the old centre, so that Pizzofalcone, the Greek grid, Castel Sant'Elmo and Capodimonte lie on
+# the finer ground in the middle, and Pozzuoli 11 km to the west, Posillipo, Nisida and Portici on the rest. Vesuvius rises
+# just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
+NAPLES = City("naples", 40.8450, 14.2520)
+
 # Between the Presidential Palace and the Confucius Temple, so that the Ming walls with Zhonghua Gate, the palace of the
 # Ming, Xuanwu Lake, Purple Mountain with the Ming and Sun Yat-sen mausoleums, the Yangtze with its bridge and islands,
 # and Yuhuatai to the south all lie on its ground. Its story begins with the village of Beiyinyangying.
@@ -172,6 +177,31 @@ ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 # Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
 ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+
+# Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
+# the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
+# the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
+KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
+
+# European Square, between the Upper Town, Podil and the Lavra, so that the hills of the right bank from Obolon to Kytaiv,
+# Babyn Yar and Sviatoshyn in the west, and the islands and the estates of the left bank lie on its ground.
+KYIV = City("kyiv", 50.4480, 30.5300)
+
+# Over the harbour between Slotsholmen and Holmen, so that the medieval town, Christianshavn, Frederiksstaden, the Kastellet
+# and the lakes lie on the finer ground in the middle, and the bridge quarters, Amager with the airport, Nordhavn and the
+# Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
+COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
+
+# Between the cathedral and the Puerta de Bisagra, so that the rock in the Tagus loop, the Vega Baja with the Roman circus
+# and the Visigothic basilicas, the Cigarrales across the gorge, the arms factory and the suburbs to Bargas and Olías lie on
+# its ground. The Tagus runs about 450 m up below the rock, which rises to 548 m, and the hills to the south reach 700 m.
+TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
+
+# Over the Lake of Tunis, halfway between the medina of Tunis and the Byrsa hill of Carthage, which lie 15 km apart, so
+# that both lie 7.5 km from the middle, with the Bardo in the west, Sidi Bou Said and Gammarth in the north-east and
+# Radès in the south on the same ground. The finer ground in the middle lies over the lake, which costs little, since the
+# ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
+TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

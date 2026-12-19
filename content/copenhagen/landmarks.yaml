@@ -1,0 +1,573 @@
+# The landmarks of Copenhagen, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from OpenStreetMap.
+# What is gone is placed from published plans and old pictures, to about 30 metres at best, and its sizes are estimates.
+# Plastered and brick palaces and houses of the 17th to 20th centuries are St Petersburg's `facade`, on their outlines of today.
+
+# Slotsholmen
+- {id: absalons-castle, name: Absalon's castle, at: [55.67600, 12.57950], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 7, towers: [[55.67640, 12.57905, 9, 14], [55.67640, 12.57995, 8, 12], [55.67590, 12.58010, 12, 22], [55.67565, 12.57950, 8, 12], [55.67585, 12.57890, 8, 12]]},
+   phases: [[1167, 1369, whole]],
+   built: "from about 1167, by Bishop Absalon; taken and pulled down by the Hanseatic towns in 1369 and 1370",
+   text: "The bishop's castle on a small island off the fishing town, a ring wall of limestone with a gate tower. Its foundations lie under today's palace and can be visited. Its towers and heights here are estimates.", wiki: "Absalon"}
+- {id: copenhagen-castle, name: Copenhagen Castle, at: [55.67600, 12.57950], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: facade, width: 70, depth: 60, height: 16, colour: brick, roof: red, spires: [{at: [55.67585, 12.58000], side: 11, height: 30, top: 58}]},
+   phases: [[1375, 1720, whole], [1720, 1731, whole, {kind: facade, width: 85, depth: 70, height: 20, colour: sand, roof: red, spires: [{at: [55.67585, 12.58000], side: 11, height: 30, top: 58}]}]],
+   built: "built in the years after 1369 on earthworks over the ruins of Absalon's castle, the king's from 1417, enlarged many times; pulled down from 1731",
+   text: "The royal castle on Slotsholmen, with the Blue Tower, its prison, at the gate. Frederick IV rebuilt it in the 1720s, and his son pulled it down a few years later to build a new palace. Its size and the height of the Blue Tower here are estimates.", wiki: "Copenhagen_Castle"}
+- {id: first-christiansborg, name: First Christiansborg, at: [55.67580, 12.57920], turn: 70, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 120, depth: 100, height: 24, courts: 1, wing: 22, colour: plaster, roof: lead},
+   phases: [[1745, 1794, whole], [1794, 1803, ruin]],
+   built: "1733 to 1745, by Elias David Häusser, for Christian VI; burned on 26 February 1794",
+   text: "The baroque palace of the absolute kings, one of the largest in northern Europe. The riding ground and the Marble Bridge before it survived the fire. Its size here is an estimate.", wiki: "Christiansborg_Palace"}
+- {id: second-christiansborg, name: Second Christiansborg, at: [55.67580, 12.57920], turn: 70, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 115, depth: 100, height: 22, courts: 1, wing: 20, colour: plaster, roof: lead},
+   phases: [[1828, 1884, whole], [1884, 1906, ruin]],
+   built: "1803 to 1828, by C. F. Hansen; burned on 3 October 1884",
+   text: "The palace of classical style that C. F. Hansen built on the walls of the first. From 1849 it held the new parliament. Only the chapel survived its fire.", wiki: "Christiansborg_Palace"}
+- {id: christiansborg, name: Christiansborg Palace, osm: w25992657, turn: 70, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 26, colour: granite, roof: green, spires: [{at: [55.67620, 12.57990], side: 18, height: 60, top: 106}]},
+   phases: [[1928, now, whole]],
+   built: "1907 to 1928, by Thorvald Jørgensen, on the plan of the earlier palaces; its tower of 106 metres is the tallest of the city",
+   text: "The third palace on Absalon's island holds the parliament, the prime minister's office and the supreme court, and the royal reception rooms. Absalon's walls are shown in its cellars.", wiki: "Christiansborg_Palace"}
+- {id: christiansborg-chapel, name: Christiansborg Palace Chapel, osm: w25521086, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 30, depth: 50, height: 16, porticos: 1, dome: {diameter: 16, top: 34, surface: lead}, colour: white},
+   phases: [[1826, 1992, whole], [1992, 1997, ruin], [1997, now, whole]],
+   built: "1813 to 1826, by C. F. Hansen; it survived the fire of 1884 but burned on 7 June 1992 and was restored by 1997",
+   text: "The palace's church under a low dome, behind a porch of columns on Slotsholmsgade.", wiki: "Christiansborg_Palace_Chapel"}
+- {id: thorvaldsens-museum, name: Thorvaldsens Museum, osm: r2351676, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: ochre, roof: flat}, phases: [[1848, now, whole]],
+   built: "1838 to 1848, by Michael Gottlieb Bindesbøll, paid for by a public collection",
+   text: "A museum for the works of the sculptor Bertel Thorvaldsen, who lies buried in its courtyard. Its outer walls carry a frieze of his return from Rome in 1838.", wiki: "Thorvaldsens_Museum"}
+- {id: borsen, name: Børsen, osm: w25466204, turn: 340, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: green, spires: [{at: [55.67552, 12.58403], side: 6, height: 20, top: 56}]},
+   phases: [[1625, 2024, whole], [2024, now, ruin]],
+   built: "1619 to 1640, for Christian IV, by Lorenz and Hans van Steenwinckel the Younger; it burned on 16 April 2024",
+   text: "The old stock exchange, a long house of red brick with gables in the Dutch Renaissance style and a spire of four dragons' tails twined together, built on land won from the harbour. Fire took its roof and its spire in 2024, and it is being rebuilt.", wiki: "Børsen"}
+- {id: holmens-kirke, name: Holmen Church, osm: w264362254, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 16, colour: brick, roof: green, spires: [{at: [55.67690, 12.58380], side: 7, height: 24, top: 46}]},
+   phases: [[1619, 1872, whole, {kind: facade, height: 16, colour: brick, roof: green}], [1872, now, whole]],
+   built: "an anchor forge of 1562 and 1563, consecrated as the navy's church on 5 September 1619 and enlarged into a cross from 1641; its look of today is of the renovation of 1872",
+   text: "The navy's church by the old harbour of Bremerholm. The naval heroes Niels Juel and Peter Tordenskjold are buried in it.", wiki: "Holmen_Church"}
+- {id: tojhus, name: Royal Arsenal, osm: w25451113, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: brick, roof: red}, phases: [[1604, now, whole]],
+   built: "1593 to 1604, for Christian IV, around a harbour for the navy's ships",
+   text: "The arsenal of Christian IV, with a hall of 163 metres, one of the longest of Europe. The ships could sail into its basin to take on guns. It is the war museum today.", wiki: "Tøjhus_Museum"}
+- {id: proviantgarden, name: Proviantgården, osm: w42301773, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: red}, phases: [[1600, now, whole]],
+   built: "around 1600, for Christian IV, as the navy's store of food",
+   text: "The provisions yard of the fleet on Slotsholmen, which holds the national archives today.", wiki: "Proviantgården"}
+- {id: bryghus, name: Christian IV's Brewhouse, osm: w25639488, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: grey, roof: red}, phases: [[1608, now, whole]],
+   built: "about 1608, from a bastion of the town's defences",
+   text: "The brewhouse of the court and the navy at the south corner of Slotsholmen, built into the rampart.", wiki: "Christian_IV's_Brewhouse"}
+- {id: black-diamond, name: The Black Diamond, osm: r19856927, turn: 120, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: glass, roof: flat}, phases: [[1999, now, whole]],
+   built: "1995 to 1999, by Schmidt Hammer Lassen, beside the Royal Library's older building",
+   text: "The new wing of the Royal Library on the harbour, in black granite and glass that leans out over the quay.", wiki: "Black_Diamond_(library)"}
+- {id: national-museum, name: National Museum of Denmark, osm: r1989714, turn: 300, rank: 3, evidence: standing,
+   earlier: [Prince's Palace, 1849],
+   shape: {kind: facade, height: 18, colour: ochre, roof: red}, phases: [[1744, now, whole]],
+   built: "the Prince's Palace, 1743 to 1744, by Nicolai Eigtved; the national museum since the 19th century",
+   text: "A palace for the crown prince on Frederiksholm, which holds the national collections of history from the Stone Age on.", wiki: "National_Museum_of_Denmark"}
+
+# The medieval town
+- {id: vor-frue, name: Copenhagen Cathedral, osm: w25451190, turn: 270, rank: 1, evidence: standing,
+   earlier: [Church of Our Lady, 1924],
+   shape: {kind: steeple, width: 34, depth: 82, height: 22, side: 16, top: 60, tip: lantern, portico: true},
+   phases: [[1209, 1314, whole, {kind: steeple, width: 24, depth: 50, height: 16, side: 10, top: 40, tip: spire, brick: true}],
+            [1314, 1728, whole, {kind: steeple, width: 32, depth: 70, height: 20, side: 13, top: 120, tip: spire, brick: true}],
+            [1728, 1738, ruin, {kind: steeple, width: 32, depth: 70, height: 20, side: 13, top: 40, tip: none, brick: true}],
+            [1738, 1807, whole, {kind: steeple, width: 32, depth: 70, height: 20, side: 13, top: 110, tip: spire, brick: true}],
+            [1807, 1817, ruin, {kind: steeple, width: 32, depth: 70, height: 20, side: 13, top: 30, tip: none, brick: true}],
+            [1829, now, whole]],
+   built: "first consecrated in 1209; the Gothic church burned in 1728 and its rebuilding was shot down in the bombardment of 1807; today's, by C. F. Hansen, finished in 1829",
+   text: "The town's main church and the cathedral of Copenhagen since 1924. Inside stand Thorvaldsen's Christ and the twelve apostles. The heights of the earlier spires are estimates.", wiki: "Copenhagen_Cathedral"}
+- {id: sankt-petri, name: St. Petri Church, osm: w26436022, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 50, height: 16, side: 10, top: 60, tip: spire, brick: true},
+   phases: [[1450, 1728, whole, {kind: steeple, width: 20, depth: 42, height: 14, side: 9, top: 45, tip: spire, brick: true}], [1728, 1731, ruin], [1757, now, whole]],
+   built: "the oldest standing church of the town, of the 15th century on older walls; burned in 1728, rebuilt by 1731 and given its spire in 1757",
+   text: "The church of the German congregation of Copenhagen since 1585, with a hall of chapels where merchants were buried.", wiki: "St._Petri_Church,_Copenhagen"}
+- {id: helligand, name: Church of the Holy Spirit, osm: w133104582, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 50, height: 14, side: 9, top: 52, tip: spire, brick: true},
+   phases: [[1296, 1728, whole, {kind: steeple, width: 20, depth: 46, height: 14, side: 8, top: 40, tip: spire, brick: true}], [1728, 1732, ruin], [1732, now, whole]],
+   built: "the church of the Holy Spirit hospital and convent founded in 1296; burned in 1728 and rebuilt by 1732; its spire of 1880",
+   text: "The church on Strøget beside the house of the medieval hospital, the oldest building of the town.", wiki: "Church_of_the_Holy_Spirit,_Copenhagen"}
+- {id: helligandshuset, name: Holy Spirit House, osm: w167351916, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, roof: red}, phases: [[1400, now, whole]],
+   built: "the hospital's house of the late Middle Ages, which the fires of 1728 and 1795 spared",
+   text: "The sick ward of the convent of the Holy Spirit, one of the oldest buildings of the town.", wiki: "Church_of_the_Holy_Spirit,_Copenhagen"}
+- {id: nikolaj, name: Nikolaj Kunsthal, osm: w25822596, turn: 270, rank: 2, evidence: standing,
+   earlier: [St. Nicholas Church, 1957],
+   shape: {kind: steeple, width: 24, depth: 50, height: 16, side: 10, top: 90, tip: spire, brick: true},
+   phases: [[1250, 1591, whole, {kind: steeple, width: 22, depth: 48, height: 16, side: 9, top: 50, tip: spire, brick: true}],
+            [1591, 1795, whole, {kind: steeple, width: 24, depth: 50, height: 16, side: 10, top: 90, tip: spire, brick: true}],
+            [1795, 1805, ruin, {kind: steeple, width: 24, depth: 50, height: 16, side: 10, top: 30, tip: none, brick: true}],
+            [1805, 1909, whole, {kind: tower, side: 10, height: 30}],
+            [1909, now, whole]],
+   built: "the church of the seamen from the 13th century; burned in 1795, its tower stood alone until its spire was rebuilt in 1909; the church of 1912 to 1917 is a hall for art",
+   text: "A church by the old harbour, where the Reformation was first preached in the town. After the fire of 1795 only the tower was kept. Today it is Nikolaj Kunsthal.", wiki: "Nikolaj_Contemporary_Art_Center"}
+- {id: greyfriars, name: Greyfriars Abbey, at: [55.67960, 12.57630], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: steeple, width: 16, depth: 44, height: 14, side: 7, top: 26, tip: spire, brick: true}, phases: [[1238, 1530, whole]],
+   built: "founded in 1238; closed at the Reformation",
+   text: "The convent of the Franciscans, around which Gråbrødretorv, the square of the grey friars, was laid. Its church here is an estimate.", wiki: "Gråbrødretorv"}
+- {id: sankt-clemens, name: St. Clement's Church, at: [55.67770, 12.57080], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: steeple, width: 14, depth: 34, height: 12, side: 7, top: 30, tip: spire, brick: true}, phases: [[1100, 1530, whole]],
+   built: "one of the town's first churches, of the 12th century; pulled down after the Reformation",
+   text: "The church of the western settlement, by today's Frederiksberggade. Its size here is an estimate.", wiki: "History_of_Copenhagen"}
+- {id: town-hall-nytorv, name: Town Hall at Gammeltorv, at: [55.67770, 12.57290], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 30, depth: 18, height: 14, colour: brick, roof: red, spires: [{at: [55.67778, 12.57290], side: 6, height: 18, top: 34}]},
+   phases: [[1479, 1728, whole], [1730, 1795, whole, {kind: facade, width: 34, depth: 20, height: 16, colour: sand, roof: red}]],
+   built: "the town's hall between Gammeltorv and Nytorv from the Middle Ages; burned in 1728, rebuilt, and burned again in 1795",
+   text: "Where the council met before the court house of 1815. Its size and tower here are estimates.", wiki: "Copenhagen_City_Hall"}
+- {id: domhuset, name: Copenhagen Court House, osm: w133138381, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: sand, roof: iron, portico: {at: [55.67730, 12.57250], width: 22, columns: 6, turn: 330}}, phases: [[1815, now, whole]],
+   built: "1805 to 1815, by C. F. Hansen, as the town hall and court house",
+   text: "The town's third hall on Nytorv, with a porch of six columns. The city council moved out in 1905, and the court stayed.", wiki: "Copenhagen_Court_House"}
+- {id: university, name: University of Copenhagen, at: [55.67975, 12.57210], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 48, depth: 22, height: 16, colour: ochre, roof: red}, phases: [[1479, 1728, whole, {kind: facade, width: 30, depth: 16, height: 12, colour: brick, roof: red}], [1836, now, whole]],
+   built: "founded in 1479 in the old bishop's house by the cathedral; its main building of 1831 to 1836 by Peder Malling",
+   text: "The first university of Denmark, on Frue Plads across from the cathedral. Its first houses burned in 1728.", wiki: "University_of_Copenhagen"}
+- {id: regensen, name: Regensen, osm: r240545, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, roof: red}, phases: [[1628, 1728, whole], [1728, 1731, ruin], [1731, now, whole]],
+   built: "1623 to 1628, for Christian IV, as a college for poor students; rebuilt after 1728",
+   text: "A college of the university around a yard with a lime tree, opposite the Round Tower.", wiki: "Regensen"}
+- {id: rundetaarn, name: Round Tower, osm: w1011492033, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 15, height: 35, surface: brick}, phases: [[1642, now, whole]],
+   built: "1637 to 1642, for Christian IV, by Hans van Steenwinckel the Younger",
+   text: "An observatory on the church of the students, climbed by a ramp that winds seven and a half times around its core instead of stairs. Tsar Peter the Great rode up it on horseback in 1716.", wiki: "Rundetaarn"}
+- {id: trinitatis, name: Trinitatis Church, osm: w45902028, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 20, colour: brick, roof: red}, phases: [[1656, 1728, whole], [1728, 1731, ruin], [1731, now, whole]],
+   built: "1637 to 1656, for the university, with the Round Tower and a library under its roof; burned in 1728",
+   text: "The church of the university's students, with the university's library in its loft until 1861.", wiki: "Trinitatis_Church"}
+- {id: jarmers-tower, name: Jarmer's Tower, osm: w26435422, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 9, height: 9}, phases: [[1520, 1890, whole, {kind: tower, side: 9, height: 14}], [1890, now, ruin]],
+   built: "a tower of the town wall, of about 1500; only its lower part stands",
+   text: "The last tower of the medieval wall that can be seen, on the corner of the western and northern ramparts.", wiki: "Jarmers_Tower"}
+- {id: vesterport, name: Vesterport, at: [55.67640, 12.56880], turn: 300, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 14, height: 12, tower: 6}, phases: [[1300, 1857, whole]],
+   built: "the western gate of the town from the Middle Ages, rebuilt several times; pulled down in 1857",
+   text: "The gate to the road to Roskilde, at the end of today's Frederiksberggade. Its size here is an estimate.", wiki: "Fortifications_of_Copenhagen"}
+- {id: norreport, name: Nørreport, at: [55.68340, 12.57180], turn: 330, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 14, height: 12, tower: 6}, phases: [[1300, 1857, whole]],
+   built: "the northern gate from the Middle Ages; its last building of 1671 was pulled down in 1857",
+   text: "The gate to the north, where Nørreport station is today. Its size here is an estimate.", wiki: "Fortifications_of_Copenhagen"}
+- {id: osterport-old, name: Østerport, at: [55.68040, 12.58440], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 14, height: 12, tower: 6}, phases: [[1300, 1647, whole]],
+   built: "the eastern gate of the medieval town; given up when Christian IV moved the rampart out",
+   text: "The gate at the end of Østergade, on the site of Kongens Nytorv. Its size here is an estimate.", wiki: "Fortifications_of_Copenhagen"}
+- {id: osterport, name: Østerport, at: [55.69040, 12.58600], turn: 40, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 8, depth: 14, height: 10, tower: 5}, phases: [[1708, 1858, whole]],
+   built: "on Christian IV's rampart; its last building of 1708 was pulled down in 1858",
+   text: "The later eastern gate, by the Kastellet, on the road to Helsingør. Its size here is an estimate.", wiki: "Fortifications_of_Copenhagen"}
+- {id: caritas, name: Caritas Well, osm: w103181165, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6}, phases: [[1608, now, whole]],
+   built: "1608, for Christian IV",
+   text: "The oldest fountain of the city, on Gammeltorv, with Charity and her children.", wiki: "Caritas_Well"}
+- {id: absalon-statue, name: Statue of Absalon, at: [55.67835, 12.57985], turn: 220, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1902, now, whole]],
+   built: "1902, by Vilhelm Bissen",
+   text: "Bishop Absalon on horseback on Højbro Plads, looking across to his castle.", wiki: "Equestrian_statue_of_Absalon"}
+- {id: stork-fountain, name: Stork Fountain, osm: w625343751, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 5}, phases: [[1894, now, whole]],
+   built: "1894, by Vilhelm Bissen and Edvard Petersen",
+   text: "A fountain of herons on Amagertorv, called the stork fountain by everyone.", wiki: "Stork_Fountain"}
+- {id: synagogue, name: Great Synagogue, osm: w26363619, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: sand, roof: flat}, phases: [[1833, now, whole]],
+   built: "1831 to 1833, by Gustav Friedrich Hetsch",
+   text: "The synagogue of Krystalgade, whose front hides its hall behind the houses of the street.", wiki: "Copenhagen_Great_Synagogue"}
+
+# Kongens Nytorv, Nyhavn and Christian IV's new town
+- {id: rosenborg, name: Rosenborg Castle, osm: w25524592, turn: 230, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 18, colour: brick, roof: green,
+           spires: [{at: [55.68560, 12.57720], side: 7, height: 24, top: 50}, {at: [55.68590, 12.57770], side: 5, height: 22, top: 38}, {at: [55.68555, 12.57790], side: 5, height: 22, top: 38}]},
+   phases: [[1606, 1624, early, {kind: facade, height: 12, colour: brick, roof: red}], [1624, now, whole]],
+   built: "1606 to 1624, for Christian IV, as a summer house in his garden outside the walls",
+   text: "The king's pleasure palace of red brick and sandstone in the Dutch Renaissance style, in the King's Garden. It holds the crown jewels and the regalia.", wiki: "Rosenborg_Castle"}
+- {id: charlottenborg, name: Charlottenborg Palace, osm: r22836, turn: 220, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: brick, roof: red}, phases: [[1683, now, whole]],
+   built: "1672 to 1683, for Ulrik Frederik Gyldenløve, son of Frederick III; the academy of art since 1754",
+   text: "The first palace of the baroque in Denmark, on the new square of Kongens Nytorv. It has housed the Royal Academy of Fine Arts since 1754.", wiki: "Charlottenborg_Palace"}
+- {id: christian-v, name: Equestrian statue of Christian V, at: [55.68055, 12.58560], turn: 220, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1688, now, whole]],
+   built: "1688, by Abraham-César Lamoureux, in gilded lead; cast in bronze in 1946",
+   text: "The king on horseback in the middle of Kongens Nytorv, trampling Envy.", wiki: "Kongens_Nytorv"}
+- {id: royal-theatre, name: Royal Danish Theatre, osm: w25466133, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 24, colour: sand, roof: green}, phases: [[1748, 1872, whole, {kind: facade, height: 14, colour: yellow, roof: red}], [1874, now, whole]],
+   built: "founded in 1748; today's Old Stage of 1872 to 1874, by Vilhelm Dahlerup and Ove Petersen",
+   text: "The national theatre on Kongens Nytorv, first the theatre of the king and then of the country. It is the home of the Royal Danish Ballet.", wiki: "Royal_Danish_Theatre"}
+- {id: thotts-palace, name: Thott Palace, at: [55.68010, 12.58720], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 40, depth: 20, height: 16, colour: sand, roof: red}, phases: [[1686, now, whole]],
+   built: "1683 to 1686, for Niels Juel",
+   text: "The palace of the admiral who won the battle of Køge Bay, on Kongens Nytorv. It is the French embassy today.", wiki: "Thott_Palace"}
+- {id: magasin, name: Magasin du Nord, osm: r12705750, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 22, colour: sand, roof: green}, phases: [[1894, now, whole]],
+   built: "1893 to 1894, on the site of the Hotel du Nord",
+   text: "The city's great department store on Kongens Nytorv, with a dome on each corner.", wiki: "Magasin_du_Nord"}
+- {id: garnisonskirken, name: Garrison Church, osm: w133940335, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: ochre, roof: red}, phases: [[1706, now, whole]],
+   built: "1703 to 1706, for the garrison and the court",
+   text: "The church of the soldiers on Sankt Annæ Plads, where the navy's heroes were buried.", wiki: "Garrison_Church,_Copenhagen"}
+- {id: reformert, name: Reformed Church, osm: w36917748, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: ochre, roof: red}, phases: [[1689, 1728, whole], [1731, now, whole]],
+   built: "1688 to 1689, for the Huguenots and German Calvinists, burned in 1728 and rebuilt by 1731",
+   text: "The church of the Calvinists, who were let into the city by Queen Charlotte Amalie.", wiki: "Reformed_Church,_Copenhagen"}
+
+# Christianshavn and Holmen
+- {id: vor-frelsers, name: Church of Our Saviour, osm: w25607908, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 40, depth: 40, height: 18, side: 12, top: 90, tip: spire, brick: true},
+   phases: [[1695, 1752, whole, {kind: steeple, width: 40, depth: 40, height: 18, side: 12, top: 55, tip: none, brick: true}], [1752, now, whole]],
+   built: "1682 to 1695, by Lambert van Haven; its spire, with a stair winding outside it to the top, finished in 1752 by Lauritz de Thurah",
+   text: "The church of Christianshavn, on a Greek cross of brick. Its black and gold spire of 90 metres is climbed on a stair that winds four times around it on the outside.", wiki: "Church_of_Our_Saviour,_Copenhagen"}
+- {id: christians-kirke, name: Christian's Church, osm: w40106991, turn: 90, rank: 3, evidence: standing,
+   earlier: [Frederik's German Church, 1901],
+   shape: {kind: steeple, width: 34, depth: 42, height: 16, side: 9, top: 56, tip: lantern}, phases: [[1759, now, whole]],
+   built: "1755 to 1759, by Nicolai Eigtved, for the German congregation of Christianshavn",
+   text: "A church built like a theatre, with its boxes on three sides around the altar and the pulpit.", wiki: "Christian's_Church"}
+- {id: eigtveds-pakhus, name: Eigtved's Warehouse, osm: w25607778, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: ochre, roof: red}, phases: [[1748, now, whole]],
+   built: "1748, by Nicolai Eigtved, for the Asiatic Company",
+   text: "A warehouse of the trade with China and India on the harbour front, now used by the foreign ministry.", wiki: "Eigtved's_Warehouse"}
+- {id: lille-molle, name: Lille Mølle, osm: w104564097, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 9, height: 18, base: 7, brick: true}, phases: [[1669, now, whole]],
+   built: "a mill on a bastion of Christianshavn's rampart since 1669; the building of today of 1783",
+   text: "The last mill on Christianshavn's ramparts, now a house of the National Museum.", wiki: "Lille_Mølle"}
+- {id: christiania, name: Freetown Christiania, at: [55.67360, 12.59930], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 20, depth: 70, height: 12, face: brick}, phases: [[1971, now, whole]],
+   built: "the barracks of Bådsmandsstræde, given up by the army, were occupied on 26 September 1971",
+   text: "A free town in the old barracks and on the ramparts of Christianshavn, run by its own residents. The hall here stands for its many houses.", wiki: "Freetown_Christiania"}
+- {id: mastekran, name: Masting crane, osm: w25657178, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 48}, phases: [[1751, now, whole]],
+   built: "1748 to 1751, by Philip de Lange, on Nyholm",
+   text: "A tall tower of brick with a crane of timber on top, which stepped the masts of the navy's ships.", wiki: "Holmen,_Copenhagen"}
+- {id: hovedvagt, name: Nyholm Central Guardhouse, osm: w104486883, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: ochre, roof: red, spires: [{at: [55.68873, 12.60616], side: 4, height: 12, top: 22}]}, phases: [[1745, now, whole]],
+   built: "1744, by Philip de Lange",
+   text: "The guardhouse at the tip of Nyholm, from which salutes are fired.", wiki: "Holmen,_Copenhagen"}
+- {id: opera, name: Copenhagen Opera House, osm: w1088494374, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 38, wall: glass, roof: flat}, phases: [[2004, now, whole]],
+   built: "June 2001 to 1 October 2004, by Henning Larsen, paid for by the foundation of the shipowner A. P. Møller",
+   text: "The national opera on the island of Dokøen, with a flat roof that reaches out over the harbour, on the line of Amalienborg and the Marble Church across the water.", wiki: "Copenhagen_Opera_House"}
+- {id: skuespilhuset, name: Royal Danish Playhouse, osm: w25701472, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat}, phases: [[2008, now, whole]],
+   built: "2004 to 2008, by Lundgaard & Tranberg",
+   text: "The national theatre's stage for drama on the harbour by Nyhavn, with a walk of oak along the water.", wiki: "Royal_Danish_Playhouse"}
+- {id: blox, name: BLOX, osm: w421170934, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: flat}, phases: [[2018, now, whole]],
+   built: "2013 to 2018, by OMA, over the road along the harbour where the royal brewery stood",
+   text: "The house of the Danish Architecture Centre, a stack of glass boxes on the harbour.", wiki: "BLOX"}
+
+# Frederiksstaden and the Kastellet
+- {id: amalienborg-1, name: Christian VII's Palace, osm: w106105298, turn: 45, rank: 2, evidence: standing,
+   earlier: [Moltke's Palace, 1794],
+   shape: {kind: facade, height: 18, colour: sand, roof: green}, phases: [[1754, now, whole]],
+   built: "1750 to 1754, by Nicolai Eigtved, for Adam Gottlob Moltke",
+   text: "One of four palaces of nobles around the square of Frederiksstaden, which the royal family took over after Christiansborg burned in 1794. Its great hall is the richest rococo room of Denmark.", wiki: "Amalienborg"}
+- {id: amalienborg-2, name: Christian VIII's Palace, osm: w25524645, turn: 135, rank: 3, evidence: standing,
+   earlier: [Levetzau's Palace, 1794],
+   shape: {kind: facade, height: 18, colour: sand, roof: green}, phases: [[1760, now, whole]],
+   built: "1750 to 1760, by Nicolai Eigtved and Niels Eigtved",
+   text: "The north-western palace of Amalienborg, with a museum of the royal family.", wiki: "Amalienborg"}
+- {id: amalienborg-3, name: Frederick VIII's Palace, osm: w106228713, turn: 225, rank: 3, evidence: standing,
+   earlier: [Brockdorff's Palace, 1794],
+   shape: {kind: facade, height: 18, colour: sand, roof: green}, phases: [[1760, now, whole]],
+   built: "1750 to 1760, after Nicolai Eigtved's plans",
+   text: "The north-eastern palace of Amalienborg, home of the king.", wiki: "Amalienborg"}
+- {id: amalienborg-4, name: Christian IX's Palace, osm: w106105466, turn: 315, rank: 3, evidence: standing,
+   earlier: [Schack's Palace, 1794],
+   shape: {kind: facade, height: 18, colour: sand, roof: green}, phases: [[1760, now, whole]],
+   built: "1750 to 1760, by Nicolai Eigtved and Lauritz de Thurah",
+   text: "The south-eastern palace of Amalienborg, home of Queen Margrethe II.", wiki: "Amalienborg"}
+- {id: frederik-v, name: Equestrian statue of Frederick V, at: [55.68400, 12.59313], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[1771, now, whole]],
+   built: "modelled from 1761 by Jacques Saly and unveiled in 1771, paid for by the Asiatic Company",
+   text: "The founder of Frederiksstaden in Roman armour on horseback in the middle of the palaces' square.", wiki: "Equestrian_statue_of_Frederik_V"}
+- {id: marble-church, name: Frederik's Church, osm: w25524833, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 50, depth: 50, height: 26, porticos: 1, dome: {diameter: 31, top: 84, surface: green, columns: true}, colour: grey},
+   phases: [[1770, 1894, ruin, {kind: domed, width: 50, depth: 50, height: 10, porticos: 0, dome: {diameter: 31, top: 12, surface: lead}, colour: grey}], [1894, now, whole]],
+   built: "foundation stone laid on 31 October 1749 to Nicolai Eigtved's plans, given up in 1770; Carl Frederik Tietgen bought the ruin in 1874 and Ferdinand Meldahl finished it, opened on 19 August 1894",
+   text: "The Marble Church, whose dome is the widest of any church in Scandinavia. For a century its walls stood unfinished as a ruin.", wiki: "Frederik's_Church"}
+- {id: alexander-nevsky, name: Alexander Nevsky Church, osm: w55601707, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: green, domes: [{at: [55.68528, 12.59075], diameter: 5, top: 36, surface: gold}]}, phases: [[1883, now, whole]],
+   built: "1881 to 1883, by David Grimm, for Princess Dagmar, who married the future Tsar Alexander III",
+   text: "The Russian Orthodox church on Bredgade, with three gilded onion domes.", wiki: "Alexander_Nevsky_Church,_Copenhagen"}
+- {id: frederiks-hospital, name: Royal Frederick's Hospital, osm: r5693118, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: ochre, roof: red}, phases: [[1757, now, whole]],
+   built: "1752 to 1757, by Nicolai Eigtved and Lauritz de Thurah; the museum of design since 1926",
+   text: "The first hospital of the city for everyone, on Bredgade. The Designmuseum has its collections here.", wiki: "Royal_Frederick's_Hospital"}
+- {id: yellow-mansion, name: Yellow Mansion, osm: w106229404, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, roof: red}, phases: [[1764, now, whole]],
+   built: "1759 to 1764, by Nicolas-Henri Jardin, for a merchant",
+   text: "The first house of the classical style in Copenhagen, on Amaliegade. It belongs to the court.", wiki: "Yellow_Mansion"}
+- {id: sankt-ansgar, name: St. Ansgar's Cathedral, osm: w133986381, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: sand, roof: red}, phases: [[1842, now, whole]],
+   built: "1841 to 1842, by Gustav Friedrich Hetsch",
+   text: "The Catholic cathedral of Denmark on Bredgade.", wiki: "St._Ansgar's_Cathedral,_Copenhagen"}
+- {id: kastellet, name: Kastellet, osm: w175208408, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 8, rampart: 18, gorge: 40, parapet: 1.5},
+   phases: [[1626, 1662, early], [1664, now, whole]],
+   built: "begun in 1626 as Sankt Annæ Skanse, a fort of Christian IV; rebuilt as a star of five bastions after the siege of 1658 to 1660 by the Dutch engineer Henrik Rüse; its two gates are of 1663",
+   text: "One of the best kept fortresses of northern Europe, a pentagon of five bastions in a double ring of moats, with barracks, a church and a windmill inside. It is still used by the army.", wiki: "Kastellet,_Copenhagen"}
+- {id: kastelskirken, name: Kastellet Church, osm: w25813625, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: ochre, roof: red, spires: [{at: [55.69139, 12.59281], side: 4, height: 12, top: 24}]}, phases: [[1704, now, whole]],
+   built: "1703 to 1704",
+   text: "The church of the fortress, with a prison behind its wall.", wiki: "Kastellet,_Copenhagen"}
+- {id: kastelsmollen, name: Kastellet Windmill, osm: w27128534, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: windmill, diameter: 8, height: 20, base: 6}, phases: [[1847, now, whole]],
+   built: "1847, on a bastion where mills stood before it",
+   text: "A smock mill on the King's Bastion, built to grind flour for the garrison in a siege.", wiki: "Kastellet_Windmill"}
+- {id: st-albans, name: St. Alban's Church, at: [55.68877, 12.59809], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 36, height: 14, side: 7, top: 55, tip: spire}, phases: [[1887, now, whole]],
+   built: "1885 to 1887, by Arthur Blomfield, for the English congregation",
+   text: "The English church of flint beside the Kastellet, paid for by English residents and the Prince of Wales.", wiki: "St._Alban's_Church,_Copenhagen"}
+- {id: gefion, name: Gefion Fountain, osm: w167247913, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1908, now, whole]],
+   built: "completed in 1908, by Anders Bundgaard",
+   text: "The goddess Gefion ploughing Zealand out of Sweden with her four sons, turned into oxen.", wiki: "Gefion_Fountain"}
+- {id: little-mermaid, name: The Little Mermaid, at: [55.69286, 12.59928], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 2.5}, phases: [[1913, now, whole]],
+   built: "unveiled in 1913, by Edvard Eriksen",
+   text: "The bronze figure from Hans Christian Andersen's tale on a rock by Langelinie, the best known sight of the city.", wiki: "The_Little_Mermaid_(statue)"}
+
+# Around the Town Hall, Tivoli and the lakes
+- {id: city-hall, name: Copenhagen City Hall, osm: r52142, turn: 300, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 30, colour: brick, roof: green, spires: [{at: [55.67525, 12.57120], side: 12, height: 60, top: 105.6}]}, phases: [[1905, now, whole]],
+   built: "1892 to 1905, by Martin Nyrop, on the site of the western rampart",
+   text: "The city's hall of red brick on Rådhuspladsen, after the town hall of Siena, with the tallest tower of the city for its first decades.", wiki: "Copenhagen_City_Hall"}
+- {id: tivoli, name: Tivoli Gardens, at: [55.67330, 12.56770], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 8, height: 19, eaves: 4, sides: 4, style: storeys, surface: white, tiles: green},
+   phases: [[1900, now, whole]],
+   built: "the garden opened on 15 August 1843, on the glacis of the western rampart; the year of its Chinese tower here is an estimate",
+   text: "An amusement park and garden founded by Georg Carstensen, among the oldest still open. The pagoda by the lake stands for the whole garden here.", wiki: "Tivoli_Gardens"}
+- {id: pantomime, name: Pantomime Theatre, osm: w28463692, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: red, roof: green}, phases: [[1874, now, whole]],
+   built: "1874, by Vilhelm Dahlerup, in the Chinese style",
+   text: "An open stage in Tivoli whose curtain is a peacock's tail, for pantomime in the Italian manner.", wiki: "Pantomime_Theatre"}
+- {id: nimb, name: Nimb, osm: w27169240, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: white, roof: flat, domes: [{at: [55.67352, 12.56610], diameter: 6, top: 28, surface: gold}]}, phases: [[1909, now, whole]],
+   built: "1909, by Knud Arne Petersen, for Tivoli's bazaar",
+   text: "A house in the Moorish style by Tivoli's gate on H.C. Andersens Boulevard, a hotel today.", wiki: "Hotel_Nimb"}
+- {id: central-station, name: Copenhagen Central Station, osm: w91260821, turn: 30, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: brick, roof: green, spires: [{at: [55.67290, 12.56500], side: 6, height: 26, top: 40}]}, phases: [[1911, now, whole]],
+   built: "opened in 1911, by Heinrich Wenck, near the site of the first station",
+   text: "The main station of red brick, built on the land of the old railway yards.", wiki: "Copenhagen_Central_Station"}
+- {id: glyptotek, name: Ny Carlsberg Glyptotek, osm: r1322262, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: brick, roof: flat, domes: [{at: [55.67254, 12.57196], diameter: 16, top: 32, surface: green}]}, phases: [[1897, now, whole]],
+   built: "completed in 1897 by Vilhelm Dahlerup, enlarged later by Hack Kampmann",
+   text: "The art museum of the brewer Carl Jacobsen, with a winter garden of palms under a dome of glass.", wiki: "Ny_Carlsberg_Glyptotek"}
+- {id: police-hq, name: Copenhagen Police Headquarters, osm: r69374, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 22, colour: grey, roof: flat}, phases: [[1924, now, whole]],
+   built: "1918 to 1924, by Hack Kampmann and others",
+   text: "A ring of police offices around a round court, in a strict classical style.", wiki: "Copenhagen_Police_Headquarters"}
+- {id: axelborg, name: Axelborg, osm: w25658830, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 24, colour: brick, roof: red}, phases: [[1920, now, whole]],
+   built: "1916 to 1920, by Hans Christian Bonnesen, for the farmers' cooperatives",
+   text: "An office house with a tower of copper on Vesterbrogade.", wiki: "Axelborg"}
+- {id: sas-royal, name: SAS Royal Hotel, osm: w229215455, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 70, wall: glass, roof: flat}, phases: [[1960, now, whole]],
+   built: "opened on 1 July 1960, by Arne Jacobsen, down to its chairs and cutlery",
+   text: "The first skyscraper of Copenhagen, a slab of glass 70 metres high for the airline SAS, by Vesterport station. It was the tallest building of Denmark until 1969.", wiki: "Radisson_Collection_Hotel,_Royal_Copenhagen"}
+- {id: planetarium, name: Tycho Brahe Planetarium, osm: w25571340, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 40, height: 38, surface: concrete}, phases: [[1989, now, whole]],
+   built: "1989, by Knud Munk",
+   text: "A drum of brick cut off at a slant, on the lake of Sankt Jørgens Sø.", wiki: "Tycho_Brahe_Planetarium"}
+- {id: lur-blowers, name: Lur Blowers, at: [55.67600, 12.56960], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: column, height: 20, diameter: 2.5}, phases: [[1914, now, whole]],
+   built: "1914, by Anton Rosen and Siegfried Wagner",
+   text: "A column with two men blowing the bronze horns of the Bronze Age, beside the City Hall.", wiki: "Lur_Blowers"}
+- {id: smk, name: National Gallery of Denmark, osm: w25451395, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: brick, roof: green}, phases: [[1896, now, whole]],
+   built: "opened in 1896, by Vilhelm Dahlerup, on the land of the old eastern rampart, after the royal collection lost its home in the fire of Christiansborg in 1884",
+   text: "The national gallery of art, the Statens Museum for Kunst, in the park of Østre Anlæg.", wiki: "National_Gallery_of_Denmark"}
+- {id: palm-house, name: Palm House, osm: w264570191, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 26, depth: 70, height: 20}, phases: [[1874, now, whole]],
+   built: "1872 to 1874, by Peter Christian Petersen, paid for by J. C. Jacobsen",
+   text: "A house of glass and iron for the palms of the Botanical Garden, laid out on the ramparts after they were levelled.", wiki: "University_of_Copenhagen_Botanical_Garden"}
+- {id: sankt-andreas, name: St. Andrew's Church, osm: w36874115, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 46, height: 16, side: 9, top: 52, tip: spire, brick: true}, phases: [[1901, now, whole]],
+   built: "1899 to 1901, by Martin Borch",
+   text: "A church of red brick by Ørstedsparken.", wiki: "St._Andrew's_Church,_Copenhagen"}
+- {id: sankt-pauls, name: St. Paul's Church, osm: w26604470, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 46, height: 16, side: 9, top: 56, tip: spire, brick: true}, phases: [[1877, now, whole]],
+   built: "1872 to 1877, by Johannes Emil Gnudtzmann",
+   text: "The church of Nyboder, of red brick with a slender spire.", wiki: "St._Paul's_Church,_Copenhagen"}
+
+# The bridge quarters, Frederiksberg and Valby
+- {id: sankt-johannes, name: St. John's Church, osm: w41252796, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 46, height: 16, side: 10, top: 50, tip: spire, brick: true}, phases: [[1861, now, whole]],
+   built: "1856 to 1861, by Johan Henrik Nebelong, the first church beyond the lakes",
+   text: "The church of Nørrebro, built as the new quarter grew outside the demarcation line.", wiki: "St._John's_Church,_Copenhagen"}
+- {id: sankt-jakobs, name: St. James's Church, osm: w114114440, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 44, height: 16, side: 9, top: 45, tip: spire, brick: true}, phases: [[1878, now, whole]],
+   built: "1876 to 1878, by Ludvig Fenger",
+   text: "A church of Østerbro, on the old road to Helsingør.", wiki: "St._James's_Church,_Copenhagen"}
+- {id: assistens, name: Assistens Cemetery, at: [55.69050, 12.55200], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 10, depth: 14, height: 6, face: brick}, phases: [[1760, now, whole]],
+   built: "laid out in 1760 outside the town as an extra burial ground for its parishes",
+   text: "The cemetery of Nørrebro, where Søren Kierkegaard, Hans Christian Andersen and Niels Bohr are buried, and today a park. The chapel here stands for it.", wiki: "Assistens_Cemetery_(Copenhagen)"}
+- {id: frederiksberg-palace, name: Frederiksberg Palace, osm: r55955, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 18, colour: yellow, roof: red}, phases: [[1703, now, whole]],
+   built: "built and enlarged from 1699 to 1735, on the hill of Valby",
+   text: "The summer palace of the kings on the hill west of the city, with its garden in the English style. The army's officers' school has been here since 1869.", wiki: "Frederiksberg_Palace"}
+- {id: frederiksberg-church, name: Frederiksberg Church, at: [55.67427, 12.53279], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 26, height: 10, dome: {diameter: 14, top: 24, surface: lead}, colour: yellow}, phases: [[1734, now, whole]],
+   built: "1732 to 1734, by Felix Dusart, for the Dutch farmers of Ny Amager",
+   text: "An eight-sided church on Frederiksberg Allé, among the oldest of the suburbs.", wiki: "Frederiksberg_Church"}
+- {id: zoo-tower, name: Zoo Tower, osm: w95401017, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: lattice, side: 9, height: 43.5}, phases: [[1905, now, whole]],
+   built: "1905, by Valdemar Ludvigsen, of timber",
+   text: "A wooden tower of the zoo on Valby Hill, from which the whole city can be seen.", wiki: "Copenhagen_Zoo"}
+- {id: carlsberg, name: Elephant Gate, osm: w127670186, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: green, spires: [{at: [55.66732, 12.53220], side: 6, height: 20, top: 34}]}, phases: [[1901, now, whole]],
+   built: "1901, by Vilhelm Dahlerup, for Carl Jacobsen's brewery",
+   text: "The gate of the Ny Carlsberg brewery, a tower on four elephants of granite. Beer was brewed here from 1847 to 2008.", wiki: "Elephant_Gate"}
+- {id: jesuskirken, name: Jesus Church, osm: w25544203, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 44, height: 16, side: 9, top: 58, tip: spire, brick: true}, phases: [[1891, now, whole]],
+   built: "1884 to 1891, by Vilhelm Dahlerup, paid for by Carl Jacobsen",
+   text: "The brewer's church at Carlsberg in Valby, where the Jacobsen family is buried.", wiki: "Jesus_Church,_Copenhagen"}
+- {id: radiohuset, name: Radio House, at: [55.67850, 12.54980], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 90, depth: 60, height: 22, colour: brick, roof: flat}, phases: [[1945, now, whole]],
+   built: "1937 to 1945, by Vilhelm Lauritzen, for the state radio",
+   text: "The radio's house of yellow brick with a concert hall, on Rosenørns Allé.", wiki: "Radiohuset"}
+- {id: rigshospitalet, name: Rigshospitalet, osm: w4250592, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 66, wall: concrete, roof: flat}, phases: [[1970, now, whole]],
+   built: "the hospital moved here from Frederiksstaden in 1910; its tower of 1970",
+   text: "The national hospital beside Fælledparken, whose ward tower of 16 storeys is seen from all of Østerbro.", wiki: "Rigshospitalet"}
+- {id: parken, name: Parken Stadium, at: [55.70269, 12.57232], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 210, width: 175, height: 28, field: [105, 68], roof: true},
+   phases: [[1911, 1990, whole, {kind: stadium, length: 180, width: 140, height: 10, field: [105, 68]}], [1992, now, whole]],
+   built: "built from 1990 to 1992 on the site of the old national stadium, Idrætsparken",
+   text: "The national football stadium in Østerbro.", wiki: "Parken_Stadium"}
+- {id: grundtvig, name: Grundtvig's Church, osm: w25523430, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 34, depth: 76, height: 30, side: 34, top: 49, tip: none, brick: true}, phases: [[1940, now, whole]],
+   built: "mainly from 1921 to 1926, when the tower was finished, and completed in 1940, by Peder Vilhelm Jensen-Klint and his son Kaare Klint",
+   text: "A church of yellow brick without ornament on Bispebjerg, whose front rises in steps like the pipes of an organ.", wiki: "Grundtvig's_Church"}
+- {id: bispebjerg-hospital, name: Bispebjerg Hospital, at: [55.71420, 12.54050], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 50, depth: 20, height: 16, colour: yellow, roof: red}, phases: [[1913, now, whole]],
+   built: "1907 to 1913, by Martin Nyrop",
+   text: "A hospital of yellow pavilions in gardens on the hill north of Nørrebro. Its main house here stands for them.", wiki: "Bispebjerg_Hospital"}
+
+# Amager
+- {id: sundby-kirke, name: Sundby Church, osm: w49747826, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 36, height: 14, side: 8, top: 42, tip: spire, brick: true}, phases: [[1870, now, whole]],
+   built: "1868 to 1870",
+   text: "The church of Sundbyerne, the villages of Amager that grew into a quarter of the city.", wiki: "Sundby_Church"}
+- {id: dr-koncerthuset, name: DR Koncerthuset, osm: w27220160, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 45, wall: glass, roof: flat}, phases: [[2009, now, whole]],
+   built: "2003 to 2009, by Jean Nouvel",
+   text: "The concert hall of the national broadcaster in Ørestad, a box of blue screens lit at night.", wiki: "DR_Koncerthuset"}
+- {id: tietgen, name: Tietgen Dormitory, osm: r33569, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[2006, now, whole]],
+   built: "2005 to 2006, by Lundgaard & Tranberg",
+   text: "A round house of students around a court, its rooms standing out from the ring.", wiki: "Tietgen_Dormitory"}
+- {id: eight-house, name: 8 House, osm: r910959, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 33, wall: concrete, roof: grass}, phases: [[2010, now, whole]],
+   built: "2006 to 2010, by Bjarke Ingels Group",
+   text: "A block of flats in the shape of a figure eight, with a path that climbs to its roofs.", wiki: "8_House"}
+- {id: bella-sky, name: Bella Sky, osm: w178572487, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 76, wall: glass, roof: flat}, phases: [[2011, now, whole]],
+   built: "2009 to 2011, by 3XN",
+   text: "A hotel of two leaning towers joined by a bridge, beside the Bella Center.", wiki: "Bella_Sky"}
+- {id: royal-arena, name: Royal Arena, osm: w391594117, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2017, now, whole]],
+   built: "2013 to 2017, by 3XN",
+   text: "A hall for 16,000 people in Ørestad.", wiki: "Royal_Arena"}
+- {id: copenhill, name: CopenHill, osm: w429610236, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 85, wall: concrete, roof: grass}, phases: [[2017, now, whole]],
+   built: "a plant for heat and power, with a roof by Bjarke Ingels Group whose ski slope opened in October 2019",
+   text: "A plant that burns the city's waste to make heat and power, with a slope for skiing on its roof.", wiki: "Amager_Bakke"}
+- {id: tarnby-kirke, name: Tårnby Church, osm: w102564027, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 32, height: 10, side: 8, top: 30, tip: spire}, phases: [[1300, now, whole]],
+   built: "the 13th or 14th century, its tower later",
+   text: "The medieval church of the villages of Amager.", wiki: "Tårnby_Church"}
+- {id: store-magleby, name: Store Magleby Church, osm: w120398899, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 34, height: 10, side: 8, top: 34, tip: spire}, phases: [[1400, now, whole]],
+   built: "a medieval church, rebuilt in 1731 after a fire",
+   text: "The church of the farmers from Holland whom Christian II settled on Amager in 1521 to grow vegetables for the court.", wiki: "Store_Magleby"}
+- {id: dragor-kirke, name: Dragør Church, osm: w32876602, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 7, top: 24, tip: spire}, phases: [[1885, now, whole]],
+   built: "1885",
+   text: "The church of the fishing and seafaring town at the south-east corner of Amager.", wiki: "Dragør"}
+- {id: kastrup-fort, name: Kastrup Fort, osm: w295635546, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 5, rampart: 16, gorge: 30, parapet: 1.5}, phases: [[1887, now, whole]],
+   built: "1886 to 1887, as part of Copenhagen's land fortress",
+   text: "A fort of earth in a moat on Amager's east shore, to keep enemy ships from landing south of the city.", wiki: "Kastrup_Fort"}
+- {id: airport-terminal, name: Vilhelm Lauritzen Terminal, osm: r2956891, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: white, roof: flat}, phases: [[1939, now, whole]],
+   built: "1937 to 1939, by Vilhelm Lauritzen; moved 3.8 km on wheels in 1999",
+   text: "The first terminal of Kastrup airport, a white hall with a wave of a roof, among the finest airports of its time.", wiki: "Vilhelm_Lauritzen_Terminal"}
+- {id: airport, name: Copenhagen Airport, osm: w331122918, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: flat}, phases: [[1998, now, whole]],
+   built: "the field of 1925; its Terminal 3 of 1998",
+   text: "The busiest airport of the Nordic countries, at Kastrup on Amager, with a station under its hall.", wiki: "Copenhagen_Airport"}
+
+# The harbour and the sea forts
+- {id: trekroner, name: Trekroner Fort, osm: w305473012, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: bastions, height: 6, rampart: 18, gorge: 30, parapet: 1.5}, phases: [[1787, now, whole]],
+   built: "begun in 1787 where a battery on three sunken ships of the line had stood since 1713; strengthened from 1818 to 1828",
+   text: "A sea fort of granite and earth at the entrance to the harbour. It fought in the battle of 1801.", wiki: "Trekroner_Fort"}
+- {id: middelgrund, name: Middelgrund Fort, osm: w4244980, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: bastions, height: 6, rampart: 30, gorge: 60, parapet: 1.5}, phases: [[1896, now, whole]],
+   built: "1890 to 1896, on an island made in the Sound, the largest sea fort of the city",
+   text: "A ring of earth and concrete on the Middelgrund shoal, built to keep a fleet out of range of the city.", wiki: "Middelgrundsfort"}
+- {id: provestenen, name: Prøvestenen, osm: w725187176, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: granite, roof: flat}, phases: [[1859, now, whole]],
+   built: "1859, as a battery on the shoal off Amager; part of the oil harbour since the 1920s",
+   text: "A sea battery of the harbour's southern approach, around which the city built its harbour for oil.", wiki: "Prøvestenen"}
+- {id: dannebroge, name: Dannebroge, at: [55.68600, 12.62600], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 55, height: 12, masts: 0, war: true}, phases: [[1801, 1802, whole]],
+   built: "a ship of the line of 1772, moored as a floating battery in the King's Deep",
+   text: "The Danish flagship of the line of old ships that defended the harbour on 2 April 1801. It blew up after the fighting had ended, killing 250 men. Its place here is an estimate.", wiki: "Battle_of_Copenhagen_(1801)"}
+- {id: elephant, name: HMS Elephant, at: [55.69000, 12.63700], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 55, height: 50, masts: 3, war: true}, phases: [[1801, 1802, whole]],
+   built: "a British ship of the line of 74 guns, launched in 1786",
+   text: "Nelson's flagship in the battle of 1801, chosen for its shallow draught. Here he put his telescope to his blind eye so as not to see the signal to break off. Its place here is an estimate.", wiki: "HMS_Elephant_(1786)"}
+- {id: the-silo, name: The Silo, osm: w150559279, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 68, wall: concrete, roof: flat}, phases: [[1963, 2017, whole, {kind: outline, height: 60, wall: concrete, roof: flat}], [2017, now, whole]],
+   built: "a grain silo of 1963, rebuilt as flats by COBE from 2014 to 2017",
+   text: "A silo of Nordhavn turned into flats with a cladding of folded steel.", wiki: "The_Silo_(Copenhagen)"}
+- {id: un-city, name: UN City, osm: w215357647, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[2013, now, whole]],
+   built: "2010 to 2013, by 3XN, on Marmormolen",
+   text: "A star of white offices on its own island in Nordhavn, where the United Nations' agencies in Denmark work.", wiki: "UN_City"}
+- {id: langelinie-pavilion, name: Langelinie Pavilion, osm: w26603331, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: glass, roof: flat}, phases: [[1958, now, whole]],
+   built: "1958, by Eva and Nils Koppel, in place of a pavilion burned by the Germans' helpers in 1944",
+   text: "A modernist pavilion for parties and dinners on the waterfront promenade of Langelinie.", wiki: "Langelinie_Pavilion"}
+
+# North of the city
+- {id: charlottenlund, name: Charlottenlund Palace, osm: w25556993, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 16, colour: white, roof: iron, domes: [{at: [55.75032, 12.58060], diameter: 7, top: 26, surface: lead}]}, phases: [[1733, 1880, whole, {kind: facade, height: 12, colour: yellow, roof: red}], [1883, now, whole]],
+   built: "1731 to 1733, for Princess Sophie Hedevig; rebuilt in 1880 to 1883 by Ferdinand Vilhelm Jensen",
+   text: "A royal summer palace by the Sound north of the city, in a park open to all.", wiki: "Charlottenlund_Palace"}
+- {id: eremitage, name: The Hermitage Hunting Lodge, osm: w25594687, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: sand, roof: iron}, phases: [[1736, now, whole]],
+   built: "1734 to 1736, by Lauritz de Thurah, for Christian VI",
+   text: "A hunting lodge on the open plain of the Deer Park, where the king dined with his hunt.", wiki: "The_Hermitage_Hunting_Lodge"}
+- {id: bellevue, name: Bellevue Theatre, osm: w25557605, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat}, phases: [[1937, now, whole]],
+   built: "1936 to 1937, by Arne Jacobsen",
+   text: "A white theatre of the beach at Klampenborg, in a quarter that Arne Jacobsen planned with its lido and houses.", wiki: "Bellevue_Theatre"}
+- {id: gentofte-kirke, name: Gentofte Church, osm: w44109282, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 8, top: 30, tip: spire}, phases: [[1200, now, whole]],
+   built: "the 12th century, enlarged later",
+   text: "The medieval church of the village of Gentofte north of the city.", wiki: "Gentofte_Church"}
+- {id: lyngby-kirke, name: Lyngby Church, osm: w176851320, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 30, height: 10, side: 8, top: 34, tip: spire}, phases: [[1200, now, whole]],
+   built: "about 1200, of chalk and brick",
+   text: "The medieval church of Lyngby.", wiki: "Lyngby_Church"}
+- {id: bronshoj-kirke, name: Brønshøj Church, osm: w43660095, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 7, top: 26, tip: spire}, phases: [[1180, now, whole]],
+   built: "about 1180, the oldest building of the city of Copenhagen today",
+   text: "A village church of the 12th century on the hill of Brønshøj, where Charles X Gustav of Sweden camped during the siege of 1658 to 1660.", wiki: "Brønshøj_Church"}
+- {id: hvidovre-kirke, name: Hvidovre Church, osm: w155731858, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 7, top: 24, tip: spire}, phases: [[1200, now, whole]],
+   built: "the 12th century",
+   text: "The medieval church of the village of Hvidovre.", wiki: "Hvidovre_Church"}
+- {id: rodovre-kirke, name: Rødovre Church, osm: w100637905, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 7, top: 24, tip: spire}, phases: [[1200, now, whole]],
+   built: "the 12th century",
+   text: "The medieval church of the village of Rødovre.", wiki: "Rødovre_Church"}
+- {id: glostrup-kirke, name: Glostrup Church, osm: w264310748, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 28, height: 10, side: 7, top: 26, tip: spire}, phases: [[1200, now, whole]],
+   built: "the 12th century",
+   text: "The medieval church of the village of Glostrup west of the city.", wiki: "Glostrup_Church"}
