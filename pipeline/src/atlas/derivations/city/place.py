@@ -169,6 +169,11 @@ ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 # its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
 ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
 
+# On the Liffey between Dublin Castle and O'Connell Bridge, so that the Norse and medieval town, the Georgian squares,
+# the docks and the Bull Walls, Kilmainham and the Phoenix Park in the west, Glasnevin in the north, Dún Laoghaire's
+# harbour in the south-east and North Bull Island in the bay lie on its ground.
+DUBLIN = City("dublin", 53.3455, -6.2620)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

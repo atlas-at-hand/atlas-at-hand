@@ -85,6 +85,8 @@ from atlas.importers import (
     osm_andalucia,
     catastro_cordoba,
     ign_mdt_cordoba,
+    osm_ireland,
+    niah,
 )
 
 DOWNLOADS = {
@@ -167,6 +169,8 @@ DOWNLOADS = {
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
     ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
+    osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
+    niah.SOURCE_ID: niah.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

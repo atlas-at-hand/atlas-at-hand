@@ -1,0 +1,389 @@
+# The landmarks of Dublin, with the recipe each one is drawn from (web/src/city/landmarks.ts, domes.ts, gothic.ts and
+# london.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and directions
+# of what stands come from OpenStreetMap. What is gone is placed from published plans, to about 20 metres at best.
+# Old churches have their front in the west. Dates are of the building drawn, mostly its completion.
+
+# Before the Norse, and the Norse town
+- {id: dubhlinn-monastery, name: Monastery of Dubhlinn, at: [53.34175, -6.26840], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 7, depth: 16, height: 6}, phases: [[650, 1100, whole]], built: "probably 7th century",
+   text: "A church by the black pool, the dubh linn, that gave the city its name. Annals name abbots of Dubhlinn from the 7th century. Its place is only inferred, from a curving boundary in the street plan south of the castle.", wiki: "History_of_Dublin_to_795"}
+- {id: thingmote, name: Thingmote, at: [53.34370, -6.26060], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: kofun, length: 40, diameter: 40, height: 12, dome: true}, phases: [[900, 1685, whole]], built: "probably 10th century",
+   text: "The mound where the Norse of Dublin met to make laws, east of the town near today's Suffolk Street. It was levelled in 1685 and its earth used to raise Nassau Street.", wiki: "Suffolk_Street,_Dublin"}
+- {id: christ-church, name: Christ Church Cathedral, osm: w27291101, turn: 265, rank: 1, evidence: standing, earlier: [Holy Trinity, 1541],
+   shape: {kind: cathedral, width: 24, depth: 84, height: 20, transept: 40, towers: [0, 0], crossing: 37},
+   phases: [[1030, 1186, whole, {kind: church, width: 12, depth: 32, height: 10}], [1240, 1562, whole], [1562, 1871, whole, {kind: cathedral, width: 24, depth: 76, height: 16, transept: 40, towers: [0, 0], crossing: 33}], [1878, now, whole]],
+   built: "founded about 1030 by Sitric Silkbeard, rebuilt in stone from the 1180s, restored by George Edmund Street 1871 to 1878",
+   text: "The cathedral of the Norse town, rebuilt by the Anglo-Normans. Its nave vault fell in 1562. Street rebuilt much of it in the 1870s with the money of the distiller Henry Roe.", wiki: "Christ_Church_Cathedral,_Dublin"}
+- {id: synod-hall, name: Synod Hall, osm: w143866325, turn: 350, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 34, height: 14, side: 7, top: 30, tip: none}, phases: [[1875, now, whole]], built: "1875, with the tower of St Michael's church of the 15th century",
+   text: "The hall of the Church of Ireland's synod, joined to Christ Church by a bridge over Winetavern Street. It holds the museum Dublinia.", wiki: "Dublinia"}
+- {id: st-audoens, name: St Audoen's Church, osm: r16656965, turn: 265, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 46, height: 12, side: 7, top: 26, tip: none}, phases: [[1190, now, whole]], built: "about 1190, its tower in the 17th century",
+   text: "The oldest parish church of the city that is still in use, named for Saint Ouen of Rouen. Its bells are the oldest in Ireland.", wiki: "St._Audoen's_Church,_Dublin_(Church_of_Ireland)"}
+- {id: st-michans, name: St Michan's Church, osm: w43979658, turn: 265, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 34, height: 11, side: 7, top: 30, tip: none}, phases: [[1095, 1686, whole, {kind: church, width: 9, depth: 22, height: 8}], [1686, now, whole]],
+   built: "founded in 1095 for the Norse north of the river, rebuilt in 1686",
+   text: "For centuries the only parish church north of the Liffey. The dry air of its vaults has kept the dead from decay.", wiki: "St._Michan's_Church,_Dublin"}
+
+# The Anglo-Norman city
+- {id: dublin-castle, name: Dublin Castle, at: [53.34315, -6.26710], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 11, towers: [[53.34300, -6.26665, 15, 22], [53.34290, -6.26778, 15, 20], [53.34346, -6.26780, 13, 18], [53.34352, -6.26710, 10, 16], [53.34352, -6.26658, 13, 18]]},
+   phases: [[1230, 1684, whole], [1684, 1750, ruin]], built: "1204 to about 1230, on King John's orders",
+   text: "The castle of the English crown in Ireland, with four round corner towers and the Liffey's tributary, the Poddle, as its moat. A fire in 1684 ruined much of it, and the walls gave way to Georgian ranges.", wiki: "Dublin_Castle"}
+- {id: record-tower, name: Record Tower, at: [53.34305, -6.26661], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: torreon, diameter: 16, height: 26, rings: 1}, phases: [[1228, now, whole]], built: "1228, its battlements of 1813",
+   text: "The last of the castle's medieval towers. It held the state's papers and, before that, prisoners such as Red Hugh O'Donnell, who escaped in 1592.", wiki: "Dublin_Castle"}
+- {id: state-apartments, name: State Apartments, osm: w243022013, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead}, phases: [[1750, now, whole]], built: "from the 1680s to about 1750 around the Upper Yard",
+   text: "Brick ranges around the Upper Castle Yard, where the Lord Lieutenant held court. The British handed the castle to Michael Collins on 16 January 1922.", wiki: "Dublin_Castle"}
+- {id: bedford-tower, name: Bedford Tower, at: [53.34339, -6.26777], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 9, height: 33, steps: 3, stone: true}, phases: [[1761, now, whole]], built: "1761",
+   text: "The tower over the gate of the Upper Yard. The Irish Crown Jewels were stolen from it in 1907 and never found.", wiki: "Irish_Crown_Jewels"}
+- {id: chapel-royal, name: Chapel Royal, osm: w868152749, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 12, depth: 28, height: 14, tower: {x: 6, y: -12, side: 5, height: 22}}, phases: [[1814, now, whole]], built: "1807 to 1814, by Francis Johnston",
+   text: "A Gothic chapel for the viceroys, carved inside in Irish oak. Its outside is covered with the heads of more than ninety kings, saints and viceroys.", wiki: "Chapel_Royal,_Dublin"}
+- {id: st-patricks, name: St Patrick's Cathedral, osm: w43981182, turn: 265, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 91, height: 20, transept: 48, towers: [68, 0]},
+   phases: [[1192, 1270, whole, {kind: church, width: 14, depth: 40, height: 10}], [1270, 1370, whole, {kind: cathedral, width: 28, depth: 91, height: 20, transept: 48, towers: [0, 0]}], [1370, 1749, whole, {kind: cathedral, width: 28, depth: 91, height: 20, transept: 48, towers: [43, 0]}], [1749, now, whole]],
+   built: "a collegiate church from 1191, rebuilt 1220 to 1260, its tower 1370 and its spire 1749",
+   text: "The largest church in Ireland, built outside the walls on the Poddle. Jonathan Swift was its dean from 1713 to 1745 and is buried in it. Benjamin Lee Guinness paid for its restoration in the 1860s.", wiki: "St_Patrick's_Cathedral,_Dublin"}
+- {id: st-marys-abbey, name: St Mary's Abbey, at: [53.34745, -6.26950], turn: 265, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 70, height: 16, transept: 36}, phases: [[1150, 1539, whole], [1539, 1680, ruin]], built: "founded in 1139, Cistercian from 1147",
+   text: "The richest abbey of medieval Ireland, north of the river. In its chapter house Silken Thomas FitzGerald threw down his sword of state in 1534 and rose against Henry VIII. The chapter house still stands below the street.", wiki: "St._Mary's_Abbey,_Dublin"}
+- {id: st-thomas-abbey, name: Abbey of St Thomas the Martyr, at: [53.34200, -6.28250], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 22, depth: 64, height: 15}, phases: [[1177, 1539, whole], [1539, 1600, ruin]], built: "founded in 1177 by Henry II",
+   text: "An abbey of Augustinian canons, founded in penance for the murder of Thomas Becket. Its lands became the Liberty of Thomas Court and Donore, today's Liberties.", wiki: "Abbey_of_St_Thomas_the_Martyr"}
+- {id: all-hallows, name: Priory of All Hallows, at: [53.34430, -6.25660], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 14, depth: 44, height: 12}, phases: [[1166, 1538, whole], [1538, 1592, ruin]], built: "founded in 1162 by Diarmait Mac Murchada",
+   text: "A priory east of the town. When it was dissolved, the city got its lands, and on them Trinity College was founded in 1592.", wiki: "Priory_of_All_Hallows"}
+- {id: st-saviours-priory, name: St Saviour's Priory, at: [53.34620, -6.27250], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 16, depth: 50, height: 13}, phases: [[1224, 1539, whole]], built: "1224",
+   text: "The Dominicans' priory on the north bank, where the Four Courts stand today. Its stones went into the King's Inns of the 16th century.", wiki: "Four_Courts"}
+- {id: kilmainham-priory, name: Priory of Kilmainham, at: [53.34290, -6.30000], turn: 265, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 70, depth: 60, height: 10, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[1174, 1680, whole]], built: "founded about 1174 by Strongbow",
+   text: "The house of the Knights Hospitaller in Ireland, on a ridge over the Liffey west of the town. Its ground passed to the Royal Hospital.", wiki: "Royal_Hospital_Kilmainham"}
+- {id: st-audoens-gate, name: St Audoen's Gate, osm: w281988717, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 9, depth: 8, height: 9, tower: 0}, phases: [[1240, now, whole]], built: "about 1240",
+   text: "The only gate of the city wall that still stands, with steps from High Street down to Cook Street.", wiki: "St._Audoen's_Church,_Dublin"}
+- {id: newgate, name: Newgate, at: [53.34352, -6.27655], turn: 290, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 16, depth: 14, height: 13, tower: 18}, phases: [[1200, 1781, whole]], built: "about 1200",
+   text: "The western gate on Thomas Street, used as the city's prison from the 13th century until the new Newgate opened in 1781.", wiki: "Newgate_Prison,_Dublin"}
+- {id: dames-gate, name: Dame's Gate, at: [53.34412, -6.26605], turn: 75, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 10, height: 10, tower: 13}, phases: [[1250, 1698, whole]], built: "13th century",
+   text: "The eastern gate, named for the church of St Mary del Dam. Dame Street took its name from it.", wiki: "Dame_Street"}
+- {id: isoldes-tower, name: Isolde's Tower, at: [53.34545, -6.26830], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: torreon, diameter: 13, height: 14, rings: 1}, phases: [[1250, 1675, whole]], built: "about 1250",
+   text: "A round tower at the north-east corner of the walls, by the river. Its base was found in 1993 and can be seen under a building on Exchange Street.", wiki: "History_of_Dublin"}
+- {id: tholsel, name: Tholsel, at: [53.34330, -6.27070], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 20, height: 16, style: arches, roof: slate}, phases: [[1311, 1676, whole, {kind: block, width: 20, depth: 15, height: 11, style: plaster}], [1676, 1806, whole]], built: "a hall from about 1311, rebuilt in 1676",
+   text: "The city's hall for its council and courts, opposite Christ Church. It was pulled down in 1806.", wiki: "The_Tholsel,_Dublin"}
+- {id: st-werburghs, name: St Werburgh's Church, osm: w230145870, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 34, height: 13, side: 7, top: 49, tip: spire},
+   phases: [[1178, 1715, whole, {kind: church, width: 10, depth: 26, height: 9}], [1719, 1810, whole], [1810, now, whole, {kind: steeple, width: 18, depth: 34, height: 13, side: 7, top: 21, tip: none}]],
+   built: "founded about 1178, rebuilt 1715 to 1719 and after a fire of 1754",
+   text: "Lord Edward FitzGerald, a leader of the rising of 1798, is buried in its vaults. Its spire came down in 1810, said to be because it overlooked the castle.", wiki: "St._Werburgh's_Church,_Dublin"}
+
+# Tudor and Stuart Dublin
+- {id: old-college, name: First buildings of Trinity College, at: [53.34440, -6.25700], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 60, height: 10, courts: 1, wing: 9, colour: brick, roof: tiles}, phases: [[1594, 1760, whole]], built: "1592 to 1594",
+   text: "A square of brick around a court, on the ground of All Hallows. Queen Elizabeth I gave the college its charter in 1592.", wiki: "Trinity_College_Dublin"}
+- {id: chichester-house, name: Chichester House, at: [53.34460, -6.26000], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 50, depth: 30, height: 12, style: plaster, roof: slate}, phases: [[1605, 1728, whole]], built: "early 17th century",
+   text: "The house of Sir Arthur Chichester on Hoggen Green. The Irish Parliament met in it from 1661 until it was pulled down for a new Parliament House.", wiki: "Chichester_House"}
+- {id: royal-hospital, name: Royal Hospital Kilmainham, osm: r21749, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: lead, towers: [{at: [0, 40], side: 6, height: 40}]}, phases: [[1684, now, whole]], built: "1679 to 1687, by William Robinson",
+   text: "A home for old soldiers, built on the model of Les Invalides in Paris around a great square court. It was the finest building in Ireland when it opened. It holds the Irish Museum of Modern Art since 1991.", wiki: "Royal_Hospital_Kilmainham"}
+- {id: royal-barracks, name: Royal Barracks, osm: r393219, turn: 180, rank: 2, evidence: standing, earlier: [Royal Barracks, 1922],
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1704, now, whole]], built: "from 1701, by Thomas Burgh",
+   text: "One of the oldest barracks in Europe that was in use until recent times. The Irish army renamed it after Michael Collins. It holds part of the National Museum since 1997.", wiki: "Collins_Barracks,_Dublin"}
+- {id: marshs-library, name: Marsh's Library, osm: w229658261, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: lead}, phases: [[1707, now, whole]], built: "1701 to 1707, for Archbishop Narcissus Marsh",
+   text: "The first public library in Ireland. Readers were locked in cages with the rarest books.", wiki: "Marsh's_Library"}
+- {id: tailors-hall, name: Tailors' Hall, at: [53.34222, -6.27360], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 22, depth: 12, height: 11, style: brick, roof: slate}, phases: [[1706, now, whole]], built: "1703 to 1707",
+   text: "The last guild hall left in the city. The Catholic Convention, the 'Back Lane Parliament', met here in 1792.", wiki: "Tailors'_Hall"}
+- {id: steevens, name: Dr Steevens' Hospital, at: [53.34470, -6.29340], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 60, height: 12, courts: 1, wing: 11, colour: brick, roof: tiles}, phases: [[1733, now, whole]], built: "1720 to 1733",
+   text: "One of the first public hospitals in Ireland, paid for by the will of Richard Steevens. It treated patients until 1987.", wiki: "Dr_Steevens'_Hospital"}
+
+# Georgian Dublin
+- {id: parliament-house, name: Parliament House, osm: r3676582, turn: 200, rank: 1, evidence: standing, earlier: [Parliament House, 1803],
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1735, now, whole]], built: "begun in 1729 by Edward Lovett Pearce and finished in the 1730s, its east portico by James Gandon",
+   text: "The first purpose-built house of two chambers in the world. The Irish Parliament voted itself away in the Act of Union of 1800, and the Bank of Ireland bought the building in 1803.", wiki: "Parliament_House,_Dublin"}
+- {id: old-library, name: Old Library, osm: w44075406, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: lead}, phases: [[1732, now, whole]], built: "1712 to 1732, by Thomas Burgh",
+   text: "Trinity's library, with the Long Room of 65 metres. It holds the Book of Kells, made by monks about 800.", wiki: "The_Old_Library,_Trinity_College_Dublin"}
+- {id: regent-house, name: West Front of Trinity College, osm: w257374279, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead}, phases: [[1759, now, whole]], built: "the 1750s",
+   text: "The college's front on College Green, with Regent House over its gate.", wiki: "Trinity_College_Dublin"}
+- {id: exam-hall, name: Examination Hall, osm: w282778970, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1791, now, whole]], built: "1780s, after designs by William Chambers",
+   text: "The college's public theatre, facing its chapel across Parliament Square.", wiki: "Trinity_College_Dublin"}
+- {id: college-chapel, name: Chapel of Trinity College, osm: w257354063, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1798, now, whole]], built: "1787 to 1798, by William Chambers",
+   text: "The college chapel, a twin in its front to the Examination Hall.", wiki: "Trinity_College_Dublin"}
+- {id: leinster-house, name: Leinster House, osm: w231082843, turn: 270, rank: 1, evidence: standing, earlier: [Kildare House, 1766],
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead}, phases: [[1748, now, whole]], built: "1745 to 1748, by Richard Cassels",
+   text: "The town house of the Earl of Kildare, who chose the empty land south of the river and drew fashion after him. The Oireachtas, Ireland's parliament, has met here since 1922.", wiki: "Leinster_House"}
+- {id: mansion-house, name: Mansion House, osm: w230613106, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: lead}, phases: [[1710, now, whole]], built: "1710, the city's since 1715",
+   text: "The house of the Lord Mayor. The first Dáil met in its Round Room on 21 January 1919 and declared Ireland independent.", wiki: "Mansion_House,_Dublin"}
+- {id: st-anns, name: St Ann's Church, osm: w230612993, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 18, depth: 36, height: 14, facade: true}, phases: [[1720, now, whole]], built: "1720, its front 1868",
+   text: "The parish church of the new streets laid out by Joshua Dawson, who gave his name to Dawson Street.", wiki: "St._Ann's_Church,_Dawson_Street"}
+- {id: newman-house, name: Newman House, osm: w275478032, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1739, now, whole]], built: "1738, by Richard Cassels",
+   text: "Two of the finest town houses on St Stephen's Green. The Catholic University, which John Henry Newman led, opened here in 1854, and James Joyce studied here.", wiki: "St_Stephen's_Green"}
+- {id: iveagh-house, name: Iveagh House, osm: w275480357, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1736, now, whole]], built: "1736, made one house by the Guinness family in the 1860s",
+   text: "Given to the state by Rupert Guinness in 1939. The Department of Foreign Affairs has it.", wiki: "Iveagh_House"}
+- {id: rotunda-hospital, name: Rotunda Hospital, osm: r3586976, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead, towers: [{at: [0, -18], side: 7, height: 30}]}, phases: [[1757, now, whole]], built: "1751 to 1757, by Richard Cassels",
+   text: "The first maternity hospital in the British Isles, founded by Bartholomew Mosse in 1745. The pleasure gardens behind it paid for it.", wiki: "Rotunda_Hospital"}
+- {id: rotunda, name: The Rotunda, osm: w250720712, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 24, height: 12, dome: 3}, phases: [[1767, now, whole]], built: "1764 to 1767",
+   text: "The round assembly room beside the hospital, which gave it its name. The Irish Volunteers were founded here in 1913.", wiki: "Rotunda_Hospital"}
+- {id: tyrone-house, name: Tyrone House, at: [53.35168, -6.25667], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 16, height: 15, style: brick, roof: slate}, phases: [[1740, now, whole]], built: "1740, by Richard Cassels",
+   text: "The first great stone town house north of the river. The Department of Education is in it.", wiki: "Tyrone_House"}
+- {id: charlemont-house, name: Charlemont House, osm: w357707494, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1763, now, whole]], built: "1763, by William Chambers",
+   text: "The house of Lord Charlemont at the head of Rutland Square. The Hugh Lane Gallery has been in it since 1933.", wiki: "Hugh_Lane_Gallery"}
+- {id: belvedere-house, name: Belvedere House, osm: w250734264, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: lead}, phases: [[1786, now, whole]], built: "1775 to 1786",
+   text: "A town house famous for its plasterwork, now part of Belvedere College, where James Joyce went to school.", wiki: "Belvedere_House"}
+- {id: powerscourt-house, name: Powerscourt House, osm: w40716172, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1774, now, whole]], built: "1771 to 1774",
+   text: "The town house of Viscount Powerscourt, of granite from his own estate. Its court has a glass roof and shops since 1981.", wiki: "Powerscourt_House,_Dublin"}
+- {id: royal-exchange, name: Royal Exchange, osm: w25631284, turn: 0, rank: 2, evidence: standing, earlier: [Royal Exchange, 1852],
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 15, top: 30, lantern: 3}]}, phases: [[1779, now, whole]], built: "1769 to 1779, by Thomas Cooley",
+   text: "The merchants' exchange at the top of Parliament Street, which the Wide Streets Commission laid out to frame it. It is the city hall since 1852.", wiki: "City_Hall,_Dublin"}
+- {id: custom-house, name: Custom House, osm: r610966, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 10, top: 38, lantern: 4}]},
+   phases: [[1791, 1921, whole], [1921, 1928, ruin, {kind: outline, height: 16, wall: travertine, roof: flat}], [1928, now, whole]], built: "1781 to 1791, by James Gandon",
+   text: "Gandon's first great building, set on reclaimed ground down the river. The IRA burned it on 25 May 1921, during the War of Independence. It was rebuilt in the 1920s.", wiki: "The_Custom_House,_Dublin"}
+- {id: four-courts, name: Four Courts, osm: w13871512, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, domes: [{at: [0, 8], diameter: 20, top: 44, lantern: 4}]},
+   phases: [[1802, 1922, whole], [1922, 1932, ruin, {kind: outline, height: 14, wall: travertine, roof: flat}], [1932, now, whole]], built: "1786 to 1802, by Thomas Cooley and James Gandon",
+   text: "The law courts on Inns Quay. Republicans against the Treaty held it in 1922. When the Free State's army shelled it on 28 June, the Civil War began. The Public Record Office in it blew up with centuries of papers. It was rebuilt by 1932.", wiki: "Four_Courts"}
+- {id: kings-inns, name: King's Inns, osm: r6054735, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 6, top: 30, lantern: 2}]}, phases: [[1816, now, whole]], built: "1800 to 1816, by James Gandon",
+   text: "The house of Ireland's barristers, Gandon's last great building.", wiki: "King's_Inns"}
+- {id: blue-coat, name: Blue Coat School, osm: w281875244, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1783, now, whole]], built: "1773 to 1783, by Thomas Ivory",
+   text: "The King's Hospital school, which moved here from Oxmantown Green. The Law Society has had it since 1975.", wiki: "Blackhall_Place"}
+- {id: casino-marino, name: Casino at Marino, at: [53.36640, -6.23100], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 16, depth: 16, height: 9, columns: 4, porch: [10, 3], colour: white, roof: flat}, phases: [[1775, now, whole]], built: "1759 to 1775, by William Chambers",
+   text: "A small garden house for Lord Charlemont that looks like one room but holds sixteen.", wiki: "Casino_at_Marino"}
+- {id: st-patricks-tower, name: St Patrick's Tower, at: [53.34262, -6.28140], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 45, cap: dome, stone: red}, phases: [[1757, now, whole]], built: "about 1757",
+   text: "A windmill of brick that drove a distillery, one of the tallest windmills in Europe when it was built.", wiki: "St_Patricks_Tower"}
+- {id: st-catherines, name: St Catherine's Church, at: [53.34305, -6.28040], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 34, height: 15, side: 9, top: 30, tip: none}, phases: [[1769, now, whole]], built: "1760 to 1769",
+   text: "Robert Emmet was hanged in front of it on Thomas Street on 20 September 1803, after his failed rising.", wiki: "St_Catherine's_Church,_Dublin_(Church_of_Ireland)"}
+- {id: newgate-1781, name: Newgate Prison, at: [53.34880, -6.27630], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 52, depth: 52, height: 12, courts: 1, wing: 9, colour: travertine, roof: flat}, phases: [[1781, 1893, whole]], built: "1773 to 1781",
+   text: "The city's prison on Green Street. Lord Edward FitzGerald died of his wounds in it in 1798.", wiki: "Newgate_Prison,_Dublin"}
+- {id: kilmainham-gaol, name: Kilmainham Gaol, osm: w41662413, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1796, now, whole]], built: "1796, enlarged in the 19th century",
+   text: "The county prison, which held Irish rebels from 1798 to 1923. Fourteen leaders of the Easter Rising were shot in its yard in May 1916.", wiki: "Kilmainham_Gaol"}
+- {id: casino-gardens-column, name: Phoenix Monument, at: [53.36013, -6.32584], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: column, height: 9, diameter: 1.2}, phases: [[1747, now, whole]], built: "1747, for Lord Chesterfield",
+   text: "A column with a phoenix on it, in the middle of the park's main avenue.", wiki: "Phoenix_Park"}
+- {id: magazine-fort, name: Magazine Fort, osm: w34886541, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat}, phases: [[1736, now, whole]], built: "1734 to 1736",
+   text: "A powder store in the Phoenix Park, on the hill where the Phoenix Lodge stood. Swift mocked it: 'Behold a proof of Irish sense: here Irish wit is seen, when nothing's left that's worth defence, we build a magazine.'", wiki: "Magazine_Fort"}
+- {id: aras, name: Áras an Uachtaráin, osm: w26636056, turn: 180, rank: 2, evidence: standing, earlier: [Viceregal Lodge, 1938],
+   shape: {kind: outline, height: 12, wall: plaster, roof: lead}, phases: [[1757, now, whole]], built: "1751 to 1757 as a ranger's house, the viceroys' from the 1780s",
+   text: "The house of the President of Ireland since 1938.", wiki: "Áras_an_Uachtaráin"}
+- {id: wellington-monument, name: Wellington Monument, osm: w40498842, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 62}, phases: [[1822, 1861, early, {kind: obelisk, height: 55}], [1861, now, whole]], built: "1817 to 1861, by Robert Smirke",
+   text: "The tallest obelisk in Europe, for the Duke of Wellington, who was born in Dublin. The obelisk stood from 1822, and for want of money it was finished only in 1861.", wiki: "Wellington_Monument,_Dublin"}
+- {id: st-georges, name: St George's Church, osm: w42239607, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 26, depth: 30, height: 15, side: 9, top: 61, tip: stages, portico: true}, phases: [[1813, now, whole]], built: "1802 to 1813, by Francis Johnston",
+   text: "The church of the new north side, with a spire of 61 metres after St Martin-in-the-Fields in London. The Duke of Wellington married in it in 1806, before it was finished.", wiki: "St._George's_Church,_Dublin"}
+- {id: gpo, name: General Post Office, osm: r289528, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead},
+   phases: [[1818, 1916, whole], [1916, 1929, ruin, {kind: outline, height: 15, wall: travertine, roof: flat}], [1929, now, whole]], built: "1814 to 1818, by Francis Johnston",
+   text: "On Easter Monday, 24 April 1916, Patrick Pearse read the Proclamation of the Irish Republic in front of it, and the rising was led from inside. Shelling burned it out by the Friday. It opened again in 1929.", wiki: "General_Post_Office,_Dublin"}
+- {id: nelsons-pillar, name: Nelson's Pillar, at: [53.34980, -6.26025], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: column, height: 41, diameter: 4}, phases: [[1809, 1966, whole]], built: "1808 to 1809",
+   text: "A column in the middle of Sackville Street with Admiral Nelson on top. Irish republicans blew it up on 8 March 1966, and the army removed the stump.", wiki: "Nelson's_Pillar"}
+- {id: pro-cathedral, name: St Mary's Pro-Cathedral, osm: w43981431, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 30, depth: 50, height: 18, columns: 6, porch: [24, 5], colour: white, roof: flat}, phases: [[1825, now, whole]], built: "1814 to 1825",
+   text: "The main Catholic church of the city, on a side street, as a Catholic cathedral was not welcome on the main street before Emancipation in 1829.", wiki: "St_Mary's_Pro-Cathedral"}
+- {id: pepper-canister, name: St Stephen's Church, osm: w51218691, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 30, height: 12, side: 7, top: 30, tip: lantern, portico: true}, phases: [[1824, now, whole]], built: "1821 to 1824",
+   text: "Known as the Pepper Canister for the shape of its top. It closes the view down Upper Mount Street from Merrion Square.", wiki: "St_Stephen's_Church,_Dublin"}
+- {id: st-francis-xavier, name: Church of St Francis Xavier, osm: w244948463, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 54, height: 16, columns: 4, porch: [14, 4], colour: white, roof: flat}, phases: [[1832, now, whole]], built: "1829 to 1832",
+   text: "The Jesuits' church on Gardiner Street, opened in the time of Catholic Emancipation.", wiki: "Saint_Francis_Xavier_Church,_Dublin"}
+- {id: royal-college-surgeons, name: Royal College of Surgeons, osm: w129750572, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1810, now, whole]], built: "1806 to 1810, enlarged 1827",
+   text: "In 1916 Michael Mallin and Constance Markievicz of the Citizen Army held it for the week, after they had dug in on St Stephen's Green.", wiki: "Royal_College_of_Surgeons_in_Ireland"}
+- {id: martello-sandymount, name: Sandymount Martello Tower, at: [53.32560, -6.20735], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: torreon, diameter: 13, height: 10, rings: 1}, phases: [[1804, now, whole]], built: "1804",
+   text: "One of the round gun towers built along the bay against a French landing that never came.", wiki: "Martello_tower"}
+- {id: poolbeg-lighthouse, name: Poolbeg Lighthouse, osm: w244344138, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 7, height: 20, cap: dome, stone: red}, phases: [[1767, now, whole]], built: "first lit in 1767, rebuilt in 1820",
+   text: "The light at the end of the Great South Wall, first lit by candles, and by oil from 1786.", wiki: "Poolbeg_Lighthouse"}
+- {id: pigeon-house, name: Pigeon House Fort, osm: w1108057994, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: travertine, roof: flat}, phases: [[1798, now, whole]], built: "a harbour hotel from 1795, a fort from 1798",
+   text: "Named for John Pidgeon, who kept a store at the end of the wall for its builders. It became a fort and then the site of the city's power stations.", wiki: "Pigeon_House"}
+- {id: dun-laoghaire-light, name: East Pier Lighthouse, at: [53.30242, -6.12705], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 12, cap: dome, stone: stone}, phases: [[1847, now, whole]], built: "1847",
+   text: "The light at the head of the East Pier of the harbour of Kingstown, now Dún Laoghaire.", wiki: "Dún_Laoghaire_Harbour"}
+
+# The 19th century
+- {id: kingsbridge, name: Kingsbridge Station, osm: w23007779, turn: 90, rank: 2, evidence: standing, earlier: [Kingsbridge Station, 1966],
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1846, now, whole]], built: "1845 to 1846, by Sancton Wood",
+   text: "The terminus of the Great Southern and Western Railway to Cork. It was renamed Heuston in 1966, for Seán Heuston, shot after the Rising.", wiki: "Heuston_station"}
+- {id: amiens-street, name: Amiens Street Station, osm: w271391926, turn: 270, rank: 3, evidence: standing, earlier: [Amiens Street Station, 1966],
+   shape: {kind: outline, height: 12, wall: travertine, roof: lead, towers: [{at: [0, -60], side: 6, height: 30}]}, phases: [[1844, now, whole]], built: "1844, by William Deane Butler",
+   text: "The terminus of the line to Drogheda and Belfast, with an Italian tower. It was renamed Connolly in 1966.", wiki: "Connolly_station"}
+- {id: broadstone, name: Broadstone Station, osm: w281880562, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead}, phases: [[1850, now, whole]], built: "1846 to 1850, by John Skipton Mulvany",
+   text: "The terminus of the Midland Great Western Railway, in an Egyptian style. Trains stopped in 1937.", wiki: "Dublin_Broadstone_railway_station"}
+- {id: westland-row, name: Westland Row Station, osm: w129217497, turn: 0, rank: 4, evidence: standing, earlier: [Westland Row, 1966],
+   shape: {kind: shed, width: 30, depth: 120, height: 12, spans: 1, face: stone}, phases: [[1834, now, whole]], built: "1834",
+   text: "The city end of the Dublin and Kingstown Railway, the first railway in Ireland.", wiki: "Dublin_Pearse_railway_station"}
+- {id: oconnell-tower, name: O'Connell Tower, at: [53.37180, -6.27820], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 51, cap: cone, stone: stone}, phases: [[1855, now, whole]], built: "1855",
+   text: "A round tower in the old Irish style over Daniel O'Connell's grave in Glasnevin Cemetery, which he founded in 1832 for people of every faith.", wiki: "Glasnevin_Cemetery"}
+- {id: curvilinear-range, name: Curvilinear Range, at: [53.37120, -6.27050], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: crystal, width: 120, depth: 12, height: 9}, phases: [[1869, now, whole]], built: "1843 to 1869, by Richard Turner",
+   text: "Glasshouses of curved iron in the Botanic Gardens.", wiki: "National_Botanic_Gardens_(Ireland)"}
+- {id: palm-house, name: Great Palm House, osm: w361285419, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: crystal, width: 40, depth: 24, height: 20}, phases: [[1884, now, whole]], built: "1884",
+   text: "The tall glasshouse of the Botanic Gardens, made in Paisley in Scotland.", wiki: "National_Botanic_Gardens_(Ireland)"}
+- {id: st-pauls-arran-quay, name: St Paul's Church, osm: w49793468, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 40, height: 14, side: 7, top: 40, tip: lantern, portico: true}, phases: [[1837, now, whole]], built: "1835 to 1837",
+   text: "A Catholic church on Arran Quay with a portico and bell tower facing the river.", wiki: "Dublin_quays"}
+- {id: adam-and-eve, name: Adam and Eve's, at: [53.34530, -6.27070], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: church, width: 22, depth: 40, height: 15, dome: {diameter: 10, top: 28, along: 0}}, phases: [[1834, now, whole]], built: "from 1834",
+   text: "The Franciscans' church on Merchant's Quay. In the penal times they said Mass behind a tavern called Adam and Eve.", wiki: "Adam_%26_Eve's_Church"}
+- {id: st-audoens-rc, name: St Audoen's Catholic Church, osm: w43316026, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 50, height: 20, columns: 4, porch: [16, 4], colour: white, roof: flat}, phases: [[1847, now, whole]], built: "1841 to 1847, its portico 1899",
+   text: "A large Catholic church beside the old St Audoen's, built for the crowded Liberties.", wiki: "St_Audoen's_Church,_Dublin_(Roman_Catholic)"}
+- {id: johns-lane, name: John's Lane Church, osm: w49921390, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 50, height: 22, side: 10, top: 61, tip: spire}, phases: [[1874, now, whole]], built: "1862 to 1874, by Edward Welby Pugin and George Ashlin",
+   text: "The church of Saints Augustine and John on Thomas Street, with the tallest spire in the city.", wiki: "John's_Lane_Church"}
+- {id: findlaters, name: Findlater's Church, osm: w231793851, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 30, height: 14, side: 6, top: 55, tip: spire}, phases: [[1864, now, whole]], built: "1864",
+   text: "A Presbyterian church on Parnell Square, paid for by the merchant Alexander Findlater.", wiki: "Abbey_Presbyterian_Church,_Dublin"}
+- {id: black-church, name: The Black Church, osm: w51954983, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 28, height: 13, side: 6, top: 35, tip: spire}, phases: [[1830, now, whole]], built: "1830, by John Semple",
+   text: "A church of dark stone. A story says that walking around it three times at midnight calls up the devil.", wiki: "St_Mary's,_Dublin_(chapel_of_ease)"}
+- {id: national-library, name: National Library, osm: w231082840, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead}, phases: [[1890, now, whole]], built: "1884 to 1890, by Thomas Newenham Deane",
+   text: "Its reading room under a dome appears in Joyce's Ulysses.", wiki: "National_Library_of_Ireland"}
+- {id: national-museum, name: National Museum, osm: w1029441205, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 18, top: 28, lantern: 2}]}, phases: [[1890, now, whole]], built: "1884 to 1890",
+   text: "The museum of archaeology, with the gold of prehistoric Ireland and finds from the Viking town.", wiki: "National_Museum_of_Ireland_–_Archaeology"}
+- {id: national-gallery, name: National Gallery, osm: r3101326, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: lead}, phases: [[1864, now, whole]], built: "1864, enlarged in 1903, 1968 and 2002",
+   text: "The national collection of art, on the lawn of Leinster House facing Merrion Square.", wiki: "National_Gallery_of_Ireland"}
+- {id: shelbourne, name: Shelbourne Hotel, osm: r17816371, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1824, 1865, whole, {kind: outline, height: 13, wall: brick, roof: lead}], [1867, now, whole]], built: "1824, rebuilt 1865 to 1867",
+   text: "The grand hotel on St Stephen's Green. The Constitution of the Irish Free State was drafted in one of its rooms in 1922.", wiki: "Shelbourne_Hotel"}
+- {id: oconnell-monument, name: O'Connell Monument, at: [53.34771, -6.25934], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 9, depth: 9, height: 12}, phases: [[1882, now, whole]], built: "1864 to 1882, by John Henry Foley",
+   text: "Daniel O'Connell, who won Catholic Emancipation, stands at the bridge end of the street named after him. Bullet holes of 1916 are still in its figures.", wiki: "O'Connell_Monument"}
+- {id: parnell-monument, name: Parnell Monument, at: [53.35259, -6.26148], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 17}, phases: [[1911, now, whole]], built: "1911, by Augustus Saint-Gaudens",
+   text: "Charles Stewart Parnell, leader of the fight for Home Rule, at the top of O'Connell Street.", wiki: "Parnell_Monument"}
+- {id: gaiety, name: Gaiety Theatre, osm: w230566032, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: lead}, phases: [[1871, now, whole]], built: "1871",
+   text: "The oldest theatre of the city still in use.", wiki: "Gaiety_Theatre,_Dublin"}
+- {id: iveagh-markets, name: Iveagh Markets, osm: w200451209, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: lead}, phases: [[1906, now, whole]], built: "1906",
+   text: "Covered markets that Lord Iveagh of the Guinness family gave to the Liberties, part of his clearing of slums.", wiki: "Iveagh_Markets"}
+- {id: guinness-storehouse, name: Guinness Storehouse, osm: w44597908, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 33, wall: brick, roof: flat}, phases: [[1902, now, whole]], built: "1902, in the brewery that Arthur Guinness leased in 1759",
+   text: "A fermentation house of the brewery on a steel frame, in the style of the Chicago School. Arthur Guinness took a lease of 9,000 years on the brewery at St James's Gate in 1759.", wiki: "Guinness_Storehouse"}
+- {id: jameson-chimney, name: Jameson Distillery Chimney, osm: w310207793, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 5, height: 56, cap: none, stone: red}, phases: [[1895, now, whole]], built: "1895",
+   text: "The chimney of the Jameson distillery in Smithfield, which made whiskey here from 1780 to 1971.", wiki: "Jameson_Distillery_Bow_St."}
+- {id: chq, name: Stack A, osm: w581158887, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: lead}, phases: [[1821, now, whole]], built: "1820 to 1821, by John Rennie",
+   text: "A tobacco and wine store on the Custom House Docks, on an iron frame. A banquet for 3,000 soldiers back from the Crimea was held in it in 1856.", wiki: "CHQ_Building"}
+- {id: point-depot, name: Point Depot, osm: w23722561, turn: 0, rank: 3, evidence: standing, earlier: [Point Depot, 2008],
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1878, 2008, whole, {kind: outline, height: 12, wall: brick, roof: lead}], [2010, now, whole]], built: "1878 as a goods depot, a hall from 1988, rebuilt in 2010",
+   text: "A railway goods shed at the end of North Wall Quay, which became the Point Theatre and is now the 3Arena.", wiki: "3Arena"}
+- {id: liberty-hall-old, name: Liberty Hall, at: [53.34855, -6.25535], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 18, height: 14, style: plaster, roof: slate}, phases: [[1912, 1958, whole]], built: "a hotel of the 1820s, the union's from 1912",
+   text: "The house of James Larkin's union in the lockout of 1913. The Proclamation was printed in it in 1916, and the gunboat Helga shelled it in the Rising.", wiki: "Liberty_Hall"}
+- {id: boland-mill, name: Boland's Mill, at: [53.34060, -6.23820], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 25, height: 22, style: brick, roof: slate}, phases: [[1830, now, whole]], built: "1830s, its silos 1940s",
+   text: "A flour mill on the Grand Canal Dock. Éamon de Valera's battalion held it and the land around it in 1916.", wiki: "Boland's_Mills"}
+
+# The 20th century and today
+- {id: government-buildings, name: Government Buildings, osm: w231082849, turn: 90, rank: 2, evidence: standing, earlier: [Royal College of Science, 1922],
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 14, top: 34, lantern: 3}]}, phases: [[1922, now, whole]], built: "1904 to 1922, by Aston Webb",
+   text: "Built for the Royal College of Science, opened by King George V in 1911. The new state's government moved in at once in 1922, and the Taoiseach's office is here.", wiki: "Government_Buildings"}
+- {id: croke-park, name: Croke Park, at: [53.36070, -6.25150], turn: 15, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 200, height: 40, field: [145, 88], roof: true},
+   phases: [[1913, 1995, whole, {kind: stadium, length: 210, width: 170, height: 12, field: [145, 88]}], [1995, now, whole]], built: "the GAA's from 1913, rebuilt 1991 to 2005",
+   text: "The ground of the Gaelic Athletic Association. On 21 November 1920, Bloody Sunday, British forces shot into the crowd at a football match and killed fourteen people. It holds 82,300 today.", wiki: "Croke_Park"}
+- {id: lansdowne, name: Aviva Stadium, at: [53.33520, -6.22830], turn: 0, rank: 2, evidence: standing, earlier: [Lansdowne Road, 2010],
+   shape: {kind: stadium, length: 200, width: 170, height: 45, field: [120, 70], roof: true},
+   phases: [[1872, 2007, whole, {kind: stadium, length: 170, width: 120, height: 14, field: [120, 70]}], [2010, now, whole]], built: "a ground from 1872, rebuilt 2007 to 2010",
+   text: "Lansdowne Road, a ground for rugby and football, rebuilt with a curved roof of glass.", wiki: "Aviva_Stadium"}
+- {id: busaras, name: Busáras, osm: w318097724, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: glass, roof: flat}, phases: [[1953, now, whole]], built: "1945 to 1953, by Michael Scott",
+   text: "The central bus station, the first modern building of the new state, with a roof that seems to float.", wiki: "Busáras"}
+- {id: liberty-hall, name: Liberty Hall, osm: w42266091, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 59, wall: glass, roof: flat}, phases: [[1965, now, whole]], built: "1961 to 1965",
+   text: "The union's tower of 16 storeys, for many years the tallest building in Ireland.", wiki: "Liberty_Hall"}
+- {id: oconnell-bridge-house, name: O'Connell Bridge House, osm: w903225744, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 44, wall: concrete, roof: flat}, phases: [[1965, now, whole]], built: "1965",
+   text: "An office block at the bridge, among the first that broke the city's skyline of the 1960s.", wiki: "O'Connell_Bridge"}
+- {id: central-bank, name: Central Bank, osm: r3375620, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 45, wall: concrete, roof: flat}, phases: [[1978, now, whole]], built: "1972 to 1978, by Sam Stephenson",
+   text: "Floors hung from two concrete cores. It was built taller than its permit allowed, and the top was finished only after a dispute.", wiki: "Central_Bank_of_Ireland"}
+- {id: civic-offices, name: Civic Offices, osm: w332433743, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[1986, now, whole]], built: "1986 and 1994",
+   text: "The city council's offices on Wood Quay, where a Viking town of houses, streets and quays was dug up from 1962. Twenty thousand people marched in 1978 to save it, and the offices were built over it all the same.", wiki: "Wood_Quay"}
+- {id: berkeley-library, name: Berkeley Library, osm: w43148943, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[1967, now, whole]], built: "1967, by Paul Koralek",
+   text: "A library of concrete in Trinity's Fellows' Square, one of the best buildings of its time in Ireland.", wiki: "Library_of_Trinity_College_Dublin"}
+- {id: campanile, name: Campanile, osm: w44075420, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 9, height: 30, steps: 2, stone: true}, phases: [[1853, now, whole]], built: "1853, by Charles Lanyon",
+   text: "The bell tower in the middle of Trinity's Front Square, over the spot thought to be the centre of All Hallows.", wiki: "Trinity_College_Dublin"}
+- {id: museum-building, name: Museum Building, osm: w29270007, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: lead}, phases: [[1857, now, whole]], built: "1853 to 1857, by Deane and Woodward",
+   text: "Trinity's building in the Venetian style that John Ruskin praised, with skeletons of the great Irish deer inside.", wiki: "Trinity_College_Dublin"}
+- {id: spire, name: Spire of Dublin, osm: w96578181, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 3, height: 120, cap: cone, stone: white}, phases: [[2003, now, whole]], built: "2002 to 2003, by Ian Ritchie",
+   text: "A needle of steel 120 metres high, where Nelson's Pillar stood.", wiki: "Spire_of_Dublin"}
+- {id: convention-centre, name: Convention Centre, osm: w60270053, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 45, wall: glass, roof: flat}, phases: [[2010, now, whole]], built: "2010, by Kevin Roche",
+   text: "A conference centre on North Wall Quay with a tilted drum of glass over its front.", wiki: "Convention_Centre_Dublin"}
+- {id: bord-gais, name: Bord Gáis Energy Theatre, osm: w52201224, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2010, now, whole]], built: "2010, by Daniel Libeskind",
+   text: "A theatre on the Grand Canal Dock with a front of glass and steel.", wiki: "Bord_Gáis_Energy_Theatre"}
+- {id: capital-dock, name: Capital Dock, osm: w753585705, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 79, wall: glass, roof: flat}, phases: [[2018, now, whole]], built: "2018",
+   text: "The tallest building in the Republic of Ireland when it was finished, at the mouth of the Grand Canal Dock.", wiki: "Capital_Dock"}
+- {id: samuel-beckett-bridge, name: Samuel Beckett Bridge, at: [53.34732, -6.24127], turn: 5, rank: 2, evidence: standing, base: low,
+   shape: {kind: hanging, length: 120, side: 0, width: 18, deck: 5, height: 48, stayed: true, leaning: true}, phases: [[2009, now, whole]], built: "2009, by Santiago Calatrava",
+   text: "A bridge held by cables from a curved pylon like a harp lying on its side. It swings open for ships.", wiki: "Samuel_Beckett_Bridge"}
+- {id: jeanie-johnston, name: Jeanie Johnston, at: [53.34780, -6.24560], turn: 90, rank: 4, evidence: standing, base: low,
+   shape: {kind: ship, width: 8, depth: 45, height: 4, masts: 3}, phases: [[2003, now, whole]], built: "2002, a copy of a ship of 1847",
+   text: "A copy of a barque that carried emigrants from the Great Famine to America. It is moored as a museum.", wiki: "Jeanie_Johnston"}
+- {id: famine-memorial, name: Famine Memorial, at: [53.34815, -6.24760], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 3}, phases: [[1997, now, whole]], built: "1997, by Rowan Gillespie",
+   text: "Gaunt figures walking to the ships on Custom House Quay, in memory of the Great Famine of 1845 to 1852.", wiki: "Famine_Memorial_(Dublin)"}
+- {id: poolbeg-chimneys, name: Poolbeg Generating Station, osm: w50257132, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: power, width: 50, depth: 140, height: 30, top: 207, chimneys: [[0, -60], [0, -20]]}, phases: [[1971, 1978, whole, {kind: power, width: 50, depth: 140, height: 30, top: 207, chimneys: [[0, -60]]}], [1978, now, whole]], built: "1971 and 1978",
+   text: "A power station on the Poolbeg peninsula with two chimneys of 207 metres, seen from all over the city and the bay.", wiki: "Poolbeg_Generating_Station"}
+- {id: pigeon-house-station, name: Pigeon House Power Station, at: [53.34010, -6.19300], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: power, width: 40, depth: 80, height: 22, top: 50, chimneys: [[0, 25]]}, phases: [[1903, now, whole]], built: "1903",
+   text: "The first power station of the city. It closed in 1976 and stands empty.", wiki: "Pigeon_House"}
+- {id: war-memorial, name: Irish National War Memorial Gardens, at: [53.34398, -6.31703], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 6, depth: 2, height: 2.5}, phases: [[1938, now, whole]], built: "1930s, by Edwin Lutyens",
+   text: "Gardens in memory of the 49,400 Irish soldiers who died in the First World War, laid out by veterans of both sides of the Irish wars.", wiki: "Irish_National_War_Memorial_Gardens"}
+- {id: fusiliers-arch, name: Fusiliers' Arch, at: [53.33900, -6.26110], turn: 315, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 3, height: 10, openings: 1}, phases: [[1907, now, whole]], built: "1907",
+   text: "The gate of St Stephen's Green at the top of Grafton Street, for the Royal Dublin Fusiliers who died in the Boer War.", wiki: "Fusiliers'_Arch"}
