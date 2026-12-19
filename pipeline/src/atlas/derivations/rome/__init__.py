@@ -47,9 +47,7 @@ def rome(record: SourceRecord, _files, data_dir: Path, release: str) -> list[Vec
 
 def rasters(data_dir: Path, tiles: tuple[str, ...] = tinitaly.ROME) -> Iterator[ground.Raster]:
     """The tiles of TINITALY around a city, Rome unless others are named."""
-    for file in city.lock(tinitaly.SOURCE_ID).files:
-        if file.name.removesuffix("_s10.zip") not in tiles:
-            continue
+    for file in tinitaly.of(city.lock(tinitaly.SOURCE_ID).files, tiles):
         with rasterio.open(tinitaly.tile(raw_path(data_dir, file.sha256), file.name)) as source:
             data = source.read(1).astype(float)
             yield ground.Raster(np.where(data == source.nodata, np.nan, data), source.transform, tinitaly.CRS, 10)

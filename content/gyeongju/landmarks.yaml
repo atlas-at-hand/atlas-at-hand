@@ -1,0 +1,487 @@
+# The landmarks of Gyeongju, with the recipe each one is drawn from (web/src/city/landmarks.ts, gyeongju.ts, kyoto.ts and
+# beijing.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands
+# come from OpenStreetMap and the open data of the Korea Heritage Service. The tombs are Nara's `kofun` with `dome`: a
+# smooth mound under grass, `diameter` across and `height` high, on kerb stones `kerb` high where the tomb has them, and
+# the ground under each is made level. The pagodas of stone are `seoktap` and Cheomseongdae is `cheomseong` (gyeongju.ts),
+# the wooden pagodas and the temple halls of Silla are Kyoto's `tou` and `kondo`, and the halls of the Joseon and today are
+# Beijing's `dian` and `gatehouse` under grey tiles, as in Seoul. Sizes are published ones where a source gives them,
+# else estimates from plans and photographs, and `built` says which. The halls of Hwangnyongsa and Sacheonwangsa stand
+# where the digs found them, and their look above the ground is a reconstruction. Halls face south (turn 180), and those of
+# Silla 3 degrees east of it, as the digs found them; Cheomseongdae is turned 19 degrees.
+
+# The tombs in the town: Daereungwon and the groups around it
+- {id: hwangnamdaechong-south, name: Hwangnamdaechong, at: [35.83877, 129.21193], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: kofun, length: 80, diameter: 80, height: 23, dome: true},
+   phases: [[430, 1973, grass], [1976, now, grass]],
+   built: "the 5th century; dug from 1973 to 1975 and heaped up again. Each mound's width is a guess from the 120 by 80 metres of the pair",
+   text: "The largest tomb of Silla, two mounds joined in a gourd. The south mound held a man of about 60, perhaps King Naemul or King Nulji.", wiki: ko:황남대총}
+- {id: hwangnamdaechong-north, name: "Hwangnamdaechong, north mound", at: [35.83913, 129.21193], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 80, diameter: 80, height: 22, dome: true},
+   phases: [[460, 1973, grass], [1976, now, grass]],
+   built: "the 5th century, after the south mound",
+   text: "The north mound held a woman, named by a silver belt marked 'belt of the lady', and a gold crown.", wiki: ko:황남대총}
+- {id: cheonmachong, name: Cheonmachong, at: [35.83859, 129.21050], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 47, diameter: 47, height: 12.7, dome: true},
+   phases: [[500, 1973, grass], [1976, now, grass]],
+   built: "the 5th or 6th century; dug in 1973 and rebuilt with a hall inside",
+   text: "Tomb 155, a wooden chamber under a heap of river stones and earth. It gave 11,500 objects, among them a gold crown and a saddle flap painted with a flying white horse, which named it.", wiki: Cheonmachong}
+- {id: michu-tomb, name: Tomb of King Michu, at: [35.83706, 129.21340], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 56.7, diameter: 56.7, height: 12.4, dome: true},
+   phases: [[450, now, grass]], built: "the 5th or 6th century; tradition gives it to Michu, who reigned 262 to 284",
+   text: "Tomb 106, in its own wall in the park. The park takes its name, the great tombs, from the line of the Samguk sagi that buried Michu at Daereung.", wiki: ko:미추왕릉}
+- {id: geomchong, name: Geomchong, at: [35.83744, 129.21193], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 27, diameter: 27, height: 6, dome: true},
+   phases: [[500, now, grass]], built: "the 5th or 6th century. Its size is taken from its outline, its height is a guess",
+   text: "The 'sword tomb', named for a sword found when it was dug into.", wiki: Daereungwon}
+- {id: bonghwangdae, name: Bonghwangdae, at: [35.84128, 129.21064], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 82, diameter: 82, height: 22, dome: true},
+   phases: [[480, now, grass]], built: "the 5th or 6th century, never dug",
+   text: "Tomb 125, the largest single mound of Gyeongju, 230 metres around. Many give it to King Jabi. Old trees grow on its slopes.", wiki: ko:대릉원}
+- {id: geumgwanchong, name: Geumgwanchong, at: [35.84113, 129.20980], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: kofun, length: 50, diameter: 50, height: 13, dome: true},
+   phases: [[500, 1921, grass]], built: "about 500; found in 1921 when a house was built on it",
+   text: "The 'gold crown tomb', which gave the first gold crown of Silla to be found, dug in four days. A sword in it names 'King Isaji', the only name found in such a tomb.", wiki: Geumgwanchong}
+- {id: seobongchong, name: Seobongchong, at: [35.84090, 129.20929], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: kofun, length: 46.7, diameter: 46.7, height: 9, dome: true},
+   phases: [[500, 1926, grass]], built: "the 5th or 6th century; its height is a guess",
+   text: "Its earth was being taken for a railway shed when it was dug in 1926, with the crown prince of Sweden watching, and gave a gold crown with phoenixes.", wiki: ko:대릉원}
+- {id: naemul-tomb, name: Tomb of King Naemul, at: [35.83256, 129.21721], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 22, diameter: 22, height: 5.5, dome: true, kerb: 0.5},
+   phases: [[600, now, grass]], built: "probably the 6th or 7th century; tradition gives it to Naemul, who reigned 356 to 402",
+   text: "A small round mound with a ring of stones at its foot, south-west of Gyerim. A tomb with a stone chamber like this one does not fit a king of the 4th century.", wiki: ko:내물왕릉}
+
+# Wolseong, Gyerim and Cheomseongdae
+- {id: cheomseongdae, name: Cheomseongdae, osm: w382132601, turn: 161, rank: 1, evidence: standing,
+   shape: {kind: cheomseong, base: 5.35, diameter: 4.93, top: 2.85, height: 9.17},
+   phases: [[633, now, whole]], built: "under Queen Seondeok, 632 to 647, by one record in 633",
+   text: "A bottle of 27 courses of granite under a frame of beams, the oldest observatory standing in East Asia. Its window faces south.", wiki: Cheomseongdae}
+- {id: seokbinggo, name: Seokbinggo, at: [35.83278, 129.22361], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 14, depth: 26, height: 5, top: 0.45},
+   phases: [[1741, now, whole]], built: "1738 in wood on another spot of Wolseong, rebuilt here in stone in 1741. The size of its mound is an estimate",
+   text: "An ice house: a stone vault 18.8 metres long, half under the ground, with three vents in its roof of earth. It is the only building standing on Wolseong.", wiki: Gyeongju_Seokbinggo}
+- {id: gyerim-stele, name: Gyerim, at: [35.83290, 129.21880], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 3.6, depth: 3.6, height: 5, roof: pyramid, tiles: grey, walls: red, terrace: [0.5, 1, 0.5]},
+   phases: [[1803, now, whole]], built: "1803",
+   text: "The wood where, in legend, Kim Al-ji, forefather of the Kim kings, was found in a golden box. A stone of 1803 tells the story in this small pavilion.", wiki: Gyerim}
+- {id: donggung-hall-1, name: Donggung, at: [35.83505, 129.22592], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: dian, width: 15, depth: 10, height: 9, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 1]},
+   phases: [[679, 935, whole], [1980, now, whole]], built: "679; rebuilt in 1980 on its foundation stones",
+   text: "The palace of the crown prince, on the west bank of Wolji, the pond of 674. Three of its 26 halls stand again, where the dig of 1975 found them.", wiki: Donggung_Palace_and_Wolji_Pond}
+- {id: donggung-hall-3, name: "Donggung, pavilion on the pond", at: [35.83468, 129.22585], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 9, depth: 9, height: 8, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 0.5]},
+   phases: [[679, 935, whole], [1980, now, whole]], built: "679; rebuilt in 1980. Its size is an estimate",
+   text: "One of the three halls rebuilt on the bank, on building site 3.", wiki: Donggung_Palace_and_Wolji_Pond}
+- {id: donggung-hall-5, name: "Donggung, south pavilion", at: [35.83430, 129.22590], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 9, depth: 9, height: 8, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 0.5]},
+   phases: [[679, 935, whole], [1980, now, whole]], built: "679; rebuilt in 1980. Its size is an estimate",
+   text: "The southern hall rebuilt on the bank of the pond, on building site 5.", wiki: Donggung_Palace_and_Wolji_Pond}
+- {id: woljeonggyo-north, name: Woljeonggyo, at: [35.82960, 129.21814], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: gatehouse, width: 13, depth: 10, base: 2, height: 15, hall: [11, 8], tiles: grey, walls: red, upper: red, arches: 1, eaves: 2},
+   phases: [[760, 1300, whole], [2018, now, whole]], built: "760; the bridge rebuilt from 2008 to 2013 and its gate towers by 2018. The gates' size is an estimate",
+   text: "A roofed bridge on four stone piers over the Namcheon, south-west of Wolseong, built in 760 and lost under the Joseon. It was rebuilt 66 metres long on the dug piers, with a gate tower at each end.", wiki: Woljeonggyo}
+- {id: woljeonggyo-south, name: "Woljeonggyo, south gate", at: [35.82892, 129.21814], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 13, depth: 10, base: 2, height: 15, hall: [11, 8], tiles: grey, walls: red, upper: red, arches: 1, eaves: 2},
+   phases: [[760, 1300, whole], [2018, now, whole]], built: "760; rebuilt by 2018",
+   text: "The gate tower at the south end of the bridge, which holds a display on the bridge.", wiki: Woljeonggyo}
+
+# Hwangnyongsa and Bunhwangsa
+- {id: hwangnyongsa-pagoda, name: Nine-storey pagoda of Hwangnyongsa, at: [35.83650, 129.23250], turn: 177, rank: 1, evidence: excavated,
+   shape: {kind: tou, side: 22.4, height: 80, storeys: 9, walls: red, cover: tiles},
+   phases: [[645, 1238, whole]], built: "645, of wood; burned by the Mongols in 1238. Its height is given as about 68 or 80 metres",
+   text: "The highest building of East Asia in its time, raised under Queen Seondeok so that nine neighbouring peoples would submit. Its foundation stones lie where it stood.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-hall, name: Hwangnyongsa, at: [35.83700, 129.23247], turn: 177, rank: 2, evidence: excavated,
+   shape: {kind: kondo, width: 47, depth: 17, height: 20, roof: hip, cover: tiles, walls: red, base: 1.5},
+   phases: [[584, 1238, whole]], built: "begun 553, its main hall finished in 584; burned in 1238",
+   text: "The largest temple of Silla, begun where a palace was planned after a yellow dragon was seen there. The main hall of nine bays held a Buddha cast in 574, and the temple burned with everything in it when the Mongols came.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-east-hall, name: "Hwangnyongsa, east hall", at: [35.83703, 129.23310], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 27, depth: 14, height: 15, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[584, 1238, whole]], built: "late 6th century. Its size is an estimate",
+   text: "One of the two halls beside the main hall, found in the digs from 1976.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-west-hall, name: "Hwangnyongsa, west hall", at: [35.83697, 129.23184], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 27, depth: 14, height: 15, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[584, 1238, whole]], built: "late 6th century. Its size is an estimate",
+   text: "The hall west of the main hall.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-lecture, name: "Hwangnyongsa, lecture hall", at: [35.83758, 129.23243], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 50, depth: 18, height: 16, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[600, 1238, whole]], built: "about 600. Its size is an estimate",
+   text: "The hall at the north end of the temple's axis, where the monks were taught.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-gate, name: "Hwangnyongsa, middle gate", at: [35.83598, 129.23253], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: kondo, width: 20, depth: 10, height: 16, roof: hip, cover: tiles, walls: red, base: 1, storeys: 2, gate: true},
+   phases: [[569, 1238, whole]], built: "about 569, when the walls were finished. Its size is an estimate",
+   text: "The gate in front of the pagoda. The temple's buildings stood in one line from the south gate to the lecture hall.", wiki: Hwangnyongsa}
+- {id: hwangnyongsa-museum, name: Hwangnyongsa History and Culture Hall, at: [35.83854, 129.23101], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 55, depth: 30, height: 11, style: concrete},
+   phases: [[2016, now, whole]], built: "2016. Its size is an estimate from its floor area of 2,865 square metres on two floors",
+   text: "A museum beside the temple site, with a model of the nine-storey pagoda a tenth of its size.", wiki: Hwangnyongsa}
+- {id: bunhwangsa-pagoda, name: Bunhwangsa, osm: w1421237327, turn: 177, rank: 1, evidence: standing,
+   shape: {kind: seoktap, base: 13, height: 9.3, storeys: 9, brick: true, standing: 3},
+   phases: [[634, 1592, whole, {kind: seoktap, base: 13, height: 27, storeys: 9, brick: true}], [1592, now, whole]],
+   built: "634; perhaps broken in the Imjin War, repaired in 1915. Its first height is a guess",
+   text: "The oldest dated pagoda of Silla, of dark stone cut like bricks, with a lion at each corner of its base. Three of its seven or nine storeys stand.", wiki: Bunhwangsa}
+
+# Gyochon and the Joseon town
+- {id: hyanggyo, name: Gyeongju Hyanggyo, at: [35.83118, 129.21718], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 13, depth: 9, height: 8, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]},
+   phases: [[1492, 1592, whole], [1600, now, whole]], built: "rebuilt 1492, burned in the Imjin War, its shrine hall rebuilt in 1600. Its size is an estimate",
+   text: "The Confucian school of the town, on what is held as the site of the national academy of Silla, founded in 682.", wiki: Gyeongju_Hyanggyo}
+- {id: hyangilmun, name: Hyangilmun, at: [35.84760, 129.21375], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 14, depth: 9, base: 5, height: 12, hall: [11, 6], tiles: grey, walls: red, arches: 1},
+   phases: [[1378, 1912, whole], [2018, now, whole]], built: "the walls 1378, rebuilt after 1592; the gate pulled down after 1912 and rebuilt in 2018 with 324 metres of the east wall",
+   text: "The east gate of the walled town of the Goryeo and the Joseon, which had four gates.", wiki: Gyeongjueupseong}
+- {id: jingnyemun, name: Jingnyemun, at: [35.84475, 129.21055], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 14, depth: 9, base: 5, height: 12, hall: [11, 6], tiles: grey, walls: red, arches: 1},
+   phases: [[1378, 1912, whole]], built: "1378; pulled down after 1912. Its place is taken from old maps",
+   text: "The south gate of the walled town.", wiki: Gyeongjueupseong}
+- {id: mangmimun, name: Mangmimun, at: [35.84735, 129.20735], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 14, depth: 9, base: 5, height: 12, hall: [11, 6], tiles: grey, walls: red, arches: 1},
+   phases: [[1378, 1912, whole]], built: "1378; pulled down after 1912. Its place is taken from old maps",
+   text: "The west gate of the walled town.", wiki: Gyeongjueupseong}
+- {id: gongjinmun, name: Gongjinmun, at: [35.85000, 129.21055], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 14, depth: 9, base: 5, height: 12, hall: [11, 6], tiles: grey, walls: red, arches: 1},
+   phases: [[1378, 1912, whole]], built: "1378; pulled down after 1912. Its place is taken from old maps",
+   text: "The north gate of the walled town, which the city plans to build again.", wiki: Gyeongjueupseong}
+- {id: donggyeonggwan, name: Donggyeonggwan, at: [35.84556, 129.21194], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 8, height: 8, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 1]},
+   phases: [[1786, now, whole]], built: "about 1786, moved a little in 1952. Its size is an estimate from its 5 by 3 bays",
+   text: "The west wing of the guesthouse of the town, where officials from the capital stayed. The hall for the king's tablets between its wings is lost.", wiki: ko:동경관}
+- {id: bell-pavilion-old, name: Bell pavilion of the Divine Bell, at: [35.84040, 129.21110], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 8, depth: 8, height: 9, roof: hip, tiles: grey, walls: red, terrace: [0.5, 1, 0.5]},
+   phases: [[1507, 1915, whole]], built: "1506 to 1507; its place below Bonghwangdae is approximate",
+   text: "The Divine Bell of King Seongdeok hung here, outside the south gate of the town, until it went to the museum in 1915.", wiki: Bell_of_King_Seongdeok}
+- {id: bell-pavilion, name: Divine Bell of King Seongdeok, at: [35.82958, 129.22793], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 9, height: 9, roof: hip, tiles: grey, walls: red, terrace: [0.6, 1, 0.5]},
+   phases: [[1975, now, whole]], built: "cast in 771, in this pavilion since 1975",
+   text: "The largest bronze bell of Korea, 3.66 metres high and 18.9 tonnes, cast for Bongdeoksa. It is also called the Emille bell.", wiki: Bell_of_King_Seongdeok}
+- {id: museum, name: Gyeongju National Museum, osm: w477216516, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: tiles},
+   phases: [[1975, now, whole]], built: "1975",
+   text: "The museum of Silla, moved here from the old town in 1975. Its first building, under a tiled roof, is now the Silla History Hall.", wiki: Gyeongju_National_Museum}
+- {id: museum-wolji, name: Wolji Hall, osm: w477216518, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: concrete, roof: tiles},
+   phases: [[1982, now, whole]], built: "1982, by Kim Swoo-geun",
+   text: "The hall of the museum for the finds from the pond of Donggung.", wiki: Gyeongju_National_Museum}
+- {id: museum-art, name: Silla Art Hall, osm: w477216515, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat},
+   phases: [[2002, now, whole]], built: "2002",
+   text: "The hall of the museum for the Buddhist art of Silla.", wiki: Gyeongju_National_Museum}
+- {id: old-station, name: Gyeongju Culture Hall 1918, osm: w560878472, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles},
+   phases: [[1936, now, whole]], built: "1936; the station closed in 2021 and became a hall for culture in 2022",
+   text: "The station of the town from 1936, under a roof shaped like a hanok's, on the lines that came in 1918. The trains moved out of the old town in December 2021.", earlier: [Gyeongju station, 2022], wiki: Gyeongju_station_(1918–2021)}
+
+# West of the town: Oreung, Najeong and the shrines
+- {id: oreung, name: Oreung, at: [35.82307, 129.20846], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 30, diameter: 30, height: 7.9, dome: true},
+   phases: [[400, now, grass]], built: "mounds like these are no older than the 4th century. Its diameter is a guess",
+   text: "Five tombs held as those of the founder Bak Hyeokgeose, his queen Aryeong and three early kings. None has been dug. The largest is drawn here.", wiki: Oreung}
+- {id: sungdeokjeon, name: Sungdeokjeon, at: [35.82222, 129.20944], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 11, depth: 7, height: 7, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 1]},
+   phases: [[1429, 1592, whole], [1600, now, whole]], built: "1429, rebuilt 1600. Its size is an estimate",
+   text: "The shrine of Bak Hyeokgeose south of Oreung, where the Bak clan holds rites in spring and autumn.", wiki: ko:경주_숭덕전}
+- {id: najeong, name: Najeong, at: [35.81588, 129.21263], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 20, depth: 20, height: 9, roof: pyramid, tiles: grey, walls: red, terrace: [0.6, 1, 1]},
+   phases: [[500, 935, whole]], built: "about 500 over the filled well, rebuilt in 679. Its look above the ground is a guess",
+   text: "The well where, in legend, Bak Hyeokgeose came from an egg in 57 BCE. Digs found an eight-sided building of about 20 metres over it, perhaps the shrine of 487.", wiki: Najeong_Well}
+- {id: poseokjeong, name: Poseokjeong, at: [35.80724, 129.21283], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 10.3, depth: 5, height: 0.3, dry: true},
+   phases: [[880, now, whole]], built: "probably under King Heongang, 875 to 886",
+   text: "A curving channel of 63 granite blocks, where cups of wine floated at feasts. King Gyeongae was here when Gyeon Hwon took the capital in 927 and killed him.", wiki: Poseokjeong}
+- {id: changnimsa-pagoda, name: Changnimsa pagoda, at: [35.81029, 129.21606], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: seoktap, base: 3.8, height: 6.98, storeys: 3},
+   phases: [[855, 1824, whole], [1824, 1976, ruin], [1976, now, whole]], built: "about 855; broken in 1824, set up again in 1976 with many new stones. Its base width is an estimate",
+   text: "The largest pagoda of Namsan, with the eight guardians on its base.", wiki: ko:경주_남산_창림사지_삼층석탑}
+
+# Namsan
+- {id: samneung-west, name: Samneung, at: [35.79742, 129.20870], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 18, diameter: 18, height: 5.4, dome: true},
+   phases: [[700, now, grass]], built: "Silla; its date and its size, from a sign of the city, are uncertain",
+   text: "Three tombs in a row in the pines at the west foot of Namsan, held as those of the kings Adalla, Sindeok and Gyeongmyeong, who lived 700 years apart.", wiki: ko:배동_삼릉}
+- {id: samneung-middle, name: "Samneung, middle tomb", at: [35.79745, 129.20906], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 18, diameter: 18, height: 5.8, dome: true},
+   phases: [[700, now, grass]], built: "Silla; looted in 1953 and 1963 and then examined",
+   text: "Its stone chamber has a band of painted panels in red, yellow, white and blue.", wiki: ko:배동_삼릉}
+- {id: samneung-east, name: "Samneung, east tomb", at: [35.79748, 129.20942], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 16, diameter: 16, height: 4.5, dome: true},
+   phases: [[700, now, grass]], built: "Silla",
+   text: "The smallest of the three tombs.", wiki: ko:배동_삼릉}
+- {id: gyeongae-tomb, name: Tomb of King Gyeongae, at: [35.79611, 129.20837], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 12, diameter: 12, height: 4.2, dome: true},
+   phases: [[927, now, grass]], built: "held as the tomb of Gyeongae, killed in 927",
+   text: "The smallest tomb of a Silla king, at the mouth of the Samneung valley.", wiki: ko:경애왕릉}
+- {id: jima-tomb, name: Tomb of King Jima, at: [35.80433, 129.21146], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 12, diameter: 12, height: 3.4, dome: true},
+   phases: [[600, now, grass]], built: "later than early Silla, from its form; its diameter comes from its 38 metres around",
+   text: "Held as the tomb of Jima, who reigned 112 to 134, on a slope of Namsan.", wiki: ko:지마왕릉}
+- {id: ilseong-tomb, name: Tomb of King Ilseong, at: [35.81376, 129.22171], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 15, diameter: 15, height: 5.3, dome: true, kerb: 0.5},
+   phases: [[600, now, grass]], built: "a stone chamber of Silla; held as the tomb of Ilseong, who reigned 134 to 154",
+   text: "A round mound with a kerb of field stones at the north-west foot of Namsan.", wiki: ko:경주_일성왕릉}
+- {id: samneung-buddha, name: Seated Buddha of Samneung valley, at: [35.79534, 129.21822], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4.5},
+   phases: [[800, now, whole]], built: "the 8th or 9th century, set up again in 1923. Its height is an estimate",
+   text: "A granite Buddha on an eight-sided lotus seat on the ridge of the valley, one of about 80 Buddhas on Namsan.", wiki: ko:경주_남산_삼릉계_석조여래좌상}
+- {id: yongjangsa-pagoda, name: Yongjangsa pagoda, at: [35.78094, 129.22307], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: seoktap, base: 2.1, height: 4.3, storeys: 3},
+   phases: [[850, now, whole]], built: "late Unified Silla; it fell and was set up again in 1922",
+   text: "It stands on a peak of rock above the valley, so the whole mountain is its lower base. The writer Kim Si-seup lived at the temple below.", wiki: ko:경주_남산_용장사곡_삼층석탑}
+- {id: yongjangsa-buddha, name: Seated Buddha of Yongjangsa, at: [35.77857, 129.22127], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4.6},
+   phases: [[750, now, whole]], built: "the middle of the 8th century",
+   text: "A headless Buddha on a round seat of three tiers on the bare rock, stacked like a pagoda.", wiki: ko:경주_남산_용장사곡_석조여래좌상}
+- {id: chilburam, name: Chilburam, at: [35.77146, 129.23535], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 8, depth: 5, height: 5},
+   phases: [[750, now, whole]], built: "the 8th century",
+   text: "Seven Buddhas: three on a cliff and four on the sides of a block of stone in front, on a terrace walled with stone high on Namsan. The largest is 2.66 metres high.", wiki: ko:경주_남산_칠불암_마애불상군}
+- {id: tapgok, name: Tapgok carved rock, at: [35.81466, 129.23281], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 9, depth: 9, height: 9},
+   phases: [[750, now, whole]], built: "Unified Silla",
+   text: "A rock of 9 metres carved on all four sides with 23 figures: Buddhas, monks, flying spirits, lions and two pagodas of nine and seven storeys.", wiki: ko:경주_남산_탑곡_마애불상군}
+- {id: borisa-buddha, name: Seated Buddha of Borisa, at: [35.81152, 129.23563], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4.36},
+   phases: [[750, now, whole]], built: "Unified Silla",
+   text: "The Buddha of Namsan that is best kept, with a Medicine Buddha cut into the back of its halo.", wiki: Borisa_Sitting_Buddha}
+- {id: bulgok-buddha, name: Buddha in the stone niche, at: [35.81901, 129.23047], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 4, depth: 3, height: 3},
+   phases: [[630, now, whole]], built: "late in the Three Kingdoms, the oldest Buddha of Namsan",
+   text: "A Buddha that seems to wear a hood, in a niche cut into a rock like a small cave.", wiki: ko:경주_남산_불곡_마애여래좌상}
+- {id: namsan-dong-east, name: Namsan-dong pagodas, at: [35.79313, 129.24415], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: seoktap, base: 3.5, height: 7.04, storeys: 3},
+   phases: [[850, now, whole]], built: "the 9th century",
+   text: "Two pagodas of different kinds in front of one temple. The east one copies a pagoda of brick in stone.", wiki: ko:경주_남산동_동·서_삼층석탑}
+- {id: namsan-dong-west, name: Namsan-dong west pagoda, at: [35.79313, 129.24385], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: seoktap, base: 3.1, height: 5.55, storeys: 3},
+   phases: [[850, now, whole]], built: "the 9th century",
+   text: "The west pagoda, with the eight guardians carved on its base.", wiki: ko:경주_남산동_동·서_삼층석탑}
+- {id: cheollyongsa-pagoda, name: Cheollyongsa pagoda, at: [35.76480, 129.22140], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: seoktap, base: 2.43, height: 7.16, storeys: 3},
+   phases: [[850, 1800, whole], [1800, 1991, ruin], [1991, now, whole]], built: "the 9th century; its fallen stones set up again in 1991. When it fell is not known",
+   text: "A pagoda on a high valley in the south of Namsan. The temple was restored in 1040 and left late in the 18th century.", wiki: ko:경주_남산_천룡사지_삼층석탑}
+- {id: seochulji, name: Seochulji, at: [35.79660, 129.24205], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 10, depth: 6, height: 6, roof: gable, tiles: grey, walls: red, terrace: [1.2, 1, 0.5]},
+   phases: [[1664, now, whole]], built: "the pond by 488, the pavilion in 1664. The pavilion's size is an estimate",
+   text: "The 'pond of the letter', where in legend an old man rose from the water with a letter that saved King Soji. Im Jeok built the pavilion on its north-west shore.", wiki: Seochulji_Pond}
+- {id: tongiljeon, name: Tongiljeon, osm: w712571649, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1977, now, whole]], built: "1976 to 1977",
+   text: "A hall in memory of the unification of the peninsula by Silla, with portraits of King Muyeol, King Munmu and Kim Yu-sin, built on Park Chung-hee's order.", wiki: ko:통일전}
+- {id: jeonggang-tomb, name: Tomb of King Jeonggang, at: [35.79946, 129.24028], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 15, diameter: 15, height: 4, dome: true, kerb: 0.8},
+   phases: [[887, now, grass]], built: "held as the tomb of Jeonggang, who reigned 886 to 887",
+   text: "Three courses of cut stone ring its foot.", wiki: ko:경주_정강왕릉}
+- {id: heongang-tomb, name: Tomb of King Heongang, at: [35.80221, 129.24010], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 15.3, diameter: 15.3, height: 4.2, dome: true, kerb: 1},
+   phases: [[886, now, grass]], built: "held as the tomb of Heongang, who reigned 875 to 886; a dig of 1993 found pottery no later than the 8th century",
+   text: "Four courses of cut stone ring its foot, which is rare among the tombs of Silla's kings.", wiki: ko:경주_헌강왕릉}
+
+# Nangsan and the plain east of the town
+- {id: seondeok-tomb, name: Tomb of Queen Seondeok, at: [35.82348, 129.24239], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 23.6, diameter: 23.6, height: 6.8, dome: true, kerb: 0.6},
+   phases: [[647, now, grass]], built: "647",
+   text: "On the south peak of Nangsan, where the queen asked to lie in the heaven of the thirty-three gods. Sacheonwangsa was built below it thirty years later.", wiki: ko:선덕여왕릉}
+- {id: sacheonwangsa-hall, name: Sacheonwangsa, at: [35.81965, 129.24275], turn: 177, rank: 3, evidence: excavated,
+   shape: {kind: kondo, width: 20, depth: 13, height: 13, roof: hip, cover: tiles, walls: red, base: 1.2},
+   phases: [[679, 1450, whole]], built: "679; lost in the 15th century. Its size is an estimate from 5 by 3 bays",
+   text: "The temple of the Four Heavenly Kings, built to turn away the fleet of the Tang. It was the first temple of Korea with two pagodas in front of its main hall.", wiki: Sach'ŏnwangsa}
+- {id: sacheonwangsa-east, name: "Sacheonwangsa, east pagoda", at: [35.81935, 129.24300], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: tou, side: 10.5, height: 24, storeys: 3, walls: red, cover: tiles},
+   phases: [[679, 1450, whole]], built: "679. How high it rose is not known",
+   text: "A wooden pagoda on a base faced with green glazed tiles of guardian kings.", wiki: Sach'ŏnwangsa}
+- {id: sacheonwangsa-west, name: "Sacheonwangsa, west pagoda", at: [35.81935, 129.24250], turn: 177, rank: 4, evidence: excavated,
+   shape: {kind: tou, side: 10.5, height: 24, storeys: 3, walls: red, cover: tiles},
+   phases: [[679, 1450, whole]], built: "679. How high it rose is not known",
+   text: "The west of the twin wooden pagodas.", wiki: Sach'ŏnwangsa}
+- {id: sinmun-tomb, name: Tomb of King Sinmun, at: [35.81783, 129.24620], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 29.3, diameter: 29.3, height: 7.6, dome: true, kerb: 1.3},
+   phases: [[692, now, grass]], built: "held as the tomb of Sinmun, buried in 692",
+   text: "Five courses of cut stone ring its foot, held by 44 slanting stones.", wiki: ko:신문왕릉}
+- {id: hyogong-tomb, name: Tomb of King Hyogong, at: [35.82152, 129.24975], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 21.2, diameter: 21.2, height: 5, dome: true},
+   phases: [[912, now, grass]], built: "912",
+   text: "Hyogong, who reigned 897 to 912, was buried north of Sajasa, which may be the temple site to its south.", wiki: ko:경주_효공왕릉}
+- {id: hwangboksa-pagoda, name: Hwangboksa pagoda, at: [35.83219, 129.24239], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: seoktap, base: 4.2, height: 7.3, storeys: 3},
+   phases: [[692, now, whole]], built: "692, its relics added in 706. Its base width is an estimate",
+   text: "Raised by Queen Sinmok and King Hyoso for King Sinmun. Gold Buddhas were found in its second roof stone in 1942. The monk Uisang began at this temple.", wiki: ko:경주_황복사지_삼층석탑}
+- {id: jinpyeong-tomb, name: Tomb of King Jinpyeong, at: [35.83218, 129.25062], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 36.4, diameter: 36.4, height: 7.9, dome: true},
+   phases: [[632, now, grass]], built: "632",
+   text: "The tomb of Jinpyeong, who reigned 579 to 632, standing alone among fields, which is rare for a king.", wiki: ko:진평왕릉}
+- {id: heondeok-tomb, name: Tomb of King Heondeok, at: [35.84374, 129.24472], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 26, diameter: 26, height: 6, dome: true, kerb: 1},
+   phases: [[826, 1742, grass], [1742, 1970, ruin, {kind: kofun, length: 26, diameter: 26, height: 5, dome: true}], [1970, now, grass]],
+   built: "826; part of it washed away by the Bukcheon in 1742, its kerb partly rebuilt in 1970",
+   text: "Five of the twelve animals of the zodiac carved on its kerb are left.", wiki: Tomb_of_King_Heondeok}
+- {id: talhae-tomb, name: Tomb of King Talhae, at: [35.85220, 129.23237], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 14.3, diameter: 14.3, height: 4.5, dome: true},
+   phases: [[500, now, grass]], built: "held as the tomb of Talhae, who reigned 57 to 80; the mound is later",
+   text: "In legend, Talhae came across the sea in a chest and became the fourth king.", wiki: ko:경주_탈해왕릉}
+- {id: gulbulsa, name: Four-sided Buddha of Gulbulsa, at: [35.85778, 129.23008], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 4, depth: 4, height: 3.5},
+   phases: [[750, now, whole]], built: "under King Gyeongdeok, 742 to 765",
+   text: "A rock with a Buddha on each side. The king heard chanting under the ground here, dug up the rock and founded a temple.", wiki: ko:경주_굴불사지_석조사면불상}
+
+# West of the Hyeongsan: Seoak and Songhwasan
+- {id: muyeol-tomb, name: Tomb of King Muyeol, at: [35.82515, 129.18788], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 36, diameter: 36, height: 8.7, dome: true},
+   phases: [[661, now, grass]], built: "661. Its height is given as 8.7 or 13 metres",
+   text: "The only tomb of a king of Silla whose owner is certain, from the stone of his stele. Muyeol began the war that made Silla master of the peninsula.", wiki: Tomb_of_King_Muyeol}
+- {id: muyeol-stele, name: Stele of King Muyeol, at: [35.82513, 129.18855], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: stele, width: 2.5, depth: 3.3, height: 2.8},
+   phases: [[661, now, whole]], built: "661; the stone between the tortoise and the dragons is lost",
+   text: "A tortoise carrying a cap of six dragons, the first of its kind in Korea, after Tang models.", wiki: ko:태종무열왕릉비}
+- {id: seoak-4, name: Seoak-dong tombs, at: [35.82534, 129.18584], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 34, diameter: 34, height: 7.5, dome: true},
+   phases: [[600, now, grass]], built: "early 6th to middle 7th century. Its place in the row and its size are estimates",
+   text: "Four great tombs in a row up the ridge above Muyeol's, never dug. Most scholars give them to the kings Beopheung, Jinheung and Jinji and to Muyeol's father.", wiki: ko:경주_서악동_고분군}
+- {id: seoak-3, name: Seoak-dong tomb 3, at: [35.82554, 129.18506], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 36, diameter: 36, height: 8, dome: true},
+   phases: [[580, now, grass]], built: "6th century. Its place and size are estimates",
+   text: "The third tomb from the top of the row.", wiki: ko:경주_서악동_고분군}
+- {id: seoak-2, name: Seoak-dong tomb 2, at: [35.82574, 129.18428], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 36, diameter: 36, height: 8, dome: true},
+   phases: [[576, now, grass]], built: "6th century. Its place and size are estimates",
+   text: "The second tomb from the top, which some give to Jinheung.", wiki: ko:경주_서악동_고분군}
+- {id: seoak-1, name: Seoak-dong tomb 1, at: [35.82594, 129.18350], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 39, diameter: 39, height: 8, dome: true},
+   phases: [[540, now, grass]], built: "6th century; its size from a local newspaper",
+   text: "The highest tomb of the row, which some give to Beopheung.", wiki: ko:경주_서악동_고분군}
+- {id: kim-inmun-tomb, name: Tomb of Kim Inmun, at: [35.82460, 129.18940], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 26, diameter: 26, height: 6.5, dome: true},
+   phases: [[694, now, grass]], built: "694",
+   text: "Muyeol's second son, who died in the Tang capital; his body was sent home. Which of two mounds is his is argued.", wiki: ko:김인문묘}
+- {id: kim-yang-tomb, name: Tomb of Kim Yang, at: [35.82488, 129.18895], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 20, diameter: 20, height: 3.5, dome: true},
+   phases: [[857, now, grass]], built: "857",
+   text: "A plain mound for a descendant of Muyeol in the ninth generation.", wiki: ko:김양묘}
+- {id: jinheung-tomb, name: Tomb of King Jinheung, at: [35.82916, 129.18394], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 20, diameter: 20, height: 5.8, dome: true},
+   phases: [[576, now, grass]], built: "named for Jinheung, who died in 576, in the late Joseon",
+   text: "Jinheung took the Han valley and set up stones on his borders. Some hold that he lies in the Seoak-dong row instead.", wiki: ko:진흥왕릉}
+- {id: jinji-tomb, name: Tomb of King Jinji, at: [35.82886, 129.18402], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 20, diameter: 20, height: 5, dome: true},
+   phases: [[579, now, grass]], built: "named for Jinji, who reigned 576 to 579",
+   text: "One of four tombs on the slope within about 100 metres of each other.", wiki: ko:경주_진지왕릉}
+- {id: munseong-tomb, name: Tomb of King Munseong, at: [35.82834, 129.18438], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 20.6, diameter: 20.6, height: 5.5, dome: true},
+   phases: [[857, now, grass]], built: "named for Munseong, who reigned 839 to 857",
+   text: "A mound without kerb stones, held as Munseong's.", wiki: ko:경주_문성왕릉}
+- {id: heonan-tomb, name: Tomb of King Heonan, at: [35.82821, 129.18407], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 15.3, diameter: 15.3, height: 4.3, dome: true},
+   phases: [[861, now, grass]], built: "named for Heonan, who died in 861",
+   text: "The Samguk sagi buries him at Gongjakji, a place nobody can find.", wiki: ko:경주_헌안왕릉}
+- {id: seoak-pagoda, name: Seoak-dong pagoda, at: [35.82796, 129.18483], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: seoktap, base: 3.2, height: 5.1, storeys: 3, brick: true},
+   phases: [[850, now, whole]], built: "late Unified Silla. Its base width is an estimate",
+   text: "A pagoda of stone cut to look like brick, with a door between two guardians on its first storey.", wiki: ko:경주_서악동_삼층석탑}
+- {id: seoak-seowon, name: Seoak Seowon, at: [35.82757, 129.18861], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 8, height: 7.5, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]},
+   phases: [[1563, 1592, whole], [1610, now, whole]], built: "1561 to 1563, rebuilt 1602 to 1610. Its size is an estimate",
+   text: "A Confucian academy for Kim Yu-sin, Seol Chong and Choe Chi-won, one of the 47 that survived the closures of the 1870s.", wiki: Seoak_Seowon}
+- {id: seondosan-buddhas, name: Buddha triad of Seondosan, at: [35.83352, 129.17590], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 14, depth: 6, height: 9},
+   phases: [[650, now, whole]], built: "the middle of the 7th century",
+   text: "A Buddha of 7 metres between two of about 4.5, carved on a rock near the top of the western mountain of Silla. The main Buddha has lost its face.", wiki: ko:경주_서악동_마애여래삼존입상}
+- {id: beopheung-tomb, name: Tomb of King Beopheung, at: [35.82463, 129.16350], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 14, diameter: 14, height: 2, dome: true},
+   phases: [[540, now, grass]], built: "held as the tomb of Beopheung, who died in 540",
+   text: "Small for the king who made Buddhism the faith of Silla. Many put him in the Seoak-dong row instead.", wiki: ko:경주_법흥왕릉}
+- {id: kim-yusin-tomb, name: Tomb of Kim Yu-sin, at: [35.84514, 129.19147], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 16, diameter: 16, height: 5.6, dome: true, kerb: 1.2},
+   phases: [[673, now, grass]], built: "673; its kerb is of the late 8th or early 9th century",
+   text: "The general of the wars of unification, on the hill of Songhwasan. Its kerb carries the twelve animals of the zodiac in plain clothes holding weapons, inside a stone railing about 30 metres across.", wiki: Tomb_of_Kim_Yu-sin}
+- {id: geumjangdae, name: Geumjangdae, at: [35.86066, 129.20093], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 12, height: 8, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 1]},
+   phases: [[2012, now, whole]], built: "2012, on a building site dug in 2010",
+   text: "A pavilion on the cliff where the Bukcheon joins the Hyeongsan. Wild geese settling here were one of the eight sights of Silla.", wiki: ko:삼기팔괴}
+- {id: nawon-pagoda, name: Nawon pagoda, at: [35.89361, 129.21226], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: seoktap, base: 5.5, height: 9.76, storeys: 5},
+   phases: [[750, now, whole]], built: "about the 8th century. Its base width is an estimate",
+   text: "The 'white pagoda of Nawon', of pale granite, one of the largest around Gyeongju.", wiki: ko:경주_나원리_오층석탑}
+- {id: gyeongju-station, name: Gyeongju station, at: [35.79833, 129.13889], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 140, depth: 50, height: 22, roof: gable, tiles: grey, walls: grey},
+   phases: [[2010, now, whole]], built: "2010. Its size is an estimate",
+   text: "The station of the high-speed line from Seoul, opened in 2010 west of the town, under a roof shaped like a hanok's. It took the name Gyeongju station in 2023.", earlier: [Singyeongju station, 2023], wiki: Gyeongju_station}
+
+# Bulguksa and Seokguram on Tohamsan
+- {id: bulguksa, name: Bulguksa, osm: w244539247, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 15.6, depth: 13, height: 11, roof: gable, tiles: grey, walls: red, terrace: [1, 1, 1]},
+   phases: [[751, 1593, whole], [1659, now, whole]], built: "the temple 751 to 774 on its stone terraces; the main hall burned in 1593, rebuilt 1659 and 1765",
+   text: "The temple of the Buddha land, built by Kim Dae-seong on terraces at the foot of Tohamsan. The Japanese burned about 80 of its buildings in 1593. A World Heritage Site with Seokguram since 1995.", wiki: Bulguksa}
+- {id: geungnakjeon, name: Geungnakjeon, osm: w244539240, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 11, height: 9, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]},
+   phases: [[751, 1593, whole], [1659, now, whole]], built: "751; rebuilt 1659 and 1750",
+   text: "The hall of the west court, one terrace lower, with a seated Amitabha of gilt bronze.", wiki: Bulguksa}
+- {id: museoljeon, name: Museoljeon, osm: w244539246, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 13, height: 10, roof: gable, tiles: grey, walls: red, terrace: [0.8, 1, 1]},
+   phases: [[751, 1593, whole], [1648, 1910, whole], [1973, now, whole]], built: "rebuilt 1648, a ruin from about 1910, rebuilt 1969 to 1973",
+   text: "The 'hall of no words' behind the main hall, for lectures on the Flower Garland sutra.", wiki: Bulguksa}
+- {id: birojeon, name: Birojeon, osm: w244539241, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 10, height: 8, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 0.5]},
+   phases: [[751, 1593, whole], [1660, 1900, whole], [1973, now, whole]], built: "rebuilt 1660, fell late in the Joseon, rebuilt 1973",
+   text: "The hall of the Vairocana Buddha, of gilt bronze, 1.77 metres high.", wiki: Bulguksa}
+- {id: gwaneumjeon, name: Gwaneumjeon, osm: w244539242, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 10, depth: 10, height: 8, roof: pyramid, tiles: grey, walls: red, terrace: [0.6, 1, 0.5]},
+   phases: [[751, 1593, whole], [1604, 1900, whole], [1973, now, whole]], built: "rebuilt 1604, 1694 and 1718, again in 1973",
+   text: "The hall of Avalokitesvara on the highest point of the temple.", wiki: Bulguksa}
+- {id: jahamun, name: Jahamun, osm: w244539248, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 11, depth: 6, height: 8, roof: gable, tiles: grey, walls: red, terrace: [0.4, 1, 0.3]},
+   phases: [[751, 1593, whole], [1630, now, whole]], built: "on stones of Silla; repaired 1630, rebuilt 1781",
+   text: "The 'gate of purple mist' at the top of the Blue and White Cloud stairs.", wiki: Bulguksa}
+- {id: anyangmun, name: Anyangmun, osm: w949325902, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 5, height: 7, roof: gable, tiles: grey, walls: red, terrace: [0.4, 1, 0.3]},
+   phases: [[751, 1593, whole], [1626, now, whole]], built: "rebuilt 1626 and 1737",
+   text: "The gate to the west court at the top of the Lotus and Seven Treasures stairs.", wiki: Bulguksa}
+- {id: cheongungyo, name: Cheongungyo and Baegungyo, at: [35.78966, 129.33216], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: steps, width: 5, depth: 12, height: 5.5},
+   phases: [[751, now, whole]], built: "probably 751. Its height is an estimate",
+   text: "The Blue Cloud and White Cloud stairs, 34 steps over the oldest round stone arch of Korea, up the terrace to the main court.", wiki: Bulguksa}
+- {id: chilbogyo, name: Yeonhwagyo and Chilbogyo, at: [35.78966, 129.33164], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: steps, width: 3.5, depth: 7, height: 3},
+   phases: [[751, now, whole]], built: "probably 751. Its height is an estimate",
+   text: "The Lotus and Seven Treasures stairs to the west court, 18 steps, the lower ones carved with lotus petals.", wiki: Bulguksa}
+- {id: dabotap, name: Dabotap, at: [35.78997, 129.33227], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 5, height: 10.29, eaves: 3, sides: 8, style: storeys, surface: grey},
+   phases: [[751, now, whole]], built: "probably 751; taken apart about 1925 and from 2008 to 2009",
+   text: "The 'pagoda of many treasures', on a base with stairs on four sides and storeys that turn from square to eight-sided. It is on the 10 won coin.", wiki: Dabotap}
+- {id: seokgatap, name: Seokgatap, at: [35.78997, 129.33198], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: seoktap, base: 4.4, height: 10.75, storeys: 3},
+   phases: [[751, now, whole]], built: "probably 751; its finial remade in 1973",
+   text: "The plain pagoda across the court from Dabotap. A reliquary found in it in 1966 held the oldest woodblock print known, a sutra printed by 751.", wiki: Seokgatap}
+- {id: beomyeongnu, name: Beomyeongnu, at: [35.78980, 129.33190], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 6, depth: 6, height: 10, roof: hip, storeys: 2, tiles: grey, walls: red, terrace: [3, 1, 0.5]},
+   phases: [[751, 1593, whole], [1612, now, whole]], built: "on a stone pier of the 8th century; rebuilt 1612 and 1973",
+   text: "A pavilion for the drum and bell at the west corner of the cloister, on a pier shaped like Mount Sumeru.", wiki: Bulguksa}
+- {id: cheonwangmun, name: Cheonwangmun, osm: w382655136, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 11, depth: 6, height: 7.5, roof: gable, tiles: grey, walls: red, terrace: [0.4, 1, 0.3]},
+   phases: [[1978, now, whole]], built: "1978",
+   text: "The gate of the Four Heavenly Kings on the way up to the temple, paid for by its entrance fees.", wiki: Bulguksa}
+- {id: seokguram, name: Seokguram, at: [35.79481, 129.34920], turn: 110, rank: 1, evidence: standing,
+   shape: {kind: kofun, length: 24, diameter: 24, height: 9, dome: true},
+   phases: [[774, now, grass]], built: "751 to 774; taken apart and rebuilt in cement by the Japanese from 1913 to 1915, restored 1961 to 1964. The mound's size is an estimate",
+   text: "A cave built of granite under a mound of earth, high on Tohamsan, facing the East Sea. A Buddha about 3.4 metres high sits in its round chamber among 38 carved figures.", wiki: Seokguram}
+- {id: seokguram-hall, name: "Seokguram, front hall", at: [35.79477, 129.34940], turn: 110, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 7, height: 7, roof: gable, tiles: grey, walls: red, terrace: [0.6, 1, 0.5]},
+   phases: [[1964, now, whole]], built: "1961 to 1964. Its size is an estimate",
+   text: "The wooden hall built in front of the cave in the restoration of the 1960s. Whether the front chamber was open to the sky in Silla is debated.", wiki: Seokguram}
+- {id: seongdeok-tomb, name: Tomb of King Seongdeok, at: [35.78711, 129.28112], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 14.6, diameter: 14.6, height: 5, dome: true, kerb: 0.9},
+   phases: [[737, now, grass]], built: "737; its diameter from its 46 metres around",
+   text: "A ring of stones about 90 centimetres high, held by slanting stones, with the twelve animals of the zodiac in armour between them and stone lions at its corners.", wiki: Tomb_of_King_Seongdeok}
+- {id: hyoso-tomb, name: Tomb of King Hyoso, at: [35.78736, 129.27992], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 10.3, diameter: 10.3, height: 4.3, dome: true},
+   phases: [[702, now, grass]], built: "held as the tomb of Hyoso, who reigned 692 to 702",
+   text: "The Samguk sagi buries Hyoso east of Mangdeoksa, far from here, so some take the tomb called Sinmun's for his.", wiki: ko:경주_효소왕릉}
+- {id: wonseong-tomb, name: Gwaereung, at: [35.75966, 129.32022], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 23, diameter: 23, height: 6, dome: true, kerb: 1},
+   phases: [[798, now, grass]], built: "798",
+   text: "Held as the tomb of King Wonseong. In front of it stand lions, officials and two warriors with the faces of men of Central Asia.", wiki: Tomb_of_King_Wonseong}
+- {id: bulguksa-station, name: Bulguksa station, at: [35.77500, 129.29306], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 22, depth: 10, height: 7, style: plaster, roof: hip},
+   phases: [[1936, now, whole]], built: "1936; the station closed in 2021. Its size is an estimate",
+   text: "The station where school trips got off for the temple, from 1919, in a building of 1936 kept as a monument of the railway.", wiki: ko:불국사역}
+
+# Bomun and today
+- {id: gyeongju-tower, name: Gyeongju Tower, at: [35.83142, 129.28929], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: block, width: 22, depth: 10, height: 82, style: glass},
+   phases: [[2007, now, whole]], built: "2007. Its width is an estimate",
+   text: "A wall of glass 82 metres high, the recorded height of the pagoda of Hwangnyongsa, with the pagoda's shape cut out of it, in the park of the culture expo of 1998.", wiki: Gyeongju_Tower}
