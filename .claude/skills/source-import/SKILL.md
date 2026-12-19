@@ -455,6 +455,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
+- Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -473,6 +474,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-peru-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
+- Around Lima the Rímac is a `water=river` area. Most huacas are `historic=archaeological_site` areas that cover the whole site, not the mound, so `content/lima/landmarks.yaml` gives some of them a place of their own. The canals of the valley (Surco, Huatica) are only partly mapped, as `waterway=canal` or `ditch` lines.
 
 ### openstreetmap-thailand-2026
 

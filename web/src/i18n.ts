@@ -289,6 +289,7 @@ const en = {
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',
   'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
   'cityEnterText.luoyang': 'See the capitals of Luoyang on the Luo, from the Zhou and the Han to the Tang city of Wu Zetian and today, up close.',
+  'cityEnterText.lima': 'See the temples of the Rímac valley, the City of the Kings and its port of Callao, and Lima today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
