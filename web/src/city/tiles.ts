@@ -136,6 +136,10 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
     tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
   }),
+  // whitewashed (the houses of Córdoba and Andalusia: limewashed walls, a few doors and barred windows, some trims of ochre, under curved red tiles)
+  style(MATERIAL.windows, 4.4, 3.6, some('#f2efe8', '#ece8de', '#f5f3ee', '#e9e3d6', '#efe9dc', '#e6dfcf', '#ecd8a4', '#f0ede6'), {
+    tiled: 90, roofs: some('#b0674a', '#a65f45', '#ba7352', '#9e5c44', '#b57d5e', '#a86e55', '#c08260'), flats: some('#d9d4ca', '#cfc9bd', '#e2ddd3', '#c8bfae'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

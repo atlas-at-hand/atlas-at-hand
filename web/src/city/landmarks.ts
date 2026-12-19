@@ -25,6 +25,7 @@ import { kofun } from './nara';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
 import { octagon, portico, sheds, shrine } from './portico';
@@ -218,6 +219,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'swing': return swing(out, shape);
     case 'pom': return pom(out, shape, look);
     case 'wings': return wings(out, shape);
+    case 'mezquita': return mezquita(out, shape, look);
+    case 'campanario': return campanario(out, shape);
+    case 'noria': return noria(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
