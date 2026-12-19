@@ -275,6 +275,7 @@ const en = {
   'cityEnterText.copenhagen': 'See Copenhagen grow from a harbour by Absalon\'s castle to a city of ramparts, canals and made land, up close.',
   'cityEnterText.toledo': 'See Toledo on its rock in the gorge of the Tagus, from Toletum to the city of three faiths and today, up close.',
   'cityEnterText.naples': 'See Naples grow from Greek Neapolis on its bay into the capital of a kingdom, up close.',
+  'cityEnterText.tunis': 'See Phoenician and Roman Carthage, and Tunis growing beside its lake, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

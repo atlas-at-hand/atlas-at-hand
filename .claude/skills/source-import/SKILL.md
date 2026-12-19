@@ -355,6 +355,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
 - Israel's own open data (the Survey of Israel, the municipality's GIS) and the Survey of Palestine maps of the Mandate were not used. Their terms for publishing what is derived were not checked.
+### openstreetmap-tunisia-2026
+
+- Tunisia from Geofabrik, as it was on 1 January 2026 (`tunisia-260101.osm.pbf`, 83 MB); its download link redirects to the file with the date in its name. Around Tunis it has about 122,000 building outlines and none in the medina, so the houses come from Overture. The Lake of Tunis is the relation `r8031768`, and the two lagoons of the Punic harbours lie inside the coastline. The medina is one area (`w95197171`), and of its walls only a stretch by Bab el Khadra is mapped as `barrier=city_wall`. The Zaghouan aqueduct is a few short pieces at La Malga and by Bab Saadoun.
 
 ### openstreetmap-denmark-2026
 
@@ -418,6 +421,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
+- Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
 
 ### inegi-mdt-5m-mexico-city
 

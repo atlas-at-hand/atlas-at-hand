@@ -192,6 +192,12 @@ COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
 # its ground. The Tagus runs about 450 m up below the rock, which rises to 548 m, and the hills to the south reach 700 m.
 TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 
+# Over the Lake of Tunis, halfway between the medina of Tunis and the Byrsa hill of Carthage, which lie 15 km apart, so
+# that both lie 7.5 km from the middle, with the Bardo in the west, Sidi Bou Said and Gammarth in the north-east and
+# Radès in the south on the same ground. The finer ground in the middle lies over the lake, which costs little, since the
+# ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
+TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

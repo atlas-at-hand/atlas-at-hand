@@ -574,3 +574,13 @@ ages of many of today's houses from Istat's census of 2011 (CC BY 4.0), and the
 heights of houses built after 1975 from GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and
 outlines in `content/naples/` are the atlas's own.
+
+The houses, streets, shores and trees of Tunis and Carthage (`tunis/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/tunis/` are the atlas's
+own.
