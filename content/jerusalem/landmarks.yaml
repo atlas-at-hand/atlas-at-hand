@@ -1,0 +1,359 @@
+# The landmarks of Jerusalem, with the recipe each one is drawn from (web/src/city/landmarks.ts and jerusalem.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines and places of what stands
+# come from OpenStreetMap. The places of the small buildings that OpenStreetMap draws only as points are read from maps
+# and can be off by 10 to 20 metres.
+# A mosque's front looks away from Mecca, which lies to the south-southeast, so its prayer hall is at the back. The
+# Temple Mount / Haram al-Sharif and the buildings on it are turned a few degrees from north, as its walls are.
+# Digging on the Temple Mount is not allowed, so the place, the size and the look of both temples come from the Bible,
+# Josephus and the Mishnah. Most are drawn where the Dome of the Rock stands, as most scholars place them. All the
+# buildings of the Bronze and Iron Ages are estimates, and their dates are debated.
+# Names follow the traditions that use them. Where a place has a Jewish and a Muslim name, both are given.
+# New here: the Dome of the Rock (qubba), the Church of the Holy Sepulchre (sepulchre) and the Temple (hekhal).
+
+# The town over the spring
+- {id: gihon, name: Gihon Spring, at: [31.77315, 35.23685], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 8, depth: 6, height: 1}, phases: [["1800 BCE", now, whole]], built: "a natural spring",
+   text: "The only spring of the city, at the foot of the eastern slope over the Kidron valley. The first town grew above it. Its water runs in pulses, a few times a day in winter. The kings of Judah led it under the hill through Hezekiah's Tunnel to the Pool of Siloam.", wiki: Gihon_Spring}
+- {id: spring-tower, name: Spring Tower, at: [31.77330, 35.23660], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: tower, side: 16, height: 9, stone: true}, phases: [["1800 BCE", "586 BCE", whole]],
+   built: "about 1800 BCE by its diggers' first account, about 850 BCE by a radiocarbon study of 2023",
+   text: "A tower of huge stones that guarded the way down to the spring. Ronny Reich and Eli Shukron, who dug it in the 1990s, dated it to the Middle Bronze Age. Radiocarbon dates published in 2023 put it in the 9th century BCE instead, so the date is debated.", wiki: Gihon_Spring}
+- {id: stepped-stone, name: Stepped Stone Structure, osm: w755420512, turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: steps, width: 30, depth: 18, height: 18}, phases: [["1100 BCE", now, whole]], built: "between the 12th and the 9th century BCE; the date is debated",
+   text: "A curved slope of stone steps about 18 metres high on the eastern side of the City of David. It held up a building on the ridge. Some archaeologists link it with the Millo of the Bible, others with the Jebusite town before David.", wiki: Stepped_Stone_Structure}
+- {id: large-stone-structure, name: Large Stone Structure, at: [31.77392, 35.23570], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 40, depth: 30, height: 8, courts: 1, wing: 10, colour: plaster, roof: flat}, phases: [["1000 BCE", "586 BCE", whole]],
+   built: "10th or 9th century BCE; the date is debated",
+   text: "Walls of a large building on top of the Stepped Stone Structure. Eilat Mazar, who dug it from 2005, said it was King David's palace. Israel Finkelstein and others date it later or doubt that it was one building. Its size and plan are estimates.", wiki: Large_Stone_Structure}
+- {id: broad-wall, name: Broad Wall, at: [31.77550, 35.23070], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: monument, width: 65, depth: 7, height: 3}, phases: [["720 BCE", "586 BCE", whole, {kind: monument, width: 65, depth: 7, height: 8}], [1975, now, ruin]],
+   built: "late 8th century BCE",
+   text: "A stretch of a wall 7 metres thick, dug in the Jewish Quarter in 1970. The kings of Judah built it around the western hill, where the town had grown, most likely before the Assyrian siege of 701 BCE. Its foundations lie open below today's street.", wiki: Broad_Wall_(Jerusalem)}
+
+# The temples and the mount
+- {id: solomon-temple, name: Temple of Solomon, at: [31.77802, 35.23530], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: hekhal, width: 18, depth: 40, height: 18, body: [16, 15]}, phases: [["960 BCE", "586 BCE", whole]],
+   built: "by the Bible's account in the 10th century BCE, under Solomon",
+   text: "The Hebrew Bible says that Solomon built a house for the God of Israel on the hill north of the City of David, and that the Babylonians burned it in 586 BCE. No remains of it have been found. Its place, its date and its look come from the Bible's text, and some scholars doubt that it was as large or as early as the Bible says.", wiki: Solomon's_Temple}
+- {id: early-platform, name: Temple Mount before Herod, at: [31.77802, 35.23600], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 14, light: true, square: true, town: true,
+     towers: [[31.77690, 35.23470, 6, 15], [31.77690, 35.23735, 6, 15], [31.77915, 35.23735, 6, 15], [31.77915, 35.23470, 6, 15]]},
+   phases: [["950 BCE", "19 BCE", whole]], built: "enlarged by the Hasmoneans in the 2nd century BCE",
+   text: "The Mishnah says the mount was a square of 500 cubits, about 250 metres. Leen Ritmeyer traced such a square from a step in the rock and the line of the eastern wall, and it is drawn here. Others reject his reading.", wiki: Temple_Mount}
+- {id: second-temple, name: Second Temple, at: [31.77802, 35.23530], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: hekhal, width: 52, depth: 52, height: 50, body: [36, 46]},
+   phases: [["516 BCE", "19 BCE", whole, {kind: hekhal, width: 30, depth: 40, height: 24, body: [22, 20]}], ["19 BCE", 70, whole]],
+   built: "516 BCE, rebuilt by Herod from 20 or 19 BCE",
+   text: "Jews back from Babylon built a modest temple in 516 BCE. Herod the Great rebuilt it from 20 or 19 BCE, 100 cubits wide and high by the account of Josephus, of white stone with a gilded front. Roman soldiers burned it in August 70, during the siege that ended the Jewish revolt. Its size is from Josephus and the Mishnah, and its place is the one most scholars accept.", wiki: Second_Temple}
+- {id: temple-courts, name: Courts of the Temple, at: [31.77800, 35.23558], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 70, depth: 170, height: 12, porch: 5, ground: paving, stone: true}, phases: [["19 BCE", 70, whole]], built: "from 20 or 19 BCE",
+   text: "The walled courts around the Temple: the Court of the Women in the east, and the Court of Israel and the Court of the Priests around the altar. Non-Jews were not allowed past a low fence around them. The sizes are those of the Mishnah.", wiki: Second_Temple}
+- {id: temple-mount, name: Temple Mount / Haram al-Sharif, earlier: [Temple Mount, 638], at: [31.77800, 35.23560], turn: 0, rank: 1, evidence: standing, base: low,
+   shape: {kind: fort, wall: 41, light: true, square: true, town: true,
+     towers: [[31.77562, 35.23460, 8, 43], [31.77605, 35.23760, 8, 43], [31.78032, 35.23712, 8, 41], [31.78005, 35.23365, 8, 41]]},
+   phases: [["19 BCE", now, whole]], built: "from about 20 BCE, by Herod the Great, around an older mount",
+   text: "Herod enlarged the platform on the hill with walls of huge stones, up to 30 metres high on the south and the east. Jews call it the Temple Mount, the place of the First and Second Temples and the holiest place of Judaism. Muslims call the enclosure al-Haram al-Sharif, the Noble Sanctuary, or al-Aqsa. By Islamic tradition Muhammad rose to heaven from here. Israel has controlled the city around it since 1967. The Islamic Waqf, under Jordan, runs the site, and by the arrangement called the status quo Muslims pray there and others may visit.", wiki: Temple_Mount}
+- {id: western-wall, name: Western Wall / al-Buraq Wall, at: [31.77683, 35.23445], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 19, light: true, square: true, town: true, towers: [[31.77724, 35.23437, 1.5, 19], [31.77683, 35.23445, 1.5, 19], [31.77643, 35.23452, 1.5, 19]]}, phases: [["19 BCE", now, whole]], built: "its lower rows from about 20 BCE",
+   text: "A part of the platform's western wall. Jews have prayed here since at least the 16th century, as the nearest place to the Temple that they could reach. Muslims call it al-Buraq Wall after the steed that by tradition brought Muhammad, who tied it here. Seven rows of Herod's stones stand above the plaza and seventeen lie below it. Israel cleared the plaza in June 1967 by pulling down the Mughrabi Quarter.", wiki: Western_Wall}
+- {id: robinsons-arch, name: Robinson's Arch, at: [31.77590, 35.23455], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 15, depth: 15, height: 18, openings: 1}, phases: [["19 BCE", 70, whole]], built: "from about 20 BCE",
+   text: "A stair on arches that led from the street below up to the Royal Stoa. A stub of its top arch still sticks out of the wall. It is named after Edward Robinson, who described it in 1838.", wiki: Robinson's_Arch}
+- {id: royal-stoa, name: Royal Stoa, at: [31.77585, 35.23605], turn: 355, rank: 2, evidence: inferred,
+   shape: {kind: stoa, width: 185, depth: 33, height: 24, storeys: 2}, phases: [["19 BCE", 70, whole]], built: "from about 20 BCE",
+   text: "A hall with four rows of columns along the southern side of Herod's platform, by Josephus 162 columns in all. Money changers and sellers of animals for sacrifice worked here. Its size is from Josephus.", wiki: Royal_Stoa_(Jerusalem)}
+- {id: antonia, name: Antonia Fortress, at: [31.78040, 35.23450], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: fort, wall: 18, square: true, towers: [[31.78070, 35.23380, 10, 26], [31.78070, 35.23520, 10, 26], [31.78012, 35.23520, 12, 36], [31.78012, 35.23380, 10, 26]]},
+   phases: [["19 BCE", 70, whole]], built: "about 35 BCE, by Herod",
+   text: "Herod's fortress at the northwestern corner of the Temple Mount, named after Mark Antony. By Josephus it had four towers, the one at the corner over the Temple higher than the rest. Roman soldiers watched the courts from it. Its place is on the rock where a school stands today, and its size is debated.", wiki: Antonia_Fortress}
+- {id: akra, name: Akra, at: [31.77450, 35.23400], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 12, square: true, towers: [[31.77430, 35.23370, 7, 15], [31.77430, 35.23430, 7, 15], [31.77475, 35.23430, 7, 15], [31.77475, 35.23370, 7, 15]]},
+   phases: [["168 BCE", "141 BCE", whole]], built: "168 BCE, by Antiochus IV",
+   text: "The Seleucid king Antiochus IV built a fortress to watch the Temple, and the Hasmonean Simon took it in 141 BCE. Where it stood has been argued over for a century. In 2015 the Israel Antiquities Authority said that walls dug in the Givati car park, where it is drawn, were part of it. Others place it elsewhere.", wiki: Acra_(fortress)}
+
+# Herod's city
+- {id: herod-palace, name: Herod's Palace, at: [31.77460, 35.22830], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 220, height: 12, courts: 2, wing: 20, colour: marble, roof: tiles}, phases: [["23 BCE", 70, whole]], built: "about 23 BCE",
+   text: "Herod's palace on the western hill, with two wings around gardens and pools, by the account of Josephus. The Roman governors stayed in it when they came to Jerusalem, and many think Pontius Pilate judged Jesus here. Rebels burned it in 66. Little of it has been dug, so its size is an estimate.", wiki: Herod's_Palace_(Jerusalem)}
+- {id: phasael, name: Tower of Phasael, at: [31.77632, 35.22830], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: tower, side: 20, height: 45, stone: true}, phases: [["23 BCE", 70, whole]], built: "about 23 BCE",
+   text: "The tallest of the three towers Herod built at the northern end of his palace, about 45 metres by Josephus, named after his brother. Titus left the towers standing in 70. Its base stands in the Citadel, and many identify it with the tower now called David's.", wiki: Tower_of_David}
+- {id: hippicus, name: Tower of Hippicus, at: [31.77660, 35.22780], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 13, height: 40, stone: true}, phases: [["23 BCE", 70, whole]], built: "about 23 BCE",
+   text: "A tower named after a friend of Herod. Its place is not known for certain.", wiki: Tower_of_David}
+- {id: mariamne, name: Tower of Mariamne, at: [31.77598, 35.22770], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: tower, side: 10, height: 25, stone: true}, phases: [["23 BCE", 70, whole]], built: "about 23 BCE",
+   text: "The smallest of Herod's three towers, named after the wife he had killed. Its place is a guess.", wiki: Tower_of_David}
+- {id: absalom, name: Tomb of Absalom, osm: w137729556, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 7, height: 20, cap: cone, stone: stone}, phases: [[1, now, whole]], built: "1st century CE, by most estimates",
+   text: "A tomb cut from the rock of the Kidron valley, with a cone of built stone on top. Tradition gives it to Absalom, the son of King David, but it is about a thousand years later.", wiki: Tomb_of_Absalom}
+- {id: zechariah, name: Tomb of Zechariah, at: [31.77662, 35.23884], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: pyramid, side: 5.5, height: 9}, phases: [["100 BCE", now, whole]], built: "2nd or 1st century BCE",
+   text: "A block of rock cut free of the cliff, with a pyramid on top. Jewish tradition gives it to the prophet Zechariah. It has no chamber inside.", wiki: Tomb_of_Zechariah}
+- {id: silwan-monolith, name: Monolith of Silwan, osm: w553382306, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 6, depth: 5, height: 4}, phases: [["800 BCE", now, whole]], built: "9th to 7th century BCE",
+   text: "A tomb cut from the rock in the village of Silwan, of the time of the kings of Judah. It once had a pyramid on top, which was quarried away. It is also called the Tomb of Pharaoh's Daughter.", wiki: Monolith_of_Silwan}
+- {id: hezir-tomb, name: Tomb of the Sons of Hezir, osm: w288284732, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 8, depth: 5, height: 6}, phases: [["150 BCE", now, whole]], built: "2nd century BCE",
+   text: "A tomb cut into the rock of the Kidron valley with two Doric columns. A Hebrew inscription names the priestly family of Hezir.", wiki: Tomb_of_Benei_Hezir}
+- {id: tomb-of-the-kings, name: Tomb of the Kings, at: [31.78840, 35.22930], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: court, width: 27, depth: 26, height: 3, porch: 3, ground: paving}, phases: [[50, now, whole]], built: "about 50, for Queen Helena of Adiabene",
+   text: "A large tomb cut into the rock north of the Old City. Its 19th-century diggers thought it held the kings of Judah, but it was made for Helena, a queen from northern Iraq who became a Jew. France owns it.", wiki: Tombs_of_the_Kings_(Jerusalem)}
+
+# Aelia Capitolina and the Christian city
+- {id: hadrian-gate, name: Gate of Aelia Capitolina, at: [31.78158, 35.23025], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 22, depth: 8, height: 14, openings: 3}, phases: [[135, 1537, whole]], built: "about 135, under Hadrian",
+   text: "Hadrian refounded Jerusalem as a Roman colony, Aelia Capitolina, after the Bar Kokhba revolt, and Jews were barred from it. The main street began at this gate with three arches in the north. Its eastern arch can be seen below today's Damascus Gate.", wiki: Damascus_Gate}
+- {id: ecce-homo, name: Ecce Homo Arch, at: [31.78054, 35.23286], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 20, depth: 4, height: 12, openings: 3},
+   phases: [[135, 1500, whole], [1500, now, ruin, {kind: arch, width: 7, depth: 3, height: 10, openings: 1}]], built: "about 135, under Hadrian",
+   text: "The middle of a Roman gate with three arches. Its middle arch spans the Via Dolorosa and one side arch stands in the church of the Sisters of Zion. Christians long thought Pilate showed Jesus to the crowd here, saying \"Ecce homo\", which gave the arch its name, but it was built a century later.", wiki: Via_Dolorosa}
+- {id: venus-temple, name: Temple of Venus, at: [31.77845, 35.22960], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 20, depth: 36, podium: 3, column: 10, front: 6}, phases: [[135, 326, whole]], built: "about 135, under Hadrian",
+   text: "Eusebius wrote that Hadrian's builders covered the tomb of Jesus with a temple of Venus. Constantine had it pulled down in 326. Its size and plan are not known.", wiki: Church_of_the_Holy_Sepulchre}
+- {id: legion-camp, name: Camp of the Tenth Legion, at: [31.77550, 35.22880], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 6, square: true, towers: [[31.77450, 35.22760, 6, 9], [31.77450, 35.23000, 6, 9], [31.77650, 35.23000, 6, 9], [31.77650, 35.22760, 6, 9]]},
+   phases: [[70, 290, whole]], built: "after 70",
+   text: "The Tenth Legion, Fretensis, stayed in the ruined city after 70 until about 290. Most scholars place its camp on the western hill, where the Armenian Quarter is, but no wall of it has been found, and some place it elsewhere.", wiki: Legio_X_Fretensis}
+- {id: holy-sepulchre, name: Church of the Holy Sepulchre, at: [31.77845, 35.22960], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: sepulchre, width: 40, depth: 95, height: 22, rotunda: 36, top: 36, dome: {diameter: 12, top: 32}, tower: {at: [-24, -4], side: 9, height: 32}},
+   phases: [[335, 1009, whole, {kind: sepulchre, width: 40, depth: 150, height: 18, rotunda: 34, top: 30, basilica: [40, 58, 20], atrium: 26}],
+     [1048, 1149, whole, {kind: sepulchre, width: 36, depth: 36, height: 20, rotunda: 36, top: 34}], [1149, now, whole]],
+   built: "335, for Constantine; rebuilt about 1048; the crusaders' church consecrated in 1149",
+   text: "Built over the place where, by Christian tradition, Jesus was crucified and buried. Constantine's church had a round hall over the tomb, an open court and a basilica. The caliph al-Hakim had it pulled down in 1009, the Byzantines rebuilt the rotunda, and the crusaders joined it to a new church. Six churches share it today, the Greek Orthodox, Catholic and Armenian churches first among them, under rules fixed in 1757 and 1852, and two Muslim families have kept its keys for centuries.", wiki: Church_of_the_Holy_Sepulchre}
+- {id: muristan, name: Hospital of the Knights of St John, at: [31.77790, 35.22995], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: hall, width: 40, depth: 70, height: 12, face: arches}, phases: [[1099, 1187, whole]], built: "in the 11th century, enlarged after 1099",
+   text: "The hospital of the Knights Hospitaller south of the Holy Sepulchre, said to hold up to 2,000 sick. Its place is today's Muristan, a Persian word for hospital. Its plan is an estimate.", wiki: Muristan}
+- {id: nea, name: Nea Church, at: [31.77380, 35.23130], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 52, depth: 115, height: 20}, phases: [[543, 750, whole]], built: "543, for Justinian I",
+   text: "The New Church of Mary, Mother of God, which Justinian built on the slope of the western hill. Its vaults and an inscription naming the emperor were dug in the 1970s. Earthquakes and neglect ruined it after the 8th century.", wiki: Nea_Church}
+- {id: hagia-sion, name: Church of Holy Zion, earlier: [Hagia Sion, 1099], at: [31.77175, 35.22915], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 40, depth: 60, height: 18}, phases: [[390, 1219, whole]], built: "about 390; rebuilt by the crusaders",
+   text: "The great church on Mount Zion, called the Mother of All Churches, where tradition put the Last Supper and Pentecost. The crusaders rebuilt it as St Mary of Mount Zion. The Ayyubids pulled it down in 1219 with the city's walls. Its plan is known only in part.", wiki: Mount_Zion}
+- {id: eleona, name: Eleona Church, at: [31.77790, 35.24490], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: church, width: 19, depth: 30, height: 12, atrium: 25}, phases: [[330, 614, whole]], built: "in the 330s, for Constantine's mother Helena",
+   text: "Constantine's church on the Mount of Olives, over a cave where Jesus was said to have taught. The Persians destroyed it in 614. The Church of the Pater Noster stands on its ground.", wiki: Church_of_the_Pater_Noster}
+- {id: ascension, name: Chapel of the Ascension, osm: w156839219, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: octagon, diameter: 7, height: 8},
+   phases: [[390, 1009, whole, {kind: rotunda, diameter: 36, height: 12, dome: 4}], [1150, now, whole]], built: "a round church about 390; the chapel from about 1150",
+   text: "Where tradition says Jesus rose to heaven. A round church open to the sky stood here from the 4th century. The crusaders built the small chapel of eight sides, and Saladin gave it to a Muslim trust in 1198, which still holds it. Christians say Mass here on the feast of the Ascension.", wiki: Chapel_of_the_Ascension,_Jerusalem}
+- {id: tomb-of-mary, name: Tomb of the Virgin Mary, osm: w280346241, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 12, depth: 6, height: 9}, phases: [[1130, now, whole]], built: "the crypt in the 5th century, its front in the 12th",
+   text: "A church cut into the foot of the Mount of Olives, where by Eastern tradition Mary was buried. Only the crusaders' front stands above the ground; a stair leads down to the crypt.", wiki: Tomb_of_the_Virgin_Mary}
+
+# The Dome of the Rock and al-Aqsa
+- {id: umar-mosque, name: Mosque of Umar, at: [31.77620, 35.23600], turn: 355, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 60, depth: 30, height: 8}, phases: [[638, 705, whole]], built: "after 638",
+   text: "After the caliph Umar took the city in 637 or 638, Muslims built a mosque of beams and planks at the southern end of the mount. The pilgrim Arculf saw it about 680 and wrote that it held 3,000 people. Its size is from his account.", wiki: Al-Aqsa_Mosque}
+- {id: dome-of-the-rock, name: Dome of the Rock, osm: w4709536, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: qubba, width: 44, depth: 44, height: 11.5, drum: [23.5, 22.5], dome: {diameter: 23, top: 35.5}},
+   phases: [[691, 1015, whole], [1023, 1961, whole, {kind: qubba, width: 44, depth: 44, height: 11.5, drum: [23.5, 22.5], dome: {diameter: 23, top: 35.5, surface: lead}}], [1964, now, whole]],
+   built: "691 or 692, for the caliph Abd al-Malik",
+   text: "A shrine of eight sides over the rock where, by Jewish tradition, Abraham was to sacrifice Isaac, and from which, by Islamic tradition, Muhammad rose to heaven. It is the oldest Islamic building that stands. The crusaders made it a church, Templum Domini. Suleiman had its outer walls faced with tiles in the 16th century. Its dome fell in an earthquake in 1015 and was rebuilt; it was dark lead for centuries, gilded aluminium from 1964, and gold leaf from 1993.", wiki: Dome_of_the_Rock}
+- {id: dome-of-the-chain, name: Dome of the Chain, osm: w45099263, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tholos, diameter: 14, height: 9, columns: 11}, phases: [[691, now, whole]], built: "about 691, for Abd al-Malik",
+   text: "An open dome on columns east of the Dome of the Rock. What it was built for is not known. Tradition says a chain hung here that a liar could not touch.", wiki: Dome_of_the_Chain}
+- {id: al-aqsa, name: Al-Aqsa Mosque, osm: w280309331, turn: 350, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 56, depth: 83, height: 12, colour: stone, domes: [{at: [0, -30], diameter: 14, top: 26, style: lead}]},
+   phases: [[705, 746, whole, {kind: cairene, width: 90, depth: 80, height: 12, colour: stone, domes: [{at: [0, -28], diameter: 14, top: 26, style: lead}]}],
+     [780, 1033, whole, {kind: cairene, width: 90, depth: 80, height: 12, colour: stone, domes: [{at: [0, -28], diameter: 14, top: 26, style: lead}]}], [1035, now, whole]],
+   built: "about 705, for al-Walid I; rebuilt after the earthquakes of 746 and 1033",
+   text: "The congregational mosque at the southern end of the enclosure, named after the Farthest Mosque of the Quran. Earthquakes threw it down twice. The Fatimid caliph al-Zahir rebuilt it narrower in 1035, much as it stands. The crusaders took it for a royal palace and then gave it to the Knights Templar, who named it the Temple of Solomon. Saladin made it a mosque again in 1187. A man set fire to it in 1969 and burned its pulpit.", wiki: Al-Aqsa_Mosque}
+- {id: umayyad-palaces, name: Umayyad palaces, at: [31.77520, 35.23570], turn: 355, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 96, depth: 84, height: 10, porch: 5}, phases: [[700, 749, whole]], built: "early 8th century",
+   text: "Large buildings around courts south of the mount, dug after 1967 and thought to be palaces of the Umayyad governors. The earthquake of 749 ruined them.", wiki: Ophel}
+- {id: golden-gate, name: Golden Gate, osm: w291836693, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 22, depth: 18, height: 13, dome: {diameter: 8, top: 17, style: plain}}, phases: [[650, now, whole]], built: "late Byzantine or Umayyad; the date is debated",
+   text: "A double gate in the eastern wall of the mount, called Bab al-Rahma, the Gate of Mercy, in Arabic. By Jewish tradition the Messiah will enter through it. It has been walled up for most of its history, and last since about 1541.", wiki: Golden_Gate_(Jerusalem)}
+- {id: dome-of-the-ascension, name: Dome of the Ascension, osm: w137729566, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tholos, diameter: 7, height: 7, columns: 8}, phases: [[1200, now, whole]], built: "1200 or 1201, under the Ayyubids",
+   text: "A small dome on columns on the platform of the Dome of the Rock, where by one tradition Muhammad rose to heaven.", wiki: Dome_of_the_Ascension}
+- {id: fakhariyya-minaret, name: Fakhariyya Minaret, at: [31.77590, 35.23455], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 3, colour: stone, minarets: [{at: [0, 0], height: 23, style: syrian}]}, phases: [[1278, now, whole]], built: "1278, under the Mamluks",
+   text: "The minaret at the southwestern corner of the enclosure.", wiki: Minarets_of_Al-Aqsa}
+- {id: chain-minaret, name: Minaret of the Chain Gate, at: [31.77700, 35.23440], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 3, colour: stone, minarets: [{at: [0, 0], height: 35, style: syrian}]}, phases: [[1329, now, whole]], built: "1329, under the Mamluks",
+   text: "The minaret on the western wall of the enclosure, beside the Gate of the Chain, from which the call to prayer used to begin.", wiki: Minarets_of_Al-Aqsa}
+- {id: ghawanima-minaret, name: Ghawanima Minaret, at: [31.77985, 35.23400], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 3, colour: stone, minarets: [{at: [0, 0], height: 38, style: syrian}]}, phases: [[1297, now, whole]], built: "1297, under the Mamluks",
+   text: "The tallest minaret of the enclosure, at its northwestern corner.", wiki: Minarets_of_Al-Aqsa}
+- {id: asbat-minaret, name: Minaret of the Tribes Gate, at: [31.78030, 35.23660], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 6, depth: 6, height: 3, colour: stone, minarets: [{at: [0, 0], height: 28, style: syrian}]}, phases: [[1367, now, whole]], built: "1367, rebuilt in the 16th century and after 1927",
+   text: "The minaret on the northern wall of the enclosure, near the Gate of the Tribes.", wiki: Minarets_of_Al-Aqsa}
+- {id: ashrafiyya, name: Madrasa al-Ashrafiyya, osm: w291836736, turn: 75, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 22, depth: 30, height: 13, portal: 12, stripes: true, colour: stone}, phases: [[1482, now, whole]], built: "1482, for the sultan Qaitbay",
+   text: "A school of the Mamluk sultan Qaitbay on the western edge of the enclosure, with a high porch of red and cream stone. The writer Mujir al-Din called it the third jewel of the Haram, after the Dome of the Rock and al-Aqsa.", wiki: Al-Aqsa}
+- {id: qaitbay-sabil, name: Sabil of Qaitbay, at: [31.77770, 35.23448], turn: 260, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 5, depth: 5, height: 7, colour: stone, domes: [{at: [0, 0], diameter: 4.5, top: 13, style: carved}]}, phases: [[1482, now, whole]], built: "1482, for Qaitbay",
+   text: "A fountain under a carved stone dome, built where travellers and worshippers could drink.", wiki: Fountain_of_Qayt_Bay}
+
+- {id: tankiziyya, name: Madrasa al-Tankiziyya, at: [31.77705, 35.23418], turn: 260, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 26, height: 12, portal: 10, plan: iwans, court: [8, 8], colour: stone}, phases: [[1329, now, whole]], built: "1328 or 1329, for the Mamluk governor Tankiz",
+   text: "A school beside the Gate of the Chain, built over Wilson's Arch on the western wall of the mount. Its rooms look onto the Western Wall plaza. Israeli police have used part of it since 1969.", wiki: Tankiziyya}
+
+# The crusaders, the Mamluks and the Ottomans
+- {id: st-anne, name: Church of St Anne, osm: w126864879, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 20, depth: 34, height: 15, dome: {along: -0.15, diameter: 6, top: 21}}, phases: [[1138, now, whole]], built: "about 1138",
+   text: "A crusaders' church over the place said to be the home of Mary's parents. Saladin made it a school of law in 1192. The Ottomans gave it to France in 1856 after the Crimean War, and it is French ground to this day.", wiki: Church_of_Saint_Anne,_Jerusalem}
+- {id: st-james, name: Cathedral of St James, osm: w265410575, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 20, depth: 30, height: 14, dome: 7, top: 24}, phases: [[1165, now, whole]], built: "12th century",
+   text: "The cathedral of the Armenian Patriarchate, in the walled compound that is the heart of the Armenian Quarter. It holds the tomb of James, the brother of Jesus, and the head of the apostle James.", wiki: Cathedral_of_St._James,_Jerusalem}
+- {id: omar-mosque, name: Mosque of Omar, osm: w290821793, turn: 335, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 12, depth: 18, height: 8, colour: stone, minarets: [{at: [0, 6], height: 15, style: syrian}]}, phases: [[1193, now, whole]], built: "1193, its minaret about 1465",
+   text: "A mosque across the square from the Holy Sepulchre. It marks where, by tradition, Umar prayed in 638 rather than in the church, so that Muslims would not take the church from the Christians.", wiki: Mosque_of_Omar_(Jerusalem)}
+- {id: citadel, name: Citadel, at: [31.77605, 35.22800], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 14, square: true, towers: [[31.77558, 35.22764, 9, 18], [31.77556, 35.22790, 9, 18], [31.77590, 35.22830, 9, 18], [31.77632, 35.22848, 18, 22], [31.77656, 35.22830, 10, 18], [31.77645, 35.22768, 10, 18]]},
+   phases: [[1099, 1239, whole], [1310, now, whole]], built: "Herod's towers about 23 BCE; rebuilt in 1310 under the Mamluks and in the 1530s under Suleiman",
+   text: "The fortress at the western gate, where Herod's palace had its towers. The crusaders, the Mamluks and the Ottomans each rebuilt it. Christians named it the Tower of David from the Byzantine era on, for its Herodian tower; since the 19th century the name has gone to its minaret. It is a museum of the city's history today.", wiki: Tower_of_David}
+- {id: citadel-minaret, name: Tower of David, at: [31.77566, 35.22772], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 5, height: 28, cap: dome, stone: stone}, phases: [[1655, now, whole]], built: "1635 to 1655, under the Ottomans",
+   text: "The minaret of the Citadel's mosque, the tower that most people now call the Tower of David.", wiki: Tower_of_David}
+- {id: damascus-gate, name: Damascus Gate, osm: w616186088, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 14, depth: 14, height: 15, tower: 10}, phases: [[1537, now, whole]], built: "1537 to 1538, under Suleiman",
+   text: "The largest and busiest gate of the Old City, on the road north to Nablus and Damascus. Its Arabic name is Bab al-Amud, the Gate of the Column, after a column of Hadrian's time that stood inside it. In Hebrew it is Sha'ar Shkhem, the Gate of Shechem.", wiki: Damascus_Gate}
+- {id: jaffa-gate, name: Jaffa Gate, osm: w158437683, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 12, depth: 14, height: 14, tower: 8}, phases: [[1538, now, whole]], built: "1538, under Suleiman",
+   text: "The western gate, on the road to the port of Jaffa. In 1898 the Ottomans filled the moat beside it and opened the wall so that the German emperor Wilhelm II could ride in. General Allenby walked in through it in December 1917.", wiki: Jaffa_Gate}
+- {id: lions-gate, name: Lions' Gate, osm: w288395731, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 8, depth: 10, height: 13, tower: 4}, phases: [[1538, now, whole]], built: "1538 or 1539, under Suleiman",
+   text: "The eastern gate, with two pairs of carved lions, perhaps the badge of the Mamluk sultan Baybars, beside its arch. Christians call it St Stephen's Gate. Israeli paratroopers came in through it in June 1967.", wiki: Lions'_Gate}
+- {id: herods-gate, name: Herod's Gate, osm: w291746174, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 8, depth: 10, height: 12, tower: 5}, phases: [[1539, now, whole]], built: "1539, under Suleiman",
+   text: "A gate in the north wall, called Bab al-Sahira in Arabic. Pilgrims of the 16th century took a house inside it for the palace of Herod Antipas, which gave it its name in other languages.", wiki: Herod's_Gate}
+- {id: zion-gate, name: Zion Gate, at: [31.77235, 35.22985], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 8, depth: 12, height: 12, tower: 5}, phases: [[1540, now, whole]], built: "1540, under Suleiman",
+   text: "The southern gate to Mount Zion, called Bab al-Nabi Daud, the Gate of the Prophet David, in Arabic. Its stones are still pitted by the bullets of the fighting of 1948.", wiki: Zion_Gate}
+- {id: bethesda-church, name: Church of the Pool of Bethesda, at: [31.78150, 35.23590], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: church, width: 18, depth: 45, height: 12}, phases: [[450, 614, whole], [1110, 1187, ruin, {kind: hall, width: 12, depth: 18, height: 8}]], built: "about 450; a crusaders' chapel in the 12th century",
+   text: "A Byzantine church built on the dams between the two pools of Bethesda, where the Gospel of John says Jesus healed a man who could not walk. The Persians destroyed it in 614, and the crusaders built a small chapel in its ruins.", wiki: Pool_of_Bethesda}
+- {id: st-john-baptist, name: Church of St John the Baptist, osm: w166965387, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 12, depth: 22, height: 8, dome: 4, top: 15}, phases: [[1050, now, whole]], built: "11th century, on a church of the 5th",
+   text: "A small Greek Orthodox church in the Muristan, the oldest church inside the walls that is still in use. The first Hospitallers ran their hospital beside it.", wiki: Church_of_St._John_the_Baptist,_Jerusalem}
+- {id: ramban, name: Ramban Synagogue, osm: w290730186, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat, vaults: 5}, phases: [[1400, 1586, whole], [1967, now, whole]], built: "about 1400 in this building",
+   text: "The oldest synagogue of the Old City in use, named after Nahmanides, who came to Jerusalem in 1267. The Ottoman governor closed it in 1586, and it was a workshop until 1967.", wiki: Ramban_Synagogue}
+- {id: new-gate, name: New Gate, at: [31.77945, 35.22665], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 7, depth: 6, height: 11, tower: 3}, phases: [[1889, 1948, whole], [1967, now, whole]], built: "1889",
+   text: "A gate the Ottomans opened in 1889 so that the Christian quarter could reach the new buildings outside. It was closed between 1948 and 1967, when the armistice line ran outside it.", wiki: New_Gate}
+- {id: dung-gate, name: Dung Gate, at: [31.77447, 35.23300], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 6, height: 9, tower: 3}, phases: [[1540, now, whole]], built: "about 1540; widened in 1952",
+   text: "The gate nearest to the Western Wall, named after the Dung Gate of the Book of Nehemiah. Jordan widened it for cars in 1952. In Arabic it is Bab al-Magharba, the Gate of the Moroccans.", wiki: Dung_Gate}
+- {id: jaffa-clock, name: Jaffa Gate Clock Tower, at: [31.77672, 35.22722], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: clock, side: 5, height: 26}, phases: [[1907, 1922, whole]], built: "1907, for the 25th year of the reign of Abdul Hamid II",
+   text: "An Ottoman clock tower over the gate. The British pulled it down in 1922 because it did not fit the Old City's look.", wiki: Jaffa_Gate}
+
+# The new city
+- {id: hurva, name: Hurva Synagogue, osm: w45081545, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 28, depth: 28, height: 16, dome: {diameter: 16, top: 24, surface: lead}, colour: white},
+   phases: [[1864, 1948, whole], [1977, 2010, ruin, {kind: arch, width: 14, depth: 4, height: 16, openings: 1}], [2010, now, whole]], built: "1864; rebuilt 2010",
+   text: "The main synagogue of the Ashkenazi Jews of the Old City. Its name means the ruin, after an earlier synagogue on the site that was burned in 1721. The Arab Legion blew it up in May 1948, during the fighting for the Jewish Quarter. A single arch stood in its place from 1977, and it was rebuilt as it had been in 2010.", wiki: Hurva_Synagogue}
+- {id: tiferet-yisrael, name: Tiferet Yisrael Synagogue, osm: w195100862, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 20, depth: 20, height: 14, dome: {diameter: 12, top: 22, surface: lead}, colour: white}, phases: [[1872, 1948, whole]], built: "1857 to 1872",
+   text: "A Hasidic synagogue of the Jewish Quarter whose dome was a landmark of the Old City. It was blown up in 1948. A new building on the site was begun in 2014.", wiki: Tiferet_Israel_Synagogue}
+- {id: sephardic-synagogues, name: Four Sephardic Synagogues, osm: w29265134, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat, vaults: 5}, phases: [[1610, 1948, whole], [1972, now, whole]], built: "16th and 17th centuries; restored 1972",
+   text: "Four synagogues side by side, built low and half below the street because the Ottoman rules forbade synagogues higher than the houses around them. They were looted in 1948 and restored after 1967.", wiki: Four_Sephardic_Synagogues}
+- {id: redeemer, name: Lutheran Church of the Redeemer, osm: w29268902, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 40, height: 15, side: 8, top: 48, tip: none}, phases: [[1898, now, whole]], built: "1893 to 1898",
+   text: "A German church on the ground of the crusaders' St Mary of the Latins. Wilhelm II opened it in 1898. Its tower is the highest point of the Old City.", wiki: Church_of_the_Redeemer,_Jerusalem}
+- {id: christ-church, name: Christ Church, osm: w126755060, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: church, width: 14, depth: 28, height: 10}, phases: [[1849, now, whole]], built: "1849",
+   text: "The first Protestant church of the Middle East, inside the Jaffa Gate.", wiki: Christ_Church,_Jerusalem}
+- {id: david-tomb, name: David's Tomb and the Cenacle, osm: w256278896, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 18, depth: 30, height: 12, colour: stone, minarets: [{at: [-6, 8], height: 22, style: syrian}]}, phases: [[1335, now, whole]], built: "a crusaders' building, a Franciscan convent from 1335, a mosque from 1524",
+   text: "One building on Mount Zion holds two shrines. Upstairs is the Cenacle, the room where Christians place the Last Supper. Downstairs is a tomb that Jews and Muslims have honoured as King David's since the Middle Ages, though historians doubt it. The Ottomans made it a mosque in 1524 and added the minaret. It has been a synagogue since 1948.", wiki: Tomb_of_David}
+- {id: dormition, name: Dormition Abbey, osm: r3925223, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 38, depth: 38, height: 18, dome: {along: 0, diameter: 22, top: 30, surface: lead}, tower: {x: -17, y: -15, side: 10, height: 50}}, phases: [[1910, now, whole]], built: "1900 to 1910",
+   text: "A German Benedictine abbey on Mount Zion, where by tradition Mary fell asleep at the end of her life. The Ottoman sultan gave the ground to Wilhelm II in 1898.", wiki: Abbey_of_the_Dormition}
+- {id: gallicantu, name: St Peter in Gallicantu, osm: w376137590, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: church, width: 20, depth: 30, height: 12, dome: {along: 0, diameter: 10, top: 22}}, phases: [[1931, now, whole]], built: "1931",
+   text: "A Catholic church on the eastern slope of Mount Zion where tradition puts the house of the high priest Caiaphas and Peter's denial of Jesus.", wiki: Church_of_St._Peter_in_Gallicantu}
+- {id: montefiore-windmill, name: Montefiore Windmill, at: [31.77138, 35.22513], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 7, height: 14, base: 7}, phases: [[1857, now, whole]], built: "1857, for Moses Montefiore",
+   text: "A flour mill that Moses Montefiore built to give work to the Jews of Mishkenot Sha'ananim, the first houses outside the walls. It worked for less than twenty years.", wiki: Montefiore_Windmill}
+- {id: mishkenot, name: Mishkenot Sha'ananim, at: [31.77050, 35.22540], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 9, height: 6, style: plaster}, phases: [[1860, now, whole]], built: "1860, for Moses Montefiore",
+   text: "A row of 20 flats and two synagogues behind a wall, the first Jewish houses outside the Old City. At first the families went back inside the walls at night, for fear of robbers. It was on the front line between 1948 and 1967.", wiki: Mishkenot_Sha'ananim}
+- {id: holy-trinity, name: Holy Trinity Cathedral, osm: w29881867, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 35, height: 14, top: 30, domes: 5, dome: 5, gilt: green, wall: white}, phases: [[1872, now, whole]], built: "1860 to 1872",
+   text: "The Russian Orthodox cathedral of the Russian Compound, built with hostels for the tens of thousands of Russian pilgrims who came each year before 1914.", wiki: Holy_Trinity_Cathedral,_Jerusalem}
+- {id: notre-dame, name: Notre Dame of Jerusalem, osm: w55496091, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1904, now, whole]], built: "1884 to 1904",
+   text: "A hostel for French Catholic pilgrims across the road from the New Gate, with a statue of Mary on its roof. It stood on the line between the Israeli and Jordanian lines in 1948.", wiki: Notre_Dame_of_Jerusalem_Center}
+- {id: ethiopian-church, name: Ethiopian Church, osm: w278851729, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 20, height: 9, dome: 7}, phases: [[1901, now, whole]], built: "1874 to 1901",
+   text: "A round church of the Ethiopian Orthodox church, which gave its name to Ethiopia Street.", wiki: Ethiopian_Orthodox_Tewahedo_Church}
+- {id: st-george, name: St George's Cathedral, osm: w375110590, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 15, depth: 40, height: 12, side: 7, top: 30, tip: stages}, phases: [[1898, now, whole]], built: "1898; its tower 1910",
+   text: "The cathedral of the Anglican bishop in Jerusalem, north of the Old City.", wiki: St._George's_Cathedral,_Jerusalem}
+- {id: mary-magdalene, name: Church of Mary Magdalene, osm: w280347366, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 22, height: 12, top: 30, domes: 5, dome: 4, gilt: gold, wall: white}, phases: [[1888, now, whole]], built: "1888, for Tsar Alexander III",
+   text: "A Russian Orthodox church on the Mount of Olives with seven gilded onion domes, built in memory of the tsar's mother.", wiki: Church_of_Mary_Magdalene}
+- {id: russian-belfry, name: Bell tower of the Russian Convent of the Ascension, osm: w437683921, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: belfry, side: 10, height: 64, tiers: 5}, phases: [[1886, now, whole]], built: "1886",
+   text: "The tallest tower of the Mount of Olives, called the Russian Candle. Its bell was dragged up from Jaffa by pilgrims.", wiki: Church_of_the_Ascension,_Jerusalem}
+- {id: augusta-victoria, name: Augusta Victoria Hospital, osm: r5377902, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 60, height: 18, side: 9, top: 60, tip: spire}, phases: [[1914, now, whole]], built: "1907 to 1914",
+   text: "Built by Germany as a hostel and named after the wife of Wilhelm II, on the ridge between the Mount of Olives and Mount Scopus. The British high commissioner lived in it until 1927. It has been a hospital run by the Lutheran World Federation since 1950.", wiki: Augusta_Victoria_Hospital}
+- {id: all-nations, name: Church of All Nations, osm: w137729554, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat, vaults: 8}, phases: [[1924, now, whole]], built: "1919 to 1924, by Antonio Barluzzi",
+   text: "A Catholic church in the Garden of Gethsemane, over the rock where by tradition Jesus prayed the night before his arrest. Its twelve small domes are for the countries that paid for it. A Byzantine and a crusader church stood here before.", wiki: Church_of_All_Nations}
+- {id: dominus-flevit, name: Dominus Flevit, osm: w280345343, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 14, depth: 14, height: 7, dome: 6, top: 14}, phases: [[1955, now, whole]], built: "1955, by Antonio Barluzzi",
+   text: "A small church shaped like a tear, where by tradition Jesus wept over the city.", wiki: Dominus_Flevit_Church}
+- {id: rockefeller, name: Rockefeller Museum, osm: r5582006, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1938, now, whole]], built: "1930 to 1938, with money from John D. Rockefeller Jr.",
+   text: "The Palestine Archaeological Museum of the British Mandate, with an octagonal tower. The Dead Sea Scrolls were kept and studied here in the 1950s.", wiki: Rockefeller_Archaeological_Museum}
+- {id: first-station, name: First Station, at: [31.76530, 35.22470], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 15, height: 8, style: plaster, roof: hip}, phases: [[1892, now, whole]], built: "1892",
+   text: "The station of the railway from Jaffa, the first in Palestine. Trains stopped here in 1998, and it has been a place of shops and restaurants since 2013.", wiki: Jerusalem_railway_station}
+- {id: king-david-hotel, name: King David Hotel, osm: w38548747, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1931, now, whole]], built: "1929 to 1931",
+   text: "A hotel of pink limestone whose southern wing held the offices of the British Mandate. The Zionist underground group Irgun set off a bomb in it in July 1946 that killed 91 people.", wiki: King_David_Hotel}
+- {id: ymca, name: YMCA Building, osm: w44169052, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: flat, towers: [{at: [0, 0], side: 8, height: 46}]}, phases: [[1933, now, whole]], built: "1928 to 1933, by Arthur Loomis Harmon",
+   text: "The building of the Jerusalem YMCA, with a tower 46 metres high. Its architect also drew the Empire State Building.", wiki: Jerusalem_International_YMCA}
+- {id: government-house, name: Government House, osm: w233955863, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: tiles}, phases: [[1933, now, whole]], built: "1930 to 1933",
+   text: "The seat of the British high commissioner on the Hill of Evil Counsel, in the strip between the lines from 1949 to 1967. The United Nations Truce Supervision Organization has had its offices here since 1948.", wiki: Armon_HaNetziv}
+- {id: mandelbaum-gate, name: Mandelbaum Gate, at: [31.78650, 35.22560], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 12, depth: 10, height: 9, style: plaster}, phases: [[1948, 1967, whole]], built: "a house of 1927, a crossing from 1948",
+   text: "The only crossing between the Israeli and the Jordanian sides of the city from 1948 to 1967, named after the owner of a house that stood here. Diplomats, UN staff and a few pilgrims at Christmas could pass.", wiki: Mandelbaum_Gate}
+- {id: hebrew-university, name: Hebrew University on Mount Scopus, osm: w31451705, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[1925, now, whole]], built: "opened 1925; rebuilt after 1967",
+   text: "The Hebrew University opened here in 1925. From 1948 to 1967 Mount Scopus was an Israeli enclave behind the Jordanian lines, reached by a UN convoy every two weeks.", wiki: Hebrew_University_of_Jerusalem}
+- {id: knesset, name: Knesset, osm: w551414758, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[1966, now, whole]], built: "1966",
+   text: "The building of Israel's parliament, on the hill of Givat Ram. Israel declared Jerusalem its capital; the UN and most states do not recognise the claim to the whole city, and most keep their embassies in Tel Aviv.", wiki: Knesset}
+- {id: shrine-of-the-book, name: Shrine of the Book, osm: w136009915, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 30, height: 4, dome: 9, surface: concrete}, phases: [[1965, now, whole]], built: "1965",
+   text: "The wing of the Israel Museum that holds the Dead Sea Scrolls. Its white roof is shaped like the lid of the jars the first scrolls were found in.", wiki: Shrine_of_the_Book}
+- {id: israel-museum, name: Israel Museum, osm: w44307909, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: flat}, phases: [[1965, now, whole]], built: "1965, enlarged 2010",
+   text: "Israel's national museum of archaeology and art.", wiki: Israel_Museum}
+- {id: supreme-court, name: Supreme Court of Israel, osm: r7116646, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: flat}, phases: [[1992, now, whole]], built: "1992, by Ram Karmi and Ada Karmi-Melamede",
+   text: "The court's building near the Knesset, with a copper pyramid over its library.", wiki: Supreme_Court_of_Israel}
+- {id: great-synagogue, name: Great Synagogue, osm: w119441045, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, roof: flat}, phases: [[1982, now, whole]], built: "1982",
+   text: "A large synagogue on King George Street, built to recall the Temple in its front.", wiki: Great_Synagogue_(Jerusalem)}
+- {id: pater-noster, name: Church of the Pater Noster, at: [31.77770, 35.24515], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: court, width: 30, depth: 40, height: 8, porch: 4, ground: grass}, phases: [[1872, now, whole]], built: "1872, for the Princess of La Tour d'Auvergne",
+   text: "A Carmelite convent on the ground of the Eleona church. Its cloister is lined with the Lord's Prayer in more than 140 languages.", wiki: Church_of_the_Pater_Noster}
+- {id: teddy-stadium, name: Teddy Stadium, osm: r13419132, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 170, width: 135, height: 20, field: [105, 68]}, phases: [[1992, now, whole]], built: "1991, enlarged 2013",
+   text: "The city's football stadium in Malha, named after the mayor Teddy Kollek.", wiki: Teddy_Stadium}
+- {id: chords-bridge, name: Chords Bridge, at: [31.78895, 35.20270], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: hanging, length: 360, side: 160, width: 14, deck: 8, height: 118, stayed: true, leaning: true}, phases: [[2008, now, whole]], built: "2008, by Santiago Calatrava",
+   text: "A bridge for the light railway at the western entrance of the city, held by cables from one leaning mast 118 metres high.", wiki: Chords_Bridge}
+
+# Around the city
+- {id: nabi-samwil, name: Nabi Samwil, at: [31.83310, 35.18110], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 30, height: 10, colour: stone, minarets: [{at: [8, 10], height: 20, style: syrian}]}, phases: [[1157, now, whole]], built: "a crusaders' church of the 12th century, made a mosque",
+   text: "The hilltop where Jews, Christians and Muslims place the tomb of the prophet Samuel, 890 metres up. The crusaders called it Montjoie, for from here pilgrims first saw Jerusalem. A mosque stands above, and a synagogue in the crypt below.", wiki: Nabi_Samwil}
+- {id: nativity, name: Church of the Nativity, osm: w550081368, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: church, width: 26, depth: 54, height: 14, transept: 35, atrium: 20}, phases: [[565, now, whole]], built: "about 565, for Justinian I, over Constantine's church of 339",
+   text: "The basilica in Bethlehem over the cave where by Christian tradition Jesus was born, one of the oldest churches still in use. The Greek Orthodox, Armenian and Catholic churches share it. Bethlehem has been under the Palestinian Authority since 1995.", wiki: Church_of_the_Nativity}
+- {id: rachels-tomb, name: Rachel's Tomb, osm: w1002265723, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 10, depth: 14, height: 6, dome: {diameter: 6, top: 10}, colour: white}, phases: [[1841, now, whole]], built: "the dome by 1622; the hall in 1841, for Moses Montefiore",
+   text: "The place at the northern entrance of Bethlehem that Jews, Christians and Muslims honour as the tomb of Rachel, the wife of Jacob. Muslims also call it the Bilal bin Rabah Mosque. Since 2005 the barrier has walled it off from Bethlehem.", wiki: Rachel's_Tomb}

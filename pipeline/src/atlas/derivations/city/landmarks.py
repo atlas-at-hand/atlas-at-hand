@@ -47,7 +47,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "kofun",
          "ubosot", "chedi", "prang", "prasat", "swing", "wings", "pom",
          "observatory",
-         "seoktap", "cheomseong"}
+         "seoktap", "cheomseong",
+         "qubba", "sepulchre", "hekhal"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -238,6 +239,10 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "cheomseong":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "sepulchre":
+        # The rotunda stands at the landmark's place, and the church runs back from it.
+        a, back = np.radians(turn), shape["depth"] / 2 - shape["rotunda"] / 2
+        return place.rectangle(x - np.sin(a) * back, y - np.cos(a) * back, shape["width"], shape["depth"], turn)
     width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
     if kind == "church" and shape.get("atrium"):
         a = np.radians(turn)
