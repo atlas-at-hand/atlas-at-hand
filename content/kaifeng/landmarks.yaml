@@ -1,0 +1,334 @@
+# The landmarks of Kaifeng, with the recipe each one is drawn from (web/src/city/landmarks.ts, beijing.ts and xian.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml, and those of the Chinese halls, gates and
+# pagodas at the top of content/beijing/landmarks.yaml and content/xian/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. The Song city lies 8 to 10 metres under today's. Its palace, gates and temples are placed after Meng
+# Fanren (2008), who ties the digs to today's streets, and by the Imperial Way under Zhongshan Road, which runs 5 degrees
+# east of north (turn 185 for what faces south along it). Places not tied to a dig can be wrong by a hundred metres or
+# more, and the halls on them are reconstructions of a guessed size. Sizes are published ones where the article gives
+# them, else estimates from photographs and plans.
+
+# Pagodas that stand
+- {id: iron-pagoda, name: Iron Pagoda, osm: w455884241, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 10, height: 56.9, eaves: 13, sides: 8, style: storeys, surface: brick, tiles: black}, phases: [[1049, now, whole]],
+   built: "1049", text: "An octagonal pagoda of thirteen storeys in the Kaibao Temple, of bricks glazed in a colour like iron. It replaced Yu Hao's wooden pagoda, which lightning burned in 1044, and has outlasted every flood since, though the temple around it fell in 1847.", wiki: Iron_Pagoda}
+- {id: fushengta, name: Yu Hao's wooden pagoda, at: [34.81663, 114.36487], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: pagoda, diameter: 14, height: 75, eaves: 13, sides: 8, style: storeys, surface: white, tiles: grey}, phases: [[989, 1044, whole]],
+   built: "989, burned by lightning in 1044", text: "The master builder Yu Hao raised an octagonal pagoda of timber in the Kaibao Temple, the tallest building of the capital. The Iron Pagoda stands on its place. Its height here is an estimate.", wiki: Iron_Pagoda}
+- {id: po-pagoda, name: Po Pagoda, osm: w714997983, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 15, height: 36.7, eaves: 10, sides: 6, style: storeys, surface: grey, tiles: grey},
+   phases: [[990, 1370, whole, {kind: pagoda, diameter: 15, height: 73, eaves: 9, sides: 6, style: storeys, surface: grey, tiles: grey}],
+            [1370, 1680, whole, {kind: pagoda, diameter: 15, height: 28, eaves: 3, sides: 6, style: storeys, surface: grey, tiles: grey}], [1680, now, whole]],
+   built: "Begun in 974 or 977 and finished about 990. The Ming took down its upper storeys, and a small pagoda of seven storeys was set on the rest in the early Qing", text: "The oldest building of Kaifeng, a hexagonal pagoda of brick in the Tianqing Temple on the Po mound south-east of the Song city. A stele gives it nine storeys and 240 chi; three of them stand.", wiki: "zh:繁塔"}
+
+# The palace of the Five Dynasties, the Song and the Jin (Meng 2008: 570 by 690 metres, 4 to 6 metres down)
+- {id: xuande-gate, name: Xuande Gate, at: [34.80360, 114.34609], turn: 185, rank: 1, evidence: excavated,
+   shape: {kind: gatehouse, width: 110, depth: 30, base: 12, height: 32, hall: [60, 22], tiles: green, walls: red, arches: 5, wings: [55, 22]}, phases: [[962, 1127, whole]],
+   built: "962, faced with brick in 1012", text: "The south gate of the palace, with five gateways under a tower, 8.3 metres down. Emperors watched the lantern festival from it. Its size is an estimate.", wiki: Bianjing}
+- {id: daqing-hall, name: Daqing Hall, at: [34.80504, 114.34623], turn: 185, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 60, depth: 30, height: 30, roof: hip, eaves: 2, tiles: green, terrace: [3, 1, 4]}, phases: [[962, 1127, whole]],
+   built: "962 as Qianyuan Hall, named Daqing Hall from 1034", text: "The great hall of the Song palace, for the New Year audience and the enthronements. Its size is an estimate.", wiki: Bianjing}
+- {id: zichen-hall, name: Zichen Hall, at: [34.80630, 114.34658], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 40, depth: 22, height: 22, roof: hip, tiles: green, terrace: [2, 1, 3]}, phases: [[962, 1127, whole]],
+   built: "Early Song", text: "The hall where the emperor held audience on the first and fifteenth days of the month. Its place and size are estimates.", wiki: Bianjing}
+- {id: chuigong-hall, name: Chuigong Hall, at: [34.80737, 114.34516], turn: 185, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 32, depth: 18, height: 18, roof: hip, tiles: green, terrace: [1.5, 1, 3]}, phases: [[962, 1127, whole]],
+   built: "Early Song", text: "The hall of the daily audience, where the emperor heard his ministers. Its place and size are estimates.", wiki: Bianjing}
+- {id: donghua-gate, name: Donghua Gate, at: [34.80683, 114.34920], turn: 95, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 9, height: 20, tiles: green, walls: red, arches: 3}, phases: [[962, 1127, whole]],
+   built: "962", text: "The east gate of the palace. The Fan Lou and the busiest markets lay beyond it.", wiki: Bianjing}
+- {id: xihua-gate, name: Xihua Gate, at: [34.80683, 114.34296], turn: 275, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 9, height: 20, tiles: green, walls: red, arches: 3}, phases: [[962, 1127, whole]],
+   built: "962", text: "The west gate of the palace.", wiki: Bianjing}
+- {id: gongchen-gate, name: Gongchen Gate, at: [34.80976, 114.34671], turn: 5, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 9, height: 20, tiles: green, walls: red, arches: 3}, phases: [[962, 1127, whole]],
+   built: "962", text: "The north gate of the palace.", wiki: Bianjing}
+- {id: mingtang, name: Mingtang, at: [34.80225, 114.34847], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 50, depth: 50, height: 28, roof: pyramid, eaves: 2, tiles: green, terrace: [3, 2, 4]}, phases: [[1117, 1127, whole]],
+   built: "1115 to 1117, on the ground of the Secretariat by Xuande Gate", text: "Huizong's Hall of Light for the rites of the calendar, built after the ancient texts. Its shape and size are estimates.", wiki: "zh:明堂"}
+- {id: taimiao, name: Taimiao, at: [34.80108, 114.35219], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 55, depth: 25, height: 20, roof: hip, tiles: grey, terrace: [2, 1, 3]}, phases: [[962, 1127, whole]],
+   built: "Early Song", text: "The temple of the ancestors of the Song emperors, east of the square before the palace, as the old rule of ancestors on the left asks. Its place and size are estimates.", wiki: Bianjing}
+- {id: chengtian-gate, name: Chengtian Gate, at: [34.80360, 114.34609], turn: 185, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 100, depth: 28, base: 11, height: 30, hall: [55, 20], tiles: green, walls: red, arches: 5, wings: [50, 20]}, phases: [[1161, 1233, whole]],
+   built: "1158 to 1161, on Xuande Gate", text: "The gate of the Jin palace, rebuilt over the Song gate after the palace burned in 1155. It lies 6.3 metres down. Its size is an estimate.", wiki: Bianjing}
+- {id: jin-hall, name: Hall of the Jin palace, at: [34.80504, 114.34623], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 55, depth: 28, height: 26, roof: hip, eaves: 2, tiles: green, terrace: [3, 1, 4]}, phases: [[1161, 1233, whole]],
+   built: "1158 to 1161", text: "The Jin rebuilt the palace for Prince Hailing, and their last emperors ruled from it from 1214 until the Mongols came. Its size is an estimate.", wiki: Siege_of_Kaifeng_(1232)}
+
+# The gates of the outer wall of 956 (Meng 2008). The four main gates had straight double gateways, the others barbicans with bent entries.
+- {id: nanxun-gate, name: Nanxun Gate, at: [34.77392, 114.34308], turn: 190, rank: 1, evidence: excavated,
+   shape: {kind: gatehouse, width: 44, depth: 20, base: 12, height: 26, walls: earth, tiles: grey, arches: 3}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956, rebuilt 1075 to 1078", text: "The middle gate of the south wall, where the Imperial Way left the city, with a square barbican 130 by 80 metres. Dug up on the line of Zhongshan Road.", wiki: Bianjing}
+- {id: xinzheng-gate, name: Xinzheng Gate, at: [34.79846, 114.30286], turn: 280, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 44, depth: 20, base: 12, height: 26, walls: earth, tiles: grey, arches: 3}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956, rebuilt 1075 to 1078", text: "The middle gate of the west wall, also called Shuntian Gate, with a barbican 165 by 120 metres, found in 1982. The road to the Jinming Pool and Luoyang left from it.", wiki: Bianjing}
+- {id: xinsong-gate, name: Xin Song Gate, at: [34.79330, 114.37949], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 44, depth: 20, base: 12, height: 26, walls: earth, tiles: grey, arches: 3}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956, rebuilt 1075 to 1078", text: "The middle gate of the east wall, on the road to the south-east.", wiki: Bianjing}
+- {id: xinfengqiu-gate, name: Xin Fengqiu Gate, at: [34.84186, 114.35494], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 44, depth: 20, base: 12, height: 26, walls: earth, tiles: grey, arches: 3}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956, rebuilt 1075 to 1078", text: "The main gate of the north wall, on the road to the Yellow River and Hebei.", wiki: Bianjing}
+- {id: chenzhou-gate, name: Chenzhou Gate, at: [34.77120, 114.36184], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the south wall, east of Nanxun Gate, on the road to Chenzhou.", wiki: Bianjing}
+- {id: dailou-gate, name: Dailou Gate, at: [34.77775, 114.31661], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the south wall, west of Nanxun Gate.", wiki: Bianjing}
+- {id: xincao-gate, name: Xin Cao Gate, at: [34.81145, 114.38339], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the east wall, north of Xin Song Gate, at the end of the street from the Cao Gate of the inner city.", wiki: Bianjing}
+- {id: wansheng-gate, name: Wansheng Gate, at: [34.82406, 114.30838], turn: 280, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the west wall, north of Xinzheng Gate.", wiki: Bianjing}
+- {id: chenqiao-gate, name: Chenqiao Gate, at: [34.83981, 114.37004], turn: 10, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the north wall, on the road to Chenqiao, where Zhao Kuangyin's soldiers made him emperor in 960.", wiki: Bianjing}
+- {id: weizhou-gate, name: Weizhou Gate, at: [34.84495, 114.33228], turn: 10, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 36, depth: 18, base: 11, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956. Its place on the wall is an estimate", text: "A gate of the north wall, west of Xin Fengqiu Gate.", wiki: Bianjing}
+- {id: west-water-gate, name: West water gate, at: [34.80652, 114.30459], turn: 280, rank: 4, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 22, base: 10, height: 18, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956", text: "Where the Bian came into the city, a gap of 25 metres in the wall, 910 metres north of Xinzheng Gate. Iron gates closed it at night.", wiki: Bianjing}
+- {id: east-water-gate, name: East water gate, at: [34.78268, 114.37720], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 22, base: 10, height: 18, walls: earth, tiles: grey, arches: 1}, phases: [[956, 1127, whole], [1127, 1233, ruin]],
+   built: "956", text: "Where the Bian left the city for the south-east. The Rainbow Bridge lay 7 li beyond it.", wiki: Bianjing}
+
+# The gates of the inner city, the wall of 781
+- {id: zhuque-gate, name: Zhuque Gate, at: [34.78543, 114.34424], turn: 185, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 60, depth: 22, base: 11, height: 26, walls: earth, tiles: grey, arches: 3}, phases: [[781, 1219, whole]],
+   built: "781", text: "The south gate of the inner city, a gap 90 metres wide, 8 to 9 metres down and 350 metres north of today's south gate. The Imperial Way passed through it.", wiki: Bianjing}
+- {id: liang-gate, name: Liang Gate, at: [34.80152, 114.32808], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 10, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[781, 1219, whole]],
+   built: "781", text: "The west gate of the inner city, where the gate of every later wall stood, down to today's Daliang Gate.", wiki: Bianjing}
+- {id: song-gate, name: Song Gate, at: [34.79370, 114.36331], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 10, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[781, 1219, whole]],
+   built: "781", text: "A gate of the east wall of the inner city, beside which the Bian left it. Its name lives on in the east gate of today.", wiki: Bianjing}
+- {id: cao-gate, name: Cao Gate, at: [34.80072, 114.36621], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 10, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[781, 1219, whole]],
+   built: "781", text: "The other gate of the east wall of the inner city. Its name lives on in Caomen Street.", wiki: Bianjing}
+- {id: jiufengqiu-gate, name: Old Fengqiu Gate, at: [34.81398, 114.35613], turn: 5, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 20, base: 10, height: 22, walls: earth, tiles: grey, arches: 1}, phases: [[781, 1219, whole]],
+   built: "781", text: "A gate of the north wall of the inner city. The Kaibao Temple lay beyond it. Its place is an estimate.", wiki: Bianjing}
+
+# Temples, markets and gardens of the Song
+- {id: zhou-bridge, name: Zhou Bridge, at: [34.79159, 114.34487], turn: 185, rank: 2, evidence: excavated,
+   shape: {kind: stele, width: 30, depth: 17, height: 1.5}, phases: [[781, 1642, whole], [2022, now, ruin]],
+   built: "781, an arch from the early Ming, dug up from 2018", text: "The bridge of the Imperial Way over the Bian, 30 metres wide. Digs found it 4 metres under Zhongshan Road, and beside it banks of stone carved with sea horses, beasts and clouds. A museum covers them today.", wiki: "zh:州桥"}
+- {id: xiangguo-song, name: Xiangguo Si, at: [34.79299, 114.34880], turn: 185, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 45, depth: 28, height: 24, roof: hip, eaves: 2, tiles: green, terrace: [2, 1, 4]}, phases: [[712, 1127, whole], [1127, 1642, whole, {kind: dian, width: 36, depth: 22, height: 18, roof: hip, tiles: grey, terrace: [1.5, 1, 3]}]],
+   built: "555, named Xiangguo Si in 712; buried in 1642", text: "The great temple of the capital, with 64 cloisters on 540 mu in the Song, and a market in its courts five times a month. The hall drawn is a reconstruction.", wiki: Daxiangguo_Temple}
+- {id: kaibao-temple, name: Kaibao Temple, at: [34.81583, 114.36486], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 30, depth: 18, height: 16, roof: hip, tiles: grey, terrace: [1.5, 1, 3]}, phases: [[970, 1642, whole], [1662, 1847, whole]],
+   built: "Named in 970, its halls lost in 1642 and again in 1847", text: "A temple of 24 cloisters north-east of the inner city, where the Ministry of Rites held its examinations. Its pagodas stood behind the hall drawn here.", wiki: Iron_Pagoda}
+- {id: fan-lou, name: Fan Lou, at: [34.80683, 114.35164], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 40, depth: 30, height: 18, roof: hip, storeys: 3, tiles: grey, walls: red}, phases: [[1120, 1127, whole]],
+   built: "Rebuilt in the Xuanhe era (1119 to 1125)", text: "The most famous restaurant of the capital, east of Donghua Gate: five buildings of three storeys, joined by flying bridges. Its size is an estimate.", wiki: Bianjing}
+- {id: genyue, name: Genyue, at: [34.81034, 114.35630], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: rock, width: 260, depth: 180, height: 30}, phases: [[1122, 1127, whole]],
+   built: "1117 to 1122, torn down in the siege of 1127", text: "Huizong's garden of rocks and rare plants north-east of the palace, about 6 li around, with a main peak about 30 metres high. Rocks for it were shipped from the south. Its place and outline are estimates.", wiki: "zh:艮岳"}
+- {id: baojin-tower, name: Baojin Tower, at: [34.80468, 114.29130], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 30, depth: 30, height: 20, roof: hip, storeys: 2, tiles: green, walls: red, terrace: [3, 1, 3]}, phases: [[985, 1127, whole]],
+   built: "About 985", text: "A hall on an island in the middle of the Jinming Pool, joined to the shore by an arched bridge, where the emperor watched boat races in spring. Its size is an estimate.", wiki: "zh:金明池"}
+- {id: rainbow-bridge-scroll, name: Along the River During the Qingming Festival, at: [34.77392, 114.42009], turn: 20, rank: 3, evidence: inferred,
+   shape: {kind: stele, width: 4, depth: 1, height: 2}, phases: [[1100, 1127, whole]],
+   built: "Early 12th century", text: "Zhang Zeduan's scroll, 5 metres long, shows the Bian and its boats around a wooden arched bridge like the Rainbow Bridge here, with 814 people, and a city gate. Some scholars date it after 1127.", wiki: Along_the_River_During_the_Qingming_Festival}
+
+# The Ming: the palace of the princes of Zhou, buried in 1642
+- {id: zhou-wumen, name: Wumen of the Zhou palace, at: [34.80351, 114.34608], turn: 185, rank: 2, evidence: excavated,
+   shape: {kind: gatehouse, width: 70, depth: 30, base: 10, height: 24, hall: [40, 18], tiles: green, walls: red, arches: 3, wings: [40, 18]}, phases: [[1381, 1642, whole]],
+   built: "1378 to 1381", text: "The south gate of the palace of Zhu Su, the prince of Zhou, a son of the first Ming emperor. Digs found its base, 70 by 50 metres, 4.5 metres down, over the Jin and Song gates.", wiki: Dragon_Pavilion}
+- {id: chengyun-hall, name: Main hall of the Zhou palace, at: [34.80576, 114.34631], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 45, depth: 24, height: 22, roof: hip, eaves: 2, tiles: green, terrace: [2, 2, 3]}, phases: [[1381, 1642, whole]],
+   built: "1378 to 1381", text: "The hall of audience of the princes of Zhou, whose palace took the ground of the Song palace. Its size is an estimate.", wiki: Dragon_Pavilion}
+- {id: meishan, name: Meishan, at: [34.80930, 114.34667], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: tai, width: 70, depth: 50, height: 12, top: 0.4}, phases: [[1381, 1692, whole]],
+   built: "Ming", text: "The hill of rocks in the garden of the Zhou palace, which stood above the flood of 1642. The Dragon Pavilion stands on it.", wiki: Dragon_Pavilion}
+- {id: drum-tower-ming, name: Drum Tower, at: [34.79471, 114.35005], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tai, width: 32, depth: 27, height: 10.5, faced: true, hall: [22, 15, 18.3], eaves: 2, tiles: grey}, phases: [[1379, 1642, whole], [1680, 1948, whole], [2013, now, whole]],
+   built: "1379, rebuilt after 1642, burned in 1948, rebuilt 2012 to 2013", text: "The drum tower of the city, 28.8 metres high on a base of 10.5. A night market fills the streets around it.", wiki: Kaifeng}
+- {id: iron-rhinoceros, name: Iron Rhinoceros, at: [34.82502, 114.38913], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 2.2}, phases: [[1446, now, whole]],
+   built: "1446", text: "Yu Qian, Grand Coordinator of Shanxi and Henan, had an iron rhinoceros cast and set on the dike north-east of the city to tame the Yellow River.", wiki: Yu_Qian}
+- {id: yuwangtai, name: Yuwangtai, osm: r9947766, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: tai, width: 90, depth: 70, height: 7, hall: [24, 14, 10], tiles: grey}, phases: [[1523, now, whole]],
+   built: "A temple of Yu on the mound from 1523", text: "The Old Music Terrace, named for the blind musician Shi Kuang of the Spring and Autumn period, with a temple of Yu the Great, tamer of floods, on it. Its height is an estimate.", wiki: "zh:禹王台"}
+- {id: yanqing-guan, name: Pavilion of the Jade Emperor, osm: r9921970, turn: 185, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 15, height: 18.3, roof: pyramid, storeys: 2, tiles: green, walls: grey, terrace: [1, 1, 2]}, phases: [[1373, now, whole]],
+   built: "Begun as the Chongyang Temple in 1233, named Yanqing Guan in 1373. Lifted by 3 metres in 2010", text: "All that is left of a Taoist temple founded where Wang Chongyang, who began the Quanzhen school, died. A pavilion of brick, 18.25 metres high, with an octagonal upper storey.", wiki: "zh:延庆观"}
+- {id: synagogue, name: Kaifeng synagogue, at: [34.79660, 114.35640], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 22, depth: 18, height: 12, roof: hip, tiles: grey, terrace: [1, 1, 2]}, phases: [[1163, 1642, whole], [1663, 1860, whole]],
+   built: "1163, restored 1421, rebuilt after floods and a fire, last in 1663, taken down between 1850 and 1866", text: "The synagogue of the Jews of Kaifeng, built like a Chinese temple, its hall facing west towards Jerusalem. Its site is now part of a hospital; its place here is approximate.", wiki: Kaifeng_Jews}
+
+# The Qing city on the silt, and what stands
+- {id: dragon-pavilion, name: Dragon Pavilion, osm: w1368905633, turn: 185, rank: 1, evidence: standing,
+   shape: {kind: tai, width: 60, depth: 40, height: 13, faced: true, hall: [19.1, 11.9, 13.7], roof: hip, eaves: 2, tiles: yellow},
+   phases: [[1692, 1734, whole, {kind: tai, width: 60, depth: 40, height: 13, faced: true, hall: [10, 10, 8], roof: pyramid, tiles: yellow}], [1734, now, whole]],
+   built: "A pavilion in 1692, the hall of the Wanshou Palace in 1734, rebuilt in 1856", text: "A hall of yellow tiles on a brick terrace 13 metres high, up 72 steps, on the rock hill of the Ming palace. Officials bowed here to the emperor's tablet. Panjia Lake lies east of its causeway and Yangjia Lake west.", wiki: Dragon_Pavilion}
+- {id: longting-gate, name: Gate of the Dragon Pavilion, at: [34.80369, 114.34610], turn: 185, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 40, depth: 16, base: 8, height: 18, tiles: yellow, walls: red, arches: 3}, phases: [[1980, now, whole]],
+   built: "Rebuilt in the 20th century", text: "The gate of Longting Park, at the north end of the Song Capital Imperial Street.", wiki: Dragon_Pavilion}
+
+- {id: xiangguo-gate, name: Gate of Xiangguo Si, at: [34.79123, 114.34861], turn: 185, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 30, depth: 14, base: 2, height: 14, tiles: green, walls: red, arches: 3}, phases: [[1662, now, whole]],
+   built: "Qing", text: "The gate of the temple on Ziyou Road.", wiki: Daxiangguo_Temple}
+- {id: xiangguo-tianwang, name: Hall of the Heavenly Kings, osm: w712582297, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 25, depth: 14, height: 13, roof: hip, tiles: green, terrace: [1, 1, 2]}, phases: [[1662, now, whole]],
+   built: "Qing", text: "The first hall of the temple, with the four kings who guard the world.", wiki: Daxiangguo_Temple}
+- {id: xiangguo-hall, name: Mahavira Hall of Xiangguo Si, osm: w712582272, turn: 185, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 34, depth: 24, height: 21, roof: hip, eaves: 2, tiles: yellow, terrace: [2.5, 1, 4]}, phases: [[1662, now, whole]],
+   built: "1661, after the flood of 1642", text: "The main hall of the temple, rebuilt on the silt of 1642 under roofs of yellow and green tiles.", wiki: Daxiangguo_Temple}
+- {id: xiangguo-octagon, name: Octagonal Hall, osm: w712582271, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: roundhall, diameter: 26, height: 18, roofs: 2, tiles: yellow, ring: [34, 7]}, phases: [[1662, now, whole]],
+   built: "Qing", text: "The Hall of Arhats, of eight sides under glazed tiles, with 500 arhats around a wooden Guanyin in the middle.", wiki: Daxiangguo_Temple}
+- {id: xiangguo-library, name: Library of Xiangguo Si, osm: w712582284, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 14, height: 15, roof: hip, storeys: 2, tiles: green, terrace: [1, 1, 2]}, phases: [[1662, now, whole]],
+   built: "Qing", text: "The hall of the scriptures at the back of the temple.", wiki: Daxiangguo_Temple}
+- {id: xiangguo-bell, name: Bell tower of Xiangguo Si, osm: w712582300, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 12, depth: 12, height: 4, hall: [9, 9, 10], roof: pyramid, eaves: 2, tiles: green}, phases: [[1748, now, whole]],
+   built: "Qing, its bell cast in 1748", text: "The bell tower of the temple, with a bronze bell cast in 1748.", wiki: Daxiangguo_Temple}
+- {id: shanshangan, name: Shanshangan Guild Hall, osm: w1354198809, turn: 185, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 12, roof: hip, tiles: green, terrace: [1, 1, 2]}, phases: [[1776, now, whole]],
+   built: "1776", text: "The guild hall of the merchants of Shanxi and Shaanxi, later of Gansu too, on the mansion of a descendant of Xu Da. Its halls and gate arch are carved in wood, brick and stone.", wiki: "zh:山陕甘会馆"}
+- {id: east-mosque, name: East Mosque, osm: r19101998, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 26, height: 13, roof: hip, tiles: green, terrace: [1, 1, 2]}, phases: [[1850, now, whole]],
+   built: "Qing. Its first year here is an estimate", text: "A mosque of the Hui of Kaifeng, its prayer hall built in the Chinese manner and facing west.", wiki: Kaifeng}
+- {id: daliang-gate, name: Daliang Gate, osm: w712538948, turn: 275, rank: 2, evidence: standing,
+   shape: {kind: gatehouse, width: 49, depth: 27, base: 9, height: 22, hall: [30, 12], tiles: grey, walls: grey, arches: 3}, phases: [[1662, now, whole]],
+   built: "1662, its tower rebuilt in our time", text: "The west gate of the walled city, where the west gate of every wall since 781 stood.", wiki: "zh:开封城墙"}
+- {id: anyuan-gate, name: Anyuan Gate, osm: w712539010, turn: 5, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 45, depth: 15, base: 8, height: 16, tiles: grey, walls: grey, arches: 1}, phases: [[1662, now, whole]],
+   built: "1662, rebuilt 1842", text: "The north gate of the walled city.", wiki: "zh:开封城墙"}
+- {id: xiaonan-gate, name: Xinmen, osm: w712582338, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 38, depth: 18, base: 8, height: 16, tiles: grey, walls: grey, arches: 1}, phases: [[1662, now, whole]],
+   built: "1662, rebuilt 1842", text: "A gate of the south wall, called the Small South Gate.", wiki: "zh:开封城墙"}
+- {id: henan-university-hall, name: Auditorium of Henan University, osm: w712556303, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 50, depth: 46, height: 22, roof: hip, tiles: green, walls: red, terrace: [1.5, 1, 2]}, phases: [[1931, now, whole]],
+   built: "1931", text: "The hall of the university founded in 1912 on the ground of the Qing examination hall, where China held its last imperial examination in 1904.", wiki: Henan_University}
+- {id: cathedral, name: Sacred Heart Cathedral, osm: r9907952, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: church, width: 17, depth: 34, height: 18, towers: 45, brick: true}, phases: [[1919, now, whole]],
+   built: "1917 to 1919", text: "The Catholic cathedral of Kaifeng, in the Gothic manner, with a bell tower 45 metres high.", wiki: "zh:耶稣圣心主教座堂_(开封市)"}
+- {id: old-museum, name: Old Henan Museum, osm: w1382446203, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1928, now, whole]],
+   built: "Opened in 1928 in an older office", text: "The provincial museum, founded under Feng Yuxiang, kept here until it moved to Zhengzhou in 1961.", wiki: "zh:河南博物院"}
+- {id: kaifeng-station, name: Kaifeng railway station, osm: w1364425173, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: tiles}, phases: [[1907, now, whole]],
+   built: "1907, rebuilt since", text: "The station of the Bianluo railway, which joined Kaifeng to Zhengzhou in 1907 and to Luoyang in 1909, south of the walls. Its building is a later one.", wiki: Longhai_railway}
+- {id: tv-tower, name: Kaifeng TV Tower, osm: w716890370, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tvtower, diameter: 12, height: 268, pod: [150, 175, 26]}, phases: [[1999, now, whole]],
+   built: "1999", text: "A concrete tower of 268 metres west of the walled city, the tallest building of Kaifeng. The height of its pod is an estimate.", wiki: Kaifeng}
+- {id: baogong-temple, name: Bao Gong Temple, osm: r9908520, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 13, roof: hip, tiles: grey, terrace: [1.5, 1, 2]}, phases: [[1984, now, whole]],
+   built: "Rebuilt in 1984", text: "A temple on the west shore of Baogong Lake for Bao Zheng, who ran Kaifeng prefecture under Emperor Renzong and is a model of the honest judge in plays and stories.", wiki: Bao_Zheng}
+- {id: kaifeng-fu, name: Kaifeng Fu, osm: r9921656, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 20, height: 16, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [2, 1, 3]}, phases: [[2002, now, whole]],
+   built: "A building of our time. Its year here is an estimate", text: "A new prefecture office in the style of the Song, on the north shore of Baogong Lake.", wiki: "zh:开封府"}
+- {id: tianbo-yang, name: Tianbo Yang Mansion, osm: r9905550, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 16, height: 14, roof: hip, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1994, now, whole]],
+   built: "1994", text: "A house of today for the generals of the Yang family of the stories of the Song, on the north shore of Yangjia West Lake. It does not stand on any old site.", wiki: The_Generals_of_the_Yang_Family}
+- {id: millennium-park, name: Millennium City Park, osm: r9905330, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 40, depth: 20, height: 20, roof: hip, storeys: 2, tiles: grey, walls: red, terrace: [2, 1, 3]}, phases: [[1998, now, whole]],
+   built: "Opened 28 October 1998", text: "A park of today that builds the Qingming scroll's city at full size on the west bank of the Dragon Pavilion's lakes, with a rainbow bridge, shops and boats. The hall drawn stands for its buildings.", wiki: "zh:清明上河园"}
+
+# More of the Song and before
+- {id: jianchang-palace, name: Palace of the Later Liang, at: [34.80540, 114.34627], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 45, depth: 22, height: 20, roof: hip, tiles: grey, terrace: [2, 1, 3]}, phases: [[907, 962, whole]],
+   built: "The office of the Tang governors, made a palace in 907", text: "Zhu Wen, governor of Bianzhou, ended the Tang in 907 and made his office the palace of the Later Liang. The Later Jin, Han and Zhou ruled from it, and the Song rebuilt it on a grander plan from 962. Its size is an estimate.", wiki: Later_Liang_(Five_Dynasties)}
+
+# More of the Ming and the Qing
+- {id: south-gate, name: South Gate, at: [34.78233, 114.34393], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: gatehouse, width: 44, depth: 18, base: 9, height: 20, tiles: grey, walls: grey, arches: 1}, phases: [[1387, 1642, whole], [1662, 1950, whole]],
+   built: "With the wall of brick in 1387, rebuilt in 1662 and 1842", text: "The main gate of the south wall, at the end of the street that follows the Imperial Way. It is gone; the year it fell is an estimate.", wiki: "zh:开封城墙"}
+- {id: songmen, name: Song Gate, at: [34.79101, 114.36262], turn: 95, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 9, height: 19, tiles: grey, walls: grey, arches: 1}, phases: [[1387, 1642, whole], [1662, 1950, whole]],
+   built: "With the wall of brick in 1387, rebuilt in 1662 and 1842", text: "The south one of the two east gates, named after the Song Gate of 781. The year it fell is an estimate.", wiki: "zh:开封城墙"}
+- {id: caomen, name: Cao Gate, at: [34.80054, 114.36614], turn: 95, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 18, base: 9, height: 19, tiles: grey, walls: grey, arches: 1}, phases: [[1387, 1642, whole], [1662, 1950, whole]],
+   built: "With the wall of brick in 1387, rebuilt in 1662 and 1842", text: "The north one of the two east gates, named after the Cao Gate of 781. The year it fell is an estimate.", wiki: "zh:开封城墙"}
+- {id: henan-gongyuan, name: Henan examination hall, at: [34.81169, 114.36384], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: dian, width: 20, depth: 20, height: 16, roof: hip, storeys: 2, tiles: grey, walls: red, terrace: [1, 1, 2]}, phases: [[1750, 1912, whole]],
+   built: "Qing. Its first year here is an estimate", text: "The hall where the candidates of Henan sat the provincial examinations in rows of small cells. In 1903 and 1904 the last metropolitan examinations of the empire were held here, since those of Beijing had burned in 1900. The tower drawn stands for the hall.", wiki: Henan_University}
+- {id: kaifeng-stele-1489, name: Stele of 1489, at: [34.79665, 114.35628], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: stele, width: 1, depth: 0.4, height: 2.4, terrace: [1.6, 0.4]}, phases: [[1489, 1642, whole], [1663, 1912, whole]],
+   built: "1489", text: "A stele of the Jews of Kaifeng that tells their history and how the synagogue was built in 1163. It is in the Kaifeng Museum now.", wiki: Kaifeng_Jews}
+
+# More that stands
+- {id: xiangguo-drum, name: Drum tower of Xiangguo Si, osm: w712582299, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 10, depth: 10, height: 4, hall: [8, 8, 9], roof: pyramid, eaves: 2, tiles: green}, phases: [[1700, now, whole]],
+   built: "Qing. Its year here is an estimate", text: "The drum tower of the temple, facing the bell tower across the first court.", wiki: Daxiangguo_Temple}
+- {id: zisheng-pavilion, name: Zisheng Pavilion, osm: w712582266, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 26, height: 26, roof: hip, storeys: 3, eaves: 2, tiles: yellow, terrace: [2, 1, 3]}, phases: [[2002, now, whole]],
+   built: "Rebuilt in our time. Its year here is an estimate", text: "A pavilion at the back of Xiangguo Si, rebuilt after one of the Song that held the temple's treasures.", wiki: Daxiangguo_Temple}
+- {id: shanshangan-gate, name: Gate and stage of the guild hall, osm: w1354198810, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 8, height: 12, roof: hip, storeys: 2, tiles: green, terrace: [0.6, 1, 1]}, phases: [[1776, now, whole]],
+   built: "Qing", text: "The gate of the Shanshangan Guild Hall, with an opera stage on its back facing the hall.", wiki: "zh:山陕甘会馆"}
+- {id: shanshangan-pailou, name: Arch of the guild hall, osm: w1354198840, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 4, height: 11, roof: hip, tiles: green, walls: red}, phases: [[1776, now, whole]],
+   built: "Qing", text: "A wooden arch of the Shanshangan Guild Hall in its first court, carved all over.", wiki: "zh:山陕甘会馆"}
+- {id: shanshangan-east, name: East hall of the guild hall, osm: w1354198818, turn: 275, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 7, height: 7, roof: gable, tiles: grey}, phases: [[1776, now, whole]],
+   built: "Qing", text: "A side hall of the Shanshangan Guild Hall.", wiki: "zh:山陕甘会馆"}
+- {id: shanshangan-west, name: West hall of the guild hall, osm: w1354198817, turn: 95, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 7, height: 7, roof: gable, tiles: grey}, phases: [[1776, now, whole]],
+   built: "Qing", text: "A side hall of the Shanshangan Guild Hall.", wiki: "zh:山陕甘会馆"}
+- {id: wenmiao, name: Confucian temple of Kaifeng prefecture, osm: w712567536, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 16, height: 14, roof: hip, eaves: 2, tiles: green, terrace: [1.5, 1, 3]}, phases: [[1700, now, whole]],
+   built: "Qing, rebuilt since. Its year here is an estimate", text: "The temple of Confucius of the prefecture, behind its Lingxing Gate.", wiki: Kaifeng}
+- {id: baozhu-si, name: Baozhu Temple, osm: w713812878, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 13, height: 11, roof: hip, tiles: grey, terrace: [1, 1, 2]}, phases: [[1700, now, whole]],
+   built: "Its year here is an estimate", text: "A Buddhist temple in the north of the walled city.", wiki: Kaifeng}
+- {id: wenmiao-lingxing, name: Lingxing Gate of the Confucian temple, osm: w1354174791, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 9, depth: 3, height: 8, roof: hip, tiles: grey, walls: red}, phases: [[1700, now, whole]],
+   built: "Qing. Its year here is an estimate", text: "The gate of the Confucian temple of Kaifeng prefecture.", wiki: Kaifeng}
+- {id: xiangfu-wenmiao, name: Confucian hall of Xiangfu county, osm: w1382445381, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 12, roof: hip, tiles: grey, terrace: [1.2, 1, 2]}, phases: [[1700, now, whole]],
+   built: "Qing. Its year here is an estimate", text: "The main hall of the Confucian temple of Xiangfu, the county that shared the city with the prefecture.", wiki: Kaifeng}
+- {id: north-mosque, name: North Mosque, osm: w712538964, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 20, height: 12, roof: hip, tiles: green, terrace: [1, 1, 2]}, phases: [[1850, now, whole]],
+   built: "Qing. Its first year here is an estimate", text: "A mosque in the north of the walled city.", wiki: Kaifeng}
+- {id: west-mosque, name: West Mosque, osm: w1246008087, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 18, height: 11, roof: hip, tiles: green, terrace: [1, 1, 2]}, phases: [[1850, now, whole]],
+   built: "Qing. Its first year here is an estimate", text: "A mosque in the west of the walled city.", wiki: Kaifeng}
+- {id: provincial-government, name: Old provincial government, osm: w1423426017, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1700, 1930, whole, {kind: dian, width: 30, depth: 16, height: 12, roof: hip, tiles: grey, terrace: [1, 1, 2]}], [1930, now, whole]],
+   built: "The governor's office of the Qing, then a building of the Republic. Its years here are estimates", text: "The seat of the government of Henan, which lay in Kaifeng until it moved to Zhengzhou in 1954.", wiki: Kaifeng}
+- {id: liu-shaoqi-hall, name: Liu Shaoqi exhibition hall, osm: w1367292775, turn: 185, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: tiles}, phases: [[1900, now, whole]],
+   built: "A house of before 1949. Its year here is an estimate", text: "The house where Liu Shaoqi, once head of state, was held and died in November 1969 in the Cultural Revolution.", wiki: Liu_Shaoqi}
+- {id: xiaoxi-gate, name: Small West Gate, osm: w712538946, turn: 275, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 16, depth: 12, base: 7, height: 7.5, tiles: grey, walls: grey, arches: 1}, phases: [[1662, now, whole]],
+   built: "Qing", text: "A small gate of the west wall.", wiki: "zh:开封城墙"}
+- {id: jinyao-gate, name: Jinyao Gate, osm: w712538950, turn: 275, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 30, depth: 20, base: 8, height: 16, tiles: grey, walls: grey, arches: 1}, phases: [[1990, now, whole]],
+   built: "Of our time. Its year here is an estimate", text: "A gate cut through the north-west of the wall.", wiki: "zh:开封城墙"}
+- {id: yingbin-gate, name: Yingbin Gate, osm: w1312686685, turn: 275, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 20, depth: 14, base: 7, height: 14, tiles: grey, walls: grey, arches: 1}, phases: [[1990, now, whole]],
+   built: "Of our time. Its year here is an estimate", text: "A gate cut through the south-west of the wall.", wiki: "zh:开封城墙"}
+- {id: hedadong-gate, name: University gate, osm: w712538952, turn: 95, rank: 4, evidence: standing,
+   shape: {kind: gatehouse, width: 18, depth: 12, base: 7, height: 13, tiles: grey, walls: grey, arches: 1}, phases: [[1990, now, whole]],
+   built: "Of our time. Its year here is an estimate", text: "A gate through the east wall by Henan University.", wiki: "zh:开封城墙"}
+- {id: kaifeng-museum-old, name: Old Kaifeng Museum, osm: r9908517, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 50, depth: 30, height: 14, roof: hip, tiles: grey, walls: grey, terrace: [1.5, 1, 3]}, phases: [[1988, now, whole]],
+   built: "Of our time. Its year here is an estimate", text: "The city museum on the south shore of Baogong Lake until the new one opened, where the steles of the Jews of Kaifeng were kept.", wiki: Kaifeng_Jews}
+- {id: kaifeng-museum, name: Kaifeng Museum, osm: w715895936, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat}, phases: [[2018, now, whole]],
+   built: "2018", text: "The new museum of the city, in the new town to the west.", wiki: Kaifeng}
+- {id: wansui-shan, name: Wansui Shan, at: [34.82130, 114.33750], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 200, depth: 140, height: 25}, phases: [[2003, now, whole]],
+   built: "2003", text: "A park of today with a hill, named after Huizong's Genyue, which the Song also called Wansui Shan. Its outline and height are estimates.", wiki: "zh:艮岳"}
+- {id: fuyun-pavilion, name: Fuyun Pavilion, osm: w712556235, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 18, depth: 18, height: 24, roof: hip, storeys: 3, eaves: 2, tiles: grey, walls: red, terrace: [3, 1, 2]}, phases: [[1998, now, whole]],
+   built: "1998", text: "A tower of the Millennium City Park, built after the Song.", wiki: "zh:清明上河园"}
+- {id: imperial-street-west, name: Song Capital Imperial Street, at: [34.80189, 114.34563], turn: 95, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 360, depth: 14, height: 10, roof: hip, storeys: 2, tiles: grey, walls: red}, phases: [[1988, now, whole]],
+   built: "1988", text: "A street of shops in the style of the Song, built on the line of the Imperial Way, from Xinjie Kou to the gate of the Dragon Pavilion. One building stands for each side.", wiki: Kaifeng}
+- {id: imperial-street-east, name: Song Capital Imperial Street, at: [34.80189, 114.34620], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 360, depth: 14, height: 10, roof: hip, storeys: 2, tiles: grey, walls: red}, phases: [[1988, now, whole]],
+   built: "1988", text: "The east side of the street of shops.", wiki: Kaifeng}
+
+- {id: yuwangtai-pailou, name: Arch of Yuwangtai, at: [34.76951, 114.36347], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 12, depth: 3, height: 9, roof: hip, tiles: grey, walls: grey}, phases: [[1762, now, whole]],
+   built: "1762", text: "The arch at the foot of the Old Music Terrace.", wiki: "zh:禹王台"}
+- {id: zhou-donghua, name: East gate of the Zhou palace, at: [34.80683, 114.34934], turn: 95, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 30, depth: 16, base: 8, height: 17, tiles: green, walls: red, arches: 3}, phases: [[1381, 1642, whole]],
+   built: "1378 to 1381", text: "The east gate of the palace of the princes of Zhou. Its place and size are estimates.", wiki: Dragon_Pavilion}
+

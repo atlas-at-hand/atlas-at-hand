@@ -276,6 +276,7 @@ const en = {
   'cityEnterText.toledo': 'See Toledo on its rock in the gorge of the Tagus, from Toletum to the city of three faiths and today, up close.',
   'cityEnterText.naples': 'See Naples grow from Greek Neapolis on its bay into the capital of a kingdom, up close.',
   'cityEnterText.tunis': 'See Phoenician and Roman Carthage, and Tunis growing beside its lake, up close.',
+  'cityEnterText.kaifeng': 'See the Song capital and the cities that the Yellow River buried one on top of another, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

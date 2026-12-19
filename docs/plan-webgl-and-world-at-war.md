@@ -744,6 +744,15 @@ Two cities on either side of the Lake of Tunis, from 850 BCE to today in 31 stag
 - **Speed** on a Linux computer with a graphics card while the map turns at a phone's size: 60 frames a second, 1.6 ms a frame and 1.9 million triangles over the medina today, 1.2 ms and 1.5 million over Roman Carthage in 200. It has not been measured on an M1 or a real phone.
 - **Size:** 16 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of Kaifeng (2026-12-19)
+
+The cities that the Yellow River buried one on top of another, from 750 BCE to today in 30 stages: Daliang of the Wei, the Qin flood of 225 BCE, the county town of Junyi, Bianzhou on the Grand Canal, the walls of 781, the Eastern Capital of the Five Dynasties, the outer wall of 956, the Song capital with its palace, the Imperial Way, the Jinming Pool, its pagodas and Huizong's Genyue, the fall of 1127, the Jin capital, the Mongol siege, the palace of the Ming princes of Zhou, the flood of 1642, the Qing city on the silt, the Dragon Pavilion, the flood of 1841, the river's move north in 1855, the railway and the university, the occupation, the move of the provincial capital to Zhengzhou, the Song rebuilt for visitors and today. The middle lies in the north of the walled city, so that the Song outer wall, the Po Pagoda and the Yellow River's dikes also lie on the map.
+
+- **What is known:** 100 landmarks are placed and sized by published figures, those that stand on their outlines in OpenStreetMap, among them the Iron Pagoda, the Po Pagoda, Xiangguo Si, the Dragon Pavilion, the Yanqing Guan, the Shanshangan Guild Hall, the gates of the Qing wall, the cathedral and the university. The Qing wall, today's lakes and today's 250,000 houses are OpenStreetMap's and Overture's.
+- **What is estimated:** the Song city is under 8 to 10 metres of silt. Its outer wall, gates and palace are placed after Meng Fanren (2008), who gives the lengths of the sides and ties the gates to today's streets, so they can be wrong by a hundred metres or more. The halls of the Song, Jin and Ming palaces, the Song temples and the Fan Lou are reconstructions of a guessed size on guessed places. Where Daliang lay and its outline are guesses. The Bian and the other canals are drawn roughly, and the Yellow River only in today's bed from about 1400. The floods of 225 BCE, 1642 and 1841 are drawn as simple areas for one year each. Every house before ours is made up, as many in each quarter and century as it is thought to have had. Population figures before 1949 are estimates. The ground is today's, so the buried cities stand on the silt that buried them.
+- **Speed:** SPEED
+- **Size:** SIZE on disk for all dates. Deriving takes about DERIVE.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

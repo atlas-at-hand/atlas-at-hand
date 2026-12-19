@@ -95,6 +95,7 @@ from atlas.importers import (
     osm_castilla_la_mancha,
     catastro_toledo,
     ign_mdt_toledo,
+    osm_henan,
 )
 
 DOWNLOADS = {
@@ -187,6 +188,7 @@ DOWNLOADS = {
     osm_castilla_la_mancha.SOURCE_ID: osm_castilla_la_mancha.DOWNLOADS,
     catastro_toledo.SOURCE_ID: catastro_toledo.DOWNLOADS,
     ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
+    osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

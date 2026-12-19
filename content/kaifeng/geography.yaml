@@ -1,0 +1,379 @@
+# Where the city was built up and when, its waters, walls, streets and gardens. Places are latitude and longitude.
+# The Yellow River buried the city several times, and each new one was built on the silt over the last: by the local
+# gazetteer office the Tang city lies 10 to 12 metres under today's, the Song city 8 to 10, the Ming 5 to 6. The walls of
+# the Song are placed after Meng Fanren, "北宋东京开封府城的形制布局" (Palace Museum Journal, 2008), who gives the
+# measured lengths of the outer wall, the inner and palace walls under today's streets and walls, and their gates; the
+# outer wall is drawn straight between its corners, which can be wrong by a hundred metres or more. The Qing wall stands
+# and follows OpenStreetMap's pieces of it. Houses inside the outlines are estimates: the pipeline lays out lots and
+# gives each house its years (pipeline/src/atlas/derivations/kaifeng/).
+
+# Water of today that came or went, and water that is gone. OpenStreetMap's water is named by its ids, water that is
+# gone is drawn as an `area` or as a line with a `width`. `reach` widens water by so many metres. Water of today that
+# is not named here shows from `others` on, as most of it is the ponds of parks and housing made since 1950. `silt`
+# marks water of the Yellow River, which the map draws brown, and `willows` the canals lined with trees. A `flood`
+# covers what it reaches for the years given, apart from the `dry` ground that stayed above it.
+waters:
+  others: 1950
+  entries:
+    # The Yellow River ran far to the north until 1128, and in changing courses near the city until the dikes held it in
+    # about today's bed, 10 km north of the city, from about 1400. Its earlier courses here are not drawn.
+    - {name: Yellow River, osm: [r9732460, r9877800], from: 1400, silt: true}
+    # The Hong Gou, the canal that the Wei led from the Yellow River past Daliang. Its course here is a guess.
+    - {name: Hong Gou, from: 360 BCE, to: 605, width: 24, silt: true, points: [[34.82698, 114.20762], [34.82878, 114.26238], [34.82518, 114.30291], [34.81349, 114.33357], [34.80000, 114.35000], [34.78831, 114.37081], [34.77842, 114.40695], [34.75234, 114.49238]]}
+    # The Bian, the Tongji canal of the Sui, which brought the grain of the south to the Song capital. It came in at the
+    # west water gate, 910 m north of Shuntian Gate, crossed the south of the inner city under the Zhou Bridge and left
+    # by the east water gate. Digs found it 14 to 23 metres wide in the city, 25 to 28 by other accounts. It silted up after 1127.
+    - {name: Bian River, from: 605, to: 1200, width: 24, silt: true, willows: true, points: [[34.79011, 114.20762], [34.80180, 114.26238], [34.80652, 114.30459], [34.80000, 114.31714], [34.79424, 114.32727], [34.79317, 114.33686], [34.79159, 114.34490], [34.79060, 114.34921], [34.78907, 114.35534], [34.78736, 114.36232], [34.78669, 114.36676], [34.78651, 114.37300], [34.78268, 114.37720], [34.77932, 114.39928], [34.77392, 114.42009], [34.76583, 114.44857], [34.74964, 114.49238]]}
+    # The Cai came in at the south-west, ran 10 to 100 m south of the inner city's south wall and left at the south-east.
+    # The Wuzhang brought grain from the east into the north-east of the city, and the Jinshui fed the palace's pools
+    # from the north-west. Their courses outside the inner city are drawn roughly after the texts.
+    - {name: Cai River, from: 960, to: 1200, width: 22, willows: true, points: [[34.75324, 114.20762], [34.76762, 114.26238], [34.77932, 114.29853], [34.78201, 114.31495], [34.78453, 114.32700], [34.78471, 114.34422], [34.78435, 114.36095], [34.78291, 114.36862], [34.77752, 114.37245], [34.77212, 114.37957], [34.76133, 114.40476], [34.73885, 114.44857], [34.71367, 114.49238]]}
+    - {name: Wuzhang River, from: 962, to: 1200, width: 22, willows: true, points: [[34.84227, 114.20762], [34.83867, 114.26238], [34.83687, 114.31167], [34.83148, 114.33357], [34.82653, 114.35657], [34.82428, 114.37409], [34.82356, 114.38603], [34.82698, 114.42119], [34.83417, 114.49238]]}
+    - {name: Jinshui River, from: 962, to: 1127, width: 20, points: [[34.82068, 114.20762], [34.81799, 114.26238], [34.81799, 114.30619], [34.81574, 114.32700], [34.81169, 114.33905], [34.80899, 114.34288]]}
+    # The Jinming Pool, dug 976 to 979 about 300 m west of the outer wall and north of the road from Shuntian Gate:
+    # 1,240 by 1,230 metres by a survey of 2004.
+    - {name: Jinming Pool, from: 979, to: 1200, area: [[34.79910, 114.28451], [34.79910, 114.29809], [34.81016, 114.29809], [34.81016, 114.28451], [34.79910, 114.28451]]}
+    # The moat outside the outer wall, about 40 m wide.
+    - {name: Moat of the outer city, from: 956, to: 1233, width: 40, points: [[34.77998, 114.29839], [34.81399, 114.30570], [34.84799, 114.31300], [34.84278, 114.35124], [34.83756, 114.38950], [34.76892, 114.37476], [34.77352, 114.34299], [34.77998, 114.29839]]}
+    # The lakes of the Dragon Pavilion lie on the low ground of the Ming prince's palace, which the flood of 1642 left
+    # under water. They are named after the families Pan and Yang of the stories of the Song.
+    - {name: Panjia Lake, osm: [r9905553], from: 1643}
+    - {name: Yangjia Lake, osm: [r9905554, r9905549], from: 1643}
+    # Lakes that the flood of 1841 left inside the walls.
+    - {name: Baogong Lake, osm: [r9905337], from: 1842}
+    - {name: Northwest Lake, osm: [r9911228], from: 1842}
+    # Lakes dug since the 1980s, for parks.
+    - {name: Tieta Lake, osm: [r9905145], from: 1985}
+    - {name: Jinglong Lake, osm: [r9905331], from: 1990}
+    - {name: Lake of the Millennium City Park, osm: [r9905332], from: 1998}
+    - {name: Kaifeng West Lake, osm: [r9908136], from: 2014}
+    # The flood of 225 BCE: Wang Ben of Qin broke the Hong Gou against the walls of Daliang, which fell after three months.
+    # How far it spread is a guess.
+    - {name: Flood of 225 BCE, from: 225 BCE, to: 224 BCE, flood: true, area: [[34.79101, 114.27881], [34.78651, 114.37738], [34.82698, 114.38833], [34.86745, 114.37190], [34.86745, 114.29524], [34.82698, 114.27334], [34.79101, 114.27881]]}
+    # The flood of 1642: the dikes were cut during Li Zicheng's siege, and the river covered the city to its roofs.
+    - {name: Flood of 1642, from: 1642, to: 1643, flood: true, area: [[34.68309, 114.20762], [34.68309, 114.49238], [34.91691, 114.49238], [34.91691, 114.20762], [34.68309, 114.20762]]}
+    # The flood of 1841, which surrounded the walls for eight months. The walled city is drawn dry, though water came in.
+    - {name: Flood of 1841, from: 1841, to: 1842, flood: true, area: [[34.68309, 114.20762], [34.68309, 114.49238], [34.91691, 114.49238], [34.91691, 114.20762], [34.68309, 114.20762]], dry: [[[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]]}
+
+# The towns and quarters before the flood of 1642, with the share of their lots that were built on in each year.
+# Between two years the share runs straight, and a place belongs to the first quarter of its `layer` that holds it.
+# `style` is how their houses looked (xian/fabric.py). Each city ends with the flood or the sack that ended it.
+ancient:
+  # Daliang, the capital of Wei from 361 BCE, 12 to 14 metres down and not yet found. Meng puts its east wall along
+  # today's North Gate Street and its west gate 5 li farther west, a city a little larger than today's walled one. Its
+  # outline is a guess.
+  - name: Daliang
+    layer: wei
+    style: han
+    lot: 420
+    levels: [[362 BCE, 0], [360 BCE, 0.3], [340 BCE, 0.55], [320 BCE, 0.6], [250 BCE, 0.65], [226 BCE, 0.65], [225 BCE, 0]]
+    area: [[34.80360, 114.30619], [34.80360, 114.35657], [34.84676, 114.35657], [34.84676, 114.30619], [34.80360, 114.30619]]
+  # The county town of Junyi and the prefecture of the next thousand years, small inside the later walls.
+  - name: Junyi
+    layer: junyi
+    style: town
+    lot: 480
+    levels: [[224 BCE, 0], [200 BCE, 0.15], [1, 0.3], [300, 0.25], [576, 0.35], [700, 0.45], [780, 0.45], [781, 0]]
+    area: [[34.79191, 114.33576], [34.79191, 114.35329], [34.80450, 114.35329], [34.80450, 114.33576], [34.79191, 114.33576]]
+  - name: Palace
+    style: palace
+    lot: 2600
+    levels: [[781, 0.2], [907, 0.4], [962, 0.6], [1000, 0.7], [1126, 0.72], [1127, 0.15], [1155, 0.1], [1161, 0.5], [1214, 0.6], [1232, 0.55], [1233, 0.1], [1300, 0.1], [1378, 0.15], [1381, 0.65], [1641, 0.7], [1642, 0]]
+    area: [[34.80355, 114.34296], [34.80355, 114.34920], [34.80976, 114.34920], [34.80976, 114.34296], [34.80355, 114.34296]]
+  # The great temple of Xiangguo Si, which held 64 cloisters on 540 mu in the Song. Its outline is a guess.
+  - name: Xiangguo Si
+    style: palace
+    lot: 1400
+    levels: [[712, 0], [714, 0.4], [960, 0.55], [1100, 0.65], [1126, 0.65], [1127, 0.35], [1233, 0.25], [1300, 0.4], [1500, 0.5], [1641, 0.5], [1642, 0]]
+    area: [[34.79056, 114.34529], [34.79056, 114.35219], [34.79550, 114.35252], [34.79550, 114.34562], [34.79056, 114.34529]]
+  # The shops and inns along the Bian on both sides of the Zhou Bridge, which the texts and the Qingming scroll show.
+  - name: Markets by the Zhou Bridge
+    style: shop
+    lot: 170
+    levels: [[781, 0], [800, 0.3], [907, 0.5], [960, 0.7], [1050, 0.9], [1126, 0.9], [1127, 0.35], [1233, 0.2], [1368, 0.4], [1500, 0.5], [1641, 0.55], [1642, 0]]
+    area: [[34.78966, 114.33795], [34.78876, 114.36205], [34.79281, 114.36205], [34.79352, 114.33795], [34.78966, 114.33795]]
+  # The inner city, the walled Bianzhou of 781 and the Song city's old core. The Ming city filled it again.
+  - name: Inner city
+    style: town
+    lot: 480
+    levels: [[776, 0], [781, 0.35], [907, 0.55], [960, 0.7], [1050, 0.88], [1126, 0.9], [1127, 0.45], [1214, 0.55], [1232, 0.5], [1233, 0.25], [1300, 0.35], [1368, 0.45], [1450, 0.7], [1600, 0.82], [1641, 0.82], [1642, 0]]
+    area: [[34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78543, 114.36026], [34.78543, 114.33068], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.33160], [34.81398, 114.33219], [34.81398, 114.36807], [34.81241, 114.36774]]
+  # What lay between the inner wall and today's wall, which the Jin built in 1219: part of the Song outer city before.
+  - name: Jin additions
+    style: town
+    lot: 520
+    levels: [[956, 0], [980, 0.4], [1100, 0.7], [1126, 0.7], [1127, 0.2], [1219, 0.35], [1233, 0.15], [1368, 0.3], [1450, 0.55], [1600, 0.7], [1641, 0.7], [1642, 0]]
+    area: [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]
+  # The outer city of 956, which held most of the Song capital's people. It emptied after 1127 and was fields under the Ming.
+  - name: Outer city
+    style: town
+    lot: 560
+    levels: [[955, 0], [956, 0.1], [970, 0.35], [1000, 0.6], [1100, 0.78], [1126, 0.78], [1127, 0.2], [1214, 0.25], [1233, 0.06], [1300, 0.04], [1500, 0.05], [1641, 0.05], [1642, 0]]
+    area: [[34.78030, 114.29896], [34.77392, 114.34308], [34.76939, 114.37436], [34.80331, 114.38164], [34.83723, 114.38892], [34.84238, 114.35116], [34.84753, 114.31340], [34.81392, 114.30618], [34.78030, 114.29896]]
+
+# The quarters since the Qing walled the city again in 1662, on the silt of the flood. `style` is how their houses
+# looked (xian/fabric.py). In the lanes of the quarters that `stays`, an older house stands until today where today's
+# map has none.
+towns:
+  - name: Walled city
+    style: siheyuan
+    stays: true
+    lot: 520
+    levels: [[1662, 0.1], [1680, 0.3], [1750, 0.5], [1840, 0.62], [1841, 0.4], [1845, 0.3], [1870, 0.5], [1910, 0.62], [1938, 0.65], [1950, 0.72], [1990, 0.7]]
+    area: [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]
+  - name: East suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1680, 0], [1750, 0.25], [1840, 0.4], [1841, 0], [1870, 0.2], [1950, 0.45], [1990, 0.3]]
+    area: [[34.78651, 114.36884], [34.78471, 114.37628], [34.79011, 114.37848], [34.79191, 114.36917], [34.78651, 114.36884]]
+  - name: South suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1700, 0], [1800, 0.2], [1840, 0.3], [1841, 0], [1880, 0.15], [1909, 0.3], [1950, 0.55], [1990, 0.35]]
+    area: [[34.78066, 114.34014], [34.78021, 114.35438], [34.77302, 114.35548], [34.77302, 114.34124], [34.78066, 114.34014]]
+  - name: West suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1700, 0], [1800, 0.2], [1840, 0.3], [1841, 0], [1880, 0.2], [1950, 0.45], [1990, 0.3]]
+    area: [[34.80000, 114.32645], [34.80405, 114.32645], [34.80405, 114.32043], [34.80000, 114.32043], [34.80000, 114.32645]]
+  - name: North suburb
+    style: siheyuan
+    lot: 420
+    levels: [[1700, 0], [1800, 0.15], [1840, 0.25], [1841, 0], [1880, 0.15], [1950, 0.4], [1990, 0.3]]
+    area: [[34.82023, 114.35548], [34.82023, 114.36150], [34.82608, 114.36150], [34.82608, 114.35548], [34.82023, 114.35548]]
+
+# Villages at places that keep their names today. beijing/fabric.py strings each along the nearest road or stream and
+# varies its size and shape. How many there were, and how large, is a guess. Each flood swept them away. Inside the
+# outer wall of the Song (`song`) the villages begin after the flood of 1642, when the old walls stood over fields.
+villages:
+  - {name: Songmen, at: [34.7853, 114.3638], radius: 140, levels: &song [[1662, 0], [1700, 0.25], [1840, 0.5], [1841, 0], [1850, 0.3], [1900, 0.6], [1950, 0.7], [1990, 0.6], [2010, 0.3]]}
+  - {name: Beiguanjie, at: [34.8223, 114.3585], radius: 140, levels: *song}
+  - {name: Wangfen, at: [34.8056, 114.3828], radius: 140, levels: &old [[700 BCE, 0], [600 BCE, 0.3], [226 BCE, 0.3], [225 BCE, 0], [200 BCE, 0.2], [100, 0.4], [1100, 0.55], [1641, 0.5], [1642, 0], [1680, 0.3], [1840, 0.55], [1841, 0], [1850, 0.35], [1900, 0.65], [1950, 0.7], [1990, 0.6], [2010, 0.3]]}
+  - {name: Wenzhuang, at: [34.7758, 114.3726], radius: 140, levels: *song}
+  - {name: Wangkoushe, at: [34.8294, 114.3354], radius: 140, levels: *song}
+  - {name: Zhutun, at: [34.7702, 114.3302], radius: 140, levels: *old}
+  - {name: Xinglongtun, at: [34.8165, 114.3863], radius: 140, levels: *old}
+  - {name: Guotun, at: [34.7971, 114.3942], radius: 140, levels: *old}
+  - {name: Xinzhuang, at: [34.8292, 114.3788], radius: 140, levels: *song}
+  - {name: Dalizhuang, at: [34.7628, 114.3568], radius: 140, levels: *old}
+  - {name: Sifangyuan, at: [34.8396, 114.3455], radius: 140, levels: *song}
+  - {name: Dabeigang, at: [34.8399, 114.3665], radius: 140, levels: *song}
+  - {name: Ninglingtun, at: [34.8146, 114.399], radius: 140, levels: *old}
+  - {name: Xiaowangtun, at: [34.7674, 114.3145], radius: 140, levels: *old}
+  - {name: Yangzhengmen, at: [34.7607, 114.3806], radius: 140, levels: *old}
+  - {name: Bian, at: [34.7887, 114.4059], radius: 140, levels: *old}
+  - {name: Dongliulin, at: [34.7506, 114.3509], radius: 140, levels: *old}
+  - {name: Fengshougang, at: [34.7567, 114.3208], radius: 140, levels: *old}
+  - {name: Xiezhuang, at: [34.8424, 114.3846], radius: 140, levels: *old}
+  - {name: Qiantai, at: [34.7755, 114.407], radius: 140, levels: *old}
+  - {name: Mawan, at: [34.8234, 114.4085], radius: 140, levels: *old}
+  - {name: Yantaihe, at: [34.8074, 114.4158], radius: 140, levels: *old}
+  - {name: Cuizhuang, at: [34.7496, 114.3753], radius: 140, levels: *old}
+  - {name: Wuzhai, at: [34.8364, 114.4003], radius: 140, levels: *old}
+  - {name: Tufufen, at: [34.76, 114.3978], radius: 140, levels: *old}
+  - {name: Su, at: [34.7443, 114.3641], radius: 140, levels: *old}
+  - {name: Sandaodi, at: [34.8552, 114.3698], radius: 140, levels: *old}
+  - {name: Nancaiyuan, at: [34.8577, 114.3412], radius: 140, levels: *old}
+  - {name: Danzhai, at: [34.8502, 114.3126], radius: 140, levels: *old}
+  - {name: Niuzhuang, at: [34.859, 114.3556], radius: 140, levels: *old}
+  - {name: Hengchuanwan, at: [34.75, 114.3901], radius: 140, levels: *old}
+  - {name: Niudun, at: [34.7497, 114.3093], radius: 140, levels: *old}
+  - {name: Dadongzhuang, at: [34.8215, 114.4209], radius: 140, levels: *old}
+  - {name: Liusi, at: [34.7621, 114.2891], radius: 140, levels: *old}
+  - {name: Liudian, at: [34.8551, 114.3905], radius: 140, levels: *old}
+  - {name: Wuniangzhuang, at: [34.7855, 114.4271], radius: 140, levels: *old}
+  - {name: Dasu, at: [34.7401, 114.3814], radius: 140, levels: *old}
+  - {name: Jiaojie, at: [34.8431, 114.412], radius: 140, levels: *old}
+  - {name: Chenfen, at: [34.8511, 114.2973], radius: 140, levels: *old}
+  - {name: Jinzhuangli, at: [34.7327, 114.3588], radius: 140, levels: *old}
+  - {name: Gaolou, at: [34.751, 114.4102], radius: 140, levels: *old}
+  - {name: Sanjiadian, at: [34.7302, 114.3431], radius: 140, levels: *old}
+  - {name: Qianhe, at: [34.7401, 114.3041], radius: 140, levels: *old}
+  - {name: Xiangli, at: [34.8143, 114.4353], radius: 140, levels: *old}
+  - {name: Zhongdanzhai, at: [34.8671, 114.3159], radius: 140, levels: *old}
+  - {name: Xiaomaquan, at: [34.8693, 114.3797], radius: 140, levels: *old}
+  - {name: Liuzhuang, at: [34.861, 114.4031], radius: 140, levels: *old}
+  - {name: Dingzhuang, at: [34.7318, 114.3892], radius: 140, levels: *old}
+  - {name: Fanzhuang, at: [34.7576, 114.4259], radius: 140, levels: *old}
+  - {name: Canglou, at: [34.7278, 114.3776], radius: 140, levels: *old}
+  - {name: Dulegang, at: [34.766, 114.434], radius: 140, levels: *old}
+  - {name: Yangzhai, at: [34.7492, 114.2778], radius: 140, levels: *old}
+  - {name: Gaozhai, at: [34.8616, 114.2899], radius: 140, levels: *old}
+  - {name: Changshang, at: [34.7999, 114.4466], radius: 140, levels: *old}
+  - {name: Tubaigang, at: [34.8247, 114.4419], radius: 140, levels: *old}
+  - {name: Dalizhuang, at: [34.8794, 114.3429], radius: 140, levels: *old}
+  - {name: Lidahe, at: [34.7772, 114.4439], radius: 140, levels: *old}
+  - {name: Xiaolizhuang, at: [34.8782, 114.3265], radius: 140, levels: *old}
+  - {name: Taozhuang, at: [34.879, 114.3709], radius: 140, levels: *old}
+  - {name: Yangzhai, at: [34.8425, 114.4339], radius: 140, levels: *old}
+  - {name: Yuanfuzhuang, at: [34.7188, 114.3317], radius: 140, levels: *old}
+  - {name: Yuliangzhai, at: [34.8466, 114.2655], radius: 140, levels: *old}
+  - {name: Maozhuang, at: [34.8735, 114.3986], radius: 140, levels: *old}
+  - {name: Xizhangzhuang, at: [34.7161, 114.3566], radius: 140, levels: *old}
+  - {name: Dijiao, at: [34.872, 114.2958], radius: 140, levels: *old}
+  - {name: Guangzhai, at: [34.7514, 114.2644], radius: 140, levels: *old}
+  - {name: Xinghuaying, at: [34.7738, 114.2508], radius: 140, levels: *old}
+  - {name: Yuanlou, at: [34.7502, 114.435], radius: 140, levels: *old}
+  - {name: Xincang, at: [34.73, 114.2879], radius: 140, levels: *old}
+  - {name: Yudian, at: [34.7222, 114.3026], radius: 140, levels: *old}
+  - {name: Ruanlou, at: [34.7883, 114.4566], radius: 140, levels: *old}
+  - {name: Xijie, at: [34.715, 114.3162], radius: 140, levels: *old}
+  - {name: Yan'an, at: [34.8692, 114.2808], radius: 140, levels: *old}
+  - {name: Zhangwuzhai, at: [34.8724, 114.4149], radius: 140, levels: *old}
+  - {name: Xiaohuihuizhai, at: [34.8902, 114.3328], radius: 120, levels: *old}
+  - {name: Matou, at: [34.7307, 114.4234], radius: 140, levels: *old}
+  - {name: Xuanlou, at: [34.8918, 114.3603], radius: 120, levels: *old}
+  - {name: Weizhai, at: [34.7678, 114.4554], radius: 140, levels: *old}
+  - {name: Nanbeidian, at: [34.8621, 114.4333], radius: 140, levels: *old}
+  - {name: Zhangzhuang, at: [34.7198, 114.4064], radius: 140, levels: *old}
+  - {name: Liutang, at: [34.7103, 114.3814], radius: 140, levels: *old}
+  - {name: Gangxi, at: [34.8107, 114.463], radius: 140, levels: *old}
+  - {name: Luodi, at: [34.8394, 114.2468], radius: 140, levels: *old}
+  - {name: Renhetun, at: [34.7575, 114.4517], radius: 140, levels: *old}
+  - {name: Zhuzhuang, at: [34.8903, 114.3171], radius: 120, levels: *old}
+  - {name: Hezhai, at: [34.759, 114.2461], radius: 140, levels: *old}
+  - {name: Matouji, at: [34.8865, 114.3029], radius: 120, levels: *old}
+  - {name: Xinchengji, at: [34.7293, 114.2726], radius: 140, levels: *old}
+  - {name: Zhuchang, at: [34.8928, 114.3782], radius: 120, levels: *old}
+  - {name: Pantang, at: [34.7418, 114.2565], radius: 140, levels: *old}
+  - {name: Lizhai, at: [34.8515, 114.4509], radius: 140, levels: *old}
+  - {name: Heshangzhuang, at: [34.8975, 114.3448], radius: 120, levels: *old}
+  - {name: Beishengang, at: [34.8269, 114.4645], radius: 140, levels: *old}
+  - {name: Handoumen, at: [34.8216, 114.2326], radius: 140, levels: *old}
+  - {name: Xinzhuang, at: [34.8883, 114.4042], radius: 120, levels: *old}
+  - {name: Wangjiezhuang, at: [34.7328, 114.4393], radius: 140, levels: *old}
+  - {name: Wang'an, at: [34.8761, 114.4282], radius: 140, levels: *old}
+  - {name: Baimugang, at: [34.7002, 114.347], radius: 140, levels: *old}
+  - {name: Xuzhai, at: [34.7958, 114.4719], radius: 140, levels: *old}
+  - {name: Wangfuzhuang, at: [34.7796, 114.47], radius: 140, levels: *old}
+  - {name: Helou, at: [34.7124, 114.2851], radius: 140, levels: *old}
+  - {name: Fuzhaixi, at: [34.8648, 114.45], radius: 140, levels: *old}
+  - {name: Yanglou, at: [34.6967, 114.377], radius: 140, levels: *old}
+  - {name: Zhuozhai, at: [34.841, 114.4688], radius: 140, levels: *old}
+  - {name: Sigedang, at: [34.8427, 114.2318], radius: 140, levels: *old}
+  - {name: Gezhai, at: [34.6984, 114.3131], radius: 140, levels: *old}
+  - {name: Zhoupengzhai, at: [34.7554, 114.4675], radius: 140, levels: *old}
+  - {name: Doumen, at: [34.8127, 114.2214], radius: 140, levels: *old}
+  - {name: Liuji, at: [34.8513, 114.4637], radius: 140, levels: *old}
+  - {name: Xianrenzhuang, at: [34.701, 114.3003], radius: 140, levels: *old}
+  - {name: Houwu, at: [34.7173, 114.4351], radius: 140, levels: *old}
+  - {name: Nianzhang, at: [34.7445, 114.4639], radius: 140, levels: *old}
+  - {name: Shamen, at: [34.8674, 114.2457], radius: 140, levels: *old}
+  - {name: Guozhuang, at: [34.699, 114.4001], radius: 140, levels: *old}
+  - {name: Baihe, at: [34.7372, 114.2406], radius: 140, levels: *old}
+  - {name: Qianzhu, at: [34.8222, 114.4813], radius: 140, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1912
+    areas:
+      # The walled city.
+      - [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]
+  - year: 1949
+    areas:
+      # The railway station of 1909 and the quarters south of the wall, and the suburbs outside the gates.
+      - [[34.78021, 114.33357], [34.77887, 114.36533], [34.77122, 114.36533], [34.77122, 114.33357], [34.78021, 114.33357]]
+      - [[34.78471, 114.36862], [34.78471, 114.37848], [34.80270, 114.37848], [34.80270, 114.36862], [34.78471, 114.36862]]
+  - year: 1962
+    areas:
+      # The factories of the east, the new quarters of the west and the south.
+      - [[34.76852, 114.30072], [34.76852, 114.32591], [34.82338, 114.32591], [34.82338, 114.30072], [34.76852, 114.30072]]
+      - [[34.76852, 114.36862], [34.76852, 114.41024], [34.81349, 114.41024], [34.81349, 114.36862], [34.76852, 114.36862]]
+  - year: 1980
+    areas:
+      - [[34.74604, 114.28429], [34.74604, 114.42119], [34.83597, 114.42119], [34.83597, 114.28429], [34.74604, 114.28429]]
+
+# Grounds without ordinary houses, in the years they were kept open. The Imperial Way before the palace was by the
+# texts some 200 paces wide, with covered walks and ditches lined with lotus and fruit trees, as far as the Zhou Bridge.
+squares:
+  - {name: Imperial Way, from: 960, to: 1127, area: [[34.79191, 114.34392], [34.79191, 114.34589], [34.80355, 114.34707], [34.80355, 114.34510], [34.79191, 114.34392]]}
+  - {name: Square before the Dragon Pavilion, from: 1734, to: now, area: [[34.80360, 114.34565], [34.80360, 114.34653], [34.80504, 114.34667], [34.80504, 114.34580], [34.80360, 114.34565]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # Huizong's garden of rocks and rare trees north-east of the palace, built 1117 to 1122, about 6 li around, and torn
+  # down for firewood in the siege of 1127. Its place and outline are estimates.
+  - {name: Genyue, spread: 160, from: 1117, to: 1127, area: [[34.80719, 114.35164], [34.80719, 114.36095], [34.81349, 114.36095], [34.81349, 114.35164], [34.80719, 114.35164]]}
+  - {name: Qionglin Garden, spread: 220, from: 965, to: 1127, area: [[34.78876, 114.28451], [34.78876, 114.29809], [34.79730, 114.29809], [34.79730, 114.28451], [34.78876, 114.28451]]}
+  - {name: Garden of the Jinming Pool, spread: 400, from: 979, to: 1127, area: [[34.79820, 114.28341], [34.79820, 114.29918], [34.81106, 114.29918], [34.81106, 114.28341], [34.79820, 114.28341]]}
+  - {name: Gardens of the Prince of Zhou, spread: 260, from: 1381, to: 1642, area: [[34.80976, 114.33850], [34.80976, 114.35274], [34.81304, 114.35274], [34.81304, 114.33850], [34.80976, 114.33850]]}
+  - {name: Courts of the Dragon Pavilion, spread: 300, from: 1692, to: now, area: [[34.80504, 114.34485], [34.80504, 114.34847], [34.81061, 114.34847], [34.81061, 114.34485], [34.80504, 114.34485]]}
+
+# Temples, mosques and guild halls whose halls of today are old. Outlines inside get the year and the look given here (modern.py).
+halls:
+  - {name: Xiangguo Si, year: 1700, style: siheyuan, area: [[34.79101, 114.34836], [34.79101, 114.35044], [34.79424, 114.35066], [34.79424, 114.34858], [34.79101, 114.34836]]}
+  - {name: Shanshangan Guild Hall, year: 1776, style: siheyuan, area: [[34.79790, 114.34710], [34.79790, 114.34780], [34.79865, 114.34780], [34.79865, 114.34710]]}
+  - {name: Yanqing Guan, year: 1373, style: siheyuan, area: [[34.79290, 114.34010], [34.79290, 114.34065], [34.79350, 114.34065], [34.79350, 114.34010]]}
+  - {name: East Mosque, year: 1850, style: siheyuan, area: [[34.79440, 114.35730], [34.79440, 114.35890], [34.79510, 114.35890], [34.79510, 114.35730]]}
+  - {name: Dragon Pavilion, year: 1734, style: siheyuan, area: [[34.80800, 114.34550], [34.80800, 114.34780], [34.81000, 114.34780], [34.81000, 114.34550]]}
+
+# Walls drawn by hand. The Qing wall follows OpenStreetMap's pieces of it, joined into a ring.
+walls:
+  # Daliang, drawn as a guess.
+  - {name: Walls of Daliang, from: 360 BCE, to: 225 BCE, width: 18, height: 10, surface: earth, points: [[34.80360, 114.30619], [34.80360, 114.35657], [34.84676, 114.35657], [34.84676, 114.30619], [34.80360, 114.30619]]}
+  # The wall of Bianzhou, which Li Mian raised in 781 and the Song kept as the wall of the inner city, 20 li 155 bu
+  # around by the texts. Its south and north walls stood until the Jin moved them out in 1219.
+  - {name: Wall of the inner city, from: 781, to: 1219, width: 16, height: 10, surface: earth, towers: 150, tower: [8, 10, 0.5], around: [34.79910, 114.34781],
+     points: [[34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78543, 114.36026], [34.78543, 114.33068], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.33160], [34.81398, 114.33219], [34.81398, 114.36807], [34.81241, 114.36774]]}
+  # The outer wall of 956, by the texts 4 zhang high: dug up, it is 34 m wide at its foot and stands 8.7 m.
+  - {name: Outer wall, from: 956, to: 1233, width: 30, height: 12, surface: earth, towers: 100, tower: [10, 14, 0.5], around: [34.80719, 114.34671],
+     points: [[34.78030, 114.29896], [34.77392, 114.34308], [34.76939, 114.37436], [34.80331, 114.38164], [34.83723, 114.38892], [34.84238, 114.35116], [34.84753, 114.31340], [34.81392, 114.30618], [34.78030, 114.29896]]}
+  # The Ming kept its ruin as a dike against the river.
+  - {name: Ruins of the outer wall, from: 1233, to: 1642, width: 34, height: 5, surface: earth, points: [[34.78030, 114.29896], [34.77392, 114.34308], [34.76939, 114.37436], [34.80331, 114.38164], [34.83723, 114.38892], [34.84238, 114.35116], [34.84753, 114.31340], [34.81392, 114.30618], [34.78030, 114.29896]]}
+  - {name: Wall of the palace, from: 962, to: 1233, width: 10, height: 9, surface: red, points: [[34.80355, 114.34296], [34.80355, 114.34920], [34.80976, 114.34920], [34.80976, 114.34296], [34.80355, 114.34296]]}
+  - {name: Wall of the prince of Zhou's palace, from: 1381, to: 1642, width: 9, height: 9, surface: red, points: [[34.80355, 114.34296], [34.80355, 114.34920], [34.80976, 114.34920], [34.80976, 114.34296], [34.80355, 114.34296]]}
+  - {name: Outer wall of the prince of Zhou's palace, from: 1381, to: 1642, width: 6, height: 6, surface: red, points: [[34.80090, 114.33850], [34.80090, 114.35274], [34.81304, 114.35274], [34.81304, 114.33850], [34.80090, 114.33850]]}
+  # The Jin wall of 1219, on the line the Ming and Qing kept. The Ming faced it with brick.
+  - {name: City wall, from: 1219, to: 1387, width: 16, height: 10, surface: earth, towers: 140, tower: [10, 12, 0.5], around: [34.80090, 114.34781], points: [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]}
+  - {name: City wall, from: 1387, to: 1642, width: 16, height: 12, surface: greybrick, towers: 140, tower: [10, 12, 0.5], around: [34.80090, 114.34781], points: [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]}
+  # Rebuilt in 1662 and again in 1842: 8 m high and 5 m wide at the top.
+  - {name: City wall, from: 1662, to: now, width: 12, height: 8, surface: greybrick, towers: 140, tower: [8, 10, 0.5], around: [34.80090, 114.34781], points: [[34.81891, 114.33485], [34.81949, 114.33586], [34.81929, 114.34008], [34.82007, 114.34725], [34.82008, 114.34909], [34.8187, 114.36395], [34.81808, 114.36822], [34.8177, 114.36866], [34.81709, 114.36873], [34.81241, 114.36774], [34.80783, 114.36652], [34.80039, 114.36613], [34.79581, 114.36382], [34.79077, 114.36258], [34.78746, 114.36129], [34.78244, 114.35873], [34.78188, 114.35808], [34.78239, 114.35034], [34.78273, 114.34863], [34.78255, 114.34383], [34.78418, 114.33931], [34.78599, 114.32682], [34.78644, 114.32606], [34.78726, 114.32594], [34.79205, 114.32716], [34.79652, 114.32657], [34.79924, 114.32719], [34.80184, 114.32805], [34.80583, 114.33015], [34.81241, 114.3316], [34.8147, 114.33246], [34.81716, 114.33365], [34.81891, 114.33485]]}
+
+bridges:
+  # The Zhou Bridge, where the Imperial Way crossed the Bian: 30 m wide, an arch from the Ming. Dug up from 2018.
+  - {name: Zhou Bridge, from: 781, to: 1642, at: [34.79159, 114.34487], bearing: 5, length: 40, width: 30, surface: travertine, span: 6}
+  # The Rainbow Bridge of the Qingming scroll, a timber arch 7 li outside the east water gate.
+  - {name: Rainbow Bridge, from: 1050, to: 1127, at: [34.77392, 114.42009], bearing: 110, length: 40, width: 9, surface: wood, span: 20}
+bridge_years: {}
+aqueducts: []
+
+# The main streets before today's, which follow some of them.
+streets:
+  # The Imperial Way from the palace to the south gate of the outer city, 8 m under today's Zhongshan Road. In the inner
+  # city its roads were about 30 paces wide.
+  - {name: Imperial Way, from: 781, to: 1642, width: 40, surface: earth, points: [[34.77392, 114.34308], [34.80355, 114.34608]]}
+  - {name: Imperial Way, from: 1662, to: now, width: 20, surface: earth, points: [[34.78246, 114.34394], [34.80342, 114.34607]]}
+  # The streets from the inner city's gates to those of the outer city.
+  - {name: Street of the Liang Gate, from: 956, to: 1127, width: 30, surface: earth, points: [[34.79846, 114.30286], [34.80108, 114.31714], [34.80153, 114.32810], [34.80153, 114.34588]]}
+  - {name: Street of the Song Gate, from: 956, to: 1127, width: 30, surface: earth, points: [[34.79730, 114.34545], [34.79550, 114.36643], [34.79330, 114.37949]]}
+  - {name: Street of the Fengqiu Gate, from: 956, to: 1127, width: 30, surface: earth, points: [[34.80976, 114.34671], [34.81398, 114.34714], [34.84186, 114.35494]]}
+  - {name: Street of the Cao Gate, from: 956, to: 1127, width: 26, surface: earth, points: [[34.80072, 114.34580], [34.80081, 114.36643], [34.80135, 114.38121]]}
+  # The four streets of the Qing city from the Drum Tower.
+  - {name: West Gate Street, from: 1662, to: now, width: 14, surface: earth, points: [[34.80148, 114.32810], [34.80084, 114.33905], [34.80070, 114.34584]]}
+  - {name: Cao Gate Street, from: 1662, to: now, width: 14, surface: earth, points: [[34.80070, 114.34584], [34.80022, 114.35504], [34.80076, 114.36741]]}
+
+# Names on the map.
+quarters:
+  - {name: Daliang, at: [34.82518, 114.33138], kind: quarter, from: 361 BCE, to: 225 BCE}
+  - {name: Hong Gou, at: [34.82968, 114.28429], kind: water, from: 360 BCE, to: 604}
+  - {name: Junyi, at: [34.79820, 114.34452], kind: quarter, from: 224 BCE, to: 575}
+  - {name: Bianzhou, at: [34.79820, 114.34781], kind: quarter, from: 576, to: 906}
+  - {name: Dongjing, at: [34.81979, 114.34671], kind: quarter, from: 907, to: 1126}
+  - {name: Palace City, at: [34.80657, 114.34639], kind: quarter, from: 907, to: 1233}
+  - {name: Inner city, at: [34.79730, 114.35986], kind: quarter, from: 781, to: 1219}
+  - {name: Outer city, at: [34.82968, 114.37519], kind: quarter, from: 956, to: 1233}
+  - {name: Jinming Pool, at: [34.80468, 114.29130], kind: water, from: 979, to: 1200}
+  - {name: Bian River, at: [34.79910, 114.31495], kind: water, from: 605, to: 1200}
+  - {name: Cai River, at: [34.78246, 114.33357], kind: water, from: 960, to: 1200}
+  - {name: Wuzhang River, at: [34.83148, 114.34124], kind: water, from: 962, to: 1200}
+  - {name: Bianjing, at: [34.80270, 114.34671], kind: quarter, from: 1127, to: 1367}
+  - {name: Palace of the Prince of Zhou, at: [34.80683, 114.34642], kind: quarter, from: 1381, to: 1642}
+  - {name: Kaifeng, at: [34.80270, 114.34671], kind: quarter, from: 1368, to: 1641}
+  - {name: Kaifeng, at: [34.79730, 114.34671], kind: quarter, from: 1662, to: now}
+  - {name: Yellow River, at: [34.90792, 114.32810], kind: water, from: 1500, to: now}
+  - {name: Songmen, at: [34.78831, 114.37300], kind: quarter, from: 1700, to: now}
+  - {name: Gulou, at: [34.79191, 114.34781], kind: quarter, from: 1950, to: now}
+  - {name: Jinming, at: [34.78651, 114.29743], kind: quarter, from: 1990, to: now}
+  - {name: Yuwangtai, at: [34.76223, 114.36424], kind: quarter, from: 1955, to: now}
+  - {name: Shunhe, at: [34.79281, 114.39928], kind: quarter, from: 1955, to: now}
+  - {name: Liuyuankou, at: [34.85936, 114.35657], kind: quarter, from: 1700, to: now}

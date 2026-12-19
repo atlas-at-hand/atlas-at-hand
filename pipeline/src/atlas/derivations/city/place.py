@@ -198,6 +198,11 @@ TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 # ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
 TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
+# In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
+# Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
+# ground. The plain lies about 70 m up and the river's bed a few metres above it.
+KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

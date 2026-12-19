@@ -236,6 +236,11 @@ export const CITIES = [
     id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
     home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
   },
+  {
+    // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
+    id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
+    home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
