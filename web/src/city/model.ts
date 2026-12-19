@@ -476,6 +476,15 @@ export type Shape =
   | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
   /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
   | { kind: 'rainbow'; width: number; depth: number; height: number }
+  /**
+   * Timbuktu (timbuktu.ts). A mosque or tomb of banco: walls `height` high that lean in a little, with buttresses every `step`
+   * metres that rise above the parapet as pinnacles; a prayer hall under a flat roof at the back and an open `court` in front;
+   * `towers` that narrow to their tops with wooden stakes standing out of them. A `tomb` is a small closed room.
+   */
+  | {
+      kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
+      towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

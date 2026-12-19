@@ -1,0 +1,108 @@
+# Timbuktu through time, drawn by hand on today's map (derivations/timbuktu). Places are [latitude, longitude]. Years are
+# astronomical, `now` is today. What comes from OpenStreetMap is named by its id. Everything here is an estimate unless a
+# note says where it comes from.
+
+# The water of each time (seoul/waters.py). The Niger and its arms, the marshes and the channel from the river to Kabara
+# keep today's courses at every date, though the flood rose and fell each year and its channels moved. Ponds not named
+# here stand from `others`: they are hollows that the flood or the ground water fills.
+waters:
+  others: 1000
+  entries:
+    # The canal from Kabara to the west side of the town, which the French had dug from 1917 to 1921 with forced labour
+    # along the course of the old flood channel. It silted up in the droughts and was dredged again in 2007 with
+    # Libyan money, with a basin at its end. Leo Africanus about 1510 tells of sluices that let the flood into the town,
+    # and Barth of the flood of 1640 that reached the Badjindé quarter, but those channels are not drawn.
+    - {name: Canal from Kabara to the town, osm: [r15764188], from: 1921}
+    - {name: Canal from Kabara to the town, osm: [w169927023, w169927024, w709608188, w709608197], width: 9, from: 1921}
+    - {name: Basin at the canal's end, osm: [w709616231], from: 2008}
+
+# The camp, the quarters and the edge of the town, laid out by rule between today's lanes (timbuktu/fabric.py). `levels`
+# is the share of the ground built on in each year. What two areas hold belongs to the first. Near the market most houses
+# are of banco, farther out most are huts; the share of huts falls through the centuries (fabric.HUTS). The extent of the
+# town in each century is a guess from the places of its mosques, the chronicles and the travellers' accounts.
+towns:
+  # By tradition the Tuareg camped here in the dry season, by a well kept by a woman named Buktu, about 1100. The UNESCO
+  # plan places the well in Badjindé, south of the Sidi Yahya mosque.
+  - name: Camp by the well
+    style: camp
+    lot: 900
+    area: [[16.7738, -3.0098], [16.7742, -3.0050], [16.7718, -3.0035], [16.7692, -3.0045], [16.7686, -3.0088], [16.7708, -3.0108]]
+    levels: [[1080, 0], [1100, 0.35], [1180, 0.6], [1240, 0.3], [1300, 0]]
+  # Around the market and Sidi Yahya.
+  - name: Badjindé
+    area: [[16.7760, -3.0090], [16.7760, -3.0050], [16.7735, -3.0040], [16.7712, -3.0050], [16.7705, -3.0080], [16.7728, -3.0095]]
+    levels: [[1150, 0], [1250, 0.3], [1325, 0.5], [1450, 0.75], [1580, 0.95], [1600, 0.85], [1700, 0.7], [1800, 0.65], [1853, 0.75], [1950, 0.95]]
+  # Around the Sankore mosque, in the north.
+  - name: Sankore
+    area: [[16.7800, -3.0090], [16.7800, -3.0035], [16.7770, -3.0025], [16.7745, -3.0035], [16.7760, -3.0050], [16.7760, -3.0090]]
+    levels: [[1200, 0], [1300, 0.3], [1400, 0.55], [1500, 0.8], [1580, 0.9], [1600, 0.75], [1700, 0.55], [1800, 0.5], [1853, 0.65], [1950, 0.9]]
+  # Around the Djinguereber mosque, in the south-west.
+  - name: Djinguereber
+    area: [[16.7728, -3.0095], [16.7705, -3.0080], [16.7690, -3.0090], [16.7688, -3.0125], [16.7715, -3.0135], [16.7745, -3.0125], [16.7760, -3.0090]]
+    levels: [[1250, 0], [1327, 0.35], [1450, 0.65], [1580, 0.9], [1600, 0.8], [1700, 0.6], [1800, 0.55], [1853, 0.7], [1950, 0.9]]
+  # In the south-east.
+  - name: Sareikeina
+    area: [[16.7735, -3.0040], [16.7740, -3.0010], [16.7700, -3.0000], [16.7672, -3.0030], [16.7680, -3.0060], [16.7705, -3.0080], [16.7712, -3.0050]]
+    levels: [[1300, 0], [1400, 0.25], [1500, 0.55], [1580, 0.8], [1600, 0.6], [1700, 0.4], [1800, 0.35], [1853, 0.5], [1950, 0.85]]
+  # The wider town of the 16th century, which shrank after the Moroccan conquest and in the wars of the 18th century.
+  # Barth found ruins and rubbish mounds around the town in 1853. Today's town has covered it since the 1960s.
+  - name: Edge of the town
+    area: [[16.7835, -3.0150], [16.7840, -3.0030], [16.7810, -2.9985], [16.7740, -2.9970], [16.7665, -2.9990], [16.7640, -3.0060], [16.7660, -3.0130], [16.7700, -3.0170], [16.7790, -3.0175]]
+    levels: [[1350, 0], [1450, 0.15], [1530, 0.35], [1580, 0.45], [1600, 0.3], [1650, 0.15], [1750, 0.05], [1850, 0.08], [1894, 0.1], [1960, 0]]
+
+# Villages at the places that keep their names, strung along the nearest track or channel (timbuktu/fabric.py), each of
+# its own size and shape: Kabara, the port of Timbuktu at the end of its channel, and the villages of fishermen,
+# boatmen and farmers on the river.
+villages:
+  - {name: Kabara, at: [16.7071, -2.9851], radius: 220, levels: [[1150, 0], [1325, 0.35], [1500, 0.6], [1591, 0.55], [1700, 0.35], [1853, 0.45], [1950, 0.6]]}
+  - {name: Korioumé, at: [16.6627, -3.0245], radius: 150, levels: [[1300, 0], [1500, 0.3], [1900, 0.45], [1960, 0.6]]}
+  - {name: Toya, at: [16.6568, -3.0494], radius: 150, levels: [[1300, 0], [1500, 0.3], [1900, 0.45], [1960, 0.6]]}
+  - {name: Hamadya, at: [16.6565, -3.0454], radius: 90, levels: [[1500, 0], [1700, 0.3], [1960, 0.5]]}
+  - {name: Hondo-Bomon, at: [16.6656, -2.9618], radius: 120, levels: [[1400, 0], [1600, 0.3], [1960, 0.5]]}
+  - {name: Bourem-Inaly, at: [16.6904, -2.8515], radius: 140, levels: [[1300, 0], [1500, 0.3], [1900, 0.45], [1960, 0.6]]}
+
+# The ground built on by each year, for the years of today's houses (timbuktu/modern.py). The first holds the old town as
+# the French found it in 1894, as Barth's and Dubois's descriptions give it.
+later:
+  - year: 1894
+    areas:
+      - [[16.7800, -3.0115], [16.7802, -3.0035], [16.7770, -3.0020], [16.7735, -3.0005], [16.7695, -3.0000], [16.7670, -3.0030], [16.7685, -3.0128], [16.7715, -3.0140], [16.7760, -3.0130]]
+  - year: 1960
+    areas:
+      - [[16.7860, -3.0170], [16.7865, -3.0020], [16.7820, -2.9960], [16.7700, -2.9940], [16.7630, -2.9980], [16.7620, -3.0080], [16.7660, -3.0160], [16.7750, -3.0190]]
+  - year: 1975
+    areas:
+      - [[16.7890, -3.0220], [16.7895, -3.0000], [16.7840, -2.9920], [16.7700, -2.9900], [16.7590, -2.9950], [16.7580, -3.0080], [16.7640, -3.0190], [16.7760, -3.0240]]
+
+# Squares, kept free of houses in their years: the market, and the open ground in front of the great mosques.
+squares:
+  - {name: Grand Marché, from: 1325, to: now, area: [[16.77470, -3.00735], [16.77465, -3.00685], [16.77410, -3.00685], [16.77405, -3.00735]]}
+  - {name: Place de l'Indépendance, from: 1960, to: now, area: [[16.77100, -3.00845], [16.77100, -3.00790], [16.77050, -3.00790], [16.77050, -3.00845]]}
+
+# Gardens by the wells and the flood hollows west and south of the town, with the square metres for each tree (timbuktu/trees.py).
+gardens:
+  - {name: Gardens west of the town, spread: 180, from: 1400, to: now, area: [[16.7680, -3.0200], [16.7690, -3.0160], [16.7640, -3.0150], [16.7620, -3.0190]]}
+  - {name: Gardens by the ponds, spread: 220, from: 1400, to: now, area: [[16.7620, -3.0230], [16.7625, -3.0170], [16.7560, -3.0165], [16.7555, -3.0225]]}
+
+walls: []
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# Tracks of sand before today's roads: to the port at Kabara, and the caravan road north to the salt mines of Taoudenni.
+streets:
+  - {name: Track to Kabara, from: 1150, to: now, width: 6, surface: earth, points: [[16.7680, -3.0060], [16.7600, -3.0040], [16.7500, -3.0010], [16.7400, -2.9975], [16.7300, -2.9945], [16.7200, -2.9915], [16.7100, -2.9875]]}
+  - {name: Caravan road to Taoudenni, from: 1100, to: now, width: 5, surface: earth, points: [[16.7800, -3.0070], [16.7900, -3.0080], [16.8050, -3.0110], [16.8250, -3.0150], [16.8450, -3.0190], [16.8650, -3.0230]]}
+
+quarters:
+  - {name: Djinguereber, at: [16.7712, -3.0108], kind: quarter, from: 1327, to: now}
+  - {name: Sankore, at: [16.7780, -3.0060], kind: quarter, from: 1300, to: now}
+  - {name: Badjindé, at: [16.7739, -3.0077], kind: quarter, from: 1300, to: now}
+  - {name: Sareikeina, at: [16.7700, -3.0038], kind: quarter, from: 1400, to: now}
+  - {name: Abaradjou, at: [16.7830, -3.0085], kind: quarter, from: 1960, to: now}
+  - {name: Bellefarandi, at: [16.7765, -2.9995], kind: quarter, from: 1960, to: now}
+  - {name: Hammabangou, at: [16.7705, -2.9975], kind: quarter, from: 1960, to: now}
+  - {name: Kabara, at: [16.7071, -2.9851], kind: quarter, from: 1300, to: now}
+  - {name: Korioumé, at: [16.6627, -3.0245], kind: quarter, from: 1500, to: now}
+  - {name: Niger, at: [16.6550, -3.0000], kind: water, from: 1000, to: now}
+  - {name: Sahara, at: [16.8400, -3.0200], kind: hill, from: 1000, to: now}

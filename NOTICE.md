@@ -645,3 +645,13 @@ both changed and licensed under the Open Government Licence v3.0. The years and
 heights of houses built after 1975 come from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
 landmarks and outlines in `content/edinburgh/` are the atlas's own.
+
+The houses, streets, water and trees of Timbuktu (`timbuktu/` in a release) are
+derived from OpenStreetMap and from the outlines of buildings of Overture Maps
+(release 2026-12-16.0, Overture Maps Foundation), which joins those of
+OpenStreetMap and Microsoft. Both are under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30
+as at Constantinople, with the same terms, changed, and the years and heights of
+many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/timbuktu/` are the atlas's own.
