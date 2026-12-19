@@ -47,9 +47,10 @@ TURNS = (1610, 1749, 1890)
 # Outside the walled town of 1520, which keeps its own outline, a place is tested against the hand-drawn outlines at a
 # point moved smoothly by about REACH metres: the first near the town, the second from SUBURBS out. The moves change
 # over about REACH_WAVE metres, so the suburbs reach out along some streets and stop short on others.
-REACH, REACH_WAVE, WALLED = (70.0, 260.0), 700.0, 1520
-# Within RIM metres of the edge of the moved town at its largest, ever fewer lots were built on, and none at the edge.
-# From TOWN out to SUBURBS, up to this extra share of the lots stayed empty, as gardens and fields between the houses.
+# The narrow suburbs of the outlines up to OLD keep the first move everywhere.
+REACH, REACH_WAVE, WALLED, OLD = (70.0, 260.0), 700.0, 1520, 1840
+# Within RIM metres of the edge of the moved town at its largest, ever fewer houses after OLD were built, and none at
+# the edge. From TOWN out to SUBURBS, up to this extra share of their lots stayed empty, as gardens and fields.
 RIM, FARTHER = 700.0, 0.3
 
 
@@ -144,14 +145,19 @@ class Ragged:
         self.dx, self.dy = Smooth(REACH_WAVE, seed), Smooth(REACH_WAVE, seed + 1)
         self.middle = middle
 
-    def point(self, at: shapely.Point) -> shapely.Point:
-        reach = float(np.interp(np.hypot(at.x - self.middle[0], at.y - self.middle[1]), (TOWN, SUBURBS), REACH))
+    def point(self, at: shapely.Point, far: bool = True) -> shapely.Point:
+        away = np.hypot(at.x - self.middle[0], at.y - self.middle[1])
+        reach = float(np.interp(away, (TOWN, SUBURBS), REACH)) if far else REACH[0]
         return shapely.Point(at.x + reach * float(self.dx(at.x, at.y)), at.y + reach * float(self.dy(at.x, at.y)))
 
     def reached(self, growth: Growth, at: shapely.Point) -> int | None:
-        """When the town reached the moved place, or None if it never did. The walled town keeps its own outline."""
+        """When the town reached the moved place, or None if it never did. The walled town keeps its own outline, and
+        the suburbs up to OLD the first move."""
         own = growth.year(at)
-        return own if own is not None and own <= WALLED else growth.year(self.point(at))
+        if own is not None and own <= WALLED:
+            return own
+        near = growth.year(self.point(at, far=False))
+        return near if near is not None and near <= OLD else growth.year(self.point(at))
 
 
 class Rim:
@@ -178,7 +184,7 @@ class Rim:
 def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, stone: tuple[int, float], away: float,
          thin: float, rng: np.random.Generator, back: bool = False) -> list[Building]:
     """One house after another on a lot, from when the town reached it until today's buildings replace them. One at
-    the `back` of a yard is lower. Near the town's edge, by `thin`, more lots stay empty."""
+    the `back` of a yard is lower. Near the town's edge, by `thin`, more of the houses after OLD stay unbuilt."""
     out = []
     throw, early = rng.random(), rng.random()
     if away >= TOWN:
@@ -193,8 +199,9 @@ def _lot(shape: shapely.Polygon, at: shapely.Point, start: int, fires: Fires, st
             for turn in TURNS:
                 if first < turn - 10 < until and rng.random() < (0.6 if not stony else 0.3):
                     until = turn + int(rng.integers(-5, 30))
-            open_ = OPEN_TOWN if away < TOWN else OPEN[first > 1800] + FARTHER * min((away - TOWN) / (SUBURBS - TOWN), 1.0)
-            if throw > open_ + (1 - open_) * thin:
+            late = first > OLD
+            open_ = OPEN_TOWN if away < TOWN else OPEN[first > 1800] + late * FARTHER * min((away - TOWN) / (SUBURBS - TOWN), 1.0)
+            if throw > open_ + (1 - open_) * thin * late:
                 house = _house(shape, first, min(until, last), away, stony, rng, back)
                 if back:
                     house.height *= 0.7
