@@ -134,6 +134,11 @@ PRAGUE = City("prague", 50.0865, 14.4130, first=550)
 # river lies about 100 m up and János Hill to the west rises to 527 m.
 BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
 
+# Between the Royal Palace and the old centre, so that Pizzofalcone, the Greek grid, Castel Sant'Elmo and Capodimonte lie on
+# the finer ground in the middle, and Pozzuoli 11 km to the west, Posillipo, Nisida and Portici on the rest. Vesuvius rises
+# just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
+NAPLES = City("naples", 40.8450, 14.2520)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

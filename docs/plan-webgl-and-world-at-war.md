@@ -611,6 +611,16 @@ The capital of Hungary on both banks of the Danube, from the villages of the Bro
 - **Speed** on a Linux computer with a graphics card while the map turns over the middle: 60 frames a second at a phone's size (2.2 ms and 4.1 million triangles in 1900, 2.3 ms and 3.5 million today) and on a large sharp screen today (2.8 ms, 5.4 million). It has not been measured on an M1 or a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 5 minutes on a busy computer, and reading OpenStreetMap the first time takes 3 more.
 
+## The city of Naples (2026-12-19)
+
+The city on the Gulf of Naples, from the Bronze Age villages in 1000 BCE to today in 31 stages: Parthenope on Pizzofalcone, the Greek grid of Neapolis, Roman Puteoli and its port, the eruption of 79, the duchy, the Normans and the Hohenstaufen, the Angevin capital and Castel Nuovo, the Aragonese, the Spanish viceroys and the Via Toledo, Masaniello and the plague of 1656, the Bourbons, the railway of 1839, the Risanamento after the cholera of 1884, the bombs and the Four Days of 1943, and today.
+
+- **What is known:** 107 landmarks stand on their outlines in OpenStreetMap or at published places, sized by published figures where they exist. Today's buildings are OpenStreetMap's, about 221,000 of them, with their floors where it gives them. Istat's census of 2011 gives the periods in which the homes of each census section were built. The ground is TINITALY at 10 metres.
+- **What is estimated:** the year of a house within its census period. Older houses take a year after the city reached their place, in eleven drawn steps from the Greek walls to 1940. The houses before today's stand on the same lots, which keeps the Greek grid, as full as the city is thought to have been in each century. The quarters the Risanamento cleared (the Porto, the Pendino and the Mercato) are laid out by rule until about 1890, and older houses where the bombs of 1943 fell end then. The shores before the port, Santa Lucia, the Via Caracciolo and the colmata of Bagnoli, and Lake Agnano before 1870, are drawn by hand to within tens of metres. Parthenope, Puteoli's lower town, the villages and the farms are laid out by rule. The Greek walls follow the edges of the old centre and can be wrong by tens of metres.
+- **Known flaws:** the ground is today's, so the coast of Puteoli does not rise and sink with the bradyseism, and the land won from the sea stands at today's height. The census's oldest period ends in 1918, so every house before that takes its year from the growth steps, not from a record.
+- **Speed** on a Linux computer with a graphics card while the map turns over the middle: SPEED. It has not been measured on an M1 or a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 4 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

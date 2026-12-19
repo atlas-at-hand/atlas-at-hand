@@ -191,7 +191,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### istat-census-2011-lazio and tinitaly-1.1
 
 - The census counts residential buildings per period and section, not per house. The first period has no start.
-- TINITALY is bare ground in tiles that overlap by 50 m, named after their north-west corner.
+- TINITALY is bare ground in tiles that overlap by 50 m, named after their south-west corner: `w45090` covers 4,500 to 4,550 km north and 900 to 950 km east in UTM zone 32.
 
 ### copernicus-dem-glo-30
 
@@ -436,3 +436,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - IGN's terrain model with 5 m cells from its INSPIRE coverage service, as 16 squares of 7 km. Asked for as `application/asc`, each answer is a MIME message whose first part is an ASCII grid with centimetres; as `image/tiff` the heights are whole metres. The squares only touch, so `derivations/madrid/__init__.py` joins them into one grid before sampling, or a seam of half a cell has no heights.
 - Licence CC BY 4.0, credited as "MDT05 CC BY 4.0 scne.es".
+
+### openstreetmap-sud-2026 and istat-census-2011-campania
+
+- Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
+- The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
