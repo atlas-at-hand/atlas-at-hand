@@ -36,6 +36,33 @@ def kind_of(ward: grid.Ward) -> str:
     return "middle"
 
 
+def ancient(geography: dict, closed: BaseGeometry, seed: int = 1036) -> list[Building]:
+    """The Zhou towns and the Han and Wei city, as in xian/fabric.py. A suburb outside the walls with `roads` fills along
+    them: its lots nearest the roads out of the gates come first, within about `reach` metres of a road, and fewer the
+    farther they lie from the gates, until none stand `thins` metres out."""
+    entries = geography["ancient"]
+    styles = {e["name"]: e["style"] for e in entries}
+    roads = {}
+    for e in entries:
+        if "roads" in e:
+            lines = shapely.union_all([place.line(r) for r in e["roads"]])
+            gates = shapely.MultiPoint([place.spot(r[0]) for r in e["roads"]])
+            roads[e["name"]] = (lines, gates, float(e.get("reach", 500)), float(e.get("thins", 2500)))
+
+    def rank(quarter: Quarter, shape: shapely.Polygon, first: float) -> float:
+        if quarter.name not in roads:
+            return first
+        lines, gates, reach, thins = roads[quarter.name]
+        at = shape.centroid
+        return 0.3 * first + 0.7 * min(1.0, at.distance(lines) / reach + at.distance(gates) / thins)
+
+    def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
+        return house(styles[quarter.name], shape, start, end, rng)
+
+    return laid_out(built(quarters(entries)), closed, geography["gardens"], build, turns=TURNS[:2], rng=np.random.default_rng(seed), lot=520, block=4000,
+                    lasts=LASTS, rank=rank)
+
+
 def _levels(rows: list) -> tuple[np.ndarray, np.ndarray]:
     return np.array([place.year(y) for y, _ in rows]), np.array([s for _, s in rows], float)
 
@@ -72,12 +99,29 @@ def tang(plan: grid.Plan, geography: dict, closed: BaseGeometry, seed: int = 606
     return laid_out(built(found), closed, geography["gardens"], build, turns=TURNS[1:2], rng=np.random.default_rng(seed), lot=620, block=5000, lasts=LASTS, rank=along(plan))
 
 
+def fullness(wards: list[grid.Ward], geography: dict) -> dict[str, float]:
+    """How full each ward of the Northern Wei could be, against one by the walls of the city: less the farther out it lay,
+    down to a few houses `thins` metres out (`wei` in geography.yaml)."""
+    city = shapely.union_all([place.area(e["area"]) for e in geography["ancient"] if e["name"].startswith("Walled city")])
+    thins = float(geography["wei"]["thins"])
+    return {w.name: 1.0 if w.kind == "market" else float(np.clip(1 - w.shape.centroid.distance(city) / thins, 0.12, 1.0)) for w in wards}
+
+
+def walled(wards: list[grid.Ward], geography: dict) -> list[grid.Ward]:
+    """The wards of the Northern Wei full enough to have had walls of their own."""
+    full = fullness(wards, geography)
+    return [w for w in wards if full[w.name] >= 0.45]
+
+
 def wei(wards: list[grid.Ward], geography: dict, closed: BaseGeometry, seed: int = 495) -> list[Building]:
-    """The houses of the Northern Wei wards and the Great Market, from 493 until the court left for Ye in 534."""
+    """The houses of the Northern Wei wards and the Great Market, from 493 until the court left for Ye in 534. The wards
+    far from the walls were thinly built, with fields between the houses along their lanes."""
     levels = {name: _levels(rows) for name, rows in geography["wei"]["levels"].items()}
+    full = fullness(wards, geography)
     found = []
     for ward in wards:
         years, shares = levels["market" if ward.kind == "market" else "ward"]
+        shares = shares * full[ward.name]
         area = ward.shape.buffer(-grid.WARD_WALL[0] - 1.5, join_style="mitre").difference(ward.lanes)
         found.append(Quarter(ward.name, area, years, shares, WARD_LOTS["market" if ward.kind == "market" else "middle"]))
 

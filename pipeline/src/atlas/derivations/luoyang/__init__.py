@@ -171,6 +171,10 @@ def _luoyang(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     walled = shapely.Polygon(place.line(next(w["points"] for w in geography["walls"] if w["name"] == "Walls of Luoyang")).coords)
     precincts = shapely.union_all([place.area(h["area"]) for h in geography["halls"]])
     wei_wards, wei_streets = grid.wei(geography, han_river, shapely.union_all([walled.buffer(60), precincts.buffer(30)]))
+    # Streets run only between the wards full enough to have walls; farther out the wards were fields along lanes.
+    walled_wards = fabric.walled(wei_wards, geography)
+    near = shapely.union_all([w.shape for w in walled_wards]).buffer(grid.WEI_STREET + 5)
+    wei_streets = [(part, width) for line, width in wei_streets for part in shapely.get_parts(line.intersection(near)) if part.geom_type == "LineString" and part.length > 50]
     inland, green, fields = city.land(features)
     water = waters.waters(features, geography, inland)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
@@ -215,7 +219,7 @@ def _luoyang(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 200) for v in geography["villages"])])
     standing = landmarks.cleared(jobs["today"].result(), [*taken, *strips])
     old = [*_unpaved(jobs["ancient"].result(), geography, plan), *jobs["wei"].result(), *jobs["tang"].result()]
-    walls = [*fabric.ward_walls(plan.wards, 606, 1127, seed=606), *fabric.ward_walls(wei_wards, 495, 534, seed=495)]
+    walls = [*fabric.ward_walls(plan.wards, 606, 1127, seed=606), *fabric.ward_walls(walled_wards, 495, 534, seed=495)]
     before = [*landmarks.replaced(old, later), *later, *walls, *xian_fabric.country(every_water, near)]
     making.shutdown()
     SHARED.clear()
@@ -237,7 +241,7 @@ def _luoyang(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     parts = {
         "names": NAMES, "sea": False, "old_years": OLD_YEARS, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines,
-        "ways": [*city.streets(geography["streets"], every_water), *tang_ways, *_ways(wei_streets, wei_wards, 495, 534), *roads],
+        "ways": [*city.streets(geography["streets"], every_water), *tang_ways, *_ways(wei_streets, walled_wards, 495, 534), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     drawing.shutdown()
@@ -267,7 +271,7 @@ def _today() -> list:
 
 
 def _ancient() -> list:
-    return xian_fabric.ancient(SHARED["geography"], SHARED["closed_early"], seed=1036)
+    return fabric.ancient(SHARED["geography"], SHARED["closed_early"], seed=1036)
 
 
 def _tang_houses() -> list:

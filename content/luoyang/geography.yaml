@@ -21,9 +21,11 @@ tang:
 # The outer wards of the Northern Wei city around the walled city of the Han and Wei, in metres from its south-west
 # corner (`origin`), east and north. Yang Xuanzhi counts 220 wards of 300 paces a side. Where each lay is known only for
 # a few, so they are spaced evenly in the suburbs he describes: west to the Zhangfang gully, east beyond the map, and
-# south of the Luo along the imperial road.
+# south of the Luo along the imperial road. The farther out, the more of them were fields.
 wei:
   origin: [34.70750, 112.61220]
+  # A ward this many metres from the walls is barely built, and the share of its lots falls evenly on the way out.
+  thins: 4000
   levels:
     ward: [[493, 0], [495, 0.2], [500, 0.45], [510, 0.65], [520, 0.72], [528, 0.62], [533, 0.6], [534, 0.45], [535, 0.08], [538, 0.04], [547, 0.02], [560, 0]]
     market: [[493, 0], [496, 0.4], [505, 0.7], [520, 0.85], [528, 0.7], [534, 0.6], [535, 0.05], [550, 0]]
@@ -138,17 +140,25 @@ ancient:
     lot: 450
     levels: [[520 BCE, 0], [510 BCE, 0.25], [400 BCE, 0.3], [256 BCE, 0.25], [200 BCE, 0.3], [25, 0.45], [100, 0.65], [189, 0.65], [190, 0.08], [196, 0.06], [220, 0.3], [250, 0.55], [300, 0.65], [311, 0.15], [330, 0.08], [400, 0.06], [493, 0.1], [500, 0.6], [520, 0.75], [534, 0.6], [535, 0.1], [547, 0.04], [600, 0]]
     area: [[34.70800, 112.62250], [34.70800, 112.64020], [34.74820, 112.64050], [34.74900, 112.62250]]
-  # Suburbs of the Han and the Jin outside the west and east walls. The Northern Wei laid wards over them (`wei`).
+  # Suburbs of the Han and the Jin outside the west and east walls, along the roads out of the gates (`roads`): their
+  # houses stand within about 200 metres of a road and thin out until none stand 2 km from the gates. The Northern Wei
+  # laid wards over them (`wei`).
   - name: West suburb of the Han
     style: han
     lot: 480
-    levels: [[25, 0], [60, 0.2], [150, 0.4], [189, 0.4], [190, 0.03], [230, 0.15], [290, 0.35], [311, 0.05], [330, 0]]
-    area: [[34.71200, 112.59300], [34.71200, 112.60950], [34.74000, 112.60950], [34.74000, 112.59300]]
+    levels: [[25, 0], [60, 0.3], [150, 0.55], [189, 0.55], [190, 0.04], [230, 0.2], [290, 0.5], [311, 0.06], [330, 0]]
+    reach: 300
+    thins: 2000
+    roads: [[[34.72250, 112.61228], [34.72250, 112.59300]], [[34.73500, 112.61270], [34.73500, 112.59300]], [[34.71300, 112.61265], [34.71300, 112.59300]]]
+    area: [[34.70950, 112.59300], [34.70950, 112.60950], [34.74000, 112.60950], [34.74000, 112.59300]]
   - name: East suburb of the Han
     style: han
     lot: 480
-    levels: [[25, 0], [60, 0.2], [150, 0.35], [189, 0.35], [190, 0.03], [230, 0.15], [290, 0.3], [311, 0.05], [330, 0]]
-    area: [[34.71200, 112.64400], [34.71200, 112.66500], [34.74200, 112.66500], [34.74200, 112.64400]]
+    levels: [[25, 0], [60, 0.3], [150, 0.5], [189, 0.5], [190, 0.04], [230, 0.2], [290, 0.45], [311, 0.06], [330, 0]]
+    reach: 300
+    thins: 2000
+    roads: [[[34.72400, 112.64020], [34.72400, 112.66500]], [[34.71500, 112.64020], [34.71500, 112.66500]], [[34.73600, 112.64030], [34.73600, 112.66500]]]
+    area: [[34.70950, 112.64400], [34.70950, 112.66500], [34.74200, 112.66500], [34.74200, 112.64400]]
   # The Sui and Tang palaces outside the wards (grid.py), and Shangyang Palace on the Luo west of the Imperial City.
   - name: Shangyang Palace
     style: palace
@@ -266,6 +276,9 @@ gardens:
   # The Western Garden of the Sui, west of the city, whose woods and lakes reached far beyond this map. Its eastern edge
   # is an estimate.
   - {name: Western Garden, spread: 3000, from: 606, to: 904, area: [[34.64500, 112.37800], [34.64500, 112.43500], [34.70500, 112.43500], [34.70500, 112.37800]]}
+  # The Fanglin Garden of the Cao Wei north of the palace, renamed Hualin to avoid the name of Cao Fang, with the Jingyang
+  # Hill and the Tianyuan Pond, which the Jin and the Northern Wei kept. Its place and extent are estimates.
+  - {name: Hualin Garden, spread: 300, from: 235, to: 534, area: [[34.73850, 112.62600], [34.73850, 112.63600], [34.74700, 112.63600], [34.74700, 112.62600]]}
   # The gardens of the Song in the wards south of the Luo, of which Li Gefei described nineteen in 1095.
   - {name: Gardens of the Song, spread: 420, from: 960, to: 1127, area: [[34.64600, 112.46800], [34.64600, 112.49800], [34.66700, 112.49800], [34.66700, 112.46800]]}
   - {name: Garden of the Han palaces, spread: 1500, from: 60, to: 190, area: [[34.73800, 112.62000], [34.73800, 112.63500], [34.74800, 112.63500], [34.74800, 112.62000]]}
