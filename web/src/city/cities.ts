@@ -262,6 +262,52 @@ export const CITIES = [
     home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
   },
   {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
+    // From over the airport's side in the south, with the old town and its three mosques in front and the dunes behind.
+    id: 'timbuktu', lat: 16.755, lon: -3.003, reach: 13_000,
+    home: { lat: 16.7625, lon: -3.0075, height: 2_600, tilt: 58, heading: 0 },
+  },
+  {
+    // From the south-west over Agra Fort, with the Yamuna bending past it and the Taj Mahal to the right.
+    id: 'agra', lat: 27.184, lon: 78.03, reach: 13_000,
+    home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
+  },
+  {
+    // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
+    id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
+    home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
+  },
+  {
+    // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
+    // the hills of Lingyin behind.
+    id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
+    home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
+  },
+  {
+    // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
+    // centre behind.
+    id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
+    home: { lat: 52.2480, lon: 21.0240, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
+    id: 'vilnius', lat: 54.684, lon: 25.284, reach: 13_000,
+    home: { lat: 54.6820, lon: 25.2870, height: 3_000, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
+    id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
+    home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
+  },
+  {
+    // From over the Plaza Mayor looking southwest, with the old city and the Rímac in front and the coast and Callao behind.
+    id: 'lima', lat: -12.052, lon: -77.045, reach: 13_000,
+    home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
+  },
+  {
     // From over the Upper Bay, with the Battery and Lower Manhattan in front, Brooklyn Heights on the right and Midtown behind.
     id: 'new_york', lat: 40.725, lon: -73.999, reach: 13_000,
     home: { lat: 40.6880, lon: -74.0230, height: 4_200, tilt: 60, heading: 28 },

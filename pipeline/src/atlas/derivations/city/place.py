@@ -215,12 +215,58 @@ KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=132
 # Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
 # in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
 MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+# On the Yamuna between Agra Fort and the Taj Mahal, so that the fort, the Taj, Itimad-ud-Daulah and the gardens of the east
+# bank lie on the finer ground in the middle, and Akbar's tomb at Sikandra 8 km to the west, the cantonment in the south and
+# Dayal Bagh in the north on the rest. Fatehpur Sikri lies 36 km to the west, beyond it. The plain lies about 170 m up.
+AGRA = City("agra", 27.1840, 78.0300, base=170.0)
 
 # West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
 # Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+
+# At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
+# with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
+# on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
+EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
+# South of the old town, so that its mosques lie on the finer ground 1.5 to 3 km north of the middle, the port of Kabara
+# on its channel 5.5 km to the south, and the Niger at Korioumé 10 km to the south. The town began as a camp of the
+# Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
+TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
+
+# On the Liffey between Dublin Castle and O'Connell Bridge, so that the Norse and medieval town, the Georgian squares,
+# the docks and the Bull Walls, Kilmainham and the Phoenix Park in the west, Glasnevin in the north, Dún Laoghaire's
+# harbour in the south-east and North Bull Island in the bay lie on its ground.
+DUBLIN = City("dublin", 53.3455, -6.2620)
+
+# Between West Lake and the old city, so that the lake with its hills and Lingyin, the Southern Song palace on Phoenix
+# Hill, the Grand Canal at Gongchen Bridge in the north, the Six Harmonies Pagoda on the Qiantang and the Neolithic
+# village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
+HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
+
+# Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
+# Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
+# Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
+WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
+
+# Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
+# and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
+# Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills
+# around it rise to 230 m.
+VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
+
+# On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
+# city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount
+# Mang in the north and the Longmen gorge in the south lie on its ground. Erlitou lies 15 km east, just beyond it. Its
+# story begins with the Zhou town of Luoyi. The plain lies about 120 to 150 m up, and the hills by Longmen rise to 300 m.
+LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
+
+# Between the Plaza Mayor and Mateo Salado, so that the walled city, the Rímac, Cerro San Cristóbal, Huaca Pucllana and the
+# cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
+# plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
+LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
 
 # Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
 # to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
