@@ -46,7 +46,8 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "wat",
          "stupa",
          "whitewashed",
-         "venetian")
+         "venetian",
+         "marrakshi")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.

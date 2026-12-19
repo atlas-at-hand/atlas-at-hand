@@ -1,0 +1,368 @@
+# The landmarks of Toledo, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from OpenStreetMap; heights
+# are rounded from published figures, or estimated from the number of floors. What is gone is placed from published
+# plans and excavations, to about 20 metres at best, and the buildings of the Vega Baja only by where their remains were
+# found. Towers and domes of an outline are in metres to the right of its middle and in front of it.
+
+# Before Rome
+- {id: cerro-bu, name: Cerro del Bú, at: [39.85274, -4.01881], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: rock, width: 40, depth: 30, height: 4}, phases: [[-1500, now, ruin]], built: "a settlement of the Bronze Age, and a small Islamic fort",
+   text: "A steep hill on the left bank of the Tagus, south of the city. Digs since 1980 found the huts and hearths of herders of the Bronze Age, and on its top the walls of a small Islamic fort.", wiki: "es:Cerro_del_Bu"}
+
+# Roman Toletum
+- {id: circus, name: Roman circus, at: [39.86349, -4.03004], turn: 46, rank: 2, evidence: excavated,
+   shape: {kind: circus, length: 422, width: 100, height: 9, obelisks: 0}, phases: [[30, 450, whole], [450, 900, ruin], [900, now, ruin]],
+   built: "1st century, under Augustus or Tiberius",
+   text: "One of the largest circuses of Hispania, 422 metres long, on the plain below the town. Races were still held here in the late 4th or early 5th century. Its stones were later taken for building, and the Muslims buried their dead in it.", wiki: Roman_circus_of_Toledo}
+- {id: baths, name: Roman baths, at: [39.85861, -4.02515], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 34, depth: 26, height: 9}, phases: [[70, 450, whole]], built: "1st century",
+   text: "Public baths whose remains lie under the Plaza de Amador de los Ríos, on the top of the rock.", wiki: "es:Toletum"}
+- {id: cuevas-hercules, name: Cuevas de Hércules, osm: w266944503, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick, roof: tiles}, phases: [[70, now, whole]], built: "probably the second half of the 1st century",
+   text: "Vaults of a Roman cistern for the town's water, under a house on the site of the church of San Ginés.", wiki: "es:Cueva_de_Hércules"}
+- {id: amphitheatre, name: Roman amphitheatre, at: [39.86390, -4.02200], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: amphitheatre, length: 90, width: 70, height: 12, arena: [50, 32], storeys: 2}, phases: [[80, 450, whole], [450, 1300, ruin]],
+   built: "Roman, its date unknown",
+   text: "An amphitheatre stood outside the town by today's Calle Honda. Its last remains were blown up early in the 20th century, so little is known of it.", wiki: Roman_circus_of_Toledo}
+- {id: villa-vega, name: Late Roman villa in the Vega, at: [39.86760, -4.03760], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 36, depth: 40, height: 6, porch: 3, ground: grass}, phases: [[250, 600, whole], [600, 750, ruin]],
+   built: "3rd or 4th century",
+   text: "Large villas were built north of the town in the 3rd and 4th centuries. This one stands for them; its plan is a guess.", wiki: "Toledo,_Spain"}
+
+# The Visigoths' royal city
+- {id: santa-leocadia, name: Basilica of Santa Leocadia, at: [39.86094, -4.03422], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: church, width: 18, depth: 40, height: 12}, phases: [[600, 900, whole], [900, 1100, ruin]],
+   built: "Visigothic, over a building of late Roman times",
+   text: "By tradition Leocadia, the martyr and patron saint of Toledo, was buried here, and a Visigothic basilica rose over her tomb. Remains of a late Roman building on the site may be her martyrium. The hermitage of the Cristo de la Vega stands here now; the basilica's plan is a guess.", wiki: "es:Ermita_del_Cristo_de_la_Vega"}
+- {id: palace-vega, name: Visigothic palace in the Vega, at: [39.86760, -4.03940], turn: 120, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 80, height: 10, courts: 2, wing: 12, colour: plaster, roof: tiles}, phases: [[580, 711, whole], [711, 850, ruin]],
+   built: "6th and 7th centuries",
+   text: "Excavations in the Vega Baja found the large buildings of a quarter of the Visigoths' capital. Some take them for the royal palace and its churches; its plan here is a guess.", wiki: "es:Historia_de_Toledo"}
+- {id: peter-paul, name: Church of Saints Peter and Paul, at: [39.86640, -4.03640], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 14, depth: 30, height: 10}, phases: [[600, 711, whole], [711, 800, ruin]], built: "6th or 7th century",
+   text: "A church of the Visigoths' royal palace. Its place in the Vega Baja is not known, and its plan is a guess.", wiki: Councils_of_Toledo}
+- {id: cristo-luz, name: Mosque of Bab al-Mardum, osm: w114522030, turn: 135, rank: 1, evidence: standing, earlier: [Mosque of Bab al-Mardum, 1085],
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 4, top: 12, surface: lead}]},
+   phases: [[999, now, whole]], built: "999, an apse added in the 12th century",
+   text: "A small mosque of nine bays with vaults of crossed ribs, paid for by Ahmad ibn Hadidi; an inscription in brick gives the year 390 of the Hijra. After 1085 it became the church of the Cristo de la Luz.", wiki: Church_of_Cristo_de_la_Luz}
+- {id: tornerias, name: Mosque of las Tornerías, osm: w115553136, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: tiles}, phases: [[880, now, whole]], built: "late 9th century, on Visigothic foundations",
+   text: "A small mosque over the street of the turners, which Muslims kept using long after 1085, until about 1500. It was an inn from 1505.", wiki: "es:Mezquita_de_las_Tornerías"}
+- {id: el-salvador, name: El Salvador, osm: w113958010, turn: 270, rank: 3, evidence: standing, earlier: [Mosque of al-Salvador, 1159],
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles, towers: [{at: [6, 14], side: 5, height: 24}]}, phases: [[1041, now, whole]],
+   built: "a mosque of 1041, a church from 1159",
+   text: "A mosque of the taifa years that became a parish church. Its tower stands on the old minaret, and a Visigothic pillar stands inside.", wiki: "es:Iglesia_de_El_Salvador_(Toledo)"}
+- {id: santa-maria-visigoda, name: Church of Saint Mary, at: [39.85723, -4.02385], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 20, depth: 44, height: 13}, phases: [[587, 711, whole], [711, 760, ruin]], built: "consecrated 13 April 587",
+   text: "A church of the Visigoths' capital, consecrated in 587 where the cathedral stands. Its plan and size are not known.", wiki: Toledo_Cathedral}
+- {id: mezquita-mayor, name: Old cathedral, at: [39.85738, -4.02405], turn: 135, rank: 4, evidence: inferred, earlier: [Great Mosque, 1087],
+   shape: {kind: court, width: 70, depth: 60, height: 9, porch: 6, ground: paving}, phases: [[800, 1226, whole]],
+   built: "on the site of the Visigothic church, date not known; a cathedral from 1087",
+   text: "The main mosque of Tulaytula stood where the cathedral stands. In 1087 the archbishop and Queen Constance had it taken over by force as the cathedral, which it remained until it was pulled down for the new one. Its plan is not known.", wiki: Toledo_Cathedral}
+- {id: alficen, name: Palace of the taifa kings, at: [39.86000, -4.01960], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 46, depth: 40, height: 9, porch: 4, ground: grass}, phases: [[1035, 1085, whole], [1085, 1300, ruin]],
+   built: "11th century",
+   text: "The Dhunnunid kings lived in the Alficén, the walled citadel in the north-east of the rock. A small domed hall of their palace survives in the convent of Santa Fe.", wiki: Taifa_of_Toledo}
+- {id: valmardon, name: Puerta de Valmardón, osm: w150564178, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[900, now, whole]], built: "10th century",
+   text: "One of the old gates of the inner wall, the Bab al-Mardum, which gave the mosque below it its name.", wiki: "es:Puerta_de_Valmardón"}
+- {id: alfonso-vi, name: Puerta de Alfonso VI, osm: w302765410, turn: 330, rank: 2, evidence: standing, earlier: [Bab al-Saqra, 1085],
+   shape: {kind: outline, height: 11, wall: travertine, roof: flat}, phases: [[950, now, whole]], built: "10th century",
+   text: "The main gate of the Muslim town, by which, the story goes, Alfonso VI entered in 1085. It was walled up in the 16th century, which saved it.", wiki: Puerta_de_Bisagra}
+- {id: alarcones, name: Puerta de Alarcones, osm: w150564181, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: flat}, phases: [[950, now, whole]], built: "10th century, rebuilt later",
+   text: "A gate of the inner wall below Zocodover.", wiki: "es:Puerta_de_Alarcones"}
+- {id: banos-tenerias, name: Baths of the Tenerías, osm: w257932720, turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 4, wall: brick, roof: tiles}, phases: [[1050, 1500, whole], [1500, now, ruin]], built: "11th century",
+   text: "Public baths of the 11th century near the river, by the tanneries that gave the quarter its name.", wiki: "es:Toledo"}
+- {id: bab-al-qantara, name: Puerta de Alcántara, at: [39.86036, -4.01815], turn: 80, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 10, depth: 8, height: 10, tower: 6}, phases: [[900, now, whole]], built: "10th century, rebuilt later",
+   text: "The gate at the town's end of the Alcántara bridge, for centuries the way in from the road to Madrid and the east.", wiki: Puente_de_Alcántara}
+
+# The Christian city
+- {id: san-servando, name: Castle of San Servando, osm: w106051059, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat, towers: [{at: [-20, 18], side: 7, height: 20}, {at: [24, -10], side: 7, height: 20}, {at: [-16, -18], side: 9, height: 24}]},
+   phases: [[1088, 1312, whole], [1312, 1380, ruin], [1380, now, whole]],
+   built: "a monastery rebuilt by Alfonso VI, a castle of the Templars, rebuilt late in the 14th century",
+   text: "The castle on the hill above the Alcántara bridge. Alfonso VI gave the monastery here to the abbey of Saint Victor of Marseille; Alfonso VIII gave it to the Knights Templar, who made it a fortress. El Greco painted it in his View of Toledo.", wiki: Castle_of_San_Servando}
+- {id: santiago-arrabal, name: Santiago del Arrabal, osm: w116412584, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [12, 20], side: 6, height: 26}]}, phases: [[1250, now, whole]],
+   built: "begun 1245 to 1247, finished later in the 13th century",
+   text: "The Mudéjar church of the Arrabal, built on the site of a mosque. Its free-standing tower takes in the mosque's minaret.", wiki: "Church_of_Santiago,_Toledo"}
+- {id: san-roman, name: San Román, osm: w114237902, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [-12, 5], side: 7, height: 30}]}, phases: [[1221, now, whole]],
+   built: "consecrated 1221, its tower 13th century",
+   text: "A Mudéjar church on one of the highest points of the city, with horseshoe arches on Roman and Visigothic columns and painted walls. By tradition Alfonso VIII was proclaimed king from its tower in 1166. It houses the museum of the councils and Visigothic culture.", wiki: "Church_of_San_Román,_Toledo"}
+- {id: santo-tome, name: Santo Tomé, osm: w113973874, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [8, 18], side: 6, height: 28}]}, phases: [[1310, now, whole]],
+   built: "on the site of an 11th-century mosque, rebuilt early in the 14th century",
+   text: "Gonzalo Ruiz de Toledo, lord of Orgaz, rebuilt the church and turned the old minaret into a Mudéjar bell tower. El Greco's Burial of the Count of Orgaz has hung in it since 1586.", wiki: "Church_of_Santo_Tomé,_Toledo"}
+- {id: santa-maria-blanca, name: Santa María la Blanca, osm: w150415814, turn: 90, rank: 1, evidence: standing, earlier: [Ibn Shoshan Synagogue, 1411],
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1205, now, whole]], built: "late 12th or early 13th century, probably about 1205",
+   text: "A synagogue of five aisles of horseshoe arches on white piers, in the style of the Almohad mosques. It became a church early in the 15th century.", wiki: Synagogue_of_Santa_María_la_Blanca}
+- {id: transito, name: Synagogue of El Tránsito, osm: w113942748, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1357, now, whole]], built: "1357, by the master mason Meir Abdeil",
+   text: "Built for Samuel ha-Levi Abulafia, the treasurer of King Peter of Castile, beside his palace, with Hebrew and Arabic inscriptions in its plaster. It became a church after 1492, and is now the Sephardic Museum.", wiki: Synagogue_of_El_Tránsito}
+- {id: taller-moro, name: Taller del Moro, osm: w114237905, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1350, now, whole]], built: "14th century",
+   text: "The hall of a Mudéjar palace of the 14th century, later the workshop of the cathedral's builders.", wiki: "es:Taller_del_Moro"}
+- {id: galiana, name: Palacio de Galiana, osm: w190444273, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles, towers: [{at: [-10, 0], side: 6, height: 14}]}, phases: [[1275, now, whole]],
+   built: "13th century, under Alfonso X, restored from the 1950s",
+   text: "A Mudéjar palace in the Huerta del Rey by the Tagus, where al-Ma'mun had his summer villa and garden, the Almunia of the Water Wheel.", wiki: "Palacio_de_Galiana,_Toledo"}
+- {id: alcantara-west, name: Gate tower of the Alcántara bridge, at: [39.86034, -4.01790], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 11, depth: 9, height: 15, tower: 7}, phases: [[1260, now, whole]], built: "13th century, decorated under the Catholic Monarchs",
+   text: "The tower at the city's end of the bridge, rebuilt when Alfonso X repaired the bridge after a flood. The arms of the Catholic Monarchs on it lack the pomegranate of Granada, which they had not yet taken.", wiki: Puente_de_Alcántara}
+- {id: alcantara-east, name: Arch of the Alcántara bridge, at: [39.86046, -4.01690], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 6, height: 12, openings: 1}, phases: [[1258, 1721, whole, {kind: gate, width: 10, depth: 8, height: 13, tower: 6}], [1721, now, whole]],
+   built: "a tower, replaced by a Baroque arch in 1721",
+   text: "The eastern tower of the bridge was in ruins by the 18th century and gave way to a triumphal arch.", wiki: Puente_de_Alcántara}
+- {id: san-martin-east, name: Tower of the San Martín bridge, osm: w257932774, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles}, phases: [[1390, now, whole]], built: "about 1390, by Archbishop Pedro Tenorio",
+   text: "One of the two battlemented towers that guard the ends of the San Martín bridge.", wiki: "Puente_de_San_Martín_(Toledo)"}
+- {id: san-martin-west, name: Outer tower of the San Martín bridge, osm: w257932776, turn: 225, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1390, now, whole]], built: "about 1390, its gateway rebuilt under Charles II",
+   text: "The tower at the southern end of the bridge, on the road to the Montes de Toledo.", wiki: "Puente_de_San_Martín_(Toledo)"}
+- {id: bano-cava, name: Baño de la Cava, osm: w302971829, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[1000, now, ruin]], built: "a tower of a bridge of Islamic times",
+   text: "The ruined tower of a bridge over the Tagus. Legend makes it the bath where King Roderic saw La Cava, which led to the fall of the Visigoths.", wiki: "Toledo,_Spain"}
+- {id: puerta-sol, name: Puerta del Sol, osm: w150564182, turn: 30, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: flat}, phases: [[1350, now, whole]], built: "14th century, by the Knights Hospitaller; sources differ on the decade",
+   text: "A Mudéjar gate of horseshoe arches, so Islamic in look that it was long thought older. A medallion shows Saint Ildefonsus receiving his chasuble.", wiki: "Puerta_del_Sol,_Toledo"}
+- {id: san-servando-tower, name: Torre del Hierro, osm: w115347493, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1300, now, whole]], built: "a tower of the walls by the river",
+   text: "A tower of the walls on the edge of the gorge, in the south-east of the rock.", wiki: "es:Toledo"}
+- {id: cathedral, name: Toledo Cathedral, osm: r1605452, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 34, wall: travertine, roof: lead, towers: [{at: [-45, 3], side: 13, height: 92}]},
+   phases: [[1226, 1440, whole, {kind: outline, height: 34, wall: travertine, roof: lead}], [1440, now, whole]],
+   built: "begun in 1226, its last Gothic vault closed in 1493, the tower 15th century",
+   text: "The primate church of Spain, 120 metres long, with five aisles to cover the whole of the mosque it replaced, and the cloister on its court. It was modelled on Bourges. Its only tower is 92 metres high. A Visigothic church of Saint Mary was consecrated on this site in 587.", wiki: Toledo_Cathedral}
+- {id: posada-hermandad, name: Posada de la Hermandad, osm: w114290338, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1490, now, whole]], built: "15th century",
+   text: "The house and prison of the Santa Hermandad, the brotherhood that kept the peace on the roads of the Montes de Toledo.", wiki: "Toledo,_Spain"}
+- {id: concepcion, name: Convento de la Concepción Francisca, osm: r7569570, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [10, 15], side: 5, height: 24}]}, phases: [[1484, now, whole]],
+   built: "founded 1484 in the old palace of the Alficén; the tower older",
+   text: "The first convent of the order of the Immaculate Conception, founded by Beatriz de Silva, whose tomb is here. Its Mudéjar tower is of the 14th century.", wiki: "Toledo,_Spain"}
+- {id: san-juan-reyes, name: San Juan de los Reyes, osm: r10036612, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: tiles, towers: [{at: [0, -5], side: 13, height: 36}]},
+   phases: [[1477, 1504, whole, {kind: outline, height: 16, wall: travertine, roof: tiles}], [1504, 1809, whole], [1809, 1883, ruin], [1883, now, whole]],
+   built: "1477 to 1504, by Juan Guas",
+   text: "A Franciscan monastery that the Catholic Monarchs founded after the battle of Toro to be their tomb; they later chose Granada. French troops damaged it badly in 1809, and the restoration begun in 1883 ended only in 1967. The chains of Christian captives freed in Granada hang on its walls.", wiki: Monastery_of_San_Juan_de_los_Reyes}
+- {id: san-juan-reyes-cloister, name: Cloister of San Juan de los Reyes, osm: r1623723, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: tiles}, phases: [[1504, 1809, whole], [1809, 1883, ruin], [1883, now, whole]], built: "1477 to 1504",
+   text: "The monastery's two-storey cloister of flamboyant Gothic tracery around a garden.", wiki: Monastery_of_San_Juan_de_los_Reyes}
+- {id: santa-isabel, name: Santa Isabel de los Reyes, osm: w114351681, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1477, now, whole]], built: "founded 1477 in older Mudéjar palaces",
+   text: "A convent of Franciscan nuns founded under the Catholic Monarchs in the palaces of its founder's family.", wiki: "es:Convento_de_Santa_Isabel_de_los_Reyes"}
+- {id: santa-cruz, name: Hospital de Santa Cruz, osm: r7569571, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles}, phases: [[1514, now, whole]], built: "founded by Cardinal Mendoza, built by Enrique Egas and Alonso de Covarrubias early in the 16th century",
+   text: "A hospital for orphans and foundlings on a plan of a Greek cross, with a Plateresque portal by Covarrubias. It has been the Museum of Santa Cruz since 1919.", wiki: Museum_of_Santa_Cruz}
+- {id: santo-domingo-antiguo, name: Santo Domingo el Antiguo, osm: r3491585, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1579, now, whole]], built: "the church rebuilt in the 1570s",
+   text: "A convent of Cistercian nuns. Its church was El Greco's first great commission in Toledo, and he is buried in its crypt.", wiki: El_Greco}
+- {id: santo-domingo-real, name: Santo Domingo el Real, osm: r3491586, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1364, now, whole]], built: "founded 1364, the church 16th century",
+   text: "A convent of Dominican nuns in the north of the town, founded in the 14th century.", wiki: "es:Monasterio_de_Santo_Domingo_el_Real_(Toledo)"}
+- {id: san-clemente, name: San Clemente, osm: r3456578, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1131, now, whole]], built: "founded under Alfonso VII in the 12th century",
+   text: "One of the oldest convents of the city, of Cistercian nuns since the 12th century.", wiki: "es:Convento_de_San_Clemente_(Toledo)"}
+- {id: san-pedro-martir, name: San Pedro Mártir, osm: r3456580, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1407, now, whole]], built: "a Dominican house from 1407, its great cloister begun in 1541",
+   text: "A large Dominican monastery whose great cloister follows plans by Covarrubias. The poet Garcilaso de la Vega is buried in its church, and the university uses it now.", wiki: "es:Convento_de_San_Pedro_Mártir"}
+- {id: santa-clara, name: Santa Clara la Real, osm: w150792608, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1360, now, whole]], built: "founded in the middle of the 14th century by María Meléndez",
+   text: "A convent of Poor Clares in Mudéjar houses of the 14th century.", wiki: "es:Convento_de_Santa_Clara_la_Real_(Toledo)"}
+- {id: san-juan-penitencia, name: San Juan de la Penitencia, osm: w113879743, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1514, now, whole]], built: "founded by Cardinal Cisneros in 1514",
+   text: "A convent of Franciscan nuns that Cardinal Cisneros founded in palaces near San Justo. It burned in 1936 and was rebuilt.", wiki: "Toledo,_Spain"}
+- {id: fuensalida, name: Palacio de Fuensalida, osm: r3394254, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1450, now, whole]], built: "15th century",
+   text: "The palace of the counts of Fuensalida, where Empress Isabella of Portugal died in 1539. It is the seat of the president of Castilla–La Mancha.", wiki: "es:Palacio_de_Fuensalida"}
+- {id: san-gil, name: Convento de San Gil, osm: r14043949, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1614, now, whole]], built: "begun 1610",
+   text: "A convent of Discalced Franciscans until 1836, now the seat of the Cortes of Castilla–La Mancha, the regional parliament.", wiki: "es:Convento_de_San_Gil_(Toledo)"}
+
+# The emperor's city
+- {id: alcazar, name: Alcázar of Toledo, osm: w83998985, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, towers: [{at: [-35, 44], side: 11, height: 48}, {at: [34, 44], side: 11, height: 48}, {at: [-35, -45], side: 11, height: 48}, {at: [34, -45], side: 11, height: 48}]},
+   phases: [[932, 1085, whole, {kind: fort, wall: 10, cones: false, towers: [[39.85838, -4.02094, 9, 14], [39.85838, -4.02010, 9, 14], [39.85756, -4.02010, 9, 14], [39.85756, -4.02094, 9, 14]]}],
+     [1085, 1545, whole, {kind: fort, wall: 13, cones: true, towers: [[39.85838, -4.02094, 11, 22], [39.85838, -4.02010, 11, 22], [39.85756, -4.02010, 11, 22], [39.85756, -4.02094, 11, 22]]}],
+     [1545, 1936, whole], [1936, 1957, ruin], [1957, now, whole]],
+   built: "a fortress of the 10th century, rebuilt for Charles V from the 1540s, rebuilt again 1939 to 1957",
+   text: "A square of 60 metres a side with a tower at each corner, on the highest point of the city. Abd al-Rahman III made a fortress here in the 10th century; Charles V and Philip II rebuilt it as a palace. In 1936 its defenders held it through a siege of more than two months, which left it in ruins. Since 2010 it holds the Army Museum.", wiki: "Alcázar_of_Toledo"}
+- {id: bisagra, name: Puerta de Bisagra, osm: r4028505, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: tiles, towers: [{at: [-9, 20], side: 9, height: 22}, {at: [11, 20], side: 9, height: 22}]},
+   phases: [[1100, 1559, whole, {kind: gate, width: 14, depth: 10, height: 11, tower: 7}], [1559, now, whole]],
+   built: "rebuilt 1559 by Alonso de Covarrubias, on an older gate",
+   text: "The main gate of the city since the 16th century, with the double-headed eagle of Charles V over its arch, between two round towers towards the road from Madrid and a courtyard behind.", wiki: Puerta_de_Bisagra}
+- {id: cambron, name: Puerta del Cambrón, osm: r4031844, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles, towers: [{at: [-6, 5], side: 6, height: 16}, {at: [6, 5], side: 6, height: 16}]},
+   phases: [[1000, 1576, whole, {kind: gate, width: 12, depth: 9, height: 10, tower: 6}], [1576, now, whole]], built: "Muslim in origin, rebuilt in the 1570s",
+   text: "The western gate, once the Gate of the Jews, rebuilt in the Renaissance with two pairs of towers. A statue of Saint Leocadia stands over it.", wiki: Puerta_del_Cambrón}
+- {id: tavera, name: Hospital de Tavera, osm: r1466271, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles, domes: [{at: [14, 25], diameter: 14, top: 40, surface: lead}]},
+   phases: [[1541, 1603, whole, {kind: outline, height: 14, wall: travertine, roof: tiles}], [1603, now, whole]],
+   built: "1541 to 1603, begun by Alonso de Covarrubias",
+   text: "The hospital outside the walls, founded by Cardinal Tavera, with two courtyards joined by a double arcade and a domed church that holds his tomb by Alonso Berruguete. The museum of the dukes of Lerma is in it.", wiki: Hospital_de_Tavera}
+- {id: palacio-arzobispal, name: Archbishop's Palace, osm: r3475929, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles}, phases: [[1545, now, whole]], built: "from the 13th century, its front by Covarrubias in the 16th",
+   text: "The palace of the archbishops of Toledo, on the cathedral's square, joined to it by an arch over the street.", wiki: "es:Palacio_Arzobispal_de_Toledo"}
+- {id: colegio-infantes, name: Colegio de Infantes, osm: r5596151, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1559, now, whole]], built: "founded by Cardinal Silíceo, finished by 1559 in an older house",
+   text: "The school of the cathedral's choirboys, around two irregular courtyards.", wiki: "es:Colegio_Infantes_(Toledo)"}
+- {id: doncellas, name: Colegio de Doncellas Nobles, osm: w104424848, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1557, now, whole]], built: "founded 1551 by Cardinal Silíceo",
+   text: "A college that Cardinal Silíceo founded for girls of noble but poor families.", wiki: "es:Real_Colegio_de_Doncellas_Nobles"}
+- {id: ayuntamiento, name: City Hall, osm: r7648235, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: lead, towers: [{at: [8, 21], side: 8, height: 28}, {at: [25, 2], side: 8, height: 28}]},
+   phases: [[1703, now, whole]], built: "begun about 1612 after plans by Juan de Herrera, its upper floor by Jorge Manuel Theotocópuli, finished 1703",
+   text: "The city hall facing the cathedral across the square, with two towers capped by slate spires.", wiki: "es:Ayuntamiento_de_Toledo"}
+- {id: casa-greco, name: El Greco Museum, osm: w114467178, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1910, now, whole]], built: "opened 1910 in old houses of the Jewish quarter",
+   text: "A museum of El Greco's work in a house of the old Jewish quarter, made over to look like the one he worked in. For a long time people believed he had lived here.", wiki: El_Greco}
+- {id: juanelo, name: Juanelo's water machine, at: [39.85930, -4.01740], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 8, height: 14, stone: true}, phases: [[1569, 1640, whole], [1640, 1868, ruin]], built: "1565 to 1569",
+   text: "Juanelo Turriano's machine of wooden arms that lifted water from the Tagus to the Alcázar, about 100 metres higher. Its place by the river is approximate.", wiki: "es:Artificio_de_Juanelo"}
+- {id: san-ildefonso, name: San Ildefonso, osm: w115677185, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, towers: [{at: [6, -22], side: 7, height: 38}, {at: [-30, 9], side: 7, height: 38}], domes: [{at: [8, 8], diameter: 13, top: 42, surface: lead}]},
+   phases: [[1718, now, whole]], built: "begun 1629, consecrated unfinished in 1718",
+   text: "The Baroque church of the Jesuits, with two towers and a dome, on the site of the houses where Saint Ildefonsus was born.", wiki: "es:Iglesia_de_San_Ildefonso_(Toledo)"}
+
+# Parish churches
+- {id: san-andres, name: San Andrés, osm: r15874025, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles, towers: [{at: [6, 14], side: 6, height: 24}]}, phases: [[1200, now, whole]], built: "Mudéjar and Gothic, remodelled in the 17th century",
+   text: "A parish church in the south of the rock, with a Mudéjar cloister of the late 12th century.", wiki: "Toledo,_Spain"}
+- {id: san-lucas, name: San Lucas, osm: w114980714, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1190, now, whole]], built: "late 12th century",
+   text: "A small church of the Mozarabs on the slope above the river, where the Mozarabic rite is still said.", wiki: "es:Iglesia_de_San_Lucas_(Toledo)"}
+- {id: san-sebastian, name: San Sebastián, osm: w117367483, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles, towers: [{at: [4, 10], side: 4, height: 16}]}, phases: [[1050, now, whole]], built: "a mosque of the 11th century, a Mozarabic parish after 1085",
+   text: "A small church on the edge of the gorge in the south of the rock, one of the Mozarabs' six parishes after 1085.", wiki: "Toledo,_Spain"}
+- {id: santa-eulalia, name: Santa Eulalia, osm: w116038981, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1100, now, whole]], built: "a Mozarabic parish, rebuilt in the 12th century",
+   text: "A Mozarabic parish, among the oldest churches of the city, with horseshoe arches on Roman and Visigothic columns.", wiki: "Toledo,_Spain"}
+- {id: santa-justa, name: Santas Justa y Rufina, osm: w114290359, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1100, now, whole]], built: "a Mozarabic parish",
+   text: "One of the Mozarabic parishes, near Zocodover.", wiki: "Toledo,_Spain"}
+- {id: santa-leocadia-church, name: Santa Leocadia, osm: w114022111, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles, towers: [{at: [6, 10], side: 5, height: 22}]}, phases: [[1200, now, whole]], built: "Mudéjar, on the house where by tradition the saint lived",
+   text: "A parish church with a Mudéjar tower, on the site where, by tradition, Saint Leocadia was born.", wiki: "es:Iglesia_de_Santa_Leocadia_(Toledo)"}
+- {id: san-vicente, name: San Vicente, osm: w114688400, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1200, now, whole]], built: "its Mudéjar apse 13th century, chapels of the 14th and 16th",
+   text: "A former parish church with a Mudéjar apse of blind arches, now a hall for concerts and art.", wiki: "es:Iglesia_de_San_Vicente_(Toledo)"}
+- {id: san-nicolas, name: San Nicolás, osm: w115021980, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1200, now, whole]], built: "rebuilt in the 18th century",
+   text: "A parish church between Zocodover and the Arrabal.", wiki: "Toledo,_Spain"}
+- {id: magdalena, name: La Magdalena, osm: w115021976, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles, towers: [{at: [6, 12], side: 5, height: 22}]}, phases: [[1200, now, whole]], built: "a parish by the 12th century",
+   text: "A parish church just below Zocodover, damaged in the siege of 1936 and rebuilt.", wiki: "es:Iglesia_de_la_Magdalena_(Toledo)"}
+- {id: san-miguel, name: San Miguel el Alto, osm: w113879750, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles, towers: [{at: [6, 10], side: 5, height: 24}]}, phases: [[1200, now, whole]], built: "a parish by the 12th century, its tower Mudéjar",
+   text: "A church on the high ground south of the Alcázar, with a Mudéjar tower.", wiki: "Toledo,_Spain"}
+- {id: justo-pastor, name: Santos Justo y Pastor, osm: w114290360, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1200, now, whole]], built: "a Mozarabic parish, rebuilt later",
+   text: "A parish church in the east of the rock.", wiki: "Toledo,_Spain"}
+- {id: san-bartolome, name: San Bartolomé, osm: w117367478, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles, towers: [{at: [5, 10], side: 5, height: 20}]}, phases: [[1200, now, whole]], built: "Mudéjar",
+   text: "A small Mudéjar church in the south of the rock.", wiki: "Toledo,_Spain"}
+- {id: san-cipriano, name: San Cipriano, osm: w117367481, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1200, now, whole]], built: "a parish by the 12th century, rebuilt in the 17th",
+   text: "A parish church on the southern edge of the town above the river.", wiki: "Toledo,_Spain"}
+- {id: san-lorenzo, name: San Lorenzo, osm: w117367480, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1200, 1936, whole], [1936, now, ruin]], built: "a parish by the 12th century, burnt in 1936",
+   text: "A parish church that burned in 1936; its walls stand.", wiki: "Toledo,_Spain"}
+- {id: trinidad, name: La Trinidad, osm: w258989158, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1600, now, whole]], built: "17th century",
+   text: "The church of a convent of the Trinitarians, behind the cathedral.", wiki: "Toledo,_Spain"}
+- {id: cristo-vega, name: Cristo de la Vega, osm: r19735318, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1166, now, whole]], built: "Mudéjar, on the site of the basilica of Santa Leocadia, rebuilt in the 18th century",
+   text: "A hermitage in the Vega Baja on the site of the Visigothic basilica, with the cemetery around it.", wiki: "es:Ermita_del_Cristo_de_la_Vega"}
+- {id: ermita-valle, name: Ermita de la Virgen del Valle, osm: w393277683, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles, towers: [{at: [0, 6], side: 4, height: 12}]}, phases: [[1600, now, whole]], built: "16th century",
+   text: "A hermitage on the rocks across the gorge, with the best view of the city. A pilgrimage comes here on 1 May.", wiki: "Toledo,_Spain"}
+
+# Decline and the enlightened cardinals
+- {id: fabrica-armas, name: Royal Arms Factory, osm: r3445437, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1780, now, whole]], built: "begun about 1777 by Francesco Sabatini, its main part finished 1780",
+   text: "Charles III founded the factory in 1761 to bring together the city's sword-makers, and had Sabatini build it a new home by the river, where the water could drive its machines. It grew into a town of its own. It closed in the 1980s and became the university's campus.", wiki: "Toledo,_Spain"}
+- {id: universidad, name: University of Cardinal Lorenzana, osm: r3460871, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1799, now, whole]], built: "in the 1790s, by Ignacio Haan",
+   text: "A Neoclassical building that Cardinal Lorenzana gave the university, around a courtyard of Ionic columns. The University of Castilla–La Mancha uses it.", wiki: "es:Universidad_de_Castilla-La_Mancha"}
+- {id: nuncio, name: Hospital del Nuncio Nuevo, osm: w104424867, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1793, now, whole]], built: "planned by Ignacio Haan in 1789 and 1790",
+   text: "A hospital for the mentally ill built for Cardinal Lorenzana. The regional government uses it.", wiki: "es:Hospital_Nuncio_Nuevo"}
+
+# The 19th and 20th centuries
+- {id: plaza-toros, name: Bullring, osm: w103177212, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1866, now, whole]], built: "opened 18 August 1866",
+   text: "The bullring outside the Puerta de Bisagra. Until 1865 bulls were fought in Zocodover.", wiki: "es:Plaza_de_toros_de_Toledo"}
+- {id: teatro-rojas, name: Teatro de Rojas, osm: w113814614, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1879, now, whole]], built: "opened 19 October 1879",
+   text: "The city's theatre, named after the playwright Francisco de Rojas Zorrilla, on the site of the old corral of comedies of the Mesón de la Fruta.", wiki: "es:Teatro_de_Rojas"}
+- {id: estacion, name: Toledo railway station, osm: w101622755, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles, towers: [{at: [-28, 4], side: 6, height: 26}]}, phases: [[1919, now, whole]], built: "1919, by Narciso Clavería",
+   text: "A station in Neo-Mudéjar brick with a clock tower. The railway came to Toledo in 1858, and high-speed trains to Madrid since 2005.", wiki: Toledo_railway_station}
+- {id: mercado, name: Mercado de Abastos, osm: w115089046, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1913, now, whole]], built: "finished 1913, on the site of a market of the 16th century",
+   text: "The covered market behind the cathedral, of brick and iron around an inner court.", wiki: "es:Mercado_de_Abastos_(Toledo)"}
+- {id: academia, name: Academia de Infantería, osm: r2617345, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1948, now, whole]], built: "built after the Civil War, opened 1948",
+   text: "The infantry academy, which left the Alcázar after the siege for this large building on the hill across the Tagus.", wiki: "es:Academia_de_Infantería_de_Toledo"}
+- {id: parador, name: Parador de Toledo, osm: w138513076, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1968, now, whole]], built: "1968",
+   text: "A state hotel on the hill of the cigarrales, built for its view of the city.", wiki: "es:Parador_de_Toledo"}
+- {id: paraplejicos, name: National Hospital for Paraplegics, osm: r11951379, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[1974, now, whole]], built: "opened 7 October 1974",
+   text: "The national centre for injuries of the spinal cord.", wiki: "es:Hospital_Nacional_de_Parapléjicos_(Toledo)"}
+- {id: virgen-valle-hospital, name: Hospital Virgen del Valle, osm: w186474236, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles}, phases: [[1955, now, whole]], built: "mid-20th century",
+   text: "Built as a hospital for tuberculosis, now a hospital for the old.", wiki: "Toledo,_Spain"}
+
+# More of the convents, houses and works of the town
+- {id: capuchinas, name: Convento de las Capuchinas, osm: w114237909, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1660, now, whole]], built: "17th century",
+   text: "A convent of Capuchin nuns founded in the 17th century, by the Puerta de Valmardón.", wiki: "Toledo,_Spain"}
+- {id: santa-ursula, name: Convento de Santa Úrsula, osm: w114679227, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1360, now, whole]], built: "a Mudéjar church of the 14th century",
+   text: "A convent of Augustinian nuns by the Jewish quarter, with a Mudéjar apse of brick.", wiki: "Toledo,_Spain"}
+- {id: gaitanas, name: Convento de las Gaitanas, osm: w114688398, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1600, now, whole]], built: "16th or 17th century",
+   text: "A convent of Augustinian nuns named after the Gaitán family who founded it.", wiki: "Toledo,_Spain"}
+- {id: carmelitas, name: Convento de las Carmelitas Descalzas, osm: r4031840, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: tiles}, phases: [[1610, now, whole]], built: "17th century",
+   text: "The Carmel that Teresa of Ávila founded in Toledo in 1569, which moved to this house by the Cambrón gate later.", wiki: "Toledo,_Spain"}
+- {id: madre-dios, name: Convento de Madre de Dios, osm: r3456581, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1500, now, whole]], built: "about 1500",
+   text: "A convent of Dominican nuns beside San Pedro Mártir, which the university uses now.", wiki: "Toledo,_Spain"}
+- {id: san-antonio, name: Convento de San Antonio de Padua, osm: w620708116, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1525, now, whole]], built: "16th century",
+   text: "A convent of Franciscan nuns in the west of the town, by Santo Tomé.", wiki: "Toledo,_Spain"}
+- {id: san-marcos, name: San Marcos, osm: w149962030, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 11, top: 28, surface: lead}]}, phases: [[1630, now, whole]], built: "17th century",
+   text: "The church of a convent of the Trinitarians, now a centre for culture and the city's archive.", wiki: "Toledo,_Spain"}
+- {id: casa-cadenas, name: Casa de las Cadenas, osm: w114467189, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: tiles}, phases: [[1550, now, whole]], built: "16th century",
+   text: "A noble house of the 16th century with a Mudéjar courtyard.", wiki: "Toledo,_Spain"}
+- {id: diputacion, name: Palace of the Provincial Council, osm: r3394255, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: tiles}, phases: [[1895, now, whole]], built: "late 19th century, on the site of the convent of La Merced",
+   text: "The seat of the province's council, built where the convent of La Merced stood.", wiki: "es:Diputación_Provincial_de_Toledo"}
+- {id: torre-san-cristobal, name: Torre de San Cristóbal, at: [39.85553, -4.02734], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 4, height: 12, stone: true}, phases: [[1200, now, whole]], built: "Mudéjar",
+   text: "The tower that is left of the parish church of San Cristóbal.", wiki: "Toledo,_Spain"}
+- {id: saelices, name: Molinos de Saelices, osm: w393277670, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1150, now, whole]], built: "medieval, rebuilt many times",
+   text: "Mills on a weir of the Tagus below the town, among the many that ground the city's grain until the 20th century.", wiki: "Toledo,_Spain"}
+- {id: banos-yuso, name: Baths of Yuso, osm: w1383724551, turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 4, wall: brick, roof: tiles}, phases: [[1000, 1500, whole], [1500, now, ruin]], built: "Islamic, 10th or 11th century",
+   text: "Public baths near the river in the south-west of the town, excavated in our century.", wiki: "Toledo,_Spain"}
+- {id: sisla, name: Monastery of La Sisla, at: [39.83876, -4.01224], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 50, depth: 60, height: 12, porch: 4, ground: grass}, phases: [[1384, 1836, whole], [1836, now, ruin]],
+   built: "1384",
+   text: "The second house of the Hieronymite order in Spain, in the hills south-east of the city, with a Gothic church and cloisters. It was closed after the confiscations of 1835 and fell to ruin. Its plan here is a guess.", wiki: "es:Monasterio_de_la_Sisla"}
+- {id: museo-ejercito, name: Army Museum, osm: w257842084, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[2010, now, whole]], built: "opened 2010",
+   text: "The new building of the Army Museum, which moved here from Madrid in 2010, beside the Alcázar and over the remains found under it.", wiki: "Alcázar_of_Toledo"}
+- {id: congresos, name: El Greco Congress Centre, osm: w115021959, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: concrete, roof: flat}, phases: [[2012, now, whole]], built: "2010s",
+   text: "A congress centre dug into the slope below the Miradero, with escalators up into the old town.", wiki: "Toledo,_Spain"}
