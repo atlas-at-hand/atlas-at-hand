@@ -285,6 +285,7 @@ const en = {
   'cityEnterText.timbuktu': 'See the camp by a well on the edge of the Sahara grow into a town of mud-brick mosques and scholars, up close.',
   'cityEnterText.agra': 'See Agra grow from the Lodis\' town to the Mughal capital of Agra Fort and the Taj Mahal, up close.',
   'cityEnterText.dublin': 'See Dublin up close, from the Viking town by the black pool to the Georgian squares and the docks today.',
+  'cityEnterText.hangzhou': 'See Hangzhou grow between West Lake and the Qiantang, from Kuahuqiao to Lin\'an of the Southern Song and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

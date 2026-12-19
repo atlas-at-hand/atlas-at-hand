@@ -241,6 +241,11 @@ TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
 # harbour in the south-east and North Bull Island in the bay lie on its ground.
 DUBLIN = City("dublin", 53.3455, -6.2620)
 
+# Between West Lake and the old city, so that the lake with its hills and Lingyin, the Southern Song palace on Phoenix
+# Hill, the Grand Canal at Gongchen Bridge in the north, the Six Harmonies Pagoda on the Qiantang and the Neolithic
+# village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
+HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

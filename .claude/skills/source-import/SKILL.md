@@ -368,6 +368,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Denmark from Geofabrik, as it was on 1 January 2026 (`denmark-260101.osm.pbf`, 480 MB). Within about 13 km of Copenhagen's harbour it has 520,109 building outlines, all of the city, with 52,973 carrying `building:levels` and 26,975 `start_date`. About 38,000 are `allotment_house` huts and 17,000 sheds, which `copenhagen/modern.py` leaves out. The inner harbour lies inside the coastline, so `shores.sea` gives it. The lakes are `Peblinge Sø`, `Sankt Jørgens Sø` and `Sortedams Sø`, and Vestvolden is `r7540831`.
 - The Danish height model (DHM) and building register (BBR) on Dataforsyningen have open terms that allow this use, but each download needs a login and a token, so they were left out.
 
+### openstreetmap-zhejiang-2026
+
+- The province of Zhejiang from Geofabrik, as it was on 1 January 2026, 86 MB; its address is under `asia/china/zhejiang/`. Around Hangzhou it has about 35,000 building outlines, a fifth of Overture's, so the houses come from Overture. West Lake is one relation (`r2308774`), its islands holes and its causeways the gaps between its parts. The Grand Canal is `r7338285` with pieces, and the bridges over the Qiantang are highway ways that carry the bridge's name, so `bridge_years` finds them. Of the walls only the Fengshan Water Gate and one short piece are `barrier=city_wall`.
+- OpenStreetMap in China is drawn over satellite pictures in WGS 84, but coordinates in Chinese web maps and some articles are in the shifted GCJ-02 system, off by several hundred metres. Take places from OpenStreetMap, not from such maps.
+
 ### colouring-london-2026
 
 - The archive is 7.9 GB, mostly a log of edits, so only the bytes of its one table are fetched (`#bytes=a-b` at the end of a URL in `fetch.py`). Nothing in it is compressed.
@@ -440,6 +445,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
 - Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
+
+- Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 
 ### inegi-mdt-5m-mexico-city
 
