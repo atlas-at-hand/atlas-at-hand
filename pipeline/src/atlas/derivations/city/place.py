@@ -228,6 +228,10 @@ AGRA = City("agra", 27.1840, 78.0300, base=170.0)
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
 # rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
 GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+# In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
+# Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
+# ground. The plain lies about 70 m up and the river's bed a few metres above it.
+KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
 
 # At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore

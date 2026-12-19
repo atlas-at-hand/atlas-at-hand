@@ -1,0 +1,149 @@
+"""Today's buildings of Kaifeng, with the years they were built.
+
+Their outlines come from Overture Maps, which joins OpenStreetMap's with those that Shi and others drew from satellite
+pictures of East Asia. Hardly any has a year, and few a height. The halls of the old temples, mosques and guild halls take
+the years of their precincts. In the lanes of the walled city a low house is a courtyard house of any time since the Qing.
+Elsewhere hand-drawn outlines of the growing city give the year before 1980, and satellites after it (city/built.py).
+Heights are tagged ones, else the mean of the houses in each hectare, seen from space.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import shapely
+from shapely.prepared import prep
+
+from atlas.derivations import city
+from atlas.derivations.city import built, place, today
+from atlas.derivations.city.buildings import Building, clean, roofed
+from atlas.derivations.city.lots import Growth, box_around, halves
+from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, dice, number, started
+from atlas.fetch import raw_path
+from atlas.importers import overture
+from atlas.importers.osm import Feature
+
+SOURCE_ID = "overture-kaifeng-2026"
+# Smaller outlines are sheds, stairs and scraps of larger ones. Larger ones without a name are whole rows of houses.
+SMALLEST, LARGEST, ROW = 30, 900, 260
+# Beyond each distance from the middle, in metres, outlines smaller than so many square metres are left out, to keep the
+# files small. Far out they are mostly sheds and the low houses of villages, seen only from high up.
+FAR = ((6000, 90), (9000, 150))
+# Low houses of the lanes: the share that stands since before 1949, and the years of the others. More old ones stand
+# than in Xi'an, as less of the walled city was rebuilt.
+KEPT = 0.25
+REBUILT = (1950, 1985, 2015)
+# Lower than this, and not larger than this, a house of the old city is one of the lanes.
+LOW, SMALL = 8.5, 650
+# Higher than this only with steel and lifts.
+TOWER = 45
+# OpenStreetMap draws the city walls and their gates as buildings. The walls are drawn as lines.
+LEAVE = {"wall", "gate", "city_gate"}
+
+
+def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane."""
+    path = raw_path(data_dir, city.lock(SOURCE_ID).get(overture.FILE).sha256)
+    tags = {f.id: f.tags for f in features if "building" in f.tags}
+    houses = [h for h in overture.read(path) if not h.underground]
+    ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]
+    shapes = place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms
+    out = []
+    for house, osm, shape in zip(houses, ids, shapes, strict=True):
+        own = tags.get(osm, {})
+        if osm in taken or own.get("building") in today.LEAVE | LEAVE or own.get("historic") == "city_gate" or own.get("barrier") == "city_wall":
+            continue
+        own = {**own, "building": own.get("building", "yes")}
+        if house.height:
+            own.setdefault("height", str(house.height))
+        if house.floors:
+            own.setdefault("building:levels", str(house.floors))
+        for part, piece in enumerate(place.polygons(shape)):
+            middle = piece.centroid
+            away = np.hypot(middle.x, middle.y)
+            if piece.area < max([SMALLEST, *(shed for far, shed in FAR if away > far)]) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
+                continue
+            for at, lot in enumerate(_lots(piece, named=bool(own.get("name")), name=f"{house.id}.{part}")):
+                out.append(today.Outline(f"{osm or house.id}.{part}.{at}", own, lot, lot.centroid))
+    return out
+
+
+def _lots(shape: shapely.Polygon, *, named: bool, name: str) -> list[shapely.Polygon]:
+    """The outline with few corners, or several houses where it is as large as a row of them."""
+    if shape.area > LARGEST and not named:
+        box = box_around(shape)
+        deep = min(np.hypot(*(box[1] - box[0])), np.hypot(*(box[2] - box[1])))
+        # A wide one is a hall or a block of flats.
+        if deep < 30:
+            return [lot for piece in halves(shape, ROW, 0.0, dice(name)) if (lot := clean(piece, 0.8)) is not None and lot.area > SMALLEST]
+    outline = clean(shape, 0.8)
+    return [] if outline is None else [outline]
+
+
+def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1949) -> list[Building]:
+    x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
+    seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
+    mean = built.heights(data_dir, x, y)
+    later = Growth(geography["later"], np.random.default_rng(seed), before=30)
+    old = prep(place.area(geography["later"][0]["areas"][0]))
+    halls = [(prep(place.area(h["area"])), place.year(h["year"]), h["style"], h.get("gone")) for h in geography["halls"]]
+    out = []
+    for row, drawn, usual in zip(rows, seen.tolist(), mean.tolist(), strict=True):
+        own = dice(row.name)
+        hall = next(((year, style, gone) for area, year, style, gone in halls if area.contains(row.middle)), None)
+        if hall and row.shape.area < 100:
+            # Kiosks and toilets of today's parks.
+            continue
+        if hall:
+            year, style, gone = hall
+            height = float(np.clip(number(row.tags.get("height")) or (number(row.tags.get("building:levels")) or 1) * 4 + own.uniform(4, 8), 5, 22))
+            first, seed = started(row.tags, own) or year, int(own.integers(1, 32000))
+            # A precinct that burned and was built again: the same halls before and after.
+            spans = [(first, gone[0]), (max(first, gone[1]), place.NOW)] if gone and first < gone[0] else [(first, place.NOW)]
+            out += [roofed(Building(row.shape, style, height, start, end, seed=seed), 0.5) for start, end in spans]
+            continue
+        in_old = old.contains(row.middle)
+        kind, height = looks(row, usual, own)
+        lane = in_old and kind == "siheyuan"
+        if known := started(row.tags, own):
+            year = known
+        elif lane:
+            year = int(own.triangular(1843, 1900, 1949)) if own.random() < KEPT else int(own.triangular(*REBUILT))
+        elif in_old:
+            # What is not a low house of the lanes came after the republic, most of it after 1980.
+            year = int(own.triangular(1950, 1995, 2018))
+        else:
+            year = later.year(row.middle) or drawn
+        if year < 1970 and kind in ("slab", "glass", "flats"):
+            kind = "council"
+        if kind == "council" and year > 1985:
+            kind = "flats"
+        building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
+        out.append(roofed(building, 0.45) if kind == "siheyuan" else building)
+    return out
+
+
+def looks(row: today.Outline, usual: float, rng: np.random.Generator) -> tuple[str, float]:
+    """A kind and a height. Tagged heights and floors win over the mean of the hectare."""
+    use, area = row.tags["building"], row.shape.area
+    levels, tagged = number(row.tags.get("building:levels")), number(row.tags.get("height"))
+    # The mean counts sheds and low houses too, and roofs lie on whole floors.
+    height = float(np.clip(round((usual or 9) * rng.uniform(0.75, 1.4) / 3), 1, 30)) * 3 + 0.6
+    if levels and levels < 120:
+        height = levels * 3.1 + 0.8
+    if tagged and 2 < tagged < 600:
+        height = tagged
+    if use in CHURCHES:
+        return "church", min(7 + area**0.5 * 0.35, 22)
+    if area < SMALL and height < LOW and not tagged and not (levels and levels > 2):
+        return "siheyuan", rng.uniform(3.8, 5.0)
+    if area < SMALL and (usual or 0) < 7 and not tagged and not levels:
+        return "siheyuan", rng.uniform(3.8, 5.2)
+    if use in HALLS or (area > 3000 and height < 25):
+        return "hall", min(height, rng.uniform(8, 16))
+    if use in HOUSES:
+        return "villa", min(height, 10)
+    if height > TOWER:
+        return ("glass" if rng.random() < 0.45 else "slab"), height
+    return ("council" if rng.random() < 0.35 else "dusty" if rng.random() < 0.5 else "flats"), height
