@@ -136,8 +136,16 @@ describe('gridLayers', () => {
     it('draws the ice itself, and knows where it lies today', () => {
       expect(gridLayers('dev', active(picture, ice), ground(['biome', 'ice']))).toEqual([{
         kind: 'landscape', grid: '/data/dev/old.webp', terrain: '/data/dev/terrain/a.json', picture: '/data/dev/landscape/picture.json',
-        change: '/data/dev/b.webp', wild: '/data/dev/wild.webp', dams: [0.1, 0.5], present: '/data/dev/now.webp', iced: true,
+        change: '/data/dev/b.webp', wild: '/data/dev/wild.webp', dams: [0.1, 0.5], present: '/data/dev/now.webp', iced: true, todays: 0,
       }]);
+    });
+
+    it('shows the picture of the ice of today once the ice sheets are about as now', () => {
+      const at = (year: number) => {
+        const [layer] = gridLayers('dev', active(picture, ice), groundOf(catalogue, { layers: ['biome', 'ice'], year, reconstruction: null, variants: {} }));
+        return layer?.kind === 'landscape' ? layer.todays : null;
+      };
+      expect([at(-19000), at(1950)]).toEqual([0, 1]);
     });
 
     it('gives way to the heights, with the ice as its own layer again', () => {

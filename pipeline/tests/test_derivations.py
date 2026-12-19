@@ -153,7 +153,7 @@ def test_ice7g_fine_keeps_a_lone_ice_cell_round_and_near_its_size():
     stgit = np.zeros((180, 360))
     stgit[90, 10] = 500  # the cell from 0 to 1 N, 10 to 11 E
     data = ice7g_na.Slice(lat, lon, np.full((180, 360), 1000.0), stgit)
-    ice = ice7g_fine.ice_mask(data, np.zeros(ice7g_fine.SHAPE))
+    ice = ice7g_fine.ice_mask(data, ice7g_fine.level_relief(ice7g_na.Slice(lat, lon, data.topo, np.zeros((180, 360))), 1000))
     rows, cols = np.nonzero(ice)
     # Rows 534 to 539 and columns 1140 to 1145 are the model cell on the 10 arc-minute grid.
     assert 0.7 * 36 < ice.sum() < 1.5 * 36
@@ -263,6 +263,7 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     """A made-up 1-degree slice with a block of grounded ice, on the 10 arc-minute grid."""
     import rasterio
 
+    from atlas import ice7g_fine
     from atlas.derivations import ice7g
     from atlas.derivations.common import SHARED
 
@@ -274,8 +275,9 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     data = ice7g_na.Slice(lat, lon, np.where(block, 1300.0, 100.0), np.where(block, 1500.0, 0.0))
     monkeypatch.setattr(ice7g_na, "read_slice", lambda path: data)
     monkeypatch.setitem(SHARED, "data_dir", tmp_path)
-    monkeypatch.setitem(SHARED, "present", ice7g_na.Slice(lat, lon, zeros + 100, zeros))
-    monkeypatch.setitem(SHARED, "relief", np.zeros((1080, 2160)))
+    present = ice7g_na.Slice(lat, lon, zeros + 100, zeros)
+    monkeypatch.setitem(SHARED, "present", present)
+    monkeypatch.setitem(SHARED, "relief", ice7g_fine.level_relief(present, 100))
     ice7g._slice_grids("a" * 64, "21", tmp_path, {"source_id": "x"})
 
     def at(name, lat, lon):
@@ -307,3 +309,39 @@ def test_paleomist_rounded_ice_drops_lone_cells_and_cuts_corners_by_kilometres()
     assert not ice[900, 50] and ice[1040, 0] and ice[1010, 250]
     # The corner of the step is cut back in both directions.
     assert not ice[1000, 100] and not ice[1000, 399]
+
+
+def test_ice7g_fine_takes_the_ice_of_a_date_over_the_shelf_and_not_over_deep_water():
+    """A made-up sheet on land from 10 to 20°E, with a shelf to the east and deep water to the west."""
+    from atlas import ice7g_fine
+    from atlas.terrain import interpolate_to_grid
+
+    lat, lon = np.arange(180) - 89.5, np.arange(360) + 0.5
+    rows, cols = np.ix_((lat > 50) & (lat < 70), (lon > 10) & (lon < 20))
+    topo = np.full((180, 360), -2000.0)
+    topo[rows, cols] = 300
+    present = ice7g_na.Slice(lat, lon, topo, np.zeros((180, 360)))
+    stgit = np.zeros((180, 360))
+    stgit[rows, cols] = 1000
+    past = ice7g_na.Slice(lat, lon, np.where(stgit > 0, 1300, topo), stgit)
+    # GEBCO's ground: the land, a shelf 150 m deep from 20 to 21.5°E, and deep water around them.
+    fine_lat = 90 - (np.arange(ice7g_fine.SHAPE[0]) + 0.5) / ice7g_fine.CELLS_PER_DEGREE
+    fine_lon = -180 + (np.arange(ice7g_fine.SHAPE[1]) + 0.5) / ice7g_fine.CELLS_PER_DEGREE
+    north = (fine_lat > 50) & (fine_lat < 70)
+    ground = np.full(ice7g_fine.SHAPE, -2000.0)
+    ground[np.ix_(north, (fine_lon > 10) & (fine_lon < 20))] = 300
+    ground[np.ix_(north, (fine_lon > 20) & (fine_lon < 21.5))] = -150
+    bedrock = interpolate_to_grid(topo, lat, lon, ice7g_fine.SHAPE)
+    relief = ice7g_fine.Relief(present, ground, bedrock)
+
+    ice = ice7g_fine.ice_mask(past, relief)
+    row = int((90 - 60.1) * ice7g_fine.CELLS_PER_DEGREE)
+    at = lambda east: ice[row, int((east + 180) * ice7g_fine.CELLS_PER_DEGREE)]
+    level = ice7g_fine.ice_mask(past, ice7g_fine.level_relief(present, 300))
+    level_at = lambda east: level[row, int((east + 180) * ice7g_fine.CELLS_PER_DEGREE)]
+    # Without relief the edges lie at the model's: 10 and 20°E.
+    assert level_at(10.2) and not level_at(9.8) and level_at(19.8) and not level_at(20.2)
+    # The shelf takes the ice beyond the model's edge, and deep water does not.
+    assert at(20.3) and not at(9.8)
+    # Today's ice, which there is none of, keeps the model's edges.
+    assert not ice7g_fine.ice_mask(present, relief).any()
