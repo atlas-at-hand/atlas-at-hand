@@ -226,6 +226,12 @@ GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
 # on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
 EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
+# South of the old town, so that its mosques lie on the finer ground 1.5 to 3 km north of the middle, the port of Kabara
+# on its channel 5.5 km to the south, and the Niger at Korioumé 10 km to the south. The town began as a camp of the
+# Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
+TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
+
 # Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
 # and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
 # Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills

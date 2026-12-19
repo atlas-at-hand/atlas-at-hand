@@ -282,6 +282,7 @@ const en = {
   'cityEnterText.nanjing': 'See Nanjing from Jiankang to the Ming capital and its walls, up close.',
   'cityEnterText.lahore': 'See Lahore grow by the Ravi, from a walled town of temples and markets to the Mughal fort and mosques and today, up close.',
   'cityEnterText.edinburgh': 'See Edinburgh grow from the Castle Rock down the Royal Mile, and the New Town and Leith beside it, up close.',
+  'cityEnterText.timbuktu': 'See the camp by a well on the edge of the Sahara grow into a town of mud-brick mosques and scholars, up close.',
   'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
