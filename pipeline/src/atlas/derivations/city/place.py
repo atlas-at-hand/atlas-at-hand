@@ -203,6 +203,10 @@ TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 # lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
 KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
 
+# Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
+# in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
+MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+
 # West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
 # Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
 # the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada

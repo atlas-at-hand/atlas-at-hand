@@ -242,6 +242,11 @@ export const CITIES = [
     home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
   },
   {
+    // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
+    id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
+    home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
+  },
+  {
     // From over the Realejo in the south-west, with the Alhambra on its hill to the right, the Albaicín ahead and the cathedral below.
     id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
     home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
