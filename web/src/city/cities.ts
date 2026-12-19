@@ -298,6 +298,11 @@ export const CITIES = [
     home: { lat: 54.6820, lon: 25.2870, height: 3_000, tilt: 58, heading: 10 },
   },
   {
+    // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
+    id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
+    home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
+  },
+  {
     // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
     id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
     home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },

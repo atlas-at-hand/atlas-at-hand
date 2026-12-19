@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { khmer } from './angkor';
+import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
@@ -247,6 +248,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'stupa': return stupa(out, shape, look);
     case 'shikhara': return shikhara(out, shape, look);
     case 'sahel': return sahel(out, shape, look);
+    case 'niche': return niche(out, shape, look);
+    case 'tianshu': return tianshu(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

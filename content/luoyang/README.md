@@ -1,0 +1,7 @@
+# Luoyang
+
+The city of Luoyang, with the Zhou towns, the Han and Wei city, the Sui and Tang eastern capital and Longmen: `uv run atlas derive luoyang` (about 5 minutes), after fetching `openstreetmap-henan-2026`, `overture-luoyang-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It starts in 1036 BCE, and its codes for old years start in 1124 BCE with steps of 9 years. Erlitou, 15 km east of the middle, lies beyond the map.
+
+`content/luoyang/geography.yaml` has `tang`, the place and the turn of the Sui and Tang plan and how full each kind of ward was, `wei`, the corner of the Han and Wei walls that the Northern Wei wards are laid out from, and `ancient` towns and palaces before 1127. Walls can follow an outline from OpenStreetMap (`osm_area`). A water can be a strip along a river that OpenStreetMap has only as a line (`line`, `width`, and `east_of` or `west_of` a longitude). Bridges of the past are given by their two ends (`points`).
+
+In `derivations/luoyang/`, `grid.py` lays out the wards, streets and markets of both plans, `fabric.py` makes their houses and ward walls, the houses of the Zhou and Han towns with the Han suburbs along their roads (`ancient`) and those of the town since 1127, and `waters.py` the Luo of the Tang and of the Han. Today's houses, the gaps that satellites see and the trees along the streets come from `derivations/xian/`, whose `modern.outlines` takes the Overture source. `web/src/city/luoyang.ts` has the caves of Longmen (`niche`) and Empress Wu's Axis of Heaven (`tianshu`).

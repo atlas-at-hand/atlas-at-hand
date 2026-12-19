@@ -288,6 +288,7 @@ const en = {
   'cityEnterText.hangzhou': 'See Hangzhou grow between West Lake and the Qiantang, from Kuahuqiao to Lin\'an of the Southern Song and today, up close.',
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',
   'cityEnterText.vilnius': 'See Vilnius grow from the hill fort where the Vilnia meets the Neris to the Baroque town and today, up close.',
+  'cityEnterText.luoyang': 'See the capitals of Luoyang on the Luo, from the Zhou and the Han to the Tang city of Wu Zetian and today, up close.',
   'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',

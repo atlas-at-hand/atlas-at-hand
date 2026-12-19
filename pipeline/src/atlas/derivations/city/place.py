@@ -257,6 +257,12 @@ WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
 # around it rise to 230 m.
 VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
 
+# On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
+# city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount
+# Mang in the north and the Longmen gorge in the south lie on its ground. Erlitou lies 15 km east, just beyond it. Its
+# story begins with the Zhou town of Luoyi. The plain lies about 120 to 150 m up, and the hills by Longmen rise to 300 m.
+LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
+
 # Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
 # the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in
 # the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
