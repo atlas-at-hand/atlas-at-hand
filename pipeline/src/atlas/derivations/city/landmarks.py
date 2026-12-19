@@ -46,7 +46,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "windmill",
          "kofun",
          "ubosot", "chedi", "prang", "prasat", "swing", "wings", "pom",
-         "observatory"}
+         "observatory",
+         "seoktap", "cheomseong"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -233,6 +234,10 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.Point(x, y).buffer(shape["height"] * 0.12)
     if kind == "kofun":
         return keyhole(shape, x, y, turn)
+    if kind == "seoktap":
+        return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "cheomseong":
+        return place.rectangle(x, y, shape["base"], shape["base"], turn)
     width, depth = shape.get("precinct") or (max(shape["width"], shape.get("transept", 0)), shape["depth"])
     if kind == "church" and shape.get("atrium"):
         a = np.radians(turn)
