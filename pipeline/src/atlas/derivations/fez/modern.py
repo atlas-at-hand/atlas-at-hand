@@ -42,8 +42,10 @@ FRAY = 320.0
 FLATS, WING, LENGTH = 1500.0, 12.0, 26.0
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: BaseGeometry, medina: BaseGeometry) -> list[today.Outline]:
-    rows = baghdad.outlines(data_dir, features, taken, SOURCE_ID)
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: BaseGeometry, medina: BaseGeometry,
+             source_id: str = SOURCE_ID) -> list[today.Outline]:
+    """Today's outlines of Overture Maps, less the blocks of houses inside the walls. Marrakesh takes them from its own file."""
+    rows = baghdad.outlines(data_dir, features, taken, source_id)
     shapely.prepare(old)
     shapely.prepare(medina)
     return [r for r in rows if not (set(r.tags) <= {"building"} and (medina.contains(r.middle) or (r.shape.area > BLOCK and old.contains(r.middle))))]

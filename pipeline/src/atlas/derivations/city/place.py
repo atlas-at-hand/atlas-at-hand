@@ -164,6 +164,11 @@ CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 # just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
 NAPLES = City("naples", 40.8450, 14.2520)
 
+# Between the Presidential Palace and the Confucius Temple, so that the Ming walls with Zhonghua Gate, the palace of the
+# Ming, Xuanwu Lake, Purple Mountain with the Ming and Sun Yat-sen mausoleums, the Yangtze with its bridge and islands,
+# and Yuhuatai to the south all lie on its ground. Its story begins with the village of Beiyinyangying.
+NANJING = City("nanjing", 32.0320, 118.7900, first=-3999)
+
 # On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
 ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
@@ -198,6 +203,20 @@ TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
 # ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
 TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
 
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
+# Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
+# in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
+MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+
+# West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
+# Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
+# the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
+# rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
+GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
 # In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
 # Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
 # ground. The plain lies about 70 m up and the river's bed a few metres above it.
