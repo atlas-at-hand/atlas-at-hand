@@ -44,7 +44,7 @@ export type Shape =
   | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number; /** The height of one arch over it. */ arch?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
-  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
+  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean; stone?: boolean }
   | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
   | {
       kind: 'church'; width: number; depth: number; height: number; brick?: boolean; roof?: 'lead'; facade?: boolean; transept?: number; atrium?: number; towers?: number;
@@ -377,7 +377,11 @@ export type Shape =
    * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
    * A round tomb has no `width`.
    */
-  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  | {
+      kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
+      /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
+      dome?: boolean; kerb?: number;
+    }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.
@@ -396,13 +400,54 @@ export type Shape =
   /** Slabs standing around a turret, as on the Democracy Monument. */
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
+  /**
+   * Córdoba (cordoba.ts). A prayer hall of the Great Mosque: `naves` from the front to the back, each under its own gable of
+   * red tiles, walls of golden stone with `buttresses` so many metres apart on its `outer` sides, ribbed `domes` and a
+   * square `minaret`.
+   */
+  | {
+      kind: 'mezquita'; width: number; depth: number; height: number; naves: number; buttresses?: number; outer?: 'left' | 'right' | 'both';
+      domes?: { at: [x: number, y: number]; diameter: number; top: number }[];
+      minaret?: { at: [x: number, y: number]; height: number; side?: number };
+    }
+  /** The bell tower of Córdoba around the old minaret: a shaft, a belfry, a clock stage and a lantern under a cupola, or the square `minaret` before it. */
+  | { kind: 'campanario'; side: number; height: number; minaret?: boolean }
+  /** A water wheel in the river, `diameter` across and `width` wide, its face along x. */
+  | { kind: 'noria'; diameter: number; width: number }
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /**
+   * Gyeongju (gyeongju.ts). A stone pagoda of Silla with a base of two tiers and `storeys` bodies under thin roofs, `base`
+   * wide at its foot, or of dark stone cut like bricks where it is `brick`. `standing` storeys are left of a broken one, `height` high.
+   * Cheomseongdae: a round body that narrows from `diameter` to `top` on a square base, under a frame of beams.
+   */
+  | { kind: 'seoktap'; base: number; height: number; storeys: number; brick?: boolean; standing?: number }
+  | { kind: 'cheomseong'; base: number; diameter: number; top: number; height: number }
+  /** Jerusalem (jerusalem.ts). The Dome of the Rock: an octagon `width` across the flats, a `drum` across and up to its top, and its dome. */
+  | { kind: 'qubba'; width: number; depth: number; height: number; drum: [across: number, top: number]; dome: { diameter: number; top: number; surface?: 'gold' | 'lead' } }
+  /**
+   * The Holy Sepulchre, its front to the west: the round Anastasis `rotunda` across and up to `top`, and behind it a church with a dome and a
+   * bell tower, or Constantine's court, `basilica` and `atrium`.
+   */
+  | {
+      kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
+      tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
+    }
+  /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
+  | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
+  /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
+  | { kind: 'campanile'; side: number; height: number; top: number; belfry?: number; attic?: number; spire?: 'pyramid' | 'cone' | 'onion' | 'flat'; stone?: boolean; copper?: boolean }
+  /** Alexandria (alexandria.ts). The lighthouse on Pharos in its square, octagonal and round storeys, `width` by `depth` at its foot. */
+  | { kind: 'pharos'; width: number; depth: number; height: number }
+  /** Alexandria. A round hall under a roof that tilts down to its front, from `height` at the back to `low`. */
+  | { kind: 'tilted'; width: number; depth: number; height: number; low: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
+      /** The height of the arcades along its foot. */
+      arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];

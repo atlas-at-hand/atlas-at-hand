@@ -55,7 +55,18 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N31_00_E118", "N32_00_E118",  # Nanjing
          "N30_00_E120",  # Hangzhou
          "N27_00_E085",  # Kathmandu
-         "N31_00_E074")  # Lahore
+         "N31_00_E074",  # Lahore
+         "N31_00_E030",  # Alexandria, east of 30 degrees
+         "N31_00_W008", "N31_00_W009",  # Marrakesh
+         "N37_00_W004",  # Granada
+         "N53_00_W007",  # Dublin
+         "N54_00_E025",  # Vilnius
+         "N27_00_E077", "N27_00_E078",  # Agra
+         "N34_00_E112",  # Luoyang
+         "N34_00_E114",  # Kaifeng
+         "N16_00_W003", "N16_00_W004",  # Timbuktu
+         "S12_00_W077", "S12_00_W078", "S13_00_W077", "S13_00_W078",  # Lima
+         "S01_00_W079")  # Quito
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

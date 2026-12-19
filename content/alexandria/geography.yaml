@@ -1,0 +1,284 @@
+# Where Alexandria was built up and when, its shores, harbours, lake, canals, walls and streets. Places are latitude and
+# longitude. The outlines are drawn by hand from general knowledge of published plans, most of them from Mahmoud el-Falaki's
+# map of 1866 and the plans made since, and are approximate. The ancient areas were drawn in the frame of the street grid:
+# metres along the Canopic Way (66 degrees east of north) and across it, from where it crosses Nabi Daniel Street. Houses
+# inside them are estimates: the pipeline lays out lots and gives each house its years (pipeline/src/atlas/derivations/alexandria/).
+
+# The street grid of Deinocrates as el-Falaki found it: longitudinal streets along the Canopic Way and transverse streets
+# across it. Where the blocks were and how large is debated: el-Falaki measured about 330 by 280 metres, and later digs
+# found streets where he put them in some places and not in others. `main` are the widths of the two great streets, the
+# Canopic Way and the street of the Soma, and `width` that of the others.
+grid:
+  at: [31.19601, 29.90125]
+  bearing: 66
+  along: 330
+  across: 278
+  main: 14
+  width: 7
+  from: 331 BCE
+  # The longitudinal streets lie from 5 blocks south to 6 north of the Canopic Way, the transverse ones 7 west to 6 east.
+  rows: [-5, 6]
+  columns: [-7, 6]
+  # The grid's streets last inside the medieval walls until the town filled with today's.
+  walled_until: 1860
+  # Outside them they go with the houses, when the walls of the 9th century leave out half of the ancient city.
+  outside_until: 900
+
+# The walls of the Ptolemies and of the Arabs. The Ptolemaic course is known only in pieces and is drawn from the plans.
+walls:
+  - {name: Walls of the Ptolemaic city, from: 320 BCE, to: 870, width: 5, height: 11, surface: travertine, towers: 120, tower: [8, 9, 3], around: [31.1960, 29.9013],
+     points: [[31.20273, 29.90236], [31.20596, 29.90413], [31.20939, 29.90398], [31.21404, 29.90436], [31.21388, 29.90654], [31.21249, 29.91046], [31.21353, 29.91378], [31.21452, 29.91741],
+              [31.19159, 29.92932], [31.19000, 29.92250], [31.18560, 29.91350], [31.18400, 29.90600], [31.18000, 29.89900], [31.17980, 29.89400], [31.18050, 29.88800], [31.18300, 29.88250],
+              [31.18980, 29.87850], [31.19308, 29.88321]]}
+  # About a hundred towers and four gates: Bab Rashid in the east, Bab Sidra to the south, Bab al-Bahr on the sea and Bab
+  # al-Akhdar in the west. Pieces of it and two towers are kept in the Shallalat Gardens.
+  - {name: Arab walls, from: 870, to: 1880, width: 4, height: 10, surface: travertine, towers: 100, tower: [9, 10, 3], around: [31.1960, 29.9013],
+     points: [[31.20688, 29.90653], [31.20715, 29.90984], [31.20412, 29.91141], [31.19319, 29.9171], [31.18950, 29.91280], [31.18595, 29.90480], [31.18560, 29.89840], [31.18368, 29.89213],
+              [31.19378, 29.88687], [31.19617, 29.89081], [31.19849, 29.89536]]}
+  - {name: Arab walls, from: 870, to: now, width: 4, height: 9, surface: travertine, towers: 3, tower: [9, 10, 3], around: [31.1960, 29.9013],
+     points: [[31.20330, 29.91185], [31.20150, 29.91280]]}
+  # The outer walls of Qaitbay's fort, with round towers, from OpenStreetMap's outline.
+  - {name: Walls of the Citadel of Qaitbay, from: 1479, to: now, width: 4, height: 9, surface: travertine, towers: 12, tower: [5, 7, 2], around: [31.21374, 29.88539],
+     points: [[31.21392, 29.88472], [31.21308, 29.88501], [31.21314, 29.88594], [31.21321, 29.88605], [31.21340, 29.88608], [31.21390, 29.88606], [31.21407, 29.88584],
+              [31.21439, 29.88577], [31.21435, 29.88549], [31.21430, 29.88535], [31.21399, 29.88476], [31.21392, 29.88472]]}
+  # The causeway to the island, with two openings for ships that bridges crossed. It silted up on both sides.
+  - {name: Heptastadion, from: 280 BCE, to: 900, width: 18, height: 4.5, surface: causeway,
+     points: [[31.19745, 29.89353], [31.20604, 29.88274]]}
+aqueducts: []
+bridges: []
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened.
+bridge_years: {"كوبرى ستانلى": 2001}
+
+# The water before today's, as changes of today's: an area is water in the years of `water` and land in those of `land`,
+# and does nothing outside them. Each change in its order wins over those before it. Canals are lines of [lat, lon, width].
+shores:
+  # Pharos lay about 1.2 km offshore until the causeway, and the sea between silted up around it over the Middle Ages.
+  - {name: The sea between the city and Pharos, water: [[1000 BCE, 1400]],
+     area: [[31.19289, 29.88273], [31.20407, 29.87691], [31.20956, 29.89132], [31.20101, 29.89577], [31.19768, 29.89348], [31.19552, 29.88885]]}
+  - {name: The silt along the causeway, land: [[900, 1400]],
+     area: [[31.19809, 29.89533], [31.20672, 29.8844], [31.20544, 29.88103], [31.19677, 29.89188]]}
+  - {name: Heptastadion, land: [[280 BCE, 900]],
+     area: [[31.19753, 29.89373], [31.20611, 29.88293], [31.20597, 29.88254], [31.19738, 29.89334]]}
+  # The royal quarter on the Great Harbour, the island of Antirrhodos with its palace, Mark Antony's Timonium and the end of
+  # Cape Lochias lie 5 to 7 metres under the water today. Divers have mapped them since 1992. When they went under is
+  # debated: earthquakes and the tsunami of 365 are drawn as the end, though the coast may have sunk over centuries.
+  - {name: The shore of the royal quarter and Cape Lochias, land: [[1000 BCE, 365]],
+     area: [[31.19951, 29.89597], [31.20273, 29.90236], [31.20496, 29.90407], [31.20857, 29.9045], [31.2114, 29.90417], [31.21341, 29.90428], [31.21473, 29.9044], [31.21640, 29.90290],
+            [31.21560, 29.90140], [31.21270, 29.90200], [31.20950, 29.90230], [31.20640, 29.90150], [31.20420, 29.90000], [31.20150, 29.89520]]}
+  - {name: Antirrhodos, land: [[1000 BCE, 365]],
+     area: [[31.20436, 29.89345], [31.20607, 29.89716], [31.20701, 29.89783], [31.20691, 29.89627], [31.20526, 29.89298]]}
+  - {name: Timonium, land: [[31 BCE, 365]],
+     area: [[31.20204, 29.90157], [31.20262, 29.90207], [31.20479, 29.89898], [31.20466, 29.89813], [31.20423, 29.89801], [31.20198, 29.9009]]}
+  # The Corniche was built out over the beach of the Eastern Harbour from 1902.
+  - {name: The Corniche, water: [[365, 1905]],
+     area: [[31.20120, 29.89300], [31.20100, 29.89650], [31.20150, 29.89800], [31.20210, 29.89950], [31.20300, 29.90100], [31.20400, 29.90250], [31.20540, 29.90400], [31.20700, 29.90550],
+            [31.20850, 29.90650], [31.21050, 29.90680], [31.20970, 29.90620], [31.20620, 29.90500], [31.20470, 29.90350], [31.20340, 29.90200], [31.20240, 29.90050], [31.20160, 29.89900],
+            [31.20100, 29.89750], [31.20060, 29.89600], [31.20040, 29.89450], [31.20060, 29.89300]]}
+  # The quays and moles of the western harbour, built from 1870 to 1907 in front of the old shore.
+  - {name: The quays of the western harbour, water: [[1000 BCE, 1870]],
+     area: [[31.19720, 29.86600], [31.19720, 29.88050], [31.19350, 29.88000], [31.19100, 29.87850], [31.18850, 29.87600], [31.18500, 29.87350], [31.18100, 29.87000], [31.17400, 29.86900],
+            [31.16900, 29.86200], [31.16500, 29.85500], [31.17500, 29.85000], [31.18800, 29.85600]]}
+  # Lake Mareotis, fed by canals from the Nile, reached up to the canal behind the city. As the canals silted up it dried
+  # to salt marsh, until British troops cut the dunes at Abu Qir in 1801 and the sea flooded it. Most of its bed has since
+  # been drained for fields, fish ponds, factories and houses, and what is left lies below the sea.
+  - {name: Lake Mareotis, water: [[1000 BCE, 1550], [1801, 1960]], rough: [60, 700],
+     area: [[31.1690, 29.8650], [31.1675, 29.8800], [31.1670, 29.9000], [31.1665, 29.9200], [31.1640, 29.9400], [31.1580, 29.9600], [31.1500, 29.9750], [31.1350, 29.9900], [31.1100, 29.9950], [31.0700, 29.9950], [31.0700, 29.7600], [31.0800, 29.7650], [31.0980, 29.7850], [31.1220, 29.8150], [31.1450, 29.8480]]}
+  - {name: The dry bed of Lake Mareotis, land: [[1550, 1801]], rough: [60, 700],
+     area: [[31.1698, 29.8650], [31.1683, 29.8800], [31.1678, 29.9000], [31.1673, 29.9200], [31.1648, 29.9400], [31.1588, 29.9600], [31.1508, 29.9750], [31.1358, 29.9900], [31.1100, 29.9950], [31.0700, 29.9950], [31.0700, 29.7600], [31.0800, 29.7650], [31.0980, 29.7850], [31.1308, 29.8150], [31.1558, 29.8450]]}
+  # The marsh and lake of Hadra east of the city. Its western part was drained in the 1920s for the garden city of Smouha.
+  - {name: Lake Hadra, water: [[1000 BCE, 1925]], rough: [40, 500],
+     area: [[31.20850, 29.94000], [31.21000, 29.95500], [31.20500, 29.98500], [31.19500, 29.99500], [31.18000, 29.99300], [31.17200, 29.98000], [31.17500, 29.96000], [31.18800, 29.94500], [31.20000, 29.93800]]}
+  # The canal that brought the Nile's water and boats from the Canopic branch along the lake to the western harbour. It
+  # is drawn along the line of the Mahmudiya, which is thought to follow it in part. It silted up and was dug again
+  # several times. In the later Middle Ages it held water only during the flood.
+  - {name: Canal of Schedia, water: [[300 BCE, 1400]],
+     points: [[31.1860, 29.8720, 30], [31.1835, 29.8760, 30], [31.1800, 29.8800, 30], [31.1770, 29.8860, 30], [31.1755, 29.8930, 30], [31.1780, 29.8992, 30], [31.1821, 29.9058, 30], [31.1830, 29.9110, 30], [31.1855, 29.9150, 30], [31.1845, 29.9180, 30], [31.1888, 29.9235, 30],
+              [31.1910, 29.9300, 30], [31.1970, 29.9350, 30], [31.2008, 29.9364, 30], [31.2026, 29.9405, 30], [31.2005, 29.9460, 30], [31.1997, 29.9522, 30], [31.2090, 29.9565, 30], [31.2130, 29.9610, 30],
+              [31.2210, 29.9650, 30], [31.2240, 29.9790, 30], [31.2163, 30.0005, 30], [31.2050, 30.0194, 30], [31.1970, 30.0380, 30], [31.1957, 30.0450, 30]]}
+  # Muhammad Ali's canal from the Rosetta branch, dug in 1817 to 1820 by tens of thousands of conscripted peasants. It
+  # was filled in 2019 and 2020 for a road.
+  - {name: Mahmudiya Canal, water: [[1820, 2020]],
+     points: [[31.1860, 29.8720, 36], [31.1835, 29.8760, 36], [31.1800, 29.8800, 36], [31.1770, 29.8860, 36], [31.1755, 29.8930, 36], [31.1780, 29.8992, 36], [31.1821, 29.9058, 36], [31.1830, 29.9110, 36], [31.1855, 29.9150, 36], [31.1845, 29.9180, 36], [31.1888, 29.9235, 36],
+              [31.1910, 29.9300, 36], [31.1970, 29.9350, 36], [31.2008, 29.9364, 36], [31.2026, 29.9405, 36], [31.2005, 29.9460, 36], [31.1997, 29.9522, 36], [31.2090, 29.9565, 36], [31.2130, 29.9610, 36],
+              [31.2210, 29.9650, 36], [31.2240, 29.9790, 36], [31.2163, 30.0005, 36], [31.2050, 30.0194, 36], [31.1970, 30.0380, 36], [31.1957, 30.0450, 36]]}
+
+# Quarters of the ancient and medieval city, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it. Those with `grid` lie on the blocks
+# of the street grid inside the Ptolemaic walls, and their lots follow its streets. `style` says what the houses looked like.
+ancient:
+  # The halls, gardens and courts of the kings, on large lots. Aurelian's war of 272 left them in ruins.
+  - name: The palaces
+    grid: true
+    style: palace
+    lot: 1600
+    levels: [[320 BCE, 0], [300 BCE, 0.25], [250 BCE, 0.5], [150 BCE, 0.65], [30 BCE, 0.7], [100, 0.55], [271, 0.5], [273, 0.08], [400, 0.06], [700, 0.04], [870, 0]]
+    area: [[31.19916, 29.90306], [31.20697, 29.899], [31.21363, 29.90359], [31.21186, 29.90796], [31.20282, 29.91267]]
+  # Delta, one of the five quarters named by letters, where most of the Jews lived. Riots in 38, the revolt of 115 to
+  # 117 and the expulsion of 414 emptied it in turn.
+  - name: Delta
+    grid: true
+    style: greek
+    levels: [[320 BCE, 0], [280 BCE, 0.3], [150 BCE, 0.65], [37, 0.75], [39, 0.6], [114, 0.7], [118, 0.12], [200, 0.35], [271, 0.3], [273, 0.12], [400, 0.15], [414, 0.05], [600, 0.04], [700, 0]]
+    area: [[31.21186, 29.90796], [31.21277, 29.91554], [31.20086, 29.92174], [31.1983, 29.91502]]
+  # Inside the walls of the 9th century, the town lived on, ever smaller, among the ruins and gardens of the ancient one.
+  - name: The walled town
+    grid: true
+    style: town
+    levels: [[331 BCE, 0], [300 BCE, 0.3], [200 BCE, 0.75], [1, 0.88], [200, 0.9], [271, 0.8], [365, 0.75], [500, 0.7], [619, 0.55], [646, 0.4], [700, 0.35], [870, 0.33], [1000, 0.32],
+             [1200, 0.3], [1365, 0.24], [1367, 0.14], [1450, 0.12], [1517, 0.08], [1600, 0.04], [1700, 0.025], [1800, 0.02], [1860, 0]]
+    area: [[31.18409, 29.89192], [31.19378, 29.88687], [31.19617, 29.89081], [31.19849, 29.89536], [31.20061, 29.89886], [31.20265, 29.9024], [31.20514, 29.90455], [31.20688, 29.90653],
+           [31.20715, 29.90984], [31.19319, 29.9171], [31.18950, 29.91280], [31.18595, 29.90480], [31.18560, 29.89840]]
+  # The Egyptian village by the hill where the Serapeum came to stand, said to be older than the city.
+  - name: Rhakotis village
+    style: egyptian
+    levels: [[600 BCE, 0], [550 BCE, 0.12], [332 BCE, 0.18], [300 BCE, 0.55], [200 BCE, 0.75], [100, 0.8], [400, 0.65], [641, 0.45], [800, 0.2], [900, 0.05], [1000, 0]]
+    area: [[31.18033, 29.89445], [31.18304, 29.89304], [31.18487, 29.89784], [31.18216, 29.89925]]
+  # Rhakotis, the Egyptian quarter in the south-west, around the Serapeum.
+  - name: Rhakotis
+    grid: true
+    style: egyptian
+    levels: [[331 BCE, 0], [300 BCE, 0.4], [200 BCE, 0.75], [100, 0.85], [271, 0.75], [400, 0.65], [619, 0.5], [646, 0.35], [800, 0.15], [870, 0.06], [1000, 0.02], [1100, 0]]
+    area: [[31.17609, 29.88515], [31.19047, 29.87766], [31.19419, 29.88666], [31.18409, 29.89192], [31.18589, 29.89846], [31.1803, 29.90137], [31.1771, 29.89038]]
+  # The rest of the city inside the Ptolemaic walls, which the walls of the 9th century left outside.
+  - name: The ancient city outside the later walls
+    grid: true
+    style: greek
+    levels: [[331 BCE, 0], [300 BCE, 0.25], [200 BCE, 0.7], [1, 0.85], [200, 0.88], [271, 0.75], [400, 0.6], [619, 0.45], [646, 0.3], [800, 0.12], [870, 0.04], [1000, 0]]
+    area: [[31.17445, 29.886], [31.19828, 29.8736], [31.21647, 29.91362], [31.19018, 29.9273]]
+  - name: Eleusis
+    style: greek
+    levels: [[300 BCE, 0], [200 BCE, 0.1], [1, 0.25], [200, 0.3], [400, 0.15], [641, 0.05], [700, 0]]
+    area: [[31.19575, 29.92383], [31.20889, 29.91699], [31.212, 29.92515], [31.19885, 29.93199]]
+  # The Roman camp that Augustus founded in 24 BCE where he had beaten Mark Antony, about 6 km east of the city. Its place
+  # is not known for certain.
+  - name: Nicopolis
+    style: camp
+    levels: [[25 BCE, 0], [20 BCE, 0.55], [200, 0.6], [400, 0.45], [600, 0.2], [641, 0.05], [700, 0]]
+    area: [[31.24100, 29.95850], [31.24050, 29.96450], [31.23550, 29.96500], [31.23600, 29.95900]]
+  - name: The western necropolis
+    style: tombs
+    levels: [[320 BCE, 0], [250 BCE, 0.12], [1, 0.3], [200, 0.38], [400, 0.3], [641, 0.1], [800, 0]]
+    area: [[31.17289, 29.87416], [31.18521, 29.86774], [31.18971, 29.87748], [31.17632, 29.88446]]
+  - name: Pharos
+    style: egyptian
+    levels: [[700 BCE, 0], [650 BCE, 0.04], [331 BCE, 0.06], [250 BCE, 0.15], [48 BCE, 0.25], [46 BCE, 0.12], [300, 0.15], [641, 0.08], [1000, 0.05], [1400, 0.04], [1500, 0]]
+    area: [[31.20005, 29.86922], [31.20416, 29.86708], [31.2086, 29.87743], [31.20449, 29.87957]]
+  # The Turkish town on the isthmus, where the people moved from the walled town from the 16th century on.
+  - name: The Turkish town
+    style: turkish
+    lot: 190
+    levels: [[1450, 0], [1550, 0.2], [1650, 0.45], [1750, 0.65], [1798, 0.75], [1850, 0.9], [1900, 0.95]]
+    area: [[31.19457, 29.88531], [31.20134, 29.88294], [31.20614, 29.88389], [31.20783, 29.88704], [31.20609, 29.89025], [31.20336, 29.8934], [31.20103, 29.89634], [31.19845, 29.89422], [31.19613, 29.89081]]
+
+# Villages around the city: a middle, a radius and the shares built on. They are round patches by rule.
+villages:
+  - {name: Mex, at: [31.1560, 29.8430], radius: 220, levels: [[1700, 0], [1800, 0.3], [1860, 0.55], [1900, 0]]}
+  - {name: Hadra, at: [31.2000, 29.9330], radius: 160, levels: [[1600, 0], [1700, 0.4], [1850, 0.6], [1890, 0]]}
+  - {name: Kom el-Shoqafa, at: [31.1795, 29.8915], radius: 180, levels: [[1700, 0], [1800, 0.3], [1870, 0.6], [1900, 0]]}
+  - {name: Ramleh, at: [31.2400, 29.9600], radius: 200, levels: [[1750, 0], [1830, 0.35], [1870, 0.5], [1900, 0]]}
+  - {name: Siouf, at: [31.2280, 30.0050], radius: 180, levels: [[1600, 0], [1750, 0.4], [1880, 0.6], [1930, 0]]}
+  - {name: Abu Suleiman, at: [31.2420, 29.9930], radius: 150, levels: [[1700, 0], [1800, 0.35], [1900, 0.5], [1940, 0]]}
+  - {name: Taposiris Parva, at: [31.2730, 30.0050], radius: 220, levels: [[300 BCE, 0], [200 BCE, 0.3], [300, 0.4], [700, 0.1], [800, 0]]}
+
+# The modern city: the ground lived on in each year. Today's houses inside take a year between two of them. The first is
+# the Turkish town of 1800, whose houses of today are taken to be rebuilt between 1885 and 2004.
+later:
+  - year: 1800
+    areas:
+      - [[31.19457, 29.88531], [31.20134, 29.88294], [31.20614, 29.88389], [31.20783, 29.88704], [31.20609, 29.89025], [31.20336, 29.8934], [31.20103, 29.89634], [31.19845, 29.89422], [31.19613, 29.89081]]
+  - year: 1850
+    areas:
+      - [[31.18737, 29.89021], [31.19378, 29.88687], [31.19617, 29.89081], [31.19849, 29.89536], [31.20061, 29.89886], [31.20212, 29.90152], [31.19341, 29.90606]]
+      - [[31.1953, 29.86709], [31.20187, 29.86367], [31.20745, 29.87573], [31.20047, 29.87936]]
+      - [[31.17819, 29.88291], [31.18518, 29.87927], [31.18902, 29.88935], [31.18203, 29.89299]]
+  - year: 1882
+    areas:
+      - [[31.18368, 29.89213], [31.19378, 29.88687], [31.19617, 29.89081], [31.19849, 29.89536], [31.20061, 29.89886], [31.20265, 29.9024], [31.20514, 29.90455], [31.20688, 29.90653], [31.20715, 29.90984], [31.19319, 29.9171]]
+      - [[31.17729, 29.89603], [31.18386, 29.89261], [31.19236, 29.91235], [31.19255, 29.91801], [31.1868, 29.921]]
+      - [[31.17326, 29.88547], [31.17819, 29.88291], [31.18222, 29.89347], [31.17729, 29.89603]]
+  - year: 1907
+    areas:
+      # Raml along the tram, from Shatby to San Stefano.
+      - [[31.20715, 29.90984], [31.21300, 29.91400], [31.21900, 29.92700], [31.22600, 29.93700], [31.23300, 29.94500], [31.24000, 29.95500], [31.24800, 29.96700], [31.24000, 29.97200], [31.23000, 29.96500], [31.21500, 29.95200], [31.20500, 29.93500], [31.19800, 29.92200], [31.19319, 29.9171]]
+      # Gabbari and Mex along the harbour.
+      - [[31.18500, 29.87900], [31.17800, 29.87500], [31.16800, 29.86000], [31.16000, 29.84800], [31.16500, 29.84400], [31.17500, 29.85800], [31.18500, 29.87000]]
+      - [[31.17300, 29.88500], [31.17600, 29.90400], [31.18000, 29.92000], [31.18800, 29.92500], [31.19300, 29.92000], [31.18700, 29.90000], [31.18000, 29.88300]]
+  - year: 1935
+    areas:
+      - [[31.24800, 29.96700], [31.25600, 29.97800], [31.26400, 29.98800], [31.27000, 29.99800], [31.26200, 30.00400], [31.25200, 29.99600], [31.24000, 29.98200], [31.23000, 29.96500]]
+      # Smouha, laid out on the drained lake from 1925.
+      - [[31.21500, 29.94000], [31.21800, 29.95500], [31.21000, 29.96000], [31.20200, 29.95000], [31.20500, 29.94000]]
+  - year: 1960
+    areas:
+      - [[31.27000, 29.99800], [31.27800, 30.00600], [31.28400, 30.01200], [31.27600, 30.02000], [31.26200, 30.00400]]
+      - [[31.17000, 29.86500], [31.17300, 29.88500], [31.17400, 29.90500], [31.17000, 29.92000], [31.16400, 29.91000], [31.16300, 29.88500]]
+
+# Since the 1960s, blocks of bare red brick and concrete on farmland and the lake's drained bed.
+brick:
+  - [[31.27000, 29.99000], [31.28500, 30.01000], [31.27500, 30.03000], [31.25500, 30.02500], [31.24500, 30.00500], [31.25500, 29.99000]]
+  - [[31.17000, 29.86000], [31.16500, 29.84000], [31.15000, 29.82500], [31.13500, 29.82000], [31.14500, 29.84500], [31.15500, 29.86500]]
+  - [[31.19500, 29.95500], [31.20500, 29.98500], [31.21500, 30.01000], [31.20000, 30.02000], [31.18500, 29.99500], [31.18500, 29.96500]]
+
+# Squares and open ground that was paved.
+squares:
+  - {name: The great court of the Serapeum, from: 230 BCE, to: 391, area: [[31.18340, 29.89525], [31.18160, 29.89620], [31.18110, 29.89500], [31.18295, 29.89405]]}
+  - {name: The forum of the Caesareum, from: 12 BCE, to: 912, area: [[31.20105, 29.89870], [31.20025, 29.89915], [31.19965, 29.89790], [31.20045, 29.89745]]}
+  - {name: Place des Consuls, from: 1834, to: now, area: [[31.19950, 29.89270], [31.19930, 29.89400], [31.19790, 29.89430], [31.19800, 29.89290]]}
+  - {name: Saad Zaghloul Square, from: 1907, to: now, area: [[31.20115, 29.89860], [31.20050, 29.89990], [31.20000, 29.89960], [31.20060, 29.89830]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Gardens of the palaces, spread: 240, from: 300 BCE, to: 272, area: [[31.20500, 29.90250], [31.20900, 29.90420], [31.21100, 29.90780], [31.20650, 29.91020], [31.20300, 29.90600]]}
+  - {name: Gardens in the walled town, spread: 380, from: 1400, to: 1860, area: [[31.19300, 29.90100], [31.20100, 29.89900], [31.20500, 29.90700], [31.19500, 29.91500], [31.18900, 29.90700]]}
+  - {name: Nouzha Garden, spread: 150, from: 1860, to: now, area: [[31.19400, 29.94200], [31.19500, 29.94800], [31.19050, 29.94900], [31.18950, 29.94300]]}
+  - {name: Antoniadis Garden, spread: 130, from: 1860, to: now, area: [[31.19100, 29.94800], [31.19150, 29.95300], [31.18750, 29.95350], [31.18700, 29.94850]]}
+  - {name: Shallalat Gardens, spread: 140, from: 1890, to: now, area: [[31.20380, 29.91050], [31.20350, 29.91350], [31.20100, 29.91400], [31.20080, 29.91150]]}
+  - {name: Gardens of Montaza, spread: 180, from: 1892, to: now, area: [[31.29200, 30.01200], [31.29000, 30.02400], [31.28200, 30.02500], [31.28100, 30.01300]]}
+
+streets:
+  # Beyond the gates the Canopic Way became the road to Eleusis, Nicopolis and Canopus.
+  - {name: Road to Canopus, from: 320 BCE, to: 1800, width: 8, surface: earth, points: [[31.21452, 29.91741], [31.22100, 29.93000], [31.23000, 29.94500], [31.23800, 29.96000], [31.24900, 29.97800], [31.26300, 29.99800], [31.27500, 30.01500], [31.28500, 30.03200], [31.29200, 30.04500]]}
+  - {name: Road on the causeway, from: 280 BCE, to: 1400, width: 8, surface: stone, points: [[31.19745, 29.89353], [31.20604, 29.88274], [31.20900, 29.87900], [31.21200, 29.88150], [31.21380, 29.88500]]}
+  - {name: Road from the Serapeum to the lake harbour, from: 300 BCE, to: 900, width: 7, surface: stone, points: [[31.18230, 29.89510], [31.17950, 29.89350], [31.17500, 29.89200]]}
+  - {name: Street of the Turkish town, from: 1550, to: now, width: 6, surface: earth, points: [[31.19780, 29.89350], [31.20100, 29.89000], [31.20400, 29.88650], [31.20700, 29.88450], [31.21100, 29.88300], [31.21300, 29.88480]]}
+  - {name: Road from Bab Sidra to the Pillar, from: 900, to: 1860, width: 6, surface: earth, points: [[31.18560, 29.89840], [31.18350, 29.89700]]}
+  - {name: Road to Rosetta, from: 900, to: 1860, width: 6, surface: earth, points: [[31.20200, 29.91230], [31.20700, 29.92300], [31.21400, 29.93500], [31.22200, 29.94600], [31.23200, 29.96000], [31.24500, 29.97800], [31.26000, 29.99800], [31.27200, 30.01500], [31.28200, 30.03000]]}
+
+# Names on the map.
+quarters:
+  - {name: Pharos, at: [31.2075, 29.8720], kind: hill, from: 1000 BCE, to: 1400}
+  - {name: Ras el-Tin, at: [31.2045, 29.8680], kind: quarter, from: 1400, to: now}
+  - {name: Great Harbour, at: [31.2085, 29.8960], kind: water, from: 331 BCE, to: 1800}
+  - {name: Eastern Harbour, at: [31.2085, 29.8960], kind: water, from: 1800, to: now}
+  - {name: Eunostos, at: [31.1940, 29.8700], kind: water, from: 331 BCE, to: 1800}
+  - {name: Western Harbour, at: [31.1880, 29.8680], kind: water, from: 1800, to: now}
+  - {name: Lake Mareotis, at: [31.1450, 29.8800], kind: water, from: 1000 BCE, to: 1550}
+  - {name: Lake Mareotis, at: [31.1450, 29.8800], kind: water, from: 1801, to: 1960}
+  - {name: Lake Mariout, at: [31.1400, 29.8900], kind: water, from: 1960, to: now}
+  - {name: Rhakotis, at: [31.1850, 29.8880], kind: quarter, from: 600 BCE, to: 900}
+  - {name: Brucheion, at: [31.2050, 29.9060], kind: quarter, from: 300 BCE, to: 400}
+  - {name: Cape Lochias, at: [31.2125, 29.9045], kind: hill, from: 300 BCE, to: 1800}
+  - {name: Silsila, at: [31.2125, 29.9045], kind: hill, from: 1800, to: now}
+  - {name: Delta, at: [31.2050, 29.9150], kind: quarter, from: 280 BCE, to: 414}
+  - {name: Necropolis, at: [31.1790, 29.8770], kind: quarter, from: 300 BCE, to: 641}
+  - {name: Eleusis, at: [31.2040, 29.9250], kind: quarter, from: 200 BCE, to: 641}
+  - {name: Nicopolis, at: [31.2385, 29.9620], kind: quarter, from: 24 BCE, to: 641}
+  - {name: Paneum, at: [31.1950, 29.9040], kind: hill, from: 250 BCE, to: 641}
+  - {name: Kom el-Dikka, at: [31.1950, 29.9040], kind: hill, from: 1200, to: now}
+  - {name: Anfushi, at: [31.2050, 29.8790], kind: quarter, from: 1600, to: now}
+  - {name: Gomrok, at: [31.2000, 29.8830], kind: quarter, from: 1600, to: now}
+  - {name: Mansheya, at: [31.1980, 29.8960], kind: quarter, from: 1840, to: now}
+  - {name: Attarin, at: [31.1930, 29.9000], kind: quarter, from: 1850, to: now}
+  - {name: Moharram Bey, at: [31.1850, 29.9100], kind: quarter, from: 1870, to: now}
+  - {name: Karmous, at: [31.1790, 29.8880], kind: quarter, from: 1880, to: now}
+  - {name: Gabbari, at: [31.1760, 29.8720], kind: quarter, from: 1880, to: now}
+  - {name: Shatby, at: [31.2090, 29.9180], kind: quarter, from: 1890, to: now}
+  - {name: Smouha, at: [31.2070, 29.9500], kind: quarter, from: 1930, to: now}
+  - {name: Sporting, at: [31.2200, 29.9330], kind: quarter, from: 1900, to: now}
+  - {name: Stanley, at: [31.2350, 29.9480], kind: quarter, from: 1910, to: now}
+  - {name: Sidi Gaber, at: [31.2210, 29.9440], kind: quarter, from: 1900, to: now}
+  - {name: San Stefano, at: [31.2460, 29.9670], kind: quarter, from: 1890, to: now}
+  - {name: Sidi Bishr, at: [31.2620, 29.9880], kind: quarter, from: 1910, to: now}
+  - {name: Mex, at: [31.1560, 29.8450], kind: quarter, from: 1800, to: now}
+  - {name: Montaza, at: [31.2860, 30.0180], kind: quarter, from: 1892, to: now}
+  - {name: Lake Hadra, at: [31.1880, 29.9700], kind: water, from: 1000 BCE, to: 1925}
