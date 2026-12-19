@@ -715,6 +715,16 @@ The capital of Denmark on the Sound, from the fishing beach of 1000 to today in 
 - **Speed** on a Linux computer with a graphics card while the map turns over the middle: 60 frames a second at a phone's size (1.6 ms and 2.3 million triangles in 1900, 1.7 ms and 1.8 million today) and on a large sharp screen today (2.6 ms, 2.8 million). It has not been measured on an M1 or a real phone.
 - **Size:** 16 MB on disk for all dates. Deriving takes about 5 minutes on a busy computer.
 
+## The city of Toledo (2026-12-19)
+
+The city on the rock in the bend of the Tagus, from the herders of the Bronze Age on the Cerro del Bú in 1500 BCE to today in 31 stages: the Carpetani, Roman Toletum with its circus and aqueduct, the Visigoths' capital and its councils, Tulaytula and the caliph's fortress, the mosque of Bab al-Mardum, the taifa kingdom, Alfonso VI's conquest of 1085, the translators, the Gothic cathedral, the synagogues, the massacres of 1391, the Catholic Monarchs, the Comuneros, the emperor's city, the court leaving in 1561, El Greco, the decline, the enlightened cardinals, the railway, the siege of the Alcázar in 1936, the new city and today.
+
+- **What is known:** 103 landmarks stand on their outlines in OpenStreetMap or at published places, sized by published figures where they exist. The walls of the rock and of the Arrabal follow OpenStreetMap where they stand. Inside Toledo and six municipalities around it, today's buildings are the Spanish cadastre's, with its years and floors, read by Madrid's code. The ground is IGN's MDT05 at 5 metres.
+- **What is estimated:** as in Madrid, the cadastre's round years for old houses, and every house before today's, laid out between today's lanes as full as each quarter is thought to have been. The Carpetani's town, Roman and Visigothic Toletum and the quarter of the Vega Baja are little known, so their extent and how full they were are guesses, and so are the plans of the Visigothic palace, the taifa's palace and the Roman amphitheatre. The walls along the gorge where they are gone, the aqueduct's crossing, the villages, the cigarrales on the hills south of the gorge and the orchards of the Vega and the Huerta del Rey are drawn by hand. Houses around the Alcázar end in ruins in the siege of 1936; how far the damage reached is a guess.
+- **Known flaws:** the Tagus is today's in every age, with its weirs, and the ground is today's. In the siege of 1936 only the houses before today's end in ruins; houses of today whose cadastre year is older stand through it. The first stage shows only the hills, as the huts on the Cerro del Bú are not drawn.
+- **Speed** on a Linux computer with a graphics card while the map turns over the old town: 60 frames a second at a phone's size (2.1 ms and 4.3 million triangles in 1600, 2.1 ms and 4.1 million today) and on a large sharp screen today (2.5 ms, 5.5 million). It has not been measured on an M1 or a real phone.
+- **Size:** 7 MB on disk for all dates. Deriving takes a little over 2 minutes, and reading the cadastre the first time takes a few more.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

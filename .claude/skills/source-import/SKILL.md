@@ -489,3 +489,15 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.85 GB. Of the 127,846 buildings in Kyiv's 26 km square, 40,053 have `building:levels`, 248 a `start_date` and 713 a `height`, so most years come from the rules in `derivations/moscow/modern.py` and GHS-BUILT-S. No open data set gives the years of Kyiv's buildings with their outlines.
 - Most Orthodox churches have `denomination=orthodox` or `ukrainian_orthodox` rather than `russian_orthodox`, so `derivations/kyiv/__init__.py` passes its own list of faiths to `churches.minor`.
+
+### openstreetmap-castilla-la-mancha-2026
+
+- Castilla–La Mancha from Geofabrik, as it was on 1 January 2026, 100 MB. Its address redirects to the folder `castilla-la-mancha/` under `spain/`, so the source record names that one. The Tagus is a `waterway=river` line named Río Tajo. The walls of Toledo are `barrier=city_wall` lines, and the gates and bridge towers are buildings with `historic=city_gate`.
+
+### catastro-buildings-toledo-2026
+
+- The same INSPIRE buildings of the cadastre as `catastro-buildings-madrid-2026`, for Toledo (45900-TOLEDO by the cadastre's own number) and the six municipalities around it, read by the same code. As in Madrid, many old buildings say 1900.
+
+### ign-mdt05-toledo
+
+- The same MDT05 coverage as `ign-mdt05-madrid`, as 16 squares of 7 km from 398,200 east and 4,398,600 north in UTM zone 30 (`importers/ign_mdt_toledo.py`).

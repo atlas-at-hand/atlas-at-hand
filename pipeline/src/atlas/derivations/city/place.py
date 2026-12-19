@@ -183,6 +183,11 @@ KYIV = City("kyiv", 50.4480, 30.5300)
 # Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
 COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
 
+# Between the cathedral and the Puerta de Bisagra, so that the rock in the Tagus loop, the Vega Baja with the Roman circus
+# and the Visigothic basilicas, the Cigarrales across the gorge, the arms factory and the suburbs to Bargas and Olías lie on
+# its ground. The Tagus runs about 450 m up below the rock, which rises to 548 m, and the hills to the south reach 700 m.
+TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

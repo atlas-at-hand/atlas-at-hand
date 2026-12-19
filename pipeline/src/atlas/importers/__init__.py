@@ -89,6 +89,9 @@ from atlas.importers import (
     osm_andalucia,
     catastro_cordoba,
     ign_mdt_cordoba,
+    osm_castilla_la_mancha,
+    catastro_toledo,
+    ign_mdt_toledo,
 )
 
 DOWNLOADS = {
@@ -175,6 +178,9 @@ DOWNLOADS = {
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
     ign_mdt_cordoba.SOURCE_ID: ign_mdt_cordoba.DOWNLOADS,
+    osm_castilla_la_mancha.SOURCE_ID: osm_castilla_la_mancha.DOWNLOADS,
+    catastro_toledo.SOURCE_ID: catastro_toledo.DOWNLOADS,
+    ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -186,4 +192,4 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24}
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4}

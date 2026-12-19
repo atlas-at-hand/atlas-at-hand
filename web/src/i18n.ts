@@ -273,6 +273,7 @@ const en = {
   'cityEnterText.krakow': 'See Kraków grow from Wawel hill and the Main Square of 1257 to Nowa Huta and today, up close.',
   'cityEnterText.kyiv': 'See Kyiv up close, from the hill of its princes above the Dnieper to the capital of Ukraine.',
   'cityEnterText.copenhagen': 'See Copenhagen grow from a harbour by Absalon\'s castle to a city of ramparts, canals and made land, up close.',
+  'cityEnterText.toledo': 'See Toledo on its rock in the gorge of the Tagus, from Toletum to the city of three faiths and today, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
