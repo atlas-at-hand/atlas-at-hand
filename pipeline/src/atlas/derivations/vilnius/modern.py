@@ -25,6 +25,10 @@ from atlas.importers.osm import Feature
 # Satellites saw a hectare built up after this year: the house is that new.
 SEEN = 1985
 TOWER = 45
+# Soviet Vilnius built houses of up to 16 floors, and higher only the Hotel Lietuva, which is a landmark. A house of more
+# than 17 floors or 55 metres without a year of its own is one of the towers of the business district or the new housing,
+# from these years.
+HIGH_RISE, HIGH_RISE_YEARS = (17, 55.0), (1998, 2020)
 # The blocks on German Street, built in the style of socialist realism in the 1950s (`stalinist` in the geography).
 STALINIST = (1950, 1958)
 # The smallest outlines kept, in square metres, within 4 km of the middle and beyond: the timber suburbs and the garden
@@ -91,6 +95,7 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
         tags, use = row.tags, row.tags["building"]
         levels = number(tags.get("building:levels"))
         year = dated.get(row.name.split(".")[0]) or started(tags, own)
+        known = year is not None
         # The eras are tested at a point moved from the house by about 70 m, so that their straight lines do not show as
         # edges. The first one, the walled town, keeps its own outline.
         moved = edge.point(row.middle)
@@ -111,6 +116,9 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
                 elif reached is None:
                     # Beyond the city of 1939 the satellites' years hold where they saw it built later.
                     year = max(year, min(drawn, int(own.integers(1950, 1975))))
+        tall = (levels or 0) > HIGH_RISE[0] or (number(tags.get("height")) or 0) > HIGH_RISE[1]
+        if tall and not known:
+            year = max(year, int(own.integers(*HIGH_RISE_YEARS)))
         # Nothing stands on land that was still water.
         if wet > year:
             year = wet + int(own.integers(2, 12))
