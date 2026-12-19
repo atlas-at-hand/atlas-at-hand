@@ -202,6 +202,11 @@ export const CITIES = [
     home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
   },
   {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
+  {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
     // centre behind.
     id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,

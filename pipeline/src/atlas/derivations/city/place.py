@@ -164,6 +164,11 @@ CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
 # the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
 ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
 
+# At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
+# Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
+# its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
+ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+
 # Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
 # Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
 # Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
