@@ -144,6 +144,10 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.4, 3.6, some('#f2efe8', '#ece8de', '#f5f3ee', '#e9e3d6', '#efe9dc', '#e6dfcf', '#ecd8a4', '#f0ede6'), {
     tiled: 90, roofs: some('#b0674a', '#a65f45', '#ba7352', '#9e5c44', '#b57d5e', '#a86e55', '#c08260'), flats: some('#d9d4ca', '#cfc9bd', '#e2ddd3', '#c8bfae'),
   }),
+  // venetian (houses of Venice: brick plastered in Venetian red, ochre, pink and cream, with many windows close together under
+  // roofs of curved tiles)
+  style(MATERIAL.windows, 2.6, 3.3, some('#b4573f', '#a64d3a', '#c86f52', '#d9a35f', '#e0b48c', '#d99a86', '#e8d9bd', '#c98a6e', '#b9785c', '#ecdcc8'),
+    { tiled: 92, roofs: some('#b06a4c', '#a65f45', '#bb7656', '#9c5c46', '#b88262', '#a8705a'), flats: some('#b5a48c', '#a8977f', '#c0ae94') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

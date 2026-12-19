@@ -477,6 +477,16 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/gyeongju/` are the atlas's
 own.
 
+The houses, streets, waters, marshes and trees of Venice (`venice/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. Their heights above the sea come from TINITALY 1.1 (Tarquini, S., Isola,
+I., Favalli, M., Battistini, A. and Dotta, G., INGV, doi:10.13127/tinitaly/1.1,
+CC BY 4.0), changed: the atlas filled the cells it leaves empty over the
+water and the salt marshes. The years of many of today's houses on the mainland
+come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY
+4.0), changed. The texts, landmarks and outlines in `content/venice/` are the
+atlas's own.
+
 The houses, streets, waters, walls and trees of Budapest (`budapest/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and
 so are these. The heights of the ground come from the same Copernicus
@@ -507,3 +517,13 @@ heights of the houses beyond the municipality come from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/cordoba/` are the
 atlas's own.
+
+The houses, streets, harbours, lakes, canals and trees of Alexandria
+(`alexandria/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation, which joins data of OpenStreetMap,
+Microsoft and Google. Both are under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/alexandria/` are the atlas's own.
