@@ -661,7 +661,7 @@ The city on the rock in the bend of the Tagus, from the herders of the Bronze Ag
 - **What is estimated:** as in Madrid, the cadastre's round years for old houses, and every house before today's, laid out between today's lanes as full as each quarter is thought to have been. The Carpetani's town, Roman and Visigothic Toletum and the quarter of the Vega Baja are little known, so their extent and how full they were are guesses, and so are the plans of the Visigothic palace, the taifa's palace and the Roman amphitheatre. The walls along the gorge where they are gone, the aqueduct's crossing, the villages, the cigarrales on the hills south of the gorge and the orchards of the Vega and the Huerta del Rey are drawn by hand. Houses around the Alcázar end in ruins in the siege of 1936; how far the damage reached is a guess.
 - **Known flaws:** the Tagus is today's in every age, with its weirs, and the ground is today's.
 - **Speed:** SPEED
-- **Size:** SIZE
+- **Size:** 7 MB on disk for all dates. Deriving takes a little over 2 minutes, and reading the cadastre the first time takes a few more.
 
 ## Not decided here
 
