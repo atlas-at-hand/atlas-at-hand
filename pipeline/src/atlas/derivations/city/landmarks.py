@@ -50,7 +50,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "seoktap", "cheomseong",
          "qubba", "sepulchre", "hekhal",
          "mezquita", "campanario", "noria",
-         "campanile"}
+         "campanile",
+         "pharos", "tilted"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",

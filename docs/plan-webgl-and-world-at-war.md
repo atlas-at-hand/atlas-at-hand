@@ -664,6 +664,16 @@ Roman Corduba, the capital of the Umayyads of al-Andalus and the Castilian city 
 - **Speed** on a Linux computer with a graphics card while the map turns over the old town: 60 frames a second at a phone's size, with 2.0 ms a frame and 4.0 million triangles in 1000, 1.8 ms and 4.0 million in 1700, and 2.0 ms and 4.4 million today, and on a large sharp screen today (2.6 ms, 6.3 million). It has not been measured on an M1 or a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of Alexandria (2026-12-19)
+
+The city of Alexander on the coast of Egypt, from the shore before it in 1000 BCE to today in 30 stages: Rhakotis and Pharos, the founding in 331 BCE and the street grid, the lighthouse and the Heptastadion, the Library and the Serapeum, Caesar and Cleopatra, the royal quarter that sank, the Christian city, the Arab conquest, the walled medieval town, Qaitbay's fort, the Ottoman town on the isthmus, the Mahmudiya canal, the bombardment of 1882, the cosmopolitan city and today.
+
+- **What is known:** 92 landmarks, most of today's on their outlines in OpenStreetMap, sized by published figures where they exist. The grid follows Mahmoud el-Falaki's survey of 1866, and the Arab walls pass through the stretch that stands in the Shallalat Gardens. Today's houses are Overture's outlines, with years and heights from GHS-BUILT where they are recent.
+- **What is estimated:** the water of each age is today's changed by hand in `geography.yaml`: the sea between the city and Pharos before it silted into the isthmus, the royal quarter, Antirrhodos and the Timonium until 365, Lake Mareotis dry from about 1550 to 1801, Lake Hadra, the canal of Schedia and the Mahmudiya. Their edges can be wrong by 100 m or more. The places of the Library, the Mouseion, the Soma, the Great Synagogue, the Lageion and most temples are known only from ancient writers, and the texts say so. The land that sank lies 5 to 7 m under the sea today and is drawn 2 m above the sea of its time. Every house before today's is made up: on the blocks of the grid inside the Ptolemaic walls, as full as each quarter is thought to have been, thinner inside the Arab walls and empty outside them in the Middle Ages, the Turkish town on the isthmus, villages and farmsteads around the lake. Houses of the 19th century stand where today's came after 1950 on land the city had reached by then. The lesser mosques take Cairo's shapes.
+- **Known flaws:** the ancient grid fills every block, so the city before 400 looks evenly dense.
+- **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (1.3 to 1.4 ms a frame, 1.8 million triangles in 100 BCE and 1.3 million today) and on a large sharp screen (2.1 to 2.2 ms, 2.3 and 1.8 million). It has not been measured on an M1 or a real phone.
+- **Size:** 8.4 MB on disk for all dates. Deriving takes a little over 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
