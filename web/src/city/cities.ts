@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },
   },
   {
+    // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
+    id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
+    home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
+  },
+  {
     // From over the bay, north to the Royal Palace and Castel Nuovo, with the old centre behind and Castel Sant'Elmo on its hill to the left.
     id: 'naples', lat: 40.845, lon: 14.252, reach: 13_000,
     home: { lat: 40.8400, lon: 14.2530, height: 4_000, tilt: 60, heading: 10 },
