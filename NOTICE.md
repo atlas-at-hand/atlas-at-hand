@@ -122,9 +122,17 @@ The Roman roads (`itiner-e-2026/` in a release) are adapted from Brughmans, T.,
 de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024), "Itiner-e: the
 digital atlas of ancient roads", https://itiner-e.org, licensed CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). The atlas leaves out sea lanes
-and rivers, simplifies the lines, and gives roads without a date the years in
-which the borders of World at War give their ground to Rome. No terms are added
-to the licence.
+and rivers, simplifies the lines, lets roads without a start begin in the year in
+which the borders of World at War first give their ground to Rome, and estimates
+when roads without an end went out of use. For that it compares them with the
+roads of GRIP4 (Meijer, J. R., Huijbregts, M. A. J., Schotten, C. G. J. and
+Schipper, A. M. (2018), "Global patterns of current and future road
+infrastructure", Environmental Research Letters 13, 064006,
+doi:10.5281/zenodo.6420961, CC BY 4.0), which contain data from OpenStreetMap
+(© OpenStreetMap contributors, ODbL,
+https://www.openstreetmap.org/copyright), and with those of Viabundus 2.1
+(CC BY 4.0, https://www.viabundus.eu). No line of either is in a release. No
+terms are added to the licence.
 
 The sea-level records of Hibbert et al. (`hibbert-2018/` and
 `observations/hibbert-2018.rsl.json` in a release) are adapted from Hibbert, F.

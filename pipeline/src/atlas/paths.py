@@ -5,6 +5,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 SOURCES_DIR = REPO / "sources"
+CONTENT_DIR = REPO / "content"
 MIGRATIONS_DIR = REPO / "db" / "migrations"
 
 

@@ -4,15 +4,18 @@ Writes to <release>/<source>/:
 
 - index.json: the boxes that the roads are cut into, each with the file of its roads, and the first and last year shown.
 - far.json: for each box in turn, its roads for the map from afar, as [look, first year, last year, line].
-- near/<box>.json: the same roads close up, as [look, first year, last year, line, name, road, start, end, works].
+- near/<box>.json: the same roads close up, as [look, first year, last year, line, name, road, start, end, works, replaced].
   `road` is the road's own name or the ancient list of stops that gives it, and `works` where its course was taken from.
-  Start and end are the source's own dates, and null where it gives none.
+  Start and end are the source's own dates, and null where it gives none. `replaced` is 1 for a road without an end that
+  shows until a modern road took its place, and 0 for any other.
 
 A look is twice the number of its certainty in CERTAINTIES, and one more for a secondary road. A line is whole numbers:
 longitude and latitude of its start, then the steps to each next point, in parts of a degree (FAR, NEAR).
 
-The source dates few roads. One that it does not date shows in the years that World at War's map gives the ground
-under its middle to Rome. So the derivation of world-at-war goes first.
+The source dates few roads. One without a start shows from the year that World at War's map first gives the ground
+under its middle to Rome, so the derivation of world-at-war goes first. One without an end shows until `road_use`
+estimates that it went out of use. The step `use` compares it with later roads for that (1 minute), and the step
+`roads` puts the years of content/roads/end_of_use.yaml to the result, so a change of those needs only the second.
 """
 
 from __future__ import annotations
@@ -31,17 +34,20 @@ import shapely
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.chronology import Era, from_era
 from atlas.fetch import SourceLock, raw_path
+from atlas.derivations import road_use
 from atlas.importers import itinere
 from atlas.importers.itinere import CERTAINTIES, Segment
 from atlas.sources import SourceRecord, publication_blockers
 
-ATTRIBUTION = "Itiner-e, Brughmans, Pažout, de Soto and Bjerregaard Vahlstrup (CC BY 4.0), changed"
+ATTRIBUTION = (
+    "Itiner-e, Brughmans, Pažout, de Soto and Bjerregaard Vahlstrup (CC BY 4.0), changed; "
+    "last years estimated with GRIP4 (Meijer et al.), Viabundus 2.1 (CC BY 4.0) and © OpenStreetMap contributors"
+)
 ROAD_COLOUR = "#8c3b1f"
 
 # The states of World at War that were Rome.
 ROME = ("roman-empire", "western-roman-empire", "byzantium")
-# The last year the layer shows: the Western Empire's last on World at War's map. The source is about the empire at its
-# height, and says nothing of how long roads were in use.
+# The last year in which Rome may first hold the ground under a road: the Western Empire's last on World at War's map.
 LAST_YEAR = 480
 # When the empire was largest on World at War's map. It stands in for a road whose ground that map never gives to Rome.
 HEIGHT_OF_EMPIRE = 116
@@ -61,14 +67,18 @@ METHOD = (
     "The main and secondary roads of Itiner-e, found by its authors in archaeological and historical sources and drawn "
     "on maps and pictures from the air and from space. Sea lanes and rivers are left out, and the lines are simplified to within "
     "about 80 metres. The source dates about one road in thirty. Those show from and until its dates. The atlas shows a road "
-    "without a start from the year that World at War's borders first give its ground to Rome, and one without an end until the year "
-    f"they last do, at the latest {LAST_YEAR} CE. So for most roads the years are an estimate of the atlas: many followed older "
-    "ways, many were built long after the conquest, and many stayed in use for centuries after Rome. A road whose ground those "
+    "without a start from the year that World at War's borders first give its ground to Rome, though many followed older ways "
+    "and many were built long after the conquest. It shows one without an end for as long as it was probably used. Where main, "
+    f"secondary or tertiary roads of today (GRIP4) run along at least half of it, within {road_use.REACH:.0f} metres, that is until "
+    "modern roads were built in that region. Where they do not, it is until old roads there were given up, or at least "
+    f"{road_use.VIABUNDUS_END} if a road of Viabundus follows it. Each road leans towards those it meets, so that few gaps are left. The years of each region are rough estimates and partly guesses. "
+    "A road whose ground those "
     f"borders never give to Rome shows from {HEIGHT_OF_EMPIRE} CE, when the empire was largest."
 )
 UNCERTAINTY = (
     "Certain roads lie within about 50 metres of the line in mountains and 200 metres in plains. Conjectured roads are known, "
-    "but less exactly. Hypothetical roads are known of but not placed, or only thought to have been there."
+    "but less exactly. Hypothetical roads are known of but not placed, or only thought to have been there. "
+    "The year a road went out of use may be wrong by centuries."
 )
 
 
@@ -77,6 +87,8 @@ class Road:
     segment: Segment
     first: int
     last: int
+    # Whether it shows until a modern road took its place.
+    replaced: bool = False
 
     @property
     def look(self) -> int:
@@ -89,7 +101,7 @@ def astronomical(year: int | None) -> int | None:
 
 
 class Ground:
-    """Which years World at War's map gives a place to Rome."""
+    """When World at War's map first gives a place to Rome."""
 
     def __init__(self, folder: Path) -> None:
         index = json.loads((folder / "index.json").read_text())
@@ -98,12 +110,12 @@ class Ground:
         if len(rome) != len(ROME):
             raise ValueError(f"World at War no longer has all of {', '.join(ROME)}")
         self.tree = shapely.STRtree(areas(regions))
-        self.spans = spans(rome, index["years"], (
+        self.first = conquests(rome, index["years"], (
             json.loads((folder.parent / change["path"]).read_text()) for change in index["changes"]))
 
-    def rome(self, points: np.ndarray) -> list[tuple[int, int] | None]:
-        """For each point the first and the last year it was Rome's, or None. A point just off the coast takes the nearest area."""
-        return [self.spans.get(int(atom)) for atom in self.tree.nearest(shapely.points(points))]
+    def rome(self, points: np.ndarray) -> list[int | None]:
+        """For each point the first year it was Rome's, or None. A point just off the coast takes the nearest area."""
+        return [self.first.get(int(atom)) for atom in self.tree.nearest(shapely.points(points))]
 
 
 def areas(regions: dict) -> list[shapely.Geometry]:
@@ -118,16 +130,13 @@ def areas(regions: dict) -> list[shapely.Geometry]:
     ])) for atom in regions["atoms"]]
 
 
-def spans(rome: set[int], years: list[int], files: Iterable[dict]) -> dict[int, tuple[int, int]]:
-    """The first and the last year each area was Rome's, no later than LAST_YEAR. The map shows a year as it stood at its end."""
+def conquests(rome: set[int], years: list[int], files: Iterable[dict]) -> dict[int, int]:
+    """The first year each area was Rome's, up to LAST_YEAR. The map shows a year as it stood at its end."""
     first: dict[int, int] = {}
-    last: dict[int, int] = {}
-    held: set[int] = set()
     entries: list[dict] = []
     for number, file in enumerate(files):
         if number == 0:
-            held = {atom for atom, owner in enumerate(file["base"]) if owner in rome}
-            first = dict.fromkeys(held, years[0])
+            first = {atom: years[0] for atom, owner in enumerate(file["base"]) if owner in rome}
         entries += file["entries"]
     for year, entry in zip(years, entries, strict=True):
         if year > LAST_YEAR:
@@ -136,26 +145,22 @@ def spans(rome: set[int], years: list[int], files: Iterable[dict]) -> dict[int, 
         for atom, owner in zip(moves[::2], moves[1::2]):
             if owner in rome:
                 first.setdefault(atom, year)
-                held.add(atom)
-            elif atom in held:
-                held.remove(atom)
-                last[atom] = year - 1
-    # Land taken and lost within a year was never on the map.
-    return {atom: (start, end) for atom, start in first.items() if (end := LAST_YEAR if atom in held else last[atom]) >= start}
+            elif first.get(atom) == year:
+                # Land taken and lost within a year was never on the map.
+                del first[atom]
+    return first
 
 
-def dated(segment: Segment, held: tuple[int, int] | None) -> Road | None:
-    """The road with its years, or None for one that was gone before it came."""
+def dated(segment: Segment, held: int | None, found: road_use.Use, region: road_use.Region) -> Road:
+    """The road with its years. `held` is the first in which Rome held its ground."""
     start, end = astronomical(segment.start), astronomical(segment.end)
-    since, until = held or (HEIGHT_OF_EMPIRE, LAST_YEAR)
-    first = since if start is None else start
-    last = until if end is None else end
-    if last < first:
-        # One date is the source's and the other Rome's rule here, which may be over or not have begun.
-        if start is not None and end is not None:
-            raise ValueError(f"road {segment.id} ends before it starts")
-        first, last = (first, LAST_YEAR) if end is None else (last, last)
-    return Road(segment, first, min(last, LAST_YEAR)) if first <= LAST_YEAR else None
+    if start is not None and end is not None and end < start:
+        raise ValueError(f"road {segment.id} ends before it starts")
+    first = start if start is not None else HEIGHT_OF_EMPIRE if held is None else held
+    if end is not None:
+        # If it was gone before Rome came, only its end is known.
+        return Road(segment, min(first, end), end)
+    return Road(segment, first, max(road_use.end(found, region, first), first), found.today >= road_use.HALF)
 
 
 def middle(line: tuple[tuple[float, float], ...]) -> tuple[float, float]:
@@ -172,17 +177,36 @@ def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
     return [*points[0].tolist(), *steps.ravel().tolist()]
 
 
+def _segments(lock: SourceLock, data_dir: Path) -> list[Segment]:
+    return list(itinere.read_segments(raw_path(data_dir, lock.get(itinere.FILE).sha256)))
+
+
+def _use_file(data_dir: Path) -> Path:
+    return data_dir / "derived" / itinere.SOURCE_ID / "use.json"
+
+
+def use(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[VectorSet]:
+    road_use.save(road_use.use(_segments(lock, data_dir), data_dir), _use_file(data_dir))
+    return []
+
+
 def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[VectorSet]:
     release_root = data_dir / "web" / release
     borders = release_root / "world-at-war"
     if not (borders / "index.json").exists():
         raise FileNotFoundError("derive world-at-war first: its borders say when Rome held the ground under a road")
-    segments = list(itinere.read_segments(raw_path(data_dir, lock.get(itinere.FILE).sha256)))
+    segments = _segments(lock, data_dir)
+    uses, regions = road_use.load(_use_file(data_dir)), road_use.regions()
+    if unknown := {uses[segment.id].country for segment in segments} - regions.keys():
+        raise ValueError(f"content/roads/end_of_use.yaml has no region for the countries {sorted(unknown)}")
     middles = np.array([middle(segment.line) for segment in segments])
-    kept = [road for segment, held in zip(segments, Ground(borders).rome(middles)) if (road := dated(segment, held))]
+    kept = []
+    for segment, held in zip(segments, Ground(borders).rome(middles)):
+        found = uses[segment.id]
+        kept.append(dated(segment, held, found, regions[found.country]))
     places = {segment.id: place for segment, place in zip(segments, middles)}
     product = write(record, kept, places, release_root)
-    print(f"{len(kept)} of {len(segments)} roads, from {min(r.first for r in kept)} on")
+    print(f"{len(kept)} roads, from {min(r.first for r in kept)} to {max(r.last for r in kept)}")
     return [product]
 
 
@@ -207,11 +231,11 @@ def write(record: SourceRecord, kept: list[Road], places: dict[int, np.ndarray],
         far.append([[road.look, road.first, road.last, packed(road.segment.line, FAR)] for road in inside])
         _write(folder / "near" / f"{name}.json", [
             [road.look, road.first, road.last, packed(road.segment.line, NEAR), road.segment.name, road.segment.itinerary,
-             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography] for road in inside])
-    first_year = min(road.first for road in kept)
+             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography, int(road.replaced)] for road in inside])
+    first_year, last_year = min(road.first for road in kept), max(road.last for road in kept)
     _write(folder / "far.json", far)
     _write(folder / "index.json", {
-        "first_year": first_year, "last_year": LAST_YEAR, "far": f"{record.id}/far.json",
+        "first_year": first_year, "last_year": last_year, "far": f"{record.id}/far.json",
         "parts": {"far": FAR.parts, "near": NEAR.parts}, "boxes": entries,
     })
     product = VectorSet(
@@ -220,7 +244,7 @@ def write(record: SourceRecord, kept: list[Road], places: dict[int, np.ndarray],
         evidence_class="derived_estimate", method=METHOD,
         uncertainty=Uncertainty(state="qualitative", text=UNCERTAINTY),
         attribution=ATTRIBUTION, citation=str(record.citation), publishable=not publication_blockers(record),
-        first_year=first_year, last_year=LAST_YEAR,
+        first_year=first_year, last_year=last_year,
         legend=(LegendEntry(label="Roman road", colour=ROAD_COLOUR),), index=f"{record.id}/index.json",
     )
     write_vectors(release_root, product)
@@ -233,4 +257,4 @@ def _write(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
 
-STEPS = {"roads": roads}
+STEPS = {"use": use, "roads": roads}

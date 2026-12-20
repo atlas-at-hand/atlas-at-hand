@@ -192,14 +192,16 @@ function PeopleLines({ year, here }: { year: number; here: People[] }) {
   );
 }
 
-function RoadLines({ road: { name, main, certainty, road, start, end, works } }: { road: Road }) {
+function RoadLines({ road: { name, main, certainty, road, start, end, works, first, last, replaced } }: { road: Road }) {
   const date = (year: number | null) => (year === null ? t('roadUndated') : formatYear(year, locale, eraLabels));
+  const dates = { start: date(first), end: date(last) };
   return (
     <>
       <p className="value">{name}</p>
       <p className="meta">
         {t(main ? 'roadMain' : 'roadSecondary')}, {t(`road.${certainty}`)}. {road && `${road}. `}
-        {start === null && end === null ? t('roadNoDates') : t('roadDates', { start: date(start), end: date(end) })}
+        {start !== null || end !== null ? `${t('roadDates', { start: date(start), end: date(end) })} ` : ''}
+        {end === null && t(replaced ? 'roadReplaced' : 'roadGivenUp', dates)}
         {works && ` ${t('source')}: ${works}`}
       </p>
     </>

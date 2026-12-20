@@ -1,0 +1,96 @@
+# When Roman roads went out of use, region by region, for the roads whose source gives no end.
+#
+# given_up: from when to when roads that nothing follows today were given up. The less of a road lies under a road of
+#   today, the earlier in this span it goes.
+# replaced: from when to when engineered roads took over those that are still followed. The larger the road of today,
+#   the earlier in this span it came.
+# These years are estimates for a whole region. Correct them, and give the work that says so under `sources`. An empty
+# list means that nobody has looked for one yet.
+# note: says which of the years are guesses.
+# countries: numbers of ISO 3166. Every country with Roman roads belongs to one region.
+
+regions:
+  - name: Britain
+    countries: [826, 833]
+    given_up: [420, 1100]
+    replaced: [1720, 1850]
+    note: Parts of the Roman network were still in use on a map of the 15th century, and other parts were gone. Turnpikes came from the late 17th century and spread in the 18th. The exact years are guesses.
+    sources:
+      - Oksanen and Brookes (2025), The afterlife of Roman roads in England, Journal of Archaeological Science 179, 106227
+
+  - name: Gaul
+    countries: [250, 56, 442, 492]
+    given_up: [500, 1200]
+    replaced: [1740, 1860]
+    note: Both spans are guesses. The second rests on the royal roads that Trudaine had built in the 18th century.
+    sources: []
+
+  - name: Rhine, upper Danube and Alps
+    countries: [528, 276, 756, 40, 438]
+    given_up: [450, 1100]
+    replaced: [1710, 1860]
+    note: Both spans are guesses. The second rests on the building of engineered roads (Chausseen) in the 18th century.
+    sources: []
+
+  - name: Iberia
+    countries: [724, 620, 20, 292]
+    given_up: [500, 1200]
+    replaced: [1761, 1920]
+    note: A decree of 1761 began Spain's first general plan of roads. The other years are guesses.
+    sources:
+      - Hurtado de Molina Delgado (2023), La legislación sobre caminos españoles en el siglo XVIII, CODEX 10, 1-27
+      - Ribot García, La construcción del camino de Valencia en el siglo XVIII, https://dialnet.unirioja.es/descarga/articulo/2921144.pdf
+
+  - name: Italy
+    countries: [380, 674, 336, 470]
+    given_up: [550, 1200]
+    replaced: [1750, 1900]
+    note: Both spans are guesses.
+    sources: []
+
+  - name: Middle Danube
+    countries: [348, 705, 191, 703, 203]
+    given_up: [450, 1100]
+    replaced: [1750, 1900]
+    note: Both spans are guesses.
+    sources: []
+
+  - name: Balkans and lower Danube
+    countries: [688, 891, 499, 70, 8, 807, 100, 300, 642, 498, 804]
+    given_up: [600, 1250]
+    replaced: [1850, 1940]
+    note: Both spans are guesses.
+    sources: []
+
+  - name: Anatolia
+    countries: [792, 196, 268, 51, 31, 643]
+    given_up: [600, 1200]
+    replaced: [1850, 1950]
+    note: Many roads were neglected from the end of antiquity, as travel turned from wagons to pack animals, while the main lines were kept up under Byzantium and still served the Ottomans. The exact years are guesses.
+    sources:
+      - Belke (2020), Roads and Routes in Northwestern and Adjoining Parts of Central Asia Minor, Gephyra 20, 79-98
+
+  - name: Levant and Arabia
+    countries: [760, 422, 376, 275, 400, 368, 682]
+    given_up: [500, 900]
+    replaced: [1863, 1950]
+    note: Wheeled transport all but disappeared around 500, when camels took over. The French paved the road from Beirut to Damascus in 1863. The other years are guesses.
+    sources:
+      - Bulliet (2023), Camel Caravans as a Mode of Production in Postclassical Afro-Eurasia, Historia Crítica 89, doi:10.7440/histcrit89.2023.09
+      - Hemady and Schiller (2021), Rust and Dreams on the Beirut-Damascus Railroad, https://www.aramcoworld.com/articles/2021/rust-and-dreams-on-the-beirut-damascus-railroad
+
+  - name: Egypt
+    countries: [818, 729, 736]
+    given_up: [500, 900]
+    replaced: [1900, 1960]
+    note: Wheeled transport all but disappeared around 500, when camels took over. The other years are guesses.
+    sources:
+      - Bulliet (2023), Camel Caravans as a Mode of Production in Postclassical Afro-Eurasia, Historia Crítica 89, doi:10.7440/histcrit89.2023.09
+
+  - name: North Africa
+    countries: [12, 788, 434, 504, 732]
+    given_up: [500, 900]
+    replaced: [1830, 1940]
+    note: Wheels gave way to camels. The exact years are guesses, the second span from when France took Algiers in 1830.
+    sources:
+      - Bulliet (2023), Camel Caravans as a Mode of Production in Postclassical Afro-Eurasia, Historia Crítica 89, doi:10.7440/histcrit89.2023.09
