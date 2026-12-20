@@ -19,7 +19,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
-from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
+from atlas.derivations.city import fields as farmed, ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.moscow import _walls
 from atlas.derivations.moscow.waters import level
@@ -68,6 +68,10 @@ ATTRIBUTION = (
 )
 
 
+# How far today's farmland around a village counts as its fields, in metres.
+FIELDS_REACH = 2_200.0
+
+
 def uppsala(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
     with place.visit(place.UPPSALA):
         return [_uppsala(record, data_dir, data_dir / "web" / release)]
@@ -101,6 +105,9 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, ages)
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], fields)
+    # The ground places its fields and woods by the fields of each age: today's near the villages, and those drawn by hand.
+    # The villages of the Uppsala plain lay close together, so their fields reach further than the 1.5 km of fields.py.
+    fields_of_ages = farmed.write(folder, geography, fields, reach=FIELDS_REACH)
 
     heights = level(surface, bare, water)
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -151,7 +158,7 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     parts = {
         "names": NAMES, "sea": True, "sea_below": SEA_BELOW, "shores": earlier.result(),
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *new, *roads],
-        "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
+        "quarters": [city.quarter(q, heights) for q in geography["quarters"]], "fields": fields_of_ages,
     }
     drawing.shutdown()
     records = [record, *(get_source(name) for name in INPUTS)]
