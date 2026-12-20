@@ -186,6 +186,15 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/damascus/` are the atlas's own.
 
+The houses, streets, pools, walls and trees of Jerusalem (`jerusalem/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed, and the heights of the ground from the
+same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/jerusalem/` are the atlas's own.
+
 The houses, streets, river and trees of Fez (`fez/` in a release) are derived
 from OpenStreetMap and from the buildings of the Overture Maps Foundation, which
 joins data of OpenStreetMap and Microsoft. Both are under the Open Database
@@ -285,6 +294,56 @@ the digital terrain model DMR 5G of ČÚZK (CC BY 4.0), changed, and the years o
 houses outside the city's border from GHS-BUILT-S R2023A (European Commission,
 Joint Research Centre, CC BY 4.0). The texts, landmarks and outlines in
 `content/prague/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Angkor (`angkor/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Microsoft and Google. Many of its
+outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W. et al.
+(2021), "Continental-scale building detection from high resolution satellite
+imagery", arXiv:2107.12283). Overture offers them under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground and of the forest from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+medieval houses follow published descriptions of the lidar surveys of the Khmer
+Archaeology Lidar Consortium and the Cambodian Archaeological Lidar Initiative;
+none of their data are used. The texts, landmarks and outlines in
+`content/angkor/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Kraków (`krakow/` in a release)
+are derived from OpenStreetMap (Open Database License, and so are these). They
+are changed: given years by rule and turned into the houses of earlier times.
+The heights of the ground come from the numerical terrain model NMT of Główny
+Urząd Geodezji i Kartografii (CC BY 4.0), averaged to 5 metres and changed, and
+at the edges of the city's square from the Copernicus DEM GLO-30. Opracowano na
+podstawie materiałów państwowego zasobu geodezyjnego i kartograficznego (made
+from materials of the state geodetic and cartographic resource of Poland). The
+years of houses outside the city of 1939 come from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The texts, landmarks and
+outlines in `content/krakow/` are the atlas's own.
+
+The houses, streets, walls, the fuller Yamuna before 1874 and the trees of Agra
+(`agra/` in a release) are derived from OpenStreetMap and from the buildings of
+the Overture Maps Foundation, which joins data of OpenStreetMap, Microsoft and
+Google. Both are under the Open Database License, and so are these. The heights
+and years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The extent of the city in 1914 follows the
+map of Agra in Baedeker's handbook "Indien" of 1914, which is in the public
+domain. The texts, landmarks and outlines in `content/agra/` are the atlas's
+own.
+
+The houses, streets, rivers, walls and trees of Luoyang (`luoyang/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap with the building outlines of Shi
+et al. (2023), doi:10.5281/zenodo.8174931 (CC BY 4.0), as at Xi'an. Overture
+offers them under the Open Database License, and so are these. The heights and
+years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the heights
+of the ground from the same Copernicus WorldDEM-30 as at Constantinople, with the
+same terms. The texts, landmarks and outlines in `content/luoyang/` are the
+atlas's own.
 
 The houses, streets, canals and trees of Tokyo (`tokyo/` in a release) are derived
 from OpenStreetMap, under the Open Database License, and so are these. The outlines
@@ -439,3 +498,346 @@ houses beyond the cadastre's municipalities come from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/madrid/` are the atlas's
 own.
+
+The houses, streets, ponds and trees of Gyeongju (`gyeongju/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, release 2026-12-16.0, which joins data of OpenStreetMap with the
+building outlines of Shi, Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z. and
+Liu, X. (2023), "A first high-quality vector data of buildings in East Asian
+countries", doi:10.5281/zenodo.8174931 (CC BY 4.0). Overture offers them under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/gyeongju/` are the atlas's
+own.
+
+The houses, streets, waters, marshes and trees of Venice (`venice/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. Their heights above the sea come from TINITALY 1.1 (Tarquini, S., Isola,
+I., Favalli, M., Battistini, A. and Dotta, G., INGV, doi:10.13127/tinitaly/1.1,
+CC BY 4.0), changed: the atlas filled the cells it leaves empty over the
+water and the salt marshes. The years of many of today's houses on the mainland
+come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY
+4.0), changed. The texts, landmarks and outlines in `content/venice/` are the
+atlas's own.
+
+The houses, streets, waters, walls and trees of Budapest (`budapest/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/budapest/` are the atlas's own.
+
+The houses, streets, waters and trees of Ayutthaya (`ayutthaya/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google and Microsoft. More than
+half of its outlines here come from Google Open Buildings (CC BY 4.0, Sirko, W.
+et al. (2021), "Continental-scale building detection from high resolution
+satellite imagery", arXiv:2107.12283). Overture offers them under the Open
+Database License, and so are these. The heights and years of many of today's
+houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/ayutthaya/` are the atlas's own.
+
+The houses, streets, river and trees of Córdoba (`cordoba/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines, years and floors of today's buildings in the municipality of
+Córdoba come from the Spanish cadastre: "Dirección General del Catastro", CC BY
+4.0, changed. The heights of the ground come from the terrain model MDT05 of the
+Instituto Geográfico Nacional: "MDT05 CC BY 4.0 scne.es", changed. The years and
+heights of the houses beyond the municipality come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/cordoba/` are the
+atlas's own.
+
+The houses, streets, harbours, lakes, canals and trees of Alexandria
+(`alexandria/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation, which joins data of OpenStreetMap,
+Microsoft and Google. Both are under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/alexandria/` are the atlas's own.
+
+The houses, streets, rivers and trees of Kyiv (`kyiv/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/kyiv/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Copenhagen (`copenhagen/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/copenhagen/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Toledo (`toledo/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The outlines, years and floors of today's buildings in Toledo and six
+municipalities around it come from the Spanish cadastre: "Dirección General del
+Catastro", CC BY 4.0, changed. The heights of the ground come from the terrain
+model MDT05 of the Instituto Geográfico Nacional: "MDT05 CC BY 4.0 scne.es",
+changed. The years and heights of the houses beyond the cadastre's
+municipalities come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/toledo/` are the atlas's own.
+
+The houses, streets, shores, walls and trees of Naples (`naples/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), the
+ages of many of today's houses from Istat's census of 2011 (CC BY 4.0), and the
+heights of houses built after 1975 from GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and
+outlines in `content/naples/` are the atlas's own.
+
+The houses, streets, shores and trees of Tunis and Carthage (`tunis/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/tunis/` are the atlas's
+
+The houses, streets, waters, walls and trees of Nanjing (`nanjing/` in a
+release) are derived from OpenStreetMap, whose map of Beijing's Forbidden City
+gives the halls of the Ming palace, and from the buildings of the Overture
+Maps Foundation, release 2026-12-16.0, which joins data of OpenStreetMap with
+the building outlines of Shi, Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z.
+and Liu, X. (2023), "A first high-quality vector data of buildings in East
+Asian countries", doi:10.5281/zenodo.8174931 (CC BY 4.0). Overture offers them
+under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/nanjing/` are the atlas's
+own.
+
+The houses, streets, ponds and trees of the Kathmandu valley (`kathmandu/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/kathmandu/` are the atlas's own.
+
+The houses, streets, rivers, basins and trees of Marrakesh (`marrakesh/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed, and the heights of the ground from the
+same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/marrakesh/` are the atlas's own.
+
+The houses, streets, river and trees of Granada (`granada/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines, years and floors of today's buildings in the municipality of
+Granada and the 22 around it come from the Spanish cadastre: "Dirección General
+del Catastro", CC BY 4.0, changed. The heights of the ground come from the
+terrain model MDT05 of the Instituto Geográfico Nacional: "MDT05 CC BY 4.0
+scne.es", changed. The years and heights of the houses beyond those
+municipalities come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks
+and outlines in `content/granada/` are the atlas's own.
+
+The houses, streets, walls, old courses of the Ravi and trees of Lahore
+(`lahore/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap, Microsoft
+and Google. Both are under the Open Database License, and so are these. The
+heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/lahore/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Edinburgh (`edinburgh/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. The heights of the ground come from the LiDAR for Scotland Phase 5
+digital terrain model, Crown copyright Scottish Government and Fugro (2021), and
+from OS Terrain 50, contains OS data © Crown copyright and database right 2026,
+both changed and licensed under the Open Government Licence v3.0. The years and
+heights of houses built after 1975 come from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/edinburgh/` are the atlas's own.
+
+The houses, streets, water and trees of Timbuktu (`timbuktu/` in a release) are
+derived from OpenStreetMap and from the outlines of buildings of Overture Maps
+(release 2026-12-16.0, Overture Maps Foundation), which joins those of
+OpenStreetMap and Microsoft. Both are under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30
+as at Constantinople, with the same terms, changed, and the years and heights of
+many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/timbuktu/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Dublin (`dublin/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The years of many of today's buildings come from the National Inventory
+of Architectural Heritage: "Copyright Government of Ireland", licensed under CC
+BY 4.0, changed. The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
+and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/dublin/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Hangzhou (`hangzhou/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, release 2026-12-16.0, which joins data of OpenStreetMap with the
+building outlines of Shi, Q., Zhu, J., Liu, Z., Guo, H., Liu, M., Liu, Z. and
+Liu, X. (2023), "A first high-quality vector data of buildings in East Asian
+countries", doi:10.5281/zenodo.8174931 (CC BY 4.0). Overture offers them under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/hangzhou/` are the atlas's
+own.
+
+The houses, streets, waters, walls and trees of Warsaw (`warsaw/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights of the ground come from the terrain model NMT of Główny
+Urząd Geodezji i Kartografii (CC BY 4.0), changed: "Opracowano na podstawie
+materiałów państwowego zasobu geodezyjnego i kartograficznego". Where its
+sheets end, they come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed. The years and heights of houses
+built after 1975 come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks
+and outlines in `content/warsaw/` are the atlas's own.
+
+The houses, streets, walls and trees of Vilnius (`vilnius/` in a release) are
+derived from OpenStreetMap (Open Database License, and so are these). They are
+changed: given years by rule and turned into the houses of earlier times. The
+heights and years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms. The texts, landmarks and outlines in `content/vilnius/` are
+the atlas's own.
+
+The houses, streets, canals and trees of Lima (`lima/` in a release) are derived
+from OpenStreetMap and from the buildings of the Overture Maps Foundation, which
+joins data of OpenStreetMap, Google and Microsoft. Both are under the Open
+Database License, and so are these. The heights and years of many of today's
+houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/lima/` are the atlas's own.
+
+The houses, streets, river and trees of Quito (`quito/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both are
+under the Open Database License, and so are these. The heights and years of many
+of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/quito/` are the
+atlas's own.
+
+The houses, walls, ways and trees of Machu Picchu (`machu_picchu/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The years and heights of today's houses come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/machu_picchu/` are the atlas's own.
+
+The houses, streets, ponds, walls and trees of Hattusa (`hattusa/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The lines of the city walls and the
+places of the buildings of Büyükkale follow plans by Klaus-Peter Simon on
+Wikimedia Commons ("Hattusa Plan 01.jpg" to "Hattusa Plan 04.jpg" and
+"Büyükkale Plan.jpg"), CC BY-SA 3.0, changed: traced and set on the ground. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the years of today's houses from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/hattusa/`
+are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, canals and trees of Kaifeng (`kaifeng/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap with the building outlines of Shi
+et al. (2023), the same as at Xi'an, with the same terms. Overture offers them
+under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/kaifeng/` are the atlas's
+own.
+
+The houses, streets, old shores, filled land and trees of New York
+(`new_york/` in a release) are derived from OpenStreetMap, under the Open
+Database License, and so are these. The outlines, years and heights of the
+buildings of the five boroughs come from the Building Footprints of the City of
+New York, Office of Technology and Innovation (NYC Open Data), whose terms put
+no restrictions on their use. The atlas edited them: it spreads round years,
+joins small houses far from the middle into rows, and leaves out sheds. The
+years and heights of houses across the Hudson come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the 3D Elevation Program of the
+U.S. Geological Survey, in the public domain. The texts, landmarks and outlines
+in `content/new_york/` are the atlas's own.
+
+The houses, streets, rivers, canal, forts and trees of Washington (`washington/`
+in a release) are derived from OpenStreetMap, under the Open Database License,
+and so are these. The years and storeys of today's buildings in the District of
+Columbia come from "Historic Data on DC Buildings" of the DC Office of Planning,
+Historic Preservation Office, collected by Brian Kraft, from Open Data DC (CC BY
+4.0), changed. The heights of the ground come from the 3D Elevation Program of
+the U.S. Geological Survey, which is in the public domain. The years and heights
+of the houses beyond the District come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/washington/` are the atlas's own.
+
+The houses, streets, waters and trees of Los Angeles (`los_angeles/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and
+so are these. Many of its building outlines, heights and years were imported
+into OpenStreetMap from Los Angeles County's LARIAC outlines and the county
+assessor's roll. The heights of the ground come from the 3D Elevation Program of
+the U.S. Geological Survey, in the public domain. The years and heights of houses
+without a year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and
+outlines in `content/los_angeles/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of New Orleans (`new_orleans/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the 1/3 arc-second digital
+elevation model of the U.S. Geological Survey's 3D Elevation Program, which is in
+the public domain. The years and heights of houses built after 1975 come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed. The texts, landmarks and outlines in `content/new_orleans/`
+are the atlas's own.
+
+The houses, streets, waters and trees of Uppsala (`uppsala/` in a release) are
+derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
+License, and so are these. The heights and years of many of today's houses come
+from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground and the old shores
+from the same Copernicus WorldDEM-30 as at Constantinople, with the same terms.
+The texts, landmarks and outlines in `content/uppsala/` are the atlas's own.
+
+The houses, streets, waters and trees of Hillerød (`hillerod/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/hillerod/` are the atlas's own.
+
+The houses, streets, waters and trees of Umeå (`umea/` in a release) are derived
+from OpenStreetMap, under the Open Database License, and so are these. The
+heights of the ground and the old shores come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The years and heights of
+houses without a year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The levels of the sea
+before today are fitted to the shore displacement model of the Geological Survey
+of Sweden (SGU, CC0) and to the land uplift that SMHI gives for Holmsund. The
+texts, landmarks and outlines in `content/umea/` are the atlas's own.

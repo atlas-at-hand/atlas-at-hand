@@ -1,0 +1,280 @@
+# Where the Ravi ran, where the land was built on and when, the walls and gates of Lahore, its streets, gardens and
+# bridges. Places are latitude and longitude. Today's houses come from Overture Maps and OpenStreetMap
+# (pipeline/src/atlas/derivations/lahore/modern.py). Everything else is drawn by hand from what stands today, from the
+# articles cited in stages.yaml, and from "Lahore and Environ map 1911" (Wikimedia Commons, public domain), fitted to
+# four places that stand: the Badshahi Mosque, the Shalimar Gardens, the railway station and the shrine of Mian Mir,
+# to about 40 metres. It is approximate.
+
+# The river until each of some years, as the middle and the width in metres of its channel. North and south of the two
+# latitudes of `between`, and everywhere after the last year, it runs where it does today. That the Ravi flowed under
+# the north wall of the fort is known: tunnels lead from the palace to where it ran, and Aurangzeb built the Alamgiri
+# Bund in 1662 to keep it from the city's walls. The `mughal` course is an estimate along that wall. The map of 1911
+# shows the main channel about 2 kilometres north-west of the fort, near where it runs today, and an old channel, the
+# Budha Ravi, in an arc north of the fort. The `sikh` and `british` courses follow it, with the old channel narrower each
+# time. Kamran's Baradari stood on the west bank in 1867 and now stands on an island in the river, so the main channel
+# passes east and south of it.
+river:
+  between: [31.5592, 31.6389]
+  ages:
+    - {until: 1750, channels: [mughal]}
+    - {until: 1850, channels: [main, old]}
+    - {until: 1960, channels: [main, budha]}
+    - {until: 1990, today: true}
+  channels:
+    mughal: [[31.6446, 74.3459, 320], [31.6389, 74.3378, 350], [31.6330, 74.3305, 380], [31.6240, 74.3265, 420], [31.6140, 74.3235, 460], [31.6060, 74.3215, 480], [31.5990, 74.3185, 480], [31.5930, 74.3150, 440], [31.5920, 74.3095, 440], [31.5895, 74.3030, 450], [31.5850, 74.2985, 450], [31.5800, 74.2950, 450], [31.5745, 74.2905, 430], [31.5700, 74.2820, 420], [31.5665, 74.2700, 400], [31.5649, 74.2556, 380], [31.5592, 74.2478, 380], [31.5511, 74.2436, 360]]
+    main: [[31.6446, 74.3459, 300], [31.6389, 74.3378, 300], [31.6330, 74.3305, 300], [31.6253, 74.3254, 300], [31.6197, 74.3177, 300], [31.6150, 74.3115, 300], [31.6105, 74.3050, 300], [31.6080, 74.2990, 320], [31.6037, 74.2930, 350], [31.5995, 74.2928, 380], [31.5946, 74.2939, 380], [31.5908, 74.2934, 350], [31.5878, 74.2905, 330], [31.5855, 74.2864, 330], [31.5834, 74.2828, 320], [31.5812, 74.2801, 300], [31.5786, 74.2773, 300], [31.5757, 74.2740, 300], [31.5732, 74.2703, 300], [31.5711, 74.2667, 300], [31.5690, 74.2600, 300], [31.5649, 74.2556, 300], [31.5592, 74.2478, 300], [31.5511, 74.2436, 300]]
+    old: [[31.6197, 74.3177, 110], [31.6140, 74.3222, 120], [31.6060, 74.3212, 120], [31.6038, 74.3204, 120], [31.6024, 74.3174, 120], [31.5993, 74.3131, 120], [31.5960, 74.3097, 120], [31.5914, 74.3051, 120], [31.5862, 74.2995, 120], [31.5817, 74.2944, 110], [31.5828, 74.2860, 100], [31.5834, 74.2828, 100]]
+    budha: [[31.6197, 74.3177, 45], [31.6140, 74.3222, 50], [31.6060, 74.3212, 50], [31.6038, 74.3204, 50], [31.6024, 74.3174, 50], [31.5993, 74.3131, 50], [31.5960, 74.3097, 50], [31.5914, 74.3051, 50], [31.5862, 74.2995, 50], [31.5817, 74.2944, 45], [31.5828, 74.2860, 40], [31.5834, 74.2828, 40]]
+
+# Lahore had no large tanks or lakes.
+tanks: []
+# Nor hills: the city stands on the flat plain of the Bari Doab.
+ridge: []
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (delhi/fabric.py),
+# and houses of the `mughal` style before Akbar are of the `sultanate` one.
+towns:
+  # The palace inside the fort: the households, stores and workshops around the halls. A fort of mud stood here from
+  # the 11th century, was destroyed by the Mongols in 1241 and by Timur's army in 1398, and was rebuilt each time. Akbar
+  # rebuilt it in brick from 1566. The British used it as barracks.
+  - {name: The fort, style: mughal, lot: 520, levels: [[1037, 0], [1045, 0.35], [1240, 0.4], [1241, 0], [1267, 0], [1272, 0.3], [1398, 0.3], [1399, 0.05], [1421, 0.05], [1425, 0.3], [1566, 0.3], [1580, 0.55], [1650, 0.65], [1760, 0.45], [1800, 0.55], [1849, 0.55], [1860, 0.3], [1947, 0.15], [1990, 0]],
+     area: [[31.59000, 74.31197], [31.58765, 74.31205], [31.58657, 74.31227], [31.58609, 74.31550], [31.58608, 74.31656], [31.58892, 74.31752], [31.58938, 74.31755], [31.58972, 74.31589], [31.58987, 74.31534], [31.59039, 74.31315]]}
+  # The bazaar along the line of Akbar's extension. It burned in the riots of 1947 and was built again.
+  - {name: Shah Alami Bazaar, style: mughal, levels: [[1000, 0.2], [1040, 0.4], [1240, 0.45], [1241, 0.1], [1270, 0.3], [1584, 0.6], [1600, 0.85], [1740, 0.8], [1799, 0.7], [1849, 0.85], [1900, 0.95], [1947, 0.95], [1948, 0.12], [1952, 0.4], [1965, 0.9], [2030, 0.9]],
+     area: [[31.58330, 74.31760], [31.58330, 74.31950], [31.57560, 74.31790], [31.57560, 74.31620]]}
+  # Overture has outlines for only about a sixth of the walled city's ground, where the houses touch, so the laid-out
+  # houses of the old city, Shah Alami Bazaar and Akbar's city stand until today wherever no outline of today takes
+  # their place.
+  # The city before the Mughals, west of today's Shah Alami Bazaar, with the fort in its north. Its houses were of mud
+  # and burnt brick. The Mongols left it in ruins in 1241.
+  - {name: The old city, style: mughal, levels: [[1000, 0.45], [1020, 0.3], [1040, 0.5], [1150, 0.6], [1240, 0.65], [1241, 0.12], [1270, 0.3], [1398, 0.4], [1399, 0.15], [1430, 0.4], [1526, 0.5], [1584, 0.8], [1650, 0.88], [1740, 0.8], [1799, 0.75], [1849, 0.82], [1900, 0.93], [1947, 0.95], [2030, 0.9]],
+     area: [[31.58657, 74.31227], [31.58716, 74.30937], [31.58560, 74.30800], [31.58400, 74.30720], [31.58230, 74.30700], [31.58050, 74.30730], [31.57894, 74.30888], [31.57760, 74.31090], [31.57730, 74.31340], [31.57640, 74.31560], [31.57580, 74.31680], [31.58330, 74.31860], [31.58609, 74.31600]]}
+  # Akbar's walls took in the Rarra Maidan, an open plain east of the old city, after 1584.
+  - {name: Akbar's city, style: mughal, levels: [[1584, 0], [1600, 0.5], [1650, 0.85], [1740, 0.8], [1780, 0.65], [1799, 0.7], [1849, 0.8], [1900, 0.93], [1947, 0.95], [2030, 0.9]],
+     area: [[31.58609, 74.31600], [31.58330, 74.31860], [31.57580, 74.31680], [31.57620, 74.31800], [31.57660, 74.32000], [31.57760, 74.32300], [31.57990, 74.32580], [31.58209, 74.32633], [31.58430, 74.32760], [31.58600, 74.32480], [31.58720, 74.32120], [31.58800, 74.31830], [31.58880, 74.31760], [31.58608, 74.31656]]}
+  # The town across the Ravi by the Mughal gardens, on the road to Kabul.
+  - {name: Shahdara, style: mughal, levels: [[1600, 0], [1640, 0.35], [1760, 0.3], [1850, 0.35], [1900, 0.55], [1950, 0.85]],
+     roads: [{width: 200, points: [[31.6290, 74.2985], [31.6340, 74.2905], [31.6390, 74.2860], [31.6445, 74.2815]]}],
+     clusters: [{at: [31.6385, 74.2870], radius: 240}]}
+  # The bungalows of the British in their compounds along the Mall, and the cantonment at Mian Mir.
+  - {name: Civil station, style: colonial, lot: 2600, levels: [[1849, 0], [1870, 0.3], [1900, 0.45], [1935, 0.5]],
+     area: [[31.5680, 74.3170], [31.5630, 74.3300], [31.5580, 74.3420], [31.5500, 74.3490], [31.5440, 74.3420], [31.5520, 74.3260], [31.5590, 74.3140]]}
+  - {name: Mian Mir Cantonment, style: colonial, lot: 2400, levels: [[1852, 0], [1870, 0.3], [1930, 0.4]],
+     area: [[31.5440, 74.3600], [31.5450, 74.3950], [31.5250, 74.4000], [31.5150, 74.3700], [31.5300, 74.3580]]}
+  # The suburbs of the Mughal city, where six times as many people lived as inside the walls under Shah Jahan. They grew
+  # along the roads from the gates to the shrines, gardens and tombs outside, with fields and orchards between them, and
+  # were left in the 18th century. `roads` are the lines they grew along, with how far they reached on each side in
+  # metres, and `clusters` the places they gathered around. Lots far from a road fill last and empty first
+  # (lahore/fabric.py). Which roads and how far are guesses after the gates, the monuments of the time and today's roads.
+  # North of the Mall, Anarkali and its streets grew again as bazaars under the British. `area` keeps it there.
+  - {name: Anarkali, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.25], [1800, 0.18], [1849, 0.2], [1870, 0.45], [1900, 0.75], [1947, 0.9]],
+     area: [[31.5765, 74.3030], [31.5760, 74.3150], [31.5735, 74.3250], [31.5700, 74.3300], [31.5670, 74.3200], [31.5675, 74.3130], [31.5690, 74.3080], [31.5700, 74.3030], [31.5710, 74.2995]],
+     roads: [{width: 220, points: [[31.5773, 74.3134], [31.5722, 74.3121], [31.5682, 74.3100], [31.5676, 74.3020]]},
+             {width: 170, points: [[31.5789, 74.3089], [31.5789, 74.3045], [31.5745, 74.3030], [31.5705, 74.3000]]},
+             {width: 200, points: [[31.5762, 74.3180], [31.5735, 74.3215], [31.5708, 74.3262], [31.5695, 74.3300]]}]}
+  # South of the Mall the British laid out offices, gardens and bungalows instead.
+  - {name: Southern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.22], [1800, 0.15], [1849, 0.15], [1870, 0]],
+     roads: [{width: 160, points: [[31.5676, 74.3020], [31.5610, 74.3040], [31.5545, 74.3048]]},
+             {width: 140, points: [[31.5695, 74.3300], [31.5625, 74.3385], [31.5560, 74.3480], [31.5500, 74.3570]]}],
+     clusters: [{at: [31.5677, 74.3077], radius: 180}, {at: [31.5484, 74.3601], radius: 260}]}
+  - {name: Eastern suburbs, style: mughal, levels: [[1584, 0], [1600, 0.3], [1640, 0.55], [1700, 0.5], [1740, 0.35], [1765, 0.22], [1800, 0.16], [1849, 0.16], [1880, 0]],
+     roads: [{width: 220, points: [[31.5820, 74.3275], [31.58175, 74.33257], [31.57994, 74.33508], [31.57946, 74.33822], [31.57936, 74.34153], [31.5785, 74.34456], [31.57659, 74.34701], [31.57573, 74.34942], [31.57606, 74.35211]]},
+             {width: 160, points: [[31.57606, 74.35211], [31.57685, 74.35747], [31.57777, 74.36281], [31.57875, 74.36813], [31.58052, 74.37313], [31.58293, 74.37778]]},
+             {width: 140, points: [[31.5843, 74.3276], [31.5868, 74.3360], [31.5885, 74.3440], [31.5899, 74.3520]]},
+             {width: 120, points: [[31.5799, 74.3258], [31.5770, 74.3320], [31.5749, 74.3391]]}],
+     clusters: [{at: [31.5790, 74.3630], radius: 320}, {at: [31.5850, 74.3755], radius: 280}, {at: [31.5762, 74.3559], radius: 170}]}
+  - {name: Mozang suburbs, style: mughal, levels: [[1600, 0], [1640, 0.4], [1700, 0.4], [1760, 0.25], [1800, 0.2], [1849, 0.2], [1880, 0.3], [1905, 0.5], [1947, 0.6]],
+     roads: [{width: 200, points: [[31.5650, 74.3110], [31.5585, 74.3118], [31.5530, 74.3128], [31.5470, 74.3150]]},
+             {width: 130, points: [[31.5470, 74.3150], [31.5400, 74.3150], [31.5335, 74.3140]]}],
+     clusters: [{at: [31.5545, 74.3110], radius: 250}, {at: [31.5335, 74.3140], radius: 210}]}
+
+# Villages, with the share of their lots built on in each year. Most are on the map of 1911 and keep their names in
+# today's city. Which villages there were in each century, when each began and how large it was are guesses.
+villages:
+  - {name: Mozang, at: [31.5555, 74.3141], radius: 200, levels: &old [[1100, 0], [1300, 0.3], [1500, 0.35], [1800, 0.45], [1900, 0.6], [1960, 0.85], [1990, 0.9]]}
+  - {name: Ichhra, at: [31.5305, 74.3141], radius: 220, levels: *old}
+  - {name: Kot Khwaja Saeed, at: [31.5892, 74.3573], radius: 150, levels: *old}
+  - {name: Baghbanpura, at: [31.5843, 74.3735], radius: 220, levels: &mughal [[1640, 0], [1660, 0.3], [1800, 0.4], [1900, 0.55], [1960, 0.85], [1990, 0.9]]}
+  - {name: Bhogiwal, at: [31.5818, 74.3747], radius: 130, levels: *old}
+  - {name: Begumpura, at: [31.5814, 74.3617], radius: 170, levels: *mughal}
+  - {name: Sultanpura, at: [31.5826, 74.3465], radius: 150, levels: *old}
+  - {name: Khui Miran, at: [31.5893, 74.3463], radius: 120, levels: *old}
+  - {name: Garhi Shahu, at: [31.5629, 74.3450], radius: 160, levels: *old}
+  - {name: Nurpur, at: [31.5622, 74.3666], radius: 130, levels: *old}
+  - {name: Khatik Mandi, at: [31.5589, 74.3645], radius: 110, levels: *old}
+  - {name: Mian Mir, at: [31.5457, 74.3570], radius: 160, levels: *old}
+  - {name: Qila Rahiman, at: [31.5601, 74.2846], radius: 120, levels: *old}
+  - {name: Nawankot, at: [31.5579, 74.2796], radius: 150, levels: *old}
+  - {name: Sanda Kalan, at: [31.5587, 74.2771], radius: 150, levels: *old}
+  - {name: Sanda Khurd, at: [31.5558, 74.2720], radius: 120, levels: *old}
+  - {name: Rajgarh, at: [31.5568, 74.2940], radius: 120, levels: *old}
+  - {name: Fatehgarh, at: [31.5722, 74.4079], radius: 150, levels: *old}
+  - {name: Kotli Abdul Rahman, at: [31.5771, 74.3918], radius: 120, levels: *old}
+  - {name: Sakwari, at: [31.5748, 74.3828], radius: 120, levels: *old}
+  - {name: Gang, at: [31.5591, 74.3876], radius: 120, levels: *old}
+  - {name: Guru Mangat, at: [31.5098, 74.3527], radius: 140, levels: *old}
+  - {name: Chaubacha, at: [31.5566, 74.3653], radius: 100, levels: *old}
+  - {name: Bhondpura, at: [31.5506, 74.3151], radius: 110, levels: *old}
+  - {name: Targarh, at: [31.6111, 74.2844], radius: 120, levels: *old}
+  - {name: Kot Lakhpat, at: [31.4730, 74.3360], radius: 170, levels: *old}
+  - {name: Kot Abdul Malik, at: [31.6080, 74.2490], radius: 150, levels: *old}
+  - {name: Niaz Beg, at: [31.4720, 74.2560], radius: 170, levels: *old}
+  - {name: Thokar, at: [31.4730, 74.2420], radius: 140, levels: *old}
+  - {name: Bhaini, at: [31.4980, 74.4330], radius: 140, levels: *old}
+  - {name: Batapur, at: [31.6200, 74.4400], radius: 150, levels: *old}
+  - {name: Kahna, at: [31.4720, 74.3860], radius: 160, levels: *old}
+
+# The ground with houses by each year, for today's buildings. Outside it satellites say when the ground was built on.
+later:
+  - year: 1850
+    areas:
+      # The walled city, inside today's Circular Road.
+      - [[31.58716, 74.30937], [31.58400, 74.30720], [31.58230, 74.30700], [31.57900, 74.30850], [31.57730, 74.31340], [31.57620, 74.31800], [31.57760, 74.32300], [31.57990, 74.32580], [31.58209, 74.32633], [31.58430, 74.32760], [31.58600, 74.32480], [31.58800, 74.31830], [31.58900, 74.31760], [31.59000, 74.31200], [31.58900, 74.30900]]
+      - [[31.6420, 74.2840], [31.6420, 74.2900], [31.6370, 74.2900], [31.6370, 74.2840]]
+  - year: 1905
+    areas:
+      # Anarkali, Nisbet Road, Gawalmandi and the station.
+      - [[31.5765, 74.3060], [31.5768, 74.3250], [31.5800, 74.3290], [31.5790, 74.3420], [31.5700, 74.3400], [31.5640, 74.3300], [31.5650, 74.3080], [31.5700, 74.3040]]
+      - [[31.5590, 74.3100], [31.5590, 74.3180], [31.5520, 74.3180], [31.5520, 74.3100]]
+      - [[31.5400, 74.3700], [31.5400, 74.3850], [31.5300, 74.3850], [31.5300, 74.3700]]
+  - year: 1940
+    areas:
+      # Krishan Nagar, Sant Nagar and Islampura, Misri Shah and Ravi Road, Garhi Shahu and Dharampura, Ichhra.
+      - [[31.5750, 74.2900], [31.5750, 74.3030], [31.5600, 74.3030], [31.5600, 74.2900]]
+      - [[31.5950, 74.3200], [31.5950, 74.3400], [31.5850, 74.3400], [31.5850, 74.3200]]
+      - [[31.5650, 74.3400], [31.5650, 74.3600], [31.5550, 74.3600], [31.5550, 74.3400]]
+      - [[31.5340, 74.3080], [31.5340, 74.3200], [31.5260, 74.3200], [31.5260, 74.3080]]
+    # Model Town, laid out from 1922 as a garden town in a circle.
+    circles:
+      - {at: [31.4847, 74.3263], radius: 1150}
+  - year: 1962
+    areas:
+      # Gulberg, Samanabad and Shadman.
+      - [[31.5250, 74.3350], [31.5250, 74.3600], [31.5050, 74.3600], [31.5050, 74.3350]]
+      - [[31.5450, 74.2950], [31.5450, 74.3100], [31.5350, 74.3100], [31.5350, 74.2950]]
+      - [[31.5450, 74.3200], [31.5450, 74.3380], [31.5320, 74.3380], [31.5320, 74.3200]]
+  - year: 1985
+    areas:
+      # Allama Iqbal Town, Garden Town and Faisal Town.
+      - [[31.5100, 74.2700], [31.5100, 74.2950], [31.4950, 74.2950], [31.4950, 74.2700]]
+      - [[31.5100, 74.3150], [31.5100, 74.3300], [31.4990, 74.3300], [31.4990, 74.3150]]
+      - [[31.4830, 74.2970], [31.4830, 74.3120], [31.4720, 74.3120], [31.4720, 74.2970]]
+
+# Where low white bungalows in gardens stood until about 1960, among today's houses.
+bungalows:
+  - [[31.5680, 74.3170], [31.5630, 74.3300], [31.5580, 74.3420], [31.5500, 74.3490], [31.5440, 74.3420], [31.5520, 74.3260], [31.5590, 74.3140]]
+  - [[31.5440, 74.3600], [31.5450, 74.3950], [31.5250, 74.4000], [31.5150, 74.3700], [31.5300, 74.3580]]
+  - [[31.4950, 74.3150], [31.4950, 74.3380], [31.4740, 74.3380], [31.4740, 74.3150]]
+  - [[31.5250, 74.3350], [31.5250, 74.3600], [31.5050, 74.3600], [31.5050, 74.3350]]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Chowk Wazir Khan, from: 1641, to: now, area: [[31.58360, 74.32405], [31.58360, 74.32470], [31.58300, 74.32470], [31.58300, 74.32405]]}
+  - {name: Court of the Diwan-i-Aam, from: 1631, to: now, area: [[31.58830, 74.31520], [31.58830, 74.31640], [31.58700, 74.31640], [31.58700, 74.31520]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Shalimar Gardens, spread: 140, from: 1642, to: now, area: [[31.58955, 74.38005], [31.58410, 74.38137], [31.58481, 74.38487], [31.58541, 74.38495], [31.58648, 74.38469], [31.58631, 74.38372], [31.59004, 74.38286]]}
+  - {name: Dilkusha garden, spread: 160, from: 1557, to: now, area: [[31.62361, 74.29624], [31.62144, 74.29625], [31.62146, 74.30071], [31.62044, 74.30072], [31.62046, 74.30570], [31.62470, 74.30568], [31.62467, 74.30069], [31.62363, 74.30070]]}
+  # Kamran's garden around his baradari. Its size, and its start in the 1530s when he held Lahore, are guesses. The river
+  # took the west bank after 1750.
+  - {name: Kamran's garden, spread: 200, from: 1530, to: 1750, area: [[31.61555, 74.30410], [31.61555, 74.30730], [31.61285, 74.30730], [31.61285, 74.30410]]}
+  - {name: Garden of Asif Khan's tomb, spread: 180, from: 1645, to: now, area: [[31.62376, 74.29604], [31.62376, 74.29892], [31.62130, 74.29892], [31.62130, 74.29604]]}
+  - {name: Garden of Nur Jahan's tomb, spread: 220, from: 1645, to: now, area: [[31.62150, 74.29420], [31.62150, 74.29535], [31.62035, 74.29535], [31.62035, 74.29420]]}
+  - {name: Hazuri Bagh, spread: 120, from: 1818, to: now, area: [[31.58885, 74.31129], [31.58776, 74.31156], [31.58790, 74.31237], [31.58900, 74.31210]]}
+  # Wazir Khan's pleasure garden south of the city, where his baradari stands.
+  - {name: Nakhla Bagh, spread: 200, from: 1640, to: 1800, area: [[31.5695, 74.3060], [31.5695, 74.3100], [31.5660, 74.3100], [31.5660, 74.3060]]}
+  # The garden that Chauburji was the gate of.
+  - {name: Garden of Chauburji, spread: 200, from: 1646, to: 1800, area: [[31.5538, 74.3030], [31.5538, 74.3070], [31.5500, 74.3070], [31.5500, 74.3030]]}
+  - {name: Gulabi Bagh, spread: 200, from: 1655, to: 1800, area: [[31.5800, 74.3625], [31.5800, 74.3660], [31.5775, 74.3660], [31.5775, 74.3625]]}
+  - {name: Lawrence Gardens, spread: 180, from: 1862, to: now, area: [[31.55415, 74.32621], [31.55116, 74.32745], [31.54747, 74.33012], [31.54715, 74.33106], [31.54949, 74.33254], [31.55429, 74.33572], [31.55564, 74.33074], [31.55770, 74.32777], [31.55628, 74.32705]]}
+  - {name: Grounds of Government House, spread: 300, from: 1850, to: now, area: [[31.55656, 74.33007], [31.55458, 74.33601], [31.55443, 74.33814], [31.55607, 74.33895], [31.55722, 74.33851], [31.55777, 74.33568], [31.55906, 74.33521], [31.55890, 74.33210]]}
+  # The moat of the walls was filled and planted as the Circular Garden by 1892, on three sides of the city.
+  - {name: Circular Garden, spread: 220, from: 1892, to: now, area: [[31.57817, 74.30788], [31.57693, 74.31048], [31.57642, 74.31339], [31.57592, 74.31631], [31.57562, 74.31905], [31.57617, 74.32197], [31.57729, 74.32419], [31.57934, 74.32584], [31.58145, 74.32750], [31.58209, 74.32680], [31.57990, 74.32540], [31.57770, 74.32270], [31.57650, 74.31980], [31.57650, 74.31560], [31.57720, 74.31300], [31.57760, 74.31080], [31.57880, 74.30870]]}
+  - {name: Circular Garden, spread: 220, from: 1892, to: now, area: [[31.58370, 74.32962], [31.58579, 74.32731], [31.58714, 74.32433], [31.58773, 74.32103], [31.58879, 74.31804], [31.58840, 74.31790], [31.58760, 74.31860], [31.58690, 74.32120], [31.58580, 74.32460], [31.58420, 74.32720]]}
+  - {name: Minto Park, spread: 500, from: 1910, to: now, area: [[31.59129, 74.30678], [31.59008, 74.30842], [31.58933, 74.30847], [31.58907, 74.31085], [31.59009, 74.31197], [31.59039, 74.31313], [31.58939, 74.31753], [31.59076, 74.31636], [31.59224, 74.31666], [31.59364, 74.31647], [31.59515, 74.31482], [31.59561, 74.31362], [31.59501, 74.31141], [31.59289, 74.30843]]}
+  - {name: Garden of the shrine of Mian Mir, spread: 250, from: 1640, to: now, area: [[31.5468, 74.3550], [31.5468, 74.3590], [31.5445, 74.3590], [31.5445, 74.3550]]}
+
+walls:
+  # The mud walls of the city before the Mughals, around the old city, as an estimate. Malik Ayaz is said to have built
+  # them after 1037. They were breached by the Mongols in 1241 and rebuilt.
+  - {name: Mud walls of Lahore, from: 1040, to: 1584, width: 6, height: 7, surface: earth, towers: 30, tower: [8, 9, 1], around: [31.5815, 74.3140],
+     points: [[31.58609, 74.31600], [31.58500, 74.31880], [31.58100, 74.31900], [31.57750, 74.31780], [31.57740, 74.31400], [31.57820, 74.31080], [31.57950, 74.30900], [31.58200, 74.30780], [31.58480, 74.30800], [31.58657, 74.31227]]}
+  - {name: Mud fort, from: 1037, to: 1566, width: 6, height: 8, surface: earth, towers: 20, tower: [8, 9, 1], around: [31.5882, 74.3147],
+     points: [[31.59000, 74.31197], [31.58765, 74.31205], [31.58657, 74.31227], [31.58609, 74.31550], [31.58608, 74.31656], [31.58892, 74.31752], [31.58938, 74.31755], [31.58972, 74.31589], [31.58987, 74.31534], [31.59039, 74.31315], [31.59000, 74.31197]]}
+  # Akbar's fort of brick, after OpenStreetMap's outline of the fort. The Picture Wall is its north side.
+  - {name: Walls of the Lahore Fort, from: 1566, to: now, width: 7, height: 15, surface: brick, towers: 40, tower: [11, 12, 2], around: [31.5882, 74.3147],
+     points: [[31.59000, 74.31197], [31.58931, 74.31235], [31.58914, 74.31229], [31.58906, 74.31245], [31.58830, 74.31265], [31.58774, 74.31263], [31.58765, 74.31205], [31.58657, 74.31227], [31.58609, 74.31550], [31.58600, 74.31640], [31.58608, 74.31656], [31.58892, 74.31752], [31.58896, 74.31764], [31.58938, 74.31755], [31.58972, 74.31589], [31.58986, 74.31601], [31.59015, 74.31591], [31.59025, 74.31559], [31.59004, 74.31532], [31.58987, 74.31534], [31.59039, 74.31315], [31.59038, 74.31298], [31.59008, 74.31262], [31.59008, 74.31243], [31.59025, 74.31232], [31.59021, 74.31208], [31.59000, 74.31197]]}
+  # Akbar's walls of brick with their thirteen gates, from the Badshahi Mosque around the city to the fort. The British
+  # pulled them down after 1857, and only short pieces stand.
+  - {name: Walls of Lahore, from: 1584, to: 1859, width: 5, height: 9, surface: brick, towers: 45, tower: [8, 10, 2], around: [31.5815, 74.3170],
+     points: [[31.58716, 74.30937], [31.58560, 74.30800], [31.58400, 74.30720], [31.58230, 74.30700], [31.58050, 74.30730], [31.57894, 74.30888], [31.57820, 74.30990], [31.57760, 74.31090], [31.57730, 74.31340], [31.57640, 74.31560], [31.57620, 74.31800], [31.57660, 74.32000], [31.57760, 74.32300], [31.57870, 74.32460], [31.57990, 74.32580], [31.58209, 74.32633], [31.58430, 74.32760], [31.58600, 74.32480], [31.58720, 74.32120], [31.58800, 74.31830], [31.58880, 74.31760]]}
+  - {name: Walls of Lahore, from: 1584, to: 1859, width: 5, height: 9, surface: brick, around: [31.5815, 74.3170],
+     points: [[31.58907, 74.31085], [31.58909, 74.31139], [31.59000, 74.31197]]}
+  # Ranjit Singh's outer wall of 1812, with a moat before it, along the line that Circular Road follows today.
+  - {name: Outer wall of Ranjit Singh, from: 1812, to: 1859, width: 4, height: 6, surface: brick, towers: 30, tower: [7, 8, 1], around: [31.5815, 74.3170], ditch: 14,
+     points: [[31.58700, 74.30860], [31.58500, 74.30700], [31.58250, 74.30610], [31.58000, 74.30660], [31.57817, 74.30788], [31.57693, 74.31048], [31.57642, 74.31339], [31.57592, 74.31631], [31.57562, 74.31905], [31.57617, 74.32197], [31.57729, 74.32419], [31.57934, 74.32584], [31.58145, 74.32750], [31.58370, 74.32962], [31.58579, 74.32731], [31.58714, 74.32433], [31.58773, 74.32103], [31.58879, 74.31804], [31.58960, 74.31760]]}
+  # Aurangzeb's embankment of 1662 against the river, north-east of the fort.
+  - {name: Alamgiri Bund, from: 1662, to: 1930, width: 24, height: 4, surface: bank,
+     points: [[31.6150, 74.3300], [31.6120, 74.3290], [31.6050, 74.3262], [31.5985, 74.3230], [31.5945, 74.3195]]}
+  - {name: Walls of the Shalimar Gardens, from: 1642, to: now, width: 2.5, height: 6, surface: brick, towers: 6, tower: [6, 8, 1], around: [31.5869, 74.3823],
+     points: [[31.58955, 74.38005], [31.58410, 74.38137], [31.58434, 74.38265], [31.58459, 74.38417], [31.58481, 74.38487], [31.58541, 74.38495], [31.58648, 74.38469], [31.58631, 74.38372], [31.58690, 74.38358], [31.58727, 74.38359], [31.59004, 74.38286], [31.58955, 74.38005]]}
+  - {name: Walls of the garden of Jahangir's tomb, from: 1637, to: now, width: 2.5, height: 6, surface: brick, towers: 4, tower: [6, 9, 1], around: [31.6226, 74.3031],
+     points: [[31.62467, 74.30069], [31.62046, 74.30072], [31.62046, 74.30570], [31.62470, 74.30568], [31.62467, 74.30069]]}
+  - {name: Walls of the Akbari Sarai, from: 1637, to: now, width: 4, height: 7, surface: brick, around: [31.6226, 74.2997],
+     points: [[31.62361, 74.29895], [31.62144, 74.29895], [31.62146, 74.30071], [31.62363, 74.30070], [31.62361, 74.29895]]}
+  - {name: Walls of the garden of Asif Khan's tomb, from: 1645, to: now, width: 2.5, height: 5, surface: brick, around: [31.6225, 74.2975],
+     points: [[31.62376, 74.29604], [31.62130, 74.29604], [31.62130, 74.29892], [31.62376, 74.29892], [31.62376, 74.29604]]}
+
+bridges:
+  # The map of 1911 shows a bridge of boats where the road to Peshawar crosses the river.
+  - {name: Bridge of boats, from: 1750, to: 1912, at: [31.6066, 74.2963], bearing: 315, length: 330, width: 6, surface: wood, clear: 1.6}
+  - {name: Railway bridge over the Ravi, from: 1876, to: now, at: [31.61236, 74.30269], bearing: 330, length: 450, width: 8, surface: concrete, span: 40}
+# Today's bridges by the name that OpenStreetMap gives them, with the year they opened. The years of the two road
+# bridges at Shahdara are estimates.
+bridge_years:
+  Old Ravi Bridge: 1912
+  Ravi Road: 1965
+  "ایم 2 موٹروے": 1997
+  "میٹرو بس": 2013
+  Sagian Wala Bypass Road: 2000
+  "لاہور مشرقی بائی پاس": 2019
+
+aqueducts: []
+
+streets:
+  - {name: Grand Trunk Road to Delhi, from: 1545, to: 1930, width: 12, surface: earth, trees: true, points: [[31.5820, 74.3275], [31.58175, 74.33257], [31.57994, 74.33508], [31.57946, 74.33822], [31.57936, 74.34153], [31.5785, 74.34456], [31.57659, 74.34701], [31.57573, 74.34942], [31.57606, 74.35211], [31.57685, 74.35747], [31.57777, 74.36281], [31.57875, 74.36813], [31.58052, 74.37313], [31.58293, 74.37778], [31.58424, 74.38298], [31.58526, 74.38828], [31.58598, 74.39366], [31.5875, 74.4200], [31.5900, 74.4500], [31.5930, 74.4700]]}
+  - {name: Shahi Guzargah, from: 1584, to: now, width: 6, surface: earth, points: [[31.58209, 74.32633], [31.58344, 74.32313], [31.58460, 74.32050], [31.58560, 74.31850], [31.58700, 74.31700]]}
+  - {name: Shah Alami Bazaar, from: 1584, to: now, width: 8, surface: earth, points: [[31.57543, 74.31712], [31.57798, 74.31787], [31.58059, 74.31853], [31.58325, 74.31864]]}
+  - {name: Anarkali Bazaar, from: 1860, to: now, width: 8, surface: earth, points: [[31.57644, 74.31317], [31.57217, 74.31213], [31.56817, 74.31005]]}
+  - {name: The Mall, from: 1851, to: 1925, width: 18, surface: earth, trees: true, points: [[31.56909, 74.30716], [31.56823, 74.30992], [31.56705, 74.3125], [31.56525, 74.31456], [31.56349, 74.31665], [31.56209, 74.31909], [31.56108, 74.32179], [31.55982, 74.32433], [31.55844, 74.32679], [31.55711, 74.32928], [31.55568, 74.3316], [31.55496, 74.33442], [31.55396, 74.33712], [31.55271, 74.33967], [31.55101, 74.34183], [31.5493, 74.34399], [31.5475, 74.34604], [31.5457, 74.3481], [31.54414, 74.35022], [31.54183, 74.35225], [31.53968, 74.35453], [31.53757, 74.35685], [31.53548, 74.3592], [31.53337, 74.36153], [31.53127, 74.36386]]}
+
+# Names on the map.
+quarters:
+  - {name: Ravi, at: [31.6110, 74.3225], kind: water, from: 1000, to: 1750}
+  - {name: Ravi, at: [31.5990, 74.2905], kind: water, from: 1750, to: now}
+  - {name: Lahore, at: [31.5822, 74.3128], kind: quarter, from: 1000, to: 1584}
+  - {name: Rarra Maidan, at: [31.5810, 74.3220], kind: quarter, from: 1000, to: 1584}
+  - {name: Walled City, at: [31.5808, 74.3195], kind: quarter, from: 1584, to: now}
+  - {name: Shahdara, at: [31.6385, 74.2870], kind: quarter, from: 1600, to: now}
+  - {name: Mozang, at: [31.5555, 74.3141], kind: quarter, from: 1300, to: now}
+  - {name: Ichhra, at: [31.5305, 74.3141], kind: quarter, from: 1300, to: now}
+  - {name: Baghbanpura, at: [31.5843, 74.3735], kind: quarter, from: 1650, to: now}
+  - {name: Anarkali, at: [31.5720, 74.3110], kind: quarter, from: 1850, to: now}
+  - {name: Civil Station, at: [31.5600, 74.3250], kind: quarter, from: 1849, to: 1947}
+  - {name: Gawalmandi, at: [31.5720, 74.3200], kind: quarter, from: 1880, to: now}
+  - {name: Mian Mir Cantonment, at: [31.5300, 74.3800], kind: quarter, from: 1852, to: 1947}
+  - {name: Lahore Cantonment, at: [31.5300, 74.3800], kind: quarter, from: 1947, to: now}
+  - {name: Garhi Shahu, at: [31.5605, 74.3484], kind: quarter, from: 1850, to: now}
+  - {name: Misri Shah, at: [31.5887, 74.3314], kind: quarter, from: 1900, to: now}
+  - {name: Krishan Nagar, at: [31.5680, 74.2970], kind: quarter, from: 1925, to: 1947}
+  - {name: Islampura, at: [31.5680, 74.2970], kind: quarter, from: 1947, to: now}
+  - {name: Model Town, at: [31.4847, 74.3263], kind: quarter, from: 1922, to: now}
+  - {name: Samanabad, at: [31.5398, 74.3040], kind: quarter, from: 1950, to: now}
+  - {name: Shadman, at: [31.5378, 74.3300], kind: quarter, from: 1955, to: now}
+  - {name: Gulberg, at: [31.5134, 74.3472], kind: quarter, from: 1952, to: now}
+  - {name: Garden Town, at: [31.5050, 74.3225], kind: quarter, from: 1960, to: now}
+  - {name: Faisal Town, at: [31.4776, 74.3044], kind: quarter, from: 1970, to: now}
+  - {name: Johar Town, at: [31.4652, 74.2801], kind: quarter, from: 1980, to: now}
+  - {name: Allama Iqbal Town, at: [31.5030, 74.2830], kind: quarter, from: 1975, to: now}

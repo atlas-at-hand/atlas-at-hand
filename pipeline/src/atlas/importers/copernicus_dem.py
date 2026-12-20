@@ -35,7 +35,68 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N20_00_E105", "N21_00_E105",  # Hanoi
          "N39_00_E066", "N39_00_E067",  # Samarkand
          "N33_00_W005", "N33_00_W006", "N34_00_W005", "N34_00_W006",  # Fez
-         "N13_00_E100")  # Bangkok
+         "N13_00_E100",  # Bangkok
+         "N47_00_E018", "N47_00_E019",  # Budapest
+         "N49_00_E019", "N49_00_E020", "N50_00_E019", "N50_00_E020",  # Kraków
+         "N50_00_E030",  # Kyiv
+         "N35_00_E129",  # Gyeongju
+         "N14_00_E100",  # Ayutthaya
+         "N13_00_E103",  # Angkor
+         "N31_00_E035",  # Jerusalem
+         "N31_00_E029",  # Alexandria
+         "N45_00_E012",  # Venice
+         "N37_00_W005",  # Córdoba
+         "N36_00_E010",  # Tunis and Carthage
+         "N39_00_W004", "N39_00_W005",  # Toledo
+         "N40_00_E014",  # Naples
+         "N55_00_W004", "N56_00_W004",  # Edinburgh
+         "N55_00_E012",  # Copenhagen
+         "N52_00_E020", "N52_00_E021",  # Warsaw
+         "N31_00_E118", "N32_00_E118",  # Nanjing
+         "N30_00_E120",  # Hangzhou
+         "N27_00_E085",  # Kathmandu
+         "N31_00_E074",  # Lahore
+         "N31_00_E030",  # Alexandria, east of 30 degrees
+         "N31_00_W008", "N31_00_W009",  # Marrakesh
+         "N37_00_W004",  # Granada
+         "N53_00_W007",  # Dublin
+         "N54_00_E025",  # Vilnius
+         "N27_00_E077", "N27_00_E078",  # Agra
+         "N34_00_E112",  # Luoyang
+         "N34_00_E114",  # Kaifeng
+         "N16_00_W003", "N16_00_W004",  # Timbuktu
+         "S12_00_W077", "S12_00_W078", "S13_00_W077", "S13_00_W078",  # Lima
+         "S01_00_W079",  # Quito
+         "N37_00_W006", "N37_00_W007",  # Seville
+         "N43_00_E011",  # Florence
+         "N51_00_E003",  # Bruges
+         "N39_00_E064",  # Bukhara
+         "N34_00_E062",  # Herat
+         "N16_00_E107",  # Hue
+         "N21_00_E095", "N21_00_E096", "N22_00_E095", "N22_00_E096",  # Mandalay
+         "N25_00_E082", "N25_00_E083",  # Varanasi
+         "N32_00_E044",  # Babylon
+         "N23_00_W083",  # Havana
+         "N38_00_W077", "N38_00_W078",  # Washington
+         "N33_00_W119", "N34_00_W119",  # Los Angeles
+         "N29_00_W090", "N29_00_W091", "N30_00_W090", "N30_00_W091",  # New Orleans
+         "N40_00_W074", "N40_00_W075",  # New York
+         "N25_00_W081",  # Miami
+         "N39_00_E034", "N40_00_E034",  # Hattusa
+         "N39_00_E026", "N40_00_E026",  # Troy
+         "N29_00_E052", "N30_00_E052",  # Persepolis
+         "N27_00_E068",  # Mohenjo-daro
+         "N17_00_W090",  # Tikal
+         "N30_00_E035",  # Petra
+         "N34_00_E038",  # Palmyra
+         "N30_00_E046", "N31_00_E046",  # Ur
+         "S21_00_E030", "S21_00_E031",  # Great Zimbabwe
+         "N38_00_W090", "N38_00_W091",  # Cahokia
+         "S09_00_W080",  # Chan Chan
+         "N35_00_E025",  # Knossos
+         "N25_00_E032",  # Thebes
+         "N63_00_E019", "N63_00_E020",  # Umeå
+         "N56_00_E012")  # Hillerød
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

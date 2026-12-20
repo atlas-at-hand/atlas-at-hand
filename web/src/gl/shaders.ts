@@ -143,23 +143,31 @@ float cellHeight(vec2 uv) {
 
 `;
 
-/** Shading as in pipeline/src/atlas/tiles.py: light from the north-west, 45 degrees up. */
+/**
+ * Shading as in pipeline/src/atlas/tiles.py: light from the north-west, 45 degrees up. `shadeOver` takes slopes
+ * over at least `least` of the globe's height in uv, from terrain averaged as widely, as under thick ice.
+ */
 export const SHADE = `
-float shade(Place p) {
+float shadeOver(Place p, float least) {
   const float RADIUS = 6371008.8;
   float cosLat = max(sin(p.uv.y * PI), 0.01);
   // Steps of one pixel or one terrain cell, whichever is larger, equal in metres both ways.
-  float stepV = max(length(vec2(p.dx.y, p.dy.y)), cellHeight(p.uv));
+  float fine = max(length(vec2(p.dx.y, p.dy.y)), cellHeight(p.uv));
+  float stepV = max(fine, least);
   float stepU = min(0.5 * stepV / cosLat, 0.05);
   vec2 east = vec2(stepU, 0.0), south = vec2(0.0, stepV);
-  float gx = (elevation(p.uv + east, p.dx, p.dy) - elevation(p.uv - east, p.dx, p.dy))
+  // Terrain filtered over the step, so that nothing smaller shows.
+  float wider = stepV / max(length(vec2(p.dx.y, p.dy.y)), 1e-9);
+  vec2 dx = p.dx * max(wider, 1.0), dy = p.dy * max(wider, 1.0);
+  float gx = (elevation(p.uv + east, dx, dy) - elevation(p.uv - east, dx, dy))
     / (2.0 * stepU * 2.0 * PI * RADIUS * cosLat);
-  float gy = (elevation(p.uv + south, p.dx, p.dy) - elevation(p.uv - south, p.dx, p.dy)) / (2.0 * stepV * PI * RADIUS);
+  float gy = (elevation(p.uv + south, dx, dy) - elevation(p.uv - south, dx, dy)) / (2.0 * stepV * PI * RADIUS);
   // Exaggerate relief more at coarse scales, where slopes average out.
-  float exaggeration = exp2(clamp(6.0 + log2(stepV * 256.0), 0.0, 6.0));
+  float exaggeration = exp2(clamp(6.0 + log2(fine * 256.0), 0.0, 6.0));
   vec3 normal = normalize(vec3(-gx * exaggeration, gy * exaggeration, 1.0));
   return 0.55 + 0.45 * max(dot(normal, vec3(-0.5, 0.5, 0.70710678)), 0.0) / 0.70710678;
 }
+float shade(Place p) { return shadeOver(p, 0.0); }
 `;
 
 /** Classes are never blended, so read the cell itself. */
@@ -291,11 +299,16 @@ uniform vec2 dams;
 // The same shares for today in the same reconstruction.
 uniform sampler2D present;
 uniform bool iced;
+// How far the picture of today's ice takes the place of the ice colour, from 0 in the ice age to 1 once the ice
+// sheets are about today's (TODAYS_ICE in data/catalogue.ts).
+uniform float todays;
 out vec4 colour;
 
 const vec3 SHALLOW = vec3(0.16, 0.36, 0.46);
 const vec3 DEEP = vec3(0.035, 0.09, 0.2);
 const vec3 ICE = vec3(0.93, 0.955, 0.975);
+// Thick ice smooths the relief below it: slopes shorter than about 30 km do not show on its surface.
+const float UNDER_ICE = 30000.0 / (PI * 6371008.8);
 // Lakes in the picture (LAKE in atlas.derivations.landscape).
 const vec3 LAKE = vec3(34.0, 66.0, 88.0) / 255.0;
 
@@ -310,16 +323,19 @@ void main() {
   float land = landAt(z);
   float now = iced ? edge(textureGrad(shares, p.uv, p.dx, p.dy).r, 0.5) : 0.0;
   if (p.cover == 0.0) discard;
-  float light = shade(p);
+  // Where the date has much more ice than today, as along Greenland's coast in the ice age, today's cliffs
+  // and fjords lie under it and the surface is smooth.
+  float raised = textureGrad(grid, p.uv, p.dx, p.dy).r;
+  float buried = now * smoothstep(100.0, 400.0, raised);
+  float light = buried > 0.0 ? mix(shade(p), shadeOver(p, UNDER_ICE), buried) : shade(p);
   vec4 picture = satellite(p.uv, p.dx, p.dy);
   vec3 seen = picture.rgb;
   // Ice shelves count as sea in some terrain, but the picture shows them white.
   float white = smoothstep(0.45, 0.65, min(seen.r, min(seen.g, seen.b)));
-  // The model's ice of today reaches past the real coast in places, as along East Antarctica with its
-  // 1-degree cells. Where the ground of the date differs from today's, as under a thicker ice sheet or
-  // a lower sea, its ice only still lies today where the picture shows ice too.
-  float changed = smoothstep(30.0, 80.0, abs(elevation(p.uv, p.dx, p.dy) - modern(p.uv, p.dx, p.dy)));
-  float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) * max(white, 1.0 - changed) : 0.0;
+  // Where the ice of the date still lies today, the picture shows it as it is, with the real coast where the
+  // model's 1-degree cells reach past it, as along East Antarctica. In the ice age the picture's ice and rock
+  // would draw today's coasts on the larger sheets, so all of the date's ice takes one colour.
+  float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) * todays : 0.0;
   land = max(land, dryAt(picture));
   vec4 stored = textureGrad(change, p.uv, p.dx, p.dy);
   vec3 since = stored.rgb - 128.0 / 255.0;

@@ -1,0 +1,361 @@
+# The landmarks of Kyiv, with the recipe each one is drawn from (web/src/city/landmarks.ts, moscow.ts, petersburg.ts and
+# kyiv.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of
+# what stands come from OpenStreetMap. What is gone is placed from published plans and old photographs, to about 30 metres
+# at best. Churches have their front in the west and their altar in the east. Kyiv's churches of the Cossack Baroque have
+# pear-shaped domes, which are drawn as onions. New here: the Motherland Monument and an arch of steel bands.
+
+# The Old Kyiv Hill: Volodymyr's town
+- {id: tithes, name: Church of the Tithes, at: [50.45784, 30.51747], turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: onion, width: 32, depth: 40, height: 14, top: 30, domes: 9, dome: 8, gilt: silver, wall: red, apses: 3},
+   phases: [[996, 1240, whole], [1842, 1928, whole, {kind: domed, width: 26, depth: 38, height: 15, colour: yellow, dome: {diameter: 12, top: 34, surface: lead}}]],
+   built: "989 to 996 by Byzantine masters; a new church by Vasily Stasov on its site from 1828 to 1842",
+   text: "The first church of stone in Kyiv, built for Volodymyr after the baptism of Rus'. It collapsed when the Mongols took the city in 1240. Its foundations lie open beside the National Museum of History.", wiki: "Church_of_the_Tithes"}
+- {id: olga-palace, name: Olga's palace, at: [50.45810, 30.51660], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 30, depth: 18, height: 11, style: brick, roof: hip}, phases: [[960, 1240, whole]],
+   built: "the 10th century, by tradition for Princess Olga",
+   text: "A hall of stone of the princes, known from its foundations west of the Church of the Tithes. The chronicle tells of Olga's stone hall on the hill.", wiki: "Olga_of_Kiev"}
+- {id: history-museum, name: National Museum of History of Ukraine, osm: w62818443, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster}, phases: [[1939, now, whole]], built: "1937 to 1939, by Joseph Karakis, for an art school",
+   text: "The national museum of history, on the hill where Volodymyr's town stood. Finds from Kyiv's excavations are shown here.", wiki: "National_Museum_of_the_History_of_Ukraine"}
+- {id: st-andrew, name: "St Andrew's Church", osm: w63112440, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 30, height: 18, cross: true, porticos: 0, colour: blue, dome: {diameter: 12, top: 50, surface: green}, corners: {diameter: 5, top: 36, surface: green}},
+   phases: [[1754, now, whole]], built: "1747 to 1754, to plans by Bartolomeo Rastrelli",
+   text: "A Baroque church on the edge of the hill above Podil, where by legend the apostle Andrew set up a cross. Andriivskyi Descent winds down beside it.", wiki: "St_Andrew%27s_Church,_Kyiv"}
+- {id: richards-castle, name: "Richard's Castle", osm: w113142360, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, towers: [{at: [0, 0], side: 6, height: 24}]}, phases: [[1904, now, whole]], built: "1902 to 1904",
+   text: "A house of flats in the form of a Gothic castle on Andriivskyi Descent, named after a story that it was copied from Richard the Lionheart's.", wiki: "Andriivskyi_Descent"}
+- {id: olga-monument, name: Monument to Princess Olga, osm: w1035193028, turn: 120, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1911, 1919, whole], [1996, now, whole]], built: "1911, by Ivan Kavaleridze; taken down in 1919 and set up again in 1996",
+   text: "Olga stands between the apostle Andrew and the brothers Cyril and Methodius, on the square before St Michael's.", wiki: "Saint_Michael%27s_Square"}
+
+# St Michael's and Yaroslav's town
+- {id: st-michael, name: "St Michael's Golden-Domed Monastery", osm: w27830307, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 30, depth: 40, height: 18, top: 46, domes: 5, dome: 10, gilt: gold, wall: blue, apses: 3},
+   phases: [[1113, 1712, whole, {kind: onion, width: 22, depth: 30, height: 14, top: 30, domes: 1, dome: 9, gilt: gold, wall: red, apses: 3}],
+            [1720, 1936, whole, {kind: onion, width: 30, depth: 40, height: 18, top: 46, domes: 5, dome: 10, gilt: gold, wall: white, apses: 3}], [1999, now, whole]],
+   built: "1108 to 1113 for Prince Sviatopolk II, rebuilt in the Baroque in the early 18th century, pulled down in 1936 and built again from 1997 to 1999",
+   text: "The first church in Kyiv with a gilded dome, which gave the monastery its name. The Soviet government pulled it down in 1936. Its rebuilding was one of the first works of independent Ukraine.", wiki: "St._Michael%27s_Golden-Domed_Monastery"}
+- {id: st-michael-belfry, name: "St Michael's Bell Tower", at: [50.45520, 30.52240], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: belfry, side: 14, height: 48, tiers: 3, gilt: gold}, phases: [[1719, 1934, whole], [1998, now, whole]],
+   built: "1716 to 1719, pulled down in 1934 and rebuilt in 1998",
+   text: "The gate tower of the monastery, facing Mykhailivska Square and St Sophia across it.", wiki: "St._Michael%27s_Golden-Domed_Monastery"}
+- {id: st-michael-refectory, name: "Refectory of St John the Divine", osm: w53264541, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 36, height: 9, top: 20, domes: 1, gilt: gold, wall: blue, apses: 1}, phases: [[1713, now, whole]], built: "1713",
+   text: "The monks' dining hall with its church, one of the few buildings of the monastery the Soviet demolition left standing.", wiki: "St._Michael%27s_Golden-Domed_Monastery"}
+- {id: st-sophia, name: Saint Sophia Cathedral, osm: w27830282, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 54, depth: 42, height: 16, top: 37, domes: 9, dome: 10, gilt: gold, wall: white, apses: 5},
+   phases: [[1037, 1700, whole, {kind: onion, width: 54, depth: 42, height: 14, top: 30, domes: 9, dome: 9, gilt: silver, wall: red, apses: 5}], [1707, now, whole]],
+   built: "founded in 1011 or 1037; given its Baroque look under Petro Mohyla and Ivan Mazepa in the 17th century",
+   text: "The cathedral of Rus', with mosaics and frescoes of the 11th century inside. It had 13 domes, and the Baroque rebuilding raised its galleries and added more. Yaroslav the Wise is buried here.", wiki: "Saint_Sophia_Cathedral,_Kyiv"}
+- {id: st-sophia-belfry, name: "Bell Tower of St Sophia", osm: w27830522, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: belfry, side: 15, height: 76, tiers: 4, gilt: gold},
+   phases: [[1706, 1852, whole, {kind: belfry, side: 15, height: 58, tiers: 3, gilt: gold}], [1852, now, whole]],
+   built: "1699 to 1706, its fourth tier added in 1852",
+   text: "The gate tower of the cathedral's precinct, 76 metres high, facing Sofiivska Square.", wiki: "Saint_Sophia_Cathedral,_Kyiv"}
+- {id: metropolitan-house, name: "House of the Metropolitan", osm: w50847373, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: lead}, phases: [[1748, now, whole]], built: "1722 to 1748",
+   text: "The home of the metropolitans of Kyiv inside the precinct of St Sophia.", wiki: "Saint_Sophia_Cathedral,_Kyiv"}
+- {id: sophia-refectory, name: "Refectory of St Sophia", osm: w118190507, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 38, height: 10, top: 21, domes: 1, gilt: green, wall: white, apses: 1}, phases: [[1730, now, whole]], built: "1722 to 1730",
+   text: "The monks' warm church and dining hall, south of the cathedral.", wiki: "Saint_Sophia_Cathedral,_Kyiv"}
+- {id: zaborovsky-gate, name: Zaborovsky Gate, at: [50.45267, 30.51268], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 4, height: 11, openings: 1}, phases: [[1746, now, whole]], built: "1746, by Johann Gottfried Schädel",
+   text: "The western gate of the precinct of St Sophia, named after Metropolitan Raphael Zaborovsky, rich with Baroque stucco.", wiki: "Saint_Sophia_Cathedral,_Kyiv"}
+- {id: golden-gate, name: Golden Gate, osm: w27830130, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 24, depth: 22, height: 17, top: 31, domes: 1, dome: 6, gilt: gold, wall: red, apses: 0},
+   phases: [[1037, 1240, whole], [1240, 1982, whole, {kind: monument, width: 24, depth: 22, height: 9}], [1982, now, whole]],
+   built: "1037; its ruins covered by a pavilion that shows its supposed look in 1982",
+   text: "The main gate in Yaroslav's ramparts, with the Church of the Annunciation over its passage. Two walls of the ruin stand inside the pavilion.", wiki: "Golden_Gate,_Kyiv"}
+- {id: khmelnytsky, name: "Bohdan Khmelnytsky Monument", at: [50.45370, 30.51660], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1888, now, whole]], built: "1888, by Mikhail Mikeshin",
+   text: "The hetman on horseback, his mace pointing north-east, in the middle of Sofiivska Square.", wiki: "Bohdan_Khmelnytsky_Monument,_Kyiv"}
+- {id: teachers-house, name: "Teacher's House", osm: r51873, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster}, phases: [[1911, now, whole]], built: "1909 to 1911, as the Pedagogical Museum",
+   text: "The Central Rada of the Ukrainian People's Republic met under its glass dome in 1917 and 1918.", wiki: "Central_Rada"}
+- {id: st-volodymyr-cathedral, name: "St Volodymyr's Cathedral", osm: w43383147, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 28, depth: 48, height: 22, top: 49, domes: 5, dome: 11, gilt: gold, wall: plaster, apses: 3},
+   phases: [[1882, now, whole]], built: "1862 to 1882, consecrated in 1896",
+   text: "A cathedral in the Byzantine style for the 900 years of the baptism of Rus', with paintings by Viktor Vasnetsov and Mikhail Nesterov inside.", wiki: "St_Volodymyr%27s_Cathedral"}
+- {id: red-building, name: Red Building of the University, osm: r31531, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: lead}, phases: [[1843, now, whole]], built: "1837 to 1843, by Vincenzo Beretti",
+   text: "The main building of the university founded in 1834, painted red. It is said that Nicholas I ordered the colour.", wiki: "Taras_Shevchenko_National_University_of_Kyiv"}
+- {id: opera, name: National Opera of Ukraine, osm: w27830097, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead}, phases: [[1901, now, whole]], built: "1898 to 1901, by Victor Schröter",
+   text: "The opera house of Kyiv. The prime minister Pyotr Stolypin was shot here during a performance in 1911.", wiki: "National_Opera_of_Ukraine"}
+- {id: kenesa, name: Karaite Kenesa, osm: w143286283, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster}, phases: [[1902, now, whole]], built: "1898 to 1902, by Władysław Horodecki",
+   text: "The prayer house of the Karaite community, in a Moorish style. It is the House of Actors now.", wiki: "Karaite_Kenesa_(Kyiv)"}
+- {id: shevchenko-monument, name: Taras Shevchenko Monument, at: [50.44310, 30.51370], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1939, now, whole]], built: "1939, by Matvey Manizer",
+   text: "The poet faces the Red Building across the park named after him, set up for the 125th year of his birth.", wiki: "Taras_Shevchenko_Park"}
+- {id: khanenko, name: Khanenko Museum, osm: w45895488, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster}, phases: [[1888, now, whole]], built: "1882 to 1888",
+   text: "The collectors left their mansion and their European and Asian art to the city.", wiki: "Khanenko_Museum"}
+- {id: volodymyr-monument, name: Monument to Volodymyr the Great, at: [50.45660, 30.52650], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 20}, phases: [[1853, now, whole]], built: "1853, by Vasily Demut-Malinovsky and Peter Clodt",
+   text: "The prince holds his cross over the Dnieper, where he had the people of Kyiv baptised, from a terrace of Volodymyr Hill.", wiki: "Monument_to_Prince_Volodymyr"}
+- {id: magdeburg-column, name: Monument to the Magdeburg Rights, at: [50.45960, 30.52790], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: column, height: 18, diameter: 3}, phases: [[1808, now, whole]], built: "1802 to 1808, by Andrey Melensky",
+   text: "A column on a pavilion by the river, for the town's rights of self-government, which it held from the 15th century until 1835.", wiki: "Monument_to_Magdeburg_Rights_(Kyiv)"}
+- {id: friendship-arch, name: Arch of Freedom of the Ukrainian People, earlier: ["People's Friendship Arch", 2022], osm: w23692782, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rainbow, width: 50, depth: 4, height: 25}, phases: [[1982, now, whole]], built: "1982",
+   text: "A metal arch above the Dnieper, opened on 7 November 1982 for the 60 years of the Soviet Union and the union of Ukraine with Russia in 1654. Its sculpture was taken down in 2022, and the arch was renamed.", wiki: "People%27s_Friendship_Arch"}
+- {id: ukrainian-house, name: Ukrainian House, osm: w27830362, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble}, phases: [[1982, now, whole]], built: "1978 to 1982, as the Lenin Museum",
+   text: "Built as a museum of Lenin on European Square, it has been a hall for exhibitions and meetings since 1993.", wiki: "Ukrainian_House"}
+- {id: art-museum, name: National Art Museum of Ukraine, osm: w62805191, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster}, phases: [[1899, now, whole]], built: "1897 to 1899, by Petro Boitsov and Władysław Horodecki",
+   text: "The city's museum of art, with a portico of six columns and lions on its steps.", wiki: "National_Art_Museum_of_Ukraine"}
+
+# Khreshchatyk and Maidan
+- {id: city-duma, name: Kyiv City Duma, at: [50.44985, 30.52380], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 48, depth: 26, height: 16, colour: white, roof: iron, spires: [{at: [50.44990, 30.52380], side: 8, height: 16, top: 45}]},
+   phases: [[1878, 1941, whole]], built: "1874 to 1878, by Alexander Schille",
+   text: "The city hall, on the square at the end of Khreshchatyk, with a tower crowned by a figure of Archangel Michael. It burned in the war.", wiki: "Maidan_Nezalezhnosti"}
+- {id: ginzburg-house, name: Ginzburg House, at: [50.44860, 30.52725], turn: 300, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 38, depth: 52, height: 67, style: plaster}, phases: [[1912, 1941, whole]], built: "1910 to 1912, for the builder Lev Ginzburg",
+   text: "A house of flats of up to 12 storeys and 67 metres, Kyiv's first skyscraper. The retreating Soviet NKVD blew it up on 24 September 1941, and the Hotel Ukraine stands in its place.", wiki: "Ginsburg_Skyscraper"}
+- {id: hotel-ukraine, name: Hotel Ukraine, osm: w30643028, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 64, wall: plaster}, phases: [[1961, now, whole]], built: "1954 to 1961, as the Hotel Moskva",
+   text: "A tall hotel with a spire above Maidan, renamed in 2001.", wiki: "Hotel_Ukraine"}
+- {id: independence-monument, name: Independence Monument, at: [50.45008, 30.52420], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: column, height: 61, diameter: 3.2}, phases: [[2001, now, whole]], built: "2001, by Anatoliy Kushch",
+   text: "A white column with the figure of a woman holding a branch of guelder rose, for ten years of independence.", wiki: "Independence_Monument_(Ukraine)"}
+- {id: trade-unions, name: Trade Unions Building, osm: w260794544, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 36, wall: concrete}, phases: [[1980, now, whole]], built: "1980, burned on 18 February 2014 and repaired",
+   text: "The protesters of the Maidan made it their headquarters in the winter of 2013 and 2014, until fire gutted it.", wiki: "Trade_Unions_Building_(Kyiv)"}
+- {id: city-council, name: Kyiv City Council, osm: w27830597, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 36, wall: plaster, towers: [{at: [0, 0], side: 8, height: 58}]}, phases: [[1957, now, whole]], built: "1952 to 1957",
+   text: "The city's government sits in this house of the post-war Khreshchatyk, with a clock tower.", wiki: "Khreshchatyk"}
+- {id: head-post-office, name: Head Post Office, osm: w173607149, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster}, phases: [[1958, now, whole]], built: "1956 to 1958",
+   text: "The post office at the corner of Maidan, part of the rebuilding of Khreshchatyk after the war.", wiki: "Khreshchatyk"}
+- {id: bessarabka, name: Bessarabskyi Market, osm: w152028455, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead}, phases: [[1912, now, whole]], built: "1910 to 1912, by Henryk Julian Gay",
+   text: "A covered market at the southern end of Khreshchatyk, on Bessarabska Square.", wiki: "Bessarabskyi_Market"}
+- {id: brodsky-synagogue, name: Brodsky Synagogue, osm: w45590766, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster}, phases: [[1898, now, whole]], built: "1897 to 1898, paid for by Lazar Brodsky",
+   text: "A synagogue of the sugar magnate Lazar Brodsky. It was a puppet theatre in Soviet times and a synagogue again from 1997.", wiki: "Brodsky_Synagogue"}
+- {id: franko-theatre, name: Ivan Franko Theatre, osm: w23707880, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster}, phases: [[1898, now, whole]], built: "1897 to 1898",
+   text: "A theatre in Lypky, home of the Ivan Franko National Drama Theatre since 1926.", wiki: "Ivan_Franko_National_Academic_Drama_Theater"}
+- {id: st-alexander, name: "St Alexander's Church", osm: w27830495, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 42, height: 16, porticos: 1, colour: white, dome: {diameter: 12, top: 34, surface: lead}},
+   phases: [[1842, now, whole]], built: "1817 to 1842",
+   text: "The oldest Roman Catholic church of Kyiv, on the slope below the Upper Town. It was a planetarium in Soviet times.", wiki: "St._Alexander%27s_Church,_Kyiv"}
+- {id: october-palace, name: October Palace, osm: w62805186, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster}, phases: [[1842, 1941, whole], [1957, now, whole]], built: "1838 to 1842 as the Institute for Noble Maidens, rebuilt after the war",
+   text: "A school for girls of the nobility above Maidan, later the seat of the NKVD, which killed thousands in its cellars. It is a hall for concerts now.", wiki: "October_Palace"}
+- {id: parliamentary-library, name: National Parliamentary Library, osm: w46974595, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster}, phases: [[1906, now, whole]], built: "1905 to 1906, as the Merchants' Assembly",
+   text: "The hall of the merchants of Kyiv on European Square, now the library of Ukraine's parliament.", wiki: "Yaroslav_Mudryi_National_Library_of_Ukraine"}
+
+# Pechersk and Lypky
+- {id: mariinskyi, name: Mariinskyi Palace, osm: r15053407, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 14, colour: blue, roof: green, storey: 6},
+   phases: [[1752, 1819, whole], [1870, now, whole]], built: "1744 to 1752, to plans by Bartolomeo Rastrelli; burned in the early 19th century and rebuilt in 1870",
+   text: "A palace of Empress Elizabeth above the Dnieper. The president of Ukraine receives guests of state here.", wiki: "Mariinskyi_Palace"}
+- {id: verkhovna-rada, name: Verkhovna Rada building, osm: r2530104, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster}, phases: [[1939, now, whole]], built: "1936 to 1939, by Volodymyr Zabolotnyi",
+   text: "The house of Ukraine's parliament, with a glass dome over its hall. It declared independence here on 24 August 1991.", wiki: "Verkhovna_Rada_building"}
+- {id: cabinet, name: Government Building, osm: w963009179, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: plaster}, phases: [[1938, now, whole]], built: "1936 to 1938, by Ivan Fomin and Pavel Abrosimov",
+   text: "The seat of the Cabinet of Ministers, built for the government of Soviet Ukraine when the capital moved to Kyiv. A Russian drone hit it in September 2025.", wiki: "Government_Building,_Kyiv"}
+- {id: presidential-office, name: Office of the President, osm: r372701, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster}, phases: [[1939, now, whole]], built: "1936 to 1939, by Serhiy Hryhoriev",
+   text: "Built for the military district of Kyiv, then the Central Committee of the Communist Party of Ukraine. The president's office has been here since 1991.", wiki: "Office_of_the_President_of_Ukraine"}
+- {id: arsenal, name: Kyiv Arsenal, osm: r8818397, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick}, phases: [[1803, now, whole]], built: "to plans of 1798 by Karl Johann Shpekle",
+   text: "The arsenal of the fortress. Its workers rose against the Central Rada in January 1918. It is a hall for art now.", wiki: "Mystetskyi_Arsenal_National_Art_and_Culture_Museum_Complex"}
+- {id: kosyi-kaponir, name: Kosyi Kaponir, osm: w152206456, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick}, phases: [[1850, now, whole]], built: "1844 to 1850",
+   text: "A part of the walls of the New Kyiv Fortress, later its prison. The members of the plot to kill Alexander II were held here.", wiki: "Kyiv_Fortress"}
+- {id: eternal-glory, name: Tomb of the Unknown Soldier, at: [50.43990, 30.55180], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 27}, phases: [[1957, now, whole]], built: "1957",
+   text: "An obelisk over the eternal flame in the Park of Eternal Glory, for those killed in the Second World War.", wiki: "Park_of_Eternal_Glory"}
+- {id: askold-grave, name: "Askold's Grave", osm: w43022885, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 14, height: 16, dome: 6}, phases: [[1810, now, whole]], built: "1810, by Andrey Melensky",
+   text: "A round church in a park above the Dnieper, where by legend Askold, ruler of Kyiv, was buried in 882.", wiki: "Askold%27s_Grave"}
+- {id: palace-of-sports, name: Palace of Sports, osm: r2221907, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: glass}, phases: [[1960, now, whole]], built: "1958 to 1960",
+   text: "A hall for sports and concerts for 7,000 people, which held the Eurovision Song Contest of 2005.", wiki: "Palace_of_Sports,_Kyiv"}
+- {id: olympic-stadium, name: Olympic Stadium, osm: r1641145, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 260, width: 210, height: 48, field: [105, 68], roof: true},
+   phases: [[1923, 1941, whole, {kind: stadium, length: 200, width: 150, height: 6, field: [105, 68]}], [1941, 1967, whole, {kind: stadium, length: 260, width: 200, height: 18, field: [105, 68]}],
+            [1968, 2011, whole, {kind: stadium, length: 270, width: 215, height: 30, field: [105, 68]}], [2011, now, whole]],
+   built: "1923, rebuilt in 1941, raised in 1966 to 1968 and roofed in 2008 to 2011",
+   text: "The national stadium. It was to open as the Republican Stadium on 22 June 1941, the day Germany attacked. The final of Euro 2012 was played here.", wiki: "Olympic_Stadium_(Kyiv)"}
+- {id: palace-ukraina, name: Palace Ukraina, osm: w30919864, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete}, phases: [[1970, now, whole]], built: "1970",
+   text: "The largest concert hall of Ukraine, with about 3,700 seats.", wiki: "National_Palace_of_Arts_%22Ukraina%22"}
+- {id: st-nicholas-cathedral, name: "St Nicholas Roman Catholic Cathedral", osm: w52572573, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 56, height: 24, towers: [60, 60]}, phases: [[1909, now, whole]], built: "1899 to 1909, by Stanisław Wolski and Władysław Horodecki",
+   text: "A church of the Gothic Revival with two spires on Velyka Vasylkivska. It is also a hall for organ music.", wiki: "St._Nicholas_Roman_Catholic_Church,_Kyiv"}
+- {id: parus, name: Parus, osm: w23648473, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 130, wall: glass}, phases: [[2007, now, whole]], built: "2007",
+   text: "A tower of offices on Europe Square of the Lybid, named for its shape like a sail.", wiki: "Parus_Business_Centre"}
+- {id: gulliver, name: Gulliver, osm: w272607734, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 44, depth: 30, height: 141, form: blade}, phases: [[2013, now, whole]], built: "finished in 2013",
+   text: "A tower of offices over a shopping centre at Sportyvna Square.", wiki: "Gulliver_(building)"}
+- {id: railway-station, name: Central Railway Station, osm: w182584465, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster}, phases: [[1932, now, whole]], built: "1927 to 1932, by Oleksandr Verbytskyi",
+   text: "The main station of Kyiv, in the style of the Ukrainian Baroque. The first railway came to Kyiv in 1870.", wiki: "Kyiv-Pasazhyrskyi_railway_station"}
+- {id: polytechnic, name: Kyiv Polytechnic Institute, osm: r189398, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick}, phases: [[1902, now, whole]], built: "1898 to 1902",
+   text: "The main building of the Polytechnic, among the woods of Shuliavka. Igor Sikorsky and Sergei Korolev studied here.", wiki: "Kyiv_Polytechnic_Institute"}
+
+# The Lavra
+- {id: dormition-lavra, name: Dormition Cathedral of the Lavra, osm: r9395269, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: onion, width: 34, depth: 42, height: 20, top: 46, domes: 9, dome: 11, gilt: gold, wall: white, apses: 3},
+   phases: [[1078, 1718, whole, {kind: onion, width: 26, depth: 36, height: 14, top: 30, domes: 1, dome: 10, gilt: gold, wall: white, apses: 3}], [1729, 1941, whole], [2000, now, whole]],
+   built: "1073 to 1078, rebuilt in the Baroque after the fire of 1718, blown up in 1941 and rebuilt from 1998 to 2000",
+   text: "The main church of the Monastery of the Caves. It was blown up on 3 November 1941, during the German occupation, and rebuilt to its Baroque look. Russian drones set it on fire in June 2026.", wiki: "Dormition_Cathedral,_Kyiv_Pechersk_Lavra"}
+- {id: lavra-belfry, name: Great Lavra Bell Tower, osm: w81247740, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: belfry, side: 29, height: 96, tiers: 4, gilt: gold}, phases: [[1745, now, whole]], built: "1731 to 1745, by Johann Gottfried Schädel",
+   text: "The tallest bell tower of its time in the Russian Empire, at 96.5 metres, on the highest ground of the monastery.", wiki: "Great_Lavra_Bell_Tower"}
+- {id: trinity-gate, name: Holy Trinity Gate Church, at: [50.43590, 30.55470], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 18, height: 14, top: 30, domes: 1, dome: 7, gilt: gold, wall: white, apses: 1}, phases: [[1108, now, whole]],
+   built: "1106 to 1108, its Baroque look of the 1720s",
+   text: "The church over the main gate of the Lavra, built for Prince Sviatoslav-Mykola, who became a monk here.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: refectory-lavra, name: Refectory Church of the Lavra, osm: r9395265, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 30, depth: 32, height: 13, porticos: 0, colour: white, dome: {diameter: 20, top: 38, surface: lead}}, phases: [[1895, now, whole]],
+   built: "1893 to 1895, by Vladimir Nikolaev",
+   text: "A church under a wide dome, built with the monks' dining hall beside the Dormition Cathedral.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: all-saints, name: All Saints Church over the Economic Gate, osm: w81247795, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 18, height: 18, top: 36, domes: 5, dome: 6, gilt: gold, wall: white, apses: 1}, phases: [[1698, now, whole]],
+   built: "1696 to 1698, paid for by Hetman Ivan Mazepa",
+   text: "A church of the Cossack Baroque over the gate through which the monastery's carts came and went.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: berestove, name: Church of the Saviour at Berestove, osm: w81247755, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 18, depth: 28, height: 12, top: 30, domes: 5, dome: 6, gilt: green, wall: white, apses: 3},
+   phases: [[1125, 1643, whole, {kind: onion, width: 16, depth: 26, height: 12, top: 26, domes: 1, gilt: silver, wall: red, apses: 3}], [1643, now, whole]],
+   built: "about 1113 to 1125, rebuilt by Petro Mohyla in 1640 to 1643",
+   text: "The church of the princes' country village of Berestove. Yuri Dolgoruky, founder of Moscow, was buried here.", wiki: "Church_of_the_Saviour_at_Berestove"}
+- {id: near-caves-belfry, name: Bell Tower of the Near Caves, osm: w81247777, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: belfry, side: 10, height: 41, tiers: 3, gilt: gold}, phases: [[1763, now, whole]], built: "1759 to 1763",
+   text: "A bell tower above the entrance to the Near Caves, where the monastery's saints lie.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: far-caves-belfry, name: Bell Tower of the Far Caves, osm: w81247824, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: belfry, side: 10, height: 40, tiers: 3, gilt: gold}, phases: [[1761, now, whole]], built: "1754 to 1761, by Stepan Kovnir",
+   text: "A bell tower at the Far Caves, the oldest part of the monastery, where Anthony and Theodosius dug their cells.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: nativity-far-caves, name: Church of the Nativity of the Virgin, osm: w81247754, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 22, height: 12, top: 26, domes: 1, gilt: gold, wall: white, apses: 1}, phases: [[1696, now, whole]], built: "1696",
+   text: "A church of the Cossack Baroque at the Far Caves, paid for by a colonel of Kyiv.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: exaltation-near-caves, name: Church of the Exaltation of the Cross, osm: w81247857, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 22, height: 11, top: 24, domes: 1, gilt: gold, wall: white, apses: 1}, phases: [[1700, now, whole]], built: "1700",
+   text: "A church at the Near Caves, of the time of Hetman Mazepa.", wiki: "Kyiv_Pechersk_Lavra"}
+- {id: motherland, name: Motherland Monument, at: [50.42660, 30.56310], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: motherland, width: 50, depth: 40, height: 102, base: 40}, phases: [[1981, now, whole]], built: "opened on 9 May 1981, first drawn by Yevgeny Vuchetich",
+   text: "A woman of steel 62 metres tall with sword and shield, on the museum of the Second World War. The Soviet arms on her shield were replaced by the trident of Ukraine in 2023.", wiki: "Mother_Ukraine"}
+- {id: founders-monument, name: Monument to the Founders of Kyiv, at: [50.43140, 30.56680], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1982, now, whole]], built: "1982, for the 1,500 years of the city",
+   text: "A boat with Kyi, Shchek, Khoryv and their sister Lybid, in a park by the Dnieper.", wiki: "Kyi,_Shchek_and_Khoryv"}
+- {id: vydubychi-st-george, name: "St George's Cathedral of Vydubychi", osm: w220770815, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 30, height: 16, top: 34, domes: 5, dome: 7, gilt: green, wall: white, apses: 3}, phases: [[1701, now, whole]],
+   built: "1696 to 1701", text: "The main church of the Vydubychi Monastery, below the hills by the Dnieper.", wiki: "Vydubychi_Monastery"}
+- {id: vydubychi-st-michael, name: "St Michael's Church of Vydubychi", osm: w136288562, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 22, height: 12, top: 26, domes: 1, gilt: green, wall: white, apses: 1},
+   phases: [[1088, 1767, whole, {kind: onion, width: 14, depth: 30, height: 12, top: 26, domes: 1, gilt: silver, wall: red, apses: 1}], [1769, now, whole]],
+   built: "the 1070s and 1080s for Prince Vsevolod, partly rebuilt in the 1760s",
+   text: "The monastery's first church, built for the son of Yaroslav the Wise, on the bank below the hills.", wiki: "Vydubychi_Monastery"}
+- {id: vydubychi-belfry, name: Bell Tower of Vydubychi, at: [50.41640, 30.56820], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: belfry, side: 9, height: 40, tiers: 3, gilt: green}, phases: [[1733, now, whole]], built: "1727 to 1733",
+   text: "The bell tower of the Vydubychi Monastery.", wiki: "Vydubychi_Monastery"}
+
+# Podil
+- {id: kontraktovyi-dim, name: Contract House, osm: w45444046, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster}, phases: [[1817, now, whole]], built: "1815 to 1817, by William Hastie",
+   text: "The hall of the yearly fair of contracts, where landowners and merchants made their deals. The square was named after it.", wiki: "Square_of_Contracts_(Kyiv)"}
+- {id: gostynyi-dvir, name: Gostynyi Dvir, osm: r179506, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster}, phases: [[1828, now, whole]], built: "1809 to 1828, by Luigi Rusca",
+   text: "The merchants' arcade on Kontraktova Square, rebuilt in the 1980s.", wiki: "Square_of_Contracts_(Kyiv)"}
+- {id: mohyla-academy, name: Old Academic Building of the Kyiv-Mohyla Academy, osm: w45513954, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: lead}, phases: [[1740, now, whole]], built: "1703 to 1740, begun with Hetman Mazepa's money",
+   text: "The academy founded by Petro Mohyla in 1632, where the Cossack elite and many clergy of the empire studied. It is a university again since 1991.", wiki: "National_University_of_Kyiv-Mohyla_Academy"}
+- {id: brotherhood-epiphany, name: Epiphany Cathedral of the Brotherhood Monastery, at: [50.46480, 30.52150], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: onion, width: 24, depth: 34, height: 16, top: 36, domes: 5, dome: 8, gilt: gold, wall: white, apses: 3}, phases: [[1693, 1935, whole]],
+   built: "the 1690s, by Osip Startsev for Hetman Mazepa",
+   text: "The cathedral of the monastery of the Orthodox brotherhood beside its school. The Soviet authorities pulled it down in 1935.", wiki: "Brotherhood_Monastery"}
+- {id: pyrohoshcha, name: Church of the Mother of God Pyrohoshcha, osm: w46606233, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 22, height: 13, top: 27, domes: 1, dome: 7, gilt: gold, wall: white, apses: 3}, phases: [[1136, 1935, whole], [1998, now, whole]],
+   built: "1132 to 1136, pulled down in 1935 and built again in 1997 and 1998",
+   text: "The church of the market square of Podil, named in the Tale of Igor's Campaign. It was rebuilt on its old foundations.", wiki: "Pyrohoshcha_Church"}
+- {id: florivsky, name: Ascension Church of the Florivsky Convent, osm: w46606228, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 24, height: 12, top: 26, domes: 1, gilt: green, wall: white, apses: 1}, phases: [[1732, now, whole]], built: "1722 to 1732",
+   text: "The church of a convent of nuns that has lived under the Castle Hill since the 16th century.", wiki: "Ascension_Convent_(Kyiv)"}
+- {id: nicholas-naberezhnyi, name: St Nicholas Naberezhnyi Church, osm: w160337016, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 16, depth: 24, height: 12, top: 26, domes: 1, gilt: green, wall: white, apses: 1, belfry: {at: [0, 18], side: 7, height: 24}}, phases: [[1775, now, whole]],
+   built: "1772 to 1775, by Ivan Hryhorovych-Barsky",
+   text: "A church of the boatmen and merchants on the river bank of Podil.", wiki: "Ivan_Grigorovich-Barsky"}
+- {id: nicholas-prytysk, name: St Nicholas Prytysk Church, osm: w44755985, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 14, depth: 24, height: 11, top: 24, domes: 1, gilt: green, wall: white, apses: 1}, phases: [[1707, now, whole]], built: "rebuilt in stone from 1695 to 1707",
+   text: "One of the few buildings of Podil that the fire of 1811 left standing.", wiki: "Podil"}
+- {id: samson-fountain, name: Samson Fountain, at: [50.46455, 30.51700], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 6, height: 9, dome: 2}, phases: [[1749, 1934, whole], [1982, now, whole]], built: "1748 and 1749, by Ivan Hryhorovych-Barsky; destroyed in 1934 and rebuilt in 1982",
+   text: "A pavilion over the first water main of Podil, with Samson tearing open the lion's jaws on its top.", wiki: "Square_of_Contracts_(Kyiv)"}
+- {id: magistrate, name: Town Hall of Podil, at: [50.46420, 30.51600], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 30, depth: 16, height: 12, colour: white, roof: red, spires: [{at: [50.46420, 30.51600], side: 6, height: 12, top: 30}]},
+   phases: [[1697, 1811, whole]], built: "1697, burned in the fire of 1811",
+   text: "The house of the council of the self-governing town, with a clock and the figure of Archangel Michael on its tower.", wiki: "Square_of_Contracts_(Kyiv)"}
+- {id: choral-synagogue, name: Great Choral Synagogue, osm: w40948330, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster}, phases: [[1895, now, whole]], built: "1895",
+   text: "The synagogue of Podil, built for the Rozenberg family. The chief rabbi of Kyiv and Ukraine leads it.", wiki: "Great_Choral_Synagogue_(Kyiv)"}
+- {id: river-port, name: Kyiv River Port, osm: w27818316, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster}, phases: [[1961, now, whole]], built: "1953 to 1961",
+   text: "The terminal of the boats on the Dnieper, at Poshtova Square.", wiki: "Kyiv_River_Port"}
+- {id: kyrylivska, name: "St Cyril's Church", at: [50.48310, 30.47190], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: onion, width: 20, depth: 28, height: 14, top: 32, domes: 5, dome: 7, gilt: green, wall: white, apses: 3},
+   phases: [[1146, 1748, whole, {kind: onion, width: 20, depth: 28, height: 13, top: 27, domes: 1, gilt: silver, wall: red, apses: 3}], [1760, now, whole]],
+   built: "about 1140 to 1146 for Prince Vsevolod Olgovich, its Baroque look of the 1750s",
+   text: "The church of a monastery of the princes of Chernihiv on the hills north of Podil. Mikhail Vrubel painted some of its walls in the 1880s.", wiki: "St._Cyril%27s_Monastery,_Kyiv"}
+- {id: babyn-yar, name: Monument at Babyn Yar, at: [50.47150, 30.44890], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 15}, phases: [[1976, now, whole]], built: "1976",
+   text: "The ravine where German forces and their helpers shot 33,771 Jews on 29 and 30 September 1941, and later tens of thousands of Roma, prisoners of war and others. The Soviet monument named no Jews; the menorah nearby was set up in 1991.", wiki: "Babi_Yar"}
+- {id: tv-tower, name: Kyiv TV Tower, osm: w983918616, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 30, height: 385}, phases: [[1973, now, whole]], built: "1968 to 1973",
+   text: "A tower of welded steel tubes 385 metres high, the tallest structure in Ukraine. A Russian missile hit its foot on 1 March 2022.", wiki: "Kyiv_TV_Tower"}
+
+# More of the 19th and 20th centuries
+- {id: house-chimaeras, name: House with Chimaeras, at: [50.44470, 30.53000], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 24, depth: 20, height: 20, style: plaster}, phases: [[1902, now, whole]], built: "1901 and 1902, by Władysław Horodecki for himself",
+   text: "The architect's own house on the edge of a ravine, covered with concrete animals and creatures of the hunt. It has three storeys on Bankova Street and six on the slope behind.", wiki: "House_with_Chimaeras"}
+- {id: national-bank, name: National Bank of Ukraine, osm: w62805198, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster}, phases: [[1905, now, whole]], built: "1902 to 1905, by Alexander Kobelev and Alexander Verbytsky",
+   text: "Built for the Kyiv office of the State Bank of the Russian Empire, in the style of a Florentine palace. Ukraine's central bank has its seat here.", wiki: "National_Bank_of_Ukraine"}
+- {id: hotel-dnipro, name: Hotel Dnipro, osm: w62805181, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 44, wall: concrete}, phases: [[1964, now, whole]], built: "1964",
+   text: "A hotel of 13 storeys on European Square, at the top of Khreshchatyk.", wiki: "European_Square_(Kyiv)"}
+- {id: salut, name: Hotel Salut, osm: w80722909, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 56, wall: concrete}, phases: [[1984, now, whole]], built: "1984, by Avraam Miletsky",
+   text: "A round hotel tower of 18 storeys at the edge of Pechersk, above the Park of Glory.", wiki: "Pechersk,_Kyiv"}
+- {id: dynamo-stadium, name: Dynamo Stadium, at: [50.45087, 30.53391], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 210, width: 160, height: 14, field: [105, 68]}, phases: [[1934, now, whole]], built: "1934, by Vasyl Osmak",
+   text: "The home ground of the football club Dynamo Kyiv, in the park above the Dnieper. It bears the name of its coach Valeriy Lobanovskyi.", wiki: "Valeriy_Lobanovskyi_Dynamo_Stadium"}
+- {id: lyadski-gate, name: Lyadski Gate, osm: w667916640, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 8, height: 9, openings: 1}, phases: [[2001, now, whole]], built: "2001, as a monument on the site of the gate",
+   text: "A gate in Yaroslav's ramparts stood here, where by the chronicle Batu's army broke into the city in 1240. The monument of 2001 carries the archangel Michael.", wiki: "Lach_Gates"}
+- {id: funicular, name: Kyiv Funicular, osm: w168923076, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster}, phases: [[1905, now, whole]], built: "1902 to 1905, renovated in 1928, 1958 and 1984",
+   text: "A funicular of 238 metres from the Upper Town down to Podil, built to carry people to St Michael's.", wiki: "Kyiv_Funicular"}
+- {id: st-catherine-lutheran, name: "St Catherine's Lutheran Church", osm: w47172482, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 26, height: 12, side: 6, top: 36, tip: spire}, phases: [[1857, now, whole]], built: "1855 to 1857",
+   text: "The church of Kyiv's Germans, in the quarter of Lypky. It was a museum and archive in Soviet times and was given back to the Lutherans in the 1990s.", wiki: "Lypky"}
+- {id: holodomor, name: Holodomor Memorial, at: [50.43830, 30.55410], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 30}, phases: [[2008, now, whole]], built: "2008",
+   text: "A white tower in the form of a candle, over a hall of memory for the millions who died in the famine of 1932 and 1933.", wiki: "National_Museum_of_the_Holodomor-Genocide"}
+
+# Monasteries of the outskirts and the left bank
+- {id: pokrovsky-st-nicholas, name: "St Nicholas Cathedral of the Pokrovsky Convent", osm: w139974078, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 36, depth: 44, height: 22, top: 50, domes: 5, dome: 12, gilt: gold, wall: white, apses: 3}, phases: [[1911, now, whole]],
+   built: "consecrated in 1911",
+   text: "The cathedral of a convent in Lukianivka, with fifteen domes.", wiki: "Pokrovsky_Nunnery"}
+- {id: kytaiv-trinity, name: Holy Trinity Church of Kytaiv, osm: w153538914, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: onion, width: 22, depth: 30, height: 14, top: 32, domes: 5, dome: 7, gilt: gold, wall: white, apses: 3}, phases: [[1767, now, whole]],
+   built: "1767, by Stepan Kovnir",
+   text: "The church of a hermitage in the woods south of the city, a dependency of the Lavra.", wiki: "Kytaiv"}
+- {id: patriarchal-cathedral, name: Patriarchal Cathedral of the Resurrection of Christ, osm: w133388569, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 44, depth: 52, height: 30, top: 62, domes: 1, dome: 20, gilt: gold, wall: white, apses: 3}, phases: [[2011, now, whole]],
+   built: "opened in 2011",
+   text: "The main church of the Ukrainian Greek Catholic Church, on the left bank by the Dnieper.", wiki: "Cathedral_of_the_Resurrection_of_Christ,_Kyiv"}
+- {id: chain-bridge, name: Chain Bridge, at: [50.44300, 30.56600], turn: 67, rank: 3, evidence: inferred, base: low,
+   shape: {kind: hanging, length: 400, side: 190, width: 16, deck: 12, height: 34}, phases: [[1853, 1920, whole]],
+   built: "1848 to 1853, by the engineer Charles Vignoles",
+   text: "The first permanent bridge over the Dnieper at Kyiv, hung on chains, 776 metres long. Polish troops blew it up as they withdrew in 1920. The Metro Bridge stands on its line.", wiki: "Nicholas_Chain_Bridge"}

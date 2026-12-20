@@ -61,6 +61,8 @@ export interface RegionIndex {
   states: string;
   /** Today's countries by ISO code: the middle of their land, and its width and height in kilometres. Null without a place. */
   countries: Record<string, [lon: number, lat: number, width: number, height: number] | null>;
+  /** The world region World at War lists each country under, such as "europe". Missing in releases before 2026-12-19. */
+  country_regions?: Record<string, string>;
   /** In order of birth. Each one's own file lies in the folder "commanders". */
   commanders: CommanderEntry[];
   /** The file of names.ts. */

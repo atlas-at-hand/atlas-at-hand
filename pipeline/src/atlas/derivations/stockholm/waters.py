@@ -35,15 +35,17 @@ CELL = 10.0
 LOW = 1.6
 
 
-def rise(year: float) -> float:
-    years, levels = zip(*RISE, strict=True)
+def rise(year: float, rises: tuple = RISE) -> float:
+    years, levels = zip(*rises, strict=True)
     return float(np.interp(year, years, levels))
 
 
 class Rising:
-    """Today's ground above the sea or the lake beside it, on a grid, to find the shore of any year."""
+    """Today's ground above the sea or the lake beside it, on a grid, to find the shore of any year. `rises` is the shore
+    displacement, Stockholm's unless a town elsewhere gives its own."""
 
-    def __init__(self, bare: ground.Ground, surface: ground.Ground, water: BaseGeometry):
+    def __init__(self, bare: ground.Ground, surface: ground.Ground, water: BaseGeometry, rises: tuple = RISE):
+        self.rises = rises
         cells = int(2 * place.HALF / CELL)
         x, y = ground.centres(place.HALF, cells)
         self.transform = Affine(CELL, 0, -place.HALF, 0, -CELL, place.HALF)
@@ -76,7 +78,7 @@ class Rising:
 
     def water(self, year: int) -> BaseGeometry:
         """The water of the sea and the lake before a year, where it reached from today's."""
-        under = (self.above < rise(year)) | self.wet
+        under = (self.above < rise(year, self.rises)) | self.wet
         labels, _ = ndimage.label(under)
         reached = np.isin(labels, np.unique(labels[self.wet]))
         # Close gaps of a cell on the grid rather than with buffers, which are slow on shores this long.
@@ -85,8 +87,9 @@ class Rising:
         return shapely.union_all(shapes).simplify(CELL * 0.4)
 
 
-def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising: Rising) -> shores.Waters:
-    """Today's water, and all water until each year in which something changed."""
+def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising: Rising, levels: tuple = YEARS) -> shores.Waters:
+    """Today's water, and all water until each year in which something changed. `levels` are the years between which the
+    shore is drawn from the heights, Stockholm's unless a town gives its own."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
@@ -101,13 +104,13 @@ def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising
     # Water that is gone, from a year until a year: lakes filled in and bays cut off.
     lost = [(place.year(e["from"]), place.year(e["to"]), _shapes(e, known)) for e in geography["lost"]]
     rising.close(shapely.union_all([s for _, s in dug] or [shapely.Polygon()]))
-    years = sorted((set(YEARS[1:]) | {y for y, _ in won} | {y for y, _ in dug} | {y for a, b, _ in lost for y in (a, b)}) - {place.NOW})
+    years = sorted((set(levels[1:]) | {y for y, _ in won} | {y for y, _ in dug} | {y for a, b, _ in lost for y in (a, b)}) - {place.NOW})
     risen = {}
     ages = []
     for until in years:
         year = until - 1
         # The level of the age's first year, as the water fell through it.
-        low = max((y for y in YEARS if y < until), default=None) if until <= YEARS[-1] else None
+        low = max((y for y in levels if y < until), default=None) if until <= levels[-1] else None
         if low is not None and low not in risen:
             risen[low] = rising.water(low)
         # Before 1850 the water of the age's level holds today's water too, less what was dug later, on the grid.

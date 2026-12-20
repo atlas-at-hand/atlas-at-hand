@@ -32,6 +32,7 @@ from atlas.derivations.cairo import mosques as cairo_mosques
 from atlas.derivations.cairo import river
 from atlas.derivations.mexico_city import lake
 from atlas.derivations.constantinople import mosques
+from atlas.derivations.agra import river as agra_river
 from atlas.derivations.delhi import mosques as delhi_mosques
 from atlas.derivations.delhi import river as yamuna
 from atlas.derivations.isfahan import fabric as isfahan_fabric
@@ -103,9 +104,32 @@ def test_every_landmark_has_what_the_page_needs(each):
         # Without it the page draws nothing of the church and says nothing.
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             assert shape["kind"] != "church" or "dome" not in shape or "along" in shape["dome"], e["id"]
+            landmarks.check_roof(shape, e["id"])
     # Those without an outline from OpenStreetMap can be made here. Wrong shapes, looks and phases raise.
     made, land, _ = landmarks.landmarks([e for e in entries if "osm" not in e], [], flat())
     assert len(land) == sum(len(m["phases"]) for m in made)
+
+
+def test_the_parts_of_a_landmark_lie_near_it(each):
+    # Towers, spires, domes, porches and paths are [latitude, longitude]. Written in metres they stand thousands of km away.
+    for e in place.content("landmarks"):
+        for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
+            if shape["kind"] == "bastions" and "trace" not in shape:
+                continue
+            if "at" in e:
+                landmarks.placed(shape, *place.spot(e["at"]), of=e["id"])
+            else:
+                # Without the outline from OpenStreetMap the place is unknown here, but the parts must lie on the city's
+                # ground. placed() checks the distance from the place when the city is derived.
+                landmarks.placed(shape, 0, 0, of=e["id"], near=place.HALF * 2**0.5)
+
+
+def test_a_part_written_in_metres_raises():
+    shape = {"kind": "fort", "wall": 8, "towers": [[-42, -42, 10, 11], [42, -42, 10, 11], [42, 42, 10, 11]]}
+    with pytest.raises(ValueError, match="camp: a part of its fort lies"):
+        landmarks.placed(shape, 0, 0, of="camp")
+    near = {**shape, "towers": [[place.ROME.lat + dy, place.ROME.lon + dx, 10, 11] for dy, dx in ((0, 0), (0.001, 0), (0, 0.001))]}
+    assert landmarks.reach(landmarks.placed(near, 0, 0)) == pytest.approx(111, abs=1)
 
 
 def test_phases_may_not_overlap():
@@ -121,6 +145,29 @@ def test_a_roof_rises_over_the_outline():
     court = block(0, 0, 100, size=40)
     court.shape = lots.courtyard(court.shape, 8)
     assert len(court.shape.interiors) == 1 and roofed(court, 0.4).roof == RING
+
+
+def test_a_pitched_roof_says_what_the_web_app_knows():
+    good = {"kind": "facade", "height": 20, "colour": "brick", "roof": {"kind": "gable", "pitch": 55, "colour": "copper", "gables": "stepped", "dormers": True}}
+    landmarks.check_roof(good, "castle")
+    landmarks.check_roof({**good, "roof": {"kind": "hipped", "colour": "#b4dec8", "rise": 9}}, "castle")
+    landmarks.check_roof({**good, "roof": "green"}, "castle")
+    wrong = [{"kind": "mansard"}, {"kind": "gable", "pitch": 85}, {"kind": "gable", "colour": "gold"}, {"kind": "gable", "gables": "curved"},
+             {"kind": "gable", "ridge": 3}, {"kind": "hipped", "rise": 0}]
+    for roof in wrong:
+        with pytest.raises(ValueError, match="castle: its roof is wrong"):
+            landmarks.check_roof({**good, "roof": roof}, "castle")
+    with pytest.raises(ValueError, match="a temple has no pitched roof"):
+        landmarks.check_roof({"kind": "temple", "roof": {"kind": "gable"}}, "castle")
+
+
+def test_the_name_of_a_landmark_stands_above_its_pitched_roof():
+    shape = {"kind": "facade", "height": 20, "colour": "brick", "roof": {"kind": "hipped", "pitch": 45}}
+    wing = shapely.box(-40, -6, 40, 6)
+    assert landmarks.roof_top(shape, wing) == pytest.approx(20.7 + 6, abs=0.3)
+    assert landmarks.roof_top({**shape, "roof": {"kind": "hipped", "rise": 3}}, wing) == pytest.approx(23.7)
+    assert landmarks.roof_top({**shape, "width": 30, "depth": 10}, None) == pytest.approx(25.7)
+    assert landmarks.roof_top({**shape, "roof": "iron"}, wing) == 0
 
 
 def test_lots_fill_a_block_without_overlap():
@@ -633,3 +680,37 @@ def test_a_city_with_silt_in_its_land_picture_draws_it():
         passes = any("silt=" in f.read_text() for f in (REPO / "pipeline/src/atlas/derivations" / city.id).rglob("*.py"))
         sets = re.search(r"^\s*silt:\s*1\b", (REPO / "web/src/city/grounds" / f"{city.id}.ts").read_text(), re.M) is not None
         assert passes == sets, city.id
+
+
+def test_the_fuller_yamuna_of_agra_stops_at_the_walls_on_its_bank():
+    with place.visit(place.AGRA):
+        geography = {"river": {"wider": 30, "until": 1874, "banks": []}}
+        water = shapely.box(-100, -2000, 100, 2000)
+        fort = shapely.box(100, -50, 300, 50)
+        waters = agra_river.waters(geography, water, water, fort)
+        (until, old), (later, now) = waters.ages
+        assert until == 1874 and later > until and now.equals(water)
+        assert old.contains(shapely.Point(115, 500)) and not old.intersects(fort)
+
+
+def test_heights_of_a_city_among_high_peaks_keep_its_river_and_its_peaks():
+    """Machu Picchu's ground spans 1,260 to 5,100 metres, more than 16 bits of 2 cm hold, so it stores steps of 6 cm."""
+    city = place.MACHU_PICCHU
+    with place.visit(city), tempfile.TemporaryDirectory() as folder:
+        grid = np.array([[1261.33, 2430.0], [4210.5, 5124.07]])
+        ground.write_heights(Path(folder) / "ground.webp", grid)
+        pixels = np.asarray(Image.open(Path(folder) / "ground.webp")).astype(int)
+        code = pixels[..., 0] * 256 + pixels[..., 1]
+        assert code * city.step + city.low == pytest.approx(grid, abs=city.step)
+
+
+def test_a_peak_rises_to_its_height_and_leaves_the_ground_around_it():
+    from atlas.derivations import machu_picchu
+
+    with place.visit(place.MACHU_PICCHU):
+        low = ground.Ground(np.full((ground.CELLS,) * 2, 2400.0), np.full((ground.INNER_CELLS,) * 2, 2400.0))
+        spot = place.to_globe(100.0, 200.0)
+        peak = {"at": [spot[1], spot[0]], "height": 2693, "slope": 1.2}
+        raised = machu_picchu.peaked(low, [peak])
+        assert raised.at([100.0], [200.0])[0] == pytest.approx(2693, abs=10)
+        assert raised.at([100.0, 1000.0], [600.0, 200.0]) == pytest.approx([2400, 2400])

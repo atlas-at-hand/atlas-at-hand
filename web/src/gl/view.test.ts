@@ -76,6 +76,19 @@ test.each([['globe', 60], ['flat', 60], ['globe', 0], ['flat', -45]] as const)('
   expect(north.y).toBeGreaterThan(0);
 });
 
+test('a box as wide as half the Earth shows its far sides on the globe', () => {
+  // The First World War's second step: from Togo to New Guinea, with its middle in the Indian Ocean.
+  const viewport = { width: 980, height: 715 };
+  const camera = fitBox(viewport, 'globe', { lat: 8.67, lon: 80.29 }, 20645, 9833);
+  const view = { camera, projection: 'globe', viewport } as const;
+  for (const place of [{ lat: 7.03, lon: 1.21 }, { lat: -4.2, lon: 152.2 }, { lat: -22.56, lon: 17.08 }]) {
+    const at = project(view, place)!;
+    expect(at).not.toBeNull();
+    expect(at.x).toBeGreaterThan(0);
+    expect(at.x).toBeLessThan(viewport.width);
+  }
+});
+
 test('a flight turns the shorter way and ends where it should', () => {
   const [from, to] = [{ lat: 0, lon: 170, height: 1e6 }, { lat: 10, lon: -170, height: 4e6 }];
   expect(between(from, to, 0.5)).toEqual({ lat: 5, lon: -180, height: 2e6 });

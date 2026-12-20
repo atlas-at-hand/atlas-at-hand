@@ -233,6 +233,13 @@ export function availableVariants(catalogue: Catalogue | null, layer: LayerId): 
 export const GROUNDED_ICE = 2;
 export const FLOATING_ICE = 3;
 
+/**
+ * The years over which the satellite picture of today's ice takes the place of the ice colour in the landscape,
+ * as the ice sheets of ICE-7G_NA and PaleoMIST come close to today's. Before, the picture would draw today's
+ * coasts on the larger sheets, as Greenland's on the ice that reached its shelf.
+ */
+export const TODAYS_ICE: readonly [number, number] = [-9000, -5000];
+
 /** The terrain of the date that the landscape lies on, whether or not its own layer is on. */
 export function groundOf(catalogue: Catalogue | null, selection: Selection): ActiveLayer | null {
   if (!selection.layers.includes('biome')) return null;
@@ -253,6 +260,7 @@ export function gridLayers(release: string, active: readonly ActiveLayer[], grou
       return [{
         kind: 'landscape', grid: url(ground.snapshot.grid), terrain: url(ground.product.terrain), picture: url(product.picture),
         change: url(snapshot.grid), wild: url(snapshot.wild), dams: snapshot.dams ?? [0, 0], present: url(present.grid), iced: active.some((a) => a.layer === 'ice' && a.product.variant === 'extent'),
+        todays: Math.min(1, Math.max(0, (ground.snapshot.year - TODAYS_ICE[0]) / (TODAYS_ICE[1] - TODAYS_ICE[0]))),
       }];
     }
     // The landscape draws the ice itself.

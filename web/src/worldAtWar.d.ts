@@ -30,6 +30,11 @@ declare module '*/world-at-war/site/dial.js' {
   }
 }
 
+declare module '*/world-at-war/site/combobox.js' {
+  /** Text as World at War's dropdowns compare it: case and accents ignored. */
+  export function foldText(text: string, locale: string): string;
+}
+
 declare module '*/world-at-war/site/colors.js' {
   /** Lightness, chroma, and hue in degrees. */
   export function hexToOklch(hex: string): [number, number, number];

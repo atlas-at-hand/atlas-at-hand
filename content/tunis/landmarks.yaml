@@ -1,0 +1,395 @@
+# The landmarks of Carthage and Tunis, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from OpenStreetMap. A
+# mosque's front looks away from Mecca: the prayer halls of the old mosques of Tunis lie to the south-east of their
+# courts, so their fronts look north-west. Sizes are published ones where the articles give them, or those of today's
+# outline. The plans of Punic Carthage, of most Roman buildings above their foundations and of the Hafsid Kasbah are
+# estimates.
+
+# Punic Carthage
+- {id: eshmun, name: Temple of Eshmun, at: [36.8524, 10.3241], turn: 121, rank: 2, evidence: inferred,
+   shape: {kind: temple, width: 20, depth: 34, podium: 4, column: 10, front: 6},
+   phases: [[400 BCE, 146 BCE, whole]], built: "before the 4th century BCE",
+   text: "The largest temple of Carthage stood on the top of the Byrsa, up 60 steps, by Appian's account. Its last defenders set it on fire in 146 BCE rather than give up. Nothing of it has been found, so its place and plan are guesses.", wiki: Eshmun}
+- {id: tophet, name: Tophet of Salammbô, osm: w131384754, turn: 134, rank: 2, evidence: excavated,
+   shape: {kind: mastabas, width: 110, depth: 55, rows: 22, columns: 46, height: 0.9},
+   phases: [[750 BCE, 146 BCE, whole], [1925, now, ruin]], built: "used from the 8th century BCE until 146 BCE",
+   text: "A sanctuary of Baal Hammon and Tanit, where urns with the burnt bones of infants and young animals were buried under stone markers for six centuries. Whether the children were sacrificed or had died young is still argued. It was found in 1921.", wiki: Tophet}
+- {id: cothon, name: Admiralty of the naval harbour, at: [36.8449, 10.3255], turn: 121, rank: 1, evidence: excavated,
+   shape: {kind: tower, side: 18, height: 20, steps: 2, stone: true},
+   phases: [[200 BCE, 146 BCE, whole], [150, 698, whole, {kind: octagon, diameter: 16, height: 12}]],
+   built: "the harbour about 200 BCE, a Roman building on the island in the 2nd century",
+   text: "The round naval harbour held about 220 warships in sheds around its rim and on the island in its middle, by Appian's count. The admiral's house on the island stood high so that he could watch the sea over the walls. Under Rome the harbour was used again, and an eight-sided building stood on the island.", wiki: Carthage_Punic_Ports}
+- {id: sheds-1, name: Ship sheds of the island, at: [36.84520, 10.32571], turn: 30, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel. Excavations of the 1970s found about thirty of them on the island.", wiki: Carthage_Punic_Ports}
+- {id: sheds-2, name: Ship sheds of the island, at: [36.84490, 10.32593], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel.", wiki: Carthage_Punic_Ports}
+- {id: sheds-3, name: Ship sheds of the island, at: [36.84460, 10.32571], turn: 150, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel.", wiki: Carthage_Punic_Ports}
+- {id: sheds-4, name: Ship sheds of the island, at: [36.84460, 10.32529], turn: 210, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel.", wiki: Carthage_Punic_Ports}
+- {id: sheds-5, name: Ship sheds of the island, at: [36.84490, 10.32507], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel.", wiki: Carthage_Punic_Ports}
+- {id: sheds-6, name: Ship sheds of the island, at: [36.84520, 10.32529], turn: 330, rank: 4, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 30, height: 8, count: 5}, phases: [[200 BCE, 146 BCE, whole]], built: "about 200 BCE",
+   text: "Sheds on the island where warships were drawn out of the water, their slipways running out like the spokes of a wheel.", wiki: Carthage_Punic_Ports}
+- {id: agora, name: Agora of Carthage, at: [36.8480, 10.3268], turn: 121, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 70, depth: 90, height: 7, porch: 5, ground: paving},
+   phases: [[500 BCE, 146 BCE, whole]], built: "in Punic times, its place a guess",
+   text: "The main square of Punic Carthage lay near the harbours. Roman soldiers fought their way from it up to the Byrsa, street by street, for six days in 146 BCE. Its place has not been found.", wiki: Carthage}
+- {id: apollo, name: Temple of Apollo, at: [36.8487, 10.3262], turn: 121, rank: 4, evidence: inferred,
+   shape: {kind: temple, width: 16, depth: 28, podium: 3, column: 9, front: 6},
+   phases: [[400 BCE, 146 BCE, whole]], built: "in Punic times",
+   text: "Appian puts a temple of Apollo, probably the Punic god Reshef, by the agora, with a gilded statue in a shrine covered with beaten gold. The Roman soldiers cut the gold off with their swords.", wiki: Resheph}
+- {id: punic-quarter, name: Punic quarter of the Byrsa, at: [36.8516, 10.3249], turn: 121, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 60, depth: 50, height: 1.4, porch: 0, ground: paving, open: true},
+   phases: [[1975, now, ruin]], built: "houses of the early 2nd century BCE, dug out from 1974",
+   text: "French archaeologists found a quarter of Punic houses on the south slope of the Byrsa, laid out on a regular plan shortly after 200 BCE, with cisterns, shops and floors of pink cement. The Romans buried it under the fill of their terrace.", wiki: Byrsa}
+- {id: magon, name: Magon quarter, osm: w26335456, turn: 121, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 70, depth: 100, height: 1.2, porch: 0, ground: paving, open: true},
+   phases: [[1990, now, ruin]], built: "houses from the 5th century BCE to Roman times, dug out by a German team",
+   text: "A quarter by the sea, just inside the Punic sea wall, where excavations followed houses and streets from the 5th century BCE through the Roman city.", wiki: Carthage}
+
+# Roman Carthage
+- {id: forum, name: Forum of Carthage, at: [36.8530, 10.3233], turn: 121, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 110, depth: 170, height: 12, porch: 8, ground: paving},
+   phases: [[1, 698, whole]], built: "laid out under Augustus on a terrace cut from the top of the Byrsa",
+   text: "The Romans cut off the top of the Byrsa and pushed the earth over its slopes to make a terrace of about 336 by 223 metres, on which they built the forum, the temples and the basilica of the new colony.", wiki: Byrsa}
+- {id: capitolium, name: Capitolium, at: [36.8538, 10.3227], turn: 121, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 30, depth: 50, podium: 4, column: 14, front: 6},
+   phases: [[50, 698, whole]], built: "1st century, a guess",
+   text: "A Roman colony had a temple to Jupiter, Juno and Minerva. That of Carthage probably stood on the Byrsa, but where it stood and how it looked is not known.", wiki: Capitolium}
+- {id: byrsa-basilica, name: Judicial basilica, at: [36.8520, 10.3225], turn: 211, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 36, depth: 92, height: 18, apse: true, face: columns},
+   phases: [[150, 698, whole]], built: "rebuilt in the 2nd century",
+   text: "The great hall of the courts and of business on the forum. Its foundations were found on the east side of the Byrsa terrace.", wiki: Byrsa}
+- {id: antonine-baths, name: Antonine Baths, osm: w131384753, turn: 124, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 200, depth: 95, height: 28},
+   phases: [[162, 698, whole], [698, now, ruin]], built: "under Antoninus Pius, who ruled from 138 to 161",
+   text: "The largest Roman baths in Africa and among the largest of the empire, along the sea front. What stands is the vaulted floor beneath the halls; one column was set up again to show how high they rose. People took stone from them for centuries.", wiki: Baths_of_Antoninus}
+- {id: theatre, name: Roman theatre, osm: w93164511, turn: 20, rank: 2, evidence: standing,
+   shape: {kind: cavea, diameter: 104, height: 24, orchestra: 30, angle: 180, stage: [70, 8, 22]},
+   phases: [[10, 698, whole], [1906, now, ruin]], built: "probably under Augustus, restored in the 2nd century, dug out from 1904",
+   text: "The theatre was cut into the hill. Apuleius gave a speech in it in the 2nd century. Its seats were rebuilt in the 20th century, and the Carthage festival has used it every summer since 1964.", wiki: Roman_Carthage}
+- {id: odeon, name: Odeon, osm: w131384748, turn: 17, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 96, height: 24, orchestra: 26, angle: 180, stage: [60, 8, 22], roof: true},
+   phases: [[207, 439, whole], [439, 698, ruin], [1910, now, floor]], built: "for the Pythian games of 207",
+   text: "A roofed hall for music and speeches on the hill beside the theatre. Victor of Vita writes that the Vandals pulled it down. Little more than its foundations is left.", wiki: Roman_Carthage}
+- {id: amphitheatre, name: Amphitheatre of Carthage, osm: w26336599, turn: 12, rank: 2, evidence: excavated,
+   shape: {kind: amphitheatre, length: 156, width: 128, height: 30, arena: [65, 37], storeys: 3},
+   phases: [[100, 698, whole], [698, 1300, ruin], [1300, now, floor]], built: "1st century, enlarged in the 2nd",
+   text: "The amphitheatre in the west of the city, where Perpetua and Felicity were killed in 203. Al-Bakri saw its arcades standing in the 11th century; then it was quarried away to the arena.", wiki: Carthage_amphitheatre}
+- {id: circus, name: Circus of Carthage, at: [36.8462, 10.3108], turn: 121, rank: 2, evidence: excavated,
+   shape: {kind: circus, length: 470, width: 80, height: 12, obelisks: 0},
+   phases: [[238, 698, whole], [698, 900, ruin]], built: "probably early 3rd century",
+   text: "The racetrack in the south-west of the city, more than 470 metres long. Only its foundations and the line of its spine have been found, and its outline here is drawn from them.", wiki: Circus_of_Carthage}
+- {id: malga, name: Cisterns of La Malga, osm: w89090415, turn: 110, rank: 2, evidence: standing,
+   shape: {kind: sheds, width: 120, depth: 102, height: 9, count: 15},
+   phases: [[160, 698, whole], [698, now, ruin]], built: "2nd century, at the end of the aqueduct",
+   text: "The aqueduct from Zaghouan filled these fifteen long vaulted tanks, from which the water ran down to the city. Families have lived and kept animals in their vaults since the Middle Ages.", wiki: Cisterns_of_La_Malga}
+- {id: borj-djedid, name: Cisterns of Borj Djedid, osm: w131384752, turn: 119, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 140, depth: 40, height: 7, count: 18},
+   phases: [[162, now, whole]], built: "2nd century, mended in 1887",
+   text: "Eighteen vaulted tanks on the hill above the Antonine Baths, which they supplied. Restored in the 19th century, they held water for Carthage again.", wiki: Baths_of_Antoninus}
+- {id: villas, name: Villa of the Aviary, at: [36.8580, 10.3320], turn: 121, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 32, depth: 32, height: 7, porch: 4, ground: grass},
+   phases: [[200, 450, whole], [1960, now, ruin]], built: "3rd century",
+   text: "A rich house on a terrace above the sea, named after the birds of its mosaic, in the park of Roman villas on the slope of the Odeon hill.", wiki: Roman_Carthage}
+
+# Christian, Vandal and Byzantine Carthage
+- {id: damous, name: Damous el Karita, osm: w659013865, turn: 58, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 50, depth: 100, height: 16, apse: true, face: columns},
+   phases: [[380, 698, whole], [698, now, ruin]], built: "late 4th century, rebuilt under the Byzantines",
+   text: "The largest church of Carthage, with nine aisles, outside the walls in the north. Beside it lay a round building with a crypt. Its name comes from the Latin domus caritatis, house of charity.", wiki: Basilica_of_Damous_El_Karita}
+- {id: rotunda, name: Rotunda of Damous el Karita, osm: w26336926, turn: 149, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 30, height: 14, dome: 18},
+   phases: [[500, 698, whole], [698, now, ruin]], built: "6th century",
+   text: "A round building with a crypt beside the great church, perhaps a shrine to martyrs.", wiki: Basilica_of_Damous_El_Karita}
+- {id: majorum, name: Basilica Majorum, osm: w131384745, turn: 150, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 40, depth: 61, height: 14, apse: true, face: brick},
+   phases: [[400, 698, whole], [698, now, ruin]], built: "late 4th or 5th century",
+   text: "The church over the graves of Perpetua and Felicity, the martyrs of 203. An inscription with their names was found there.", wiki: Archaeological_site_of_Carthage}
+- {id: bir-ftouha, name: Bir Ftouha, osm: w131384744, turn: 150, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 30, depth: 50, height: 13, apse: true, face: brick},
+   phases: [[500, 698, whole], [698, now, ruin]], built: "early 6th century",
+   text: "A church with a domed baptistery for pilgrims north of the walls, dug out in the 1990s by an American team.", wiki: Roman_Carthage}
+- {id: cyprian, name: Basilica of Saint Cyprian, osm: w26337237, turn: 14, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 30, depth: 56, height: 13, apse: true, face: brick},
+   phases: [[400, 698, whole], [698, now, ruin]], built: "5th century",
+   text: "A church on the cliff over the sea, probably the shrine of Cyprian, the bishop of Carthage beheaded in 258. Augustine's mother Monica prayed in a chapel of Cyprian by the sea the night her son sailed for Rome.", wiki: Cyprian}
+- {id: dermech, name: Dermech basilica, osm: w537502711, turn: 36, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 38, depth: 66, height: 13, apse: true, face: brick},
+   phases: [[500, 698, whole], [698, now, ruin]], built: "6th century",
+   text: "A Byzantine church in the low town near the sea, one of more than twenty churches known in Carthage.", wiki: Roman_Carthage}
+- {id: circular-monument, name: Circular monument, osm: w26336830, turn: 120, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 36, height: 14, dome: 0, aisle: 6},
+   phases: [[400, 698, whole], [698, now, ruin]], built: "late 4th or 5th century",
+   text: "A round building of two rings of columns, perhaps a memorial church for martyrs, on the slope above the sea.", wiki: Roman_Carthage}
+
+# The medina of Tunis
+- {id: zaytuna, name: Al-Zaytuna Mosque, osm: r1552764, turn: 325, rank: 1, evidence: standing,
+   shape: {kind: jamaa, width: 74, depth: 76, height: 10, court: [52, 30], aisles: 15, nave: 8, colour: stone, roofs: flat, minaret: {at: [-30, 34], height: 43, side: 7}},
+   phases: [[732, 864, whole, {kind: jamaa, width: 40, depth: 40, height: 8, court: [26, 14], aisles: 7, colour: stone, roofs: flat}],
+     [864, 1438, whole, {kind: jamaa, width: 74, depth: 76, height: 10, court: [52, 30], aisles: 15, nave: 8, colour: stone, roofs: flat}],
+     [1438, 1894, whole, {kind: jamaa, width: 74, depth: 76, height: 10, court: [52, 30], aisles: 15, nave: 8, colour: stone, roofs: flat, minaret: {at: [-30, 34], height: 24, side: 6}}],
+     [1894, now, whole]],
+   built: "founded about 700, rebuilt by the Aghlabids in the 9th century, its first minaret 1438 to 1439, the present one 1894",
+   text: "The great mosque of Tunis and its oldest building, at the heart of the medina, with the souks around it. Its hall stands on ancient columns, many taken from Carthage. It had no minaret until the Hafsids built one in 1438; the present one of 43 metres copies the Kasbah Mosque's. It has been a place of higher learning for centuries.", wiki: Al-Zaytuna_Mosque}
+- {id: souk-attarine, name: Souk el Attarine, at: [36.79805, 10.17140], turn: 30, rank: 3, evidence: standing,
+   shape: {kind: bazaar, width: 6, height: 6, path: [[36.79780, 10.17130], [36.79830, 10.17160], [36.79880, 10.17200]]},
+   phases: [[1240, now, whole]], built: "1240s, under the Hafsid Abu Zakariya",
+   text: "The perfume sellers' market beside the great mosque, a covered lane of small shops with incense, rose water and the oils for weddings.", wiki: Souk_El_Attarine}
+- {id: chechias, name: Souk ech-Chaouachia, osm: w95130046, turn: 325, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: flat, vaults: 5},
+   phases: [[1620, now, whole]], built: "early 17th century",
+   text: "The market of the makers of the red felt caps called chechias, brought to Tunis by Andalusian refugees after 1609. Tunis sold them across the Ottoman world.", wiki: Souks_of_Tunis}
+- {id: kasbah-mosque, name: Kasbah Mosque, osm: w95130022, turn: 325, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 58, depth: 47, height: 9, court: [34, 14], aisles: 7, colour: stone, roofs: flat, minaret: {at: [-24, 18], height: 46, side: 6}},
+   phases: [[1233, now, whole]], built: "1230 to 1233",
+   text: "The Friday mosque of the Kasbah, built by Abu Zakariya, the first Hafsid ruler, soon after he broke with the Almohads. Its stone minaret follows the Almohad minarets of Morocco.", wiki: "Kasbah_Mosque,_Tunis"}
+- {id: kasbah, name: Kasbah of Tunis, at: [36.7978, 10.1663], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 100, height: 12, courts: 2, wing: 14, colour: plaster, roof: flat},
+   phases: [[1160, 1883, whole]], built: "Almohad, from about 1160, the seat of the Hafsid sultans from 1229",
+   text: "The citadel on the hill west of the medina, with the palace of the Almohad governors and the Hafsid sultans, barracks and its own mosque. It was pulled down after 1881, and ministries stand on its ground. Its plan is a guess.", wiki: Medina_of_Tunis}
+- {id: youssef-dey, name: Youssef Dey Mosque, osm: w95130052, turn: 325, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 45, depth: 40, height: 10, court: [24, 12], colour: white, domes: [{at: [14, 12], diameter: 8, top: 14, style: green}], minarets: [{at: [-18, 14], height: 32, style: ottoman}]},
+   phases: [[1616, now, whole]], built: "1614 to 1631",
+   text: "The first mosque in Tunis of the Hanafi school of the Ottoman rulers, with an eight-sided minaret in the Turkish manner. Youssef Dey is buried in a tomb under a green roof beside it.", wiki: Youssef_Dey_Mosque}
+- {id: hammouda-pacha, name: Hammouda Pacha Mosque, osm: w95197164, turn: 335, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 46, depth: 30, height: 10, court: [20, 10], colour: white, domes: [{at: [14, 10], diameter: 7, top: 13, style: green}], minarets: [{at: [-16, 10], height: 30, style: ottoman}]},
+   phases: [[1655, now, whole]], built: "1655",
+   text: "A Hanafi mosque of the Muradid bey Hammouda Pacha, with an eight-sided minaret and his tomb under a green-tiled roof.", wiki: Hammouda_Pacha_Mosque}
+- {id: sidi-mahrez-mosque, name: Sidi Mahrez Mosque, osm: w95130047, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 34, depth: 34, height: 11, dome: 14, top: 26, halves: 4, colour: white},
+   phases: [[1692, now, whole]], built: "1692, under Mohamed Bey El Mouradi",
+   text: "A mosque in honour of the patron saint of Tunis, built in the manner of the mosques of Istanbul, a great dome over half domes and small domes, all whitewashed.", wiki: Sidi_Mahrez_Mosque}
+- {id: sidi-mahrez, name: Zawiya of Sidi Mahrez, osm: w95130091, turn: 222, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 50, height: 8, court: [18, 14], colour: white, roofs: flat, pyramid: {at: [0, -10], side: 10, top: 16}},
+   phases: [[1100, now, whole]], built: "over the tomb of Sidi Mahrez, who died in 1022, rebuilt in the 17th century",
+   text: "The shrine of the patron saint of Tunis, a scholar who helped rebuild the city's walls and let the Jews settle inside them, where the Hara grew.", wiki: Sidi_Mahrez}
+- {id: saheb-ettabaa, name: Saheb Ettabaa Mosque, osm: w95132593, turn: 318, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 46, depth: 40, height: 10, dome: 12, top: 22, halves: 0, court: [30, 20], colour: white, minarets: [{at: [-20, 18], height: 30}]},
+   phases: [[1814, now, whole]], built: "1808 to 1814",
+   text: "The last great mosque of the beys, built by the minister Youssef Saheb Ettabaa on the square of Halfaouine, with a school, baths and a market around it.", wiki: Saheb_Ettabaâ_Mosque}
+- {id: dyers, name: Mosque of the Dyers, osm: w95197168, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 36, height: 10, court: [20, 12], colour: white, domes: [{at: [12, -10], diameter: 7, top: 13, style: green}], minarets: [{at: [-16, 14], height: 32, style: ottoman}]},
+   phases: [[1727, now, whole]], built: "ordered in 1726",
+   text: "El Jedid, the new mosque of Hussein ibn Ali, the founder of the Husainid line of beys, in the dyers' street, with an eight-sided minaret and a school of 1727 beside it.", wiki: Al-Husayn_I_ibn_Ali}
+- {id: el-ksar, name: El Ksar Mosque, osm: w95197170, turn: 334, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 50, depth: 22, height: 8, aisles: 5, colour: stone, roofs: flat, minaret: {at: [20, 6], height: 30, side: 5}},
+   phases: [[1106, now, whole]], built: "1106, its minaret 1647",
+   text: "The mosque of the palace of the Khurasanid rulers of Tunis, who made the city a small kingdom in the 11th century. Its square minaret is from the 17th century.", wiki: Ksar_Mosque}
+- {id: el-haoua, name: El Haoua Mosque, osm: w109942169, turn: 309, rank: 3, evidence: standing,
+   shape: {kind: jamaa, width: 50, depth: 50, height: 8, court: [28, 18], aisles: 5, colour: white, roofs: flat, minaret: {at: [-20, 20], height: 24, side: 5}},
+   phases: [[1252, now, whole]], built: "1252",
+   text: "A Hafsid mosque, by tradition founded by Princess Atf, the mother of the sultan al-Mustansir, in the south-west of the faubourg of Bab Jazira, then among gardens.", wiki: List_of_mosques_in_Tunis}
+- {id: tourbet-el-bey, name: Tourbet el Bey, osm: w95197173, turn: 318, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 50, depth: 40, height: 10, colour: stone, domes: [{at: [-10, -6], diameter: 14, top: 22, style: green}, {at: [10, -6], diameter: 10, top: 18, style: green}, {at: [0, 10], diameter: 8, top: 16, style: green}]},
+   phases: [[1770, now, whole]], built: "under Ali II Bey, who ruled from 1759 to 1782",
+   text: "The tomb of most Husainid beys and their families, the largest in Tunis, under domes covered with green tiles, with fronts of ochre sandstone.", wiki: Tourbet_el_Bey}
+- {id: dar-el-bey, name: Dar el Bey, osm: r1465965, turn: 69, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 87, depth: 80, height: 15, courts: 2, wing: 14, colour: plaster, roof: flat},
+   phases: [[1800, now, whole]], built: "rebuilt from 1796 to 1799 under Hammuda Bey",
+   text: "The beys' palace in town, by the Kasbah, where they received visitors. It holds the office of the head of government.", wiki: Dar_El_Bey}
+- {id: dar-ben-abdallah, name: Dar Ben Abdallah, osm: r1552763, turn: 55, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 27, depth: 18, height: 8, court: [10, 7], colour: white, roofs: flat},
+   phases: [[1796, now, whole]], built: "18th century",
+   text: "A great house of the 18th century around a court of marble, a museum of the life of old Tunis.", wiki: Dar_Ben_Abdallah}
+- {id: dar-othman, name: Dar Othman, osm: w95197159, turn: 44, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 30, depth: 29, height: 8, court: [11, 9], colour: white, roofs: flat},
+   phases: [[1600, now, whole]], built: "about 1600, for Othman Dey",
+   text: "The palace of Othman Dey, who ruled Tunis for the Ottomans from 1594 to 1610, with a gate of black and white marble.", wiki: Dar_Othman}
+- {id: dar-hammouda-pacha, name: Dar Hammouda Pacha, osm: w95197165, turn: 69, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 42, depth: 19, height: 8, court: [12, 8], colour: white, roofs: flat},
+   phases: [[1650, now, whole]], built: "17th century",
+   text: "The house of the bey Hammouda Pacha beside his mosque, with a court under arches of stone.", wiki: Hammuda_Pasha_Bey}
+- {id: kheireddine, name: Kheireddine Palace, osm: w380570838, turn: 165, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 36, depth: 28, height: 11, court: [12, 10], colour: white, roofs: flat},
+   phases: [[1860, now, whole]], built: "about 1860",
+   text: "The town house of Kheireddine Pasha, the reforming minister of the 1870s. It holds the city's museum.", wiki: Hayreddin_Pasha}
+- {id: maakal, name: Dar Maakal Ezzaim, osm: r1555964, turn: 68, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 37, depth: 27, height: 9, court: [12, 9], colour: white, roofs: flat},
+   phases: [[1900, now, whole]], built: "about 1900",
+   text: "The house where the Neo Destour party met in its early years. It is the museum of the national movement.", wiki: Neo_Destour}
+- {id: aziza-othmana, name: Aziza Othmana Hospital, osm: w95130017, turn: 157, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat},
+   phases: [[1879, now, whole]], built: "a hospital since 1662, in these buildings since 1879",
+   text: "The hospital founded on the gift of Aziza Othmana, a princess of the 17th century, who freed her slaves and left her lands to the poor and the sick.", wiki: Aziza_Othmana}
+
+# Gates of the medina
+- {id: bab-bhar, name: Bab el Bhar, osm: w109465243, turn: 97, rank: 2, evidence: standing,
+   shape: {kind: bab, width: 15, depth: 10, height: 11},
+   phases: [[1350, 1848, whole, {kind: bab, width: 12, depth: 10, height: 9}], [1848, now, whole]], built: "the Sea Gate of the Hafsid wall, rebuilt in 1848",
+   text: "The gate of the medina towards the lake, called the Porte de France under the protectorate. When the walls on either side came down, it was left standing alone between the old town and the new.", wiki: Bab_el_Bhar}
+- {id: bab-jedid, name: Bab Jedid, osm: w109942104, turn: 205, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 21, depth: 10, height: 9},
+   phases: [[1278, now, whole]], built: "1276 to 1278",
+   text: "The New Gate of the Hafsids in the south wall of the medina, beside the Kasbah's road to the arsenal.", wiki: Bab_Jedid_(Tunis)}
+- {id: bab-khadra, name: Bab el Khadra, osm: w154816010, turn: 34, rank: 3, evidence: standing,
+   shape: {kind: bab, width: 15, depth: 8, height: 10},
+   phases: [[1350, 1881, whole, {kind: bab, width: 12, depth: 8, height: 9}], [1881, now, whole]], built: "a simple arch in the outer wall, rebuilt larger in 1881",
+   text: "The Green Gate in the outer wall north of the faubourg of Bab Souika, beside the only long stretch of the wall that still stands.", wiki: Bab_el_Khadra}
+- {id: bab-mnara, name: Bab Menara, osm: w1373146640, turn: 242, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 8, depth: 7, height: 7},
+   phases: [[1276, now, whole]], built: "13th century",
+   text: "The Lighthouse Gate in the west wall of the medina below the Kasbah.", wiki: Bab_Menara}
+
+# The protectorate and the ville nouvelle
+- {id: st-vincent, name: Cathedral of St Vincent de Paul, osm: w100080986, turn: 263, rank: 1, evidence: standing,
+   shape: {kind: church, width: 34, depth: 76, height: 22, facade: true, towers: 40, dome: {along: -0.25, diameter: 14, top: 42}},
+   phases: [[1897, 1910, whole, {kind: church, width: 34, depth: 76, height: 22, facade: true, dome: {along: -0.25, diameter: 14, top: 42}}], [1910, now, whole]],
+   built: "1893 to 1897, its towers of concrete 1910",
+   text: "The cathedral of the French city on its main avenue, in a mix of Moorish, Gothic and Byzantine forms. It opened at Christmas 1897 without its two towers, which were finished in 1910.", wiki: Cathedral_of_Saint_Vincent_de_Paul}
+- {id: municipal-theatre, name: Municipal Theatre, osm: w95130030, turn: 83, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 23, wall: plaster, roof: flat},
+   phases: [[1902, now, whole]], built: "1902",
+   text: "The white theatre of the ville nouvelle, decorated in the Art Nouveau manner, nicknamed the bonbonnière, the sweet box.", wiki: Théâtre_municipal_de_Tunis}
+- {id: ibn-khaldun, name: Statue of Ibn Khaldun, at: [36.79965, 10.17958], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 8},
+   phases: [[1978, now, whole]], built: "1978",
+   text: "The historian Ibn Khaldun, born in Tunis in 1332, holding his book, on the square between the cathedral and the French embassy.", wiki: Ibn_Khaldun}
+- {id: embassy, name: French embassy, osm: w95130023, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat},
+   phases: [[1862, now, whole]], built: "about 1860, as the French consulate",
+   text: "The French consulate outside the Sea Gate, around which the European town grew before the protectorate. It became the residence of the resident-general, who governed Tunisia from 1881 to 1956.", wiki: France–Tunisia_relations}
+- {id: synagogue, name: Grand Synagogue of Tunis, osm: w95134307, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat},
+   phases: [[1937, now, whole]], built: "1937",
+   text: "The great synagogue of the ville nouvelle, built by the architect Victor Valensi in the Art Deco manner. Rioters burned it in 1967, and it was restored in the 1990s.", wiki: Grand_Synagogue_of_Tunis}
+- {id: jeanne-darc, name: Church of St Joan of Arc, osm: w182091942, turn: 218, rank: 4, evidence: standing,
+   shape: {kind: church, width: 15, depth: 43, height: 16, towers: 32},
+   phases: [[1933, now, whole]], built: "1932 to 1933",
+   text: "A church of the French quarter of Lafayette, one of the few in Tunis still used for mass.", wiki: Catholic_Church_in_Tunisia}
+- {id: greek-orthodox, name: Greek Orthodox church, osm: w100080966, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 6, top: 17}]},
+   phases: [[1901, now, whole]], built: "about 1900",
+   text: "The church of the Greek community of Tunis, by the cathedral.", wiki: Greek_Orthodox_Patriarchate_of_Alexandria}
+- {id: central-market, name: Central Market, osm: w95130058, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles},
+   phases: [[1891, now, whole]], built: "1891",
+   text: "The covered market of the ville nouvelle, with its halls for fish, meat and fruit.", wiki: Tunis}
+- {id: sadiki, name: Sadiki College, osm: w95130026, turn: 163, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat, towers: [{at: [0, -10], side: 7, height: 30}]},
+   phases: [[1897, now, whole]], built: "founded in 1875, this building 1892 to 1897",
+   text: "The first modern school of Tunisia, founded by Kheireddine Pasha to teach sciences and languages beside the Quran. Bourguiba and many leaders of independence studied there.", wiki: Sadiki_College}
+- {id: gare, name: Tunis station, osm: w29993446, turn: 173, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat},
+   phases: [[1975, now, whole]], built: "the line to the south from 1872, this building of the 1970s",
+   text: "The main railway station on the Place Barcelone, at the end of the lines from Algeria and the south.", wiki: Tunis}
+- {id: hotel-africa, name: Hotel Africa, osm: w100081141, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 34, depth: 24, height: 75, form: blade},
+   phases: [[1970, now, whole]], built: "1970",
+   text: "The tall slab of a hotel on Avenue Habib Bourguiba, for decades the tallest building in the centre. Its height here is an estimate.", wiki: Avenue_Habib_Bourguiba}
+- {id: clock, name: Clock tower of Tunis, osm: r1431411, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: clock, side: 5, height: 30},
+   phases: [[2001, now, whole]], built: "2001",
+   text: "The clock on the square at the end of Avenue Habib Bourguiba, named after 14 January 2011, the day Ben Ali fled, after the protests that began the Arab Spring.", wiki: Tunisian_revolution}
+- {id: bct, name: Central Bank of Tunisia, osm: w95130041, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat},
+   phases: [[1980, now, whole]], built: "the bank founded in 1958, this building later",
+   text: "The seat of the central bank, founded two years after independence, on the avenue towards the north.", wiki: Central_Bank_of_Tunisia}
+- {id: culture, name: City of Culture, osm: w94346487, turn: 263, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: concrete, roof: flat, towers: [{at: [0, 60], side: 14, height: 65}]},
+   phases: [[2018, now, whole]], built: "begun in 2006, opened in 2018",
+   text: "A centre for theatre, music and film on Avenue Mohammed V, with an opera house and a tower over it.", wiki: Avenue_Mohammed_V_(Tunis)}
+
+# Around the city
+- {id: bardo, name: Bardo National Museum, osm: r2401476, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 98, depth: 84, height: 15, courts: 2, wing: 16, colour: plaster, roof: flat},
+   phases: [[1420, 1888, whole, {kind: palace, width: 120, depth: 100, height: 12, courts: 2, wing: 16, colour: plaster, roof: flat}], [1888, now, whole]],
+   built: "a palace of the Hafsids from the 15th century, rebuilt by the beys, a museum since 1888",
+   text: "The palace of the beys west of the city, a museum since 1888, with one of the largest collections of Roman mosaics in the world, many from Carthage. Gunmen killed 22 people there in 2015.", wiki: Bardo_National_Museum_(Tunis)}
+- {id: ksar-said, name: Ksar Saïd, osm: w103825459, turn: 108, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 70, height: 14, courts: 1, wing: 14, colour: plaster, roof: flat},
+   phases: [[1863, now, whole]], built: "1860s, for the minister Ismail Sunni",
+   text: "A palace near the Bardo where Muhammad III as-Sadiq Bey signed the Treaty of Bardo in May 1881, which made Tunisia a French protectorate.", wiki: Treaty_of_Bardo}
+- {id: chikly, name: Fort of Chikly, osm: w9104809, turn: 34, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat},
+   phases: [[1546, 1850, whole], [1850, now, ruin]], built: "begun in 1546 by the Spaniards",
+   text: "A fort on a small island in the lake, on Roman and Byzantine foundations, which the Spaniards built to guard the way from La Goulette to Tunis. The island has been a nature reserve since 1993.", wiki: Chikly}
+- {id: goulette-fort, name: Fort of La Goulette, osm: r1354798, turn: 121, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat},
+   phases: [[1535, now, whole]], built: "1535, after Charles V took La Goulette, rebuilt by the Ottomans after 1574",
+   text: "The fort at the mouth of the lake, which Spain held from 1535 until the Ottomans took it in 1574. Tunis's prisoners of the corsairs were kept here, which gave it its name Karaka, the prison.", wiki: Fort_de_la_Goulette}
+- {id: borj-ali-rais, name: Borj Ali Rais, osm: r1532985, turn: 156, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat},
+   phases: [[1700, now, whole]], built: "Ottoman, probably early 18th century",
+   text: "A fort of the beys on the hill south of the medina, one of a ring of forts that guarded the city.", wiki: Tunis}
+- {id: borj-zouara, name: Borj Zouara, osm: w180267931, turn: 116, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat},
+   phases: [[1700, 1950, whole], [1950, now, ruin]], built: "Ottoman, probably 18th century",
+   text: "A fort of the beys west of the medina, near the arches of the Hafsid aqueduct, partly ruined.", wiki: Tunis}
+
+# Carthage today
+- {id: saint-louis, name: Saint Louis Cathedral, osm: w26319180, turn: 300, rank: 1, evidence: standing,
+   shape: {kind: church, width: 32, depth: 61, height: 20, facade: true, towers: 30, dome: {along: 0.1, diameter: 12, top: 38}},
+   phases: [[1890, now, whole]], built: "1884 to 1890",
+   text: "The cathedral of the French on the top of the Byrsa, named after Louis IX of France, who died of illness besieging Tunis in 1270. It has been a cultural centre since 1992.", wiki: Acropolium_of_Carthage}
+- {id: carthage-museum, name: Carthage National Museum, at: [36.8521, 10.3245], turn: 121, rank: 3, evidence: standing,
+   shape: {kind: block, width: 50, depth: 30, height: 12, style: plaster},
+   phases: [[1875, now, whole]], built: "the seminary of the White Fathers, a museum from 1875",
+   text: "The museum beside the cathedral on the Byrsa, in the old house of the White Fathers, who dug in Carthage from the 1870s.", wiki: Carthage_National_Museum}
+- {id: malik, name: Malik ibn Anas Mosque, osm: r5404967, turn: 293, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 120, depth: 72, height: 14, court: [60, 30], aisles: 9, colour: white, roofs: flat, minaret: {at: [-52, 30], height: 55, side: 7}},
+   phases: [[2003, now, whole]], built: "2003",
+   text: "The great mosque of Carthage, built under Ben Ali on the hill of the Odeon and opened in 2003 with the name of the founder of the Maliki school.", wiki: Carthage_(municipality)}
+- {id: palace, name: Carthage Palace, osm: r2075999, turn: 124, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat},
+   phases: [[1960, now, whole]], built: "1960s",
+   text: "The palace of the president of the republic, by the sea below the Antonine Baths, built for Bourguiba.", wiki: Carthage_Palace}
+- {id: beit-al-hikma, name: Beït al-Hikma, osm: w1234356995, turn: 118, rank: 4, evidence: standing,
+   shape: {kind: riad, width: 40, depth: 37, height: 10, court: [14, 12], colour: white, roofs: flat},
+   phases: [[1900, now, whole]], built: "about 1900, for the Zarrouk family",
+   text: "A palace by the sea in Carthage, the seat of the Tunisian academy of sciences, letters and arts.", wiki: Beit_al-Hikma_Foundation}
+- {id: american-cemetery, name: North Africa American Cemetery, at: [36.8655, 10.3301], turn: 121, rank: 4, evidence: standing,
+   shape: {kind: court, width: 240, depth: 360, height: 2, porch: 0, ground: grass, open: true},
+   phases: [[1948, now, whole]], built: "1948",
+   text: "The graves of 2,841 American soldiers who died in North Africa in the Second World War, on the site of Roman Carthage's northern suburbs.", wiki: North_Africa_American_Cemetery_and_Memorial}
+
+# Sidi Bou Said, La Marsa and Gammarth
+- {id: sidi-bou-said, name: Zawiya of Sidi Bou Said, osm: w152005835, turn: 277, rank: 2, evidence: standing,
+   shape: {kind: jamaa, width: 30, depth: 18, height: 7, colour: white, roofs: flat, minaret: {at: [10, 6], height: 18, side: 4}},
+   phases: [[1250, now, whole]], built: "over the tomb of Abu Said al-Baji, who died in 1231",
+   text: "The shrine of the holy man who gave the village on the cliff of Cape Carthage its name. In the 18th century rich families of Tunis built houses in the village, and from the 1920s its houses were kept white with blue doors and windows.", wiki: Sidi_Bou_Said}
+- {id: ennejma-ezzahra, name: Ennejma Ezzahra, osm: w90263415, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 60, depth: 50, height: 10, court: [22, 16], colour: white, roofs: flat, pool: true},
+   phases: [[1922, now, whole]], built: "1912 to 1922",
+   text: "The palace of Baron Rodolphe d'Erlanger, a painter and scholar of Arab music, who made the village's white and blue the rule. It has housed a centre for Arab and Mediterranean music since 1991.", wiki: Ennejma_Ezzahra}
+- {id: abdellia, name: Abdellia Palace, osm: r5404942, turn: 151, rank: 3, evidence: standing,
+   shape: {kind: riad, width: 64, depth: 56, height: 12, court: [26, 20], colour: white, roofs: flat},
+   phases: [[1500, now, whole]], built: "1500, under the Hafsid sultan Abu Abdallah Muhammad IV al-Mutawakkil",
+   text: "A summer palace of the Hafsids in the gardens of La Marsa, later the summer house of the Muradid and Husainid beys. It holds exhibitions.", wiki: Abdellia_Palace}
+- {id: sidi-abdelaziz, name: Sidi Abdelaziz Mosque, osm: w90079048, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 60, depth: 50, height: 8, court: [30, 16], colour: white, roofs: flat, minaret: {at: [-24, 20], height: 22, side: 4.5}},
+   phases: [[1600, now, whole]], built: "around the tomb of Sidi Abdelaziz, a holy man of the 13th century",
+   text: "The mosque of La Marsa by the sea, named after a holy man buried there.", wiki: La_Marsa}
+- {id: saint-augustin, name: Church of St Augustine and St Fidelis, osm: w93164266, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: church, width: 20, depth: 45, height: 14, towers: 24},
+   phases: [[1848, now, whole]], built: "1848",
+   text: "The church of the Italian and Maltese fishermen of La Goulette, where Sicilians, Jews and Muslims lived side by side until the 1960s.", wiki: La_Goulette}
+
+# The modern city
+- {id: menzah, name: El Menzah Stadium, osm: r5405848, turn: 147, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 232, width: 200, height: 25, field: [105, 68]},
+   phases: [[1967, now, whole]], built: "1967, for the Mediterranean Games",
+   text: "The stadium built for the Mediterranean Games of 1967 on the site of the old Vélodrome, with about 40,000 seats.", wiki: El_Menzah_Stadium}
+- {id: rades, name: Hammadi Agrebi Stadium, osm: w104576770, turn: 164, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 270, width: 230, height: 40, field: [105, 68], roof: true},
+   phases: [[2001, now, whole]], built: "1998 to 2001, for the Mediterranean Games",
+   text: "The largest stadium of Tunisia, with 60,000 seats, at Radès south of the lake.", wiki: Hammadi_Agrebi_Stadium}
+- {id: palais-sports, name: El Menzah Sports Palace, osm: w105557854, turn: 179, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[1967, now, whole]], built: "1967",
+   text: "The indoor hall beside the stadium of El Menzah.", wiki: El_Menzah_Sports_Palace}
+- {id: zouiten, name: Chedli Zouiten Stadium, osm: w104343367, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 140, height: 12, field: [105, 68]},
+   phases: [[1938, now, whole]], built: "1938",
+   text: "The old stadium of Tunis below the Belvédère hill, opened in the time of the protectorate.", wiki: Chedly_Zouiten_Stadium}
+- {id: abdelaziz-saoud, name: King Abdulaziz Mosque, osm: w33074686, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: jamaa, width: 40, depth: 38, height: 10, colour: white, roofs: flat, minaret: {at: [-16, 16], height: 40, side: 5}},
+   phases: [[1990, now, whole]], built: "1980s or 1990s",
+   text: "A large mosque of El Menzah, named after the founder of Saudi Arabia, whose government paid for it.", wiki: El_Menzah}

@@ -1,0 +1,253 @@
+# Where the town was built up and when, its ramparts, rivers, fires, gardens and bridges. Places are latitude and longitude.
+# All is drawn by hand from general knowledge of published maps and plans and from today's streets, and is approximate.
+
+# The town of about 1900, where the houses of today are mostly older than outside it (moscow/modern.py).
+old: [[50.4760, 30.5050], [50.4740, 30.5190], [50.4600, 30.5280], [50.4480, 30.5420], [50.4380, 30.5540], [50.4300, 30.5600], [50.4280, 30.5450],
+      [50.4330, 30.5250], [50.4360, 30.5050], [50.4420, 30.4900], [50.4520, 30.4880], [50.4620, 30.4920], [50.4700, 30.4980]]
+# Khreshchatyk and the streets beside it, which mines blew up in September 1941 and which were rebuilt from 1946 to 1957.
+# A house there without a year of its own is from the rebuilding (kyiv/modern.py).
+rebuilt:
+  years: [1946, 1957]
+  area: &khreshchatyk [[50.4545, 30.5270], [50.4532, 30.5312], [50.4500, 30.5275], [50.4470, 30.5255], [50.4425, 30.5238], [50.4413, 30.5205], [50.4430, 30.5180],
+                       [50.4475, 30.5203], [50.4503, 30.5213], [50.4525, 30.5238]]
+
+# Places before the town of the 15th century, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it.
+early:
+  # Farmers of the Zarubintsy culture, then the hillfort of the 6th to 10th centuries, then Volodymyr's town of princes'
+  # courts and churches, which the Mongols burned in 1240.
+  - name: The Old Kyiv Hill
+    lot: 240
+    levels: [[250 BCE, 0], [200 BCE, 0.25], [150, 0.25], [250, 0], [550, 0], [650, 0.3], [900, 0.45], [988, 0.5], [1000, 0.5], [1200, 0.6],
+             [1240, 0.6], [1241, 0], [1260, 0.05], [1482, 0.05], [1483, 0]]
+    area: &volodymyr [[50.4605, 30.5160], [50.4598, 30.5190], [50.4580, 30.5200], [50.4560, 30.5197], [50.4548, 30.5175], [50.4551, 30.5148],
+                      [50.4568, 30.5135], [50.4590, 30.5140]]
+  # The harbour town of craftsmen and merchants below the hills, from the 9th century, with a village of the Kyiv culture before it.
+  - name: Podil
+    levels: [[300, 0], [350, 0.15], [550, 0.15], [650, 0.2], [880, 0.3], [950, 0.4], [1100, 0.6], [1240, 0.6], [1241, 0.05], [1300, 0.15], [1420, 0]]
+    area: [[50.4720, 30.5100], [50.4720, 30.5180], [50.4680, 30.5235], [50.4625, 30.5255], [50.4602, 30.5235], [50.4608, 30.5190], [50.4630, 30.5150],
+           [50.4660, 30.5100], [50.4690, 30.5080]]
+  # Yaroslav's town inside the ramparts of 1037: monasteries, the courts of boyars and the houses of their people.
+  - name: Yaroslav's town
+    levels: [[1037, 0], [1060, 0.25], [1150, 0.4], [1240, 0.45], [1241, 0], [1300, 0.04], [1500, 0.04], [1520, 0]]
+    area: &yaroslav [[50.4562, 30.5135], [50.4566, 30.5095], [50.4558, 30.5052], [50.4537, 30.5068], [50.4512, 30.5098], [50.4489, 30.5134], [50.4489, 30.5175],
+                     [50.4497, 30.5232], [50.4525, 30.5240], [50.4552, 30.5232], [50.4565, 30.5215], [50.4580, 30.5200]]
+  - name: Kopyriv End
+    levels: [[1050, 0], [1150, 0.3], [1240, 0.3], [1241, 0]]
+    area: [[50.4600, 30.5030], [50.4606, 30.5100], [50.4588, 30.5125], [50.4568, 30.5095], [50.4570, 30.5055]]
+  - name: The village by the caves
+    levels: [[1051, 0], [1100, 0.2], [1240, 0.25], [1241, 0.03], [1300, 0.1], [1600, 0.15], [1650, 0]]
+    area: [[50.4385, 30.5505], [50.4378, 30.5585], [50.4335, 30.5620], [50.4312, 30.5565], [50.4340, 30.5505]]
+  - name: Vydubychi
+    levels: [[1070, 0], [1100, 0.15], [1240, 0.15], [1241, 0]]
+    area: [[50.4185, 30.5640], [50.4180, 30.5690], [50.4155, 30.5695], [50.4160, 30.5640]]
+  # Villages of the Bronze Age on the hills.
+  - name: The village on the Shchekavytsia
+    levels: [[1000 BCE, 0.2], [800 BCE, 0.2], [700 BCE, 0]]
+    area: [[50.4680, 30.5050], [50.4682, 30.5090], [50.4660, 30.5095], [50.4655, 30.5060]]
+  - name: The village above the Lybid
+    levels: [[1000 BCE, 0.2], [750 BCE, 0.2], [650 BCE, 0]]
+    area: [[50.4330, 30.5000], [50.4330, 30.5050], [50.4305, 30.5050], [50.4305, 30.5000]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (moscow/fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  - year: 1420
+    areas: [&podil1400 [[50.4680, 30.5110], [50.4680, 30.5200], [50.4640, 30.5240], [50.4610, 30.5232], [50.4615, 30.5175], [50.4640, 30.5130]]]
+  - year: 1550
+    areas: [&podil1550 [[50.4700, 30.5090], [50.4705, 30.5190], [50.4670, 30.5240], [50.4610, 30.5250], [50.4600, 30.5200], [50.4625, 30.5140], [50.4660, 30.5095]]]
+  - year: 1650
+    areas: [&podil [[50.4730, 30.5070], [50.4730, 30.5190], [50.4680, 30.5250], [50.4600, 30.5260], [50.4590, 30.5210], [50.4615, 30.5140], [50.4660, 30.5085], [50.4700, 30.5060]],
+            [[50.4560, 30.5110], [50.4560, 30.5220], [50.4520, 30.5230], [50.4510, 30.5130]],
+            &pechersk [[50.4400, 30.5480], [50.4390, 30.5590], [50.4330, 30.5620], [50.4320, 30.5540], [50.4360, 30.5470]]]
+  - year: 1750
+    areas: [*podil, *yaroslav, [[50.4760, 30.5070], [50.4760, 30.5150], [50.4730, 30.5190], [50.4730, 30.5070]],
+            [[50.4450, 30.5400], [50.4440, 30.5520], [50.4330, 30.5620], [50.4300, 30.5530], [50.4370, 30.5400]]]
+  - year: 1830
+    areas: [*podil, [[50.4760, 30.5070], [50.4760, 30.5150], [50.4730, 30.5190], [50.4730, 30.5070]],
+            [[50.4560, 30.5050], [50.4565, 30.5230], [50.4520, 30.5270], [50.4490, 30.5320], [50.4450, 30.5400], [50.4400, 30.5420], [50.4390, 30.5320], [50.4420, 30.5210],
+             [50.4460, 30.5140], [50.4489, 30.5090]],
+            [[50.4450, 30.5400], [50.4440, 30.5520], [50.4330, 30.5620], [50.4300, 30.5530], [50.4370, 30.5400]]]
+  - year: 1870
+    areas: [*podil, [[50.4780, 30.5060], [50.4770, 30.5160], [50.4730, 30.5190], [50.4730, 30.5060]],
+            [[50.4620, 30.4980], [50.4600, 30.5130], [50.4565, 30.5230], [50.4490, 30.5340], [50.4460, 30.5420], [50.4390, 30.5480], [50.4320, 30.5480], [50.4350, 30.5300],
+             [50.4380, 30.5200], [50.4400, 30.5050], [50.4460, 30.4980], [50.4540, 30.4930]],
+            [[50.4450, 30.5400], [50.4440, 30.5520], [50.4330, 30.5620], [50.4300, 30.5530], [50.4370, 30.5400]]]
+  - year: 1900
+    areas: [[[50.4900, 30.4900], [50.4800, 30.5120], [50.4720, 30.5200], [50.4600, 30.5280], [50.4480, 30.5420], [50.4380, 30.5530], [50.4280, 30.5640], [50.4200, 30.5580],
+             [50.4150, 30.5250], [50.4200, 30.5100], [50.4280, 30.4950], [50.4330, 30.4700], [50.4420, 30.4600], [50.4520, 30.4600], [50.4600, 30.4700], [50.4700, 30.4800],
+             [50.4820, 30.4800]]]
+  - year: 1914
+    areas: [[[50.5000, 30.4700], [50.4900, 30.5000], [50.4750, 30.5200], [50.4500, 30.5420], [50.4300, 30.5650], [50.4150, 30.5650], [50.4000, 30.5300], [50.4050, 30.5000],
+             [50.4200, 30.4700], [50.4300, 30.4500], [50.4450, 30.4300], [50.4580, 30.4400], [50.4700, 30.4500], [50.4850, 30.4550]],
+            [[50.4445, 30.6360], [50.4475, 30.6326], [50.4508, 30.6287], [50.4496, 30.6219], [50.4482, 30.6157], [50.4445, 30.6162], [50.4410, 30.6161], [50.4391, 30.6218], [50.4379, 30.6289], [50.4415, 30.6326]],
+            [[50.4560, 30.5836], [50.4583, 30.5833], [50.4589, 30.5792], [50.4596, 30.5754], [50.4581, 30.5723], [50.4560, 30.5697], [50.4541, 30.5728], [50.4524, 30.5754], [50.4529, 30.5793], [50.4535, 30.5836]],
+            [[50.4575, 30.3846], [50.4613, 30.3847], [50.4634, 30.3785], [50.4646, 30.3707], [50.4607, 30.3667], [50.4575, 30.3630], [50.4543, 30.3667], [50.4507, 30.3709], [50.4519, 30.3783], [50.4535, 30.3852]]]
+
+# The great fires and the destruction of 1941, which end the houses in their areas. Most of a burned area was built again
+# within `until`, and `rebuilt` is the share of lots that were. The areas are estimates.
+fires:
+  # Edigü of the Golden Horde, the Crimean Tatars of Meñli Giray, the Lithuanian army of Radziwiłł, the fire of Pechersk and the fire of Podil.
+  - {year: 1416, until: 1430, rebuilt: 0.8, area: *podil1400}
+  - {year: 1482, until: 1500, rebuilt: 0.7, area: *podil1400}
+  - {year: 1651, until: 1665, rebuilt: 0.8, area: *podil1550}
+  - {year: 1718, until: 1726, rebuilt: 1, area: *pechersk}
+  - {year: 1811, until: 1825, rebuilt: 0.9, area: *podil}
+  - {year: 1941, until: 1946, rebuilt: 0, area: *khreshchatyk}
+
+# Where houses of brick and stone stood among the wooden ones from the late 17th century: around the square of Podil,
+# by Saint Sophia and around the Lavra.
+stone:
+  - [[50.4670, 30.5130], [50.4670, 30.5200], [50.4630, 30.5220], [50.4625, 30.5150]]
+  - [[50.4545, 30.5120], [50.4545, 30.5200], [50.4520, 30.5200], [50.4520, 30.5120]]
+  - [[50.4385, 30.5505], [50.4378, 30.5585], [50.4335, 30.5620], [50.4312, 30.5565], [50.4340, 30.5505]]
+
+# Villages around the town, with the share of their lots built on in each year, until the city swallowed them.
+villages:
+  - {name: Kurenivka, at: [50.4830, 30.4820], radius: 260, levels: &old [[1300, 0], [1500, 0.2], [1700, 0.4], [1850, 0.5], [1950, 0.5], [1975, 0]]}
+  - {name: Priorka, at: [50.4960, 30.4720], radius: 240, levels: *old}
+  - {name: Obolon, at: [50.5020, 30.5070], radius: 240, levels: *old}
+  - {name: Syrets, at: [50.4720, 30.4300], radius: 220, levels: *old}
+  - {name: Shuliavka, at: [50.4540, 30.4520], radius: 220, levels: [[1600, 0], [1700, 0.3], [1850, 0.5], [1890, 0]]}
+  - {name: Nyvky, at: [50.4650, 30.4050], radius: 200, levels: *old}
+  - {name: Sviatoshyn, at: [50.4600, 30.3700], radius: 220, levels: [[1600, 0], [1700, 0.3], [1890, 0.4], [1910, 0]]}
+  - {name: Borshchahivka, at: [50.4300, 30.3800], radius: 240, levels: *old}
+  - {name: Chokolivka, at: [50.4320, 30.4530], radius: 200, levels: *old}
+  - {name: Solomianka, at: [50.4300, 30.4800], radius: 220, levels: [[1700, 0], [1800, 0.3], [1880, 0.5], [1900, 0]]}
+  - {name: Zhuliany, at: [50.4050, 30.4350], radius: 240, levels: *old}
+  - {name: Holosiiv, at: [50.3900, 30.5150], radius: 200, levels: *old}
+  - {name: Demiivka, at: [50.4100, 30.5180], radius: 220, levels: [[1700, 0], [1800, 0.3], [1880, 0.5], [1914, 0]]}
+  - {name: Teremky, at: [50.3650, 30.4550], radius: 200, levels: *old}
+  - {name: Pyrohiv, at: [50.3500, 30.5150], radius: 220, levels: *old}
+  - {name: Kytaiv, at: [50.3680, 30.5470], radius: 180, levels: *old}
+  - {name: Zvirynets, at: [50.4230, 30.5550], radius: 200, levels: [[1300, 0], [1500, 0.2], [1700, 0.4], [1880, 0.5], [1914, 0]]}
+  - {name: Nikolska Slobidka, at: [50.4560, 30.5760], radius: 260, levels: [[1650, 0], [1700, 0.3], [1850, 0.5], [1914, 0]]}
+  - {name: Darnytsia, at: [50.4450, 30.6250], radius: 260, levels: [[1500, 0], [1600, 0.2], [1800, 0.4], [1890, 0.5], [1914, 0]]}
+  - {name: Voskresenka, at: [50.4740, 30.6050], radius: 220, levels: *old}
+  - {name: Vyhurivshchyna, at: [50.4950, 30.6150], radius: 220, levels: *old}
+  - {name: Troieshchyna, at: [50.5200, 30.6150], radius: 260, levels: *old}
+  - {name: Osokorky, at: [50.3950, 30.6200], radius: 260, levels: *old}
+  - {name: Pozniaky, at: [50.4000, 30.6450], radius: 240, levels: *old}
+  - {name: Bortnychi, at: [50.3850, 30.6900], radius: 260, levels: *old}
+  - {name: Bykivnia, at: [50.4700, 30.6650], radius: 200, levels: *old}
+  - {name: Trukhaniv Slobidka, at: [50.4585, 30.5420], radius: 220, levels: [[1880, 0], [1910, 0.4], [1940, 0.5], [1943, 0]]}
+
+# The Pochaina in the ages before today's water, as a line of points with a width in metres each. It ran beside the
+# Dnieper along Obolon to its mouth below Podil. After the Dnieper moved its bed in 1712 the Pochaina narrowed, and by
+# the 1930s it was filled in below Obolon. Its lakes in Obolon are left. The courses are estimates.
+rivers:
+  channels:
+    pochaina: [[50.5100, 30.4990, 70], [50.5000, 30.5020, 70], [50.4933, 30.5050, 70], [50.4880, 30.5140, 70], [50.4800, 30.5185, 75], [50.4730, 30.5225, 80],
+               [50.4660, 30.5255, 80], [50.4600, 30.5275, 80]]
+    stream: [[50.5100, 30.4990, 30], [50.5000, 30.5020, 30], [50.4933, 30.5050, 30], [50.4880, 30.5140, 30], [50.4800, 30.5185, 30], [50.4730, 30.5225, 35],
+             [50.4660, 30.5255, 35], [50.4600, 30.5275, 35]]
+  ponds: {}
+  ages:
+    - {until: 1712, channels: [pochaina]}
+    - {until: 1935, channels: [stream]}
+    - {until: now}
+
+# Waters of today that were dug later, with the year from which they held water.
+dug:
+  - {name: The canal of Rusanivka, from: 1962, osm: [r1655109]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Sofiivska Square, from: 1037, to: now, area: [[50.4545, 30.5158], [50.4543, 30.5180], [50.4526, 30.5175], [50.4528, 30.5158]]}
+  - {name: Mykhailivska Square, from: 1113, to: now, area: [[50.4555, 30.5195], [50.4553, 30.5222], [50.4538, 30.5222], [50.4540, 30.5195]]}
+  - {name: Maidan Nezalezhnosti, from: 1870, to: now, area: [[50.4507, 30.5222], [50.4502, 30.5250], [50.4487, 30.5244], [50.4492, 30.5218]]}
+  - {name: European Square, from: 1840, to: now, area: [[50.4545, 30.5275], [50.4540, 30.5300], [50.4525, 30.5295], [50.4530, 30.5270]]}
+  - {name: Poshtova Square, from: 1800, to: now, area: [[50.4595, 30.5245], [50.4590, 30.5265], [50.4580, 30.5258], [50.4585, 30.5240]]}
+
+# Gardens and open land that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The palace garden at Pechersk, spread: 160, from: 1745, to: now, area: [[50.4500, 30.5350], [50.4470, 30.5420], [50.4445, 30.5405], [50.4470, 30.5340]]}
+  - {name: Volodymyr Hill, spread: 170, from: 1853, to: now, area: [[50.4580, 30.5235], [50.4568, 30.5268], [50.4545, 30.5258], [50.4556, 30.5228]]}
+  - {name: The university's botanical garden, spread: 150, from: 1841, to: now, area: [[50.4455, 30.5010], [50.4450, 30.5080], [50.4410, 30.5075], [50.4415, 30.5010]]}
+  - {name: Taras Shevchenko Park, spread: 160, from: 1860, to: now, area: [[50.4445, 30.5118], [50.4442, 30.5162], [50.4422, 30.5158], [50.4425, 30.5118]]}
+  - {name: Hryshko Botanical Garden, spread: 140, from: 1935, to: now, area: [[50.4200, 30.5550], [50.4200, 30.5650], [50.4110, 30.5650], [50.4110, 30.5550]]}
+# Gardens and orchards in the yards of the wooden town, as single trees and small groups.
+orchards: {area: [[50.4560, 30.5050], [50.4565, 30.5230], [50.4520, 30.5270], [50.4490, 30.5320], [50.4450, 30.5400], [50.4400, 30.5420], [50.4390, 30.5320], [50.4420, 30.5210],
+                  [50.4460, 30.5140], [50.4489, 30.5090]]}
+forests:
+  - {name: The forest on the western hills, from: 1000 BCE, to: 1750, area: [[50.4700, 30.4600], [50.4650, 30.4900], [50.4500, 30.4950], [50.4400, 30.4800], [50.4500, 30.4500]]}
+  - {name: The forest of Syrets and Babyn Yar, from: 1000 BCE, to: 1900, area: [[50.4850, 30.4300], [50.4800, 30.4600], [50.4650, 30.4500], [50.4700, 30.4200]]}
+  - {name: The forest of Holosiiv, from: 1000 BCE, to: 1950, area: [[50.4000, 30.4900], [50.3900, 30.5300], [50.3700, 30.5200], [50.3750, 30.4800]]}
+  - {name: The pine forest of the left bank, from: 1000 BCE, to: 1955, area: [[50.4900, 30.6300], [50.4800, 30.7000], [50.4400, 30.7000], [50.4500, 30.6400]]}
+  - {name: The woods of Pechersk and Zvirynets, from: 1000 BCE, to: 1850, area: [[50.4350, 30.5450], [50.4280, 30.5640], [50.4150, 30.5600], [50.4200, 30.5450]]}
+
+# The walls. The ramparts of earth are drawn as banks.
+walls:
+  - {name: Ramparts of Volodymyr's town, from: 988, to: 1240, width: 16, height: 6, surface: bank, points: [[50.4605, 30.5160], [50.4598, 30.5190], [50.4580, 30.5200], [50.4560, 30.5197], [50.4548, 30.5175], [50.4551, 30.5148],
+     [50.4568, 30.5135], [50.4590, 30.5140], [50.4605, 30.5160]]}
+  # The ramparts of 1037 were 3.5 km long. The Muscovite garrison kept them up as the Old Kyiv fortress until they were levelled in the 1830s.
+  - {name: Ramparts of Yaroslav's town, from: 1037, to: 1835, width: 26, height: 10, surface: bank, points: *yaroslav}
+  - {name: The castle on the Castle Hill, from: 1362, to: 1651, width: 3, height: 7, surface: wood, towers: 70, tower: [6, 6, 4],
+     points: [[50.4640, 30.5112], [50.4643, 30.5130], [50.4632, 30.5150], [50.4620, 30.5148], [50.4617, 30.5125], [50.4628, 30.5108], [50.4640, 30.5112]]}
+  - {name: Walls of the Lavra, from: 1701, to: now, width: 2.5, height: 7, surface: plaster, towers: 120, tower: [6, 6, 5], outline: [r10279664]}
+  # Peter I's fortress of earth around the Lavra, rebuilt in brick as the citadel of the New Kyiv Fortress from 1831.
+  - {name: Ramparts of the Pechersk fortress, from: 1706, to: 1831, width: 20, height: 6, surface: bank,
+     points: [[50.4415, 30.5470], [50.4385, 30.5440], [50.4345, 30.5450], [50.4310, 30.5490], [50.4290, 30.5560], [50.4285, 30.5610]]}
+  - {name: Citadel of the New Kyiv Fortress, from: 1846, to: 1925, width: 22, height: 7, surface: rampart,
+     points: [[50.4440, 30.5465], [50.4400, 30.5420], [50.4350, 30.5400], [50.4330, 30.5262], [50.4300, 30.5330], [50.4285, 30.5450], [50.4270, 30.5560], [50.4265, 30.5610]]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (moscow/bridges.py).
+bridges:
+  - {name: The floating bridge at Navodnytsia, from: 1700, to: 1855, at: [50.4262, 30.5800], bearing: 100, length: 700, width: 7, surface: wood, clear: 1.2}
+  - {name: Yevheniia Bosh Bridge, from: 1925, to: 1941, at: [50.4440, 30.5650], bearing: 115, length: 780, width: 12, span: 110, surface: concrete}
+bridge_years:
+  міст Патона: 1953
+  міст Метро: 1965
+  Північний міст: 1976
+  Південний міст: 1990
+  Дарницький автомобільно-залізничний міст: 2011
+  Подільський мостовий перехід: 2020
+  Гаванський міст: 1963
+  Рибальський міст: 1963
+  Рибальський залізничний міст: 1929
+
+# Streets drawn by hand. Today's streets are the map's.
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened: []
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Dnieper, at: [50.4500, 30.5560], kind: water, from: 1000 BCE, to: now}
+  - {name: Dnieper, at: [50.4050, 30.5900], kind: water, from: 1000 BCE, to: now}
+  - {name: Pochaina, at: [50.4800, 30.5185], kind: water, from: 1000 BCE, to: 1935}
+  - {name: Desenka, at: [50.4950, 30.5600], kind: water, from: 1000 BCE, to: now}
+  - {name: Old Kyiv Hill, at: [50.4580, 30.5165], kind: hill, from: 1000 BCE, to: now}
+  - {name: Castle Hill, at: [50.4630, 30.5130], kind: hill, from: 1000 BCE, to: now}
+  - {name: Shchekavytsia, at: [50.4670, 30.5070], kind: hill, from: 1000 BCE, to: now}
+  - {name: Volodymyr Hill, at: [50.4565, 30.5250], kind: hill, from: 1853, to: now}
+  - {name: Bald Mountain, at: [50.4150, 30.5330], kind: hill, from: 1000 BCE, to: now}
+  - {name: Batyieva Hill, at: [50.4290, 30.4700], kind: hill, from: 1000 BCE, to: now}
+  - {name: Volodymyr's town, at: [50.4572, 30.5172], kind: quarter, from: 988, to: 1240}
+  - {name: Yaroslav's town, at: [50.4525, 30.5130], kind: quarter, from: 1037, to: 1240}
+  - {name: Upper Town, at: [50.4525, 30.5130], kind: quarter, from: 1650, to: now}
+  - {name: Podil, at: [50.4660, 30.5150], kind: quarter, from: 880, to: now}
+  - {name: Kopyriv End, at: [50.4590, 30.5070], kind: quarter, from: 1050, to: 1240}
+  - {name: Pechersk, at: [50.4380, 30.5450], kind: quarter, from: 1650, to: now}
+  - {name: Lypky, at: [50.4440, 30.5330], kind: quarter, from: 1800, to: now}
+  - {name: Khreshchatyk, at: [50.4470, 30.5220], kind: quarter, from: 1800, to: now}
+  - {name: Kudriavets, at: [50.4590, 30.5040], kind: quarter, from: 1700, to: now}
+  - {name: Lukianivka, at: [50.4620, 30.4820], kind: quarter, from: 1850, to: now}
+  - {name: Plosska, at: [50.4760, 30.5100], kind: quarter, from: 1700, to: 1930}
+  - {name: Obolon, at: [50.5050, 30.5050], kind: quarter, from: 1970, to: now}
+  - {name: Kurenivka, at: [50.4850, 30.4800], kind: quarter, from: 1600, to: now}
+  - {name: Shuliavka, at: [50.4540, 30.4520], kind: quarter, from: 1700, to: now}
+  - {name: Solomianka, at: [50.4300, 30.4800], kind: quarter, from: 1800, to: now}
+  - {name: Demiivka, at: [50.4100, 30.5180], kind: quarter, from: 1800, to: now}
+  - {name: Holosiiv, at: [50.3900, 30.5100], kind: quarter, from: 1630, to: now}
+  - {name: Zvirynets, at: [50.4230, 30.5550], kind: quarter, from: 1200, to: now}
+  - {name: Trukhaniv Island, at: [50.4630, 30.5420], kind: quarter, from: 1000 BCE, to: now}
+  - {name: Hydropark, at: [50.4450, 30.5760], kind: quarter, from: 1965, to: now}
+  - {name: Darnytsia, at: [50.4450, 30.6250], kind: quarter, from: 1500, to: now}
+  - {name: Rusanivka, at: [50.4420, 30.5960], kind: quarter, from: 1962, to: now}
+  - {name: Berezniaky, at: [50.4250, 30.6050], kind: quarter, from: 1970, to: now}
+  - {name: Troieshchyna, at: [50.5150, 30.6100], kind: quarter, from: 1500, to: now}
+  - {name: Osokorky, at: [50.3950, 30.6200], kind: quarter, from: 1500, to: now}
+  - {name: Pozniaky, at: [50.4000, 30.6450], kind: quarter, from: 1500, to: now}
+  - {name: Sviatoshyn, at: [50.4580, 30.3700], kind: quarter, from: 1600, to: now}
+  - {name: Babyn Yar, at: [50.4720, 30.4480], kind: hill, from: 1400, to: now}

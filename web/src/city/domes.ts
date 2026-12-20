@@ -4,6 +4,7 @@
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Shape } from './model';
 import { circle, rectangle, type Solids } from './solids';
+import { loft } from './london';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
@@ -194,7 +195,10 @@ export function spire(out: Solids, { diameter, height, cap, tiled, stone, galler
   if (cap !== 'none') finial(out, 0, 0, height - 0.3, Math.max(1.5, height * 0.05));
 }
 
-/** Round towers, or square ones, with walls from each to the next. */
+/**
+ * Round towers, or square ones, with walls from each to the next. The towers stand east and north of the place, and a square
+ * tower's sides run along the two walls it joins, or halfway between their directions where they meet at another angle.
+ */
 export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fort'>): void {
   const stone = patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
   towers.forEach(([x, y, diameter, height], i) => {
@@ -203,8 +207,14 @@ export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fo
     const [sx, sy] = [(-(ny - y) / length) * 2, ((nx - x) / length) * 2];
     // The ground can rise between two towers, so the walls go down far enough.
     out.prism([[x - sx, y - sy], [nx - sx, ny - sy], [nx + sx, ny + sy], [x + sx, y + sy]], -25, wall, stone);
-    if (square) out.box(x, y, diameter, diameter, -25, height, stone, S.paving);
-    else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
+    if (square) {
+      // A square looks the same every quarter turn, so the walls' directions are averaged four times over.
+      const [px, py] = towers[(i + towers.length - 1) % towers.length]!;
+      const angles = [Math.atan2(y - py, x - px), Math.atan2(ny - y, nx - x)];
+      const along = Math.atan2(angles.reduce((sum, a) => sum + Math.sin(4 * a), 0), angles.reduce((sum, a) => sum + Math.cos(4 * a), 0)) / 4;
+      const [sin, cos] = [Math.sin(along), Math.cos(along)];
+      out.prism(rectangle(0, 0, diameter, diameter).map(([a, b]) => [x + a * cos - b * sin, y + a * sin + b * cos] as const), -25, height, stone, S.paving);
+    } else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
     if (cones) out.round(x, y, height, height + diameter * 0.8, diameter * 0.46, 0.1, S.lead, 16);
   });
 }
@@ -222,14 +232,24 @@ export function basin(out: Solids, { width, depth, height, dry }: Of<'basin'>): 
 }
 
 /** A bridge that hangs from two towers. Its front looks along it, and heights count from the water. */
-export function hanging(out: Solids, { length, side, width, deck, height, leaning, red, stayed }: Of<'hanging'>): void {
-  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : [176, 182, 186] };
+export function hanging(out: Solids, { length, side, width, deck, height, leaning, red, stayed, stone }: Of<'hanging'>): void {
+  const steel: Surface = { ...S.concrete, material: MATERIAL.plain, colour: red ? [168, 70, 52] : stone ? [190, 182, 164] : [176, 182, 186] };
   const road = { ...S.paving, colour: [112, 112, 114] } as Surface;
   out.box(0, 0, width, length + side * 2, deck - 3, deck, steel, road);
   for (const end of [-1, 1]) {
     const y = (end * length) / 2;
-    for (const x of [-1, 1]) out.box(x * (width / 2 + 2), y, 5, 6, -8, height, steel);
-    for (const z of [deck - 8, deck + (height - deck) * 0.5, height - 6]) out.box(0, y, width + 4, 4.5, z, z + 5, steel);
+    if (stone) {
+      // Three piers of granite carry the top of the tower over two pointed arches.
+      const granite = patterned({ ...S.granite, colour: [184, 170, 150] }, MATERIAL.blocks, 0, 0);
+      const spring = deck + (height - deck) * 0.45;
+      const arch = deck + (height - deck) * 0.7;
+      for (const x of [-1, 0, 1]) out.box(x * (width / 2 + 1), y, x ? 8 : 6, 18, -8, arch, granite);
+      for (const x of [-1, 1]) loft(out, [[spring, rectangle(x * width * 0.25, y, width / 2 - 4, 18)], [arch, rectangle(x * width * 0.25, y, 1, 18)]], granite);
+      out.box(0, y, width + 10, 18, arch, height, granite, S.paving);
+    } else {
+      for (const x of [-1, 1]) out.box(x * (width / 2 + 2), y, 5, 6, -8, height, steel);
+      for (const z of [deck - 8, deck + (height - deck) * 0.5, height - 6]) out.box(0, y, width + 4, 4.5, z, z + 5, steel);
+    }
     // Piers under the ends of the road.
     for (let i = 1; i <= Math.floor(side / 55); i++) out.box(0, end * (length / 2 + i * 50), width * 0.6, 3, -8, deck - 3, steel);
   }

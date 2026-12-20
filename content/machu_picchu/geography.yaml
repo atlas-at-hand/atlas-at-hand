@@ -1,0 +1,145 @@
+# The Inca sites, the clearings in the forest, the terraces, squares, channels, towns and names of Machu Picchu and the
+# country around it. Places are latitude and longitude. Areas drawn by hand follow published plans, OpenStreetMap and
+# the ground, and are approximate; so are the years in which the forest came back and was cleared again.
+
+# The Inca sites: OpenStreetMap's archaeological areas (`osm`), with the year each was built. Every building inside
+# one (or within `around` metres) is an Inca house (pipeline/src/atlas/derivations/machu_picchu/fabric.py). The years
+# are those of Pachacuti's and Topa Inca's building in the valley, about 1450 to 1490, and are estimates for each site.
+sites:
+  - {name: Machu Picchu, osm: w157376572, from: 1450, around: 25}
+  - {name: Huayna Picchu, osm: w942151351, from: 1460, around: 20}
+  - {name: Temple of the Moon, osm: w363418345, from: 1470}
+  - {name: Inti Punku, osm: w614955542, from: 1460}
+  - {name: Intipata, osm: w154508446, from: 1460}
+  - {name: Wiñay Wayna, osm: w153870610, from: 1460}
+  - {name: Phuyupatamarca, osm: w770646875, from: 1460}
+  - {name: Sayacmarca, osm: w614953139, from: 1460}
+  - {name: Runkuraqay, osm: w474039357, from: 1460}
+  - {name: Chachabamba, osm: w789627092, from: 1460}
+  - {name: Llactapata, osm: w760434749, from: 1460, around: 40}
+  - {name: Torontoy, osm: w1177936298, from: 1460}
+
+# Areas kept clear of the forest, each in its years (machu_picchu/trees.py). The Inca kept their sites, terraces and
+# roads open until they left, about 1530 to 1560. Bingham found the citadel under forest in 1911 except for the
+# terraces that farmers had cleared; the Yale expedition cleared it in 1912. When the other sites were cleared again
+# is told in their landmarks' texts; where no year is known it is a guess, named so here.
+clearings:
+  - {name: Machu Picchu, from: 1440, to: 1560, area: [[-13.16167, -72.54631], [-13.1614, -72.54557], [-13.16194, -72.54492], [-13.16266, -72.54409], [-13.16437, -72.54326], [-13.16518, -72.54317], [-13.16617, -72.54391], [-13.16626, -72.54483], [-13.16554, -72.54548], [-13.16455, -72.54603], [-13.16356, -72.54622], [-13.16266, -72.5464]]}
+  - {name: Machu Picchu cleared by Yale, from: 1912, to: now, area: [[-13.16185, -72.54612], [-13.16158, -72.54557], [-13.16203, -72.54492], [-13.16275, -72.54418], [-13.16437, -72.54335], [-13.16513, -72.54331], [-13.16599, -72.54391], [-13.16608, -72.54483], [-13.16545, -72.54538], [-13.16455, -72.54594], [-13.16356, -72.54612], [-13.16275, -72.54626]]}
+  - {name: Terraces cleared by the farmers, from: 1907, to: 1912, area: [[-13.16473, -72.54502], [-13.16437, -72.54437], [-13.16455, -72.5434], [-13.16513, -72.54331], [-13.16599, -72.54391], [-13.16608, -72.54483], [-13.16536, -72.5452]]}
+  - {name: The farmers' fields below the city, from: 1907, to: 1950, area: [[-13.16455, -72.54603], [-13.16428, -72.54557], [-13.16527, -72.54538], [-13.1659, -72.54575], [-13.16536, -72.54622]]}
+  - {name: Huayna Picchu, from: 1450, to: 1560, area: [[-13.1569, -72.54668], [-13.15708, -72.54622], [-13.15672, -72.54575], [-13.15587, -72.54571], [-13.15569, -72.54612], [-13.15619, -72.54659]]}
+  - {name: Huayna Picchu, cleared for visitors (year a guess), from: 1960, to: now, area: [[-13.15686, -72.54663], [-13.15701, -72.54622], [-13.15671, -72.5458], [-13.15592, -72.54575], [-13.15575, -72.54612], [-13.1562, -72.54654]]}
+  - {name: First clearing on the ridge (an estimate), from: 1420, to: 1440, area: [[-13.16266, -72.54557], [-13.16275, -72.54492], [-13.16338, -72.54465], [-13.16374, -72.54502], [-13.16338, -72.54548]]}
+  - {name: Temple of the Moon, from: 1460, to: 1560, area: [[-13.15232, -72.54723], [-13.15232, -72.54622], [-13.15133, -72.54603], [-13.15124, -72.54705]]}
+  - {name: Inti Punku, from: 1450, to: 1560, area: [[-13.17012, -72.5343], [-13.17012, -72.53347], [-13.16941, -72.53347], [-13.16941, -72.5343]]}
+  - {name: Inti Punku, from: 1912, to: now, area: [[-13.16999, -72.53416], [-13.16999, -72.53365], [-13.16954, -72.53365], [-13.16954, -72.53416]]}
+  - {name: Intipata, from: 1450, to: 1560, area: [[-13.18748, -72.54252], [-13.18748, -72.54021], [-13.18514, -72.54021], [-13.18514, -72.54252]]}
+  - {name: Intipata, from: 1941, to: now, area: [[-13.18739, -72.54243], [-13.18739, -72.5404], [-13.18528, -72.5404], [-13.18528, -72.54243]]}
+  - {name: Wiñay Wayna, from: 1450, to: 1560, area: [[-13.19378, -72.53753], [-13.19378, -72.53532], [-13.19198, -72.53532], [-13.19198, -72.53753]]}
+  - {name: Wiñay Wayna, from: 1941, to: now, area: [[-13.19369, -72.53739], [-13.19369, -72.53545], [-13.19211, -72.53546], [-13.19211, -72.53739]]}
+  - {name: Phuyupatamarca, from: 1450, to: 1560, area: [[-13.20709, -72.53236], [-13.20709, -72.5307], [-13.20565, -72.5307], [-13.20565, -72.53236]]}
+  - {name: Phuyupatamarca, from: 1941, to: now, area: [[-13.20695, -72.53227], [-13.20695, -72.53084], [-13.20578, -72.53084], [-13.20578, -72.53227]]}
+  - {name: Sayacmarca, from: 1450, to: 1560, area: [[-13.2284, -72.51758], [-13.2284, -72.51628], [-13.2275, -72.51628], [-13.2275, -72.51758]]}
+  - {name: Sayacmarca, from: 1941, to: now, area: [[-13.22831, -72.51748], [-13.22831, -72.51638], [-13.22759, -72.51638], [-13.22759, -72.51749]]}
+  - {name: Runkuraqay, from: 1450, to: 1560, area: [[-13.22876, -72.50178], [-13.22876, -72.50095], [-13.22813, -72.50095], [-13.22813, -72.50178]]}
+  - {name: Runkuraqay, from: 1941, to: now, area: [[-13.22867, -72.50169], [-13.22867, -72.50104], [-13.22822, -72.50104], [-13.22822, -72.50169]]}
+  - {name: Chachabamba, from: 1450, to: 1560, area: [[-13.18685, -72.51084], [-13.18685, -72.50982], [-13.18595, -72.50982], [-13.18595, -72.51084]]}
+  - {name: Chachabamba, cleared again (year a guess), from: 1980, to: now, area: [[-13.18676, -72.51075], [-13.18676, -72.50992], [-13.18604, -72.50992], [-13.18604, -72.51075]]}
+  - {name: Llactapata, from: 1450, to: 1560, area: [[-13.1864, -72.58529], [-13.1864, -72.58427], [-13.18541, -72.58427], [-13.18541, -72.58529]]}
+  - {name: Torontoy, from: 1450, to: 1560, area: [[-13.20667, -72.45199], [-13.20666, -72.4507], [-13.20572, -72.4507], [-13.20572, -72.45199]]}
+  - {name: Torontoy, cleared again (year a guess), from: 1930, to: now, area: [[-13.20658, -72.4519], [-13.20657, -72.45079], [-13.20581, -72.45079], [-13.20581, -72.4519]]}
+
+# The Inca's terraced fields, for the colour of the land: the agricultural sector south and east of the city, the
+# terraces under its western side, and those of the other sites, which are their OpenStreetMap areas.
+terraces:
+  - {name: Agricultural sector, area: [[-13.16455, -72.54469], [-13.16428, -72.54418], [-13.16455, -72.54345], [-13.16509, -72.54331], [-13.1659, -72.54381], [-13.16608, -72.54455], [-13.16581, -72.54502], [-13.16509, -72.5452], [-13.16477, -72.54497]]}
+  - {name: Terraces under the west side, area: [[-13.16428, -72.54594], [-13.16419, -72.54548], [-13.16374, -72.54543], [-13.1632, -72.54566], [-13.16284, -72.54589], [-13.16311, -72.54608], [-13.16374, -72.54608]]}
+  - {name: Terraces under the eastern sector, area: [[-13.16356, -72.54446], [-13.16347, -72.54418], [-13.16284, -72.54411], [-13.16253, -72.54423], [-13.16266, -72.54448]]}
+  - {name: Intipata, osm: w154508446}
+  - {name: Wiñay Wayna, osm: w153870610}
+  - {name: Phuyupatamarca, osm: w770646875}
+
+# Grounds of beaten earth without houses, while the city was lived in. Grass covers them since.
+squares:
+  - {name: Main Plaza, from: 1450, to: 1560, area: [[-13.16271, -72.54562], [-13.1625, -72.54543], [-13.16255, -72.54525], [-13.16293, -72.54511], [-13.16333, -72.54492], [-13.16351, -72.54488], [-13.1636, -72.54506], [-13.16351, -72.5452], [-13.1632, -72.54543]]}
+  - {name: Sacred Plaza, from: 1450, to: 1560, area: [[-13.16375, -72.54535], [-13.16368, -72.5454], [-13.16362, -72.54531], [-13.16369, -72.54526]]}
+
+# Level ground: the Main Plaza, as the Inca filled and raised it. `height` is metres above today's ground at its middle.
+floors:
+  - {name: Main Plaza, height: 0, area: [[-13.16259, -72.54552], [-13.16248, -72.54527], [-13.1634, -72.54478], [-13.16356, -72.54505]]}
+
+# Peaks that the model of 30 metres cuts off, raised to their surveyed height as a cone with sides of `slope`, rise
+# over run, where that lies above the model (machu_picchu/__init__.py). Huayna Picchu is 2,693 metres high, but the
+# model's top there is 2,550. Its summit's place is that of the terraces and stairs on it in OpenStreetMap.
+peaks:
+  - {name: Huayna Picchu, at: [-13.15614, -72.54608], height: 2693, slope: 1.2}
+
+# Hand-drawn houses that OpenStreetMap lacks: the small buildings on top of Huayna Picchu and those beside the gate of
+# Inti Punku, whose places and sizes are guesses from descriptions of them. Its outlines hold every group of the citadel but the Sacred Plaza's, which are
+# landmarks.
+houses:
+  - {name: Huayna Picchu, at: [-13.15628, -72.54601], size: [6, 4], turn: 145, from: 1460}
+  - {name: Huayna Picchu, at: [-13.15644, -72.54612], size: [7, 4], turn: 145, from: 1460}
+  - {name: Huayna Picchu, at: [-13.15601, -72.54594], size: [5, 3.5], turn: 55, from: 1460}
+  - {name: Inti Punku, at: [-13.16963, -72.53384], size: [6, 4], turn: 300, from: 1460}
+  - {name: Inti Punku, at: [-13.16988, -72.53401], size: [6, 4], turn: 300, from: 1460}
+
+# The huts of the farmers who cleared and planted the terraces before 1911: Richarte and Álvarez on the agricultural
+# terraces, and Melchor Arteaga at Mandor Pampa by the river. The first huts on the ridge, before the estate was
+# built, stand for the people whose burials begin around 1420; nothing is known of their houses. Their places, sizes and years are guesses from Bingham's
+# account and photographs.
+farms:
+  - {name: Richarte, at: [-13.16513, -72.54432], size: [7, 4.5], turn: 30, from: 1907, to: 1925}
+  - {name: Richarte, at: [-13.16506, -72.54425], size: [5, 4], turn: 120, from: 1907, to: 1925}
+  - {name: Álvarez, at: [-13.1654, -72.54391], size: [7, 4.5], turn: 30, from: 1907, to: 1925}
+  - {name: Álvarez, at: [-13.16534, -72.54381], size: [5, 3.5], turn: 120, from: 1907, to: 1925}
+  - {name: Arteaga at Mandor Pampa, at: [-13.14467, -72.53684], size: [8, 5], turn: 60, from: 1880, to: 1950}
+  - {name: First houses on the ridge (an estimate), at: [-13.16311, -72.54525], size: [6, 4], turn: 55, from: 1420, to: 1460}
+  - {name: First houses on the ridge (an estimate), at: [-13.16327, -72.54509], size: [5, 4], turn: 145, from: 1420, to: 1460}
+  - {name: First houses on the ridge (an estimate), at: [-13.16302, -72.54497], size: [6, 4.5], turn: 70, from: 1420, to: 1460}
+  - {name: Arteaga at Mandor Pampa, at: [-13.14481, -72.5367], size: [5, 4], turn: 150, from: 1880, to: 1950}
+
+# The water channel of stone from the spring on the north slope of Machu Picchu mountain to the first fountain. Its
+# course over the terraces is drawn from published plans, not traced.
+channels:
+  - {name: Inca water channel, from: 1450, to: now, points: [[-13.16905, -72.54358], [-13.16824, -72.54381], [-13.16743, -72.54407], [-13.16666, -72.54431], [-13.1659, -72.54446], [-13.16527, -72.54455], [-13.16473, -72.54463], [-13.16419, -72.54466]]}
+
+# Where today's towns lie, and the year each began: Aguas Calientes as a railway camp in the late 1920s, Santa Teresa,
+# and the camp of the hydroelectric plant. Their buildings take no year before it (machu_picchu/modern.py).
+towns:
+  - {name: Aguas Calientes, from: 1928, area: [[-13.15825, -72.52996], [-13.15915, -72.52627], [-13.1587, -72.52073], [-13.15421, -72.5198], [-13.15106, -72.52257], [-13.15196, -72.52765], [-13.15511, -72.52996]]}
+  - {name: Santa Teresa, from: 1900, area: [[-13.13801, -72.60338], [-13.13712, -72.58768], [-13.12363, -72.58675], [-13.12272, -72.60245]]}
+  - {name: Hydroelectric plant, from: 1958, area: [[-13.17759, -72.5646], [-13.17759, -72.55628], [-13.17084, -72.55628], [-13.17084, -72.5646]]}
+
+# Hand-drawn ways. OpenStreetMap's are in `ways` below.
+streets:
+  - {name: Path to the Inca Bridge, from: 1450, to: now, width: 1.2, surface: stone, points: [[-13.1659, -72.54418], [-13.16662, -72.54492], [-13.16716, -72.54575], [-13.16761, -72.5464], [-13.16788, -72.54677], [-13.16837, -72.54709]]}
+
+# The years of OpenStreetMap's ways (machu_picchu/__init__.py): the railway, finished to Aguas Calientes in 1931; the
+# road from the river to the citadel, opened in 1948; other roads; paths outside the Inca's roads. Paths within
+# `inca_within` metres of an Inca site, or within `trail_within` of the Inca's roads between them (`trails`), are Inca.
+ways:
+  railway: 1931
+  roads: 1990
+  paths: 1950
+  named: {Carretera Hiram Bingham: 1948}
+  inca_within: 120
+  trail_within: 150
+  trails:
+    - [[-13.22845, -72.50139], [-13.22885, -72.50917], [-13.22799, -72.51698], [-13.21806, -72.52395], [-13.20631, -72.53153], [-13.19917, -72.53504], [-13.19298, -72.53652], [-13.18928, -72.53873], [-13.18623, -72.54127], [-13.17849, -72.53689], [-13.16976, -72.53392], [-13.1668, -72.53966], [-13.16572, -72.54381]]
+    - [[-13.16212, -72.54612], [-13.1596, -72.54686], [-13.1569, -72.54659]]
+
+# Names on the map.
+quarters:
+  - {name: Huayna Picchu, at: [-13.15753, -72.5472], kind: hill, from: 1000, to: now}
+  - {name: Machu Picchu, at: [-13.17441, -72.54197], kind: hill, from: 1000, to: now}
+  - {name: Putucusi, at: [-13.15691, -72.53547], kind: hill, from: 1000, to: now}
+  - {name: Urubamba, at: [-13.165, -72.55051], kind: water, from: 1000, to: now}
+  - {name: Hanan, at: [-13.16392, -72.54529], kind: quarter, from: 1450, to: 1540}
+  - {name: Hurin, at: [-13.1632, -72.54455], kind: quarter, from: 1450, to: 1540}
+  - {name: Agricultural sector, at: [-13.16509, -72.54418], kind: quarter, from: 1450, to: now}
+  - {name: Mandor Pampa, at: [-13.14467, -72.53684], kind: quarter, from: 1880, to: now}
+  - {name: Aguas Calientes, at: [-13.15466, -72.52534], kind: quarter, from: 1928, to: now}
+  - {name: Santa Teresa, at: [-13.13037, -72.59414], kind: quarter, from: 1900, to: now}
+  - {name: Aobamba, at: [-13.17849, -72.57014], kind: water, from: 1000, to: now}

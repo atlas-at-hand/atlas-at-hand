@@ -211,8 +211,9 @@ def _house(shape: shapely.Polygon, start: int, end: int, away: float, stone: boo
     return roofed(Building(shape, "gruenderzeit", rng.uniform(17, 23), start, end, seed=seed), 0.3)
 
 
-def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 500) -> list[Building]:
-    """The farms and villages, the inns and the suburbs that the city swallowed, each a patch with the share of its lots built on in each year."""
+def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 500, farm=None) -> list[Building]:
+    """The farms and villages, the inns and the suburbs that the city swallowed, each a patch with the share of its lots built on in each year.
+    `farm` makes the house on a lot, Stockholm's `_farm` unless a town gives its own."""
     rng = np.random.default_rng(seed)
     found = []
     for entry in entries:
@@ -223,7 +224,7 @@ def villages(entries: list[dict], closed: BaseGeometry, dry: Dry, seed: int = 50
         middle, whole = (_patch(x, y, r * share, rng) for share in (0.55, 1.05))
         for share, shape in ((1.0, middle), (0.45, whole.difference(middle))):
             found.append(Quarter(entry["name"], shape, years, shares * share, entry.get("lot", 900)))
-    return on_land(laid_out(found, closed, [], _farm, turns=(1640, 1860), rng=rng, lot=900, lasts=WOOD_LASTS, ranks=_farmsteads), dry)
+    return on_land(laid_out(found, closed, [], farm or _farm, turns=(1640, 1860), rng=rng, lot=900, lasts=WOOD_LASTS, ranks=_farmsteads), dry)
 
 
 def _farmsteads(_: Quarter, lots: list[shapely.Polygon], rng: np.random.Generator) -> np.ndarray:

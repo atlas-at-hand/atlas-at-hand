@@ -101,7 +101,7 @@ export function kofun(out: Solids, shape: Of<'kofun'>, look: Look, seed: number)
   } else {
     out.lid(below, low, flat);
   }
-  if (!grown) return;
+  if (!grown || shape.bare) return;
   // Trees over the whole mound, standing on its slopes and terraces.
   const random = dice(seed);
   const area = (Math.PI * diameter * diameter) / 4 + length * (shape.width ?? 0) * 0.5;

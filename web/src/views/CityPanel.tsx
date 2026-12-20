@@ -3,6 +3,7 @@
 import { formatYear } from '../chronology';
 import { type CityIndex, cityNameIn, type Landmark, nameIn, phaseAt, populationAt, type Stage, stageAt } from '../city/model';
 import { eraLabels, locale, t } from '../i18n';
+import { Picker, type PickerOption } from './Picker';
 import { exact, PopulationChart, range, rounded } from './PopulationChart';
 
 const dated = (year: number) => formatYear(year, locale, eraLabels);
@@ -88,23 +89,24 @@ export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhol
           </tbody>
         </table>
       </details>
-      <details>
-        <summary>{t('cityStages')}</summary>
-        <ul className="links">
-          {stages.map((entry, i) => (
-            <li key={entry.title}>
-              <button type="button" className="link" aria-current={i === at ? 'step' : undefined} onClick={() => onStage(entry)}>{dated(entry.year)}: {entry.title}</button>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Picker
+        label={t('cityStages')}
+        placeholder={t('cityStagePlaceholder')}
+        testId="stage-picker"
+        groups={[{ options: stages.map((entry, i): PickerOption => ({ key: String(i), text: entry.title, detail: dated(entry.year) })) }]}
+        value={at < 0 ? null : String(at)}
+        onPick={({ key }) => onStage(stages[Number(key)]!)}
+      />
       {standing.length > 0 && (
-        <details>
-          <summary>{t('cityStands', { date: dated(year) })}</summary>
-          <ul className="links">
-            {standing.map((mark) => <li key={mark.id}><button type="button" className="link" onClick={() => onLandmark(mark)}>{nameIn(mark, year)}</button></li>)}
-          </ul>
-        </details>
+        <Picker
+          label={t('cityStands', { date: dated(year) })}
+          placeholder={t('cityLandmarkPlaceholder')}
+          testId="landmark-picker"
+          groups={[{ options: standing.map((mark): PickerOption => ({ key: mark.id, text: nameIn(mark, year) })) }]}
+          value={landmark?.id ?? null}
+          onClear={() => onLandmark(null)}
+          onPick={({ key }) => onLandmark(standing.find(({ id }) => id === key)!)}
+        />
       )}
       <details>
         <summary>{t('cityHow')}</summary>

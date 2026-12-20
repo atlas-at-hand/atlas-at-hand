@@ -1,0 +1,346 @@
+# The landmarks of Córdoba, with the recipe each one is drawn from (web/src/city/landmarks.ts and cordoba.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines of what stands come from
+# OpenStreetMap; heights are rounded from published figures, or estimated from the number of floors. What is gone is
+# placed from published plans, to about 20 metres at best. The parts of the Great Mosque are placed in today's outline
+# from the published lengths of each enlargement, and the buildings of Madinat al-Zahra other than the Salón Rico by
+# where their remains lie, to about 30 metres.
+
+# Corduba
+- {id: forum, name: Forum of Corduba, at: [37.88530, -4.77900], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 70, depth: 110, height: 9, porch: 5, ground: paving}, phases: [[-20, 450, whole]],
+   built: "the forum of the colony, laid out under Augustus",
+   text: "The forum of the Roman colony lay in the middle of the upper town, near today's Calle Cruz Conde. Its temples and porticoes are known from pieces found in digs, not from a full plan, so it is drawn as a plain square with porticoes.", wiki: "Córdoba,_Spain"}
+- {id: temple, name: Roman temple, osm: w96268494, turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 16, depth: 32, podium: 3.5, column: 10, front: 6, around: true},
+   phases: [[90, 450, whole], [1965, now, ruin]], built: "begun under Claudius, finished under Domitian",
+   text: "A temple of the imperial cult, 32 metres long and 16 wide, with six Corinthian columns across its front. It stood in a square 77 metres wide on an artificial terrace at the edge of the town. Its remains were found in 1951, when the city hall was enlarged, and some columns were set up again.", wiki: "Roman_temple_of_Córdoba"}
+- {id: theatre, name: Roman theatre, at: [37.88095, -4.77735], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: theatre, diameter: 124, height: 24, storeys: 3}, phases: [[-5, 300, whole], [300, 500, ruin]], built: "under Augustus, before 5 BCE",
+   text: "With seats 124 metres across, the largest theatre of Hispania, for about 15,000 people. It was found in 1994 under the archaeological museum, which shows part of it.", wiki: "es:Teatro_romano_de_Córdoba"}
+- {id: amphitheatre, name: Roman amphitheatre, at: [37.88410, -4.78870], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: amphitheatre, length: 178, width: 140, height: 20, arena: [70, 45], storeys: 3}, phases: [[50, 310, whole], [310, 600, ruin]],
+   built: "about the middle of the 1st century",
+   text: "An amphitheatre for 30,000 to 40,000 people, 178 by 140 metres, outside the western wall by the road to Hispalis. Its remains were recognised in 2002 under the old faculty of veterinary science.", wiki: "es:Anfiteatro_de_Córdoba"}
+- {id: circus, name: Roman circus, at: [37.88520, -4.77290], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: circus, length: 360, width: 70, height: 8, obelisks: 0}, phases: [[60, 400, whole]], built: "1st century",
+   text: "Remains in the gardens of San Pablo point to a circus east of the temple, below the wall. Its length and its exact line are not known, so it is drawn from those of similar circuses in Hispania.", wiki: "Córdoba,_Spain"}
+- {id: mausoleum, name: Roman mausoleum, osm: w36349322, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: drum, diameter: 10.5, height: 10, top: statue}, phases: [[30, 400, whole], [1995, now, whole]], built: "under Tiberius, rebuilt after 1993",
+   text: "A round tomb by the Via Augusta, built for an unknown patrician of the reign of Tiberius outside the western gate. It was found in 1993 and rebuilt.", wiki: "Roman_mausoleum_of_Córdoba"}
+- {id: cercadilla, name: Palace of Cercadilla, at: [37.88786, -4.79247], turn: 150, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 150, depth: 90, height: 10, courts: 1, wing: 14, colour: brick, roof: tiles},
+   phases: [[300, 600, whole], [600, 1000, ruin]], built: "293 to 305, perhaps for the emperor Maximian",
+   text: "A palace of the late empire around a half circle of vaulted corridor 150 metres long, attributed to the emperor Maximian. It later held Christian churches and graves. It was found in 1991, when the railway was put underground, and most of it was destroyed to build the station.", wiki: "es:Yacimiento_arqueológico_de_Cercadilla"}
+
+# The Visigothic town
+- {id: vincent, name: Church of Saint Vincent, at: [37.87915, -4.77985], turn: 330, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 18, depth: 36, height: 10}, phases: [[580, 785, whole]], built: "6th century, its existence debated",
+   text: "Chronicles written centuries later say that the Great Mosque replaced a church of Saint Vincent, shared for a time by Christians and Muslims. Remains of an older building lie under the mosque, but whether they belonged to such a church is debated. Its plan here is a guess.", wiki: "Mosque–Cathedral_of_Córdoba"}
+
+# The Great Mosque
+- {id: court-786, name: Court of the Great Mosque, at: [37.87931, -4.78006], turn: 330.7, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 81, depth: 40, height: 8, porch: 0, ground: paving}, phases: [[786, 958, whole]], built: "785 to 787",
+   text: "The court of ablutions in front of Abd al-Rahman I's prayer hall, as large as the hall itself.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: court-958, name: Court of the Great Mosque, at: [37.87939, -4.78011], turn: 330.7, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 81, depth: 60, height: 8, porch: 5, ground: paving}, phases: [[958, 988, whole]], built: "enlarged by Abd al-Rahman III to 958",
+   text: "Abd al-Rahman III enlarged the court northwards and built a new minaret at its north side.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: naranjos, name: Court of the Oranges, osm: w23563479, turn: 330.7, rank: 3, evidence: standing,
+   shape: {kind: court, width: 128.8, depth: 60, height: 8, porch: 5, ground: paving}, phases: [[988, now, whole]], built: "enlarged by al-Mansur to 988, planted with orange trees later",
+   text: "Al-Mansur widened the court to the east with his enlargement of the mosque. Today rows of orange trees, cypresses and palms grow in it.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: hall-786, name: Great Mosque, at: [37.87901, -4.77984], turn: 330.7, rank: 1, evidence: standing, earlier: [Great Mosque of Qurtuba, 1236],
+   shape: {kind: mezquita, width: 81, depth: 37, height: 10, naves: 11, buttresses: 8, outer: left},
+   phases: [[786, now, whole]], built: "785 to 787, for Abd al-Rahman I",
+   text: "Abd al-Rahman I, the first Umayyad emir of al-Andalus, built the mosque in 785 to 787, on a site that, by later chronicles, he bought from the town's Christians. Its prayer hall has eleven aisles under double arches of red brick and white stone on reused Roman columns. The building was enlarged three times and became a cathedral in 1236. It is a World Heritage Site since 1984.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: hall-848, name: Enlargement of Abd al-Rahman II, at: [37.87876, -4.77966], turn: 330.7, rank: 4, evidence: standing,
+   shape: {kind: mezquita, width: 81, depth: 27, height: 10, naves: 11, buttresses: 8, outer: left}, phases: [[848, now, whole]], built: "833 to 848",
+   text: "Abd al-Rahman II lengthened the prayer hall by eight bays towards the river, to 64 metres.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: hall-966, name: Enlargement of al-Hakam II, at: [37.87844, -4.77944], turn: 330.7, rank: 3, evidence: standing,
+   shape: {kind: mezquita, width: 81, depth: 55, height: 10, naves: 11, buttresses: 8, outer: left,
+     domes: [{at: [0, -20], diameter: 8, top: 17}, {at: [-8, -20], diameter: 6, top: 15}, {at: [8, -20], diameter: 6, top: 15}, {at: [0, 23], diameter: 8, top: 16}]},
+   phases: [[966, now, whole]], built: "961 to 966, its mosaics 970 and 971",
+   text: "Caliph al-Hakam II extended the hall by twelve bays towards the river. Ribbed domes cover the space before the new mihrab, which Byzantine craftsmen decorated with mosaics of glass and gold.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: hall-988, name: Enlargement of al-Mansur, at: [37.87897, -4.77897], turn: 330.7, rank: 3, evidence: standing,
+   shape: {kind: mezquita, width: 47.8, depth: 119, height: 10, naves: 8, buttresses: 8, outer: right}, phases: [[988, now, whole]], built: "987 to 988",
+   text: "Al-Mansur, the regent of the caliphate, added eight aisles along the whole east side, the largest of the enlargements. The mosque then measured about 180 by 130 metres, with about 850 columns.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: bell-tower, name: Bell tower, at: [37.87955, -4.78032], turn: 330.7, rank: 2, evidence: standing, earlier: [Minaret, 1593],
+   shape: {kind: campanario, side: 11.6, height: 54},
+   phases: [[793, 951, whole, {kind: campanario, side: 6, height: 20, minaret: true}], [958, 1617, whole, {kind: campanario, side: 8.5, height: 47, minaret: true}], [1617, now, whole]],
+   built: "the minaret 951 to 958, encased in the bell tower 1593 to 1617",
+   text: "Abd al-Rahman III replaced the first minaret of 793 with one 47 metres high, finished in 958. After a storm damaged it in 1589, Hernán Ruiz III encased it in a Renaissance bell tower, 54 metres high with the archangel Raphael on top, the tallest building in the city.", wiki: "Mosque–Cathedral_of_Córdoba"}
+- {id: cathedral, name: Cathedral of Córdoba, at: [37.87899, -4.77938], turn: 240.7, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 60, height: 28, transept: 52, dome: {diameter: 15, top: 40, along: -0.1}}, phases: [[1607, now, whole]],
+   built: "1523 to 1607, by Hernán Ruiz I and his successors",
+   text: "From 1523 the chapter built a Renaissance nave and transept in the middle of the mosque, against the city council's wishes. Hernán Ruiz I began it, and Juan de Ochoa finished the dome in 1607.", wiki: "Mosque–Cathedral_of_Córdoba"}
+
+# The emirs' and caliphs' city
+- {id: alcazar-andalusi, name: Alcázar of the Umayyads, at: [37.87810, -4.78160], turn: 60, rank: 1, evidence: inferred, earlier: [Alcázar of the emirs, 929],
+   shape: {kind: fort, wall: 12, cones: false, town: true, towers: [[37.87965, -4.78085, 9, 16], [37.87785, -4.77995, 9, 16], [37.87722, -4.78245, 9, 16], [37.87890, -4.78320, 9, 16]]},
+   phases: [[750, 1236, whole]], built: "on a Visigothic palace, enlarged by the emirs and caliphs",
+   text: "The palace of the emirs and caliphs lay between the Great Mosque and the river, where a Visigothic palace had stood over the Roman fort. Abd al-Rahman I made it his residence, and his successors enlarged it with halls, baths, gardens and the tombs of the dynasty. After 1236 the king gave part of it to the bishop, and Alfonso XI built his castle on another.", wiki: "es:Alcázar_andalusí_de_Córdoba"}
+- {id: alcazar-halls, name: Halls of the Alcázar, at: [37.87840, -4.78150], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: palace, width: 90, depth: 70, height: 10, courts: 2, wing: 14, colour: plaster, roof: tiles}, phases: [[790, 1236, whole]], built: "8th to 10th century",
+   text: "Halls and courts of the Alcázar, known from written sources and a few remains under the Episcopal Palace. Their plan is not known, so they are drawn as one palace around two courts.", wiki: "es:Alcázar_andalusí_de_Córdoba"}
+- {id: caliphal-baths, name: Caliphal Baths, osm: w210979919, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: baths, width: 35, depth: 24, height: 6}, phases: [[965, 1236, whole], [1236, 1903, grass], [2006, now, ruin]], built: "under al-Hakam II, 961 to 976, enlarged by the Almohads",
+   text: "The baths of the caliphs' palace, built under al-Hakam II and enlarged in the 12th century. They were covered over after the conquest and found by chance in 1903. Partly rebuilt, they are a museum.", wiki: Caliphal_Baths}
+- {id: san-juan-minaret, name: Minaret of San Juan, osm: w283000902, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 5, height: 13, stone: true}, phases: [[930, now, whole]], built: "about 930",
+   text: "The minaret of a small mosque of the 10th century, later the bell tower of the church of San Juan. It is one of the few in the city to keep its paired horseshoe windows.", wiki: "Córdoba,_Spain"}
+- {id: arruzafa, name: Al-Rusafa, at: [37.90450, -4.80000], turn: 160, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 45, height: 8, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[780, 1013, whole], [1013, 1200, ruin]], built: "late 8th century",
+   text: "A country estate of the emirs north of the city, which gave its name to a suburb. Digs in the 1990s just south of today's Parador of the Arruzafa found estates, Roman villas and works for watering. The plan of the palace is not known.", wiki: "Córdoba,_Spain"}
+- {id: albolafia, name: Albolafia, osm: w249905651, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat}, phases: [[1140, now, whole]], built: "probably 9th or 12th century, rebuilt many times",
+   text: "A mill on a weir across the Guadalquivir, below the Alcázar, with a great water wheel that lifted water to the palace gardens. When the wheel was built is debated, between the 9th and the 14th century. Queen Isabella had its wheel taken down in 1492, complaining of its noise while she lay sick in the Alcázar.", wiki: Albolafia}
+- {id: albolafia-wheel, name: Wheel of the Albolafia, at: [37.87688, -4.78018], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: noria, diameter: 14, width: 1.2}, phases: [[1140, 1492, whole], [1965, now, whole]], built: "rebuilt in the 1960s and again in 1993 and 1994",
+   text: "The water wheel of the Albolafia. Félix Hernández rebuilt it in the 1960s, and when the wood warped it was replaced by an exact copy in 1993 and 1994.", wiki: Albolafia}
+- {id: martos, name: Molino de Martos, osm: w97668406, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: tiles}, phases: [[1200, now, whole]], built: "of Islamic origin, rebuilt many times",
+   text: "One of the mills on the weirs of the Guadalquivir, which ground grain and fulled cloth from Islamic times to the 20th century. It holds a small museum of the river's mills.", wiki: "Córdoba,_Spain"}
+- {id: papalo, name: Molino de Pápalo, osm: w249905854, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1200, now, whole]], built: "of Islamic origin, rebuilt many times",
+   text: "A mill on the weir below the Roman bridge.", wiki: "Córdoba,_Spain"}
+- {id: san-antonio-mill, name: Molino de San Antonio, osm: w249906173, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1200, now, whole]], built: "of Islamic origin, rebuilt many times",
+   text: "A mill on the weir below the Roman bridge, on the south bank.", wiki: "Córdoba,_Spain"}
+- {id: enmedio, name: Molino de Enmedio, osm: w288121179, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1200, now, whole]], built: "of Islamic origin, rebuilt many times",
+   text: "A mill on the weir below the Roman bridge, in the middle of the river.", wiki: "Córdoba,_Spain"}
+
+# Madinat al-Zahra
+- {id: salon-rico, name: Salón Rico, osm: w78379713, turn: 162.7, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 38, depth: 28, height: 10, face: arches}, phases: [[956, 1013, whole], [1013, now, ruin]], built: "953 to 957",
+   text: "The reception hall of Abd al-Rahman III, the most richly decorated building of the city. Behind a front of five arches, three aisles of horseshoe arches end in blind arches. It looks south over the upper garden and its basin. It was dug up in 1946 and has since been rebuilt in part.", wiki: Madinat_al-Zahra}
+- {id: zahra-pavilion, name: Pavilion of the upper garden, at: [37.88540, -4.86705], turn: 342.7, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 20, depth: 16, height: 8, face: arches}, phases: [[957, 1013, whole], [1013, now, ruin]], built: "956 or 957",
+   text: "A pavilion of three halls in the middle of the upper garden, its entrance facing the Salón Rico across a basin. Little of it remains.", wiki: Madinat_al-Zahra}
+- {id: zahra-mosque, name: Mosque of Madinat al-Zahra, at: [37.88560, -4.86505], turn: 315, rank: 3, evidence: excavated,
+   shape: {kind: mezquita, width: 21, depth: 25, height: 8, naves: 5, minaret: {at: [-8, 40], height: 20, side: 5}},
+   phases: [[945, 1013, whole], [1013, now, ruin]], built: "finished in 941 or 942, or in 944 or 945",
+   text: "The city's Friday mosque, on the lower level just east of the upper garden. Its prayer hall of five aisles lay behind a court with a square minaret, older than the one Abd al-Rahman III built for the Great Mosque. It is turned to the southeast, while the Great Mosque faces south.", wiki: Madinat_al-Zahra}
+- {id: dar-al-mulk, name: Dar al-Mulk, at: [37.88690, -4.86930], turn: 162.7, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 50, depth: 36, height: 8, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[945, 1013, whole], [1013, now, ruin]], built: "940s",
+   text: "The building on the highest terrace, thought to be the caliph's own palace named in the chronicles. It was among the first buildings of the city and the first dug up, in 1911.", wiki: Madinat_al-Zahra}
+- {id: dar-al-jund, name: Dar al-Jund, at: [37.88735, -4.86680], turn: 162.7, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 50, depth: 30, height: 10, face: arches}, phases: [[955, 1013, whole], [1013, now, ruin]], built: "950s",
+   text: "The upper basilical hall, thought to be the House of the Army that the chronicles name as an assembly hall for the officers of the caliph's army.", wiki: Madinat_al-Zahra}
+- {id: great-portico, name: Bab al-Sudda, at: [37.88700, -4.86605], turn: 72.4, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 60, depth: 8, height: 9, style: arches}, phases: [[950, 1013, whole], [1013, now, ruin]], built: "950s",
+   text: "The ceremonial gate of the palace, a long row of great horseshoe arches. From a platform on top the caliph watched events on the square below.", wiki: Madinat_al-Zahra}
+- {id: court-pillars, name: Court of the Pillars, at: [37.88660, -4.86870], turn: 162.4, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 32, depth: 32, height: 7, porch: 4, ground: paving}, phases: [[955, 1013, whole], [1013, now, ruin]], built: "probably 950s",
+   text: "A square courtyard ringed by porticoes on a terrace below the Dar al-Mulk. Roman statues of the Muses and philosophers stood in it, and it may have served for teaching.", wiki: Madinat_al-Zahra}
+- {id: jafar, name: House of Ja'far, at: [37.88640, -4.86805], turn: 162.4, rank: 4, evidence: excavated,
+   shape: {kind: palace, width: 30, depth: 26, height: 7, courts: 1, wing: 8, colour: plaster, roof: tiles}, phases: [[965, 1013, whole], [1013, now, ruin]], built: "probably 961 to 971",
+   text: "A large residence built over three smaller houses, between the Court of the Pillars and the Salón Rico. It is thought to have belonged to Ja'far, the chamberlain of al-Hakam II.", wiki: Madinat_al-Zahra}
+- {id: water-basin, name: House of the Water Basin, at: [37.88628, -4.86862], turn: 162.4, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 26, depth: 24, height: 6, porch: 3, ground: water}, phases: [[955, 1013, whole], [1013, now, ruin]], built: "10th century",
+   text: "A residence around a garden with a water basin, south of the Court of the Pillars.", wiki: Madinat_al-Zahra}
+- {id: zahra-museum, name: Museum of Madinat al-Zahra, osm: r11670374, turn: 162, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: concrete, roof: flat}, phases: [[2009, now, whole]], built: "2009",
+   text: "The site's museum, opened in 2009 at the edge of the ruins.", wiki: Madinat_al-Zahra}
+
+# Gates and towers
+- {id: bridge-gate, name: Puerta del Puente, osm: w86304862, turn: 150.7, rank: 3, evidence: standing, earlier: [Bab al-Qantara, 1236],
+   shape: {kind: arch, width: 17, depth: 8, height: 13, openings: 1},
+   phases: [[-20, 1572, whole, {kind: gate, width: 6, depth: 10, height: 10, tower: 6}], [1572, now, whole]], built: "1571 to 1572, by Hernán Ruiz III, rebuilt as a monument in 1928",
+   text: "The gate at the north end of the Roman bridge, which took the place of the Roman and Islamic gates there. Hernán Ruiz III rebuilt it as a Renaissance arch from 1571, and it stood alone once the walls around it were pulled down in 1912.", wiki: Puerta_del_Puente}
+- {id: calahorra, name: Calahorra Tower, osm: w94126687, turn: 330.7, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: flat},
+   phases: [[1150, 1369, whole, {kind: gate, width: 6, depth: 12, height: 14, tower: 8}], [1369, now, whole]], built: "Almohad, reworked by Henry II of Castile in 1369",
+   text: "A fortified gate on the south bank, guarding the end of the Roman bridge. It was first two towers joined by an arch. Henry II of Castile reworked it in 1369 and added a third tower between them. It holds a museum of al-Andalus.", wiki: Calahorra_Tower}
+- {id: almodovar, name: Puerta de Almodóvar, at: [37.88140, -4.78390], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 5, depth: 10, height: 13, tower: 6}, phases: [[800, now, whole]], built: "Islamic, rebuilt in the 14th century",
+   text: "A gate in the western wall of the medina, rebuilt in the 14th century over the Islamic one as two square towers joined by a high arch. A bronze Seneca by Amadeo Ruiz Olmos stands outside it.", wiki: Gate_of_Almodóvar}
+- {id: sevilla-gate, name: Puerta de Sevilla, osm: w408946392, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: flat}, phases: [[1350, now, whole]], built: "14th century",
+   text: "A gate of the walled quarter of San Basilio, south of the Alcázar, with a double arch.", wiki: "es:Puerta_de_Sevilla_(Córdoba)"}
+- {id: belen, name: Torre de Belén, osm: w363620641, turn: 240, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7.5, height: 14, stone: true}, phases: [[1340, now, whole]], built: "14th century",
+   text: "A tower of the wall that closed the castle of the Jewish quarter, between the Alcázar and the Puerta de Almodóvar.", wiki: Alcázar_de_los_Reyes_Cristianos}
+- {id: malmuerta, name: Torre de la Malmuerta, osm: w96804855, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: flat}, phases: [[1408, now, whole]], built: "1406 to 1408",
+   text: "An octagonal tower that stands out from the wall of the Axerquía, joined to it by an arch. Henry III of Castile had it built over an Almohad tower to defend the gates of the Rincón and the Colodro. Nobles were held prisoner in it.", wiki: Torre_de_la_Malmuerta}
+- {id: colodro, name: Puerta del Colodro, osm: w101217549, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[1250, now, whole]], built: "medieval",
+   text: "Remains of a gate of the Axerquía's northern wall, near the Torre de la Malmuerta.", wiki: Torre_de_la_Malmuerta}
+
+# The Castilian city
+- {id: alcazar, name: Alcázar de los Reyes Cristianos, osm: r19024092, turn: 150, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat}, phases: [[1328, now, whole]], built: "from 1328, for Alfonso XI",
+   text: "Alfonso XI of Castile began this castle in 1328 on part of the Umayyad Alcázar. Its four towers enclose an almost square plan. The Catholic Monarchs met Christopher Columbus here in 1486 or 1487. From 1482 it was a seat of the Inquisition, and from 1821 a prison.", wiki: Alcázar_de_los_Reyes_Cristianos}
+- {id: leones, name: Torre de los Leones, osm: w434084030, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8.5, height: 18, stone: true}, phases: [[1328, now, whole]], built: "14th century",
+   text: "One of the four towers of the Alcázar, with Gothic vaults inside.", wiki: Alcázar_de_los_Reyes_Cristianos}
+- {id: stables, name: Royal Stables, osm: r5408271, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1570, now, whole]], built: "1570, for Philip II",
+   text: "Philip II founded the royal stables in 1567 to breed the Spanish horse, and built them by the Alcázar in 1570.", wiki: Royal_Stables_of_Córdoba}
+- {id: synagogue, name: Synagogue, at: [37.88083, -4.78197], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 7, depth: 6.5, height: 11.5, style: plaster}, phases: [[1315, now, whole]], built: "1314 to 1315",
+   text: "A small synagogue in the Jewish quarter, completed in 1315 and decorated with Mudéjar plaster work. After the expulsion of the Jews in 1492 it became a hospital, and in 1588 the shoemakers' chapel. It opened again in 1985 as a museum.", wiki: Córdoba_Synagogue}
+- {id: episcopal, name: Episcopal Palace, osm: r19019997, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1300, now, whole]], built: "on the remains of the Alcázar, rebuilt many times",
+   text: "Ferdinand III gave part of the Alcázar to the first bishop after 1236. Bishop Diego de Mardones rebuilt the palace from 1607 and in 1617 pulled down the caliph's covered bridge into the mosque. It holds the diocese's museum of fine arts.", wiki: "es:Palacio_Episcopal_de_Córdoba"}
+- {id: san-sebastian, name: Hospital of San Sebastián, osm: r19019994, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1516, now, whole]], built: "1512 to 1516, by Hernán Ruiz I",
+   text: "A hospital built for the brotherhood of San Sebastián in Gothic, Mudéjar and Renaissance styles. It later took in foundlings and mothers until 1961, and since 1980 it is the city's congress centre.", wiki: "es:Hospital_de_San_Sebastián_(Córdoba)"}
+- {id: san-bartolome, name: Chapel of San Bartolomé, osm: w231968244, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1410, now, whole]], built: "1410",
+   text: "A small chapel of the Jewish quarter in the Gothic-Mudéjar style.", wiki: Historic_centre_of_Córdoba}
+- {id: potro, name: Posada del Potro, osm: r19255679, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1500, now, whole]], built: "15th century",
+   text: "An inn around a yard on the Plaza del Potro, named in Don Quixote. It took in travellers until 1972.", wiki: Plaza_del_Potro}
+- {id: potro-fountain, name: Fountain of the Colt, at: [37.88100, -4.77490], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4}, phases: [[1577, now, whole]], built: "1577",
+   text: "A Renaissance fountain of 1577, crowned a century later by the colt that names the square.", wiki: Plaza_del_Potro}
+- {id: triunfo, name: Triunfo de San Rafael, osm: w568522401, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: column, height: 22, diameter: 2}, phases: [[1781, now, whole]], built: "1765 to 1781",
+   text: "A column on a rock of carved stone with the archangel Raphael, the city's guardian, on top, by the Puerta del Puente. Bishop Martín de Barcia began it in 1765, and it was finished in 1781.", wiki: "es:Triunfo_de_San_Rafael_(Puerta_del_Puente)"}
+- {id: corredera, name: Plaza de la Corredera, at: [37.88355, -4.77451], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: court, width: 140, depth: 84, height: 14, porch: 4, ground: paving, open: true}, phases: [[1684, now, whole]], built: "1683, by Antonio Ramos Valdés",
+   text: "A square closed on all sides by houses over arcades, built in 1683 on an open space that held markets since the Middle Ages. Bullfights and festivals took place in it. The old prison and house of the corregidor on its south side became a hat factory and then a market.", wiki: "es:Plaza_de_la_Corredera"}
+
+# Monasteries, hermitages and shrines outside the walls
+- {id: valparaiso, name: San Jerónimo de Valparaíso, osm: w222427502, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles, towers: [{at: [-20, 10], side: 6, height: 24}]}, phases: [[1449, now, whole]], built: "from 1408",
+   text: "A monastery of Hieronymite monks on the slope above Madinat al-Zahra, begun in 1408 and counted as the first Gothic building of Córdoba. Its builders took stone from the caliph's ruins. It was a monastery until 1835 and is privately owned.", wiki: "es:Monasterio_de_San_Jerónimo_de_Valparaíso_(Córdoba)"}
+- {id: fuensanta, name: Santuario de la Fuensanta, osm: w97139190, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles, towers: [{at: [8, 20], side: 5, height: 20}]}, phases: [[1494, now, whole]], built: "from 1450, finished by 1494",
+   text: "A shrine to the Virgin of the Fuensanta, the city's patron, built from 1450 by a well where she was said to have appeared.", wiki: "es:Santuario_de_Nuestra_Señora_de_la_Fuensanta_(Córdoba)"}
+
+# The parishes of Ferdinand III and the convents
+- {id: san-pablo, name: San Pablo, osm: w551114844, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles, towers: [{at: [-14, 12], side: 6, height: 28}]}, phases: [[1300, now, whole]], built: "from 1241, its church late 13th century",
+   text: "The church of a Dominican convent that Ferdinand III founded in 1241, on land where the remains of a Roman circus were later found.", wiki: "es:Iglesia_de_San_Pablo_(Córdoba)"}
+- {id: san-lorenzo, name: San Lorenzo, osm: w96116159, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, towers: [{at: [12, 14], side: 6, height: 30}]}, phases: [[1300, now, whole]], built: "probably 1244 to 1300, its tower 1555",
+   text: "One of the parish churches built after the conquest of 1236, the Fernandine churches, on the site of a mosque. Hernán Ruiz II built its bell tower in 1555.", wiki: "es:Iglesia_de_San_Lorenzo_(Córdoba)"}
+- {id: santa-marina, name: Santa Marina, osm: w96804854, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, towers: [{at: [12, -14], side: 6, height: 26}]}, phases: [[1260, now, whole]], built: "consecrated 1241, mentioned 1256",
+   text: "One of the oldest Fernandine churches, in the north of the Axerquía. Its quarter is called the bullfighters' quarter, and a monument to Manolete stands before it. It was rebuilt after a fire in 1880.", wiki: "es:Iglesia_de_Santa_Marina_(Córdoba)"}
+- {id: san-miguel, name: San Miguel, osm: w89976365, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles, towers: [{at: [10, 12], side: 5, height: 24}]}, phases: [[1300, now, whole]], built: "late 13th century",
+   text: "A Fernandine church near the Plaza de las Tendillas, built on a mosque, which stood on the Roman forum. Its inside was remade from 1749.", wiki: "es:Iglesia_de_San_Miguel_(Córdoba)"}
+- {id: santiago, name: Santiago, osm: w87051385, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: tiles, towers: [{at: [10, 14], side: 5, height: 22}]}, phases: [[1300, now, whole]], built: "late 13th century",
+   text: "A Fernandine church in the east of the Axerquía, begun in 1260 on a mosque of the late 8th century, whose minaret is in its tower. A fire in 1979 led to a long restoration.", wiki: "es:Iglesia_de_Santiago_(Córdoba)"}
+- {id: san-andres, name: San Andrés, osm: w96231885, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles, towers: [{at: [12, 12], side: 6, height: 26}]}, phases: [[1300, now, whole]], built: "being built in 1246, its front 1489, turned in the 18th century",
+   text: "A Fernandine church of the Axerquía, being built in 1246. Its front of 1489 was walled up when the church was turned to face north in the early 18th century, and uncovered in 1928.", wiki: "es:Iglesia_de_San_Andrés_(Córdoba)"}
+- {id: san-pedro, name: San Pedro, osm: r20017709, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles, towers: [{at: [14, 10], side: 6, height: 28}]}, phases: [[1300, now, whole]], built: "late 13th century",
+   text: "A Fernandine church of the Axerquía, over a cemetery of the Mozarabs, the Christians under Islamic rule. Bones found under it in 1575 were taken for those of the Martyrs of Córdoba. It became a minor basilica in 2006.", wiki: "es:Basílica_de_San_Pedro_(Córdoba)"}
+- {id: magdalena, name: La Magdalena, osm: w96639438, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: tiles}, phases: [[1300, now, whole]], built: "late 13th century",
+   text: "A Fernandine church at the eastern edge of the Axerquía. Its tower was built in 1791. After a fire in 1872 it ceased to be a parish.", wiki: "es:Iglesia_de_la_Magdalena_(Córdoba)"}
+- {id: san-nicolas, name: San Nicolás de la Villa, osm: w96273338, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles, towers: [{at: [-8, 14], side: 7, height: 30}]}, phases: [[1300, now, whole]], built: "late 13th century, its portal 16th century",
+   text: "One of the twelve Fernandine churches built after the conquest of 1236, in the Gothic-Mudéjar style, later remade in the Baroque. Hernán Ruiz the Younger added its main portal in the 16th century.", wiki: San_Nicolás_de_la_Villa}
+- {id: san-hipolito, name: San Hipólito, osm: w96465368, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1350, now, whole]], built: "14th century, finished much later",
+   text: "A collegiate church that holds the tombs of Ferdinand IV and Alfonso XI, kings of Castile and León.", wiki: "Córdoba,_Spain"}
+- {id: san-agustin, name: San Agustín, osm: w100729013, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles, towers: [{at: [12, 20], side: 5, height: 24}]}, phases: [[1330, now, whole]], built: "begun in 1328",
+   text: "The church of the Augustinian friars, begun in 1328 after the king took the land of their earlier house for his new Alcázar.", wiki: "es:Iglesia_de_San_Agustín_(Córdoba)"}
+- {id: san-francisco, name: San Francisco, osm: w90528565, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1300, now, whole]], built: "a convent founded after the conquest, its church rebuilt later",
+   text: "The church of a convent near the Plaza del Potro.", wiki: "Córdoba,_Spain"}
+- {id: salvador, name: El Salvador y Santo Domingo de Silos, osm: w96268499, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, towers: [{at: [-20, 18], side: 6, height: 28}]}, phases: [[1600, now, whole]], built: "16th and 17th centuries",
+   text: "A large church on the Plaza de la Compañía, with a tall tower.", wiki: "Córdoba,_Spain"}
+- {id: santa-clara, name: Convento de Santa Clara, osm: r19450036, turn: 60, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1300, now, whole]], built: "in a mosque, after the conquest",
+   text: "A convent near the Great Mosque, whose tower is the minaret of a mosque.", wiki: "Córdoba,_Spain"}
+- {id: capuchinos, name: Convento de Capuchinos, osm: r19198271, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1650, now, whole]], built: "17th century",
+   text: "A convent of Capuchin friars on a quiet square, the Plaza de Capuchinos, with the Christ of the Lanterns before it.", wiki: "Córdoba,_Spain"}
+
+# Palaces and houses
+- {id: viana, name: Palacio de Viana, osm: w416525422, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1425, now, whole]], built: "from medieval houses bought in 1425, enlarged for centuries",
+   text: "A palace that grew from medieval houses bought in 1425, enlarged by its owners for centuries around twelve courtyards and a garden. It opened to visitors in 1981.", wiki: "es:Palacio_de_Viana_(Córdoba)"}
+- {id: merced, name: Palacio de la Merced, osm: w96804847, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [-20, 10], side: 5, height: 24}]}, phases: [[1760, now, whole]], built: "1716 to 1760, on a convent of 1245 to 1262",
+   text: "A convent of the Mercedarians founded in the 13th century and rebuilt from 1716 to 1760 with a painted Baroque front. It became a hospice in 1835 and the seat of the provincial council in 1960.", wiki: "es:Palacio_de_la_Merced_(Córdoba)"}
+- {id: paez, name: Palacio de los Páez de Castillejo, at: [37.88115, -4.77730], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 45, depth: 40, height: 13, courts: 1, wing: 10, colour: plaster, roof: tiles}, phases: [[1550, now, whole]], built: "16th century",
+   text: "A Renaissance palace that holds the archaeological museum. The Roman theatre lies under it.", wiki: "Córdoba,_Spain"}
+- {id: orive, name: Palacio de Orive, osm: r19802831, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1560, now, whole]], built: "1560, by Hernán Ruiz II",
+   text: "A Renaissance palace beside San Pablo, built in 1560 where the Villalón family, cloth dealers, had their houses and workshops.", wiki: "es:Palacio_de_los_Villalones_(Córdoba)"}
+
+# The railway and the 20th century
+- {id: old-station, name: Old railway station, osm: w538052350, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: tiles}, phases: [[1860, now, whole]], built: "for the railway of 1859",
+   text: "The station of the line from Seville, which reached Córdoba on 2 June 1859, and of the lines to Cádiz and Madrid that followed. It closed in 1994 and holds the regional television.", wiki: "es:Estación_de_Córdoba-Julio_Anguita"}
+- {id: gran-teatro, name: Gran Teatro, osm: w36784051, turn: 80, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1873, now, whole]], built: "1871 to 1873, by Amadeo Rodríguez",
+   text: "A theatre opened on 13 April 1873 with Flotow's opera Martha. It closed in 1970, was saved from demolition, and opened again in 1986.", wiki: "es:Gran_Teatro_(Córdoba)"}
+- {id: tendillas, name: Gran Capitán, at: [37.88450, -4.77956], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1927, now, whole]], built: "the square from 1925, the statue 1927",
+   text: "The equestrian statue of Gonzalo Fernández de Córdoba, the Great Captain, in the middle of the Plaza de las Tendillas. The square took its size from 1925, when the city cleared a block to join the main shopping streets.", wiki: "es:Plaza_de_las_Tendillas"}
+- {id: reina-sofia, name: Hospital Reina Sofía, osm: w96949581, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[1976, now, whole]], built: "opened 1976",
+   text: "The city's university hospital, opened on 3 April 1976 and enlarged since.", wiki: "es:Hospital_Universitario_Reina_Sofía"}
+- {id: station, name: Córdoba station, osm: w36349310, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1994, now, whole]], built: "1994",
+   text: "The station of the high-speed line from Madrid to Seville, which reached Córdoba in 1992. Its building opened on 9 September 1994, over tracks laid below the ground.", wiki: "Córdoba,_Spain"}
+- {id: arcangel, name: Estadio Nuevo Arcángel, osm: r1407255, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1994, now, whole]], built: "1990s, rebuilt in the 2000s",
+   text: "The football ground of Córdoba CF, with about 21,000 seats, by the river southeast of the old town. It replaced the old Arcángel, 500 metres away, and was rebuilt from the 2000s for football alone.", wiki: Estadio_Nuevo_Arcángel}
+- {id: c3a, name: C3A, osm: w181251548, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[2016, now, whole]], built: "2008 to 2013, opened 2016",
+   text: "The Andalusian centre of contemporary art, on the south bank of the Guadalquivir, opened on 19 December 2016.", wiki: "es:Centro_de_Creación_Contemporánea_de_Andalucía"}
+- {id: alegria-mill, name: Molino de la Alegría, osm: w560266781, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1250, now, whole]], built: "medieval, rebuilt in 1907",
+   text: "A mill of the river below the Alcázar's orchard, whose old base was raised in 1907 to hold rollers for flour. It holds a museum.", wiki: "es:Molinos_del_Guadalquivir_(Córdoba)"}
+- {id: san-rafael-mill, name: Molino de San Rafael, osm: w249907464, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1250, now, whole]], built: "medieval, rebuilt many times",
+   text: "A mill on the weir of the Casillas, downstream of the old town.", wiki: "es:Molinos_del_Guadalquivir_(Córdoba)"}
+- {id: casillas-mill, name: Molino de Casillas, osm: w275565934, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: tiles}, phases: [[1250, now, whole]], built: "medieval, rebuilt many times",
+   text: "A mill far downstream of the city, among the fields of the river's plain.", wiki: "es:Molinos_del_Guadalquivir_(Córdoba)"}
+
+# Statues and monuments
+- {id: faroles, name: Cristo de los Faroles, at: [37.88805, -4.77712], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 6}, phases: [[1794, now, whole]], built: "1794, by Juan Navarro León",
+   text: "A stone crucifix among eight lanterns on the Plaza de Capuchinos, carved in 1794 for a Capuchin friar.", wiki: "es:Cristo_de_los_Faroles_(Córdoba)"}
+- {id: seneca, name: Seneca, at: [37.88130, -4.78425], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4}, phases: [[1965, now, whole]], built: "1965, by Amadeo Ruiz Olmos",
+   text: "A bronze of the philosopher Seneca, born in Corduba, set up outside the Puerta de Almodóvar for the 19th centenary of his death.", wiki: Gate_of_Almodóvar}
+- {id: averroes, name: Averroes, at: [37.88010, -4.78360], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 4}, phases: [[1967, now, whole]], built: "1967",
+   text: "A statue of the philosopher and physician Averroes on the promenade along the western wall.", wiki: Gate_of_Almodóvar}
+
+# Hermitages of the sierra
+- {id: ermitas, name: Las Ermitas, osm: w336727876, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, towers: [{at: [16, 6], side: 4, height: 16}]}, phases: [[1709, now, whole]], built: "from 1703",
+   text: "A church and thirteen small hermitages in the Sierra Morena, where hermits lived from 1703 until the last of them died in 1957. Carmelite friars keep it.", wiki: "es:Las_Ermitas_(Córdoba)"}
+- {id: califas, name: Plaza de toros Los Califas, osm: w308799950, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat}, phases: [[1965, now, whole]], built: "1963 to 1965",
+   text: "The bullring, opened on 9 May 1965 in place of the old ring of Los Tejares. Its name honours the five great matadors of the province, among them Manolete.", wiki: "es:Plaza_de_toros_Los_Califas"}
+- {id: botanic, name: Botanical garden, at: [37.86980, -4.78524], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 14, height: 7, style: glass}, phases: [[1987, now, whole]], built: "founded 1980, opened 1987",
+   text: "A garden of 5.5 hectares on the bank of the Guadalquivir, founded in 1980 by teachers of the university and royal since 2012.", wiki: "es:Real_Jardín_Botánico_de_Córdoba"}
+- {id: fine-arts, name: Museum of Fine Arts, at: [37.88105, -4.77462], turn: 270, rank: 4, evidence: standing, earlier: [Hospital de la Caridad, 1862],
+   shape: {kind: palace, width: 40, depth: 30, height: 11, courts: 1, wing: 9, colour: plaster, roof: tiles}, phases: [[1500, now, whole]], built: "the hospital 15th and 16th centuries",
+   text: "The old Hospital de la Caridad on the Plaza del Potro, which has held the city's museum of fine arts since 1862, and since 1931 the rooms of the painter Julio Romero de Torres.", wiki: "es:Museo_de_Bellas_Artes_de_Córdoba"}
+- {id: gongora, name: Teatro Góngora, osm: w210262204, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat}, phases: [[1932, now, whole]], built: "1929 to 1932, by Luis Gutiérrez Soto",
+   text: "A cinema for 1,000 people built from 1929 to 1932, with an Andalusian front and an Art Deco hall. It is a theatre today.", wiki: "es:Teatro_Góngora"}
+- {id: pescaderia-baths, name: Baths of the Pescadería, osm: w101324788, turn: 45, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: travertine, roof: flat}, phases: [[1100, now, whole]], built: "Islamic",
+   text: "Islamic baths of the Axerquía, sold in 1453 to a shoemaker of the city. They wait to be restored.", wiki: "es:Baños_árabes_de_la_Pescadería_(Córdoba)"}
+- {id: city-hall, name: City hall, osm: r17300706, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[1985, now, whole]], built: "opened 28 February 1985",
+   text: "The city hall beside the Roman temple. The works for it in the 1950s uncovered the temple and the southern wall of the Roman town, part of which stands inside the building.", wiki: "es:Ayuntamiento_de_Córdoba_(España)"}
+- {id: circulo, name: Círculo de la Amistad, osm: r17300707, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1854, now, whole]], built: "a club since 1854",
+   text: "The city's gentlemen's club, founded as the Casino Cordobés at the end of 1853 and named the Círculo de la Amistad in 1854.", wiki: "es:Real_Círculo_de_la_Amistad,_Liceo_Artístico_y_Literario_de_Córdoba"}
+- {id: rincon, name: Torre del Rincón, osm: w101184987, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 6.5, height: 12, stone: true}, phases: [[1250, now, whole]], built: "medieval",
+   text: "A tower of the wall at the Puerta del Rincón, where the walls of the medina and the Axerquía met, south of the Torre de la Malmuerta.", wiki: Torre_de_la_Malmuerta}
+- {id: guadalcabrillas, name: Torre de Guadalcabrillas, osm: w1248025935, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 9.5, height: 13, stone: true}, phases: [[1330, now, whole]], built: "14th century",
+   text: "A tower of the wall around the orchard of the Alcázar, by the river.", wiki: Alcázar_de_los_Reyes_Cristianos}

@@ -3,6 +3,7 @@
 
 import { HEADER } from '../gl/shaders';
 import { MATERIAL, PATTERN_STEPS } from './materials';
+import { TREE } from './tiles';
 
 const SEEN = `
 // The camera, in the city's metres, and its axes: right, up, and out of the screen.
@@ -106,6 +107,8 @@ uniform float sea;
 uniform float tide;
 // Ground lower than this many metres lies at the tide's height while it is water. Fill can lie higher than 10 m.
 uniform float tideBelow;
+// Ground higher than this lies at its own height while it is water, as a loch above the sea does.
+uniform float seaBelow;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -121,7 +124,7 @@ void main() {
   vec2 spot = patchAt.xy + corner.xy * patchAt.z;
   at = vec3(spot, groundAt(spot));
   // Land that was won from the sea lies at the sea's height while it is water.
-  if (sea > 0.0) at.z *= smoothstep(0.0, -14.0, shoreAt(spot));
+  if (sea > 0.0) at.z *= mix(smoothstep(0.0, -14.0, shoreAt(spot)), 1.0, smoothstep(seaBelow - 2.5, seaBelow, at.z));
   // Lakes on higher ground stay where they are.
   if (tide > 0.0) at.z = mix(at.z, min(at.z, tide), smoothstep(-14.0, 0.0, shoreAt(spot)) * (1.0 - smoothstep(tideBelow - 2.5, tideBelow, at.z)));
   // While the ground lets the atlas's landscape through, a skirt would show through it too, as a line. Near the edge
@@ -188,6 +191,14 @@ uniform vec4 keeps;
 uniform float country;
 // Where houses are too far away to be drawn, their roofs colour the ground.
 uniform float roofs;
+// The fields of each age, where the city has its own (atlas/derivations/city/fields.py): the first and the last year
+// of each cell as codes of 12 bits. ownFields is 1 where they place the fields and woods, and fieldCode is the year's code.
+uniform sampler2D fields;
+uniform float ownFields;
+uniform float fieldCode;
+// The share of those fields still in the strips of open fields, before they were enclosed in blocks.
+uniform float strips;
+uniform float year;
 out vec4 colour;
 
 vec4 read(sampler2D from, vec2 at) { return texture(from, at / halves.x * vec2(0.5, -0.5) + 0.5); }
@@ -207,6 +218,34 @@ float built(vec2 at) {
     sum += on ? weight.x * weight.y : 0.0;
   }
   return sum;
+}
+
+/** 1 where a cell of the fields of each age is farmed in the year. */
+float farmedCell(ivec2 cell) {
+  ivec3 c = ivec3(texelFetch(fields, clamp(cell, ivec2(0), textureSize(fields, 0) - 1), 0).rgb * 255.0 + 0.5);
+  int first = c.r * 16 + c.g / 16, last = (c.g % 16) * 256 + c.b, now = int(fieldCode);
+  return first > 0 && now >= first && now < last ? 1.0 : 0.0;
+}
+
+/** The share of the ground around a place that is farmed in the year, blended between cells as built() does. */
+float farmed(vec2 at) {
+  vec2 spot = (at / halves.x * vec2(0.5, -0.5) + 0.5) * vec2(textureSize(fields, 0)) - 0.5;
+  vec2 part = fract(spot);
+  ivec2 cell = ivec2(floor(spot));
+  return mix(mix(farmedCell(cell), farmedCell(cell + ivec2(1, 0)), part.x), mix(farmedCell(cell + ivec2(0, 1)), farmedCell(cell + ivec2(1, 1)), part.x), part.y);
+}
+
+/** How much of the ground some 150 m around a place is farmed, for the meadows and pasture that kept the woods back. */
+float farmedAround(vec2 at) {
+  ivec2 size = textureSize(fields, 0);
+  ivec2 cell = ivec2((at / halves.x * vec2(0.5, -0.5) + 0.5) * vec2(size));
+  int reach = max(1, int(150.0 / (2.0 * halves.x / float(size.x))));
+  return (farmedCell(cell + ivec2(reach, 0)) + farmedCell(cell - ivec2(reach, 0)) + farmedCell(cell + ivec2(0, reach)) + farmedCell(cell - ivec2(0, reach))) / 4.0;
+}
+
+/** One crop in the late summer that the map shows: 0 winter grain, ripe or cut; 1 spring grain, turning yellow; 2 fallow, grazed; 3 green fodder or roots; 4 hay. */
+vec3 crop(float kind) {
+  return kind < 0.5 ? vec3(0.68, 0.59, 0.37) : kind < 1.5 ? vec3(0.57, 0.56, 0.32) : kind < 2.5 ? vec3(0.50, 0.45, 0.32) : kind < 3.5 ? vec3(0.36, 0.46, 0.23) : vec3(0.45, 0.50, 0.29);
 }
 
 void main() {
@@ -290,9 +329,49 @@ void main() {
   // In the desert the picture says where the valley is, and where its fields are today.
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
-  vec3 soil = mix(grass, field, tilled * flat_ * mix(sown, fieldsNow, modern));
+  float tilledHere = tilled * flat_ * mix(sown, fieldsNow, modern);
+  float wildHere = smoothstep(0.50, 0.60, patches) * wildness;
+  // Over the atlas's landscape from high up, the fields stay.
+  float fieldsKept = 0.0;
+  if (ownFields > 0.0) {
+    // The city's own fields of the year, and today's as our time comes. Their edges wander a little, as hedges and ditches do.
+    float share = mix(farmed(at.xy), fieldsNow, modern);
+    float farmedHere = smoothstep(0.25, 0.75, share + (tufts - 0.5) * 0.3) * smoothstep(0.86, 0.93, normal.z);
+    // Open fields lie in furlongs of about 240 m, each cut into ten strips that run one way or the other, and its
+    // strips share the furlong's crop in the rotation of three years: winter grain, spring grain, fallow. Enclosed
+    // fields are blocks of about 190 by 120 m, each with its own crop. Meadows for hay lie among both.
+    vec2 furlong = floor(turned / 240.0), inFurlong = turned / 240.0 - furlong;
+    bool across = hash(furlong + 41.0) < 0.5;
+    float along = across ? inFurlong.y : inFurlong.x;
+    float strip = floor(along * 10.0);
+    vec2 block = floor((turned + vec2(70.0, 40.0)) / vec2(190.0, 120.0)), inBlock = (turned + vec2(70.0, 40.0)) / vec2(190.0, 120.0) - block;
+    bool inStrips = hash(furlong + 5.0) < strips;
+    vec2 parcel = inStrips ? furlong : block + 900.0;
+    float cropped = mix(tilled, 1.0, modern);
+    float kind = hash(parcel + 9.0) < cropped ? mod(floor(hash(parcel + 13.0) * 3.0) + year, 3.0) : 4.0;
+    // In our time a quarter of the land under crops grows green fodder or roots.
+    if (kind < 4.0 && hash(parcel + vec2(year, 17.0)) < 0.25 * modern) kind = 3.0;
+    vec3 crops = crop(kind);
+    // Each strip a little ahead of or behind its neighbours, which from far away fades into the furlong's mean.
+    float own = inStrips ? hash(furlong * 10.0 + strip + 3.0) : 0.5;
+    crops *= 0.93 + 0.14 * mix(0.5, own, middle) + 0.06 * tufts;
+    vec2 edge = inStrips ? (0.5 - abs(fract(inFurlong) - 0.5)) * 240.0 : (0.5 - abs(fract(inBlock) - 0.5)) * vec2(190.0, 120.0);
+    // Furrows between the strips, and grass along the edges of furlongs and blocks.
+    float furrow = inStrips ? (1.0 - smoothstep(0.3, 0.9, abs(fract(along * 10.0 + 0.5) - 0.5) * 24.0)) * fine : 0.0;
+    crops *= 1.0 - 0.18 * furrow;
+    crops = mix(crops, grass * 1.05, (1.0 - smoothstep(1.5, 4.0, min(edge.x, edge.y))) * middle * 0.7);
+    field = mix(field, crops, ownFields);
+    tilledHere = mix(tilledHere, farmedHere, ownFields);
+    // Woods keep off the fields and the meadows and pasture around them, and cover the rest as far as wildness says,
+    // in today's woods first.
+    float cleared = max(farmedHere, 0.7 * farmedAround(at.xy));
+    float wild = max(ground.g * smoothstep(0.1, 0.5, wildness), smoothstep(0.62 - 0.4 * wildness, 0.72 - 0.4 * wildness, patches));
+    wildHere = mix(wildHere, wild * (1.0 - cleared), ownFields);
+    fieldsKept = ownFields * farmedHere * 0.9;
+  }
+  vec3 soil = mix(grass, field, tilledHere);
   vec3 wood = mix(vec3(0.25, 0.32, 0.17), vec3(0.32, 0.38, 0.20), tufts) * (0.85 + 0.3 * blades);
-  float wooded = mix(smoothstep(0.50, 0.60, patches) * wildness, ground.g, modern);
+  float wooded = mix(wildHere, ground.g, modern);
   soil = mix(soil, wood, wooded * 0.85);
   if (dry > 0.0) {
     // Reeds and pools in the low parts of the valley, sand and gravel beside it, and bare rock on the slopes.
@@ -373,7 +452,7 @@ void main() {
     }
     coast = max(min(coast / 4.0, 1.0), 1.0 - smoothstep(4.0, 9.0, at.z));
   }
-  float shown = mix(country, 1.0, max(max(streets, water), coast));
+  float shown = mix(country, 1.0, max(max(max(streets, water), coast), fieldsKept * (1.0 - water)));
   colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, country), 0.98, edge)) * shown);
   colour.rgb *= colour.a;
 }`;
@@ -429,7 +508,10 @@ out vec3 tint;
 out vec4 madeAs;
 `;
 
-/** One wall of a building: an instance per wall, from one corner of the house to the next. */
+/**
+ * One wall of a building: an instance per wall, from one corner of the house to the next. A gable is a second wall
+ * along the same side, from the eaves up to a point over its middle, whose last byte is how much higher that lies.
+ */
 export const WALL_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
 // The middle of the tile, in metres, and the height that the tile's heights count from.
 uniform vec2 tile;
@@ -443,7 +525,10 @@ void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
   float along = float(gl_VertexID & 1), up = float(gl_VertexID >> 1);
   vec2 a = ends.xy * 0.1, b = ends.zw * 0.1;
-  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 + datum - sunk());
+  float gable = patternAndSeed.w * 25.5;
+  vec2 range = gable > 0.0 ? vec2(heights.y * 0.1, heights.y * 0.1 + gable) : heights * 0.1;
+  if (gable > 0.0 && up > 0.5) along = 0.5;
+  at = vec3(tile + mix(a, b, along), mix(range.x, range.y, up) + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   float length_ = length(b - a);
@@ -495,9 +580,12 @@ void main() {
   float turn = patternAndTurn.w * (255.0 / 256.0) * PI * 0.5;
   vec2 along = vec2(cos(turn), sin(turn)), across = vec2(-along.y, along.x);
   vec2 halves = middleAndHalves.zw * 0.1;
-  float foot = heights.x * 0.1, eaves = heights.y * 0.1, rise = heights.z * 0.1, slope = heights.w * 0.1;
+  float foot = heights.x * 0.1, eaves = heights.y * 0.1, rise = heights.z * 0.1, slope = abs(heights.w) * 0.1;
   // Slopes deeper than the narrower half meet in a ridge, at the height the slope reaches there.
   float inset = min(slope, min(halves.x, halves.y));
+  // A negative slope is a gable, whose ridge runs along the longer half to walls at both ends.
+  bool gable = heights.w < 0.0, ridgeAlong = halves.x >= halves.y;
+  vec2 insets = !gable ? vec2(inset) : ridgeAlong ? vec2(0.0, inset) : vec2(inset, 0.0);
   float z = corner.z < 0.5 ? foot : corner.z < 1.5 ? eaves : eaves + (slope > 0.0 ? rise * inset / slope : 0.0);
   vec2 middle = tile + middleAndHalves.xy * 0.1;
   int face = int(corner.w + 0.5);
@@ -507,12 +595,13 @@ void main() {
     face += 2;
     spot = -spot;
   }
-  vec2 flat_ = spot * (halves - (corner.z > 1.5 ? inset : 0.0));
+  vec2 flat_ = spot * (halves - (corner.z > 1.5 ? insets : vec2(0.0)));
   at = vec3(middle + along * flat_.x + across * flat_.y, z + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   vec2 out_ = face % 4 == 0 ? along : face % 4 == 1 ? across : face % 4 == 2 ? -along : -across;
-  if (face < 4) {
+  bool end = gable && face >= 4 && face < 8 && (face % 2 == 0) == ridgeAlong;
+  if (face < 4 || end) {
     facing = vec3(out_, 0.0);
     // As in WALL_VERTEX: along the wall, and up from 1.5 metres above its foot.
     pattern = vec2(face % 2 == 0 ? flat_.y : flat_.x, z - foot - 1.5);
@@ -811,34 +900,103 @@ void main() {
   colour = vec4(hazed(result, away), 1.0);
 }`;
 
-/** A tree: a trunk and a crown, round, flat as of the stone pine, or tall as of the cypress. */
-export const TREE_VERTEX = `${HEADER}${SEEN}${GROUND}
-uniform vec2 tile;
-layout(location = 0) in vec4 corner;
-layout(location = 1) in vec4 spot;
-layout(location = 2) in vec2 years;
+/**
+ * A tree: a trunk and a crown, round, flat as of the stone pine, tall as of the cypress, a cone as of the spruce, high
+ * and ragged on a bare trunk as of the Scots pine, or light on a white trunk as of the birch. Kinds are the numbers of
+ * TREE_KINDS.
+ */
+const TREE_SHAPE = `
 out vec3 at;
 out vec3 from;
 out vec3 facing;
 out vec3 tint;
-void main() {
-  if (!there(years)) { gl_Position = NOWHERE; return; }
-  int kind = int(spot.w + 0.5);
-  float size = spot.z * 0.1;
-  vec2 middle = tile + spot.xy * 0.1;
+/** The corner of a tree \`size\` metres high at \`middle\`. \`seed\` turns and shades it, and \`wider\` widens its crown. */
+void tree(int kind, vec2 middle, float size, vec2 seed, vec4 corner, float wider) {
   bool crown = corner.w > 0.5;
   // Width and height of the crown, and where its middle is, per metre of the tree.
-  vec3 shape = kind == 4 ? vec3(0.23, 0.12, 0.88) : kind == 1 ? vec3(0.42, 0.14, 0.84) : kind == 2 ? vec3(0.10, 0.46, 0.52) : kind == 3 ? vec3(0.45, 0.36, 0.5) : vec3(0.34, 0.34, 0.64);
-  vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * 0.025, (corner.z * 0.5 + 0.5) * shape.z);
-  float turn = fract(spot.x * 0.137 + spot.y * 0.071) * 6.283;
+  vec3 shape = kind == ${TREE.palm} ? vec3(0.23, 0.12, 0.88) : kind == ${TREE.pine} ? vec3(0.42, 0.14, 0.84) : kind == ${TREE.cypress} ? vec3(0.10, 0.46, 0.52) : kind == ${TREE.olive} ? vec3(0.45, 0.36, 0.5)
+    : kind == ${TREE.spruce} ? vec3(0.30, 0.43, 0.30) : kind == ${TREE.scots} ? vec3(0.19, 0.17, 0.78) : kind == ${TREE.birch} ? vec3(0.19, 0.27, 0.62) : vec3(0.34, 0.34, 0.64);
+  shape.x *= wider;
+  float trunk = kind == ${TREE.birch} ? 0.016 : kind == ${TREE.scots} ? 0.022 : 0.025;
+  vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * trunk, (corner.z * 0.5 + 0.5) * shape.z);
+  // The ball's corners lie on rings at -1, -0.5, 0.5 and 1 of its height. A spruce's are a cone from a wide foot low on
+  // the trunk to its tip, a little hollow between.
+  float ring = length(corner.xy);
+  vec2 toward = ring > 0.01 ? corner.xy / ring : vec2(0.0);
+  if (crown && kind == ${TREE.spruce}) {
+    off = vec3(toward * shape.x * (corner.z < -0.75 ? 0.0 : corner.z < 0.0 ? 1.0 : corner.z < 0.75 ? 0.45 : 0.0),
+      corner.z < -0.75 ? 0.10 : corner.z < 0.0 ? 0.14 : corner.z < 0.75 ? 0.55 : 1.0);
+  }
+  // The crowns of pines and birches are uneven: each corner lies nearer or further out by chance.
+  if (crown && (kind == ${TREE.scots} || kind == ${TREE.birch})) {
+    float bump = hash(fract(seed * 0.0137) * 97.0 + floor(corner.xy * 3.0 + 0.5) + vec2(floor(corner.z * 2.0 + 0.25) * 7.31, 0.0));
+    off.xy *= kind == ${TREE.scots} ? 0.7 + 0.6 * bump : 0.82 + 0.36 * bump;
+    off.z += (bump - 0.5) * shape.y * 0.5;
+    if (kind == ${TREE.scots}) off.xy += (vec2(hash(seed), hash(seed + 3.0)) - 0.5) * 0.08 * wider;
+  }
+  float turn = fract(seed.x * 0.137 + seed.y * 0.071) * 6.283;
   off.xy = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off.xy;
   at = vec3(middle, groundAt(middle) - 0.3) + off * size;
   from = placed(at);
   gl_Position = clip(from);
   facing = crown ? normalize(vec3(off.xy / shape.x, corner.z / shape.y * 0.35 + 0.25)) : vec3(0.0, 0.0, 1.0);
-  float tone = fract(spot.x * 0.31 + spot.y * 0.17);
-  vec3 leaf = kind == 4 ? vec3(0.34, 0.42, 0.20) : kind == 1 ? vec3(0.27, 0.37, 0.18) : kind == 2 ? vec3(0.18, 0.27, 0.15) : kind == 3 ? vec3(0.45, 0.50, 0.36) : vec3(0.29, 0.38, 0.17);
-  tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : vec3(0.36, 0.28, 0.21);
+  if (crown && kind == ${TREE.spruce}) facing = normalize(vec3(mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * toward, 0.6));
+  float tone = fract(seed.x * 0.31 + seed.y * 0.17);
+  vec3 leaf = kind == ${TREE.palm} ? vec3(0.34, 0.42, 0.20) : kind == ${TREE.pine} ? vec3(0.27, 0.37, 0.18) : kind == ${TREE.cypress} ? vec3(0.18, 0.27, 0.15) : kind == ${TREE.olive} ? vec3(0.45, 0.50, 0.36)
+    : kind == ${TREE.spruce} ? vec3(0.12, 0.21, 0.14) : kind == ${TREE.scots} ? vec3(0.23, 0.33, 0.19) : kind == ${TREE.birch} ? vec3(0.40, 0.50, 0.22) : vec3(0.29, 0.38, 0.17);
+  // Bark: brown, white on a birch, and orange high on a Scots pine.
+  vec3 bark = kind == ${TREE.birch} ? vec3(0.80, 0.79, 0.74) : kind == ${TREE.scots} ? mix(vec3(0.36, 0.28, 0.21), vec3(0.62, 0.40, 0.24), corner.z * 0.5 + 0.5) : vec3(0.36, 0.28, 0.21);
+  tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : bark;
+}
+`;
+
+/** A tree that a tile stores on its own. */
+export const TREE_VERTEX = `${HEADER}${SEEN}${GROUND}${NOISE}${TREE_SHAPE}
+uniform vec2 tile;
+layout(location = 0) in vec4 corner;
+layout(location = 1) in vec4 spot;
+layout(location = 2) in vec2 years;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  tree(int(spot.w + 0.5), tile + spot.xy * 0.1, spot.z * 0.1, spot.xy, corner, 1.0);
+}`;
+
+/**
+ * A tree of a stand of 16 in a closed wood (atlas/derivations/city/trees.py, Woods). Each stand is drawn 16 times the
+ * corners of a tree, once for each tree. Beyond \`thin.x\` metres from the camera only the first four of them stand,
+ * beyond \`thin.y\` only the first, and their crowns grow wider so that the wood stays as dark.
+ */
+export const STAND_VERTEX = `${HEADER}${SEEN}${GROUND}${NOISE}${TREE_SHAPE}
+uniform vec2 tile;
+// The camera, in the city's metres, also while the sun's depths are drawn.
+uniform vec3 viewer;
+uniform vec2 thin;
+// The height of the tile's lowest ground, which stands in for the ground of each stand in its distance.
+uniform float low;
+// Corners of one tree.
+uniform int corners;
+layout(location = 0) in vec4 corner;
+// Middle, height and kinds.
+layout(location = 1) in vec4 spot;
+// Which trees stand, side, and years.
+layout(location = 2) in vec4 stand;
+void main() {
+  int i = gl_VertexID / corners;
+  if (!there(stand.zw) || ((int(stand.x) & 0xFFFF) >> i & 1) == 0) { gl_Position = NOWHERE; return; }
+  vec2 centre = tile + spot.xy * 0.1;
+  float away = distance(vec3(centre, low), viewer);
+  float fewer = smoothstep(thin.x * 0.7, thin.x, away);
+  float fewest = smoothstep(thin.y * 0.7, thin.y, away);
+  float shown = i >= 4 ? 1.0 - fewer : i >= 1 ? 1.0 - fewest : 1.0;
+  if (shown <= 0.0) { gl_Position = NOWHERE; return; }
+  // Its place in a grid of four by four, moved by up to a third of the space between trees. trees.py has the same order.
+  vec2 grid = vec2(float(((i & 1) << 1) | ((i >> 2) & 1)), float((((i >> 1) & 1) << 1) | ((i >> 3) & 1))) - 1.5;
+  vec2 seed = spot.xy + vec2(float(i) * 7.0, float(i) * 3.0);
+  vec2 middle = centre + (grid + (vec2(hash(seed), hash(seed + 11.0)) - 0.5) * 0.66) * stand.y * 0.025;
+  int kinds = int(spot.w + 0.5);
+  int kind = hash(seed + 5.0) < float(kinds >> 6) / 8.0 ? (kinds >> 3) & 7 : kinds & 7;
+  float size = spot.z * 0.1 * (0.68 + 0.32 * hash(seed + 9.0)) * mix(0.3, 1.0, shown) * (1.0 + 0.1 * fewer + 0.15 * fewest);
+  tree(kind, middle, size, seed, corner, (1.0 + 0.8 * fewer) * (1.0 + 0.9 * fewest));
 }`;
 
 export const TREE_FRAGMENT = `${HEADER}${GROUND}${LIGHT}

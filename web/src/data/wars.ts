@@ -13,9 +13,18 @@ import type { Moment } from './vectors';
 const warPath = (index: RegionIndex, id: string) => index.wars.replace(/\.json$/, `/${id}.json`);
 const commanderPath = (index: RegionIndex, id: string) => index.wars.replace(/wars\.json$/, `commanders/${id}.json`);
 
+/** A stop of a story as its list of steps names it: under its war, or under the commander for a trip. */
+export interface StopName {
+  group: string;
+  title: string;
+  /** As the source writes it. */
+  date: string;
+}
+
 /** A story of a country or a commander, with what its page shows. */
 export interface Lens {
   stops: Stop[];
+  names: StopName[];
   chapters: Chapter[];
   commander: Commander | null;
 }
@@ -24,7 +33,12 @@ function lensOf({ kind, id }: Pick<Story, 'kind' | 'id'>, wars: WarEntry[], line
   const trips = commander?.trips ?? [];
   const stops = kind === 'country' ? countryStops(wars, lines, id) : commanderStops(wars, lines, id, trips);
   const belongs = (war: WarEntry) => (kind === 'country' ? war.countries : (war.commanders ?? [])).includes(id);
-  return { stops, chapters: chaptersOf(wars, belongs, stops, trips), commander };
+  const names = stops.map((stop): StopName => {
+    if ('trip' in stop) return { group: commander!.name, title: trips[stop.trip]!.title, date: trips[stop.trip]!.date };
+    const [title, date] = lines[stop.war]![stop.step]!;
+    return { group: wars[stop.war]!.name, title, date };
+  });
+  return { stops, names, chapters: chaptersOf(wars, belongs, stops, trips), commander };
 }
 
 /** The stop a story is at. A link may name one that is not there. */
@@ -81,6 +95,12 @@ export function useStory(release: string, index: RegionIndex | null, story: Stor
   const inWar = stop ? ('trip' in stop ? stop.trip : stop.step) : at;
   return { lens, war, step: war?.steps[inWar] ?? null, inWar, at, total };
 }
+
+/**
+ * Whether a story shows the page of its country or commander rather than a step. A link may name a step of a country
+ * that has none, when all its wars are told only in short, and then the page shows.
+ */
+export const showsPage = (story: Story, { lens, total }: Told) => story.step === null || (lens !== null && total === 0);
 
 /** What the map shows for a date, or for a step: the borders it names, with the war's sides in focus. */
 export function useMoment(year: number, war: War | null, step: Step | null): Moment {

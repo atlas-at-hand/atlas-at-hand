@@ -56,7 +56,10 @@ for (const mode of ['globe', 'flat']) {
 test('the way in leads to the city, its stages to other years, and its names to a card', async ({ page }) => {
   test.slow();
   await open(page, '&lat=45&lon=10&h=3000000&t=100&layers=names,cities');
-  await page.getByRole('button', { name: 'Go to Rome' }).click();
+  // The cities are a list to choose from, which typing filters.
+  const cities = page.getByTestId('city-picker');
+  await cities.getByRole('combobox', { name: 'City' }).fill('ROM');
+  await cities.getByRole('option', { name: /^Rome/ }).click();
   const panel = page.getByTestId('city-panel');
   await expect(panel).toContainText('The arena opens', { timeout: 20_000 });
   await expect(panel).toContainText('Stage 2 of 3');

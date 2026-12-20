@@ -8,8 +8,9 @@ Each city is a package of its own beside this one, with its hand-written files i
 - ground.webp and inner.webp: heights (ground.py)
 - cover.webp: from when until when the ground was built on
 - land.webp: the water, and today's parks and fields
+- fields.webp: the fields of each age, for a city that has them (fields.py)
 - shores-<n>.webp: the water of earlier ages, three to a file (shores.py)
-- cover-half.webp, land-half.webp and shores-<n>-half.webp: the same with half the cells, for phones (ground.write_half)
+- cover-half.webp, land-half.webp, fields-half.webp and shores-<n>-half.webp: the same with half the cells, for phones (ground.write_half)
 - tiles/<column>-<row>.bin: houses and trees with their years (buildings.py)
 """
 
@@ -110,7 +111,7 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
     index = {
         "id": city.id, "name": title, "lat": city.lat, "lon": city.lon, "half": place.HALF, "inner": place.INNER, "first_year": city.first,
         "ground": f"{city.id}/ground.webp", "inner_ground": f"{city.id}/inner.webp", "cover": f"{city.id}/cover.webp", "land": f"{city.id}/land.webp",
-        "step": ground.STEP, "low": city.low, **({"base": city.base} if city.base else {}), **({"datum": city.datum} if city.datum else {}), "tile": TILE,
+        "step": city.step, "low": city.low, **({"base": city.base} if city.base else {}), **({"datum": city.datum} if city.datum else {}), "tile": TILE,
         **parts, "tiles": [{**t, "path": f"{city.id}/tiles/{t['path']}"} for t in parts["tiles"]],
         "stages": [{**s, "year": place.year(s["year"])} for s in place.content("stages")],
         "population": [{**p, "year": place.year(p["year"])} for p in place.content("population")],
@@ -120,6 +121,8 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
     # Phones load the pictures of codes and distances at half size.
     index["cover_half"] = ground.write_half(root, index["cover"], "codes")
     index["land_half"] = ground.write_half(root, index["land"], "land")
+    if "fields" in index:
+        index["fields_half"] = ground.write_half(root, index["fields"], "codes")
     if "shores" in index:
         halves = {path: ground.write_half(root, path, "distances") for path in sorted({s["path"] for s in index["shores"]})}
         index["shores"] = [{**s, "half": halves[s["path"]]} for s in index["shores"]]

@@ -165,6 +165,203 @@ export const CITIES = [
     id: 'prague', lat: 50.0865, lon: 14.413, reach: 13_000,
     home: { lat: 50.0865, lon: 14.4125, height: 3_600, tilt: 59, heading: -75 },
   },
+  {
+    // From over the Namcheon in the south-west, with Wolseong and Cheomseongdae in front, the tombs of Daereungwon on the left
+    // and Hwangnyongsa behind.
+    id: 'gyeongju', lat: 35.831, lon: 129.233, reach: 13_000,
+    home: { lat: 35.8335, lon: 129.2215, height: 3_200, tilt: 58, heading: 25 },
+  },
+  {
+    // From over the Bacino di San Marco in the south, with the Doge's Palace, San Marco and its campanile in front and the city behind.
+    id: 'venice', lat: 45.45, lon: 12.34, reach: 13_000,
+    home: { lat: 45.4230, lon: 12.3420, height: 3_600, tilt: 58, heading: -10 },
+  },
+  {
+    // From over Pest across the Danube and the Chain Bridge, with the palace and Matthias Church on Castle Hill behind.
+    id: 'budapest', lat: 47.503, lon: 19.045, reach: 13_000,
+    home: { lat: 47.4990, lon: 19.0560, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
+    // From the south-west over Mount Zion, with the Old City and the Temple Mount ahead and the Mount of Olives behind.
+    id: 'jerusalem', lat: 31.776, lon: 35.233, reach: 13_000,
+    home: { lat: 31.7695, lon: 35.2265, height: 3_600, tilt: 59, heading: 45 },
+  },
+  {
+    // From over the Chao Phraya south-west of the island, with Wat Chaiwatthanaram in front and the palace and its temples behind.
+    id: 'ayutthaya', lat: 14.348, lon: 100.566, reach: 13_000,
+    home: { lat: 14.326, lon: 100.540, height: 3_800, tilt: 59, heading: 40 },
+  },
+  {
+    // From over the Guadalquivir south of the Roman bridge, looking north at the Great Mosque and the old town.
+    id: 'cordoba', lat: 37.884, lon: -4.8, reach: 13_000,
+    home: { lat: 37.8700, lon: -4.7810, height: 2_600, tilt: 59, heading: -10 },
+  },
+  {
+    // From over the sea in the north, with Qaitbay where the lighthouse stood on the right, the Eastern Harbour in front and the Canopic Way behind it.
+    id: 'alexandria', lat: 31.198, lon: 29.898, reach: 13_000,
+    home: { lat: 31.2005, lon: 29.8975, height: 3_800, tilt: 59, heading: 160 },
+  },
+  {
+    // From the south-west over the moat of Angkor Wat, with its towers in front and Phnom Bakheng and Angkor Thom behind.
+    id: 'angkor', lat: 13.405, lon: 103.865, reach: 13_000,
+    home: { lat: 13.398, lon: 103.858, height: 4_200, tilt: 58, heading: 30 },
+  },
+  {
+    id: 'krakow', lat: 50.056, lon: 19.941, reach: 13_000,
+    home: { lat: 50.0585, lon: 19.9385, height: 3_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Dnieper in the east, with the Lavra on the left, Saint Michael's and Saint Sophia on the hills ahead and Podil on the right.
+    id: 'kyiv', lat: 50.448, lon: 30.53, reach: 13_000,
+    home: { lat: 50.4500, lon: 30.5480, height: 3_800, tilt: 59, heading: 260 },
+  },
+  {
+    // From over the harbour south of Slotsholmen, looking north-north-west over the medieval town towards the lakes.
+    id: 'copenhagen', lat: 55.68, lon: 12.585, reach: 13_000,
+    home: { lat: 55.6770, lon: 12.5850, height: 3_400, tilt: 58, heading: -30 },
+  },
+  {
+    // From the hills of the cigarrales across the gorge of the Tagus, with the Alcázar and the cathedral on the rock.
+    id: 'toledo', lat: 39.859, lon: -4.026, reach: 13_000,
+    home: { lat: 39.8535, lon: -4.0230, height: 2_800, tilt: 59, heading: -15 },
+  },
+  {
+    // From over the bay, north to the Royal Palace and Castel Nuovo, with the old centre behind and Castel Sant'Elmo on its hill to the left.
+    id: 'naples', lat: 40.845, lon: 14.252, reach: 13_000,
+    home: { lat: 40.8400, lon: 14.2530, height: 4_000, tilt: 60, heading: 10 },
+  },
+  {
+    // From over the lake shore east of the medina of Tunis, with the Zaytuna, the souks and the Kasbah on its hill behind.
+    // The middle lies over the lake, halfway to the Byrsa of Carthage.
+    id: 'tunis', lat: 36.826, lon: 10.247, reach: 13_000,
+    home: { lat: 36.7915, lon: 10.1890, height: 3_400, tilt: 58, heading: -62 },
+  },
+  {
+    // From over the Bagmati south of the old city, with Kathmandu's Durbar Square in front, Patan behind on the right and Swayambhu on the left.
+    id: 'kathmandu', lat: 27.695, lon: 85.33, reach: 13_000,
+    home: { lat: 27.6905, lon: 85.3105, height: 3_400, tilt: 59, heading: 10 },
+  },
+  {
+    // From the south over the Kasbah, with the Koutoubia, Jemaa el-Fnaa and the medina in front and the palm grove behind.
+    id: 'marrakesh', lat: 31.626, lon: -7.993, reach: 13_000,
+    home: { lat: 31.6105, lon: -7.9905, height: 3_600, tilt: 58, heading: 5 },
+  },
+  {
+    // From over the Realejo in the south-west, with the Alhambra on its hill to the right, the Albaicín ahead and the cathedral below.
+    id: 'granada', lat: 37.18, lon: -3.61, reach: 13_000,
+    home: { lat: 37.1680, lon: -3.6020, height: 2_800, tilt: 59, heading: 30 },
+  },
+  {
+    // From the south over Zhonghua Gate, up the old city to Xinjiekou, with Xuanwu Lake and Purple Mountain behind.
+    id: 'nanjing', lat: 32.032, lon: 118.79, reach: 13_000,
+    home: { lat: 32.027, lon: 118.787, height: 4_200, tilt: 58, heading: 10 },
+  },
+  {
+    // From the south-east over the walled city, with the Badshahi Mosque and the fort ahead and the Ravi behind.
+    id: 'lahore', lat: 31.575, lon: 74.32, reach: 13_000,
+    home: { lat: 31.5790, lon: 74.3215, height: 3_600, tilt: 59, heading: -40 },
+  },
+  {
+    // From over the New Town across Princes Street Gardens to the castle on its rock and the Old Town running down to Holyrood.
+    id: 'edinburgh', lat: 55.96, lon: -3.185, reach: 13_000,
+    home: { lat: 55.9560, lon: -3.1960, height: 3_000, tilt: 58, heading: 160 },
+  },
+  {
+    // From over the airport's side in the south, with the old town and its three mosques in front and the dunes behind.
+    id: 'timbuktu', lat: 16.755, lon: -3.003, reach: 13_000,
+    home: { lat: 16.7625, lon: -3.0075, height: 2_600, tilt: 58, heading: 0 },
+  },
+  {
+    // From the south-west over Agra Fort, with the Yamuna bending past it and the Taj Mahal to the right.
+    id: 'agra', lat: 27.184, lon: 78.03, reach: 13_000,
+    home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
+  },
+  {
+    // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
+    id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
+    home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
+  },
+  {
+    // From over the old city in the east across the lake, with Wushan in front, the Su and Bai causeways on the water and
+    // the hills of Lingyin behind.
+    id: 'hangzhou', lat: 30.248, lon: 120.16, reach: 13_000,
+    home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
+  },
+  {
+    // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
+    // centre behind.
+    id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
+    home: { lat: 52.2480, lon: 21.0240, height: 3_600, tilt: 59, heading: -80 },
+  },
+  {
+    id: 'vilnius', lat: 54.684, lon: 25.284, reach: 13_000,
+    home: { lat: 54.6820, lon: 25.2870, height: 3_000, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Luo south of the Sui and Tang palace, looking up its axis at the Yingtian Gate, the Mingtang and the Tiantang.
+    id: 'luoyang', lat: 34.652, lon: 112.52, reach: 13_000,
+    home: { lat: 34.6580, lon: 112.4590, height: 3_000, tilt: 58, heading: 354 },
+  },
+  {
+    // From over the Plaza Mayor looking southwest, with the old city and the Rímac in front and the coast and Callao behind.
+    id: 'lima', lat: -12.052, lon: -77.045, reach: 13_000,
+    home: { lat: -12.0405, lon: -77.0215, height: 3_600, tilt: 58, heading: 230 },
+  },
+  {
+    // From the south-east over the Machángara, with the Panecillo on the left, the old town ahead and Pichincha behind.
+    id: 'quito', lat: -0.215, lon: -78.51, reach: 13_000,
+    home: { lat: -0.2330, lon: -78.4990, height: 3_400, tilt: 60, heading: -35 },
+  },
+  {
+    // From over the Caretaker's hut, down the ridge to the citadel with Huayna Picchu behind it.
+    id: 'machu_picchu', lat: -13.1632, lon: -72.5452, reach: 13_000,
+    home: { lat: -13.1668, lon: -72.5441, height: 1_100, tilt: 60, heading: 335 },
+  },
+  {
+    // From the north-west over the Lower City and the Great Temple, up to Büyükkale and the Upper City with Yerkapı on its crest.
+    id: 'hattusa', lat: 40.017, lon: 34.618, reach: 13_000,
+    home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
+  },
+  {
+    // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
+    id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
+    home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
+  },
+  {
+    // From over the Upper Bay, with the Battery and Lower Manhattan in front, Brooklyn Heights on the right and Midtown behind.
+    id: 'new_york', lat: 40.725, lon: -73.999, reach: 13_000,
+    home: { lat: 40.6880, lon: -74.0230, height: 4_200, tilt: 60, heading: 28 },
+  },
+  {
+    // From over the Lincoln Memorial, along the Mall to the Monument and the Capitol.
+    id: 'washington', lat: 38.8915, lon: -77.03, reach: 13_000,
+    home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
+  },
+  {
+    id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
+    home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
+  },
+  {
+    // From over the river by Algiers Point, across Jackson Square to the Quarter and the Central Business District.
+    id: 'new_orleans', lat: 29.96, lon: -90.06, reach: 13_000,
+    home: { lat: 29.9500, lon: -90.0560, height: 2_800, tilt: 58, heading: 315 },
+  },
+  {
+    // From over the river south of the town, with the castle on its ridge on the left, the cathedral ahead and Gamla Uppsala far behind.
+    id: 'uppsala', lat: 59.877, lon: 17.635, reach: 13_000,
+    home: { lat: 59.8520, lon: 17.6400, height: 3_000, tilt: 58, heading: 335 },
+  },
+  {
+    // From over the town south of the castle lake, north to Frederiksborg Castle on its islands with the baroque garden
+    // behind it and Gribskov beyond.
+    id: 'hillerod', lat: 55.932, lon: 12.306, reach: 13_000,
+    home: { lat: 55.9230, lon: 12.2990, height: 2_600, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the Ume river in the south-west, with the town of 1888 on the far bank and the university beyond it.
+    id: 'umea', lat: 63.808, lon: 20.26, reach: 13_000,
+    home: { lat: 63.8150, lon: 20.2450, height: 3_200, tilt: 58, heading: 40 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

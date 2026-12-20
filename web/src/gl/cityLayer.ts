@@ -8,14 +8,14 @@ import { WETLAND, YARDS_AROUND } from '../city/ages';
 import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
 import {
-  AIR_FRAGMENT, BLOCK_VERTEX, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, SURFACE_FRAGMENT, TREE_FRAGMENT,
-  TREE_VERTEX, WALL_VERTEX, WAY_FRAGMENT, WAY_VERTEX,
+  AIR_FRAGMENT, BLOCK_VERTEX, DEPTH_FRAGMENT, GROUND_FRAGMENT, GROUND_VERTEX, OVER_FRAGMENT, ROOF_VERTEX, SOLID_VERTEX, STAND_VERTEX, SURFACE_FRAGMENT,
+  TREE_FRAGMENT, TREE_VERTEX, WALL_VERTEX, WAY_FRAGMENT, WAY_VERTEX,
 } from '../city/cityShaders';
 import { type Eye, eyeOver, patches, sees, toPlane, type Vector } from '../city/eye';
 import { type CityIndex, shownIn, type TileEntry } from '../city/model';
 import { type CityShapes, type MadeGroup, type Piece, type Run, type SolidGroup, standsIn, WAY_STRIDE } from '../city/shapes';
 import { SOLID_STRIDE } from '../city/solids';
-import { BLOCK_STRIDE, blockShape, type Houses, ROOF_STRIDE, type TileBlocks, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
+import { BLOCK_STRIDE, blockShape, type Houses, ROOF_STRIDE, STAND_STRIDE, type TileBlocks, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
 import { compile, type Device, decodeImage, loadBlob, type Program } from './device';
 import { halfFloats } from './half';
 import { FULL_VERTEX } from './shaders';
@@ -28,6 +28,10 @@ const HOUSES_BELOW = 17_000;
 /** Below this the sun throws shadows. */
 const SHADOWS_BELOW = 9_000;
 const TREES_WITHIN = 5_000;
+/** A stand of a closed wood has all its 16 trees closer than the first distance, four of them closer than the second, and one beyond. */
+const THIN = PHONE ? [450, 1_100] : [700, 1_800];
+/** Trees in a stand. */
+const STAND = 16;
 /** Between these heights the atlas's own landscape takes over from the country around the city. */
 const COUNTRY_GOES = [9_000, 26_000] as const;
 const COVER_ROWS = 24;
@@ -63,6 +67,8 @@ const HAZE = [0.80, 0.86, 0.91] as const;
 const PATCH_CELLS = 32;
 /** The years of the ground's cover, as atlas/derivations/city/ground.py writes them: for the ancient city, and for the later one. */
 const yearCodes = (year: number, [first, step]: readonly [number, number] = [-1010, 10]) => [(year - first) / step, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
+/** The code of a year in the fields of each age, as atlas/derivations/city/fields.py writes them: 12 bits in steps of two years from 4002 BCE. */
+const fieldCode = (year: number) => Math.min(4094, Math.max(1, Math.floor((year + 4002) / 2)));
 /** On phones a picture with half the cells each way, where the release has one. */
 const sized = (full: string, half?: string): string => (PHONE && half) || full;
 
@@ -74,11 +80,13 @@ const PROGRAMS = {
   block: [BLOCK_VERTEX, SURFACE_FRAGMENT],
   solid: [SOLID_VERTEX, SURFACE_FRAGMENT],
   tree: [TREE_VERTEX, TREE_FRAGMENT],
+  stand: [STAND_VERTEX, TREE_FRAGMENT],
   wallDepth: [WALL_VERTEX, DEPTH_FRAGMENT],
   roofDepth: [ROOF_VERTEX, DEPTH_FRAGMENT],
   blockDepth: [BLOCK_VERTEX, DEPTH_FRAGMENT],
   solidDepth: [SOLID_VERTEX, DEPTH_FRAGMENT],
   treeDepth: [TREE_VERTEX, DEPTH_FRAGMENT],
+  standDepth: [STAND_VERTEX, DEPTH_FRAGMENT],
   over: [FULL_VERTEX, OVER_FRAGMENT],
   air: [FULL_VERTEX, AIR_FRAGMENT],
 } as const;
@@ -98,6 +106,9 @@ interface Tile {
   groups: Group[];
   trees: WebGLVertexArrayObject;
   treeCount: number;
+  /** Stands of closed woods, or none. */
+  stands: WebGLVertexArrayObject | null;
+  standCount: number;
   bytes: number;
   buffers: WebGLBuffer[];
   used: number;
@@ -122,7 +133,7 @@ interface Drawn {
 
 interface Made {
   index: CityIndex;
-  textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture>;
+  textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture> & { fields?: WebGLTexture };
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
   runs: Run[];
@@ -197,7 +208,8 @@ export class CityLayer {
   private coarse = false;
   private rest = 0;
   private readonly patch: { array: WebGLVertexArrayObject; instances: WebGLBuffer; buffers: WebGLBuffer[]; corners: number };
-  private readonly crown: { shape: WebGLBuffer; corners: number };
+  /** One tree, and STAND trees one after the other for the stands of closed woods. */
+  private readonly crown: { shape: WebGLBuffer; stand: WebGLBuffer; corners: number };
   private readonly box: { shape: WebGLBuffer; order: WebGLBuffer; corners: number; flat: number };
   private readonly shadow: { texture: WebGLTexture; framebuffer: WebGLFramebuffer };
   private shade: { key: string; matrix: Float32Array; cell: number } | null = null;
@@ -266,7 +278,7 @@ export class CityLayer {
     this.made = null;
     gl.deleteTexture(this.shadow.texture);
     gl.deleteFramebuffer(this.shadow.framebuffer);
-    for (const buffer of [...this.patch.buffers, this.crown.shape, this.box.shape, this.box.order]) gl.deleteBuffer(buffer);
+    for (const buffer of [...this.patch.buffers, this.crown.shape, this.crown.stand, this.box.shape, this.box.order]) gl.deleteBuffer(buffer);
     gl.deleteVertexArray(this.patch.array);
     for (const { program } of Object.values(this.programs)) gl.deleteProgram(program);
   }
@@ -367,7 +379,7 @@ export class CityLayer {
       this.drawHouses([...drawn.near, ...drawn.far.map(({ entry, kept }) => ({ entry, groups: kept }))], set, 'wall', 'roof');
       this.drawBlocks(drawn.far, set, 'block');
       this.drawSolids(eye, set, 'solid', true);
-      this.drawTrees(drawn.near, eye, set, 'tree');
+      this.drawTrees(drawn.near, eye, eye, set, 'tree', 'stand');
       gl.disable(gl.CULL_FACE);
     }
     // After the houses, which hide most of it. It lies a little behind its place, since from far away its coarse
@@ -455,8 +467,9 @@ export class CityLayer {
       const shapes = await this.client.index(this.indexUrl, this.year);
       const { index } = shapes;
       const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
-      const [ground, inner, cover, land, ...earlier] = await Promise.all(
-        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), ...shores].map((path) => loadBlob(this.files(path))),
+      const [ground, inner, cover, land, fields, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), ...shores]
+          .map((path) => path === undefined ? undefined : loadBlob(this.files(path))),
       );
       // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
       this.shoreFiles = new Map(shores.map((path, i) => [path, earlier[i]!]));
@@ -468,6 +481,7 @@ export class CityLayer {
         innerGround: kept(await this.inFrame(() => this.numbers(heights.inner.cells, middle))),
         cover: kept(await this.opened(cover!, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))),
         land: kept(await this.opened(land!, (image) => this.inFrame(() => this.picture(image, gl.LINEAR)))),
+        ...(fields && { fields: kept(await this.opened(fields, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))) }),
       };
       const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
       for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
@@ -846,11 +860,14 @@ export class CityLayer {
     return { groups, bytes };
   }
 
-  private uploadTile(entry: TileEntry, { groups, trees }: TileMesh): Tile {
+  private uploadTile(entry: TileEntry, { groups, trees, stands }: TileMesh): Tile {
     const { gl } = this.device;
     const buffers: WebGLBuffer[] = [];
     const houses = this.houseArrays(groups, buffers);
-    const tile: Tile = { entry, used: this.frame, buffers, bytes: houses.bytes + trees.byteLength, treeCount: trees.byteLength / TREE_STRIDE, trees: gl.createVertexArray(), groups: houses.groups };
+    const tile: Tile = {
+      entry, used: this.frame, buffers, bytes: houses.bytes + trees.byteLength + stands.byteLength, treeCount: trees.byteLength / TREE_STRIDE, trees: gl.createVertexArray(),
+      standCount: stands.byteLength / STAND_STRIDE, stands: stands.byteLength ? gl.createVertexArray() : null, groups: houses.groups,
+    };
     gl.bindVertexArray(tile.trees);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.crown.shape);
     attribute(gl, 0, 4, gl.FLOAT, false, 16, 0, 0);
@@ -860,6 +877,17 @@ export class CityLayer {
     buffers.push(buffer);
     attribute(gl, 1, 4, gl.SHORT, false, TREE_STRIDE, 0, 1);
     attribute(gl, 2, 2, gl.SHORT, false, TREE_STRIDE, 8, 1);
+    if (tile.stands) {
+      gl.bindVertexArray(tile.stands);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.crown.stand);
+      attribute(gl, 0, 4, gl.FLOAT, false, 16, 0, 0);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, stands, gl.STATIC_DRAW);
+      buffers.push(buffer);
+      attribute(gl, 1, 4, gl.SHORT, false, STAND_STRIDE, 0, 1);
+      attribute(gl, 2, 4, gl.SHORT, false, STAND_STRIDE, 8, 1);
+    }
     gl.bindVertexArray(null);
     return tile;
   }
@@ -868,7 +896,7 @@ export class CityLayer {
     const { gl } = this.device;
     for (const buffer of tile.buffers) gl.deleteBuffer(buffer);
     if ('trees' in tile) {
-      for (const array of [tile.trees, ...tile.groups.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
+      for (const array of [tile.trees, ...(tile.stands ? [tile.stands] : []), ...tile.groups.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
       this.tiles.delete(tile.entry.path);
     } else {
       for (const array of [...tile.groups.map((g) => g.array), ...tile.kept.flatMap((g) => [g.walls, g.roofs])]) gl.deleteVertexArray(array);
@@ -878,6 +906,8 @@ export class CityLayer {
 
   private bindGround(): void {
     for (const [name, texture] of Object.entries(this.made!.textures)) this.device.bind(name as keyof Made['textures'], texture);
+    // A city without fields of its own never reads them, but its unit still needs a picture.
+    if (!this.made!.textures.fields) this.device.bind('fields', this.made!.textures.cover);
     this.device.bind('shade', this.shadow.texture);
   }
 
@@ -903,14 +933,15 @@ export class CityLayer {
   private drawGround(seen: Seen, haze: number): void {
     const { gl } = this.device;
     const { index, ways } = this.made!;
-    const squares = patches(seen.eye, index.half, undefined, index.base ?? 0);
+    const squares = patches(seen.eye, index.half, undefined, index.base ?? 0, (x, y) => this.heightAt(x, y));
     if (squares.length === 0) return;
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, paddies = 0, silt = 0, lawns = 0, paddyGrid } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, paddies = 0, silt = 0, lawns = 0, paddyGrid, fields = 0 } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
-    for (const [name, value] of Object.entries({ yards: 0, ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10 })) gl.uniform1f(ground.at(name), value);
+    const ownFields = this.made!.textures.fields ? fields : 0;
+    for (const [name, value] of Object.entries({ yards: 0, strips: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('yardsAround'), yardsAround);
     gl.uniform4fv(ground.at('wetland'), wetland);
@@ -1001,16 +1032,38 @@ export class CityLayer {
     gl.enable(gl.CULL_FACE);
   }
 
-  private drawTrees(tiles: readonly Tile[], eye: Eye, set: (program: Program) => void, name: 'tree' | 'treeDepth'): void {
+  /**
+   * The trees of tiles within reach of `eye`, and the stands of closed woods, thinned by their distance from the camera
+   * `viewer`. The two differ while the sun's depths are drawn.
+   */
+  private drawTrees(tiles: readonly Tile[], eye: Eye, viewer: Eye, set: (program: Program) => void, name: 'tree' | 'treeDepth', stands: 'stand' | 'standDepth'): void {
     const { gl } = this.device;
+    const { tile: side, base = 0 } = this.made!.index;
+    const reached = tiles.filter(({ entry }) => Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2] - base) <= TREES_WITHIN * (PHONE ? 0.6 : 1) + side * 0.7);
     const program = this.programs[name];
     set(program);
-    for (const { entry, trees, treeCount } of tiles) {
-      const away = Math.hypot(entry.x * eye.wide - eye.at[0], entry.y - eye.at[1], eye.at[2] - (this.made?.index.base ?? 0));
-      if (treeCount === 0 || away > TREES_WITHIN * (PHONE ? 0.6 : 1) + this.made!.index.tile * 0.7) continue;
+    for (const { entry, trees, treeCount } of reached) {
+      if (treeCount === 0) continue;
       gl.uniform2f(program.at('tile'), entry.x, entry.y);
       gl.bindVertexArray(trees);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, this.crown.corners, treeCount);
+    }
+    const wooded = reached.filter((tile) => tile.stands);
+    if (wooded.length === 0) return;
+    const at: Vector = [viewer.at[0] / viewer.wide, viewer.at[1], viewer.at[2]];
+    const thin = this.programs[stands];
+    set(thin);
+    gl.uniform3fv(thin.at('viewer'), at);
+    gl.uniform2fv(thin.at('thin'), THIN);
+    gl.uniform1i(thin.at('corners'), this.crown.corners);
+    for (const { entry, stands, standCount } of wooded) {
+      // As many trees of each stand as its nearest ones need.
+      const near = Math.hypot(Math.max(0, Math.abs(entry.x - at[0]) - side / 2), Math.max(0, Math.abs(entry.y - at[1]) - side / 2), Math.max(0, at[2] - entry.high));
+      const each = near < THIN[0]! ? STAND : near < THIN[1]! ? 4 : 1;
+      gl.uniform2f(thin.at('tile'), entry.x, entry.y);
+      gl.uniform1f(thin.at('low'), entry.low);
+      gl.bindVertexArray(stands);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, this.crown.corners * each, standCount);
     }
   }
 
@@ -1067,7 +1120,7 @@ export class CityLayer {
     this.drawBlocks(far, set, 'blockDepth');
     this.drawSolids(eye, set, 'solidDepth', false);
     gl.disable(gl.CULL_FACE);
-    if (eye.height < TREES_WITHIN) this.drawTrees(near, { ...eye, at: [cx, cy, 0], wide: 1 }, set, 'treeDepth');
+    if (eye.height < TREES_WITHIN) this.drawTrees(near, { ...eye, at: [cx, cy, 0], wide: 1 }, eye, set, 'treeDepth', 'standDepth');
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.disable(gl.DEPTH_TEST);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1216,7 +1269,10 @@ export class CityLayer {
     const shape = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, shape);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(numbers), gl.STATIC_DRAW);
-    return { shape, corners: numbers.length / 4 };
+    const stand = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, stand);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(Array.from({ length: STAND }, () => numbers).flat()), gl.STATIC_DRAW);
+    return { shape, stand, corners: numbers.length / 4 };
   }
 }
 
