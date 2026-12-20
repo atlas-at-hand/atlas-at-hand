@@ -20,6 +20,8 @@ export interface Ages {
   thin: number;
   /** Gardens inside the blocks before our time, as `modern` draws them today. */
   yards?: number;
+  /** Where the ground has `fields`: the share of them still in the strips of open fields, before they were enclosed in blocks. */
+  strips?: number;
 }
 
 /** Where asphalt stops, around the part that keeps its paving: its middle, and between which distances. */
@@ -28,6 +30,12 @@ export interface Ground {
   paved: readonly [x: number, y: number, from: number, to: number];
   /** How green the grass is in summer. */
   green: number;
+  /**
+   * 1 where the city's own fields of each age (fields.webp, atlas/derivations/city/fields.py) say where fields lie,
+   * instead of noise. Woods then keep off them and the meadows around them, and cover the rest as far as `wild` says.
+   * `tilled` is then the share of those fields under crops rather than hay. The index must have `fields`.
+   */
+  fields?: number;
   /** 1 where the country beyond the river's valley is desert. */
   dry?: number;
   /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
