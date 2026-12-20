@@ -20,6 +20,7 @@ from scipy.spatial import cKDTree
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.city import fields as city_fields
+from atlas.derivations.city import trees as shared_trees
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.hillerod import fabric, modern, trees
@@ -130,8 +131,9 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     roads = (fabric.road_years(roads, geography, near, forests) + fabric.lane_surfaces(fabric.road_years(fabric.old_lanes(lanes, geography), geography, near, forests))
              + fabric.drawn_railways(geography))
     avenues = [(place.line(a["points"]), place.year(a["from"])) for a in geography["avenues"]]
-    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), dry, fields, shapely.union_all([shape for shape, _, _ in taken]))
-    tiles = write(folder / "tiles", houses, planted, heights)
+    woods = shared_trees.Woods()
+    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), dry, fields, shapely.union_all([shape for shape, _, _ in taken]), woods)
+    tiles = write(folder / "tiles", houses, planted, heights, woods.stands())
 
     parts = {
         "names": NAMES, "sea": False, "shores": earlier,
