@@ -1,0 +1,287 @@
+# The walls, quarters, villages, gardens and groves of Granada through time. Places are latitude and longitude. What is
+# drawn by hand follows the walls and gates that stand, the streets that took the line of those that are gone, and the
+# usual published outline of the Zirid and Nasrid city, and is approximate. Today's houses come from the cadastre and
+# OpenStreetMap (pipeline/src/atlas/derivations/madrid/modern.py).
+
+# The town and its quarters, from the first that takes a place. `levels` are the share of the land that was built, by
+# year. `walled` quarters keep today's streets as lanes, since the crooked streets of the Albaicín and the old centre are
+# mostly those of the Islamic town. The Iberian and Roman town held the top of the Albaicín hill, where the Zirids built
+# their citadel (Alcazaba Qadima) in 1013. The medina grew down the slopes to the Darro and onto the plain in the 11th
+# century, and the Nasrid city reached its walls in the 15th. After the Morisco revolt of 1568 to 1571 the Albaicín lost
+# most of its people, and many houses became walled gardens (cármenes). The shares are estimates.
+towns:
+  - {name: Alcazaba Qadima, style: hill, lot: 260, walled: true,
+     levels: [[-658, 0.2], [-500, 0.3], [-300, 0.35], [-100, 0.45], [0, 0.55], [200, 0.55], [400, 0.4], [600, 0.3], [713, 0.3], [900, 0.2],
+              [1013, 0.7], [1100, 0.8], [1400, 0.85], [1492, 0.85], [1500, 0.8], [1570, 0.5], [1700, 0.45], [1900, 0.5], [now, 0.5]],
+     area: [[37.18205, -3.59775], [37.18250, -3.59380], [37.18235, -3.59300], [37.18140, -3.59240], [37.18060, -3.59300], [37.18010, -3.59420],
+            [37.18000, -3.59600], [37.18050, -3.59720], [37.18110, -3.59790]]}
+  - {name: Albaicín, style: medina, lot: 260, walled: true, outward: 0.5,
+     levels: [[-50, 0.02], [200, 0.06], [400, 0.02], [1013, 0.25], [1100, 0.45], [1238, 0.55], [1350, 0.7], [1450, 0.85], [1492, 0.85], [1500, 0.8],
+              [1570, 0.42], [1620, 0.38], [1800, 0.4], [1900, 0.48], [now, 0.5]],
+     area: [[37.18215, -3.59959], [37.18483, -3.59781], [37.18451, -3.59543], [37.18593, -3.59311], [37.18619, -3.59155], [37.18523, -3.58919],
+            [37.18460, -3.58772], [37.18168, -3.58714], [37.17950, -3.58850], [37.17860, -3.59100], [37.17810, -3.59350], [37.17745, -3.59600],
+            [37.17770, -3.59760], [37.17960, -3.59900]]}
+  - {name: Medina, style: medina, lot: 280, walled: true, outward: 0.4,
+     levels: [[0, 0.02], [200, 0.06], [400, 0.02], [1013, 0.12], [1060, 0.5], [1150, 0.62], [1238, 0.7], [1400, 0.88], [1492, 0.88], [1520, 0.8],
+              [1600, 0.85], [1800, 0.85], [1900, 0.88], [now, 0.88]],
+     area: [[37.18215, -3.59959], [37.18090, -3.60230], [37.17890, -3.60330], [37.17650, -3.60340], [37.17460, -3.60200], [37.17440, -3.60000],
+            [37.17350, -3.59960], [37.17520, -3.59860], [37.17660, -3.59680], [37.17745, -3.59600], [37.17770, -3.59760], [37.17960, -3.59900]]}
+  # The quarter between the Darro and the Mauror hill, where Jews are said to have lived before the Zirids, and the
+  # potters' quarter, later the Realejo.
+  - {name: Realejo, style: medina, lot: 280, walled: true, outward: 0.5,
+     levels: [[900, 0.04], [1013, 0.25], [1100, 0.42], [1238, 0.5], [1400, 0.72], [1492, 0.72], [1600, 0.68], [1800, 0.72], [1900, 0.8], [now, 0.82]],
+     area: [[37.17350, -3.59960], [37.17200, -3.59760], [37.17080, -3.59600], [37.17050, -3.59350], [37.17200, -3.59150], [37.17400, -3.59200],
+            [37.17550, -3.59340], [37.17700, -3.59560], [37.17660, -3.59680], [37.17520, -3.59860]]}
+  # Refugees from Antequera, taken by Castile in 1410, settled below the Alhambra.
+  - {name: Antequeruela, style: medina, lot: 280, walled: true, outward: 0.5,
+     levels: [[1300, 0.05], [1410, 0.35], [1492, 0.5], [1600, 0.4], [1800, 0.45], [1900, 0.55], [now, 0.6]],
+     area: [[37.17200, -3.59150], [37.17050, -3.59350], [37.16950, -3.59150], [37.17000, -3.58900], [37.17200, -3.58800], [37.17400, -3.58900], [37.17400, -3.59200]]}
+  # The houses of the palace city inside the Alhambra's walls, east of the palaces, which emptied after 1492.
+  - {name: Medina of the Alhambra, style: alhambra, lot: 240, walled: true, outward: 0,
+     levels: [[1250, 0.15], [1300, 0.45], [1400, 0.6], [1492, 0.55], [1550, 0.38], [1700, 0.22], [1812, 0.1], [1900, 0.06], [now, 0.04]],
+     area: [[37.17620, -3.58990], [37.17690, -3.58800], [37.17660, -3.58640], [37.17520, -3.58530], [37.17480, -3.58600], [37.17510, -3.58830], [37.17570, -3.58950]]}
+  # West of the medina, where the Christian city grew around San Jerónimo, San Juan de Dios and the Magdalena.
+  - {name: Western suburbs, style: castilian, lot: 300, outward: 0.6,
+     levels: [[1400, 0.03], [1492, 0.08], [1530, 0.3], [1600, 0.55], [1800, 0.62], [1900, 0.78], [now, 0.82]],
+     area: [[37.18300, -3.60100], [37.18400, -3.60500], [37.18000, -3.60700], [37.17500, -3.60700], [37.17200, -3.60450], [37.17460, -3.60200],
+            [37.17650, -3.60340], [37.17890, -3.60330], [37.18090, -3.60230]]}
+  # The caves dug into the hill of Valparaíso from the 16th century, whose whitewashed fronts are drawn as small houses.
+  - {name: Sacromonte, style: cave, lot: 160, outward: 0.3,
+     levels: [[1500, 0], [1560, 0.08], [1650, 0.18], [1850, 0.3], [1950, 0.32], [1963, 0.15], [now, 0.12]],
+     area: [[37.18168, -3.58714], [37.18300, -3.58500], [37.18420, -3.58100], [37.18420, -3.57800], [37.18260, -3.57700], [37.18120, -3.58000],
+            [37.17990, -3.58450], [37.17950, -3.58720]]}
+  # The camp of the Catholic Monarchs, laid out as a walled grid in 1491 and kept as a town. It and Madinat Ilbira lie far
+  # from the old town, so their lots fill at random (`outward: 0`), not outwards from it. A house's first year comes up
+  # to 7 years after its level's, so the camp's houses start in 1484 to stand by 1491, and Iliberri's before 650 BCE.
+  - {name: Santa Fe, style: castilian, lot: 300, walled: true, outward: 0,
+     levels: [[1484, 0.45], [1500, 0.55], [1700, 0.55], [1800, 0.6], [1900, 0.68], [now, 0.72]],
+     area: [[37.19110, -3.72130], [37.19110, -3.71680], [37.18780, -3.71680], [37.18780, -3.72130]]}
+  # Madinat Ilbira below the Sierra Elvira, the capital of the province before Granada, left in the civil war of 1009
+  # to 1013. Its extent is known from finds and from excavations of the 1870s and since 2005, in patches.
+  - {name: Madinat Ilbira, style: ilbira, lot: 320, outward: 0,
+     levels: [[740, 0.02], [800, 0.15], [870, 0.35], [950, 0.45], [1009, 0.45], [1013, 0.12], [1030, 0.02], [1050, 0]],
+     area: [[37.23700, -3.69400], [37.23750, -3.68300], [37.23200, -3.67900], [37.22750, -3.68400], [37.22850, -3.69500]]}
+
+# Villages around the city until it reached them. Their middles move to where today's oldest houses stand closest
+# together (paris/fabric.py). Most were farming hamlets (alquerías) of the Vega in the Nasrid period. Their sizes and
+# shares are guesses.
+villages:
+  - {name: Armilla, at: [37.1440, -3.6250], radius: 200, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+  - {name: Maracena, at: [37.2080, -3.6340], radius: 220, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+  - {name: Churriana de la Vega, at: [37.1460, -3.6460], radius: 200, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+  - {name: Cájar, at: [37.1340, -3.5730], radius: 140, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: La Zubia, at: [37.1200, -3.5850], radius: 240, levels: [[1000, 0], [1200, 0.2], [1500, 0.35], [1800, 0.4], [1900, 0.45], [1950, 0.55]]}
+  - {name: Huétor Vega, at: [37.1470, -3.5720], radius: 170, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Ogíjares, at: [37.1190, -3.6080], radius: 170, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Atarfe, at: [37.2225, -3.6890], radius: 220, levels: [[1050, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+  - {name: Pulianas, at: [37.2220, -3.6080], radius: 150, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Peligros, at: [37.2300, -3.6290], radius: 160, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Albolote, at: [37.2300, -3.6560], radius: 200, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+  - {name: Jun, at: [37.2210, -3.5940], radius: 130, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Alfacar, at: [37.2360, -3.5650], radius: 180, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Víznar, at: [37.2340, -3.5530], radius: 130, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.45]]}
+  - {name: Cenes de la Vega, at: [37.1600, -3.5370], radius: 130, levels: [[1100, 0], [1250, 0.18], [1500, 0.25], [1800, 0.3], [1950, 0.45]]}
+  - {name: Monachil, at: [37.1330, -3.5370], radius: 150, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.45]]}
+  - {name: Gójar, at: [37.1040, -3.6010], radius: 140, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.45]]}
+  - {name: Cúllar Vega, at: [37.1530, -3.6720], radius: 150, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.45]]}
+  - {name: Gabia la Grande, at: [37.1360, -3.6690], radius: 180, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Alhendín, at: [37.1080, -3.6450], radius: 170, levels: [[1100, 0], [1250, 0.2], [1500, 0.3], [1800, 0.35], [1950, 0.5]]}
+  - {name: Pinos Puente, at: [37.2510, -3.7500], radius: 220, levels: [[1000, 0], [1200, 0.2], [1500, 0.3], [1800, 0.35], [1900, 0.45], [1950, 0.55]]}
+
+# Where the built city of today had reached by each year: the Nasrid city in its walls, the 19th century's suburbs along
+# the roads and the railway, the Zaidín, La Chana and the Polígono de Cartuja, and the towns of the metropolitan Vega.
+later:
+  - year: 1400
+    areas:
+      - [[37.18215, -3.59959], [37.18483, -3.59781], [37.18619, -3.59155], [37.18460, -3.58772], [37.18168, -3.58714], [37.17950, -3.58850],
+         [37.17767, -3.58922], [37.17722, -3.58714], [37.17528, -3.58501], [37.17200, -3.58800], [37.16950, -3.59150], [37.17080, -3.59600],
+         [37.17350, -3.59960], [37.17460, -3.60200], [37.17890, -3.60330], [37.18090, -3.60230]]
+  - year: 1800
+    areas:
+      - [[37.18450, -3.60150], [37.18600, -3.59700], [37.18619, -3.59155], [37.18460, -3.58772], [37.18300, -3.57800], [37.18100, -3.58000],
+         [37.17767, -3.58922], [37.17528, -3.58501], [37.17000, -3.58800], [37.16750, -3.59400], [37.16900, -3.59900], [37.17200, -3.60450],
+         [37.17500, -3.60700], [37.18000, -3.60700], [37.18400, -3.60500]]
+  - year: 1900
+    areas:
+      - [[37.18900, -3.60300], [37.18800, -3.59700], [37.18619, -3.59155], [37.18460, -3.58772], [37.18300, -3.57800], [37.18100, -3.58000],
+         [37.17767, -3.58922], [37.17528, -3.58501], [37.16900, -3.58700], [37.16550, -3.59300], [37.16650, -3.60100], [37.17000, -3.60800],
+         [37.17600, -3.61100], [37.18300, -3.61100], [37.18700, -3.60800]]
+  - year: 1940
+    areas:
+      - [[37.19300, -3.60600], [37.19100, -3.59700], [37.18619, -3.59155], [37.18460, -3.58772], [37.18300, -3.57800], [37.18100, -3.58000],
+         [37.17767, -3.58922], [37.17528, -3.58501], [37.16700, -3.58500], [37.16100, -3.59100], [37.16200, -3.60400], [37.16700, -3.61300],
+         [37.17500, -3.61700], [37.18500, -3.61600], [37.19100, -3.61200]]
+  - year: 1970
+    areas:
+      - [[37.20200, -3.61000], [37.19800, -3.59500], [37.18619, -3.59155], [37.18460, -3.58772], [37.18300, -3.57800], [37.18100, -3.58000],
+         [37.17767, -3.58922], [37.17528, -3.58501], [37.16500, -3.57800], [37.15200, -3.58800], [37.15000, -3.60500], [37.16000, -3.62000],
+         [37.17500, -3.63000], [37.18800, -3.62800], [37.19800, -3.62000]]
+      - [[37.21500, -3.64000], [37.21000, -3.62600], [37.20200, -3.62800], [37.20400, -3.64300]]
+      - [[37.15200, -3.63500], [37.15000, -3.61500], [37.13800, -3.61800], [37.14000, -3.63500]]
+  - year: 1995
+    areas:
+      - [[37.21000, -3.62000], [37.20800, -3.59500], [37.19500, -3.58600], [37.18300, -3.57800], [37.17528, -3.58501], [37.16500, -3.56800],
+         [37.14500, -3.56500], [37.13000, -3.57500], [37.11500, -3.59500], [37.12500, -3.62500], [37.14000, -3.65000], [37.16000, -3.65500],
+         [37.18000, -3.64500], [37.20000, -3.64500], [37.22000, -3.64000]]
+      - [[37.23500, -3.67000], [37.23500, -3.65000], [37.22200, -3.65000], [37.21800, -3.67000]]
+      - [[37.23000, -3.70000], [37.22800, -3.68000], [37.21500, -3.68500], [37.21700, -3.70000]]
+      - [[37.19300, -3.72500], [37.19300, -3.71000], [37.18400, -3.71000], [37.18400, -3.72500]]
+  - year: 2020
+    areas:
+      - [[37.24000, -3.62000], [37.24500, -3.56000], [37.21500, -3.55000], [37.17000, -3.53500], [37.13000, -3.53000], [37.10000, -3.58500],
+         [37.10000, -3.64500], [37.12500, -3.68500], [37.15500, -3.70000], [37.19000, -3.73500], [37.21000, -3.70500], [37.23500, -3.70000], [37.24500, -3.66000]]
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes OpenStreetMap's outline.
+squares:
+  - {name: Plaza de Bib-Rambla, from: 1400, to: now, osm: w152363089}
+  - {name: Plaza Nueva, from: 1520, to: now, area: [[37.17700, -3.59700], [37.17730, -3.59610], [37.17690, -3.59580], [37.17650, -3.59670]]}
+  - {name: Plaza de San Nicolás, from: 1500, to: now, area: [[37.18128, -3.59310], [37.18110, -3.59275], [37.18085, -3.59290], [37.18100, -3.59325]]}
+  - {name: Plaza Larga, from: 1100, to: now, area: [[37.18268, -3.59425], [37.18270, -3.59390], [37.18240, -3.59385], [37.18238, -3.59420]]}
+  - {name: Plaza del Carmen, from: 1860, to: now, area: [[37.17395, -3.59830], [37.17420, -3.59780], [37.17380, -3.59760], [37.17355, -3.59810]]}
+  - {name: Campo del Príncipe, from: 1497, to: now, area: [[37.17250, -3.59200], [37.17240, -3.59110], [37.17170, -3.59110], [37.17175, -3.59200]]}
+  - {name: Plaza del Triunfo, from: 1640, to: now, area: [[37.18480, -3.60230], [37.18470, -3.60080], [37.18380, -3.60070], [37.18390, -3.60220]]}
+  - {name: Plaza de los Aljibes, from: 1494, to: now, area: [[37.17760, -3.59130], [37.17730, -3.59060], [37.17690, -3.59080], [37.17720, -3.59150]]}
+
+# Orchards and gardens with their trees. `rows` plants them in rows `apart` metres apart; `court` keeps them inside a
+# landmark's court.
+gardens:
+  - {name: Gardens of the Generalife, from: 1320, to: now, palms: 0.02, cypresses: 0.3, rows: {apart: 7, angle: 20, paths: 8},
+     area: [[37.17790, -3.58600], [37.17830, -3.58520], [37.17760, -3.58450], [37.17700, -3.58530]]}
+  - {name: Orchards of the Generalife, from: 1320, to: now, palms: 0.0, cypresses: 0.12, spread: 150,
+     area: [[37.17860, -3.58700], [37.17960, -3.58530], [37.17880, -3.58360], [37.17760, -3.58400], [37.17700, -3.58520], [37.17730, -3.58640]]}
+  - {name: New gardens of the Generalife, from: 1952, to: now, palms: 0.0, cypresses: 0.35, rows: {apart: 6, angle: 20, paths: 8},
+     area: [[37.17700, -3.58530], [37.17760, -3.58450], [37.17680, -3.58380], [37.17630, -3.58470]]}
+  - {name: Gardens of the Partal, from: 1924, to: now, palms: 0.05, cypresses: 0.25, rows: {apart: 7, angle: 30, paths: 6},
+     area: [[37.17720, -3.58880], [37.17740, -3.58800], [37.17680, -3.58760], [37.17640, -3.58840]]}
+  - {name: Woods of the Alhambra, from: 1530, to: now, palms: 0.0, cypresses: 0.04, spread: 70,
+     area: [[37.17740, -3.59310], [37.17700, -3.59200], [37.17620, -3.59100], [37.17560, -3.59000], [37.17430, -3.59000], [37.17500, -3.59250], [37.17600, -3.59330]]}
+  - {name: Carmen de los Mártires, from: 1846, to: now, palms: 0.1, cypresses: 0.2, spread: 90,
+     area: [[37.17350, -3.58750], [37.17330, -3.58560], [37.17200, -3.58540], [37.17190, -3.58720]]}
+  - {name: Garden of the Alcázar Genil, from: 1220, to: 1850, palms: 0.1, cypresses: 0.1, spread: 120,
+     area: [[37.16560, -3.60150], [37.16560, -3.59950], [37.16400, -3.59950], [37.16400, -3.60150]]}
+  - {name: Huerta Grande of the Cuarto Real, from: 1250, to: 1920, palms: 0.06, cypresses: 0.1, spread: 120,
+     area: [[37.17220, -3.59560], [37.17220, -3.59420], [37.17110, -3.59420], [37.17110, -3.59560]]}
+  - {name: Paseo del Salón, from: 1812, to: now, palms: 0.0, cypresses: 0.0, rows: {apart: 9, angle: 60, paths: 12},
+     area: [[37.16900, -3.59740], [37.16990, -3.59480], [37.16950, -3.59460], [37.16860, -3.59720]]}
+  - {name: Huerta de San Vicente, from: 1985, to: now, palms: 0.05, cypresses: 0.1, spread: 120,
+     area: [[37.17180, -3.61150], [37.17180, -3.60850], [37.16950, -3.60850], [37.16950, -3.61150]]}
+  - {name: Cloister of the Cartuja, from: 1600, to: now, court: true, palms: 0.0, cypresses: 0.3, rows: {apart: 7, angle: 30, paths: 5},
+     area: [[37.19230, -3.59990], [37.19240, -3.59930], [37.19190, -3.59920], [37.19180, -3.59980]]}
+
+# Tracts of orchards (huertas) of the Vega around the walls and along the Darro and the Genil, laid out as plots of
+# trees (fez/trees.py), from the 11th century until houses reach them. Where they lay is from general knowledge of old
+# plans, not traced.
+huertas:
+  - [[37.18300, -3.60300], [37.19300, -3.60800], [37.19600, -3.62200], [37.18500, -3.63000], [37.17300, -3.62800], [37.17100, -3.61000], [37.17700, -3.60500]]
+  - [[37.17000, -3.60500], [37.16200, -3.61300], [37.15300, -3.61200], [37.15200, -3.59500], [37.16000, -3.58500], [37.16700, -3.59200]]
+  - [[37.18500, -3.59900], [37.19500, -3.60300], [37.19900, -3.59400], [37.19000, -3.59000], [37.18700, -3.59400]]
+  - [[37.17900, -3.58700], [37.18150, -3.58500], [37.18200, -3.57500], [37.18100, -3.56500], [37.17900, -3.56800], [37.17850, -3.58200]]
+  - [[37.16400, -3.58500], [37.16600, -3.57000], [37.16300, -3.55500], [37.15800, -3.55800], [37.15900, -3.57500], [37.16000, -3.58600]]
+
+# Olive groves on the hills north and east of the Vega, on the foot of the Sierra Elvira and south of the Genil.
+olives:
+  - [[37.20500, -3.60500], [37.21000, -3.58000], [37.22500, -3.55500], [37.24500, -3.54500], [37.24800, -3.58500], [37.24500, -3.62000], [37.23500, -3.64000], [37.21800, -3.62500]]
+  - [[37.24000, -3.70500], [37.25200, -3.70000], [37.26000, -3.67000], [37.25000, -3.65000], [37.24000, -3.66500], [37.23500, -3.69000]]
+  - [[37.12500, -3.56000], [37.11000, -3.55000], [37.09000, -3.57000], [37.08300, -3.61000], [37.09500, -3.63000], [37.11000, -3.61500], [37.11500, -3.58000]]
+  - [[37.19000, -3.55500], [37.20000, -3.53500], [37.19000, -3.51000], [37.17800, -3.52500], [37.17500, -3.54500]]
+
+# Pines, holm oaks and scrub of the hills: the Dehesa del Generalife, the Sierra de Huétor in the north-east, the foot
+# of the Sierra Nevada in the south-east, and the Sierra Elvira, replanted with pines in the 20th century.
+sierra:
+  - [[37.18400, -3.57500], [37.18800, -3.55500], [37.17800, -3.54500], [37.16800, -3.55500], [37.16900, -3.57200], [37.17400, -3.57800]]
+  - [[37.21500, -3.52000], [37.24000, -3.51000], [37.29500, -3.46500], [37.29500, -3.45000], [37.20500, -3.45000], [37.20000, -3.49000]]
+  - [[37.12000, -3.52500], [37.13500, -3.50000], [37.14000, -3.46000], [37.06500, -3.46000], [37.06500, -3.53500], [37.09500, -3.54000]]
+  - [[37.24500, -3.74000], [37.25800, -3.72500], [37.25500, -3.69500], [37.24200, -3.70500], [37.23800, -3.72500]]
+
+# Reservoirs, by OpenStreetMap's outline, with the year they were first filled.
+dug:
+  - {name: Embalse de Cubillas, osm: w39305527, from: 1956}
+  - {name: Embalse de Canales, osm: w25965151, from: 1988}
+
+# Raised lines. The Alhambra's walls are OpenStreetMap's outline; the walls of the Zirid citadel and the Nasrid wall of
+# the Albaicín (the Alberzana, or Cerca de Don Gonzalo) follow what stands. The other walls of the medina, the Realejo and
+# the Antequeruela came down from the 16th to the 19th century and follow streets that took their line, and can be wrong
+# by up to 100 metres. The Iberian wall follows that of the Zirid citadel, whose line it is thought to have set.
+walls:
+  - {name: Wall of Iliberri, from: -600, to: 1013, width: 3, height: 6, surface: earth, towers: 12, tower: [5, 5, 2],
+     points: [[37.18205, -3.59775], [37.18250, -3.59380], [37.18235, -3.59300], [37.18140, -3.59240], [37.18060, -3.59300], [37.18010, -3.59420],
+              [37.18000, -3.59600], [37.18050, -3.59720], [37.18110, -3.59790], [37.18205, -3.59775]]}
+  - {name: Wall of the Alcazaba Qadima, from: 1013, to: now, width: 2.6, height: 10, surface: earth, towers: 12, tower: [6, 6, 3],
+     points: [[37.18207, -3.59760], [37.18197, -3.59665], [37.18193, -3.59590], [37.18231, -3.59466], [37.18248, -3.59380], [37.18240, -3.59310]]}
+  - {name: Wall of the Alcazaba Qadima, from: 1013, to: 1600, width: 2.6, height: 10, surface: earth, towers: 14, tower: [6, 6, 3],
+     points: [[37.18240, -3.59310], [37.18140, -3.59240], [37.18060, -3.59300], [37.18010, -3.59420], [37.18000, -3.59600], [37.18050, -3.59720], [37.18207, -3.59760]]}
+  - {name: Wall of the medina, from: 1060, to: 1850, width: 2.6, height: 9, surface: earth, towers: 40, tower: [6, 6, 3],
+     points: [[37.18207, -3.59760], [37.18215, -3.59959], [37.18090, -3.60230], [37.17890, -3.60330], [37.17650, -3.60340], [37.17460, -3.60200],
+              [37.17440, -3.60000], [37.17350, -3.59960], [37.17200, -3.59760], [37.17080, -3.59600], [37.17050, -3.59350], [37.16950, -3.59150],
+              [37.17000, -3.58900], [37.17200, -3.58800], [37.17446, -3.58679]]}
+  - {name: Wall from the Darro to the Alhambra, from: 1060, to: 1700, width: 2.6, height: 9, surface: earth, towers: 6, tower: [6, 6, 3],
+     points: [[37.17770, -3.59350], [37.17700, -3.59300], [37.17549, -3.59343], [37.17400, -3.59200]]}
+  - {name: Alberzana, from: 1340, to: now, width: 2.6, height: 9, surface: earth, towers: 22, tower: [6, 6, 3],
+     points: [[37.18215, -3.59959], [37.18483, -3.59781], [37.18464, -3.59725], [37.18475, -3.59674], [37.18451, -3.59543], [37.18500, -3.59508],
+              [37.18550, -3.59451], [37.18588, -3.59379], [37.18593, -3.59311], [37.18606, -3.59254], [37.18619, -3.59155], [37.18609, -3.59079],
+              [37.18574, -3.59040], [37.18544, -3.58987], [37.18523, -3.58919], [37.18485, -3.58797], [37.18460, -3.58772], [37.18371, -3.58732],
+              [37.18268, -3.58722], [37.18168, -3.58714]]}
+  - {name: Walls of the Alhambra, from: 1238, to: now, width: 3, height: 11, surface: sandstone, towers: 24, tower: [8, 8, 5], osm: [w92528618]}
+  - {name: Walls of Torres Bermejas, from: 1100, to: now, width: 2.6, height: 9, surface: sandstone, towers: 3, tower: [7, 7, 4],
+     points: [[37.17679, -3.59276], [37.17568, -3.59327]]}
+  - {name: Walls of Santa Fe, from: 1491, to: 1800, width: 2, height: 6, surface: earth, towers: 12, tower: [5, 5, 2],
+     points: [[37.19110, -3.72130], [37.19110, -3.71680], [37.18780, -3.71680], [37.18780, -3.72130], [37.19110, -3.72130]]}
+
+# Bridges by their middle, compass direction and length. The Darro, now under the streets below Plaza Nueva, is too
+# narrow to show, so only the bridges over the Genil are drawn. The years of today's bridges are estimates where the
+# articles give none.
+bridges:
+  - {name: Puente Romano, from: 1100, to: now, at: [37.16695, -3.60020], bearing: 0, length: 60, width: 7, span: 10, surface: travertine}
+  - {name: Puente Verde, from: 1890, to: now, at: [37.16640, -3.59370], bearing: 10, length: 55, width: 10, span: 25, surface: concrete}
+  - {name: Puente de la Virgen, from: 950, to: now, at: [37.25176, -3.74612], bearing: 0, length: 60, width: 6, span: 12, surface: travertine}
+bridge_years: {}
+
+aqueducts: []
+
+# Old roads before the city reached them, kept until today's streets took their line: to Córdoba by Pinos Puente, to
+# Málaga by Santa Fe, to Jaén by the north, to Guadix by the Darro, and the road along the Genil into the Sierra Nevada.
+# The Gran Vía de Colón was cut through the medina from 1895.
+streets:
+  - {name: Road to Córdoba, from: -100, to: 1950, width: 7, surface: earth,
+     points: [[37.18215, -3.59959], [37.18700, -3.60500], [37.19500, -3.62000], [37.20500, -3.64000], [37.21800, -3.67000], [37.22800, -3.69000], [37.24000, -3.72000], [37.25176, -3.74612]]}
+  - {name: Road to Málaga, from: 1100, to: 1950, width: 7, surface: earth,
+     points: [[37.17460, -3.60200], [37.17600, -3.61500], [37.17900, -3.63500], [37.18300, -3.66500], [37.18700, -3.69500], [37.18950, -3.71680], [37.19000, -3.74000]]}
+  - {name: Road to Jaén, from: 1100, to: 1950, width: 6, surface: earth,
+     points: [[37.18215, -3.59959], [37.18900, -3.60200], [37.19800, -3.60600], [37.21000, -3.61000], [37.22200, -3.60800], [37.23500, -3.61500], [37.24500, -3.61800]]}
+  - {name: Road to Guadix, from: 1100, to: 1950, width: 6, surface: earth,
+     points: [[37.18168, -3.58714], [37.18200, -3.57500], [37.18300, -3.56000], [37.19000, -3.54500], [37.20000, -3.53000], [37.21000, -3.51500]]}
+  - {name: Camino de la Sierra, from: 1100, to: 1950, width: 5, surface: earth,
+     points: [[37.17000, -3.58900], [37.16700, -3.57500], [37.16400, -3.56000], [37.16000, -3.54000], [37.15800, -3.52000]]}
+  - {name: Gran Vía de Colón, from: 1904, to: now, width: 20, surface: asphalt,
+     points: [[37.17720, -3.59880], [37.17900, -3.59980], [37.18100, -3.60060], [37.18300, -3.60120]]}
+
+# Names on the map.
+quarters:
+  - {name: Genil, at: [37.1670, -3.6200], kind: water, from: -699, to: now}
+  - {name: Darro, at: [37.1790, -3.5820], kind: water, from: -699, to: now}
+  - {name: Sierra Nevada, at: [37.0800, -3.4900], kind: hill, from: -699, to: now}
+  - {name: Sierra Elvira, at: [37.2500, -3.7150], kind: hill, from: -699, to: now}
+  - {name: Sierra de Huétor, at: [37.2450, -3.4900], kind: hill, from: -699, to: now}
+  - {name: Vega, at: [37.1800, -3.6800], kind: hill, from: -699, to: now}
+  - {name: Sabika, at: [37.1740, -3.5830], kind: hill, from: -699, to: 1238}
+  - {name: Iliberri, at: [37.1815, -3.5955], kind: quarter, from: -650, to: 713}
+  - {name: Albaicín, at: [37.1835, -3.5930], kind: quarter, from: 1013, to: now}
+  - {name: Alhambra, at: [37.1757, -3.5872], kind: quarter, from: 1238, to: now}
+  - {name: Alcazaba Qadima, at: [37.1810, -3.5955], kind: quarter, from: 1013, to: 1500}
+  - {name: Medina, at: [37.1775, -3.6010], kind: quarter, from: 1013, to: 1492}
+  - {name: Centro, at: [37.1760, -3.6010], kind: quarter, from: 1492, to: now}
+  - {name: Realejo, at: [37.1725, -3.5945], kind: quarter, from: 1492, to: now}
+  - {name: Antequeruela, at: [37.1712, -3.5910], kind: quarter, from: 1410, to: now}
+  - {name: Sacromonte, at: [37.1830, -3.5800], kind: quarter, from: 1500, to: now}
+  - {name: Madinat Ilbira, at: [37.2330, -3.6860], kind: quarter, from: 750, to: 1013}
+  - {name: Santa Fe, at: [37.1894, -3.7190], kind: quarter, from: 1491, to: now}
+  - {name: Zaidín, at: [37.1560, -3.5980], kind: quarter, from: 1950, to: now}
+  - {name: La Chana, at: [37.1830, -3.6300], kind: quarter, from: 1960, to: now}
+  - {name: Cartuja, at: [37.1950, -3.6000], kind: quarter, from: 1516, to: now}
+  - {name: Camino de Ronda, at: [37.1700, -3.6130], kind: quarter, from: 1950, to: now}
+  - {name: Armilla, at: [37.1440, -3.6250], kind: quarter, from: 1250, to: now}
+  - {name: Maracena, at: [37.2080, -3.6340], kind: quarter, from: 1250, to: now}
+  - {name: Atarfe, at: [37.2225, -3.6890], kind: quarter, from: 1250, to: now}
+  - {name: La Zubia, at: [37.1200, -3.5850], kind: quarter, from: 1200, to: now}
+  - {name: Huétor Vega, at: [37.1470, -3.5720], kind: quarter, from: 1250, to: now}
+  - {name: Pinos Puente, at: [37.2510, -3.7500], kind: quarter, from: 1200, to: now}

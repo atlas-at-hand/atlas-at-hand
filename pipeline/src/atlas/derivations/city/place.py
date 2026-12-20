@@ -33,6 +33,9 @@ class City:
     # Heights in the tiles of houses count from this many metres above the sea (buildings.py), since 16 bits of
     # decimetres reach only 3,276 m.
     datum: float = 0.0
+    # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
+    # among high mountains keep its peaks.
+    step: float = 0.02
 
     @property
     def content(self) -> Path:
@@ -128,6 +131,208 @@ SAMARKAND = City("samarkand", 39.6620, 66.9760, first=-699, low=400.0, base=700.
 # The Old Town end of Charles Bridge, so that the castle, Vyšehrad, the hillforts of Šárka and Levý Hradec, White Mountain,
 # Troja and Zbraslav lie on its ground. Its story begins with the Slavs' hamlets of the 6th century.
 PRAGUE = City("prague", 50.0865, 14.4130, first=550)
+
+# Between Wolseong and Hwangnyongsa, so that the tombs of Daereungwon, the grid of the Silla city, Namsan in the south,
+# Bomun lake in the east, Bulguksa and Seokguram on Tohamsan 9 to 11 km to the south-east and the tombs of the kings west
+# of the Hyeongsan all lie on its ground. Its story begins with the six villages of Saro.
+GYEONGJU = City("gyeongju", 35.8310, 129.2330, first=-99)
+
+# North of the Rialto in the lagoon, so that the city on its islands, Murano, the Lido and its inlet, Torcello and Burano,
+# Mestre and Porto Marghera on the mainland, and the Roman town of Altinum 11 km to the north all lie on its ground. The
+# story begins with Altinum, before anyone lived on the islands.
+VENICE = City("venice", 45.4500, 12.3400, first=-99)
+
+# On the Danube between the Chain Bridge and the Parliament, so that Castle Hill, Gellért Hill and inner Pest lie on the
+# finer ground in the middle, and Aquincum in Óbuda 7 km to the north, the Buda hills and Csepel Island on the rest. The
+# river lies about 100 m up and János Hill to the west rises to 527 m.
+BUDAPEST = City("budapest", 47.5030, 19.0450, base=100.0)
+
+# South of the Holy Sepulchre, between the Cardo and the Temple Mount, so that the City of David, the Mount of Olives,
+# Mount Scopus, the Knesset, Ein Karem in the west, Nabi Samwil in the north and Bethlehem in the south lie on its ground.
+# The town over the Gihon spring was walled by about 1800 BCE. The ridge lies 700 to 830 m up, and the land falls to
+# 10 m towards the desert in the east, so the default `low` holds it.
+JERUSALEM = City("jerusalem", 31.7760, 35.2330, first=-1799, base=760.0)
+
+# On the south of the island, so that the walls, the palace and the temples on it, Wat Chaiwatthanaram to the west, the
+# foreign quarters to the south, Wat Phu Khao Thong to the north-west and Wat Yai Chai Mongkhon to the east lie on its
+# finer ground. The capital was founded in 1351, on ground where an older town stood.
+AYUTTHAYA = City("ayutthaya", 14.3480, 100.5660, first=1300)
+
+# West of the old town, 1.8 km from the Great Mosque, so that Madinat al-Zahra 5.9 km to the west,
+# the Sierra Morena with its hermitages in the north, the suburbs of the caliphate, the campiña across the Guadalquivir and
+# today's city in the east lie on its ground. The valley lies 90 to 130 m up, and the hills behind Madinat al-Zahra rise to 500 m.
+CORDOBA = City("cordoba", 37.8840, -4.8000, first=-150, low=0.0, base=110.0)
+# Between the Royal Palace and the old centre, so that Pizzofalcone, the Greek grid, Castel Sant'Elmo and Capodimonte lie on
+# the finer ground in the middle, and Pozzuoli 11 km to the west, Posillipo, Nisida and Portici on the rest. Vesuvius rises
+# just outside, 15 km to the east. The Vomero rises to about 250 m and the Camaldoli to 458 m.
+NAPLES = City("naples", 40.8450, 14.2520)
+
+# Between the Presidential Palace and the Confucius Temple, so that the Ming walls with Zhonghua Gate, the palace of the
+# Ming, Xuanwu Lake, Purple Mountain with the Ming and Sun Yat-sen mausoleums, the Yangtze with its bridge and islands,
+# and Yuhuatai to the south all lie on its ground. Its story begins with the village of Beiyinyangying.
+NANJING = City("nanjing", 32.0320, 118.7900, first=-3999)
+
+# On the line of the Canopic Way between the Eastern Harbour and the Serapeum, so that Pharos and Qaitbay, the western harbour,
+# the necropolis of Gabbari, Lake Mariout to the south and Montaza in the east all lie on its ground.
+ALEXANDRIA = City("alexandria", 31.1980, 29.8980)
+
+# At the south moat of Angkor Wat, so that Angkor Thom and Preah Khan in the north, the West Baray in the west, the East
+# Baray and Pre Rup in the east, Siem Reap in the south and the temples of Roluos, 11 km to the south-east, all lie on
+# its ground. The plain lies 10 to 40 m up, and Phnom Bok rises to 221 m.
+ANGKOR = City("angkor", 13.4050, 103.8650, first=800)
+# Between the walled city and the Mall, so that the fort and the Badshahi Mosque, Shahdara with Jahangir's tomb across the
+# Ravi, the Shalimar Gardens in the east, the cantonment and Model Town in the south all lie on its ground. The plain
+# lies about 210 m up.
+LAHORE = City("lahore", 31.5750, 74.3200, first=1000, base=210.0)
+
+# Between Wawel and the Main Square, so that Tyniec in the west, Nowa Huta and its steelworks and the abbey of Mogiła in
+# the east, and the salt mine of Wieliczka in the south-east lie on its ground. Its story begins with the first farmers of
+# the loess above the Vistula at Nowa Huta. The valley lies about 200 m up, and the hills around it rise to 380 m.
+KRAKOW = City("krakow", 50.0560, 19.9410, first=-5300, base=200.0)
+
+# European Square, between the Upper Town, Podil and the Lavra, so that the hills of the right bank from Obolon to Kytaiv,
+# Babyn Yar and Sviatoshyn in the west, and the islands and the estates of the left bank lie on its ground.
+KYIV = City("kyiv", 50.4480, 30.5300)
+
+# Over the harbour between Slotsholmen and Holmen, so that the medieval town, Christianshavn, Frederiksstaden, the Kastellet
+# and the lakes lie on the finer ground in the middle, and the bridge quarters, Amager with the airport, Nordhavn and the
+# Deer Park at Klampenborg on the rest. The land lies low: Valby Hill rises to about 30 m.
+COPENHAGEN = City("copenhagen", 55.6800, 12.5850, first=1000)
+
+# Between the cathedral and the Puerta de Bisagra, so that the rock in the Tagus loop, the Vega Baja with the Roman circus
+# and the Visigothic basilicas, the Cigarrales across the gorge, the arms factory and the suburbs to Bargas and Olías lie on
+# its ground. The Tagus runs about 450 m up below the rock, which rises to 548 m, and the hills to the south reach 700 m.
+TOLEDO = City("toledo", 39.8590, -4.0260, first=-1500, low=300.0, base=480.0)
+
+# Over the Lake of Tunis, halfway between the medina of Tunis and the Byrsa hill of Carthage, which lie 15 km apart, so
+# that both lie 7.5 km from the middle, with the Bardo in the west, Sidi Bou Said and Gammarth in the north-east and
+# Radès in the south on the same ground. The finer ground in the middle lies over the lake, which costs little, since the
+# ground model has cells of 30 m. Carthage was founded, by tradition, in 814 BCE.
+TUNIS = City("tunis", 36.8260, 10.2470, first=-850)
+
+# Between Kathmandu's Durbar Square and Patan's, so that both royal cities, Swayambhu, Pashupati, Boudha, Kirtipur and
+# the gorge at Chobhar lie on the finer ground or near it, and Bhaktapur 10 km to the east on the rest. The valley floor
+# lies 1,250 to 1,400 m up; the ground is cut at 2,420 m, so the top of Shivapuri at the northern edge is flat.
+KATHMANDU = City("kathmandu", 27.6950, 85.3300, first=-299, low=1110.0, base=1320.0)
+
+# Between the Koutoubia and Jemaa el-Fnaa, so that the medina, the Kasbah, the Agdal and the Menara, Guéliz, the palm grove
+# in the north and the Tensift 7 km out lie on its ground. The plain lies about 420 to 520 m up and slopes down to the north.
+MARRAKESH = City("marrakesh", 31.6260, -7.9930, first=1000, low=300.0, base=460.0)
+# On the Yamuna between Agra Fort and the Taj Mahal, so that the fort, the Taj, Itimad-ud-Daulah and the gardens of the east
+# bank lie on the finer ground in the middle, and Akbar's tomb at Sikandra 8 km to the west, the cantonment in the south and
+# Dayal Bagh in the north on the rest. Fatehpur Sikri lies 36 km to the west, beyond it. The plain lies about 170 m up.
+AGRA = City("agra", 27.1840, 78.0300, base=170.0)
+
+# West of the cathedral, 0.9 km from it, so that the Alhambra and the Albaicín lie on the finer ground in the middle, and
+# Madinat Ilbira below the Sierra Elvira 9 km to the north-west, Santa Fe in the Vega 9.6 km to the west and the foot of
+# the Sierra Nevada in the south-east on the rest. The Vega lies 550 to 600 m up, and the corner of the Sierra Nevada
+# rises to 2,090 m, above the 1,310 m that heights can span, so its top is cut at 1,850 m.
+GRANADA = City("granada", 37.1800, -3.6100, first=-650, low=540.0, base=690.0)
+# In the north of the Qing walled city, between the Dragon Pavilion and Xiangguo Si, so that the walls of the Northern
+# Song outer city, the Iron Pagoda, the Po Pagoda and the Yellow River on its dikes 10 to 13 km to the north lie on its
+# ground. The plain lies about 70 m up and the river's bed a few metres above it.
+KAIFENG = City("kaifeng", 34.8000, 114.3500, first=-749, base=72.0)
+
+# At the top of Leith Walk, so that the Castle Rock, the Old Town down to Holyrood, Arthur's Seat, the New Town and Leith
+# with its docks all lie on the finer ground in the middle, and Cramond, the Pentland Hills, Musselburgh and the Fife shore
+# on the rest. The ground rises from the Firth of Forth to 251 m on Arthur's Seat and about 490 m in the Pentlands.
+EDINBURGH = City("edinburgh", 55.9600, -3.1850, base=60.0)
+
+# South of the old town, so that its mosques lie on the finer ground 1.5 to 3 km north of the middle, the port of Kabara
+# on its channel 5.5 km to the south, and the Niger at Korioumé 10 km to the south. The town began as a camp of the
+# Tuareg about 1100. The ground lies 250 to 290 m up, among dunes.
+TIMBUKTU = City("timbuktu", 16.7550, -3.0030, first=1000, low=200.0, base=265.0)
+
+# On the Liffey between Dublin Castle and O'Connell Bridge, so that the Norse and medieval town, the Georgian squares,
+# the docks and the Bull Walls, Kilmainham and the Phoenix Park in the west, Glasnevin in the north, Dún Laoghaire's
+# harbour in the south-east and North Bull Island in the bay lie on its ground.
+DUBLIN = City("dublin", 53.3455, -6.2620)
+
+# Between West Lake and the old city, so that the lake with its hills and Lingyin, the Southern Song palace on Phoenix
+# Hill, the Grand Canal at Gongchen Bridge in the north, the Six Harmonies Pagoda on the Qiantang and the Neolithic
+# village of Kuahuqiao 11 km to the south lie on its ground. Its story begins with Kuahuqiao.
+HANGZHOU = City("hangzhou", 30.2480, 120.1600, first=-5999)
+
+# Between the Royal Castle and the Palace of Culture, a little west of the Vistula, so that the Old Town, the New Town, the
+# Citadel, Praga and the Łazienki lie on the finer ground in the middle, and Wilanów 9 km to the south-east, the airport and
+# Bielany on the rest. The river lies about 78 m up and the escarpment above it rises 20 to 25 m.
+WARSAW = City("warsaw", 52.2400, 21.0140, first=1000, base=100.0)
+
+# Between the Cathedral and the Town Hall, so that the castle hill where the Vilnia meets the Neris, the Old Town, Antakalnis
+# and Verkiai in the north, the airport in the south and the forest of Paneriai 10 km to the south-west lie on its ground.
+# Its story begins with the herders and fishers of the river terraces. The valley lies about 90 to 110 m up, and the hills
+# around it rise to 230 m.
+VILNIUS = City("vilnius", 54.6840, 25.2840, first=-3000, base=100.0)
+
+# On the Luo east of the Sui and Tang city, so that the Eastern Zhou royal city by the Jian in the west, the Sui and Tang
+# city astride the Luo, the Ming town, the Han and Wei city with the White Horse Temple in the east, the tombs on Mount
+# Mang in the north and the Longmen gorge in the south lie on its ground. Erlitou lies 15 km east, just beyond it. Its
+# story begins with the Zhou town of Luoyi. The plain lies about 120 to 150 m up, and the hills by Longmen rise to 300 m.
+LUOYANG = City("luoyang", 34.6520, 112.5200, first=-1035, low=0.0, base=140.0)
+
+# Between the Plaza Mayor and Mateo Salado, so that the walled city, the Rímac, Cerro San Cristóbal, Huaca Pucllana and the
+# cliffs of Miraflores and Barranco in the south, and Callao with the Real Felipe 11 km to the west lie on its ground. The
+# plain slopes from about 250 m in the east to cliffs of 50 to 80 m over the sea, and the hills rise to 400 m and more.
+LIMA = City("lima", -12.0520, -77.0450, first=-1799, base=100.0)
+
+# Between the Plaza Grande and the Basílica, so that the colonial city, the Panecillo, the Itchimbía and the Alameda lie on
+# the finer ground in the middle, and the slopes of Pichincha up to its summits in the west, the valley from Cotocollao in
+# the north to Quitumbe in the south, and Cumbayá in the valley to the east on the rest. The old city lies 2,800 to 3,000 m
+# up, but the ground spans 2,060 to 4,760 m, more than the 1,310 m that heights can span, so the eastern valleys below 2,600 m
+# rise softly and the mountain above 3,450 m is pressed down softly (quito/__init__.py).
+QUITO = City("quito", -0.2150, -78.5100, first=-1499, low=2450.0, base=2850.0, datum=2800.0)
+
+# On the ridge between the main square and the Sacred Plaza, so that Huayna Picchu, Machu Picchu mountain, the Urubamba
+# gorge and Aguas Calientes lie on the finer ground in the middle, and the Inca trail to Wiñay Wayna, Llactapata and the
+# hydroelectric plant on the rest. The ridge lies about 2,430 m up, the river 1,250 to 2,100 m, and the peaks around reach
+# 5,100 m, so heights are stored in steps of 6 cm to keep all of them.
+MACHU_PICCHU = City("machu_picchu", -13.1632, -72.5452, first=1000, low=1200.0, base=2430.0, datum=1200.0, step=0.06)
+
+# Between the Great Temple and Büyükkale, so that the Lower City, the Upper City with the Sphinx Gate, Büyükkaya, the rock
+# sanctuary of Yazılıkaya and the village of Boğazkale lie on the finer ground in the middle. The Lower City lies about
+# 1,000 m up and the Upper City climbs to 1,240 m; the hills around reach 1,600 m.
+HATTUSA = City("hattusa", 40.0170, 34.6180, first=-5499, low=800.0, base=1100.0)
+
+# Over Houston Street between SoHo and the Village, so that Lower Manhattan, the Battery, Brooklyn Heights and Midtown up
+# to the Empire State Building lie on the finer ground in the middle, and Harlem and Washington Heights up to 175th Street,
+# the Statue of Liberty, Ellis Island, Jersey City and western Brooklyn and Queens on the rest. The island rises to about
+# 80 m in the north. Its story begins with the Lenape on Mannahatta.
+NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
+
+# On the Mall between the Washington Monument and the Smithsonian Castle, so that the Capitol, the White House, the Lincoln
+# Memorial and Georgetown lie on the finer ground in the middle, and the corners of the ten-mile square of 1791, Old Town
+# Alexandria 9.6 km to the south, the Pentagon, Anacostia and the forts of the Civil War on the rest. The rivers lie at the
+# sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
+WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
+
+# Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
+# with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
+# the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
+# the Santa Monica Mountains rises to 520 m.
+LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
+
+# Jackson Square in the French Quarter, a little towards the river's bend, so that the Quarter, the Faubourg Marigny, the
+# American sector above Canal Street and Bayou St. John lie on the finer ground in the middle, and the lakefront, the
+# Garden District, Audubon Park, Metairie, Algiers across the river and the battlefield at Chalmette on the rest. The
+# natural levee by the river lies 2 to 4 m above the sea, and the drained back swamp behind it down to 3 m below.
+NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
+
+# Halfway between the cathedral and the royal mounds of Gamla Uppsala, 4.4 km apart, so that both lie on the finer ground
+# in the middle, with the castle hill, the Fyris through the town and the plain north to Storvreta and Ulva mill, and Ekoln,
+# the northern bay of Mälaren, 8 km to the south, on the rest. The land rises out of the sea, so the story begins with a bay
+# of the Baltic in 1000 BCE. The plain lies 5 to 20 m up, and the ridge of Uppsalaåsen about 30 to 45 m.
+UPPSALA = City("uppsala", 59.8770, 17.6350)
+
+# Between Frederiksborg Castle and the market town at its gate, so that the castle on its islands, the baroque garden and
+# the old town lie on the finer ground in the middle, and Fredensborg Palace by Esrum Lake 8 km to the north-east,
+# Gribskov, Store Dyrehave, the east end of Arresø and Allerød on the rest. The land lies 20 to 70 m up.
+HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
+
+# On the Ume river 2 km south of the town's middle, so that the grid of 1888 lies on the finer ground, and Backen with
+# its medieval church 5 km to the west, Stornorrfors 7 km to the west and the outport of Holmsund 12 km to the
+# south on the rest. The land rises out of the sea by about 8 mm a year, so the story begins when the shore lay far
+# inland, in 1000 BCE. The ground lies near the sea's level by the river and rises to about 100 m in the hills.
+UMEA = City("umea", 63.8080, 20.2600, first=-999, base=10.0)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

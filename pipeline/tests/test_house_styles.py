@@ -9,11 +9,15 @@ from atlas.derivations.city import buildings
 TILES = Path(__file__).resolve().parents[2] / "web" / "src" / "city" / "tiles.ts"
 
 
-def web_styles():
-    """The style names of tiles.ts in order, one per `style(` call, from the comments above the calls."""
+def styles_block() -> str:
     text = TILES.read_text()
     block = text[text.index("const STYLES: Style[] = ["):]
-    block = block[: block.index("\n];")]
+    return block[: block.index("\n];")]
+
+
+def web_styles():
+    """The style names of tiles.ts in order, one per `style(` call, from the comments above the calls."""
+    block = styles_block()
     names, comment, calls = [], [], 0
 
     def close():
@@ -38,3 +42,9 @@ def web_styles():
 
 def test_house_styles_match_the_web():
     assert web_styles() == list(buildings.KINDS)
+
+
+def test_gabled_styles_match_the_web():
+    calls = re.split(r"\n\s*style\(", styles_block())[1:]
+    gabled = [name for name, call in zip(web_styles(), calls, strict=True) if "gable: true" in call]
+    assert gabled == list(buildings.GABLED)

@@ -1,0 +1,37 @@
+id: gugik-nmt-warsaw
+name: NMT, the bare ground of Warsaw every metre, kept every 5 metres
+version: The sheets of the 1:5000 grid scanned in 2019, 2020 and 2025, as GUGiK served them in December 2026
+reviewed_on: 2026-12-19
+url: https://www.geoportal.gov.pl/en/data/digital-elevation-model-dem/
+doi:
+  unknown: GUGiK gives none.
+citation: >-
+  Główny Urząd Geodezji i Kartografii (2026). Numeryczny model terenu (NMT), arkusze 1:5000 w układzie PL-1992,
+  PL-EVRF2007-NH. https://www.geoportal.gov.pl. Opracowano na podstawie materiałów państwowego zasobu geodezyjnego i
+  kartograficznego.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+# Poland's open data portal lists NMT under CC BY 4.0 (dane.gov.pl, dataset 2027). Since 31 July 2020 the geodetic law
+# (art. 40a) makes it free to download and use without limits; users must state in what they publish that it was made
+# from materials of the state geodetic and cartographic resource.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  Poland. The atlas fetches the 172 sheets that cover about 28 by 28 kilometres around Warsaw, all but the north-east
+  corner of the city's plane, where no laser sheet of the 1:5000 grid exists.
+temporal_coverage: Present day. Scanned from the air in 2019 (35 sheets), 2020 (1) and 2025 (136).
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 1 metre in the sheets, averaged to 5 metres when fetched.
+cell_registration: corner
+horizontal_crs: EPSG:2180 (ETRS89 / Poland CS92)
+vertical_reference: PL-EVRF2007-NH, metres above the mean sea at Amsterdam (NAP)
+method: >-
+  Measured from the air with lasers, then classified to keep the ground without buildings and trees, and interpolated to
+  a grid of 1 metre. GUGiK's sheet index gives each sheet's source and year; the atlas takes the newest laser sheet of
+  each place.
+uncertainty: >-
+  GUGiK states a mean height error of up to 0.2 metres for sheets from laser scanning. Water surfaces are filled from
+  the banks. The ground is today's, with its embankments, cuttings and the rubble on which parts of the city were
+  rebuilt after 1945.

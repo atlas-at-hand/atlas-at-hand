@@ -9,11 +9,12 @@ import { GROUNDS } from './grounds';
 import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
 import { addLandmark } from './landmarks';
 import { pushed } from './petersburg';
+import { wings } from './roofs';
 import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { CitySolids, standsIn, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE, Solids } from './solids';
-import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
+import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, STAND_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
 const file = (path: string) => readFileSync(new URL(`../../../shared/gl-case/${path}`, import.meta.url));
@@ -74,6 +75,13 @@ describe('the eye', () => {
     expect(at).toHaveLength(1);
     expect(at[0]!.size).toBeLessThan(250);
     expect(Math.max(...found.map(({ size }) => size))).toBeGreaterThan(3000);
+  });
+
+  it('sees the ground of a gorge far below the height the city lies near', () => {
+    const eye = eyeOver(rome, view({ height: 300, tilt: 0 }));
+    const under = (found: { x: number; y: number; size: number }[]) => found.some(({ x, y, size }) => x <= 0 && 0 < x + size && y <= 0 && 0 < y + size);
+    expect(under(patches(eye, index.half, 200, 1200))).toBe(false);
+    expect(under(patches(eye, index.half, 200, 1200, () => 0))).toBe(true);
   });
 });
 
@@ -227,6 +235,35 @@ describe('shapes', () => {
     expect(corners.every(({ z, material, over }) => material === MATERIAL.zinc && over === z - 150)).toBe(true);
   });
 
+  it('draws a gable along the longer sides for the gabled styles, and a hip for the others', () => {
+    // 8 by 16 metres, longer from south to north, eaves at 4 metres, and a roof 3.5 metres high and 3.9 deep.
+    const ring = [0, 0, 80, 0, 80, 160, 0, 160];
+    const house = (style: number) => new Int16Array([1, 1, 0, 0, style + (1 << 8), 4, 0, 5, -15, 0, 40, 35, 39, 1600, 9999, ...ring]).buffer;
+    // The numbers of swedish_red and falu in buildings.KINDS.
+    const [gabled, hipped] = [71, 62];
+    const { walls, roofs } = readTile(house(gabled)).groups[0]!;
+    const view = new DataView(roofs);
+    const corners = Array.from({ length: roofs.byteLength / ROOF_STRIDE }, (_, i) => [0, 2, 4].map((k) => view.getInt16(i * ROOF_STRIDE + k, true)));
+    // Two slopes, whose ridge runs from the middle of the south side to the middle of the north side at 7.5 metres.
+    expect(corners).toHaveLength(8);
+    expect(corners.filter(([, , z]) => z === 75).map(([x, y]) => [x, y]).sort()).toEqual([[40, 0], [40, 0], [40, 160], [40, 160]]);
+    // Four walls up to the eaves, and the two gables over the shorter sides, which carry the rise in their last byte.
+    const wallView = new DataView(walls);
+    const gables = Array.from({ length: walls.byteLength / WALL_STRIDE }, (_, i) => i).filter((i) => wallView.getUint8(i * WALL_STRIDE + 23) > 0);
+    expect([walls.byteLength / WALL_STRIDE, gables.length]).toEqual([6, 2]);
+    for (const i of gables) {
+      expect(wallView.getUint8(i * WALL_STRIDE + 23)).toBe(35);
+      expect(wallView.getInt16(i * WALL_STRIDE + 2, true)).toBe(wallView.getInt16(i * WALL_STRIDE + 6, true));
+    }
+    // Far away the block marks the gable with a negative slope.
+    const slopeOf = (file: ArrayBuffer) => new DataView(readBlocks(file).groups[0]!.blocks).getInt16(14, true);
+    expect(slopeOf(house(gabled))).toBe(-39);
+    // The same house of an older style keeps its hip: four slopes and no gables.
+    const hip = readTile(house(hipped)).groups[0]!;
+    expect([hip.walls.byteLength / WALL_STRIDE, hip.roofs.byteLength / ROOF_STRIDE]).toEqual([4, 16]);
+    expect(slopeOf(house(hipped))).toBe(39);
+  });
+
   const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
@@ -239,6 +276,26 @@ describe('shapes', () => {
     expect(highest(church)).toBeCloseTo(96, 0);
     expect(highest({ ...church, burned: true } as typeof church)).toBeLessThan(80);
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
+  });
+
+  it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
+    const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
+    const corners = (shape: Shape, turn: number) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)) as [number, number]);
+    };
+    const round = corners(fort, 90);
+    expect(Math.min(...round.map(([x]) => x))).toBeGreaterThan(90);
+    expect(Math.min(...round.map(([, y]) => y))).toBeGreaterThan(-10);
+    // Walls that run north-east and north-west turn a square tower 10 m across by 45 degrees, so it reaches 7.07 m west of its
+    // middle instead of 5, whatever the landmark's turn.
+    const side = 40 / 2 ** 0.5;
+    const diamond: Shape = { kind: 'fort', wall: 8, square: true, towers: [[100, 0, 10, 20], [100 + side, side, 10, 20], [100, 2 * side, 10, 20], [100 - side, side, 10, 20]] };
+    const first = corners(diamond, 0).filter(([x, y]) => Math.hypot(x - 100, y) < 12);
+    expect(Math.min(...first.map(([x]) => x))).toBeCloseTo(100 - 50 ** 0.5, 1);
+    expect(Math.min(...first.map(([, y]) => y))).toBeCloseTo(-(50 ** 0.5), 1);
   });
 
   it('builds a keyhole tomb as high as its round mound, and trees on it once it is grown over', () => {
@@ -424,6 +481,23 @@ describe('shapes', () => {
     expect(top({ kind: 'telecom', diameter: 60, height: 540, pod: 328 })).toBeCloseTo(540, 0);
   });
 
+  it('builds the lighthouse of Alexandria, whole and in ruins, and the tilted roof of its library, as high as their recipes say', () => {
+    const corners = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 20, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    };
+    const top = (shape: Parameters<typeof corners>[0], look: 'whole' | 'ruin') => Math.max(...corners(shape, look).map(([, , z]) => z!)) - 30;
+    const pharos = { kind: 'pharos', width: 30, depth: 30, height: 103 } as const;
+    const tilted = { kind: 'tilted', width: 160, depth: 160, height: 32, low: 2 } as const;
+    for (const shape of [pharos, tilted]) for (const look of ['whole', 'ruin'] as const) expect(corners(shape, look).flat().every(Number.isFinite)).toBe(true);
+    expect(top(pharos, 'whole')).toBeGreaterThan(100);
+    expect(top(pharos, 'whole')).toBeLessThan(106);
+    expect(top(pharos, 'ruin')).toBeLessThan(35);
+    expect(top(tilted, 'whole')).toBeCloseTo(32, 0);
+  });
+
   it('builds the Umayyad Mosque, the minarets of Damascus and a fort of square towers as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();
@@ -550,6 +624,97 @@ describe('shapes', () => {
     expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
   });
 
+  it('builds the stone pagodas and Cheomseongdae of Gyeongju as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 40], turn: 180, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 40;
+    };
+    const seokgatap: Shape = { kind: 'seoktap', base: 4.4, height: 10.75, storeys: 3 };
+    expect(top(seokgatap)).toBeCloseTo(10.75, 0);
+    // Bunhwangsa keeps three of its storeys, without the finial.
+    const bunhwangsa: Shape = { kind: 'seoktap', base: 13, height: 9.3, storeys: 9, brick: true, standing: 3 };
+    expect(top(bunhwangsa)).toBeLessThan(9.4);
+    expect(top(bunhwangsa)).toBeGreaterThan(6);
+    const cheomseongdae: Shape = { kind: 'cheomseong', base: 5.35, diameter: 4.93, top: 2.85, height: 9.17 };
+    expect(top(cheomseongdae)).toBeCloseTo(9.17, 0);
+  });
+
+  it('builds the Dome of the Rock, the Holy Sepulchre and the Temple of Jerusalem as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 740], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 740;
+    };
+    const dome: Shape = { kind: 'qubba', width: 44, depth: 44, height: 11.5, drum: [23.5, 22.5], dome: { diameter: 23, top: 35.5 } };
+    // The crescent's finial stands a little over the dome.
+    expect(top(dome)).toBeGreaterThan(35.5);
+    expect(top(dome)).toBeLessThan(38);
+    expect(top({ ...dome, dome: { diameter: 23, top: 35.5, surface: 'lead' } })).toBeLessThan(38);
+    expect(top(dome, 'ruin')).toBeCloseTo(12.5, 0);
+    const church: Shape = { kind: 'sepulchre', width: 40, depth: 95, height: 22, rotunda: 36, top: 36, dome: { diameter: 12, top: 32 }, tower: { at: [-24, -4], side: 9, height: 32 } };
+    expect(top(church)).toBeCloseTo(36, 0);
+    expect(top({ kind: 'sepulchre', width: 40, depth: 150, height: 18, rotunda: 34, top: 30, basilica: [40, 58, 20], atrium: 26 })).toBeCloseTo(30, 0);
+    expect(top({ kind: 'hekhal', width: 52, depth: 52, height: 50, body: [36, 46] })).toBeCloseTo(53.6, 0);
+  });
+
+  it('builds the temples, stupas and stone towers of Kathmandu as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 1300], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 1300;
+    };
+    const nyatapola: Shape = { kind: 'degah', width: 26, depth: 26, height: 30, roofs: 5, plinth: [9, 5], body: 9 };
+    expect(top(nyatapola)).toBeCloseTo(30, 0);
+    expect(top({ kind: 'degah', width: 18.7, depth: 18.7, height: 17.3, roofs: 3, plinth: [1, 1], body: 18, open: true })).toBeCloseTo(17.3, 0);
+    expect(top({ kind: 'degah', width: 10, depth: 10, height: 15, roofs: 3, plinth: [1.2, 2], body: 6, sides: 8, gilt: 3 })).toBeCloseTo(15, 0);
+    // A fallen temple is its plinth and a heap of bricks on it.
+    expect(top(nyatapola, 'ruin')).toBeLessThan(13);
+    const boudha: Shape = { kind: 'stupa', diameter: 37, height: 36, base: [82, 6, 3] };
+    expect(top(boudha)).toBeCloseTo(36, 0);
+    expect(top({ kind: 'stupa', diameter: 18, height: 8, grass: true })).toBeCloseTo(8, 0);
+    expect(top({ kind: 'shikhara', width: 13, depth: 13, height: 21, storeys: 3 })).toBeCloseTo(21, 0);
+    expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true })).toBeCloseTo(20, 0);
+    expect(top({ kind: 'shikhara', width: 9, depth: 9, height: 20, brick: true }, 'ruin')).toBeLessThan(4);
+  });
+
+  it('builds the mosques and tombs of banco of Timbuktu as high as their recipes say', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 260], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 260;
+    };
+    const sankore: Shape = { kind: 'sahel', width: 30, depth: 30, height: 6, court: [12, 12], towers: [{ at: [0, -9], side: 7, height: 15 }] };
+    expect(top(sankore)).toBeCloseTo(15, 0);
+    // Without a tower the pinnacles of the buttresses stand a little above the walls.
+    const tomb: Shape = { kind: 'sahel', width: 6, depth: 6, height: 3.5, tomb: true };
+    expect(top(tomb)).toBeGreaterThan(3.5);
+    expect(top(tomb)).toBeLessThan(5.5);
+    // A tomb pulled down is a ring of low walls.
+    expect(top(tomb, 'ruin')).toBeLessThan(2.5);
+  });
+
+  it('builds the houses, gates and fountains of Machu Picchu with gables that stand when the thatch is gone', () => {
+    const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 2430], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 2430;
+    };
+    const house: Shape = { kind: 'wasi', width: 8, depth: 5, height: 3, rooms: 2 };
+    // The gables rise 1.2 m for each metre in from the eaves, and the thatch a little higher.
+    expect(top(house, 'ruin')).toBeCloseTo(3 + 2.5 * 1.2 * (1 - 0.75 / 5), 1);
+    expect(top(house)).toBeGreaterThan(top(house, 'ruin'));
+    expect(top({ kind: 'wasi', width: 14, depth: 4, height: 3.6, gate: true })).toBeCloseTo(3.6, 1);
+    expect(top({ kind: 'wasi', width: 14, depth: 1.8, height: 6, gate: true, open: true })).toBeCloseTo(6, 1);
+    expect(top({ kind: 'wasi', width: 2, depth: 1.5, height: 1.2, fountain: true })).toBeCloseTo(1.2, 1);
+    expect(top({ kind: 'wasi', width: 10, depth: 8, height: 4, curve: true, plinth: 2.5 }, 'ruin')).toBeCloseTo(6.5, 1);
+  });
+
   it('makes a block of each house far away, as large as the house, turned as it is, in its years', () => {
     // A house of 20 by 10 metres turned by 30 degrees, with a hipped roof 3 metres high and 4 metres deep.
     const [c, s] = [Math.cos(Math.PI / 6), Math.sin(Math.PI / 6)];
@@ -610,7 +775,17 @@ describe('shapes', () => {
   });
 
   it('refuses a tile of another version', () => {
-    expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
+    expect(() => readTile(new Int16Array([3, 0, 0, 0]).buffer)).toThrow('version 3');
+  });
+
+  it('reads the stands of closed woods after the trees of a tile of version 2', () => {
+    const tree = [10, 20, 125, 7, 1000, 2000];
+    const stand = [30, 40, 200, 253, -32_765, 253, -1100, 1700];
+    const { trees, stands } = readTile(new Int16Array([2, 0, 1, 0, 1, ...tree, ...stand]).buffer);
+    expect([...new Int16Array(trees)]).toEqual(tree);
+    expect(stands.byteLength).toBe(STAND_STRIDE);
+    expect([...new Int16Array(stands)]).toEqual(stand);
+    expect(readTile(new Int16Array([1, 0, 1, 0, ...tree]).buffer).stands.byteLength).toBe(0);
   });
 
   it('builds the landmarks, as large as they are', () => {
@@ -630,5 +805,124 @@ describe('shapes', () => {
     expect(triangles).toHaveLength(18);
     const at = new DataView(corners);
     expect([at.getFloat32(0, true), at.getFloat32(WAY_STRIDE, true)].sort()).toEqual([-3, 3]);
+  });
+});
+
+describe('khmer temples', () => {
+  const highest = (shape: Shape, look: 'whole' | 'ruin' | 'early' = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+  const wat: Shape = {
+    kind: 'khmer', width: 215, depth: 187, height: 65, tiers: [[215, 187, 3.5], [115, 100, 10.5], [66, 66, 23]],
+    galleries: [[215, 187, 3.5, 9, 10], [115, 100, 10.5, 16, 6]], towers: [[0, 0, 16, 65], [-25, -25, 10, 54]],
+  };
+
+  it('builds terraces, galleries and towers up to the top of the highest tower', () => {
+    expect(highest(wat)).toBeCloseTo(65, 0);
+  });
+
+  it('leaves a ruin lower and draws no towers on a temple still being built', () => {
+    expect(highest(wat, 'ruin')).toBeLessThan(55);
+    expect(highest(wat, 'early')).toBeLessThan(30);
+  });
+});
+
+describe('the caves of Longmen and the Axis of Heaven', () => {
+  const highest = (shape: Shape) => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+
+  it('frames a niche in rock that rises above it, and seats its Buddha inside it', () => {
+    expect(highest({ kind: 'niche', width: 36, depth: 39, height: 30, figure: 17 })).toBeCloseTo(32.5, 0);
+    expect(highest({ kind: 'niche', width: 11, depth: 12, height: 8, figure: 0 })).toBeCloseTo(10.5, 0);
+  });
+
+  it('raises the pillar on its mountain of iron to its full height', () => {
+    expect(highest({ kind: 'tianshu', width: 20, depth: 20, base: 6, diameter: 3.6, height: 31 })).toBeCloseTo(31, 0);
+  });
+});
+
+describe('pitched roofs over outlines', () => {
+  type Ring = [number, number][];
+  // A ring that runs anticlockwise around corners, turned `turn` degrees anticlockwise.
+  const turned = (ring: Ring, turn = 0): Ring => ring.map(([x, y]) => {
+    const [c, s] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)];
+    return [x * c - y * s, x * s + y * c];
+  });
+  const box = (x0: number, y0: number, x1: number, y1: number): Ring => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const ell: Ring = [[0, 0], [80, 0], [80, 12], [12, 12], [12, 60], [0, 60]];
+  const corners = (outline: Ring[][], shape: Shape, look: 'whole' | 'ruin' = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look }], outline });
+    const view = new DataView(out.done());
+    return Array.from({ length: out.count }, (_, i) => ({
+      at: [0, 4, 8].map((o) => view.getFloat32(i * SOLID_STRIDE + o, true)) as [number, number, number],
+      up: view.getInt8(i * SOLID_STRIDE + 22), material: view.getUint8(i * SOLID_STRIDE + 28),
+    }));
+  };
+  const top = (outline: Ring[][], shape: Shape, look: 'whole' | 'ruin' = 'whole') => Math.max(...corners(outline, shape, look).map(({ at }) => at[2])) - 30;
+  const facade = (roof?: Extract<Shape, { kind: 'facade' }>['roof']): Shape => ({ kind: 'facade', height: 20, colour: 'brick', ...(roof ? { roof } : {}) });
+
+  it('cut an L into a long wing and one that runs into its roof, on whatever axes the walls follow', () => {
+    for (const turn of [0, 30, -62]) {
+      const { angle, wings: found } = wings([turned(ell, turn)]);
+      expect(found).toHaveLength(2);
+      const [long, short] = found as [(typeof found)[number], (typeof found)[number]];
+      expect(Math.max(long.u1 - long.u0, long.v1 - long.v0)).toBeCloseTo(80, 0);
+      expect(Math.max(short.u1 - short.u0, short.v1 - short.v0)).toBeCloseTo(48, 0);
+      expect(long.alongU).not.toBe(short.alongU);
+      // The short wing reaches on to the long one's ridge and ends inside its roof; its far end and both of the long one's are free.
+      expect([...short.reach].sort()).toEqual([0, 6]);
+      expect(short.inside.filter(Boolean)).toHaveLength(1);
+      expect(long.inside).toEqual([false, false]);
+      expect((((angle * 180) / Math.PI - turn) % 90 + 90) % 90).toBeCloseTo(0, 3);
+    }
+  });
+
+  it('cut a castle around a court into four wings, the two shorter ending in the longer ones, and leave a round tower flat', () => {
+    const court = box(-40, -30, 40, 30).concat();
+    const yard = box(-28, -18, 28, 18).reverse();
+    expect(wings([court, yard]).wings.map((w) => w.inside.filter(Boolean).length).sort()).toEqual([0, 0, 2, 2]);
+    const round = Array.from({ length: 24 }, (_, i): [number, number] => [12 * Math.cos((i / 24) * Math.PI * 2), 12 * Math.sin((i / 24) * Math.PI * 2)]);
+    expect(wings([round]).wings).toHaveLength(0);
+    expect(wings([[[0, 0], [60, 0], [0, 40]]]).wings).toHaveLength(0);
+  });
+
+  it('leave a facade or an outline without one as flat as before, and raise one with it to its ridge', () => {
+    const outline = [[turned(box(-40, -6, 40, 6), 20)]];
+    expect(top(outline, facade())).toBeCloseTo(20.7, 1);
+    expect(top(outline, facade('gable'))).toBeCloseTo(20.7, 1);
+    expect(corners(outline, facade('iron'))).toEqual(corners(outline, facade()));
+    // A wing 12 metres deep at 45 degrees rises 6 metres, at 60 degrees 6 times the root of 3, and no higher than its rise.
+    expect(top(outline, facade({ kind: 'hipped' }))).toBeCloseTo(26.7, 1);
+    expect(top(outline, facade({ kind: 'gable', pitch: 60 }))).toBeCloseTo(20.7 + 6 * Math.sqrt(3), 1);
+    expect(top(outline, facade({ kind: 'hipped', rise: 2 }))).toBeCloseTo(22.7, 1);
+    expect(top(outline, { kind: 'outline', height: 15, roof: { kind: 'hipped' } })).toBeCloseTo(21, 1);
+    expect(top(outline, { kind: 'outline', height: 15 })).toBeCloseTo(15, 1);
+    // A ruin has no roof.
+    expect(top(outline, facade({ kind: 'hipped' }), 'ruin')).toBeLessThan(10);
+    // On a rectangle where the building is gone, too.
+    expect(top([], { ...facade({ kind: 'hipped' }), width: 30, depth: 10 } as Shape)).toBeCloseTo(20.7 + 5.4, 1);
+  });
+
+  it('turns the slopes of the roof to the sky, and steps a gable up above them', () => {
+    const outline = [[ell]];
+    for (const roof of [{ kind: 'gable', pitch: 50 }, { kind: 'hipped', rise: 3 }, { kind: 'gable', gables: 'stepped' }] as const) {
+      const roofed = corners(outline, facade(roof)).filter(({ at }) => at[2] > 30 + 20.7 + 0.01);
+      expect(roofed.length).toBeGreaterThan(0);
+      expect(roofed.every(({ up }) => up >= 0)).toBe(true);
+      expect(roofed.some(({ up }) => up > 60)).toBe(true);
+    }
+    const high = 20.7 + 6 * Math.tan((50 * Math.PI) / 180);
+    expect(top(outline, facade({ kind: 'gable', pitch: 50 }))).toBeCloseTo(high, 1);
+    // Stepped gables stand above the ridge, with a pinnacle on top.
+    expect(top(outline, facade({ kind: 'gable', pitch: 50, gables: 'stepped' }))).toBeCloseTo(high + 1.2, 1);
+    expect(corners(outline, facade({ kind: 'hipped', dormers: true })).some(({ material }) => material === MATERIAL.zinc)).toBe(true);
   });
 });

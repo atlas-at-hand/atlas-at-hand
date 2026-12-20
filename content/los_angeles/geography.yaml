@@ -1,0 +1,208 @@
+# The ground of Los Angeles through time, written by hand. Places are [latitude, longitude], areas lists of them. All
+# outlines are estimates drawn from general knowledge of the old maps (the Ord survey of 1849, the bird's-eye views of
+# the 1870s and 1880s and the Sanborn maps) and from today's streets, and can be wrong by a block or more.
+
+# Parts of the city whose houses look different: the business district, where the old houses are shops and offices of
+# brick; Bunker Hill with its mansions; the old pueblo around the Plaza, whose roads keep the year 1850; old Chinatown
+# east of Alameda Street; and Chavez Ravine.
+zones:
+  core: [[34.0585, -118.2410], [34.0572, -118.2372], [34.0480, -118.2395], [34.0400, -118.2455], [34.0365, -118.2560], [34.0410, -118.2650],
+         [34.0480, -118.2640], [34.0500, -118.2560], [34.0545, -118.2490], [34.0575, -118.2455]]
+  bunker_hill: [[34.0547, -118.2466], [34.0503, -118.2505], [34.0501, -118.2541], [34.0522, -118.2570], [34.0580, -118.2523], [34.0570, -118.2490]]
+  plaza: [[34.0600, -118.2398], [34.0597, -118.2358], [34.0553, -118.2362], [34.0550, -118.2402]]
+  chinatown: [[34.0586, -118.2370], [34.0582, -118.2328], [34.0545, -118.2333], [34.0548, -118.2370]]
+  chavez: [[34.0805, -118.2480], [34.0812, -118.2370], [34.0745, -118.2318], [34.0680, -118.2355], [34.0688, -118.2452]]
+
+# The ground built on by each year, every one holding those before it. Beyond the last, the oldest of today's buildings
+# in each street block say when the city reached it (derivations/los_angeles/fabric.py).
+growth:
+  - year: 1818
+    areas: [[[34.0592, -118.2392], [34.0592, -118.2366], [34.0562, -118.2363], [34.0557, -118.2394]]]
+  - year: 1835
+    areas: [[[34.0625, -118.2382], [34.0617, -118.2352], [34.0562, -118.2358], [34.0532, -118.2402], [34.0545, -118.2440], [34.0600, -118.2420]]]
+  - year: 1850
+    areas: [[[34.0640, -118.2382], [34.0630, -118.2342], [34.0575, -118.2352], [34.0520, -118.2402], [34.0500, -118.2440], [34.0515, -118.2466],
+             [34.0560, -118.2452], [34.0610, -118.2422]]]
+  - year: 1865
+    areas: [[[34.0652, -118.2385], [34.0637, -118.2335], [34.0575, -118.2348], [34.0500, -118.2393], [34.0470, -118.2440], [34.0480, -118.2478],
+             [34.0515, -118.2492], [34.0560, -118.2462], [34.0617, -118.2427]]]
+  - year: 1875
+    areas: [[[34.0672, -118.2382], [34.0642, -118.2322], [34.0570, -118.2338], [34.0480, -118.2378], [34.0440, -118.2440], [34.0450, -118.2510],
+             [34.0500, -118.2552], [34.0560, -118.2522], [34.0600, -118.2472], [34.0652, -118.2432]]]
+  - year: 1880
+    areas:
+      - [[34.0692, -118.2372], [34.0662, -118.2300], [34.0560, -118.2302], [34.0440, -118.2338], [34.0380, -118.2440], [34.0350, -118.2560],
+         [34.0410, -118.2682], [34.0510, -118.2602], [34.0600, -118.2502], [34.0662, -118.2442]]
+      # Boyle Heights by the bridge on First Street, and East Los Angeles, later Lincoln Heights, laid out in 1873.
+      - [[34.0500, -118.2230], [34.0485, -118.2185], [34.0440, -118.2190], [34.0450, -118.2240]]
+      - [[34.0700, -118.2200], [34.0700, -118.2140], [34.0640, -118.2130], [34.0630, -118.2190]]
+  - year: 1887
+    areas:
+      # The town of the boom grew along the streetcar lines: south along Main Street and Figueroa Street to the university, west along
+      # Pico and Washington, and north-west to Angeleno Heights and Echo Park.
+      - [[34.0722, -118.2362], [34.0702, -118.2312], [34.0560, -118.2300], [34.0420, -118.2330], [34.0330, -118.2420], [34.0260, -118.2560],
+         [34.0180, -118.2640], [34.0150, -118.2740], [34.0200, -118.2770], [34.0180, -118.2860], [34.0240, -118.2900], [34.0300, -118.2820],
+         [34.0400, -118.2900], [34.0440, -118.2830], [34.0500, -118.2780], [34.0560, -118.2830], [34.0620, -118.2720], [34.0700, -118.2620],
+         [34.0740, -118.2560], [34.0700, -118.2472]]
+      - [[34.0545, -118.2242], [34.0500, -118.2160], [34.0420, -118.2140], [34.0380, -118.2210], [34.0440, -118.2262]]
+      - [[34.0722, -118.2242], [34.0722, -118.2122], [34.0620, -118.2100], [34.0600, -118.2200]]
+      # Pasadena, laid out in 1874 and grown in the boom.
+      - [[34.1530, -118.1560], [34.1530, -118.1330], [34.1440, -118.1290], [34.1370, -118.1350], [34.1370, -118.1530]]
+  - year: 1905
+    areas:
+      - [[34.0722, -118.2362], [34.0702, -118.2312], [34.0560, -118.2300], [34.0420, -118.2330], [34.0330, -118.2420], [34.0260, -118.2560],
+         [34.0180, -118.2640], [34.0150, -118.2740], [34.0200, -118.2770], [34.0180, -118.2860], [34.0240, -118.2900], [34.0300, -118.2820],
+         [34.0400, -118.2900], [34.0440, -118.2830], [34.0500, -118.2780], [34.0560, -118.2830], [34.0620, -118.2720], [34.0700, -118.2620],
+         [34.0740, -118.2560], [34.0700, -118.2472]]
+      - [[34.0545, -118.2242], [34.0500, -118.2160], [34.0420, -118.2140], [34.0380, -118.2210], [34.0440, -118.2262]]
+      - [[34.0722, -118.2242], [34.0722, -118.2122], [34.0620, -118.2100], [34.0600, -118.2200]]
+      - [[34.1530, -118.1560], [34.1530, -118.1330], [34.1440, -118.1290], [34.1370, -118.1350], [34.1370, -118.1530]]
+      # Hollywood, a town from 1903, around Prospect Avenue (Hollywood Boulevard) and Cahuenga.
+      - [[34.1040, -118.3420], [34.1040, -118.3180], [34.0960, -118.3160], [34.0930, -118.3300], [34.0960, -118.3420]]
+
+# Ground where houses never stood although the city reached it: rail yards and the like.
+open: []
+
+# Ground cleared of its houses, which end between the two years: old Chinatown for Union Station, the Civic Center,
+# Chavez Ravine for public housing that never came and then Dodger Stadium, and Bunker Hill. Freeways clear their own
+# ground (derivations/los_angeles/roads.py).
+cleared:
+  - {name: Old Chinatown, from: 1933, to: 1936, area: [[34.0586, -118.2370], [34.0582, -118.2328], [34.0545, -118.2333], [34.0548, -118.2370]]}
+  - {name: Civic Center, from: 1926, to: 1955, area: [[34.0560, -118.2447], [34.0546, -118.2402], [34.0518, -118.2420], [34.0533, -118.2466]]}
+  - {name: Civic Center on Bunker Hill, from: 1950, to: 1958, area: [[34.0583, -118.2467], [34.0560, -118.2447], [34.0533, -118.2470], [34.0553, -118.2502]]}
+  - {name: Chavez Ravine, from: 1951, to: 1959, area: [[34.0805, -118.2480], [34.0812, -118.2370], [34.0745, -118.2318], [34.0680, -118.2355], [34.0688, -118.2452]]}
+  - {name: Bunker Hill, from: 1959, to: 1968, area: [[34.0547, -118.2466], [34.0503, -118.2505], [34.0501, -118.2541], [34.0522, -118.2570], [34.0580, -118.2523], [34.0570, -118.2490]]}
+
+# The river in its own bed, before the concrete channel. `follow` draws it along today's river of that name in
+# OpenStreetMap, which near downtown keeps to the old course; `points` are [latitude, longitude, width in metres]. The
+# flood of 1815 sent the river west across the plain to the Ballona marshes, and the flood of 1825 sent it back south.
+river:
+  - {name: Los Angeles River, from: 1000, to: 1815, follow: Los Angeles River, width: 40}
+  - {name: Los Angeles River, from: 1825, to: 1940, follow: Los Angeles River, width: 40}
+  - name: Los Angeles River north of its westward bend
+    from: 1815
+    to: 1825
+    points: [[34.0800, -118.2310, 40], [34.0700, -118.2265, 40], [34.0600, -118.2290, 40], [34.0520, -118.2330, 40]]
+  - name: The river's westward course to the Ballona marshes
+    from: 1815
+    to: 1825
+    points: [[34.0520, -118.2330, 40], [34.0440, -118.2410, 32], [34.0350, -118.2530, 30], [34.0260, -118.2680, 28], [34.0180, -118.2830, 28],
+             [34.0110, -118.3000, 26], [34.0060, -118.3200, 26], [34.0020, -118.3420, 26], [33.9990, -118.3620, 26], [33.9960, -118.3850, 26]]
+  # The Zanja Madre, the mother ditch that the settlers dug in 1781 to bring the river's water to the pueblo and its
+  # fields. It ran open until the city's water came in pipes; it is drawn here until 1904.
+  - name: Zanja Madre
+    from: 1781
+    to: 1904
+    points: [[34.0790, -118.2300, 6], [34.0730, -118.2318, 6], [34.0680, -118.2330, 6], [34.0640, -118.2350, 6], [34.0600, -118.2368, 6],
+             [34.0578, -118.2383, 6], [34.0520, -118.2382, 5], [34.0460, -118.2392, 5], [34.0400, -118.2402, 5]]
+
+# Waters of today that came later, each with the year it was first filled, rounded to fewer years so that the map
+# needs fewer pictures of the shores. The river's concrete channel was built from 1938 to 1960; the year here is when
+# it was finished near downtown. Echo Park Lake was a reservoir from 1868, the lakes of Westlake (MacArthur), Lincoln
+# and Hollenbeck Parks were dug from 1888 to 1892, Silver Lake and Ivanhoe reservoirs filled in 1907, Lake Hollywood
+# in 1924, and the reservoirs of Elysian Park and Garvey and the lakes of the last parks after the war.
+dug:
+  - {osm: [w159447095, w39327125, w712429818, w912547107, w1118182678, w742710681, w893943661], from: 1940}
+  - {osm: [r3250889], from: 1870}
+  - {osm: [r2709946, w25808953, r3244050], from: 1890}
+  - {osm: [r6447972, w174705151, r11541971], from: 1904}
+  - {osm: [w22367519, r13117417, w30612528], from: 1920}
+  - {osm: [w215350099, w324430502, w58055340, r6850941, w27543076, w252232043, w1304723094, w48522212, w215456114, w223766755, w30657732, w799261773], from: 1950}
+
+# Tongva villages: their places and sizes are guesses. Yaanga was beside the river near today's Plaza, its people were
+# moved south to the Ranchería de los Poblanos in the 1820s, then to the river's edge in 1836, and in 1845 east across
+# it to the Pueblito, which was razed in 1847.
+villages:
+  - name: Yaanga
+    at: [34.0558, -118.2395]
+    radius: 240
+    levels: [[1000, 0.5], [1500, 0.6], [1769, 0.7], [1781, 0.7], [1800, 0.5], [1810, 0.3], [1813, 0.05], [1815, 0.0]]
+  - name: Ranchería de los Poblanos
+    at: [34.0515, -118.2385]
+    radius: 110
+    levels: [[1820, 0.0], [1823, 0.4], [1835, 0.4], [1836, 0.0]]
+  - name: Pueblito
+    at: [34.0490, -118.2228]
+    radius: 110
+    levels: [[1845, 0.0], [1846, 0.5], [1847, 0.5], [1848, 0.0]]
+
+  # The houses of the Tongva who lived at Mission San Gabriel, beside its church and quadrangle.
+  - name: Ranchería of Mission San Gabriel
+    at: [34.0952, -118.1082]
+    radius: 130
+    levels: [[1775, 0.0], [1776, 0.3], [1800, 0.6], [1834, 0.5], [1845, 0.0]]
+
+# The first pueblo, by the river north-east of today's Plaza, laid out in 1781 and left after the earthquakes of 1812
+# and the flood of 1815.
+pueblo:
+  - name: The first pueblo
+    area: [[34.0612, -118.2368], [34.0614, -118.2336], [34.0588, -118.2330], [34.0584, -118.2364]]
+    levels: [[1781, 0.25], [1782, 0.3], [1790, 0.5], [1800, 0.7], [1812, 0.7], [1815, 0.0]]
+
+# Adobe houses of the ranchos in the city's square, at the places that history names. Their sizes and the years of the
+# houses are guesses.
+ranchos:
+  - {name: Feliz adobe of Rancho Los Feliz, at: [34.13600, -118.28100], from: 1840, to: 1900, size: 26}
+  - {name: Verdugo adobe of Rancho San Rafael, at: [34.15700, -118.23700], from: 1830, to: 1890}
+  - {name: Lugo adobe of Rancho San Antonio, at: [33.96500, -118.15600], from: 1810, to: 1900, size: 28}
+  - {name: Adobe of Rancho Rosa de Castilla, at: [34.08100, -118.18300], from: 1840, to: 1890}
+  - {name: Adobe of Rancho La Brea, at: [34.06900, -118.35300], from: 1830, to: 1880}
+
+# Paved squares with their years.
+squares:
+  - {name: Plaza, from: 1818, to: now, area: [[34.05760, -118.23825], [34.05762, -118.23752], [34.05700, -118.23745], [34.05698, -118.23820]]}
+
+# Roads before the streets: to Mission San Gabriel, to the landing at San Pedro, over the Cahuenga Pass and up the river
+# towards San Fernando. Their courses are rough.
+streets:
+  - {name: Road to San Gabriel, from: 1771, to: 1890, width: 6, surface: earth,
+     points: [[34.0573, -118.2378], [34.0555, -118.2330], [34.0560, -118.2285], [34.0620, -118.2150], [34.0700, -118.1950], [34.0850, -118.1600], [34.0970, -118.1100]]}
+  - {name: Road to San Pedro, from: 1781, to: 1890, width: 6, surface: earth,
+     points: [[34.0573, -118.2378], [34.0522, -118.2434], [34.0450, -118.2485], [34.0300, -118.2560], [34.0100, -118.2600], [33.9900, -118.2550], [33.9350, -118.2550]]}
+  - {name: Road to the Cahuenga Pass, from: 1781, to: 1890, width: 6, surface: earth,
+     points: [[34.0573, -118.2378], [34.0626, -118.2460], [34.0776, -118.2600], [34.0880, -118.2800], [34.0980, -118.3100], [34.1100, -118.3350], [34.1300, -118.3500], [34.1400, -118.3620]]}
+  - {name: Road to San Fernando, from: 1797, to: 1890, width: 6, surface: earth,
+     points: [[34.0573, -118.2378], [34.0640, -118.2375], [34.0750, -118.2300], [34.0900, -118.2400], [34.1150, -118.2650], [34.1400, -118.2750], [34.1600, -118.2800]]}
+
+walls: []
+aqueducts: []
+# The viaduct on Sixth Street of 1932, taken down in 2016 when its concrete was failing. The new one opened in 2022.
+bridges:
+  - {name: Sixth Street Viaduct, from: 1932, to: 2016, at: [34.03843, -118.22796], bearing: 78, length: 1000, width: 18, surface: travertine, span: 40}
+# Bridges of today over the river, by their names in OpenStreetMap, with the years the bridges that stand were built.
+# Most are the city's viaducts of concrete of the 1910s to 1930s. Whittier Boulevard is the new Sixth Street Viaduct.
+bridge_years:
+  North Main Street: 1910
+  North Broadway: 1911
+  North Spring Street: 1928
+  East Cesar E Chavez Avenue: 1926
+  East 1st Street: 1929
+  East 4th Street: 1931
+  Whittier Boulevard: 2022
+  East 7th Street: 1927
+  East Olympic Boulevard: 1925
+  East Washington Boulevard: 1931
+  Fletcher Drive: 1927
+  Hyperion Avenue: 1929
+  Glendale Boulevard: 1929
+  Los Feliz Boulevard: 1925
+
+# Groves on the hills, where today's map has no park.
+woods: []
+
+# Streets lined with palms, by their names in OpenStreetMap, from the year they were planted. The city planted about
+# 25,000 palms along its streets for the Olympic Games of 1932.
+palms:
+  - {name: West Olympic Boulevard, from: 1931}
+  - {name: East Olympic Boulevard, from: 1931}
+  - {name: Exposition Boulevard, from: 1931}
+  - {name: South Figueroa Street, from: 1931}
+  - {name: North Highland Avenue, from: 1931}
+
+# Names on the map, with the years they show.
+quarters:
+  - {name: Los Angeles River, at: [34.0470, -118.2275], kind: water, from: 1000, to: now}
+  - {name: Yaanga, at: [34.0562, -118.2400], kind: quarter, from: 1000, to: 1813}
+  - {name: Bunker Hill, at: [34.0535, -118.2515], kind: hill, from: 1000, to: now}
+  - {name: Boyle Heights, at: [34.0420, -118.2120], kind: quarter, from: 1876, to: now}
+  - {name: Chavez Ravine, at: [34.0760, -118.2400], kind: quarter, from: 1910, to: 1960}

@@ -66,6 +66,23 @@ AREAS = {
     "overture-hanoi-2026": Area(21.0350, 105.8470, "2026-12-16.0"),
     "overture-bangkok-2026": Area(13.7500, 100.5000, "2026-12-16.0"),
     "overture-samarkand-2026": Area(39.6620, 66.9760, "2026-12-16.0"),
+    "overture-gyeongju-2026": Area(35.8310, 129.2330, "2026-12-16.0"),
+    "overture-jerusalem-2026": Area(31.7760, 35.2330, "2026-12-16.0"),
+    "overture-ayutthaya-2026": Area(14.3480, 100.5660, "2026-12-16.0"),
+    "overture-alexandria-2026": Area(31.1980, 29.8980, "2026-12-16.0"),
+    "overture-angkor-2026": Area(13.4050, 103.8650, "2026-12-16.0"),
+    "overture-tunis-2026": Area(36.8260, 10.2470, "2026-12-16.0"),
+    "overture-marrakesh-2026": Area(31.6260, -7.9930, "2026-12-16.0"),
+    "overture-nanjing-2026": Area(32.0320, 118.7900, "2026-12-16.0"),
+    "overture-lahore-2026": Area(31.5750, 74.3200, "2026-12-16.0"),
+    "overture-timbuktu-2026": Area(16.7550, -3.0030, "2026-12-16.0"),
+    "overture-agra-2026": Area(27.1840, 78.0300, "2026-12-16.0"),
+    "overture-hangzhou-2026": Area(30.2480, 120.1600, "2026-12-16.0"),
+    "overture-luoyang-2026": Area(34.6520, 112.5200, "2026-12-16.0"),
+    "overture-lima-2026": Area(-12.0520, -77.0450, "2026-12-16.0"),
+    "overture-quito-2026": Area(-0.2150, -78.5100, "2026-12-16.0"),
+    "overture-hattusa-2026": Area(40.0170, 34.6180, "2026-12-16.0"),
+    "overture-kaifeng-2026": Area(34.8000, 114.3500, "2026-12-16.0"),
 }
 
 

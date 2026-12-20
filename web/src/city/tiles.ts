@@ -3,7 +3,11 @@
 import earcut from 'earcut';
 import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './materials';
 
-const VERSION = 1;
+/** The version of tiles, and of tiles with stands of closed woods. */
+const [VERSION, STANDS_VERSION] = [1, 2];
+/** What a tree looks like, by the number a tile stores: buildings.TREES in the pipeline has the same names in the same order. */
+export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch'] as const;
+export const TREE = Object.fromEntries(TREE_KINDS.map((name, i) => [name, i])) as Record<(typeof TREE_KINDS)[number], number>;
 const [HIP, RING, MANSARD] = [1, 2, 3];
 
 /** The looks of a kind of house: what its walls are made of, how far its windows and floors are apart, and its colours. */
@@ -18,6 +22,11 @@ interface Style {
   flats: Colour[];
   /** How many of a hundred houses with an outline too irregular for a drawn slope have tiles all the same. */
   tiled: number;
+  /**
+   * Whether a hipped roof over four corners is drawn as a gable: a ridge along the two longer sides, as high as the hip,
+   * with the walls going up to it at both ends. GABLED in buildings.py lists these styles.
+   */
+  gable?: boolean;
 }
 
 const some = (...hex: string[]) => hex.map(colour);
@@ -35,6 +44,16 @@ const GREY_TILES = some('#6c6d6c', '#747574', '#646564', '#7c7b78', '#5e5f60', '
 /** The grey fired tiles of Japan. */
 const KAWARA = some('#5f6266', '#6a6d70', '#55585c', '#646668', '#5a5c5e', '#707274');
 const OCHRES = some('#dcae74', '#d99a62', '#e3c08c', '#cf8a5c', '#ead0a2', '#d8a27a', '#e5c9a0', '#c98058');
+/** Turf, green and brown, and grey boards. */
+const TURF = some('#6f7146', '#64693f', '#7b7a4f', '#5c6140', '#857a55', '#6e6a60', '#5f5b55');
+/** Straw thatch, grey-brown with age. */
+const STRAW = some('#8a7856', '#7c6c4f', '#978462', '#6f6550', '#a08b62', '#857a5c', '#736a52');
+/** The red tiles of Denmark and Sweden. */
+const RED_TILES = some('#a5523b', '#b05e44', '#9a4b36', '#8f4a39', '#b66a4e', '#a85a42');
+/** Black and dark grey sheet iron. */
+const IRON = some('#4b4948', '#575452', '#3f3f41', '#5e5a56');
+/** Danish timber framing: whitewash and limewash in yellow ochre. */
+const LIMEWASH = some('#f1ede3', '#ebe5d8', '#f3efe6', '#e6c46e', '#e2bb62', '#ecd396', '#e9dfc8', '#dcb35e');
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
   ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
 
@@ -136,12 +155,53 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 4.5, 6, some('#ece6da', '#e6dfd0', '#f0ebe0', '#e2d9c6', '#ddd3c0'), {
     tiled: 100, roofs: some('#c45c2e', '#bc5630', '#cc6a34', '#3a764a', '#c9622c', '#b8502a', '#cc9a3e'), flats: some('#c45c2e', '#3a764a'),
   }),
+  // stupa (the lesser stupas and towers of Thai temples: a whitewashed foot under a tall point of plaster, grey with age)
+  style(MATERIAL.plain, 0, 0, some('#e4ddcc', '#d8d0bd', '#ebe5d6', '#cfc6b2'), {
+    tiled: 100, roofs: some('#e2dccd', '#d6cfbe', '#ddd6c6', '#c9c1ae', '#d8c79a'), flats: some('#d6cfbe', '#c9c1ae'),
+  }),
+  // whitewashed (the houses of Córdoba and Andalusia: limewashed walls, a few doors and barred windows, some trims of ochre, under curved red tiles)
+  style(MATERIAL.windows, 4.4, 3.6, some('#f2efe8', '#ece8de', '#f5f3ee', '#e9e3d6', '#efe9dc', '#e6dfcf', '#ecd8a4', '#f0ede6'), {
+    tiled: 90, roofs: some('#b0674a', '#a65f45', '#ba7352', '#9e5c44', '#b57d5e', '#a86e55', '#c08260'), flats: some('#d9d4ca', '#cfc9bd', '#e2ddd3', '#c8bfae'),
+  }),
+  // venetian (houses of Venice: brick plastered in Venetian red, ochre, pink and cream, with many windows close together under
+  // roofs of curved tiles)
+  style(MATERIAL.windows, 2.6, 3.3, some('#b4573f', '#a64d3a', '#c86f52', '#d9a35f', '#e0b48c', '#d99a86', '#e8d9bd', '#c98a6e', '#b9785c', '#ecdcc8'),
+    { tiled: 92, roofs: some('#b06a4c', '#a65f45', '#bb7656', '#9c5c46', '#b88262', '#a8705a'), flats: some('#b5a48c', '#a8977f', '#c0ae94') }),
+  // marrakshi (the houses of Marrakesh: rammed earth and brick under lime plaster in the city's red ochre and pink, blind to
+  // the lane but for a door and a few small windows, under flat terraces)
+  style(MATERIAL.windows, 4.8, 3.5, some('#c47e62', '#bb7459', '#cd8b6e', '#d29a7c', '#b96f55', '#c8866a', '#d8a68a', '#ae6a52'),
+    { flats: some('#c09078', '#b4856e', '#ca9c84', '#a87c66') }),
+  // harled, ashlar (the tall lands of Edinburgh's Old Town, rubble under lime harl of pale buff and grey, under slate and
+  // red pantiles; and the grey-buff sandstone of its New Town, tenements and villas, under slate)
+  style(MATERIAL.windows, 2.4, 2.9, some('#cfc6b2', '#c4baa4', '#d8d0bf', '#b9ae98', '#ccb994', '#a89f90', '#d6c9ab'),
+    { tiled: 80, roofs: some('#5f6368', '#686c70', '#575b60', '#9c5a42', '#a8644a', '#72706c'), flats: LEADS }),
+  style(MATERIAL.windows, 2.8, 3.5, some('#b3a58c', '#a79a82', '#bcaf96', '#9d9079', '#c4b79c', '#8f8572', '#ab9b7e'),
+    { tiled: 85, roofs: some('#5c6066', '#666a6f', '#53575d', '#70726f', '#5f625f'), flats: LEADS }),
+  // swedish_log (log houses of Swedish towns and farms before the 18th century, unpainted and grey-brown with age, with few
+  // windows, under turf or boards), swedish_red (timber houses painted falu red, a few in ochre, under red tiles, tarred
+  // boards or black sheet iron), swedish_plastered (town houses plastered in ochre, white and pale pink, under red tiles or
+  // black sheet iron)
+  style(MATERIAL.windows, 3.8, 3, some('#7a6753', '#6c5b4a', '#86725c', '#625446', '#917d66', '#5a4c40', '#7f705f'),
+    { gable: true, roof: MATERIAL.grass, tiled: 100, roofs: TURF, flats: TURF }),
+  style(MATERIAL.windows, 2.8, 3, some('#82281f', '#8c3226', '#76261e', '#943a2b', '#7d2c24', '#8c3b2c', '#c99a4e', '#b98a48'),
+    { gable: true, tiled: 95, roofs: some('#9a5a44', '#a2634a', '#8f5240', '#4e4844', '#58524d', '#3f3e3e'), flats: IRON }),
+  style(MATERIAL.windows, 3, 3.4, some('#e2c27e', '#d9b46c', '#ebd49c', '#efe6d2', '#e6cbb0', '#d8cdb8', '#cf9e62', '#e9dcc0'),
+    { gable: true, tiled: 85, roofs: some('#9c5641', '#a8604a', '#8e4c3a', '#b06a50', '#3f3f41', '#4b4948', '#7a3f33'), flats: IRON }),
+  // danish_thatched (half-timbered long houses of Denmark, whitewashed or limewashed in yellow ochre between dark timbers,
+  // under straw thatch), danish_tiled (the same under red tiles), danish_brick (farm and town houses of red brick, some of
+  // yellow brick or whitewashed, under red tiles)
+  style(MATERIAL.timber, 1.8, 2.8, LIMEWASH, { gable: true, roof: MATERIAL.thatch, tiled: 100, roofs: STRAW, flats: STRAW }),
+  style(MATERIAL.timber, 1.8, 2.8, LIMEWASH, { gable: true, tiled: 95, roofs: [...RED_TILES, colour('#3d3a38')], flats: IRON }),
+  style(MATERIAL.windows, 3, 3.1, some('#a4523e', '#9c4a37', '#b0614a', '#8f4434', '#b86e54', '#d6bd86', '#cdb07c', '#ede8dd'),
+    { gable: true, tiled: 92, roofs: [...RED_TILES, colour('#5e6166')], flats: LEADS }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
 export const WALL_STRIDE = 24;
 export const ROOF_STRIDE = 20;
 export const TREE_STRIDE = 12;
+/** Bytes of a stand of 16 trees in a closed wood. */
+export const STAND_STRIDE = 16;
 export const BLOCK_STRIDE = 32;
 /** Roof corners that 16-bit indices reach. A group with more is cut into parts. */
 export const MOST_CORNERS = 65_536;
@@ -158,6 +218,8 @@ export interface Houses {
 export interface TileMesh {
   groups: Houses[];
   trees: ArrayBuffer;
+  /** Stands of closed woods, as atlas/derivations/city/buildings.py describes them. */
+  stands: ArrayBuffer;
 }
 
 /**
@@ -207,12 +269,12 @@ export function inset(ring: readonly Flat[], by: number): Flat[] {
   });
 }
 
-/** Each house of the unpacked file, with its rings and the number of its age in AGES. Returns the file's trees. */
-function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age: number) => void): ArrayBuffer {
+/** Each house of the unpacked file, with its rings and the number of its age in AGES. Returns the file's trees and stands. */
+function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age: number) => void): { trees: ArrayBuffer; stands: ArrayBuffer } {
   const data = new Int16Array(file);
-  if (data[0] !== VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION}`);
-  const [houses, trees] = [data[1]! + 32_768 * data[3]!, data[2]!];
-  let at = 4;
+  if (data[0] !== VERSION && data[0] !== STANDS_VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION} and ${STANDS_VERSION}`);
+  const [houses, trees, stands] = [data[1]! + 32_768 * data[3]!, data[2]!, data[0] === STANDS_VERSION ? data[4]! : 0];
+  let at = data[0] === STANDS_VERSION ? 5 : 4;
   for (let i = 0; i < houses; i++) {
     const [first, points, courts, seed, foot, ground, eaves, rise, slope, from, to] = data.subarray(at, at + 11) as unknown as number[];
     at += 11;
@@ -222,7 +284,8 @@ function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age
     const age = AGES.findIndex((end) => to! <= end);
     visit(rings, { style: STYLES[first! & 255]!, roof: first! >> 8, seed: seed!, foot: foot!, low: ground! + eaves!, rise: rise!, slope: slope!, from: from!, to: to! }, age < 0 ? AGES.length - 1 : age);
   }
-  return file.slice(at * 2, at * 2 + trees * TREE_STRIDE);
+  const standsAt = at * 2 + trees * TREE_STRIDE;
+  return { trees: file.slice(at * 2, standsAt), stands: file.slice(standsAt, standsAt + stands * STAND_STRIDE) };
 }
 
 /** Houses by age, as walls, roofs and their corners. A group whose roofs would have more than MOST_CORNERS corners goes on in another one of the same age. */
@@ -254,8 +317,8 @@ function shapesByAge() {
 /** `file` is the unpacked file. */
 export function readTile(file: ArrayBuffer): TileMesh {
   const groups = shapesByAge();
-  const trees = eachHouse(file, (rings, house, age) => groups.add(rings, house, age));
-  return { groups: groups.done(), trees };
+  const { trees, stands } = eachHouse(file, (rings, house, age) => groups.add(rings, house, age));
+  return { groups: groups.done(), trees, stands };
 }
 
 /**
@@ -318,6 +381,21 @@ function paint({ style, roof, seed }: House) {
   };
 }
 
+/** The highest gable a wall's last byte holds, in decimetres. */
+const HIGHEST_GABLE = 255;
+
+/**
+ * The corners of a house with a gable roof, as a, b, c, d with the eaves along a to b and c to d, the longer sides, and
+ * the gables over b to c and d to a. Null for a house whose roof is not a gable.
+ */
+function gableEnds(rings: readonly Flat[][], { style, roof, rise }: House): [Flat, Flat, Flat, Flat] | null {
+  const ring = rings[0]!;
+  if (!style.gable || roof !== HIP || rings.length !== 1 || ring.length !== 4 || rise < 1 || rise > HIGHEST_GABLE) return null;
+  const [p, q, r, s] = ring as [Flat, Flat, Flat, Flat];
+  const side = (a: Flat, b: Flat) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return side(p, q) + side(r, s) >= side(q, r) + side(s, p) ? [p, q, r, s] : [q, r, s, p];
+}
+
 function houseShape(out: { walls: Bytes; roofs: Bytes; corners: number[] }, rings: Flat[][], house: House): void {
   const { roof, seed, foot, low, rise, slope, from, to } = house;
   const paints = paint(house);
@@ -351,7 +429,22 @@ function houseShape(out: { walls: Bytes; roofs: Bytes; corners: number[] }, ring
     const normal = [((b[1] - a[1]) / length) * (rise / steep), (-(b[0] - a[0]) / length) * (rise / steep), slope / steep];
     face([[...a, low], [...b, low], [...c, low + rise], [...d, low + rise]], [0, 1, 2, 0, 2, 3], normal, false);
   });
-  if (roof === HIP) {
+  const ends = gableEnds(rings, house);
+  if (ends) {
+    // Two slopes from the longer sides up to a ridge between the middles of the shorter ones, under which the walls at
+    // both ends go up to a point: their last byte is the rise, which WALL_VERTEX in cityShaders.ts reads.
+    const [a, b, c, d] = ends;
+    const middle = (p: Flat, q: Flat): Flat => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const [m, n] = [middle(b, c), middle(d, a)];
+    const top = low + rise;
+    for (const [p, q, r, s] of [[a, b, m, n], [c, d, n, m]] as const) {
+      const [u, v] = [[q[0] - p[0], q[1] - p[1], 0], [r[0] - p[0], r[1] - p[1], rise]] as const;
+      const normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const size = Math.hypot(...normal) || 1;
+      face([[...p, low], [...q, low], [...r, top], [...s, top]], [0, 1, 2, 0, 2, 3], normal.map((x) => x / size), false);
+    }
+    for (const [p, q] of [[b, c], [d, a]] as const) out.walls.row(WALL_STRIDE, [...p, ...q, foot, low, from, to], [...paints.wall, rise]);
+  } else if (roof === HIP) {
     const inner = inset(rings[0]!, slope);
     slopes(rings[0]!, inner);
     const area = inner.reduce((sum, [x, y], i) => sum + x * inner[(i + 1) % inner.length]![1] - inner[(i + 1) % inner.length]![0] * y, 0) / 2;
@@ -431,9 +524,11 @@ function block(out: { sloped: Bytes; flat: Bytes }, rings: Flat[][], house: Hous
   const pitched = roof === HIP || roof === MANSARD || (roof === RING && rings.length > 1);
   const sloped = pitched && rise > 0 && slope > 0;
   const paints = paint(house);
+  // A gable has its slope negative, and BLOCK_VERTEX runs its ridge along the longer half.
+  const gable = gableEnds(rings, house) !== null;
   (sloped ? out.sloped : out.flat).row(
     BLOCK_STRIDE,
-    [Math.round(box.middle[0]), Math.round(box.middle[1]), ...halves, foot, low, sloped ? rise : 0, sloped ? slope : 0, from, to],
+    [Math.round(box.middle[0]), Math.round(box.middle[1]), ...halves, foot, low, sloped ? rise : 0, sloped ? (gable ? -slope : slope) : 0, from, to],
     [...paints.wall, steps, ...paints.roof(pitched ? roof === MANSARD : paints.flat)],
   );
 }

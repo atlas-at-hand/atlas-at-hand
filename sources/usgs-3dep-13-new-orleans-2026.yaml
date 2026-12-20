@@ -1,0 +1,33 @@
+id: usgs-3dep-13-new-orleans-2026
+name: USGS 3D Elevation Program, 1/3 arc-second seamless DEM, around New Orleans
+version: The four tiles n30w091, n30w090, n31w091 and n31w090 of the "current" folder, as served in December 2026
+reviewed_on: 2026-12-19
+url: https://www.usgs.gov/3d-elevation-program
+doi:
+  unknown: The tiles have none of their own.
+citation: >-
+  U.S. Geological Survey (2026). 3D Elevation Program 1/3 arc-second Digital Elevation Model, tiles n30w091, n30w090,
+  n31w091 and n31w090. https://www.usgs.gov/3d-elevation-program.
+licence: Public domain (U.S. Government work)
+licence_url: https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+# Works of the U.S. Government are in the public domain. USGS asks for the credit "Courtesy of the U.S. Geological Survey".
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: 29 to 31 degrees north, 89 to 91 degrees west. The atlas reads the part around New Orleans.
+temporal_coverage: >-
+  The newest survey of each place. Around New Orleans these are airborne laser scans made after Hurricane Katrina.
+time_slices: One
+bp_epoch: not_applicable
+grid_spacing: 1/3 second of arc, about 10 metres
+# The tiles overlap their neighbours by six cells, as USGS documents, and the atlas merges them as GDAL does.
+cell_registration: centre
+horizontal_crs: EPSG:4269 (NAD83 longitude and latitude)
+vertical_reference: Metres above NAVD88
+method: >-
+  Resampled by USGS from its best model of the bare ground in each place, here made from airborne laser scans, without
+  buildings and trees. Water surfaces are flattened.
+uncertainty: >-
+  USGS gives the vertical accuracy of the seamless 1/3 arc-second layer as about 1.5 metres (root mean square error)
+  over the whole country; it is better where it comes from laser scans. A 10-metre grid smooths steep banks, and the
+  land keeps sinking, by up to a few centimetres a year in parts of the city.

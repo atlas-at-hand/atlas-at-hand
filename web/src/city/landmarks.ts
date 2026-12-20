@@ -3,11 +3,15 @@
 
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
+import { campanile } from './venice';
+import { khmer } from './angkor';
+import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
 import { muqarnas, pod, shaheed, shield, swords } from './baghdad';
 import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx } from './cairo';
 import { kancha, rock, torreon } from './cusco';
+import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -18,25 +22,37 @@ import * as petersburg from './petersburg';
 import { bank, gojunoto, goten, hondo, kaizuka, rampart, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
+import { pitchedRoof, roofSurface } from './roofs';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
+import { pharos, tilted } from './alexandria';
 import { kofun } from './nara';
+import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
+import { campanario, mezquita, noria } from './cordoba';
 import { jamaa, riad, tannery } from './fez';
 import { observatory } from './samarkand';
+import { hekhal, qubba, sepulchre } from './jerusalem';
+import { motherland, rainbow } from './kyiv';
+import { cantilever } from './neworleans';
+import { barn, kata, klockstapel, longhouse } from './umea';
+import { degah, shikhara, stupa } from './kathmandu';
+import { sahel } from './timbuktu';
+import { hittite } from './hattusa';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
+import { liberty, setback } from './newyork';
 import { circle, dice, oval, rectangle, Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const MARBLE = S.marble;
 /**
- * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls,
+ * The rammed earth of early walls, in the courses of its frames, the grey brick of Beijing's and the red plaster of its palace walls, the weathered laterite of Angkor,
  * the red sandstone of the Mughals' walls in Delhi and the grey quartzite of the sultans', the pale earthen walls of Kyoto's
  * palaces and temples, and a rampart of earth grown over with grass.
  */
@@ -46,17 +62,23 @@ const WALLS: Record<string, Surface> = {
   causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
   sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
+  // The laterite of Angkor's walls, weathered dark red-brown and grey with lichen.
+  laterite: { material: MATERIAL.blocks, colour: [112, 98, 88] },
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
+
+/** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
   for (const phase of landmark.phases) {
     out.shown(phase.from, phase.to);
+    const shape = phase.shape ?? landmark.shape;
     const { at: [x, y, z], turn } = landmark;
-    out.at({ x, y, z, turn });
-    draw(out, phase.shape ?? landmark.shape, phase, landmark);
+    out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
+    draw(out, shape, phase, landmark);
   }
 }
 
@@ -197,6 +219,15 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'menar': return menar(out, shape, look);
     case 'bazaar': return bazaar(out, shape);
     case 'observatory': return observatory(out, shape, look);
+    case 'pharos': return pharos(out, shape, look);
+    case 'tilted': return tilted(out, shape);
+    case 'motherland': return motherland(out, shape);
+    case 'rainbow': return rainbow(out, shape);
+    case 'cantilever': return cantilever(out, shape);
+    case 'kata': return kata(out, shape);
+    case 'longhouse': return longhouse(out, shape);
+    case 'barn': return barn(out, shape);
+    case 'klockstapel': return klockstapel(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);
@@ -210,7 +241,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'belem': return belem(out, shape);
     case 'padrao': return padrao(out, shape);
     case 'cristo': return cristo(out, shape);
-    case 'kofun': return kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kofun': return shape.dome ? mound(out, shape, look) : kofun(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'ubosot': return ubosot(out, shape, look);
     case 'chedi': return chedi(out, shape, look);
     case 'prang': return prang(out, shape, look);
@@ -218,6 +249,26 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'swing': return swing(out, shape);
     case 'pom': return pom(out, shape, look);
     case 'wings': return wings(out, shape);
+    case 'seoktap': return seoktap(out, shape, look);
+    case 'cheomseong': return cheomseong(out, shape);
+    case 'qubba': return qubba(out, shape, look);
+    case 'sepulchre': return sepulchre(out, shape, look);
+    case 'hekhal': return hekhal(out, shape, look);
+    case 'mezquita': return mezquita(out, shape, look);
+    case 'campanario': return campanario(out, shape);
+    case 'noria': return noria(out, shape);
+    case 'campanile': return campanile(out, shape);
+    case 'khmer': return khmer(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'degah': return degah(out, shape, look);
+    case 'stupa': return stupa(out, shape, look);
+    case 'shikhara': return shikhara(out, shape, look);
+    case 'sahel': return sahel(out, shape, look);
+    case 'niche': return niche(out, shape, look);
+    case 'tianshu': return tianshu(out, shape);
+    case 'wasi': return wasi(out, shape, look);
+    case 'hittite': return hittite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'setback': return setback(out, shape);
+    case 'liberty': return liberty(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -459,7 +510,7 @@ function circus(out: Solids, { length, width, height, obelisks }: Of<'circus'>, 
 }
 
 /** A square or a garden with halls of columns around it. */
-function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'court'>, look: Look): void {
+function court(out: Solids, { width, depth, height, porch, ground, open, stone }: Of<'court'>, look: Look): void {
   const floor = { paving: S.paving, marble: MARBLE, grass: S.grass, water: S.water }[ground ?? 'paving'];
   const [w, d] = [width - 2 * porch, depth - 2 * porch];
   out.lid(rectangle(0, 0, w + 0.2, d + 0.2), 0.35, floor);
@@ -477,8 +528,10 @@ function court(out: Solids, { width, depth, height, porch, ground, open }: Of<'c
   ];
   for (const [x, y, across, deep, inside] of halls) {
     const ring = rectangle(x, y, across, deep);
-    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : S.plaster));
-    if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
+    ring.forEach((from, i) => out.wall(from, ring[(i + 1) % 4]!, -2, height, i === inside ? row : stone ? S.travertine : S.plaster));
+    // Courts of stone have flat roofs.
+    if (stone) out.lid(ring, height, S.travertine);
+    else if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.2, S.tiles, S.plaster);
     else out.gable(x, y, across, deep, height, across * 0.2, S.tiles, S.plaster);
   }
 }
@@ -702,17 +755,18 @@ function column(out: Solids, { height, diameter }: Of<'column'>): void {
   out.round(0, 0, height * 0.89, height * 0.92, r * 0.5, r * 0.5, MARBLE, 8).round(0, 0, height * 0.92, height, 0.7, 0.3, S.bronze, 6);
 }
 
-function needle(out: Solids, x: number, y: number, low: number, high: number): void {
+function needle(out: Solids, x: number, y: number, low: number, high: number, stone: Surface = S.granite): void {
   const [a, b] = [high * 0.05, high * 0.034];
   const [foot, head] = [rectangle(x, y, 2 * a, 2 * a), rectangle(x, y, 2 * b, 2 * b)];
   foot.forEach((from, i) => {
     const j = (i + 1) % 4;
-    out.quad([...from, low], [...foot[j]!, low], [...head[j]!, low + high * 0.92], [...head[i]!, low + high * 0.92], S.granite);
-    out.triangle([...head[i]!, low + high * 0.92], [...head[j]!, low + high * 0.92], [x, y, low + high], S.granite);
+    out.quad([...from, low], [...foot[j]!, low], [...head[j]!, low + high * 0.92], [...head[i]!, low + high * 0.92], stone);
+    out.triangle([...head[i]!, low + high * 0.92], [...head[j]!, low + high * 0.92], [x, y, low + high], stone);
   });
 }
 
-function obelisk(out: Solids, { height }: Of<'obelisk'>): void {
+function obelisk(out: Solids, { height, base = true }: Of<'obelisk'>): void {
+  if (!base) return needle(out, 0, 0, -1, height + 1, MARBLE);
   out.box(0, 0, height * 0.2, height * 0.2, -1, height * 0.16, S.travertine);
   needle(out, 0, 0, height * 0.16, height * 0.84);
 }
@@ -839,7 +893,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
     tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
-  const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
+  const pitched = typeof shape.roof === 'object' ? shape.roof : undefined;
+  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {
@@ -850,7 +905,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       let along = 0;
       ring.forEach((from, i) => {
         const to = ring[(i + 1) % ring.length]!;
-        out.wall(from, to, -4, height, face, along);
+        if (shape.arcades) {
+          // Arcades along the foot, as on the Doge's Palace and the Procuratie.
+          out.wall(from, to, -4, shape.arcades, { ...face, material: MATERIAL.arcade, a: 4.2, b: shape.arcades / 2 }, along);
+          out.wall(from, to, shape.arcades, height, face, along);
+        } else out.wall(from, to, -4, height, face, along);
         along += Math.hypot(to[0] - from[0], to[1] - from[1]);
       });
     }
@@ -862,6 +921,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
       out.triangle([...a, height], [...(up ? b : c), height], [...(up ? c : b), height], roof);
     }
+    if (pitched) pitchedRoof(out, [outer, ...holes], height, pitched, roof, face, { ...face, material: MATERIAL.plain });
   }
   if (shape.vaults && look !== 'ruin') for (const [outer] of rings) if (outer) domesOver(out, outer, height, shape.vaults);
   for (const { at: [x, y], height: tall, galleries } of look === 'ruin' ? [] : shape.minarets ?? []) minaret(out, x, y, tall, galleries ?? 1);

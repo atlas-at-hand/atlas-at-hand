@@ -1,0 +1,341 @@
+# The walls, pools, quarters, villages and growth of Jerusalem through time. Places are latitude and longitude. The
+# Ottoman walls and the outline of the Temple Mount / Haram al-Sharif are OpenStreetMap's. Every older wall is drawn by
+# hand from published plans and descriptions and can be wrong by tens of metres, the Bronze Age and Iron Age walls by
+# more. Where scholars disagree about a wall's line, the comment says so. Today's houses come from OpenStreetMap and
+# Overture Maps (pipeline/src/atlas/derivations/jerusalem/modern.py).
+
+# Pools and reservoirs, which held the winter's rain and the water of the aqueducts. Most dried out in summer; they are
+# drawn full. Their years are those of the pool drawn, and many are estimates. Pools narrower than about 20 metres do
+# not show, so the Siloam pool of the Byzantines and the Struthion are left out. Today's water is OpenStreetMap's,
+# without the pools that are dry today.
+pools:
+  # Hezekiah's pool at the end of his tunnel from the Gihon, rebuilt with steps around it in the 1st century BCE and
+  # found in 2004. Its size is not known, since only its north side has been dug. Romans filled it after 70.
+  - {name: Pool of Siloam, from: -701, to: 70, area: [[31.77060, 35.23455], [31.77068, 35.23520], [31.77020, 35.23528], [31.77012, 35.23462]]}
+  # Two pools north of the Temple Mount, the northern one from the 8th century BCE and the southern one from about
+  # 200 BCE. Churches were built over them in the 5th century.
+  - {name: Pool of Bethesda, from: -700, to: 450, area: [[31.78140, 35.23555], [31.78124, 35.23565], [31.78149, 35.23643], [31.78168, 35.23634], [31.78170, 35.23599], [31.78160, 35.23565]]}
+  # The Pool of Israel along the north wall of the Temple Mount, filled in the 1930s.
+  - {name: Pool of Israel, from: -20, to: 1934, area: [[31.77990, 35.23650], [31.78025, 35.23645], [31.78030, 35.23705], [31.77996, 35.23708]]}
+  # The Pool of the Patriarch's Bath, which Josephus calls Amygdalon. It is dry today.
+  - {name: Hezekiah's Pool, from: -20, to: 1920, area: [[31.77749, 35.22881], [31.77685, 35.22878], [31.77685, 35.22916], [31.77751, 35.22916]]}
+  # Built by the Romans or later, and fed the city's water from the west until the 19th century. It is dry today.
+  - {name: Mamilla Pool, from: 135, to: 1930, area: [[31.77774, 35.22013], [31.77767, 35.22106], [31.77823, 35.22111], [31.77829, 35.22019]]}
+  # A dam across the Hinnom valley, first built by the crusaders as the Pool of Germanus and rebuilt by Suleiman the
+  # Magnificent in 1536. It held water into the 20th century; the year it went dry is an estimate.
+  - {name: Sultan's Pool, from: 1176, to: 1940, area: [[31.77230, 35.22600], [31.77290, 35.22640], [31.77250, 35.22745], [31.77170, 35.22760], [31.77160, 35.22700]]}
+  # The three Pools of Solomon south of Bethlehem, which fed the aqueducts to Jerusalem. Their date is debated,
+  # probably the 2nd or 1st century BCE. They still hold water.
+  - {name: Lower Pool of Solomon, from: -100, to: now, area: [[31.69050, 35.17555], [31.69115, 35.17690], [31.69020, 35.17750], [31.68955, 35.17615]]}
+  - {name: Middle Pool of Solomon, from: -100, to: now, area: [[31.68965, 35.17390], [31.69040, 35.17520], [31.68955, 35.17570], [31.68880, 35.17440]]}
+  - {name: Upper Pool of Solomon, from: -100, to: now, area: [[31.68890, 35.17190], [31.68970, 35.17345], [31.68880, 35.17395], [31.68800, 35.17240]]}
+
+# The terraced hills around the city, where olive trees, vines and figs grew, and where olive groves are drawn
+# (trees.py). East of the watershed the land turns to the desert of Judea, where none are drawn.
+groves: [[31.8935, 35.0950], [31.8935, 35.2500], [31.8300, 35.2550], [31.8000, 35.2620], [31.7760, 35.2580], [31.7500, 35.2680], [31.7250, 35.2600], [31.6990, 35.2560], [31.6585, 35.2450], [31.6585, 35.0950]]
+
+walls:
+  # The walls of the Middle Bronze Age town on the ridge over the Gihon spring, found on the eastern slope by Kenyon
+  # and Shiloh, and used again in the Iron Age. Their western and northern lines are not known and are drawn along the
+  # top of the Tyropoeon valley.
+  - {name: Wall of the town over the spring, from: -1799, to: -586, width: 3, height: 7, surface: travertine, towers: 10, tower: [4, 6, 2], around: [31.77250, 35.23570],
+     points: [[31.77490, 35.23520], [31.77470, 35.23640], [31.77380, 35.23670], [31.77300, 35.23675], [31.77200, 35.23650], [31.77110, 35.23600], [31.77040, 35.23540], [31.77030, 35.23490], [31.77110, 35.23470], [31.77250, 35.23490], [31.77380, 35.23505], [31.77490, 35.23520]]}
+  # Northward to the Ophel and the hill of the Temple, in the 10th or 9th century BCE. When is debated.
+  - {name: Wall of the Ophel, from: -900, to: -586, width: 4, height: 9, surface: travertine, towers: 6, tower: [5, 8, 2], around: [31.77600, 35.23600],
+     points: [[31.77490, 35.23520], [31.77560, 35.23480], [31.77700, 35.23490], [31.77830, 35.23500], [31.77880, 35.23600], [31.77860, 35.23720], [31.77650, 35.23740], [31.77560, 35.23700], [31.77470, 35.23640]]}
+  # Around the Western Hill, built in the late 8th century BCE when refugees from the north came to the city. The
+  # Broad Wall in the Jewish Quarter is a piece of it. Its southern line is uncertain.
+  - {name: Wall of the Western Hill, from: -720, to: -586, width: 7, height: 9, surface: travertine, towers: 18, tower: [6, 8, 2], around: [31.77450, 35.23050],
+     points: [[31.77560, 35.23480], [31.77620, 35.23380], [31.77590, 35.23250], [31.77575, 35.23180], [31.77620, 35.23000], [31.77640, 35.22850], [31.77600, 35.22790], [31.77450, 35.22780], [31.77250, 35.22770], [31.77120, 35.22780], [31.77040, 35.22880], [31.76990, 35.23050], [31.76990, 35.23250], [31.77010, 35.23420], [31.77030, 35.23490]]}
+  # Nehemiah's wall of about 445 BCE, on the top of the eastern ridge, higher than the old wall on the slope.
+  - {name: Wall of Nehemiah, from: -445, to: -140, width: 3, height: 7, surface: travertine, towers: 8, tower: [5, 7, 2], around: [31.77300, 35.23560],
+     points: [[31.77560, 35.23480], [31.77490, 35.23500], [31.77380, 35.23500], [31.77250, 35.23480], [31.77110, 35.23460], [31.77030, 35.23490], [31.77050, 35.23550], [31.77150, 35.23610], [31.77290, 35.23630], [31.77420, 35.23630], [31.77560, 35.23660], [31.77600, 35.23730]]}
+  # The First Wall of the Hasmoneans, as Josephus describes it: from the Hippicus tower at today's Jaffa Gate east to
+  # the Temple Mount, and from the same tower south around Mount Zion, past the Siloam pool and north along the eastern
+  # ridge. Pieces of it stand in the Citadel and on Mount Zion.
+  - {name: First Wall, from: -140, to: 70, width: 4, height: 10, surface: travertine, towers: 40, tower: [7, 9, 3], around: [31.77400, 35.23200],
+     points: [[31.77712, 35.23430], [31.77700, 35.23250], [31.77685, 35.23120], [31.77672, 35.22980], [31.77650, 35.22830], [31.77560, 35.22790], [31.77400, 35.22780], [31.77250, 35.22770], [31.77110, 35.22790], [31.77030, 35.22900], [31.76980, 35.23080], [31.76975, 35.23280], [31.76990, 35.23430], [31.77030, 35.23530], [31.77130, 35.23610], [31.77300, 35.23670], [31.77420, 35.23690], [31.77520, 35.23720], [31.77608, 35.23756]]}
+  # The Second Wall, around the market quarter north of the First Wall. Its line is debated. It ran east of the
+  # place of the Holy Sepulchre, which lay outside the city, and ended at the Antonia.
+  - {name: Second Wall, from: -40, to: 70, width: 3.5, height: 9, surface: travertine, towers: 14, tower: [6, 8, 2], around: [31.77850, 35.23200],
+     points: [[31.77678, 35.23020], [31.77760, 35.23050], [31.77850, 35.23085], [31.77960, 35.23110], [31.78060, 35.23180], [31.78080, 35.23290], [31.78010, 35.23370]]}
+  # Agrippa I began the Third Wall around the new quarter of Bezetha in 41 to 44, and the rebels finished it before the
+  # siege of 70. Where it ran is debated: some place it under today's north wall, others about 400 metres further
+  # north. It is drawn on the line of today's walls.
+  - {name: Third Wall, from: 44, to: 70, width: 5, height: 11, surface: travertine, towers: 40, tower: [7, 9, 3], around: [31.78000, 35.23100],
+     points: [[31.77666, 35.22758], [31.77807, 35.22588], [31.77922, 35.22586], [31.77965, 35.22683], [31.78022, 35.22840], [31.78161, 35.23028], [31.78249, 35.23130], [31.78282, 35.23306], [31.78375, 35.23676], [31.78226, 35.23691], [31.78030, 35.23706]]}
+  # The walls of the late Roman and Byzantine city and of the Fatimids, on about the line of today's walls on the north,
+  # east and west, until the Ayyubid sultan al-Mu'azzam pulled them down in 1219. Their line is that of today's walls.
+  - {name: Walls of the Roman and medieval city, from: 290, to: 1219, width: 3.5, height: 11, surface: travertine, towers: 30, tower: [6, 8, 2], around: [31.77800, 35.23100],
+     points: [[31.77608, 35.23756], [31.78138, 35.23692], [31.78375, 35.23676], [31.78339, 35.23502], [31.78282, 35.23306], [31.78249, 35.23218], [31.78258, 35.23159], [31.78161, 35.23028], [31.78022, 35.22840], [31.77966, 35.22775], [31.77965, 35.22683], [31.77922, 35.22586], [31.77807, 35.22588], [31.77666, 35.22758], [31.77553, 35.22785], [31.77291, 35.22774]]}
+  # The south wall on the line of today's, until Eudocia's wall took Mount Zion and the eastern ridge in, and again
+  # after the Fatimids left them out in 1033.
+  - {name: South wall of the late Roman city, from: 290, to: 440, width: 3.5, height: 10, surface: travertine, towers: 6, around: [31.77800, 35.23100],
+     points: [[31.77291, 35.22774], [31.77290, 35.22950], [31.77294, 35.23077], [31.77340, 35.23229], [31.77428, 35.23324], [31.77474, 35.23355], [31.77505, 35.23577], [31.77608, 35.23756]]}
+  - {name: South wall of the Fatimid city, from: 1033, to: 1219, width: 3.5, height: 11, surface: travertine, towers: 6, tower: [6, 8, 2], around: [31.77800, 35.23100],
+     points: [[31.77291, 35.22774], [31.77290, 35.22950], [31.77294, 35.23077], [31.77340, 35.23229], [31.77428, 35.23324], [31.77474, 35.23355], [31.77505, 35.23577], [31.77608, 35.23756]]}
+  # The empress Eudocia, who lived in Jerusalem from 441, had the wall carried around Mount Zion and the Siloam pool.
+  # The Fatimids left this part out when they rebuilt the walls after the earthquake of 1033.
+  - {name: Wall of Eudocia, from: 440, to: 1033, width: 3, height: 9, surface: travertine, towers: 20, around: [31.77300, 35.23200],
+     points: [[31.77291, 35.22774], [31.77150, 35.22770], [31.77040, 35.22870], [31.76985, 35.23060], [31.76980, 35.23260], [31.76990, 35.23430], [31.77030, 35.23530], [31.77130, 35.23610], [31.77300, 35.23670], [31.77420, 35.23690], [31.77520, 35.23720], [31.77608, 35.23756]]}
+  # The walls that Suleiman the Magnificent built from 1537 to 1541, about 4 kilometres long, 12 metres high on
+  # average and 2.5 thick, with 34 towers. They stand today. Their line is OpenStreetMap's.
+  - {name: Walls of the Old City, from: 1540, to: now, width: 2.5, height: 12, surface: travertine, towers: 34, tower: [5, 8, 2], merlons: 1.6, around: [31.77800, 35.23100],
+     points: [[31.77608, 35.23756], [31.78138, 35.23692], [31.78139, 35.23700], [31.78170, 35.23691], [31.78171, 35.23696], [31.78226, 35.23691], [31.78227, 35.23695], [31.78364, 35.23669], [31.78365, 35.23678], [31.78375, 35.23676], [31.78339, 35.23502], [31.78333, 35.23493], [31.78324, 35.23497], [31.78323, 35.23469], [31.78282, 35.23306], [31.78285, 35.23292], [31.78276, 35.23293], [31.78270, 35.23254], [31.78254, 35.23251], [31.78249, 35.23218], [31.78258, 35.23159], [31.78249, 35.23130], [31.78231, 35.23105], [31.78227, 35.23109], [31.78216, 35.23085], [31.78210, 35.23090], [31.78194, 35.23077], [31.78178, 35.23056], [31.78184, 35.23050], [31.78161, 35.23028], [31.78165, 35.23023], [31.78157, 35.23013], [31.78151, 35.23020], [31.78129, 35.22990], [31.78136, 35.22981], [31.78118, 35.22950], [31.78111, 35.22957], [31.78102, 35.22947], [31.78098, 35.22950], [31.78022, 35.22840], [31.78018, 35.22842], [31.77966, 35.22775], [31.77996, 35.22746], [31.77960, 35.22688], [31.77965, 35.22683], [31.77923, 35.22607], [31.77931, 35.22601], [31.77922, 35.22586], [31.77891, 35.22614], [31.77841, 35.22569], [31.77831, 35.22584], [31.77807, 35.22588], [31.77666, 35.22758], [31.77588, 35.22764], [31.77553, 35.22785], [31.77454, 35.22776], [31.77453, 35.22766], [31.77350, 35.22782], [31.77349, 35.22774], [31.77336, 35.22774], [31.77336, 35.22781], [31.77291, 35.22774], [31.77290, 35.22950], [31.77282, 35.22974], [31.77294, 35.23077], [31.77306, 35.23100], [31.77315, 35.23150], [31.77323, 35.23148], [31.77340, 35.23229], [31.77336, 35.23234], [31.77344, 35.23243], [31.77348, 35.23238], [31.77383, 35.23242], [31.77401, 35.23254], [31.77428, 35.23324], [31.77474, 35.23355], [31.77505, 35.23577], [31.77558, 35.23567], [31.77568, 35.23584], [31.77583, 35.23580], [31.77608, 35.23756]]}
+  # The concrete parts of the barrier that Israel has built since 2002 between Jerusalem and the West Bank, as
+  # OpenStreetMap draws them (jerusalem/__init__.py adds their lines). Most of it is about 8 metres high. The parts
+  # that are a fence with roads and ditches beside it are left out, since they do not show from above. When each
+  # stretch was built is not recorded here; 2004 is an estimate.
+  - {name: Israeli West Bank barrier, from: 2004, to: now, width: 0.6, height: 8, surface: concrete}
+
+# The Lower Aqueduct from the Pools of Solomon, which crossed the Hinnom valley on the dam of the Sultan's Pool and
+# ran around Mount Zion to the Temple Mount, mostly in a channel on the ground. Only its crossing of the valley is drawn.
+aqueducts:
+  - {name: Lower Aqueduct, from: -100, to: 1900, width: 2, height: 4, span: 4, surface: travertine, points: [[31.77175, 35.22755], [31.77245, 35.22750], [31.77300, 35.22720]]}
+
+bridges: []
+bridge_years: {}
+
+# Towns and quarters with the share of their lots built on in each year. Between two years the share runs straight. A
+# place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py). No house of today in
+# a quarter that `burned` is older than that year. All shares before 1900 are estimates, and so are all outlines but
+# those of the Old City's walls and quarters.
+towns:
+  # West of the Western Wall, the quarter of North African Muslims from the 1190s, cleared in June 1967 for the plaza.
+  - {name: Mughrabi Quarter, style: old, burned: 1967, levels: [[-750, 0.1], [-701, 0.45], [-586, 0], [-140, 0.3], [-20, 0.6], [70, 0.6], [71, 0], [440, 0.3], [700, 0.35], [1033, 0.3], [1099, 0.2], [1193, 0.3], [1320, 0.65], [1500, 0.75], [1967, 0.8], [1968, 0]],
+     area: [[31.77720, 35.23325], [31.77716, 35.23430], [31.77600, 35.23455], [31.77520, 35.23400], [31.77520, 35.23350], [31.77560, 35.23330], [31.77650, 35.23320]]}
+  # The Upper City of the Second Temple and today's Jewish Quarter. Most of the quarter was destroyed in 1948 and rebuilt
+  # after 1967.
+  - {name: Jewish Quarter, style: old, burned: 1948, levels: [[-750, 0.1], [-701, 0.55], [-586, 0], [-300, 0.05], [-140, 0.4], [-20, 0.8], [70, 0.8], [71, 0], [135, 0.05], [300, 0.25], [440, 0.6], [614, 0.4], [700, 0.55], [1033, 0.5], [1099, 0.6], [1187, 0.55], [1219, 0.4], [1260, 0.25], [1350, 0.5], [1500, 0.55], [1600, 0.7], [1850, 0.85], [1948, 0.85], [1949, 0.4], [1967, 0.4], [1968, 0]],
+     area: [[31.77700, 35.23130], [31.77715, 35.23325], [31.77560, 35.23330], [31.77474, 35.23355], [31.77428, 35.23324], [31.77401, 35.23254], [31.77383, 35.23242], [31.77340, 35.23229], [31.77315, 35.23150], [31.77400, 35.23130], [31.77550, 35.23120]]}
+  # The Armenian Quarter, with the Roman legion's camp in it from 70 and the large convent of St James and its gardens.
+  - {name: Armenian Quarter, style: old, levels: [[-750, 0.05], [-701, 0.4], [-586, 0], [-140, 0.3], [-20, 0.6], [70, 0.6], [71, 0], [300, 0.15], [440, 0.45], [614, 0.3], [700, 0.45], [1099, 0.5], [1219, 0.35], [1300, 0.4], [1550, 0.5], [1850, 0.6], [2000, 0.6]],
+     area: [[31.77562, 35.22762], [31.77554, 35.22786], [31.77454, 35.22776], [31.77453, 35.22766], [31.77350, 35.22782], [31.77349, 35.22774], [31.77336, 35.22774], [31.77336, 35.22781], [31.77291, 35.22774], [31.77290, 35.22950], [31.77282, 35.22974], [31.77293, 35.23071], [31.77309, 35.23062], [31.77389, 35.23073], [31.77394, 35.23029], [31.77419, 35.22981], [31.77525, 35.22986], [31.77598, 35.23026], [31.77605, 35.23090], [31.77661, 35.23095], [31.77677, 35.23108], [31.77667, 35.22837], [31.77651, 35.22775], [31.77639, 35.22766], [31.77629, 35.22782]]}
+  # North of David Street and west of the old Cardo, outside the walls until Agrippa's wall of 41 to 44, with quarries
+  # and tombs. Aelia Capitolina's forum and the Holy Sepulchre took much of it.
+  - {name: Christian Quarter, style: old, levels: [[-1000, 0], [-40, 0.05], [44, 0.3], [70, 0.3], [71, 0], [135, 0.35], [300, 0.5], [614, 0.35], [700, 0.6], [1009, 0.5], [1099, 0.75], [1187, 0.7], [1219, 0.5], [1260, 0.35], [1350, 0.6], [1500, 0.55], [1600, 0.75], [1850, 0.85], [2000, 0.85]],
+     area: [[31.77666, 35.22758], [31.77807, 35.22588], [31.77831, 35.22584], [31.77841, 35.22569], [31.77891, 35.22614], [31.77922, 35.22586], [31.77931, 35.22601], [31.77965, 35.22683], [31.77996, 35.22746], [31.77966, 35.22775], [31.78022, 35.22840], [31.78098, 35.22950], [31.78129, 35.22990], [31.78161, 35.23028], [31.78160, 35.23060], [31.78000, 35.23100], [31.77850, 35.23120], [31.77700, 35.23130], [31.77685, 35.23000], [31.77670, 35.22850]]}
+  # North of the Temple Mount: by the Antonia from Hasmonean times, and the new quarter of Bezetha from the 1st century.
+  - {name: Muslim Quarter, style: old, levels: [[-200, 0.05], [-40, 0.2], [44, 0.45], [70, 0.45], [71, 0], [135, 0.3], [300, 0.45], [614, 0.3], [700, 0.55], [1033, 0.5], [1099, 0.7], [1187, 0.65], [1219, 0.45], [1260, 0.35], [1350, 0.65], [1500, 0.55], [1600, 0.75], [1850, 0.85], [2000, 0.85]],
+     area: [[31.78161, 35.23028], [31.78194, 35.23077], [31.78231, 35.23105], [31.78258, 35.23159], [31.78249, 35.23218], [31.78270, 35.23254], [31.78282, 35.23306], [31.78323, 35.23469], [31.78339, 35.23502], [31.78375, 35.23676], [31.78226, 35.23691], [31.78138, 35.23692], [31.78030, 35.23706], [31.78003, 35.23370], [31.77849, 35.23407], [31.77722, 35.23431], [31.77720, 35.23330], [31.77700, 35.23130], [31.77850, 35.23120], [31.78000, 35.23100], [31.78160, 35.23060]]}
+  # Between the town over the spring and the Temple Mount.
+  - {name: Ophel, style: old, levels: [[-950, 0.15], [-701, 0.4], [-586, 0], [-445, 0.1], [-20, 0.45], [70, 0.45], [71, 0], [440, 0.3], [700, 0.3], [1033, 0], [1950, 0]],
+     area: [[31.77558, 35.23567], [31.77583, 35.23580], [31.77608, 35.23756], [31.77520, 35.23720], [31.77478, 35.23660], [31.77485, 35.23567], [31.77505, 35.23577]]}
+  # The town over the Gihon spring, the City of David of the Bible, on the narrow ridge south of the Temple Mount.
+  - {name: City of David, style: old, levels: [[-1799, 0.3], [-1550, 0.12], [-1400, 0.3], [-1000, 0.4], [-800, 0.55], [-701, 0.7], [-586, 0], [-538, 0.05], [-445, 0.3], [-200, 0.45], [-100, 0.6], [70, 0.6], [71, 0], [300, 0.05], [440, 0.45], [614, 0.3], [700, 0.4], [1033, 0.05], [1100, 0], [1950, 0]],
+     area: [[31.77117, 35.23434], [31.77054, 35.23452], [31.77000, 35.23501], [31.77029, 35.23520], [31.77084, 35.23585], [31.77201, 35.23666], [31.77381, 35.23700], [31.77478, 35.23660], [31.77485, 35.23567], [31.77478, 35.23510], [31.77383, 35.23495], [31.77257, 35.23466]]}
+  # The Tyropoeon valley and the Lower City between the two hills, south of today's walls.
+  - {name: Lower City, style: old, levels: [[-750, 0.1], [-701, 0.5], [-586, 0], [-445, 0.05], [-140, 0.4], [-20, 0.7], [70, 0.7], [71, 0], [440, 0.4], [700, 0.4], [1033, 0.02], [1100, 0], [1950, 0]],
+     area: [[31.77474, 35.23355], [31.77505, 35.23460], [31.77480, 35.23505], [31.77300, 35.23460], [31.77150, 35.23430], [31.77050, 35.23410], [31.77000, 35.23330], [31.77200, 35.23330], [31.77340, 35.23229], [31.77428, 35.23324]]}
+  # Mount Zion outside today's walls, inside the city from the Iron Age until 70 and again under Eudocia's wall.
+  - {name: Mount Zion, style: old, levels: [[-750, 0.05], [-701, 0.35], [-586, 0], [-140, 0.25], [-20, 0.55], [70, 0.55], [71, 0], [135, 0.05], [300, 0.1], [440, 0.45], [614, 0.25], [700, 0.4], [1033, 0.08], [1100, 0.05], [1850, 0.08], [2000, 0.08]],
+     area: [[31.77291, 35.22774], [31.77290, 35.22950], [31.77282, 35.22974], [31.77294, 35.23077], [31.77306, 35.23100], [31.77315, 35.23150], [31.77323, 35.23148], [31.77340, 35.23229], [31.77200, 35.23330], [31.77000, 35.23330], [31.76990, 35.23200], [31.77010, 35.23000], [31.77060, 35.22850], [31.77150, 35.22770]]}
+  # Cemeteries. On the Mount of Olives Jews have buried their dead since antiquity, most of the graves are from the
+  # last five centuries. The Muslim cemeteries lie along the east wall of the Haram and at Mamilla.
+  - {name: Mount of Olives cemetery, style: graves, lot: 22, levels: [[-900, 0.03], [1500, 0.12], [1850, 0.35], [1948, 0.6], [2000, 0.75]],
+     area: [[31.77738, 35.23885], [31.77733, 35.23899], [31.77680, 35.23890], [31.77672, 35.23908], [31.77613, 35.23938], [31.77591, 35.23920], [31.77549, 35.23961], [31.77454, 35.23950], [31.77480, 35.23980], [31.77459, 35.24001], [31.77455, 35.24059], [31.77403, 35.24060], [31.77384, 35.24077], [31.77385, 35.24188], [31.77354, 35.24173], [31.77346, 35.24093], [31.77334, 35.24120], [31.77290, 35.24318], [31.77228, 35.24483], [31.77281, 35.24521], [31.77308, 35.24519], [31.77299, 35.24586], [31.77268, 35.24637], [31.77283, 35.24672], [31.77322, 35.24686], [31.77356, 35.24680], [31.77356, 35.24706], [31.77399, 35.24740], [31.77432, 35.24709], [31.77517, 35.24680], [31.77525, 35.24647], [31.77580, 35.24692], [31.77583, 35.24608], [31.77532, 35.24565], [31.77555, 35.24460], [31.77511, 35.24462], [31.77550, 35.24247], [31.77564, 35.24236], [31.77626, 35.24285], [31.77689, 35.24304], [31.77718, 35.24258], [31.77744, 35.24150], [31.77868, 35.24168], [31.77873, 35.24155], [31.77848, 35.24126], [31.77796, 35.24105], [31.77776, 35.24119], [31.77764, 35.24095], [31.77731, 35.24003], [31.77819, 35.23984], [31.77820, 35.23964], [31.77802, 35.23961], [31.77777, 35.23916]]}
+  - {name: Bab al-Rahma cemetery, style: tombs, levels: [[700, 0.05], [1200, 0.2], [1900, 0.35], [2000, 0.45]],
+     area: [[31.77640, 35.23770], [31.78020, 35.23722], [31.78130, 35.23708], [31.78135, 35.23745], [31.77650, 35.23800]]}
+  - {name: Mamilla cemetery, style: tombs, levels: [[1100, 0.03], [1300, 0.12], [1500, 0.2], [1900, 0.3], [1948, 0.3], [1955, 0.12], [2000, 0.12]],
+     area: [[31.77815, 35.21948], [31.77777, 35.21960], [31.77702, 35.22030], [31.77791, 35.22197], [31.77820, 35.22204], [31.77837, 35.22172], [31.77902, 35.22132], [31.77931, 35.22073], [31.77917, 35.22047], [31.77873, 35.22028], [31.77878, 35.22004], [31.77862, 35.21951]]}
+  # The first quarters outside the walls, from the 1860s. Their houses of today take their years from `later` below;
+  # these are the houses that are gone.
+  - {name: Mishkenot Sha'ananim and Yemin Moshe, style: modern, levels: [[1860, 0], [1862, 0.3], [1892, 0.4], [1900, 0.6]],
+     area: [[31.77060, 35.22470], [31.77180, 35.22520], [31.77320, 35.22560], [31.77380, 35.22640], [31.77250, 35.22660], [31.77100, 35.22600]]}
+  - {name: Russian Compound and Jaffa Road, style: modern, levels: [[1860, 0], [1870, 0.2], [1885, 0.4], [1900, 0.55]],
+     area: [[31.78000, 35.22100], [31.78180, 35.21800], [31.78360, 35.21900], [31.78250, 35.22300], [31.78150, 35.22550], [31.77990, 35.22480]]}
+  - {name: Mea Shearim and the quarters north of Jaffa Road, style: modern, levels: [[1869, 0], [1880, 0.25], [1900, 0.55]],
+     area: [[31.78400, 35.21700], [31.78700, 35.21600], [31.79000, 35.21900], [31.78950, 35.22400], [31.78650, 35.22550], [31.78400, 35.22300]]}
+  - {name: Musrara and Sheikh Jarrah, style: modern, levels: [[1865, 0], [1890, 0.15], [1900, 0.3]],
+     area: [[31.78380, 35.22650], [31.78600, 35.22700], [31.79300, 35.23000], [31.79500, 35.23400], [31.79000, 35.23450], [31.78600, 35.23100], [31.78400, 35.22900]]}
+  - {name: German Colony, style: modern, levels: [[1873, 0], [1885, 0.3], [1900, 0.45]],
+     area: [[31.76150, 35.21900], [31.76600, 35.21950], [31.76750, 35.22050], [31.76500, 35.22150], [31.76100, 35.22100]]}
+
+# Villages around the city, at the places that still have their names, with the share of their lots built on in each
+# year. Most are older than any record. Their sizes, and all shares, are guesses. Several were emptied in 1948; their
+# houses are drawn as standing until then, though many stand today.
+villages:
+  - {name: Silwan, at: [31.77050, 35.23900], radius: 230, levels: [[1100, 0.08], [1500, 0.15], [1870, 0.25], [1945, 0.4]]}
+  - {name: At-Tur, at: [31.77880, 35.24620], radius: 230, levels: [[600, 0.08], [1500, 0.15], [1900, 0.28], [1945, 0.38]]}
+  - {name: Al-Eizariya, at: [31.77140, 35.26100], radius: 280, levels: [[-500, 0.08], [300, 0.18], [1500, 0.15], [1900, 0.25], [1945, 0.35]]}
+  - {name: Abu Dis, at: [31.76200, 35.26450], radius: 300, levels: [[900, 0.06], [1500, 0.14], [1900, 0.25], [1945, 0.33]]}
+  - {name: Lifta, at: [31.79530, 35.19580], radius: 200, levels: [[-900, 0.06], [700, 0.15], [1596, 0.25], [1900, 0.35], [1948, 0.38], [1949, 0.26], [2000, 0.26]]}
+  - {name: Deir Yassin, at: [31.78640, 35.17880], radius: 180, levels: [[1500, 0.1], [1900, 0.25], [1948, 0.32], [1949, 0]]}
+  - {name: Ein Karem, at: [31.76840, 35.16130], radius: 320, levels: [[500, 0.08], [1500, 0.18], [1900, 0.3], [1945, 0.38]]}
+  - {name: Al-Maliha, at: [31.75100, 35.18700], radius: 220, levels: [[1500, 0.12], [1900, 0.25], [1948, 0.3], [1949, 0.15]]}
+  - {name: Beit Safafa, at: [31.74750, 35.19950], radius: 230, levels: [[1500, 0.12], [1900, 0.22], [1945, 0.3]]}
+  - {name: Sharafat, at: [31.74080, 35.19350], radius: 130, levels: [[1500, 0.1], [1945, 0.22]]}
+  - {name: Beit Jala, at: [31.71530, 35.18750], radius: 380, levels: [[500, 0.08], [1500, 0.18], [1900, 0.32], [1945, 0.4]]}
+  - {name: Bethlehem, at: [31.70450, 35.20500], radius: 520, levels: [[-1000, 0.06], [0, 0.2], [330, 0.3], [1500, 0.3], [1900, 0.45], [1945, 0.52]]}
+  - {name: Beit Sahour, at: [31.70200, 35.22500], radius: 320, levels: [[1500, 0.1], [1900, 0.28], [1945, 0.34]]}
+  - {name: Sur Baher, at: [31.74100, 35.22950], radius: 260, levels: [[1500, 0.1], [1900, 0.22], [1945, 0.3]]}
+  - {name: Umm Tuba, at: [31.72900, 35.24300], radius: 160, levels: [[1500, 0.1], [1945, 0.22]]}
+  - {name: Issawiya, at: [31.79250, 35.25450], radius: 200, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.28]]}
+  - {name: Shuafat, at: [31.81300, 35.22850], radius: 230, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.28]]}
+  - {name: Beit Hanina, at: [31.83350, 35.21750], radius: 260, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.28]]}
+  - {name: Anata, at: [31.81080, 35.26060], radius: 230, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.28]]}
+  - {name: Al-Jib, at: [31.84720, 35.18430], radius: 260, levels: [[-1200, 0.08], [-500, 0.15], [1500, 0.15], [1900, 0.25], [1945, 0.3]]}
+  - {name: Nabi Samwil, at: [31.83270, 35.18100], radius: 120, levels: [[1150, 0.08], [1900, 0.2], [1945, 0.22], [1971, 0.08]]}
+  - {name: Beit Iksa, at: [31.81300, 35.16700], radius: 220, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.26]]}
+  - {name: Qalunya, at: [31.79720, 35.16520], radius: 200, levels: [[1500, 0.1], [1900, 0.22], [1948, 0.28], [1949, 0]]}
+  - {name: Beit Surik, at: [31.82380, 35.15630], radius: 220, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.26]]}
+  - {name: Al-Walaja, at: [31.73680, 35.16550], radius: 220, levels: [[1500, 0.1], [1900, 0.22], [1948, 0.28], [1949, 0]]}
+  - {name: Artas, at: [31.69200, 35.18800], radius: 180, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.25]]}
+  - {name: Hizma, at: [31.83600, 35.26200], radius: 220, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.26]]}
+  - {name: Ar-Ram, at: [31.85000, 35.23300], radius: 230, levels: [[1500, 0.1], [1900, 0.2], [1945, 0.26]]}
+
+# The ground with houses by each year, for today's buildings. The first is the Old City. Outside it the circles are drawn
+# by hand from the growth of the city that historians describe and are approximate; after 1975 satellites say when the
+# ground was built on.
+later:
+  - year: 1860
+    areas:
+      - [[31.77608, 35.23756], [31.78138, 35.23692], [31.78375, 35.23676], [31.78339, 35.23502], [31.78282, 35.23306], [31.78249, 35.23218], [31.78258, 35.23159], [31.78161, 35.23028], [31.78022, 35.22840], [31.77966, 35.22775], [31.77965, 35.22683], [31.77922, 35.22586], [31.77807, 35.22588], [31.77666, 35.22758], [31.77553, 35.22785], [31.77291, 35.22774], [31.77290, 35.22950], [31.77294, 35.23077], [31.77340, 35.23229], [31.77428, 35.23324], [31.77474, 35.23355], [31.77505, 35.23577]]
+  - year: 1900
+    circles:
+      - {at: [31.77200, 35.22560], radius: 180}
+      - {at: [31.78150, 35.22250], radius: 330}
+      - {at: [31.78700, 35.22100], radius: 420}
+      - {at: [31.78500, 35.22800], radius: 220}
+      - {at: [31.79000, 35.23200], radius: 260}
+      - {at: [31.76400, 35.22050], radius: 260}
+      - {at: [31.78600, 35.21300], radius: 250}
+      - {at: [31.77050, 35.23900], radius: 220}
+  - year: 1948
+    circles:
+      - {at: [31.77400, 35.21300], radius: 520}
+      - {at: [31.76800, 35.21700], radius: 420}
+      - {at: [31.76200, 35.21000], radius: 480}
+      - {at: [31.75600, 35.22100], radius: 450}
+      - {at: [31.74900, 35.22500], radius: 380}
+      - {at: [31.78000, 35.19000], radius: 450}
+      - {at: [31.79200, 35.20500], radius: 420}
+      - {at: [31.79100, 35.21700], radius: 460}
+      - {at: [31.78800, 35.23500], radius: 380}
+      - {at: [31.79400, 35.24400], radius: 300}
+      - {at: [31.76600, 35.23300], radius: 260}
+      - {at: [31.75400, 35.23700], radius: 220}
+  - year: 1967
+    circles:
+      - {at: [31.76500, 35.17600], radius: 700}
+      - {at: [31.77300, 35.19800], radius: 450}
+      - {at: [31.75700, 35.20300], radius: 500}
+      - {at: [31.78900, 35.18800], radius: 550}
+      - {at: [31.80000, 35.20800], radius: 500}
+      - {at: [31.80800, 35.22600], radius: 450}
+      - {at: [31.82800, 35.21800], radius: 450}
+      - {at: [31.75800, 35.24300], radius: 450}
+      - {at: [31.77300, 35.24400], radius: 420}
+
+# Quarters built by their owners from the 1960s on, many without a permit: blocks of rough concrete or stone, two to six
+# storeys, in East Jerusalem, around Bethlehem and in the towns beyond the barrier.
+crowded:
+  - [[31.76700, 35.23700], [31.77200, 35.24700], [31.76000, 35.25000], [31.74800, 35.24700], [31.74500, 35.23500], [31.75800, 35.23300]]
+  - [[31.79000, 35.24800], [31.79700, 35.24900], [31.79800, 35.26000], [31.79000, 35.26000]]
+  - [[31.80000, 35.22300], [31.84500, 35.21000], [31.86000, 35.23500], [31.83000, 35.25000], [31.80800, 35.23800]]
+  - [[31.75500, 35.25500], [31.78000, 35.25500], [31.78000, 35.27500], [31.75500, 35.27500]]
+  - [[31.69000, 35.17500], [31.72200, 35.17500], [31.72300, 35.23500], [31.69000, 35.23500]]
+  - [[31.80300, 35.25200], [31.82000, 35.25200], [31.82000, 35.27500], [31.80300, 35.27500]]
+
+# Grounds without ordinary houses in the years they were kept open: paved, or bare earth unless `paved` is false.
+squares:
+  # The plaza before the Western Wall, cleared in June 1967.
+  - {name: Western Wall Plaza, from: 1967, to: now, area: [[31.77720, 35.23325], [31.77716, 35.23430], [31.77600, 35.23455], [31.77577, 35.23402], [31.77596, 35.23361], [31.77673, 35.23349]]}
+  # The esplanade of the Temple Mount / Haram al-Sharif: the courts of the Temple and, from the 7th century, paving
+  # and trees around the Dome of the Rock. Before Herod the mount is drawn smaller.
+  - {name: Temple Mount before Herod, from: -950, to: -19, area: [[31.77690, 35.23470], [31.77690, 35.23735], [31.77915, 35.23735], [31.77915, 35.23470]]}
+  - {name: Temple Mount, from: -19, to: now, area: [[31.77566, 35.23466], [31.77608, 35.23752], [31.78026, 35.23706], [31.78001, 35.23372], [31.77849, 35.23407], [31.77722, 35.23431]]}
+  # The forum of Aelia Capitolina, where the Holy Sepulchre was built. Its size is an estimate.
+  - {name: Forum of Aelia Capitolina, from: 135, to: 330, area: [[31.77850, 35.22960], [31.77860, 35.23060], [31.77760, 35.23070], [31.77750, 35.22970]]}
+  # The square inside the Damascus Gate, with a column, shown on the Madaba map.
+  - {name: Square inside the Damascus Gate, from: 135, to: 1000, area: [[31.78150, 35.23020], [31.78150, 35.23080], [31.78100, 35.23090], [31.78090, 35.23030]]}
+  # The ground before the Jaffa Gate, where the wall was opened in 1898.
+  - {name: Square before the Jaffa Gate, from: 1898, to: now, area: [[31.77700, 35.22710], [31.77730, 35.22760], [31.77680, 35.22800], [31.77650, 35.22760]]}
+  # The strip between the lines of 1949 to 1967 around the Old City: ruins, mines and barbed wire.
+  - {name: No man's land by the Old City, paved: false, from: 1948, to: 1968, area: [[31.77950, 35.22520], [31.78200, 35.22780], [31.78400, 35.22950], [31.78470, 35.22880], [31.78240, 35.22650], [31.77980, 35.22460]]}
+  - {name: No man's land on Mount Zion, paved: false, from: 1948, to: 1968, area: [[31.77230, 35.22560], [31.77420, 35.22650], [31.77560, 35.22740], [31.77540, 35.22700], [31.77380, 35.22590], [31.77260, 35.22520]]}
+
+# Gardens with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Garden of Gethsemane, spread: 60, from: 300, to: now, area: [[31.77980, 35.23940], [31.77985, 35.23995], [31.77940, 35.24000], [31.77935, 35.23945]]}
+  - {name: Trees of the Haram, spread: 260, from: 1300, to: now, area: [[31.77950, 35.23400], [31.77990, 35.23400], [31.78015, 35.23690], [31.77900, 35.23700], [31.77880, 35.23620], [31.77920, 35.23560], [31.77900, 35.23430]]}
+  - {name: Trees of the Haram, spread: 300, from: 1300, to: now, area: [[31.77720, 35.23620], [31.77880, 35.23620], [31.77890, 35.23700], [31.77650, 35.23730], [31.77640, 35.23660]]}
+  - {name: Gardens of the Armenian convent, spread: 120, from: 1300, to: now, area: [[31.77330, 35.22800], [31.77420, 35.22800], [31.77430, 35.22880], [31.77340, 35.22890]]}
+
+# Streets that are gone. Houses keep off them.
+streets:
+  # The colonnaded main street of Aelia Capitolina from the Damascus Gate south, carried on to Mount Zion under
+  # Justinian. Shops took its sides in the Middle Ages, and today's lanes keep its line.
+  - {name: Cardo, from: 135, to: 1000, width: 22, surface: stone, points: [[31.78150, 35.23040], [31.78000, 35.23085], [31.77850, 35.23112], [31.77700, 35.23125], [31.77550, 35.23125], [31.77400, 35.23110]]}
+  - {name: Eastern Cardo, from: 135, to: 1000, width: 14, surface: stone, points: [[31.78150, 35.23060], [31.78000, 35.23180], [31.77850, 35.23280], [31.77720, 35.23330], [31.77600, 35.23380]]}
+  # The street along the foot of the Temple Mount's western wall, under Robinson's Arch, and the stepped street from
+  # the Siloam pool up the Tyropoeon, both of the 1st century.
+  - {name: Street along the Western Wall, from: -10, to: 70, width: 10, surface: stone, points: [[31.77720, 35.23410], [31.77640, 35.23430], [31.77570, 35.23452]]}
+  - {name: Stepped street, from: 20, to: 70, width: 8, surface: stone, points: [[31.77070, 35.23480], [31.77200, 35.23440], [31.77350, 35.23420], [31.77480, 35.23440], [31.77565, 35.23455]]}
+
+# Names on the map.
+quarters:
+  - {name: Mount of Olives, at: [31.77850, 35.24350], kind: hill, from: -1799, to: now}
+  - {name: Mount Scopus, at: [31.79350, 35.24300], kind: hill, from: -1799, to: now}
+  - {name: Mount Zion, at: [31.77120, 35.22950], kind: hill, from: -140, to: now}
+  - {name: Kidron Valley, at: [31.77450, 35.23800], kind: hill, from: -1799, to: now}
+  - {name: Hinnom Valley, at: [31.77050, 35.22700], kind: hill, from: -1799, to: now}
+  - {name: Gihon Spring, at: [31.77310, 35.23700], kind: water, from: -1799, to: now}
+  - {name: Pool of Siloam, at: [31.77040, 35.23490], kind: water, from: -701, to: 70}
+  - {name: Sultan's Pool, at: [31.77230, 35.22680], kind: water, from: 1176, to: 1940}
+  - {name: Pools of Solomon, at: [31.68950, 35.17450], kind: water, from: -100, to: now}
+  - {name: City of David, at: [31.77250, 35.23570], kind: quarter, from: -1799, to: now}
+  - {name: Ophel, at: [31.77540, 35.23640], kind: quarter, from: -950, to: now}
+  - {name: Upper City, at: [31.77450, 35.23050], kind: quarter, from: -140, to: 70}
+  - {name: Lower City, at: [31.77300, 35.23400], kind: quarter, from: -140, to: 70}
+  - {name: Bezetha, at: [31.78150, 35.23350], kind: quarter, from: -40, to: 70}
+  - {name: Old City, at: [31.77750, 35.23150], kind: quarter, from: 1540, to: now}
+  - {name: Christian Quarter, at: [31.77910, 35.22840], kind: quarter, from: 1840, to: now}
+  - {name: Muslim Quarter, at: [31.78100, 35.23350], kind: quarter, from: 1840, to: now}
+  - {name: Jewish Quarter, at: [31.77520, 35.23250], kind: quarter, from: 1840, to: now}
+  - {name: Armenian Quarter, at: [31.77450, 35.22880], kind: quarter, from: 1840, to: now}
+  - {name: Mughrabi Quarter, at: [31.77640, 35.23380], kind: quarter, from: 1193, to: 1967}
+  - {name: Silwan, at: [31.77050, 35.23900], kind: quarter, from: 1100, to: now}
+  - {name: At-Tur, at: [31.77880, 35.24620], kind: quarter, from: 600, to: now}
+  - {name: Mishkenot Sha'ananim, at: [31.77100, 35.22520], kind: quarter, from: 1860, to: now}
+  - {name: Mea Shearim, at: [31.78750, 35.22200], kind: quarter, from: 1874, to: now}
+  - {name: German Colony, at: [31.76350, 35.22000], kind: quarter, from: 1873, to: now}
+  - {name: American Colony, at: [31.79080, 35.23150], kind: quarter, from: 1881, to: now}
+  - {name: Sheikh Jarrah, at: [31.79400, 35.23400], kind: quarter, from: 1865, to: now}
+  - {name: Musrara, at: [31.78450, 35.22750], kind: quarter, from: 1890, to: now}
+  - {name: Wadi al-Joz, at: [31.78800, 35.23800], kind: quarter, from: 1900, to: now}
+  - {name: Abu Tor, at: [31.76550, 35.23200], kind: quarter, from: 1890, to: now}
+  - {name: Rehavia, at: [31.77300, 35.21300], kind: quarter, from: 1924, to: now}
+  - {name: Talbiya, at: [31.76900, 35.21800], kind: quarter, from: 1924, to: now}
+  - {name: Katamon, at: [31.76200, 35.20900], kind: quarter, from: 1924, to: now}
+  - {name: Baka, at: [31.75600, 35.22100], kind: quarter, from: 1920, to: now}
+  - {name: Talpiot, at: [31.74900, 35.22500], kind: quarter, from: 1922, to: now}
+  - {name: Beit HaKerem, at: [31.78000, 35.19000], kind: quarter, from: 1923, to: now}
+  - {name: Romema, at: [31.79200, 35.20500], kind: quarter, from: 1921, to: now}
+  - {name: Kiryat HaYovel, at: [31.76500, 35.17600], kind: quarter, from: 1952, to: now}
+  - {name: Givat Ram, at: [31.77300, 35.19800], kind: quarter, from: 1953, to: now}
+  - {name: French Hill, at: [31.80300, 35.24300], kind: quarter, from: 1969, to: now}
+  - {name: Ramot, at: [31.81700, 35.19800], kind: quarter, from: 1974, to: now}
+  - {name: Gilo, at: [31.73700, 35.18500], kind: quarter, from: 1971, to: now}
+  - {name: East Talpiot, at: [31.74900, 35.24000], kind: quarter, from: 1973, to: now}
+  - {name: Pisgat Ze'ev, at: [31.82700, 35.23700], kind: quarter, from: 1982, to: now}
+  - {name: Har Homa, at: [31.72400, 35.21800], kind: quarter, from: 1997, to: now}
+  - {name: Ramat Shlomo, at: [31.80900, 35.21600], kind: quarter, from: 1995, to: now}
+  - {name: Ma'ale Adumim, at: [31.77800, 35.30200], kind: quarter, from: 1975, to: now}
+  - {name: Mevaseret Zion, at: [31.80300, 35.15200], kind: quarter, from: 1956, to: now}
+  - {name: Beit Hanina, at: [31.83350, 35.21750], kind: quarter, from: 1500, to: now}
+  - {name: Shuafat, at: [31.81300, 35.22850], kind: quarter, from: 1500, to: now}
+  - {name: Issawiya, at: [31.79250, 35.25450], kind: quarter, from: 1500, to: now}
+  - {name: Ras al-Amud, at: [31.76800, 35.24300], kind: quarter, from: 1950, to: now}
+  - {name: Jabal Mukaber, at: [31.75600, 35.24300], kind: quarter, from: 1950, to: now}
+  - {name: Sur Baher, at: [31.74100, 35.22950], kind: quarter, from: 1500, to: now}
+  - {name: Beit Safafa, at: [31.74750, 35.19950], kind: quarter, from: 1500, to: now}
+  - {name: Al-Eizariya, at: [31.77140, 35.26100], kind: quarter, from: 300, to: now}
+  - {name: Abu Dis, at: [31.76200, 35.26450], kind: quarter, from: 900, to: now}
+  - {name: Lifta, at: [31.79530, 35.19580], kind: quarter, from: 700, to: now}
+  - {name: Deir Yassin, at: [31.78640, 35.17880], kind: quarter, from: 1500, to: 1949}
+  - {name: Ein Karem, at: [31.76840, 35.16130], kind: quarter, from: 500, to: now}
+  - {name: Bethlehem, at: [31.70450, 35.20500], kind: quarter, from: -1000, to: now}
+  - {name: Beit Jala, at: [31.71530, 35.18750], kind: quarter, from: 500, to: now}
+  - {name: Beit Sahour, at: [31.70200, 35.22500], kind: quarter, from: 1500, to: now}
+  - {name: Al-Jib, at: [31.84720, 35.18430], kind: quarter, from: -1200, to: now}

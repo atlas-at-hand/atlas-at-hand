@@ -1,0 +1,371 @@
+# Where the town was built up and when, its waters, fires, gardens, walls and bridges. Places are latitude and longitude.
+# Everything here is drawn by hand from general knowledge of published maps and from today's streets, and is
+# approximate: the edges of the town to some hundreds of metres, the fills to about a hundred, and the old shores before
+# the 17th century more roughly still.
+
+# The old town, Slotsholmen, Christianshavn, Nyhavn and Frederiksstaden, where bridges without a year of their own are of
+# the 18th and 19th centuries (st_petersburg/bridges.py).
+old: [[55.6790, 12.5640], [55.6850, 12.5730], [55.6870, 12.5800], [55.6880, 12.5960], [55.6820, 12.6020], [55.6760, 12.6080], [55.6700, 12.6010],
+      [55.6680, 12.5880], [55.6700, 12.5780], [55.6745, 12.5680]]
+
+# Parts of the town where most houses of today without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (modern.py).
+eras:
+  # The medieval town inside the old walls, burned in 1728 and 1795 and rebuilt in brick after each fire.
+  - area: [[55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6840, 12.5780], [55.6822, 12.5830], [55.6805, 12.5850],
+           [55.6772, 12.5840], [55.6776, 12.5800], [55.6770, 12.5760]]
+    years: [[1600, 1728, 0.06], [1730, 1795, 0.3], [1796, 1850, 0.34], [1850, 1914, 0.18]]
+  # Slotsholmen and Frederiksholm.
+  - area: [[55.6779, 12.5770], [55.6770, 12.5840], [55.6752, 12.5870], [55.6720, 12.5800], [55.6705, 12.5785], [55.6740, 12.5700], [55.6765, 12.5740]]
+    years: [[1680, 1800, 0.3], [1800, 1900, 0.35], [1900, 1940, 0.15]]
+  # Christianshavn inside its ramparts.
+  - area: [[55.6750, 12.5850], [55.6705, 12.5820], [55.6690, 12.5880], [55.6690, 12.5960], [55.6720, 12.6010], [55.6765, 12.5980], [55.6775, 12.5930]]
+    years: [[1630, 1728, 0.12], [1728, 1850, 0.45], [1850, 1914, 0.2]]
+  # Nyboder, the navy's rows of yellow houses.
+  - area: [[55.6888, 12.5833], [55.6912, 12.5878], [55.6890, 12.5905], [55.6863, 12.5862]]
+    years: [[1631, 1700, 0.15], [1755, 1800, 0.35], [1850, 1890, 0.45]]
+  # The barracks, storehouses and church inside the Kastellet.
+  - area: [[55.6880, 12.5915], [55.6905, 12.5895], [55.6935, 12.5935], [55.6925, 12.5985], [55.6895, 12.5990]]
+    years: [[1664, 1710, 0.4], [1710, 1800, 0.4], [1800, 1900, 0.2]]
+  # The new town of Christian IV and Frederiksstaden, between Kongens Nytorv, Rosenborg and the Kastellet.
+  - area: [[55.6805, 12.5850], [55.6840, 12.5780], [55.6865, 12.5800], [55.6880, 12.5960], [55.6860, 12.5970], [55.6795, 12.5940]]
+    years: [[1660, 1750, 0.15], [1750, 1800, 0.35], [1800, 1914, 0.35]]
+  # The bridge quarters, built up from the 1850s on the old glacis and the fields beyond the lakes.
+  - area: [[55.6720, 12.5500], [55.6800, 12.5400], [55.6950, 12.5400], [55.7050, 12.5600], [55.7100, 12.5850], [55.6960, 12.5900],
+           [55.6880, 12.5700], [55.6800, 12.5600], [55.6740, 12.5640]]
+    years: [[1855, 1914, 0.68], [1914, 1940, 0.17]]
+  # The inner part of Frederiksberg.
+  - area: [[55.6720, 12.5300], [55.6820, 12.5250], [55.6870, 12.5400], [55.6800, 12.5400], [55.6720, 12.5500]]
+    years: [[1860, 1914, 0.55], [1914, 1940, 0.25]]
+  # Amagerbro and Islands Brygge.
+  - area: [[55.6690, 12.5880], [55.6690, 12.6060], [55.6620, 12.6120], [55.6560, 12.5950], [55.6560, 12.5750], [55.6640, 12.5730]]
+    years: [[1880, 1914, 0.5], [1914, 1940, 0.25]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  # Two settlements of the 11th century, found by excavation: one in the west of the later town, by Mikkel Bryggers
+  # Gade, and one by the harbour at Højbro Plads.
+  - year: 1050
+    areas:
+      - [[55.6773, 12.5690], [55.6779, 12.5712], [55.6771, 12.5722], [55.6765, 12.5700]]
+      - [[55.6792, 12.5785], [55.6795, 12.5808], [55.6787, 12.5815], [55.6784, 12.5792]]
+  - year: 1200
+    areas:
+      - [[55.6772, 12.5680], [55.6790, 12.5690], [55.6800, 12.5740], [55.6798, 12.5800], [55.6795, 12.5835], [55.6786, 12.5830], [55.6784, 12.5775],
+         [55.6778, 12.5740], [55.6768, 12.5700]]
+  # The town inside its walls.
+  - year: 1350
+    areas:
+      - [[55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6832, 12.5780], [55.6820, 12.5820], [55.6805, 12.5848], [55.6772, 12.5838],
+         [55.6776, 12.5800], [55.6770, 12.5760]]
+  # The quarters by the harbour on the land won from it, and Bremerholm.
+  - year: 1550
+    areas:
+      - [[55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6840, 12.5780], [55.6822, 12.5830], [55.6805, 12.5850], [55.6772, 12.5850],
+         [55.6768, 12.5800], [55.6755, 12.5745], [55.6745, 12.5700]]
+  # Christian IV's town: Christianshavn, the new town around Rosenborg and Nyboder.
+  - year: 1640
+    areas:
+      - [[55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6850, 12.5740], [55.6865, 12.5800], [55.6900, 12.5870], [55.6880, 12.5905],
+         [55.6830, 12.5880], [55.6805, 12.5870], [55.6772, 12.5850], [55.6768, 12.5800], [55.6755, 12.5745], [55.6745, 12.5700]]
+      - [[55.6750, 12.5850], [55.6720, 12.5830], [55.6705, 12.5860], [55.6720, 12.5920], [55.6745, 12.5935], [55.6762, 12.5905]]
+  - year: 1700
+    areas:
+      - [[55.6745, 12.5700], [55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6850, 12.5740], [55.6865, 12.5800], [55.6900, 12.5870],
+         [55.6880, 12.5905], [55.6840, 12.5915], [55.6800, 12.5935], [55.6772, 12.5850], [55.6735, 12.5810], [55.6705, 12.5785], [55.6725, 12.5720]]
+      - [[55.6750, 12.5850], [55.6705, 12.5820], [55.6692, 12.5880], [55.6700, 12.5960], [55.6735, 12.5985], [55.6768, 12.5960], [55.6772, 12.5900]]
+  # Frederiksstaden, laid out from 1749.
+  - year: 1770
+    areas:
+      - [[55.6745, 12.5700], [55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6850, 12.5740], [55.6865, 12.5800], [55.6905, 12.5875],
+         [55.6880, 12.5965], [55.6800, 12.5950], [55.6772, 12.5850], [55.6735, 12.5810], [55.6705, 12.5785], [55.6725, 12.5720]]
+      - [[55.6750, 12.5850], [55.6705, 12.5820], [55.6690, 12.5880], [55.6695, 12.5960], [55.6720, 12.6005], [55.6765, 12.5990], [55.6775, 12.5920]]
+  # Low houses, inns, tanneries and country houses along the roads beyond the gates, inside the demarcation line.
+  - year: 1800
+    areas:
+      - [[55.6745, 12.5640], [55.6720, 12.5560], [55.6725, 12.5520], [55.6745, 12.5600]]
+      - [[55.6880, 12.5620], [55.6905, 12.5560], [55.6920, 12.5580], [55.6895, 12.5650]]
+      - [[55.6930, 12.5770], [55.6965, 12.5760], [55.6970, 12.5790], [55.6935, 12.5800]]
+  # The first blocks of flats beyond the lakes after the demarcation line was lifted in 1852.
+  - year: 1865
+    areas:
+      - [[55.6745, 12.5640], [55.6710, 12.5520], [55.6735, 12.5460], [55.6770, 12.5560]]
+      - [[55.6865, 12.5650], [55.6900, 12.5530], [55.6935, 12.5560], [55.6900, 12.5680]]
+      - [[55.6915, 12.5780], [55.6975, 12.5740], [55.6990, 12.5800], [55.6935, 12.5830]]
+      - [[55.6800, 12.5600], [55.6830, 12.5540], [55.6855, 12.5600], [55.6820, 12.5650]]
+  # The bridge quarters fill up, and the ramparts' land inside the lakes is built on from the 1870s.
+  - year: 1890
+    areas:
+      - [[55.6745, 12.5640], [55.6700, 12.5480], [55.6740, 12.5380], [55.6790, 12.5450], [55.6800, 12.5600], [55.6850, 12.5620], [55.6880, 12.5500],
+         [55.6950, 12.5480], [55.6990, 12.5620], [55.7000, 12.5780], [55.6960, 12.5880], [55.6905, 12.5875], [55.6850, 12.5740], [55.6788, 12.5657]]
+      - [[55.6690, 12.5880], [55.6680, 12.5990], [55.6650, 12.6000], [55.6640, 12.5900]]
+  - year: 1914
+    areas:
+      - [[55.6745, 12.5640], [55.6680, 12.5450], [55.6620, 12.5420], [55.6680, 12.5250], [55.6800, 12.5200], [55.6880, 12.5300], [55.6980, 12.5350],
+         [55.7060, 12.5500], [55.7120, 12.5750], [55.7090, 12.5860], [55.6970, 12.5910], [55.6905, 12.5875], [55.6850, 12.5740], [55.6788, 12.5657]]
+      - [[55.6690, 12.5880], [55.6680, 12.6080], [55.6600, 12.6150], [55.6560, 12.6000], [55.6560, 12.5800], [55.6640, 12.5730]]
+  - year: 1935
+    areas:
+      - [[55.6745, 12.5640], [55.6600, 12.5450], [55.6520, 12.5350], [55.6600, 12.5100], [55.6800, 12.5050], [55.6950, 12.5100], [55.7100, 12.5300],
+         [55.7200, 12.5500], [55.7250, 12.5800], [55.7120, 12.5880], [55.6970, 12.5910], [55.6905, 12.5875], [55.6850, 12.5740], [55.6788, 12.5657]]
+      - [[55.6690, 12.5880], [55.6690, 12.6100], [55.6550, 12.6300], [55.6450, 12.6200], [55.6480, 12.5900], [55.6560, 12.5750], [55.6640, 12.5730]]
+
+# The villages, farms and inns around the town, with the share of their lots built on in each year, until the city
+# swallowed them. They are placed at the old centres that today's streets and churches keep; their sizes and years are estimates.
+villages:
+  - {name: Valby, at: [55.6625, 12.5110], radius: 260, levels: &village [[900, 0], [1000, 0.25], [1300, 0.35], [1660, 0.25], [1700, 0.35], [1880, 0.4], [1910, 0]]}
+  - {name: Vigerslev, at: [55.6565, 12.4950], radius: 180, levels: [[900, 0], [1000, 0.25], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1930, 0]]}
+  - {name: Solbjerg, at: [55.6790, 12.5330], radius: 200, levels: [[900, 0], [1000, 0.25], [1300, 0.3], [1600, 0.3], [1651, 0]]}
+  - {name: Ny Amager, at: [55.6790, 12.5330], radius: 220, levels: [[1651, 0], [1660, 0.35], [1697, 0.1], [1700, 0.3], [1860, 0.35], [1880, 0]]}
+  - {name: Serridslev, at: [55.7035, 12.5745], radius: 180, levels: [[900, 0], [1000, 0.25], [1300, 0.3], [1500, 0.3], [1560, 0]]}
+  - {name: Brønshøj, at: [55.7060, 12.4980], radius: 240, levels: *village}
+  - {name: Utterslev, at: [55.7140, 12.5100], radius: 180, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1930, 0]]}
+  - {name: Emdrup, at: [55.7290, 12.5420], radius: 180, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1935, 0]]}
+  - {name: Gentofte, at: [55.7520, 12.5510], radius: 220, levels: [[900, 0], [1000, 0.25], [1300, 0.3], [1700, 0.35], [1900, 0.35], [1930, 0]]}
+  - {name: Ordrup, at: [55.7640, 12.5750], radius: 200, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.35], [1890, 0.35], [1920, 0]]}
+  - {name: Vanløse, at: [55.6870, 12.4880], radius: 200, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1925, 0]]}
+  - {name: Rødovre, at: [55.6810, 12.4560], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1940, 0]]}
+  - {name: Husum, at: [55.7110, 12.4650], radius: 180, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1940, 0]]}
+  - {name: Hvidovre, at: [55.6450, 12.4720], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1940, 0]]}
+  - {name: Glostrup, at: [55.6650, 12.4030], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1945, 0]]}
+  - {name: Herlev, at: [55.7270, 12.4420], radius: 200, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1950, 0]]}
+  - {name: Gladsaxe, at: [55.7330, 12.4920], radius: 180, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.3], [1900, 0.35], [1945, 0]]}
+  - {name: Lyngby, at: [55.7710, 12.5050], radius: 240, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.35], [1880, 0.4], [1920, 0]]}
+  - {name: Sundbyvester, at: [55.6610, 12.5960], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.35], [1880, 0.35], [1905, 0]]}
+  - {name: Sundbyøster, at: [55.6625, 12.6160], radius: 200, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.35], [1880, 0.35], [1905, 0]]}
+  - {name: Tårnby, at: [55.6290, 12.6010], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1700, 0.35], [1900, 0.35], [1945, 0]]}
+  - {name: Kastrup, at: [55.6360, 12.6480], radius: 200, levels: [[1100, 0], [1200, 0.2], [1700, 0.3], [1900, 0.35], [1940, 0]]}
+  - {name: Store Magleby, at: [55.5920, 12.6080], radius: 220, levels: [[900, 0], [1000, 0.2], [1300, 0.3], [1521, 0.25], [1530, 0.4], [1900, 0.4], [1960, 0]]}
+  - {name: Dragør, at: [55.5940, 12.6700], radius: 220, levels: [[1300, 0], [1400, 0.2], [1600, 0.3], [1750, 0.45], [1900, 0.5], [1950, 0]]}
+  - {name: Hellerup, at: [55.7330, 12.5780], radius: 180, levels: [[1600, 0], [1700, 0.2], [1850, 0.3], [1890, 0]]}
+  - {name: Svanemøllen, at: [55.7160, 12.5800], radius: 120, levels: [[1700, 0], [1750, 0.25], [1880, 0.3], [1905, 0]]}
+
+# The fires and the bombardment, which end the houses in their areas. Most of an area was built again within `until`,
+# and `rebuilt` is the share of lots that were. The areas are estimates.
+fires:
+  # The fire of October 1728, from Vesterport across the north-west of the town: Vor Frue, Sankt Petri, the town hall and the university.
+  - {year: 1728, until: 1740, rebuilt: 0.9, area: [[55.6768, 12.5675], [55.6788, 12.5657], [55.6835, 12.5718], [55.6832, 12.5790], [55.6812, 12.5795], [55.6797, 12.5778],
+                                                     [55.6788, 12.5745], [55.6778, 12.5712]]}
+  # The fire of June 1795, from Gammelholm west to Nikolaj, Gammel Strand and the squares.
+  - {year: 1795, until: 1805, rebuilt: 0.9, area: [[55.6772, 12.5845], [55.6798, 12.5850], [55.6801, 12.5810], [55.6793, 12.5775], [55.6786, 12.5735], [55.6776, 12.5710],
+                                                     [55.6766, 12.5732], [55.6773, 12.5780], [55.6772, 12.5812]]}
+  # The British bombardment of September 1807, which burned the quarters around Vor Frue and Nørreport.
+  - {year: 1807, until: 1815, rebuilt: 0.85, area: [[55.6792, 12.5695], [55.6835, 12.5718], [55.6832, 12.5765], [55.6808, 12.5760], [55.6790, 12.5730]]}
+
+# From when houses were built of brick rather than half-timber, in parts of the town, and `share`, how many of them were
+# of brick in the two centuries before. Elsewhere from 1860.
+stone:
+  - {from: 1730, share: 0.25, area: [[55.6760, 12.5690], [55.6788, 12.5657], [55.6835, 12.5718], [55.6840, 12.5780], [55.6822, 12.5830], [55.6805, 12.5850],
+                                    [55.6772, 12.5850], [55.6768, 12.5800], [55.6755, 12.5745], [55.6745, 12.5700]]}
+  - {from: 1740, share: 0.4, area: [[55.6779, 12.5770], [55.6770, 12.5840], [55.6752, 12.5870], [55.6720, 12.5800], [55.6705, 12.5785], [55.6740, 12.5700], [55.6765, 12.5740]]}
+  - {from: 1750, share: 0.6, area: [[55.6805, 12.5850], [55.6840, 12.5780], [55.6865, 12.5800], [55.6880, 12.5960], [55.6860, 12.5970], [55.6795, 12.5940]]}
+  - {from: 1760, share: 0.3, area: [[55.6750, 12.5850], [55.6705, 12.5820], [55.6690, 12.5880], [55.6690, 12.5960], [55.6720, 12.6010], [55.6765, 12.5980], [55.6775, 12.5930]]}
+
+# Land of today that was water until a year: shores, quays and islands built out into the water. Areas that hold
+# today's water keep it, so an area may run out into the sea.
+fills:
+  # The beach in front of the first town, between Strøget and Kompagnistræde.
+  - {year: 1300, areas: [[[55.6768, 12.5680], [55.6773, 12.5715], [55.6782, 12.5745], [55.6784, 12.5775], [55.6786, 12.5800], [55.6790, 12.5830], [55.6795, 12.5848],
+                          [55.6785, 12.5848], [55.6779, 12.5810], [55.6776, 12.5780], [55.6772, 12.5755], [55.6762, 12.5730], [55.6757, 12.5700]]]}
+  # Down to Gammel Strand, the old shore, and the quays along Slotsholmen's channel.
+  - {year: 1550, areas: [[[55.6757, 12.5700], [55.6762, 12.5730], [55.6772, 12.5755], [55.6776, 12.5780], [55.6779, 12.5810], [55.6785, 12.5848], [55.6770, 12.5855],
+                          [55.6768, 12.5800], [55.6760, 12.5760], [55.6740, 12.5735], [55.6745, 12.5700]]]}
+  # Slotsholmen around Absalon's islet: the castle's yards and the royal stables and gardens.
+  - {year: 1400, areas: [[[55.6779, 12.5770], [55.6774, 12.5785], [55.6768, 12.5785], [55.6760, 12.5772], [55.6752, 12.5778], [55.6745, 12.5775], [55.6755, 12.5758]],
+                         [[55.6774, 12.5808], [55.6770, 12.5830], [55.6760, 12.5830], [55.6752, 12.5810], [55.6768, 12.5808]]]}
+  # The south and east of Slotsholmen: the arsenal, the brewhouse, the provisions yard and the exchange.
+  - {year: 1600, areas: [[[55.6752, 12.5778], [55.6752, 12.5810], [55.6760, 12.5830], [55.6745, 12.5850], [55.6730, 12.5830], [55.6725, 12.5800], [55.6740, 12.5780]]]}
+  - {year: 1622, areas: [[[55.6770, 12.5830], [55.6762, 12.5865], [55.6750, 12.5875], [55.6742, 12.5855], [55.6760, 12.5830]]]}
+  # Frederiksholm, west of Slotsholmen.
+  - {year: 1685, areas: [[[55.6745, 12.5700], [55.6740, 12.5735], [55.6755, 12.5750], [55.6748, 12.5780], [55.6722, 12.5795], [55.6705, 12.5788], [55.6718, 12.5730]]]}
+  # Christianshavn, built out on the shoals off Amager from 1618: first along Torvegade and the canal, then to the ramparts.
+  - {year: 1625, areas: [[[55.6752, 12.5845], [55.6718, 12.5822], [55.6705, 12.5860], [55.6718, 12.5920], [55.6748, 12.5940], [55.6765, 12.5905]]]}
+  - {year: 1665, areas: [[[55.6718, 12.5822], [55.6700, 12.5810], [55.6685, 12.5880], [55.6688, 12.5970], [55.6710, 12.6020], [55.6745, 12.6040], [55.6775, 12.5990],
+                          [55.6770, 12.5925], [55.6748, 12.5940], [55.6718, 12.5920], [55.6705, 12.5860]]]}
+  # The north of Christianshavn and the ramparts to Holmen.
+  - {year: 1700, areas: [[[55.6775, 12.5990], [55.6745, 12.6040], [55.6790, 12.6075], [55.6830, 12.6080], [55.6835, 12.6040], [55.6800, 12.5990]]]}
+  # Nyholm, the navy's new island, and the islands of Holmen after it.
+  - {year: 1692, areas: [[[55.6830, 12.5985], [55.6860, 12.5990], [55.6880, 12.6040], [55.6855, 12.6070], [55.6830, 12.6040]]]}
+  - {year: 1745, areas: [[[55.6790, 12.5960], [55.6830, 12.5985], [55.6830, 12.6040], [55.6800, 12.6040], [55.6775, 12.5990]]]}
+  # The quay of the customs house and Larsens Plads along Frederiksstaden.
+  - {year: 1750, areas: [[[55.6795, 12.5928], [55.6865, 12.5952], [55.6868, 12.5990], [55.6795, 12.5965]]]}
+  # Trekroner, the sea fort of 1787, and Lynetten.
+  - {year: 1787, areas: [[[55.7045, 12.6115], [55.7045, 12.6160], [55.7015, 12.6165], [55.7015, 12.6115]], [[55.6995, 12.6185], [55.6995, 12.6230], [55.6970, 12.6230], [55.6970, 12.6185]]]}
+  # Prøvestenen, a sea battery of 1859, made into the oil harbour in the 20th century.
+  - {year: 1859, areas: [[[55.6800, 12.6315], [55.6800, 12.6370], [55.6770, 12.6370], [55.6770, 12.6315]]]}
+  - {year: 1925, areas: [[[55.6860, 12.6270], [55.6880, 12.6320], [55.6750, 12.6480], [55.6610, 12.6470], [55.6600, 12.6400], [55.6700, 12.6300]]]}
+  # Refshaleøen, built up from 1868 on the Refshale shoal, where Burmeister & Wain built ships from 1872.
+  - {year: 1872, areas: [[[55.6850, 12.6080], [55.6990, 12.6040], [55.7005, 12.6180], [55.6935, 12.6260], [55.6850, 12.6200]]]}
+  # The land east of Refshaleøen around Lynetten, filled in the 20th century; the year is an estimate.
+  - {year: 1950, areas: [[[55.6985, 12.6230], [55.7000, 12.6390], [55.7150, 12.6420], [55.7150, 12.6500], [55.7000, 12.6520], [55.6890, 12.6400], [55.6900, 12.6230]]]}
+  # Middelgrund Fort of 1896.
+  - {year: 1896, areas: [[[55.7230, 12.6620], [55.7230, 12.6705], [55.7180, 12.6705], [55.7180, 12.6620]]]}
+  # Langelinie and the quays north of the Kastellet.
+  - {year: 1890, areas: [[[55.6868, 12.5952], [55.6935, 12.5980], [55.6965, 12.6060], [55.6880, 12.6020]]]}
+  # The free port of 1894, and Nordhavn beyond it from the 1910s to today.
+  - {year: 1894, areas: [[[55.6935, 12.5980], [55.6965, 12.5915], [55.6996, 12.5915], [55.7021, 12.5898], [55.7050, 12.5885], [55.7060, 12.6050], [55.6965, 12.6060]]]}
+  - {year: 1935, areas: [[[55.7050, 12.5885], [55.7090, 12.5862], [55.7125, 12.5875], [55.7150, 12.5960], [55.7140, 12.6100], [55.7060, 12.6100], [55.7060, 12.6050]]]}
+  - {year: 1990, areas: [[[55.7140, 12.6000], [55.7220, 12.6050], [55.7200, 12.6250], [55.7050, 12.6300], [55.7060, 12.6100], [55.7140, 12.6100]]]}
+  - {year: 2018, areas: [[[55.7220, 12.6050], [55.7300, 12.6200], [55.7250, 12.6450], [55.7120, 12.6450], [55.7050, 12.6300], [55.7200, 12.6250]]]}
+  # The quays and railway yards of Kalvebod Brygge, on the shallow Kalveboderne south of Vesterbro.
+  - {year: 1900, areas: [[[55.6722, 12.5790], [55.6705, 12.5788], [55.6620, 12.5585], [55.6640, 12.5550], [55.6690, 12.5640], [55.6720, 12.5720]]]}
+  # Islands Brygge, built out from Amager around 1900.
+  - {year: 1905, areas: [[[55.6700, 12.5800], [55.6625, 12.5700], [55.6545, 12.5640], [55.6535, 12.5700], [55.6610, 12.5775], [55.6660, 12.5830]]]}
+  # The south harbour: Sluseholmen, Teglholmen and the industrial islands.
+  - {year: 1920, areas: [[[55.6620, 12.5585], [55.6585, 12.5450], [55.6480, 12.5400], [55.6420, 12.5500], [55.6530, 12.5620]]]}
+  # Vestamager, closed off from the sea with a dike from 1939 to 1943. Amager's old west shore here is an estimate.
+  - {year: 1943, areas: [[[55.6400, 12.5560], [55.6250, 12.5650], [55.6050, 12.5800], [55.5850, 12.5950], [55.5600, 12.6050], [55.5600, 12.5300], [55.6000, 12.5100],
+                          [55.6250, 12.5280], [55.6380, 12.5460]]]}
+  # The island of Amager Strandpark, of 2005.
+  - {year: 2005, areas: [[[55.6640, 12.6530], [55.6630, 12.6640], [55.6420, 12.6640], [55.6440, 12.6530]]]}
+
+# Waters of today that were dug or dammed later, with the year they first held water, by their names or ids on the map.
+dug:
+  # The lakes. A dam for watermills made Peblinge Sø in the early Middle Ages (the year is an estimate). After the siege of
+  # 1523 the dam was raised and Sortedams Sø made, and early in the 17th century Sankt Jørgens Sø.
+  - {name: Peblinge Sø, from: 1200, osm: [Peblinge Sø]}
+  - {name: Sortedams Sø, from: 1525, osm: [Sortedams Sø]}
+  - {name: Sankt Jørgens Sø, from: 1610, osm: [Sankt Jørgens Sø]}
+  # The moats of the Kastellet, and of the forts of the 1880s at Kastrup and Charlottenlund.
+  - {name: Kastelsgraven, from: 1626, osm: [Kastelsgraven]}
+  - {name: Kastrup Fort, from: 1887, osm: [Kastrup Fort Voldgrav]}
+  - {name: Charlottenlund Fort, from: 1887, osm: [Fortgraven]}
+  # The drainage canal of Vestamager, dug when the land was closed off from the sea.
+  - {name: Nordre Landkanal, from: 1943, osm: [Nordre Landkanal]}
+  # Nyhavn, dug from Kongens Nytorv to the harbour in 1671 to 1673.
+  - {name: Nyhavn, from: 1673, channels: [[[55.68040, 12.58700, 22], [55.67975, 12.58950, 22], [55.67910, 12.59300, 22], [55.67895, 12.59380, 22]]]}
+
+# Ponds in parks, gardens and pits, which the land before the city did not have, and those that were there before it.
+ponds: {from: 1700, smaller: 30000, natural: [Damhussøen, Emdrup Sø]}
+
+# Waters that are gone, from a year until a year, by areas or by channels with a width in metres at every point.
+lost:
+  # Holmens Kanal, between Bremerholm and the town, filled in the 1860s and 1870s.
+  - {name: Holmens Kanal, from: 1550, to: 1870, channels: [[[55.67650, 12.58230, 30], [55.67700, 12.58370, 30], [55.67760, 12.58560, 30], [55.67880, 12.58585, 28], [55.67960, 12.58545, 26]]]}
+  # The moat outside the western and northern ramparts. Its pieces in Tivoli and Ørstedsparken are today's lakes.
+  - {name: The western moat, from: 1590, to: 1875, channels: [[[55.67130, 12.57760, 40], [55.67270, 12.57560, 45], [55.67480, 12.57130, 45], [55.67620, 12.56820, 45],
+                                                                 [55.67800, 12.56530, 45], [55.67960, 12.56450, 40], [55.68140, 12.56720, 40], [55.68340, 12.57000, 40],
+                                                                 [55.68480, 12.57250, 35]]]}
+  # The moat outside Christian IV's eastern rampart. Its pieces in the Botanical Garden and Østre Anlæg are today's lakes.
+  - {name: The eastern moat, from: 1650, to: 1875, channels: [[[55.68480, 12.57250, 35], [55.68620, 12.57460, 35], [55.68740, 12.57700, 35], [55.68880, 12.58000, 35],
+                                                                 [55.69000, 12.58330, 35], [55.69080, 12.58620, 30], [55.69130, 12.58820, 28]]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Gammeltorv, from: 1250, to: now, area: [[55.67812, 12.57235], [55.67830, 12.57320], [55.67790, 12.57340], [55.67775, 12.57260]]}
+  - {name: Nytorv, from: 1610, to: now, area: [[55.67775, 12.57200], [55.67790, 12.57340], [55.67735, 12.57330], [55.67725, 12.57230]]}
+  - {name: Amagertorv, from: 1300, to: now, area: [[55.67880, 12.57720], [55.67900, 12.57900], [55.67865, 12.57910], [55.67850, 12.57730]]}
+  - {name: Højbro Plads, from: 1796, to: now, area: [[55.67865, 12.57910], [55.67880, 12.58030], [55.67800, 12.58040], [55.67790, 12.57930]]}
+  - {name: Kongens Nytorv, from: 1670, to: now, area: [[55.68105, 12.58500], [55.68120, 12.58640], [55.68010, 12.58690], [55.67960, 12.58560], [55.68030, 12.58470]]}
+  - {name: Amalienborg Slotsplads, from: 1754, to: now, area: [[55.68440, 12.59250], [55.68440, 12.59380], [55.68360, 12.59380], [55.68360, 12.59250]]}
+  - {name: Frue Plads, from: 1300, to: now, area: [[55.67980, 12.57240], [55.67990, 12.57320], [55.67960, 12.57330], [55.67950, 12.57250]]}
+  - {name: Rådhuspladsen, from: 1890, to: now, area: [[55.67690, 12.56780], [55.67700, 12.56950], [55.67580, 12.57000], [55.67560, 12.56850]]}
+  - {name: Christianshavns Torv, from: 1640, to: now, area: [[55.67290, 12.59000], [55.67300, 12.59080], [55.67250, 12.59090], [55.67240, 12.59010]]}
+  - {name: Israels Plads, from: 1890, to: now, area: [[55.68400, 12.56850], [55.68440, 12.57020], [55.68340, 12.57070], [55.68310, 12.56900]]}
+  - {name: Christiansborg Ridebane, from: 1740, to: now, area: [[55.67580, 12.57740], [55.67560, 12.57860], [55.67490, 12.57830], [55.67510, 12.57720]]}
+
+# Gardens and parks that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Kongens Have, spread: 160, from: 1606, to: now, area: [[55.68690, 12.57720], [55.68780, 12.57950], [55.68560, 12.58200], [55.68400, 12.57950], [55.68520, 12.57650]]}
+  - {name: Frederiksberg Have, spread: 200, from: 1700, to: now, area: [[55.67600, 12.52200], [55.67550, 12.52950], [55.67200, 12.53000], [55.67000, 12.52500], [55.67250, 12.52100]]}
+  - {name: Søndermarken, spread: 200, from: 1785, to: now, area: [[55.66900, 12.52000], [55.66900, 12.53000], [55.66500, 12.53000], [55.66450, 12.52000]]}
+  - {name: Assistens Kirkegård, spread: 180, from: 1760, to: now, area: [[55.69200, 12.54900], [55.69000, 12.55650], [55.68800, 12.55450], [55.69000, 12.54750]]}
+  - {name: Botanisk Have, spread: 160, from: 1874, to: now, area: [[55.68900, 12.57250], [55.68830, 12.57550], [55.68600, 12.57500], [55.68680, 12.57150]]}
+  - {name: Østre Anlæg, spread: 180, from: 1872, to: now, area: [[55.69050, 12.57900], [55.69150, 12.58250], [55.69030, 12.58350], [55.68900, 12.58050]]}
+  - {name: Ørstedsparken, spread: 180, from: 1879, to: now, area: [[55.68300, 12.56600], [55.68150, 12.56900], [55.67950, 12.56650], [55.68050, 12.56450]]}
+  - {name: Fælledparken, spread: 300, from: 1909, to: now, area: [[55.70400, 12.56200], [55.70300, 12.57600], [55.69900, 12.57500], [55.69700, 12.56700], [55.70000, 12.56200]]}
+  - {name: Christianshavns Vold, spread: 220, from: 1700, to: now, area: [[55.66960, 12.58500], [55.66930, 12.59800], [55.67200, 12.60300], [55.67800, 12.60650], [55.67800, 12.60850], [55.67100, 12.60500],
+                                                                          [55.66820, 12.59800], [55.66850, 12.58500]]}
+  - {name: Kastellet's ramparts, spread: 200, from: 1700, to: now, area: [[55.69380, 12.59220], [55.69380, 12.59750], [55.68900, 12.59750], [55.68900, 12.59220]]}
+  - {name: Charlottenlund Slotshave, spread: 200, from: 1740, to: now, area: [[55.75100, 12.57700], [55.75050, 12.58300], [55.74650, 12.58300], [55.74700, 12.57700]]}
+
+# Woods before the fields and the city took the land. Their trees start on their ground once it is land.
+forests:
+  - {name: The woods north of the town, from: 900, to: 1400, area: [[55.7000, 12.5500], [55.7300, 12.5300], [55.7600, 12.5400], [55.7700, 12.5800], [55.7300, 12.5800]]}
+  - {name: Jægersborg Dyrehave, from: 900, to: now, area: [[55.7750, 12.5650], [55.7900, 12.5550], [55.7980, 12.5700], [55.7860, 12.5880], [55.7760, 12.5840]]}
+  - {name: The woods by Lyngby, from: 900, to: 1600, area: [[55.7650, 12.4500], [55.7980, 12.4500], [55.7980, 12.5300], [55.7700, 12.5300]]}
+  - {name: Hareskoven, from: 900, to: now, area: [[55.7550, 12.3800], [55.7980, 12.3800], [55.7980, 12.4300], [55.7600, 12.4300]]}
+
+# The walls and earthworks.
+walls:
+  # The town wall of the 13th to 16th centuries, of brick on the landward sides, from Vesterport by Jarmers Tårn to
+  # Nørreport and east to Østerport by today's Kongens Nytorv. Its course is that of today's streets, approximately.
+  - {name: The town wall, from: 1300, to: 1600, width: 2.5, height: 8, surface: brick, towers: 14,
+     points: [[55.67640, 12.56960], [55.67790, 12.56650], [55.67890, 12.56590], [55.68100, 12.56870], [55.68340, 12.57170], [55.68350, 12.57400],
+              [55.68310, 12.57750], [55.68200, 12.58100], [55.68050, 12.58460], [55.67950, 12.58520], [55.67780, 12.58450]]}
+  # The ramparts of earth that replaced it from the 1580s, with bastions on the west and north. Torn down from 1857.
+  - {name: The western ramparts, from: 1590, to: 1872, width: 22, height: 8, surface: bank,
+     points: [[55.67180, 12.57820], [55.67290, 12.57600], [55.67560, 12.57000], [55.67760, 12.56720], [55.67880, 12.56610], [55.68120, 12.56900], [55.68300, 12.57120],
+              [55.68460, 12.57360]]}
+  # The eastern rampart along the medieval line, before Christian IV moved it out.
+  - {name: The old eastern rampart, from: 1590, to: 1660, width: 18, height: 7, surface: bank,
+     points: [[55.68460, 12.57360], [55.68340, 12.57700], [55.68220, 12.58080], [55.68080, 12.58450], [55.67980, 12.58540]]}
+  # Christian IV's eastern rampart, from Nørreport around Rosenborg and Nyboder to the Kastellet, finished after the siege of 1659.
+  - {name: Østervold, from: 1650, to: 1875, width: 22, height: 8, surface: bank,
+     points: [[55.68460, 12.57360], [55.68590, 12.57560], [55.68680, 12.57730], [55.68800, 12.57980], [55.68960, 12.58340], [55.69040, 12.58620], [55.69110, 12.58790]]}
+  # Christianshavn's ramparts, begun in the 1640s, which still stand.
+  - {name: Christianshavns Vold, from: 1660, to: now, width: 24, height: 7, surface: bank,
+     points: [[55.66990, 12.58320], [55.66920, 12.58800], [55.66920, 12.59400], [55.67020, 12.59950], [55.67300, 12.60280], [55.67650, 12.60560], [55.68000, 12.60720],
+              [55.68250, 12.60760]]}
+  # Vestvolden, the western earthwork of Copenhagen's land fortress of 1888 to 1892, 14 km from Utterslev to Kalveboderne.
+  - {name: Vestvolden, from: 1892, to: now, width: 30, height: 6, surface: bank, outline: [r7540831]}
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (st_petersburg/bridges.py).
+bridges:
+  - {name: The bridge to the castle, from: 1170, to: 1700, at: [55.67720, 12.57900], bearing: 340, length: 40, width: 5, span: 8, surface: wood}
+  - {name: Knippelsbro, from: 1620, to: 1937, at: [55.67470, 12.58780], bearing: 130, length: 160, width: 10, span: 12, surface: wood}
+  - {name: Langebro, from: 1690, to: 1954, at: [55.67000, 12.57760], bearing: 125, length: 240, width: 10, span: 12, surface: wood}
+bridge_years:
+  Knippelsbro: 1937
+  Langebro: 1954
+  Lille Langebro: 2019
+  Inderhavnsbroen: 2016
+  Cirkelbroen: 2015
+  Bryggebroen: 2006
+  Cykelslangen: 2014
+  Teglværksbroen: 2010
+  Marmorbroen: 1745
+  Højbro: 1300
+  Holmens Bro: 1700
+  Børsbroen: 1625
+  Christian IV's Bro: 1625
+  Stormbroen: 1700
+  Prinsens Bro: 1700
+  Dronning Louises Bro: 1887
+  Fredensbro: 1880
+  Knippelsbrogade: 1937
+  Sjællandsbroen: 1958
+  Kalvebodbroen: 1997
+
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: H.C. Andersens Boulevard, year: 1880, width: 40}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Øresund, at: [55.6950, 12.6700], kind: water, from: 1000, to: now}
+  - {name: Kalveboderne, at: [55.6400, 12.5300], kind: water, from: 1000, to: now}
+  - {name: The harbour, at: [55.6780, 12.5930], kind: water, from: 1300, to: now}
+  - {name: Saltholm, at: [55.6400, 12.7600], kind: quarter, from: 1000, to: now}
+  - {name: Amager, at: [55.6200, 12.6000], kind: quarter, from: 1000, to: now}
+  - {name: Havn, at: [55.6785, 12.5760], kind: quarter, from: 1050, to: 1250}
+  - {name: Indre By, at: [55.6800, 12.5760], kind: quarter, from: 1900, to: now}
+  - {name: Slotsholmen, at: [55.6755, 12.5810], kind: quarter, from: 1167, to: now}
+  - {name: Christianshavn, at: [55.6725, 12.5920], kind: quarter, from: 1620, to: now}
+  - {name: Holmen, at: [55.6815, 12.6030], kind: quarter, from: 1690, to: now}
+  - {name: Nyboder, at: [55.6890, 12.5870], kind: quarter, from: 1631, to: now}
+  - {name: Frederiksstaden, at: [55.6850, 12.5920], kind: quarter, from: 1750, to: now}
+  - {name: Nørrebro, at: [55.6950, 12.5500], kind: quarter, from: 1860, to: now}
+  - {name: Vesterbro, at: [55.6700, 12.5550], kind: quarter, from: 1860, to: now}
+  - {name: Østerbro, at: [55.7020, 12.5800], kind: quarter, from: 1860, to: now}
+  - {name: Frederiksberg, at: [55.6780, 12.5300], kind: quarter, from: 1700, to: now}
+  - {name: Amagerbro, at: [55.6630, 12.6000], kind: quarter, from: 1880, to: now}
+  - {name: Islands Brygge, at: [55.6620, 12.5760], kind: quarter, from: 1905, to: now}
+  - {name: Nordhavn, at: [55.7120, 12.6050], kind: quarter, from: 1935, to: now}
+  - {name: Refshaleøen, at: [55.6930, 12.6150], kind: quarter, from: 1872, to: now}
+  - {name: Ørestad, at: [55.6300, 12.5760], kind: quarter, from: 2000, to: now}
+  - {name: Valby, at: [55.6630, 12.5100], kind: quarter, from: 1000, to: now}
+  - {name: Valby Bakke, at: [55.6680, 12.5240], kind: hill, from: 1000, to: now}

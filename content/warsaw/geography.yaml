@@ -1,0 +1,289 @@
+# Where Warsaw was built up and when, what the wars destroyed, its walls, the Vistula before its embankments, squares,
+# gardens, bridges and the villages around it. Places are latitude and longitude, drawn by hand from today's streets and
+# from general knowledge of published maps, and approximate. `osm` takes an area from OpenStreetMap.
+
+# Parts of the city whose houses of today were built again after 1944 on their old plots, in the forms they had
+# before. Each of today's houses in them stands from a year in `since` until the destruction, as a ruin until a year in
+# `rebuilt`, and again from then on (modern.py).
+rebuilt:
+  - name: The Old Town
+    since: [1610, 1790]
+    rebuilt: [1949, 1957]
+    area: &old [[52.2510, 21.0100], [52.2508, 21.0120], [52.2502, 21.0135], [52.2495, 21.0145], [52.2488, 21.0150], [52.2481, 21.0146], [52.2477, 21.0138],
+                [52.2476, 21.0127], [52.2481, 21.0117], [52.2488, 21.0108], [52.2497, 21.0100], [52.2505, 21.0096]]
+  - name: The New Town
+    since: [1660, 1830]
+    rebuilt: [1950, 1960]
+    area: &new [[52.2511, 21.0098], [52.2525, 21.0110], [52.2545, 21.0102], [52.2560, 21.0080], [52.2560, 21.0050], [52.2545, 21.0035], [52.2525, 21.0045],
+                [52.2509, 21.0075]]
+  - name: The Royal Route
+    since: [1700, 1880]
+    rebuilt: [1947, 1956]
+    area: &route [[52.2478, 21.0098], [52.2476, 21.0128], [52.2470, 21.0152], [52.2440, 21.0172], [52.2400, 21.0192], [52.2360, 21.0200], [52.2320, 21.0214],
+                  [52.2300, 21.0218], [52.2298, 21.0188], [52.2340, 21.0172], [52.2380, 21.0158], [52.2420, 21.0138], [52.2440, 21.0098], [52.2458, 21.0058],
+                  [52.2487, 21.0058]]
+
+# Parts of today's city whose houses without a year of their own take one by rule (modern.py): the inner city north
+# and south of Aleje Jerozolimskie, which the war left mostly in ruins, and Praga, which it left mostly standing. The first
+# area that holds a house counts.
+zones:
+  north: &north [[52.2600, 20.9800], [52.2600, 21.0080], [52.2480, 21.0210], [52.2380, 21.0330], [52.2300, 21.0400], [52.2285, 21.0250], [52.2290, 21.0000],
+                 [52.2270, 20.9700], [52.2320, 20.9520], [52.2420, 20.9520], [52.2500, 20.9650], [52.2560, 20.9760]]
+  south: &south [[52.2290, 20.9850], [52.2285, 21.0250], [52.2300, 21.0400], [52.2210, 21.0440], [52.2120, 21.0300], [52.2110, 21.0000], [52.2180, 20.9850]]
+  praga: &praga [[52.2660, 21.0250], [52.2640, 21.0560], [52.2560, 21.0640], [52.2450, 21.0640], [52.2420, 21.0450], [52.2480, 21.0280], [52.2560, 21.0220]]
+
+# The northern part of the ghetto of 1940 to 1943, between Leszno, Okopowa and Bonifraterska streets, which the Germans
+# razed after the uprising of April and May 1943 (`destroyed`). The small ghetto south of Chłodna Street was emptied in
+# 1942 and burned with the rest of the city in 1944. The edges are drawn from general knowledge of published maps and are
+# approximate.
+ghetto: &ghetto [[52.2510, 20.9846], [52.2538, 20.9933], [52.2536, 20.9990], [52.2512, 21.0006], [52.2492, 20.9992], [52.2465, 20.9985], [52.2445, 21.0012],
+                 [52.2430, 20.9930], [52.2420, 20.9850], [52.2440, 20.9775], [52.2500, 20.9800]]
+
+# Places before today's streets were built up, with the share of their lots that were built on in each year. Between
+# two years the share runs straight. A place belongs to the first entry that holds it.
+early:
+  - name: The fort at Bródno
+    lot: 260
+    levels: [[1000, 0.3], [1100, 0.35], [1200, 0.15], [1250, 0]]
+    area: [[52.2935, 21.0255], [52.2938, 21.0300], [52.2915, 21.0305], [52.2912, 21.0262]]
+  - name: Jazdów
+    lot: 280
+    levels: [[1150, 0], [1200, 0.3], [1262, 0.35], [1263, 0], [1300, 0.15], [1500, 0.2], [1620, 0]]
+    area: [[52.2205, 21.0285], [52.2207, 21.0330], [52.2185, 21.0335], [52.2182, 21.0290]]
+  - name: The Old Town
+    lot: 260
+    levels: [[1290, 0], [1300, 0.35], [1350, 0.6], [1413, 0.75], [1500, 0.85], [1607, 0.85], [1608, 0.25], [1625, 0.85], [1655, 0.85], [1657, 0.55],
+             [1700, 0.85], [1800, 0.85], [1830, 0]]
+    area: *old
+  - name: The New Town
+    lot: 340
+    levels: [[1390, 0], [1410, 0.3], [1500, 0.45], [1600, 0.5], [1655, 0.5], [1657, 0.2], [1700, 0.5], [1790, 0.65], [1850, 0]]
+    area: *new
+  - name: The Kraków suburb
+    lot: 340
+    levels: [[1400, 0], [1450, 0.2], [1550, 0.4], [1600, 0.55], [1655, 0.55], [1657, 0.15], [1700, 0.5], [1770, 0.7], [1880, 0]]
+    area: *route
+  - name: Praga
+    lot: 380
+    levels: [[1400, 0], [1500, 0.15], [1600, 0.3], [1648, 0.4], [1655, 0.4], [1657, 0.1], [1700, 0.3], [1790, 0.4], [1794, 0.05], [1800, 0.2], [1830, 0]]
+    area: [[52.2575, 21.0300], [52.2560, 21.0390], [52.2500, 21.0410], [52.2480, 21.0330], [52.2520, 21.0285]]
+  - name: The suburbs west of the walls
+    lot: 380
+    levels: [[1500, 0], [1600, 0.25], [1655, 0.3], [1657, 0.08], [1700, 0.35], [1770, 0]]
+    area: [[52.2560, 20.9960], [52.2509, 21.0075], [52.2487, 21.0058], [52.2458, 21.0058], [52.2440, 21.0098], [52.2420, 21.0138], [52.2370, 21.0100],
+           [52.2360, 20.9950], [52.2420, 20.9880], [52.2480, 20.9880], [52.2520, 20.9900]]
+  - name: Solec and Powiśle
+    lot: 420
+    levels: [[1350, 0], [1450, 0.15], [1600, 0.25], [1655, 0.25], [1657, 0.1], [1700, 0.25], [1770, 0]]
+    area: [[52.2420, 21.0200], [52.2400, 21.0260], [52.2300, 21.0380], [52.2230, 21.0430], [52.2220, 21.0400], [52.2290, 21.0330], [52.2380, 21.0230]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are no older than it.
+growth:
+  - year: 1770
+    areas: [[[52.2560, 20.9960], [52.2509, 21.0075], [52.2487, 21.0058], [52.2458, 21.0058], [52.2440, 21.0098], [52.2420, 21.0138], [52.2380, 21.0158],
+             [52.2300, 21.0188], [52.2280, 21.0150], [52.2300, 21.0080], [52.2345, 21.0040], [52.2355, 20.9950], [52.2420, 20.9880], [52.2480, 20.9880],
+             [52.2520, 20.9900]],
+            [[52.2575, 21.0300], [52.2560, 21.0390], [52.2500, 21.0410], [52.2480, 21.0330], [52.2520, 21.0285]],
+            [[52.2420, 21.0200], [52.2400, 21.0260], [52.2300, 21.0380], [52.2230, 21.0430], [52.2220, 21.0400], [52.2290, 21.0330], [52.2380, 21.0230]]]
+  - year: 1830
+    areas: [[[52.2600, 20.9900], [52.2590, 21.0060], [52.2490, 21.0200], [52.2380, 21.0320], [52.2280, 21.0330], [52.2220, 21.0260], [52.2230, 21.0050],
+             [52.2280, 20.9900], [52.2350, 20.9830], [52.2450, 20.9800], [52.2530, 20.9840]],
+            [[52.2610, 21.0290], [52.2590, 21.0450], [52.2490, 21.0480], [52.2460, 21.0330], [52.2520, 21.0270]]]
+  - year: 1870
+    areas: [[[52.2620, 20.9850], [52.2610, 21.0060], [52.2480, 21.0210], [52.2380, 21.0330], [52.2240, 21.0440], [52.2120, 21.0420], [52.2110, 21.0215],
+             [52.2185, 21.0050], [52.2250, 20.9886], [52.2300, 20.9842], [52.2380, 20.9790], [52.2455, 20.9772], [52.2540, 20.9810]],
+            [[52.2640, 21.0260], [52.2620, 21.0500], [52.2510, 21.0540], [52.2460, 21.0480], [52.2460, 21.0330], [52.2540, 21.0250]]]
+  - year: 1900
+    areas: [[[52.2420, 20.9550], [52.2460, 20.9700], [52.2380, 20.9790], [52.2250, 20.9886], [52.2250, 20.9750], [52.2300, 20.9550]],
+            [[52.2185, 21.0050], [52.2110, 21.0215], [52.2020, 21.0240], [52.2030, 21.0100], [52.2120, 20.9950], [52.2220, 20.9880]],
+            [[52.2700, 21.0200], [52.2680, 21.0450], [52.2620, 21.0600], [52.2500, 21.0650], [52.2440, 21.0650], [52.2400, 21.0500], [52.2460, 21.0330],
+             [52.2600, 21.0230]],
+            [[52.2700, 20.9850], [52.2700, 21.0000], [52.2620, 21.0060], [52.2600, 20.9850]]]
+  - year: 1914
+    areas: [[[52.2480, 20.9450], [52.2500, 20.9600], [52.2420, 20.9550], [52.2300, 20.9550], [52.2250, 20.9450], [52.2350, 20.9400]],
+            [[52.2250, 20.9886], [52.2120, 20.9950], [52.2050, 20.9850], [52.2150, 20.9700], [52.2250, 20.9750]],
+            [[52.2020, 21.0240], [52.1950, 21.0270], [52.1950, 21.0150], [52.2030, 21.0100]],
+            [[52.2440, 21.0650], [52.2350, 21.0750], [52.2400, 21.0900], [52.2480, 21.0850], [52.2500, 21.0650]]]
+  - year: 1939
+    areas: [[[52.2800, 20.9700], [52.2800, 21.0000], [52.2700, 21.0050], [52.2620, 20.9850], [52.2650, 20.9700]],
+            [[52.2420, 21.0480], [52.2380, 21.0700], [52.2300, 21.0750], [52.2250, 21.0650], [52.2340, 21.0520]],
+            [[52.2050, 20.9850], [52.1950, 21.0150], [52.1850, 21.0200], [52.1850, 21.0000], [52.1950, 20.9800], [52.2100, 20.9650]],
+            [[52.2700, 21.0450], [52.2800, 21.0350], [52.2850, 21.0500], [52.2750, 21.0650], [52.2650, 21.0600]],
+            [[52.2400, 21.0900], [52.2350, 21.1100], [52.2420, 21.1200], [52.2500, 21.1050], [52.2480, 21.0850]],
+            [[52.2900, 20.9450], [52.2900, 20.9650], [52.2820, 20.9650], [52.2820, 20.9450]]]
+
+# What fires, sieges and the war ended. Inside an area, each house that stands in `year` ends then with the chance of
+# `share`; it may be built again within `until` with the chance of `rebuilt`, or else waits for today's house on its
+# ground. Houses that the Second World War ended leave ruins until a year in `cleared`. The first area that holds a
+# house counts for each year. The areas and shares are estimates from the destruction that historians describe.
+destroyed:
+  - {name: The great fire of the Old Town, year: 1607, share: 0.6, until: 1625, rebuilt: 1, area: *old}
+  - {name: The Swedish wars, year: 1656, share: 0.6, until: 1690, rebuilt: 0.7,
+     area: [[52.2620, 20.9800], [52.2620, 21.0100], [52.2400, 21.0300], [52.2200, 21.0450], [52.2150, 21.0200], [52.2300, 20.9800]]}
+  - {name: The Swedish wars on the right bank, year: 1656, share: 0.7, until: 1690, rebuilt: 0.6, area: *praga}
+  - {name: The storming of Praga, year: 1794, share: 0.75, until: 1815, rebuilt: 0.8, area: *praga}
+  - {name: The siege of 1939, year: 1939, share: 0.1, until: 1940, rebuilt: 0, cleared: [1940, 1942],
+     area: [[52.2800, 20.9400], [52.2800, 21.0700], [52.2000, 21.0700], [52.2000, 20.9400]]}
+  - {name: The ghetto razed after its uprising, year: 1943, share: 1, until: 1944, rebuilt: 0, cleared: [1949, 1958], rubble: true, area: *ghetto}
+  - {name: The Warsaw Uprising and the razing of the left bank, year: 1944, share: 0.9, until: 1945, rebuilt: 0, cleared: [1945, 1952], area: *north}
+  - {name: The Warsaw Uprising south of Aleje Jerozolimskie, year: 1944, share: 0.55, until: 1945, rebuilt: 0, cleared: [1945, 1950], area: *south}
+  - {name: The fighting for Praga, year: 1944, share: 0.1, until: 1945, rebuilt: 0, cleared: [1945, 1948], area: *praga}
+  - {name: The Uprising in Mokotów, Ochota and Żoliborz, year: 1944, share: 0.3, until: 1945, rebuilt: 0, cleared: [1945, 1950],
+     area: [[52.2950, 20.9200], [52.2900, 21.0000], [52.2620, 21.0100], [52.2300, 21.0450], [52.2000, 21.0650], [52.1700, 21.0500], [52.1750, 20.9200]]}
+
+# Villages around the town, with the share of their lots built on in each year, until the city swallowed them.
+villages:
+  - {name: Bródno, at: [52.2930, 21.0330], radius: 260, levels: &village [[1250, 0], [1400, 0.3], [1600, 0.35], [1656, 0.1], [1700, 0.3], [1850, 0.45], [1930, 0.5], [1960, 0]]}
+  - {name: Targówek, at: [52.2760, 21.0520], radius: 220, levels: [[1400, 0], [1500, 0.25], [1656, 0.1], [1700, 0.25], [1880, 0.4], [1930, 0]]}
+  - {name: Kamion, at: [52.2470, 21.0620], radius: 240, levels: [[1100, 0], [1250, 0.25], [1600, 0.35], [1656, 0.05], [1700, 0.3], [1880, 0.45], [1910, 0]]}
+  - {name: Grochów, at: [52.2420, 21.0950], radius: 280, levels: *village}
+  - {name: Gocław, at: [52.2300, 21.0950], radius: 220, levels: [[1300, 0], [1450, 0.25], [1700, 0.3], [1900, 0.4], [1970, 0]]}
+  - {name: Saska Kępa, at: [52.2330, 21.0600], radius: 220, levels: [[1700, 0], [1750, 0.2], [1850, 0.3], [1910, 0]]}
+  - {name: Wola, at: [52.2350, 20.9560], radius: 280, levels: [[1300, 0], [1400, 0.3], [1600, 0.35], [1656, 0.1], [1700, 0.3], [1800, 0.4], [1880, 0]]}
+  - {name: Czyste, at: [52.2280, 20.9650], radius: 200, levels: [[1400, 0], [1500, 0.25], [1700, 0.3], [1880, 0]]}
+  - {name: Powązki, at: [52.2560, 20.9650], radius: 220, levels: [[1400, 0], [1500, 0.25], [1656, 0.05], [1700, 0.25], [1880, 0.35], [1920, 0]]}
+  - {name: Marymont, at: [52.2730, 20.9700], radius: 220, levels: [[1650, 0], [1700, 0.25], [1880, 0.35], [1930, 0]]}
+  - {name: Bielany, at: [52.2860, 20.9550], radius: 200, levels: [[1650, 0], [1700, 0.15], [1900, 0.25], [1930, 0]]}
+  - {name: Szczęśliwice, at: [52.2120, 20.9600], radius: 220, levels: *village}
+  - {name: Rakowiec, at: [52.2020, 20.9820], radius: 200, levels: *village}
+  - {name: Okęcie, at: [52.1780, 20.9600], radius: 240, levels: [[1300, 0], [1450, 0.3], [1656, 0.1], [1700, 0.3], [1900, 0.45], [1950, 0]]}
+  - {name: Mokotów, at: [52.2000, 21.0220], radius: 260, levels: [[1300, 0], [1400, 0.3], [1600, 0.3], [1656, 0.1], [1700, 0.3], [1850, 0.4], [1910, 0]]}
+  - {name: Służew, at: [52.1730, 21.0280], radius: 260, levels: [[1200, 0], [1300, 0.3], [1600, 0.3], [1656, 0.1], [1700, 0.3], [1900, 0.4], [1970, 0]]}
+  - {name: Czerniaków, at: [52.2000, 21.0480], radius: 240, levels: [[1300, 0], [1400, 0.3], [1656, 0.1], [1700, 0.3], [1880, 0.4], [1930, 0]]}
+  - {name: Siekierki, at: [52.1880, 21.0700], radius: 240, levels: [[1400, 0], [1500, 0.3], [1656, 0.1], [1700, 0.3], [1900, 0.4], [1970, 0]]}
+  - {name: Wilanów, at: [52.1625, 21.0870], radius: 240, levels: [[1300, 0], [1400, 0.3], [1600, 0.3], [1656, 0.1], [1700, 0.35], [1900, 0.45], [2024, 0.4]]}
+  - {name: Ujazdów, at: [52.2160, 21.0260], radius: 200, levels: [[1300, 0], [1400, 0.25], [1620, 0.2], [1700, 0]]}
+  - {name: Młociny, at: [52.2950, 20.9300], radius: 220, levels: *village}
+
+# The Vistula in the ages before today's water. Until the 17th century the left bank ran at the foot of the escarpment,
+# and until the embankments of 1880 to 1910 it lay wider on both sides. Saska Kępa was an island until its side arm,
+# which Kamionkowskie Lake keeps, silted up. The courses are estimates.
+rivers:
+  channels:
+    kamionek: [[52.2560, 21.0420, 60], [52.2500, 21.0520, 70], [52.2440, 21.0560, 80], [52.2380, 21.0650, 80], [52.2300, 21.0720, 80], [52.2200, 21.0760, 70],
+               [52.2100, 21.0720, 60], [52.2020, 21.0620, 60]]
+  ponds: {}
+  banks:
+    - {until: 1600, by: 130, area: [[52.2560, 21.0100], [52.2560, 21.0250], [52.2350, 21.0420], [52.2300, 21.0300], [52.2480, 21.0150]]}
+    - {until: 1900, by: 70, area: [[52.2700, 21.0000], [52.2700, 21.0350], [52.2400, 21.0550], [52.2150, 21.0700], [52.2050, 21.0550], [52.2300, 21.0300], [52.2500, 21.0100]]}
+  ages:
+    - {until: 1600, channels: [kamionek]}
+    - {until: 1700, channels: [kamionek]}
+    - {until: 1900}
+    - {until: now}
+
+# Waters of today that were dug later, with the year from which they held water.
+dug: []
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Old Town Market Place, from: 1300, to: now, osm: r6458642}
+  - {name: New Town Market Place, from: 1408, to: now, osm: w320220423}
+  - {name: Castle Square, from: 1821, to: now, osm: r4597615}
+  - {name: Krasiński Square, from: 1700, to: now, osm: w462611073}
+  - {name: Theatre Square, from: 1825, to: now, osm: w462597687}
+  - {name: Bank Square, from: 1825, to: now, osm: w1039581995}
+  - {name: Saxon Square, from: 1713, to: now, osm: r4580653}
+  - {name: Małachowski Square, from: 1781, to: now, osm: w28481908}
+  - {name: Grzybowski Square, from: 1800, to: now, osm: w27569982}
+  - {name: Three Crosses Square, from: 1825, to: now, osm: w442135655}
+  - {name: Na Rozdrożu Square, from: 1770, to: now, osm: w462608905}
+  - {name: Saviour Square, from: 1910, to: now, osm: w442099673}
+  - {name: Constitution Square, from: 1952, to: now, osm: w27469110}
+  - {name: Parade Square, from: 1955, to: now, osm: w257924765}
+
+# Gardens that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The castle's gardens, spread: 160, from: 1600, to: 1944, area: [[52.2488, 21.0152], [52.2488, 21.0175], [52.2468, 21.0175], [52.2468, 21.0155]]}
+  - {name: The Saxon Garden, spread: 180, from: 1713, to: now, osm: w4943389}
+  - {name: The Krasiński Garden, spread: 180, from: 1690, to: now, osm: w18467869}
+  - {name: Łazienki, spread: 200, from: 1680, to: now, osm: r19860651}
+  - {name: Ujazdów Park, spread: 180, from: 1896, to: now, osm: w5081164}
+  - {name: The gardens of Wilanów, spread: 200, from: 1682, to: now, osm: w8106730}
+  - {name: Praga Park, spread: 200, from: 1871, to: now, osm: w39498915}
+  - {name: Skaryszewski Park, spread: 220, from: 1922, to: now, osm: r9465346}
+# Trees in the yards of the suburbs before the tenements.
+orchards: [[52.2600, 20.9700], [52.2600, 21.0600], [52.2100, 21.0600], [52.2100, 20.9700]]
+forests:
+  - {name: The woods of the left bank, from: 1000, to: 1450, area: [[52.2800, 20.9300], [52.2800, 20.9900], [52.2600, 20.9950], [52.2300, 20.9750], [52.2100, 20.9800], [52.1900, 20.9500], [52.2300, 20.9300]]}
+  - {name: The woods of the right bank, from: 1000, to: 1600, area: [[52.2850, 21.0500], [52.2750, 21.0900], [52.2550, 21.1100], [52.2350, 21.1200], [52.2250, 21.1000], [52.2450, 21.0800], [52.2650, 21.0600]]}
+  - {name: Bielany Forest, from: 1000, to: now, area: [[52.2970, 20.9500], [52.2970, 20.9620], [52.2900, 20.9640], [52.2880, 20.9520]]}
+  - {name: The woods by Wilanów, from: 1000, to: 1700, area: [[52.1750, 21.0700], [52.1750, 21.1000], [52.1550, 21.1000], [52.1550, 21.0700]]}
+
+# The walls. `osm` takes the lines of the walls that stand from the map; `parts` are lines that are gone.
+walls:
+  - {name: Walls of the Old Town, from: 1350, to: 1790, width: 2.5, height: 9, surface: brick, towers: 50, tower: [5, 6, 4], around: [52.2493, 21.0125],
+     osm: [w30064670, w30064671, w30064672, w38091396, w38091397, w135770018, w135771912, w135771918, w328674313, w409263952, w423414240, w558293696, w654311238],
+     parts: [[[52.2481, 21.0146], [52.2489, 21.0152], [52.2497, 21.0146], [52.2504, 21.0137], [52.2509, 21.0123], [52.2511, 21.0108]]]}
+  - {name: Walls of the Old Town, from: 1938, to: now, width: 2.5, height: 6, surface: brick, towers: 50, tower: [5, 6, 2], around: [52.2493, 21.0125],
+     osm: [w30064670, w30064671, w30064672, w38091396, w38091397, w135770018, w135771912, w135771918, w328674313, w409263952, w423414240, w558293696, w654311238]}
+  # The ramparts of earth and timber of the forts at Bródno and Jazdów, drawn as rings around their middles.
+  - {name: Rampart of the fort at Bródno, from: 1000, to: 1250, width: 8, height: 3.5, surface: bank, ditch: 6,
+     points: [[52.2925, 21.0291], [52.29284, 21.02895], [52.29308, 21.02855], [52.29317, 21.028], [52.29308, 21.02745], [52.29284, 21.02705], [52.2925, 21.0269], [52.29216, 21.02705], [52.29192, 21.02745], [52.29183, 21.028], [52.29192, 21.02855], [52.29216, 21.02895], [52.2925, 21.0291]]}
+  - {name: Rampart of Jazdów, from: 1150, to: 1263, width: 8, height: 3.5, surface: bank, ditch: 6,
+     points: [[52.2195, 21.03225], [52.21988, 21.03208], [52.22016, 21.03162], [52.22026, 21.031], [52.22016, 21.03038], [52.21988, 21.02992], [52.2195, 21.02975], [52.21912, 21.02992], [52.21884, 21.03038], [52.21874, 21.031], [52.21884, 21.03162], [52.21912, 21.03208], [52.2195, 21.03225]]}
+  - {name: Lubomirski Ramparts, from: 1770, to: 1890, width: 10, height: 3, surface: bank, ditch: 8,
+     points: [[52.2650, 21.0060], [52.2640, 20.9930], [52.2600, 20.9850], [52.2540, 20.9810], [52.2455, 20.9772], [52.2380, 20.9790], [52.2300, 20.9842],
+              [52.2250, 20.9886], [52.2210, 20.9950], [52.2185, 21.0050], [52.2125, 21.0215], [52.2110, 21.0300], [52.2070, 21.0400], [52.2050, 21.0500]]}
+  - {name: Ghetto wall, from: 1940, to: 1943, width: 0.8, height: 3, surface: brick,
+     points: [[52.2510, 20.9846], [52.2538, 20.9933], [52.2536, 20.9990], [52.2512, 21.0006], [52.2492, 20.9992], [52.2465, 20.9985], [52.2445, 21.0012],
+              [52.2430, 20.9990], [52.2395, 21.0010], [52.2362, 21.0030], [52.2345, 21.0000], [52.2318, 20.9998], [52.2310, 20.9930], [52.2340, 20.9890],
+              [52.2380, 20.9865], [52.2420, 20.9850], [52.2440, 20.9775], [52.2500, 20.9800], [52.2510, 20.9846]]}
+
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py), with
+# the years of each in `bridge_years`: a year for one that stands since then, or spans for one that was destroyed and
+# built again. The Kierbedź Bridge stood where the Śląsko-Dąbrowski Bridge stands, on the same piers.
+bridges:
+  - {name: Bridge of Sigismund Augustus, from: 1573, to: 1603, at: [52.2530, 21.0190], bearing: 62, length: 520, width: 6, surface: wood, span: 18}
+  - {name: Pontoon bridge, from: 1775, to: 1864, at: [52.2460, 21.0250], bearing: 55, length: 480, width: 7, surface: wood, clear: 1.2}
+bridge_years:
+  Most Śląsko-Dąbrowski: [[1864, 1944], [1949, now]]
+  Most Księcia Józefa Poniatowskiego: [[1914, 1915], [1927, 1944], [1946, now]]
+  Księcia Józefa Poniatowskiego: [[1914, 1915], [1927, 1944], [1946, now]]
+  Linia średnicowa: [[1931, 1944], [1949, now]]
+  Linia obwodowa: [[1875, 1915], [1921, 1944], [1946, now]]
+  Most Gdański: 1959
+  Most Łazienkowski: 1974
+  Most Generała Stefana Grota-Roweckiego: 1981
+  Most Świętokrzyski: 2000
+  Most Siekierkowski: 2002
+  Most Marii Skłodowskiej-Curie: 2012
+  Most Anny Jagiellonki: 2020
+
+# Streets drawn by hand. Today's streets are the map's.
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened:
+  - {street: Aleja „Solidarności”, year: 1949, width: 40}
+  - {street: Aleja Jana Pawła II, year: 1952, width: 45}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Vistula, at: [52.2560, 21.0180], kind: water, from: 1000, to: now}
+  - {name: Vistula, at: [52.2200, 21.0560], kind: water, from: 1000, to: now}
+  - {name: Vistula, at: [52.2950, 20.9900], kind: water, from: 1000, to: now}
+  - {name: Old Town, at: [52.2497, 21.0122], kind: quarter, from: 1300, to: now}
+  - {name: New Town, at: [52.2535, 21.0080], kind: quarter, from: 1408, to: now}
+  - {name: Praga, at: [52.2530, 21.0350], kind: quarter, from: 1432, to: now}
+  - {name: Powiśle, at: [52.2380, 21.0280], kind: quarter, from: 1600, to: now}
+  - {name: Solec, at: [52.2300, 21.0380], kind: quarter, from: 1350, to: now}
+  - {name: Muranów, at: [52.2470, 20.9930], kind: quarter, from: 1700, to: now}
+  - {name: Wola, at: [52.2350, 20.9600], kind: quarter, from: 1300, to: now}
+  - {name: Mokotów, at: [52.2000, 21.0200], kind: quarter, from: 1300, to: now}
+  - {name: Ochota, at: [52.2150, 20.9750], kind: quarter, from: 1880, to: now}
+  - {name: Żoliborz, at: [52.2700, 20.9850], kind: quarter, from: 1780, to: now}
+  - {name: Saska Kępa, at: [52.2330, 21.0620], kind: quarter, from: 1700, to: now}
+  - {name: Bródno, at: [52.2930, 21.0330], kind: quarter, from: 1000, to: now}
+  - {name: Targówek, at: [52.2760, 21.0520], kind: quarter, from: 1400, to: now}
+  - {name: Grochów, at: [52.2420, 21.0950], kind: quarter, from: 1300, to: now}
+  - {name: Kamionek, at: [52.2470, 21.0620], kind: quarter, from: 1100, to: now}
+  - {name: Czerniaków, at: [52.2000, 21.0480], kind: quarter, from: 1300, to: now}
+  - {name: Wilanów, at: [52.1625, 21.0870], kind: quarter, from: 1300, to: now}
+  - {name: Bielany, at: [52.2860, 20.9550], kind: quarter, from: 1650, to: now}
+  - {name: Ursynów, at: [52.1500, 21.0400], kind: quarter, from: 1977, to: now}
+  - {name: Śródmieście, at: [52.2290, 21.0120], kind: quarter, from: 1916, to: now}
+  - {name: The ghetto, at: [52.2480, 20.9920], kind: quarter, from: 1940, to: 1944}
+  - {name: Warsaw Escarpment, at: [52.2415, 21.0225], kind: hill, from: 1000, to: now}
