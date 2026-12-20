@@ -507,7 +507,10 @@ out vec3 tint;
 out vec4 madeAs;
 `;
 
-/** One wall of a building: an instance per wall, from one corner of the house to the next. */
+/**
+ * One wall of a building: an instance per wall, from one corner of the house to the next. A gable is a second wall
+ * along the same side, from the eaves up to a point over its middle, whose last byte is how much higher that lies.
+ */
 export const WALL_VERTEX = `${HEADER}${SEEN}${SURFACE_OUT}
 // The middle of the tile, in metres, and the height that the tile's heights count from.
 uniform vec2 tile;
@@ -521,7 +524,10 @@ void main() {
   if (!there(years)) { gl_Position = NOWHERE; return; }
   float along = float(gl_VertexID & 1), up = float(gl_VertexID >> 1);
   vec2 a = ends.xy * 0.1, b = ends.zw * 0.1;
-  at = vec3(tile + mix(a, b, along), mix(heights.x, heights.y, up) * 0.1 + datum - sunk());
+  float gable = patternAndSeed.w * 25.5;
+  vec2 range = gable > 0.0 ? vec2(heights.y * 0.1, heights.y * 0.1 + gable) : heights * 0.1;
+  if (gable > 0.0 && up > 0.5) along = 0.5;
+  at = vec3(tile + mix(a, b, along), mix(range.x, range.y, up) + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   float length_ = length(b - a);
@@ -573,9 +579,12 @@ void main() {
   float turn = patternAndTurn.w * (255.0 / 256.0) * PI * 0.5;
   vec2 along = vec2(cos(turn), sin(turn)), across = vec2(-along.y, along.x);
   vec2 halves = middleAndHalves.zw * 0.1;
-  float foot = heights.x * 0.1, eaves = heights.y * 0.1, rise = heights.z * 0.1, slope = heights.w * 0.1;
+  float foot = heights.x * 0.1, eaves = heights.y * 0.1, rise = heights.z * 0.1, slope = abs(heights.w) * 0.1;
   // Slopes deeper than the narrower half meet in a ridge, at the height the slope reaches there.
   float inset = min(slope, min(halves.x, halves.y));
+  // A negative slope is a gable, whose ridge runs along the longer half to walls at both ends.
+  bool gable = heights.w < 0.0, ridgeAlong = halves.x >= halves.y;
+  vec2 insets = !gable ? vec2(inset) : ridgeAlong ? vec2(0.0, inset) : vec2(inset, 0.0);
   float z = corner.z < 0.5 ? foot : corner.z < 1.5 ? eaves : eaves + (slope > 0.0 ? rise * inset / slope : 0.0);
   vec2 middle = tile + middleAndHalves.xy * 0.1;
   int face = int(corner.w + 0.5);
@@ -585,12 +594,13 @@ void main() {
     face += 2;
     spot = -spot;
   }
-  vec2 flat_ = spot * (halves - (corner.z > 1.5 ? inset : 0.0));
+  vec2 flat_ = spot * (halves - (corner.z > 1.5 ? insets : vec2(0.0)));
   at = vec3(middle + along * flat_.x + across * flat_.y, z + datum - sunk());
   from = placed(at);
   gl_Position = clip(from);
   vec2 out_ = face % 4 == 0 ? along : face % 4 == 1 ? across : face % 4 == 2 ? -along : -across;
-  if (face < 4) {
+  bool end = gable && face >= 4 && face < 8 && (face % 2 == 0) == ridgeAlong;
+  if (face < 4 || end) {
     facing = vec3(out_, 0.0);
     // As in WALL_VERTEX: along the wall, and up from 1.5 metres above its foot.
     pattern = vec2(face % 2 == 0 ? flat_.y : flat_.x, z - foot - 1.5);
