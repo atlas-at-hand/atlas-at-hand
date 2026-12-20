@@ -47,8 +47,10 @@ METHOD = (
     "and with sheds, gardens and trees in the yards. They are of timber, bare and later painted red or ochre, until brick and stone were "
     "usual in each part of the town. The fire of 1702 ends most of them. The farms and villages around the town are laid out by rule. "
     "The land rises out of the sea: before each year the water stood higher against today's ground, by a shore displacement for the "
-    "Uppsala area of about 16 metres in 1000 BCE, 6 metres around 1000 and 3.6 metres around 1300, estimated from Stockholm's and the faster "
-    "rise further north. Water reaches every place lower than that which it can reach from today's Ekoln and Fyris."
+    "Uppsala area of about 16 metres in 1000 BCE, 6 metres around 1000 and 3.6 metres around 1300, after published curves for southern Uppland, "
+    "drawn at the level of the first year of each century or half century. Water reaches every place lower than that which it can reach from "
+    "today's Ekoln and Fyris. Where the model of the ground lies too high along the river in the medieval town, the riverside is drawn as water "
+    "until the year the curve falls below its excavated height. Roads before 1900 are of earth, and in the town of cobbles from 1700."
 )
 UNCERTAINTY = (
     "A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates, and so are the areas of the fires. "
@@ -56,8 +58,9 @@ UNCERTAINTY = (
     "Streets that are gone are missing, and the sheds and gardens behind the houses are made up. "
     "The farms and villages before the town are placed where later names, churches and graves put them, and their sizes are estimates. "
     "The old shores come from a model of the ground with the houses and trees taken out, which can be wrong by metres in the built-up town, and "
-    "from a shore displacement that is an estimate to perhaps a metre; people also raised and dug the ground, so a shore can be off by some hundred "
-    "metres. The ground is today's, estimated from a model of roofs and treetops."
+    "from a shore displacement that is an estimate to about 2 metres in the first millennium and up to 5 metres in the Bronze Age, where published "
+    "curves for Uppland differ; people also raised and dug the ground, so a shore can be off by some hundred metres. The ground is today's, "
+    "estimated from a model of roofs and treetops."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); heights produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH "
@@ -80,7 +83,7 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # No coast lies in the square: Ekoln is Mälaren's, and the Fyris runs into it.
     water = petersburg_waters.today(features, lakes, shapely.Polygon()).simplify(1.0)
     bare = terrain.bare(surface, water)
-    ages = rising.waters(geography, features, water, rising.Rising(bare, surface, water, waters.RISE))
+    ages = rising.waters(geography, features, water, rising.Rising(bare, surface, water, waters.RISE), waters.AGES)
     # Stockholm's ages hold only the water that rose and fell with the sea. The Fyris above it, and the lakes, lay in their beds of today.
     inland = _inland(features).intersection(water)
     ages = shores.Waters(ages.today, [(until, shape if until == place.NOW else shapely.union_all([shape, inland])) for until, shape in ages.ages])
@@ -118,7 +121,7 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old_houses = until(old_houses, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut])
     old_houses = landmarks.cleared(old_houses, [*taken, *squares, *strips])
     town = shapely.union_all([place.area(a) for g in geography["growth"] for a in g["areas"]])
-    around = villages(geography["villages"], shapely.union_all([closed, town]), dry)
+    around = villages(geography["villages"], shapely.union_all([closed, town]), dry, farm=fabric.farm)
     before = landmarks.replaced(landmarks.cleared(around, [*taken, *squares, *strips]), [*old_houses, *standing])
     houses = [*standing, *old_houses, *before]
     # Gaps wider than about 50 m between houses stay gardens and grass.
@@ -132,10 +135,13 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     roads = today.ways(features, shapely.prepared.prep(lanes), cKDTree(middles), starts, rail_from=1866, old_from=1280, motorways_from=1965,
                        water=water.buffer(-3), tolerance=2.0, earliest=1645)
     for road in roads:
-        # A road on land that was water came after the land.
+        # A road on land that was water came after the land, and the railway after 1866, in the old town too.
         middle = shapely.LineString(road["points"]).interpolate(0.5, normalized=True)
         if won := dry.since(middle):
             road["from"] = max(road["from"], won + 2)
+        if road["surface"] == "rail":
+            road["from"] = max(road["from"], 1866)
+    roads = _unpaved(roads, place.area(geography["old"]))
     new = [{"from": year, "to": place.NOW, "width": width * 0.6, "surface": "stone", "points": np.round(np.array(piece.coords), 1).tolist()}
            for year, width, line in cut for piece in shapely.get_parts(line) if piece.length > 20]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1870) + 10) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 6000]
@@ -160,6 +166,9 @@ GAPS = 4
 # own height while it is water, as a river does, rather than lying at the lake's.
 SEA_BELOW = 3.0
 
+# Streets in the town were cobbled from about COBBLED, and roads were of earth outside it until ASPHALT.
+COBBLED, ASPHALT = 1700, 1900
+
 SHARED: dict = {}
 
 
@@ -175,6 +184,22 @@ def _inland(features) -> shapely.Geometry:
             if tags.get("water") or shape.area > 20_000:
                 parts.append(shape)
     return shapely.union_all(parts or [shapely.Polygon()])
+
+
+def _unpaved(roads: list[dict], town: shapely.Geometry) -> list[dict]:
+    """The roads of today as they were before ASPHALT: of earth, and in the town of cobbles from COBBLED."""
+    out = []
+    town = shapely.prepared.prep(town)
+    for road in roads:
+        if road["surface"] != "asphalt" or road["from"] >= ASPHALT:
+            out.append(road)
+            continue
+        inside = town.contains(shapely.LineString(road["points"]).interpolate(0.5, normalized=True))
+        steps = [(road["from"], "earth"), *([(max(road["from"], COBBLED), "stone")] if inside else []), (ASPHALT, "asphalt")]
+        for (start, surface), (end, _) in zip(steps, [*steps[1:], (place.NOW, "")], strict=True):
+            if end > start:
+                out.append({**road, "from": start, "to": end if end != place.NOW else road["to"], "surface": surface})
+    return out
 
 
 def _today() -> list:

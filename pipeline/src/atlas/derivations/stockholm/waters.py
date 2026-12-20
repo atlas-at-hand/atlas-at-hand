@@ -87,8 +87,9 @@ class Rising:
         return shapely.union_all(shapes).simplify(CELL * 0.4)
 
 
-def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising: Rising) -> shores.Waters:
-    """Today's water, and all water until each year in which something changed."""
+def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising: Rising, levels: tuple = YEARS) -> shores.Waters:
+    """Today's water, and all water until each year in which something changed. `levels` are the years between which the
+    shore is drawn from the heights, Stockholm's unless a town gives its own."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     known: dict[str, list[BaseGeometry]] = {}
     for f in features:
@@ -103,13 +104,13 @@ def waters(geography: dict, features: list[Feature], whole: BaseGeometry, rising
     # Water that is gone, from a year until a year: lakes filled in and bays cut off.
     lost = [(place.year(e["from"]), place.year(e["to"]), _shapes(e, known)) for e in geography["lost"]]
     rising.close(shapely.union_all([s for _, s in dug] or [shapely.Polygon()]))
-    years = sorted((set(YEARS[1:]) | {y for y, _ in won} | {y for y, _ in dug} | {y for a, b, _ in lost for y in (a, b)}) - {place.NOW})
+    years = sorted((set(levels[1:]) | {y for y, _ in won} | {y for y, _ in dug} | {y for a, b, _ in lost for y in (a, b)}) - {place.NOW})
     risen = {}
     ages = []
     for until in years:
         year = until - 1
         # The level of the age's first year, as the water fell through it.
-        low = max((y for y in YEARS if y < until), default=None) if until <= YEARS[-1] else None
+        low = max((y for y in levels if y < until), default=None) if until <= levels[-1] else None
         if low is not None and low not in risen:
             risen[low] = rising.water(low)
         # Before 1850 the water of the age's level holds today's water too, less what was dug later, on the grid.

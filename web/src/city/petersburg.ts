@@ -36,13 +36,14 @@ const SKINS: Record<Skin, Surface> = {
   green: { ...S.lead, colour: [74, 118, 92] },
   blue: { ...S.lead, colour: [56, 92, 156] },
 };
-/** Roofs of iron sheets painted grey, green or red, or flat. */
+/** Roofs of iron sheets painted grey, green or red, or flat, or of thatch, as on the halls of the Iron Age in Uppsala. */
 const ROOFS: Record<NonNullable<Of<'facade'>['roof']>, Surface> = {
   iron: { ...S.lead, colour: [122, 124, 122] },
   green: { ...S.lead, colour: [88, 124, 102] },
   red: { ...S.lead, colour: [146, 82, 66] },
   flat: S.concrete,
   gable: { ...S.lead, colour: [122, 124, 122] },
+  thatch: { material: MATERIAL.thatch, colour: [128, 108, 74] },
 };
 
 /** A wall's face: windows in rows, `storey` metres apart. */
@@ -122,7 +123,7 @@ export function facade(out: Solids, shape: Of<'facade'>, look: Look, { at, turn,
   const wall = face(shape.colour, shape.storey ?? 4.8);
   const roof = ROOFS[shape.roof ?? 'iron'];
   const height = look === 'ruin' ? shape.height * 0.45 : shape.height;
-  if (outline && outline.length) {
+  if (outline && outline.length && shape.width === undefined) {
     out.at({ x: at[0], y: at[1], z: at[2], turn: 0 });
     for (const [outer, ...holes] of outline) {
       if (!outer) continue;
@@ -135,6 +136,8 @@ export function facade(out: Solids, shape: Of<'facade'>, look: Look, { at, turn,
     else {
       out.box(0, 0, w, d, -4, height, wall, null).box(0, 0, w + 0.8, d + 0.8, height, height + 0.7, TRIM, shape.roof === 'flat' ? roof : null);
       if (shape.roof === 'gable') out.gable(0, 0, w, d, height + 0.7, Math.min(w, d) * 0.3, roof, wall, 0.4);
+      // Thatch lies steep, at about 45 degrees.
+      else if (shape.roof === 'thatch') out.gable(0, 0, w, d, height + 0.7, Math.min(w, d) * 0.5, roof, wall, 0.6);
       else if (shape.roof !== 'flat') out.hip(0, 0, w, d, height + 0.7, Math.min(w, d) * 0.18, roof, 0.4);
     }
     out.at({ x: at[0], y: at[1], z: at[2], turn: 0 });

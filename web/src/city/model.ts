@@ -84,7 +84,11 @@ export type Shape =
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
-  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean; brick?: boolean }
+  | {
+      kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean; brick?: boolean;
+      /** Low baroque caps with lanterns on the towers instead of spires, as Uppsala's of 1748 to 1889. */
+      helm?: boolean;
+    }
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }
@@ -333,13 +337,14 @@ export type Shape =
   | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
   /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
-   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
-   * spire or a dome is in metres east and north of the landmark's place.
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. A phase that
+   * gives its own `width` and `depth` is drawn on that rectangle, as a house that stood before today's. The recipe places a
+   * spire, a dome or a porch by latitude and longitude; here its `at` is in metres east and north of the landmark's place.
    */
   | {
       kind: 'facade'; height: number; width?: number; depth?: number;
       colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
-      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable';
+      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable' | 'thatch';
       spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
       domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
       portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
