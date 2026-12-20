@@ -8,4 +8,6 @@ The story begins in 1000 BCE, when a bay of the Baltic covered the plain. `deriv
 
 The ground draws its fields where `fields.webp` says (`city/fields.py`, `fields: 1` in `web/src/city/grounds/uppsala.ts`). They are today's farmland within 2.2 km of each village from its first houses, and the town's fields on the plain north of it from 1200 to 1890, drawn by hand in `fields` of `geography.yaml`. They lie in strips until the enclosures of 1750 to 1870 and in blocks after.
 
+Trees are spruce, Scots pine and birch (`NORDIC` in `city/trees.py`), and the `forests` of `geography.yaml` and today's woods are closed woods (`Woods`). The old buildings on outlines have pitched roofs (`roof: {kind: ...}`, checked by `check_roof` in `city/landmarks.py`): hipped over stone and brick, gables over wood and the medieval houses.
+
 Lantmäteriet's terrain model needs an account, so the ground is the Copernicus DEM. The royal mounds stand in it already, so their landmarks begin at the lowest point of the ground under them.
