@@ -45,14 +45,23 @@ test.beforeEach(async ({ page }) => {
 function watchForErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (msg) => msg.type() === 'error' && errors.push(`console: ${msg.text()}`));
-  page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
+  // WebKit reports a request that a reload cuts off as a failed access check. The data here comes from the page's own
+  // origin, so no real access check can fail.
+  page.on('pageerror', (error) => /\/data\/.* due to access control checks\.$/.test(error.message) || errors.push(`exception: ${error.message}`));
   page.on('response', (res) => res.status() >= 400 && errors.push(`${res.status()} ${res.url()}`));
   return errors;
 }
 
+/** Reload once the map has come to rest: WebKit reports a fetch that the reload cuts off as an error of the page. */
+async function reload(page: Page): Promise<void> {
+  await expect(page.getByTestId('gl-view').locator('canvas')).toHaveAttribute('data-idle', 'true');
+  await page.reload();
+}
+
 /** The list of layers is folded away. */
 const openLayers = (page: Page) => page.locator('summary', { hasText: 'Layers' }).click();
-const params = (page: Page) => new URL(page.url()).searchParams;
+/** A value in the page's link. Read from the page: Playwright's page.url() may miss a change made without navigating. */
+const inLink = (page: Page, key: string) => page.evaluate((name) => new URLSearchParams(location.search).get(name), key);
 
 test('globe renders and state survives a reload', async ({ page }) => {
   const errors = watchForErrors(page);
@@ -66,10 +75,10 @@ test('globe renders and state survives a reload', async ({ page }) => {
   await expect(page.getByLabel('Coastlines and sea level')).toBeHidden();
   await openLayers(page);
   await page.getByLabel('Coastlines and sea level').check();
-  await expect.poll(() => params(page).get('layers')).toBe('coastline,ice');
+  await expect.poll(() => inLink(page, 'layers')).toBe('coastline,ice');
   await expect(page.getByTestId('layer-status-coastline')).toBeVisible();
 
-  await page.reload();
+  await reload(page);
   await expect(page.getByLabel('Coastlines and sea level')).toBeChecked();
   expect(errors).toEqual([]);
 });
@@ -81,22 +90,22 @@ test('date entry, coordinate search and view modes update the link', async ({ pa
   const date = page.getByLabel('Date', { exact: true }).first();
   await date.fill('9700 BCE');
   await date.press('Enter');
-  await expect.poll(() => params(page).get('t')).toBe('-9699');
+  await expect.poll(() => inLink(page, 't')).toBe('-9699');
 
   await date.fill('9700');
   await date.press('Enter');
   await expect(page.getByText('Enter a year with BCE or CE')).toBeVisible();
-  expect(params(page).get('t')).toBe('-9699');
+  expect(await inLink(page, 't')).toBe('-9699');
 
   const search = page.getByLabel('Search');
   await search.fill('33.9S 151.2E');
   await search.press('Enter');
-  await expect.poll(() => params(page).get('lat')).toBe('-33.9');
-  expect(params(page).get('lon')).toBe('151.2');
+  await expect.poll(() => inLink(page, 'lat')).toBe('-33.9');
+  expect(await inLink(page, 'lon')).toBe('151.2');
 
   await page.getByRole('button', { name: 'Flat map' }).click();
   await expect(page.getByTestId('gl-view').locator('canvas')).toBeVisible();
-  await expect.poll(() => params(page).get('mode')).toBe('flat');
+  await expect.poll(() => inLink(page, 'mode')).toBe('flat');
 
   await page.getByRole('button', { name: 'Text' }).click();
   await expect(page.getByTestId('text-view')).toContainText('9700 BCE');
@@ -129,7 +138,7 @@ test('the dial turns through single years and the slider through all of them', a
   await expect(date).toHaveValue('1649 CE');
   await page.waitForTimeout(100);
   await page.mouse.up();
-  await expect.poll(() => params(page).get('t')).toBe('1649');
+  await expect.poll(() => inLink(page, 't')).toBe('1649');
 
   // The dial follows a year that was typed in, and goes by tens before 3000 BCE.
   await date.fill('12000 BCE');
@@ -159,11 +168,11 @@ test('dark mode follows the device until it is chosen, and the choice stays', as
   await page.getByRole('button', { name: 'Switch to light mode' }).click();
   await expect(root).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('.panel')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-  await page.reload();
+  await reload(page);
   await expect(root).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.reload();
+  await reload(page);
   await expect(root).toHaveAttribute('data-theme', 'dark');
   expect(errors).toEqual([]);
 });
@@ -229,7 +238,7 @@ test('inspecting a point shows values, the anomaly split and the alternative', a
 
   await page.getByRole('button', { name: 'Close' }).click();
   await expect(page.getByTestId('inspector')).toHaveCount(0);
-  expect(params(page).has('p')).toBe(false);
+  expect(await inLink(page, 'p')).toBeNull();
   expect(errors).toEqual([]);
 });
 
@@ -239,12 +248,12 @@ test('variants and reconstructions switch the product and stay in the link', asy
 
   await openLayers(page);
   await page.getByRole('radio', { name: 'Bedrock beneath the ice' }).check();
-  await expect.poll(() => params(page).get('var')).toBe('terrain:bedrock');
+  await expect.poll(() => inLink(page, 'var')).toBe('terrain:bedrock');
   await page.getByRole('radio', { name: 'Top surface' }).check();
-  await expect.poll(() => params(page).has('var')).toBe(false);
+  await expect.poll(() => inLink(page, 'var')).toBeNull();
 
   await page.getByLabel('Reconstruction').selectOption('alt');
-  await expect.poll(() => params(page).get('rec')).toBe('alt');
+  await expect.poll(() => inLink(page, 'rec')).toBe('alt');
   await expect(page.getByTestId('layer-status-ice')).toContainText('20.9 ka BP');
   // Terrain has no alternative product, so it keeps the first reconstruction.
   await expect(page.getByTestId('layer-status-terrain')).toContainText('21 ka BP');
@@ -257,7 +266,7 @@ test('compare shows two synchronized views with their own dates', async ({ page 
   await page.getByLabel('Compare with another date').check();
 
   await expect(page.getByTestId('gl-view-compare')).toBeVisible();
-  await expect.poll(() => params(page).get('t2')).toBe(String(new Date().getFullYear()));
+  await expect.poll(() => inLink(page, 't2')).toBe(String(new Date().getFullYear()));
   await expect(page.getByTestId('layer-compare-coastline')).toContainText('1950 CE');
   await expect(page.locator('.view-label')).toHaveText(['20,000 BCE', `${new Date().getFullYear()} CE`]);
 

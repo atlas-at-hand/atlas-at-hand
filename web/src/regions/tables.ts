@@ -43,7 +43,7 @@ const premultiplied = (colour: string, opacity: number) => [...rgb(colour), 1].m
 const inksOf = new WeakMap<string[], Uint8Array[]>();
 function stateInks(colours: string[]): Uint8Array[] {
   let inks = inksOf.get(colours);
-  if (!inks) inksOf.set(colours, (inks = colours.map((colour) => Uint8Array.from(premultiplied(colour, STATE_OPACITY)))));
+  if (!inks) inksOf.set(colours, (inks = colours.map((colour) => new Uint8Array(premultiplied(colour, STATE_OPACITY)))));
   return inks;
 }
 

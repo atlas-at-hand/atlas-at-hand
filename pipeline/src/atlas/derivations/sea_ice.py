@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from affine import Affine
 from rasterio.warp import Resampling, reproject
+from scipy import ndimage
 from scipy.ndimage import distance_transform_edt, label
 
 from atlas.catalogue import LegendEntry, Product, Snapshot, Uncertainty, ValueClass, Values
@@ -32,6 +33,8 @@ TRANSFORM = Affine(360 / SHAPE[1], 0, -180, 0, -180 / SHAPE[0], 90)
 SEA_ICE_COLOUR = "#dfeaf2"
 # Shares run from 0 to 1. Ice in half of the years, or over half of a cell, counts.
 THRESHOLD = 0.5
+# The Gaussian, in cells of the atlas's grid, that rounds GLOMAP's 1-degree cells, as atlas.ice7g_fine does.
+ROUND_CELLS = 2.0
 # Steps of a grid per unit of share.
 SCALE = 1000
 OPEN, ICE, LAND = 0, 1, 2
@@ -48,8 +51,9 @@ METHOD = (
     "computes its median edge. In the north only the pack around the pole is kept, because the satellites see "
     "false ice in narrow water near land. Last Glacial Maximum, 23,000 to 19,000 years before present: a sea-ice fraction "
     "of one half or more in August in the north and February in the south, from GLOMAP. Both are interpolated "
-    "to a quarter of a degree, continued to the coast of the date, and drawn only where the atlas's terrain "
-    "lies below sea level."
+    "to a quarter of a degree, GLOMAP's then rounded with a Gaussian of 55 km so that its 1-degree cells "
+    "do not show. Both are continued to the coast of the date and drawn only where the atlas's terrain lies "
+    "below sea level."
 )
 UNCERTAINTY = (
     "Nothing is reconstructed between the two snapshots. Studies find a minimum of Arctic sea ice between about "
@@ -104,7 +108,18 @@ def glacial_share(path: Path) -> tuple[np.ndarray, np.ndarray]:
     upper = north.lat[:, None] > 0
     share = interpolate_to_grid(np.where(upper, north.fraction, south.fraction), north.lat, north.lon, SHAPE)
     land = np.roll(~np.where(upper, north.sea, south.sea)[::-1], 180, axis=1)
-    return share, np.kron(land, np.ones((4, 4), bool))
+    return round_cells(share), np.kron(land, np.ones((4, 4), bool))
+
+
+def round_cells(share: np.ndarray) -> np.ndarray:
+    """Round GLOMAP's cells: bilinear alone leaves their edges as steps where the fraction goes from none to all in one cell.
+
+    The Gaussian is as wide in kilometres east to west as north to south, so it reaches across more cells near the poles.
+    """
+    share = ndimage.gaussian_filter1d(share, ROUND_CELLS, axis=0, mode="nearest")
+    lat = 90 - (np.arange(SHAPE[0]) + 0.5) * 180 / SHAPE[0]
+    across = np.minimum(ROUND_CELLS / np.cos(np.radians(lat)), SHAPE[1] / 8)
+    return np.stack([ndimage.gaussian_filter1d(row, sigma, mode="wrap") for row, sigma in zip(share, across, strict=True)])
 
 
 def write_snapshot(out: Path, name: str, share: np.ndarray, land: np.ndarray, tags: dict[str, str]) -> dict[str, str]:

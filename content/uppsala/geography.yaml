@@ -1,0 +1,279 @@
+# Where the town was built up and when, its fires, gardens and bridges, and the farms and villages around it. Places are
+# latitude and longitude. Everything here is drawn by hand from today's streets, the articles cited in stages.yaml and
+# general knowledge of published maps, and is approximate: the edges of the town to some hundreds of metres. The water
+# of each age before 1850 comes from today's ground and the rising of the land (derivations/uppsala/waters.py).
+
+# The town of the plan of 1643, where bridges without a year of their own are of the 18th and 19th centuries
+# (st_petersburg/bridges.py).
+old: [[59.8643, 17.6340], [59.8600, 17.6425], [59.8556, 17.6525], [59.8522, 17.6457], [59.8545, 17.6405], [59.8553, 17.6330],
+      [59.8556, 17.6295], [59.8584, 17.6238], [59.8615, 17.6303]]
+
+# Parts of the town where most houses of today without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (Stockholm's modern.py).
+eras:
+  # Fjärdingen around the cathedral, which the plan of 1643 left alone: houses of the 18th and 19th centuries among later ones.
+  - area: [[59.86080, 17.62960], [59.86000, 17.63420], [59.85780, 17.63560], [59.85560, 17.63420], [59.85540, 17.62980], [59.85840, 17.62600]]
+    years: [[1700, 1860, 0.25], [1860, 1915, 0.35], [1915, 1958, 0.2]]
+  # The town on the east bank, much of it pulled down and built again from 1958 to 1978.
+  - area: [[59.86430, 17.63400], [59.86000, 17.64250], [59.85560, 17.65250], [59.85220, 17.64570], [59.85600, 17.63700], [59.86120, 17.63300]]
+    years: [[1700, 1860, 0.06], [1860, 1915, 0.2], [1915, 1958, 0.22], [1958, 1980, 0.4]]
+  # Luthagen and Svartbäcken, from the plan of 1880 on.
+  - area: [[59.87300, 17.62200], [59.87100, 17.63800], [59.86450, 17.64000], [59.86200, 17.62300], [59.86000, 17.61500], [59.86600, 17.61300]]
+    years: [[1880, 1930, 0.4], [1930, 1960, 0.35]]
+  # Fålhagen and the blocks east of the railway.
+  - area: [[59.86500, 17.64400], [59.86200, 17.66000], [59.85400, 17.66600], [59.85200, 17.65400], [59.85800, 17.64700]]
+    years: [[1890, 1930, 0.3], [1930, 1965, 0.4]]
+  # Kvarngärdet, built in the 1940s and 1950s.
+  - area: [[59.87300, 17.64000], [59.87300, 17.65800], [59.86600, 17.66000], [59.86500, 17.64400]]
+    years: [[1940, 1960, 0.8]]
+  # Eriksberg and Norby.
+  - area: [[59.85400, 17.59900], [59.85300, 17.61900], [59.84300, 17.62000], [59.84200, 17.60200]]
+    years: [[1940, 1970, 0.75]]
+  # Sala backe and Gränby.
+  - area: [[59.88200, 17.65800], [59.88000, 17.68500], [59.86600, 17.68500], [59.86500, 17.66000]]
+    years: [[1955, 1975, 0.8]]
+  # Flogsta's blocks of flats for students, of 1969 to 1973.
+  - area: [[59.85700, 17.57700], [59.85600, 17.59500], [59.84800, 17.59600], [59.84800, 17.57800]]
+    years: [[1968, 1974, 0.85]]
+  # Gottsunda, Valsätra and Sunnersta.
+  - area: [[59.82400, 17.60800], [59.82300, 17.64000], [59.79500, 17.66500], [59.79300, 17.61500]]
+    years: [[1965, 1985, 0.75]]
+  # Stenhagen.
+  - area: [[59.85700, 17.54700], [59.85600, 17.57000], [59.84500, 17.57000], [59.84500, 17.54700]]
+    years: [[1970, 1985, 0.8]]
+  # Sävja.
+  - area: [[59.82800, 17.68800], [59.82700, 17.71600], [59.81200, 17.71600], [59.81200, 17.68800]]
+    years: [[1965, 1990, 0.6]]
+  # The industries of Boländerna.
+  - area: [[59.86000, 17.66500], [59.85800, 17.70500], [59.84600, 17.70500], [59.84800, 17.66500]]
+    years: [[1950, 1990, 0.7]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside. Uppsala had no town wall.
+growth:
+  # Östra Aros, on both banks south of the falls (the thesis on Östra Aros, pp. 31 to 33): on the east bank in the blocks
+  # Rådhuset, Bryggaren and Bangårdsgatan south of Stora torget, and on the west bank below the cathedral. Building around
+  # Gamla torget, which joined the two, began between 1150 and 1200.
+  - year: 1100
+    areas:
+      - [[59.85900, 17.63750], [59.85820, 17.64020], [59.85680, 17.64400], [59.85560, 17.64320], [59.85620, 17.64000], [59.85780, 17.63780]]
+      - [[59.86030, 17.63350], [59.85950, 17.63500], [59.85840, 17.63520], [59.85800, 17.63350], [59.85900, 17.63180]]
+  # The two halves of the medieval town: the canons, the friars and the school on the west bank around the cathedral,
+  # and the burghers on the east bank.
+  - year: 1280
+    areas:
+      - [[59.86280, 17.63450], [59.86200, 17.63850], [59.85950, 17.64100], [59.85700, 17.64050], [59.85620, 17.63900], [59.85800, 17.63650], [59.86000, 17.63450]]
+      - [[59.86080, 17.63250], [59.85920, 17.63450], [59.85720, 17.63500], [59.85580, 17.63350], [59.85600, 17.63000], [59.85800, 17.62900], [59.86000, 17.63000]]
+  - year: 1450
+    areas:
+      - [[59.86400, 17.63400], [59.86280, 17.63950], [59.86000, 17.64250], [59.85680, 17.64200], [59.85560, 17.64000], [59.85780, 17.63620], [59.86100, 17.63380]]
+      - [[59.86150, 17.63150], [59.85950, 17.63450], [59.85700, 17.63550], [59.85550, 17.63380], [59.85560, 17.62900], [59.85800, 17.62750], [59.86050, 17.62900]]
+  # The grid of the plan of 1643, carried out by about 1660 within Kungsgatan, Strandbodgatan, Kyrkogårdsgatan and Skolgatan.
+  - year: 1660
+    areas:
+      - [[59.86430, 17.63400], [59.86000, 17.64250], [59.85560, 17.65250], [59.85220, 17.64570], [59.85450, 17.64050], [59.85700, 17.63620]]
+      - [[59.86150, 17.63030], [59.85950, 17.63450], [59.85700, 17.63560], [59.85530, 17.63300], [59.85560, 17.62950], [59.85840, 17.62380]]
+  # The slopes of Fjärdingen.
+  - year: 1760
+    areas:
+      - [[59.85840, 17.62380], [59.86000, 17.62700], [59.85700, 17.62950], [59.85530, 17.62800]]
+  # The town grew past the square of 1643 only after its toll was abolished in 1810: the suburb on the road north along
+  # Svartbäcksgatan, east of the river.
+  - year: 1820
+    areas:
+      - [[59.86900, 17.62700], [59.86800, 17.63300], [59.86430, 17.63450], [59.86200, 17.63250], [59.86400, 17.63100]]
+  # The plan of 1880: the town grows north to Svartbäcken and east towards Vaksala, past the railway of 1866.
+  - year: 1880
+    areas:
+      - [[59.87000, 17.62500], [59.86900, 17.63400], [59.86450, 17.64100], [59.86200, 17.63100], [59.86300, 17.62500]]
+      - [[59.86450, 17.64100], [59.85950, 17.65200], [59.85600, 17.65450], [59.85560, 17.65250], [59.86000, 17.64250]]
+      - [[59.85840, 17.62380], [59.86100, 17.62500], [59.86000, 17.62900], [59.85600, 17.62900], [59.85500, 17.62700]]
+  # Luthagen, Fålhagen, Kåbo and the hospital's quarter.
+  - year: 1910
+    areas:
+      - [[59.87300, 17.62200], [59.87150, 17.63800], [59.86700, 17.64300], [59.86450, 17.64100], [59.86200, 17.62300], [59.86500, 17.61800]]
+      - [[59.86600, 17.64300], [59.86100, 17.65800], [59.85400, 17.66000], [59.85300, 17.65400], [59.85900, 17.64500]]
+      - [[59.85840, 17.62380], [59.85700, 17.61700], [59.85000, 17.61900], [59.84800, 17.62600], [59.85300, 17.62700]]
+      - [[59.85220, 17.64570], [59.85000, 17.65300], [59.84600, 17.64700], [59.84700, 17.63800], [59.85200, 17.63900]]
+  # Tunabackar, Rickomberga and the first blocks of Kvarngärdet and Eriksberg; the villas of Gamla Uppsala's station village.
+  - year: 1935
+    areas:
+      - [[59.87800, 17.62000], [59.87700, 17.64200], [59.87100, 17.64800], [59.86700, 17.64300], [59.87300, 17.62200]]
+      - [[59.86500, 17.61800], [59.86200, 17.60800], [59.85500, 17.60800], [59.85700, 17.61700], [59.86200, 17.62300]]
+      - [[59.86100, 17.65800], [59.86000, 17.66600], [59.85300, 17.66700], [59.85400, 17.66000]]
+      - [[59.85000, 17.61900], [59.84800, 17.60800], [59.84300, 17.61200], [59.84500, 17.62600], [59.84800, 17.62600]]
+      - [[59.89850, 17.63600], [59.89800, 17.64200], [59.89300, 17.64300], [59.89350, 17.63600]]
+
+# The farms and villages around the town, with the share of their lots built on in each year, until the city
+# swallowed them. Those before the town are placed where the medieval churches, the graves of the Iron Age and later
+# villages put them, on ground that had risen out of the water; their sizes and years are estimates.
+villages:
+  # The royal estate had its halls on terraces and a few farms; Suecia antiqua shows a handful of farms by the church about 1700.
+  - {name: Gamla Uppsala, at: [59.89950, 17.63450], radius: 320, levels: [[-200, 0], [200, 0.1], [550, 0.15], [1100, 0.15], [1300, 0.2], [1700, 0.2], [1900, 0.3], [1960, 0.2], [1990, 0]]}
+  - {name: Vaksala, at: [59.87650, 17.68750], radius: 220, levels: &iron [[0, 0], [400, 0.2], [1100, 0.3], [1650, 0.3], [1900, 0.3], [1965, 0]]}
+  - {name: Danmark, at: [59.83350, 17.74300], radius: 200, levels: *iron}
+  - {name: Funbo, at: [59.85650, 17.85300], radius: 180, levels: *iron}
+  - {name: Lagga, at: [59.79750, 17.83800], radius: 180, levels: *iron}
+  - {name: Börje, at: [59.88450, 17.50250], radius: 180, levels: *iron}
+  - {name: Läby, at: [59.84900, 17.52550], radius: 160, levels: *iron}
+  - {name: Ärentuna, at: [59.95500, 17.60800], radius: 180, levels: *iron}
+  - {name: Bälinge, at: [59.94550, 17.53150], radius: 200, levels: [[0, 0], [400, 0.2], [1100, 0.3], [1650, 0.3], [1900, 0.35], [1960, 0.4], [2000, 0]]}
+  - {name: Åkerby, at: [59.92350, 17.49900], radius: 150, levels: *iron}
+  - {name: Uppsala-Näs, at: [59.78850, 17.59700], radius: 160, levels: [[500, 0], [800, 0.2], [1200, 0.3], [1650, 0.3], [1900, 0.3], [1965, 0]]}
+  - {name: Dalby, at: [59.75980, 17.57320], radius: 150, levels: [[500, 0], [800, 0.2], [1200, 0.3], [1650, 0.3], [1900, 0.3], [1965, 0]]}
+  - {name: Vänge, at: [59.85650, 17.43750], radius: 180, levels: *iron}
+  - {name: Ulva, at: [59.91250, 17.57800], radius: 130, levels: [[700, 0], [1000, 0.2], [1300, 0.35], [1700, 0.35], [1960, 0.2], [1984, 0]]}
+  - {name: Valsgärde, at: [59.92700, 17.62900], radius: 130, levels: [[400, 0], [550, 0.3], [1100, 0.25], [1541, 0.3], [1900, 0.3], [1960, 0]]}
+  - {name: Ultuna, at: [59.81500, 17.65700], radius: 170, levels: [[600, 0], [900, 0.25], [1300, 0.3], [1848, 0.3], [1900, 0]]}
+  - {name: Sunnersta, at: [59.80150, 17.65900], radius: 150, levels: [[800, 0], [1100, 0.2], [1650, 0.25], [1960, 0]]}
+  - {name: Kåbo, at: [59.84900, 17.61900], radius: 160, levels: [[800, 0], [1100, 0.25], [1650, 0.3], [1890, 0.3], [1910, 0]]}
+  - {name: Norby, at: [59.84500, 17.60700], radius: 150, levels: [[800, 0], [1100, 0.25], [1650, 0.3], [1920, 0]]}
+  - {name: Flogsta, at: [59.85000, 17.59000], radius: 150, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1960, 0]]}
+  - {name: Ekeby, at: [59.84300, 17.59700], radius: 140, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1950, 0]]}
+  - {name: Håga, at: [59.83800, 17.58300], radius: 140, levels: [[-900, 0], [-700, 0.2], [500, 0.25], [1650, 0.3], [1960, 0]]}
+  - {name: Berthåga, at: [59.86200, 17.58700], radius: 140, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1950, 0]]}
+  - {name: Gränby, at: [59.87700, 17.67200], radius: 150, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1955, 0]]}
+  - {name: Årsta, at: [59.86600, 17.68600], radius: 140, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1960, 0]]}
+  - {name: Bolanda, at: [59.85700, 17.67800], radius: 140, levels: [[800, 0], [1100, 0.25], [1650, 0.3], [1945, 0]]}
+  - {name: Sävja, at: [59.82000, 17.70000], radius: 150, levels: [[700, 0], [1000, 0.25], [1650, 0.3], [1965, 0]]}
+  - {name: Husby, at: [59.88600, 17.70800], radius: 140, levels: [[600, 0], [900, 0.25], [1650, 0.3], [1990, 0]]}
+  - {name: Storvreta, at: [59.96000, 17.70500], radius: 140, levels: [[800, 0], [1100, 0.2], [1650, 0.25], [1880, 0.3], [1960, 0]]}
+
+# The fires, which end the houses in their areas. Most of an area was built again within `until`, and `rebuilt` is the
+# share of lots that were. The areas are estimates.
+fires:
+  # The fire of 1543, in which St Per's church, the Franciscans and the archbishop's castle burned.
+  - {year: 1543, until: 1560, rebuilt: 0.8, area: [[59.86200, 17.63300], [59.86100, 17.63900], [59.85800, 17.64100], [59.85650, 17.63800], [59.85700, 17.63150], [59.85950, 17.63000]]}
+  # The great fire of 16 May 1702, which began by Gamla torget and crossed the wooden bridges to the west bank.
+  - {year: 1702, until: 1730, rebuilt: 0.8, area: [[59.86450, 17.63300], [59.86000, 17.64300], [59.85560, 17.65200], [59.85250, 17.64550], [59.85450, 17.63900], [59.85550, 17.63000], [59.85850, 17.62550], [59.86150, 17.62900]]}
+
+# From when houses were built of brick or stone rather than timber, in parts of the town, and `share`, how many of them
+# were of brick in the two centuries before. Elsewhere from 1890.
+stone:
+  # Domberget: the canons' and the professors' houses, some of them of brick from the 13th century.
+  - {from: 1700, share: 0.35, area: [[59.85980, 17.63250], [59.85900, 17.63550], [59.85700, 17.63520], [59.85600, 17.63300], [59.85700, 17.63050], [59.85880, 17.63080]]}
+  # Around Stora torget, where merchants built of brick and plastered after the fire of 1702.
+  - {from: 1800, share: 0.2, area: [[59.86000, 17.63700], [59.85900, 17.64050], [59.85750, 17.64050], [59.85700, 17.63800], [59.85850, 17.63650]]}
+
+# Land of today that was water until a year. The water of each age before 1850 comes from the ground (waters.py). Along
+# the river in the medieval town the model of the ground lies 5 to 8 metres too high, where the excavation of the block
+# Bryggaren found the settlement of the late 12th century at about 4 metres (the thesis on Östra Aros, p. 26), and the
+# low ground called Islandet at about 3 metres flooded through the Middle Ages (Kjellberg 2006). Each is water until the
+# shore displacement falls below its height. Both outlines are estimates.
+fills:
+  # The east bank from Gamla torget to Islandsfallet, at about 4 metres.
+  - year: 1175
+    areas:
+      - [[59.8588, 17.6368], [59.8584, 17.6385], [59.8572, 17.6410], [59.8558, 17.6432], [59.8549, 17.6421], [59.8560, 17.6400], [59.8575, 17.6378], [59.8585, 17.6363]]
+  # Islandet, on both sides of Islandsfallet, at about 3 metres.
+  - year: 1375
+    areas:
+      - [[59.8560, 17.6400], [59.8552, 17.6440], [59.8540, 17.6455], [59.8530, 17.6440], [59.8538, 17.6405], [59.8548, 17.6390]]
+# Waters of today that were dug later, with the year they first held water.
+dug: []
+# Waters that are gone, from a year until a year.
+lost: []
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Gamla torget, from: 1150, to: now, area: [[59.85884, 17.63597], [59.85867, 17.63636], [59.85901, 17.63685], [59.85915, 17.63657]]}
+  - {name: Stora torget, from: 1650, to: now, area: [[59.85859, 17.63815], [59.85818, 17.63882], [59.85855, 17.63962], [59.85893, 17.63889]]}
+  - {name: Sankt Eriks torg, from: 1300, to: now, area: [[59.85852, 17.63213], [59.85867, 17.63337], [59.85905, 17.63403], [59.85917, 17.63379], [59.85888, 17.63337], [59.85907, 17.63286]]}
+  - {name: Vaksala torg, from: 1890, to: now, area: [[59.86112, 17.64484], [59.86058, 17.64567], [59.86121, 17.64701], [59.86158, 17.64838], [59.86217, 17.64713]]}
+  - {name: The yard of Gamla Uppsala's kings, from: 500, to: 1300, area: [[59.90060, 17.63180], [59.90050, 17.63420], [59.89980, 17.63430], [59.89990, 17.63190]]}
+
+# The town's own fields on the plain north of it, on both sides of the Fyris, which the town of the 19th and 20th
+# centuries covered. Today's farmland near the villages above counts as their fields from their first houses
+# (derivations/city/fields.py), within 2.2 km. The edges and years of the town's fields are estimates.
+fields:
+  - {name: The town's fields, from: 1200, to: 1890, area: [[59.8628, 17.6050], [59.8645, 17.6160], [59.8638, 17.6270], [59.8650, 17.6350], [59.8640, 17.6440], [59.8662, 17.6530], [59.8660, 17.6630], [59.8705, 17.6720], [59.8745, 17.6790], [59.8790, 17.6770], [59.8820, 17.6700], [59.8868, 17.6640], [59.8875, 17.6540], [59.8892, 17.6460], [59.8860, 17.6380], [59.8845, 17.6290], [59.8812, 17.6200], [59.8790, 17.6110], [59.8748, 17.6050], [59.8700, 17.5990], [59.8660, 17.6010]]}
+
+# Gardens and parks that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The castle garden, spread: 220, from: 1545, to: 1700, area: [[59.85500, 17.63800], [59.85480, 17.64150], [59.85320, 17.64200], [59.85350, 17.63850]]}
+  # Rudbeck's garden of plants, laid out again by Linnaeus in beds with gravel paths and few trees.
+  - {name: Linnaeus Garden, spread: 1500, from: 1655, to: now, area: [[59.86206, 17.63266], [59.86154, 17.63359], [59.86248, 17.63559], [59.86309, 17.63447], [59.86228, 17.63272]]}
+  - {name: The Botanical Garden, spread: 500, from: 1664, to: now, area: [[59.85235, 17.62518], [59.84919, 17.62799], [59.85010, 17.63033], [59.85145, 17.62825], [59.85252, 17.63337], [59.85393, 17.63222]]}
+  - {name: Odinslund, spread: 120, from: 1759, to: now, area: [[59.85654, 17.63107], [59.85608, 17.63126], [59.85556, 17.63190], [59.85615, 17.63341], [59.85637, 17.63318], [59.85661, 17.63262]]}
+  - {name: The old cemetery, spread: 200, from: 1790, to: now, area: [[59.85700, 17.61800], [59.85600, 17.62700], [59.85200, 17.62600], [59.85250, 17.61900]]}
+  - {name: The English Park, spread: 180, from: 1830, to: now, area: [[59.85471, 17.62663], [59.85336, 17.62906], [59.85389, 17.63159], [59.85432, 17.63239], [59.85480, 17.63194], [59.85561, 17.63167], [59.85583, 17.63128], [59.85528, 17.63004], [59.85576, 17.62886]]}
+  - {name: The town garden, spread: 220, from: 1860, to: now, area: [[59.85450, 17.64150], [59.85000, 17.64500], [59.84900, 17.64250], [59.85350, 17.63950]]}
+  - {name: Observatory park, spread: 200, from: 1853, to: now, area: [[59.85782, 17.61918], [59.85735, 17.61940], [59.85616, 17.62155], [59.85761, 17.62476], [59.85918, 17.62218]]}
+  - {name: University Park, spread: 180, from: 1887, to: now, area: [[59.85819, 17.62953], [59.85757, 17.63065], [59.85765, 17.63153], [59.85836, 17.63140], [59.85860, 17.63175], [59.85889, 17.63104]]}
+
+# Forest on the ridges and the land around them, until fields and the town took it. Its trees start on their ground once it is land.
+forests:
+  - {name: The forest of the town's woods, from: 1000 BCE, to: now, area: [[59.84800, 17.60500], [59.84500, 17.63000], [59.83000, 17.63500], [59.82800, 17.60000]]}
+  - {name: The pines of Kronparken, from: 1000 BCE, to: now, area: [[59.84100, 17.63800], [59.84000, 17.64800], [59.83400, 17.64900], [59.83500, 17.63800]]}
+  - {name: The forest of Ultunaåsen, from: 1000 BCE, to: now, area: [[59.83300, 17.65300], [59.83200, 17.66800], [59.81800, 17.66800], [59.81900, 17.65500]]}
+  - {name: The forests of Lunsen, from: 1000 BCE, to: now, area: [[59.83000, 17.72000], [59.82500, 17.87000], [59.76000, 17.87000], [59.76000, 17.70000], [59.80000, 17.68000]]}
+  - {name: The forests west of Håga, from: 1000 BCE, to: now, area: [[59.84000, 17.40000], [59.83500, 17.56000], [59.80000, 17.60000], [59.76000, 17.60000], [59.76000, 17.40000]]}
+  - {name: The forest on the ridge north of the town, from: 1000 BCE, to: 1100, area: [[59.88800, 17.61800], [59.88600, 17.64000], [59.86500, 17.64000], [59.86500, 17.62000]]}
+  - {name: The forests of the north-east, from: 1000 BCE, to: now, area: [[59.99000, 17.72000], [59.99000, 17.87000], [59.90000, 17.87000], [59.90500, 17.72000]]}
+
+# Uppsala had no town wall. The castle's bastions are a landmark of their own.
+walls: []
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (st_petersburg/bridges.py).
+# The medieval Dombron at the ford is known from the late 13th century, Munkbron from the 16th, and the first Nybron was
+# built in 1645 for the plan of 1643. The wooden bridges burned in 1702, and wooden ones stood again until stone bridges
+# took their place (Kjellberg 2006; sv.wikipedia: Nybron, Islandsbron, S:t Olofsbron, Jernbron).
+bridges:
+  - {name: Dombron, from: 1280, to: 1702, at: [59.85870, 17.63600], bearing: 45, length: 40, width: 5, span: 8, surface: wood}
+  - {name: Munkbron, from: 1550, to: 1702, at: [59.85497, 17.64156], bearing: 59, length: 33, width: 5, span: 8, surface: wood}
+  - {name: Nybron, from: 1645, to: 1702, at: [59.85790, 17.63745], bearing: 50, length: 40, width: 5, span: 8, surface: wood}
+  - {name: Dombron of wood, from: 1703, to: 1760, at: [59.85865, 17.63604], bearing: 43, length: 30, width: 5, span: 8, surface: wood}
+  - {name: Nybron of wood, from: 1703, to: 1775, at: [59.85788, 17.63747], bearing: 49, length: 35, width: 5, span: 8, surface: wood}
+  - {name: Islandsbron of wood, from: 1841, to: 1956, at: [59.85498, 17.64154], bearing: 58, length: 35, width: 6, span: 10, surface: wood}
+  - {name: Jernbron, from: 1846, to: 1964, at: [59.85996, 17.63316], bearing: 48, length: 45, width: 6, span: 20, surface: travertine}
+bridge_years:
+  Ostkustbanan: 1866
+  Dombron: 1760
+  Kvarnbron: 1759
+  Nybron: 1775
+  Munkgatan: 1956
+  Sankt Olofsbron: 1964
+  Haglunds bro: 1901
+  Järnbron: 1987
+  Kungsängsbron: 1966
+  Tullgarnsbron: 2024
+
+# Rows of booths and stores on narrow lots between the medieval street along the river and the water, with lanes down to
+# it, many of brick, until the building ordinance after the fire of 1702 cleared them (Kjellberg 2006, pp. 55 to 62). The
+# booths stand on the land within 14 metres of today's water inside each area, and `brick` is the share of them of brick.
+booths:
+  # The east bank from Klosterparken to Islandsfallet, along today's Östra Ågatan.
+  - {from: 1200, to: 1702, brick: 0.35, area: [[59.8612, 17.6320], [59.8612, 17.6340], [59.8590, 17.6368], [59.8570, 17.6405], [59.8553, 17.6428], [59.8553, 17.6410], [59.8570, 17.6390], [59.8590, 17.6353], [59.8602, 17.6328]]}
+  # The west bank from Fyristorg to Islandsfallet, along today's Västra Ågatan, where the Holy Spirit's house stood.
+  - {from: 1300, to: 1702, brick: 0.25, area: [[59.8578, 17.6376], [59.8570, 17.6390], [59.8560, 17.6400], [59.8552, 17.6410], [59.8552, 17.6395], [59.8560, 17.6385], [59.8570, 17.6375], [59.8578, 17.6361]]}
+streets: []
+# Streets of today that were cut through old houses, with the year they opened and their width.
+opened: []
+
+# Names on the map of the town. `kind` is hill, quarter or water.
+quarters:
+  - {name: Salafjärden, at: [59.8480, 17.6650], kind: water, from: 1000 BCE, to: 1000}
+  - {name: The bay of Mälaren, at: [59.8300, 17.6650], kind: water, from: 1000 BCE, to: 1200}
+  - {name: Ekoln, at: [59.7850, 17.6150], kind: water, from: 1200, to: now}
+  - {name: Fyrisån, at: [59.8520, 17.6448], kind: water, from: 1000, to: now}
+  - {name: Östra Aros, at: [59.8592, 17.6372], kind: quarter, from: 1050, to: 1273}
+  - {name: Fjärdingen, at: [59.8572, 17.6305], kind: quarter, from: 1300, to: now}
+  - {name: Svartbäcken, at: [59.8615, 17.6350], kind: quarter, from: 1305, to: 1880}
+  - {name: Svartbäcken, at: [59.8685, 17.6330], kind: quarter, from: 1880, to: now}
+  - {name: Luthagen, at: [59.8650, 17.6220], kind: quarter, from: 1880, to: now}
+  - {name: Fålhagen, at: [59.8570, 17.6570], kind: quarter, from: 1890, to: now}
+  - {name: Kåbo, at: [59.8490, 17.6200], kind: quarter, from: 1200, to: now}
+  - {name: Kvarngärdet, at: [59.8695, 17.6505], kind: quarter, from: 1940, to: now}
+  - {name: Eriksberg, at: [59.8480, 17.6100], kind: quarter, from: 1940, to: now}
+  - {name: Sala backe, at: [59.8700, 17.6680], kind: quarter, from: 1955, to: now}
+  - {name: Gränby, at: [59.8745, 17.6740], kind: quarter, from: 1960, to: now}
+  - {name: Flogsta, at: [59.8520, 17.5860], kind: quarter, from: 1969, to: now}
+  - {name: Gottsunda, at: [59.8100, 17.6250], kind: quarter, from: 1970, to: now}
+  - {name: Sävja, at: [59.8190, 17.7020], kind: quarter, from: 1965, to: now}
+  - {name: Stenhagen, at: [59.8510, 17.5590], kind: quarter, from: 1970, to: now}
+  - {name: Boländerna, at: [59.8530, 17.6850], kind: quarter, from: 1950, to: now}
+  - {name: Kungsängen, at: [59.8380, 17.6620], kind: quarter, from: 1750, to: now}
+  - {name: Domberget, at: [59.8584, 17.6328], kind: hill, from: 1000 BCE, to: now}
+  - {name: Kasåsen, at: [59.8530, 17.6330], kind: hill, from: 1000 BCE, to: now}
+  - {name: Uppsalaåsen, at: [59.8880, 17.6280], kind: hill, from: 1000 BCE, to: now}

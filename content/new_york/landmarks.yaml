@@ -1,0 +1,480 @@
+# The landmarks of New York, with the recipe each one is drawn from (web/src/city/landmarks.ts, london.ts, domes.ts and
+# newyork.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and
+# directions of what stands come from OpenStreetMap. What is gone is placed from published plans and articles, to about
+# 30 metres at best. Manhattan's grid runs 29 degrees east of north, so a front on an avenue faces 119 or 299 and one on
+# a street 29 or 209. New here: towers in setbacks (`setback`) and the Statue of Liberty (`liberty`).
+
+# Mannahatta and the Lenape
+- {id: sapohanikan, name: Sapohanikan, at: [40.73700, -74.00880], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: longhall, width: 6, depth: 18, height: 5}, phases: [[1500, 1640, whole]], built: "a Lenape landing and planting ground, in use before the Dutch came",
+   text: "A Lenape place on the Hudson shore near today's Gansevoort Street, where tobacco was grown and canoes landed. Its houses are drawn as one long bark house, and nobody knows how many there were.", wiki: "Sapohanikan"}
+- {id: werpoes, name: Werpoes, at: [40.71760, -74.00110], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: longhall, width: 6, depth: 16, height: 5}, phases: [[1500, 1630, whole]], built: "a Lenape camp by the fresh pond, before the Dutch came",
+   text: "A Lenape settlement on the hill above the pond that the Dutch later called the Kalck Hoek, for the heaps of oyster shells on its shore. Its place and size are guesses.", wiki: "Collect_Pond"}
+- {id: nechtanc, name: Nechtanc, at: [40.71130, -73.97880], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: longhall, width: 6, depth: 16, height: 5}, phases: [[1500, 1643, whole]], built: "a Lenape village on the point later called Corlears Hook",
+   text: "In the night of 25 February 1643 Dutch soldiers killed about 40 Native people who had fled here from the Mahicans, in the war that Director Willem Kieft began. Its place is approximate.", wiki: "Kieft's_War"}
+
+# New Amsterdam
+- {id: fort-amsterdam, name: Fort Amsterdam, at: [40.70405, -74.01374], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: bastions, height: 6, rampart: 14, gorge: 30, parapet: 1.5,
+           trace: [[40.703654, -74.014497], [40.703832, -74.014262], [40.703796, -74.014214], [40.704304, -74.014215], [40.704268, -74.014262], [40.704446, -74.014497], [40.704624, -74.014262], [40.704446, -74.014027], [40.70441, -74.014075], [40.70441, -74.013406], [40.704446, -74.013453], [40.704624, -74.013218], [40.704446, -74.012983], [40.704268, -74.013218], [40.704304, -74.013266], [40.703796, -74.013265], [40.703832, -74.013218], [40.703654, -74.012983], [40.703476, -74.013218], [40.703654, -74.013453], [40.70369, -74.013405], [40.70369, -74.014074], [40.703654, -74.014027], [40.703476, -74.014262]]},
+   phases: [[1626, 1635, early], [1635, 1790, whole]], built: "laid out in 1626 as earthworks, with four bastions by about 1635; taken down in 1790",
+   text: "The Dutch West India Company's fort at the tip of the island, with the governor's house, the church and the barracks inside. Enslaved Africans helped build it. The English called it Fort James and later Fort George. The Custom House stands on its ground.", wiki: "Fort_Amsterdam"}
+- {id: st-nicholas-church, name: Church of St. Nicholas, at: [40.70430, -74.01380], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 15, depth: 22, height: 12, roof: lead}, phases: [[1642, 1741, whole]], built: "1642, of stone, inside the fort",
+   text: "The first church of stone in New Amsterdam, with two gables over its roof. It burned with the governor's house in the fire of 1741.", wiki: "Fort_Amsterdam"}
+- {id: windmill-fort, name: Windmill by the fort, at: [40.70370, -74.01540], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 7, height: 18, base: 5}, phases: [[1628, 1690, whole]], built: "about 1628",
+   text: "One of the Company's windmills, west of the fort on the shore of the Hudson. Its sails ground grain and sawed timber. It is placed from the Castello Plan of 1660.", wiki: "Castello_Plan"}
+- {id: windmill-north, name: Windmill on the North River, at: [40.70760, -74.01270], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 7, height: 18, base: 5}, phases: [[1640, 1700, whole]], built: "about 1640",
+   text: "A windmill on the high bank of the Hudson, west of Broadway. Its place is a guess from old views of the town.", wiki: "New_Amsterdam"}
+- {id: stadt-huys, name: Stadt Huys, at: [40.70385, -74.01085], turn: 150, rank: 2, evidence: excavated, earlier: [City Tavern, 1653],
+   shape: {kind: block, width: 16, depth: 15, height: 14, style: plaster, roof: hip}, phases: [[1642, 1699, whole]], built: "1642 as the city tavern, the town hall from 1653",
+   text: "A tavern of stone on Pearl Street, by the water, that became the town hall of New Amsterdam. Its foundations were found in 1979 and can be seen through glass in the pavement.", wiki: "Pearl_Street_(Manhattan)"}
+- {id: st-marks, name: St. Mark's Church in-the-Bowery, osm: w241844932, turn: 299, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 15, depth: 32, height: 12, side: 6, top: 46, tip: spire},
+   phases: [[1660, 1793, whole, {kind: church, width: 10, depth: 16, height: 7}], [1799, 1828, whole, {kind: steeple, width: 15, depth: 32, height: 12, side: 6, top: 22, tip: none}], [1828, now, whole]],
+   built: "Stuyvesant's chapel of 1660; the church 1799, its steeple 1828",
+   text: "It stands where Peter Stuyvesant, the last Dutch director, had a chapel on his farm, the Bouwerij. He is buried here.", wiki: "St._Mark's_Church_in-the-Bowery"}
+- {id: wyckoff-house, name: Wyckoff House, at: [40.64444, -73.92083], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: block, width: 9, depth: 18, height: 6, style: plaster, roof: hip}, phases: [[1640, now, whole]], built: "before 1641; Pieter Claesen Wyckoff's family moved in about 1652",
+   text: "A farmhouse of the Dutch town of Nieuw Amersfoort, now Flatlands, and one of the oldest Dutch frame houses in America. Its deep eaves are of wooden shingles.", wiki: "Wyckoff_House"}
+- {id: old-stone-house, name: Old Stone House, osm: w248236287, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1699, 1897, whole], [1933, now, whole]], built: "1699, destroyed in 1897, rebuilt with some of its stones in 1933",
+   text: "A Dutch farmhouse at the heart of the Battle of Long Island. On 27 August 1776 about 400 Maryland soldiers attacked the British here, again and again, so that the rest of the American army could escape.", wiki: "Old_Stone_House_(Brooklyn)"}
+
+# English and colonial New York
+- {id: trinity-church, name: Trinity Church, osm: w278039453, turn: 115, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 20, side: 9, top: 86, tip: spire},
+   phases: [[1698, 1776, whole, {kind: steeple, width: 22, depth: 45, height: 14, side: 8, top: 53, tip: spire}], [1790, 1839, whole, {kind: steeple, width: 24, depth: 50, height: 16, side: 8, top: 61, tip: spire}], [1846, now, whole]],
+   built: "1698, burned in 1776; rebuilt 1790; the third church, by Richard Upjohn, 1846",
+   text: "The Anglican parish church at the head of Wall Street. Its spire was the highest point of the city until 1890. Alexander Hamilton is buried in its churchyard.", wiki: "Trinity_Church_(Manhattan)"}
+- {id: st-pauls-chapel, name: St. Paul's Chapel, osm: w277904752, turn: 299, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 22, depth: 44, height: 15, side: 8, top: 61, tip: stages, portico: true},
+   phases: [[1766, 1796, whole, {kind: steeple, width: 22, depth: 44, height: 15, side: 8, top: 22, tip: none, portico: true}], [1796, now, whole]],
+   built: "1766, its steeple 1796",
+   text: "The oldest church in Manhattan still in use. George Washington prayed here after his inauguration in 1789. In 2001 it stood undamaged across the street from the World Trade Center, and rescue workers rested in it for months.", wiki: "St._Paul's_Chapel"}
+- {id: middle-dutch-church, name: Middle Dutch Church, at: [40.70915, -74.00930], turn: 299, rank: 3, evidence: inferred,
+   shape: {kind: steeple, width: 21, depth: 30, height: 14, side: 7, top: 45, tip: spire}, phases: [[1729, 1882, whole]], built: "1729",
+   text: "A church of the Dutch Reformed congregation on Nassau Street. The British held prisoners in it and then used it as a riding school during the occupation. It was the city's main post office from 1845 to 1875.", wiki: "Middle_Collegiate_Church"}
+- {id: fraunces-tavern, name: Fraunces Tavern, osm: w278053589, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1719, now, whole]], built: "1719 as a house, a tavern from 1762, rebuilt in 1907",
+   text: "Samuel Fraunces kept a tavern here. On 4 December 1783 George Washington said farewell to his officers in its long room. The building is mostly a reconstruction of 1907.", wiki: "Fraunces_Tavern"}
+- {id: federal-hall, name: Federal Hall, osm: w109337830, turn: 207, rank: 1, evidence: standing, earlier: [City Hall, 1788],
+   shape: {kind: portico, width: 27, depth: 54, height: 19, columns: 8, porch: [27, 6], colour: marble, roof: flat},
+   phases: [[1703, 1788, whole, {kind: portico, width: 30, depth: 20, height: 14, columns: 4, porch: [12, 4], colour: ochre}], [1788, 1812, whole, {kind: portico, width: 30, depth: 24, height: 17, columns: 4, porch: [14, 5], colour: white}], [1842, now, whole]],
+   built: "City Hall 1703, rebuilt as Federal Hall in 1788, taken down in 1812; the Custom House on its site 1842",
+   text: "Congress met in the old City Hall, rebuilt for it by Pierre L'Enfant, and George Washington took his oath here as the first president on 30 April 1789. The temple of marble that stands now was the Custom House and later the Subtreasury.", wiki: "Federal_Hall"}
+- {id: kings-college, name: King's College, at: [40.71450, -74.00960], turn: 299, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 55, depth: 15, height: 14, style: brick, roof: slate}, phases: [[1760, 1857, whole]], built: "1760",
+   text: "The college of the colony, founded in 1754 by royal charter, near the Hudson west of Broadway. It reopened as Columbia College in 1784 and moved uptown in 1857.", wiki: "History_of_Columbia_University"}
+- {id: george-iii, name: Statue of George III, at: [40.70515, -74.01358], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: statue, height: 7}, phases: [[1770, 1776, whole]], built: "1770",
+   text: "A gilded lead statue of the king on horseback in the Bowling Green. On 9 July 1776, after the Declaration of Independence was read to the troops, a crowd pulled it down, and much of its lead was cast into bullets.", wiki: "Bowling_Green_(New_York_City)"}
+- {id: morris-jumel, name: Morris-Jumel Mansion, osm: w275014150, turn: 190, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 15, depth: 20, height: 11, columns: 4, porch: [9, 3], colour: white, roof: tiles}, phases: [[1765, now, whole]], built: "1765",
+   text: "A country house on the heights of Harlem, built for the British officer Roger Morris. George Washington had his headquarters here in the autumn of 1776. It is the oldest house in Manhattan.", wiki: "Morris–Jumel_Mansion"}
+- {id: fort-putnam, name: Fort Putnam, at: [40.69190, -73.97550], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: bastions, height: 4, rampart: 10, gorge: 20, parapet: 1.2,
+           trace: [[40.69155, -73.97600], [40.69155, -73.97500], [40.69135, -73.97470], [40.69175, -73.97480], [40.69225, -73.97480], [40.69245, -73.97470], [40.69225, -73.97500], [40.69225, -73.97600], [40.69245, -73.97630], [40.69205, -73.97620], [40.69155, -73.97620], [40.69135, -73.97630]]},
+   phases: [[1776, 1815, early]], built: "1776, rebuilt as Fort Greene in 1814",
+   text: "An earthwork on the hill that is now Fort Greene Park, one of the forts that guarded Brooklyn before the battle of August 1776. Its shape is a guess.", wiki: "Fort_Greene_Park"}
+- {id: prison-ship-martyrs, name: Prison Ship Martyrs' Monument, at: [40.69185, -73.97548], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: column, height: 45, diameter: 5}, phases: [[1908, now, whole]], built: "1908, by McKim, Mead and White",
+   text: "More than 11,500 Americans held by the British died on prison ships anchored in Wallabout Bay during the war. Some of their remains lie in a crypt under the column.", wiki: "Prison_Ship_Martyrs'_Monument"}
+
+# The young republic
+- {id: government-house, name: Government House, at: [40.70405, -74.01374], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: portico, width: 26, depth: 20, height: 13, columns: 4, porch: [12, 4], colour: white}, phases: [[1790, 1815, whole]], built: "1790, on the ground of the fort",
+   text: "Built as the house of the president, but the capital moved to Philadelphia before it was finished. Governors of New York lived here. It was pulled down in 1815.", wiki: "Government_House_(New_York_City)"}
+- {id: hamilton-grange, name: Hamilton Grange, at: [40.82340, -73.94720], turn: 120, rank: 3, evidence: inferred,
+   shape: {kind: portico, width: 15, depth: 14, height: 10, columns: 2, porch: [6, 3], colour: ochre}, phases: [[1802, 2008, whole]], built: "1802, moved in 1889",
+   text: "Alexander Hamilton's country house, finished two years before he died in a duel with Aaron Burr. In 1889 it was moved a short way along Convent Avenue, and in 2008 into St. Nicholas Park.", wiki: "Hamilton_Grange_National_Memorial"}
+- {id: hamilton-grange-today, name: Hamilton Grange, osm: w271885447, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 15, depth: 14, height: 10, columns: 2, porch: [6, 3], colour: ochre}, phases: [[2008, now, whole]], built: "1802, in this place since 2008",
+   text: "Alexander Hamilton's country house, moved here in 2008 and given back its porches.", wiki: "Hamilton_Grange_National_Memorial"}
+- {id: gracie-mansion, name: Gracie Mansion, osm: w284868519, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1799, now, whole]], built: "1799",
+   text: "A merchant's country house above the East River. It has been the home of the mayors of New York since 1942.", wiki: "Gracie_Mansion"}
+- {id: city-hall, name: City Hall, osm: w907577713, turn: 209, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: marble, roof: flat, towers: [{at: [0, 0], side: 10, height: 36}]}, phases: [[1812, now, whole]], built: "1803 to 1812, by Joseph-François Mangin and John McComb Jr.",
+   text: "The oldest city hall in the United States that still houses its government. Its back was faced in brownstone at first, because nobody expected the city to grow north of it.", wiki: "New_York_City_Hall"}
+- {id: castle-clinton, name: Castle Clinton, osm: r3695755, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: paving},
+   phases: [[1811, 1896, whole], [1896, 1941, whole, {kind: outline, height: 15, wall: brick, roof: flat}], [1941, now, whole]],
+   built: "1808 to 1811 as the West Battery, on a small island off the shore",
+   text: "A round fort that never fired a shot. It became Castle Garden, a hall for concerts, then from 1855 to 1890 the landing depot where more than 7.5 million immigrants arrived, and from 1896 to 1941 the city's aquarium.", wiki: "Castle_Clinton"}
+- {id: castle-williams, name: Castle Williams, osm: r3700068, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: paving}, phases: [[1811, now, whole]], built: "1807 to 1811",
+   text: "A round fort of red sandstone on Governors Island, facing the harbour with three tiers of guns. It later held military prisoners.", wiki: "Castle_Williams"}
+- {id: fort-jay, name: Fort Jay, osm: w1388461669, turn: 0, rank: 3, evidence: standing, earlier: [Fort Columbus, 1904],
+   shape: {kind: bastions, height: 8, rampart: 14, gorge: 30, parapet: 1.5}, phases: [[1794, 1806, early], [1808, now, whole]], built: "1794 as earthworks, rebuilt in stone from 1806",
+   text: "A star fort of four bastions on the top of Governors Island, named Fort Columbus from 1806 to 1904. The army kept Governors Island until 1966.", wiki: "Fort_Jay"}
+- {id: fort-wood, name: Fort Wood, at: [40.68924, -74.04454], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: bastions, height: 6, rampart: 9, gorge: 14, parapet: 1.2,
+           trace: [[40.68969, -74.04454], [40.689551, -74.04442], [40.689618, -74.04422], [40.689452, -74.044217], [40.689427, -74.044001], [40.689286, -74.044117], [40.689176, -74.043953], [40.689106, -74.044152], [40.688946, -74.044092], [40.688968, -74.044309], [40.688809, -74.044373], [40.688916, -74.04454], [40.688808, -74.044707], [40.688968, -74.044771], [40.688945, -74.044988], [40.689105, -74.044928], [40.689176, -74.045127], [40.689286, -74.044963], [40.689427, -74.04508], [40.689452, -74.044863], [40.689618, -74.044861], [40.689551, -74.044661]]},
+   phases: [[1811, 1883, whole]], built: "1807 to 1811",
+   text: "A fort of granite in the shape of an eleven-pointed star on Bedloe's Island. Its walls became the base of the Statue of Liberty's pedestal.", wiki: "Liberty_Island"}
+- {id: schermerhorn-row, name: Schermerhorn Row, at: [40.70640, -74.00340], turn: 209, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 16, height: 16, style: brick, roof: hip}, phases: [[1812, now, whole]], built: "1811 to 1812, by Peter Schermerhorn",
+   text: "A row of brick warehouses and counting houses on Fulton Street by the East River, when South Street was the busiest waterfront of the country. Today the South Street Seaport Museum is in it.", wiki: "Schermerhorn_Row_Block"}
+- {id: merchants-exchange, name: Merchants' Exchange, at: [40.70590, -74.00920], turn: 210, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 60, height: 24, columns: 12, porch: [60, 4], colour: white, roof: flat},
+   phases: [[1827, 1835, whole, {kind: portico, width: 35, depth: 50, height: 18, columns: 4, porch: [16, 5], colour: white}], [1842, now, whole]],
+   built: "1827, burned in 1835; rebuilt by 1842 by Isaiah Rogers, raised from 1907 to 1910",
+   text: "The merchants' meeting house on Wall Street burned in the fire of 1835. The second one, with its row of granite columns, was later the Custom House until 1907, and a bank after that.", wiki: "55_Wall_Street"}
+- {id: old-st-patricks, name: St. Patrick's Old Cathedral, osm: w247845702, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, roof: tiles}, phases: [[1815, now, whole]], built: "1809 to 1815",
+   text: "The first cathedral of the Catholic diocese of New York, in a quarter of Irish immigrants. Its wall was built to keep out mobs who attacked Catholics in the 1830s.", wiki: "St._Patrick's_Old_Cathedral"}
+- {id: the-tombs, name: The Tombs, at: [40.71630, -74.00130], turn: 119, rank: 3, evidence: inferred,
+   shape: {kind: pylon, width: 61, depth: 77, height: 14, courts: 1}, phases: [[1838, 1902, whole]], built: "1838, in the style of an Egyptian tomb",
+   text: "The city's jail and courts, on the filled Collect Pond. Its ground was wet and the building soon sank and leaked.", wiki: "The_Tombs"}
+- {id: old-brewery, name: Old Brewery, at: [40.71520, -74.00030], turn: 209, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 20, depth: 32, height: 15, style: brick, roof: hip}, phases: [[1792, 1852, whole]], built: "1792 as a brewery, flats from 1837",
+   text: "A brewery at Five Points that became one of the most crowded and feared tenements of the city. A Methodist mission bought it and pulled it down in 1852.", wiki: "Five_Points,_Manhattan"}
+- {id: croton-reservoir, name: Croton Distributing Reservoir, at: [40.75330, -73.98250], turn: 119, rank: 2, evidence: inferred,
+   shape: {kind: basin, width: 128, depth: 128, height: 15}, phases: [[1842, 1900, whole]], built: "1837 to 1842",
+   text: "Walls in the Egyptian style, 15 metres high, held water brought by aqueduct from the Croton River. People walked along the top for the view. The New York Public Library stands on its ground.", wiki: "Croton_Distributing_Reservoir"}
+- {id: crystal-palace, name: New York Crystal Palace, at: [40.75361, -73.98389], turn: 119, rank: 2, evidence: inferred,
+   shape: {kind: crystal, width: 111, depth: 111, height: 37}, phases: [[1853, 1858, whole]], built: "1853",
+   text: "A hall of iron and glass in the shape of a Greek cross, under a dome, for the Exhibition of the Industry of All Nations. It burned to the ground in twenty-five minutes on 5 October 1858.", wiki: "New_York_Crystal_Palace"}
+- {id: latting-observatory, name: Latting Observatory, at: [40.75440, -73.98480], turn: 209, rank: 3, evidence: inferred,
+   shape: {kind: lattice, side: 23, height: 96}, phases: [[1853, 1856, whole]], built: "1853",
+   text: "A wooden tower across 42nd Street from the Crystal Palace, the highest structure in the city for three years. It burned in 1856.", wiki: "Latting_Observatory"}
+- {id: grace-church, name: Grace Church, osm: w160947235, turn: 119, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 50, height: 18, side: 9, top: 70, tip: spire}, phases: [[1846, now, whole]], built: "1846, by James Renwick Jr.",
+   text: "A Gothic church of marble at the bend of Broadway, where society weddings took place in the 19th century.", wiki: "Grace_Church_(Manhattan)"}
+- {id: brooklyn-borough-hall, name: Brooklyn Borough Hall, osm: w241846064, turn: 200, rank: 3, evidence: standing, earlier: [Brooklyn City Hall, 1898],
+   shape: {kind: outline, height: 20, wall: marble, roof: flat, towers: [{at: [0, 0], side: 10, height: 43}]}, phases: [[1848, now, whole]], built: "1848, its cupola 1898",
+   text: "The city hall of Brooklyn, which was a city of its own until it joined New York in 1898.", wiki: "Brooklyn_Borough_Hall"}
+- {id: plymouth-church, name: Plymouth Church, osm: w241852892, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: tiles}, phases: [[1849, now, whole]], built: "1849",
+   text: "Henry Ward Beecher preached against slavery here, and the church hid people fleeing it on their way north. Abraham Lincoln worshipped here in 1860.", wiki: "Plymouth_Church_(Brooklyn)"}
+- {id: brooklyn-navy-yard, name: Commandant's House, osm: w250386859, turn: 330, rank: 3, evidence: standing, earlier: [Quarters A, 1810],
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1806, now, whole]], built: "1806",
+   text: "The house of the commanders of the Brooklyn Navy Yard, which built warships from 1801 to 1966, among them the Maine and the Missouri. In the Second World War about 70,000 people worked in the yard.", wiki: "Brooklyn_Navy_Yard"}
+- {id: seneca-village, name: Seneca Village church, at: [40.78570, -73.96890], turn: 119, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 9, depth: 15, height: 7}, phases: [[1827, 1857, whole]], built: "a village of about 225 people from 1825",
+   text: "A village where most families were African Americans who owned their land, with three churches and a school. The city took it for Central Park in 1857, and its people had to leave.", wiki: "Seneca_Village"}
+- {id: hunterfly-road, name: Hunterfly Road Houses, at: [40.67250, -73.92560], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: block, width: 9, depth: 30, height: 7, style: plaster, roof: hip}, phases: [[1840, now, whole]], built: "between about 1840 and 1883",
+   text: "Wooden houses of Weeksville, a town founded in 1838 by free African Americans after New York ended slavery in 1827.", wiki: "Weeksville,_Brooklyn"}
+- {id: sailors-snug-harbor, name: Sailors' Snug Harbor, at: [40.64380, -74.10250], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 30, depth: 20, height: 14, columns: 6, porch: [20, 5], colour: white}, phases: [[1833, now, whole]], built: "1833, by Minard Lafever",
+   text: "A home for old and retired seamen on the north shore of Staten Island, with a row of Greek temples facing the Kill van Kull.", wiki: "Snug_Harbor"}
+- {id: cooper-union, name: Cooper Union, osm: w241833352, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: flat}, phases: [[1859, now, whole]], built: "1853 to 1859",
+   text: "Peter Cooper's free college. Abraham Lincoln's speech in its Great Hall in February 1860 helped make him president.", wiki: "Cooper_Union"}
+- {id: tenement-museum, name: 97 Orchard Street, at: [40.71870, -73.98995], turn: 299, rank: 3, evidence: standing,
+   shape: {kind: block, width: 8, depth: 25, height: 18, style: brick}, phases: [[1863, now, whole]], built: "1863",
+   text: "A tenement of the Lower East Side where about 7,000 people from more than twenty countries lived until 1935. The Tenement Museum keeps its flats as their families had them.", wiki: "Lower_East_Side_Tenement_Museum"}
+
+# Central Park and the city of the Gilded Age
+- {id: bethesda, name: Bethesda Fountain, osm: w958635828, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 8}, phases: [[1873, now, whole]], built: "1873, the angel by Emma Stebbins",
+   text: "The angel on the fountain at the heart of Central Park, the first public sculpture in New York by a woman. The park was laid out from 1858 to Frederick Law Olmsted and Calvert Vaux's plan.", wiki: "Bethesda_Terrace_and_Fountain"}
+- {id: belvedere-castle, name: Belvedere Castle, at: [40.77933, -73.96889], turn: 209, rank: 3, evidence: standing,
+   shape: {kind: keep, width: 14, depth: 10, height: 12, turret: 18}, phases: [[1869, now, whole]], built: "1867 to 1869, by Calvert Vaux",
+   text: "A small castle on Vista Rock, built only for the view. The weather of Central Park has been measured here since 1919.", wiki: "Belvedere_Castle"}
+- {id: cleopatras-needle, name: Cleopatra's Needle, at: [40.77965, -73.96540], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 21}, phases: [[1881, now, whole]], built: "about 1475 BCE at Heliopolis; set up here in 1881",
+   text: "An Egyptian obelisk of Thutmose III, given by the khedive of Egypt and dragged from the Hudson to the park over four months.", wiki: "Cleopatra's_Needle_(New_York_City)"}
+- {id: tweed-courthouse, name: Tweed Courthouse, osm: w575213948, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: marble, roof: flat}, phases: [[1881, now, whole]], built: "1861 to 1881",
+   text: "The county courthouse, through which William Tweed and his friends at Tammany Hall stole millions of dollars. It took twenty years to build.", wiki: "Tweed_Courthouse"}
+- {id: jefferson-market, name: Jefferson Market Courthouse, at: [40.73460, -73.99917], turn: 29, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 20, depth: 34, height: 15, side: 7, top: 46, tip: spire, brick: true}, phases: [[1877, now, whole]], built: "1877",
+   text: "A Victorian Gothic courthouse in Greenwich Village with a fire watchtower. Neighbours saved it from demolition, and it became a library in 1967.", wiki: "Jefferson_Market_Library"}
+- {id: grand-central, name: Grand Central Terminal, osm: w265947358, turn: 209, rank: 1, evidence: standing, earlier: [Grand Central Depot, 1900],
+   shape: {kind: outline, height: 46, wall: travertine, roof: flat},
+   phases: [[1871, 1910, whole, {kind: shed, width: 61, depth: 200, height: 30, spans: 1, face: brick}], [1913, now, whole]],
+   built: "the depot 1871; the terminal 1903 to 1913, by Reed and Stem and Warren and Wetmore",
+   text: "Cornelius Vanderbilt's depot was replaced after its trains were turned to electricity and put underground. The terminal has more platforms than any other station in the world.", wiki: "Grand_Central_Terminal"}
+- {id: brooklyn-bridge, name: Brooklyn Bridge, at: [40.70570, -73.99640], turn: 136, rank: 1, evidence: standing,
+   shape: {kind: hanging, length: 486, side: 283, width: 26, deck: 41, height: 84, stone: true}, phases: [[1883, now, whole]], built: "1869 to 1883, by John, Washington and Emily Roebling",
+   text: "The first bridge over the East River and, when it opened, the longest suspension bridge in the world. Its towers of granite stand on caissons sunk into the riverbed. Men digging in them fell ill with decompression sickness, and some died.", wiki: "Brooklyn_Bridge"}
+- {id: statue-of-liberty, name: Statue of Liberty, at: [40.68924, -74.04454], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: liberty, height: 93, pedestal: 47, star: 100}, phases: [[1886, now, whole]], built: "1886, by Frédéric Auguste Bartholdi, with a frame by Gustave Eiffel and a pedestal by Richard Morris Hunt",
+   text: "A gift of the people of France, of copper on a frame of iron, raised on the walls of Fort Wood. She holds a tablet dated 4 July 1776, and broken chains lie at her feet.", wiki: "Statue_of_Liberty"}
+- {id: dakota, name: The Dakota, osm: r1341944, turn: 299, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: brick, roof: lead}, phases: [[1884, now, whole]], built: "1880 to 1884",
+   text: "One of the first large apartment houses for the rich, when the Upper West Side was still nearly empty. John Lennon was shot at its gate in 1980.", wiki: "The_Dakota"}
+- {id: eldridge-street, name: Eldridge Street Synagogue, osm: w250267911, turn: 119, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: brick, roof: flat}, phases: [[1887, now, whole]], built: "1887",
+   text: "One of the first large synagogues built by Jews from Eastern Europe in the United States, in the crowded Lower East Side.", wiki: "Eldridge_Street_Synagogue"}
+- {id: msg-1890, name: Madison Square Garden, at: [40.74250, -73.98650], turn: 119, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 61, depth: 140, height: 24, style: arches}, phases: [[1890, 1926, whole]], built: "1890, by Stanford White",
+   text: "The second arena of the name, on Madison Square, with a tower like the Giralda of Seville. Its architect Stanford White was shot dead on its roof garden in 1906.", wiki: "Madison_Square_Garden_(1890)"}
+- {id: carnegie-hall, name: Carnegie Hall, osm: w265148502, turn: 209, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: brick, roof: flat}, phases: [[1891, now, whole]], built: "1891, by William Burnet Tuthill",
+   text: "Andrew Carnegie's concert hall. Tchaikovsky conducted at its opening.", wiki: "Carnegie_Hall"}
+- {id: washington-square-arch, name: Washington Square Arch, osm: w248166269, turn: 29, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 23, depth: 9, height: 23, openings: 1}, phases: [[1892, now, whole]], built: "1892, by Stanford White",
+   text: "A marble arch for the hundredth year of George Washington's inauguration, at the foot of Fifth Avenue. A wooden one stood a little to the north in 1889.", wiki: "Washington_Square_Arch"}
+- {id: soldiers-sailors-arch, name: Soldiers' and Sailors' Arch, osm: w20679503, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 24, depth: 15, height: 24, openings: 1}, phases: [[1892, now, whole]], built: "1889 to 1892, by John H. Duncan",
+   text: "An arch for the Union's dead of the Civil War, at Grand Army Plaza, the entrance of Prospect Park.", wiki: "Soldiers'_and_Sailors'_Arch"}
+- {id: green-wood-gate, name: Green-Wood Cemetery gate, at: [40.65850, -73.99440], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 30, depth: 10, height: 15, tower: 8}, phases: [[1863, now, whole]], built: "1861 to 1863, by Richard Upjohn",
+   text: "The Gothic gate of a cemetery of hills and ponds, founded in 1838. Before Central Park opened, it drew as many visitors as Niagara Falls.", wiki: "Green-Wood_Cemetery"}
+- {id: ellis-island, name: Ellis Island Immigration Station, osm: w95161971, turn: 300, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: flat},
+   phases: [[1892, 1897, whole, {kind: block, width: 120, depth: 50, height: 15, style: plaster}], [1900, now, whole]],
+   built: "a wooden station 1892, burned in 1897; this one 1900",
+   text: "About 12 million immigrants passed through Ellis Island until 1954. Doctors examined each one, and about two in a hundred were sent back.", wiki: "Ellis_Island"}
+- {id: crrnj-terminal, name: Central Railroad of New Jersey Terminal, osm: w232065148, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles}, phases: [[1889, now, whole]], built: "1889; trains ran until 1967",
+   text: "Most immigrants who left Ellis Island for the rest of the country took the train here.", wiki: "Central_Railroad_of_New_Jersey_Terminal"}
+- {id: brooklyn-museum, name: Brooklyn Museum, osm: w1432069915, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1897, now, whole]], built: "1897, by McKim, Mead and White, only a sixth of its plan",
+   text: "Planned as the largest museum in the world before Brooklyn joined New York.", wiki: "Brooklyn_Museum"}
+- {id: met-museum, name: Metropolitan Museum of Art, osm: r3698894, turn: 119, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 27, wall: travertine, roof: flat}, phases: [[1880, now, whole]], built: "1880, its front on Fifth Avenue 1902",
+   text: "The largest art museum of the Americas, in Central Park. It has grown around its first building of red brick, which is now inside it.", wiki: "Metropolitan_Museum_of_Art"}
+- {id: natural-history, name: American Museum of Natural History, osm: w388436810, turn: 299, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1877, now, whole]], built: "1877, its front on Central Park West 1936",
+   text: "A museum of 26 joined buildings. Its first wing opened in 1877 on a site that was rocky and nearly empty.", wiki: "American_Museum_of_Natural_History"}
+- {id: grants-tomb, name: Grant's Tomb, at: [40.81345, -73.96305], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 27, depth: 27, height: 22, porticos: 1, dome: {diameter: 21, top: 46}, colour: granite}, phases: [[1897, now, whole]], built: "1891 to 1897, by John Hemenway Duncan",
+   text: "The tomb of Ulysses S. Grant, general of the Union and president, and of his wife Julia. Up to 1.5 million people came to his funeral in 1885.", wiki: "Grant's_Tomb"}
+- {id: low-library, name: Low Memorial Library, osm: w274995757, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 58, depth: 58, height: 20, porticos: 1, dome: {diameter: 30, top: 32}, colour: grey}, phases: [[1897, now, whole]], built: "1895 to 1897, by Charles Follen McKim",
+   text: "The domed library at the heart of Columbia University, which moved to Morningside Heights in 1897.", wiki: "Low_Memorial_Library"}
+- {id: st-john-divine, name: Cathedral of St. John the Divine, osm: r3624833, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 46, depth: 183, height: 38, transept: 98, towers: [0, 0], crossing: 50},
+   phases: [[1911, 1941, whole, {kind: cathedral, width: 46, depth: 95, height: 38, towers: [0, 0], crossing: 50}], [1941, now, whole]],
+   built: "begun in 1892, the choir 1911, the nave 1941, never finished",
+   text: "One of the largest churches in the world. Its towers and transepts are still unbuilt, and a fire burned its roof in 2001.", wiki: "Cathedral_of_St._John_the_Divine"}
+- {id: st-patricks, name: St. Patrick's Cathedral, osm: w266010379, turn: 299, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 53, depth: 101, height: 34, transept: 53, towers: [100, 100]},
+   phases: [[1879, 1888, whole, {kind: cathedral, width: 53, depth: 101, height: 34, transept: 53, towers: [30, 30]}], [1888, now, whole]],
+   built: "1858 to 1878, by James Renwick Jr.; its spires 1888",
+   text: "The Catholic cathedral on Fifth Avenue, built with the pennies of Irish immigrants and the gifts of the rich, when this was the edge of the city.", wiki: "St._Patrick's_Cathedral_(New_York_City)"}
+- {id: renwick-hospital, name: Smallpox Hospital, at: [40.75160, -73.95960], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: block, width: 50, depth: 15, height: 14, style: arches}, phases: [[1856, 1950, whole], [1950, now, ruin]], built: "1856, by James Renwick Jr.",
+   text: "A hospital for smallpox on Blackwell's Island, now Roosevelt Island, where the city kept its prisons, asylums and hospitals. It has been a ruin since the 1950s.", wiki: "Smallpox_Hospital"}
+- {id: octagon, name: The Octagon, at: [40.76900, -73.94380], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: octagon, diameter: 18, height: 30}, phases: [[1839, now, whole]], built: "1839, by Alexander Jackson Davis",
+   text: "The rotunda of the New York City Lunatic Asylum on Blackwell's Island. In 1887 the reporter Nellie Bly pretended to be mad to get in and wrote about how the women were treated.", wiki: "The_Octagon_(Roosevelt_Island)"}
+- {id: blackwell-lighthouse, name: Blackwell Island Light, at: [40.77250, -73.94050], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 4, height: 15, stone: true}, phases: [[1872, now, whole]], built: "1872",
+   text: "A small lighthouse of grey stone at the northern tip of Roosevelt Island, said to have been built by inmates of the asylum.", wiki: "Blackwell_Island_Light"}
+
+# The first skyscrapers
+- {id: world-building, name: New York World Building, at: [40.71200, -74.00530], turn: 299, rank: 2, evidence: inferred,
+   shape: {kind: setback, width: 35, depth: 41, height: 60, tiers: [[35, 41, 60], [20, 20, 76]], crown: dome, top: 94, face: brick}, phases: [[1890, 1955, whole]], built: "1890",
+   text: "Joseph Pulitzer's newspaper building on Park Row, under a gilded dome. It was the tallest building in the city when it opened. It made way for a ramp to the Brooklyn Bridge.", wiki: "New_York_World_Building"}
+- {id: park-row-building, name: Park Row Building, at: [40.71117, -74.00778], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 32, depth: 33, height: 100, crown: dome, top: 119, face: limestone}, phases: [[1899, now, whole]], built: "1897 to 1899",
+   text: "One of the tallest buildings in the world when it opened, with two domed cupolas. About 4,000 people worked in it.", wiki: "Park_Row_Building"}
+- {id: flatiron, name: Flatiron Building, osm: w264768896, turn: 30, rank: 1, evidence: standing, earlier: [Fuller Building, 1903],
+   shape: {kind: outline, height: 87, wall: travertine, roof: flat}, phases: [[1902, now, whole]], built: "1902, by Daniel Burnham",
+   text: "A wedge of limestone and terracotta on a steel frame, on the triangle where Broadway crosses Fifth Avenue at 23rd Street.", wiki: "Flatiron_Building"}
+- {id: nyse, name: New York Stock Exchange, osm: w278053530, turn: 110, rank: 1, evidence: standing,
+   shape: {kind: portico, width: 42, depth: 60, height: 30, columns: 6, porch: [42, 3], colour: marble, roof: flat}, phases: [[1903, now, whole]], built: "1903, by George B. Post",
+   text: "Brokers first met under a buttonwood tree on Wall Street in 1792. The market crashed here in October 1929, the start of the Great Depression.", wiki: "New_York_Stock_Exchange_Building"}
+- {id: times-tower, name: One Times Square, at: [40.75640, -73.98630], turn: 209, rank: 2, evidence: standing, earlier: [Times Tower, 1961],
+   shape: {kind: setback, width: 18, depth: 42, height: 111, face: limestone}, phases: [[1904, now, whole]], built: "1904",
+   text: "The tower of The New York Times, after which Longacre Square was renamed Times Square. A ball has dropped from its roof on New Year's Eve since 1907.", wiki: "One_Times_Square"}
+- {id: custom-house, name: Alexander Hamilton U.S. Custom House, osm: r3695753, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 29, wall: travertine, roof: flat}, phases: [[1907, now, whole]], built: "1902 to 1907, by Cass Gilbert",
+   text: "The customs on goods from abroad, collected here, paid for much of the federal government before income tax. It stands on the ground of Fort Amsterdam.", wiki: "Alexander_Hamilton_U.S._Custom_House"}
+- {id: plaza-hotel, name: The Plaza, osm: r9771573, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 76, wall: travertine, roof: lead}, phases: [[1907, now, whole]], built: "1907, by Henry Janeway Hardenbergh",
+   text: "A hotel in the style of a French château at the corner of Central Park.", wiki: "Plaza_Hotel"}
+- {id: singer-building, name: Singer Building, at: [40.70972, -74.01083], turn: 119, rank: 2, evidence: inferred,
+   shape: {kind: setback, width: 45, depth: 60, height: 45, tiers: [[45, 60, 45], [20, 20, 165]], crown: dome, top: 187, face: brick}, phases: [[1908, 1969, whole]], built: "1897 to 1908, by Ernest Flagg",
+   text: "The tallest building in the world in 1908, for the sewing machine company. It was taken down in 1968 and 1969, then the tallest building ever demolished.", wiki: "Singer_Building"}
+- {id: met-life-tower, name: Metropolitan Life Insurance Company Tower, at: [40.74100, -73.98720], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 23, depth: 26, height: 165, tiers: [[23, 26, 165], [19, 22, 180]], crown: pyramid, top: 213, face: limestone}, phases: [[1909, now, whole]], built: "1909, after the bell tower of St. Mark's in Venice",
+   text: "The tallest building in the world from 1909 to 1913. Its clock faces are 8 metres across.", wiki: "Metropolitan_Life_Insurance_Company_Tower"}
+- {id: penn-station, name: Pennsylvania Station, at: [40.75030, -73.99310], turn: 119, rank: 1, evidence: inferred,
+   shape: {kind: block, width: 238, depth: 131, height: 30, style: columns}, phases: [[1910, 1963, whole]], built: "1910, by McKim, Mead and White",
+   text: "A station of pink granite after the baths of Caracalla, with a waiting room 96 metres long. Its demolition from 1963 led the city to protect its landmarks by law in 1965.", wiki: "Pennsylvania_Station_(1910–1963)"}
+- {id: nypl, name: New York Public Library, osm: w265302076, turn: 119, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: marble, roof: flat}, phases: [[1911, now, whole]], built: "1902 to 1911, by Carrère and Hastings",
+   text: "The main library of the city, on the ground of the Croton Reservoir. Two lions of stone, named Patience and Fortitude, guard its steps.", wiki: "New_York_Public_Library_Main_Branch"}
+- {id: woolworth, name: Woolworth Building, at: [40.71244, -74.00831], turn: 121, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 59, depth: 44, height: 115, tiers: [[59, 44, 115], [27, 26, 200], [20, 20, 215]], crown: gothic, top: 241, face: terracotta}, phases: [[1913, now, whole]], built: "1910 to 1913, by Cass Gilbert",
+   text: "The tallest building in the world from 1913 to 1930, for Frank Woolworth, whose shops sold everything for five and ten cents. A preacher called it the Cathedral of Commerce.", wiki: "Woolworth_Building"}
+- {id: municipal-building, name: Manhattan Municipal Building, at: [40.71297, -74.00365], turn: 209, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 100, depth: 45, height: 120, tiers: [[100, 45, 120], [30, 30, 140], [14, 14, 160]], crown: gothic, top: 177, face: limestone}, phases: [[1914, now, whole]], built: "1909 to 1914, by McKim, Mead and White",
+   text: "The city's offices, built over a subway station after the five boroughs joined in 1898. A gilded statue, Civic Fame, stands on its top.", wiki: "Manhattan_Municipal_Building"}
+- {id: apollo-theater, name: Apollo Theater, osm: w271798914, turn: 209, rank: 2, evidence: standing, earlier: [Hurtig and Seamon's New Burlesque Theater, 1934],
+   shape: {kind: outline, height: 20, wall: brick, roof: flat}, phases: [[1914, now, whole]], built: "1914",
+   text: "A theatre on 125th Street that opened to Black audiences in 1934. Ella Fitzgerald, James Brown and many others began at its amateur nights.", wiki: "Apollo_Theater"}
+- {id: equitable-building, name: Equitable Building, osm: w293052032, turn: 115, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 164, wall: travertine, roof: flat}, phases: [[1915, now, whole]], built: "1915",
+   text: "Forty storeys straight up from the pavement, without setbacks. The shade it cast led to the zoning law of 1916, which made later towers step back as they rose.", wiki: "Equitable_Building_(Manhattan)"}
+- {id: ebbets-field, name: Ebbets Field, at: [40.66500, -73.95806], turn: 30, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 190, width: 170, height: 25, field: [120, 110]}, phases: [[1913, 1960, whole]], built: "1913",
+   text: "The ballpark of the Brooklyn Dodgers. Jackie Robinson played here in 1947 as the first Black player in the major leagues of the 20th century. The Dodgers left for Los Angeles in 1957.", wiki: "Ebbets_Field"}
+- {id: polo-grounds, name: Polo Grounds, at: [40.83060, -73.93720], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 260, width: 160, height: 30, field: [180, 110]}, phases: [[1890, 1964, whole]], built: "1890, rebuilt after a fire in 1911",
+   text: "The long, horseshoe-shaped ballpark of the New York Giants below Coogan's Bluff. Public housing stands on its ground.", wiki: "Polo_Grounds"}
+- {id: federal-reserve, name: Federal Reserve Bank of New York, osm: w278042228, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 50, wall: travertine, roof: flat}, phases: [[1924, now, whole]], built: "1924, after a palace of Florence",
+   text: "Under it, in a vault cut into the bedrock 24 metres below the street, lies gold that belongs to many countries.", wiki: "Federal_Reserve_Bank_of_New_York"}
+- {id: yankee-stadium-1923, name: Yankee Stadium, at: [40.82694, -73.92806], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 260, width: 230, height: 35, field: [150, 150]}, phases: [[1923, 2010, whole]], built: "1923, rebuilt 1974 to 1976",
+   text: "The house that Babe Ruth built, across the Harlem River in the Bronx. The Yankees played here until 2008.", wiki: "Yankee_Stadium_(1923)"}
+- {id: abyssinian-church, name: Abyssinian Baptist Church, osm: w271827575, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: tiles}, phases: [[1923, now, whole]], built: "1923",
+   text: "A Black congregation founded in 1808 that moved to Harlem as Harlem became the capital of Black America. Adam Clayton Powell Jr. preached here.", wiki: "Abyssinian_Baptist_Church"}
+- {id: williamsburgh-savings, name: Williamsburgh Savings Bank Tower, at: [40.68551, -73.97772], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 30, depth: 30, height: 120, tiers: [[45, 40, 40], [30, 30, 120]], crown: dome, top: 156, face: brick}, phases: [[1929, now, whole]], built: "1929",
+   text: "The tallest building in Brooklyn for 80 years, with the largest four-faced clock in the country when it was built.", wiki: "Williamsburgh_Savings_Bank_Tower"}
+
+# The towers of the 1930s
+- {id: bank-of-manhattan, name: 40 Wall Street, at: [40.70700, -74.00930], turn: 209, rank: 2, evidence: standing, earlier: [Bank of Manhattan Trust Building, 1995],
+   shape: {kind: setback, width: 45, depth: 55, height: 140, tiers: [[45, 55, 140], [35, 35, 230], [25, 25, 250]], crown: pyramid, top: 283, face: limestone}, phases: [[1930, now, whole]], built: "1929 to 1930, by H. Craig Severance",
+   text: "It raced the Chrysler Building to be the tallest in the world and lost when the Chrysler's spire was raised through its roof.", wiki: "40_Wall_Street"}
+- {id: chrysler, name: Chrysler Building, at: [40.75162, -73.97536], turn: 119, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 61, depth: 61, height: 60, tiers: [[61, 61, 60], [40, 40, 245], [26, 26, 260]], crown: arched, top: 319, face: limestone}, phases: [[1930, now, whole]], built: "1928 to 1930, by William Van Alen",
+   text: "Walter Chrysler's tower, with a crown of steel arches. It was the tallest building in the world for eleven months, until the Empire State Building.", wiki: "Chrysler_Building"}
+- {id: empire-state, name: Empire State Building, at: [40.74844, -73.98566], turn: 209, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 129, depth: 57, height: 373, tiers: [[129, 57, 24], [95, 50, 80], [65, 44, 265], [50, 38, 310], [30, 26, 373]], crown: mast, top: 443, face: limestone},
+   phases: [[1931, 1951, whole, {kind: setback, width: 129, depth: 57, height: 373, tiers: [[129, 57, 24], [95, 50, 80], [65, 44, 265], [50, 38, 310], [30, 26, 373]], crown: mast, top: 381, face: limestone}], [1951, now, whole]],
+   built: "1930 to 1931, in 410 days, by Shreve, Lamb and Harmon; its antenna 1950 to 1951",
+   text: "The tallest building in the world for 39 years. It opened in the Depression with many offices empty, and its owners made no profit until the early 1950s.", wiki: "Empire_State_Building"}
+- {id: seventy-pine, name: 70 Pine Street, at: [40.70639, -74.00757], turn: 119, rank: 3, evidence: standing, earlier: [Cities Service Building, 1976],
+   shape: {kind: setback, width: 55, depth: 45, height: 100, tiers: [[55, 45, 100], [35, 30, 200], [20, 20, 250]], crown: needle, top: 290, face: limestone}, phases: [[1932, now, whole]], built: "1930 to 1932",
+   text: "The tallest building in Lower Manhattan until 1973, built for an oil and gas company. It holds flats now.", wiki: "70_Pine_Street"}
+- {id: waldorf-1893, name: Waldorf-Astoria, at: [40.74844, -73.98566], turn: 209, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 129, depth: 57, height: 60, style: brick}, phases: [[1893, 1929, whole]], built: "the Waldorf 1893 and the Astoria 1897, by Henry Janeway Hardenbergh",
+   text: "Two hotels of rival cousins of the Astor family, joined into the largest hotel in the world. The Empire State Building took their place.", wiki: "Waldorf-Astoria_(1893–1929)"}
+- {id: waldorf-1931, name: Waldorf Astoria New York, at: [40.75650, -73.97336], turn: 119, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 61, depth: 120, height: 60, tiers: [[61, 120, 60], [40, 40, 170]], crown: pyramid, top: 191, face: limestone}, phases: [[1931, now, whole]], built: "1931, by Schultze and Weaver",
+   text: "The hotel moved to Park Avenue, over the railway tracks leading into Grand Central.", wiki: "Waldorf_Astoria_New_York"}
+- {id: rockefeller-plaza, name: 30 Rockefeller Plaza, at: [40.75916, -73.97964], turn: 119, rank: 1, evidence: standing, earlier: [RCA Building, 1988],
+   shape: {kind: setback, width: 100, depth: 60, height: 259, tiers: [[100, 60, 30], [65, 32, 180], [55, 28, 240], [45, 25, 259]], crown: none, top: 259, face: limestone}, phases: [[1933, now, whole]], built: "1931 to 1933, by Raymond Hood and others",
+   text: "The tallest tower of Rockefeller Center, which John D. Rockefeller Jr. built in the Depression on land leased from Columbia University. Its observation deck is called the Top of the Rock.", wiki: "30_Rockefeller_Plaza"}
+- {id: riverside-church, name: Riverside Church, osm: w137341515, turn: 299, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 30, depth: 70, height: 30, side: 22, top: 120, tip: none}, phases: [[1930, now, whole]], built: "1927 to 1930",
+   text: "A Gothic church paid for by John D. Rockefeller Jr., with a carillon of 74 bells in its tower. Martin Luther King Jr. spoke against the Vietnam War here in 1967.", wiki: "Riverside_Church"}
+
+# After the war
+- {id: un-secretariat, name: United Nations Secretariat Building, at: [40.74890, -73.96810], turn: 119, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 87, depth: 22, height: 154, face: glass}, phases: [[1952, now, whole]], built: "1947 to 1952, by a board of architects led by Wallace Harrison",
+   text: "The headquarters of the United Nations stand on land by the East River that John D. Rockefeller Jr. bought from slaughterhouses and gave to it.", wiki: "Headquarters_of_the_United_Nations"}
+- {id: un-general-assembly, name: United Nations General Assembly Building, osm: w261256936, turn: 299, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1952, now, whole]], built: "1952",
+   text: "The hall where every member country has a seat and a vote.", wiki: "United_Nations_General_Assembly_Building"}
+- {id: lever-house, name: Lever House, at: [40.75961, -73.97287], turn: 119, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 55, depth: 46, height: 8, tiers: [[55, 46, 8], [55, 16, 94]], face: glass}, phases: [[1952, now, whole]], built: "1952, by Gordon Bunshaft of Skidmore, Owings and Merrill",
+   text: "One of the first towers with walls of glass in New York, raised over an open courtyard on Park Avenue.", wiki: "Lever_House"}
+- {id: seagram, name: Seagram Building, at: [40.75837, -73.97198], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 46, depth: 27, height: 157, face: steel}, phases: [[1958, now, whole]], built: "1958, by Ludwig Mies van der Rohe and Philip Johnson",
+   text: "A tower of bronze and dark glass set back behind an empty plaza, which towers all over the world copied.", wiki: "Seagram_Building"}
+- {id: guggenheim, name: Guggenheim Museum, at: [40.78298, -73.95898], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 31, height: 28, surface: concrete}, phases: [[1959, now, whole]], built: "1959, by Frank Lloyd Wright",
+   text: "A white spiral of concrete that grows wider as it rises. Visitors walk down a ramp past the art.", wiki: "Solomon_R._Guggenheim_Museum"}
+- {id: metlife-building, name: MetLife Building, at: [40.75345, -73.97653], turn: 209, rank: 2, evidence: standing, earlier: [Pan Am Building, 1981],
+   shape: {kind: setback, width: 92, depth: 60, height: 30, tiers: [[92, 60, 30], [92, 37, 246]], face: granite}, phases: [[1963, now, whole]], built: "1963, by Emery Roth and Sons, Pietro Belluschi and Walter Gropius",
+   text: "The largest office building in the world when it opened, astride Park Avenue behind Grand Central. Helicopters flew from its roof to the airports until an accident in 1977.", wiki: "MetLife_Building"}
+- {id: met-opera, name: Metropolitan Opera House, osm: w265354534, turn: 299, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 38, wall: travertine, roof: flat}, phases: [[1966, now, whole]], built: "1966, by Wallace Harrison",
+   text: "The opera house of Lincoln Center, which was built on the cleared blocks of San Juan Hill, a neighbourhood of Black and Puerto Rican families.", wiki: "Metropolitan_Opera_House_(Lincoln_Center)"}
+- {id: msg, name: Madison Square Garden, osm: w138141251, turn: 119, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 46, wall: concrete, roof: flat}, phases: [[1968, now, whole]], built: "1968",
+   text: "The fourth arena of the name, built over the tracks of Pennsylvania Station after the old station was torn down.", wiki: "Madison_Square_Garden"}
+- {id: one-liberty-plaza, name: One Liberty Plaza, at: [40.70960, -74.01080], turn: 119, rank: 3, evidence: standing, earlier: [U.S. Steel Building, 1990],
+   shape: {kind: setback, width: 60, depth: 45, height: 226, face: steel}, phases: [[1973, now, whole]], built: "1973, on the ground of the Singer Building",
+   text: "A dark tower of steel that took the place of the Singer Building.", wiki: "One_Liberty_Plaza"}
+
+# The World Trade Center
+- {id: wtc-north, name: North Tower, at: [40.71214, -74.01318], turn: 29, rank: 1, evidence: excavated, earlier: [One World Trade Center, 1974],
+   shape: {kind: setback, width: 63, depth: 63, height: 417, crown: mast, top: 526, face: steel},
+   phases: [[1972, 1978, whole, {kind: setback, width: 63, depth: 63, height: 417, crown: none, top: 417, face: steel}], [1978, 2001, whole]],
+   built: "1968 to 1972, by Minoru Yamasaki; its antenna 1978",
+   text: "The tallest building in the world for two years. On 11 September 2001 terrorists of al-Qaeda flew a hijacked airliner into it at 8:46 in the morning. It collapsed at 10:28. Its outline is the north pool of the memorial.", wiki: "World_Trade_Center_(1973–2001)"}
+- {id: wtc-south, name: South Tower, at: [40.71103, -74.01308], turn: 29, rank: 1, evidence: excavated, earlier: [Two World Trade Center, 1974],
+   shape: {kind: setback, width: 63, depth: 63, height: 415, crown: none, top: 415, face: steel}, phases: [[1973, 2001, whole]],
+   built: "1969 to 1973, by Minoru Yamasaki",
+   text: "A second airliner struck it at 9:03 on 11 September 2001, and it collapsed at 9:59. In all 2,753 people died at the World Trade Center that day, among them 343 firefighters. Its outline is the south pool of the memorial.", wiki: "World_Trade_Center_(1973–2001)"}
+- {id: wtc-7, name: 7 World Trade Center, at: [40.71338, -74.01197], turn: 29, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 40, height: 228, face: glass},
+   phases: [[1987, 2001, whole, {kind: setback, width: 100, depth: 43, height: 186, face: granite}], [2006, now, whole]],
+   built: "1987, collapsed on 11 September 2001; rebuilt 2002 to 2006",
+   text: "The first tower stood north of the plaza. It burned for hours after the Twin Towers fell on it and collapsed at 5:20 in the afternoon. Nobody was inside. The new tower opened in 2006.", wiki: "7_World_Trade_Center"}
+- {id: winter-garden, name: Winter Garden Atrium, at: [40.71269, -74.01567], turn: 299, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 40, depth: 64, height: 37}, phases: [[1988, 2001, whole], [2002, now, whole]], built: "1988, by César Pelli; rebuilt 2002",
+   text: "A hall of glass with sixteen palm trees, on land filled from the digging for the World Trade Center. It was wrecked in 2001 and opened again a year later.", wiki: "Winter_Garden_Atrium"}
+- {id: liberty-225, name: 225 Liberty Street, at: [40.71170, -74.01580], turn: 299, rank: 3, evidence: standing, earlier: [Two World Financial Center, 2013],
+   shape: {kind: setback, width: 50, depth: 50, height: 180, crown: dome, top: 197, face: granite}, phases: [[1987, now, whole]], built: "1987, by César Pelli",
+   text: "One of the four towers of the World Financial Center in Battery Park City, each with a roof of its own shape.", wiki: "225_Liberty_Street"}
+- {id: vesey-200, name: 200 Vesey Street, at: [40.71380, -74.01530], turn: 299, rank: 3, evidence: standing, earlier: [Three World Financial Center, 2014],
+   shape: {kind: setback, width: 48, depth: 48, height: 160, crown: pyramid, top: 225, face: granite}, phases: [[1986, now, whole]], built: "1986, by César Pelli",
+   text: "A tower of granite and glass under a copper pyramid, on the land made in the 1970s from the earth dug for the World Trade Center.", wiki: "200_Vesey_Street"}
+- {id: memorial-north, name: North Pool, at: [40.71214, -74.01318], turn: 29, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 54, depth: 54, height: 2}, phases: [[2011, now, whole]], built: "2011, by Michael Arad and Peter Walker",
+   text: "A pool where the North Tower stood, with water falling down all four sides. The names of the dead are cut into the bronze around it.", wiki: "National_September_11_Memorial_&_Museum"}
+- {id: memorial-south, name: South Pool, at: [40.71103, -74.01308], turn: 29, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 54, depth: 54, height: 2}, phases: [[2011, now, whole]], built: "2011, by Michael Arad and Peter Walker",
+   text: "A pool where the South Tower stood. Around the pools stand about 400 swamp white oaks.", wiki: "National_September_11_Memorial_&_Museum"}
+- {id: one-wtc, name: One World Trade Center, at: [40.71300, -74.01319], turn: 29, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 61, depth: 61, height: 417, crown: taper, top: 541, face: glass}, phases: [[2014, now, whole]], built: "2006 to 2014, by David Childs of Skidmore, Owings and Merrill",
+   text: "The tallest building in the Western Hemisphere. With its spire it is 1,776 feet high, for the year of the Declaration of Independence.", wiki: "One_World_Trade_Center"}
+# The Oculus is drawn as a dome split in two halves, the nearest shape the map knows.
+- {id: oculus, name: The Oculus, at: [40.71150, -74.01120], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: shaheed, diameter: 60, height: 50, width: 35, gap: 4}, phases: [[2016, now, whole]], built: "2016, by Santiago Calatrava",
+   text: "The hall of the World Trade Center station, with white ribs like wings. Its skylight opens every 11 September.", wiki: "World_Trade_Center_station_(PATH)"}
+
+# Today
+- {id: goldman-sachs-tower, name: 30 Hudson Street, at: [40.71304, -74.03399], turn: 90, rank: 3, evidence: standing, earlier: [Goldman Sachs Tower, 2024],
+   shape: {kind: setback, width: 55, depth: 50, height: 238, tiers: [[55, 50, 200], [45, 40, 238]], face: glass}, phases: [[2004, now, whole]], built: "2004, by César Pelli",
+   text: "The tallest building in New Jersey until 2019, on the Hudson waterfront of Jersey City where railway yards and piers stood.", wiki: "30_Hudson_Street"}
+- {id: beekman-tower, name: 8 Spruce Street, at: [40.71070, -74.00550], turn: 119, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 35, height: 265, face: steel}, phases: [[2011, now, whole]], built: "2011, by Frank Gehry",
+   text: "A tower of flats whose skin of steel ripples like cloth.", wiki: "8_Spruce"}
+- {id: bank-of-america-tower, name: Bank of America Tower, at: [40.75556, -73.98472], turn: 29, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 60, height: 288, crown: needle, top: 366, face: glass}, phases: [[2009, now, whole]], built: "2004 to 2009",
+   text: "A tower of crystal-like facets facing Bryant Park, built to use less energy than most.", wiki: "Bank_of_America_Tower_(Manhattan)"}
+- {id: one-court-square, name: One Court Square, at: [40.74701, -73.94387], turn: 0, rank: 3, evidence: standing, earlier: [Citigroup Building, 2014],
+   shape: {kind: setback, width: 45, depth: 45, height: 201, crown: pyramid, top: 201, face: glass}, phases: [[1990, now, whole]], built: "1990",
+   text: "For two decades the only tall tower in Queens, alone among the factories of Long Island City.", wiki: "One_Court_Square"}
+- {id: four-thirty-two-park, name: 432 Park Avenue, at: [40.76170, -73.97185], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 28, depth: 28, height: 426, face: limestone}, phases: [[2015, now, whole]], built: "2011 to 2015, by Rafael Viñoly",
+   text: "A slender square tower of flats, fifteen times taller than it is wide.", wiki: "432_Park_Avenue"}
+- {id: thirty-hudson-yards, name: 30 Hudson Yards, at: [40.75395, -74.00059], turn: 209, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 55, height: 387, face: glass}, phases: [[2019, now, whole]], built: "2019, by Kohn Pedersen Fox",
+   text: "The tallest tower of Hudson Yards, which is built on a deck over the railway yards of the West Side. Its observation deck juts out into the air.", wiki: "30_Hudson_Yards"}
+- {id: vessel, name: Vessel, at: [40.75380, -74.00220], turn: 209, rank: 3, evidence: standing,
+   shape: {kind: hyperboloid, diameter: 30, height: 46, sections: 8}, phases: [[2019, now, whole]], built: "2019, by Thomas Heatherwick",
+   text: "A honeycomb of 154 flights of stairs that widens as it rises.", wiki: "Vessel_(structure)"}
+- {id: one-vanderbilt, name: One Vanderbilt, at: [40.75297, -73.97854], turn: 209, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 60, depth: 55, height: 250, tiers: [[60, 55, 250], [40, 38, 370], [22, 22, 397]], crown: needle, top: 427, face: glass}, phases: [[2020, now, whole]], built: "2016 to 2020, by Kohn Pedersen Fox",
+   text: "A tower of glass and terracotta that tapers in steps beside Grand Central.", wiki: "One_Vanderbilt"}
+- {id: central-park-tower, name: Central Park Tower, at: [40.76642, -73.98100], turn: 29, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 55, depth: 45, height: 472, tiers: [[55, 45, 100], [45, 40, 472]], face: glass}, phases: [[2020, now, whole]], built: "2014 to 2020, by Adrian Smith and Gordon Gill",
+   text: "The tallest home in the world. Its flats rise over a department store on 57th Street, in the row of very tall towers called Billionaires' Row.", wiki: "Central_Park_Tower"}
+- {id: steinway-tower, name: Steinway Tower, at: [40.76490, -73.97750], turn: 29, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 18, depth: 60, height: 300, tiers: [[18, 60, 300], [18, 45, 380], [18, 30, 435]], face: terracotta}, phases: [[2021, now, whole]], built: "2013 to 2021, by SHoP Architects",
+   text: "The most slender skyscraper in the world, 24 times taller than it is wide, faced with terracotta and bronze. It rises behind the old Steinway Hall.", wiki: "111_West_57th_Street"}
+- {id: brooklyn-tower, name: The Brooklyn Tower, at: [40.69040, -73.98239], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 40, depth: 35, height: 325, face: steel}, phases: [[2022, now, whole]], built: "2022, by SHoP Architects",
+   text: "The first tower in Brooklyn above 300 metres, rising out of the old Dime Savings Bank.", wiki: "Brooklyn_Tower"}
+- {id: yankee-stadium, name: Yankee Stadium, osm: w24801630, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 270, width: 230, height: 40, field: [140, 140]}, phases: [[2009, now, whole]], built: "2006 to 2009",
+   text: "The new stadium of the Yankees, across the street from the old one, whose ground is now a park.", wiki: "Yankee_Stadium"}
+- {id: african-burial-ground, name: African Burial Ground, osm: r11077079, turn: 29, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 6, wall: travertine, roof: grass}, phases: [[2007, now, whole]], built: "the burial ground from about the 1690s to 1794; the memorial 2007",
+   text: "Free and enslaved Africans buried perhaps 15,000 people here, outside the town. Building work found their graves in 1991. In 1703 four in ten households in the city owned slaves.", wiki: "African_Burial_Ground_National_Monument"}
+- {id: stonewall-inn, name: Stonewall Inn, osm: w249664005, turn: 209, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: flat}, phases: [[1846, now, whole]], built: "two stables of 1843 to 1846; the bar opened in 1967",
+   text: "When the police raided the bar on 28 June 1969, its gay and transgender guests and the crowd outside fought back for several nights. The marches on its anniversary became Pride.", wiki: "Stonewall_Inn"}
+
+# The bridges
+- {id: williamsburg-bridge, name: Williamsburg Bridge, at: [40.71352, -73.97172], turn: 112, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 488, side: 182, width: 36, deck: 41, height: 102}, phases: [[1903, now, whole]], built: "1896 to 1903, by Leffert L. Buck",
+   text: "The longest suspension bridge in the world when it opened, with towers of steel. Immigrants crossed it from the Lower East Side to Williamsburg.", wiki: "Williamsburg_Bridge"}
+- {id: manhattan-bridge, name: Manhattan Bridge, at: [40.70704, -73.99064], turn: 157, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 448, side: 221, width: 37, deck: 41, height: 102}, phases: [[1909, now, whole]], built: "1901 to 1909, by Leon Moisseiff",
+   text: "A suspension bridge carrying subway trains on its lower deck.", wiki: "Manhattan_Bridge"}
+# The Queensboro Bridge is a cantilever bridge of steel trusses. The map has no such shape, so it is drawn as a suspension
+# bridge with its towers on the two piers on Roosevelt Island.
+- {id: queensboro-bridge, name: Queensboro Bridge, at: [40.75730, -73.95550], turn: 119, rank: 2, evidence: standing, earlier: [Blackwell's Island Bridge, 1909],
+   shape: {kind: hanging, length: 192, side: 330, width: 27, deck: 41, height: 106}, phases: [[1909, now, whole]], built: "1903 to 1909, by Gustav Lindenthal",
+   text: "A bridge of steel trusses from 59th Street to Queens, over Roosevelt Island.", wiki: "Queensboro_Bridge"}

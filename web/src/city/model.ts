@@ -44,7 +44,7 @@ export type Shape =
   | { kind: 'stadium'; length: number; width: number; height: number; field: [number, number]; roof?: boolean; arches?: number; /** The height of one arch over it. */ arch?: number }
   | { kind: 'theatre'; diameter: number; height: number; storeys: number; palace?: number }
   | { kind: 'circus'; length: number; width: number; height: number; obelisks: number }
-  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean }
+  | { kind: 'court'; width: number; depth: number; height: number; porch: number; ground?: 'paving' | 'marble' | 'grass' | 'water'; open?: boolean; stone?: boolean }
   | { kind: 'hall'; width: number; depth: number; height: number; apse?: boolean; face?: 'arches' | 'columns' | 'brick' }
   | {
       kind: 'church'; width: number; depth: number; height: number; brick?: boolean; roof?: 'lead'; facade?: boolean; transept?: number; atrium?: number; towers?: number;
@@ -56,7 +56,8 @@ export type Shape =
   | { kind: 'drum'; diameter: number; height: number; base?: number; top: 'trees' | 'statue' }
   | { kind: 'arch'; width: number; depth: number; height: number; openings: 1 | 3; four?: boolean }
   | { kind: 'column'; height: number; diameter: number }
-  | { kind: 'obelisk'; height: number }
+  /** `base: false` is of white marble and stands on the ground without a pedestal, as the Washington Monument does. */
+  | { kind: 'obelisk'; height: number; base?: boolean }
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
@@ -77,13 +78,21 @@ export type Shape =
   | { kind: 'crossed'; width: number; depth: number; height: number; dome: number; top: number; domes?: number; minaret?: number }
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
-  /** `towers` are x, y, diameter and height, in the order of the walls between them. */
+  /**
+   * `towers` are x, y, diameter and height, in the order of the walls between them. x and y are metres east and north of the
+   * landmark's place, whatever its turn; `landmarks.yaml` gives them as latitude and longitude instead, and placed() in
+   * landmarks.py turns them into metres.
+   */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
-  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean }
+  | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
-  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
+  | {
+      kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean; brick?: boolean;
+      /** Low baroque caps with lanterns on the towers instead of spires, as Uppsala's of 1748 to 1889. */
+      helm?: boolean;
+    }
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }
@@ -115,10 +124,12 @@ export type Shape =
   | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
   | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
-  /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. */
+  /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
   | {
-      kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages';
+      kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages' | 'saddle';
       brick?: boolean; portico?: boolean; dome?: number; open?: boolean;
+      /** Lime-washed walls under red tiles, as on the village churches of Denmark. */
+      whitewash?: boolean;
     }
   /** Its dome is as wide as the columns around it, or 0 before it was built. */
   | { kind: 'stpauls'; width: number; depth: number; height: number; transept: number; dome: number; top: number }
@@ -192,7 +203,7 @@ export type Shape =
    * A temple of Tenochtitlan on stepped tiers, with its stair on the front: two stairs and two shrines where it is `twin`, a round body and a cone of thatch
    * where it is `round`. `shrine` is the height of the shrines on top, 0 for none.
    */
-  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' }
+  | { kind: 'teocalli'; width: number; depth: number; height: number; tiers?: number; twin?: boolean; shrine?: number; round?: boolean; colour?: 'white' | 'red' | 'stone' | 'adobe' }
   /** A court for the ball game, in the shape of an I, with its long side along the front. */
   | { kind: 'ballcourt'; length: number; width: number; height: number }
   /**
@@ -218,17 +229,19 @@ export type Shape =
   | { kind: 'rock'; width: number; depth: number; height: number }
   /** A tower of storeys that narrow upwards, with balconies between them: `top` is its diameter at the top, `marble` how many storeys at the top have white bands, `cupola` the size of a kiosk on it. */
   | { kind: 'minar'; diameter: number; height: number; top: number; storeys: number; marble?: number; cupola?: number; rubble?: boolean }
-  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners. Heights of tops count from the ground. */
+  /** A tomb under a dome of Delhi. `plinth` is the side and height of its platform, `chhatris` the size of the kiosks on its roof, `towers` the height of towers at its corners, `minarets` the height of minarets at the corners of its platform. Heights of tops count from the ground. */
   | {
       kind: 'mausoleum'; side: number; height: number; plan?: 'square' | 'octagon' | 'chamfered';
       dome?: { diameter: number; top: number; bulb?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
-      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean;
+      plinth?: [side: number, height: number]; chhatris?: number; verandah?: boolean; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; towers?: number; sloped?: boolean; minarets?: number;
     }
   /** A mosque of the sultans and the Mughals: a court with cloisters and gates, and the prayer hall at the back, towards Mecca. `keep` draws the hall of a ruin. The tops of domes and minarets count from the ground, the rest from the platform. */
   | {
       kind: 'masjid'; width: number; depth: number; height: number; plinth?: number; hall: [width: number, depth: number, height: number];
       domes?: number; dome?: { diameter: number; top: number; bulb?: boolean; striped?: boolean; surface?: 'white' | 'red' | 'grey' | 'gold' | 'plaster' | 'blue' };
       minarets?: number; gates?: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; court?: boolean; screen?: number; keep?: boolean;
+      /** The height of four minarets at the outer corners of the court, as at Lahore. */
+      corners?: number;
     }
   /** An open hall under a flat roof, with kiosks on its corners and small domes along it. */
   | { kind: 'pavilion'; width: number; depth: number; height: number; colour?: 'red' | 'grey' | 'white' | 'buff' | 'plaster'; chhatris?: boolean; open?: boolean; domes?: number }
@@ -307,7 +320,10 @@ export type Shape =
   | { kind: 'dovecote'; diameter: number; height: number; turrets?: number }
   /** A minaret that stands alone. */
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
-  /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
+  /**
+   * A covered lane of the bazaar under a row of small domes, along `path` in metres east and north of its place. `landmarks.yaml`
+   * gives the path as latitudes and longitudes.
+   */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
   /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
   | {
@@ -330,21 +346,24 @@ export type Shape =
   | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
   /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
-   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
-   * spire or a dome is in metres east and north of the landmark's place.
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with spires (gilded unless their `skin` says
+   * otherwise) and domes. Here the `at` of a spire, a dome or the portico is in metres east and north of the landmark's place,
+   * whatever its turn. In `landmarks.yaml` it is [latitude, longitude], and placed() in landmarks.py turns it into metres. A phase
+   * that gives its own `width` and `depth` is drawn on that rectangle, as a house that stood before today's.
    */
   | {
       kind: 'facade'; height: number; width?: number; depth?: number;
       colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
-      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable';
-      spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
+      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable' | 'thatch' | Pitched;
+      spires?: { at: [x: number, y: number]; side: number; height: number; top: number; skin?: 'gold' | 'lead' | 'green' | 'blue' }[];
       domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
       portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
     }
   /**
    * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
-   * in metres east and north of its place. Their faces are of earth grown over with grass until the `stone` year of the nearest
-   * of its `faces`, then of brick, and of granite from its `granite` year where they look within 80 degrees of `toward`.
+   * in metres east and north of its place. In `landmarks.yaml` a `trace` and the `at` of a face are latitudes and longitudes.
+   * Their faces are of earth grown over with grass until the `stone` year of the nearest of its `faces`, then of brick, and of
+   * granite from its `granite` year where they look within 80 degrees of `toward`.
    */
   | {
       kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
@@ -377,7 +396,13 @@ export type Shape =
    * or one with square corners if it is `square`, and a front that widens to `width` and rises to `front`, in `tiers` steps.
    * A round tomb has no `width`.
    */
-  | { kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number }
+  | {
+      kind: 'kofun'; length: number; diameter: number; height: number; width?: number; front?: number; tiers?: number; square?: boolean; moat?: number;
+      /** A round mound of Silla under grass, without tiers or trees (gyeongju.ts), on kerb stones `kerb` high. */
+      dome?: boolean; kerb?: number;
+      /** A round one grown over with grass but no trees, like the mounds of Kraków (nara.ts). */
+      bare?: boolean;
+    }
   /**
    * Bangkok (bangkok.ts). A Thai hall under a steep roof that steps down in `tiers` towards both ends, on a plinth `base` high,
    * with a gallery of pillars around it and a porch at the front where given.
@@ -396,17 +421,159 @@ export type Shape =
   /** Slabs standing around a turret, as on the Democracy Monument. */
   | { kind: 'wings'; diameter: number; height: number; wings: number; turret: number }
   /** Samarkand (samarkand.ts). Ulugh Beg's round observatory of three storeys, with its meridian arc `arc` metres across. */
+  /**
+   * Córdoba (cordoba.ts). A prayer hall of the Great Mosque: `naves` from the front to the back, each under its own gable of
+   * red tiles, walls of golden stone with `buttresses` so many metres apart on its `outer` sides, ribbed `domes` and a
+   * square `minaret`.
+   */
+  | {
+      kind: 'mezquita'; width: number; depth: number; height: number; naves: number; buttresses?: number; outer?: 'left' | 'right' | 'both';
+      domes?: { at: [x: number, y: number]; diameter: number; top: number }[];
+      minaret?: { at: [x: number, y: number]; height: number; side?: number };
+    }
+  /** The bell tower of Córdoba around the old minaret: a shaft, a belfry, a clock stage and a lantern under a cupola, or the square `minaret` before it. */
+  | { kind: 'campanario'; side: number; height: number; minaret?: boolean }
+  /** A water wheel in the river, `diameter` across and `width` wide, its face along x. */
+  | { kind: 'noria'; diameter: number; width: number }
   | { kind: 'observatory'; diameter: number; height: number; arc?: number }
+  /**
+   * Gyeongju (gyeongju.ts). A stone pagoda of Silla with a base of two tiers and `storeys` bodies under thin roofs, `base`
+   * wide at its foot, or of dark stone cut like bricks where it is `brick`. `standing` storeys are left of a broken one, `height` high.
+   * Cheomseongdae: a round body that narrows from `diameter` to `top` on a square base, under a frame of beams.
+   */
+  | { kind: 'seoktap'; base: number; height: number; storeys: number; brick?: boolean; standing?: number }
+  | { kind: 'cheomseong'; base: number; diameter: number; top: number; height: number }
+  /** Jerusalem (jerusalem.ts). The Dome of the Rock: an octagon `width` across the flats, a `drum` across and up to its top, and its dome. */
+  | { kind: 'qubba'; width: number; depth: number; height: number; drum: [across: number, top: number]; dome: { diameter: number; top: number; surface?: 'gold' | 'lead' } }
+  /**
+   * The Holy Sepulchre, its front to the west: the round Anastasis `rotunda` across and up to `top`, and behind it a church with a dome and a
+   * bell tower, or Constantine's court, `basilica` and `atrium`.
+   */
+  | {
+      kind: 'sepulchre'; width: number; depth: number; height: number; rotunda: number; top: number; dome?: { diameter: number; top: number };
+      tower?: { at: [x: number, y: number]; side: number; height: number }; basilica?: [width: number, depth: number, height: number]; atrium?: number;
+    }
+  /**
+   * Kathmandu (kathmandu.ts). A Newar temple of `roofs` tiered roofs over a body of brick or white plaster, on a plinth `plinth` high in
+   * so many tiers; the top `gilt` roofs are of gilded copper, and an `open` one stands on posts at the ground. `body` is the side of
+   * its lowest storey, and `sides` 8 makes it octagonal.
+   */
+  | {
+      kind: 'degah'; width: number; depth: number; height: number; roofs: number; plinth?: [height: number, tiers: number]; body?: number;
+      gilt?: number; open?: boolean; sides?: 4 | 8; walls?: 'brick' | 'white';
+    }
+  /** A stupa: a white dome `diameter` across on terraces `base` wide and high, the gilded cube with painted eyes, and a spire up to `height`; or a mound of `grass`. */
+  | { kind: 'stupa'; diameter: number; height: number; base?: [side: number, height: number, tiers: number]; round?: boolean; grass?: boolean }
+  /** A stone tower that curves in to its top, with `storeys` floors of open pavilions around its foot, of terracotta where `brick`, plastered where `white`. */
+  | { kind: 'shikhara'; width: number; depth: number; height: number; storeys?: number; brick?: boolean; white?: boolean }
+  /**
+   * Hattusa (hattusa.ts). A building of mud brick on a footing of stone `socle` high, under a flat roof of earth: rooms around a
+   * `court`, a `cella` at the back that stands higher (width, depth and height), rows of storerooms across its depth (`rows`),
+   * or a `gate` of two towers with the way between them.
+   */
+  | { kind: 'hittite'; width: number; depth: number; height: number; court?: [width: number, depth: number]; cella?: [width: number, depth: number, height: number]; rows?: number; gate?: boolean; socle?: number }
+  /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
+  | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
+  /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
+  | { kind: 'campanile'; side: number; height: number; top: number; belfry?: number; attic?: number; spire?: 'pyramid' | 'cone' | 'onion' | 'flat'; stone?: boolean; copper?: boolean }
+  /** Alexandria (alexandria.ts). The lighthouse on Pharos in its square, octagonal and round storeys, `width` by `depth` at its foot. */
+  | { kind: 'pharos'; width: number; depth: number; height: number }
+  /** Alexandria. A round hall under a roof that tilts down to its front, from `height` at the back to `low`. */
+  | { kind: 'tilted'; width: number; depth: number; height: number; low: number }
+  /**
+   * Angkor (angkor.ts). A Khmer temple: terraces in steps from the ground (width, depth and the height of each top), covered
+   * galleries around courts (width, depth, the height they stand on, the height of their walls and how wide they are),
+   * towers (x, y, side and top, standing on the highest terrace under them), walls without a roof, long vaulted halls
+   * (x, y, width, depth, height), small towers along the terraces' edges (side, height, metres apart), and faces on the towers.
+   */
+  | {
+      kind: 'khmer'; width: number; depth: number; height: number; stone?: 'sandstone' | 'laterite' | 'brick' | 'grey'; faces?: boolean;
+      tiers?: [width: number, depth: number, top: number][];
+      galleries?: ([width: number, depth: number, low: number, high: number] | [width: number, depth: number, low: number, high: number, thick: number])[];
+      towers?: [x: number, y: number, side: number, top: number][];
+      walls?: [width: number, depth: number, high: number][];
+      halls?: [x: number, y: number, width: number, depth: number, high: number][];
+      small?: [side: number, high: number, gap: number];
+    }
+  /**
+   * Machu Picchu (machu.ts). A building of granite, `width` along its front: rooms side by side under one ridge with
+   * gables of stone, `open` without a front wall, `curve` with a half-round back, `windows` in its back wall, a walled
+   * `yard` without a roof, a `gate` (with `open`, a gap with logs across it), or a `fountain`. `fine` is stone cut to
+   * fit, and `plinth` a platform under it.
+   */
+  | {
+      kind: 'wasi'; width: number; depth: number; height: number; rooms?: number; open?: boolean; curve?: boolean; windows?: number;
+      yard?: boolean; gate?: boolean; fountain?: boolean; fine?: boolean; plinth?: number;
+    }
+  /** Kyiv (kyiv.ts). The Motherland Monument: the museum `base` high under a figure of steel up to `height`. */
+  | { kind: 'motherland'; width: number; depth: number; height: number; base: number }
+  /** An arch of steel bands `width` across, `height` high and `depth` deep, as the People's Friendship Arch. */
+  | { kind: 'rainbow'; width: number; depth: number; height: number }
+  /**
+   * Timbuktu (timbuktu.ts). A mosque or tomb of banco: walls `height` high that lean in a little, with buttresses every `step`
+   * metres that rise above the parapet as pinnacles; a prayer hall under a flat roof at the back and an open `court` in front;
+   * `towers` that narrow to their tops with wooden stakes standing out of them. A `tomb` is a small closed room.
+   */
+  | {
+      kind: 'sahel'; width: number; depth: number; height: number; court?: [width: number, depth: number];
+      towers?: { at: [x: number, y: number]; side: number; height: number }[]; step?: number; colour?: 'grey' | 'pale' | 'white'; tomb?: boolean;
+    }
+  /**
+   * Luoyang (luoyang.ts). A cave temple cut into a cliff that faces the front, `width` wide, `height` high and `depth` deep,
+   * with a seated Buddha `figure` high at its back.
+   */
+  | { kind: 'niche'; width: number; depth: number; height: number; figure?: number }
+  /** A bronze pillar `diameter` thick on a mountain of iron `width` by `depth` and `base` high, with a canopy at its top. */
+  | { kind: 'tianshu'; width: number; depth: number; height: number; base: number; diameter: number }
+  /**
+   * New York (newyork.ts). A tower in setbacks: `tiers` are the width, depth and top of each block from the ground up, centred
+   * on its middle, or one block `width` by `depth` up to `height` where there are none. Its `crown` goes up to `top`: a
+   * mast, a needle, a pyramid, a gothic crown of pinnacles, arches in rising rings under a needle (the Chrysler), a dome, or a
+   * taper that turns its square by an eighth up to `height` (One World Trade Center), from a cube of a seventh of the height
+   * where there are no tiers. `face` is the stone or skin of its walls.
+   */
+  | {
+      kind: 'setback'; width: number; depth: number; height: number; tiers?: [width: number, depth: number, top: number][];
+      crown?: 'none' | 'mast' | 'needle' | 'pyramid' | 'gothic' | 'arched' | 'dome' | 'taper'; top?: number;
+      face?: 'limestone' | 'brick' | 'terracotta' | 'granite' | 'steel' | 'glass';
+    }
+  /** The Statue of Liberty: the walls of a star fort `star` metres across, a pedestal of granite up to `pedestal`, and the copper figure up to the torch at `height`. */
+  | { kind: 'liberty'; height: number; pedestal: number; star: number }
+  /** New Orleans (neworleans.ts). A cantilever bridge of steel trusses over a river. */
+  | { kind: 'cantilever'; length: number; span: number; width: number; deck: number; height: number; pair?: number }
+  /** Umeå (umea.ts). A Sami kåta of turf and bark, a long house of the Bronze Age under thatch, timber sheds and a bell tower. */
+  | { kind: 'kata'; width: number; depth: number; height: number }
+  | { kind: 'longhouse'; width: number; depth: number; height: number }
+  | { kind: 'barn'; width: number; depth: number; height: number; count?: number; paint?: 'red' | 'grey' }
+  | { kind: 'klockstapel'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
-      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
+      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | Pitched;
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
+      /** The height of the arcades along its foot. */
+      arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];
     };
+
+/** The names of roof colours (ROOF_COLOURS in roofs.ts). */
+export type RoofColour = 'tiles' | 'slate' | 'lead' | 'copper' | 'iron' | 'green' | 'red';
+/**
+ * A pitched roof over a facade or an outline (roofs.ts): hipped or with gables, `pitch` degrees steep (45 if not given), at most
+ * `rise` metres high, with a flat top where a wing is too wide for that. Its colour is a name of ROOF_COLOURS or "#rrggbb";
+ * without one it is the kind's usual roof. Gables can rise in steps, and the slopes can have dormers.
+ */
+export interface Pitched {
+  kind: 'hipped' | 'gable';
+  pitch?: number;
+  rise?: number;
+  colour?: RoofColour | `#${string}`;
+  gables?: 'stepped';
+  dormers?: boolean;
+}
 
 export interface Phase {
   /** Astronomical years: it shows from the first until before the second. */
@@ -450,7 +617,7 @@ export interface Line {
   height: number;
   /** `causeway` is a causeway or a dike in a lake: stone sides and an earth top. `bank` is a grassed bank of earth with sloping sides, and `loess` a bare one.
    * `rampart` is a rampart of bastions: a brick face with a parapet on the ditch's side, a flat grass top and a grass slope behind. */
-  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart';
+  surface: 'brick' | 'tuff' | 'travertine' | 'concrete' | 'banded' | 'wood' | 'earth' | 'greybrick' | 'red' | 'causeway' | 'sandstone' | 'quartzite' | 'bank' | 'plaster' | 'mound' | 'loess' | 'rampart' | 'laterite';
   /** The side of a bank its ditch lies on, going along the points (1 for the right), and the ditch's width. */
   ditch?: [side: 1 | -1, width: number];
   span?: number;
@@ -532,6 +699,9 @@ export interface CityIndex {
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */
   cover_half?: string;
   land_half?: string;
+  /** The fields of each age, for a city whose ground places its fields by them (atlas/derivations/city/fields.py), and its copy at half size. */
+  fields?: string;
+  fields_half?: string;
   /** Heights are stored in steps of this many metres above `low`. */
   step: number;
   low: number;
@@ -558,6 +728,8 @@ export interface CityIndex {
   tide?: number;
   /** Ground lower than this lies at the tide's height while it is water, 10 m if not given. */
   tide_below?: number;
+  /** Where the water is the sea: ground higher than this lies at its own height while it is water, as a loch does. */
+  sea_below?: number;
   /** Where the water was before a year, as far as it differs from today's: a channel of a picture like `land`. */
   shores?: { until: number; path: string; channel: 0 | 1 | 2; half?: string }[];
   /** Small buildings that are drawn like landmarks but have no name on the map: today's lesser mosques. */

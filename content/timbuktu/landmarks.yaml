@@ -1,0 +1,262 @@
+# The landmarks of Timbuktu, with the recipe each one is drawn from (web/src/city/landmarks.ts and timbuktu.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places of what stands come from
+# OpenStreetMap. New here: the mosques and tombs of banco (sahel), with buttresses that rise as pinnacles, flat roofs of
+# earth and minarets with wooden stakes. Few sizes are published, so most are estimates from today's outlines and
+# photographs, and `built` says so. Mecca lies east-north-east of the town, so the mosques' fronts face west.
+# Of the 16 mausoleums on UNESCO's list, 14 were pulled down from 30 June 2012 and rebuilt between March 2014 and July
+# 2015. The nine named in the judgment against Ahmad al-Faqi al-Mahdi are drawn as ruins in those years; which the other
+# five were was not found, so they stand throughout.
+# Cited as the UNESCO plan: Mali, Ministère de la Culture, Plan de conservation et de gestion de Tombouctou 2006-2010,
+# https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf.
+
+# The three great mosques
+- {id: djinguereber, name: Djinguereber Mosque, osm: r6859531, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: sahel, width: 70, depth: 58, height: 7, court: [30, 20], towers: [{at: [-22, 12], side: 8, height: 16}, {at: [24, -14], side: 4.5, height: 10}]},
+   phases: [[1327, 1570, whole, {kind: sahel, width: 46, depth: 40, height: 6, court: [18, 14], towers: [{at: [-14, 8], side: 7, height: 14}]}], [1570, now, whole]],
+   built: "about 1325 to 1327, after Mansa Musa's pilgrimage, by tradition designed by Abu Ishaq al-Sahili. The qadi al-Aqib had it pulled down and rebuilt larger from 1570 to 1583, adding all its southern part. It has 25 rows of pillars. Caillié judged its tower 50 to 55 feet high in 1828. Its size is OpenStreetMap's outline; the size of the first mosque is an estimate",
+   text: "The great mosque of Timbuktu, of banco and the local limestone, with room for about 2,000 to pray. Its walls are plastered again each year, and the Aga Khan Trust for Culture restored it from 2006.", wiki: Djinguereber_Mosque}
+- {id: sankore, name: Sankore Mosque, osm: r7500203, turn: 259, rank: 1, evidence: standing,
+   shape: {kind: sahel, width: 34, depth: 35, height: 6, court: [13, 13], towers: [{at: [9, -11], side: 7, height: 15}]},
+   phases: [[1400, 1578, whole, {kind: sahel, width: 28, depth: 28, height: 5.5, court: [10, 10], towers: [{at: [7, -8], side: 6.5, height: 13}]}], [1578, now, whole]],
+   built: "probably about 1400, paid for by a woman of the Aghlal Tuareg. Al-Aqib rebuilt its sanctuary from 1578 to 1582 to the dimensions of the Kaaba. Its minaret fell on 7 August 1678 and was raised again. Its size is OpenStreetMap's outline; its height and the first mosque's size are estimates",
+   text: "The mosque of the northern quarter, where scholars taught in the 15th and 16th centuries. Its court has a minaret in the shape of a pyramid.", wiki: Sankoré_Madrasah}
+- {id: sidi-yahya, name: Sidi Yahya Mosque, osm: w308864956, turn: 250, rank: 1, evidence: standing,
+   shape: {kind: sahel, width: 27, depth: 15, height: 6, towers: [{at: [9, 3], side: 5, height: 11}]},
+   phases: [[1440, now, whole]],
+   built: "begun in 1400 under Sheikh el-Mokhtar Hamalla and finished in 1440. Sidi Yahya al-Tadlisi became its first imam in 1441 and died in 1464. Restored by al-Aqib about 1570, rebuilt in large part in 1939 and raised by a metre in 1972. Its size is OpenStreetMap's outline, its height an estimate",
+   text: "The mosque of the middle of the town, built, so the story goes, for a holy man who came forty years after it was begun. On 2 July 2012 Ansar Dine broke open its sacred door, which by tradition stays shut until the end of the world. The door was restored in 2016.", wiki: Sidi_Yahya_Mosque}
+
+# The tombs of the saints. Where each saint lies in his cemetery is an estimate.
+- {id: sidi-mahmoud, name: Mausoleum of Sidi Mahmoud, at: [16.78250, -3.00520], turn: 250, rank: 2, evidence: inferred,
+   shape: {kind: sahel, width: 7, depth: 7, height: 3.6, tomb: true, colour: pale},
+   phases: [[1548, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for Sidi Mahmoud Ben Amar, qadi of Timbuktu, who died in 1548 and lies in the cemetery named after him, north of the town. Pulled down on 30 June 2012 and rebuilt by July 2015. Its place in the cemetery and its size are estimates",
+   text: "The tomb of the qadi Sidi Mahmoud, the most visited of the town's saints, in the great cemetery to the north.", wiki: Sidi_Mahmoud_Ben_Amar}
+- {id: al-aqib-tomb, name: Mausoleum of al-Aqib, at: [16.78270, -3.00470], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 6, depth: 6, height: 3.4, tomb: true, colour: pale},
+   phases: [[1583, now, whole]],
+   built: "for the qadi al-Aqib, son of Sidi Mahmoud, who rebuilt the great mosques. The year of his death was not found, so the tomb begins when his work on Djinguereber ended. Placed beside his father's tomb; its place and size are estimates",
+   text: "The tomb of al-Aqib, the qadi who rebuilt the Djinguereber and Sankore mosques in the 16th century.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: ahmed-baba-tomb, name: Tomb of Ahmed Baba, at: [16.78215, -3.00560], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1627, now, whole]],
+   built: "Ahmed Baba died on 22 April 1627. The UNESCO plan lists him among the saints of the town. That he lies here, in the Sidi Mahmoud cemetery with his family, the place and the size are estimates",
+   text: "The tomb of Ahmed Baba, the scholar deported to Morocco in 1594, who came home in 1608 and died here in 1627.", wiki: Ahmad_Baba_al-Timbukti}
+- {id: alpha-moya, name: Mausoleum of Alpha Moya, at: [16.77830, -3.00070], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 6, depth: 6, height: 3.4, tomb: true, colour: pale},
+   phases: [[1593, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for Cheick Alpha Moya, born about 1548 and, by the UNESCO plan, killed by the Moroccans about 1593. His cemetery lies north-east of the town, taken here as the cemetery OpenStreetMap draws there; the place and the tomb's size are estimates. Pulled down in 2012 and rebuilt by 2015",
+   text: "The tomb of a scholar killed in the years after the Moroccan conquest, in the cemetery north-east of the town that bears his name.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: arragadi, name: Mausoleum of Sidi Ahmed Ben Amar Arragadi, at: [16.76600, -3.00720], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 6, depth: 6, height: 3.4, tomb: true, colour: pale},
+   phases: [[1718, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for a saint who died in 1718 aged 85, in the Cemetery of the Three Saints. Where that cemetery lies was not found; south of the town is an estimate, and so is the size. Pulled down in 2012 and rebuilt by 2015",
+   text: "One of the saints of the Cemetery of the Three Saints.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: attouaty, name: Mausoleum of Aboul Kassim Attouaty, at: [16.76580, -3.00740], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5.5, depth: 5.5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1530, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for a scholar from Touat who died in 936 of the hijra (1529 or 1530) aged 33, in the Cemetery of the Three Saints. Its place and size are estimates. Pulled down in 2012 and rebuilt by 2015",
+   text: "The tomb of a scholar from Touat in the Algerian Sahara, another of the three saints of his cemetery.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: el-micky, name: Mausoleum of Mouhamad El Micky, at: [16.76610, -3.00760], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5.5, depth: 5.5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1844, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for a saint who died about 1844 aged 80, in the Cemetery of the Three Saints. Its place and size are estimates. Pulled down in 2012 and rebuilt by 2015",
+   text: "The third of the three saints of his cemetery.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: ahmadou-fulane, name: Mausoleum of Ahmadou Fulane, at: [16.77155, -3.01060], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1700, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "against the west wall of the Djinguereber mosque, by the UNESCO plan. The year of the saint's death was not found, so the year here is an estimate, as are the place and size. Pulled down on 1 July 2012 and rebuilt by 2015",
+   text: "One of the two tombs against the western wall of the great mosque.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: bahaber-babadie, name: Mausoleum of Bahaber Babadié, at: [16.77180, -3.01060], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1700, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "against the west wall of the Djinguereber mosque, by the UNESCO plan. The year of the saint's death was not found, so the year here is an estimate, as are the place and size. Pulled down on 1 July 2012 and rebuilt by 2015",
+   text: "The other tomb against the western wall of the great mosque.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: al-arawani, name: Mausoleum of Mohamed Mahmoud al-Arawani, at: [16.78290, -3.00590], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1800, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "one of the tombs that Ahmad al-Faqi al-Mahdi admitted pulling down in 2012, rebuilt by 2015. The year of the saint's death was not found and the year here is an estimate. That he lies in the Sidi Mahmoud cemetery, the place and the size are estimates too",
+   text: "The tomb of a scholar of Araouane, the oasis on the caravan road to the north.", wiki: Ahmad_al-Faqi_al-Mahdi}
+- {id: al-kounti, name: Mausoleum of Sidi Mokhtar al-Kounti, at: [16.78180, -3.00440], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 6, depth: 6, height: 3.4, tomb: true, colour: pale},
+   phases: [[1847, 2012, whole], [2012, 2015, ruin], [2015, now, whole]],
+   built: "for Sidi Mokhtar, grandson of Sidi al-Mukhtar al-Kabir al-Kunti, who led the Kunta until 1811. The year is that of the death of Sidi al-Mukhtar al-Saghir, taken to be him; the year, the place and the size are estimates. Pulled down in 2012 and rebuilt by 2015",
+   text: "The tomb of a saint of the Kunta, the Arab family of scholars and traders whose word counted in Timbuktu in the 18th and 19th centuries.", wiki: "Kunta_(tribe)"}
+- {id: tamba-tamba, name: Mausoleum of Mouhamed Tamba-Tamba, at: [16.76790, -3.01095], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1796, now, whole]],
+   built: "for a saint who died in 1210 of the hijra (1795 or 1796), in the south-west of the town, inside what is now the military camp. Its place in the camp and its size are estimates",
+   text: "A saint's tomb that now stands inside the walls of the army's camp.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: imam-said, name: Mausoleum of Imam Saïd, at: [16.76815, -3.00560], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1844, now, whole]],
+   built: "south of the town beside today's water tower, by the UNESCO plan, which gives his death as 1260 without naming the era. The year here reads it as 1260 of the hijra (1844). Its size is an estimate",
+   text: "The tomb of an imam, south of the old town beside the water tower.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: imam-ismail, name: Mausoleum of Imam Ismaïl, at: [16.76350, -3.00470], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1600, now, whole]],
+   built: "on the road to Kabara, by the UNESCO plan. The year of the imam's death was not found and the year here is an estimate, as are the place and size",
+   text: "A tomb by the road south to the port of Kabara.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: sidi-el-wafi, name: Mausoleum of Sidi El Wafi El Araouni, at: [16.78230, -3.00620], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1700, now, whole]],
+   built: "listed by the UNESCO plan. The year of the saint's death and the cemetery he lies in were not found. The year, the place in the Sidi Mahmoud cemetery and the size are estimates",
+   text: "One of the saints who, by tradition, keep the town from harm.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: sidi-boukkou, name: Mausoleum of Sidi Mouhammad Boukkou, at: [16.78160, -3.00600], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1600, now, whole]],
+   built: "listed by the UNESCO plan. The year of the saint's death and the cemetery he lies in were not found. The year, the place in the Sidi Mahmoud cemetery and the size are estimates",
+   text: "One of the saints who, by tradition, keep the town from harm.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: sankore-peulh, name: Mausoleum of Mouhammad Sankoré le Peulh, at: [16.78320, -3.00490], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: sahel, width: 5, depth: 5, height: 3.2, tomb: true, colour: pale},
+   phases: [[1600, now, whole]],
+   built: "listed by the UNESCO plan. The year of the saint's death and the cemetery he lies in were not found. The year, the place in the Sidi Mahmoud cemetery and the size are estimates",
+   text: "One of the saints who, by tradition, keep the town from harm.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+
+# Houses of the explorers, of banco in two storeys
+- {id: laing-house, name: House of Gordon Laing, at: [16.77244, -3.00873], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: sahel, width: 12, depth: 14, height: 6.6, step: 30},
+   phases: [[1800, 1895, whole], [1895, now, whole, {kind: sahel, width: 12, depth: 14, height: 3.6, step: 30}]],
+   built: "Laing lived here from 18 August to 22 September 1826, in the Djinguereber quarter. Its upper storey was pulled down in Félix Dubois's time, about 1895. The African Society of London set up a plaque in 1930. The house's age and size are estimates",
+   text: "The house where Alexander Gordon Laing, the first European known to have reached Timbuktu, lived for 38 days in 1826. He was killed on his way north a few days after he left.", wiki: Alexander_Gordon_Laing}
+- {id: caillie-house, name: House of René Caillié, at: [16.77233, -3.00779], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: sahel, width: 11, depth: 13, height: 6.6, step: 30},
+   phases: [[1800, now, whole]],
+   built: "Caillié stayed here from 20 April to 4 May 1828, near the house Laing had lived in. A plaque was set up in 1938, and the house was rebuilt from the ground in 2006. Its age and size are estimates",
+   text: "The house where René Caillié stayed in 1828, the first European to come back from Timbuktu alive. He found the town a mass of ill-looking houses built of earth.", wiki: René_Caillié}
+- {id: barth-house, name: House of Heinrich Barth, at: [16.77255, -3.00625], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: sahel, width: 13, depth: 15, height: 6.8, step: 30},
+   phases: [[1800, now, whole]],
+   built: "Barth lived here from 7 September 1853 until March 1854. It fell in after a photograph of 1908 and was rebuilt in a year not found, so it is drawn standing throughout. One room is a small museum. Its age and size are estimates",
+   text: "The house where the German scholar Heinrich Barth lived for half a year in 1853 and 1854, watching the town from its roof.", wiki: Heinrich_Barth}
+
+# Lost buildings of the kings, the pashas and the French
+- {id: madugu, name: Ma-dugu, at: [16.77560, -3.00960], turn: 250, rank: 2, evidence: inferred,
+   shape: {kind: riad, width: 46, depth: 40, height: 6, court: [20, 16], colour: ochre, roofs: flat},
+   phases: [[1325, 1600, whole], [1600, 1700, ruin]],
+   built: "said to have been built for Mansa Musa. The UNESCO plan places it where the meat market was, taken here as today's Youboutao market; Barth saw no trace of it in 1853. Its place, size, look and years are estimates",
+   text: "The palace of the kings of Mali, where the Songhai kings later stayed when they came to the town.", wiki: Mansa_Musa}
+- {id: kasbah, name: Moroccan kasbah, at: [16.77080, -3.00430], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: fort, towers: [[16.77053, -3.00463, 7, 9], [16.77053, -3.00397, 7, 9], [16.77107, -3.00397, 7, 9], [16.77107, -3.00463, 7, 9]], wall: 7, square: true},
+   phases: [[1591, 1780, whole], [1780, 1830, ruin]],
+   built: "built in 1591 by Judar Pasha, by the UNESCO plan, and kept until about 1780. Barth puts it in the south-eastern quarter, between the gate to Kabara and the market. Nothing of it is left, so its place, size and shape are estimates",
+   text: "The fort that the Moroccan army built after taking the town in 1591. From it the pashas and the Arma, the soldiers' descendants, ruled for nearly two centuries.", wiki: Pashalik_of_Timbuktu}
+- {id: fort-bonnier, name: Fort Bonnier, at: [16.78050, -3.00820], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: fort, towers: [[16.78027, -3.00848, 6, 8], [16.78027, -3.00792, 6, 8], [16.78073, -3.00792, 6, 8], [16.78073, -3.00848, 6, 8]], wall: 5.5, square: true},
+   phases: [[1894, 1960, whole], [1960, 1990, ruin]],
+   built: "the French fort in the north of the town, which Félix Dubois photographed in 1895. When it was built and when it went, its place and its size are estimates",
+   text: "The French fort in the north of the town, named for Colonel Bonnier, killed with most of his officers on 15 January 1894, a few days after his column entered Timbuktu.", wiki: Eugène_Bonnier}
+- {id: fort-hugueny, name: Fort Hugueny, at: [16.77680, -3.00560], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, towers: [[16.77662, -3.00583, 5, 7], [16.77662, -3.00537, 5, 7], [16.77698, -3.00537, 5, 7], [16.77698, -3.00583, 5, 7]], wall: 5, square: true},
+   phases: [[1895, 2006, whole]],
+   built: "beside the Sankore mosque, by the UNESCO plan, whose ground went to the new Ahmed Baba Institute in 2006. When it was built and its size are estimates",
+   text: "A French fort by the Sankore mosque, whose ground was given to the new Ahmed Baba Institute.", wiki: History_of_Timbuktu}
+- {id: fort-sidi-bekaye, name: Fort Cheick Sidi Békaye, at: [16.76830, -3.01045], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, towers: [[16.76798, -3.01083, 6, 8], [16.76798, -3.01007, 6, 8], [16.76862, -3.01007, 6, 8], [16.76862, -3.01083, 6, 8]], wall: 5, square: true},
+   phases: [[1895, now, whole]],
+   built: "a fort in the south-west of the town, by the UNESCO plan now the military camp. When it was built and its size are estimates",
+   text: "The fort south-west of the old town, today the army's camp.", wiki: History_of_Timbuktu}
+
+# Wells and monuments
+- {id: buktu-well, name: Well of Buktu, at: [16.77180, -3.00705], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: basin, width: 3, depth: 3, height: 0.8, dry: true},
+   phases: [[1100, now, whole]],
+   built: "the UNESCO plan places the well in Badjindé, south of the Sidi Yahya mosque. Its age is that of the tradition, its place and size estimates",
+   text: "The well by which, in the tradition of the Ta'rikh al-Sudan, the Tuareg left their goods with a woman named Buktu, who gave the place its name.", wiki: Timbuktu}
+- {id: flame-of-peace, name: Flame of Peace, at: [16.78046, -3.01367], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 12, depth: 12, height: 7},
+   phases: [[1996, now, whole]],
+   built: "on the place where about 3,000 weapons of the Tuareg rebellion were burned on 27 March 1996. Its size is an estimate",
+   text: "The monument to the peace that ended the Tuareg rebellion of the 1990s, where the weapons were burned in a heap and their remains set in concrete.", wiki: "Tuareg_rebellion_(1990–1995)"}
+
+# Libraries of the manuscripts
+- {id: ahmed-baba-old, name: Ahmed Baba Centre, osm: w175062283, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: flat},
+   phases: [[1973, now, whole]],
+   built: "the centre that the government founded in 1973 to collect the manuscripts, in this building until 2009; OpenStreetMap names it the former centre. Its height is an estimate",
+   text: "The first home of the Ahmed Baba Institute, which gathered the town's manuscripts from 1973.", wiki: Ahmed_Baba_Institute}
+- {id: ahmed-baba-institute, name: Ahmed Baba Institute, at: [16.77672, -3.00567], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: riad, width: 84, depth: 54, height: 8, court: [36, 22], colour: ochre, roofs: flat},
+   phases: [[2009, now, whole]],
+   built: "handed over on 24 January 2009, paid for by South Africa, on the ground of the old Fort Hugueny and part of the square of Sankore. Its size is an estimate within the outline of its grounds",
+   text: "The new house of the institute that keeps tens of thousands of manuscripts. When the jihadists left in January 2013 they burned about 4,200 of them here; most of the rest had been carried in secret to Bamako.", wiki: Ahmed_Baba_Institute}
+- {id: mamma-haidara, name: Mamma Haidara Library, at: [16.76885, -3.00192], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 14, depth: 16, height: 6.6, step: 30},
+   phases: [[2000, now, whole]],
+   built: "founded by Abdel Kader Haidara in 2000. Placed 30 m west of the Fondo Kati, by the UNESCO plan; its size is an estimate",
+   text: "A private library of the Haidara family's manuscripts, whose founder led the smuggling of the manuscripts to Bamako in 2012.", wiki: Mamma_Haidara_Commemorative_Library}
+- {id: fondo-kati, name: Fondo Kati Library, at: [16.76885, -3.00163], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: sahel, width: 12, depth: 14, height: 6.6, step: 30},
+   phases: [[2003, now, whole]],
+   built: "opened in September 2003, with about 780 manuscripts by the UNESCO plan. Its size is an estimate",
+   text: "The library of the Kati family, who trace their books to Toledo, Granada and Seville.", wiki: "https://whc.unesco.org/archive/2006/mgmt119rev-2006.pdf"}
+- {id: al-wangari, name: Al-Wangari Library, at: [16.77272, -3.00659], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 10, depth: 12, height: 6.4, step: 30},
+   phases: [[2000, now, whole]],
+   built: "a family library of manuscripts, on its place in OpenStreetMap. When it opened as a library was not found; the year and size are estimates",
+   text: "One of the family libraries of manuscripts in the old town.", wiki: Timbuktu_Manuscripts}
+
+# Lesser mosques
+- {id: little-sankore, name: Little Sankore Mosque, osm: w517912260, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 7, depth: 6, height: 4},
+   phases: [[1900, now, whole]], built: "its year was not found and is an estimate",
+   text: "A small mosque of the Sankore quarter.", wiki: Sankoré_Madrasah}
+- {id: alpha-sekou, name: Alpha Sekou Mosque, osm: w1052257121, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 32, depth: 18, height: 5.5, towers: [{at: [12, 5], side: 4, height: 9}]},
+   phases: [[1950, now, whole]], built: "its year was not found and is an estimate; the size is OpenStreetMap's outline",
+   text: "A mosque on the eastern edge of the old town.", wiki: Timbuktu}
+- {id: kabara-mosque, name: Mosque of Kabara, at: [16.70730, -2.98560], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: sahel, width: 16, depth: 18, height: 5, towers: [{at: [5, 6], side: 4, height: 9}]},
+   phases: [[1500, now, whole]], built: "Kabara had a governor and a master of the port under Askia Muhammad. Its mosque's place, size and year are estimates",
+   text: "The mosque of Timbuktu's port.", wiki: "Kabara,_Mali"}
+- {id: korioume-mosque, name: Mosque of Korioumé, osm: w1165397859, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 14, depth: 15, height: 5, towers: [{at: [4, 5], side: 3.5, height: 8}]},
+   phases: [[1900, now, whole]], built: "its year was not found and is an estimate",
+   text: "The mosque of Korioumé, where the boats from the Niger land today.", wiki: Timbuktu}
+- {id: west-mosque, name: Mosque west of Korioumé, osm: w1163962765, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 14, depth: 15, height: 5, towers: [{at: [4, 5], side: 3.5, height: 8}]},
+   phases: [[1900, now, whole]], built: "its year was not found and is an estimate",
+   text: "The mosque of a village on the Niger.", wiki: Timbuktu}
+- {id: river-mosque, name: Mosque by the river, osm: w1165397876, turn: 250, rank: 4, evidence: standing,
+   shape: {kind: sahel, width: 14, depth: 9, height: 4.5},
+   phases: [[1950, now, whole]], built: "its year was not found and is an estimate",
+   text: "A mosque of the fishing villages on the Niger.", wiki: Timbuktu}
+
+# The town of today
+- {id: airport, name: Timbuktu Airport, osm: w27927837, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: flat},
+   phases: [[1961, now, whole]],
+   built: "opened on 15 April 1961. The terminal's height is an estimate",
+   text: "The airport south of the town, the quickest way in when the roads are unsafe.", wiki: Timbuktu_Airport}
+- {id: control-tower, name: Control tower, osm: w923398584, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: flat},
+   phases: [[1990, now, whole]], built: "its year and height are estimates",
+   text: "The control tower of the airport.", wiki: Timbuktu_Airport}
+- {id: hospital, name: Regional Hospital, at: [16.76672, -3.00509], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 50, height: 7, style: plaster},
+   phases: [[1992, now, whole]], built: "1992, by OpenStreetMap. The size stands for its many low buildings in their grounds and is an estimate",
+   text: "The hospital of the region of Timbuktu.", wiki: Timbuktu}
+- {id: water-tower, name: Water tower, at: [16.76841, -3.00539], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 20},
+   phases: [[1985, now, whole]], built: "its year and height are estimates",
+   text: "The water tower south of the old town, beside the tomb of Imam Saïd.", wiki: Timbuktu}
+- {id: governorate, name: Governorate, osm: w202150778, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: flat},
+   phases: [[1960, now, whole]], built: "its year and height are estimates",
+   text: "The seat of the governor of the region of Timbuktu.", wiki: Timbuktu}
+- {id: conseil-regional, name: Regional Council, osm: r6738708, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: flat},
+   phases: [[2000, now, whole]], built: "its year and height are estimates",
+   text: "The house of the region's elected council.", wiki: Timbuktu}
+- {id: mission-culturelle, name: Mission Culturelle, osm: w385167381, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: flat},
+   phases: [[1993, now, whole]], built: "the office that looks after the world heritage site. Its building's year and height are estimates",
+   text: "The office of the state that looks after the old town, its mosques and its tombs.", wiki: Timbuktu}
+- {id: hotel-bouctou, name: Hotel Bouctou, osm: w175062292, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6.5, wall: plaster, roof: flat},
+   phases: [[1975, now, whole]], built: "its year and height are estimates",
+   text: "A hotel at the western edge of the old town, by the end of the canal from Kabara.", wiki: Timbuktu}
+- {id: stadium, name: Municipal stadium, at: [16.76526, -3.00617], turn: 71, rank: 4, evidence: standing,
+   shape: {kind: court, width: 110, depth: 70, height: 2.5, porch: 0, ground: grass, open: true},
+   phases: [[1980, now, whole]], built: "its year is an estimate; its size is from its outline in OpenStreetMap",
+   text: "The town's football ground.", wiki: Timbuktu}

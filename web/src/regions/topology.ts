@@ -113,8 +113,8 @@ export function weights(points: Float64Array, start: Int32Array): Float32Array {
     const n = start[arc + 1]! - first;
     if (n < 3) continue;
     const at = Array.from({ length: n }, (_, i) => unit(points[(first + i) * 2]!, points[(first + i) * 2 + 1]!));
-    const before = Int32Array.from({ length: n }, (_, i) => i - 1);
-    const after = Int32Array.from({ length: n }, (_, i) => i + 1);
+    const [before, after] = [new Int32Array(n), new Int32Array(n)];
+    for (let i = 0; i < n; i++) [before[i], after[i]] = [i - 1, i + 1];
     const size = new Float64Array(n);
     const measure = (i: number) => {
       const [p, q, r] = [at[before[i]!]!, at[i]!, at[after[i]!]!];

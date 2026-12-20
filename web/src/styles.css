@@ -579,8 +579,121 @@ html {
 }
 
 /* The list of what the search finds lies over the panel. */
-.search {
+.search,
+.picker {
   position: relative;
+}
+
+/* A list to choose from (views/Picker.tsx): a field with an arrow, whose list opens below it like the search's. */
+.picker {
+  margin: 8px 0;
+}
+
+/* The ways in, as World at War's filters: named by small labels above, two to a line where the panel is wide. */
+.explore {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+
+.explore .picker {
+  margin: 0;
+}
+
+.explore .picker label,
+.picker.quiet label {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.picker.quiet label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.picker-field input {
+  text-overflow: ellipsis;
+}
+
+.picker-field .clear {
+  width: 28px;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-right: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.picker-field .clear:hover,
+.picker-field .open:hover {
+  color: var(--text);
+}
+
+.found mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.found [role='group'] + [role='group'],
+.found [role='option'] + [role='group'] {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.picker-field {
+  display: flex;
+}
+
+.picker-field input {
+  flex: 1;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.picker-field .open {
+  width: 34px;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.picker-field .open::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.picker-field .open[aria-expanded='true']::before {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.found [aria-current='true'] {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .found {
@@ -599,10 +712,13 @@ html {
   box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
 }
 
-.found h3 {
+.found h3,
+.war .found h3 {
   margin: 8px 10px 2px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .found .hint {
@@ -652,40 +768,6 @@ html {
 .war h2 {
   margin: 0 0 4px;
   font-size: 1rem;
-}
-
-.wars ul {
-  max-height: 320px;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.wars li + li {
-  border-top: 1px solid var(--border);
-}
-
-.wars li button {
-  display: block;
-  width: 100%;
-  padding: 6px 8px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.wars li button:hover {
-  background: var(--bg);
-}
-
-.wars li .meta {
-  display: block;
 }
 
 .wars .meta,
@@ -1138,28 +1220,6 @@ html {
 }
 
 /* A city close up: the way in, its panel, its chart, and the buttons that lean and turn the map. */
-.enter {
-  margin: 0;
-}
-
-.enter button {
-  display: block;
-  margin-bottom: 4px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: light-dark(#fff, #0f151c);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.enter span {
-  color: var(--muted);
-  font-size: 0.85em;
-}
-
 .city .chips button {
   padding: 5px 10px;
 }
@@ -1196,21 +1256,6 @@ html {
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
-}
-
-.city .links {
-  padding: 0;
-  list-style: none;
-}
-
-.city .links button {
-  display: block;
-  padding: 4px 0;
-}
-
-.city .links [aria-current] {
-  color: var(--text);
-  font-weight: 600;
 }
 
 .city table {

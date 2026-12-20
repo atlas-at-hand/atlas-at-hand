@@ -54,13 +54,20 @@ function YearWheel({ id, label, year, wars, onChange }: DateProps) {
       // A tap turns nothing, and must not leave the step of a war.
       if (to !== latest.current.year) latest.current.onChange(to);
     }));
-    const size = new ResizeObserver(() => wheel.resize());
+    // Fitting the dial sets its height, which changes the box being watched. Done inside the observer, WebKit reports
+    // a loop of observers as an error, so it waits for the next frame.
+    let frame = 0;
+    const size = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => wheel.resize());
+    });
     size.observe(canvas.current!.parentElement!);
     const redraw = () => wheel.draw();
     const contrast = matchMedia('(forced-colors: active)');
     contrast.addEventListener('change', redraw);
     return () => {
       wheel.stop();
+      cancelAnimationFrame(frame);
       size.disconnect();
       contrast.removeEventListener('change', redraw);
     };

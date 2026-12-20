@@ -1,0 +1,39 @@
+id: catastro-buildings-toledo-2026
+name: Buildings of the Spanish cadastre (INSPIRE), Toledo and six municipalities around it
+version: The zip files of the cadastre's INSPIRE download service (ATOM) as served in December 2026
+reviewed_on: 2026-12-19
+url: https://www.catastro.hacienda.gob.es/webinspire/index.html
+doi:
+  unknown: The cadastre gives none.
+citation: >-
+  Dirección General del Catastro (2026). Edificios (INSPIRE Buildings, BU) of the municipalities of Toledo, Argés,
+  Bargas, Burguillos de Toledo, Cobisa, Nambroca and Olías del Rey.
+  https://www.catastro.hacienda.gob.es/INSPIRE/buildings/45/ES.SDGC.bu.atom_45.xml.
+licence: CC BY 4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/
+# The same terms as catastro-buildings-madrid-2026: the INSPIRE metadata give "CC BY 4.0 DG Catastro", and the
+# cadastre's older licence of 2016 allows products made by transforming the data. The atlas publishes only its own
+# buildings with years and heights taken from these files, and keeps the files in data/raw.
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  The seven municipalities whose towns lie on the atlas's ground of Toledo. The municipality of Toledo holds the old
+  town, the Tagus loop and most of the ground; the others hold the suburbs to the north and south.
+temporal_coverage: Buildings as the cadastre holds them in 2026, built from the Middle Ages to 2026.
+time_slices: >-
+  One. Each building has the year of its construction (`beginning`), or of its last full renovation, as the cadastre
+  records it for its value.
+bp_epoch: not_applicable
+grid_spacing:
+  unknown: Not applicable. The data are outlines.
+cell_registration: not_gridded
+horizontal_crs: EPSG:25830 (ETRS89 / UTM zone 30 north)
+vertical_reference:
+  unknown: Not applicable. Parts give floors above and below the ground, not heights.
+method: >-
+  Kept by the cadastre from surveys and the declarations of owners, for taxation. Outlines are drawn on the cadastral
+  map at 1:500 to 1:1,000 in towns. Each building is split into parts with the same number of floors.
+uncertainty: >-
+  Not stated. The year is the one the cadastre values the building by: for an old building that was thoroughly renovated
+  it can be the year of the renovation, and for many old ones a rounded year. Floors are counted, not heights measured.

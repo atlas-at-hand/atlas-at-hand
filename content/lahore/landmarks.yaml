@@ -1,0 +1,259 @@
+# The landmarks of Lahore, with the recipe each one is drawn from (web/src/city/landmarks.ts and delhi.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap. A mosque's front looks east, away from Mecca, so its prayer hall is at the west. New here: four
+# minarets at the corners of a mosque's court (`corners`). The places of the gates that are lost are estimates from the
+# map of 1911 and from the streets that keep their names.
+
+# Before the Mughals
+- {id: data-darbar, name: Data Darbar, osm: r8430689, turn: 80, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 14, top: 30, surface: gold}]},
+   phases: [[1075, 1980, early, {kind: mausoleum, side: 14, height: 7, colour: plaster, dome: {diameter: 9, top: 16, bulb: true, surface: white}}], [1980, now, whole]],
+   built: "a shrine since the 11th century, enlarged in the 1980s", text: "The shrine of Ali al-Hujwiri, a Sufi from Ghazni who came to Lahore in the 11th century and wrote one of the first books on Sufism in Persian. It is the largest Sufi shrine in South Asia, and up to a million people come to its yearly festival.", wiki: "Data_Darbar"}
+- {id: malik-ayaz, name: Tomb of Malik Ayaz, at: [31.58150, 74.31850], turn: 0, rank: 4, evidence: inferred, shape: {kind: mausoleum, side: 7, height: 4, colour: plaster, dome: {diameter: 5, top: 9, surface: white}}, phases: [[1042, now, whole]],
+   built: "11th century, rebuilt later", text: "The grave of Mahmud of Ghazni's favourite, whom he made governor of Lahore. He is said to have built the city's walls and fort of mud.", wiki: "Malik_Ayaz"}
+- {id: aibak-tomb, name: Tomb of Qutb al-Din Aibak, osm: r8610585, turn: 90, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 15, height: 8, colour: red, dome: {diameter: 11, top: 18, surface: white}},
+   phases: [[1210, 1970, ruin, {kind: mausoleum, side: 8, height: 2, colour: grey}], [1970, now, whole]],
+   built: "1210; the tomb over the grave is modern", text: "The first sultan of Delhi died here in 1210 when he fell from his horse playing polo. He was buried in Lahore, his capital. Today's small domed tomb stands over the grave in a lane of Anarkali.", wiki: "Qutb_ud-Din_Aibak"}
+- {id: bibi-pak-daman, name: Bibi Pak Daman, at: [31.56917, 74.34167], turn: 0, rank: 3, evidence: inferred, shape: {kind: mausoleum, side: 16, height: 7, colour: white, dome: {diameter: 9, top: 17, bulb: true, surface: white}}, phases: [[1200, now, whole]],
+   built: "old graves, the shrine rebuilt in the 21st century", text: "A shrine of six women whom tradition holds to be of the family of Ali, who came to Lahore after the battle of Karbala in 680. It is a great place of pilgrimage for Shia Muslims. Historians debate who lies here.", wiki: "Bibi_Pak_Daman"}
+- {id: neevin-mosque, name: Neevin Mosque, osm: w469224899, turn: 90, rank: 4, evidence: standing, shape: {kind: masjid, width: 20, depth: 14, height: 6, hall: [20, 14, 6], court: false, domes: 3, dome: {diameter: 5, top: 11, surface: plaster}, colour: plaster}, phases: [[1460, now, whole]],
+   built: "about 1460, under the Lodis", text: "The low mosque: its floor lies several metres below the street, which rose around it over the centuries. It is one of the few buildings of the walled city older than the Mughals.", wiki: "Neevin_Mosque"}
+
+# The Lahore Fort
+- {id: alamgiri-gate, name: Alamgiri Gate, osm: w605803675, turn: 270, rank: 2, evidence: standing, shape: {kind: darwaza, width: 48, depth: 30, height: 16, towers: 20, colour: red}, phases: [[1674, now, whole]],
+   built: "1673 to 1674, by Aurangzeb", text: "The main gate of the fort, between two round bastions, facing the Badshahi Mosque across the Hazuri Bagh. It is wide enough for a line of elephants.", wiki: "Lahore_Fort"}
+- {id: fort-akbari-gate, name: Akbari Gate of the fort, osm: w604481265, turn: 90, rank: 4, evidence: standing, shape: {kind: darwaza, width: 30, depth: 20, height: 14, towers: 16, colour: grey}, phases: [[1566, now, whole]],
+   built: "after 1566, by Akbar", text: "The fort's gate towards the city in the east, the oldest of its gates.", wiki: "Lahore_Fort"}
+- {id: shah-burj-gate, name: Shah Burj Gate, osm: w605805877, turn: 270, rank: 4, evidence: standing, shape: {kind: darwaza, width: 17, depth: 10, height: 11, colour: grey, chhatris: false}, phases: [[1631, now, whole]],
+   built: "1631 to 1632", text: "The gate to the emperor's own apartments in the north-west of the fort, also called the Elephant Gate. A ramp of wide low steps let elephants climb to the palace.", wiki: "Lahore_Fort"}
+- {id: diwan-i-aam, name: Diwan-i-Aam, osm: w903587787, turn: 13, rank: 2, evidence: standing, shape: {kind: pavilion, width: 56, depth: 18, height: 10, colour: plaster, open: true, chhatris: true},
+   phases: [[1631, 1841, whole], [1841, 1849, ruin], [1849, now, whole]],
+   built: "1628 to 1631, rebuilt by the British", text: "The hall of public audience, an open hall of forty columns where Shah Jahan sat on a balcony of marble. Sher Singh's guns wrecked it in 1841, and the British rebuilt it.", wiki: "Lahore_Fort"}
+- {id: sheesh-mahal, name: Sheesh Mahal, osm: w605420150, turn: 123, rank: 2, evidence: standing, shape: {kind: pavilion, width: 40, depth: 22, height: 10, colour: white, open: true, chhatris: true}, phases: [[1632, now, whole]],
+   built: "1631 to 1632, by Shah Jahan", text: "The palace of mirrors, a hall of white marble for the emperor's family, its walls and ceilings covered with small pieces of mirror. Ranjit Singh held court here and kept the Koh-i-Noor diamond.", wiki: "Sheesh_Mahal_(Lahore_Fort)"}
+- {id: naulakha, name: Naulakha Pavilion, osm: w604416172, turn: 16, rank: 3, evidence: standing, shape: {kind: pavilion, width: 10, depth: 6, height: 7, colour: white}, phases: [[1633, now, whole]],
+   built: "1633", text: "A small summer room of white marble with a curved roof, once inlaid with precious stones. It looked over the Ravi. Its name says it cost nine lakh rupees.", wiki: "Naulakha_Pavilion"}
+- {id: moti-masjid, name: Moti Masjid, osm: r12281064, turn: 79, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 29, depth: 24, height: 5, hall: [29, 10, 8], domes: 3, dome: {diameter: 6, top: 16, bulb: true, surface: white}, colour: white}, phases: [[1635, now, whole]],
+   built: "1630 to 1635, by Shah Jahan", text: "The pearl mosque, a small mosque of white marble for the court. The Sikhs made it a temple, the Moti Mandir, and kept the state treasury in it.", wiki: "Moti_Masjid_(Lahore_Fort)"}
+- {id: hammam-badshahi, name: Royal baths of the fort, osm: w605809382, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 6, wall: brick, roof: flat, vaults: 5}, phases: [[1633, now, whole]],
+   built: "17th century", text: "The baths of the palace, with rooms for hot and cold water under small domes.", wiki: "Lahore_Fort"}
+- {id: jind-kaur-haveli, name: Haveli of Maharani Jind Kaur, osm: w605805885, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 9, wall: brick, roof: flat, storey: 4.5}, phases: [[1600, now, whole]],
+   built: "Mughal, rebuilt under the Sikhs", text: "The rooms of Jind Kaur, the last queen of the Sikh empire and mother of Duleep Singh, who ruled as regent until the British sent her away in 1848. It is now a museum of the Sikh period.", wiki: "Lahore_Fort"}
+- {id: kharak-singh-haveli, name: Haveli of Kharak Singh, osm: w604910486, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 9, wall: brick, roof: flat, storey: 4.5}, phases: [[1810, now, whole]],
+   built: "early 19th century", text: "The house of Ranjit Singh's eldest son inside the fort.", wiki: "Lahore_Fort"}
+
+- {id: jahangir-khwabgah, name: Khwabgah of Jahangir, osm: w604910479, turn: 0, rank: 4, evidence: standing, shape: {kind: pavilion, width: 30, depth: 18, height: 8, colour: red, open: true, chhatris: true}, phases: [[1620, now, whole]],
+   built: "1617 to 1620", text: "Jahangir's sleeping rooms on the north side of his quadrangle, of red sandstone with brackets carved like those of Akbar's palaces.", wiki: "Lahore_Fort"}
+- {id: shah-jahan-khwabgah, name: Khwabgah of Shah Jahan, osm: w316466004, turn: 0, rank: 4, evidence: standing, shape: {kind: pavilion, width: 26, depth: 16, height: 7, colour: white, open: true}, phases: [[1634, now, whole]],
+   built: "about 1634", text: "Shah Jahan's sleeping rooms in his own quadrangle, of marble and white plaster.", wiki: "Lahore_Fort"}
+
+# Around the Hazuri Bagh
+- {id: badshahi, name: Badshahi Mosque, at: [31.58812, 74.31018], turn: 79, rank: 1, evidence: standing,
+   shape: {kind: masjid, width: 170, depth: 170, height: 8, plinth: 4, hall: [84, 26, 16], domes: 3, dome: {diameter: 19, top: 50, bulb: true, surface: white}, minarets: 28, corners: 60, gates: 20, colour: red},
+   phases: [[1673, 1856, whole], [1856, now, whole]],
+   built: "1671 to 1673, by Aurangzeb", text: "The emperor's mosque, of red sandstone with three domes of white marble, and for three centuries the largest mosque in the world. Its court holds a hundred thousand people, and its four minarets are 60 metres high. The Sikhs and then the British used it as a magazine and barracks, and gave it back for prayer in 1856.", wiki: "Badshahi_Mosque"}
+- {id: roshnai-gate, name: Roshnai Gate, osm: w604159939, turn: 0, rank: 3, evidence: standing, shape: {kind: darwaza, width: 24, depth: 16, height: 14, colour: plaster}, phases: [[1584, now, whole]],
+   built: "Mughal", text: "The gate of lights, between the fort and the mosque, lit at night for travellers coming up from the river. It is the only gate of the walled city that keeps its old form.", wiki: "Roshnai_Gate"}
+- {id: hazuri-baradari, name: Hazuri Bagh Baradari, osm: w475247487, turn: 0, rank: 2, evidence: standing, shape: {kind: pavilion, width: 20, depth: 20, height: 6, colour: white, open: true},
+   phases: [[1818, 1932, whole, {kind: pavilion, width: 20, depth: 20, height: 10, colour: white, open: true, chhatris: true}], [1932, now, whole]],
+   built: "1818, by Ranjit Singh", text: "A pavilion of white marble in the middle of the garden between the fort and the mosque, built to celebrate the taking of the Koh-i-Noor diamond. Ranjit Singh held court here. Lightning destroyed its upper storey in 1932.", wiki: "Hazuri_Bagh_Baradari"}
+- {id: ranjit-samadhi, name: Samadhi of Ranjit Singh, osm: w105841052, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: mausoleum, side: 18, height: 10, plinth: [24, 2], colour: plaster, chhatris: 3, dome: {diameter: 9, top: 22, bulb: true, surface: gold}}, phases: [[1848, now, whole]],
+   built: "1839 to 1848", text: "The memorial of Maharaja Ranjit Singh, who made Lahore the capital of the Sikh empire. It holds the urn with his ashes and stands where he was cremated in 1839, with four queens and seven servants.", wiki: "Samadhi_of_Ranjit_Singh"}
+- {id: kharak-samadhi, name: Samadhi of Kharak Singh, osm: w604159948, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 8, height: 5, colour: plaster, dome: {diameter: 5, top: 10, bulb: true, surface: white}}, phases: [[1841, now, whole]],
+   built: "after 1840", text: "The memorial of Ranjit Singh's son, who ruled for less than a year and a half.", wiki: "Samadhi_of_Ranjit_Singh"}
+- {id: nau-nihal-samadhi, name: Samadhi of Nau Nihal Singh, osm: w604159945, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 8, height: 5, colour: plaster, dome: {diameter: 5, top: 10, bulb: true, surface: white}}, phases: [[1841, now, whole]],
+   built: "after 1840", text: "The memorial of Ranjit Singh's grandson, killed by a falling arch on the day of his father's funeral in 1840.", wiki: "Samadhi_of_Ranjit_Singh"}
+- {id: dera-sahib, name: Gurdwara Dera Sahib, osm: w903463528, turn: 0, rank: 2, evidence: standing, shape: {kind: outline, height: 12, wall: marble, roof: flat, domes: [{at: [0, 0], diameter: 9, top: 24, surface: gold}]},
+   phases: [[1619, 1830, early, {kind: mausoleum, side: 10, height: 6, colour: plaster, dome: {diameter: 6, top: 12, bulb: true, surface: white}}], [1830, now, whole]],
+   built: "a memorial of 1619; the gurdwara is later", text: "The gurdwara where Guru Arjan, the fifth guru of the Sikhs, died in Mughal custody in 1606. His son Guru Hargobind built a memorial here in 1619. Sikh pilgrims from India still come each year.", wiki: "Gurdwara_Dera_Sahib"}
+- {id: iqbal-tomb, name: Tomb of Allama Iqbal, osm: w316466012, turn: 0, rank: 2, evidence: standing, shape: {kind: mausoleum, side: 10, height: 7, colour: red, plinth: [14, 1]}, phases: [[1951, now, whole]],
+   built: "finished in 1951", text: "The tomb of Muhammad Iqbal, the poet and philosopher who died in Lahore in 1938 and is honoured as the national poet of Pakistan. It is of red sandstone in the Mughal manner.", wiki: "Tomb_of_Allama_Iqbal"}
+- {id: minar-e-pakistan, name: Minar-e-Pakistan, osm: w232401426, turn: 0, rank: 1, evidence: standing, shape: {kind: spire, diameter: 10, height: 70, cap: dome, stone: white, galleries: 2}, phases: [[1968, now, whole]],
+   built: "1960 to 1968", text: "A tower about 70 metres high on the ground where the Muslim League passed the Lahore Resolution on 23 March 1940, which called for a separate homeland for the Muslims of British India. Its base opens like the petals of a flower.", wiki: "Minar-e-Pakistan"}
+- {id: ganga-ram-samadhi, name: Samadhi of Sir Ganga Ram, osm: w607483948, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 12, height: 6, colour: plaster, dome: {diameter: 6, top: 13, bulb: true, surface: white}}, phases: [[1927, now, whole]],
+   built: "after 1927", text: "The memorial of Ganga Ram, the engineer who designed the General Post Office, the Lahore Museum and much of British Lahore, and founded a hospital. Some of his ashes lie here by the Ravi.", wiki: "Ganga_Ram"}
+
+# The walled city
+- {id: wazir-khan, name: Wazir Khan Mosque, at: [31.58320, 74.32361], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: masjid, width: 48, depth: 85, height: 9, hall: [40, 13, 11], domes: 5, dome: {diameter: 7, top: 21, surface: plaster}, corners: 32, gates: 15, colour: buff}, phases: [[1641, now, whole]],
+   built: "1634 to 1641", text: "The mosque of Wazir Khan, Shah Jahan's physician and governor of Lahore, on the royal road from Delhi Gate to the fort. Its walls are covered with tiles and paintings of flowers, the richest of any Mughal mosque. Shops along its front paid for its upkeep.", wiki: "Wazir_Khan_Mosque"}
+- {id: shahi-hammam, name: Shahi Hammam, osm: w467892438, turn: 28, rank: 3, evidence: standing, shape: {kind: outline, height: 7, wall: brick, roof: flat, vaults: 6}, phases: [[1635, now, whole]],
+   built: "1635", text: "The baths that Wazir Khan built inside Delhi Gate, whose fees kept his mosque. Their rooms are painted with frescoes. They were restored from 2013 to 2015.", wiki: "Shahi_Hammam"}
+- {id: begum-shahi, name: Begum Shahi Mosque, osm: r8443363, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 41, depth: 46, height: 6, hall: [41, 14, 9], domes: 3, dome: {diameter: 9, top: 20, surface: plaster}, colour: plaster}, phases: [[1614, now, whole]],
+   built: "1611 to 1614", text: "The oldest dated Mughal mosque in Lahore, built for Mariam-uz-Zamani, Akbar's wife and Jahangir's mother, by the fort's Masti Gate. Ranjit Singh used it to make gunpowder.", wiki: "Begum_Shahi_Mosque"}
+- {id: sunehri, name: Sunehri Mosque, osm: r8443399, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 18, depth: 16, height: 7, plinth: 4, hall: [18, 11, 7], court: false, domes: 3, dome: {diameter: 5.5, top: 21, bulb: true, surface: gold}, minarets: 24, colour: buff}, phases: [[1753, now, whole]],
+   built: "1753", text: "The golden mosque, with three gilded domes, raised over the shops of a busy bazaar. It was built in the last years of Mughal rule in Lahore.", wiki: "Sunehri_Mosque,_Lahore"}
+- {id: janam-asthan, name: Gurdwara Janam Asthan Guru Ram Das, osm: w469237468, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 9, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 6, top: 15, surface: gold}]}, phases: [[1801, now, whole]],
+   built: "after 1801, by Ranjit Singh", text: "The gurdwara on the place where Guru Ram Das, the fourth guru of the Sikhs, was born in 1534, in Chuna Mandi.", wiki: "Gurdwara_Janam_Asthan_Guru_Ram_Das"}
+- {id: nau-nihal-haveli, name: Haveli of Nau Nihal Singh, osm: r8447249, turn: 0, rank: 3, evidence: standing, shape: {kind: outline, height: 15, wall: brick, roof: flat, storey: 3.8}, phases: [[1835, now, whole]],
+   built: "1830s", text: "The house of Ranjit Singh's grandson, five storeys high, its walls painted and set with carved wooden balconies. It is one of the few Sikh houses of the walled city that stand whole, and a girls' school since 1887.", wiki: "Haveli_of_Nau_Nihal_Singh"}
+- {id: khushal-singh-haveli, name: Haveli of Khushal Singh, osm: r8443344, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 11, wall: brick, roof: flat, storey: 3.6}, phases: [[1820, now, whole]],
+   built: "early 19th century", text: "The house of Jamadar Khushal Singh, chamberlain at Ranjit Singh's court.", wiki: "Walled_City_of_Lahore"}
+- {id: lal-haveli, name: Lal Haveli, osm: w1018154407, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 12, wall: brick, roof: flat, storey: 3.8}, phases: [[1880, now, whole]],
+   built: "late 19th century", text: "A red house of brick inside Mori Gate, one of the townhouses of the walled city.", wiki: "Walled_City_of_Lahore"}
+- {id: rang-mahal, name: Rang Mahal, osm: w903945366, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 11, wall: brick, roof: flat, storey: 3.8}, phases: [[1700, now, whole]],
+   built: "Mughal, rebuilt later", text: "An old house in the bazaar of the same name. The American Presbyterian mission ran a school in it, and Forman Christian College began here in 1896.", wiki: "Walled_City_of_Lahore"}
+
+# The gates of the walled city
+- {id: delhi-gate, name: Delhi Gate, osm: w468148454, turn: 116, rank: 2, evidence: standing, shape: {kind: darwaza, width: 30, depth: 18, height: 14, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1866, now, whole]],
+   built: "Mughal, rebuilt by the British in the 19th century", text: "The main gate of Mughal Lahore, facing Delhi, through which the royal road ran to the fort. The British pulled it down after 1857 and built it again a little to the east. It was restored in 2015.", wiki: "Delhi_Gate,_Lahore"}
+- {id: chitta-gate, name: Chitta Gate, osm: w607173287, turn: 90, rank: 4, evidence: standing, shape: {kind: darwaza, width: 13, depth: 10, height: 9, colour: plaster, chhatris: false}, phases: [[1584, now, whole]],
+   built: "Mughal", text: "The white gate, the old Delhi Gate, about 100 metres inside the new one.", wiki: "Delhi_Gate,_Lahore"}
+- {id: lohari-gate, name: Lohari Gate, osm: w903233028, turn: 196, rank: 3, evidence: standing, shape: {kind: darwaza, width: 32, depth: 18, height: 13, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1870, now, whole]],
+   built: "Mughal, rebuilt by the British", text: "The gate of the blacksmiths, lohars, on the south side of the city, close to where the city of the Ghaznavids began.", wiki: "Lohari_Gate"}
+- {id: bhati-gate, name: Bhati Gate, at: [31.57894, 74.30888], turn: 240, rank: 3, evidence: standing, shape: {kind: darwaza, width: 26, depth: 16, height: 12, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1870, now, whole]],
+   built: "Mughal, rebuilt by the British", text: "One of the two oldest ways into the city, on the road north and south of Ghaznavid times. Data Darbar lies just outside it, and Iqbal lived near it from 1901 to 1905.", wiki: "Bhati_Gate"}
+- {id: taxali-gate, name: Taxali Gate, at: [31.58230, 74.30700], turn: 270, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}, phases: [[1584, 1859, whole]],
+   built: "1575 to 1585", text: "The gate of the royal mint, taksal. Only its name is left.", wiki: "Taxali_Gate"}
+- {id: mori-gate, name: Mori Gate, at: [31.57760, 74.31090], turn: 200, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 14, depth: 10, height: 8, colour: grey, chhatris: false}, phases: [[1584, 1859, whole]],
+   built: "Mughal", text: "The smallest gate of the city, through which its rubbish was carried out.", wiki: "Walled_City_of_Lahore"}
+- {id: shah-alami-gate, name: Shah Alami Gate, at: [31.57620, 74.31800], turn: 180, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1900, 1947, whole]],
+   built: "Mughal, rebuilt by the British, burned in 1947", text: "The gate named after the emperor Shah Alam I, before him the Bherwala Gate. Before 1947 the quarter inside it was mostly Hindu. The gate and much of the bazaar burned in the riots of 1947.", wiki: "Shah_Alami"}
+- {id: mochi-gate, name: Mochi Gate, at: [31.57760, 74.32300], turn: 160, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1905, 1947, whole]],
+   built: "Mughal, rebuilt in the early 1900s, lost in 1947", text: "A gate on the south side, perhaps named after Moti, one of its guards. Rebuilt by the British, it was destroyed in the riots of 1947. The garden outside it, Mochi Bagh, was a place for political meetings.", wiki: "Mochi_Gate"}
+- {id: akbari-gate, name: Akbari Gate, at: [31.57990, 74.32580], turn: 125, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}, phases: [[1584, 1859, whole]],
+   built: "Mughal", text: "The gate named after Akbar, by the grain market he founded at the city's eastern edge, the Akbari Mandi, which still trades.", wiki: "Walled_City_of_Lahore"}
+- {id: yakki-gate, name: Yakki Gate, at: [31.58430, 74.32760], turn: 70, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}, phases: [[1584, 1859, whole]],
+   built: "Mughal", text: "A gate on the east side, said to be named after a saint who fell defending the city.", wiki: "Walled_City_of_Lahore"}
+- {id: sheranwala-gate, name: Sheranwala Gate, at: [31.58600, 74.32480], turn: 30, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}, phases: [[1584, 1859, whole]],
+   earlier: [Khizri Gate, 1800], built: "Mughal", text: "The Khizri Gate, by which the river once came close. Ranjit Singh kept two lions in cages beside it, which gave it its name, the gate of lions.", wiki: "Walled_City_of_Lahore"}
+- {id: kashmiri-gate, name: Kashmiri Gate, at: [31.58720, 74.32120], turn: 15, rank: 4, evidence: standing, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: plaster},
+   phases: [[1584, 1859, whole, {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}], [1870, now, whole]],
+   built: "Mughal, rebuilt", text: "The gate facing Kashmir, where traders from the valley came in. Kashmiri Bazaar runs inside it.", wiki: "Kashmiri_Gate,_Lahore"}
+- {id: masti-gate, name: Masti Gate, at: [31.58800, 74.31830], turn: 10, rank: 4, evidence: inferred, shape: {kind: darwaza, width: 24, depth: 16, height: 12, colour: grey}, phases: [[1584, 1859, whole]],
+   built: "Mughal", text: "The gate beside the fort's east wall, near the Begum Shahi Mosque.", wiki: "Walled_City_of_Lahore"}
+
+# Shahdara, across the river
+- {id: kamran-baradari, name: Kamran's Baradari, at: [31.61420, 74.30566], turn: 0, rank: 3, evidence: inferred, shape: {kind: pavilion, width: 18, depth: 18, height: 6, colour: plaster, open: true},
+   phases: [[1540, 1850, whole, {kind: pavilion, width: 18, depth: 18, height: 10, colour: plaster, open: true, chhatris: true}], [1850, 1989, ruin], [1989, now, whole]],
+   built: "1540, by Kamran Mirza; rebuilt in 1989", text: "A summer pavilion with twelve doors in the garden of Babur's son Kamran, thought to be the oldest Mughal building in Lahore. It stood on the west bank of the Ravi, and now stands on an island in it. Floods broke its upper storey.", wiki: "Baradari_of_Kamran_Mirza"}
+- {id: jahangir-tomb, name: Tomb of Jahangir, osm: w235253177, turn: 90, rank: 1, evidence: standing, shape: {kind: mausoleum, side: 81, height: 7, colour: red, towers: 30}, phases: [[1637, now, whole]],
+   built: "1627 to 1637", text: "The tomb of the emperor Jahangir, who died in 1627, in his pleasure garden across the Ravi. It is a low platform of red sandstone inlaid with marble, without a dome, with a minaret 30 metres high at each corner. His wife Nur Jahan and his son Shah Jahan saw it built.", wiki: "Tomb_of_Jahangir"}
+- {id: akbari-sarai-gate, name: Gate of the Akbari Sarai, at: [31.62250, 74.30065], turn: 90, rank: 4, evidence: standing, shape: {kind: darwaza, width: 22, depth: 14, height: 13, colour: red, chhatris: false}, phases: [[1637, now, whole]],
+   built: "1637", text: "The gate from the caravan inn to the garden of Jahangir's tomb, inlaid with stone. The inn housed travellers and the tomb's keepers.", wiki: "Akbari_Sarai"}
+- {id: asif-khan-tomb, name: Tomb of Asif Khan, osm: w499860217, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 48, height: 13, plan: octagon, colour: red, plinth: [56, 1.5], dome: {diameter: 22, top: 34, bulb: true, surface: plaster}}, phases: [[1645, now, whole]],
+   built: "1641 to 1645", text: "The tomb of Nur Jahan's brother, father of Mumtaz Mahal of the Taj, in a garden of four parts. The Sikhs took its marble and its tiles.", wiki: "Tomb_of_Asif_Khan"}
+- {id: nur-jahan-tomb, name: Tomb of Nur Jahan, osm: w235253176, turn: 90, rank: 2, evidence: standing, shape: {kind: mausoleum, side: 50, height: 6, colour: red}, phases: [[1645, now, whole]],
+   built: "mostly in her lifetime, before 1645", text: "The tomb of the empress Nur Jahan, who ruled through her husband Jahangir and outlived him by eighteen years. The Sikhs took its marble for the Golden Temple at Amritsar, and the British laid a railway between it and the tomb of her brother Asif Khan.", wiki: "Tomb_of_Nur_Jahan"}
+
+# Mughal suburbs and gardens
+- {id: shalimar-tank, name: Great tank of the Shalimar Gardens, at: [31.58690, 74.38225], turn: 14, rank: 1, evidence: standing, shape: {kind: basin, width: 60, depth: 60, height: 1}, phases: [[1642, now, whole]],
+   built: "1641 to 1642", text: "The Shalimar Gardens, laid out for Shah Jahan on three terraces 658 metres long, each 4 to 5 metres above the next. A canal brought water to more than 400 fountains. Ranjit Singh repaired them, and they are a World Heritage Site with the fort.", wiki: "Shalamar_Gardens,_Lahore"}
+- {id: shalimar-baradari, name: Sawan Bhadon pavilion, at: [31.58610, 74.38250], turn: 14, rank: 4, evidence: standing, shape: {kind: pavilion, width: 16, depth: 10, height: 6, colour: white, open: true}, phases: [[1642, now, whole]],
+   built: "1642", text: "A marble pavilion before a cascade, named after the two months of the monsoon for the sound of its falling water.", wiki: "Shalamar_Gardens,_Lahore"}
+- {id: shalimar-aramgah, name: Aramgah of the Shalimar Gardens, at: [31.58770, 74.38190], turn: 14, rank: 4, evidence: standing, shape: {kind: pavilion, width: 22, depth: 12, height: 7, colour: plaster, open: true}, phases: [[1642, now, whole]],
+   built: "1642", text: "The emperor's resting place on the edge of the middle terrace.", wiki: "Shalamar_Gardens,_Lahore"}
+- {id: chauburji, name: Chauburji, at: [31.55400, 74.30480], turn: 0, rank: 2, evidence: standing, shape: {kind: darwaza, width: 22, depth: 12, height: 13, towers: 20, colour: buff}, phases: [[1646, now, whole]],
+   built: "1646", text: "The gate of four towers, all that stands of a large garden on the road to Multan. One of its minarets fell in an earthquake and was rebuilt. An inscription in tiles says the garden was given by a lady of the court.", wiki: "Chauburji"}
+- {id: anarkali-tomb, name: Tomb of Anarkali, osm: w611907248, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 24, height: 12, plan: octagon, colour: plaster, towers: 16, dome: {diameter: 12, top: 26, surface: plaster}},
+   phases: [[1615, now, whole]],
+   built: "1599 or 1615", text: "An octagonal tomb that legend gives to Anarkali, a girl of the court whom Akbar is said to have walled up alive for loving his son. Who lies here is uncertain. The British used it as an office, then from 1851 to 1891 as their church, and it holds the archives of the Punjab today.", wiki: "Tomb_of_Anarkali"}
+- {id: wazir-khan-baradari, name: Baradari of Wazir Khan, osm: w319651875, turn: 18, rank: 4, evidence: standing, shape: {kind: pavilion, width: 24, depth: 24, height: 8, colour: plaster, domes: 1}, phases: [[1640, now, whole]],
+   built: "about 1640", text: "Wazir Khan's pavilion in his garden south of the city, the Nakhla Bagh. The British kept the first museum of Lahore and a library in it.", wiki: "Walled_City_of_Lahore"}
+- {id: dai-anga-mosque, name: Dai Anga Mosque, osm: w606845244, turn: 95, rank: 3, evidence: standing,
+   shape: {kind: masjid, width: 27, depth: 12, height: 9, hall: [27, 12, 9], court: false, domes: 3, dome: {diameter: 7, top: 19, surface: plaster}, colour: buff}, phases: [[1635, now, whole]],
+   built: "1635", text: "A mosque covered in tiles, built for Dai Anga, the wet nurse of Shah Jahan. The British made it a railway office and a home for a railway officer before it was given back for prayer.", wiki: "Dai_Anga_Mosque"}
+- {id: dai-anga-tomb, name: Tomb of Dai Anga, osm: w610899668, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 19, height: 9, colour: buff, dome: {diameter: 9, top: 18, surface: plaster}}, phases: [[1671, now, whole]],
+   built: "17th century", text: "The tomb of Dai Anga in the garden called Gulabi Bagh, on the old road to Delhi.", wiki: "Tomb_of_Dai_Anga"}
+- {id: gulabi-bagh-gate, name: Gateway of Gulabi Bagh, at: [31.57960, 74.36400], turn: 0, rank: 4, evidence: standing, shape: {kind: darwaza, width: 16, depth: 10, height: 11, colour: buff, chhatris: false}, phases: [[1655, now, whole]],
+   built: "1655", text: "The gate of a rose garden laid out by a Persian noble, faced with glazed tiles. It is older than the tomb behind it.", wiki: "Tomb_of_Dai_Anga"}
+- {id: cypress-tomb, name: Cypress Tomb, osm: w610899650, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 7, height: 5, colour: buff, dome: {diameter: 5, top: 10, surface: plaster}}, phases: [[1750, now, whole]],
+   built: "18th century", text: "A small tomb named for the cypress trees painted in tiles on its walls.", wiki: "Cypress_Tomb"}
+- {id: ali-mardan-tomb, name: Tomb of Ali Mardan Khan, osm: w611902503, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 22, height: 12, plan: octagon, colour: plaster, plinth: [30, 2], dome: {diameter: 13, top: 28, bulb: true, surface: plaster}}, phases: [[1657, now, whole]],
+   built: "1630s to 1650s", text: "The tomb of Ali Mardan Khan, a Kurd who left the Persian court for Shah Jahan's and built canals across the north of the empire, among them the one that fed the Shalimar Gardens. It stands in a railway yard.", wiki: "Tomb_of_Ali_Mardan_Khan"}
+- {id: buddhu-tomb, name: Buddhu's Tomb, osm: w611895711, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 12, height: 7, colour: red, dome: {diameter: 8, top: 15, surface: red}}, phases: [[1641, now, whole]],
+   built: "17th century", text: "A domed tomb of brick, once covered in tiles, that tradition gives to a potter called Buddhu.", wiki: "Walled_City_of_Lahore"}
+- {id: parvez-tomb, name: Tomb of Prince Parvez, osm: w904059895, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 11, height: 7, plan: octagon, colour: red, dome: {diameter: 8, top: 15, surface: plaster}}, phases: [[1626, now, whole]],
+   built: "about 1626, estimated", text: "The tomb of Jahangir's second son, who died before his father.", wiki: "Walled_City_of_Lahore"}
+- {id: mian-mir, name: Shrine of Mian Mir, at: [31.54838, 74.36010], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 14, height: 9, colour: white, plinth: [24, 1.5], chhatris: 2.5, dome: {diameter: 9, top: 20, bulb: true, surface: white}}, phases: [[1640, now, whole]],
+   built: "completed in 1640, for Dara Shikoh", text: "The tomb of the Sufi Mian Mir, teacher of Shah Jahan's son Dara Shikoh, who had it built. Sikhs hold that Mian Mir laid the first stone of the Golden Temple at Amritsar, and both Muslims and Sikhs revere him.", wiki: "Shrine_of_Mian_Mir"}
+- {id: nadira-begum, name: Tomb of Nadira Begum, osm: w610917576, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 16, height: 9, colour: red, chhatris: 3}, phases: [[1659, now, whole]],
+   built: "about 1659", text: "The tomb of Dara Shikoh's wife, near the shrine of her husband's teacher. It stood in the middle of a great tank.", wiki: "Tomb_of_Nadira_Begum"}
+- {id: shah-jamal, name: Shrine of Shah Jamal, osm: w621948315, turn: 0, rank: 4, evidence: standing, shape: {kind: mausoleum, side: 13, height: 7, colour: plaster, dome: {diameter: 8, top: 15, surface: white}}, phases: [[1650, now, whole]],
+   built: "17th century", text: "The shrine of a Sufi of Akbar's time, known for its Thursday nights of drumming and dance.", wiki: "Baba_Shah_Jamal"}
+- {id: madho-lal-hussain, name: Shrine of Madho Lal Hussain, osm: w611331224, turn: 0, rank: 3, evidence: standing, shape: {kind: mausoleum, side: 16, height: 8, colour: white, dome: {diameter: 9, top: 18, bulb: true, surface: white}}, phases: [[1600, now, whole]],
+   built: "after 1599, rebuilt later", text: "The shrine of the Sufi poet Shah Hussain, who died in 1599, buried beside his companion Madho, a Hindu boy. The festival of lamps, Mela Chiraghan, is held here each spring.", wiki: "Shah_Hussain"}
+- {id: sher-singh-baradari, name: Baradari of Sher Singh, osm: w1079889276, turn: 60, rank: 4, evidence: standing, shape: {kind: pavilion, width: 18, depth: 26, height: 7, colour: plaster, open: true}, phases: [[1841, now, whole]],
+   built: "about 1841", text: "A pavilion at Shah Bilawal. The Sikh maharaja Sher Singh, Ranjit Singh's son, was killed here in 1843 by one account, and his samadhi stands here.", wiki: "Sher_Singh"}
+
+- {id: qila-gujjar-singh, name: Qila Gujjar Singh, at: [31.56940, 74.32940], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 6, towers: [[31.56985, 74.32887, 8, 9], [31.56985, 74.32993, 8, 9], [31.56895, 74.32993, 8, 9], [31.56895, 74.32887, 8, 9]]}, phases: [[1765, 1850, whole]],
+   built: "about 1765", text: "The fort of Gujjar Singh, one of the three Sikh chiefs who shared Lahore from 1765. Only the name of the quarter is left.", wiki: "Walled_City_of_Lahore"}
+- {id: qila-lachman-singh, name: Qila Lachman Singh, at: [31.59915, 74.31163], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: fort, wall: 6, towers: [[31.59955, 74.31116, 7, 8], [31.59955, 74.31210, 7, 8], [31.59875, 74.31210, 7, 8], [31.59875, 74.31116, 7, 8]]}, phases: [[1770, 1850, whole]],
+   built: "late 18th century", text: "A small Sikh fort north of the Lahore Fort, on ground that the Ravi had left. Only the name of the quarter is left.", wiki: "Walled_City_of_Lahore"}
+
+# British Lahore
+- {id: station, name: Lahore Junction railway station, osm: w234077335, turn: 131, rank: 2, evidence: standing, shape: {kind: outline, height: 15, wall: brick, roof: flat, storey: 5, towers: [{at: [-26, 0], side: 9, height: 24}, {at: [26, 0], side: 9, height: 24}]}, phases: [[1860, now, whole]],
+   built: "1859 to 1860", text: "The station, built just after the uprising of 1857 in the form of a castle, with turrets, battlements and loopholes for rifles, so that it could hold out against attack. In 1947 trains of refugees arrived here from both sides of the new border.", wiki: "Lahore_Junction_railway_station"}
+- {id: tollinton, name: Tollinton Market, osm: w316864409, turn: 112, rank: 3, evidence: standing, shape: {kind: outline, height: 9, wall: brick, roof: tiles}, phases: [[1864, now, whole]],
+   built: "1864", text: "The hall of the Punjab Exhibition of 1864, the oldest building of the British on the Mall. It was the city's first museum, and later a market.", wiki: "Tollinton_Market"}
+- {id: library, name: Lawrence and Montgomery Halls, osm: w316867818, turn: 105, rank: 3, evidence: standing, shape: {kind: outline, height: 12, wall: plaster, roof: flat, storey: 6}, phases: [[1866, now, whole]],
+   built: "1866", text: "Two halls in the Lawrence Gardens named after two governors of the Punjab, first a club for the British. Since 1984 they hold the Quaid-e-Azam Library.", wiki: "Quaid-e-Azam_Library"}
+- {id: mayo-hospital, name: Mayo Hospital, at: [31.56930, 74.31580], turn: 63, rank: 4, evidence: standing, shape: {kind: block, width: 80, depth: 30, height: 12, style: brick}, phases: [[1871, now, whole]],
+   built: "1870", text: "The city's great hospital, named after the viceroy Lord Mayo, and the teaching hospital of King Edward Medical University.", wiki: "Mayo_Hospital"}
+- {id: gcu, name: Government College, at: [31.57290, 74.30850], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: church, width: 20, depth: 70, height: 12, brick: true, tower: {x: 0, y: 0, side: 9, height: 40}}, phases: [[1876, now, whole]],
+   built: "1876", text: "The college founded in 1864, whose building of yellow brick with a clock tower in the Gothic manner opened in 1876. Iqbal studied and taught here.", wiki: "Government_College,_Lahore"}
+- {id: nca, name: Mayo School of Arts, osm: w319651876, turn: 12, rank: 4, evidence: standing, shape: {kind: outline, height: 10, wall: brick, roof: flat, storey: 5}, phases: [[1876, now, whole]],
+   earlier: [Mayo School of Arts, 1958], built: "1876", text: "The school of arts founded in 1876. John Lockwood Kipling, Rudyard Kipling's father, was its first principal. It is now the National College of Arts.", wiki: "National_College_of_Arts"}
+- {id: faletti, name: Faletti's Hotel, osm: w611953494, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 8, wall: plaster, roof: flat, storey: 4}, phases: [[1880, now, whole]],
+   built: "1880", text: "The hotel that the Italian Giovanni Faletti opened in 1880, for a century the grandest in Lahore.", wiki: "Faletti's_Hotel"}
+- {id: cathedral, name: Cathedral Church of the Resurrection, osm: w611953501, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 60, height: 15, towers: 2}, phases: [[1887, now, whole]],
+   built: "1887, its towers in 1898", text: "The Anglican cathedral on the Mall, of pink sandstone in the Gothic manner, by John Oldrid Scott. The steeples of its two towers came down after an earthquake.", wiki: "Cathedral_Church_of_the_Resurrection"}
+- {id: gpo, name: General Post Office, osm: w290912172, turn: 76, rank: 3, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 6.5, domes: [{at: [0, 0], diameter: 8, top: 24, surface: stone}]}, phases: [[1887, now, whole]],
+   built: "1887", text: "The post office that Ganga Ram designed for Queen Victoria's Golden Jubilee, at the corner of the Mall and McLeod Road.", wiki: "General_Post_Office,_Lahore"}
+- {id: town-hall, name: Town Hall, osm: w610632549, turn: 107, rank: 4, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 6.5}, phases: [[1890, now, whole]],
+   built: "about 1890, estimated", text: "The hall of the city's council on the Mall. At a meeting here, chaired by Ganga Ram, Model Town was first put forward as a cooperative society.", wiki: "Model_Town,_Lahore"}
+- {id: museum, name: Lahore Museum, osm: w792447292, turn: 93, rank: 2, evidence: standing, shape: {kind: outline, height: 13, wall: brick, roof: flat, storey: 6.5, domes: [{at: [0, 0], diameter: 12, top: 26, surface: stone}]}, phases: [[1894, now, whole]],
+   built: "1890 to 1894", text: "The museum of the Punjab, the wonder house of Kipling's Kim, in red brick with domes in the Mughal manner. It holds the art of Gandhara, among it the fasting Buddha.", wiki: "Lahore_Museum"}
+- {id: zamzama, name: Zamzama gun, at: [31.56870, 74.30860], turn: 270, rank: 3, evidence: standing, shape: {kind: monument, width: 5, depth: 2, height: 2.5}, phases: [[1894, now, whole]],
+   built: "cast in 1757", text: "A bronze cannon 4.3 metres long, cast in Lahore for the Afghan king Ahmad Shah Durrani. Sikh chiefs won it in 1764. Kipling's novel Kim begins with a boy sitting astride it, in front of the museum.", wiki: "Zamzama"}
+- {id: ymca, name: YMCA building, osm: w474918454, turn: 114, rank: 4, evidence: standing, shape: {kind: outline, height: 12, wall: brick, roof: flat, storey: 4}, phases: [[1905, now, whole]],
+   built: "early 20th century", text: "The hall of the Young Men's Christian Association on the Mall.", wiki: "The_Mall,_Lahore"}
+- {id: sacred-heart, name: Sacred Heart Cathedral, osm: w618633379, turn: 156, rank: 3, evidence: standing,
+   shape: {kind: church, width: 22, depth: 56, height: 14, towers: 2, dome: {diameter: 10, top: 30, along: 0}}, phases: [[1907, now, whole]],
+   built: "1907", text: "The Catholic cathedral, built with Belgian help after a design by Edouard Dobbeleers of Antwerp.", wiki: "Sacred_Heart_Cathedral,_Lahore"}
+- {id: governor-house, name: Government House, osm: w377448204, turn: 163, rank: 3, evidence: standing, shape: {kind: outline, height: 12, wall: plaster, roof: flat, storey: 6}, phases: [[1860, now, whole]],
+   built: "around a tomb of the 17th century, from 1849", text: "The house of the governors of the Punjab, built around the tomb of a Mughal noble that a Sikh general had made his house.", wiki: "Governor's_House,_Lahore"}
+- {id: assembly, name: Punjab Assembly, osm: w230990310, turn: 123, rank: 3, evidence: standing, shape: {kind: outline, height: 16, wall: plaster, roof: flat, storey: 5.3}, phases: [[1938, now, whole]],
+   built: "1935 to 1938", text: "The assembly of the Punjab at Charing Cross, with the colonnades of the British style of the 1930s.", wiki: "Provincial_Assembly_of_Punjab"}
+- {id: naulakha-church, name: Naulakha Presbyterian Church, osm: w611958748, turn: 0, rank: 4, evidence: standing, shape: {kind: church, width: 14, depth: 30, height: 9, brick: true, tower: {x: 0, y: 13, side: 5, height: 20}}, phases: [[1877, now, whole]],
+   built: "19th century, year not found", text: "A brick church of the Presbyterians in the Naulakha quarter, near the railway.", wiki: "Naulakha_Bazaar"}
+- {id: st-mary-magdalene, name: St Mary Magdalene Church, osm: w545985277, turn: 90, rank: 4, evidence: standing, shape: {kind: church, width: 16, depth: 40, height: 10, brick: true, tower: {x: 0, y: 18, side: 6, height: 22}}, phases: [[1857, now, whole]],
+   built: "1857, estimated", text: "The church of the cantonment at Mian Mir.", wiki: "Lahore_Cantonment"}
+- {id: shaheed-ganj, name: Gurdwara Shaheed Ganj, osm: w619290344, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 9, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 7, top: 16, surface: gold}]}, phases: [[1762, now, whole]],
+   built: "18th century", text: "A gurdwara at the place where Sikhs were killed under the Mughal governors in the 1740s. In 1935 the demolition of a mosque that stood in its grounds led to riots between Muslims and Sikhs.", wiki: "Shaheed_Ganj_Mosque"}
+- {id: taru-singh, name: Gurdwara Bhai Taru Singh, osm: w611961544, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 8, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 5, top: 13, surface: gold}]}, phases: [[1770, now, whole]],
+   built: "18th century", text: "The gurdwara where Bhai Taru Singh was put to death in 1745 for refusing to cut his hair.", wiki: "Bhai_Taru_Singh"}
+
+- {id: shah-chiragh, name: Shah Chiragh Mosque, osm: w762198675, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: masjid, width: 30, depth: 24, height: 6, hall: [30, 12, 9], domes: 3, dome: {diameter: 7, top: 18, surface: white}, colour: plaster}, phases: [[1671, now, whole]],
+   built: "17th century", text: "The shrine and mosque of a Sufi saint, on what became the Mall, among the offices of the British.", wiki: "The_Mall,_Lahore"}
+- {id: moolchand-temple, name: Temple of Lala Moolchand, osm: w691541836, turn: 90, rank: 4, evidence: standing, shape: {kind: hindu, width: 8, depth: 9, height: 6, top: 14}, phases: [[1900, now, whole]],
+   built: "before 1947", text: "A Hindu temple near the railway, left empty since its people went to India in 1947, like many temples of the city.", wiki: "Partition_of_India"}
+- {id: central-jail, name: Central Jail, at: [31.53870, 74.32920], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 6, towers: [[31.53978, 74.32793, 8, 9], [31.53978, 74.33047, 8, 9], [31.53762, 74.33047, 8, 9], [31.53762, 74.32793, 8, 9]]}, phases: [[1870, 1961, whole]],
+   built: "19th century, pulled down after 1960", text: "The jail where the British hanged the revolutionary Bhagat Singh with Rajguru and Sukhdev on 23 March 1931. It was pulled down for Shadman Colony, and a roundabout lies on its ground. Its place is taken from the map of 1911.", wiki: "Bhagat_Singh"}
+
+# After 1947
+- {id: gaddafi-stadium, name: Gaddafi Stadium, osm: w172700971, turn: 0, rank: 3, evidence: standing, shape: {kind: stadium, length: 240, width: 225, height: 18, field: [150, 140]}, phases: [[1959, now, whole]],
+   earlier: [Lahore Stadium, 1974], built: "1959", text: "The cricket ground of Lahore, renamed after Muammar Gaddafi in 1974 when he spoke for Pakistan's nuclear programme at the Islamic Summit here. It held the final of the World Cup in 1996.", wiki: "Gaddafi_Stadium"}
+- {id: wapda-house, name: WAPDA House, osm: w230990311, turn: 84, rank: 3, evidence: standing, shape: {kind: outline, height: 36, wall: concrete, roof: flat, storey: 4}, phases: [[1967, now, whole]],
+   built: "1967", text: "The offices of the authority for water and power, nine storeys by the American architect Edward Durell Stone, around a court under a glass dome.", wiki: "WAPDA_House"}
+- {id: alhamra, name: Alhamra Arts Council, osm: w618639222, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 14, wall: brick, roof: flat, storey: 7}, phases: [[1992, now, whole]],
+   built: "1992", text: "Theatres and galleries in the red brick of Lahore, designed by Nayyar Ali Dada.", wiki: "Alhamra_Arts_Council"}

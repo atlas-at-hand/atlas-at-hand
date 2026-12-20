@@ -105,7 +105,11 @@ export function buildMesh(topology: Topology, level: number): Mesh {
 
 type ArcSource = (arc: number) => number[];
 
-const toVertices = (degrees: number[]): Float32Array => Float32Array.from(degrees, (value) => value * RAD);
+function toVertices(degrees: number[]): Float32Array {
+  const vertices = new Float32Array(degrees.length);
+  for (let i = 0; i < degrees.length; i++) vertices[i] = degrees[i]! * RAD;
+  return vertices;
+}
 
 /** Polygons cut to triangles with short edges, all turning the same way. */
 class Triangles {
@@ -212,7 +216,7 @@ function buildFill({ atoms, lakes, marshes }: Topology, numbers: ShapeNumbers, a
     lakes: triangles.run(() => lakes.forEach((shape, i) => add(shape, numbers.lakes + i))),
   };
   const { vertices, shapes, indices } = triangles;
-  return { vertices, shapes: Uint16Array.from(shapes), indices: Uint32Array.from(indices), ...runs };
+  return { vertices, shapes: new Uint16Array(shapes), indices: new Uint32Array(indices), ...runs };
 }
 
 /** A ring without its closing point. */
@@ -276,7 +280,7 @@ function buildLines(topology: Topology, numbers: ShapeNumbers, arc: ArcSource): 
     draw[name]();
     groups[name] = [start, degrees.length / 2 - start];
   }
-  return { vertices: toVertices(degrees), sides: Uint16Array.from(pairs), groups };
+  return { vertices: toVertices(degrees), sides: new Uint16Array(pairs), groups };
 }
 
 /**

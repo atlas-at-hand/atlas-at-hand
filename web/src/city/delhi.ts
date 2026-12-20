@@ -16,7 +16,6 @@ const stoneOf = (colour: Stone = 'red', material: number = MATERIAL.blocks): Sur
 const tinted = (base: Surface, colour: Colour): Surface => ({ ...base, colour });
 const MARBLE: Surface = { material: MATERIAL.plain, colour: COLOURS.white };
 const TERRACE: Surface = { ...S.paving, colour: [206, 190, 166] };
-const SHADE: Surface = { material: MATERIAL.plain, colour: [96, 70, 58] };
 
 /** Points of a ring with `sides` corners, the first one at the back left like `rectangle`'s. */
 function ring(sides: number, r: number, x = 0, y = 0): Flat[] {
@@ -135,7 +134,7 @@ export function minar(out: Solids, { diameter, height, top, storeys, marble = 0,
 
 /** A tomb under a dome on a platform: square, octagonal or a square with its corners cut, with arched portals, kiosks and corner towers. */
 export function mausoleum(out: Solids, shape: Of<'mausoleum'>, look: Look): void {
-  const { side, height, plan = 'square', dome: cap, plinth, chhatris = 0, verandah, colour = 'red', towers, sloped } = shape;
+  const { side, height, plan = 'square', dome: cap, plinth, chhatris = 0, verandah, colour = 'red', towers, sloped, minarets } = shape;
   const ruin = look === 'ruin';
   const base = stoneOf(colour, MATERIAL.blocks);
   const stone = ruin ? tinted(base, [Math.min(255, base.colour[0] - 14), base.colour[1] - 10, base.colour[2] - 6]) : base;
@@ -174,6 +173,11 @@ export function mausoleum(out: Solids, shape: Of<'mausoleum'>, look: Look): void
       if (!ruin) chhatri(out, x, y, towers, 3.6, stone);
     }
   }
+  if (minarets && plinth && !ruin) {
+    // Minarets that stand apart from the tomb, at the corners of its platform, as at the Taj Mahal.
+    const inset = plinth[0] / 2 - 4;
+    for (const [x, y] of rectangle(0, 0, inset * 2, inset * 2)) tower(out, x, y, floor, minarets, stone);
+  }
 }
 
 /** A round minaret of the Mughals that narrows upwards, with galleries and a kiosk on top. */
@@ -192,7 +196,7 @@ function tower(out: Solids, x: number, y: number, low: number, high: number, sto
 
 /** A mosque with its prayer hall at the back, towards Mecca, behind a court with cloisters and gates, on a platform. */
 export function masjid(out: Solids, shape: Of<'masjid'>, look: Look): void {
-  const { width, depth, height, plinth = 0, hall: [hw, hd, hh], domes = 0, dome: cap, minarets, gates, colour = 'red', court = true, screen } = shape;
+  const { width, depth, height, plinth = 0, hall: [hw, hd, hh], domes = 0, dome: cap, minarets, gates, colour = 'red', court = true, screen, corners } = shape;
   const stone = stoneOf(colour, MATERIAL.blocks);
   const ruin = look === 'ruin';
   const back = -depth / 2 + hd / 2;
@@ -230,7 +234,8 @@ export function masjid(out: Solids, shape: Of<'masjid'>, look: Look): void {
           for (const side of [-1, 1]) chhatri(out, across ? x : x + side * wide * 0.42, across ? y + side * wide * 0.42 : y, z + gates, 2.6, stone, MARBLE);
         }
       }
-      for (const [x, y] of rectangle(0, 0, width - 2, depth - 2)) if (y > 0 || !minarets) chhatri(out, x, y, z + height, 3.4, stone, MARBLE);
+      for (const [x, y] of rectangle(0, 0, width - 2, depth - 2)) if (!corners && (y > 0 || !minarets)) chhatri(out, x, y, z + height, 3.4, stone, MARBLE);
+      if (corners) for (const [x, y] of rectangle(0, 0, width - 1, depth - 1)) tower(out, x, y, z, corners, stone);
     }
   }
   if (screen && court) {

@@ -80,12 +80,16 @@ export interface Patch {
   size: number;
 }
 
-/** The ground cut into squares, small ones near the eye. `base` is the height that the city's ground lies near. */
-export function patches(eye: Eye, half: number, finest = 200, base = 0): Patch[] {
+/**
+ * The ground cut into squares, small ones near the eye. `base` is the height that the city's ground lies near, and
+ * `heightAt` the ground's own height, so that a square in a gorge far below `base` or on a peak far above it is seen too.
+ */
+export function patches(eye: Eye, half: number, finest = 200, base = 0, heightAt?: (x: number, y: number) => number): Patch[] {
   const out: Patch[] = [];
   const visit = (x: number, y: number, size: number) => {
     const [cx, cy] = [x + size / 2, y + size / 2];
-    if (!sees(eye, cx, cy, base + 60, size * 0.75 + 120)) return;
+    const ball = size * 0.75 + 120;
+    if (!sees(eye, cx, cy, base + 60, ball) && !(heightAt && sees(eye, cx, cy, heightAt(cx, cy), ball))) return;
     const beside = Math.max(0, Math.hypot(cx * eye.wide - eye.at[0], cy - eye.at[1]) - size * 0.7);
     if (size > finest && Math.hypot(beside, eye.at[2] - base - 40) < size * 1.4) {
       const s = size / 2;

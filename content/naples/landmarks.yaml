@@ -1,0 +1,379 @@
+# The landmarks of Naples, with the recipe each one is drawn from (web/src/city/landmarks.ts and domes.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Nothing is new here.
+# Most churches of the old centre face one of the three Greek streets, so their fronts look about south-south-east or
+# north-north-west. Many were rebuilt in the baroque in the 17th and 18th centuries inside their Gothic walls.
+
+# Greek and Roman Neapolis
+- {id: dioscuri, name: Temple of Castor and Pollux, at: [40.85112, 14.25705], turn: 157, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 18, depth: 30, podium: 3, column: 11, front: 6},
+   phases: [[14, 790, whole]], built: "under Tiberius, early in the 1st century",
+   text: "The temple on the forum of Neapolis, given by Tiberius Julius Tarsus. Its porch stood as the front of San Paolo Maggiore until the earthquake of 1688, and two of its columns still do.", wiki: "San_Paolo_Maggiore,_Naples"}
+- {id: theatre, name: Theatre of Neapolis, at: [40.85245, 14.25760], turn: 157, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 102, height: 20, orchestra: 22, angle: 180, stage: [60, 8, 16], arches: true},
+   phases: [[1, 550, whole]], built: "in the 1st century BCE, enlarged under Augustus",
+   text: "The theatre of the Greek and Roman city. Houses were later built into its curved walls, and they still follow them along the Via Anticaglia.", wiki: Naples}
+- {id: odeion, name: Odeion, at: [40.85290, 14.25880], turn: 157, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 52, height: 14, orchestra: 12, angle: 180, stage: [30, 5, 10], roof: true},
+   phases: [[1, 550, whole]], built: "1st century",
+   text: "A small roofed theatre for music beside the great one. Only pieces of its walls are known, under the houses.", wiki: Naples}
+- {id: lucullus, name: Villa of Lucullus, at: [40.83180, 14.24620], turn: 160, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 60, depth: 80, height: 9, porch: 6, ground: grass},
+   phases: [[70 BCE, 500, whole]], built: "about 70 BCE",
+   text: "Lucius Licinius Lucullus, rich from the wars in the east, built a villa on Pizzofalcone and the islet below it. The last western emperor, Romulus Augustulus, lived out his life in the fort that took its place.", wiki: Castel_dell'Ovo}
+- {id: virgil, name: Tomb of Virgil, at: [40.83010, 14.21750], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: block, width: 7, depth: 7, height: 7, style: brick},
+   phases: [[10 BCE, now, ruin]], built: "a Roman tomb of the time of Augustus",
+   text: "A Roman tomb above the mouth of the Crypta Neapolitana, the road tunnel through Posillipo. Since the Middle Ages it has been called the tomb of Virgil, who wished to be buried near Naples.", wiki: Tomb_of_Virgil}
+- {id: pausilypon, name: Theatre of the Pausilypon, at: [40.79420, 14.18560], turn: 140, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 56, height: 10, orchestra: 14, angle: 180, stage: [30, 5, 5]},
+   phases: [[20 BCE, 400, whole], [400, 1840, grass], [1840, now, ruin]], built: "late 1st century BCE",
+   text: "The theatre of the villa of Publius Vedius Pollius at the end of Posillipo, which he left to Augustus. Its name means a rest from care.", wiki: Posillipo}
+- {id: san-gennaro-catacombs, name: San Gennaro extra Moenia, osm: w29509208, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[450, now, whole]], built: "5th century, over the catacombs of the 2nd century",
+   text: "A basilica outside the walls at the mouth of the catacombs of San Gennaro, where the bishops of Naples were buried.", wiki: Catacombs_of_San_Gennaro}
+
+# Puteoli, the port of Rome
+- {id: amphitheatre-puteoli, name: Flavian Amphitheatre, osm: w38139365, turn: 139, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 149, width: 116, height: 35, arena: [75, 42], storeys: 3},
+   phases: [[79, 550, whole], [550, 1839, grass], [1839, now, ruin]], built: "begun under Vespasian, probably finished under Titus",
+   text: "The third largest Roman amphitheatre in Italy, for up to 50,000 people. Eruptions of the Solfatara partly buried it, and digging from 1839 brought it back to light. Parts of the gears that lifted cages to the arena floor survive.", wiki: Flavian_Amphitheater_(Pozzuoli)}
+- {id: macellum, name: Macellum of Puteoli, osm: w113738466, turn: 234, rank: 2, evidence: standing,
+   shape: {kind: court, width: 75, depth: 58, height: 9, porch: 6, ground: water},
+   phases: [[100, 550, whole], [1750, now, ruin]], built: "late 1st or early 2nd century",
+   text: "The market hall of Puteoli, long taken for a temple of Serapis. The holes that shellfish bored in its columns show how far the ground has sunk under the sea and risen again.", wiki: Macellum_of_Pozzuoli}
+- {id: stadium-puteoli, name: Stadium of Antoninus Pius, osm: w150544058, turn: 207, rank: 3, evidence: excavated,
+   shape: {kind: stade, length: 250, width: 70, height: 10, track: [26, 220]},
+   phases: [[140, 500, whole], [500, 2008, grass], [2008, now, ruin]], built: "about 140",
+   text: "A stadium for the games in honour of Hadrian, who died at Baiae. It was dug out and opened in 2008.", wiki: Pozzuoli}
+- {id: augustus-temple, name: Temple of Augustus, at: [40.82138, 14.12057], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: temple, width: 18, depth: 33, podium: 3, column: 10, front: 6},
+   phases: [[10 BCE, 1634, whole]], built: "under Augustus, by Lucius Calpurnius",
+   text: "The temple of marble on the top of the Rione Terra. It became the cathedral, and a fire in 1964 brought its columns to light inside the baroque church.", wiki: Pozzuoli_Cathedral}
+- {id: pozzuoli-cathedral, name: Pozzuoli Cathedral, osm: w124063597, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1634, 1964, whole], [1964, 2014, ruin], [2014, now, whole]], built: "1634, restored after the fire of 1964 and opened again in 2014",
+   text: "The baroque cathedral built around the Roman temple, dedicated to Saint Proculus.", wiki: Pozzuoli_Cathedral}
+
+# The duchy and the first churches
+- {id: santa-restituta, name: Santa Restituta, osm: w287725004, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[370, now, whole]], built: "4th century, much changed in 1688",
+   text: "The oldest church of Naples that still stands, a basilica of the 4th century on columns from a temple. The cathedral was built against it, and it is now a chapel of the cathedral.", wiki: Naples_Cathedral}
+- {id: san-giorgio, name: San Giorgio Maggiore, osm: w183749303, turn: 337, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[400, now, whole]], built: "about 400, rebuilt after a fire in 1640",
+   text: "One of the first basilicas of Naples, built under bishop Severus. Its apse of the 5th century is still seen.", wiki: "San_Giorgio_Maggiore,_Naples"}
+- {id: san-giovanni-maggiore, name: San Giovanni Maggiore, osm: w166243061, turn: 245, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[550, now, whole]], built: "6th century, rebuilt after 1635 and in the 19th century",
+   text: "An early basilica at the edge of the Greek city, above the old harbour.", wiki: "San_Giovanni_Maggiore,_Naples"}
+- {id: pietrasanta, name: Santa Maria Maggiore della Pietrasanta, osm: w270087463, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 14, top: 40, surface: stone}]},
+   phases: [[533, 1653, whole, {kind: church, width: 18, depth: 36, height: 13}], [1678, now, whole]], built: "founded in 533, rebuilt by Cosimo Fanzago 1653 to 1678",
+   text: "A church founded by bishop Pomponius on the Decumano Maggiore. The baroque church has a dome over a Greek cross.", wiki: Santa_Maria_Maggiore_della_Pietrasanta}
+- {id: pietrasanta-tower, name: Bell tower of the Pietrasanta, at: [40.85000, 14.25415], turn: 157, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 7, height: 28, stone: false}, phases: [[1000, now, whole]], built: "10th or 11th century",
+   text: "A bell tower of brick and old Roman stones, the oldest in the city, standing alone on the little square.", wiki: Santa_Maria_Maggiore_della_Pietrasanta}
+
+# The Normans and the Swabians
+- {id: castel-dell-ovo, name: Castel dell'Ovo, osm: w338168783, turn: 330, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: flat},
+   phases: [[450, 1128, whole, {kind: block, width: 50, depth: 30, height: 9, style: plaster}], [1140, now, whole]], built: "a Norman castle from about 1140 on the islet of Megaris, rebuilt by the Angevins and the Aragonese",
+   text: "The oldest castle of Naples, on the rock where the villa of Lucullus and then a monastery stood. Legend says Virgil hid a magic egg in its walls, and that the city stands as long as the egg is whole.", wiki: Castel_dell'Ovo}
+- {id: castel-capuano, name: Castel Capuano, osm: r2830094, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1165, now, whole]], built: "built for William I in the 12th century, the courts of the Vicaria from the 16th century",
+   text: "The castle of the Norman kings at the east end of the Decumano Maggiore. Pedro de Toledo put all the courts of the kingdom into it, and it held them until 1995.", wiki: Castel_Capuano}
+
+# The Angevin capital
+- {id: castel-nuovo, name: Castel Nuovo, osm: r15009683, turn: 290, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 22, towers: [[40.83880, 14.25287, 20, 32], [40.83850, 14.25262, 20, 32], [40.83822, 14.25255, 20, 32], [40.83780, 14.25335, 20, 32], [40.83858, 14.25402, 20, 32]]},
+   phases: [[1282, now, whole]], built: "begun in 1279 for Charles I of Anjou, rebuilt for Alfonso V of Aragon from 1443",
+   text: "The castle of the kings by the port, called the Maschio Angioino. Alfonso of Aragon rebuilt it with five round towers of grey stone and a white marble arch of triumph over its gate.", wiki: Castel_Nuovo}
+- {id: duomo, name: Naples Cathedral, osm: w122982019, turn: 247, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 32, wall: plaster, roof: tiles},
+   phases: [[1314, now, whole]], built: "begun for Charles I of Anjou, finished early in the 14th century under Robert of Anjou, its front reworked by Enrico Alvino late in the 19th century",
+   text: "The cathedral of the Assumption, with the chapel of the Treasure of San Gennaro, where his blood is said to turn liquid three times a year.", wiki: Naples_Cathedral}
+- {id: san-lorenzo, name: San Lorenzo Maggiore, osm: w123122218, turn: 337, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: tiles},
+   phases: [[1335, now, whole]], built: "13th century, by the Franciscans",
+   text: "A Gothic church of the Franciscans over the Roman market. Boccaccio met his Fiammetta here in 1338.", wiki: "San_Lorenzo_Maggiore,_Naples"}
+- {id: san-paolo, name: San Paolo Maggiore, osm: w123153059, turn: 157, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: tiles},
+   phases: [[790, 1583, whole, {kind: church, width: 18, depth: 40, height: 14}], [1603, now, whole]], built: "8th or 9th century, rebuilt from the early 1580s, its aisles from 1625",
+   text: "A church of the Theatines built into the temple of Castor and Pollux, on the old forum.", wiki: "San_Paolo_Maggiore,_Naples"}
+- {id: san-domenico, name: San Domenico Maggiore, osm: w151347628, turn: 337, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: tiles}, phases: [[1324, now, whole]], built: "1283 to 1324, for Charles II of Anjou",
+   text: "The church of the Dominicans, where Thomas Aquinas taught. The Aragonese kings are buried in its sacristy.", wiki: San_Domenico_Maggiore}
+- {id: santa-chiara, name: Santa Chiara, osm: w261250167, turn: 337, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 34, wall: plaster, roof: tiles},
+   phases: [[1340, 1943, whole], [1943, 1953, ruin], [1953, now, whole]], built: "1313 to 1340, for Queen Sancia of Majorca, restored after the fire until 1953",
+   text: "The great Gothic church of the Poor Clares, burial place of the Angevin kings. It burned for days after a bombing on 4 August 1943 and was rebuilt in its Gothic form. Its cloister is covered in majolica tiles.", wiki: "Santa_Chiara,_Naples"}
+- {id: donnaregina, name: Santa Maria Donnaregina Vecchia, osm: w288082000, turn: 337, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1320, now, whole]], built: "rebuilt after the earthquake of 1293, its frescoes 1307 to 1320",
+   text: "The church of a convent of Franciscan nuns, rebuilt after the earthquake of 1293. Queen Mary of Hungary paid for the work, and her tomb by Tino da Camaino is inside. Pietro Cavallini and his workshop painted its frescoes.", wiki: Santa_Maria_Donnaregina_Vecchia}
+- {id: san-pietro-majella, name: San Pietro a Majella, osm: w270082218, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1340, now, whole]], built: "early 14th century",
+   text: "A Gothic church whose convent has held the conservatory of music since 1826.", wiki: San_Pietro_a_Majella}
+- {id: sant-eligio, name: Sant'Eligio Maggiore, osm: w253354479, turn: 337, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles}, phases: [[1270, now, whole]], built: "about 1270, restored after the bombing of the Second World War",
+   text: "The first church the Angevins built in Naples, by the market square. An arched passage beside it opens onto Piazza Mercato.", wiki: Sant'Eligio_Maggiore}
+- {id: carmine, name: Santa Maria del Carmine, osm: r12409454, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, towers: [{at: [28, -30], side: 10, height: 75}]},
+   phases: [[1300, now, whole]], built: "founded by Carmelites in the 13th century, its bell tower rebuilt by Giuseppe Nuvolo in the 17th century",
+   text: "The church of the Carmelites on the market square. Its bell tower of 75 metres shows from far across the city.", wiki: "Santa_Maria_del_Carmine,_Naples"}
+- {id: carmine-castle, name: Castello del Carmine, at: [40.84630, 14.26960], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 12, towers: [[40.84660, 14.26920, 12, 16], [40.84660, 14.27000, 12, 16], [40.84600, 14.27000, 12, 16], [40.84600, 14.26920, 12, 16]]},
+   phases: [[1382, 1906, whole]], built: "1382, made larger in 1648, taken down in 1906",
+   text: "A castle at the east end of the sea walls, by the market square where rebels and royal troops fought in 1647.", wiki: "Santa_Maria_del_Carmine,_Naples"}
+- {id: san-giovanni-carbonara, name: San Giovanni a Carbonara, osm: w184005596, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1343, now, whole]], built: "founded in 1343, finished under King Ladislaus in the early 15th century",
+   text: "A church of the Augustinians, reached by a stair that Ferdinando Sanfelice built in 1707 or 1708. Queen Joanna II had the tomb of her brother King Ladislaus made for its apse.", wiki: San_Giovanni_a_Carbonara}
+- {id: incoronata, name: Santa Maria Incoronata, osm: w183944791, turn: 287, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1373, now, whole]], built: "1352 to 1373, for Joanna I",
+   text: "A small Gothic church built to hold a thorn of Christ's crown that Queen Joanna I obtained. The ground around it was raised, so its floor lies below the street.", wiki: "Santa_Maria_Incoronata,_Naples"}
+- {id: santa-maria-la-nova, name: Santa Maria la Nova, osm: w261260459, turn: 308, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1279, 1596, whole, {kind: church, width: 20, depth: 50, height: 15}], [1599, now, whole]], built: "1279, rebuilt 1596 to 1599",
+   text: "Charles of Anjou pulled down the Franciscans' old friary to build Castel Nuovo, and by 1279 they had this site instead.", wiki: "Santa_Maria_La_Nova,_Naples"}
+- {id: sant-agostino, name: Sant'Agostino alla Zecca, osm: w183758399, turn: 245, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1300, now, whole]], built: "about 1300, rebuilt in the 18th century",
+   text: "A large church of the Augustinians near the old mint, closed for decades after the earthquake of 1980.", wiki: Sant'Agostino_alla_Zecca}
+- {id: annunziata, name: Santissima Annunziata Maggiore, osm: w29509820, turn: 247, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles, domes: [{at: [-12, -5], diameter: 20, top: 55, surface: lead}]},
+   phases: [[1318, 1757, whole, {kind: church, width: 26, depth: 70, height: 18}], [1782, now, whole]], built: "founded in 1318, rebuilt by Luigi Vanvitelli and his son Carlo after a fire in 1757, its front finished in 1782",
+   text: "The church of the great foundling hospital of Naples. Children were left at its wheel, a turning box in the wall, until the 1870s.", wiki: "Santissima_Annunziata_Maggiore,_Naples"}
+
+# The Aragonese
+- {id: porta-capuana, name: Porta Capuana, osm: w158945390, turn: 75, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 40, depth: 14, height: 13, tower: 18}, phases: [[1484, now, whole]], built: "moved and rebuilt in 1484, when the walls were extended",
+   text: "The gate on the road to Capua, a white marble arch between two towers of the Aragonese walls, the Honour and the Virtue.", wiki: Porta_Capuana}
+- {id: porta-nolana, name: Porta Nolana, osm: w253496296, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 26, depth: 12, height: 11, tower: 16}, phases: [[1484, now, whole]], built: "1484",
+   text: "The gate on the road to Nola, between the towers named Faith and Hope. A fish market fills the street inside it.", wiki: Porta_Nolana}
+- {id: palazzo-como, name: Palazzo Como, osm: w269735713, turn: 246, rank: 4, evidence: standing,
+   shape: {kind: block, width: 31, depth: 17, height: 18, style: plaster}, phases: [[1490, now, whole]], built: "1464 to 1490, moved back 20 metres in 1881",
+   text: "A palace of a merchant with a front of cut stone in the Florentine way. It was taken down and set up again further back to widen the street, and holds the Filangieri museum.", wiki: Museo_Civico_Filangieri}
+- {id: sant-anna-lombardi, name: Sant'Anna dei Lombardi, osm: w248688357, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1411, now, whole]], built: "1411, with gifts from King Alfonso I of Aragon",
+   text: "The church of Monteoliveto, with sculpture of the Renaissance by Antonio Rossellino, Benedetto da Maiano and Guido Mazzoni.", wiki: Sant'Anna_dei_Lombardi}
+- {id: palazzo-gravina, name: Palazzo Gravina, osm: r1191646, turn: 247, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1549, now, whole]], built: "1513 to 1549",
+   text: "A palace of the Renaissance for the Orsini dukes of Gravina, now the school of architecture of the university.", wiki: Palazzo_Orsini_di_Gravina}
+- {id: gesu-nuovo, name: Gesù Nuovo, osm: w261249895, turn: 247, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: tiles, domes: [{at: [-6, 0], diameter: 19, top: 48, surface: lead}]},
+   phases: [[1470, 1584, whole, {kind: block, width: 54, depth: 62, height: 20, style: plaster}], [1601, now, whole]], built: "the palace of the Sanseverino 1470, the church of the Jesuits 1584 to 1601",
+   text: "A church of the Jesuits behind the front of a palace of 1470, of stones cut into points like diamonds. The earthquake of 1688 destroyed the paintings of its first dome.", wiki: Gesù_Nuovo}
+
+# The viceroys
+- {id: sant-elmo, name: Castel Sant'Elmo, osm: w29403971, turn: 130, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: flat},
+   phases: [[1329, 1537, whole, {kind: keep, width: 40, depth: 40, height: 20, turret: 8}], [1547, now, whole]], built: "a castle of Robert of Anjou from 1329, rebuilt as a star of six points 1537 to 1547",
+   text: "The fort on the top of the Vomero, cut out of the tuff and looking down on the whole city. The viceroys built it to defend Naples, and to keep it in check.", wiki: Castel_Sant'Elmo}
+- {id: san-martino, name: Certosa di San Martino, osm: r6451203, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1368, now, whole]], built: "finished in 1368, made baroque by Cosimo Fanzago from 1623",
+   text: "A charterhouse of the Carthusians below Castel Sant'Elmo, its church and cloisters rich with baroque marble. It is now a museum of the city's history.", wiki: Certosa_di_San_Martino}
+- {id: san-giacomo-spagnoli, name: San Giacomo degli Spagnoli, osm: w248486206, turn: 197, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1540, now, whole]], built: "1540",
+   text: "The church of the Spanish nation, built by the viceroy Pedro de Toledo, whose tomb is behind its altar.", wiki: "San_Giacomo_degli_Spagnoli,_Naples"}
+- {id: vicereale, name: Old Viceroy's Palace, at: [40.83800, 14.25150], turn: 240, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 55, depth: 45, height: 20, courts: 1, wing: 14, colour: plaster},
+   phases: [[1540, 1837, whole]], built: "1540, for Pedro de Toledo, taken down from 1837",
+   text: "The palace of the viceroys beside Castel Nuovo, before the Royal Palace was built next to it. It was taken down after a fire in the new palace in 1837.", wiki: Royal_Palace_of_Naples}
+- {id: incurabili, name: Ospedale degli Incurabili, osm: r3647088, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1521, now, whole]], built: "1521",
+   text: "A great hospital for the incurable sick, founded by Maria Lorenza Longo. Its pharmacy of the 18th century survives with nearly 400 maiolica jars.", wiki: Ospedale_degli_Incurabili}
+- {id: santa-caterina, name: Santa Caterina a Formiello, osm: w287529352, turn: 236, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [-10, 0], diameter: 15, top: 46, surface: lead}]}, phases: [[1593, now, whole]], built: "about 1510 to 1593, by Antonio della Cava",
+   text: "A church of the Renaissance inside Porta Capuana, with one of the first domes of Naples.", wiki: Santa_Caterina_a_Formiello}
+- {id: severino-sossio, name: Santi Severino e Sossio, osm: w267288986, turn: 66, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [-15, 0], diameter: 15, top: 45, surface: lead}]}, phases: [[1537, now, whole]], built: "1490 to 1537",
+   text: "The church of a great Benedictine monastery, whose cloisters hold the state archive of Naples.", wiki: Santi_Severino_e_Sossio}
+- {id: gregorio-armeno, name: San Gregorio Armeno, osm: w270103233, turn: 247, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1579, now, whole]], built: "begun in 1574 and consecrated about 1579, over the remains of a Roman temple",
+   text: "The church of a rich convent of Benedictine nuns. The street below it is lined with the workshops of the makers of Christmas cribs.", wiki: San_Gregorio_Armeno}
+- {id: girolamini, name: Girolamini, osm: w123028910, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles, domes: [{at: [-20, 0], diameter: 16, top: 48, surface: lead}]}, phases: [[1619, now, whole]], built: "1592 to 1619, its front by Ferdinando Fuga about 1780",
+   text: "The church of the Oratorians, with one of the oldest libraries of Naples.", wiki: "Girolamini,_Naples"}
+- {id: santa-maria-la-nova-gesu-vecchio, name: Gesù Vecchio, osm: w267074964, turn: 247, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1624, now, whole]], built: "1554 to 1624",
+   text: "The first church of the Jesuits in Naples, beside their college, which became the university in 1777.", wiki: "Gesù_Vecchio,_Naples"}
+- {id: museo, name: National Archaeological Museum, osm: r3824019, turn: 162, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[1585, now, whole]], built: "1585 as cavalry barracks, the university 1616 to 1777, then the museum",
+   text: "The museum of the finds from Pompeii, Herculaneum and the Farnese collection, in the old palace of the university.", wiki: "National_Archaeological_Museum,_Naples"}
+- {id: port-alba, name: Port'Alba, osm: w270240996, turn: 222, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 8, height: 14, openings: 1}, phases: [[1625, now, whole]], built: "1625, rebuilt in 1797",
+   text: "A gate opened in the walls by the viceroy Antonio Álvarez de Toledo, duke of Alba. Its passage is lined with bookshops.", wiki: Via_Toledo}
+- {id: porta-san-gennaro, name: Porta San Gennaro, osm: w183334565, turn: 337, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 10, depth: 6, height: 11, openings: 1}, phases: [[1573, now, whole]], built: "moved to this place in 1573, its fresco by Mattia Preti 1656",
+   text: "The oldest gate of the city, on the road to the catacombs. Mattia Preti painted it after the plague of 1656.", wiki: Porta_San_Gennaro}
+- {id: palazzo-reale, name: Royal Palace, osm: r62237, turn: 240, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1616, now, whole]], built: "1600 to about 1616 by Domenico Fontana, enlarged 1838 to 1858",
+   text: "The palace of the viceroys and then of the kings of Naples, built for a visit of Philip III that never took place. Statues of eight kings of Naples stand in the niches of its front.", wiki: Royal_Palace_of_Naples}
+- {id: monte-di-pieta, name: Monte di Pietà, osm: r3587314, turn: 337, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1605, now, whole]], built: "1597 to 1605",
+   text: "The palace of a pawn bank founded to lend to the poor without interest.", wiki: "Monte_di_Pietà,_Naples"}
+- {id: sanita, name: Santa Maria della Sanità, osm: w29509497, turn: 327, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [0, 5], diameter: 18, top: 48, surface: lead}]}, phases: [[1613, now, whole]], built: "1602 to 1613, by Giuseppe Nuvolo",
+   text: "A church of the Dominicans over the catacombs of San Gaudioso, in the Sanità quarter.", wiki: "Santa_Maria_della_Sanità,_Naples"}
+- {id: angeli-pizzofalcone, name: Santa Maria degli Angeli a Pizzofalcone, osm: w183334570, turn: 342, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [0, -10], diameter: 16, top: 46, surface: lead}]}, phases: [[1610, now, whole]], built: "1600 to 1610, by Francesco Grimaldi",
+   text: "A church of the Theatines on the hill of Pizzofalcone, its dome seen from the bay.", wiki: Santa_Maria_degli_Angeli_a_Pizzofalcone}
+- {id: egiziaca, name: Santa Maria Egiziaca a Pizzofalcone, osm: w183710784, turn: 343, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles, domes: [{at: [0, -5], diameter: 13, top: 38, surface: lead}]}, phases: [[1717, now, whole]], built: "1661 to 1717, by Cosimo Fanzago",
+   text: "A baroque church on an oval plan on the slope of Pizzofalcone.", wiki: Santa_Maria_Egiziaca_a_Pizzofalcone}
+- {id: santi-apostoli, name: Santi Apostoli, osm: w288081368, turn: 337, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [-20, 0], diameter: 14, top: 44, surface: lead}]}, phases: [[1649, now, whole]], built: "1610 to 1649",
+   text: "A church of the Theatines in the north-east corner of the old city, said to stand on a temple of Mercury.", wiki: "Santi_Apostoli,_Naples"}
+- {id: donnaregina-nuova, name: Santa Maria Donnaregina Nuova, osm: w288081824, turn: 157, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [-15, 0], diameter: 13, top: 40, surface: lead}]}, phases: [[1649, now, whole]], built: "1617 to 1649",
+   text: "The baroque church the nuns built when the old one grew too small. It holds the diocese's museum.", wiki: Santa_Maria_Donnaregina_Nuova}
+- {id: san-ferdinando, name: San Ferdinando, osm: w248515230, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 12, top: 34, surface: lead}]}, phases: [[1665, now, whole]], built: "1622 to 1665",
+   text: "A church built by the Jesuits on the square at the head of the Via Toledo.", wiki: "San_Ferdinando,_Naples"}
+- {id: santa-brigida, name: Santa Brigida, osm: w183334568, turn: 290, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 11, top: 30, surface: lead}]}, phases: [[1640, now, whole]], built: "1640",
+   text: "A small baroque church off the Via Toledo, whose low dome Luca Giordano painted.", wiki: "Santa_Brigida,_Naples"}
+- {id: pio-monte, name: Pio Monte della Misericordia, osm: w287855529, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 10, top: 28, surface: lead}]}, phases: [[1678, now, whole]], built: "a church of 1602 to 1606, enlarged into a palace and church 1658 to 1678",
+   text: "The church of a charity founded in 1602 by seven noblemen. Caravaggio painted the Seven Works of Mercy for its altar.", wiki: Pio_Monte_della_Misericordia}
+- {id: guglia-san-gennaro, name: Guglia di San Gennaro, at: [40.85215, 14.26040], turn: 157, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 24}, phases: [[1660, now, whole]], built: "1636 to 1660, by Cosimo Fanzago",
+   text: "A column of marble with a statue of the saint, set up in thanks for his help in the eruption of Vesuvius in 1631.", wiki: Naples_Cathedral}
+- {id: guglia-san-domenico, name: Guglia di San Domenico, at: [40.84840, 14.25410], turn: 157, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 24}, phases: [[1737, now, whole]], built: "1658 to 1737",
+   text: "A baroque spire raised after the plague of 1656 on the square of San Domenico Maggiore.", wiki: San_Domenico_Maggiore}
+- {id: guglia-immacolata, name: Guglia dell'Immacolata, osm: w261256738, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 30}, phases: [[1750, now, whole]], built: "1747 to 1750",
+   text: "The tallest of the three baroque spires of Naples, on the square of the Gesù Nuovo, with the Virgin on its top.", wiki: Gesù_Nuovo}
+- {id: sansevero, name: Cappella Sansevero, osm: w123977918, turn: 337, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1593, now, whole]], built: "1590, a burial chapel from 1613, given its final form by Raimondo di Sangro",
+   text: "The burial chapel of the princes of Sansevero, with the Veiled Christ of Giuseppe Sanmartino, carved from one block of marble in 1753.", wiki: Cappella_Sansevero}
+- {id: donn-anna, name: Palazzo Donn'Anna, osm: w122851274, turn: 120, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, roof: flat}, phases: [[1644, now, whole]], built: "1642 to 1644, by Cosimo Fanzago, never finished",
+   text: "A palace of tuff rising from the sea at Posillipo, built for Anna Carafa, the wife of a viceroy. It was left unfinished when she fell from favour.", wiki: Villa_Donn'Anna}
+- {id: parto, name: Santa Maria del Parto, osm: w270118908, turn: 276, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1529, now, whole]], built: "1529",
+   text: "The church that the poet Jacopo Sannazaro built at Mergellina. His tomb is inside.", wiki: Jacopo_Sannazaro}
+- {id: piedigrotta, name: Santa Maria di Piedigrotta, osm: w183459538, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1353, now, whole]], built: "1353, its front 1853",
+   text: "A church at the mouth of the tunnel to Pozzuoli. Its feast in September was for centuries the greatest of Naples, with a contest of new songs.", wiki: Piedigrotta}
+
+# The Bourbon capital
+- {id: san-carlo, name: Teatro di San Carlo, osm: w29403569, turn: 330, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: tiles},
+   phases: [[1737, 1816, whole], [1817, now, whole]], built: "1737, by Giovanni Antonio Medrano, rebuilt in a year after a fire in 1816",
+   text: "The opera house that Charles of Bourbon built beside his palace, the oldest in Europe still in use. Rossini, Bellini and Donizetti wrote operas for it.", wiki: Teatro_di_San_Carlo}
+- {id: capodimonte, name: Palace of Capodimonte, osm: r4541156, turn: 252, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: flat},
+   phases: [[1758, 1838, whole, {kind: palace, width: 85, depth: 85, height: 26, courts: 1, wing: 18, colour: plaster}], [1838, now, whole]], built: "begun in 1738 for Charles of Bourbon, finished in the 19th century",
+   text: "A royal palace in a great wood on the hill north of the city, built to hold the Farnese collection that Charles inherited from his mother. It is now one of the great museums of Italy.", wiki: Museo_di_Capodimonte}
+- {id: albergo-poveri, name: Real Albergo dei Poveri, osm: r62884, turn: 220, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1765, now, whole]], built: "1751 to 1819, by Ferdinando Fuga, never finished",
+   text: "A poorhouse for all the poor of the kingdom, with a front of 354 metres. Only three of its five courts were built.", wiki: "Ospedale_L'Albergo_Reale_dei_Poveri,_Naples"}
+- {id: granili, name: Granili, at: [40.84740, 14.27720], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 520, depth: 30, height: 20, style: plaster}, phases: [[1779, 1953, whole]], built: "1779, by Ferdinando Fuga, taken down after the war",
+   text: "The public granaries of the kingdom, a building more than half a kilometre long by the sea. Bombs ruined it in 1943.", wiki: Ferdinando_Fuga}
+- {id: immacolatella, name: Immacolatella, osm: r3825684, turn: 216, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat}, phases: [[1740, now, whole]], built: "about 1740, by Domenico Antonio Vaccaro",
+   text: "The office of health of the port, where ships were checked for plague. The Virgin on its top gives it its name.", wiki: Port_of_Naples}
+- {id: foro-carolino, name: Foro Carolino, osm: r3614587, turn: 247, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1765, now, whole]], built: "1757 to 1765, by Luigi Vanvitelli",
+   text: "A half circle of buildings around the old market square outside Port'Alba, with statues of the virtues of Charles of Bourbon. It became Piazza Dante.", wiki: "Piazza_Dante,_Naples"}
+- {id: mercadante, name: Teatro Mercadante, osm: r12351556, turn: 199, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles}, phases: [[1779, now, whole]], built: "1778 to 1779",
+   earlier: [Teatro del Fondo, 1870],
+   text: "A theatre built with money from the funds taken from the Jesuits, so it was called the Teatro del Fondo.", wiki: Teatro_del_Fondo}
+- {id: nunziatella, name: Nunziatella, osm: r5340770, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1736, now, whole]], built: "the church 1588, remodelled by Ferdinando Sanfelice in 1736, the military school from 1787",
+   text: "The military school founded by Ferdinand IV in 1787, in a red building on Pizzofalcone. It still trains young people for the officer corps.", wiki: Nunziatella_Military_School}
+- {id: serra-cassano, name: Palazzo Serra di Cassano, osm: r5340246, turn: 342, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1730, now, whole]], built: "about 1725 to 1730, by Ferdinando Sanfelice",
+   text: "A palace with a great double stair. Its main gate has been shut since 1799, when a son of the house was hanged for the Parthenopean Republic.", wiki: Palazzo_Serra_di_Cassano}
+- {id: sanfelice, name: Palazzo Sanfelice, osm: r2891783, turn: 157, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1728, now, whole]], built: "1724 to 1728",
+   text: "The architect Ferdinando Sanfelice built it for himself, with one of his open stairs, in the Sanità.", wiki: "Palazzo_San_Felice,_Naples"}
+- {id: doria-angri, name: Palazzo Doria d'Angri, osm: r2439646, turn: 247, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1778, now, whole]], built: "begun by Luigi Vanvitelli, finished by his son Carlo in about 1778",
+   text: "A palace on the Via Toledo. Garibaldi spoke from its balcony when he entered Naples in 1860.", wiki: Palazzo_Doria_d'Angri}
+- {id: portici, name: Royal Palace of Portici, osm: r10152793, turn: 237, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1742, now, whole]], built: "1738 to 1742",
+   text: "The summer palace of Charles of Bourbon at the foot of Vesuvius. The first finds of Herculaneum were shown here. It now holds the university's school of agriculture.", wiki: Royal_Palace_of_Portici}
+- {id: vigliena, name: Forte di Vigliena, at: [40.83776, 14.29645], turn: 215, rank: 4, evidence: excavated,
+   shape: {kind: fort, wall: 7, towers: [[40.83800, 14.29600, 8, 8], [40.83800, 14.29690, 8, 8], [40.83750, 14.29690, 8, 8], [40.83750, 14.29600, 8, 8]]},
+   phases: [[1706, 1799, whole], [1799, now, ruin]], built: "1702 to 1706",
+   text: "A small fort on the coast east of the city, destroyed in 1799 in the fighting between the royalists and the Parthenopean Republic.", wiki: Naples}
+- {id: san-francesco-paola, name: San Francesco di Paola, at: [40.83570, 14.24710], turn: 72, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 56, depth: 56, height: 22, porticos: 1, colour: white, curve: 84, dome: {diameter: 34, top: 53, surface: lead}, corners: {diameter: 10, top: 30, surface: lead}},
+   phases: [[1846, now, whole]], built: "1816 to 1846, by Pietro Bianchi",
+   text: "A church modelled on the Pantheon in Rome. Joachim Murat planned the square and its colonnades in honour of Napoleon, and Ferdinand I finished the building as a church after 1815.", wiki: "San_Francesco_di_Paola,_Naples"}
+- {id: floridiana, name: Villa Floridiana, osm: w36769618, turn: 166, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: flat}, phases: [[1819, now, whole]], built: "1817 to 1819, by Antonio Niccolini",
+   text: "A villa in a park on the Vomero, where Ferdinand I housed Lucia Migliaccio, duchess of Floridia, whom he married in 1814. It holds the national museum of ceramics.", wiki: Villa_Floridiana}
+- {id: pignatelli, name: Villa Pignatelli, osm: w79246694, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat}, phases: [[1826, now, whole]], built: "1826, by Pietro Valente for Ferdinand Acton",
+   text: "A neoclassical villa with Doric columns on the Riviera di Chiaia, later of the Rothschilds and the Pignatelli.", wiki: Villa_Pignatelli}
+- {id: osservatorio, name: Capodimonte Observatory, osm: w155968528, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 8, top: 22, surface: lead}]}, phases: [[1819, now, whole]], built: "1812 to 1819",
+   text: "The observatory of the kingdom on the hill of Miradois, among the first in Italy.", wiki: Astronomical_Observatory_of_Capodimonte}
+- {id: palazzo-san-giacomo, name: Palazzo San Giacomo, osm: r3346542, turn: 279, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1825, now, whole]], built: "1819 to 1825",
+   text: "Built for the ministries of the kingdom. It is now the city hall.", wiki: "Palazzo_San_Giacomo,_Naples"}
+- {id: pietrarsa, name: Pietrarsa Works, at: [40.82200, 14.32019], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 140, depth: 60, height: 12, spans: 3, face: brick}, phases: [[1840, now, whole]], built: "1840, a museum since 1989",
+   text: "The works that Ferdinand II founded to build locomotives, beside the first railway of Italy, from Naples to Portici, opened in 1839.", wiki: National_Railway_Museum_of_Pietrarsa}
+
+# The Kingdom of Italy and the Risanamento
+- {id: stazione-zoologica, name: Stazione Zoologica, osm: w79268408, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat}, phases: [[1874, now, whole]], built: "1872 to 1874",
+   text: "A laboratory of marine biology with a public aquarium, founded by Anton Dohrn in the Villa Comunale.", wiki: Stazione_Zoologica_Anton_Dohrn}
+- {id: galleria, name: Galleria Umberto I, osm: w242286729, turn: 144, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 36, top: 57, surface: lead}]},
+   phases: [[1890, now, whole]], built: "1887 to 1890",
+   text: "A covered arcade of shops under glass and iron, by Emanuele Rocco, built in the rebuilding of Naples called the Risanamento. Its dome rises 57 metres.", wiki: Galleria_Umberto_I}
+- {id: borsa, name: Palazzo della Borsa, osm: r3507733, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1895, now, whole]], built: "1895",
+   text: "The stock exchange of the Risanamento on Piazza Bovio, built over the chapel of Sant'Aspreno.", wiki: Naples}
+- {id: universita, name: University of Naples, osm: w184008159, turn: 157, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat}, phases: [[1908, now, whole]], built: "1897 to 1908",
+   text: "The main building of the university that Frederick II founded in 1224, the oldest state university in the world. Its front faces the Corso Umberto.", wiki: University_of_Naples_Federico_II}
+- {id: stazione-centrale, name: Napoli Centrale, osm: w334344034, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat},
+   phases: [[1867, 1955, whole, {kind: hall, width: 120, depth: 60, height: 18, face: columns}], [1960, now, whole]], built: "the old station 1867, the new one designed in 1954 and finished in 1960",
+   text: "The main station on Piazza Garibaldi, rebuilt on the site of the old one to a design by Pier Luigi Nervi and others.", wiki: Napoli_Centrale_railway_station}
+- {id: garibaldi, name: Statue of Garibaldi, at: [40.85250, 14.26820], turn: 260, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[1904, now, whole]], built: "1904",
+   text: "Giuseppe Garibaldi on a high base at the west end of the square that bears his name. He came into Naples by train on 7 September 1860.", wiki: "Piazza_Garibaldi,_Naples"}
+- {id: buon-consiglio, name: Incoronata Madre del Buon Consiglio, osm: w209119070, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles, domes: [{at: [0, 15], diameter: 22, top: 60, surface: lead}]}, phases: [[1960, now, whole]], built: "1920 to 1960",
+   text: "A basilica below Capodimonte built after the model of St Peter's in Rome, with a large dome.", wiki: Madre_del_Buon_Consiglio}
+- {id: collana, name: Stadio Arturo Collana, osm: w22790864, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 179, width: 146, height: 12, field: [105, 68]}, phases: [[1929, now, whole]], built: "1929",
+   text: "The stadium of the Vomero, where the football club of Naples played before the San Paolo.", wiki: Stadio_Arturo_Collana}
+- {id: poste, name: Palazzo delle Poste, osm: r3360038, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1936, now, whole]], built: "1928 to 1936, by Giuseppe Vaccaro and Gino Franzi",
+   text: "A post office of the 1930s in the Rationalist style on Piazza Matteotti, built where the houses of San Giuseppe-Carità were pulled down in 1930.", wiki: "Palazzo_delle_Poste,_Naples"}
+- {id: stazione-marittima, name: Stazione Marittima, osm: r13159059, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1936, now, whole]], built: "1934 to 1936",
+   text: "The terminal for passenger ships on the Molo Angioino, from which emigrants left for the Americas.", wiki: Port_of_Naples}
+- {id: torre-nazioni, name: Torre delle Nazioni, osm: w225545116, turn: 344, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 24, height: 40, stone: true}, phases: [[1940, now, whole]], built: "1939 to 1940",
+   text: "The tower of the Mostra d'Oltremare, a fair of Italy's colonies that opened in May 1940, a month before Italy entered the war.", wiki: Mostra_d'Oltremare}
+- {id: arena-flegrea, name: Arena Flegrea, osm: w224290082, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: cavea, diameter: 120, height: 18, orchestra: 30, angle: 180, stage: [50, 20, 15]}, phases: [[1940, now, whole]], built: "1940, rebuilt 2001",
+   text: "An open theatre of the Mostra d'Oltremare for some 6,000 people.", wiki: Mostra_d'Oltremare}
+- {id: bagnoli, name: Steelworks of Bagnoli, at: [40.80900, 14.16900], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 120, depth: 420, height: 25, spans: 4, face: brick},
+   phases: [[1910, 1993, whole]], built: "1906 to 1910, closed in 1992",
+   text: "The steelworks of Ilva, later Italsider, which filled the bay of Bagnoli with slag and gave work to thousands until it closed in 1992. Most of it has been taken down.", wiki: Bagnoli}
+
+# After the war
+- {id: maradona, name: Stadio Diego Armando Maradona, osm: w22790881, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 288, width: 224, height: 34, field: [105, 68], roof: true},
+   phases: [[1959, 1989, whole, {kind: stadium, length: 288, width: 224, height: 26, field: [105, 68]}], [1990, now, whole]], built: "1959, rebuilt with a roof for the World Cup of 1990",
+   earlier: [Stadio San Paolo, 2020],
+   text: "The stadium of Fuorigrotta, named after the Argentinian footballer after his death in 2020. With him, Napoli won its first two Italian league titles.", wiki: Stadio_Diego_Armando_Maradona}
+- {id: vela, name: Vela B, osm: w258406956, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: stepped, width: 117, depth: 34, height: 45, steps: 7}, phases: [[1975, now, whole]], built: "1962 to 1975, by Franz Di Salvo",
+   text: "One of the Vele of Scampia, great blocks of flats shaped like sails, planned as a model of public housing. They came to stand for poverty and crime, and most have been taken down.", wiki: Scampia}
+- {id: enel, name: Torre ENEL, osm: w332174790, turn: 122, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 60, depth: 21, height: 123, form: blade}, phases: [[1994, now, whole]], built: "1994",
+   text: "One of the two tallest towers of the Centro Direzionale, the business quarter planned by Kenzo Tange east of the station.", wiki: Centro_direzionale_di_Napoli}
+- {id: telecom, name: Torre Telecom, osm: w333561255, turn: 173, rank: 4, evidence: standing,
+   shape: {kind: skyscraper, width: 59, depth: 20, height: 118, form: blade}, phases: [[1995, now, whole]], built: "1995",
+   text: "A tower of glass in the Centro Direzionale.", wiki: Centro_direzionale_di_Napoli}

@@ -1,0 +1,326 @@
+# Where New Orleans was built up and when, the camps before it, the canals that were dug and filled, the lake before
+# the lakefront was won from it, the water of 2005, squares, walls and the villages around. Places are latitude and
+# longitude. Everything here is drawn by hand from general knowledge of published maps, from today's streets and from the
+# height of the ground, and is approximate.
+
+# Parts of the city where today's buildings without a year of their own take one by rule (modern.py), in this order.
+zones:
+  # The Vieux Carré of 1721, from Canal Street to Esplanade Avenue and from the river to Rampart Street.
+  quarter: &quarter [[29.95034, -90.06475], [29.96077, -90.05537], [29.96610, -90.06354], [29.95567, -90.07292]]
+  # The Faubourg Marigny, laid out in 1805 and 1806 between Esplanade Avenue and Press Street.
+  marigny: &marigny [[29.96130, -90.05560], [29.96210, -90.05800], [29.96610, -90.06354], [29.96855, -90.04720], [29.96350, -90.04620]]
+  # The Faubourg Tremé behind Rampart Street, sold in lots from 1810.
+  # The Iberville housing, on the ground of Storyville between Canal and St. Louis Streets, is left out.
+  treme: &treme [[29.95890, -90.06985], [29.96610, -90.06354], [29.96940, -90.06860], [29.96230, -90.07495]]
+  # The Faubourg Ste Marie of 1788, the American sector above Canal Street, now the Central Business District and the
+  # Warehouse District.
+  cbd: &cbd [[29.95100, -90.06380], [29.95580, -90.07300], [29.95030, -90.08540], [29.94360, -90.07290], [29.94050, -90.06400]]
+  # The Lower Garden District, the faubourgs laid out on the plantations above Howard Avenue from 1806.
+  lowergarden: &lowergarden [[29.94360, -90.07290], [29.94050, -90.06400], [29.92330, -90.07000], [29.92960, -90.07670], [29.93410, -90.08060]]
+  # The City of Lafayette of 1833, the Garden District and the Irish Channel, to Louisiana Avenue.
+  garden: &garden [[29.93410, -90.08060], [29.92330, -90.07000], [29.91800, -90.08500], [29.92830, -90.09140]]
+  # Bywater and the faubourgs below Press Street, to Poland Avenue.
+  bywater: &bywater [[29.96350, -90.04620], [29.96855, -90.04720], [29.96480, -90.03140], [29.96050, -90.03100]]
+  # Algiers Point across the river.
+  algiers: &algiers [[29.95600, -90.05800], [29.95800, -90.04700], [29.95300, -90.04300], [29.94700, -90.04700], [29.94700, -90.05600]]
+
+# Camps of the peoples who used the portage between the river and Bayou St. John, with the share of their lots that was
+# built on in each year. Where they stood is not known; these places are guesses near the ends of the portage.
+early:
+  - name: Camp at the head of Bayou St. John
+    lot: 420
+    levels: [[1500, 0.06], [1600, 0.08], [1700, 0.06], [1720, 0.02], [1740, 0]]
+    area: [[29.97980, -90.08800], [29.98100, -90.08560], [29.97800, -90.08420], [29.97680, -90.08650]]
+  - name: Camp at the mouth of Bayou St. John
+    lot: 420
+    levels: [[1500, 0.05], [1650, 0.06], [1700, 0.04], [1730, 0]]
+    area: [[30.02080, -90.09000], [30.02150, -90.08780], [30.01950, -90.08700], [30.01880, -90.08920]]
+  - name: Landing at the river end of the portage
+    lot: 420
+    levels: [[1500, 0.03], [1650, 0.04], [1700, 0.04], [1718, 0]]
+    area: [[29.95850, -90.06100], [29.96050, -90.05950], [29.96200, -90.06200], [29.96000, -90.06350]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside. Before the drainage of the back
+# swamp a town reached only ground above `above` metres, in today's heights, which follow the natural levees of the
+# river and the ridges; the drained land has sunk since, so the limit lies below today's sea.
+growth:
+  # The first clearing of 1718 by the river, where Bienville's men put up huts of palmetto and boards.
+  - year: 1719
+    above: 0.0
+    areas: [[[29.95580, -90.06420], [29.95834, -90.06135], [29.95903, -90.06238], [29.95640, -90.06520]]]
+  - year: 1722
+    above: 0.0
+    areas: [[[29.95341, -90.06350], [29.95894, -90.05853], [29.96204, -90.06328], [29.95651, -90.06825]]]
+  - year: 1731
+    above: 0.0
+    areas: [[[29.95183, -90.06492], [29.96013, -90.05746], [29.96385, -90.06316], [29.95555, -90.07062]]]
+  - year: 1760
+    above: 0.0
+    areas: [[[29.95104, -90.06563], [29.96131, -90.05640], [29.96565, -90.06305], [29.95538, -90.07228]]]
+  - year: 1788
+    above: 0.0
+    areas: [[[29.95104, -90.06563], [29.96131, -90.05640], [29.96608, -90.06371], [29.95581, -90.07294]],
+            # Houses along Bayou Road, the portage path.
+            [[29.96650, -90.06500], [29.97000, -90.06950], [29.97450, -90.07600], [29.97350, -90.07700], [29.96900, -90.07100], [29.96600, -90.06650]]]
+  - year: 1803
+    above: -0.2
+    areas: [[[29.95120, -90.06400], [29.95410, -90.07030], [29.95000, -90.07180], [29.94700, -90.06400]]]
+  - year: 1815
+    above: -0.3
+    areas: [[[29.95120, -90.06400], [29.95580, -90.07270], [29.95060, -90.07490], [29.94370, -90.07280], [29.94050, -90.06400]],
+            *marigny,
+            [[29.95890, -90.06980], [29.96600, -90.06360], [29.96940, -90.06860], [29.96220, -90.07480]]]
+  - year: 1830
+    above: -0.3
+    areas: [[[29.94370, -90.07280], [29.94050, -90.06400], [29.92330, -90.06900], [29.92960, -90.07670], [29.93410, -90.08060]],
+            *bywater,
+            [[29.96940, -90.06860], [29.97400, -90.07400], [29.97750, -90.08000], [29.97450, -90.08150], [29.97050, -90.07400]],
+            [[29.95580, -90.07270], [29.95900, -90.07800], [29.95030, -90.08540], [29.94370, -90.07280]]]
+  - year: 1850
+    above: -0.5
+    areas: [[[29.93410, -90.08060], [29.92330, -90.06900], [29.91700, -90.08300], [29.92830, -90.09140]],
+            [[29.93410, -90.08060], [29.94500, -90.09000], [29.93700, -90.09600], [29.92830, -90.09140]],
+            [[29.96600, -90.06360], [29.96940, -90.06860], [29.97340, -90.05720], [29.96855, -90.04720]],
+            [[29.96220, -90.07480], [29.96940, -90.06860], [29.97600, -90.07820], [29.97070, -90.08280], [29.96560, -90.08720], [29.95900, -90.07800]],
+            [[29.95600, -90.05900], [29.95800, -90.04700], [29.95300, -90.04300], [29.94700, -90.04700], [29.94700, -90.05700]],
+            [[29.95890, -90.06985], [29.96230, -90.07495], [29.96000, -90.07800], [29.95650, -90.07600], [29.95500, -90.07050]]]
+  - year: 1870
+    above: -0.9
+    areas: [[[29.91700, -90.08300], [29.92830, -90.09140], [29.92640, -90.10210], [29.91300, -90.10000]],
+            [[29.92830, -90.09140], [29.93700, -90.09600], [29.93700, -90.10500], [29.92640, -90.10210]],
+            [[29.97600, -90.07820], [29.98350, -90.08900], [29.98000, -90.09100], [29.97300, -90.08300]],
+            [[29.96855, -90.04720], [29.97340, -90.05720], [29.97800, -90.05000], [29.97200, -90.03300], [29.96480, -90.03140]],
+            [[29.94700, -90.04700], [29.95300, -90.04300], [29.94500, -90.03300], [29.93800, -90.04200], [29.94000, -90.05300]]]
+  - year: 1895
+    above: -1.0
+    areas: [[[29.91300, -90.10000], [29.92640, -90.10210], [29.92850, -90.11300], [29.93500, -90.12500], [29.93500, -90.13300], [29.92000, -90.13300], [29.91300, -90.11500]],
+            [[29.93500, -90.12500], [29.94500, -90.12500], [29.95300, -90.13300], [29.94500, -90.14000], [29.93500, -90.13600]],
+            [[29.96050, -90.03100], [29.96480, -90.03140], [29.96500, -90.02000], [29.96200, -90.00700], [29.95800, -90.00800], [29.95900, -90.02500]],
+            [[29.96560, -90.08720], [29.97070, -90.08280], [29.97900, -90.09300], [29.97400, -90.09900]],
+            [[29.93800, -90.04200], [29.94500, -90.03300], [29.93500, -90.02300], [29.92800, -90.03500]]]
+  - year: 1915
+    above: -1.6
+    areas: [[[29.96560, -90.08720], [29.97400, -90.09900], [29.98180, -90.11130], [29.97600, -90.11500], [29.96000, -90.09500]],
+            [[29.93700, -90.09600], [29.94500, -90.09000], [29.95500, -90.10500], [29.94500, -90.12000], [29.93500, -90.12500], [29.92850, -90.11300]],
+            [[29.99500, -90.05500], [29.99900, -90.04000], [29.99300, -90.03900], [29.98900, -90.05300]],
+            # The Upper Ninth Ward between St. Claude Avenue, Florida Avenue and the canal.
+            [[29.96600, -90.04700], [29.97400, -90.05600], [29.98000, -90.04200], [29.97900, -90.03100], [29.97200, -90.02900], [29.96550, -90.03000]],
+            [[29.96500, -90.02700], [29.96900, -90.02300], [29.96600, -90.00700], [29.96200, -90.00700]]]
+  - year: 1930
+    above: -2.2
+    areas: [[[29.96000, -90.09500], [29.97600, -90.11500], [29.96000, -90.12500], [29.94500, -90.12000], [29.95500, -90.10500]],
+            [[29.97300, -90.08300], [29.98500, -90.09500], [29.98180, -90.11130], [29.97400, -90.09900]],
+            [[29.98200, -90.06500], [29.98900, -90.05300], [29.99300, -90.03900], [29.98500, -90.03300], [29.97800, -90.05000]],
+            [[29.98000, -90.04200], [29.98500, -90.04500], [29.98800, -90.03500], [29.97900, -90.03100]],
+            [[29.96900, -90.02300], [29.97800, -90.01700], [29.97200, -90.00300], [29.96600, -90.00700]],
+            [[29.97500, -90.12000], [29.98800, -90.14000], [29.98000, -90.15000], [29.97000, -90.13000]],
+            [[29.99500, -90.11600], [30.00500, -90.11000], [30.00700, -90.12000], [29.99800, -90.12200]],
+            [[29.96000, -90.00500], [29.95700, -89.98500], [29.95000, -89.98200], [29.95300, -90.00500]]]
+  - year: 1950
+    areas: [[[29.99000, -90.12300], [30.02000, -90.12100], [30.02100, -90.09200], [29.99500, -90.09600]],
+            [[30.02000, -90.11000], [30.03000, -90.10500], [30.02900, -90.07000], [30.02200, -90.07000]],
+            [[29.99500, -90.09000], [30.02500, -90.08000], [30.02600, -90.04000], [29.99500, -90.03500], [29.98500, -90.05000]],
+            [[29.97000, -90.13000], [30.01500, -90.13000], [30.01500, -90.17000], [29.97500, -90.17000]],
+            [[29.95300, -90.00500], [29.95000, -89.98200], [29.94500, -89.96000], [29.93800, -89.96500], [29.94500, -90.00000]],
+            [[29.93500, -90.03500], [29.92800, -90.02000], [29.91000, -90.03500], [29.91500, -90.05000]],
+            [[29.92000, -90.06000], [29.90500, -90.04500], [29.89500, -90.06500], [29.90500, -90.08000]]]
+  - year: 1965
+    areas: [[[29.99500, -90.03500], [30.02600, -90.04000], [30.03000, -90.02500], [30.00500, -90.02000]],
+            [[29.97200, -90.00300], [29.98500, -90.00500], [29.98000, -89.97000], [29.96500, -89.96500], [29.95700, -89.98500]],
+            [[30.01500, -90.17000], [30.01500, -90.19000], [29.98000, -90.19000], [29.97500, -90.17000]],
+            [[29.91000, -90.03500], [29.92800, -90.02000], [29.91000, -90.00500], [29.89500, -90.02000]],
+            [[29.90500, -90.08000], [29.89500, -90.06500], [29.87500, -90.08500], [29.88500, -90.11000]],
+            [[30.01000, -89.99500], [30.04000, -89.98000], [30.03500, -89.95500], [30.00800, -89.97000]]]
+
+# Areas where a fire ended most houses at once. Most of an area was built again within `until`, and `rebuilt` is the
+# share of lots that were. The Good Friday fire of 21 March 1788 burned 856 buildings, and the fire of 8 December 1794
+# another 212. The areas are estimates.
+fires:
+  - {year: 1788, until: 1795, rebuilt: 0.9, area: [[29.95262, -90.06421], [29.95855, -90.05888], [29.96320, -90.06601], [29.95727, -90.07133]]}
+  - {year: 1794, until: 1800, rebuilt: 0.9, area: [[29.95183, -90.06492], [29.95578, -90.06137], [29.95888, -90.06612], [29.95493, -90.06967]]}
+
+# Villages and settlements outside the town, with the share of their lots built on in each year, until the city
+# swallowed them.
+villages:
+  - {name: Bayou St. John, at: [29.98100, -90.08700], radius: 380, levels: [[1708, 0], [1730, 0.08], [1780, 0.15], [1830, 0.25], [1880, 0]]}
+  - {name: Spanish Fort, at: [30.02150, -90.08800], radius: 150, levels: [[1720, 0], [1730, 0.08], [1800, 0.12], [1880, 0.3], [1928, 0]]}
+  - {name: Gentilly, at: [29.99200, -90.05800], radius: 300, levels: [[1730, 0], [1760, 0.08], [1850, 0.15], [1910, 0]]}
+  - {name: Algiers, at: [29.95200, -90.05200], radius: 380, levels: [[1720, 0], [1740, 0.05], [1800, 0.12], [1830, 0.25], [1850, 0]]}
+  - {name: McDonoghville, at: [29.93300, -90.04700], radius: 330, levels: [[1815, 0], [1830, 0.2], [1880, 0.35], [1930, 0]]}
+  - {name: Gretna, at: [29.91450, -90.05400], radius: 480, levels: [[1836, 0], [1850, 0.25], [1880, 0.4], [1915, 0.5], [1950, 0]]}
+  - {name: Carrollton, at: [29.94300, -90.13000], radius: 450, levels: [[1833, 0], [1840, 0.25], [1870, 0.4], [1895, 0]]}
+  - {name: Milneburg, at: [30.02950, -90.05500], radius: 230, levels: [[1831, 0], [1840, 0.3], [1900, 0.4], [1930, 0]]}
+  - {name: West End, at: [30.02000, -90.11650], radius: 140, levels: [[1870, 0], [1880, 0.3], [1920, 0.25], [1950, 0]]}
+  - {name: Metairie Ridge, at: [29.98000, -90.13500], radius: 450, levels: [[1720, 0], [1800, 0.06], [1880, 0.15], [1930, 0]]}
+  - {name: Arabi, at: [29.95700, -90.00100], radius: 330, levels: [[1830, 0], [1850, 0.15], [1900, 0.3], [1930, 0]]}
+  - {name: Chalmette, at: [29.94600, -89.97200], radius: 400, levels: [[1830, 0], [1880, 0.1], [1920, 0.25], [1950, 0]]}
+
+# Waters of earlier ages. Each piece of land in `fills` was water until its year, from `from` if given: the shallows of
+# Lake Pontchartrain that were filled for the lakefront and the airport, the batture that grew in front of the levee, and
+# the navigation canals that were filled in the 20th century. `dug` are waters of today that were dug later, with the
+# year from which they held water: an area of the map (`osm`) or its lines as wide as `width`. The areas are estimates.
+fills:
+  # The levee first ran along today's Decatur Street, and the bank built out in front of it.
+  - {name: The batture before the Quarter, year: 1800, area: [[29.95184, -90.06693], [29.96184, -90.05788], [29.95900, -90.05300], [29.94800, -90.06400]]}
+  # The Orleans Levee Board's seawall and fill of 1926 to 1934 moved the shore of Lake Pontchartrain out by about a kilometre.
+  - {name: The lakefront, year: 1934, area: [[30.02050, -90.12300], [30.02080, -90.11500], [30.02100, -90.10500], [30.02150, -90.09500], [30.02200, -90.08800],
+                                                [30.02200, -90.07500], [30.02450, -90.06500], [30.02550, -90.05500], [30.02600, -90.04500], [30.02300, -90.03500],
+                                                [30.02250, -90.03100], [30.06000, -90.03100], [30.06000, -90.12300]]}
+  # The airport on its peninsula of fill east of the Industrial Canal, opened in 1934.
+  - {name: Shushan Airport, year: 1934, area: [[30.03000, -90.03000], [30.03200, -90.01500], [30.06000, -90.01500], [30.06000, -90.03000]]}
+  # The Carondelet Canal from the Old Basin behind the Quarter to Bayou St. John, dug in 1794 and filled in the 1920s and 1930s.
+  - {name: Carondelet Canal, from: 1794, year: 1927, width: 24,
+     line: [[29.96150, -90.07080], [29.96196, -90.07232], [29.96308, -90.07427], [29.96449, -90.07680], [29.96540, -90.07932], [29.96712, -90.08188], [29.96888, -90.08448],
+            [29.97082, -90.08799]]}
+  - {name: The Old Basin, from: 1794, year: 1927, area: [[29.96080, -90.07020], [29.96170, -90.06950], [29.96230, -90.07060], [29.96140, -90.07140]]}
+  # The New Basin Canal from the basin by Howard Avenue to the lake at West End, dug from 1832 and filled from 1937.
+  - {name: New Basin Canal, from: 1838, year: 1950, width: 24,
+     line: [[29.94700, -90.07550], [29.94520, -90.07877], [29.94685, -90.08166], [29.94939, -90.08448], [29.95163, -90.08572], [29.96000, -90.09600], [29.97000, -90.10750],
+            [29.97850, -90.11380], [29.99000, -90.11600], [30.00000, -90.11600], [30.01000, -90.11520], [30.02100, -90.11450]]}
+  - {name: The New Basin, from: 1838, year: 1950, area: [[29.94640, -90.07440], [29.94760, -90.07370], [29.94820, -90.07520], [29.94700, -90.07600]]}
+dug:
+  # The Inner Harbor Navigation Canal, opened in 1923.
+  - {name: Industrial Canal, from: 1923, lines: [w163762069, w163762070, w164030719, w164030720], width: 220}
+  # The Gulf Intracoastal Waterway east of the Industrial Canal, and the Mississippi River Gulf Outlet that shares it.
+  - {name: Gulf Intracoastal Waterway, from: 1944, lines: [w163762057, w163762084, w163762085], width: 300}
+  # The outfall canals that carry the pumped rain to the lake.
+  - {name: 17th Street Canal, from: 1858, osm: [w28306271, w986140423]}
+  - {name: London Avenue Canal, from: 1838, osm: [w987084129]}
+  - {name: Orleans Avenue Canal, from: 1838, osm: [w365269822]}
+  - {name: Harvey Canal, from: 1907, osm: [r8197895]}
+  # Ponds dug for the subdivisions of New Orleans East.
+  - {name: Lake Barrington, from: 1970, osm: [w43357355]}
+  - {name: Lagoon Number 2, from: 1970, osm: [w33798141]}
+  # The cypress swamp of the Central Wetlands died after salt water came up the outlet in the 1960s, and is open water today.
+  - {name: Central Wetlands, from: 1970, osm: [r306534, w43343279, r14245691]}
+  # The forebay of the Industrial Canal's lock, which the map has as part of the river.
+  - {name: Industrial Canal lock, from: 1923, area: [[29.95860, -90.03050], [29.96520, -90.02850], [29.96500, -90.02650], [29.95840, -90.02820]]}
+  # A slip off the river and ponds dug at Chalmette, estimated.
+  - {name: Chalmette slip and ponds, from: 1951, osm: [w46298307, w43304201, w43442786]}
+
+# The water of the flood after Hurricane Katrina in 2005: in each basin, the ground below `level` metres, in today's
+# heights. The basins are drawn between the levees; the levels are estimates of where the water stood in the first days.
+floods:
+  - name: The bowl of the city between the 17th Street Canal and the Industrial Canal
+    year: 2005
+    level: 0.3
+    area: [[30.02300, -90.12280], [30.02800, -90.07000], [30.02700, -90.03200], [29.96600, -90.02900], [29.96200, -90.05600], [29.95400, -90.07000], [29.94200, -90.06600],
+           [29.92200, -90.07000], [29.91400, -90.10000], [29.92000, -90.13000], [29.95000, -90.12700], [29.98000, -90.12300]]
+  - name: New Orleans East
+    year: 2005
+    level: 0.5
+    area: [[30.03500, -90.03000], [30.07500, -90.03000], [30.07500, -89.91500], [30.01000, -89.91500], [30.00500, -89.97000], [30.00300, -90.02700]]
+  - name: The Lower Ninth Ward and St. Bernard
+    year: 2005
+    level: 1.0
+    area: [[29.99600, -90.02500], [29.99300, -89.99000], [29.97500, -89.95000], [29.95500, -89.91500], [29.94000, -89.91500], [29.93500, -89.96000], [29.95500, -90.00800],
+           [29.95900, -90.02500]]
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Place d'Armes, from: 1721, to: now, area: [[29.95685, -90.06285], [29.95751, -90.06225], [29.95798, -90.06297], [29.95732, -90.06357]]}
+  - {name: Congo Square, from: 1786, to: now, area: [[29.96095, -90.06880], [29.96150, -90.06830], [29.96200, -90.06905], [29.96145, -90.06955]]}
+  - {name: Lafayette Square, from: 1788, to: now, area: [[29.94780, -90.07010], [29.94850, -90.06950], [29.94900, -90.07040], [29.94830, -90.07100]]}
+  - {name: Washington Square, from: 1808, to: now, area: [[29.96400, -90.05780], [29.96470, -90.05700], [29.96530, -90.05790], [29.96460, -90.05870]]}
+  - {name: Coliseum Square, from: 1806, to: now, area: [[29.93650, -90.07350], [29.93800, -90.07250], [29.93900, -90.07400], [29.93750, -90.07500]]}
+  - {name: Lee Circle, from: 1806, to: now, area: [[29.94280, -90.07230], [29.94320, -90.07180], [29.94370, -90.07240], [29.94330, -90.07290]]}
+
+# Grass where nobody built houses, in the years it was kept open: cemeteries, and the blocks of Tremé cleared from the
+# 1960s for Louis Armstrong Park.
+open:
+  - {name: St. Louis Cemetery No. 1, from: 1789, to: now, area: [[29.95880, -90.07130], [29.95960, -90.07060], [29.96010, -90.07150], [29.95930, -90.07230]]}
+  - {name: Lafayette Cemetery No. 1, from: 1833, to: now, area: [[29.92820, -90.08560], [29.92900, -90.08470], [29.92950, -90.08530], [29.92870, -90.08620]]}
+  - {name: Louis Armstrong Park, from: 1965, to: now, area: [[29.96150, -90.06960], [29.96450, -90.06640], [29.96620, -90.06870], [29.96330, -90.07170]]}
+  - {name: Chalmette Battlefield, from: 1939, to: now, area: [[29.93900, -89.99450], [29.94100, -89.98650], [29.94800, -89.98800], [29.94600, -89.99700]]}
+
+bare: []
+gardens:
+  - {name: The garden of the Ursulines, spread: 200, from: 1734, to: 1824, area: [[29.96040, -90.06010], [29.96100, -90.05950], [29.96160, -90.06040], [29.96100, -90.06100]]}
+# Gardens and orchards of the faubourgs before they filled.
+orchards: [[29.97000, -90.07500], [29.96800, -90.05000], [29.93500, -90.08500], [29.94500, -90.07800]]
+forests: []
+
+# Walls and ramparts. `points` are lines drawn by hand.
+walls:
+  # The palisade and ditch that Governor Carondelet built around the town in 1792, with five forts of earth.
+  - {name: Palisade of New Orleans, from: 1792, to: 1806, width: 6, height: 3, surface: rampart, ditch: 8,
+     points: [[29.95085, -90.06610], [29.95562, -90.07341], [29.96652, -90.06362], [29.96175, -90.05630]]}
+  - {name: Fort San Luis, from: 1792, to: 1806, width: 9, height: 4, surface: rampart,
+     points: [[29.95131, -90.06600], [29.95109, -90.06566], [29.95075, -90.06579], [29.95075, -90.06621], [29.95109, -90.06634], [29.95131, -90.06600]]}
+  - {name: Fort Borgoña, from: 1792, to: 1806, width: 9, height: 4, surface: rampart,
+     points: [[29.95611, -90.07400], [29.95589, -90.07366], [29.95555, -90.07379], [29.95555, -90.07421], [29.95589, -90.07434], [29.95611, -90.07400]]}
+  - {name: Fort San Fernando, from: 1792, to: 1806, width: 9, height: 4, surface: rampart,
+     points: [[29.96191, -90.06900], [29.96169, -90.06866], [29.96135, -90.06879], [29.96135, -90.06921], [29.96169, -90.06934], [29.96191, -90.06900]]}
+  - {name: Fort San Juan, from: 1792, to: 1806, width: 9, height: 4, surface: rampart,
+     points: [[29.96711, -90.06390], [29.96689, -90.06356], [29.96655, -90.06369], [29.96655, -90.06411], [29.96689, -90.06424], [29.96711, -90.06390]]}
+  - {name: Fort San Carlos, from: 1792, to: 1821, width: 10, height: 5, surface: rampart,
+     points: [[29.96171, -90.05780], [29.96149, -90.05746], [29.96115, -90.05759], [29.96115, -90.05801], [29.96149, -90.05814], [29.96171, -90.05780]]}
+  # Jackson's line along the Rodriguez Canal at Chalmette, from the river to the cypress swamp, built in the last days of 1814.
+  - {name: Line Jackson, from: 1814, to: 1830, width: 10, height: 2.5, surface: rampart, ditch: 6,
+     points: [[29.93920, -89.99430], [29.94400, -89.99580], [29.94900, -89.99750], [29.95250, -89.99880]]}
+aqueducts: []
+valley_bridges: []
+bridges: []
+bridge_years: {}
+
+# Streets drawn by hand. Today's streets are the map's.
+streets:
+  # The portage path along the ridge from the river to the head of Bayou St. John, later the Bayou Road.
+  - {name: The portage path, from: 1500, to: 1830, width: 4, surface: earth,
+     points: [[29.96280, -90.06100], [29.96650, -90.06500], [29.97000, -90.06950], [29.97450, -90.07600], [29.97800, -90.08200], [29.97950, -90.08650]]}
+  - {name: Gentilly Road, from: 1730, to: 1900, width: 5, surface: earth,
+     points: [[29.97950, -90.08650], [29.98300, -90.07500], [29.98900, -90.06300], [29.99500, -90.04800], [30.00200, -90.03000], [30.00700, -90.01000], [30.01200, -89.99000]]}
+  # The road along the levee upriver, Tchoupitoulas Road, and downriver towards the English Turn.
+  - {name: The road along the levee upriver, from: 1720, to: 1850, width: 6, surface: earth,
+     points: [[29.95120, -90.06450], [29.94400, -90.06700], [29.93300, -90.06650], [29.92300, -90.07100], [29.91800, -90.08500], [29.91500, -90.10000], [29.91900, -90.12000],
+              [29.93000, -90.13200]]}
+  - {name: The road along the levee downriver, from: 1720, to: 1900, width: 6, surface: earth,
+     points: [[29.96180, -90.05700], [29.96330, -90.04700], [29.96150, -90.03300], [29.95950, -90.01500], [29.95300, -90.00000], [29.94500, -89.98500], [29.94000, -89.96000]]}
+  # The Pontchartrain Railroad, the second in the country, from the river along Elysian Fields to Milneburg on the lake.
+  - {name: Pontchartrain Railroad, from: 1831, to: 1932, width: 5, surface: rail,
+     points: [[29.96361, -90.05645], [29.97340, -90.05720], [29.98500, -90.05800], [29.99960, -90.05920], [30.01500, -90.06000], [30.02500, -90.06120], [30.03100, -90.05800]]}
+opened: []
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Lake Pontchartrain, at: [30.05500, -90.08000], kind: water, from: 1500, to: now}
+  - {name: Mississippi River, at: [29.95500, -90.05800], kind: water, from: 1500, to: now}
+  - {name: Mississippi River, at: [29.91600, -90.11000], kind: water, from: 1500, to: now}
+  - {name: Bayou St. John, at: [29.99500, -90.08600], kind: water, from: 1500, to: now}
+  - {name: Industrial Canal, at: [29.99000, -90.02800], kind: water, from: 1923, to: now}
+  - {name: Carondelet Canal, at: [29.96600, -90.08000], kind: water, from: 1794, to: 1927}
+  - {name: New Basin Canal, at: [29.98500, -90.11600], kind: water, from: 1838, to: 1950}
+  - {name: Metairie Ridge, at: [29.98000, -90.13500], kind: hill, from: 1500, to: 1920}
+  - {name: Gentilly Ridge, at: [29.99300, -90.05000], kind: hill, from: 1500, to: 1920}
+  - {name: Esplanade Ridge, at: [29.97300, -90.07500], kind: hill, from: 1500, to: 1850}
+  - {name: Back swamp, at: [29.98500, -90.10000], kind: quarter, from: 1500, to: 1915}
+  - {name: Back swamp, at: [29.94500, -90.10500], kind: quarter, from: 1500, to: 1900}
+  - {name: New Orleans, at: [29.95800, -90.06400], kind: quarter, from: 1718, to: 1803}
+  - {name: Vieux Carré, at: [29.95800, -90.06400], kind: quarter, from: 1803, to: now}
+  - {name: Faubourg Ste. Marie, at: [29.94900, -90.06900], kind: quarter, from: 1788, to: 1850}
+  - {name: Central Business District, at: [29.94900, -90.07200], kind: quarter, from: 1850, to: now}
+  - {name: Faubourg Marigny, at: [29.96500, -90.05300], kind: quarter, from: 1806, to: now}
+  - {name: Tremé, at: [29.96500, -90.07200], kind: quarter, from: 1810, to: now}
+  - {name: Storyville, at: [29.95950, -90.07550], kind: quarter, from: 1897, to: 1917}
+  - {name: Lower Garden District, at: [29.93500, -90.07200], kind: quarter, from: 1830, to: now}
+  - {name: Garden District, at: [29.92900, -90.08500], kind: quarter, from: 1833, to: now}
+  - {name: Irish Channel, at: [29.92300, -90.07800], kind: quarter, from: 1840, to: now}
+  - {name: Uptown, at: [29.92700, -90.10500], kind: quarter, from: 1870, to: now}
+  - {name: Carrollton, at: [29.94300, -90.13000], kind: quarter, from: 1833, to: now}
+  - {name: Bywater, at: [29.96400, -90.04000], kind: quarter, from: 1830, to: now}
+  - {name: Holy Cross, at: [29.96100, -90.01700], kind: quarter, from: 1880, to: now}
+  - {name: Lower Ninth Ward, at: [29.97100, -90.01500], kind: quarter, from: 1900, to: now}
+  - {name: Mid-City, at: [29.97000, -90.09800], kind: quarter, from: 1915, to: now}
+  - {name: Broadmoor, at: [29.94800, -90.10500], kind: quarter, from: 1920, to: now}
+  - {name: Lakeview, at: [30.00700, -90.10800], kind: quarter, from: 1920, to: now}
+  - {name: Gentilly, at: [30.00500, -90.06000], kind: quarter, from: 1909, to: now}
+  - {name: Bayou St. John, at: [29.98100, -90.08700], kind: quarter, from: 1708, to: now}
+  - {name: Milneburg, at: [30.02950, -90.05500], kind: quarter, from: 1831, to: 1932}
+  - {name: City Park, at: [29.99600, -90.09700], kind: quarter, from: 1854, to: now}
+  - {name: Algiers, at: [29.95000, -90.05000], kind: quarter, from: 1719, to: now}
+  - {name: Gretna, at: [29.91450, -90.05400], kind: quarter, from: 1836, to: now}
+  - {name: Metairie, at: [29.99500, -90.15500], kind: quarter, from: 1920, to: now}
+  - {name: Arabi, at: [29.95700, -90.00100], kind: quarter, from: 1830, to: now}
+  - {name: Chalmette, at: [29.94600, -89.97200], kind: quarter, from: 1815, to: now}
+  - {name: New Orleans East, at: [30.04000, -89.97000], kind: quarter, from: 1960, to: now}

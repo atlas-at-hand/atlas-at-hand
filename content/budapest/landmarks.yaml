@@ -1,0 +1,439 @@
+# The landmarks of Budapest, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The
+# keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from
+# OpenStreetMap. What is gone is placed from published plans, to about 30 metres at best. Churches have their front in
+# the west and their altar in the east, unless their outline says otherwise.
+
+# Aquincum
+- {id: military-amphitheatre, name: Military Amphitheatre of Aquincum, osm: w401835361, turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: amphitheatre, length: 131, width: 108, height: 10, arena: [90, 66], storeys: 1},
+   phases: [[145, 400, whole], [400, 1940, grass], [1940, now, ruin]], built: "about 145, for the soldiers of the legion",
+   text: "The amphitheatre of the legion's fortress, built in stone by the legion's own builders, for 10,000 to 13,000 people. Its arena of 90 by 66 metres is larger than the Colosseum's. Its walls were dug out from 1938 to 1941.",
+   wiki: hu:Aquincumi katonai amfiteátrum}
+- {id: civil-amphitheatre, name: Civil Amphitheatre of Aquincum, osm: r4212716, turn: 110, rank: 3, evidence: excavated,
+   shape: {kind: amphitheatre, length: 87, width: 76, height: 8, arena: [53, 46], storeys: 1},
+   phases: [[150, 400, whole], [400, 1880, grass], [1880, now, ruin]], built: "before 150",
+   text: "The amphitheatre of the civil town, for 6,000 to 7,000 people. Károly Torma began to dig it out in 1880. Its ruins lie across the road from the museum of Aquincum.",
+   wiki: hu:Aquincumi polgárvárosi amfiteátrum}
+- {id: principia, name: Headquarters of the Legion, at: [47.5426, 19.0408], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 90, depth: 120, height: 10, porch: 6},
+   phases: [[100, 400, whole]], built: "early 2nd century, with the stone fortress",
+   text: "The offices, shrine of the standards and hall of the legion's commander stood around a court in the middle of the fortress. Today's streets of Óbuda cover them.",
+   wiki: Aquincum}
+- {id: thermae-maiores, name: Great Baths of the Legion, osm: w373315643, turn: 104, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 60, depth: 48, height: 12},
+   phases: [[100, 350, whole], [350, 1778, grass], [1984, now, ruin]], built: "late 1st and 2nd centuries",
+   text: "The baths of the soldiers, with hot, warm and cold halls. Their remains are shown under the bridge of Flórián Square.",
+   wiki: Aquincum}
+- {id: governors-palace, name: Governor's Palace, osm: w369996829, turn: 125, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 60, depth: 72, height: 9, porch: 4, ground: grass},
+   phases: [[106, 300, whole]], built: "early 2nd century",
+   text: "When Aquincum became the capital of Lower Pannonia, the governor of the province lived in a palace on the island across from the fortress, with its own harbour. The shipyard later stood on it, and Flóris Rómer measured its walls from 1854.",
+   wiki: hu:Hadrianus-palota}
+- {id: hercules-villa, name: Hercules Villa, osm: w389092282, turn: 104, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 70, height: 6, porch: 3, ground: grass},
+   phases: [[150, 350, whole], [1960, now, ruin]], built: "2nd century, enlarged early in the 3rd",
+   text: "A large house of the military town, named after its floor mosaic of Hercules and Deianira. It was dug out in 1958.", wiki: hu:Hercules-villa}
+- {id: macellum, name: Market Hall of the Civil Town, at: [47.5648, 19.0477], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 38, height: 7, porch: 4},
+   phases: [[150, 380, whole], [1890, now, ruin]], built: "2nd century",
+   text: "The covered market of the civil town, beside its great baths and its sanctuaries. The ruins of the town are shown in the open-air museum.",
+   wiki: Aquincum_Museum}
+- {id: contra-aquincum, name: Contra Aquincum, osm: w463355897, turn: 150, rank: 2, evidence: excavated,
+   shape: {kind: fort, towers: [[47.49298, 19.05191, 10, 11], [47.49260, 19.05094, 10, 11], [47.49195, 19.05150, 10, 11], [47.49232, 19.05247, 10, 11]], wall: 8},
+   phases: [[294, 430, whole]], built: "late 3rd or early 4th century",
+   text: "A late Roman fort on the left bank, facing the legion across the river. Its walls lie under Március 15 Square, beside the Inner City Parish Church.",
+   wiki: Contra_Aquincum}
+
+# Medieval Óbuda, Pest and the islands
+- {id: obuda-castle, name: Royal Castle of Óbuda, osm: w373297155, turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 60, depth: 62, height: 12, porch: 4},
+   phases: [[1220, 1541, whole]], built: "early 13th century",
+   text: "The castle of the kings and later of the queens of Hungary in Óbuda, beside the provost's church. Its foundations lie under the houses north of Fő tér.",
+   wiki: Óbuda}
+- {id: dominican-convent, name: Dominican Convent on Margaret Island, osm: w369978616, turn: 11, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles},
+   phases: [[1255, 1541, whole], [1541, now, ruin]], built: "from about 1252, for nuns of the Order of Preachers",
+   text: "Béla IV founded the convent after the Mongol invasion, and his daughter Margaret lived and died here. The island is named after her.",
+   wiki: Margaret_Island}
+- {id: franciscan-ruins, name: Franciscan Church on Margaret Island, osm: w718193946, turn: 94, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: tiles},
+   phases: [[1290, 1541, whole], [1541, now, ruin]], built: "late 13th century",
+   text: "Walls of a Gothic church and friary. They stand in the middle of the island.", wiki: Margaret_Island}
+- {id: inner-city-parish, name: Inner City Parish Church, osm: w24321885, turn: 245, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 22, depth: 54, height: 22, towers: [48, 48]},
+   phases: [[1150, 1300, whole, {kind: church, width: 14, depth: 32, height: 12}], [1300, 1739, whole, {kind: cathedral, width: 22, depth: 54, height: 22, towers: [38, 0]}],
+            [1739, now, whole]],
+   built: "a Romanesque church of the 12th century beside the Roman fort, rebuilt in Gothic and given its Baroque front and towers in 1725 to 1739",
+   text: "The oldest church of Pest, by the Danube. Bishop Gerard is said to have been buried in its first building in 1046. Under the Ottomans it served as a mosque.",
+   wiki: Inner_City_Parish_Church_in_Pest}
+
+# Buda on Castle Hill
+- {id: matthias-church, name: Matthias Church, osm: w37135081, turn: 247, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 62, height: 24, towers: [80, 34]},
+   phases: [[1269, 1874, whole, {kind: cathedral, width: 26, depth: 62, height: 24, towers: [60, 30]}], [1896, now, whole]],
+   built: "begun after 1255, Gothic under Louis I and Sigismund, rebuilt by Frigyes Schulek in 1874 to 1896",
+   text: "The church of Our Lady on Castle Hill, named after King Matthias, who married here twice. It was the main mosque of Buda from 1541 to 1686, and Franz Joseph was crowned king of Hungary in it in 1867.",
+   wiki: Matthias_Church}
+- {id: fishermans-bastion, name: Fisherman's Bastion, osm: r17948384, turn: 67, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving,
+           towers: [{at: [0, 0], side: 6, height: 24}, {at: [-40, -40], side: 4, height: 17}, {at: [40, 40], side: 4, height: 17}, {at: [-70, -75], side: 4, height: 15}, {at: [60, 70], side: 4, height: 15}]},
+   phases: [[1902, now, whole]], built: "1895 to 1902, by Frigyes Schulek",
+   text: "A terrace with seven towers on the old wall east of Matthias Church, built for the view over the Danube and Pest. It is said to be named after the fishermen's guild that defended this part of the wall.",
+   wiki: Fisherman's_Bastion}
+- {id: mary-magdalene, name: Church of Mary Magdalene, osm: w1234562712, turn: 222, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 9, height: 46, stone: true},
+   phases: [[1276, 1945, whole, {kind: steeple, width: 18, depth: 50, height: 17, side: 9, top: 46, tip: spire}], [1952, now, whole]],
+   built: "13th century, its tower 15th century; the nave was pulled down after 1945",
+   text: "The parish church of Buda's Hungarians. Only its tower was kept after the siege of 1944 and 1945, and the nave was pulled down in 1950.",
+   wiki: "hu:Mária Magdolna-templom (Buda)"}
+- {id: royal-palace, name: Buda Castle, osm: r6486918, turn: 105, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 26, top: 61, surface: lead}]},
+   phases: [[1360, 1541, whole, {kind: palace, width: 120, depth: 90, height: 22, courts: 2, wing: 16, colour: travertine, roof: tiles}],
+            [1541, 1686, whole, {kind: palace, width: 110, depth: 80, height: 18, courts: 2, wing: 16, colour: travertine, roof: tiles}],
+            [1715, 1769, whole, {kind: palace, width: 130, depth: 60, height: 20, courts: 1, wing: 18, colour: plaster, roof: lead}],
+            [1769, 1890, whole, {kind: palace, width: 190, depth: 80, height: 24, courts: 1, wing: 20, colour: plaster, roof: lead}],
+            [1912, 1945, whole], [1945, 1966, ruin], [1966, now, whole]],
+   built: "the palace of Sigismund and Matthias in the 14th and 15th centuries; a Baroque palace from 1715 to 1769; enlarged by Miklós Ybl and Alajos Hauszmann to 1912; rebuilt after 1945",
+   text: "The palace of the kings of Hungary at the southern end of Castle Hill. It was destroyed in the sieges of 1686 and 1945. Today it holds the National Gallery, the National Széchényi Library and the Budapest History Museum.",
+   wiki: Buda_Castle}
+- {id: csonka-tower, name: Csonka Tower, at: [47.4945, 19.0393], turn: 105, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 16, height: 30, stone: true},
+   phases: [[1420, 1715, whole]], built: "early 15th century, under Sigismund",
+   text: "The 'stump tower', a massive keep of the medieval palace that was never finished. It was pulled down in 1715.", wiki: Buda_Castle}
+- {id: buzogany-tower, name: Mace Tower, osm: w486454446, turn: 105, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 8, height: 14, stone: true},
+   phases: [[1420, now, whole]], built: "late 14th or early 15th century, rebuilt after 1945",
+   text: "A round tower on the southern walls of the palace, below the Great Rondella.", wiki: Buda_Castle}
+- {id: great-rondella, name: Great Rondella, osm: w306003619, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: grass},
+   phases: [[1530, now, whole]], built: "16th century, under King John Szapolyai",
+   text: "A round bastion for guns at the southern tip of Castle Hill.", wiki: Buda_Castle}
+- {id: sandor-palace, name: Sándor Palace, osm: r165910, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead}, phases: [[1806, 1945, whole], [1945, 2002, ruin], [2002, now, whole]], built: "1806, rebuilt from 1989 to 2002",
+   text: "A classical palace beside the palace gardens, home of the prime ministers from 1867 to 1944 and of the president of Hungary since 2003.", wiki: Sándor_Palace}
+- {id: carmelite-monastery, name: Carmelite Monastery, osm: r165909, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1736, now, whole]], built: "1725 to 1736 for the Carmelites; their church became the Castle Theatre in 1787",
+   text: "Joseph II dissolved the order and gave its church to the theatre. The prime minister's office was here from 2019 to 2026.", wiki: "Carmelite_Monastery_of_Buda"}
+- {id: trinity-column, name: Holy Trinity Column, at: [47.50160, 19.03380], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: column, height: 14, diameter: 2.4}, phases: [[1713, now, whole]], built: "1713",
+   text: "A memorial of the plague in front of Matthias Church. Many columns of its kind in Hungary copy it.", wiki: Matthias_Church}
+- {id: old-town-hall-buda, name: Old Town Hall of Buda, at: [47.50140, 19.03330], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 26, height: 14, style: plaster, roof: hip}, phases: [[1710, now, whole]], built: "1692 to 1710, from medieval houses",
+   text: "The town hall of Buda until the union of 1873.", wiki: "Castle_Quarter_(Budapest)"}
+- {id: vienna-gate, name: Vienna Gate, osm: w306002212, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 16, depth: 9, height: 12, tower: 5}, phases: [[1500, 1896, whole, {kind: gate, width: 12, depth: 9, height: 10, tower: 4}], [1936, now, whole]],
+   built: "a medieval gate, pulled down in 1896, built again in 1936 for the 250th year of the siege",
+   text: "The northern gate of Buda, towards Vienna.", wiki: "Castle_Quarter_(Budapest)"}
+- {id: national-archives, name: Hungarian National Archives, osm: w25540067, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles},
+   phases: [[1923, 1945, whole, {kind: outline, height: 22, wall: plaster, roof: tiles, towers: [{at: [0, 20], side: 10, height: 75}]}], [1945, now, whole]], built: "1913 to 1923, by Samu Pecz",
+   text: "The archives of the state at the northern end of Castle Hill. Its tower of 75 metres was damaged in the siege and blown up in 1945.", wiki: "hu:Magyar Nemzeti Levéltár Országos Levéltára"}
+
+# Ottoman Buda
+- {id: rudas-baths, name: Rudas Baths, at: [47.48920, 19.04760], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 20, height: 9, plan: octagon, dome: {diameter: 12, top: 15, surface: grey}},
+   phases: [[1572, now, whole]], built: "about 1571 and 1572, under Sokollu Mustafa Pasha",
+   text: "A Turkish bath under a dome on eight columns, fed by hot springs at the foot of Gellért Hill.", wiki: Rudas_Baths}
+- {id: kiraly-baths, name: Király Baths, at: [47.51050, 19.03790], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: mausoleum, side: 16, height: 8, plan: octagon, dome: {diameter: 10, top: 13, surface: grey}},
+   phases: [[1570, now, whole]], built: "1565 to 1570, for the garrison of Buda",
+   text: "Built inside the walls of the Water Town so that the soldiers could bathe during a siege. Its water comes from the springs of the Lukács Baths.", wiki: Király_Baths}
+- {id: veli-bej-baths, name: Veli Bej Baths, at: [47.51990, 19.03650], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: mausoleum, side: 16, height: 8, plan: octagon, dome: {diameter: 10, top: 13, surface: grey}},
+   phases: [[1575, now, whole]], built: "1574 and 1575, under Sokollu Mustafa Pasha",
+   text: "A Turkish bath by the springs north of the Water Town, later the Császár Baths.", wiki: "hu:Császár-Komjádi Béla Sportuszoda"}
+- {id: gul-baba, name: Tomb of Gül Baba, at: [47.51595, 19.03490], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: mausoleum, side: 8, height: 5, plan: octagon, dome: {diameter: 7, top: 9, surface: grey}},
+   phases: [[1548, now, whole]], built: "1543 to 1548",
+   text: "The tomb of a dervish who died in Buda in 1541. It is the northernmost place of pilgrimage of Islam, on the slope of Rose Hill.", wiki: Tomb_of_Gül_Baba}
+- {id: sokollu-mosque, name: Mosque of Sokollu Mustafa Pasha, at: [47.49110, 19.04450], turn: 140, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 18, depth: 18, height: 10, dome: 14, top: 20, minarets: [{at: [-10, -8], height: 30}]},
+   phases: [[1570, 1686, whole]], built: "about 1570",
+   text: "One of the mosques of the Tabán, under the hill by the Rudas Baths. Buda had more than a dozen mosques under the Ottomans.", wiki: "Ottoman_Hungary"}
+- {id: minaret-great-mosque, name: Minaret of the Great Mosque, at: [47.50190, 19.03460], turn: 247, rank: 4, evidence: inferred,
+   shape: {kind: spire, diameter: 3.2, height: 34, cap: cone, stone: white, galleries: 1},
+   phases: [[1545, 1686, whole]], built: "after 1541",
+   text: "The church of Our Lady was the Great Mosque of Süleyman while the Ottomans held Buda, with a minaret beside it.", wiki: Matthias_Church}
+
+# Baroque Buda and Pest
+- {id: st-anne, name: St Anne's Church, osm: w243689215, turn: 266, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 47, height: 18, towers: 54, tower: 8, colour: plaster, dome: {diameter: 10, top: 34}},
+   phases: [[1761, now, whole]], built: "1740 to 1761",
+   text: "A twin-towered Baroque church on Batthyány Square in the Water Town, facing the Danube and the Parliament.", wiki: "hu:Budapest-Felsővízivárosi Szent Anna-plébániatemplom"}
+- {id: university-church, name: University Church, osm: w24711190, turn: 259, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 48, height: 18, towers: 56, tower: 7, colour: plaster},
+   phases: [[1742, now, whole]], built: "1723 to 1742, for the Pauline order",
+   text: "The church of the Paulines, the only order founded in Hungary. It became the church of the university in 1786.", wiki: "hu:Egyetemi templom"}
+- {id: franciscan-church-pest, name: Franciscan Church, osm: w24324325, turn: 260, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 50, height: 17, towers: 45, tower: 7, single: true, colour: plaster},
+   phases: [[1743, now, whole]], built: "rebuilt in the Baroque style on a medieval Franciscan church, consecrated again in 1743",
+   text: "A Baroque church by the Elisabeth Bridge, with one tower.", wiki: "hu:Alcantarai Szent Péter-templom (Budapest)"}
+- {id: serbian-church, name: Serbian Orthodox Church, osm: w134603218, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 28, height: 12, towers: 38, tower: 6, single: true, colour: plaster},
+   phases: [[1733, now, whole]], built: "1733, where a church stood from 1695 to 1698; the tower 1752",
+   text: "The church of the Serbs, whose community in Pest grew after the migration of 1690.", wiki: "hu:Szerb templom (Budapest)"}
+- {id: obuda-parish, name: Parish Church of Saints Peter and Paul, osm: w251576205, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 45, height: 17, towers: 45, tower: 8, single: true, colour: plaster},
+   phases: [[1749, now, whole]], built: "1744 to 1749, by János György Paur",
+   text: "The Baroque parish church of Óbuda, near the manor of the Zichys.", wiki: "hu:Szent Péter és Pál-főplébánia-templom (Óbuda)"}
+- {id: zichy-mansion, name: Zichy Mansion, osm: w191471859, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1757, now, whole]], built: "1746 to 1757",
+   text: "The manor house of the Zichy counts, lords of Óbuda in the 18th century.", wiki: Óbuda}
+- {id: kiscell, name: Kiscell Monastery, osm: r3190675, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [0, -25], side: 7, height: 38}, {at: [12, -25], side: 7, height: 38}]},
+   phases: [[1758, now, whole]], built: "1745 to 1758, by Johann Entzenhoffer for the Trinitarians",
+   text: "A Baroque monastery on the hill above Óbuda. It holds the city's collections of modern history.", wiki: "hu:Kiscelli Múzeum"}
+- {id: city-hall-pest, name: Invalids' House, osm: r12939, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1727, now, whole]], built: "from 1716, by Anton Erhard Martinelli; only its western half was built",
+   text: "Archbishop György Széchényi founded it for wounded soldiers. It has been the city hall since 1894.", wiki: "hu:Invalidus-ház"}
+- {id: neugebaude, name: Neugebäude, at: [47.50300, 19.05020], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 250, depth: 250, height: 14, courts: 1, wing: 22, colour: plaster, roof: tiles},
+   phases: [[1786, 1897, whole]], built: "from 1786, by Isidore Canevale for Joseph II",
+   text: "A vast barracks square, later a prison, where Count Lajos Batthyány, the first prime minister of Hungary, was shot in 1849. It was pulled down in 1897, and Liberty Square took its place.",
+   wiki: "hu:Újépület"}
+- {id: hatvan-gate, name: Hatvan Gate, at: [47.49350, 19.06060], turn: 50, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 10, height: 12, tower: 5}, phases: [[1500, 1808, whole]], built: "about 1500", text: "The eastern gate of Pest's wall, on the road to Hatvan, at today's Astoria.", wiki: "hu:Hatvani kapu (Pest)"}
+- {id: kecskemet-gate, name: Kecskemét Gate, at: [47.48920, 19.06120], turn: 120, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 10, height: 12, tower: 5}, phases: [[1500, 1794, whole]], built: "about 1500", text: "The southern gate of Pest's wall, on today's Kálvin Square.", wiki: "hu:Kecskeméti kapu"}
+- {id: vac-gate, name: Vác Gate, at: [47.49710, 19.05070], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 10, height: 12, tower: 5}, phases: [[1500, 1789, whole]], built: "about 1500", text: "The northern gate of Pest's wall, on the road to Vác.", wiki: "hu:Váci kapu"}
+
+# Pest of the reform age
+- {id: national-museum, name: Hungarian National Museum, osm: r12963, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 105, depth: 80, height: 22, columns: 8, porch: [44, 10]},
+   phases: [[1847, now, whole]], built: "1837 to 1847, by Mihály Pollack",
+   text: "Founded on the gift of Count Ferenc Széchényi in 1802. On its steps the poems of the revolution were read on 15 March 1848.", wiki: Hungarian_National_Museum}
+- {id: deak-lutheran, name: Lutheran Church on Deák Square, osm: w24322299, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1808, now, whole]], built: "1799 to 1808, by Mihály Pollack",
+   text: "The main Lutheran church of Pest, plain inside and out.", wiki: "hu:Deák téri evangélikus templom (Budapest)"}
+- {id: kalvin-church, name: Reformed Church on Kálvin Square, osm: w129917687, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 36, height: 16, side: 8, top: 50, tip: spire, portico: true}, phases: [[1830, now, whole]], built: "1816 to 1830, by Vince Hild",
+   text: "The church of Pest's Calvinists, by the old Kecskemét Gate.", wiki: "hu:Kálvin téri református templom"}
+- {id: chain-bridge, name: Széchenyi Chain Bridge, at: [47.49899, 19.04373], turn: 74, rank: 1, evidence: standing, base: low,
+   shape: {kind: hanging, length: 202, side: 89, width: 15, deck: 10, height: 48},
+   phases: [[1849, 1945, whole], [1949, now, whole]], built: "1840 to 1849, designed by William Tierney Clark and built by Adam Clark; rebuilt after 1945",
+   text: "The first permanent bridge between Buda and Pest, which Count István Széchenyi pressed for. German troops blew it up in January 1945, and it opened again in 1949, a hundred years after the first time.",
+   wiki: Széchenyi_Chain_Bridge}
+- {id: academy, name: Hungarian Academy of Sciences, osm: r11772, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead}, phases: [[1865, now, whole]], built: "1862 to 1865, by Friedrich August Stüler",
+   text: "A palace of the Neo-Renaissance at the Pest end of the Chain Bridge, for the academy that Széchenyi founded in 1825.", wiki: Hungarian_Academy_of_Sciences}
+- {id: vigado, name: Vigadó, osm: w24038230, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: lead}, phases: [[1865, 1945, whole], [1945, 1980, ruin], [1980, now, whole]], built: "1859 to 1865, by Frigyes Feszl",
+   text: "The concert and ball hall of Pest on the Danube promenade, where Liszt played. It was rebuilt after damage in the siege.", wiki: Vigadó_of_Pest}
+- {id: dohany-synagogue, name: Dohány Street Synagogue, osm: w223530620, turn: 305, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, towers: [{at: [-12, 30], side: 6, height: 43}, {at: [12, 30], side: 6, height: 43}]},
+   phases: [[1859, now, whole]], built: "1854 to 1859, by Ludwig Förster",
+   text: "The largest synagogue in Europe, with two towers under onion domes. In the winter of 1944 and 1945 it stood inside the ghetto, and thousands who died there are buried in its yard.", wiki: Dohány_Street_Synagogue}
+- {id: rumbach-synagogue, name: Rumbach Street Synagogue, osm: w259555819, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: lead, towers: [{at: [-8, 12], side: 4, height: 26}, {at: [8, 12], side: 4, height: 26}]}, phases: [[1872, now, whole]], built: "1869 to 1872, by Otto Wagner",
+   text: "A synagogue in Moorish style, an early work of the Viennese architect.", wiki: Rumbach_Street_Synagogue}
+- {id: citadel, name: Citadella, osm: w829110605, turn: 94, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: grass}, phases: [[1854, now, whole]], built: "1851 to 1854",
+   text: "The Austrians had the fortress built on the top of Gellért Hill after the revolution of 1848 and 1849, with sixty guns over the city.", wiki: "Citadella"}
+- {id: obuda-synagogue, name: Óbuda Synagogue, osm: w117516299, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 34, height: 16, columns: 6, porch: [20, 6]}, phases: [[1821, now, whole]], built: "1820 and 1821, by Andreas Landherr",
+   text: "A classical synagogue with a porch of columns, from when Óbuda had one of the largest Jewish communities of Hungary.", wiki: Óbuda_Synagogue}
+- {id: ludovika, name: Ludovika Academy, osm: w594329719, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1836, now, whole]], built: "1831 to 1836, by Mihály Pollack",
+   text: "The military academy of Hungary, by the Orczy Garden.", wiki: Ludovica_Academy}
+
+# The capital of the Dual Monarchy
+- {id: parliament, name: Hungarian Parliament Building, osm: r3199085, turn: 276, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 22, top: 96, surface: lead}],
+           towers: [{at: [-20, -110], side: 5, height: 50}, {at: [20, -110], side: 5, height: 50}, {at: [-20, 110], side: 5, height: 50}, {at: [20, 110], side: 5, height: 50},
+                    {at: [-55, -10], side: 4, height: 40}, {at: [-55, 10], side: 4, height: 40}]},
+   phases: [[1896, 1904, whole, {kind: outline, height: 30, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 22, top: 96, surface: lead}]}], [1904, now, whole]],
+   built: "1885 to 1904, by Imre Steindl; first used in 1896",
+   text: "The house of the National Assembly, 268 metres long beside the Danube. Its dome is 96 metres high, a number that recalls the conquest of 896.",
+   wiki: Hungarian_Parliament_Building}
+- {id: basilica, name: St Stephen's Basilica, osm: w313947864, turn: 262, rank: 1, evidence: standing,
+   shape: {kind: stpauls, width: 55, depth: 87, height: 28, transept: 62, dome: 22, top: 96},
+   phases: [[1868, 1905, whole, {kind: stpauls, width: 55, depth: 87, height: 22, transept: 62, dome: 0, top: 22}], [1905, now, whole]],
+   built: "1851 to 1905, by József Hild, Miklós Ybl and József Kauser; its first dome fell in 1868",
+   text: "The largest church of Budapest, named after the first king of Hungary, whose right hand is kept in it. Its dome is as high as the Parliament's.",
+   wiki: "St._Stephen's_Basilica"}
+- {id: opera, name: Hungarian State Opera, osm: w24000390, turn: 230, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 18, top: 37, surface: lead}]}, phases: [[1884, now, whole]], built: "1875 to 1884, by Miklós Ybl",
+   text: "The opera house on Andrássy Avenue. Gustav Mahler was its director from 1888 to 1891.", wiki: Hungarian_State_Opera_House}
+- {id: millennium-monument, name: Millennium Monument, at: [47.51500, 19.07770], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: column, height: 36, diameter: 2.5}, phases: [[1900, now, whole]], built: "begun in 1896 for the thousandth year of the conquest, finished in 1906, inaugurated in 1929",
+   text: "The archangel Gabriel stands on a column over the seven chieftains of the Magyars, in the middle of Heroes' Square.", wiki: Heroes'_Square_(Budapest)}
+- {id: millennium-colonnades, name: Colonnades of Heroes' Square, osm: r6932527, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: colonnade, length: 85, width: 50, height: 13, deep: 6}, phases: [[1906, now, whole]], built: "1896 to 1906, by Albert Schickedanz",
+   text: "Two curved colonnades with statues of the kings and leaders of Hungary.", wiki: Heroes'_Square_(Budapest)}
+- {id: fine-arts, name: Museum of Fine Arts, osm: w25216718, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 125, depth: 105, height: 20, columns: 8, porch: [30, 10]}, phases: [[1906, now, whole]], built: "1900 to 1906, by Albert Schickedanz and Fülöp Herzog",
+   text: "The museum of European art of all periods, with Egyptian and classical antiquities, on the northern side of Heroes' Square.", wiki: "Museum_of_Fine_Arts_(Budapest)"}
+- {id: kunsthalle, name: Kunsthalle, osm: w25216715, turn: 315, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 105, depth: 48, height: 16, columns: 6, porch: [24, 8]}, phases: [[1896, now, whole]], built: "1895 and 1896, by Albert Schickedanz and Fülöp Herzog",
+   text: "The hall for exhibitions of art on the southern side of Heroes' Square.", wiki: "Hall_of_Art,_Budapest"}
+- {id: vajdahunyad, name: Vajdahunyad Castle, at: [47.51520, 19.08240], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 120, depth: 70, height: 16, courts: 1, wing: 14, colour: travertine, roof: tiles},
+   phases: [[1896, 1904, whole, {kind: palace, width: 120, depth: 70, height: 12, courts: 1, wing: 14, colour: plaster, roof: tiles}], [1908, now, whole]],
+   built: "first of wood and cardboard for the exhibition of 1896, then of stone in 1904 to 1908, by Ignác Alpár",
+   text: "Copies of famous buildings of the kingdom in one castle by the lake of the City Park, among them a Transylvanian castle and a Romanesque chapel. It holds the museum of agriculture.",
+   wiki: Vajdahunyad_Castle}
+- {id: szechenyi-baths, name: Széchenyi Baths, osm: r19023, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: lead, domes: [{at: [0, 40], diameter: 14, top: 28, surface: lead}]}, phases: [[1913, now, whole]], built: "1909 to 1913, to plans by Győző Czigler",
+   text: "One of the largest spas of Europe, with pools in the open air that are warm in winter.", wiki: Széchenyi_thermal_bath}
+- {id: gellert-baths, name: Gellért Baths, osm: w46769968, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead, domes: [{at: [-20, 0], diameter: 12, top: 34, surface: lead}]}, phases: [[1918, now, whole]], built: "1912 to 1918, by Ármin Hegedűs, Artúr Sebestyén and Izidor Sterk",
+   text: "The hotel and baths of the Art Nouveau at the foot of Gellért Hill, where hot springs have been used since the Middle Ages.", wiki: Gellért_Baths}
+- {id: great-market-hall, name: Great Market Hall, osm: w24323859, turn: 230, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 58, depth: 150, height: 24, spans: 3, face: brick}, phases: [[1897, now, whole]], built: "opened in 1897, by Samu Pecz",
+   text: "The largest market hall of Budapest, under a roof of coloured tiles from the Zsolnay works.", wiki: Great_Market_Hall}
+- {id: keleti, name: Keleti Railway Station, osm: r9906133, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 60, depth: 180, height: 28, spans: 1, face: stone}, phases: [[1884, now, whole]], built: "1881 to 1884",
+   text: "The eastern station, with an iron hall behind a front of stone.", wiki: Budapest_Keleti_station}
+- {id: nyugati, name: Nyugati Railway Station, osm: w24000268, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 42, depth: 145, height: 25, spans: 1, face: brick}, phases: [[1877, now, whole]], built: "opened in 1877, built by the Eiffel Company",
+   text: "The western station, where the first railway of Hungary began in 1846. Its hall of iron and glass opens onto the Grand Boulevard.", wiki: Budapest_Nyugati_station}
+- {id: applied-arts, name: Museum of Applied Arts, osm: w240902171, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 40, surface: gold}]}, phases: [[1896, now, whole]], built: "1893 to 1896, by Ödön Lechner and Gyula Pártos",
+   text: "Lechner's building of a Hungarian style, with roofs of green and yellow tiles from the Zsolnay works.", wiki: Museum_of_Applied_Arts_(Budapest)}
+- {id: postal-savings, name: Postal Savings Bank, osm: r11846, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: tiles}, phases: [[1901, now, whole]], built: "1899 to 1901, by Ödön Lechner",
+   text: "A bank with folk patterns on its front and bees on its roof.", wiki: Hungarian_Postal_Savings_Bank}
+- {id: stock-exchange, name: Stock Exchange Palace, osm: r11832, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: lead}, phases: [[1905, now, whole]], built: "1902 to 1905, by Ignác Alpár",
+   text: "The exchange of Budapest on Liberty Square, later the seat of state television.", wiki: "Liberty_Square_(Budapest)"}
+- {id: national-bank, name: Hungarian National Bank, osm: r11844, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: lead}, phases: [[1905, now, whole]], built: "1902 to 1905, by Ignác Alpár, for the Austro-Hungarian Bank",
+   text: "The bank faces the exchange across Liberty Square.", wiki: "Liberty_Square_(Budapest)"}
+- {id: palace-of-justice, name: Palace of Justice, osm: r11766, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: lead}, phases: [[1896, now, whole]], built: "1891 to 1896, by Alajos Hauszmann",
+   text: "Built for the highest court facing the Parliament on Kossuth Square. It held the Museum of Ethnography until 2017.", wiki: Kossuth_Square}
+- {id: gresham, name: Gresham Palace, osm: r11847, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: plaster, roof: lead}, phases: [[1906, now, whole]], built: "1904 to 1906, by Zsigmond Quittner and József Vágó",
+   text: "Built by a London insurer at the Pest end of the Chain Bridge, an Art Nouveau palace that is now a hotel.", wiki: Gresham_Palace}
+- {id: new-york-palace, name: New York Palace, osm: w259011268, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: lead}, phases: [[1894, now, whole]], built: "1891 to 1894, by Alajos Hauszmann, Flóris Korb and Kálmán Giergl",
+   text: "Built for an American insurance company, with the New York Café, where writers met, on its ground floor.", wiki: Anantara_New_York_Palace_Budapest_Hotel}
+- {id: corvinus, name: Main Customs House, osm: w25043411, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: lead}, phases: [[1874, now, whole]], built: "1870 to 1874, by Miklós Ybl",
+   text: "The customs house on the Danube, with its own quay and railway. The university has used it since 1948.", wiki: Corvinus_University_of_Budapest}
+- {id: technical-university, name: Budapest University of Technology, osm: w24727135, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 9, height: 50}]}, phases: [[1909, now, whole]], built: "1904 to 1909, by Alajos Hauszmann, Győző Czigler and Samu Pecz",
+   text: "The university of engineering, on land filled in along the Buda bank in Lágymányos.", wiki: Budapest_University_of_Technology_and_Economics}
+- {id: varkert-bazar, name: Castle Garden Bazaar, osm: w375466379, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: paving}, phases: [[1883, 1945, whole], [1945, 2014, ruin], [2014, now, whole]], built: "1875 to 1883, by Miklós Ybl; restored in 2013 and 2014",
+   text: "Arcades and stairs along the Danube below the palace, which stood empty and crumbling for decades after the war.", wiki: "hu:Várkert Bazár"}
+- {id: margaret-water-tower, name: Water Tower on Margaret Island, at: [47.53023, 19.05011], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 57, cap: cone, stone: concrete, galleries: 1}, phases: [[1911, now, whole]], built: "1911, by Vilmos Zitek and Szilárd Zielinski",
+   text: "An early tower of reinforced concrete, which kept water for the island's baths and gardens.", wiki: Margaret_Island}
+- {id: elisabeth-lookout, name: Elisabeth Lookout, at: [47.51822, 18.95930], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 24, steps: 3, stone: true}, phases: [[1910, now, whole]], built: "1908 to 1910, by Frigyes Schulek",
+   text: "A lookout tower on János Hill, the highest point of Budapest at 527 metres. It is named after Queen Elisabeth, who came here in 1882.", wiki: Elizabeth_Lookout}
+- {id: elisabeth-bridge, name: Elisabeth Bridge, at: [47.49116, 19.04991], turn: 63, rank: 2, evidence: standing, base: low,
+   shape: {kind: hanging, length: 290, side: 45, width: 27, deck: 11, height: 38},
+   phases: [[1903, 1945, whole, {kind: hanging, length: 290, side: 45, width: 18, deck: 11, height: 36}], [1964, now, whole]],
+   built: "a chain bridge of 1897 to 1903; the cable bridge of 1961 to 1964 on its piers, by Pál Sávoly",
+   text: "Its first span of 290 metres was the longest of any chain bridge until 1926. It was blown up in January 1945 and built again as a white cable bridge, the last of the bridges to return.",
+   wiki: Elisabeth_Bridge_(Budapest)}
+- {id: gellert-statue, name: Statue of Saint Gellért, at: [47.48990, 19.04700], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1904, now, whole]], built: "1904, by Gyula Jankovits",
+   text: "Bishop Gerard holds up a cross over the Elisabeth Bridge, near where he is said to have been thrown from the hill in 1046.", wiki: Gellért_Hill}
+- {id: deak-mausoleum, name: Kerepesi Cemetery, osm: w166167091, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 9, top: 22, surface: lead}]}, phases: [[1887, now, whole]], built: "the cemetery from 1847; Ferenc Deák's tomb in 1887",
+   text: "The national cemetery of Hungary, where Deák, Kossuth and Batthyány lie in great tombs.", wiki: Fiume_Road_Graveyard}
+
+# The 20th century and today
+- {id: liberty-statue, name: Liberty Statue, at: [47.48650, 19.04720], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: statue, height: 40}, phases: [[1947, now, whole]], built: "1947, by Zsigmond Kisfaludi Strobl",
+   text: "A woman holding up a palm leaf on the top of Gellért Hill, 14 metres high on a pedestal of 26. It was raised to the Soviet soldiers who took the city in 1945, whose statues were taken away in 1992.",
+   wiki: Liberty_Statue_(Budapest)}
+- {id: stalin-monument, name: Stalin Monument, at: [47.50760, 19.08170], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: statue, height: 25}, phases: [[1951, 1956, whole]], built: "1951",
+   text: "A bronze statue of Stalin, 8 metres high on a tribune for parades by the City Park. On 23 October 1956 the crowd sawed it off at the knees and pulled it down.", wiki: Stalin_Monument_(Budapest)}
+- {id: soviet-memorial, name: Soviet War Memorial, at: [47.50460, 19.05030], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 15}, phases: [[1946, now, whole]], built: "1946",
+   text: "An obelisk to the Soviet soldiers who fell in the siege, on Liberty Square.", wiki: "Liberty_Square_(Budapest)"}
+- {id: nepstadion, name: Puskás Ferenc Stadium, osm: w745959507, turn: 14, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 230, height: 52, field: [105, 68], roof: true},
+   phases: [[1953, 2016, whole, {kind: stadium, length: 260, width: 210, height: 28, field: [105, 68]}], [2019, now, whole]],
+   built: "the People's Stadium of 1948 to 1953; the arena built in its place in 2016 to 2019",
+   text: "The national stadium. Hungary's 'Golden Team' played here in the 1950s, and the stadium was named after their captain Ferenc Puskás in 2002.", wiki: Puskás_Aréna}
+- {id: hilton, name: Hilton Budapest, osm: r5647453, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat}, phases: [[1977, now, whole]], built: "1976 and 1977, by Béla Pintér",
+   text: "A hotel built into the remains of a medieval Dominican friary on Castle Hill.", wiki: "hu:Szent Miklós domonkos kolostor"}
+- {id: national-theatre, name: National Theatre, osm: w127065014, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete, roof: flat}, phases: [[2002, now, whole]], built: "2000 to 2002, by Mária Siklós",
+   text: "The theatre of the nation by the Danube in southern Pest, after decades in which the company had no house of its own.", wiki: National_Theatre_(Budapest)}
+- {id: mupa, name: Müpa, osm: w35779030, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2005, now, whole]], built: "2002 to 2005",
+   text: "The Palace of Arts, with the national concert hall and the Ludwig Museum.", wiki: Müpa_Budapest}
+- {id: mol-campus, name: MOL Campus, osm: w743811204, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: skyscraper, width: 52, depth: 52, height: 143, form: blade}, phases: [[2022, now, whole]], built: "2019 to 2022, by Foster + Partners",
+   text: "The tallest building of Hungary, the offices of the oil company MOL in southern Buda.", wiki: MOL_Campus}
+- {id: house-of-music, name: House of Music, osm: w759007872, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat}, phases: [[2022, now, whole]], built: "2019 to 2021, by Sou Fujimoto; opened in 2022",
+   text: "A hall for music in the City Park, under a wide roof among the trees.", wiki: "hu:Magyar Zene Háza"}
+- {id: ethnography-museum, name: Museum of Ethnography, osm: r13957874, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: grass}, phases: [[2022, now, whole]], built: "2017 to 2022, by Marcel Ferencz",
+   text: "A museum under a curved lawn at the edge of the City Park.", wiki: Museum_of_Ethnography_(Budapest)}
+- {id: budapest-eye, name: Budapest Eye, at: [47.49818, 19.05200], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: wheel, diameter: 60, height: 65}, phases: [[2013, now, whole]], built: "2013",
+   text: "A Ferris wheel on Erzsébet Square, 65 metres high.", wiki: List_of_Ferris_wheels}
+
+# More churches, halls and works
+- {id: capuchin-church, name: Capuchin Church, osm: r3360093, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 36, height: 14, towers: 34, tower: 6, single: true, colour: plaster}, phases: [[1716, now, whole]], built: "1697 to 1716, on the walls of an Ottoman mosque",
+   text: "The church of the Capuchins on Fő utca in the Water Town. Windows of the mosque it replaced can still be seen in its southern wall.", wiki: "hu:Budai kapucinus templom"}
+- {id: catherine-taban, name: Church of St Catherine of Alexandria, osm: w26469311, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 40, height: 15, towers: 42, tower: 7, single: true, colour: plaster}, phases: [[1753, now, whole]], built: "1728 to 1777; the front and tower 1750 to 1753",
+   text: "The parish church of the Tabán, the quarter of Serbs and craftsmen under Castle Hill that was cleared in the 1930s.", wiki: "St._Catherine_of_Alexandria_Church,_Budapest"}
+- {id: snow-lady, name: Church of Our Lady of the Snows, osm: w215135898, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 42, height: 15, towers: 46, tower: 7, single: true, colour: plaster}, phases: [[1797, now, whole]], built: "1795 to 1797",
+   text: "The church of Christina Town, the suburb in the valley west of Castle Hill named after the daughter of Maria Theresa.", wiki: Krisztinaváros}
+- {id: st-elizabeth-rozsak, name: St Elizabeth Church, osm: w25277227, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: cathedral, width: 26, depth: 64, height: 24, towers: [76, 76]}, phases: [[1901, now, whole]], built: "1895 to 1901, by Imre Steindl",
+   text: "A twin-towered church of brick in the Gothic manner on Rózsák Square, by the architect of the Parliament.", wiki: "hu:Árpád-házi Szent Erzsébet-plébániatemplom (Erzsébetváros)"}
+- {id: st-ladislaus-kobanya, name: St Ladislaus Church, osm: w1009647917, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 24, depth: 50, height: 20, side: 10, top: 83, tip: spire, brick: true}, phases: [[1899, now, whole]], built: "1894 to 1899, by Ödön Lechner",
+   text: "The parish church of Kőbánya, 83 metres high, with a roof of coloured glazed tiles and Zsolnay ornaments.", wiki: "hu:Szent László-templom (Kőbánya)"}
+- {id: vigszinhaz, name: Comedy Theatre, osm: w24054231, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: lead, domes: [{at: [0, 0], diameter: 14, top: 30, surface: lead}]}, phases: [[1896, now, whole]], built: "1895 and 1896, by Fellner and Helmer",
+   text: "A theatre on the Grand Boulevard by the Viennese architects of many theatres of the empire.", wiki: Comedy_Theatre_of_Budapest}
+- {id: liszt-academy, name: Liszt Academy, osm: r156392, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead}, phases: [[1907, now, whole]], built: "1904 to 1907, by Flóris Korb and Kálmán Giergl",
+   text: "The academy of music that Franz Liszt founded in 1875, in an Art Nouveau palace with a great hall.", wiki: Franz_Liszt_Academy_of_Music}
+- {id: parisian-court, name: Parisian Court, osm: r12962, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, roof: lead}, phases: [[1912, now, whole]], built: "1909 to 1912, by Henrik Schmahl",
+   text: "An arcade of shops under a glass roof, in a building of the Inner Savings Bank.", wiki: "hu:Párizsi udvar"}
+- {id: klotild-palaces, name: Klotild Palaces, osm: r14580, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: lead, towers: [{at: [0, 15], side: 7, height: 48}]}, phases: [[1902, now, whole]], built: "1899 to 1902, by Kálmán Giergl and Flóris Korb",
+   text: "Twin palaces with corner towers framing the Pest end of the Elisabeth Bridge, named after Archduchess Clotilde.", wiki: "hu:Klotild paloták"}
+- {id: elephant-house, name: Elephant House of the Zoo, osm: w25225154, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 20, surface: lead}], minarets: [{at: [12, 0], height: 31}]},
+   phases: [[1912, 1915, whole], [1915, 1999, whole, {kind: outline, height: 10, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 20, surface: lead}]}], [1999, now, whole]],
+   built: "1912, by Kornél Neuschloss; its minaret was pulled down in 1915 and built again in the restoration from 1997",
+   text: "A house for elephants in an Eastern style, with a minaret, in the zoo by the City Park.", wiki: "hu:A Fővárosi Állat- és Növénykert Elefántháza"}
+- {id: lukacs-baths, name: Lukács Baths, osm: r165810, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: lead}, phases: [[1895, now, whole]], built: "1893 to 1895, given its present form in 1921, by springs used since Roman times",
+   text: "A spa by the springs north of the Water Town.", wiki: Lukács_Baths}
+- {id: rac-baths, name: Rác Baths, osm: r3363212, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles, domes: [{at: [0, 0], diameter: 9, top: 12, surface: lead}]}, phases: [[1570, now, whole]], built: "an Ottoman bath of the 16th century, rebuilt by Miklós Ybl in 1865 to 1870",
+   text: "The bath of the Rác, the Serbs of the Tabán, at the foot of Gellért Hill.", wiki: "hu:Rác gyógyfürdő"}
+- {id: kelenfold-power, name: Kelenföld Power Station, osm: w459864182, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: power, width: 60, depth: 180, height: 24, top: 70, chimneys: [[0, -40], [0, 40]]}, phases: [[1914, now, whole]], built: "1913 and 1914, enlarged until 1933",
+   text: "The city's power station on the Danube in southern Buda, with a control room of Art Deco.", wiki: Kelenföld}
+- {id: obuda-gasworks, name: Óbuda Gasworks, at: [47.56330, 19.05890], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: sheds, width: 200, depth: 160, height: 14, count: 6}, phases: [[1913, now, whole]], built: "1910 to 1913",
+   text: "The city's gasworks on the Danube north of Óbuda, with towers of brick and steel gasholders, closed in 1984.", wiki: Óbuda}
+- {id: university-library, name: University Library, osm: w24324326, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: lead}, phases: [[1875, now, whole]], built: "1873 to 1875, by Antal Skalnitzky",
+   text: "The library of the university, beside the Franciscan Church.", wiki: Eötvös_Loránd_University}
+- {id: house-of-terror, name: House of Terror, osm: r2203495, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1880, now, whole]], built: "1880; a museum since 2002",
+   text: "The headquarters of the Arrow Cross in 1944 and then of the communist secret police, now a museum of both.", wiki: House_of_Terror}
+- {id: batthyany-market, name: Batthyány Square Market Hall, osm: w50880840, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1902, now, whole]], built: "1902", text: "One of the market halls built across the city around 1900.", wiki: Batthyány_Square}
+- {id: obuda-shipyard, name: Óbuda Shipyard, at: [47.54400, 19.05350], turn: 10, rank: 4, evidence: standing,
+   shape: {kind: sheds, width: 160, depth: 300, height: 14, count: 5}, phases: [[1835, 1999, whole]], built: "from 1835, by the Danube Steamship Company",
+   text: "The first steamship built here, the Árpád, was launched in 1836. The yard closed in 1999.", wiki: "hu:Óbudai Hajógyár"}
+- {id: pest-town-hall-old, name: Old Town Hall of Pest, at: [47.49290, 19.05200], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 32, height: 15, style: plaster, roof: hip}, phases: [[1710, 1900, whole]], built: "a Baroque town hall of the early 18th century",
+   text: "The town hall of Pest stood beside the parish church until the approach of the Elisabeth Bridge took its place.", wiki: Pest,_Hungary}
+- {id: cave-church, name: Cave Church, at: [47.48410, 19.05110], turn: 120, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 5, height: 18, stone: true}, phases: [[1926, 1951, whole], [1989, now, whole]], built: "1926, in a cave of Gellért Hill",
+   text: "Pauline monks made a church in a cave above the Gellért Baths. The communists walled it up in 1951, and it opened again in 1989.", wiki: Gellért_Hill_Cave}

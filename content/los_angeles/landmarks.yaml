@@ -1,0 +1,407 @@
+# The landmarks of Los Angeles, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The
+# keys are explained at the top of content/rome/landmarks.yaml. The outlines and heights of what stands come from
+# OpenStreetMap, into which Los Angeles County's outlines were imported. What is gone is placed from articles and old
+# maps, to about 50 metres at best. Downtown's streets run 36 degrees west of north, so a front on Broadway faces 54 or
+# 234 and one on a numbered street 144 or 324.
+
+# The Tongva and the mission
+- {id: yaanga, name: Yaanga, at: [34.05540, -118.23960], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: kondo, width: 7, depth: 7, height: 4, roof: pyramid, cover: thatch, walls: wood}, phases: [[1000, 1813, whole]],
+   built: "a Tongva village long before the Spanish came; broken up by about 1813",
+   text: "The largest Tongva village of the basin, on the dry ground west of the river. Its people were the Yaangavit. The pueblo was laid out beside it in 1781 and lived on their labour. The village was broken up by about 1813, and the town council razed its last place, across the river, in 1847. Remains of it have been found under Union Station and around the Plaza.", wiki: "Yaanga"}
+- {id: mission-san-gabriel, name: Mission San Gabriel Arcángel, osm: w546830454, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1776, 1805, whole, {kind: block, width: 9, depth: 30, height: 6, style: plaster}], [1805, now, whole]],
+   built: "the mission moved here in 1775; its church of stone and brick finished in 1805",
+   text: "The fourth mission of Alta California, founded in 1771 a few kilometres away and moved here in 1775. Tongva people baptised here had to farm, herd and build for it, and the settlers of the pueblo gathered here before they walked to the river in 1781. Its church has a wall of bells and buttresses along its sides.", wiki: "Mission_San_Gabriel_Arcángel"}
+
+- {id: mission-quadrangle, name: Mission San Gabriel's quadrangle, at: [34.09640, -118.10640], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 70, depth: 70, height: 5, porch: 3, ground: paving}, phases: [[1780, 1850, whole]], built: "from about 1780",
+   text: "The friars' rooms, workshops, storerooms and the quarters of unmarried Tongva women stood around a square court beside the church. Most of it fell into ruin after the mission lost its lands in 1834.", wiki: "Mission_San_Gabriel_Arcángel"}
+# The pueblo and Mexican Los Angeles
+- {id: plaza-church, name: Plaza Church, osm: w429324587, turn: 135, rank: 1, evidence: standing, earlier: [Nuestra Señora la Reina de los Ángeles, 1850],
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1822, now, whole]], built: "blessed in 1822; its front rebuilt in 1861",
+   text: "The church of the pueblo, built of adobe by settlers and Tongva workers and blessed in 1822. Floods and rain damaged it, and it was rebuilt in brick in 1861. It is still a parish church, called La Placita.", wiki: "La_Iglesia_de_Nuestra_Señora_la_Reina_de_los_Ángeles"}
+- {id: avila-adobe, name: Ávila Adobe, osm: w905248737, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 4.5, wall: plaster, roof: flat}, phases: [[1818, now, whole]], built: "1818",
+   text: "The oldest house that stands in the city, built of adobe bricks by Francisco Ávila, a cattle rancher from Sinaloa. In 1847 the American commodore Robert Stockton made it his headquarters. Olvera Street was opened in front of it as a Mexican market in 1930.", wiki: "Ávila_Adobe"}
+- {id: lugo-adobe, name: Lugo Adobe, at: [34.05680, -118.23845], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 24, depth: 12, height: 7.5, style: plaster, roof: hip}, phases: [[1840, 1951, whole]], built: "in the 1840s; taken down in 1951",
+   text: "The town house of Vicente Lugo on the east side of the Plaza, one of the very few adobes of two storeys in the pueblo. In 1867 Lugo gave it to St. Vincent's School, the forerunner of Loyola Marymount University. From the 1880s Chinese families lived in it. Yaanga Park is on its site.", wiki: "Lugo_Adobe"}
+- {id: bella-union, name: Bella Union Hotel, at: [34.05470, -118.24110], turn: 234, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 22, depth: 30, height: 8, style: plaster}, phases: [[1835, 1940, whole]], built: "1835 as a house; a hotel from about 1850",
+   text: "An adobe of one storey on Main Street, built in 1835 for the merchant Isaac Williams. Governor Pío Pico bought it and governed Mexican California from it from 1845 to 1847, and the American commander used it after he took the town. It became the town's first hotel, later raised and enlarged.", wiki: "Bella_Union_Hotel"}
+- {id: fort-moore, name: Fort Moore, at: [34.05880, -118.24360], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 120, depth: 30, height: 3, porch: 0, ground: grass, open: true}, phases: [[1847, 1853, whole]], built: "begun in 1847 and never finished",
+   text: "An earthwork fort that the US Army began on the hill above the Plaza in 1847, after American forces took the town in the Mexican–American War. The war ended with the Treaty of Cahuenga in January 1847, and the fort was never finished. The hill itself was later cut away for streets and the Hollywood Freeway.", wiki: "Fort_Moore"}
+- {id: fort-moore-memorial, name: Fort Moore Pioneer Memorial, osm: w906263932, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[1958, now, whole]], built: "1958",
+   text: "A wall of reliefs and a pylon below the former site of the fort, with a waterfall that ran until the 1970s. It remembers the Mormon Battalion and the soldiers who raised the American flag here on 4 July 1847.", wiki: "Fort_Moore_Pioneer_Memorial"}
+
+# The American town
+- {id: masonic-hall, name: Masonic Hall, osm: w905248734, turn: 54, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat}, phases: [[1858, now, whole]], built: "1858",
+   text: "The hall of the first Masonic lodge of Los Angeles, built of brick in 1858 with an iron balcony. It is one of the oldest buildings of the American town that stand.", wiki: "El_Pueblo_de_Los_Ángeles_Historical_Monument"}
+- {id: pico-house, name: Pico House, osm: r12292681, turn: 54, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat}, phases: [[1870, now, whole]], built: "1869 to 1870",
+   text: "Pío Pico, the last governor of Mexican California, built this hotel of three storeys on the Plaza when the town had 5,700 people. It was the grandest hotel of southern California, with gas light and bathrooms. Pico later lost it to creditors.", wiki: "Pico_House"}
+- {id: merced-theatre, name: Merced Theatre, osm: w905248735, turn: 54, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: flat}, phases: [[1870, now, whole]], built: "1870",
+   text: "The first building in Los Angeles built as a theatre, next to the Pico House. The theatre was upstairs, over shops.", wiki: "Merced_Theatre"}
+- {id: coronel-adobe, name: Coronel Adobe on Calle de los Negros, at: [34.05540, -118.23900], turn: 234, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 10, height: 4.5, style: plaster}, phases: [[1850, 1888, whole]], built: "before 1850; the street was cut through in the 1880s",
+   text: "A row of adobe rooms on the short street running 150 metres south from the Plaza, where most of the town's Chinese lived. On 24 October 1871 a mob of about 500 men gathered around this building and killed 19 Chinese men and boys, one of the largest mass lynchings in American history.", wiki: "Los_Angeles_Chinese_massacre_of_1871"}
+- {id: biddy-mason, name: Biddy Mason's house, at: [34.05030, -118.24790], turn: 54, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 8, depth: 12, height: 6, style: plaster, roof: hip}, phases: [[1866, 1896, whole]], built: "her lot on Spring Street, bought in 1866",
+   text: "Biddy Mason was brought to California enslaved and won her freedom in court in 1856. She worked as a midwife and nurse, saved, and bought a lot on Spring Street, one of the first Black women to own land in Los Angeles. The First African Methodist Episcopal Church began in her living room in 1872.", wiki: "Biddy_Mason"}
+- {id: st-vibiana, name: Cathedral of Saint Vibiana, at: [34.04975, -118.24585], turn: 234, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 56, height: 15, towers: 33, single: true, tower: 7, colour: plaster}, phases: [[1876, now, whole]], built: "1876",
+   text: "The cathedral of the Catholic diocese from 1876, on Main Street. The earthquake of 1994 damaged it, the archdiocese moved to the new cathedral in 2002, and the church is now a hall for events.", wiki: "Cathedral_of_Saint_Vibiana"}
+- {id: plaza-firehouse, name: Old Plaza Firehouse, at: [34.05655, -118.23850], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 9, depth: 18, height: 10, style: brick}, phases: [[1884, now, whole]], built: "1884",
+   text: "The first building of Los Angeles built as a firehouse, of brick on the south-east corner of the Plaza.", wiki: "El_Pueblo_de_Los_Ángeles_Historical_Monument"}
+- {id: sepulveda-house, name: Sepulveda House, osm: w905248719, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat}, phases: [[1887, now, whole]], built: "1887",
+   text: "Shops and a house of brick that Eloisa Martínez de Sepúlveda built on Main Street in 1887, in the Eastlake style of the boom years.", wiki: "El_Pueblo_de_Los_Ángeles_Historical_Monument"}
+- {id: garnier-building, name: Garnier Building, osm: w429324547, turn: 54, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat}, phases: [[1890, now, whole]], built: "1890",
+   text: "Philippe Garnier built it and let it to Chinese shops and associations, and it was the heart of Old Chinatown for decades. It is the last building of that Chinatown that stands, and the Chinese American Museum is in it.", wiki: "El_Pueblo_de_Los_Ángeles_Historical_Monument"}
+- {id: plaza-substation, name: Plaza Substation, osm: w429324506, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: flat}, phases: [[1904, now, whole]], built: "1904",
+   text: "A power station of the Los Angeles Railway that fed the electric streetcars of downtown from 1904.", wiki: "Plaza_Substation"}
+- {id: county-courthouse, name: Red Sandstone Courthouse, at: [34.05509, -118.24360], turn: 234, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 20, width: 60, depth: 50, colour: red, roof: gable, spires: [{at: [34.05527, -118.24375], side: 10, height: 38, top: 50}]},
+   phases: [[1891, 1936, whole]], built: "1891, of red sandstone; taken down after the earthquake of 1933",
+   text: "The county courthouse on Pound Cake Hill, with a clock tower seen from all over town. The Long Beach earthquake of 1933 damaged it, and it was taken down. The criminal courts building stands on its site.", wiki: "Clara_Shortridge_Foltz_Criminal_Justice_Center"}
+- {id: second-city-hall, name: City Hall of 1888, at: [34.05140, -118.24720], turn: 234, rank: 2, evidence: inferred,
+   shape: {kind: facade, height: 18, width: 40, depth: 30, colour: brick, roof: gable, spires: [{at: [34.05151, -118.24730], side: 8, height: 30, top: 40}]},
+   phases: [[1888, 1928, whole]], built: "1888; taken down after 1928",
+   text: "The city hall of the boom years on Broadway, of red brick and stone with a clock tower. The city moved into the new City Hall in 1928.", wiki: "Los_Angeles_City_Hall"}
+- {id: times-1886, name: Times Building of 1886, at: [34.05400, -118.24450], turn: 234, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 36, depth: 36, height: 20, style: brick}, phases: [[1886, 1910, whole]], built: "1886; destroyed by a bomb in 1910",
+   text: "The Los Angeles Times' fortress-like building at First Street and Broadway. On 1 October 1910 two union men set off dynamite beside it, and the fire killed 21 of the newspaper's workers. The Times rebuilt on the same corner.", wiki: "Los_Angeles_Times_bombing"}
+
+# Bunker Hill and Broadway
+- {id: angels-flight-1901, name: Angels Flight, at: [34.05125, -118.25020], turn: 234, rank: 2, evidence: inferred,
+   shape: {kind: steps, width: 6, depth: 90, height: 30}, phases: [[1901, 1969, whole]], built: "1901; taken down in 1969",
+   text: "A funicular with two cars, Sinai and Olivet, that carried people up Bunker Hill from Hill Street to Olive Street beside the Third Street Tunnel. It closed in May 1969, when the hill was cleared.", wiki: "Angels_Flight"}
+- {id: angels-flight, name: Angels Flight, osm: w322957598, turn: 234, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 4, wall: concrete, roof: flat}, phases: [[1996, now, whole]], built: "1996, with the old cars",
+   text: "Angels Flight came back in 1996, half a block south of its first place, with its old cars. It has closed for years at a time after accidents.", wiki: "Angels_Flight"}
+- {id: the-castle, name: The Castle, at: [34.05260, -118.25180], turn: 54, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 14, depth: 18, height: 12, style: plaster, roof: slate}, phases: [[1882, 1969, whole]], built: "1882; moved away in 1969",
+   text: "One of the wooden Victorian houses with towers and porches that the rich built on Bunker Hill from the 1880s. The hill later filled with rooming houses. In 1969 the city moved it to Heritage Square to save it, and it burned there that year.", wiki: "Bunker_Hill,_Los_Angeles"}
+- {id: salt-box, name: The Salt Box, at: [34.05290, -118.25150], turn: 54, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 12, depth: 14, height: 10, style: plaster, roof: hip}, phases: [[1885, 1969, whole]], built: "1885; moved away in 1969",
+   text: "A house of the 1880s on Bunker Hill, moved with The Castle in 1969 and burned with it.", wiki: "Bunker_Hill,_Los_Angeles"}
+- {id: bradbury-building, name: Bradbury Building, osm: w427942768, turn: 54, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: flat}, phases: [[1893, now, whole]], built: "1893",
+   text: "An office building of brick with a court of iron balconies and open lifts under a glass roof, built for the mining millionaire Lewis Bradbury. Many films have used its court, among them Blade Runner.", wiki: "Bradbury_Building"}
+- {id: grand-central-market, name: Grand Central Market, osm: w904226185, turn: 234, rank: 2, evidence: standing, earlier: [Homer Laughlin Building, 1917],
+   shape: {kind: outline, height: 22, wall: plaster, roof: flat}, phases: [[1898, now, whole]], built: "1898; a market since 1917",
+   text: "A market hall running from Broadway to Hill Street through the ground floor of an office building of 1898. It has been open since 1917.", wiki: "Grand_Central_Market"}
+- {id: pacific-electric-building, name: Pacific Electric Building, osm: w428017454, turn: 234, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 46, wall: brick, roof: flat}, phases: [[1905, now, whole]], built: "1905",
+   text: "The terminal of the Pacific Electric's red cars, which carried people from here to Pasadena, Long Beach, Santa Monica and San Bernardino. The trains came into its ground floor. At ten storeys it was among the tallest buildings in town when it opened.", wiki: "Pacific_Electric"}
+- {id: palace-theatre, name: Palace Theatre, osm: w428017955, turn: 234, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1911, now, whole]], built: "1911",
+   text: "A vaudeville theatre of the Orpheum circuit, one of the oldest theatres that stand on Broadway.", wiki: "Palace_Theater_(Los_Angeles)"}
+- {id: central-library, name: Central Library, osm: w428021732, turn: 324, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 18, height: 64}]}, phases: [[1926, now, whole]], built: "1926, by Bertram Goodhue",
+   text: "The city's main library, under a tower with a tiled pyramid and a hand holding a torch on top. A fire in 1986 burned about 400,000 books.", wiki: "Los_Angeles_Central_Library"}
+- {id: biltmore, name: Biltmore Hotel, osm: r6366155, turn: 234, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 47, wall: brick, roof: flat}, phases: [[1923, now, whole]], built: "1923",
+   text: "The largest hotel west of Chicago when it opened on Pershing Square. The Academy of Motion Picture Arts and Sciences was founded at a banquet here in 1927, and the Oscars were held in its ballroom eight times in the 1930s and 1940s.", wiki: "The_Biltmore_Los_Angeles"}
+- {id: richfield-tower, name: Richfield Tower, at: [34.05170, -118.25650], turn: 324, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 45, depth: 40, height: 57, style: concrete}, phases: [[1929, 1969, whole]], built: "1929; taken down in 1969",
+   text: "The black and gold tower of the Richfield Oil Company, with a lit beacon tower on its roof that spelled out the company's name. It came down in 1969 for the two towers of ARCO Plaza.", wiki: "Richfield_Tower"}
+- {id: oviatt-building, name: Oviatt Building, osm: w428021729, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 48, wall: brick, roof: flat}, phases: [[1928, now, whole]], built: "1928",
+   text: "A clothing shop and offices of 1928 for James Oviatt, with glass by René Lalique in its entrance.", wiki: "James_Oviatt_Building"}
+- {id: eastern-columbia, name: Eastern Columbia Building, osm: w427942790, turn: 234, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 64, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 12, height: 80}]}, phases: [[1930, now, whole]], built: "1930",
+   text: "A store and offices clad in turquoise terracotta, with a clock tower.", wiki: "Eastern_Columbia_Building"}
+- {id: los-angeles-theatre, name: Los Angeles Theatre, osm: w427942889, turn: 234, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1931, now, whole]], built: "1931",
+   text: "The last and grandest of the film palaces on Broadway, which opened with Charlie Chaplin's City Lights. Broadway then had the largest group of film palaces in the world.", wiki: "Los_Angeles_Theatre"}
+- {id: orpheum, name: Orpheum Theatre, osm: w427942907, turn: 234, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 40, wall: plaster, roof: flat}, phases: [[1926, now, whole]], built: "1926",
+   text: "The fourth and last home of the Orpheum vaudeville circuit in Los Angeles, on Broadway.", wiki: "Orpheum_Theatre_(Los_Angeles)"}
+
+# The civic center
+- {id: city-hall, name: Los Angeles City Hall, osm: r6333145, turn: 234, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, storey: 4, towers: [{at: [0, 0], side: 26, height: 138}]},
+   phases: [[1928, now, whole]], built: "1928",
+   text: "The tower of the city's government, 138 metres high. Its concrete has sand from every county of California and water from its missions. Until 1957 the city allowed no other building above 150 feet, so for decades it stood far above the rest.", wiki: "Los_Angeles_City_Hall"}
+- {id: hall-of-justice, name: Hall of Justice, osm: r6333146, turn: 54, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 62, wall: travertine, roof: flat}, phases: [[1925, now, whole]], built: "1925",
+   text: "The county's courts, jail and sheriff from 1925. The trials of Charles Manson and the jailing of Sirhan Sirhan took place here.", wiki: "Hall_of_Justice_(Los_Angeles)"}
+- {id: times-building, name: Los Angeles Times Building, osm: w428331963, turn: 324, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: flat, towers: [{at: [0, 0], side: 16, height: 43}]}, phases: [[1935, now, whole]], built: "1935",
+   text: "The newspaper's building of 1935 with a clock tower, on the block of its earlier homes. The Times moved out in 2018.", wiki: "Los_Angeles_Times_Building"}
+- {id: federal-courthouse, name: Spring Street Courthouse, osm: w425993529, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 60, wall: marble, roof: flat}, phases: [[1940, now, whole]], built: "1940",
+   text: "The federal courthouse and post office of 1940. In 1946 a judge here ruled that segregating Mexican American children in schools broke the law, a forerunner of the Supreme Court's ruling against school segregation in 1954.", wiki: "Los_Angeles_United_States_Court_House"}
+- {id: stanley-mosk, name: Stanley Mosk Courthouse, osm: r6333148, turn: 324, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 42, wall: concrete, roof: flat}, phases: [[1958, now, whole]], built: "1958",
+   text: "The county courthouse of 1958, on ground cleared on the north end of Bunker Hill.", wiki: "Stanley_Mosk_Courthouse"}
+- {id: dwp-building, name: John Ferraro Building, osm: w30428242, turn: 54, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 70, wall: glass, roof: flat}, phases: [[1965, now, whole]], built: "1965",
+   text: "The offices of the Department of Water and Power, glass over pools of water, at the top of the civic center. The department has brought water to the city from the Owens Valley since 1913.", wiki: "Los_Angeles_Department_of_Water_and_Power"}
+- {id: dorothy-chandler, name: Dorothy Chandler Pavilion, osm: w425993512, turn: 54, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: marble, roof: flat}, phases: [[1964, now, whole]], built: "1964",
+   text: "The first hall of the Music Center on Bunker Hill, which Dorothy Buffum Chandler raised money for. The Academy Awards were held here many times between 1969 and 1999.", wiki: "Dorothy_Chandler_Pavilion"}
+- {id: ahmanson, name: Ahmanson Theatre, osm: w24907835, turn: 144, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble, roof: flat}, phases: [[1967, now, whole]], built: "1967",
+   text: "The largest theatre of the Music Center, for plays and musicals.", wiki: "Ahmanson_Theatre"}
+- {id: mark-taper, name: Mark Taper Forum, osm: w24907830, turn: 144, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1967, now, whole]], built: "1967",
+   text: "The round theatre of the Music Center, between the two larger halls.", wiki: "Mark_Taper_Forum"}
+- {id: disney-hall, name: Walt Disney Concert Hall, osm: r6333150, turn: 144, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 37, wall: glass, roof: flat}, phases: [[2003, now, whole]], built: "2003, by Frank Gehry",
+   text: "The hall of the Los Angeles Philharmonic, curved sails of stainless steel around a hall of wood. Lillian Disney gave the first money for it in 1987.", wiki: "Walt_Disney_Concert_Hall"}
+- {id: cathedral-our-lady, name: Cathedral of Our Lady of the Angels, osm: w39550465, turn: 144, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[2002, now, whole]], built: "2002, by Rafael Moneo",
+   text: "The cathedral of the archdiocese since 2002, of ochre concrete without a right angle, beside the Hollywood Freeway. It replaced Saint Vibiana's.", wiki: "Cathedral_of_Our_Lady_of_the_Angels"}
+- {id: the-broad, name: The Broad, osm: w427532197, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 27, wall: concrete, roof: flat}, phases: [[2015, now, whole]], built: "2015",
+   text: "A museum of contemporary art in a white honeycomb shell, across Grand Avenue from the concert hall.", wiki: "The_Broad"}
+- {id: moca, name: Museum of Contemporary Art, osm: w206463626, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat}, phases: [[1986, now, whole]], built: "1986, by Arata Isozaki",
+   text: "A museum of red sandstone with pyramid skylights, in the plaza of the towers that replaced the houses of Bunker Hill.", wiki: "Museum_of_Contemporary_Art,_Los_Angeles"}
+- {id: roybal, name: Roybal Federal Building, osm: w425993513, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 75, wall: glass, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "Federal courts and offices named after Edward R. Roybal, the first Mexican American from California elected to Congress in the 20th century.", wiki: "Edward_R._Roybal_Federal_Building_and_United_States_Courthouse"}
+
+# Chinatown, Little Tokyo and the railways
+- {id: river-station, name: River Station, at: [34.07120, -118.22770], turn: 140, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 18, depth: 90, height: 9, spans: 1, face: brick}, phases: [[1876, 1915, whole]], built: "1876",
+   text: "The first station of the Southern Pacific in Los Angeles, opened in 1876 when its line through the San Fernando Valley linked the town with San Francisco and the rest of the country. The freight yard around it, later called the Cornfield, is now Los Angeles State Historic Park.", wiki: "River_Station"}
+- {id: la-grande-station, name: La Grande Station, at: [34.04800, -118.23350], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: domed, width: 22, depth: 70, height: 10, dome: {diameter: 12, top: 30, surface: lead}, colour: white}, phases: [[1893, 1946, whole]], built: "1893; a passenger station until 1939",
+   text: "The Santa Fe railway's station by the river, with a dome in the Moorish style, taken off after earthquakes. The Santa Fe reached Los Angeles in 1885 and began a fare war with the Southern Pacific. Tickets from the Missouri fell to one dollar for a day in 1887, and the boom of that year brought thousands of people.", wiki: "La_Grande_Station"}
+- {id: arcade-station, name: Arcade Station, at: [34.04250, -118.24050], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: shed, width: 50, depth: 160, height: 15, spans: 1}, phases: [[1888, 1914, whole]], built: "1888",
+   text: "The Southern Pacific's station of 1888 on Alameda Street, with a long arched train shed of wood and glass.", wiki: "Arcade_Depot"}
+- {id: central-station, name: Central Station, at: [34.04020, -118.24480], turn: 234, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 120, height: 12, style: plaster, roof: hip}, phases: [[1914, 1939, whole]], built: "1914",
+   text: "The Southern Pacific's station from 1914 until all the railways moved into Union Station in 1939.", wiki: "Central_Station_(Los_Angeles)"}
+- {id: union-station, name: Union Station, osm: r1483140, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles, towers: [{at: [-90, 0], side: 9, height: 41}]}, phases: [[1939, now, whole]], built: "1939",
+   text: "The station of all three railways that served Los Angeles, built in the Mission Revival and Art Deco styles. Most of Old Chinatown was cleared for it from 1933, after the courts let the city take the land.", wiki: "Los_Angeles_Union_Station"}
+- {id: terminal-annex, name: Terminal Annex, osm: w30666790, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat}, phases: [[1940, now, whole]], built: "1940",
+   text: "The main post office of Los Angeles, beside Union Station so that mail could go straight onto the trains.", wiki: "U.S._Post_Office-Los_Angeles_Terminal_Annex"}
+- {id: central-plaza-chinatown, name: Central Plaza, osm: w905542298, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1938, now, whole]], built: "1938",
+   text: "The center of the new Chinatown that Chinese Americans built north of the Plaza in 1938, after the old one was cleared for Union Station. It was one of the first Chinatowns in the country owned by Chinese Americans.", wiki: "Chinatown,_Los_Angeles"}
+- {id: nishi-hongwanji, name: Nishi Hongwanji Buddhist Temple, osm: w427628870, turn: 324, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1925, now, whole]], built: "1925",
+   text: "The Buddhist temple of Little Tokyo. In 1942 the government sent the Japanese Americans of Los Angeles to camps, and the families stored their belongings here. It later housed the Japanese American National Museum.", wiki: "Japanese_American_National_Museum"}
+- {id: janm, name: Japanese American National Museum, osm: r6363655, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: glass, roof: flat}, phases: [[1999, now, whole]], built: "1999",
+   text: "The museum of the history of Japanese Americans, and of the camps of the Second World War.", wiki: "Japanese_American_National_Museum"}
+
+# The towers
+- {id: bonaventure, name: Westin Bonaventure, osm: w33528271, turn: 54, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 112, wall: glass, roof: flat}, phases: [[1976, now, whole]], built: "1976, by John Portman",
+   text: "A hotel of five cylinders of mirror glass on the cleared ground of Bunker Hill, with lifts running up the outside.", wiki: "Westin_Bonaventure_Hotel"}
+- {id: city-national-plaza, name: City National Plaza, osm: w428021719, turn: 54, rank: 4, evidence: standing, earlier: [ARCO Plaza, 2003],
+   shape: {kind: outline, height: 212, wall: glass, roof: flat}, phases: [[1972, now, whole]], built: "1972",
+   text: "Two dark towers of 52 storeys built for the Atlantic Richfield Company where the Richfield Tower stood. For a short time they were the tallest buildings in the city.", wiki: "City_National_Plaza"}
+- {id: aon-center, name: Aon Center, osm: w428021714, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 262, wall: glass, roof: flat}, phases: [[1973, now, whole]], built: "1973",
+   text: "A slab of dark glass that was the tallest building in Los Angeles from 1973 until 1989.", wiki: "Aon_Center_(Los_Angeles)"}
+- {id: us-bank-tower, name: U.S. Bank Tower, osm: w23973401, turn: 324, rank: 2, evidence: standing, earlier: [Library Tower, 2003],
+   shape: {kind: outline, height: 310, wall: glass, roof: flat}, phases: [[1989, now, whole]], built: "1989",
+   text: "A round tower crowned by a ring of glass, built above the Central Library with the rights to build tall that the library did not use. It was the tallest building in California until 2017.", wiki: "U.S._Bank_Tower_(Los_Angeles)"}
+- {id: one-california-plaza, name: One California Plaza, osm: w27475230, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 176, wall: glass, roof: flat}, phases: [[1985, now, whole]], built: "1985",
+   text: "The first tower of California Plaza, on the top of Bunker Hill.", wiki: "1_Cal_Plaza"}
+- {id: two-california-plaza, name: Two California Plaza, osm: w48847807, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 228, wall: glass, roof: flat}, phases: [[1992, now, whole]], built: "1992",
+   text: "The second tower of California Plaza, with a curved top.", wiki: "2Cal"}
+- {id: wilshire-grand, name: Wilshire Grand Center, osm: w496246723, turn: 144, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 293, wall: glass, roof: flat, towers: [{at: [0, 0], side: 6, height: 335}]}, phases: [[2017, now, whole]], built: "2017",
+   text: "The tallest building in the western United States, 335 metres to the top of its spire. It was the first tall tower in the city with no helicopter pad on its roof, after the fire code changed in 2014.", wiki: "Wilshire_Grand_Center"}
+- {id: crypto-arena, name: Crypto.com Arena, osm: w428021739, turn: 54, rank: 2, evidence: standing, earlier: [Staples Center, 2021],
+   shape: {kind: outline, height: 39, wall: glass, roof: flat}, phases: [[1999, now, whole]], built: "1999",
+   text: "The arena of the Lakers and the Clippers since 1999, beside the convention center.", wiki: "Crypto.com_Arena"}
+- {id: convention-center, name: Los Angeles Convention Center, osm: w428021731, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: glass, roof: flat}, phases: [[1971, now, whole]], built: "1971, its halls of glass 1993",
+   text: "The city's convention halls, beside the Harbor and Santa Monica Freeways.", wiki: "Los_Angeles_Convention_Center"}
+- {id: la-live-tower, name: Ritz-Carlton and JW Marriott tower, osm: w491696573, turn: 54, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 203, wall: glass, roof: flat}, phases: [[2010, now, whole]], built: "2010",
+   text: "A hotel tower of 54 storeys at L.A. Live, the block of theatres and restaurants built around the arena.", wiki: "L.A._Live"}
+
+# Oil, Echo Park and the east side
+- {id: doheny-well, name: Doheny's oil well, at: [34.06720, -118.25700], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1892, 1925, whole]], built: "1892",
+   text: "In November 1892 Edward L. Doheny and a partner dug a shaft by hand near today's Glendale Boulevard and Second Street and struck oil. Within a year 121 wells stood among the houses, and in 1895 the Los Angeles City Oil Field gave more than half of California's oil.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: derrick-1, name: Derrick of the City Oil Field, at: [34.06620, -118.26150], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1894, 1930, whole]], built: "about 1894",
+   text: "One of the hundreds of wooden derricks that stood in the yards of the houses along the oil field, from Echo Park to Westlake.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: derrick-2, name: Derrick of the City Oil Field, at: [34.06550, -118.26520], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1895, 1925, whole]], built: "about 1895",
+   text: "One of the hundreds of wooden derricks that stood in the yards of the houses along the oil field, from Echo Park to Westlake.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: derrick-3, name: Derrick of the City Oil Field, at: [34.06470, -118.26890], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1895, 1935, whole]], built: "about 1895",
+   text: "One of the hundreds of wooden derricks that stood in the yards of the houses along the oil field, from Echo Park to Westlake.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: derrick-4, name: Derrick of the City Oil Field, at: [34.06800, -118.25300], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1894, 1920, whole]], built: "about 1894",
+   text: "One of the hundreds of wooden derricks that stood in the yards of the houses along the oil field, from Echo Park to Westlake.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: derrick-5, name: Derrick of the City Oil Field, at: [34.06380, -118.27280], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 5, height: 20}, phases: [[1896, 1930, whole]], built: "about 1896",
+   text: "One of the hundreds of wooden derricks that stood in the yards of the houses along the oil field, from Echo Park to Westlake.", wiki: "Los_Angeles_City_Oil_Field"}
+- {id: angelus-temple, name: Angelus Temple, osm: w60586413, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1923, now, whole]], built: "1923",
+   text: "Aimee Semple McPherson, an evangelist who preached on her own radio station, opened this church for more than 5,000 people beside Echo Park Lake in 1923.", wiki: "Angelus_Temple"}
+- {id: breed-street-shul, name: Breed Street Shul, osm: w429297333, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: flat}, phases: [[1923, now, whole]], built: "1923",
+   text: "The synagogue of Congregation Talmud Torah, built when Boyle Heights was the largest Jewish neighbourhood west of Chicago, beside Mexican, Japanese and Russian Molokan families. After the war most Jewish families moved west, and the neighbourhood became mostly Mexican American.", wiki: "Breed_Street_Shul"}
+- {id: general-hospital, name: Los Angeles County General Hospital, osm: r6382792, turn: 234, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 80, wall: concrete, roof: flat}, phases: [[1933, now, whole]], built: "1933",
+   text: "The county's hospital in Boyle Heights, a stepped block of 19 storeys that was among the largest hospitals in the country. A new hospital beside it took over in 2008.", wiki: "Los_Angeles_General_Medical_Center"}
+- {id: sears-boyle-heights, name: Sears Mail Order Building, osm: w426857887, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat}, phases: [[1927, now, whole]], built: "1927",
+   text: "The warehouse of Sears, Roebuck for its mail orders across the West, with a tower over the railway by the river.", wiki: "Sears,_Roebuck_&_Company_Mail_Order_Building_(Los_Angeles,_California)"}
+- {id: lincoln-heights-jail, name: Lincoln Heights Jail, osm: w429176507, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1931, now, whole]], built: "1931",
+   text: "The city's main jail, by the river, from 1931 until 1965.", wiki: "Lincoln_Heights_Jail"}
+- {id: dodger-stadium, name: Dodger Stadium, at: [34.07390, -118.24000], turn: 30, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 300, width: 260, height: 30, field: [140, 140]}, phases: [[1962, now, whole]], built: "1962",
+   text: "The city gave the land of Chavez Ravine to the Brooklyn Dodgers in 1958. Its Mexican American families had already been pushed out for a public housing project that was never built, and the last were carried from their houses in May 1959. The stadium opened in 1962.", wiki: "Dodger_Stadium"}
+- {id: lummis-house, name: Lummis House, osm: w429157311, turn: 90, rank: 3, evidence: standing, earlier: [El Alisal, 1930],
+   shape: {kind: outline, height: 7, wall: travertine, roof: flat}, phases: [[1910, now, whole]], built: "1897 to 1910",
+   text: "Charles Lummis walked from Ohio to Los Angeles in 1884, became the city editor of the Times and fought to save the missions and for the rights of Native Americans. He built this house of river stones by hand.", wiki: "Lummis_House"}
+- {id: southwest-museum, name: Southwest Museum, osm: w429153407, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat, towers: [{at: [0, 0], side: 9, height: 38}]}, phases: [[1914, now, whole]], built: "1914",
+   text: "The first museum of Los Angeles, founded by Charles Lummis, for the arts of the Native peoples of the Americas. Its building with a tower on Mount Washington opened in 1914.", wiki: "Southwest_Museum_of_the_American_Indian"}
+
+# Exposition Park and the south
+- {id: coliseum, name: Los Angeles Memorial Coliseum, at: [34.01414, -118.28785], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 320, width: 220, height: 32, field: [170, 85]}, phases: [[1923, now, whole]], built: "1923, enlarged for 1932",
+   text: "The stadium of the Olympic Games of 1932 and 1984, built in 1923 as a memorial to the veterans of the First World War, and enlarged to more than 100,000 seats for 1932.", wiki: "Los_Angeles_Memorial_Coliseum"}
+- {id: natural-history-museum, name: Natural History Museum, osm: w407373025, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, roof: flat}, phases: [[1913, now, whole]], built: "1913",
+   text: "The county's museum of history, science and art, the first building of Exposition Park, opened in 1913 on what had been an agricultural fairground and racetrack.", wiki: "Natural_History_Museum_of_Los_Angeles_County"}
+- {id: sports-arena, name: Los Angeles Memorial Sports Arena, at: [34.01270, -118.28400], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: rotunda, diameter: 125, height: 24, surface: concrete}, phases: [[1959, 2016, whole]], built: "1959; taken down in 2016",
+   text: "The arena where the Democratic Party chose John F. Kennedy as its candidate for president in 1960, and the home of the Lakers from 1960 to 1967.", wiki: "Los_Angeles_Memorial_Sports_Arena"}
+- {id: bmo-stadium, name: BMO Stadium, at: [34.01270, -118.28400], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 150, height: 22, field: [110, 70]}, phases: [[2018, now, whole]], built: "2018",
+   text: "A football stadium for Los Angeles FC, on the site of the Sports Arena.", wiki: "BMO_Stadium"}
+- {id: shrine-auditorium, name: Shrine Auditorium, osm: w407613039, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1926, now, whole]], built: "1926",
+   text: "A hall of 6,300 seats in the Moorish style built by the Shriners. The Academy Awards were held here many times.", wiki: "Shrine_Auditorium_and_Expo_Hall"}
+- {id: bovard, name: Bovard Administration Building, osm: w406923885, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: tiles, towers: [{at: [0, 0], side: 8, height: 40}]}, phases: [[1921, now, whole]], built: "1921",
+   text: "The main building of the University of Southern California, founded in 1880 on what was then farmland south of town.", wiki: "University_of_Southern_California"}
+- {id: doheny-library, name: Doheny Memorial Library, osm: r6095470, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: brick, roof: tiles}, phases: [[1932, now, whole]], built: "1932",
+   text: "The library of the university, given by Edward and Estelle Doheny in memory of their son.", wiki: "Doheny_Library"}
+- {id: doheny-mansion, name: Doheny Mansion, osm: w426608875, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1900, now, whole]], built: "1900; Edward L. Doheny's house from 1901",
+   text: "The house on Chester Place where the oilman Edward L. Doheny lived for 34 years. It stands in a private street of mansions north of the university.", wiki: "Mount_Saint_Mary's_University_(Los_Angeles)"}
+- {id: wrigley-field, name: Wrigley Field, at: [34.00720, -118.26560], turn: 45, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 180, width: 170, height: 18, field: [120, 110]}, phases: [[1925, 1969, whole]], built: "1925; taken down in 1969",
+   text: "A ballpark of William Wrigley Jr. for the Los Angeles Angels of the Pacific Coast League, with a clock tower. The new American League Angels played their first season here in 1961. A park took its place.", wiki: "Wrigley_Field_(Los_Angeles)"}
+- {id: watts-station, name: Watts Station, osm: w412245366, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles}, phases: [[1904, now, whole]], built: "1904",
+   text: "The Pacific Electric's station at Watts, where the red cars to Long Beach stopped. Watts grew around it and joined Los Angeles in 1926. In 1965 and 1992 the blocks around it burned in uprisings against the police.", wiki: "Watts_Station"}
+- {id: watts-towers, name: Watts Towers, at: [33.93870, -118.24130], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: lattice, side: 6, height: 30}, phases: [[1930, 1954, whole, {kind: lattice, side: 5, height: 18}], [1954, now, whole]], built: "1921 to 1954",
+   text: "Sabato Rodia, a tile setter from Italy, built 17 towers of steel and mortar in his yard by himself, covered in broken tiles, bottles and shells. The tallest is about 30 metres. When the city wanted to tear them down in 1959, they withstood a pull of 10,000 pounds, about 4.5 tonnes.", wiki: "Watts_Towers"}
+- {id: watts-towers-west, name: Watts Towers, at: [33.93878, -118.24150], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: lattice, side: 6, height: 29}, phases: [[1940, now, whole]], built: "1921 to 1954",
+   text: "The second of Sabato Rodia's three tall towers, almost as high as the first.", wiki: "Watts_Towers"}
+- {id: watts-towers-east, name: Watts Towers, at: [33.93862, -118.24112], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: lattice, side: 5, height: 17}, phases: [[1935, now, whole]], built: "1921 to 1954",
+   text: "The third of Sabato Rodia's tall towers, beside a ship and a gazebo he built of the same steel and mortar.", wiki: "Watts_Towers"}
+- {id: kia-forum, name: Kia Forum, osm: w26320999, turn: 0, rank: 3, evidence: standing, earlier: [The Forum, 2014],
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1967, now, whole]], built: "1967",
+   text: "A round arena ringed by white columns, home of the Lakers from 1967 until 1999.", wiki: "Kia_Forum"}
+- {id: sofi-stadium, name: SoFi Stadium, osm: w860635712, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2020, now, whole]], built: "2020",
+   text: "A stadium under a clear roof on the ground of the Hollywood Park racetrack, sunk into the ground to stay below the paths of planes landing at the airport.", wiki: "SoFi_Stadium"}
+- {id: intuit-dome, name: Intuit Dome, osm: w435997602, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[2024, now, whole]], built: "2024",
+   text: "The Clippers' own arena, opened in 2024.", wiki: "Intuit_Dome"}
+
+# Hollywood and the west
+- {id: hollywood-hotel, name: Hollywood Hotel, at: [34.10180, -118.33870], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 40, height: 12, style: plaster, roof: hip}, phases: [[1902, 1956, whole]], built: "1902; taken down in 1956",
+   text: "A hotel on Hollywood Boulevard from 1902, when Hollywood was a town of orchards and houses. It joined Los Angeles in 1910 for its water, and film people lived in the hotel in the 1910s.", wiki: "Hollywood_Hotel"}
+- {id: nestor-studio, name: Nestor Studio, at: [34.09790, -118.32250], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 20, depth: 30, height: 8, spans: 1}, phases: [[1911, 1936, whole]], built: "1911",
+   text: "In October 1911 the Nestor company rented a tavern at Sunset and Gower and made it the first film studio in Hollywood. Within a few years dozens of companies followed, for the sun, the cheap land and the many kinds of landscape near at hand.", wiki: "Nestor_Film_Company"}
+- {id: paramount-studios, name: Paramount Studios, at: [34.08380, -118.31930], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: sheds, width: 200, depth: 260, height: 16, count: 8}, phases: [[1926, now, whole]], built: "1926",
+   text: "The studio of Paramount Pictures on Melrose Avenue since 1926, the last of the large studios still in Hollywood itself.", wiki: "Paramount_Pictures"}
+- {id: chinese-theatre, name: Grauman's Chinese Theatre, osm: w424105908, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: tiles}, phases: [[1927, now, whole]], built: "1927",
+   text: "Sid Grauman's film palace on Hollywood Boulevard, where stars have pressed their hands and feet into the wet cement of the forecourt since 1927.", wiki: "Grauman's_Chinese_Theatre"}
+- {id: egyptian-theatre, name: Egyptian Theatre, osm: w423448310, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat}, phases: [[1922, now, whole]], built: "1922",
+   text: "Sid Grauman's first theatre in Hollywood, where the first premiere of a film in Hollywood was held in 1922.", wiki: "Grauman's_Egyptian_Theatre"}
+- {id: roosevelt-hotel, name: Hollywood Roosevelt Hotel, osm: r6302566, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: plaster, roof: tiles}, phases: [[1927, now, whole]], built: "1927",
+   text: "The hotel where the first Academy Awards were given, in 1929, in a ceremony of 15 minutes.", wiki: "Hollywood_Roosevelt_Hotel"}
+- {id: pantages, name: Pantages Theatre, osm: r17575820, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1930, now, whole]], built: "1930",
+   text: "An Art Deco film palace of 1930, where the Academy Awards were held through the 1950s.", wiki: "Hollywood_Pantages_Theatre"}
+- {id: capitol-records, name: Capitol Records Building, osm: w422141102, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 46, wall: concrete, roof: flat}, phases: [[1956, now, whole]], built: "1956",
+   text: "The first round office building in the world, 13 storeys of a record company near Hollywood and Vine. A light on its spire blinks HOLLYWOOD in Morse code.", wiki: "Capitol_Records_Building"}
+- {id: cinerama-dome, name: Cinerama Dome, osm: w423247168, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat}, phases: [[1963, now, whole]], built: "1963",
+   text: "A geodesic dome of concrete panels on Sunset Boulevard, built for films on the curved Cinerama screen.", wiki: "Cinerama_Dome"}
+- {id: griffith-observatory, name: Griffith Observatory, at: [34.11842, -118.30038], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 60, depth: 40, height: 12, dome: {diameter: 18, top: 30, surface: lead}, colour: white}, phases: [[1935, now, whole]], built: "1935",
+   text: "Griffith J. Griffith gave the land of Griffith Park to the city in 1896 and left money for an observatory open to everyone. It opened on the southern slope of Mount Hollywood in 1935 and is free to this day.", wiki: "Griffith_Observatory"}
+- {id: hollywood-bowl, name: Hollywood Bowl, at: [34.11225, -118.33915], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: cavea, diameter: 130, height: 20, orchestra: 30, stage: [30, 15, 15]}, phases: [[1922, now, whole]], built: "1922; its shell rebuilt several times",
+   text: "Concerts have been played in this natural bowl in the hills since 1922, under a shell of rings rebuilt several times. It has about 17,500 seats.", wiki: "Hollywood_Bowl"}
+- {id: universal-studios, name: Universal City, at: [34.13810, -118.35340], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 250, depth: 300, height: 16, count: 10}, phases: [[1915, now, whole]], built: "1915",
+   text: "Carl Laemmle opened his studio on a farm across the hills from Hollywood in March 1915 and let visitors watch films being made, the beginning of today's studio tour.", wiki: "Universal_Studios_Hollywood"}
+- {id: warner-studios, name: Warner Bros. Studios, at: [34.14920, -118.33600], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 300, depth: 350, height: 18, count: 12}, phases: [[1928, now, whole]], built: "1926 for First National; Warner Bros. from 1928",
+   text: "The studio in Burbank where Warner Bros. moved after The Jazz Singer, the first feature film with talking scenes, made it rich.", wiki: "Warner_Bros._Studios_Burbank"}
+- {id: disney-studios, name: Walt Disney Studios, at: [34.15630, -118.32480], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 100, depth: 60, height: 12, style: brick}, phases: [[1940, now, whole]], built: "1940",
+   text: "The studio in Burbank that Walt Disney built with the money from Snow White and the Seven Dwarfs.", wiki: "Walt_Disney_Studios_(Burbank)"}
+- {id: gilmore-adobe, name: Gilmore Adobe, at: [34.07440, -118.35060], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 22, depth: 8, height: 4.5, style: plaster}, phases: [[1852, now, whole]], built: "1852",
+   text: "A ranch house of the old Rancho La Brea, where the Gilmore family later found oil. The Farmers Market opened in 1934 on its field.", wiki: "Original_Farmers_Market"}
+- {id: academy-museum, name: May Company Building, osm: w913293590, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: concrete, roof: flat}, phases: [[1939, now, whole]], built: "1939",
+   text: "A department store of 1939 with a corner clad in gold mosaic, on the Miracle Mile of Wilshire Boulevard. It is now the Academy Museum of Motion Pictures.", wiki: "Academy_Museum_of_Motion_Pictures"}
+- {id: bullocks-wilshire, name: Bullocks Wilshire, osm: w427824132, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 10, height: 74}]}, phases: [[1929, now, whole]], built: "1929",
+   text: "A department store built for shoppers who came by car, with its grand entrance on the parking lot behind and an Art Deco tower over Wilshire Boulevard.", wiki: "Bullocks_Wilshire"}
+- {id: wilshire-temple, name: Wilshire Boulevard Temple, at: [34.06210, -118.30440], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 50, height: 20, dome: {diameter: 30, top: 41, surface: lead}, colour: yellow}, phases: [[1929, now, whole]], built: "1929",
+   text: "The domed synagogue of the city's oldest Jewish congregation, founded in 1862.", wiki: "Wilshire_Boulevard_Temple"}
+- {id: ambassador-hotel, name: Ambassador Hotel, at: [34.05970, -118.29740], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 150, depth: 25, height: 22, style: plaster, roof: hip}, phases: [[1921, 2005, whole]], built: "1921; taken down in 2005",
+   text: "A hotel on Wilshire Boulevard whose night club, the Cocoanut Grove, drew film stars. Robert F. Kennedy was shot in its kitchen on 5 June 1968, just after winning the California primary. Schools stand on its site.", wiki: "Ambassador_Hotel_(Los_Angeles)"}
+
+# Pasadena, Glendale and San Marino
+- {id: rose-bowl, name: Rose Bowl, at: [34.16133, -118.16758], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 340, width: 240, height: 25, field: [180, 100]}, phases: [[1922, now, whole]], built: "1922",
+   text: "A stadium in the Arroyo Seco built for the Tournament of Roses football game, played here almost every New Year's Day since 1923. It held the final of the football World Cup of 1994.", wiki: "Rose_Bowl_(stadium)"}
+- {id: pasadena-city-hall, name: Pasadena City Hall, osm: w37741479, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: tiles, towers: [{at: [0, 0], side: 15, height: 63}]}, phases: [[1927, now, whole]], built: "1927",
+   text: "Pasadena's city hall of 1927 in the style of the Italian Renaissance, around a garden court under a domed tower.", wiki: "Pasadena_City_Hall"}
+- {id: castle-green, name: Castle Green, osm: r7752095, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, roof: flat}, phases: [[1898, now, whole]], built: "1898",
+   text: "A wing of the Hotel Green, one of the large hotels where visitors from the East spent the winter in Pasadena after the railways came.", wiki: "Hotel_Green"}
+- {id: gamble-house, name: Gamble House, osm: w386045870, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1908, now, whole]], built: "1908, by Greene and Greene",
+   text: "A house of wood with deep eaves and sleeping porches, built for David Gamble of Procter & Gamble, the best known work of the Arts and Crafts movement in California.", wiki: "Gamble_House_(Pasadena,_California)"}
+- {id: huntington, name: Huntington mansion, at: [34.12930, -118.11440], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 30, height: 14, style: plaster, roof: hip}, phases: [[1911, now, whole]], built: "1911",
+   text: "Henry E. Huntington, who built the Pacific Electric, built this house on his ranch in San Marino. After his death in 1927 it opened with his library and gardens to the public.", wiki: "Huntington_Library"}
+- {id: grand-central-air-terminal, name: Grand Central Air Terminal, osm: w83416515, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat, towers: [{at: [0, 0], side: 6, height: 20}]}, phases: [[1929, now, whole]], built: "1929",
+   text: "The terminal of Grand Central Airport in Glendale, one of the first airports of the Los Angeles area. Its runway is gone.", wiki: "Grand_Central_Airport_(California)"}

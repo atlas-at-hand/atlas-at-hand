@@ -19,7 +19,7 @@ import { shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
-import { loadStep, useMoment, useStory } from './data/wars';
+import { loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
 import { type Peoples } from './regions/peoples';
@@ -50,8 +50,9 @@ import { Inspector } from './views/Inspector';
 import { Search } from './views/Search';
 import { TextView } from './views/TextView';
 import { About } from './views/About';
+import { type CityChoice, Explore } from './views/Explore';
 import { ThemeButton } from './views/ThemeButton';
-import { StoryPanel, WarList } from './views/WarPanel';
+import { StoryPanel } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
 import type { WarEntry } from './wars/wars';
 
@@ -86,6 +87,9 @@ function comparedReconstruction(catalogue: Catalogue | null, state: MapState, ac
     null
   );
 }
+
+/** How high the camera goes when the reader leaves a city from its list: well above where cities show. */
+const LEFT_CITY = 400_000;
 
 export function App() {
   const state = useMapState();
@@ -123,6 +127,8 @@ export function App() {
   const natural = layers.some((layer) => layer.kind === 'landscape');
   const coasts = !state.layers.includes('coastline') && !natural;
   const citySets = useMemo(() => (state.layers.includes('cities') ? catalogue?.vectors?.filter((set) => set.layer === 'cities') ?? [] : []), [catalogue, state.layers]);
+  const cityChoices = useMemo(() => CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id)
+    .map(({ id, title }): CityChoice => ({ id, name: title, about: t(`cityEnterText.${city.id}`) }))), [citySets]);
   const under = cityUnder(state.camera);
   const citySet = citySets.find(({ id }) => id === under?.id);
   const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
@@ -149,6 +155,7 @@ export function App() {
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
+  const onPage = story !== null && showsPage(story, told);
   const moment = useMoment(state.year, war, step);
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
   const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, dark, failed);
@@ -234,11 +241,11 @@ export function App() {
   }, [index, state.release, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
   useEffect(() => {
-    const place = step?.view ?? (story?.kind === 'country' && story.step === null ? index?.countries[story.id] : null);
+    const place = step?.view ?? (story?.kind === 'country' && onPage ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
     placeless.current = false;
     flyTo(place);
-  }, [step, story, index, flyTo]);
+  }, [step, story, onPage, index, flyTo]);
 
   const panel = useRef<HTMLElement>(null);
   const opened = story && `${story.kind} ${story.id} ${story.step === null}`;
@@ -262,7 +269,7 @@ export function App() {
         names={second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
-        waiting={status === 'loading' || ((loading || (story !== null && story.step !== null && war === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || (story !== null && !onPage && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -331,20 +338,27 @@ export function App() {
         />
         <DateControl id="date" label={t('date')} year={state.year} wars={wars} onChange={store.setYear} />
         <CompareControl compareYear={state.compareYear} wars={wars} />
+        <Explore
+          cities={cityChoices}
+          city={citySet?.id ?? null}
+          onCity={(id) => showWhole(CITIES.find((city) => city.id === id)!)}
+          onLeaveCity={() => store.setCamera({ ...state.camera, height: Math.max(state.camera.height, LEFT_CITY), tilt: 0, heading: 0 })}
+          wars={warSet ? wars : null}
+          onWantWars={() => setSearching(true)}
+          year={state.year}
+          countries={warSet && index ? Object.keys(index.countries) : null}
+          regions={index?.country_regions}
+          commanders={warSet ? (index?.commanders ?? null) : null}
+          hasWars={warSet !== undefined}
+          story={story}
+          onOpen={openStory}
+          onClose={() => store.setStory(null)}
+        />
         {inCity && under && (
           <CityPanel
             index={inCity} year={state.year} last={MAX_YEAR} landmark={inCity.landmarks.find(({ id }) => id === landmark) ?? null}
             onYear={store.setYear} onStage={showStage} onWhole={() => showWhole(under)} onLandmark={(found) => showLandmark(under.id, found)}
           />
-        )}
-        {!citySet && !story && CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id).map(({ id, title }) => (
-          <p key={id} className="enter">
-            <button type="button" onClick={() => showWhole(city)}>{t('cityEnter', { city: title })}</button>
-            <span>{t(`cityEnterText.${city.id}`)}</span>
-          </p>
-        )))}
-        {!story && !inCity && vectors.some((set) => set.layer === 'wars' && state.year >= set.first_year) && (
-          <WarList wars={wars} year={state.year} onOpen={openStory} />
         )}
         {status === 'missing' && <p className="notice">{t('catalogueMissing', { release: state.release })}</p>}
         {status === 'error' && <p className="error">{t('catalogueError')}</p>}

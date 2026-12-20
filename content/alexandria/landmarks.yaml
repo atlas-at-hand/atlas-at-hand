@@ -1,0 +1,488 @@
+# The landmarks of Alexandria, with the recipe each one is drawn from (web/src/city/landmarks.ts and alexandria.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from
+# OpenStreetMap. Most of the ancient city lies under the modern one or under the sea, so the places of many of its
+# buildings are known only from ancient writers and are marked as inferred. The street grid runs 66 degrees east of north,
+# so buildings on it face 336 (towards the sea) or 66 (east along the Canopic Way). A mosque's front looks away from Mecca.
+# New here: the lighthouse on Pharos and the tilted roof of the Bibliotheca Alexandrina.
+
+# Pharos and the harbours
+- {id: pharos, name: Lighthouse of Alexandria, earlier: [Pharos, 1303], at: [31.21385, 29.88545], turn: 336, rank: 1, evidence: inferred,
+   shape: {kind: pharos, width: 30, depth: 30, height: 103},
+   phases: [[280 BCE, 956, whole], [956, 1303, whole, {kind: pharos, width: 30, depth: 30, height: 80}], [1303, 1477, ruin]],
+   built: "about 280 BCE, under Ptolemy II, by Sostratus of Cnidus",
+   text: "One of the Seven Wonders of the Ancient World, and for centuries one of the tallest buildings on Earth. Its height and its look are known from writers and coins, not from remains, so this is a reconstruction. Earthquakes broke it, and Sultan Qaitbay built his fort with its stones.",
+   wiki: Lighthouse_of_Alexandria}
+- {id: qaitbay, name: Citadel of Qaitbay, at: [31.21374, 29.88539], turn: 336, rank: 1, evidence: standing,
+   shape: {kind: keep, width: 30, depth: 30, height: 17, turret: 5},
+   phases: [[1479, now, whole]], built: "1477 to 1479, for Sultan Qaitbay",
+   text: "A fort on the place of the lighthouse, built against the Ottomans with some of its stones. The British fleet damaged it in 1882, and it was restored in the 20th century.",
+   wiki: Citadel_of_Qaitbay}
+- {id: colossus-king, name: Colossus of a Ptolemy, at: [31.21350, 29.88590], turn: 156, rank: 4, evidence: excavated,
+   shape: {kind: statue, height: 13}, phases: [[280 BCE, 1303, whole]], built: "3rd century BCE",
+   text: "A king of Egypt in red granite, over 11 metres tall. Divers found its pieces under the water at the foot of Qaitbay in the 1990s.",
+   wiki: Lighthouse_of_Alexandria}
+- {id: colossus-queen, name: Colossus of a Ptolemaic queen, at: [31.21340, 29.88570], turn: 156, rank: 4, evidence: excavated,
+   shape: {kind: statue, height: 12}, phases: [[280 BCE, 1303, whole]], built: "3rd century BCE",
+   text: "Its pair, a queen as the goddess Isis. The two may have stood at the foot of the lighthouse.",
+   wiki: Lighthouse_of_Alexandria}
+- {id: isis-pharia, name: Temple of Isis Pharia, at: [31.21150, 29.88400], turn: 156, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 18, depth: 34, podium: 2.5, column: 10, front: 6},
+   phases: [[250 BCE, 400, whole]], built: "3rd century BCE",
+   text: "Isis of the lighthouse, protector of sailors, appears on the city's coins beside it. Where her temple on the island stood is not known.",
+   wiki: Isis}
+- {id: pharos-village, name: Pharos village, at: [31.20750, 29.87300], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 40, depth: 30, height: 4, porch: 0, ground: paving, open: true},
+   phases: [[700 BCE, 300 BCE, whole]], built: "before the city",
+   text: "Homer names the island of Pharos, a day's sail from Egypt. Fishermen lived on it before Alexandria, and their village is a guess.",
+   wiki: Lighthouse_of_Alexandria}
+- {id: ras-el-tin, name: Ras el-Tin Palace, osm: w981275979, turn: 336, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: flat},
+   phases: [[1847, now, whole]], built: "1834 to 1847 for Muhammad Ali, rebuilt in the 1920s",
+   text: "The first palace of Muhammad Ali's family in Alexandria, on the cape of figs. King Farouk signed his abdication here in 1952 and sailed into exile from its quay.",
+   wiki: Ras_El_Tin_Palace}
+- {id: mursi, name: Mosque of Abu al-Abbas al-Mursi, osm: w32747541, turn: 316, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 56, depth: 44, height: 17, colour: plaster, portal: 18,
+           domes: [{at: [0, -4], diameter: 20, top: 40, style: carved}, {at: [-18, 12], diameter: 9, top: 25, style: carved}, {at: [18, 12], diameter: 9, top: 25, style: carved}],
+           minarets: [{at: [20, 18], height: 73, style: mamluk}]},
+   phases: [[1307, 1929, whole, {kind: cairene, width: 30, depth: 28, height: 11, domes: [{at: [0, -4], diameter: 12, top: 22, style: plain}], minarets: [{at: [11, 11], height: 30, style: ottoman}]}],
+           [1943, now, whole]],
+   built: "over the tomb of a saint who died in 1286: a mosque of 1307, rebuilt in 1477, and the present one, which King Fuad ordered in 1934",
+   text: "The largest mosque of Alexandria, over the tomb of a Sufi from Murcia in Spain. The present building, in the style of the Mamluks, was designed by the Italian architect Mario Rossi.",
+   wiki: Abu_al-Abbas_al-Mursi_Mosque}
+- {id: busiri, name: Mosque of al-Busiri, osm: w110658131, turn: 316, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 46, depth: 21, height: 11, colour: white, domes: [{at: [0, -2], diameter: 9, top: 21, style: plain}], minarets: [{at: [15, 8], height: 34, style: ottoman}]},
+   phases: [[1860, now, whole]], built: "the tomb of a poet who died in about 1294, the mosque of the 19th century",
+   text: "The tomb of al-Busiri, author of the Burda, a poem in praise of the Prophet that is recited all over the Muslim world.",
+   wiki: Al-Busiri}
+- {id: terbana, name: Terbana Mosque, osm: w1322303403, turn: 316, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 29, depth: 15, height: 9, colour: brick, stripes: true, minarets: [{at: [9, 4], height: 26, low: 6, style: ottoman}]},
+   phases: [[1685, now, whole]], built: "1684 to 1685, for the merchant Ibrahim Terbana",
+   text: "A mosque of the Turkish town, raised on the ground floor of shops, with red and black brick on its front in the way of the Delta and ancient columns inside.",
+   wiki: List_of_mosques_in_Alexandria}
+- {id: shorbagi, name: Shorbagi Mosque, at: [31.20010, 29.88600], turn: 316, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 24, height: 10, colour: brick, stripes: true, minarets: [{at: [12, 8], height: 28, low: 6, style: ottoman}]},
+   phases: [[1757, now, whole]], built: "1757, for Abd al-Baqi al-Shorbagi",
+   text: "A mosque over shops in the Turkish town, with a hall of ancient columns and tiles from Tunisia and Turkey.",
+   wiki: List_of_mosques_in_Alexandria}
+- {id: nasr-el-din, name: Mosque of Sidi Nasr al-Din, osm: w385723522, turn: 316, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 27, depth: 17, height: 8, colour: white, domes: [{at: [0, 0], diameter: 8, top: 17, style: plain}]},
+   phases: [[1800, now, whole]], built: "the 19th century, over an older tomb",
+   text: "One of the many small mosques with the tomb of a saint in the Turkish town, which grew on the silt between the city and Pharos.",
+   wiki: Abu_al-Abbas_al-Mursi_Mosque}
+- {id: western-dockyards, name: Arsenal of Muhammad Ali, at: [31.19870, 29.87650], turn: 156, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 160, depth: 60, height: 12, count: 6},
+   phases: [[1829, 1900, whole]], built: "from 1829, by the French engineer Lefébure de Cerisy",
+   text: "The shipyard where Muhammad Ali built his navy, in the western harbour. Its place and size are approximate.",
+   wiki: Muhammad_Ali_of_Egypt}
+
+# The royal quarter and the Great Harbour
+- {id: lochias-palace, name: Palace of the Ptolemies on Cape Lochias, at: [31.21050, 29.90300], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 120, depth: 80, height: 14, courts: 3, wing: 14, colour: marble, roof: flat},
+   phases: [[300 BCE, 272, whole], [272, 365, ruin]], built: "from about 300 BCE",
+   text: "The kings' oldest palace stood on the cape that closed the Great Harbour to the east. The end of the cape sank under the sea, where divers have found its pavements and columns.",
+   wiki: Ptolemaic_Kingdom}
+- {id: royal-harbour, name: Royal harbour and dockyards, at: [31.20800, 29.90180], turn: 336, rank: 3, evidence: excavated,
+   shape: {kind: sheds, width: 90, depth: 40, height: 9, count: 6},
+   phases: [[280 BCE, 365, whole]], built: "3rd century BCE",
+   text: "A small closed harbour for the kings' own ships, found under the water of the Eastern Harbour from 1992.",
+   wiki: Ptolemaic_Kingdom}
+- {id: antirrhodos, name: Palace on Antirrhodos, at: [31.20580, 29.89560], turn: 62, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 70, depth: 34, height: 11, courts: 1, wing: 10, colour: marble, roof: flat},
+   phases: [[250 BCE, 365, whole]], built: "3rd century BCE",
+   text: "Strabo saw a palace and a small harbour on this island in the Great Harbour. It sank in the 4th century, and divers mapped it in the 1990s.",
+   wiki: Antirhodos}
+- {id: isis-antirrhodos, name: Temple on Antirrhodos, at: [31.20660, 29.89720], turn: 62, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 14, depth: 26, podium: 2, column: 8, front: 4},
+   phases: [[100 BCE, 365, whole]], built: "1st century BCE",
+   text: "A small temple at the end of the island, perhaps of Isis. Its blocks lie on the sea floor.",
+   wiki: Antirhodos}
+- {id: timonium, name: Timonium, at: [31.20420, 29.89900], turn: 316, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 40, depth: 24, height: 9, courts: 1, wing: 7, colour: marble, roof: flat},
+   phases: [[31 BCE, 365, whole]], built: "about 31 BCE, for Mark Antony",
+   text: "After his defeat at Actium, Mark Antony built a retreat at the end of a mole and named it after Timon of Athens, who had shut himself away from people.",
+   wiki: Mark_Antony}
+- {id: poseidium, name: Temple of Poseidon, at: [31.20260, 29.90120], turn: 336, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 20, depth: 36, podium: 2.5, column: 11, front: 6},
+   phases: [[250 BCE, 365, whole]], built: "3rd century BCE",
+   text: "Strabo puts the Poseidium on a point of the Great Harbour, beside the mole of the Timonium.",
+   wiki: Mark_Antony}
+- {id: theatre, name: Theatre of the royal quarter, at: [31.20090, 29.89640], turn: 336, rank: 3, evidence: inferred,
+   shape: {kind: cavea, diameter: 90, height: 20, orchestra: 22, angle: 190, stage: [60, 10, 14]},
+   phases: [[250 BCE, 365, whole]], built: "3rd century BCE",
+   text: "Strabo says the theatre looked across to Antirrhodos. Caesar held it as a fort when the city rose against him in 48 BCE. Its place is a guess from his account.",
+   wiki: Siege_of_Alexandria_(47_BC)}
+- {id: library, name: Library of Alexandria, at: [31.20450, 29.90750], turn: 336, rank: 1, evidence: inferred,
+   shape: {kind: court, width: 70, depth: 90, height: 12, porch: 7, ground: grass},
+   phases: [[285 BCE, 272, whole]], built: "about 285 BCE, under Ptolemy I or Ptolemy II",
+   text: "The largest library of the ancient world, said to hold hundreds of thousands of scrolls. Nothing of it has been found, and its place, size and look are unknown: it is drawn as halls around a court in the palace quarter, where ancient writers put it. It declined over centuries rather than burning in one fire.",
+   wiki: Library_of_Alexandria}
+- {id: mouseion, name: Mouseion, at: [31.20620, 29.90500], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 60, depth: 70, height: 11, porch: 6, ground: grass},
+   phases: [[285 BCE, 272, whole]], built: "about 285 BCE",
+   text: "A shrine of the Muses where scholars lived and worked at the king's cost, with a walk of columns, a hall and a common dining room. Euclid, Eratosthenes and Herophilus worked in Alexandria in its time. Its place is unknown.",
+   wiki: Mouseion}
+- {id: soma, name: Soma, the tomb of Alexander, at: [31.19549, 29.90221], turn: 336, rank: 1, evidence: inferred,
+   shape: {kind: tholos, diameter: 26, height: 22, columns: 16},
+   phases: [[215 BCE, 365, whole]], built: "about 215 BCE, under Ptolemy IV",
+   text: "Ptolemy I seized Alexander's body on its way to Macedonia and brought it to Egypt. Caesar and Augustus visited the tomb. Nobody knows where it stood or what it looked like: many put it near the crossing of the two main streets, where it is drawn.",
+   wiki: Tomb_of_Alexander_the_Great}
+- {id: caesareum, name: Caesareum, at: [31.19960, 29.90020], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 120, depth: 140, height: 12, porch: 8, ground: paving},
+   phases: [[13 BCE, 366, whole], [366, 912, whole, {kind: basilica, width: 40, depth: 80, height: 22}]],
+   built: "begun by Cleopatra for Mark Antony, finished under Augustus; a church from the 4th century",
+   text: "A temple of the emperors in a great court by the harbour. It became the cathedral of the patriarchs, where a mob killed the philosopher Hypatia in 415, and burned in 912.",
+   wiki: Caesareum_of_Alexandria}
+- {id: needle-london, name: Cleopatra's Needle now in London, at: [31.20000, 29.89850], turn: 336, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 21}, phases: [[12 BCE, 1301, whole]], built: "about 1450 BCE at Heliopolis, set up here in 13 or 12 BCE",
+   text: "One of two obelisks of Thutmose III brought from Heliopolis to the front of the Caesareum. It fell and lay in the sand until it was shipped to London in 1877.",
+   wiki: "Cleopatra's_Needle,_London"}
+- {id: needle-new-york, name: Cleopatra's Needle now in New York, at: [31.20025, 29.89895], turn: 336, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 21}, phases: [[12 BCE, 1879, whole]], built: "about 1450 BCE at Heliopolis, set up here in 13 or 12 BCE",
+   text: "The other obelisk stood until 1879, when it was taken down and shipped to Central Park in New York.",
+   wiki: "Cleopatra's_Needle_(New_York_City)"}
+- {id: emporium, name: Emporium, at: [31.19660, 29.89520], turn: 336, rank: 3, evidence: inferred,
+   shape: {kind: stoa, width: 180, depth: 22, height: 9, storeys: 2},
+   phases: [[250 BCE, 641, whole]], built: "3rd century BCE",
+   text: "The market hall and the warehouses of the Great Harbour, where the grain of Egypt was loaded for Rome.",
+   wiki: Alexandria_Port}
+- {id: arsinoeion, name: Arsinoeion, at: [31.20111, 29.90378], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: temple, width: 20, depth: 34, podium: 3, column: 11, front: 6},
+   phases: [[268 BCE, 391, whole]], built: "after 270 BCE, for Arsinoe II",
+   text: "Ptolemy II built a shrine for his sister and wife Arsinoe II, who was worshipped as a goddess. Pliny says an obelisk stood in it. Its place is unknown.",
+   wiki: Arsinoe_II}
+
+# The city on the grid
+- {id: gate-sun, name: Gate of the Sun, at: [31.20420, 29.92277], turn: 66, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 26, depth: 14, height: 14, tower: 18},
+   phases: [[320 BCE, 870, whole]], built: "late 4th century BCE",
+   text: "The eastern gate, where the Canopic Way left the city for Eleusis and Canopus. Achilles Tatius describes walking the whole street from it to the Gate of the Moon.",
+   wiki: History_of_Alexandria}
+- {id: gate-moon, name: Gate of the Moon, at: [31.18760, 29.87916], turn: 246, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 26, depth: 14, height: 14, tower: 18},
+   phases: [[320 BCE, 870, whole]], built: "late 4th century BCE",
+   text: "The western gate of the Canopic Way, towards the necropolis.",
+   wiki: History_of_Alexandria}
+- {id: gymnasium, name: Gymnasium, at: [31.19699, 29.90822], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 200, depth: 110, height: 10, porch: 8, ground: grass},
+   phases: [[250 BCE, 365, whole]], built: "3rd century BCE",
+   text: "Strabo calls it the most beautiful building of the city, with walks of columns more than a stadion long, beside the Canopic Way. Young Greeks trained and studied here, and only they counted as citizens.",
+   wiki: History_of_Alexandria}
+- {id: paneum, name: Paneum, at: [31.19331, 29.90864], turn: 336, rank: 3, evidence: inferred,
+   shape: {kind: drum, diameter: 80, height: 26, top: trees},
+   phases: [[250 BCE, 641, whole]], built: "3rd century BCE",
+   text: "A man-made hill shaped like a pine cone, with a path that wound up to a view of the whole city. Some put it at Kom el-Dikka, others further east.",
+   wiki: Pan_(god)}
+- {id: tychaion, name: Tychaion, at: [31.19608, 29.89937], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: temple, width: 22, depth: 36, podium: 3, column: 12, front: 6},
+   phases: [[200 BCE, 391, whole]], built: "Ptolemaic",
+   text: "The temple of Tyche, the city's fortune, with her statue crowned by the Earth. A late Roman text puts it in the middle of the city.",
+   wiki: Tyche}
+- {id: kom-dikka-theatre, name: Roman theatre of Kom el-Dikka, osm: w604768231, turn: 336, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 33, height: 9, orchestra: 9, angle: 200, roof: true},
+   phases: [[350, 650, whole], [1964, now, ruin]], built: "4th century, changed in the 6th",
+   text: "Thirteen rows of white marble seats in a horseshoe, perhaps for concerts or meetings, with a dome over them. It lay under a hill of rubbish until Polish archaeologists dug it out in the 1960s.",
+   wiki: Kom_El_Deka}
+- {id: kom-dikka-baths, name: Baths of Kom el-Dikka, at: [31.19600, 29.90460], turn: 336, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 60, depth: 45, height: 14},
+   phases: [[350, 650, whole], [1980, now, floor]], built: "4th century",
+   text: "Large public baths of brick, with a cistern and halls heated from below. Their foundations are on show.",
+   wiki: Kom_El_Deka}
+- {id: auditoria, name: Lecture halls of Kom el-Dikka, at: [31.19530, 29.90500], turn: 66, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 110, depth: 14, height: 6},
+   phases: [[450, 700, whole], [1990, now, floor]], built: "5th and 6th centuries",
+   text: "More than twenty small halls with benches around three walls, the only rooms of a late ancient school found anywhere. Teachers of medicine and philosophy may have taught in them.",
+   wiki: Kom_El_Deka}
+- {id: villa-birds, name: Villa of the Birds, at: [31.19470, 29.90460], turn: 66, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 26, depth: 22, height: 6, style: plaster},
+   phases: [[150, 272, whole], [2000, now, floor]], built: "2nd century",
+   text: "A town house with floor mosaics of pigeons, a peacock and a panther. It burned in the 3rd century, and a roof now covers its floors.",
+   wiki: Kom_El_Deka}
+- {id: soma-crossing, name: Tetrapylon of the crossing, at: [31.19601, 29.90125], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: arch, width: 18, depth: 18, height: 16, openings: 1, four: true},
+   phases: [[150, 641, whole]], built: "Roman",
+   text: "An arch on four piers where the Canopic Way crossed the street of the Soma, as in other Roman cities of the east. It is a guess.",
+   wiki: History_of_Alexandria}
+
+# Rhakotis and the Serapeum
+- {id: rhakotis, name: Rhakotis, at: [31.18250, 29.89600], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 50, depth: 40, height: 4, porch: 0, ground: paving, open: true},
+   phases: [[600 BCE, 300 BCE, whole]], built: "before 331 BCE",
+   text: "An Egyptian village or fort on the hill where the Serapeum came to stand. The city's Egyptian name, Ra-qed, may have meant building site and the village may never have been much.",
+   wiki: Rhacotis}
+- {id: serapeum, name: Serapeum, at: [31.18280, 29.89620], turn: 66, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 77, depth: 173, height: 12, porch: 8, ground: paving},
+   phases: [[240 BCE, 391, whole], [391, 1000, ruin]], built: "about 240 BCE under Ptolemy III, rebuilt larger in the 2nd century",
+   text: "The great temple of Serapis, a god made for Greeks and Egyptians alike, in a court of columns on the hill of Rhakotis. A daughter library was kept in its halls. Christians destroyed it in 391.",
+   wiki: Serapeum_of_Alexandria}
+- {id: serapis-temple, name: Temple of Serapis, at: [31.18320, 29.89580], turn: 66, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 26, depth: 52, step: 2.5, column: 14, front: 8, side: 15, order: corinthian, stone: marble},
+   phases: [[240 BCE, 391, whole]], built: "about 240 BCE, rebuilt in the 2nd century",
+   text: "It held a famous statue of Serapis by Bryaxis, of wood covered in gold, ivory and precious stones.",
+   wiki: Serapeum_of_Alexandria}
+- {id: pompeys-pillar, name: Pompey's Pillar, at: [31.18250, 29.89640], turn: 336, rank: 1, evidence: standing,
+   shape: {kind: column, height: 26.85, diameter: 2.7}, phases: [[298, now, whole]], built: "298, for Diocletian",
+   text: "A single column of red granite from Aswan, the largest ancient column outside Rome and Constantinople. Crusaders took it for Pompey's tomb, and the name stayed.",
+   wiki: "Pompey's_Pillar"}
+- {id: serapeum-sphinx, name: Sphinx of the Serapeum, at: [31.18235, 29.89665], turn: 156, rank: 4, evidence: standing,
+   shape: {kind: sphinx, length: 4.5, height: 2.2}, phases: [[180 BCE, 391, whole], [1906, now, whole]], built: "Ptolemaic",
+   text: "Two sphinxes of red granite that were found nearby stand beside the column.",
+   wiki: Serapeum_of_Alexandria}
+- {id: john-baptist, name: Church of Saint John the Baptist, at: [31.18320, 29.89580], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: basilica, width: 26, depth: 54, height: 16},
+   phases: [[400, 641, whole]], built: "about 400, on the ruins of the Serapeum",
+   text: "Patriarch Theophilus built a church on the ruins of the Serapeum, for relics of John the Baptist and of the prophet Elisha.",
+   wiki: Serapeum_of_Alexandria}
+- {id: kom-shoqafa, name: Catacombs of Kom el-Shoqafa, osm: w32749330, turn: 336, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 9, height: 3.5},
+   phases: [[150, 400, whole], [1900, now, whole]], built: "2nd century, used until the 4th",
+   text: "Three floors of tombs cut into the rock around a round shaft, with Egyptian gods dressed as Roman soldiers. They were found in 1900, so the story goes, when a donkey fell through the ground.",
+   wiki: Catacombs_of_Kom_El_Shoqafa}
+- {id: kom-nadura, name: Fort of Kom el-Nadura, osm: w28826395, turn: 336, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 14, stone: true},
+   phases: [[1800, now, whole]], built: "a French fort of 1798 to 1801, later a signal post",
+   text: "From the top of this hill ships coming into the harbours could be seen and signalled. Napoleon's army fortified it.",
+   wiki: French_invasion_of_Egypt_and_Syria}
+- {id: theonas, name: Church of Theonas, at: [31.19056, 29.88280], turn: 66, rank: 3, evidence: inferred,
+   shape: {kind: basilica, width: 30, depth: 60, height: 18},
+   phases: [[300, 641, whole]], built: "about 300, rebuilt about 400",
+   text: "The first cathedral of the patriarchs, in the west of the city, until they moved to the Caesareum in the 4th century. After 641 it became the Western Mosque, the mosque of a thousand columns, which was taken down in 1830.",
+   wiki: Pope_Theonas_of_Alexandria}
+- {id: baucalis, name: Church of Saint Mark at Baucalis, at: [31.21000, 29.91300], turn: 66, rank: 3, evidence: inferred,
+   shape: {kind: basilica, width: 22, depth: 44, height: 14},
+   phases: [[311, 641, whole]], built: "early 4th century",
+   text: "Saint Mark, said to have brought Christianity to Egypt, was believed to be buried by the sea in the east of the city. Arius was a priest of this church.",
+   wiki: "Saint_Mark's_Coptic_Orthodox_Cathedral_(Alexandria)"}
+
+# Tombs outside the walls
+- {id: shatby, name: Necropolis of Shatby, osm: w265236553, turn: 66, rank: 3, evidence: standing,
+   shape: {kind: court, width: 40, depth: 26, height: 3, porch: 0, ground: paving, open: true},
+   phases: [[300 BCE, 100, whole], [1904, now, ruin]], built: "late 4th and 3rd century BCE",
+   text: "The oldest tombs of Alexandria, from its first generation, outside the eastern walls. Their underground rooms imitate houses.",
+   wiki: Shatby}
+- {id: mustafa-kamel, name: Tombs of Mustafa Kamel, osm: w468279361, turn: 66, rank: 3, evidence: standing,
+   shape: {kind: court, width: 40, depth: 30, height: 4, porch: 0, ground: paving, open: true},
+   phases: [[200 BCE, 100, whole], [1933, now, ruin]], built: "2nd century BCE",
+   text: "Four tombs cut around sunken courts, with Doric columns and painted plaster, found in 1933 and 1934.",
+   wiki: History_of_Alexandria}
+- {id: anfushi, name: Tombs of Anfushi, at: [31.20240, 29.87710], turn: 336, rank: 3, evidence: standing,
+   shape: {kind: court, width: 30, depth: 24, height: 3, porch: 0, ground: paving, open: true},
+   phases: [[250 BCE, 100, whole], [1901, now, ruin]], built: "3rd and 2nd centuries BCE",
+   text: "Tombs cut into the rock of Pharos, with walls painted to look like alabaster and marble.",
+   wiki: Anfoushi}
+- {id: alabaster, name: Alabaster tomb, at: [31.20330, 29.91600], turn: 336, rank: 3, evidence: standing,
+   shape: {kind: block, width: 8, depth: 9, height: 4, style: marble},
+   phases: [[300 BCE, 400, whole], [1936, now, whole]], built: "about 300 BCE",
+   text: "The front room of a Macedonian tomb of white alabaster, in the Latin cemetery. Some think it was part of the first tomb of Alexander.",
+   wiki: Tomb_of_Alexander_the_Great}
+
+# Outside the city
+- {id: nicopolis, name: Camp of Nicopolis, at: [31.23830, 29.96180], turn: 336, rank: 2, evidence: inferred,
+   shape: {kind: fort, towers: [[31.23622, 29.96047, 10, 12], [31.23775, 29.96450, 10, 12], [31.24038, 29.96314, 10, 12], [31.23885, 29.95910, 10, 12]], wall: 8, square: true},
+   phases: [[24 BCE, 640, whole]], built: "after 30 BCE, for Augustus",
+   text: "Augustus founded a town where he had beaten Mark Antony, and a legion guarded Egypt from its camp until the 3rd century. Where the camp stood is not known for certain.",
+   wiki: Nicopolis}
+- {id: eleusis, name: Temple of Demeter at Eleusis, at: [31.20400, 29.92650], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: temple, width: 18, depth: 30, podium: 2, column: 10, front: 6},
+   phases: [[250 BCE, 391, whole]], built: "3rd century BCE",
+   text: "A suburb named after Eleusis near Athens had a shrine of Demeter and its own festival. In 168 BCE a Roman envoy drew a circle in the sand around the Seleucid king Antiochus IV here and made him leave Egypt.",
+   wiki: Antiochus_IV_Epiphanes}
+- {id: taposiris-parva, name: Tower of Taposiris Parva, at: [31.27250, 30.00400], turn: 336, rank: 4, evidence: inferred,
+   shape: {kind: tower, side: 8, height: 16, stone: true},
+   phases: [[200 BCE, 700, whole]], built: "Ptolemaic",
+   text: "A village on the road to Canopus, known for its inns. Its tower is a guess, after the one that stands at Taposiris Magna to the west.",
+   wiki: Taposiris_Magna}
+
+# The Arab walls and their gates
+- {id: bab-rashid, name: Rosetta Gate, at: [31.20058, 29.91325], turn: 66, rank: 2, evidence: inferred,
+   shape: {kind: bab, width: 18, depth: 14, height: 13, round: true},
+   phases: [[870, 1880, whole]], built: "about 870, under Ahmad ibn Tulun, rebuilt by the Mamluks",
+   text: "The eastern gate of the Arab walls, on the line of the ancient Gate of the Sun, from which the road ran to Rosetta.",
+   wiki: History_of_Alexandria}
+- {id: bab-sidra, name: Bab Sidra, at: [31.18656, 29.90617], turn: 156, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 16, depth: 14, height: 12, round: true},
+   phases: [[870, 1880, whole]], built: "about 870",
+   text: "The southern gate, towards the canal and the lake. Pompey's Pillar stood outside it.",
+   wiki: Pompey's_Pillar}
+- {id: bab-bahr, name: Sea Gate, at: [31.19990, 29.89900], turn: 336, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 16, depth: 14, height: 12, round: true},
+   phases: [[870, 1880, whole]], built: "about 870",
+   text: "The gate to the Eastern Harbour, where the Caesareum had stood.",
+   wiki: History_of_Alexandria}
+- {id: bab-west, name: Western Gate, at: [31.19107, 29.88828], turn: 246, rank: 3, evidence: inferred,
+   shape: {kind: bab, width: 16, depth: 14, height: 12, round: true},
+   phases: [[870, 1880, whole]], built: "about 870",
+   text: "The western gate of the Arab walls, on the line of the Gate of the Moon, towards the western harbour.",
+   wiki: History_of_Alexandria}
+- {id: shallalat-tower, name: Tower of the Arab walls in the Shallalat Gardens, osm: w602131244, turn: 66, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 14, height: 12, stone: true},
+   phases: [[870, now, whole]], built: "9th century, rebuilt by the Mamluks",
+   text: "Most of the walls were taken down after 1880. A stretch with towers is kept in the gardens, and another tower stands by the stadium.",
+   wiki: Shallalat_Gardens}
+- {id: east-tower, name: Eastern Tower of the Arab walls, osm: w602128178, turn: 66, rank: 4, evidence: standing,
+   shape: {kind: tower, side: 16, height: 12, stone: true},
+   phases: [[870, now, whole]], built: "9th century, rebuilt by the Mamluks",
+   text: "A tower of the medieval walls, left standing when the stadium was built against it.",
+   wiki: Alexandria_Stadium}
+
+# Churches and mosques of late antiquity and the Middle Ages
+- {id: attarine, name: Attarine Mosque, at: [31.19470, 29.89860], turn: 316, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 32, depth: 24, height: 11, colour: plaster, minarets: [{at: [11, 10], height: 30, style: mamluk}]},
+   phases: [[370, 641, whole, {kind: basilica, width: 30, depth: 56, height: 18}], [1084, 1901, whole, {kind: cairene, width: 40, depth: 40, height: 9, colour: stone, court: [24, 24], minarets: [{at: [14, 16], height: 24, style: fatimid}]}], [1901, now, whole]],
+   built: "a church of Saint Athanasius of about 370; a mosque from 1084, rebuilt in 1901",
+   text: "Badr al-Jamali turned the old church into a mosque for the Fatimids. Napoleon's soldiers took the stone coffin of a pharaoh from it to the Louvre, and the British Museum has it now.",
+   wiki: Attarine_Mosque}
+- {id: nabi-daniel, name: Nabi Daniel Mosque, at: [31.19540, 29.90190], turn: 316, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 30, height: 11, colour: white, domes: [{at: [0, -3], diameter: 12, top: 24, style: plain}], minarets: [{at: [13, 12], height: 30, style: ottoman}]},
+   phases: [[1790, now, whole]], built: "1790, over the grave of a scholar; enlarged by Muhammad Ali in 1822",
+   text: "A mosque with the tombs of a holy man and of members of Muhammad Ali's family. A story that the tomb of Alexander lies under it has led to digs, and none found it.",
+   wiki: Nabi_Daniel_Mosque}
+
+# The European city of the 19th century
+- {id: muhammad-ali-statue, name: Statue of Muhammad Ali, at: [31.19870, 29.89360], turn: 336, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 12}, phases: [[1873, now, whole]], built: "1873, by Henri Jacquemart",
+   text: "The ruler on horseback, in the square laid out in the 1830s as the Place des Consuls, later Muhammad Ali Square and today Tahrir Square.",
+   wiki: Muhammad_Ali_of_Egypt}
+- {id: saint-mark-coptic, name: Saint Mark's Coptic Orthodox Cathedral, osm: w29975362, turn: 66, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 64, height: 18, facade: true, towers: 2},
+   phases: [[1819, 1950, whole, {kind: church, width: 20, depth: 46, height: 14}], [1952, now, whole]],
+   built: "on the place of a church held to date from the 1st century, rebuilt in 1819 and in the 1950s",
+   text: "The seat of the Coptic pope, who is the patriarch of Alexandria. By tradition Saint Mark founded the church of Alexandria here.",
+   wiki: "Saint_Mark's_Coptic_Orthodox_Cathedral_(Alexandria)"}
+- {id: saint-catherine, name: Saint Catherine's Cathedral, osm: w655944901, turn: 55, rank: 2, evidence: standing,
+   shape: {kind: church, width: 26, depth: 62, height: 20, facade: true, towers: 1},
+   phases: [[1850, now, whole]], built: "1847 to 1850",
+   text: "The Latin cathedral of Alexandria, for its Italians, Maltese and French. King Victor Emmanuel III of Italy, who died in exile in Alexandria in 1947, was buried here until 2017.",
+   wiki: "St._Catherine's_Cathedral,_Alexandria"}
+- {id: evangelismos, name: Cathedral of the Annunciation, osm: w655944907, turn: 17, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 36, height: 16, porticos: 1, dome: {diameter: 10, top: 28, surface: lead}, colour: white},
+   phases: [[1856, now, whole]], built: "1847 to 1856",
+   text: "The Greek Orthodox cathedral of the patriarchate of Alexandria, which serves the Orthodox of all Africa.",
+   wiki: Greek_Orthodox_Patriarchate_of_Alexandria}
+- {id: saint-mark-anglican, name: Saint Mark's Anglican Church, osm: w1124094350, turn: 19, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 30, height: 12, side: 6, top: 24, tip: lantern},
+   phases: [[1855, now, whole]], built: "1839 to 1855",
+   text: "Built for the British on land that Muhammad Ali gave, in a style that mixes the Gothic with the Moorish.",
+   wiki: Muhammad_Ali_of_Egypt}
+- {id: eliyahu-hanavi, name: Eliyahu Hanavi Synagogue, osm: w29975351, turn: 142, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 26, depth: 40, height: 17, columns: 4, porch: [16, 4], colour: white, roof: flat},
+   phases: [[1850, now, whole]], built: "1836 to 1850, on the place of a synagogue that French guns had destroyed in 1798",
+   text: "One of the largest synagogues of the Middle East, for a community of about 40,000 in the 1940s. Almost all of them left by the 1960s. The building was restored and opened again in 2020.",
+   wiki: Eliyahu_Hanavi_Synagogue}
+- {id: masr-station, name: Masr railway station, osm: w28826667, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: flat},
+   phases: [[1927, now, whole]], built: "1927; the first station of 1856 stood on the same place",
+   text: "The end of the first railway in Africa and the Middle East, from Alexandria to Cairo, which Robert Stephenson built from 1851 to 1856.",
+   wiki: Alexandria_railway_station_(Egypt)}
+- {id: graeco-roman, name: Graeco-Roman Museum, osm: w110658139, turn: 336, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 50, depth: 80, height: 12, columns: 6, porch: [22, 6], colour: ochre, roof: flat},
+   phases: [[1895, now, whole]], built: "1892 to 1895",
+   text: "The museum of the city's Greek and Roman past, founded by Giuseppe Botti, with a front like a temple. It reopened in 2023 after many years of work.",
+   wiki: Graeco-Roman_Museum}
+- {id: zizinia, name: Theatre of the Alexandria Center of Arts, osm: w772066545, turn: 66, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat},
+   phases: [[1888, now, whole]], built: "1888",
+   text: "A villa of the late 19th century on Horreya Road, the old Canopic Way, now a centre of the arts.",
+   wiki: History_of_Alexandria}
+
+# The 20th century
+- {id: sayed-darwish, name: Sayed Darwish Theatre, osm: w29975393, turn: 336, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat},
+   phases: [[1921, now, whole]], built: "1918 to 1921, by Georges Baroque",
+   text: "The opera house of Alexandria, built as the Teatro Mohamed Ali after the Odéon in Paris and named after the composer Sayed Darwish in 1962.",
+   wiki: Alexandria_Opera_House}
+- {id: cecil, name: Cecil Hotel, osm: w110658142, turn: 336, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat},
+   phases: [[1929, now, whole]], built: "1929",
+   text: "A hotel on the harbour front built by a Jewish family from Alexandria. Montgomery's staff, Somerset Maugham and Winston Churchill stayed here, and it appears in Lawrence Durrell's Alexandria Quartet.",
+   wiki: Cecil_Hotel_(Alexandria)}
+- {id: national-museum, name: Alexandria National Museum, osm: w110658128, turn: 336, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: flat},
+   phases: [[1926, now, whole]], built: "1926, as the house of the timber merchant Assad Bassili",
+   text: "An Italian palace of the 1920s that became a museum of the whole history of the city in 2003.",
+   wiki: Alexandria_National_Museum}
+- {id: royal-jewellery, name: Royal Jewellery Museum, osm: w1008645834, turn: 48, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles},
+   phases: [[1923, now, whole]], built: "1919 to 1923, for Princess Fatma al-Zahraa",
+   text: "The palace of a granddaughter of Khedive Ismail, which now shows the jewels of the royal family.",
+   wiki: Royal_Jewelry_Museum}
+- {id: stadium, name: Alexandria Stadium, at: [31.19706, 29.91322], turn: 70, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 125, height: 14, field: [112, 73]},
+   phases: [[1929, now, whole]], built: "1929",
+   text: "The oldest stadium in Egypt and among the oldest in Africa. King Fuad opened it, and it held the first Mediterranean Games in 1951.",
+   wiki: Alexandria_Stadium}
+- {id: unknown-soldier, name: Memorial of the Unknown Soldier, at: [31.20010, 29.89330], turn: 336, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 40, depth: 14, height: 14},
+   phases: [[1938, now, whole]], built: "1938, as a memorial to Khedive Ismail",
+   text: "The Italians of Alexandria gave it to the city in honour of Khedive Ismail. It became the memorial of the navy's unknown soldier in 1964.",
+   wiki: Al-Manshiyya}
+- {id: saad-zaghloul, name: Statue of Saad Zaghloul, at: [31.20080, 29.89950], turn: 336, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 16}, phases: [[1938, now, whole]], built: "1938, by Mahmoud Mokhtar",
+   text: "The leader of the revolution of 1919 against British rule, on a tall base facing the sea.",
+   wiki: Saad_Zaghloul}
+- {id: qaed-ibrahim, name: Qaed Ibrahim Mosque, osm: w385725357, turn: 316, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 40, depth: 22, height: 12, colour: white, domes: [{at: [0, -2], diameter: 10, top: 24, style: plain}], minarets: [{at: [15, 8], height: 45, style: mamluk}]},
+   phases: [[1948, now, whole]], built: "1948, by Mario Rossi, on the hundredth anniversary of the death of Ibrahim Pasha",
+   text: "The meeting place of the crowds in 2011, when protests against Hosni Mubarak filled the square in front of it.",
+   wiki: Al-Qaed_Ibrahim_Mosque}
+- {id: haramlik, name: Haramlik of the Montaza Palace, at: [31.28849, 30.01598], turn: 336, rank: 2, evidence: standing,
+   shape: {kind: block, width: 70, depth: 40, height: 22, style: plaster, roof: hip},
+   phases: [[1932, now, whole]], built: "1932, for King Fuad I",
+   text: "A summer palace in Italian and Turkish styles, with a tower like that of the Palazzo Vecchio in Florence, in a park of 150 hectares on the sea.",
+   wiki: Montaza_Palace}
+- {id: salamlek, name: Salamlek of the Montaza Palace, at: [31.28659, 30.01517], turn: 336, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 26, height: 14, style: plaster, roof: hip},
+   phases: [[1892, now, whole]], built: "1892, for Khedive Abbas II",
+   text: "A hunting lodge in the style of an Austrian house for the khedive's mistress, the first building of the park. It is now a hotel.",
+   wiki: Montaza_Palace}
+- {id: bibliotheca, name: Bibliotheca Alexandrina, at: [31.20873, 29.90898], turn: 345, rank: 1, evidence: standing,
+   shape: {kind: tilted, width: 160, depth: 160, height: 32, low: -2},
+   phases: [[2002, now, whole]], built: "1995 to 2002, by the Norwegian firm Snøhetta",
+   text: "A library and centre of learning in memory of the ancient one, with room for 8 million books. Its round roof of glass and aluminium tilts down to the sea, and its granite wall is carved with letters of 120 scripts.",
+   wiki: Bibliotheca_Alexandrina}
+- {id: planetarium, name: Planetarium of the Bibliotheca, osm: w157879323, turn: 336, rank: 4, evidence: standing,
+   shape: {kind: egg, width: 18, depth: 18, height: 18},
+   phases: [[2002, now, whole]], built: "2002",
+   text: "A dark sphere on the square of the library, half sunk in the ground.",
+   wiki: Bibliotheca_Alexandrina}
+- {id: stanley, name: Stanley Bridge, at: [31.23450, 29.94920], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 22, depth: 12, height: 18, tower: 22},
+   phases: [[2001, now, whole]], built: "2001",
+   text: "A bridge on the Corniche across Stanley Bay, with towers in the Islamic style at each end.",
+   wiki: Stanley_Bridge}
+
+# Added last: the racecourse, the western tombs, a lost synagogue and the city along the tram
+- {id: lageion, name: Lageion, earlier: [Hippodrome, 400], at: [31.17350, 29.88900], turn: 66, rank: 2, evidence: inferred,
+   shape: {kind: circus, length: 615, width: 110, height: 12, obelisks: 0},
+   phases: [[270 BCE, 400, whole], [400, 1890, grass]], built: "3rd century BCE",
+   text: "The hippodrome of Alexandria, named after Ptolemy I, son of Lagos. The French measured it at 615 metres long in 1798, and houses covered it at the end of the 19th century. Where it lay below the Serapeum is known only from those plans.",
+   wiki: Lageion}
+- {id: gabbari, name: Necropolis of Gabbari, at: [31.17650, 29.87350], turn: 66, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 60, depth: 40, height: 3, porch: 0, ground: paving, open: true},
+   phases: [[280 BCE, 400, whole]], built: "from the 3rd century BCE",
+   text: "The great cemetery west of the city, Strabo's Necropolis. French archaeologists dug up hundreds of its tombs in 1996 and 1997, before a motorway bridge was built over them. Its exact edges are a guess.",
+   wiki: History_of_Alexandria}
+- {id: great-synagogue, name: Great Synagogue, at: [31.20450, 29.91700], turn: 66, rank: 3, evidence: inferred,
+   shape: {kind: basilica, width: 32, depth: 70, height: 18},
+   phases: [[100 BCE, 117, whole]], built: "by the 1st century BCE",
+   text: "The Talmud describes a synagogue of Alexandria with a double colonnade, so large that a flag told the people at the back when to answer Amen. It was destroyed in the Jewish revolt under Trajan. Nobody knows where it stood, so it is put in the Delta quarter, where most Jews lived.",
+   wiki: History_of_the_Jews_in_Alexandria}
+- {id: sporting, name: Alexandria Sporting Club, at: [31.21526, 29.93311], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: court, width: 560, depth: 380, height: 2, porch: 0, ground: grass, open: true},
+   phases: [[1890, now, whole]], built: "1890",
+   text: "Founded in 1890 by Prince Omar Toussoun with the British of the city, around a racecourse. It is one of the oldest clubs in Egypt.",
+   wiki: Alexandria_Sporting_Club}
+- {id: victoria-college, name: Victoria College, at: [31.24896, 29.97802], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 20, height: 16, style: plaster},
+   phases: [[1909, now, whole]], built: "the school was founded in 1902; when it moved here is a guess",
+   text: "A British school for the sons of Egypt's elite and of the city's foreign families, founded under Lord Cromer. Kings, princes and film stars studied here.",
+   wiki: "Victoria_College,_Alexandria"}
+- {id: university, name: Alexandria University, osm: w384285009, turn: 66, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster, roof: flat},
+   phases: [[1942, now, whole]], built: "the university was founded in 1938; this building's year is a guess",
+   text: "The university began in 1938 as a branch of Fuad I University in Cairo and became Farouk I University in 1942. It took its present name after the revolution of 1952.",
+   wiki: Alexandria_University}
+- {id: san-stefano, name: San Stefano Grand Plaza, osm: w112447566, turn: 150, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 60, wall: glass, roof: flat},
+   phases: [[2007, now, whole]], built: "2000s",
+   text: "A hotel tower and shops on the Corniche, on the place of the San Stefano Hotel and Casino of the 19th century, which was pulled down for it.",
+   wiki: San_Stefano_Grand_Plaza}
