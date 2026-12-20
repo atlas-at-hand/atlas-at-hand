@@ -34,9 +34,9 @@ function rose(out: Solids, [x, y]: readonly [number, number], z: number, r: numb
   }
 }
 
-function gothicTower(out: Solids, x: number, y: number, side: number, height: number, nave: number, masonry = STONE, cap = masonry): void {
-  // Much higher than the church, it carries a spire.
-  const top = height > nave * 1.75 ? height * 0.62 : height;
+function gothicTower(out: Solids, x: number, y: number, side: number, height: number, nave: number, masonry = STONE, cap = masonry, helm = false): void {
+  // Much higher than the church, it carries a spire, or else a low helm where it has one.
+  const top = helm ? height - side * 1.1 : height > nave * 1.75 ? height * 0.62 : height;
   const split = Math.min(nave * 0.9, top * 0.66);
   out.box(x, y, side, side, -3, split, windows(side / 2, split * 0.48, masonry), masonry);
   out.box(x, y, side * 0.94, side * 0.94, split, top, windows(side * 0.47, (top - split) * 0.98, masonry), masonry);
@@ -46,11 +46,16 @@ function gothicTower(out: Solids, x: number, y: number, side: number, height: nu
     out.box(px, py, side * 0.17, side * 0.17, -3, top + 1, masonry);
     needle(out, px, py, top + 1, top + side * 0.36, side * 0.08, masonry);
   }
-  if (top < height) needle(out, x, y, top, height, side * 0.42, cap);
+  if (helm) {
+    // A bell-shaped cap, an open lantern on it and a short point.
+    out.dome(x, y, top + 0.5, side * 0.5, side * 0.45, cap, { sides: 8, rings: 4 });
+    out.round(x, y, top + side * 0.45, top + side * 0.75, side * 0.16, side * 0.16, patterned(cap, MATERIAL.arcade, 1, side * 0.3), 8);
+    needle(out, x, y, top + side * 0.75, height, side * 0.18, cap);
+  } else if (top < height) needle(out, x, y, top, height, side * 0.42, cap);
 }
 
 /** Its front looks out of the two towers, and its round end lies at the back. */
-export function cathedral(out: Solids, { width, depth, height, transept, towers: [left, right], spire, crossing, burned, brick }: Of<'cathedral'>): void {
+export function cathedral(out: Solids, { width, depth, height, transept, towers: [left, right], spire, crossing, burned, brick, helm }: Of<'cathedral'>): void {
   const [masonry, roof] = brick ? [BRICK, COPPER] : [STONE, ROOF];
   const slim = width < 20;
   const nave = slim ? width * 0.72 : width * 0.36;
@@ -119,7 +124,7 @@ export function cathedral(out: Solids, { width, depth, height, transept, towers:
     out.triangle([at + wide / 2, y, doors * 0.55], [at - wide / 2, y, doors * 0.55], [at, y, doors], S.dark);
   }
   rose(out, [0, front + 0.8], eaves * 0.64, Math.min(nave * 0.36, eaves * 0.2), 'front');
-  for (const [x, tall] of [[-1, left], [1, right]] as const) if (tall) gothicTower(out, x * (width / 2 - side / 2), front - side / 2 + 0.2, side, tall, height, masonry, brick ? roof : masonry);
+  for (const [x, tall] of [[-1, left], [1, right]] as const) if (tall) gothicTower(out, x * (width / 2 - side / 2), front - side / 2 + 0.2, side, tall, height, masonry, brick ? roof : masonry, helm);
 }
 
 /** Piers outside the walls, with arches that fly over the aisles to hold the vault. */

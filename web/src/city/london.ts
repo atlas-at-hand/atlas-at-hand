@@ -11,6 +11,8 @@ type Ring = readonly (readonly [number, number])[];
 
 /** Stone from Portland, which most of the city's great buildings are made of. */
 const PORTLAND: Surface = { ...S.travertine, colour: [221, 215, 200] };
+/** The lime-washed walls of the village churches of Denmark. */
+const WHITEWASH: Surface = { ...S.plaster, colour: [242, 239, 232] };
 const YELLOW_BRICK: Surface = { ...S.brick, colour: [176, 142, 104] };
 const IRON: Surface = { ...S.lead, colour: [122, 140, 148] };
 const WHITE: Surface = { ...S.marble, colour: [238, 238, 234] };
@@ -91,6 +93,11 @@ function tip(out: Solids, x: number, y: number, side: number, low: number, top: 
     const foot = low + (top - low) * 0.12;
     out.round(x, y, low, foot, side * 0.46, side * 0.42, stone, 8);
     needle(out, x, y, foot, top, side * 0.42, S.slate);
+  } else if (kind === 'saddle') {
+    // A saddle roof between two stepped gables, as on the towers of Danish village churches.
+    const rise = top - low;
+    out.gable(x, y, side, side, low, rise, S.tiles, stone, 0.2);
+    for (const end of [-1, 1]) for (let i = 0; i < 4; i++) out.box(x, y + (end * side) / 2, side * (1 - i * 0.24), 0.7, low, low + (rise * (i + 1)) / 4 + 0.4, stone);
   } else if (kind === 'lantern') {
     const [drum, high] = [low + (top - low) * 0.5, top - low];
     out.round(x, y, low, drum, side * 0.36, side * 0.34, patterned(stone, MATERIAL.arcade, side * 0.27, high * 0.48), 8);
@@ -118,8 +125,8 @@ function portico(out: Solids, y: number, width: number, deep: number, high: numb
 }
 
 /** A parish church with its tower at the front. */
-export function steeple(out: Solids, { width, depth, height, side, top, tip: kind, brick, portico: columns, dome, open }: Of<'steeple'>): void {
-  const stone = PORTLAND;
+export function steeple(out: Solids, { width, depth, height, side, top, tip: kind, brick, portico: columns, dome, open, whitewash }: Of<'steeple'>): void {
+  const stone = whitewash ? WHITEWASH : PORTLAND;
   const wall = patterned(brick ? S.brick : stone, MATERIAL.windows, 5, height * 0.62);
   const porch = columns ? depth * 0.14 : 0;
   const tower = depth / 2 - porch - side / 2;
@@ -133,11 +140,11 @@ export function steeple(out: Solids, { width, depth, height, side, top, tip: kin
     for (const y of [-1, 1]) out.box(0, middle + (y * (long - 0.9)) / 2, width, 0.9, -3, height, wall, stone);
   } else {
     const eaves = height * 0.72;
-    out.box(0, middle, width, long, -3, eaves, wall, null).gable(0, middle, width, long, eaves, height - eaves, S.slate, brick ? S.brick : stone, 0.4);
+    out.box(0, middle, width, long, -3, eaves, wall, null).gable(0, middle, width, long, eaves, height - eaves, whitewash ? S.tiles : S.slate, brick ? S.brick : stone, 0.4);
     if (dome) out.round(0, middle, eaves, height + 2, dome / 2 + 0.6, dome / 2, stone, 20).dome(0, middle, height + 2, dome / 2, dome * 0.36, S.lead, { sides: 20 });
   }
   if (columns) portico(out, depth / 2 - porch, width * 0.8, porch, height * 0.62, stone);
-  const square = { none: 1, spire: 0.6, lantern: 0.68, stages: 0.5 }[kind] * top;
+  const square = { none: 1, spire: 0.6, lantern: 0.68, stages: 0.5, saddle: 0.8 }[kind] * top;
   out.box(0, tower, side, side, -3, square, patterned(brick ? S.brick : stone, MATERIAL.windows, side / 2, Math.max(5, square / 4)), stone);
   for (const z of [square * 0.55, square]) out.box(0, tower, side * 1.07, side * 1.07, z - 0.5, z, stone);
   tip(out, 0, tower, side, square, top, kind, stone);

@@ -323,6 +323,11 @@ NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
 # of the Baltic in 1000 BCE. The plain lies 5 to 20 m up, and the ridge of Uppsalaåsen about 30 to 45 m.
 UPPSALA = City("uppsala", 59.8770, 17.6350)
 
+# Between Frederiksborg Castle and the market town at its gate, so that the castle on its islands, the baroque garden and
+# the old town lie on the finer ground in the middle, and Fredensborg Palace by Esrum Lake 8 km to the north-east,
+# Gribskov, Store Dyrehave, the east end of Arresø and Allerød on the rest. The land lies 20 to 70 m up.
+HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
+
 # On the Ume river 2 km south of the town's middle, so that the grid of 1888 lies on the finer ground, and Backen with
 # its medieval church 5 km to the west, Stornorrfors 7 km to the west and the outport of Holmsund 12 km to the
 # south on the rest. The land rises out of the sea by about 8 mm a year, so the story begins when the shore lay far
