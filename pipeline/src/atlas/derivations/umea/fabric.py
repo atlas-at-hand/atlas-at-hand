@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 import shapely
+import shapely.affinity
 from scipy.special import ndtr
 from shapely.geometry.base import BaseGeometry
 from shapely.prepared import prep
@@ -31,8 +32,9 @@ from atlas.derivations.st_petersburg.waters import Dry
 from atlas.derivations.stockholm.fabric import Smooth
 from atlas.importers.osm import Feature
 
-# Metres along the street and behind it: a house in the town of the 1640s, in the rest of the town, and further out.
-CROWDED, NEAR, FAR = (13.0, 10.0), (15.0, 9.0), (17.0, 8.0)
+# Metres along the street and behind it: a house in the town of the 1640s, in the rest of the town, and further out. The
+# houses are longer along the street than deep, so that the ridges of their gable roofs run along it.
+CROWDED, NEAR, FAR = (14.0, 8.0), (15.0, 8.0), (16.0, 7.5)
 # Within these distances of the town hall square.
 TOWN, OUTER = 450, 1500
 MIDDLE = [63.8256, 20.2626]
@@ -65,6 +67,8 @@ STREET_PATCH = 180.0
 # stretches of street sooner or later than others, so that the town thinned out towards its edge. A lot waited this
 # many years on average, and in the old town fewer.
 FILL, FILL_TOWN = 30.0, 6.0
+# The share of its lot's front that a house takes along the street.
+FRONT = (0.62, 0.88)
 # The old town filled slowly while it was young: 40 people in 1638, 365 in 1650 and 610 in 1690.
 FILL_YOUNG, YOUNG_UNTIL = 25.0, 1700
 
@@ -205,17 +209,30 @@ def _house(shape: shapely.Polygon, start: int, end: int, away: float, rng: np.ra
     if start >= REBUILT and away < OUTER and not back:
         if rng.random() < STONE_SHARE and away < TOWN:
             # The few town houses of brick of the 1890s and 1900s along the main streets, plastered.
-            return roofed(Building(shape, "biedermeier", rng.uniform(10, 15), start, end, seed=seed), 0.5)
+            return roofed(Building(shape, "swedish_plastered", rng.uniform(10, 15), start, end, seed=seed), 0.5)
         # Town houses of timber of one or two storeys with attics, panelled and painted yellow, white or pale green,
         # under roofs of sheet iron; from 1900 to 1930 some dark brown or falu red.
         if ROMANTIC[0] <= start < ROMANTIC[1] and rng.random() < ROMANTIC[2]:
-            return roofed(Building(shape.buffer(-rng.uniform(0.5, 1.5), join_style="mitre"), "falu", rng.uniform(6.5, 9), start, end, seed=seed), 0.8)
-        return roofed(Building(shape.buffer(-rng.uniform(0.5, 1.5), join_style="mitre"), "pastel", rng.uniform(6.5, 10), start, end, seed=seed), 0.8)
-    # Log houses of one storey, and after 1830 two in the town, bare at first and later painted red or ochre.
+            return roofed(Building(shape.buffer(-rng.uniform(0.5, 1.5), join_style="mitre"), "swedish_red", rng.uniform(6.5, 9), start, end, seed=seed), 0.8)
+        return roofed(Building(shape.buffer(-rng.uniform(0.5, 1.5), join_style="mitre"), "swedish_plastered", rng.uniform(6.5, 10), start, end, seed=seed), 0.8)
+    # Log houses of one storey, and after 1830 two in the town, bare at first and later painted red or ochre, under roofs of
+    # boards, turf and later tiles or iron (the Swedish styles of buildings.py).
     height = rng.uniform(4.5, 8) if away < TOWN and start >= LOW_UNTIL else rng.uniform(3.8, 5.5)
     painted = rng.random() < np.interp(start, *PAINTED)
-    front = part(shape, rng)
-    return roofed(Building(front, "falu" if painted else "log", height, start, end, seed=seed), 0.9)
+    # The house takes most of its lot's front, with a gate, an alley or a yard of a few metres beside it.
+    front = _shortened(shape.buffer(-0.4, join_style="mitre"), rng.uniform(*FRONT)) if not back else part(shape, rng)
+    return roofed(Building(front, "swedish_red" if painted else "swedish_log", height, start, end, seed=seed), 0.9)
+
+
+def _shortened(shape: shapely.Polygon, share: float) -> shapely.Polygon:
+    """The same lot shortened to `share` of its length along its longer side, about its middle."""
+    box = np.array(shape.minimum_rotated_rectangle.exterior.coords)
+    sides = box[1:3] - box[0:2]
+    longer = sides[int(np.argmax(np.hypot(*sides.T)))]
+    angle = float(np.degrees(np.arctan2(longer[1], longer[0])))
+    middle = shape.centroid
+    flat = shapely.affinity.rotate(shape, -angle, origin=middle)
+    return shapely.affinity.rotate(shapely.affinity.scale(flat, share, 1.0, origin=middle), angle, origin=middle)
 
 
 def _chimney(house: Building, fire: int, rng: np.random.Generator) -> Building:
@@ -311,7 +328,7 @@ def _farm(spot: np.ndarray, ahead: np.ndarray, spans: list[tuple[int, int]], kin
             until = end if end - start < FARM_LASTS[1] else start + int(rng.integers(*FARM_LASTS))
             for (at, wide, deep, facing, height) in pieces:
                 shape = place.rectangle(float(at[0]), float(at[1]), wide, deep, facing)
-                look = "falu" if kind == "mill" or rng.random() < np.interp(start, *FARMS_PAINTED) else "log"
+                look = "swedish_red" if kind == "mill" or rng.random() < np.interp(start, *FARMS_PAINTED) else "swedish_log"
                 out.append(roofed(Building(shape, look, height, start + int(rng.integers(0, 6)), min(until, end), seed=int(rng.integers(1, 32000)), paved=False), 0.9))
             start = until
     return out

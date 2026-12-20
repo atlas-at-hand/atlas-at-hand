@@ -84,7 +84,7 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, dry: Dry, se
             year = wet + int(own.integers(2, 12))
         kind, height = looks(row, year, usual, levels, own)
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
-        if kind in ("falu", "villa", "pastel", "log") and row.shape.area < 600:
+        if kind in ("swedish_red", "villa", "swedish_plastered", "swedish_log") and row.shape.area < 600:
             building = roofed(building, 0.8)
         elif kind in ("biedermeier", "gruenderzeit") and row.shape.area < 900:
             building = roofed(building, 0.5)
@@ -105,19 +105,19 @@ def looks(row: Outline, year: int, usual: float, levels: float | None, rng: np.r
         if year < 1935 and use in ("industrial", "warehouse", "yes"):
             return "redbrick", min(height, rng.uniform(8, 15)) if not levels else height
         if use in ("barn", "stable", "farm_auxiliary") and year < 1960:
-            return "falu", min(height, 9)
+            return "swedish_red", min(height, 9)
         return "hall", min(height, rng.uniform(6, 13)) if not levels else height
     if use in HOUSES or (use in ("yes", "residential") and area < 220 and height < 9):
         if year < 1930:
-            return "falu", min(height, 8)
+            return "swedish_red", min(height, 8)
         return ("villa" if rng.random() < 0.7 else "semi"), min(height, 8)
     if height > TOWER and year > 1990:
         return ("glass" if rng.random() < 0.5 else "flats"), height
     if year < 1888:
-        return "falu", min(height, 9)
+        return "swedish_red", min(height, 9)
     if year < 1930:
         # The rebuilt town: houses of timber in light colours, and some of plastered brick on the main streets.
-        return ("pastel", min(height, 11)) if height < 12 and rng.random() < 0.75 else ("biedermeier", height)
+        return ("swedish_plastered", min(height, 11)) if height < 12 and rng.random() < 0.75 else ("biedermeier", height)
     if year < 1948:
         # The functionalist blocks of the 1930s and 1940s, plastered in light colours.
         return "gemeindebau", height
