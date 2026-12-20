@@ -20,6 +20,7 @@ from scipy.spatial import cKDTree
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.city import fields as farmed
+from atlas.derivations.city import trees as shared_trees
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.moscow import _walls
@@ -61,6 +62,20 @@ ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); heights produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH "
     "2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved; GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, JRC, CC BY 4.0)"
 )
+
+
+# The forest of the valley outside the fields, the villages and the town, from the first fields until today's woods
+# take over in the map (st_petersburg/trees.py plants those from 1890).
+COUNTRY_WOODS = (1230, 1890)
+
+
+def _country_woods(geography: dict, today_fields: list) -> shapely.Geometry:
+    """The valley's forest less every field of any age, the villages' houses and the town before 1890, with a margin."""
+    valley = next(place.area(f["area"]) for f in geography["forests"] if f["name"].startswith("The forests of the valley"))
+    farmland = shapely.union_all([shape for shape, *_ in farmed.spans(geography, today_fields)])
+    villages = shapely.union_all([shapely.Point(place.spot(v["at"])).buffer(v["radius"]) for v in geography["villages"]])
+    town = shapely.union_all([place.area(a) for g in geography["growth"] if g["year"] <= 1870 for a in g["areas"]])
+    return valley.difference(shapely.union_all([farmland.buffer(30), villages, town.buffer(250)]))
 
 
 def umea(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
@@ -150,8 +165,12 @@ def _umea(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
                 and f.shape.geom_type == "LineString" and f.tags.get("highway")]
     avenues += [(line, PLAN) for f in features if f.tags.get("highway") in GRID and f.shape.geom_type == "LineString"
                 for line in [place.plane(f.shape)] if plan.contains(line.centroid)]
-    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), yards, dry)
-    tiles = write(folder / "tiles", houses, planted, heights)
+    # Spruce, Scots pine and birch, and the forests as closed woods (city/trees.py).
+    woods = shared_trees.Woods()
+    country = shared_trees.Planting(water, houses + city.taken_land(taken), seed=1230)
+    woods.close(country, _country_woods(geography, fields), shared_trees.NORDIC, *COUNTRY_WOODS)
+    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), yards, dry, shared_trees.NORDIC, woods)
+    tiles = write(folder / "tiles", houses, planted, heights, woods.stands())
 
     parts = {
         "names": NAMES, "sea": True, "shores": earlier.result(), "fields": farmland,
