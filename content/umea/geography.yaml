@@ -1,0 +1,219 @@
+# Where the town was built up and when, its fires, gardens, villages and bridges. Places are latitude and longitude.
+# Everything here is drawn by hand from published maps (Widman's of 1643, the town maps of 1774, about 1800 and 1881,
+# Stolpe's plan of 1899 and the general staff's map of 1923, all in the public domain), from Karin Eriksson's thesis on
+# the town's building history (Umeå 1975) and from today's streets, and is approximate: the edges of the town to some
+# tens of metres in the grid and some hundreds outside it. The water of each age comes from today's ground and the rising
+# of the land (derivations/umea/waters.py).
+
+# The grid of the town and the river below it, where bridges without a year of their own are of the 19th century.
+old: [[63.8243, 20.24232], [63.83365, 20.25455], [63.82623, 20.28368], [63.81688, 20.27145]]
+
+# Parts of the town where most houses of today without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (modern.py).
+eras:
+  # The grid of 1889: the timber houses of the rebuilding, most of them pulled down for blocks of flats and shops from
+  # the 1950s to the 1970s.
+  - area: [[63.82513, 20.25823], [63.82805, 20.26205], [63.82396, 20.27812], [63.82088, 20.27409]]
+    years: [[1889, 1915, 0.18], [1915, 1950, 0.12], [1950, 1980, 0.5]]
+  # The extension of 1898 up to the railway, and the west of the town around Gamla lasarettet.
+  - area: [[63.82665, 20.24657], [63.83334, 20.25533], [63.82990, 20.26900], [63.82692, 20.26058], [63.82513, 20.25823]]
+    years: [[1880, 1915, 0.25], [1915, 1950, 0.2], [1950, 1980, 0.35]]
+  # Haga, Öbacka and Fridhem: villas and houses of timber of Hallman's plans of 1914 to 1922.
+  - area: [[63.83000, 20.26300], [63.83600, 20.26700], [63.83650, 20.28000], [63.82900, 20.28300], [63.82800, 20.27500]]
+    years: [[1915, 1945, 0.55], [1945, 1965, 0.2]]
+  - area: [[63.82620, 20.28160], [63.82850, 20.28700], [63.82000, 20.29400], [63.81650, 20.29000], [63.82100, 20.27450]]
+    years: [[1910, 1945, 0.45], [1945, 1965, 0.25]]
+  # Teg and Väst-Teg across the river, villages that grew into suburbs of houses from the 1920s.
+  - area: [[63.82350, 20.23800], [63.82300, 20.26700], [63.81500, 20.27000], [63.81000, 20.25000], [63.81400, 20.23500]]
+    years: [[1900, 1940, 0.25], [1940, 1965, 0.4]]
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside. The town of 1622 to 1888 lies in
+# the grid between Renmarksbäcken in the west, today's Renmarkstorget, and the church in the east, from the river up to
+# Badstugatan, today's Skolgatan; Malmen lies west of the brook. The blocks east of the church are of the 1840s.
+growth:
+  # Bure's first plan: two long streets along the river and a square, with few houses; 40 people lived here in 1638.
+  - year: 1622
+    areas:
+      - [[63.82476, 20.26187], [63.82567, 20.26306], [63.82512, 20.26520], [63.82422, 20.26401]]
+  # The town of the definitive privileges of 1646 and the church: two long streets along the river and three rows of long,
+  # narrow blocks, up to about today's Kungsgatan, the old Tredje gatan (Eriksson 1975, pp. 15 to 24).
+  - year: 1646
+    areas:
+      - [[63.82516, 20.25851], [63.82650, 20.26020], [63.82483, 20.27024], [63.82274, 20.26782]]
+  # About 600 people in 1690, up to the old Nygatan, and farms in Malmen west of the brook.
+  - year: 1690
+    areas:
+      - [[63.82515, 20.25837], [63.82680, 20.26030], [63.82490, 20.27201], [63.82243, 20.26882]]
+      - [[63.82511, 20.25832], [63.82548, 20.25563], [63.82680, 20.25736], [63.82635, 20.25995]]
+  # 110 plots in 1771 on the old plan, up to Badstugatan.
+  - year: 1760
+    areas:
+      - [[63.82514, 20.25825], [63.82750, 20.26120], [63.82519, 20.27267], [63.82230, 20.26913]]
+      - [[63.82513, 20.25823], [63.82563, 20.25442], [63.82723, 20.25651], [63.82653, 20.26007]]
+  # The blocks east of the church, in Degerman's map of 1845.
+  - year: 1842
+    areas:
+      - [[63.82513, 20.25823], [63.82750, 20.26120], [63.82419, 20.27678], [63.82124, 20.27291]]
+      - [[63.82513, 20.25823], [63.82579, 20.25321], [63.82766, 20.25565], [63.82669, 20.26027]]
+  # The plan of 1864: the new western district out to the hospital, and the eastern district past Östra Esplanaden to
+  # Häradshövdingegatan, whose plots were staked out from the 1870s (Eriksson 1975, p. 67).
+  - year: 1870
+    areas:
+      - [[63.82513, 20.25823], [63.82805, 20.26205], [63.82396, 20.27812], [63.82088, 20.27409]]
+      - [[63.82170, 20.27380], [63.82515, 20.27647], [63.82445, 20.28060], [63.82120, 20.27780]]
+      - [[63.82513, 20.25823], [63.82665, 20.24657], [63.82953, 20.25034], [63.82692, 20.26058]]
+  # The extension of 1898 north to the railway.
+  - year: 1898
+    areas:
+      - [[63.82665, 20.24657], [63.83334, 20.25533], [63.82664, 20.28164], [63.82088, 20.27409]]
+  # Haga north of the railway, Öbacka, Fridhem and Sandbacka to the east, and the west of the town.
+  - year: 1920
+    areas:
+      - [[63.82665, 20.24657], [63.83334, 20.25533], [63.83000, 20.26300], [63.83600, 20.26700], [63.83650, 20.27900], [63.83000, 20.28200],
+         [63.82850, 20.28700], [63.82000, 20.29350], [63.81700, 20.29000], [63.82088, 20.27409]]
+      - [[63.82700, 20.24300], [63.83350, 20.25000], [63.83334, 20.25533], [63.82665, 20.24657]]
+  # The suburbs of the 1930s and 1940s: Haga and Sandbacka up the hill, Ålidbacken, Teg across the river.
+  - year: 1945
+    areas:
+      - [[63.82650, 20.24000], [63.83400, 20.24600], [63.83700, 20.25800], [63.84000, 20.27000], [63.83900, 20.28400], [63.83100, 20.28800],
+         [63.82200, 20.29700], [63.81500, 20.29800], [63.81500, 20.28800], [63.82088, 20.27409]]
+      - [[63.82350, 20.24000], [63.82250, 20.26800], [63.81600, 20.27000], [63.81300, 20.25000], [63.81700, 20.23700]]
+  # Västerslätt, Ålidhem, Mariehem, Teg out to the plain and the university's first houses.
+  - year: 1965
+    areas:
+      - [[63.82600, 20.23000], [63.83600, 20.22300], [63.84200, 20.24000], [63.84400, 20.26000], [63.84400, 20.28400], [63.83800, 20.30000],
+         [63.84200, 20.31500], [63.83300, 20.33000], [63.82500, 20.32000], [63.81000, 20.32500], [63.80700, 20.30500], [63.81500, 20.29000],
+         [63.82088, 20.27409]]
+      - [[63.82350, 20.23000], [63.82250, 20.26800], [63.81200, 20.27500], [63.80700, 20.25500], [63.81200, 20.22800]]
+
+# The farms of the villages, the church village at Backen and the sawmill villages, with the share of their lots built
+# on in each year, along today's roads near each `at` (fabric.villages). Those of the Middle Ages are placed where their
+# names lie today, from their first mention in writing; their sizes and years before the 18th century are estimates. A
+# village stands only on ground that had risen out of the sea. `mill` villages have the long workers' houses of a sawmill.
+villages:
+  - {name: Backen, at: [63.8318, 20.1669], radius: 380, levels: [[1200, 0], [1314, 0.25], [1500, 0.4], [1650, 0.6], [1900, 0.6], [1960, 0.56]]}
+  - {name: The town of 1588, at: [63.8300, 20.1700], radius: 160, levels: [[1587, 0], [1590, 0.55], [1594, 0.3], [1600, 0]]}
+  - {name: Västerhiske, at: [63.8385, 20.1818], radius: 300, levels: [[1250, 0], [1324, 0.25], [1600, 0.49], [1900, 0.56], [1960, 0.42]]}
+  - {name: Ytterhiske, at: [63.8313, 20.2341], radius: 260, levels: [[1250, 0], [1324, 0.25], [1600, 0.42], [1880, 0.49], [1945, 0]]}
+  - {name: Grubbe, at: [63.8363, 20.2046], radius: 250, levels: [[1400, 0], [1503, 0.25], [1700, 0.49], [1900, 0.49], [1960, 0]]}
+  - {name: Grisbacka, at: [63.8309, 20.2190], radius: 220, levels: [[1400, 0], [1448, 0.25], [1700, 0.42], [1900, 0.49], [1960, 0]]}
+  - {name: Böle, at: [63.8238, 20.2261], radius: 250, levels: [[1300, 0], [1400, 0.25], [1700, 0.49], [1900, 0.49], [1960, 0]]}
+  - {name: Österteg, at: [63.8194, 20.2581], radius: 300, levels: [[1200, 0], [1350, 0.25], [1700, 0.49], [1880, 0.6], [1945, 0]]}
+  - {name: Västerteg, at: [63.8211, 20.2423], radius: 220, levels: [[1200, 0], [1350, 0.25], [1700, 0.42], [1900, 0.56], [1945, 0]]}
+  - {name: Ön, at: [63.8125, 20.2797], radius: 280, levels: [[1450, 0], [1500, 0.15], [1571, 0.3], [1888, 0.49], [1890, 0.35], [1960, 0.42]]}
+  - {name: Röbäck, at: [63.8093, 20.1875], radius: 280, levels: [[1350, 0], [1443, 0.25], [1700, 0.49], [1900, 0.49], [1980, 0.42]]}
+  - {name: Klabböle, at: [63.8290, 20.1182], radius: 220, levels: [[1450, 0], [1530, 0.25], [1800, 0.49], [1950, 0.42]]}
+  - {name: Baggböle, at: [63.8393, 20.1309], radius: 250, levels: [[1450, 0], [1543, 0.25], [1840, 0.42], [1950, 0.42]]}
+  - {name: Kåddis, at: [63.8506, 20.1064], radius: 220, levels: [[1250, 0], [1324, 0.25], [1700, 0.42], [1950, 0.42]]}
+  - {name: Brännland, at: [63.8665, 20.0768], radius: 200, levels: [[1450, 0], [1530, 0.25], [1900, 0.42]]}
+  - {name: Sörfors, at: [63.8730, 20.0365], radius: 220, levels: [[1450, 0], [1543, 0.25], [1900, 0.42]]}
+  - {name: Norrfors, at: [63.8881, 20.0393], radius: 200, levels: [[1500, 0], [1600, 0.28], [1900, 0.42]]}
+  - {name: Ersmark, at: [63.8845, 20.3204], radius: 220, levels: [[1450, 0], [1543, 0.25], [1900, 0.42], [1970, 0.42]]}
+  - {name: Innertavle, at: [63.8138, 20.4191], radius: 260, levels: [[1350, 0], [1448, 0.25], [1900, 0.49]]}
+  - {name: Yttertavle, at: [63.7831, 20.3861], radius: 260, levels: [[1350, 0], [1448, 0.25], [1900, 0.49]]}
+  - {name: Täfteå, at: [63.8397, 20.4760], radius: 260, levels: [[1350, 0], [1443, 0.25], [1900, 0.49]]}
+  - {name: Anumark, at: [63.8519, 20.3883], radius: 200, levels: [[1500, 0], [1600, 0.28], [1900, 0.42]]}
+  - {name: Degernäs, at: [63.7679, 20.2571], radius: 220, levels: [[1450, 0], [1539, 0.25], [1900, 0.42]]}
+  - {name: Stöcksjö, at: [63.7794, 20.1957], radius: 220, levels: [[1450, 0], [1550, 0.2], [1900, 0.42]]}
+  - {name: Stöcke, at: [63.7426, 20.2314], radius: 260, levels: [[1400, 0], [1550, 0.25], [1900, 0.49]]}
+  - {name: Obbola, at: [63.7026, 20.3131], radius: 280, levels: [[1300, 0], [1400, 0.15], [1580, 0.3], [1900, 0.56]]}
+  - {name: Baggböle sawmill, kind: mill, at: [63.8398, 20.1190], radius: 160, levels: [[1842, 0], [1850, 0.45], [1880, 0.4], [1890, 0]]}
+  - {name: Holmsund, kind: mill, at: [63.7082, 20.3700], radius: 450, levels: [[1845, 0], [1850, 0.2], [1885, 0.6], [1888, 0.6], [1889, 0.05], [1895, 0.6], [1920, 0.65], [1970, 0.3]]}
+  # Djupvik, between the two sawmills, with small farms and the branches of the town's merchant houses; burned with Holmsund in 1888.
+  - {name: Djupvik, at: [63.71136, 20.36181], radius: 180, levels: [[1855, 0], [1880, 0.4], [1888, 0.4], [1889, 0], [1900, 0.45]]}
+  - {name: Västerbacken, kind: mill, at: [63.7055, 20.3519], radius: 160, levels: [[1845, 0], [1855, 0.4], [2026, 0.4]]}
+  - {name: Sandvik, kind: mill, at: [63.7129, 20.3718], radius: 200, levels: [[1858, 0], [1862, 0.35], [1962, 0.3], [1970, 0]]}
+  - {name: Obbola sawmill, kind: mill, at: [63.6985, 20.3200], radius: 180, levels: [[1889, 0], [1891, 0.35], [1960, 0.3], [1980, 0]]}
+
+# The fires, which end the houses in their areas. Most of an area was built again within `until`, and `rebuilt` is the
+# share of lots that were, and `burned` the share of houses that a fire takes, 0.85 if not given. The Russians burned the town in 1714, 1720 and 1721. The fire of 25 June 1888 burned
+# everything between Renmarksbäcken and Östra Esplanaden, the shipyards at Teg and about 20 houses on Ön; the yards are
+# landmarks, Ön's houses are in its village's levels, and Holmsund and Djupvik, which burned the same morning, in theirs.
+# The areas are those the sources describe, drawn on today's streets.
+fires:
+  - {year: 1714, until: 1719, rebuilt: 0.6, burned: 0.95, area: [[63.82480, 20.25700], [63.82768, 20.26168], [63.82505, 20.27201], [63.82243, 20.26882]]}
+  - {year: 1720, until: 1722, rebuilt: 0.5, area: [[63.82480, 20.25700], [63.82768, 20.26168], [63.82505, 20.27201], [63.82243, 20.26882]]}
+  - {year: 1721, until: 1740, rebuilt: 0.9, area: [[63.82480, 20.25500], [63.82720, 20.25700], [63.82768, 20.26168], [63.82505, 20.27201], [63.82243, 20.26882]]}
+  - {year: 1888, until: 1900, rebuilt: 0.8, burned: 1.0, area: [[63.82506, 20.25850], [63.82794, 20.26227], [63.82432, 20.27648], [63.82133, 20.27255]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  # The square of Bure's plan between Storgatan and the old Rådhusgatan, where today's town hall stands; the town hall
+  # stood on its north side, and from 1814 on the block north of it (Eriksson 1975, pp. 19 and 37 to 40).
+  - {name: The old Rådhustorget, from: 1622, to: 1888, area: [[63.82514, 20.26150], [63.82562, 20.26150], [63.82530, 20.26330], [63.82483, 20.26330]]}
+  # Kyrkotorget north of the church, kept open by the plan of 1889 in its green strip; Vänortsparken today.
+  - {name: Kyrkotorget, from: 1700, to: now, area: [[63.82440, 20.26744], [63.82489, 20.26820], [63.82442, 20.26989], [63.82393, 20.26912]]}
+  # Nytorget in front of the cell prison, the plan of 1864's square and the town's festival ground, until the county
+  # government's building took it.
+  - {name: Nytorget, from: 1870, to: 1955, area: [[63.82265, 20.27495], [63.82360, 20.27560], [63.82340, 20.27700], [63.82250, 20.27640]]}
+  - {name: Rådhustorget, from: 1890, to: now, area: [[63.82522, 20.26147], [63.82510, 20.26219], [63.82525, 20.26232], [63.82512, 20.26310], [63.82496, 20.26296], [63.82485, 20.26358], [63.82572, 20.26434], [63.82606, 20.26232], [63.82524, 20.26157]]}
+  # Renmarksbäcken, put in a pipe after 1890; its esplanade became a square in 1984.
+  - {name: Renmarksesplanaden, from: 1890, to: now, area: [[63.82569, 20.25896], [63.82563, 20.25932], [63.82592, 20.25955], [63.82618, 20.26055], [63.82704, 20.26127], [63.82715, 20.26065], [63.82643, 20.26005], [63.82636, 20.25957]]}
+  - {name: Järnvägstorget, from: 1902, to: now, area: [[63.82975, 20.26560], [63.82960, 20.26700], [63.82910, 20.26710], [63.82895, 20.26580], [63.82935, 20.26520]]}
+
+# Gardens and parks that the town kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Döbelns park, spread: 180, from: 1865, to: now, area: [[63.82320, 20.26950], [63.82290, 20.27120], [63.82230, 20.27090], [63.82260, 20.26920]]}
+  - {name: Rådhusparken, spread: 200, from: 1892, to: now, area: [[63.82398, 20.26071], [63.82363, 20.26231], [63.82401, 20.26261], [63.82478, 20.26338], [63.82507, 20.26171]]}
+  - {name: Residensparken, spread: 220, from: 1895, to: now, area: [[63.82208, 20.27103], [63.82167, 20.27270], [63.82200, 20.27316], [63.82246, 20.27362], [63.82280, 20.27168]]}
+  - {name: Öbackaparken, spread: 220, from: 1925, to: now, area: [[63.81976, 20.27779], [63.81835, 20.28268], [63.81721, 20.28678], [63.81626, 20.28932], [63.81717, 20.28984], [63.81922, 20.28167], [63.81994, 20.27809]]}
+  - {name: Sjukhusparken, spread: 200, from: 1910, to: now, area: [[63.81618, 20.29468], [63.81505, 20.29544], [63.81478, 20.29660], [63.81508, 20.29877], [63.81590, 20.29883], [63.81611, 20.29779]]}
+  - {name: Gammlia, spread: 160, from: 1921, to: now, area: [[63.83050, 20.28500], [63.83000, 20.29600], [63.82800, 20.29650], [63.82750, 20.28700]]}
+
+# Forest on the valley sides until fields and the town took it. Its trees start on their ground once it is land.
+forests:
+  - {name: The forests of the valley, cleared for fields from the Middle Ages on, from: 1000 BCE, to: 1550,
+     area: [[63.86000, 20.05000], [63.87000, 20.10000], [63.86000, 20.20000], [63.85500, 20.30000], [63.85000, 20.36000], [63.82000, 20.42000],
+            [63.78000, 20.40000], [63.76000, 20.33000], [63.74000, 20.25000], [63.76000, 20.18000], [63.80000, 20.12000], [63.83000, 20.06000]]}
+  - {name: The forest above the river where the town will stand, from: 1000 BCE, to: 1500, area: [[63.82300, 20.24500], [63.83000, 20.24500], [63.83200, 20.28000], [63.82300, 20.28500]]}
+  # Myrängen, the marsh meadow just north of the town site, was the town's from 1646; the forest began above it.
+  - {name: The forest of the hills north of the town, from: 1000 BCE, to: 1900, area: [[63.83600, 20.25000], [63.84500, 20.25500], [63.84800, 20.29500], [63.83600, 20.29500]]}
+  - {name: The wood on Myrängen before the town took it, from: 1000 BCE, to: 1646, area: [[63.82900, 20.25500], [63.83600, 20.25500], [63.83600, 20.27500], [63.82900, 20.27500]]}
+  - {name: The forest of Ålidhem and Mariehem, from: 1000 BCE, to: 1960, area: [[63.82200, 20.29500], [63.84500, 20.29800], [63.84200, 20.33500], [63.81500, 20.33500], [63.80500, 20.31500], [63.81500, 20.29800]]}
+  - {name: The forest of Teg and Böle, from: 1000 BCE, to: 1400, area: [[63.82400, 20.22000], [63.82300, 20.27000], [63.81200, 20.27500], [63.81000, 20.22000]]}
+  - {name: The forest of Grubbe and Grisbacka, from: 1000 BCE, to: 1450, area: [[63.82800, 20.19000], [63.84200, 20.19000], [63.84200, 20.24000], [63.82800, 20.24000]]}
+
+walls: []
+aqueducts: []
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (bridges.py).
+bridges:
+  # The first bridge over the Ume river, of timber, at Sörfors, built in 1800 and burned on 24 May 1809. Its length is an estimate.
+  - {name: The timber bridge at Sörfors, from: 1800, to: 1809, at: [63.87488, 20.05055], bearing: 170, length: 140, width: 5, span: 10, surface: wood}
+  # The Russians' floating bridge of logs during the occupation of 1809, taken by the spring flood. Its place is an estimate.
+  - {name: The Russian floating bridge, from: 1809, to: 1810, at: [63.82500, 20.24917], bearing: 345, length: 300, width: 5, span: 6, surface: wood}
+  # Sörfors got a bridge again in the 1870s, replaced about 1910 by today's. Its place and length are estimates like the first.
+  - {name: The second bridge at Sörfors, from: 1875, to: 1912, at: [63.87488, 20.05055], bearing: 170, length: 140, width: 5, span: 12, surface: wood}
+  # Gamla bron of 1863: timber spans on nine piers, until a steel truss replaced the timber in 1894 and 1895.
+  - {name: Gamla bron of timber, from: 1863, to: 1895, at: [63.82488, 20.24908], bearing: 197, length: 290, width: 7, span: 29, surface: wood}
+  # The state railway's bridge over Norrån to Storsandskär, where a deep-water port was planned; the port was never dug,
+  # no train ran, and the Riksdag decided in 1909 to take it down. Its middle and bearing are estimates.
+  - {name: The railway bridge to Storsandskär, from: 1898, to: 1910, at: [63.77900, 20.31800], bearing: 165, length: 300, width: 5, span: 7.5, surface: wood}
+# Today's bridges by name or, where the map gives none, by id: Gamla bron is w26151087, its steel truss of 1895.
+bridge_years:
+  w26151087: 1895
+  Tegsbron: 1949
+  Kyrkbron: 1975
+  Svingen: 1999
+  Kolbäcksvägen: 2001
+  Botniabanan: 2010
+  Lundabron: 2019
+  Baggbölebron: 2024
+  Sörforsbron: 1912
+
+fills: []
+# The headrace basin from the reservoir to the intake of Stornorrfors, dug for the power station of 1958.
+dug:
+  - {from: 1958, areas: [[[63.8528, 20.0494], [63.8668, 20.0051], [63.8700, 20.0045], [63.8746, 20.0072], [63.8750, 20.0084], [63.8747, 20.0217], [63.8534, 20.0505]]]}
+lost: []
+# Streets of the old town that the plan of 1889 built over, drawn halfway between today's neighbours to about 20 m.
+streets:
+  # Andra gatan, later Rådhusgatan, on Widman's map of 1643.
+  - {from: 1643, to: 1889, width: 6, surface: earth, points: [[63.82586, 20.26000], [63.82452, 20.26720]]}
+  # Nygatan of the 18th century, between Tredje gatan and Badstugatan.
+  - {from: 1745, to: 1889, width: 6, surface: earth, points: [[63.82679, 20.26030], [63.82550, 20.26800]]}
+# Streets of the plan of 1889, opened through the old blocks after the fire. The width is an estimate.
+opened:
+  - {street: Rådhusesplanaden, year: 1890, width: 30}
+quarters: []

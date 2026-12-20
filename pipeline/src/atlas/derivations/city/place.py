@@ -317,6 +317,12 @@ LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
 # natural levee by the river lies 2 to 4 m above the sea, and the drained back swamp behind it down to 3 m below.
 NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
 
+# On the Ume river 2 km south of the town's middle, so that the grid of 1888 lies on the finer ground, and Backen with
+# its medieval church 5 km to the west, Stornorrfors 7 km to the west and the outport of Holmsund 12 km to the
+# south on the rest. The land rises out of the sea by about 8 mm a year, so the story begins when the shore lay far
+# inland, in 1000 BCE. The ground lies near the sea's level by the river and rises to about 100 m in the hills.
+UMEA = City("umea", 63.8080, 20.2600, first=-999, base=10.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

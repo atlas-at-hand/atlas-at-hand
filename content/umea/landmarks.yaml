@@ -1,0 +1,489 @@
+# The landmarks of Umeå, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` is the look.
+# Dates are of the building that is drawn, mostly its completion. rank: 1 shows its name first.
+# earlier: [what it was called at first, until when].
+# evidence: standing, excavated (its plan is known from remains) or inferred (its place or plan is an estimate).
+# Heights are estimates from the floors of the building where no height is published. Buildings that are gone are simple
+# reconstructions from descriptions; the old town's streets run at about 120 degrees, so fronts face 30 or 210.
+
+# Before the town: the valley as it rose out of the sea
+- {id: bronze-farm, name: Bronze Age farm at Klockaråkern, at: [63.83300, 20.16500], turn: 120, rank: 3, evidence: excavated,
+   shape: {kind: longhouse, width: 7, depth: 24, height: 5.5}, phases: [[1000 BCE, 500 BCE, whole]],
+   built: "in the Bronze Age",
+   text: "Long houses of a farm with traces of fields and cattle have been dug up at Klockaråkern in Backen, on the slope above the shore of the time. The place and size of the house here are estimates.", wiki: "sv:Backen"}
+- {id: bronze-farm-2, name: Second long house at Klockaråkern, at: [63.83318, 20.16455], turn: 110, rank: 4, evidence: inferred,
+   shape: {kind: longhouse, width: 6, depth: 15, height: 4.5}, phases: [[1000 BCE, 500 BCE, whole]],
+   built: "in the Bronze Age",
+   text: "A smaller house of the same farm, for stores or cattle. Its place and size are estimates.", wiki: "sv:Backen"}
+- {id: norrfors-carvings, name: Norrfors rock carvings, at: [63.87917, 20.02496], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 22, depth: 12, height: 2}, phases: [[1000 BCE, now, whole]],
+   built: "cut between about 3000 and 2000 BCE, found in 1984",
+   text: "55 figures cut into the rock beside the Norrfors rapids by hunters of the Stone Age, 25 of them elk.", wiki: "sv:Norrforsen"}
+- {id: viking-graves, name: Graves of the Iron Age, at: [63.80268, 20.33445], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: rock, width: 9, depth: 9, height: 1.2}, phases: [[800, now, whole]],
+   built: "in the Iron Age",
+   text: "A burial ground on the hill east of the river, where the shore of the time ran below it, one of the Iron Age cairns and grave fields of the parish. The cairn here stands for its graves.", wiki: "sv:Umeå_socken"}
+
+# Backen, the parish's centre in the Middle Ages
+- {id: backens-kyrka, name: Backen Church, osm: w121225973, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: lead},
+   phases: [[1300, 1501, whole, {kind: facade, width: 10, depth: 22, height: 7, colour: wood, roof: gable}], [1508, now, whole]],
+   built: "of stone, 1501 to 1508, on the initiative of Archbishop Jakob Ulvsson; the parish is named in 1314",
+   text: "Umeå's oldest church, the centre of the parish until the town was founded. It burned in 1893 and 1986 and was restored both times. A wooden church is thought to have stood here before it, drawn here as an estimate.", wiki: "sv:Backens_kyrka"}
+- {id: kyrkhamnen, name: Boat at Kyrkhamnen, at: [63.82850, 20.17800], turn: 120, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 5, depth: 17, height: 12, masts: 1}, phases: [[1300, 1600, whole]],
+   built: "the parish's harbour in the Middle Ages",
+   text: "The harbour and ferry below the church, where people of the Ume and Vindel valleys met from at least the 13th century. The rising land made it too shallow for larger ships. The boat stands for its traffic.", wiki: "sv:Kyrkhamnen"}
+- {id: angarden, name: Angården, osm: w122661018, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2},
+   phases: [[1791, 1840, whole, {kind: facade, height: 7, colour: red, roof: gable, storey: 3.2}], [1840, now, whole]],
+   built: "1791",
+   text: "A burgher's farm of timber at Backen, painted red until 1840, when it got its yellow panelling. A listed building.", wiki: "sv:Lista_över_byggnadsminnen_i_Västerbottens_län"}
+- {id: lappklappen, name: Kåtor at Lappkläppen, at: [63.84650, 20.15000], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: kata, width: 5, depth: 5, height: 4}, phases: [[1500, 1900, whole]],
+   built: "a winter camp of the Sami, recorded from the 16th century",
+   text: "The Sami wintered with their reindeer at Lappkläppen in the valley above Backen; Rans sameby still uses the land for winter grazing. The place and number of the kåtor here are estimates.", wiki: "sv:Umedalen"}
+- {id: lappklappen-2, name: Kåta at Lappkläppen, at: [63.84668, 20.15040], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: kata, width: 4.5, depth: 4.5, height: 3.6}, phases: [[1500, 1900, whole]],
+   built: "a winter camp of the Sami, recorded from the 16th century",
+   text: "A second kåta of the winter camp, with a storehouse beside it.", wiki: "sv:Umedalen"}
+- {id: lappklappen-3, name: Kåta at Lappkläppen, at: [63.84638, 20.15060], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: kata, width: 4.5, depth: 4.5, height: 3.6}, phases: [[1550, 1900, whole]],
+   built: "a winter camp of the Sami, recorded from the 16th century",
+   text: "A third kåta of the winter camp.", wiki: "sv:Umedalen"}
+
+# The churches of the town
+- {id: stads-kyrka, name: Umeå City Church, osm: w120735335, turn: 300, rank: 1, evidence: standing,
+   shape: {kind: steeple, width: 25, depth: 41, height: 16, side: 9, top: 50, tip: spire, brick: true},
+   phases: [[1649, 1694, whole, {kind: facade, width: 14, depth: 26, height: 7, colour: wood, roof: gable, spires: [{at: [63.82356, 20.26768], side: 4, height: 9, top: 18}]}],
+            [1694, 1720, whole, {kind: facade, width: 20, depth: 26, height: 7, colour: wood, roof: gable, spires: [{at: [63.82353, 20.26795], side: 5, height: 10, top: 22}]}],
+            [1730, 1853, whole, {kind: facade, width: 22, depth: 30, height: 8, colour: red, roof: gable, spires: [{at: [63.82353, 20.26795], side: 5, height: 11, top: 22}]}],
+            [1853, 1888, whole, {kind: facade, width: 22, depth: 38, height: 9, colour: white, roof: gable, spires: [{at: [63.82357, 20.26760], side: 7, height: 16, top: 36}]}],
+            [1894, now, whole]],
+   built: "the third church on the site, of brick, 1892 to 1894, by Fredrik Olaus Lindström",
+   text: "A church of timber was begun here in 1646, enlarged after Charles XI's visit in 1694 and burned by the Russians in 1720. Its successor of timber, painted red, was lengthened east with a west tower and painted white in the 1850s, and burned on Christmas Eve 1887. The neo-Gothic church of today was consecrated on 2 December 1894. The first two churches are drawn as estimates, and the year the second was finished is not known.", wiki: "sv:Umeå_stads_kyrka"}
+- {id: helena-elisabeth, name: Helena Elisabeth Church, osm: w123973005, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 5, colour: red, roof: gable, storey: 3, spires: [{at: [63.82864, 20.28939], side: 3, height: 7, top: 11}]}, phases: [[1958, now, whole]],
+   built: "1801 to 1802 on the island of Holmön; moved to Gammlia in 1958",
+   text: "A small timber church of the fishing island Holmön, used there until 1891 and set up again in the open-air museum.", wiki: "Helena_Elisabeth_Church"}
+- {id: tegs-kyrka, name: Teg Church, osm: w842355658, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat}, phases: [[1969, now, whole]],
+   built: "1969, by Carl Hampus Bergman",
+   text: "The church of Teg south of the river, of through-coloured concrete with a campanile of grey concrete, from a competition of 1963.", wiki: "sv:Tegs_kyrka"}
+- {id: alidhem-kyrka, name: Ålidhem Church, osm: r1555811, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: flat}, phases: [[1973, now, whole]],
+   built: "1973, by Carl Nyrén",
+   text: "The church of the new suburb of Ålidhem, beside the university, all on one floor and clad in falu red boards.", wiki: "sv:Ålidhemskyrkan"}
+- {id: vasterslatt-kyrka, name: Västerslätt Church, osm: w141076829, turn: 0, rank: 4, evidence: standing,
+   earlier: [Konsum hall, 1977],
+   shape: {kind: outline, height: 8, wall: brick, roof: flat}, phases: [[1957, now, whole]],
+   built: "a half-round shop hall of yellow brick of the co-operative Konsum of 1957, by Sune Flök; a church since 4 September 1977, by Bertil Håkansson",
+   text: "The church of Saint Staffan in Västerslätt, in a round hall built as a shop.", wiki: "sv:Västerslättskyrkan_S:t_Staffan"}
+- {id: mariakyrkan, name: Maria Church, osm: w94216395, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat}, phases: [[1982, now, whole]],
+   built: "1982, of yellow brick", text: "The church of Marieberg, with a separate tower of 2002.", wiki: "sv:Mariakyrkan,_Umeå"}
+- {id: ersboda-kyrka, name: Ersboda Church, osm: w197268614, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: flat}, phases: [[1982, now, whole]],
+   built: "consecrated on 10 October 1982", text: "The church of Ersboda, the largest suburb of the 1980s.", wiki: "sv:Ersbodakyrkan"}
+- {id: carlskyrkan, name: Carl's Church, osm: w91482961, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: flat}, phases: [[1984, now, whole]],
+   built: "1984", text: "The church of Carlshem and Carlshöjd.", wiki: "sv:Carlskyrkan"}
+- {id: hedlunda-kyrka, name: Hedlunda Church, osm: w123652602, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: tiles}, phases: [[1973, now, whole]],
+   built: "1973, by Janne Feldt", text: "A free church in the west of the town.", wiki: "sv:Hedlundakyrkan"}
+- {id: grisbacka-kyrka, name: Grisbacka Church, osm: w131492572, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1980, now, whole]],
+   built: "a mission house of 1936, a church since 1980", text: "The church of the old village of Grisbacka.", wiki: "sv:Grisbackakyrkan"}
+- {id: robacks-kapell, name: Röbäck Chapel, osm: w183134332, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: flat}, phases: [[1975, now, whole]],
+   built: "1975, by Carl Hampus Bergman", text: "The chapel of the cemetery at Röbäck.", wiki: "sv:Röbäcks_kapell"}
+- {id: katolska-kyrkan, name: Catholic Church of Christ's Mother, osm: w112711704, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: lead}, phases: [[1993, now, whole]],
+   built: "1992 to 1993, by Bertil Håkansson", text: "The Catholic church of the town, an octagon of light red brick under a domed roof.", wiki: "sv:Kristi_Moders_katolska_församling"}
+- {id: holmsunds-kyrka, name: Holmsund Church, osm: w404060670, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 30, height: 9, side: 7, top: 30, tip: spire}, phases: [[1863, now, whole]],
+   built: "1863, by the curate Johan Anders Linder",
+   text: "The white timber church that the sawmill company built for the workers of Holmsund, its tower at the north end.", wiki: "sv:Holmsunds_kyrka"}
+- {id: obbola-kyrka, name: Obbola Church, osm: w840561867, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: brick, roof: flat}, phases: [[1969, now, whole]],
+   built: "1969", text: "The church of the old fishing and sawmill village of Obbola.", wiki: "sv:Obbola_kyrka"}
+
+# The town of timber, 1622 to 1888
+- {id: old-town-hall, name: Old town hall, at: [63.82570, 20.26250], turn: 210, rank: 2, evidence: inferred,
+   shape: {kind: facade, width: 22, depth: 13, height: 9, colour: white, roof: gable, storey: 4},
+   phases: [[1650, 1714, whole, {kind: facade, width: 16, depth: 10, height: 5, colour: wood, roof: gable, spires: [{at: [63.82570, 20.26250], side: 2.5, height: 7, top: 10}]}],
+            [1725, 1814, whole, {kind: facade, width: 20, depth: 12, height: 8, colour: red, roof: gable, spires: [{at: [63.82570, 20.26250], side: 4, height: 11, top: 16}]}],
+            [1814, 1888, whole]],
+   built: "one storey in the 17th century; two storeys with a clock tower after the peace of 1721; of timber again in 1814, by Samuel Enander",
+   text: "The town halls on the north side of the old square, where today's town hall stands; from 1814 on the block north of it, white with pilasters: the first was destroyed in the war, the third burned in the fire of 1888. Their sizes, and the years of the first two, are estimates.", wiki: "Umeå_Town_Hall"}
+- {id: old-school, name: Grammar school of 1860, at: [63.82464, 20.26748], turn: 210, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 11, height: 8, colour: yellow, roof: gable, storey: 3.6}, phases: [[1860, 1888, whole]],
+   built: "1856 or 1860", text: "A plain timber building of the grammar school near the church, lost in the fire of 1888. Its place and size are estimates.", wiki: "sv:Umeå_högre_allmänna_läroverk"}
+- {id: brewery, name: Umeå Brewery, at: [63.82505, 20.25975], turn: 210, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 12, height: 8, colour: red, roof: gable, storey: 3.6}, phases: [[1853, 1888, whole]],
+   built: "founded in 1853 on the town's quay", text: "The town's first brewery, on the quay by the mouth of Renmarksbäcken. The fire of 1888 began here. Its size and exact place are estimates.", wiki: "sv:Bryggerier_i_Umeå"}
+- {id: gamla-lasarettet, name: Old county hospital, osm: w123365391, turn: 210, rank: 3, evidence: standing,
+   earlier: [County hospital, 1907],
+   shape: {kind: facade, height: 8, colour: yellow, roof: gable, storey: 3.6},
+   phases: [[1785, 1863, whole, {kind: facade, width: 16, depth: 9, height: 4.5, colour: red, roof: gable}], [1863, now, whole]],
+   built: "1785, of timber with four rooms and eight beds; a second storey in 1863",
+   text: "The first hospital of Upper Norrland, in Sandåkern west of the town. It escaped the fire of 1888.", wiki: "sv:Gamla_lasarettet,_Umeå"}
+- {id: cellfangelse, name: County cell prison, osm: w126471460, turn: 25, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: tiles}, phases: [[1861, now, whole]],
+   built: "1861 to 1862, by Wilhelm Theodor Anckarsvärd of the Överintendentsämbetet",
+   text: "The county prison, built with a cell for each prisoner. It survived the fire of 1888 and has been a hotel since 2008.", wiki: "sv:Länscellfängelset_i_Umeå"}
+- {id: smorasken, name: Old bank house, osm: w120412736, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: yellow, roof: iron, storey: 4}, phases: [[1877, now, whole]],
+   built: "1877, by Axel Cederberg",
+   text: "A bank of plastered brick known as Smörasken, the butter box, which survived the fire of 1888. It held the town's library from 1936 to 1954.", wiki: "sv:Gamla_bankhuset"}
+- {id: thillmans, name: Baker Thillman's house, osm: w123309268, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: ochre, roof: iron, storey: 3.2}, phases: [[1871, now, whole]],
+   built: "1871", text: "A timber house of the western district that escaped the fire of 1888.", wiki: "sv:Bagare_Thillmans_gård"}
+- {id: slojdskolan, name: Old crafts school, osm: w123309277, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: ochre, roof: iron, storey: 3.4}, phases: [[1879, now, whole]],
+   built: "1879, by F. R. Ekberg", text: "A school of handicraft on Storgatan that survived the fire of 1888.", wiki: "sv:Gamla_slöjdskolan"}
+- {id: grahns, name: Lieutenant Grahn's house, osm: w123309269, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, roof: iron, storey: 3.4}, phases: [[1882, now, whole]],
+   built: "1882, by Johan Nordquist", text: "A panelled timber house on Storgatan of the years before the fire.", wiki: "sv:Löjtnant_Grahns_gård"}
+- {id: hoglanders, name: Dyer Höglander's house, osm: w164831549, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, roof: iron, storey: 3.4}, phases: [[1882, now, whole]],
+   built: "1882, by Gustav Axel Pettersson", text: "A timber house west of the brook, outside the fire of 1888.", wiki: "sv:Färgare_Höglanders_gård"}
+- {id: rektor-johansson, name: Rector Johansson's house, osm: w121298811, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: white, roof: iron, storey: 3.4}, phases: [[1876, now, whole]],
+   built: "1876, by Gustav Axel Pettersson", text: "A timber house east of the esplanade that stopped the fire of 1888.", wiki: "sv:Rektor_Johanssons_gård"}
+- {id: von-ahnska, name: von Ahn warehouse, osm: w120735347, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 8, colour: red, roof: gable, storey: 4}, phases: [[1887, now, whole]],
+   built: "1887", text: "A timber warehouse on the quay that survived the fire of 1888.", wiki: "Von_Ahnska_magasinet"}
+- {id: teg-shipyard, name: Ship on the slip at Teg, at: [63.82100, 20.26150], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 9, depth: 34, height: 30, masts: 3}, phases: [[1795, 1876, whole]],
+   built: "the yards moved to Teg from 1792 to 1797; the last sailing ship was launched in 1875",
+   text: "Umeå's shipyards moved across the river to Teg so that their fires would not reach the town. Their sailing ships carried tar and timber until steam took over. The fire of 1888 burned the yards. The ship stands for their work; its size is an estimate.", wiki: "sv:Teg"}
+- {id: teg-sheds, name: Shipyard sheds at Teg, at: [63.82140, 20.26000], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: barn, width: 36, depth: 12, height: 6, count: 3, paint: grey}, phases: [[1795, 1888, whole]],
+   built: "from the 1790s", text: "Timber sheds and stores of the yards, burned in 1888. Their size is an estimate.", wiki: "sv:Teg"}
+- {id: bole-bostalle, name: Böle lieutenant colonel's residence, osm: w127309749, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: red, roof: gable, storey: 3.2},
+   phases: [[1696, 1720, whole], [1760, now, whole]],
+   built: "first in 1696, burned in 1720; the building of today, the third, of 1760",
+   text: "The farm of an officer of the Västerbotten regiment in the village of Böle.", wiki: "sv:Teg"}
+- {id: tegsgarden, name: Tegsgården, osm: w160981566, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2}, phases: [[1825, now, whole]],
+   built: "1825, for the land surveyor J. G. Stenberg", text: "A manor of timber at Teg, listed in 1969.", wiki: "sv:Tegsgården"}
+- {id: baggbole-herrgard, name: Baggböle manor, osm: w150890634, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, roof: gable, storey: 3.4}, phases: [[1846, now, whole]],
+   built: "1846, drawn by the curate Johan Anders Linder",
+   text: "The manor of the Baggböle sawmill, which at its height from 1850 to 1880 had about 170 men, and whose saws stood in the rapids below it.", wiki: "sv:Baggböle_herrgård"}
+- {id: dobeln, name: Döbeln monument, at: [63.82323, 20.27054], turn: 210, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 6, base: true}, phases: [[1867, now, whole]],
+   built: "1867, of cast iron",
+   text: "A memorial to General Georg Carl von Döbeln, who commanded Swedish troops around Umeå in the war of 1809, in the town's oldest park.", wiki: "sv:Döbelns_park"}
+
+# The town rebuilt after 1888, the city of birches
+- {id: radhuset, name: Umeå Town Hall, osm: w120303298, turn: 210, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 16, colour: brick, roof: iron, storey: 5}, phases: [[1890, now, whole]],
+   built: "1890, by Fredrik Olaus Lindström",
+   text: "The town hall of brick and sandstone in the Dutch Renaissance style, the first great building after the fire, on the site of the first town hall. Its main front faces the river; the door to the square behind it came about 1896.", wiki: "Umeå_Town_Hall"}
+- {id: residenset, name: Governor's Residence, osm: w120416501, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 13, colour: brick, roof: iron, storey: 4.5}, phases: [[1894, now, whole]],
+   built: "1891 to 1894, by Fredrik Ekholm and Ludwig Peterson; wings of 1935",
+   text: "The residence of the governor of Västerbotten county, whose earlier home burned in 1888.", wiki: "sv:Residenset_i_Umeå"}
+- {id: hovratten, name: Court of Appeal for Northern Norrland, osm: w107128445, turn: 210, rank: 2, evidence: standing,
+   earlier: [Female teachers' seminary, 1926],
+   shape: {kind: facade, height: 11, colour: white, roof: iron, storey: 4.5}, phases: [[1887, now, whole]],
+   built: "1886 to 1887, by Johan Nordquist, as a seminary for women teachers",
+   text: "The large white building survived the fire of 1888. From 1926 to 1936 it held a library, a museum and a concert hall, and the court of appeal for the north of Sweden has sat here since 1936.", wiki: "Court_of_Appeal_for_Northern_Norrland"}
+- {id: stora-hotellet, name: Grand Hotel, osm: w186008931, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, roof: iron, storey: 4}, phases: [[1895, now, whole]],
+   built: "1894 to 1895, by Viktor Åström",
+   text: "The hotel where the king's dinner was held when the railway opened in 1896.", wiki: "sv:Stora_hotellet,_Umeå"}
+- {id: handelsbanken, name: Westerbotten Bank, osm: w120314135, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 13, colour: brick, roof: iron, storey: 4.5}, phases: [[1894, now, whole]],
+   built: "1894, by Ernst Stenhammar", text: "The bank of Westerbottens enskilda bank, of light red brick with a tall curved gable facing Rådhusparken, now Handelsbanken's.", wiki: "sv:Handelsbanken,_Umeå"}
+- {id: riksbanken, name: Old Riksbank building, at: [63.82466, 20.26590], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 30, depth: 25, height: 15, colour: brick, roof: iron, storey: 4.5}, phases: [[1900, now, whole]],
+   built: "1900, by Fredrik Olaus Lindström", text: "Built for the national bank, the post office and the telegraph.", wiki: "sv:Gamla_Riksbankshuset,_Umeå"}
+- {id: tullmagasinet, name: Customs warehouse, osm: w120303284, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: iron, storey: 4}, phases: [[1901, now, whole]],
+   built: "1901, by Erik Olof Mångberg",
+   text: "The customs house of brick on the town's quay. Ships stopped coming up to it when the port moved to Holmsund in 1920.", wiki: "sv:Tullmagasinet,_Umeå"}
+- {id: varmbadhuset, name: Warm bath house, osm: w120358428, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 9, colour: brick, roof: iron, storey: 4}, phases: [[1894, now, whole]],
+   built: "1894", text: "The town's bath house until 1930. It was pulled down and rebuilt to its drawings of 1893 after 2016.", wiki: "sv:Varmbadhuset,_Umeå"}
+- {id: borgmastarvillan, name: Mayor's villa, osm: w164824228, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: brick, roof: iron, storey: 3.6}, phases: [[1893, now, whole]],
+   built: "1892 to 1893, by the church's builder Per Eriksson, for the mayor Albin Ahlstrand",
+   text: "A villa like a small castle, built with bricks left over from the church.", wiki: "sv:Umeås_historia"}
+- {id: moritzska, name: Moritzska gården, osm: w126271595, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 9, colour: ochre, roof: red, storey: 3.6}, phases: [[1983, now, whole]],
+   built: "1891, by C. F. E. Sandgren; moved here in 1983",
+   text: "The richly carved timber house of the sawmill owner C. G. Moritz, the town's first fire station from 1917. It stood a few blocks away until it was moved here.", wiki: "sv:Moritzska_gården"}
+- {id: waldenstrom, name: Lecturer Waldenström's house, osm: w126271672, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, roof: iron, storey: 3.4}, phases: [[1890, now, whole]],
+   built: "1890", text: "A listed timber house of the first years after the fire.", wiki: "sv:Lista_över_byggnadsminnen_i_Västerbottens_län"}
+- {id: ringstrandska, name: Ringstrand villa, osm: w126271614, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: white, roof: iron, storey: 3.6}, phases: [[1899, now, whole]],
+   built: "1899, by Gustaf Lindgren", text: "A villa on Storgatan, enlarged in 1907.", wiki: "sv:Ringstrandska_villan"}
+- {id: scharinska, name: Scharin villa, osm: w121494306, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 11, colour: pink, roof: iron, storey: 3.6}, phases: [[1905, now, whole]],
+   built: "1904 to 1905, by Ragnar Östberg, for Egil Unander-Scharin",
+   text: "A pink plastered villa in the national romantic style by the architect of Stockholm's city hall, with the firm's offices and the family's home; long the students' union house.", wiki: "Scharinska_villan"}
+- {id: aschanska, name: Aschan villa, osm: w120314131, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 9, colour: red, roof: red, storey: 3.6}, phases: [[1906, now, whole]],
+   built: "1906, by Ragnar Östberg, for Colonel Wilhelm Aschan of the dragoons", text: "A second villa by Östberg in the town.", wiki: "Aschanska_Villa"}
+- {id: centralstation, name: Umeå Central Station, osm: w107126501, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 13, colour: brick, roof: iron, storey: 4.5}, phases: [[1896, now, whole]],
+   built: "1895 to 1896, by Folke Zettervall",
+   text: "The station of the line from Vännäs, opened by King Oscar II in 1896. The semicircular square in front of it was laid out in 1902.", wiki: "Umeå_Central_Station"}
+- {id: mimer, name: Mimer School, osm: w107128724, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: brick, roof: iron, storey: 4.5}, phases: [[1900, now, whole]],
+   built: "1900, by Johan Nordquist",
+   text: "The grammar school of the town, a hotel since 2016.", wiki: "sv:Mimerskolan"}
+- {id: stadshus, name: Umeå City Hall, osm: w467942865, turn: 210, rank: 2, evidence: standing,
+   earlier: [Barracks of the Norrland Dragoons, 1966],
+   shape: {kind: facade, height: 14, colour: yellow, roof: iron, storey: 4.5}, phases: [[1900, now, whole]],
+   built: "1898 to 1900, by Erik Josephson, for the dragoon regiment; the town's offices since 1970",
+   text: "The cavalry came to Umeå in 1900, to barracks plastered yellow. They were given up in 1966 and hold the town's offices today.", wiki: "sv:Umeå_stadshus"}
+- {id: i20, name: Barracks of the Västerbotten Regiment, osm: w123518966, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, roof: iron, storey: 4.2}, phases: [[1909, now, whole]],
+   built: "1909, by Erik Josephson", text: "The infantry regiment moved into its new barracks, plastered yellow, on 1 April 1909. The area was sold to the town in 1998 and became a business park. This is one barracks of many.", wiki: "sv:Västerbottens_regemente"}
+- {id: minervaskolan, name: Teacher training college, osm: r1337728, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 15, colour: brick, roof: iron, storey: 4}, phases: [[1925, now, whole]],
+   built: "1923 to 1925, by Gustav Holmdahl", text: "The seminary for teachers of the elementary schools, now Minervaskolan.", wiki: "sv:Folkskoleseminariet_i_Umeå"}
+- {id: klabbole, name: Klabböle power station, osm: w421675542, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 8, colour: red, roof: gable, storey: 4}, phases: [[1899, now, whole]],
+   built: "1898 to 1899; a second hall of brick and concrete stood beside it from 1910 and was later pulled down",
+   text: "The town's hydro power station on the river from 1899 to 1958, today a museum of energy. Umeå had lit its streets with electricity since 1892.", wiki: "sv:Klabböle_kraftverk"}
+- {id: lars-fargare, name: Lars Färgare's house, osm: w113445119, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: red, roof: gable, storey: 3.2}, phases: [[1958, now, whole]],
+   built: "probably in the late 18th century; moved to Gammlia in 1958",
+   text: "A burgher's house that survived the fire of 1888 west of the brook, now in the open-air museum.", wiki: "sv:Lars_Färgares_gård"}
+- {id: savargarden, name: Sävargården, osm: w123973007, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, roof: gable, storey: 3.4}, phases: [[1921, now, whole]],
+   built: "1806 at the ironworks of Sävar; moved here in 1921", text: "The manor house with which the open-air museum of Gammlia began.", wiki: "sv:Sävargården"}
+- {id: vasterbottens-museum, name: Västerbotten Museum, osm: w123973040, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: tiles}, phases: [[1943, now, whole]],
+   built: "1943, by Bengt Romare",
+   text: "The county's museum at Gammlia, with an open-air museum of farm buildings and Sami camps.", wiki: "sv:Västerbottens_museum"}
+- {id: gammliavallen, name: Gammliavallen, at: [63.83003, 20.28530], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 130, width: 90, height: 10, field: [105, 68]}, phases: [[1925, now, whole]],
+   built: "opened on 7 June 1925", text: "The town's football ground, now Umeå Energi Arena.", wiki: "sv:Umeå_Energi_Arena"}
+- {id: hamrinsberget, name: Ski jump on Hamrinsberget, at: [63.82167, 20.29611], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: lattice, side: 6, height: 24}, phases: [[1930, 1952, whole]],
+   built: "opened on 13 February 1930, pulled down in the early 1950s",
+   text: "A ski jump of timber on the hill east of the town. Its height here is an estimate.", wiki: "sv:Hamrinsberget"}
+- {id: fabriken, name: Fabriken, osm: w91483021, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, roof: flat, storey: 5}, phases: [[1917, now, whole]],
+   built: "1917, the boiler house of the Gimo sawmill", text: "A brick hall of the sawmills at Gimonäs, where Umex made skis from 1953.", wiki: "sv:Fabriken,_Umeå"}
+- {id: strompilen, name: Sofiehem pulp mill, osm: w91454793, turn: 180, rank: 3, evidence: standing,
+   earlier: [Sofiehem pulp mill, 1991],
+   shape: {kind: facade, height: 11, colour: brick, roof: flat, storey: 5}, phases: [[1927, now, whole]],
+   built: "1926 to 1927, by Tor Kempe", text: "A mill that ground timber to pulp from 1927 to 1991, at the entrance of today's Strömpilen shopping centre. Which of the two old buildings there it is, is read from OpenStreetMap and is an estimate.", wiki: "sv:Sofiehems_träsliperi"}
+- {id: lillan, name: Lillån timber sorting works, at: [63.80800, 20.26800], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: sheds, width: 60, depth: 14, height: 6, count: 4}, phases: [[1915, 1980, whole]],
+   built: "1915", text: "Where the timber floated down the river was sorted by its owners' marks, with up to 500 workers in summer, until 1980. Its place on Ön and its size are estimates.", wiki: "sv:Umeås_historia"}
+
+# The 20th century city and the university
+- {id: thulehuset, name: Thule House, osm: w120303301, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 34, wall: concrete, roof: flat, storey: 3.2}, phases: [[1958, now, whole]],
+   built: "1958", text: "A tower of ten floors on Storgatan, among the tallest of the town in its time.", wiki: "sv:Thulehuset,_Umeå"}
+- {id: sagagallerian, name: Police house, osm: w120722136, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat, storey: 3.4}, phases: [[1965, now, whole]],
+   built: "1965, by Hillevi Callander", text: "The police station of the 1960s, later the Saga shopping arcade, which closed at the turn of 2025 and 2026 when the building became offices.", wiki: "sv:Sagagallerian"}
+- {id: visionite-arena, name: Umeå ice hall, osm: w137125999, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat}, phases: [[1963, now, whole]],
+   built: "opened on 17 December 1963, enlarged in 2001", text: "The ice hockey arena of the town, now Visionite Arena.", wiki: "Visionite_Arena"}
+- {id: stornorrfors, name: Stornorrfors power station, osm: w1184994522, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: concrete, roof: flat}, phases: [[1958, now, whole]],
+   built: "inaugurated in 1958 by Princess Sibylla",
+   text: "Sweden's second largest hydro power station by output, 599 megawatts, and the largest by yearly production, with a fall of 75 metres. Its fish ladder, rebuilt in 2010, is the longest in Sweden.", wiki: "sv:Stornorrfors"}
+- {id: samhallsvetarhuset, name: Social Sciences Building, osm: r1308265, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat, storey: 3.6}, phases: [[1968, now, whole]],
+   built: "1968, by Lennart Lundström",
+   text: "One of the first buildings of Umeå University, inaugurated on 17 September 1965 as the fifth university of Sweden.", wiki: "sv:Umeå_universitet"}
+- {id: universitetsbiblioteket, name: University Library, osm: r1308268, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: flat, storey: 4}, phases: [[1968, now, whole]],
+   built: "1968, by Lennart Lundström", text: "The library of the university, on the campus planned by Hans Brunnberg in 1960 to 1962.", wiki: "sv:Umeå_universitetsbibliotek"}
+- {id: universum, name: Universum, osm: w87824485, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat, storey: 4}, phases: [[1970, now, whole]],
+   built: "1970", text: "The students' building at the heart of the campus.", wiki: "sv:Universumhuset"}
+- {id: aula-nordica, name: Aula Nordica, osm: w243123993, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: flat}, phases: [[1988, now, whole]],
+   built: "1988, by Bertil Håkansson", text: "The university's great hall.", wiki: "sv:Umeå_universitet"}
+- {id: mit-huset, name: MIT Building, osm: w87824502, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat, storey: 3.6}, phases: [[1994, now, whole]],
+   built: "1994", text: "The house of mathematics, computing and technology.", wiki: "sv:Umeå_universitet"}
+- {id: folkets-hus, name: Folkets hus, osm: w120412716, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: flat, storey: 4}, phases: [[1986, now, whole]],
+   built: "1986", text: "The labour movement's house of concert halls, stages and meeting rooms at Vasaplan, opened in 1986.", wiki: "sv:Folkets_hus,_Umeå"}
+- {id: bildmuseet, name: Bildmuseet, osm: w203876134, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 36, colour: grey, roof: flat, storey: 5}, phases: [[2012, now, whole]],
+   built: "2012, by Henning Larsen Architects with White",
+   text: "The university's museum of art and design, a tower of seven levels clad in Siberian larch that weathers grey, on the river at the Arts Campus.", wiki: "sv:Bildmuseet"}
+- {id: arkitekthogskolan, name: Umeå School of Architecture, osm: w203876129, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: glass, roof: flat, storey: 4}, phases: [[2010, now, whole]],
+   built: "2010", text: "A school of the Arts Campus on the old pulp mill's ground by the river.", wiki: "Umeå_Arts_Campus"}
+- {id: designhogskolan, name: Umeå Institute of Design, osm: w124449229, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: flat, storey: 4}, phases: [[1926, now, whole]],
+   built: "a transformer station of 1926 by Robert Laurell; the school's main building of 1992 by Olle Qvarnström",
+   text: "The school of industrial design, founded in 1989.", wiki: "Umeå_Arts_Campus"}
+- {id: konsthogskolan, name: Umeå Academy of Fine Arts, osm: w203876131, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat, storey: 4}, phases: [[2012, now, whole]],
+   built: "2012", text: "The school of art of the Arts Campus, opened on 25 May 2012.", wiki: "Umeå_Arts_Campus"}
+- {id: umea-ostra, name: Umeå East Station, osm: w140780393, turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat}, phases: [[2010, now, whole]],
+   built: "opened on 28 August 2010", text: "The station of the Bothnia Line at the hospital and the university.", wiki: "Umeå_östra_railway_station"}
+- {id: dava, name: Dåva power station, osm: w140011684, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 30, wall: concrete, roof: flat}, phases: [[2000, now, whole]],
+   built: "2000, a second unit in 2010", text: "The town's plant for heat and power from waste and wood.", wiki: "sv:Dåva_kraftvärmeverk"}
+- {id: vaven, name: Väven, osm: w311412101, turn: 210, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: glass, roof: flat, storey: 4}, phases: [[2014, now, whole]],
+   built: "2011 to 2014, by Snøhetta and White",
+   text: "The house of culture on the river, with the town library, opened in the autumn of 2014 when Umeå was a European Capital of Culture with Riga. Its tallest part has 13 floors and the part by the river four; one height in between is drawn for all of it.", wiki: "Kulturväven"}
+
+# Added after review: the church village at Backen, the town before and after 1888, the valley and Holmsund
+- {id: kyrkstugor-backen, name: Church cottages at Backen, at: [63.83120, 20.16900], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 7, depth: 5, height: 4.5, colour: red, roof: gable}, phases: [[1575, 1905, whole]],
+   built: "the first recorded in the 1570s; about 90 in the 1850s",
+   text: "Families from the whole parish kept small cottages on the slopes above the church to sleep in at church holidays, markets and the assizes. Fires and demolition took nearly all of them by the early 1900s. The place and size here are estimates.", wiki: "sv:Backen"}
+- {id: kyrkstugor-hamnen, name: Church cottages at Hamnen, at: [63.82920, 20.17550], turn: 160, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 6, depth: 5, height: 4, colour: red, roof: gable}, phases: [[1610, 1905, whole]],
+   built: "three church cottages at the harbour from the 1610s",
+   text: "Church cottages down at the old harbour, one of the three areas of cottages on the map of 1714. The place is an estimate.", wiki: "sv:Backen"}
+- {id: kyrkstugor-tingsplatsen, name: Church cottages by the assize place, at: [63.83070, 20.17150], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 7, depth: 5, height: 4.5, colour: red, roof: gable}, phases: [[1650, 1905, whole]],
+   built: "17th to 19th centuries",
+   text: "The assize house and more church cottages stood about 50 metres east of the churchyard wall, where the churchyard was extended in 1975. The place is an estimate.", wiki: "sv:Backen"}
+- {id: backens-klockstapel, name: Bell tower at Backen, at: [63.83071, 20.17080], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: klockstapel, width: 5, depth: 5, height: 16}, phases: [[1751, now, whole]],
+   built: "1751, of timber",
+   text: "The timber bell tower just east of the church. The churchyard wall ran just east of it until 1830.", wiki: "sv:Backens_kyrka"}
+- {id: backens-prastgard, name: Vicarage at Backen, at: [63.83130, 20.16800], turn: 150, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 22, depth: 10, height: 7, colour: red, roof: gable, storey: 3.2}, phases: [[1790, now, whole]],
+   built: "1790",
+   text: "The vicar's house above the grass slope north-west of the church. The first vicarage stood south-west of the church until the end of the 18th century. The place and colour are estimates.", wiki: "sv:Backens_kyrka"}
+- {id: johannesgard, name: Johannesgård, at: [63.83140, 20.16950], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 20, depth: 10, height: 8, colour: yellow, roof: gable, storey: 3.4},
+   phases: [[1790, 1845, whole, {kind: facade, width: 18, depth: 9, height: 5, colour: red, roof: gable}], [1845, now, whole]],
+   built: "the curate's house; raised to two storeys by Johan Anders Linder in the early 1840s, panelled in 1845",
+   text: "The home of the curate and amateur architect J. A. Linder from 1823, east of the vicarage. He added a second storey without lifting the roof. It still stands, painted yellow. The place and the first house are estimates.", wiki: "sv:Johan_Anders_Linder"}
+- {id: backens-gravkapell, name: Wooden burial chapel at Backen, at: [63.83071, 20.17120], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 8, depth: 12, height: 5, colour: red, roof: gable}, phases: [[1871, 1956, whole]],
+   built: "1871, of timber; pulled down in 1956",
+   text: "A chapel for funerals just east of the bell tower, replaced by the stone chapel of 1939. Its size is an estimate.", wiki: "sv:Backens_kyrka"}
+- {id: backens-kapell, name: Backen Chapel, osm: w121226010, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: white, roof: iron, storey: 4}, phases: [[1939, now, whole]],
+   built: "1939, by Knut Nordenskjöld; enlarged in 1994 by Åke Lundberg",
+   text: "A stone chapel for funerals south-west of the church, in a mix of the classicism of the 1920s and the baroque.", wiki: "sv:Backens_kyrka"}
+- {id: old-residence, name: Governor's residence on Herrtomten, at: [63.82285, 20.27300], turn: 210, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 26, depth: 12, height: 7, colour: red, roof: gable}, phases: [[1640, 1714, whole], [1730, 1888, whole]],
+   built: "from the 17th century; a separate house for the governor in the 1820s",
+   text: "The governors of Västerbotten lived east of the church on the Herrtomten by the river, about where the residence of 1894 stands. The fire of 1888 burned it with much of the county's archive and the land survey's maps. Its size, colour and the years between the Russian raids are estimates.", wiki: "sv:Residenset_i_Umeå"}
+- {id: landsstatshuset, name: County government building, at: [63.82290, 20.27010], turn: 210, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 12, height: 9, colour: yellow, roof: iron, storey: 4}, phases: [[1851, 1888, whole]],
+   built: "1851, drawn by the Överintendentsämbetet",
+   text: "The offices of the county government, in what became Döbelns park. It burned in 1888. Its place in the park, size and colour are estimates.", wiki: "sv:Residenset_i_Umeå"}
+- {id: tjarhovet, name: Tar yard, at: [63.82600, 20.25200], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: barn, width: 22, depth: 30, height: 5, count: 2, paint: grey}, phases: [[1700, 1877, whole]],
+   built: "by the 18th century; moved to Teg in 1877",
+   text: "Tar from the forests of the county was stored and loaded here for export, often a thousand barrels in autumn. It was moved across the river for fear of fire, and its ground became Broparken. Its first year and size are estimates.", wiki: "sv:Broparken"}
+- {id: tjarhovet-teg, name: Tar yard at Teg, at: [63.82150, 20.25780], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: barn, width: 22, depth: 30, height: 5, count: 2, paint: grey}, phases: [[1877, 1925, whole]],
+   built: "1877",
+   text: "The tar yard by the river beside the shipyards. Around 1900 Umeå tjärexport handled four fifths of the county's tar, about 18,000 barrels a year. When it closed is an estimate.", wiki: "sv:Teg"}
+- {id: gastgiveriet, name: Old inn, at: [63.82694, 20.25187], turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 20, depth: 10, height: 7, colour: ochre, roof: gable, storey: 3.2}, phases: [[1850, now, whole]],
+   built: "the 1850s; recorded in 1857",
+   text: "By tradition the town's old inn, by the tar yard on Storgatan, with panelling said to be drawn by J. A. Linder. It escaped the fire of 1888. Its colour is an estimate.", wiki: "sv:Umeås_historia"}
+- {id: ripan-93, name: House in the Ripan block, osm: w127263273, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2}, phases: [[1875, now, whole]],
+   built: "1874 to 1876, by the town builder G. A. Pettersson",
+   text: "One of the oldest town houses left in Umeå, in a plain style with rural traits, east of the esplanade that stopped the fire. A listed building. Its colour is an estimate.", wiki: "sv:Lista_över_byggnadsminnen_i_Västerbottens_län"}
+- {id: ripan-95, name: Second house in the Ripan block, osm: w127263309, turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2}, phases: [[1875, now, whole]],
+   built: "1874 to 1876, by G. A. Pettersson", text: "The second listed house of the block. Its colour is an estimate.", wiki: "sv:Lista_över_byggnadsminnen_i_Västerbottens_län"}
+- {id: elverket, name: Old power station, at: [63.82428, 20.26311], turn: 120, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 18, depth: 12, height: 10, colour: brick, roof: iron, spires: [{at: [63.82432, 20.26323], side: 4, height: 16, top: 18}]}, phases: [[1892, now, whole]],
+   built: "1892, by the town engineer Wilhelm Stolpe",
+   text: "Umeå's first electricity works, a wood-fired steam plant that lit 36 street lamps, the church and the town hall. The fire brigade dried its hoses in the tower. Today a café. Its place is from the address Östra Rådhusgatan 2 and is an estimate.", wiki: "sv:Umeås_historia"}
+- {id: reiniusska, name: Reinius house, at: [63.82520, 20.26010], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 22, depth: 12, height: 9, colour: yellow, roof: iron, storey: 3.6}, phases: [[1892, now, whole]],
+   built: "1892, by C. F. Sandgren",
+   text: "A timber merchant's house of two storeys with shops below, the only one left of the five rebuilt after the fire between the church and Renmarksesplanaden. Its place from the address Storgatan 44 is an estimate.", wiki: "sv:Umeås_historia"}
+- {id: sparbankshuset, name: Savings bank, at: [63.82541, 20.26154], turn: 120, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 28, depth: 22, height: 14, colour: brick, roof: iron, storey: 4.5}, phases: [[1917, now, whole]],
+   built: "1915 to 1917, by Torben Grut",
+   text: "The bank of Västerbottens läns sparbank on Rådhusparken, of hard-burnt hand-made brick under steep slate roofs, by the architect of Stockholm's Olympic stadium. A listed building.", wiki: "sv:Sparbankshuset,_Umeå"}
+- {id: biografen, name: First cinema, at: [63.82694, 20.25770], turn: 210, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 14, depth: 20, height: 8, colour: yellow, roof: iron, storey: 4}, phases: [[1918, now, whole]],
+   built: "1918, by Nils Nordén",
+   text: "Umeå's first cinema, with a neoclassical front and a painted ceiling inside its arcade. The Salvation Army's hall since 1999. A listed building.", wiki: "sv:Lista_över_byggnadsminnen_i_Västerbottens_län"}
+- {id: teatern, name: Umeå New Theatre, at: [63.82455, 20.26030], turn: 210, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 34, depth: 18, height: 12, colour: wood, roof: gable}, phases: [[1907, 1913, whole]],
+   built: "opened on 1 October 1907, by Ragnar Östberg; burned on 1 January 1913",
+   text: "A theatre of timber with 416 seats on the terrace below the Grand Hotel, where Väven stands. It burned to the ground in hard frost, when holes had to be cut in the river ice for water, and was never rebuilt. Its size is an estimate.", wiki: "sv:Teater,_scenkonst_och_dans_i_Umeå"}
+- {id: sliperiet, name: Sliperiet, osm: w124449225, turn: 210, rank: 3, evidence: standing,
+   earlier: [Umeå pulp mill, 1987],
+   shape: {kind: facade, height: 13, colour: grey, roof: flat, storey: 4.5},
+   phases: [[1909, 1986, whole, {kind: facade, height: 9, colour: grey, roof: gable, storey: 4.5}], [1986, now, whole]],
+   built: "1909, front by Sigge Cronstedt for the Scharin firm; a storey of steel and glass in 1986 by Olof Qvarnström",
+   text: "A pulp mill of grey cement brick with rounded gables on the river, built to look fine because it stood in the town. Pulp was made here until 1940. The Academy of Fine Arts used it from 1987 to 2012; since 2014 it holds Sliperiet and the science centre Curiosum.", wiki: "sv:Konstnärligt_campus"}
+- {id: overlakarvillan, name: Senior physician's villa, osm: w88311375, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 9, colour: yellow, roof: red, storey: 3.4}, phases: [[1907, now, whole]],
+   built: "1907, by Axel Kumlien",
+   text: "The villa of the county hospital's senior physician in Sjukhusparken, the students' union house Villan today. Its colour is an estimate.", wiki: "sv:Norrlands_universitetssjukhus"}
+- {id: lasarettet-alidbacken, name: County hospital on Ålidbacken, at: [63.81570, 20.29560], turn: 210, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 70, depth: 16, height: 14, colour: yellow, roof: iron, storey: 4.2}, phases: [[1907, 2016, whole]],
+   built: "1904 to 1907, by Axel and Hjalmar Kumlien; enlarged 1919 to 1921",
+   text: "The new county hospital with 134 beds, which replaced the hospital of 1785 and grew into the university hospital. Its first buildings were pulled down after 2015. Its place, size, colour and last year are estimates.", wiki: "sv:Norrlands_universitetssjukhus"}
+- {id: umedalens-sjukhus, name: Umedalen Hospital, at: [63.83730, 20.15940], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 60, depth: 16, height: 12, colour: pink, roof: red, storey: 3.6}, phases: [[1934, now, whole]],
+   built: "1929 to 1934, by Carl Westman of the Medicinalstyrelsen",
+   text: "A mental hospital of pink plaster on a strict plan around a court, men to the east and women to the west. It closed in the 1990s; its park holds the Umedalen sculpture park. Its main building is drawn as one block.", wiki: "sv:Umedalen"}
+- {id: baggbole-sag, name: Baggböle sawmill, at: [63.83880, 20.11800], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: barn, width: 30, depth: 40, height: 7, count: 2}, phases: [[1820, 1897, whole]],
+   built: "privileged in 1819 with four frames; James Dickson & Co from about 1840; closed about 1897",
+   text: "The water-driven sawmill in the Baggböle rapids below the manor, with about 170 men at its height from 1850 to 1880. A steam sawmill at Holmsund replaced it. Its place and size are estimates.", wiki: "sv:Baggböle,_Umeå_kommun"}
+- {id: norrfors-herrgard, name: Norrfors manor, osm: w379465783, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2}, phases: [[1846, now, whole]],
+   built: "1846",
+   text: "The manager's house of the Norrfors sawmill, of timber with yellow vertical boards under a hipped mansard roof. A listed building.", wiki: "sv:Norrfors,_Umeå_kommun"}
+- {id: norrfors-kraftverk, name: Norrfors power station, osm: w157019419, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 14, colour: brick, roof: flat, storey: 5}, phases: [[1926, now, whole]],
+   built: "1924 to 1926, by Vattenfall",
+   text: "The state's power station at the Norrfors rapids, which stopped when Stornorrfors opened in 1958. Its outline is read from OpenStreetMap and its colour is an estimate.", wiki: "sv:Norrfors,_Umeå_kommun"}
+- {id: vasterbacken, name: Workers' houses at Västerbacken, osm: w1318175293, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 7, colour: red, roof: gable, storey: 3.2}, phases: [[1850, now, whole]],
+   built: "the middle of the 19th century",
+   text: "Long timber houses for the workers of the loading place that James Dickson & Co set up at Holmsund in 1848, each first divided into four rooms with a stove. Eight of them are a listed building.", wiki: "sv:Holmsund"}
+- {id: holmsund-sag, name: Holmsund steam sawmill, at: [63.70820, 20.37000], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: barn, width: 54, depth: 60, height: 9, count: 3}, phases: [[1885, 2012, whole]],
+   built: "1885, by the owners of the Baggböle sawmill",
+   text: "The steam sawmill at Småholmssundet that replaced the water saws of the valley, later Holmsunds AB's and SCA Timber's, closed in 2012. Its place and size are estimates.", wiki: "sv:Holmsund"}
+- {id: sandvik-sag, name: Sandvik sawmill, at: [63.71290, 20.37180], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: barn, width: 32, depth: 50, height: 8, count: 2}, phases: [[1860, 1962, whole]],
+   built: "1860; rebuilt larger by Mo och Domsjö after 1915",
+   text: "A sawmill just north of Djupvik, Holmsunds AB's from 1944, burned and rebuilt in the 1940s and closed in 1962. Its place and size are estimates.", wiki: "sv:Holmsund"}
+- {id: holmsund-station, name: Holmsund station, osm: w523726460, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: red, roof: gable, storey: 3.4}, phases: [[1921, now, whole]],
+   built: "1921",
+   text: "The end of the state railway from Umeå, which the Riksdag granted in 1917 on condition that the town built its port at Holmsund. Traffic began on 21 September 1921. Its colour is an estimate.", wiki: "sv:Holmsund"}
+- {id: holmsund-prastgard, name: Holmsund vicarage, osm: w821968016, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: gable, storey: 3.2}, phases: [[1865, now, whole]],
+   built: "1864 to 1865", text: "The vicarage of the works' parish beside the church. Its colour is an estimate.", wiki: "sv:Holmsund"}
+- {id: disponentvillan, name: Manager's villa at Holmsund, at: [63.70069, 20.36233], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 24, depth: 12, height: 9, colour: white, roof: gable, storey: 3.4}, phases: [[1944, now, whole]],
+   built: "1944, by Sven Markelius, for Holmsunds AB",
+   text: "A villa for the manager Axel Enström by the architect of Sweden's pavilion in New York in 1939, with a steep slate roof and tall chimneys over its functionalist plan. Its place on Villagatan is near, not exact.", wiki: "sv:Holmsund"}
+- {id: hermanssonska, name: Hermansson farm in Trångsund, at: [63.82560, 20.25598], turn: 210, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 18, depth: 9, height: 7, colour: red, roof: gable, storey: 3.2}, phases: [[1780, 1958, whole]],
+   built: "probably in the late 18th century; moved to Gammlia in 1958",
+   text: "The burgher's farm that escaped the fire of 1888 west of the brook. It made way for Thulehuset and stands in the open-air museum as Lars Färgares gård. Its size and first year are estimates.", wiki: "sv:Lars_Färgares_gård"}
+- {id: moritzska-idun, name: Moritz house on its first site, at: [63.82680, 20.26480], turn: 300, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 30, depth: 22, height: 9, colour: ochre, roof: red, storey: 3.6}, phases: [[1891, 1983, whole]],
+   built: "1891, by C. F. Sandgren",
+   text: "Moritzska gården on its first site in the Idun block, at the corner of Rådhusesplanaden and Skolgatan, until it was moved to Storgatan in 1983. The point is an estimate.", wiki: "sv:Moritzska_gården"}
+- {id: kyrkoherdebostallet, name: Town vicarage, at: [63.82394, 20.27014], turn: 210, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 12, height: 8, colour: yellow, roof: iron, storey: 3.4}, phases: [[1895, 1983, whole]],
+   built: "1895, by C. F. Sandgren",
+   text: "The vicarage of the town parish on the corner of Östra Kyrkogatan and Storgatan, opposite Döbelns park, which made way for Moritzska gården. Its size and colour are estimates.", wiki: "sv:Moritzska_gården"}

@@ -970,6 +970,17 @@ New Orleans from the portage of Bayou St. John in 1500 to today in 31 stages: Ib
 - **Speed** on this Linux machine's graphics card while the map turns over the Quarter: 60 frames a second at a phone's size (1.9 ms and 2.8 million triangles in 1860, 1.7 ms and 2.5 million today) and 2.0 ms at 1400 by 900. It has not been measured on a real phone.
 - **Size:** 18 MB on disk for all dates. Deriving takes about 5.5 minutes, a little over the 5 the build-city skill aims at; most of it goes to shaping and roofing the 305,000 houses and writing 14 shore ages.
 
+## The town of Umeå (2026-12-20)
+
+A town of Mats's choice, smaller than the capitals, from a bay of the Gulf of Bothnia in 1000 BCE to today in 27 stages: the land rising out of the sea, a farm of the Bronze Age at Backen, the river mouth moving downstream, the medieval parish and its church at Backen, the Sami winter camp at Lappkläppen, the town of 1588 and Bure's town of 1622, the burning by the Russians from 1714 to 1721, the Russians of 1809, the first bridge, the sawmills at Holmsund, the fire of 1888 and the rebuilt town, the railway and the regiments, Stornorrfors, the university, the Capital of Culture year and Baggbölebron.
+
+- **What is known:** 86 landmarks, under the 100 the build-city skill aims at, since most of the town burned in 1888 and little older stands. Most are on their outlines in OpenStreetMap and sized by published figures. Today's streets, water and about 21,600 house outlines are OpenStreetMap's. The shore displacement, about 32 metres since 1000 BCE, 10 metres since 1000 and 8 millimetres a year today, follows SMHI's gauge at Holmsund and SGU's model.
+- **What is estimated:** every house that is gone. Timber houses, bare until the 18th century, then painted red or ochre, and in the light colours of the town rebuilt after 1888, stand along today's streets inside the edge of the town drawn by hand for 10 years from 1622 to 1965. The edge wanders by about 120 m, and lots fill some decades after the town reaches them, so the town thins out towards its edge. The fires of 1714, 1720, 1721 and 1888 end houses, the last one all but a few in its area. The farms of 25 villages, the short-lived town of 1588 at Backen, and the workers' houses of 5 sawmill villages stand along today's country roads, with the share of each village built on for several years. The water of each age is today's bare ground under the risen sea, from Copernicus's model of 30 m with roofs and treetops taken out.
+- **Known flaws:** a village's farms are too small to read from 12 km, where only the town shows. The Sami camps are three kåtor, a sign of the use of the land rather than a count. The years of today's houses without one in the map come from rules and from GHS-BUILT-S.
+- **Left out:** Lantmäteriet's elevation model, which needs an account.
+- **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (1.9 ms and 4.4 million triangles in 1895, 2.0 ms today) and 2.5 ms with 6.5 million triangles at 1400 by 900 in 1925. It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
