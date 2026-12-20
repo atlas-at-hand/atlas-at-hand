@@ -19,6 +19,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
+from atlas.derivations.city import fields as city_fields
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.hillerod import fabric, modern, trees
@@ -87,6 +88,8 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     made_today, made_villages = making.submit(_today), making.submit(_villages)
     earlier = shores.write(folder, ages)
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], fields)
+    # The villages' fields of each age, from today's farmland around them (city/fields.py).
+    farmed = city_fields.write(folder, geography, fields)
 
     heights = level(surface, bare, water)
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -132,7 +135,7 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "names": NAMES, "sea": False, "shores": earlier,
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *roads],
+        "tiles": tiles, "fields": farmed, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]

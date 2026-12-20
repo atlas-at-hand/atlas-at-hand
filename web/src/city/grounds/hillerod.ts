@@ -25,10 +25,14 @@ export default {
       thin: between([[1600, 0.2], [1750, 0.15], [1850, 0.1], [1950, 0.05]], year),
       // Kitchen gardens behind the houses, built over with back houses and later with flats.
       yards: between([[1550, 1], [1750, 0.95], [1850, 0.85], [1930, 0.6], [1970, 0.45]], year),
+      // The villages kept their open fields in strips until the enclosures of about 1770 to 1800.
+      strips: 1 - smooth(1770, 1800, year),
     };
   },
   paved: [0, 0, -2, -1],
   green: 1,
+  // The villages' fields of each age (fields.webp).
+  fields: 1,
   // Thatch and red tiles, then red tiles and dark roofs of slate, fibre cement and concrete.
   roofs: [[0.54, 0.44, 0.36], [0.5, 0.45, 0.42]],
   // Bogs and wet meadows in the low ground between the hills, mostly away from the town.
