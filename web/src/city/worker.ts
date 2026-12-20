@@ -35,7 +35,7 @@ addEventListener('message', async ({ data }: MessageEvent<Request>) => {
     const file = await unpacked(data.url);
     if (data.kind === 'tile') {
       const mesh = readTile(file);
-      post({ id: data.id, answer: mesh }, [mesh.trees, ...mesh.groups.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
+      post({ id: data.id, answer: mesh }, [mesh.trees, mesh.stands, ...mesh.groups.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
     } else if (data.kind === 'blocks') {
       const far = readBlocks(file);
       post({ id: data.id, answer: far }, [...far.groups.map((g) => g.blocks), ...far.kept.flatMap((g) => [g.walls, g.roofs, g.corners.buffer])]);
