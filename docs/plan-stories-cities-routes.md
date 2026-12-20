@@ -13,6 +13,7 @@ Fill the atlas fast and show what it can be. Readers who find something wrong th
 - **Drafts are welcome, and say so.** A text, date or place that nobody has checked against its sources is marked as a draft where readers see it, with a link to correct it. Once someone has checked it, the mark goes.
 - **A draft never invents a source.** It may have none, and then it says that. A made-up citation looks checked, so nobody would correct it.
 - **Roads are estimated rather than left out.** This holds for roads between places and for streets in cities, at every date. Where no source gives a course or a date, the atlas estimates it and says so, because a network with patches missing misleads more than an estimate does. The cities built before 2026-12-20 have not been gone through for this yet.
+- **A road shows for as long as it was used.** It goes when it was grown over, when people stopped using it, or when a larger road took its place, and not when the state that built it fell. Where no source gives that date, it is estimated like the rest. The Roman roads do not follow this yet: one without an end in its source goes when Rome loses the ground, and all of them after 480 CE.
 - **A change needs a source** that a reader can open. The history of every change is kept, so a bad one can be taken back.
 - **Data sets still need a licence** that lets the atlas publish what it makes from them (the skill `source-import`). That is about rights, not quality, so it has no draft stage.
 
