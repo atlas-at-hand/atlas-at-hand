@@ -2,72 +2,127 @@
 # knows the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The outlines and places of what
 # stands come from OpenStreetMap. What is gone is placed from published descriptions, to about 50 metres at best, and its
 # sizes are estimates. Brick houses of the 16th to 20th centuries are St Petersburg's `facade` on their outlines of today,
-# and the village churches, most of them whitewashed with a tower of saddle roof, are London's `steeple` without a spire.
+# and the village churches, most of them whitewashed with a tower of saddle roof, are London's `steeple` with `whitewash` and a
+# `saddle` tip. Where a church's tower has no year of its own, it is taken to be of about 1450, and the church stands without one before.
 
 # Frederiksborg on its islands
 - {id: hillerodsholm, name: Hillerødsholm, at: [55.93505, 12.30165], turn: 225, rank: 2, evidence: inferred,
-   shape: {kind: facade, width: 30, depth: 12, height: 10, colour: brick, roof: red},
+   shape: {kind: facade, width: 30, depth: 18, height: 10, colour: brick, roof: red, spires: [{at: [55.93498, 12.30155], side: 4, height: 12, top: 20, skin: green}, {at: [55.93498, 12.30175], side: 4, height: 12, top: 20, skin: green}]},
    phases: [[1275, 1544, whole, {kind: facade, width: 20, depth: 10, height: 7, colour: wood, roof: red}], [1544, 1560, whole]],
-   built: "a manor first named in 1275, of the Gøye family in the 16th century; Herluf Trolle built a larger manor house in the 1540s",
+   built: "a manor first named in 1275, of the Gøye family in the 16th century; Herluf Trolle built a larger manor house in the 1540s, a double house with two slender towers at its entrance",
    text: "The manor on an island in the lake that Frederick II took in exchange from Herluf Trolle and Birgitte Gøye on 1 July 1560. Its size and look here are estimates.", wiki: "Frederiksborg_Castle"}
 - {id: frederick-ii-castle, name: Frederick II's castle, at: [55.93510, 12.30174], turn: 225, rank: 2, evidence: inferred,
-   shape: {kind: facade, width: 55, depth: 40, height: 14, colour: brick, roof: red, spires: [{at: [-15, 18], side: 6, height: 18, top: 34}, {at: [15, 18], side: 6, height: 18, top: 34}]},
+   shape: {kind: facade, width: 55, depth: 40, height: 14, colour: brick, roof: red, spires: [{at: [55.93526, 12.30150], side: 6, height: 18, top: 34, skin: green}, {at: [55.93526, 12.30198], side: 6, height: 18, top: 34, skin: green}]},
    phases: [[1560, 1604, whole]],
    built: "from 1560, for Frederick II, around Trolle's house with its twin towers; pulled down from 1602",
    text: "The king's hunting castle in the middle of the forests and fields he owned in north Zealand. Christian IV, born here on 12 April 1577, pulled most of it down to build a larger castle. Its plan here is an estimate.", wiki: "Frederiksborg_Castle"}
-- {id: frederiksborg-castle, name: Frederiksborg Castle, osm: r5711987, turn: 225, rank: 1, evidence: standing,
-   shape: {kind: facade, height: 20, colour: brick, roof: green,
-           spires: [{at: [-28, 18], side: 9, height: 32, top: 62}, {at: [-13, 50], side: 6, height: 24, top: 46}, {at: [50, 11], side: 6, height: 24, top: 46}]},
-   phases: [[1604, 1620, whole, {kind: facade, height: 20, colour: brick, roof: green}], [1620, 1859, whole], [1859, 1864, ruin], [1864, now, whole]],
-   built: "1602 to about 1620, for Christian IV, the King's Wing in 1604, the Chapel Wing in 1606, the Princess's Wing in 1608 and the Terrace Wing in 1609; burned on 17 December 1859 and rebuilt by Ferdinand Meldahl by 1864",
-   text: "The largest Renaissance residence in Scandinavia, of red brick with sandstone, stepped gables and spires, on the northern islet. The kings were anointed in its chapel from 1671 to 1840. Since 1882 it holds the Museum of National History, paid for by the brewer J. C. Jacobsen. The heights of its towers here are estimates.", wiki: "Frederiksborg_Castle"}
-- {id: neptune-fountain, name: Neptune Fountain, at: [55.93465, 12.30065], turn: 0, rank: 3, evidence: standing,
+- {id: frederiksborg-castle, name: Frederiksborg Castle, osm: r5711987, turn: 211, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 23, colour: brick, roof: green,
+           spires: [{at: [55.93508, 12.30093], side: 7, height: 44, top: 66, skin: green}, {at: [55.93544, 12.30100], side: 9, height: 34, top: 59, skin: green},
+                    {at: [55.93511, 12.30196], side: 9, height: 34, top: 59, skin: green}, {at: [55.93493, 12.30048], side: 5, height: 25, top: 30, skin: lead},
+                    {at: [55.93460, 12.30141], side: 5, height: 25, top: 30, skin: lead}, {at: [55.93517, 12.30126], side: 5, height: 25, top: 34, skin: green},
+                    {at: [55.93511, 12.30145], side: 5, height: 25, top: 34, skin: green}, {at: [55.93488, 12.30145], side: 5, height: 24, top: 33, skin: green}]},
+   phases: [[1604, 1620, whole, {kind: facade, height: 20, colour: brick, roof: green}], [1620, 1859, whole], [1859, 1861, whole, {kind: facade, height: 23, colour: brick, roof: flat}], [1861, now, whole]],
+   built: "1602 to about 1620, for Christian IV, the King's Wing in 1604, the Chapel Wing in 1606, the Princess's Wing in 1608 and the Terrace Wing in 1609; burned on 17 December 1859 and rebuilt by Ferdinand Meldahl from 1860 to 1884, under roof again in 1861 and its outside complete by 1875",
+   text: "The largest Renaissance residence in Scandinavia, of red brick with sandstone, stepped gables and copper spires, on the northern islet. The church's bell tower rises on the left of the inner court, stair towers stand on the King's and the Princess's Wings, towers with open spires on the two corners toward the lake, and small octagonal towers under lead on the two toward the middle islet. The kings were anointed in its chapel from 1671 to 1840. Since 1882 it holds the Museum of National History, paid for by the brewer J. C. Jacobsen. The heights of the wings and the three tall towers are those of OpenStreetMap's model of the castle; those of the stair towers are estimates.", wiki: "Frederiksborg_Castle"}
+- {id: neptune-fountain, name: Neptune Fountain, at: [55.93443, 12.30058], turn: 0, rank: 3, evidence: standing,
    shape: {kind: statue, height: 6},
    phases: [[1622, 1659, whole], [1888, now, whole]],
    built: "by Adrian de Vries, about 1620 to 1622; taken by the Swedes in 1659; a copy given by J. C. Jacobsen in 1888",
    text: "Neptune over a basin of tritons in the outer courtyard, for the king who ruled the sea. The original stands at Drottningholm Palace near Stockholm.", wiki: "Frederiksborg_Castle"}
-- {id: audience-house, name: Audience House, osm: w167249077, turn: 135, rank: 3, evidence: standing,
-   shape: {kind: facade, height: 15, colour: sand, roof: red}, phases: [[1616, now, whole]],
-   built: "completed in 1616, joined to the castle by the Privy Passage; the Audience Chamber of 1689 survived the fire of 1859",
+- {id: audience-house, name: Audience House, osm: w167249075, turn: 211, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: sand, roof: green}, phases: [[1616, 1665, whole], [1665, 1669, ruin], [1669, now, whole]],
+   built: "1612 to 1616, joined to the castle by the Privy Passage; burned on 9 December 1665 and rebuilt by 1669 with copper roofs; the Audience Chamber of 1689 survived the fire of 1859",
    text: "A square house clad in sandstone over the Mint Gate, on the road to Fredensborg, reached from the king's rooms by a passage on arches over the moat.", wiki: "Frederiksborg_Castle"}
 - {id: chancellery, name: The Chancellery, osm: w167249069, turn: 315, rank: 3, evidence: standing,
-   shape: {kind: facade, height: 13, colour: brick, roof: red}, phases: [[1616, now, whole]],
-   built: "1614 to 1616, a copy of Berritsgård on Lolland",
-   text: "The house of the king's chancery on the middle islet, facing the castle steward's house across the outer courtyard.", wiki: "Frederiksborg_Castle"}
+   shape: {kind: facade, height: 10.7, colour: brick, roof: red, spires: [{at: [55.93425, 12.30097], side: 5, height: 17, top: 20, skin: green}]}, phases: [[1616, now, whole]],
+   built: "1614 to 1616 in the national register of listed buildings, 1615 in other accounts and finished in 1620 in Trap Danmark; a copy of Berritsgård on Lolland; its slate roof became tile in 1804",
+   text: "The house of the king's chancery on the middle islet, facing the castle steward's house across the outer courtyard, with an octagonal stair tower.", wiki: "Frederiksborg_Castle"}
 - {id: slotsherrens-hus, name: Castle Steward's House, osm: w167249072, turn: 135, rank: 4, evidence: standing,
-   shape: {kind: facade, height: 13, colour: brick, roof: red}, phases: [[1611, now, whole]],
-   built: "1611, later the home of the county prefect",
-   text: "The house of the steward of the castle on the middle islet, a twin of the Chancellery.", wiki: "da:Frederiksborg_Slot"}
+   shape: {kind: facade, height: 11.5, colour: brick, roof: red, spires: [{at: [55.93457, 12.30012], side: 5, height: 17, top: 20, skin: green}]}, phases: [[1616, now, whole]],
+   built: "1612 to 1616, later the home of the county prefect",
+   text: "The house of the steward of the castle on the middle islet, a twin of the Chancellery, with an octagonal tower in the middle.", wiki: "da:Frederiksborg_Slot"}
 - {id: gate-tower, name: The gate tower, osm: w167249073, turn: 225, rank: 3, evidence: standing,
-   shape: {kind: facade, height: 14, colour: brick, roof: green, spires: [{at: [0, 0], side: 7, height: 22, top: 44}]}, phases: [[1621, now, whole]],
+   shape: {kind: facade, height: 27, colour: brick, roof: green, spires: [{at: [55.93421, 12.30034], side: 7, height: 40, top: 55, skin: green}]}, phases: [[1621, now, whole]],
    built: "1618 to 1621, by Hans van Steenwinckel the Younger",
-   text: "The gate to the middle islet, over the S-shaped bridge from the stables, under a tall spire. It held a prison. Its height here is an estimate.", wiki: "da:Frederiksborg_Slot"}
-- {id: herluf-trolles-tower, name: Herluf Trolle's Tower, osm: w282454089, turn: 135, rank: 4, evidence: standing,
-   shape: {kind: facade, height: 12, colour: brick, roof: red}, phases: [[1560, now, whole]],
-   built: "about 1560",
-   text: "A square house of red brick under a pointed roof on Staldgade, the oldest building of the castle.", wiki: "Frederiksborg_Castle"}
+   text: "The gate to the middle islet, over the S-shaped bridge from the stables, under a spire almost twice as tall as the tower. It held a prison. About 55 metres high, as OpenStreetMap's model of it has it.", wiki: "da:Frederiksborg_Slot"}
+- {id: herluf-trolles-tower, name: Herluf Trolle's Tower, osm: w384455638, turn: 135, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10.5, colour: brick, roof: gable}, phases: [[1561, now, whole]],
+   built: "1561 to 1562; a Latin school from 1568; restored in 1881 and 1882",
+   text: "A nearly square house of red brick in two storeys under a saddle roof of red pantiles on Staldgade, the oldest building of the castle.", wiki: "Frederiksborg_Castle"}
 - {id: stables, name: The stables of Frederick II, osm: w167249076, turn: 135, rank: 4, evidence: standing,
    shape: {kind: facade, height: 8, colour: brick, roof: red}, phases: [[1562, now, whole]],
-   built: "1562, for Frederick II, with two round towers bearing his motto by the bridge",
-   text: "The long stables and service houses of the southern islet, the King's Stables to the west and the Hussars' Stables to the east.", wiki: "Frederiksborg_Castle"}
+   built: "1562, for Frederick II",
+   text: "The eastern of the two long stables of the southern islet, along Staldgade, ending at the bridge in one of the two round towers.", wiki: "Frederiksborg_Castle"}
+- {id: stables-west, name: The western stables, osm: w282454091, turn: 129, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7.5, colour: brick, roof: red}, phases: [[1562, now, whole]],
+   built: "1562, for Frederick II",
+   text: "The western of the two long stables of the southern islet, of brick in one storey, ending at the moat in the other round tower.", wiki: "da:Frederiksborg_Slot"}
 - {id: bath-house, name: The Bath House, osm: w151644156, turn: 135, rank: 3, evidence: standing,
-   shape: {kind: facade, height: 9, colour: brick, roof: red}, phases: [[1581, now, whole]],
-   built: "1580 to 1581, for Frederick II; restored for Frederick VII in the 1850s",
-   text: "A small hunting lodge with hot baths in the park north-west of the castle, one of the few buildings left from Frederick II's time. The court still uses it.", wiki: "da:Badstueslottet"}
-- {id: cascades, name: The Cascades, at: [55.93860, 12.30250], turn: 45, rank: 3, evidence: standing,
-   shape: {kind: basin, width: 8, depth: 150, height: 0.6},
+   shape: {kind: facade, height: 9, colour: brick, roof: red, spires: [{at: [55.93897, 12.30116], side: 4, height: 12, top: 20, skin: green}]},
+   phases: [[1581, 1850, whole, {kind: facade, height: 9, colour: brick, roof: red}], [1850, now, whole]],
+   built: "first named in 1580, for Frederick II; its bath room taken out in 1794; restored for Frederick VII in the 1850s, when it got its stair tower with a spire",
+   text: "A small hunting lodge with hot baths in the park north-west of the castle, with three wings that stand out and stepped gables, one of the few buildings left from Frederick II's time. The court still uses it. The place of its stair tower is an estimate.", wiki: "da:Badstuen_(Frederiksborg_Slot)"}
+- {id: cascades, name: The Cascades, at: [55.93806, 12.30457], turn: 33, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 8, depth: 100, height: 0.6},
    phases: [[1725, 1800, whole], [1996, now, whole]],
-   built: "laid out by Johan Cornelius Krieger for Frederick IV in the early 1720s; abandoned early in the 19th century; made again from 1993 and reopened in 1996",
-   text: "A row of waterfalls down the axis of the baroque garden behind the castle, which is 100 metres wide and 400 long, in terraces.", wiki: "Frederiksborg_Castle"}
+   built: "laid out by Johan Cornelius Krieger for Frederick IV in the early 1720s, over three terraces; abandoned early in the 19th century; made again from 1993 and reopened in 1996",
+   text: "A chain of basins and waterfalls down the axis of the baroque garden east of the lake, which is 100 metres wide and 400 long, in terraces.", wiki: "Frederiksborg_Castle"}
 - {id: fantasiens-o, name: Frederick VII's pavilion, osm: w686083037, turn: 180, rank: 4, evidence: excavated,
    shape: {kind: facade, width: 10, depth: 8, height: 6, colour: white, roof: red}, phases: [[1859, 1969, whole], [1969, now, ruin]],
    built: "1859, for Frederick VII, on an island dug in Brededam; removed in 1969",
    text: "The pavilion of the Isle of Fantasy, a small romantic garden of the king in Præstevang at the edge of Store Dyrehave. A few ruins remain. Its size here is an estimate.", wiki: "Store_Dyrehave"}
+- {id: longangen, name: The Privy Passage, at: [55.93548, 12.30076], turn: 31, rank: 4, evidence: standing,
+   shape: {kind: block, width: 25, depth: 5, height: 16, style: arches}, phases: [[1616, 1665, whole], [1669, now, whole]],
+   built: "1612 to 1616, two storeys on five barrel vaults over the moat; burned in 1665 and rebuilt by 1669",
+   text: "The passage on arches from the Audience House to the king's rooms by the Mint Tower, so the king could reach his audiences dry.", wiki: "Frederiksborg_Castle"}
+- {id: fadeburet, name: Fadeburet, osm: w167249077, turn: 111, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 10, colour: brick, roof: red},
+   phases: [[1580, 1615, whole, {kind: facade, width: 81, depth: 9, height: 5, colour: wood, roof: red}], [1615, now, whole]],
+   built: "about 1580, of timber in one storey; raised to two storeys of brick under Christian IV, its side to the castle faced with red brick; it escaped the fire of 1859",
+   text: "The long pantry range along the west side of the middle islet, with stepped gables. The year it was raised, 1615 here, is an estimate within Christian IV's building years.", wiki: "da:Frederiksborg_Slot"}
+- {id: vestre-runddel, name: The western round tower, at: [55.93425, 12.29954], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 9.5, height: 18, cap: dome, stone: red}, phases: [[1562, now, whole]],
+   built: "1562, of red brick with a cupola and spire of lead, bearing Frederick II's motto Mein Hoffnung zu Gott allein",
+   text: "One of the two round towers that end the stables at the moat, on each side of the S-shaped bridge. Homes now.", wiki: "da:Frederiksborg_Slot"}
+- {id: ostre-runddel, name: The eastern round tower, at: [55.93391, 12.30027], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: spire, diameter: 9.5, height: 18, cap: dome, stone: red}, phases: [[1562, now, whole]],
+   built: "1562, of red brick with a cupola and spire of lead, bearing Frederick II's motto Mein Hoffnung zu Gott allein",
+   text: "One of the two round towers that end the stables at the moat, on each side of the S-shaped bridge. Homes now.", wiki: "da:Frederiksborg_Slot"}
+- {id: karruselporten, name: Karruselporten, at: [55.93509, 12.30016], turn: 291, rank: 4, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 2, height: 8, openings: 1}, phases: [[1614, now, whole]],
+   built: "1614, by Hans van Steenwinckel; rebuilt in 1736",
+   text: "A gate of sandstone from the outer courtyard to the riding ground west of the castle.", wiki: "da:Frederiksborg_Slot"}
+- {id: sparepenge, name: Sparepenge, at: [55.93760, 12.30260], turn: 211, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 12, height: 9, colour: brick, roof: red}, phases: [[1601, 1719, whole]],
+   built: "1598 to 1601, for Christian IV; pulled down from 1719, its stone taken to Fredensborg",
+   text: "Christian IV's small pleasure house north of the lake, two storeys over a vaulted cellar, where he lived while his father's castle came down. Its place, to about 100 metres, and its size are estimates.", wiki: "da:Fredensborg_Slot"}
+- {id: kinesisk-lysthus, name: The Chinese pavilion, at: [55.93900, 12.30560], turn: 213, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 10, depth: 10, height: 5, roof: pyramid}, phases: [[1745, 1769, whole]],
+   built: "1745, by Nicolai Eigtved; pulled down in 1769",
+   text: "A pavilion in the Chinese taste between the oval pond and the horseshoe pond of the baroque garden. Its place, to about 50 metres, is an estimate.", wiki: "da:Frederiksborg_Slot"}
+- {id: norsk-hus, name: The Norwegian house, osm: w282454086, turn: 53, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 4, colour: wood, roof: red}, phases: [[1852, now, whole]],
+   built: "the 1850s, in the romantic garden laid out for Frederick VII; the year is an estimate",
+   text: "A small wooden house in the Norwegian style on Louise's Island in Ødammen.", wiki: "Park_of_Frederiksborg_Castle"}
+- {id: slotsmollen, name: Frederiksborg Castle Mill, at: [55.93315, 12.29680], turn: 45, rank: 4, evidence: inferred,
+   shape: {kind: facade, width: 24, depth: 10, height: 7, colour: brick, roof: red},
+   phases: [[1572, 1896, whole, {kind: facade, width: 20, depth: 10, height: 5, colour: wood, roof: red}], [1896, now, whole]],
+   built: "1572, for Frederick II, in place of a mill of the Middle Ages; burned in January 1896 and rebuilt as a steam mill, which ran until 1925",
+   text: "The castle's watermill by Lille Slotssø at Slotsgade 65. Its water never sufficed, so canals were dug to it from Allerød Sø and Gribsø. Its place, to about 30 metres, and its size are estimates.", wiki: "https://hilleroedleksikon.dk/leksikonartikler/frederiksborg-slotsmolle"}
+- {id: stutteriet, name: Frederiksborg Stud, at: [55.93800, 12.29200], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 120, depth: 90, height: 7, porch: 0, ground: paving}, phases: [[1746, 1937, whole]],
+   built: "1742 to 1746, by Lauritz de Thurah; one stable made a riding hall in 1817; pulled down in 1936 and 1937, the riding hall moved to Hørsholm",
+   text: "The royal stud's yard of long yellow ranges under red roofs around a courtyard, near the Stud Master's House. Its place, to about 150 metres, and its size are estimates.", wiki: "da:Frederiksborg_Slot"}
+- {id: batzkes-hus, name: Batzke's House, osm: w172392759, turn: 214, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 4, colour: yellow, roof: red}, phases: [[1720, now, whole]],
+   built: "1720, by J. C. Krieger, for the castle gardener",
+   text: "The castle gardener's house of one storey, built with the baroque garden.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
 
 # The town
 - {id: hillerod-kirke, name: Hillerød Church, osm: w147168099, turn: 180, rank: 4, evidence: standing,
-   shape: {kind: facade, height: 9, colour: white, roof: red}, phases: [[1987, now, whole]],
-   built: "made into a church in 1987, by Jørgen Groth and Max Brüel",
+   shape: {kind: facade, height: 9, colour: white, roof: red}, phases: [[1874, now, whole]],
+   built: "a building of 1874, made into a church in 1987 by Jørgen Groth and Max Brüel",
    text: "The town's church on Østergade. For centuries the castle's chapel was the church of the town.", wiki: "da:Hillerød_Kirke"}
 - {id: praestevang-kirke, name: Præstevang Church, osm: r9251337, turn: 270, rank: 4, evidence: standing,
    shape: {kind: facade, height: 10, colour: brick, roof: red}, phases: [[1962, now, whole]],
@@ -83,7 +138,7 @@
    text: "The Catholic church in Møllestræde, named after William, the abbot of Æbelholt.", wiki: "da:Hillerød"}
 - {id: station, name: Hillerød station, osm: w26380515, turn: 270, rank: 3, evidence: standing,
    shape: {kind: facade, height: 9, colour: brick, roof: red}, phases: [[1864, now, whole]],
-   built: "the station opened with the North Line on 8 June 1864; the building drawn is today's",
+   built: "the station opened with the North Line on 8 June 1864; the building of 1864 by V. C. H. Wolf, enlarged later and restored in 2018",
    text: "The end of four railways: the line from Copenhagen, which the S-trains took over in 1968, and the local lines to Frederiksværk, through Gribskov, and to Helsingør by Fredensborg.", wiki: "Hillerød_railway_station"}
 - {id: slotsarkaderne, name: Slotsarkaderne, osm: r8606536, turn: 0, rank: 4, evidence: standing,
    shape: {kind: facade, height: 12, colour: brick, roof: flat}, phases: [[1992, now, whole]],
@@ -91,27 +146,84 @@
    text: "A shopping centre behind Slotsgade, built after a plan of 1963 that meant to pull down much of the old town was given up.", wiki: "da:Hillerød"}
 - {id: new-hospital, name: Nyt Hospital Nordsjælland, at: [55.90934, 12.30522], turn: 0, rank: 2, evidence: inferred,
    shape: {kind: block, width: 260, depth: 170, height: 22, style: concrete}, phases: [[2024, now, whole]],
-   built: "the 2020s, on open fields at Favrholm, where excavations since 2012 found farms of the Stone Age and the Iron Age; its station opened in 2023",
-   text: "The new hospital of north Zealand, one of the large hospitals that Denmark builds in the 2010s and 2020s. Its outline is not yet in the map, so its size and shape here are estimates.", wiki: "da:Nyt_Hospital_Nordsjælland"}
+   built: "the 2020s, on open fields at Favrholm, where excavations found settlements of the Stone Age and a chieftain's farm of the Iron Age; its station opened in 2023",
+   text: "The new hospital of north Zealand, by Herzog & de Meuron with Vilhelm Lauritzen Arkitekter, one of the large hospitals that Denmark builds in the 2010s and 2020s. Its shell stands and it is being finished, to open in 2027. Its outline is not yet in the map, so its size and shape here are estimates.", wiki: "da:Supersygehus"}
+- {id: traekirken, name: Hillerød's timber church, at: [55.92925, 12.30370], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 10, depth: 26, height: 7}, phases: [[1622, 1625, whole]],
+   built: "1620 to 1622, for Christian IV; blown down in a storm in 1625, or in 1631 by another account",
+   text: "A small timber-framed church in the middle of the town, on the hill where the castle's churchyard later became the market. It was never built again. Its place, to about 60 metres, is an estimate.", wiki: "da:Hillerød"}
+- {id: gamle-raadhus, name: The Old Town Hall, at: [55.92947, 12.30407], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 30, depth: 14, height: 10, colour: brick, roof: red},
+   phases: [[1831, 1887, whole, {kind: facade, width: 18, depth: 10, height: 7, colour: yellow, roof: red}], [1888, now, whole]],
+   built: "1887 to 1888, by Vilhelm Holck, in place of the town hall of 1831",
+   text: "Town hall, court and jail of red brick in three wings with stepped gables on Torvet. The size of the town hall of 1831 is an estimate.", wiki: "https://hilleroedleksikon.dk/leksikonartikler/hillerods-gamle-radhus-pa-torvet"}
+- {id: statsskolen, name: Frederiksborg Latin School, at: [55.92862, 12.30493], turn: 30, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 32, depth: 13, height: 10, colour: yellow, roof: red}, phases: [[1836, now, whole]],
+   built: "1834 to 1836, by J. H. Koch",
+   text: "The neoclassical building of the town's Latin school, with round-arched windows over a rusticated ground floor.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: torvet-1, name: Torvet 1, at: [55.92887, 12.30390], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 20, depth: 10, height: 7, colour: yellow, roof: red}, phases: [[1835, now, whole]],
+   built: "two wings built after the fire of 1834, and a rear wing of 1880",
+   text: "One of the best kept groups of houses in the old middle of the town.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: praestegaarden, name: Hillerød Rectory, osm: w149652642, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 6, colour: yellow, roof: red}, phases: [[1850, now, whole]],
+   built: "about 1850, on a barrel-vaulted cellar of the Renaissance",
+   text: "The rectory in Kannikegade, behind a stone garden wall.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: lowzons-hus, name: Lowzon's House, osm: w900695651, turn: 252, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 5, colour: yellow, roof: red}, phases: [[1760, now, whole]],
+   built: "1760",
+   text: "A house of the 18th century in Møllestræde.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: annaborg, name: Annaborg, osm: w158938409, turn: 46, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 6, colour: yellow, roof: red}, phases: [[1750, now, whole]],
+   built: "the 18th century; 1750 here is an estimate",
+   text: "A house in Frederiksværksgade, now the town's art society.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: stutmesterens-hus, name: The Stud Master's House, osm: w665527892, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 5, colour: yellow, roof: red}, phases: [[1721, now, whole]],
+   built: "1721, probably by J. C. Krieger",
+   text: "A baroque house with gable dormers in Nyhuse, the best of the houses of the castle's staff.", wiki: "Stud_Master's_House"}
+- {id: frederiksvaerksgade-23, name: Frederiksværksgade 23, osm: w665526116, turn: 206, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 4, colour: yellow, roof: red}, phases: [[1750, now, whole]],
+   built: "the 18th century; 1750 here is an estimate",
+   text: "Three wings of the 18th century around a cobbled yard in Nyhuse.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: byens-molle, name: The town windmill, at: [55.93050, 12.29650], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: windmill, diameter: 8, height: 16, base: 6}, phases: [[1772, 1893, whole]],
+   built: "1772, because the castle mill lacked water; pulled down in 1893",
+   text: "A Dutch windmill at the end of Møllestræde. Its place, to about 60 metres, is an estimate, and Hugo Matthiessen ties it to 1743 instead.", wiki: "https://hilleroedleksikon.dk/leksikonartikler/frederiksborg-slotsmolle"}
+- {id: carlsberg, name: Carlsberg, at: [55.93058, 12.31693], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 24, depth: 10, height: 6, colour: yellow, roof: red}, phases: [[1750, now, whole]],
+   built: "mostly of the middle of the 18th century, its oldest parts perhaps of the 17th",
+   text: "A manor on Københavnsvej at the edge of the town.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
+- {id: favrholm, name: Favrholm, osm: w219975608, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 5, colour: white, roof: red}, phases: [[1806, now, whole]],
+   built: "1804 to 1806",
+   text: "The crown's farm at Favrholm, beside the new hospital.", wiki: "da:Frederiksborg_Slot"}
+- {id: hillerod-hospital, name: Hillerød Hospital, at: [55.93177, 12.32677], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 16, height: 18, style: brick}, phases: [[1943, now, whole]],
+   built: "1943, by Carl Lundqvist",
+   text: "North Zealand's hospital on Dyrehavevej, the largest workplace of north Zealand until the new hospital opens. The shape of its main building here is an estimate.", wiki: "https://trap.lex.dk/Hiller%C3%B8ds_arkitektur"}
+- {id: hillerod-raadhus, name: Hillerød Town Hall, osm: w181654798, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 12, colour: brick, roof: flat}, phases: [[2008, now, whole]],
+   built: "2008, by KHR Arkitekter, around the barn of the state's experimental farm Trollesminde",
+   text: "The town hall, which kept the barn's gable and storeys for the council chamber.", wiki: "https://trap.lex.dk/Hiller%C3%B8ds_arkitektur"}
 
 # Fredensborg
-- {id: fredensborg-palace, name: Fredensborg Palace, osm: w828829183, turn: 135, rank: 1, evidence: standing,
-   shape: {kind: domed, width: 32, depth: 32, height: 12, dome: {diameter: 14, top: 30, surface: green}, corners: {diameter: 9, top: 17, surface: green}, colour: white},
-   phases: [[1722, 1753, whole, {kind: domed, width: 32, depth: 32, height: 12, dome: {diameter: 14, top: 30, surface: green}, colour: white}], [1753, now, whole]],
-   built: "1720 to 1726, by Johan Cornelius Krieger for Frederick IV, inaugurated on 11 October 1722; its roof raised by Lauritz de Thurah in 1741 to 1744 and four corner pavilions added by Nicolai Eigtved in 1753",
-   text: "A pleasure palace in the middle of a hunting star, named for the peace with Sweden signed on its building site on 3 July 1720. Its domed hall is 27 metres high. It is the royal family's home in spring and autumn.", wiki: "Fredensborg_Palace"}
-- {id: fredensborg-chapel, name: Fredensborg Palace Chapel, osm: w266680951, turn: 135, rank: 3, evidence: standing,
-   shape: {kind: steeple, width: 12, depth: 26, height: 10, side: 6, top: 34, tip: spire}, phases: [[1726, now, whole]],
+- {id: fredensborg-palace, name: Fredensborg Palace, at: [55.98257, 12.39564], turn: 176, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 60, depth: 36, height: 13, dome: {diameter: 15, top: 34, surface: green}, corners: {diameter: 8, top: 18, surface: green}, colour: white},
+   phases: [[1722, 1753, whole, {kind: domed, width: 26, depth: 26, height: 12, dome: {diameter: 14, top: 30, surface: green}, colour: white}], [1753, now, whole]],
+   built: "1720 to 1726, by Johan Cornelius Krieger for Frederick IV, inaugurated on 11 October 1722; its roof raised by Lauritz de Thurah in 1741 to 1744, and given side wings and four corner pavilions by Nicolai Eigtved and Thurah from 1753",
+   text: "A pleasure palace in the middle of a hunting star, named for the peace with Sweden signed at Frederiksborg on 3 July 1720. It faces the octagonal forecourt to the south and the great parterre to the north. Its domed hall is 27 metres high. It is the royal family's home in spring and autumn. The top of its dome is an estimate.", wiki: "Fredensborg_Palace"}
+- {id: fredensborg-chapel, name: Fredensborg Palace Chapel, osm: w266680951, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 17, depth: 22, height: 10, side: 6, top: 34, tip: spire, whitewash: true}, phases: [[1726, now, whole]],
    built: "part of the palace of 1720 to 1726",
-   text: "The palace's church between the Orangery and the Courtiers' Wing, with a tall copper spire and a bust of Frederick IV on its gable.", wiki: "Fredensborg_Palace"}
-- {id: fredensborg-orangery, name: The Orangery, osm: w182028695, turn: 135, rank: 4, evidence: standing,
-   shape: {kind: facade, height: 8, colour: white, roof: red}, phases: [[1726, now, whole]],
-   built: "the 1720s, by Krieger; made into lodgings for the ladies-in-waiting by Lauritz de Thurah in 1751",
-   text: "A house for orange trees with great windows beside the palace, joined to it by a passage so the court could walk to the chapel dry.", wiki: "Fredensborg_Palace"}
+   text: "The palace's church between the Orangery and the Courtiers' Wing, with a tall copper spire and a bust of Frederick IV on its gable. The end its tower stands at here is an estimate.", wiki: "Fredensborg_Palace"}
+- {id: fredensborg-orangery, name: The Orangery, osm: w182028695, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: white, roof: red}, phases: [[1995, now, whole]],
+   built: "1995, by Søren D. Schmidt, beside the kitchen garden of the palace; the first orangery of the 1720s, a hall with a glass wall to the south, stood elsewhere",
+   text: "The house where the palace's citrus trees spend the winter, built for Queen Margrethe II when the kitchen garden was laid out again after plans of the 18th century.", wiki: "Fredensborg_Palace"}
 - {id: store-kro, name: Fredensborg Store Kro, osm: w290414527, turn: 135, rank: 3, evidence: standing,
-   shape: {kind: facade, height: 10, colour: yellow, roof: red}, phases: [[1723, now, whole]],
-   built: "1723, by order of Frederick IV",
-   text: "An inn beside the palace for the royal guests it had no room for. Kings, presidents and Yuri Gagarin have stayed here.", wiki: "da:Fredensborg_Store_Kro"}
+   shape: {kind: facade, height: 10, colour: yellow, roof: red}, phases: [[1723, 1908, whole], [1935, now, whole]],
+   built: "1723, by order of Frederick IV; burned in 1908, built again to Sven Risom's design in the middle of the 1930s (1935 here is an estimate) and rebuilt after Krieger's design from 2013",
+   text: "An inn beside the palace for the royal guests it had no room for. The house of today was built after a fire in 1908. Kings, presidents and Yuri Gagarin have stayed here.", wiki: "da:Fredensborg_Store_Kro"}
 - {id: nordmandsdalen, name: Valley of the Norsemen, osm: w48172728, turn: 0, rank: 3, evidence: standing,
    shape: {kind: statue, height: 3}, phases: [[1784, now, whole]],
    built: "1764 to 1784, under Frederick V and Queen Juliane Marie; the figures by Johann Gottfried Grund",
@@ -121,20 +233,70 @@
    built: "1915 to 1917, by Carl Harild, for the widowed Queen Louise",
    text: "A manor house by Lake Esrum, built for the widow of Frederick VIII. The Danish employers' association has had it as a meeting place since 1955.", wiki: "da:Egelund_Slot"}
 - {id: asminderod-kirke, name: Asminderød Church, osm: w182152768, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 12, depth: 32, height: 10, side: 8, top: 28, tip: none}, phases: [[1150, now, whole]],
+   shape: {kind: steeple, width: 12, depth: 32, height: 10, side: 8, top: 28, tip: saddle, whitewash: true},
+   phases: [[1150, 1450, whole, {kind: steeple, width: 12, depth: 32, height: 10, side: 0.5, top: 9, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the first half of the 12th century, its tower of the 15th century and its side nave of 1736",
    text: "The church of the village that became part of Fredensborg. The ballet masters Antoine and August Bournonville lie in its churchyard.", wiki: "Asminderød_Church"}
+- {id: fredensborg-kancellihuset, name: "The Chancellery, Fredensborg", at: [55.98145, 12.39717], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 64, depth: 14, height: 9, colour: white, roof: red}, phases: [[1731, now, whole]],
+   built: "1731, by J. C. Krieger for Christian VI",
+   text: "A wing for the courtiers on the south side of the riding ground east of the palace, in a Dutch style with pilasters. The home of Crown Prince Frederik and Crown Princess Mary from 2004.", wiki: "https://lex.dk/Fredensborg_Slot"}
+- {id: fredensborg-stalde, name: "The palace stables, Fredensborg", at: [55.98223, 12.39757], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 10, depth: 100, height: 7, colour: white, roof: red}, phases: [[1726, now, whole]],
+   built: "the 1720s, by J. C. Krieger",
+   text: "The long stables that close the riding ground east of the octagon.", wiki: "https://lex.dk/Fredensborg_Slot"}
+- {id: fredensborg-octagon-west, name: The west octagon wing, osm: w26614078, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 9, colour: white, roof: red}, phases: [[1726, 1784, whole, {kind: facade, height: 5, colour: white, roof: red}], [1784, now, whole]],
+   built: "the 1720s, by J. C. Krieger, of one storey; raised by a storey by C. F. Harsdorff from 1772 to 1784",
+   text: "The western half of the servants' wings around the octagonal forecourt.", wiki: "Fredensborg_Palace"}
+- {id: fredensborg-octagon-east, name: The east octagon wing, osm: w313380222, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 9, colour: white, roof: red}, phases: [[1726, 1784, whole, {kind: facade, height: 5, colour: white, roof: red}], [1784, now, whole]],
+   built: "the 1720s, by J. C. Krieger, of one storey; raised by a storey by C. F. Harsdorff from 1772 to 1784",
+   text: "The eastern half of the servants' wings around the octagonal forecourt.", wiki: "Fredensborg_Palace"}
+- {id: skipperhuset, name: Skipperhuset, at: [55.98035, 12.38154], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 18, depth: 8, height: 4, colour: yellow, roof: red}, phases: [[1725, now, whole]],
+   built: "the time of Frederick IV; 1725 here is an estimate",
+   text: "A house by the closed harbour for the king's boats on Lake Esrum, now a restaurant. Its size is an estimate.", wiki: "https://trap.lex.dk/Fredensborg_Slot"}
+- {id: havremagasinet, name: Havremagasinet, osm: w720850530, turn: 83, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: yellow, roof: red}, phases: [[1757, now, whole]],
+   built: "1757, by Lauritz de Thurah",
+   text: "A granary for oats in Fredensborg's Slotsgade.", wiki: "Listed_buildings_in_Fredensborg_Municipality"}
+- {id: bournonville, name: Bournonville House, osm: w720850295, turn: 85, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 6, colour: yellow, roof: red}, phases: [[1761, now, whole]],
+   built: "1761",
+   text: "The summer home of the ballet master August Bournonville, who lies at Asminderød.", wiki: "Bournonville_House"}
+- {id: store-kros-rejsestald, name: Store Kro's coach house, osm: w482037639, turn: 87, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 5, colour: yellow, roof: red}, phases: [[1723, now, whole]],
+   built: "about 1723",
+   text: "The stables for the guests' horses beside Store Kro.", wiki: "Listed_buildings_in_Fredensborg_Municipality"}
+- {id: jaegergaarden, name: Jægergården, osm: w720850471, turn: 183, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 5, colour: yellow, roof: red}, phases: [[1737, now, whole]],
+   built: "1737",
+   text: "A house of the 18th century in Kronprinsensvej in Fredensborg.", wiki: "Listed_buildings_in_Fredensborg_Municipality"}
+- {id: fredensborghusene, name: The Fredensborg Houses, at: [55.97605, 12.39415], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 30, depth: 14, height: 4, colour: yellow, roof: gable}, phases: [[1963, now, whole]],
+   built: "completed in 1963, by Jørn Utzon",
+   text: "Courtyard houses and terraces of yellow brick for Danes come home from abroad, around their common house, drawn here.", wiki: "Listed_buildings_in_Fredensborg_Municipality"}
+- {id: hojsager-molle, name: Højsager Mill, osm: w668633041, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: windmill, diameter: 8, height: 15, base: 6}, phases: [[1870, now, whole]],
+   built: "1870",
+   text: "A windmill east of Fredensborg.", wiki: "Listed_buildings_in_Fredensborg_Municipality"}
 
 # Abbeys, castles and mills of the country
-- {id: aebelholt, name: Æbelholt Abbey, osm: w719298927, turn: 270, rank: 2, evidence: excavated,
-   shape: {kind: church, width: 12, depth: 45, height: 11},
-   phases: [[1167, 1210, whole, {kind: church, width: 8, depth: 24, height: 6}], [1210, 1560, whole], [1560, now, ruin]],
-   built: "moved here in 1167 under Abbot William, first of timber, its church of limestone completed in 1210; closed after the Reformation and excavated in the 1930s and 1950s",
-   text: "An abbey of Augustinian canons in Tjæreby, given land by Bishop Absalon. Its abbot William, a canon from Paris, was taken for a saint. Its ruins and a museum of the skeletons found there lie in the fields west of Hillerød. Its height here is an estimate.", wiki: "Æbelholt_Abbey"}
+- {id: aebelholt, name: Æbelholt Abbey, at: [55.94583, 12.21268], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: steeple, width: 12, depth: 45, height: 13, side: 0.5, top: 12, tip: none, brick: true},
+   phases: [[1175, 1210, whole, {kind: steeple, width: 8, depth: 24, height: 7, side: 0.5, top: 6, tip: none}], [1210, 1561, whole], [1561, now, whole, {kind: steeple, width: 12, depth: 45, height: 2, side: 0.5, top: 1, tip: none, open: true, brick: true}]],
+   built: "moved here from Eskilsø about 1175 under Abbot William, first of timber, its church of brick completed about 1210; closed in 1560 and pulled down from 1561; excavated from 1935 into the 1960s",
+   text: "The church of an abbey of Augustinian canons in Tjæreby, given land by Bishop Absalon, placed on the rows of its piers. Its abbot William, a canon from Paris, was taken for a saint. Its ruins and a museum of the skeletons found there lie in the fields west of Hillerød. Its height here is an estimate.", wiki: "Æbelholt_Abbey"}
+- {id: aebelholt-cloister, name: Æbelholt's cloister, osm: w719298927, turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 45, depth: 45, height: 7, porch: 0, ground: grass, stone: true},
+   phases: [[1210, 1561, whole], [1561, now, whole, {kind: court, width: 45, depth: 45, height: 1, porch: 0, ground: grass, open: true, stone: true}]],
+   built: "the ranges of the canons around a cloister south of the church, of brick like it; pulled down from 1561 and excavated from 1935",
+   text: "The canons' ranges around their cloister. Their foundations lie open in the field beside the museum. Their heights here are estimates.", wiki: "Æbelholt_Abbey"}
 - {id: esrum-abbey, name: Esrum Abbey, osm: w95450763, turn: 180, rank: 2, evidence: standing,
    shape: {kind: facade, height: 11, colour: brick, roof: red}, phases: [[1300, now, whole]],
    built: "Benedictine from about 1140, Cistercian from 1151; burned in 1194 and 1204 and rebuilt of red brick; closed in 1559",
-   text: "The second Cistercian abbey of Denmark, on the north shore of Lake Esrum, the largest landowner of north Zealand in the Middle Ages. The south wing of its cloister stands and opened to visitors in 1997.", wiki: "Esrum_Abbey"}
+   text: "The second Cistercian abbey of Denmark, on the north shore of Lake Esrum, the largest landowner of north Zealand in the Middle Ages. The range on the south side of its eastern court stands and opened to visitors in 1997; the church and the other wings stood until about 1560, the east wing until 1781.", wiki: "Esrum_Abbey"}
 - {id: gurre, name: Gurre Castle, osm: w400187250, turn: 0, rank: 2, evidence: excavated,
    shape: {kind: fort, wall: 6, towers: [[56.01970, 12.50495, 8, 12], [56.01970, 12.50565, 8, 12], [56.01930, 12.50565, 8, 12], [56.01930, 12.50495, 8, 12]]},
    phases: [[1360, 1560, whole], [1560, now, ruin]],
@@ -142,16 +304,16 @@
    text: "The royal castle by Gurre Sø where Valdemar Atterdag died in 1375, the scene of the legend of his love for Tove. Its heights here are estimates.", wiki: "Gurre_Castle"}
 - {id: gronholt-motte, name: Grønholt castle mound, osm: w326880197, turn: 0, rank: 4, evidence: excavated,
    shape: {kind: kofun, length: 30, diameter: 30, height: 5, dome: true, bare: true}, phases: [[1200, now, whole]],
-   built: "the Middle Ages",
-   text: "The mound of a small castle of the Middle Ages east of Grønholt. Its size here is an estimate.", wiki: "da:Grønholt_Kirke"}
+   built: "the Middle Ages; Grønholt is first named in 1196",
+   text: "The mound of a small castle of the Middle Ages east of Grønholt, up to 5 metres high with a top of about 8 by 8 metres, inside a moat.", wiki: "https://trap.lex.dk/Gr%C3%B8nholt_Voldsted"}
 - {id: mor-gribs-hule, name: Mor Gribs Hule, osm: w619176299, turn: 0, rank: 4, evidence: standing,
    shape: {kind: kofun, length: 14, diameter: 14, height: 3, dome: true, bare: true}, phases: [[-3200, now, whole]],
    built: "the Neolithic",
    text: "A passage grave of the farmers of the Stone Age, under a mound in Gribskov.", wiki: "Gribskov"}
-- {id: rokkestenen, name: Rokkestenen, osm: w242857570, turn: 0, rank: 4, evidence: standing,
-   shape: {kind: rock, width: 4, depth: 3, height: 1.6}, phases: [[-3500, now, whole]],
+- {id: rokkestenen, name: Rokkestenen, osm: w242857570, turn: 115, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 34, diameter: 12, height: 1.2, square: true, bare: true}, phases: [[-3500, now, whole]],
    built: "the Neolithic",
-   text: "A long barrow of the Stone Age south-west of Hillerød, whose capstone can be rocked.", wiki: "da:Hillerød_Kommune"}
+   text: "A long barrow of the Stone Age at Trollesminde, south-west of Hillerød, whose capstone can be rocked; protected since 1859.", wiki: "da:Frederiksborg_Slot"}
 - {id: karlebo-molle, name: Karlebo Mill, osm: w170841047, turn: 0, rank: 4, evidence: standing,
    shape: {kind: windmill, diameter: 8, height: 16, base: 7}, phases: [[1835, now, whole]],
    built: "1835; it ground until 1946 and turned again in 2013",
@@ -176,107 +338,142 @@
    shape: {kind: facade, height: 8, colour: white, roof: red}, phases: [[1903, now, whole]],
    built: "its first museum building of 1903; given to the public by Johannes Hage in 1908",
    text: "A museum of paintings of the Renaissance and the Baroque, from Italy and Holland, at the estate of Nivaagaard.", wiki: "da:Nivaagaards_Malerisamling"}
+- {id: esrum-church, name: Esrum Abbey church, at: [56.04800, 12.37680], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 22, depth: 70, height: 16, brick: true, transept: 40}, phases: [[1220, 1560, whole]],
+   built: "rebuilt of brick after the fires of 1194 and 1204; pulled down about 1560, after the monks left in 1559",
+   text: "A basilica of three aisles with transepts, about 70 metres long, on the north side of the abbey's western court. Its place, to about 40 metres, and its height are estimates.", wiki: "Esrum_Abbey"}
+- {id: hirschholm, name: Hirschholm Palace, at: [55.87472, 12.50028], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: facade, width: 70, depth: 60, height: 14, colour: white, roof: iron},
+   phases: [[1744, 1810, whole]],
+   built: "1733 to 1744, by Lauritz de Thurah, for Christian VI and Sophie Magdalene, on the site of Hyringsholm of the Middle Ages; empty after 1772 and pulled down from 1809 to 1813",
+   text: "A summer palace of four wings, white under black roofs, with 250 rooms, on an island in a lake. Its stone went to the rebuilding of Christiansborg. Its sizes here are estimates.", wiki: "Hirschholm_Palace"}
+- {id: horsholm-kirke, name: Hørsholm Church, osm: w26178270, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 30, height: 10, side: 6, top: 26, tip: lantern, portico: true}, phases: [[1823, now, whole]],
+   built: "1822 to 1823, by C. F. Hansen, on the site of Hirschholm Palace",
+   text: "A neoclassical church on the palace island, in a park that keeps the axes of the palace's baroque garden. Its tower and porch here are estimates.", wiki: "da:Hirschholm_Slot"}
+- {id: skaevinge-praestegaard, name: Skævinge Rectory, at: [55.90950, 12.15243], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: court, width: 34, depth: 30, height: 4, porch: 0, ground: paving}, phases: [[1746, now, whole]],
+   built: "1746",
+   text: "A rectory of four wings around a cobbled yard and a lawn.", wiki: "Listed_buildings_in_Hillerød_Municipality"}
 
 # Churches of the villages and towns
 - {id: nodebo-kirke, name: Nødebo Church, osm: w182245957, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 3, top: 17, tip: spire}, phases: [[1250, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 3, top: 17, tip: spire, whitewash: true},
+   phases: [[1250, 1739, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: none, whitewash: true}], [1739, now, whole]],
    built: "the 13th century, vaulted and lengthened about 1400; its roof turret of 1739",
    text: "A pilgrims' church by a holy spring on the shore of Lake Esrum, known for its wall paintings of 1425. It never had a tower.", wiki: "Nødebo_Church"}
 - {id: gronholt-kirke, name: Grønholt Church, osm: w266680953, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1150, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1150, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "a small church of fieldstone, later vaulted and given a tower and a porch",
    text: "The church of the village of Grønholt north-east of Hillerød, painted inside in the Romanesque style while it still had a flat ceiling.", wiki: "da:Grønholt_Kirke"}
 - {id: karlebo-kirke, name: Karlebo Church, osm: w266680962, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 10, depth: 30, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of the village of Karlebo east of Hillerød.", wiki: "da:Karlebo_Kirke"}
 - {id: alsonderup-kirke, name: Alsønderup Church, osm: w266680940, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages, when it belonged to Æbelholt Abbey",
    text: "The church of the village of Alsønderup north-west of Hillerød.", wiki: "da:Alsønderup_Kirke"}
 - {id: tjaereby-kirke, name: Tjæreby Church, osm: w264254753, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
-   text: "The church of the parish where Æbelholt Abbey stood.", wiki: "da:Hillerød_Kommune"}
+   text: "The church of the parish where Æbelholt Abbey stood.", wiki: "da:Tjæreby_Sogn_(Hillerød_Kommune)"}
 - {id: gadevang-kirke, name: Gadevang Church, osm: w243338064, turn: 270, rank: 4, evidence: standing,
    shape: {kind: steeple, width: 8, depth: 20, height: 7, side: 4, top: 16, tip: spire}, phases: [[1904, now, whole]],
    built: "consecrated on 17 January 1904",
    text: "A small church north of Hillerød for a district carved from five parishes.", wiki: "da:Gadevang_Kirke"}
 - {id: norre-herlev-kirke, name: Nørre Herlev Church, osm: w147256057, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of the village of Nørre Herlev south of Hillerød.", wiki: "da:Nørre_Herlev_Kirke"}
 - {id: lillerod-kirke, name: Lillerød Church, osm: w264254750, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 10, depth: 30, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of Lillerød, the village that grew into the town of Allerød around its station.", wiki: "da:Lillerød_Kirke"}
 - {id: blovstrod-kirke, name: Blovstrød Church, osm: w264254746, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of the village of Blovstrød on Kongevejen.", wiki: "da:Blovstrød_Kirke"}
 - {id: uvelse-kirke, name: Uvelse Church, osm: w147257224, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
-   text: "The church of the village of Uvelse south-west of Hillerød.", wiki: "da:Hillerød_Kommune"}
+   text: "The church of the village of Uvelse south-west of Hillerød.", wiki: "da:Uvelse_Sogn"}
 - {id: gorlose-kirke, name: Gørløse Church, osm: w147256683, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: none, brick: true}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: saddle, brick: true},
+   phases: [[1200, 1580, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 0.5, top: 8, tip: saddle, brick: true}], [1580, now, whole]],
    built: "chancel and nave of brick of the late Romanesque, its tower of the late 16th century",
    text: "A church of brick whose altarpiece of 1654 was carved by Claus Gabriel, joiner of Frederiksborg Castle.", wiki: "da:Gørløse_Kirke"}
 - {id: lynge-kirke, name: Lynge Church, osm: w183961980, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: none},
-   phases: [[1150, 1723, whole, {kind: steeple, width: 10, depth: 30, height: 9, side: 6, top: 18, tip: none}], [1723, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 30, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1150, 1723, whole, {kind: steeple, width: 10, depth: 30, height: 9, side: 6, top: 18, tip: saddle, whitewash: true}], [1723, now, whole]],
    built: "its nave of fieldstone of the 12th century, its chancel of 1375 to 1450, its tower of 1723 in place of one of timber",
    text: "The church of the village of Lynge, painted by the Isefjord Master about 1480.", wiki: "da:Lynge_Kirke_(Allerød_Kommune)"}
 - {id: uggelose-kirke, name: Uggeløse Church, osm: w183961981, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: none}, phases: [[1150, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1150, 1450, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "about 1150, rebuilt late in the 1330s",
    text: "A church of fieldstone on one of the highest points of Zealand, left to Esrum Abbey in 1337.", wiki: "da:Uggeløse_Kirke"}
 - {id: marum-kirke, name: Mårum Church, osm: w266680969, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: none},
-   phases: [[1190, 1924, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 3, top: 16, tip: spire}], [1924, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1190, 1739, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 0.5, top: 8, tip: none, whitewash: true}], [1739, 1924, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 3, top: 16, tip: spire, whitewash: true}], [1924, now, whole]],
    built: "apse, chancel and nave of the last quarter of the 12th century; its tower of 1924 in place of a roof turret of 1739",
    text: "The church of the village of Mårum in the north-west of Gribskov, the king's until 1873.", wiki: "da:Mårum_Kirke"}
 - {id: helsinge-kirke, name: Helsinge Church, osm: w93459818, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 11, depth: 32, height: 9, side: 8, top: 26, tip: none}, phases: [[1125, now, whole]],
+   shape: {kind: steeple, width: 11, depth: 32, height: 9, side: 8, top: 26, tip: saddle, whitewash: true},
+   phases: [[1125, 1550, whole, {kind: steeple, width: 11, depth: 32, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1550, now, whole]],
    built: "the first half of the 12th century, its tower of the 16th century",
    text: "The church of Helsinge, a village that became a station town after the railway came in 1897.", wiki: "da:Helsinge_Kirke"}
 - {id: annisse-kirke, name: Annisse Church, osm: w266680943, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 28, height: 8, side: 7, top: 22, tip: none}, phases: [[1150, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 28, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1150, 1450, whole, {kind: steeple, width: 9, depth: 28, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "a Romanesque chancel and nave, a rebuilt tower and a porch of the late Gothic",
    text: "The church of the village of Annisse near Arresø.", wiki: "da:Annisse_Kirke"}
 - {id: skaevinge-kirke, name: Skævinge Church, osm: w200049480, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 26, tip: none},
-   phases: [[1150, 1614, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 6, top: 9, tip: none}], [1614, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 26, tip: saddle, whitewash: true},
+   phases: [[1150, 1614, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 6, top: 9, tip: saddle, whitewash: true}], [1614, now, whole]],
    built: "Romanesque, of fieldstone; its Renaissance tower of 1614 by Bastian Murmester of Helsingør",
    text: "The church of Skævinge, on the line to Frederiksværk.", wiki: "da:Skævinge_Kirke"}
 - {id: stro-kirke, name: Strø Church, osm: w264195570, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of the village of Strø south of Skævinge.", wiki: "da:Strø_Kirke"}
 - {id: lille-lyngby-kirke, name: Lille Lyngby Church, osm: w264195563, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
-   text: "The church of the village of Lille Lyngby south of Arresø.", wiki: "da:Hillerød_Kommune"}
+   text: "The church of the village of Lille Lyngby south of Arresø.", wiki: "da:Lille_Lyngby_Sogn"}
 - {id: tikob-kirke, name: Tikøb Church, osm: w264181739, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 11, depth: 32, height: 10, side: 8, top: 28, tip: none, brick: true}, phases: [[1250, now, whole]],
-   built: "the Middle Ages, of red brick, with care that points to nearby Esrum Abbey",
+   shape: {kind: steeple, width: 11, depth: 32, height: 10, side: 8, top: 28, tip: saddle, brick: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 11, depth: 32, height: 10, side: 0.5, top: 9, tip: saddle, brick: true}], [1450, now, whole]],
+   built: "about 1200, of red brick, with care that points to nearby Esrum Abbey",
    text: "One of the finest brick village churches of the Middle Ages, north-east of Lake Esrum.", wiki: "da:Tikøb_Kirke"}
 - {id: slangerup-kirke, name: Slangerup Church, osm: w183774628, turn: 270, rank: 3, evidence: standing,
    shape: {kind: steeple, width: 16, depth: 48, height: 14, side: 9, top: 50, tip: spire, brick: true},
-   phases: [[1411, 1588, whole, {kind: steeple, width: 13, depth: 36, height: 11, side: 8, top: 34, tip: none, brick: true}], [1588, now, whole]],
+   phases: [[1411, 1588, whole, {kind: steeple, width: 13, depth: 36, height: 11, side: 8, top: 34, tip: saddle, brick: true}], [1588, now, whole]],
    built: "a church of brick rededicated in 1411; rebuilt with a loan of 1,000 daler from Frederick II in 1587 to 1588",
    text: "St. Michael's, high in the middle of the old market town, once one of the largest buildings of Denmark. The hymn writer Thomas Kingo was its priest from 1668 to 1677.", wiki: "da:Slangerup_Kirke"}
 - {id: jorlunde-kirke, name: Jørlunde Church, osm: w183829727, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: none}, phases: [[1150, now, whole]],
+   shape: {kind: steeple, width: 10, depth: 28, height: 9, side: 7, top: 24, tip: saddle, whitewash: true},
+   phases: [[1150, 1450, whole, {kind: steeple, width: 10, depth: 28, height: 9, side: 0.5, top: 8, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the 12th century, thought to be built by Skjalm Hvide",
    text: "The church of the hundred of Jørlunde, with wall paintings of the middle of the 12th century.", wiki: "da:Jørlunde_Kirke"}
 - {id: birkerod-kirke, name: Birkerød Church, osm: w261363813, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 11, depth: 32, height: 10, side: 8, top: 28, tip: none},
-   phases: [[1150, 1475, whole, {kind: steeple, width: 11, depth: 30, height: 10, side: 6, top: 10, tip: none}], [1475, now, whole]],
+   shape: {kind: steeple, width: 11, depth: 32, height: 10, side: 8, top: 28, tip: saddle, whitewash: true},
+   phases: [[1150, 1475, whole, {kind: steeple, width: 11, depth: 30, height: 10, side: 6, top: 10, tip: saddle, whitewash: true}], [1475, now, whole]],
    built: "chancel and nave Romanesque, of fieldstone and chalk; lengthened in the 13th century and vaulted in the 14th; its tower about 1475",
    text: "The church of Birkerød, with Gothic wall paintings of about 1325 to 1350.", wiki: "da:Birkerød_Kirke"}
 - {id: graese-kirke, name: Græse Church, osm: w179772516, turn: 270, rank: 4, evidence: standing,
-   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: none}, phases: [[1200, now, whole]],
+   shape: {kind: steeple, width: 9, depth: 26, height: 8, side: 7, top: 22, tip: saddle, whitewash: true},
+   phases: [[1200, 1450, whole, {kind: steeple, width: 9, depth: 26, height: 8, side: 0.5, top: 7, tip: saddle, whitewash: true}], [1450, now, whole]],
    built: "the Middle Ages",
    text: "The church of the village of Græse north-east of Frederikssund.", wiki: "da:Græse_Kirke"}
 - {id: niva-kirke, name: Nivå Church, osm: w264254751, turn: 0, rank: 4, evidence: standing,

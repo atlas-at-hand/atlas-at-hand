@@ -100,11 +100,13 @@ class Reach:
     A place just inside the earlier outline was reached soon after it, and one at the edge of the later outline only by
     then or a little after. The edges are warped by a few hundred metres and the years by a smooth field, so the town
     grows out in uneven tongues and not in the outlines' straight lines. Along the roads out of town (`ribbons`), houses
-    came earlier and stood farther apart, from the year at the road's start to the year at its end.
+    came earlier and stood farther apart, from the year at the road's start to the year at its end. A town of narrow
+    outlines can ask for a smaller `warp` than the WARP metres of Washington's.
     """
 
-    def __init__(self, growth: list[dict], ribbons: list[dict]):
+    def __init__(self, growth: list[dict], ribbons: list[dict], warp: float = WARP):
         self.steps = outlines(growth)
+        self.warp = warp
         self.ribbons = [(place.line(r["points"]), place.year(r["from"]), place.year(r["to"])) for r in ribbons]
 
     def with_roads(self, geography: dict) -> dict:
@@ -119,7 +121,7 @@ class Reach:
     def years(self, at: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """The year each point was reached, or NaN, and whether it was reached first by a road."""
         x, y = at[:, 0], at[:, 1]
-        wx, wy = warped(x, y, WARP, 900, 1791)
+        wx, wy = warped(x, y, self.warp, 900, 1791)
         lag = field(x, y, 700, 1792)
         out = np.full(len(at), np.nan)
         before, earlier = self.steps[0][0] - LEAD[1], None

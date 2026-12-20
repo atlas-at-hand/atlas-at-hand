@@ -34,6 +34,8 @@ NAMES = [{"name": "Hillerødsholm", "until": 1560}, {"name": "Frederiksborg", "u
 INPUTS = (osm_denmark.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
 # The widest gap in cells between houses that is paved too, so that the gardens of the villas stay green.
 GAPS = 3
+# Roundabouts came to Denmark's roads from the 1970s.
+ROUNDABOUTS = 1975
 
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, "
@@ -43,7 +45,8 @@ METHOD = (
     "stand in rows along today's streets from the year the town reached a place, farther apart towards its edge. The farms of the villages "
     "stand along today's roads near their churches and ponds, fewer away from the middle, as many in each year as the village is thought to have had. "
     "Today's lakes are OpenStreetMap's; the lakes made again from wet meadows and the pits dug for gravel and clay are water from their years. "
-    "The old forests are drawn by hand, and the other woods of today are taken to be planted after the forest law of 1805."
+    "The kings' forests have their outlines from OpenStreetMap and stand in every age, and the other woods of today are taken to be planted "
+    "after the forest law of 1805. Roads that are asphalt today are earth before 1930, and roundabouts are taken to be no older than 1975."
 )
 UNCERTAINTY = (
     "A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates. "
@@ -68,6 +71,7 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     features = city.osm(data_dir, osm_denmark.SOURCE_ID, osm_denmark.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
     geography["growth"] = fabric.as_areas(geography["growth"])
+    forests = _forests(geography, features)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
     lakes, green, fields = city.land(features)
     sea = shores.sea(features, lakes, surface)
@@ -109,9 +113,19 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # A road takes its year from the houses along it, those before today's too; the roads between the villages are old.
     middles = np.array([b.shape.centroid.coords[0] for b in houses])
     starts = np.array([b.start for b in houses])
-    roads = today.ways(features, shapely.prepared.prep(shapely.Polygon()), cKDTree(middles), starts, rail_from=1864, old_from=1600,
-                       motorways_from=1970, water=water.buffer(-3), tolerance=2.4, earliest=1000)
-    roads = fabric.road_years(roads, geography)
+    # Roundabouts are of our time, so they are made apart from the rest and kept to after ROUNDABOUTS.
+    near = cKDTree(middles)
+    rounds = [f for f in features if f.tags.get("junction") in ("roundabout", "circular")]
+    others = [f for f in features if f.tags.get("junction") not in ("roundabout", "circular")]
+    roads = []
+    for group, newest in ((others, None), (rounds, ROUNDABOUTS)):
+        made = today.ways(group, shapely.prepared.prep(shapely.Polygon()), near, starts, rail_from=1864, old_from=1600,
+                          motorways_from=1970, water=water.buffer(-3), tolerance=2.4, earliest=1000)
+        roads += [dict(r, **{"from": max(r["from"], newest)}) if newest and r["surface"] != "rail" else r for r in made]
+    lanes = today.ways(fabric.lanes(features, geography), shapely.prepared.prep(shapely.Polygon()), near, starts, rail_from=1864,
+                       old_from=1600, motorways_from=1970, water=water.buffer(-3), tolerance=2.4, earliest=1000)
+    roads = (fabric.road_years(roads, geography, near, forests) + fabric.lane_surfaces(fabric.road_years(lanes, geography, near, forests))
+             + fabric.drawn_railways(geography))
     avenues = [(place.line(a["points"]), place.year(a["from"])) for a in geography["avenues"]]
     planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), dry, fields, shapely.union_all([shape for shape, _, _ in taken]))
     tiles = write(folder / "tiles", houses, planted, heights)
@@ -129,6 +143,24 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
 
 SHARED: dict = {}
+
+
+def _forests(geography: dict, features: list) -> shapely.Geometry:
+    """The kings' forests with their outlines from OpenStreetMap (`osm`) as `shape`, and all of them as one."""
+    ids = {i for f in geography["forests"] for i in f.get("osm", [])}
+    found: dict[str, list] = {}
+    for f in features:
+        if f.id in ids and f.shape.geom_type.endswith("Polygon"):
+            found.setdefault(f.id, []).append(place.plane(f.shape))
+    for forest in geography["forests"]:
+        if "osm" in forest:
+            missing = [i for i in forest["osm"] if i not in found]
+            if missing:
+                raise ValueError(f"{forest['name']}: {missing} not in OpenStreetMap")
+            forest["shape"] = shapely.union_all([shape for i in forest["osm"] for shape in found[i]])
+        else:
+            forest["shape"] = place.area(forest["area"])
+    return shapely.union_all([f["shape"] for f in geography["forests"]])
 
 
 def _today() -> list:

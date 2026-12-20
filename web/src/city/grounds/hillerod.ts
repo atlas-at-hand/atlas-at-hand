@@ -21,8 +21,8 @@ export default {
       // The lakes have banks of grass and reeds.
       quays: 0,
       fresh: smooth(1850, 1960, year),
-      // Open ground between the low houses of the small town, until it filled in the 19th century.
-      thin: between([[1550, 0.8], [1650, 0.6], [1750, 0.45], [1850, 0.3], [1900, 0.15], [1950, 0.05]], year),
+      // Open ground between the low houses of the small town, less as it filled in the 19th century.
+      thin: between([[1600, 0.2], [1750, 0.15], [1850, 0.1], [1950, 0.05]], year),
       // Kitchen gardens behind the houses, built over with back houses and later with flats.
       yards: between([[1550, 1], [1750, 0.95], [1850, 0.85], [1930, 0.6], [1970, 0.45]], year),
     };

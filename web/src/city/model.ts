@@ -116,10 +116,12 @@ export type Shape =
   | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
   | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
-  /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. */
+  /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
   | {
-      kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages';
+      kind: 'steeple'; width: number; depth: number; height: number; side: number; top: number; tip: 'none' | 'spire' | 'lantern' | 'stages' | 'saddle';
       brick?: boolean; portico?: boolean; dome?: number; open?: boolean;
+      /** Lime-washed walls under red tiles, as on the village churches of Denmark. */
+      whitewash?: boolean;
     }
   /** Its dome is as wide as the columns around it, or 0 before it was built. */
   | { kind: 'stpauls'; width: number; depth: number; height: number; transept: number; dome: number; top: number }
@@ -333,14 +335,14 @@ export type Shape =
   | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
   /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
-   * in a colour with white trim up to `height`, a roof of painted iron, and towers with gilded spires and domes. The `at` of a
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with spires (gilded unless their `skin` says otherwise) and domes. The `at` of a
    * spire or a dome is in metres east and north of the landmark's place.
    */
   | {
       kind: 'facade'; height: number; width?: number; depth?: number;
       colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
       storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable';
-      spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
+      spires?: { at: [x: number, y: number]; side: number; height: number; top: number; skin?: 'gold' | 'lead' | 'green' | 'blue' }[];
       domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
       portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
     }

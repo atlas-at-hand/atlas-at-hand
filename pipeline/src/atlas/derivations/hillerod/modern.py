@@ -19,6 +19,7 @@ from shapely.prepared import prep
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.city.today import CHURCHES, HALLS, HOUSES, SMALL, Outline, dice, number, started
+from atlas.derivations.hillerod import fabric
 from atlas.derivations.st_petersburg.modern import _from_era
 from atlas.derivations.st_petersburg.waters import Dry
 from atlas.derivations.stockholm.fabric import Edge
@@ -55,7 +56,7 @@ def buildings(rows: list[Outline], features: list[Feature], data_dir: Path, geog
     land = dry.many(np.column_stack([x, y]))
     edge = Edge(1622)
     moved = edge.moved(x, y)
-    reached, _ = Reach(geography["growth"], []).years(np.column_stack(moved))
+    reached, _ = Reach(geography["growth"], [], warp=fabric.WARP).years(np.column_stack(moved))
     eras = [(prep(place.area(e["area"])), [(place.year(a), place.year(b), s) for a, b, s in e["years"]]) for e in geography["eras"]]
     yards = shapely.union_all([place.plane(f.shape) for f in features if f.tags.get("landuse") == "farmyard" and f.shape.geom_type.endswith("Polygon")])
     farmyards = shapely.contains_xy(yards, x, y)
@@ -91,8 +92,8 @@ def buildings(rows: list[Outline], features: list[Feature], data_dir: Path, geog
             year = int(land[i]) + int(own.integers(2, 12))
         kind, height = looks(row, year, float(mean[i]), levels, own)
         building = Building(row.shape, kind, height, year, place.NOW, seed=int(own.integers(1, 32000)))
-        if kind in ("villa", "timbered", "plastered", "semi") and row.shape.area < 450:
-            building = roofed(building, 0.8 if kind != "semi" else 0.6)
+        if kind in ("villa", "semi", *fabric.TIMBERED, "danish_brick") and row.shape.area < 450:
+            building = roofed(building, 1.1 if kind == "danish_thatched" else 0.8 if kind != "semi" else 0.6)
         elif kind == "biedermeier" and row.shape.area < 900:
             building = roofed(building, 0.6)
         out.append(building)
@@ -114,9 +115,10 @@ def looks(row: Outline, year: int, usual: float, levels: float | None, rng: np.r
         return "hall", min(height, rng.uniform(5, 11)) if not levels else height
     if use in HOUSES or (use in ("yes", "residential") and area < 260 and height < 9):
         if year < 1860:
-            return "timbered", min(height, 6.5)
+            # Half-timbered under tiles, a fifth of them still under straw, as many old farmhouses are.
+            return ("danish_thatched" if rng.random() < 0.2 else "danish_tiled"), min(height, 6.5)
         if year < 1900:
-            return "plastered", min(height, 8)
+            return "danish_brick", min(height, 8)
         if use == "terrace" or (use in ("yes", "residential") and area > 300):
             return "semi", min(height, 8)
         return "villa", min(max(height, 4.5), 8.5)

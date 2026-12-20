@@ -1,9 +1,11 @@
 """Trees of Hillerød: the old forests, the woods planted after the forest law of 1805, the castle's gardens and the hedges of the fields.
 
 The old forests (`forests` in content/hillerod/geography.yaml) were the kings' hunting grounds and stand in every age,
-over today's woods inside them. Today's other woods are taken to be planted between 1810 and 1960, each from a year of
-its own, since Denmark had cut most of its forest by 1800 and planted it again after the forest law of 1805. Woods
-drawn by hand that are gone, felled for fields (`felled`), stand until their year. No tree stands where water was in its time.
+over today's woods inside them. Today's other woods stood in the Middle Ages too and were felled, each in a year of its
+own between 1400 and 1790 (FELLING), since Denmark had cut most of its forest by 1800; they were planted again between
+1810 and 1960, after the forest law of 1805. Woods drawn by hand that are gone, felled for fields (`felled`), stand until
+their year. A garden's `open` strip along its axis has no trees in the years it was kept. No tree stands where water was
+in its time.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ PLANTED = {"round": 0.55, "cypress": 0.3, "pine": 0.15}
 # Square metres per tree in a forest, near the middle and beyond it: thinner far out, where the trees are seen from high up.
 FOREST = (250, 330)
 PLANTING = (1810, 1960)
+FELLING = (1400, 1790)
 # The fields of a village that the felled woods leave clear: those that reach within so many of its radii of its middle.
 CLEARED = 2.2
 
@@ -35,7 +38,7 @@ def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, 
     the fields' and are not round."""
     trees = Planting(water, buildings, seed=1805)
     rng, add = trees.rng, trees.add
-    old = [(prep(place.area(f["area"])), place.year(f["from"]), place.year(f["to"])) for f in geography["forests"]]
+    old = [(prep(f["shape"] if "shape" in f else place.area(f["area"])), place.year(f["from"]), place.year(f["to"])) for f in geography["forests"]]
     gardens = prep(shapely.union_all([place.area(g["area"]) for g in geography["gardens"]] or [shapely.Polygon()]))
     for shape, dense in green:
         middle = shape.representative_point()
@@ -44,15 +47,19 @@ def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, 
         forest = next(((start, end) for area, start, end in old if area.contains(middle)), None)
         woods = dense <= 230
         near = float(np.hypot(middle.x, middle.y)) < 4000
+        own = dice(f"{middle.x:.0f},{middle.y:.0f}")
         if forest is None:
-            start = int(dice(f"{middle.x:.0f},{middle.y:.0f}").integers(*PLANTING)) if woods else 1880
+            start = int(own.integers(*PLANTING)) if woods else 1880
             end, kinds = place.NOW, PLANTED if woods else OLD
         else:
             (start, end), kinds = forest, OLD
         spread = FOREST[0 if near else 1] if woods else dense
+        felled = int(own.integers(*FELLING)) if forest is None and woods else None
         for x, y in scatter(shape, int(shape.area / spread), rng):
             kind = str(rng.choice(list(kinds), p=list(kinds.values())))
             add(x, y, rng.uniform(16, 28) if kind != "round" else rng.uniform(14, 26), kind, start + int(rng.integers(0, 15)), end)
+            if felled is not None:
+                add(x + rng.uniform(-3, 3), y + rng.uniform(-3, 3), rng.uniform(14, 26), "round", -1100, felled + int(rng.integers(-20, 20)))
     # Woods that are gone: the forest that covered much of the land before the villages cleared it, but not their fields
     # near the villages or the ground around the abbeys and churches.
     near = shapely.union_all([shapely.Point(place.spot(v["at"])).buffer(v["radius"] * CLEARED) for v in geography["villages"]] + [landmarks.buffer(350)])
@@ -66,7 +73,14 @@ def plant(green: list, avenues: list, geography: dict, water: shapely.Geometry, 
     for garden in geography["gardens"]:
         shape = place.area(garden["area"])
         first, last = place.year(garden["from"]), place.year(garden["to"])
+        kept = garden.get("open")
+        strip = prep(place.line(kept["along"]).buffer(kept["width"] / 2)) if kept else None
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 260)), rng):
+            if strip is not None and strip.contains(shapely.Point(x, y)):
+                # Grown over between the years it was kept open.
+                (_, closed), (opened, _) = [(place.year(a), place.year(b)) for a, b in kept["years"]][:2]
+                add(x, y, rng.uniform(7, 16), "round", closed + int(rng.integers(5, 30)), opened)
+                continue
             add(x, y, rng.uniform(7, 18), "round", first + int(rng.integers(0, 15)), min(last + int(rng.integers(0, 30)), place.NOW))
     # Groves and hedges between the fields.
     trees.country(5000, OLD)
