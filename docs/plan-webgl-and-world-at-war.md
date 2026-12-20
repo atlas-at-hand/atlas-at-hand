@@ -979,7 +979,7 @@ Uppsala and Gamla Uppsala, from a bay of the Baltic in 1000 BCE to today in 32 s
 - **Left out:** Lantmäteriet's terrain model of 1 m, whose downloads need an account; the ground is the Copernicus DEM, made bare by `city/terrain.py`. Uppsala municipality's open data (36 sets on opendata.uppsala.se) has a layer of buildings without years and without a stated licence, and no old town plans, so none of it is used.
 - **Known flaws:** the ground is today's, so the royal mounds stand in it before they were built, and the plain keeps today's drained height. Many nation houses are plain plastered solids. The castle has its flat outline of today in every age, and today's houses from before 1930 have flat roofs. The landscape is mottled like forest from 10 km up, with no fields. A name stands at the height of a landmark's last shape in every age.
 - **Speed** on this Linux machine's graphics card while the map turns over the cathedral: 60 frames a second at a phone's size (1.6 ms and 3.1 million triangles in 1700, 1.7 ms and 2.9 million today) and on a large sharp screen today (2.2 ms, 3.7 million). It has not been measured on a real phone.
-- **Size:** 12 MB on disk for all dates. Deriving takes about 2 minutes, with today's houses and the old ones made in forked processes.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 3 minutes while other cities build on the same machine, with today's houses and the old ones made in forked processes.
 
 ## Not decided here
 
