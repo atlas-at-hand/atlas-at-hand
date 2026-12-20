@@ -347,6 +347,11 @@ export const CITIES = [
     home: { lat: 29.9500, lon: -90.0560, height: 2_800, tilt: 58, heading: 315 },
   },
   {
+    // From over the river south of the town, with the castle on its ridge on the left, the cathedral ahead and Gamla Uppsala far behind.
+    id: 'uppsala', lat: 59.877, lon: 17.635, reach: 13_000,
+    home: { lat: 59.8520, lon: 17.6400, height: 3_000, tilt: 58, heading: 335 },
+  },
+  {
     // From over the town south of the castle lake, north to Frederiksborg Castle on its islands with the baroque garden
     // behind it and Gribskov beyond.
     id: 'hillerod', lat: 55.932, lon: 12.306, reach: 13_000,

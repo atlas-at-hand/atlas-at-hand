@@ -263,6 +263,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.79 GB. Reading Stockholm's 26 km square the first time takes about 5 minutes. Of its 201,775 buildings 33,431 have `building:levels`, 3,557 a `start_date` and 410 a `height`. The coast is drawn, so the sea comes from it.
 - Only one of the five Hötorget towers is a building with its levels and height (w121854817); the map has no such building for the other four.
+- Uppsala's 26 km square has 84,402 buildings, but only 39,254 of 30 m² or more: most of the rest are small sheds drawn as `building=yes`, which the size limit of today's houses leaves out.
 - Lantmäteriet's ground model of 1 m (STAC collection `dtm-cog`, CC BY 4.0) would show the old shores far better than Copernicus's model of roofs and treetops, but its files need a Geotorget account and a password, so it is not used.
 
 ### openstreetmap-shaanxi-2026
