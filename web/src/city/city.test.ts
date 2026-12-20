@@ -14,7 +14,7 @@ import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { CitySolids, standsIn, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE, Solids } from './solids';
-import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
+import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, STAND_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
 const file = (path: string) => readFileSync(new URL(`../../../shared/gl-case/${path}`, import.meta.url));
@@ -775,7 +775,17 @@ describe('shapes', () => {
   });
 
   it('refuses a tile of another version', () => {
-    expect(() => readTile(new Int16Array([2, 0, 0, 0]).buffer)).toThrow('version 2');
+    expect(() => readTile(new Int16Array([3, 0, 0, 0]).buffer)).toThrow('version 3');
+  });
+
+  it('reads the stands of closed woods after the trees of a tile of version 2', () => {
+    const tree = [10, 20, 125, 7, 1000, 2000];
+    const stand = [30, 40, 200, 253, -32_765, 253, -1100, 1700];
+    const { trees, stands } = readTile(new Int16Array([2, 0, 1, 0, 1, ...tree, ...stand]).buffer);
+    expect([...new Int16Array(trees)]).toEqual(tree);
+    expect(stands.byteLength).toBe(STAND_STRIDE);
+    expect([...new Int16Array(stands)]).toEqual(stand);
+    expect(readTile(new Int16Array([1, 0, 1, 0, ...tree]).buffer).stands.byteLength).toBe(0);
   });
 
   it('builds the landmarks, as large as they are', () => {
