@@ -38,6 +38,7 @@ import { observatory } from './samarkand';
 import { hekhal, qubba, sepulchre } from './jerusalem';
 import { motherland, rainbow } from './kyiv';
 import { cantilever } from './neworleans';
+import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { hittite } from './hattusa';
@@ -223,6 +224,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'motherland': return motherland(out, shape);
     case 'rainbow': return rainbow(out, shape);
     case 'cantilever': return cantilever(out, shape);
+    case 'kata': return kata(out, shape);
+    case 'longhouse': return longhouse(out, shape);
+    case 'barn': return barn(out, shape);
+    case 'klockstapel': return klockstapel(out, shape);
     case 'umayyad':
       umayyad(out, shape, look);
       for (const spire of look === 'ruin' ? [] : shape.minarets ?? []) minaretOf(out, spire);

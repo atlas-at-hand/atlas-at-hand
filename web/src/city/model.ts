@@ -541,6 +541,11 @@ export type Shape =
   | { kind: 'liberty'; height: number; pedestal: number; star: number }
   /** New Orleans (neworleans.ts). A cantilever bridge of steel trusses over a river. */
   | { kind: 'cantilever'; length: number; span: number; width: number; deck: number; height: number; pair?: number }
+  /** Umeå (umea.ts). A Sami kåta of turf and bark, a long house of the Bronze Age under thatch, timber sheds and a bell tower. */
+  | { kind: 'kata'; width: number; depth: number; height: number }
+  | { kind: 'longhouse'; width: number; depth: number; height: number }
+  | { kind: 'barn'; width: number; depth: number; height: number; count?: number; paint?: 'red' | 'grey' }
+  | { kind: 'klockstapel'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';

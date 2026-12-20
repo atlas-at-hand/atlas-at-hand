@@ -328,6 +328,12 @@ UPPSALA = City("uppsala", 59.8770, 17.6350)
 # Gribskov, Store Dyrehave, the east end of Arresø and Allerød on the rest. The land lies 20 to 70 m up.
 HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
 
+# On the Ume river 2 km south of the town's middle, so that the grid of 1888 lies on the finer ground, and Backen with
+# its medieval church 5 km to the west, Stornorrfors 7 km to the west and the outport of Holmsund 12 km to the
+# south on the rest. The land rises out of the sea by about 8 mm a year, so the story begins when the shore lay far
+# inland, in 1000 BCE. The ground lies near the sea's level by the river and rises to about 100 m in the hills.
+UMEA = City("umea", 63.8080, 20.2600, first=-999, base=10.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -357,6 +357,11 @@ export const CITIES = [
     id: 'hillerod', lat: 55.932, lon: 12.306, reach: 13_000,
     home: { lat: 55.9230, lon: 12.2990, height: 2_600, tilt: 58, heading: 10 },
   },
+  {
+    // From over the Ume river in the south-west, with the town of 1888 on the far bank and the university beyond it.
+    id: 'umea', lat: 63.808, lon: 20.26, reach: 13_000,
+    home: { lat: 63.8150, lon: 20.2450, height: 3_200, tilt: 58, heading: 40 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

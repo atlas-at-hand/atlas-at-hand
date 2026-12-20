@@ -831,3 +831,13 @@ Constantinople, with the same terms, changed, and the years and heights of house
 built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
 `content/hillerod/` are the atlas's own.
+
+The houses, streets, waters and trees of Umeå (`umea/` in a release) are derived
+from OpenStreetMap, under the Open Database License, and so are these. The
+heights of the ground and the old shores come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The years and heights of
+houses without a year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed. The levels of the sea
+before today are fitted to the shore displacement model of the Geological Survey
+of Sweden (SGU, CC0) and to the land uplift that SMHI gives for Holmsund. The
+texts, landmarks and outlines in `content/umea/` are the atlas's own.
