@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { type NearRoad, PIECE, pieces, roadsAround, touches, unpack } from './roads';
 
-const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book'];
-const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null];
+const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1];
+const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null, 0];
 
 describe('roads', () => {
   it('unpacks a line from its steps', () => {
@@ -21,7 +21,7 @@ describe('roads', () => {
     const on = { lon: 12.75, lat: 41.7 };
     const found = roadsAround([TRACK, ROAD], 10_000, on, 150, 20);
     expect(found.map(({ name }) => name)).toEqual(['Roma-Capua', 'A-B']);
-    expect(found[0]).toMatchObject({ main: true, certainty: 'certain', road: 'Via Appia', start: -311, end: null });
+    expect(found[0]).toMatchObject({ main: true, certainty: 'certain', road: 'Via Appia', start: -311, end: null, last: 480, replaced: true });
     expect(found[0]!.km).toBeLessThan(0.01);
     expect(found[1]).toMatchObject({ main: false, certainty: 'hypothetical' });
     expect(roadsAround([TRACK, ROAD], 10_000, on, 300, 20)).toHaveLength(1);

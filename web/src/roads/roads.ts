@@ -16,6 +16,7 @@ export type Box = [west: number, south: number, east: number, north: number];
 export type FarRoad = readonly [look: number, first: number, last: number, line: readonly number[]];
 export type NearRoad = readonly [
   ...FarRoad, name: string, road: string | null, start: number | null, end: number | null, works: string | null,
+  replaced: 0 | 1,
 ];
 
 /** In the order of the pipeline's CERTAINTIES. */
@@ -82,6 +83,11 @@ export interface Road {
   start: number | null;
   end: number | null;
   works: string | null;
+  /** The first and the last year it shows. */
+  first: number;
+  last: number;
+  /** Whether a modern road took its place then, as far as the atlas can tell. */
+  replaced: boolean;
   km: number;
 }
 
@@ -89,7 +95,7 @@ export interface Road {
 export function roadsAround(roads: readonly NearRoad[], parts: number, { lat, lon }: { lat: number; lon: number }, year: number, km: number): Road[] {
   const across = Math.cos(lat * RAD);
   const found: Road[] = [];
-  for (const [look, first, last, line, name, road, start, end, works] of roads) {
+  for (const [look, first, last, line, name, road, start, end, works, replaced] of roads) {
     if (year < first || year > last) continue;
     const points = unpack(line, parts).map(([x, y]): Point => [(x - lon) * across * KM, (y - lat) * KM]);
     let nearest = Infinity;
@@ -99,7 +105,7 @@ export function roadsAround(roads: readonly NearRoad[], parts: number, { lat, lo
       const part = Math.min(1, Math.max(0, -(a * dx + b * dy) / (dx * dx + dy * dy || 1)));
       nearest = Math.min(nearest, Math.hypot(a + part * dx, b + part * dy));
     }
-    if (nearest <= km) found.push({ name, main: isMain(look), certainty: certaintyOf(look), road, start, end, works, km: nearest });
+    if (nearest <= km) found.push({ name, main: isMain(look), certainty: certaintyOf(look), road, start, end, works, first, last, replaced: replaced === 1, km: nearest });
   }
   return found.sort((a, b) => a.km - b.km);
 }

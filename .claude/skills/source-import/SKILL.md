@@ -91,6 +91,17 @@ PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review st
 - A date of 0 means that nobody knows it, and so does null. Years before 1 CE are negative: -312 is 312 BCE and becomes the astronomical year -311. Only 515 of the 15,187 roads have any date.
 - `itinerary` mixes a road's own name ("Via Appia") with the ancient lists of stops that give it ("Tabula Peutingeriana"), separated by commas, with a few spellings of each.
 
+### grip4-2018
+
+- The atlas reads three of the seven regions: 3 (Africa), 4 (Europe) and 5 (Middle East and Central Asia). It uses them only to see which Roman roads a road of today still follows.
+- Europe's shapefile is larger than 2 GB once unpacked, so `atlas.importers.grip` reads it in chunks from a temporary file. Countries are numbers of ISO 3166, and Serbia and Montenegro may still be 891.
+- Class 5 (local roads) is dense in some countries and nearly absent in others, so it is left out of comparisons between countries.
+
+### viabundus-2.1
+
+- The edges hold land and winter roads, rivers, canals, coasts and ferries. Most have no years of their own, which means the whole period from 1350 to 1650.
+- It covers the Low Countries, Germany, Denmark, Poland and the eastern Baltic. A place outside of that without a road says nothing.
+
 ### gapslip-2.1
 
 Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_calibrated` reads the zip as delivered.
