@@ -6,6 +6,8 @@ Written 2026-12-20, after `docs/plan-webgl-and-world-at-war.md` was done. The ow
 
 A very detailed map of the places of history, which anyone can correct and add to: **like Wikipedia, but an atlas**.
 
+**The end goal**, long after everything else in this plan: an editor who wants to change something argues the case with a language model, which asks for reasons and sources before the change goes in. Nothing is built for it yet.
+
 ## The way of working
 
 Fill the atlas fast and show what it can be. Readers who find something wrong then correct it, and a correction brings a source.
