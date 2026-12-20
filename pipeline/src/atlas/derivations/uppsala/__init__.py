@@ -20,6 +20,7 @@ from scipy.spatial import cKDTree
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.city import fields as farmed, ground, landmarks, place, shores, terrain, today
+from atlas.derivations.city import trees as shared_trees
 from atlas.derivations.city.buildings import write
 from atlas.derivations.moscow import _walls
 from atlas.derivations.moscow.waters import level
@@ -152,8 +153,10 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     new = [{"from": year, "to": place.NOW, "width": width * 0.6, "surface": "stone", "points": np.round(np.array(piece.coords), 1).tolist()}
            for year, width, line in cut for piece in shapely.get_parts(line) if piece.length > 20]
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1870) + 10) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 6000]
-    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), yards, dry)
-    tiles = write(folder / "tiles", houses, planted, heights)
+    # Spruce, Scots pine and birch, and the forests and today's woods as closed woods.
+    woods = shared_trees.Woods()
+    planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), yards, dry, shared_trees.NORDIC, woods)
+    tiles = write(folder / "tiles", houses, planted, heights, woods.stands())
 
     parts = {
         "names": NAMES, "sea": True, "sea_below": SEA_BELOW, "shores": earlier.result(),
@@ -163,7 +166,7 @@ def _uppsala(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     drawing.shutdown()
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Uppsala", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
-    print(f"{len(houses):,} houses ({len(standing):,} of today, {len(old_houses):,} along the streets), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
+    print(f"{len(houses):,} houses ({len(standing):,} of today, {len(old_houses):,} along the streets), {len(planted):,} trees and {len(woods.stands()):,} stands, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
 
 
