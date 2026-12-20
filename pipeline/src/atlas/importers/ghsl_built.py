@@ -49,7 +49,8 @@ TILES = ("R5_C21",  # Istanbul
          "R6_C11",  # Miami
          "R7_C10",  # Tikal
          "R12_C22",  # Great Zimbabwe
-         "R5_C11")  # Cahokia
+         "R5_C11",  # Cahokia
+         "R2_C20")  # Umeå
 SIDE, WEST, NORTH = 1_000_000, -18_041_000, 9_000_000
 _BASE = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A"
 
