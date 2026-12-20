@@ -6,14 +6,12 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 
 ## Priority 1: now
 
-- [ ] **Roman roads for as long as they were used.** A road goes when it was grown over, given up, or replaced by a larger one, and not when Rome fell. Built; it goes live with the next release. The years of most regions are guesses in `content/roads/end_of_use.yaml` and need sources.
-- [ ] **Publish a release** with the Roman roads. Needs a computer with the Cloudflare token and the full data.
-- [ ] **Slim the old releases** to free about 6.5 GB (`atlas thin`, in the skill `release`). After the release above, with the owner's yes to the numbers.
+- [ ] **Slim the old releases** to free about 6.5 GB (`atlas thin`, in the skill `release`). With the owner's yes to the numbers.
 
 ## Priority 2: the content
 
 1. [ ] **The 500 most iconic cities,** each with its history. 70 exist. First step: a list of 500 for the owner to approve.
-2. [ ] **All trade routes and roads in history.** After the Roman roads: Viabundus (northern Europe, 1350 to 1650), then the Silk Road, the Indian Ocean, the Sahara and others.
+2. [ ] **All trade routes and roads in history.** The Roman roads are there, but the years in which most regions gave them up are guesses in `content/roads/end_of_use.yaml` and need sources. Next: Viabundus (northern Europe, 1350 to 1650), then the Silk Road, the Indian Ocean, the Sahara and others.
 3. [ ] **Every battle, siege and sea battle as its own sequence,** like Lützen and Waterloo. World at War lists 5,617, and 15 have a site of their own. First step: one way of writing happenings and one player for battles, events and voyages ("Everything is written once" in the plan), then those 15.
 4. [ ] **Events,** a new category played out like a battle: the Ides of March, the Peasants' Revolt, the flight of the French king and queen, Jack the Ripper, Pompeii and more. The Ides of March in 3D Rome comes first, since the city is there.
 5. [ ] **Human groups and migrations from 20,000 BCE.** Today peoples begin in 3000 BCE, with World at War. Before that the map needs the groups known from archaeology and genetics, how people spread into the Americas, northern Europe after the ice and the Pacific, and how farming and languages moved. What is inferred looks different from what is written down. *Suggested place.*
