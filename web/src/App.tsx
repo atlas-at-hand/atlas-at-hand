@@ -15,10 +15,11 @@ import {
 import { CITIES, type City, cityUnder, nearestCity } from './city/cities';
 import { type CityIndex, type Landmark, phaseAt, type Stage } from './city/model';
 import { cityNames } from './city/names';
-import { shownDate, sourceDate } from './data/describe';
+import { notMapped, shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
 import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
+import { covers, roadsOf, useRoads, useRoadScene } from './data/roads';
 import { loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
@@ -162,6 +163,11 @@ export function App() {
   const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, natural, dark, failed);
   const mapNames = useNameScene(timeline, names, regions.scene, regions.moment);
   const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
+  const roadSet = useMemo(() => roadsOf(catalogue, state.layers), [catalogue, state.layers]);
+  const roadIndex = useRoads(state.release, roadSet, [state.year, state.compareYear], failed);
+  const roads = useRoadScene(state.release, roadSet, roadIndex, state.year);
+  const compareRoads = useRoadScene(state.release, roadSet, roadIndex, state.compareYear);
+  const listed = useMemo(() => (roadSet ? [...vectors, roadSet] : vectors), [vectors, roadSet]);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
 
@@ -256,8 +262,9 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...vectors.filter((v) => year >= v.first_year), ...(citySet ? [citySet] : [])];
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : [])];
     const { scene, loading } = second ? compareRegions : regions;
+    const roadsLoading = roadSet !== null && covers(roadSet, year) && roadIndex === null;
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
     return (
       <GlView
@@ -266,10 +273,11 @@ export function App() {
         camera={state.camera}
         layers={second ? compareLayers : layers}
         regions={scene}
+        roads={second ? compareRoads : roads}
         names={second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
-        waiting={status === 'loading' || ((loading || (story !== null && !onPage && war === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -302,7 +310,7 @@ export function App() {
         entry={active.find((a) => a.layer === layer)}
         compared={compareActive?.find((a) => a.layer === layer)}
       />
-      {vectors.filter((set) => set.layer === layer).map((set) => (
+      {listed.filter((set) => set.layer === layer).map((set) => (
         <VectorStatus key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} />
       ))}
     </div>
@@ -390,6 +398,7 @@ export function App() {
           timeline={state.layers.includes('states') ? timeline : null}
           peoples={peoples}
           names={names}
+          roads={roadIndex}
           polities={timeline?.index.polities ?? []}
           peoplesFrom={vectors.find((set) => set.layer === 'peoples')?.first_year ?? null}
         />
@@ -404,7 +413,7 @@ export function App() {
       </aside>
       <main className={compareActive && state.mode !== 'text' ? 'view compare' : 'view'}>
         {state.mode === 'text' ? (
-          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={vectors} timeline={timeline} peoples={peoples} names={names} city={citySet ?? null} cities={citySets} cityIndex={inCity} />
+          <TextView state={state} moment={moment} active={active} compare={compareActive} vectors={listed} timeline={timeline} peoples={peoples} names={names} city={citySet ?? null} cities={citySets} cityIndex={inCity} />
         ) : status === 'loading' ? null : compareActive && state.compareYear !== null ? (
           <>
             {view(false, formatted(state.year))}
@@ -425,13 +434,13 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
   timeline: Timeline | null;
   peoples: Peoples | null;
 }) {
-  const mapped = date >= set.first_year;
+  const mapped = covers(set, yearOf(date));
   const change = mapped && set.layer === 'states' ? (last ?? timeline?.changeAt(date) ?? -1) : -1;
   const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(date, line.periods));
   const moving = set.layer === 'peoples' && mapped ? (peoples?.at(date).moving ?? []) : [];
   return (
     <div className="layer-status" data-testid={`layer-status-${set.layer}`}>
-      {!mapped && <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>}
+      {!mapped && <p>{notMapped(set, date)}</p>}
       {mapped && (
         <>
           <p>
@@ -445,6 +454,7 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
           </p>
           {set.layer === 'peoples' && <p>{t('peoplesLegend')}</p>}
           {set.layer === 'names' && <p>{t('namesLegend')}</p>}
+          {set.layer === 'roads' && <p>{t('roadsLegend')}</p>}
           {moving.length > 0 && <p>{t('movesLegend', { names: moving.join(', ') })}</p>}
           <ul className="legend">
             {set.legend.map(({ label, colour }) => (

@@ -118,6 +118,14 @@ were deposited under a non-commercial licence, assumes 1950 as present for ages
 not from radiocarbon, and adds the sea level that each reconstruction gives at
 each record, with the difference. No terms are added to the licence.
 
+The Roman roads (`itiner-e-2026/` in a release) are adapted from Brughmans, T.,
+de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024), "Itiner-e: the
+digital atlas of ancient roads", https://itiner-e.org, licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The atlas leaves out sea lanes
+and rivers, simplifies the lines, and gives roads without a date the years in
+which the borders of World at War give their ground to Rome. No terms are added
+to the licence.
+
 The sea-level records of Hibbert et al. (`hibbert-2018/` and
 `observations/hibbert-2018.rsl.json` in a release) are adapted from Hibbert, F.
 D., Williams, F. H., Fallon, S. J. and Rohling, E. J. (2018), "A database of

@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { type NearRoad, PIECE, pieces, roadsAround, touches, unpack } from './roads';
+
+const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book'];
+const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null];
+
+describe('roads', () => {
+  it('unpacks a line from its steps', () => {
+    expect(unpack(ROAD[3], 10_000)).toEqual([[12.5, 41.9], [13, 41.5]]);
+  });
+
+  it('makes a piece for each step, with the way along the road', () => {
+    const made = pieces([[3, -10, 20, [0, 0, 100, 0, 0, 100]], [0, 1, 2, [0, 0]]], 100);
+    expect(made.length).toBe(2 * PIECE);
+    const degree = Math.PI / 180;
+    expect([...made.slice(PIECE)].map((n) => Number(n.toFixed(5)))).toEqual(
+      [degree, 0, degree, degree, degree, 2 * degree, 3, -10, 20].map((n) => Number(n.toFixed(5))));
+  });
+
+  it('finds the roads of a year near a place, the nearest first', () => {
+    const on = { lon: 12.75, lat: 41.7 };
+    const found = roadsAround([TRACK, ROAD], 10_000, on, 150, 20);
+    expect(found.map(({ name }) => name)).toEqual(['Roma-Capua', 'A-B']);
+    expect(found[0]).toMatchObject({ main: true, certainty: 'certain', road: 'Via Appia', start: -311, end: null });
+    expect(found[0]!.km).toBeLessThan(0.01);
+    expect(found[1]).toMatchObject({ main: false, certainty: 'hypothetical' });
+    expect(roadsAround([TRACK, ROAD], 10_000, on, 300, 20)).toHaveLength(1);
+    expect(roadsAround([TRACK, ROAD], 10_000, { lon: 12.75, lat: 45 }, 150, 20)).toEqual([]);
+  });
+
+  it('knows which boxes lie near a place, with degrees of longitude that narrow to the north', () => {
+    const box = [10, 60, 12, 61] as const;
+    expect(touches([...box], { lon: 9.9, lat: 60 }, 5)).toBe(false);
+    expect(touches([...box], { lon: 9.9, lat: 60 }, 6)).toBe(true);
+    expect(touches([...box], { lon: 11, lat: 60.5 }, 0)).toBe(true);
+  });
+});

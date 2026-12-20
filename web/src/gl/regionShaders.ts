@@ -3,7 +3,7 @@
 
 import { GROUND, HEADER, PLACE, SATELLITE, SHADE, SURFACE } from './shaders';
 
-const PROJECT = `
+export const PROJECT = `
 uniform bool flatMap;
 uniform vec2 viewport;
 uniform float focal;
@@ -84,7 +84,7 @@ void main() {
 }`;
 
 /** The ends of a segment in pixels from the middle of the view, cut where the globe turns away. */
-const SEGMENT = `
+export const SEGMENT = `
 bool segment(vec2 aLonLat, vec2 bLonLat, out vec2 from, out vec2 to, out vec2 parts) {
   vec3 a = sphere(aLonLat), b = sphere(bLonLat);
   float aNear = nearSide(a), bNear = nearSide(b);

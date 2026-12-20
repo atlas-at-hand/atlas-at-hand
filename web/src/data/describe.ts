@@ -2,10 +2,16 @@
 
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
-import type { ActiveLayer } from './catalogue';
+import type { ActiveLayer, VectorSet } from './catalogue';
 import type { Reading } from './inspect';
 import type { Observation } from './observations';
 import { numberFormat } from '../numberFormat';
+
+/** That a set of areas and lines does not cover a date, and when it does. */
+export function notMapped({ first_year, last_year }: Pick<VectorSet, 'first_year' | 'last_year'>, date: number): string {
+  if (date < first_year) return t('notMappedBefore', { date: formatYear(first_year, locale, eraLabels) });
+  return t('notMappedAfter', { date: formatYear(last_year!, locale, eraLabels) });
+}
 
 export function shownDate({ snapshot }: ActiveLayer): string {
   return formatYear(snapshot.year, locale, eraLabels);

@@ -114,6 +114,8 @@ export interface VectorSet {
   publishable: boolean;
   /** The astronomical year the data begins. Before it the layer is unmapped. */
   first_year: number;
+  /** The last year it covers. Missing or null runs to today. */
+  last_year?: number | null;
   legend: { label: string; colour: string }[];
   /** The index that src/regions/timeline.ts reads. */
   index: string;

@@ -83,6 +83,14 @@ Mapped ice margins that take the place of ICE-7G_NA's edges where they cover a s
 
 PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review stays in `reports/Source review GEBCO ICE6GC GLAC1D.md`, and its importer, record and lock are in the git history.
 
+### itiner-e-2026
+
+- The site offers one export, written anew each night without a version or a checksum, so a later fetch gives another file. To take a newer one, write a new source record.
+- Use the site's export and not the copy on Zenodo, which names no licence. The site's page "About" says CC BY 4.0.
+- One GeoJSON feature per line. The file also holds sea lanes, which are another group's simulation with terms of its own, and rivers, most without a source. `atlas.importers.itinere` leaves both out.
+- A date of 0 means that nobody knows it, and so does null. Years before 1 CE are negative: -312 is 312 BCE and becomes the astronomical year -311. Only 515 of the 15,187 roads have any date.
+- `itinerary` mixes a road's own name ("Via Appia") with the ancient lists of stops that give it ("Tabula Peutingeriana"), separated by commas, with a few spellings of each.
+
 ### gapslip-2.1
 
 Full review: `reports/GAPSLIP source review.md`. `atlas.importers.gapslip.read_calibrated` reads the zip as delivered.

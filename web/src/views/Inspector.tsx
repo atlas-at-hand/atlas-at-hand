@@ -5,7 +5,9 @@ import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shown
 import { NEARBY_KM, nearby, sourcesOf, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
 import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
+import { ROADS_KM, useRoadsHere } from '../data/roads';
 import { capitalsAround, type Names } from '../names/names';
+import type { Road, RoadIndex } from '../roads/roads';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
@@ -33,10 +35,15 @@ interface Props {
   peoplesFrom: number | null;
   /** When names are on the map. */
   names: Names | null;
+  /** When roads are on the map. */
+  roads: RoadIndex | null;
   polities: Polity[];
 }
 
 const MAX_NEARBY = 5;
+const MAX_ROADS = 4;
+/** The map says when it cannot load them. */
+const quietly = () => {};
 /** The class of atlas.derivations.sea_ice. */
 const SEA_ICE = 1;
 
@@ -72,6 +79,8 @@ export function Inspector(props: Props) {
 
   const seats = names && point ? both.map((m) => ({ date: m.date, here: capitalsAround(names.capitalsAt(m.date), point) })) : [];
 
+  const roadsHere = useRoadsHere(release, props.roads, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
+
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);
   return (
@@ -84,7 +93,7 @@ export function Inspector(props: Props) {
       </header>
       {/* Two decimals, about 1 km: the finest grid shown is 2 arc-minutes (3.7 km). */}
       <p>{formatCoordinates(point, 2)}</p>
-      {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && <p>{t('inspectNothing')}</p>}
+      {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && roadsHere.length === 0 && <p>{t('inspectNothing')}</p>}
       {readable.length > 0 && !readings && <p>{t('inspectLoading')}</p>}
       {readings &&
         readable.filter(({ entry }) => entry.layer !== 'sea_ice' || iced(readings.get(entry))).map(({ entry, others, compared }) => (
@@ -132,6 +141,12 @@ export function Inspector(props: Props) {
           {living.map((entry) => <PeopleLines key={entry.year} {...entry} />)}
         </div>
       )}
+      {roadsHere.length > 0 && (
+        <div className="reading" data-testid="reading-roads">
+          <h3>{t('roadsNearby', { km: ROADS_KM })}</h3>
+          {roadsHere.map((road, i) => <RoadLines key={i} road={road} />)}
+        </div>
+      )}
       {close.length > 0 && (
         <div className="reading" data-testid="reading-observations">
           <h3>{t('obsNearby', { km: NEARBY_KM })}</h3>
@@ -173,6 +188,20 @@ function PeopleLines({ year, here }: { year: number; here: People[] }) {
           {note} {sources.length > 0 && t('peopleSources', { sources: sources.join('; ') })}
         </p>
       ))}
+    </>
+  );
+}
+
+function RoadLines({ road: { name, main, certainty, road, start, end, works } }: { road: Road }) {
+  const date = (year: number | null) => (year === null ? t('roadUndated') : formatYear(year, locale, eraLabels));
+  return (
+    <>
+      <p className="value">{name}</p>
+      <p className="meta">
+        {t(main ? 'roadMain' : 'roadSecondary')}, {t(`road.${certainty}`)}. {road && `${road}. `}
+        {start === null && end === null ? t('roadNoDates') : t('roadDates', { start: date(start), end: date(end) })}
+        {works && ` ${t('source')}: ${works}`}
+      </p>
     </>
   );
 }

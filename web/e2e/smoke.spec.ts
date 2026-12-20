@@ -286,3 +286,38 @@ test('the inspector lists sea-level observations near its point, with the coastl
   await expect(page.getByTestId('reading-observations')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('roads show in their years, and a click says which', async ({ page }) => {
+  const errors = watchForErrors(page);
+  const files: Record<string, unknown> = {
+    'catalogue.json': {
+      ...JSON.parse(CATALOGUE),
+      vectors: [{
+        id: 'roads', layer: 'roads', title: 'Made-up roads', source_id: 'roads', evidence_class: 'derived_estimate', method: '', uncertainty: { state: 'unknown' },
+        attribution: 'Nobody', citation: '', publishable: true, first_year: -311, last_year: 480, legend: [{ label: 'Roman road', colour: '#8c3b1f' }], index: 'roads/index.json',
+      }],
+    },
+    'roads/index.json': { first_year: -311, last_year: 480, far: 'roads/far.json', parts: { far: 100, near: 100 }, boxes: [{ box: [0, 10, 20, 10], path: 'roads/near/0_10.json' }] },
+    'roads/far.json': [[[0, -311, 480, [0, 1000, 2000, 0]]]],
+    'roads/near/0_10.json': [[0, -311, 480, [0, 1000, 2000, 0], 'Here-There', 'Via Media', -311, null, 'A book']],
+  };
+  for (const [path, body] of Object.entries(files)) await page.route(`**/data/dev/${path}`, (route) => route.fulfill({ json: body }));
+  const canvas = page.getByTestId('gl-view').locator('canvas');
+  const picture = async (year: number) => {
+    await page.goto(`/?t=${year}&lat=10&lon=10&h=800000&layers=roads`);
+    await expect(canvas).toHaveAttribute('data-idle', 'true');
+    return (await canvas.screenshot()).toString('base64');
+  };
+  const before = await picture(-400);
+  const then = await picture(100);
+  expect(then === before).toBe(false);
+  await canvas.click();
+  await expect(page.getByTestId('reading-roads')).toContainText('Here-There');
+  await expect(page.getByTestId('reading-roads')).toContainText('Main road, course certain. Via Media. In the source from 312 BCE to an unknown date.');
+  await openLayers(page);
+  await expect(page.getByTestId('layer-status-roads')).toContainText('Main roads are wider than secondary ones');
+  await picture(500);
+  await openLayers(page);
+  await expect(page.getByTestId('layer-status-roads')).toContainText('Not mapped after 480 CE');
+  expect(errors).toEqual([]);
+});

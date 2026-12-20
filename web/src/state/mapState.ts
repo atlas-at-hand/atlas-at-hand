@@ -11,6 +11,7 @@ export const LAYERS = [
   'landscape_change',
   'states',
   'peoples',
+  'roads',
   'wars',
   'names',
   'cities',
@@ -91,7 +92,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'wars', 'names', 'cities'],
+  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'roads', 'wars', 'names', 'cities'],
   mode: 'globe',
   // A published build names its release; links can still ask for another with r=.
   release: import.meta.env.VITE_RELEASE ?? 'dev',

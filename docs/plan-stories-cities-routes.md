@@ -12,13 +12,14 @@ Fill the atlas fast and show what it can be. Readers who find something wrong th
 
 - **Drafts are welcome, and say so.** A text, date or place that nobody has checked against its sources is marked as a draft where readers see it, with a link to correct it. Once someone has checked it, the mark goes.
 - **A draft never invents a source.** It may have none, and then it says that. A made-up citation looks checked, so nobody would correct it.
+- **Roads are estimated rather than left out.** This holds for roads between places and for streets in cities, at every date. Where no source gives a course or a date, the atlas estimates it and says so, because a network with patches missing misleads more than an estimate does. The cities built before 2026-12-20 have not been gone through for this yet.
 - **A change needs a source** that a reader can open. The history of every change is kept, so a bad one can be taken back.
 - **Data sets still need a licence** that lets the atlas publish what it makes from them (the skill `source-import`). That is about rights, not quality, so it has no draft stage.
 
 ## Priorities
 
 1. **The 500 most iconic cities.** 70 exist. A list is drafted from population through time, capitals and balance between regions, and the owner approves it. Each city gets its history first (stages, names, population, outlines) and then its 3D ground, starting with those where a battle or an event takes place.
-2. **Trade routes and roads.** Roman roads come first, from Itiner-e (CC BY 4.0 on itiner-e.org; its copy on Zenodo names no licence): 299,171 km, of which 2.7% is certain, 89.8% conjectured and 7.4% hypothetical. Most have no start date, so the map shows the network and how certain each road is, not how it grew. Viabundus has the roads of northern Europe from 1350 to 1650. Other routes, such as the Silk Road and those of the Indian Ocean and the Sahara, have no open data set that we know of and are drawn by hand.
+2. **Trade routes and roads.** Roman roads come first, from Itiner-e (CC BY 4.0 on itiner-e.org; its copy on Zenodo names no licence): 299,171 km, of which 2.7% is certain, 89.8% conjectured and 7.4% hypothetical. Most have no start date, so they show while Rome held their ground, which the panel says. Viabundus has the roads of northern Europe from 1350 to 1650. Other routes, such as the Silk Road and those of the Indian Ocean and the Sahara, have no open data set that we know of and are drawn by hand.
 3. **Battles, sieges and sea battles.** World at War lists 5,617, and 15 have a site of their own. Each gets what its sources can carry: minute by minute, or three to six phases, or a text at its marker.
 4. **Events**, a new category played out like a battle: the Ides of March, the Peasants' Revolt, the flight to Varennes, Jack the Ripper, Pompeii. Where accounts disagree, the story says so.
 
