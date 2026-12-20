@@ -234,6 +234,35 @@ describe('shapes', () => {
     expect(corners.every(({ z, material, over }) => material === MATERIAL.zinc && over === z - 150)).toBe(true);
   });
 
+  it('draws a gable along the longer sides for the gabled styles, and a hip for the others', () => {
+    // 8 by 16 metres, longer from south to north, eaves at 4 metres, and a roof 3.5 metres high and 3.9 deep.
+    const ring = [0, 0, 80, 0, 80, 160, 0, 160];
+    const house = (style: number) => new Int16Array([1, 1, 0, 0, style + (1 << 8), 4, 0, 5, -15, 0, 40, 35, 39, 1600, 9999, ...ring]).buffer;
+    // The numbers of swedish_red and falu in buildings.KINDS.
+    const [gabled, hipped] = [71, 62];
+    const { walls, roofs } = readTile(house(gabled)).groups[0]!;
+    const view = new DataView(roofs);
+    const corners = Array.from({ length: roofs.byteLength / ROOF_STRIDE }, (_, i) => [0, 2, 4].map((k) => view.getInt16(i * ROOF_STRIDE + k, true)));
+    // Two slopes, whose ridge runs from the middle of the south side to the middle of the north side at 7.5 metres.
+    expect(corners).toHaveLength(8);
+    expect(corners.filter(([, , z]) => z === 75).map(([x, y]) => [x, y]).sort()).toEqual([[40, 0], [40, 0], [40, 160], [40, 160]]);
+    // Four walls up to the eaves, and the two gables over the shorter sides, which carry the rise in their last byte.
+    const wallView = new DataView(walls);
+    const gables = Array.from({ length: walls.byteLength / WALL_STRIDE }, (_, i) => i).filter((i) => wallView.getUint8(i * WALL_STRIDE + 23) > 0);
+    expect([walls.byteLength / WALL_STRIDE, gables.length]).toEqual([6, 2]);
+    for (const i of gables) {
+      expect(wallView.getUint8(i * WALL_STRIDE + 23)).toBe(35);
+      expect(wallView.getInt16(i * WALL_STRIDE + 2, true)).toBe(wallView.getInt16(i * WALL_STRIDE + 6, true));
+    }
+    // Far away the block marks the gable with a negative slope.
+    const slopeOf = (file: ArrayBuffer) => new DataView(readBlocks(file).groups[0]!.blocks).getInt16(14, true);
+    expect(slopeOf(house(gabled))).toBe(-39);
+    // The same house of an older style keeps its hip: four slopes and no gables.
+    const hip = readTile(house(hipped)).groups[0]!;
+    expect([hip.walls.byteLength / WALL_STRIDE, hip.roofs.byteLength / ROOF_STRIDE]).toEqual([4, 16]);
+    expect(slopeOf(house(hipped))).toBe(39);
+  });
+
   const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });

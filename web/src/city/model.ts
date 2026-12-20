@@ -84,7 +84,7 @@ export type Shape =
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
   /** Gothic: its height is that of the roof, `towers` are the left and the right one's, 0 where there is none, and `spire` is the top of the one over the crossing. `crossing` is the top of a square tower there. */
-  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean }
+  | { kind: 'cathedral'; width: number; depth: number; height: number; transept?: number; towers: [left: number, right: number]; spire?: number; crossing?: number; burned?: boolean; brick?: boolean }
   /** A tower of iron on four legs. */
   | { kind: 'lattice'; side: number; height: number; /** Bands of orange and white, as for aircraft. */ colour?: 'aviation' }
   | { kind: 'steps'; width: number; depth: number; height: number }

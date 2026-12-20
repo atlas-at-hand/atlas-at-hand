@@ -347,6 +347,11 @@ export const CITIES = [
     home: { lat: 29.9500, lon: -90.0560, height: 2_800, tilt: 58, heading: 315 },
   },
   {
+    // From over the river south of the town, with the castle on its ridge on the left, the cathedral ahead and Gamla Uppsala far behind.
+    id: 'uppsala', lat: 59.877, lon: 17.635, reach: 13_000,
+    home: { lat: 59.8520, lon: 17.6400, height: 3_000, tilt: 58, heading: 335 },
+  },
+  {
     // From over the Ume river in the south-west, with the town of 1888 on the far bank and the university beyond it.
     id: 'umea', lat: 63.808, lon: 20.26, reach: 13_000,
     home: { lat: 63.8150, lon: 20.2450, height: 3_200, tilt: 58, heading: 40 },
