@@ -92,6 +92,8 @@ TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 SEATED = {"cavea", "stade"}
 # These take hardly any land from the houses around them.
 SLIGHT = {"column", "obelisk", "statue", "skylon", "torii", "otorii"}
+# The farthest a part of a landmark, such as a castle's tower or a facade's spire, may stand from its place, in metres.
+NEAR = 1_000.0
 
 
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
@@ -344,9 +346,36 @@ def top(shape: dict) -> float:
     return float(max(highs))
 
 
-def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None) -> dict:
+def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None, of: str = "a landmark", near: float = NEAR) -> dict:
     """The same recipe with the towers of a castle, the path of a bazaar, the spires, domes and porches of a facade, or the
-    trace of a fort, in metres from its place instead of latitudes and longitudes."""
+    trace of a fort, in metres east and north of its place instead of latitudes and longitudes.
+
+    A part more than `near` metres from the place raises: it was most likely written in metres, and would stand thousands of
+    kilometres away.
+    """
+    out = _placed(shape, x, y, outline)
+    if (far := reach(out)) > near:
+        raise ValueError(f"{of}: a part of its {shape['kind']} lies {far:,.0f} m from its place; write each as [latitude, longitude]")
+    return out
+
+
+def reach(shape: dict) -> float:
+    """How far the farthest part of a placed recipe lies from its place, in metres."""
+    kind = shape["kind"]
+    if kind == "fort":
+        points = [t[:2] for t in shape["towers"]]
+    elif kind == "bazaar":
+        points = shape["path"]
+    elif kind == "facade":
+        points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
+    elif kind == "bastions":
+        points = [*shape["trace"], *(f["at"] for f in shape["faces"])]
+    else:
+        return 0.0
+    return max((float(np.hypot(*p)) for p in points), default=0.0)
+
+
+def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> dict:
     if shape["kind"] == "bastions":
         return _bastioned(shape, x, y, outline)
     if shape["kind"] == "bazaar":
@@ -416,7 +445,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         turn = float(entry["turn"])
         phases = []
         for start, end, look, *own in entry["phases"]:
-            shape = placed(own[0] if own else entry["shape"], x, y, outline)
+            shape = placed(own[0] if own else entry["shape"], x, y, outline, entry["id"])
             if shape["kind"] not in KINDS or look not in LOOKS:
                 raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
             phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
@@ -430,7 +459,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
         heights = ground.at(spots[:, 0], spots[:, 1])
         z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
-        whole = placed(entry["shape"], x, y, outline)
+        whole = placed(entry["shape"], x, y, outline, entry["id"])
         if whole["kind"] == "cavea":
             floors += [(entry["rank"], floor, z + over) for floor, over in terraces(whole, x, y, turn)]
         elif whole["kind"] in LEVEL and entry.get("base") != "low":

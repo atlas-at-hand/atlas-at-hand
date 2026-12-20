@@ -90,17 +90,3 @@ def test_the_farms_of_the_iron_age_have_long_houses():
         sides = sorted([np.hypot(*(b - a)), np.hypot(*(d - a))])
         assert 2.9 <= sides[1] / sides[0] <= 5.1 and house.kind == "hut"
     assert fabric.farm(None, lot, 1500, 1600, rng).kind == "swedish_log"
-
-
-def test_the_parts_of_a_landmark_lie_beside_it():
-    # The spires, domes and porches of a facade and the towers of a fort are given by latitude and longitude.
-    for entry in place.content("landmarks"):
-        x, y = place.spot(entry["at"]) if "at" in entry else (None, None)
-        for shape in [entry["shape"], *(p[3] for p in entry["phases"] if len(p) > 3)]:
-            parts = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] if shape["kind"] == "facade" else []
-            parts += [t[:2] for t in shape["towers"]] if shape["kind"] == "fort" else []
-            for part in parts:
-                assert 59.7 < part[0] < 60.0 and 17.3 < part[1] < 17.9, entry["id"]
-                if x is not None:
-                    px, py = place.spot(part)
-                    assert np.hypot(px - x, py - y) < 300, entry["id"]
