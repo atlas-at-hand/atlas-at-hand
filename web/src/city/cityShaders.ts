@@ -3,6 +3,7 @@
 
 import { HEADER } from '../gl/shaders';
 import { MATERIAL, PATTERN_STEPS } from './materials';
+import { TREE } from './tiles';
 
 const SEEN = `
 // The camera, in the city's metres, and its axes: right, up, and out of the screen.
@@ -813,34 +814,103 @@ void main() {
   colour = vec4(hazed(result, away), 1.0);
 }`;
 
-/** A tree: a trunk and a crown, round, flat as of the stone pine, or tall as of the cypress. */
-export const TREE_VERTEX = `${HEADER}${SEEN}${GROUND}
-uniform vec2 tile;
-layout(location = 0) in vec4 corner;
-layout(location = 1) in vec4 spot;
-layout(location = 2) in vec2 years;
+/**
+ * A tree: a trunk and a crown, round, flat as of the stone pine, tall as of the cypress, a cone as of the spruce, high
+ * and ragged on a bare trunk as of the Scots pine, or light on a white trunk as of the birch. Kinds are the numbers of
+ * TREE_KINDS.
+ */
+const TREE_SHAPE = `
 out vec3 at;
 out vec3 from;
 out vec3 facing;
 out vec3 tint;
-void main() {
-  if (!there(years)) { gl_Position = NOWHERE; return; }
-  int kind = int(spot.w + 0.5);
-  float size = spot.z * 0.1;
-  vec2 middle = tile + spot.xy * 0.1;
+/** The corner of a tree \`size\` metres high at \`middle\`. \`seed\` turns and shades it, and \`wider\` widens its crown. */
+void tree(int kind, vec2 middle, float size, vec2 seed, vec4 corner, float wider) {
   bool crown = corner.w > 0.5;
   // Width and height of the crown, and where its middle is, per metre of the tree.
-  vec3 shape = kind == 4 ? vec3(0.23, 0.12, 0.88) : kind == 1 ? vec3(0.42, 0.14, 0.84) : kind == 2 ? vec3(0.10, 0.46, 0.52) : kind == 3 ? vec3(0.45, 0.36, 0.5) : vec3(0.34, 0.34, 0.64);
-  vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * 0.025, (corner.z * 0.5 + 0.5) * shape.z);
-  float turn = fract(spot.x * 0.137 + spot.y * 0.071) * 6.283;
+  vec3 shape = kind == ${TREE.palm} ? vec3(0.23, 0.12, 0.88) : kind == ${TREE.pine} ? vec3(0.42, 0.14, 0.84) : kind == ${TREE.cypress} ? vec3(0.10, 0.46, 0.52) : kind == ${TREE.olive} ? vec3(0.45, 0.36, 0.5)
+    : kind == ${TREE.spruce} ? vec3(0.30, 0.43, 0.30) : kind == ${TREE.scots} ? vec3(0.19, 0.17, 0.78) : kind == ${TREE.birch} ? vec3(0.19, 0.27, 0.62) : vec3(0.34, 0.34, 0.64);
+  shape.x *= wider;
+  float trunk = kind == ${TREE.birch} ? 0.016 : kind == ${TREE.scots} ? 0.022 : 0.025;
+  vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * trunk, (corner.z * 0.5 + 0.5) * shape.z);
+  // The ball's corners lie on rings at -1, -0.5, 0.5 and 1 of its height. A spruce's are a cone from a wide foot low on
+  // the trunk to its tip, a little hollow between.
+  float ring = length(corner.xy);
+  vec2 toward = ring > 0.01 ? corner.xy / ring : vec2(0.0);
+  if (crown && kind == ${TREE.spruce}) {
+    off = vec3(toward * shape.x * (corner.z < -0.75 ? 0.0 : corner.z < 0.0 ? 1.0 : corner.z < 0.75 ? 0.45 : 0.0),
+      corner.z < -0.75 ? 0.10 : corner.z < 0.0 ? 0.14 : corner.z < 0.75 ? 0.55 : 1.0);
+  }
+  // The crowns of pines and birches are uneven: each corner lies nearer or further out by chance.
+  if (crown && (kind == ${TREE.scots} || kind == ${TREE.birch})) {
+    float bump = hash(fract(seed * 0.0137) * 97.0 + floor(corner.xy * 3.0 + 0.5) + vec2(floor(corner.z * 2.0 + 0.25) * 7.31, 0.0));
+    off.xy *= kind == ${TREE.scots} ? 0.7 + 0.6 * bump : 0.82 + 0.36 * bump;
+    off.z += (bump - 0.5) * shape.y * 0.5;
+    if (kind == ${TREE.scots}) off.xy += (vec2(hash(seed), hash(seed + 3.0)) - 0.5) * 0.08 * wider;
+  }
+  float turn = fract(seed.x * 0.137 + seed.y * 0.071) * 6.283;
   off.xy = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off.xy;
   at = vec3(middle, groundAt(middle) - 0.3) + off * size;
   from = placed(at);
   gl_Position = clip(from);
   facing = crown ? normalize(vec3(off.xy / shape.x, corner.z / shape.y * 0.35 + 0.25)) : vec3(0.0, 0.0, 1.0);
-  float tone = fract(spot.x * 0.31 + spot.y * 0.17);
-  vec3 leaf = kind == 4 ? vec3(0.34, 0.42, 0.20) : kind == 1 ? vec3(0.27, 0.37, 0.18) : kind == 2 ? vec3(0.18, 0.27, 0.15) : kind == 3 ? vec3(0.45, 0.50, 0.36) : vec3(0.29, 0.38, 0.17);
-  tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : vec3(0.36, 0.28, 0.21);
+  if (crown && kind == ${TREE.spruce}) facing = normalize(vec3(mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * toward, 0.6));
+  float tone = fract(seed.x * 0.31 + seed.y * 0.17);
+  vec3 leaf = kind == ${TREE.palm} ? vec3(0.34, 0.42, 0.20) : kind == ${TREE.pine} ? vec3(0.27, 0.37, 0.18) : kind == ${TREE.cypress} ? vec3(0.18, 0.27, 0.15) : kind == ${TREE.olive} ? vec3(0.45, 0.50, 0.36)
+    : kind == ${TREE.spruce} ? vec3(0.12, 0.21, 0.14) : kind == ${TREE.scots} ? vec3(0.23, 0.33, 0.19) : kind == ${TREE.birch} ? vec3(0.40, 0.50, 0.22) : vec3(0.29, 0.38, 0.17);
+  // Bark: brown, white on a birch, and orange high on a Scots pine.
+  vec3 bark = kind == ${TREE.birch} ? vec3(0.80, 0.79, 0.74) : kind == ${TREE.scots} ? mix(vec3(0.36, 0.28, 0.21), vec3(0.62, 0.40, 0.24), corner.z * 0.5 + 0.5) : vec3(0.36, 0.28, 0.21);
+  tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : bark;
+}
+`;
+
+/** A tree that a tile stores on its own. */
+export const TREE_VERTEX = `${HEADER}${SEEN}${GROUND}${NOISE}${TREE_SHAPE}
+uniform vec2 tile;
+layout(location = 0) in vec4 corner;
+layout(location = 1) in vec4 spot;
+layout(location = 2) in vec2 years;
+void main() {
+  if (!there(years)) { gl_Position = NOWHERE; return; }
+  tree(int(spot.w + 0.5), tile + spot.xy * 0.1, spot.z * 0.1, spot.xy, corner, 1.0);
+}`;
+
+/**
+ * A tree of a stand of 16 in a closed wood (atlas/derivations/city/trees.py, Woods). Each stand is drawn 16 times the
+ * corners of a tree, once for each tree. Beyond \`thin.x\` metres from the camera only the first four of them stand,
+ * beyond \`thin.y\` only the first, and their crowns grow wider so that the wood stays as dark.
+ */
+export const STAND_VERTEX = `${HEADER}${SEEN}${GROUND}${NOISE}${TREE_SHAPE}
+uniform vec2 tile;
+// The camera, in the city's metres, also while the sun's depths are drawn.
+uniform vec3 viewer;
+uniform vec2 thin;
+// The height of the tile's lowest ground, which stands in for the ground of each stand in its distance.
+uniform float low;
+// Corners of one tree.
+uniform int corners;
+layout(location = 0) in vec4 corner;
+// Middle, height and kinds.
+layout(location = 1) in vec4 spot;
+// Which trees stand, side, and years.
+layout(location = 2) in vec4 stand;
+void main() {
+  int i = gl_VertexID / corners;
+  if (!there(stand.zw) || ((int(stand.x) & 0xFFFF) >> i & 1) == 0) { gl_Position = NOWHERE; return; }
+  vec2 centre = tile + spot.xy * 0.1;
+  float away = distance(vec3(centre, low), viewer);
+  float fewer = smoothstep(thin.x * 0.7, thin.x, away);
+  float fewest = smoothstep(thin.y * 0.7, thin.y, away);
+  float shown = i >= 4 ? 1.0 - fewer : i >= 1 ? 1.0 - fewest : 1.0;
+  if (shown <= 0.0) { gl_Position = NOWHERE; return; }
+  // Its place in a grid of four by four, moved by up to a third of the space between trees. trees.py has the same order.
+  vec2 grid = vec2(float(((i & 1) << 1) | ((i >> 2) & 1)), float((((i >> 1) & 1) << 1) | ((i >> 3) & 1))) - 1.5;
+  vec2 seed = spot.xy + vec2(float(i) * 7.0, float(i) * 3.0);
+  vec2 middle = centre + (grid + (vec2(hash(seed), hash(seed + 11.0)) - 0.5) * 0.66) * stand.y * 0.025;
+  int kinds = int(spot.w + 0.5);
+  int kind = hash(seed + 5.0) < float(kinds >> 6) / 8.0 ? (kinds >> 3) & 7 : kinds & 7;
+  float size = spot.z * 0.1 * (0.68 + 0.32 * hash(seed + 9.0)) * mix(0.3, 1.0, shown) * (1.0 + 0.1 * fewer + 0.15 * fewest);
+  tree(kind, middle, size, seed, corner, (1.0 + 0.8 * fewer) * (1.0 + 0.9 * fewest));
 }`;
 
 export const TREE_FRAGMENT = `${HEADER}${GROUND}${LIGHT}

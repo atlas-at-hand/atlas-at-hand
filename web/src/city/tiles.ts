@@ -3,7 +3,11 @@
 import earcut from 'earcut';
 import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './materials';
 
-const VERSION = 1;
+/** The version of tiles, and of tiles with stands of closed woods. */
+const [VERSION, STANDS_VERSION] = [1, 2];
+/** What a tree looks like, by the number a tile stores: buildings.TREES in the pipeline has the same names in the same order. */
+export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch'] as const;
+export const TREE = Object.fromEntries(TREE_KINDS.map((name, i) => [name, i])) as Record<(typeof TREE_KINDS)[number], number>;
 const [HIP, RING, MANSARD] = [1, 2, 3];
 
 /** The looks of a kind of house: what its walls are made of, how far its windows and floors are apart, and its colours. */
@@ -164,6 +168,8 @@ const STYLES: Style[] = [
 export const WALL_STRIDE = 24;
 export const ROOF_STRIDE = 20;
 export const TREE_STRIDE = 12;
+/** Bytes of a stand of 16 trees in a closed wood. */
+export const STAND_STRIDE = 16;
 export const BLOCK_STRIDE = 32;
 /** Roof corners that 16-bit indices reach. A group with more is cut into parts. */
 export const MOST_CORNERS = 65_536;
@@ -180,6 +186,8 @@ export interface Houses {
 export interface TileMesh {
   groups: Houses[];
   trees: ArrayBuffer;
+  /** Stands of closed woods, as atlas/derivations/city/buildings.py describes them. */
+  stands: ArrayBuffer;
 }
 
 /**
@@ -229,12 +237,12 @@ export function inset(ring: readonly Flat[], by: number): Flat[] {
   });
 }
 
-/** Each house of the unpacked file, with its rings and the number of its age in AGES. Returns the file's trees. */
-function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age: number) => void): ArrayBuffer {
+/** Each house of the unpacked file, with its rings and the number of its age in AGES. Returns the file's trees and stands. */
+function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age: number) => void): { trees: ArrayBuffer; stands: ArrayBuffer } {
   const data = new Int16Array(file);
-  if (data[0] !== VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION}`);
-  const [houses, trees] = [data[1]! + 32_768 * data[3]!, data[2]!];
-  let at = 4;
+  if (data[0] !== VERSION && data[0] !== STANDS_VERSION) throw new Error(`a city tile has version ${data[0]}, and this page reads ${VERSION} and ${STANDS_VERSION}`);
+  const [houses, trees, stands] = [data[1]! + 32_768 * data[3]!, data[2]!, data[0] === STANDS_VERSION ? data[4]! : 0];
+  let at = data[0] === STANDS_VERSION ? 5 : 4;
   for (let i = 0; i < houses; i++) {
     const [first, points, courts, seed, foot, ground, eaves, rise, slope, from, to] = data.subarray(at, at + 11) as unknown as number[];
     at += 11;
@@ -244,7 +252,8 @@ function eachHouse(file: ArrayBuffer, visit: (rings: Flat[][], house: House, age
     const age = AGES.findIndex((end) => to! <= end);
     visit(rings, { style: STYLES[first! & 255]!, roof: first! >> 8, seed: seed!, foot: foot!, low: ground! + eaves!, rise: rise!, slope: slope!, from: from!, to: to! }, age < 0 ? AGES.length - 1 : age);
   }
-  return file.slice(at * 2, at * 2 + trees * TREE_STRIDE);
+  const standsAt = at * 2 + trees * TREE_STRIDE;
+  return { trees: file.slice(at * 2, standsAt), stands: file.slice(standsAt, standsAt + stands * STAND_STRIDE) };
 }
 
 /** Houses by age, as walls, roofs and their corners. A group whose roofs would have more than MOST_CORNERS corners goes on in another one of the same age. */
@@ -276,8 +285,8 @@ function shapesByAge() {
 /** `file` is the unpacked file. */
 export function readTile(file: ArrayBuffer): TileMesh {
   const groups = shapesByAge();
-  const trees = eachHouse(file, (rings, house, age) => groups.add(rings, house, age));
-  return { groups: groups.done(), trees };
+  const { trees, stands } = eachHouse(file, (rings, house, age) => groups.add(rings, house, age));
+  return { groups: groups.done(), trees, stands };
 }
 
 /**

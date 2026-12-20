@@ -14,6 +14,11 @@ from atlas.derivations.city.buildings import TREES, Building
 CELL = 12.0
 # The trees of the country around the Mediterranean.
 SOUTHERN = {"round": 0.62, "olive": 0.24, "pine": 0.08, "cypress": 0.06}
+# Of Sweden and Finland: spruce and Scots pine, with birch, which also grows at the edges of woods (Woods.close).
+NORDIC = {"spruce": 0.45, "scots": 0.35, "birch": 0.2}
+# Of Denmark: woods of beech and oak (drawn round), with some birch. Spruce was planted from 1800 on. A kind with a year
+# after its name stands from that year on, and a broad-leaved tree stands in its place before.
+DANISH = {"round": 0.8, "birch": 0.06, "spruce 1800": 0.14}
 
 
 class Built:
@@ -39,6 +44,10 @@ class Built:
             at = max(at, b)
         return best
 
+    def taken(self, x: float, y: float, start: int, end: int) -> bool:
+        """Whether anything stands near there in some of these years."""
+        return any(a < end and start < b for a, b in self.spans.get((int((x + place.HALF) // CELL), int((y + place.HALF) // CELL)), ()))
+
 
 def scatter(shape, count: int, rng: np.random.Generator) -> np.ndarray:
     x0, y0, x1, y1 = shape.bounds
@@ -52,14 +61,16 @@ class Planting:
     def __init__(self, water, buildings: list[Building], seed: int = 7):
         self.rng = np.random.default_rng(seed)
         self.built = Built(buildings)
-        self.water = shapely.prepared.prep(water.buffer(3))
+        self.water = water.buffer(3)
+        shapely.prepare(self.water)
         self.rows: list[tuple] = []
 
     def add(self, x: float, y: float, height: float, kind: str, start: int, end: int) -> None:
         if max(abs(x), abs(y)) > place.HALF * 0.97 or self.water.contains(shapely.Point(x, y)):
             return
-        if span := self.built.free(x, y, start, end):
-            self.rows.append((round(x, 1), round(y, 1), round(height, 1), TREES[kind], *span))
+        for name, first, last in in_years(kind, start, end, self.rng):
+            if span := self.built.free(x, y, first, last):
+                self.rows.append((round(x, 1), round(y, 1), round(height, 1), TREES[name], *span))
 
     def parks(self, green: list, kinds: dict[str, float]) -> None:
         """Today's parks and woods, each with its square metres per tree."""
@@ -90,3 +101,96 @@ class Planting:
 
     def all(self) -> np.ndarray:
         return np.array(self.rows, float) if self.rows else np.empty((0, 6))
+
+
+def in_years(kind: str, start: int, end: int, rng: np.random.Generator) -> list[tuple[str, int, int]]:
+    """A kind named with the year it was first planted, as "spruce 1800", is a broad-leaved tree until a few decades
+    after that year."""
+    name, _, since = kind.partition(" ")
+    if not since or start >= int(since):
+        return [(name, start, end)]
+    change = int(since) + int(rng.integers(0, 80))
+    return [(k, a, b) for k, a, b in (("round", start, min(end, change)), (name, change + 5, end)) if b - a >= 5]
+
+
+# Trees along each side of a stand, and the order in which the map draws them: the first stands alone far away, the
+# first four close by, and all sixteen up close. web/src/city/cityShaders.ts has the same order.
+STAND = 4
+ORDER = np.array([((i & 1) << 1 | (i >> 2) & 1, ((i >> 1) & 1) << 1 | (i >> 3) & 1) for i in range(STAND * STAND)], float) - (STAND - 1) / 2
+
+
+class Woods:
+    """Closed woods, as stands of 16 trees, each tree `spacing` square metres. A tile stores a stand as one row, and the
+    map draws its trees in full close by, a quarter of them further away and one of them beyond (web/src/gl/cityLayer.ts),
+    so a wood of hundreds of trees a hectare costs a sixteenth of the bytes. A city opts in by giving a Woods to the
+    planting of its `forests` (st_petersburg/trees.py) and `woods.stands()` to buildings.write.
+    """
+
+    def __init__(self, spacing: float = 40.0):
+        self.side = STAND * float(np.sqrt(spacing))
+        self.rows: list[tuple] = []
+
+    def close(self, planting: Planting, shape, kinds: dict[str, float], start: int, last: int, height: tuple[float, float] = (15, 25)) -> None:
+        """Fill `shape` with stands of trees of `kinds`, which stand from `start` and are cut down in the decades around
+        `last`. Birch grows at the edges where the kinds have it. Trees that would stand in the water or on a house in
+        their years are left out of their stand, and a stand is cleared once houses stand at its middle."""
+        rng, side = planting.rng, self.side
+        x0, y0, x1, y1 = shape.bounds
+        shift = rng.uniform(0, side, 2)
+        xs, ys = np.meshgrid(np.arange(x0 - shift[0], x1 + side, side), np.arange(y0 - shift[1], y1 + side, side))
+        middles = np.column_stack([xs.ravel(), ys.ravel()])
+        middles = middles[shapely.intersects_xy(shape.buffer(side * 0.75), middles[:, 0], middles[:, 1])]
+        if not len(middles):
+            return
+        trees = middles[:, None, :] + ORDER[None, :, :] * (side / STAND)
+        flat = trees.reshape(-1, 2)
+        inside = shapely.contains_xy(shape, flat[:, 0], flat[:, 1]) & ~shapely.contains_xy(planting.water, flat[:, 0], flat[:, 1])
+        inside &= np.abs(flat).max(axis=1) < place.HALF * 0.97
+        inside = inside.reshape(len(middles), -1)
+        names = list(kinds)
+        shares = np.array(list(kinds.values()), float)
+        shares /= shares.sum()
+        edge = shapely.distance(shape.boundary, shapely.points(middles)) < side * 1.2
+        birch = next((n for n in names if n.partition(" ")[0] == "birch"), None)
+        for (x, y), kept, near_edge in zip(middles, inside, edge, strict=True):
+            if not kept.any():
+                continue
+            first, second = rng.choice(names, 2, p=shares)
+            eighths = int(rng.integers(0, 5))
+            if near_edge and birch:
+                second, eighths = birch, int(rng.integers(3, 7))
+            end = min(last + int(rng.integers(-40, 90)), place.NOW)
+            size = float(rng.uniform(*height))
+            for a, b, (kind_a, kind_b) in _spans(first, second, start, end, rng):
+                # A stand is cleared when houses come to its middle.
+                if not (free := planting.built.free(float(x), float(y), a, b)):
+                    continue
+                a, b = free
+                mask = 0
+                for i in np.flatnonzero(kept):
+                    if planting.built.taken(*trees_at(x, y, i, side), a, b):
+                        continue
+                    mask |= 1 << int(i)
+                if mask:
+                    self.rows.append((round(float(x), 1), round(float(y), 1), round(size, 1), TREES[kind_a] + 8 * TREES[kind_b] + 64 * eighths, mask, round(side, 1), a, b))
+
+    def stands(self) -> np.ndarray:
+        """Rows of x, y, height, kinds, which trees stand, side, from, to (buildings.write)."""
+        return np.array(self.rows, float) if self.rows else np.empty((0, 8))
+
+
+def trees_at(x: float, y: float, i: int, side: float) -> tuple[float, float]:
+    """Where the `i`th tree of a stand stands, before the map moves it by up to a third of the space between trees."""
+    return x + ORDER[i, 0] * side / STAND, y + ORDER[i, 1] * side / STAND
+
+
+def _spans(first: str, second: str, start: int, end: int, rng: np.random.Generator) -> list[tuple[int, int, tuple[str, str]]]:
+    """The years of a stand, split where a kind of it is first planted (in_years)."""
+    a, b = in_years(first, start, end, rng), in_years(second, start, end, rng)
+    cuts = sorted({start, end, *(y for _, y0, y1 in a + b for y in (y0, y1))})
+    out = []
+    for lo, hi in zip(cuts, cuts[1:], strict=False):
+        names = [next((k for k, y0, y1 in spans if y0 <= lo and hi <= y1), None) for spans in (a, b)]
+        if hi - lo >= 5 and names[0] and names[1]:
+            out.append((lo, hi, (names[0], names[1])))
+    return out
