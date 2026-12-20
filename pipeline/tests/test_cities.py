@@ -112,8 +112,6 @@ def test_every_landmark_has_what_the_page_needs(each):
 
 def test_the_parts_of_a_landmark_lie_near_it(each):
     # Towers, spires, domes, porches and paths are [latitude, longitude]. Written in metres they stand thousands of km away.
-    if each.id == "uppsala":
-        pytest.skip("the Gustavianum and the Celsius House give their parts in metres until Uppsala's own fix merges")
     for e in place.content("landmarks"):
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             if shape["kind"] == "bastions" and "trace" not in shape:
