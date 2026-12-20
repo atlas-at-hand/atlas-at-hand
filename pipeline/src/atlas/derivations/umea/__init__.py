@@ -19,6 +19,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
+from atlas.derivations.city import fields as farmed
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.moscow import _walls
@@ -90,6 +91,8 @@ def _umea(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     drawing = ThreadPoolExecutor(1)
     earlier = drawing.submit(shores.write, folder, ages)
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], fields)
+    # The villages' fields of each age, from today's farmland around them (city/fields.py).
+    farmland = farmed.write(folder, geography, fields)
 
     heights = level(surface, bare, water)
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -151,7 +154,7 @@ def _umea(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": True, "shores": earlier.result(),
+        "names": NAMES, "sea": True, "shores": earlier.result(), "fields": farmland,
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water), *new, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }

@@ -8,7 +8,10 @@ export default {
     return {
       // Pine and spruce forest on the moraine, with fields and meadows on the old sea bed along the river from the Iron Age on,
       // which grew until the 19th century and gave way to the suburbs in the 20th.
-      tilled: between([[-999, 0.02], [0, 0.06], [600, 0.15], [1300, 0.3], [1700, 0.4], [1900, 0.45], [1950, 0.32], [1990, 0.18]], year),
+      // The share of the villages' fields under barley and potatoes rather than hay, which fed the cattle through the winter.
+      tilled: between([[-999, 0.15], [1300, 0.25], [1700, 0.3], [1900, 0.4], [1950, 0.35], [1990, 0.3]], year),
+      // Strips of the open fields until laga skifte enclosed them, in Västerbotten from about 1820 to 1880.
+      strips: 1 - smooth(1820, 1880, year),
       wild: 1 - smooth(1300, 1850, year) * 0.25 - smooth(1900, 1990, year) * 0.35,
       modern,
       // Reeds and wet meadow on the flats that the rising land leaves by the river's mouth, mowed for hay.
@@ -29,6 +32,7 @@ export default {
   yardsAround: [142, 1946, 150, 900],
   paved: [0, 0, -2, -1],
   green: 1,
+  fields: 1,
   // Grey boards and red tiles, then sheet iron painted red, black and green, and grey concrete tiles today.
   roofs: [[0.46, 0.4, 0.36], [0.45, 0.43, 0.42]],
   wetland: [1.5, 3.5, 2_500, 13_000],
