@@ -78,7 +78,11 @@ export type Shape =
   | { kind: 'crossed'; width: number; depth: number; height: number; dome: number; top: number; domes?: number; minaret?: number }
   | { kind: 'forum'; diameter: number; height: number }
   | { kind: 'spire'; diameter: number; height: number; cap: 'cone' | 'dome' | 'none'; tiled?: boolean; stone?: 'stone' | 'white' | 'concrete' | 'banded' | 'red'; galleries?: number; storey?: number }
-  /** `towers` are x, y, diameter and height, in the order of the walls between them. */
+  /**
+   * `towers` are x, y, diameter and height, in the order of the walls between them. x and y are metres east and north of the
+   * landmark's place, whatever its turn; `landmarks.yaml` gives them as latitude and longitude instead, and placed() in
+   * landmarks.py turns them into metres.
+   */
   | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
@@ -312,7 +316,10 @@ export type Shape =
   | { kind: 'dovecote'; diameter: number; height: number; turrets?: number }
   /** A minaret that stands alone. */
   | { kind: 'menar'; diameter: number; height: number; glaze?: Glaze }
-  /** A covered lane of the bazaar under a row of small domes, along `path` in metres from its place. */
+  /**
+   * A covered lane of the bazaar under a row of small domes, along `path` in metres east and north of its place. `landmarks.yaml`
+   * gives the path as latitudes and longitudes.
+   */
   | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
   /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
   | {
@@ -335,8 +342,9 @@ export type Shape =
   | { kind: 'tannery'; width: number; depth: number; rows: number; columns: number }
   /**
    * A building of St Petersburg on its outline of today, or on a rectangle `width` by `depth` where it is gone: plaster walls
-   * in a colour with white trim up to `height`, a roof of painted iron, and towers with spires (gilded unless their `skin` says otherwise) and domes. The `at` of a
-   * spire or a dome is in metres east and north of the landmark's place.
+   * in a colour with white trim up to `height`, a roof of painted iron, and towers with spires (gilded unless their `skin` says
+   * otherwise) and domes. Here the `at` of a spire, a dome or the portico is in metres east and north of the landmark's place,
+   * whatever its turn. In `landmarks.yaml` it is [latitude, longitude], and placed() in landmarks.py turns it into metres.
    */
   | {
       kind: 'facade'; height: number; width?: number; depth?: number;
@@ -348,8 +356,9 @@ export type Shape =
     }
   /**
    * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
-   * in metres east and north of its place. Their faces are of earth grown over with grass until the `stone` year of the nearest
-   * of its `faces`, then of brick, and of granite from its `granite` year where they look within 80 degrees of `toward`.
+   * in metres east and north of its place. In `landmarks.yaml` a `trace` and the `at` of a face are latitudes and longitudes.
+   * Their faces are of earth grown over with grass until the `stone` year of the nearest of its `faces`, then of brick, and of
+   * granite from its `granite` year where they look within 80 degrees of `toward`.
    */
   | {
       kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
