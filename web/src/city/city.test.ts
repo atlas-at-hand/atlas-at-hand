@@ -248,6 +248,16 @@ describe('shapes', () => {
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
+  it('stands the towers of a turned castle east and north of its place, where the pipeline put them', () => {
+    const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape: fort, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    const corners = Array.from({ length: out.count }, (_, i) => [0, 4].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+    expect(Math.min(...corners.map(([x]) => x!))).toBeGreaterThan(90);
+    expect(Math.min(...corners.map(([, y]) => y!))).toBeGreaterThan(-10);
+  });
+
   it('builds a keyhole tomb as high as its round mound, and trees on it once it is grown over', () => {
     const tomb = { kind: 'kofun', length: 207, diameter: 131, width: 87, height: 20, front: 12, tiers: 3 } as const;
     expect(highest(tomb)).toBeCloseTo(20, 0);
