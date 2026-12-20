@@ -73,16 +73,16 @@ function rings(out: Solids, parts: readonly (readonly Flat[])[], height: number,
   if (pitched) pitchedRoof(out, parts, top, pitched.roof, roof, wall, pitched.plain);
 }
 
-/** A tower that ends in a gilded needle: a square body up to `height`, a small dome, and the needle up to `top`. */
-function needle(out: Solids, x: number, y: number, low: number, side: number, height: number, top: number, wall: Surface): void {
+/** A tower that ends in a needle, gilded unless `skin` is another: a square body up to `height`, a small dome, and the needle up to `top`. */
+function needle(out: Solids, x: number, y: number, low: number, side: number, height: number, top: number, wall: Surface, skin = SKINS.gold): void {
   out.box(x, y, side, side, low, height, patterned(wall, MATERIAL.windows, side / 3, 4.5), null);
   out.box(x, y, side + 0.8, side + 0.8, height, height + 0.8, TRIM);
   // An octagonal stage with columns, a gilded dome on it, and the needle.
   const stage = Math.min(side * 0.9, (top - height) * 0.18);
   out.round(x, y, height + 0.8, height + 0.8 + stage, side * 0.4, side * 0.38, patterned(wall, MATERIAL.colonnade, 1.6, stage), 8);
   const base = height + 0.8 + stage;
-  out.dome(x, y, base, side * 0.4, side * 0.35, SKINS.gold, { sides: 8, rings: 3 });
-  out.round(x, y, base + side * 0.3, top, side * 0.16, 0.05, SKINS.gold, 8);
+  out.dome(x, y, base, side * 0.4, side * 0.35, skin, { sides: 8, rings: 3 });
+  out.round(x, y, base + side * 0.3, top, side * 0.16, 0.05, skin, 8);
 }
 
 /** A drum with windows, a dome, a lantern and a cross, up to `top`. Columns stand around the drum where it has them. */
@@ -151,7 +151,7 @@ export function facade(out: Solids, shape: Of<'facade'>, look: Look, { at, turn,
   }
   if (look === 'ruin') return;
   // Spires, domes and the porch are in metres east and north of the landmark's place.
-  for (const { at: [x, y], side, height: high, top } of shape.spires ?? []) needle(out, x, y, height - 2, side, high, top, PLASTER[shape.colour]);
+  for (const { at: [x, y], side, height: high, top, skin } of shape.spires ?? []) needle(out, x, y, height - 2, side, high, top, PLASTER[shape.colour], SKINS[skin ?? 'gold']);
   for (const { at: [x, y], diameter, top, surface } of shape.domes ?? []) dome(out, x, y, height + 0.7, diameter, top, SKINS[surface ?? 'gold'], PLASTER[shape.colour]);
   if (shape.portico) {
     const { at: [x, y], width, columns, turn: facing } = shape.portico;

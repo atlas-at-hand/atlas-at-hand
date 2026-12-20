@@ -351,6 +351,12 @@ export const CITIES = [
     id: 'uppsala', lat: 59.877, lon: 17.635, reach: 13_000,
     home: { lat: 59.8520, lon: 17.6400, height: 3_000, tilt: 58, heading: 335 },
   },
+  {
+    // From over the town south of the castle lake, north to Frederiksborg Castle on its islands with the baroque garden
+    // behind it and Gribskov beyond.
+    id: 'hillerod', lat: 55.932, lon: 12.306, reach: 13_000,
+    home: { lat: 55.9230, lon: 12.2990, height: 2_600, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -323,6 +323,11 @@ NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
 # of the Baltic in 1000 BCE. The plain lies 5 to 20 m up, and the ridge of Uppsalaåsen about 30 to 45 m.
 UPPSALA = City("uppsala", 59.8770, 17.6350)
 
+# Between Frederiksborg Castle and the market town at its gate, so that the castle on its islands, the baroque garden and
+# the old town lie on the finer ground in the middle, and Fredensborg Palace by Esrum Lake 8 km to the north-east,
+# Gribskov, Store Dyrehave, the east end of Arresø and Allerød on the rest. The land lies 20 to 70 m up.
+HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
