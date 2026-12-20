@@ -110,6 +110,30 @@ def test_every_landmark_has_what_the_page_needs(each):
     assert len(land) == sum(len(m["phases"]) for m in made)
 
 
+def test_the_parts_of_a_landmark_lie_near_it(each):
+    # Towers, spires, domes, porches and paths are [latitude, longitude]. Written in metres they stand thousands of km away.
+    if each.id == "uppsala":
+        pytest.skip("the Gustavianum and the Celsius House give their parts in metres until Uppsala's own fix merges")
+    for e in place.content("landmarks"):
+        for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
+            if shape["kind"] == "bastions" and "trace" not in shape:
+                continue
+            if "at" in e:
+                landmarks.placed(shape, *place.spot(e["at"]), of=e["id"])
+            else:
+                # Without the outline from OpenStreetMap the place is unknown here, but the parts must lie on the city's
+                # ground. placed() checks the distance from the place when the city is derived.
+                landmarks.placed(shape, 0, 0, of=e["id"], near=place.HALF * 2**0.5)
+
+
+def test_a_part_written_in_metres_raises():
+    shape = {"kind": "fort", "wall": 8, "towers": [[-42, -42, 10, 11], [42, -42, 10, 11], [42, 42, 10, 11]]}
+    with pytest.raises(ValueError, match="camp: a part of its fort lies"):
+        landmarks.placed(shape, 0, 0, of="camp")
+    near = {**shape, "towers": [[place.ROME.lat + dy, place.ROME.lon + dx, 10, 11] for dy, dx in ((0, 0), (0.001, 0), (0, 0.001))]}
+    assert landmarks.reach(landmarks.placed(near, 0, 0)) == pytest.approx(111, abs=1)
+
+
 def test_phases_may_not_overlap():
     wrong = {**LANDMARKS[0], "phases": [[80, 1349, "whole"], [1300, "now", "ruin"]]}
     with pytest.raises(ValueError, match="overlap"):

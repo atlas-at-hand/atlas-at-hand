@@ -67,13 +67,17 @@ const WALLS: Record<string, Surface> = {
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
+/** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions']);
+
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
   for (const phase of landmark.phases) {
     out.shown(phase.from, phase.to);
+    const shape = phase.shape ?? landmark.shape;
     const { at: [x, y, z], turn } = landmark;
-    out.at({ x, y, z, turn });
-    draw(out, phase.shape ?? landmark.shape, phase, landmark);
+    out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
+    draw(out, shape, phase, landmark);
   }
 }
 
