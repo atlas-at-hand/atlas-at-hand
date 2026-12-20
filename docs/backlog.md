@@ -1,0 +1,33 @@
+# Backlog
+
+Everything that is wanted and not yet done, the most important first. `docs/plan-stories-cities-routes.md` holds the reasons and the way of working, and `docs/spec.md` what each layer must be able to say. Add a line here for every new wish, and delete it once it is on atlasathand.com.
+
+Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn after those, and 4 is far off. The owner chose the four kinds of content (cities, routes, battles, events) and their order. Where an item's place is a suggestion that the owner has not confirmed, it says so.
+
+## Priority 1: now
+
+- [ ] **Roman roads for as long as they were used.** A road goes when it was grown over, given up, or replaced by a larger one, and not when Rome fell. On the branch `road-lifetimes`.
+- [ ] **Publish a release** with the Roman roads. Needs a computer with the Cloudflare token and the full data.
+- [ ] **Slim the old releases** to free about 6.5 GB (`atlas thin`, in the skill `release`). After the release above, with the owner's yes to the numbers.
+
+## Priority 2: the content
+
+1. [ ] **The 500 most iconic cities,** each with its history. 70 exist. First step: a list of 500 for the owner to approve.
+2. [ ] **All trade routes and roads in history.** After the Roman roads: Viabundus (northern Europe, 1350 to 1650), then the Silk Road, the Indian Ocean, the Sahara and others.
+3. [ ] **Every battle, siege and sea battle as its own sequence,** like Lützen and Waterloo. World at War lists 5,617, and 15 have a site of their own. First step: one player in the atlas for battles and events, then those 15.
+4. [ ] **Events,** a new category played out like a battle: the Ides of March, the Peasants' Revolt, the flight of the French king and queen, Jack the Ripper, Pompeii and more. The Ides of March in 3D Rome comes first, since the city is there.
+5. [ ] **Human groups and migrations from 20,000 BCE.** Today peoples begin in 3000 BCE, with World at War. Before that the map needs the groups known from archaeology and genetics, how people spread into the Americas, northern Europe after the ice and the Pacific, and how farming and languages moved. What is inferred looks different from what is written down. *Suggested place.*
+6. [ ] **Rivers and other physical geography as they changed over the millennia.** Today rivers begin in 3000 BCE, nearly all on their modern courses. The map should show older courses, deltas that grew, lakes that came and went, such as those dammed by ice, and rivers on land that the sea has since covered. Coasts, ice, the green Sahara, dams and some shrunken lakes change already. *Suggested place.*
+
+## Priority 3: open to everyone
+
+- [ ] **A draft mark** on content that nobody has checked, with a link to correct it.
+- [ ] **Corrections with a source:** a form from the map, previews for pull requests from outside, a guide to running the site, and reviewers for regions.
+- [ ] **Editing directly in the app.** Every change needs a source, and its reason and source are kept with it.
+- [ ] **No patches missing in the roads and streets of cities.** Go through the cities that exist and estimate what is missing, and show each street for as long as it was used. The rule holds for new cities already.
+- [ ] **A call for contributors,** once the above works.
+- [ ] **More free storage** before paying: Zenodo and GitHub Releases for source files and old releases, and an application to Cloudflare's Project Alexandria.
+
+## Priority 4: the end goal
+
+- [ ] **Every editor argues the case for a change with a language model,** long after everything else here.

@@ -30,6 +30,8 @@ Battles and events are both **stories**: places, people and units that move thro
 
 ## Order of work
 
+What is left to do, with priorities, is in `docs/backlog.md`. The steps below are how the first parts build on each other.
+
 1. **Releases share unchanged files**, so that the free storage lasts.
 2. **Roman roads** on the map.
 3. **The story player**, with the Ides of March in 3D Rome as the first event.
