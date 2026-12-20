@@ -671,6 +671,9 @@ export interface CityIndex {
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */
   cover_half?: string;
   land_half?: string;
+  /** The fields of each age, for a city whose ground places its fields by them (atlas/derivations/city/fields.py), and its copy at half size. */
+  fields?: string;
+  fields_half?: string;
   /** Heights are stored in steps of this many metres above `low`. */
   step: number;
   low: number;
