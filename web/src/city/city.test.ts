@@ -277,6 +277,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
   });
 
+  it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
+    const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
+    const corners = (shape: Shape, turn: number) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 4].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)) as [number, number]);
+    };
+    const round = corners(fort, 90);
+    expect(Math.min(...round.map(([x]) => x))).toBeGreaterThan(90);
+    expect(Math.min(...round.map(([, y]) => y))).toBeGreaterThan(-10);
+    // Walls that run north-east and north-west turn a square tower 10 m across by 45 degrees, so it reaches 7.07 m west of its
+    // middle instead of 5, whatever the landmark's turn.
+    const side = 40 / 2 ** 0.5;
+    const diamond: Shape = { kind: 'fort', wall: 8, square: true, towers: [[100, 0, 10, 20], [100 + side, side, 10, 20], [100, 2 * side, 10, 20], [100 - side, side, 10, 20]] };
+    const first = corners(diamond, 0).filter(([x, y]) => Math.hypot(x - 100, y) < 12);
+    expect(Math.min(...first.map(([x]) => x))).toBeCloseTo(100 - 50 ** 0.5, 1);
+    expect(Math.min(...first.map(([, y]) => y))).toBeCloseTo(-(50 ** 0.5), 1);
+  });
+
   it('builds a keyhole tomb as high as its round mound, and trees on it once it is grown over', () => {
     const tomb = { kind: 'kofun', length: 207, diameter: 131, width: 87, height: 20, front: 12, tiers: 3 } as const;
     expect(highest(tomb)).toBeCloseTo(20, 0);
