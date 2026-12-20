@@ -317,6 +317,11 @@ LOS_ANGELES = City("los_angeles", 34.0500, -118.2400, first=1000, base=80.0)
 # natural levee by the river lies 2 to 4 m above the sea, and the drained back swamp behind it down to 3 m below.
 NEW_ORLEANS = City("new_orleans", 29.9600, -90.0600, first=1500)
 
+# Between Frederiksborg Castle and the market town at its gate, so that the castle on its islands, the baroque garden and
+# the old town lie on the finer ground in the middle, and Fredensborg Palace by Esrum Lake 8 km to the north-east,
+# Gribskov, Store Dyrehave, the east end of Arresø and Allerød on the rest. The land lies 20 to 70 m up.
+HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

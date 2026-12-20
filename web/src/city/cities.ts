@@ -346,6 +346,12 @@ export const CITIES = [
     id: 'new_orleans', lat: 29.96, lon: -90.06, reach: 13_000,
     home: { lat: 29.9500, lon: -90.0560, height: 2_800, tilt: 58, heading: 315 },
   },
+  {
+    // From over the town south of the castle lake, north to Frederiksborg Castle on its islands with the baroque garden
+    // behind it and Gribskov beyond.
+    id: 'hillerod', lat: 55.932, lon: 12.306, reach: 13_000,
+    home: { lat: 55.9230, lon: 12.2990, height: 2_600, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

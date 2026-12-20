@@ -1,0 +1,265 @@
+# The ground of Hillerød's story: the growth of the town at the castle's gate and of the towns around it, the villages,
+# the old forests, the gardens and the waters made since. Places are [latitude, longitude]. Everything here is drawn by
+# hand from today's streets of OpenStreetMap and the cited articles, and is approximate: the edges of the towns to some
+# hundred metres, the villages' sizes and the edges of the old forests more roughly still.
+
+# The town at the castle's gate, where footbridges count as old (st_petersburg/bridges.py).
+old: [[55.9365, 12.2940], [55.9362, 12.3035], [55.9315, 12.3085], [55.9280, 12.3075], [55.9270, 12.3010], [55.9300, 12.2955]]
+
+# Parts of the towns where most of today's houses without a year of their own are of some years: [from, until, share].
+# The rest of the shares is 1960 to 2020. Elsewhere a house's floors, its use and satellites give it a year (modern.py).
+eras:
+  # The streets at the castle's gate, burned in 1834 and built again in brick.
+  - area: [[55.9340, 12.2950], [55.9335, 12.2985], [55.9305, 12.3030], [55.9310, 12.3070], [55.9290, 12.3075], [55.9280, 12.3040], [55.9285, 12.3000], [55.9310, 12.2960]]
+    years: [[1735, 1834, 0.06], [1835, 1870, 0.32], [1870, 1914, 0.3], [1914, 1960, 0.14]]
+  # Nyhuse along Frederiksværksgade, west of the castle.
+  - area: [[55.9370, 12.2890], [55.9362, 12.2975], [55.9342, 12.2978], [55.9345, 12.2890]]
+    years: [[1800, 1870, 0.25], [1870, 1914, 0.35], [1914, 1960, 0.2]]
+  # The quarter between the market and the station.
+  - area: [[55.9305, 12.3060], [55.9300, 12.3125], [55.9262, 12.3125], [55.9265, 12.3060]]
+    years: [[1865, 1914, 0.45], [1914, 1960, 0.3]]
+  # The village of Fredensborg at the palace's gate.
+  - area: [[55.9815, 12.3905], [55.9810, 12.4010], [55.9780, 12.4015], [55.9782, 12.3910]]
+    years: [[1730, 1800, 0.15], [1800, 1900, 0.4], [1900, 1960, 0.2]]
+  # The old market town of Slangerup around its church.
+  - area: [[55.8490, 12.1660], [55.8490, 12.1760], [55.8430, 12.1770], [55.8430, 12.1660]]
+    years: [[1700, 1850, 0.2], [1850, 1914, 0.35], [1914, 1960, 0.2]]
+
+# The built-up ground of the towns by each year, every one holding those before it (city/lots.py). Houses before today's
+# stand along today's streets inside them (hillerod/fabric.py). Edges after the first are warped by some 180 metres.
+growth:
+  # Slangerup, a market town of the Middle Ages, around its church. Its houses before 1600 are its village's (`villages`).
+  - year: 1600
+    circles:
+      - {at: [55.8460, 12.1715], radius: 180}
+  # The first houses along Slotsgade, from the castle's bridge to the market, after the twelve farms of the rescript of 1606.
+  - year: 1610
+    areas:
+      - [[55.9334, 12.2966], [55.9331, 12.2983], [55.9301, 12.3027], [55.9298, 12.3042], [55.9290, 12.3040], [55.9292, 12.3018], [55.9322, 12.2968]]
+  # The small town of the courtiers, craftsmen and innkeepers, with Helsingørsgade and Slangerupgade.
+  - year: 1700
+    areas:
+      - [[55.9350, 12.2950], [55.9338, 12.2972], [55.9310, 12.3025], [55.9305, 12.3055], [55.9312, 12.3075], [55.9300, 12.3080], [55.9285, 12.3060],
+         [55.9283, 12.3030], [55.9288, 12.3005], [55.9300, 12.2985], [55.9318, 12.2960], [55.9335, 12.2945]]
+    circles:
+      - {at: [55.8460, 12.1715], radius: 260}
+  # Fredensborg, the village that grew at the gate of the new palace.
+  - year: 1730
+    circles:
+      - {at: [55.9800, 12.3962], radius: 170}
+  - year: 1800
+    areas:
+      - [[55.9360, 12.2925], [55.9348, 12.2975], [55.9315, 12.3030], [55.9320, 12.3080], [55.9333, 12.3093], [55.9322, 12.3103], [55.9295, 12.3095],
+         [55.9278, 12.3070], [55.9272, 12.3030], [55.9280, 12.2990], [55.9295, 12.2965], [55.9315, 12.2940], [55.9340, 12.2925]]
+    circles:
+      - {at: [55.9800, 12.3962], radius: 230}
+  # Nyhuse, the new houses along Frederiksværksgade west of the castle.
+  - year: 1840
+    areas:
+      - [[55.9368, 12.2880], [55.9362, 12.2970], [55.9345, 12.2975], [55.9342, 12.2880]]
+  # The quarter towards the station of 1864.
+  - year: 1875
+    areas:
+      - [[55.9305, 12.3060], [55.9300, 12.3125], [55.9262, 12.3125], [55.9262, 12.3060]]
+    circles:
+      - {at: [55.9795, 12.3960], radius: 330}
+      - {at: [55.8460, 12.1715], radius: 340}
+  - year: 1900
+    areas:
+      - [[55.9375, 12.2880], [55.9368, 12.2960], [55.9348, 12.3080], [55.9345, 12.3135], [55.9300, 12.3145], [55.9255, 12.3125], [55.9238, 12.3050],
+         [55.9250, 12.2950], [55.9290, 12.2900], [55.9330, 12.2870]]
+    circles:
+      - {at: [55.9790, 12.3960], radius: 420}
+      - {at: [56.0225, 12.1985], radius: 260}
+      - {at: [55.8700, 12.3555], radius: 260}
+      - {at: [55.8445, 12.4300], radius: 300}
+  - year: 1925
+    areas:
+      - [[55.9395, 12.2840], [55.9393, 12.2950], [55.9365, 12.3080], [55.9372, 12.3170], [55.9330, 12.3175], [55.9280, 12.3150], [55.9235, 12.3130],
+         [55.9220, 12.3060], [55.9228, 12.2930], [55.9270, 12.2860], [55.9340, 12.2830]]
+    circles:
+      - {at: [55.9785, 12.3965], radius: 520}
+      - {at: [56.0225, 12.1985], radius: 380}
+      - {at: [55.8700, 12.3555], radius: 400}
+      - {at: [55.8445, 12.4300], radius: 450}
+      - {at: [55.8460, 12.1715], radius: 420}
+  # Hillerød before the commuters' suburbs of the 1960s.
+  - year: 1950
+    areas:
+      - [[55.9425, 12.2770], [55.9420, 12.2950], [55.9390, 12.3100], [55.9400, 12.3240], [55.9360, 12.3290], [55.9320, 12.3220], [55.9285, 12.3160],
+         [55.9235, 12.3140], [55.9195, 12.3080], [55.9200, 12.2900], [55.9260, 12.2800], [55.9350, 12.2755]]
+      - [[55.9840, 12.3880], [55.9830, 12.4050], [55.9770, 12.4100], [55.9730, 12.4000], [55.9760, 12.3900]]
+    circles:
+      - {at: [56.0225, 12.1985], radius: 550}
+      - {at: [55.8700, 12.3555], radius: 650}
+      - {at: [55.8445, 12.4300], radius: 700}
+      - {at: [55.8460, 12.1715], radius: 520}
+
+# Along the roads out of town, houses stood here and there from the year at the road's start to the year at its end.
+ribbons:
+  - name: Helsingørsgade, the road to Fredensborg and Helsingør
+    from: 1750
+    to: 1900
+    points: [[55.9300, 12.3045], [55.9335, 12.3085], [55.9365, 12.3110], [55.9395, 12.3160], [55.9420, 12.3200]]
+  - name: Frederiksværksgade, the road west
+    from: 1760
+    to: 1910
+    points: [[55.9350, 12.2960], [55.9365, 12.2880], [55.9380, 12.2780], [55.9400, 12.2650]]
+  - name: Slangerupgade, the road to Slangerup
+    from: 1780
+    to: 1910
+    points: [[55.9295, 12.3000], [55.9270, 12.2950], [55.9230, 12.2880], [55.9180, 12.2800]]
+  - name: The road to Copenhagen
+    from: 1800
+    to: 1920
+    points: [[55.9290, 12.3060], [55.9260, 12.3100], [55.9225, 12.3120], [55.9180, 12.3130]]
+
+# Where fires burned the town. Its houses of timber end and are built again in brick.
+fires:
+  - {name: The fire of 1834, year: 1834, area: [[55.9338, 12.2965], [55.9330, 12.2990], [55.9305, 12.3030], [55.9308, 12.3068], [55.9290, 12.3070], [55.9282, 12.3035], [55.9288, 12.3005], [55.9312, 12.2965]]}
+
+# The villages of north Zealand laid out by rule (hillerod/fabric.py). `levels` is the share of their lots built on in each
+# year; the farms that moved out to their fields after the land reforms of about 1790 are today's (modern.py). `old` is
+# until when some of today's houses in a village without a year of their own may be old.
+villages:
+  # The village by the manor of Hillerødsholm, whose farms gave way to the castle and the town.
+  - {name: Slangerup, at: [55.8460, 12.1715], radius: 220, levels: [[1000, 0.4], [1150, 0.7], [1350, 0.9], [1550, 0.8], [1600, 0.3], [1620, 0]]}
+  - {name: Hillerød, at: [55.9300, 12.3010], radius: 220, levels: [[1000, 0.3], [1200, 0.6], [1400, 0.7], [1560, 0.6], [1610, 0.2], [1640, 0]]}
+  - {name: Ullerød, at: [55.9400, 12.2700], radius: 250, levels: &old [[1000, 0.5], [1150, 0.65], [1300, 0.85], [1380, 0.6], [1550, 0.8], [1660, 0.65], [1720, 0.8], [1790, 0.8], [1820, 0.5], [1880, 0.45], [1940, 0.3], [1965, 0]]}
+  - {name: Nødebo, at: [55.9765, 12.3455], radius: 260, levels: *old}
+  - {name: Gadevang, at: [55.9610, 12.2800], radius: 220, levels: *old}
+  - {name: Tjæreby, at: [55.9340, 12.2290], radius: 220, levels: *old}
+  - {name: Alsønderup, at: [55.9700, 12.2280], radius: 240, levels: *old}
+  - {name: Grønholt, at: [55.9455, 12.3860], radius: 240, levels: *old}
+  - {name: Lønholt, at: [55.9447, 12.4237], radius: 200, levels: *old}
+  - {name: Asminderød, at: [55.9682, 12.4090], radius: 260, levels: *old}
+  - {name: Endrup, at: [55.9955, 12.4010], radius: 200, levels: *old}
+  - {name: Karlebo, at: [55.9198, 12.4115], radius: 250, levels: *old}
+  - {name: Nivå, at: [55.9351, 12.5067], radius: 220, levels: *old}
+  - {name: Tikøb, at: [56.0185, 12.4540], radius: 240, levels: *old}
+  - {name: Nørre Herlev, at: [55.8890, 12.2745], radius: 250, levels: *old}
+  - {name: Hammersholt, at: [55.8935, 12.3285], radius: 220, levels: *old}
+  - {name: Kollerød, at: [55.8700, 12.2980], radius: 200, levels: *old}
+  - {name: Lillerød, at: [55.8735, 12.3455], radius: 260, levels: *old}
+  - {name: Blovstrød, at: [55.8660, 12.3880], radius: 240, levels: *old}
+  - {name: Bregnerød, at: [55.8335, 12.3700], radius: 200, levels: *old}
+  - {name: Vassingerød, at: [55.8355, 12.3205], radius: 200, levels: *old}
+  - {name: Uggeløse, at: [55.8370, 12.2650], radius: 260, levels: *old}
+  - {name: Lynge, at: [55.8435, 12.2815], radius: 240, levels: *old}
+  - {name: Uvelse, at: [55.8685, 12.2400], radius: 240, levels: *old}
+  - {name: Gørløse, at: [55.8855, 12.1965], radius: 250, levels: *old}
+  - {name: Jørlunde, at: [55.8305, 12.1690], radius: 230, levels: *old}
+  - {name: Græse, at: [55.8610, 12.1000], radius: 230, levels: *old}
+  - {name: Strø, at: [55.8945, 12.1510], radius: 230, levels: *old}
+  - {name: Skævinge, at: [55.9090, 12.1520], radius: 250, levels: *old}
+  - {name: Lille Lyngby, at: [55.9510, 12.1400], radius: 220, levels: *old}
+  - {name: Annisse, at: [55.9822, 12.1710], radius: 220, levels: *old}
+  - {name: Kagerup, at: [55.9973, 12.2629], radius: 200, levels: *old}
+  - {name: Mårum, at: [56.0250, 12.2800], radius: 240, levels: *old}
+  - {name: Nejlinge, at: [56.0283, 12.2220], radius: 200, levels: *old}
+  - {name: Laugø, at: [56.0388, 12.1805], radius: 200, levels: *old}
+  - {name: Helsinge, at: [56.0237, 12.1974], radius: 260, levels: *old}
+  - {name: Birkerød, at: [55.8408, 12.4295], radius: 260, levels: *old}
+  - {name: Bistrup, at: [55.8262, 12.4255], radius: 200, levels: *old}
+  - {name: Isterød, at: [55.8745, 12.4777], radius: 200, levels: *old}
+  - {name: Høsterkøb, at: [55.8588, 12.4843], radius: 200, levels: *old}
+
+# The railways, each with the year its line opened (hillerod/fabric.py gives each piece of track the year of the nearest).
+railways:
+  - name: The North Line from Copenhagen
+    from: 1864
+    points: [[55.8150, 12.4650], [55.8470, 12.4280], [55.8710, 12.3570], [55.8900, 12.3400], [55.9100, 12.3230], [55.9270, 12.3110]]
+  - name: The North Line to Fredensborg and Helsingør
+    from: 1864
+    points: [[55.9290, 12.3120], [55.9340, 12.3200], [55.9420, 12.3450], [55.9570, 12.3790], [55.9780, 12.4000], [55.9850, 12.4300], [56.0050, 12.5153]]
+  - name: The Gribskov line
+    from: 1880
+    points: [[55.9320, 12.3110], [55.9500, 12.3115], [55.9620, 12.3115], [55.9800, 12.2980], [55.9980, 12.2860], [56.0200, 12.3150], [56.0490, 12.3220]]
+  - name: The line from Kagerup to Helsinge
+    from: 1897
+    points: [[55.9980, 12.2860], [56.0100, 12.2500], [56.0200, 12.2150], [56.0280, 12.1950], [56.0490, 12.1750]]
+  - name: The Frederiksværk line
+    from: 1897
+    points: [[55.9250, 12.3100], [55.9100, 12.3060], [55.8950, 12.2700], [55.8880, 12.2300], [55.8870, 12.1980], [55.8980, 12.1800], [55.9100, 12.1500], [55.9170, 12.0980]]
+  - name: The Coast Line
+    from: 1897
+    points: [[55.8150, 12.5153], [55.9000, 12.5000], [55.9500, 12.5050], [56.0050, 12.5153]]
+
+# Roads between the villages outside the towns are no younger than this.
+country_roads: 1100
+
+fills: []
+
+# Waters of today that were dug or dammed later, with the year they first held water, by their names or ids on the map.
+dug:
+  # The meadows of Strødam, Solbjerg and Alsønderup, drained in the 19th century, made into lakes again in the 2000s.
+  - {name: Strødam Engsø, from: 2004, osm: [r4547983]}
+  - {name: Solbjerg Engsø, from: 2004, osm: [r2794953]}
+  - {name: Alsønderup Enge, from: 2004, osm: [r6158019]}
+  # Pits dug for gravel and clay. Their years are estimates.
+  - {name: Lynge Grusgrav, from: 1960, osm: [Lynge Grusgrav]}
+  - {name: Teglgårdssøen, from: 1750, osm: [r7514450]}
+  - {name: De Gamle Lergrave, from: 1870, osm: [De Gamle Lergrave]}
+  - {name: Lergraven, from: 1900, osm: [Lergraven]}
+
+# Ponds in gardens, fields and pits, which the land before did not have, and those that were there before.
+ponds: {from: 1790, smaller: 15000, natural: [Badstuedam, Ødam, Brededam]}
+
+lost: []
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The islands of Frederiksborg, from: 1560, to: now, area: [[55.9362, 12.2995], [55.9360, 12.3030], [55.9338, 12.3022], [55.9328, 12.2995], [55.9333, 12.2972], [55.9345, 12.2980]]}
+  - {name: Torvet, from: 1620, to: now, area: [[55.92975, 12.30280], [55.92965, 12.30400], [55.92925, 12.30395], [55.92935, 12.30275]]}
+  - {name: The forecourt of Fredensborg Palace, from: 1722, to: now, area: [[55.98200, 12.39380], [55.98175, 12.39560], [55.98110, 12.39530], [55.98135, 12.39360]]}
+
+# Gardens and parks with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The baroque garden of Frederiksborg, spread: 140, from: 1725, to: now, area: [[55.93702, 12.30042], [55.94052, 12.30392], [55.94008, 12.30548], [55.93658, 12.30198]]}
+  - {name: Indelukket, the park north of the castle, spread: 320, from: 1600, to: now, area: [[55.9372, 12.2930], [55.9425, 12.2935], [55.9440, 12.3000], [55.9405, 12.3030], [55.9372, 12.2990]]}
+  - {name: Fredensborg Palace Gardens, spread: 220, from: 1722, to: now, area: [[55.9815, 12.3870], [55.9850, 12.3815], [55.9930, 12.3830], [55.9935, 12.3890], [55.9870, 12.4020], [55.9820, 12.4030], [55.9805, 12.3950]]}
+
+# The lime trees along the axes of the palace gardens, as rows along each side.
+avenues:
+  - {name: The axis of the baroque garden, from: 1725, points: [[55.93700, 12.30110], [55.94020, 12.30430]]}
+  - {name: The main avenue of Fredensborg's garden, from: 1760, points: [[55.98250, 12.39600], [55.99000, 12.39000]]}
+  - {name: Slotsgade's lime trees at Fredensborg, from: 1730, points: [[55.98110, 12.39530], [55.97900, 12.39950]]}
+
+# The kings' forests, which stand in every age. Their edges are estimates.
+forests:
+  - {name: Gribskov, from: 1000, to: now, area: [[55.9560, 12.2700], [55.9600, 12.3000], [55.9660, 12.3300], [55.9750, 12.3420], [55.9850, 12.3530], [56.0000, 12.3600], [56.0300, 12.3680],
+                                              [56.0500, 12.3650], [56.0500, 12.2400], [56.0300, 12.2500], [56.0100, 12.2350], [55.9900, 12.2500], [55.9700, 12.2550]]}
+  - {name: Store Dyrehave, from: 1000, to: now, area: [[55.9300, 12.3160], [55.9370, 12.3300], [55.9300, 12.3600], [55.9100, 12.3800], [55.8900, 12.3850], [55.8850, 12.3650], [55.9000, 12.3400], [55.9150, 12.3200]]}
+  - {name: Grønholt Hegn and the woods towards Fredensborg, from: 1000, to: now, area: [[55.9420, 12.3250], [55.9600, 12.3300], [55.9700, 12.3600], [55.9650, 12.4000], [55.9500, 12.4100], [55.9400, 12.3700]]}
+
+# Woods felled for the villages' fields, from the Iron Age until their year.
+felled:
+  - {name: The woods west of Hillerød, to: 1350, area: [[55.9200, 12.2000], [55.9550, 12.2000], [55.9550, 12.2550], [55.9200, 12.2550]]}
+  - {name: The woods south of Hillerød, to: 1450, area: [[55.8850, 12.2800], [55.9150, 12.2800], [55.9150, 12.3150], [55.8850, 12.3150]]}
+
+walls: []
+aqueducts: []
+bridges: []
+bridge_years: {}
+streets: []
+
+# Names on the map. `kind` is hill, quarter or water.
+quarters:
+  - {name: Slotssø, at: [55.9325, 12.3035], kind: water, from: 1000, to: now}
+  - {name: Esrum Sø, at: [56.0150, 12.3800], kind: water, from: 1000, to: now}
+  - {name: Arresø, at: [55.9750, 12.1250], kind: water, from: 1000, to: now}
+  - {name: Teglgårdssøen, at: [55.9235, 12.3141], kind: water, from: 1750, to: now}
+  - {name: Gribskov, at: [56.0000, 12.3000], kind: quarter, from: 1000, to: now}
+  - {name: Store Dyrehave, at: [55.9100, 12.3500], kind: quarter, from: 1628, to: now}
+  - {name: Hillerødsholm, at: [55.9345, 12.3005], kind: quarter, from: 1275, to: 1560}
+  - {name: Frederiksborg, at: [55.9300, 12.3000], kind: quarter, from: 1610, to: 1908}
+  - {name: Hillerød, at: [55.9300, 12.3000], kind: quarter, from: 1908, to: now}
+  - {name: Nyhuse, at: [55.9355, 12.2920], kind: quarter, from: 1840, to: now}
+  - {name: Fredensborg, at: [55.9790, 12.4000], kind: quarter, from: 1725, to: now}
+  - {name: Slangerup, at: [55.8460, 12.1715], kind: quarter, from: 1100, to: now}
+  - {name: Helsinge, at: [56.0225, 12.1985], kind: quarter, from: 1100, to: now}
+  - {name: Allerød, at: [55.8700, 12.3555], kind: quarter, from: 1870, to: now}
+  - {name: Birkerød, at: [55.8445, 12.4300], kind: quarter, from: 1100, to: now}
+  - {name: Favrholm, at: [55.9100, 12.3050], kind: quarter, from: 2020, to: now}
+  - {name: Æbelholt, at: [55.9460, 12.2131], kind: quarter, from: 1176, to: 1536}
+  - {name: Skansebakken, at: [55.9357, 12.3340], kind: hill, from: 1000, to: now}
