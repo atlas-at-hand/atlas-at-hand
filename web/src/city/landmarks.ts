@@ -22,6 +22,7 @@ import * as petersburg from './petersburg';
 import { bank, gojunoto, goten, hondo, kaizuka, rampart, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
+import { pitchedRoof, roofSurface } from './roofs';
 import { greekTemple, erechtheion, propylaia, stoa } from './greek';
 import { bazaar, dovecote, iwan, menar, talar } from './isfahan';
 import { belem, cristo, padrao } from './lisbon';
@@ -67,13 +68,17 @@ const WALLS: Record<string, Surface> = {
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
+/** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions']);
+
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
   for (const phase of landmark.phases) {
     out.shown(phase.from, phase.to);
+    const shape = phase.shape ?? landmark.shape;
     const { at: [x, y, z], turn } = landmark;
-    out.at({ x, y, z, turn });
-    draw(out, phase.shape ?? landmark.shape, phase, landmark);
+    out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
+    draw(out, shape, phase, landmark);
   }
 }
 
@@ -888,7 +893,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
     tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
-  const roof = look === 'ruin' ? S.brick : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[shape.roof ?? 'tiles'];
+  const pitched = typeof shape.roof === 'object' ? shape.roof : undefined;
+  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {
@@ -915,6 +921,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
       const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
       out.triangle([...a, height], [...(up ? b : c), height], [...(up ? c : b), height], roof);
     }
+    if (pitched) pitchedRoof(out, [outer, ...holes], height, pitched, roof, face, { ...face, material: MATERIAL.plain });
   }
   if (shape.vaults && look !== 'ruin') for (const [outer] of rings) if (outer) domesOver(out, outer, height, shape.vaults);
   for (const { at: [x, y], height: tall, galleries } of look === 'ruin' ? [] : shape.minarets ?? []) minaret(out, x, y, tall, galleries ?? 1);

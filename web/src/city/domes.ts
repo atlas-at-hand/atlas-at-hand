@@ -195,7 +195,10 @@ export function spire(out: Solids, { diameter, height, cap, tiled, stone, galler
   if (cap !== 'none') finial(out, 0, 0, height - 0.3, Math.max(1.5, height * 0.05));
 }
 
-/** Round towers, or square ones, with walls from each to the next. */
+/**
+ * Round towers, or square ones, with walls from each to the next. The towers stand east and north of the place, and a square
+ * tower's sides run along the two walls it joins, or halfway between their directions where they meet at another angle.
+ */
 export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fort'>): void {
   const stone = patterned(light ? S.travertine : S.tuff, MATERIAL.blocks, 0, 0);
   towers.forEach(([x, y, diameter, height], i) => {
@@ -204,8 +207,14 @@ export function fort(out: Solids, { towers, wall, cones, light, square }: Of<'fo
     const [sx, sy] = [(-(ny - y) / length) * 2, ((nx - x) / length) * 2];
     // The ground can rise between two towers, so the walls go down far enough.
     out.prism([[x - sx, y - sy], [nx - sx, ny - sy], [nx + sx, ny + sy], [x + sx, y + sy]], -25, wall, stone);
-    if (square) out.box(x, y, diameter, diameter, -25, height, stone, S.paving);
-    else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
+    if (square) {
+      // A square looks the same every quarter turn, so the walls' directions are averaged four times over.
+      const [px, py] = towers[(i + towers.length - 1) % towers.length]!;
+      const angles = [Math.atan2(y - py, x - px), Math.atan2(ny - y, nx - x)];
+      const along = Math.atan2(angles.reduce((sum, a) => sum + Math.sin(4 * a), 0), angles.reduce((sum, a) => sum + Math.cos(4 * a), 0)) / 4;
+      const [sin, cos] = [Math.sin(along), Math.cos(along)];
+      out.prism(rectangle(0, 0, diameter, diameter).map(([a, b]) => [x + a * cos - b * sin, y + a * sin + b * cos] as const), -25, height, stone, S.paving);
+    } else out.round(x, y, -25, height, diameter / 2, diameter / 2, stone, 16).disc(x, y, height, diameter / 2, S.paving, 16);
     if (cones) out.round(x, y, height, height + diameter * 0.8, diameter * 0.46, 0.1, S.lead, 16);
   });
 }
