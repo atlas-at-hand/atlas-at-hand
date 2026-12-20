@@ -1,6 +1,6 @@
 # Atlas at hand
 
-A public atlas of 20,000 years of history of the Earth and its inhabitants. The code today covers physical geography. The full product and engineering spec is `docs/spec.md`, and the order of work is `docs/plan-stories-cities-routes.md`, which follows `docs/plan-webgl-and-world-at-war.md`.
+A public atlas of 20,000 years of history of the Earth and its inhabitants. The code today covers physical geography. The full product and engineering spec is `docs/spec.md`, and the order of work is `docs/plan-stories-cities-routes.md`, which follows `docs/plan-webgl-and-world-at-war.md`. What is left to do, with priorities, is `docs/backlog.md`; add every new wish there.
 
 The atlas is a static site with no running server. PostGIS is used only while building. Code is GPL-3.0 or later and the project's own content is CC BY-SA 4.0 (`NOTICE.md`).
 
