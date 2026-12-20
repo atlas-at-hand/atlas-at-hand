@@ -67,6 +67,8 @@ const HAZE = [0.80, 0.86, 0.91] as const;
 const PATCH_CELLS = 32;
 /** The years of the ground's cover, as atlas/derivations/city/ground.py writes them: for the ancient city, and for the later one. */
 const yearCodes = (year: number, [first, step]: readonly [number, number] = [-1010, 10]) => [(year - first) / step, (year - 890) / 5].map((code) => Math.min(255, Math.max(0, Math.floor(code))));
+/** The code of a year in the fields of each age, as atlas/derivations/city/fields.py writes them: 12 bits in steps of two years from 4002 BCE. */
+const fieldCode = (year: number) => Math.min(4094, Math.max(1, Math.floor((year + 4002) / 2)));
 /** On phones a picture with half the cells each way, where the release has one. */
 const sized = (full: string, half?: string): string => (PHONE && half) || full;
 
@@ -131,7 +133,7 @@ interface Drawn {
 
 interface Made {
   index: CityIndex;
-  textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture>;
+  textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture> & { fields?: WebGLTexture };
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
   runs: Run[];
@@ -465,8 +467,9 @@ export class CityLayer {
       const shapes = await this.client.index(this.indexUrl, this.year);
       const { index } = shapes;
       const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
-      const [ground, inner, cover, land, ...earlier] = await Promise.all(
-        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), ...shores].map((path) => loadBlob(this.files(path))),
+      const [ground, inner, cover, land, fields, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), ...shores]
+          .map((path) => path === undefined ? undefined : loadBlob(this.files(path))),
       );
       // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
       this.shoreFiles = new Map(shores.map((path, i) => [path, earlier[i]!]));
@@ -478,6 +481,7 @@ export class CityLayer {
         innerGround: kept(await this.inFrame(() => this.numbers(heights.inner.cells, middle))),
         cover: kept(await this.opened(cover!, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))),
         land: kept(await this.opened(land!, (image) => this.inFrame(() => this.picture(image, gl.LINEAR)))),
+        ...(fields && { fields: kept(await this.opened(fields, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))) }),
       };
       const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
       for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
@@ -902,6 +906,8 @@ export class CityLayer {
 
   private bindGround(): void {
     for (const [name, texture] of Object.entries(this.made!.textures)) this.device.bind(name as keyof Made['textures'], texture);
+    // A city without fields of its own never reads them, but its unit still needs a picture.
+    if (!this.made!.textures.fields) this.device.bind('fields', this.made!.textures.cover);
     this.device.bind('shade', this.shadow.texture);
   }
 
@@ -932,9 +938,10 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, paddies = 0, silt = 0, lawns = 0, paddyGrid } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, paddies = 0, silt = 0, lawns = 0, paddyGrid, fields = 0 } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
-    for (const [name, value] of Object.entries({ yards: 0, ...rest, wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
+    const ownFields = this.made!.textures.fields ? fields : 0;
+    for (const [name, value] of Object.entries({ yards: 0, strips: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('yardsAround'), yardsAround);
     gl.uniform4fv(ground.at('wetland'), wetland);
