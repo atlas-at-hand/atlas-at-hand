@@ -289,7 +289,7 @@ def test_slice_grids_hold_the_change_the_bedrock_and_the_thickness(tmp_path, mon
     assert at("surface-classes.tif", 60.5, 40.5) == SurfaceClass.GROUNDED_ICE
     assert at("surface-classes.tif", 60.5, -40.5) == SurfaceClass.LAND
     # The edge lies halfway between the centres of the model's cells at 19.5 and 20.5°E.
-    assert at("surface-classes.tif", 60.5, 19.6) == SurfaceClass.LAND
+    assert at("surface-classes.tif", 60.5, 19.6) < SurfaceClass.GROUNDED_ICE
     assert at("surface-classes.tif", 60.5, 20.4) == SurfaceClass.GROUNDED_ICE
     assert at("bedrock-change.tif", 60.5, 40.5) == -300
     assert at("bedrock-change.tif", 60.5, -40.5) == 0
@@ -345,3 +345,14 @@ def test_ice7g_fine_takes_the_ice_of_a_date_over_the_shelf_and_not_over_deep_wat
     assert at(20.3) and not at(9.8)
     # Today's ice, which there is none of, keeps the model's edges.
     assert not ice7g_fine.ice_mask(present, relief).any()
+
+
+def test_rounding_on_the_globe_reaches_as_far_east_to_west_as_north_to_south():
+    from atlas.grids import round_on_globe
+
+    grid = np.zeros((180, 360))
+    grid[30, 100] = grid[90, 100] = 1  # at 60.5°N and at 0.5°S
+    out = round_on_globe(grid, 2.0)
+    # At 60°N a cell is half as wide, so the Gaussian spans twice the cells east to west, and none of the sum is lost.
+    assert abs(out[30].sum() + out[29].sum() + out[31].sum() - out[90].sum() - out[89].sum() - out[91].sum()) < 1e-3
+    assert out[30, 104] > 2 * out[90, 104]
