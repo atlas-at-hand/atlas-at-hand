@@ -24,6 +24,10 @@ def main(argv: list[str] | None = None) -> int:
     publish = commands.add_parser("publish", help="upload a checked release to R2 (needs the token's variables)")
     publish.add_argument("release")
     publish.add_argument("--bucket", default="atlas-at-hand")
+    thin = commands.add_parser("thin", help="take out of a published release the files that an earlier one holds")
+    thin.add_argument("release")
+    thin.add_argument("--delete", action="store_true", help="delete them, a day or more after the first run")
+    thin.add_argument("--bucket", default="atlas-at-hand")
     args = parser.parse_args(argv)
 
     if args.command == "migrate":
@@ -36,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
         return _release(args.release, args.previous)
     if args.command == "publish":
         return _publish(args.release, args.bucket)
+    if args.command == "thin":
+        return _thin(args.release, args.bucket, args.delete)
     return _derive(args.source_id, args.release, args.step)
 
 
@@ -70,6 +76,22 @@ def _publish(release: str, bucket: str) -> int:
         return 2
     sent = publish(release_dir, bucket)
     print(f"{release}: {sent / 1e9:.2f} GB sent to {bucket}/releases/{release}/")
+    return 0
+
+
+def _thin(release: str, bucket: str, delete: bool) -> int:
+    import json
+
+    from atlas.paths import REPO
+    from atlas.release import thin
+
+    live = json.loads((REPO / "web" / "published.json").read_text())["release"]
+    count, size, done = thin(release, live, bucket, delete)
+    print(f"{release}: {count} files, {size / 1e9:.2f} GB, that an earlier release holds. " + {
+        "indexed": "It now says where they lie. Run it again with --delete after a day.",
+        "found": "Nothing was deleted; --delete does that.",
+        "deleted": "They are deleted.",
+    }[done])
     return 0
 
 

@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { GridLayer } from '../gl/map';
 import { LAYERS, type LayerId, type MapState, MAX_YEAR, variantOf } from '../state/mapState';
+import { holderOf, learnHolders } from './shared';
 
 export type EvidenceClass = 'observation' | 'reconstruction' | 'derived_estimate';
 
@@ -131,13 +132,20 @@ export interface Catalogue {
 /** Where the releases lie: the dev server's /data/ unless the build names another place, such as the published bucket. */
 const DATA = (import.meta.env.VITE_DATA_URL ?? '/data').replace(/\/$/, '');
 
+/** Published releases share files. One on the dev server holds all of its own. */
+const SHARES = import.meta.env.VITE_DATA_URL !== undefined;
+
+/** The address of a release's file. Where the file lies is known once the release's catalogue has loaded. */
 export function dataUrl(release: string, relativePath: string): string {
-  return `${DATA}/${release}/${relativePath}`;
+  return `${DATA}/${holderOf(release, relativePath)}/${relativePath}`;
 }
 
 /** Load a release's catalogue. Returns null when the release has none. */
 export async function loadCatalogue(release: string): Promise<Catalogue | null> {
-  const response = await fetch(dataUrl(release, 'catalogue.json'));
+  const [response] = await Promise.all([
+    fetch(`${DATA}/${release}/catalogue.json`),
+    SHARES && learnHolders(release, `${DATA}/${release}/shared.json`),
+  ]);
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`catalogue request failed with ${response.status}`);
   const catalogue = (await response.json()) as Catalogue;
