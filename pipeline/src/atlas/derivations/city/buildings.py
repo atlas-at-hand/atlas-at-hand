@@ -8,6 +8,13 @@ A tile is a gzip file of 16-bit numbers, little-endian:
   every point, the outline anticlockwise and the courts clockwise
 - per tree: x, y, height, kind, from, to
 
+A tile with stands of closed woods (trees.Woods) has version 2, a fifth number in its header with how many, and after
+the trees:
+
+- per stand: x and y of its middle, height of its tallest tree, kinds, which of its 16 trees stand (one bit each, as a
+  signed number), its side, from, to. The kinds are a first kind, a second one times 8, and in eighths how many of the
+  trees are of the second kind, times 64.
+
 Lengths are tenths of a metre, places count from the tile's middle and heights from the sea, or from the city's
 `datum` where it lies too high for 16 bits (place.py).
 web/src/city/tiles.ts reads them.
@@ -31,6 +38,8 @@ from atlas.derivations.city.place import HALF
 from atlas.derivations.city.place import here as visited
 
 VERSION = 1
+# The version of a tile that has stands.
+STANDS_VERSION = 2
 TILE = 1625.0
 # What a building looks like. web/src/city/tiles.ts has the same numbers.
 KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palazzo", "umbertine", "flats", "villa",
@@ -57,7 +66,9 @@ GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", 
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
 FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
-TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3, "palm": 4}
+# What a tree looks like: a broad-leaved tree, a stone pine, a cypress, an olive, a palm, a spruce, a Scots pine, a birch.
+# TREE_KINDS in web/src/city/tiles.ts has the same names in the same order.
+TREES = {"round": 0, "pine": 1, "cypress": 2, "olive": 3, "palm": 4, "spruce": 5, "scots": 6, "birch": 7}
 # Coordinates at the edge of a tile may pass it by this much, as a building belongs to the tile of its middle.
 LIMIT = 32_000
 
@@ -142,8 +153,9 @@ def middle(tile: tuple[int, int]) -> tuple[float, float]:
     return (tile[0] + 0.5) * TILE - HALF, (tile[1] + 0.5) * TILE - HALF
 
 
-def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) -> list[dict]:
-    """The tiles, and their entries for the index. `trees` has rows of x, y, height, kind, from, to."""
+def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground, stands: np.ndarray | None = None) -> list[dict]:
+    """The tiles, and their entries for the index. `trees` has rows of x, y, height, kind, from, to, and `stands` rows of
+    x, y, height, kinds, which trees stand, side, from, to (trees.Woods)."""
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.bin"):
         old.unlink()
@@ -157,8 +169,13 @@ def write(folder: Path, buildings: list[Building], trees: np.ndarray, ground) ->
         cells = np.floor((trees[:, :2] + HALF) / TILE).astype(int)
         for cell in np.unique(cells, axis=0):
             planted[tuple(int(c) for c in cell)] = trees[(cells == cell).all(axis=1)]
-    tiles = sorted(grouped.keys() | planted.keys())
-    _WRITING.update(folder=folder, grouped=grouped, planted=planted, ground=ground, datum=visited().datum)
+    stood: dict[tuple[int, int], np.ndarray] = {}
+    if stands is not None and len(stands):
+        cells = np.floor((stands[:, :2] + HALF) / TILE).astype(int)
+        for cell in np.unique(cells, axis=0):
+            stood[tuple(int(c) for c in cell)] = stands[(cells == cell).all(axis=1)]
+    tiles = sorted(grouped.keys() | planted.keys() | stood.keys())
+    _WRITING.update(folder=folder, grouped=grouped, planted=planted, stood=stood, ground=ground, datum=visited().datum)
     try:
         # Large cities write their tiles side by side, in workers that share the buildings without copying them.
         if sum(map(len, grouped.values())) < 200_000:
@@ -198,7 +215,20 @@ def _write_tile(tile: tuple[int, int]) -> dict:
     if len(here):
         base = ground.at(here[:, 0], here[:, 1])
         low, high = min(low, float(base.min())), max(high, float(base.max()) + 25)
-    data = np.array(numbers + rows.ravel().tolist(), dtype="<i2").tobytes()
+    if len(here) > 32_767:
+        raise ValueError(f"tile {tile} has {len(here)} trees, and a tile holds at most 32,767")
+    numbers += rows.ravel().tolist()
+    if len(stands := _WRITING["stood"].get(tile, np.empty((0, 8)))):
+        if len(stands) > 32_767:
+            raise ValueError(f"tile {tile} has {len(stands)} stands, and a tile holds at most 32,767")
+        numbers[0] = STANDS_VERSION
+        numbers.insert(4, len(stands))
+        mask = stands[:, 4].astype(int)
+        numbers += np.column_stack([np.rint((stands[:, :2] - (x0, y0)) * 10), np.rint(stands[:, 2] * 10), stands[:, 3], np.where(mask >= 32_768, mask - 65_536, mask),
+                                    np.rint(stands[:, 5] * 10), stands[:, 6:]]).astype(int).ravel().tolist()
+        base = ground.at(stands[:, 0], stands[:, 1])
+        low, high = min(low, float(base.min())), max(high, float(base.max()) + 25)
+    data = np.array(numbers, dtype="<i2").tobytes()
     name = f"{tile[0]}-{tile[1]}.bin"
     (folder / name).write_bytes(gzip.compress(data, 9, mtime=0))
     years = [(b.start, b.end) for b in group]
