@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import shapely
+import shapely.ops
 from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.city import place
@@ -90,6 +93,9 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
+# A pitched roof over a facade or an outline (web/src/city/roofs.ts and `Pitched` in model.ts), and the names of its colours.
+ROOF_KEYS = {"kind", "pitch", "rise", "colour", "gables", "dormers"}
+ROOF_COLOURS = {"tiles", "slate", "lead", "copper", "iron", "green", "red"}
 # These take hardly any land from the houses around them.
 SLIGHT = {"column", "obelisk", "statue", "skylon", "torii", "otorii"}
 
@@ -344,6 +350,45 @@ def top(shape: dict) -> float:
     return float(max(highs))
 
 
+def check_roof(shape: dict, name: str) -> None:
+    """A pitched roof is only for a facade or an outline, and says what the web app knows; anything else raises."""
+    roof = shape.get("roof")
+    if not isinstance(roof, dict):
+        return
+    wrong = []
+    if shape["kind"] not in ("facade", "outline"):
+        wrong.append(f"a {shape['kind']} has no pitched roof")
+    if unknown := roof.keys() - ROOF_KEYS:
+        wrong.append(f"unknown {', '.join(sorted(unknown))}")
+    if roof.get("kind") not in ("hipped", "gable"):
+        wrong.append("kind is hipped or gable")
+    if not 10 <= roof.get("pitch", 45) <= 75:
+        wrong.append("pitch is 10 to 75 degrees")
+    if roof.get("rise", 1) <= 0:
+        wrong.append("rise is more than nothing")
+    colour = str(roof.get("colour", "tiles"))
+    if colour not in ROOF_COLOURS and not re.fullmatch(r"#[0-9a-fA-F]{6}", colour):
+        wrong.append(f"colour is one of {', '.join(sorted(ROOF_COLOURS))} or #rrggbb")
+    if roof.get("gables", "stepped") != "stepped" or not isinstance(roof.get("dormers", False), bool):
+        wrong.append("gables is stepped and dormers true or false")
+    if wrong:
+        raise ValueError(f"{name}: its roof is wrong: {'; '.join(wrong)}")
+
+
+def roof_top(shape: dict, outline: BaseGeometry | None) -> float:
+    """Metres from the ground to the ridge of a pitched roof, for the name. The widest wing is taken as the widest circle
+    inside the outline, which can only make it higher."""
+    roof = shape.get("roof")
+    if not isinstance(roof, dict):
+        return 0.0
+    if outline is not None:
+        half = max(shapely.distance(shapely.ops.polylabel(p, 0.5), p.exterior) for p in shapely.get_parts(outline))
+    else:
+        half = min(shape.get("width", 30), shape.get("depth", 20)) / 2
+    rise = min(roof.get("rise", np.inf), half * np.tan(np.radians(roof.get("pitch", 45))))
+    return shape["height"] + (0.7 if shape["kind"] == "facade" else 0) + float(rise)
+
+
 def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None) -> dict:
     """The same recipe with the towers of a castle, the path of a bazaar, the spires, domes and porches of a facade, or the
     trace of a fort, in metres from its place instead of latitudes and longitudes."""
@@ -419,6 +464,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             shape = placed(own[0] if own else entry["shape"], x, y, outline)
             if shape["kind"] not in KINDS or look not in LOOKS:
                 raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
+            check_roof(shape, entry["id"])
             phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
             land.append((footprint(shape, look, x, y, turn, outline).buffer(AROUND.get(shape["kind"], 0)), place.year(start), place.year(end)))
         if any(a["to"] > b["from"] for a, b in zip(phases, phases[1:])) or any(p["from"] >= p["to"] for p in phases):
@@ -438,7 +484,8 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         lon, lat = place.to_globe(x, y)
         landmark = {
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
-            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"], "top": round(top(whole), 1),
+            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"],
+            "top": round(max(top(whole), roof_top(whole, outline)), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
             "sources": [wiki(entry["wiki"])], "evidence": entry["evidence"],
         }
