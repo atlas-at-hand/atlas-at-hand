@@ -104,6 +104,7 @@ def test_every_landmark_has_what_the_page_needs(each):
         # Without it the page draws nothing of the church and says nothing.
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             assert shape["kind"] != "church" or "dome" not in shape or "along" in shape["dome"], e["id"]
+            landmarks.check_roof(shape, e["id"])
     # Those without an outline from OpenStreetMap can be made here. Wrong shapes, looks and phases raise.
     made, land, _ = landmarks.landmarks([e for e in entries if "osm" not in e], [], flat())
     assert len(land) == sum(len(m["phases"]) for m in made)
@@ -144,6 +145,29 @@ def test_a_roof_rises_over_the_outline():
     court = block(0, 0, 100, size=40)
     court.shape = lots.courtyard(court.shape, 8)
     assert len(court.shape.interiors) == 1 and roofed(court, 0.4).roof == RING
+
+
+def test_a_pitched_roof_says_what_the_web_app_knows():
+    good = {"kind": "facade", "height": 20, "colour": "brick", "roof": {"kind": "gable", "pitch": 55, "colour": "copper", "gables": "stepped", "dormers": True}}
+    landmarks.check_roof(good, "castle")
+    landmarks.check_roof({**good, "roof": {"kind": "hipped", "colour": "#b4dec8", "rise": 9}}, "castle")
+    landmarks.check_roof({**good, "roof": "green"}, "castle")
+    wrong = [{"kind": "mansard"}, {"kind": "gable", "pitch": 85}, {"kind": "gable", "colour": "gold"}, {"kind": "gable", "gables": "curved"},
+             {"kind": "gable", "ridge": 3}, {"kind": "hipped", "rise": 0}]
+    for roof in wrong:
+        with pytest.raises(ValueError, match="castle: its roof is wrong"):
+            landmarks.check_roof({**good, "roof": roof}, "castle")
+    with pytest.raises(ValueError, match="a temple has no pitched roof"):
+        landmarks.check_roof({"kind": "temple", "roof": {"kind": "gable"}}, "castle")
+
+
+def test_the_name_of_a_landmark_stands_above_its_pitched_roof():
+    shape = {"kind": "facade", "height": 20, "colour": "brick", "roof": {"kind": "hipped", "pitch": 45}}
+    wing = shapely.box(-40, -6, 40, 6)
+    assert landmarks.roof_top(shape, wing) == pytest.approx(20.7 + 6, abs=0.3)
+    assert landmarks.roof_top({**shape, "roof": {"kind": "hipped", "rise": 3}}, wing) == pytest.approx(23.7)
+    assert landmarks.roof_top({**shape, "width": 30, "depth": 10}, None) == pytest.approx(25.7)
+    assert landmarks.roof_top({**shape, "roof": "iron"}, wing) == 0
 
 
 def test_lots_fill_a_block_without_overlap():

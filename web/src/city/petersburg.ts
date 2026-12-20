@@ -4,7 +4,8 @@
 
 import earcut from 'earcut';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
-import type { Landmark, Look, Phase, Shape } from './model';
+import type { Landmark, Look, Phase, Pitched, Shape } from './model';
+import { pitchedRoof, roofSurface } from './roofs';
 import { ragged } from './ruins';
 import { rectangle, type Solids } from './solids';
 
@@ -37,7 +38,7 @@ const SKINS: Record<Skin, Surface> = {
   blue: { ...S.lead, colour: [56, 92, 156] },
 };
 /** Roofs of iron sheets painted grey, green or red, or flat, or of thatch, as on the halls of the Iron Age in Uppsala. */
-const ROOFS: Record<NonNullable<Of<'facade'>['roof']>, Surface> = {
+const ROOFS: Record<Exclude<NonNullable<Of<'facade'>['roof']>, Pitched>, Surface> = {
   iron: { ...S.lead, colour: [122, 124, 122] },
   green: { ...S.lead, colour: [88, 124, 102] },
   red: { ...S.lead, colour: [146, 82, 66] },
@@ -50,8 +51,8 @@ const ROOFS: Record<NonNullable<Of<'facade'>['roof']>, Surface> = {
 const face = (colour: Colour, storey: number): Surface =>
   colour === 'wood' ? patterned(S.wood, MATERIAL.windows, 3, storey) : patterned(PLASTER[colour], MATERIAL.windows, 3.6, storey);
 
-/** Walls around rings that run anticlockwise, a white cornice on them, and a roof over all. */
-function rings(out: Solids, parts: readonly (readonly Flat[])[], height: number, wall: Surface, roof: Surface): void {
+/** Walls around rings that run anticlockwise, a white cornice on them, and a roof over all: flat, with a pitched one over it where it has one. */
+function rings(out: Solids, parts: readonly (readonly Flat[])[], height: number, wall: Surface, roof: Surface, pitched?: { roof: Pitched; plain: Surface }): void {
   for (const ring of parts) {
     let along = 0;
     ring.forEach((from, i) => {
@@ -69,6 +70,7 @@ function rings(out: Solids, parts: readonly (readonly Flat[])[], height: number,
     const up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
     out.triangle([a[0], a[1], top], [...(up ? b : c), top], [...(up ? c : b), top], roof);
   }
+  if (pitched) pitchedRoof(out, parts, top, pitched.roof, roof, wall, pitched.plain);
 }
 
 /** A tower that ends in a gilded needle: a square body up to `height`, a small dome, and the needle up to `top`. */
@@ -121,19 +123,24 @@ function porch(out: Solids, wide: number, columns: number, y: number, height: nu
 /** A building of the city on its outline of today, or on a rectangle where it is gone. */
 export function facade(out: Solids, shape: Of<'facade'>, look: Look, { at, turn, outline }: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
   const wall = face(shape.colour, shape.storey ?? 4.8);
-  const roof = ROOFS[shape.roof ?? 'iron'];
+  const pitched = typeof shape.roof === 'object' ? { roof: shape.roof, plain: PLASTER[shape.colour] } : undefined;
+  // Under a pitched roof the flat top is of the same sheets, where it shows beside the wings.
+  const roof = pitched ? roofSurface(pitched.roof, ROOFS.iron) : ROOFS[typeof shape.roof === 'object' ? 'iron' : shape.roof ?? 'iron'];
   const height = look === 'ruin' ? shape.height * 0.45 : shape.height;
   if (outline && outline.length && shape.width === undefined) {
     out.at({ x: at[0], y: at[1], z: at[2], turn: 0 });
     for (const [outer, ...holes] of outline) {
       if (!outer) continue;
       if (look === 'ruin') ragged(out, outer, 0, height, PLASTER[shape.colour], 1.2, Math.round(outer[0]![0] * 10));
-      else rings(out, [outer, ...holes], height, wall, roof);
+      else rings(out, [outer, ...holes], height, wall, roof, pitched);
     }
   } else {
     const [w, d] = [shape.width ?? 30, shape.depth ?? 20];
     if (look === 'ruin') ragged(out, rectangle(0, 0, w, d), 0, height, PLASTER[shape.colour], 1.2, Math.round(w * 10));
-    else {
+    else if (pitched) {
+      out.box(0, 0, w, d, -4, height, wall, null).box(0, 0, w + 0.8, d + 0.8, height, height + 0.7, TRIM, roof);
+      pitchedRoof(out, [rectangle(0, 0, w + 0.8, d + 0.8)], height + 0.7, pitched.roof, roof, wall, pitched.plain);
+    } else {
       out.box(0, 0, w, d, -4, height, wall, null).box(0, 0, w + 0.8, d + 0.8, height, height + 0.7, TRIM, shape.roof === 'flat' ? roof : null);
       if (shape.roof === 'gable') out.gable(0, 0, w, d, height + 0.7, Math.min(w, d) * 0.3, roof, wall, 0.4);
       // Thatch lies steep, at about 45 degrees.

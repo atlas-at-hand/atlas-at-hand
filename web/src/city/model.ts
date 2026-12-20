@@ -352,7 +352,7 @@ export type Shape =
   | {
       kind: 'facade'; height: number; width?: number; depth?: number;
       colour: 'green' | 'yellow' | 'ochre' | 'pink' | 'red' | 'blue' | 'white' | 'grey' | 'sand' | 'brick' | 'wood' | 'granite';
-      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable' | 'thatch';
+      storey?: number; roof?: 'iron' | 'green' | 'red' | 'flat' | 'gable' | 'thatch' | Pitched;
       spires?: { at: [x: number, y: number]; side: number; height: number; top: number }[];
       domes?: { at: [x: number, y: number]; diameter: number; top: number; surface?: 'gold' | 'lead' | 'green' | 'blue' }[];
       portico?: { at: [x: number, y: number]; width: number; columns: number; turn: number };
@@ -542,7 +542,7 @@ export type Shape =
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
-      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass';
+      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | Pitched;
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
       /** The height of the arcades along its foot. */
@@ -551,6 +551,22 @@ export type Shape =
       domes?: (Dome & { at: [number, number] })[];
       towers?: { at: [number, number]; side: number; height: number }[];
     };
+
+/** The names of roof colours (ROOF_COLOURS in roofs.ts). */
+export type RoofColour = 'tiles' | 'slate' | 'lead' | 'copper' | 'iron' | 'green' | 'red';
+/**
+ * A pitched roof over a facade or an outline (roofs.ts): hipped or with gables, `pitch` degrees steep (45 if not given), at most
+ * `rise` metres high, with a flat top where a wing is too wide for that. Its colour is a name of ROOF_COLOURS or "#rrggbb";
+ * without one it is the kind's usual roof. Gables can rise in steps, and the slopes can have dormers.
+ */
+export interface Pitched {
+  kind: 'hipped' | 'gable';
+  pitch?: number;
+  rise?: number;
+  colour?: RoofColour | `#${string}`;
+  gables?: 'stepped';
+  dormers?: boolean;
+}
 
 export interface Phase {
   /** Astronomical years: it shows from the first until before the second. */
