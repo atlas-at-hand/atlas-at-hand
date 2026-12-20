@@ -92,10 +92,11 @@ export function published(): Plugin {
       order: 'post',
       handler: () => {
         if (!data || !release) return [];
-        // Open the connection to the data while the script loads, and fetch the catalogue, which everything waits for.
+        // Open the connection to the data while the script loads, and fetch the two files that everything waits for.
         return [
           { tag: 'link', attrs: { rel: 'preconnect', href: new URL(data).origin, crossorigin: '' }, injectTo: 'head' },
-          { tag: 'link', attrs: { rel: 'preload', href: `${data.replace(/\/$/, '')}/${release}/catalogue.json`, as: 'fetch', crossorigin: '' }, injectTo: 'head' },
+          ...['catalogue.json', 'shared.json'].map((file) => (
+            { tag: 'link', attrs: { rel: 'preload', href: `${data.replace(/\/$/, '')}/${release}/${file}`, as: 'fetch', crossorigin: '' }, injectTo: 'head' as const })),
           ...(analytics
             ? [{ tag: 'script', attrs: { defer: true, src: BEACON, 'data-cf-beacon': JSON.stringify({ token: analytics }) }, injectTo: 'body' as const }]
             : []),

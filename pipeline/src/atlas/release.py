@@ -3,6 +3,10 @@
 `atlas release <release>` runs the gates on <data>/web/<release>/ and writes manifest.json there. `atlas publish
 <release>` uploads the files the manifest names to R2, under releases/<release>/, and checks each file against its
 checksum first. A published release is never written again: the web build names the live one (VITE_RELEASE).
+
+Releases share their files. The first published release with a file under a path keeps it, and a later one with the same
+file there only says where it lies, in its shared.json, which web/src/data/shared.ts reads. So no release may be deleted
+by hand. `atlas thin <release>` takes the copies out of a release that was published whole.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ import hashlib
 import json
 import os
 import subprocess
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -144,33 +149,130 @@ def _bucket():
                         aws_secret_access_key=hashlib.sha256(token.encode()).hexdigest())
 
 
-def publish(release_dir: Path, bucket: str, workers: int = 32) -> int:
-    """Upload the release under releases/<release>/, files the bucket already holds with the same size excepted."""
+# Where a release says which release holds each of its files.
+SHARED = "shared.json"
+# Read before shared.json is known, so every release has its own.
+NEVER_SHARED = {"catalogue.json"}
+# A release never changes, so browsers and the CDN may keep its files for a year.
+FOREVER = "public, max-age=31536000, immutable"
+# Browsers remember for four hours that a release had no shared.json. Its copies stay for a day after it gets one.
+WAIT = dt.timedelta(days=1)
+
+
+def _key(release: str, path: str) -> str:
+    return f"releases/{release}/{path}"
+
+
+def _published(s3, bucket: str) -> tuple[dict[str, int], dict[str, dict]]:
+    """Every object of the releases with its size, and the files of each whole release, the first published first."""
+    objects: dict[str, int] = {}
+    sent: dict[str, dt.datetime] = {}
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="releases/"):
+        for o in page.get("Contents", []):
+            objects[o["Key"]] = o["Size"]
+            parts = o["Key"].split("/")
+            if len(parts) == 3 and parts[2] == "manifest.json":
+                sent[parts[1]] = o["LastModified"]
+    files = {release: json.loads(s3.get_object(Bucket=bucket, Key=_key(release, "manifest.json"))["Body"].read())["files"]
+             for release in sorted(sent, key=sent.__getitem__)}
+    return objects, files
+
+
+def holders(files: dict[str, dict], published: dict[str, dict], objects: dict[str, int]) -> dict[str, str]:
+    """The first published release that holds each file, of those that one does hold.
+
+    Going by the first that holds it keeps that one safe: `thin` never takes a file from its holder.
+    """
+    held: dict[str, str] = {}
+    for release, theirs in published.items():
+        for path, meta in files.items():
+            if (path not in held and path not in NEVER_SHARED and theirs.get(path, {}).get("sha256") == meta["sha256"]
+                    and objects.get(_key(release, path)) == meta["size"]):
+                held[path] = release
+    return held
+
+
+def shared_index(release: str, files: dict[str, dict], held: dict[str, str]) -> dict:
+    """What shared.json says: the release that holds most of each folder, by its number, and the files that differ."""
+    folders: dict[str, dict[str, str]] = defaultdict(dict)
+    for path in files:
+        folders[path.rpartition("/")[0]][path] = held.get(path, release)
+    releases = sorted({release, *held.values()})
+    number = {name: i for i, name in enumerate(releases)}
+    most = {folder: Counter(inside.values()).most_common(1)[0][0] for folder, inside in folders.items()}
+    return {
+        "releases": releases,
+        "folders": {folder: number[name] for folder, name in most.items()},
+        "files": {path: number[name] for folder, inside in folders.items() for path, name in inside.items()
+                  if name != most[folder]},
+    }
+
+
+def _put_index(s3, bucket: str, release: str, files: dict[str, dict], held: dict[str, str]) -> None:
+    body = json.dumps(shared_index(release, files, held), separators=(",", ":")).encode()
+    s3.put_object(Bucket=bucket, Key=_key(release, SHARED), Body=body, ContentType="application/json", CacheControl=FOREVER)
+
+
+def publish(release_dir: Path, bucket: str, workers: int = 32, s3=None) -> int:
+    """Upload the release under releases/<release>/, but not the files that a published release holds already."""
     manifest = json.loads((release_dir / "manifest.json").read_text())
-    s3 = _bucket()
-    prefix = f"releases/{manifest['release']}/"
-    held: dict[str, int] = {}
-    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
-        held.update({o["Key"]: o["Size"] for o in page.get("Contents", [])})
-    if prefix + "manifest.json" in held:
-        raise SystemExit(f"{prefix} is published already; a release is never written again")
+    release, files = manifest["release"], manifest["files"]
+    s3 = s3 or _bucket()
+    objects, published = _published(s3, bucket)
+    if release in published:
+        raise SystemExit(f"{release} is published already; a release is never written again")
+    held = holders(files, published, objects)
 
     def put(item: tuple[str, dict]) -> int:
         relative, meta = item
         path = release_dir / relative
-        if held.get(prefix + relative) == meta["size"]:
+        # Sent already, by a publish that was interrupted.
+        if objects.get(_key(release, relative)) == meta["size"]:
             return 0
         if _sha256(path) != meta["sha256"]:
             raise SystemExit(f"{relative} changed after the manifest was written")
-        s3.upload_file(str(path), bucket, prefix + relative, ExtraArgs={
-            "ContentType": CONTENT_TYPES.get(path.suffix, "application/octet-stream"),
-            # A release never changes, so browsers and the CDN may keep its files for a year.
-            "CacheControl": "public, max-age=31536000, immutable"})
+        s3.upload_file(str(path), bucket, _key(release, relative), ExtraArgs={
+            "ContentType": CONTENT_TYPES.get(path.suffix, "application/octet-stream"), "CacheControl": FOREVER})
         return meta["size"]
 
     with ThreadPoolExecutor(workers) as pool:
-        sent = sum(pool.map(put, manifest["files"].items()))
+        sent = sum(pool.map(put, [item for item in files.items() if item[0] not in held]))
+    _put_index(s3, bucket, release, files, held)
     # The manifest goes last, so that a release with a manifest in the bucket is a whole one.
-    s3.upload_file(str(release_dir / "manifest.json"), bucket, prefix + "manifest.json",
-                   ExtraArgs={"ContentType": "application/json", "CacheControl": "public, max-age=31536000, immutable"})
+    s3.upload_file(str(release_dir / "manifest.json"), bucket, _key(release, "manifest.json"),
+                   ExtraArgs={"ContentType": "application/json", "CacheControl": FOREVER})
     return sent
+
+
+def thin(release: str, live: str, bucket: str, delete: bool = False, s3=None) -> tuple[int, int, str]:
+    """Take out of a published release the files that an earlier one holds. Gives their number, bytes and what was done.
+
+    The first run writes shared.json and deletes nothing. A run with `delete` a day or more later deletes the copies.
+    """
+    if release == live:
+        raise SystemExit(f"{release} is live; pages open now may read its copies")
+    s3 = s3 or _bucket()
+    objects, published = _published(s3, bucket)
+    if release not in published:
+        raise SystemExit(f"{release} is not published")
+    files = published[release]
+    held = {path: holder for path, holder in holders(files, published, objects).items() if holder != release}
+    copies = [_key(release, path) for path in held if _key(release, path) in objects]
+    size = sum(objects[key] for key in copies)
+    if _key(release, SHARED) not in objects:
+        _put_index(s3, bucket, release, files, held)
+        return len(copies), size, "indexed"
+    if not delete:
+        return len(copies), size, "found"
+    written = s3.head_object(Bucket=bucket, Key=_key(release, SHARED))["LastModified"]
+    if dt.datetime.now(dt.UTC) - written < WAIT:
+        raise SystemExit(f"{release} got its {SHARED} at {written:%Y-%m-%d %H:%M} UTC; delete its copies a day later")
+    index = json.loads(s3.get_object(Bucket=bucket, Key=_key(release, SHARED))["Body"].read())
+    if index != shared_index(release, files, held):
+        raise SystemExit(f"{release}/{SHARED} does not say where the files lie now; nothing was deleted")
+    for start in range(0, len(copies), 1000):
+        answer = s3.delete_objects(Bucket=bucket, Delete={"Objects": [{"Key": key} for key in copies[start:start + 1000]],
+                                                          "Quiet": True})
+        if answer.get("Errors"):
+            raise SystemExit(f"{len(answer['Errors'])} files were not deleted, such as {answer['Errors'][0]}; run it again")
+    return len(copies), size, "deleted"
