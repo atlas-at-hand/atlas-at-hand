@@ -124,7 +124,7 @@ def _hillerod(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
         roads += [dict(r, **{"from": max(r["from"], newest)}) if newest and r["surface"] != "rail" else r for r in made]
     lanes = today.ways(fabric.lanes(features, geography), shapely.prepared.prep(shapely.Polygon()), near, starts, rail_from=1864,
                        old_from=1600, motorways_from=1970, water=water.buffer(-3), tolerance=2.4, earliest=1000)
-    roads = (fabric.road_years(roads, geography, near, forests) + fabric.lane_surfaces(fabric.road_years(lanes, geography, near, forests))
+    roads = (fabric.road_years(roads, geography, near, forests) + fabric.lane_surfaces(fabric.road_years(fabric.old_lanes(lanes, geography), geography, near, forests))
              + fabric.drawn_railways(geography))
     avenues = [(place.line(a["points"]), place.year(a["from"])) for a in geography["avenues"]]
     planted = trees.plant(green, avenues, geography, water, houses + city.taken_land(taken), dry, fields, shapely.union_all([shape for shape, _, _ in taken]))

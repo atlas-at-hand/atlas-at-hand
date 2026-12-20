@@ -275,13 +275,14 @@ def road_years(roads: list[dict], geography: dict, near: cKDTree | None = None, 
 
     A road out in the country takes its year from the houses along it, which are mostly of today; but the roads between the
     villages are old, so none outside the town of 1950 is younger than `country_roads`, unless today's houses crowd along
-    it (`near`, the middles of all houses) and are young. Small roads in the kings' forests (`forests`) are no older than
+    it (`near`, the middles of all houses) and are young, away from the villages' middles. Small roads in the kings' forests (`forests`) are no older than
     the hunting roads of 1680. Before asphalt, a road is of earth, or of cobbles in the old town from 1700 (`surfaces`).
     """
     lines = [(place.line(r["points"]), place.year(r["from"])) for r in geography["railways"] if not r.get("draw")]
     town = prep(shapely.union_all([place.area(a) for g in geography["growth"] for a in g["areas"]]))
     old = prep(place.area(geography["old"])) if "old" in geography else None
     woods = prep(forests) if forests is not None else None
+    villages = prep(shapely.union_all([shapely.Point(place.spot(v["at"])).buffer(v["radius"]) for v in geography.get("villages", [])]))
     out = []
     for road in roads:
         line = shapely.LineString(road["points"])
@@ -291,7 +292,7 @@ def road_years(roads: list[dict], geography: dict, near: cKDTree | None = None, 
             out.append(road)
             continue
         if road["width"] < 12 and not town.contains(middle):
-            crowded = near is not None and road["from"] >= 1950 and len(near.query_ball_point([middle.x, middle.y], CROWD[0])) >= CROWD[1]
+            crowded = near is not None and road["from"] >= 1950 and not villages.contains(middle) and len(near.query_ball_point([middle.x, middle.y], CROWD[0])) >= CROWD[1]
             if not crowded:
                 road["from"] = min(road["from"], geography["country_roads"])
             if woods is not None and road["width"] < 9 and woods.contains(middle):
@@ -325,6 +326,11 @@ def lanes(features: list[Feature], geography: dict) -> list[Feature]:
         if (kind in VILLAGE_ROADS or any(word in f.tags.get("name", "") for word in VILLAGE_STREETS)) and reach.intersects(place.plane(f.shape)):
             out.append(Feature(f.id, {**f.tags, "highway": "tertiary"}, f.shape))
     return out
+
+
+def old_lanes(roads: list[dict], geography: dict) -> list[dict]:
+    """The village roads of `lanes` as old as the villages, even where today's houses crowd along them."""
+    return [dict(r, **{"from": min(r["from"], geography["country_roads"])}) for r in roads]
 
 
 def lane_surfaces(roads: list[dict]) -> list[dict]:
