@@ -25,9 +25,9 @@ export interface Moment {
   step?: { war: War; step: Step };
 }
 
-/** The vector sets of the layers that are on. They share one index, which a city's set does not. */
+/** The vector sets of the layers that are on. They share one index, which the sets of cities and roads do not. */
 export function activeVectors(catalogue: Catalogue | null, layers: readonly LayerId[]): VectorSet[] {
-  return (catalogue?.vectors ?? []).filter((set) => set.layer !== 'cities' && layers.includes(set.layer));
+  return (catalogue?.vectors ?? []).filter((set) => set.layer !== 'cities' && set.layer !== 'roads' && layers.includes(set.layer));
 }
 
 /** The release's timeline, loaded when a date needs it. The sets of a release share one. */

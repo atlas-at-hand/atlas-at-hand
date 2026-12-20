@@ -3,6 +3,7 @@ import { dataUrl } from '../data/catalogue';
 import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
 import { CLOSED_IN_CITY } from '../gl/phone';
 import type { RegionScene } from '../gl/regionLayer';
+import type { RoadScene } from '../gl/roadLayer';
 import type { Projection, View } from '../gl/view';
 import type { CityName } from '../city/names';
 import { NameLayer, type NameScene } from '../names/nameLayer';
@@ -51,6 +52,7 @@ interface Props {
   layers: GridLayer[];
   /** States, borders and inland water. */
   regions: RegionScene | null;
+  roads: RoadScene | null;
   names: NameScene | null;
   /** A city to show close up. */
   city: CityScene | null;
@@ -79,7 +81,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, names, city, cityNames, waiting, link, marker, credits, story, label, notes, testId } = props;
+  const { release, mode, camera, layers, regions, roads, names, city, cityNames, waiting, link, marker, credits, story, label, notes, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
@@ -140,6 +142,7 @@ export function GlView(props: Props) {
     map?.setLayers(layers);
   }, [map, layers]);
   useEffect(() => map?.setRegions(regions), [map, regions]);
+  useEffect(() => map?.setRoads(roads), [map, roads]);
   useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {

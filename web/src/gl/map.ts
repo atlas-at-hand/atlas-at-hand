@@ -7,6 +7,7 @@ import { CityLayer, presence } from './cityLayer';
 import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
+import { RoadLayer, type RoadScene } from './roadLayer';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
@@ -104,6 +105,8 @@ interface Gpu {
   ramps: Map<string, WebGLTexture>;
   /** Made when a map first shows regions. */
   regions: RegionLayer | null;
+  /** Made when a map first shows roads. */
+  roads: RoadLayer | null;
   /** Made when the camera first comes close to it. */
   city: CityLayer | null;
 }
@@ -116,6 +119,7 @@ export class GlobeMap {
   private shown: GridLayer[] = [];
   private dots: Dot[] = [];
   private scene: RegionScene | null = null;
+  private roads: RoadScene | null = null;
   private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
@@ -222,6 +226,12 @@ export class GlobeMap {
     if (this.gpu) void this.showRegions(this.gpu);
   }
 
+  /** Show the roads of a year, or none. */
+  setRoads(roads: RoadScene | null): void {
+    this.roads = roads;
+    if (this.gpu) void this.showRoads(this.gpu);
+  }
+
   /** Show a city close up, or none. */
   setCity(city: CityScene | null): void {
     this.city = city;
@@ -313,11 +323,12 @@ export class GlobeMap {
         gridRequests: new Map(),
         ramps: new Map(),
         regions: null,
+        roads: null,
         city: null,
       };
       this.fillDots(this.gpu);
       this.redraw();
-      await Promise.all([this.load(), this.showRegions(this.gpu)]);
+      await Promise.all([this.load(), this.showRegions(this.gpu), this.showRoads(this.gpu)]);
     } catch (error) {
       if (!this.destroyed && !gl.isContextLost()) this.events.onError(error);
     }
@@ -365,6 +376,30 @@ export class GlobeMap {
       if (this.gpu !== gpu || this.destroyed) return;
     }
     gpu.regions.show(this.scene);
+    this.redraw();
+  }
+
+  private roadsMade: { gpu: Gpu; layer: Promise<RoadLayer> } | null = null;
+
+  private async showRoads(gpu: Gpu): Promise<void> {
+    if (!gpu.roads) {
+      if (!this.roads) return;
+      const fail = (error: unknown) => {
+        if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
+      };
+      if (this.roadsMade?.gpu !== gpu) this.roadsMade = { gpu, layer: RoadLayer.create(gpu.device, () => this.redraw(), fail) };
+      this.loading++;
+      try {
+        gpu.roads = await this.roadsMade.layer;
+      } catch (error) {
+        fail(error);
+        return;
+      } finally {
+        this.loading--;
+      }
+      if (this.gpu !== gpu || this.destroyed) return;
+    }
+    gpu.roads.show(this.roads);
     this.redraw();
   }
 
@@ -534,6 +569,7 @@ export class GlobeMap {
     scissor(true);
     for (const layer of shown) if (layer !== relief) this.drawLayer(gpu, layer, ratio);
     scissor(false);
+    if (quiet > 0) gpu.roads?.draw(view, ratio, place, quiet);
     if (quiet > 0) gpu.regions?.drawLines(view, ratio, place, quiet);
     if (city) {
       city.draw(view, width, height);
@@ -549,7 +585,7 @@ export class GlobeMap {
     for (const drawn of this.followers) drawn(view);
 
     // Over a city the states are not drawn, and then they need not load either.
-    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !(quiet > 0 && gpu.regions?.busy) && !(this.city && gpu.city?.busy) && this.wanted.length === shown.length;
+    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !(quiet > 0 && (gpu.regions?.busy || gpu.roads?.busy)) && !(this.city && gpu.city?.busy) && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 

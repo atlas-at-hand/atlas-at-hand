@@ -18,7 +18,7 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-Layer = Literal["terrain", "sea_ice", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "wars", "names", "cities"]
+Layer = Literal["terrain", "sea_ice", "coastline", "ice", "inland_water", "biome", "landscape_change", "states", "peoples", "roads", "wars", "names", "cities"]
 
 # Variants per layer, default first. web/src/state/mapState.ts mirrors this.
 VARIANTS: dict[str, tuple[str, ...]] = {
@@ -180,8 +180,10 @@ class VectorSet(_Strict):
     attribution: str
     citation: str
     publishable: bool
-    # The astronomical year the data begins. Before it the layer is unmapped. It runs to today.
+    # The astronomical year the data begins. Before it the layer is unmapped.
     first_year: int
+    # The last year it covers. None runs to today.
+    last_year: int | None = None
     legend: tuple[LegendEntry, ...]
     # Relative to the release directory.
     index: str

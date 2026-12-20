@@ -4,13 +4,14 @@ import { CITIES } from '../city/cities';
 import { type CityIndex, nameIn, phaseAt, stageAt } from '../city/model';
 import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
-import { formatResolution, shownDate, sourceDate } from '../data/describe';
+import { formatResolution, notMapped, shownDate, sourceDate } from '../data/describe';
+import { covers } from '../data/roads';
 import { type Moment, useHolders } from '../data/vectors';
 import type { Names } from '../names/names';
 import { eraLabels, locale, t } from '../i18n';
 import { type Peoples } from '../regions/peoples';
 import { peopleIn } from './CityPanel';
-import { polityName, type Timeline } from '../regions/timeline';
+import { polityName, type Timeline, yearOf } from '../regions/timeline';
 import type { MapState } from '../state/mapState';
 
 interface Props {
@@ -102,9 +103,7 @@ function VectorDetails({ set, moment, timeline, peoples, names }: { set: VectorS
     ['capitalsTitle', set.layer === 'names' && timeline && names ? capitals(timeline, names, moment.date) : []],
     ['migrationsTitle', here?.moving ?? []],
   ] as const;
-  if (moment.date < set.first_year) {
-    return <p>{t('notMappedBefore', { date: formatYear(set.first_year, locale, eraLabels) })}</p>;
-  }
+  if (!covers(set, yearOf(moment.date))) return <p>{notMapped(set, moment.date)}</p>;
   return (
     <>
       {!set.publishable && <p className="notice">{t('internalOnly')}</p>}

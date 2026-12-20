@@ -1,0 +1,59 @@
+id: itiner-e-2026
+name: "Itiner-e: the digital atlas of ancient roads (Brughmans, de Soto, Pažout and Bjerregaard Vahlstrup)"
+version: >-
+  The full export of the night before 2026-12-20, route-segments.ndjson. The
+  site writes the export anew every night and keeps no older ones, so
+  itiner-e-2026.lock.json's SHA-256 names the version, and the stored file is
+  the only copy of it.
+reviewed_on: 2026-12-20
+url: https://itiner-e.org/about
+doi:
+  unknown: >-
+    The export has none. Zenodo holds an older, fixed version of the same data
+    (doi:10.5281/zenodo.17122148), which names no licence, so the atlas does
+    not use it.
+citation: >-
+  Brughmans, T., de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024).
+  Itiner-e: the digital atlas of ancient roads. https://itiner-e.org.
+  Described in de Soto, P. et al. (2025), Itiner-e: A high-resolution dataset
+  of roads of the Roman Empire, Scientific Data,
+  doi:10.1038/s41597-025-06140-z.
+licence: >-
+  CC BY 4.0. The site's page "About", under "License": "Itiner-e: the digital
+  atlas of ancient roads © 2024 by Brughmans, Pažout, de Soto and Bjerregaard
+  Vahlstrup is licensed under CC BY 4.0". The same page offers the export. The
+  atlas publishes its derived layer under CC BY-SA 4.0, which CC BY 4.0
+  section 3(a)(4) allows, with the credit and a note of the changes.
+licence_url: https://creativecommons.org/licenses/by/4.0/
+redistribution: permitted
+derived_products: permitted
+exports: permitted
+spatial_coverage: >-
+  The Roman Empire at its largest: longitudes -9.45 to 41.57, latitudes 22.69
+  to 55.98. 15,187 roads (5,920 main, 9,267 secondary) of about 299,000 km.
+  The file also has 1,163 sea lanes, which come from the simulation of Gal,
+  Saaroni and Cvikel (Mendeley Data hzbg2wyjxb) and have terms of their own,
+  and 834 rivers, most without a source. The atlas uses neither.
+temporal_coverage: >-
+  About 300 BCE to 300 CE, with the empire at its height in the second
+  century. The data say little of when a road was built: 504 roads have a
+  start, the oldest 514 BCE, and 208 an end.
+time_slices: >-
+  Not applicable. Each road has a start (lowerDate) and an end (upperDate) in
+  years CE, negative for BCE, where 0 means that the date is not known.
+bp_epoch: not_applicable
+grid_spacing: Not gridded. Lines with a point about every 400 m.
+cell_registration: not_gridded
+horizontal_crs: >-
+  GeoJSON longitude and latitude in degrees, which RFC 7946 sets as WGS 84.
+vertical_reference: Not applicable. The lines have no heights that the atlas uses.
+method: >-
+  The authors found the roads in archaeological and historical studies,
+  placed them on old and modern topographic maps and on pictures from the air
+  and from space, and drew each between two places or crossings by hand. Every
+  road names the person who drew it, and nearly all the works used.
+uncertainty: >-
+  A class for every road. Certain (1,082 roads): well documented, within 50 m
+  in mountains and 200 m in plains. Conjectured (13,300): identified, with a
+  less exact course. Hypothetical (805): known of but not placed, with a
+  course that was never fixed, or only thought to have existed.
