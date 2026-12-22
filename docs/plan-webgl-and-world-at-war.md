@@ -1337,7 +1337,7 @@ The Maya city of the Puuc hills, a land without rivers, from the first villages 
 - **What is estimated:** every house of the people before 1975, how many people there were, the places of Nohpat, Xcoch and Cehtzuc (read from mounds in the terrain), the ponds, the cisterns, the wall, the line of the white way between its ends, the paths, and most single years.
 - **The ground:** `derivations/uxmal/relief.py` takes the forest off, keeps the hills and takes the pyramids off where the great ruins are.
 - **Known flaws:** the ground does not change with time, so the terraces are there before the city. Santa Elena and Kabah lie near the edge of the fine ground. Most small buildings are missing, because the surveys are not open.
-- **Speed** SPEED
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
 
 ## Not decided here
