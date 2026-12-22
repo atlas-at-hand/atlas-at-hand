@@ -14,6 +14,7 @@ import { MATERIAL } from './materials';
 import { cityNames } from './names';
 import { CitySolids, standsIn, strips, WAY_STRIDE } from './shapes';
 import { SOLID_STRIDE, Solids } from './solids';
+import { bodies } from './teotihuacan';
 import { BLOCK_STRIDE, blockShape, boxAround, inset, MOST_CORNERS, readBlocks, readTile, ROOF_STRIDE, STAND_STRIDE, TREE_STRIDE, WALL_STRIDE } from './tiles';
 
 // The made-up town of the pipeline's tests (pipeline/tests/made_up_city.py).
@@ -458,6 +459,28 @@ describe('shapes', () => {
     expect(highest({ kind: 'ramp', width: 5.5, depth: 21, height: 3.5 })).toBeCloseTo(4.1, 1);
     expect(highest({ kind: 'trench', width: 26, depth: 78, height: 4 })).toBeCloseTo(4, 1);
     expect(highest({ kind: 'horse', width: 4.5, depth: 11, height: 12.5 })).toBeCloseTo(12.5, 1);
+  });
+
+  it('stacks the bodies of a platform of Teotihuacan under its temple, and leaves a mound of the same height under grass', () => {
+    const platform: Shape = { kind: 'talud', width: 65, depth: 60, height: 19, tiers: 6, top: [20, 18], tablero: true, shrine: 7, heads: 'all', front: [50, 32, 13] };
+    expect(highest(platform, 'whole')).toBeCloseTo(26, 0);
+    // The sides of its stair stand a little over the top.
+    expect(highest(platform, 'ruin')).toBeCloseTo(19.9, 1);
+    expect(highest(platform, 'grass')).toBeCloseTo(19, 0);
+    const steps = bodies(platform);
+    expect(steps).toHaveLength(6);
+    expect(steps.at(-1)!.head[0]).toBeCloseTo(20, 5);
+    for (const [i, step] of steps.entries()) if (i) expect(step.foot[0]).toBeLessThan(steps[i - 1]!.head[0] + 0.001);
+  });
+
+  it('builds a compound around its patios and leaves low walls of it, some under roofs', () => {
+    const compound: Shape = { kind: 'compound', width: 73, depth: 67, height: 5, patios: [3, 3] };
+    expect(highest(compound, 'whole')).toBeGreaterThan(5);
+    expect(highest(compound, 'whole')).toBeLessThan(9);
+    expect(highest(compound, 'ruin')).toBeLessThan(2.5);
+    expect(highest({ ...compound, cover: true }, 'ruin')).toBeGreaterThan(3.5);
+    // Balloons hang at their heights.
+    expect(highest({ kind: 'balloons', at: [[0, 0, 60, 16]] }, 'whole')).toBeCloseTo(60 + 16 * 1.25, 0);
   });
 
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {

@@ -394,6 +394,10 @@ PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step
 # Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
 MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
 
+# Between the Ciudadela and San Juan Teotihuacán, so that the whole ancient city lies on the finer ground, and Cerro Gordo in the north, Otumba in
+# the east, the convent of Acolman and the old shore of Lake Texcoco in the south-west on the rest. The valley lies about 2,280 m up.
+TEOTIHUACAN = City("teotihuacan", 19.6880, -98.8480, first=-599, low=2100.0, base=2280.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

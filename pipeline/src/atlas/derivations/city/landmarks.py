@@ -75,7 +75,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "apadana", "takht", "crag", "cruciform", "relief", "kaba", "tentcity",
          "megaron", "ramp", "trench", "horse",
          "rockcut", "nabtemple", "colonnades",
-         "harappan", "khuhi", "thul"}
+         "harappan", "khuhi", "thul",
+         "talud", "compound", "balloons"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -90,7 +91,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "apadana", "tentcity",
          "megaron",
          "nabtemple", "colonnades",
-         "harappan", "thul"}
+         "harappan", "thul",
+         "talud", "compound"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -112,9 +114,12 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "apadana": 3,
           "megaron": 2,
           "nabtemple": 5, "colonnades": 2,
-          "harappan": 1, "thul": 3}
+          "harappan": 1, "thul": 3,
+          "talud": 3, "compound": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
+# How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
+TALUD_STAIR = 4.2
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # How far the ground is made level before a front cut into a cliff, in metres, if it has no terrace, and how far into the cliff.
@@ -205,6 +210,13 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         if shape.get("round"):
             return shapely.union_all([shapely.Point(x, y).buffer(shape["width"] / 2), place.rectangle(*_ahead(x, y, turn, shape["width"] / 2), shape["width"] * 0.4, out * 2 + 4, turn)])
         return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "talud":
+        # The stair, and a platform built against the front with a stair of its own (web/src/city/teotihuacan.ts).
+        out = (shape["front"][1] - 1 if shape.get("front") else 0) + TALUD_STAIR
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "balloons":
+        # They fly over the houses.
+        return shapely.Point(x, y).buffer(2)
     if kind == "ballcourt":
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
@@ -433,7 +445,7 @@ def top(shape: dict) -> float:
         highs += [p["top"] for p in shape.get("spires", [])] + [d["top"] for d in shape.get("domes", [])]
     if shape["kind"] == "domed":
         highs += [shape["dome"]["top"], (shape.get("corners") or {}).get("top", 0), (shape.get("tower") or {}).get("top", 0)]
-    if "top" in shape and shape["kind"] != "drum":
+    if "top" in shape and shape["kind"] not in ("drum", "talud"):
         highs.append(shape["top"])
     elif isinstance(dome, dict):
         highs.append(dome["top"])
@@ -454,6 +466,10 @@ def top(shape: dict) -> float:
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
     if shape["kind"] == "teocalli":
         highs.append(shape["height"] + shape.get("shrine", shape["height"] * 0.25) * (1.3 if shape.get("round") else 1))
+    if shape["kind"] == "talud":
+        highs.append(shape["height"] + shape.get("shrine", 0))
+    if shape["kind"] == "balloons":
+        highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
     if shape["kind"] == "baroque":
         highs.append(shape.get("towers", 0))
     if shape["kind"] in ("stadium", "tent"):

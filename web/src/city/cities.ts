@@ -161,6 +161,11 @@ export const CITIES = [
     home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
   },
   {
+    // From over the south of the avenue, up it to the Pyramid of the Moon before Cerro Gordo, with the Ciudadela and the Pyramid of the Sun on the right.
+    id: 'teotihuacan', lat: 19.688, lon: -98.848, reach: 13_000,
+    home: { lat: 19.6885, lon: -98.8465, height: 2_300, tilt: 60, heading: 15 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

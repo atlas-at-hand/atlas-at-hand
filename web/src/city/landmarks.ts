@@ -15,6 +15,7 @@ import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
+import { balloons, compound, talud } from './teotihuacan';
 import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
@@ -329,6 +330,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'harappan': return harappan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'khuhi': return khuhi(out, shape);
     case 'thul': return thul(out, shape, look);
+    case 'talud': return talud(out, shape, look);
+    case 'compound': return compound(out, shape, look);
+    case 'balloons': return balloons(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

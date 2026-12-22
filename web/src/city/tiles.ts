@@ -214,6 +214,9 @@ const STYLES: Style[] = [
   // flat roofs of earth on beams)
   style(MATERIAL.plain, 0, 0, some('#a86c4c', '#b37553', '#9d6446', '#b98061', '#ab7250', '#c2946f', '#a5704f', '#bfa07a'),
     { flats: some('#b3966f', '#a88b66', '#bca27c', '#9f835f', '#b59c78') }),
+  // teotihuacano (the apartment compounds of Teotihuacan: blind walls of adobe and volcanic stone under lime plaster, most of them
+  // white and some painted red, under flat roofs of plaster)
+  style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
