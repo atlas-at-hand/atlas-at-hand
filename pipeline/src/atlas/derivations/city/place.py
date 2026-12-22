@@ -362,6 +362,9 @@ HUE = City("hue", 16.4640, 107.5870, first=-299)
 # Between the Ishtar Gate and Esagila, so that the whole inner city, the palaces and the summer palace at Babil lie on the
 # finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
 BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
+# On the great street by the theatre of Palmyra, so that the ruins, the spring, the valley of the tombs, the castle and the new
+# town lie on the finer ground in the middle, and the oasis, the salt flat and the airfield on the rest. About 400 m above the sea.
+PALMYRA = City("palmyra", 34.5510, 38.2680, first=-2499, low=340.0, base=400.0)
 
 # In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
 # Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.

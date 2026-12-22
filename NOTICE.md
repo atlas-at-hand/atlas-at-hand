@@ -801,6 +801,19 @@ Database License, and so are these. The heights of the ground come from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/great_zimbabwe/` are the atlas's own.
 
+The houses, streets and trees of Palmyra (`palmyra/` in a release) are derived
+from OpenStreetMap and from the buildings of Overture Maps (OpenStreetMap and
+Microsoft ML Buildings), both under the Open Database License, and so are these. The late
+Roman wall, the outer wall, the village around the Temple of Bel, the first new
+town, the palm groves and the gardens follow the map "Palmyre", 1:10,000, by the
+Bureau topographique des troupes du Levant of 1939 (Bibliothèque nationale de
+France, public domain). The heights of the ground come from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed, and the years and
+heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
+landmarks and outlines in `content/palmyra/` are the atlas's own, under CC BY-SA
+4.0.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

@@ -455,6 +455,11 @@ export const CITIES = [
     id: 'great_zimbabwe', lat: -20.25, lon: 30.93, reach: 13_000,
     home: { lat: -20.2715, lon: 30.9343, height: 900, tilt: 60, heading: -8 },
   },
+  {
+    // From over the Temple of Bel, up the great street to the tetrapylon, with the valley of the tombs and the castle behind.
+    id: 'palmyra', lat: 34.551, lon: 38.268, reach: 13_000,
+    home: { lat: 34.5503, lon: 38.2695, height: 1_500, tilt: 60, heading: 300 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

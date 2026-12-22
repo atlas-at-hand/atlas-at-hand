@@ -1211,6 +1211,17 @@ The city of dry stone near Masvingo, from farmers on a granite hill in 300 to to
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and while other cities were being built: 23 frames a second today (41 ms and 3.5 million triangles) and in 1400 (42 ms, 3.9 million). In the same conditions Havana had 39. Leaving out one kind of drawing at a time shows that two thirds of the time goes to the ground, which fills the whole picture here, and hardly any to the houses, walls and trees. It has not been measured on a real phone.
 - **Size:** 6.2 MB on disk for all dates. Deriving takes about 75 seconds.
 
+## The city of Palmyra (2026-12-22)
+
+From the first town by the spring Efqa in 2500 BCE to today in 32 stages: Tadmor in the letters of Mari, the Arameans, the town south of the stream bed, the first tower tombs, Mark Antony's raid, the Temple of Bel of 32, the caravans, Hadrian's visit, the tariff of 137, the Great Colonnade, the arch, Odaenathus, Zenobia, Aurelian and the sack of 273, Diocletian's camp and wall, Justinian, the caliphs, the market in the colonnade, the walls torn down in 745, the fort of 1132, the castle, Fakhr al-Din, Wood and Dawkins, the village in the temple, the new town of 1932, the prison, the destruction of 2015 and 2017, and the end of the war.
+
+- **What is known:** 105 landmarks, most of them on their outlines in OpenStreetMap. The late Roman wall, the outer wall, the village around the temple, the first new town, the groves and the gardens follow a French map of 1939 in the public domain, set on the ground by places that OpenStreetMap has too, to about 10 metres. One new shape (`palmyrene`) draws the temples, streets with columns, courts, tower tombs, the arch, the tetrapylon and the theatre, whole, as ruins and as rubble. Today's houses are Overture's outlines.
+- **What is estimated:** every ordinary house from before our time, side streets, caravan roads, how full each quarter was, the size of the oasis in each age, which outline is the tomb of Elahbel, Atenatan or Kitot, the places of the three tombs under the ground, and the years in which the columns fell.
+- **Debated, and said so in the texts:** Solomon's Tadmor, how much was destroyed in 273, how many people lived here under Zenobia, and who built the castle.
+- **Known flaws:** the ruins have about as many columns as stand, not the very ones. The tombs under the ground show only their stairs. How much of the new town was destroyed in the war is not drawn house by house.
+- **Speed** on this MacBook while the map turns over the ruins, in a large sharp window (1600 by 1000 at 2x) with other work running: 26 frames a second in 260 (38 ms and 4.2 million triangles) and 24 in 2010 (41 ms, 4.1 million). Babylon ran at 24 in the same run. In a window of a phone's size it is 48 in 260. It has not been measured on a real phone.
+- **Size:** 2.5 MB on disk. Deriving takes 20 to 50 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

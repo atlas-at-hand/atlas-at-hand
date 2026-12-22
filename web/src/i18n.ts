@@ -274,6 +274,7 @@ const en = {
   'cityEnterText.mohenjo_daro': 'See Mohenjo-daro rise on the plain of the Indus, with its Great Bath and its streets of brick, lie empty for ages and be dug out again, up close.',
   'cityEnterText.teotihuacan': 'See the city of the great pyramids grow from farming villages, stand at its height, burn, and come to light again, up close.',
   'cityEnterText.tikal': 'See Tikal grow from clearings in the forest to a city of red temples, empty in the tenth century and come out of the trees again, up close.',
+  'cityEnterText.palmyra': 'See Palmyra up close, from a spring in the desert to the city of the caravans and Zenobia, its ruins, and what the war left of them.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.nara': 'See Heijō-kyō laid out on its grid among the tombs and rice fields, its temples rise and its palace go back to fields, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',

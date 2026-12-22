@@ -10,6 +10,7 @@ import { arg, manar } from './herat';
 import { babylonian } from './babylon';
 import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
 import { domus } from './pompeii';
+import { palmyrene } from './palmyra';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
@@ -369,6 +370,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'stonecone': return stonecone(out, shape);
     case 'monoliths': return monoliths(out, shape);
     case 'boulders': return boulders(out, shape);
+    case 'palmyrene': return palmyrene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
