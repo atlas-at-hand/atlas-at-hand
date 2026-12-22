@@ -25,6 +25,7 @@ import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
+import { bosco, broletto, caselli, castello, colonne, duomo, galleria, lombarda, lorenzo, pirellone, sansiro, velasca } from './milan';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -454,6 +455,18 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'range': return range(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'portal': return portal(out, shape, look);
     case 'chultun': return chultun(out, shape, look);
+    case 'duomo': return duomo(out, shape);
+    case 'castello': return castello(out, shape);
+    case 'galleria': return galleria(out, shape);
+    case 'velasca': return velasca(out, shape);
+    case 'sansiro': return sansiro(out, shape);
+    case 'bosco': return bosco(out, shape);
+    case 'lorenzo': return lorenzo(out, shape);
+    case 'lombarda': return lombarda(out, shape);
+    case 'broletto': return broletto(out, shape);
+    case 'pirellone': return pirellone(out, shape);
+    case 'caselli': return caselli(out, shape);
+    case 'colonne': return colonne(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

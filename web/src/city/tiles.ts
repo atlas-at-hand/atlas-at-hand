@@ -234,6 +234,11 @@ const STYLES: Style[] = [
   // roofs, as on the plaques of the Town Mosaic)
   style(MATERIAL.timber, 2.8, 3, some('#e2d2ae', '#d9c49a', '#e8dcc0', '#d2b888', '#dcb898', '#cfb48c', '#e4d6b8'),
     { flats: some('#bfa983', '#b39d78', '#c8b48f', '#ab9570') }),
+  // cotto (houses of medieval Lombardy, of bare red brick under tiles), milanese (houses of the 16th to the 19th century, plastered
+  // in the yellow of Milan, in ochre, straw and grey, under tiles)
+  style(MATERIAL.windows, 3.6, 3.4, some('#a8684c', '#b07556', '#9c5e45', '#b98566', '#a56f54', '#c39a78'), { tiled: 100, roofs: some('#9f6048', '#94573f', '#aa6c52', '#8b5340') }),
+  style(MATERIAL.windows, 3, 3.7, some('#e0bf74', '#d9b56a', '#e6cc8f', '#dcc79c', '#d2ab6c', '#cfc2a4', '#e3d2a8', '#c9a878', '#d8cdb6'),
+    { tiled: 100, roofs: some('#a5644a', '#9a5b43', '#af7056', '#8f5540', '#a87058') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

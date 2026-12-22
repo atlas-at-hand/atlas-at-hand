@@ -1,0 +1,273 @@
+# Where Milan was built up and when, its walls, canals and streets. Places are latitude and longitude.
+# The outlines are drawn by hand from general knowledge of published maps (the plan of Lafrery of 1573, the plan of the
+# Astronomers of Brera of 1807 and the usual reconstructions of the Roman and medieval walls) and are approximate. The walls
+# and the inner ring follow the streets that lie on them today. Houses inside the outlines are estimates: the pipeline lays
+# out lots and gives each house its years (pipeline/src/atlas/derivations/milan/).
+
+# The city inside the Spanish walls, where most houses that stand are old.
+old: &spanish [[45.48122, 9.18224], [45.48079, 9.18690], [45.47976, 9.19213], [45.47939, 9.19379], [45.47746, 9.19830], [45.47430, 9.20495], [45.47380, 9.20542], [45.47096, 9.20566], [45.46797, 9.20599], [45.46763, 9.20685],
+        [45.46364, 9.20723], [45.46057, 9.20760], [45.45791, 9.20580], [45.45374, 9.20352], [45.45215, 9.20233], [45.45188, 9.20091], [45.45198, 9.19663], [45.45205, 9.18951], [45.45191, 9.18690], [45.45231, 9.18073],
+        [45.45228, 9.17740], [45.45504, 9.17265], [45.45887, 9.16838], [45.46147, 9.16448], [45.46297, 9.16505], [45.46797, 9.16686], [45.47013, 9.17028], [45.47173, 9.17265], [45.47263, 9.17208], [45.47403, 9.16990],
+        [45.47613, 9.17170], [45.47619, 9.17322], [45.47809, 9.17607], [45.47723, 9.17797], [45.47769, 9.18106]]
+
+# How much of the lots of the city that stood was built on, through its lean and full centuries. Between two years the
+# share runs straight. The Goths emptied the city in 539, and Barbarossa in 1162. Gardens stayed inside the Spanish walls until
+# the 19th century.
+occupied: [[49 BCE, 0.5], [100, 0.8], [300, 0.92], [400, 0.8], [538, 0.55], [545, 0.15], [774, 0.25], [1000, 0.55], [1150, 0.85], [1162, 0.05], [1168, 0.3], [1200, 0.7], [1288, 0.95],
+  [1400, 0.85], [1500, 0.92], [1576, 0.9], [1632, 0.75], [1750, 0.9], [1860, 1]]
+
+# Towns and villages before today's lots, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it.
+early:
+  # Huts around the sanctuary. Digs found traces of them under the Royal Palace, the Via Moneta and the Via Meravigli.
+  - name: Medhelanon
+    lot: 320
+    levels: [[592 BCE, 0], [589 BCE, 0.1], [400 BCE, 0.22], [250 BCE, 0.4], [150 BCE, 0.45], [60 BCE, 0.45], [48 BCE, 0]]
+    area: [[45.46580, 9.18250], [45.46630, 9.18700], [45.46560, 9.19150], [45.46330, 9.19250], [45.46150, 9.19000], [45.46200, 9.18400], [45.46380, 9.18150]]
+
+# The ground lived on by each year. Today's lots take the year of their first house from it: some time between the
+# outline that first holds them and the one before. Outside the last outline the census tells when the ground was built on.
+growth:
+  # The Roman town inside its first walls.
+  - year: 49 BCE
+    areas:
+      - &roman [[45.46790, 9.18144], [45.46880, 9.18429], [45.46910, 9.18823], [45.46630, 9.19094], [45.46490, 9.19336], [45.46297, 9.19269], [45.46097, 9.19022], [45.45831, 9.18690], [45.45814, 9.18604], [45.46024, 9.18120],
+        [45.46044, 9.17778], [45.46314, 9.17731], [45.46564, 9.17802], [45.46574, 9.18039]]
+  # Suburbs at the gates, towards the amphitheatre and along the roads to Rome and to the east.
+  - year: 150
+    areas:
+      - [[45.46900, 9.18000], [45.47050, 9.18700], [45.46850, 9.19350], [45.46580, 9.19650], [45.46180, 9.19300], [45.45750, 9.19350], [45.45900, 9.18900], [45.45600, 9.18300], [45.45600, 9.17700], [45.46000, 9.17700], [45.46350, 9.17600], [45.46700, 9.17750]]
+  # Maximian's capital, with new quarters inside his wall in the east and west.
+  - year: 300
+    areas:
+      - [[45.47000, 9.17900], [45.47200, 9.18600], [45.46980, 9.19500], [45.46700, 9.20000], [45.46250, 9.19600], [45.45700, 9.19400], [45.45750, 9.18900], [45.45500, 9.18300], [45.45500, 9.17700], [45.46000, 9.17450], [45.46350, 9.17350], [45.46750, 9.17600]]
+  # The ring of 1156 with the suburbs that it took in.
+  - year: 1160
+    areas:
+      - &ring [[45.47147, 9.18271], [45.47160, 9.18260], [45.47171, 9.18260], [45.47177, 9.18268], [45.47250, 9.18549], [45.47291, 9.18741], [45.47299, 9.18842], [45.47323, 9.19032], [45.47252, 9.19449], [45.47244, 9.19490],
+        [45.47225, 9.19522], [45.46979, 9.19822], [45.46872, 9.19933], [45.46811, 9.19983], [45.46722, 9.20047], [45.46694, 9.20054], [45.46554, 9.20043], [45.46419, 9.19972], [45.45958, 9.19534], [45.45750, 9.19326],
+        [45.45738, 9.19292], [45.45712, 9.19077], [45.45607, 9.18802], [45.45601, 9.18781], [45.45603, 9.18741], [45.45648, 9.18483], [45.45692, 9.18280], [45.45756, 9.18040], [45.45881, 9.17769], [45.45969, 9.17618],
+        [45.46034, 9.17513], [45.46165, 9.17336], [45.46247, 9.17369], [45.46570, 9.17548], [45.46772, 9.17680], [45.46788, 9.17684], [45.46786, 9.17660]]
+  # The city that Bonvesin de la Riva praised, with boroughs along the roads outside its gates.
+  - year: 1290
+    areas:
+      - *ring
+      - [[45.47250, 9.18400], [45.47750, 9.18580], [45.47750, 9.18780], [45.47300, 9.18700]]
+      - [[45.45750, 9.17950], [45.45300, 9.17950], [45.45300, 9.18250], [45.45750, 9.18250]]
+      - [[45.45800, 9.19150], [45.45450, 9.19600], [45.45550, 9.19850], [45.45900, 9.19400]]
+      - [[45.46650, 9.17500], [45.46680, 9.17000], [45.46500, 9.17000], [45.46450, 9.17500]]
+      - [[45.46950, 9.19850], [45.47200, 9.20150], [45.47100, 9.20320], [45.46850, 9.20050]]
+  # The boroughs reach the Spanish walls. Gardens and convents lie between them.
+  - year: 1560
+    areas:
+      - *ring
+      - [[45.47200, 9.18200], [45.47950, 9.18480], [45.48030, 9.18800], [45.47600, 9.18950], [45.47300, 9.18900]]
+      - [[45.45850, 9.17600], [45.45400, 9.17650], [45.45280, 9.18000], [45.45280, 9.18450], [45.45400, 9.18800], [45.45750, 9.18900]]
+      - [[45.45850, 9.19050], [45.45450, 9.19350], [45.45220, 9.20050], [45.45400, 9.20250], [45.45750, 9.19950], [45.46050, 9.19700]]
+      - [[45.46800, 9.17450], [45.46780, 9.16850], [45.46450, 9.16850], [45.46250, 9.17400]]
+      - [[45.47000, 9.19700], [45.47400, 9.20250], [45.47250, 9.20480], [45.46700, 9.20200]]
+      - [[45.46300, 9.19900], [45.46350, 9.20500], [45.46100, 9.20500], [45.46050, 9.19750]]
+  - year: 1800
+    areas:
+      - *ring
+      - [[45.47050, 9.18100], [45.47950, 9.18300], [45.48030, 9.18900], [45.47850, 9.19300], [45.47300, 9.19500]]
+      - [[45.45950, 9.17350], [45.45500, 9.17300], [45.45260, 9.17700], [45.45260, 9.18450], [45.45260, 9.19050], [45.45750, 9.19050]]
+      - [[45.45800, 9.18950], [45.45300, 9.19150], [45.45120, 9.19900], [45.45350, 9.20350], [45.45850, 9.20250], [45.46150, 9.19700]]
+      - [[45.46850, 9.17450], [45.46850, 9.16750], [45.46350, 9.16750], [45.46000, 9.17300], [45.46200, 9.17450]]
+      - [[45.47150, 9.19600], [45.47450, 9.20350], [45.47250, 9.20580], [45.46600, 9.20450], [45.46550, 9.20100]]
+      - [[45.46500, 9.19900], [45.46450, 9.20650], [45.46000, 9.20650], [45.45950, 9.19600]]
+  # The whole ground inside the walls, and the first suburbs at the stations and gates.
+  - year: 1870
+    areas:
+      - *spanish
+      - [[45.48050, 9.18450], [45.48700, 9.18300], [45.48750, 9.18900], [45.48250, 9.19400], [45.47930, 9.19350]]
+      - [[45.47450, 9.20450], [45.47900, 9.20800], [45.47750, 9.21150], [45.47250, 9.20750]]
+      - [[45.45300, 9.17900], [45.44900, 9.17500], [45.44750, 9.17800], [45.45150, 9.18200]]
+      - [[45.45250, 9.20200], [45.44900, 9.20650], [45.45050, 9.20800], [45.45400, 9.20500]]
+  # The first quarters of Beruto's plan, and the factories in the north.
+  - year: 1890
+    areas:
+      - [[45.48050, 9.17200], [45.48750, 9.17500], [45.49250, 9.18300], [45.49050, 9.19400], [45.48400, 9.20000], [45.48500, 9.21200], [45.47800, 9.21700], [45.46900, 9.21400], [45.46000, 9.21300], [45.45200, 9.21200], [45.44700, 9.20800],
+         [45.44850, 9.19700], [45.44900, 9.18600], [45.44550, 9.17700], [45.44800, 9.16900], [45.45400, 9.16300], [45.46200, 9.15900], [45.47000, 9.16000], [45.47700, 9.16500]]
+  - year: 1914
+    areas:
+      - [[45.48700, 9.15200], [45.49700, 9.16600], [45.50000, 9.18300], [45.49800, 9.20200], [45.49700, 9.21800], [45.48900, 9.22800], [45.47800, 9.23000], [45.46500, 9.22800], [45.45500, 9.22300], [45.44600, 9.21800], [45.43900, 9.20800],
+         [45.44000, 9.19200], [45.43900, 9.17600], [45.44200, 9.16200], [45.45000, 9.15300], [45.46100, 9.14700], [45.47300, 9.14600]]
+  - year: 1945
+    areas:
+      - [[45.49200, 9.12800], [45.50800, 9.14400], [45.51300, 9.16800], [45.51600, 9.19300], [45.51800, 9.21800], [45.51000, 9.23800], [45.49500, 9.24400], [45.47800, 9.24400], [45.46000, 9.24200], [45.44600, 9.23800], [45.43300, 9.22600],
+         [45.42900, 9.20600], [45.43000, 9.18400], [45.42900, 9.16600], [45.43300, 9.14800], [45.44500, 9.13600], [45.46100, 9.12600], [45.47800, 9.12200]]
+
+# Villages and towns around the city until it reached them, laid out by rule. `at` is near their old church or square,
+# and they take their place from today's oldest houses close by. `radius` is in metres.
+villages:
+  - {name: Sesto San Giovanni, at: [45.53500, 9.23000], radius: 260, levels: [[900, 0.12], [1500, 0.3], [1850, 0.55], [1930, 0]]}
+  - {name: Greco, at: [45.50250, 9.21100], radius: 170, levels: [[1100, 0.15], [1600, 0.3], [1850, 0.45], [1935, 0]]}
+  - {name: Precotto, at: [45.51600, 9.22700], radius: 170, levels: [[1100, 0.15], [1600, 0.3], [1850, 0.45], [1940, 0]]}
+  - {name: Gorla, at: [45.50800, 9.22400], radius: 170, levels: [[1100, 0.12], [1600, 0.3], [1850, 0.45], [1935, 0]]}
+  - {name: Crescenzago, at: [45.50900, 9.24800], radius: 200, levels: [[1140, 0.15], [1600, 0.35], [1850, 0.5], [1945, 0]]}
+  - {name: Lambrate, at: [45.48150, 9.24250], radius: 190, levels: [[900, 0.12], [1500, 0.3], [1850, 0.45], [1935, 0]]}
+  - {name: Segrate, at: [45.49150, 9.29500], radius: 190, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1960, 0]]}
+  - {name: Vimodrone, at: [45.51500, 9.28400], radius: 180, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1960, 0]]}
+  - {name: Cologno Monzese, at: [45.53000, 9.27800], radius: 200, levels: [[900, 0.12], [1600, 0.3], [1850, 0.45], [1955, 0]]}
+  - {name: Cinisello, at: [45.55700, 9.21400], radius: 220, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.5], [1955, 0]]}
+  - {name: Niguarda, at: [45.51750, 9.19150], radius: 190, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.5], [1935, 0]]}
+  - {name: Affori, at: [45.51650, 9.17300], radius: 210, levels: [[900, 0.12], [1600, 0.35], [1850, 0.5], [1935, 0]]}
+  - {name: Bruzzano, at: [45.52700, 9.17300], radius: 150, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1950, 0]]}
+  - {name: Dergano, at: [45.50550, 9.17900], radius: 160, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1925, 0]]}
+  - {name: Villapizzone, at: [45.50150, 9.14800], radius: 160, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1930, 0]]}
+  - {name: Novate, at: [45.53100, 9.13700], radius: 200, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1960, 0]]}
+  - {name: Quarto Oggiaro, at: [45.51450, 9.13900], radius: 130, levels: [[1000, 0.12], [1600, 0.25], [1850, 0.35], [1955, 0]]}
+  - {name: Trenno, at: [45.49300, 9.10400], radius: 160, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.45], [1960, 0]]}
+  - {name: Baggio, at: [45.46150, 9.09150], radius: 210, levels: [[900, 0.12], [1300, 0.3], [1850, 0.5], [1955, 0]]}
+  - {name: Quinto Romano, at: [45.47700, 9.08650], radius: 130, levels: [[1000, 0.1], [1600, 0.25], [1850, 0.35], [1965, 0]]}
+  - {name: Corsico, at: [45.43250, 9.11200], radius: 200, levels: [[1300, 0.15], [1700, 0.35], [1850, 0.5], [1955, 0]]}
+  - {name: Buccinasco, at: [45.41900, 9.12000], radius: 120, levels: [[1000, 0.1], [1600, 0.2], [1850, 0.3], [1965, 0]]}
+  - {name: Barona, at: [45.43600, 9.15500], radius: 120, levels: [[1100, 0.1], [1600, 0.2], [1850, 0.3], [1935, 0]]}
+  - {name: Gratosoglio, at: [45.41300, 9.17200], radius: 130, levels: [[1100, 0.12], [1600, 0.25], [1850, 0.35], [1960, 0]]}
+  - {name: Vigentino, at: [45.43250, 9.20300], radius: 150, levels: [[1100, 0.12], [1600, 0.25], [1850, 0.4], [1945, 0]]}
+  - {name: Chiaravalle, at: [45.41650, 9.23450], radius: 130, levels: [[1160, 0.15], [1600, 0.3], [1850, 0.4], [1970, 0]]}
+  - {name: San Donato, at: [45.41700, 9.26700], radius: 170, levels: [[900, 0.12], [1600, 0.3], [1850, 0.4], [1960, 0]]}
+  - {name: San Giuliano, at: [45.39500, 9.28800], radius: 160, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.4], [1960, 0]]}
+  - {name: Opera, at: [45.37700, 9.21200], radius: 170, levels: [[1000, 0.12], [1600, 0.3], [1850, 0.4], [1965, 0]]}
+  - {name: Linate, at: [45.44300, 9.26900], radius: 120, levels: [[1000, 0.1], [1600, 0.25], [1850, 0.3], [1965, 0]]}
+  - {name: Peschiera, at: [45.43350, 9.31100], radius: 150, levels: [[1100, 0.12], [1600, 0.25], [1850, 0.35], [1965, 0]]}
+  - {name: Calvairate, at: [45.45700, 9.22600], radius: 100, levels: [[1100, 0.1], [1600, 0.2], [1850, 0.3], [1915, 0]]}
+  - {name: Rho, at: [45.53000, 9.04000], radius: 260, levels: [[900, 0.15], [1500, 0.35], [1850, 0.55], [1955, 0]]}
+  - {name: Pero, at: [45.51050, 9.08700], radius: 150, levels: [[1100, 0.1], [1600, 0.25], [1850, 0.35], [1960, 0]]}
+  - {name: Settimo Milanese, at: [45.47800, 9.05600], radius: 170, levels: [[1000, 0.12], [1600, 0.25], [1850, 0.4], [1965, 0]]}
+  - {name: Cusago, at: [45.44700, 9.03500], radius: 150, levels: [[1000, 0.12], [1400, 0.25], [1850, 0.35], [1965, 0]]}
+  - {name: Trezzano, at: [45.42300, 9.06500], radius: 160, levels: [[1000, 0.12], [1600, 0.25], [1850, 0.4], [1965, 0]]}
+  - {name: Assago, at: [45.40600, 9.12700], radius: 130, levels: [[1100, 0.1], [1600, 0.25], [1850, 0.35], [1965, 0]]}
+
+# The canals, moats and basins with the years in which each was water. `canals` names today's in OpenStreetMap, whose water
+# within a few metres of their line takes these years. The others are gone, and `streets` and `points` lie over them today.
+# Rivers always run, and ponds that no entry names are gravel pits of our time (derivations/milan/waters.py).
+waters:
+  - {name: Naviglio Grande, canals: [Naviglio Grande], from: 1258}
+  - {name: Naviglio della Martesana, canals: [Naviglio Martesana], from: 1465}
+  - {name: Naviglio Pavese, canals: [Naviglio Pavese], from: 1819}
+  - {name: Darsena, at: [45.45328, 9.17644], near: 90, from: 1603}
+  - {name: Idroscalo, at: [45.46418, 9.28700], near: 60, from: 1930}
+  # The moat of 1156, filled in when the city fell in 1162, dug again in 1171 and made into a canal from 1387 to 1496.
+  - {name: Moat of 1156, from: 1156, to: 1162, width: 16, points: &moat [[45.47147, 9.18271], [45.47160, 9.18260], [45.47171, 9.18260], [45.47177, 9.18268], [45.47250, 9.18549], [45.47291, 9.18741], [45.47299, 9.18842], [45.47323, 9.19032], [45.47252, 9.19449], [45.47244, 9.19490],
+        [45.47225, 9.19522], [45.46979, 9.19822], [45.46872, 9.19933], [45.46811, 9.19983], [45.46722, 9.20047], [45.46694, 9.20054], [45.46554, 9.20043], [45.46419, 9.19972], [45.45958, 9.19534], [45.45750, 9.19326],
+        [45.45738, 9.19292], [45.45712, 9.19077], [45.45607, 9.18802], [45.45601, 9.18781], [45.45603, 9.18741], [45.45648, 9.18483], [45.45692, 9.18280], [45.45756, 9.18040], [45.45881, 9.17769], [45.45969, 9.17618],
+        [45.46034, 9.17513], [45.46165, 9.17336], [45.46247, 9.17369], [45.46570, 9.17548], [45.46772, 9.17680], [45.46788, 9.17684], [45.46786, 9.17660]]}
+  - {name: Inner ring, from: 1171, to: 1930, width: 16, points: *moat}
+  # The basin where the marble for the cathedral was landed.
+  - {name: Laghetto di Santo Stefano, from: 1388, to: 1857, area: [[45.46230, 9.19720], [45.46190, 9.19770], [45.46070, 9.19640], [45.46110, 9.19590]]}
+  - {name: Laghetto di San Marco, from: 1469, to: 1930, area: [[45.47440, 9.18800], [45.47430, 9.18880], [45.47370, 9.18870], [45.47300, 9.18830], [45.47290, 9.18795], [45.47380, 9.18790]]}
+  - {name: Naviglio di San Marco, from: 1469, to: 1930, width: 15, streets: [Via San Marco]}
+  - {name: Martesana before the walls, from: 1465, to: 1968, width: 15, points: [[45.47975, 9.18985], [45.48030, 9.19000], [45.48292, 9.19308], [45.49070, 9.20225], [45.49085, 9.20310], [45.49710, 9.20835]]}
+  - {name: Naviglio Vallone, from: 1439, to: 1930, width: 15, points: [[45.45795, 9.17955], [45.45756, 9.18040], [45.45736, 9.18033], [45.45731, 9.18021], [45.45586, 9.17926], [45.45518, 9.17873], [45.45360, 9.17687], [45.45290, 9.17680]]}
+  # The piece of the moat where the castle stands since 1358.
+  - {name: Moat before the castle, from: 1171, to: 1358, width: 16, points: [[45.47147, 9.18271], [45.46786, 9.17660]]}
+  # The two arms that led to the castle's moat, dead water for centuries.
+  - {name: Arm of San Gerolamo, from: 1450, to: 1894, width: 15, points: [[45.46786, 9.17660], [45.46938, 9.17893]]}
+  - {name: Arm of the Tivoli, from: 1450, to: 1894, width: 15, points: [[45.47147, 9.18271], [45.47054, 9.18129]]}
+  - {name: Castle moat, from: 1450, to: 1610, width: 16, points: &castlemoat [[45.47174, 9.17969], [45.47038, 9.17761], [45.46892, 9.17955], [45.47028, 9.18163], [45.47174, 9.17969]]}
+
+# Squares and streets that no house may stand on while they last.
+squares:
+  # The open ground before the castle, where its guns had a free field. The Foro Bonaparte was built on it.
+  - {name: Field before the castle, from: 1450, to: 1880, area: [[45.47240, 9.18330], [45.46990, 9.18360], [45.46800, 9.18230], [45.46730, 9.17960], [45.46760, 9.17680], [45.46900, 9.17560], [45.47030, 9.17600], [45.47230, 9.17950]]}
+  - {name: Forum, from: 49 BCE, to: 539, area: [[45.46395, 9.18480], [45.46360, 9.18560], [45.46270, 9.18650], [45.46245, 9.18600], [45.46330, 9.18470]]}
+  - {name: Piazza Mercanti, from: 1228, to: now, area: [[45.46520, 9.18780], [45.46500, 9.18850], [45.46440, 9.18800], [45.46460, 9.18735]]}
+  - {name: Piazza del Duomo, from: 1865, to: now, area: [[45.46480, 9.18850], [45.46475, 9.19050], [45.46370, 9.19050], [45.46365, 9.18850]]}
+  - {name: Old square of the cathedral, from: 1461, to: 1865, area: [[45.46470, 9.18990], [45.46470, 9.19060], [45.46370, 9.19060], [45.46370, 9.18990]]}
+  - {name: Piazza della Scala, from: 1858, to: now, area: [[45.46730, 9.18930], [45.46700, 9.19010], [45.46650, 9.19000], [45.46680, 9.18920]]}
+  - {name: Piazza San Marco, from: 1930, to: now, area: [[45.47440, 9.18800], [45.47430, 9.18880], [45.47370, 9.18870], [45.47380, 9.18790]]}
+  - {name: Drill ground behind the castle, from: 1800, to: 1890, area: [[45.47250, 9.17750], [45.47550, 9.17900], [45.47700, 9.17600], [45.47500, 9.17250], [45.47200, 9.17150], [45.47050, 9.17500]]}
+  - {name: Foro Bonaparte, from: 1801, to: 1880, area: [[45.46950, 9.17600], [45.46700, 9.17900], [45.46850, 9.18300], [45.47150, 9.18250], [45.46980, 9.18050]]}
+  - {name: Piazza della Repubblica, from: 1931, to: now, area: [[45.48060, 9.19700], [45.48040, 9.19900], [45.47900, 9.19880], [45.47920, 9.19680]]}
+  - {name: Piazza Duca d'Aosta, from: 1931, to: now, area: [[45.48560, 9.20250], [45.48470, 9.20370], [45.48400, 9.20280], [45.48490, 9.20150]]}
+  - {name: Piazza Gae Aulenti, from: 2012, to: now, area: [[45.48400, 9.18970], [45.48370, 9.19060], [45.48320, 9.19030], [45.48340, 9.18940]]}
+
+# Parks, gardens and fields where no house stood while they lasted.
+gardens:
+  # The hunting park of the dukes, fenced in by the Visconti and the Sforza. It fell into ruin under Spain.
+  - {name: Park of the dukes, wood: true, from: 1400, to: 1550, spread: 700, area: [[45.47200, 9.17500], [45.47700, 9.18100], [45.48400, 9.17800], [45.49000, 9.16500], [45.48200, 9.15300], [45.47300, 9.15800], [45.46900, 9.16900]]}
+  - {name: Parco Sempione, from: 1893, to: now, spread: 160, area: [[45.47250, 9.17750], [45.47550, 9.17900], [45.47700, 9.17600], [45.47500, 9.17250], [45.47200, 9.17150], [45.47050, 9.17500]]}
+  - {name: Giardini Pubblici, from: 1784, to: now, spread: 150, area: [[45.47330, 9.19680], [45.47700, 9.19950], [45.47500, 9.20330], [45.47220, 9.20130]]}
+  - {name: Garden of Brera, from: 1774, to: now, spread: 110, area: [[45.47180, 9.18870], [45.47160, 9.18950], [45.47110, 9.18930], [45.47130, 9.18850]]}
+  - {name: Giardini della Guastalla, from: 1555, to: now, spread: 120, area: [[45.46080, 9.19880], [45.46040, 9.19970], [45.45960, 9.19900], [45.46000, 9.19810]]}
+  - {name: Gardens of the convents in the west, from: 1250, to: 1800, spread: 320, area: [[45.46350, 9.16800], [45.46300, 9.17250], [45.45950, 9.17300], [45.45850, 9.16950]]}
+  - {name: Vineyard of Leonardo, from: 1450, to: 1850, spread: 90, area: [[45.46530, 9.17080], [45.46530, 9.17170], [45.46400, 9.17160], [45.46400, 9.17070]]}
+  - {name: Gardens at the southern bastions, from: 1562, to: 1880, spread: 340, area: [[45.45420, 9.18750], [45.45400, 9.19300], [45.45160, 9.19700], [45.45140, 9.19000]]}
+  - {name: Gardens at the eastern bastions, from: 1562, to: 1880, spread: 340, area: [[45.46850, 9.20300], [45.46850, 9.20650], [45.46400, 9.20680], [45.46400, 9.20350]]}
+  # The Basilicas Park, on the place of the executions and of houses bombed in 1943.
+  - {name: Parco delle Basiliche, from: 1950, to: now, spread: 150, area: [[45.45790, 9.18230], [45.45780, 9.18380], [45.45450, 9.18330], [45.45450, 9.18220]]}
+  - {name: BAM, the tree library, from: 2018, to: now, spread: 150, area: [[45.48500, 9.19100], [45.48550, 9.19450], [45.48400, 9.19500], [45.48350, 9.19200]]}
+
+# Walls. `points` is a line drawn by hand along the streets that lie on it today.
+walls:
+  # The first walls of brick and stone, about 700 metres long on each side.
+  - {name: Walls of the Roman town, around: [45.46350, 9.18600], from: 49 BCE, to: 295, width: 2, height: 8, surface: brick, towers: 65, tower: [7, 7, 4], points: [[45.46790, 9.18144], [45.46880, 9.18429], [45.46910, 9.18823], [45.46630, 9.19094], [45.46490, 9.19336], [45.46297, 9.19269], [45.46097, 9.19022], [45.45831, 9.18690], [45.45814, 9.18604], [45.46024, 9.18120],
+        [45.46044, 9.17778], [45.46314, 9.17731], [45.46564, 9.17802], [45.46574, 9.18039], [45.46790, 9.18144]]}
+  - {name: Walls of Maximian, around: [45.46500, 9.18900], from: 295, to: 1162, width: 2.6, height: 10, surface: brick, towers: 60, tower: [8, 8, 6], points: &maximian [[45.46574, 9.18039], [45.46790, 9.18144], [45.46847, 9.18187], [45.46880, 9.18429], [45.46910, 9.18823], [45.46990, 9.19269], [45.46813, 9.19526], [45.46597, 9.19616], [45.46557, 9.19830], [45.46414, 9.19820],
+        [45.46304, 9.19687], [45.46290, 9.19474], [45.46081, 9.19117], [45.45831, 9.18690], [45.45814, 9.18604], [45.46024, 9.18120], [45.46044, 9.17778], [45.46314, 9.17731], [45.46564, 9.17802], [45.46574, 9.18039]]}
+  - {name: Walls of 1156, around: [45.46400, 9.18800], from: 1156, to: 1162, width: 5, height: 5, surface: earth, points: &commune [[45.47158, 9.18297], [45.47161, 9.18295], [45.47230, 9.18559], [45.47270, 9.18747], [45.47278, 9.18847], [45.47301, 9.19031], [45.47225, 9.19475], [45.47209, 9.19501], [45.46965, 9.19798], [45.46860, 9.19907],
+        [45.46801, 9.19956], [45.46715, 9.20018], [45.46692, 9.20023], [45.46559, 9.20013], [45.46429, 9.19945], [45.45970, 9.19509], [45.45766, 9.19306], [45.45758, 9.19282], [45.45732, 9.19065], [45.45627, 9.18789],
+        [45.45623, 9.18776], [45.45624, 9.18746], [45.45669, 9.18492], [45.45713, 9.18290], [45.45775, 9.18054], [45.45898, 9.17787], [45.46050, 9.17534], [45.46171, 9.17370], [45.46241, 9.17398], [45.46562, 9.17576],
+        [45.46764, 9.17709], [45.46789, 9.17715], [45.46802, 9.17707], [45.46810, 9.17689], [45.46807, 9.17656]]}
+  - {name: Walls of 1171, around: [45.46400, 9.18800], from: 1171, to: 1560, width: 2.2, height: 9, surface: brick, towers: 90, tower: [8, 8, 5], merlons: 3, points: *commune}
+  - {name: Walls of 1171 before the castle, around: [45.46400, 9.18800], from: 1171, to: 1358, width: 2.2, height: 9, surface: brick, towers: 90, tower: [8, 8, 5], merlons: 3, points: [[45.47158, 9.18297], [45.46807, 9.17656]]}
+  - {name: Spanish walls, around: [45.46500, 9.18900], from: 1560, to: 1890, width: 14, height: 8, surface: brick, points: &bastions [[45.48122, 9.18224], [45.48079, 9.18690], [45.47976, 9.19213], [45.47939, 9.19379], [45.47746, 9.19830], [45.47430, 9.20495], [45.47380, 9.20542], [45.47096, 9.20566], [45.46797, 9.20599], [45.46763, 9.20685],
+        [45.46364, 9.20723], [45.46057, 9.20760], [45.45791, 9.20580], [45.45374, 9.20352], [45.45215, 9.20233], [45.45188, 9.20091], [45.45198, 9.19663], [45.45205, 9.18951], [45.45191, 9.18690], [45.45231, 9.18073],
+        [45.45228, 9.17740], [45.45504, 9.17265], [45.45887, 9.16838], [45.46147, 9.16448], [45.46297, 9.16505], [45.46797, 9.16686], [45.47013, 9.17028], [45.47173, 9.17265], [45.47263, 9.17208], [45.47403, 9.16990],
+        [45.47613, 9.17170], [45.47619, 9.17322], [45.47809, 9.17607], [45.47723, 9.17797], [45.47769, 9.18106], [45.48122, 9.18224]]}
+
+# Near this place a bridge may be as old as the water under it.
+old_town: [45.46400, 9.18900]
+bridges:
+  # The bridges at the gates over the moat, later over the inner ring of canals. Boats passed under them.
+  - {name: Bridge of Porta Ticinese, from: 1171, to: 1930, at: [45.45741, 9.18095], bearing: 7, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Porta Romana, from: 1171, to: 1930, at: [45.45761, 9.19338], bearing: 130, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Porta Vercellina, from: 1171, to: 1930, at: [45.46592, 9.17562], bearing: 75, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Porta Orientale, from: 1171, to: 1930, at: [45.46880, 9.19925], bearing: 34, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Porta Nuova, from: 1171, to: 1930, at: [45.47241, 9.19495], bearing: 38, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Porta Comasina, from: 1171, to: 1930, at: [45.47210, 9.18393], bearing: 172, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of Monforte, from: 1171, to: 1930, at: [45.46700, 9.20054], bearing: 82, length: 24, width: 6, surface: brick, clear: 2}
+  - {name: Bridge of the Corso Genova, from: 1171, to: 1930, at: [45.45860, 9.17780], bearing: 46, length: 24, width: 6, surface: brick, clear: 2}
+  - {name: Bridge of Porta Tosa, from: 1171, to: 1930, at: [45.46239, 9.19801], bearing: 130, length: 24, width: 8, surface: brick, clear: 2}
+  - {name: Bridge of San Marco, from: 1171, to: 1930, at: [45.47290, 9.18815], bearing: 11, length: 24, width: 6, surface: brick, clear: 2}
+  - {name: Bridge of Sant'Ambrogio, from: 1171, to: 1930, at: [45.46238, 9.17368], bearing: 115, length: 24, width: 6, surface: brick, clear: 2}
+  - {name: Bridge of Santa Sofia, from: 1171, to: 1930, at: [45.45603, 9.18741], bearing: 9, length: 24, width: 6, surface: brick, clear: 2}
+  - {name: Bridge at the Via Solferino, from: 1171, to: 1930, at: [45.47291, 9.18741], bearing: 172, length: 24, width: 5, surface: brick, clear: 2}
+# The years of bridges that are older or younger than the water under them.
+bridge_years: {}
+aqueducts: []
+
+# Old streets, along today's streets of these names.
+streets:
+  - {name: Roman roads, from: 49 BCE, to: 540, width: 6, surface: stone, names: [Corso di Porta Romana, Corso di Porta Ticinese, Via Torino, Corso Magenta, Via Alessandro Manzoni, Via Broletto, Corso Giuseppe Garibaldi, Corso Venezia, Via Santa Margherita, Via Nerino, Via del Bollo, Via Santa Maria alla Porta]}
+  - {name: Roads of the lean centuries, from: 540, to: 1171, width: 5, surface: earth, names: [Corso di Porta Romana, Corso di Porta Ticinese, Via Torino, Corso Magenta, Via Alessandro Manzoni, Via Broletto, Corso Giuseppe Garibaldi, Corso Venezia, Via Santa Margherita]}
+  - {name: Main streets, from: 1171, to: now, width: 8, surface: stone, names: [Corso di Porta Romana, Corso di Porta Ticinese, Via Torino, Corso Magenta, Via Meravigli, Via Alessandro Manzoni, Via Broletto, Via Mercato, Corso Giuseppe Garibaldi, Corso Venezia, Via Santa Margherita, Via Brera, Via Solferino, Corso Italia, Corso Monforte, Corso di Porta Vittoria, Corso San Gottardo, Via San Vittore, Via Cesare Correnti, Via Sant'Ambrogio, Corso Como]}
+  - {name: Roads into the country, from: 1171, to: now, width: 6, surface: earth, names: [Corso Buenos Aires, Viale Monza, Corso Vercelli, Corso Lodi, Corso di Porta Vigentina, Via Paolo Sarpi, Via Novara, Via Gallarate, Via Ripamonti, Corso Ventidue Marzo, Via Emilia, Ripa di Porta Ticinese, Alzaia Naviglio Grande]}
+  - {name: The road over the Simplon, from: 1805, to: now, width: 14, surface: earth, names: [Corso Sempione]}
+
+# Names on the map.
+quarters:
+  - {name: Brera, at: [45.47230, 9.18650], kind: quarter, from: 1200, to: now}
+  - {name: Porta Romana, at: [45.45500, 9.19800], kind: quarter, from: 1171, to: now}
+  - {name: Porta Ticinese, at: [45.45550, 9.17800], kind: quarter, from: 1171, to: now}
+  - {name: Porta Vercellina, at: [45.46350, 9.16950], kind: quarter, from: 1171, to: 1860}
+  - {name: Porta Magenta, at: [45.46350, 9.16950], kind: quarter, from: 1860, to: now}
+  - {name: Porta Orientale, at: [45.47000, 9.20250], kind: quarter, from: 1171, to: 1860}
+  - {name: Porta Venezia, at: [45.47400, 9.20900], kind: quarter, from: 1860, to: now}
+  - {name: Isola, at: [45.48750, 9.18850], kind: quarter, from: 1870, to: now}
+  - {name: Bottonuto, at: [45.46130, 9.19150], kind: quarter, from: 1171, to: 1934}
+  - {name: Navigli, at: [45.45000, 9.17300], kind: quarter, from: 1900, to: now}
+  - {name: Città Studi, at: [45.47750, 9.22700], kind: quarter, from: 1927, to: now}
+  - {name: Bicocca, at: [45.51500, 9.21100], kind: quarter, from: 1500, to: now}
+  - {name: Bovisa, at: [45.50300, 9.16000], kind: quarter, from: 1890, to: now}
+  - {name: QT8, at: [45.48610, 9.13720], kind: quarter, from: 1948, to: now}
+  - {name: CityLife, at: [45.47750, 9.15900], kind: quarter, from: 2014, to: now}
+  - {name: Porta Nuova, at: [45.48250, 9.19250], kind: quarter, from: 2012, to: now}
+  - {name: San Siro, at: [45.47350, 9.13300], kind: quarter, from: 1926, to: now}
+  - {name: Lambrate, at: [45.48300, 9.24000], kind: quarter, from: 1100, to: now}
+  - {name: Naviglio Grande, at: [45.44750, 9.16100], kind: water, from: 1258, to: now}
+  - {name: Martesana, at: [45.50400, 9.22900], kind: water, from: 1465, to: now}
+  - {name: Inner ring, at: [45.45780, 9.19150], kind: water, from: 1500, to: 1930}
+  - {name: Darsena, at: [45.45328, 9.17644], kind: water, from: 1603, to: now}

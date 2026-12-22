@@ -1,4 +1,4 @@
-"""The bare ground of Rome, Venice, Naples, Pompeii, Florence and Syracuse and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
+"""The bare ground of Rome, Venice, Naples, Pompeii, Florence, Syracuse and Milan and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
 
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ NAPLES = ("w45090", "w45095")
 FLORENCE = ("w48065", "w48565")
 # East of 1,050 km the names begin with an e.
 SYRACUSE = ("w41010", "e41005")
-TILES = ROME + VENICE + NAPLES + FLORENCE + SYRACUSE
+MILAN = ("w50050",)
+TILES = ROME + VENICE + NAPLES + FLORENCE + SYRACUSE + MILAN
 DOWNLOADS = [Download(f"{t}_s10.zip", f"https://tinitaly.pi.ingv.it/data_1.1/{t}_s10/{t}_s10.zip", None) for t in TILES]
 CRS = "EPSG:32632"
 NODATA = -9999.0

@@ -1,0 +1,473 @@
+# The landmarks of Milan, with the recipe each one is drawn from (web/src/city/landmarks.ts and milan.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. New here, in milan.ts: duomo is the cathedral with as
+# much of it `built` as stood, castello the Sforza castle, galleria the glass arcade, velasca and pirellone the towers of
+# the 1950s, sansiro the stadium by its rings, bosco the planted towers, lorenzo the round church of San Lorenzo between
+# four towers, lombarda a church of Lombard brick under one roof, broletto the open hall of the commune, caselli a pair of
+# toll houses at a gate, and colonne the columns before San Lorenzo. Places and sizes of what stands were read from the
+# city's survey of 2020 and from OpenStreetMap.
+
+# The Insubres and Rome
+- {id: sanctuary, name: Sanctuary of Medhelanon, at: [45.46690, 9.18900], turn: 70, rank: 2, evidence: inferred,
+   shape: {kind: earthwork, width: 323, depth: 443, height: 1.2, form: cone}, phases: [[590 BCE, 222 BCE, whole]], built: "6th to 4th century BCE",
+   text: "An oval of 443 by 323 metres still shows in the streets around the Piazza della Scala. Some historians see in it the sacred ground of the Insubres. What stood on it is not known.", wiki: Mediolanum}
+- {id: capitolium, name: Capitolium, at: [45.46310, 9.18640], turn: 318, rank: 2, evidence: inferred,
+   shape: {kind: temple, width: 22, depth: 32, podium: 3, column: 10, front: 6}, phases: [[20 BCE, 480, whole], [480, 900, ruin]], built: "about the 1st century BCE",
+   text: "The main temple of the Roman town is thought to have stood at the forum. Its exact place and look are not known.", wiki: "it:Foro_romano_di_Milano"}
+- {id: mint, name: Mint of Mediolanum, at: [45.46370, 9.18480], turn: 48, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 17, depth: 44, height: 11, face: brick}, phases: [[260, 480, whole]], built: "about 260",
+   text: "Gallienus opens a mint in Milan about 260. A hall of 44 by 17 metres found under the Via Moneta, the street of the mint, may be it.", wiki: "it:Mediolanum"}
+- {id: theatre, name: Theatre of Mediolanum, at: [45.46528, 9.18278], turn: 60, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 95, height: 20, orchestra: 28, angle: 180, stage: [60, 9, 16], arches: true},
+   phases: [[10, 539, whole], [539, 1162, ruin]], built: "late 1st century BCE to early 1st century",
+   text: "It was 95 metres wide and held about 8,000 people. The last known show was in 399. The commune held its meetings in the ruin until Barbarossa had it pulled down. Its foundations lie under the exchange on the Piazza Affari.", wiki: "it:Teatro_romano_di_Milano"}
+- {id: amphitheatre, name: Amphitheatre of Mediolanum, at: [45.45743, 9.17873], turn: 110, rank: 1, evidence: excavated,
+   shape: {kind: amphitheatre, length: 155, width: 125, height: 34, arena: [75, 41], storeys: 3},
+   phases: [[80, 400, whole], [400, 560, ruin]], built: "1st century",
+   text: "At 155 by 125 metres it was the third largest in Italy, after those of Rome and Capua. Its blocks were taken for other buildings, among them the foundations of San Lorenzo. The full height is an estimate.", wiki: "it:Anfiteatro_romano_di_Milano"}
+- {id: palace-imperial, name: Imperial palace, at: [45.46480, 9.18060], turn: 78, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 130, depth: 150, height: 13, courts: 2, wing: 18, colour: brick, roof: tiles},
+   phases: [[290, 539, whole], [539, 800, ruin]], built: "after 286",
+   text: "Maximian's palace filled a quarter of 80,000 square metres beside the circus. The walls of a round court with rooms around it can be seen in the Via Brisa. The rest of the plan is an estimate.", wiki: "it:Palazzo_imperiale_di_Milano"}
+- {id: circus, name: Circus of Maximian, at: [45.46390, 9.17930], turn: 352, rank: 1, evidence: excavated,
+   shape: {kind: circus, length: 470, width: 85, height: 13, obelisks: 1}, phases: [[300, 570, whole], [570, 1162, ruin]], built: "about 300",
+   text: "The race course, 470 metres long, lay beside the palace. King Adaloald of the Lombards was crowned in it in 604. One tower of its starting gates became the bell tower of San Maurizio.", wiki: "it:Circo_romano_di_Milano"}
+- {id: baths-hercules, name: Baths of Hercules, at: [45.46530, 9.19690], turn: 210, rank: 2, evidence: excavated,
+   shape: {kind: baths, width: 105, depth: 80, height: 20}, phases: [[300, 500, whole], [500, 1162, ruin]], built: "about 300",
+   text: "The largest baths of the city carried the name that Maximian took from Hercules. A piece of wall stands near the Corso Europa. The plan drawn here is an estimate.", wiki: Mediolanum}
+- {id: tower-ansperto, name: Tower of the Roman wall, at: [45.46507, 9.17851], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 8, height: 16.6, cap: none}, phases: [[295, now, whole]], built: "after 291",
+   text: "A tower of Maximian's wall with 24 sides stands 16.6 metres high in the garden of the Archaeological Museum. It is wrongly named after Archbishop Ansperto.", wiki: "it:Mura_romane_di_Milano"}
+- {id: mausoleum, name: Imperial mausoleum, at: [45.46262, 9.17050], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: ottagono, width: 24, depth: 24, height: 13, top: 20, stone: stone}, phases: [[305, 1100, whole], [1100, 1560, ruin]], built: "about 305",
+   text: "An eight-sided tomb, like that of Diocletian in Split, stood west of the walls in a small fort of its own. The tub of porphyry that serves as the font of the cathedral may be Maximian's coffin. Its foundations lie by San Vittore al Corpo.", wiki: "it:Mausoleo_imperiale_di_San_Vittore_al_Corpo"}
+- {id: horrea, name: Imperial storehouses, at: [45.46730, 9.18750], turn: 318, rank: 3, evidence: excavated,
+   shape: {kind: shed, width: 38, depth: 68, height: 11, spans: 2, face: brick}, phases: [[300, 539, whole]], built: "about 300",
+   text: "Storehouses for the grain of the army and the court were found under the Via dei Bossi and the Via Broletto.", wiki: "it:Mediolanum"}
+- {id: arch-porticata, name: Arch of the Via Porticata, at: [45.45690, 9.19350], turn: 138, rank: 2, evidence: excavated,
+   shape: {kind: arch, width: 22, depth: 14, height: 18, openings: 1, four: true}, phases: [[382, 1162, whole]], built: "381 to 382",
+   text: "The emperor Gratian had the road to Rome lined with columns for 600 metres outside the gate. This arch stood at its end. In the war against Barbarossa the Milanese used it as a fort.", wiki: "it:Mediolanum"}
+- {id: columns, name: Columns of San Lorenzo, at: [45.45823, 9.18105], turn: 274, rank: 2, evidence: standing,
+   shape: {kind: colonne, width: 60, depth: 3, height: 12, count: 16}, phases: [[400, now, whole]], built: "2nd century, brought here in the 4th",
+   text: "Sixteen columns of marble in a row came from a temple or baths of the 2nd century. They were set up here as the front of the court of San Lorenzo.", wiki: Colonne_di_San_Lorenzo}
+
+# The churches of the bishops
+- {id: santa-tecla, name: Santa Tecla, at: [45.46425, 9.19000], turn: 285, rank: 1, evidence: excavated,
+   shape: {kind: lombarda, width: 45, depth: 68, height: 15, nave: 20, plastered: true, front: plaster}, phases: [[350, 1461, whole]], built: "about 350",
+   text: "The summer cathedral of Milan had five naves and was 68 metres long. It burned in 1075 and was rebuilt. It was taken down from 1458 to make room for the square of the new cathedral. Its remains lie under the pavement.", wiki: "it:Basilica_di_Santa_Tecla"}
+- {id: baptistery, name: Baptistery of San Giovanni alle Fonti, at: [45.46420, 9.19085], turn: 285, rank: 2, evidence: excavated,
+   shape: {kind: ottagono, width: 19, depth: 19, height: 10, top: 16, stone: plaster}, phases: [[378, 1394, whole]], built: "378 to 397",
+   text: "Ambrose baptised Augustine here at Easter 387. It is one of the first baptisteries with eight sides. Its font can be seen under the steps of the cathedral.", wiki: "it:Battistero_di_San_Giovanni_alle_Fonti"}
+- {id: santa-maria-maggiore, name: Santa Maria Maggiore, at: [45.46417, 9.19160], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: lombarda, width: 32, depth: 62, height: 14, nave: 19, front: brick, towers: [{x: 20, y: -20, side: 8, height: 45, tip: cone}]},
+   phases: [[836, 1386, whole], [1386, 1452, whole, {kind: lombarda, width: 32, depth: 40, height: 14, nave: 19, front: striped}]], built: "836",
+   text: "The winter cathedral was built where the first cathedral of the bishops had been. The new cathedral grew around it from 1386. Its old front stayed for a long time before the new nave.", wiki: "it:Basilica_di_Santa_Tecla", also: ["Milan_Cathedral"]}
+- {id: sant-ambrogio, name: "Sant'Ambrogio", at: [45.46236, 9.17570], turn: 237, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 28, depth: 105, height: 16.5, front: brick, atrium: 37, towers: [{x: 19, y: 8, side: 9, height: 32, tip: flat}, {x: -19, y: 8, side: 8.5, height: 42, tip: flat}], lantern: {along: -30, across: 13, top: 27}},
+   phases: [[386, 1080, whole, {kind: lombarda, width: 27, depth: 65, height: 13, nave: 17, plastered: true, front: plaster}],
+     [1080, 1144, whole, {kind: lombarda, width: 28, depth: 105, height: 16.5, front: brick, atrium: 37, towers: [{x: 19, y: 8, side: 9, height: 32, tip: flat}]}], [1144, now, whole]], built: "386, rebuilt from about 1080",
+   text: "Ambrose founded the church among the graves of the martyrs and is buried in it. The brick church with its court is the model of the Romanesque churches of Lombardy. The monks' tower is of the 9th century, the canons' tower of 1144. Bombs hit it in August 1943.", wiki: "Basilica_of_Sant'Ambrogio"}
+- {id: san-lorenzo, name: San Lorenzo Maggiore, at: [45.45819, 9.18204], turn: 273, rank: 1, evidence: standing,
+   shape: {kind: lorenzo, width: 48, depth: 70, height: 20, drum: 34, top: 55, towers: 30.4, court: 24},
+   phases: [[400, 1573, whole, {kind: lorenzo, width: 48, depth: 70, height: 20, drum: 28, top: 38, towers: 30.4, court: 24, bare: true}], [1573, 1619, whole, {kind: lorenzo, width: 48, depth: 70, height: 20, drum: 24, top: 27, towers: 30.4, court: 24, bare: true}], [1619, now, whole]],
+   built: "about 390 to 410, dome of 1619",
+   text: "Its round hall between four towers was perhaps the church of the palace. It burned in 1071, and the dome fell on 5 June 1573. The new one was ready in 1619. The square before it was cleared of houses in 1934.", wiki: "Basilica_of_San_Lorenzo,_Milan", also: ["it:Basilica_di_San_Lorenzo_(Milano)"]}
+- {id: san-nazaro, name: San Nazaro in Brolo, at: [45.45876, 9.19268], turn: 216, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 15, depth: 62, height: 15, transept: 48, front: brick, towers: [{x: 14, y: -14, side: 6, height: 34, tip: cone}], lantern: {along: -8, across: 12, top: 23}},
+   phases: [[386, 1075, whole, {kind: lombarda, width: 14, depth: 56, height: 14, transept: 46, front: brick}], [1075, 1512, whole], [1512, now, whole, {kind: lombarda, width: 15, depth: 58, height: 15, transept: 48, front: plaster, towers: [{x: 14, y: -14, side: 6, height: 34, tip: cone}], lantern: {along: -8, across: 12, top: 23}}]],
+   built: "from 382, rebuilt in the Middle Ages",
+   text: "Ambrose built it on the plan of a cross for relics of the apostles, beside the road to Rome. The Trivulzio family put its chapel in front of it from 1512.", wiki: San_Nazaro_in_Brolo}
+- {id: san-simpliciano, name: San Simpliciano, at: [45.47399, 9.18468], turn: 251, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 30, depth: 64, height: 18, transept: 46, front: brick, towers: [{x: -20, y: -12, side: 7, height: 30, tip: cone}], lantern: {along: -16, across: 11, top: 24}},
+   phases: [[395, 1150, whole, {kind: lombarda, width: 22, depth: 56, height: 17, transept: 46, front: brick}], [1150, now, whole]], built: "4th century, rebuilt in the 12th",
+   text: "The church of the virgins on the road to Como was begun by Ambrose and finished by his successor Simplicianus. Much of its Roman wall stands up to 22 metres.", wiki: San_Simpliciano}
+- {id: san-dionigi, name: San Dionigi, at: [45.47330, 9.20260], turn: 230, rank: 3, evidence: inferred,
+   shape: {kind: lombarda, width: 20, depth: 44, height: 13, front: brick}, phases: [[381, 1783, whole]], built: "before 381, rebuilt later",
+   text: "One of the four churches of Ambrose, on the road to the east. It made way for the bastions in 1535. A new church was built beside, and that one went for the public gardens in the 1780s.", wiki: "it:Basilica_di_San_Dionigi"}
+- {id: san-vittore-al-corpo, name: San Vittore al Corpo, at: [45.46256, 9.16993], turn: 35, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 30, depth: 70, height: 20, plastered: true, front: plaster, transept: 38, lantern: {along: -14, across: 14, top: 36}},
+   phases: [[800, 1560, whole, {kind: lombarda, width: 20, depth: 44, height: 13, front: brick}], [1560, now, whole]], built: "from 1560",
+   text: "The monks of a very old church beside the imperial mausoleum built this one from 1560. Their cloisters are the Museum of Science and Technology.", wiki: "it:Chiesa_di_San_Vittore_al_Corpo"}
+- {id: sant-eustorgio, name: "Sant'Eustorgio", at: [45.45396, 9.18151], turn: 262, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 34, depth: 72, height: 17, front: brick, towers: [{x: -13, y: -38, side: 8, height: 73, tip: cone}]},
+   phases: [[515, 1190, whole, {kind: lombarda, width: 18, depth: 40, height: 12, front: brick}], [1190, 1309, whole, {kind: lombarda, width: 30, depth: 72, height: 17, front: brick}], [1309, now, whole]],
+   built: "from the 6th century, tower of 1297 to 1309",
+   text: "It kept the bones of the Three Kings until Barbarossa's chancellor took them to Cologne in 1164. The bell tower was built from 1297 to 1309. The Portinari Chapel of 1462 to 1468 stands behind the choir.", wiki: "it:Basilica_di_Sant'Eustorgio"}
+- {id: san-vincenzo, name: San Vincenzo in Prato, at: [45.45766, 9.17399], turn: 255, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 21, depth: 38, height: 12, nave: 15, front: brick}, phases: [[830, now, whole]], built: "9th to 11th century",
+   text: "A plain old church of brick outside the walls. From 1797 to the 1880s it was a store, a stable and then a factory for chemicals, with the bell tower as its chimney.", wiki: "it:Basilica_di_San_Vincenzo_in_Prato"}
+- {id: san-giovanni-in-conca, name: San Giovanni in Conca, at: [45.46105, 9.18890], turn: 318, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 18, depth: 42, height: 14, front: brick, towers: [{x: 12, y: -10, side: 6, height: 30, tip: cone}]},
+   phases: [[500, 1162, whole, {kind: lombarda, width: 16, depth: 36, height: 12, front: brick}], [1162, 1948, whole], [1948, now, ruin, {kind: lombarda, width: 9, depth: 9, height: 7, front: brick}]], built: "5th or 6th century, rebuilt in the 13th",
+   text: "The church of the Visconti stood in the middle of today's Piazza Missori. It was taken down for a new street from 1948 to 1952. A piece of its apse and the crypt are left.", wiki: "it:San_Giovanni_in_Conca"}
+- {id: san-satiro, name: Santa Maria presso San Satiro, at: [45.46278, 9.18785], turn: 334, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 21, depth: 36, height: 14, transept: 32, front: stone, towers: [{x: 17, y: -12, side: 5, height: 22, tip: cone}], lantern: {along: -9, across: 12, top: 22}},
+   phases: [[879, 1476, whole, {kind: lombarda, width: 10, depth: 12, height: 9, front: brick, towers: [{x: 10, y: -4, side: 5, height: 22, tip: cone}]}], [1482, now, whole]], built: "879, rebuilt 1476 to 1482",
+   text: "There was no room for a choir, so Bramante built one less than a metre deep that looks like a long hall. The small chapel and the bell tower are of Archbishop Ansperto's time.", wiki: Santa_Maria_presso_San_Satiro}
+- {id: san-sepolcro, name: San Sepolcro, at: [45.46315, 9.18540], turn: 234, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 20, depth: 36, height: 15, front: brick, towers: [{x: 9, y: 19, side: 6, height: 27, tip: cone}, {x: -9, y: 19, side: 6, height: 27, tip: cone}]}, phases: [[1030, now, whole]], built: "1030, rebuilt after 1099",
+   text: "The church stands on the Roman forum, and the slabs of the forum are the floor of its crypt. It was named after the Holy Sepulchre of Jerusalem. Its front was made new in the 1890s.", wiki: "it:Chiesa_di_San_Sepolcro_(Milano)"}
+- {id: san-babila, name: San Babila, at: [45.46697, 9.19838], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 23, depth: 38, height: 14, front: brick, towers: [{x: -13, y: 5, side: 6, height: 29, tip: cone}], lantern: {along: -6, across: 9, top: 22}},
+   phases: [[1095, 1575, whole, {kind: lombarda, width: 20, depth: 26, height: 14, front: brick, lantern: {along: -4, across: 9, top: 22}}], [1575, 1905, whole, {kind: lombarda, width: 20, depth: 32, height: 14, front: plaster, plastered: true}], [1905, now, whole]], built: "about 1095",
+   text: "It stood just inside the east gate. In the 19th and early 20th centuries it was changed back to what builders thought was its first look. The bell tower is of 1920.", wiki: "San_Babila,_Milan"}
+- {id: san-celso, name: San Celso, at: [45.45431, 9.18779], turn: 277, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 15, depth: 22, height: 11, front: brick, towers: [{x: 10, y: -11, side: 5.5, height: 24, tip: cone}]}, phases: [[996, now, whole]], built: "about 1000",
+   text: "The old church of the monks beside the great one of Santa Maria. It lost two thirds of its nave in the early 19th century.", wiki: "it:Chiesa_di_San_Celso_(Milano)"}
+- {id: san-calimero, name: San Calimero, at: [45.45663, 9.19316], turn: 273, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 14, depth: 44, height: 13, front: brick, towers: [{x: 10, y: -14, side: 5, height: 24, tip: cone}]}, phases: [[500, now, whole]], built: "5th century, rebuilt several times",
+   text: "An old church on the graves by the road to Rome. The architect Colla gave it its present look in 1882.", wiki: "it:Basilica_di_San_Calimero"}
+- {id: archbishop, name: "Archbishop's Palace", at: [45.46333, 9.19285], turn: 88, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 68, depth: 106, height: 17, courts: 2, wing: 13, colour: plaster, roof: tiles},
+   phases: [[1170, 1565, whole, {kind: palace, width: 50, depth: 60, height: 12, courts: 1, wing: 11, colour: brick, roof: tiles}], [1565, now, whole]], built: "Middle Ages, rebuilt from 1565",
+   text: "Pellegrino Tibaldi rebuilt the old palace of the archbishops for Charles Borromeo from 1565. The front to the square is Piermarini's, of 1784.", wiki: "it:Palazzo_Arcivescovile_(Milano)"}
+
+# The commune, the Visconti and the Sforza
+- {id: broletto, name: Palazzo della Ragione, at: [45.46479, 9.18778], turn: 120, rank: 1, evidence: standing,
+   shape: {kind: broletto, width: 19, depth: 51, height: 22, arches: 7, attic: true},
+   phases: [[1233, 1773, whole, {kind: broletto, width: 18, depth: 50, height: 17, arches: 7}], [1773, now, whole]], built: "1228 to 1233, raised in 1773",
+   text: "The palace of the commune stands on arches, so that a market and a court could meet under it. The relief on its wall shows the podestà Oldrado da Tresseno on his horse.", wiki: "Palazzo_della_Ragione,_Milan"}
+- {id: osii, name: Loggia degli Osii, at: [45.46449, 9.18761], turn: 38, rank: 3, evidence: standing,
+   shape: {kind: block, width: 22, depth: 8, height: 17, style: arches, roof: hip}, phases: [[1316, now, whole]], built: "1316",
+   text: "Matteo Visconti had it built in black and white marble. The podestà read out laws and sentences from its balcony.", wiki: "it:Loggia_degli_Osii"}
+- {id: giureconsulti, name: Palazzo dei Giureconsulti, at: [45.46508, 9.18799], turn: 209, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 82, depth: 15, height: 18, courts: 0, wing: 9, colour: travertine, roof: tiles}, phases: [[1561, now, whole]], built: "from 1561",
+   text: "The college of the city's jurists. Only its tower is older. It was built in the 13th century, and its bell called the people together.", wiki: Piazza_Mercanti}
+- {id: tower-podesta, name: Tower of the Podestà, at: [45.46500, 9.18806], turn: 209, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 7, height: 38}, phases: [[1272, now, whole]], built: "13th century",
+   text: "The tower of Napo della Torre became that of the city. Its bell was called the Zavataria after the podestà who gave it.", wiki: "it:Palazzo_dei_Giureconsulti"}
+- {id: gate-ticinese-medieval, name: Medieval Porta Ticinese, at: [45.45759, 9.18096], turn: 187, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 26, depth: 9, height: 13, tower: 21}, phases: [[1171, now, whole]], built: "after 1171",
+   text: "The south gate of the walls built after Barbarossa. The moat ran in front of it until 1929. Camillo Boito opened the two side arches in 1861.", wiki: "it:Porta_Ticinese_(medievale)", also: ["it:Mura_medievali_di_Milano"]}
+- {id: gate-nuova-medieval, name: Medieval Porta Nuova, at: [45.47213, 9.19493], turn: 38, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 30, depth: 8, height: 12, tower: 18}, phases: [[1171, now, whole]], built: "after 1171",
+   text: "The two arches of the north gate stand at the end of the Via Manzoni. Roman gravestones were built into the wall. The city council debated in 1869 whether to pull it down, and kept it.", wiki: "it:Porta_Nuova_(medievale,_Milano)", also: ["it:Mura_medievali_di_Milano"]}
+- {id: gate-romana-medieval, name: Medieval Porta Romana, at: [45.45770, 9.19325], turn: 132, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 30, depth: 9, height: 13, tower: 20}, phases: [[1171, 1793, whole]], built: "1171",
+   text: "Its reliefs of 1171 show the Milanese coming home after the war with Barbarossa. They are in the museum of the castle.", wiki: "it:Porte_e_pusterle_di_Milano"}
+- {id: gate-orientale-medieval, name: Medieval Porta Orientale, at: [45.46872, 9.19916], turn: 34, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 28, depth: 9, height: 12, tower: 19}, phases: [[1171, 1819, whole]], built: "after 1171",
+   text: "The east gate stood on the bridge over the canal, where the Corso Venezia crosses the Via Senato.", wiki: "it:Porte_e_pusterle_di_Milano"}
+- {id: gate-comasina-medieval, name: Medieval Porta Comasina, at: [45.47203, 9.18394], turn: 352, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 28, depth: 9, height: 12, tower: 19}, phases: [[1171, 1820, whole]], built: "after 1171",
+   text: "The gate for the road to Como stood where the Corso Garibaldi begins today.", wiki: "it:Porte_e_pusterle_di_Milano"}
+- {id: gate-vercellina-medieval, name: Medieval Porta Vercellina, at: [45.46588, 9.17575], turn: 255, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 28, depth: 9, height: 12, tower: 19}, phases: [[1171, 1810, whole]], built: "after 1171",
+   text: "The west gate stood at the corner of the Corso Magenta and the Via Carducci. Leonardo lived near it, and Ludovico gave him a vineyard outside.", wiki: "it:Porte_e_pusterle_di_Milano"}
+- {id: pusterla-ambrogio, name: "Pusterla di Sant'Ambrogio", at: [45.46198, 9.17386], turn: 291, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 26, depth: 7, height: 10, tower: 16}, phases: [[1171, 1870, whole], [1939, now, whole]], built: "after 1171, rebuilt in 1939",
+   text: "One of the small gates between the great ones. What stands was put together from the ruin of the old one in 1939.", wiki: "it:Pusterla_di_Sant'Ambrogio"}
+- {id: san-marco, name: San Marco, at: [45.47333, 9.18895], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 32, depth: 92, height: 19, front: brick, transept: 46, towers: [{x: 19, y: -26, side: 7.5, height: 50, tip: cone}]}, phases: [[1254, now, whole]], built: "from 1254",
+   text: "The church of the Augustinian friars. Boats landed at the basin before it. Mozart stayed in its convent as a boy in 1770, and Verdi's Requiem was first sung here in 1874.", wiki: "San_Marco,_Milan"}
+- {id: san-francesco, name: San Francesco Grande, at: [45.46366, 9.17745], turn: 237, rank: 2, evidence: inferred,
+   shape: {kind: lombarda, width: 32, depth: 100, height: 19, front: brick, towers: [{x: 20, y: -30, side: 7, height: 44, tip: cone}]}, phases: [[1256, 1806, whole]], built: "from 1256",
+   text: "After the cathedral it was the largest church of the city. Leonardo painted the Virgin of the Rocks for a chapel in it. It was taken down in 1806, and a barracks stands on its place.", wiki: "it:Chiesa_di_San_Francesco_Grande_(Milano)"}
+- {id: san-gottardo, name: San Gottardo in Corte, at: [45.46277, 9.19195], turn: 251, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 12, depth: 32, height: 14, front: brick, towers: [{x: 9, y: -12, side: 8, height: 50, tip: cone}]}, phases: [[1336, now, whole]], built: "1330 to 1336",
+   text: "The chapel of the palace of Azzone Visconti. Its tower with eight sides had the first public clock of the city, and the quarter around it was called that of the hours.", wiki: "San_Gottardo,_Milan"}
+- {id: palace-visconti, name: "Palace of the Visconti", at: [45.46320, 9.19110], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 100, depth: 90, height: 15, courts: 2, wing: 13, colour: brick, roof: tiles}, phases: [[1138, 1335, whole, {kind: palace, width: 80, depth: 60, height: 12, courts: 1, wing: 12, colour: brick, roof: tiles}], [1335, 1773, whole]], built: "12th century, rebuilt in the 14th",
+   text: "The first town hall of the commune stood here. The Visconti made it their palace, and the governors of Spain and Austria lived in it. The boy Mozart played in its theatre, which burned in 1776.", wiki: Royal_Palace_of_Milan, also: ["it:Broletto_Vecchio"]}
+- {id: duomo, name: Milan Cathedral, at: [45.46418, 9.19162], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: duomo, width: 88, depth: 157, height: 47, top: 108.5},
+   phases: [[1402, 1500, whole, {kind: duomo, width: 88, depth: 157, height: 47, top: 108.5, built: choir}], [1500, 1650, whole, {kind: duomo, width: 88, depth: 157, height: 47, top: 108.5, built: dome}],
+     [1650, 1774, whole, {kind: duomo, width: 88, depth: 157, height: 47, top: 108.5, built: nave}], [1774, 1813, whole, {kind: duomo, width: 88, depth: 157, height: 47, top: 108.5, built: spire}], [1813, now, whole]],
+   built: "1386 to 1965", text: "Work began at the choir in 1386 and went on for nearly six centuries. The dome was closed in 1500, the church was consecrated in 1577, and the great spire was finished in 1762 with the gilt Madonnina on top at 108.5 metres. Napoleon had the front completed. The last gate dates from 1965.", wiki: Milan_Cathedral}
+- {id: castle, name: Sforza Castle, at: [45.47040, 9.17935], turn: 137, rank: 1, evidence: standing,
+   shape: {kind: castello, width: 192, depth: 192, height: 20, round: 17, high: 31, tower: 70},
+   phases: [[1368, 1447, whole, {kind: castello, width: 192, depth: 192, height: 17, high: 28}], [1452, 1521, whole], [1521, 1800, whole, {kind: castello, width: 192, depth: 192, height: 20, round: 17, high: 31, barracks: true}],
+     [1800, 1900, whole, {kind: castello, width: 192, depth: 192, height: 20, round: 17, high: 20, barracks: true}], [1905, now, whole]],
+   built: "1358 to about 1370, rebuilt from 1450", text: "Galeazzo Visconti built the first castle, and the free Milanese pulled it down in 1447. Francesco Sforza built this one. Filarete's gate tower held gunpowder and blew up in 1521. The castle was a barracks for centuries until Luca Beltrami restored it from 1891 and put the tower up again by 1905.", wiki: Sforza_Castle}
+- {id: carmine, name: Santa Maria del Carmine, at: [45.47047, 9.18603], turn: 251, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 32, depth: 72, height: 18, front: brick, transept: 38, towers: [{x: -16, y: -22, side: 6, height: 36, tip: cone}]}, phases: [[1446, now, whole]], built: "from 1400, rebuilt after 1446",
+   text: "The church of the Carmelites near the castle. Its front is of 1880, in the style of the Middle Ages.", wiki: "Santa_Maria_del_Carmine,_Milan"}
+- {id: santo-stefano, name: Santo Stefano Maggiore, at: [45.46223, 9.19605], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 32, depth: 68, height: 18, plastered: true, front: plaster, towers: [{x: 17, y: 10, side: 7, height: 42, tip: flat}]},
+   phases: [[417, 1075, whole, {kind: lombarda, width: 20, depth: 40, height: 13, front: brick}], [1075, 1594, whole, {kind: lombarda, width: 24, depth: 46, height: 15, front: brick}], [1594, now, whole]], built: "5th century, rebuilt in 1075 and from 1594",
+   text: "Duke Galeazzo Maria Sforza was stabbed at its door on 26 December 1476. The boats with the marble for the cathedral landed at the basin near it.", wiki: "it:Basilica_di_Santo_Stefano_Maggiore"}
+- {id: ossa, name: San Bernardino alle Ossa, at: [45.46261, 9.19555], turn: 177, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 20, depth: 44, height: 15, dome: {diameter: 14, top: 30, surface: lead}, colour: ochre}, phases: [[1269, 1712, whole, {kind: lombarda, width: 12, depth: 20, height: 9, front: brick}], [1776, now, whole]], built: "1269, rebuilt after 1712",
+   text: "A chapel whose walls are covered with skulls and bones, from the graveyard of the hospital that stood beside it.", wiki: San_Bernardino_alle_Ossa}
+- {id: gessate, name: San Pietro in Gessate, at: [45.46311, 9.20150], turn: 186, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 28, depth: 62, height: 15, front: brick}, phases: [[1475, now, whole]], built: "15th century",
+   text: "A church of the Benedictines, across the street from today's Palace of Justice.", wiki: "it:Chiesa_di_San_Pietro_in_Gessate"}
+- {id: incoronata, name: Santa Maria Incoronata, at: [45.47943, 9.18660], turn: 288, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 28, depth: 34, height: 14, front: brick, towers: [{x: 15, y: -18, side: 5.5, height: 32, tip: cone}]}, phases: [[1460, now, whole]], built: "about 1451 to 1460",
+   text: "Two churches side by side under one front with two gables, one for Duke Francesco Sforza and one for his wife Bianca Maria Visconti.", wiki: "Santa_Maria_Incoronata,_Milan"}
+- {id: ospedale, name: Ospedale Maggiore, at: [45.46025, 9.19483], turn: 214, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 235, depth: 105, height: 15, courts: 3, wing: 12, colour: brick, roof: tiles},
+   phases: [[1465, 1624, whole, {kind: palace, width: 110, depth: 105, height: 15, courts: 1, wing: 12, colour: brick, roof: tiles}], [1624, now, whole]], built: "from 1456",
+   text: "Francesco Sforza founded one great hospital in place of many small ones, and Filarete planned it. The wards moved out from 1895 on, and the state university has its seat here now.", wiki: "it:Ospedale_Maggiore_(Milano)", also: ["University_of_Milan"]}
+- {id: grazie, name: Santa Maria delle Grazie, at: [45.46595, 9.17120], turn: 284, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 30, depth: 52, height: 16, front: brick, tribune: {side: 21, height: 20, top: 36}},
+   phases: [[1469, 1492, whole, {kind: lombarda, width: 30, depth: 60, height: 16, front: brick}], [1497, now, whole]], built: "1460s to 1490s",
+   text: "The church of the Dominicans, to which Ludovico Sforza had a great tribune added from 1492, probably by Bramante, for his own grave. Leonardo painted the Last Supper in the monks' dining hall in the 1490s. A bomb brought down the hall in August 1943, but the painting stood.", wiki: "Santa_Maria_delle_Grazie,_Milan", also: ["The_Last_Supper_(Leonardo)"]}
+- {id: lazzaretto, name: Lazzaretto, at: [45.47724, 9.20457], turn: 214, rank: 1, evidence: standing,
+   shape: {kind: court, width: 370, depth: 378, height: 6, porch: 9, ground: grass}, phases: [[1513, 1882, whole]], built: "1488 to 1513",
+   text: "A court of 378 by 370 metres with 288 small rooms behind 504 arches, where people with the plague were kept apart, outside the city. It was sold in 1881 and pulled down for new streets. A few arches are left.", wiki: "it:Lazzaretto_di_Milano"}
+- {id: san-carlo-lazzaretto, name: San Carlo al Lazzaretto, at: [45.47724, 9.20457], turn: 214, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 22, height: 10, dome: {diameter: 14, top: 20, surface: lead}, colour: ochre}, phases: [[1590, now, whole]], built: "from 1585",
+   text: "Charles Borromeo had it built in the middle of the Lazzaretto, open on all sides, so that the sick could see the altar from their rooms.", wiki: "it:Lazzaretto_di_Milano"}
+- {id: maurizio, name: San Maurizio al Monastero Maggiore, at: [45.46544, 9.17895], turn: 355, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 16, depth: 48, height: 20, front: stone, towers: [{x: 13, y: -20, side: 7, height: 30, tip: flat}]}, phases: [[1518, now, whole]], built: "from 1503",
+   text: "The church of the largest convent of nuns in the city, painted all over by Bernardino Luini and his sons. Its bell tower was a tower of the Roman circus.", wiki: San_Maurizio_al_Monastero_Maggiore}
+- {id: passione, name: Santa Maria della Passione, at: [45.46525, 9.20380], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 34, depth: 84, height: 18, front: stone, plastered: true, tribune: {side: 28, height: 20, top: 46}}, phases: [[1530, 1573, whole, {kind: lombarda, width: 30, depth: 32, height: 16, front: brick, tribune: {side: 28, height: 20, top: 46}}], [1573, now, whole]], built: "from 1496, nave later",
+   text: "One of the largest churches of the city, with a dome of eight sides over it. Beside it the convent is the conservatory of music now.", wiki: Santa_Maria_della_Passione}
+- {id: san-celso-maria, name: Santa Maria presso San Celso, at: [45.45456, 9.18787], turn: 279, rank: 2, evidence: standing,
+   shape: {kind: lombarda, width: 30, depth: 60, height: 19, front: stone, lantern: {along: -14, across: 16, top: 36}}, phases: [[1513, now, whole]], built: "from 1493",
+   text: "It was built for a picture of the Virgin that was said to work wonders. Newly married couples still bring their flowers here.", wiki: Santa_Maria_presso_San_Celso}
+
+# Spain and Austria
+- {id: marino, name: Palazzo Marino, at: [45.46663, 9.19065], turn: 306, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 62, height: 22, courts: 1, wing: 17, colour: travertine, roof: tiles}, phases: [[1563, now, whole]], built: "1557 to 1563",
+   text: "Galeazzo Alessi built it for the banker Tommaso Marino, who died bankrupt. It has been the city hall since 1861. The side to the Piazza della Scala is of 1892.", wiki: Palazzo_Marino}
+- {id: san-fedele, name: San Fedele, at: [45.46678, 9.19160], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 22, depth: 60, height: 22, front: stone, lantern: {along: -14, across: 14, top: 40}}, phases: [[1579, now, whole]], built: "from the 1560s",
+   text: "Pellegrino Tibaldi's church for the Jesuits. Alessandro Manzoni fell on its steps in January 1873 and died a few months later.", wiki: "San_Fedele,_Milan"}
+- {id: san-sebastiano, name: Tempio di San Sebastiano, at: [45.46218, 9.18605], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 25, height: 20, dome: 12}, phases: [[1586, now, whole]], built: "from 1576",
+   text: "The city had this church built for Saint Sebastian after the plague of 1576.", wiki: "San_Sebastiano,_Milan"}
+- {id: ambrosiana, name: Biblioteca Ambrosiana, at: [45.46337, 9.18569], turn: 224, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 54, depth: 80, height: 17, courts: 1, wing: 13, colour: plaster, roof: tiles}, phases: [[1609, now, whole]], built: "from 1603",
+   text: "Cardinal Federico Borromeo opened his library to all readers in 1609. It keeps Leonardo's Codex Atlanticus.", wiki: "it:Biblioteca_Ambrosiana"}
+- {id: alessandro, name: "Sant'Alessandro in Zebedia", at: [45.46095, 9.18703], turn: 263, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 38, depth: 60, height: 20, cross: true, dome: {diameter: 17, top: 48, surface: lead}, colour: ochre}, phases: [[1630, now, whole]], built: "from 1601",
+   text: "The church of the Barnabites, begun by Lorenzo Binago and finished by Francesco Maria Richini.", wiki: "Sant'Alessandro_in_Zebedia"}
+- {id: senate, name: Palazzo del Senato, at: [45.47031, 9.19884], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 51, depth: 130, height: 17, courts: 2, wing: 12, colour: plaster, roof: tiles}, phases: [[1632, now, whole]], built: "from 1608",
+   text: "Built as a college for Swiss priests. Under Napoleon the senate of the kingdom sat in it. It has held the state archives since 1886.", wiki: "it:Palazzo_del_Senato_(Milano)"}
+- {id: brera, name: Palazzo Brera, at: [45.47181, 9.18858], turn: 259, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 92, depth: 134, height: 19, courts: 2, wing: 15, colour: brick, roof: tiles},
+   phases: [[1229, 1627, whole, {kind: palace, width: 60, depth: 70, height: 12, courts: 1, wing: 11, colour: brick, roof: tiles}], [1651, now, whole]], built: "from 1627",
+   text: "A convent of the Humiliati became a college of the Jesuits and, under Maria Theresa, a house for the academy of art, the library, the observatory and the botanical garden. Its gallery of paintings was begun in 1806.", wiki: Palazzo_Brera, also: ["Pinacoteca_di_Brera"]}
+- {id: litta, name: Palazzo Litta, at: [45.46604, 9.17838], turn: 196, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 52, depth: 41, height: 19, courts: 2, wing: 13, colour: plaster, roof: tiles}, phases: [[1648, now, whole]], built: "1642 to 1648",
+   text: "Francesco Maria Richini built it for Bartolomeo Arese, president of the senate. Its front with two giants at the door is of 1752 to 1761.", wiki: "Palazzo_Litta,_Milan"}
+- {id: porta-romana, name: Porta Romana, at: [45.45224, 9.20206], turn: 106, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 16, depth: 5, height: 13, openings: 1}, phases: [[1598, now, whole]], built: "1596",
+   text: "The gate of the Spanish walls was built as an arch of triumph for Margaret of Austria, on her way to marry the king of Spain. It stands alone on a square since the walls went.", wiki: "it:Porta_Romana_(spagnola,_Milano)"}
+- {id: porta-orientale, name: Porta Orientale, at: [45.47430, 9.20500], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 14, depth: 9, height: 9, style: plaster, roof: hip}, phases: [[1555, 1787, whole]], built: "16th century",
+   text: "A plain gate in the Spanish wall on the road to Bergamo and Venice. Through it Renzo enters the city in Manzoni's novel, and through it he leaves for the Lazzaretto.", wiki: "it:Mura_spagnole_di_Milano"}
+- {id: verziere, name: Column of the Verziere, at: [45.46270, 9.19850], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: column, height: 22, diameter: 2}, phases: [[1673, now, whole]], built: "1580s to 1673",
+   text: "A column with a statue of Christ on the old vegetable market. It was vowed at the end of a plague, and it now remembers those who fell in the Five Days.", wiki: "it:Colonna_del_Verziere"}
+- {id: besana, name: Rotonda della Besana, at: [45.45978, 9.20520], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 44, depth: 44, height: 12, cross: true, dome: {diameter: 15, top: 24, surface: lead}, colour: ochre}, phases: [[1731, now, whole]], built: "1695 to 1731",
+   text: "The graveyard of the great hospital, a church in the middle of a round arcade of brick. About 150,000 dead were laid in its vaults. It is a museum for children now.", wiki: "it:Rotonda_della_Besana"}
+- {id: scala, name: La Scala, osm: r6552704, turn: 133, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: {kind: hipped, pitch: 14}}, phases: [[1778, now, whole]], built: "1776 to 1778",
+   text: "Piermarini's opera house opened on 3 August 1778 in place of the church of Santa Maria alla Scala. Verdi and Puccini had many first nights here. Bombs broke it in August 1943, and Toscanini conducted again on 11 May 1946. The round tower of the stage dates from 2004.", wiki: La_Scala}
+- {id: royal-palace, name: Royal Palace, osm: r36488, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, roof: {kind: hipped, pitch: 16}}, phases: [[1778, now, whole]], built: "1773 to 1778",
+   text: "Piermarini rebuilt the old palace of the dukes for the archduke Ferdinand. Napoleon's viceroy and the kings of Italy used it too. Its great hall lost its ceiling in the raid of 15 August 1943 and was left as a warning. Picasso hung Guernica there in 1953.", wiki: Royal_Palace_of_Milan}
+- {id: belgioioso, name: Palazzo Belgioioso, at: [45.46769, 9.19276], turn: 333, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 62, depth: 56, height: 20, courts: 1, wing: 14, colour: travertine, roof: tiles}, phases: [[1781, now, whole]], built: "1772 to 1787",
+   text: "Piermarini's palace for a family of princes. Alessandro Manzoni lived next door.", wiki: "it:Palazzo_Belgioioso_(Milano)"}
+- {id: caselli-venezia, name: Toll houses of Porta Venezia, at: [45.47438, 9.20501], turn: 34, rank: 2, evidence: standing,
+   shape: {kind: caselli, width: 61, depth: 23, height: 16, gap: 21}, phases: [[1828, now, whole]], built: "1827 to 1828",
+   text: "Two houses for the toll collectors at the gate to the east. Goods that came into the city paid a tax at the walls.", wiki: "it:Porta_Venezia_(Milano)"}
+- {id: villa-reale, name: Villa Reale, at: [45.47250, 9.19990], turn: 23, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 58, depth: 20, height: 18, columns: 8, porch: [22, 3], colour: ochre, roof: tiles, wings: [12, 42, 12]}, phases: [[1796, now, whole]], built: "1790 to 1796",
+   text: "Leopold Pollack built the villa for Count Belgiojoso with the first English garden of the city. Napoleon and Josephine and Marshal Radetzky lived in it. It is a museum of modern art.", wiki: Villa_Belgiojoso_Bonaparte, also: ["it:Villa_Reale_(Milano)"]}
+- {id: serbelloni, name: Palazzo Serbelloni, at: [45.46902, 9.19990], turn: 305, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 60, depth: 42, height: 20, columns: 4, porch: [14, 2], colour: ochre, roof: tiles}, phases: [[1793, now, whole]], built: "rebuilt in the late 18th century",
+   text: "Napoleon and Josephine stayed here for three months in 1796. Air raids of 1943 burned its library of 75,000 books.", wiki: Palazzo_Serbelloni}
+
+# Napoleon, Austria again, and Italy
+- {id: arena, name: Arena Civica, at: [45.47582, 9.17914], turn: 137, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 238, width: 116, height: 11, arena: [200, 80], storeys: 1}, phases: [[1807, now, whole]], built: "opened 1807",
+   text: "Luigi Canonica built it in the shape of a Roman amphitheatre, partly with stones from the castle's bastions. It was opened on 18 August 1807 and could be flooded for mock sea battles. The city's football teams played in it later.", wiki: Arena_Civica}
+- {id: arco-pace, name: Arco della Pace, at: [45.47569, 9.17243], turn: 315, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 24, depth: 13, height: 25, openings: 3}, phases: [[1838, now, whole]], built: "1807 to 1838",
+   text: "Luigi Cagnola's arch at the start of Napoleon's road over the Simplon was meant for his victories. It was finished for the emperor of Austria as an arch of peace.", wiki: Arco_della_Pace}
+- {id: porta-ticinese, name: Porta Ticinese, at: [45.45249, 9.18021], turn: 186, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 21, depth: 9, height: 13, columns: 4, porch: [15, 4], colour: marble, roof: flat}, phases: [[1814, now, whole]], built: "1802 to 1814",
+   text: "Cagnola's gate at the harbour was first named after Napoleon's victory at Marengo. Its writing now praises the peace of peoples.", wiki: "it:Porta_Ticinese"}
+- {id: porta-nuova, name: Porta Nuova, at: [45.47986, 9.19258], turn: 9, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 13, depth: 7, height: 13, openings: 1}, phases: [[1813, now, whole]], built: "1810 to 1813",
+   text: "Giuseppe Zanoia's arch between two toll houses gave its name to the quarter of towers beyond it.", wiki: "it:Porta_Nuova_(spagnola,_Milano)"}
+- {id: porta-garibaldi, name: Porta Garibaldi, at: [45.48076, 9.18697], turn: 10, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 19, depth: 8, height: 17, openings: 1}, phases: [[1827, now, whole]], built: "1826 to 1827",
+   text: "The arch remembers a visit of the emperor Francis in 1825. Garibaldi's men came in through it in 1859, and it was named after him in 1860.", wiki: "it:Porta_Garibaldi_(Milano)"}
+- {id: porta-volta, name: Toll houses of Porta Volta, at: [45.48185, 9.18198], turn: 335, rank: 3, evidence: standing,
+   shape: {kind: caselli, width: 49, depth: 17, height: 9, gap: 19}, phases: [[1880, now, whole]], built: "1880",
+   text: "This gate was opened in the Spanish wall for the road to the new Monumental Cemetery. Cesare Beruto drew it.", wiki: "it:Porta_Volta"}
+- {id: san-carlo, name: San Carlo al Corso, at: [45.46622, 9.19620], turn: 155, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 48, height: 21, porticos: 1, dome: {diameter: 32, top: 47, surface: lead}, colour: ochre}, phases: [[1847, now, whole]], built: "1838 to 1847",
+   text: "A round church in the manner of the Pantheon in Rome, built in thanks for the end of a cholera epidemic.", wiki: "San_Carlo_al_Corso,_Milan"}
+- {id: station-monza, name: Station of the Monza railway, at: [45.48138, 9.19195], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 100, depth: 16, height: 13, courts: 0, wing: 8, colour: plaster, roof: tiles}, phases: [[1840, now, whole]], built: "1840",
+   text: "The second railway of Italy ran from here to Monza from August 1840. The station closed after ten years. The house is a hotel now.", wiki: "it:Stazione_di_Milano_Porta_Nuova_(1840)"}
+- {id: centrale-old, name: Old Central Station, at: [45.47990, 9.19780], turn: 196, rank: 1, evidence: excavated,
+   shape: {kind: shed, width: 235, depth: 60, height: 22, spans: 3, face: stone}, phases: [[1864, 1931, whole]], built: "1857 to 1864",
+   text: "King Victor Emmanuel opened it on 11 February 1864, before it was quite finished. Trains ran straight through its hall of 234 by 41 metres on a bank across the north of the city. It closed on 30 June 1931, and the Piazza della Repubblica was laid out in its place.", wiki: "it:Stazione_di_Milano_Centrale_(1864)"}
+- {id: galleria, name: Galleria Vittorio Emanuele II, at: [45.46563, 9.19002], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: galleria, width: 105, depth: 196, height: 27, street: 14.5, top: 47}, phases: [[1877, now, whole]], built: "1865 to 1877",
+   text: "Giuseppe Mengoni's two streets under glass link the cathedral with La Scala. He fell from the roof and died a few weeks before it was finished. Bombs broke the roof in the Second World War.", wiki: Galleria_Vittorio_Emanuele_II}
+- {id: monumentale, name: Monumental Cemetery, osm: r31385, turn: 153, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: flat}, phases: [[1866, now, whole]], built: "from 1863, opened in 1866",
+   text: "Carlo Maciachini planned the cemetery that opened in 1866. Its Famedio is the hall of fame of the city, with the grave of Alessandro Manzoni.", wiki: Cimitero_Monumentale_di_Milano}
+- {id: famedio, name: Famedio, at: [45.48573, 9.17877], turn: 153, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 26, height: 20, cross: true, dome: {diameter: 11, top: 38, surface: lead}, colour: granite}, phases: [[1887, now, whole]], built: "finished 1887",
+   text: "It was planned as the church of the cemetery and became its hall of fame.", wiki: Cimitero_Monumentale_di_Milano}
+- {id: san-vittore-prison, name: San Vittore Prison, osm: r2312949, turn: 189, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16.5, wall: plaster, roof: tiles}, phases: [[1879, now, whole]], built: "1872 to 1879",
+   text: "Six wings for cells meet in a hall in the middle. The SS held one wing from 1943 to 1945 for partisans and for Jews, who were sent from here to the camps.", wiki: San_Vittore_Prison}
+- {id: museum-natural, name: Natural History Museum, at: [45.47285, 9.20220], turn: 126, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 86, depth: 67, height: 19, courts: 2, wing: 13, colour: brick, roof: tiles}, phases: [[1893, now, whole]], built: "1888 to 1893",
+   text: "The museum was founded in 1838 and got this house of brick in the public gardens fifty years later.", wiki: Museo_Civico_di_Storia_Naturale_di_Milano}
+- {id: five-days, name: Monument to the Five Days, at: [45.46227, 9.20715], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 23}, phases: [[1895, now, whole]], built: "opened 1895",
+   text: "Giuseppe Grandi's obelisk of bronze stands where the rebels took the first gate in 1848. The dead of the Five Days lie under it.", wiki: "it:Monumento_alle_Cinque_Giornate"}
+- {id: caselli-vittoria, name: Toll houses of Porta Vittoria, at: [45.46227, 9.20715], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: caselli, width: 88, depth: 14, height: 9, gap: 60}, phases: [[1831, now, whole]], built: "19th century",
+   text: "The gate was called Porta Tosa until the rebels of 1848 took it from the Austrians. It was then named after the victory.", wiki: "it:Porta_Vittoria_(Milano)"}
+- {id: king-statue, name: Statue of Victor Emmanuel II, at: [45.46420, 9.18926], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 14}, phases: [[1896, now, whole]], built: "1896",
+   text: "Ercole Rosa's king on his horse at the battle of San Martino, in front of the cathedral.", wiki: "it:Monumento_a_Vittorio_Emanuele_II_(Milano)"}
+- {id: radegonda, name: Santa Radegonda power station, at: [45.46530, 9.19170], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: power, width: 30, depth: 40, height: 14, top: 52, chimneys: [[8, -14]]}, phases: [[1883, 1926, whole]], built: "1883",
+   text: "Giuseppe Colombo opened the first power station of continental Europe here in 1883, next to the cathedral. It lit La Scala that winter.", wiki: "it:Centrale_Santa_Radegonda"}
+
+# The 20th century
+- {id: castiglioni, name: Palazzo Castiglioni, osm: r2357934, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, roof: {kind: hipped, pitch: 18}}, phases: [[1903, now, whole]], built: "1901 to 1903",
+   text: "Giuseppe Sommaruga's house was the first of the city in the new style that Italy calls Liberty. Two nudes over its door caused such a scandal that they had to go.", wiki: "Palazzo_Castiglioni_(Milan)"}
+- {id: aquarium, name: Civic Aquarium, osm: w14350306, turn: 160, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat}, phases: [[1906, now, whole]], built: "1906",
+   text: "Built for the world's fair of 1906, which celebrated the tunnel through the Simplon. It is the only pavilion of the fair that is left in the park.", wiki: Civic_Aquarium_of_Milan}
+- {id: borsa, name: Palazzo Mezzanotte, osm: w22817835, turn: 173, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 31, wall: travertine, roof: flat}, phases: [[1932, now, whole]], built: "1929 to 1932",
+   text: "The exchange of Milan, named after its architect Paolo Mezzanotte. The remains of the Roman theatre lie under it.", wiki: Palazzo_Mezzanotte}
+- {id: ca-brutta, name: "Ca' Brutta", osm: r178305, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, roof: flat}, phases: [[1921, now, whole]], built: "1919 to 1921",
+   text: "Giovanni Muzio's block of flats looked so strange to people that they called it the ugly house.", wiki: "it:Ca'_Brutta"}
+- {id: centrale, name: Milano Centrale, osm: r18231605, turn: 216, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 36, wall: travertine, roof: flat}, phases: [[1931, now, whole]], built: "designed 1912, opened 1931",
+   text: "Ulisse Stacchini's station has a front 200 metres wide and halls 72 metres high. It opened on 1 July 1931. Under it lies the track from which 15 trains took Jews and other prisoners to the camps during the German occupation.", wiki: Milano_Centrale_railway_station}
+- {id: centrale-roof, name: Train shed of Milano Centrale, at: [45.48735, 9.20576], turn: 35, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 161, depth: 343, height: 33, spans: 5, face: stone}, phases: [[1931, now, whole]], built: "1931",
+   text: "The canopies of steel by Alberto Fava are 341 metres long.", wiki: Milano_Centrale_railway_station}
+- {id: rasini, name: Torre Rasini, at: [45.47390, 9.20419], turn: 124, rank: 3, evidence: standing,
+   shape: {kind: block, width: 25, depth: 15, height: 50, style: brick}, phases: [[1934, now, whole]], built: "1932 to 1935",
+   text: "Twelve floors of flats at Porta Venezia by Emilio Lancia and Gio Ponti.", wiki: "it:Torre_Rasini"}
+- {id: snia, name: Torre Snia Viscosa, at: [45.46700, 9.19698], turn: 183, rank: 3, evidence: standing,
+   shape: {kind: block, width: 34, depth: 15, height: 60, style: concrete}, phases: [[1937, now, whole]], built: "1937",
+   text: "The first high tower of offices in the city, 59 metres high.", wiki: "it:Torre_Snia_Viscosa"}
+- {id: torre-branca, name: Torre Branca, at: [45.47330, 9.17289], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 6, height: 108.6}, phases: [[1933, now, whole]], built: "1933",
+   text: "Gio Ponti's tower of steel pipes was put up in two and a half months for the Triennale of 1933. Mussolini did not want it to be higher than the Madonnina of the cathedral.", wiki: "it:Torre_Branca"}
+- {id: triennale, name: "Palazzo dell'Arte", osm: r7828254, turn: 227, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 21, wall: brick, roof: flat}, phases: [[1933, now, whole]], built: "1931 to 1933",
+   text: "Giovanni Muzio's hall for the Triennale, the show of design and architecture.", wiki: Triennale_di_Milano}
+- {id: planetarium, name: Planetarium, at: [45.47373, 9.20361], turn: 147, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 26, height: 9, porticos: 1, dome: {diameter: 20, top: 19, surface: green}, colour: granite}, phases: [[1930, now, whole]], built: "1930",
+   text: "The publisher Ulrico Hoepli gave it to the city. Piero Portaluppi drew it.", wiki: "Planetario_di_Milano"}
+- {id: justice, name: Palace of Justice, osm: r14195, turn: 280, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 31, wall: travertine, roof: flat}, phases: [[1940, now, whole]], built: "1932 to 1940",
+   text: "Marcello Piacentini's courts for the Fascist government have over a thousand rooms. The trials of the Clean Hands began here in 1992 and brought down the old parties of Italy.", wiki: "it:Palazzo_di_Giustizia_(Milano)"}
+- {id: arengario, name: Arengario, osm: r14353674, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 30, wall: travertine, roof: flat}, phases: [[1942, now, whole]], built: "1936 to 1956",
+   text: "Two blocks with a balcony for Mussolini's speeches took the place of a wing of the Royal Palace. They were finished only after the war. The Museo del Novecento has been in the western one since 2010.", wiki: "it:Palazzo_dell'Arengario", also: ["Museo_del_Novecento"]}
+- {id: san-siro, name: San Siro, at: [45.47810, 9.12390], turn: 22, rank: 1, evidence: standing,
+   shape: {kind: sansiro, length: 260, width: 183, height: 42, field: [105, 68], rings: 3, roof: 60},
+   phases: [[1926, 1939, whole, {kind: sansiro, length: 200, width: 130, height: 12, field: [105, 68], rings: 1}], [1939, 1955, whole, {kind: sansiro, length: 210, width: 150, height: 14, field: [105, 68], rings: 1}],
+     [1955, 1990, whole, {kind: sansiro, length: 225, width: 175, height: 34, field: [105, 68], rings: 2}], [1990, now, whole]], built: "1925 to 1926, enlarged in the 1930s, 1955 and 1990",
+   text: "The stadium of Milan and Inter opened on 19 September 1926. It got a second ring of seats in 1955, on ramps that wind around it, and a third with a roof on eleven towers for the World Cup of 1990.", wiki: San_Siro}
+- {id: vigorelli, name: Velodromo Vigorelli, at: [45.48146, 9.15808], turn: 47, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 191, width: 105, height: 12, field: [125, 60], roof: true}, phases: [[1935, now, whole]], built: "1935",
+   text: "From 1935 to 1967 every record for the longest ride in one hour was set on its track, one of them by Fausto Coppi. The Beatles played here on 24 June 1965.", wiki: Velodromo_Vigorelli}
+- {id: scintille, name: Palazzo delle Scintille, at: [45.47742, 9.15901], turn: 182, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 80, depth: 104, height: 16, dome: {diameter: 48, top: 34, surface: lead}, colour: ochre}, phases: [[1923, now, whole]], built: "1923",
+   text: "A hall for sports and motor shows on the ground of the trade fair, by Paolo Vietti Violi. After the war, La Scala played in it.", wiki: "CityLife_(Milan)"}
+- {id: fair, name: Trade fair, at: [45.47830, 9.15580], turn: 160, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 330, depth: 210, height: 15, spans: 9, face: stone}, phases: [[1923, 2007, whole]], built: "from 1923",
+   text: "The fair of Milan began in 1920 and grew to twenty halls here. It moved to Rho in 2005, and the halls were pulled down in 2007 and 2008. Their outline here is an estimate.", wiki: "CityLife_(Milan)"}
+- {id: velasca, name: Torre Velasca, at: [45.45988, 9.19069], turn: 134, rank: 1, evidence: standing,
+   shape: {kind: velasca, width: 38, depth: 21, height: 106, neck: 0.72}, phases: [[1958, now, whole]], built: "1956 to 1958",
+   text: "The architects of BBPR made its upper floors stand out over the lower ones, held by struts, like a tower of the Middle Ages. It has 26 floors and is 106 metres high.", wiki: Torre_Velasca}
+- {id: pirelli, name: Pirelli Tower, at: [45.48478, 9.20117], turn: 125, rank: 1, evidence: standing,
+   shape: {kind: pirellone, width: 70, depth: 18.5, height: 127}, phases: [[1958, now, whole]], built: "1956 to 1958",
+   text: "Gio Ponti and Pier Luigi Nervi built it for the tyre maker on the ground of its first factory. It was the highest office tower of Italy until 1995. A small plane struck it on 18 April 2002 and three people died.", wiki: Pirelli_Tower}
+- {id: galfa, name: Torre Galfa, at: [45.48633, 9.19877], turn: 128, rank: 3, evidence: standing,
+   shape: {kind: block, width: 38, depth: 17, height: 102, style: glass}, phases: [[1959, now, whole]], built: "1956 to 1959",
+   text: "Melchiorre Bega's tower of glass takes its name from its corner, of the streets Galvani and Fara. It stood empty for years and is a hotel now.", wiki: "it:Torre_Galfa"}
+- {id: breda, name: Torre Breda, at: [45.48038, 9.19949], turn: 124, rank: 3, evidence: standing,
+   shape: {kind: block, width: 38, depth: 20, height: 116, style: flats}, phases: [[1955, now, whole]], built: "1950 to 1955",
+   text: "The first house in Milan that was higher than the Madonnina of the cathedral, 116 metres.", wiki: "it:Torre_Breda"}
+- {id: garibaldi-station, name: Garibaldi towers, at: [45.48505, 9.18803], turn: 121, rank: 3, evidence: standing,
+   shape: {kind: block, width: 42, depth: 23, height: 100, style: glass}, phases: [[1990, now, whole]], built: "late 20th century",
+   text: "One of the two towers that the railway built over Porta Garibaldi station. Both were given a new skin later.", wiki: "Milan_Porta_Garibaldi_railway_station"}
+- {id: arcimboldi, name: Teatro degli Arcimboldi, at: [45.51447, 9.21371], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: tilted, width: 67, depth: 116, height: 30, low: 14}, phases: [[2002, now, whole]], built: "opened 2002",
+   text: "La Scala played here while its own house was rebuilt from 2002 to 2004.", wiki: Teatro_degli_Arcimboldi}
+- {id: bicocca-villa, name: Bicocca degli Arcimboldi, at: [45.51879, 9.21143], turn: 179, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 40, depth: 14, height: 13, courts: 0, wing: 8, colour: brick, roof: tiles}, phases: [[1475, now, whole]], built: "second half of the 15th century",
+   text: "A country house of the 15th century. In the fields around it the army of France and its Swiss were beaten on 27 April 1522. The factories of Pirelli grew here later, and a university.", wiki: Bicocca_degli_Arcimboldi}
+- {id: hangar, name: HangarBicocca, at: [45.52192, 9.21998], turn: 208, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 48, depth: 262, height: 28, spans: 2, face: brick}, phases: [[1925, now, whole]], built: "1920s, enlarged later",
+   text: "The Breda company built locomotives and machines here. Since 2004 the halls show modern art, among it seven towers by Anselm Kiefer.", wiki: HangarBicocca}
+- {id: lombardia, name: Palazzo Lombardia, at: [45.48696, 9.19559], turn: 97, rank: 2, evidence: standing,
+   shape: {kind: pirellone, width: 60, depth: 22, height: 161}, phases: [[2010, now, whole]], built: "finished 2010",
+   text: "The seat of the region of Lombardy, 161 metres high. The square under its curved wings has the largest glass roof of its kind in Europe.", wiki: Palazzo_Lombardia}
+- {id: unicredit, name: UniCredit Tower, at: [45.48388, 9.18993], turn: 228, rank: 1, evidence: standing,
+   shape: {kind: pirellone, width: 62, depth: 24, height: 150, spire: 231}, phases: [[2011, now, whole]], built: "2011, with its spire",
+   text: "Cesar Pelli's tower is the highest of Italy with its spire of 80 metres. It stands over the round Piazza Gae Aulenti.", wiki: UniCredit_Tower}
+- {id: unicredit-b, name: UniCredit Tower B, at: [45.48399, 9.18904], turn: 153, rank: 3, evidence: standing,
+   shape: {kind: block, width: 62, depth: 20, height: 100, style: glass}, phases: [[2011, now, whole]], built: "about 2011",
+   text: "The second of the bank's towers, 100 metres high in the city's survey.", wiki: UniCredit_Tower}
+- {id: bosco-a, name: "Bosco Verticale", at: [45.48570, 9.19053], turn: 171, rank: 1, evidence: standing,
+   shape: {kind: bosco, width: 34, depth: 20, height: 111}, phases: [[2014, now, whole]], built: "2009 to 2014",
+   text: "Stefano Boeri's two houses carry about 800 trees and thousands of shrubs on their balconies, as many as a small wood.", wiki: Bosco_Verticale}
+- {id: bosco-b, name: "Bosco Verticale, the lower tower", east tower, at: [45.48600, 9.18998], turn: 81, rank: 3, evidence: standing,
+   shape: {kind: bosco, width: 25, depth: 20, height: 76}, phases: [[2014, now, whole]], built: "2009 to 2014", text: "The lower of the two planted towers, 76 metres high.", wiki: Bosco_Verticale}
+- {id: diamante, name: Torre Diamante, at: [45.48110, 9.19614], turn: 212, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 44, depth: 24, height: 140, form: wedge}, phases: [[2012, now, whole]], built: "2010 to 2012",
+   text: "A tower of steel and glass with leaning sides, 140 metres high, home of a French bank.", wiki: "it:Torre_Diamante"}
+- {id: solaria, name: Torre Solaria, at: [45.48219, 9.19355], turn: 214, rank: 3, evidence: standing,
+   shape: {kind: skyscraper, width: 54, depth: 26, height: 143, form: stepped}, phases: [[2013, now, whole]], built: "2010 to 2014",
+   text: "The highest house for flats in Italy, 143 metres.", wiki: "it:Torre_Solaria"}
+- {id: gioia22, name: Gioia 22, at: [45.48524, 9.19702], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 36, height: 120, style: glass}, phases: [[2021, now, whole]], built: "from 2017",
+   text: "A tower of offices 120 metres high, with 26 floors behind a slanting skin of glass.", wiki: Porta_Nuova_(Milan)}
+- {id: feltrinelli, name: Fondazione Feltrinelli, osm: w459404449, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 32, wall: glass, roof: flat}, phases: [[2016, now, whole]], built: "2010s",
+   text: "Long narrow houses of glass follow the line of the Spanish wall that stood here. One holds the library of the foundation of the publisher Feltrinelli.", wiki: "it:Fondazione_Giangiacomo_Feltrinelli"}
+- {id: allianz, name: Allianz Tower, at: [45.47762, 9.15733], turn: 137, rank: 1, evidence: standing,
+   shape: {kind: block, width: 65, depth: 23, height: 209, style: glass}, phases: [[2015, now, whole]], built: "2012 to 2015",
+   text: "Arata Isozaki and Andrea Maffei drew the straight one of the three towers of CityLife. Its roof is the highest of Italy, 209 metres.", wiki: Allianz_Tower}
+- {id: generali, name: Generali Tower, at: [45.47786, 9.15519], turn: 199, rank: 2, evidence: standing,
+   shape: {kind: block, width: 44, depth: 40, height: 177, style: glass}, phases: [[2017, now, whole]], built: "finished 2017",
+   text: "Zaha Hadid's tower turns as it rises. People call it the crooked one.", wiki: Generali_Tower}
+- {id: pwc, name: PwC Tower, at: [45.47884, 9.15667], turn: 202, rank: 2, evidence: standing,
+   shape: {kind: pirellone, width: 50, depth: 27, height: 175}, phases: [[2020, now, whole]], built: "2015 to 2020",
+   text: "Daniel Libeskind's tower, the bent one, leans over the square of the three towers.", wiki: "it:Torre_Libeskind"}
+- {id: prada, name: Fondazione Prada, at: [45.44415, 9.20361], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 20, height: 60, style: concrete}, phases: [[2018, now, whole]], built: "opened 2015, tower later",
+   text: "Rem Koolhaas turned a distillery of the 1910s into a museum of modern art that opened in 2015. Its white tower was the last part.", wiki: Fondazione_Prada}
+- {id: rho-fair, name: New trade fair at Rho, osm: w1007604028, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: glass, roof: flat}, phases: [[2005, now, whole]], built: "2002 to 2005",
+   text: "Massimiliano Fuksas laid a wavy veil of glass 1.3 kilometres long over the way between the halls. The simple halls here do not show it.", wiki: Fiera_Milano}
+
+# Outside the city
+- {id: chiaravalle, name: Chiaravalle Abbey, at: [45.41605, 9.23714], turn: 287, rank: 1, evidence: standing,
+   shape: {kind: lombarda, width: 26, depth: 66, height: 17, front: plaster, transept: 44, lantern: {along: -14, across: 12, top: 56, spire: true}},
+   phases: [[1221, 1349, whole, {kind: lombarda, width: 26, depth: 66, height: 17, front: brick, transept: 44}], [1349, now, whole]], built: "from about 1150",
+   text: "Bernard of Clairvaux founded the abbey in 1135. Its monks turned the wet ground south of the city into meadows that could be mown all year. The tower with its many small arches was added in the 14th century.", wiki: Chiaravalle_Abbey}
+- {id: certosa, name: Certosa di Garegnano, at: [45.50236, 9.12973], turn: 274, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 20, depth: 42, height: 18, front: stone, plastered: true, lantern: {along: -14, across: 12, top: 32}}, phases: [[1367, 1562, whole, {kind: lombarda, width: 16, depth: 48, height: 14, front: brick}], [1562, now, whole]], built: "founded 1349",
+   text: "The house of the Carthusians outside the city, where Petrarch liked to walk. Daniele Crespi painted its walls in 1629.", wiki: "it:Certosa_di_Milano"}
+- {id: viboldone, name: Viboldone Abbey, at: [45.38920, 9.27900], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: lombarda, width: 19, depth: 44, height: 15, front: brick, towers: [{x: 0, y: -14, side: 6, height: 30, tip: cone}]}, phases: [[1348, now, whole]], built: "1176 to 1348",
+   text: "A church of the Humiliati, who made woollen cloth, with paintings by pupils of Giotto.", wiki: Viboldone_Abbey}
+- {id: simonetta, name: Villa Simonetta, at: [45.49142, 9.16846], turn: 198, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 16, height: 14, style: arches, roof: hip}, phases: [[1500, now, whole]], built: "late 15th century, changed from 1547",
+   text: "A country house with three floors of open galleries, famous for its echo. The governor Ferrante Gonzaga lived in it.", wiki: "it:Villa_Simonetta"}
+- {id: musocco, name: Cimitero Maggiore, osm: w338667610, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat}, phases: [[1895, now, whole]], built: "1887 to 1895",
+   text: "The largest cemetery of the city. The dead of the plain graves were taken here by a tram of their own until the 1920s.", wiki: "it:Cimitero_Maggiore_di_Milano"}
+- {id: linate, name: Linate Airport, osm: w306110800, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: flat}, phases: [[1937, 1960, whole, {kind: block, width: 90, depth: 24, height: 12, style: plaster}], [1960, now, whole]], built: "1930s, rebuilt in the 1950s and 1980s",
+   text: "The airport was laid out next to the Idroscalo, the lake for seaplanes. On 8 October 2001 two planes met on its runway in the fog, and 118 people died.", wiki: Linate_Airport}
