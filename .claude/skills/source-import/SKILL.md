@@ -392,6 +392,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
 
+### openstreetmap-jordan-2026
+
+- Jordan from Geofabrik, as it was on 1 January 2026. Of the ruins of Petra it has outlines of the temples, churches, markets and dug houses, and points for about 40 tombs. A tomb's point often lies on the cliff above its front, 15 to 30 metres behind the foot of the rock. `natural=cliff` lines run along the Siq, the Royal Tombs, al-Habis and Umm el-Biyara, and `derivations/petra/relief.py` sharpens the ground along them. In Wadi Musa it has few houses, so they come from Overture.
+
 ### openstreetmap-uzbekistan-2026
 
 - Uzbekistan from Geofabrik, as it was on 1 January 2026; its address is under `asia/uzbekistan/`. In Samarkand it has about 111,000 building outlines, most of the city, and the outline of Afrasiab (`w110296439`, a national park of ruins), the hills of Chupan-ata (`w631559749`) and the Registan's madrasas as relations. The Zarafshan, the Siab, the Dargom and the canals are `waterway` lines; the river's wide gravel bed is `water` areas.
@@ -498,6 +502,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Babylon and Hillah (`overture-babylon-2026`) 167,933 outlines come from Microsoft and 1,139 from OpenStreetMap. Among the ruins Microsoft's programs took walls that were dug out for houses, so inside `site` of `content/babylon/geography.yaml` only the named ones stay. When the network is slow, reading the box of all 512 files of a release fails again and again. Overture's STAC catalogue (`https://stac.overturemaps.org/<release>/buildings/building/collection.json`) gives the box of each file, and a dataset of only the files that touch the city holds the same outlines.
 - Around Troy (`overture-troy-2026`) 11,955 outlines come from Microsoft and 4,047 from OpenStreetMap, none with a year. OpenStreetMap has the streams of the plain only as lines, so `derivations/troy/water.py` gives them widths. Its walls of the excavation are tagged as ruins and buildings, and the programs took some for houses, so nothing without tags is drawn inside `site`.
 - Around Huế (`overture-hue-2026`) 321,220 outlines come from Google, 119,748 from Microsoft and 8,605 from OpenStreetMap.
+- Around Mohenjo-daro (`overture-mohenjo-daro-2026`) 43,030 outlines come from Google, 38,135 from Microsoft and 39 from OpenStreetMap. The programs took some excavated walls for houses, so `derivations/mohenjo_daro/modern.py` leaves out those inside the site.
+- Around Teotihuacan (`overture-teotihuacan-2026`) 181,102 outlines come from Microsoft, 137,854 from Google and 1,716 from OpenStreetMap.
+  - Around Varanasi (`overture-varanasi-2026`) 447,507 outlines come from Google, 166,066 from Microsoft and only 3,184 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 - Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
 - Around Alexandria (`overture-alexandria-2026`) 108,780 outlines come from Microsoft, 46,122 from Google and 27,256 from OpenStreetMap. The Mahmudiya canal, filled for a road in 2019 and 2020, is a `man_made=pipeline` line in OpenStreetMap with a short `waterway=canal` stub at its mouth, so `content/alexandria/geography.yaml` draws its water until 2020 by hand.
@@ -523,6 +530,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-mexico-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
+- Around Teotihuacan it has about 1,700 buildings, among them the platforms of the ancient city as `historic` areas, which `content/teotihuacan/landmarks.yaml` takes its places from. The San Juan is a `waterway=river` line only below the ruins.
 
 ### openstreetmap-peru-2026
 
@@ -632,6 +640,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-india-central-2026
 
 - India's central zone from Geofabrik, as it was on 1 January 2026, for Agra. The northern zone stops short of Agra, though both hold Uttar Pradesh in part, so check which zone holds a city's whole square. Around Agra it has only about 2,800 building outlines against about 410,000 in Overture, nearly all of them Google's and Microsoft's, so the houses come from Overture. The Agra Fort is one outline, `w310318567`, tagged `historic=monument`; its halls are buildings without names, and the coordinates in the Wikipedia list of the Archaeological Survey's monuments name them. The bridges over the Yamuna have no names.
+- It holds the whole square of Varanasi too. Most ghats are points or lines there, and the bank is only drawn as the edge of the river's water, so the steps are laid along that edge by `derivations/varanasi/ghats.py`.
 
 ### openstreetmap-ireland-2026
 

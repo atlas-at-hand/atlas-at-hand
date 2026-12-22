@@ -156,6 +156,16 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
+    id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
+    home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
+  },
+  {
+    // From over the south of the avenue, up it to the Pyramid of the Moon before Cerro Gordo, with the Ciudadela and the Pyramid of the Sun on the right.
+    id: 'teotihuacan', lat: 19.688, lon: -98.848, reach: 13_000,
+    home: { lat: 19.6885, lon: -98.8465, height: 2_300, tilt: 60, heading: 15 },
+  },
+  {
     // From over the south-east of the ruins, with the Great Plaza between Temples I and II in the middle and Temple IV behind.
     id: 'tikal', lat: 17.222, lon: -89.623, reach: 13_000,
     home: { lat: 17.2215, lon: -89.6245, height: 1_500, tilt: 60, heading: -60 },
@@ -297,6 +307,11 @@ export const CITIES = [
     home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
   },
   {
+    // From over the sand across the Ganges, with Dashashwamedh in the middle and the ghats running away on both sides.
+    id: 'varanasi', lat: 25.315, lon: 83.01, reach: 13_000,
+    home: { lat: 25.3095, lon: 83.0135, height: 1_500, tilt: 62, heading: -62 },
+  },
+  {
     // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
     id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
     home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
@@ -401,6 +416,11 @@ export const CITIES = [
     // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
     id: 'bukhara', lat: 39.77, lon: 64.434, reach: 13_000,
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
+  },
+  {
+    // From over the basin in the west, with the colonnaded street and the temples in front and the Royal Tombs in the cliff behind them.
+    id: 'petra', lat: 30.329, lon: 35.443, reach: 13_000,
+    home: { lat: 30.3295, lon: 35.4440, height: 1_700, tilt: 62, heading: 95 },
   },
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,

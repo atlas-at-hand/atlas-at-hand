@@ -50,7 +50,7 @@ export function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: 
 }
 
 /** A flight of steps from the ground in front up to a height, between two balustrades. */
-function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
+export function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
   const [l, r] = [x - wide / 2, x + wide / 2];
   out.quad([l, from, 0], [r, from, 0], [r, to, high], [l, to, high], steps, [[0, 0], [wide, 0], [wide, Math.hypot(from - to, high)], [0, Math.hypot(from - to, high)]]);
   for (const [edge, side] of [[l, -1], [r, 1]] as const) {

@@ -206,6 +206,17 @@ const STYLES: Style[] = [
     { gable: true, stepped: 55, tiled: 92, roofs: some('#b5623f', '#a85a3c', '#bf6e49', '#9c5540', '#b4694b', '#8f4f3c'), flats: some('#8a837a', '#968e84', '#7d776f') }),
   style(MATERIAL.timber, 1.9, 2.7, some('#8a7358', '#78634c', '#cbb893', '#6a5743', '#b8a37e', '#9a8263'),
     { gable: true, tiled: 95, roofs: some('#8f7a54', '#83704d', '#9a8560', '#7a6a55', '#a3694c', '#6f6355'), flats: some('#83704d', '#7a6a55') }),
+  // nabataean (houses of dressed sandstone at Petra, with doors to a court and few windows, under flat roofs), tent (of black
+  // goat hair, long and low)
+  style(MATERIAL.blocks, 0, 0, some('#c49a7c', '#b98d70', '#cfa88a', '#ae8268', '#d2b294', '#c0937a'), { roofs: some('#b3705a', '#a8674f'), flats: some('#c2a284', '#b59678', '#cdae90', '#ab8c70') }),
+  style(MATERIAL.plain, 0, 0, some('#3f3833', '#4a423b', '#37312d', '#564a40'), { tiled: 100, roof: MATERIAL.thatch, roofs: some('#433b35', '#4d443c', '#3a332e', '#5a4d42'), flats: some('#433b35', '#4d443c') }),
+  // harappan (the houses of Mohenjo-daro: walls of baked red brick without windows to the street, some with mud plaster, under
+  // flat roofs of earth on beams)
+  style(MATERIAL.plain, 0, 0, some('#a86c4c', '#b37553', '#9d6446', '#b98061', '#ab7250', '#c2946f', '#a5704f', '#bfa07a'),
+    { flats: some('#b3966f', '#a88b66', '#bca27c', '#9f835f', '#b59c78') }),
+  // teotihuacano (the apartment compounds of Teotihuacan: blind walls of adobe and volcanic stone under lime plaster, most of them
+  // white and some painted red, under flat roofs of plaster)
+  style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
