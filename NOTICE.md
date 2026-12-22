@@ -631,6 +631,14 @@ heights of houses built after 1975 from GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and
 outlines in `content/naples/` are the atlas's own.
 
+The houses, streets, canals and trees of Bukhara (`bukhara/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the ages, heights and density of many of
+today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and outlines
+in `content/bukhara/` are the atlas's own.
+
 The houses, streets, canals and trees of Bruges (`bruges/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground and the roofs come from the Digitaal Hoogtemodel

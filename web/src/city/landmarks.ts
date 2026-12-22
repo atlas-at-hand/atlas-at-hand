@@ -5,6 +5,7 @@ import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
+import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -71,7 +72,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions']);
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -284,6 +285,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'kerk': return kerk(out, shape);
     case 'kraan': return kraan(out, shape);
     case 'staakmolen': return staakmolen(out, shape);
+    case 'ark': return ark(out, shape, look);
+    case 'darvoza': return darvoza(out, shape, look);
+    case 'samanid': return samanid(out, shape);
+    case 'kalon': return kalon(out, shape);
+    case 'chorminor': return chorminor(out, shape);
+    case 'toqi': return toqi(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

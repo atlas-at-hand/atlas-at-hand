@@ -101,7 +101,7 @@ export function slender(out: Solids, x: number, y: number, low: number, height: 
  * a dome behind the one towards Mecca, at the back. A front portal leads in. Without a court it is a hall under its dome.
  */
 export function iwan(out: Solids, shape: Of<'iwan'>, look: Look): void {
-  const { width, depth, height, court, iwans = court ? 4 : 0, iwan: high = height * 1.6, dome, domes = [], minarets = [], portal, vaults, colour = 'brick' } = shape;
+  const { width, depth, height, court, iwans = court ? 4 : 0, iwan: high = height * 1.6, dome, domes = [], minarets = [], portal, vaults, colour = 'brick', bare = false } = shape;
   const wall = colour === 'plaster' ? PLASTER : colour === 'mud' ? MUD : BRICK;
   const ring = rectangle(0, 0, width, depth);
   if (look === 'ruin') {
@@ -152,7 +152,7 @@ export function iwan(out: Solids, shape: Of<'iwan'>, look: Look): void {
     const pool = Math.min(w, d) * 0.2;
     out.box(0, cy, pool * 1.2, pool, 0, 0.6, S.marble, null).lid(rectangle(0, cy, pool * 1.1, pool * 0.9), 0.45, S.water);
     // The great arches in the middle of the sides, the one towards Mecca the highest.
-    const arch = colour === 'tiled' || colour === 'brick' ? TILES : wall;
+    const arch = !bare && (colour === 'tiled' || colour === 'brick') ? TILES : wall;
     const spots: [number, number, number, boolean, boolean][] = [[0, low, high, true, false], [0, high_, high * 0.82, true, true], [left, cy, high * 0.82, false, false], [right, cy, high * 0.82, false, true]];
     for (const [x, y, tall, alongX, back] of spots.slice(0, iwans === 2 ? 2 : iwans)) {
       const wide = Math.min((alongX ? w : d) * 0.34, tall * 0.62);
@@ -167,7 +167,7 @@ export function iwan(out: Solids, shape: Of<'iwan'>, look: Look): void {
   }
   if (portal) {
     const [wide, tall] = portal;
-    pishtaq(out, 0, depth / 2 + 3, wide, tall, 8, colour === 'mud' ? wall : TILES);
+    pishtaq(out, 0, depth / 2 + 3, wide, tall, 8, bare || colour === 'mud' ? wall : TILES);
   }
   if (dome) {
     const [x, y] = dome.at ?? [0, court ? (-depth / 2 + (cy - d / 2)) / 2 : 0];

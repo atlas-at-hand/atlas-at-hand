@@ -274,6 +274,7 @@ const en = {
   'cityEnterText.berlin': 'See Berlin grow from two towns on the Spree to a divided and rejoined capital, up close.',
   'cityEnterText.madrid': 'See Mayrit grow from a fortress above the Manzanares into the capital of Spain, up close.',
   'cityEnterText.samarkand': 'See Samarkand up close, from Marakanda on Afrasiab to Timur\'s capital and today.',
+  'cityEnterText.bukhara': 'See Bukhara grow beside its citadel into the capital of the Samanids and of the Uzbek khans, up close.',
   'cityEnterText.prague': 'See Prague grow around its castle and bridge on the Vltava, up close.',
   'cityEnterText.gyeongju': 'See Seorabeol grow among its royal tombs into the capital of Silla, its temples and pagodas rise on a grid of blocks, and the city shrink to a walled town, up close.',
   'cityEnterText.venice': 'See Venice rise from the islands of its lagoon, from Roman Altinum to today, up close.',
