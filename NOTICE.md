@@ -1031,3 +1031,11 @@ Commission, Joint Research Centre, CC BY 4.0), changed. The levels of the sea
 before today are fitted to the shore displacement model of the Geological Survey
 of Sweden (SGU, CC0) and to the land uplift that SMHI gives for Holmsund. The
 texts, landmarks and outlines in `content/umea/` are the atlas's own.
+
+The houses, streets, shores and trees of Syracuse (`syracuse/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), the ages of
+many of today's houses from Istat's census of 2011 (CC BY 4.0), and the years and
+heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), all changed. The texts,
+landmarks and outlines in `content/syracuse/` are the atlas's own.

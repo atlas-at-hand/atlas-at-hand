@@ -412,6 +412,12 @@ TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 # on the rest. Vesuvius rises to 1,281 m.
 POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 
+# On the mainland between the theatre and the Grotticelle, so that Ortygia with the Castello Maniace, the theatre, Achradina and the Olympieion
+# lie on the finer ground in the middle, and the castle of Euryalus and the walls of Dionysius on Epipolae, Plemmyrion, Thapsos 9 km to the
+# north, Priolo with its refineries and Cassibile 13 km to the south on the rest. The plateau of Epipolae rises to about 150 m and the
+# Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
+SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
