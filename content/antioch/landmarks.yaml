@@ -1,0 +1,303 @@
+# The landmarks of Antioch, with the recipe each one is drawn from (web/src/city/landmarks.ts, antioch.ts and palmyra.ts know the shapes). The
+# keys are explained at the top of content/rome/landmarks.yaml. Hardly a building of the ancient city stands: mud from the river and the
+# mountain covers it up to ten metres deep. Where OpenStreetMap has a ruin, the place is its own. The other places come from the plan "Antioch
+# on the Orontes" by UndercoverClassicist (Wikimedia Commons, CC BY-SA 4.0), set on the ground by the wall, the hippodrome and the great street,
+# and can be wrong by 100 metres. Where a text says "Its place is not known", the place is a guess, and so are nearly all sizes.
+# New here is the kind `antiochene`: the Great Church (octagon), the church like a cross (cross), the Iron Gate (dam), the Charonion (bust), the
+# front of St Peter's cave (cave), a fountain wall (nymphaeum) and a building that an earthquake brought down (fallen).
+
+# The Greek city
+- {id: zeus-bottiaios, name: Temple of Zeus Bottiaios, at: [36.21016, 36.16513], turn: 38, rank: 2, evidence: inferred,
+   shape: {kind: greek, width: 22, depth: 44, step: 1.5, column: 9, front: 6, side: 11, order: ionic},
+   phases: [["300 BCE", 526, whole]], built: "300 BCE",
+   text: "Malalas writes that Seleucus offered to Zeus here at sunrise on 22 May 300 BCE and began to build this temple at once. Its place by the first market is an estimate.", wiki: Antioch}
+- {id: tyche, name: Tyche of Antioch, at: [36.21160, 36.17327], turn: 218, rank: 2, evidence: inferred,
+   shape: {kind: shrine, side: 7, foot: 3, height: 12, square: true},
+   phases: [["295 BCE", 526, whole]], built: "about 300 BCE, by Eutychides",
+   text: "The goddess of the city's fortune sat on a rock with a crown of walls on her head and the river Orontes swimming at her feet. Eutychides made the statue for Seleucus. Its place is not known.", wiki: "fr:Antioche"}
+- {id: agora-stoa, name: Hall by the first market, at: [36.21099, 36.16407], turn: 38, rank: 4, evidence: inferred,
+   shape: {kind: stoa, width: 90, depth: 11, height: 8}, phases: [["280 BCE", 526, whole]], built: "estimated",
+   text: "The market of Seleucus's quarter lay near the river. The hall beside it is a guess.", wiki: Antioch}
+- {id: theatre, name: Theatre, at: [36.20700, 36.17273], turn: 308, rank: 2, evidence: inferred,
+   shape: {kind: cavea, diameter: 104, height: 26, orchestra: 28, angle: 180, stage: [70, 12, 14], arches: true},
+   phases: [["200 BCE", 20, whole, {kind: cavea, diameter: 78, height: 17, orchestra: 24, angle: 180, stage: [40, 7, 6]}], [20, 540, whole], [540, 1100, grass]],
+   built: "by the 2nd century BCE, enlarged by Agrippa and Tiberius, finished under Trajan",
+   text: "It lay in the side of the mountain. When the Persians raided the city in the 250s, many people were killed in the theatre. Its size is an estimate.", wiki: Antioch}
+- {id: old-palace, name: Royal palace, at: [36.22608, 36.16971], turn: 2, rank: 1, evidence: inferred,
+   shape: {kind: palace, width: 150, depth: 170, height: 13, courts: 2, wing: 22, colour: travertine, roof: tiles},
+   phases: [["235 BCE", 285, whole]], built: "3rd century BCE",
+   text: "The Seleucid kings probably had their palace on the island. Nobody has found it, so its place and plan are guesses.", wiki: Antioch}
+- {id: iron-gate, name: Iron Gate, osm: w1102905090, turn: 285, rank: 1, evidence: standing,
+   shape: {kind: antiochene, form: dam, width: 26, depth: 7, height: 18},
+   phases: [["270 BCE", 550, whole, {kind: antiochene, form: dam, width: 24, depth: 2.4, height: 8}], [550, 1980, whole], [1980, now, ruin]],
+   built: "a bridge of the Seleucids, made a dam in the middle of the 6th century",
+   text: "The stream Parmenios breaks through the mountain here and used to flood the city. A bridge became an aqueduct, and Justinian's builders made it a dam with a gate in it, part of the city wall and about 18 metres high. A part of it fell before 1800 and its gate probably about 1980.", wiki: "Iron_Gate_(Antioch)"}
+- {id: charonion, name: Charonion, at: [36.21014, 36.17875], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: antiochene, form: bust, width: 6, depth: 5, height: 6}, phases: [["170 BCE", now, whole]], built: "under Antiochus IV, 175 to 164 BCE",
+   text: "A head more than five metres high cut into the rock near the cave church. Malalas tells that it was made to stop a plague and was never finished. A study of 2017 takes it for the goddess Cybele.", wiki: "de:Antiochia_am_Orontes"}
+- {id: zeus-epiphaneia, name: Golden temple of Zeus, at: [36.20468, 36.16926], turn: 308, rank: 3, evidence: inferred,
+   shape: {kind: greek, width: 24, depth: 46, step: 1.6, column: 10, front: 6, side: 11, order: corinthian}, phases: [["168 BCE", 526, whole]],
+   built: "under Antiochus IV, 175 to 164 BCE", text: "Antiochus IV built a temple of Zeus with gilded ceilings and walls. Its place is not known.", wiki: "de:Antiochia_am_Orontes"}
+- {id: council-hall, name: Council hall, at: [36.20153, 36.16809], turn: 308, rank: 4, evidence: inferred, shape: {kind: hall, width: 34, depth: 30, height: 12, face: columns},
+   phases: [["168 BCE", 526, whole]], built: "estimated", text: "The council of a Greek city met beside its market. Its place and size are guesses.", wiki: Antioch}
+- {id: agora-epiphaneia, name: Hall by the upper market, at: [36.19975, 36.16593], turn: 128, rank: 4, evidence: inferred, shape: {kind: stoa, width: 110, depth: 11, height: 8},
+   phases: [["168 BCE", 526, whole]], built: "estimated", text: "The quarter Epiphaneia had a market of its own. The hall beside it is a guess.", wiki: Antioch}
+
+# Caesar and the emperors
+- {id: kaisarion, name: Kaisarion, at: [36.20865, 36.17351], turn: 308, rank: 2, evidence: inferred, shape: {kind: basilica, width: 34, depth: 66, height: 15},
+   phases: [["47 BCE", 526, whole]], built: "47 BCE, for Julius Caesar",
+   text: "Julius Caesar came in 47 BCE and had this great hall built. The plan places it beside the forum of Valens.", wiki: "it:Antiochia_di_Siria"}
+- {id: amphitheatre, name: Amphitheatre, at: [36.19775, 36.16680], turn: 38, rank: 2, evidence: inferred, shape: {kind: amphitheatre, length: 92, width: 74, height: 16, arena: [48, 30], storeys: 2},
+   phases: [["46 BCE", 526, whole], [526, 1000, grass]], built: "after 47 BCE, for Julius Caesar",
+   text: "One of the first amphitheatres of the Roman world. It lay at the foot of Mount Silpius.", wiki: "it:Antiochia_di_Siria"}
+- {id: capitolinus, name: Temple of Jupiter Capitolinus, at: [36.19982, 36.16842], turn: 308, rank: 2, evidence: inferred, shape: {kind: temple, width: 28, depth: 50, podium: 4, column: 13, front: 6, around: true},
+   phases: [["25 BCE", 526, whole]], built: "probably under Augustus", text: "A great temple of Jupiter rose on the slope of Silpius, probably at the wish of the first emperor.", wiki: Antioch}
+- {id: circus, name: Circus, at: [36.22662, 36.17151], turn: 2, rank: 1, evidence: excavated, shape: {kind: circus, length: 492, width: 76, height: 15, obelisks: 1},
+   phases: [["48 BCE", 540, whole], [540, 1000, ruin], [1000, 1950, grass]], built: "about 50 BCE, or under Augustus",
+   text: "The track for chariot races lay on the island. It was more than 490 metres long and held up to 80,000 people. After the earthquake of 115 the emperor Trajan lived in it for days, because the shocks went on.", wiki: Circus_of_Antioch}
+- {id: circus-remains, name: Remains of the circus, osm: w1102946547, turn: 2, rank: 3, evidence: standing, shape: {kind: outline, height: 3, wall: brick, roof: earth},
+   phases: [[1950, now, whole]], built: "1st century BCE", text: "A piece of the core of the seats stands among houses and fields.", wiki: Circus_of_Antioch}
+- {id: circus-temple, name: Temple by the circus, at: [36.22562, 36.17462], turn: 182, rank: 3, evidence: excavated, shape: {kind: palmyrene, form: temple, width: 26, depth: 50, height: 11, columns: 8, around: true, base: 3, standing: 0, level: true},
+   phases: [[50, 400, whole], [400, 800, ruin], [800, now, floor]], built: "Roman, year not known", text: "Foundations of a temple lie east of the circus. Its years are a guess.", wiki: Circus_of_Antioch}
+- {id: cherubim-gate, name: Gate of the Cherubim, at: [36.19804, 36.16242], turn: 218, rank: 2, evidence: inferred, shape: {kind: arch, width: 26, depth: 8, height: 18, openings: 3},
+   phases: [[20, 540, whole]], built: "1st century",
+   text: "The southern gate of the great street until the wall was moved south. Titus is said to have put up cherubim here from the Temple of Jerusalem after 70.", wiki: Antioch}
+- {id: east-gate, name: Eastern gate, at: [36.21526, 36.17993], turn: 43, rank: 2, evidence: inferred, shape: {kind: gate, width: 18, depth: 12, height: 15, tower: 11},
+   phases: [[20, 541, whole]], built: "under Tiberius", text: "The great street left the city here on its way to Beroea, today's Aleppo. A statue of the wolf with Romulus and Remus stood on the gate.", wiki: "it:Antiochia_di_Siria"}
+- {id: tiberius-column, name: Column of Tiberius, at: [36.20959, 36.17202], turn: 308, rank: 3, evidence: inferred, shape: {kind: column, height: 20, diameter: 2.4},
+   phases: [[30, 370, whole]], built: "under Tiberius", text: "A statue of the emperor Tiberius stood on a column in an oval square in the middle of the great street.", wiki: "fr:Antioche"}
+- {id: asklepios, name: Temple of Asclepius, at: [36.20814, 36.17450], turn: 308, rank: 4, evidence: inferred, shape: {kind: temple, width: 16, depth: 28, podium: 2.5, column: 8, front: 4},
+   phases: [[90, 420, whole]], built: "under Domitian, 81 to 96", text: "Domitian built a temple for the god of healing and baths. Its place is not known.", wiki: "fr:Antioche"}
+- {id: domitian-baths, name: Baths of Domitian, at: [36.20886, 36.17578], turn: 308, rank: 4, evidence: inferred, shape: {kind: baths, width: 52, depth: 58, height: 16},
+   phases: [[90, 526, whole]], built: "under Domitian, 81 to 96", text: "One of the many public baths. Its place is not known.", wiki: "fr:Antioche"}
+- {id: trajan-baths, name: Baths of Trajan, at: [36.20432, 36.16602], turn: 128, rank: 4, evidence: inferred, shape: {kind: baths, width: 62, depth: 70, height: 18},
+   phases: [[116, 526, whole]], built: "under Trajan, 98 to 117", text: "Trajan gave the city new baths and a bridge. Their place is not known.", wiki: "fr:Antioche"}
+- {id: artemis, name: Temple of Artemis, at: [36.20575, 36.17093], turn: 308, rank: 4, evidence: inferred, shape: {kind: temple, width: 20, depth: 34, podium: 3, column: 10, front: 6},
+   phases: [[125, 420, whole]], built: "under Hadrian, 117 to 138", text: "Hadrian built temples for Artemis and for his predecessor Trajan as a god. Their places are not known.", wiki: "fr:Antioche"}
+- {id: trajan-temple, name: Temple of Trajan, at: [36.20647, 36.16647], turn: 128, rank: 4, evidence: inferred, shape: {kind: temple, width: 20, depth: 34, podium: 3, column: 10, front: 6},
+   phases: [[125, 390, whole]], built: "under Hadrian, 117 to 138", text: "It stood for the emperor who had lived through the earthquake of 115 here. Its place is not known.", wiki: "fr:Antioche"}
+- {id: nymphaeum, name: Nymphaeum, at: [36.21070, 36.17260], turn: 218, rank: 2, evidence: inferred, shape: {kind: antiochene, form: nymphaeum, width: 44, depth: 22, height: 20},
+   phases: [[175, 526, whole], [526, 640, ruin]], built: "under Marcus Aurelius, 161 to 180", text: "A great fountain with a front of columns like the stage of a theatre. Its place by the oval square is an estimate.", wiki: "fr:Antioche"}
+- {id: commodus-baths, name: Baths of Commodus, at: [36.21547, 36.17472], turn: 128, rank: 2, evidence: inferred, shape: {kind: baths, width: 96, depth: 104, height: 24},
+   phases: [[188, 526, whole], [526, 640, floor]], built: "under Commodus, 180 to 192", text: "These baths were so large that the emperor Caracalla received people in them.", wiki: "fr:Antioche"}
+- {id: xystos, name: Xystos, at: [36.21430, 36.17366], turn: 128, rank: 3, evidence: inferred, shape: {kind: hall, width: 26, depth: 88, height: 13, face: arches},
+   phases: [[188, 526, whole]], built: "under Commodus, 180 to 192", text: "A running track under a roof, for the games that Antioch held after those of Olympia. Its place beside the baths of Commodus is a guess.", wiki: "fr:Antioche"}
+- {id: olympian-zeus, name: Temple of Olympian Zeus, at: [36.21457, 36.17238], turn: 128, rank: 4, evidence: inferred, shape: {kind: temple, width: 24, depth: 42, podium: 3, column: 12, front: 6, around: true},
+   phases: [[188, 420, whole]], built: "under Commodus, 180 to 192", text: "Commodus also built temples for Zeus and Athena. Its place is not known.", wiki: "fr:Antioche"}
+- {id: island-stadium, name: Stadium on the island, at: [36.22010, 36.16567], turn: 27, rank: 3, evidence: inferred, shape: {kind: stade, length: 196, width: 44, height: 7, track: [26, 186]},
+   phases: [[60, 526, whole], [526, 900, grass]], built: "Roman, year not known", text: "The plan shows a stadium by the river. Its years are a guess.", wiki: Antioch}
+- {id: bath-a, name: Western baths of the island, at: [36.22203, 36.16692], turn: 92, rank: 3, evidence: excavated, shape: {kind: baths, width: 40, depth: 44, height: 13},
+   phases: [[200, 526, whole], [526, 700, floor]], built: "Roman, year not known", text: "The digs of the 1930s found baths with mosaic floors. Its years and size are guesses.", wiki: Antioch}
+- {id: bath-c, name: Southern baths of the island, at: [36.21987, 36.16915], turn: 2, rank: 3, evidence: excavated, shape: {kind: baths, width: 46, depth: 52, height: 15},
+   phases: [[120, 526, whole], [526, 700, floor]], built: "Roman, year not known", text: "Another bath house of the island. Its years and size are guesses.", wiki: Antioch}
+- {id: roman-reservoir, name: Cistern on the mountain, osm: w1140695936, turn: 0, rank: 4, evidence: standing, shape: {kind: basin, width: 108, depth: 82, height: 3, dry: true},
+   phases: [[60, 541, whole], [541, now, ruin, {kind: basin, width: 108, depth: 82, height: 1, dry: true}]], built: "Roman, year not known", text: "OpenStreetMap marks a Roman reservoir here, on the mountain. Its years are a guess.", wiki: Antioch}
+
+# Daphne
+- {id: apollo, name: Temple of Apollo at Daphne, at: [36.13201, 36.13918], turn: 60, rank: 1, evidence: inferred, shape: {kind: greek, width: 26, depth: 54, step: 1.8, column: 11, front: 6, side: 13, order: ionic},
+   phases: [["295 BCE", 362, whole], [362, 385, whole, {kind: greek, width: 26, depth: 54, step: 1.8, column: 11, front: 6, side: 13, order: ionic, open: true}], [385, 640, ruin, {kind: palmyrene, form: temple, width: 26, depth: 54, height: 11, columns: 6, around: true, base: 2, standing: 0.12}]],
+   built: "under Seleucus I, 305 to 281 BCE",
+   text: "The great temple of Apollo stood in a grove of laurels and cypresses, with a statue of the god by Bryaxis. It burned on 22 October 362, while the emperor Julian was in the city. He blamed the Christians, others a candle or lightning. Its place in Daphne is not known.", wiki: Babylas_of_Antioch}
+- {id: daphne-games, name: Stadium of Daphne, at: [36.13741, 36.14419], turn: 20, rank: 3, evidence: inferred, shape: {kind: stade, length: 200, width: 46, height: 6, track: [28, 190]},
+   phases: [["195 BCE", 526, whole], [526, 800, grass]], built: "estimated", text: "In 166 BCE Antiochus IV held a famous festival with games and a great parade at Daphne. The stadium's place and size are guesses.", wiki: Antiochus_IV_Epiphanes}
+- {id: daphne-theatre, name: Theatre of Daphne, at: [36.13741, 36.13706], turn: 290, rank: 2, evidence: inferred, shape: {kind: cavea, diameter: 80, height: 16, orchestra: 22, angle: 180, stage: [46, 8, 9]},
+   phases: [[76, 526, whole], [526, 900, grass]], built: "under Vespasian, 69 to 79", text: "Built after the Jewish war with money taken from the Jews of the city, on the ground of a synagogue, as Malalas tells. Its place is not known.", wiki: "Harbiye,_Defne"}
+- {id: daphne-springs, name: Springs of Daphne, at: [36.13201, 36.14130], turn: 330, rank: 2, evidence: inferred, shape: {kind: antiochene, form: nymphaeum, width: 34, depth: 22, height: 11},
+   phases: [[130, 526, whole], [526, 640, ruin]], built: "Roman", text: "Springs break out of the hill at Daphne. Aqueducts took their water to Antioch, and the finest was the work of Hadrian. The fountain house is a guess.", wiki: Antioch}
+- {id: babylas-daphne, name: Church of St Babylas at Daphne, at: [36.13282, 36.14030], turn: 60, rank: 3, evidence: inferred, shape: {kind: church, width: 18, depth: 32, height: 12},
+   phases: [[351, 540, whole]], built: "351, for Caesar Gallus", text: "Gallus brought the bones of the bishop Babylas here to break the power of Apollo's oracle next to it. Julian had them taken away in 362.", wiki: Babylas_of_Antioch}
+- {id: daphne-villa, name: Villa with mosaics, at: [36.13992, 36.14219], turn: 20, rank: 3, evidence: excavated, shape: {kind: domus, width: 44, depth: 52, height: 6, colour: plaster, atria: [[0, 8, 14, 10]], gardens: [[0, -14, 24, 16]]},
+   phases: [[150, 526, whole], [526, 700, ruin]], built: "2nd century", text: "The rich had villas at Daphne. Their mosaic floors are now in Antakya and in museums abroad. This one stands for many, so its place and plan are guesses.", wiki: Antioch_mosaics}
+- {id: yakto-villa, name: Villa of Yakto, at: [36.13902, 36.13629], turn: 330, rank: 3, evidence: excavated, shape: {kind: domus, width: 50, depth: 46, height: 6.5, colour: plaster, atria: [[-12, 6, 12, 10]], gardens: [[10, -4, 18, 20]]},
+   phases: [[200, 526, whole], [526, 700, ruin]], built: "Roman, with a mosaic of the 5th century", text: "Its great mosaic has a hunt in the middle and buildings of Antioch and Daphne along its border, perhaps with the Great Church among them. Its place and plan here are estimates.", wiki: "Domus_Aurea_(Antioch)"}
+
+# The late empire
+- {id: palace, name: Imperial palace, at: [36.22608, 36.16971], turn: 182, rank: 1, evidence: inferred, shape: {kind: palace, width: 176, depth: 200, height: 17, courts: 4, wing: 20, colour: travertine, roof: tiles},
+   phases: [[298, 526, whole], [526, 700, ruin, {kind: antiochene, form: fallen, width: 150, depth: 170, height: 7, stone: true}]], built: "from about 285, for Diocletian",
+   text: "Diocletian built a palace on the island, like the one he later had in Split. A street of columns led to it. Gallus, Julian and Valens lived here. Nobody has found it.", wiki: "de:Antiochia_am_Orontes"}
+- {id: palace-gallery, name: Gallery of the palace on the river wall, at: [36.22624, 36.16828], turn: 292, rank: 3, evidence: inferred, shape: {kind: stoa, width: 170, depth: 9, height: 13, storeys: 1},
+   phases: [[298, 526, whole]], built: "about 300", text: "Diocletian's palace in Split has such a gallery over its wall. That this palace had one too is a guess.", wiki: "de:Antiochia_am_Orontes"}
+- {id: elephants, name: Gate of the Elephants, at: [36.22078, 36.17159], turn: 182, rank: 2, evidence: inferred, shape: {kind: arch, width: 20, depth: 20, height: 19, openings: 1, four: true},
+   phases: [[298, 588, whole]], built: "about 300", text: "Four gates in one stood where the streets of the island met. On top a chariot was drawn by four elephants.", wiki: "de:Antiochia_am_Orontes"}
+- {id: palace-street, name: Street of the palace, at: [36.22250, 36.17159], turn: 2, rank: 4, evidence: inferred, shape: {kind: palmyrene, form: street, width: 27, depth: 330, height: 9, street: 13, walk: 6, spacing: 4.5},
+   phases: [[298, 526, whole], [526, 640, ruin, {kind: palmyrene, form: street, width: 27, depth: 330, height: 9, street: 13, walk: 6, spacing: 4.5, standing: 0.15}]], built: "about 300",
+   text: "A short street with columns on both sides led from the four gates to the palace.", wiki: "de:Antiochia_am_Orontes"}
+- {id: great-church, name: Great Church, also: [Domus Aurea, Golden Church], at: [36.22248, 36.17394], turn: 272, rank: 1, evidence: inferred,
+   shape: {kind: antiochene, form: octagon, width: 56, depth: 78, height: 44, level: true},
+   phases: [[341, 526, whole], [526, 537, ruin], [537, 540, whole], [540, 548, ruin], [548, 588, whole], [588, 720, ruin]], built: "327 to 341, begun by Constantine",
+   text: "An octagon under a high wooden dome that was gilded inside. It burned after the earthquake of 526, fell again in 528 and burned in 540, and each time it was built anew. The earthquake of 588 ended it. Its place on the island is not known, and its size is a guess.", wiki: "Domus_Aurea_(Antioch)"}
+- {id: kaoussie, name: Church of St Babylas, at: [36.22149, 36.15934], turn: 305, rank: 2, evidence: excavated, shape: {kind: antiochene, form: cross, width: 78, depth: 78, height: 20, nave: 11, level: true},
+   phases: [[381, 540, whole], [540, now, floor]], built: "about 380, under the bishop Meletius",
+   text: "Julian had the bones of the bishop Babylas taken from Daphne, and they came to rest in a new church over the river. A church like a cross, dug up in the 1930s, is thought to be it. Its place here is read from a plan and can be wrong by hundreds of metres.", wiki: Babylas_of_Antioch}
+- {id: old-church, name: Old Church, at: [36.20908, 36.16781], turn: 308, rank: 3, evidence: inferred, shape: {kind: church, width: 20, depth: 40, height: 13},
+   phases: [[315, 526, whole], [530, 638, whole]], built: "about 300, estimated", text: "The city had an older church than Constantine's, in the quarter of Seleucus. Its years, place and size are guesses.", wiki: Antioch}
+- {id: valens-column, name: Column of Valentinian, at: [36.20959, 36.17202], turn: 308, rank: 3, evidence: inferred, shape: {kind: column, height: 24, diameter: 3},
+   phases: [[372, 526, whole]], built: "under Valens, 364 to 378", text: "Valens gave the city a new forum, with a statue of his brother Valentinian on a column in the middle.", wiki: Antioch}
+- {id: valens-hall-n, name: Northern hall of the forum of Valens, at: [36.21048, 36.17255], turn: 218, rank: 4, evidence: inferred, shape: {kind: stoa, width: 84, depth: 12, height: 10},
+   phases: [[372, 526, whole]], built: "under Valens, 364 to 378", text: "Halls stood around the forum. Their plan is a guess.", wiki: Antioch}
+- {id: valens-hall-s, name: Southern hall of the forum of Valens, at: [36.20899, 36.17143], turn: 38, rank: 4, evidence: inferred, shape: {kind: stoa, width: 84, depth: 12, height: 10},
+   phases: [[372, 526, whole]], built: "under Valens, 364 to 378", text: "Halls stood around the forum. Their plan is a guess.", wiki: Antioch}
+- {id: daphne-gate, name: Gate of St George, earlier: [Daphne Gate, 969], at: [36.19462, 36.15800], turn: 218, rank: 2, evidence: inferred, shape: {kind: gate, width: 16, depth: 12, height: 16, tower: 11},
+   phases: [[437, 1872, whole]], built: "about 440, under Theodosius II",
+   text: "The road to Daphne left the city here. In 1097 the crusaders could not close this gate for months, and food came in through it.", wiki: Siege_of_Antioch}
+- {id: st-peter-cave, name: Cave church of St Peter, osm: w1052659139, turn: 300, rank: 1, evidence: standing, shape: {kind: antiochene, form: cave, width: 16, depth: 16, height: 12},
+   phases: [[350, 1100, early], [1100, 1268, whole], [1268, 1863, early], [1863, now, whole]], built: "4th or 5th century, front of 1863",
+   text: "Christians say that the first of them met in this cave, 13 metres deep, with the apostle Peter. The oldest pieces of mosaic are of the 4th or 5th century. The crusaders added a front, and Capuchins built today's in 1863. It came through the earthquakes of 2023.", wiki: Church_of_Saint_Peter}
+- {id: simeon-monastery, name: Monastery of St Simeon the Younger, osm: w177959583, turn: 90, rank: 2, evidence: standing, shape: {kind: antiochene, form: cross, width: 84, depth: 84, height: 15, nave: 13, level: true},
+   phases: [[551, 1268, whole], [1268, now, floor]], built: "from 541",
+   text: "Simeon lived on a pillar on this hill, the Wonderful Mountain, until he died in the 590s. A monastery in the shape of a cross grew around him, and pilgrims came until the 13th century.", wiki: Monastery_of_Saint_Simeon_Stylites_the_Younger}
+- {id: simeon-pillar, name: Pillar of St Simeon, at: [36.09128, 36.03557], turn: 0, rank: 4, evidence: standing, shape: {kind: column, height: 11, diameter: 2.4}, phases: [[545, 551, whole]], built: "about 545",
+   text: "The pillar stood in the open before the monastery was built around it. Its stump is still there.", wiki: Simeon_Stylites_the_Younger}
+- {id: rufinus, name: Hall of Rufinus, at: [36.20576, 36.16809], turn: 308, rank: 4, evidence: inferred, shape: {kind: basilica, width: 26, depth: 52, height: 16}, phases: [[395, 526, whole]], built: "year not known",
+   text: "A public hall known by the name of Rufinus. After the earthquake of 526 a church of Mary was built across from it. Its year and place are guesses.", wiki: 526_Antioch_earthquake}
+
+# The city of God
+- {id: cassian, name: Church of Cassian, also: [Cathedral of St Peter], at: [36.20378, 36.16513], turn: 308, rank: 1, evidence: inferred, shape: {kind: church, width: 44, depth: 70, height: 22, atrium: 26, dome: {diameter: 16, top: 34, along: 0.25}},
+   phases: [[459, 526, whole, {kind: church, width: 36, depth: 60, height: 18, atrium: 22}], [530, 1170, whole], [1170, 1268, whole], [1268, 1320, ruin, {kind: antiochene, form: fallen, width: 44, depth: 70, height: 7, stone: true}]],
+   built: "by 513", text: "The cathedral after 588, in the middle of the town. In 1098 the crusaders dug up what some took for the Holy Lance here, and in 1190 Frederick Barbarossa was buried in it. The dome fell in the earthquake of 1170. Baybars's army burned the church in 1268. Its place is not known.", wiki: Church_of_Cassian}
+- {id: mary-church, name: Church of St Mary, at: [36.20504, 36.16747], turn: 308, rank: 3, evidence: inferred, shape: {kind: rotunda, diameter: 34, height: 15, dome: 24, aisle: 6},
+   phases: [[530, 1268, whole], [1268, 1310, ruin, {kind: antiochene, form: fallen, width: 34, depth: 34, height: 6, stone: true}]], built: "under Justinian, 527 to 565",
+   text: "A round church that the Christians kept under the Arabs. Its place is not known.", wiki: Church_of_Cassian}
+- {id: st-paul-church, name: Church of St Paul, at: [36.21160, 36.17684], turn: 308, rank: 3, evidence: inferred, shape: {kind: church, width: 22, depth: 42, height: 14},
+   phases: [[560, 1268, whole], [1268, 1310, ruin, {kind: antiochene, form: fallen, width: 22, depth: 42, height: 5, stone: true}]], built: "by the 11th century",
+   text: "It gave the eastern gate its later name and burned with the cathedral in 1268. Its place and its first year are guesses.", wiki: Church_of_Cassian}
+- {id: st-paul-gate, name: Gate of St Paul, at: [36.21436, 36.17883], turn: 43, rank: 2, evidence: inferred, shape: {kind: gate, width: 15, depth: 12, height: 17, tower: 11}, phases: [[545, 1872, whole], [1872, 1930, ruin, {kind: antiochene, form: fallen, width: 34, depth: 12, height: 7, stone: true}]],
+   built: "under Justinian, about 545", text: "The gate of the road to Aleppo. Bohemond camped before it in 1097. Travellers drew it until the 19th century.", wiki: Siege_of_Antioch}
+- {id: dog-gate, name: Dog Gate, at: [36.21362, 36.17476], turn: 325, rank: 3, evidence: inferred, shape: {kind: gate, width: 10, depth: 10, height: 14, tower: 9}, phases: [[545, 1872, whole]], built: "under Justinian, about 545",
+   text: "A gate towards the river. In the siege of 1097 the garrison came out here against the camp of Raymond of Toulouse, and later blocked it with rocks.", wiki: Siege_of_Antioch}
+- {id: duke-gate, name: Gate of the Duke, at: [36.21087, 36.16858], turn: 310, rank: 3, evidence: inferred, shape: {kind: gate, width: 10, depth: 10, height: 14, tower: 9}, phases: [[545, 1872, whole]], built: "under Justinian, about 545",
+   text: "Godfrey of Bouillon, Duke of Lower Lorraine, camped before this gate in 1097.", wiki: Siege_of_Antioch}
+- {id: bridge-gate, name: Bridge Gate, at: [36.20196, 36.16127], turn: 292, rank: 2, evidence: inferred, shape: {kind: gate, width: 11, depth: 11, height: 15, tower: 10}, phases: [["297 BCE", 541, whole], [545, 1850, whole]], built: "3rd century BCE, again about 545",
+   text: "The gate of the road to the sea, at the end of the stone bridge.", wiki: Siege_of_Antioch}
+- {id: two-sisters, name: Tower of the Two Sisters, at: [36.19399, 36.17115], turn: 200, rank: 2, evidence: inferred, shape: {kind: tower, side: 11, height: 18, stone: true}, phases: [[545, 1872, whole]], built: "under Justinian, about 545",
+   text: "In the night of 2 to 3 June 1098 a guard named Firouz let Bohemond's men climb into this tower, and the city fell. Which tower it was is not known.", wiki: Siege_of_Antioch}
+- {id: citadel, name: Citadel, at: [36.20454, 36.18161], turn: 330, rank: 1, evidence: standing, shape: {kind: palace, width: 52, depth: 92, height: 13, courts: 1, wing: 9, colour: travertine, roof: flat},
+   phases: [[975, 1268, whole], [1268, now, ruin, {kind: antiochene, form: fallen, width: 52, depth: 92, height: 7, stone: true}]], built: "about the 10th century",
+   text: "The castle on the ridge of Silpius. In June 1098 it stayed in Seljuk hands while the crusaders held the city below. Walls of it still stand.", wiki: Siege_of_Antioch}
+
+# The siege of 1097 and 1098
+- {id: malregard, name: Malregard, at: [36.21430, 36.18130], turn: 223, rank: 3, evidence: inferred, shape: {kind: tower, side: 14, height: 8}, phases: [[1097, 1099, whole]], built: "November 1097",
+   text: "The crusaders built this small fort on a hill by their camp, probably with banks of earth. Its place is an estimate.", wiki: Siege_of_Antioch}
+- {id: mahomerie, name: La Mahomerie, at: [36.20297, 36.15989], turn: 112, rank: 3, evidence: inferred, shape: {kind: tower, side: 16, height: 11, stone: true}, phases: [[1098, 1099, whole]], built: "March 1098",
+   text: "A fort of the crusaders before the Bridge Gate. It cut the garrison off from the road to the sea.", wiki: Siege_of_Antioch}
+- {id: tancred-fort, name: "Tancred's Fort", at: [36.19379, 36.15588], turn: 40, rank: 3, evidence: inferred, shape: {kind: tower, side: 15, height: 11, stone: true}, phases: [[1098, 1099, whole]], built: "April 1098",
+   text: "Tancred held an empty monastery before the Gate of St George, for 400 marks of silver, and closed the last road into the city.", wiki: Siege_of_Antioch}
+- {id: crusader-camp, name: Camp of the crusaders, at: [36.21762, 36.18420], turn: 223, rank: 3, evidence: inferred, shape: {kind: tentcity, radius: 130, rows: 4, tents: 26}, phases: [[1097, 1099, whole]], built: "October 1097",
+   text: "The camps lay along the northern walls from October 1097. Hunger was so bad that winter that men died and others left.", wiki: Siege_of_Antioch}
+- {id: camp-raymond, name: Camp of Raymond, at: [36.21547, 36.17115], turn: 145, rank: 4, evidence: inferred, shape: {kind: tentcity, radius: 95, rows: 3, tents: 20}, phases: [[1097, 1099, whole]], built: "October 1097",
+   text: "Raymond of Toulouse and the bishop Adhemar camped before the Dog Gate.", wiki: Siege_of_Antioch}
+- {id: camp-godfrey, name: Camp of Godfrey, at: [36.21106, 36.16603], turn: 130, rank: 4, evidence: inferred, shape: {kind: tentcity, radius: 85, rows: 3, tents: 18}, phases: [[1097, 1099, whole]], built: "October 1097",
+   text: "Godfrey of Bouillon camped before the Gate of the Duke.", wiki: Siege_of_Antioch}
+
+# Antakya
+- {id: habib-neccar, name: Habib-i Neccar Mosque, osm: w102165117, turn: 341, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 22, height: 9, domes: [{at: [0, -1], diameter: 13, top: 17, style: lead}], minarets: [{at: [14, 9], height: 26, style: syrian}], colour: stone, stripes: true},
+   phases: [[1275, 1853, whole, {kind: cairene, width: 24, depth: 20, height: 8, minarets: [{at: [14, 9], height: 24, style: syrian}], colour: stone}], [1858, 2023, whole], [2023, 2025, ruin, {kind: antiochene, form: fallen, width: 24, depth: 22, height: 5, stone: true}], [2025, now, whole]],
+   built: "1275, again after 1853",
+   text: "The mosque has the name of a carpenter who, in the tradition of Muslims, believed the first messengers and was killed for it. A church and mosques stood here before. It fell in 1853 and 2023 and was built again both times.", wiki: Habib-i_Neccar_Mosque}
+- {id: ulu-cami, name: Great Mosque of Antakya, also: [Ulu Cami], osm: w339347928, turn: 332, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 42, depth: 17, height: 8, minarets: [{at: [-23, 12], height: 27, style: syrian}], colour: stone},
+   phases: [[1271, 2023, whole], [2023, now, ruin, {kind: antiochene, form: fallen, width: 42, depth: 17, height: 4, stone: true}]], built: "1268 to 1271, for the Mamluks",
+   text: "The oldest and largest mosque of the town, near the bridge. It fell in the earthquake of February 2023. How far its rebuilding has come was not checked.", wiki: "tr:Antakya_Ulu_Camii"}
+- {id: sarimiye, name: Sarımiye Mosque, osm: w334681791, turn: 341, rank: 3, evidence: standing, shape: {kind: cairene, width: 16, depth: 15, height: 7, minarets: [{at: [9, 7], height: 22, style: syrian}], colour: stone},
+   phases: [[1570, now, whole]], built: "16th century", text: "A small mosque on the main street. It was damaged in 2023 and repaired.", wiki: "tr:Sarımiye_Camii"}
+- {id: kursunlu-han, name: Kurşunlu Han, osm: w1139735855, turn: 308, rank: 3, evidence: standing, shape: {kind: palace, width: 54, depth: 47, height: 8.5, courts: 1, wing: 9, colour: travertine, roof: flat},
+   phases: [[1660, now, whole]], built: "Ottoman, year not known", text: "An inn for merchants around a court, beside the covered market. Its year is a guess, and how it came through 2023 was not checked.", wiki: Antakya}
+- {id: cindi-hamam, name: Cindi Baths, osm: w368483156, turn: 330, rank: 4, evidence: standing, shape: {kind: qubba, width: 20, depth: 24, height: 5, drum: [9, 7], dome: {diameter: 9, top: 11, surface: lead}},
+   phases: [[1600, now, whole]], built: "year not known", text: "An old bath house near the Great Mosque. Its year is a guess.", wiki: Antakya}
+- {id: orthodox-church, name: Church of St Peter and St Paul, osm: w311095216, turn: 228, rank: 2, evidence: standing, shape: {kind: steeple, width: 22, depth: 40, height: 12, side: 6, top: 24, tip: lantern},
+   phases: [[1865, 1872, whole, {kind: church, width: 20, depth: 34, height: 10}], [1900, 2023, whole], [2023, now, ruin, {kind: antiochene, form: fallen, width: 24, depth: 40, height: 5, stone: true}]], built: "1860s, again until 1900",
+   text: "The church of the Greek Orthodox, most of whom speak Arabic. The earthquake of 1872 brought down the first one, and that of 2023 the second.", wiki: "tr:Aziz_Pavlus_Ortodoks_Kilisesi"}
+- {id: synagogue, name: Synagogue, at: [36.20079, 36.16466], turn: 308, rank: 3, evidence: inferred, shape: {kind: hall, width: 12, depth: 16, height: 7, face: arches}, phases: [[1890, now, whole]], built: "1890",
+   text: "Jews lived in Antioch for some 2,300 years. The earthquake of 2023 damaged the synagogue badly and killed the leaders of the community, and the last 14 members left for Istanbul. It stands on Kurtuluş Avenue, but its place here is an estimate.", wiki: Antakya_Synagogue}
+- {id: protestant-church, name: Protestant church, osm: w368112650, turn: 220, rank: 4, evidence: standing, shape: {kind: portico, width: 18, depth: 22, height: 13, columns: 4, porch: [9, 3], storey: 5, colour: ochre, roof: flat},
+   phases: [[1925, 2023, whole], [2023, 2024, ruin, {kind: antiochene, form: fallen, width: 18, depth: 22, height: 4, stone: true}]], built: "about the 1920s",
+   text: "A church in the old centre, near the river. OpenStreetMap marks it as destroyed in 2023. Its first year is a guess.", wiki: Antakya}
+- {id: assembly, name: Assembly of Hatay State, osm: w330559957, turn: 112, rank: 2, evidence: standing, shape: {kind: portico, width: 27, depth: 27, height: 14, columns: 4, porch: [12, 4], storey: 5, colour: ochre, roof: flat},
+   phases: [[1927, 2023, whole], [2023, now, ruin, {kind: antiochene, form: fallen, width: 27, depth: 27, height: 4.5, stone: true}]], built: "1927",
+   text: "A cinema of the French years in which the 40 members of the assembly of Hatay met in 1938 and 1939. The earthquake of 6 February 2023 destroyed it.", wiki: Hatay_State_Assembly_Building}
+- {id: old-museum, name: Old museum, osm: w330559956, turn: 41, rank: 2, evidence: standing, shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[1938, now, whole]], built: "1934 to 1938",
+   text: "Built for the mosaics that the digs of the 1930s brought to light. It opened in 1948 and moved out of the centre in 2014.", wiki: Hatay_Archaeology_Museum}
+- {id: municipality, name: Town hall, osm: w311391399, turn: 112, rank: 3, evidence: standing, shape: {kind: outline, height: 11, wall: travertine, roof: flat}, phases: [[1935, 2023, whole], [2023, 2024, ruin, {kind: antiochene, form: fallen, width: 34, depth: 20, height: 4.5, stone: true}]], built: "French years, year not known",
+   text: "It stood on the square at the bridge, where the French laid out the new centre. Its first and last years are estimates.", wiki: Antakya}
+- {id: digs, name: "Digs of 1932 to 1939", at: [36.22302, 36.17004], turn: 2, rank: 3, evidence: excavated, shape: {kind: trench, width: 26, depth: 60, height: 2}, phases: [[1932, 1939, whole]], built: "1932",
+   text: "Princeton, the Louvre and museums of Baltimore and Worcester dug here. They looked for the palace and the Great Church and found about 300 mosaic floors instead. Half of them went abroad.", wiki: Antioch_mosaics}
+- {id: digs-daphne, name: Digs at Daphne, at: [36.13831, 36.14063], turn: 20, rank: 4, evidence: excavated, shape: {kind: trench, width: 24, depth: 44, height: 2}, phases: [[1932, 1939, whole]], built: "1932",
+   text: "Many of the best mosaics came from the villas of Daphne. The place of this trench is an example.", wiki: Antioch_mosaics}
+- {id: savon, name: Savon Hotel, osm: r15515614, turn: 308, rank: 4, evidence: standing, shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1880, now, whole]], built: "about the 1860s to 1880s",
+   text: "An old soap and oil works around a court, later a hotel. Its year and what 2023 did to it were not checked.", wiki: Antakya}
+- {id: neccar-tomb, name: Shrine of Habib-i Neccar, osm: w1102942245, turn: 300, rank: 3, evidence: standing, shape: {kind: qubba, width: 9, depth: 9, height: 4.5, drum: [6, 5.5], dome: {diameter: 6, top: 8.5, surface: lead}}, phases: [[1500, now, whole]], built: "year not known",
+   text: "A shrine on the mountain that Turks call Habib-i Neccar. Its year is a guess.", wiki: Habib_the_Carpenter}
+- {id: rock-chapels, name: Cemetery by the cave church, at: [36.20967, 36.17734], turn: 300, rank: 4, evidence: standing, shape: {kind: court, width: 30, depth: 40, height: 1.6, porch: 0, ground: grass, open: true}, phases: [[1100, now, whole]], built: "Middle Ages",
+   text: "The garden before the cave church was a cemetery for hundreds of years.", wiki: Church_of_Saint_Peter}
+- {id: museum, name: Hatay Archaeology Museum, osm: w961542671, turn: 325, rank: 1, evidence: standing, shape: {kind: outline, height: 13, wall: concrete, roof: flat}, phases: [[2014, now, whole]], built: "2011 to 2014",
+   text: "The largest mosaic museum of the world, by its own account. It opened on 28 December 2014. The earthquakes of 2023 damaged it a little.", wiki: Hatay_Archaeology_Museum}
+- {id: stadium, name: New Hatay Stadium, osm: w1020656242, turn: 0, rank: 2, evidence: standing, shape: {kind: stadium, length: 200, width: 165, height: 28, field: [105, 68], roof: true}, phases: [[2021, now, whole]], built: "opened in 2021",
+   text: "The ground of the football club Hatayspor, with about 25,000 seats.", wiki: New_Hatay_Stadium}
+- {id: ronesans, name: Rönesans Rezidans, osm: w1202270749, turn: 334, rank: 2, evidence: standing, shape: {kind: block, width: 134, depth: 18, height: 38, style: flats}, phases: [[2013, 2023, whole], [2023, 2024, ruin, {kind: antiochene, form: fallen, width: 134, depth: 20, height: 9}]], built: "2013",
+   text: "A block of 12 floors and about 250 flats that people thought safe against earthquakes. It tipped over on 6 February 2023 and buried hundreds of people, among them the footballer Christian Atsu.", wiki: Rönesans_Rezidans}
+- {id: state-hospital, name: Hatay hospital, osm: w805125672, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 24, wall: concrete, roof: flat}, phases: [[2016, now, whole]], built: "2010s", text: "The large hospital north-east of the city. Its year is an estimate.", wiki: Antakya}
+- {id: ottoman-palace, name: Ottoman Palace Hotel, osm: w991346598, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 24, wall: plaster, roof: tiles}, phases: [[2009, now, whole]], built: "2000s", text: "A large hotel by the road to the airport. Its year is an estimate.", wiki: Antakya}
+- {id: defne-hall, name: Town hall of Defne, osm: w1141930756, turn: 0, rank: 4, evidence: standing, shape: {kind: outline, height: 12, wall: plaster, roof: flat}, phases: [[2014, now, whole]], built: "after 2012", text: "Harbiye and the south of Antakya became a district of their own in 2013, named after Daphne.", wiki: Defne}
+
+# The great street. Each piece follows the ground of its own.
+- {id: great-street-1, name: "Great street by the eastern gate", at: [36.21428, 36.17871], turn: 43, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 226, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 226, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 226, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 226, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-2, name: "Great street by the baths of Commodus", at: [36.21295, 36.17713], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-3, name: "Great street past the baths of Commodus", at: [36.21182, 36.17570], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 177, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-4, name: "Great street north of the forum", at: [36.21068, 36.17445], turn: 38, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-5, name: "Great street just north of the forum", at: [36.20958, 36.17336], turn: 38, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 154, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-6, name: "Great street of columns", at: [36.20701, 36.17087], turn: 38, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 94, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 94, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 94, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 94, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-7, name: "Great street by the temples", at: [36.20600, 36.16987], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-8, name: "Great street south of the temples", at: [36.20466, 36.16853], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 192, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 192, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 192, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 192, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-9, name: "Great street by the baths of Trajan", at: [36.20331, 36.16719], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 189, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-10, name: "Great street at the bend", at: [36.20209, 36.16612], turn: 31, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 139, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 139, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 139, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 139, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-11, name: "Great street by the upper market", at: [36.20071, 36.16493], turn: 38, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-12, name: "Great street inside the Gate of the Cherubim", at: [36.19906, 36.16336], turn: 38, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6},
+   phases: [[30, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 27, depth: 229, height: 8.5, street: 11, walk: 8, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-13, name: "Great street outside the Gate of the Cherubim", at: [36.19738, 36.16172], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 21, depth: 151, height: 8.5, street: 9, walk: 6, spacing: 4.6},
+   phases: [[60, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 21, depth: 151, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 21, depth: 151, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 21, depth: 151, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-14, name: "Great street near the Daphne Gate", at: [36.19617, 36.16034], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 21, depth: 209, height: 8.5, street: 9, walk: 6, spacing: 4.6},
+   phases: [[60, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 21, depth: 209, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 21, depth: 209, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 21, depth: 209, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}
+- {id: great-street-15, name: "Great street inside the Daphne Gate", at: [36.19513, 36.15887], turn: 55, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 21, depth: 138, height: 8.5, street: 9, walk: 6, spacing: 4.6},
+   phases: [[60, 115, whole], [115, 120, ruin, {kind: palmyrene, form: street, width: 21, depth: 138, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.25}], [120, 526, whole], [526, 529, ruin, {kind: palmyrene, form: street, width: 21, depth: 138, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.3}], [532, 540, whole], [540, 600, ruin, {kind: palmyrene, form: street, width: 21, depth: 138, height: 8.5, street: 9, walk: 6, spacing: 4.6, standing: 0.12}]], built: "under Tiberius and Herod, again after 115",
+   text: "The great street crossed the city for about three kilometres, some 30 metres wide with its covered walks. It had 3,200 columns, with shops behind them. After the earthquake of 115 it was built again on top of the ruins. Kurtuluş Avenue still follows it.", wiki: "fr:Antioche"}

@@ -565,7 +565,7 @@ export type Shape =
   | { kind: 'battistero'; width: number; depth: number; height: number; bare?: boolean }
   /** A palace of the commune with merlons, a `gallery` that stands out at its top, and a tower at metres right and ahead of its middle, whose belfry ends at `top`. `court` is the dark of its yard: x, y, width and depth. */
   | {
-      kind: 'comune'; width: number; depth: number; height: number; gallery?: boolean; plain?: boolean; court?: [x: number, y: number, width: number, depth: number];
+      kind: 'comune'; width: number; depth: number; height: number; gallery?: boolean; plain?: boolean; /** Of the red brick of Siena. */ brick?: boolean; court?: [x: number, y: number, width: number, depth: number];
       tower?: { at: [x: number, y: number]; side: number; height: number; top?: number };
     }
   /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
@@ -579,7 +579,7 @@ export type Shape =
    * of marble, stone or plaster or left rough, a bell tower at metres right and ahead of its middle, and an eight-sided dome over the nave.
    */
   | {
-      kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
+      kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; /** Of the red brick of Siena, its bell tower with merlons where its `top` is its `height`. */ brick?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
       tower?: { x: number; y: number; side: number; height: number; top?: number }; dome?: { along: number; diameter: number; drum: number; top: number };
     }
   /**
@@ -1030,6 +1030,16 @@ export type Shape =
   | { kind: 'horns'; width: number; height: number }
   /** The Morosini fountain of Candia: a basin of eight lobes, four lions and a bowl on their backs, once with a statue. */
   | { kind: 'lobed'; diameter: number; height: number; statue?: boolean }
+  /**
+   * Hebron (hebron.ts). A walled place of Herod's time, its yard `floor` above the ground before its walls, with what later ages put
+   * into it: a `parapet`, a `hall` at its back (depth, height of the aisles and of the ridge, 0 for a flat roof), `rooms` for the
+   * cenotaphs, a `minaret` at two or four corners, a `cover` over the yard, a `basilica` (width, depth, height), or a `tree` that high.
+   */
+  | {
+      kind: 'haram'; width: number; depth: number; height: number; thick: number; floor: number; parapet?: number;
+      hall?: [depth: number, aisle: number, ridge: number]; rooms?: boolean; minaret?: { height: number; count: 2 | 4 }; cover?: boolean;
+      basilica?: [width: number, depth: number, height: number]; tree?: number;
+    }
   /** A tree in a walled place, as Minoan rings show it. */
   /** Miami (miami.ts). An Art Deco hotel with rounded corners, a shade over each row of windows and a fin or tower in the middle of its front up to `top`. */
   | {
@@ -1090,6 +1100,62 @@ export type Shape =
   | { kind: 'portal'; width: number; depth: number; height: number; span: number; base?: number }
   /** The mouth of a cistern for rain in the middle of a round floor of plaster `diameter` wide. */
   | { kind: 'chultun'; diameter: number }
+  /**
+   * Siena (siena.ts). The cathedral in stripes of white and dark marble: `width` over its transept and `body` over its nave and aisles, `depth` long,
+   * the nave's roof at `height`, a dome `across` on a `drum` that ends at that height, at a share `along` of its depth from the middle, up to `top`, a
+   * bell tower at metres right and ahead of its middle, and its marble `front` and the dome's `lantern` unless they are false.
+   */
+  | {
+      kind: 'assunta'; width: number; depth: number; height: number; body: number; along: number; across: number; drum: number; top: number;
+      front?: boolean; lantern?: boolean; tower?: { at: [x: number, y: number]; side: number; height: number; top: number };
+    }
+  /** The new nave of the cathedral that was given up: its front wall, the arcade of its left aisle, `aisle` wide with so many `bays`, and that aisle's rooms where it is `closed`. `built` is the share of its height that stands. */
+  | { kind: 'nuovo'; width: number; depth: number; height: number; aisle: number; bays: number; closed?: boolean; built?: number }
+  /** The town hall: a middle `centre` wide up to `height` between wings up to `wings`, stone below and brick above, with merlons. */
+  | { kind: 'pubblico'; width: number; depth: number; height: number; centre: number; wings: number }
+  /** Its tower: a shaft of brick `side` wide up to `height`, and a crown of white stone with the bells up to `top`, or the `bare` shaft. */
+  | { kind: 'mangia'; side: number; height: number; top: number; bare?: boolean }
+  /** The brick floor of the Campo between `rays` from its foot to its rim, in metres east and north of its place and above it. `landmarks.yaml` gives the two ends of each as latitudes and longitudes. */
+  | { kind: 'conca'; rays: [x: number, y: number, z: number][][] }
+  /** A gate of the city walls: a tower with a `way` that wide through it, and an outer gate `fore` at metres ahead and of that height. */
+  | { kind: 'portone'; width: number; depth: number; height: number; way?: number; fore?: [ahead: number, height: number]; plain?: boolean }
+  /** A fountain house with a pool behind so many pointed `arches`, of brick or of `stone`. */
+  | { kind: 'fonte'; width: number; depth: number; height: number; arches: number; merlons?: boolean; stone?: boolean }
+  /**
+   * Antioch (antioch.ts): Constantine's church of eight sides, a church like a cross with naves `nave` wide, the wall across a gorge, the bust in the
+   * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
+   */
+  | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
+  /**
+   * Memphis (memphis.ts). A pyramid in `steps`, of which only `done` were finished. A pyramid that turns less steep at `bend` of its height, where it is `neck` of
+   * its side across. What is left of a pyramid that fell apart, perhaps with a steep `core` (side and height). A temple of the sun with an obelisk on a `base`
+   * that many metres across. A tomb of mud brick with niches like a palace. A colossus on its back. A palace on a platform `base` high. Two rows of dummy chapels.
+   */
+  | { kind: 'steppyramid'; width: number; depth: number; height: number; steps: number; done?: number }
+  | { kind: 'bentpyramid'; side: number; height: number; bend: number; neck: number }
+  | { kind: 'heap'; side: number; height: number; stone?: 'limestone' | 'mudbrick' | 'dark'; core?: [side: number, height: number] }
+  | { kind: 'suntemple'; width: number; depth: number; height: number; base: number }
+  | { kind: 'niched'; width: number; depth: number; height: number; niches?: number }
+  | { kind: 'lying'; length: number; stone?: 'limestone' | 'granite' }
+  | { kind: 'qasr'; width: number; depth: number; base: number; height: number }
+  | { kind: 'sedcourt'; width: number; depth: number; height: number; count: number }
+  /**
+   * Shapes of Shiraz (shiraz.ts): a shrine under a dome like a pear, whose `diameter` is that of its belly, behind a porch of columns. The
+   * open pavilion over the tomb of Hafez, with columns `column` metres high. The house for the Quran with four round towers `tower` across.
+   * A mansion whose porch is `open` wide and `ahead` deep on its columns, under a tiled crest. A gate with a room over its arch. The tomb
+   * of Saadi, a cube under a dome `span` across beside a gallery `porch` high.
+   */
+  | {
+      kind: 'gonbad'; width: number; depth: number; height: number; porch?: [depth: number, columns: number];
+      dome: { diameter: number; top: number; at?: [number, number]; glaze?: 'floral' | 'turquoise' | 'brick' };
+      /** Their height is counted from the roof. */
+      minarets?: { at: [number, number]; height: number }[];
+    }
+  | { kind: 'hafezieh'; diameter: number; column: number; height: number; columns?: number }
+  | { kind: 'khoda'; width: number; depth: number; height: number; tower: number }
+  | { kind: 'emarat'; width: number; depth: number; height: number; porch: [open: number, ahead: number, columns: number]; crest?: number; colour?: 'brick' | 'plaster' }
+  | { kind: 'taq'; width: number; depth: number; height: number; arch: [width: number, height: number]; room?: number }
+  | { kind: 'saadieh'; width: number; depth: number; height: number; span: number; porch: number }
   /**
    * Monte Albán (zapotec.ts). A platform of `tiers`, each a slope under the Zapotecs' hanging panel, with a broad `stair` on its front, 0 for none, and a
    * `temple` (width, depth, height) with two columns on top. `lift` is the height of the platform it stands on, and `slabs` how many carved
