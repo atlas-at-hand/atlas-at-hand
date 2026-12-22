@@ -390,6 +390,10 @@ HAVANA = City("havana", 23.1280, -82.3650, first=1000)
 # and hills of 1,700 m, which takes a coarser step.
 PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step=0.026)
 
+# Half a kilometre east of the citadel mound, in the lower town, so that all the mounds lie on the finer ground in the middle. The airport,
+# Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
+MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

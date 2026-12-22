@@ -156,6 +156,11 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
+    id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
+    home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

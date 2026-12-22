@@ -1122,6 +1122,17 @@ The capital of the Nabataeans in the mountains of Jordan, from the first farmers
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the city: 36 frames a second today (27 ms and 0.7 million triangles) and 35 in the year 100 in a large sharp window, and 60 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 4 MB on disk for all dates. Deriving takes 37 seconds.
 
+## The city of Mohenjo-daro (2026-12-22)
+
+The great city of the Indus Civilisation in Sindh, from a village on the plain in 2800 BCE to today in 32 stages: the platform and the streets, the Great Bath, the wells and drains, two great floods, the ships of Meluhha, the best houses, the craftsmen, the Priest-King, the poor late city and its end, the empty mounds, Alexander, the stupa and its monks, the caliphs, the Samma, the Kalhoras, British rule, the railway, Banerji, Marshall and Mackay, the barrage at Sukkur, Wheeler, the airport, the World Heritage List, the flood of 2010, the rain of 2022 and the site of today.
+
+- **What is known:** 116 landmarks, with sizes, layers and names from the reports of Marshall (1931) and Mackay (1938). The mounds have the height that satellites measured. Three new shapes draw buildings of baked brick around their courts, with the walls that stand open since the digs, wells whose shafts stand free, and the stupa on its plinth. Today's houses are Overture's.
+- **What is estimated:** nine tenths of the ancient city, which nobody has dug, with its streets and suburbs. The years of the excavators' layers and of the floods, the places of buildings inside the dug areas (10 to 40 metres), the courses of the Indus before the 19th century, and all villages before our time are estimates too.
+- **Walls that come to light:** `derivations/mohenjo_daro/fabric.py` lets each house fall to a heap, and in the dug areas its walls stand open from the year of the digging.
+- **Known flaws:** the plain has today's height in every age, though it lay about seven metres lower in the city's time, so the mounds should stand higher over it. The villages between 325 BCE and 1700 are few and small, and the fields reach far beyond them.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the citadel, in a large sharp window: 27 frames a second in 2200 BCE (34 ms and 1.4 million triangles) and 27 today (34 ms, 0.9 million). Other work ran beside it. It has not been measured on a real phone.
+- **Size:** 4 MB on disk for all dates. Deriving takes 60 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

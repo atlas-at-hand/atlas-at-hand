@@ -269,6 +269,7 @@ const en = {
   'cityEnterText.petra': 'See Petra grow from a camp of nomads to the rock-cut capital of the Nabataeans, fall silent, and draw visitors again, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
+  'cityEnterText.mohenjo_daro': 'See Mohenjo-daro rise on the plain of the Indus, with its Great Bath and its streets of brick, lie empty for ages and be dug out again, up close.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.nara': 'See Heijō-kyō laid out on its grid among the tombs and rice fields, its temples rise and its palace go back to fields, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',

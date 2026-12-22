@@ -368,6 +368,23 @@ describe('shapes', () => {
     expect(highest(street)).toBeGreaterThan(6);
   });
 
+  it('draws the baked brick buildings, wells and stupa of Mohenjo-daro at their heights, and low walls where they are dug', () => {
+    const house: Shape = { kind: 'harappan', width: 26, depth: 30, height: 7, court: [10, 10], upper: 1 };
+    const bath: Shape = { kind: 'harappan', width: 32, depth: 54, height: 7.5, plinth: 2, court: [15, 23], pool: [7, 12, 2.4] };
+    for (const shape of [house, bath, { ...house, court: undefined }, { kind: 'harappan', width: 27, depth: 27, height: 7, piers: [5, 4] }, { kind: 'harappan', width: 50, depth: 27, height: 7, blocks: [9, 3] }, { kind: 'harappan', width: 20, depth: 8, height: 7, gate: 5 }] as Shape[]) {
+      expect(highest(shape)).toBeGreaterThanOrEqual(7);
+      expect(highest(shape)).toBeLessThan(7.6);
+      if (!('gate' in shape)) expect(highest(shape, 'floor')).toBeLessThan(4.6);
+      expect(highest(shape, 'grass')).toBeCloseTo(1, 1);
+    }
+    expect(highest({ kind: 'khuhi', diameter: 1.7, height: 5 })).toBeCloseTo(5, 1);
+    const stupa: Shape = { kind: 'thul', width: 15, depth: 22.5, plinth: 6, diameter: 10.2, height: 17 };
+    expect(highest(stupa)).toBeCloseTo(17, 0);
+    // Only a stump of its drum is left on the plinth.
+    expect(highest(stupa, 'floor')).toBeCloseTo(8.5, 1);
+    expect(highest(stupa, 'grass')).toBeLessThan(8.5);
+  });
+
   it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
     const bridge: Shape = { kind: 'bowstring', length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5 };
     expect(highest(bridge)).toBeGreaterThan(13);
