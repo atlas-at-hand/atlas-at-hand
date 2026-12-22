@@ -266,6 +266,7 @@ const en = {
   'cityEnterText.persepolis': 'See the palaces of the Persian kings rise on their terrace and burn, Istakhr of the Sasanians and the tombs in the cliff, up close.',
   'cityEnterText.great_zimbabwe': 'See Great Zimbabwe grow from a few farms under a granite hill into a city of dry stone, empty, and become a ruin that a country is named after, up close.',
   'cityEnterText.havana': 'See Havana grow from a few huts by a deep bay into a walled city of forts, sugar and slaves, and then along the Malecón to Vedado, up close.',
+  'cityEnterText.thebes': 'See Thebes in Egypt up close: Karnak, Luxor, the Valley of the Kings and the temples of the west bank, from the first town to today.',
   'cityEnterText.hue': 'See the capital of the Nguyễn grow by the Perfume River, with its citadel, palaces and the tombs of the emperors, up close.',
   'cityEnterText.petra': 'See Petra grow from a camp of nomads to the rock-cut capital of the Nabataeans, fall silent, and draw visitors again, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',

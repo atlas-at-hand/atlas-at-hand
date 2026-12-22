@@ -7,6 +7,9 @@ export type Look = 'whole' | 'ruin' | 'early' | 'grass' | 'garden' | 'castle' | 
 /** A side of a building, as its front faces its `turn`. */
 export type Side = 'front' | 'right' | 'back' | 'left';
 
+/** What a building of ancient Egypt was made of. */
+export type EgyptianStone = 'sandstone' | 'limestone' | 'mudbrick' | 'granite' | 'quartzite';
+
 /** In metres to the right of the building's middle and in front of it. */
 export interface Minaret {
   at: [x: number, y: number];
@@ -827,6 +830,32 @@ export type Shape =
       /** Of field stone, or a wall without pilasters. */ plain?: boolean; granite?: boolean; /** Degrees between the two fronts of the arch. */ bend?: number;
       stage?: [width: number, depth: number, height: number];
     }
+  /**
+   * Thebes in Egypt (thebes.ts). `stone` is what a building there is made of. A pylon `width` wide over its two towers, with a `gate` between them and
+   * `masts` poles before each. `left` and `right` are the shares of the height that the towers reached or kept, as one comes to the gate.
+   */
+  | { kind: 'bekhen'; width: number; depth: number; height: number; gate: [width: number, height: number]; masts?: number; left?: number; right?: number; stone?: EgyptianStone }
+  /**
+   * A hall or a court of papyrus columns, as many `columns` across and along. `nave` is how many middle rows stand higher, and how high. `court` is how many rows
+   * stand around an open middle, on these `sides` or on all. `square` pillars may have `osirides` before them. `open` sides have no wall, `tables` of offerings fill the
+   * middle. A ruin keeps the share `standing` of its columns and `walls` of the height of its walls, which are `thick`.
+   */
+  | {
+      kind: 'papyrus'; width: number; depth: number; height: number; columns: [across: number, along: number]; nave?: [rows: number, height: number]; court?: number; sides?: Side[]; open?: Side[];
+      square?: boolean; osirides?: boolean; tables?: boolean; roof?: boolean; standing?: number; walls?: number; thick?: number; stone?: EgyptianStone;
+    }
+  /** A chapel or the closed rooms of a temple under a hollow moulding, with a porch of `columns`, or a `gate` to walk through. A ruin keeps the share `walls` of its height. */
+  | { kind: 'naos'; width: number; depth: number; height: number; columns?: number; gate?: [width: number, height: number]; plinth?: number; walls?: number; stone?: EgyptianStone }
+  /** A temple on `terraces`, each with its depth and the height of the porch behind it, with ramps, a highest terrace `top` deep, and perhaps a `tomb` like a square mass on it. */
+  | { kind: 'djeser'; width: number; terraces: [depth: number, height: number][]; top: number; ramp: number; tomb?: [side: number, height: number]; standing?: number; stone?: EgyptianStone }
+  /** Seated or `standing` giants in a row. A ruin keeps about the share `left` of their height. */
+  | { kind: 'colossi'; count: number; spacing: number; height: number; standing?: boolean; left?: number; stone?: EgyptianStone }
+  /** Sphinxes on both sides of a way `gap` wide, `spacing` apart, with heads of men or of a `ram`. `path` is in metres east and north of the place; `landmarks.yaml` gives latitudes and longitudes. */
+  | { kind: 'sphinxes'; path: [x: number, y: number][]; gap: number; spacing: number; ram?: boolean; left?: number; paved?: boolean }
+  /** Doors of tombs in a hillside, `count` of them in a row, each with a yard `court` deep before it. */
+  | { kind: 'hypogeum'; width: number; height: number; count?: number; spacing?: number; court?: number; stone?: EgyptianStone }
+  /** Storerooms side by side under vaults of mud brick. */
+  | { kind: 'vaults'; width: number; depth: number; height: number; count: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

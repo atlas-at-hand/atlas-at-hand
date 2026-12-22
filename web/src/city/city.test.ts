@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { halfFloats } from '../gl/half';
 import { limitCamera, type View } from '../gl/view';
@@ -281,6 +281,27 @@ describe('shapes', () => {
     const view = new DataView(out.done());
     return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
   };
+
+  it('builds every landmark of a city’s content in every phase, about as high as the pipeline says', () => {
+    // The pipeline passes the recipes on unread, so one that is written wrong would stop the whole city here. The pipeline's
+    // tests write these files (pipeline/tests/test_thebes.py).
+    const folder = new URL('../../../shared/city-shapes/', import.meta.url);
+    const wrong: string[] = [];
+    for (const name of readdirSync(folder)) {
+      for (const landmark of JSON.parse(readFileSync(new URL(name, folder)).toString()) as (Parameters<typeof addLandmark>[1] & { id: string; top: number })[]) {
+        for (const phase of landmark.phases) {
+          const out = new Solids();
+          addLandmark(out, { ...landmark, at: [0, 0, 0], phases: [phase] });
+          const view = new DataView(out.done());
+          const corners = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+          const high = Math.max(...corners.map((corner) => corner[2]!));
+          const sound = corners.length > 0 && corners.every((corner) => corner.every((v) => Math.abs(v) < 1500));
+          if (!sound || high > landmark.top * 1.35 + 4) wrong.push(`${name} ${landmark.id} from ${phase.from}: ${corners.length} corners, ${high.toFixed(1)} m high, not ${landmark.top}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
 
   it('builds a cathedral up to its spire, and a tower of iron on four legs', () => {
     const church: Parameters<typeof highest>[0] = { kind: 'cathedral', width: 41, depth: 128, height: 43, transept: 48, towers: [69, 69], spire: 96 };
@@ -609,6 +630,38 @@ describe('shapes', () => {
     const arch: Shape = { kind: 'palmyrene', form: 'arch', width: 28, depth: 7, height: 20 };
     expect(highest(arch)).toBeCloseTo(20, 0);
     expect(highest(arch, 'floor')).toBeLessThan(11);
+  });
+
+  it('builds the temples of Thebes: pylons that keep a share of each tower, halls that keep a share of their columns, and giants', () => {
+    const ridge = (shape: Shape, look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const rows = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+      const top = (side: number) => Math.max(...rows.filter((r) => r[0]! * side > 8).map((r) => r[2]!));
+      return { count: out.count, east: top(1), west: top(-1) };
+    };
+    const pylon: Shape = { kind: 'bekhen', width: 65, depth: 9, height: 24, gate: [5, 14] };
+    expect(highest(pylon)).toBeCloseTo(24, 0);
+    // The masts with their flags stand over the towers.
+    expect(highest({ ...pylon, masts: 2 })).toBeCloseTo(24 * 1.22, 0);
+    // One who comes from the north to a gate that faces north has the east on the left.
+    const broken = ridge({ ...pylon, left: 0.9, right: 0.4 }, 'ruin');
+    expect(broken.east).toBeGreaterThan(broken.west + 8);
+
+    const hall: Shape = { kind: 'papyrus', width: 103, depth: 52, height: 16, columns: [16, 9], nave: [2, 24] };
+    expect(highest(hall)).toBeGreaterThanOrEqual(24);
+    expect(ridge({ ...hall, standing: 0.9 }, 'ruin').count).toBeGreaterThan(ridge({ ...hall, standing: 0.2 }, 'ruin').count);
+    expect(highest({ ...hall, standing: 0, walls: 0.1 }, 'ruin')).toBeLessThan(8);
+
+    expect(highest({ kind: 'colossi', count: 2, spacing: 15, height: 18 })).toBeCloseTo(18, 0);
+    expect(highest({ kind: 'colossi', count: 2, spacing: 15, height: 18, left: 0.4 }, 'ruin')).toBeLessThan(12);
+    expect(highest({ kind: 'djeser', width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10 })).toBeCloseTo(17, 0);
+    expect(highest({ kind: 'naos', width: 13, depth: 10, height: 21, gate: [5.6, 14] })).toBeGreaterThan(20);
+    expect(highest({ kind: 'vaults', width: 72, depth: 39, height: 6.5, count: 14 })).toBeCloseTo(6.5, 1);
+    expect(highest({ kind: 'hypogeum', width: 2, height: 3, court: 10 })).toBeLessThan(5);
+    const way: Shape = { kind: 'sphinxes', path: [[0, 0], [0, 100]], gap: 12, spacing: 5 };
+    expect(ridge(way).count).toBeGreaterThan(ridge({ ...way, left: 0.3 }, 'ruin').count);
   });
 
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {

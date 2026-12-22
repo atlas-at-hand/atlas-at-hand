@@ -431,6 +431,11 @@ UR = City("ur", 30.9800, 46.1400, first=-4499)
 # The valley lies about 1,050 m up and the hills reach some 1,500 m.
 GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0, base=1050.0)
 
+# In the fields of the west bank beside the river, so that Karnak, Luxor temple, the temples along the edge of the western desert and the Valley of
+# the Kings all lie on the finer ground in the middle, and Armant's side of the plain, Tod's and the airport on the rest. This is the Thebes of
+# Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
+THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
