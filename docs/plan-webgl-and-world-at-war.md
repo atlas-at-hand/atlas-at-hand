@@ -1425,6 +1425,16 @@ The Maya city of the Puuc hills, a land without rivers, from the first villages 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
 
+## The city of Sukhothai (2026-12-22)
+
+The first great kingdom of the Thais, from a plain at the edge of the Khmer world about 1100 to today in 32 stages: the Khmer towers of Wat Phra Phai Luang, Si Inthrathit, the walled city, Ram Khamhaeng and his inscription, the forest monks and Wat Saphan Hin, the potters, the lotus bud of Wat Mahathat, Ayutthaya's army, King Lithai's footprint and his time as a monk, Wat Si Chum, Wat Sorasak, the end of the kingdom, the people led away in 1584, the Burmese, the move to the Yom in 1793, Mongkut and Vajiravudh among the ruins, the restoration, the fire of 1968, the historical park, World Heritage and the lake of Thung Thale Luang.
+
+- **What is known:** 101 landmarks, most on their outlines or points in OpenStreetMap, with published sizes for the great ones, the places of the lesser ruins, and the ramparts, moats and ponds. Eight new shapes draw the lotus-bud towers, the stupas with elephants, the halls, the shrines, the Khmer towers, the kilns, the gates and the images. Today's houses are Overture's outlines.
+- **What is debated, and said so in the texts:** the age of the inscription, whether 1238 was a rising against the Khmers, how far Ram Khamhaeng's power reached, who built Wat Si Chum, and whether the bank of Saritphong held a lake.
+- **What is estimated:** the year of more than half of the temples, when each fell to ruin, all roofs, the whole city of wood with its lanes, the villages, fields and woods of every age, when the ramparts were raised, the growth of the new town before 1975 and the year of today's dam. No figure for the old city's people has a source, so none is given.
+- **Known flaws:** the Yom and its canals have today's course at every date.
+@@SPEED@@
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

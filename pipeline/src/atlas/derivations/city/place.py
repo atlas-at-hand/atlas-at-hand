@@ -520,6 +520,11 @@ URUK = City("uruk", 31.3150, 45.6380, first=-4999)
 # Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
 UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 
+# Between the old city and the new, so that the walled city, the temples of the hills and the dam of Saritphong in the west, and today's town on
+# the Yom, 12 km to the east, all lie on its ground. The finer ground lies around the old city and its hills, 5.8 km west of the middle. The plain lies 45 to
+# 80 m up. The story begins with the Khmer shrines.
+SUKHOTHAI = City("sukhothai", 17.0150, 99.7550, first=1100, base=60.0, fine=(-5800.0, 300.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

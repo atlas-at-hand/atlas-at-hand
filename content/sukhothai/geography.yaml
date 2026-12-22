@@ -1,0 +1,212 @@
+# The ground of Sukhothai through time, drawn by hand from the sources in sources/sukhothai.yaml. Places are [lat, lon].
+# Where an entry gives `osm` instead of an `area`, the area is that of OpenStreetMap (bangkok/__init__.py reads it).
+# No plan of the houses of any age is known: they were of wood, and only banks, moats, ponds and temples are left. So the quarters, how
+# full they were and the lanes between them are estimates.
+
+# The rivers, moats and ponds (ayutthaya/waters.py). Hardly any irrigation canal of the plain has a name or a width on the map, so they are left out.
+# The river Yom is there from the first year. `osm` takes the waters of OpenStreetMap with these ids.
+waters:
+  # Most ponds of today outside the old city were dug for fields or fish in the 20th century.
+  others: 1960
+  irrigation: 1970
+  entries:
+    # The river that fills the moats, and the canal from the dam to the city. Their widths are the least that shows.
+    - {name: Khlong Mae Ramphan, from: 1100, osm: [w284969495, w292175609, w1348220123, w128775232, w128775708, w128777102, w128777450, w128779157, w1348220097, w1348220142, w393592212, w327351634]}
+    - {name: Khlong Sao Ho, from: 1292, osm: [w392854820]}
+    - {name: Moats of Wat Phra Phai Luang, from: 1190, osm: [w242167808, w242167811, w242171834, w242171835, w392862138, w392862139, w392862140, w392862141, w392862142, w392862143, w392862144]}
+    # The three moats of the walled city. The two outer ones are thought to be later; the year is a guess.
+    - {name: Inner moat, from: 1250, osm: [w393193321, w1348438688, w1348438690, w1348202652, w393193323, w1348438697, w1348202671, w1348202658]}
+    - {name: Outer moats, from: 1330, osm: [w356218838, w393192662, w1348202654, w1348438683, w1348202653, w1348202655, w1348202656, w1348202659, w1348202660, w1348202665, w1348202668]}
+    - {name: The four great ponds, from: 1250, osm: [r571815, r571816, r571839, r571840, w56092380, w56092383, w56092384]}
+    - name: Ponds of the old city
+      from: 1300
+      osm: [w56092385, w242167805, w242167807, w242167809, w242167810, w242167812, w242167814, w242167815, w242167816, w242169238, w242169346, w242169350, w242169354, w242169357,
+            w242171932, w242171933, w243740397, w246968148, w392857802, w392857804, w772904383, w1347921516]
+    - {name: Moat of Wat Mahathat, from: 1345, osm: [w242169153, w242169154, w242169155]}
+    - {name: Moat of Noen Prasat, from: 1292, osm: [w242169239, w242169240]}
+    - {name: Moats of the temples in the east, from: 1384, osm: [w1348652737, w1348652743, w1348652746, w1348652747]}
+    - {name: Moats of the temples in the south, from: 1400, osm: [w1348652761, r18504361, r18504362, r18504363, r18504364, w464918309, w464918310, w464918311, w464918312, w464918313, w1348202635, w1348202647, w1348202650]}
+    # The old bank was too low to hold a lake (see the dam in landmarks.yaml). The Irrigation Department built today's; the year is a guess.
+    - {name: Saritphong reservoir, from: 1975, osm: [w56048972]}
+    - {name: Reservoir in the hills, from: 1975, osm: [w56092375]}
+    - {name: Thung Thale Luang, from: 2002, osm: [w274311036]}
+
+# The town of the 20th century on the Yom, where most of today's smaller houses are shophouses.
+old: [[17.0128, 99.8168], [17.0136, 99.8212], [17.0098, 99.8222], [17.0062, 99.8216], [17.0066, 99.8176], [17.0100, 99.8162]]
+
+# The blocks around the market that burned on 11 March 1968. How far the fire reached is a guess.
+burnt: &burnt [[17.0125, 99.8182], [17.0123, 99.8211], [17.0098, 99.8210], [17.0092, 99.8186], [17.0106, 99.8180]]
+
+# When the town reached a place, for large houses that satellites saw by 1975. The outlines are guesses after its growth along the roads.
+later:
+  - year: 1938
+    areas:
+      - [[17.0165, 99.8150], [17.0170, 99.8230], [17.0100, 99.8255], [17.0045, 99.8245], [17.0045, 99.8160], [17.0100, 99.8140]]
+  - year: 1965
+    areas:
+      - [[17.0230, 99.8090], [17.0230, 99.8290], [17.0100, 99.8320], [16.9990, 99.8310], [16.9980, 99.8130], [17.0080, 99.8040]]
+
+# Temples whose halls of today take their year (ayutthaya/modern.py), and which give their year to the ruins inside them (sukhothai/ruins.py).
+# `standing: false` marks those that are only ruins. No house of today is drawn in their grounds.
+temples:
+  - {name: Wat Mahathat, osm: w242171820, year: 1345, standing: false}
+  - {name: Wat Si Sawai, osm: w242171821, year: 1350, standing: false}
+  - {name: Wat Chetuphon, area: [[16.99666, 99.70575], [16.99819, 99.70566], [16.99859, 99.70724], [16.99774, 99.70733], [16.9967, 99.70622]], year: 1400, standing: false}
+  - {name: Wat Pa Lan, osm: w392843978, year: 1390, standing: false}
+  - {name: Wat Mangkon, osm: w243734334, year: 1380, standing: false}
+  - {name: Wat Chedi Sung, osm: w248363527, year: 1420, standing: false}
+  - {name: Wat Phra Phai Luang, area: [[17.0318, 99.6966], [17.0316, 99.7024], [17.0266, 99.7024], [17.0268, 99.6966]], year: 1360, standing: false}
+  - {name: Wat Si Chum, area: [[17.0274, 99.6924], [17.0274, 99.6941], [17.0262, 99.6941], [17.0262, 99.6924]], year: 1385, standing: false}
+  - {name: Wat Chang Lom, area: [[17.0208, 99.7186], [17.0208, 99.7204], [17.0191, 99.7204], [17.0191, 99.7186]], year: 1384, standing: false}
+  - {name: Noen Prasat, area: [[17.0178, 99.7046], [17.0178, 99.7067], [17.0160, 99.7067], [17.0160, 99.7046]], year: 1292, standing: false}
+  - {name: Wat Sa Si and Wat Chana Songkhram, area: [[17.0204, 99.7006], [17.0204, 99.7026], [17.0192, 99.7046], [17.0182, 99.7046], [17.0184, 99.7030], [17.0190, 99.7006]], year: 1390, standing: false}
+  - {name: Wat Traphang Thong, area: [[17.0184, 99.7083], [17.0184, 99.7099], [17.0170, 99.7099], [17.0170, 99.7083]], year: 1990}
+  - {name: Wat Ratchathani, osm: r5905232, year: 1972}
+  - {name: Wat Khuha Suwan, osm: w518768406, year: 1950}
+
+# Quarters laid out by rule (bangkok/fabric.py). `styles` say from which year houses are of which kind: palace, nobles, wooden (from 1880),
+# shophouse (from 1860), and otherwise houses on posts. `levels` are the share of the lots built on in each year. Where two quarters overlap,
+# the first holds the ground.
+towns:
+  - name: Royal palace
+    styles: [[1250, palace]]
+    lot: 500
+    levels: [[1278, 0], [1284, 0.3], [1360, 0.4], [1438, 0.35], [1470, 0.15], [1583, 0.1], [1584, 0]]
+    area: [[17.0184, 99.7050], [17.0184, 99.7082], [17.0154, 99.7082], [17.0154, 99.7050]]
+  - name: Khmer town
+    styles: [[1100, stilt]]
+    lot: 300
+    levels: [[1170, 0], [1192, 0.14], [1240, 0.2], [1262, 0.1], [1340, 0.08], [1438, 0.07], [1583, 0.04], [1584, 0], [1700, 0.01], [1950, 0.02], [1990, 0]]
+    area: [[17.0345, 99.6946], [17.0350, 99.7050], [17.0268, 99.7062], [17.0262, 99.6950]]
+  - name: Inside the walls
+    styles: [[1250, stilt], [1300, nobles], [1450, stilt]]
+    levels: [[1246, 0], [1252, 0.05], [1292, 0.13], [1345, 0.18], [1400, 0.2], [1438, 0.17], [1470, 0.12], [1583, 0.09], [1584, 0.012], [1680, 0.05], [1764, 0.05], [1767, 0.02], [1800, 0.01], [1900, 0.015], [1955, 0.03], [1980, 0.02], [1995, 0]]
+    area: &walled [[17.0243, 99.6956], [17.0251, 99.7033], [17.0252, 99.7111], [17.0240, 99.7122], [17.0127, 99.7126], [17.0121, 99.7061], [17.0118, 99.6962], [17.0160, 99.6956]]
+  - name: East of the walls
+    styles: [[1250, stilt]]
+    lot: 320
+    levels: [[1260, 0], [1300, 0.03], [1400, 0.07], [1438, 0.06], [1583, 0.03], [1584, 0], [1700, 0.01], [1950, 0.03], [1985, 0.02], [2000, 0]]
+    area: [[17.0240, 99.7142], [17.0230, 99.7230], [17.0130, 99.7240], [17.0125, 99.7140]]
+  - name: South of the walls
+    styles: [[1250, stilt]]
+    lot: 340
+    levels: [[1280, 0], [1330, 0.03], [1400, 0.06], [1438, 0.05], [1583, 0.02], [1584, 0]]
+    area: [[17.0105, 99.7010], [17.0105, 99.7120], [16.9965, 99.7120], [16.9965, 99.7030]]
+  - name: West of the walls
+    styles: [[1250, stilt]]
+    lot: 360
+    levels: [[1260, 0], [1300, 0.02], [1400, 0.04], [1438, 0.03], [1583, 0.015], [1584, 0]]
+    area: [[17.0230, 99.6860], [17.0230, 99.6935], [17.0130, 99.6938], [17.0135, 99.6860]]
+  - name: Market of Thani
+    styles: [[1700, stilt], [1900, shophouse]]
+    lot: 200
+    slack: 1
+    levels: [[1792, 0], [1796, 0.15], [1850, 0.3], [1900, 0.45], [1938, 0.6], [1967, 0.65], [1968, 0], [1970, 0.3], [1985, 0.2], [2000, 0]]
+    area: *burnt
+  - name: Thani on the east bank
+    styles: [[1700, stilt], [1920, wooden]]
+    lot: 280
+    levels: [[1790, 0], [1794, 0.08], [1850, 0.14], [1900, 0.2], [1938, 0.28], [1965, 0.34], [1985, 0.15], [2000, 0]]
+    area: [[17.0172, 99.8182], [17.0172, 99.8232], [17.0100, 99.8252], [17.0042, 99.8242], [17.0048, 99.8196], [17.0092, 99.8186], [17.0130, 99.8184]]
+  - name: Thani on the west bank
+    styles: [[1700, stilt], [1920, wooden]]
+    lot: 280
+    levels: [[1790, 0], [1794, 0.04], [1850, 0.1], [1900, 0.15], [1938, 0.2], [1965, 0.28], [1985, 0.12], [2000, 0]]
+    area: [[17.0150, 99.8128], [17.0150, 99.8166], [17.0098, 99.8170], [17.0052, 99.8178], [17.0044, 99.8138]]
+
+# Houses on posts along the water, outside the towns (bangkok/fabric.py), within `reach` metres of the rivers of OpenStreetMap with these ids.
+# How many there were is a guess.
+banks:
+  - name: Banks of the Yom
+    tiled: 0.05
+    along: [w37677492, w406693910]
+    reach: 75
+    levels: [[1100, 0.03], [1300, 0.07], [1438, 0.08], [1583, 0.06], [1584, 0.02], [1780, 0.03], [1800, 0.08], [1900, 0.2], [1960, 0.26], [1990, 0.1], [2005, 0]]
+  - name: Banks of Khlong Mae Ramphan
+    tiled: 0.05
+    along: [w284969495, w292175609, w128775232, w128775708, w128777102, w128777450, w128779157, w393592212, w327351634]
+    reach: 60
+    levels: [[1100, 0.02], [1250, 0.06], [1438, 0.07], [1583, 0.05], [1584, 0.01], [1800, 0.02], [1900, 0.05], [1960, 0.12], [1990, 0.06], [2005, 0]]
+rafts: []
+
+# Villages (bangkok/fabric.py). Beyond the two towns a village lies wherever one does today (sukhothai/__init__.py), with the
+# `village_levels`. Which of them are old is not known.
+village_levels: [[1100, 0.05], [1250, 0.1], [1438, 0.15], [1583, 0.12], [1584, 0.03], [1700, 0.05], [1800, 0.08], [1900, 0.22], [1960, 0.42], [1990, 0.2], [2005, 0]]
+villages:
+  - {name: Village by Khlong Mae Ramphan, at: [17.0362, 99.7040], radius: 170, levels: [[1100, 0.25], [1190, 0.35], [1438, 0.25], [1583, 0.15], [1584, 0]]}
+  - {name: Village on the plain, at: [17.0168, 99.7065], radius: 130, levels: [[1100, 0.2], [1200, 0.25], [1246, 0.2], [1250, 0]]}
+  - {name: Thani, at: [17.0088, 99.8188], radius: 170, levels: [[1100, 0.05], [1300, 0.15], [1438, 0.25], [1583, 0.2], [1584, 0.05], [1700, 0.12], [1792, 0.2], [1793, 0]]}
+  - {name: Villagers in the old city, at: [17.0195, 99.7098], radius: 200, levels: [[1794, 0], [1810, 0.06], [1900, 0.12], [1955, 0.25], [1985, 0.1], [1995, 0]]}
+
+squares: []
+gardens: []
+orchards: []
+parks:
+  # The Fine Arts Department planted lawns and trees among the ruins.
+  - {name: Sukhothai Historical Park, from: 1978, area: *walled}
+
+# Trees through time (sukhothai/trees.py): `spread` is the square metres for each.
+groves:
+  - {name: Mango grove of the forest monks, kind: round, from: 1292, to: 1620, spread: 170, area: [[17.0190, 99.6838], [17.0190, 99.6905], [17.0140, 99.6905], [17.0140, 99.6838]]}
+  - {name: Sugar palms by the palace, kind: palm, from: 1292, to: 1500, spread: 120, area: [[17.0184, 99.7046], [17.0184, 99.7056], [17.0176, 99.7056], [17.0176, 99.7046]]}
+# Where bush and trees grew over the empty city, until the ruins were cleared.
+regrowth:
+  - {name: The walled city, from: 1584, to: 1960, spread: 420, area: *walled}
+  - {name: Temples in the north, from: 1584, to: 1970, spread: 520, area: [[17.0400, 99.6900], [17.0400, 99.7090], [17.0262, 99.7090], [17.0262, 99.6900]]}
+  - {name: Temples in the east, from: 1584, to: 1970, spread: 650, area: [[17.0240, 99.7142], [17.0230, 99.7250], [17.0130, 99.7250], [17.0125, 99.7140]]}
+  - {name: Temples in the south, from: 1584, to: 1970, spread: 650, area: [[17.0108, 99.7000], [17.0108, 99.7170], [16.9950, 99.7170], [16.9950, 99.7000]]}
+  - {name: Temples in the west, from: 1584, to: 1970, spread: 520, area: [[17.0240, 99.6800], [17.0240, 99.6935], [17.0110, 99.6938], [17.0110, 99.6800]]}
+
+walls:
+  # The banks of earth follow their remains. Their heights and widths are guesses, and so is when each was raised.
+  - {name: Inner rampart, from: 1250, to: 1584, width: 15, height: 5.5, surface: bank, osm: &inner [w56048979, w56048973, w1348438687, w1348438686, w1348438700]}
+  - {name: Inner rampart, from: 1584, to: now, width: 15, height: 3.2, surface: bank, osm: *inner}
+  - {name: Outer rampart, from: 1330, to: 1584, width: 11, height: 4.2, surface: bank, osm: &outer [w1348438693, w1348438695, w56048975, w56048977, w56048974, w1348438701],
+     # The north-eastern corner, which is gone. This line is a guess.
+     parts: [[[17.02568, 99.71178], [17.02540, 99.71295], [17.01980, 99.71300], [17.01900, 99.71300]]]}
+  - {name: Outer rampart, from: 1584, to: now, width: 11, height: 2.4, surface: bank, osm: *outer}
+  # The brick wall of Wat Mahathat, 200 metres on each side.
+  - {name: Wall of Wat Mahathat, from: 1345, to: 1793, width: 1.5, height: 2.2, surface: brick, points: &precinct [[17.01795, 99.70275], [17.01810, 99.70462], [17.01620, 99.70478], [17.01604, 99.70290], [17.01795, 99.70275]]}
+  - {name: Wall of Wat Mahathat, from: 1793, to: now, width: 1.5, height: 0.9, surface: brick, points: *precinct}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# The roads and lanes before today's (city/__init__.py streets). Only the gates and the roads that leave them are known. The lanes inside the
+# walls are estimates that follow the ponds and temples.
+streets:
+  - {name: Road from the northern gate, from: 1250, to: 1960, width: 8, surface: earth, points: [[17.0365, 99.7022], [17.0320, 99.7032], [17.0270, 99.7033], [17.0250, 99.7035], [17.0212, 99.7046], [17.0184, 99.7050]]}
+  - {name: Road from the eastern gate, from: 1250, to: 1960, width: 8, surface: earth, points: [[17.0184, 99.7050], [17.0187, 99.7080], [17.0186, 99.7126], [17.0184, 99.7175], [17.0180, 99.7240]]}
+  - {name: Road from the southern gate, from: 1250, to: 1960, width: 8, surface: earth, points: [[17.0184, 99.7050], [17.0152, 99.7052], [17.0121, 99.7060], [17.0071, 99.7064], [17.0030, 99.7078], [16.9985, 99.7078]]}
+  - {name: Road from the western gate, from: 1250, to: 1960, width: 8, surface: earth, points: [[17.0152, 99.7052], [17.0151, 99.7020], [17.0158, 99.6985], [17.0163, 99.6955], [17.0163, 99.6872], [17.0176, 99.6800], [17.0198, 99.6764], [17.0226, 99.6760]]}
+  - {name: Road to the Yom, from: 1250, to: 1960, width: 6, surface: earth, points: [[17.0180, 99.7240], [17.0158, 99.7400], [17.0135, 99.7600], [17.0125, 99.7830], [17.0110, 99.8000], [17.0094, 99.8165]]}
+  - {name: Way to the dam, from: 1292, to: 1960, width: 4, surface: earth, points: [[17.0121, 99.7060], [17.0106, 99.6950], [17.0072, 99.6870], [17.0040, 99.6800]]}
+  - {name: Lane along the rampart, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0239, 99.6961], [17.0246, 99.7033], [17.0247, 99.7108], [17.0190, 99.7117], [17.0132, 99.7120], [17.0128, 99.7061], [17.0125, 99.6967], [17.0160, 99.6962], [17.0239, 99.6961]]}
+  - {name: Lane in the north, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0234, 99.6961], [17.0235, 99.7035], [17.0236, 99.7113]]}
+  - {name: Lane in the north-west, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0243, 99.6990], [17.0214, 99.6988], [17.0182, 99.6986], [17.0158, 99.6985], [17.0127, 99.6988]]}
+  - {name: Lane north of the pond, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0208, 99.6962], [17.0214, 99.6988], [17.0214, 99.7043], [17.0206, 99.7075], [17.0206, 99.7115]]}
+  - {name: Lane in the east, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0246, 99.7076], [17.0206, 99.7075], [17.0187, 99.7078], [17.0153, 99.7081], [17.0130, 99.7082]]}
+  - {name: Lane in the south, from: 1300, to: 1793, width: 4, surface: earth, points: [[17.0146, 99.6963], [17.0148, 99.7012], [17.0151, 99.7052], [17.0153, 99.7081], [17.0155, 99.7118]]}
+  # The new town by the river.
+  - {name: River road of Thani, from: 1793, to: 1960, width: 6, surface: earth, points: [[17.0165, 99.8190], [17.0125, 99.8192], [17.0098, 99.8188], [17.0082, 99.8198], [17.0066, 99.8222], [17.0060, 99.8240]]}
+  - {name: Market street of Thani, from: 1793, to: 1960, width: 6, surface: earth, points: [[17.0098, 99.8188], [17.0101, 99.8220], [17.0104, 99.8250]]}
+  - {name: Lane on the west bank, from: 1793, to: 1960, width: 5, surface: earth, points: [[17.0145, 99.8158], [17.0094, 99.8163], [17.0050, 99.8170]]}
+
+# Names on the map.
+quarters:
+  - {name: Sukhodaya, at: [17.0310, 99.6985], kind: quarter, from: 1190, to: 1250}
+  - {name: Mueang Kao, at: [17.0222, 99.7090], kind: quarter, from: 1793, to: now}
+  - {name: Aranyik, at: [17.0205, 99.6745], kind: quarter, from: 1240, to: 1584}
+  - {name: Thani, at: [17.0088, 99.8195], kind: quarter, from: 1300, to: 1793}
+  - {name: Sukhothai Thani, at: [17.0075, 99.8205], kind: quarter, from: 1793, to: now}
+  - {name: Traphang Trakuan, at: [17.0202, 99.7003], kind: water, from: 1250, to: now}
+  - {name: Traphang Thong, at: [17.0170, 99.7096], kind: water, from: 1250, to: now}
+  - {name: Traphang Ngoen, at: [17.0168, 99.7011], kind: water, from: 1250, to: now}
+  - {name: Traphang So, at: [17.0222, 99.7064], kind: water, from: 1250, to: now}
+  - {name: Khlong Mae Ramphan, at: [17.0170, 99.7415], kind: water, from: 1100, to: now}
+  - {name: Khlong Sao Ho, at: [17.0090, 99.6900], kind: water, from: 1292, to: now}
+  - {name: Yom, at: [17.0040, 99.8193], kind: water, from: 1100, to: now}
+  - {name: Saritphong, at: [17.0022, 99.6757], kind: water, from: 1975, to: now}
+  - {name: Thung Thale Luang, at: [17.0560, 99.7930], kind: water, from: 2002, to: now}
+  - {name: Khao Phra Bat Yai, at: [16.9965, 99.6775], kind: hill, from: 1100, to: now}

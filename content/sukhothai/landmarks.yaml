@@ -1,0 +1,449 @@
+# The landmarks of Sukhothai, with the recipe each one is drawn from (web/src/city/landmarks.ts, sukhothai.ts and bangkok.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The places and outlines of what stands come from
+# OpenStreetMap: `osm` where its extract of January 2026 has the outline, and otherwise `at`, read from the map in December 2026.
+# Sizes in metres are published for the great temples only, in the articles named here. Heights without a figure in `text` or `built`
+# are guesses after the width, and so are the roofs, which are all gone.
+# Few temples have a year. One that is only dated to a century or a reign gets a year inside it, and one with no date at all a year
+# between 1300 and 1450, when most were founded; `built` says which. When the roofs fell is not known. Here those inside the walls
+# stand until 1793, when the town moved to Thani, and those outside until 1584, when King Naresuan led the people away. What the
+# Fine Arts Department put together again from 1953 on is drawn as it stands today.
+
+# Wat Mahathat and the palace
+- {id: mahathat-tower, name: Lotus-bud tower of Wat Mahathat, osm: w1230262156, turn: 82, rank: 1, evidence: standing,
+   shape: {kind: phum, side: 27, height: 29, ring: true, surface: worn},
+   phases: [[1250, 1345, whole, {kind: lankan, side: 14, height: 15}], [1345, 1793, whole, {kind: phum, side: 27, height: 29, ring: true, surface: white}], [1793, now, whole]],
+   built: "1345; the temple is older, but the plain stupa drawn here before that year is a guess", also: ["th:วัดมหาธาตุ_(จังหวัดสุโขทัย)"],
+   text: "The main tower of the royal temple ends in a closed lotus bud, a form that Sukhothai made its own. It was built for relics of the Buddha on a base 27 metres wide and stands 29 metres high, among eight smaller towers, four of them of Khmer form. Along its foot walk 168 disciples in stucco.", wiki: Sukhothai_Historical_Park}
+- {id: mahathat-wihan, name: Royal wihan of Wat Mahathat, at: [17.01694, 99.70405], turn: 82, rank: 2, evidence: excavated,
+   shape: {kind: wihan, width: 18, depth: 38, height: 19, rows: 4, buddha: 6.25, columns: laterite},
+   phases: [[1250, 1361, whole, {kind: wihan, width: 14, depth: 26, height: 14, rows: 4, buddha: 4, statue: brick, columns: laterite}], [1361, 1793, whole], [1793, 1801, ruin], [1801, now, ruin, {kind: wihan, width: 18, depth: 38, height: 19, rows: 4, columns: laterite}]],
+   built: "1361, when King Lithai had its Buddha cast; the size of the hall and the smaller hall before it are guesses",
+   text: "The hall before the great tower held a bronze Buddha 6.25 metres from knee to knee. King Rama I had it brought to Bangkok, where it is the main image of Wat Suthat. The columns of the hall are left.", wiki: "th:วัดมหาธาตุ_(จังหวัดสุโขทัย)", also: [Wat_Suthat, "th:พระศรีศากยมุนี"]}
+- {id: attharot-north, name: Northern Phra Attharot, at: [17.01707, 99.70370], turn: 82, rank: 3, evidence: standing,
+   shape: {kind: mondop, width: 9, depth: 9, height: 16, wall: 11, buddha: 9, posture: standing, statue: worn},
+   phases: [[1345, 1793, whole], [1793, now, ruin]],
+   built: "about 1345, with the tower",
+   text: "One of two standing Buddhas, 9 metres high, on both sides of the great tower. Each stood in a narrow shrine of brick, whose roof is gone.", wiki: Sukhothai_Historical_Park}
+- {id: attharot-south, name: Southern Phra Attharot, at: [17.01669, 99.70375], turn: 82, rank: 4, evidence: standing,
+   shape: {kind: mondop, width: 9, depth: 9, height: 16, wall: 11, buddha: 9, posture: standing, statue: worn},
+   phases: [[1345, 1793, whole], [1793, now, ruin]],
+   built: "about 1345, with the tower",
+   text: "The southern one of the two standing Buddhas beside the great tower.", wiki: Sukhothai_Historical_Park}
+- {id: mahathat-ubosot, name: Ordination hall of Wat Mahathat, at: [17.01742, 99.70376], turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 25, height: 14, rows: 4, buddha: 3.5},
+   phases: [[1380, 1793, whole], [1793, now, ruin]],
+   built: "14th century; the year is a guess",
+   text: "The base of the hall where monks were ordained lies north of the great tower. It measures 14 by 25 metres.", wiki: "th:วัดมหาธาตุ_(จังหวัดสุโขทัย)"}
+- {id: chedi-ha-yot, name: Chedi Ha Yot, osm: w242169144, turn: 82, rank: 3, evidence: standing,
+   shape: {kind: lankan, side: 17, height: 19.5, base: 0.45, tiers: 4, niches: true, surface: brick},
+   phases: [[1370, 1793, whole, {kind: lankan, side: 17, height: 19.5, base: 0.45, tiers: 4, niches: true}], [1793, now, whole]],
+   built: "14th century; the year is a guess",
+   text: "The largest of some 200 lesser stupas at Wat Mahathat stands south of the great tower. Its name means the stupa of five points; only one is drawn here. Its height is taken from that of a large bell-shaped stupa of the temple.", wiki: "th:วัดมหาธาตุ_(จังหวัดสุโขทัย)"}
+- {id: noen-prasat, name: Noen Prasat, osm: w242175279, turn: 82, rank: 2, evidence: inferred,
+   shape: {kind: wihan, width: 28, depth: 36, height: 17, base: 1.5, rows: 6, closed: true},
+   phases: [[1292, 1584, whole], [1584, now, floor]],
+   built: "13th or 14th century; the hall on it is a guess",
+   text: "A platform of brick east of Wat Mahathat, long taken for the site of the royal palace, whose grounds measured 200 by 200 metres. Here Prince Mongkut found the inscription of Ram Khamhaeng and a carved slab of stone, thought to be his throne, in 1833. The palace itself was of wood.", wiki: Sukhothai_Historical_Park, also: [Ram_Khamhaeng_Inscription]}
+
+# The other temples inside the walls
+- {id: si-sawai, name: Wat Si Sawai, at: [17.01383, 99.70220], turn: 171, rank: 1, evidence: standing,
+   shape: {kind: prangs, side: 7.5, height: 15, count: 3, gap: 9, surface: worn, hall: [12, 26], left: [0, 1, 2]},
+   phases: [[1200, 1350, whole, {kind: prangs, side: 7.5, height: 13, count: 3, gap: 9, surface: laterite}], [1350, 1793, whole, {kind: prangs, side: 7.5, height: 15, count: 3, gap: 9, surface: white, hall: [12, 26]}], [1793, now, ruin]],
+   built: "late 12th or early 13th century, before the kingdom; halls added in the 14th",
+   text: "Three towers of Khmer form, built for Hindu gods before the kingdom of Sukhothai. In the 14th century the temple became Buddhist and halls were added to the south. Crown Prince Vajiravudh found a statue of Shiva here in 1907.", wiki: Sukhothai_Historical_Park, also: ["th:วัดศรีสวาย"]}
+- {id: ta-pha-daeng, name: Ta Pha Daeng Shrine, at: [17.02138, 99.70333], turn: 82, rank: 2, evidence: standing,
+   shape: {kind: prangs, side: 10, height: 14, count: 1, gap: 0, surface: laterite, stump: 6},
+   phases: [[1200, 1584, whole], [1584, now, ruin]],
+   built: "between about 1177 and 1230, in the style of the Bayon",
+   text: "A tower of laterite for Hindu gods, counted as the oldest monument of Sukhothai. Its top has fallen. Parts of four stone statues of gods found here are in the museum.", wiki: "th:ศาลตาผาแดง", also: [Sukhothai_Historical_Park]}
+- {id: sa-si-chedi, name: Wat Sa Si, at: [17.01964, 99.70130], turn: 82, rank: 1, evidence: standing,
+   shape: {kind: lankan, side: 17.2, height: 24, base: 0.3, surface: worn},
+   phases: [[1390, 1793, whole, {kind: lankan, side: 17.2, height: 24, base: 0.3}], [1793, now, whole]],
+   built: "14th or 15th century; the year is a guess. Restored in 1953 to 1955, 1965 and 1982",
+   text: "A bell-shaped stupa of Sri Lankan form on an island in the largest pond of the city, Traphang Trakuan. Its base is 17.2 metres wide. Water around a hall stood for purity.", wiki: "th:วัดสระศรี", also: [Sukhothai_Historical_Park]}
+- {id: sa-si-wihan, name: Wihan of Wat Sa Si, at: [17.01968, 99.70156], turn: 82, rank: 3, evidence: excavated,
+   shape: {kind: wihan, width: 16, depth: 31, height: 15, rows: 4, buddha: 4.5, statue: white},
+   phases: [[1390, 1793, whole], [1793, now, ruin]],
+   built: "with the stupa", text: "The hall before the stupa measures 16 by 31 metres. Its columns and a seated Buddha of stucco are left.", wiki: "th:วัดสระศรี"}
+- {id: sa-si-ubosot, name: Ordination hall of Wat Sa Si, osm: w242167798, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 10, depth: 10, height: 9, rows: 4},
+   phases: [[1390, 1793, whole], [1793, now, ruin]],
+   built: "with the stupa", text: "The ordination hall, 10 metres square, stands on an island of its own, which a wooden bridge joined to the larger one.", wiki: "th:วัดสระศรี"}
+- {id: chana-songkhram, name: Wat Chana Songkhram, osm: w242167788, turn: 78, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 22, height: 22, base: 0.28, surface: worn},
+   phases: [[1390, 1793, whole, {kind: lankan, side: 22, height: 22, base: 0.28}], [1793, now, whole]],
+   built: "in the time of the kingdom; the year is a guess",
+   text: "A bell-shaped stupa among many small ones, north of Wat Mahathat. It is thought to be as old as Wat Sa Si and Wat Trakuan.", wiki: Sukhothai_Historical_Park}
+- {id: chana-songkhram-wihan, name: Hall of Wat Chana Songkhram, at: [17.01869, 99.70414], turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 15, depth: 27, height: 14, rows: 4},
+   phases: [[1390, 1793, whole], [1793, now, ruin]],
+   built: "with the stupa", text: "The base of the hall east of the stupa.", wiki: Sukhothai_Historical_Park}
+- {id: trakuan, name: Wat Trakuan, at: [17.02073, 99.70392], turn: 82, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 12, height: 17, base: 0.34, surface: worn},
+   phases: [[1405, 1793, whole, {kind: lankan, side: 12, height: 17, base: 0.34}], [1793, now, whole]],
+   built: "probably finished at the beginning of the 15th century",
+   text: "A bell-shaped stupa on three square steps, with an ordination hall east of it instead of the usual wihan. Vajiravudh took its name for the Khmer word for morning glory, which grows in the ponds.", wiki: Sukhothai_Historical_Park}
+- {id: trakuan-ubosot, name: Ordination hall of Wat Trakuan, at: [17.02077, 99.70418], turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 10, depth: 18, height: 10, rows: 2},
+   phases: [[1405, 1793, whole], [1793, now, ruin]],
+   built: "with the stupa", text: "Six columns and a small terrace are left of the hall. A bronze Buddha found here in the 1960s gave its name to a style of images.", wiki: Sukhothai_Historical_Park}
+- {id: wat-mai, name: Wat Mai, osm: w242167789, turn: 83, rank: 3, evidence: excavated,
+   shape: {kind: wihan, width: 24, depth: 36, height: 17, rows: 6, base: 1.6, columns: brick},
+   phases: [[1420, 1793, whole], [1793, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The large base of a hall with its columns, on the way from Wat Mahathat to the pond of Traphang So.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: son-khao, name: Wat Son Khao, osm: w242171930, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 13, height: 15, surface: brick},
+   phases: [[1400, 1793, whole, {kind: lankan, side: 13, height: 15}], [1793, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The broken stupa of a temple inside the northern gate.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: son-khao-wihan, name: Wihan of Wat Son Khao, osm: w242171927, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 21, height: 13, rows: 4},
+   phases: [[1400, 1793, whole], [1793, now, ruin]],
+   built: "with the stupa", text: "The base and columns of the hall before the stupa.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: sorasak, name: Wat Sorasak, osm: w242171929, turn: 85, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 11, height: 14, base: 0.36, elephants: 6, surface: worn},
+   phases: [[1412, 1793, whole, {kind: lankan, side: 11, height: 14, base: 0.36, elephants: 6}], [1793, now, whole]],
+   built: "1412, by an inscription found in 1955",
+   text: "Elephants carry this stupa by the northern gate. Its founder, Nai Inthara Sorasak, was probably an officer whom Ayutthaya had sent to watch over its interests in Sukhothai.", wiki: Sukhothai_Historical_Park}
+- {id: sorasak-wihan, name: Wihan of Wat Sorasak, at: [17.02301, 99.70480], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 9, depth: 16, height: 10, rows: 4},
+   phases: [[1412, 1793, whole], [1793, now, ruin]],
+   built: "1412", text: "The hall that the inscription of 1412 names beside the stupa.", wiki: Sukhothai_Historical_Park}
+- {id: traphang-so, name: Wat Traphang So, osm: w242167793, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 24, height: 13, rows: 4},
+   phases: [[1380, 1793, whole], [1793, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a temple on an island in the pond of Traphang So.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: kamphaeng-laeng, name: Wat Kamphaeng Laeng, osm: w243740396, turn: 74, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 20, depth: 30, height: 15, rows: 4},
+   phases: [[1380, 1793, whole], [1793, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a temple near the southern gate. Its name means wall of laterite.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: traphang-ngoen, name: Wat Traphang Ngoen, at: [17.01641, 99.69984], turn: 82, rank: 1, evidence: standing,
+   shape: {kind: phum, side: 8, height: 10, surface: worn},
+   phases: [[1345, 1793, whole, {kind: phum, side: 8, height: 10, surface: white}], [1793, now, whole]],
+   built: "probably 14th century, at about the time of Wat Mahathat",
+   text: "A lotus-bud tower 10 metres high by the Silver Pond, with a standing Buddha in a niche on each side.", wiki: Sukhothai_Historical_Park, also: ["th:วัดตระพังเงิน"]}
+- {id: traphang-ngoen-wihan, name: Wihan of Wat Traphang Ngoen, at: [17.01645, 99.70003], turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 12, depth: 22, height: 12, rows: 4, buddha: 3, statue: white},
+   phases: [[1345, 1793, whole], [1793, now, ruin]],
+   built: "with the tower", text: "Columns and a seated Buddha of stucco are left of the hall, which was probably open on its sides.", wiki: "th:วัดตระพังเงิน"}
+- {id: traphang-ngoen-ubosot, name: Ordination hall in the Silver Pond, osm: w242169234, turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 13, depth: 19, height: 12, rows: 4},
+   phases: [[1345, 1793, whole], [1793, now, ruin]],
+   built: "with the tower", text: "The ordination hall stood on an island, cut off from the rest of the temple by water to show its purity.", wiki: Sukhothai_Historical_Park}
+- {id: traphang-thong-chedi, name: Wat Traphang Thong, osm: w242167794, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: lankan, side: 16, height: 24, base: 0.36, surface: worn},
+   phases: [[1359, 1793, whole, {kind: lankan, side: 16, height: 24, base: 0.36}], [1793, now, whole]],
+   built: "founded about 1283 by the temple's own account; repaired by King Lithai",
+   text: "The only temple of the old city where monks still live, on an island in the Golden Pond. Its stupa is 16 metres wide and 24 high. King Lithai had a footprint of the Buddha carved in 1359, which came here from the hill Khao Phra Bat Yai in 1930.", wiki: "th:วัดตระพังทอง", also: [Sukhothai_Historical_Park]}
+- {id: traphang-thong-ubosot, name: Ordination hall of Wat Traphang Thong, osm: w242167795, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 8.3, depth: 15, height: 12, tiers: 2, roof: orange},
+   phases: [[1359, 1793, whole, {kind: wihan, width: 8.3, depth: 15, height: 10, rows: 2}], [1793, 1917, ruin, {kind: wihan, width: 8.3, depth: 15, height: 10, rows: 2}], [1917, 2007, whole, {kind: ubosot, width: 8.3, depth: 15, height: 10, tiers: 1, roof: grey}], [2007, now, whole]],
+   built: "a governor of Sukhothai built a hall here in 1917, though the temple gives about 1907; the hall of today is of 2007",
+   text: "The hall stands west of the stupa on the island and measures 8.3 by 15 metres.", wiki: "th:วัดตระพังทอง", also: [Sukhothai_Historical_Park]}
+- {id: traphang-thong-mondop, name: Mondop of the Footprint, osm: w242167796, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: mondop, width: 11, depth: 11, height: 15, wall: 5},
+   phases: [[1930, now, whole]],
+   built: "after 1930; the year of the building is a guess", text: "A modern shrine for the footprint of the Buddha that King Lithai had carved in dark grey stone in 1359.", wiki: Sukhothai_Historical_Park, also: ["th:วัดตระพังทอง"]}
+- {id: san-luang-gate, name: San Luang Gate, at: [17.02514, 99.70347], turn: 354, rank: 3, evidence: excavated,
+   shape: {kind: pratu, width: 34, depth: 16, height: 11, passage: 7},
+   phases: [[1250, 1584, whole], [1584, now, ruin]],
+   built: "13th century; the watch house is a guess", text: "The northern gate. Each side of the city has one gate in its middle, with an outwork of earth before it.", wiki: Sukhothai_Historical_Park}
+- {id: namo-gate, name: Namo Gate, at: [17.01215, 99.70598], turn: 176, rank: 3, evidence: excavated,
+   shape: {kind: pratu, width: 34, depth: 16, height: 11, passage: 7},
+   phases: [[1250, 1584, whole], [1584, now, ruin]],
+   built: "13th century; the watch house is a guess", text: "The southern gate, on the way to Wat Chetuphon.", wiki: Sukhothai_Historical_Park}
+- {id: kamphaeng-hak-gate, name: Kamphaeng Hak Gate, at: [17.01862, 99.71262], turn: 88, rank: 3, evidence: excavated,
+   shape: {kind: pratu, width: 34, depth: 16, height: 11, passage: 7},
+   phases: [[1250, 1584, whole], [1584, now, ruin]],
+   built: "13th century; the watch house is a guess", text: "The eastern gate, by the Golden Pond. The road to new Sukhothai leaves the old city here.", wiki: Sukhothai_Historical_Park}
+- {id: o-gate, name: O Gate, at: [17.01634, 99.69545], turn: 266, rank: 3, evidence: excavated,
+   shape: {kind: pratu, width: 34, depth: 16, height: 11, passage: 7},
+   phases: [[1250, 1584, whole], [1584, now, ruin]],
+   built: "13th century; the watch house is a guess", text: "The western gate, on the way to the temples of the forest monks.", wiki: Sukhothai_Historical_Park}
+- {id: city-pillar, name: City Pillar Shrine, at: [17.01809, 99.70386], turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: mondop, width: 5, depth: 5, height: 8, wall: 4},
+   phases: [[1300, 1793, whole], [1793, now, floor]],
+   built: "no date is published; the year is a guess", text: "The base of a small shrine by the road north of Wat Mahathat, taken for that of the city's pillar.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: king-monument, name: King Ram Khamhaeng Monument, osm: w242167786, turn: 176, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 7}, phases: [[1983, now, whole]],
+   built: "late 20th century; the year is a guess", text: "A seated statue of the king beside whose name the oldest Thai inscription stands. Reliefs around it show scenes of his life.", wiki: Ram_Khamhaeng_Inscription}
+- {id: museum, name: Ramkhamhaeng National Museum, osm: w242169230, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 42, depth: 26, height: 14, tiers: 2, roof: orange},
+   phases: [[1963, now, whole]],
+   built: "1960 to 1963; opened on 25 January 1964",
+   text: "The finds from Sukhothai and the towns around it, among them more than 2,000 objects that the abbot of Wat Ratchathani gave.", wiki: "th:พิพิธภัณฑสถานแห่งชาติ_รามคำแหง", also: [Sukhothai_Historical_Park]}
+- {id: lai-sue-thai, name: Lai Sue Thai Memorial Building, osm: w242169235, turn: 88, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 44, depth: 18, height: 12, tiers: 2, roof: orange},
+   phases: [[1983, now, whole]],
+   built: "1983; opened on 17 November", text: "The second building of the museum, put up for the 700 years of the Thai script.", wiki: "th:พิพิธภัณฑสถานแห่งชาติ_รามคำแหง"}
+
+# North of the walls
+- {id: phai-luang, name: Wat Phra Phai Luang, at: [17.02921, 99.69928], turn: 94, rank: 1, evidence: standing,
+   shape: {kind: prangs, side: 9, height: 17, count: 3, gap: 13, surface: worn, left: [0]},
+   phases: [[1190, 1350, whole, {kind: prangs, side: 9, height: 17, count: 3, gap: 13, surface: laterite}], [1350, 1584, whole, {kind: prangs, side: 9, height: 17, count: 3, gap: 13, surface: white}], [1584, now, ruin]],
+   built: "late 12th century, under King Jayavarman VII of Angkor",
+   text: "The centre of the town before the kingdom: three towers of laterite inside a double moat, of which the outer is some 600 metres long. Only the northern one still stands high. In the 14th century it was covered in stucco, whose leaves and frames became a pattern of Thai art.", wiki: Sukhothai_Historical_Park, also: ["th:วัดพระพายหลวง"]}
+- {id: phai-luang-wihan, name: Wihan of Wat Phra Phai Luang, at: [17.02919, 99.69957], turn: 94, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 15, depth: 28, height: 14, rows: 4},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "late 14th century", text: "A hall added when the temple had become Buddhist. Its columns are left.", wiki: Sukhothai_Historical_Park}
+- {id: phai-luang-mondop, name: Mondop of Wat Phra Phai Luang, at: [17.02915, 99.70012], turn: 94, rank: 3, evidence: excavated,
+   shape: {kind: mondop, width: 14, depth: 14, height: 15, wall: 8, four: true, statue: worn},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "late 14th century; its form is a guess after that of Wat Chetuphon", text: "The remains of a square shrine of the 14th century in front of the towers.", wiki: Sukhothai_Historical_Park}
+- {id: si-chum, name: Wat Si Chum, osm: w242172353, turn: 74, rank: 1, evidence: standing,
+   shape: {kind: mondop, width: 32, depth: 32, height: 27, wall: 15, buddha: 11, statue: white},
+   phases: [[1380, 1584, whole], [1584, 1954, ruin, {kind: mondop, width: 32, depth: 32, height: 27, wall: 15, buddha: 11, statue: brick}], [1954, now, ruin]],
+   built: "late 14th century under King Thammaracha II, or earlier under Ram Khamhaeng; restored from 1953",
+   text: "Through a tall slit in a wall 15 metres high looks a seated Buddha 11 metres wide, Phra Achana. A stair inside the wall holds more than 50 slabs of slate with scenes from the lives of the Buddha, the oldest Thai drawings. The roof is gone.", wiki: Sukhothai_Historical_Park, also: ["th:วัดศรีชุม_(จังหวัดสุโขทัย)"]}
+- {id: si-chum-wihan, name: Wihan of Wat Si Chum, osm: w392863496, turn: 74, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 21, height: 13, rows: 4},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "with the great shrine", text: "Pieces of columns and the bases of three images are left of the hall in front of the shrine.", wiki: Sukhothai_Historical_Park}
+- {id: si-chum-small, name: Small mondop of Wat Si Chum, osm: w392863498, turn: 74, rank: 4, evidence: excavated,
+   shape: {kind: mondop, width: 7, depth: 7, height: 9, wall: 5, buddha: 2.4, porch: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "14th century; the year is a guess", text: "A smaller shrine with a Buddha north of the great one.", wiki: Sukhothai_Historical_Park}
+- {id: kilns-north, name: Thuriang kilns, at: [17.03262, 99.69860], turn: 184, rank: 2, evidence: excavated,
+   shape: {kind: kilns, count: 25, spacing: 6.5, length: 4.5},
+   phases: [[1300, 1450, whole], [1450, now, ruin]],
+   built: "perhaps from the late 13th century; the year they stopped is a guess",
+   text: "Potters fired bowls and jars with a grey-yellow glaze and black flowers, fish and whirling circles in vaulted kilns of brick, 4.5 metres long. The remains of 37 lie north of the moat of Wat Phra Phai Luang, of which 25 are drawn here in one row and 12 in another.", wiki: Sukhothai_Historical_Park, also: [Sangkhalok_ceramic_ware]}
+- {id: kilns-north-second, name: Thuriang kilns by Wat Tao Thuriang, at: [17.03235, 99.70045], turn: 184, rank: 4, evidence: excavated,
+   shape: {kind: kilns, count: 12, spacing: 6.5, length: 4.5},
+   phases: [[1320, 1450, whole], [1450, now, ruin]],
+   built: "perhaps from the late 13th century", text: "The second row of the kilns north of the moat. Where each stood is a guess.", wiki: Sukhothai_Historical_Park}
+- {id: kilns-south, name: Kilns by the city wall, at: [17.02625, 99.69905], turn: 4, rank: 4, evidence: excavated,
+   shape: {kind: kilns, count: 9, spacing: 6.5, length: 4.5},
+   phases: [[1320, 1450, whole], [1450, now, ruin]],
+   built: "perhaps from the late 13th century", text: "Nine kilns lay south of the moat of Wat Phra Phai Luang, near the city wall. Their exact places are a guess.", wiki: Sukhothai_Historical_Park}
+- {id: kilns-east, name: Eastern kilns, at: [17.03090, 99.70320], turn: 94, rank: 4, evidence: excavated,
+   shape: {kind: kilns, count: 3, spacing: 6.5, length: 4.5},
+   phases: [[1320, 1450, whole], [1450, now, ruin]],
+   built: "perhaps from the late 13th century", text: "Three kilns lay east of the moat of Wat Phra Phai Luang. Their exact places are a guess.", wiki: Sukhothai_Historical_Park}
+- {id: mae-chon, name: Wat Mae Chon, osm: w243732344, turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 16, depth: 32, height: 14, rows: 4, buddha: 3.4},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a temple outside the northern gate.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: traphang-pan, name: Wat Traphang Pan, osm: w393192646, turn: 83, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 11, depth: 22, height: 11, rows: 4},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a hall outside the northern gate.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: nong-prue, name: Wat Nong Prue, osm: w1347921518, turn: 89, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 11, depth: 21, height: 11, rows: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a hall between the city wall and Wat Phra Phai Luang.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: sangkhawat, name: Wat Sangkhawat, at: [17.03614, 99.70079], turn: 88, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 11, height: 13, surface: brick},
+   phases: [[1380, 1584, whole, {kind: lankan, side: 11, height: 13}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "A ruined temple north of the kilns.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+
+# East of the walls
+- {id: chang-lom, name: Wat Chang Lom, osm: w1348652741, turn: 81, rank: 1, evidence: standing,
+   shape: {kind: lankan, side: 18, height: 22, base: 0.3, elephants: 8, gallery: 32, surface: worn},
+   phases: [[1384, 1584, whole, {kind: lankan, side: 18, height: 22, base: 0.3, elephants: 8, gallery: 32}], [1584, now, whole]],
+   built: "14th century; the year is a guess",
+   text: "The front halves of 32 elephants stand out of the base of this bell-shaped stupa, 18 metres wide. A square gallery of columns ran around it, and a moat around the temple.", wiki: Sukhothai_Historical_Park}
+- {id: chang-lom-wihan, name: Wihan of Wat Chang Lom, osm: w1348652742, turn: 81, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 16, depth: 26, height: 14, rows: 4, buddha: 3.4},
+   phases: [[1384, 1584, whole], [1584, now, ruin]],
+   built: "with the stupa", text: "Round and square columns of laterite and a Buddha are left of the hall east of the stupa.", wiki: Sukhothai_Historical_Park}
+- {id: chedi-sung, name: Wat Chedi Sung, osm: w1348652744, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 14, height: 33, base: 0.52, tiers: 5, surface: worn},
+   phases: [[1420, 1584, whole, {kind: lankan, side: 14, height: 33, base: 0.52, tiers: 5}], [1584, now, whole]],
+   built: "probably 15th century", text: "The high stupa: a slim bell on a tall base 14 metres wide. It is 33 metres high to its point and almost whole. A moat ran around the temple.", wiki: "th:วัดเจดีย์สูง"}
+- {id: traphang-thong-lang, name: Wat Traphang Thong Lang, osm: w248363528, turn: 88, rank: 2, evidence: excavated,
+   shape: {kind: mondop, width: 11, depth: 11, height: 16, wall: 8, buddha: 3},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "no date is published here; the year is a guess", text: "A square shrine of brick east of the city, in the pond that gave it its name.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: chedi-yot-hak, name: Wat Chedi Yot Hak, at: [17.01788, 99.72129], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 11, height: 15, surface: brick},
+   phases: [[1420, 1584, whole, {kind: lankan, side: 11, height: 15}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "Its name means the temple of the stupa with the broken point.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: mum-langka, name: Wat Mum Langka, osm: w1348652762, turn: 87, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 13, depth: 23, height: 12, rows: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a temple inside its own square moat, south-east of the city.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+
+# South of the walls
+- {id: asokaram, name: Wat Asokaram, osm: w1348652766, turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: lankan, side: 16, height: 18, base: 0.6, tiers: 5, surface: brick},
+   phases: [[1399, 1584, whole, {kind: lankan, side: 16, height: 18, base: 0.6, tiers: 5}], [1584, now, ruin]],
+   built: "1399, by an inscription that treasure hunters dug up in 1958",
+   text: "The widow of a king founded this temple, whose stupa stood on five steps like a pyramid. Its name was forgotten, and people called it Wat Salat Dai after the spurge that covered it.", wiki: Sukhothai_Historical_Park}
+- {id: asokaram-wihan, name: Wihan of Wat Asokaram, osm: w1348652765, turn: 80, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 15, depth: 27, height: 14, rows: 4},
+   phases: [[1399, 1584, whole], [1584, now, ruin]],
+   built: "1399", text: "The hall before the stupa.", wiki: Sukhothai_Historical_Park}
+- {id: phrong-men, name: Wat Phrong Men, osm: w1348652763, turn: 76, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 13, depth: 21, height: 12, rows: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a hall, with that of a stupa behind it.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: wihan-thong, name: Wat Wihan Thong, osm: w1348652774, turn: 72, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 16, height: 19, surface: brick},
+   phases: [[1400, 1584, whole, {kind: lankan, side: 16, height: 19}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The stump of a stupa in a moat of its own.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: wihan-thong-wihan, name: Wihan of Wat Wihan Thong, osm: w1348652773, turn: 72, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 13, depth: 17, height: 12, rows: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "with the stupa", text: "The hall before the stupa.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: si-phichit, name: Wat Si Phichit Kirati Kanlayaram, osm: w1348652782, turn: 71, rank: 3, evidence: excavated,
+   shape: {kind: lankan, side: 17, height: 23, base: 0.42, tiers: 4, niches: true, surface: brick},
+   phases: [[1400, 1584, whole, {kind: lankan, side: 17, height: 23, base: 0.42, tiers: 4, niches: true}], [1584, now, ruin]],
+   built: "1400, by an inscription of 1404",
+   text: "The king's mother and her son asked a monk from Kamphaeng Phet to build this temple. The base of the stupa is 17 metres wide. A cutting of the sacred fig tree was planted here in 1403. A moat 15 metres wide surrounds it.", wiki: "th:วัดศรีพิจิตรกิรติกัลยาราม"}
+- {id: si-phichit-wihan, name: Wihan of Wat Si Phichit, osm: w1348652783, turn: 71, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 12, depth: 23, height: 12, rows: 4},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "with the stupa", text: "The base of the hall measures 12 by 23 metres.", wiki: "th:วัดศรีพิจิตรกิรติกัลยาราม"}
+- {id: ton-chan, name: Wat Ton Chan, at: [17.00302, 99.70985], turn: 76, rank: 3, evidence: excavated,
+   shape: {kind: lankan, side: 14, height: 18, niches: true, surface: brick},
+   phases: [[1390, 1584, whole, {kind: lankan, side: 14, height: 18, niches: true}], [1584, now, ruin]],
+   built: "in the time of the kingdom; the year is a guess", text: "A large stupa of brick with a niche for a Buddha on each side. Many small votive images were found in it.", wiki: "th:วัดต้นจันทร์"}
+- {id: kon-laeng, name: Wat Kon Laeng, at: [17.00712, 99.70601], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 13, height: 14, base: 0.6, tiers: 5, surface: laterite},
+   phases: [[1300, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a stepped base on the road south to Wat Chetuphon. Its name means lumps of laterite.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: chetuphon, name: Wat Chetuphon, at: [16.99785, 99.70672], turn: 76, rank: 1, evidence: standing,
+   shape: {kind: mondop, width: 22, depth: 22, height: 19, wall: 10, four: true, statue: worn},
+   phases: [[1400, 1584, whole], [1584, now, ruin]],
+   built: "before 1412; restored in 1970 to 1972",
+   text: "On the four sides of a tall shrine of brick the Buddha walks, sits, stands and lies down. The walking one, to the east, is among the finest images of Sukhothai. A moat and walls with posts of slate surround the temple.", wiki: Sukhothai_Historical_Park}
+- {id: chetuphon-small, name: Phra Si Ariya, at: [16.99781, 99.70640], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: mondop, width: 9, depth: 9, height: 12, wall: 7, buddha: 3},
+   phases: [[1410, 1584, whole], [1584, now, ruin]],
+   built: "15th century; the year is a guess", text: "A smaller shrine west of the great one holds a Buddha that people call Phra Si Ariya, the Buddha to come. Black flowers are painted on its walls.", wiki: Sukhothai_Historical_Park}
+- {id: chetuphon-ubosot, name: Ordination hall of Wat Chetuphon, osm: w1348202643, turn: 80, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 20, height: 12, rows: 4},
+   phases: [[1410, 1584, whole], [1584, now, ruin]],
+   built: "15th century; the year is a guess", text: "The hall lies on a low mound some 100 metres south of the moat, between two sets of boundary stones.", wiki: Sukhothai_Historical_Park}
+- {id: chedi-si-hong, name: Wat Chedi Si Hong, at: [16.99745, 99.70850], turn: 82, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 16, height: 22, base: 0.42, tiers: 3, surface: worn},
+   phases: [[1380, 1584, whole, {kind: lankan, side: 16, height: 22, base: 0.42, tiers: 3}], [1584, now, ruin]],
+   built: "late 14th century, though the Thai article says about the 15th; restored in 1963 and 1970 to 1971",
+   text: "Around the base of this stupa stand figures in stucco with vases of flowers, between lions and elephants. Their clothes and jewels show the fashion of the kingdom.", wiki: Sukhothai_Historical_Park, also: ["th:วัดเจดีย์สี่ห้อง"]}
+- {id: chedi-si-hong-wihan, name: Wihan of Wat Chedi Si Hong, at: [16.99749, 99.70874], turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 19, depth: 25, height: 14, rows: 4, buddha: 4, statue: brick},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "with the stupa", text: "Round columns of laterite and the legs of a great seated Buddha are left of the hall, 19 by 25 metres.", wiki: Sukhothai_Historical_Park}
+
+# The hills in the west, where the forest monks lived
+- {id: saphan-hin, name: Wat Saphan Hin, at: [17.02317, 99.67514], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: wihan, width: 15, depth: 24, height: 19, rows: 4, buddha: 12.5, posture: standing, statue: worn},
+   phases: [[1294, 1584, whole], [1584, now, ruin]],
+   built: "late 13th century, under King Ram Khamhaeng", base: low,
+   text: "The temple of the stone bridge stands on a hill, named after the path of slate that climbs to it. A Buddha 12.5 metres high raises his hand over the plain. The king is said to have built it for a learned monk from Nakhon Si Thammarat.", wiki: Sukhothai_Historical_Park, also: ["th:วัดตะพานหิน"]}
+- {id: aranyik, name: Wat Aranyik, at: [17.02004, 99.67310], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: wihan, width: 8, depth: 14, height: 10, base: 1.8, rows: 2, closed: true},
+   phases: [[1240, 1584, whole], [1584, now, ruin]],
+   built: "beginning of the 13th century by the article; the year is a guess", text: "The forest monastery: a small ordination hall on a high base of stone, with cells of stone where monks may have lived, among the trees.", wiki: Sukhothai_Historical_Park}
+- {id: chang-rop, name: Wat Chang Rop, at: [17.01870, 99.67347], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: lankan, side: 18, height: 20, base: 0.34, elephants: 6, surface: brick},
+   phases: [[1340, 1584, whole, {kind: lankan, side: 18, height: 20, base: 0.34, elephants: 6}], [1584, now, ruin]],
+   built: "14th century; the year is a guess", text: "The stupa of a forest monastery with 24 elephants in niches around its base, perhaps the first of Sri Lankan form in Sukhothai.", wiki: Sukhothai_Historical_Park}
+- {id: chang-rop-wihan, name: Wihan of Wat Chang Rop, at: [17.01870, 99.67372], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 10, depth: 18, height: 10, rows: 4},
+   phases: [[1340, 1584, whole], [1584, now, ruin]],
+   built: "with the stupa", text: "Columns of laterite are left of the small hall before the stupa.", wiki: Sukhothai_Historical_Park}
+- {id: chedi-ngam, name: Wat Chedi Ngam, at: [17.01422, 99.67016], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: lankan, side: 24, height: 25, base: 0.4, niches: true, surface: worn},
+   phases: [[1370, 1584, whole, {kind: lankan, side: 24, height: 25, base: 0.4, niches: true}], [1584, now, whole]],
+   built: "14th century; the year is a guess", text: "The beautiful stupa can be seen from afar on its slope. It stands on a base 24 metres wide with a niche for a Buddha on each side.", wiki: Sukhothai_Historical_Park}
+- {id: phra-bat-noi, name: Wat Khao Phra Bat Noi, at: [17.01889, 99.67107], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 13, height: 16, niches: true, surface: brick},
+   phases: [[1370, 1584, whole, {kind: lankan, side: 13, height: 16, niches: true}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a stupa on the hill of the small footprint.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: phra-bat-yai, name: Wat Khao Phra Bat Yai, at: [16.99596, 99.67827], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: mondop, width: 9, depth: 9, height: 12, wall: 5},
+   phases: [[1359, 1584, whole], [1584, now, floor]],
+   built: "1359, when King Lithai had the footprint carved; the shrine is a guess", text: "On this hill south of the dam lay the footprint of the Buddha that King Lithai had carved in 1359. It was moved to Wat Traphang Thong in 1930.", wiki: "th:วัดตระพังทอง", also: [Sukhothai_Historical_Park]}
+- {id: tham-hip, name: Wat Tham Hip Bon, osm: w392841475, turn: 80, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 11, depth: 16, height: 10, rows: 2},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a forest monastery on the hillside.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: mangkon, name: Wat Mangkon, at: [17.01361, 99.67720], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: lankan, side: 11, height: 14, surface: brick},
+   phases: [[1380, 1584, whole, {kind: lankan, side: 11, height: 14}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The dragon temple: a ruined stupa and a hall inside a low wall some 48 metres long on each side.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: phra-yuen, name: Wat Phra Yuen, at: [17.01163, 99.67872], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: mondop, width: 8, depth: 8, height: 12, wall: 7.5, buddha: 6, posture: standing, statue: worn},
+   phases: [[1380, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "Its name means the temple of the standing Buddha.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: thap-kao, name: Wat Thap Kao, osm: w243734338, turn: 71, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 16, depth: 21, height: 12, rows: 4},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The base of a hall between the hills and the city.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: chang-phueak, name: Wat Traphang Chang Phueak, at: [17.01871, 99.67959], turn: 85, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 11, depth: 18, height: 11, rows: 4},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a temple between the city and the hills. Its name means the pond of the white elephant.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: pa-mamuang, name: Wat Pa Mamuang, at: [17.01668, 99.68669], turn: 85, rank: 2, evidence: excavated,
+   shape: {kind: wihan, width: 14, depth: 25, height: 13, rows: 4},
+   phases: [[1341, 1584, whole], [1584, now, ruin]],
+   built: "before 1341; enlarged by King Lithai in 1361",
+   text: "The monastery in the mango grove. King Loe Thai lodged a monk from Sri Lanka here in 1341, and King Lithai became a monk here for a time on 23 November 1361.", wiki: Sukhothai_Historical_Park}
+- {id: ho-thewalai, name: Ho Thewalai Maha Kaset, osm: w242172360, turn: 86, rank: 2, evidence: excavated,
+   shape: {kind: mondop, width: 16, depth: 16, height: 19, wall: 9, porch: 5},
+   phases: [[1341, 1584, whole], [1584, now, ruin]],
+   built: "14th century", text: "A shrine for Hindu gods beside the Buddhist monastery, since the court kept its Brahmin rites. King Lithai had great bronze statues of Shiva and Vishnu made, which are in the National Museum in Bangkok.", wiki: Sukhothai_Historical_Park}
+- {id: tuek, name: Wat Tuek, at: [17.01537, 99.68744], turn: 88, rank: 3, evidence: standing,
+   shape: {kind: mondop, width: 8, depth: 8, height: 11, wall: 6.5, buddha: 2.8, porch: 3, statue: brick},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "in the time of the kingdom; the year is a guess. Restored in 1970 to 1971", text: "A shrine 8 metres wide, like that of Wat Si Chum but much smaller. Old photographs show scenes from the life of the Buddha in stucco on its walls.", wiki: Sukhothai_Historical_Park}
+- {id: tuek-wihan, name: Wihan of Wat Tuek, at: [17.01539, 99.68764], turn: 88, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 10, depth: 14, height: 9, rows: 4, buddha: 2.2, statue: laterite},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "with the shrine", text: "The hall measures 10 by 14 metres. Some columns and a worn Buddha of laterite are left.", wiki: Sukhothai_Historical_Park}
+- {id: nong-taku, name: Wat Nong Taku, osm: w392860147, turn: 82, rank: 4, evidence: excavated,
+   shape: {kind: wihan, width: 16, depth: 36, height: 14, rows: 4},
+   phases: [[1390, 1584, whole], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The long base of a temple outside the western gate.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: pa-lan, name: Wat Pa Lan, at: [17.01806, 99.68603], turn: 81, rank: 4, evidence: excavated,
+   shape: {kind: lankan, side: 10, height: 13, surface: brick},
+   phases: [[1390, 1584, whole, {kind: lankan, side: 10, height: 13}], [1584, now, ruin]],
+   built: "no date is published; the year is a guess", text: "The remains of a temple inside a wall, north of Wat Pa Mamuang.", wiki: "th:อุทยานประวัติศาสตร์สุโขทัย"}
+- {id: saritphong, name: Saritphong Dam, at: [17.00285, 99.67805], turn: 80, rank: 1, evidence: standing,
+   shape: {kind: earthwork, form: ridge, width: 440, depth: 34, height: 9},
+   phases: [[1292, 1975, whole, {kind: earthwork, form: ridge, width: 440, depth: 12, height: 2}], [1975, now, whole]],
+   built: "13th or 14th century. The high dam of today was built by the Irrigation Department; its year, 1975, is a guess",
+   text: "A bank of earth between two hills caught the streams of the western mountains. A canal, Khlong Sao Ho, led the water to the city's moats and ponds. The old bank was only 1 to 2 metres high, so it may have turned the water into the canal and not held it in a lake, as today's dam beside it does. It is also called Thamnop Phra Ruang.", wiki: Sukhothai_Historical_Park, also: ["th:สรีดภงส์"]}
+
+# New Sukhothai on the Yom
+- {id: ratchathani, name: Wat Ratchathani, at: [17.00985, 99.81815], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 13, depth: 28, height: 17, tiers: 3, roof: orange},
+   phases: [[1800, 1968, whole, {kind: ubosot, width: 12, depth: 24, height: 13, tiers: 2, roof: grey}], [1968, 1972, ruin, {kind: ubosot, width: 12, depth: 24, height: 13, tiers: 2, roof: grey}], [1972, now, whole]],
+   built: "said to go back to the old kingdom; the old hall burned in 1968, and the year of the new one is a guess",
+   text: "The main temple of new Sukhothai, once called Wat Tha Ni after the ferry landing beside it. Its abbot gathered the finds that became the national museum. The ordination hall burned with the market in 1968, and its ruin still stands.", wiki: "th:วัดราชธานี", also: ["th:สุโขทัยระทม"]}
+- {id: khuha-suwan, name: Wat Khuha Suwan, at: [17.00982, 99.81627], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: ubosot, width: 13, depth: 28, height: 16, tiers: 3, roof: orange},
+   phases: [[1377, 1899, whole, {kind: wihan, width: 9, depth: 16, height: 10, rows: 2}], [1899, now, whole]],
+   built: "about 1377 by its own account; the hall under Governor Phraya Ranachai, about 1899",
+   text: "A temple on the west bank of the Yom, across from Wat Ratchathani. It keeps a walking Buddha of bronze 1.8 metres high, in the style of old Sukhothai.", wiki: "th:วัดคูหาสุวรรณ"}
+- {id: thai-chumphon, name: Wat Thai Chumphon, at: [17.01603, 99.81972], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: ubosot, width: 12, depth: 26, height: 15, tiers: 2, roof: orange},
+   phases: [[1899, now, whole]],
+   built: "it stood by about 1899, when the governor gave it a hall", text: "A temple in the north of the new town.", wiki: "th:วัดคูหาสุวรรณ"}
+- {id: clock-tower, name: Sukhothai Clock Tower, at: [17.01008, 99.81989], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: clock, side: 4, height: 14}, phases: [[1970, now, whole]],
+   built: "the year is a guess", text: "The clock tower marks the crossing of highways 12 and 101 in the middle of the new town.", wiki: "th:เทศบาลเมืองสุโขทัยธานี"}
+- {id: market-one, name: Municipal market, osm: w356187498, turn: 27, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[1970, now, whole]],
+   built: "after the fire of 1968; the year is a guess", text: "The market of new Sukhothai. The one before it burned on 11 March 1968 with the houses around it, which a Thai song mourns.", wiki: "th:สุโขทัยระทม"}
+- {id: market-two, name: Second municipal market, osm: w356187499, turn: 22, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[1972, now, whole]],
+   built: "after the fire of 1968; the year is a guess", text: "The second hall of the market.", wiki: "th:สุโขทัยระทม"}
+- {id: mae-ya, name: Phra Mae Ya Shrine, osm: w719579209, turn: 113, rank: 2, evidence: standing,
+   shape: {kind: ubosot, width: 11, depth: 17, height: 13, tiers: 2, roof: orange}, phases: [[1953, 1996, whole, {kind: ubosot, width: 8, depth: 11, height: 9, tiers: 2, roof: orange}], [1998, now, whole]],
+   built: "built from 1994 to 1998, in place of a shrine of 1953 whose shape is a guess", text: "The shrine of the province's guardian, a statue of slate 52 inches high with a tall crown and jewels. Many take her for the mother of Ram Khamhaeng. The statue stood under a cliff in the hills to the south until 1917.", wiki: "th:พระแม่ย่า"}
+- {id: provincial-hall, name: Sukhothai Provincial Hall, at: [17.00587, 99.82650], turn: 293, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 18, height: 14, style: plaster, roof: hip}, phases: [[1953, now, whole]],
+   built: "there was a hall here by 1953; its shape is a guess", text: "The seat of the province, opposite the shrine of Phra Mae Ya.", wiki: "th:พระแม่ย่า"}
+- {id: municipality, name: Sukhothai Thani Municipality Office, osm: w446616229, turn: 97, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat}, phases: [[1958, now, whole]],
+   built: "the municipality dates from 1938 and its office from 1958", text: "The office of the town, which covers 3.5 square kilometres on both banks of the Yom.", wiki: "th:เทศบาลเมืองสุโขทัยธานี"}
+- {id: thale-luang, name: Phra Phuttha Rattana Siri Sukhothai, osm: w420267023, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: mondop, width: 11, depth: 11, height: 20, wall: 7, porch: 0},
+   phases: [[2008, now, whole]],
+   built: "after 2003; the year is a guess", text: "On a heart-shaped island in the lake of Thung Thale Luang stands a shrine for a Buddha of the old kingdom, which was found in the Yom in 2003. The lake holds flood water for the dry season.", wiki: "th:ทุ่งทะเลหลวง"}
+- {id: sangkhalok-museum, name: Sangkhalok Museum, at: [17.01243, 99.83550], turn: 129, rank: 4, evidence: standing,
+   shape: {kind: block, width: 36, depth: 30, height: 10, style: plaster, roof: hip}, phases: [[1998, now, whole]],
+   built: "the year is a guess", text: "A private museum of the glazed pottery of the old kingdom, on the eastern edge of the new town.", wiki: Sangkhalok_ceramic_ware}

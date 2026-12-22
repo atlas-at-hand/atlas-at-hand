@@ -1275,3 +1275,14 @@ years of many of today's houses come from GHS-BUILT-S and GHS-BUILT-H R2023A
 heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
 with the same terms, changed. The texts, landmarks, canals and outlines in
 `content/uruk/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, temples, streets, waters and trees of Sukhothai (`sukhothai/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation (release 2026-12-16.0), which joins data of OpenStreetMap, Google
+Open Buildings (CC BY 4.0) and Microsoft. Overture offers them under the Open
+Database License, and so are these. The years of many of today's houses and their
+heights come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/sukhothai/` are the atlas's own, under
+CC BY-SA 4.0.

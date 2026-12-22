@@ -1673,3 +1673,39 @@ describe('pitched roofs over outlines', () => {
     expect(corners(outline, facade({ kind: 'hipped', dormers: true })).some(({ material }) => material === MATERIAL.zinc)).toBe(true);
   });
 });
+
+describe('the temples of Sukhothai', () => {
+  const highest = (shape: Shape, look: Look = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+    const view = new DataView(out.done());
+    return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
+  };
+
+  it('stand as high as their recipes say, and lower as ruins', () => {
+    const shapes: Shape[] = [
+      { kind: 'phum', side: 13, height: 25 },
+      { kind: 'lankan', side: 18, height: 22, elephants: 32 },
+      { kind: 'mondop', width: 22, depth: 22, height: 24, wall: 3, buddha: 15 },
+      { kind: 'prangs', side: 8, height: 15, count: 3, gap: 4 },
+      { kind: 'pratu', width: 14, depth: 9, height: 8 },
+    ];
+    for (const shape of shapes) {
+      expect(highest(shape), shape.kind).toBeCloseTo((shape as { height: number }).height, 0);
+      expect(highest(shape, 'ruin'), shape.kind).toBeLessThan((shape as { height: number }).height * 0.97);
+    }
+    // The finials of a hall rise a metre above its ridge.
+    const hall: Shape = { kind: 'wihan', width: 18, depth: 36, height: 13 };
+    expect(highest(hall)).toBeGreaterThan(13);
+    expect(highest(hall)).toBeLessThan(14.3);
+    expect(highest(hall, 'ruin')).toBeLessThan(9);
+    expect(highest({ kind: 'phra', height: 9, posture: 'standing' })).toBeCloseTo(9, 0);
+    expect(highest({ kind: 'phra', height: 9, posture: 'seated' })).toBeCloseTo(9, 0);
+  });
+
+  it('keep the towers of a row that lasted, and break the others', () => {
+    const three: Shape = { kind: 'prangs', side: 10, height: 18, count: 3, gap: 5, left: [2], stump: 4 };
+    expect(highest(three, 'ruin')).toBeGreaterThan(14);
+    expect(highest({ ...three, left: [] }, 'ruin')).toBeLessThan(8);
+  });
+});

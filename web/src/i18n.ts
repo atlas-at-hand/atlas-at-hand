@@ -284,6 +284,7 @@ const en = {
   'cityEnterText.palmyra': 'See Palmyra up close, from a spring in the desert to the city of the caravans and Zenobia, its ruins, and what the war left of them.',
   'cityEnterText.chichen_itza': 'See Chichen Itza grow beside its cenotes, raise the pyramid of the feathered serpent, fall silent and draw the world to its ruins, up close.',
   'cityEnterText.uxmal': 'See Uxmal grow in dry hills on the rain it kept, raise the finest stone mosaics of the Maya, fall silent and come out of the forest again, up close.',
+  'cityEnterText.sukhothai': 'See Sukhothai rise from a Khmer town to the first great kingdom of the Thais, with lotus towers above its ponds, fall to ruins and be cleared again, up close.',
   'cityEnterText.palenque': 'See red temples rise among streams at the foot of the mountains, with King Pakal\'s grave under one of them, vanish in the forest and come to light again, up close.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.nara': 'See Heijō-kyō laid out on its grid among the tombs and rice fields, its temples rise and its palace go back to fields, up close.',

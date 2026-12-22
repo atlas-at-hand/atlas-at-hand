@@ -545,6 +545,11 @@ export const CITIES = [
     id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
     home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
   },
+  {
+    // From over the south-eastern corner of the walls, across Wat Mahathat and its ponds to Wat Phra Phai Luang and the hills.
+    id: 'sukhothai', lat: 17.015, lon: 99.755, reach: 13_000,
+    home: { lat: 17.0175, lon: 99.7045, height: 1_900, tilt: 60, heading: 320 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

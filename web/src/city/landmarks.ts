@@ -72,6 +72,7 @@ import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './c
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { assyrian, hadba, mawsili } from './nineveh';
 import { adivino, chultun, portal, range } from './uxmal';
+import { kilns, lankan, mondop, phra, phum, prangs, pratu, wihan } from './sukhothai';
 import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -454,6 +455,14 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'range': return range(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'portal': return portal(out, shape, look);
     case 'chultun': return chultun(out, shape, look);
+    case 'phum': return phum(out, shape, look);
+    case 'lankan': return lankan(out, shape, look);
+    case 'wihan': return wihan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mondop': return mondop(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'prangs': return prangs(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kilns': return kilns(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'pratu': return pratu(out, shape, look);
+    case 'phra': return phra(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

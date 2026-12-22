@@ -98,7 +98,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "citadelgate", "storeyed",
          "koshk", "sanjar", "icehouse", "portals", "yurts",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
-         "adivino", "range", "portal", "chultun"}
+         "adivino", "range", "portal", "chultun",
+         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -131,7 +132,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "minoan", "theatral",
          "koshk", "sanjar",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
-         "adivino", "range", "portal", "chultun"}
+         "adivino", "range", "portal", "chultun",
+         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -172,7 +174,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "minoan": 1, "kouloura": 1, "theatral": 1, "lobed": 3,
           "koshk": 4, "sanjar": 10, "icehouse": 4, "portals": 6,
           "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4,
-          "adivino": 5, "range": 3, "portal": 2, "chultun": 1}
+          "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
+          "phum": 2, "lankan": 2, "wihan": 2, "mondop": 2, "prangs": 3, "kilns": 2, "pratu": 1, "phra": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -373,6 +376,26 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, side, side, turn)
     if kind == "prang":
         return place.rectangle(x, y, shape["side"] * (1.3 if shape.get("satellites") else 1), shape["side"] * (1.3 if shape.get("satellites") else 1), turn)
+    if kind in ("phum", "lankan"):
+        side = max(shape["side"], shape.get("gallery", 0))
+        return place.rectangle(x, y, side, side, turn)
+    if kind == "wihan":
+        # The stair before the door (web/src/city/sukhothai.ts).
+        return place.rectangle(*_ahead(x, y, turn, 1), shape["width"] + 1.6, shape["depth"] + 3.6, turn)
+    if kind == "mondop":
+        porch = shape.get("porch", 0)
+        return place.rectangle(*_ahead(x, y, turn, porch / 2), shape["width"] + 2, shape["depth"] + 2 + porch, turn)
+    if kind == "prangs":
+        wide = (shape["count"] - 1) * shape["gap"] + shape["side"] * 1.5
+        towers = place.rectangle(x, y, wide, shape["side"] * 1.5, turn)
+        if not shape.get("hall"):
+            return towers
+        return shapely.union_all([towers, place.rectangle(*_ahead(x, y, turn, shape["side"] * 0.6 + shape["hall"][1] / 2), shape["hall"][0] + 2, shape["hall"][1] + 2, turn)])
+    if kind == "kilns":
+        return place.rectangle(x, y, shape["count"] * shape["spacing"], shape.get("length", 6) + 2, turn)
+    if kind == "phra":
+        wide = shape["height"] * (0.95 if shape.get("posture", "seated") == "seated" else 0.45)
+        return place.rectangle(x, y, wide, wide * 0.75, turn)
     if kind == "swing":
         return place.rectangle(x, y, shape["width"] + 4, 4, turn)
     if kind == "wings":
@@ -683,6 +706,8 @@ def top(shape: dict) -> float:
         highs.append(shape.get("base", 1.5) + shape["height"])
     if shape["kind"] == "chultun":
         highs.append(0.5)
+    if shape["kind"] == "kilns":
+        highs.append(3.1)
     if shape["kind"] == "puuc":
         highs.append(shape.get("base", 0.6) + shape["height"] + max(shape.get("comb", 0), (shape.get("upper") or (0, 0, 0))[2]))
     if shape["kind"] == "mansard":

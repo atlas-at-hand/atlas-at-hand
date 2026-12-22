@@ -61,14 +61,15 @@ def ruins(features: list[Feature], geography: dict, taken: set[str]) -> list[Bui
     return out
 
 
-def _temple(shape: shapely.Polygon, start: int, rng: np.random.Generator) -> list[Building]:
+def _temple(shape: shapely.Polygon, start: int, rng: np.random.Generator, fall: int = FALL) -> list[Building]:
+    """A hall or a stupa on its outline, whole until the year `fall` and what is left of it after."""
     corners = box_around(shape)
     sides = sorted([float(np.hypot(*(corners[1] - corners[0]))), float(np.hypot(*(corners[2] - corners[1])))])
     seed = int(rng.integers(1, 32000))
     if sides[1] > LONG * sides[0] and shape.area > 40:
         # A hall: whitewashed walls under a steep roof, then low walls and the stumps of its pillars.
-        hall = roofed(Building(shape, "wat", float(np.clip(sides[0] * 0.55, 6, 14)), start, FALL, seed=seed, paved=False), 0.95)
-        stump = Building(shape, "ruin", float(rng.uniform(1.2, 3.0)), FALL, place.NOW, seed=seed, paved=False)
+        hall = roofed(Building(shape, "wat", float(np.clip(sides[0] * 0.55, 6, 14)), start, fall, seed=seed, paved=False), 0.95)
+        stump = Building(shape, "ruin", float(rng.uniform(1.2, 3.0)), fall, place.NOW, seed=seed, paved=False)
         return [hall, stump]
     # A stupa or a tower on a square foot, about twice as high as it is wide, which the fire and the brick robbers left
     # as a stump of a third to two thirds of its height.
@@ -79,9 +80,9 @@ def _temple(shape: shapely.Polygon, start: int, rng: np.random.Generator) -> lis
         return [Building(box, "ruin", float(rng.uniform(1.5, 3.0)), start, place.NOW, seed=seed, paved=False)]
     foot = float(np.clip(side * 0.25, 1.5, 6))
     high = side * float(rng.uniform(1.4, 2.0))
-    whole = Building(box, "stupa", foot, start, FALL, roof=HIP, inset=side / 2 * 0.97, rise=high, seed=seed, paved=False)
+    whole = Building(box, "stupa", foot, start, fall, roof=HIP, inset=side / 2 * 0.97, rise=high, seed=seed, paved=False)
     left = min(high * float(rng.uniform(0.3, 0.65)), STUMP)
-    broken = Building(box, "ruin", foot, FALL, place.NOW, roof=HIP, inset=side / 2 * 0.97, rise=left, seed=seed, paved=False)
+    broken = Building(box, "ruin", foot, fall, place.NOW, roof=HIP, inset=side / 2 * 0.97, rise=left, seed=seed, paved=False)
     return [whole, broken]
 
 
