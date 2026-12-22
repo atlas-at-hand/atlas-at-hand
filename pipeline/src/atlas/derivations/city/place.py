@@ -447,6 +447,12 @@ CHAN_CHAN = City("chan_chan", -8.1220, -79.0600, first=-1499)
 # The land lies some 25 m up.
 CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
 
+# A kilometre south of the great theatre, so that the Greek and Roman city, the harbour, the Artemision and the hill of Ayasuluk with Selçuk
+# lie on the finer ground in the middle, and the delta of the Cayster and the beach of Pamucak in the west, Kuşadası in the south-west,
+# Şirince in the east, the aqueduct bridges and the mausoleum of Belevi in the north-east on the rest. The plain lies 0 to 10 m above the
+# sea and the hills around it rise to some 600 m. The story begins with the village of Çukuriçi Höyük.
+EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

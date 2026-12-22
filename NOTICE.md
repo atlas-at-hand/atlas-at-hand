@@ -691,6 +691,18 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the
 same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
 texts, landmarks, shores and outlines in `content/troy/` are the atlas's own.
 
+The houses, streets, streams, fields and trees of Ephesus (`ephesus/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The city walls
+and many monuments follow the plan "Ephesos overall plan.svg" by Marsyas on
+Wikimedia Commons (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/),
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks, shores and
+outlines in `content/ephesus/` are the atlas's own.
+
 The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
 these. The heights and years of many of today's houses come from GHS-BUILT-H and

@@ -1257,6 +1257,17 @@ The Maya city beside its cenotes on the plain of Yucatán, from the first farmer
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 23 frames a second today (42 ms and 10.7 million triangles) and 25 in 1000 (39 ms, 10.2 million). It has not been measured on a real phone.
 - **Size:** 5 MB on disk for all dates. Deriving takes about a minute.
 
+## The city of Ephesus (2026-12-22)
+
+The city that moved after its shore, from the farmers of Çukuriçi Höyük in 6700 BCE to today in 32 stages: the smiths of the Bronze Age, Ayasuluk as perhaps the Apasa of the Hittites' texts, the Greeks, the first temples of Artemis, Croesus, the revolt against Persia, the fire of 356 BCE and the temple among the Seven Wonders, Lysimachus's new city, Pergamon, Mithridates and Sulla, the capital of Asia, Paul and the silversmiths, the temple keeper, the library, the height of the city, the earthquake and the Goths, Arcadius, the council of 431, Justinian's church, the shorter wall, two small towns, Seljuks and crusaders, the conquest of 1304, İsa Bey's mosque, Timur and the Ottomans, Kuşadası, the railway and Wood's search, the Austrian digs, the war of 1919 to 1922 and the exchange of peoples, the library put up again, and the World Heritage.
+
+- **What is known:** 130 landmarks. The monuments stand where OpenStreetMap or the plan of Marsyas on Wikimedia Commons (CC BY 3.0) has them, to about 10 metres. Three new shapes draw fronts with columns in storeys (the library, gates and fountains), rows of tombs, and a church under six domes. Today's 22,357 houses are Overture's outlines.
+- **The shore:** the sea has 17 shores before today's, from the bay that reached Belevi to the coast of the 18th century, and the dredged harbour with its canal stays open behind them until about 950 (`derivations/ephesus/water.py`). They follow what Brückner, Stock, Kraft, Delile and others write about their cores, without a copy of any of their maps.
+- **What is estimated:** every house from before our time, how full each quarter was, the shores between the cores, the wall on the northern hill, the walls before Lysimachus, most side streets, and the forms of several monuments that are only known from the plan. The hall of Ayasuluk is a guess, and its text says so. The number of people in Roman times is debated, from 33,600 to 225,000, and the panel names who says what.
+- **Known flaws:** The bay lies on today's silted ground, so its water stands some metres too high, and the river keeps the course of its last old arm in every age. The terrace houses are plain blocks around courts on one level, not steps up the slope. The theatre's stage has no front of statues. On steep ground parts of the streets sink into the slope. Today's houses have an estimated height unless their storeys are mapped, because the satellite heights for this area could not be fetched.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window: 25 frames a second in 2026 and 24 in 200 CE, while other cities were being built on the same computer. It has not been measured on a real phone.
+- **Size:** 5.9 MB on disk for all dates. Deriving takes two to three minutes while other cities are being built.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

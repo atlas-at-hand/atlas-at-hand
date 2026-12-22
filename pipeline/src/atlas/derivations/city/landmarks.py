@@ -86,7 +86,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "palmyrene",
          "bekhen", "papyrus", "naos", "djeser", "colossi", "sphinxes", "hypogeum", "vaults",
          "ciudadela", "huaca", "caballitos",
-         "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc"}
+         "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc",
+         "aedicula", "necropolis", "crossdomes"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -109,7 +110,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ziggurat",
          "papyrus", "naos", "djeser", "vaults",
          "ciudadela", "huaca",
-         "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc"}
+         "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc",
+         "aedicula", "crossdomes"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -140,7 +142,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "palmyrene": 3,
           "bekhen": 5, "papyrus": 2, "naos": 2, "djeser": 6,
           "ciudadela": 6, "huaca": 6,
-          "kukulkan": 4, "guerreros": 3, "hypostyle": 2, "pelota": 1, "dais": 1, "caracol": 3, "puuc": 2}
+          "kukulkan": 4, "guerreros": 3, "hypostyle": 2, "pelota": 1, "dais": 1, "caracol": 3, "puuc": 2,
+          "aedicula": 2, "crossdomes": 4}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -231,6 +234,11 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.union_all([place.rectangle(x, y, shape["width"] + 4, shape["depth"] + 4, turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + deep) / 2), wide, deep, turn)])
     if kind == "colonnades":
         return place.rectangle(x, y, shape["length"], shape["width"] + 10 + 2 * shape.get("shops", 0), turn)
+    if kind == "necropolis":
+        # The tombs on both sides, and not the way or the canal between them.
+        wide = shape["height"] * 2 * shape.get("rows", 1)
+        whole = place.rectangle(x, y, shape["length"], shape["gap"] + 2 * wide, turn)
+        return whole.difference(place.rectangle(x, y, shape["length"] + 2, shape["gap"], turn))
     if kind == "pantheon":
         a = np.radians(turn)
         return shapely.union_all([shapely.Point(x, y).buffer(28), place.rectangle(x + np.sin(a) * 36, y + np.cos(a) * 36, 34, 24, turn)])
