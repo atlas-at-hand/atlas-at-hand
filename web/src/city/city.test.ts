@@ -378,6 +378,42 @@ describe('shapes', () => {
     expect(highest({ kind: 'babylonian', width: 120, depth: 84, height: 24, terraces: 5 })).toBeGreaterThan(26);
   });
 
+  it('builds the halls of Persepolis with their columns, the terrace down to the plain, and the tombs in the cliff', () => {
+    const hall: Shape = { kind: 'apadana', width: 68, depth: 68, height: 22, wall: 4, columns: [6, 6], column: 20, plinth: 2.6, towers: 3, porches: [{ side: 'front', rows: 2, count: 6, deep: 19, wide: 60 }], standing: 14 };
+    const span = (shape: Shape, look: 'whole' | 'ruin' | 'early' | 'floor' = 'whole', turn = 0) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const rows = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+      return { count: out.count, high: Math.max(...rows.map((r) => r[2]!)), low: Math.min(...rows.map((r) => r[2]!)), north: Math.max(...rows.map((r) => r[1]!)), south: -Math.min(...rows.map((r) => r[1]!)) };
+    };
+    // The walls stand on the plinth, and the towers over the roof.
+    expect(span(hall).high).toBeGreaterThan(27.6);
+    expect(span(hall).high).toBeLessThan(30);
+    // The porch stands on the side that the front faces.
+    expect(span(hall).north).toBeGreaterThan(52);
+    expect(span(hall).south).toBeLessThan(40);
+    // A ruin has the height of its columns, and without any of them only heaps.
+    expect(span(hall, 'floor').high).toBeCloseTo(22.6, 1);
+    expect(span({ ...hall, standing: 0 }, 'ruin').high).toBeLessThan(9);
+    // Those that fell first are the same in every year.
+    expect(span({ ...hall, standing: 40 }, 'ruin').count).toBeGreaterThan(span(hall, 'ruin').count);
+
+    const terrace: Shape = { kind: 'takht', drop: 13, trace: [[-100, -60], [100, -60], [100, 60], [-100, 60]], steps: [{ height: 4, trace: [[-100, 0], [100, 0], [100, 60], [-100, 60]] }], stair: { at: [-100, 30], turn: 270, width: 7, height: 12, top: 4 } };
+    // The parapet of the higher part, and the foot of the walls, whatever the turn.
+    expect(span(terrace, 'whole', 251).high).toBeCloseTo(6.3, 1);
+    expect(span(terrace, 'whole', 251).low).toBeCloseTo(-13, 0);
+    expect(span(terrace, 'ruin').high).toBeCloseTo(4, 1);
+
+    expect(span({ kind: 'cruciform', width: 18, height: 22, lift: 10 }).high).toBeCloseTo(32.5, 1);
+    // One that was given up has nothing below its middle.
+    expect(span({ kind: 'cruciform', width: 18, height: 22, lift: 10 }, 'early').low).toBeGreaterThan(15);
+    expect(highest({ kind: 'kaba', side: 7.3, height: 12.6, stair: 9 })).toBeCloseTo(12.6, 0);
+    const tents: Shape = { kind: 'tentcity', radius: 118, rows: 5, tents: 50 };
+    expect(span(tents, 'ruin').count).toBeGreaterThan(0);
+    expect(span(tents).high).toBeCloseTo(7.6, 1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

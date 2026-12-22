@@ -1078,6 +1078,17 @@ From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the g
 - **Speed** on this MacBook while the map turns over the palaces, in a large sharp window: 33 frames a second in 561 BCE (29 ms and 4.2 million triangles) and 31 today (30 ms, 3.2 million), and 38 over Hillah. It has not been measured on a real phone.
 - **Size:** 7.8 MB on disk for all dates. Deriving takes 82 seconds.
 
+## The city of Persepolis (2026-12-22)
+
+The terrace of the Persian kings and its plain, from the potters of Tol-e Bakun in 5000 BCE to today in 30 stages: the Elamite relief, the Babylonian gate of Tol-e Ajori, Darius and his terrace, the clay tablets, Xerxes, the Hall of a Hundred Columns, the four tombs, Artaxerxes III, Alexander's fire, the Frataraka, Istakhr, Ardashir, Shapur I, the Arab conquest, the Buyids, the end of Istakhr, the travellers, Niebuhr, Farhad Mirza, the Chicago expedition, the sugar factory of Marvdasht, the Shah's tents of 1971, UNESCO in 1979 and the surveys of the town beneath the fields.
+
+- **What is known:** 78 landmarks. The halls stand at the places of their ruins on OpenStreetMap with the number of columns that their diggers found. Seven new shapes draw columned halls that keep so many columns as ruins, the terrace, cliffs, royal tombs, reliefs, the Cube of Zoroaster and the tents.
+- **What is estimated:** the slope before the terrace, how high the walls of mud brick stood, how many columns stood between the counts of 1621 and our time, the lower town with its gardens and streets, the line of most walls, the canal from Sayedan, everything inside Istakhr, the villages before today, and every house of today that is not on OpenStreetMap.
+- **The ground:** the satellites' heights have the terrace in them and smear the cliffs. So the terrace is taken out and drawn as a building, and the ground before the tombs is cut down to its level by hand (`cuts`).
+- **Known flaws:** the satellites smooth the hills, so the rock around the two tombs above the terrace and around the reliefs of Naqsh-e Rajab stands out of the slope as blocks. The cliff of Naqsh-e Rostam is straighter than the real one. Only one fire altar is drawn, and a petrochemical works shows no more than its main hall. The houses that are laid out by rule can stand where today's map has a yard.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the terrace, in a large sharp window and with other work running: 36 frames a second today (27 ms and 2.4 million triangles) and 33 in 441 BCE (28 ms, 2.5 million). It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes 50 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

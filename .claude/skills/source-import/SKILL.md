@@ -215,6 +215,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The sea lies to the right of a coastline's direction. Many `start_date` values are centuries such as "C16" (`atlas.derivations.city.today.started`).
 - India's northern zone tags drains and canals as `water=river` too, such as the Najafgarh drain. `derivations/delhi/river.py` keeps only what touches points in the Yamuna.
 - Around Isfahan it has about 13,000 building outlines, a small part of what stands, but nearly every street and lane. Overture Maps adds nothing there, and Microsoft's outlines leave Iran out, so `derivations/isfahan/modern.py` lays out houses between the streets. The Zayandeh Rud is `water=river` with `intermittent=yes` in some stretches and only a middle line in others (`derivations/isfahan/river.py`).
+- Around Persepolis it has about 11,000 building outlines, most of them in Marvdasht and its villages, and every street, so the rest of today's houses are laid out by Isfahan's rules. The ruins on the terrace have outlines and names, but `historic=ruins` without `building`. The mountains of rock, such as the cliff of Naqsh-e Rostam, are `natural=cliff` lines.
 
 ### istat-census-2011-lazio and tinitaly-1.1
 
