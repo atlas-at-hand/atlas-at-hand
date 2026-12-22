@@ -762,6 +762,17 @@ GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), all changed. The texts, landmarks and outlines in `content/pompeii/`
 are the atlas's own.
 
+The houses, streets, waters and trees of Cahokia and St. Louis (`cahokia/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Microsoft and Esri Community
+Maps. The first two are under the Open Database License, and so are these. The
+outlines of Esri Community Maps contributors are under CC BY 4.0, changed. The
+heights of the ground come from the 3D Elevation Program of the U.S. Geological
+Survey, in the public domain, and the years and heights of many of today's
+houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/cahokia/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

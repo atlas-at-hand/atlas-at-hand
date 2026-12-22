@@ -15,6 +15,7 @@ import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from 
 import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
 import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
+import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched } from './cahokia';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -349,6 +350,14 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
     case 'domus': return domus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'earthwork': return earthwork(out, shape, look);
+    case 'henge': return henge(out, shape);
+    case 'thatched': return thatched(out, shape);
+    case 'post': return post(out, shape);
+    case 'catenary': return catenary(out, shape);
+    case 'deckarch': return deckarch(out, shape);
+    case 'steamboat': return steamboat(out, shape);
+    case 'bottle': return bottle(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

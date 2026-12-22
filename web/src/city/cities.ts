@@ -440,6 +440,11 @@ export const CITIES = [
     id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
     home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
   },
+  // Between Monks Mound and St. Louis, so that both lie on its ground (atlas/derivations/city/place.py). It opens over the plaza and the great mound.
+  {
+    id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
+    home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

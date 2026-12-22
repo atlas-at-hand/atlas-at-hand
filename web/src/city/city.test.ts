@@ -483,6 +483,18 @@ describe('shapes', () => {
     expect(span(tents).high).toBeCloseTo(7.6, 1);
   });
 
+  it('raises the mounds, the Arch and the bridges of Cahokia and St. Louis to their heights', () => {
+    expect(highest({ kind: 'earthwork', width: 95, depth: 90, height: 14, form: 'platform' })).toBeCloseTo(14, 1);
+    expect(highest({ kind: 'earthwork', width: 95, depth: 90, height: 14, form: 'platform', hall: [18, 9, 9] })).toBeGreaterThan(22);
+    expect(highest({ kind: 'earthwork', width: 82, depth: 82, height: 14, form: 'cone' })).toBeCloseTo(14, 1);
+    // An arch that is half built is two legs.
+    const [whole, half] = [highest({ kind: 'catenary', width: 192, height: 192, foot: 16.5 }), highest({ kind: 'catenary', width: 192, height: 192, foot: 16.5, built: 0.5 })];
+    expect(Math.abs(whole - 192)).toBeLessThan(4);
+    expect(half).toBeLessThan(192 * 0.8);
+    expect(highest({ kind: 'henge', diameter: 125, posts: 48, height: 6 })).toBeGreaterThan(5.5);
+    expect(highest({ kind: 'bottle', diameter: 7.6, height: 52, legs: 30 })).toBeGreaterThan(48);
+  });
+
   it('leaves the porch of a megaron open, and lifts a ramp to its back', () => {
     const hall: Shape = { kind: 'megaron', width: 14, depth: 30, height: 8, porch: 9 };
     expect(highest(hall)).toBeCloseTo(8, 1);

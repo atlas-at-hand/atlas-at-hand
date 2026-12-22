@@ -1179,6 +1179,16 @@ Pompeii and the towns under Vesuvius, from the huts of Longola around 900 BCE to
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 21 frames a second in 78 (44 ms and 1.3 million triangles) and 23 today (39 ms, 2.2 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 80 to 145 seconds.
 
+## The city of Cahokia (2026-12-22)
+
+The largest Native city north of Mexico, and St. Louis across the Mississippi, from the villages of about 600 to today in 32 stages: the villages by the creek, maize, the city that rises about 1050, Monks Mound and the Grand Plaza, the woodhenge, the fire at East St. Louis, the palisade, the flood whose role is debated, the emptying by 1350, the Illinois, the French mission and the village of 1699, St. Louis from 1764, the monks of 1809, the steamboats, the flood of 1844, the fire of 1849, the levelled mounds, the Eads Bridge, the tornado of 1896, 1904, the massacre of 1917, the interstates and the clearances, the Arch, Pruitt-Igoe and the shrinking of both cities.
+
+- **What is known:** 121 landmarks. The mounds that are left stand where the USGS's ground model and the map have them. Eight new shapes draw the mounds, the woodhenge, thatched halls, the great post, the Arch, the Eads Bridge, a steamboat and the bottle of Collinsville. Today's 118,438 buildings have Overture's outlines.
+- **What is estimated:** every house of the Native city, how full its quarters were, and the mounds of East St. Louis, St. Louis and Mitchell that are gone; the old river, creeks, lakes and ponds; the growth of the towns, the plans of the cleared quarters, and most years of today's buildings.
+- **Known flaws:** the ground is today's, with levees and road banks in every age, so the floods stop at them. The open data site of the City of St. Louis refused our requests, so its years of building are not used. Streetcars are not drawn, the maize fields show only as a tint of the ground, and Forest Park with the World's Fair of 1904 lies outside. The far corners of the square, as at the Chain of Rocks, fade into the coarse landscape.
+- **Speed:** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window: 36 frames a second over Cahokia in 1110 (25 ms and 3.2 million triangles) and over downtown St. Louis today (26 ms, 3.9 million), and 33 there in 1880 (29 ms, 5.4 million), measured while other cities were being built. It has not been measured on a real phone.
+- **Size:** 17 MB on disk for all dates. Deriving takes three and a half minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
