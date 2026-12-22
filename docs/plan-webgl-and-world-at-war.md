@@ -1242,7 +1242,9 @@ Merv in Turkmenistan, a row of cities side by side, each begun next to the one b
 - **The ground:** the model of heights has the ramparts as hills at all dates, so the derivation takes them out and draws them as lines, first as walls and then as banks of earth. The mounds of old houses inside stay at all dates.
 - **The oasis** dies twice: most trees go after the dam was broken in 1221 and again after 1788, the canals of the time end, and today's canals come from 1895 on.
 - **Debated, and said so in the texts:** whether Merv was ever the largest city of the world, the numbers of the dead of 1221, the fate of the Roman prisoners, the use of the Kepter Khana and whether Haroba was a church.
-SIZELINE
+- **Speed** on this MacBook while the map turns over Sultan Kala, in a large sharp window (1600 by 1000 at 2x) with other work running: 19 frames a second in 1150 (53 ms and 10.6 million triangles) and 17 over Bayramaly in 2022 (57 ms, 9.3 million). Babylon ran at 18 in the same run, with 4.6 million. In a window of a phone's size it is 31 in 1150. It has not been measured on a real phone.
+- **Size:** 9 MB in 246 tiles, with 133,000 houses through time, of which 46,000 are today's, and 473,000 trees. Deriving takes 2 to 3 minutes.
+- **Known flaws:** the thin canals are drawn wider than they are, or they would break up into dots. The walls of the ruins are as even as banks, without the gaps and slopes that rain has cut. From 1221 the ground of Abdullah Khan Kala is already bare in the shape of the town that was built in 1409.
 
 ## Not decided here
 
