@@ -351,6 +351,7 @@ const en = {
   'cityEnterText.chan_chan': 'See the painted temples of the Moche, the walled palaces of Chan Chan and the Spanish city of Trujillo beside them, up close.',
   'cityEnterText.mycenae': 'See the plain of Argos through 8,000 years: Mycenae with its Lion Gate, Tiryns of the great walls, Argos and Nafplio, the first capital of Greece, up close.',
   'cityEnterText.uruk': 'See Uruk grow from two villages by the marsh into the first great city, with its first tablets, its wall and its last temples, and fall empty, up close.',
+  'cityEnterText.monte_alban': 'See the Zapotecs cut a mountain top level for their city, leave it to the grass, and Oaxaca grow in the valley below, earthquake after earthquake, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

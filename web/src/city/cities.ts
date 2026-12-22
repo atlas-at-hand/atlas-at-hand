@@ -545,6 +545,11 @@ export const CITIES = [
     id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
     home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
   },
+  {
+    // Over the main plaza of Monte Albán from the south, with the North Platform beyond it.
+    id: 'monte_alban', lat: 17.045, lon: -96.74, reach: 13_000,
+    home: { lat: 17.0395, lon: -96.7687, height: 900, tilt: 57, heading: 15 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -98,7 +98,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "citadelgate", "storeyed",
          "koshk", "sanjar", "icehouse", "portals", "yurts",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
-         "adivino", "range", "portal", "chultun"}
+         "adivino", "range", "portal", "chultun",
+         "zapotec", "arrowhead", "sunkcourt", "arcaded", "velaria", "ahuehuete"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -131,7 +132,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "minoan", "theatral",
          "koshk", "sanjar",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
-         "adivino", "range", "portal", "chultun"}
+         "adivino", "range", "portal", "chultun",
+         "zapotec", "arrowhead", "sunkcourt", "arcaded"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -172,7 +174,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "minoan": 1, "kouloura": 1, "theatral": 1, "lobed": 3,
           "koshk": 4, "sanjar": 10, "icehouse": 4, "portals": 6,
           "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4,
-          "adivino": 5, "range": 3, "portal": 2, "chultun": 1}
+          "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
+          "zapotec": 2, "arrowhead": 3, "sunkcourt": 3, "arcaded": 4, "velaria": 6}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -345,6 +348,14 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["width"] + out, shape["depth"] + out, turn)
     if kind == "chultun":
         return shapely.Point(x, y).buffer(shape["diameter"] / 2, quad_segs=5)
+    if kind in ("zapotec", "arrowhead", "sunkcourt"):
+        out = 0.0 if shape.get("stair") == 0 else zapotec_stair(shape["height"], shape.get("tiers", 1))
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "velaria":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "ahuehuete":
+        # Its crown hangs over the churchyard.
+        return shapely.Point(x, y).buffer(shape["trunk"])
     if kind in ("ballcourt", "pelota"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
@@ -580,6 +591,12 @@ def keyhole(shape: dict, x: float, y: float, turn: float) -> BaseGeometry:
     return shapely.affinity.translate(shapely.affinity.rotate(local, -turn, origin=(0, 0)), x, y)
 
 
+def zapotec_stair(height: float, tiers: int) -> float:
+    """How far the stair of a platform of Monte Albán reaches out before its foot (web/src/city/zapotec.ts)."""
+    step = min(1.6, height / tiers * 0.28) + 1.3
+    return max(step, height * 0.95 - step * (tiers - 1))
+
+
 def _ahead(x: float, y: float, turn: float, by: float) -> tuple[float, float]:
     a = np.radians(turn)
     return x + np.sin(a) * by, y + np.cos(a) * by
@@ -683,6 +700,14 @@ def top(shape: dict) -> float:
         highs.append(shape.get("base", 1.5) + shape["height"])
     if shape["kind"] == "chultun":
         highs.append(0.5)
+    if shape["kind"] in ("zapotec", "arrowhead"):
+        highs.append(shape.get("lift", 0) + shape["height"] + (shape.get("temple") or (0, 0, 0))[2])
+    if shape["kind"] == "sunkcourt":
+        highs.append(shape["height"] + 6.6)
+    if shape["kind"] == "arcaded":
+        highs.append(shape["height"] * 1.25)
+    if shape["kind"] == "velaria":
+        highs.append(shape.get("sail", 0))
     if shape["kind"] == "puuc":
         highs.append(shape.get("base", 0.6) + shape["height"] + max(shape.get("comb", 0), (shape.get("upper") or (0, 0, 0))[2]))
     if shape["kind"] == "mansard":

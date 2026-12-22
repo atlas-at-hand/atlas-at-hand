@@ -72,6 +72,7 @@ import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './c
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { assyrian, hadba, mawsili } from './nineveh';
 import { adivino, chultun, portal, range } from './uxmal';
+import { ahuehuete, arcaded, arrowhead, sunkcourt, velaria, zapotec } from './zapotec';
 import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -454,6 +455,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'range': return range(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'portal': return portal(out, shape, look);
     case 'chultun': return chultun(out, shape, look);
+    case 'zapotec': return zapotec(out, shape, look);
+    case 'arrowhead': return arrowhead(out, shape, look);
+    case 'sunkcourt': return sunkcourt(out, shape, look);
+    case 'arcaded': return arcaded(out, shape, look);
+    case 'velaria': return velaria(out, shape, look);
+    case 'ahuehuete': return ahuehuete(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

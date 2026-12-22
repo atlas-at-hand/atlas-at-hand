@@ -1,0 +1,169 @@
+# The hills, homes, quarters, villages and squares of Monte Albán and Oaxaca through time. Places are latitude and longitude. All of it is
+# drawn by hand from published descriptions, today's streets and the ground, and is approximate. Today's houses come from Overture Maps and
+# OpenStreetMap (pipeline/src/atlas/derivations/monte_alban/modern.py).
+
+# Ground that people cut level, with its height in metres over the main plaza and how steep its banks are. The model of the surface shows
+# the great buildings as humps, and this takes them off, so that they can be drawn as landmarks. Their heights are estimates.
+levels:
+  - {name: "Main plaza and the ground of the platforms", height: 0, bank: 0.8, area: [[17.04046, -96.76959], [17.04043, -96.76751], [17.04149, -96.76717], [17.04410, -96.76713], [17.04446, -96.76670], [17.04648, -96.76671], [17.04648, -96.76895], [17.04432, -96.76899], [17.04419, -96.76959]]}
+  - {name: "Atzompa, western plaza", height: -12, bank: 0.7, area: [[17.07851, -96.78435], [17.07840, -96.78323], [17.07920, -96.78314], [17.07931, -96.78426]]}
+  - {name: "Atzompa, middle plaza", height: -27, bank: 0.7, area: [[17.07850, -96.78313], [17.07841, -96.78219], [17.07921, -96.78211], [17.07930, -96.78304]]}
+  - {name: "Atzompa, eastern plaza", height: -54, bank: 0.7, area: [[17.07855, -96.78195], [17.07845, -96.78092], [17.07916, -96.78084], [17.07926, -96.78187]]}
+
+# The homes on the terraces of the hills. They lie within `reach` metres of a place, on ground higher than `above`, and not closer than
+# `free`. `homes` is how many there were at the most, and `levels` the share that was lived in by year. The number follows the counts of
+# people in the article on Monte Albán and in books that repeat the survey of the 1970s: about 5,200 about 300 BCE, 17,000 about 100 BCE and
+# perhaps 25,000 between 500 and 700, some five to a home. No survey map is open to copy, so the places are laid out by rule along the slopes.
+hills:
+  - {name: "Monte Albán", at: [17.04365, -96.76803], reach: 1750, above: 1640, homes: 3700, levels: [[500 BCE, 0], [490 BCE, 0.05], [400 BCE, 0.12], [300 BCE, 0.24], [100 BCE, 0.7], [200, 0.68], [400, 0.75], [600, 1], [700, 1], [780, 0.7], [850, 0.2], [950, 0.06], [1050, 0], [1520, 0]]}
+  - {name: "El Gallo", at: [17.05894, -96.76352], reach: 900, above: 1640, homes: 600, levels: [[300 BCE, 0], [150 BCE, 0.3], [200, 0.45], [500, 0.8], [600, 1], [720, 1], [800, 0.6], [870, 0]]}
+  - {name: "Atzompa", at: [17.07899, -96.78215], reach: 900, above: 1690, homes: 520, levels: [[640, 0], [660, 0.6], [720, 1], [800, 0.9], [850, 0.2], [880, 0]]}
+
+# The walls of the terraces, along the lines of equal height, every `step` metres. There were more than 2,000 terraces. These stand for them.
+terraces:
+  - {name: "Terraces of Monte Albán", from: 300 BCE, to: 1000, step: 8, height: 1.4, width: 1.6, surface: causeway, area: [[17.04365, -96.76107], [17.04692, -96.76161], [17.04969, -96.76314], [17.05154, -96.76543], [17.05219, -96.76813], [17.05154, -96.77083], [17.04969, -96.77311], [17.04692, -96.77464], [17.04365, -96.77518], [17.04038, -96.77464], [17.03761, -96.77311], [17.03576, -96.77082], [17.03511, -96.76812], [17.03576, -96.76542], [17.03761, -96.76314], [17.04038, -96.76161]]}
+  - {name: "Terraces of Atzompa", from: 650, to: 950, step: 8, height: 1.4, width: 1.6, surface: causeway, area: [[17.07899, -96.77744], [17.08020, -96.77780], [17.08122, -96.77882], [17.08190, -96.78035], [17.08214, -96.78215], [17.08190, -96.78395], [17.08121, -96.78548], [17.08019, -96.78649], [17.07899, -96.78685], [17.07778, -96.78649], [17.07676, -96.78547], [17.07608, -96.78395], [17.07584, -96.78215], [17.07608, -96.78035], [17.07676, -96.77882], [17.07779, -96.77780]]}
+
+# The quarters of the Spanish town, from the first that takes a place. `levels` are the share of the land that was built, by year. Between the
+# founding in 1521 to 1529 with 80 families and about 90 blocks in 1766, the shares are estimates.
+towns:
+  - {name: "Centre", style: core, lot: 650, levels: [[1521, 0], [1523, 0.08], [1529, 0.2], [1545, 0.4], [1600, 0.6], [1700, 0.85], [1800, 0.95], [1900, 1], [2010, 1]], area: [[17.05762, -96.72918], [17.05619, -96.72219], [17.06367, -96.72053], [17.06509, -96.72752]]}
+  - {name: "Santo Domingo and La Soledad", style: core, lot: 620, levels: [[1550, 0], [1580, 0.08], [1650, 0.2], [1766, 0.38], [1850, 0.65], [1900, 0.9], [2010, 1]], area: [[17.06563, -96.73019], [17.06343, -96.71933], [17.06756, -96.71841], [17.06977, -96.72927]]}
+  - {name: "West of the centre", style: barrio, lot: 520, levels: [[1540, 0], [1600, 0.2], [1700, 0.5], [1766, 0.7], [1900, 0.9], [2010, 1]], area: [[17.05831, -96.73259], [17.05762, -96.72918], [17.06509, -96.72752], [17.06578, -96.73092]]}
+  - {name: "La Merced", style: barrio, lot: 520, levels: [[1540, 0], [1600, 0.15], [1700, 0.45], [1766, 0.7], [1900, 0.9], [2010, 1]], area: [[17.05619, -96.72219], [17.05550, -96.71879], [17.06298, -96.71712], [17.06367, -96.72053]]}
+  - {name: "Los Príncipes and La Consolación", style: barrio, lot: 520, levels: [[1540, 0], [1600, 0.12], [1700, 0.35], [1766, 0.6], [1900, 0.85], [2010, 1]], area: [[17.05419, -96.73177], [17.05217, -96.72184], [17.05595, -96.72099], [17.05797, -96.73093]]}
+  - {name: "El Carmen and Xochimilco road", style: barrio, lot: 520, levels: [[1600, 0], [1700, 0.04], [1766, 0.06], [1850, 0.25], [1900, 0.5], [1950, 0.9], [2010, 1]], area: [[17.06908, -96.72586], [17.06767, -96.71896], [17.07075, -96.71828], [17.07216, -96.72518]]}
+
+# Villages of the valley. `size` is the length and width of the built ground in metres, and `turn` the direction of its length from north.
+# Both are guesses: the larger a place was by the accounts, the larger it is drawn. `aztec` is the garrison of Huaxyacac.
+villages:
+  - {name: "Hacienda Blanca", at: [17.13693, -96.77475], size: [300, 200], turn: 340, levels: [[1440 BCE, 0.7], [1150 BCE, 0.8], [500 BCE, 0.6], [200, 0.4], [850, 0.5], [1200, 0.4], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Tierras Largas", at: [17.11469, -96.77152], size: [260, 170], turn: 340, levels: [[1440 BCE, 0.75], [1150 BCE, 0.8], [500 BCE, 0.7], [200 BCE, 0.4], [500, 0.4], [900, 0.3], [1520, 0.1], [1600, 0]]}
+  - {name: "San Pablo Etla", at: [17.14505, -96.76442], size: [320, 220], turn: 0, levels: [[1150 BCE, 0], [900 BCE, 0.3], [500 BCE, 0.3], [500, 0.4], [900, 0.5], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.35], [1900, 0.5], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Santiago Etla", at: [17.15250, -96.78972], size: [300, 260], turn: 320, levels: [[1200 BCE, 0], [1000 BCE, 0.3], [500 BCE, 0.35], [500, 0.4], [900, 0.5], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.35], [1900, 0.5], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Cacaotepec", at: [17.12787, -96.80177], size: [320, 260], turn: 0, levels: [[900 BCE, 0], [700 BCE, 0.3], [500, 0.4], [900, 0.5], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.35], [1900, 0.5], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Atzompa", at: [17.10111, -96.77778], size: [420, 300], turn: 0, levels: [[900, 0], [1000, 0.3], [1520, 0.45], [1580, 0.2025], [1650, 0.18], [1750, 0.35], [1900, 0.5], [1950, 0.8], [1990, 0.96]]}
+  - {name: "San Jacinto Amilpas", at: [17.10113, -96.76068], size: [260, 200], turn: 330, levels: [[500 BCE, 0], [300 BCE, 0.25], [900, 0.3], [1520, 0.4], [1580, 0.18], [1650, 0.16], [1750, 0.28], [1900, 0.4], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Viguera", at: [17.12917, -96.75000], size: [240, 160], turn: 300, levels: [[1550, 0], [1650, 0.25], [1900, 0.4], [1950, 0.6]]}
+  - {name: "Cuilapan", at: [16.99508, -96.77977], size: [1500, 950], turn: 0, levels: [[500 BCE, 0], [400 BCE, 0.06], [500, 0.12], [900, 0.3], [1200, 0.5], [1480, 0.85], [1520, 0.9], [1580, 0.4], [1600, 0.22], [1750, 0.16], [1900, 0.2], [1950, 0.3], [1990, 0.45]]}
+  - {name: "Zaachila", at: [16.95165, -96.74903], size: [1300, 900], turn: 0, levels: [[500 BCE, 0], [300 BCE, 0.05], [500, 0.1], [900, 0.25], [1200, 0.5], [1400, 0.75], [1520, 0.8], [1580, 0.35], [1650, 0.25], [1750, 0.25], [1900, 0.35], [1950, 0.5], [1990, 0.7]]}
+  - {name: "Xoxocotlán", at: [17.02639, -96.73333], size: [460, 360], turn: 13, levels: [[500 BCE, 0], [200 BCE, 0.2], [500, 0.45], [900, 0.45], [1200, 0.4], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.35], [1900, 0.5], [1950, 0.8], [1990, 0.96]]}
+  - {name: "San Juan Chapultepec", at: [17.05210, -96.74000], size: [300, 220], turn: 0, levels: [[1521, 0], [1530, 0.45], [1750, 0.4], [1900, 0.5], [1950, 0.8]]}
+  - {name: "San Martín Mexicapan", at: [17.05804, -96.74216], size: [360, 260], turn: 330, levels: [[1521, 0], [1530, 0.45], [1750, 0.4], [1900, 0.5], [1950, 0.8]]}
+  - {name: "Huaxyacac", at: [17.06676, -96.72608], size: [520, 380], turn: 12, levels: [[1483, 0], [1487, 0.55], [1521, 0.55], [1523, 0], [1600, 0]], style: aztec}
+  - {name: "Xochimilco", at: [17.07360, -96.72401], size: [360, 260], turn: 10, levels: [[1521, 0], [1530, 0.45], [1750, 0.45], [1900, 0.6], [1950, 0.85]]}
+  - {name: "Jalatlaco", at: [17.06739, -96.71601], size: [360, 260], turn: 8, levels: [[1521, 0], [1530, 0.5], [1750, 0.5], [1900, 0.7], [1950, 0.9]]}
+  - {name: "Marquesado", at: [17.06946, -96.73605], size: [460, 300], turn: 65, levels: [[1525, 0], [1540, 0.4], [1750, 0.4], [1900, 0.6], [1950, 0.85]]}
+  - {name: "Trinidad de las Huertas", at: [17.05453, -96.71808], size: [320, 240], turn: 0, levels: [[1550, 0], [1570, 0.35], [1750, 0.35], [1900, 0.45], [1950, 0.7]]}
+  - {name: "San Felipe del Agua", at: [17.10525, -96.71144], size: [520, 280], turn: 5, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.245], [1900, 0.35], [1950, 0.5], [1990, 0.6]]}
+  - {name: "Santa Lucía", at: [17.06343, -96.69333], size: [360, 260], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Santa Cruz Amilpas", at: [17.05833, -96.68333], size: [280, 220], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "San Sebastián Tutla", at: [17.05972, -96.67222], size: [280, 220], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Yatareni", at: [17.08087, -96.66806], size: [340, 240], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Huayapam", at: [17.10251, -96.66608], size: [380, 280], turn: 0, levels: [[1000, 0], [1200, 0.25], [1520, 0.4], [1580, 0.18], [1650, 0.16], [1750, 0.315], [1900, 0.45], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Tlalixtac", at: [17.07196, -96.64776], size: [520, 380], turn: 0, levels: [[500 BCE, 0], [300 BCE, 0.15], [500, 0.25], [900, 0.35], [1520, 0.5], [1580, 0.225], [1650, 0.2], [1750, 0.35], [1900, 0.5], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Tomaltepec", at: [17.06055, -96.62429], size: [360, 260], turn: 0, levels: [[1150 BCE, 0], [1000 BCE, 0.3], [500 BCE, 0.4], [500, 0.35], [900, 0.35], [1520, 0.4], [1580, 0.18], [1650, 0.16], [1750, 0.315], [1900, 0.45], [1950, 0.6], [1990, 0.72]]}
+  - {name: "El Tule", at: [17.04650, -96.63512], size: [380, 280], turn: 20, levels: [[500 BCE, 0], [300 BCE, 0.15], [500, 0.25], [900, 0.3], [1520, 0.4], [1580, 0.18], [1650, 0.16], [1750, 0.315], [1900, 0.45], [1950, 0.7], [1990, 0.84]]}
+  - {name: "San Antonio de la Cal", at: [17.02833, -96.70055], size: [340, 260], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.7], [1990, 0.84]]}
+  - {name: "San Agustín de las Juntas", at: [17.00544, -96.70923], size: [300, 220], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Ánimas Trujano", at: [16.98932, -96.71316], size: [280, 200], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.3], [1580, 0.135], [1650, 0.12], [1750, 0.245], [1900, 0.35], [1950, 0.6], [1990, 0.72]]}
+  - {name: "San Bartolo Coyotepec", at: [16.95760, -96.70662], size: [420, 300], turn: 0, levels: [[500 BCE, 0], [300 BCE, 0.15], [500, 0.25], [900, 0.35], [1520, 0.45], [1580, 0.2025], [1650, 0.18], [1750, 0.315], [1900, 0.45], [1950, 0.7], [1990, 0.84]]}
+  - {name: "Santa María Coyotepec", at: [16.96653, -96.70518], size: [300, 220], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "San Raymundo Jalpan", at: [16.97055, -96.75528], size: [300, 220], turn: 0, levels: [[500 BCE, 0], [300 BCE, 0.15], [500, 0.25], [900, 0.3], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "San Pedro Ixtlahuaca", at: [17.06305, -96.81805], size: [340, 260], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "San Andrés Ixtlahuaca", at: [17.07083, -96.82500], size: [320, 240], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+  - {name: "Arrazola", at: [17.03972, -96.78972], size: [260, 180], turn: 0, levels: [[1600, 0], [1750, 0.25], [1900, 0.35], [1950, 0.6]]}
+  - {name: "Tejalápam", at: [17.11111, -96.85417], size: [300, 220], turn: 0, levels: [[1000, 0], [1200, 0.2], [1520, 0.35], [1580, 0.1575], [1650, 0.14], [1750, 0.28], [1900, 0.4], [1950, 0.6], [1990, 0.72]]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first holds the old city,
+# where many houses are older. Until about 1950 the city hardly passed its colonial outline.
+later:
+  - {year: 1890, areas: [[[17.05817, -96.73281], [17.05783, -96.73115], [17.05405, -96.73200], [17.05195, -96.72169], [17.05574, -96.72085], [17.05529, -96.71864], [17.06303, -96.71692], [17.06348, -96.71913], [17.06770, -96.71819], [17.06781, -96.71874], [17.07080, -96.71807], [17.07226, -96.72525], [17.06927, -96.72592], [17.06998, -96.72941], [17.06576, -96.73035], [17.06591, -96.73109]]]}
+  - {year: 1950, areas: [[[17.06568, -96.73887], [17.07243, -96.73812], [17.07198, -96.73341], [17.07018, -96.72965], [17.07603, -96.72636], [17.07558, -96.72024], [17.07198, -96.71272], [17.06568, -96.71131], [17.05849, -96.71319], [17.05219, -96.71507], [17.05058, -96.72213], [17.05085, -96.73059], [17.05489, -96.73530], [17.06029, -96.73671]]]}
+  - {year: 1975, areas: [[[17.05399, -96.74658], [17.06299, -96.74470], [17.07198, -96.74235], [17.08007, -96.74094], [17.08277, -96.73530], [17.08097, -96.72777], [17.08637, -96.71930], [17.08547, -96.70801], [17.07647, -96.70143], [17.06478, -96.69861], [17.05579, -96.70237], [17.04770, -96.70990], [17.04320, -96.71837], [17.04590, -96.72777], [17.05130, -96.73059], [17.05399, -96.73718], [17.04950, -96.74188]]]}
+
+# Ground without houses, in the years it was kept open and paved. The main plaza of Monte Albán was covered with white plaster.
+squares:
+  - {name: "Main plaza of Monte Albán", from: 300 BCE, to: 1000, area: [[17.04046, -96.76959], [17.04043, -96.76751], [17.04149, -96.76717], [17.04410, -96.76713], [17.04446, -96.76670], [17.04648, -96.76671], [17.04648, -96.76895], [17.04432, -96.76899], [17.04419, -96.76959]]}
+  - {name: "Zócalo", from: 1529, to: now, area: [[17.06040, -96.72585], [17.06022, -96.72497], [17.06103, -96.72479], [17.06120, -96.72567]]}
+  - {name: "Alameda de León", from: 1576, to: now, area: [[17.06151, -96.72622], [17.06137, -96.72554], [17.06213, -96.72537], [17.06226, -96.72605]]}
+  - {name: "Atrium of Santo Domingo", from: 1600, to: now, area: [[17.06524, -96.72404], [17.06515, -96.72348], [17.06613, -96.72332], [17.06621, -96.72388]]}
+  - {name: "Plaza of La Soledad", from: 1690, to: now, area: [[17.06341, -96.72996], [17.06333, -96.72953], [17.06379, -96.72944], [17.06387, -96.72986]]}
+  - {name: "Central de Abastos", from: 1978, to: now, area: [[17.05783, -96.73804], [17.05731, -96.73498], [17.06023, -96.73444], [17.06075, -96.73750]]}
+  - {name: "Airport apron", from: 1983, to: now, area: [[17.00053, -96.72407], [17.00029, -96.72268], [17.00260, -96.72226], [17.00283, -96.72365]]}
+  - {name: "Plaza of Zaachila", from: 1540, to: now, area: [[16.95157, -96.75081], [16.95131, -96.74981], [16.95209, -96.74959], [16.95235, -96.75059]]}
+  - {name: "Church yard of El Tule", from: 1600, to: now, area: [[17.04615, -96.63652], [17.04590, -96.63582], [17.04650, -96.63559], [17.04674, -96.63630]]}
+  - {name: "Yard of the convent of Cuilapan", from: 1560, to: now, area: [[16.99213, -96.77979], [16.99204, -96.77933], [16.99300, -96.77911], [16.99310, -96.77957]]}
+  - {name: "Western plaza of Atzompa", from: 650, to: 900, area: [[17.07852, -96.78434], [17.07841, -96.78324], [17.07919, -96.78315], [17.07930, -96.78426]]}
+  - {name: "Middle plaza of Atzompa", from: 650, to: 900, area: [[17.07851, -96.78312], [17.07842, -96.78220], [17.07920, -96.78212], [17.07929, -96.78303]]}
+
+# Parks and the gardens of the convents, with trees in them, and how many square metres each tree has.
+gardens:
+  - {name: "El Llano", from: 1800, to: now, spread: 130, area: [[17.06734, -96.72029], [17.06720, -96.71941], [17.06925, -96.71907], [17.06938, -96.71995]]}
+  - {name: "Trees of the main square", from: 1857, to: now, spread: 90, area: [[17.06045, -96.72576], [17.06030, -96.72503], [17.06097, -96.72488], [17.06112, -96.72561]]}
+  - {name: "Trees of the Alameda", from: 1843, to: now, spread: 90, area: [[17.06154, -96.72618], [17.06141, -96.72557], [17.06210, -96.72542], [17.06222, -96.72602]]}
+  - {name: "Garden of Santo Domingo", from: 1600, to: now, spread: 150, area: [[17.06611, -96.72259], [17.06590, -96.72120], [17.06705, -96.72100], [17.06727, -96.72240]]}
+  - {name: "Garden of La Soledad", from: 1700, to: 1880, spread: 150, area: [[17.06291, -96.73163], [17.06281, -96.73107], [17.06378, -96.73088], [17.06388, -96.73143]]}
+  - {name: "Huertas of La Trinidad", from: 1570, to: 1955, spread: 260, area: [[17.05203, -96.71736], [17.05150, -96.71421], [17.05416, -96.71372], [17.05469, -96.71687]]}
+  - {name: "Huertas by the Jalatlaco", from: 1600, to: 1930, spread: 240, area: [[17.06175, -96.71715], [17.06158, -96.71613], [17.06530, -96.71544], [17.06547, -96.71646]]}
+  - {name: "Orchards of San Felipe", from: 1650, to: now, spread: 420, area: [[17.09959, -96.71613], [17.09927, -96.71371], [17.10372, -96.71306], [17.10404, -96.71548]]}
+
+# A wall of defence was begun on the northern and western slopes between 300 and 100 BCE, in places 9 m high and 20 m wide. Its line here is
+# an estimate. The channel from San Felipe brought the city its water from the 18th century until about 1940; its arches in Xochimilco stand.
+walls:
+  - {name: Wall of Monte Albán, from: 200 BCE, to: 900, width: 10, height: 5, surface: causeway, points: [[17.04077, -96.77033], [17.04230, -96.77062], [17.04365, -96.77068], [17.04500, -96.77083], [17.04626, -96.77087], [17.04770, -96.77057], [17.04895, -96.76972], [17.04967, -96.76831], [17.04949, -96.76662], [17.04896, -96.76512]]}
+  - {name: Ruined wall of Monte Albán, from: 900, to: now, width: 9, height: 1.4, surface: mound, points: [[17.04077, -96.77033], [17.04230, -96.77062], [17.04365, -96.77068], [17.04500, -96.77083], [17.04626, -96.77087], [17.04770, -96.77057], [17.04895, -96.76972], [17.04967, -96.76831], [17.04949, -96.76662], [17.04896, -96.76512]]}
+  - {name: Channel from San Felipe, from: 1739, to: 1941, width: 1.4, height: 1.3, surface: causeway, points: [[17.09896, -96.71224], [17.09581, -96.71403], [17.09328, -96.71562], [17.08907, -96.71704], [17.08457, -96.71864], [17.08043, -96.72006], [17.07773, -96.72156], [17.07551, -96.72306], [17.07360, -96.72358], [17.07228, -96.72372]]}
+aqueducts:
+  - {name: Arches of Xochimilco, from: 1739, to: now, width: 1.8, height: 5, span: 6, surface: tuff, points: [[17.07228, -96.72372], [17.07099, -96.72389], [17.06970, -96.72410], [17.06874, -96.72420]]}
+bridges: []
+bridge_years: {}
+
+# Ways of earth that are estimates: how people went up to the city and between the towns, and the king's roads of the Spanish time, until
+# today's roads took their places.
+streets:
+  - {name: "Way from the plain to the city", from: 450 BCE, to: 900, width: 5, surface: earth, points: [[17.05219, -96.73812], [17.05004, -96.74564], [17.04968, -96.75223], [17.04797, -96.75787], [17.04824, -96.76211], [17.04797, -96.76540], [17.04716, -96.76700]]}
+  - {name: "Way down to Xoxocotlán", from: 300 BCE, to: 900, width: 4, surface: earth, points: [[17.04122, -96.76700], [17.03870, -96.76446], [17.03556, -96.75881], [17.03151, -96.75129], [17.02701, -96.74282], [17.02162, -96.73530]]}
+  - {name: "Way to Atzompa", from: 650, to: 900, width: 4, surface: earth, points: [[17.04770, -96.76813], [17.05129, -96.76775], [17.05579, -96.76587], [17.06029, -96.76493], [17.06568, -96.76822], [17.07108, -96.77293], [17.07557, -96.77810], [17.07827, -96.78074]]}
+  - {name: "Way down to Etla", from: 450 BCE, to: 900, width: 4, surface: earth, points: [[17.06029, -96.76493], [17.06748, -96.76352], [17.07737, -96.76540], [17.08996, -96.76729], [17.10255, -96.76917], [17.11425, -96.77105], [17.13693, -96.77475], [17.16011, -96.78047]]}
+  - {name: "Path through Hacienda Blanca", from: 1399 BCE, to: 450 BCE, width: 3, surface: earth, points: [[17.16011, -96.78047], [17.13693, -96.77475], [17.11425, -96.77105]]}
+  - {name: "King's road to Mexico", from: 1530, to: 1945, width: 6, surface: earth, points: [[17.06389, -96.72777], [17.06703, -96.73341], [17.07108, -96.73812], [17.08097, -96.74282], [17.09536, -96.74847], [17.11065, -96.75223], [17.12774, -96.76164], [17.13763, -96.77106], [17.16011, -96.78047]]}
+  - {name: "King's road to Mitla", from: 1530, to: 1945, width: 6, surface: earth, points: [[17.06343, -96.71789], [17.06253, -96.70707], [17.06208, -96.69390], [17.05803, -96.68262], [17.05668, -96.67133], [17.05128, -96.65346], [17.04551, -96.63606], [17.04227, -96.61866]]}
+  - {name: "Road to Cuilapan and Zaachila", from: 1530, to: 1940, width: 5, surface: earth, points: [[17.05624, -96.72824], [17.05130, -96.73247], [17.04230, -96.73530], [17.02881, -96.73389], [17.01802, -96.74282], [17.00633, -96.75881], [16.99553, -96.77856], [16.97845, -96.77385], [16.96226, -96.76068], [16.95237, -96.75034]]}
+  - {name: "Road to the south", from: 1530, to: 1945, width: 5, surface: earth, points: [[17.05309, -96.72260], [17.04500, -96.71648], [17.03151, -96.71178], [17.00723, -96.71038], [16.98924, -96.71273], [16.95956, -96.70709], [16.92988, -96.70616]]}
+  - {name: "Road to San Felipe", from: 1560, to: 1950, width: 4, surface: earth, points: [[17.06883, -96.72213], [17.07468, -96.71977], [17.08367, -96.71742], [17.09356, -96.71413], [17.10300, -96.71177]]}
+  - {name: "Runway", from: 1983, to: now, width: 40, surface: asphalt, points: [[17.00931, -96.72290], [16.98802, -96.72913]]}
+
+# Names on the map.
+quarters:
+  - {name: "Main plaza", at: [17.04203, -96.76775], kind: quarter, from: 300 BCE, to: now}
+  - {name: "El Gallo", at: [17.05894, -96.76352], kind: quarter, from: 200 BCE, to: 870}
+  - {name: "Atzompa hill", at: [17.07962, -96.78187], kind: hill, from: 1399 BCE, to: now}
+  - {name: "Monte Albán", at: [17.03690, -96.76822], kind: hill, from: 500 BCE, to: now}
+  - {name: "Cerro del Fortín", at: [17.07153, -96.73276], kind: hill, from: 1486, to: now}
+  - {name: "Cerro de San Felipe", at: [17.14212, -96.69953], kind: hill, from: 1399 BCE, to: now}
+  - {name: "Río Atoyac", at: [17.05534, -96.73530], kind: water, from: 1399 BCE, to: now}
+  - {name: "Río Salado", at: [17.05264, -96.68732], kind: water, from: 1399 BCE, to: now}
+  - {name: "Río Jalatlaco", at: [17.06523, -96.71592], kind: water, from: 1529, to: 1955}
+  - {name: "Hacienda Blanca", at: [17.13693, -96.77475], kind: quarter, from: 1399 BCE, to: now}
+  - {name: "Tierras Largas", at: [17.11469, -96.77152], kind: quarter, from: 1399 BCE, to: 900}
+  - {name: "Cuilapan", at: [16.99643, -96.77977], kind: quarter, from: 500, to: now}
+  - {name: "Zaachila", at: [16.95165, -96.74903], kind: quarter, from: 500, to: now}
+  - {name: "Xoxocotlán", at: [17.02639, -96.73333], kind: quarter, from: 500, to: now}
+  - {name: "Atzompa", at: [17.10111, -96.77778], kind: quarter, from: 1000, to: now}
+  - {name: "Huaxyacac", at: [17.06676, -96.72608], kind: quarter, from: 1486, to: 1521}
+  - {name: "Zócalo", at: [17.06069, -96.72532], kind: quarter, from: 1529, to: now}
+  - {name: "Jalatlaco", at: [17.06739, -96.71601], kind: quarter, from: 1525, to: now}
+  - {name: "Xochimilco", at: [17.07360, -96.72401], kind: quarter, from: 1525, to: now}
+  - {name: "Marquesado", at: [17.06946, -96.73605], kind: quarter, from: 1530, to: now}
+  - {name: "San Martín Mexicapan", at: [17.05804, -96.74216], kind: quarter, from: 1525, to: now}
+  - {name: "San Juan Chapultepec", at: [17.05210, -96.74000], kind: quarter, from: 1525, to: now}
+  - {name: "Trinidad de las Huertas", at: [17.05453, -96.71808], kind: quarter, from: 1570, to: now}
+  - {name: "San Felipe del Agua", at: [17.10795, -96.71144], kind: quarter, from: 1550, to: now}
+  - {name: "Santa Lucía", at: [17.06250, -96.69333], kind: quarter, from: 1550, to: now}
+  - {name: "San Antonio de la Cal", at: [17.02833, -96.70055], kind: quarter, from: 1550, to: now}
+  - {name: "Tlalixtac", at: [17.07095, -96.64776], kind: quarter, from: 1550, to: now}
+  - {name: "El Tule", at: [17.04497, -96.63512], kind: quarter, from: 1550, to: now}
+  - {name: "San Bartolo Coyotepec", at: [16.95760, -96.70662], kind: quarter, from: 1550, to: now}
+  - {name: "Reforma", at: [17.08007, -96.71648], kind: quarter, from: 1965, to: now}
+  - {name: "Airport", at: [16.99734, -96.72448], kind: quarter, from: 1983, to: now}

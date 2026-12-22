@@ -1425,6 +1425,18 @@ The Maya city of the Puuc hills, a land without rivers, from the first villages 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
 
+## The city of Monte Albán and Oaxaca (2026-12-22)
+
+The Zapotec city on its hill and the Spanish town in the valley below, from the villages of 1400 BCE to today in 32 stages: the empty land between the chiefs, the founding on the ridge, the Danzantes, the terraces, the wall, Building J, the great square, the quarter in Teotihuacan, Atzompa, the leaving of the city, Zaachila and Cuilapan, the gold of Tomb 7, the garrison of Huaxyacac, Antequera and its grid, Santo Domingo, the heavy cathedral, the red dye, Morelos, Juárez, the railway, the earthquake and the finds of 1931 and 1932, the Guelaguetza, World Heritage, the barricades of 2006 and today.
+
+- **What is known:** 124 landmarks. The buildings of the great plaza, the churches and the public buildings of Oaxaca stand where OpenStreetMap has them, with published sizes where one was found. Six new shapes draw the platforms with their panels and stairs, the building like an arrowhead, the platforms with sunken courts, the roofless basilica of Cuilapan, the theatre under its sail and the tree of El Tule.
+- **What is estimated:** every ordinary house before 1950, the terraces and homes on the slopes (laid out by rule to match the counts of people), the hamlets of the valley, the line of the wall, the places of Atzompa's buildings, the size of each village, the garrison, how many people lived in the Spanish town, and the year the Jalatlaco was covered.
+- **Debated, and said so in the texts:** who the Danzantes were, what Teotihuacan was to the city, how many people lived there (25,000 or 35,000), when the Aztecs came (1440 to 1495), and why the city was left.
+- **The ground:** the model of the surface shows the pyramids as humps, so the plaza is cut level by hand and the great platforms stand on it as landmarks.
+- **Shared code:** `mexico_city/modern.py` takes the Overture extract and how much detail to keep as arguments, with Mexico City's as the defaults.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
