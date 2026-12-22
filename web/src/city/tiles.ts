@@ -206,6 +206,8 @@ const STYLES: Style[] = [
     { gable: true, stepped: 55, tiled: 92, roofs: some('#b5623f', '#a85a3c', '#bf6e49', '#9c5540', '#b4694b', '#8f4f3c'), flats: some('#8a837a', '#968e84', '#7d776f') }),
   style(MATERIAL.timber, 1.9, 2.7, some('#8a7358', '#78634c', '#cbb893', '#6a5743', '#b8a37e', '#9a8263'),
     { gable: true, tiled: 95, roofs: some('#8f7a54', '#83704d', '#9a8560', '#7a6a55', '#a3694c', '#6f6355'), flats: some('#83704d', '#7a6a55') }),
+  // roofless (the walls of Pompeii since they were dug out: rubble of lava, tuff and brick between rooms open to the sky)
+  style(MATERIAL.blocks, 0, 0, some('#bfab92', '#b5a189', '#c8b59c', '#ab9883', '#c2a68c', '#cfbfa8', '#bb9580'), { flats: some('#cdbfa9', '#c2b49f', '#d6c9b4') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

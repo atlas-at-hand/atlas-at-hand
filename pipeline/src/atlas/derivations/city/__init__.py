@@ -98,10 +98,10 @@ def quarter(entry: dict, heights: ground.Ground) -> dict:
             "from": place.year(entry["from"]), "to": place.year(entry["to"])}
 
 
-def streets(entries: list[dict], water=None) -> list[dict]:
-    """The hand-drawn streets for the index, without what would lie in the water."""
+def streets(entries: list[dict], water=None, every: float = 60) -> list[dict]:
+    """The hand-drawn streets for the index, without what would lie in the water. They follow the ground `every` so many metres."""
     return [{"from": place.year(s["from"]), "to": place.year(s["to"]), "width": s["width"], "surface": s.get("surface") or ("stone" if place.year(s["to"]) > 0 else "earth"),
-             "points": np.round(np.array(piece.segmentize(60).coords), 1).tolist()}
+             "points": np.round(np.array(piece.segmentize(every).coords), 1).tolist()}
             for s in entries for piece in shapely.get_parts(place.line(s["points"]) if water is None else place.line(s["points"]).difference(water)) if piece.length > 5]
 
 

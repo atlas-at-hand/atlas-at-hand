@@ -368,6 +368,11 @@ BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
 # The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
 MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
 
+# 1.6 km north of the ancient town, so that Pompeii, the villas around it, Oplontis and Boscoreale lie on the finer ground in the
+# middle, and Herculaneum 11 km to the west, Vesuvius with its crater, Stabiae and Castellammare in the south and the mouth of the Sarno
+# on the rest. Vesuvius rises to 1,281 m.
+POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

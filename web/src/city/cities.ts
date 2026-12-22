@@ -156,6 +156,11 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From the south-west over the old coast, across the forum and the theatres to the amphitheatre, with Vesuvius behind on the left.
+    id: 'pompeii', lat: 40.765, lon: 14.48, reach: 13_000,
+    home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

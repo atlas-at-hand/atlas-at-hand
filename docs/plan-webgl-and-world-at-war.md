@@ -1078,6 +1078,18 @@ From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the g
 - **Speed** on this MacBook while the map turns over the palaces, in a large sharp window: 33 frames a second in 561 BCE (29 ms and 4.2 million triangles) and 31 today (30 ms, 3.2 million), and 38 over Hillah. It has not been measured on a real phone.
 - **Size:** 7.8 MB on disk for all dates. Deriving takes 82 seconds.
 
+## The city of Pompeii (2026-12-22)
+
+Pompeii and the towns under Vesuvius, from the huts of Longola around 900 BCE to today in 32 stages: the Oscan villages, the first wall and the Doric temple, Etruscans and Greeks, the Samnites, the limestone wall, the rich second century, Sulla's siege and his colony, the Forum in marble, the riot of 59, the earthquake of 62, the town of 78, the buried land of 79, huts on the ash, the eruptions of 472, 1631, 1906 and 1944, Torre Annunziata, Fontana's canal, the first digs, the French, Fiorelli, the sanctuary, Spinazzola and Maiuri, the earthquake of 1980 and the digs of today. Herculaneum, Oplontis, Stabiae and the villas around Pompeii are in it too.
+
+- **What is known:** 168 landmarks, those that can be seen on their outlines in OpenStreetMap where it has them. The ancient streets, the outlines of about 300 houses and shops and 47 km of room walls come from OpenStreetMap too, so the ruins of today are mostly the real ones. Each part of the town is dug out in its own years. Today's houses, about 138,000 outlines, take their years from the census of 2011.
+- **What is estimated:** every other house of the ancient town, the streets of the third that is not dug out, where in its years a part was dug, all of Herculaneum outside the pit, the country houses and farms, the shore and the mouth of the Sarno before 79, the later towns before our time, and the figures for population before the counts.
+- **Debated, and said so in the texts:** the day of the eruption of 79 (24 August or October), the year of the earthquake (62 or 63), and what Eumachia's building and the Schola Armaturarum were for.
+- **New shapes:** one landmark shape (`domus`), houses and public buildings with atria, gardens and paved courts, and one house style (`roofless`), walls without a roof.
+- **Known flaws:** the ground is today's at all times, so Vesuvius has its crater before 79 and the town does not lie under its ash. Neither eruptions nor lava streams are drawn, only which towns they emptied. The railway Circumvesuviana has its course of today.
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 21 frames a second in 78 (44 ms and 1.3 million triangles) and 23 today (39 ms, 2.2 million). It has not been measured on a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes 80 to 145 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

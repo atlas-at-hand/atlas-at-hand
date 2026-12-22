@@ -672,6 +672,15 @@ GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/babylon/` are the
 atlas's own, under CC BY-SA 4.0.
 
+The houses, streets, ruins, shores and trees of Pompeii and the towns under
+Vesuvius (`pompeii/` in a release) are derived from OpenStreetMap, under the Open
+Database License, and so are these. The heights of the ground come from TINITALY
+1.1 (INGV, CC BY 4.0), the ages of many of today's houses from Istat's census of
+2011 (CC BY 4.0), and the years and heights of houses built after 1975 from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), all changed. The texts, landmarks and outlines in `content/pompeii/`
+are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at
