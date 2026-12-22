@@ -385,6 +385,11 @@ TROY = City("troy", 39.9575, 26.2389, first=-4799)
 # the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
 HAVANA = City("havana", 23.1280, -82.3650, first=1000)
 
+# Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
+# middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
+# The valley lies about 1,050 m up and the hills reach some 1,500 m.
+GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0, base=1050.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

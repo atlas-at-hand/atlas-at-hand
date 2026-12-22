@@ -264,6 +264,7 @@ const en = {
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
   'cityEnterText.persepolis': 'See the palaces of the Persian kings rise on their terrace and burn, Istakhr of the Sasanians and the tombs in the cliff, up close.',
+  'cityEnterText.great_zimbabwe': 'See Great Zimbabwe grow from a few farms under a granite hill into a city of dry stone, empty, and become a ruin that a country is named after, up close.',
   'cityEnterText.havana': 'See Havana grow from a few huts by a deep bay into a walled city of forts, sugar and slaves, and then along the Malecón to Vedado, up close.',
   'cityEnterText.hue': 'See the capital of the Nguyễn grow by the Perfume River, with its citadel, palaces and the tombs of the emperors, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',

@@ -12,6 +12,7 @@ import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './perse
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
+import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -321,6 +322,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ramp': return ramp(out, shape);
     case 'trench': return trench(out, shape);
     case 'horse': return horse(out, shape);
+    case 'daga': return daga(out, shape, look);
+    case 'stonecone': return stonecone(out, shape);
+    case 'monoliths': return monoliths(out, shape);
+    case 'boulders': return boulders(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

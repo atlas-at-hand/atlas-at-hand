@@ -73,7 +73,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe",
          "babylonian",
          "apadana", "takht", "crag", "cruciform", "relief", "kaba", "tentcity",
-         "megaron", "ramp", "trench", "horse"}
+         "megaron", "ramp", "trench", "horse",
+         "daga", "stonecone", "monoliths", "boulders"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -154,7 +155,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar",
+                "daga", "stonecone"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -269,6 +271,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["gap"] + shape["height"] * 0.6, shape["height"] * 0.9, turn)
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
+    if kind == "monoliths":
+        return place.rectangle(x, y, shape["count"] * shape["spacing"], 1, turn)
     if kind == "babylonian" and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]

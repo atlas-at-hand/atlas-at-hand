@@ -410,6 +410,11 @@ export const CITIES = [
     id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
     home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
   },
+  {
+    // From over the valley in the south, with the Great Enclosure in front, the hill behind it and the lake beyond on the right.
+    id: 'great_zimbabwe', lat: -20.25, lon: 30.93, reach: 13_000,
+    home: { lat: -20.2715, lon: 30.9343, height: 900, tilt: 60, heading: -8 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
