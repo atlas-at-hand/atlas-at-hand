@@ -1445,10 +1445,10 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **What is known:** 167 landmarks, most of them on their outlines in OpenStreetMap, the New Walls and their forts, and the breakwaters and piers of today. Today's houses take their years from the census of 2011. The ground is TINITALY.
 - **What is estimated:** every house before today, the towers of the families, the older rings of the walls, every coast before today's and many of the years when land was won from the sea, the years of the lanes of the old town, the share of houses that the bombs destroyed, and the villages.
 - **What is debated:** how many people Genoa had before 1800, how many were carried off in 935, and how many died in 1348 and in 1657. The texts say so.
-- **Known flaws:** the ground is today's at all times, so the hills of San Benigno and Sant'Andrea, which were cut away, are missing. The Bisagno below Brignole is drawn as today, under its cover. The container quays lie as they do now from the year of the first moles. The road tunnels under the hills are not drawn.
+- **Known flaws:** the ground is today's at all times, so the hills of San Benigno and Sant'Andrea, which were cut away, are missing. Roads cross the rivers without bridges, and the Bisagno has gaps where today's map covers it. The container quays lie as they do now from the year of the first moles. The road tunnels under the hills are not drawn.
 - **Shared code:** the kinds of landmark and the two styles of houses that are new here stand at the end of their lists, and nothing that other cities use has changed. The quays are Lisbon's.
-- **Speed**: SPEED
-- **Size:** SIZE
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
+- **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
 ## Not decided here
 

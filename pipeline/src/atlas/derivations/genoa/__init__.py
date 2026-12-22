@@ -35,6 +35,8 @@ NAMES = [{"name": "Genua", "until": 600}]
 ELEVATED = ("Strada Aldo Moro", "Viadotto Genova San Giorgio", "Viadotto Genova-San Giorgio")
 # Cells of about 13 m: gaps between houses up to this many are paved.
 GAPS = 5
+# Water inland of more square metres than this is a river, and greens in the old town of fewer are lawns of today's squares.
+STREAM, LAWN = 20_000, 4_000
 # Land lies at least this far above the sea.
 SHORE = 1.0
 
@@ -62,6 +64,16 @@ ATTRIBUTION = (
 def genoa(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
     with place.visit(place.GENOA):
         return [_genoa(record, data_dir, data_dir / "web" / release)]
+
+
+def _streets(entries: list[dict], shore: shores.Shores) -> list[dict]:
+    """The streets of the content, without what lay in the sea when they were laid out."""
+    seas = {made: shore.before(made).buffer(4) for made in [*shore.years, place.NOW]}
+    out = []
+    for made, sea in seas.items():
+        before = max((y for y in shore.years if y < made), default=-place.NOW)
+        out += city.streets([s for s in entries if before <= place.year(s["from"]) < made], sea)
+    return out
 
 
 def _heights(data_dir: Path) -> ground.Ground:
@@ -97,14 +109,20 @@ def _genoa(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     geography, entries = place.content("geography"), place.content("landmarks")
     measured = _heights(data_dir)
     inland, green, fields = city.land(features)
+    old = place.area(geography["old"])
     water = shores.sea(features, inland, measured)
     green = [(part, dense) for shape, dense in green for part in place.polygons(shape.difference(water)) if part.area > 300]
     shore = shores.shores(water, geography["fills"])
+    streams = [p for p in inland if p.area > STREAM]
     first_sea = shore.before(shore.years[0])
     ponds = [p for p in inland if p.area > 4000 and p.distance(water) > 30]
     heights = _sea_level(measured, water)
-    ground.write_land(folder / "land.webp", [water, *ponds], [s for s, _ in green], fields)
-    earlier = shores.write(folder, shore)
+    # The squares of the old town had no lawns until late, and one picture serves all ages.
+    paved = shapely.union_all([area for e in geography["squares"] if old.contains((area := place.area(e["area"])).centroid)])
+    lawns = [s.difference(paved) for s, _ in green if not (s.area < LAWN and old.contains(s.centroid))]
+    ground.write_land(folder / "land.webp", [water, *ponds, *streams], lawns, fields)
+    # The rivers were there at all times. The sea alone decides where houses and roads may be.
+    earlier = shores.write(folder, shores.Shores(shapely.union_all([water, *streams]), shore.fills))
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
@@ -119,7 +137,6 @@ def _genoa(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     lines += quay_walls
 
     rows = modern.outlines(features, {e["osm"] for e in entries if "osm" in e})
-    old = place.area(geography["old"])
     sites = shapely.union_all([shape for shape, _, end in taken if end > 2020])
     lanes = shapely.STRtree([place.plane(f.shape) for f in features if f.tags.get("highway") and f.shape.geom_type == "LineString"])
     small, drawn, small_land = churches.minor(rows, heights, old, sites, lanes)
@@ -155,7 +172,7 @@ def _genoa(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "names": NAMES, "sea": True, "shores": earlier, "minor": small,
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], first_sea.buffer(4)), *roads],
+        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*_streets(geography["streets"], shore), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]

@@ -80,6 +80,12 @@ def kind_of(year: int, rng: np.random.Generator) -> str:
     return "flats" if year < 1964 else "polykatoikia"
 
 
+# A house of the old town of more square metres than this is a block that took the place of several, or a palace.
+WHOLE = 1100
+# Tanks for oil and grain. Without a year of their own they come from the time when the port first had them, an estimate.
+TANKS = {"storage_tank", "silo", "gasometer"}
+
+
 def looks(tags: dict[str, str], area: float, year: int, *, mean: float, town: bool, rng: np.random.Generator) -> tuple[str, float]:
     """A kind and a height for a building of today. Tagged heights and floors win over what is usual.
 
@@ -91,7 +97,7 @@ def looks(tags: dict[str, str], area: float, year: int, *, mean: float, town: bo
         kind, height = "church", min(9 + area**0.5 * 0.38, 24)
     elif use in SMALL or area < 30:
         kind, height = "hall", 3.0
-    elif use in HALLS or (area > 2800 and use not in ("apartments", "residential", "yes")):
+    elif use in HALLS or tags.get("man_made") in TANKS or (area > 2800 and use not in ("apartments", "residential", "yes")):
         kind, height = "hall", rng.uniform(7, 13)
     elif use in HOUSES or (not town and area < 130 and mean < 8):
         kind, height = "villa" if year > 1880 else "genoese", rng.uniform(5, 9)
@@ -201,12 +207,14 @@ def buildings(rows: list[Outline], data_dir: Path, geography: dict, shores: Shor
         elif reached is None:
             year = int(own.integers(1780, CENSUS))
         elif in_old and own.random() < 0.9:
-            # The old town keeps most of its houses, medieval ones under later fronts and floors.
-            first = max(reached, 1200)
+            # The old town keeps most of its houses, medieval ones under later fronts and floors. Its few whole blocks are later.
+            first = max(reached, 1200 if shape.area < WHOLE else 1780)
             year = int(own.triangular(first, max(first + 1, 1590), max(first + 2, 1860)))
         else:
             first = max(reached, 1700)
             year = int(own.integers(first, max(first + 1, CENSUS)))
+        if tags.get("man_made") in TANKS and not known:
+            year = max(year, int(own.integers(1925, 1970)))
         if won and year <= won:
             # A start_date of a century can fall before the ground was won from the sea.
             year = won + int(own.integers(1, 10))
