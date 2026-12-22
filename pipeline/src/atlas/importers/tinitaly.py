@@ -1,4 +1,4 @@
-"""The bare ground of Rome, Venice, Naples and Florence and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
+"""The bare ground of Rome, Venice, Naples, Pompeii and Florence and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
 
 from __future__ import annotations
 

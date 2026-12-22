@@ -8,12 +8,19 @@ import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bru
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { babylonian } from './babylon';
+import { bekhen, colossi, djeser, hypogeum, naos, papyrus, sphinxes, vaults } from './thebes';
 import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
+import { domus } from './pompeii';
+import { palmyrene } from './palmyra';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
 import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
+import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched } from './cahokia';
+import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
+import { boulders, daga, monoliths, stonecone } from './zimbabwe';
+import { caballitos, ciudadela, huaca } from './chimu';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -84,7 +91,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag']);
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -348,6 +355,36 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
+    case 'domus': return domus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'earthwork': return earthwork(out, shape, look);
+    case 'henge': return henge(out, shape);
+    case 'thatched': return thatched(out, shape);
+    case 'post': return post(out, shape);
+    case 'catenary': return catenary(out, shape);
+    case 'deckarch': return deckarch(out, shape);
+    case 'steamboat': return steamboat(out, shape);
+    case 'bottle': return bottle(out, shape);
+    case 'ziggurat': return ziggurat(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'shaftgrave': return shaftgrave(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'reedhall': return reedhall(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'reedboat': return reedboat(out, shape);
+    case 'shelter': return shelter(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'daga': return daga(out, shape, look);
+    case 'stonecone': return stonecone(out, shape);
+    case 'monoliths': return monoliths(out, shape);
+    case 'boulders': return boulders(out, shape);
+    case 'palmyrene': return palmyrene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'bekhen': return bekhen(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'papyrus': return papyrus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'naos': return naos(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'djeser': return djeser(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'colossi': return colossi(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'sphinxes': return sphinxes(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'hypogeum': return hypogeum(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'vaults': return vaults(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'caballitos': return caballitos(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'kukulkan': return kukulkan(out, shape, look);
     case 'guerreros': return guerreros(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'hypostyle': return hypostyle(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));

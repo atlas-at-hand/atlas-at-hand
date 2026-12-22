@@ -216,6 +216,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - India's northern zone tags drains and canals as `water=river` too, such as the Najafgarh drain. `derivations/delhi/river.py` keeps only what touches points in the Yamuna.
 - Around Isfahan it has about 13,000 building outlines, a small part of what stands, but nearly every street and lane. Overture Maps adds nothing there, and Microsoft's outlines leave Iran out, so `derivations/isfahan/modern.py` lays out houses between the streets. The Zayandeh Rud is `water=river` with `intermittent=yes` in some stretches and only a middle line in others (`derivations/isfahan/river.py`).
 - Around Persepolis it has about 11,000 building outlines, most of them in Marvdasht and its villages, and every street, so the rest of today's houses are laid out by Isfahan's rules. The ruins on the terrace have outlines and names, but `historic=ruins` without `building`. The mountains of rock, such as the cliff of Naqsh-e Rostam, are `natural=cliff` lines.
+- Around Luxor (`openstreetmap-egypt-2026`) the ruins of the temples and precinct walls have outlines and most tombs of the Valley of the Kings a point or line, with names in several spellings. The Isheru, the lake of Mut, is a horseshoe, so a point in its middle lies on land. The Nile is one relation (`r2063478`) with its islands as holes, and most ponds in the south-east are basins of the waterworks.
 
 ### istat-census-2011-lazio and tinitaly-1.1
 
@@ -391,6 +392,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
+- Around Palmyra it has the ruins, tombs and streets in detail but only about 490 buildings, so the houses come from Overture. The Temple of Bel is called `Temple of Baal`, the late Roman wall is several lines named `Justinian wall` with every tower drawn, and the outlines of the tower tombs carry `historic=memorial` and no names. The grounds of the hotel by the Temple of Baalshamin are named `Zenobia Cham Palace`.
 
 ### openstreetmap-jordan-2026
 
@@ -499,8 +501,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Quito (`overture-quito-2026`) 321,487 outlines come from Google, 159,266 from Microsoft and 158,021 from OpenStreetMap.
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
+- Around Thebes and Luxor (`overture-thebes-2026`) 85,904 outlines come from Microsoft, 42,402 from Google and 4,896 from OpenStreetMap. Inside `site` of `content/thebes/geography.yaml`, among the ruins, none is taken for a house.
 - Around Babylon and Hillah (`overture-babylon-2026`) 167,933 outlines come from Microsoft and 1,139 from OpenStreetMap. Among the ruins Microsoft's programs took walls that were dug out for houses, so inside `site` of `content/babylon/geography.yaml` only the named ones stay. When the network is slow, reading the box of all 512 files of a release fails again and again. Overture's STAC catalogue (`https://stac.overturemaps.org/<release>/buildings/building/collection.json`) gives the box of each file, and a dataset of only the files that touch the city holds the same outlines.
 - Around Troy (`overture-troy-2026`) 11,955 outlines come from Microsoft and 4,047 from OpenStreetMap, none with a year. OpenStreetMap has the streams of the plain only as lines, so `derivations/troy/water.py` gives them widths. Its walls of the excavation are tagged as ruins and buildings, and the programs took some for houses, so nothing without tags is drawn inside `site`.
+- Around Cahokia and St. Louis (`overture-cahokia-2026`) 112,054 outlines come from Microsoft, 62,644 from OpenStreetMap and 2,744 from Esri Community Maps, whose licence is CC BY 4.0. The city lies on a state line, so `openstreetmap-missouri-illinois-2026` holds two extracts. What crosses the line is in both, sometimes cut, so `derivations/cahokia` keeps the larger piece of each id. The USGS's 1/3 arc-second model still holds the mounds and today's landfills.
+- Around Ur and Nasiriyah (`overture-ur-2026`) 68,339 outlines come from Microsoft and 800 from OpenStreetMap, none with a year. OpenStreetMap's mappers drew the walls of the ruins and single steps of the ziggurat as buildings, so nothing is drawn inside `site`. Its hospitals, power stations and refineries are areas of whole grounds, so a landmark there needs a point instead of an `osm` id.
+- Around Palmyra (`overture-palmyra-2026`) 9,139 outlines come from Microsoft and 510 from OpenStreetMap, which alone has fewer than 500 houses in the box. Both have ancient walls as buildings, so inside `site` of `content/palmyra/geography.yaml` only those with a use of our time stay. It was read from the one release file that touches the city, found as for Babylon.
 - Around Huế (`overture-hue-2026`) 321,220 outlines come from Google, 119,748 from Microsoft and 8,605 from OpenStreetMap.
 - Around Mohenjo-daro (`overture-mohenjo-daro-2026`) 43,030 outlines come from Google, 38,135 from Microsoft and 39 from OpenStreetMap. The programs took some excavated walls for houses, so `derivations/mohenjo_daro/modern.py` leaves out those inside the site.
 - Around Teotihuacan (`overture-teotihuacan-2026`) 181,102 outlines come from Microsoft, 137,854 from Google and 1,716 from OpenStreetMap.
@@ -512,10 +518,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
+- Around Great Zimbabwe (`overture-great-zimbabwe-2026`) 24,984 outlines come from Google, 12,066 from Microsoft and only 545 from OpenStreetMap, none with a year. The programs took boulders and walls of the ruins for houses, so `derivations/great_zimbabwe/modern.py` keeps only named or tagged ones inside `ruins`.
 - Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
+- Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -537,6 +545,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
 - Around Lima the Rímac is a `water=river` area. Most huacas are `historic=archaeological_site` areas that cover the whole site, not the mound, so `content/lima/landmarks.yaml` gives some of them a place of their own. The canals of the valley (Surco, Huatica) are only partly mapped, as `waterway=canal` or `ditch` lines.
+- Around Trujillo the palaces of Chan Chan are areas without a building tag, some of them only `barrier=city_wall`, and the Moche is a `waterway=river` line with banks (`water=river` areas) only in part, whose bed `derivations/chan_chan/water.py` widens. The Río Seco at Huanchaco has such areas too, but is dry. Many streets of the hillside quarters are mapped, but few of the houses.
 
 ### openstreetmap-ecuador-2026
 
@@ -620,6 +629,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
 - The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
+- The same extract maps the ruins of Pompeii closely: about 4,400 `barrier=wall` lines (47 km) are the walls of the rooms, nearly all without a height, and about 280 areas with `historic=archaeological_site` and no `building` tag are houses and shops with their old address in the name. The nine regions and the whole town are such areas too. The Vettii, Menander, the Tragic Poet, the theatres and the amphitheatre are relations. The reader keeps no points, and every closed way comes twice, as a line and as an area. The houses of Herculaneum are `building=house`, so leave them out of today's houses. The Circumvesuviana is `railway=narrow_gauge`.
 
 ### istat-census-2011-toscana
 

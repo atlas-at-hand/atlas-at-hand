@@ -18,6 +18,8 @@ export interface Ages {
   fresh: number;
   /** How much of the city's ground had gone back to grass and gardens between its houses. */
   thin: number;
+  /** In a `dry` country: how far the valley has gone back to bare ground, except where today's fields and woods are. */
+  withered?: number;
   /** Gardens inside the blocks before our time, as `modern` draws them today. */
   yards?: number;
   /** Where the ground has `fields`: the share of them still in the strips of open fields, before they were enclosed in blocks. */

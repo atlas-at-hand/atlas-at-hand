@@ -1,0 +1,254 @@
+# The old course of the river, the quarters, villages, farms, sunken fields, squares, gardens, walls, roads, canals and the
+# watered valley of Chan Chan and Trujillo through time. Places are latitude and longitude. All of it is drawn by hand from
+# general knowledge of published plans, today's streets and the ground, and is approximate. The outlines of the palaces come
+# from OpenStreetMap (landmarks.yaml), as do today's coast and river (derivations/chan_chan/water.py). Today's houses come from
+# Overture Maps and OpenStreetMap (derivations/chan_chan/modern.py).
+
+# Early in the 17th century treasure hunters turned the Moche against the Huaca del Sol. Where it ran before is not known: the
+# old course drawn here passes farther to the north-west, over fields that lie as low, and is a guess. `reach` is the stretch
+# of today's river that took its place.
+courses:
+  - {name: Moche, until: 1605, width: 34,
+     points: [[-8.1275, -78.9860], [-8.1262, -78.9905], [-8.1248, -78.9950], [-8.1258, -79.0005], [-8.1300, -79.0050], [-8.1355, -79.0080], [-8.1405, -79.0105], [-8.1441, -79.0148]],
+     reach: [[-8.1255, -78.9868], [-8.1290, -78.9868], [-8.1300, -78.9945], [-8.1350, -78.9990], [-8.1420, -79.0060], [-8.1450, -79.0138], [-8.1428, -79.0142], [-8.1385, -79.0080], [-8.1300, -79.0010], [-8.1255, -78.9975], [-8.1245, -78.9920]]}
+
+# The Spanish city, from the first quarter that takes a place. `levels` are the share of the land that was built, by year.
+# `core` is the grid of 1534 around the main square, of about 40 hectares; `town` the rest of the ground inside the oval wall
+# of 1687, where orchards lay until the 19th century, and the first quarters outside it. The earthquake of 1619 threw the whole
+# town down, and that of 1759 much of it.
+towns:
+  - {name: The grid, style: core, lot: 520,
+     levels: [[1533, 0.05], [1535, 0.14], [1544, 0.4], [1577, 0.6], [1618, 0.72], [1620, 0.25], [1640, 0.6], [1690, 0.78], [1758, 0.86], [1760, 0.68], [1800, 0.9], [1900, 0.95], [1955, 0.95]],
+     area: [[-8.1090, -79.0318], [-8.1150, -79.0308], [-8.1153, -79.0280], [-8.1107, -79.0243], [-8.1072, -79.0262]]}
+  - {name: Inside the wall, style: town, lot: 430,
+     levels: [[1545, 0.02], [1577, 0.08], [1618, 0.16], [1620, 0.05], [1690, 0.22], [1758, 0.36], [1760, 0.28], [1820, 0.42], [1870, 0.52], [1900, 0.8], [1932, 0.92], [1955, 0.95]],
+     area: [[-8.1109, -79.0323], [-8.1067, -79.0288], [-8.1057, -79.0263], [-8.1063, -79.0241], [-8.1078, -79.0224], [-8.1090, -79.0221], [-8.1098, -79.0222], [-8.1133, -79.0240], [-8.1158, -79.0266], [-8.1160, -79.0295], [-8.1154, -79.0308], [-8.1136, -79.0322]]}
+  - {name: Chicago, style: town, lot: 300, levels: [[1895, 0.03], [1915, 0.3], [1932, 0.6], [1955, 0.88]],
+     area: [[-8.1105, -79.0205], [-8.1140, -79.0225], [-8.1172, -79.0245], [-8.1200, -79.0200], [-8.1150, -79.0158], [-8.1105, -79.0150]]}
+  - {name: La Unión, style: town, lot: 300, levels: [[1895, 0.03], [1915, 0.3], [1932, 0.55], [1955, 0.88]],
+     area: [[-8.1050, -79.0232], [-8.1078, -79.0208], [-8.1100, -79.0200], [-8.1095, -79.0140], [-8.1040, -79.0150], [-8.1018, -79.0200]]}
+  - {name: Pedro Muñiz, style: town, lot: 300, levels: [[1900, 0.03], [1920, 0.25], [1932, 0.5], [1955, 0.85]],
+     area: [[-8.1040, -79.0285], [-8.1046, -79.0258], [-8.1012, -79.0250], [-8.0975, -79.0262], [-8.0990, -79.0300]]}
+
+# Quarters of small rooms wall to wall without a grid of streets. `lords` has walled houses of adobe instead, which stood
+# between the palaces. How far each quarter reached and how full it was in each century is a guess, made so that the city has
+# most of its craftspeople in the last century of Chimor. The Moche town lay between the Huaca del Sol and the Huaca de la Luna.
+barrios:
+  - {name: Houses of lords in the north, style: lords, lot: 1500, levels: [[1220, 0.1], [1270, 0.45], [1400, 0.75], [1470, 0.8], [1480, 0.3], [1500, 0.05], [1534, 0]],
+     area: [[-8.0986, -79.0737], [-8.1004, -79.0743], [-8.1024, -79.0675], [-8.1007, -79.0670]]}
+  - {name: Houses of lords by the gates, style: lords, lot: 1300, levels: [[1220, 0.1], [1270, 0.4], [1400, 0.7], [1470, 0.75], [1480, 0.3], [1500, 0.05], [1534, 0]],
+     area: [[-8.0947, -79.0733], [-8.1016, -79.0756], [-8.1018, -79.0750], [-8.0949, -79.0727]]}
+  - {name: Houses of lords in the middle, style: lords, lot: 1300, levels: [[1000, 0.1], [1150, 0.4], [1400, 0.7], [1470, 0.75], [1480, 0.3], [1500, 0.05], [1534, 0]],
+     area: [[-8.1057, -79.0755], [-8.1063, -79.0738], [-8.1086, -79.0745], [-8.1085, -79.0755], [-8.1082, -79.0763]]}
+  - {name: Houses of lords in the east, style: lords, lot: 1500, levels: [[1000, 0.1], [1150, 0.35], [1400, 0.6], [1470, 0.65], [1480, 0.25], [1500, 0.05], [1534, 0]],
+     area: [[-8.1025, -79.0685], [-8.1027, -79.0677], [-8.1055, -79.0676], [-8.1079, -79.0684], [-8.1076, -79.0693], [-8.1058, -79.0696]]}
+  - {name: Barrios of Chan Chan, style: cluster, lot: 150, levels: [[885, 0.06], [1000, 0.2], [1200, 0.4], [1300, 0.5], [1400, 0.72], [1470, 0.8], [1480, 0.35], [1500, 0.1], [1534, 0]],
+     area: [[-8.1133, -79.0856], [-8.1102, -79.0853], [-8.1063, -79.0835], [-8.1064, -79.0829], [-8.1062, -79.0811], [-8.1049, -79.0805], [-8.1019, -79.0804], [-8.1013, -79.0807], [-8.1002, -79.0801], [-8.0986, -79.0784], [-8.0987, -79.0778], [-8.0933, -79.0759], [-8.0945, -79.0720], [-8.0922, -79.0709], [-8.0946, -79.0634], [-8.0954, -79.0637], [-8.0950, -79.0650], [-8.1018, -79.0671], [-8.1023, -79.0662], [-8.1049, -79.0674], [-8.1057, -79.0664], [-8.1077, -79.0672], [-8.1074, -79.0680], [-8.1168, -79.0716], [-8.1159, -79.0748], [-8.1160, -79.0772]]}
+  - {name: East of the palaces, style: cluster, lot: 220, levels: [[950, 0.03], [1150, 0.08], [1300, 0.14], [1400, 0.22], [1470, 0.25], [1480, 0.08], [1500, 0.03], [1534, 0]],
+     area: [[-8.0954, -79.0637], [-8.0975, -79.0588], [-8.1065, -79.0588], [-8.1164, -79.0631], [-8.1166, -79.0714], [-8.1075, -79.0680], [-8.1057, -79.0663], [-8.1049, -79.0674], [-8.1022, -79.0661], [-8.1018, -79.0671]]}
+  - {name: Moche town, style: cluster, lot: 150, levels: [[80, 0.08], [150, 0.3], [300, 0.55], [450, 0.72], [600, 0.85], [780, 0.7], [850, 0.15], [900, 0.02], [960, 0]],
+     area: [[-8.1288, -78.9935], [-8.1303, -78.9893], [-8.1335, -78.9893], [-8.1352, -78.9925], [-8.1400, -78.9950], [-8.1375, -78.9990], [-8.1335, -78.9968], [-8.1310, -78.9958]]}
+
+# Villages and towns. `size` is the length and width of the built ground in metres, and `turn` the direction of its length from
+# north. Gramalote has the outline of its site; the others' places are those of today's villages and of sites on the map, and
+# their sizes are guesses. After the Spanish come the villages where they gathered the Indians of the valley, and the ports.
+villages:
+  - {name: Gramalote, at: [-8.0998, -79.1068], size: [240, 135], turn: 61, dense: true, lot: 130, slack: 2, levels: [[-1530, 0.3], [-1499, 0.6], [-1400, 0.85], [-1250, 0.7], [-1190, 0]]}
+  - {name: Pampa La Cruz, at: [-8.0850, -79.1203], size: [420, 180], turn: 165, dense: true, lot: 160, levels: [[-400, 0.25], [-100, 0.45], [450, 0.6], [800, 0.45], [1000, 0.3], [1450, 0.4], [1534, 0]]}
+  - {name: Huanchaco, at: [-8.0798, -79.1190], size: [560, 280], turn: 20, lot: 260, levels: [[850, 0.1], [1200, 0.35], [1450, 0.5], [1535, 0.35], [1600, 0.25], [1800, 0.35], [1900, 0.5], [1945, 0.65]]}
+  - {name: Huanchaquito, at: [-8.0890, -79.1155], size: [320, 180], turn: 160, dense: true, lot: 160, levels: [[900, 0.2], [1300, 0.4], [1470, 0.5], [1535, 0.25], [1650, 0.1], [1900, 0.15], [1945, 0.3]]}
+  - {name: Cerro Arena, at: [-8.1395, -78.9665], size: [1900, 1000], turn: 35, dense: true, lot: 260, slack: 3, levels: [[-415, 0.1], [-399, 0.45], [-350, 0.5], [-300, 0.2], [-260, 0]]}
+  - {name: Foot of Cerro Blanco, at: [-8.1335, -78.9905], size: [340, 260], turn: 20, dense: true, lot: 170, levels: [[-300, 0.15], [-100, 0.5], [80, 0.6], [150, 0]]}
+  - {name: Fields of Santa Rosa, at: [-8.1180, -78.9850], size: [300, 200], turn: 60, dense: true, lot: 180, levels: [[-300, 0.2], [-100, 0.5], [600, 0.5], [900, 0.35], [1470, 0.4], [1534, 0]]}
+  - {name: Fields by the river, at: [-8.1430, -79.0240], size: [320, 220], turn: 40, dense: true, lot: 180, levels: [[-300, 0.2], [-100, 0.45], [600, 0.5], [1470, 0.5], [1534, 0]]}
+  - {name: Mansiche, at: [-8.1030, -79.0445], size: [420, 320], turn: 16, lot: 320, levels: [[1100, 0.15], [1400, 0.4], [1500, 0.35], [1560, 0.45], [1700, 0.4], [1900, 0.5], [1945, 0.65]]}
+  - {name: Huamán, at: [-8.1370, -79.0400], size: [380, 280], turn: 30, lot: 320, levels: [[1100, 0.15], [1450, 0.4], [1560, 0.4], [1700, 0.35], [1900, 0.45], [1945, 0.6]]}
+  - {name: Moche, at: [-8.1714, -79.0089], size: [620, 480], turn: 14, lot: 340, levels: [[1000, 0.1], [1450, 0.25], [1560, 0.35], [1700, 0.4], [1900, 0.55], [1945, 0.7]]}
+  - {name: Laredo, at: [-8.0905, -78.9605], size: [560, 420], turn: 10, lot: 260, levels: [[1700, 0.06], [1870, 0.2], [1912, 0.5], [1945, 0.75]]}
+  - {name: Salaverry, at: [-8.2235, -78.9765], size: [640, 420], turn: 80, lot: 260, levels: [[1868, 0.05], [1875, 0.25], [1900, 0.5], [1945, 0.7]]}
+  - {name: Buenos Aires, at: [-8.1440, -79.0555], size: [620, 360], turn: 130, lot: 260, levels: [[1895, 0.05], [1915, 0.3], [1945, 0.6]]}
+  - {name: Las Delicias, at: [-8.1800, -79.0130], size: [460, 260], turn: 150, lot: 260, levels: [[1918, 0.05], [1945, 0.4]]}
+
+# Farms over the watered valley outside the towns: compounds of adobe and cane before the Spanish, and after them the houses of
+# haciendas and smallholdings. How many there were is a guess.
+farms:
+  - {kind: compound, start: [500 BCE, 900], end: [600, 1500], count: 900}
+  - {kind: compound, start: [950, 1350], end: [1470, 1580], count: 1300}
+  - {kind: hacienda, start: [1550, 1850], end: [1900, 1990], count: 180, size: [22, 44]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first holds the
+# old city, where many houses are older.
+later:
+  - year: 1600
+    areas:
+      - [[-8.1109, -79.0323], [-8.1067, -79.0288], [-8.1057, -79.0263], [-8.1063, -79.0241], [-8.1078, -79.0224], [-8.1090, -79.0221], [-8.1098, -79.0222], [-8.1133, -79.0240], [-8.1158, -79.0266], [-8.1160, -79.0295], [-8.1154, -79.0308], [-8.1136, -79.0322]]
+  # Nobody built outside the wall while it stood, but for a few inns and farms.
+  - year: 1888
+    areas:
+      - [[-8.1109, -79.0323], [-8.1067, -79.0288], [-8.1057, -79.0263], [-8.1063, -79.0241], [-8.1078, -79.0224], [-8.1090, -79.0221], [-8.1098, -79.0222], [-8.1133, -79.0240], [-8.1158, -79.0266], [-8.1160, -79.0295], [-8.1154, -79.0308], [-8.1136, -79.0322]]
+  - year: 1900
+    areas:
+      - [[-8.1048, -79.0295], [-8.1100, -79.0335], [-8.1160, -79.0325], [-8.1175, -79.0290], [-8.1172, -79.0250], [-8.1130, -79.0215], [-8.1080, -79.0205], [-8.1045, -79.0225]]
+    circles:
+      - {at: [-8.0798, -79.1195], radius: 180}
+      - {at: [-8.1030, -79.0440], radius: 160}
+      - {at: [-8.1714, -79.0089], radius: 260}
+      - {at: [-8.2235, -78.9770], radius: 230}
+      - {at: [-8.0905, -78.9605], radius: 200}
+  - year: 1932
+    areas:
+      - [[-8.0975, -79.0265], [-8.1045, -79.0315], [-8.1120, -79.0350], [-8.1180, -79.0320], [-8.1200, -79.0250], [-8.1190, -79.0195], [-8.1120, -79.0145], [-8.1040, -79.0145], [-8.1000, -79.0210]]
+    circles:
+      - {at: [-8.0798, -79.1195], radius: 260}
+      - {at: [-8.1440, -79.0555], radius: 260}
+      - {at: [-8.1370, -79.0400], radius: 160}
+      - {at: [-8.1714, -79.0089], radius: 340}
+      - {at: [-8.2235, -78.9770], radius: 320}
+      - {at: [-8.0905, -78.9605], radius: 320}
+  - year: 1961
+    areas:
+      - [[-8.0940, -79.0250], [-8.0985, -79.0320], [-8.1040, -79.0380], [-8.1120, -79.0400], [-8.1200, -79.0350], [-8.1240, -79.0250], [-8.1220, -79.0180], [-8.1140, -79.0110], [-8.1050, -79.0080], [-8.0980, -79.0120]]
+      - [[-8.0700, -79.0010], [-8.0700, -78.9900], [-8.0820, -78.9900], [-8.0880, -79.0000], [-8.0860, -79.0100], [-8.0780, -79.0080]]
+      - [[-8.0740, -79.0290], [-8.0740, -79.0180], [-8.0870, -79.0180], [-8.0890, -79.0280]]
+      - [[-8.0720, -79.0530], [-8.0700, -79.0420], [-8.0900, -79.0350], [-8.0930, -79.0420]]
+    circles:
+      - {at: [-8.0800, -79.1195], radius: 330}
+      - {at: [-8.1440, -79.0540], radius: 480}
+      - {at: [-8.1370, -79.0400], radius: 240}
+      - {at: [-8.1714, -79.0089], radius: 430}
+      - {at: [-8.1800, -79.0130], radius: 260}
+      - {at: [-8.2235, -78.9770], radius: 400}
+      - {at: [-8.0905, -78.9605], radius: 420}
+
+# Grounds of ruins, where the programs that draw houses from pictures took walls and mounds for houses. Outlines there that
+# OpenStreetMap does not have are left out.
+ruins:
+  - [[-8.1135, -79.0869], [-8.0917, -79.0798], [-8.0960, -79.0855], [-8.0909, -79.0838], [-8.0908, -79.0781], [-8.0925, -79.0757], [-8.0938, -79.0719], [-8.0913, -79.0708], [-8.0938, -79.0628], [-8.0965, -79.0635], [-8.1081, -79.0671], [-8.1176, -79.0714], [-8.1173, -79.0753]]
+  - [[-8.1285, -78.9945], [-8.1300, -78.9880], [-8.1345, -78.9870], [-8.1375, -78.9900], [-8.1350, -78.9950], [-8.1325, -78.9975]]
+  - [[-8.1049, -79.0966], [-8.1048, -79.0918], [-8.1058, -79.0900], [-8.1105, -79.0912], [-8.1072, -79.0966]]
+  - [[-8.0985, -79.1085], [-8.0985, -79.1052], [-8.1012, -79.1052], [-8.1012, -79.1085]]
+
+# Fields dug down to the damp earth near the sea, which gave harvests without a canal. The two notches in the south of the site
+# follow OpenStreetMap; the larger ones nearer the beach are drawn roughly.
+sunken:
+  - {name: Western huachaque, area: [[-8.1156, -79.0829], [-8.1127, -79.0826], [-8.1121, -79.0818], [-8.1103, -79.0806], [-8.1108, -79.0801], [-8.1117, -79.0803], [-8.1119, -79.0808], [-8.1141, -79.0819], [-8.1145, -79.0819]]}
+  - {name: Middle huachaque, area: [[-8.1177, -79.0797], [-8.1137, -79.0782], [-8.1139, -79.0773], [-8.1182, -79.0789]]}
+  - {name: Pampas Chicas, area: [[-8.1153, -79.0863], [-8.1158, -79.0832], [-8.1183, -79.0835], [-8.1198, -79.0853], [-8.1183, -79.0871]]}
+  - {name: Huachaque Grande, area: [[-8.1170, -79.0819], [-8.1183, -79.0796], [-8.1201, -79.0760], [-8.1210, -79.0750], [-8.1234, -79.0771], [-8.1227, -79.0803], [-8.1206, -79.0827]]}
+
+# Grounds without ordinary houses, in the years they were kept open. `osm` takes the outline of an area of OpenStreetMap.
+squares:
+  - {name: Plaza de Armas, from: 1535, to: now, osm: w28764769}
+  - {name: Plazuela El Recreo, from: 1700, to: now, osm: w111216576}
+  - {name: Plazuela Pinillos, from: 1890, to: now, osm: w111216563}
+  - {name: Plazuela Orbegoso, from: 1690, to: now, area: [[-8.11213, -79.02695], [-8.11229, -79.02678], [-8.11250, -79.02697], [-8.11235, -79.02713]]}
+  - {name: Plazuela O'Donovan, from: 1690, to: now, osm: w1061604304}
+  - {name: Plaza de Armas of Huanchaco, from: 1600, to: now, osm: w135068479}
+  - {name: Plaza de Armas of Salaverry, from: 1870, to: now, osm: w358438635}
+  - {name: Square of the Huaca de la Luna, from: 100, to: 850, area: [[-8.1331, -78.9917], [-8.1335, -78.9902], [-8.1342, -78.9905], [-8.1338, -78.9920]]}
+
+# Gardens and orchards: `spread` is the square metres for each tree. Nothing stands in them while they last. The orchards inside
+# the wall are placed roughly, where the grid was not yet full.
+gardens:
+  - {name: Orchards in the north, from: 1580, to: 1890, spread: 90, area: [[-8.1056, -79.0262], [-8.1062, -79.0240], [-8.1080, -79.0250], [-8.1068, -79.0280]]}
+  - {name: Orchards in the east, from: 1580, to: 1880, spread: 90, area: [[-8.1080, -79.0222], [-8.1100, -79.0221], [-8.1125, -79.0232], [-8.1108, -79.0240]]}
+  - {name: Orchards in the south, from: 1580, to: 1880, spread: 90, area: [[-8.1135, -79.0240], [-8.1158, -79.0266], [-8.1160, -79.0290], [-8.1145, -79.0268]]}
+  - {name: Orchards in the west, from: 1580, to: 1880, spread: 90, area: [[-8.1112, -79.0325], [-8.1140, -79.0322], [-8.1138, -79.0312], [-8.1110, -79.0316]]}
+  - {name: Miraflores cemetery, from: 1831, to: now, osm: w111216582, spread: 420}
+  - {name: University campus, from: 1965, to: now, spread: 320, area: [[-8.1118, -79.0385], [-8.1130, -79.0372], [-8.1165, -79.0402], [-8.1178, -79.0420], [-8.1160, -79.0432]]}
+  - {name: Parque Castilla, from: 1975, to: now, osm: w156987436, spread: 180}
+  - {name: Golf club, from: 1955, to: now, spread: 260, area: [[-8.1405, -79.0410], [-8.1395, -79.0360], [-8.1435, -79.0330], [-8.1475, -79.0345], [-8.1465, -79.0395]]}
+
+# Raised lines. The oval wall was built from 1687 to about 1690, with 15 bastions and as many curtains, no ditch and about 5.5
+# kilometres of length (es.wikipedia: Muralla de Trujillo and Historia de Trujillo). Avenida España runs over its trace since
+# 1942, but is shorter than that: the bastions here are pointed, evenly spaced and of one size, which are guesses, as are its
+# height and width. A curtain of 115 metres still stands. The great wall north of Chan Chan and the walls in the pass to the
+# Chicama valley stood in the time of Chimor; the course of the first is a guess, and the others follow OpenStreetMap.
+walls:
+  - {name: Wall of Trujillo, from: 1689, to: 1890, width: 5, height: 5, surface: earth,
+     points: [[-8.1102, -79.0324], [-8.1100, -79.0325], [-8.1097, -79.0326], [-8.1097, -79.0323], [-8.1098, -79.0321], [-8.1084, -79.0309], [-8.1082, -79.0310], [-8.1080, -79.0310], [-8.1080, -79.0307], [-8.1080, -79.0306], [-8.1066, -79.0294], [-8.1065, -79.0295], [-8.1062, -79.0295], [-8.1062, -79.0292], [-8.1063, -79.0290], [-8.1055, -79.0273], [-8.1054, -79.0273], [-8.1051, -79.0273], [-8.1052, -79.0270], [-8.1054, -79.0269], [-8.1054, -79.0251], [-8.1053, -79.0250], [-8.1052, -79.0248], [-8.1054, -79.0247], [-8.1056, -79.0247], [-8.1065, -79.0231], [-8.1064, -79.0229], [-8.1064, -79.0226], [-8.1066, -79.0226], [-8.1068, -79.0227], [-8.1083, -79.0217], [-8.1083, -79.0215], [-8.1084, -79.0213], [-8.1086, -79.0214], [-8.1087, -79.0216], [-8.1105, -79.0220], [-8.1106, -79.0218], [-8.1109, -79.0217], [-8.1109, -79.0220], [-8.1109, -79.0222], [-8.1125, -79.0230], [-8.1127, -79.0229], [-8.1129, -79.0228], [-8.1130, -79.0231], [-8.1130, -79.0233], [-8.1144, -79.0244], [-8.1145, -79.0244], [-8.1148, -79.0243], [-8.1148, -79.0246], [-8.1147, -79.0248], [-8.1160, -79.0261], [-8.1162, -79.0260], [-8.1164, -79.0260], [-8.1164, -79.0264], [-8.1163, -79.0265], [-8.1165, -79.0283], [-8.1166, -79.0284], [-8.1169, -79.0285], [-8.1167, -79.0287], [-8.1165, -79.0288], [-8.1161, -79.0306], [-8.1162, -79.0307], [-8.1163, -79.0309], [-8.1161, -79.0310], [-8.1159, -79.0310], [-8.1145, -79.0322], [-8.1145, -79.0323], [-8.1145, -79.0326], [-8.1142, -79.0326], [-8.1141, -79.0325], [-8.1123, -79.0328], [-8.1123, -79.0330], [-8.1121, -79.0332], [-8.1119, -79.0330], [-8.1119, -79.0328], [-8.1102, -79.0324]]}
+  - {name: Curtain of the old wall, from: 1890, to: now, width: 2.5, height: 4.6, surface: earth, points: [[-8.11058, -79.02198], [-8.10961, -79.02162]]}
+  - {name: Northern wall of Chan Chan, from: 1250, to: 1600, width: 4, height: 6, surface: earth, points: [[-8.0904, -79.0784], [-8.0917, -79.0712], [-8.0941, -79.0633], [-8.0968, -79.0585]]}
+  - {name: Wall of La Cumbre, from: 1200, to: now, width: 2.5, height: 2.2, surface: earth, points: [[-8.03443, -79.02969], [-8.03571, -79.02803], [-8.03757, -79.02813], [-8.03988, -79.02775], [-8.04140, -79.02788], [-8.04361, -79.02653], [-8.04493, -79.02576]]}
+  - {name: Wall across the pass, from: 1200, to: now, width: 2.5, height: 2, surface: earth, points: [[-8.00284, -79.07130], [-8.00712, -79.06565]]}
+
+aqueducts: []
+
+# The bridges of the old road over the Moche, whose years are estimates. Before them people forded the river.
+bridges:
+  - {name: Bridge of Moche, at: [-8.1436, -79.0136], bearing: 155, length: 110, width: 7, from: 1870, to: 1965, surface: wood}
+bridge_years: {}
+
+# Roads drawn by hand. The lanes between the palaces and the road along the coast of the time of Chimor and the Inca are guesses.
+# The Spanish roads follow today's avenues to Huanchaco, Moche, the highlands and Huamán. The railway from the port of Salaverry
+# was begun in the 1870s; its course and the year it closed are estimates. The runway is OpenStreetMap's.
+streets:
+  - {name: Road to the river and Huaca del Sol, from: 200, to: 1100, width: 5, surface: earth, points: [[-8.1300, -78.9965], [-8.1230, -79.0100], [-8.1150, -79.0300], [-8.1040, -79.0470], [-8.0960, -79.0750], [-8.0880, -79.0960], [-8.0845, -79.1180]]}
+  - {name: Coast road, from: 1100, to: 1600, width: 8, surface: earth, points: [[-7.9960, -79.0660], [-8.0060, -79.0670], [-8.0400, -79.0600], [-8.0750, -79.0560], [-8.0920, -79.0590], [-8.1010, -79.0570], [-8.1070, -79.0420], [-8.1180, -79.0250], [-8.1360, -79.0150], [-8.1600, -79.0080], [-8.1860, -78.9840], [-8.2270, -78.9460]]}
+  - {name: Lane past Ñing An and Fochic An, from: 1200, to: 1500, width: 9, surface: earth, points: [[-8.0916, -79.0720], [-8.1012, -79.0751], [-8.1032, -79.0761], [-8.1079, -79.0773], [-8.1134, -79.0799]]}
+  - {name: Lane past Utzh An and Ñain An, from: 1150, to: 1500, width: 8, surface: earth, points: [[-8.0928, -79.0683], [-8.1014, -79.0711], [-8.1013, -79.0720], [-8.1059, -79.0737], [-8.1085, -79.0750]]}
+  - {name: Lane to the sea, from: 900, to: 1500, width: 8, surface: earth, points: [[-8.1030, -79.0662], [-8.1074, -79.0676], [-8.1167, -79.0711], [-8.1189, -79.0730]]}
+  - {name: Lane from the coast road, from: 1000, to: 1500, width: 8, surface: earth, points: [[-8.1022, -79.0764], [-8.1034, -79.0725], [-8.1046, -79.0728], [-8.1062, -79.0680], [-8.1062, -79.0583]]}
+  - {name: Road to Huanchaco, from: 1535, to: 1935, width: 7, surface: earth, points: [[-8.1078, -79.0305], [-8.1060, -79.0333], [-8.1018, -79.0420], [-8.1010, -79.0577], [-8.0991, -79.0674], [-8.0946, -79.0720], [-8.0933, -79.0759], [-8.0920, -79.0820], [-8.0871, -79.0960], [-8.0845, -79.1080], [-8.0805, -79.1190]]}
+  - {name: Road to Moche and Lima, from: 1540, to: 1935, width: 7, surface: earth, points: [[-8.1148, -79.0247], [-8.1236, -79.0232], [-8.1340, -79.0180], [-8.1436, -79.0136], [-8.1550, -79.0120], [-8.1700, -79.0095], [-8.1860, -78.9835], [-8.1982, -78.9677], [-8.2073, -78.9558], [-8.2275, -78.9455]]}
+  - {name: Road to the highlands, from: 1540, to: 1935, width: 6, surface: earth, points: [[-8.1080, -79.0217], [-8.1030, -79.0080], [-8.1010, -78.9890], [-8.0955, -78.9644], [-8.1032, -78.9499], [-8.0993, -78.9430]]}
+  - {name: Road to Huamán and the beach, from: 1540, to: 1935, width: 6, surface: earth, points: [[-8.1160, -79.0311], [-8.1248, -79.0388], [-8.1362, -79.0412], [-8.1443, -79.0557]]}
+  - {name: Railway from Salaverry, from: 1875, to: 1965, width: 4, surface: earth, points: [[-8.2235, -78.9790], [-8.2080, -78.9830], [-8.1900, -78.9930], [-8.1715, -79.0050], [-8.1441, -79.0128], [-8.1230, -79.0180], [-8.1108, -79.0204]]}
+  - {name: Railway to Chicama, from: 1878, to: 1965, width: 4, surface: earth, points: [[-8.1108, -79.0204], [-8.1030, -79.0190], [-8.0940, -79.0320], [-8.0800, -79.0460], [-8.0500, -79.0580], [-8.0200, -79.0680], [-7.9940, -79.0750]]}
+  - {name: Railway to Laredo, from: 1880, to: 1965, width: 4, surface: earth, points: [[-8.1108, -79.0204], [-8.1060, -79.0100], [-8.1025, -78.9900], [-8.0960, -78.9700], [-8.0905, -78.9630]]}
+  - {name: Runway, from: 1960, to: now, width: 45, surface: asphalt, points: [[-8.07392, -79.10619], [-8.09466, -79.11267]]}
+
+# Canals of the valley: willows and shrubs grow along them (trees.py). The Mochica canal waters the middle of the valley, and the
+# canal along the northern edge the plain above Chan Chan. Both and the southern one are drawn roughly along the edges of today's
+# fields, and their years are estimates.
+canals:
+  - {name: Mochica canal, from: 100 BCE, points: [[-8.0975, -78.9425], [-8.0960, -78.9600], [-8.1010, -78.9880], [-8.1030, -79.0060], [-8.1015, -79.0180], [-8.0985, -79.0300], [-8.0990, -79.0480], [-8.1010, -79.0600]]}
+  - {name: Northern canal, from: 1000, points: [[-8.0750, -78.9480], [-8.0800, -78.9700], [-8.0850, -78.9880], [-8.0890, -79.0050], [-8.0850, -79.0200], [-8.0800, -79.0400], [-8.0820, -79.0600], [-8.0880, -79.0680]]}
+  - {name: Southern canal, from: 100 BCE, points: [[-8.1300, -78.9750], [-8.1290, -78.9850], [-8.1365, -78.9990], [-8.1500, -79.0020], [-8.1650, -79.0040], [-8.1780, -79.0050]]}
+
+# Rows of trees along avenues.
+avenues:
+  - {name: Avenida España, from: 1945, points: [[-8.1107, -79.0329], [-8.1138, -79.0327], [-8.1158, -79.0312], [-8.1166, -79.0296], [-8.1163, -79.0264], [-8.1136, -79.0236], [-8.11, -79.0217], [-8.109, -79.0215], [-8.1075, -79.0219], [-8.1058, -79.0238], [-8.1051, -79.0263], [-8.1063, -79.0291], [-8.1107, -79.0329]]}
+  - {name: Avenida Larco, from: 1925, points: [[-8.1160, -79.0312], [-8.1248, -79.0388], [-8.1443, -79.0557]]}
+  - {name: Avenida Mansiche, from: 1945, points: [[-8.1075, -79.0317], [-8.1060, -79.0333], [-8.1021, -79.0414], [-8.1009, -79.0480]]}
+
+# The land the canals watered: inside this area, flatter than `limits[1]` degrees and lower than `limits[0]` metres. `dry` takes
+# out the grounds of Chan Chan and of the Moche town. It is drawn the same in every age, though the canals reached farthest in
+# the time of Chimor.
+valley:
+  limits: [160, 6]
+  area: [[-8.1200, -79.0890], [-8.1140, -79.0890], [-8.1100, -79.0600], [-8.0960, -79.0560], [-8.0850, -79.0560], [-8.0800, -79.0400], [-8.0860, -79.0200], [-8.0890, -79.0050], [-8.0830, -78.9880], [-8.0760, -78.9650], [-8.0740, -78.9400],
+         [-8.1290, -78.9400], [-8.1300, -78.9750], [-8.1290, -78.9870], [-8.1370, -78.9990], [-8.1500, -78.9990], [-8.1700, -78.9990], [-8.1880, -78.9950], [-8.1850, -79.0100], [-8.1800, -79.0150], [-8.1600, -79.0390], [-8.1330, -79.0700]]
+  dry:
+    - [[-8.1133, -79.0856], [-8.1102, -79.0853], [-8.1063, -79.0835], [-8.1064, -79.0829], [-8.1062, -79.0811], [-8.1049, -79.0805], [-8.1019, -79.0804], [-8.1013, -79.0807], [-8.1002, -79.0801], [-8.0986, -79.0784], [-8.0987, -79.0778], [-8.0933, -79.0759], [-8.0945, -79.0720], [-8.0922, -79.0709], [-8.0946, -79.0634], [-8.0954, -79.0637], [-8.0950, -79.0650], [-8.1018, -79.0671], [-8.1023, -79.0662], [-8.1049, -79.0674], [-8.1057, -79.0664], [-8.1077, -79.0672], [-8.1074, -79.0680], [-8.1168, -79.0716], [-8.1159, -79.0748], [-8.1160, -79.0772]]
+    - [[-8.1285, -78.9938], [-8.1300, -78.9890], [-8.1345, -78.9870], [-8.1380, -78.9900], [-8.1405, -78.9950], [-8.1375, -78.9992], [-8.1335, -78.9972], [-8.1310, -78.9962]]
+
+# Names on the map.
+quarters:
+  - {name: Moche, at: [-8.1500, -79.0235], kind: water, from: 1500 BCE, to: now}
+  - {name: Pacific Ocean, at: [-8.1400, -79.0900], kind: water, from: 1500 BCE, to: now}
+  - {name: Cerro Blanco, at: [-8.1370, -78.9842], kind: hill, from: 1500 BCE, to: now}
+  - {name: Cerro Arena, at: [-8.1395, -78.9665], kind: hill, from: 1500 BCE, to: now}
+  - {name: Cerro Cabras, at: [-8.0541, -79.0356], kind: hill, from: 1500 BCE, to: now}
+  - {name: Cerro Pesqueda, at: [-8.0969, -78.9984], kind: hill, from: 1500 BCE, to: now}
+  - {name: Cerro Presidio, at: [-8.0814, -78.9953], kind: hill, from: 1500 BCE, to: 1960}
+  - {name: Gramalote, at: [-8.0998, -79.1068], kind: quarter, from: 1500 BCE, to: 1190 BCE}
+  - {name: Pampa La Cruz, at: [-8.0850, -79.1203], kind: quarter, from: 400 BCE, to: 1000}
+  - {name: Moche town, at: [-8.1345, -78.9950], kind: quarter, from: 100, to: 850}
+  - {name: Huanchaco, at: [-8.0800, -79.1190], kind: quarter, from: 900, to: now}
+  - {name: Barrios, at: [-8.1075, -79.0800], kind: quarter, from: 1150, to: 1480}
+  - {name: Huachaques, at: [-8.1195, -79.0800], kind: quarter, from: 1200, to: now}
+  - {name: Mansiche, at: [-8.1030, -79.0445], kind: quarter, from: 1450, to: now}
+  - {name: Huamán, at: [-8.1370, -79.0400], kind: quarter, from: 1450, to: now}
+  - {name: Moche, at: [-8.1714, -79.0089], kind: quarter, from: 1550, to: now}
+  - {name: Laredo, at: [-8.0905, -78.9605], kind: quarter, from: 1700, to: now}
+  - {name: Salaverry, at: [-8.2235, -78.9765], kind: quarter, from: 1870, to: now}
+  - {name: Buenos Aires, at: [-8.1440, -79.0555], kind: quarter, from: 1900, to: now}
+  - {name: Chicago, at: [-8.1145, -79.0185], kind: quarter, from: 1900, to: now}
+  - {name: La Unión, at: [-8.1060, -79.0185], kind: quarter, from: 1900, to: now}
+  - {name: Las Delicias, at: [-8.1800, -79.0130], kind: quarter, from: 1920, to: now}
+  - {name: El Porvenir, at: [-8.0738, -78.9931], kind: quarter, from: 1955, to: now}
+  - {name: Florencia de Mora, at: [-8.0821, -79.0237], kind: quarter, from: 1955, to: now}
+  - {name: La Esperanza, at: [-8.0790, -79.0450], kind: quarter, from: 1955, to: now}
+  - {name: Alto Trujillo, at: [-8.0628, -79.0100], kind: quarter, from: 1995, to: now}
+  - {name: El Milagro, at: [-8.0338, -79.0632], kind: quarter, from: 1980, to: now}
